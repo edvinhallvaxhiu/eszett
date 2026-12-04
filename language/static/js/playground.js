@@ -442,6 +442,12 @@ async function canvas(view, sid) {
         page: "Eszett Playground: the session's canvas, where your cards appear",
         canvas: sess.cards.map((c) => `${c.n}. ${c.spec.type} · ${c.spec.title || ""} · ${c.state}${c.state === "done" && c.result ? ` — ${c.result.summary || ""}` : ""}`).join("\n") || "(empty: no card yet)",
         card: open ? `Card ${open.n} (${open.spec.type}) is open: the learner is working on it. Don't give its answers away.` : "",
+        // What its photo shows (the picker's description of the photo it chose), so the teacher talks about the real picture.
+        photo: (() => {
+          const c = open || on, pics = c ? (c.spec.type === "picture" ? [c.spec.image] : c.spec.type === "picture_story" ? c.spec.images || [] : []) : [];
+          const d = pics.filter((x) => x?.description).map((x, i) => `${pics.length > 1 ? `Picture ${i + 1}: ` : ""}${x.description}`);
+          return d.length ? `Card ${c.n}'s photo${d.length > 1 ? "s" : ""}, as the app's picker saw ${d.length > 1 ? "them" : "it"} (for you: don't describe it for the learner): ${d.join(" ")}` : "";
+        })(),
         time: sess.status === "open" ? timeLine().trim() : "The session has ended.",
         looking_at: on && on !== open ? `The learner is looking back at card ${on.n} (${on.spec.type} · ${on.spec.title || ""}).` : "",
       },

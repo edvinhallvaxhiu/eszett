@@ -3837,7 +3837,7 @@ class DeutschAPI:
         return {"title": out["title"].strip(), "title_en": str(out.get("title_en") or "").strip(), "opener": str(out.get("opener") or "").strip(),
                 "points": [{"de": x["de"].strip(), "en": str(x.get("en") or "").strip()} for x in pts]}
 
-    def plan_picture(self, topic, level):
+    def plan_picture(self, topic, level, tasks=()):
         """A photo to describe, for the lobby's Picture mode: what to search for, found on Wikimedia Commons and described
         (playground.picture). {title, file, credit, license, source, description}. Never call this holding the state lock."""
         try:
@@ -3845,7 +3845,8 @@ class DeutschAPI:
                                    PICTURE_PLAN_SCHEMA, PICTURE_PLAN_SYSTEM, model="sonnet", effort="low", timeout=60)
         except Exception as e:
             raise RuntimeError(f"No picture could be chosen ({e}). Try again.")
-        pic = self.playground.picture("speak", {"query": want["query"], "want": want["want"]}, dt.datetime.now().strftime("%Y%m%d-%H%M%S"))
+        pic = self.playground.picture("speak", {"query": want["query"], "want": want["want"]}, dt.datetime.now().strftime("%Y%m%d-%H%M%S"),
+                                      card={"title": want.get("title"), "level": level, "tasks": list(tasks)})  # (a photo all its goals can be done on)
         return {"title": str(want.get("title") or "Ein Bild").strip(), **pic}
 
     def talk_start(self, req):
@@ -3967,12 +3968,12 @@ class DeutschAPI:
                            _goal(4 if level not in ("A1", "A2") else 3, "Answer the follow-up questions", "You answer each question with a reason or an example.",
                                  authored=True, fixed=True)]
         elif mode == "picture":
-            picture = self.plan_picture(str(req.get("topic") or "").strip()[:120], level)
+            size = length or LENGTH_BY_LEVEL.get(level, "m")
+            texts = PICTURE_GOALS["A" if level in ("A1", "A2") else "B"][: {"s": 3, "m": 4, "l": 5}[size]]
+            picture = self.plan_picture(str(req.get("topic") or "").strip()[:120], level, [a for a, _ in texts])
             title = f"Bild: {picture['title']}"
             opener = PICTURE_OPENER.get(level, PICTURE_OPENER["B1"])
             scenario = PICTURE.format(description=picture["description"])
-            size = length or LENGTH_BY_LEVEL.get(level, "m")
-            texts = PICTURE_GOALS["A" if level in ("A1", "A2") else "B"][: {"s": 3, "m": 4, "l": 5}[size]]
             fixed_goals = [_goal(i + 1, a, b, authored=True, fixed=True) for i, (a, b) in enumerate(texts)]
         else:
             topic = req.get("topic")

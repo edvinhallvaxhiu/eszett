@@ -1826,9 +1826,9 @@ p.small > a:not([class]) > svg { display: inline-block; width: var(--icon-sm); h
 /* ---------- Speak · the composer's modes, a picture to describe, a Thema talk (speak.js) ---------- */
 .lb-composer-bar > .spacer { flex: 1; }
 .lb-composer-bar > span[hidden] { display: none; }
-.talk-side.wide { width: 360px; }
-.talk-pic { margin: 0 0 16px; }
-.talk-pic img { display: block; width: 100%; max-height: 320px; object-fit: contain; border-radius: var(--r-card); background: var(--surface-2); }
+/* the picture to describe: on top of the conversation, as large as the column and half the window's height allow */
+.talk-pic { flex: none; margin: 0 0 8px; }
+.talk-pic img { display: block; width: 100%; height: min(48vh, 560px); object-fit: contain; border-radius: var(--r-card); background: var(--surface-2); }
 .talk-pic figcaption, .past-pic figcaption { margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .thema-card { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
 .thema-card p { margin: 0; }
@@ -1841,6 +1841,6 @@ p.small > a:not([class]) > svg { display: inline-block; width: var(--icon-sm); h
 #end.ready { box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 35%, transparent); }
 .past-pic { margin: 0; }
 .past-pic img { display: block; max-width: 100%; max-height: 360px; border-radius: var(--r-card); }
-@media (max-width: 900px) { .talk-side.wide { width: auto; } .talk-pic img { max-height: 200px; } }
+@media (max-width: 900px) { .talk-pic img { height: min(34vh, 320px); } }
 /* the Speak composer: its ring takes the sky while you type in it */
 .lb-composer:focus-within { border-color: var(--act-edge); }

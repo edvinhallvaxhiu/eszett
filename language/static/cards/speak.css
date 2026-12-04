@@ -84,3 +84,9 @@
   .sp-turn { max-width: 92%; }
   .sp-fig img { max-height: 300px; }
 }
+/* a picture described in writing (cards/speak.js monologue, canWrite) */
+.sp-write { display: grid; gap: 6px; }
+.sp-write[hidden], .sp-offer[hidden] { display: none; }
+.sp-write-box { min-height: 120px; resize: vertical; }
+.sp-write-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sp-offer { justify-self: start; }

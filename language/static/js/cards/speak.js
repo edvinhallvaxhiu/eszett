@@ -7,22 +7,27 @@ import { MAX_SECS } from "../mic.js";
 import { recorder, figure, timer, cardTimer, assess, feedback, fixIt, fixLine, scoreLine, submitBar, clip } from "./kit.js";
 
 const levelNum = (L) => LEVELS.indexOf(L) + 1; // A1 → 1 … C1 → 5; 0 for an unknown level
-const said = (text, secs) => (text ? `<div class="sp-said"><div class="eyebrow">What Whisper heard${secs ? ` · ${secs} s of speech` : ""}</div><p class="de-text">${esc(text)}</p></div>` : "");
+const said = (text, secs, written) => (text ? `<div class="sp-said"><div class="eyebrow">${written ? "What you wrote" : `What Whisper heard${secs ? ` · ${secs} s of speech` : ""}`}</div><p class="de-text">${esc(text)}</p></div>` : "");
+const words = (s) => (String(s).trim().match(/\S+/g) || []).length;
 const unmet = (fb) => (fb.points || []).filter((p) => !p.met).map((p) => p.point);
 
 /* ---------- one take, assessed: the picture and the short talk ---------- */
 /** o: top (the task's HTML), label, maxSecs, silenceMs, target (seconds to aim for), prep (seconds to prepare first),
-    note (for Claude), kind (for the teacher's summary). */
+    note (for Claude), kind (for the teacher's summary), canWrite (a "Write it instead" for when speaking isn't possible:
+    it's assessed as writing). */
 function monologue(body, spec, ctx, o) {
   const a = ctx.result?.answers || {};
   if (ctx.done) {
-    body.innerHTML = o.top + said(a.transcript, a.secs) + (a.transcript ? "" : `<p class="muted small">Nothing was recorded.</p>`)
+    body.innerHTML = o.top + said(a.transcript, a.secs, a.written) + (a.transcript ? "" : `<p class="muted small">Nothing was recorded.</p>`)
       + feedback(ctx.result?.feedback, { answer: a.transcript || "" });
     return;
   }
   body.innerHTML = `${o.top}<div class="sp-ctrl">
       <div class="sp-prep" ${o.prep ? "" : "hidden"}></div>
       <div class="sp-bar" ${o.prep ? "hidden" : ""}><div class="sp-rec"></div><span class="sp-target"></span><span class="sp-exam"></span></div>
+      ${o.canWrite ? `<div class="sp-write" hidden><textarea class="write-box de-text sp-write-box" rows="6" maxlength="6000" placeholder="Schreiben Sie hier…" aria-label="Your answer, in writing"></textarea>
+        <div class="sp-write-foot"><span class="muted small sp-wc"></span><button type="button" class="linklike small sp-mode" data-to="speak">Speak instead</button></div></div>
+      <button type="button" class="linklike small sp-mode sp-offer" data-to="write">Can't speak right now? Write it instead</button>` : ""}
       <div class="sp-take"></div><div class="sp-sub"></div></div><div class="sp-out"></div>`;
   const ctrl = $(".sp-ctrl", body), out = $(".sp-out", body), bar = $(".sp-bar", body);
   let take = null, recState = "idle", target = null, prep = null, fb = null, going = null, timeUp = false, fix;
@@ -31,8 +36,9 @@ function monologue(body, spec, ctx, o) {
   const send = () => (going ||= (async () => {
     ctrl.hidden = true;
     if (!take) return ctx.submit({ score: 0, summary: `${o.kind}: time ran out before they recorded anything.`, answers: { transcript: "", secs: 0 } });
+    const w = !!take.written, kind = w ? `${o.kind} (written, not spoken)` : o.kind;
     const hold = !spec.timer;
-    fb ||= await assess(out, ctx, { spec, answer: take.text, secs: take.secs, note: o.note }, { hold });
+    fb ||= await assess(out, ctx, { spec, answer: take.text, ...(w ? { written: true } : { secs: take.secs }), note: o.note }, { hold });
     // Not under exam conditions: they fix their own mistakes (typed), then see the corrections and the model.
     if (hold && fix === undefined) {
       const host = document.createElement("div");
@@ -41,9 +47,9 @@ function monologue(body, spec, ctx, o) {
       out.firstElementChild.outerHTML = feedback(fb);
     }
     const miss = unmet(fb);
-    await ctx.submit({ score: fb.score, band: fb.band, errors: fb.errors, feedback: fb, secs: take.secs, answers: { transcript: take.text, secs: take.secs },
+    await ctx.submit({ score: fb.score, band: fb.band, errors: fb.errors, feedback: fb, secs: take.secs, answers: { transcript: take.text, secs: take.secs, ...(w ? { written: true } : {}) },
       fix: fix || undefined,
-      summary: clip(`${o.kind}, ${take.secs} s: ${fb.summary}${miss.length ? ` Not covered: ${miss.join("; ")}.` : ""}${fixLine(fix)}`, 700) });
+      summary: clip(`${kind}, ${w ? `${words(take.text)} words` : `${take.secs} s`}: ${fb.summary}${miss.length ? ` Not covered: ${miss.join("; ")}.` : ""}${fixLine(fix)}`, 700) });
   })().catch((e) => { going = null; ctrl.hidden = false; throw e; }));
 
   const rec = recorder($(".sp-rec", body), { label: o.label, maxSecs: o.maxSecs, silenceMs: o.silenceMs,
@@ -58,6 +64,35 @@ function monologue(body, spec, ctx, o) {
     },
     onText: (t) => { take = t; fb = null; fix = undefined; $(".sp-take", body).innerHTML = said(t.text, t.secs) + `<p class="muted small">Not happy with it? Record again: only the last take counts.</p>`; sub.enable(); } });
   const sub = submitBar($(".sp-sub", body), { label: "Get feedback", disabled: true, onClick: send });
+  // Written instead of spoken: the box takes the recorder's place; what's typed is the take. Switching back to speaking
+  // brings back the last spoken take, if there was one.
+  if (o.canWrite) {
+    const box = $(".sp-write-box", body), area = $(".sp-write", body), offer = $(".sp-offer", body);
+    let spoken = null;
+    const setSub = (on) => sub.enable(on);
+    const typed = () => {
+      const text = box.value.trim();
+      take = text ? { text, secs: 0, written: true } : null; fb = null; fix = undefined;
+      $(".sp-wc", body).textContent = text ? `${words(text)} words` : "";
+      $(".sp-take", body).innerHTML = "";
+      setSub(!!take);
+    };
+    const mode = (to) => {
+      const w = to === "write";
+      area.hidden = !w; offer.hidden = w; bar.hidden = w;
+      if (w) {
+        if (recState === "recording") rec.stop();
+        if (take && !take.written) spoken = take;
+        typed(); box.focus();
+      } else {
+        take = spoken; fb = null; fix = undefined;
+        $(".sp-take", body).innerHTML = take ? said(take.text, take.secs) : "";
+        setSub(!!take);
+      }
+    };
+    box.oninput = typed;
+    $$(".sp-mode", body).forEach((b) => (b.onclick = () => mode(b.dataset.to)));
+  }
 
   if (o.prep) {
     const host = $(".sp-prep", body);
@@ -80,7 +115,7 @@ function picture(body, spec, ctx) {
   return monologue(body, spec, ctx, {
     top: `${figure(spec.image, ctx, "sp-fig")}<ol class="sp-tasks">${tasks.map((t) => `<li class="de-text">${esc(t)}</li>`).join("")}</ol>`,
     label: "Describe it", silenceMs: 4000, maxSecs: Math.min(MAX_SECS, spec.seconds ? spec.seconds + 60 : 240), target: spec.seconds,
-    note: `Describe the picture: tasks ${tasks.join(" / ")}`, kind: "Picture description",
+    note: `Describe the picture: tasks ${tasks.join(" / ")}`, kind: "Picture description", canWrite: true,
   });
 }
 

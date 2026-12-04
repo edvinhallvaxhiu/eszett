@@ -311,7 +311,8 @@ async function begin(view, s, vs, req, here, resumed) {
       <button class="btn primary" id="end">${ICONS.flag}${meta.mode === "thema" ? "Submit for review" : "End &amp; feedback"}</button>
     </header>
     <div class="talk-main">
-      <div class="talk-convo"><div class="talk-scroll fade-top" id="talk-scroll"><div class="talk-inner">
+      <div class="talk-convo">${meta.picture ? `<figure class="talk-pic"><a href="${imageUrl(meta.picture.file)}" target="_blank" rel="noopener" title="Open the picture full size"><img src="${imageUrl(meta.picture.file)}" alt="The picture to describe"></a>
+          <figcaption class="muted small">${picCredit(meta.picture)}</figcaption></figure>` : ""}<div class="talk-scroll fade-top" id="talk-scroll"><div class="talk-inner">
         ${meta.setting ? meta.setting_md ? `<div class="talk-setting md-render small">${renderMarkdown(meta.setting, { noMedia: true })}</div>` : `<div class="talk-setting muted small">${esc(meta.setting)}</div>` : ""}
         ${meta.notes ? `<div class="talk-setting small de-text"><div class="eyebrow">Your notes</div>${esc(meta.notes)}</div>` : ""}
         <div id="turns"></div>
@@ -324,9 +325,7 @@ async function begin(view, s, vs, req, here, resumed) {
         <form class="type-row composer-box" id="type-form"><input id="type-in" class="de-text" placeholder="Type your answer…" autocomplete="off"><button class="send-btn" type="submit" title="Send (Enter)">${ICONS.enter}</button></form>
       </footer>
       </div>
-      ${meta.goals.length || meta.useful.length || meta.cards?.length || meta.picture || meta.points ? `<aside class="talk-side${meta.picture ? " wide" : ""}" id="talk-side">
-        ${meta.picture ? `<figure class="talk-pic"><a href="${imageUrl(meta.picture.file)}" target="_blank" rel="noopener" title="Open the picture full size"><img src="${imageUrl(meta.picture.file)}" alt="The picture to describe"></a>
-          <figcaption class="muted small">${picCredit(meta.picture)}</figcaption></figure>` : ""}
+      ${meta.goals.length || meta.useful.length || meta.cards?.length || meta.points ? `<aside class="talk-side" id="talk-side">
         ${meta.points ? `<section class="thema-card"><div class="eyebrow">Your card</div><p class="thema-title de-text">${esc(meta.thema || "")}</p>${meta.thema_en ? `<p class="muted small">${esc(meta.thema_en)}</p>` : ""}
           <ol class="thema-points">${meta.points.map((x) => `<li><span class="de-text">${esc(x.de)}</span>${x.en ? `<span class="muted small">${esc(x.en)}</span>` : ""}</li>`).join("")}</ol></section>` : ""}
         ${meta.cards?.length ? `<section class="pcards-block"><div class="eyebrow">Teil 3 · your picture cards</div><div class="pcards">${meta.cards.map((c) => `
@@ -409,7 +408,7 @@ function session(view, sess, opt) {
   const showGoals = (on) => {
     if (!tracker) return;
     tracker.hidden = !on;
-    side.hidden = !on && !meta.useful.length && !meta.cards?.length && !meta.picture && !meta.points; // nothing else there: the conversation takes the room
+    side.hidden = !on && !meta.useful.length && !meta.cards?.length && !meta.points; // nothing else there: the conversation takes the room
     toggle.textContent = on ? "Hide goals" : "Show goals";
   };
   if (tracker) {

@@ -26,6 +26,7 @@ is open, and sends what it counted every few seconds (`tick`). Reopening an ende
 """
 
 import datetime as dt
+import html
 import http.client
 import json
 import re
@@ -193,7 +194,9 @@ below). What they tell you in this session you may use in this session; what the
 usual. \
 Make texts natural, contemporary and correct, pitched at the card's level (a notch above theirs for reading and listening).
 - Pictures: for `picture` and `picture_story` describe the photo you want (English search terms and what it must show); \
-the app finds a real photo on Wikimedia Commons and checks it fits. Search terms: 2-4 plain English words for an \
+the app finds a real photo on Wikimedia Commons and checks that it shows what you want and that every task can be \
+answered from it; the page context then tells you what the chosen photo shows (photo), so talk about that photo. Write \
+tasks any photo of that kind of scene can answer. Search terms: 2-4 plain English words for an \
 everyday scene photo archives have ("market stall vegetables", "people waiting train platform", "children playing park"); \
 "want" says what must be visible. If no photo fits, the app tells you: send another card.
 - When the learner asks you something in the chat, answer briefly (explanations: {lang}). On an open card, don't give \
@@ -254,15 +257,20 @@ ASSESS_SCHEMA = {"type": "object", "required": ["score", "band", "summary", "err
     **REFS_PROPS}}
 
 PICK_SYSTEM = ("You choose a photo for a German-learning exercise and describe it. Look at each candidate image file "
-               "(Read it). Pick the one that best shows what is wanted: a clear, real photo (not a painting, drawing, map, "
-               "diagram, logo or scan of text), with enough happening to talk about, nothing offensive. Prefer one that "
-               "shows what is wanted; if none does, take the closest that still works for the same exercise (the same "
-               "kind of scene). Pick -1 only if no candidate is a usable real photo for it. "
+               "(Read it). The exercise is given: what the photo must show and the card's task and questions, which the "
+               "learner answers from the photo. Pick a clear, real photo (not a painting, drawing, map, diagram, logo or "
+               "scan of text), nothing offensive, that shows what is wanted AND lets the learner answer every question "
+               "and task from what is visible: each person, place, object or action a question names or assumes must be "
+               "in the photo. A photo of the right kind of scene that leaves a question unanswerable does not fit. Pick -1 "
+               "when no candidate fits all of that: never the closest one. With -1, better_query is 2-4 plain English "
+               "words more likely to find a fitting photo on Wikimedia Commons. "
                "description: what is visible, in 3-6 plain English sentences (people, place, actions, objects, mood), "
                "which a teacher uses to check the learner's description: describe the photo you picked, not the wish.")
 PICK_SCHEMA = {"type": "object", "required": ["pick", "description"], "properties": {
-    "pick": {"type": "integer", "description": "index of the chosen candidate, -1 if none fits"},
-    "description": {"type": "string"}, "why": {"type": "string"}}}
+    "pick": {"type": "integer", "description": "index of the chosen candidate, -1 if none fits the whole exercise"},
+    "description": {"type": "string", "description": "the picked photo (empty with -1)"},
+    "why": {"type": "string", "description": "one sentence: why it fits every question, or what was missing in all"},
+    "better_query": {"type": "string", "description": "with -1 only: a better search for a fitting photo"}}}
 
 ARTWORK = re.compile(r"\b1[0-8]\d\d\b|painting|gemälde|museum|\bNG\d|anagoria|aertsen|brueghel|oil on|engraving|illustration|drawing", re.I)
 UA = "Eszett/1.0 (a personal German-learning app on a learner's Mac; low volume) Python-urllib"
@@ -270,6 +278,20 @@ UA = "Eszett/1.0 (a personal German-learning app on a learner's Mac; low volume)
 
 def _now():
     return time.time()
+
+
+def _card_context(spec):
+    """A picture card's task as the photo picker reads it: what the learner will be asked about the photo."""
+    if not isinstance(spec, dict):
+        return ""
+    parts = [f"Card: {spec.get('title') or spec.get('type') or ''} ({spec.get('level') or ''})"]
+    for k in ("prompt", "instructions", "task"):
+        if isinstance(spec.get(k), str) and spec[k].strip():
+            parts.append(f"Task: {spec[k].strip()}")
+    tasks = [x for x in spec.get("tasks") or [] if isinstance(x, str)]
+    if tasks:
+        parts.append("Questions the learner answers from the photo:\n" + "\n".join(f"- {x}" for x in tasks))
+    return "\n".join(parts) + "\n"
 
 
 # ----------------------------------------------------------------------------- checking a card
@@ -847,6 +869,8 @@ class Playground:
             return
         st = self.de.state()
         skill = SKILL_OF.get(spec["type"])
+        if skill == "sprechen" and (r.get("answers") or {}).get("written"):  # (described in writing: it shows their writing)
+            skill = "schreiben"
         if skill and isinstance(r.get("band"), (int, float)) and r["band"] > 0:
             self.de._evidence(st, skill, float(r["band"]), src)
         elif skill and isinstance(score, (int, float)) and not again:
@@ -889,7 +913,7 @@ class Playground:
             # A replaced card (rev) gets files of its own: the same name would be the same URL, and the page would go on
             # showing the old photo from its cache (a day) while the answer is graded against the new one.
             stem = f"{n}r{card['rev']}" if card.get("rev") else str(n)
-            found = [self.picture(sid, w, f"{stem}-{i}") for i, w in enumerate(wants)]
+            found = [self.picture(sid, w, f"{stem}-{i}", card=spec) for i, w in enumerate(wants)]
             with self.de.lock:
                 s = self.session(sid)
                 card = next(c for c in s["cards"] if c["n"] == n)
@@ -912,13 +936,34 @@ class Playground:
         finally:
             self.finding.discard((sid, n))
 
-    def picture(self, sid, want, stem):
-        """A photo from Wikimedia Commons that shows `want`: searched, the candidates downloaded, Claude picks one and
-        describes it. {file, credit, license, source, description}; RuntimeError when none fits."""
+    def picture(self, sid, want, stem, card=None):
+        """A photo from Wikimedia Commons that shows `want` and fits the card (`card`: its task and questions, which the
+        learner answers from the photo): searched, the candidates downloaded, Claude picks one that fits the whole
+        exercise and describes it; when none does, one more search with the query Claude suggests.
+        {file, credit, license, source, description}; RuntimeError when none fits."""
         if self.de.closed:
             raise RuntimeError("This profile was removed; nothing was saved.")
         folder = self.dir / "img" / sid
         folder.mkdir(parents=True, exist_ok=True)
+        context = _card_context(card)
+        query, tried, last = want["query"], [], ""
+        for attempt in range(2):
+            tried.append(query)
+            out, path, c = self._pick(folder, {**want, "query": query}, stem, context)
+            if path:
+                final = folder / f"{stem}.jpg"
+                path.replace(final)
+                return {"file": f"{sid}/{final.name}", "credit": c["credit"], "license": c["license"], "source": c["source"],
+                        "description": out.get("description", "")}
+            last = (out or {}).get("why") or ""
+            better = str((out or {}).get("better_query") or "").strip()[:80]
+            if not better or better.lower() in (q.lower() for q in tried):
+                break
+            query = better
+        raise RuntimeError(f'no photo found that fits the card (searched: {"; ".join(tried)})' + (f": {last}" if last else ""))
+
+    def _pick(self, folder, want, stem, context):
+        """One search: candidates downloaded, Claude's pick. (Claude's answer, the picked file or None, its candidate)."""
         # Commons ranks old paintings first for a plain query: photo-flavoured queries come first, a few candidates
         # from each in turn, and titles that look like artworks (a painter, a 16th-century date) are skipped.
         words = want["query"].split()
@@ -936,7 +981,7 @@ class Playground:
                     seen.add(res[rank]["source"])
                     cands.append(res[rank])
         if not cands:
-            raise RuntimeError(f'no photo found for "{want["query"]}"')
+            return {"why": f'no photo found for "{want["query"]}"', "better_query": ""}, None, None
         files = []
         for i, c in enumerate(cands[:8]):
             path = folder / f".cand-{stem}-{i}.jpg"
@@ -949,20 +994,19 @@ class Playground:
             raise RuntimeError("the photos couldn't be downloaded")
         listing = "\n".join(f"{i}: {p.name} — {c['title']}" for i, (p, c) in enumerate(files))
         try:
-            out = claude_json.ask(f"Wanted: {want['want']} (search: {want['query']})\n\nCandidates (files in the working folder):\n{listing}",
+            out = claude_json.ask(f"Wanted: {want['want']} (search: {want['query']})\n{context}\nCandidates (files in the working folder):\n{listing}",
                                   PICK_SCHEMA, PICK_SYSTEM, model="sonnet", effort="low", cwd=str(folder),
                                   tools=["Read"], allow=[f"Read(/{folder}/**)", f"Read(/{folder.resolve()}/**)"], timeout=240)
             pick = out.get("pick")
-            if not isinstance(pick, int) or not 0 <= pick < len(files):
-                raise RuntimeError(f'none of the photos found for "{want["query"]}" shows {want["want"]}')
-            path, c = files[pick]
-            final = folder / f"{stem}.jpg"
-            path.replace(final)
+            if isinstance(pick, int) and 0 <= pick < len(files):
+                path, c = files[pick]
+                keep = folder / f".pick-{stem}.jpg"
+                path.replace(keep)
+                return out, keep, c
+            return out, None, None
         finally:  # the candidates not picked
             for p, _ in files:
                 p.unlink(missing_ok=True)
-        return {"file": f"{sid}/{final.name}", "credit": c["credit"], "license": c["license"], "source": c["source"],
-                "description": out.get("description", "")}
 
     def image_path(self, rel):
         """The file of a card's picture (`<sid>/<n>-<i>.jpg`, or drills/<id>-<i>.jpg), inside this learner's folder."""
@@ -981,7 +1025,7 @@ class Playground:
         if not answer:
             raise RuntimeError("There's nothing to assess yet.")
         t = spec.get("type")
-        spoken = SKILL_OF.get(t) == "sprechen"
+        spoken = SKILL_OF.get(t) == "sprechen" and not req.get("written")  # (a picture can be described in writing too)
         what = ("a speech-recognition transcript of what they said" + (f" in {req['secs']} seconds" if req.get("secs") else "") +
                 "; recognition sometimes restores a small ending they got wrong (einen, -n, -en), so a correct ending in it "
                 "isn't proof they said it: don't credit it as a strength") \
@@ -1407,10 +1451,11 @@ def _commons(query):
         if info.get("mime") != "image/jpeg" or not info.get("thumburl") or (info.get("width") or 0) < 500:
             continue
         meta = info.get("extmetadata") or {}
-        artist = re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", "")).strip()
+        # (Commons gives the author as HTML: tags off, and entities read, so "&amp;" isn't shown as such)
+        artist = html.unescape(re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", ""))).strip()
         out.append({"title": p.get("title", "").removeprefix("File:"), "thumb": info["thumburl"],
                     "source": info.get("descriptionurl") or "", "credit": artist[:120] or "Wikimedia Commons",
-                    "license": (meta.get("LicenseShortName") or {}).get("value", "")})
+                    "license": html.unescape((meta.get("LicenseShortName") or {}).get("value", ""))})
     return out
 
 
