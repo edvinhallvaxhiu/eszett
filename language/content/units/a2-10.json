@@ -1,0 +1,1069 @@
+{
+ "id": "a2-10",
+ "level": "A2",
+ "title": "Zusammenleben",
+ "title_en": "Living together",
+ "can_do": [
+  "Understand and talk about house rules and quiet hours",
+  "Describe people and things more precisely with relative clauses",
+  "Politely complain, apologise and find a compromise with neighbours or flatmates",
+  "Understand and write short ads, notes and messages with adjectives without an article",
+  "Ask a neighbour for a favour"
+ ],
+ "words": [
+  {
+   "de": "die Hausordnung",
+   "en": "house rules (of a block of flats)",
+   "pos": "noun",
+   "ex": "In der Hausordnung steht, dass man ab 22 Uhr leise sein muss.",
+   "ex_en": "The house rules say that you have to be quiet from 10 p.m.",
+   "plural": "die Hausordnungen"
+  },
+  {
+   "de": "die Ruhezeit",
+   "en": "quiet hours",
+   "pos": "noun",
+   "ex": "Die Ruhezeit ist von 22 bis 6 Uhr.",
+   "ex_en": "Quiet hours are from 10 p.m. to 6 a.m.",
+   "plural": "die Ruhezeiten"
+  },
+  {
+   "de": "der Lärm",
+   "en": "noise",
+   "pos": "noun",
+   "ex": "Der Lärm von der Baustelle stört mich.",
+   "ex_en": "The noise from the building site bothers me.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Nachbarschaft",
+   "en": "neighbourhood; the neighbours",
+   "pos": "noun",
+   "ex": "In unserer Nachbarschaft kennen sich alle.",
+   "ex_en": "In our neighbourhood everyone knows each other.",
+   "plural": "die Nachbarschaften"
+  },
+  {
+   "de": "der Mieter",
+   "en": "tenant",
+   "pos": "noun",
+   "ex": "Die Mieter im Erdgeschoss haben einen Garten.",
+   "ex_en": "The tenants on the ground floor have a garden.",
+   "plural": "die Mieter"
+  },
+  {
+   "de": "der Vermieter",
+   "en": "landlord",
+   "pos": "noun",
+   "ex": "Der Vermieter repariert nächste Woche die Heizung.",
+   "ex_en": "The landlord is repairing the heating next week.",
+   "plural": "die Vermieter"
+  },
+  {
+   "de": "der Hausmeister",
+   "en": "caretaker, janitor",
+   "pos": "noun",
+   "ex": "Der Hausmeister kümmert sich um den Hof.",
+   "ex_en": "The caretaker looks after the courtyard.",
+   "plural": "die Hausmeister"
+  },
+  {
+   "de": "das Treppenhaus",
+   "en": "stairwell, staircase",
+   "pos": "noun",
+   "ex": "Bitte stellen Sie keine Fahrräder ins Treppenhaus.",
+   "ex_en": "Please don't put bicycles in the stairwell.",
+   "plural": "die Treppenhäuser"
+  },
+  {
+   "de": "der Hof",
+   "en": "courtyard, yard",
+   "pos": "noun",
+   "ex": "Die Kinder spielen im Hof.",
+   "ex_en": "The children are playing in the courtyard.",
+   "plural": "die Höfe"
+  },
+  {
+   "de": "der Müll",
+   "en": "rubbish, waste",
+   "pos": "noun",
+   "ex": "Wer bringt heute den Müll raus?",
+   "ex_en": "Who's taking the rubbish out today?",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Mülltonne",
+   "en": "bin, dustbin",
+   "pos": "noun",
+   "ex": "Die blaue Mülltonne ist für Papier.",
+   "ex_en": "The blue bin is for paper.",
+   "plural": "die Mülltonnen"
+  },
+  {
+   "de": "die Wohngemeinschaft (WG)",
+   "en": "shared flat, flat share",
+   "pos": "noun",
+   "ex": "Ich wohne mit drei Studenten in einer Wohngemeinschaft.",
+   "ex_en": "I live with three students in a flat share.",
+   "plural": "die Wohngemeinschaften"
+  },
+  {
+   "de": "der Mitbewohner",
+   "en": "flatmate",
+   "pos": "noun",
+   "ex": "Mein Mitbewohner kocht jeden Abend für uns.",
+   "ex_en": "My flatmate cooks for us every evening.",
+   "plural": "die Mitbewohner"
+  },
+  {
+   "de": "der Putzplan",
+   "en": "cleaning rota",
+   "pos": "noun",
+   "ex": "Unser Putzplan hängt am Kühlschrank.",
+   "ex_en": "Our cleaning rota is on the fridge.",
+   "plural": "die Putzpläne"
+  },
+  {
+   "de": "der Streit",
+   "en": "argument, quarrel",
+   "pos": "noun",
+   "ex": "Mit unseren Nachbarn haben wir nie Streit.",
+   "ex_en": "We never have arguments with our neighbours.",
+   "plural": "–"
+  },
+  {
+   "de": "die Regel",
+   "en": "rule",
+   "pos": "noun",
+   "ex": "In unserer WG gibt es nur wenige Regeln.",
+   "ex_en": "There are only a few rules in our flat share.",
+   "plural": "die Regeln"
+  },
+  {
+   "de": "der Konflikt",
+   "en": "conflict",
+   "pos": "noun",
+   "ex": "Viele Konflikte kann man im Gespräch lösen.",
+   "ex_en": "Many conflicts can be solved by talking.",
+   "plural": "die Konflikte"
+  },
+  {
+   "de": "die Lösung",
+   "en": "solution",
+   "pos": "noun",
+   "ex": "Wir finden bestimmt eine Lösung.",
+   "ex_en": "We'll definitely find a solution.",
+   "plural": "die Lösungen"
+  },
+  {
+   "de": "der Kompromiss",
+   "en": "compromise",
+   "pos": "noun",
+   "ex": "Musik bis 22 Uhr – das ist ein guter Kompromiss.",
+   "ex_en": "Music until 10 p.m. – that's a good compromise.",
+   "plural": "die Kompromisse"
+  },
+  {
+   "de": "der Zettel",
+   "en": "note, slip of paper",
+   "pos": "noun",
+   "ex": "An der Haustür hängt ein Zettel.",
+   "ex_en": "There's a note on the front door.",
+   "plural": "die Zettel"
+  },
+  {
+   "de": "das Paket",
+   "en": "parcel",
+   "pos": "noun",
+   "ex": "Kannst du mein Paket annehmen?",
+   "ex_en": "Can you take in my parcel?",
+   "plural": "die Pakete"
+  },
+  {
+   "de": "der Briefkasten",
+   "en": "letter box, mailbox",
+   "pos": "noun",
+   "ex": "Der Schlüssel liegt im Briefkasten.",
+   "ex_en": "The key is in the letter box.",
+   "plural": "die Briefkästen"
+  },
+  {
+   "de": "das Haustier",
+   "en": "pet",
+   "pos": "noun",
+   "ex": "Sind Haustiere in der Wohnung erlaubt?",
+   "ex_en": "Are pets allowed in the flat?",
+   "plural": "die Haustiere"
+  },
+  {
+   "de": "die Klingel",
+   "en": "doorbell",
+   "pos": "noun",
+   "ex": "Die Klingel ist kaputt, bitte klopfen!",
+   "ex_en": "The doorbell is broken, please knock!",
+   "plural": "die Klingeln"
+  },
+  {
+   "de": "stören",
+   "en": "to disturb, bother",
+   "pos": "verb",
+   "ex": "Stört es Sie, wenn ich Klavier spiele?",
+   "ex_en": "Does it bother you if I play the piano?",
+   "forms": "stört, störte, hat gestört"
+  },
+  {
+   "de": "sich beschweren (über + Akk.)",
+   "en": "to complain (about)",
+   "pos": "verb",
+   "ex": "Die Nachbarin hat sich über den Lärm beschwert.",
+   "ex_en": "The neighbour complained about the noise.",
+   "forms": "beschwert sich, beschwerte sich, hat sich beschwert"
+  },
+  {
+   "de": "der Gemeinschaftsraum",
+   "en": "common room, shared room",
+   "pos": "noun",
+   "ex": "Der Gemeinschaftsraum, den alle nutzen dürfen, ist im Keller.",
+   "ex_en": "The common room, which everyone may use, is in the basement.",
+   "plural": "die Gemeinschaftsräume"
+  },
+  {
+   "de": "sich einigen (auf + Akk.)",
+   "en": "to agree (on)",
+   "pos": "verb",
+   "ex": "Wir haben uns auf einen Putzplan geeinigt.",
+   "ex_en": "We've agreed on a cleaning rota.",
+   "forms": "einigt sich, einigte sich, hat sich geeinigt"
+  },
+  {
+   "de": "trennen",
+   "en": "to separate; to sort (rubbish)",
+   "pos": "verb",
+   "ex": "In Deutschland trennt man den Müll.",
+   "ex_en": "In Germany people sort their rubbish.",
+   "forms": "trennt, trennte, hat getrennt"
+  },
+  {
+   "de": "wegwerfen",
+   "en": "to throw away; separable",
+   "pos": "verb",
+   "ex": "Wirf die alten Zeitungen nicht weg, ich brauche sie noch!",
+   "ex_en": "Don't throw the old newspapers away, I still need them!",
+   "forms": "wirft weg, warf weg, hat weggeworfen"
+  },
+  {
+   "de": "borgen",
+   "en": "to lend; to borrow (everyday word)",
+   "pos": "verb",
+   "ex": "Kannst du mir bis morgen dein Fahrrad borgen?",
+   "ex_en": "Can you lend me your bike until tomorrow?",
+   "forms": "borgt, borgte, hat geborgt"
+  },
+  {
+   "de": "annehmen",
+   "en": "to accept; to take in (a parcel); separable",
+   "pos": "verb",
+   "ex": "Ich nehme das Paket gern für Sie an.",
+   "ex_en": "I'll happily take in the parcel for you.",
+   "forms": "nimmt an, nahm an, hat angenommen"
+  },
+  {
+   "de": "klingeln",
+   "en": "to ring (the bell)",
+   "pos": "verb",
+   "ex": "Es hat geklingelt. Machst du auf?",
+   "ex_en": "The doorbell rang. Will you get it?",
+   "forms": "klingelt, klingelte, hat geklingelt"
+  },
+  {
+   "de": "erlauben",
+   "en": "to allow",
+   "pos": "verb",
+   "ex": "Der Vermieter erlaubt keine Haustiere.",
+   "ex_en": "The landlord doesn't allow pets.",
+   "forms": "erlaubt, erlaubte, hat erlaubt"
+  },
+  {
+   "de": "verbieten",
+   "en": "to forbid, ban",
+   "pos": "verb",
+   "ex": "Die Hausordnung verbietet das Grillen auf dem Balkon.",
+   "ex_en": "The house rules forbid barbecuing on the balcony.",
+   "forms": "verbietet, verbot, hat verboten"
+  },
+  {
+   "de": "teilen",
+   "en": "to share; to divide",
+   "pos": "verb",
+   "ex": "Wir teilen uns die Küche und das Bad.",
+   "ex_en": "We share the kitchen and the bathroom.",
+   "forms": "teilt, teilte, hat geteilt"
+  },
+  {
+   "de": "sich vertragen",
+   "en": "to get on (with each other)",
+   "pos": "verb",
+   "ex": "Meine Kinder vertragen sich gut mit den Nachbarskindern.",
+   "ex_en": "My children get on well with the neighbours' children.",
+   "forms": "verträgt sich, vertrug sich, hat sich vertragen"
+  },
+  {
+   "de": "grüßen",
+   "en": "to greet, say hello to",
+   "pos": "verb",
+   "ex": "Der Mann aus dem zweiten Stock grüßt nie.",
+   "ex_en": "The man from the second floor never says hello.",
+   "forms": "grüßt, grüßte, hat gegrüßt"
+  },
+  {
+   "de": "leise",
+   "en": "quiet(ly)",
+   "pos": "adj",
+   "ex": "Kannst du bitte etwas leiser sprechen? Das Baby schläft.",
+   "ex_en": "Can you talk a bit more quietly, please? The baby's asleep."
+  },
+  {
+   "de": "die Nachtruhe",
+   "en": "night-time quiet hours (house rule)",
+   "pos": "noun",
+   "ex": "Die Nachtruhe beginnt hier um 22 Uhr.",
+   "ex_en": "Quiet hours start at 10 p.m. here.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "rücksichtsvoll",
+   "en": "considerate",
+   "pos": "adj",
+   "ex": "Unsere Nachbarn sind sehr rücksichtsvoll.",
+   "ex_en": "Our neighbours are very considerate."
+  },
+  {
+   "de": "hilfsbereit",
+   "en": "helpful, willing to help",
+   "pos": "adj",
+   "ex": "Die alte Dame von nebenan ist sehr hilfsbereit.",
+   "ex_en": "The old lady next door is very helpful."
+  },
+  {
+   "de": "gemeinsam",
+   "en": "together; shared",
+   "pos": "adj",
+   "ex": "Am Sonntag kochen wir gemeinsam.",
+   "ex_en": "On Sunday we're cooking together."
+  },
+  {
+   "de": "verboten",
+   "en": "forbidden, not allowed",
+   "pos": "adj",
+   "ex": "Rauchen ist im Treppenhaus verboten.",
+   "ex_en": "Smoking is not allowed in the stairwell."
+  },
+  {
+   "de": "sonst",
+   "en": "otherwise; else",
+   "pos": "adv",
+   "ex": "Mach die Musik leiser, sonst beschweren sich die Nachbarn.",
+   "ex_en": "Turn the music down, otherwise the neighbours will complain."
+  },
+  {
+   "de": "Rücksicht nehmen auf + Akk.",
+   "en": "to be considerate of, show consideration for",
+   "pos": "phrase",
+   "ex": "Bitte nehmen Sie Rücksicht auf die Nachbarn.",
+   "ex_en": "Please be considerate of the neighbours."
+  },
+  {
+   "de": "Bescheid sagen + Dat.",
+   "en": "to let someone know",
+   "pos": "phrase",
+   "ex": "Sag mir bitte Bescheid, wenn das Paket kommt.",
+   "ex_en": "Please let me know when the parcel arrives."
+  },
+  {
+   "de": "Liebe Grüße",
+   "en": "Love, Best wishes (at the end of a message)",
+   "pos": "phrase",
+   "ex": "Bis Samstag! Liebe Grüße, Sophie",
+   "ex_en": "See you on Saturday! Love, Sophie"
+  },
+  {
+   "de": "Vielen Dank im Voraus",
+   "en": "Thanks in advance",
+   "pos": "phrase",
+   "ex": "Vielen Dank im Voraus für Ihre Hilfe!",
+   "ex_en": "Thanks in advance for your help!"
+  },
+  {
+   "de": "Ich habe eine Bitte.",
+   "en": "I have a favour to ask.",
+   "pos": "phrase",
+   "ex": "Frau Krause, ich habe eine Bitte: Könnten Sie meine Blumen gießen?",
+   "ex_en": "Mrs Krause, I have a favour to ask: could you water my flowers?"
+  },
+  {
+   "de": "der, die, das (Relativpronomen)",
+   "en": "who, which, that (relative pronoun)",
+   "pos": "pron",
+   "ex": "Das ist die Nachbarin, die uns immer hilft.",
+   "ex_en": "That's the neighbour who always helps us."
+  },
+  {
+   "de": "jemand",
+   "en": "somebody, anybody",
+   "pos": "pron",
+   "ex": "Hat jemand meinen Schlüssel gesehen?",
+   "ex_en": "Has anybody seen my key?"
+  },
+  {
+   "de": "niemand",
+   "en": "nobody",
+   "pos": "pron",
+   "ex": "Niemand bringt den Müll raus.",
+   "ex_en": "Nobody takes the rubbish out."
+  },
+  {
+   "de": "laut",
+   "en": "loud, noisy",
+   "pos": "adj",
+   "ex": "Gestern Nacht war es sehr laut.",
+   "ex_en": "It was very noisy last night."
+  },
+  {
+   "de": "vermieten",
+   "en": "to rent out, to let",
+   "pos": "verb",
+   "forms": "vermietet, vermietete, hat vermietet",
+   "ex": "Wir vermieten ein Zimmer mit eigenem Bad.",
+   "ex_en": "We're letting a room with its own bathroom."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "relativsaetze-nom-akk",
+   "title": "Relativsätze im Nominativ und Akkusativ",
+   "explain": "A relative clause describes a noun more closely, like English *the neighbour **who** lives upstairs* or *the flat **that** I like*. In German it starts with a **relative pronoun**, which looks almost exactly like the definite article.\n\n| | masculine | feminine | neuter | plural |\n|---|---|---|---|---|\n| Nominativ | der | die | das | die |\n| Akkusativ | **den** | die | das | die |\n\nOnly one form changes between the two cases: masculine **den**.\n\n**Two questions decide the pronoun:**\n1. **Gender and number** come from the noun it refers to: *der Nachbar* → der/den, *die Wohnung* → die, *das Paket* → das, *die Mieter* → die.\n2. **Case** comes from its job **inside the relative clause**: subject → Nominativ, direct object → Akkusativ.\n\n- *Das ist der Nachbar, **der** im dritten Stock wohnt.* — *der* is the subject: **he** lives there.\n- *Das ist der Nachbar, **den** ich gestern getroffen habe.* — *den* is the object: I met **him**.\n- *Die Hausordnung, **die** im Treppenhaus hängt, ist sehr streng.* — The house rules that hang in the stairwell are very strict.\n- *Wo ist das Paket, **das** du angenommen hast?* — Where's the parcel you took in?\n- *Die Mieter, **die** unter uns wohnen, sind sehr nett.* — The tenants who live below us are very nice.\n\n**Word order:** a relative clause is a subordinate clause, like a *weil*-clause. It's separated by commas and the conjugated verb goes to the **end**. If it sits in the middle of the sentence, close it with a comma, and the main verb comes straight after: *Der Hausmeister, den wir angerufen haben, **kommt** morgen.*\n\n**How to build it:** (1) Start from two sentences: *Das ist der Zettel. Ich habe **den Zettel** geschrieben.* (2) Replace the repeated noun with the matching pronoun: **den**. (3) Put the pronoun at the start of the clause and the verb at the end: *Das ist der Zettel, **den** ich geschrieben **habe**.*\n\n**Pitfall 1:** English often drops the pronoun (*the man I met*). German never does: *der Mann, **den** ich getroffen habe*.\n\n**Pitfall 2:** gender comes from the noun, but case comes from the relative clause. *Der Mann* may be Nominativ in the main clause, but if he's the object of the relative clause, the pronoun is *den*. And after a noun use *der/die/das*, never *was*: ~~das Paket, was~~ → *das Paket, **das** …*\n\n**jemand, niemand, etwas, nichts, alles.** Notes and conversations between neighbours are full of these little words. The verb is always singular.\n\n| word | meaning | example |\n|---|---|---|\n| **jemand** (Akk. **jemanden**) | someone, anyone | Hat **jemand** meinen Schlüssel gesehen? |\n| **niemand** (Akk. **niemanden**) | no one | **Niemand** bringt den Müll raus. / Ich kenne hier **niemanden**. |\n| **etwas** | something, anything | Möchten Sie **etwas** trinken? |\n| **nichts** | nothing | Ich habe **nichts** gehört. |\n| **alles** | everything | Da steht **alles**. |\n\n**Pitfall:** *niemand* and *nichts* are already negative, so don't add *nicht*: ~~Ich habe nicht nichts gehört~~ → *Ich habe **nichts** gehört.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Das ist der Nachbar, ___ immer so laut ist.",
+     "answers": [
+      "der"
+     ],
+     "en": "That's the neighbour who is always so loud."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist die Frau, ___ im dritten Stock wohnt.",
+     "answers": [
+      "die"
+     ],
+     "en": "That's the woman who lives on the third floor."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wo ist das Paket, ___ heute gekommen ist?",
+     "answers": [
+      "das"
+     ],
+     "en": "Where's the parcel that came today?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Das sind die Mieter, ___ den Müll nicht trennen.",
+     "answers": [
+      "die"
+     ],
+     "en": "Those are the tenants who don't sort their rubbish."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Hausmeister, ___ wir gestern angerufen haben, kommt morgen.",
+     "answers": [
+      "den"
+     ],
+     "en": "The caretaker we called yesterday is coming tomorrow."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Hausordnung, ___ der Vermieter geschrieben hat, hängt im Treppenhaus.",
+     "answers": [
+      "die"
+     ],
+     "en": "The house rules the landlord wrote are on the wall in the stairwell."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Fahrrad, ___ du im Hof siehst, gehört mir.",
+     "answers": [
+      "das"
+     ],
+     "en": "The bike you can see in the courtyard is mine."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wie heißt der Mann, ___ du gerade gegrüßt hast?",
+     "options": [
+      "der",
+      "den",
+      "dem"
+     ],
+     "answer": 1,
+     "explain": "*Du hast **den Mann** gegrüßt* — he is the object of the relative clause, so masculine accusative: *den*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das ist die Mitbewohnerin, ___ mir immer hilft.",
+     "options": [
+      "die",
+      "der",
+      "den"
+     ],
+     "answer": 0,
+     "explain": "She is the subject (*sie hilft mir*), so feminine nominative: *die*."
+    },
+    {
+     "type": "choice",
+     "prompt": "The neighbour I met yesterday is nice.",
+     "options": [
+      "Der Nachbar ich gestern getroffen habe, ist nett.",
+      "Der Nachbar, den ich gestern getroffen habe, ist nett.",
+      "Der Nachbar, den ich habe gestern getroffen, ist nett."
+     ],
+     "answer": 1,
+     "explain": "German can't drop the pronoun, and the conjugated verb (*habe*) goes to the end of the relative clause."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with a relative clause: Ich habe einen Mitbewohner. Er kocht jeden Tag.",
+     "answers": [
+      "Ich habe einen Mitbewohner, der jeden Tag kocht."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with a relative clause: Das ist die Mülltonne. Wir benutzen sie für Papier.",
+     "answers": [
+      "Das ist die Mülltonne, die wir für Papier benutzen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with a relative clause: Wo ist der Zettel? Ich habe ihn an die Tür gehängt.",
+     "answers": [
+      "Wo ist der Zettel, den ich an die Tür gehängt habe?"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "ist",
+      ",",
+      "eine",
+      "so",
+      "WG",
+      ".",
+      "teuer",
+      "Ich",
+      "nicht",
+      "die",
+      "suche"
+     ],
+     "answers": [
+      "Ich suche eine WG, die nicht so teuer ist."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The flat that I like is too expensive.",
+     "answers": [
+      "Die Wohnung, die mir gefällt, ist zu teuer.",
+      "Die Wohnung, die ich mag, ist zu teuer."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Do you know the man who lives on the ground floor?",
+     "answers": [
+      "Kennst du den Mann, der im Erdgeschoss wohnt?",
+      "Kennen Sie den Mann, der im Erdgeschoss wohnt?",
+      "Kennt ihr den Mann, der im Erdgeschoss wohnt?"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Hallo? Ist ___ zu Hause? – Nein, es ist ___ da.",
+     "answers": [
+      "jemand | niemand",
+      "jemand | keiner"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Hat jemand angerufen? – Nein, ___ hat angerufen.",
+     "answers": [
+      "niemand",
+      "keiner"
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Möchten Sie noch ___ trinken?",
+     "options": [
+      "etwas",
+      "nichts",
+      "niemand"
+     ],
+     "answer": 0,
+     "explain": "*etwas* = something, anything. *nichts* would make it \"nothing\"."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe Hunger, aber im Kühlschrank ist ___.",
+     "answers": [
+      "nichts"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We don't know anyone here yet.",
+     "answers": [
+      "Wir kennen hier noch niemanden.",
+      "Wir kennen noch niemanden hier.",
+      "Wir kennen hier noch keinen.",
+      "Wir kennen noch keinen hier.",
+      "Wir kennen hier noch niemand.",
+      "Wir kennen noch niemand hier."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist der Weihnachtsbaum, ___ wir gestern geschmückt haben.",
+     "answers": [
+      "den"
+     ],
+     "en": "This is the Christmas tree that we decorated yesterday."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Nachbar, ___ mir gratuliert hat, wohnt oben.",
+     "answers": [
+      "der"
+     ],
+     "en": "The neighbour who congratulated me lives upstairs."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with a relative clause: Der Weihnachtsmarkt ist schön. Er ist in der Altstadt.",
+     "answers": [
+      "Der Weihnachtsmarkt, der in der Altstadt ist, ist schön."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adjektivdeklination-ohne-artikel",
+   "title": "Adjektivdeklination ohne Artikel",
+   "explain": "You already know adjective endings after *der/die/das* and after *ein/eine*. But very often there is **no article at all**: in flat ads (*Ruhige Studentin sucht helles Zimmer*), on menus (*frischer Fisch*), with plurals (*nette Nachbarn*), after numbers (*zwei große Zimmer*), with uncountable things (*kaltes Wasser*), and in lots of set phrases (*Liebe Grüße*, *Herzlichen Glückwunsch*, *Vielen Dank*).\n\nWith no article, the **adjective has to show gender and case by itself**, so it takes the ending of the **definite article**: der → -**er**, das → -**es**, dem → -**em**, den → -**en**, die → -**e**.\n\n| | masculine | feminine | neuter | plural |\n|---|---|---|---|---|\n| Nom. | gut**er** Kaffee | frisch**e** Milch | kalt**es** Wasser | nett**e** Nachbarn |\n| Akk. | gut**en** Kaffee | frisch**e** Milch | kalt**es** Wasser | nett**e** Nachbarn |\n| Dat. | mit gut**em** Kaffee | mit frisch**er** Milch | mit kalt**em** Wasser | mit nett**en** Nachbarn |\n\nPut the articles next to it and you'll see it: *de**r** → gut**er***, *da**s** → kalt**es***, *de**m** → gut**em***, *de**r** (Dat. fem.) → frisch**er***, *de**n** (Dat. pl.) → nett**en***.\n\n- *Junge Familie sucht groß**e** Wohnung mit Garten.* — Young family looking for a large flat with a garden.\n- *Zimmer mit eigen**em** Bad zu vermieten.* — Room with its own bathroom to let.\n- *Wir suchen ruhig**en** Mitbewohner.* — We're looking for a quiet flatmate.\n- *Lieb**er** Herr Krause, … / Lieb**e** Frau Krause, …* — Dear Mr / Mrs Krause, …\n- *Viel**e** Grüße / Herzlich**e** Grüße* — Best wishes (accusative plural)\n\n**How to build it:** (1) Find the noun's gender or plural. (2) Work out the case (subject? object? after a dative preposition like *mit*?). (3) Think of the definite article for that slot and put its last letter(s) on the adjective.\n\n**Pitfall 1:** in letters and e-mails, the greeting changes with the person: ***Lieber** Tom*, but ***Liebe** Anna* and ***Liebe** Leute*.\n\n**Pitfall 2:** don't put *-e* on everything. In the dative the endings are strong: *mit kalt**em** Wasser*, *mit frisch**er** Milch*, *mit nett**en** Leuten*.\n\n(The only exception to the rule is the masculine and neuter genitive, which you'll meet at B1.)",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Wir suchen ___ Mitbewohner. (nett, plural)",
+     "answers": [
+      "nette"
+     ],
+     "en": "We're looking for nice flatmates."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich trinke gern ___ Tee. (grün)",
+     "answers": [
+      "grünen"
+     ],
+     "en": "I like drinking green tea."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Wasser, bitte! (kalt)",
+     "answers": [
+      "Kaltes"
+     ],
+     "en": "Cold water, please!"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Grüße von Anna! (lieb)",
+     "answers": [
+      "Liebe"
+     ],
+     "en": "Love from Anna!"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Tom, vielen Dank für deine Nachricht! (lieb)",
+     "answers": [
+      "Lieber"
+     ],
+     "en": "Dear Tom, many thanks for your message!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Zimmer mit ___ Balkon zu vermieten. (groß)",
+     "answers": [
+      "großem"
+     ],
+     "en": "Room with a large balcony to let."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich wohne mit ___ Leuten zusammen. (nett)",
+     "answers": [
+      "netten"
+     ],
+     "en": "I live with nice people."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Wochenende! (schön)",
+     "answers": [
+      "Schönes"
+     ],
+     "en": "Have a nice weekend!"
+    },
+    {
+     "type": "choice",
+     "prompt": "Ruhige Studentin sucht ___ Zimmer.",
+     "options": [
+      "hellem",
+      "helles",
+      "helle"
+     ],
+     "answer": 1,
+     "explain": "*das Zimmer* is the object (Akkusativ): *das* → *hell**es***."
+    },
+    {
+     "type": "choice",
+     "prompt": "Your friend has passed her exam. You say:",
+     "options": [
+      "Herzlicher Glückwunsch!",
+      "Herzlichen Glückwunsch!",
+      "Herzliches Glückwunsch!"
+     ],
+     "answer": 1,
+     "explain": "*der Glückwunsch* is masculine, and the phrase is in the accusative (like *Guten Tag!* or *Vielen Dank!*), so: *herzlich**en***."
+    },
+    {
+     "type": "choice",
+     "prompt": "Kaffee mit ___ Milch, bitte.",
+     "options": [
+      "frischer",
+      "frische",
+      "frischem"
+     ],
+     "answer": 0,
+     "explain": "*mit* + Dativ, *die Milch* is feminine: *der* → *frisch**er***."
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it plural (no article): Wir haben einen neuen Mitbewohner.",
+     "answers": [
+      "Wir haben neue Mitbewohner."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it plural (no article): Im Hof steht ein altes Fahrrad.",
+     "answers": [
+      "Im Hof stehen alte Fahrräder."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Wohnung",
+      "mit",
+      "helle",
+      "großem",
+      "Paar",
+      "sucht",
+      "Balkon",
+      "Junges",
+      "."
+     ],
+     "answers": [
+      "Junges Paar sucht helle Wohnung mit großem Balkon."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Best wishes, Anna (at the end of a message)",
+     "answers": [
+      "Liebe Grüße, Anna",
+      "Viele Grüße, Anna",
+      "Herzliche Grüße, Anna",
+      "Liebe Grüße Anna",
+      "Viele Grüße Anna",
+      "Herzliche Grüße Anna",
+      "Beste Grüße, Anna",
+      "Beste Grüße Anna"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I drink coffee with warm milk.",
+     "answers": [
+      "Ich trinke Kaffee mit warmer Milch."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Kinder verstecken ___ Ostereier im Garten.",
+     "answers": [
+      "bunte"
+     ],
+     "en": "The children hide colourful Easter eggs in the garden.",
+     "hint": "bunt"
+    },
+    {
+     "type": "gap",
+     "prompt": "Zur Familienfeier gibt es ___ Kerzen und ___ Feuerwerk.",
+     "answers": [
+      "schöne | buntes"
+     ],
+     "en": "At the family party there are lovely candles and colourful fireworks.",
+     "hint": "schön, bunt"
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Ärger im Haus",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Herr Krause",
+    "de": "Guten Abend. Entschuldigung, ich bin Herr Krause, Ihr Nachbar von unten.",
+    "en": "Good evening. Excuse me, I'm Mr Krause, your neighbour from downstairs."
+   },
+   {
+    "who": "Sophie",
+    "de": "Guten Abend, Herr Krause. Was kann ich für Sie tun?",
+    "en": "Good evening, Mr Krause. What can I do for you?"
+   },
+   {
+    "who": "Herr Krause",
+    "de": "Gestern Nacht war es bei Ihnen sehr laut. Laute Musik um zwei Uhr nachts – das geht wirklich nicht.",
+    "en": "Last night it was very loud at your place. Loud music at two in the morning – that really isn't OK."
+   },
+   {
+    "who": "Sophie",
+    "de": "Oh, das tut mir leid! Das war die Party, die mein Mitbewohner für seinen Geburtstag gemacht hat. Alle Gäste waren im Kostüm, weil er an Karneval Geburtstag hat.",
+    "en": "Oh, I'm sorry! That was the party my flatmate had for his birthday. All the guests were in costume because his birthday is at carnival time."
+   },
+   {
+    "who": "Herr Krause",
+    "de": "Ich verstehe ja, dass junge Leute feiern wollen. Aber ab zweiundzwanzig Uhr ist Ruhezeit. Das steht in der Hausordnung. Nur an Silvester darf man nach Mitternacht feiern.",
+    "en": "I do understand that young people want to party. But from ten p.m. it's quiet hours. That's in the house rules. Only on New Year's Eve can you party after midnight."
+   },
+   {
+    "who": "Sophie",
+    "de": "Sie haben recht. Nächstes Mal sagen wir Ihnen vorher Bescheid, und um zehn machen wir die Musik leiser.",
+    "en": "You're right. Next time we'll let you know beforehand, and at ten we'll turn the music down."
+   },
+   {
+    "who": "Herr Krause",
+    "de": "Das ist ein guter Kompromiss. Und noch etwas: Wer wirft denn immer Glasflaschen in die Mülltonne, die für Papier ist?",
+    "en": "That's a good compromise. And another thing: who keeps throwing glass bottles into the bin that's for paper?"
+   },
+   {
+    "who": "Sophie",
+    "de": "Ich glaube, das ist unser neuer Mitbewohner, der erst seit zwei Wochen hier wohnt. Ich erkläre ihm die Regeln.",
+    "en": "I think that's our new flatmate, who has only lived here for two weeks. I'll explain the rules to him."
+   },
+   {
+    "who": "Herr Krause",
+    "de": "Danke. Im Keller hängt ein Zettel, den der Hausmeister geschrieben hat. Da steht alles.",
+    "en": "Thank you. There's a note in the cellar that the caretaker wrote. Everything's on it."
+   },
+   {
+    "who": "Sophie",
+    "de": "Super, den zeige ich ihm. Herr Krause, kann ich Sie auch etwas fragen?",
+    "en": "Great, I'll show it to him. Mr Krause, can I ask you something too?"
+   },
+   {
+    "who": "Herr Krause",
+    "de": "Natürlich.",
+    "en": "Of course."
+   },
+   {
+    "who": "Sophie",
+    "de": "Nächste Woche kommt ein Paket für mich, aber ich bin nicht zu Hause. Könnten Sie es vielleicht annehmen?",
+    "en": "Next week a parcel is coming for me, but I won't be at home. Could you take it in, perhaps?"
+   },
+   {
+    "who": "Herr Krause",
+    "de": "Gern, ich bin fast immer da. Klingeln Sie einfach, wenn Sie wieder zurück sind.",
+    "en": "Gladly, I'm almost always in. Just ring the bell when you're back."
+   },
+   {
+    "who": "Sophie",
+    "de": "Vielen Dank! Und als Entschuldigung bringe ich Ihnen morgen frischen Kuchen. Ich backe sehr gern. Zu Heiligabend bekommen Sie dann noch Plätzchen.",
+    "en": "Thank you so much! And to say sorry I'll bring you some fresh cake tomorrow. I love baking. And on Christmas Eve you'll get biscuits too."
+   },
+   {
+    "who": "Herr Krause",
+    "de": "Frischer Kuchen? Da sage ich nicht nein! Gute Nacht, Frau …?",
+    "en": "Fresh cake? I won't say no to that! Good night, Ms …?"
+   },
+   {
+    "who": "Sophie",
+    "de": "Becker. Sophie Becker. Gute Nacht, Herr Krause!",
+    "en": "Becker. Sophie Becker. Good night, Mr Krause!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum klingelt Herr Krause bei Sophie?",
+    "options": [
+     "Die Musik war gestern Nacht zu laut.",
+     "Er möchte ein Paket abholen.",
+     "Er sucht den Hausmeister."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Ab wann ist im Haus Ruhezeit?",
+    "options": [
+     "ab 20 Uhr",
+     "ab 22 Uhr",
+     "ab 2 Uhr nachts"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wer wirft Glasflaschen in die Papiertonne?",
+    "options": [
+     "Sophie",
+     "der neue Mitbewohner",
+     "Herr Krause"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hängt im Keller?",
+    "options": [
+     "ein Zettel vom Hausmeister",
+     "ein Putzplan",
+     "eine Einladung zur Party"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Worum bittet Sophie Herrn Krause?",
+    "options": [
+     "Er soll ein Paket für sie annehmen.",
+     "Er soll den Müll trennen.",
+     "Er soll zur Party kommen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Sophie bringt Herrn Krause morgen ___ Kuchen.",
+    "answers": [
+     "frischen"
+    ]
+   }
+  ]
+ },
+ "speak": {
+  "title": "WG-Besprechung",
+  "setting_en": "You share a flat with Ben. Several things bother you: dirty dishes stay in the kitchen for days, he plays loud music late at night, and nobody takes the rubbish out. You sit down with him to talk and agree on some rules.",
+  "role": "Ben, 24, your flatmate, a student, relaxed and a bit messy but friendly and willing to compromise. Uses 'du'. Speaks casual but clear A2 German; at first he plays the problems down ('Ach, das ist doch nicht so schlimm'), then makes his own suggestions and complains a little too (e.g. about the learner's long showers). Uses relative clauses now and then.",
+  "goals": [
+   "Say one thing that bothers you (Mich stört, dass …)",
+   "Name a second problem",
+   "Describe something with a relative clause (das Geschirr, das …)",
+   "Suggest a rule or a cleaning rota (Ich schlage vor, dass …)",
+   "Ask what Ben thinks of it (Was hältst du davon?)",
+   "Respond to Ben's complaint about you (Tut mir leid, …)",
+   "Agree on a compromise"
+  ],
+  "opener": "Hey! Du hast gesagt, du möchtest mit mir sprechen. Was gibt's?",
+  "useful": [
+   "Mich stört, dass …",
+   "Das ist das Geschirr, das seit drei Tagen in der Küche steht.",
+   "Wir brauchen einen Putzplan.",
+   "Ich schlage vor, dass …",
+   "Was hältst du davon?",
+   "Okay, das ist ein guter Kompromiss.",
+   "Tut mir leid, das wusste ich nicht."
+  ],
+  "lines": [
+   {
+    "de": "Mich stört, dass du nachts laute Musik hörst.",
+    "en": "It bothers me that you play loud music at night.",
+    "frame": "Mich stört, dass …"
+   },
+   {
+    "de": "Das ist das Geschirr, das seit drei Tagen in der Küche steht.",
+    "en": "Those are the dishes that have been in the kitchen for three days."
+   },
+   {
+    "de": "Wir brauchen einen Putzplan.",
+    "en": "We need a cleaning rota."
+   },
+   {
+    "de": "Ich schlage vor, dass du nach zehn Uhr leise bist.",
+    "en": "I suggest that you keep it down after ten o'clock.",
+    "frame": "Ich schlage vor, dass …"
+   },
+   {
+    "de": "Was hältst du davon?",
+    "en": "What do you think of that?"
+   },
+   {
+    "de": "Okay, das ist ein guter Kompromiss.",
+    "en": "Okay, that's a good compromise."
+   },
+   {
+    "de": "Tut mir leid, das wusste ich nicht.",
+    "en": "Sorry, I didn't know that."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You are having a party in your flat on Saturday. Write a note for the noticeboard in the stairwell: tell your neighbours about the party and when it starts and ends, apologise in advance for the noise, invite them, ask them for a small favour (for example, to lend you some chairs), and give a way to contact you.",
+  "task_de": "Sie machen am Samstag eine Party. Schreiben Sie einen Zettel für die Nachbarn im Treppenhaus.",
+  "points": [
+   "Wann ist die Party? (Tag, Uhrzeit)",
+   "Entschuldigung für den Lärm",
+   "Einladung an die Nachbarn",
+   "Eine Bitte an die Nachbarn (z. B. Könnten Sie uns Stühle leihen?)",
+   "Wie kann man Sie erreichen?"
+  ],
+  "min_words": 60
+ },
+ "real": [
+  {
+   "title": "Nachbarschaft",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/nachbarschaft/l-40560093",
+   "minutes": 20,
+   "task": "Watch the neighbour conflict and do the exercises on understanding complaints. Write 3 house rules for quiet hours (Ruhezeit), each with a relative clause (der Nachbar, der ..., die Musik, die ...)."
+  },
+  {
+   "title": "Life in a shared apartment in Germany | Super Easy German (111)",
+   "source": "Super Easy German (Easy German)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=lX-nSnvJ-c0",
+   "minutes": 5,
+   "task": "Watch with German subtitles and list the rules and chores in a WG (Putzplan etc.). Note any adjectives without an article (frische Luft, gutes Klima)."
+  }
+ ]
+}

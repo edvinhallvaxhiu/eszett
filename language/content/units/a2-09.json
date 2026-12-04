@@ -1,0 +1,1084 @@
+{
+ "id": "a2-09",
+ "level": "A2",
+ "title": "Feste und Traditionen",
+ "title_en": "Festivals and traditions",
+ "can_do": [
+  "Say and ask for dates, birthdays and years",
+  "Talk about festivals and customs in Germany and in your country",
+  "Say since when, how long ago, before, after and until when something happens",
+  "Accept or decline an invitation and give good wishes for a celebration"
+ ],
+ "words": [
+  {
+   "de": "das Fest",
+   "en": "festival, celebration; party",
+   "pos": "noun",
+   "ex": "Das Oktoberfest ist das bekannteste Fest in München.",
+   "ex_en": "The Oktoberfest is the best-known festival in Munich.",
+   "plural": "die Feste"
+  },
+  {
+   "de": "der Feiertag",
+   "en": "public holiday",
+   "pos": "noun",
+   "ex": "Der 3. Oktober ist in Deutschland ein Feiertag.",
+   "ex_en": "3 October is a public holiday in Germany.",
+   "plural": "die Feiertage"
+  },
+  {
+   "de": "die Tradition",
+   "en": "tradition",
+   "pos": "noun",
+   "ex": "Diese Tradition ist sehr alt.",
+   "ex_en": "This tradition is very old.",
+   "plural": "die Traditionen"
+  },
+  {
+   "de": "der Brauch",
+   "en": "custom",
+   "pos": "noun",
+   "ex": "Ostereier verstecken ist ein alter Brauch.",
+   "ex_en": "Hiding Easter eggs is an old custom.",
+   "plural": "die Bräuche"
+  },
+  {
+   "de": "der Heiligabend",
+   "en": "Christmas Eve",
+   "pos": "noun",
+   "ex": "An Heiligabend essen wir bei meinen Eltern.",
+   "ex_en": "On Christmas Eve we eat at my parents'.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Einladung",
+   "en": "invitation",
+   "pos": "noun",
+   "ex": "Vielen Dank für die Einladung!",
+   "ex_en": "Thank you very much for the invitation!",
+   "plural": "die Einladungen"
+  },
+  {
+   "de": "der Gast",
+   "en": "guest",
+   "pos": "noun",
+   "ex": "Wir haben zwanzig Gäste eingeladen.",
+   "ex_en": "We've invited twenty guests.",
+   "plural": "die Gäste"
+  },
+  {
+   "de": "die Kerze",
+   "en": "candle",
+   "pos": "noun",
+   "ex": "Am Adventskranz brennen vier Kerzen.",
+   "ex_en": "Four candles are burning on the Advent wreath.",
+   "plural": "die Kerzen"
+  },
+  {
+   "de": "der Weihnachtsbaum",
+   "en": "Christmas tree",
+   "pos": "noun",
+   "ex": "Wir kaufen den Weihnachtsbaum immer eine Woche vor Weihnachten.",
+   "ex_en": "We always buy the Christmas tree a week before Christmas.",
+   "plural": "die Weihnachtsbäume"
+  },
+  {
+   "de": "der Weihnachtsmarkt",
+   "en": "Christmas market",
+   "pos": "noun",
+   "ex": "Auf dem Weihnachtsmarkt trinken wir Glühwein.",
+   "ex_en": "At the Christmas market we drink mulled wine.",
+   "plural": "die Weihnachtsmärkte"
+  },
+  {
+   "de": "das Feuerwerk",
+   "en": "fireworks, firework display",
+   "pos": "noun",
+   "ex": "Um Mitternacht gibt es ein großes Feuerwerk.",
+   "ex_en": "At midnight there's a big firework display.",
+   "plural": "die Feuerwerke"
+  },
+  {
+   "de": "das Osterei",
+   "en": "Easter egg",
+   "pos": "noun",
+   "ex": "Die Kinder suchen im Garten Ostereier.",
+   "ex_en": "The children are looking for Easter eggs in the garden.",
+   "plural": "die Ostereier"
+  },
+  {
+   "de": "der Adventskalender",
+   "en": "Advent calendar",
+   "pos": "noun",
+   "ex": "Jeden Morgen öffnet sie ein Türchen am Adventskalender.",
+   "ex_en": "Every morning she opens a little door on the Advent calendar.",
+   "plural": "die Adventskalender"
+  },
+  {
+   "de": "das Datum",
+   "en": "date (day of the year)",
+   "pos": "noun",
+   "ex": "Welches Datum ist heute?",
+   "ex_en": "What's the date today?",
+   "plural": "die Daten"
+  },
+  {
+   "de": "das Jahrhundert",
+   "en": "century",
+   "pos": "noun",
+   "ex": "Diese Tradition gibt es seit dem 16. Jahrhundert.",
+   "ex_en": "This tradition has existed since the 16th century.",
+   "plural": "die Jahrhunderte"
+  },
+  {
+   "de": "die Ferien (Pl.)",
+   "en": "(school/university) holidays",
+   "pos": "noun",
+   "ex": "In den Ferien fahren wir zu meinen Großeltern.",
+   "ex_en": "In the holidays we go to my grandparents'.",
+   "plural": "–"
+  },
+  {
+   "de": "das Kostüm",
+   "en": "costume, fancy dress",
+   "pos": "noun",
+   "ex": "Was für ein Kostüm trägst du an Karneval?",
+   "ex_en": "What costume are you wearing for carnival?",
+   "plural": "die Kostüme"
+  },
+  {
+   "de": "die Stimmung",
+   "en": "atmosphere, mood",
+   "pos": "noun",
+   "ex": "Die Stimmung auf der Party war super.",
+   "ex_en": "The atmosphere at the party was great.",
+   "plural": "die Stimmungen"
+  },
+  {
+   "de": "die Familienfeier",
+   "en": "family celebration",
+   "pos": "noun",
+   "ex": "Zu unseren Familienfeiern kommen immer über dreißig Leute.",
+   "ex_en": "Over thirty people always come to our family celebrations.",
+   "plural": "die Familienfeiern"
+  },
+  {
+   "de": "der Glückwunsch",
+   "en": "congratulations, good wishes",
+   "pos": "noun",
+   "ex": "Vielen Dank für eure Glückwünsche!",
+   "ex_en": "Thanks a lot for your good wishes!",
+   "plural": "die Glückwünsche"
+  },
+  {
+   "de": "die Überraschung",
+   "en": "surprise",
+   "pos": "noun",
+   "ex": "Die Party ist eine Überraschung für Mama.",
+   "ex_en": "The party is a surprise for Mum.",
+   "plural": "die Überraschungen"
+  },
+  {
+   "de": "die Mitternacht",
+   "en": "midnight",
+   "pos": "noun",
+   "ex": "Um Mitternacht stoßen wir an.",
+   "ex_en": "At midnight we drink a toast.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Karneval",
+   "en": "carnival",
+   "pos": "noun",
+   "ex": "Im Februar oder März feiert man in Köln Karneval.",
+   "ex_en": "In February or March people celebrate carnival in Cologne.",
+   "plural": "die Karnevale"
+  },
+  {
+   "de": "Weihnachten",
+   "en": "Christmas (usually without an article)",
+   "pos": "other",
+   "ex": "Was machst du an Weihnachten?",
+   "ex_en": "What are you doing at Christmas?"
+  },
+  {
+   "de": "Ostern",
+   "en": "Easter (usually without an article)",
+   "pos": "other",
+   "ex": "An Ostern besuchen wir meine Großeltern.",
+   "ex_en": "At Easter we visit my grandparents."
+  },
+  {
+   "de": "Silvester",
+   "en": "New Year's Eve",
+   "pos": "other",
+   "ex": "An Silvester feiern wir mit Freunden.",
+   "ex_en": "On New Year's Eve we celebrate with friends."
+  },
+  {
+   "de": "feiern",
+   "en": "to celebrate; to party",
+   "pos": "verb",
+   "ex": "Wir feiern meinen Geburtstag am Samstag.",
+   "ex_en": "We're celebrating my birthday on Saturday.",
+   "forms": "feiert, feierte, hat gefeiert"
+  },
+  {
+   "de": "einladen (zu + Dat.)",
+   "en": "to invite (to); separable",
+   "pos": "verb",
+   "ex": "Ich lade dich zu meiner Party ein.",
+   "ex_en": "I'm inviting you to my party.",
+   "forms": "lädt ein, lud ein, hat eingeladen"
+  },
+  {
+   "de": "gratulieren + Dat. (zu + Dat.)",
+   "en": "to congratulate (on)",
+   "pos": "verb",
+   "ex": "Wir gratulieren dir zum Geburtstag!",
+   "ex_en": "Happy birthday from us! (lit. We congratulate you on your birthday.)",
+   "forms": "gratuliert, gratulierte, hat gratuliert"
+  },
+  {
+   "de": "schmücken",
+   "en": "to decorate",
+   "pos": "verb",
+   "ex": "Am 24. Dezember schmücken wir den Baum.",
+   "ex_en": "On 24 December we decorate the tree.",
+   "forms": "schmückt, schmückte, hat geschmückt"
+  },
+  {
+   "de": "anzünden",
+   "en": "to light (a candle, a fire); separable",
+   "pos": "verb",
+   "ex": "Kannst du bitte die Kerzen anzünden?",
+   "ex_en": "Can you light the candles, please?",
+   "forms": "zündet an, zündete an, hat angezündet"
+  },
+  {
+   "de": "sich verkleiden (als + Nom.)",
+   "en": "to dress up (as)",
+   "pos": "verb",
+   "ex": "An Karneval verkleidet er sich als Pirat.",
+   "ex_en": "At carnival he dresses up as a pirate.",
+   "forms": "verkleidet sich, verkleidete sich, hat sich verkleidet"
+  },
+  {
+   "de": "dauern",
+   "en": "to last, take (time)",
+   "pos": "verb",
+   "ex": "Das Fest dauert drei Tage.",
+   "ex_en": "The festival lasts three days.",
+   "forms": "dauert, dauerte, hat gedauert"
+  },
+  {
+   "de": "stattfinden",
+   "en": "to take place; separable",
+   "pos": "verb",
+   "ex": "Der Weihnachtsmarkt findet auf dem Marktplatz statt.",
+   "ex_en": "The Christmas market takes place on the market square.",
+   "forms": "findet statt, fand statt, hat stattgefunden"
+  },
+  {
+   "de": "anstoßen (auf + Akk.)",
+   "en": "to drink a toast (to), clink glasses; separable",
+   "pos": "verb",
+   "ex": "Um Mitternacht stoßen alle auf das neue Jahr an.",
+   "ex_en": "At midnight everyone drinks a toast to the new year.",
+   "forms": "stößt an, stieß an, hat angestoßen"
+  },
+  {
+   "de": "verbringen",
+   "en": "to spend (time)",
+   "pos": "verb",
+   "ex": "Wir verbringen Weihnachten bei meinen Eltern.",
+   "ex_en": "We're spending Christmas at my parents'.",
+   "forms": "verbringt, verbrachte, hat verbracht"
+  },
+  {
+   "de": "zusagen",
+   "en": "to accept (an invitation), say yes; separable",
+   "pos": "verb",
+   "ex": "Fast alle Gäste haben schon zugesagt.",
+   "ex_en": "Almost all the guests have already said they're coming.",
+   "forms": "sagt zu, sagte zu, hat zugesagt"
+  },
+  {
+   "de": "sich bedanken (für + Akk.)",
+   "en": "to say thank you (for)",
+   "pos": "verb",
+   "ex": "Ich möchte mich für das schöne Geschenk bedanken.",
+   "ex_en": "I'd like to say thank you for the lovely present.",
+   "forms": "bedankt sich, bedankte sich, hat sich bedankt"
+  },
+  {
+   "de": "verstecken",
+   "en": "to hide",
+   "pos": "verb",
+   "ex": "Der Osterhase versteckt die Eier im Garten.",
+   "ex_en": "The Easter bunny hides the eggs in the garden.",
+   "forms": "versteckt, versteckte, hat versteckt"
+  },
+  {
+   "de": "backen",
+   "en": "to bake",
+   "pos": "verb",
+   "ex": "Im Dezember backen wir Plätzchen.",
+   "ex_en": "In December we bake Christmas biscuits.",
+   "forms": "backt (auch: bäckt), backte, hat gebacken"
+  },
+  {
+   "de": "Frohe Weihnachten!",
+   "en": "Merry Christmas!",
+   "pos": "phrase",
+   "ex": "Frohe Weihnachten und viele Grüße an deine Familie!",
+   "ex_en": "Merry Christmas and best wishes to your family!"
+  },
+  {
+   "de": "Frohe Ostern!",
+   "en": "Happy Easter!",
+   "pos": "phrase",
+   "ex": "Frohe Ostern! Habt ihr schon alle Eier gefunden?",
+   "ex_en": "Happy Easter! Have you found all the eggs yet?"
+  },
+  {
+   "de": "Einen guten Rutsch!",
+   "en": "Happy New Year! (said before midnight on New Year's Eve)",
+   "pos": "phrase",
+   "ex": "Tschüss und einen guten Rutsch ins neue Jahr!",
+   "ex_en": "Bye, and have a good start to the new year!"
+  },
+  {
+   "de": "Frohes neues Jahr!",
+   "en": "Happy New Year! (said from midnight on)",
+   "pos": "phrase",
+   "ex": "Frohes neues Jahr! Alles Gute für 2027!",
+   "ex_en": "Happy New Year! All the best for 2027!"
+  },
+  {
+   "de": "Herzlichen Glückwunsch!",
+   "en": "Congratulations! / Happy birthday!",
+   "pos": "phrase",
+   "ex": "Herzlichen Glückwunsch zum Geburtstag!",
+   "ex_en": "Happy birthday!"
+  },
+  {
+   "de": "Alles Gute!",
+   "en": "All the best!",
+   "pos": "phrase",
+   "ex": "Alles Gute zur Hochzeit!",
+   "ex_en": "All the best for your wedding!"
+  },
+  {
+   "de": "Der Wievielte ist heute?",
+   "en": "What's the date today?",
+   "pos": "phrase",
+   "ex": "Der Wievielte ist heute? — Der zwölfte.",
+   "ex_en": "What's the date today? — The twelfth."
+  },
+  {
+   "de": "der erste, der zweite, der dritte",
+   "en": "the first, the second, the third",
+   "pos": "num",
+   "ex": "Heute ist der erste Dezember.",
+   "ex_en": "Today is the first of December."
+  },
+  {
+   "de": "der vierte … der neunzehnte",
+   "en": "the fourth … the nineteenth",
+   "pos": "num",
+   "ex": "Am vierten Juli fliegen wir nach Hause.",
+   "ex_en": "On the fourth of July we fly home."
+  },
+  {
+   "de": "der siebte, der achte",
+   "en": "the seventh, the eighth",
+   "pos": "num",
+   "ex": "Mein Bruder hat am siebten August Geburtstag.",
+   "ex_en": "My brother's birthday is on the seventh of August."
+  },
+  {
+   "de": "der zwanzigste, der einunddreißigste",
+   "en": "the twentieth, the thirty-first",
+   "pos": "num",
+   "ex": "Silvester ist am einunddreißigsten Dezember.",
+   "ex_en": "New Year's Eve is on the thirty-first of December."
+  },
+  {
+   "de": "seit + Dat.",
+   "en": "since; for (a time that is still going on)",
+   "pos": "prep",
+   "ex": "Ich lerne seit zwei Jahren Deutsch.",
+   "ex_en": "I've been learning German for two years."
+  },
+  {
+   "de": "vor + Dat.",
+   "en": "ago; before",
+   "pos": "prep",
+   "ex": "Vor drei Wochen war Ostern.",
+   "ex_en": "Easter was three weeks ago."
+  },
+  {
+   "de": "nach + Dat.",
+   "en": "after",
+   "pos": "prep",
+   "ex": "Nach dem Essen gibt es die Geschenke.",
+   "ex_en": "After the meal there are the presents."
+  },
+  {
+   "de": "während + Gen.",
+   "en": "during",
+   "pos": "prep",
+   "ex": "Während der Feiertage sind die Geschäfte geschlossen.",
+   "ex_en": "During the holidays the shops are closed."
+  },
+  {
+   "de": "bis",
+   "en": "until, till; by",
+   "pos": "prep",
+   "ex": "Der Markt ist bis 21 Uhr geöffnet.",
+   "ex_en": "The market is open until 9 p.m."
+  },
+  {
+   "de": "der Markt",
+   "en": "market",
+   "pos": "noun",
+   "plural": "die Märkte",
+   "ex": "Am Samstag gehe ich auf den Markt.",
+   "ex_en": "On Saturday I'm going to the market."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "ordinalzahlen-datum",
+   "title": "Ordinalzahlen und Datum",
+   "explain": "Ordinal numbers (*first, second, third …*) are what you need for dates, birthdays, floors and rankings. In writing, German marks an ordinal with a **full stop** after the number: *der 3. Mai* is read *der dritte Mai*.\n\n**Forming them**\n\n| | rule | examples |\n|---|---|---|\n| 1–19 | number + **-te** | zwei**te**, vier**te**, fünf**te**, zwölf**te**, neunzehn**te** |\n| irregular | learn by heart | **erste**, **dritte**, **siebte**, **achte** (only one *t*) |\n| 20 and up | number + **-ste** | zwanzig**ste**, einundzwanzig**ste**, dreißig**ste** |\n\n**Endings.** Ordinals behave like adjectives, so they take endings. For dates you need just two:\n\n| question | answer | ending |\n|---|---|---|\n| Der Wievielte ist heute? / Welches Datum ist heute? | Heute ist **der** dritt**e** Oktober. | der + **-e** |\n| Wann …? / Am Wievielten …? | **Am** dritt**en** Oktober. | am + **-en** |\n| from … to … | **vom** erst**en** **bis zum** fünft**en** Mai | vom / zum + **-en** |\n\nIn speech the month is often a number too: *der dritte Zehnte* (3.10.). In a letter the date at the top is *Berlin, 3. Oktober 2026* or *Berlin, den 3. Oktober 2026*.\n\n**Years.** Up to 1999, count in hundreds: 1989 = *neunzehnhundertneunundachtzig*. From 2000: *zweitausendsechsundzwanzig*. Say the year on its own or with *im Jahr*: *Ich bin 1995 geboren* / *im Jahr 1995* — never ~~in 1995~~.\n\n- *Heute ist **der erste** Mai.* — Today is the first of May.\n- *Ich habe **am zwölften** Juni Geburtstag.* — My birthday is on the twelfth of June.\n- *Der Markt ist **vom 25. November bis zum 23. Dezember** geöffnet.* — read: *vom fünfundzwanzigsten … bis zum dreiundzwanzigsten*.\n- *Mein Opa ist **1952** geboren.* — My grandpa was born in 1952.\n\n**How to build it:** (1) Is it *what date?* (→ *der … -e*) or *when?* (→ *am … -en*)? (2) Form the ordinal: up to 19 *-te*, from 20 *-ste*, and watch the irregular ones. (3) Add the ending, then the month.\n\n**Pitfall 1:** the ending changes after *am*: *Heute ist der zweit**e** Mai*, but *Wir kommen **am** zweit**en** Mai.*\n\n**Pitfall 2:** English *in 2020* is ~~in 2020~~ in German. Say *2020* or *im Jahr 2020*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Heute ist der ___ Mai. (1.)",
+     "answers": [
+      "erste"
+     ],
+     "en": "Today is the first of May."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mein Geburtstag ist am ___ Juni. (3.)",
+     "answers": [
+      "dritten"
+     ],
+     "en": "My birthday is on the third of June."
+    },
+    {
+     "type": "gap",
+     "prompt": "Heute ist der ___ März. (7.)",
+     "answers": [
+      "siebte"
+     ],
+     "en": "Today is the seventh of March."
+    },
+    {
+     "type": "gap",
+     "prompt": "An Heiligabend, am ___ Dezember, schmücken wir den Baum. (24.)",
+     "answers": [
+      "vierundzwanzigsten"
+     ],
+     "en": "On Christmas Eve, on the 24th of December, we decorate the tree."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Kurs dauert vom ___ bis zum ___ April. (2., 9.)",
+     "answers": [
+      "zweiten | neunten"
+     ],
+     "en": "The course runs from the 2nd to the 9th of April."
+    },
+    {
+     "type": "gap",
+     "prompt": "Heute ist der ___ Oktober. (20.)",
+     "answers": [
+      "zwanzigste"
+     ],
+     "en": "Today is the twentieth of October."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wann ist Silvester?",
+     "options": [
+      "Am einunddreißigste Dezember.",
+      "Am einunddreißigsten Dezember.",
+      "Der einunddreißigste Dezember."
+     ],
+     "answer": 1,
+     "explain": "*Wann?* is answered with *am* + ordinal + **-en**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Wievielte ist heute?",
+     "options": [
+      "Heute ist der achte Juli.",
+      "Heute ist am achten Juli.",
+      "Heute ist der achtte Juli."
+     ],
+     "answer": 0,
+     "explain": "*Heute ist der* + ordinal + **-e**. *acht* + *-te* is written *achte*, with one *t*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich bin ___ geboren.",
+     "options": [
+      "in 1995",
+      "1995",
+      "am 1995"
+     ],
+     "answer": 1,
+     "explain": "Years stand on their own (or with *im Jahr*), never with *in* or *am*."
+    },
+    {
+     "type": "choice",
+     "prompt": "How do you say the year 2026?",
+     "options": [
+      "zwanzigsechsundzwanzig",
+      "zweitausendsechsundzwanzig",
+      "zwanzighundertsechsundzwanzig"
+     ],
+     "answer": 1,
+     "explain": "From 2000 on, German counts in thousands: *zweitausend…*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Write the date in words: Heute ist der 12.8.",
+     "answers": [
+      "Heute ist der zwölfte August.",
+      "Heute ist der zwölfte Achte.",
+      "Heute ist der zwölfte achte."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Answer in words: Wann hast du Geburtstag? (15.3.)",
+     "answers": [
+      "Am fünfzehnten März.",
+      "Ich habe am fünfzehnten März Geburtstag.",
+      "Am fünfzehnten Dritten.",
+      "Mein Geburtstag ist am fünfzehnten März."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Oktober",
+      "in",
+      "Feiertag",
+      ".",
+      "Deutschland",
+      "Am",
+      "dritten",
+      "ist",
+      "ein"
+     ],
+     "answers": [
+      "Am dritten Oktober ist in Deutschland ein Feiertag.",
+      "In Deutschland ist am dritten Oktober ein Feiertag."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "My birthday is on the second of May.",
+     "answers": [
+      "Mein Geburtstag ist am zweiten Mai.",
+      "Ich habe am zweiten Mai Geburtstag.",
+      "Mein Geburtstag ist am 2. Mai.",
+      "Ich habe am 2. Mai Geburtstag."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Today is the first of January.",
+     "answers": [
+      "Heute ist der erste Januar.",
+      "Heute ist der 1. Januar."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I sent the file on the fifth of March.",
+     "answers": [
+      "Ich habe die Datei am fünften März geschickt.",
+      "Am fünften März habe ich die Datei geschickt.",
+      "Ich habe die Datei am 5. März geschickt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Am ___ Mai habe ich das Ladegerät gekauft.",
+     "answers": [
+      "dritten"
+     ],
+     "en": "I bought the charger on the third of May.",
+     "hint": "3."
+    }
+   ]
+  },
+  {
+   "id": "temporale-praepositionen",
+   "title": "Temporale Präpositionen: seit, vor, nach, während, bis",
+   "explain": "These five prepositions answer the question **when?** or **how long?** Each one takes a fixed case.\n\n| preposition | case | meaning | example |\n|---|---|---|---|\n| **seit** | Dat. | since; for (started in the past, still going on) | **seit** drei Jahr**en** / **seit dem** Sommer |\n| **vor** | Dat. | ago; before | **vor** zwei Woch**en** / **vor dem** Essen |\n| **nach** | Dat. | after | **nach der** Arbeit / **nach dem** Fest |\n| **während** | Gen. | during | **während der** Feiertage / **während der** Woche |\n| **bis** | – | until, till; by | **bis** Montag / **bis** 18 Uhr / **bis zum** Wochenende |\n\n**Notes:**\n- **seit** describes something that began in the past and is **still true now**, so German uses the **present tense**: *Ich wohne seit 2020 in Köln.* = I have lived in Cologne since 2020.\n- **vor** + a period of time = *ago*, and it comes **before** the time: *vor drei Tagen* = three days ago.\n- After these dative prepositions, plural nouns add **-n**: *Jahre → seit zwei Jahr**en***, *Tage → vor drei Tag**en***. (*Wochen, Stunden* already end in *-n*.)\n- **während** takes the genitive, which you'll learn properly at B1. For now, use it with feminine and plural nouns, where the article is simply **der**: *während der Arbeit, während der Ferien*. Learn *während des Essens* (during the meal) as a set phrase.\n- **bis** stands alone before times, days, dates and years: *bis Freitag, bis 20 Uhr, bis 2030*. With an article you need *zu*: ***bis zum** Abend, **bis zur** Hochzeit*.\n\n- *Wir feiern **seit** zehn Jahr**en** zusammen Silvester.* — We've been celebrating New Year's Eve together for ten years.\n- *Ostern war **vor** einer Woche.* — Easter was a week ago.\n- ***Nach dem** Essen gibt es Geschenke.* — After the meal there are presents.\n- ***Während der** Feiertage sind die Geschäfte zu.* — During the holidays the shops are closed.\n- *Der Weihnachtsmarkt ist **bis zum** 23. Dezember geöffnet.* — The Christmas market is open until 23 December.\n\n**How to build it:** (1) Choose the meaning: since/for, ago/before, after, during, until. (2) Use the right case for the article (dative for *seit, vor, nach*). (3) With *seit*, keep the verb in the present tense.\n\n**Pitfall 1:** *I have been living here for three years* is ~~Ich habe hier für drei Jahre gewohnt~~. Say ***Ich wohne seit drei Jahren hier.*** The present tense plus *seit*.\n\n**Pitfall 2:** *two weeks ago* is ~~zwei Wochen vor~~. The preposition comes first: ***vor zwei Wochen***.\n\n**More time words.**\n\n| word | meaning | example |\n|---|---|---|\n| **ab** | from … on (starting then) | **Ab** Montag arbeite ich wieder. / **ab** 18 Uhr |\n| **von … an** | from … onwards | **Vom** ersten Mai **an** habe ich Urlaub. |\n| **für** + Akk. | for (a planned length of time) | Wir fahren **für** zwei Wochen nach Izmir. |\n| **über** + number | more than | Wir haben **über** 20 Minuten gewartet. |\n| **zu** | at (festivals, occasions, meals) | **zu** Weihnachten, **zum** Geburtstag, **zum** Frühstück |\n\n**für or seit?** *für* looks ahead at a planned time; *seit* started in the past and is still going on. *Ich bleibe **für** zwei Wochen* – but *Ich bin **seit** zwei Wochen hier.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich lerne ___ zwei Jahren Deutsch.",
+     "answers": [
+      "seit"
+     ],
+     "en": "I've been learning German for two years."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ drei Tagen war Ostern.",
+     "answers": [
+      "Vor"
+     ],
+     "en": "Easter was three days ago."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ dem Essen machen wir einen Spaziergang.",
+     "answers": [
+      "Nach"
+     ],
+     "en": "After the meal we go for a walk."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Weihnachtsmarkt ist ___ zum 23. Dezember geöffnet.",
+     "answers": [
+      "bis"
+     ],
+     "en": "The Christmas market is open until 23 December."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ der Feiertage sind viele Geschäfte geschlossen.",
+     "answers": [
+      "Während"
+     ],
+     "en": "During the holidays many shops are closed."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir wohnen seit fünf ___ in Köln. (Jahr)",
+     "answers": [
+      "Jahren"
+     ],
+     "en": "We've been living in Cologne for five years."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Party beginnt erst nach ___ Arbeit. (die)",
+     "answers": [
+      "der"
+     ],
+     "en": "The party only starts after work."
+    },
+    {
+     "type": "choice",
+     "prompt": "I've been living here for three years.",
+     "options": [
+      "Ich wohne seit drei Jahren hier.",
+      "Ich habe seit drei Jahren hier gewohnt.",
+      "Ich wohne für drei Jahre hier."
+     ],
+     "answer": 0,
+     "explain": "Something that started in the past and is still true: **seit** + present tense."
+    },
+    {
+     "type": "choice",
+     "prompt": "two weeks ago",
+     "options": [
+      "vor zwei Wochen",
+      "zwei Wochen vor",
+      "seit zwei Wochen"
+     ],
+     "answer": 0,
+     "explain": "*ago* = **vor**, and it comes before the time."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wie lange bleibt ihr? — ___ Sonntag.",
+     "options": [
+      "Bis",
+      "Seit",
+      "Vor"
+     ],
+     "answer": 0,
+     "explain": "*until Sunday* = **bis** Sonntag."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ des Essens klingelt das Telefon.",
+     "options": [
+      "Während",
+      "Seit",
+      "Bis"
+     ],
+     "answer": 0,
+     "explain": "*during the meal* = **während** des Essens."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use seit: Ich bin 2020 nach Berlin gezogen und wohne immer noch dort.",
+     "answers": [
+      "Ich wohne seit 2020 in Berlin.",
+      "Seit 2020 wohne ich in Berlin.",
+      "Ich wohne seit 2020 dort.",
+      "Seit 2020 wohne ich dort."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Say it with vor: Ostern war letzte Woche. (eine Woche)",
+     "answers": [
+      "Ostern war vor einer Woche.",
+      "Vor einer Woche war Ostern."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "in",
+      "sie",
+      "den",
+      ".",
+      "Nach",
+      "fahren",
+      "Hochzeit",
+      "der",
+      "Urlaub"
+     ],
+     "answers": [
+      "Nach der Hochzeit fahren sie in den Urlaub.",
+      "Sie fahren nach der Hochzeit in den Urlaub."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I've been waiting for an hour.",
+     "answers": [
+      "Ich warte seit einer Stunde.",
+      "Ich warte schon seit einer Stunde.",
+      "Seit einer Stunde warte ich.",
+      "Ich warte schon eine Stunde.",
+      "Seit einer Stunde warte ich schon."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We're celebrating until midnight.",
+     "answers": [
+      "Wir feiern bis Mitternacht.",
+      "Bis Mitternacht feiern wir."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Nächste Woche fange ich an: ___ Montag arbeite ich hier.",
+     "answers": [
+      "Ab"
+     ],
+     "hint": "from Monday on"
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir fahren ___ zwei Wochen ans Meer.",
+     "answers": [
+      "für"
+     ],
+     "hint": "a planned length of time"
+    },
+    {
+     "type": "gap",
+     "prompt": "Vom ersten Mai ___ habe ich einen neuen Job.",
+     "answers": [
+      "an"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Weihnachten fahren wir zu meinen Eltern.",
+     "answers": [
+      "Zu",
+      "An"
+     ],
+     "hint": "at Christmas"
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Bus kommt nicht. Ich warte schon ___ 20 Minuten.",
+     "options": [
+      "über",
+      "für",
+      "um"
+     ],
+     "answer": 0,
+     "explain": "*über* + number = more than. *für* would be a planned time, and *um* gives a clock time."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ einer Woche funktioniert mein Passwort nicht mehr.",
+     "answers": [
+      "Seit"
+     ],
+     "en": "My password hasn't worked for a week."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich lese die Zeitschrift ___ dem Frühstück.",
+     "answers": [
+      "nach"
+     ],
+     "en": "I read the magazine after breakfast."
+    },
+    {
+     "type": "choice",
+     "prompt": "Den Anhang habe ich ___ drei Tagen geschickt.",
+     "options": [
+      "vor",
+      "seit",
+      "nach"
+     ],
+     "answer": 0,
+     "explain": "*vor* + dative = *ago*: a finished action in the past."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Weihnachten bei Paul",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Paul",
+    "de": "Ayşe, was machst du eigentlich während der Feiertage? Bleibst du in Hamburg?",
+    "en": "Ayşe, what are you actually doing over the holidays? Are you staying in Hamburg?"
+   },
+   {
+    "who": "Ayşe",
+    "de": "Ja. Ich fliege erst nach Silvester zu meiner Familie nach Izmir, am dritten Januar.",
+    "en": "Yes. I'm only flying to my family in Izmir after New Year's Eve, on the third of January."
+   },
+   {
+    "who": "Paul",
+    "de": "Dann komm doch am vierundzwanzigsten zu uns! Wir feiern Heiligabend immer bei meinen Eltern.",
+    "en": "Then come to us on the twenty-fourth! We always celebrate Christmas Eve at my parents'."
+   },
+   {
+    "who": "Ayşe",
+    "de": "Gern, danke für die Einladung! Wie feiert ihr denn?",
+    "en": "I'd love to, thanks for the invitation! So how do you celebrate?"
+   },
+   {
+    "who": "Paul",
+    "de": "Am Nachmittag schmücken wir den Weihnachtsbaum. Nach dem Essen gibt es die Geschenke.",
+    "en": "In the afternoon we decorate the Christmas tree. After the meal there are the presents."
+   },
+   {
+    "who": "Ayşe",
+    "de": "Und wann beginnt das Essen?",
+    "en": "And when does the meal start?"
+   },
+   {
+    "who": "Paul",
+    "de": "So um sechs Uhr. Meine Mutter kocht seit Jahren das gleiche Essen: Kartoffelsalat mit Würstchen.",
+    "en": "At about six. For years my mother has been cooking the same meal: potato salad with sausages."
+   },
+   {
+    "who": "Ayşe",
+    "de": "Wirklich? Kein großes Festessen?",
+    "en": "Really? No big festive dinner?"
+   },
+   {
+    "who": "Paul",
+    "de": "Nein, das gibt es erst am fünfundzwanzigsten, am ersten Weihnachtsfeiertag. Da essen wir Gans. Meine Eltern haben übrigens kein WLAN.",
+    "en": "No, that's only on the twenty-fifth, Christmas Day. Then we eat goose. By the way, my parents have no Wi-Fi."
+   },
+   {
+    "who": "Ayşe",
+    "de": "Bei uns ist Weihnachten kein Fest, aber Silvester feiern wir sehr groß.",
+    "en": "Christmas isn't a festival for us, but we celebrate New Year's Eve in a big way."
+   },
+   {
+    "who": "Paul",
+    "de": "Hier auch! Um Mitternacht stoßen alle mit Sekt an, und dann gibt es Feuerwerk.",
+    "en": "Here too! At midnight everyone drinks a toast with sparkling wine, and then there are fireworks."
+   },
+   {
+    "who": "Ayşe",
+    "de": "Und was sagt man?",
+    "en": "And what do you say?"
+   },
+   {
+    "who": "Paul",
+    "de": "Vor Mitternacht sagt man „Guten Rutsch!“ und danach „Frohes neues Jahr!“.",
+    "en": "Before midnight you say 'Guten Rutsch!' and after it 'Frohes neues Jahr!'."
+   },
+   {
+    "who": "Ayşe",
+    "de": "Das merke ich mir. Soll ich am vierundzwanzigsten etwas mitbringen?",
+    "en": "I'll remember that. Shall I bring something on the twenty-fourth?"
+   },
+   {
+    "who": "Paul",
+    "de": "Vielleicht Plätzchen? Meine Oma backt seit dem ersten Dezember jeden Tag, aber man hat nie genug Plätzchen.",
+    "en": "Maybe Christmas biscuits? My grandma has been baking every day since the first of December, but you never have enough biscuits."
+   },
+   {
+    "who": "Ayşe",
+    "de": "Super, ich backe welche! Bis zum vierundzwanzigsten habe ich noch genug Zeit. Wenn du Fragen hast, sprich mir einfach auf die Mailbox oder schick eine Sprachnachricht.",
+    "en": "Great, I'll bake some! I've still got enough time until the twenty-fourth. If you have any questions, just leave me a message on my voicemail or send a voice message."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wann fliegt Ayşe zu ihrer Familie?",
+    "options": [
+     "am dritten Januar",
+     "am vierundzwanzigsten Dezember",
+     "vor Silvester"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was macht Pauls Familie am Nachmittag an Heiligabend?",
+    "options": [
+     "Sie schmückt den Weihnachtsbaum.",
+     "Sie isst Gans.",
+     "Sie backt Plätzchen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was gibt es an Heiligabend zu essen?",
+    "options": [
+     "Gans",
+     "Kartoffelsalat mit Würstchen",
+     "nur Plätzchen"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was sagt man nach Mitternacht an Silvester?",
+    "options": [
+     "Guten Rutsch!",
+     "Frohes neues Jahr!",
+     "Frohe Weihnachten!"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Pauls Oma backt seit dem ___ Dezember jeden Tag.",
+    "answers": [
+     "ersten",
+     "1."
+    ]
+   }
+  ]
+ },
+ "speak": {
+  "title": "Feste bei uns und bei euch",
+  "setting_en": "It's early November. Your German friend Mia from Cologne tells you about carnival, and wants to hear about an important festival or holiday from your country. Tell her when it is, how long it lasts, and what people do before, during and after it.",
+  "role": "Mia, 28, from Cologne, cheerful and curious, loves festivals. Uses 'du'. Speaks simple A2 German with dates and time prepositions (am elften Elften, seit, vor, nach, bis), asks follow-up questions like 'Seit wann …?', 'Was macht ihr nach dem Essen?', and explains a German custom when asked.",
+  "goals": [
+   "Name a festival from your country (Bei uns feiert man …)",
+   "Say when it is (am einundzwanzigsten März …)",
+   "Say how long it lasts (Es dauert …)",
+   "Say what you do before the festival (Vor dem Fest …)",
+   "Say what happens during or after it (während, nach)",
+   "Ask Mia about a German festival or custom",
+   "Wish Mia a good carnival (Viel Spaß …)"
+  ],
+  "opener": "Hey! Bald ist der elfte Elfte – da beginnt bei uns in Köln der Karneval! Gibt es bei dir zu Hause auch so ein großes Fest?",
+  "useful": [
+   "Bei uns feiert man …",
+   "Das Fest ist am … (z. B. am einundzwanzigsten März).",
+   "Es dauert … Tage.",
+   "Vor dem Fest putzen / kochen / kaufen wir …",
+   "Nach dem Essen …",
+   "Während der Feiertage …",
+   "Verkleidest du dich auch?",
+   "Seit wann gibt es diese Tradition?"
+  ],
+  "lines": [
+   {
+    "de": "Bei uns feiert man das Frühlingsfest.",
+    "en": "Back home we celebrate the spring festival.",
+    "frame": "Bei uns feiert man …"
+   },
+   {
+    "de": "Das Fest ist am einundzwanzigsten März.",
+    "en": "The festival is on the twenty-first of March.",
+    "frame": "Das Fest ist am …"
+   },
+   {
+    "de": "Es dauert drei Tage.",
+    "en": "It lasts three days.",
+    "frame": "Es dauert … Tage."
+   },
+   {
+    "de": "Vor dem Fest putzen wir das ganze Haus.",
+    "en": "Before the festival we clean the whole house."
+   },
+   {
+    "de": "Nach dem Essen besuchen wir unsere Verwandten.",
+    "en": "After the meal we visit our relatives."
+   },
+   {
+    "de": "Während der Feiertage arbeitet fast niemand.",
+    "en": "Hardly anyone works during the holidays."
+   },
+   {
+    "de": "Verkleidest du dich auch?",
+    "en": "Do you dress up too?"
+   },
+   {
+    "de": "Seit wann gibt es diese Tradition?",
+    "en": "How long has this tradition existed?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Your friend Julia has invited you to her wedding on 14 June. Write her an e-mail: thank her for the invitation, say whether you can come, ask what she would like as a present, and ask about the time and place of the party.",
+  "task_de": "Ihre Freundin Julia heiratet am 14. Juni und hat Sie eingeladen. Schreiben Sie ihr eine E-Mail.",
+  "points": [
+   "Dank für die Einladung",
+   "Kommen Sie? (Datum nennen)",
+   "Frage nach einem Geschenk",
+   "Frage nach Uhrzeit und Ort der Feier"
+  ],
+  "min_words": 50
+ },
+ "real": [
+  {
+   "title": "Lebenslinien",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/lebenslinien/l-40553076",
+   "minutes": 20,
+   "task": "Watch, then do the exercises on vor and seit with time expressions. Write your own short timeline with dates and years (am 3. Mai 1995, seit zwei Jahren, vor einem Monat)."
+  },
+  {
+   "title": "All You Need to Know About Birthdays in Germany | Super Easy German 222",
+   "source": "Super Easy German (Easy German)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=U2Sc2UQmyq0",
+   "minutes": 15,
+   "task": "Watch with German subtitles. Note birthday customs and every date said aloud (am ersten, zum dreißigsten). Then say your own birthday and those of 3 family members out loud."
+  }
+ ]
+}

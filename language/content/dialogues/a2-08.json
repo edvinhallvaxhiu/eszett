@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a2-08",
+ "title": "Beim Kundenservice",
+ "setting_en": "Your home internet has stopped working. You call your internet provider's customer hotline. You want to find out what the problem is, whether a technician can come, when, and whether it costs anything.",
+ "role": "Thomas Brandt, a hotline employee, about 35, very polite and patient. Uses 'Sie'. Speaks clear A2 German with polite forms (Könnten Sie …? Würden Sie …?). Asks for the customer number or name and address, suggests restarting the router, then offers a technician appointment.",
+ "opener": "Guten Tag, Kundenservice, Sie sprechen mit Thomas Brandt. Was kann ich für Sie tun?",
+ "beats": [
+  {
+   "partner": "Answers the phone, says his name and asks what he can do.",
+   "task": "Say that your internet hasn't worked since yesterday.",
+   "guide": "Good afternoon. My internet hasn't been working since yesterday.",
+   "model": "Guten Tag. Mein Internet funktioniert seit gestern nicht mehr."
+  },
+  {
+   "partner": "Says he's sorry and asks for their customer number or their name and address.",
+   "task": "Give your name and address.",
+   "guide": "My name is … My address is …",
+   "model": "Mein Name ist … Meine Adresse ist …"
+  },
+  {
+   "partner": "Finds the contract and asks whether they have already restarted the router.",
+   "task": "Say you restarted it and don't know if it's broken.",
+   "guide": "Yes, I've already restarted the router. I don't know whether it's broken.",
+   "model": "Ja, ich habe den Router schon neu gestartet. Ich weiß nicht, ob er kaputt ist."
+  },
+  {
+   "partner": "Checks the line and says he can't fix the problem from there.",
+   "task": "Ask politely whether he could send a technician.",
+   "guide": "Could you send me a technician, please?",
+   "model": "Könnten Sie mir bitte einen Techniker schicken?"
+  },
+  {
+   "partner": "Says yes, a technician can come this week.",
+   "task": "Ask when the technician can come.",
+   "guide": "Can you tell me when the technician can come?",
+   "model": "Können Sie mir sagen, wann der Techniker kommen kann?"
+  },
+  {
+   "partner": "Offers Thursday morning between 8 and 12 or Friday afternoon between 2 and 6.",
+   "task": "Choose a time that suits you and say why.",
+   "guide": "Friday afternoon would be good. I have to work in the mornings.",
+   "model": "Freitagnachmittag wäre gut. Vormittags muss ich arbeiten."
+  },
+  {
+   "partner": "Books the appointment for Friday afternoon and asks if there's anything else.",
+   "task": "Ask whether the technician's visit costs anything.",
+   "guide": "Yes, I'd like to know whether that costs anything.",
+   "model": "Ja, ich möchte wissen, ob das etwas kostet."
+  },
+  {
+   "partner": "Says it's free, then gives a long reference number very quickly.",
+   "task": "Ask him politely to repeat the number.",
+   "guide": "Sorry, would you repeat the number, please?",
+   "model": "Entschuldigung, würden Sie die Nummer bitte wiederholen?"
+  },
+  {
+   "partner": "Repeats the number slowly and asks whether he can do anything else.",
+   "task": "Ask for a confirmation by e-mail and thank him.",
+   "guide": "Yes, I'd like a confirmation by e-mail. Thank you very much!",
+   "model": "Ja, ich hätte gern eine Bestätigung per E-Mail. Vielen Dank!"
+  }
+ ]
+}

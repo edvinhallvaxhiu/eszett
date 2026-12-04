@@ -1,0 +1,58 @@
+<!--card {"id": "um-zu-or-damit", "title": "um … zu or damit", "level": "A2", "summary": "To give a purpose, use um … zu when both parts have the same subject, and damit when the subjects differ.", "points": ["a2-12/finale-saetze-um-zu-damit"]} -->
+<style>
+  .uz-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .uz-col { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 12px; background: var(--surface-2); min-width: 0; }
+  .uz-subj { padding: 0 4px; border-radius: 5px; font-weight: 650; background: var(--nom-soft); color: var(--nom); }
+  .uz-word { color: var(--accent); font-weight: 650; }
+  .uz-join { font-size: 13px; font-weight: 650; color: var(--accent); }
+  .uz-note { font-size: 13px; color: var(--text-2); }
+</style>
+<p class="ex-idea">Look at the subject of each part. <b>Same subject: um … zu.</b> <b>Different subjects: damit.</b></p>
+<div class="uz-pairs">
+  <div class="uz-col">
+    <span class="ex-label">Same subject</span>
+    <span class="de" data-say="Ich koche heute. Ich will Geld sparen."><span class="uz-subj">Ich</span> koche heute.<br><span class="uz-subj">Ich</span> will Geld sparen.</span>
+    <span class="en">I'm cooking today. I want to save money.</span>
+    <span class="uz-join">↓ um … zu</span>
+    <span class="de" data-say="Ich koche heute, um Geld zu sparen."><span class="uz-subj">Ich</span> koche heute, <span class="uz-word">um</span> Geld <span class="uz-word">zu sparen</span>.</span>
+    <span class="en">I'm cooking today to save money.</span>
+    <span class="uz-note">The second subject goes, and so does <span class="de">will</span>. <span class="de">zu</span> + infinitive goes last.</span>
+  </div>
+  <div class="uz-col">
+    <span class="ex-label">Different subjects</span>
+    <span class="de" data-say="Ich koche heute. Du kannst lernen."><span class="uz-subj">Ich</span> koche heute.<br><span class="uz-subj">Du</span> kannst lernen.</span>
+    <span class="en">I'm cooking today. You can study.</span>
+    <span class="uz-join">↓ damit</span>
+    <span class="de" data-say="Ich koche heute, damit du lernen kannst."><span class="uz-subj">Ich</span> koche heute, <span class="uz-word">damit</span> <span class="uz-subj">du</span> lernen <span class="uz-word">kannst</span>.</span>
+    <span class="en">I'm cooking today so that you can study.</span>
+    <span class="uz-note">The second subject stays. The verb goes last.</span>
+  </div>
+</div>
+<p class="ex-pitfall">English can say "for you to study". But um … zu has no place for a new subject. <s class="de">um du lernen kannst</s> is wrong. Say <span class="de">damit du lernen kannst</span>.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">I'm going to the market to buy fruit.</span><span class="ex-a de">Ich gehe zum Markt, um Obst zu kaufen.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">I'm buying a cake so that the guests can eat something.</span><span class="ex-a de">Ich kaufe einen Kuchen, damit die Gäste etwas essen können.</span></button>
+</div>
+<!--exercises [
+{"type": "choice", "prompt": "Ich nehme den Bus, ___ pünktlich zu sein.", "options": ["um", "damit", "für"], "answer": 0, "explain": "One subject (*ich*) and *zu* + infinitive at the end: **um … zu**."},
+{"type": "choice", "prompt": "Ich schließe das Fenster, ___ das Baby schlafen kann.", "options": ["um", "damit", "für"], "answer": 1, "explain": "Two subjects (*ich* / *das Baby*) and a conjugated verb at the end: **damit**."},
+{"type": "gap", "prompt": "Er geht in den Supermarkt, ___ Milch zu kaufen.", "answers": ["um"], "en": "He's going to the supermarket to buy milk."},
+{"type": "gap", "prompt": "Ich schreibe dir die Adresse auf, ___ du das Hotel findest.", "answers": ["damit"], "en": "I'll write down the address for you so that you find the hotel.", "explain": "The new subject *du* stays, so it has to be *damit*."},
+{"type": "gap", "prompt": "Sie geht in die Küche, um Kaffee ___. (kochen)", "answers": ["zu kochen"], "en": "She's going to the kitchen to make coffee."},
+{"type": "gap", "prompt": "Ich gehe zum Bahnhof, um meine Schwester ___. (abholen)", "answers": ["abzuholen"], "en": "I'm going to the station to pick up my sister.", "explain": "With a separable verb, *zu* goes between the prefix and the verb, as one word."},
+{"type": "gap", "prompt": "Mein Vater kauft ein Fahrrad, damit meine Schwester zur Schule fahren ___. (können)", "answers": ["kann"], "en": "My father is buying a bike so that my sister can ride to school.", "explain": "After *damit* the conjugated verb goes last, and it agrees with the new subject *meine Schwester*."},
+{"type": "gap", "prompt": "Ich bleibe heute zu Hause, ___ die Wohnung ___ putzen.", "answers": ["um | zu"], "en": "I'm staying at home today to clean the flat."},
+{"type": "choice", "prompt": "Der Lehrer erklärt es noch einmal, ___.", "options": ["damit wir es verstehen", "um wir es verstehen", "damit wir verstehen es"], "answer": 0, "explain": "The subject changes to *wir*, so *damit*, and the verb goes last. *um* can't take a new subject."},
+{"type": "choice", "prompt": "Anna trinkt viel Wasser, ___.", "options": ["um sie bleibt gesund", "um gesund zu bleiben", "damit gesund bleiben"], "answer": 1, "explain": "Anna does both, so *um … zu*: no second subject, and *zu* + infinitive last."},
+{"type": "choice", "prompt": "I'm helping you so that you're finished sooner.", "options": ["Ich helfe dir, um du schneller fertig bist.", "Ich helfe dir, damit du schneller fertig bist.", "Ich helfe dir, um schneller fertig zu sein."], "answer": 1, "explain": "You are the one who finishes, so the subject changes: *damit du*. The third sentence is good German, but it means that I finish sooner."},
+{"type": "order", "words": ["laufen", "um", "geht", ",", "Park", "zu", "Sie", ".", "den", "in"], "answers": ["Sie geht in den Park, um zu laufen.", "Sie geht, um zu laufen, in den Park."]},
+{"type": "order", "words": ["kann", "die", "damit", "Ich", ".", "leiser", "Bruder", ",", "arbeiten", "mache", "mein", "Musik"], "answers": ["Ich mache die Musik leiser, damit mein Bruder arbeiten kann.", "Ich mache, damit mein Bruder arbeiten kann, die Musik leiser.", "Ich mache die Musik, damit mein Bruder arbeiten kann, leiser."]},
+{"type": "order", "words": ["zu", "Schirm", "nicht", "Er", ",", "mit", "werden", "einen", "um", ".", "nass", "nimmt"], "answers": ["Er nimmt einen Schirm mit, um nicht nass zu werden.", "Er nimmt, um nicht nass zu werden, einen Schirm mit.", "Er nimmt einen Schirm, um nicht nass zu werden, mit."], "explain": "*nicht* comes before *nass*, and *zu werden* stays at the very end."},
+{"type": "transform", "prompt": "Join with um … zu: Ich gehe in die Apotheke. Ich will Tabletten kaufen.", "answers": ["Ich gehe in die Apotheke, um Tabletten zu kaufen.", "Um Tabletten zu kaufen, gehe ich in die Apotheke."], "explain": "The second subject goes, and so does *will*."},
+{"type": "transform", "prompt": "Join with damit: Ich gebe meinem Sohn Geld. Er kann ein Buch kaufen.", "answers": ["Ich gebe meinem Sohn Geld, damit er ein Buch kaufen kann.", "Ich gebe meinem Sohn Geld, damit er ein Buch kauft.", "Damit er ein Buch kaufen kann, gebe ich meinem Sohn Geld.", "Damit er ein Buch kauft, gebe ich meinem Sohn Geld.", "Damit er sich ein Buch kaufen kann, gebe ich meinem Sohn Geld.", "Damit er sich ein Buch kauft, gebe ich meinem Sohn Geld.", "Ich gebe meinem Sohn Geld, damit er sich ein Buch kaufen kann.", "Ich gebe meinem Sohn Geld, damit er sich ein Buch kauft.", "Ich gebe meinem Sohn Geld, damit mein Sohn ein Buch kaufen kann.", "Ich gebe meinem Sohn Geld, damit mein Sohn ein Buch kauft.", "Damit mein Sohn ein Buch kaufen kann, gebe ich ihm Geld.", "Damit mein Sohn ein Buch kauft, gebe ich ihm Geld.", "Damit mein Sohn sich ein Buch kaufen kann, gebe ich ihm Geld.", "Damit mein Sohn sich ein Buch kauft, gebe ich ihm Geld."]},
+{"type": "transform", "prompt": "Join with um … zu: Ich gehe nach draußen. Ich will meine Mutter anrufen.", "answers": ["Ich gehe nach draußen, um meine Mutter anzurufen.", "Um meine Mutter anzurufen, gehe ich nach draußen."], "explain": "*anrufen* is separable, so *zu* goes inside: *anzurufen*."},
+{"type": "transform", "prompt": "Join with um … zu or damit, whichever fits: Wir essen früh. Die Kinder sollen um acht im Bett sein.", "answers": ["Wir essen früh, damit die Kinder um acht im Bett sind.", "Wir essen früh, damit die Kinder um acht im Bett sein können.", "Damit die Kinder um acht im Bett sind, essen wir früh.", "Damit die Kinder um acht im Bett sein können, essen wir früh."], "explain": "Two subjects (*wir* / *die Kinder*), so *damit*. *damit* already expresses the purpose, so *sollen* doesn't belong in the clause: use *sind* or *sein können*."},
+{"type": "translate", "prompt": "We're going to the lake to swim.", "answers": ["Wir gehen zum See, um zu schwimmen.", "Wir gehen zum See, damit wir schwimmen können.", "Wir gehen an den See, um zu schwimmen.", "Wir gehen an den See, damit wir schwimmen können.", "Wir fahren zum See, um zu schwimmen.", "Wir fahren zum See, damit wir schwimmen können.", "Wir fahren an den See, um zu schwimmen.", "Wir fahren an den See, damit wir schwimmen können.", "Um zu schwimmen, gehen wir zum See.", "Wir gehen zum See, um dort zu schwimmen.", "Wir gehen zum See, um schwimmen zu gehen.", "Wir gehen zum See, um zu baden.", "Um zu baden, gehen wir zum See.", "Um zu schwimmen, gehen wir an den See.", "Wir gehen an den See, um dort zu schwimmen.", "Wir gehen an den See, um schwimmen zu gehen.", "Wir gehen an den See, um zu baden.", "Um zu baden, gehen wir an den See.", "Um zu schwimmen, fahren wir zum See.", "Wir fahren zum See, um dort zu schwimmen.", "Wir fahren zum See, um schwimmen zu gehen.", "Wir fahren zum See, um zu baden.", "Um zu baden, fahren wir zum See.", "Um zu schwimmen, fahren wir an den See.", "Wir fahren an den See, um dort zu schwimmen.", "Wir fahren an den See, um schwimmen zu gehen.", "Wir fahren an den See, um zu baden.", "Um zu baden, fahren wir an den See."], "explain": "Same subject, so *um zu schwimmen* is the simplest choice. *damit wir schwimmen können* is possible, but with one subject *um … zu* is the normal choice. *für* doesn't work here."},
+{"type": "translate", "prompt": "I'm taking the children to my mother so that my wife can work.", "answers": ["Ich bringe die Kinder zu meiner Mutter, damit meine Frau arbeiten kann.", "Ich fahre die Kinder zu meiner Mutter, damit meine Frau arbeiten kann.", "Ich bringe die Kinder zu meiner Mutter, damit meine Frau arbeitet.", "Ich fahre die Kinder zu meiner Mutter, damit meine Frau arbeitet.", "Damit meine Frau arbeiten kann, bringe ich die Kinder zu meiner Mutter.", "Damit meine Frau arbeiten kann, fahre ich die Kinder zu meiner Mutter.", "Damit meine Frau arbeitet, bringe ich die Kinder zu meiner Mutter.", "Damit meine Frau arbeitet, fahre ich die Kinder zu meiner Mutter.", "Ich nehme die Kinder mit zu meiner Mutter, damit meine Frau arbeiten kann.", "Ich nehme die Kinder zu meiner Mutter mit, damit meine Frau arbeiten kann.", "Damit meine Frau arbeiten kann, nehme ich die Kinder mit zu meiner Mutter.", "Damit meine Frau arbeiten kann, nehme ich die Kinder zu meiner Mutter mit."], "explain": "Two subjects (*ich* / *meine Frau*), so it must be *damit*, with the verb last."}
+] -->

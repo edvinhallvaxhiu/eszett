@@ -1,0 +1,1160 @@
+{
+ "id": "a2-04",
+ "level": "A2",
+ "title": "Einkaufen und Konsum",
+ "title_en": "Shopping and consumption",
+ "can_do": [
+  "Compare products by price, quality and size",
+  "Say which product is the best, the cheapest or the most practical",
+  "Describe products with adjectives after the definite article (der neue Laptop)",
+  "Return or exchange a faulty product in a shop",
+  "Talk about how and where you like to shop",
+  "Write a short complaint e-mail to an online shop"
+ ],
+ "words": [
+  {
+   "de": "das Angebot",
+   "en": "offer",
+   "pos": "noun",
+   "ex": "Das Angebot gilt nur bis Samstag.",
+   "ex_en": "The offer is only valid until Saturday.",
+   "plural": "die Angebote"
+  },
+  {
+   "de": "das Sonderangebot",
+   "en": "special offer",
+   "pos": "noun",
+   "ex": "Der Käse ist heute im Sonderangebot.",
+   "ex_en": "The cheese is on special offer today.",
+   "plural": "die Sonderangebote"
+  },
+  {
+   "de": "der Rabatt",
+   "en": "discount",
+   "pos": "noun",
+   "ex": "Heute gibt es 20 Prozent Rabatt auf alle Schuhe.",
+   "ex_en": "Today there's 20 per cent off all shoes.",
+   "plural": "die Rabatte"
+  },
+  {
+   "de": "der Preis",
+   "en": "price",
+   "pos": "noun",
+   "ex": "Der Preis ist mir zu hoch.",
+   "ex_en": "The price is too high for me.",
+   "plural": "die Preise"
+  },
+  {
+   "de": "günstig",
+   "en": "inexpensive, good value",
+   "pos": "adj",
+   "ex": "Das Handy ist günstiger als das Tablet.",
+   "ex_en": "The mobile is cheaper than the tablet."
+  },
+  {
+   "de": "billig",
+   "en": "cheap (sometimes: poor quality)",
+   "pos": "adj",
+   "ex": "Billig ist nicht immer gut.",
+   "ex_en": "Cheap isn't always good."
+  },
+  {
+   "de": "teuer",
+   "en": "expensive (teurer, am teuersten; der teure …)",
+   "pos": "adj",
+   "ex": "Die Jacke ist mir zu teuer.",
+   "ex_en": "The jacket is too expensive for me."
+  },
+  {
+   "de": "die Qualität",
+   "en": "quality",
+   "pos": "noun",
+   "ex": "Die Qualität ist sehr gut.",
+   "ex_en": "The quality is very good.",
+   "plural": "die Qualitäten"
+  },
+  {
+   "de": "die Marke",
+   "en": "brand",
+   "pos": "noun",
+   "ex": "Welche Marke ist das?",
+   "ex_en": "What brand is that?",
+   "plural": "die Marken"
+  },
+  {
+   "de": "das Produkt",
+   "en": "product",
+   "pos": "noun",
+   "ex": "Die Produkte hier sind alle aus Deutschland.",
+   "ex_en": "The products here are all from Germany.",
+   "plural": "die Produkte"
+  },
+  {
+   "de": "das Modell",
+   "en": "model (of a product)",
+   "pos": "noun",
+   "ex": "Das Modell gibt es auch in Schwarz.",
+   "ex_en": "The model also comes in black.",
+   "plural": "die Modelle"
+  },
+  {
+   "de": "vergleichen",
+   "en": "to compare",
+   "pos": "verb",
+   "ex": "Ich vergleiche die Preise im Internet.",
+   "ex_en": "I compare the prices on the internet.",
+   "forms": "vergleicht, verglich, hat verglichen"
+  },
+  {
+   "de": "der Kunde",
+   "en": "customer (male)",
+   "pos": "noun",
+   "ex": "Der Kunde möchte den Chef sprechen.",
+   "ex_en": "The customer wants to speak to the manager.",
+   "plural": "die Kunden"
+  },
+  {
+   "de": "die Kundin",
+   "en": "customer (female)",
+   "pos": "noun",
+   "ex": "Die Kundin bezahlt an der Kasse.",
+   "ex_en": "The customer pays at the till.",
+   "plural": "die Kundinnen"
+  },
+  {
+   "de": "der Verkäufer",
+   "en": "shop assistant, salesman",
+   "pos": "noun",
+   "ex": "Der Verkäufer erklärt mir das Gerät.",
+   "ex_en": "The shop assistant explains the device to me.",
+   "plural": "die Verkäufer"
+  },
+  {
+   "de": "die Verkäuferin",
+   "en": "shop assistant, saleswoman",
+   "pos": "noun",
+   "ex": "Die Verkäuferin hat mir sehr geholfen.",
+   "ex_en": "The shop assistant helped me a lot.",
+   "plural": "die Verkäuferinnen"
+  },
+  {
+   "de": "die Kasse",
+   "en": "till, checkout",
+   "pos": "noun",
+   "ex": "Bitte zahlen Sie an der Kasse.",
+   "ex_en": "Please pay at the till.",
+   "plural": "die Kassen"
+  },
+  {
+   "de": "der Kassenbon",
+   "en": "receipt",
+   "pos": "noun",
+   "ex": "Haben Sie den Kassenbon noch?",
+   "ex_en": "Do you still have the receipt?",
+   "plural": "die Kassenbons"
+  },
+  {
+   "de": "bar",
+   "en": "(in) cash",
+   "pos": "adv",
+   "ex": "Zahlen Sie bar oder mit Karte?",
+   "ex_en": "Are you paying cash or by card?"
+  },
+  {
+   "de": "mit Karte zahlen",
+   "en": "to pay by card",
+   "pos": "phrase",
+   "ex": "Kann ich mit Karte zahlen?",
+   "ex_en": "Can I pay by card?"
+  },
+  {
+   "de": "ausgeben",
+   "en": "to spend (money); separable",
+   "pos": "verb",
+   "ex": "Ich gebe zu viel Geld für Kleidung aus.",
+   "ex_en": "I spend too much money on clothes.",
+   "forms": "gibt aus, gab aus, hat ausgegeben"
+  },
+  {
+   "de": "sparen",
+   "en": "to save (money)",
+   "pos": "verb",
+   "ex": "Ich spare für ein Fahrrad.",
+   "ex_en": "I'm saving for a bike.",
+   "forms": "spart, sparte, hat gespart"
+  },
+  {
+   "de": "umtauschen",
+   "en": "to exchange (goods); separable",
+   "pos": "verb",
+   "ex": "Kann ich die Hose umtauschen?",
+   "ex_en": "Can I exchange the trousers?",
+   "forms": "tauscht um, tauschte um, hat umgetauscht"
+  },
+  {
+   "de": "zurückgeben",
+   "en": "to give back, to return; separable",
+   "pos": "verb",
+   "ex": "Ich möchte den Toaster zurückgeben.",
+   "ex_en": "I'd like to return the toaster.",
+   "forms": "gibt zurück, gab zurück, hat zurückgegeben"
+  },
+  {
+   "de": "zurückbekommen",
+   "en": "to get back; separable",
+   "pos": "verb",
+   "ex": "Bekomme ich mein Geld zurück?",
+   "ex_en": "Do I get my money back?",
+   "forms": "bekommt zurück, bekam zurück, hat zurückbekommen"
+  },
+  {
+   "de": "die Reklamation",
+   "en": "complaint (about a faulty product)",
+   "pos": "noun",
+   "ex": "Ich habe eine Reklamation: Der Drucker ist kaputt.",
+   "ex_en": "I have a complaint: the printer is broken.",
+   "plural": "die Reklamationen"
+  },
+  {
+   "de": "die Beschwerde",
+   "en": "complaint (about a service, people)",
+   "pos": "noun",
+   "ex": "Ich habe eine Beschwerde über den Service.",
+   "ex_en": "I have a complaint about the service.",
+   "plural": "die Beschwerden"
+  },
+  {
+   "de": "kaputt",
+   "en": "broken",
+   "pos": "adj",
+   "ex": "Der Wasserkocher ist kaputt.",
+   "ex_en": "The kettle is broken."
+  },
+  {
+   "de": "funktionieren",
+   "en": "to work, to function",
+   "pos": "verb",
+   "ex": "Das Gerät funktioniert nicht mehr.",
+   "ex_en": "The device doesn't work any more.",
+   "forms": "funktioniert, funktionierte, hat funktioniert"
+  },
+  {
+   "de": "das Gerät",
+   "en": "device, appliance",
+   "pos": "noun",
+   "ex": "Wie lange hat das Gerät Garantie?",
+   "ex_en": "How long is the guarantee on the appliance?",
+   "plural": "die Geräte"
+  },
+  {
+   "de": "die Garantie",
+   "en": "guarantee, warranty",
+   "pos": "noun",
+   "ex": "Auf das Handy haben Sie zwei Jahre Garantie.",
+   "ex_en": "The mobile has a two-year guarantee.",
+   "plural": "die Garantien"
+  },
+  {
+   "de": "der Wasserkocher",
+   "en": "kettle",
+   "pos": "noun",
+   "ex": "Der Wasserkocher ist sehr schnell.",
+   "ex_en": "The kettle is very fast.",
+   "plural": "die Wasserkocher"
+  },
+  {
+   "de": "der Kopfhörer",
+   "en": "headphones",
+   "pos": "noun",
+   "ex": "Der Kopfhörer ist leichter als der andere.",
+   "ex_en": "These headphones are lighter than the other ones.",
+   "plural": "die Kopfhörer"
+  },
+  {
+   "de": "der Fernseher",
+   "en": "television (set)",
+   "pos": "noun",
+   "ex": "Der Fernseher ist zu groß für das Wohnzimmer.",
+   "ex_en": "The TV is too big for the living room.",
+   "plural": "die Fernseher"
+  },
+  {
+   "de": "die Waschmaschine",
+   "en": "washing machine",
+   "pos": "noun",
+   "ex": "Die Waschmaschine ist leiser als die alte.",
+   "ex_en": "The washing machine is quieter than the old one.",
+   "plural": "die Waschmaschinen"
+  },
+  {
+   "de": "der Staubsauger",
+   "en": "vacuum cleaner",
+   "pos": "noun",
+   "ex": "Der neue Staubsauger ist leiser als der alte.",
+   "ex_en": "The new vacuum cleaner is quieter than the old one.",
+   "plural": "die Staubsauger"
+  },
+  {
+   "de": "die Größe",
+   "en": "size",
+   "pos": "noun",
+   "ex": "Haben Sie die Hose auch in Größe 40?",
+   "ex_en": "Do you have the trousers in size 40 too?",
+   "plural": "die Größen"
+  },
+  {
+   "de": "bestellen",
+   "en": "to order",
+   "pos": "verb",
+   "ex": "Ich habe die Schuhe online bestellt.",
+   "ex_en": "I ordered the shoes online.",
+   "forms": "bestellt, bestellte, hat bestellt"
+  },
+  {
+   "de": "liefern",
+   "en": "to deliver",
+   "pos": "verb",
+   "ex": "Der Shop liefert auch am Samstag.",
+   "ex_en": "The shop also delivers on Saturdays.",
+   "forms": "liefert, lieferte, hat geliefert"
+  },
+  {
+   "de": "die Lieferung",
+   "en": "delivery",
+   "pos": "noun",
+   "ex": "Die Lieferung ist kostenlos.",
+   "ex_en": "Delivery is free.",
+   "plural": "die Lieferungen"
+  },
+  {
+   "de": "kostenlos",
+   "en": "free (of charge)",
+   "pos": "adj",
+   "ex": "Der Rückversand ist kostenlos.",
+   "ex_en": "Returns are free."
+  },
+  {
+   "de": "das Paket",
+   "en": "parcel, package",
+   "pos": "noun",
+   "ex": "Das Paket ist heute angekommen.",
+   "ex_en": "The parcel arrived today.",
+   "plural": "die Pakete"
+  },
+  {
+   "de": "das Kaufhaus",
+   "en": "department store",
+   "pos": "noun",
+   "ex": "Im Kaufhaus gibt es fast alles.",
+   "ex_en": "You can get almost everything in the department store.",
+   "plural": "die Kaufhäuser"
+  },
+  {
+   "de": "der Flohmarkt",
+   "en": "flea market",
+   "pos": "noun",
+   "ex": "Am Sonntag gehen wir auf den Flohmarkt.",
+   "ex_en": "On Sunday we're going to the flea market.",
+   "plural": "die Flohmärkte"
+  },
+  {
+   "de": "gebraucht",
+   "en": "used, second-hand",
+   "pos": "adj",
+   "ex": "Das Fahrrad ist gebraucht, aber gut.",
+   "ex_en": "The bike is second-hand, but good."
+  },
+  {
+   "de": "nachhaltig",
+   "en": "sustainable",
+   "pos": "adj",
+   "ex": "Ich möchte nachhaltig einkaufen.",
+   "ex_en": "I want to shop sustainably."
+  },
+  {
+   "de": "die Umwelt",
+   "en": "environment",
+   "pos": "noun",
+   "ex": "Second-Hand ist gut für die Umwelt.",
+   "ex_en": "Second-hand is good for the environment.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "modern",
+   "en": "modern",
+   "pos": "adj",
+   "ex": "Das Design ist sehr modern.",
+   "ex_en": "The design is very modern."
+  },
+  {
+   "de": "praktisch",
+   "en": "practical, handy",
+   "pos": "adj",
+   "ex": "Die Tasche ist klein, aber praktisch.",
+   "ex_en": "The bag is small but practical."
+  },
+  {
+   "de": "bequem",
+   "en": "comfortable",
+   "pos": "adj",
+   "ex": "Die Schuhe sind sehr bequem.",
+   "ex_en": "The shoes are very comfortable."
+  },
+  {
+   "de": "schwer",
+   "en": "heavy; difficult",
+   "pos": "adj",
+   "ex": "Der Laptop ist schwerer als das Tablet.",
+   "ex_en": "The laptop is heavier than the tablet."
+  },
+  {
+   "de": "das Schnäppchen",
+   "en": "bargain",
+   "pos": "noun",
+   "ex": "Für 20 Euro ist die Jacke ein Schnäppchen.",
+   "ex_en": "At 20 euros the jacket is a bargain.",
+   "plural": "die Schnäppchen"
+  },
+  {
+   "de": "als",
+   "en": "than (after a comparative)",
+   "pos": "conj",
+   "ex": "Das Tablet ist teurer als das Handy.",
+   "ex_en": "The tablet is more expensive than the mobile."
+  },
+  {
+   "de": "so … wie",
+   "en": "as … as",
+   "pos": "phrase",
+   "ex": "Das Handy ist so teuer wie der Laptop.",
+   "ex_en": "The mobile is as expensive as the laptop."
+  },
+  {
+   "de": "gut – besser – am besten",
+   "en": "good – better – best",
+   "pos": "phrase",
+   "ex": "Welcher Kopfhörer ist am besten?",
+   "ex_en": "Which headphones are the best?"
+  },
+  {
+   "de": "viel – mehr – am meisten",
+   "en": "much/a lot – more – most",
+   "pos": "phrase",
+   "ex": "Der Laptop kostet mehr als das Tablet.",
+   "ex_en": "The laptop costs more than the tablet."
+  },
+  {
+   "de": "fast",
+   "en": "almost, nearly (a false friend: it never means quick)",
+   "pos": "adv",
+   "ex": "Die Jacke kostet fast 100 Euro.",
+   "ex_en": "The jacket costs almost 100 euros."
+  },
+  {
+   "de": "zufrieden mit + Dat.",
+   "en": "satisfied with, happy with",
+   "pos": "adj",
+   "ex": "Mit dem neuen Handy bin ich sehr zufrieden.",
+   "ex_en": "I'm very happy with the new phone."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "komparativ-superlativ",
+   "title": "Komparativ und Superlativ",
+   "explain": "To compare things, German adds endings to the adjective, much like English *cheap – cheaper – the cheapest*. German does this with **every** adjective, even long ones: there's no *more* / *most*.\n\n| | Komparativ: **-er** | Superlativ: **am -(e)sten** |\n|---|---|---|\n| billig | billig**er** | am billig**sten** |\n| schnell | schnell**er** | am schnell**sten** |\n| alt | **ä**lt**er** | am **ä**lt**esten** |\n| groß | gr**ö**ß**er** | am gr**ö**ß**ten** |\n| jung | j**ü**ng**er** | am j**ü**ng**sten** |\n| teuer | teu**rer** | am teuer**sten** |\n| dunkel | dunk**ler** | am dunkel**sten** |\n| hoch | h**ö**h**er** | am h**ö**ch**sten** |\n| **gut** | **besser** | am **besten** |\n| **viel** | **mehr** | am **meisten** |\n| **gern** | **lieber** | am **liebsten** |\n\n**Rules:** many short adjectives with **a, o, u** get an **Umlaut** (*alt, kalt, warm, lang, kurz, groß, jung*). After **-t, -d, -s, -ß, -z, -sch** the superlative adds **-esten** (*am ältesten, am kürzesten*), but *groß* is an exception: *am größten*. Longer adjectives whose last syllable isn't stressed usually just add **-sten**: *am spannendsten, am praktischsten*. **-er / -el** adjectives drop the *e* in the comparative (*teurer, dunkler*).\n\n**Comparing:**\n- different → **als**: *Der Laptop ist **teurer als** das Tablet.* – The laptop is more expensive than the tablet.\n- the same → **so … wie**: *Das Handy ist **so teuer wie** das Tablet.* – The mobile is as expensive as the tablet.\n- not the same → **nicht so … wie**: *Der rote ist **nicht so schnell wie** der silberne.*\n- the top → **am …sten**: *Welcher Kopfhörer ist **am besten**?* – Which headphones are the best?\n- with verbs too: *Ich kaufe **lieber** online. Wer hat **am meisten** ausgegeben?* (Before a noun, the standard form is *das meiste Geld*.)\n\n**Step by step:** 1. Comparing two things? Adjective + *-er* (+ Umlaut?) + *als*. 2. The best of a group? *am* + adjective + *-sten*. 3. Check the irregular ones: *gut, viel, gern, hoch*.\n\n**Pitfalls:** 1. Never ~~*mehr teuer*~~ or ~~*am meisten teuer*~~: *teurer, am teuersten*. 2. *than* is **als**, not *wie* (you'll hear *größer wie* in casual speech, but it isn't standard). 3. *am …sten* is used on its own after the verb (*Das Handy ist am billigsten*); before a noun you say *das billig**ste** Handy*, with an adjective ending, which is the topic of the next grammar point.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Der Laptop ist ___ als das Tablet. (teuer)",
+     "answers": [
+      "teurer"
+     ],
+     "en": "The laptop is more expensive than the tablet."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mein Bruder ist drei Jahre ___ als ich. (alt)",
+     "answers": [
+      "älter"
+     ],
+     "en": "My brother is three years older than me."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Kopfhörer ist gut, aber dieser hier ist ___. (gut)",
+     "answers": [
+      "besser"
+     ],
+     "en": "Those headphones are good, but these ones here are better."
+    },
+    {
+     "type": "gap",
+     "prompt": "Welcher Wasserkocher ist am ___? (billig)",
+     "answers": [
+      "billigsten"
+     ],
+     "en": "Which kettle is the cheapest?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Im Juli ist es in Spanien am ___. (warm)",
+     "answers": [
+      "wärmsten"
+     ],
+     "en": "In July it's warmest in Spain."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich trinke ___ Tee als Kaffee. (gern)",
+     "answers": [
+      "lieber"
+     ],
+     "en": "I prefer tea to coffee."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Jacke kostet so viel ___ die Hose.",
+     "answers": [
+      "wie"
+     ],
+     "en": "The jacket costs as much as the trousers."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Fernseher ist größer ___ der Laptop.",
+     "answers": [
+      "als"
+     ],
+     "en": "The TV is bigger than the laptop."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das Tablet ist ___ als das Handy.",
+     "options": [
+      "mehr teuer",
+      "teurer",
+      "teuerer"
+     ],
+     "answer": 1,
+     "explain": "German never uses *mehr* for the comparative, and *teuer* drops its *e*: *teurer*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Welche Tasche gefällt dir ___?",
+     "options": [
+      "am besten",
+      "am gutesten",
+      "am bessten"
+     ],
+     "answer": 0,
+     "explain": "*gut* is irregular: *besser, am besten*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Mein Laptop ist so alt ___ dein Laptop.",
+     "options": [
+      "als",
+      "wie",
+      "wenn"
+     ],
+     "answer": 1,
+     "explain": "*so … wie* = *as … as*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wer hat ___ ausgegeben: Tom, Lisa oder Ben?",
+     "options": [
+      "am meisten",
+      "am vielsten",
+      "mehr"
+     ],
+     "answer": 0,
+     "explain": "Out of three people → superlative; *viel* is irregular: *mehr, am meisten*. Before a noun you'd say *das meiste Geld*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Compare with 'günstig': Das Handy kostet 200 €. Das Tablet kostet 350 €. → Das Handy ist …",
+     "answers": [
+      "Das Handy ist günstiger als das Tablet."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it negative: Die Hose ist so teuer wie das Hemd. → Die Hose ist nicht …",
+     "answers": [
+      "Die Hose ist nicht so teuer wie das Hemd."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "ist",
+      "Kaufhaus",
+      ".",
+      "im",
+      "billiger",
+      "Im",
+      "Internet",
+      "Fernseher",
+      "der",
+      "als"
+     ],
+     "answers": [
+      "Im Internet ist der Fernseher billiger als im Kaufhaus.",
+      "Der Fernseher ist im Internet billiger als im Kaufhaus.",
+      "Im Kaufhaus ist der Fernseher billiger als im Internet.",
+      "Der Fernseher ist im Kaufhaus billiger als im Internet."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "My flat is bigger than your flat. (du)",
+     "answers": [
+      "Meine Wohnung ist größer als deine Wohnung.",
+      "Meine Wohnung ist größer als deine."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I prefer to shop online because it is cheaper.",
+     "answers": [
+      "Ich kaufe lieber online, weil es billiger ist.",
+      "Ich kaufe lieber online, denn es ist billiger.",
+      "Ich kaufe lieber online, weil es günstiger ist.",
+      "Ich kaufe lieber online, denn es ist günstiger.",
+      "Ich kaufe lieber online ein, weil es billiger ist.",
+      "Ich kaufe lieber online ein, denn es ist billiger.",
+      "Ich kaufe lieber online ein, weil es günstiger ist.",
+      "Ich kaufe lieber online ein, denn es ist günstiger.",
+      "Ich kaufe lieber im Internet, weil es billiger ist.",
+      "Ich kaufe lieber im Internet, denn es ist billiger.",
+      "Ich kaufe lieber im Internet, weil es günstiger ist.",
+      "Ich kaufe lieber im Internet, denn es ist günstiger.",
+      "Ich kaufe lieber im Internet ein, weil es billiger ist.",
+      "Ich kaufe lieber im Internet ein, denn es ist billiger.",
+      "Ich kaufe lieber im Internet ein, weil es günstiger ist.",
+      "Ich kaufe lieber im Internet ein, denn es ist günstiger."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Wo kaufst du am ___ ein? – Auf dem Markt. Das Gemüse ist dort am frischesten.",
+     "answers": [
+      "liebsten"
+     ],
+     "hint": "gern"
+    },
+    {
+     "type": "choice",
+     "prompt": "Welches Buch ist am ___? (spannend)",
+     "options": [
+      "spannendsten",
+      "spannendesten",
+      "spannendeste"
+     ],
+     "answer": 0,
+     "explain": "*spannend* ends in *-d*, but its last syllable is unstressed, so it just adds *-sten*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der große Blumenstrauß ist ___ als der kleine.",
+     "answers": [
+      "teurer"
+     ],
+     "en": "The big bouquet is more expensive than the small one.",
+     "hint": "teuer"
+    },
+    {
+     "type": "gap",
+     "prompt": "Meine Cousine ist ___ als mein Neffe.",
+     "answers": [
+      "älter"
+     ],
+     "en": "My cousin is older than my nephew.",
+     "hint": "alt"
+    },
+    {
+     "type": "transform",
+     "prompt": "Use the superlative: Diese Klassenarbeit ist schwer.",
+     "answers": [
+      "Diese Klassenarbeit ist am schwersten."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adjektiv-bestimmter-artikel",
+   "title": "Adjektivdeklination nach dem bestimmten Artikel",
+   "explain": "After a predicate (*Die Jacke ist **blau***) adjectives have no ending. But when an adjective stands **before a noun**, it needs an ending. After the **definite article** (*der, die, das*) and words that work like it (*dieser, welcher, jeder, alle*), there are only two endings: **-e** and **-en**.\n\n| | masculine | feminine | neuter | plural |\n|---|---|---|---|---|\n| Nominativ | der neu**e** Laptop | die neu**e** Tasche | das neu**e** Handy | die neu**en** Schuhe |\n| Akkusativ | den neu**en** Laptop | die neu**e** Tasche | das neu**e** Handy | die neu**en** Schuhe |\n| Dativ | dem neu**en** Laptop | der neu**en** Tasche | dem neu**en** Handy | den neu**en** Schuhe**n** |\n\n**The trick:** **-e** appears only in the five boxes of the singular Nominativ and the feminine and neuter Akkusativ (where the article doesn't change: *die → die, das → das*). **Everywhere else: -en.** The article already shows the case; the adjective just adds *-e* or *-en*.\n\n- **Der schwarze** Kopfhörer ist am besten. – The black headphones are the best.\n- Ich nehme **die blaue** Jacke. – I'll take the blue jacket.\n- Wie findest du **den grünen** Pullover? – What do you think of the green jumper?\n- Mit **dem neuen** Handy bin ich sehr zufrieden. – I'm very happy with the new phone.\n- **Welche** Schuhe? – **Die bequemen** Schuhe. – Which shoes? – The comfortable shoes.\n\nYou can drop the noun when it's clear: *Der rote oder **der silberne**? – **Der silberne**.*\n\n**Comparative and superlative before a noun** take the same endings: *der billiger**e** Wasserkocher, das best**e** Angebot, die günstigst**en** Preise*.\n\n**Step by step:** 1. Find the gender and case of the noun (the article tells you). 2. Singular Nominativ, or *die/das* in the Akkusativ? → **-e**. 3. Anything else → **-en**.\n\n**Pitfalls:** 1. Don't add endings to predicative adjectives: *Die Tasche ist ~~neue~~ **neu**.* 2. Some adjectives lose an *e* or change: *teuer → die teu**re** Jacke, dunkel → der dunk**le** Mantel, hoch → das ho**he** Regal*. 3. In the masculine Akkusativ both article and adjective change: *den neu**en** Laptop*, not ~~*den neue Laptop*~~.\n\n**der, die, das on their own.** In speech, *der/die/das* often replace a noun that's just been mentioned, as a stressed \"that one\", usually at the start of the sentence and with the same case forms as the article (only the dative plural differs: *denen*): *Hier ist der Kassenbon. **Den** brauchen Sie für die Garantie.* — Here's the receipt. You'll need it for the warranty. / *Wie findest du die Jacke? – **Die** finde ich toll!* — How do you like the jacket? – I think it's great!\n\n**ein, kein and welche on their own.** You don't repeat a noun that has just been mentioned; a pronoun takes its place.\n\n| the noun was … | pronoun | example |\n|---|---|---|\n| der | **einer / keiner** (Akk. **einen / keinen**) | *Brauchst du einen Stift? – Nein, ich habe **einen**.* |\n| die | **eine / keine** | *Hast du eine Tasche? – Ja, hier ist **eine**.* |\n| das | **eins / keins** | *Hast du ein Fahrrad? – Nein, ich habe **keins**.* |\n| plural or an amount | **welche / keine** | *Ich brauche Eier. Hast du **welche**? – Nein, ich habe **keine**.* |\n\n**kein … mehr** means *no more, none left*: *Wir haben **keine** Milch **mehr**.* – We've got no milk left. In the same way, **nicht mehr** means *no longer*: *Der Laptop funktioniert **nicht mehr**.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Der ___ Laptop ist zu teuer. (neu)",
+     "answers": [
+      "neue"
+     ],
+     "en": "The new laptop is too expensive."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich nehme die ___ Jacke. (blau)",
+     "answers": [
+      "blaue"
+     ],
+     "en": "I'll take the blue jacket."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wie findest du den ___ Pullover? (grün)",
+     "answers": [
+      "grünen"
+     ],
+     "en": "What do you think of the green jumper?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Die ___ Schuhe sind sehr bequem. (schwarz)",
+     "answers": [
+      "schwarzen"
+     ],
+     "en": "The black shoes are very comfortable."
+    },
+    {
+     "type": "gap",
+     "prompt": "Was kostet das ___ Fahrrad? (rot)",
+     "answers": [
+      "rote"
+     ],
+     "en": "How much is the red bike?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich bin mit dem ___ Fernseher sehr zufrieden. (neu)",
+     "answers": [
+      "neuen"
+     ],
+     "en": "I'm very happy with the new TV."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir nehmen das ___ Modell. (billig, Superlativ)",
+     "answers": [
+      "billigste"
+     ],
+     "en": "We'll take the cheapest model."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich möchte den ___ Kopfhörer.",
+     "options": [
+      "schwarze",
+      "schwarzen",
+      "schwarzer"
+     ],
+     "answer": 1,
+     "explain": "Masculine Akkusativ (*den*) → *-en*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die ___ Tasche gefällt mir.",
+     "options": [
+      "teuere",
+      "teure",
+      "teuren"
+     ],
+     "answer": 1,
+     "explain": "Feminine Nominativ → *-e*; *teuer* loses its *e*: *die teure Tasche*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Tasche ist ___.",
+     "options": [
+      "neu",
+      "neue",
+      "neuen"
+     ],
+     "answer": 0,
+     "explain": "After *sein* the adjective has no ending."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wo hast du die ___ Schuhe gekauft?",
+     "options": [
+      "schöne",
+      "schönen",
+      "schöner"
+     ],
+     "answer": 1,
+     "explain": "Plural → always *-en* after *die*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Make one sentence: Der Fernseher ist groß. Er kostet 900 Euro. → Der …",
+     "answers": [
+      "Der große Fernseher kostet 900 Euro."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make one sentence: Ich kaufe das Handy. Es ist günstig. → Ich kaufe das …",
+     "answers": [
+      "Ich kaufe das günstige Handy."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the plural: Die alte Lampe funktioniert nicht mehr.",
+     "answers": [
+      "Die alten Lampen funktionieren nicht mehr."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "die",
+      "Jacke",
+      "die",
+      "?",
+      "blaue",
+      "dir",
+      "rote",
+      "oder",
+      "gefällt",
+      "besser",
+      "Welche",
+      ","
+     ],
+     "answers": [
+      "Welche Jacke gefällt dir besser, die rote oder die blaue?",
+      "Welche Jacke gefällt dir besser, die blaue oder die rote?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The new kettle doesn't work.",
+     "answers": [
+      "Der neue Wasserkocher funktioniert nicht.",
+      "Der neue Wasserkocher geht nicht."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist mein Kassenbon. ___ brauche ich noch.",
+     "answers": [
+      "Den"
+     ],
+     "hint": "der Kassenbon, as the object"
+    },
+    {
+     "type": "choice",
+     "prompt": "Wie findest du den Mantel?",
+     "options": [
+      "Den finde ich toll.",
+      "Der finde ich toll.",
+      "Dem finde ich toll."
+     ],
+     "answer": 0,
+     "explain": "*der Mantel* is the object of *finden* here, so it's Akkusativ: *den*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir haben keine Eier mehr. – Kein Problem, ich kaufe ___.",
+     "answers": [
+      "welche"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Hast du ein Fahrrad? – Ja, ich habe ___.",
+     "answers": [
+      "eins",
+      "eines"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Brauchst du einen Stift? – Nein, danke, ich habe schon ___.",
+     "answers": [
+      "einen"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We have no milk left.",
+     "answers": [
+      "Wir haben keine Milch mehr."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die ___ Torte schmeckt meinen Verwandten am besten.",
+     "answers": [
+      "frische"
+     ],
+     "en": "My relatives like the fresh cake best.",
+     "hint": "frisch"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich nehme die ___ Glückwunschkarte und das ___ Geschenkpapier.",
+     "answers": [
+      "rote | blaue"
+     ],
+     "en": "I'll take the red card and the blue wrapping paper.",
+     "hint": "rot, blau"
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Der kaputte Wasserkocher",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Herr Demir",
+    "de": "Guten Tag. Ich habe hier den Wasserkocher. Ich habe ihn am Montag bei Ihnen gekauft, und jetzt funktioniert er nicht mehr.",
+    "en": "Hello. I have the kettle here. I bought it from you on Monday, and now it doesn't work any more."
+   },
+   {
+    "who": "Verkäuferin",
+    "de": "Oh, das tut mir leid. Haben Sie den Kassenbon noch?",
+    "en": "Oh, I'm sorry. Do you still have the receipt?"
+   },
+   {
+    "who": "Herr Demir",
+    "de": "Ja, hier ist er.",
+    "en": "Yes, here it is."
+   },
+   {
+    "who": "Verkäuferin",
+    "de": "Danke. Möchten Sie das Geld zurück, oder möchten Sie den Wasserkocher umtauschen?",
+    "en": "Thanks. Would you like your money back, or would you like to exchange the kettle?"
+   },
+   {
+    "who": "Herr Demir",
+    "de": "Ich möchte ihn lieber umtauschen. Aber vielleicht nicht das gleiche Modell. Meine Schwiegermutter trinkt nämlich jeden Tag Tee.",
+    "en": "I'd rather exchange it. But maybe not the same model. You see, my mother-in-law drinks tea every day."
+   },
+   {
+    "who": "Verkäuferin",
+    "de": "Kein Problem. Hier haben wir drei Modelle. Der weiße Wasserkocher kostet 25 Euro, so viel wie Ihr Modell.",
+    "en": "No problem. We have three models here. The white kettle costs 25 euros, as much as your model."
+   },
+   {
+    "who": "Herr Demir",
+    "de": "Und der silberne?",
+    "en": "And the silver one?"
+   },
+   {
+    "who": "Verkäuferin",
+    "de": "Der silberne ist teurer, er kostet 45 Euro. Aber er ist schneller und viel leiser.",
+    "en": "The silver one is more expensive, it costs 45 euros. But it's faster and much quieter."
+   },
+   {
+    "who": "Herr Demir",
+    "de": "Hm, 45 Euro … Und der kleine rote hier?",
+    "en": "Hmm, 45 euros … And the little red one here?"
+   },
+   {
+    "who": "Verkäuferin",
+    "de": "Der rote ist am billigsten, nur 19 Euro. Aber er ist nicht so schnell wie der silberne.",
+    "en": "The red one is the cheapest, only 19 euros. But it's not as fast as the silver one."
+   },
+   {
+    "who": "Herr Demir",
+    "de": "Und welcher ist am besten?",
+    "en": "And which one is the best?"
+   },
+   {
+    "who": "Verkäuferin",
+    "de": "Der silberne. Er hat die beste Qualität, und Sie haben drei Jahre Garantie.",
+    "en": "The silver one. It has the best quality, and you get a three-year guarantee."
+   },
+   {
+    "who": "Herr Demir",
+    "de": "Okay, dann nehme ich den silbernen. Muss ich jetzt noch etwas bezahlen? Meine Ehefrau findet das laute Modell schrecklich.",
+    "en": "OK, then I'll take the silver one. Do I have to pay anything extra now? My wife thinks the loud model is awful."
+   },
+   {
+    "who": "Verkäuferin",
+    "de": "Ja, nur die Differenz: 20 Euro. Zahlen Sie bar oder mit Karte?",
+    "en": "Yes, just the difference: 20 euros. Are you paying cash or by card?"
+   },
+   {
+    "who": "Herr Demir",
+    "de": "Mit Karte, bitte.",
+    "en": "By card, please."
+   },
+   {
+    "who": "Verkäuferin",
+    "de": "Gern. Und hier ist der neue Kassenbon. Den brauchen Sie für die Garantie.",
+    "en": "Certainly. And here's the new receipt. You need it for the guarantee."
+   },
+   {
+    "who": "Herr Demir",
+    "de": "Vielen Dank! Hoffentlich funktioniert der teure Wasserkocher länger als der billige!",
+    "en": "Thank you very much! Hopefully the expensive kettle will work longer than the cheap one!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum ist Herr Demir im Geschäft?",
+    "options": [
+     "Er möchte einen Fernseher kaufen.",
+     "Sein Wasserkocher ist kaputt.",
+     "Er hat den Kassenbon vergessen."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Welcher Wasserkocher ist am billigsten?",
+    "options": [
+     "der weiße",
+     "der silberne",
+     "der rote"
+    ],
+    "answer": 2
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Der silberne ist leiser als der weiße.",
+     "Der silberne ist am billigsten.",
+     "Der silberne hat keine Garantie."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Der rote Wasserkocher ist nicht so schnell ___ der silberne.",
+    "answers": [
+     "wie"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie viel bezahlt Herr Demir heute noch?",
+    "options": [
+     "19 Euro",
+     "20 Euro",
+     "45 Euro"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Welchen Wasserkocher nimmt Herr Demir?",
+    "options": [
+     "den weißen",
+     "den roten",
+     "den silbernen"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ "speak": {
+  "title": "Reklamation im Elektrogeschäft",
+  "setting_en": "Last week you bought headphones in an electronics shop. Now the left side doesn't work. You take them back to the shop and talk to the shop assistant.",
+  "role": "Frau Lehmann, mid-40s, shop assistant in an electronics shop. Polite and professional but follows the rules: she asks for the receipt and what exactly is wrong. Uses 'Sie'. Speaks clear A2 German with comparatives (billiger, besser, am besten) and adjectives after the definite article (der schwarze, den teuren). Offers an exchange, money back, or two other models to compare.",
+  "goals": [
+   "Say when you bought it",
+   "Say what the problem is (… funktioniert nicht)",
+   "Offer the receipt (Hier ist der Kassenbon)",
+   "Say whether you want an exchange or your money back",
+   "Ask which of two models is better (Welcher ist besser …?)",
+   "Compare two models (teurer, besser, kleiner …)",
+   "Choose a model with a reason"
+  ],
+  "opener": "Guten Tag! Kann ich Ihnen helfen?",
+  "useful": [
+   "Ich habe ein Problem mit dem Kopfhörer.",
+   "Die linke Seite funktioniert nicht.",
+   "Ich habe ihn am … hier gekauft. Hier ist der Kassenbon.",
+   "Ich möchte ihn umtauschen. / Ich möchte mein Geld zurück.",
+   "Welcher ist besser, der schwarze oder der weiße?",
+   "Der schwarze ist teurer, aber …",
+   "Dann nehme ich den …",
+   "Kann ich mit Karte zahlen?"
+  ],
+  "lines": [
+   {
+    "de": "Ich habe ein Problem mit dem Kopfhörer.",
+    "en": "I have a problem with the headphones."
+   },
+   {
+    "de": "Die linke Seite funktioniert nicht.",
+    "en": "The left side doesn't work."
+   },
+   {
+    "de": "Ich habe ihn am Montag hier gekauft.",
+    "en": "I bought them here on Monday.",
+    "frame": "Ich habe ihn am … hier gekauft."
+   },
+   {
+    "de": "Hier ist der Kassenbon.",
+    "en": "Here is the receipt."
+   },
+   {
+    "de": "Ich möchte ihn umtauschen.",
+    "en": "I'd like to exchange them."
+   },
+   {
+    "de": "Ich möchte mein Geld zurück.",
+    "en": "I'd like my money back."
+   },
+   {
+    "de": "Welcher ist besser, der schwarze oder der weiße?",
+    "en": "Which one is better, the black one or the white one?",
+    "frame": "Welcher ist besser, … oder …?"
+   },
+   {
+    "de": "Der schwarze ist teurer, aber die Qualität ist besser.",
+    "en": "The black one costs more, but the quality is better.",
+    "frame": "Der schwarze ist teurer, aber …"
+   },
+   {
+    "de": "Dann nehme ich den schwarzen.",
+    "en": "Then I'll take the black one.",
+    "frame": "Dann nehme ich den …"
+   },
+   {
+    "de": "Kann ich mit Karte zahlen?",
+    "en": "Can I pay by card?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You ordered a jacket from an online shop. There is a problem with it. Write an e-mail to the shop: what you ordered and when, what the problem is, what you want, and ask how to send it back.",
+  "task_de": "Sie haben online eine Jacke bestellt. Es gibt ein Problem. Schreiben Sie eine E-Mail an den Online-Shop.",
+  "points": [
+   "Was haben Sie wann bestellt?",
+   "Was ist das Problem? (Größe, Farbe, Qualität …)",
+   "Was möchten Sie: umtauschen oder Geld zurück?",
+   "Fragen Sie: Wie können Sie die Jacke zurückschicken?"
+  ],
+  "min_words": 50
+ },
+ "real": [
+  {
+   "title": "Anders als ihr",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/anders-als-ihr/l-40561349",
+   "minutes": 20,
+   "task": "Watch and do the exercises on Komparativ and Superlativ. Then compare two products you own by price, quality and size (billiger als, am besten)."
+  },
+  {
+   "title": "At the Mall in Slow German",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=jN4Ike7iBVk",
+   "minutes": 14,
+   "task": "Watch with German subtitles. Note every comparison (teurer, günstiger, am schönsten) and adjective after der/die/das (der rote Pullover, die neue Jacke). Pause and repeat 5 of them."
+  }
+ ]
+}

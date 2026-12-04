@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "c1-10",
+ "title": "Podiumsdiskussion moderieren: Gendern in Behörden?",
+ "setting_en": "Your city council is considering a guideline that all official letters and the city's website should use gender-inclusive language (e.g. Doppelnennung or neutral forms like 'Mitarbeitende'). You moderate a public panel discussion at the adult education centre (Volkshochschule) with two guests who disagree strongly. Introduce the topic and the guests, give each a fair hearing, ask probing follow-up questions, keep them on topic and to time, summarise the positions neutrally and try to identify common ground before closing.",
+ "role": "Claude plays two panel guests and makes clear who is speaking. (1) Prof. Dr. Miriam Kessler, 49, sociolinguist: in favour of gender-fair language in official texts, cites studies, speaks in precise academic German with Nominalstil and hedging (es deutet einiges darauf hin, dass …), can be long-winded. (2) Jörg Albers, 61, journalist and columnist: against official guidelines, argues with comprehensibility, readability, Bevormundung and public opinion surveys, likes idioms and polemical irony (Sprachpolizei, über das Ziel hinausschießen), sometimes interrupts the professor. Both speak at full native complexity and speed. They test the moderator: they drift off topic, talk over each other, and occasionally try to win the moderator over to their side.",
+ "opener": "(Kessler:) Vielen Dank für die Einladung. Ich freue mich auf die Diskussion – auch wenn ich ahne, dass Herr Albers und ich nicht in allen Punkten übereinstimmen werden. (Albers:) In fast keinem, würde ich sagen. Aber fangen Sie ruhig an – Sie haben hier ja die Moderation.",
+ "beats": [
+  {
+   "partner": "Kessler thanks the hosts and expects disagreement; Albers says they agree on almost nothing and hands the floor to the moderator.",
+   "task": "Welcome the audience and introduce the topic.",
+   "guide": "Welcome to our discussion of a question that inflames passions: should the city write its official letters in gender-inclusive language in future?",
+   "model": "Herzlich willkommen zu unserer Diskussion über eine Frage, die viele Gemüter erhitzt: Soll die Stadt ihre amtlichen Schreiben künftig geschlechtergerecht formulieren?"
+  },
+  {
+   "partner": "Both guests nod to the audience; Albers jokes that most people here know him from his column anyway.",
+   "task": "Introduce the two guests to the audience.",
+   "guide": "On my left is the sociolinguist Professor Miriam Kessler, next to her the journalist Jörg Albers, who doesn't mince his words.",
+   "model": "Zu meiner Linken sitzt die Soziolinguistin Prof. Dr. Miriam Kessler, neben ihr der Journalist Jörg Albers, der kein Blatt vor den Mund nimmt."
+  },
+  {
+   "partner": "Albers smiles at the compliment; both wait for the first question.",
+   "task": "Ask Frau Kessler why the city needs such a guideline.",
+   "guide": "Ms Kessler, let me start with you: why, in your view, does the city need such a guideline at all?",
+   "model": "Frau Kessler, ich beginne mit Ihnen: Weshalb braucht die Stadt Ihres Erachtens überhaupt eine solche Leitlinie?"
+  },
+  {
+   "partner": "Kessler answers at length: studies suggest the generic masculine mainly evokes men, and official texts should make everyone visible.",
+   "task": "Paraphrase her position neutrally with 'Wenn ich Sie richtig verstehe'.",
+   "guide": "If I understand you correctly, your main concern is visibility, not prescribing how people speak in private.",
+   "model": "Wenn ich Sie richtig verstehe, geht es Ihnen in erster Linie um Sichtbarkeit, nicht darum, den privaten Sprachgebrauch vorzuschreiben."
+  },
+  {
+   "partner": "Kessler starts to reply, but Albers cuts in loudly about the 'Sprachpolizei' and talks over her.",
+   "task": "Stop Herr Albers' interruption politely but firmly.",
+   "guide": "Mr Albers, please let Ms Kessler finish – you'll have plenty of time to speak in a moment.",
+   "model": "Herr Albers, lassen Sie Frau Kessler bitte ausreden – Sie kommen gleich ausführlich zu Wort."
+  },
+  {
+   "partner": "Kessler confirms the paraphrase and adds that the empirical evidence is, in her view, quite clear.",
+   "task": "Challenge Frau Kessler with a counter-argument about comprehensibility.",
+   "guide": "One could object that such forms make official letters harder to understand. Shouldn't comprehensibility take priority for a public authority?",
+   "model": "Es ließe sich einwenden, dass solche Formen die Verständlichkeit amtlicher Schreiben beeinträchtigen. Müsste die Verständlichkeit für eine Behörde nicht Vorrang haben?"
+  },
+  {
+   "partner": "Kessler concedes readability matters but says neutral forms like 'Mitarbeitende' are hardly harder to read; Albers scoffs that it's all Bevormundung.",
+   "task": "Ask Herr Albers what exactly he means by 'Bevormundung'.",
+   "guide": "Mr Albers, may I come in there? What exactly do you mean by 'paternalism'? Citizens aren't being told how they have to speak, are they?",
+   "model": "Herr Albers, darf ich kurz einhaken? Was genau meinen Sie mit „Bevormundung“? Den Bürgern wird ja nicht vorgeschrieben, wie sie zu sprechen haben, oder?"
+  },
+  {
+   "partner": "Albers says citizens feel lectured, then drifts into a rant about Denglisch and anglicisms on the city's website.",
+   "task": "Bring Herr Albers back to the topic.",
+   "guide": "I'm afraid I have to interrupt you, Mr Albers – anglicisms are a hot potato too, but we're drifting off the topic. Back to gender-fair language.",
+   "model": "Ich muss Sie leider unterbrechen, Herr Albers – Anglizismen sind auch ein heißes Eisen, aber wir kommen vom Thema ab. Zurück zur geschlechtergerechten Sprache."
+  },
+  {
+   "partner": "Albers claims the moderator surely sees it the same way as any sensible person.",
+   "task": "Stay neutral and propose a compromise with 'Wäre eine Lösung denkbar'.",
+   "guide": "Please don't put words in my mouth. Could there be a solution in which neutral forms are only recommended?",
+   "model": "Legen Sie mir bitte nichts in den Mund. Wäre eine Lösung denkbar, bei der neutrale Formen nur empfohlen werden?"
+  },
+  {
+   "partner": "Albers could live with a recommendation; Kessler finds it too weak but agrees letters must above all be understandable. Time is up.",
+   "task": "Name what they agree on with 'Halten wir fest', then close.",
+   "guide": "Let's note this: you do at least agree that official texts must above all be understandable. That brings us to the end – many thanks!",
+   "model": "Halten wir fest: Sie sind sich zumindest darin einig, dass Behördentexte vor allem verständlich sein müssen. Damit kommen wir zum Schluss – herzlichen Dank!"
+  }
+ ]
+}

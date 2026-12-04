@@ -1,0 +1,1124 @@
+{
+ "id": "a2-02",
+ "level": "A2",
+ "title": "Schule und Lernen",
+ "title_en": "School and learning",
+ "can_do": [
+  "Talk about your school days, subjects and teachers",
+  "Tell past events with irregular and separable verbs in the Perfekt",
+  "Give reasons with weil and denn",
+  "Say what you think, know or hope with dass",
+  "Talk about how you learn languages and what you find easy or difficult"
+ ],
+ "words": [
+  {
+   "de": "die Grundschule",
+   "en": "primary school",
+   "pos": "noun",
+   "ex": "Ich bin in Hamburg in die Grundschule gegangen.",
+   "ex_en": "I went to primary school in Hamburg.",
+   "plural": "die Grundschulen"
+  },
+  {
+   "de": "das Gymnasium",
+   "en": "academic secondary school (≈ grammar school)",
+   "pos": "noun",
+   "ex": "Meine Schwester geht aufs Gymnasium.",
+   "ex_en": "My sister goes to grammar school.",
+   "plural": "die Gymnasien"
+  },
+  {
+   "de": "die Klasse",
+   "en": "class; school year, grade",
+   "pos": "noun",
+   "ex": "In meiner Klasse waren 25 Kinder.",
+   "ex_en": "There were 25 children in my class.",
+   "plural": "die Klassen"
+  },
+  {
+   "de": "der Schüler",
+   "en": "pupil, school student (male)",
+   "pos": "noun",
+   "ex": "Die Schüler schreiben heute einen Test.",
+   "ex_en": "The pupils are doing a test today.",
+   "plural": "die Schüler"
+  },
+  {
+   "de": "die Schülerin",
+   "en": "pupil, school student (female)",
+   "pos": "noun",
+   "ex": "Lisa war Schülerin an einem Gymnasium in Bonn.",
+   "ex_en": "Lisa was a pupil at a grammar school in Bonn.",
+   "plural": "die Schülerinnen"
+  },
+  {
+   "de": "das Fach",
+   "en": "(school) subject",
+   "pos": "noun",
+   "ex": "Welche Fächer hattest du in der Schule?",
+   "ex_en": "Which subjects did you have at school?",
+   "plural": "die Fächer"
+  },
+  {
+   "de": "das Lieblingsfach",
+   "en": "favourite subject",
+   "pos": "noun",
+   "ex": "Mein Lieblingsfach war Kunst.",
+   "ex_en": "My favourite subject was art.",
+   "plural": "die Lieblingsfächer"
+  },
+  {
+   "de": "die Mathematik (kurz: Mathe)",
+   "en": "mathematics, maths",
+   "pos": "noun",
+   "ex": "In Mathe war ich nicht so gut.",
+   "ex_en": "I wasn't so good at maths.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Geschichte",
+   "en": "history; story",
+   "pos": "noun",
+   "ex": "Geschichte war immer spannend.",
+   "ex_en": "History was always exciting.",
+   "plural": "die Geschichten"
+  },
+  {
+   "de": "der Unterricht",
+   "en": "lessons, teaching, class",
+   "pos": "noun",
+   "ex": "Der Unterricht fängt um acht Uhr an.",
+   "ex_en": "Lessons start at eight o'clock.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Stundenplan",
+   "en": "timetable",
+   "pos": "noun",
+   "ex": "Auf dem Stundenplan steht heute Sport.",
+   "ex_en": "PE is on the timetable today.",
+   "plural": "die Stundenpläne"
+  },
+  {
+   "de": "die Hausaufgabe",
+   "en": "homework (task)",
+   "pos": "noun",
+   "ex": "Hast du die Hausaufgaben schon gemacht?",
+   "ex_en": "Have you done the homework yet?",
+   "plural": "die Hausaufgaben"
+  },
+  {
+   "de": "der Test",
+   "en": "test",
+   "pos": "noun",
+   "ex": "Morgen schreiben wir einen Test.",
+   "ex_en": "We're doing a test tomorrow.",
+   "plural": "die Tests"
+  },
+  {
+   "de": "die Prüfung",
+   "en": "exam",
+   "pos": "noun",
+   "ex": "Die Prüfung war schwer.",
+   "ex_en": "The exam was hard.",
+   "plural": "die Prüfungen"
+  },
+  {
+   "de": "die Note",
+   "en": "mark, grade",
+   "pos": "noun",
+   "ex": "Welche Note hast du in Englisch bekommen?",
+   "ex_en": "What mark did you get in English?",
+   "plural": "die Noten"
+  },
+  {
+   "de": "das Zeugnis",
+   "en": "school report; certificate",
+   "pos": "noun",
+   "ex": "Im Juli gibt es Zeugnisse.",
+   "ex_en": "Reports come out in July.",
+   "plural": "die Zeugnisse"
+  },
+  {
+   "de": "das Abitur",
+   "en": "final exam at a Gymnasium (≈ A levels)",
+   "pos": "noun",
+   "ex": "Ich habe 2015 Abitur gemacht.",
+   "ex_en": "I did my Abitur in 2015.",
+   "plural": "–"
+  },
+  {
+   "de": "die Klassenfahrt",
+   "en": "school trip (with overnight stay)",
+   "pos": "noun",
+   "ex": "Die Klassenfahrt nach Berlin war toll.",
+   "ex_en": "The school trip to Berlin was great.",
+   "plural": "die Klassenfahrten"
+  },
+  {
+   "de": "die Ausbildung",
+   "en": "vocational training, apprenticeship",
+   "pos": "noun",
+   "ex": "Mein Bruder macht eine Ausbildung als Koch.",
+   "ex_en": "My brother is training to be a chef.",
+   "plural": "die Ausbildungen"
+  },
+  {
+   "de": "das Studium",
+   "en": "(university) studies, degree course",
+   "pos": "noun",
+   "ex": "Das Studium dauert drei Jahre.",
+   "ex_en": "The degree course takes three years.",
+   "plural": "die Studien"
+  },
+  {
+   "de": "die Universität (kurz: Uni)",
+   "en": "university",
+   "pos": "noun",
+   "ex": "Ich bin jeden Tag mit dem Rad zur Uni gefahren.",
+   "ex_en": "I cycled to uni every day.",
+   "plural": "die Universitäten"
+  },
+  {
+   "de": "die Sprachschule",
+   "en": "language school",
+   "pos": "noun",
+   "ex": "Ich lerne Deutsch an einer Sprachschule.",
+   "ex_en": "I'm learning German at a language school.",
+   "plural": "die Sprachschulen"
+  },
+  {
+   "de": "die Fremdsprache",
+   "en": "foreign language",
+   "pos": "noun",
+   "ex": "Ich spreche zwei Fremdsprachen.",
+   "ex_en": "I speak two foreign languages.",
+   "plural": "die Fremdsprachen"
+  },
+  {
+   "de": "die Grammatik",
+   "en": "grammar",
+   "pos": "noun",
+   "ex": "Die Grammatik ist manchmal schwierig.",
+   "ex_en": "The grammar is sometimes difficult.",
+   "plural": "die Grammatiken"
+  },
+  {
+   "de": "die Aussprache",
+   "en": "pronunciation",
+   "pos": "noun",
+   "ex": "Deine Aussprache ist sehr gut!",
+   "ex_en": "Your pronunciation is very good!",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Wortschatz",
+   "en": "vocabulary",
+   "pos": "noun",
+   "ex": "Ich lerne jeden Tag Wortschatz mit einer App.",
+   "ex_en": "I learn vocabulary with an app every day.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Wörterbuch",
+   "en": "dictionary",
+   "pos": "noun",
+   "ex": "Das Wort steht nicht im Wörterbuch.",
+   "ex_en": "The word isn't in the dictionary.",
+   "plural": "die Wörterbücher"
+  },
+  {
+   "de": "der Fehler",
+   "en": "mistake, error",
+   "pos": "noun",
+   "ex": "Ich mache noch viele Fehler, aber das ist normal.",
+   "ex_en": "I still make a lot of mistakes, but that's normal.",
+   "plural": "die Fehler"
+  },
+  {
+   "de": "studieren",
+   "en": "to study (at university), to do a degree",
+   "pos": "verb",
+   "ex": "Sie hat in Wien Medizin studiert.",
+   "ex_en": "She studied medicine in Vienna.",
+   "forms": "studiert, studierte, hat studiert"
+  },
+  {
+   "de": "üben",
+   "en": "to practise",
+   "pos": "verb",
+   "ex": "Wir haben die Aussprache geübt.",
+   "ex_en": "We practised the pronunciation.",
+   "forms": "übt, übte, hat geübt"
+  },
+  {
+   "de": "wiederholen",
+   "en": "to repeat; to revise (not separable)",
+   "pos": "verb",
+   "ex": "Können Sie das bitte wiederholen?",
+   "ex_en": "Could you repeat that, please?",
+   "forms": "wiederholt, wiederholte, hat wiederholt"
+  },
+  {
+   "de": "auswendig lernen",
+   "en": "to learn by heart",
+   "pos": "phrase",
+   "ex": "Ich lerne die neuen Wörter auswendig.",
+   "ex_en": "I learn the new words by heart."
+  },
+  {
+   "de": "vergessen",
+   "en": "to forget",
+   "pos": "verb",
+   "ex": "Ich habe meine Hausaufgaben vergessen!",
+   "ex_en": "I've forgotten my homework!",
+   "forms": "vergisst, vergaß, hat vergessen"
+  },
+  {
+   "de": "erklären",
+   "en": "to explain",
+   "pos": "verb",
+   "ex": "Die Lehrerin hat die Grammatik gut erklärt.",
+   "ex_en": "The teacher explained the grammar well.",
+   "forms": "erklärt, erklärte, hat erklärt"
+  },
+  {
+   "de": "bekommen",
+   "en": "to get, to receive (not 'become'!)",
+   "pos": "verb",
+   "ex": "Ich habe eine Zwei bekommen.",
+   "ex_en": "I got a two (a B).",
+   "forms": "bekommt, bekam, hat bekommen"
+  },
+  {
+   "de": "bestehen",
+   "en": "to pass (an exam)",
+   "pos": "verb",
+   "ex": "Ich habe die Prüfung bestanden!",
+   "ex_en": "I passed the exam!",
+   "forms": "besteht, bestand, hat bestanden"
+  },
+  {
+   "de": "durchfallen",
+   "en": "to fail (an exam); separable",
+   "pos": "verb",
+   "ex": "Tim ist in Mathe durchgefallen.",
+   "ex_en": "Tim failed maths.",
+   "forms": "fällt durch, fiel durch, ist durchgefallen"
+  },
+  {
+   "de": "die Klassenarbeit",
+   "en": "written class test",
+   "pos": "noun",
+   "ex": "Morgen schreiben wir eine Klassenarbeit in Mathe.",
+   "ex_en": "Tomorrow we're doing a maths test in class.",
+   "plural": "die Klassenarbeiten"
+  },
+  {
+   "de": "die Nachhilfe",
+   "en": "extra tuition, private tutoring",
+   "pos": "noun",
+   "ex": "Mein Sohn bekommt Nachhilfe in Englisch.",
+   "ex_en": "My son gets extra tuition in English.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "aufpassen",
+   "en": "to pay attention; to look out; separable",
+   "pos": "verb",
+   "ex": "In Physik habe ich nie aufgepasst.",
+   "ex_en": "I never paid attention in physics.",
+   "forms": "passt auf, passte auf, hat aufgepasst"
+  },
+  {
+   "de": "abschreiben",
+   "en": "to copy (someone's work); separable",
+   "pos": "verb",
+   "ex": "Er hat die Hausaufgaben von mir abgeschrieben.",
+   "ex_en": "He copied the homework from me.",
+   "forms": "schreibt ab, schrieb ab, hat abgeschrieben"
+  },
+  {
+   "de": "einschlafen",
+   "en": "to fall asleep; separable",
+   "pos": "verb",
+   "ex": "Ich bin im Unterricht eingeschlafen!",
+   "ex_en": "I fell asleep in class!",
+   "forms": "schläft ein, schlief ein, ist eingeschlafen"
+  },
+  {
+   "de": "Spaß machen (+ Dat.)",
+   "en": "to be fun (for someone)",
+   "pos": "phrase",
+   "ex": "Sprachen lernen macht mir Spaß.",
+   "ex_en": "I enjoy learning languages."
+  },
+  {
+   "de": "streng",
+   "en": "strict",
+   "pos": "adj",
+   "ex": "Unser Mathelehrer war sehr streng.",
+   "ex_en": "Our maths teacher was very strict."
+  },
+  {
+   "de": "fleißig",
+   "en": "hard-working",
+   "pos": "adj",
+   "ex": "Ich war in der Schule immer fleißig.",
+   "ex_en": "I was always hard-working at school."
+  },
+  {
+   "de": "faul",
+   "en": "lazy",
+   "pos": "adj",
+   "ex": "In Französisch war ich ein bisschen faul.",
+   "ex_en": "I was a bit lazy in French."
+  },
+  {
+   "de": "schwierig",
+   "en": "difficult",
+   "pos": "adj",
+   "ex": "Die Prüfung war schwierig.",
+   "ex_en": "The exam was difficult."
+  },
+  {
+   "de": "leicht",
+   "en": "easy; light (weight)",
+   "pos": "adj",
+   "ex": "Englisch war für mich leicht.",
+   "ex_en": "English was easy for me."
+  },
+  {
+   "de": "spannend",
+   "en": "exciting, gripping",
+   "pos": "adj",
+   "ex": "Der Film war sehr spannend.",
+   "ex_en": "The film was very exciting."
+  },
+  {
+   "de": "warum",
+   "en": "why",
+   "pos": "adv",
+   "ex": "Warum lernst du Deutsch?",
+   "ex_en": "Why are you learning German?"
+  },
+  {
+   "de": "weil",
+   "en": "because (verb goes to the end)",
+   "pos": "conj",
+   "ex": "Ich lerne Deutsch, weil ich in Berlin arbeite.",
+   "ex_en": "I'm learning German because I work in Berlin."
+  },
+  {
+   "de": "denn",
+   "en": "because (normal word order)",
+   "pos": "conj",
+   "ex": "Ich lerne Deutsch, denn ich arbeite in Berlin.",
+   "ex_en": "I'm learning German because I work in Berlin."
+  },
+  {
+   "de": "dass",
+   "en": "that (verb goes to the end)",
+   "pos": "conj",
+   "ex": "Ich finde, dass Deutsch nicht so schwer ist.",
+   "ex_en": "I think that German isn't so hard."
+  },
+  {
+   "de": "die Schule",
+   "en": "school",
+   "pos": "noun",
+   "ex": "Ich bin gern in die Schule gegangen.",
+   "ex_en": "I liked going to school.",
+   "plural": "die Schulen"
+  },
+  {
+   "de": "glauben",
+   "en": "to believe, to think",
+   "pos": "verb",
+   "ex": "Ich glaube, dass Marta heute nicht kommt.",
+   "ex_en": "I think that Marta isn't coming today.",
+   "forms": "glaubt, glaubte, hat geglaubt"
+  },
+  {
+   "de": "denken",
+   "en": "to think",
+   "pos": "verb",
+   "ex": "Was denkst du: Ist die Prüfung schwierig?",
+   "ex_en": "What do you think: is the exam difficult?",
+   "forms": "denkt, dachte, hat gedacht"
+  },
+  {
+   "de": "das Wort",
+   "en": "word",
+   "pos": "noun",
+   "ex": "Dieses Wort verstehe ich nicht.",
+   "ex_en": "I don't understand this word.",
+   "plural": "die Wörter"
+  },
+  {
+   "de": "eigentlich",
+   "en": "actually, really",
+   "pos": "adv",
+   "ex": "Warst du eigentlich gern in der Schule?",
+   "ex_en": "Did you actually like school?"
+  },
+  {
+   "de": "sicher",
+   "en": "sure, certain; safe",
+   "pos": "adj",
+   "ex": "Ich bin sicher, dass du die Prüfung bestehst.",
+   "ex_en": "I'm sure you'll pass the exam."
+  },
+  {
+   "de": "die Kunst",
+   "en": "art",
+   "pos": "noun",
+   "plural": "die Künste",
+   "ex": "Kunst war mein Lieblingsfach.",
+   "ex_en": "Art was my favourite subject."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "perfekt-unregelmaessig-trennbar",
+   "title": "Perfekt: unregelmäßige und trennbare Verben",
+   "explain": "You already know the **Perfekt** from A1: **haben** or **sein** in position 2 + the **Partizip II** at the end. Regular verbs make the participle with **ge- … -t** (*machen → gemacht*). Now for the verbs that don't follow that pattern.\n\n**1. Irregular (strong) verbs: ge- … -en**, often with a vowel change. You have to learn these participles with the verb:\n\n| infinitive | Partizip II | | infinitive | Partizip II |\n|---|---|---|---|---|\n| schreiben | ge**schrieb**en | | gehen | **ist** ge**gang**en |\n| lesen | gelesen | | fahren | **ist** gefahren |\n| sprechen | ge**sproch**en | | bleiben | **ist** ge**blieb**en |\n| finden | ge**fund**en | | kommen | **ist** gekommen |\n| trinken | ge**trunk**en | | schlafen | geschlafen |\n\nA few are **mixed**: irregular stem, but *-t*: *bringen → gebracht, denken → gedacht, wissen → gewusst, kennen → gekannt*.\n\n**2. Separable verbs: ge- goes in the middle**, between the prefix and the verb: *an**ge**fangen, auf**ge**passt, ab**ge**schrieben, ein**ge**schlafen, mit**ge**bracht, an**ge**rufen*.\n\n**3. No ge- at all** for verbs with an unstressed prefix (**be-, ver-, er-, ent-, emp-, zer-, ge-**) and for verbs ending in **-ieren**: *bekommen → bekommen, vergessen → vergessen, verstehen → verstanden, erklären → erklärt, wiederholen → wiederholt, studieren → studiert*.\n\n**haben or sein?** Most verbs take *haben*. Verbs of **movement from A to B** and **change of state** take *sein*: *gehen, fahren, kommen, fliegen, aufstehen, einschlafen, umziehen, durchfallen*, plus *bleiben* and *sein* itself.\n\n- Ich **habe** die Prüfung **bestanden**. – I passed the exam.\n- Wir **haben** im Unterricht viel **gesprochen**. – We talked a lot in class.\n- Der Kurs **hat** um neun **angefangen**. – The course started at nine.\n- Paul **ist** in Mathe **eingeschlafen**. – Paul fell asleep in maths.\n- **Hast** du die Hausaufgaben **vergessen**? – Have you forgotten the homework?\n\n**Step by step:** 1. *haben* or *sein*? 2. Separable prefix? → *ge* in the middle. Unstressed prefix or *-ieren*? → no *ge*. 3. Regular (*-t*) or irregular (*-en*, learn it)?\n\n**Pitfalls:** don't make irregular verbs regular (~~*gegeht, geschreibt*~~) and don't put *ge-* in front of a separable verb (~~*geanfangen*~~). In the word lists, the last of a verb's three forms is always its Perfekt: learn it with the verb.\n\n**Participles on signs.** On doors and notices the Partizip II often stands alone, without *haben* or *sein*, like an adjective. You'll need to read these from day one:\n\n- ***Heute geöffnet.*** – Open today. (öffnen)\n- ***Bis Donnerstag geschlossen.*** – Closed until Thursday. (schließen)\n- ***Reserviert.*** – Reserved. (reservieren: no *ge-*, because of *-ieren*)\n- ***Besetzt.*** – Occupied / engaged. (besetzen: no *ge-*, because of *be-*)",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich habe einen Brief ___. (schreiben)",
+     "answers": [
+      "geschrieben"
+     ],
+     "en": "I've written a letter."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir sind mit dem Bus zur Schule ___. (fahren)",
+     "answers": [
+      "gefahren"
+     ],
+     "en": "We went to school by bus."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Kurs hat um neun Uhr ___. (anfangen)",
+     "answers": [
+      "angefangen"
+     ],
+     "en": "The course started at nine o'clock."
+    },
+    {
+     "type": "gap",
+     "prompt": "Hast du die Prüfung ___? (bestehen)",
+     "answers": [
+      "bestanden"
+     ],
+     "en": "Did you pass the exam?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe meine Hausaufgaben ___. (vergessen)",
+     "answers": [
+      "vergessen"
+     ],
+     "en": "I've forgotten my homework."
+    },
+    {
+     "type": "gap",
+     "prompt": "Paul ___ im Unterricht ___. (einschlafen)",
+     "answers": [
+      "ist | eingeschlafen"
+     ],
+     "en": "Paul fell asleep in class."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wann ___ du heute ___? (aufstehen)",
+     "answers": [
+      "bist | aufgestanden"
+     ],
+     "en": "When did you get up today?"
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich habe das Wort nicht ___.",
+     "options": [
+      "geversteht",
+      "verstanden",
+      "gestanden"
+     ],
+     "answer": 1,
+     "explain": "*verstehen* has the unstressed prefix *ver-*: no *ge-*, irregular stem → *verstanden*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Lehrerin hat uns die Regel ___.",
+     "options": [
+      "geerklärt",
+      "erklärt",
+      "erklären"
+     ],
+     "answer": 1,
+     "explain": "*er-* is an unstressed prefix, so no *ge-*: *erklärt*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Lena ___ in Mathe durchgefallen. (Perfekt)",
+     "options": [
+      "hat",
+      "ist",
+      "war"
+     ],
+     "answer": 1,
+     "explain": "*durchfallen* is a change of state (and comes from *fallen*): Perfekt with *sein*."
+    },
+    {
+     "type": "choice",
+     "prompt": "What is the Partizip II of 'mitbringen'?",
+     "options": [
+      "gemitbringt",
+      "mitgebracht",
+      "mitgebringt"
+     ],
+     "answer": 1,
+     "explain": "Separable verb: *ge* goes after the prefix, and *bringen* is mixed: *gebracht* → *mitgebracht*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the Perfekt: Ich lese das Buch.",
+     "answers": [
+      "Ich habe das Buch gelesen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the Perfekt: Er ruft seine Lehrerin an.",
+     "answers": [
+      "Er hat seine Lehrerin angerufen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the Perfekt: Wir bleiben zu Hause.",
+     "answers": [
+      "Wir sind zu Hause geblieben."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Ich",
+      "zur",
+      ".",
+      "bin",
+      "Schule",
+      "in",
+      "Köln",
+      "gegangen"
+     ],
+     "answers": [
+      "Ich bin in Köln zur Schule gegangen.",
+      "In Köln bin ich zur Schule gegangen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I've forgotten my dictionary.",
+     "answers": [
+      "Ich habe mein Wörterbuch vergessen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Am Sonntag ist die Bäckerei zu. Auf dem Schild steht: Sonntag ___.",
+     "answers": [
+      "geschlossen"
+     ],
+     "hint": "schließen"
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Museum ist von 10 bis 18 Uhr offen. Auf dem Schild steht: Von 10 bis 18 Uhr ___.",
+     "answers": [
+      "geöffnet"
+     ],
+     "hint": "öffnen"
+    },
+    {
+     "type": "choice",
+     "prompt": "Auf dem Tisch im Restaurant steht *Reserviert*. Was bedeutet das?",
+     "options": [
+      "Sie können sich hier sofort setzen.",
+      "Der Tisch ist schon für andere Gäste.",
+      "Das Restaurant ist heute zu."
+     ],
+     "answer": 1,
+     "explain": "*reserviert* = someone has booked this table."
+    },
+    {
+     "type": "translate",
+     "prompt": "Closed until Monday.",
+     "answers": [
+      "Bis Montag geschlossen.",
+      "Geschlossen bis Montag."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Aufzug war kaputt, also ___ wir die Treppe ___.",
+     "answers": [
+      "sind | hochgegangen"
+     ],
+     "en": "The lift was broken, so we walked up the stairs.",
+     "hint": "hochgehen"
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the Perfekt: Ich hänge den Vorhang auf.",
+     "answers": [
+      "Ich habe den Vorhang aufgehängt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nebensatz-weil-dass",
+   "title": "Nebensätze mit weil und dass",
+   "explain": "**weil** (*because*) and **dass** (*that*) start a **subordinate clause** (*Nebensatz*). In a subordinate clause the conjugated verb goes to the very **end**, and a **comma** separates it from the main clause.\n\n| main clause | , | conjunction | … | verb at the end |\n|---|---|---|---|---|\n| Ich lerne Deutsch | , | **weil** | ich in Berlin | **arbeite**. |\n| Ich glaube | , | **dass** | der Kurs um neun | **anfängt**. |\n| Sie ist müde | , | **weil** | sie lange | gelernt **hat**. |\n| Ich komme nicht | , | **weil** | ich arbeiten | **muss**. |\n\nLook at the last three rows: a separable verb joins up again at the end (*anfängt*), and when there are two verbs, the **conjugated** one comes last (*gelernt hat, arbeiten muss*).\n\n**weil** gives a reason. It answers *Warum?*: *Warum lernst du Deutsch? – **Weil** ich in Wien studieren möchte.* (In speech, a *weil*-clause can stand alone as an answer.)\n\n**dass** reports what someone says, thinks or feels. It follows verbs like *glauben, finden, sagen, wissen, hoffen, denken* and *Es ist wichtig, …*:\n- Ich finde, **dass** Grammatik wichtig **ist**. – I think (that) grammar is important.\n- Er sagt, **dass** er die Prüfung bestanden **hat**. – He says (that) he passed the exam.\n- Ich hoffe, **dass** du bald **kommst**. – I hope (that) you'll come soon.\n\n**denn** also means *because*, but it does **not** change the word order: *Ich lerne Deutsch, **denn** ich **arbeite** in Berlin.*\n\n**Step by step:** 1. Write the main clause and a comma. 2. Add *weil* or *dass*. 3. Subject next. 4. Everything else. 5. Conjugated verb last.\n\n**Pitfalls:** 1. English word order sneaks in: ~~*weil ich habe keine Zeit*~~ → *weil ich keine Zeit **habe***. 2. English often drops *that* (*I think it's good*), but in German you either use *dass* with the verb at the end, or no *dass* and normal order: *Ich finde, **dass** es gut **ist*** = *Ich finde, es **ist** gut*. 3. Don't confuse **dass** (conjunction) with **das** (article/pronoun).",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich lerne Deutsch, weil ich in Berlin ___. (arbeiten)",
+     "answers": [
+      "arbeite"
+     ],
+     "en": "I'm learning German because I work in Berlin."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich glaube, dass der Test morgen ___. (sein)",
+     "answers": [
+      "ist"
+     ],
+     "en": "I think the test is tomorrow."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich komme heute nicht, ___ ich krank bin.",
+     "answers": [
+      "weil"
+     ],
+     "en": "I'm not coming today because I'm ill."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich weiß, ___ du viel lernst.",
+     "answers": [
+      "dass"
+     ],
+     "en": "I know that you study a lot."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie ist müde, weil sie lange ___ ___. (arbeiten, Perfekt)",
+     "answers": [
+      "gearbeitet | hat"
+     ],
+     "en": "She's tired because she worked for a long time."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich bleibe zu Hause, weil …",
+     "options": [
+      "ich habe keine Zeit.",
+      "ich keine Zeit habe.",
+      "habe ich keine Zeit."
+     ],
+     "answer": 1,
+     "explain": "After *weil* the conjugated verb goes to the end."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er sagt, ___ der Kurs um 9 Uhr anfängt.",
+     "options": [
+      "das",
+      "dass",
+      "weil"
+     ],
+     "answer": 1,
+     "explain": "After *sagen* you report the content with *dass* (double s). *das* is an article or pronoun."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich mache den Kurs, ___ ich will besser Deutsch sprechen.",
+     "options": [
+      "weil",
+      "denn",
+      "dass"
+     ],
+     "answer": 1,
+     "explain": "The verb *will* is in position 2, normal word order, so only *denn* fits. With *weil* it would be *weil ich besser Deutsch sprechen will*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wir wissen, dass …",
+     "options": [
+      "der Unterricht fängt um acht an.",
+      "der Unterricht um acht anfängt.",
+      "der Unterricht um acht fängt an."
+     ],
+     "answer": 1,
+     "explain": "In a *dass*-clause the separable verb joins up again at the end: *anfängt*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with 'weil': Ich lerne viel. Ich habe morgen eine Prüfung.",
+     "answers": [
+      "Ich lerne viel, weil ich morgen eine Prüfung habe.",
+      "Weil ich morgen eine Prüfung habe, lerne ich viel."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with 'dass': Ich finde … Grammatik ist wichtig.",
+     "answers": [
+      "Ich finde, dass Grammatik wichtig ist."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with 'weil': Tim ist müde. Er ist spät eingeschlafen.",
+     "answers": [
+      "Tim ist müde, weil er spät eingeschlafen ist.",
+      "Weil er spät eingeschlafen ist, ist Tim müde."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with 'weil': Ich kann nicht kommen. Ich muss arbeiten.",
+     "answers": [
+      "Ich kann nicht kommen, weil ich arbeiten muss.",
+      "Weil ich arbeiten muss, kann ich nicht kommen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Prüfung",
+      "dass",
+      ",",
+      "ich",
+      "hoffe",
+      "die",
+      "Ich",
+      ".",
+      "bestehe"
+     ],
+     "answers": [
+      "Ich hoffe, dass ich die Prüfung bestehe."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I'm learning German because my boyfriend is German.",
+     "answers": [
+      "Ich lerne Deutsch, weil mein Freund Deutscher ist.",
+      "Ich lerne Deutsch, denn mein Freund ist Deutscher.",
+      "Ich lerne Deutsch, weil mein Freund aus Deutschland kommt.",
+      "Ich lerne Deutsch, denn mein Freund kommt aus Deutschland.",
+      "Ich lerne Deutsch, weil mein Freund deutsch ist.",
+      "Ich lerne Deutsch, denn mein Freund ist deutsch."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I think that German isn't so difficult.",
+     "answers": [
+      "Ich finde, dass Deutsch nicht so schwer ist.",
+      "Ich finde, Deutsch ist nicht so schwer.",
+      "Ich finde, dass Deutsch nicht so schwierig ist.",
+      "Ich finde, Deutsch ist nicht so schwierig.",
+      "Ich glaube, dass Deutsch nicht so schwer ist.",
+      "Ich glaube, Deutsch ist nicht so schwer.",
+      "Ich glaube, dass Deutsch nicht so schwierig ist.",
+      "Ich glaube, Deutsch ist nicht so schwierig.",
+      "Ich denke, dass Deutsch nicht so schwer ist.",
+      "Ich denke, Deutsch ist nicht so schwer.",
+      "Ich denke, dass Deutsch nicht so schwierig ist.",
+      "Ich denke, Deutsch ist nicht so schwierig."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with weil: Die Wohnung ist teuer. Die Nebenkosten sind hoch.",
+     "answers": [
+      "Die Wohnung ist teuer, weil die Nebenkosten hoch sind."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Vermieter hat gesagt, ___ die Kaution 900 Euro kostet.",
+     "answers": [
+      "dass"
+     ],
+     "en": "The landlord said that the deposit costs 900 euros."
+    },
+    {
+     "type": "order",
+     "words": [
+      "Ich",
+      "dass",
+      "Teppich",
+      "finde",
+      ",",
+      "schön",
+      "der",
+      "ist",
+      "."
+     ],
+     "answers": [
+      "Ich finde, dass der Teppich schön ist."
+     ]
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Wie hast du Deutsch gelernt?",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Lukas",
+    "de": "Marta, dein Deutsch ist wirklich gut! Wo hast du Deutsch gelernt?",
+    "en": "Marta, your German is really good! Where did you learn German?"
+   },
+   {
+    "who": "Marta",
+    "de": "Danke! Ich habe schon in der Schule angefangen. In Polen hatten wir sechs Jahre Deutsch.",
+    "en": "Thanks! I started at school. In Poland we had six years of German."
+   },
+   {
+    "who": "Lukas",
+    "de": "Und hat dir das Spaß gemacht?",
+    "en": "And did you enjoy it?"
+   },
+   {
+    "who": "Marta",
+    "de": "Am Anfang nicht, weil unsere Lehrerin sehr streng war. Wir haben jede Woche einen Test geschrieben!",
+    "en": "Not at first, because our teacher was very strict. We did a test every week!"
+   },
+   {
+    "who": "Lukas",
+    "de": "Oje. Ich war in Französisch total faul. Ich habe immer bei meinem Freund Max abgeschrieben.",
+    "en": "Oh dear. I was really lazy in French. I always copied from my friend Max."
+   },
+   {
+    "who": "Marta",
+    "de": "Echt? Und hat der Lehrer das nicht gesehen?",
+    "en": "Really? And didn't the teacher see?"
+   },
+   {
+    "who": "Lukas",
+    "de": "Doch, einmal. Da habe ich eine Sechs bekommen.",
+    "en": "Yes, once. I got a six (the worst mark) for it."
+   },
+   {
+    "who": "Marta",
+    "de": "Oh nein! Und was haben deine Eltern gesagt?",
+    "en": "Oh no! And what did your parents say?"
+   },
+   {
+    "who": "Lukas",
+    "de": "Sie waren nicht begeistert. Aber dann habe ich mehr gelernt. Und du? Hast du nach der Schule studiert?",
+    "en": "They weren't thrilled. But then I studied harder. And you? Did you go to university after school?"
+   },
+   {
+    "who": "Marta",
+    "de": "Ja, Informatik in Krakau. Und dann habe ich ein Jahr in Leipzig studiert. Das war toll, weil ich jeden Tag Deutsch gesprochen habe. Mein Zimmer war klein, aber möbliert und gemütlich, und mit der Vermieterin habe ich viel gesprochen.",
+    "en": "Yes, computer science in Kraków. And then I studied in Leipzig for a year. That was great, because I spoke German every day. My room was small but furnished and cosy, and I talked a lot with the landlady."
+   },
+   {
+    "who": "Lukas",
+    "de": "Und was war schwer für dich?",
+    "en": "And what was hard for you?"
+   },
+   {
+    "who": "Marta",
+    "de": "Die Aussprache! Und ich habe oft die Artikel vergessen. Ich finde, dass der, die, das wirklich schwierig ist. Am Ende habe ich Listen an die Wand im Flur gehängt.",
+    "en": "The pronunciation! And I often forgot the articles. I think der, die, das is really difficult. In the end I hung lists on the wall in the hallway."
+   },
+   {
+    "who": "Lukas",
+    "de": "Das finde ich auch! Warum ist der Löffel männlich und die Gabel weiblich? Keine Ahnung!",
+    "en": "I think so too! Why is the spoon masculine and the fork feminine? No idea!"
+   },
+   {
+    "who": "Marta",
+    "de": "Jetzt mache ich einen Kurs an der Volkshochschule, weil ich die C1-Prüfung machen möchte.",
+    "en": "Now I'm doing a course at the adult education centre, because I want to take the C1 exam."
+   },
+   {
+    "who": "Lukas",
+    "de": "Super! Ich bin sicher, dass du die Prüfung bestehst.",
+    "en": "Great! I'm sure you'll pass the exam."
+   },
+   {
+    "who": "Marta",
+    "de": "Danke! Und vielleicht fängst du ja wieder mit Französisch an?",
+    "en": "Thanks! And maybe you'll start French again?"
+   },
+   {
+    "who": "Lukas",
+    "de": "Ha! Vielleicht … aber diesmal ohne Abschreiben!",
+    "en": "Ha! Maybe … but this time without copying!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wo hat Marta mit Deutsch angefangen?",
+    "options": [
+     "an der Uni in Krakau",
+     "in der Schule in Polen",
+     "in Leipzig"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum hat Marta Deutsch am Anfang nicht gemocht?",
+    "options": [
+     "weil die Lehrerin streng war",
+     "weil sie faul war",
+     "weil sie keine Bücher hatte"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hat Lukas in Französisch gemacht?",
+    "options": [
+     "Er hat sehr viel gelernt.",
+     "Er hat bei einem Freund abgeschrieben.",
+     "Er hat eine Eins bekommen."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was findet Marta schwierig?",
+    "options": [
+     "die Artikel und die Aussprache",
+     "Informatik",
+     "die Tests"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Marta macht einen Kurs, weil sie die C1-Prüfung machen ___.",
+    "answers": [
+     "möchte",
+     "will"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Was glaubt Lukas?",
+    "options": [
+     "dass Marta die Prüfung besteht",
+     "dass Marta durchfällt",
+     "dass Französisch leicht ist"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "speak": {
+  "title": "Wie war deine Schulzeit?",
+  "setting_en": "You meet your German tandem partner in a café. You talk about your school days and about learning languages.",
+  "role": "Leonie, 28, a friendly primary school teacher from Freiburg and your tandem partner. Uses 'du'. Speaks clear A2 German: Perfekt with common irregular and separable verbs, short weil- and dass-clauses, no complicated structures. Asks follow-up questions (Warum? Und dann?) and shares her own school memories.",
+  "goals": [
+   "Say where you went to school (Ich bin in … gegangen)",
+   "Name your favourite subject with a reason (weil …)",
+   "Tell one memory from your school days in the Perfekt",
+   "Ask Leonie about her school days",
+   "Say why you are learning German (weil …)",
+   "Say what you find easy or difficult in German (Ich finde, dass …)"
+  ],
+  "opener": "Hallo! Schön, dich zu sehen. Sag mal, warst du eigentlich gern in der Schule?",
+  "useful": [
+   "Ich bin in … zur Schule gegangen.",
+   "Mein Lieblingsfach war …, weil …",
+   "In … war ich nicht so gut.",
+   "Einmal habe ich …",
+   "Ich lerne Deutsch, weil …",
+   "Ich finde, dass … schwierig ist.",
+   "Und du? Was war dein Lieblingsfach?"
+  ],
+  "lines": [
+   {
+    "de": "Ich bin in Kanada zur Schule gegangen.",
+    "en": "I went to school in Canada.",
+    "frame": "Ich bin in … zur Schule gegangen."
+   },
+   {
+    "de": "Mein Lieblingsfach war Geschichte, weil der Unterricht interessant war.",
+    "en": "My favourite subject was history because the lessons were interesting.",
+    "frame": "Mein Lieblingsfach war …, weil …"
+   },
+   {
+    "de": "In Mathe war ich nicht so gut.",
+    "en": "I wasn't so good at maths."
+   },
+   {
+    "de": "Einmal habe ich meine Hausaufgaben vergessen.",
+    "en": "Once I forgot my homework."
+   },
+   {
+    "de": "Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.",
+    "en": "I'm learning German because I'd like to work in Germany.",
+    "frame": "Ich lerne Deutsch, weil …"
+   },
+   {
+    "de": "Ich finde, dass die Grammatik schwierig ist.",
+    "en": "I think the grammar is difficult.",
+    "frame": "Ich finde, dass … schwierig ist."
+   },
+   {
+    "de": "Und was war dein Lieblingsfach?",
+    "en": "And what was your favourite subject?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You are doing a German course. Write an e-mail to your friend Anna: why you are learning German, what you have done in the course so far, what you find easy and difficult, and ask about her language course.",
+  "task_de": "Sie machen einen Deutschkurs. Schreiben Sie eine E-Mail an Ihre Freundin Anna.",
+  "points": [
+   "Warum lernen Sie Deutsch?",
+   "Was haben Sie im Kurs schon gemacht?",
+   "Was finden Sie leicht, was schwierig?",
+   "Fragen Sie nach Annas Sprachkurs."
+  ],
+  "min_words": 50
+ },
+ "real": [
+  {
+   "title": "Sprichst du Deutsch?",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/sprichst-du-deutsch/l-40555428",
+   "minutes": 20,
+   "task": "Watch the lesson about learning languages and study habits, then do the exercises. Write 3 sentences about how you learned at school, using Perfekt and one weil-clause."
+  },
+  {
+   "title": "Who was your favourite teacher? | Easy German 144",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=8eDCVCDANSw",
+   "minutes": 8,
+   "task": "Watch with German subtitles. Note 5 Perfekt forms (irregular and separable, e.g. hat ... beigebracht) and every weil/dass clause people use to explain why a teacher was their favourite. Then answer the question yourself out loud."
+  }
+ ]
+}

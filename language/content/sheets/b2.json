@@ -1,0 +1,285 @@
+{
+  "level": "B2",
+  "title": "B2 auf einen Blick",
+  "subtitle": "The B2 grammar of this course on two pages",
+  "pages": 2,
+  "blocks": [
+    {
+      "id": "nominalstil",
+      "type": "table",
+      "title": "Verbalstil und Nominalstil",
+      "subtitle": "Turning clauses into noun phrases",
+      "units": ["b2-01"],
+      "points": ["b2-01/nominalisierung-nominalstil"],
+      "head": ["", "Verbalstil", "Nominalstil"],
+      "rowhead": true,
+      "rows": [
+        ["Grund", "**weil** die Mieten **steigen**", "**wegen des Anstiegs** der Mieten"],
+        ["Zeit danach", "**nachdem** der Vertrag **unterschrieben worden war**", "**nach der Unterzeichnung** des Vertrags"],
+        ["Zeit, Bedingung", "**wenn** man das Gerät **benutzt**", "**bei der Benutzung** des Geräts"],
+        ["Gegensatz", "**obwohl** es stark **regnete**", "**trotz des** starken **Regens**"],
+        ["Ziel", "**um** Kosten **zu sparen**", "**zur Einsparung** von Kosten"]
+      ],
+      "note": "Verb → noun (-ung, -en, short stem: besuchen → der Besuch, anfangen → der Anfang); subject or object → genitive or von; adverb → adjective."
+    },
+    {
+      "id": "nomen-verb",
+      "type": "table",
+      "title": "Nomen-Verb-Verbindungen",
+      "subtitle": "Fixed noun + verb pairs and their plain verbs",
+      "units": ["b2-01", "b2-07"],
+      "points": ["b2-01/nomen-verb-verbindungen-1", "b2-07/funktionsverbgefuege", "b2-07/nomen-verb-verbindungen-2"],
+      "head": ["Verbindung", "= Verb", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["eine Entscheidung treffen", "entscheiden", "Wir müssen bis Montag **eine Entscheidung treffen**."],
+        ["einen Antrag stellen", "beantragen", "Sie hat **einen Antrag** auf Elternzeit **gestellt**."],
+        ["Kritik üben an", "kritisieren", "Der Verband **übt Kritik an** den neuen Regeln."],
+        ["zur Verfügung stehen", "verfügbar sein", "Der Raum **steht** ab neun Uhr **zur Verfügung**."],
+        ["in Anspruch nehmen", "nutzen", "Viele **nehmen** die Beratung **in Anspruch**."],
+        ["zum Ausdruck bringen", "ausdrücken", "Er **brachte** seine Sorge deutlich **zum Ausdruck**."]
+      ],
+      "note": "The noun carries the meaning, the verb is almost empty: learn them as one unit, with their preposition."
+    },
+    {
+      "id": "passiv-formen",
+      "type": "table",
+      "title": "Passiv und Passiversatz",
+      "subtitle": "Process, state and other ways to say it",
+      "units": ["b2-02"],
+      "points": ["b2-02/zustandspassiv", "b2-02/passiversatz-lassen-bar-zu"],
+      "head": ["Form", "Bildung", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["Vorgangspassiv (process)", "**werden** + Partizip II", "Die Halle **wird** gerade **gereinigt**."],
+        ["Zustandspassiv (result)", "**sein** + Partizip II", "Die Halle **ist** jetzt **gereinigt**."],
+        ["sich lassen", "= kann … werden", "Der Fehler **lässt sich** leicht **beheben**."],
+        ["-bar", "= kann … werden", "Der Fehler ist leicht **behebbar**."],
+        ["sein + zu", "= kann / muss … werden", "Der Antrag **ist** bis Freitag **einzureichen**."]
+      ],
+      "note": "sein + zu is ambiguous: context decides between possibility (ist leicht zu lösen) and obligation (ist sofort zu melden)."
+    },
+    {
+      "id": "indirekte-rede",
+      "type": "table",
+      "title": "Indirekte Rede",
+      "subtitle": "Reporting what others say: Konjunktiv I and alternatives",
+      "units": ["b2-03"],
+      "points": ["b2-03/konjunktiv-1-indirekte-rede", "b2-03/redewiedergabe-laut-zufolge-sollen"],
+      "head": ["Form", "Bildung", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["Gegenwart", "Stamm + **-e** (er/sie/es)", "Die Ministerin sagt, sie **habe** keine Zeit."],
+        ["sein", "**sei**", "Der Sprecher erklärt, das Problem **sei** gelöst."],
+        ["Vergangenheit", "**habe / sei** + Partizip II", "Er behauptet, er **sei** nie dort **gewesen**."],
+        ["Ersatz", "Konj. I = Indikativ → **Konj. II**", "Sie sagen, sie **hätten** keine Wahl."],
+        ["laut / zufolge", "**laut** + Dat. (auch Gen.), Dat. + **zufolge**", "**Laut** der Studie / der Studie **zufolge** schlafen Jugendliche zu wenig."],
+        ["sollen", "= man sagt, es heißt", "Der Sänger **soll** sehr krank sein."]
+      ],
+      "note": "Konjunktiv I appears almost only in the 3rd person singular (er habe, komme, könne, werde). Where Konjunktiv I looks like the indicative (sie haben), use Konjunktiv II; sein keeps its own forms (sie **seien**)."
+    },
+    {
+      "id": "partizipialattribute",
+      "type": "table",
+      "title": "Partizipialattribute",
+      "subtitle": "Long adjective phrases before the noun",
+      "units": ["b2-04"],
+      "points": ["b2-04/partizipialattribute-erweitert", "b2-04/partizipialattribute-relativsaetze"],
+      "head": ["Partizipialattribut", "Relativsatz"],
+      "rowhead": false,
+      "rows": [
+        ["die **seit Jahren steigenden** Preise", "die Preise, die seit Jahren **steigen**"],
+        ["der **gestern veröffentlichte** Bericht", "der Bericht, der gestern veröffentlicht **wurde**"],
+        ["die **in der Stadt lebenden** Familien", "die Familien, die in der Stadt **leben**"],
+        ["das **vor kurzem renovierte** Gebäude", "das Gebäude, das vor kurzem renoviert **worden ist**"]
+      ],
+      "note": "Partizip I (-end) = active, at the same time; Partizip II = passive or completed. The participle takes adjective endings."
+    },
+    {
+      "id": "konnektoren",
+      "type": "table",
+      "title": "Konnektoren (B2)",
+      "subtitle": "Linking ideas in formal texts",
+      "units": ["b2-05", "b2-13"],
+      "points": ["b2-05/konnektoren-folglich-zumal-sofern", "b2-13/konnektoren-redemittel-argumentation"],
+      "head": ["Konnektor", "Typ · Stellung", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["folglich, demzufolge", "Folge · Position 1 oder Mittelfeld", "Die Nachfrage sinkt, **folglich** **fallen** die Preise."],
+        ["hingegen", "Gegensatz · Position 1 oder Mittelfeld", "Der Norden ist trocken, der Süden **hingegen** feucht."],
+        ["während", "Gegensatz · Nebensatz", "**Während** die einen sparen, geben die anderen alles aus."],
+        ["zumal", "zusätzlicher Grund · Nebensatz", "Ich bleibe zu Hause, **zumal** ich erkältet **bin**."],
+        ["sofern", "Bedingung · Nebensatz", "**Sofern** nichts dazwischenkommt, beginnen wir im März."],
+        ["außerdem, zudem", "Ergänzung · Position 1 oder Mittelfeld", "**Zudem** **spart** das Verfahren Energie."]
+      ]
+    },
+    {
+      "id": "genitiv-praepositionen",
+      "type": "table",
+      "title": "Präpositionen mit Genitiv, Adjektive mit Präposition",
+      "subtitle": "Formal prepositions; adjectives with a fixed preposition",
+      "units": ["b2-05", "b2-08"],
+      "points": ["b2-05/praepositionen-aufgrund-infolge-ungeachtet", "b2-08/genitiv-praepositionen-b2", "b2-08/adjektive-mit-praepositionen-b2"],
+      "head": ["Präposition / Adjektiv", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["aufgrund", "because of", "**Aufgrund** des Sturms fiel der Unterricht aus."],
+        ["infolge", "as a result of", "**Infolge** der Dürre stiegen die Preise für Getreide."],
+        ["ungeachtet", "regardless of", "**Ungeachtet** aller Warnungen fuhr er los."],
+        ["angesichts", "in view of", "**Angesichts** der hohen Kosten wurde das Projekt gestoppt."],
+        ["hinsichtlich", "regarding", "**Hinsichtlich** der Termine melden wir uns noch."],
+        ["mittels", "by means of", "Die Daten werden **mittels** einer App erfasst."],
+        ["zugunsten", "in favour of", "Er verzichtete **zugunsten** seiner Schwester auf das Erbe."],
+        ["angewiesen auf + Akk.", "dependent on", "Kleine Läden sind **auf** Stammkunden **angewiesen**."],
+        ["beteiligt an + Dat.", "involved in", "Drei Firmen sind **an** dem Projekt **beteiligt**."],
+        ["verantwortlich für + Akk.", "responsible for", "Wer ist **für** die Planung **verantwortlich**?"],
+        ["bekannt für + Akk.", "known for", "Die Region ist **für** ihren Wein **bekannt**."]
+      ]
+    },
+    {
+      "id": "subjektive-modalverben",
+      "type": "scale",
+      "title": "Wie sicher?",
+      "subtitle": "Modal verbs for how sure the speaker is",
+      "units": ["b2-06"],
+      "points": ["b2-06/modalverben-subjektiv", "b2-06/vermutungen-futur-2"],
+      "top": "fast sicher",
+      "bottom": "unmöglich",
+      "steps": [
+        {"word": "muss", "en": "I'm almost certain", "example": "Das Licht ist an, sie **muss** zu Hause sein."},
+        {"word": "wird wohl", "en": "I assume", "example": "Das Paket **wird** **wohl** morgen kommen."},
+        {"word": "dürfte", "en": "probably", "example": "Die Reparatur **dürfte** etwa 200 Euro kosten."},
+        {"word": "kann / könnte", "en": "possibly", "example": "Der Schlüssel **könnte** im Auto liegen."},
+        {"word": "kann nicht", "en": "impossible", "example": "Das **kann** **nicht** wahr sein."}
+      ],
+      "note": "Source, not certainty: **soll** = people say (Er **soll** sehr reich sein); **will** = he claims (Er **will** nichts gehört haben). Past: modal + Partizip II + haben/sein: Sie **muss** den Zug **verpasst haben**."
+    },
+    {
+      "id": "vergangenheit-zukunft",
+      "type": "patterns",
+      "title": "hätte … sollen, Futur II",
+      "subtitle": "Missed chances and finished futures",
+      "units": ["b2-06", "b2-09"],
+      "points": ["b2-09/konjunktiv-ii-vergangenheit-modalverben", "b2-09/futur-ii-vollendung", "b2-06/vermutungen-futur-2"],
+      "rows": [
+        {
+          "label": "Vorwurf, Bedauern",
+          "pattern": "**hätte** … Infinitiv + **Modalverb** (Infinitiv)",
+          "example": "Du **hättest** mir früher **Bescheid geben sollen**.",
+          "en": "You should have told me sooner."
+        },
+        {
+          "label": "im Nebensatz",
+          "pattern": "…, dass … **hätte** + Infinitiv + Modalverb",
+          "example": "Ich weiß, dass ich mehr **hätte** **lernen müssen**.",
+          "en": "I know I should have studied more."
+        },
+        {
+          "label": "Futur II (fertig bis …)",
+          "pattern": "**werden** … Partizip II + **haben / sein**",
+          "example": "Bis Juni **werden** wir die Renovierung **abgeschlossen haben**.",
+          "en": "By June we will have finished the renovation."
+        },
+        {
+          "label": "Futur II (Vermutung)",
+          "pattern": "**wird** … Partizip II + **haben / sein**",
+          "example": "Er **wird** den Termin **vergessen haben**.",
+          "en": "He has probably forgotten the appointment."
+        }
+      ],
+      "note": "Two infinitives: the auxiliary hätte moves before them, even in a subordinate clause."
+    },
+    {
+      "id": "relativsaetze",
+      "type": "table",
+      "title": "Relativsätze (B2)",
+      "subtitle": "dessen, deren, was, wo(r)- and the placeholder es",
+      "units": ["b2-10"],
+      "points": ["b2-10/relativsaetze-dessen-deren-was-wo", "b2-10/es-korrelat-platzhalter"],
+      "head": ["Form", "wann", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["dessen", "owner masculine / neuter", "der Autor, **dessen** Roman verfilmt wurde"],
+        ["deren", "owner feminine / plural", "die Nachbarn, **deren** Hund ständig bellt"],
+        ["was", "after alles, nichts, das Beste, a whole clause", "Er kam pünktlich, **was** uns alle überraschte."],
+        ["wo(r)- + Präp.", "after was-words and clauses", "Das ist etwas, **worüber** ich oft nachdenke."],
+        ["es (Korrelat)", "announces a dass-clause or infinitive", "Ich finde **es** gut, dass du ehrlich bist."],
+        ["es (Platzhalter)", "fills position 1, the real subject follows", "**Es** meldeten sich über hundert Freiwillige."]
+      ],
+      "note": "dessen and deren never change; the adjective after them takes the strong ending: mit **dessen** neu**em** Roman, trotz **deren** hoh**er** Kosten."
+    },
+    {
+      "id": "modalpartikeln",
+      "type": "table",
+      "title": "Modalpartikeln und Register",
+      "subtitle": "Small words that set the tone",
+      "units": ["b2-11"],
+      "points": ["b2-11/modalpartikeln-b2", "b2-11/register-formell-informell"],
+      "head": ["Partikel", "effect", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["doch", "urging, or 'as you know'", "Setz dich **doch**! / Das weißt du **doch**."],
+        ["ja", "surprise, shared knowledge", "Hier ist es **ja** richtig gemütlich!"],
+        ["mal", "softens a request", "Schau **mal** kurz her."],
+        ["eben / halt", "that's how it is", "Der Zug ist weg, dann warten wir **eben**."],
+        ["eigentlich", "by the way, new topic", "Wie lange wohnst du **eigentlich** schon hier?"],
+        ["wohl", "probably", "Sie hat es **wohl** vergessen."]
+      ],
+      "note": "Particles are typical of speech; use them sparingly in formal letters and texts, where Sie, complete sentences and a more nominal style are expected."
+    },
+    {
+      "id": "wortbildung",
+      "type": "table",
+      "title": "Wortbildung",
+      "subtitle": "Prefixes, suffixes and compounds",
+      "units": ["b2-12"],
+      "points": ["b2-12/wortbildung-praefixe-suffixe-komposita"],
+      "head": ["Mittel", "Funktion", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["-ung, -heit, -keit, -schaft", "nouns, always die", "die Lös**ung**, die Frei**heit**, die Mann**schaft**"],
+        ["-bar", "adjective: can be done", "trink**bar**, les**bar**"],
+        ["-lich", "adjective from a noun or verb; after a verb stem sometimes: can be done", "freund**lich**, täg**lich**, verständ**lich**"],
+        ["-los / -voll", "without / full of", "arbeits**los**, hoffnungs**voll**"],
+        ["un-, miss-", "opposite, wrongly", "**un**klar, das **Miss**verständnis"],
+        ["Kompositum", "last part decides gender", "das Haus + **die** Tür = **die** Haus**tür**"],
+        ["Fugen-s", "joins after -ung, -heit, -keit …", "der Wohnung**s**markt, die Sicherheit**s**lücke"]
+      ]
+    },
+    {
+      "id": "argumentieren",
+      "type": "table",
+      "title": "Argumentieren",
+      "subtitle": "Building an essay: phrases for each part",
+      "units": ["b2-13"],
+      "points": ["b2-13/textaufbau-erorterung", "b2-13/konnektoren-redemittel-argumentation"],
+      "head": ["Teil", "Redemittel"],
+      "rowhead": true,
+      "rows": [
+        ["Einleitung", "**Immer häufiger** wird darüber diskutiert, ob … / **Im Folgenden** möchte ich …"],
+        ["These", "**Ich vertrete die Auffassung**, dass … / **Meiner Ansicht nach** …"],
+        ["Argument", "**Dafür spricht**, dass … / **Hinzu kommt**, dass … / **Darüber hinaus** …"],
+        ["Gegenargument", "**Man könnte einwenden**, dass … / **Dagegen spricht**, dass …"],
+        ["Schluss", "**Zusammenfassend lässt sich sagen**, dass … / **Abschließend** …"]
+      ],
+      "note": "One paragraph per argument: claim, reason, example."
+    },
+    {
+      "id": "fehler",
+      "type": "rules",
+      "title": "Typische Fehler",
+      "subtitle": "Checks before you hand in a B2 text",
+      "units": ["b2-12", "b2-14"],
+      "points": ["b2-14/wiederholung-haeufigste-fehler-b2", "b2-14/pruefungsstrategien-b2", "b2-12/verben-feste-praepositionen-b2"],
+      "items": [
+        "Verb second: ~~Am Ende ich habe~~ → Am Ende **habe ich** …",
+        "Verb last after weil, dass, obwohl: ~~…, weil es ist teuer~~ → …, weil es teuer **ist**.",
+        "Fixed prepositions: ~~warten für~~ → warten **auf**; ~~teilnehmen in~~ → teilnehmen **an**; ~~abhängig auf~~ → abhängig **von**.",
+        "Genitive in writing: ~~wegen dem Wetter~~ → wegen **des** Wetters.",
+        "seit, not vor, for something still going on: ~~Ich wohne vor fünf Jahren hier~~ → Ich wohne **seit** fünf Jahren hier.",
+        "Passive with werden: ~~Das Museum hat 2019 eröffnet worden~~ → Das Museum **wurde** 2019 **eröffnet**."
+      ],
+      "note": "Read your text once for each check, not once for everything."
+    }
+  ]
+}

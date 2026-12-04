@@ -1,0 +1,1164 @@
+{
+ "id": "b2-01",
+ "level": "B2",
+ "title": "Arbeitswelt im Wandel",
+ "title_en": "The changing world of work",
+ "can_do": [
+  "Understand newspaper articles about new working models such as remote work and the four-day week",
+  "Switch between Verbalstil and Nominalstil when reading and writing formal texts",
+  "Use common Nomen-Verb-Verbindungen (eine Entscheidung treffen, in Kauf nehmen …) correctly",
+  "Argue for and against working models in a team discussion and negotiate a compromise",
+  "Write a forum post giving a reasoned opinion on the future of work"
+ ],
+ "words": [
+  {
+   "de": "der Wandel",
+   "en": "change, transformation",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Die Arbeitswelt befindet sich in einem tiefgreifenden Wandel.",
+   "ex_en": "The world of work is undergoing profound change."
+  },
+  {
+   "de": "die Arbeitswelt",
+   "en": "the world of work",
+   "pos": "noun",
+   "plural": "die Arbeitswelten",
+   "ex": "Künstliche Intelligenz wird die Arbeitswelt stark verändern.",
+   "ex_en": "Artificial intelligence will change the world of work dramatically."
+  },
+  {
+   "de": "das Homeoffice",
+   "en": "working from home; home office",
+   "pos": "noun",
+   "plural": "die Homeoffices",
+   "ex": "Seit der Pandemie arbeite ich zwei Tage pro Woche im Homeoffice.",
+   "ex_en": "Since the pandemic I've worked from home two days a week."
+  },
+  {
+   "de": "die Digitalisierung",
+   "en": "digitalisation",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Die Digitalisierung hat viele Arbeitsabläufe beschleunigt.",
+   "ex_en": "Digitalisation has sped up many work processes."
+  },
+  {
+   "de": "die Automatisierung",
+   "en": "automation",
+   "pos": "noun",
+   "plural": "die Automatisierungen",
+   "ex": "Durch die Automatisierung fallen einfache Tätigkeiten weg.",
+   "ex_en": "Simple tasks are disappearing because of automation."
+  },
+  {
+   "de": "die Work-Life-Balance",
+   "en": "work-life balance",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Für junge Bewerber ist eine gute Work-Life-Balance oft wichtiger als ein hohes Gehalt.",
+   "ex_en": "For young applicants a good work-life balance is often more important than a high salary."
+  },
+  {
+   "de": "die Gleitzeit",
+   "en": "flexitime",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Dank Gleitzeit kann ich meine Kinder morgens selbst in die Kita bringen.",
+   "ex_en": "Thanks to flexitime I can take my children to nursery myself in the morning."
+  },
+  {
+   "de": "die Vier-Tage-Woche",
+   "en": "four-day week",
+   "pos": "noun",
+   "plural": "die Vier-Tage-Wochen",
+   "ex": "Immer mehr Unternehmen testen die Vier-Tage-Woche.",
+   "ex_en": "More and more companies are trying out the four-day week."
+  },
+  {
+   "de": "das Großraumbüro",
+   "en": "open-plan office",
+   "pos": "noun",
+   "ex": "Im Großraumbüro ist es oft zu laut.",
+   "ex_en": "It's often too loud in the open-plan office.",
+   "plural": "die Großraumbüros"
+  },
+  {
+   "de": "der Arbeitnehmer / die Arbeitnehmerin",
+   "en": "employee",
+   "pos": "noun",
+   "plural": "die Arbeitnehmer / die Arbeitnehmerinnen",
+   "ex": "Arbeitnehmer haben in Deutschland Anspruch auf mindestens 20 Urlaubstage.",
+   "ex_en": "In Germany employees are entitled to at least 20 days of holiday."
+  },
+  {
+   "de": "die Belegschaft",
+   "en": "workforce, staff (of a company)",
+   "pos": "noun",
+   "plural": "die Belegschaften",
+   "ex": "Die Belegschaft wurde nicht über die Pläne informiert.",
+   "ex_en": "The staff weren't informed about the plans."
+  },
+  {
+   "de": "die Führungskraft",
+   "en": "manager, executive",
+   "pos": "noun",
+   "plural": "die Führungskräfte",
+   "ex": "Führungskräfte sollten mit gutem Beispiel vorangehen.",
+   "ex_en": "Managers should lead by example."
+  },
+  {
+   "de": "die Geschäftsleitung",
+   "en": "management, board",
+   "pos": "noun",
+   "plural": "die Geschäftsleitungen",
+   "ex": "Die Geschäftsleitung hat die Präsenzpflicht wieder eingeführt.",
+   "ex_en": "Management has reintroduced compulsory office attendance."
+  },
+  {
+   "de": "der Fachkräftemangel",
+   "en": "shortage of skilled workers",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Der Fachkräftemangel betrifft vor allem die Pflege und das Handwerk.",
+   "ex_en": "The shortage of skilled workers mainly affects care and the trades."
+  },
+  {
+   "de": "die Produktivität",
+   "en": "productivity",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Kürzere Besprechungen steigern die Produktivität.",
+   "ex_en": "Shorter meetings increase productivity."
+  },
+  {
+   "de": "die Erreichbarkeit",
+   "en": "availability, being reachable",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Ständige Erreichbarkeit nach Feierabend macht viele Menschen krank.",
+   "ex_en": "Being constantly reachable after work makes many people ill."
+  },
+  {
+   "de": "die Präsenzpflicht",
+   "en": "obligation to be physically present (at the office)",
+   "pos": "noun",
+   "plural": "–",
+   "ex": "Viele Angestellte lehnen eine strenge Präsenzpflicht ab.",
+   "ex_en": "Many employees reject a strict obligation to be in the office."
+  },
+  {
+   "de": "die Selbstständigkeit",
+   "en": "self-employment; independence",
+   "pos": "noun",
+   "ex": "Nach 15 Jahren als Angestellte wagte sie den Schritt in die Selbstständigkeit.",
+   "ex_en": "After 15 years as an employee she dared to become self-employed.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Videokonferenz",
+   "en": "video conference",
+   "pos": "noun",
+   "plural": "die Videokonferenzen",
+   "ex": "Nach drei Videokonferenzen am Stück bin ich völlig erschöpft.",
+   "ex_en": "After three video calls in a row I'm completely exhausted."
+  },
+  {
+   "de": "der Betriebsrat",
+   "en": "works council",
+   "pos": "noun",
+   "plural": "die Betriebsräte",
+   "ex": "Der Betriebsrat vertritt die Interessen der Beschäftigten.",
+   "ex_en": "The works council represents the interests of the staff."
+  },
+  {
+   "de": "die Gewerkschaft",
+   "en": "trade union",
+   "pos": "noun",
+   "plural": "die Gewerkschaften",
+   "ex": "Die Gewerkschaft fordert höhere Löhne und kürzere Arbeitszeiten.",
+   "ex_en": "The union is demanding higher wages and shorter working hours."
+  },
+  {
+   "de": "die Arbeitsverdichtung",
+   "en": "work intensification (more work in the same time)",
+   "pos": "noun",
+   "plural": "–",
+   "ex": "Die Arbeitsverdichtung führt bei vielen zu Stress.",
+   "ex_en": "Work intensification leads to stress for many people."
+  },
+  {
+   "de": "der Leistungsdruck",
+   "en": "pressure to perform",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "In der Branche herrscht ein enormer Leistungsdruck.",
+   "ex_en": "There is enormous pressure to perform in the industry."
+  },
+  {
+   "de": "die Belastung",
+   "en": "strain, burden",
+   "pos": "noun",
+   "plural": "die Belastungen",
+   "ex": "Die psychische Belastung am Arbeitsplatz hat zugenommen.",
+   "ex_en": "Psychological strain at work has increased."
+  },
+  {
+   "de": "die Vereinbarkeit von Familie und Beruf",
+   "en": "balancing family and career (compatibility)",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Flexible Arbeitszeiten verbessern die Vereinbarkeit von Familie und Beruf.",
+   "ex_en": "Flexible working hours make it easier to combine family and career."
+  },
+  {
+   "de": "die Branche",
+   "en": "industry, sector",
+   "pos": "noun",
+   "plural": "die Branchen",
+   "ex": "In welcher Branche arbeiten Sie?",
+   "ex_en": "Which industry do you work in?"
+  },
+  {
+   "de": "die Krankmeldung",
+   "en": "sick note; notification of sickness",
+   "pos": "noun",
+   "plural": "die Krankmeldungen",
+   "ex": "Seit der Umstellung gibt es deutlich weniger Krankmeldungen.",
+   "ex_en": "Since the changeover there have been far fewer sick notes."
+  },
+  {
+   "de": "die Umstellung",
+   "en": "changeover, adjustment",
+   "pos": "noun",
+   "plural": "die Umstellungen",
+   "ex": "Die Umstellung auf das neue System hat drei Monate gedauert.",
+   "ex_en": "The changeover to the new system took three months."
+  },
+  {
+   "de": "der Arbeitsablauf",
+   "en": "work process, workflow",
+   "pos": "noun",
+   "plural": "die Arbeitsabläufe",
+   "ex": "Wir müssen unsere Arbeitsabläufe vereinfachen.",
+   "ex_en": "We need to simplify our workflows."
+  },
+  {
+   "de": "die Kernarbeitszeit",
+   "en": "core working hours",
+   "pos": "noun",
+   "ex": "Die Kernarbeitszeit liegt bei uns zwischen 10 und 15 Uhr.",
+   "ex_en": "Our core working hours are between 10 a.m. and 3 p.m.",
+   "plural": "die Kernarbeitszeiten"
+  },
+  {
+   "de": "der Arbeitsmarkt",
+   "en": "labour market",
+   "pos": "noun",
+   "plural": "die Arbeitsmärkte",
+   "ex": "Auf dem Arbeitsmarkt werden IT-Fachleute dringend gesucht.",
+   "ex_en": "IT specialists are urgently needed on the labour market."
+  },
+  {
+   "de": "ersetzen",
+   "en": "to replace",
+   "pos": "verb",
+   "forms": "ersetzt, ersetzte, hat ersetzt",
+   "ex": "Software kann viele Routineaufgaben ersetzen, aber nicht jede menschliche Entscheidung.",
+   "ex_en": "Software can replace many routine tasks, but not every human decision."
+  },
+  {
+   "de": "einführen",
+   "en": "to introduce; separable",
+   "pos": "verb",
+   "forms": "führt ein, führte ein, hat eingeführt",
+   "ex": "Unsere Firma hat letztes Jahr Gleitzeit eingeführt.",
+   "ex_en": "Our company introduced flexitime last year."
+  },
+  {
+   "de": "abschaffen",
+   "en": "to abolish, get rid of; separable",
+   "pos": "verb",
+   "forms": "schafft ab, schaffte ab, hat abgeschafft",
+   "ex": "Die Stempeluhr wurde endlich abgeschafft.",
+   "ex_en": "The time clock was finally abolished."
+  },
+  {
+   "de": "sich auswirken auf + Akk.",
+   "en": "to have an effect on; separable",
+   "pos": "verb",
+   "forms": "wirkt sich aus, wirkte sich aus, hat sich ausgewirkt",
+   "ex": "Lange Arbeitszeiten wirken sich negativ auf die Gesundheit aus.",
+   "ex_en": "Long working hours have a negative effect on health."
+  },
+  {
+   "de": "der Arbeitsweg",
+   "en": "journey to work, commute",
+   "pos": "noun",
+   "ex": "Durch das Homeoffice fällt mein langer Arbeitsweg weg.",
+   "ex_en": "Working from home means I no longer have my long commute.",
+   "plural": "die Arbeitswege"
+  },
+  {
+   "de": "der Stellenabbau",
+   "en": "job cuts",
+   "pos": "noun",
+   "ex": "Die Firma hat einen massiven Stellenabbau angekündigt.",
+   "ex_en": "The company has announced massive job cuts.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Überlastung",
+   "en": "overload, overwork",
+   "pos": "noun",
+   "ex": "Dauerhafte Überlastung kann krank machen.",
+   "ex_en": "Constant overwork can make you ill.",
+   "plural": "die Überlastungen"
+  },
+  {
+   "de": "profitieren von + Dat.",
+   "en": "to benefit from",
+   "pos": "verb",
+   "forms": "profitiert, profitierte, hat profitiert",
+   "ex": "Von der neuen Regelung profitieren vor allem Eltern.",
+   "ex_en": "Parents in particular benefit from the new rule."
+  },
+  {
+   "de": "umsetzen",
+   "en": "to implement, put into practice; separable",
+   "pos": "verb",
+   "forms": "setzt um, setzte um, hat umgesetzt",
+   "ex": "Die Idee ist gut, aber schwer umzusetzen.",
+   "ex_en": "The idea is good but hard to put into practice."
+  },
+  {
+   "de": "sich abgrenzen von + Dat.",
+   "en": "to set boundaries, distance oneself; separable",
+   "pos": "verb",
+   "forms": "grenzt sich ab, grenzte sich ab, hat sich abgegrenzt",
+   "ex": "Im Homeoffice fällt es mir schwer, mich von der Arbeit abzugrenzen.",
+   "ex_en": "Working from home I find it hard to switch off from work."
+  },
+  {
+   "de": "begrüßen",
+   "en": "to welcome (a decision, idea); to greet",
+   "pos": "verb",
+   "forms": "begrüßt, begrüßte, hat begrüßt",
+   "ex": "Die Gewerkschaft begrüßt den Vorschlag ausdrücklich.",
+   "ex_en": "The union expressly welcomes the proposal."
+  },
+  {
+   "de": "flexibel",
+   "en": "flexible",
+   "pos": "adj",
+   "ex": "Ich wünsche mir flexiblere Arbeitszeiten.",
+   "ex_en": "I'd like more flexible working hours."
+  },
+  {
+   "de": "ortsunabhängig",
+   "en": "location-independent, from anywhere",
+   "pos": "adj",
+   "ex": "Als Programmiererin kann sie ortsunabhängig arbeiten.",
+   "ex_en": "As a programmer she can work from anywhere."
+  },
+  {
+   "de": "erreichbar",
+   "en": "reachable, available",
+   "pos": "adj",
+   "ex": "Am Wochenende bin ich für die Firma nicht erreichbar.",
+   "ex_en": "At weekends I'm not reachable for the company."
+  },
+  {
+   "de": "zunehmend",
+   "en": "increasingly",
+   "pos": "adv",
+   "ex": "Routineaufgaben werden zunehmend von Maschinen erledigt.",
+   "ex_en": "Routine tasks are increasingly done by machines."
+  },
+  {
+   "de": "mittelständisch",
+   "en": "medium-sized (company)",
+   "pos": "adj",
+   "ex": "Sie arbeitet für ein mittelständisches Unternehmen in Leipzig.",
+   "ex_en": "She works for a medium-sized company in Leipzig."
+  },
+  {
+   "de": "unverzichtbar",
+   "en": "indispensable",
+   "pos": "adj",
+   "ex": "In der Pflege ist die Anwesenheit des Personals unverzichtbar.",
+   "ex_en": "In care, staff being physically present is indispensable."
+  },
+  {
+   "de": "unbefristet",
+   "en": "permanent, open-ended (contract)",
+   "pos": "adj",
+   "ex": "Nach zwei Jahren hat er endlich einen unbefristeten Vertrag bekommen.",
+   "ex_en": "After two years he finally got a permanent contract."
+  },
+  {
+   "de": "eine Entscheidung treffen",
+   "en": "to make a decision",
+   "pos": "phrase",
+   "ex": "Bis Freitag müssen wir eine Entscheidung treffen.",
+   "ex_en": "We have to make a decision by Friday."
+  },
+  {
+   "de": "eine Rolle spielen",
+   "en": "to play a role, to matter",
+   "pos": "phrase",
+   "ex": "Das Gehalt spielt für mich nur eine kleine Rolle.",
+   "ex_en": "Salary only matters a little to me."
+  },
+  {
+   "de": "Rücksicht nehmen auf + Akk.",
+   "en": "to show consideration for",
+   "pos": "phrase",
+   "ex": "Im Großraumbüro sollte man Rücksicht auf die Kollegen nehmen.",
+   "ex_en": "In an open-plan office you should be considerate of your colleagues."
+  },
+  {
+   "de": "Kritik üben an + Dat.",
+   "en": "to criticise (formal)",
+   "pos": "phrase",
+   "ex": "Der Betriebsrat übt scharfe Kritik an den Sparplänen.",
+   "ex_en": "The works council is sharply criticising the cost-cutting plans."
+  },
+  {
+   "de": "etwas in Kauf nehmen",
+   "en": "to accept, put up with (a downside)",
+   "pos": "phrase",
+   "ex": "Für die Stelle nehme ich einen längeren Arbeitsweg in Kauf.",
+   "ex_en": "I'll put up with a longer commute for the job."
+  },
+  {
+   "de": "zur Verfügung stehen",
+   "en": "to be available",
+   "pos": "phrase",
+   "ex": "Für Fragen stehe ich Ihnen jederzeit zur Verfügung.",
+   "ex_en": "I'm available for questions at any time."
+  },
+  {
+   "de": "etwas zur Verfügung stellen",
+   "en": "to provide, make available",
+   "pos": "phrase",
+   "ex": "Die Firma stellt allen Mitarbeitenden einen Laptop zur Verfügung.",
+   "ex_en": "The company provides all staff with a laptop."
+  },
+  {
+   "de": "Verantwortung übernehmen für + Akk.",
+   "en": "to take responsibility for",
+   "pos": "phrase",
+   "ex": "Wer übernimmt die Verantwortung für das Projekt?",
+   "ex_en": "Who's taking responsibility for the project?"
+  },
+  {
+   "de": "einen Beitrag leisten zu + Dat.",
+   "en": "to make a contribution to",
+   "pos": "phrase",
+   "ex": "Jeder kann einen Beitrag zu einem besseren Betriebsklima leisten.",
+   "ex_en": "Everyone can contribute to a better working atmosphere."
+  },
+  {
+   "de": "Maßnahmen ergreifen",
+   "en": "to take measures",
+   "pos": "phrase",
+   "ex": "Die Regierung muss Maßnahmen gegen den Fachkräftemangel ergreifen.",
+   "ex_en": "The government must take measures against the shortage of skilled workers."
+  },
+  {
+   "de": "Einfluss nehmen auf + Akk.",
+   "en": "to influence, exert influence on",
+   "pos": "phrase",
+   "ex": "Der Betriebsrat kann auf die Arbeitszeitregelung Einfluss nehmen.",
+   "ex_en": "The works council can influence the working-time rules."
+  },
+  {
+   "de": "etwas infrage stellen",
+   "en": "to question, call into question (also: in Frage stellen)",
+   "pos": "phrase",
+   "ex": "Die Studie stellt die Vorteile des Homeoffice infrage.",
+   "ex_en": "The study calls the benefits of working from home into question."
+  },
+  {
+   "de": "unter Druck stehen",
+   "en": "to be under pressure",
+   "pos": "phrase",
+   "ex": "Seit der Umstrukturierung stehen alle unter großem Druck.",
+   "ex_en": "Since the restructuring everyone has been under a lot of pressure."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "nominalisierung-nominalstil",
+   "title": "Nominalisierung: Verbalstil und Nominalstil",
+   "explain": "**Nominalstil** packs the content of a whole clause into a noun phrase. It's the hallmark of written, formal German — newspapers, reports, official letters, academic texts — and B2 reading and writing tasks are full of it. **Verbalstil**, with verbs and subordinate clauses, is what people use when they speak. At B2 you need to read Nominalstil fluently and be able to switch in both directions.\n\n| Verbalstil | Nominalstil |\n|---|---|\n| *Weil die Mieten steigen, …* | *Wegen **des Anstiegs** der Mieten …* |\n| *Nachdem sie die Prüfung bestanden hatte, …* | *Nach **dem Bestehen** der Prüfung …* |\n| *Obwohl die Arbeitszeit verkürzt wurde, …* | *Trotz **der Verkürzung** der Arbeitszeit …* |\n| *Wenn man im Homeoffice arbeitet, …* | *Beim **Arbeiten** im Homeoffice …* |\n| *Damit die Abläufe verbessert werden, …* | *Zur **Verbesserung** der Abläufe …* |\n| *Indem wir Software einsetzen, …* | *Durch **den Einsatz** von Software …* |\n\n**How the verb becomes a noun**\n- **-ung** (always feminine): einführen → *die Einführung*, verbessern → *die Verbesserung*\n- **the infinitive** (always neuter, capitalised): arbeiten → *das Arbeiten*, bestehen → *das Bestehen*\n- **the bare stem**, often with a vowel change (mostly masculine): ansteigen → *der Anstieg*, beginnen → *der Beginn*, abschließen → *der Abschluss*, einsetzen → *der Einsatz*\n- **-(at)ion** for verbs in *-ieren*: reagieren → *die Reaktion*, produzieren → *die Produktion*\n\nYou can't always predict the form, so learn the noun together with the verb.\n\n**Step by step**\n1. Replace the conjunction with a preposition: *weil → wegen*, *obwohl → trotz*, *wenn/als → bei*, *nachdem → nach*, *bevor → vor*, *damit / um … zu → zu* (or *für*), *während → während*, *indem → durch*.\n2. Turn the verb into a noun.\n3. The subject or object of the verb becomes a **genitive** after the noun — or *von* + Dativ if there's no article: *die Firma reagiert → die Reaktion **der Firma***; *wir führen Gleitzeit ein → die Einführung **von Gleitzeit***.\n4. Adverbs become **adjectives** with endings: *Die Firma reagiert **schnell**. → die **schnelle** Reaktion der Firma*.\n5. Personal pronouns become possessive articles: *dass **wir** kündigen → **unsere** Kündigung*.\n\n**Examples**\n- ***Wegen der Einführung** von Gleitzeit kommen viele später ins Büro.* — Because flexitime has been introduced, many people come to the office later.\n- ***Bei der Suche** nach Fachkräften helfen soziale Netzwerke.* — Social networks help when you're looking for skilled workers.\n- ***Nach Abschluss** des Projekts machen wir eine Pause.* — Once the project is finished, we'll take a break.\n- ***Zur Entlastung** der Belegschaft wurden zwei neue Stellen geschaffen.* — Two new posts were created to take pressure off the staff.\n\n**Pitfalls**\n- The preposition decides the case: *wegen, trotz, während* take the **genitive** (*trotz **der** Kritik*, not *trotz die Kritik*); *bei, nach, zu, von, vor* take the dative (*beim, zum, zur*).\n- Don't stack genitives endlessly: *die Einführung der Regelung der Arbeitszeit der Mitarbeiter* is grammatical but unreadable. In your own texts, use Nominalstil in moderation and mix it with clauses — that's what good B2 writing looks like.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "einführen → die ___",
+     "answers": [
+      "Einführung"
+     ],
+     "en": "to introduce → the introduction",
+     "hint": "-ung"
+    },
+    {
+     "type": "gap",
+     "prompt": "ansteigen → der ___",
+     "answers": [
+      "Anstieg"
+     ],
+     "en": "to rise → the rise",
+     "hint": "bare stem"
+    },
+    {
+     "type": "gap",
+     "prompt": "abschließen → der ___",
+     "answers": [
+      "Abschluss"
+     ],
+     "en": "to finish → the completion",
+     "hint": "bare stem with a vowel change"
+    },
+    {
+     "type": "gap",
+     "prompt": "reagieren → die ___",
+     "answers": [
+      "Reaktion"
+     ],
+     "en": "to react → the reaction"
+    },
+    {
+     "type": "gap",
+     "prompt": "Nachdem sie das Studium abgeschlossen hatte, zog sie nach Hamburg. → Nach dem ___ des Studiums zog sie nach Hamburg.",
+     "answers": [
+      "Abschluss"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Weil die Mieten steigen, ziehen viele aufs Land. → ___ des Anstiegs der Mieten ziehen viele aufs Land.",
+     "answers": [
+      "Wegen",
+      "Aufgrund"
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Obwohl die Arbeitszeit verkürzt wurde, blieb die Produktivität gleich. → ___ blieb die Produktivität gleich.",
+     "options": [
+      "Trotz der Verkürzung der Arbeitszeit",
+      "Wegen der Verkürzung der Arbeitszeit",
+      "Trotz die Verkürzung der Arbeitszeit"
+     ],
+     "answer": 0,
+     "explain": "*obwohl* (concession) becomes *trotz*, and *trotz* takes the genitive: *der Verkürzung*. *Wegen* would mean 'because of'."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wenn man im Homeoffice arbeitet, vergisst man leicht die Pausen. → ___ vergisst man leicht die Pausen.",
+     "options": [
+      "Beim Arbeiten im Homeoffice",
+      "Bei Arbeiten im Homeoffice",
+      "Während dem Arbeiten im Homeoffice"
+     ],
+     "answer": 0,
+     "explain": "*wenn* becomes *bei*, and the nominalised infinitive is neuter: *bei dem Arbeiten* → ***beim** Arbeiten*."
+    },
+    {
+     "type": "choice",
+     "prompt": "dass die Firma schnell reagiert → ?",
+     "options": [
+      "die schnelle Reaktion der Firma",
+      "die schnell Reaktion der Firma",
+      "die schnelle Reaktion die Firma"
+     ],
+     "answer": 0,
+     "explain": "The adverb *schnell* becomes an adjective with an ending (*schnelle*), and the subject *die Firma* becomes a genitive (*der Firma*)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which is the Verbalstil version of: *Zur Verbesserung der Arbeitsabläufe wurde eine Software eingeführt.*",
+     "options": [
+      "Damit die Arbeitsabläufe verbessert werden, wurde eine Software eingeführt.",
+      "Weil die Arbeitsabläufe verbessert wurden, wurde eine Software eingeführt.",
+      "Nachdem die Arbeitsabläufe verbessert wurden, wurde eine Software eingeführt."
+     ],
+     "answer": 0,
+     "explain": "*zu(r)* + noun expresses a purpose, so it corresponds to *damit* or *um … zu*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalstil: Weil die Kosten gestiegen sind, hat die Firma Stellen abgebaut.",
+     "answers": [
+      "Wegen des Anstiegs der Kosten hat die Firma Stellen abgebaut.",
+      "Wegen des Kostenanstiegs hat die Firma Stellen abgebaut.",
+      "Aufgrund des Anstiegs der Kosten hat die Firma Stellen abgebaut.",
+      "Aufgrund des Kostenanstiegs hat die Firma Stellen abgebaut.",
+      "Wegen der gestiegenen Kosten hat die Firma Stellen abgebaut.",
+      "Aufgrund der gestiegenen Kosten hat die Firma Stellen abgebaut."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalstil: Nachdem die Vier-Tage-Woche eingeführt worden war, sank die Zahl der Krankmeldungen.",
+     "answers": [
+      "Nach der Einführung der Vier-Tage-Woche sank die Zahl der Krankmeldungen.",
+      "Nach Einführung der Vier-Tage-Woche sank die Zahl der Krankmeldungen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbalstil (use 'bevor' and 'Sie'): Vor der Unterzeichnung des Vertrags sollten Sie alles genau lesen.",
+     "answers": [
+      "Bevor Sie den Vertrag unterzeichnen, sollten Sie alles genau lesen.",
+      "Bevor Sie den Vertrag unterschreiben, sollten Sie alles genau lesen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbalstil (use 'indem'): Durch den Einsatz von Software sparen wir viel Zeit.",
+     "answers": [
+      "Indem wir Software einsetzen, sparen wir viel Zeit.",
+      "Wir sparen viel Zeit, indem wir Software einsetzen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Suche",
+      "Fachkräften",
+      "soziale",
+      "Netzwerke",
+      "Bei",
+      ".",
+      "helfen",
+      "der",
+      "nach"
+     ],
+     "answers": [
+      "Bei der Suche nach Fachkräften helfen soziale Netzwerke.",
+      "Soziale Netzwerke helfen bei der Suche nach Fachkräften."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Despite the introduction of flexitime, many employees are dissatisfied.",
+     "answers": [
+      "Trotz der Einführung der Gleitzeit sind viele Mitarbeiter unzufrieden.",
+      "Trotz der Einführung der Gleitzeit sind viele Mitarbeitende unzufrieden.",
+      "Trotz der Einführung der Gleitzeit sind viele Mitarbeiterinnen und Mitarbeiter unzufrieden.",
+      "Trotz der Einführung der Gleitzeit sind viele Beschäftigte unzufrieden.",
+      "Trotz der Einführung der Gleitzeit sind viele Angestellte unzufrieden.",
+      "Trotz der Einführung der Gleitzeit sind viele Arbeitnehmer unzufrieden.",
+      "Trotz der Einführung von Gleitzeit sind viele Mitarbeiter unzufrieden.",
+      "Trotz der Einführung von Gleitzeit sind viele Mitarbeitende unzufrieden.",
+      "Trotz der Einführung von Gleitzeit sind viele Mitarbeiterinnen und Mitarbeiter unzufrieden.",
+      "Trotz der Einführung von Gleitzeit sind viele Beschäftigte unzufrieden.",
+      "Trotz der Einführung von Gleitzeit sind viele Angestellte unzufrieden.",
+      "Trotz der Einführung von Gleitzeit sind viele Arbeitnehmer unzufrieden."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalstil (use 'wegen'): Weil die Arbeitslosigkeit gestiegen ist, wird über den Mindestlohn diskutiert.",
+     "answers": [
+      "Wegen des Anstiegs der Arbeitslosigkeit wird über den Mindestlohn diskutiert.",
+      "Wegen der gestiegenen Arbeitslosigkeit wird über den Mindestlohn diskutiert."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbalstil (use 'weil'): Wegen der Benachteiligung von Frauen im Beruf fordern viele mehr Gleichberechtigung.",
+     "answers": [
+      "Weil Frauen im Beruf benachteiligt werden, fordern viele mehr Gleichberechtigung."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Trotz die Einführung von Gleitzeit kommen viele Mitarbeiter weiterhin um acht Uhr ins Büro.",
+     "answers": [
+      "Trotz der Einführung von Gleitzeit kommen viele Mitarbeiter weiterhin um acht Uhr ins Büro.",
+      "Viele Mitarbeiter kommen trotz der Einführung von Gleitzeit weiterhin um acht Uhr ins Büro."
+     ],
+     "explain": "*trotz* takes the **genitive**, so *die Einführung* becomes *der Einführung*. The preposition decides the case of the whole noun phrase."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wegen ___ (die Digitalisierung) verändern sich viele Arbeitsabläufe. Zur ___ (entlasten) der Belegschaft hat unsere Firma neue Software eingeführt. Beim ___ (arbeiten) im Homeoffice spart man außerdem den Weg ins Büro. Nach der ___ (umstellen) wollen wir die Ergebnisse prüfen.",
+     "answers": [
+      "der Digitalisierung | Entlastung | Arbeiten | Umstellung"
+     ],
+     "en": "Because of digitalisation, many work processes are changing. To take pressure off the staff, our company has introduced new software. When working from home you also save the journey to the office. After the changeover we want to check the results."
+    },
+    {
+     "type": "free",
+     "prompt": "Your company has changed the way it works. Write 2-4 sentences for a formal notice to staff saying what has changed and why, in Nominalstil rather than with weil- or damit-clauses.",
+     "criteria": "Uses at least two nominalised phrases (preposition + verbal noun, e.g. wegen der Einführung, zur Entlastung, durch den Einsatz) with the right case: genitive after wegen/trotz, dative after bei/nach/zu. The verb comes straight after a phrase in position 1. 2-4 sentences, formal.",
+     "model": "Wegen der steigenden Nachfrage wurde die Belegschaft im Januar vergrößert. Zur Entlastung der Mitarbeiter gilt ab März eine Vier-Tage-Woche. Durch den Einsatz neuer Software sollen außerdem die Arbeitsabläufe einfacher werden."
+    }
+   ]
+  },
+  {
+   "id": "nomen-verb-verbindungen-1",
+   "title": "Nomen-Verb-Verbindungen I",
+   "explain": "A **Nomen-Verb-Verbindung** (NVV) is a fixed pairing of a noun and a verb in which the noun carries most of the meaning: *eine Entscheidung **treffen*** (to make a decision), *eine Rolle **spielen*** (to play a role). They are everywhere in news, work e-mails and exam texts, and choosing the right verb is one of the clearest signs of B2-level German. The verb is fixed: English \"make a decision\" tempts you to say *eine Entscheidung machen*, which a German hears immediately as a mistake.\n\n| Nomen-Verb-Verbindung | meaning | simple verb |\n|---|---|---|\n| eine Entscheidung treffen | to make a decision | entscheiden |\n| eine Rolle spielen | to matter, play a role | — |\n| Rücksicht nehmen auf + Akk. | to be considerate of | — |\n| Kritik üben an + Dat. | to criticise | kritisieren |\n| etwas in Kauf nehmen | to accept (a downside) | — |\n| zur Verfügung stehen | to be available | verfügbar sein |\n| etwas zur Verfügung stellen | to provide | bereitstellen |\n| Verantwortung übernehmen für + Akk. | to take responsibility | — |\n| einen Beitrag leisten zu + Dat. | to contribute | beitragen |\n| Maßnahmen ergreifen | to take measures | — |\n| Einfluss nehmen auf + Akk. | to influence | beeinflussen |\n| etwas infrage stellen | to question | bezweifeln |\n\n**Why use them?** Where a simple verb exists, it's fine in speech. The NVV is more formal, and often more precise: *Kritik üben* sounds more official than *kritisieren*, and *in Kauf nehmen* (accept a disadvantage for the sake of a benefit) has no one-word equivalent at all.\n\n**Examples**\n- *Wir müssen bis Freitag eine Entscheidung **treffen**.* — We have to make a decision by Friday.\n- *Das Gehalt **spielt** für mich keine große **Rolle**.* — Salary doesn't matter much to me.\n- *Die Firma **stellt** allen einen Laptop **zur Verfügung**.* — The company provides everyone with a laptop.\n- *Für ein langes Wochenende **nehme** ich lange Arbeitstage **in Kauf**.* — I'll put up with long working days for a long weekend.\n\n**How to use them**\n1. Learn the whole block: article (or none), preposition and case — *Rücksicht nehmen **auf + Akk.***.\n2. Conjugate the verb as usual. The noun part behaves like the prefix of a separable verb and goes towards the end of the clause: *Er **nimmt** keine Rücksicht auf seine Kollegen.* — *…, weil er keine Rücksicht auf seine Kollegen **nimmt**.*\n3. In the Perfekt the Partizip goes last: *Wir **haben** noch keine Entscheidung **getroffen**.*\n\n**Pitfalls**\n- Don't translate the verb from English: *eine Entscheidung **treffen*** (not *machen*), *eine Frage **stellen*** (not *fragen machen*), *Maßnahmen **ergreifen*** (not *nehmen*).\n- Negation: when the noun has no article or an indefinite one, negate with **kein**: *Er nimmt **keine** Rücksicht.* When the noun sits in a prepositional phrase, use **nicht**: *Das Büro steht uns **nicht** zur Verfügung.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Wir müssen bis Freitag eine Entscheidung ___.",
+     "answers": [
+      "treffen"
+     ],
+     "en": "We have to make a decision by Friday."
+    },
+    {
+     "type": "gap",
+     "prompt": "Geld spielt für mich keine große ___.",
+     "answers": [
+      "Rolle"
+     ],
+     "en": "Money doesn't matter much to me."
+    },
+    {
+     "type": "gap",
+     "prompt": "Bitte nehmen Sie im Großraumbüro ___ auf Ihre Kolleginnen und Kollegen.",
+     "answers": [
+      "Rücksicht"
+     ],
+     "en": "Please be considerate of your colleagues in the open-plan office."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Firma ___ allen Mitarbeitenden ein Diensthandy zur Verfügung.",
+     "answers": [
+      "stellt"
+     ],
+     "en": "The company provides all staff with a work phone."
+    },
+    {
+     "type": "gap",
+     "prompt": "Für eine günstigere Wohnung ___ viele Pendler lange Fahrzeiten in Kauf.",
+     "answers": [
+      "nehmen"
+     ],
+     "en": "Many commuters put up with long journeys for a cheaper flat."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Betriebsrat hat scharfe Kritik an den Plänen ___.",
+     "answers": [
+      "geübt"
+     ],
+     "en": "The works council sharply criticised the plans."
+    },
+    {
+     "type": "choice",
+     "prompt": "Mit dem neuen Programm wollen wir einen Beitrag zum Klimaschutz ___.",
+     "options": [
+      "leisten",
+      "machen",
+      "geben"
+     ],
+     "answer": 0,
+     "explain": "The fixed verb is *leisten*: *einen Beitrag leisten zu + Dat.*"
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Regierung muss endlich Maßnahmen gegen den Fachkräftemangel ___.",
+     "options": [
+      "ergreifen",
+      "nehmen",
+      "stellen"
+     ],
+     "answer": 0,
+     "explain": "*Maßnahmen ergreifen* (also *treffen*). *nehmen* is a translation from English 'take measures'."
+    },
+    {
+     "type": "choice",
+     "prompt": "Leider ___ ich morgen nicht zur Verfügung.",
+     "options": [
+      "stehe",
+      "stelle",
+      "habe"
+     ],
+     "answer": 0,
+     "explain": "*zur Verfügung stehen* = to be available (subject is the available person/thing). *zur Verfügung stellen* = to make something available."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er nimmt ___ Rücksicht auf seine Kollegen.",
+     "options": [
+      "keine",
+      "nicht",
+      "kein"
+     ],
+     "answer": 0,
+     "explain": "*Rücksicht* has no article here, so it's negated with *kein*; *Rücksicht* is feminine → *keine*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use a Nomen-Verb-Verbindung: Wir entscheiden morgen.",
+     "answers": [
+      "Wir treffen morgen eine Entscheidung.",
+      "Morgen treffen wir eine Entscheidung.",
+      "Wir werden morgen eine Entscheidung treffen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'Kritik üben': Viele Angestellte kritisieren die Präsenzpflicht.",
+     "answers": [
+      "Viele Angestellte üben Kritik an der Präsenzpflicht."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use a simple verb instead of the NVV: Der Chef stellt die Ergebnisse infrage.",
+     "answers": [
+      "Der Chef bezweifelt die Ergebnisse.",
+      "Der Chef zweifelt an den Ergebnissen.",
+      "Der Chef hinterfragt die Ergebnisse."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Perfekt: Niemand übernimmt die Verantwortung für den Fehler.",
+     "answers": [
+      "Niemand hat die Verantwortung für den Fehler übernommen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Firma",
+      "Verfügung",
+      "kostenlos",
+      "Software",
+      "Die",
+      "uns",
+      "stellt",
+      "die",
+      ".",
+      "zur"
+     ],
+     "answers": [
+      "Die Firma stellt uns die Software kostenlos zur Verfügung.",
+      "Die Software stellt uns die Firma kostenlos zur Verfügung.",
+      "Kostenlos stellt uns die Firma die Software zur Verfügung."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Working from home plays an important role for many employees.",
+     "answers": [
+      "Das Homeoffice spielt für viele Beschäftigte eine wichtige Rolle.",
+      "Das Homeoffice spielt für viele Mitarbeitende eine wichtige Rolle.",
+      "Das Homeoffice spielt für viele Mitarbeiter eine wichtige Rolle.",
+      "Das Homeoffice spielt für viele Angestellte eine wichtige Rolle.",
+      "Das Homeoffice spielt für viele Arbeitnehmer eine wichtige Rolle.",
+      "Für viele Beschäftigte spielt das Homeoffice eine wichtige Rolle.",
+      "Für viele Mitarbeitende spielt das Homeoffice eine wichtige Rolle.",
+      "Für viele Mitarbeiter spielt das Homeoffice eine wichtige Rolle.",
+      "Für viele Angestellte spielt das Homeoffice eine wichtige Rolle.",
+      "Für viele Arbeitnehmer spielt das Homeoffice eine wichtige Rolle.",
+      "Homeoffice spielt für viele Beschäftigte eine wichtige Rolle.",
+      "Homeoffice spielt für viele Mitarbeitende eine wichtige Rolle.",
+      "Homeoffice spielt für viele Mitarbeiter eine wichtige Rolle.",
+      "Homeoffice spielt für viele Angestellte eine wichtige Rolle.",
+      "Homeoffice spielt für viele Arbeitnehmer eine wichtige Rolle."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie hat sich freiwillig ___ Verfügung gestellt und arbeitet nun ehrenamtlich im Verein.",
+     "answers": [
+      "zur"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Stadtrat hat noch keine Entscheidung über die Spende ___.",
+     "answers": [
+      "getroffen"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Hilfsorganisation übt scharfe ___ an der wachsenden Armut im Alter.",
+     "answers": [
+      "Kritik"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Wir müssen bis Freitag eine Entscheidung machen.",
+     "answers": [
+      "Wir müssen bis Freitag eine Entscheidung treffen.",
+      "Bis Freitag müssen wir eine Entscheidung treffen."
+     ],
+     "explain": "The verb in a Nomen-Verb-Verbindung is fixed and doesn't follow English: *eine Entscheidung **treffen***, not *machen*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Geschäftsleitung muss endlich ___ ergreifen, denn der Leistungsdruck in unserer Abteilung ist zu hoch. Viele Kollegen üben ___ an den langen Arbeitszeiten. Die Firma stellt uns Laptops zur ___, aber niemand nimmt ___ auf unsere Familien. Dabei spielt das Privatleben für alle eine große ___.",
+     "answers": [
+      "Maßnahmen | Kritik | Verfügung | Rücksicht | Rolle"
+     ],
+     "en": "Management finally has to take measures, because the pressure to perform in our department is too high. Many colleagues criticise the long working hours. The company provides us with laptops, but nobody is considerate of our families. And yet private life plays a big role for everyone."
+    },
+    {
+     "type": "free",
+     "prompt": "Should your company introduce a four-day week? Write 2-4 sentences to the works council giving your view.",
+     "criteria": "Uses at least three different Nomen-Verb-Verbindungen from this point (e.g. eine Entscheidung treffen, eine Rolle spielen, in Kauf nehmen, Verantwortung übernehmen, Maßnahmen ergreifen) with the correct verb, preposition and word order. 2-4 sentences.",
+     "model": "Die Geschäftsleitung sollte bald eine Entscheidung treffen. Für viele Kollegen spielt die Vereinbarkeit von Familie und Beruf eine große Rolle. Für eine Vier-Tage-Woche nehme ich auch längere Arbeitstage in Kauf."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Vier Tage Arbeit, volles Gehalt – ein Modell mit Zukunft?",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Montagmorgen, acht Uhr: Während andere im Stau stehen, sitzt Jana Hoffmann mit einem Kaffee am Küchentisch und klappt ihren Laptop auf.",
+    "en": "Monday morning, eight o'clock: while others are stuck in traffic, Jana Hoffmann is sitting at the kitchen table with a coffee, opening her laptop."
+   },
+   {
+    "de": "Die 34-jährige Projektleiterin arbeitet für ein mittelständisches Softwareunternehmen in Leipzig – und seit einem Jahr nur noch vier Tage pro Woche.",
+    "en": "The 34-year-old project manager works for a medium-sized software company in Leipzig – and for the past year only four days a week."
+   },
+   {
+    "de": "Trotz der Verkürzung der Arbeitszeit ist ihr Gehalt gleich geblieben.",
+    "en": "Despite the reduction in working hours, her salary has stayed the same."
+   },
+   {
+    "de": "„Am Anfang hatte ich Zweifel, ob das funktioniert“, gibt sie zu. „Heute kann ich mir eine Rückkehr zur Fünf-Tage-Woche kaum noch vorstellen.“",
+    "en": "'At first I had doubts whether it would work,' she admits. 'Today I can hardly imagine going back to a five-day week.'"
+   },
+   {
+    "de": "Die Einführung der Vier-Tage-Woche war die Antwort auf ein Problem, das viele Firmen kennen: den Fachkräftemangel.",
+    "en": "Introducing the four-day week was the answer to a problem many companies know: the shortage of skilled workers."
+   },
+   {
+    "de": "„Wir haben monatelang keine Entwicklerinnen und Entwickler gefunden“, erklärt Geschäftsführer Markus Brandt. „Mit Geld allein konnten wir nicht mit den großen Konzernen mithalten.“",
+    "en": "'For months we couldn't find any developers,' explains managing director Markus Brandt. 'We couldn't keep up with the big corporations on money alone.'"
+   },
+   {
+    "de": "Also traf die Geschäftsleitung eine mutige Entscheidung: weniger Stunden bei gleichem Lohn – unter der Bedingung, dass die Produktivität nicht sinkt.",
+    "en": "So the management made a bold decision: fewer hours for the same pay – on condition that productivity doesn't fall."
+   },
+   {
+    "de": "Um das zu erreichen, wurden zunächst alle Arbeitsabläufe auf den Prüfstand gestellt.",
+    "en": "To achieve this, all workflows were first put under scrutiny."
+   },
+   {
+    "de": "Besprechungen dauern seitdem höchstens 30 Minuten, und Routineaufgaben wie die Erstellung von Rechnungen übernimmt eine Software.",
+    "en": "Since then, meetings have lasted 30 minutes at most, and software takes care of routine tasks such as producing invoices."
+   },
+   {
+    "de": "Außerdem gilt eine klare Regel: Außerhalb der Arbeitszeit muss niemand erreichbar sein.",
+    "en": "There's also a clear rule: nobody has to be reachable outside working hours."
+   },
+   {
+    "de": "Die Bilanz nach zwölf Monaten kann sich sehen lassen.",
+    "en": "The results after twelve months are impressive."
+   },
+   {
+    "de": "Die Zahl der Krankmeldungen ist deutlich gesunken, und seit der Umstellung hat kein einziger Mitarbeiter gekündigt.",
+    "en": "The number of sick notes has fallen significantly, and since the changeover not a single employee has resigned."
+   },
+   {
+    "de": "Auf eine Stellenanzeige kommen heute fünfmal so viele Bewerbungen wie früher.",
+    "en": "A job advert now attracts five times as many applications as before."
+   },
+   {
+    "de": "Es gibt allerdings auch kritische Stimmen.",
+    "en": "There are, however, critical voices too."
+   },
+   {
+    "de": "Die zuständige Gewerkschaft begrüßt zwar die Entwicklung, übt aber Kritik an der zunehmenden Arbeitsverdichtung: Wer in vier Tagen das Pensum von fünf schaffen soll, steht unter enormem Druck.",
+    "en": "The union responsible does welcome the development, but criticises the growing intensification of work: anyone who's supposed to do five days' work in four is under enormous pressure."
+   },
+   {
+    "de": "Auch Jana Hoffmann kennt diese Seite: „Der Donnerstag ist oft lang. Aber diesen Preis nehme ich für ein Wochenende von drei Tagen gern in Kauf.“",
+    "en": "Jana Hoffmann knows this side too: 'Thursday is often long. But I'm happy to pay that price for a three-day weekend.'"
+   },
+   {
+    "de": "Hinzu kommt, dass sich das Modell nicht für jede Branche eignet.",
+    "en": "On top of that, the model isn't suitable for every industry."
+   },
+   {
+    "de": "In der Pflege oder im Einzelhandel, wo die Anwesenheit der Beschäftigten unverzichtbar ist, lässt es sich nur mit zusätzlichem Personal umsetzen – und genau das fehlt.",
+    "en": "In care or retail, where staff have to be physically present, it can only be implemented with extra staff – and that's exactly what's missing."
+   },
+   {
+    "de": "Arbeitsmarktforscher sehen in der Vier-Tage-Woche deshalb kein Allheilmittel, sondern ein Werkzeug unter vielen.",
+    "en": "Labour-market researchers therefore see the four-day week not as a cure-all but as one tool among many."
+   },
+   {
+    "de": "Entscheidend ist ihrer Meinung nach, dass Arbeitgeber und Belegschaft gemeinsam nach Lösungen suchen.",
+    "en": "In their view, what matters is that employers and staff look for solutions together."
+   },
+   {
+    "de": "Eine Mehrheit der Beschäftigten fordert laut Umfragen vor allem mehr Einfluss auf die eigene Arbeitszeit.",
+    "en": "According to surveys, a majority of employees above all demand more say over their own working hours."
+   },
+   {
+    "de": "Fest steht: Die Arbeitswelt befindet sich im Wandel, und die Frage, wie viel Arbeit ein gutes Leben braucht, wird uns noch lange beschäftigen.",
+    "en": "One thing is certain: the world of work is changing, and the question of how much work a good life needs will occupy us for a long time to come."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum hat das Unternehmen die Vier-Tage-Woche eingeführt?",
+    "options": [
+     "um Kosten zu sparen",
+     "weil es keine Fachkräfte gefunden hat",
+     "weil die Gewerkschaft es verlangt hat"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Unter welcher Bedingung arbeiten die Beschäftigten nur vier Tage?",
+    "options": [
+     "Die Produktivität darf nicht sinken.",
+     "Sie müssen auf einen Teil des Gehalts verzichten.",
+     "Sie müssen jeden Tag ins Büro kommen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Besprechungen dauern seitdem höchstens ___ Minuten.",
+    "answers": [
+     "30",
+     "dreißig"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Was kritisiert die Gewerkschaft?",
+    "options": [
+     "das niedrige Gehalt",
+     "die zunehmende Arbeitsverdichtung",
+     "die langen Besprechungen"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum eignet sich das Modell nicht für jede Branche?",
+    "options": [
+     "Weil in manchen Berufen Personal vor Ort sein muss und Personal fehlt.",
+     "Weil die Kundschaft dagegen ist.",
+     "Weil es gesetzlich verboten ist."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie sehen Arbeitsmarktforscher die Vier-Tage-Woche?",
+    "options": [
+     "als Lösung für alle Probleme",
+     "als ein mögliches Instrument unter vielen",
+     "als gefährlichen Trend"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Zurück ins Büro? Diskussion im Team",
+  "setting_en": "Your department head wants everyone back in the office four days a week from next month. In a team meeting you argue for a flexible hybrid model. Discuss, respond to her arguments and try to reach a compromise both sides can accept.",
+  "role": "Dr. Sabine Krüger, 52, head of department at an insurance company in Cologne. Polite but firm, uses 'Sie'. Believes team spirit, spontaneous exchange and training of new staff suffer when people work from home. Speaks natural, fairly fast B2 German with Nominalstil and Nomen-Verb-Verbindungen (eine Entscheidung treffen, in Kauf nehmen, zur Verfügung stellen); pushes back on weak arguments and asks for concrete proposals, but can be persuaded to compromise.",
+  "goals": [
+   "State your position on the four-day office rule",
+   "Give two arguments for a flexible model",
+   "Acknowledge one of her points before disagreeing (Ich verstehe Ihren Standpunkt, aber …)",
+   "Give a concrete example from your own working life",
+   "Propose a compromise (e.g. fixed team days, core hours)",
+   "Say what you would accept in return (in Kauf nehmen)",
+   "Summarise what you've agreed"
+  ],
+  "opener": "Schön, dass Sie Zeit haben. Wie Sie wissen, möchte die Geschäftsleitung ab nächstem Monat eine Präsenzpflicht von vier Tagen pro Woche einführen. Ich halte das für sinnvoll, weil der Austausch im Team in den letzten zwei Jahren deutlich gelitten hat. Wie sehen Sie das?",
+  "useful": [
+   "Ich verstehe Ihren Standpunkt, gebe aber zu bedenken, dass …",
+   "Da muss ich Ihnen widersprechen: …",
+   "Ein wichtiger Punkt ist für mich die Vereinbarkeit von Familie und Beruf.",
+   "Nach meiner Erfahrung steigt die Produktivität, wenn …",
+   "Wie wäre es, wenn wir uns auf feste Teamtage einigen würden?",
+   "Diesen Nachteil würde ich in Kauf nehmen, wenn …",
+   "Darf ich kurz zusammenfassen, worauf wir uns geeinigt haben?"
+  ],
+  "lines": [
+   {
+    "de": "Ich verstehe Ihren Standpunkt, gebe aber zu bedenken, dass viele im Homeoffice konzentrierter arbeiten.",
+    "en": "I see your point, but bear in mind that many people concentrate better working from home.",
+    "frame": "Ich verstehe Ihren Standpunkt, gebe aber zu bedenken, dass …"
+   },
+   {
+    "de": "Da muss ich Ihnen widersprechen: Der Austausch im Team funktioniert auch per Videokonferenz.",
+    "en": "I have to disagree with you there: the team can keep in touch by video call too.",
+    "frame": "Da muss ich Ihnen widersprechen: …"
+   },
+   {
+    "de": "Ein wichtiger Punkt ist für mich die Vereinbarkeit von Familie und Beruf.",
+    "en": "One important point for me is balancing family and work."
+   },
+   {
+    "de": "Nach meiner Erfahrung steigt die Produktivität, wenn man sich die Arbeitszeit flexibel einteilen kann.",
+    "en": "In my experience productivity goes up when people can organise their working hours flexibly."
+   },
+   {
+    "de": "Wie wäre es, wenn wir uns auf feste Teamtage einigen würden?",
+    "en": "How about agreeing on fixed team days?"
+   },
+   {
+    "de": "Diesen Nachteil würde ich in Kauf nehmen, wenn wir dafür zwei Tage zu Hause arbeiten dürften.",
+    "en": "I'd put up with that drawback if we could work from home two days in return.",
+    "frame": "Diesen Nachteil würde ich in Kauf nehmen, wenn …"
+   },
+   {
+    "de": "Darf ich kurz zusammenfassen, worauf wir uns geeinigt haben?",
+    "en": "May I briefly sum up what we've agreed on?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "In an online newspaper you've read the headline 'Four-day week for everyone – is that realistic?'. Write a forum post (about 150 words) giving your opinion.",
+  "task_de": "Sie haben in einer Online-Zeitung den Artikel „Vier-Tage-Woche für alle – ist das realistisch?“ gelesen. Schreiben Sie einen Forumsbeitrag (circa 150 Wörter), in dem Sie Ihre Meinung äußern.",
+  "points": [
+   "Äußern Sie Ihre Meinung zur Vier-Tage-Woche.",
+   "Nennen Sie Vorteile für Beschäftigte und Unternehmen.",
+   "Nennen Sie Probleme, z. B. für bestimmte Branchen.",
+   "Machen Sie einen Vorschlag, wie die Arbeitswelt in Zukunft aussehen könnte."
+  ],
+  "min_words": 150
+ },
+ "real": [
+  {
+   "title": "Die Baustelle von morgen",
+   "source": "DW Video-Thema",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/die-baustelle-von-morgen/l-77968129",
+   "minutes": 20,
+   "task": "Watch the report on AI and robotics changing how construction work is done. Note 5 phrases about how work is changing (e.g. Automatisierung von Abläufen). Then do the exercises, especially 'Nutze den Nominalstil', which practises this unit's Verbalstil to Nominalstil conversion."
+  },
+  {
+   "title": "Do Germans Like to Work? | Easy German 636",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=g_h1DtGIAfQ",
+   "minutes": 14,
+   "task": "Watch with German subtitles. Note what people say about work-life balance, part-time work and working less. Rewrite 3 of their statements in Nominalstil (e.g. 'weil man weniger arbeitet' becomes 'wegen der Reduzierung der Arbeitszeit')."
+  }
+ ]
+}

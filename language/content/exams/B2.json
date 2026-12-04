@@ -1,0 +1,971 @@
+{
+ "level": "B2",
+ "guide": "## Goethe-Zertifikat B2\n\nThe exam has four modules, about three hours in all, and you can take them separately. These details are from memory, so check Goethe's current handbook for exact timings.\n\n- **Lesen (about 65 min):** opinions, articles, rules, a text with removed sentences. Read for how the argument moves. With gap tasks, check the words on either side of the gap, not just the topic.\n- **Hören (about 40 min):** news items, interviews, a lecture. Many answers are paraphrased, so listen for the meaning, not for the same words as in the question.\n- **Schreiben (about 75 min):** a forum post giving your opinion and a formal message. Keep 10 minutes for checking verb position, cases and endings. Use linkers such as *allerdings* and *dennoch*.\n- **Sprechen (about 15 min, in pairs):** a short talk and a discussion to reach a decision. Practise reacting to your partner, not just delivering your own points.\n\nHere, the Prüfung page has five parts. **Written** is 40 typed questions from the whole level (75% passes). **Lesen** and **Hören** are timed sets in the exam's formats (60% passes), with two plays per Hören task. **Sprechen** puts Claude in the examiner's and partner's seats. **Schreiben** scores you on the exam's criteria.\n\nWritten shows which grammar to fix first. Then do the timed sets, and use Claude to explain any answer you can't justify. The **Sprachbausteine** set is for telc B2, which has this part and Goethe doesn't; it's still useful grammar practice.",
+ "sets": [
+  {
+   "id": "b2-lesen-1",
+   "part": "lesen",
+   "title": "Stadt und Alltag",
+   "minutes": 55,
+   "tasks": [
+    {
+     "title": "Teil 1: Meinungen zu autofreien Innenstädten",
+     "instructions": "Vier Personen äußern sich zur Frage, ob Innenstädte autofrei werden sollten. Lesen Sie die Beiträge und entscheiden Sie: Auf welche Person trifft die Aussage zu?",
+     "text": "**Leonie, 29, Krankenpflegerin:** Ich arbeite im Schichtdienst und komme oft nachts nach Hause, wenn kaum noch Busse fahren. Solange der Nahverkehr so lückenhaft ist, kann man mir das Auto nicht wegnehmen. Würde die Stadt aber auch nachts alle fünfzehn Minuten eine Bahn anbieten, hätte ich kein Problem damit, meinen Wagen zu verkaufen. Der kostet mich ohnehin ein kleines Vermögen.\n\n**Tarek, 47, Buchhändler:** Als vor drei Jahren unsere Straße probeweise gesperrt wurde, habe ich mit dem Schlimmsten gerechnet. Stattdessen blieben die Leute stehen, schauten ins Schaufenster und kamen herein. Mein Umsatz ist um ein Fünftel gestiegen. Ärgerlich war nur, dass die Lieferzeiten nicht klar geregelt waren und unser Paketdienst regelmäßig Strafzettel bekam.\n\n**Ursula, 71, Rentnerin:** Seit meiner Hüftoperation kann ich nicht mehr weit laufen. Wer autofreie Zonen plant, denkt offenbar nur an junge, sportliche Menschen. Bis zur nächsten Haltestelle sind es von meiner Wohnung aus nur wenige hundert Meter, aber für mich ist das eine halbe Weltreise. Die Ausnahmegenehmigung, die man mir versprochen hat, ist außerdem so kompliziert zu beantragen, dass ich es aufgegeben habe.\n\n**Felix, 19, Student:** Mich stört weniger der Verkehr als die Verschwendung von Platz. Ein Parkplatz ist so groß wie ein Kinderzimmer, und das mitten in einer Stadt, in der junge Leute keine bezahlbare Wohnung finden. Ob Elektro oder Benzin, ist mir dabei egal: Ein stehendes Auto nimmt immer gleich viel Raum weg. Auf den frei werdenden Flächen sollten Bäume und Bänke stehen.",
+     "questions": [
+      {
+       "prompt": "Wer wäre bereit, das eigene Auto abzugeben, wenn sich das Verkehrsangebot verbessert?",
+       "options": ["Felix", "Leonie", "Tarek"],
+       "answer": 1,
+       "explain": "Leonie says that with a train every fifteen minutes at night she would have no problem selling her car."
+      },
+      {
+       "prompt": "Wer hat von einer Straßensperrung wirtschaftlich profitiert?",
+       "options": ["Tarek", "Ursula", "Felix"],
+       "answer": 0,
+       "explain": "Tarek reports that his turnover rose by a fifth after his street was closed to cars."
+      },
+      {
+       "prompt": "Wer wirft den Planern vor, ältere oder körperlich eingeschränkte Menschen zu vergessen?",
+       "options": ["Leonie", "Felix", "Ursula"],
+       "answer": 2,
+       "explain": "Ursula says planners obviously think only of young, sporty people, and she can no longer walk far."
+      },
+      {
+       "prompt": "Für wen spielt es keine Rolle, womit ein Auto angetrieben wird?",
+       "options": ["Tarek", "Felix", "Leonie"],
+       "answer": 1,
+       "explain": "Felix says electric or petrol makes no difference to him because a parked car always takes up the same space."
+      },
+      {
+       "prompt": "Wer findet es teuer, ein Auto zu besitzen?",
+       "options": ["Leonie", "Tarek", "Ursula"],
+       "answer": 0,
+       "explain": "Leonie says her car costs her “ein kleines Vermögen”, a small fortune."
+      },
+      {
+       "prompt": "Wessen Befürchtungen haben sich nicht bestätigt?",
+       "options": ["Ursula", "Leonie", "Tarek"],
+       "answer": 2,
+       "explain": "Tarek expected the worst from the trial closure, but customers came into his shop instead."
+      },
+      {
+       "prompt": "Wer ist an einem zu umständlichen Antragsverfahren gescheitert?",
+       "options": ["Felix", "Ursula", "Tarek"],
+       "answer": 1,
+       "explain": "Ursula gave up on the exemption permit because applying for it was too complicated."
+      },
+      {
+       "prompt": "Wer möchte, dass öffentliche Flächen anders genutzt werden?",
+       "options": ["Leonie", "Ursula", "Felix"],
+       "answer": 2,
+       "explain": "Felix calls parking spaces a waste of room and wants trees and benches on the freed-up areas."
+      }
+     ]
+    },
+    {
+     "title": "Teil 2: Schrauben statt wegwerfen",
+     "instructions": "Lesen Sie den Zeitungsartikel und wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "text": "**Schrauben statt wegwerfen**\n\nSamstagvormittag im Gemeindesaal von Lindenau: Auf den Tischen liegen Toaster, Nähmaschinen und ein Staubsauger, dessen Innenleben sich über eine ausgebreitete Zeitung verteilt. Elke Sommer, pensionierte Elektrotechnikerin, hält ein Messgerät an ein Kabel und nickt zufrieden. „Nur ein Wackelkontakt“, sagt sie zu dem jungen Mann neben ihr. „Den lötest du jetzt selbst.“ Das ist das Prinzip des Reparaturcafés, das hier seit sechs Jahren einmal im Monat stattfindet: Niemand gibt sein Gerät einfach ab, um es später wieder abzuholen. Wer kommt, macht mit, auch wenn er noch nie einen Schraubenzieher in der Hand hatte.\n\nDie Bilanz kann sich sehen lassen. Etwa zwei von drei Geräten verlassen den Saal funktionsfähig. In den meisten übrigen Fällen scheitert die Reparatur nicht am fehlenden Können, sondern an Ersatzteilen, die nicht mehr zu bekommen oder teurer als ein Neugerät sind. Auch sonst haben die Ehrenamtlichen an den Herstellern einiges auszusetzen: Gehäuse werden verklebt, Schrauben so gestaltet, dass nur Spezialwerkzeug passt. „Manche Geräte sind so gebaut, dass man sie gar nicht öffnen kann, ohne sie zu zerstören“, sagt Sommer.\n\nDie Europäische Union hat zwar Regeln beschlossen, die Hersteller bestimmter Produkte verpflichten, auch nach Ablauf der Gewährleistung Reparaturen zu einem angemessenen Preis anzubieten. Doch Verbraucherschützer bleiben vorsichtig: Was „angemessen“ bedeutet, lasse sich im Streitfall nur schwer klären. Außerdem gelten die Vorgaben nur für einige Produktgruppen, etwa Waschmaschinen und Smartphones, nicht aber für viele kleine Küchengeräte, also genau das, was sich samstags in Lindenau stapelt.\n\nAls Konkurrenz zum Handwerk versteht sich das Café dennoch nicht. Der örtliche Elektromeister Jan Petersen, anfangs skeptisch, schickt inzwischen Kunden vorbei, wenn sich ein Auftrag für seinen Betrieb nicht lohnt. Umgekehrt verweist das Café an ihn, sobald es um Gasgeräte oder fest installierte Anlagen geht, die Laien aus Sicherheitsgründen nicht anfassen sollten.\n\nFür Elke Sommer steht ohnehin nicht allein der Umweltschutz im Vordergrund. „Am schönsten ist der Moment, in dem jemand merkt, dass er etwas kann, was er sich nie zugetraut hätte“, sagt sie. Dass es dazu Kaffee und Kuchen gibt, gehört für sie ebenfalls dazu. Bezahlt wird nichts, aber am Ausgang steht eine Spendendose, aus der die Saalmiete und neues Werkzeug finanziert werden.",
+     "questions": [
+      {
+       "prompt": "Was wird von den Besuchern des Reparaturcafés erwartet?",
+       "options": ["Sie bringen schon technische Vorkenntnisse mit.", "Sie arbeiten bei der Reparatur selbst mit.", "Sie lassen ihr Gerät für einige Tage dort."],
+       "answer": 1,
+       "explain": "The text says nobody simply hands in a device: “Wer kommt, macht mit”, even with no experience at all."
+      },
+      {
+       "prompt": "Woran scheitern die meisten erfolglosen Reparaturen?",
+       "options": ["An fehlenden Fachkenntnissen der Helfer", "An zu wenig Zeit während der Treffen", "An Ersatzteilen, die fehlen oder zu teuer sind"],
+       "answer": 2,
+       "explain": "Failures are due not to lack of skill but to spare parts that are unavailable or dearer than a new device."
+      },
+      {
+       "prompt": "Was kritisieren die Ehrenamtlichen an den Herstellern?",
+       "options": ["Viele Geräte lassen sich kaum öffnen.", "Die Gewährleistung ist zu kurz.", "Die Bedienungsanleitungen sind ungenau."],
+       "answer": 0,
+       "explain": "They complain about glued casings and special screws; Sommer says some devices cannot be opened without destroying them."
+      },
+      {
+       "prompt": "Was erfährt man über die Vorgaben der Europäischen Union?",
+       "options": ["Reparaturen müssen künftig kostenlos sein.", "Kleine Küchengeräte sind oft nicht erfasst.", "Verbraucherschützer halten sie für überflüssig."],
+       "answer": 1,
+       "explain": "The rules cover only some product groups such as washing machines and smartphones, not many small kitchen appliances."
+      },
+      {
+       "prompt": "Wie ist das Verhältnis zwischen Café und Handwerk heute?",
+       "options": ["Der Elektromeister sieht im Café weiterhin einen Konkurrenten.", "Das Café übernimmt auch gefährliche Arbeiten für den Betrieb.", "Beide Seiten schicken sich gegenseitig Kunden."],
+       "answer": 2,
+       "explain": "Petersen sends customers to the café for unprofitable jobs, and the café refers gas appliances and fixed installations to him."
+      },
+      {
+       "prompt": "Was ist für Elke Sommer besonders schön?",
+       "options": ["Wenn Besucher neues Selbstvertrauen gewinnen", "Wenn am Ende möglichst viele Geräte funktionieren", "Wenn am Ende viele Spenden zusammenkommen"],
+       "answer": 0,
+       "explain": "She says the best moment is when someone realises they can do something they never thought they could."
+      }
+     ]
+    },
+    {
+     "title": "Teil 3: Vom Nutzen der Langeweile",
+     "instructions": "Im folgenden Text fehlen fünf Sätze. Wählen Sie für jede Lücke den Satz, der inhaltlich und sprachlich passt.",
+     "text": "**Vom Nutzen der Langeweile**\n\nWann haben Sie sich zuletzt so richtig gelangweilt? Wer in der Warteschlange steht, greift heute fast automatisch zum Smartphone. **[Lücke 1]** Psychologinnen und Psychologen sehen diese Entwicklung allerdings mit gemischten Gefühlen, denn Phasen ohne Ablenkung sind für das Gehirn alles andere als verlorene Zeit.\n\nIn einer Studie sollte ein Teil der Versuchspersonen zunächst eine eintönige Aufgabe erledigen: Sie schrieben eine Viertelstunde lang Zahlen aus einem Telefonbuch ab. **[Lücke 2]** Anschließend sollten alle Beteiligten möglichst viele Verwendungszwecke für einen Plastikbecher finden. Das Ergebnis: Wer sich vorher gelangweilt hatte, kam auf mehr und auf originellere Ideen.\n\nErklärt wird das so: Bekommt das Gehirn von außen keine neuen Reize, beginnt es, Erinnerungen und Eindrücke frei miteinander zu verknüpfen. **[Lücke 3]** Deshalb fallen vielen Menschen die besten Lösungen nicht am Schreibtisch ein, sondern unter der Dusche oder beim Spazierengehen.\n\nDas heißt jedoch nicht, dass Langeweile grundsätzlich gesund ist. **[Lücke 4]** Wer etwa im Beruf dauerhaft unterfordert ist, kann darunter ebenso leiden wie unter ständigem Stress. Fachleute sprechen dann von einem „Boreout“.\n\nEntscheidend scheint also zu sein, ob man sich die leere Zeit selbst ausgesucht hat. **[Lücke 5]** Wer das Handy in der Bahn einfach einmal in der Tasche lässt, muss deshalb nicht gleich sein Leben ändern, aber vielleicht steigt er mit einer neuen Idee aus.",
+     "questions": [
+      {
+       "prompt": "Welcher Satz passt in Lücke 1?",
+       "options": ["Hält dieser Zustand über lange Zeit an, kann er sogar krank machen.", "So entstehen Verbindungen, auf die man bei konzentrierter Arbeit nie gekommen wäre.", "Auf diese Weise bleibt kaum noch eine Minute des Tages ungenutzt."],
+       "answer": 2,
+       "explain": "“Auf diese Weise” refers back to reaching for the phone, and the next sentence's “diese Entwicklung” refers to it in turn."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke 2?",
+       "options": ["Eine Vergleichsgruppe begann dagegen sofort mit dem zweiten Teil des Experiments.", "Auf diese Weise bleibt kaum noch eine Minute des Tages ungenutzt.", "Eine kurze, freiwillige Pause ohne Programm wirkt offenbar ganz anders als eine Leere, der man nicht entkommen kann."],
+       "answer": 0,
+       "explain": "The text says “ein Teil der Versuchspersonen” did the dull task, so the other group must be mentioned before “alle Beteiligten”."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke 3?",
+       "options": ["Hält dieser Zustand über lange Zeit an, kann er sogar krank machen.", "So entstehen Verbindungen, auf die man bei konzentrierter Arbeit nie gekommen wäre.", "Eine Vergleichsgruppe begann dagegen sofort mit dem zweiten Teil des Experiments."],
+       "answer": 1,
+       "explain": "“So entstehen Verbindungen” continues the idea of the brain linking memories, and leads to “Deshalb” and the best ideas in the shower."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke 4?",
+       "options": ["So entstehen Verbindungen, auf die man bei konzentrierter Arbeit nie gekommen wäre.", "Auf diese Weise bleibt kaum noch eine Minute des Tages ungenutzt.", "Hält dieser Zustand über lange Zeit an, kann er sogar krank machen."],
+       "answer": 2,
+       "explain": "After “not always healthy”, this sentence names the risk of long-lasting boredom, which the burnout-like example then illustrates."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke 5?",
+       "options": ["Eine Vergleichsgruppe begann dagegen sofort mit dem zweiten Teil des Experiments.", "Eine kurze, freiwillige Pause ohne Programm wirkt offenbar ganz anders als eine Leere, der man nicht entkommen kann.", "Hält dieser Zustand über lange Zeit an, kann er sogar krank machen."],
+       "answer": 1,
+       "explain": "It develops “selbst ausgesucht” by contrasting a chosen break with an emptiness you cannot escape, before the final advice about the phone."
+      }
+     ]
+    },
+    {
+     "title": "Teil 4: Nutzungsbedingungen",
+     "instructions": "Sie möchten ein Lastenrad ausleihen und lesen die Nutzungsbedingungen. Entscheiden Sie: Sind die Aussagen richtig oder falsch?",
+     "text": "**Lastenrad für alle: Nutzungsbedingungen**\n\n**§ 1 Ausleihe.** Die Räder können von Personen ab 18 Jahren gegen Vorlage eines gültigen Ausweises ausgeliehen werden. Die Reservierung erfolgt online und ist frühestens 14 Tage im Voraus möglich. Eine Ausleihe dauert höchstens drei Tage.\n\n**§ 2 Kosten.** Die Ausleihe selbst ist kostenlos, wir freuen uns jedoch über eine Spende. Bei verspäteter Rückgabe wird pro angefangenem Tag eine Gebühr von 10 Euro fällig.\n\n**§ 3 Absagen.** Können Sie eine Reservierung nicht wahrnehmen, stornieren Sie diese bitte spätestens 24 Stunden vor Beginn. Wer zweimal ohne Absage nicht erscheint, wird für drei Monate von der Ausleihe ausgeschlossen.\n\n**§ 4 Nutzung.** Die Zuladung darf 80 Kilogramm nicht überschreiten. Kinder dürfen nur angeschnallt in der dafür vorgesehenen Kiste mitfahren. Die Weitergabe des Rades an Dritte ist nicht gestattet, es sei denn, die betreffende Person wurde bei der Ausleihe mit eingetragen.\n\n**§ 5 Schäden.** Schäden sind unverzüglich telefonisch zu melden. Reparaturen dürfen nicht selbst durchgeführt werden. Für normale Abnutzung müssen Nutzerinnen und Nutzer nicht aufkommen. Bei Diebstahl ist Anzeige bei der Polizei zu erstatten.",
+     "questions": [
+      {
+       "prompt": "Man kann ein Rad schon drei Wochen vor dem gewünschten Termin reservieren.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "§ 1 allows reservations at most 14 days in advance, so three weeks is too early."
+      },
+      {
+       "prompt": "Wer das Rad pünktlich zurückbringt, muss nichts bezahlen.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "§ 2 says borrowing is free and donations are voluntary; the 10-euro fee applies only to late returns."
+      },
+      {
+       "prompt": "Wer zweimal unentschuldigt nicht zum Termin kommt, darf das Angebot vorübergehend nicht nutzen.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "§ 3 excludes anyone who twice fails to appear without cancelling for three months."
+      },
+      {
+       "prompt": "Man darf das Rad jederzeit einer Freundin überlassen.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "§ 4 forbids passing it on unless that person was registered as well when it was borrowed."
+      },
+      {
+       "prompt": "Kleinere Schäden darf man selbst beheben, wenn man sie anschließend meldet.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "§ 5 says repairs must not be carried out by users themselves."
+      },
+      {
+       "prompt": "Normaler Verschleiß geht nicht zulasten der Person, die das Rad ausgeliehen hat.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "§ 5 says users do not have to pay for normal wear and tear."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2-lesen-2",
+   "part": "lesen",
+   "title": "Arbeit und Umwelt",
+   "minutes": 55,
+   "tasks": [
+    {
+     "title": "Teil 1: Meinungen zur Viertagewoche",
+     "instructions": "Vier Personen äußern sich zur Viertagewoche. Lesen Sie die Beiträge und entscheiden Sie: Auf welche Person trifft die Aussage zu?",
+     "text": "**Nadine, 41, Personalleiterin:** Wir haben das Modell bei gleichem Gehalt ein Jahr lang getestet. Die Zahl der Krankmeldungen ist deutlich gesunken, und auf unsere Stellenanzeigen melden sich plötzlich viel mehr Bewerber. Das funktioniert allerdings nur, weil wir überflüssige Besprechungen gestrichen haben. Ohne solche Änderungen bleibt die Arbeit dieselbe, nur in kürzerer Zeit.\n\n**Bernd, 58, Bäckermeister:** Ein schöner Gedanke für Leute, die am Computer sitzen. Meine Kundschaft will aber an sechs Tagen frische Brötchen. Wenn meine Leute weniger Stunden arbeiten, muss ich jemanden zusätzlich einstellen, den ich erstens nicht finde und zweitens kaum bezahlen kann. Am Ende müsste ich die Brötchen teurer machen, und das nimmt mir die Kundschaft übel.\n\n**Sevda, 33, Softwareentwicklerin:** Seit ich vier Tage arbeite, bin ich freitags beim Kinderarzt, auf dem Amt oder mit meiner Tochter im Schwimmbad. Früher ging dafür das Wochenende drauf. Natürlich sind die übrigen Tage dichter, und abends bin ich manchmal erschöpfter als früher. Trotzdem möchte ich nie wieder tauschen, selbst wenn ich dafür auf einen Teil meines Gehalts verzichten müsste.\n\n**Malte, 52, Gewerkschaftssekretär:** Ich halte wenig davon, die ganze Diskussion am freien Freitag festzumachen. Entscheidend ist, dass die Menschen mitbestimmen dürfen, wann sie arbeiten. Der eine braucht vier lange Tage, die andere fünf kurze. Ein einheitliches Modell für alle wäre genauso starr wie das, was wir eigentlich abschaffen wollen.",
+     "questions": [
+      {
+       "prompt": "Wer hat beobachtet, dass Beschäftigte seltener krank sind?",
+       "options": ["Sevda", "Nadine", "Malte"],
+       "answer": 1,
+       "explain": "Nadine reports that sick notes fell significantly during the one-year trial."
+      },
+      {
+       "prompt": "Wer rechnet damit, dass Produkte teurer werden?",
+       "options": ["Bernd", "Malte", "Nadine"],
+       "answer": 0,
+       "explain": "Bernd says he would end up having to make his rolls more expensive."
+      },
+      {
+       "prompt": "Wer würde für das Modell auch weniger Geld akzeptieren?",
+       "options": ["Nadine", "Bernd", "Sevda"],
+       "answer": 2,
+       "explain": "Sevda would not swap back even if she had to give up part of her salary."
+      },
+      {
+       "prompt": "Wer lehnt eine gleiche Lösung für alle Beschäftigten ab?",
+       "options": ["Malte", "Sevda", "Bernd"],
+       "answer": 0,
+       "explain": "Malte says a uniform model for everyone would be as rigid as what they want to abolish."
+      },
+      {
+       "prompt": "Wer hält das Modell für den eigenen Betrieb für kaum umsetzbar?",
+       "options": ["Malte", "Bernd", "Sevda"],
+       "answer": 1,
+       "explain": "Bernd calls it a nice idea for computer workers, but his bakery must open six days and he cannot find or pay extra staff."
+      },
+      {
+       "prompt": "Wer spürt die höhere Belastung an den Arbeitstagen persönlich?",
+       "options": ["Bernd", "Nadine", "Sevda"],
+       "answer": 2,
+       "explain": "Sevda says the remaining days are denser and she is sometimes more exhausted in the evening."
+      },
+      {
+       "prompt": "Wer meint, dass Arbeitsabläufe geändert werden müssen, damit das Modell funktioniert?",
+       "options": ["Nadine", "Malte", "Sevda"],
+       "answer": 0,
+       "explain": "Nadine says it works only because they cut unnecessary meetings; otherwise the same work is squeezed into less time."
+      },
+      {
+       "prompt": "Wer sieht einen Vorteil bei der Suche nach neuem Personal?",
+       "options": ["Bernd", "Nadine", "Malte"],
+       "answer": 1,
+       "explain": "Nadine says far more applicants now respond to her company's job adverts."
+      }
+     ]
+    },
+    {
+     "title": "Teil 2: Die Stadt als Schwamm",
+     "instructions": "Lesen Sie den Zeitungsartikel und wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "text": "**Die Stadt als Schwamm**\n\nAls im vergangenen Sommer innerhalb einer Stunde so viel Regen auf die Kleinstadt Haldern fiel wie sonst in einem ganzen Monat, standen Keller und Tiefgaragen unter Wasser. Die Kanalisation, vor Jahrzehnten für ganz andere Mengen gebaut, war schlicht überfordert. Wenige Wochen später folgte das andere Extrem: Bei Hitze und Trockenheit gingen im Stadtpark junge Bäume ein, obwohl sie regelmäßig gegossen wurden. Bürgermeisterin Katrin Vogt zieht daraus einen Schluss, der zunächst paradox klingt: „Wir haben gleichzeitig zu viel und zu wenig Wasser. Also müssen wir es festhalten, statt es möglichst schnell loszuwerden.“\n\nDas Stichwort lautet Schwammstadt. Jahrzehntelang galt der Grundsatz, Regenwasser so rasch wie möglich in die Kanäle abzuleiten. Nun soll es dort bleiben, wo es fällt: in Mulden, auf begrünten Dächern und in Speichern unter Straßen und Plätzen. Wie ein Schwamm nimmt die Stadt bei starkem Regen Wasser auf und gibt es in trockenen Zeiten langsam wieder ab. Das entlastet nicht nur die Kanalisation. Verdunstendes Wasser kühlt auch die Umgebung, und Bäume, deren Wurzeln genug Feuchtigkeit finden, spenden länger Schatten.\n\nIn Haldern beginnt man im Kleinen. Beim Umbau des Marktplatzes wurde ein Viertel des Asphalts durch wasserdurchlässiges Pflaster ersetzt, unter dem ein Speicher für die neu gepflanzten Bäume liegt. Das hat seinen Preis: Der Platz wurde fast ein Drittel teurer als ursprünglich kalkuliert, was im Gemeinderat für heftigen Streit sorgte. Die Befürworter rechneten vor, dass die Schäden einer einzigen Überschwemmung die Mehrkosten leicht übersteigen könnten. Überzeugt hat das nicht alle.\n\nSchwierig ist vor allem der Umgang mit dem Bestand. Neue Wohngebiete lassen sich von Anfang an entsprechend planen. In gewachsenen Vierteln dagegen liegen unter den Straßen bereits Leitungen für Strom, Gas und Internet, sodass für große Speicher oder Wurzelräume kaum Platz bleibt. Hinzu kommt, dass viele Flächen in Privatbesitz sind. Die Stadt setzt daher auf Anreize statt auf Pflichten: Wer seinen gepflasterten Hof entsiegelt, zahlt künftig geringere Abwassergebühren.\n\nDie Ingenieurin Lena Hartwig, die das Projekt begleitet, warnt allerdings vor falschen Erwartungen. „Gegen ein Jahrhunderthochwasser hilft auch die beste Schwammstadt nicht“, sagt sie. „Aber bei den häufigeren, kleineren Starkregen kann sie den Unterschied zwischen einem nassen und einem trockenen Keller ausmachen.“ Wichtig sei vor allem, dass Verkehrsplaner, Gärtner und Wasserfachleute künftig von Anfang an zusammenarbeiteten. Bisher seien sie meist nacheinander tätig geworden.",
+     "questions": [
+      {
+       "prompt": "Was brachte die Stadt Haldern zum Umdenken?",
+       "options": ["Eine neue gesetzliche Vorschrift", "Starkregen und kurz darauf Trockenheit", "Beschwerden über zu wenig Grün im Stadtpark"],
+       "answer": 1,
+       "explain": "The article opens with a flood followed weeks later by heat and drought, which leads the mayor to her conclusion."
+      },
+      {
+       "prompt": "Was ist am Prinzip der Schwammstadt neu?",
+       "options": ["Regenwasser wird vor Ort gespeichert.", "Die Kanäle werden deutlich vergrößert.", "Regenwasser wird schneller abgeleitet."],
+       "answer": 0,
+       "explain": "Rather than draining it quickly as before, the water should stay where it falls, in hollows, green roofs and stores."
+      },
+      {
+       "prompt": "Worüber wurde im Gemeinderat heftig gestritten?",
+       "options": ["Über die Auswahl der neuen Bäume", "Über die Sperrung des Marktplatzes", "Über die gestiegenen Baukosten"],
+       "answer": 2,
+       "explain": "The square cost almost a third more than planned, “was im Gemeinderat für heftigen Streit sorgte”."
+      },
+      {
+       "prompt": "Warum ist der Umbau in älteren Vierteln besonders schwierig?",
+       "options": ["Die Anwohner sind grundsätzlich dagegen.", "Unter den Straßen liegen bereits viele Leitungen.", "Dort regnet es deutlich seltener als in Neubaugebieten."],
+       "answer": 1,
+       "explain": "Existing power, gas and internet lines leave hardly any room for large stores or root space."
+      },
+      {
+       "prompt": "Wie will die Stadt private Eigentümer gewinnen?",
+       "options": ["Durch niedrigere Gebühren", "Durch eine gesetzliche Pflicht", "Durch kostenlose Bauarbeiten"],
+       "answer": 0,
+       "explain": "The city relies on incentives rather than obligations: unsealing a paved yard lowers the sewage fees."
+      },
+      {
+       "prompt": "Was sagt Lena Hartwig?",
+       "options": ["Die Schwammstadt macht künftig alle Keller sicher.", "Gärtner sollten die Planung allein übernehmen.", "Vor sehr seltenen Extremereignissen schützt das Konzept nicht."],
+       "answer": 2,
+       "explain": "She says even the best sponge city does not help against a once-in-a-century flood, only against smaller, more frequent downpours."
+      }
+     ]
+    },
+    {
+     "title": "Teil 3: Braucht man noch eine Handschrift?",
+     "instructions": "Im folgenden Text fehlen fünf Sätze. Wählen Sie für jede Lücke den Satz, der inhaltlich und sprachlich passt.",
+     "text": "**Braucht man noch eine Handschrift?**\n\nEinkaufszettel, Geburtstagsgrüße, Notizen in der Vorlesung: Vieles, was früher mit der Hand geschrieben wurde, tippen wir heute ins Handy. **[Lücke 1]** In manchen Schulen wird deshalb schon früh und häufig an der Tastatur geübt.\n\nForschende mahnen jedoch zur Vorsicht. Wer einen Buchstaben von Hand formt, muss jede Bewegung einzeln steuern. **[Lücke 2]** Beim Tippen dagegen sieht jeder Tastendruck gleich aus, egal welcher Buchstabe entsteht. Das könnte erklären, warum Kinder Buchstaben oft besser wiedererkennen, wenn sie sie zuvor selbst geschrieben haben.\n\nAuch Erwachsene scheinen vom Stift zu profitieren. Wer am Laptop mitschreibt, schafft zwar mehr Wörter, notiert aber häufig fast wörtlich, was gesagt wird. **[Lücke 3]** Gerade diese Auswahl hilft offenbar dabei, sich den Stoff zu merken.\n\nTrotzdem wäre es falsch, die Tastatur zum Feind zu erklären. **[Lücke 4]** Für Kinder mit motorischen Schwierigkeiten kann sie zudem eine große Erleichterung sein.\n\nDie meisten Fachleute plädieren deshalb für ein Sowohl-als-auch. **[Lücke 5]** Und wer als Erwachsener etwas Neues lernen will, greift vielleicht besser wieder einmal zum Stift.",
+     "questions": [
+      {
+       "prompt": "Welcher Satz passt in Lücke 1?",
+       "options": ["Da liegt die Frage nahe, ob man die Handschrift überhaupt noch braucht.", "Dabei arbeiten im Gehirn Bewegung, Sehen und Sprache eng zusammen.", "Die Studierenden waren davon allerdings kaum zu überzeugen."],
+       "answer": 0,
+       "explain": "Typing replacing handwriting raises this question, which matches the title and explains “deshalb” in the next sentence."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke 2?",
+       "options": ["Längere Texte lassen sich am Bildschirm viel leichter überarbeiten und ergänzen.", "Da liegt die Frage nahe, ob man die Handschrift überhaupt noch braucht.", "Dabei arbeiten im Gehirn Bewegung, Sehen und Sprache eng zusammen."],
+       "answer": 2,
+       "explain": "“Dabei” refers to forming letters by hand, and the following “Beim Tippen dagegen” sets up the contrast."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke 3?",
+       "options": ["Kinder sollten zuerst mit dem Stift schreiben lernen und später zusätzlich das Tippen üben.", "Wer mit der Hand schreibt, ist langsamer und muss daher entscheiden, was wirklich wichtig ist.", "Dabei arbeiten im Gehirn Bewegung, Sehen und Sprache eng zusammen."],
+       "answer": 1,
+       "explain": "“Diese Auswahl” in the next sentence needs a preceding mention of deciding what is important."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke 4?",
+       "options": ["Wer mit der Hand schreibt, ist langsamer und muss daher entscheiden, was wirklich wichtig ist.", "Längere Texte lassen sich am Bildschirm viel leichter überarbeiten und ergänzen.", "Dabei arbeiten im Gehirn Bewegung, Sehen und Sprache eng zusammen."],
+       "answer": 1,
+       "explain": "After “don't treat the keyboard as the enemy”, a benefit of typing is needed, and “zudem” then adds a second one."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke 5?",
+       "options": ["Da liegt die Frage nahe, ob man die Handschrift überhaupt noch braucht.", "Dabei arbeiten im Gehirn Bewegung, Sehen und Sprache eng zusammen.", "Kinder sollten zuerst mit dem Stift schreiben lernen und später zusätzlich das Tippen üben."],
+       "answer": 2,
+       "explain": "Learning both skills spells out “Sowohl-als-auch”, and “Und wer als Erwachsener” then moves from children to adults."
+      }
+     ]
+    },
+    {
+     "title": "Teil 4: Hausordnung",
+     "instructions": "In der Hausordnung eines Studentenwohnheims fehlen die Überschriften. Wählen Sie für jeden Abschnitt die passende Überschrift.",
+     "text": "**Hausordnung Wohnheim Am Mühlbach**\n\n**Abschnitt 1.** Zwischen 22 und 7 Uhr sowie an Sonn- und Feiertagen ist in den Wohnbereichen auf Zimmerlautstärke zu achten. Feiern in den Gemeinschaftsräumen sind spätestens drei Tage vorher beim Hausmeister anzumelden und enden um Mitternacht.\n\n**Abschnitt 2.** Geschirr ist nach dem Kochen sofort zu spülen, der Herd ist zu reinigen. Lebensmittel werden beschriftet im zugewiesenen Kühlschrankfach aufbewahrt. Unbeschriftete Lebensmittel werden jeweils freitags entfernt.\n\n**Abschnitt 3.** Der Verlust eines Schlüssels ist der Verwaltung unverzüglich zu melden; die Kosten für den Austausch des Schlosses tragen die Bewohnerinnen und Bewohner. Die Haustür ist nachts geschlossen zu halten und darf nicht mit Gegenständen offen gehalten werden.\n\n**Abschnitt 4.** Besucher dürfen höchstens sieben Nächte in Folge im Zimmer übernachten. Längere Aufenthalte bedürfen der Zustimmung der Verwaltung. Wer sein Zimmer in den Semesterferien an eine andere Person weitergeben möchte, benötigt dafür eine schriftliche Genehmigung.\n\n**Abschnitt 5.** Papier, Glas und Restmüll sind getrennt in die Container im Hof zu werfen. Sperrige Gegenstände dürfen nicht in den Fluren abgestellt werden. Fahrräder gehören ausschließlich in den Fahrradkeller.",
+     "questions": [
+      {
+       "prompt": "Welche Überschrift passt zu Abschnitt 1?",
+       "options": ["Besuch und Übernachtung", "Ruhezeiten und Veranstaltungen", "Regeln für die Gemeinschaftsküche"],
+       "answer": 1,
+       "explain": "The section sets quiet hours and rules for registering parties, which are not overnight stays or kitchen use."
+      },
+      {
+       "prompt": "Welche Überschrift passt zu Abschnitt 2?",
+       "options": ["Ordnung in der Gemeinschaftsküche", "Mülltrennung im Haus", "Ruhezeiten und Veranstaltungen"],
+       "answer": 0,
+       "explain": "Washing up, cleaning the cooker and labelling food in the fridge are all kitchen rules."
+      },
+      {
+       "prompt": "Welche Überschrift passt zu Abschnitt 3?",
+       "options": ["Gäste und Untervermietung", "Reparaturen im Zimmer", "Schlüssel und Sicherheit"],
+       "answer": 2,
+       "explain": "It deals with lost keys, replacing the lock and keeping the front door shut at night."
+      },
+      {
+       "prompt": "Welche Überschrift passt zu Abschnitt 4?",
+       "options": ["Schlüssel und Sicherheit", "Gäste und Untervermietung", "Ruhezeiten und Veranstaltungen"],
+       "answer": 1,
+       "explain": "It limits overnight visitors and requires written permission to pass a room to someone during the holidays."
+      },
+      {
+       "prompt": "Welche Überschrift passt zu Abschnitt 5?",
+       "options": ["Ordnung in der Gemeinschaftsküche", "Gäste und Untervermietung", "Abfall und Abstellflächen"],
+       "answer": 2,
+       "explain": "It covers waste separation, bulky items in corridors and where bicycles may be kept."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2-hoeren-1",
+   "part": "hoeren",
+   "title": "Hausaufgaben und Gedächtnis",
+   "minutes": 40,
+   "tasks": [
+    {
+     "title": "Teil 1: Kurze Mitteilungen",
+     "instructions": "Sie hören vier kurze Texte. Zu jedem Text gibt es zwei Aufgaben. Lösen Sie die Aufgaben zum jeweiligen Text.",
+     "lines": [
+      {"who": "Ansage", "de": "Text eins."},
+      {"who": "Praxis", "de": "Guten Tag, Frau Reuter, hier ist die Praxis Doktor Lorenz. Ihr Termin am Donnerstag um zehn Uhr muss leider ausfallen, weil die Ärztin auf einer Fortbildung ist. Wir könnten Ihnen stattdessen am Montag um acht Uhr oder am Mittwochnachmittag um drei anbieten. Bitte rufen Sie uns bis morgen Mittag zurück, sonst müssen wir die Termine anderweitig vergeben. Vielen Dank und auf Wiederhören."},
+      {"who": "Ansage", "de": "Text zwei."},
+      {"who": "Radio", "de": "Eine Information für Bahnreisende: Wegen Bauarbeiten fahren bis Sonntagabend zwischen Neustadt und Altenburg keine Regionalzüge. Stattdessen sind Busse im Einsatz, die für die Strecke rund vierzig Minuten länger brauchen. Fahrräder können in den Ersatzbussen leider nicht mitgenommen werden. Die Fernzüge fahren dagegen wie gewohnt."},
+      {"who": "Ansage", "de": "Text drei."},
+      {"who": "Paul", "de": "Hallo Jana, hier ist Paul. Ich sitze noch im Zug, und mir ist gerade aufgefallen, dass ich dem Kunden gestern die falsche Version der Präsentation geschickt habe. Von hier aus komme ich leider nicht an die Dateien. Könntest du bitte die aktuelle Datei aus unserem gemeinsamen Ordner an ihn weiterleiten? Ich bin gegen elf im Büro, dann erkläre ich dir alles. Danke, du rettest mir den Tag!"},
+      {"who": "Ansage", "de": "Text vier."},
+      {"who": "Museum", "de": "Liebe Besucherinnen und Besucher, wegen einer Abendveranstaltung schließt unser Haus heute bereits um siebzehn Uhr. Die Führung um sechzehn Uhr findet statt, dauert aber nur dreißig statt sechzig Minuten. Ihre Eintrittskarten von heute gelten auch morgen noch. Wir bitten um Ihr Verständnis."}
+     ],
+     "questions": [
+      {
+       "prompt": "Text 1: Der Termin am Donnerstag findet nicht statt.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "The practice says the Thursday appointment must be cancelled because the doctor is on a training course."
+      },
+      {
+       "prompt": "Text 1: Was soll Frau Reuter tun?",
+       "options": ["Am Montag ohne Anmeldung in die Praxis kommen", "Bis morgen Mittag in der Praxis anrufen", "Ihren Wunschtermin per E-Mail mitteilen"],
+       "answer": 1,
+       "explain": "She is asked to call back by tomorrow noon, otherwise the slots will go to other patients."
+      },
+      {
+       "prompt": "Text 2: Fahrräder können im Ersatzbus mitgenommen werden.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "The announcement says bicycles cannot be taken on the replacement buses."
+      },
+      {
+       "prompt": "Text 2: Was gilt für die Fernzüge?",
+       "options": ["Sie sind heute etwa vierzig Minuten später.", "Sie fallen bis Sonntagabend aus.", "Sie fahren nach dem normalen Fahrplan."],
+       "answer": 2,
+       "explain": "“Die Fernzüge fahren dagegen wie gewohnt”: only regional trains are replaced, and the forty minutes refers to the buses."
+      },
+      {
+       "prompt": "Text 3: Der Kunde hat bereits die richtige Version der Präsentation.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "Paul says he sent the customer the wrong version yesterday, which is why he needs Jana's help."
+      },
+      {
+       "prompt": "Text 3: Worum bittet Paul seine Kollegin?",
+       "options": ["Sie soll dem Kunden die aktuelle Datei schicken.", "Sie soll ihn um elf vom Bahnhof abholen.", "Sie soll die Präsentation noch einmal überarbeiten."],
+       "answer": 0,
+       "explain": "He asks her to forward the current file from their shared folder to the customer."
+      },
+      {
+       "prompt": "Text 4: Eine Karte von heute kann man auch morgen benutzen.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "The announcement says today's tickets are still valid tomorrow."
+      },
+      {
+       "prompt": "Text 4: Was ändert sich heute bei der Führung um sechzehn Uhr?",
+       "options": ["Sie fällt ersatzlos aus.", "Sie beginnt erst am Abend.", "Sie ist kürzer als sonst."],
+       "answer": 2,
+       "explain": "The tour still takes place but lasts thirty instead of sixty minutes."
+      }
+     ]
+    },
+    {
+     "title": "Teil 2: Interview mit einer Dolmetscherin",
+     "instructions": "Sie hören im Radio ein Interview mit einer Gebärdensprachdolmetscherin. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "lines": [
+      {"who": "Moderator", "de": "Zu Gast ist heute Anja Winter. Sie arbeitet als Gebärdensprachdolmetscherin. Frau Winter, wie sind Sie zu diesem Beruf gekommen?"},
+      {"who": "Anja Winter", "de": "Eher durch Zufall, ehrlich gesagt. Ich habe eigentlich Sozialarbeit studiert und im Praktikum in einer Einrichtung für gehörlose Jugendliche gearbeitet. Ich konnte mich dort überhaupt nicht verständigen, und das hat mich so geärgert, dass ich einen Abendkurs belegt habe. Aus dem Kurs wurde dann ein zweites Studium."},
+      {"who": "Moderator", "de": "Viele denken ja, Gebärdensprache sei einfach Deutsch mit den Händen. Stimmt das?"},
+      {"who": "Anja Winter", "de": "Nein, das ist das häufigste Missverständnis überhaupt. Die Deutsche Gebärdensprache hat eine eigene Grammatik. Und auch das Gesicht spielt eine große Rolle: Eine Frage erkennt man zum Beispiel an den Augenbrauen. Wer das weglässt, wirkt, als würde er völlig ohne Betonung sprechen."},
+      {"who": "Moderator", "de": "Wo sind Sie denn am häufigsten im Einsatz?"},
+      {"who": "Anja Winter", "de": "Überall, wo gehörlose und hörende Menschen miteinander reden müssen: auf Elternabenden, bei Bewerbungsgesprächen, vor Gericht. Am häufigsten sind tatsächlich Arzttermine. Und das ist auch das Schwierigste. Man erfährt dort sehr Privates, manchmal auch schlimme Diagnosen, und muss das hinterher wieder loslassen. Wir haben natürlich Schweigepflicht und können solche Fälle nur anonym mit Kollegen besprechen."},
+      {"who": "Moderator", "de": "Dolmetschen Sie eigentlich immer allein?"},
+      {"who": "Anja Winter", "de": "Bei längeren Terminen nicht. Nach etwa zwanzig Minuten lässt die Konzentration deutlich nach, deshalb wechseln wir uns zu zweit ab. Das versteht leider nicht jeder Auftraggeber. Manche wollen für die zweite Person einfach nicht zahlen."},
+      {"who": "Moderator", "de": "Seit einigen Jahren sieht man Dolmetscher häufiger im Fernsehen. Hat das etwas verändert?"},
+      {"who": "Anja Winter", "de": "Ja, sehr. Viele Hörende haben dadurch zum ersten Mal wahrgenommen, dass es diese Sprache überhaupt gibt, und seitdem melden sich mehr junge Leute für Kurse an. Trotzdem gibt es noch viel zu wenige Dolmetscher. Gehörlose Menschen warten manchmal Wochen, bis sie jemanden finden."}
+     ],
+     "questions": [
+      {
+       "prompt": "Wie kam Frau Winter zu ihrem Beruf?",
+       "options": ["Sie ist mit gehörlosen Eltern aufgewachsen.", "Sie erlebte in einem Praktikum, dass sie sich nicht verständigen konnte.", "Eine Beraterin an der Universität hat ihn ihr empfohlen."],
+       "answer": 1,
+       "explain": "During a placement with deaf teenagers she could not communicate, which annoyed her enough to take an evening course."
+      },
+      {
+       "prompt": "Was sagt sie über die Deutsche Gebärdensprache?",
+       "options": ["Sie folgt eigenen grammatischen Regeln.", "Sie überträgt das gesprochene Deutsch Wort für Wort.", "Sie kommt ganz ohne Mimik aus."],
+       "answer": 0,
+       "explain": "She calls the “German with hands” idea a misunderstanding: the language has its own grammar and uses the face too."
+      },
+      {
+       "prompt": "Was ist für sie an Arztterminen besonders schwierig?",
+       "options": ["Die vielen medizinischen Fachwörter in den Gesprächen", "Die langen Wartezeiten in den Praxen", "Der Umgang mit sehr persönlichen Informationen"],
+       "answer": 2,
+       "explain": "She hears very private things, sometimes bad diagnoses, and has to let them go afterwards."
+      },
+      {
+       "prompt": "Warum arbeiten Dolmetscher bei längeren Terminen zu zweit?",
+       "options": ["Eine Person kontrolliert die andere.", "Die Konzentration lässt nach einiger Zeit nach.", "Es ist gesetzlich für alle längeren Termine so vorgeschrieben."],
+       "answer": 1,
+       "explain": "Concentration falls noticeably after about twenty minutes, so they take turns."
+      },
+      {
+       "prompt": "Was kritisiert Frau Winter an manchen Auftraggebern?",
+       "options": ["Sie sagen vereinbarte Termine oft sehr kurzfristig ab.", "Sie bezahlen ihre Rechnungen zu spät.", "Sie wollen die zweite Person nicht bezahlen."],
+       "answer": 2,
+       "explain": "She says some clients simply refuse to pay for the second interpreter."
+      },
+      {
+       "prompt": "Welche Folge hatte die größere Sichtbarkeit im Fernsehen?",
+       "options": ["Mehr junge Menschen interessieren sich für Kurse.", "Der Mangel an Dolmetschern ist inzwischen behoben.", "Gehörlose finden nun innerhalb weniger Tage Hilfe."],
+       "answer": 0,
+       "explain": "More young people sign up for courses, but she adds there are still far too few interpreters and waits can last weeks."
+      }
+     ]
+    },
+    {
+     "title": "Teil 3: Radiodiskussion",
+     "instructions": "Sie hören eine Radiodiskussion zum Thema Hausaufgaben. Entscheiden Sie bei jeder Aussage: Wer sagt das?",
+     "lines": [
+      {"who": "Moderatorin", "de": "Brauchen wir noch Hausaufgaben? Ein Gymnasium in unserer Region hat sie vor einem Jahr abgeschafft. Bei mir sind heute die Lehrerin Sabine Keller, der Vater Murat Öztürk und die Schülersprecherin Mina Haas, alle von dieser Schule. Frau Keller, wie lautet Ihre Bilanz?"},
+      {"who": "Sabine Keller", "de": "Erfreulich. Die Noten sind nicht schlechter geworden, obwohl das viele vorausgesagt hatten. Die Schüler üben jetzt in zusätzlichen Lernzeiten in der Schule, und ich sehe sofort, wo jemand nicht weiterkommt."},
+      {"who": "Moderatorin", "de": "Herr Öztürk, Sie sehen das skeptischer."},
+      {"who": "Murat Öztürk", "de": "Ich sehe vor allem, was mir fehlt. Durch die Hausaufgaben habe ich früher mitbekommen, was mein Sohn gerade macht. Heute frage ich ihn, wie es in der Schule war, und er sagt: gut. Ob er Bruchrechnen kann, weiß ich nicht mehr."},
+      {"who": "Mina Haas", "de": "Das verstehe ich, aber ganz ehrlich: Früher hing doch viel davon ab, wer zu Hause Hilfe bekam. Meine Eltern arbeiten beide abends, ich musste mir alles selbst beibringen. Andere hatten Nachhilfe oder einen Vater, der Mathe studiert hat. Das war einfach ungerecht."},
+      {"who": "Moderatorin", "de": "Gibt es denn auch Nachteile, Frau Keller?"},
+      {"who": "Sabine Keller", "de": "Natürlich. Wir mussten den ganzen Stundenplan umbauen, und manche Kolleginnen und Kollegen sind mit den zusätzlichen Betreuungsstunden wirklich an ihrer Grenze."},
+      {"who": "Murat Öztürk", "de": "Und ich frage mich, wie die Kinder so lernen sollen, sich selbst zu organisieren. Im Studium oder im Beruf steht später auch niemand daneben und sagt, was jetzt dran ist."},
+      {"who": "Moderatorin", "de": "Zum Schluss: Was wünschen Sie sich, Frau Haas?"},
+      {"who": "Mina Haas", "de": "Dass man uns beim nächsten Mal von Anfang an fragt. Die Abschaffung finde ich gut, aber sie wurde komplett über unsere Köpfe hinweg beschlossen."}
+     ],
+     "questions": [
+      {
+       "prompt": "Die Leistungen haben sich nicht verschlechtert.",
+       "options": ["Mina Haas", "Sabine Keller", "Murat Öztürk"],
+       "answer": 1,
+       "explain": "Sabine Keller says the marks have not got worse, although many predicted they would."
+      },
+      {
+       "prompt": "Eltern wissen jetzt weniger darüber, was ihre Kinder in der Schule lernen.",
+       "options": ["Murat Öztürk", "Mina Haas", "Sabine Keller"],
+       "answer": 0,
+       "explain": "Murat Öztürk says homework used to show him what his son was doing, and now he no longer knows."
+      },
+      {
+       "prompt": "Hausaufgaben haben Schüler mit weniger Unterstützung benachteiligt.",
+       "options": ["Sabine Keller", "Murat Öztürk", "Mina Haas"],
+       "answer": 2,
+       "explain": "Mina Haas says it depended on who got help at home and calls that unfair."
+      },
+      {
+       "prompt": "Für die Lehrkräfte bedeutet das Modell eine hohe Belastung.",
+       "options": ["Sabine Keller", "Mina Haas", "Murat Öztürk"],
+       "answer": 0,
+       "explain": "Sabine Keller says some colleagues are at their limit with the extra supervision hours."
+      },
+      {
+       "prompt": "Später müssen junge Leute ihre Arbeit allein einteilen können.",
+       "options": ["Mina Haas", "Murat Öztürk", "Sabine Keller"],
+       "answer": 1,
+       "explain": "Murat Öztürk points out that at university or work nobody stands beside you and tells you what to do."
+      },
+      {
+       "prompt": "Die Schülerinnen und Schüler wurden an der Entscheidung nicht beteiligt.",
+       "options": ["Murat Öztürk", "Sabine Keller", "Mina Haas"],
+       "answer": 2,
+       "explain": "Mina Haas says the decision was made “über unsere Köpfe hinweg”, over the students' heads."
+      }
+     ]
+    },
+    {
+     "title": "Teil 4: Vortrag über das Gedächtnis",
+     "instructions": "Sie hören einen Vortrag zum Thema „Wie zuverlässig ist unser Gedächtnis?“. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "lines": [
+      {"de": "Guten Abend, meine Damen und Herren, schön, dass Sie so zahlreich gekommen sind. Mein Thema heute lautet: Wie zuverlässig ist unser Gedächtnis? Ich möchte über drei Dinge sprechen: wie Erinnerungen entstehen, warum sie sich verändern und was das für unseren Alltag bedeutet."},
+      {"de": "Beginnen wir mit einem verbreiteten Bild. Viele stellen sich das Gedächtnis wie eine Videokamera vor, die alles aufzeichnet. Das ist leider falsch. Wir speichern keine vollständigen Filme, sondern nur Bruchstücke, etwa ein Geräusch, einen Geruch oder ein Gesicht. Erst beim Erinnern setzt das Gehirn diese Teile zu einer Geschichte zusammen, und die Lücken füllt es mit dem, was ihm plausibel erscheint."},
+      {"de": "Damit komme ich zum zweiten Punkt. Jedes Mal, wenn wir eine Erinnerung abrufen, wird sie in leicht veränderter Form neu abgespeichert. Das führt zu einem Paradox: Gerade die Erlebnisse, die wir besonders oft erzählen, können sich mit der Zeit besonders stark verändern. Auch von außen lässt sich die Erinnerung beeinflussen. In einem bekannten Experiment sahen Versuchspersonen den Film eines Autounfalls. Wer gefragt wurde, wie schnell die Autos waren, als sie ineinanderkrachten, schätzte das Tempo höher als jemand, der ein neutraleres Wort hörte. Eine Woche später erinnerten sich manche sogar an Glasscherben, die im Film gar nicht zu sehen waren."},
+      {"de": "Was bedeutet das nun für den Alltag? Nehmen wir den Gerichtssaal. Zeugen, die völlig überzeugt und ehrlich sind, können sich trotzdem irren. Wie sicher sich jemand ist, sagt also wenig darüber aus, ob seine Erinnerung stimmt. Und wenn Sie sich das nächste Mal in der Familie streiten, wie es damals im Urlaub wirklich war, dann lügt vermutlich niemand. Sie erinnern sich einfach verschieden."},
+      {"de": "Ist unser Gedächtnis also schlecht? Nein, ganz und gar nicht. Seine Aufgabe ist nämlich nicht, die Vergangenheit exakt zu archivieren. Es soll uns helfen, aus Erfahrungen zu lernen und künftige Situationen zu planen. Und dafür genügt meistens das Wesentliche. Vielen Dank."}
+     ],
+     "questions": [
+      {
+       "prompt": "Was sagt die Rednerin über den Vergleich mit einer Videokamera?",
+       "options": ["Er stimmt nur für Erlebnisse aus der Kindheit.", "Er ist falsch, denn wir speichern nur Teile.", "Er beschreibt das Gedächtnis ziemlich genau."],
+       "answer": 1,
+       "explain": "She says the picture is wrong: we store only fragments such as a sound, a smell or a face."
+      },
+      {
+       "prompt": "Was macht das Gehirn mit den Lücken in einer Erinnerung?",
+       "options": ["Es ergänzt sie durch Plausibles.", "Es lässt sie einfach offen.", "Es löscht die ganze Erinnerung."],
+       "answer": 0,
+       "explain": "She says the brain fills the gaps with what seems plausible to it."
+      },
+      {
+       "prompt": "Was gilt für Erlebnisse, die wir oft erzählen?",
+       "options": ["Sie bleiben besonders genau erhalten.", "Sie werden schneller vergessen.", "Sie können sich besonders stark verändern."],
+       "answer": 2,
+       "explain": "Each recall re-stores the memory slightly changed, so often-told stories can change especially strongly."
+      },
+      {
+       "prompt": "Was zeigt das Experiment mit dem Autounfall?",
+       "options": ["Die Wortwahl einer Frage kann die Erinnerung beeinflussen.", "Die meisten Menschen schätzen Tempo gut ein.", "Filme merkt man sich im Allgemeinen schlechter als echte Erlebnisse."],
+       "answer": 0,
+       "explain": "A stronger word in the question led to higher speed estimates, and some later remembered broken glass that was never there."
+      },
+      {
+       "prompt": "Was gilt laut Vortrag für Zeugen vor Gericht?",
+       "options": ["Sie lügen häufiger, als man denkt.", "Sehr sichere Zeugen haben meistens recht.", "Auch ehrliche und überzeugte Zeugen können sich irren."],
+       "answer": 2,
+       "explain": "She says honest, convinced witnesses can still be wrong, and certainty says little about accuracy."
+      },
+      {
+       "prompt": "Welche Aufgabe hat das Gedächtnis nach Ansicht der Rednerin?",
+       "options": ["Die Vergangenheit möglichst exakt zu archivieren", "Aus Erfahrungen zu lernen und Künftiges zu planen", "Unangenehme Erlebnisse dauerhaft zu entfernen"],
+       "answer": 1,
+       "explain": "She says its job is not exact archiving but helping us learn from experience and plan future situations."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2-hoeren-2",
+   "part": "hoeren",
+   "title": "Landschaft und Stadtleben",
+   "minutes": 40,
+   "tasks": [
+    {
+     "title": "Teil 1: Kurze Mitteilungen",
+     "instructions": "Sie hören vier kurze Texte. Zu jedem Text gibt es zwei Aufgaben. Lösen Sie die Aufgaben zum jeweiligen Text.",
+     "lines": [
+      {"who": "Ansage", "de": "Text eins."},
+      {"who": "Werkstatt", "de": "Guten Tag, Herr Ziegler, hier ist die Autowerkstatt Brenner. Bei Ihrem Wagen müssen wir leider auch die hinteren Bremsen erneuern. Das Ersatzteil kommt erst morgen, das Auto ist also nicht heute, sondern frühestens am Freitag fertig. Wenn Sie möchten, können Sie bis dahin kostenlos unseren Ersatzwagen nutzen. Holen Sie ihn einfach bis achtzehn Uhr ab und bringen Sie Ihren Führerschein mit."},
+      {"who": "Ansage", "de": "Text zwei."},
+      {"who": "Radio", "de": "Noch ein Hinweis zum Stadtfest: Wegen der Gewitterwarnung fällt das Konzert heute Abend auf dem Domplatz aus. Es wird am kommenden Samstag nachgeholt, die Karten behalten ihre Gültigkeit. Das Kinderprogramm findet heute Nachmittag wie geplant statt, allerdings nicht im Stadtpark, sondern im Rathaus."},
+      {"who": "Ansage", "de": "Text drei."},
+      {"who": "Anrufbeantworter", "de": "Sie sind verbunden mit dem Studierendensekretariat. Unser Büro ist zurzeit leider nicht besetzt. Unsere Sprechzeiten sind montags bis donnerstags von neun bis zwölf Uhr. Die Rückmeldung für das kommende Semester erledigen Sie bitte online über das Studierendenportal. Zeugnisse werden nur persönlich und gegen Vorlage eines Ausweises ausgegeben."},
+      {"who": "Ansage", "de": "Text vier."},
+      {"who": "Lisa", "de": "Hallo Tom, hier ist Lisa. Es geht um den Umzug am Samstag. Den Transporter bekommen wir leider erst um zehn und nicht schon um acht, du kannst also länger schlafen. Könntest du bitte deine Bohrmaschine mitbringen? Meine ist kaputt. Um Essen brauchst du dich nicht zu kümmern, mittags bestellen wir Pizza für alle. Bis dann!"}
+     ],
+     "questions": [
+      {
+       "prompt": "Text 1: Das Auto von Herrn Ziegler ist heute fertig.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "The garage says the car will not be ready today but on Friday at the earliest."
+      },
+      {
+       "prompt": "Text 1: Was bietet die Werkstatt an?",
+       "options": ["Einen günstigeren Preis für die Bremsen", "Einen Ersatzwagen ohne zusätzliche Kosten", "Das Auto am Freitag direkt nach Hause zu bringen"],
+       "answer": 1,
+       "explain": "He can use the replacement car free of charge until his car is ready."
+      },
+      {
+       "prompt": "Text 2: Die Konzertkarten gelten auch für den neuen Termin.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "The concert moves to next Saturday and the tickets remain valid."
+      },
+      {
+       "prompt": "Text 2: Was ändert sich beim Kinderprogramm?",
+       "options": ["Es findet an einem anderen Ort statt.", "Es wird auf Samstag verschoben.", "Es fällt wegen des Gewitters aus."],
+       "answer": 0,
+       "explain": "It takes place as planned this afternoon, but in the town hall instead of the park."
+      },
+      {
+       "prompt": "Text 3: Im Moment ist jemand im Büro erreichbar.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "The recorded message says the office is not staffed at the moment."
+      },
+      {
+       "prompt": "Text 3: Wie bekommt man sein Zeugnis?",
+       "options": ["Man lädt es im Studierendenportal herunter.", "Man bekommt es per Post zugeschickt.", "Man holt es persönlich mit einem Ausweis ab."],
+       "answer": 2,
+       "explain": "Certificates are issued only in person on showing ID; the portal is for re-registration."
+      },
+      {
+       "prompt": "Text 4: Der Umzug beginnt später als geplant.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "The van is available only at ten rather than eight, and Lisa tells Tom he can sleep longer."
+      },
+      {
+       "prompt": "Text 4: Was soll Tom mitbringen?",
+       "options": ["Pizza für das Mittagessen", "Eine Bohrmaschine", "Einen Transporter"],
+       "answer": 1,
+       "explain": "Lisa asks him to bring his drill because hers is broken; lunch is being ordered."
+      }
+     ]
+    },
+    {
+     "title": "Teil 2: Interview mit einer Schäferin",
+     "instructions": "Sie hören im Radio ein Interview mit einer Schäferin. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "lines": [
+      {"who": "Moderatorin", "de": "Frau Bauer, Sie waren lange Bankkauffrau und sind heute Schäferin. Wie kam es dazu?"},
+      {"who": "Marie Bauer", "de": "Den Ausschlag gab ein Urlaub. Ich habe zwei Wochen als Aushilfe auf einem Schäferhof gearbeitet. Das Wetter war furchtbar, aber abends war ich zum ersten Mal seit Jahren richtig müde und zufrieden. Danach habe ich noch zwei Jahre in der Bank weitergemacht, Geld gespart und dann die Ausbildung begonnen."},
+      {"who": "Moderatorin", "de": "Das klingt ja schon ziemlich romantisch."},
+      {"who": "Marie Bauer", "de": "Das denken viele: Schafe, Gras und Stille. Was die Leute überrascht: Ich sitze immer noch erstaunlich viel am Schreibtisch, wegen der Anträge, der Kennzeichnung der Tiere und der Förderprogramme. Das hätte ich als Bankerin nicht erwartet."},
+      {"who": "Moderatorin", "de": "Und kann man von den Schafen leben? Von der Wolle zum Beispiel?"},
+      {"who": "Marie Bauer", "de": "Von der Wolle sicher nicht, ihr Preis deckt kaum die Kosten für das Scheren. Mein Geld kommt vor allem aus der Landschaftspflege. Ich werde dafür bezahlt, dass meine Herde Deiche und Heideflächen freihält. Dazu kommt noch ein wenig aus dem Verkauf von Lammfleisch."},
+      {"who": "Moderatorin", "de": "Warum macht man das auf den Deichen nicht einfach mit Maschinen?"},
+      {"who": "Marie Bauer", "de": "Schwere Maschinen können die Grasnarbe beschädigen. Schafe dagegen fressen das Gras kurz und treten den Boden fest, ohne ihn zu verletzen. Außerdem tragen sie Samen im Fell von Fläche zu Fläche, davon profitieren seltene Pflanzen."},
+      {"who": "Moderatorin", "de": "Über den Wolf wird viel gestritten. Wie stehen Sie dazu?"},
+      {"who": "Marie Bauer", "de": "Vor zwei Jahren hatte ich selbst einen Angriff, acht Tiere waren tot. Das war furchtbar. Trotzdem finde ich nicht, dass der Wolf wieder verschwinden muss. Ich habe jetzt Elektrozäune und zwei Herdenschutzhunde. Was mich wirklich ärgert, ist die Bürokratie: Auf die Entschädigung habe ich fast ein Jahr gewartet."},
+      {"who": "Moderatorin", "de": "Würden Sie jungen Leuten zu Ihrem Beruf raten?"},
+      {"who": "Marie Bauer", "de": "Ja, aber nur, wenn sie vorher mitgearbeitet haben, und zwar im Winter, wenn die Lämmer kommen und man nachts raus muss. Wer dann noch will, der bleibt auch."}
+     ],
+     "questions": [
+      {
+       "prompt": "Was brachte Frau Bauer dazu, den Beruf zu wechseln?",
+       "options": ["Sie hatte ihre Stelle bei der Bank verloren.", "Ein Arbeitseinsatz auf einem Hof im Urlaub", "Ein Fernsehbericht über das Leben auf dem Land"],
+       "answer": 1,
+       "explain": "A holiday working for two weeks on a sheep farm was the deciding factor; she stayed two more years at the bank by choice."
+      },
+      {
+       "prompt": "Was überrascht viele Menschen an ihrer Arbeit?",
+       "options": ["Sie hat immer noch viel Büroarbeit.", "Sie arbeitet fast nur in der Stille.", "Sie muss kaum draußen arbeiten."],
+       "answer": 0,
+       "explain": "She says people are surprised that she still spends a lot of time at a desk on applications and paperwork."
+      },
+      {
+       "prompt": "Womit verdient sie den größten Teil ihres Geldes?",
+       "options": ["Mit dem Verkauf von Wolle", "Mit Führungen für Touristen", "Mit der Pflege von Landschaften"],
+       "answer": 2,
+       "explain": "Her money comes mainly from landscape management; wool barely covers shearing and lamb adds only a little."
+      },
+      {
+       "prompt": "Warum sind Schafe auf Deichen besser als Maschinen?",
+       "options": ["Sie sind deutlich billiger.", "Sie schonen die Grasnarbe.", "Sie sind schneller fertig."],
+       "answer": 1,
+       "explain": "Heavy machines can damage the turf, while sheep firm up the ground without harming it. She mentions no cost or speed comparison."
+      },
+      {
+       "prompt": "Was ärgert sie im Zusammenhang mit dem Wolf am meisten?",
+       "options": ["Dass sie so lange auf die Entschädigung warten musste", "Dass Herdenschutzhunde nicht erlaubt sind", "Dass Wölfe in ihrer Region geschützt sind"],
+       "answer": 0,
+       "explain": "She says what really annoys her is the bureaucracy: she waited almost a year for compensation."
+      },
+      {
+       "prompt": "Was rät sie jungen Leuten?",
+       "options": ["Zuerst eine Ausbildung bei einer Bank zu machen", "Vorher im Sommer auf einer Alm zu arbeiten", "Vorher im Winter auf einem Hof mitzuarbeiten"],
+       "answer": 2,
+       "explain": "She advises working with a flock first in winter, when the lambs come and you have to get up at night."
+      }
+     ]
+    },
+    {
+     "title": "Teil 3: Radiodiskussion",
+     "instructions": "Sie hören eine Radiodiskussion über Ferienwohnungen in der Altstadt. Entscheiden Sie bei jeder Aussage: Wer sagt das?",
+     "lines": [
+      {"who": "Moderator", "de": "Immer mehr Wohnungen in unserer Altstadt werden an Touristen vermietet. Darüber spreche ich mit der Anwohnerin Deniz Yilmaz, mit Annika Lehmann, die selbst eine Ferienwohnung vermietet, und mit dem Stadtrat Stefan Sauer. Frau Yilmaz, wie erleben Sie die Situation?"},
+      {"who": "Deniz Yilmaz", "de": "In unserem Haus sind von acht Wohnungen nur noch drei normal vermietet. Nachts rollen Koffer durchs Treppenhaus, und man kennt niemanden mehr. Früher hat man sich gegenseitig die Blumen gegossen. Das gibt es nicht mehr."},
+      {"who": "Annika Lehmann", "de": "Das verstehe ich, aber man darf nicht alle über einen Kamm scheren. Ich vermiete nur die Wohnung meiner verstorbenen Mutter und bezahle damit die Sanierung des Hauses. Ohne diese Einnahmen müsste ich verkaufen, vermutlich an einen Investor."},
+      {"who": "Stefan Sauer", "de": "Genau diese Unterscheidung ist wichtig. Das eigentliche Problem sind nicht Privatleute mit einer Wohnung, sondern Firmen, die Dutzende aufkaufen. Deshalb führen wir ab nächstem Jahr eine Registrierungspflicht ein. Die Nummer muss dann in jeder Anzeige stehen."},
+      {"who": "Deniz Yilmaz", "de": "Eine Registrierung schafft aber noch keine einzige Wohnung. Was wir brauchen, ist eine feste Obergrenze für jede Straße."},
+      {"who": "Annika Lehmann", "de": "Das fände ich zu kurz gedacht. Vergessen Sie bitte nicht, dass die Gäste auch Geld in die Stadt bringen. Restaurants, Museen und kleine Läden leben zu einem guten Teil davon."},
+      {"who": "Stefan Sauer", "de": "Eine Regel nützt ohnehin nur etwas, wenn man sie auch durchsetzt. Im Moment haben wir für die Kontrollen gerade einmal zwei Stellen. Das reicht bei Weitem nicht, und hier müssen wir nachbessern."}
+     ],
+     "questions": [
+      {
+       "prompt": "Die Nachbarschaft im Haus geht verloren.",
+       "options": ["Stefan Sauer", "Deniz Yilmaz", "Annika Lehmann"],
+       "answer": 1,
+       "explain": "Deniz Yilmaz says she no longer knows anyone in the building and neighbours no longer water each other's plants."
+      },
+      {
+       "prompt": "Die Einnahmen werden für die Erhaltung des Gebäudes gebraucht.",
+       "options": ["Annika Lehmann", "Stefan Sauer", "Deniz Yilmaz"],
+       "answer": 0,
+       "explain": "Annika Lehmann pays for the renovation of the house with the rental income."
+      },
+      {
+       "prompt": "Unternehmen mit vielen Wohnungen sind das Hauptproblem.",
+       "options": ["Deniz Yilmaz", "Annika Lehmann", "Stefan Sauer"],
+       "answer": 2,
+       "explain": "Stefan Sauer says the real problem is firms buying up dozens of flats, not private individuals."
+      },
+      {
+       "prompt": "Eine Registrierung allein löst die Wohnungsnot nicht.",
+       "options": ["Deniz Yilmaz", "Stefan Sauer", "Annika Lehmann"],
+       "answer": 0,
+       "explain": "Deniz Yilmaz says registration does not create a single flat and asks for a cap per street."
+      },
+      {
+       "prompt": "Die örtlichen Betriebe sind auf die Touristen angewiesen.",
+       "options": ["Stefan Sauer", "Annika Lehmann", "Deniz Yilmaz"],
+       "answer": 1,
+       "explain": "Annika Lehmann says restaurants, museums and small shops live to a good extent on the guests' money."
+      },
+      {
+       "prompt": "Der Stadt fehlt Personal, um die Regeln zu überprüfen.",
+       "options": ["Annika Lehmann", "Deniz Yilmaz", "Stefan Sauer"],
+       "answer": 2,
+       "explain": "Stefan Sauer says two posts for inspections are far from enough."
+      }
+     ]
+    },
+    {
+     "title": "Teil 4: Vortrag über Lichtverschmutzung",
+     "instructions": "Sie hören einen Vortrag zum Thema Lichtverschmutzung. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "lines": [
+      {"de": "Meine Damen und Herren, wann haben Sie zuletzt die Milchstraße gesehen? Wer in einer großen Stadt lebt, kennt sie vermutlich nur noch von Fotos. Heute möchte ich Ihnen zeigen, wie stark künstliches Licht zugenommen hat, welche Folgen das hat und was wir dagegen tun können."},
+      {"de": "Zunächst zum Ausmaß. Satellitenbilder zeigen, dass die nächtlich beleuchtete Fläche der Erde seit Jahren wächst. Der tatsächliche Anstieg dürfte aber noch höher sein, denn viele Satelliten erfassen das blaue Licht moderner LED-Lampen kaum. Wir sehen also nur einen Teil des Problems."},
+      {"de": "Kommen wir zu den Folgen. Nachtaktive Insekten umkreisen Lampen oft bis zur Erschöpfung. Sie fehlen dann als Bestäuber von Pflanzen und als Nahrung für Fledermäuse und Vögel. Zugvögel, die sich an den Sternen orientieren, können durch helle Städte von ihrer Route abkommen. Und wir Menschen? Blaues Licht hemmt die Bildung des Schlafhormons Melatonin. Wie stark die Straßenbeleuchtung unseren Schlaf tatsächlich stört, lässt sich allerdings schwer nachweisen, weil die meisten von uns abends ohnehin auf Bildschirme schauen."},
+      {"de": "Oft höre ich den Einwand: Aber mehr Licht bedeutet doch mehr Sicherheit! Das stimmt so nicht. Sehr helle Lampen blenden und erzeugen tiefe Schatten, in denen man kaum noch etwas erkennt. Wichtiger als die Helligkeit ist eine gleichmäßige Beleuchtung an den richtigen Stellen."},
+      {"de": "Was also tun? Meine Empfehlungen sind einfach: Beleuchten Sie nur dort, wo es nötig ist. Richten Sie das Licht nach unten statt in den Himmel. Wählen Sie warme Farbtöne, und nutzen Sie Bewegungsmelder. Das Schöne dabei ist: Im Gegensatz zu vielen anderen Umweltproblemen bleibt hier nichts zurück. Sobald das Licht aus ist, ist die Verschmutzung sofort verschwunden. Vielen Dank."}
+     ],
+     "questions": [
+      {
+       "prompt": "Warum zeigen Satellitenbilder nur einen Teil des Problems?",
+       "options": ["Sie werden nur in klaren Nächten aufgenommen.", "Sie erfassen blaues LED-Licht kaum.", "Sie zeigen nur die großen Städte."],
+       "answer": 1,
+       "explain": "The speaker says many satellites barely detect the blue light of modern LEDs, so the true rise is higher."
+      },
+      {
+       "prompt": "Welche Folge hat künstliches Licht für Tiere und Pflanzen?",
+       "options": ["Pflanzen wachsen nachts schneller.", "Fledermäuse finden leichter Beute an den Lampen.", "Insekten fehlen als Bestäuber und als Nahrung."],
+       "answer": 2,
+       "explain": "Exhausted insects are then missing as pollinators and as food for bats and birds."
+      },
+      {
+       "prompt": "Was sagt der Vortrag über den Schlaf der Menschen?",
+       "options": ["Der Einfluss von Straßenlampen ist schwer nachzuweisen.", "Straßenlampen sind die Hauptursache für Schlafstörungen.", "Blaues Licht hat keine Wirkung auf den Körper."],
+       "answer": 0,
+       "explain": "Blue light inhibits melatonin, but the effect of street lighting is hard to prove because people also look at screens."
+      },
+      {
+       "prompt": "Wie beurteilt der Vortrag den Satz „Mehr Licht bedeutet mehr Sicherheit“?",
+       "options": ["Er gilt nur für Hauptstraßen.", "Er ist so nicht richtig.", "Er ist wissenschaftlich bewiesen."],
+       "answer": 1,
+       "explain": "“Das stimmt so nicht”: very bright lamps dazzle and create deep shadows, so even lighting matters more."
+      },
+      {
+       "prompt": "Welche Empfehlung wird im Vortrag gegeben?",
+       "options": ["Das Licht nach unten zu richten", "Kühle, bläuliche Farbtöne zu wählen", "Lampen die ganze Nacht brennen zu lassen"],
+       "answer": 0,
+       "explain": "The speaker recommends directing light downwards; warm colours and motion sensors are advised, the opposite of the other options."
+      },
+      {
+       "prompt": "Was unterscheidet Lichtverschmutzung von vielen anderen Umweltproblemen?",
+       "options": ["Sie betrifft nur wenige Länder.", "Sie lässt sich nur mit hohen Kosten beheben.", "Sie verschwindet sofort, wenn das Licht aus ist."],
+       "answer": 2,
+       "explain": "The speaker says nothing is left behind: once the light is off, the pollution is gone immediately."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2-sprachbausteine-1",
+   "part": "sprachbausteine",
+   "title": "Sprachbausteine (telc): Beruf und Arbeitszeit",
+   "minutes": 30,
+   "tasks": [
+    {
+     "title": "Teil 1: Eine Bewerbung",
+     "instructions": "Lesen Sie den Text. Welches Wort passt in die Lücke? Wählen Sie a, b oder c.",
+     "text": "Sehr geehrte Damen und Herren,\n\nmit großem Interesse habe ich Ihre Anzeige gelesen, in (1) Sie eine Projektassistenz für Ihre Hamburger Niederlassung suchen. Da ich seit drei Jahren in der Veranstaltungsorganisation tätig bin, bin ich (2) überzeugt, die Anforderungen der Stelle gut erfüllen zu können.\n\nIn meiner derzeitigen Position bin ich vor allem (3) die Planung internationaler Messen zuständig. Dabei habe ich gelernt, auch unter Zeitdruck den Überblick zu behalten. (4) meiner Erfahrung im Umgang mit Kunden bringe ich sehr gute Englisch- und Spanischkenntnisse mit.\n\nIch würde mich freuen, wenn Sie mir die Gelegenheit (5), mich persönlich bei Ihnen vorzustellen. Für Rückfragen stehe ich Ihnen jederzeit gern zur (6).\n\nMit freundlichen Grüßen  \nSofia Marquardt",
+     "questions": [
+      {
+       "prompt": "Lücke (1)",
+       "options": [
+        "dem",
+        "der",
+        "die"
+       ],
+       "answer": 1,
+       "explain": "*Die Anzeige* is feminine, and *in* + location takes the dative: *in der*."
+      },
+      {
+       "prompt": "Lücke (2)",
+       "options": [
+        "darauf",
+        "dafür",
+        "davon"
+       ],
+       "answer": 2,
+       "explain": "*Überzeugt sein von* gives *davon* before the infinitive clause."
+      },
+      {
+       "prompt": "Lücke (3)",
+       "options": [
+        "für",
+        "an",
+        "über"
+       ],
+       "answer": 0,
+       "explain": "The adjective pairs with one preposition: *zuständig für*."
+      },
+      {
+       "prompt": "Lücke (4)",
+       "options": [
+        "Trotz",
+        "Neben",
+        "Anstatt"
+       ],
+       "answer": 1,
+       "explain": "She is adding a further qualification. *Neben* + dative means *in addition to*."
+      },
+      {
+       "prompt": "Lücke (5)",
+       "options": [
+        "gegeben",
+        "gebt",
+        "gäben"
+       ],
+       "answer": 2,
+       "explain": "After *ich würde mich freuen, wenn …*, the polite Konjunktiv II fits: *Sie gäben*."
+      },
+      {
+       "prompt": "Lücke (6)",
+       "options": [
+        "Verfügung",
+        "Bereitschaft",
+        "Auskunft"
+       ],
+       "answer": 0,
+       "explain": "The fixed phrase is *jemandem zur Verfügung stehen*."
+      }
+     ]
+    },
+    {
+     "title": "Teil 2: Ein Zeitungsartikel",
+     "instructions": "Lesen Sie den Text. Welches Wort passt in die Lücke? Wählen Sie a, b oder c.",
+     "text": "## Vier Tage arbeiten, fünf Tage bezahlt?\n\nImmer mehr Unternehmen in Deutschland testen die Vier-Tage-Woche. Die Befürworter gehen davon aus, (7) ausgeruhte Beschäftigte nicht nur zufriedener, sondern auch produktiver sind. Erste Studien scheinen diese Annahme zu (8): In vielen der beteiligten Betriebe blieb der Umsatz stabil, (9) die Arbeitszeit deutlich sank.\n\nKritiker geben allerdings zu bedenken, dass sich das Modell nicht auf alle Branchen übertragen lasse. In Krankenhäusern und in der Pflege etwa hängt die Arbeit von der Anwesenheit des Personals ab und lässt sich (10) verdichten. Hinzu kommt der Fachkräftemangel, (11) vielen Arbeitgebern ohnehin zu schaffen macht. Ob sich die Vier-Tage-Woche auf breiter Basis durchsetzt, wird nicht zuletzt davon (12), wie sich die Tarifpartner einigen.",
+     "questions": [
+      {
+       "prompt": "Lücke (7)",
+       "options": [
+        "ob",
+        "dass",
+        "weil"
+       ],
+       "answer": 1,
+       "explain": "*Davon ausgehen, dass …* (to assume that) introduces what they assume."
+      },
+      {
+       "prompt": "Lücke (8)",
+       "options": [
+        "bestimmen",
+        "bewerben",
+        "bestätigen"
+       ],
+       "answer": 2,
+       "explain": "Studies confirm an assumption: *eine Annahme bestätigen*."
+      },
+      {
+       "prompt": "Lücke (9)",
+       "options": [
+        "obwohl",
+        "weil",
+        "sodass"
+       ],
+       "answer": 0,
+       "explain": "Stable sales despite fewer hours is a contrast, so *obwohl*."
+      },
+      {
+       "prompt": "Lücke (10)",
+       "options": [
+        "oft",
+        "kaum",
+        "besonders"
+       ],
+       "answer": 1,
+       "explain": "The work depends on staff being present, so it can hardly be compressed: *kaum*."
+      },
+      {
+       "prompt": "Lücke (11)",
+       "options": [
+        "den",
+        "dem",
+        "der"
+       ],
+       "answer": 2,
+       "explain": "*Der Fachkräftemangel* is the subject of the relative clause, so nominative *der*. *Vielen Arbeitgebern* is the dative object."
+      },
+      {
+       "prompt": "Lücke (12)",
+       "options": [
+        "abhängen",
+        "abhalten",
+        "absehen"
+       ],
+       "answer": 0,
+       "explain": "*Davon abhängen, wie …* means *to depend on how …*. The *ob* clause is its subject."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

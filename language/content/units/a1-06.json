@@ -1,0 +1,1149 @@
+{
+ "id": "a1-06",
+ "level": "A1",
+ "title": "Mein Tag",
+ "title_en": "My day",
+ "can_do": [
+  "Ask for and tell the time, officially and in everyday speech",
+  "Describe your daily routine",
+  "Say on which days and at what times you do things",
+  "Arrange a time to meet"
+ ],
+ "words": [
+  {
+   "de": "Wie spät ist es?",
+   "en": "What time is it? (also: Wie viel Uhr ist es?)",
+   "pos": "phrase",
+   "ex": "Wie spät ist es? — Es ist halb neun.",
+   "ex_en": "What time is it? — It's half past eight."
+  },
+  {
+   "de": "wann",
+   "en": "when",
+   "pos": "adv",
+   "ex": "Wann stehst du auf?",
+   "ex_en": "When do you get up?"
+  },
+  {
+   "de": "die Uhrzeit",
+   "en": "time (on the clock)",
+   "pos": "noun",
+   "ex": "Uhrzeit: 14:30, Ort: Café Mia.",
+   "ex_en": "Time: 2.30 pm, place: Café Mia.",
+   "plural": "die Uhrzeiten"
+  },
+  {
+   "de": "die Stunde",
+   "en": "hour; lesson",
+   "pos": "noun",
+   "ex": "Der Kurs dauert zwei Stunden.",
+   "ex_en": "The course lasts two hours.",
+   "plural": "die Stunden"
+  },
+  {
+   "de": "die Minute",
+   "en": "minute",
+   "pos": "noun",
+   "ex": "Der Bus kommt in fünf Minuten.",
+   "ex_en": "The bus comes in five minutes.",
+   "plural": "die Minuten"
+  },
+  {
+   "de": "das Viertel",
+   "en": "quarter (Viertel nach / vor)",
+   "pos": "noun",
+   "ex": "Es ist Viertel nach acht.",
+   "ex_en": "It's a quarter past eight.",
+   "plural": "die Viertel"
+  },
+  {
+   "de": "halb",
+   "en": "half (halb acht = 7:30!)",
+   "pos": "adj",
+   "ex": "Es ist halb acht.",
+   "ex_en": "It's half past seven."
+  },
+  {
+   "de": "der Tag",
+   "en": "day",
+   "pos": "noun",
+   "ex": "Mein Tag beginnt um sechs Uhr.",
+   "ex_en": "My day starts at six o'clock.",
+   "plural": "die Tage"
+  },
+  {
+   "de": "die Woche",
+   "en": "week",
+   "pos": "noun",
+   "ex": "Die Woche hat sieben Tage.",
+   "ex_en": "The week has seven days.",
+   "plural": "die Wochen"
+  },
+  {
+   "de": "das Wochenende",
+   "en": "weekend",
+   "pos": "noun",
+   "ex": "Am Wochenende schlafe ich lange.",
+   "ex_en": "At the weekend I sleep late.",
+   "plural": "die Wochenenden"
+  },
+  {
+   "de": "der Montag",
+   "en": "Monday",
+   "pos": "noun",
+   "ex": "Am Montag arbeite ich bis sechs.",
+   "ex_en": "On Monday I work until six.",
+   "plural": "die Montage"
+  },
+  {
+   "de": "der Dienstag",
+   "en": "Tuesday",
+   "pos": "noun",
+   "ex": "Am Dienstag habe ich Deutschkurs.",
+   "ex_en": "On Tuesday I have my German course.",
+   "plural": "die Dienstage"
+  },
+  {
+   "de": "der Mittwoch",
+   "en": "Wednesday",
+   "pos": "noun",
+   "ex": "Am Mittwoch kaufe ich ein.",
+   "ex_en": "On Wednesday I go shopping.",
+   "plural": "die Mittwoche"
+  },
+  {
+   "de": "der Donnerstag",
+   "en": "Thursday",
+   "pos": "noun",
+   "ex": "Am Donnerstag rufe ich meine Mutter an.",
+   "ex_en": "On Thursday I call my mother.",
+   "plural": "die Donnerstage"
+  },
+  {
+   "de": "der Freitag",
+   "en": "Friday",
+   "pos": "noun",
+   "ex": "Am Freitag arbeite ich nur bis eins.",
+   "ex_en": "On Friday I only work until one.",
+   "plural": "die Freitage"
+  },
+  {
+   "de": "der Samstag",
+   "en": "Saturday (northern/eastern Germany also: der Sonnabend)",
+   "pos": "noun",
+   "ex": "Am Samstag räume ich auf.",
+   "ex_en": "On Saturday I tidy up.",
+   "plural": "die Samstage"
+  },
+  {
+   "de": "der Sonntag",
+   "en": "Sunday",
+   "pos": "noun",
+   "ex": "Am Sonntag frühstücken wir zusammen.",
+   "ex_en": "On Sunday we have breakfast together.",
+   "plural": "die Sonntage"
+  },
+  {
+   "de": "der Morgen",
+   "en": "morning (early)",
+   "pos": "noun",
+   "ex": "Am Morgen trinke ich einen Kaffee.",
+   "ex_en": "In the morning I drink a coffee.",
+   "plural": "die Morgen"
+  },
+  {
+   "de": "der Vormittag",
+   "en": "morning (until about noon)",
+   "pos": "noun",
+   "ex": "Am Vormittag arbeite ich.",
+   "ex_en": "In the morning I work.",
+   "plural": "die Vormittage"
+  },
+  {
+   "de": "der Mittag",
+   "en": "midday, noon",
+   "pos": "noun",
+   "ex": "Am Mittag esse ich eine Suppe.",
+   "ex_en": "At midday I eat a soup.",
+   "plural": "die Mittage"
+  },
+  {
+   "de": "der Nachmittag",
+   "en": "afternoon",
+   "pos": "noun",
+   "ex": "Am Nachmittag hole ich die Kinder ab.",
+   "ex_en": "In the afternoon I pick up the children.",
+   "plural": "die Nachmittage"
+  },
+  {
+   "de": "der Abend",
+   "en": "evening",
+   "pos": "noun",
+   "ex": "Am Abend sehe ich fern.",
+   "ex_en": "In the evening I watch TV.",
+   "plural": "die Abende"
+  },
+  {
+   "de": "die Nacht",
+   "en": "night (in der Nacht = at night)",
+   "pos": "noun",
+   "ex": "In der Nacht schlafe ich schlecht.",
+   "ex_en": "At night I sleep badly.",
+   "plural": "die Nächte"
+  },
+  {
+   "de": "aufstehen",
+   "en": "to get up; separable",
+   "pos": "verb",
+   "ex": "Ich stehe um sieben Uhr auf.",
+   "ex_en": "I get up at seven o'clock.",
+   "forms": "steht auf, stand auf, ist aufgestanden"
+  },
+  {
+   "de": "frühstücken",
+   "en": "to have breakfast (not separable!)",
+   "pos": "verb",
+   "ex": "Wir frühstücken um acht.",
+   "ex_en": "We have breakfast at eight.",
+   "forms": "frühstückt, frühstückte, hat gefrühstückt"
+  },
+  {
+   "de": "duschen",
+   "en": "to shower",
+   "pos": "verb",
+   "ex": "Ich dusche am Morgen.",
+   "ex_en": "I shower in the morning.",
+   "forms": "duscht, duschte, hat geduscht"
+  },
+  {
+   "de": "anfangen",
+   "en": "to begin, to start; separable (du fängst an)",
+   "pos": "verb",
+   "ex": "Der Kurs fängt um neun Uhr an.",
+   "ex_en": "The course starts at nine o'clock.",
+   "forms": "fängt an, fing an, hat angefangen"
+  },
+  {
+   "de": "aufhören",
+   "en": "to stop, to finish; separable",
+   "pos": "verb",
+   "ex": "Der Kurs hört um fünf Uhr auf.",
+   "ex_en": "The course finishes at five.",
+   "forms": "hört auf, hörte auf, hat aufgehört"
+  },
+  {
+   "de": "einkaufen",
+   "en": "to go shopping, to do the shopping; separable",
+   "pos": "verb",
+   "ex": "Am Samstag kaufe ich ein.",
+   "ex_en": "On Saturday I do the shopping.",
+   "forms": "kauft ein, kaufte ein, hat eingekauft"
+  },
+  {
+   "de": "kochen",
+   "en": "to cook",
+   "pos": "verb",
+   "ex": "Am Abend koche ich Nudeln.",
+   "ex_en": "In the evening I cook pasta.",
+   "forms": "kocht, kochte, hat gekocht"
+  },
+  {
+   "de": "fernsehen",
+   "en": "to watch TV; separable (du siehst fern)",
+   "pos": "verb",
+   "ex": "Siehst du am Abend fern?",
+   "ex_en": "Do you watch TV in the evening?",
+   "forms": "sieht fern, sah fern, hat ferngesehen"
+  },
+  {
+   "de": "anrufen",
+   "en": "to call (on the phone); separable",
+   "pos": "verb",
+   "ex": "Ich rufe meine Oma an.",
+   "ex_en": "I'm calling my grandma.",
+   "forms": "ruft an, rief an, hat angerufen"
+  },
+  {
+   "de": "aufräumen",
+   "en": "to tidy up; separable",
+   "pos": "verb",
+   "ex": "Wann räumst du dein Zimmer auf?",
+   "ex_en": "When are you going to tidy your room?",
+   "forms": "räumt auf, räumte auf, hat aufgeräumt"
+  },
+  {
+   "de": "abholen",
+   "en": "to pick up, to collect; separable",
+   "pos": "verb",
+   "ex": "Er holt die Kinder um vier Uhr ab.",
+   "ex_en": "He picks up the children at four o'clock.",
+   "forms": "holt ab, holte ab, hat abgeholt"
+  },
+  {
+   "de": "mitkommen",
+   "en": "to come along; separable",
+   "pos": "verb",
+   "ex": "Kommst du mit?",
+   "ex_en": "Are you coming along?",
+   "forms": "kommt mit, kam mit, ist mitgekommen"
+  },
+  {
+   "de": "schlafen",
+   "en": "to sleep (du schläfst, er schläft)",
+   "pos": "verb",
+   "ex": "Am Sonntag schlafe ich bis zehn.",
+   "ex_en": "On Sunday I sleep until ten.",
+   "forms": "schläft, schlief, hat geschlafen"
+  },
+  {
+   "de": "gehen",
+   "en": "to go (on foot)",
+   "pos": "verb",
+   "ex": "Um elf Uhr gehe ich ins Bett.",
+   "ex_en": "At eleven I go to bed.",
+   "forms": "geht, ging, ist gegangen"
+  },
+  {
+   "de": "früh",
+   "en": "early",
+   "pos": "adj",
+   "ex": "Ich stehe sehr früh auf.",
+   "ex_en": "I get up very early."
+  },
+  {
+   "de": "spät",
+   "en": "late",
+   "pos": "adj",
+   "ex": "Es ist schon spät.",
+   "ex_en": "It's already late."
+  },
+  {
+   "de": "zuerst",
+   "en": "first, first of all",
+   "pos": "adv",
+   "ex": "Zuerst dusche ich, dann frühstücke ich.",
+   "ex_en": "First I shower, then I have breakfast."
+  },
+  {
+   "de": "dann",
+   "en": "then",
+   "pos": "adv",
+   "ex": "Dann fängt die Arbeit an.",
+   "ex_en": "Then work starts."
+  },
+  {
+   "de": "danach",
+   "en": "after that, afterwards",
+   "pos": "adv",
+   "ex": "Danach sehe ich fern.",
+   "ex_en": "After that I watch TV."
+  },
+  {
+   "de": "morgens",
+   "en": "in the mornings",
+   "pos": "adv",
+   "ex": "Morgens trinke ich Tee.",
+   "ex_en": "In the mornings I drink tea."
+  },
+  {
+   "de": "abends",
+   "en": "in the evenings",
+   "pos": "adv",
+   "ex": "Abends koche ich.",
+   "ex_en": "In the evenings I cook."
+  },
+  {
+   "de": "immer",
+   "en": "always",
+   "pos": "adv",
+   "ex": "Ich frühstücke immer um sieben.",
+   "ex_en": "I always have breakfast at seven."
+  },
+  {
+   "de": "oft",
+   "en": "often",
+   "pos": "adv",
+   "ex": "Wir kaufen oft am Freitag ein.",
+   "ex_en": "We often do the shopping on Friday."
+  },
+  {
+   "de": "manchmal",
+   "en": "sometimes",
+   "pos": "adv",
+   "ex": "Manchmal rufe ich meinen Bruder an.",
+   "ex_en": "Sometimes I call my brother."
+  },
+  {
+   "de": "heute",
+   "en": "today",
+   "pos": "adv",
+   "ex": "Heute arbeite ich nicht.",
+   "ex_en": "I'm not working today."
+  },
+  {
+   "de": "morgen",
+   "en": "tomorrow",
+   "pos": "adv",
+   "ex": "Morgen fängt der Kurs an.",
+   "ex_en": "The course starts tomorrow."
+  },
+  {
+   "de": "um",
+   "en": "at (with clock times)",
+   "pos": "prep",
+   "ex": "Der Film fängt um acht an.",
+   "ex_en": "The film starts at eight."
+  },
+  {
+   "de": "von … bis",
+   "en": "from … to / until",
+   "pos": "prep",
+   "ex": "Ich arbeite von neun bis fünf.",
+   "ex_en": "I work from nine to five."
+  },
+  {
+   "de": "der Monat",
+   "en": "month",
+   "pos": "noun",
+   "ex": "Ein Jahr hat zwölf Monate.",
+   "ex_en": "A year has twelve months.",
+   "plural": "die Monate"
+  },
+  {
+   "de": "Januar, Februar, März",
+   "en": "January, February, March (all months are masculine; \"in\" a month is im)",
+   "pos": "phrase",
+   "ex": "Von Januar bis März lerne ich Deutsch.",
+   "ex_en": "From January to March I'm learning German."
+  },
+  {
+   "de": "April, Mai, Juni",
+   "en": "April, May, June",
+   "pos": "phrase",
+   "ex": "Mein Kurs ist von April bis Juni.",
+   "ex_en": "My course is from April to June."
+  },
+  {
+   "de": "Juli, August, September",
+   "en": "July, August, September",
+   "pos": "phrase",
+   "ex": "Von Juli bis September arbeite ich nicht.",
+   "ex_en": "From July to September I don't work."
+  },
+  {
+   "de": "Oktober, November, Dezember",
+   "en": "October, November, December",
+   "pos": "phrase",
+   "ex": "Von Oktober bis Dezember ist mein Bruder in Wien.",
+   "ex_en": "From October to December my brother is in Vienna."
+  },
+  {
+   "de": "jeder, jede, jedes",
+   "en": "every, each",
+   "pos": "pron",
+   "ex": "Ich stehe jeden Tag um sieben Uhr auf.",
+   "ex_en": "I get up at seven every day."
+  },
+  {
+   "de": "die Zeit",
+   "en": "time",
+   "pos": "noun",
+   "ex": "Ich habe heute keine Zeit.",
+   "ex_en": "I don't have time today.",
+   "plural": "die Zeiten"
+  },
+  {
+   "de": "beginnen",
+   "en": "to begin, to start",
+   "pos": "verb",
+   "ex": "Der Kurs beginnt um neun Uhr.",
+   "ex_en": "The course starts at nine.",
+   "forms": "beginnt, begann, hat begonnen"
+  },
+  {
+   "de": "bald",
+   "en": "soon",
+   "pos": "adv",
+   "ex": "Bis bald!",
+   "ex_en": "See you soon!"
+  },
+  {
+   "de": "gleich",
+   "en": "in a moment, right away",
+   "pos": "adv",
+   "ex": "Der Kurs fängt gleich an.",
+   "ex_en": "The course starts in a moment."
+  },
+  {
+   "de": "sofort",
+   "en": "immediately",
+   "pos": "adv",
+   "ex": "Ich komme sofort.",
+   "ex_en": "I'm coming right now."
+  },
+  {
+   "de": "ausfüllen",
+   "en": "to fill in (a form); separable",
+   "pos": "verb",
+   "ex": "Ich fülle das Formular aus.",
+   "ex_en": "I'm filling in the form.",
+   "forms": "füllt aus, füllte aus, hat ausgefüllt"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "trennbare-verben-satzklammer",
+   "title": "Trennbare Verben und die Satzklammer",
+   "explain": "Many German verbs are made of a **prefix + a base verb**: *auf + stehen = aufstehen* (to get up), *an + rufen = anrufen* (to call), *ein + kaufen = einkaufen* (to do the shopping). With these **separable verbs** (*trennbare Verben*), the prefix **splits off** and goes to the **end of the sentence**.\n\n| | position 2 | … | end |\n|---|---|---|---|\n| Ich | **stehe** | um sieben Uhr | **auf**. |\n| Der Kurs | **fängt** | um neun | **an**. |\n| Am Samstag | **kaufe** | ich | **ein**. |\n| **Rufst** | du | deine Mutter | **an**? |\n| Wann | **räumst** | du dein Zimmer | **auf**? |\n\nThe verb and its prefix form a **bracket** (*Satzklammer*) around the rest of the sentence. The conjugated part keeps its usual place: position 2 in statements and W-questions, position 1 in yes/no questions. Only the prefix moves to the end.\n\n**How to build it:**\n\n1. Split the verb: *fernsehen* → *sehen* + *fern*.\n2. Conjugate the base verb as usual (including any vowel change): *du **siehst***, *er **fängt***.\n3. Put it in position 2 (or 1 in a yes/no question).\n4. Put the prefix at the very end.\n\n- Ich **rufe** meine Oma **an**. — I'm calling my grandma.\n- **Kommst** du **mit**? — Are you coming along?\n- Paul **holt** die Kinder um vier Uhr **ab**. — Paul picks the children up at four.\n- Abends **sehen** wir **fern**. — In the evenings we watch TV.\n\n**In the infinitive the verb stays together:** *Ich möchte heute **einkaufen**.* (*möchte* is in position 2, the whole infinitive at the end.)\n\n**How to recognise them:** the prefix is a real word with its own meaning (*an, auf, ab, ein, mit, fern, zurück…*), and it carries the **stress**: ***AUF**stehen, **AN**rufen, **EIN**kaufen*. Prefixes like ***be-, ver-, er-, ge-*** are **not** separable and are never stressed: *ver**STE**hen, be**ZAH**len*. Some verbs only *look* like it: ***frühstücken*** is not separable: *Ich **frühstücke** um acht.*\n\n**Pitfalls:** putting the prefix straight after the verb as in English (~~Ich stehe auf um sieben~~) or leaving it on the verb (~~Ich aufstehe~~). The prefix waits patiently at the **end**.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich ___ um sechs Uhr ___. (aufstehen)",
+     "answers": [
+      "stehe | auf"
+     ],
+     "en": "I get up at six o'clock."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Kurs ___ um neun Uhr ___. (anfangen)",
+     "answers": [
+      "fängt | an"
+     ],
+     "en": "The course starts at nine o'clock."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir ___ am Samstag ___. (einkaufen)",
+     "answers": [
+      "kaufen | ein"
+     ],
+     "en": "We do the shopping on Saturday."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ du heute Abend ___? (fernsehen)",
+     "answers": [
+      "Siehst | fern"
+     ],
+     "en": "Are you watching TV tonight?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Paul ___ seine Mutter ___. (anrufen)",
+     "answers": [
+      "ruft | an"
+     ],
+     "en": "Paul calls his mother."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wann ___ ihr die Küche ___? (aufräumen)",
+     "answers": [
+      "räumt | auf"
+     ],
+     "en": "When are you tidying up the kitchen?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich ___ um halb acht. (frühstücken)",
+     "answers": [
+      "frühstücke"
+     ],
+     "en": "I have breakfast at half past seven.",
+     "hint": "Is this verb separable?"
+    },
+    {
+     "type": "choice",
+     "prompt": "Which is correct?",
+     "options": [
+      "Ich stehe auf um sieben Uhr.",
+      "Ich stehe um sieben Uhr auf.",
+      "Ich aufstehe um sieben Uhr."
+     ],
+     "answer": 1,
+     "explain": "The conjugated verb is in position 2, the prefix *auf* goes to the very end."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which verb is NOT separable?",
+     "options": [
+      "einkaufen",
+      "verstehen",
+      "anrufen"
+     ],
+     "answer": 1,
+     "explain": "*ver-* is an inseparable prefix: *Ich verstehe das.* *ein-* and *an-* split off."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wann fängt der Kurs an? — ___",
+     "options": [
+      "Er fängt um neun Uhr an.",
+      "Er anfängt um neun Uhr.",
+      "Er fängt an um neun Uhr."
+     ],
+     "answer": 0,
+     "explain": "Verb in position 2, prefix at the end: *Er fängt um neun Uhr an.*"
+    },
+    {
+     "type": "order",
+     "words": [
+      "?",
+      "du",
+      "am",
+      "Wann",
+      "stehst",
+      "auf",
+      "Sonntag"
+     ],
+     "answers": [
+      "Wann stehst du am Sonntag auf?"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      ".",
+      "am",
+      "Lisa",
+      "ein",
+      "kauft",
+      "Montag"
+     ],
+     "answers": [
+      "Lisa kauft am Montag ein.",
+      "Am Montag kauft Lisa ein."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Change the subject to 'er': Ich räume am Samstag auf.",
+     "answers": [
+      "Er räumt am Samstag auf."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make a yes/no question: Du kommst mit.",
+     "answers": [
+      "Kommst du mit?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I get up at seven.",
+     "answers": [
+      "Ich stehe um sieben auf.",
+      "Ich stehe um sieben Uhr auf.",
+      "Um sieben stehe ich auf.",
+      "Um sieben Uhr stehe ich auf."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "When does the course start?",
+     "answers": [
+      "Wann fängt der Kurs an?",
+      "Wann beginnt der Kurs?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "temporale-angaben-am-um-von-bis",
+   "title": "Uhrzeit und temporale Angaben: am, um, von … bis",
+   "explain": "### Telling the time\n\nThere are two systems. **Official time** (timetables, radio, appointments) uses 24 hours and simply says the numbers: *14:20* = *vierzehn Uhr zwanzig*. **Everyday time** uses 12 hours with *nach* (past), *vor* (to), *Viertel* (quarter) and *halb* (half):\n\n| | official | everyday |\n|---|---|---|\n| 8:00 | acht Uhr | acht (Uhr) |\n| 8:05 | acht Uhr fünf | fünf nach acht |\n| 8:15 | acht Uhr fünfzehn | Viertel nach acht |\n| 8:30 | acht Uhr dreißig | **halb neun** ⚠ |\n| 8:45 | acht Uhr fünfundvierzig | Viertel vor neun |\n| 20:50 | zwanzig Uhr fünfzig | zehn vor neun |\n\n⚠ ***halb neun*** means **half way to nine** = 8:30, not 9:30! This is the number-one mistake English speakers make.\n\nAsk ***Wie spät ist es?*** or ***Wie viel Uhr ist es?*** and answer ***Es ist …***.\n\n### When? am, um, von … bis\n\nTo say **when** something happens (*Wann?*), use these little words:\n\n| word | used with | example |\n|---|---|---|\n| **um** | clock times | **um** acht Uhr, **um** halb sieben |\n| **am** | days, parts of the day, the weekend | **am** Montag, **am** Abend, **am** Wochenende |\n| **von … bis** | a period from start to end | **von** neun **bis** fünf, **von** Montag **bis** Freitag |\n\nOne exception: ***in der Nacht*** (at night), not ~~am Nacht~~. For a regular habit you can also use an adverb in *-s*: ***morgens, abends, montags*** (*every Monday*).\n\n- Ich stehe **um** halb sieben auf. — I get up at half past six.\n- **Am** Wochenende schlafe ich lange. — At the weekend I sleep in.\n- Der Supermarkt ist **von** acht **bis** zwanzig Uhr offen. — The supermarket is open from 8 am to 8 pm.\n\n**Word order:** a time phrase often goes in position 1, and then the subject moves behind the verb (unit 2): ***Am Montag** arbeite ich.* ***Um acht** fängt der Kurs an.*\n\n**Pitfalls:** *halb* (see above); ~~um Montag~~ / ~~am acht Uhr~~ (*um* is for the clock, *am* for days); and *Wie spät ist es?* asks the time now, while *Wann…?* asks when something happens: *Wann kommst du? — **Um** sechs.*\n\n### More time words: im, vor, nach, ab, für\n\n| word | used with | example |\n|---|---|---|\n| **im** | months and seasons | **im** Februar, **im** Sommer |\n| **vor** | before | **vor** dem Konzert, **vor** der Arbeit |\n| **nach** | after | **nach** dem Essen, **nach** der Arbeit |\n| **ab** | from … on | **ab** Montag, **ab** Februar |\n| **für** | for (a planned time) | **für** zwei Wochen |\n| **über** | more than | **über** zwanzig Minuten |\n\nLearn *vor dem / vor der* and *nach dem / nach der* as phrases for now; unit 8 explains these forms.\n\n- **Nach dem** Kurs kaufe ich ein. — After the course I go shopping.\n- **Ab** Montag arbeite ich. — I start work on Monday. (literally: from Monday on)\n\n**Dates** put the day first: *12.04.1998* is 12 April 1998. For now, recognise the ordinals *erste, zweite, dritte*: *Heute ist der **erste** März.* (Today is the first of March.) *Am Mittwoch, dem 15.8.* (On Wednesday, 15 August.) Unit 9 of A2 teaches them in full.\n\n**Signs** often use short forms without a verb: *Heute **geöffnet**.* (Open today.) *Bis Donnerstag **geschlossen**.* (Closed until Thursday.)\n\n**Pitfall:** English says *in* for months and *on* for days: German says ***im** Mai*, but ***am** Montag*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich arbeite ___ Montag ___ Freitag.",
+     "answers": [
+      "von | bis"
+     ],
+     "en": "I work from Monday to Friday."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir frühstücken ___ sieben Uhr.",
+     "answers": [
+      "um"
+     ],
+     "en": "We have breakfast at seven o'clock."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Sonntag schlafe ich lange.",
+     "answers": [
+      "Am"
+     ],
+     "en": "On Sunday I sleep in."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Abend sehe ich fern.",
+     "answers": [
+      "Am"
+     ],
+     "en": "In the evening I watch TV."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Supermarkt ist ___ acht ___ zwanzig Uhr offen.",
+     "answers": [
+      "von | bis"
+     ],
+     "en": "The supermarket is open from eight to eight."
+    },
+    {
+     "type": "gap",
+     "prompt": "7:30 — Es ist ___ acht.",
+     "answers": [
+      "halb"
+     ],
+     "en": "It's half past seven."
+    },
+    {
+     "type": "gap",
+     "prompt": "9:15 — Es ist Viertel ___ neun.",
+     "answers": [
+      "nach"
+     ],
+     "en": "It's a quarter past nine."
+    },
+    {
+     "type": "gap",
+     "prompt": "10:45 — Es ist Viertel ___ elf.",
+     "answers": [
+      "vor"
+     ],
+     "en": "It's a quarter to eleven."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wann kommst du? — ___",
+     "options": [
+      "Um sechs.",
+      "Am sechs.",
+      "Es ist sechs."
+     ],
+     "answer": 0,
+     "explain": "*Wann?* asks when something happens; clock times take *um*."
+    },
+    {
+     "type": "choice",
+     "prompt": "„Es ist halb drei.“ What time is it?",
+     "options": [
+      "2:30",
+      "3:30",
+      "3:00"
+     ],
+     "answer": 0,
+     "explain": "*halb drei* = half way to three = 2:30."
+    },
+    {
+     "type": "choice",
+     "prompt": "14:20, the official way:",
+     "options": [
+      "vierzehn Uhr zwanzig",
+      "zwanzig nach vierzehn Uhr",
+      "vierzehn zwanzig Uhr"
+     ],
+     "answer": 0,
+     "explain": "Official time: hour + *Uhr* + minutes. In everyday speech you'd say *zwanzig nach zwei*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Say it the everyday way: Es ist 8:15.",
+     "answers": [
+      "Es ist Viertel nach acht.",
+      "Viertel nach acht."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Start with the time phrase: Ich räume am Samstag auf.",
+     "answers": [
+      "Am Samstag räume ich auf."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "stehe",
+      "halb",
+      "sieben",
+      "auf",
+      "ich",
+      ".",
+      "Um"
+     ],
+     "answers": [
+      "Um halb sieben stehe ich auf.",
+      "Ich stehe um halb sieben auf."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "On Sunday I get up at ten.",
+     "answers": [
+      "Am Sonntag stehe ich um zehn auf.",
+      "Am Sonntag stehe ich um zehn Uhr auf.",
+      "Ich stehe am Sonntag um zehn auf.",
+      "Ich stehe am Sonntag um zehn Uhr auf."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "What time is it?",
+     "answers": [
+      "Wie spät ist es?",
+      "Wie viel Uhr ist es?"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Mein Kurs beginnt ___ Januar.",
+     "answers": [
+      "im"
+     ],
+     "en": "My course starts in January."
+    },
+    {
+     "type": "translate",
+     "prompt": "After the course I go shopping.",
+     "answers": [
+      "Nach dem Kurs kaufe ich ein.",
+      "Ich kaufe nach dem Kurs ein.",
+      "Nach dem Kurs gehe ich einkaufen.",
+      "Ich gehe nach dem Kurs einkaufen."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "___ Montag arbeite ich. Heute habe ich noch Zeit.",
+     "options": [
+      "Um",
+      "Im",
+      "Ab"
+     ],
+     "answer": 2,
+     "explain": "*ab* means *from … on*: **ab** Montag. *um* is for clock times, *im* for months."
+    },
+    {
+     "type": "choice",
+     "prompt": "A sign says: *Supermarkt: Heute geschlossen.* What does it tell you?",
+     "options": [
+      "The supermarket is open today.",
+      "The supermarket is closed today.",
+      "The supermarket closes late today."
+     ],
+     "answer": 1,
+     "explain": "***geschlossen*** means *closed*; its opposite on signs is ***geöffnet***."
+    },
+    {
+     "type": "choice",
+     "prompt": "Geburtsdatum: 03.05.1998. Which month is it?",
+     "options": [
+      "March",
+      "April",
+      "May"
+     ],
+     "answer": 2,
+     "explain": "German dates put the **day first**: 03.05. is 3 May."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Hast du am Samstag Zeit?",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Mara",
+    "de": "Hallo Ben! Wie spät ist es?",
+    "en": "Hi Ben! What time is it?"
+   },
+   {
+    "who": "Ben",
+    "de": "Es ist Viertel nach acht. Warum?",
+    "en": "It's a quarter past eight. Why?"
+   },
+   {
+    "who": "Mara",
+    "de": "Mein Kurs fängt um halb neun an!",
+    "en": "My course starts at half past eight!"
+   },
+   {
+    "who": "Ben",
+    "de": "Du lernst Spanisch, oder? Wann ist der Kurs?",
+    "en": "You're learning Spanish, right? When is the course?"
+   },
+   {
+    "who": "Mara",
+    "de": "Am Montag und am Mittwoch, von halb neun bis zehn.",
+    "en": "On Mondays and Wednesdays, from half past eight to ten."
+   },
+   {
+    "who": "Ben",
+    "de": "So früh! Wann stehst du denn auf?",
+    "en": "So early! So when do you get up?"
+   },
+   {
+    "who": "Mara",
+    "de": "Um sechs. Zuerst dusche ich, dann frühstücke ich.",
+    "en": "At six. First I shower, then I have breakfast."
+   },
+   {
+    "who": "Ben",
+    "de": "Ich stehe nie vor acht Uhr auf!",
+    "en": "I never get up before eight!"
+   },
+   {
+    "who": "Mara",
+    "de": "Du arbeitest ja auch abends. Wann fängt deine Arbeit an?",
+    "en": "Well, you work in the evenings. When does your work start?"
+   },
+   {
+    "who": "Ben",
+    "de": "Um vier Uhr. Ich arbeite von vier bis zwölf.",
+    "en": "At four. I work from four to twelve."
+   },
+   {
+    "who": "Mara",
+    "de": "Puh, das ist lang! Hast du am Samstag Zeit?",
+    "en": "Phew, that's long! Are you free on Saturday?"
+   },
+   {
+    "who": "Ben",
+    "de": "Ja, am Samstag arbeite ich nicht. Am Vormittag kaufe ich ein. Kommst du mit?",
+    "en": "Yes, I'm not working on Saturday. In the morning I'm doing the shopping. Are you coming along?"
+   },
+   {
+    "who": "Mara",
+    "de": "Gern! Um zehn?",
+    "en": "I'd love to! At ten?"
+   },
+   {
+    "who": "Ben",
+    "de": "Okay, um zehn. Bis Samstag!",
+    "en": "OK, at ten. See you on Saturday!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wann fängt Maras Kurs an?",
+    "options": [
+     "um Viertel nach acht",
+     "um halb neun",
+     "um zehn"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wann ist der Kurs?",
+    "options": [
+     "am Montag und am Mittwoch",
+     "am Samstag",
+     "jeden Tag"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Mara steht um ___ Uhr auf.",
+    "answers": [
+     "sechs",
+     "6"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Wann arbeitet Ben?",
+    "options": [
+     "von neun bis vier",
+     "von vier bis zwölf",
+     "am Samstag"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was macht Ben am Samstag?",
+    "options": [
+     "Er arbeitet.",
+     "Er kauft ein.",
+     "Er schläft lange."
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "z, s, sch, st, sp",
+  "explain": "These letters look like English but sound different, and they come up in almost every sentence about your day.\n\n**z** is always **ts**, as in English *cats*, even at the start of a word: ***z**ehn* (*tsehn*), ***Z**eit*, ***Z**immer*. The same sound is spelled **tz** after a short vowel: *je**tz**t*. English speakers often say a soft *z* as in *zoo*; push the tongue against the ridge behind your teeth and release a crisp *t + s*.\n\n**s** before a vowel is **voiced**, like English *z* in *zoo*: ***S**onntag, **s**ieben, le**s**en*. At the end of a word or syllable it's **voiceless** like English *s*: *Hau**s**, da**s**, mei**s**t*. **ss** and **ß** are always voiceless: *Wa**ss**er*, *Stra**ß**e*.\n\n**sch** is like English **sh**, with the lips pushed forward: ***Sch**ule, **sch**lafen, Ti**sch***.\n\n**st** and **sp** at the **start of a word or word part** are pronounced **scht** and **schp**: ***St**unde* (*schtunde*), ***sp**ät* (*schpät*), *auf**st**ehen* (*auf-schtehen*), ***Sp**ort*. **Inside or at the end** of a word part they're plain *s + t*: *Fen**st**er, i**st**, Wur**st***.\n\n**The English-speaker trap:** reading *Stunde* as English *stun-* or *spät* as *spate*. Train yourself to see **st-/sp-** at the beginning as *scht-/schp-*, and **z** as *ts*.",
+  "items": [
+   {
+    "de": "zehn",
+    "en": "ten"
+   },
+   {
+    "de": "Zeit",
+    "en": "time"
+   },
+   {
+    "de": "jetzt",
+    "en": "now"
+   },
+   {
+    "de": "sieben",
+    "en": "seven"
+   },
+   {
+    "de": "Sonntag",
+    "en": "Sunday"
+   },
+   {
+    "de": "Haus",
+    "en": "house"
+   },
+   {
+    "de": "Straße",
+    "en": "street"
+   },
+   {
+    "de": "schlafen",
+    "en": "to sleep"
+   },
+   {
+    "de": "Stunde",
+    "en": "hour"
+   },
+   {
+    "de": "aufstehen",
+    "en": "to get up"
+   },
+   {
+    "de": "spät",
+    "en": "late"
+   },
+   {
+    "de": "Sport",
+    "en": "sport"
+   },
+   {
+    "de": "Fenster",
+    "en": "window"
+   },
+   {
+    "de": "Am Sonntag stehe ich spät auf.",
+    "en": "On Sunday I get up late."
+   },
+   {
+    "de": "Um zehn ist der Sport zu Ende.",
+    "en": "Sport finishes at ten."
+   },
+   {
+    "de": "Es ist schon zwanzig nach sechs.",
+    "en": "It's already twenty past six."
+   }
+  ]
+ },
+ "speak": {
+  "title": "Wann hast du Zeit?",
+  "setting_en": "Your new flatmate wants to know your daily routine, so you can plan the bathroom, the shopping and a time to cook together.",
+  "role": "Leon, 30, a relaxed new flatmate, uses 'du'. Asks about the learner's routine one question at a time and answers with his own (he gets up late and works afternoons). Speaks in short A1 sentences with separable verbs, um / am / von … bis, and everyday clock times.",
+  "goals": [
+   "Say when you get up (Ich stehe um … auf)",
+   "Say what you do in the morning (zuerst …, dann …)",
+   "Say when you work or study (von … bis …)",
+   "Say what you do in the evening",
+   "Ask Leon about his day (Wann …?)",
+   "Ask if Leon is free on a day (Hast du am … Zeit?)",
+   "Suggest or accept a time for shopping or cooking"
+  ],
+  "opener": "Hallo! Du, wann stehst du eigentlich morgens auf?",
+  "useful": [
+   "Ich stehe um … Uhr auf.",
+   "Zuerst dusche ich, dann frühstücke ich.",
+   "Ich arbeite von … bis …",
+   "Am Abend koche ich / sehe ich fern.",
+   "Wann kaufst du ein?",
+   "Hast du am Samstag Zeit?",
+   "Um halb elf? Okay!"
+  ],
+  "lines": [
+   {
+    "de": "Ich stehe um sieben Uhr auf.",
+    "en": "I get up at seven o'clock.",
+    "frame": "Ich stehe um … auf."
+   },
+   {
+    "de": "Zuerst dusche ich, dann frühstücke ich.",
+    "en": "First I have a shower, then I have breakfast."
+   },
+   {
+    "de": "Ich arbeite von neun bis fünf.",
+    "en": "I work from nine to five.",
+    "frame": "Ich arbeite von … bis …"
+   },
+   {
+    "de": "Am Abend sehe ich fern.",
+    "en": "In the evening I watch TV."
+   },
+   {
+    "de": "Wann kaufst du ein?",
+    "en": "When do you go shopping?"
+   },
+   {
+    "de": "Hast du am Samstag Zeit?",
+    "en": "Are you free on Saturday?",
+    "frame": "Hast du am … Zeit?"
+   },
+   {
+    "de": "Um halb elf habe ich Zeit.",
+    "en": "I'm free at half past ten."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Write a message to a friend describing a normal weekday and your weekend: when you get up, what you do in the morning, afternoon and evening, and what you do on Saturday or Sunday.",
+  "task_de": "Schreiben Sie einer Freundin / einem Freund: Wie ist Ihr Tag? Was machen Sie am Wochenende?",
+  "points": [
+   "Wann stehen Sie auf?",
+   "Was machen Sie am Vormittag und am Nachmittag?",
+   "Wann arbeiten oder lernen Sie?",
+   "Was machen Sie am Abend?",
+   "Was machen Sie am Wochenende?"
+  ],
+  "min_words": 35
+ },
+ "real": [
+  {
+   "title": "Tageszeiten",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/tageszeiten/l-37445884",
+   "minutes": 15,
+   "task": "Watch and note every separable verb (aufstehen, einkaufen, anrufen …) and where the prefix lands at the end of the sentence; do the exercises on separable verbs."
+  },
+  {
+   "title": "Wie spät ist es?",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/wie-spät-ist-es/l-37453621",
+   "minutes": 15,
+   "task": "Watch and listen for the official (24-hour) times versus everyday ones (halb, Viertel nach); do the exercises, then say your own daily schedule using um, am and von … bis."
+  },
+  {
+   "title": "What’s your daily routine? | Super Easy German (78)",
+   "source": "Super Easy German (Easy German)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=F0CFFJLQUcM",
+   "minutes": 5,
+   "task": "Watch (about 3 min) and write down the routine sentences with times; then describe your own morning in 5 sentences with separable verbs."
+  }
+ ]
+}

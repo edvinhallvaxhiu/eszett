@@ -1,0 +1,1171 @@
+{
+ "id": "a1-09",
+ "level": "A1",
+ "title": "Arbeit und Beruf",
+ "title_en": "Work and jobs",
+ "can_do": [
+  "Say what job you do and where you work",
+  "Talk about working hours and what you have to do at work",
+  "Understand and explain simple rules (what you may and mustn't do)",
+  "Refer to people and things with pronouns (mich, dich, ihn …)",
+  "Write a short message to a colleague about an appointment"
+ ],
+ "words": [
+  {
+   "de": "der Beruf",
+   "en": "job, profession",
+   "pos": "noun",
+   "ex": "Mein Beruf macht Spaß.",
+   "ex_en": "My job is fun.",
+   "plural": "die Berufe"
+  },
+  {
+   "de": "Was sind Sie von Beruf?",
+   "en": "What do you do (for a living)?",
+   "pos": "phrase",
+   "ex": "Was sind Sie von Beruf? – Ich bin Ingenieurin.",
+   "ex_en": "What do you do? – I'm an engineer."
+  },
+  {
+   "de": "Ich arbeite als …",
+   "en": "I work as …",
+   "pos": "phrase",
+   "ex": "Ich arbeite als Kellner in einem Café.",
+   "ex_en": "I work as a waiter in a café."
+  },
+  {
+   "de": "der Verkäufer",
+   "en": "shop assistant, salesman",
+   "pos": "noun",
+   "ex": "Der Verkäufer ist sehr freundlich.",
+   "ex_en": "The shop assistant is very friendly.",
+   "plural": "die Verkäufer"
+  },
+  {
+   "de": "die Verkäuferin",
+   "en": "shop assistant, saleswoman",
+   "pos": "noun",
+   "ex": "Meine Schwester ist Verkäuferin.",
+   "ex_en": "My sister is a shop assistant.",
+   "plural": "die Verkäuferinnen"
+  },
+  {
+   "de": "der Koch",
+   "en": "cook, chef",
+   "pos": "noun",
+   "ex": "Der Koch beginnt um sechs Uhr.",
+   "ex_en": "The cook starts at six o'clock.",
+   "plural": "die Köche"
+  },
+  {
+   "de": "die Köchin",
+   "en": "cook, chef (female)",
+   "pos": "noun",
+   "ex": "Jana ist Köchin in einem Hotel.",
+   "ex_en": "Jana is a cook in a hotel.",
+   "plural": "die Köchinnen"
+  },
+  {
+   "de": "der Kellner",
+   "en": "waiter",
+   "pos": "noun",
+   "ex": "Der Kellner bringt die Karte.",
+   "ex_en": "The waiter brings the menu.",
+   "plural": "die Kellner"
+  },
+  {
+   "de": "die Kellnerin",
+   "en": "waitress",
+   "pos": "noun",
+   "ex": "Sie arbeitet als Kellnerin.",
+   "ex_en": "She works as a waitress.",
+   "plural": "die Kellnerinnen"
+  },
+  {
+   "de": "der Ingenieur",
+   "en": "engineer",
+   "pos": "noun",
+   "ex": "Mein Vater ist Ingenieur.",
+   "ex_en": "My father is an engineer.",
+   "plural": "die Ingenieure"
+  },
+  {
+   "de": "die Ingenieurin",
+   "en": "engineer (female)",
+   "pos": "noun",
+   "ex": "Die Ingenieurin arbeitet bei Siemens.",
+   "ex_en": "The engineer works at Siemens.",
+   "plural": "die Ingenieurinnen"
+  },
+  {
+   "de": "der Krankenpfleger",
+   "en": "nurse (male)",
+   "pos": "noun",
+   "ex": "Er ist Krankenpfleger und arbeitet oft nachts.",
+   "ex_en": "He's a nurse and often works at night.",
+   "plural": "die Krankenpfleger"
+  },
+  {
+   "de": "die Krankenpflegerin",
+   "en": "nurse (female)",
+   "pos": "noun",
+   "ex": "Die Krankenpflegerin hat heute Nachtdienst.",
+   "ex_en": "The nurse is on night duty today.",
+   "plural": "die Krankenpflegerinnen"
+  },
+  {
+   "de": "der Chef",
+   "en": "boss",
+   "pos": "noun",
+   "ex": "Der Chef ist heute nicht da.",
+   "ex_en": "The boss isn't in today.",
+   "plural": "die Chefs"
+  },
+  {
+   "de": "die Chefin",
+   "en": "boss (female)",
+   "pos": "noun",
+   "ex": "Meine Chefin ist sehr nett.",
+   "ex_en": "My boss is very nice.",
+   "plural": "die Chefinnen"
+  },
+  {
+   "de": "der Kollege",
+   "en": "colleague",
+   "pos": "noun",
+   "ex": "Mein Kollege heißt Tim.",
+   "ex_en": "My colleague is called Tim.",
+   "plural": "die Kollegen"
+  },
+  {
+   "de": "die Kollegin",
+   "en": "colleague (female)",
+   "pos": "noun",
+   "ex": "Kennst du meine Kollegin Sara?",
+   "ex_en": "Do you know my colleague Sara?",
+   "plural": "die Kolleginnen"
+  },
+  {
+   "de": "der Kunde",
+   "en": "customer, client",
+   "pos": "noun",
+   "ex": "Der Kunde wartet schon.",
+   "ex_en": "The customer is already waiting.",
+   "plural": "die Kunden"
+  },
+  {
+   "de": "die Kundin",
+   "en": "customer, client (female)",
+   "pos": "noun",
+   "ex": "Die Kundin möchte einen Termin.",
+   "ex_en": "The customer would like an appointment.",
+   "plural": "die Kundinnen"
+  },
+  {
+   "de": "die Arbeit",
+   "en": "work; job",
+   "pos": "noun",
+   "ex": "Die Arbeit beginnt um acht Uhr.",
+   "ex_en": "Work starts at eight o'clock.",
+   "plural": "die Arbeiten"
+  },
+  {
+   "de": "die Firma",
+   "en": "company, firm",
+   "pos": "noun",
+   "ex": "Die Firma hat 200 Mitarbeiter.",
+   "ex_en": "The company has 200 employees.",
+   "plural": "die Firmen"
+  },
+  {
+   "de": "das Büro",
+   "en": "office",
+   "pos": "noun",
+   "ex": "Ich bin bis fünf Uhr im Büro.",
+   "ex_en": "I'm in the office until five.",
+   "plural": "die Büros"
+  },
+  {
+   "de": "die Besprechung",
+   "en": "meeting",
+   "pos": "noun",
+   "ex": "Die Besprechung ist um zehn Uhr.",
+   "ex_en": "The meeting is at ten o'clock.",
+   "plural": "die Besprechungen"
+  },
+  {
+   "de": "der Termin",
+   "en": "appointment",
+   "pos": "noun",
+   "ex": "Ich habe um drei Uhr einen Termin.",
+   "ex_en": "I have an appointment at three o'clock.",
+   "plural": "die Termine"
+  },
+  {
+   "de": "die Pause",
+   "en": "break",
+   "pos": "noun",
+   "ex": "Wir machen um zwölf Uhr Pause.",
+   "ex_en": "We take a break at twelve.",
+   "plural": "die Pausen"
+  },
+  {
+   "de": "der Feierabend",
+   "en": "end of the working day, time off after work",
+   "pos": "noun",
+   "ex": "Um fünf Uhr habe ich Feierabend.",
+   "ex_en": "I finish work at five.",
+   "plural": "die Feierabende"
+  },
+  {
+   "de": "die Stelle",
+   "en": "job, position",
+   "pos": "noun",
+   "ex": "Ich suche eine Stelle als Koch.",
+   "ex_en": "I'm looking for a job as a cook.",
+   "plural": "die Stellen"
+  },
+  {
+   "de": "der Urlaub",
+   "en": "holiday, vacation (from work)",
+   "pos": "noun",
+   "ex": "Im August habe ich Urlaub.",
+   "ex_en": "I'm on holiday in August.",
+   "plural": "die Urlaube"
+  },
+  {
+   "de": "die Arbeitszeit",
+   "en": "working hours",
+   "pos": "noun",
+   "ex": "Wie sind die Arbeitszeiten?",
+   "ex_en": "What are the working hours?",
+   "plural": "die Arbeitszeiten"
+  },
+  {
+   "de": "der Drucker",
+   "en": "printer",
+   "pos": "noun",
+   "ex": "Der Drucker ist schon wieder kaputt.",
+   "ex_en": "The printer is broken again.",
+   "plural": "die Drucker"
+  },
+  {
+   "de": "müssen",
+   "en": "must, to have to",
+   "pos": "verb",
+   "ex": "Ich muss heute lange arbeiten.",
+   "ex_en": "I have to work late today.",
+   "forms": "muss, musste, hat gemusst"
+  },
+  {
+   "de": "dürfen",
+   "en": "may, to be allowed to",
+   "pos": "verb",
+   "ex": "Darf ich kurz telefonieren?",
+   "ex_en": "May I make a quick phone call?",
+   "forms": "darf, durfte, hat gedurft"
+  },
+  {
+   "de": "verdienen",
+   "en": "to earn",
+   "pos": "verb",
+   "ex": "Er verdient nicht viel.",
+   "ex_en": "He doesn't earn much.",
+   "forms": "verdient, verdiente, hat verdient"
+  },
+  {
+   "de": "schreiben",
+   "en": "to write",
+   "pos": "verb",
+   "ex": "Ich schreibe jeden Tag viele E-Mails.",
+   "ex_en": "I write lots of e-mails every day.",
+   "forms": "schreibt, schrieb, hat geschrieben"
+  },
+  {
+   "de": "telefonieren",
+   "en": "to make phone calls, to talk on the phone",
+   "pos": "verb",
+   "ex": "Die Chefin telefoniert gerade.",
+   "ex_en": "The boss is on the phone right now.",
+   "forms": "telefoniert, telefonierte, hat telefoniert"
+  },
+  {
+   "de": "anrufen",
+   "en": "to call (on the phone); separable",
+   "pos": "verb",
+   "ex": "Ich rufe den Kunden morgen an.",
+   "ex_en": "I'll call the customer tomorrow.",
+   "forms": "ruft an, rief an, hat angerufen"
+  },
+  {
+   "de": "verkaufen",
+   "en": "to sell",
+   "pos": "verb",
+   "ex": "Wir verkaufen Fahrräder.",
+   "ex_en": "We sell bicycles.",
+   "forms": "verkauft, verkaufte, hat verkauft"
+  },
+  {
+   "de": "reparieren",
+   "en": "to repair",
+   "pos": "verb",
+   "ex": "Kannst du den Drucker reparieren?",
+   "ex_en": "Can you repair the printer?",
+   "forms": "repariert, reparierte, hat repariert"
+  },
+  {
+   "de": "kennen",
+   "en": "to know (a person, a place)",
+   "pos": "verb",
+   "ex": "Kennst du Herrn Wolf?",
+   "ex_en": "Do you know Mr Wolf?",
+   "forms": "kennt, kannte, hat gekannt"
+  },
+  {
+   "de": "fragen",
+   "en": "to ask",
+   "pos": "verb",
+   "ex": "Frag doch die Kollegin!",
+   "ex_en": "Why don't you ask the colleague!",
+   "forms": "fragt, fragte, hat gefragt"
+  },
+  {
+   "de": "besuchen",
+   "en": "to visit",
+   "pos": "verb",
+   "ex": "Am Freitag besuchen wir einen Kunden.",
+   "ex_en": "On Friday we're visiting a customer.",
+   "forms": "besucht, besuchte, hat besucht"
+  },
+  {
+   "de": "rauchen",
+   "en": "to smoke",
+   "pos": "verb",
+   "ex": "Hier darf man nicht rauchen.",
+   "ex_en": "You aren't allowed to smoke here.",
+   "forms": "raucht, rauchte, hat geraucht"
+  },
+  {
+   "de": "man",
+   "en": "one, you, people (in general)",
+   "pos": "pron",
+   "ex": "Hier darf man nicht parken.",
+   "ex_en": "You aren't allowed to park here."
+  },
+  {
+   "de": "selbstständig",
+   "en": "self-employed",
+   "pos": "adj",
+   "ex": "Meine Mutter ist selbstständig.",
+   "ex_en": "My mother is self-employed."
+  },
+  {
+   "de": "arbeitslos",
+   "en": "unemployed",
+   "pos": "adj",
+   "ex": "Er ist im Moment arbeitslos.",
+   "ex_en": "He's unemployed at the moment."
+  },
+  {
+   "de": "stressig",
+   "en": "stressful",
+   "pos": "adj",
+   "ex": "Die Arbeit ist manchmal stressig.",
+   "ex_en": "The work is sometimes stressful."
+  },
+  {
+   "de": "pünktlich",
+   "en": "punctual, on time",
+   "pos": "adj",
+   "ex": "Bitte seien Sie pünktlich!",
+   "ex_en": "Please be on time!"
+  },
+  {
+   "de": "verboten",
+   "en": "forbidden, not allowed",
+   "pos": "adj",
+   "ex": "Rauchen ist hier verboten.",
+   "ex_en": "Smoking is forbidden here."
+  },
+  {
+   "de": "Teilzeit / Vollzeit arbeiten",
+   "en": "to work part-time / full-time",
+   "pos": "phrase",
+   "ex": "Ich arbeite Teilzeit, nur vormittags.",
+   "ex_en": "I work part-time, only in the mornings."
+  },
+  {
+   "de": "das Papier",
+   "en": "paper (in the plural: documents)",
+   "pos": "noun",
+   "ex": "Der Drucker hat kein Papier.",
+   "ex_en": "The printer has no paper.",
+   "plural": "die Papiere"
+  },
+  {
+   "de": "die E-Mail",
+   "en": "e-mail",
+   "pos": "noun",
+   "ex": "Ich muss noch eine E-Mail schreiben.",
+   "ex_en": "I still have to write an e-mail.",
+   "plural": "die E-Mails"
+  },
+  {
+   "de": "bringen",
+   "en": "to bring",
+   "pos": "verb",
+   "ex": "Der Kellner bringt den Kaffee.",
+   "ex_en": "The waiter brings the coffee.",
+   "forms": "bringt, brachte, hat gebracht"
+  },
+  {
+   "de": "wieder",
+   "en": "again",
+   "pos": "adv",
+   "ex": "Morgen muss ich wieder früh aufstehen.",
+   "ex_en": "Tomorrow I have to get up early again."
+  },
+  {
+   "de": "der Moment",
+   "en": "moment",
+   "pos": "noun",
+   "ex": "Einen Moment, bitte!",
+   "ex_en": "One moment, please!",
+   "plural": "die Momente"
+  },
+  {
+   "de": "wichtig",
+   "en": "important",
+   "pos": "adj",
+   "ex": "Der Termin ist sehr wichtig.",
+   "ex_en": "The appointment is very important."
+  },
+  {
+   "de": "richtig",
+   "en": "right, correct",
+   "pos": "adj",
+   "ex": "Ist das richtig?",
+   "ex_en": "Is that correct?"
+  },
+  {
+   "de": "die Gruppe",
+   "en": "group",
+   "pos": "noun",
+   "ex": "In der Gruppe sind acht Leute.",
+   "ex_en": "There are eight people in the group.",
+   "plural": "die Gruppen"
+  },
+  {
+   "de": "das Gespräch",
+   "en": "conversation, talk",
+   "pos": "noun",
+   "ex": "Das Gespräch mit dem Chef ist um zehn.",
+   "ex_en": "The talk with the boss is at ten.",
+   "plural": "die Gespräche"
+  },
+  {
+   "de": "fertig",
+   "en": "finished, ready",
+   "pos": "adj",
+   "ex": "Ich bin um vier Uhr fertig.",
+   "ex_en": "I'll be finished at four."
+  },
+  {
+   "de": "die Hilfe",
+   "en": "help",
+   "pos": "noun",
+   "ex": "Vielen Dank für die Hilfe!",
+   "ex_en": "Thank you very much for the help!",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "drucken",
+   "en": "to print",
+   "pos": "verb",
+   "ex": "Kannst du das bitte drucken?",
+   "ex_en": "Can you print that, please?",
+   "forms": "druckt, druckte, hat gedruckt"
+  },
+  {
+   "de": "fehlen",
+   "en": "to be missing",
+   "pos": "verb",
+   "ex": "Am Montag fehlt ein Kollege.",
+   "ex_en": "One colleague is missing on Monday.",
+   "forms": "fehlt, fehlte, hat gefehlt"
+  },
+  {
+   "de": "frei",
+   "en": "free; frei haben = to have time off",
+   "pos": "adj",
+   "ex": "Am Freitag habe ich frei.",
+   "ex_en": "I have Friday off."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "modalverben-muessen-duerfen",
+   "title": "Modalverben: müssen und dürfen",
+   "explain": "Work is full of obligations and rules. German expresses them with two more modal verbs: **müssen** (*must, to have to*) and **dürfen** (*may, to be allowed to*). They work exactly like *können* and *wollen*.\n\n| | müssen | dürfen |\n|---|---|---|\n| ich | **muss** | **darf** |\n| du | **musst** | **darfst** |\n| er / sie / es / man | **muss** | **darf** |\n| wir | **müssen** | **dürfen** |\n| ihr | **müsst** | **dürft** |\n| sie / Sie | **müssen** | **dürfen** |\n\nAgain: no ending in the *ich* and *er* forms, and no umlaut in the singular (*ich muss*, *er darf*). The modal is in **position 2**, the infinitive at the **end**:\n\n| Position 1 | Verb (2) | … | End |\n|---|---|---|---|\n| Ich | **muss** | heute bis sechs Uhr | **arbeiten**. |\n| Hier | **darf** | man nicht | **rauchen**. |\n| — | **Darf** | ich kurz | **telefonieren**? |\n\n**man** (*one, you, people*) is very common in rules. It takes the *er/sie/es* form: *Man **darf** hier nicht parken.* (You can't park here.)\n\n- *Ich **muss** morgen früh **aufstehen**.* — I have to get up early tomorrow.\n- ***Darf** ich eine Pause **machen**?* — May I take a break?\n- *Im Büro **dürfen** wir nicht **rauchen**.* — We're not allowed to smoke in the office.\n- *Am Samstag **muss** ich nicht **arbeiten**.* — I don't have to work on Saturday.\n\n**How to build it:** conjugate *müssen/dürfen* for the subject, put it second, send the main verb to the end. A separable verb stays in one piece at the end: *Ich muss den Chef **anrufen**.*\n\n**The big pitfall:** English *must not* is **nicht dürfen**, not *nicht müssen*!\n\n| German | English |\n|---|---|\n| Du **darfst nicht** rauchen. | You **must not** / aren't allowed to smoke. |\n| Du **musst nicht** kommen. | You **don't have to** come. |\n\n*Ich muss nicht arbeiten* is good news (no obligation), not a prohibition.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich ___ heute bis 18 Uhr arbeiten. (müssen)",
+     "answers": [
+      "muss"
+     ],
+     "en": "I have to work until 6 pm today."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ du am Samstag arbeiten? (müssen)",
+     "answers": [
+      "Musst"
+     ],
+     "en": "Do you have to work on Saturday?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Hier ___ man nicht rauchen. (dürfen)",
+     "answers": [
+      "darf"
+     ],
+     "en": "You aren't allowed to smoke here."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir ___ um acht Uhr im Büro sein. (müssen)",
+     "answers": [
+      "müssen"
+     ],
+     "en": "We have to be in the office at eight."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ich kurz telefonieren? (dürfen)",
+     "answers": [
+      "Darf"
+     ],
+     "en": "May I make a quick phone call?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ihr ___ in der Pause Kaffee trinken. (dürfen)",
+     "answers": [
+      "dürft"
+     ],
+     "en": "You (all) may drink coffee in the break."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Koch ___ früh anfangen, aber er ___ um drei Uhr nach Hause gehen. (müssen, dürfen)",
+     "answers": [
+      "muss | darf"
+     ],
+     "en": "The cook has to start early, but he may go home at three."
+    },
+    {
+     "type": "choice",
+     "prompt": "How do you say 'You must not smoke here'?",
+     "options": [
+      "Hier musst du nicht rauchen.",
+      "Hier darfst du nicht rauchen.",
+      "Hier darfst du rauchen."
+     ],
+     "answer": 1,
+     "explain": "A prohibition is *nicht dürfen*. *nicht müssen* means *not have to*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Morgen ist Sonntag. Ich ___ nicht arbeiten. (= I don't have to work.)",
+     "options": [
+      "muss",
+      "darf",
+      "will"
+     ],
+     "answer": 0,
+     "explain": "*nicht müssen* = there's no obligation."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Ich muss arbeiten heute.",
+      "Ich muss heute arbeiten.",
+      "Ich heute muss arbeiten."
+     ],
+     "answer": 1,
+     "explain": "Modal verb in position 2, infinitive at the very end."
+    },
+    {
+     "type": "order",
+     "words": [
+      "morgen",
+      "Ich",
+      "muss",
+      "aufstehen",
+      "früh",
+      "."
+     ],
+     "answers": [
+      "Ich muss morgen früh aufstehen.",
+      "Morgen früh muss ich aufstehen.",
+      "Morgen muss ich früh aufstehen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "man",
+      "rauchen",
+      "?",
+      "Darf",
+      "hier"
+     ],
+     "answers": [
+      "Darf man hier rauchen?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Add 'müssen': Sie schreibt viele E-Mails.",
+     "answers": [
+      "Sie muss viele E-Mails schreiben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ask for permission with 'dürfen' (ich): Ich mache eine Pause.",
+     "answers": [
+      "Darf ich eine Pause machen?",
+      "Darf ich Pause machen?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I have to call the boss.",
+     "answers": [
+      "Ich muss den Chef anrufen.",
+      "Ich muss die Chefin anrufen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "You don't have to come. (informal)",
+     "answers": [
+      "Du musst nicht kommen.",
+      "Du musst nicht mitkommen.",
+      "Du brauchst nicht zu kommen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "personalpronomen-akkusativ",
+   "title": "Personalpronomen im Akkusativ",
+   "explain": "In unit 5 you met the accusative (*den Kaffee, einen Tee*): the case of the **direct object**. Personal pronouns have accusative forms too.\n\n| Nominativ | Akkusativ | English |\n|---|---|---|\n| ich | **mich** | me |\n| du | **dich** | you |\n| er | **ihn** | him / it (der-word) |\n| sie | **sie** | her / it (die-word) |\n| es | **es** | it (das-word) |\n| wir | **uns** | us |\n| ihr | **euch** | you (all) |\n| sie | **sie** | them |\n| Sie | **Sie** | you (formal) |\n\nOnly *ich, du, er, wir, ihr* change; *sie, es, Sie* look the same as in the nominative. A handy link: **den** → **ihn** — both end in *-n*.\n\n- *Kennst du den Chef? – Ja, ich kenne **ihn**.* — Yes, I know him.\n- *Wo ist die Kollegin? Ich suche **sie**.* — I'm looking for her.\n- *Ich rufe **dich** morgen an.* — I'll call you tomorrow.\n- *Frau Lang, ich besuche **Sie** am Montag.* — I'll visit you on Monday.\n\n**How to build it:** 1) find the object (*Ich frage **den Kollegen***), 2) check its gender, 3) choose the pronoun: der → *ihn*, die → *sie*, das → *es*, plural → *sie*: *Ich frage **ihn**.* The pronoun usually comes right after the verb (and the subject): *Ich rufe **ihn** heute an.*\n\n**Pitfalls:**\n- **\"It\" follows the grammatical gender.** A computer is *der Computer*, so *it* is **ihn**: *Der Computer ist kaputt. Kannst du **ihn** reparieren?* Saying ~~es~~ for every thing is the classic English-speaker mistake.\n- *anrufen* takes the accusative: *Ich rufe **dich** an* (not ~~dir~~).\n\n**Prepositions with the accusative.** In unit 8 you learned *mit, bei, von, zu*, which take the dative. Five prepositions always take the **accusative**: *durch, ohne, gegen, für, um* (memory trick: **DOGFU**). After them you use *den, einen* and the pronouns from the table above.\n\n| preposition | meaning | examples |\n|---|---|---|\n| **für** | for | *für den Chef, für mich* |\n| **ohne** | without | *ohne die Kollegin, ohne dich* |\n| **gegen** | against | *gegen den Verein, gegen euch* |\n| **durch** | through | *durch den Park, durch die Stadt* |\n| **um** | around; at (a time) | *um die Ecke, um acht Uhr* |\n\n- *Der Kaffee ist **für dich**.* — The coffee is for you.\n- *Ich gehe nicht **ohne dich** ins Kino.* — I'm not going to the cinema without you.\n- *Wir spielen heute **gegen euch**.* — We're playing against you today.\n\n**Pitfall:** never the dative after these five: *für ~~dem~~ **den** Chef*. *mit* takes the dative, but its opposite *ohne* takes the accusative. *ohne* often has no article: *Kaffee **ohne Milch***.\n\n### Wen? and wir sehen uns\n\nTo ask about the person in the accusative, use ***Wen?*** (*whom*). ***Wer?*** asks about the subject; ***Was?*** has the same form in both cases.\n\n- **Wer** ist das? – Das ist der Chef. — Who is that? – That's the boss.\n- **Wen** besuchst du? – Ich besuche meine Oma. — Who are you visiting? – I'm visiting my grandma.\n\n**\"Each other\".** With *wir* and *ihr*, the pronouns *uns* and *euch* can mean *each other*. For *sie* (they) the word is ***sich***:\n\n- Wir sehen **uns** morgen! — See you tomorrow! (literally: we see each other)\n- Anna und Tom treffen **sich** im Café. — Anna and Tom are meeting at the café.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Kennst du den Chef? – Ja, ich kenne ___.",
+     "answers": [
+      "ihn"
+     ],
+     "en": "Do you know the boss? – Yes, I know him."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wo ist die Chefin? Ich suche ___.",
+     "answers": [
+      "sie"
+     ],
+     "en": "Where's the boss? I'm looking for her."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Büro ist toll. Ich finde ___ sehr schön.",
+     "answers": [
+      "es"
+     ],
+     "en": "The office is great. I think it's very nice."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich rufe ___ morgen an. (du)",
+     "answers": [
+      "dich"
+     ],
+     "en": "I'll call you tomorrow."
+    },
+    {
+     "type": "gap",
+     "prompt": "Kannst du ___ bitte anrufen? (wir)",
+     "answers": [
+      "uns"
+     ],
+     "en": "Can you call us, please?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Herr Klein, ich besuche ___ am Montag. (Sie)",
+     "answers": [
+      "Sie"
+     ],
+     "en": "Mr Klein, I'll visit you on Monday."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Computer ist kaputt. Kannst du ___ reparieren?",
+     "answers": [
+      "ihn"
+     ],
+     "en": "The computer is broken. Can you repair it?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Anna und Paul, ich sehe ___ morgen! (ihr)",
+     "answers": [
+      "euch"
+     ],
+     "en": "Anna and Paul, I'll see you tomorrow!"
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Stadtplan? Ich brauche ___ heute.",
+     "options": [
+      "es",
+      "ihn",
+      "sie"
+     ],
+     "answer": 1,
+     "explain": "*der Stadtplan* is masculine → *ihn*, even though it's a thing."
+    },
+    {
+     "type": "choice",
+     "prompt": "Fragst du ___? (ich)",
+     "options": [
+      "mir",
+      "mich",
+      "ich"
+     ],
+     "answer": 1,
+     "explain": "*fragen* takes the accusative: *mich*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace the object with a pronoun: Ich frage den Kollegen.",
+     "answers": [
+      "Ich frage ihn."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace the object with a pronoun: Wir besuchen die Kundin am Freitag.",
+     "answers": [
+      "Wir besuchen sie am Freitag."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace the object with a pronoun: Ich rufe das Hotel an.",
+     "answers": [
+      "Ich rufe es an."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "morgen",
+      "Ich",
+      ".",
+      "an",
+      "dich",
+      "rufe"
+     ],
+     "answers": [
+      "Ich rufe dich morgen an.",
+      "Morgen rufe ich dich an."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Do you know her? (informal)",
+     "answers": [
+      "Kennst du sie?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Can you call me tomorrow? (informal)",
+     "answers": [
+      "Kannst du mich morgen anrufen?",
+      "Kannst du mich morgen mal anrufen?"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Tee ist für ___. (ihr)",
+     "answers": [
+      "euch"
+     ],
+     "en": "The tea is for you (all)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wir gehen durch ___ Park.",
+     "options": [
+      "den",
+      "dem",
+      "der"
+     ],
+     "answer": 0,
+     "explain": "*durch* always takes the accusative, and *der Park* is masculine: **den** Park."
+    },
+    {
+     "type": "order",
+     "words": [
+      "ohne",
+      "heute",
+      "Ich",
+      ".",
+      "gehe",
+      "dich"
+     ],
+     "answers": [
+      "Ich gehe heute ohne dich.",
+      "Heute gehe ich ohne dich."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We're playing against them today.",
+     "answers": [
+      "Wir spielen heute gegen sie.",
+      "Heute spielen wir gegen sie."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ besuchst du? – Meine Schwester.",
+     "answers": [
+      "Wen"
+     ],
+     "en": "Who are you visiting? – My sister."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ ist das? – Das ist mein Kollege.",
+     "options": [
+      "Wen",
+      "Wer",
+      "Wem"
+     ],
+     "answer": 1,
+     "explain": "*das* … *mein Kollege* is the subject, so you ask with **Wer**."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir sehen ___ morgen!",
+     "answers": [
+      "uns"
+     ],
+     "en": "See you tomorrow!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Anna und Tom treffen ___ am Bahnhof.",
+     "answers": [
+      "sich"
+     ],
+     "en": "Anna and Tom are meeting at the station."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Die Arbeit im Hotel",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Ali",
+    "de": "Hallo Jana! Wie ist die Arbeit im Hotel?",
+    "en": "Hi Jana! How's the work at the hotel?"
+   },
+   {
+    "who": "Jana",
+    "de": "Hallo Ali! Die Arbeit ist toll, aber auch stressig. Ich bin jetzt Köchin im Hotel Adler.",
+    "en": "Hi Ali! The work is great, but stressful too. I'm a cook at the Hotel Adler now."
+   },
+   {
+    "who": "Ali",
+    "de": "Super! Und wie sind die Arbeitszeiten?",
+    "en": "Super! And what are the working hours like?"
+   },
+   {
+    "who": "Jana",
+    "de": "Ich muss oft schon um sechs Uhr im Hotel sein.",
+    "en": "I often have to be at the hotel at six o'clock."
+   },
+   {
+    "who": "Ali",
+    "de": "Um sechs? Das ist früh! Und wann hast du Feierabend?",
+    "en": "At six? That's early! And when do you finish?"
+   },
+   {
+    "who": "Jana",
+    "de": "Um zwei Uhr. Dann habe ich frei.",
+    "en": "At two. Then I'm free."
+   },
+   {
+    "who": "Ali",
+    "de": "Und die Chefin? Wie findest du sie?",
+    "en": "And the boss? What do you think of her?"
+   },
+   {
+    "who": "Jana",
+    "de": "Ich finde sie sehr nett, aber streng. In der Küche dürfen wir nicht telefonieren.",
+    "en": "I think she's very nice, but strict. We're not allowed to make phone calls in the kitchen."
+   },
+   {
+    "who": "Ali",
+    "de": "Wirklich? Auch nicht in der Pause?",
+    "en": "Really? Not even in the break?"
+   },
+   {
+    "who": "Jana",
+    "de": "Doch, in der Pause dürfen wir telefonieren. Aber Rauchen ist überall verboten.",
+    "en": "Yes, in the break we can. But smoking is forbidden everywhere."
+   },
+   {
+    "who": "Ali",
+    "de": "Und die Kollegen? Kennst du sie schon gut?",
+    "en": "And the colleagues? Do you know them well yet?"
+   },
+   {
+    "who": "Jana",
+    "de": "Noch nicht so gut. Aber Tom, der Kellner, ist sehr lustig. Ich finde ihn super.",
+    "en": "Not that well yet. But Tom, the waiter, is really funny. I think he's great."
+   },
+   {
+    "who": "Ali",
+    "de": "Und, verdienst du gut?",
+    "en": "And do you earn well?"
+   },
+   {
+    "who": "Jana",
+    "de": "Es geht. Aber die Arbeit macht Spaß!",
+    "en": "It's okay. But the work is fun!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was ist Jana von Beruf?",
+    "options": [
+     "Kellnerin",
+     "Köchin",
+     "Chefin"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wann muss Jana oft im Hotel sein?",
+    "options": [
+     "um sechs Uhr",
+     "um zwei Uhr",
+     "um acht Uhr"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was dürfen die Köche in der Küche nicht?",
+    "options": [
+     "kochen",
+     "telefonieren",
+     "sprechen"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie findet Jana die Chefin?",
+    "options": [
+     "nett, aber streng",
+     "lustig",
+     "langweilig"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Tom ist ___ von Beruf.",
+    "answers": [
+     "Kellner"
+    ]
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "Final devoicing: Tag, Hund, ab",
+  "explain": "German has a rule English doesn't: at the **end of a word or syllable**, the \"soft\" (voiced) consonants **b, d, g** lose their voice and are pronounced like their \"hard\" partners **p, t, k**. This is called *Auslautverhärtung* (final devoicing).\n\n| written | said | examples |\n|---|---|---|\n| -b | **p** | *ab, gelb, Urlaub* |\n| -d | **t** | *Hund, Geld, Abend, Freund* |\n| -g | **k** | *Tag, Zug, Weg* |\n| -s | **s** (never z) | *Haus, Bus* |\n\nSo *Rad* (bike) and *Rat* (advice) sound **identical**: \"raht\". *Tag* is \"tahk\", *Hund* is \"hoont\", *ab* is \"ap\".\n\nIt also happens **at the end of a syllable inside a word**: *Ab|fahrt* → \"ap-\", *täg|lich* → \"täk-\", *Freund|schaft* → \"froynt-\".\n\n**But** as soon as a vowel follows, the consonant starts a new syllable and gets its voice back: *Ta**g*** \"tahk\" → *Ta**g**e* \"tah-guh\"; *Hun**d*** \"hoont\" → *Hun**d**e* \"hoon-duh\"; *Zu**g*** → *Zü**g**e*. Practise these pairs: they train your ear for the rule.\n\nThe ending **-ig** is a special case: in standard German it sounds like *ich*: *stressig* \"shtress-ich\", *billig*, *fertig*.\n\n**The English-speaker trap:** English keeps final b/d/g voiced (*dog* ≠ *dock*, *bad* ≠ *bat*), so you will want to say a soft \"d\" in *Abend* or *Geld*. Make it crisp and voiceless — a little puff of air, like English *t* in *cat*.",
+  "items": [
+   {
+    "de": "Tag – Tage",
+    "en": "day – days"
+   },
+   {
+    "de": "Hund – Hunde",
+    "en": "dog – dogs"
+   },
+   {
+    "de": "Zug – Züge",
+    "en": "train – trains"
+   },
+   {
+    "de": "ab",
+    "en": "off, from"
+   },
+   {
+    "de": "gelb",
+    "en": "yellow"
+   },
+   {
+    "de": "Urlaub",
+    "en": "holiday"
+   },
+   {
+    "de": "Geld",
+    "en": "money"
+   },
+   {
+    "de": "Abend",
+    "en": "evening"
+   },
+   {
+    "de": "Weg",
+    "en": "way"
+   },
+   {
+    "de": "Freund",
+    "en": "friend"
+   },
+   {
+    "de": "stressig",
+    "en": "stressful"
+   },
+   {
+    "de": "Guten Tag, Herr Wild!",
+    "en": "Hello, Mr Wild!"
+   },
+   {
+    "de": "Ich habe im August Urlaub.",
+    "en": "I'm on holiday in August."
+   },
+   {
+    "de": "Der Zug fährt um acht Uhr ab.",
+    "en": "The train leaves at eight o'clock."
+   }
+  ]
+ },
+ "speak": {
+  "title": "Der erste Arbeitstag",
+  "setting_en": "It's your first day at a new job in an office in Frankfurt. Your team leader welcomes you and explains how things work.",
+  "role": "Frau Schneider, about 45, team leader in an office. Friendly but businesslike. Uses 'Sie'. Speaks in short, simple A1 sentences, uses müssen, dürfen and 'man' to explain the rules (working hours, breaks, no phone calls in meetings, the coffee machine), and accusative pronouns when she introduces colleagues (Kennen Sie ihn schon?).",
+  "goals": [
+   "Say what your job is (Ich bin … von Beruf)",
+   "Ask when you have to be here in the morning",
+   "Ask when you finish work (Feierabend)",
+   "Ask what you have to do today",
+   "Say whether you know a colleague (Ich kenne ihn noch nicht)",
+   "Ask for permission (Darf ich …?)",
+   "Repeat one rule to check it (Man darf hier nicht …)"
+  ],
+  "opener": "Guten Morgen! Ich bin Frau Schneider, Ihre Teamleiterin. Herzlich willkommen! Sie sind neu hier, richtig?",
+  "useful": [
+   "Ja, ich heiße … und ich bin … von Beruf.",
+   "Wann muss ich morgens hier sein?",
+   "Wann habe ich Feierabend?",
+   "Was muss ich heute machen?",
+   "Darf ich …?",
+   "Muss ich auch am Samstag arbeiten?",
+   "Also: Man darf hier nicht …, richtig?",
+   "Alles klar, danke!"
+  ],
+  "lines": [
+   {
+    "de": "Ja, ich heiße Anna und ich bin Ingenieurin von Beruf.",
+    "en": "Yes, my name is Anna and I'm an engineer.",
+    "frame": "Ja, ich heiße … und ich bin … von Beruf."
+   },
+   {
+    "de": "Wann muss ich morgens hier sein?",
+    "en": "When do I have to be here in the morning?"
+   },
+   {
+    "de": "Wann habe ich Feierabend?",
+    "en": "When do I finish work?"
+   },
+   {
+    "de": "Was muss ich heute machen?",
+    "en": "What do I have to do today?"
+   },
+   {
+    "de": "Darf ich eine Pause machen?",
+    "en": "May I take a break?",
+    "frame": "Darf ich …?"
+   },
+   {
+    "de": "Muss ich auch am Samstag arbeiten?",
+    "en": "Do I have to work on Saturdays too?"
+   },
+   {
+    "de": "Also: Man darf hier nicht rauchen, richtig?",
+    "en": "So you're not allowed to smoke here, right?",
+    "frame": "Also: Man darf hier nicht …, richtig?"
+   },
+   {
+    "de": "Alles klar, danke!",
+    "en": "All right, thanks!"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Write an e-mail to your colleague Herr Wolf: you can't come to the meeting on Thursday. Say why (what you have to do), suggest another day, and ask him to call you.",
+  "task_de": "Schreiben Sie eine E-Mail an Ihren Kollegen Herrn Wolf: Sie können am Donnerstag nicht zur Besprechung kommen. Warum nicht? Was müssen Sie machen? Wann haben Sie Zeit? Herr Wolf soll Sie bitte anrufen.",
+  "points": [
+   "Besprechung am Donnerstag: Sie können nicht",
+   "Warum? (Ich muss …)",
+   "anderer Tag?",
+   "Bitte rufen Sie mich an."
+  ],
+  "min_words": 30
+ },
+ "real": [
+  {
+   "title": "Ich bin Lehrerin",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/ich-bin-lehrerin/l-37469204",
+   "minutes": 15,
+   "task": "Watch and list the job names in masculine and feminine form (Lehrer/Lehrerin); do the exercises on word formation for professions."
+  },
+  {
+   "title": "Mein Beruf",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/mein-beruf/l-37475138",
+   "minutes": 15,
+   "task": "Watch and note what people must and may do at work (müssen, dürfen); do the exercises on modal verbs, then write 3 sentences about your own job using müssen and dürfen."
+  },
+  {
+   "title": "What is your profession? | Easy German 266",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=JwzYaIz6GMc",
+   "minutes": 10,
+   "task": "Street interviews: for 4 speakers, note the job and where they work (Ich arbeite als … bei …); then answer the same question aloud for yourself."
+  }
+ ]
+}

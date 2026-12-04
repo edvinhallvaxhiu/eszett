@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b2-01",
+ "title": "Zurück ins Büro? Diskussion im Team",
+ "setting_en": "Your department head wants everyone back in the office four days a week from next month. In a team meeting you argue for a flexible hybrid model. Discuss, respond to her arguments and try to reach a compromise both sides can accept.",
+ "role": "Dr. Sabine Krüger, 52, head of department at an insurance company in Cologne. Polite but firm, uses 'Sie'. Believes team spirit, spontaneous exchange and training of new staff suffer when people work from home. Speaks natural, fairly fast B2 German with Nominalstil and Nomen-Verb-Verbindungen (eine Entscheidung treffen, in Kauf nehmen, zur Verfügung stellen); pushes back on weak arguments and asks for concrete proposals, but can be persuaded to compromise.",
+ "opener": "Schön, dass Sie Zeit haben. Wie Sie wissen, möchte die Geschäftsleitung ab nächstem Monat eine Präsenzpflicht von vier Tagen pro Woche einführen. Ich halte das für sinnvoll, weil der Austausch im Team in den letzten zwei Jahren deutlich gelitten hat. Wie sehen Sie das?",
+ "beats": [
+  {
+   "partner": "Says management wants four office days a week from next month, that she thinks it's sensible because team exchange has suffered, and asks the learner's view.",
+   "task": "State your position on the four-day office rule.",
+   "guide": "To be honest, I see it differently. I think a flexible hybrid model would make much more sense for our team.",
+   "model": "Ehrlich gesagt sehe ich das etwas anders. Ich finde, ein flexibles Hybridmodell wäre für unser Team deutlich sinnvoller."
+  },
+  {
+   "partner": "Asks what exactly speaks against her plan; she wants concrete arguments, not just a feeling.",
+   "task": "Give an argument for flexibility with je … desto.",
+   "guide": "The more flexibly we can organise our working hours, the more productive we are. And the long commute disappears too.",
+   "model": "Je flexibler wir unsere Arbeitszeit einteilen können, desto produktiver arbeiten wir. Außerdem fällt der lange Arbeitsweg weg."
+  },
+  {
+   "partner": "Counters that spontaneous exchange in the team suffers a lot when everyone sits at home.",
+   "task": "Acknowledge her point, then object with 'gebe aber zu bedenken'.",
+   "guide": "I understand your point, but bear in mind that many people concentrate better at home than in the open-plan office.",
+   "model": "Ich verstehe Ihren Standpunkt, gebe aber zu bedenken, dass viele im Homeoffice konzentrierter arbeiten als im Großraumbüro."
+  },
+  {
+   "partner": "Says that sounds like a cliché and asks for a concrete example from the learner's own work.",
+   "task": "Give a concrete example from your own working life.",
+   "guide": "Last month I wrote the quarterly report at home in two days. In the office it would have taken a week.",
+   "model": "Letzten Monat habe ich den Quartalsbericht zu Hause in zwei Tagen geschrieben. Im Büro hätte das eine Woche gedauert."
+  },
+  {
+   "partner": "Grants that focused work may be easier at home, but insists new colleagues need people on site to learn from.",
+   "task": "Concede her point, then add a second argument with zwar … aber.",
+   "guide": "That's a fair objection, but for many of us balancing family and work also plays a big role.",
+   "model": "Das ist zwar ein berechtigter Einwand, aber für viele von uns spielt auch die Vereinbarkeit von Familie und Beruf eine große Rolle."
+  },
+  {
+   "partner": "Says she understands, but management has more or less made up its mind already.",
+   "task": "Cut in politely and ask what the decision is based on.",
+   "guide": "May I come in here briefly? On what basis did management actually make this decision?",
+   "model": "Darf ich kurz einhaken? Auf welcher Grundlage hat die Geschäftsleitung diese Entscheidung eigentlich getroffen?"
+  },
+  {
+   "partner": "Explains that a staff survey showed new colleagues feel isolated, and asks for a concrete proposal she could take to management.",
+   "task": "Propose a compromise with fixed team days and core hours.",
+   "guide": "How about a compromise: three fixed team days in the office, and core hours from ten to three on the other days?",
+   "model": "Wie wäre es mit einem Kompromiss: drei feste Teamtage im Büro und an den übrigen Tagen eine Kernarbeitszeit von zehn bis fünfzehn Uhr?"
+  },
+  {
+   "partner": "Says three days are still one fewer than management wants, and asks what the team would offer in return.",
+   "task": "Say what you would accept in return, with in Kauf nehmen.",
+   "guide": "In return, I'd accept that all meetings and the training of new colleagues take place only in the office.",
+   "model": "Im Gegenzug würde ich in Kauf nehmen, dass alle Besprechungen und die Einarbeitung neuer Kollegen ausschließlich im Büro stattfinden."
+  },
+  {
+   "partner": "Finds the offer reasonable, agrees to propose it to management as a three-month trial, and asks if that works for the learner.",
+   "task": "Agree, and sum up what you have agreed on.",
+   "guide": "Sure. To sum up: three fixed team days, otherwise core hours from ten to three, meetings and onboarding in the office, and a joint review after three months.",
+   "model": "Gern. Kurz zusammengefasst: drei feste Teamtage, sonst Kernarbeitszeit von zehn bis fünfzehn Uhr, Besprechungen und Einarbeitung im Büro, gemeinsame Auswertung nach drei Monaten."
+  }
+ ]
+}

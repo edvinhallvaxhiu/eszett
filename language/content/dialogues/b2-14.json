@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b2-14",
+ "title": "Simulation: Goethe-Zertifikat B2, Sprechen",
+ "setting_en": "A full simulation of the Goethe-Zertifikat B2 oral exam (about 15 minutes for a pair). In the real exam you get 15 minutes to prepare alone and may use notes, so make notes first. Teil 1 – Vortrag: you choose one of two topics and give a structured talk of about four minutes, with an introduction, a main part and a conclusion, covering the points on the task card. Your partner and the examiner then ask you questions. Your partner also gives a talk on a different topic, shorter here, and you ask him a question about it. Teil 2 – Diskussion: you discuss a controversial question with your partner for about five minutes, exchanging arguments and reacting to each other, and at the end you each sum up whether you are for or against. Finally the examiner gives you brief feedback on the Goethe criteria (task completion, coherence in Teil 1, interaction in Teil 2, vocabulary, structures, pronunciation).",
+ "role": "Claude plays two people and makes clear who is speaking. (1) Frau Brandt, the examiner: formal 'Sie', neutral and friendly, keeps time, announces each part and gives the instructions as in the real exam, asks one question after the learner's Vortrag, sets the Teil 2 question ('Sollte das Bargeld abgeschafft werden?') with the cue words Sicherheit, Datenschutz, Bequemlichkeit and ältere Menschen, only intervenes if needed, and at the very end gives brief, honest feedback with two strengths and two points to improve. (2) Miguel Santos, 31, the exam partner from Spain, B2 level: asks the learner a question after their Vortrag, gives a short (about 1-minute) Vortrag on 'Online einkaufen' when it is his turn, and in Teil 2 argues the opposite side naturally, sometimes talking a little too long so the learner has to cut in. Both speak natural, clear standard German at B2 exam level and normal speed. The learner and Miguel say 'du' to each other.",
+ "opener": "Guten Tag und herzlich willkommen zur mündlichen Prüfung Goethe-Zertifikat B2. Mein Name ist Brandt, und das ist Ihr Gesprächspartner, Herr Santos. Wir beginnen mit Teil 1, dem Vortrag. Sie können zwischen zwei Themen wählen. Thema 1: „Weiterbildung im Beruf“. Thema 2: „Wohnen in der Stadt oder auf dem Land“. Beschreiben Sie mehrere Möglichkeiten, stellen Sie eine davon genauer vor, nennen Sie Vor- und Nachteile und bewerten Sie diese. Sie haben etwa vier Minuten. Welches Thema wählen Sie?",
+ "beats": [
+  {
+   "partner": "Frau Brandt welcomes the candidates, introduces Herr Santos, explains Teil 1 and asks which topic the learner chooses.",
+   "task": "Choose a topic and outline your talk's three parts.",
+   "guide": "I've chosen topic two and divided my talk into three parts: the options, pros and cons, and my opinion.",
+   "model": "Ich habe mich für Thema zwei entschieden und meinen Vortrag in drei Teile gegliedert: Möglichkeiten, Vor- und Nachteile, meine Meinung."
+  },
+  {
+   "partner": "Frau Brandt says 'Gut, bitte beginnen Sie' and starts the clock.",
+   "task": "Describe several options, then pick one to present.",
+   "guide": "There are several options: the city centre, the suburbs or a village. I'd like to present life in the city centre in more detail.",
+   "model": "Es gibt mehrere Möglichkeiten: die Innenstadt, der Stadtrand oder ein Dorf. Das Leben in der Innenstadt möchte ich genauer vorstellen."
+  },
+  {
+   "partner": "Frau Brandt listens and nods for the learner to go on.",
+   "task": "Weigh one advantage and one drawback, with je … desto.",
+   "guide": "One big advantage is the good transport links. One drawback, though, is the high rent: the more central you live, the more expensive it gets.",
+   "model": "Ein großer Vorteil ist die gute Anbindung. Ein Nachteil ist allerdings die hohe Miete: Je zentraler man wohnt, desto teurer wird es."
+  },
+  {
+   "partner": "Frau Brandt signals quietly that the four minutes are nearly up.",
+   "task": "End your talk with your verdict and thank the examiners.",
+   "guide": "That brings me to the end. As for me, I'd live in the city despite the high rent. Thank you for your attention.",
+   "model": "Damit komme ich zum Schluss. Was mich betrifft, würde ich trotz der hohen Miete in der Stadt wohnen. Vielen Dank für Ihre Aufmerksamkeit."
+  },
+  {
+   "partner": "Frau Brandt thanks the learner; Miguel asks whether they would still want to live in the city with children.",
+   "task": "Buy time, then answer Miguel with zwar … aber.",
+   "guide": "That's a good question. Admittedly, with children I'd rather live in the country, but only with a good bus connection.",
+   "model": "Das ist eine gute Frage. Mit Kindern würde ich zwar lieber auf dem Land wohnen, aber nur mit guter Busverbindung."
+  },
+  {
+   "partner": "Miguel gives his one-minute talk on 'Online einkaufen', naming convenience as a plus and all the returns as a minus.",
+   "task": "Ask Miguel a question about his talk.",
+   "guide": "Thanks for your talk! I'd also like to know whether you often shop online yourself, despite all the returns.",
+   "model": "Danke für deinen Vortrag! Mich würde noch interessieren, ob du trotz der vielen Rücksendungen selbst oft online einkaufst."
+  },
+  {
+   "partner": "Frau Brandt sets the Teil 2 question 'Sollte das Bargeld abgeschafft werden?'; Miguel is for it, because card payment is quicker, and asks the learner's view.",
+   "task": "Disagree politely and give your position with a reason.",
+   "guide": "I see that a bit differently. I'm against it, because data is stored with every card payment. With cash you stay anonymous.",
+   "model": "Das sehe ich etwas anders. Ich bin dagegen, denn bei jeder Kartenzahlung werden Daten gespeichert. Mit Bargeld bleibt man anonym."
+  },
+  {
+   "partner": "Miguel talks at length about security: cash can be stolen or lost, and shops save time and money without it.",
+   "task": "Cut in politely, concede his point, then counter it.",
+   "guide": "Can I just come in there? Admittedly cash can be stolen, but card details can be hacked too.",
+   "model": "Darf ich da kurz einhaken? Zwar kann Bargeld gestohlen werden, aber auch Kartendaten können gehackt werden."
+  },
+  {
+   "partner": "Miguel replies that older people could simply learn to pay with an app, like everyone else.",
+   "task": "Check you understood him, object, then suggest keeping both.",
+   "guide": "If I've understood you correctly, everyone should just adapt. But many older people wouldn't cope with apps. Surely we could keep both.",
+   "model": "Wenn ich dich richtig verstanden habe, sollen sich einfach alle anpassen. Aber viele Ältere kämen mit Apps nicht zurecht. Man könnte doch beides behalten."
+  },
+  {
+   "partner": "Miguel admits that is a real problem; Frau Brandt stops the discussion and asks each of them to sum up.",
+   "task": "Sum up whether you are for or against, and why.",
+   "guide": "So overall I'm against it, because many older people depend on cash and data protection is crucial for me.",
+   "model": "Insgesamt bin ich also dagegen, weil viele ältere Menschen auf Bargeld angewiesen sind und Datenschutz für mich entscheidend ist."
+  }
+ ]
+}

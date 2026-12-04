@@ -1,0 +1,59 @@
+<!--card {"id": "separable-verb-bracket", "title": "Separable verbs: the sentence bracket", "level": "A1", "summary": "In a statement, the conjugated verb takes position 2, its prefix goes to the very end, and the words in the middle go between them.", "points": ["a1-06/trennbare-verben-satzklammer"]} -->
+<style>
+  /* Words that join later start with no width, so they push the prefix along as they arrive. */
+  .sv-s { gap: 6px 0; }
+  .sv-s .ex-tok { margin-right: 5px; padding: 5px 7px; min-width: 0; max-width: 90px; overflow: hidden; white-space: nowrap; transition: background .25s, border-color .25s, opacity .25s, max-width .4s var(--ease), padding .4s var(--ease), margin .4s var(--ease); }
+  .sv-s .ex-tok.ex-hide { max-width: 0; padding-left: 0; padding-right: 0; margin-right: 0; border-width: 0; }
+  .sv-s .ex-end.ex-hide { display: none; }
+  /* Step 1: auf and stehen touch, because the dictionary form is one word. */
+  .ex-steps:has(.sv-one.now) [data-t="auf"] { margin-right: 0; border-right: 0; border-radius: 9px 0 0 9px; }
+  .ex-steps:has(.sv-one.now) [data-t="stehe"] { border-radius: 0 9px 9px 0; }
+</style>
+<p class="ex-idea">When a separable verb is the conjugated verb in a statement, it splits in two: the verb goes to <b>position 2</b> and the prefix goes to the <b>very end</b>.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <div class="ex-sentence sv-s">
+      <span class="ex-tok ex-hide" data-t="ich">Ich</span>
+      <span class="ex-tok verb" data-t="auf">auf</span>
+      <span class="ex-tok verb" data-t="stehe">stehe<span class="ex-end" data-t="n">n</span></span>
+      <span class="ex-tok ex-hide" data-t="um">um</span>
+      <span class="ex-tok ex-hide" data-t="acht">acht</span>
+    </div>
+  </div>
+  <div class="ex-step sv-one" data-order="ich auf stehe um acht"><span class="de">aufstehen</span> means to get up. In the dictionary it is one word: prefix <b>auf</b> + verb <b>stehen</b>.</div>
+  <div class="ex-step" data-order="ich stehe um acht auf" data-show="ich" data-hide="n" data-on="stehe auf">In a statement it splits. <span class="de">stehe</span> takes position 2, and <span class="de">auf</span> goes to the end: <span class="de" data-say="Ich stehe auf.">Ich stehe auf.</span> <span class="en">I get up.</span></div>
+  <div class="ex-step" data-show="um acht" data-on="um acht">Other words go in the middle. <span class="de">auf</span> moves along and stays last: <span class="de" data-say="Ich stehe um acht auf.">Ich stehe um acht auf.</span> <span class="en">I get up at eight.</span></div>
+  <div class="ex-step" data-on="stehe auf">The two parts now frame the middle of the sentence, <span class="de">um acht</span>. German calls this frame the <span class="de">Satzklammer</span>, the sentence bracket.</div>
+</div>
+<div class="ex-list">
+  <div class="ex-ex"><span class="de" data-say="Am Freitag kaufen wir ein.">Am Freitag <b>kaufen</b> wir <b>ein</b>.</span><span class="en">On Friday we do the shopping.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Tom ruft seine Schwester an.">Tom <b>ruft</b> seine Schwester <b>an</b>.</span><span class="en">Tom is calling his sister.</span></div>
+</div>
+<p class="ex-pitfall">English keeps "up" next to "get": get up at eight. In German the prefix waits until the end, so <s class="de">Ich stehe auf um acht</s> is wrong.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">We get up at nine. (aufstehen)</span><span class="ex-a de">Wir stehen um neun auf.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">Today I'm doing the shopping. (einkaufen)</span><span class="ex-a de">Heute kaufe ich ein.</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Mein Bruder ___ um zehn ___. (aufstehen)", "answers": ["steht | auf"], "en": "My brother gets up at ten."},
+{"type": "gap", "prompt": "Wir ___ heute im Supermarkt ___. (einkaufen)", "answers": ["kaufen | ein"], "en": "We're doing the shopping at the supermarket today."},
+{"type": "gap", "prompt": "Anna ___ ihren Vater ___. (anrufen)", "answers": ["ruft | an"], "en": "Anna is calling her father."},
+{"type": "gap", "prompt": "Der Film ___ um acht Uhr ___. (anfangen)", "answers": ["fängt | an"], "en": "The film starts at eight o'clock.", "explain": "anfangen has a vowel change with er, sie and es: fängt. The prefix an still goes to the end."},
+{"type": "gap", "prompt": "Am Abend ___ ich ___. (fernsehen)", "answers": ["sehe | fern"], "en": "In the evening I watch TV."},
+{"type": "choice", "prompt": "Which sentence is correct?", "options": ["Maria aufräumt ihr Zimmer.", "Maria räumt auf ihr Zimmer.", "Maria räumt ihr Zimmer auf."], "answer": 2, "explain": "räumt takes position 2, ihr Zimmer goes in the middle, and the prefix auf comes last."},
+{"type": "choice", "prompt": "Which sentence means \"I'm picking Ben up at five\"?", "options": ["Ich hole ab Ben um fünf.", "Ich hole Ben um fünf ab.", "Ich abhole Ben um fünf."], "answer": 1, "explain": "The prefix ab doesn't stay next to the verb or on it. It waits until the very end."},
+{"type": "gap", "prompt": "Mein Opa ___ am Abend ___. (fernsehen)", "answers": ["sieht | fern"], "en": "My grandpa watches TV in the evening.", "explain": "sehen changes its vowel with er, sie and es: sieht. The prefix fern goes to the end."},
+{"type": "gap", "prompt": "Du ___ deine Freundin um zwei ___. (abholen)", "answers": ["holst | ab"], "en": "You're picking your friend up at two."},
+{"type": "choice", "prompt": "Which sentence means \"Tomorrow Julia is coming along\"?", "options": ["Morgen kommt Julia mit.", "Morgen kommt mit Julia.", "Morgen mitkommt Julia."], "answer": 0, "explain": "Morgen is first, so the verb kommt is still in position 2. Julia follows it, and the prefix mit is last."},
+{"type": "order", "words": ["an", "dich", "Ich", ".", "rufe"], "answers": ["Ich rufe dich an."]},
+{"type": "order", "words": ["fern", "am", "Wir", "Sonntag", ".", "sehen"], "answers": ["Wir sehen am Sonntag fern."]},
+{"type": "order", "words": ["ab", "holt", "Meine", "mich", "neun", ".", "Schwester", "um"], "answers": ["Meine Schwester holt mich um neun ab."]},
+{"type": "transform", "prompt": "Change the subject to 'er': Ich fange um acht an.", "answers": ["Er fängt um acht an."], "explain": "fangen changes its vowel with er: fängt."},
+{"type": "transform", "prompt": "Start the sentence with 'Heute': Ich rufe meinen Bruder an.", "answers": ["Heute rufe ich meinen Bruder an."], "explain": "The verb stays in position 2, so ich moves behind it. The prefix an stays last."},
+{"type": "transform", "prompt": "Add 'heute' to the sentence: Lena kauft ein.", "answers": ["Lena kauft heute ein.", "Heute kauft Lena ein."], "explain": "heute goes before the prefix, never after it."},
+{"type": "translate", "prompt": "My mother gets up at six.", "answers": ["Meine Mutter steht um sechs auf.", "Meine Mutter steht um sechs Uhr auf.", "Um sechs steht meine Mutter auf.", "Um sechs Uhr steht meine Mutter auf."]},
+{"type": "translate", "prompt": "On Saturday I'm calling my sister. (anrufen)", "answers": ["Am Samstag rufe ich meine Schwester an.", "Ich rufe am Samstag meine Schwester an.", "Ich rufe meine Schwester am Samstag an."]},
+{"type": "translate", "prompt": "Thomas is picking up his son today.", "answers": ["Thomas holt heute seinen Sohn ab.", "Thomas holt seinen Sohn heute ab.", "Heute holt Thomas seinen Sohn ab."]},
+{"type": "translate", "prompt": "We get up at seven and do the shopping. (aufstehen, einkaufen)", "answers": ["Wir stehen um sieben auf und kaufen ein.", "Wir stehen um sieben Uhr auf und kaufen ein.", "Um sieben stehen wir auf und kaufen ein.", "Um sieben Uhr stehen wir auf und kaufen ein.", "Wir stehen um sieben auf und wir kaufen ein.", "Wir stehen um sieben Uhr auf und wir kaufen ein.", "Um sieben stehen wir auf und wir kaufen ein.", "Um sieben Uhr stehen wir auf und wir kaufen ein."], "explain": "Each verb makes its own bracket, so each prefix closes its own part of the sentence."}
+] -->

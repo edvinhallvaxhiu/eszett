@@ -1,0 +1,33 @@
+__pycache__/
+*.pyc
+# The assistant's conversations (Claude session ids per thread): personal
+# (notebooks/.assistant-threads-language.json)
+notebooks/.assistant-threads-*.json
+desktop/node_modules/
+desktop/dist/
+desktop/build/
+desktop/settings.json
+# Voice mode's speech recognizer (its own Python environment and model), made by language/tools/setup_voice.sh
+.voice/
+# Your progress in German (personal)
+language/content/progress/
+language/content/profiles/
+language/content/profiles.json
+language/app/.stt-warmup.pcm
+# The Azure voice's cached clips and monthly use
+language/.tts-cache/
+# The offline dictionary (Wiktionary data from kaikki.org), made by language/tools/setup_dictionary.sh
+language/.dict/
+
+# Grammar videos are kept out of the repository: the videos, their scripts and timelines, the renderer and its docs
+language/.video/
+language/videos/
+language/content/videos/
+language/tools/videos/
+language/tools/check_videos.py
+language/docs/VIDEOS.md
+# Keys and local config never go in the repo (the Azure key lives in ~/.config/eszett/azure.env)
+.env
+*.env
+azure.env
+.claude/

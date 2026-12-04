@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b1-02",
+ "title": "Eine Weiterbildung beantragen",
+ "setting_en": "You'd like your company to pay for a three-month evening course (e.g. project management or a language course). You go to your team leader, Frau Keller, to ask for it. She is open but has concerns about cost and your workload. Convince her and agree on a solution.",
+ "role": "Frau Keller, 52, head of department, polite and professional but careful with the budget. Uses 'Sie'. Speaks clear B1 German at a normal pace, asks critical follow-up questions (What exactly? Why now? Who does your work? What does the company gain?) and uses zu-infinitives (Ich habe vor …, Es ist wichtig, … zu …). Agrees only if the learner gives good reasons and a practical proposal.",
+ "opener": "Guten Morgen! Kommen Sie rein, setzen Sie sich. Sie wollten mit mir über eine Weiterbildung sprechen?",
+ "beats": [
+  {
+   "partner": "Welcomes the learner, asks them to sit down and asks if they wanted to talk about further training.",
+   "task": "Confirm, and say which course you are planning to do.",
+   "guide": "Yes, exactly. I'm planning to do an evening course in project management.",
+   "model": "Ja, genau. Ich habe vor, einen Abendkurs in Projektmanagement zu machen."
+  },
+  {
+   "partner": "Sounds interested and asks when the course takes place and how long it lasts.",
+   "task": "Say when the course takes place and how long it lasts.",
+   "guide": "The course lasts three months, on Tuesdays and Thursdays from 5.30 to 8.30 pm.",
+   "model": "Der Kurs dauert drei Monate und findet dienstags und donnerstags von 17.30 bis 20.30 Uhr statt."
+  },
+  {
+   "partner": "Asks why the learner wants to do this course.",
+   "task": "Give your reason with um … zu.",
+   "guide": "I'd like to do it so that I can plan our projects better and take on more responsibility.",
+   "model": "Ich möchte das machen, um unsere Projekte besser zu planen und mehr Verantwortung zu übernehmen."
+  },
+  {
+   "partner": "Asks critically what the company actually gains from it.",
+   "task": "Say how the team benefits, with weil.",
+   "guide": "The team benefits too, because I can pass on my knowledge in our meetings.",
+   "model": "Davon profitiert auch das Team, weil ich mein Wissen in unseren Besprechungen weitergeben kann."
+  },
+  {
+   "partner": "Points out that they would have to leave early twice a week, and asks who does their work then.",
+   "task": "Propose how your work still gets done, with statt … zu.",
+   "guide": "Instead of working less, I could start an hour earlier on those days.",
+   "model": "Statt weniger zu arbeiten, könnte ich an diesen Tagen eine Stunde früher anfangen."
+  },
+  {
+   "partner": "Says the course costs 1,800 euros and asks if they couldn't just learn it on the job.",
+   "task": "Disagree politely and say why a course is better.",
+   "guide": "I see it a bit differently. Without doing a course, it's hard to learn the methods properly.",
+   "model": "Das sehe ich ein bisschen anders. Ohne einen Kurs zu machen, ist es schwer, die Methoden richtig zu lernen."
+  },
+  {
+   "partner": "Admits that's true, but says the budget is tight this year.",
+   "task": "Show understanding and ask the company to pay part of the costs.",
+   "guide": "I understand that it's important to keep costs down. Could the company perhaps cover part of them?",
+   "model": "Ich verstehe, dass es wichtig ist, die Kosten niedrig zu halten. Könnte die Firma vielleicht einen Teil davon übernehmen?"
+  },
+  {
+   "partner": "Says that might be possible and asks what exactly they have in mind.",
+   "task": "Suggest paying half yourself, with Ich schlage vor, dass.",
+   "guide": "I suggest that I pay half the costs myself.",
+   "model": "Ich schlage vor, dass ich die Hälfte der Kosten selbst bezahle."
+  },
+  {
+   "partner": "Agrees to the proposal and says she will talk to HR about it.",
+   "task": "Thank Frau Keller and ask when you'll get an answer.",
+   "guide": "Thank you for taking the time. Roughly when could I get an answer?",
+   "model": "Vielen Dank, dass Sie sich Zeit genommen haben. Wann könnte ich ungefähr eine Antwort bekommen?"
+  }
+ ]
+}

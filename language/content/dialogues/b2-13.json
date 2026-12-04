@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b2-13",
+ "title": "Debatte: Handyverbot an Schulen?",
+ "setting_en": "A university debating club. The motion: \"Smartphones should be banned at all schools.\" You have read both sides in this unit's text. You choose a side; Claude argues the other. Format: each side gives an opening statement (about 1-2 minutes), then you respond to each other's arguments, then each gives a short closing statement.",
+ "role": "Jonas Wendt, 27, an experienced member of the debating club, studies law. Uses 'du' (student setting) but keeps a formal debating style. Takes the opposite side to the learner, structures his statements with connectors (zum einen … zum anderen, darüber hinaus, allerdings, alles in allem), concedes points fairly but rebuts firmly, and asks for evidence. Speaks fluent B2-C1 German at normal speed; slows down or rephrases if asked. Also acts as timekeeper: he announces each phase.",
+ "opener": "Willkommen zur Debatte! Unser Thema heute: Sollen Smartphones an allen Schulen verboten werden? Sag mir zuerst, welche Seite du vertrittst – ich übernehme dann die Gegenposition. Danach hast du das erste Wort: Bitte stell in ein, zwei Minuten deinen Standpunkt vor.",
+ "beats": [
+  {
+   "partner": "Welcomes the learner to the debate, asks which side they take and gives them the first word.",
+   "task": "Say which side of the motion you take.",
+   "guide": "I'm in favour of the ban. Today I'd like to argue that smartphones should be banned at all schools.",
+   "model": "Ich bin für das Verbot. Ich möchte heute dafür argumentieren, dass Smartphones an allen Schulen verboten werden sollten."
+  },
+  {
+   "partner": "Says he'll take the opposing side and asks for the learner's opening statement.",
+   "task": "Give two arguments with zum einen … zum anderen.",
+   "guide": "For one thing, phones distract pupils in lessons; for another, they encourage cyberbullying at break time.",
+   "model": "Zum einen lenken Handys die Schüler im Unterricht ab, zum anderen fördern sie Cybermobbing in den Pausen."
+  },
+  {
+   "partner": "Listens, takes notes and signals that they still have time for another point.",
+   "task": "Add a third argument with darüber hinaus.",
+   "guide": "Furthermore, we mustn't forget that many children hardly talk to each other at break any more.",
+   "model": "Darüber hinaus darf man nicht vergessen, dass viele Kinder in den Pausen kaum noch miteinander reden."
+  },
+  {
+   "partner": "Notes the remaining time and asks the learner to back up their claims with a concrete example.",
+   "task": "Support your argument with a concrete example.",
+   "guide": "One example is France: phones have been banned in schools up to year nine there since 2018, and many teachers report more calm.",
+   "model": "Ein Beispiel dafür ist Frankreich: Dort sind Handys seit 2018 an Schulen bis zur neunten Klasse verboten, und viele Lehrkräfte berichten von mehr Ruhe."
+  },
+  {
+   "partner": "Thanks the learner, gives his opening statement (phones are useful tools for research, learning apps and polls) and opens the rebuttal round.",
+   "task": "Concede his point with zwar … aber, then limit it.",
+   "guide": "It can't be denied that phones can be useful, but schools can use their own tablets for that.",
+   "model": "Es lässt sich zwar nicht leugnen, dass Handys nützlich sein können, aber dafür können Schulen ja eigene Tablets einsetzen."
+  },
+  {
+   "partner": "Argues that a ban only shifts the problem: school must teach media literacy, not take phones away.",
+   "task": "Cut in politely and rebut his media-literacy argument.",
+   "guide": "May I come in briefly? Your argument doesn't convince me, because media literacy can be taught without a private phone.",
+   "model": "Darf ich kurz einhaken? Dein Argument überzeugt mich nicht, denn Medienkompetenz lässt sich auch ohne privates Handy vermitteln."
+  },
+  {
+   "partner": "Asks who is supposed to enforce a ban, since many schools are already short of teachers.",
+   "task": "Rebut his enforcement argument with a practical solution.",
+   "guide": "I see it differently. The phones could simply be collected in the morning; that needs no extra staff.",
+   "model": "Das sehe ich anders. Die Handys könnten morgens einfach eingesammelt werden, dafür braucht man kein zusätzliches Personal."
+  },
+  {
+   "partner": "Proposes clear rules that pupils, parents and teachers develop together instead of a blanket ban.",
+   "task": "Ask Jonas for evidence that such rules work.",
+   "guide": "That sounds good in theory. But is there actually any evidence that rules like that really work?",
+   "model": "Das klingt in der Theorie gut. Aber gibt es denn Belege dafür, dass solche Regeln wirklich funktionieren?"
+  },
+  {
+   "partner": "Admits the evidence is thin but insists on trust, then announces the closing statements and gives the learner the floor.",
+   "task": "Give a closing statement that restates your position, with dennoch.",
+   "guide": "Having weighed up all the arguments, I stand by my view: some of your objections are fair; nevertheless, a phone ban is the better way.",
+   "model": "Nach Abwägung aller Argumente bleibe ich dabei: Einige deiner Einwände sind berechtigt, dennoch ist ein Handyverbot der bessere Weg."
+  }
+ ]
+}

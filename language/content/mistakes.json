@@ -1,0 +1,33 @@
+{
+  "about": "The kinds of mistake that aren't a grammar point. With the course's grammar points (units/<id>.json) they are the points a mistake is filed under: Claude names one when it records a mistake, and an older record's free topic is mapped to one at read time (deutsch.py _topic_points). match: patterns on the normalised topic (lower case, punctuation and slashes as spaces), tried before the grammar keywords, so 'Kommasetzung (Infinitivsatz)' is punctuation and not the Infinitiv: words that only ever name this kind of mistake. after: words that name a subject or a phrase rather than a kind of mistake ('Familie', 'Einkaufen', 'bitte'), tried only when no grammar keyword is in the topic, so 'Familie: Possessivartikel' is the Possessivartikel and 'Familie' alone is words. practise: where to practise it, when there's a place. 'other' must be last: what fits nothing.",
+  "categories": [
+    {"id": "spelling", "name": "Spelling", "de": "Rechtschreibung",
+     "hint": "letters wrong, missing or swapped; ß/ss; umlauts; words written together or apart",
+     "match": ["rechtschreib", "getrennt", "zusammenschreib", "\\bß\\b", "\\bss\\b", "tippfehler", "buchstab", "orthograf"]},
+    {"id": "capitalisation", "name": "Capital letters", "de": "Groß- und Kleinschreibung",
+     "hint": "nouns and Sie with a capital, the rest small",
+     "match": ["großschreib", "kleinschreib", "groß klein", "großbuchstab"]},
+    {"id": "punctuation", "name": "Punctuation", "de": "Zeichensetzung",
+     "hint": "commas before a subordinate clause, full stops, question marks",
+     "match": ["zeichensetz", "komma", "satzzeichen", "interpunktion"]},
+    {"id": "vocabulary", "name": "Words and phrases", "de": "Wortschatz und Wortwahl",
+     "hint": "the wrong word, a word that doesn't exist, an English calque, a set phrase, greetings",
+     "match": ["wortschatz", "wortwahl", "verbwahl", "komposit", "nationalit", "redewendung", "redemittel", "\\bausdruck", "\\bsprache\\b",
+               "lehnübersetz", "begrüß", "verabschied"],
+     "after": ["wendung", "\\bberuf", "einkauf", "vorstell", "familie", "vorschl", "\\bantwort", "kurzantwort"],
+     "practise": "#/de/vocab"},
+    {"id": "pronunciation", "name": "Pronunciation", "de": "Aussprache",
+     "hint": "sounds, stress, umlauts and endings said wrong (speaking only)",
+     "match": ["aussprache", "betonung", "intonation"]},
+    {"id": "register", "name": "Register and politeness", "de": "Register und Höflichkeit",
+     "hint": "du or Sie, too formal or too casual, a letter's opening and closing",
+     "match": ["register", "\\bdu sie\\b", "\\bsie du\\b", "du vs sie", "\\bsie anrede", "\\banrede", "höflich", "\\bformell", "informell"],
+     "after": ["\\bbitte", "brief"]},
+    {"id": "task", "name": "The task", "de": "Aufgabe und Textform",
+     "hint": "a point of the task left out, the wrong kind of text, an incomplete sentence",
+     "match": ["aufgabe", "textform", "textsorte", "vollständig", "unvollständig"]},
+    {"id": "other", "name": "Other", "de": "Sonstiges",
+     "hint": "none of these, and no grammar point of the list",
+     "match": []}
+  ]
+}

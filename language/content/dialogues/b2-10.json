@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b2-10",
+ "title": "Streitgespräch: Kann man sich Heimat aussuchen?",
+ "setting_en": "A local radio station has invited you and the chairman of a traditional costume club (Trachtenverein) to discuss the question \"Is Heimat where you were born – or can you choose it?\" Start with a short statement (about one minute) of what Heimat means to you, then discuss. Describe one tradition from your own region or country and find at least one point you agree on.",
+ "role": "Alois Huber, 67, chairman of a Trachtenverein in a small Bavarian village. Uses formal 'Sie'. Warm and humorous but firmly convinced that Heimat means the place you were born, its dialect and its customs; sceptical of 'Heimat to go'. Asks the learner personal questions and challenges them. Speaks fluent B2 standard German with occasional mild Bavarian colouring (Servus, gell, a bissl) that he explains if asked; uses relative clauses with dessen/deren and expressions like es geht um, es kommt darauf an.",
+ "opener": "Servus und grüß Gott! Ich sag's Ihnen gleich ehrlich: Für mich ist Heimat dort, wo man geboren ist, wo man den Dialekt spricht und die Bräuche kennt. Das kann man sich doch nicht einfach aussuchen wie ein neues Auto. Oder sehen Sie das anders?",
+ "beats": [
+  {
+   "partner": "Greets the learner, says Heimat is where you were born, speak the dialect and know the customs, and asks if they see it differently.",
+   "task": "Say briefly what Heimat means to you.",
+   "guide": "Yes, I do. For me, Heimat is less a place than a feeling. It comes down to where you feel at home.",
+   "model": "Ja, durchaus. Für mich ist Heimat weniger ein Ort als ein Gefühl. Es kommt darauf an, wo man sich zu Hause fühlt."
+  },
+  {
+   "partner": "Asks where the learner was born and whether they never feel homesick for it.",
+   "task": "Say where your roots are and where you feel at home.",
+   "guide": "My roots are in …, and sometimes I'm homesick. But by now I also feel at home in …",
+   "model": "Meine Wurzeln liegen in …, und manchmal habe ich Heimweh. Aber inzwischen fühle ich mich auch in … zu Hause."
+  },
+  {
+   "partner": "Teases that this sounds like 'Heimat to go', and asks whether there are no customs where the learner comes from.",
+   "task": "Describe a tradition from your region with a relative clause.",
+   "guide": "Of course there are! In my region there's a custom that's celebrated every winter: …",
+   "model": "Doch, natürlich! In meiner Region gibt es einen Brauch, der jedes Jahr im Winter gefeiert wird: …"
+  },
+  {
+   "partner": "Is curious and asks what that custom means to the learner personally.",
+   "task": "Say what the tradition means to you, with woran.",
+   "guide": "It's something I like to remember: the whole family gets together, and people celebrate late into the night.",
+   "model": "Das ist etwas, woran ich mich gern erinnere: Die ganze Familie kommt zusammen, und es wird bis spät in die Nacht gefeiert."
+  },
+  {
+   "partner": "Says 'Sehen Sie!' – so Heimat is where you were born after all; whoever moves away loses their roots.",
+   "task": "Disagree politely and give a reason.",
+   "guide": "I have to disagree with you there: you can put down roots far from home too, if people welcome you openly.",
+   "model": "Da muss ich Ihnen widersprechen: Man kann auch in der Fremde Wurzeln schlagen, wenn man offen aufgenommen wird."
+  },
+  {
+   "partner": "Counters that without the dialect you never truly belong: in his village newcomers stay 'Zugroaste' for thirty years.",
+   "task": "Concede his point with zwar, then qualify it.",
+   "guide": "The dialect does play an important role, but belonging also comes from shared experiences in everyday life.",
+   "model": "Der Dialekt spielt zwar eine wichtige Rolle, aber Zugehörigkeit entsteht auch durch gemeinsame Erlebnisse im Alltag."
+  },
+  {
+   "partner": "Says that's exactly what his club is about: keeping Brauchtum alive, which young people no longer value.",
+   "task": "Ask what exactly he means by Brauchtum.",
+   "guide": "What exactly do you mean by Brauchtum? Is it only about costumes and folk festivals?",
+   "model": "Was meinen Sie eigentlich genau mit Brauchtum? Geht es dabei nur um Trachten und Volksfeste?"
+  },
+  {
+   "partner": "Explains it's everything passed down, from old songs to the maypole, and complains that the young move to the city.",
+   "task": "Suggest welcoming newcomers to his club, as a question.",
+   "guide": "Then wouldn't it be a chance to welcome newcomers too, whose roots are somewhere completely different?",
+   "model": "Wäre es dann nicht eine Chance, auch Zugezogene aufzunehmen, deren Wurzeln ganz woanders liegen?"
+  },
+  {
+   "partner": "Laughs and admits that a Syrian family and a man from Hamburg are among his most active members, gell.",
+   "task": "Say this proves your point, using Ich halte es für wichtig.",
+   "guide": "That's exactly what I mean! I think it's important to keep traditions alive without setting yourself apart from others.",
+   "model": "Genau das meine ich! Ich halte es für wichtig, dass man Traditionen pflegt, ohne sich von anderen abzugrenzen."
+  },
+  {
+   "partner": "Concedes with a grin that Heimat may be a bit bigger than his village, and asks what they can agree on.",
+   "task": "State one point you both agree on.",
+   "guide": "So we agree on one thing: Heimat matters deeply to both of us, wherever you find it.",
+   "model": "In einem Punkt sind wir uns also einig: Heimat liegt uns beiden am Herzen, egal, wo man sie findet."
+  }
+ ]
+}

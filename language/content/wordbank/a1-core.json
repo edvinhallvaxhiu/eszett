@@ -1,0 +1,470 @@
+{
+ "level": "A1",
+ "packs": [
+  {
+   "id": "a1-core-kleine-woerter",
+   "title": "Kleine Wörter",
+   "title_en": "Small everyday words",
+   "words": [
+    {
+     "de": "ich",
+     "en": "I",
+     "pos": "pron",
+     "ex": "Ich komme aus Berlin.",
+     "ex_en": "I come from Berlin."
+    },
+    {
+     "de": "du",
+     "en": "you (informal, one person)",
+     "pos": "pron",
+     "ex": "Woher kommst du?",
+     "ex_en": "Where are you from?"
+    },
+    {
+     "de": "er",
+     "en": "he",
+     "pos": "pron",
+     "ex": "Er wohnt in Köln.",
+     "ex_en": "He lives in Cologne."
+    },
+    {
+     "de": "sie",
+     "en": "she; they",
+     "pos": "pron",
+     "ex": "Sie arbeitet in einer Bank.",
+     "ex_en": "She works in a bank."
+    },
+    {
+     "de": "es",
+     "en": "it",
+     "pos": "pron",
+     "ex": "Es ist heute sehr kalt.",
+     "ex_en": "It is very cold today."
+    },
+    {
+     "de": "wir",
+     "en": "we",
+     "pos": "pron",
+     "ex": "Wir lernen zusammen Deutsch.",
+     "ex_en": "We are learning German together."
+    },
+    {
+     "de": "mein / meine",
+     "en": "my",
+     "pos": "pron",
+     "ex": "Das ist meine Mutter.",
+     "ex_en": "This is my mother."
+    },
+    {
+     "de": "dein / deine",
+     "en": "your (informal, one person)",
+     "pos": "pron",
+     "ex": "Ist das dein Auto?",
+     "ex_en": "Is that your car?"
+    },
+    {
+     "de": "unser / unsere",
+     "en": "our",
+     "pos": "pron",
+     "ex": "Unser Haus ist klein.",
+     "ex_en": "Our house is small."
+    },
+    {
+     "de": "euer / eure",
+     "en": "your (informal, several people)",
+     "pos": "pron",
+     "ex": "Wo wohnen eure Eltern?",
+     "ex_en": "Where do your parents live?"
+    },
+    {
+     "de": "mir",
+     "en": "(to) me (dative)",
+     "pos": "pron",
+     "ex": "Der Kaffee schmeckt mir gut.",
+     "ex_en": "I like the coffee."
+    },
+    {
+     "de": "mich",
+     "en": "me (accusative)",
+     "pos": "pron",
+     "ex": "Kannst du mich heute anrufen?",
+     "ex_en": "Can you call me today?"
+    },
+    {
+     "de": "dir",
+     "en": "(to) you (dative, informal)",
+     "pos": "pron",
+     "ex": "Wie geht es dir?",
+     "ex_en": "How are you?"
+    },
+    {
+     "de": "dich",
+     "en": "you (accusative, informal)",
+     "pos": "pron",
+     "ex": "Ich sehe dich morgen.",
+     "ex_en": "I'll see you tomorrow."
+    },
+    {
+     "de": "ihn",
+     "en": "him; it (accusative)",
+     "pos": "pron",
+     "ex": "Ich kenne ihn gut.",
+     "ex_en": "I know him well."
+    },
+    {
+     "de": "ihm",
+     "en": "(to) him (dative)",
+     "pos": "pron",
+     "ex": "Der Mantel gefällt ihm nicht.",
+     "ex_en": "He doesn't like the coat."
+    },
+    {
+     "de": "uns",
+     "en": "us; (to) us",
+     "pos": "pron",
+     "ex": "Besuchst du uns am Sonntag?",
+     "ex_en": "Will you visit us on Sunday?"
+    },
+    {
+     "de": "sehr",
+     "en": "very; very much",
+     "pos": "adv",
+     "ex": "Das Essen ist sehr gut.",
+     "ex_en": "The food is very good."
+    },
+    {
+     "de": "mehr",
+     "en": "more",
+     "pos": "adv",
+     "ex": "Ich möchte mehr Zeit für meine Familie.",
+     "ex_en": "I'd like more time for my family."
+    },
+    {
+     "de": "so",
+     "en": "so; like this",
+     "pos": "adv",
+     "ex": "Warum bist du heute so müde?",
+     "ex_en": "Why are you so tired today?"
+    },
+    {
+     "de": "zurück",
+     "en": "back",
+     "pos": "adv",
+     "ex": "Wann kommst du zurück?",
+     "ex_en": "When are you coming back?"
+    },
+    {
+     "de": "einmal",
+     "en": "once, one time",
+     "pos": "adv",
+     "ex": "Ich fahre einmal im Jahr nach Italien.",
+     "ex_en": "I go to Italy once a year."
+    },
+    {
+     "de": "zweimal",
+     "en": "twice",
+     "pos": "adv",
+     "ex": "Wir gehen zweimal pro Woche schwimmen.",
+     "ex_en": "We go swimming twice a week."
+    },
+    {
+     "de": "später",
+     "en": "later",
+     "pos": "adv",
+     "ex": "Ich rufe dich später an.",
+     "ex_en": "I'll call you later."
+    },
+    {
+     "de": "wirklich",
+     "en": "really, truly",
+     "pos": "adv",
+     "ex": "Das Buch ist wirklich interessant.",
+     "ex_en": "The book is really interesting."
+    },
+    {
+     "de": "vorne",
+     "en": "at the front",
+     "pos": "adv",
+     "ex": "Der Bus hält vorne an der Ecke.",
+     "ex_en": "The bus stops up ahead at the corner."
+    },
+    {
+     "de": "schlecht",
+     "en": "bad; badly",
+     "pos": "adj",
+     "ex": "Das Wetter ist heute schlecht.",
+     "ex_en": "The weather is bad today."
+    },
+    {
+     "de": "täglich",
+     "en": "daily, every day",
+     "pos": "adj",
+     "ex": "Ich lese täglich die Zeitung.",
+     "ex_en": "I read the newspaper every day."
+    },
+    {
+     "de": "nächster, nächste, nächstes",
+     "en": "next",
+     "pos": "adj",
+     "ex": "Der nächste Zug kommt um acht Uhr.",
+     "ex_en": "The next train comes at eight o'clock."
+    }
+   ]
+  },
+  {
+   "id": "a1-core-alltag",
+   "title": "Alltag: Nomen und Verben",
+   "title_en": "Everyday nouns and verbs",
+   "words": [
+    {
+     "de": "die Musik",
+     "en": "music",
+     "pos": "noun",
+     "ex": "Ich höre gern Musik.",
+     "ex_en": "I like listening to music.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Idee",
+     "en": "idea",
+     "pos": "noun",
+     "ex": "Das ist eine gute Idee!",
+     "ex_en": "That's a good idea!",
+     "plural": "die Ideen"
+    },
+    {
+     "de": "der Spaß",
+     "en": "fun; joke",
+     "pos": "noun",
+     "ex": "Der Kurs macht mir viel Spaß.",
+     "ex_en": "I really enjoy the course.",
+     "plural": "die Späße"
+    },
+    {
+     "de": "das Abendessen",
+     "en": "dinner, evening meal",
+     "pos": "noun",
+     "ex": "Das Abendessen ist um sieben Uhr.",
+     "ex_en": "Dinner is at seven o'clock.",
+     "plural": "die Abendessen"
+    },
+    {
+     "de": "die Übung",
+     "en": "exercise, practice",
+     "pos": "noun",
+     "ex": "Machen Sie bitte die Übung auf Seite zehn.",
+     "ex_en": "Please do the exercise on page ten.",
+     "plural": "die Übungen"
+    },
+    {
+     "de": "der Parkplatz",
+     "en": "parking space, car park",
+     "pos": "noun",
+     "ex": "Hier gibt es keinen Parkplatz.",
+     "ex_en": "There is no parking space here.",
+     "plural": "die Parkplätze"
+    },
+    {
+     "de": "der Zahnarzt / die Zahnärztin",
+     "en": "dentist",
+     "pos": "noun",
+     "ex": "Ich gehe morgen zum Zahnarzt.",
+     "ex_en": "I'm going to the dentist tomorrow.",
+     "plural": "die Zahnärzte / die Zahnärztinnen"
+    },
+    {
+     "de": "der Busfahrer / die Busfahrerin",
+     "en": "bus driver",
+     "pos": "noun",
+     "ex": "Mein Vater ist Busfahrer.",
+     "ex_en": "My father is a bus driver.",
+     "plural": "die Busfahrer / die Busfahrerinnen"
+    },
+    {
+     "de": "der Musiker / die Musikerin",
+     "en": "musician",
+     "pos": "noun",
+     "ex": "Meine Schwester ist Musikerin.",
+     "ex_en": "My sister is a musician.",
+     "plural": "die Musiker / die Musikerinnen"
+    },
+    {
+     "de": "das Rad",
+     "en": "bike; wheel",
+     "pos": "noun",
+     "ex": "Ich fahre mit dem Rad zur Arbeit.",
+     "ex_en": "I cycle to work.",
+     "plural": "die Räder"
+    },
+    {
+     "de": "die S-Bahn",
+     "en": "suburban train",
+     "pos": "noun",
+     "ex": "Die S-Bahn fährt alle zehn Minuten.",
+     "ex_en": "The suburban train runs every ten minutes.",
+     "plural": "die S-Bahnen"
+    },
+    {
+     "de": "die Fahrt",
+     "en": "journey, ride",
+     "pos": "noun",
+     "ex": "Die Fahrt nach Hamburg dauert zwei Stunden.",
+     "ex_en": "The journey to Hamburg takes two hours.",
+     "plural": "die Fahrten"
+    },
+    {
+     "de": "die Nähe",
+     "en": "nearness, vicinity",
+     "pos": "noun",
+     "ex": "Wohnst du hier in der Nähe?",
+     "ex_en": "Do you live near here?",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Haustür",
+     "en": "front door",
+     "pos": "noun",
+     "ex": "Die Haustür ist offen.",
+     "ex_en": "The front door is open.",
+     "plural": "die Haustüren"
+    },
+    {
+     "de": "der Spielplatz",
+     "en": "playground",
+     "pos": "noun",
+     "ex": "Die Kinder sind auf dem Spielplatz.",
+     "ex_en": "The children are at the playground.",
+     "plural": "die Spielplätze"
+    },
+    {
+     "de": "die Rückenschmerzen (Pl.)",
+     "en": "backache",
+     "pos": "noun",
+     "ex": "Ich habe heute Rückenschmerzen.",
+     "ex_en": "I have a backache today.",
+     "plural": "–"
+    },
+    {
+     "de": "die Bauchschmerzen (Pl.)",
+     "en": "stomach ache",
+     "pos": "noun",
+     "ex": "Das Kind hat Bauchschmerzen.",
+     "ex_en": "The child has a stomach ache.",
+     "plural": "–"
+    },
+    {
+     "de": "der Joghurt",
+     "en": "yoghurt",
+     "pos": "noun",
+     "ex": "Zum Frühstück esse ich einen Joghurt.",
+     "ex_en": "I have a yoghurt for breakfast.",
+     "plural": "die Joghurts"
+    },
+    {
+     "de": "die Sahne",
+     "en": "cream",
+     "pos": "noun",
+     "ex": "Möchten Sie den Kuchen mit Sahne?",
+     "ex_en": "Would you like the cake with cream?",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Erdbeere",
+     "en": "strawberry",
+     "pos": "noun",
+     "ex": "Die Erdbeeren sind heute sehr süß.",
+     "ex_en": "The strawberries are very sweet today.",
+     "plural": "die Erdbeeren"
+    },
+    {
+     "de": "die Gurke",
+     "en": "cucumber",
+     "pos": "noun",
+     "ex": "Ich brauche eine Gurke für den Salat.",
+     "ex_en": "I need a cucumber for the salad.",
+     "plural": "die Gurken"
+    },
+    {
+     "de": "die Kirsche",
+     "en": "cherry",
+     "pos": "noun",
+     "ex": "Ein Kilo Kirschen kostet fünf Euro.",
+     "ex_en": "A kilo of cherries costs five euros.",
+     "plural": "die Kirschen"
+    },
+    {
+     "de": "der Zentimeter",
+     "en": "centimetre",
+     "pos": "noun",
+     "ex": "Der Tisch ist achtzig Zentimeter breit.",
+     "ex_en": "The table is eighty centimetres wide.",
+     "plural": "die Zentimeter"
+    },
+    {
+     "de": "der Handschuh",
+     "en": "glove",
+     "pos": "noun",
+     "ex": "Es ist kalt, nimm deine Handschuhe mit!",
+     "ex_en": "It's cold, take your gloves!",
+     "plural": "die Handschuhe"
+    },
+    {
+     "de": "der Gürtel",
+     "en": "belt",
+     "pos": "noun",
+     "ex": "Der Gürtel passt gut zur Hose.",
+     "ex_en": "The belt goes well with the trousers.",
+     "plural": "die Gürtel"
+    },
+    {
+     "de": "hören",
+     "en": "to hear; to listen to",
+     "pos": "verb",
+     "ex": "Ich höre dich nicht gut.",
+     "ex_en": "I can't hear you well.",
+     "forms": "hört, hörte, hat gehört"
+    },
+    {
+     "de": "zahlen",
+     "en": "to pay",
+     "pos": "verb",
+     "ex": "Wir möchten bitte zahlen.",
+     "ex_en": "We'd like to pay, please.",
+     "forms": "zahlt, zahlte, hat gezahlt"
+    },
+    {
+     "de": "stimmen",
+     "en": "to be right, to be correct",
+     "pos": "verb",
+     "ex": "Die Adresse stimmt nicht.",
+     "ex_en": "The address isn't right.",
+     "forms": "stimmt, stimmte, hat gestimmt"
+    },
+    {
+     "de": "aufschreiben",
+     "en": "to write down; separable",
+     "pos": "verb",
+     "ex": "Schreiben Sie bitte Ihre Telefonnummer auf.",
+     "ex_en": "Please write down your phone number.",
+     "forms": "schreibt auf, schrieb auf, hat aufgeschrieben"
+    },
+    {
+     "de": "vorlesen",
+     "en": "to read aloud; separable",
+     "pos": "verb",
+     "ex": "Der Vater liest am Abend eine Geschichte vor.",
+     "ex_en": "The father reads a story aloud in the evening.",
+     "forms": "liest vor, las vor, hat vorgelesen"
+    },
+    {
+     "de": "anschauen",
+     "en": "to look at, to watch; separable",
+     "pos": "verb",
+     "ex": "Schau mal das Foto an!",
+     "ex_en": "Take a look at the photo!",
+     "forms": "schaut an, schaute an, hat angeschaut"
+    }
+   ]
+  }
+ ]
+}

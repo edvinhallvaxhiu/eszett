@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a1-05",
+ "title": "Auf dem Markt",
+ "setting_en": "It's Saturday morning at the farmers' market. You want to buy fruit, vegetables and cheese for the weekend.",
+ "role": "Herr Bauer, about 55, a friendly market trader, uses 'Sie'. Speaks in short, clear A1 sentences, names prices in euros, asks 'Sonst noch etwas?' after each item, and gives the total at the end.",
+ "opener": "Guten Morgen! Was möchten Sie?",
+ "beats": [
+  {
+   "partner": "Greets the learner and asks what they would like.",
+   "task": "Greet Herr Bauer and ask for a kilo of apples.",
+   "guide": "Good morning! I'd like a kilo of apples, please.",
+   "model": "Guten Morgen! Ich hätte gern ein Kilo Äpfel, bitte."
+  },
+  {
+   "partner": "Puts the apples in a bag, says they cost three euros and asks 'Sonst noch etwas?'.",
+   "task": "Ask how much the tomatoes cost.",
+   "guide": "Yes. How much are the tomatoes?",
+   "model": "Ja. Was kosten die Tomaten?"
+  },
+  {
+   "partner": "Says the tomatoes are very fresh and cost two euros fifty a kilo.",
+   "task": "Say you'll take two kilos.",
+   "guide": "Good, then I'll take two kilos.",
+   "model": "Gut, dann nehme ich zwei Kilo."
+  },
+  {
+   "partner": "Weighs the tomatoes, asks 'Sonst noch etwas?' and offers a fresh lettuce.",
+   "task": "Say no thanks, you don't need lettuce.",
+   "guide": "No thanks, I don't need any lettuce.",
+   "model": "Nein danke, ich brauche keinen Salat."
+  },
+  {
+   "partner": "Says 'Kein Problem' and waits.",
+   "task": "Ask how much the cheese costs.",
+   "guide": "How much is the cheese?",
+   "model": "Was kostet der Käse?"
+  },
+  {
+   "partner": "Says the cheese comes from the Alps and costs two euros per 100 grams.",
+   "task": "Ask for 200 grams of cheese.",
+   "guide": "I'd like 200 grams of cheese, please.",
+   "model": "Ich möchte 200 Gramm Käse, bitte."
+  },
+  {
+   "partner": "Cuts and wraps the cheese and asks 'Sonst noch etwas?'.",
+   "task": "Say that's everything.",
+   "guide": "No thanks, that's everything.",
+   "model": "Nein danke, das ist alles."
+  },
+  {
+   "partner": "Says 'Gut' and starts adding everything up.",
+   "task": "Ask how much it all comes to.",
+   "guide": "How much is that altogether?",
+   "model": "Wie viel macht das?"
+  },
+  {
+   "partner": "Gives the total in euros, takes the money and gives the change.",
+   "task": "Thank Herr Bauer and say goodbye.",
+   "guide": "Thank you, goodbye!",
+   "model": "Vielen Dank, auf Wiedersehen!"
+  }
+ ]
+}

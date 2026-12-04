@@ -1,0 +1,91 @@
+<!--card {"id": "wo-or-wohin", "title": "Wo or Wohin: dative or accusative", "level": "A2", "summary": "Two-way prepositions take the accusative for movement to a new place (Wohin?) and the dative for a position (Wo?).", "points": ["a2-01/wechselpraepositionen-wo-wohin"]} -->
+<style>
+  .wo-pic { display: block; width: 100%; max-width: 280px; height: auto; }
+  .wo-pic [data-t] { transition: opacity .25s; }
+  .wo-furniture { fill: none; stroke: var(--text-2); stroke-width: 3; stroke-linecap: round; }
+  .wo-floor { stroke: var(--border-strong); stroke-width: 1.5; }
+  .wo-label { font: 600 14px var(--sans); text-anchor: end; }
+  .wo-arrow { fill: none; stroke: var(--akk); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .wo-cup { transform: translate(40px, 40px); }
+  .wo-cup.there { transform: translate(190px, 71px); }
+  .wo-cup.slide { transition: transform .7s var(--ease); }
+  .wo-cup path, .wo-cup rect { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+  .ex .wo-case { border-radius: 4px; padding: 0 2px; font-weight: 400; transition: background .25s, color .25s; }
+  .ex .wo-case.on { font-weight: 650; }
+  .wo-case.akk.on { color: var(--akk); background: var(--akk-soft); }
+  .wo-case.dat.on { color: var(--dat); background: var(--dat-soft); }
+</style>
+<p class="ex-idea">With two-way prepositions like <span class="de">auf</span>, movement to a new place (<b class="c-akk">Wohin?</b>) takes the accusative, and a position (<b class="c-dat">Wo?</b>) takes the dative.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <svg class="wo-pic" viewBox="0 0 280 116" role="img" aria-label="A cup moves onto a table, labelled Wohin plus accusative. Then it stays on the table, labelled Wo plus dative.">
+      <line class="wo-floor" x1="0" y1="113" x2="280" y2="113"/>
+      <path class="wo-furniture" d="M130 73 H250 M144 73 V112 M236 73 V112"/>
+      <g class="wo-arrow" data-t="arrow">
+        <path stroke-dasharray="4 4" d="M64 33 L170 56"/>
+        <path d="M161.4 58.2 L170 56 L163 50.4"/>
+      </g>
+      <text class="wo-label c-akk" x="278" y="16" fill="currentColor" data-t="wohin">Wohin? + Akk</text>
+      <text class="wo-label c-dat" x="278" y="16" fill="currentColor" data-t="wo">Wo? + Dat</text>
+      <g class="wo-cup" id="wo-cup">
+        <path d="M11 -19 h4 a5 5 0 0 1 0 12 h-4"/>
+        <rect x="-11" y="-24" width="22" height="24" rx="3"/>
+      </g>
+    </svg>
+    <div class="ex-ex">
+      <span class="de" data-say="Ich stelle die Tasse auf den Tisch.">Ich stelle die Tasse auf <b class="wo-case akk" data-t="den">den</b> Tisch.</span>
+      <span class="en">I'm putting the cup on the table.</span>
+    </div>
+    <div class="ex-ex" data-t="second">
+      <span class="de" data-say="Die Tasse steht auf dem Tisch.">Die Tasse steht auf <b class="wo-case dat" data-t="dem">dem</b> Tisch.</span>
+      <span class="en">The cup is on the table.</span>
+    </div>
+  </div>
+  <div class="ex-step">You are holding a cup, and the table is your goal.</div>
+  <div class="ex-step" data-show="arrow wohin" data-on="den">It moves to a new place, so ask <b>Wohin?</b> (where to?). Accusative: <span class="de">den</span>.</div>
+  <div class="ex-step" data-hide="arrow wohin" data-show="wo second" data-on="den dem">Now it stays there, so ask <b>Wo?</b> (where?). Dative: <span class="de">dem</span>.</div>
+</div>
+<div class="ex-list">
+  <div class="ex-ex"><span class="de" data-say="Der Hund läuft in die Küche.">Der Hund läuft in <b class="c-akk">die</b> Küche.</span><span class="en">The dog runs into the kitchen.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Der Hund schläft in der Küche.">Der Hund schläft in <b class="c-dat">der</b> Küche.</span><span class="en">The dog is sleeping in the kitchen.</span></div>
+</div>
+<p class="ex-pitfall">Moving around inside one place is still <b>Wo?</b> <span class="de" data-say="Wir schwimmen im See.">Wir schwimmen <b class="c-dat">im</b> (in dem) See.</span> <span class="en">We're swimming in the lake.</span> Also, <span class="de">ankommen</span> is always <b>Wo?</b> <span class="de" data-say="Ich komme am Bahnhof an.">Ich komme <b class="c-dat">am</b> (an dem) Bahnhof an.</span> <span class="en">I arrive at the station.</span></p>
+<div class="ex-try">
+  <h3>Try it with der Stuhl: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">I'm putting the bottle under the chair.</span><span class="ex-a de">Ich stelle die Flasche unter den Stuhl.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">The bottle is under the chair.</span><span class="ex-a de">Die Flasche steht unter dem Stuhl.</span></button>
+</div>
+<script>
+  (() => {
+    const box = document.querySelector(".ex-steps"), cup = document.getElementById("wo-cup");
+    let last = 0;
+    box.addEventListener("ex:step", (e) => {
+      const i = e.detail.index;
+      cup.classList.toggle("slide", i > last && !Ex.reduced());
+      cup.classList.toggle("there", i > 0);
+      last = i;
+    });
+  })();
+</script>
+<!--exercises [
+{"type": "gap", "prompt": "Die Schuhe stehen auf ___ Boden.", "answers": ["dem"], "en": "The shoes are on the floor.", "explain": "They just stand there, so Wo? and dative: der Boden becomes dem Boden."},
+{"type": "gap", "prompt": "Ich stelle die Schuhe auf ___ Boden.", "answers": ["den"], "en": "I'm putting the shoes on the floor.", "explain": "They move to a new place, so Wohin? and accusative: der Boden becomes den Boden."},
+{"type": "choice", "prompt": "Wo ist die Milch? – Sie steht ___ Kühlschrank.", "options": ["im", "in den", "ins"], "answer": 0, "explain": "Wo? asks for a position, so dative: in dem Kühlschrank, short im."},
+{"type": "choice", "prompt": "Wohin fährst du? – Ich fahre ___ Stadt.", "options": ["in der", "in die", "im"], "answer": 1, "explain": "Wohin? asks for a destination, so accusative. Die Stadt stays die."},
+{"type": "gap", "prompt": "Wir gehen heute Abend ___ Kino. (in)", "answers": ["ins", "in das"], "en": "We're going to the cinema this evening.", "explain": "Wohin? with das Kino: in das, usually said as ins."},
+{"type": "gap", "prompt": "Im Sommer fahren wir ___ Meer. (an)", "answers": ["ans", "an das"], "en": "In summer we go to the seaside.", "explain": "Wohin? with das Meer: an das, usually said as ans."},
+{"type": "choice", "prompt": "Which sentence shows movement to a new place?", "options": ["Das Fahrrad steht vor dem Haus.", "Ich stelle das Fahrrad vor das Haus.", "Das Fahrrad ist vor dem Haus."], "answer": 1, "explain": "Only stellen moves the bike to a new place, so vor takes the accusative: vor das Haus. The other two give its position."},
+{"type": "gap", "prompt": "Der Schlüssel ist in ___ Tasche. (mein)", "answers": ["meiner"], "en": "The key is in my bag.", "explain": "Wo? and die Tasche: the dative of meine is meiner."},
+{"type": "gap", "prompt": "Ich lege den Schlüssel in ___ Tasche. (mein)", "answers": ["meine"], "en": "I'm putting the key in my bag.", "explain": "Wohin? and die Tasche: the accusative stays meine."},
+{"type": "order", "words": ["Haus", "steht", "Das", "dem", ".", "Auto", "hinter"], "answers": ["Das Auto steht hinter dem Haus.", "Hinter dem Haus steht das Auto.", "Das Haus steht hinter dem Auto.", "Hinter dem Auto steht das Haus."]},
+{"type": "order", "words": ["Fenster", "den", "neben", "Wir", ".", "das", "Tisch", "stellen"], "answers": ["Wir stellen den Tisch neben das Fenster.", "Den Tisch stellen wir neben das Fenster.", "Neben das Fenster stellen wir den Tisch.", "Wir stellen das Fenster neben den Tisch.", "Das Fenster stellen wir neben den Tisch.", "Neben den Tisch stellen wir das Fenster."]},
+{"type": "gap", "prompt": "Ich lege die Zeitung auf ___ Sofa. Jetzt liegt sie auf ___ Sofa.", "answers": ["das | dem"], "en": "I'm putting the newspaper on the sofa. Now it's lying on the sofa.", "explain": "First it moves there (accusative: das), then it stays there (dative: dem)."},
+{"type": "transform", "prompt": "Change from Wohin? to Wo?: Ich lege das Handy auf das Bett. → Das Handy liegt …", "answers": ["Das Handy liegt auf dem Bett.", "auf dem Bett"], "explain": "Liegen gives a position, so das Bett becomes dem Bett."},
+{"type": "transform", "prompt": "Change from Wo? to Wohin?: Die Kinder sind im Bett. → Die Kinder gehen …", "answers": ["Die Kinder gehen ins Bett.", "Die Kinder gehen in das Bett.", "ins Bett", "in das Bett"], "explain": "Gehen here means moving to a new place, so in dem (im) becomes in das (ins)."},
+{"type": "transform", "prompt": "Answer the question with 'hinter / die Tür': Wohin stellst du den Karton?", "answers": ["Ich stelle den Karton hinter die Tür.", "Ich stelle ihn hinter die Tür.", "Den Karton stelle ich hinter die Tür.", "Hinter die Tür stelle ich den Karton.", "Hinter die Tür stelle ich ihn.", "Den stelle ich hinter die Tür.", "Hinter die Tür."], "explain": "Wohin? asks for a destination, so accusative: die Tür stays die."},
+{"type": "translate", "prompt": "The bag is next to the door.", "answers": ["Die Tasche ist neben der Tür.", "Die Tasche steht neben der Tür.", "Die Tasche liegt neben der Tür.", "Neben der Tür ist die Tasche.", "Neben der Tür steht die Tasche.", "Neben der Tür liegt die Tasche.", "Die Tüte ist neben der Tür.", "Die Tüte steht neben der Tür.", "Die Tüte liegt neben der Tür.", "Neben der Tür ist die Tüte.", "Neben der Tür steht die Tüte.", "Neben der Tür liegt die Tüte."], "explain": "A position, so dative: die Tür becomes der Tür."},
+{"type": "translate", "prompt": "She's putting the bottles in the fridge.", "answers": ["Sie stellt die Flaschen in den Kühlschrank.", "Sie legt die Flaschen in den Kühlschrank.", "Die Flaschen stellt sie in den Kühlschrank.", "Die Flaschen legt sie in den Kühlschrank.", "In den Kühlschrank stellt sie die Flaschen.", "In den Kühlschrank legt sie die Flaschen.", "Sie packt die Flaschen in den Kühlschrank.", "Die Flaschen packt sie in den Kühlschrank.", "In den Kühlschrank packt sie die Flaschen.", "Sie tut die Flaschen in den Kühlschrank.", "Die Flaschen tut sie in den Kühlschrank.", "In den Kühlschrank tut sie die Flaschen."], "explain": "The bottles move to a new place, so accusative: der Kühlschrank becomes den Kühlschrank."},
+{"type": "choice", "prompt": "Wir tanzen ___ Wohnzimmer. (We're dancing around in the living room.)", "options": ["ins", "in den", "im"], "answer": 2, "explain": "They move, but only inside the room. That is no new place, so Wo? and dative: im Wohnzimmer."},
+{"type": "choice", "prompt": "Wir kommen um acht Uhr ___ Flughafen an.", "options": ["an den", "am", "ans"], "answer": 1, "explain": "Ankommen always takes Wo? and the dative: an dem Flughafen, short am."},
+{"type": "translate", "prompt": "We're going for a walk in the forest.", "answers": ["Wir gehen im Wald spazieren.", "Im Wald gehen wir spazieren.", "Wir spazieren im Wald.", "Im Wald spazieren wir.", "Wir machen einen Spaziergang im Wald.", "Wir machen im Wald einen Spaziergang.", "Im Wald machen wir einen Spaziergang."], "explain": "The walk stays inside the forest, so it is Wo? and dative: im Wald."}
+] -->

@@ -1,0 +1,70 @@
+/* Playground writing cards (write.js): email, form, forum post, picture story, register change. */
+.wr-task { display: grid; gap: 12px; }
+.wr-task > p, .wr-done > p { margin: 0; }
+.wr-situation { margin: 0; color: var(--text); line-height: 1.5; }
+
+/* the message being answered or rewritten */
+.wr-mail { display: grid; gap: 4px; padding: 12px; border-radius: var(--r-ctl); background: var(--surface-2); }
+.wr-mail-body { line-height: 1.6; white-space: normal; }
+
+.wr-tip { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; padding: 8px 12px; border-radius: var(--r-ctl);
+  background: var(--surface-2); color: var(--text-2); line-height: 1.5; }
+
+/* pictures, numbered, in story order */
+.wr-pics { display: flex; flex-wrap: wrap; gap: 10px; }
+.wr-pic { position: relative; flex: 1 1 160px; max-width: calc(50% - 5px); min-width: 140px; }
+.wr-pics:has(.wr-pic:nth-child(3)) .wr-pic { max-width: calc(33.333% - 7px); }
+.wr-pics:has(.wr-pic:nth-child(4)) .wr-pic { max-width: calc(50% - 5px); }
+.wr-pic .pg-fig { margin: 0; }
+.wr-pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-ctl); display: block; }
+.wr-num { position: absolute; top: 6px; left: 6px; z-index: 1; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; font-size: var(--fs-caption); font-weight: 600; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong); }
+@media (max-width: 560px) { .wr-pic, .wr-pics:has(.wr-pic:nth-child(3)) .wr-pic { max-width: none; flex-basis: 100%; } }
+
+/* the writing pad */
+.wr-pad { display: grid; gap: 8px; }
+.wr-points { display: grid; gap: 4px; }
+.wr-point { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; line-height: 1.35; }
+.wr-point input { margin: 2px 0 0; }
+.wr-point input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
+.wr-text-in { min-height: 160px; resize: none; overflow: hidden; line-height: 1.6; }  /* (the field itself is the shared .free-in) */
+.wr-text-in[readonly] { color: var(--text-2); background: var(--surface); }
+.wr-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wr-count { color: var(--muted); font-variant-numeric: tabular-nums; }
+.wr-count.ok { color: var(--ok); font-weight: 600; }
+.wr-timer { margin-left: auto; }
+
+/* done: what they wrote */
+.wr-done { display: grid; gap: 4px; }
+.wr-written { padding: 12px; border-radius: var(--r-ctl); background: var(--surface-2); line-height: 1.6; }
+
+/* the form */
+.wr-doc { padding: 12px; border-radius: var(--r-ctl); background: var(--surface-2); line-height: 1.6; }
+.wr-form { display: grid; gap: 8px; }
+.wr-field { display: grid; grid-template-columns: minmax(120px, 1fr) 2fr; gap: 12px; align-items: center; }
+.wr-flabel { color: var(--text-2); font-size: var(--fs-body); }
+.wr-fval { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.wr-fval svg { width: var(--icon); height: var(--icon); flex: none; }
+.wr-field.is-right .wr-fval svg { color: var(--ok); }
+.wr-field.is-wrong .wr-fval svg { color: var(--danger); }
+.wr-form > .wr-bar { margin-top: 2px; }
+@media (max-width: 560px) { .wr-field { grid-template-columns: 1fr; gap: 4px; } }
+
+/* translation: an English part, the learner's German under it */
+.tr-gloss summary { cursor: pointer; color: var(--text-2); }
+.tr-gloss dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 16px; margin: 8px 0 0; }
+.tr-gloss dl > div { display: flex; gap: 8px; font-size: var(--fs-body); }
+.tr-gloss dt { color: var(--muted); }
+.tr-gloss dd { margin: 0; }
+.tr-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: tr; }
+.tr-part { counter-increment: tr; display: grid; gap: 4px; }
+.tr-part > label { display: grid; gap: 8px; }
+.tr-en { color: var(--text-2); line-height: 1.5; }
+.tr-en::before { content: counter(tr) "  "; color: var(--muted); font-size: var(--fs-caption); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tr-in { min-height: var(--ctl-lg); resize: none; overflow: hidden; padding-block: 7px; line-height: 1.5; }  /* (the shared .free-in; one line of it is 40px) */
+.tr-in[readonly] { color: var(--text-2); background: var(--surface); }
+.tr-mine { display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+.tr-mine svg { width: var(--icon); height: var(--icon); flex: none; margin-top: 3px; }
+.tr-part.is-right .tr-mine svg { color: var(--ok); }
+.tr-part.is-wrong .tr-mine svg { color: var(--danger); }

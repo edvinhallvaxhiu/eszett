@@ -1,0 +1,83 @@
+<!--card {"id": "dative-articles", "title": "Dative articles: dem, der, dem, den", "level": "A1", "summary": "In the dative every article changes: der and das become dem, die becomes der, and plural die becomes den.", "points": ["a1-08/dativ-praepositionen"]} -->
+<style>
+  .da-stage { gap: 5px; }
+  .da-row { display: grid; grid-template-columns: 4.2rem 2.6rem 3rem auto; justify-content: start; align-items: center; gap: 6px; }
+  .da-kind { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .da-row .ex-tok { padding: 3px 8px; font-size: 16px; justify-content: center; }
+  .da-art { display: inline-grid; justify-items: center; }
+  .da-art > span { grid-area: 1 / 1; transition: opacity .25s; }
+  .da-new { color: var(--dat); font-weight: 650; }
+</style>
+<p class="ex-idea">In the dative <b>every</b> article changes: <span class="de c-dat">dem, der, dem, den</span>.</p>
+<div class="ex-steps">
+  <div class="ex-stage da-stage">
+    <div class="da-row">
+      <span class="da-kind">masculine</span>
+      <span class="ex-tok" data-t="mit1">mit</span>
+      <span class="ex-tok" data-t="a1"><span class="da-art"><span data-t="der1">der</span><span class="da-new" data-t="dem1">dem</span></span></span>
+      <span class="ex-tok" data-t="n1">Mann</span>
+    </div>
+    <div class="da-row">
+      <span class="da-kind">neuter</span>
+      <span class="ex-tok" data-t="mit2">mit</span>
+      <span class="ex-tok" data-t="a2"><span class="da-art"><span data-t="das2">das</span><span class="da-new" data-t="dem2">dem</span></span></span>
+      <span class="ex-tok" data-t="n2">Kind</span>
+    </div>
+    <div class="da-row">
+      <span class="da-kind">feminine</span>
+      <span class="ex-tok" data-t="mit3">mit</span>
+      <span class="ex-tok" data-t="a3"><span class="da-art"><span data-t="die3">die</span><span class="da-new" data-t="der3">der</span></span></span>
+      <span class="ex-tok" data-t="n3">Frau</span>
+    </div>
+    <div class="da-row">
+      <span class="da-kind">plural</span>
+      <span class="ex-tok" data-t="mit4">mit</span>
+      <span class="ex-tok" data-t="a4"><span class="da-art"><span data-t="die4">die</span><span class="da-new" data-t="den4">den</span></span></span>
+      <span class="ex-tok" data-t="n4">Leute<span class="ex-end c-dat" data-t="end4">n</span></span>
+    </div>
+  </div>
+  <div class="ex-step">Four nouns with their usual articles, the form in a dictionary.</div>
+  <div class="ex-step" data-show="mit1 dem1 mit2 dem2" data-hide="der1 das2" data-on="a1 a2"><span class="de">mit</span> always takes the dative. Masculine and neuter both become <span class="de c-dat">dem</span>.</div>
+  <div class="ex-step" data-show="mit3 der3" data-hide="die3" data-on="a3">Feminine <span class="de">die</span> becomes <span class="de c-dat">der</span>.</div>
+  <div class="ex-step" data-show="mit4 den4 end4" data-hide="die4" data-on="a4 n4">Plural <span class="de">die</span> becomes <span class="de c-dat">den</span>, and the noun adds <b>-n</b> if it can.</div>
+</div>
+<div class="ex-table-wrap"><table class="ex-table">
+  <thead><tr><th></th><th>m</th><th>f</th><th>n</th><th>pl</th></tr></thead>
+  <tbody>
+    <tr><td>the</td><td class="de c-dat">dem</td><td class="de c-dat">der</td><td class="de c-dat">dem</td><td class="de c-dat">den</td></tr>
+    <tr><td>a</td><td class="de c-dat">einem</td><td class="de c-dat">einer</td><td class="de c-dat">einem</td><td>–</td></tr>
+    <tr><td>no</td><td class="de c-dat">keinem</td><td class="de c-dat">keiner</td><td class="de c-dat">keinem</td><td class="de c-dat">keinen</td></tr>
+  </tbody>
+</table></div>
+<div class="ex-list">
+  <div class="ex-ex"><span class="de" data-say="Sie wohnt bei einer Freundin.">Sie wohnt bei <b class="c-dat">einer</b> Freundin.</span><span class="en">She's living at a friend's. (die Freundin)</span></div>
+  <div class="ex-ex"><span class="de" data-say="Ich fahre mit dem Zug.">Ich fahre mit <b class="c-dat">dem</b> Zug.</span><span class="en">I'm going by train. (der Zug)</span></div>
+</div>
+<p class="ex-pitfall">After <span class="de">mit</span>, <span class="de">der</span> is feminine: <span class="de">mit der Lehrerin</span>. For masculine nouns, the form is <span class="de">dem</span>: <span class="de">mit dem Lehrer</span>.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">with the dog (der Hund)</span><span class="ex-a de">mit dem Hund</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">with a cat (die Katze)</span><span class="ex-a de">mit einer Katze</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Ich komme mit ___ Freund. (der Freund)", "answers": ["dem"], "en": "I'm coming with the friend."},
+{"type": "gap", "prompt": "Anna spricht mit ___ Ärztin. (die Ärztin)", "answers": ["der"], "en": "Anna is talking to the doctor."},
+{"type": "gap", "prompt": "Wir fahren mit ___ Taxi. (das Taxi)", "answers": ["dem"], "en": "We're going by taxi."},
+{"type": "gap", "prompt": "Ich warte in ___ Küche. (die Küche)", "answers": ["der"], "en": "I'm waiting in the kitchen."},
+{"type": "gap", "prompt": "Das Kind spielt mit ___ Ball. (ein Ball)", "answers": ["einem"], "en": "The child is playing with a ball."},
+{"type": "gap", "prompt": "Er wohnt bei ___ Familie. (eine Familie)", "answers": ["einer"], "en": "He lives with a family."},
+{"type": "gap", "prompt": "Wir sprechen mit ___ Männern. (die Männer)", "answers": ["den"], "en": "We're talking to the men."},
+{"type": "gap", "prompt": "Das Geschenk ist von ___ Eltern. (die Eltern)", "answers": ["den"], "en": "The present is from the parents."},
+{"type": "gap", "prompt": "Wir fahren mit ___ Auto. (ein Auto)", "answers": ["einem"], "en": "We're going in a car."},
+{"type": "gap", "prompt": "Der Tee ist in ___ Tasse. (die Tasse)", "answers": ["der"], "en": "The tea is in the cup."},
+{"type": "choice", "prompt": "Tom kommt mit … Bus. (der Bus)", "options": ["der", "den", "dem", "die"], "answer": 2, "explain": "*der Bus* is masculine, so after *mit* it's *dem*."},
+{"type": "choice", "prompt": "Sie kommt von … Arbeit. (die Arbeit)", "options": ["die", "der", "dem"], "answer": 1, "explain": "Feminine *die* becomes *der* in the dative."},
+{"type": "choice", "prompt": "Er spricht mit … Frauen. (die Frauen)", "options": ["die", "der", "den"], "answer": 2, "explain": "In the dative plural the article is *den*. *Frauen* already ends in -n."},
+{"type": "choice", "prompt": "Which is right? (die Freundin)", "options": ["bei dem Freundin", "bei der Freundin", "bei die Freundin"], "answer": 1},
+{"type": "order", "words": ["Wir", "sprechen", "mit", "der", "Chefin", "."], "answers": ["Wir sprechen mit der Chefin."], "en": "We're talking to the boss."},
+{"type": "order", "words": ["Tom", "wohnt", "bei", "einem", "Freund", "."], "answers": ["Tom wohnt bei einem Freund."], "en": "Tom is living at a friend's."},
+{"type": "transform", "prompt": "Put it after mit: das Haus", "answers": ["mit dem Haus"]},
+{"type": "transform", "prompt": "Put it after mit: die Kinder", "answers": ["mit den Kindern"]},
+{"type": "translate", "prompt": "with a (female) friend", "answers": ["mit einer Freundin"]},
+{"type": "translate", "prompt": "I'm talking to the teacher. (der Lehrer)", "answers": ["Ich spreche mit dem Lehrer.", "Ich rede mit dem Lehrer."]}
+] -->

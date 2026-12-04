@@ -1,0 +1,60 @@
+<!--card {"id": "verb-second", "title": "Verb second: the verb stays in position 2", "level": "A1", "summary": "In a statement the conjugated verb is always in position 2. If something else comes first, the subject moves behind the verb.", "points": ["a1-02/verbposition-v2-v1"]} -->
+<style>
+  .v2-slots { display: flex; gap: 4px; }
+  .v2-slots span { width: 62px; text-align: center; font-size: 11px; color: var(--muted); }
+  .v2-slots span + span { width: 68px; color: var(--accent); font-weight: 600; }
+  .v2 { gap: 4px; }
+  .v2 .ex-tok { padding: 5px 6px; }
+  /* The first two slots have one fixed width, so the verb keeps its exact place whichever word is in front of it. */
+  .v2 .ex-tok:nth-child(-n+2) { width: 62px; justify-content: center; }
+  .v2 .ex-tok:nth-child(2) { width: 68px; }
+  /* A word is capitalised when it stands first, and only then. */
+  .v2 .ex-tok:first-child .w::first-letter { text-transform: uppercase; }
+</style>
+<p class="ex-idea">In a statement the conjugated verb is always in position 2. If something else comes first, the subject moves behind the verb.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <div class="v2-slots" aria-hidden="true"><span>Position 1</span><span>Position 2</span></div>
+    <div class="ex-sentence v2">
+      <span class="ex-tok" data-t="ich"><span class="w">ich</span></span>
+      <span class="ex-tok verb" data-t="lerne"><span class="w">lerne</span></span>
+      <span class="ex-tok" data-t="heute"><span class="w">heute</span></span>
+    </div>
+  </div>
+  <div class="ex-step" data-order="ich lerne heute" data-on="ich lerne"><span class="de" data-say="Ich lerne heute.">Ich lerne heute.</span> <span class="en">I'm studying today.</span><br>The subject is first and the verb is second.</div>
+  <div class="ex-step" data-order="heute lerne ich" data-on="heute lerne">Now <span class="de">heute</span> (today) goes first. Look at the verb: it stays in position 2.</div>
+  <div class="ex-step" data-on="lerne ich"><span class="de" data-say="Heute lerne ich.">Heute lerne ich.</span> <span class="en">Today I'm studying.</span><br>The subject <span class="de">ich</span> is now right behind the verb.</div>
+</div>
+<div class="ex-list">
+  <div class="ex-ex"><span class="de" data-say="Morgen spiele ich Tennis.">Morgen <b>spiele</b> ich Tennis.</span><span class="en">Tomorrow I'm playing tennis.</span></div>
+  <div class="ex-ex"><span class="de" data-say="In Wien wohnt meine Schwester.">In Wien <b>wohnt</b> meine Schwester.</span><span class="en">My sister lives in Vienna. "In Wien" counts as one position.</span></div>
+</div>
+<p class="ex-pitfall">English keeps the subject before the verb: "Today I study". In German, <s class="de">Heute ich lerne</s> is wrong, because the verb must be second.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">Today Anna is cooking. (start with <b>Heute</b>)</span><span class="ex-a de">Heute kocht Anna.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">Tomorrow I'm working in Hamburg. (start with <b>Morgen</b>)</span><span class="ex-a de">Morgen arbeite ich in Hamburg.</span></button>
+</div>
+
+<!--exercises [
+  {"type": "choice", "prompt": "Which sentence has the verb in the right place?", "options": ["Heute ich trinke Kaffee.", "Heute trinke ich Kaffee.", "Heute Kaffee ich trinke."], "answer": 1, "explain": "*Heute* takes position 1, so the verb comes second and *ich* follows it."},
+  {"type": "choice", "prompt": "Complete the sentence: Jetzt ___", "options": ["ich höre Musik.", "Musik ich höre.", "höre ich Musik."], "answer": 2, "explain": "*Jetzt* is in position 1, so the next thing must be the verb."},
+  {"type": "choice", "prompt": "How many positions does \"In Zürich\" fill in: In Zürich wohnt Maria.", "options": ["one", "two"], "answer": 0, "explain": "A group of words that belongs together counts as one position, so *wohnt* is still second."},
+  {"type": "gap", "prompt": "Heute ___ Lena Tee. (trinken)", "answers": ["trinkt"], "en": "Lena is drinking tea today."},
+  {"type": "gap", "prompt": "Morgen ___ Jonas Fußball. (spielen)", "answers": ["spielt"], "en": "Jonas is playing football tomorrow."},
+  {"type": "gap", "prompt": "Jetzt ___ du Musik. (hören)", "answers": ["hörst"], "en": "Now you're listening to music."},
+  {"type": "gap", "prompt": "Morgen ___ ___ Deutsch. (ihr, lernen)", "answers": ["lernt | ihr"], "en": "Tomorrow you (plural) are learning German.", "explain": "The verb comes second and the subject goes right behind it."},
+  {"type": "gap", "prompt": "Am Montag ___ ___ in Bonn. (er, arbeiten)", "answers": ["arbeitet | er"], "en": "He's working in Bonn on Monday.", "explain": "*Am Montag* is one position, so the verb comes next, then the subject."},
+  {"type": "order", "words": ["kocht", "morgen", "Anna", "."], "answers": ["Morgen kocht Anna.", "Anna kocht morgen."]},
+  {"type": "order", "words": ["Gitarre", "ich", "heute", "spiele", "."], "answers": ["Heute spiele ich Gitarre.", "Ich spiele heute Gitarre.", "Gitarre spiele ich heute."]},
+  {"type": "order", "words": ["Peter", "Freitag", "arbeitet", "am", "."], "answers": ["Am Freitag arbeitet Peter.", "Peter arbeitet am Freitag."]},
+  {"type": "order", "words": ["Eltern", "Graz", "wohnen", "In", "meine", "."], "answers": ["In Graz wohnen meine Eltern.", "Meine Eltern wohnen in Graz."], "explain": "*In Graz* and *meine Eltern* are one position each, so *wohnen* is second either way."},
+  {"type": "transform", "prompt": "Start with 'Hier': Tom arbeitet.", "answers": ["Hier arbeitet Tom."]},
+  {"type": "transform", "prompt": "Start with 'Heute': Ich höre Musik.", "answers": ["Heute höre ich Musik."]},
+  {"type": "transform", "prompt": "Start with 'Morgen': Wir kochen Suppe.", "answers": ["Morgen kochen wir Suppe."]},
+  {"type": "transform", "prompt": "Start with 'In Salzburg': Meine Freundin studiert in Salzburg.", "answers": ["In Salzburg studiert meine Freundin."]},
+  {"type": "transform", "prompt": "Start with 'Am Sonntag': Meine Schwester spielt im Park.", "answers": ["Am Sonntag spielt meine Schwester im Park."]},
+  {"type": "translate", "prompt": "Today we're drinking coffee. (start with 'today')", "answers": ["Heute trinken wir Kaffee."]},
+  {"type": "translate", "prompt": "Tomorrow my brother is working. (start with 'tomorrow')", "answers": ["Morgen arbeitet mein Bruder."]},
+  {"type": "translate", "prompt": "In Munich Sara is studying German. (start with 'in Munich')", "answers": ["In München studiert Sara Deutsch.", "In München lernt Sara Deutsch."]}
+] -->

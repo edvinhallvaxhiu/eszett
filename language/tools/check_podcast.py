@@ -1,0 +1,119 @@
+"""Check the podcast course (language/content/podcast.json; deutsch.py podcast, podcast_for, "podcast/listened") against
+throwaway progress folders: the catalogue itself (three seasons of 40 lessons, ids unique and in order, every unit a
+lesson goes with in the syllabus, a link and a topic on each); a lesson ticked as heard is kept in that learner's
+state.json with its time counted as input on the day, ticked again replaces the time, taken back takes the time off
+again; minutes 0 (heard before) counts nothing; an unknown lesson is a 404; a unit's payload carries its own lessons
+only, with the ones heard; another learner's ticks are their own; and the shared catalogue file is never written.
+
+Run: python3 language/tools/check_podcast.py
+"""
+
+import hashlib
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "app"))
+os.environ.setdefault("DEUTSCH_MIND_WORKER", "0")  # (no Learner Mind worker on a throwaway folder: it calls Claude)
+
+import deutsch  # noqa: E402
+
+failed = 0
+
+
+def check(name, ok, detail=""):
+    global failed
+    print(f"{'ok  ' if ok else 'FAIL'}  {name}{f' ({detail})' if detail and not ok else ''}")
+    failed += 0 if ok else 1
+
+
+class Hub:
+    def publish(self, *a, **k):
+        pass
+
+
+class NoSTT:
+    def status(self):
+        return {"state": "off"}
+
+    def start(self):
+        pass
+
+    def shutdown(self):
+        pass
+
+
+def learner(tmp, pid):
+    return deutsch.DeutschAPI(ROOT / "content", Hub(), prog=Path(tmp) / pid, stt=NoSTT(), profile={"id": pid, "name": pid})
+
+
+def minutes(de):
+    return round(sum(d.get("input", 0) for d in de.state()["time"].values()), 2)
+
+
+def main():
+    src = ROOT / "content" / "podcast.json"
+    before = hashlib.sha256(src.read_bytes()).hexdigest()
+    with tempfile.TemporaryDirectory() as tmp:
+        de, other = learner(tmp, "a"), learner(tmp, "b")
+        try:
+            code, pod = de.get("podcast", {})
+            lessons = [x for s in pod["seasons"] for x in s["lessons"]]
+            check("the catalogue: three seasons of 40 lessons", code == 200 and [len(s["lessons"]) for s in pod["seasons"]] == [40, 40, 40])
+            check("a season under another name in podcast apps says so, on itself and on its lessons",
+                  all(x.get("show") == s.get("show") for s in pod["seasons"] for x in s["lessons"]) and pod["seasons"][2].get("show"))
+            check("ids unique, in order, season and number in them",
+                  [x["id"] for x in lessons] == [f"s{s['n']}-{i:02d}" for s in pod["seasons"] for i in range(1, 41)]
+                  and all(x["season"] == s["n"] and x["n"] == i for s in pod["seasons"] for i, x in enumerate(s["lessons"], 1)))
+            bad = [x["id"] for x in lessons if not x["units"] or any(u not in de.meta for u in x["units"]) or len(set(x["units"])) != len(x["units"])]
+            check("every lesson goes with units of the syllabus", not bad, bad)
+            bad = [x["id"] for x in lessons if not x["url"].startswith("https://") or not x["title"].strip() or not x.get("topic", "x").strip() or not 0 < x["minutes"] <= 240]
+            check("a link, a topic and minutes on each", not bad, bad)
+            check("the units named come with number, level and title", set(pod["units"]) == {u for x in lessons for u in x["units"]}
+                  and all(set(v) == {"n", "level", "title"} for v in pod["units"].values()))
+            check("nothing heard at the start", pod["listened"] == {} and minutes(de) == 0)
+
+            x, y = lessons[0], lessons[45]
+            code, r = de.post("podcast/listened", {"id": x["id"]})
+            rec = r["listened"].get(x["id"]) or {}
+            check("ticked: kept with its time, counted as input today", code == 200 and rec.get("minutes") == x["minutes"]
+                  and rec.get("day") == deutsch._today() and minutes(de) == x["minutes"] and de.state()["podcast"].keys() == {x["id"]})
+            de.post("podcast/listened", {"id": x["id"], "minutes": 35})
+            check("ticked again: the time replaced, not added", minutes(de) == 35 and de.state()["podcast"][x["id"]]["minutes"] == 35)
+            code, r = de.post("podcast/listened", {"id": y["id"], "minutes": 0})
+            check("heard before (minutes 0): ticked, no time", code == 200 and r["listened"][y["id"]]["minutes"] == 0 and minutes(de) == 35)
+            check("GET podcast shows both", set(de.get("podcast", {})[1]["listened"]) == {x["id"], y["id"]})
+
+            uid = x["units"][0]
+            up = de.get(f"unit/{uid}", {})[1]["podcast"]
+            check("a unit's payload: its own lessons only, the heard ones marked",
+                  up["lessons"] and all(uid in l["units"] for l in up["lessons"]) and x["id"] in up["listened"]
+                  and len(up["lessons"]) == sum(1 for l in lessons if uid in l["units"]) and set(up["listened"]) <= {l["id"] for l in up["lessons"]})
+
+            check("another learner: nothing heard", other.get("podcast", {})[1]["listened"] == {} and minutes(other) == 0)
+            check("an unknown lesson: 404, nothing kept", de.post("podcast/listened", {"id": "s9-99"})[0] == 404 and len(de.state()["podcast"]) == 2)
+
+            rows = [r for r in de.done_today(de.state(), {})["rows"] if r["kind"] == "input"]
+            check("Done today: one row for the tick that stands (not the replaced one, not the one heard before)",
+                  len(rows) == 1 and 35 in rows[0].values(), str(rows))
+            check("minutes that are no number: refused, nothing changed", de.post("podcast/listened", {"id": x["id"], "minutes": float("nan")})[0] == 400
+                  and de.post("podcast/listened", {"id": x["id"], "minutes": "long"})[0] == 400 and x["id"] in de.state()["podcast"]
+                  and minutes(de) == 35)
+            code, r = de.post("podcast/listened", {"id": x["id"], "undo": True})
+            check("taken back: gone, its time off the day", code == 200 and x["id"] not in r["listened"] and minutes(de) == 0)
+            de.post("podcast/listened", {"id": y["id"], "undo": True})
+            de.post("podcast/listened", {"id": y["id"], "undo": True})
+            check("taken back twice: still nothing, no minus", de.state()["podcast"] == {} and minutes(de) == 0)
+            check("Done today: nothing left of them", not [r for r in de.done_today(de.state(), {})["rows"] if r["kind"] == "input"])
+        finally:
+            de.shutdown(stt=False)
+            other.shutdown(stt=False)
+    check("the shared catalogue file is untouched", hashlib.sha256(src.read_bytes()).hexdigest() == before)
+    print(f"\n{failed} failed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

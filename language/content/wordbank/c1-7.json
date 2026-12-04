@@ -1,0 +1,4027 @@
+{
+ "level": "C1",
+ "packs": [
+  {
+   "id": "c1-7-wb-kopf-ohren",
+   "title": "Redewendungen: Kopf, Auge, Ohr, Mund",
+   "title_en": "Idioms: head, eyes, ears, mouth",
+   "words": [
+    {
+     "de": "den Kopf in den Sand stecken",
+     "en": "to bury one's head in the sand",
+     "pos": "phrase",
+     "ex": "Wer bei Mahnungen den Kopf in den Sand steckt, zahlt am Ende nur mehr.",
+     "ex_en": "Anyone who buries their head in the sand over payment reminders only ends up paying more.",
+     "use": "recognise"
+    },
+    {
+     "de": "sich den Kopf zerbrechen über + Akk.",
+     "en": "to rack one's brains over something",
+     "pos": "phrase",
+     "ex": "Seit Tagen zerbricht sie sich den Kopf über die richtige Formulierung.",
+     "ex_en": "She has been racking her brains for days over the right wording.",
+     "use": "produce"
+    },
+    {
+     "de": "jdm. den Kopf waschen",
+     "en": "to give someone a good telling-off (colloquial)",
+     "pos": "phrase",
+     "ex": "Nach dem Vorfall hat der Trainer ihm ordentlich den Kopf gewaschen.",
+     "ex_en": "After the incident the coach gave him a real telling-off.",
+     "use": "recognise"
+    },
+    {
+     "de": "den Nagel auf den Kopf treffen",
+     "en": "to hit the nail on the head",
+     "pos": "phrase",
+     "ex": "Mit ihrer Bemerkung hat sie den Nagel auf den Kopf getroffen.",
+     "ex_en": "With her remark she hit the mark exactly.",
+     "use": "recognise"
+    },
+    {
+     "de": "Hals über Kopf",
+     "en": "headlong, in a great rush and without thinking",
+     "pos": "phrase",
+     "ex": "Sie sind Hals über Kopf abgereist und haben sogar ihre Papiere vergessen.",
+     "ex_en": "They left in a great rush and even forgot their papers.",
+     "use": "recognise"
+    },
+    {
+     "de": "einen kühlen Kopf bewahren",
+     "en": "to keep a cool head",
+     "pos": "phrase",
+     "ex": "Auch als der Strom ausfiel, bewahrte die Pilotin einen kühlen Kopf.",
+     "ex_en": "Even when the power failed, the pilot kept a cool head.",
+     "use": "produce"
+    },
+    {
+     "de": "ein Auge zudrücken",
+     "en": "to turn a blind eye, to let something pass as an exception",
+     "pos": "phrase",
+     "ex": "Der Kontrolleur drückte ein Auge zu, weil das Ticket erst seit gestern abgelaufen war.",
+     "ex_en": "The inspector let it pass because the ticket had only expired the day before.",
+     "use": "produce"
+    },
+    {
+     "de": "unter vier Augen",
+     "en": "in private, with just the two people present",
+     "pos": "phrase",
+     "ex": "Solche Kritik sollte man lieber unter vier Augen äußern.",
+     "ex_en": "It's better to voice criticism like that in private.",
+     "use": "produce"
+    },
+    {
+     "de": "ins Auge fallen",
+     "en": "to catch one's attention, to stand out at once",
+     "pos": "phrase",
+     "ex": "Beim Lesen des Vertrags fiel ihm sofort die hohe Gebühr ins Auge.",
+     "ex_en": "While reading the contract, the high fee caught his attention at once.",
+     "use": "produce"
+    },
+    {
+     "de": "mit einem blauen Auge davonkommen",
+     "en": "to get off lightly, to escape with minor damage",
+     "pos": "phrase",
+     "ex": "Die Firma ist in der Krise noch einmal mit einem blauen Auge davongekommen.",
+     "ex_en": "The company just about got off lightly in the crisis.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdn. an der Nase herumführen",
+     "en": "to lead someone on, to fool someone for a while",
+     "pos": "phrase",
+     "ex": "Der Vermieter hat die Interessenten wochenlang an der Nase herumgeführt.",
+     "ex_en": "The landlord strung the interested tenants along for weeks.",
+     "use": "recognise"
+    },
+    {
+     "de": "sich an die eigene Nase fassen",
+     "en": "to look at one's own faults before criticising others",
+     "pos": "phrase",
+     "ex": "Bevor er über Kollegen schimpft, sollte er sich an die eigene Nase fassen.",
+     "ex_en": "Before he complains about colleagues, he should look at his own faults.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdn. übers Ohr hauen",
+     "en": "to cheat someone, especially in a deal",
+     "pos": "phrase",
+     "ex": "Beim Gebrauchtwagenkauf wurde er gründlich übers Ohr gehauen.",
+     "ex_en": "He was thoroughly cheated when he bought the used car.",
+     "use": "recognise"
+    },
+    {
+     "de": "bis über beide Ohren verliebt sein",
+     "en": "to be head over heels in love with someone",
+     "pos": "phrase",
+     "ex": "Die beiden sind bis über beide Ohren verliebt und sehen nichts anderes mehr.",
+     "ex_en": "The two of them are head over heels in love and don't see anything else any more.",
+     "use": "recognise"
+    },
+    {
+     "de": "viel um die Ohren haben",
+     "en": "to have a lot on one's plate, to be very busy",
+     "pos": "phrase",
+     "ex": "Kurz vor dem Umzug hat die Familie besonders viel um die Ohren.",
+     "ex_en": "Shortly before the move the family has a particularly large amount on its plate.",
+     "use": "recognise"
+    },
+    {
+     "de": "sich etwas hinter die Ohren schreiben",
+     "en": "to take a lesson to heart and not forget it (often as a warning)",
+     "pos": "phrase",
+     "ex": "Das schreibt er sich hinter die Ohren: Ohne Beleg gibt es kein Geld zurück.",
+     "ex_en": "He is taking that lesson to heart: no receipt, no refund.",
+     "use": "recognise"
+    },
+    {
+     "de": "auf taube Ohren stoßen",
+     "en": "(of a request or warning) to be ignored by those it is addressed to",
+     "pos": "phrase",
+     "ex": "Die Bitte der Mieter stieß bei der Hausverwaltung auf taube Ohren.",
+     "ex_en": "The tenants' request fell on deaf ears at the property management.",
+     "use": "recognise"
+    },
+    {
+     "de": "es faustdick hinter den Ohren haben",
+     "en": "to be far craftier than one looks",
+     "pos": "phrase",
+     "ex": "Der Junge wirkt harmlos, aber er hat es faustdick hinter den Ohren.",
+     "ex_en": "The boy looks harmless, but he is much craftier than he seems.",
+     "use": "recognise"
+    },
+    {
+     "de": "in aller Munde sein",
+     "en": "to be what everyone is talking about",
+     "pos": "phrase",
+     "ex": "Seit dem Skandal ist der Name des Bürgermeisters in aller Munde.",
+     "ex_en": "Since the scandal, everyone has been talking about the mayor.",
+     "use": "recognise"
+    },
+    {
+     "de": "sich auf die Zunge beißen",
+     "en": "to stop oneself just in time from saying something",
+     "pos": "phrase",
+     "ex": "Sie biss sich auf die Zunge, um den Gast nicht zu kränken.",
+     "ex_en": "She bit her tongue so as not to offend the guest.",
+     "use": "recognise"
+    },
+    {
+     "de": "sich etwas von der Seele reden",
+     "en": "to get something off one's chest by talking about it",
+     "pos": "phrase",
+     "ex": "Nach Wochen des Schweigens redete sie sich endlich alles von der Seele.",
+     "ex_en": "After weeks of silence she finally got it all off her chest.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdm. ist eine Laus über die Leber gelaufen",
+     "en": "someone is in a bad mood for no obvious reason",
+     "pos": "phrase",
+     "ex": "Welche Laus ist dem Chef denn heute über die Leber gelaufen?",
+     "ex_en": "What's put the boss in such a bad mood today?",
+     "use": "recognise"
+    },
+    {
+     "de": "an den Haaren herbeigezogen",
+     "en": "(of an argument or comparison) far-fetched",
+     "pos": "phrase",
+     "ex": "Dieser Vergleich mit den Siebzigerjahren ist doch an den Haaren herbeigezogen.",
+     "ex_en": "This comparison with the seventies is really far-fetched.",
+     "use": "recognise"
+    },
+    {
+     "de": "sich in die Haare kriegen",
+     "en": "to start squabbling with each other (colloquial)",
+     "pos": "phrase",
+     "ex": "Wegen jeder Kleinigkeit kriegen sich die Geschwister in die Haare.",
+     "ex_en": "The siblings start squabbling over every little thing.",
+     "use": "recognise"
+    },
+    {
+     "de": "Haare auf den Zähnen haben",
+     "en": "(of a person, often a woman) to be sharp-tongued and not easily intimidated",
+     "pos": "phrase",
+     "ex": "Die neue Abteilungsleiterin hat Haare auf den Zähnen.",
+     "ex_en": "The new head of department is sharp-tongued and doesn't back down.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Zähne zusammenbeißen",
+     "en": "to grit one's teeth, to endure something unpleasant",
+     "pos": "phrase",
+     "ex": "Die letzten zehn Kilometer musste die Läuferin die Zähne zusammenbeißen.",
+     "ex_en": "For the last ten kilometres the runner had to grit her teeth.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-hand-fuss-herz",
+   "title": "Redewendungen: Hand, Fuß, Rücken, Herz",
+   "title_en": "Idioms: hands, feet, back, heart",
+   "words": [
+    {
+     "de": "etwas aus dem Ärmel schütteln",
+     "en": "to produce something effortlessly and off the cuff",
+     "pos": "phrase",
+     "ex": "Eine gute Rede kann niemand einfach aus dem Ärmel schütteln.",
+     "ex_en": "Nobody can just produce a good speech off the cuff.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdm. unter die Arme greifen",
+     "en": "to help someone out when they are struggling, often with money",
+     "pos": "phrase",
+     "ex": "Als das Geschäft schlecht lief, griffen ihm seine Eltern unter die Arme.",
+     "ex_en": "When business was bad, his parents helped him out.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Hände in den Schoß legen",
+     "en": "to sit idle, to do nothing about a situation",
+     "pos": "phrase",
+     "ex": "Trotz der Absage legte das Team nicht die Hände in den Schoß.",
+     "ex_en": "Despite the rejection, the team didn't just sit idle.",
+     "use": "recognise"
+    },
+    {
+     "de": "alle Hände voll zu tun haben",
+     "en": "to be extremely busy, to have more than enough work",
+     "pos": "phrase",
+     "ex": "Vor Weihnachten haben die Paketboten alle Hände voll zu tun.",
+     "ex_en": "Before Christmas the parcel carriers are extremely busy.",
+     "use": "produce"
+    },
+    {
+     "de": "für jdn. die Hand ins Feuer legen",
+     "en": "to vouch for someone absolutely",
+     "pos": "phrase",
+     "ex": "Für seine Ehrlichkeit würde ich jederzeit die Hand ins Feuer legen.",
+     "ex_en": "I would vouch for his honesty at any time.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdn. um den Finger wickeln",
+     "en": "to charm someone into doing whatever one wants",
+     "pos": "phrase",
+     "ex": "Die Enkelin wickelt ihren Opa mühelos um den Finger.",
+     "ex_en": "The granddaughter effortlessly gets her grandpa to do whatever she wants.",
+     "use": "recognise"
+    },
+    {
+     "de": "sich die Finger verbrennen",
+     "en": "to burn one's fingers",
+     "pos": "phrase",
+     "ex": "An riskanten Aktien hat sich schon so mancher die Finger verbrannt.",
+     "ex_en": "Many a person has already burnt their fingers on risky shares.",
+     "use": "produce"
+    },
+    {
+     "de": "sich etwas aus den Fingern saugen",
+     "en": "to make something up, to invent facts",
+     "pos": "phrase",
+     "ex": "Diese Zahlen hat sich der Autor offenbar aus den Fingern gesogen.",
+     "ex_en": "The author has evidently invented these figures.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdm. auf die Finger schauen",
+     "en": "to watch someone closely to stop them doing wrong",
+     "pos": "phrase",
+     "ex": "Die Aufsichtsbehörde schaut den Banken genau auf die Finger.",
+     "ex_en": "The regulator keeps a close eye on the banks.",
+     "use": "recognise"
+    },
+    {
+     "de": "auf eigenen Beinen stehen",
+     "en": "to stand on one's own two feet",
+     "pos": "phrase",
+     "ex": "Mit dem ersten festen Job steht sie endlich auf eigenen Beinen.",
+     "ex_en": "With her first permanent job she is finally standing on her own two feet.",
+     "use": "produce"
+    },
+    {
+     "de": "etwas auf die Beine stellen",
+     "en": "to organise something impressive, to get it off the ground",
+     "pos": "phrase",
+     "ex": "In nur drei Wochen stellten die Nachbarn ein Straßenfest auf die Beine.",
+     "ex_en": "In just three weeks the neighbours got a street party off the ground.",
+     "use": "produce"
+    },
+    {
+     "de": "kalte Füße bekommen",
+     "en": "to get cold feet",
+     "pos": "phrase",
+     "ex": "Kurz vor der Unterschrift bekam der Käufer kalte Füße.",
+     "ex_en": "Just before signing, the buyer got cold feet.",
+     "use": "produce"
+    },
+    {
+     "de": "auf großem Fuß leben",
+     "en": "to live extravagantly, to spend a lot on one's lifestyle",
+     "pos": "phrase",
+     "ex": "Trotz seiner Schulden lebt er weiter auf großem Fuß.",
+     "ex_en": "Despite his debts he goes on living extravagantly.",
+     "use": "recognise"
+    },
+    {
+     "de": "Hand und Fuß haben",
+     "en": "(of a plan or argument) to be well thought through and sound",
+     "pos": "phrase",
+     "ex": "Ihr Vorschlag hat Hand und Fuß, das muss man zugeben.",
+     "ex_en": "Her proposal is well thought through, you have to admit.",
+     "use": "recognise"
+    },
+    {
+     "de": "mit leeren Händen dastehen",
+     "en": "to end up empty-handed",
+     "pos": "phrase",
+     "ex": "Nach der Pleite des Reiseveranstalters standen viele Kunden mit leeren Händen da.",
+     "ex_en": "After the tour operator went bust, many customers ended up empty-handed.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Hand im Spiel haben",
+     "en": "to have a hand in something",
+     "pos": "phrase",
+     "ex": "Bei dem plötzlichen Rücktritt hatte wohl die Parteispitze die Hand im Spiel.",
+     "ex_en": "The party leadership probably had a hand in the sudden resignation.",
+     "use": "recognise"
+    },
+    {
+     "de": "aus erster Hand",
+     "en": "first-hand; (of a car) from its first owner",
+     "pos": "phrase",
+     "ex": "Diese Informationen stammen aus erster Hand, nämlich von der Sachbearbeiterin selbst.",
+     "ex_en": "This information is first-hand, coming from the case officer herself.",
+     "use": "produce"
+    },
+    {
+     "de": "etwas in die Hand nehmen",
+     "en": "to take charge of a matter oneself",
+     "pos": "phrase",
+     "ex": "Als nichts passierte, nahmen die Eltern die Sache selbst in die Hand.",
+     "ex_en": "When nothing happened, the parents took charge of the matter themselves.",
+     "use": "produce"
+    },
+    {
+     "de": "etwas auf die leichte Schulter nehmen",
+     "en": "to take something too lightly, not seriously enough",
+     "pos": "phrase",
+     "ex": "Eine solche Warnung vom Arzt sollte man nicht auf die leichte Schulter nehmen.",
+     "ex_en": "You shouldn't take a warning like that from the doctor lightly.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdm. die kalte Schulter zeigen",
+     "en": "to give someone the cold shoulder",
+     "pos": "phrase",
+     "ex": "Nach dem Streit zeigte sie ihrem Kollegen wochenlang die kalte Schulter.",
+     "ex_en": "After the argument she gave her colleague the cold shoulder for weeks.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdm. in den Rücken fallen",
+     "en": "to betray someone, to stop supporting them at a critical moment",
+     "pos": "phrase",
+     "ex": "In der Sitzung fiel ihr der eigene Vorgesetzte in den Rücken.",
+     "ex_en": "In the meeting her own superior betrayed her.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdm. den Rücken stärken",
+     "en": "to give someone moral support and backing",
+     "pos": "phrase",
+     "ex": "Die Belegschaft stärkte der Betriebsrätin den Rücken.",
+     "ex_en": "The workforce gave the works council member its backing.",
+     "use": "recognise"
+    },
+    {
+     "de": "ein Herz und eine Seele sein",
+     "en": "(of two people) to be inseparable, to get on perfectly",
+     "pos": "phrase",
+     "ex": "Die beiden Schwestern waren früher ein Herz und eine Seele.",
+     "ex_en": "The two sisters used to be inseparable.",
+     "use": "recognise"
+    },
+    {
+     "de": "etwas auf Herz und Nieren prüfen",
+     "en": "to test something very thoroughly",
+     "pos": "phrase",
+     "ex": "Vor dem Kauf wurde der Gebrauchtwagen auf Herz und Nieren geprüft.",
+     "ex_en": "The used car was tested very thoroughly before purchase.",
+     "use": "recognise"
+    },
+    {
+     "de": "es nicht übers Herz bringen",
+     "en": "not to have the heart to do something (+ zu + infinitive)",
+     "pos": "phrase",
+     "ex": "Er brachte es nicht übers Herz, den alten Hund wegzugeben.",
+     "ex_en": "He didn't have the heart to give the old dog away.",
+     "use": "recognise"
+    },
+    {
+     "de": "von der Hand in den Mund leben",
+     "en": "to have barely enough to live on, spending all one earns at once",
+     "pos": "phrase",
+     "ex": "Viele Saisonkräfte leben von der Hand in den Mund.",
+     "ex_en": "Many seasonal workers barely get by from one day to the next.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-tiere-essen",
+   "title": "Redewendungen: Tiere und Essen",
+   "title_en": "Idioms: animals and food",
+   "words": [
+    {
+     "de": "die Katze im Sack kaufen",
+     "en": "to buy something without having inspected it first",
+     "pos": "phrase",
+     "ex": "Ohne Besichtigung eine Wohnung zu mieten, heißt, die Katze im Sack zu kaufen.",
+     "ex_en": "Renting a flat without viewing it means buying blind.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Katze aus dem Sack lassen",
+     "en": "to let the cat out of the bag",
+     "pos": "phrase",
+     "ex": "Erst am Ende der Sitzung ließ die Chefin die Katze aus dem Sack: Der Standort wird geschlossen.",
+     "ex_en": "Only at the end of the meeting did the boss let the cat out of the bag: the site is closing.",
+     "use": "recognise"
+    },
+    {
+     "de": "einen Bock schießen",
+     "en": "to make a stupid blunder",
+     "pos": "phrase",
+     "ex": "Mit dieser E-Mail an alle hat der Praktikant einen ordentlichen Bock geschossen.",
+     "ex_en": "The intern made a real blunder with that e-mail to everyone.",
+     "use": "recognise"
+    },
+    {
+     "de": "zwei Fliegen mit einer Klappe schlagen",
+     "en": "to achieve two aims with one action",
+     "pos": "phrase",
+     "ex": "Wer mit dem Rad zur Arbeit fährt, schlägt zwei Fliegen mit einer Klappe: Er spart Geld und bleibt fit.",
+     "ex_en": "Anyone who cycles to work achieves two things at once: they save money and stay fit.",
+     "use": "produce"
+    },
+    {
+     "de": "Schwein haben",
+     "en": "to be very lucky, often by narrowly escaping something (colloquial)",
+     "pos": "phrase",
+     "ex": "Da hast du aber Schwein gehabt, der Radfahrer hat dich nur knapp verfehlt!",
+     "ex_en": "You were really lucky there, the cyclist only just missed you!",
+     "use": "produce"
+    },
+    {
+     "de": "die Kuh vom Eis holen",
+     "en": "to resolve a tricky, stuck situation",
+     "pos": "phrase",
+     "ex": "Nur ein Kompromiss kann jetzt noch die Kuh vom Eis holen.",
+     "ex_en": "Only a compromise can resolve this stuck situation now.",
+     "use": "recognise"
+    },
+    {
+     "de": "aus einer Mücke einen Elefanten machen",
+     "en": "to make a mountain out of a molehill, to blow something small out of proportion",
+     "pos": "phrase",
+     "ex": "Wegen einer vergessenen Mail musst du doch nicht aus einer Mücke einen Elefanten machen.",
+     "ex_en": "There's no need to blow things out of proportion over one forgotten e-mail.",
+     "use": "recognise"
+    },
+    {
+     "de": "den Stier bei den Hörnern packen",
+     "en": "to take the bull by the horns",
+     "pos": "phrase",
+     "ex": "Statt zu warten, packte die neue Leiterin den Stier bei den Hörnern und sprach das Problem an.",
+     "ex_en": "Instead of waiting, the new manager took the bull by the horns and raised the problem.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdm. einen Bären aufbinden",
+     "en": "to tell someone a tall story and fool them",
+     "pos": "phrase",
+     "ex": "Da hat dir jemand einen Bären aufgebunden: Das Gesetz gibt es gar nicht.",
+     "ex_en": "Someone has been pulling your leg there: that law doesn't even exist.",
+     "use": "recognise"
+    },
+    {
+     "de": "sein Schäfchen ins Trockene bringen",
+     "en": "to secure one's own profit or position, usually at others' expense",
+     "pos": "phrase",
+     "ex": "Während die Firma unterging, hatte der Vorstand sein Schäfchen längst ins Trockene gebracht.",
+     "ex_en": "While the company was sinking, the board had long since secured its own profit.",
+     "use": "recognise"
+    },
+    {
+     "de": "das schwarze Schaf",
+     "en": "the black sheep (of a family or group)",
+     "pos": "phrase",
+     "ex": "In jeder Branche gibt es ein paar schwarze Schafe, die Kunden betrügen.",
+     "ex_en": "Every industry has a few black sheep who cheat customers.",
+     "use": "recognise"
+    },
+    {
+     "de": "ein alter Hase",
+     "en": "a very experienced person in a field",
+     "pos": "phrase",
+     "ex": "In Sachen Mietrecht ist die Beraterin ein alter Hase.",
+     "ex_en": "When it comes to tenancy law, the adviser is a real veteran.",
+     "use": "recognise"
+    },
+    {
+     "de": "ein Wolf im Schafspelz",
+     "en": "a wolf in sheep's clothing",
+     "pos": "phrase",
+     "ex": "Hinter seiner Freundlichkeit steckte ein Wolf im Schafspelz.",
+     "ex_en": "Behind his friendliness was a wolf in sheep's clothing.",
+     "use": "recognise"
+    },
+    {
+     "de": "einen Vogel haben",
+     "en": "to be crazy (rude, colloquial)",
+     "pos": "phrase",
+     "ex": "Du hast wohl einen Vogel, bei diesem Wetter ohne Jacke rauszugehen!",
+     "ex_en": "You must be crazy, going out without a jacket in this weather!",
+     "use": "recognise"
+    },
+    {
+     "de": "das Pferd von hinten aufzäumen",
+     "en": "to do things in the wrong order",
+     "pos": "phrase",
+     "ex": "Erst das Sofa kaufen und dann die Wohnung suchen? Das heißt, das Pferd von hinten aufzäumen.",
+     "ex_en": "Buying the sofa first and then looking for the flat? That's doing things back to front.",
+     "use": "recognise"
+    },
+    {
+     "de": "aufs falsche Pferd setzen",
+     "en": "to back the wrong person or option",
+     "pos": "phrase",
+     "ex": "Mit dieser Technologie hat der Hersteller aufs falsche Pferd gesetzt.",
+     "ex_en": "The manufacturer backed the wrong option with this technology.",
+     "use": "recognise"
+    },
+    {
+     "de": "in den sauren Apfel beißen",
+     "en": "to do something unpleasant because it can't be avoided",
+     "pos": "phrase",
+     "ex": "Der Kostenvoranschlag ist hoch, aber wir müssen wohl in den sauren Apfel beißen.",
+     "ex_en": "The estimate is high, but we'll probably just have to bite the bullet.",
+     "use": "recognise"
+    },
+    {
+     "de": "das ist Jacke wie Hose",
+     "en": "it makes no difference at all, it comes to the same thing (colloquial)",
+     "pos": "phrase",
+     "ex": "Ob wir heute oder morgen fahren, das ist Jacke wie Hose.",
+     "ex_en": "Whether we go today or tomorrow makes no difference at all.",
+     "use": "recognise"
+    },
+    {
+     "de": "das ist mir Wurst",
+     "en": "I couldn't care less (colloquial)",
+     "pos": "phrase",
+     "ex": "Was die Nachbarn denken, ist mir Wurst.",
+     "ex_en": "I couldn't care less what the neighbours think.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Gelbe vom Ei",
+     "en": "(usually with \"nicht\") the very best, the ideal solution",
+     "pos": "phrase",
+     "ex": "Die Lösung ist nicht gerade das Gelbe vom Ei, aber sie funktioniert.",
+     "ex_en": "The solution isn't exactly ideal, but it works.",
+     "use": "recognise"
+    },
+    {
+     "de": "sein Fett wegkriegen",
+     "en": "to get the telling-off or punishment one deserves (colloquial)",
+     "pos": "phrase",
+     "ex": "Beim Jahrestreffen kriegte auch der Vorsitzende sein Fett weg.",
+     "ex_en": "At the annual meeting the chairman got his share of criticism too.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Suppe auslöffeln",
+     "en": "to face the consequences of a mess, often one that others made",
+     "pos": "phrase",
+     "ex": "Die Fehler macht die Führung, aber die Suppe auslöffeln muss die Belegschaft.",
+     "ex_en": "The management makes the mistakes, but the staff has to deal with the consequences.",
+     "use": "recognise"
+    },
+    {
+     "de": "kleine Brötchen backen",
+     "en": "to lower one's ambitions, to be modest after all",
+     "pos": "phrase",
+     "ex": "Nach dem Umsatzeinbruch muss das Start-up erst einmal kleine Brötchen backen.",
+     "ex_en": "After the slump in sales, the start-up has to scale back its ambitions for now.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdm. reinen Wein einschenken",
+     "en": "to tell someone the plain truth, even if unwelcome",
+     "pos": "phrase",
+     "ex": "Der Arzt schenkte der Familie reinen Wein ein.",
+     "ex_en": "The doctor told the family the plain truth.",
+     "use": "recognise"
+    },
+    {
+     "de": "ein Haar in der Suppe finden",
+     "en": "to find fault with something otherwise good, to nit-pick",
+     "pos": "phrase",
+     "ex": "Sie findet überall ein Haar in der Suppe; zufrieden ist sie nie.",
+     "ex_en": "She finds fault with everything; she's never satisfied.",
+     "use": "recognise"
+    },
+    {
+     "de": "für die Katz",
+     "en": "all for nothing, a waste of effort (colloquial)",
+     "pos": "phrase",
+     "ex": "Die ganze Vorbereitung war für die Katz, der Termin wurde abgesagt.",
+     "ex_en": "All the preparation was for nothing; the appointment was cancelled.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-erfolg-scheitern",
+   "title": "Redewendungen: Erfolg, Risiko und Scheitern",
+   "title_en": "Idioms: success, risk and failure",
+   "words": [
+    {
+     "de": "die Flinte ins Korn werfen",
+     "en": "to give up too soon, to lose heart",
+     "pos": "phrase",
+     "ex": "Nur weil ein Antrag abgelehnt wurde, solltest du nicht gleich die Flinte ins Korn werfen.",
+     "ex_en": "Just because one application was rejected, you shouldn't lose heart straight away.",
+     "use": "recognise"
+    },
+    {
+     "de": "ins Schwarze treffen",
+     "en": "to get something exactly right",
+     "pos": "phrase",
+     "ex": "Mit ihrer Analyse hat die Journalistin ins Schwarze getroffen.",
+     "ex_en": "The journalist got it exactly right with her analysis.",
+     "use": "recognise"
+    },
+    {
+     "de": "ins Wasser fallen",
+     "en": "(of a plan or event) to fall through, to be cancelled",
+     "pos": "phrase",
+     "ex": "Das Grillfest ist wegen der Baustelle ins Wasser gefallen.",
+     "ex_en": "The barbecue fell through because of the building site.",
+     "use": "produce"
+    },
+    {
+     "de": "den Bach runtergehen",
+     "en": "to go downhill, to be ruined (colloquial)",
+     "pos": "phrase",
+     "ex": "Wenn niemand investiert, geht der Betrieb den Bach runter.",
+     "ex_en": "If nobody invests, the business will go to ruin.",
+     "use": "recognise"
+    },
+    {
+     "de": "über die Bühne gehen",
+     "en": "to take place, to be carried out (usually smoothly)",
+     "pos": "phrase",
+     "ex": "Die Übergabe der Wohnung ging ohne Probleme über die Bühne.",
+     "ex_en": "The handover of the flat went off without any problems.",
+     "use": "produce"
+    },
+    {
+     "de": "am seidenen Faden hängen",
+     "en": "to hang in the balance, to be in great danger",
+     "pos": "phrase",
+     "ex": "Die Zukunft des Theaters hängt am seidenen Faden.",
+     "ex_en": "The future of the theatre is hanging in the balance.",
+     "use": "recognise"
+    },
+    {
+     "de": "etwas unter den Teppich kehren",
+     "en": "to cover something up, to keep a problem from being dealt with",
+     "pos": "phrase",
+     "ex": "Der Verein versuchte, den Vorfall unter den Teppich zu kehren.",
+     "ex_en": "The club tried to cover up the incident.",
+     "use": "recognise"
+    },
+    {
+     "de": "auf dem Holzweg sein",
+     "en": "to be completely mistaken, on the wrong track",
+     "pos": "phrase",
+     "ex": "Wer glaubt, das Problem löse sich von selbst, ist auf dem Holzweg.",
+     "ex_en": "Anyone who thinks the problem will solve itself is completely mistaken.",
+     "use": "recognise"
+    },
+    {
+     "de": "den Teufel an die Wand malen",
+     "en": "to imagine or predict the worst, to be needlessly gloomy",
+     "pos": "phrase",
+     "ex": "Du musst nicht gleich den Teufel an die Wand malen, es ist nur eine Mahnung.",
+     "ex_en": "You needn't assume the worst straight away; it's only a reminder.",
+     "use": "recognise"
+    },
+    {
+     "de": "am längeren Hebel sitzen",
+     "en": "to have more power in a dispute or negotiation",
+     "pos": "phrase",
+     "ex": "In dieser Verhandlung sitzt der Vermieter am längeren Hebel.",
+     "ex_en": "In this negotiation the landlord has the upper hand.",
+     "use": "recognise"
+    },
+    {
+     "de": "alle Register ziehen",
+     "en": "to use every means available",
+     "pos": "phrase",
+     "ex": "Um den Auftrag zu bekommen, zog die Firma alle Register.",
+     "ex_en": "The company pulled out all the stops to get the contract.",
+     "use": "recognise"
+    },
+    {
+     "de": "Nägel mit Köpfen machen",
+     "en": "to do something properly, to act decisively and finish the job",
+     "pos": "phrase",
+     "ex": "Statt ewig zu diskutieren, sollten wir jetzt Nägel mit Köpfen machen.",
+     "ex_en": "Instead of endlessly discussing, we should now act decisively.",
+     "use": "recognise"
+    },
+    {
+     "de": "am Ball bleiben",
+     "en": "to keep at something, not to give up on it",
+     "pos": "phrase",
+     "ex": "Beim Sprachenlernen kommt es darauf an, am Ball zu bleiben.",
+     "ex_en": "With language learning, what matters is to keep at it.",
+     "use": "produce"
+    },
+    {
+     "de": "etwas ins Rollen bringen",
+     "en": "to set something in motion (often a chain of events)",
+     "pos": "phrase",
+     "ex": "Ein einziger Brief brachte die Ermittlungen ins Rollen.",
+     "ex_en": "A single letter set the investigation in motion.",
+     "use": "recognise"
+    },
+    {
+     "de": "den Ton angeben",
+     "en": "to be the one who sets the rules, to call the shots",
+     "pos": "phrase",
+     "ex": "In dieser Familie gibt die Großmutter den Ton an.",
+     "ex_en": "In this family the grandmother calls the shots.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fäden in der Hand halten",
+     "en": "to be in control behind the scenes",
+     "pos": "phrase",
+     "ex": "Offiziell leitet der Sohn die Firma, aber die Fäden hält noch immer der Vater in der Hand.",
+     "ex_en": "Officially the son runs the company, but the father is still in control behind the scenes.",
+     "use": "recognise"
+    },
+    {
+     "de": "an einem Strang ziehen",
+     "en": "to pull together, to work towards the same goal",
+     "pos": "phrase",
+     "ex": "Nur wenn alle Abteilungen an einem Strang ziehen, klappt die Umstellung.",
+     "ex_en": "Only if all departments pull together will the changeover work.",
+     "use": "recognise"
+    },
+    {
+     "de": "mit dem Feuer spielen",
+     "en": "to play with fire",
+     "pos": "phrase",
+     "ex": "Wer die Warnungen der Bank ignoriert, spielt mit dem Feuer.",
+     "ex_en": "Anyone who ignores the bank's warnings is playing with fire.",
+     "use": "produce"
+    },
+    {
+     "de": "unter einer Decke stecken",
+     "en": "to be secretly in league with someone (negative)",
+     "pos": "phrase",
+     "ex": "Die Zeugen vermuten, dass der Makler und der Verkäufer unter einer Decke stecken.",
+     "ex_en": "The witnesses suspect that the agent and the seller are in league with each other.",
+     "use": "recognise"
+    },
+    {
+     "de": "in der Klemme sitzen",
+     "en": "to be in a tight spot, in difficulties",
+     "pos": "phrase",
+     "ex": "Seit der Kündigung sitzt er finanziell in der Klemme.",
+     "ex_en": "Since being dismissed he has been in a tight spot financially.",
+     "use": "recognise"
+    },
+    {
+     "de": "Federn lassen",
+     "en": "to suffer losses, to come off worse",
+     "pos": "phrase",
+     "ex": "Bei der Wahl musste die Regierungspartei kräftig Federn lassen.",
+     "ex_en": "The governing party suffered heavy losses in the election.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdm. einen Strich durch die Rechnung machen",
+     "en": "to thwart someone's plans",
+     "pos": "phrase",
+     "ex": "Das Wetter hat den Veranstaltern einen Strich durch die Rechnung gemacht.",
+     "ex_en": "The weather thwarted the organisers' plans.",
+     "use": "recognise"
+    },
+    {
+     "de": "etwas in den Schatten stellen",
+     "en": "to outshine something, to make it look unimportant",
+     "pos": "phrase",
+     "ex": "Der neue Film stellt alle bisherigen Teile in den Schatten.",
+     "ex_en": "The new film outshines all the previous instalments.",
+     "use": "recognise"
+    },
+    {
+     "de": "gegen den Strom schwimmen",
+     "en": "to swim against the tide",
+     "pos": "phrase",
+     "ex": "Wer in der Politik gegen den Strom schwimmt, macht sich wenig Freunde.",
+     "ex_en": "Anyone who goes against the majority in politics makes few friends.",
+     "use": "produce"
+    },
+    {
+     "de": "ein Fass ohne Boden",
+     "en": "something that keeps swallowing money with no end in sight",
+     "pos": "phrase",
+     "ex": "Die Sanierung des alten Bads entwickelte sich zu einem Fass ohne Boden.",
+     "ex_en": "Renovating the old bathroom turned into a bottomless money pit.",
+     "use": "recognise"
+    },
+    {
+     "de": "ein Tropfen auf den heißen Stein",
+     "en": "an amount far too small to make a difference",
+     "pos": "phrase",
+     "ex": "Die Einmalzahlung ist bei diesen Mieten nur ein Tropfen auf den heißen Stein.",
+     "ex_en": "With rents like these, the one-off payment is only a drop in the ocean.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-klartext",
+   "title": "Redewendungen: Klartext, Täuschung, Druck",
+   "title_en": "Idioms: plain speaking, deception, pressure",
+   "words": [
+    {
+     "de": "die Karten auf den Tisch legen",
+     "en": "to put one's cards on the table",
+     "pos": "phrase",
+     "ex": "Jetzt muss der Vorstand die Karten auf den Tisch legen und die Verluste nennen.",
+     "ex_en": "Now the board has to put its cards on the table and state the losses.",
+     "use": "produce"
+    },
+    {
+     "de": "das Kind beim Namen nennen",
+     "en": "to call a spade a spade, to say plainly what something is",
+     "pos": "phrase",
+     "ex": "Nennen wir das Kind beim Namen: Das ist keine Anpassung, sondern eine Preiserhöhung.",
+     "ex_en": "Let's say it plainly: this is no adjustment, it's a price rise.",
+     "use": "recognise"
+    },
+    {
+     "de": "Tacheles reden",
+     "en": "to talk straight, to get down to brass tacks (colloquial)",
+     "pos": "phrase",
+     "ex": "Beim nächsten Treffen müssen wir mit dem Vermieter endlich Tacheles reden.",
+     "ex_en": "At the next meeting we finally have to talk straight with the landlord.",
+     "use": "recognise"
+    },
+    {
+     "de": "Klartext reden",
+     "en": "to speak frankly and without diplomacy",
+     "pos": "phrase",
+     "ex": "Der Minister redete Klartext und nannte die Lage ernst.",
+     "ex_en": "The minister spoke frankly and described the situation as serious.",
+     "use": "produce"
+    },
+    {
+     "de": "klipp und klar",
+     "en": "in no uncertain terms, absolutely plainly",
+     "pos": "phrase",
+     "ex": "Die Ärztin sagte ihm klipp und klar, dass er aufhören müsse zu rauchen.",
+     "ex_en": "The doctor told him in no uncertain terms that he had to stop smoking.",
+     "use": "produce"
+    },
+    {
+     "de": "kurz und bündig",
+     "en": "briefly and to the point",
+     "pos": "phrase",
+     "ex": "Die Antwort der Behörde war kurz und bündig: abgelehnt.",
+     "ex_en": "The authority's answer was brief and to the point: rejected.",
+     "use": "produce"
+    },
+    {
+     "de": "jdm. die Leviten lesen",
+     "en": "to give someone a stern lecture",
+     "pos": "phrase",
+     "ex": "Der Hausmeister las den Jugendlichen wegen des Lärms die Leviten.",
+     "ex_en": "The caretaker gave the teenagers a stern lecture about the noise.",
+     "use": "recognise"
+    },
+    {
+     "de": "mit der Tür ins Haus fallen",
+     "en": "to come straight out with something without any lead-in",
+     "pos": "phrase",
+     "ex": "Ich will nicht mit der Tür ins Haus fallen, aber wir müssen über die Miete reden.",
+     "ex_en": "I don't want to spring this on you, but we need to talk about the rent.",
+     "use": "recognise"
+    },
+    {
+     "de": "offene Türen einrennen",
+     "en": "to argue for something the listener already agrees with",
+     "pos": "phrase",
+     "ex": "Mit diesem Vorschlag rennen Sie bei uns offene Türen ein.",
+     "ex_en": "You're preaching to the converted with that proposal.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdn. über den Tisch ziehen",
+     "en": "to cheat someone in a negotiation or deal",
+     "pos": "phrase",
+     "ex": "Beim Autokauf hat ihn der Händler über den Tisch gezogen.",
+     "ex_en": "The dealer ripped him off when he bought the car.",
+     "use": "recognise"
+    },
+    {
+     "de": "etwas unter den Tisch fallen lassen",
+     "en": "to quietly leave something out, not to deal with it",
+     "pos": "phrase",
+     "ex": "Die Frage der Entschädigung ließ man im Protokoll einfach unter den Tisch fallen.",
+     "ex_en": "The question of compensation was simply left out of the minutes.",
+     "use": "recognise"
+    },
+    {
+     "de": "reinen Tisch machen",
+     "en": "to clear up a situation, to settle things once and for all",
+     "pos": "phrase",
+     "ex": "Vor dem Neuanfang wollte das Paar reinen Tisch machen.",
+     "ex_en": "Before the new start the couple wanted to clear the air.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdm. die Pistole auf die Brust setzen",
+     "en": "to force someone to decide by means of an ultimatum",
+     "pos": "phrase",
+     "ex": "Der Investor setzte der Gemeinde die Pistole auf die Brust: Entweder Zuschuss oder Wegzug.",
+     "ex_en": "The investor gave the municipality an ultimatum: either a subsidy or they move away.",
+     "use": "recognise"
+    },
+    {
+     "de": "zwischen den Stühlen sitzen",
+     "en": "to be caught between two conflicting sides",
+     "pos": "phrase",
+     "ex": "Als Vermittlerin sitzt sie oft zwischen den Stühlen.",
+     "ex_en": "As a mediator she is often caught between two sides.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdn. vor die Tür setzen",
+     "en": "to throw someone out; to fire someone",
+     "pos": "phrase",
+     "ex": "Nach dem Diebstahl setzte die Firma den Mitarbeiter sofort vor die Tür.",
+     "ex_en": "After the theft the company fired the employee immediately.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Stein des Anstoßes",
+     "en": "the cause of an annoyance or dispute",
+     "pos": "phrase",
+     "ex": "Stein des Anstoßes war die neue Parkregelung vor dem Haus.",
+     "ex_en": "The cause of the dispute was the new parking rule in front of the building.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Spreu vom Weizen trennen",
+     "en": "to separate the good from the bad",
+     "pos": "phrase",
+     "ex": "In der Probezeit trennt sich die Spreu vom Weizen.",
+     "ex_en": "The probationary period separates the good from the bad.",
+     "use": "recognise"
+    },
+    {
+     "de": "der springende Punkt",
+     "en": "the crucial point, the heart of the matter",
+     "pos": "phrase",
+     "ex": "Der springende Punkt ist, dass der Vertrag nie unterschrieben wurde.",
+     "ex_en": "The crucial point is that the contract was never signed.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kehrseite der Medaille",
+     "en": "the downside, the other side of the coin",
+     "pos": "phrase",
+     "ex": "Die Kehrseite der Medaille: Wer flexibel arbeitet, ist auch abends erreichbar.",
+     "ex_en": "The downside: anyone who works flexibly can also be reached in the evenings.",
+     "use": "produce"
+    },
+    {
+     "de": "das A und O",
+     "en": "the most essential thing",
+     "pos": "phrase",
+     "ex": "Bei einem Vorstellungsgespräch ist gute Vorbereitung das A und O.",
+     "ex_en": "In a job interview good preparation is the most essential thing.",
+     "use": "produce"
+    },
+    {
+     "de": "Schnee von gestern",
+     "en": "old news that no longer matters",
+     "pos": "phrase",
+     "ex": "Der alte Streit um den Zaun ist längst Schnee von gestern.",
+     "ex_en": "The old dispute about the fence is ancient history now.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Spitze des Eisbergs",
+     "en": "the tip of the iceberg",
+     "pos": "phrase",
+     "ex": "Die bekannten Fälle sind vermutlich nur die Spitze des Eisbergs.",
+     "ex_en": "The known cases are probably just the tip of a much larger problem.",
+     "use": "produce"
+    },
+    {
+     "de": "ein Sturm im Wasserglas",
+     "en": "a storm in a teacup",
+     "pos": "phrase",
+     "ex": "Die Aufregung um die Äußerung war ein Sturm im Wasserglas.",
+     "ex_en": "The fuss about the remark was a storm in a teacup.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ruhe vor dem Sturm",
+     "en": "the calm before the storm",
+     "pos": "phrase",
+     "ex": "Der ruhige Montag war nur die Ruhe vor dem Sturm.",
+     "ex_en": "The quiet Monday was only the calm before the trouble started.",
+     "use": "produce"
+    },
+    {
+     "de": "weder Fisch noch Fleisch",
+     "en": "neither one thing nor the other, undecided in character",
+     "pos": "phrase",
+     "ex": "Der Kompromiss ist weder Fisch noch Fleisch und stellt niemanden zufrieden.",
+     "ex_en": "The compromise is neither one thing nor the other and satisfies nobody.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Tropfen, der das Fass zum Überlaufen bringt",
+     "en": "the last straw, the final annoyance after many",
+     "pos": "phrase",
+     "ex": "Die neue Gebühr war der Tropfen, der das Fass zum Überlaufen brachte.",
+     "ex_en": "The new fee was the last straw.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-feste-wendungen",
+   "title": "Feste Wendungen und Zwillingsformeln",
+   "title_en": "Set expressions and word pairs",
+   "words": [
+    {
+     "de": "mit Ach und Krach",
+     "en": "only just, by the skin of one's teeth",
+     "pos": "phrase",
+     "ex": "Er hat die Fahrprüfung mit Ach und Krach bestanden.",
+     "ex_en": "He only just passed the driving test.",
+     "use": "recognise"
+    },
+    {
+     "de": "mit Müh und Not",
+     "en": "with great difficulty, barely",
+     "pos": "phrase",
+     "ex": "Mit Müh und Not erreichten sie den letzten Zug.",
+     "ex_en": "They barely managed to catch the last train.",
+     "use": "produce"
+    },
+    {
+     "de": "nach Strich und Faden",
+     "en": "thoroughly, in every way (of something negative; colloquial)",
+     "pos": "phrase",
+     "ex": "Der Betrüger hat die Rentnerin nach Strich und Faden belogen.",
+     "ex_en": "The fraudster lied to the pensioner thoroughly and in every way.",
+     "use": "recognise"
+    },
+    {
+     "de": "ohne Wenn und Aber",
+     "en": "unconditionally, with no ifs or buts",
+     "pos": "phrase",
+     "ex": "Die Geschäftsführung steht ohne Wenn und Aber hinter dem Plan.",
+     "ex_en": "The management stands behind the plan unconditionally.",
+     "use": "recognise"
+    },
+    {
+     "de": "Knall auf Fall",
+     "en": "suddenly and without warning",
+     "pos": "phrase",
+     "ex": "Der Küchenchef kündigte Knall auf Fall und verschwand.",
+     "ex_en": "The head chef suddenly quit without warning and disappeared.",
+     "use": "recognise"
+    },
+    {
+     "de": "im Handumdrehen",
+     "en": "in no time at all",
+     "pos": "phrase",
+     "ex": "Der Techniker hatte den Fehler im Handumdrehen gefunden.",
+     "ex_en": "The technician found the fault in no time at all.",
+     "use": "produce"
+    },
+    {
+     "de": "von A bis Z",
+     "en": "from beginning to end, completely",
+     "pos": "phrase",
+     "ex": "Diese Geschichte ist von A bis Z erfunden.",
+     "ex_en": "This story is made up from beginning to end.",
+     "use": "produce"
+    },
+    {
+     "de": "in Hülle und Fülle",
+     "en": "in abundance",
+     "pos": "phrase",
+     "ex": "Im Herbst gibt es hier Äpfel in Hülle und Fülle.",
+     "ex_en": "In autumn there are apples here in abundance.",
+     "use": "recognise"
+    },
+    {
+     "de": "bei Licht betrachtet",
+     "en": "when looked at closely, on closer inspection",
+     "pos": "phrase",
+     "ex": "Bei Licht betrachtet ist das Angebot gar nicht so günstig.",
+     "ex_en": "On closer inspection the offer isn't that cheap at all.",
+     "use": "recognise"
+    },
+    {
+     "de": "auf Anhieb",
+     "en": "straight away, at the first attempt",
+     "pos": "phrase",
+     "ex": "Sie fand auf Anhieb eine bezahlbare Wohnung.",
+     "ex_en": "She found an affordable flat straight away.",
+     "use": "produce"
+    },
+    {
+     "de": "auf Biegen und Brechen",
+     "en": "at any cost, come what may",
+     "pos": "phrase",
+     "ex": "Die Partei will das Gesetz auf Biegen und Brechen durchsetzen.",
+     "ex_en": "The party wants to push the law through at any cost.",
+     "use": "recognise"
+    },
+    {
+     "de": "von heute auf morgen",
+     "en": "overnight, from one day to the next",
+     "pos": "phrase",
+     "ex": "Solche Gewohnheiten ändern sich nicht von heute auf morgen.",
+     "ex_en": "Habits like that don't change overnight.",
+     "use": "produce"
+    },
+    {
+     "de": "hin- und hergerissen sein",
+     "en": "to be torn between two options",
+     "pos": "phrase",
+     "ex": "Sie ist hin- und hergerissen zwischen der Stelle in Wien und ihrer Familie.",
+     "ex_en": "She is torn between the job in Vienna and her family.",
+     "use": "recognise"
+    },
+    {
+     "de": "das steht in den Sternen",
+     "en": "that is completely uncertain, nobody can say yet",
+     "pos": "phrase",
+     "ex": "Ob die Brücke je gebaut wird, steht in den Sternen.",
+     "ex_en": "Whether the bridge will ever be built is completely uncertain.",
+     "use": "recognise"
+    },
+    {
+     "de": "alles in Butter",
+     "en": "everything is fine (colloquial)",
+     "pos": "phrase",
+     "ex": "Keine Sorge, die Heizung läuft wieder, alles in Butter.",
+     "ex_en": "Don't worry, the heating is working again, everything's fine.",
+     "use": "recognise"
+    },
+    {
+     "de": "zu Buche schlagen",
+     "en": "to have a noticeable effect on the cost or result",
+     "pos": "phrase",
+     "ex": "Die Reparatur schlug mit 800 Euro zu Buche.",
+     "ex_en": "The repair came to a hefty 800 euros.",
+     "use": "recognise"
+    },
+    {
+     "de": "ins Blaue hinein",
+     "en": "at random, without a plan or basis",
+     "pos": "phrase",
+     "ex": "Sie hat einfach ins Blaue hinein geraten.",
+     "ex_en": "She simply guessed at random.",
+     "use": "recognise"
+    },
+    {
+     "de": "aus allen Wolken fallen",
+     "en": "to be completely astonished by bad or unexpected news",
+     "pos": "phrase",
+     "ex": "Als die Kündigung kam, fiel er aus allen Wolken.",
+     "ex_en": "When the dismissal came, he was completely stunned.",
+     "use": "recognise"
+    },
+    {
+     "de": "aus heiterem Himmel",
+     "en": "out of the blue, without warning",
+     "pos": "phrase",
+     "ex": "Aus heiterem Himmel forderte der Vermieter 200 Euro mehr.",
+     "ex_en": "Out of the blue the landlord demanded 200 euros more.",
+     "use": "produce"
+    },
+    {
+     "de": "jdm. das Wasser reichen können",
+     "en": "to be as good as someone (usually negative: \"can't hold a candle to\")",
+     "pos": "phrase",
+     "ex": "In Mathematik kann ihr in der Klasse niemand das Wasser reichen.",
+     "ex_en": "Nobody in the class can match her in maths.",
+     "use": "recognise"
+    },
+    {
+     "de": "aus dem Häuschen sein",
+     "en": "to be beside oneself with excitement",
+     "pos": "phrase",
+     "ex": "Die Kinder waren völlig aus dem Häuschen, als der erste Schnee fiel.",
+     "ex_en": "The children were beside themselves with excitement when the first snow fell.",
+     "use": "recognise"
+    },
+    {
+     "de": "null und nichtig",
+     "en": "(of a contract, decision) legally void, invalid",
+     "pos": "phrase",
+     "ex": "Ohne Unterschrift ist die Vereinbarung null und nichtig.",
+     "ex_en": "Without a signature the agreement is void.",
+     "use": "recognise"
+    },
+    {
+     "de": "Hab und Gut",
+     "en": "all one's possessions",
+     "pos": "phrase",
+     "ex": "Beim Hochwasser verloren viele Familien ihr ganzes Hab und Gut.",
+     "ex_en": "In the flood many families lost all their possessions.",
+     "use": "recognise"
+    },
+    {
+     "de": "Schlag auf Schlag",
+     "en": "in quick succession",
+     "pos": "phrase",
+     "ex": "Nach der Wahl ging es Schlag auf Schlag: Rücktritte, Neuwahlen, Proteste.",
+     "ex_en": "After the election things happened in quick succession: resignations, new elections, protests.",
+     "use": "recognise"
+    },
+    {
+     "de": "kreuz und quer",
+     "en": "all over the place, in every direction",
+     "pos": "phrase",
+     "ex": "Die Kabel lagen kreuz und quer im Keller herum.",
+     "ex_en": "The cables were lying all over the place in the cellar.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-nvv-ziehen-kommen",
+   "title": "Nomen-Verb-Verbindungen: kommen, bringen, ziehen, geraten",
+   "title_en": "Noun-verb phrases: kommen, bringen, ziehen, geraten",
+   "words": [
+    {
+     "de": "zur Sprache kommen",
+     "en": "(of a topic) to be raised, mentioned in a discussion",
+     "pos": "phrase",
+     "ex": "In der Sitzung kam auch der Lärm im Innenhof zur Sprache.",
+     "ex_en": "The noise in the courtyard was also raised at the meeting.",
+     "use": "produce"
+    },
+    {
+     "de": "zum Ausdruck kommen",
+     "en": "to be expressed, to become apparent",
+     "pos": "phrase",
+     "ex": "In dem Brief kommt ihre Enttäuschung deutlich zum Ausdruck.",
+     "ex_en": "Her disappointment is clearly expressed in the letter.",
+     "use": "produce"
+    },
+    {
+     "de": "zum Einsatz kommen",
+     "en": "to be used, to be deployed",
+     "pos": "phrase",
+     "ex": "Bei dem Brand kamen auch Drohnen zum Einsatz.",
+     "ex_en": "Drones were also deployed in the fire.",
+     "use": "produce"
+    },
+    {
+     "de": "zum Erliegen kommen",
+     "en": "to come to a standstill",
+     "pos": "phrase",
+     "ex": "Nach dem Unfall kam der Verkehr auf der A7 zum Erliegen.",
+     "ex_en": "After the accident the traffic on the A7 came to a standstill.",
+     "use": "recognise"
+    },
+    {
+     "de": "zur Anwendung kommen",
+     "en": "(formal) to be applied, used (of a rule or method)",
+     "pos": "phrase",
+     "ex": "In solchen Fällen kommt die alte Regelung zur Anwendung.",
+     "ex_en": "In such cases the old rule is applied.",
+     "use": "produce"
+    },
+    {
+     "de": "jdm. etwas zur Last legen",
+     "en": "to accuse someone of something (legal)",
+     "pos": "phrase",
+     "ex": "Dem Angeklagten wird Betrug zur Last gelegt.",
+     "ex_en": "The defendant is accused of fraud.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdm. zur Last fallen",
+     "en": "to be a burden to someone",
+     "pos": "phrase",
+     "ex": "Die alte Dame möchte ihren Kindern nicht zur Last fallen.",
+     "ex_en": "The old lady doesn't want to be a burden to her children.",
+     "use": "recognise"
+    },
+    {
+     "de": "zur Einsicht kommen",
+     "en": "to come to realise that one was wrong",
+     "pos": "phrase",
+     "ex": "Nach dem langen Gespräch kam er zur Einsicht und zahlte.",
+     "ex_en": "After the long talk he realised he was wrong and paid.",
+     "use": "produce"
+    },
+    {
+     "de": "etwas zur Folge haben",
+     "en": "to result in something",
+     "pos": "phrase",
+     "ex": "Ein Verstoß kann eine fristlose Kündigung zur Folge haben.",
+     "ex_en": "A breach may result in dismissal without notice.",
+     "use": "produce"
+    },
+    {
+     "de": "etwas zu Ende bringen",
+     "en": "to finish something one has started",
+     "pos": "phrase",
+     "ex": "Sie will ihr Studium trotz allem zu Ende bringen.",
+     "ex_en": "Despite everything she wants to finish her degree.",
+     "use": "produce"
+    },
+    {
+     "de": "die Konsequenzen ziehen",
+     "en": "to draw the consequences (and act on them, e.g. by resigning)",
+     "pos": "phrase",
+     "ex": "Nach dem Skandal zog der Minister die Konsequenzen und trat zurück.",
+     "ex_en": "After the scandal the minister drew the consequences and resigned.",
+     "use": "produce"
+    },
+    {
+     "de": "in Frage kommen",
+     "en": "to be a possibility, to be eligible",
+     "pos": "phrase",
+     "ex": "Für die Stelle kommen nur zwei Bewerberinnen in Frage.",
+     "ex_en": "Only two applicants are possibilities for the position.",
+     "use": "produce"
+    },
+    {
+     "de": "in Angriff nehmen",
+     "en": "to tackle a task, to start on it",
+     "pos": "phrase",
+     "ex": "Im Frühjahr nehmen wir endlich die Renovierung in Angriff.",
+     "ex_en": "In spring we will finally tackle the renovation.",
+     "use": "produce"
+    },
+    {
+     "de": "in Erfahrung bringen",
+     "en": "(formal) to find out, ascertain",
+     "pos": "phrase",
+     "ex": "Die Polizei konnte die Adresse des Halters in Erfahrung bringen.",
+     "ex_en": "The police were able to ascertain the keeper's address.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdn. in Verlegenheit bringen",
+     "en": "to embarrass someone, to put them on the spot",
+     "pos": "phrase",
+     "ex": "Die direkte Frage brachte den Sprecher sichtlich in Verlegenheit.",
+     "ex_en": "The direct question visibly embarrassed the spokesman.",
+     "use": "produce"
+    },
+    {
+     "de": "etwas in Gang setzen",
+     "en": "to set something going (a process or machine)",
+     "pos": "phrase",
+     "ex": "Der Brief des Anwalts setzte das Verfahren in Gang.",
+     "ex_en": "The lawyer's letter set the proceedings going.",
+     "use": "produce"
+    },
+    {
+     "de": "in Gang kommen",
+     "en": "to get going, to get under way",
+     "pos": "phrase",
+     "ex": "Das Gespräch kam nur langsam in Gang.",
+     "ex_en": "The conversation got going only slowly.",
+     "use": "produce"
+    },
+    {
+     "de": "etwas in Rechnung stellen",
+     "en": "to invoice, to charge for something",
+     "pos": "phrase",
+     "ex": "Die Anfahrt wird Ihnen mit 40 Euro in Rechnung gestellt.",
+     "ex_en": "You will be charged 40 euros for the call-out.",
+     "use": "recognise"
+    },
+    {
+     "de": "in Schwierigkeiten geraten",
+     "en": "to run into difficulties",
+     "pos": "phrase",
+     "ex": "Durch den Zahlungsausfall geriet der Betrieb in Schwierigkeiten.",
+     "ex_en": "The business ran into difficulties through the payment default.",
+     "use": "produce"
+    },
+    {
+     "de": "in Vergessenheit geraten",
+     "en": "to fall into oblivion, to be forgotten over time",
+     "pos": "phrase",
+     "ex": "Viele alte Handwerke sind inzwischen in Vergessenheit geraten.",
+     "ex_en": "Many old crafts have fallen into oblivion by now.",
+     "use": "produce"
+    },
+    {
+     "de": "in Mitleidenschaft ziehen",
+     "en": "to affect, to damage as a side effect",
+     "pos": "phrase",
+     "ex": "Der Wasserschaden hat auch die Wohnung darunter in Mitleidenschaft gezogen.",
+     "ex_en": "The water damage also affected the flat below.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdm. etwas in Aussicht stellen",
+     "en": "to hold out the prospect of something",
+     "pos": "phrase",
+     "ex": "Die Firma stellte ihr eine Beförderung in Aussicht.",
+     "ex_en": "The company held out the prospect of a promotion to her.",
+     "use": "recognise"
+    },
+    {
+     "de": "etwas in Einklang bringen mit + Dat.",
+     "en": "to reconcile, to make compatible with",
+     "pos": "phrase",
+     "ex": "Es ist schwer, Beruf und Pflege der Eltern in Einklang zu bringen.",
+     "ex_en": "It's hard to reconcile work with caring for one's parents.",
+     "use": "produce"
+    },
+    {
+     "de": "ins Leben rufen",
+     "en": "to found, to bring into being",
+     "pos": "phrase",
+     "ex": "Die Stiftung wurde von einer Unternehmerin ins Leben gerufen.",
+     "ex_en": "The foundation was set up by a businesswoman.",
+     "use": "produce"
+    },
+    {
+     "de": "etwas ins Auge fassen",
+     "en": "to consider, to contemplate doing something",
+     "pos": "phrase",
+     "ex": "Das Paar fasst einen Umzug aufs Land ins Auge.",
+     "ex_en": "The couple is contemplating moving to the country.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-nvv-nehmen-erheben",
+   "title": "Nomen-Verb-Verbindungen: nehmen, finden, leisten, erheben",
+   "title_en": "Noun-verb phrases: nehmen, finden, leisten, erheben",
+   "words": [
+    {
+     "de": "Anteil nehmen an + Dat.",
+     "en": "to sympathise with, to show sympathy for",
+     "pos": "phrase",
+     "ex": "Die ganze Stadt nahm am Schicksal der Opfer Anteil.",
+     "ex_en": "The whole town sympathised with the fate of the victims.",
+     "use": "produce"
+    },
+    {
+     "de": "die Initiative ergreifen",
+     "en": "to take the initiative",
+     "pos": "phrase",
+     "ex": "Als niemand etwas tat, ergriff eine Nachbarin die Initiative.",
+     "ex_en": "When nobody did anything, one neighbour took the initiative.",
+     "use": "produce"
+    },
+    {
+     "de": "das Wort ergreifen",
+     "en": "(formal) to begin to speak in a meeting",
+     "pos": "phrase",
+     "ex": "Nach der Pause ergriff die Vorsitzende das Wort.",
+     "ex_en": "After the break the chairwoman began to speak.",
+     "use": "produce"
+    },
+    {
+     "de": "die Flucht ergreifen",
+     "en": "to take flight, to run away",
+     "pos": "phrase",
+     "ex": "Nach dem Unfall ergriff der Fahrer die Flucht.",
+     "ex_en": "After the accident the driver ran away.",
+     "use": "recognise"
+    },
+    {
+     "de": "Vorkehrungen treffen",
+     "en": "to make arrangements or take precautions",
+     "pos": "phrase",
+     "ex": "Für den Stromausfall hatte das Krankenhaus Vorkehrungen getroffen.",
+     "ex_en": "The hospital had taken precautions for the power cut.",
+     "use": "produce"
+    },
+    {
+     "de": "Beachtung finden",
+     "en": "to get attention, to be noticed",
+     "pos": "phrase",
+     "ex": "Das Buch fand kaum Beachtung.",
+     "ex_en": "The book got hardly any attention.",
+     "use": "produce"
+    },
+    {
+     "de": "Berücksichtigung finden",
+     "en": "(formal) to be taken into consideration",
+     "pos": "phrase",
+     "ex": "Verspätete Anträge können leider keine Berücksichtigung finden.",
+     "ex_en": "Unfortunately, late applications cannot be taken into consideration.",
+     "use": "recognise"
+    },
+    {
+     "de": "Widerstand leisten",
+     "en": "to offer resistance, to resist",
+     "pos": "phrase",
+     "ex": "Der Täter leistete bei der Festnahme keinen Widerstand.",
+     "ex_en": "The offender offered no resistance during the arrest.",
+     "use": "produce"
+    },
+    {
+     "de": "Folge leisten",
+     "en": "(+ Dat., formal) to comply with, to obey (a summons or request)",
+     "pos": "phrase",
+     "ex": "Der Zeuge leistete der Vorladung nicht Folge.",
+     "ex_en": "The witness did not comply with the summons.",
+     "use": "recognise"
+    },
+    {
+     "de": "Klarheit schaffen",
+     "en": "to clear up uncertainty",
+     "pos": "phrase",
+     "ex": "Ein Gespräch mit dem Anwalt soll Klarheit schaffen.",
+     "ex_en": "A talk with the lawyer is meant to clear up the uncertainty.",
+     "use": "produce"
+    },
+    {
+     "de": "jdm. Glauben schenken",
+     "en": "to believe someone (formal)",
+     "pos": "phrase",
+     "ex": "Das Gericht schenkte der Zeugin keinen Glauben.",
+     "ex_en": "The court did not believe the witness.",
+     "use": "recognise"
+    },
+    {
+     "de": "Zweifel hegen an + Dat.",
+     "en": "(formal) to have doubts about",
+     "pos": "phrase",
+     "ex": "Die Prüfer hegen Zweifel an der Echtheit der Urkunde.",
+     "ex_en": "The inspectors have doubts about the authenticity of the document.",
+     "use": "recognise"
+    },
+    {
+     "de": "Anspruch erheben auf + Akk.",
+     "en": "to claim, to lay claim to",
+     "pos": "phrase",
+     "ex": "Beide Geschwister erheben Anspruch auf das Haus.",
+     "ex_en": "Both siblings lay claim to the house.",
+     "use": "produce"
+    },
+    {
+     "de": "Einspruch erheben",
+     "en": "to lodge an objection (against a decision, in court)",
+     "pos": "phrase",
+     "ex": "Gegen den Bußgeldbescheid kann man innerhalb von zwei Wochen Einspruch erheben.",
+     "ex_en": "You can lodge an objection against the fine notice within two weeks.",
+     "use": "produce"
+    },
+    {
+     "de": "Klage erheben",
+     "en": "(legal) to file a lawsuit",
+     "pos": "phrase",
+     "ex": "Die Mieter erhoben Klage gegen die Hausverwaltung.",
+     "ex_en": "The tenants filed a lawsuit against the property management.",
+     "use": "recognise"
+    },
+    {
+     "de": "Vorwürfe erheben gegen + Akk.",
+     "en": "to make accusations against",
+     "pos": "phrase",
+     "ex": "Eine frühere Mitarbeiterin erhebt schwere Vorwürfe gegen die Klinik.",
+     "ex_en": "A former employee is making serious accusations against the clinic.",
+     "use": "produce"
+    },
+    {
+     "de": "Beschwerde einlegen",
+     "en": "to lodge a formal complaint",
+     "pos": "phrase",
+     "ex": "Der Fahrgast legte bei der Bahn Beschwerde ein.",
+     "ex_en": "The passenger lodged a formal complaint with the railway.",
+     "use": "produce"
+    },
+    {
+     "de": "den Grundstein legen für + Akk.",
+     "en": "to lay the foundations for",
+     "pos": "phrase",
+     "ex": "Diese Erfindung legte den Grundstein für den Erfolg der Firma.",
+     "ex_en": "This invention laid the foundations for the company's success.",
+     "use": "produce"
+    },
+    {
+     "de": "ein Geständnis ablegen",
+     "en": "to make a confession",
+     "pos": "phrase",
+     "ex": "Unter dem Druck der Beweise legte der Täter ein Geständnis ab.",
+     "ex_en": "Under the pressure of the evidence the offender confessed.",
+     "use": "produce"
+    },
+    {
+     "de": "jdm. eine Absage erteilen",
+     "en": "to turn someone down formally, to reject a proposal",
+     "pos": "phrase",
+     "ex": "Der Stadtrat erteilte dem Bauprojekt eine klare Absage.",
+     "ex_en": "The town council clearly rejected the building project.",
+     "use": "recognise"
+    },
+    {
+     "de": "Lehren ziehen aus + Dat.",
+     "en": "to learn lessons from",
+     "pos": "phrase",
+     "ex": "Aus dem Hochwasser hat die Gemeinde ihre Lehren gezogen.",
+     "ex_en": "The municipality has learnt its lessons from the flood.",
+     "use": "produce"
+    },
+    {
+     "de": "Gefahr laufen",
+     "en": "(+ zu + Inf.) to run the risk of",
+     "pos": "phrase",
+     "ex": "Wer die Frist versäumt, läuft Gefahr, alle Ansprüche zu verlieren.",
+     "ex_en": "Anyone who misses the deadline runs the risk of losing all claims.",
+     "use": "recognise"
+    },
+    {
+     "de": "Sorge tragen für + Akk.",
+     "en": "(formal) to see to it, to ensure",
+     "pos": "phrase",
+     "ex": "Der Vermieter hat für eine funktionierende Heizung Sorge zu tragen.",
+     "ex_en": "The landlord has to ensure a working heating system.",
+     "use": "recognise"
+    },
+    {
+     "de": "Früchte tragen",
+     "en": "to pay off, to show results",
+     "pos": "phrase",
+     "ex": "Die jahrelange Überzeugungsarbeit trägt nun Früchte.",
+     "ex_en": "The years of persuading are now paying off.",
+     "use": "produce"
+    },
+    {
+     "de": "Anstalten machen",
+     "en": "(+ zu + Inf., often negative) to show signs of doing something",
+     "pos": "phrase",
+     "ex": "Der Gast machte keine Anstalten, seine Rechnung zu bezahlen.",
+     "ex_en": "The guest showed no sign of paying his bill.",
+     "use": "recognise"
+    },
+    {
+     "de": "sein Augenmerk richten auf + Akk.",
+     "en": "(formal) to focus one's attention on",
+     "pos": "phrase",
+     "ex": "Die Prüfer richten ihr Augenmerk vor allem auf die Reisekosten.",
+     "ex_en": "The auditors are focusing mainly on travel expenses.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-kollokationen",
+   "title": "Kollokationen: was zusammengehört",
+   "title_en": "Collocations: words that go together",
+   "words": [
+    {
+     "de": "eine Frist versäumen",
+     "en": "to miss a deadline",
+     "pos": "phrase",
+     "ex": "Weil sie die Frist versäumt hat, verfällt der Anspruch.",
+     "ex_en": "Because she missed the deadline, the claim lapses.",
+     "use": "produce"
+    },
+    {
+     "de": "ein Versprechen brechen",
+     "en": "to fail to keep one's word to someone",
+     "pos": "phrase",
+     "ex": "Die Regierung hat ihr wichtigstes Versprechen gebrochen.",
+     "ex_en": "The government has failed to honour its most important pledge.",
+     "use": "produce"
+    },
+    {
+     "de": "den Überblick behalten",
+     "en": "to keep track of everything",
+     "pos": "phrase",
+     "ex": "Bei so vielen Abos ist es schwer, den Überblick zu behalten.",
+     "ex_en": "With so many subscriptions it's hard to keep track of everything.",
+     "use": "produce"
+    },
+    {
+     "de": "Bedenken zerstreuen",
+     "en": "to dispel concerns",
+     "pos": "phrase",
+     "ex": "Der Arzt konnte die Bedenken der Eltern zerstreuen.",
+     "ex_en": "The doctor was able to dispel the parents' concerns.",
+     "use": "recognise"
+    },
+    {
+     "de": "einen Streit beilegen",
+     "en": "to settle a dispute",
+     "pos": "phrase",
+     "ex": "Vor Gericht konnten die Nachbarn ihren Streit endlich beilegen.",
+     "ex_en": "In court the neighbours were finally able to settle their dispute.",
+     "use": "produce"
+    },
+    {
+     "de": "Tatsachen schaffen",
+     "en": "to create a fait accompli, to act before others can object",
+     "pos": "phrase",
+     "ex": "Der Investor schuf Tatsachen und ließ das Haus abreißen.",
+     "ex_en": "The investor presented everyone with a fait accompli and had the house demolished.",
+     "use": "recognise"
+    },
+    {
+     "de": "einen Termin wahrnehmen",
+     "en": "(formal) to attend an appointment",
+     "pos": "phrase",
+     "ex": "Wenn Sie den Termin nicht wahrnehmen können, sagen Sie bitte rechtzeitig ab.",
+     "ex_en": "If you can't attend the appointment, please cancel in good time.",
+     "use": "produce"
+    },
+    {
+     "de": "Interessen wahren",
+     "en": "to safeguard interests",
+     "pos": "phrase",
+     "ex": "Der Betriebsrat soll die Interessen der Beschäftigten wahren.",
+     "ex_en": "The works council is supposed to safeguard the employees' interests.",
+     "use": "produce"
+    },
+    {
+     "de": "den Schein wahren",
+     "en": "to keep up appearances",
+     "pos": "phrase",
+     "ex": "Nach außen wahrte das Paar lange den Schein.",
+     "ex_en": "Outwardly the couple kept up appearances for a long time.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Gesicht wahren",
+     "en": "to save face, to avoid public embarrassment",
+     "pos": "phrase",
+     "ex": "Mit dem Kompromiss konnten beide Seiten das Gesicht wahren.",
+     "ex_en": "With the compromise both sides were able to save face.",
+     "use": "produce"
+    },
+    {
+     "de": "das Gesicht verlieren",
+     "en": "to lose face",
+     "pos": "phrase",
+     "ex": "In dieser Kultur ist es besonders schlimm, das Gesicht zu verlieren.",
+     "ex_en": "In this culture it is especially bad to lose face.",
+     "use": "produce"
+    },
+    {
+     "de": "Stillschweigen bewahren",
+     "en": "(formal) to keep something confidential",
+     "pos": "phrase",
+     "ex": "Über den Inhalt des Vergleichs bewahren beide Seiten Stillschweigen.",
+     "ex_en": "Both sides are keeping the content of the settlement confidential.",
+     "use": "recognise"
+    },
+    {
+     "de": "ein triftiger Grund",
+     "en": "a valid, compelling reason",
+     "pos": "phrase",
+     "ex": "Ohne triftigen Grund darf der Vermieter die Wohnung nicht betreten.",
+     "ex_en": "Without a valid reason the landlord may not enter the flat.",
+     "use": "recognise"
+    },
+    {
+     "de": "eine herbe Enttäuschung",
+     "en": "a bitter disappointment",
+     "pos": "phrase",
+     "ex": "Das Urteil war für die Klägerin eine herbe Enttäuschung.",
+     "ex_en": "The verdict was a bitter disappointment for the plaintiff.",
+     "use": "recognise"
+    },
+    {
+     "de": "ein schwacher Trost",
+     "en": "cold comfort, little consolation",
+     "pos": "phrase",
+     "ex": "Dass auch andere betroffen sind, ist für ihn nur ein schwacher Trost.",
+     "ex_en": "That others are affected too is only little consolation for him.",
+     "use": "recognise"
+    },
+    {
+     "de": "ein offenes Geheimnis",
+     "en": "an open secret",
+     "pos": "phrase",
+     "ex": "Dass die Filiale schließt, ist längst ein offenes Geheimnis.",
+     "ex_en": "That the branch is closing has long been an open secret.",
+     "use": "produce"
+    },
+    {
+     "de": "eine stichhaltige Begründung",
+     "en": "a sound, watertight justification",
+     "pos": "phrase",
+     "ex": "Für eine Mieterhöhung braucht es eine stichhaltige Begründung.",
+     "ex_en": "A rent increase needs a sound justification.",
+     "use": "produce"
+    },
+    {
+     "de": "dringender Handlungsbedarf",
+     "en": "an urgent need for action",
+     "pos": "phrase",
+     "ex": "Bei der Pflege besteht dringender Handlungsbedarf.",
+     "ex_en": "In the care sector there is an urgent need for action.",
+     "use": "produce"
+    },
+    {
+     "de": "Vorwürfe zurückweisen",
+     "en": "to reject accusations",
+     "pos": "phrase",
+     "ex": "Der Vereinsvorstand weist alle Vorwürfe entschieden zurück.",
+     "ex_en": "The club's board firmly rejects all accusations.",
+     "use": "produce"
+    },
+    {
+     "de": "einen Vorschlag unterbreiten",
+     "en": "(formal) to submit a proposal",
+     "pos": "phrase",
+     "ex": "Die Maklerin unterbreitete den Erben einen Vorschlag.",
+     "ex_en": "The agent submitted a proposal to the heirs.",
+     "use": "produce"
+    },
+    {
+     "de": "einen Fehler einräumen",
+     "en": "to admit a mistake (formal)",
+     "pos": "phrase",
+     "ex": "Die Klinik räumte den Fehler erst nach Monaten ein.",
+     "ex_en": "The clinic only admitted the mistake after months.",
+     "use": "produce"
+    },
+    {
+     "de": "eine Debatte entfachen",
+     "en": "to spark a debate",
+     "pos": "phrase",
+     "ex": "Das Interview entfachte eine heftige Debatte über Mietpreise.",
+     "ex_en": "The interview sparked a heated debate about rents.",
+     "use": "recognise"
+    },
+    {
+     "de": "einen Streit vom Zaun brechen",
+     "en": "to deliberately start a quarrel",
+     "pos": "phrase",
+     "ex": "Wegen einer Kleinigkeit brach er einen Streit vom Zaun.",
+     "ex_en": "He deliberately started a quarrel over a trifle.",
+     "use": "recognise"
+    },
+    {
+     "de": "sein Wort halten",
+     "en": "to keep a promise",
+     "pos": "phrase",
+     "ex": "Der Handwerker hat sein Wort gehalten und kam pünktlich.",
+     "ex_en": "The tradesman kept his promise and came on time.",
+     "use": "produce"
+    },
+    {
+     "de": "die Binsenweisheit",
+     "en": "truism, something too obvious to be worth saying",
+     "pos": "noun",
+     "ex": "Dass Sport gesund ist, ist eine Binsenweisheit.",
+     "ex_en": "That exercise is healthy is a truism.",
+     "plural": "die Binsenweisheiten",
+     "use": "recognise"
+    },
+    {
+     "de": "das Totschlagargument",
+     "en": "argument used to end a discussion rather than to contribute",
+     "pos": "noun",
+     "ex": "„Das haben wir schon immer so gemacht“ ist ein klassisches Totschlagargument.",
+     "ex_en": "\"We've always done it this way\" is a classic conversation-killing argument.",
+     "plural": "die Totschlagargumente",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-gesprochen",
+   "title": "Gesprochene Sprache: Reaktionen und Slang",
+   "title_en": "Spoken German: reactions and slang",
+   "words": [
+    {
+     "de": "sag bloß!",
+     "en": "you don't say! really? (surprise)",
+     "pos": "phrase",
+     "ex": "„Die Meiers ziehen weg.“ – „Sag bloß! Das wusste ich gar nicht.“",
+     "ex_en": "\"The Meiers are moving away.\" \"You don't say! I had no idea.\"",
+     "use": "produce"
+    },
+    {
+     "de": "von wegen!",
+     "en": "no way! that's not true at all (contradicting)",
+     "pos": "phrase",
+     "ex": "„Der Umzug war sicher billig.“ – „Von wegen! Allein der Transporter hat 800 Euro gekostet.“",
+     "ex_en": "\"The move must have been cheap.\" \"Far from it! The van alone cost 800 euros.\"",
+     "use": "recognise"
+    },
+    {
+     "de": "nicht die Bohne",
+     "en": "not in the slightest (colloquial)",
+     "pos": "phrase",
+     "ex": "Das interessiert ihn nicht die Bohne.",
+     "ex_en": "That doesn't interest him in the slightest.",
+     "use": "recognise"
+    },
+    {
+     "de": "das kommt nicht in die Tüte",
+     "en": "that's out of the question (colloquial)",
+     "pos": "phrase",
+     "ex": "Noch mehr Überstunden? Das kommt nicht in die Tüte!",
+     "ex_en": "Even more overtime? That's out of the question!",
+     "use": "recognise"
+    },
+    {
+     "de": "das geht auf meine Kappe",
+     "en": "that's my responsibility; this one's on me",
+     "pos": "phrase",
+     "ex": "Der Fehler im Bericht geht auf meine Kappe.",
+     "ex_en": "The mistake in the report is my responsibility.",
+     "use": "recognise"
+    },
+    {
+     "de": "das ist nicht mein Bier",
+     "en": "that's not my problem or business (colloquial)",
+     "pos": "phrase",
+     "ex": "Wie die Abteilung das regelt, ist nicht mein Bier.",
+     "ex_en": "How the department sorts that out is none of my business.",
+     "use": "recognise"
+    },
+    {
+     "de": "das hat mir gerade noch gefehlt",
+     "en": "that's all I needed (ironic, about more bad luck)",
+     "pos": "phrase",
+     "ex": "Jetzt auch noch ein Platten! Das hat mir gerade noch gefehlt.",
+     "ex_en": "A flat tyre as well now! That's all I needed.",
+     "use": "recognise"
+    },
+    {
+     "de": "das will was heißen",
+     "en": "that's saying something",
+     "pos": "phrase",
+     "ex": "Sie hat sich beschwert, und das will was heißen, denn sie ist sonst sehr geduldig.",
+     "ex_en": "She complained, and that's saying something, because she's normally very patient.",
+     "use": "recognise"
+    },
+    {
+     "de": "ich glaub, mein Schwein pfeift",
+     "en": "I can't believe it, I don't believe my ears or eyes (colloquial, amazed or outraged)",
+     "pos": "phrase",
+     "ex": "Der will 3000 Euro für diese Karre? Ich glaub, mein Schwein pfeift!",
+     "ex_en": "He wants 3000 euros for this old banger? I can't believe it!",
+     "use": "recognise"
+    },
+    {
+     "de": "mach mal halblang!",
+     "en": "calm down, don't exaggerate (colloquial)",
+     "pos": "phrase",
+     "ex": "Mach mal halblang, so schlimm war der Fehler nun auch wieder nicht.",
+     "ex_en": "Calm down, the mistake really wasn't that bad.",
+     "use": "recognise"
+    },
+    {
+     "de": "Schwamm drüber!",
+     "en": "let's forget about it, no hard feelings",
+     "pos": "phrase",
+     "ex": "Du hast dich entschuldigt, also Schwamm drüber.",
+     "ex_en": "You've apologised, so let's forget about it.",
+     "use": "recognise"
+    },
+    {
+     "de": "wie dem auch sei",
+     "en": "be that as it may, anyway",
+     "pos": "phrase",
+     "ex": "Wie dem auch sei, die Rechnung muss bezahlt werden.",
+     "ex_en": "Be that as it may, the bill has to be paid.",
+     "use": "produce"
+    },
+    {
+     "de": "offen gestanden",
+     "en": "to be honest, frankly (a little more formal than \"ehrlich gesagt\")",
+     "pos": "phrase",
+     "ex": "Offen gestanden halte ich den Preis für überzogen.",
+     "ex_en": "To be honest, I think the price is excessive.",
+     "use": "produce"
+    },
+    {
+     "de": "nichts für ungut",
+     "en": "no offence meant (softening a criticism)",
+     "pos": "phrase",
+     "ex": "Nichts für ungut, aber Ihr Hund bellt wirklich jede Nacht.",
+     "ex_en": "No offence, but your dog really does bark every night.",
+     "use": "produce"
+    },
+    {
+     "de": "mach dir nichts draus",
+     "en": "don't worry about it, don't let it get to you",
+     "pos": "phrase",
+     "ex": "Mach dir nichts draus, beim nächsten Mal klappt die Prüfung.",
+     "ex_en": "Don't let it get to you, you'll pass the exam next time.",
+     "use": "produce"
+    },
+    {
+     "de": "der Krempel",
+     "en": "junk, assorted stuff of little value (colloquial, dismissive)",
+     "pos": "noun",
+     "ex": "Den ganzen Krempel im Keller sollten wir endlich wegwerfen.",
+     "ex_en": "We should finally throw out all that junk in the cellar.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Knast",
+     "en": "prison, jail (colloquial)",
+     "pos": "noun",
+     "ex": "Für Steuerhinterziehung kann man in den Knast kommen.",
+     "ex_en": "You can end up in jail for tax evasion.",
+     "plural": "die Knäste",
+     "use": "recognise"
+    },
+    {
+     "de": "die Karre",
+     "en": "car, especially an old one (colloquial)",
+     "pos": "noun",
+     "ex": "Seine alte Karre springt im Winter kaum noch an.",
+     "ex_en": "His old banger hardly starts any more in winter.",
+     "plural": "die Karren",
+     "use": "recognise"
+    },
+    {
+     "de": "pennen",
+     "en": "to sleep (colloquial)",
+     "pos": "verb",
+     "ex": "Nach der Party hat er bei einem Freund auf dem Sofa gepennt.",
+     "ex_en": "After the party he crashed on a friend's sofa.",
+     "forms": "pennt, pennte, hat gepennt",
+     "use": "recognise"
+    },
+    {
+     "de": "klauen",
+     "en": "to nick, to steal (colloquial)",
+     "pos": "verb",
+     "ex": "Am Bahnhof wurde ihr das Fahrrad geklaut.",
+     "ex_en": "Her bike got nicked at the station.",
+     "forms": "klaut, klaute, hat geklaut",
+     "use": "produce"
+    },
+    {
+     "de": "kapieren",
+     "en": "to get it, to understand (colloquial)",
+     "pos": "verb",
+     "ex": "Das Mietrecht kapiert doch kein normaler Mensch.",
+     "ex_en": "No normal person gets tenancy law.",
+     "forms": "kapiert, kapierte, hat kapiert",
+     "use": "produce"
+    },
+    {
+     "de": "abhauen",
+     "en": "to clear off, to run away (colloquial); separable",
+     "pos": "verb",
+     "ex": "Der Dieb haute ab, bevor die Polizei kam.",
+     "ex_en": "The thief cleared off before the police came.",
+     "forms": "haut ab, haute ab, ist abgehauen",
+     "use": "produce"
+    },
+    {
+     "de": "meckern",
+     "en": "to moan, to grumble (colloquial)",
+     "pos": "verb",
+     "ex": "Statt zu meckern, könnte er ja mal selbst helfen.",
+     "ex_en": "Instead of moaning he could help for once himself.",
+     "forms": "meckert, meckerte, hat gemeckert",
+     "use": "produce"
+    },
+    {
+     "de": "nörgeln",
+     "en": "to carp, to keep finding small faults",
+     "pos": "verb",
+     "ex": "Der Kunde nörgelte an allem herum.",
+     "ex_en": "The customer kept finding fault with everything.",
+     "forms": "nörgelt, nörgelte, hat genörgelt",
+     "use": "recognise"
+    },
+    {
+     "de": "schuften",
+     "en": "to slave away, to work very hard (colloquial)",
+     "pos": "verb",
+     "ex": "Jahrelang hat sie für das Haus geschuftet.",
+     "ex_en": "She slaved away for years for the house.",
+     "forms": "schuftet, schuftete, hat geschuftet",
+     "use": "recognise"
+    },
+    {
+     "de": "ätzend",
+     "en": "really awful, a pain (youth slang)",
+     "pos": "adj",
+     "ex": "Die Warterei beim Amt ist einfach ätzend.",
+     "ex_en": "All the waiting at the office is just awful.",
+     "use": "recognise"
+    },
+    {
+     "de": "krass",
+     "en": "extreme, shocking; also \"wow\" (colloquial)",
+     "pos": "adj",
+     "ex": "Die Mieten in München sind echt krass.",
+     "ex_en": "The rents in Munich are really extreme.",
+     "use": "produce"
+    },
+    {
+     "de": "spießig",
+     "en": "narrow-minded and conventional, bourgeois (critical)",
+     "pos": "adj",
+     "ex": "Sein Vater findet Tattoos schrecklich, er ist ziemlich spießig.",
+     "ex_en": "His father finds tattoos terrible; he's pretty conventional and narrow-minded.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-formell",
+   "title": "Formelle Wendungen und Amtssprache",
+   "title_en": "Formal phrases and official language",
+   "words": [
+    {
+     "de": "mit Rücksicht auf + Akk.",
+     "en": "out of consideration for",
+     "pos": "phrase",
+     "ex": "Mit Rücksicht auf die Nachbarn bitten wir um Ruhe ab 22 Uhr.",
+     "ex_en": "Out of consideration for the neighbours we ask for quiet after 10 p.m.",
+     "use": "produce"
+    },
+    {
+     "de": "im Anschluss an + Akk.",
+     "en": "immediately after, following",
+     "pos": "phrase",
+     "ex": "Im Anschluss an den Vortrag gibt es einen kleinen Empfang.",
+     "ex_en": "Following the talk there will be a small reception.",
+     "use": "produce"
+    },
+    {
+     "de": "in Übereinstimmung mit + Dat.",
+     "en": "in agreement with, in accordance with",
+     "pos": "phrase",
+     "ex": "Die Entscheidung fiel in Übereinstimmung mit den geltenden Regeln.",
+     "ex_en": "The decision was taken in accordance with the applicable rules.",
+     "use": "recognise"
+    },
+    {
+     "de": "Ich wäre Ihnen sehr verbunden, wenn …",
+     "en": "(very polite, in writing) I would be much obliged if ...",
+     "pos": "phrase",
+     "ex": "Ich wäre Ihnen sehr verbunden, wenn Sie mir die Unterlagen bis Freitag zusenden könnten.",
+     "ex_en": "I would be much obliged if you could send me the documents by Friday.",
+     "use": "recognise"
+    },
+    {
+     "de": "Für Rückfragen stehe ich Ihnen gern zur Verfügung.",
+     "en": "(closing formula in a letter) Please do not hesitate to contact me with any questions.",
+     "pos": "phrase",
+     "ex": "Anbei finden Sie den Vertrag. Für Rückfragen stehe ich Ihnen gern zur Verfügung.",
+     "ex_en": "Please find the contract attached. Please contact me with any questions.",
+     "use": "produce"
+    },
+    {
+     "de": "Wir bedauern, Ihnen mitteilen zu müssen, dass …",
+     "en": "(formal letter) We regret to inform you that ...",
+     "pos": "phrase",
+     "ex": "Wir bedauern, Ihnen mitteilen zu müssen, dass Ihr Antrag abgelehnt wurde.",
+     "ex_en": "We regret to inform you that your application has been rejected.",
+     "use": "produce"
+    },
+    {
+     "de": "mein herzliches Beileid",
+     "en": "my sincere condolences",
+     "pos": "phrase",
+     "ex": "Zum Tod Ihrer Mutter spreche ich Ihnen mein herzliches Beileid aus.",
+     "ex_en": "I offer you my sincere condolences on the death of your mother.",
+     "use": "produce"
+    },
+    {
+     "de": "meines Erachtens",
+     "en": "(formal) in my view; abbreviated m. E.",
+     "pos": "phrase",
+     "ex": "Meines Erachtens ist die Kündigung unwirksam.",
+     "ex_en": "In my view the termination is invalid.",
+     "use": "produce"
+    },
+    {
+     "de": "aller Voraussicht nach",
+     "en": "in all likelihood, as far as can be foreseen",
+     "pos": "phrase",
+     "ex": "Die Bauarbeiten dauern aller Voraussicht nach bis Juni.",
+     "ex_en": "The building work will in all likelihood last until June.",
+     "use": "recognise"
+    },
+    {
+     "de": "nach bestem Wissen und Gewissen",
+     "en": "to the best of one's knowledge and belief",
+     "pos": "phrase",
+     "ex": "Der Zeuge antwortete nach bestem Wissen und Gewissen.",
+     "ex_en": "The witness answered to the best of his knowledge and belief.",
+     "use": "recognise"
+    },
+    {
+     "de": "ohne Gewähr",
+     "en": "without guarantee (of accuracy)",
+     "pos": "phrase",
+     "ex": "Alle Angaben auf der Website sind ohne Gewähr.",
+     "ex_en": "All information on the website is given without guarantee.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Einfachheit halber",
+     "en": "for the sake of simplicity",
+     "pos": "phrase",
+     "ex": "Der Einfachheit halber überweise ich den ganzen Betrag.",
+     "ex_en": "For the sake of simplicity I'll transfer the whole amount.",
+     "use": "recognise"
+    },
+    {
+     "de": "aus gegebenem Anlass",
+     "en": "in view of recent events (often in a notice)",
+     "pos": "phrase",
+     "ex": "Aus gegebenem Anlass erinnern wir daran, dass die Haustür nachts abzuschließen ist.",
+     "ex_en": "In view of recent events, we remind you that the front door is to be locked at night.",
+     "use": "recognise"
+    },
+    {
+     "de": "bis auf Weiteres",
+     "en": "until further notice",
+     "pos": "phrase",
+     "ex": "Die Filiale bleibt bis auf Weiteres geschlossen.",
+     "ex_en": "The branch remains closed until further notice.",
+     "use": "produce"
+    },
+    {
+     "de": "mit sofortiger Wirkung",
+     "en": "with immediate effect",
+     "pos": "phrase",
+     "ex": "Der Trainer wurde mit sofortiger Wirkung entlassen.",
+     "ex_en": "The coach was dismissed with immediate effect.",
+     "use": "produce"
+    },
+    {
+     "de": "umgehend",
+     "en": "(formal) promptly, by return",
+     "pos": "adv",
+     "ex": "Bitte antworten Sie umgehend auf dieses Schreiben.",
+     "ex_en": "Please reply to this letter promptly.",
+     "use": "produce"
+    },
+    {
+     "de": "unverzüglich",
+     "en": "(legal) without delay, immediately",
+     "pos": "adv",
+     "ex": "Einen Schaden müssen Sie unverzüglich melden.",
+     "ex_en": "You must report any damage without delay.",
+     "use": "produce"
+    },
+    {
+     "de": "anbei",
+     "en": "(in letters) enclosed, attached",
+     "pos": "adv",
+     "ex": "Anbei erhalten Sie die gewünschten Unterlagen.",
+     "ex_en": "Please find enclosed the documents you requested.",
+     "use": "produce"
+    },
+    {
+     "de": "hiermit",
+     "en": "(formal) hereby",
+     "pos": "adv",
+     "ex": "Hiermit kündige ich den Vertrag zum 31. März.",
+     "ex_en": "I hereby terminate the contract as of 31 March.",
+     "use": "produce"
+    },
+    {
+     "de": "diesbezüglich",
+     "en": "(formal) in this regard, regarding this",
+     "pos": "adv",
+     "ex": "Diesbezüglich liegen uns keine weiteren Informationen vor.",
+     "ex_en": "We have no further information in this regard.",
+     "use": "produce"
+    },
+    {
+     "de": "nachstehend",
+     "en": "(formal) below, following in the text",
+     "pos": "adj",
+     "ex": "Die nachstehenden Bedingungen gelten für alle Kunden.",
+     "ex_en": "The following conditions apply to all customers.",
+     "use": "recognise"
+    },
+    {
+     "de": "vorsorglich",
+     "en": "as a precaution",
+     "pos": "adj",
+     "ex": "Die Bank sperrte die Karte vorsorglich.",
+     "ex_en": "The bank blocked the card as a precaution.",
+     "use": "produce"
+    },
+    {
+     "de": "das Rundschreiben",
+     "en": "circular letter sent to all members or staff",
+     "pos": "noun",
+     "ex": "Über die Änderung informiert ein Rundschreiben an alle Mieter.",
+     "ex_en": "A circular to all tenants gives information about the change.",
+     "plural": "die Rundschreiben",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kenntnisnahme",
+     "en": "(formal) notice, acknowledgement that something has been read",
+     "pos": "noun",
+     "ex": "Das Protokoll geht allen Beteiligten zur Kenntnisnahme zu.",
+     "ex_en": "The minutes are sent to all parties for their information.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Umgangsform",
+     "en": "manners, way of behaving socially (usually plural)",
+     "pos": "noun",
+     "ex": "Im Büro legt man Wert auf gute Umgangsformen.",
+     "ex_en": "In the office good manners are valued.",
+     "plural": "die Umgangsformen",
+     "use": "produce"
+    },
+    {
+     "de": "der Knigge",
+     "en": "guide to good manners; etiquette book",
+     "pos": "noun",
+     "ex": "Für das Geschäftsessen hat er extra einen Knigge gelesen.",
+     "ex_en": "For the business dinner he specially read a guide to etiquette.",
+     "plural": "die Knigge",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-haushalt",
+   "title": "Haushalt, Reparaturen und Handwerker",
+   "title_en": "Household, repairs and tradespeople",
+   "words": [
+    {
+     "de": "der Abfluss",
+     "en": "drain (of a sink or bath)",
+     "pos": "noun",
+     "ex": "Der Abfluss in der Dusche ist schon wieder verstopft.",
+     "ex_en": "The drain in the shower is blocked again.",
+     "plural": "die Abflüsse",
+     "use": "produce"
+    },
+    {
+     "de": "der Dachboden",
+     "en": "attic, loft",
+     "pos": "noun",
+     "ex": "Die alten Möbel stehen auf dem Dachboden.",
+     "ex_en": "The old furniture is in the attic.",
+     "plural": "die Dachböden",
+     "use": "produce"
+    },
+    {
+     "de": "der Dübel",
+     "en": "wall plug (for a screw in a wall)",
+     "pos": "noun",
+     "ex": "Für schwere Regale braucht man lange Dübel.",
+     "ex_en": "You need long wall plugs for heavy shelves.",
+     "plural": "die Dübel",
+     "use": "recognise"
+    },
+    {
+     "de": "die Bohrmaschine",
+     "en": "power drill",
+     "pos": "noun",
+     "ex": "Am Sonntag darf man hier keine Bohrmaschine benutzen.",
+     "ex_en": "You aren't allowed to use a power drill here on Sundays.",
+     "plural": "die Bohrmaschinen",
+     "use": "produce"
+    },
+    {
+     "de": "der Schraubenzieher",
+     "en": "screwdriver",
+     "pos": "noun",
+     "ex": "Mit einem kleinen Schraubenzieher ließ sich das Batteriefach öffnen.",
+     "ex_en": "The battery compartment could be opened with a small screwdriver.",
+     "plural": "die Schraubenzieher",
+     "use": "recognise"
+    },
+    {
+     "de": "der Wasserhahn",
+     "en": "tap, faucet",
+     "pos": "noun",
+     "ex": "Der Wasserhahn in der Küche tropft seit Tagen.",
+     "ex_en": "The kitchen tap has been dripping for days.",
+     "plural": "die Wasserhähne",
+     "use": "produce"
+    },
+    {
+     "de": "der Heizkörper",
+     "en": "radiator",
+     "pos": "noun",
+     "ex": "Wenn der Heizkörper gluckert, muss er entlüftet werden.",
+     "ex_en": "If the radiator gurgles, it needs bleeding.",
+     "plural": "die Heizkörper",
+     "use": "produce"
+    },
+    {
+     "de": "die Sicherung",
+     "en": "fuse (also: backup of data)",
+     "pos": "noun",
+     "ex": "Als alle Geräte gleichzeitig liefen, flog die Sicherung raus.",
+     "ex_en": "When all the appliances were running at once, the fuse blew.",
+     "plural": "die Sicherungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Rauchmelder",
+     "en": "smoke alarm",
+     "pos": "noun",
+     "ex": "In Schlafzimmern sind Rauchmelder gesetzlich vorgeschrieben.",
+     "ex_en": "Smoke alarms are required by law in bedrooms.",
+     "plural": "die Rauchmelder",
+     "use": "produce"
+    },
+    {
+     "de": "der Schimmel",
+     "en": "mould (on walls or food)",
+     "pos": "noun",
+     "ex": "Wegen des Schimmels im Bad minderten die Mieter die Miete.",
+     "ex_en": "Because of the mould in the bathroom the tenants reduced the rent.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Feuchtigkeit",
+     "en": "damp, moisture",
+     "pos": "noun",
+     "ex": "Die Feuchtigkeit im Keller hat die Kartons ruiniert.",
+     "ex_en": "The damp in the cellar has ruined the boxes.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Rohrbruch",
+     "en": "burst pipe",
+     "pos": "noun",
+     "ex": "Nach dem Rohrbruch stand das Wasser im ganzen Keller.",
+     "ex_en": "After the burst pipe, there was water in the whole cellar.",
+     "plural": "die Rohrbrüche",
+     "use": "recognise"
+    },
+    {
+     "de": "der Wasserschaden",
+     "en": "water damage",
+     "pos": "noun",
+     "ex": "Die Versicherung kommt für den Wasserschaden auf.",
+     "ex_en": "The insurance will cover the water damage.",
+     "plural": "die Wasserschäden",
+     "use": "produce"
+    },
+    {
+     "de": "der Klempner",
+     "en": "plumber",
+     "pos": "noun",
+     "ex": "Am Wochenende ist ein Klempner besonders teuer.",
+     "ex_en": "At the weekend a plumber is particularly expensive.",
+     "plural": "die Klempner",
+     "use": "produce"
+    },
+    {
+     "de": "der Kostenvoranschlag",
+     "en": "written cost estimate before work begins",
+     "pos": "noun",
+     "ex": "Vor der Reparatur sollte man einen Kostenvoranschlag verlangen.",
+     "ex_en": "Before the repair you should ask for a written estimate.",
+     "plural": "die Kostenvoranschläge",
+     "use": "produce"
+    },
+    {
+     "de": "die Mietminderung",
+     "en": "rent reduction a tenant may claim because of defects",
+     "pos": "noun",
+     "ex": "Bei Baulärm kann eine Mietminderung berechtigt sein.",
+     "ex_en": "With building noise a rent reduction may be justified.",
+     "plural": "die Mietminderungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Sperrmüll",
+     "en": "bulky waste, such as old furniture collected separately",
+     "pos": "noun",
+     "ex": "Das alte Sofa muss zum Sperrmüll.",
+     "ex_en": "The old sofa has to go out as bulky waste.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Kalk",
+     "en": "limescale (in hard water); also lime",
+     "pos": "noun",
+     "ex": "Durch den Kalk im Wasser gehen die Geräte schneller kaputt.",
+     "ex_en": "The limescale in the water makes appliances break down faster.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "entkalken",
+     "en": "to descale (a kettle or coffee machine)",
+     "pos": "verb",
+     "ex": "Die Kaffeemaschine sollte man alle paar Monate entkalken.",
+     "ex_en": "You should descale the coffee machine every few months.",
+     "forms": "entkalkt, entkalkte, hat entkalkt",
+     "use": "recognise"
+    },
+    {
+     "de": "verstopft",
+     "en": "blocked, clogged (a drain, nose or road)",
+     "pos": "adj",
+     "ex": "Das Waschbecken ist verstopft, das Wasser läuft nicht mehr ab.",
+     "ex_en": "The sink is blocked; the water doesn't drain away any more.",
+     "use": "produce"
+    },
+    {
+     "de": "undicht",
+     "en": "leaking, not watertight or airtight",
+     "pos": "adj",
+     "ex": "Durch das undichte Dach tropft es auf den Boden.",
+     "ex_en": "It's dripping onto the floor through the leaking roof.",
+     "use": "produce"
+    },
+    {
+     "de": "abdichten",
+     "en": "to seal up against water or air; separable",
+     "pos": "verb",
+     "ex": "Die Fenster müssen vor dem Winter abgedichtet werden.",
+     "ex_en": "The windows have to be sealed up before winter.",
+     "forms": "dichtet ab, dichtete ab, hat abgedichtet",
+     "use": "recognise"
+    },
+    {
+     "de": "der Schlüsseldienst",
+     "en": "locksmith service for emergency door opening",
+     "pos": "noun",
+     "ex": "Nachts verlangt der Schlüsseldienst oft sehr hohe Preise.",
+     "ex_en": "At night the locksmith service often charges very high prices.",
+     "plural": "die Schlüsseldienste",
+     "use": "produce"
+    },
+    {
+     "de": "sich aussperren",
+     "en": "to lock oneself out; separable",
+     "pos": "verb",
+     "ex": "Ohne Ersatzschlüssel hat er sich schon zum zweiten Mal ausgesperrt.",
+     "ex_en": "Without a spare key he has locked himself out for the second time now.",
+     "forms": "sperrt sich aus, sperrte sich aus, hat sich ausgesperrt",
+     "use": "produce"
+    },
+    {
+     "de": "die Hausratversicherung",
+     "en": "home contents insurance",
+     "pos": "noun",
+     "ex": "Die Hausratversicherung ersetzt die gestohlenen Geräte.",
+     "ex_en": "The contents insurance replaces the stolen appliances.",
+     "plural": "die Hausratversicherungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fliese",
+     "en": "tile (on a wall or floor)",
+     "pos": "noun",
+     "ex": "Im Bad sind ein paar Fliesen gesprungen.",
+     "ex_en": "A few tiles have cracked in the bathroom.",
+     "plural": "die Fliesen",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-geld-alltag",
+   "title": "Geld im Alltag: sparen, Schulden, verschwenden",
+   "title_en": "Money in daily life: saving, debts, wasting",
+   "words": [
+    {
+     "de": "der Dispo",
+     "en": "overdraft facility on a bank account (colloquial)",
+     "pos": "noun",
+     "ex": "Am Monatsende ist sein Konto regelmäßig im Dispo.",
+     "ex_en": "At the end of the month his account is regularly overdrawn.",
+     "plural": "die Dispos",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ratenzahlung",
+     "en": "payment in instalments",
+     "pos": "noun",
+     "ex": "Das Sofa gibt es auch auf Ratenzahlung.",
+     "ex_en": "The sofa is also available on instalment payments.",
+     "plural": "die Ratenzahlungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Bürge",
+     "en": "guarantor (who pays if the debtor cannot)",
+     "pos": "noun",
+     "ex": "Für den Mietvertrag verlangt der Vermieter einen Bürgen.",
+     "ex_en": "For the tenancy agreement the landlord requires a guarantor.",
+     "plural": "die Bürgen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Gerichtsvollzieher",
+     "en": "bailiff",
+     "pos": "noun",
+     "ex": "Wenn er nicht zahlt, steht bald der Gerichtsvollzieher vor der Tür.",
+     "ex_en": "If he doesn't pay, the bailiff will soon be at the door.",
+     "plural": "die Gerichtsvollzieher",
+     "use": "recognise"
+    },
+    {
+     "de": "pfänden",
+     "en": "to seize (property or wages) to pay a debt",
+     "pos": "verb",
+     "ex": "Ein Teil ihres Gehalts wird gepfändet.",
+     "ex_en": "Part of her salary is being seized.",
+     "forms": "pfändet, pfändete, hat gepfändet",
+     "use": "recognise"
+    },
+    {
+     "de": "die Schuldnerberatung",
+     "en": "debt counselling service",
+     "pos": "noun",
+     "ex": "Die Schuldnerberatung half der Familie, einen Plan aufzustellen.",
+     "ex_en": "The debt counselling service helped the family draw up a plan.",
+     "plural": "die Schuldnerberatungen",
+     "use": "recognise"
+    },
+    {
+     "de": "überschuldet",
+     "en": "over-indebted, owing more than one can repay",
+     "pos": "adj",
+     "ex": "Immer mehr junge Menschen sind überschuldet.",
+     "ex_en": "More and more young people are over-indebted.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Selbstbeteiligung",
+     "en": "insurance excess, the part the policyholder pays",
+     "pos": "noun",
+     "ex": "Bei einer Selbstbeteiligung von 300 Euro lohnt sich die Meldung kaum.",
+     "ex_en": "With an excess of 300 euros it's hardly worth reporting.",
+     "plural": "die Selbstbeteiligungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Abzocke",
+     "en": "rip-off (colloquial)",
+     "pos": "noun",
+     "ex": "Zehn Euro für eine Flasche Wasser sind doch reine Abzocke!",
+     "ex_en": "Ten euros for a bottle of water is a pure rip-off!",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "abzocken",
+     "en": "to rip someone off (colloquial); separable",
+     "pos": "verb",
+     "ex": "Der falsche Handwerker hat die Rentner abgezockt.",
+     "ex_en": "The fake tradesman ripped off the pensioners.",
+     "forms": "zockt ab, zockte ab, hat abgezockt",
+     "use": "recognise"
+    },
+    {
+     "de": "geizig",
+     "en": "miserly, unwilling to spend money (critical; compare \"sparsam\", which is positive)",
+     "pos": "adj",
+     "ex": "Er ist so geizig, dass er nie Trinkgeld gibt.",
+     "ex_en": "He is so miserly that he never tips.",
+     "use": "produce"
+    },
+    {
+     "de": "verschwenderisch",
+     "en": "wasteful, extravagant",
+     "pos": "adj",
+     "ex": "Mit Wasser sollte man in dieser Region nicht verschwenderisch umgehen.",
+     "ex_en": "You shouldn't be wasteful with water in this region.",
+     "use": "produce"
+    },
+    {
+     "de": "verprassen",
+     "en": "to squander on luxuries and pleasure",
+     "pos": "verb",
+     "ex": "Innerhalb eines Jahres hat er das ganze Erbe verprasst.",
+     "ex_en": "Within a year he squandered the whole inheritance.",
+     "forms": "verprasst, verprasste, hat verprasst",
+     "use": "recognise"
+    },
+    {
+     "de": "über die Runden kommen",
+     "en": "to make ends meet",
+     "pos": "phrase",
+     "ex": "Mit zwei Nebenjobs kommt sie gerade so über die Runden.",
+     "ex_en": "With two side jobs she just about makes ends meet.",
+     "use": "produce"
+    },
+    {
+     "de": "auf Pump leben",
+     "en": "to live on credit (colloquial)",
+     "pos": "phrase",
+     "ex": "Viele Haushalte leben auf Pump und merken es erst zu spät.",
+     "ex_en": "Many households live on credit and only notice too late.",
+     "use": "recognise"
+    },
+    {
+     "de": "etwas auf die hohe Kante legen",
+     "en": "to put money aside as savings",
+     "pos": "phrase",
+     "ex": "Jeden Monat legen sie etwas auf die hohe Kante.",
+     "ex_en": "Every month they put a little aside.",
+     "use": "recognise"
+    },
+    {
+     "de": "Geld wie Heu haben",
+     "en": "to be rolling in money (colloquial)",
+     "pos": "phrase",
+     "ex": "Der Unternehmer hat Geld wie Heu und kauft ständig neue Autos.",
+     "ex_en": "The businessman is rolling in money and is constantly buying new cars.",
+     "use": "recognise"
+    },
+    {
+     "de": "ins Geld gehen",
+     "en": "to get expensive, to add up",
+     "pos": "phrase",
+     "ex": "Die vielen kleinen Abos gehen auf Dauer ins Geld.",
+     "ex_en": "All the little subscriptions get expensive in the long run.",
+     "use": "produce"
+    },
+    {
+     "de": "ein Loch in die Kasse reißen",
+     "en": "to leave a big gap in one's finances",
+     "pos": "phrase",
+     "ex": "Die Autoreparatur hat ein großes Loch in die Kasse gerissen.",
+     "ex_en": "The car repair left a big gap in the finances.",
+     "use": "recognise"
+    },
+    {
+     "de": "Geld zum Fenster hinauswerfen",
+     "en": "to throw money out of the window",
+     "pos": "phrase",
+     "ex": "Teure Markenkabel zu kaufen heißt, Geld zum Fenster hinauszuwerfen.",
+     "ex_en": "Buying expensive branded cables is throwing money away.",
+     "use": "recognise"
+    },
+    {
+     "de": "jeden Cent zweimal umdrehen",
+     "en": "to be very careful with money because one has so little",
+     "pos": "phrase",
+     "ex": "Als Studentin musste sie jeden Cent zweimal umdrehen.",
+     "ex_en": "As a student she had to watch every penny.",
+     "use": "recognise"
+    },
+    {
+     "de": "eine Stange Geld",
+     "en": "a lot of money (colloquial)",
+     "pos": "phrase",
+     "ex": "Der Ausbau des Dachbodens hat die Familie eine Stange Geld gekostet.",
+     "ex_en": "Converting the attic cost the family a small fortune.",
+     "use": "recognise"
+    },
+    {
+     "de": "bis zum Hals in Schulden stecken",
+     "en": "to be up to one's neck in debt",
+     "pos": "phrase",
+     "ex": "Nach dem Hauskauf steckten sie bis zum Hals in Schulden.",
+     "ex_en": "After buying the house they were up to their necks in debt.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Notgroschen",
+     "en": "small emergency savings",
+     "pos": "noun",
+     "ex": "Ohne Notgroschen wird jede kaputte Waschmaschine zur Krise.",
+     "ex_en": "Without emergency savings every broken washing machine turns into a crisis.",
+     "plural": "die Notgroschen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Lebensunterhalt",
+     "en": "living, what one needs to support oneself",
+     "pos": "noun",
+     "ex": "Mit Gelegenheitsjobs verdient er seinen Lebensunterhalt.",
+     "ex_en": "He earns his living with odd jobs.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "enterben",
+     "en": "to disinherit",
+     "pos": "verb",
+     "ex": "Nach dem Streit enterbte der Vater seinen Sohn.",
+     "ex_en": "After the argument the father disinherited his son.",
+     "forms": "enterbt, enterbte, hat enterbt",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-recht-alltag",
+   "title": "Recht im Alltag",
+   "title_en": "Law in everyday life",
+   "words": [
+    {
+     "de": "der Kaufvertrag",
+     "en": "contract of sale",
+     "pos": "noun",
+     "ex": "Beim Autokauf sollte man den Kaufvertrag genau lesen.",
+     "ex_en": "When buying a car you should read the contract of sale carefully.",
+     "plural": "die Kaufverträge",
+     "use": "produce"
+    },
+    {
+     "de": "das Widerrufsrecht",
+     "en": "right of withdrawal from a contract (for example online purchases)",
+     "pos": "noun",
+     "ex": "Bei Onlinekäufen gilt ein Widerrufsrecht von 14 Tagen.",
+     "ex_en": "Online purchases have a 14-day right of withdrawal.",
+     "plural": "die Widerrufsrechte",
+     "use": "recognise"
+    },
+    {
+     "de": "die Rechtsberatung",
+     "en": "legal advice",
+     "pos": "noun",
+     "ex": "Mitglieder des Mietervereins erhalten eine kostenlose Rechtsberatung.",
+     "ex_en": "Members of the tenants' association get free legal advice.",
+     "plural": "die Rechtsberatungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Verbraucherzentrale",
+     "en": "consumer advice centre",
+     "pos": "noun",
+     "ex": "Die Verbraucherzentrale warnt vor solchen Gewinnspielen.",
+     "ex_en": "The consumer advice centre warns about prize draws like these.",
+     "plural": "die Verbraucherzentralen",
+     "use": "produce"
+    },
+    {
+     "de": "die Strafanzeige",
+     "en": "criminal complaint filed with the police",
+     "pos": "noun",
+     "ex": "Der Ladenbesitzer stellte Strafanzeige gegen den Dieb.",
+     "ex_en": "The shop owner filed a criminal complaint against the thief.",
+     "plural": "die Strafanzeigen",
+     "use": "produce"
+    },
+    {
+     "de": "jdn. anzeigen",
+     "en": "to report someone to the police; separable",
+     "pos": "verb",
+     "ex": "Die Nachbarin zeigte den Fahrer wegen Fahrerflucht an.",
+     "ex_en": "The neighbour reported the driver to the police for leaving the scene of an accident.",
+     "forms": "zeigt an, zeigte an, hat angezeigt",
+     "use": "produce"
+    },
+    {
+     "de": "die Zeugenaussage",
+     "en": "witness statement",
+     "pos": "noun",
+     "ex": "Die Zeugenaussagen widersprechen sich in einem wichtigen Punkt.",
+     "ex_en": "The witness statements contradict each other on one important point.",
+     "plural": "die Zeugenaussagen",
+     "use": "produce"
+    },
+    {
+     "de": "das Umgangsrecht",
+     "en": "right of contact with one's child after separation",
+     "pos": "noun",
+     "ex": "Der Vater hat nach der Trennung ein Umgangsrecht.",
+     "ex_en": "After the separation the father has a right of contact.",
+     "plural": "die Umgangsrechte",
+     "use": "recognise"
+    },
+    {
+     "de": "der Ehevertrag",
+     "en": "prenuptial agreement",
+     "pos": "noun",
+     "ex": "Vor der Hochzeit schlossen sie einen Ehevertrag.",
+     "ex_en": "Before the wedding they concluded a prenuptial agreement.",
+     "plural": "die Eheverträge",
+     "use": "recognise"
+    },
+    {
+     "de": "die Vorsorgevollmacht",
+     "en": "lasting power of attorney for when one can no longer decide",
+     "pos": "noun",
+     "ex": "Mit einer Vorsorgevollmacht kann die Tochter für die Mutter entscheiden.",
+     "ex_en": "With a lasting power of attorney the daughter can decide for her mother.",
+     "plural": "die Vorsorgevollmachten",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ruhestörung",
+     "en": "disturbance of the peace by noise",
+     "pos": "noun",
+     "ex": "Wegen nächtlicher Ruhestörung rief man die Polizei.",
+     "ex_en": "The police were called because of noise at night.",
+     "plural": "die Ruhestörungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Meldebescheinigung",
+     "en": "certificate of registered address",
+     "pos": "noun",
+     "ex": "Für die Kontoeröffnung brauchte er eine Meldebescheinigung.",
+     "ex_en": "He needed a registered-address certificate to open the account.",
+     "plural": "die Meldebescheinigungen",
+     "use": "recognise"
+    },
+    {
+     "de": "rechtmäßig",
+     "en": "lawful, legitimate (of an owner or act)",
+     "pos": "adj",
+     "ex": "Der rechtmäßige Besitzer meldete sich nach drei Wochen.",
+     "ex_en": "The lawful owner came forward after three weeks.",
+     "use": "recognise"
+    },
+    {
+     "de": "haftbar",
+     "en": "legally liable (+ für + Akk.)",
+     "pos": "adj",
+     "ex": "Eltern sind nicht immer für ihre Kinder haftbar.",
+     "ex_en": "Parents aren't always liable for their children.",
+     "use": "recognise"
+    },
+    {
+     "de": "zahlungspflichtig",
+     "en": "obliged to pay, requiring payment",
+     "pos": "adj",
+     "ex": "Mit einem Klick auf den Button bestellt man zahlungspflichtig.",
+     "ex_en": "With one click on the button you place an order you must pay for.",
+     "use": "recognise"
+    },
+    {
+     "de": "kostenpflichtig",
+     "en": "subject to a charge, not free",
+     "pos": "adj",
+     "ex": "Nach dem Probemonat wird das Abo kostenpflichtig.",
+     "ex_en": "After the trial month the subscription is subject to a charge.",
+     "use": "produce"
+    },
+    {
+     "de": "minderjährig",
+     "en": "under age, not yet legally adult",
+     "pos": "adj",
+     "ex": "Minderjährige Kinder brauchen die Zustimmung der Eltern.",
+     "ex_en": "Under-age children need their parents' consent.",
+     "use": "produce"
+    },
+    {
+     "de": "die Volljährigkeit",
+     "en": "legal adulthood, the age of majority",
+     "pos": "noun",
+     "ex": "In Deutschland beginnt die Volljährigkeit mit 18.",
+     "ex_en": "In Germany the age of majority starts at 18.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Betrug",
+     "en": "fraud (legal), deception",
+     "pos": "noun",
+     "ex": "Der Mann wurde wegen Betrugs zu einer Geldstrafe verurteilt.",
+     "ex_en": "The man was fined for fraud.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Diebstahl",
+     "en": "theft",
+     "pos": "noun",
+     "ex": "Den Diebstahl muss man sofort der Versicherung melden.",
+     "ex_en": "You must report the theft to the insurance immediately.",
+     "plural": "die Diebstähle",
+     "use": "produce"
+    },
+    {
+     "de": "die Beleidigung",
+     "en": "insult (also a criminal offence in Germany)",
+     "pos": "noun",
+     "ex": "Beleidigung kann in Deutschland bestraft werden.",
+     "ex_en": "An insult can be punished in Germany.",
+     "plural": "die Beleidigungen",
+     "use": "produce"
+    },
+    {
+     "de": "sich gütlich einigen",
+     "en": "to settle amicably, without going to court",
+     "pos": "phrase",
+     "ex": "Die Nachbarn konnten sich gütlich einigen.",
+     "ex_en": "The neighbours were able to settle amicably.",
+     "use": "recognise"
+    },
+    {
+     "de": "außergerichtlich",
+     "en": "out of court",
+     "pos": "adj",
+     "ex": "Die beiden Parteien haben sich außergerichtlich geeinigt.",
+     "ex_en": "The two parties reached an out-of-court agreement.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Hausdurchsuchung",
+     "en": "police search of a home",
+     "pos": "noun",
+     "ex": "Bei der Hausdurchsuchung fand die Polizei das gestohlene Geld.",
+     "ex_en": "During the search of the home the police found the stolen money.",
+     "plural": "die Hausdurchsuchungen",
+     "use": "recognise"
+    },
+    {
+     "de": "notariell",
+     "en": "done by a notary, notarised",
+     "pos": "adj",
+     "ex": "Der Hauskauf muss notariell beurkundet werden.",
+     "ex_en": "The house purchase has to be notarised.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-strassenverkehr",
+   "title": "Im Straßenverkehr",
+   "title_en": "On the road",
+   "words": [
+    {
+     "de": "das Fahrverbot",
+     "en": "driving ban (a penalty or a rule for certain vehicles)",
+     "pos": "noun",
+     "ex": "Wegen zu schnellen Fahrens bekam sie einen Monat Fahrverbot.",
+     "ex_en": "She got a one-month driving ban for speeding.",
+     "plural": "die Fahrverbote",
+     "use": "produce"
+    },
+    {
+     "de": "das Knöllchen",
+     "en": "parking ticket (colloquial)",
+     "pos": "noun",
+     "ex": "Nach zehn Minuten im Halteverbot klebte schon ein Knöllchen an der Scheibe.",
+     "ex_en": "After ten minutes in a no-stopping zone there was already a ticket on the windscreen.",
+     "plural": "die Knöllchen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Bußgeldbescheid",
+     "en": "official notice of a traffic fine",
+     "pos": "noun",
+     "ex": "Zwei Wochen später kam der Bußgeldbescheid per Post.",
+     "ex_en": "Two weeks later the fine notice came in the post.",
+     "plural": "die Bußgeldbescheide",
+     "use": "recognise"
+    },
+    {
+     "de": "der Blitzer",
+     "en": "speed camera (colloquial)",
+     "pos": "noun",
+     "ex": "Kurz hinter der Kurve steht ein fest installierter Blitzer.",
+     "ex_en": "Just after the bend there is a fixed speed camera.",
+     "plural": "die Blitzer",
+     "use": "recognise"
+    },
+    {
+     "de": "die Geschwindigkeitsbegrenzung",
+     "en": "speed limit (formal)",
+     "pos": "noun",
+     "ex": "Vor der Schule gilt eine Geschwindigkeitsbegrenzung von 30.",
+     "ex_en": "Outside the school there is a speed limit of 30.",
+     "plural": "die Geschwindigkeitsbegrenzungen",
+     "use": "produce"
+    },
+    {
+     "de": "drängeln",
+     "en": "to tailgate; also to push in a crowd",
+     "pos": "verb",
+     "ex": "Wer auf der Autobahn drängelt, riskiert hohe Strafen.",
+     "ex_en": "Anyone who tailgates on the motorway risks heavy penalties.",
+     "forms": "drängelt, drängelte, hat gedrängelt",
+     "use": "produce"
+    },
+    {
+     "de": "der Auffahrunfall",
+     "en": "rear-end collision",
+     "pos": "noun",
+     "ex": "Am Stauende kam es zu einem Auffahrunfall mit vier Autos.",
+     "ex_en": "At the end of the tailback there was a rear-end collision involving four cars.",
+     "plural": "die Auffahrunfälle",
+     "use": "recognise"
+    },
+    {
+     "de": "die Rettungsgasse",
+     "en": "emergency corridor drivers must form in a traffic jam",
+     "pos": "noun",
+     "ex": "Bei Stau müssen alle sofort eine Rettungsgasse bilden.",
+     "ex_en": "In a traffic jam everyone has to form an emergency corridor immediately.",
+     "plural": "die Rettungsgassen",
+     "use": "recognise"
+    },
+    {
+     "de": "abschleppen",
+     "en": "to tow away; separable",
+     "pos": "verb",
+     "ex": "Falsch geparkte Autos werden hier sofort abgeschleppt.",
+     "ex_en": "Illegally parked cars are towed away here immediately.",
+     "forms": "schleppt ab, schleppte ab, hat abgeschleppt",
+     "use": "produce"
+    },
+    {
+     "de": "das Warndreieck",
+     "en": "warning triangle",
+     "pos": "noun",
+     "ex": "Das Warndreieck muss man in ausreichendem Abstand aufstellen.",
+     "ex_en": "You have to place the warning triangle at a sufficient distance.",
+     "plural": "die Warndreiecke",
+     "use": "recognise"
+    },
+    {
+     "de": "der Verbandskasten",
+     "en": "first-aid kit in a car",
+     "pos": "noun",
+     "ex": "Im Kofferraum muss immer ein Verbandskasten liegen.",
+     "ex_en": "There must always be a first-aid kit in the boot.",
+     "plural": "die Verbandskästen",
+     "use": "produce"
+    },
+    {
+     "de": "der Unfallhergang",
+     "en": "how an accident happened, sequence of events",
+     "pos": "noun",
+     "ex": "Die Zeugin schilderte der Polizei den Unfallhergang.",
+     "ex_en": "The witness described to the police how the accident happened.",
+     "plural": "die Unfallhergänge",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fahrerflucht",
+     "en": "hit-and-run, leaving the scene of an accident",
+     "pos": "noun",
+     "ex": "Fahrerflucht ist auch bei kleinen Schäden eine Straftat.",
+     "ex_en": "Leaving the scene is a criminal offence even with minor damage.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Blechschaden",
+     "en": "minor vehicle body damage with no injuries",
+     "pos": "noun",
+     "ex": "Zum Glück gab es nur Blechschaden.",
+     "ex_en": "Fortunately there was only minor body damage.",
+     "plural": "die Blechschäden",
+     "use": "recognise"
+    },
+    {
+     "de": "der Totalschaden",
+     "en": "write-off, damage too costly to repair",
+     "pos": "noun",
+     "ex": "Nach dem Unfall hatte das Auto einen Totalschaden.",
+     "ex_en": "After the accident the car was a write-off.",
+     "plural": "die Totalschäden",
+     "use": "recognise"
+    },
+    {
+     "de": "die Hauptuntersuchung",
+     "en": "obligatory periodic vehicle inspection (TÜV)",
+     "pos": "noun",
+     "ex": "Alle zwei Jahre muss das Auto zur Hauptuntersuchung.",
+     "ex_en": "Every two years the car has to go for its obligatory inspection.",
+     "plural": "die Hauptuntersuchungen",
+     "use": "recognise"
+    },
+    {
+     "de": "einparken",
+     "en": "to park, to manoeuvre into a space; separable",
+     "pos": "verb",
+     "ex": "Rückwärts einzuparken fällt vielen Fahrschülern schwer.",
+     "ex_en": "Many learner drivers find reversing into a space difficult.",
+     "forms": "parkt ein, parkte ein, hat eingeparkt",
+     "use": "produce"
+    },
+    {
+     "de": "die Promillegrenze",
+     "en": "legal blood alcohol limit",
+     "pos": "noun",
+     "ex": "Die Promillegrenze liegt in Deutschland bei 0,5.",
+     "ex_en": "The legal blood alcohol limit in Germany is 0.5.",
+     "plural": "die Promillegrenzen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Schienenersatzverkehr",
+     "en": "replacement buses when a train line is closed",
+     "pos": "noun",
+     "ex": "Wegen Bauarbeiten fährt zwischen den beiden Städten Schienenersatzverkehr.",
+     "ex_en": "Because of engineering work there are replacement buses between the two cities.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "schwarzfahren",
+     "en": "to ride public transport without a ticket; separable",
+     "pos": "verb",
+     "ex": "Wer schwarzfährt, zahlt 60 Euro Strafe.",
+     "ex_en": "Anyone caught riding without a ticket pays a 60-euro penalty.",
+     "forms": "fährt schwarz, fuhr schwarz, ist schwarzgefahren",
+     "use": "produce"
+    },
+    {
+     "de": "der Sekundenschlaf",
+     "en": "micro-sleep, nodding off briefly at the wheel",
+     "pos": "noun",
+     "ex": "Viele Unfälle auf der Autobahn gehen auf Sekundenschlaf zurück.",
+     "ex_en": "Many motorway accidents are due to nodding off briefly at the wheel.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der tote Winkel",
+     "en": "blind spot",
+     "pos": "phrase",
+     "ex": "Der Radfahrer befand sich im toten Winkel des Lkw.",
+     "ex_en": "The cyclist was in the lorry's blind spot.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Geisterfahrer",
+     "en": "driver going the wrong way on a motorway",
+     "pos": "noun",
+     "ex": "Das Radio warnte vor einem Geisterfahrer auf der A3.",
+     "ex_en": "The radio warned of a wrong-way driver on the A3.",
+     "plural": "die Geisterfahrer",
+     "use": "recognise"
+    },
+    {
+     "de": "ins Schleudern geraten",
+     "en": "to skid; to lose control (also figurative)",
+     "pos": "phrase",
+     "ex": "Auf der nassen Fahrbahn geriet der Wagen ins Schleudern.",
+     "ex_en": "The car skidded on the wet road.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Glatteis",
+     "en": "black ice",
+     "pos": "noun",
+     "ex": "Wegen Glatteis ist die Brücke gesperrt.",
+     "ex_en": "The bridge is closed because of black ice.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Berufsverkehr",
+     "en": "rush-hour traffic",
+     "pos": "noun",
+     "ex": "Im Berufsverkehr braucht man für diese Strecke doppelt so lange.",
+     "ex_en": "In rush-hour traffic this route takes twice as long.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Pendlerpauschale",
+     "en": "tax allowance for commuting to work",
+     "pos": "noun",
+     "ex": "Die Pendlerpauschale kann man von der Steuer absetzen.",
+     "ex_en": "You can deduct the commuter allowance from your tax.",
+     "plural": "die Pendlerpauschalen",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-streit",
+   "title": "Streit, Kränkung und Versöhnung",
+   "title_en": "Quarrels, hurt feelings and reconciliation",
+   "words": [
+    {
+     "de": "die Meinungsverschiedenheit",
+     "en": "difference of opinion (polite word for a dispute)",
+     "pos": "noun",
+     "ex": "Über die Erziehung gab es zwischen ihnen oft Meinungsverschiedenheiten.",
+     "ex_en": "They often had differences of opinion about bringing up the children.",
+     "plural": "die Meinungsverschiedenheiten",
+     "use": "produce"
+    },
+    {
+     "de": "das Zerwürfnis",
+     "en": "(formal) serious rift, permanent falling-out",
+     "pos": "noun",
+     "ex": "Der Streit ums Erbe führte zu einem Zerwürfnis in der Familie.",
+     "ex_en": "The dispute about the inheritance led to a rift in the family.",
+     "plural": "die Zerwürfnisse",
+     "use": "recognise"
+    },
+    {
+     "de": "die Unterstellung",
+     "en": "unfounded insinuation about someone's motives",
+     "pos": "noun",
+     "ex": "Das ist eine Unterstellung, ich habe nie etwas davon gewusst!",
+     "ex_en": "That's an insinuation, I never knew anything about it!",
+     "plural": "die Unterstellungen",
+     "use": "produce"
+    },
+    {
+     "de": "jdm. Vorhaltungen machen",
+     "en": "to reproach someone at length",
+     "pos": "phrase",
+     "ex": "Seine Mutter machte ihm wegen der Schulden Vorhaltungen.",
+     "ex_en": "His mother reproached him about the debts.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Schuldzuweisung",
+     "en": "act of blaming, pointing the finger",
+     "pos": "noun",
+     "ex": "Gegenseitige Schuldzuweisungen helfen jetzt niemandem.",
+     "ex_en": "Mutual finger-pointing helps nobody now.",
+     "plural": "die Schuldzuweisungen",
+     "use": "recognise"
+    },
+    {
+     "de": "schlichten",
+     "en": "to settle a quarrel as a neutral third party",
+     "pos": "verb",
+     "ex": "Die Lehrerin versuchte, den Streit zu schlichten.",
+     "ex_en": "The teacher tried to settle the quarrel.",
+     "forms": "schlichtet, schlichtete, hat geschlichtet",
+     "use": "recognise"
+    },
+    {
+     "de": "die Versöhnung",
+     "en": "reconciliation, making peace after a quarrel",
+     "pos": "noun",
+     "ex": "Nach Jahren des Schweigens kam es zur Versöhnung.",
+     "ex_en": "After years of silence a reconciliation came about.",
+     "plural": "die Versöhnungen",
+     "use": "produce"
+    },
+    {
+     "de": "versöhnlich",
+     "en": "conciliatory, ready to make peace",
+     "pos": "adj",
+     "ex": "Sein Brief klang überraschend versöhnlich.",
+     "ex_en": "His letter sounded surprisingly conciliatory.",
+     "use": "produce"
+    },
+    {
+     "de": "anecken",
+     "en": "to rub people up the wrong way, to cause offence (bei + Dat.); separable",
+     "pos": "verb",
+     "ex": "Mit ihrer direkten Art eckt sie oft an.",
+     "ex_en": "With her direct manner she often rubs people up the wrong way.",
+     "forms": "eckt an, eckte an, ist angeeckt",
+     "use": "recognise"
+    },
+    {
+     "de": "aneinandergeraten",
+     "en": "to clash, to get into a fight; separable",
+     "pos": "verb",
+     "ex": "Im Treppenhaus sind die beiden Nachbarn heftig aneinandergeraten.",
+     "ex_en": "The two neighbours clashed fiercely in the stairwell.",
+     "forms": "gerät aneinander, geriet aneinander, ist aneinandergeraten",
+     "use": "recognise"
+    },
+    {
+     "de": "jdn. zur Rede stellen",
+     "en": "to confront someone and demand an explanation",
+     "pos": "phrase",
+     "ex": "Die Chefin stellte den Mitarbeiter wegen der Fehlzeiten zur Rede.",
+     "ex_en": "The boss confronted the employee about his absences.",
+     "use": "produce"
+    },
+    {
+     "de": "jdn. zurechtweisen",
+     "en": "to reprimand someone, to put them right; separable",
+     "pos": "verb",
+     "ex": "Der Richter wies den Zuschauer scharf zurecht.",
+     "ex_en": "The judge sharply reprimanded the spectator.",
+     "forms": "weist zurecht, wies zurecht, hat zurechtgewiesen",
+     "use": "recognise"
+    },
+    {
+     "de": "schikanieren",
+     "en": "to harass with petty, deliberate unfairness",
+     "pos": "verb",
+     "ex": "Der Vermieter schikaniert die Mieter, damit sie ausziehen.",
+     "ex_en": "The landlord harasses the tenants so that they move out.",
+     "forms": "schikaniert, schikanierte, hat schikaniert",
+     "use": "recognise"
+    },
+    {
+     "de": "lästern über + Akk.",
+     "en": "to bitch about someone behind their back",
+     "pos": "verb",
+     "ex": "In der Kaffeepause lästern sie gern über den Chef.",
+     "ex_en": "In the coffee break they like to talk behind the boss's back.",
+     "forms": "lästert, lästerte, hat gelästert",
+     "use": "recognise"
+    },
+    {
+     "de": "der Tratsch",
+     "en": "gossip, idle talk about others",
+     "pos": "noun",
+     "ex": "Im Dorf verbreitet sich Tratsch sehr schnell.",
+     "ex_en": "Gossip spreads very quickly in the village.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdn. links liegen lassen",
+     "en": "to deliberately ignore someone, to give them no attention",
+     "pos": "phrase",
+     "ex": "Seit dem Vorfall lassen ihn die Kollegen links liegen.",
+     "ex_en": "Since the incident his colleagues have been ignoring him.",
+     "use": "recognise"
+    },
+    {
+     "de": "schmollen",
+     "en": "to sulk",
+     "pos": "verb",
+     "ex": "Nach der Diskussion schmollte er den ganzen Abend.",
+     "ex_en": "After the discussion he sulked all evening.",
+     "forms": "schmollt, schmollte, hat geschmollt",
+     "use": "recognise"
+    },
+    {
+     "de": "die beleidigte Leberwurst spielen",
+     "en": "to sulk childishly over a small slight (colloquial)",
+     "pos": "phrase",
+     "ex": "Spiel doch nicht die beleidigte Leberwurst, es war nur ein Witz.",
+     "ex_en": "Don't go in a huff, it was only a joke.",
+     "use": "recognise"
+    },
+    {
+     "de": "aus der Haut fahren",
+     "en": "to lose one's temper, to fly off the handle",
+     "pos": "phrase",
+     "ex": "Bei solchen Ausreden könnte sie aus der Haut fahren.",
+     "ex_en": "Excuses like that could make her lose her temper.",
+     "use": "recognise"
+    },
+    {
+     "de": "an die Decke gehen",
+     "en": "to hit the roof, to become furious",
+     "pos": "phrase",
+     "ex": "Als er die Rechnung sah, ging er an die Decke.",
+     "ex_en": "When he saw the bill he hit the roof.",
+     "use": "recognise"
+    },
+    {
+     "de": "den Spieß umdrehen",
+     "en": "to turn the tables on someone",
+     "pos": "phrase",
+     "ex": "Im Prozess drehte die Angeklagte den Spieß um und klagte selbst.",
+     "ex_en": "In the trial the defendant turned the tables and filed a claim herself.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Kriegsbeil begraben",
+     "en": "to make peace after a long quarrel",
+     "pos": "phrase",
+     "ex": "Nach zwanzig Jahren haben die Brüder das Kriegsbeil begraben.",
+     "ex_en": "After twenty years the brothers made peace.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Wogen glätten",
+     "en": "to calm a heated situation",
+     "pos": "phrase",
+     "ex": "Mit einer Entschuldigung versuchte der Sprecher, die Wogen zu glätten.",
+     "ex_en": "With an apology the spokesman tried to calm things down.",
+     "use": "recognise"
+    },
+    {
+     "de": "sich zusammenraufen",
+     "en": "(of people in dispute) to learn to get along after all; separable",
+     "pos": "verb",
+     "ex": "Am Ende hat sich das Team zusammengerauft.",
+     "ex_en": "In the end the team learnt to get along.",
+     "forms": "rauft sich zusammen, raufte sich zusammen, hat sich zusammengerauft",
+     "use": "recognise"
+    },
+    {
+     "de": "sich zerstreiten",
+     "en": "to fall out completely (mit + Dat.)",
+     "pos": "verb",
+     "ex": "Über das Erbe haben sich die Geschwister zerstritten.",
+     "ex_en": "The siblings fell out completely over the inheritance.",
+     "forms": "zerstreitet sich, zerstritt sich, hat sich zerstritten",
+     "use": "produce"
+    },
+    {
+     "de": "krummnehmen",
+     "en": "to take offence at something (colloquial); separable",
+     "pos": "verb",
+     "ex": "Nimm es mir bitte nicht krumm, aber das Essen war zu salzig.",
+     "ex_en": "Please don't take offence, but the food was too salty.",
+     "forms": "nimmt krumm, nahm krumm, hat krummgenommen",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-gefuehle",
+   "title": "Gefühle genau benennen",
+   "title_en": "Naming emotions precisely",
+   "words": [
+    {
+     "de": "die Entrüstung",
+     "en": "moral indignation, outrage",
+     "pos": "noun",
+     "ex": "Die Entscheidung löste große Entrüstung aus.",
+     "ex_en": "The decision caused great indignation.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Frust",
+     "en": "frustration",
+     "pos": "noun",
+     "ex": "Aus Frust über die Absage kündigte er sein Abo.",
+     "ex_en": "Out of frustration over the rejection he cancelled his subscription.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "ein schlechtes Gewissen haben",
+     "en": "to feel guilty, to have a guilty conscience",
+     "pos": "phrase",
+     "ex": "Weil er den Termin vergessen hatte, hatte er ein schlechtes Gewissen.",
+     "ex_en": "Because he had forgotten the appointment, he had a guilty conscience.",
+     "use": "produce"
+    },
+    {
+     "de": "erschüttert",
+     "en": "deeply shaken",
+     "pos": "adj",
+     "ex": "Die Familie ist von dem Unglück tief erschüttert.",
+     "ex_en": "The family is deeply shaken by the tragedy.",
+     "use": "produce"
+    },
+    {
+     "de": "aufgewühlt",
+     "en": "emotionally churned up",
+     "pos": "adj",
+     "ex": "Nach dem Gespräch war sie so aufgewühlt, dass sie nicht schlafen konnte.",
+     "ex_en": "After the talk she was so churned up she couldn't sleep.",
+     "use": "recognise"
+    },
+    {
+     "de": "aufgebracht",
+     "en": "angry, agitated and upset",
+     "pos": "adj",
+     "ex": "Aufgebrachte Kunden beschwerten sich am Schalter.",
+     "ex_en": "Angry customers complained at the counter.",
+     "use": "produce"
+    },
+    {
+     "de": "betroffen",
+     "en": "dismayed and saddened; also affected (von + Dat.)",
+     "pos": "adj",
+     "ex": "Betroffen hörten die Schüler die Nachricht.",
+     "ex_en": "The pupils heard the news with dismay.",
+     "use": "produce"
+    },
+    {
+     "de": "Schmetterlinge im Bauch haben",
+     "en": "to have butterflies in one's stomach",
+     "pos": "phrase",
+     "ex": "Auch nach Jahren hat sie noch Schmetterlinge im Bauch, wenn er anruft.",
+     "ex_en": "Even after years she still has butterflies in her stomach when he calls.",
+     "use": "recognise"
+    },
+    {
+     "de": "einen Kloß im Hals haben",
+     "en": "to have a lump in one's throat",
+     "pos": "phrase",
+     "ex": "Bei ihrer Abschiedsrede hatte sie einen Kloß im Hals.",
+     "ex_en": "In her farewell speech she had a lump in her throat.",
+     "use": "recognise"
+    },
+    {
+     "de": "vor Wut kochen",
+     "en": "to be seething with anger",
+     "pos": "phrase",
+     "ex": "Er kochte vor Wut, ließ sich aber nichts anmerken.",
+     "ex_en": "He was seething, but he didn't let it show.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdm. fällt ein Stein vom Herzen",
+     "en": "someone feels a great weight lifted, is deeply relieved",
+     "pos": "phrase",
+     "ex": "Als der Befund kam, fiel ihr ein Stein vom Herzen.",
+     "ex_en": "When the test result came, she felt a great weight lift from her.",
+     "use": "recognise"
+    },
+    {
+     "de": "jdm. rutscht das Herz in die Hose",
+     "en": "someone suddenly loses their courage, gets scared (colloquial)",
+     "pos": "phrase",
+     "ex": "Als die Polizei klingelte, rutschte ihm das Herz in die Hose.",
+     "ex_en": "When the police rang the bell, his nerve failed him.",
+     "use": "recognise"
+    },
+    {
+     "de": "in Rage geraten",
+     "en": "to fly into a rage",
+     "pos": "phrase",
+     "ex": "Als er von der Kündigung erfuhr, geriet er in Rage.",
+     "ex_en": "When he heard about his dismissal, he flew into a rage.",
+     "use": "recognise"
+    },
+    {
+     "de": "in Tränen ausbrechen",
+     "en": "to burst into tears",
+     "pos": "phrase",
+     "ex": "Als sie die Nachricht hörte, brach sie in Tränen aus.",
+     "ex_en": "When she heard the news she burst into tears.",
+     "use": "produce"
+    },
+    {
+     "de": "sich zusammenreißen",
+     "en": "to pull oneself together; separable",
+     "pos": "verb",
+     "ex": "Sie riss sich zusammen und hielt die Rede zu Ende.",
+     "ex_en": "She pulled herself together and finished the speech.",
+     "forms": "reißt sich zusammen, riss sich zusammen, hat sich zusammengerissen",
+     "use": "produce"
+    },
+    {
+     "de": "sich abreagieren",
+     "en": "to let off steam; separable",
+     "pos": "verb",
+     "ex": "Beim Boxen kann er sich gut abreagieren.",
+     "ex_en": "He can let off steam well at boxing.",
+     "forms": "reagiert sich ab, reagierte sich ab, hat sich abreagiert",
+     "use": "recognise"
+    },
+    {
+     "de": "aufatmen",
+     "en": "to breathe a sigh of relief; separable",
+     "pos": "verb",
+     "ex": "Nach dem Freispruch konnte die Familie endlich aufatmen.",
+     "ex_en": "After the acquittal the family could finally breathe a sigh of relief.",
+     "forms": "atmet auf, atmete auf, hat aufgeatmet",
+     "use": "produce"
+    },
+    {
+     "de": "schluchzen",
+     "en": "to sob",
+     "pos": "verb",
+     "ex": "Das Kind schluchzte leise im Nebenzimmer.",
+     "ex_en": "The child was sobbing quietly in the next room.",
+     "forms": "schluchzt, schluchzte, hat geschluchzt",
+     "use": "recognise"
+    },
+    {
+     "de": "seufzen",
+     "en": "to sigh",
+     "pos": "verb",
+     "ex": "Beim Blick auf die Rechnung seufzte er tief.",
+     "ex_en": "He sighed deeply on looking at the bill.",
+     "forms": "seufzt, seufzte, hat geseufzt",
+     "use": "produce"
+    },
+    {
+     "de": "zusammenzucken",
+     "en": "to flinch, to start at something; separable",
+     "pos": "verb",
+     "ex": "Beim Knall zuckte sie zusammen.",
+     "ex_en": "She flinched at the bang.",
+     "forms": "zuckt zusammen, zuckte zusammen, ist zusammengezuckt",
+     "use": "recognise"
+    },
+    {
+     "de": "das Unbehagen",
+     "en": "vague unease, discomfort",
+     "pos": "noun",
+     "ex": "Der Gedanke an das Treffen löste bei ihm Unbehagen aus.",
+     "ex_en": "The thought of the meeting caused him unease.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fassung verlieren",
+     "en": "to lose one's composure",
+     "pos": "phrase",
+     "ex": "Bei der Trauerfeier verlor der Bruder die Fassung.",
+     "ex_en": "At the funeral service the brother lost his composure.",
+     "use": "recognise"
+    },
+    {
+     "de": "zu Tode erschrocken",
+     "en": "scared out of one's wits",
+     "pos": "phrase",
+     "ex": "Zu Tode erschrocken sprang sie vom Stuhl, als es knallte.",
+     "ex_en": "Scared out of her wits, she jumped off the chair when there was a bang.",
+     "use": "recognise"
+    },
+    {
+     "de": "Gänsehaut bekommen",
+     "en": "to get goosebumps, from cold, fear or being moved",
+     "pos": "phrase",
+     "ex": "Bei diesem Lied bekommt sie jedes Mal Gänsehaut.",
+     "ex_en": "She gets goosebumps every time she hears this song.",
+     "use": "produce"
+    },
+    {
+     "de": "der Groll",
+     "en": "lasting, silent resentment",
+     "pos": "noun",
+     "ex": "Noch nach Jahren hegte sie einen tiefen Groll gegen ihn.",
+     "ex_en": "Even after years she harboured a deep resentment against him.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-7-wb-menschen-beschreiben",
+   "title": "Menschen beschreiben: Aussehen und Charakter",
+   "title_en": "Describing people: looks and character",
+   "words": [
+    {
+     "de": "die Statur",
+     "en": "build, physique",
+     "pos": "noun",
+     "ex": "Er ist von kräftiger Statur und fast zwei Meter groß.",
+     "ex_en": "He has a sturdy build and is almost two metres tall.",
+     "plural": "die Staturen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Mimik",
+     "en": "facial expressions as a whole",
+     "pos": "noun",
+     "ex": "An ihrer Mimik erkannte man sofort, dass sie zweifelte.",
+     "ex_en": "You could tell at once from her facial expressions that she had doubts.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "schlaksig",
+     "en": "lanky and a bit awkward",
+     "pos": "adj",
+     "ex": "Der schlaksige Junge wusste nicht, wohin mit seinen Armen.",
+     "ex_en": "The lanky boy didn't know what to do with his arms.",
+     "use": "recognise"
+    },
+    {
+     "de": "stämmig",
+     "en": "stocky, sturdily built",
+     "pos": "adj",
+     "ex": "Ein stämmiger Mann trug das Klavier fast allein.",
+     "ex_en": "A stocky man carried the piano almost alone.",
+     "use": "recognise"
+    },
+    {
+     "de": "zierlich",
+     "en": "petite, delicately built",
+     "pos": "adj",
+     "ex": "Trotz ihrer zierlichen Figur ist sie erstaunlich stark.",
+     "ex_en": "Despite her petite figure she's amazingly strong.",
+     "use": "recognise"
+    },
+    {
+     "de": "ungepflegt",
+     "en": "unkempt, neglected in appearance",
+     "pos": "adj",
+     "ex": "Mit diesem ungepflegten Bart würde er nie eine Stelle bekommen.",
+     "ex_en": "With that unkempt beard he would never get a job.",
+     "use": "recognise"
+    },
+    {
+     "de": "lässig",
+     "en": "casual, cool and relaxed in manner or dress",
+     "pos": "adj",
+     "ex": "Lässig lehnte er an der Wand und grinste.",
+     "ex_en": "He leaned casually against the wall and grinned.",
+     "use": "produce"
+    },
+    {
+     "de": "redselig",
+     "en": "talkative, inclined to talk at length",
+     "pos": "adj",
+     "ex": "Nach dem zweiten Glas Wein wurde er immer redselig.",
+     "ex_en": "After the second glass of wine he always became talkative.",
+     "use": "recognise"
+    },
+    {
+     "de": "rechthaberisch",
+     "en": "always insisting one is right, dogmatic",
+     "pos": "adj",
+     "ex": "Sein rechthaberischer Ton nervt alle in der Runde.",
+     "ex_en": "His know-it-all tone annoys everyone in the group.",
+     "use": "recognise"
+    },
+    {
+     "de": "eingebildet",
+     "en": "conceited, too pleased with oneself (+ auf + Akk.)",
+     "pos": "adj",
+     "ex": "Sie ist ziemlich eingebildet auf ihren Titel.",
+     "ex_en": "She's rather conceited about her title.",
+     "use": "produce"
+    },
+    {
+     "de": "zuvorkommend",
+     "en": "courteous, attentive to others' needs",
+     "pos": "adj",
+     "ex": "Das Personal im Hotel war äußerst zuvorkommend.",
+     "ex_en": "The hotel staff were extremely courteous.",
+     "use": "produce"
+    },
+    {
+     "de": "aufdringlich",
+     "en": "pushy, intrusive",
+     "pos": "adj",
+     "ex": "Der aufdringliche Verkäufer ließ die Kundin nicht in Ruhe.",
+     "ex_en": "The pushy salesman wouldn't leave the customer in peace.",
+     "use": "produce"
+    },
+    {
+     "de": "unnahbar",
+     "en": "aloof, impossible to get close to",
+     "pos": "adj",
+     "ex": "Die Chefin wirkt auf viele unnahbar.",
+     "ex_en": "The boss seems aloof to many.",
+     "use": "recognise"
+    },
+    {
+     "de": "launisch",
+     "en": "moody, changing mood without warning",
+     "pos": "adj",
+     "ex": "Morgens ist er oft launisch und einsilbig.",
+     "ex_en": "In the mornings he is often moody and monosyllabic.",
+     "use": "produce"
+    },
+    {
+     "de": "leichtsinnig",
+     "en": "reckless, careless about risks",
+     "pos": "adj",
+     "ex": "Ohne Helm zu fahren ist ziemlich leichtsinnig.",
+     "ex_en": "Riding without a helmet is pretty reckless.",
+     "use": "produce"
+    },
+    {
+     "de": "berechnend",
+     "en": "calculating, acting only for one's own advantage",
+     "pos": "adj",
+     "ex": "Sie ist freundlich, aber sehr berechnend: Sie hilft nur, wenn es ihr nützt.",
+     "ex_en": "She is friendly but very calculating: she only helps when it benefits her.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Besserwisser",
+     "en": "know-it-all",
+     "pos": "noun",
+     "ex": "Der Besserwisser korrigierte sogar die Speisekarte.",
+     "ex_en": "The know-it-all even corrected the menu.",
+     "plural": "die Besserwisser",
+     "use": "produce"
+    },
+    {
+     "de": "der Angeber",
+     "en": "show-off, boaster",
+     "pos": "noun",
+     "ex": "So ein Angeber! Ständig redet er von seinem Auto.",
+     "ex_en": "What a show-off! He's constantly talking about his car.",
+     "plural": "die Angeber",
+     "use": "produce"
+    },
+    {
+     "de": "der Morgenmuffel",
+     "en": "person who is grumpy in the morning",
+     "pos": "noun",
+     "ex": "Sprich ihn nicht vor neun an, er ist ein Morgenmuffel.",
+     "ex_en": "Don't talk to him before nine; he's grumpy in the mornings.",
+     "plural": "die Morgenmuffel",
+     "use": "recognise"
+    },
+    {
+     "de": "der Tollpatsch",
+     "en": "clumsy person",
+     "pos": "noun",
+     "ex": "Der Tollpatsch hat schon wieder ein Glas umgestoßen.",
+     "ex_en": "The clumsy fool has knocked over a glass again.",
+     "plural": "die Tollpatsche",
+     "use": "recognise"
+    },
+    {
+     "de": "die Nervensäge",
+     "en": "annoying person, pain in the neck (colloquial)",
+     "pos": "noun",
+     "ex": "Sein Kollege ist eine echte Nervensäge.",
+     "ex_en": "His colleague is a real pain in the neck.",
+     "plural": "die Nervensägen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Herz auf der Zunge tragen",
+     "en": "to say freely whatever one feels",
+     "pos": "phrase",
+     "ex": "Sie trägt das Herz auf der Zunge und sagt immer, was sie denkt.",
+     "ex_en": "She says what she feels and always speaks her mind.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Herz auf dem rechten Fleck haben",
+     "en": "to be a decent, good-hearted person",
+     "pos": "phrase",
+     "ex": "Er wirkt mürrisch, hat aber das Herz auf dem rechten Fleck.",
+     "ex_en": "He seems grumpy but is a thoroughly decent person.",
+     "use": "recognise"
+    },
+    {
+     "de": "ein dickes Fell haben",
+     "en": "to be thick-skinned, not easily hurt by criticism",
+     "pos": "phrase",
+     "ex": "In der Politik braucht man ein dickes Fell.",
+     "ex_en": "In politics you need to be thick-skinned.",
+     "use": "recognise"
+    },
+    {
+     "de": "nah am Wasser gebaut sein",
+     "en": "to cry easily",
+     "pos": "phrase",
+     "ex": "Oma ist nah am Wasser gebaut; bei jeder Hochzeit weint sie.",
+     "ex_en": "Grandma cries easily; she weeps at every wedding.",
+     "use": "recognise"
+    },
+    {
+     "de": "ein Fels in der Brandung",
+     "en": "a rock, someone who stays reliable in hard times",
+     "pos": "phrase",
+     "ex": "Für die Familie war die Großmutter immer ein Fels in der Brandung.",
+     "ex_en": "For the family the grandmother was always a rock.",
+     "use": "recognise"
+    },
+    {
+     "de": "keiner Fliege etwas zuleide tun",
+     "en": "to be completely harmless and gentle",
+     "pos": "phrase",
+     "ex": "Der große Hund tut keiner Fliege etwas zuleide.",
+     "ex_en": "The big dog wouldn't hurt anyone.",
+     "use": "recognise"
+    },
+    {
+     "de": "mit beiden Beinen im Leben stehen",
+     "en": "to be down-to-earth and able to cope with life",
+     "pos": "phrase",
+     "ex": "Die junge Ärztin steht mit beiden Beinen im Leben.",
+     "ex_en": "The young doctor is down-to-earth and copes well with life.",
+     "use": "recognise"
+    },
+    {
+     "de": "auf dem Teppich bleiben",
+     "en": "to stay realistic, to keep one's feet on the ground",
+     "pos": "phrase",
+     "ex": "Bleib auf dem Teppich, so viel ist die Wohnung nicht wert.",
+     "ex_en": "Be realistic, the flat isn't worth that much.",
+     "use": "recognise"
+    },
+    {
+     "de": "es in sich haben",
+     "en": "to be harder or stronger than it looks",
+     "pos": "phrase",
+     "ex": "Die Prüfung sieht leicht aus, aber sie hat es in sich.",
+     "ex_en": "The exam looks easy, but it's tougher than it looks.",
+     "use": "recognise"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+<!--card {"id": "accusative-only-der-changes", "title": "Accusative: only the masculine changes", "level": "A1", "summary": "In the accusative only the masculine article changes: der becomes den, ein becomes einen. Die and das stay the same.", "points": ["a1-05/akkusativ-artikel"]} -->
+<style>
+  .ac-case { display: grid; font-size: 13px; font-weight: 600; }
+  .ac-case > span { grid-area: 1 / 1; transition: opacity .25s; }
+  .ac-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 4px; text-align: center; }
+  .ac-head { font-size: 11px; color: var(--muted); }
+  .ac-art { display: grid; justify-items: center; align-items: center; font-family: var(--serif); font-size: 17px; line-height: 1.5; }
+  .ac-art > span { grid-area: 1 / 1; transition: opacity .25s; }
+  .ac-new { padding: 0 5px; border: 1px solid; border-radius: 7px; font-weight: 650; }
+  .ac-none { color: var(--muted); }
+  .ac-noun { font-family: var(--serif); font-size: 14px; color: var(--text-2); }
+</style>
+<p class="ex-idea">In the accusative, only the masculine article changes: <b>der</b> becomes <b class="c-akk">den</b> and <b>ein</b> becomes <b class="c-akk">einen</b>. <b>Die</b> and <b>das</b> stay the same.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <div class="ac-case">
+      <span class="c-nom" data-t="subject">Subject (nominative)</span>
+      <span class="c-akk" data-t="object">Direct object (accusative)</span>
+    </div>
+    <div class="ac-grid">
+      <span class="ac-head">masculine</span><span class="ac-head">feminine</span><span class="ac-head">neuter</span><span class="ac-head">plural</span>
+      <div class="ac-art"><span data-t="der">der</span><span class="ac-new c-akk bg-akk" data-t="den">den</span></div>
+      <div class="ac-art"><span>die</span></div>
+      <div class="ac-art"><span>das</span></div>
+      <div class="ac-art"><span>die</span></div>
+      <div class="ac-art"><span data-t="ein">ein</span><span class="ac-none" data-t="gap">?</span><span class="ac-new c-akk bg-akk" data-t="einen">einen</span></div>
+      <div class="ac-art"><span>eine</span></div>
+      <div class="ac-art"><span>ein</span></div>
+      <div class="ac-art"><span class="ac-none">–</span></div>
+      <span class="ac-noun">Salat</span><span class="ac-noun">Suppe</span><span class="ac-noun">Brot</span><span class="ac-noun">Eier</span>
+    </div>
+  </div>
+  <div class="ex-step">As the subject, the articles have their usual forms. <span class="de" data-say="Der Salat ist frisch.">Der Salat ist frisch.</span> <span class="en">The salad is fresh.</span></div>
+  <div class="ex-step" data-show="object den gap" data-hide="subject der ein">As the direct object, der becomes den; the other three stay the same. The ein row is next. <span class="de" data-say="Ich kaufe den Salat.">Ich kaufe den Salat.</span> <span class="en">I'm buying the salad.</span></div>
+  <div class="ex-step" data-show="einen" data-hide="gap">In the same way, masculine ein becomes einen. Feminine eine and neuter ein stay the same. <span class="de" data-say="Ich kaufe einen Salat.">Ich kaufe einen Salat.</span> <span class="en">I'm buying a salad.</span></div>
+</div>
+<div class="ex-list">
+  <div class="ex-ex"><span class="de" data-say="Ich nehme den Fisch.">Ich nehme <b class="c-akk">den</b> Fisch.</span><span class="en">I'll have the fish.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Wir kaufen einen Kuchen.">Wir kaufen <b class="c-akk">einen</b> Kuchen.</span><span class="en">We're buying a cake.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Er isst ein Ei.">Er isst ein Ei.</span><span class="en">He's eating an egg.</span></div>
+</div>
+<p class="ex-pitfall">Check the gender first. <span class="de">die Wurst</span> (the sausage) is feminine, so you say <span class="de">eine Wurst</span>, never <s class="de">einen Wurst</s>.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">We need the sugar. (der Zucker)</span><span class="ex-a de">Wir brauchen den Zucker.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">He's eating a banana. (die Banane)</span><span class="ex-a de">Er isst eine Banane.</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Ich trinke ___ Saft. (masculine)", "answers": ["den"], "en": "I'm drinking the juice.", "explain": "der Saft is the object and masculine, so der becomes den."},
+{"type": "gap", "prompt": "Sie kauft ___ Milch. (feminine)", "answers": ["die"], "en": "She's buying the milk.", "explain": "Feminine articles stay the same in the accusative."},
+{"type": "gap", "prompt": "Wir essen ___ Brot. (neuter)", "answers": ["das"], "en": "We're eating the bread.", "explain": "Neuter articles stay the same in the accusative."},
+{"type": "gap", "prompt": "Er möchte ___ Tee. (masculine)", "answers": ["einen"], "en": "He'd like a tea.", "explain": "der Tee is the object and masculine, so ein becomes einen."},
+{"type": "gap", "prompt": "Ich esse ___ Tomate. (feminine)", "answers": ["eine"], "en": "I'm eating a tomato.", "explain": "die Tomate is feminine, so eine stays eine."},
+{"type": "gap", "prompt": "Du kaufst ___ Brötchen. (neuter)", "answers": ["ein"], "en": "You're buying a bread roll.", "explain": "das Brötchen is neuter, so ein stays ein."},
+{"type": "choice", "prompt": "Wir nehmen ___ Reis.", "options": ["der", "den", "das"], "answer": 1, "explain": "der Reis is masculine and the object of nehmen, so it takes den."},
+{"type": "choice", "prompt": "Anna trinkt ___ Wasser.", "options": ["einen", "eine", "ein"], "answer": 2, "explain": "das Wasser is neuter, and neuter does not change: ein Wasser."},
+{"type": "choice", "prompt": "Ich kaufe ___ Kartoffel.", "options": ["einen", "eine", "ein"], "answer": 1, "explain": "die Kartoffel is feminine, so it stays eine. Only the masculine takes einen."},
+{"type": "choice", "prompt": "___ Käse ist teuer.", "options": ["Der", "Den", "Das"], "answer": 0, "explain": "Käse is the subject here (what is expensive?), so it stays der. der Käse only becomes den Käse as an object."},
+{"type": "gap", "prompt": "Ich habe ___ Hund und ___ Katze. (masculine, feminine)", "answers": ["einen | eine"], "en": "I have a dog and a cat.", "explain": "der Hund is masculine, so einen. die Katze is feminine, so eine."},
+{"type": "gap", "prompt": "Er kauft ___ Wein und ___ Bier. (masculine, neuter)", "answers": ["den | das"], "en": "He's buying the wine and the beer.", "explain": "der Wein is masculine, so den. das Bier is neuter, so it stays das."},
+{"type": "transform", "prompt": "Make a sentence that starts with 'Ich esse', with this noun as the object: der Apfel", "answers": ["Ich esse den Apfel.", "Ich esse einen Apfel."], "explain": "As the object, der Apfel becomes den Apfel, and ein Apfel becomes einen Apfel."},
+{"type": "transform", "prompt": "Replace the article with the right form of 'a': Wir kaufen den Tisch.", "answers": ["Wir kaufen einen Tisch."], "explain": "der Tisch is masculine, so den becomes einen in this sentence."},
+{"type": "transform", "prompt": "Replace the article with the right form of 'a': Sie nimmt die Suppe.", "answers": ["Sie nimmt eine Suppe."], "explain": "die Suppe is feminine, so the form is eine, not einen."},
+{"type": "order", "words": ["Wein", "Der", "kauft", ".", "den", "Mann"], "answers": ["Der Mann kauft den Wein."], "explain": "der marks the subject and den marks the object."},
+{"type": "order", "words": ["Apfel", "isst", "Die", ".", "einen", "Frau"], "answers": ["Die Frau isst einen Apfel."], "explain": "die Frau is the subject. der Apfel is the masculine object, so it takes einen."},
+{"type": "translate", "prompt": "We have a table.", "answers": ["Wir haben einen Tisch.", "Einen Tisch haben wir."]},
+{"type": "translate", "prompt": "The child is eating the apple and a tomato.", "answers": ["Das Kind isst den Apfel und eine Tomate.", "Den Apfel und eine Tomate isst das Kind."], "explain": "das Kind is the subject. der Apfel changes to den, but eine Tomate stays the same."},
+{"type": "translate", "prompt": "The tea is cold, but I'm having a coffee.", "answers": ["Der Tee ist kalt, aber ich nehme einen Kaffee.", "Der Tee ist kalt, aber ich trinke einen Kaffee.", "Der Tee ist kalt, aber einen Kaffee nehme ich.", "Der Tee ist kalt, aber einen Kaffee trinke ich.", "Der Tee ist kalt, ich nehme aber einen Kaffee.", "Der Tee ist kalt, ich trinke aber einen Kaffee."], "explain": "Der Tee is the subject of ist, and einen Kaffee is the object of the second verb."}
+] -->

@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b2-02",
+ "title": "Gesichtserkennung am Hauptbahnhof? Eine Debatte",
+ "setting_en": "Your city council plans to install cameras with facial recognition at the main station to fight crime. You speak for a citizens' initiative at a public debate. Argue your case, respond to the councillor's arguments and suggest alternatives.",
+ "role": "Thomas Wendt, 48, city councillor responsible for public safety. Confident, speaks in a politician's style, uses 'Sie'. Argues that the technology is reliable, that innocent people have nothing to hide and that other cities have had good results. Uses natural B2 German with Zustandspassiv and passive substitutes (lässt sich verhindern, ist nicht zu unterschätzen). Interrupts politely when the learner is vague and asks for evidence; concedes points if they are well argued.",
+ "opener": "Guten Abend, meine Damen und Herren. Die Kriminalität am Hauptbahnhof ist in den letzten Jahren deutlich gestiegen, und das lässt sich nicht länger ignorieren. Mit moderner Gesichtserkennung können gesuchte Straftäter in Sekunden identifiziert werden. Sie sind dagegen – warum eigentlich?",
+ "beats": [
+  {
+   "partner": "Opens the debate: crime at the station has risen, facial recognition identifies suspects in seconds. Asks why the initiative is against it.",
+   "task": "Make clear you want safety too, then state your position.",
+   "guide": "First let me make clear that we want more safety too. But we are against the constant surveillance of all travellers.",
+   "model": "Ich möchte zunächst klarstellen, dass auch wir mehr Sicherheit wollen. Aber wir sind gegen die ständige Überwachung aller Reisenden."
+  },
+  {
+   "partner": "Says the technology is reliable and well tested, and asks what exactly the problem is.",
+   "task": "Name a risk with 'sich nicht ausschließen lassen'.",
+   "guide": "The problem is that errors in facial recognition can't be ruled out. Innocent people could wrongly come under suspicion.",
+   "model": "Das Problem ist, dass sich Fehler bei der Gesichtserkennung nicht ausschließen lassen. Unschuldige könnten zu Unrecht unter Verdacht geraten."
+  },
+  {
+   "partner": "Claims that, according to the latest studies, the error rate is below one percent.",
+   "task": "Ask Herr Wendt for evidence for his claim.",
+   "guide": "Which studies are you referring to? What evidence do you have that the error rate is so low?",
+   "model": "Auf welche Studien beziehen Sie sich? Welche Belege haben Sie dafür, dass die Fehlerquote so gering ist?"
+  },
+  {
+   "partner": "Names a pilot project in another city and says other cities have had very good results.",
+   "task": "Concede his point, then counter it with 'Das mag …, aber …'.",
+   "guide": "That may have worked in other cities, but with 100,000 travellers a day even one percent means a thousand false alarms.",
+   "model": "Das mag in anderen Städten funktioniert haben, aber bei 100.000 Reisenden pro Tag bedeutet selbst ein Prozent tausend Fehlalarme."
+  },
+  {
+   "partner": "Says that anyone who has nothing to hide has nothing to fear.",
+   "task": "Cut in politely and name the risk of data misuse.",
+   "guide": "May I just come in here? It's not about hiding something. Misuse of the data can't be ruled out.",
+   "model": "Darf ich kurz einhaken? Es geht nicht darum, etwas zu verbergen. Ein Missbrauch der Daten ist nicht auszuschließen."
+  },
+  {
+   "partner": "Insists that the data are stored securely and deleted after 48 hours.",
+   "task": "Ask who checks the deletion, using a word ending in -bar.",
+   "guide": "Even if the data are stored securely: who checks whether they really get deleted? For citizens that's hardly verifiable.",
+   "model": "Auch wenn die Daten sicher gespeichert sind: Wer kontrolliert, ob sie wirklich gelöscht werden? Für Bürger ist das kaum überprüfbar."
+  },
+  {
+   "partner": "Admits that transparency is a fair point, but asks what the initiative would do instead to make the station safer.",
+   "task": "Propose another way to make the station safer.",
+   "guide": "Instead of cameras we suggest putting more staff on duty and lighting the station better at night.",
+   "model": "Statt Kameras schlagen wir vor, mehr Personal einzusetzen und den Bahnhof nachts besser zu beleuchten."
+  },
+  {
+   "partner": "Objects that more staff costs far too much and the city can't afford it.",
+   "task": "Concede the cost, but say it could be financed.",
+   "guide": "More staff is more expensive, it's true, but that could be financed with the money for the cameras.",
+   "model": "Mehr Personal ist zwar teurer, aber das ließe sich mit dem Geld für die Kameras finanzieren."
+  },
+  {
+   "partner": "Says he is willing to look at the staffing idea and gives the learner the last word.",
+   "task": "Sum up your position with 'Zusammenfassend lässt sich sagen …'.",
+   "guide": "To sum up, the risks of this technology outweigh its benefits. We therefore ask you to drop the project.",
+   "model": "Zusammenfassend lässt sich sagen, dass die Risiken dieser Technik größer sind als ihr Nutzen. Wir bitten Sie daher, auf das Projekt zu verzichten."
+  }
+ ]
+}

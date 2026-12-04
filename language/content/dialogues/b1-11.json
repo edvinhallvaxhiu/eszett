@@ -1,0 +1,58 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b1-11",
+ "title": "Wählen ab 16?",
+ "setting_en": "At a neighbourhood café, your neighbour Herr Krüger reads in the paper that some politicians want to lower the voting age for Bundestag elections to 16. Discuss whether that's a good idea and how young people could be interested in politics.",
+ "role": "Herr Krüger, 63, your neighbour, a retired engineer. Polite (uses 'Sie'), well-informed, sceptical: he thinks 16-year-olds aren't mature enough and are too influenced by social media. He can be convinced in part. Speaks clear, fairly formal B1 German, uses obwohl/trotzdem himself, and asks for concrete examples.",
+ "opener": "Haben Sie das gelesen? Einige Politiker wollen, dass schon Sechzehnjährige den Bundestag wählen dürfen. Also, ich weiß nicht … Was halten Sie davon?",
+ "beats": [
+  {
+   "partner": "Asks whether the learner has read that 16-year-olds might vote for the Bundestag, and what they think.",
+   "task": "Say you are in favour and give a reason with weil.",
+   "guide": "Yes, I read it. I'm in favour, because it's about young people's future.",
+   "model": "Ja, das habe ich gelesen. Ich bin dafür, weil es um die Zukunft der Jugendlichen geht."
+  },
+  {
+   "partner": "Objects that 16-year-olds aren't mature enough and have hardly any experience of life.",
+   "task": "Counter his argument with obwohl.",
+   "guide": "Although many young people have little experience, I think the idea is right. In many local elections they're already allowed to vote.",
+   "model": "Obwohl viele Jugendliche wenig Erfahrung haben, finde ich die Idee richtig. Bei vielen Kommunalwahlen dürfen sie ja schon wählen."
+  },
+  {
+   "partner": "Says young people are too influenced by social media and believe everything they read there.",
+   "task": "Agree in part, then object with trotzdem.",
+   "guide": "That's true. Even so, many young people keep themselves well informed, for example through the news or at school.",
+   "model": "Das stimmt schon. Trotzdem informieren sich viele Jugendliche gut, zum Beispiel in den Nachrichten oder in der Schule."
+  },
+  {
+   "partner": "Asks, a little doubtful, what would actually change if they could vote.",
+   "task": "Describe a consequence with sodass.",
+   "guide": "Politicians would have to care more about young people, so topics like education and climate would become more important.",
+   "model": "Die Politiker müssten sich mehr um junge Leute kümmern, sodass Themen wie Bildung und Klima wichtiger würden."
+  },
+  {
+   "partner": "Says many young people aren't interested in politics at all and asks how to reach them.",
+   "task": "Say how to reach young people, with indem.",
+   "guide": "You could reach young people by politicians explaining their ideas on social media too, for example in short videos.",
+   "model": "Man könnte junge Leute erreichen, indem Politiker ihre Ideen auch in den sozialen Medien erklären, zum Beispiel in kurzen Videos."
+  },
+  {
+   "partner": "Worries that hardly any young people would go and vote, so the whole idea would be pointless.",
+   "task": "Say what should happen in that case, with falls.",
+   "guide": "If turnout is low, the law can always be changed back. But I would try it first.",
+   "model": "Falls die Wahlbeteiligung niedrig ist, kann man das Gesetz ja wieder ändern. Aber ich würde es zuerst ausprobieren."
+  },
+  {
+   "partner": "Admits it could be tried, but says he still isn't fully convinced.",
+   "task": "Ask Herr Krüger politely what he would suggest.",
+   "guide": "What would you suggest, then? How could young people get more involved in politics?",
+   "model": "Was würden Sie denn vorschlagen? Wie könnten sich junge Leute mehr an der Politik beteiligen?"
+  },
+  {
+   "partner": "Suggests more political education at school and voluntary work, for example in a club.",
+   "task": "Agree and name a point you both agree on.",
+   "guide": "You're right there. On this point we agree: political education at school is very important.",
+   "model": "Da haben Sie recht. In diesem Punkt sind wir uns einig: Politische Bildung in der Schule ist sehr wichtig."
+  }
+ ]
+}

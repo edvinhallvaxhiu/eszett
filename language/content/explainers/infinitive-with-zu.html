@@ -1,0 +1,63 @@
+<!--card {"id": "infinitive-with-zu", "title": "Infinitive with zu: where zu goes", "level": "B1", "summary": "zu goes right before the infinitive at the end of the sentence. With a separable verb it goes inside the verb: aufzustehen.", "points": ["b1-02/infinitiv-mit-zu"]} -->
+<style>
+  /* zu takes no width until it appears, so no gap shows before then. The tokens slide to make room for it. */
+  .iz-s { gap: 6px 0; }
+  .iz-s .ex-tok { margin-right: 5px; padding: 5px 7px; max-width: 120px; overflow: hidden; white-space: nowrap; transition: background .25s, border-color .25s, opacity .25s; }
+  .iz-s .ex-tok.ex-hide { max-width: 0; padding-left: 0; padding-right: 0; margin-right: 0; border-width: 0; }
+  .iz-s [data-t="br"] { flex-basis: 100%; height: 0; }
+  .iz-s [data-t="zu"] { color: var(--accent); font-weight: 600; }
+  /* auf and stehen always touch: the infinitive is one word. Once zu is between them, it joins that word. */
+  .iz-s [data-t="auf"] { margin-right: 0; padding-right: 0; border-right: 0; border-radius: 9px 0 0 9px; }
+  .iz-s [data-t="stehen"] { padding-left: 0; border-left: 0; border-radius: 0 9px 9px 0; }
+  .iz-s [data-t="auf"] + [data-t="zu"] { margin-right: 0; padding-left: 1px; padding-right: 1px; border-left: 0; border-right: 0; border-radius: 0; }
+</style>
+<p class="ex-idea"><b>zu</b> goes right before the infinitive, at the end of the sentence. With a separable verb it goes <b>inside</b> the verb.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <div class="ex-sentence iz-s">
+      <span class="ex-tok" data-t="ich">Ich</span>
+      <span class="ex-tok" data-t="versuche">versuche,</span>
+      <span data-t="br"></span>
+      <span class="ex-tok" data-t="frueh">früh</span>
+      <span class="ex-tok ex-hide" data-t="zu">zu</span>
+      <span class="ex-tok" data-t="auf">auf</span>
+      <span class="ex-tok" data-t="stehen">stehen</span>
+    </div>
+  </div>
+  <div class="ex-step" data-order="ich versuche br frueh zu auf stehen" data-on="auf stehen">Two parts: <span class="de">Ich versuche</span> <span class="en">(I'm trying)</span> and <span class="de">früh aufstehen</span> <span class="en">(get up early)</span>. The infinitive comes last.</div>
+  <div class="ex-step" data-show="zu" data-on="zu"><b>zu</b> goes right before the infinitive. That finishes a normal verb, <span class="de" data-say="früh zu essen">früh zu essen</span> <span class="en">(to eat early)</span>, but <span class="de">zu aufstehen</span> isn't right yet.</div>
+  <div class="ex-step" data-order="ich versuche br frueh auf zu stehen" data-on="zu"><span class="de">aufstehen</span> is separable, so <b>zu</b> slides inside. It's all one word, <span class="de">aufzustehen</span>: <span class="de" data-say="Ich versuche, früh aufzustehen.">Ich versuche, früh aufzustehen.</span> <span class="en">I'm trying to get up early.</span></div>
+</div>
+<div class="ex-list">
+  <div class="ex-ex"><span class="de" data-say="Ich habe vergessen, Milch zu kaufen.">Ich habe vergessen, Milch <b>zu kaufen</b>.</span><span class="en">I forgot to buy milk.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Vergiss nicht, das Licht auszumachen!">Vergiss nicht, das Licht <b>auszumachen</b>!</span><span class="en">Don't forget to turn off the light!</span></div>
+  <div class="ex-ex"><span class="de" data-say="Hast du Lust, heute Abend fernzusehen?">Hast du Lust, heute Abend <b>fernzusehen</b>?</span><span class="en">Do you feel like watching TV tonight?</span></div>
+</div>
+<p class="ex-pitfall">English puts "to" right after the first verb: trying to cook today. In German <b>zu</b> waits until the end: <span class="de" data-say="Ich versuche, heute zu kochen.">Ich versuche, heute zu kochen.</span></p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">It's important to lock the door. (abschließen)</span><span class="ex-a de">Es ist wichtig, die Tür abzuschließen.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">I'm planning to bake a cake. (vorhaben, backen)</span><span class="ex-a de">Ich habe vor, einen Kuchen zu backen.</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Ich versuche, mehr Wasser ___. (trinken)", "answers": ["zu trinken"], "en": "I'm trying to drink more water."},
+{"type": "gap", "prompt": "Hast du Lust, am Samstag Fußball ___? (spielen)", "answers": ["zu spielen"], "en": "Do you feel like playing football on Saturday?"},
+{"type": "choice", "prompt": "Which sentence is right?", "options": ["Er versucht zu heute das Auto reparieren.", "Er versucht, heute das Auto zu reparieren.", "Er versucht, heute zu das Auto reparieren."], "answer": 1, "explain": "zu and the infinitive stay together at the very end. Everything else comes before them."},
+{"type": "order", "words": ["treffen", "alte", ",", "Es", "zu", "schön", "Freunde", ".", "ist"], "answers": ["Es ist schön, alte Freunde zu treffen."], "explain": "zu treffen goes last, after the object."},
+{"type": "gap", "prompt": "Er hat angefangen, sein Zimmer ___. (aufräumen)", "answers": ["aufzuräumen"], "en": "He has started to tidy his room.", "explain": "aufräumen is separable, so zu goes inside a separable verb, all as one word."},
+{"type": "gap", "prompt": "Wir haben vor, unsere Nachbarn ___. (einladen)", "answers": ["einzuladen"], "en": "We're planning to invite our neighbours.", "explain": "einladen is separable, so zu goes inside a separable verb, all as one word."},
+{"type": "choice", "prompt": "Es ist nicht leicht, pünktlich ___.", "options": ["zu ankommen", "ankommen zu", "anzukommen"], "answer": 2, "explain": "ankommen is separable, so zu goes between an and kommen: anzukommen."},
+{"type": "choice", "prompt": "Ich hoffe, dich bald ___.", "options": ["wiederzusehen", "zu wiedersehen", "wiedersehen zu"], "answer": 0, "explain": "wiedersehen is separable, so zu goes inside: wiederzusehen."},
+{"type": "choice", "prompt": "Ich habe vor, meine Eltern ___.", "options": ["bezusuchen", "zu besuchen", "zubesuchen"], "answer": 1, "explain": "besuchen is not separable, because be- never comes off. So zu stays a separate word in front of it."},
+{"type": "choice", "prompt": "Which of these verbs takes zu inside it?", "options": ["verstehen", "einkaufen", "bezahlen"], "answer": 1, "explain": "einkaufen is separable: einzukaufen. The prefixes ver- and be- never come off, so those verbs give zu verstehen and zu bezahlen."},
+{"type": "gap", "prompt": "Vergiss nicht, an der nächsten Haltestelle ___! (aussteigen)", "answers": ["auszusteigen"], "en": "Don't forget to get off at the next stop!", "explain": "aussteigen is separable, so zu goes inside a separable verb, all as one word."},
+{"type": "order", "words": ["vor", "abzuholen", "Ich", ",", "vom", "habe", ".", "dich", "Bahnhof"], "answers": ["Ich habe vor, dich vom Bahnhof abzuholen."], "explain": "vor belongs to haben vor in the first part. abholen is separable, so abzuholen goes at the end."},
+{"type": "order", "words": ["jeden", "lernen", "Ich", ",", "zu", "Deutsch", ".", "versuche", "Tag"], "answers": ["Ich versuche, jeden Tag Deutsch zu lernen.", "Ich versuche jeden Tag, Deutsch zu lernen."], "explain": "Whatever else moves, zu lernen stays at the end."},
+{"type": "order", "words": ["mir", "Zeit", "?", "du", ",", "einzukaufen", "Hast", "mit"], "answers": ["Hast du Zeit, mit mir einzukaufen?"], "explain": "einkaufen is separable, so einzukaufen is one word and comes last."},
+{"type": "transform", "prompt": "Mit zu-Infinitiv: Ich lese heute ein Buch. (Ich habe Lust, …)", "answers": ["Ich habe Lust, heute ein Buch zu lesen."]},
+{"type": "transform", "prompt": "Mit zu-Infinitiv: Ich rufe meine Schwester an. (Ich vergesse oft, …)", "answers": ["Ich vergesse oft, meine Schwester anzurufen."], "explain": "The an from the end of the sentence joins the verb again, with zu inside: anzurufen."},
+{"type": "transform", "prompt": "Mit zu-Infinitiv: Ich steige in Berlin um. (Es ist nicht nötig, …)", "answers": ["Es ist nicht nötig, in Berlin umzusteigen."], "explain": "umsteigen is separable, so zu goes inside a separable verb, all as one word."},
+{"type": "translate", "prompt": "I've decided to sell my car.", "answers": ["Ich habe beschlossen, mein Auto zu verkaufen.", "Ich habe beschlossen mein Auto zu verkaufen.", "Ich habe mich entschieden, mein Auto zu verkaufen.", "Ich habe mich entschieden mein Auto zu verkaufen.", "Ich habe entschieden, mein Auto zu verkaufen.", "Ich habe entschieden mein Auto zu verkaufen.", "Ich habe mich entschlossen, mein Auto zu verkaufen.", "Ich habe mich entschlossen mein Auto zu verkaufen.", "Ich habe mich dazu entschieden, mein Auto zu verkaufen.", "Ich habe mich dazu entschlossen, mein Auto zu verkaufen.", "Ich habe mich dafür entschieden, mein Auto zu verkaufen.", "Ich habe beschlossen, meinen Wagen zu verkaufen.", "Ich habe beschlossen meinen Wagen zu verkaufen.", "Ich habe mich entschieden, meinen Wagen zu verkaufen.", "Ich habe mich entschieden meinen Wagen zu verkaufen.", "Ich habe entschieden, meinen Wagen zu verkaufen.", "Ich habe entschieden meinen Wagen zu verkaufen.", "Ich habe mich entschlossen, meinen Wagen zu verkaufen.", "Ich habe mich entschlossen meinen Wagen zu verkaufen."], "explain": "verkaufen is not separable, so zu stays a separate word."},
+{"type": "translate", "prompt": "Don't forget to close the window!", "answers": ["Vergiss nicht, das Fenster zu schließen!", "Vergiss nicht das Fenster zu schließen!", "Vergiss nicht, das Fenster zuzumachen!", "Vergiss nicht das Fenster zuzumachen!", "Vergesst nicht, das Fenster zu schließen!", "Vergesst nicht das Fenster zu schließen!", "Vergesst nicht, das Fenster zuzumachen!", "Vergesst nicht das Fenster zuzumachen!", "Vergessen Sie nicht, das Fenster zu schließen!", "Vergessen Sie nicht das Fenster zu schließen!", "Vergessen Sie nicht, das Fenster zuzumachen!", "Vergessen Sie nicht das Fenster zuzumachen!"], "explain": "schließen takes zu in front: zu schließen. zumachen is separable, so zu goes inside: zuzumachen."},
+{"type": "translate", "prompt": "We're planning to move out next year.", "answers": ["Wir haben vor, nächstes Jahr auszuziehen.", "Wir haben vor nächstes Jahr auszuziehen.", "Wir haben vor, im nächsten Jahr auszuziehen.", "Wir haben vor im nächsten Jahr auszuziehen.", "Wir planen, nächstes Jahr auszuziehen.", "Wir planen nächstes Jahr auszuziehen.", "Wir planen, im nächsten Jahr auszuziehen.", "Wir planen im nächsten Jahr auszuziehen.", "Nächstes Jahr haben wir vor auszuziehen.", "Nächstes Jahr haben wir vor, auszuziehen.", "Nächstes Jahr planen wir auszuziehen.", "Nächstes Jahr planen wir, auszuziehen.", "Im nächsten Jahr haben wir vor auszuziehen.", "Im nächsten Jahr haben wir vor, auszuziehen.", "Im nächsten Jahr planen wir auszuziehen.", "Im nächsten Jahr planen wir, auszuziehen."], "explain": "ausziehen is separable, so zu goes inside: auszuziehen."}
+] -->

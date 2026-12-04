@@ -1,0 +1,1478 @@
+{
+ "id": "c1-02",
+ "level": "C1",
+ "title": "Arbeit neu denken",
+ "title_en": "Rethinking work",
+ "can_do": [
+  "Follow a complex commentary on the changing world of work and identify the author's line of argument and reservations",
+  "Express causes, concessions and conditions in Nominalstil (aufgrund, mangels, trotz, bei, im Falle) and switch back to Verbalstil",
+  "Link ideas precisely with formal connectors such as nichtsdestotrotz, indessen, demnach, folglich and insofern … als",
+  "Negotiate a change to your working conditions, responding to counter-offers and reaching a compromise",
+  "Write a formal letter to management that argues for a proposal"
+ ],
+ "words": [
+  {
+   "de": "die Erwerbsarbeit",
+   "en": "paid work, gainful employment (formal; as opposed to unpaid care or voluntary work)",
+   "pos": "noun",
+   "ex": "Für viele ist Erwerbsarbeit die wichtigste Quelle gesellschaftlicher Anerkennung.",
+   "ex_en": "For many, paid work is the most important source of social recognition.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Sorgearbeit",
+   "en": "care work (unpaid caring for children and relatives; also: Care-Arbeit)",
+   "pos": "noun",
+   "ex": "Frauen leisten nach wie vor den Großteil der unbezahlten Sorgearbeit.",
+   "ex_en": "Women still do most of the unpaid care work.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Sinnhaftigkeit",
+   "en": "meaningfulness, point (of an activity)",
+   "pos": "noun",
+   "ex": "Viele Beschäftigte zweifeln an der Sinnhaftigkeit ihrer Tätigkeit.",
+   "ex_en": "Many employees doubt that their work has any point.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Selbstverwirklichung",
+   "en": "self-fulfilment",
+   "pos": "noun",
+   "ex": "Arbeit soll heute nicht nur Geld bringen, sondern auch Selbstverwirklichung ermöglichen.",
+   "ex_en": "Today work is supposed not only to pay but also to allow self-fulfilment.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Entgrenzung",
+   "en": "blurring of boundaries (between work and private life)",
+   "pos": "noun",
+   "ex": "Das Smartphone hat die Entgrenzung der Arbeit beschleunigt.",
+   "ex_en": "The smartphone has accelerated the blurring of boundaries around work.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Selbstausbeutung",
+   "en": "self-exploitation",
+   "pos": "noun",
+   "ex": "Gerade in kreativen Berufen grenzt die Leidenschaft oft an Selbstausbeutung.",
+   "ex_en": "In creative professions especially, passion often borders on self-exploitation.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Wertschätzung",
+   "en": "appreciation, esteem (feeling valued)",
+   "pos": "noun",
+   "ex": "Mangelnde Wertschätzung ist einer der häufigsten Kündigungsgründe.",
+   "ex_en": "Lack of appreciation is one of the most common reasons for quitting.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Eigenverantwortung",
+   "en": "personal responsibility, autonomy",
+   "pos": "noun",
+   "ex": "In selbstorganisierten Teams wird viel Eigenverantwortung erwartet.",
+   "ex_en": "A lot of personal responsibility is expected in self-organised teams.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Hierarchie",
+   "en": "hierarchy (flache Hierarchien = flat hierarchies)",
+   "pos": "noun",
+   "ex": "Das Start-up wirbt mit flachen Hierarchien.",
+   "ex_en": "The start-up advertises its flat hierarchies.",
+   "plural": "die Hierarchien"
+  },
+  {
+   "de": "die Laufbahn",
+   "en": "career (path), especially a defined track (Karriere = rising success)",
+   "pos": "noun",
+   "ex": "Neben der Führungslaufbahn bietet die Firma eine Fachlaufbahn an.",
+   "ex_en": "As well as the management track, the company offers an expert track.",
+   "plural": "die Laufbahnen"
+  },
+  {
+   "de": "die Führungsposition",
+   "en": "management position",
+   "pos": "noun",
+   "ex": "Nur ein Drittel der Führungspositionen ist mit Frauen besetzt.",
+   "ex_en": "Only a third of management positions are held by women.",
+   "plural": "die Führungspositionen"
+  },
+  {
+   "de": "das Sabbatical",
+   "en": "sabbatical (also: das Sabbatjahr)",
+   "pos": "noun",
+   "ex": "Nach zehn Jahren im Job nahm sie ein sechsmonatiges Sabbatical.",
+   "ex_en": "After ten years in the job she took a six-month sabbatical.",
+   "plural": "die Sabbaticals"
+  },
+  {
+   "de": "die Auszeit",
+   "en": "break, time out (sich eine Auszeit nehmen)",
+   "pos": "noun",
+   "ex": "Er nahm sich eine Auszeit, um seine Mutter zu pflegen.",
+   "ex_en": "He took a break to care for his mother.",
+   "plural": "die Auszeiten"
+  },
+  {
+   "de": "der Lohnausgleich",
+   "en": "wage compensation (bei vollem Lohnausgleich = with no loss of pay)",
+   "pos": "noun",
+   "ex": "Die Gewerkschaft fordert kürzere Arbeitszeiten bei vollem Lohnausgleich.",
+   "ex_en": "The union is demanding shorter working hours with no loss of pay.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Arbeitszeitverkürzung",
+   "en": "reduction in working hours",
+   "pos": "noun",
+   "ex": "Ob eine Arbeitszeitverkürzung die Produktivität steigert, ist umstritten.",
+   "ex_en": "Whether a reduction in working hours increases productivity is disputed.",
+   "plural": "die Arbeitszeitverkürzungen"
+  },
+  {
+   "de": "das Pilotprojekt",
+   "en": "pilot project",
+   "pos": "noun",
+   "ex": "Das Pilotprojekt läuft zunächst ein halbes Jahr.",
+   "ex_en": "The pilot project will initially run for six months.",
+   "plural": "die Pilotprojekte"
+  },
+  {
+   "de": "die Fehlzeiten (Pl.)",
+   "en": "absences (from work, e.g. due to illness)",
+   "pos": "noun",
+   "ex": "Seit der Umstellung sind die Fehlzeiten deutlich gesunken.",
+   "ex_en": "Since the changeover, absences have fallen considerably.",
+   "plural": "–"
+  },
+  {
+   "de": "der Krankenstand",
+   "en": "sickness rate (share of staff off sick)",
+   "pos": "noun",
+   "ex": "Der Krankenstand erreichte im Winter einen Rekordwert.",
+   "ex_en": "The sickness rate reached a record level in the winter.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die innere Kündigung",
+   "en": "inner resignation, 'quiet quitting' (staying in the job but having mentally quit)",
+   "pos": "phrase",
+   "ex": "Umfragen zufolge befindet sich ein erheblicher Teil der Beschäftigten in der inneren Kündigung.",
+   "ex_en": "According to surveys, a considerable proportion of employees have quietly quit."
+  },
+  {
+   "de": "das Hamsterrad",
+   "en": "hamster wheel, rat race",
+   "pos": "noun",
+   "ex": "Sie wollte endlich raus aus dem Hamsterrad.",
+   "ex_en": "She finally wanted to get out of the rat race.",
+   "plural": "die Hamsterräder"
+  },
+  {
+   "de": "die Leistungsgesellschaft",
+   "en": "achievement-oriented society",
+   "pos": "noun",
+   "ex": "In der Leistungsgesellschaft definieren sich viele über ihren Beruf.",
+   "ex_en": "In an achievement-oriented society, many people define themselves by their job.",
+   "plural": "die Leistungsgesellschaften"
+  },
+  {
+   "de": "das Arbeitsethos",
+   "en": "work ethic",
+   "pos": "noun",
+   "ex": "Ihr Arbeitsethos ist bewundernswert, aber auch ein wenig beängstigend.",
+   "ex_en": "Her work ethic is admirable, but also a little frightening.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Muße",
+   "en": "leisure, unhurried free time (elevated; Freizeit = simply time off work)",
+   "pos": "noun",
+   "ex": "Für Muße bleibt im Alltag kaum Zeit.",
+   "ex_en": "Everyday life leaves hardly any time for leisure.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Müßiggang",
+   "en": "idleness (elevated; proverb: Müßiggang ist aller Laster Anfang)",
+   "pos": "noun",
+   "ex": "Früher galt Müßiggang als Laster, heute fast als Luxus.",
+   "ex_en": "Idleness used to be considered a vice; today it's almost a luxury.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Gratwanderung",
+   "en": "tightrope walk, fine line",
+   "pos": "noun",
+   "ex": "Zwischen Engagement und Selbstausbeutung ist es oft eine Gratwanderung.",
+   "ex_en": "There's often a fine line between commitment and self-exploitation.",
+   "plural": "die Gratwanderungen"
+  },
+  {
+   "de": "das Spannungsfeld",
+   "en": "area of tension (between conflicting forces)",
+   "pos": "noun",
+   "ex": "Moderne Arbeit bewegt sich im Spannungsfeld von Freiheit und Kontrolle.",
+   "ex_en": "Modern work moves in the tension between freedom and control.",
+   "plural": "die Spannungsfelder"
+  },
+  {
+   "de": "die Vergütung",
+   "en": "remuneration, pay (formal)",
+   "pos": "noun",
+   "ex": "Die Vergütung richtet sich nach dem Tarifvertrag.",
+   "ex_en": "Pay is based on the collective agreement.",
+   "plural": "die Vergütungen"
+  },
+  {
+   "de": "der Leistungsträger / die Leistungsträgerin",
+   "en": "top performer, key member of staff",
+   "pos": "noun",
+   "ex": "Gerade Leistungsträger verlassen das Unternehmen, wenn sie keine Perspektive sehen.",
+   "ex_en": "It's precisely the top performers who leave the company when they see no prospects.",
+   "plural": "die Leistungsträger / die Leistungsträgerinnen"
+  },
+  {
+   "de": "die Präsenzkultur",
+   "en": "culture of being seen at the office",
+   "pos": "noun",
+   "ex": "In einer Präsenzkultur zählt, wer zuletzt das Büro verlässt.",
+   "ex_en": "In a culture of presenteeism, what counts is who leaves the office last.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "ausbrennen",
+   "en": "to burn out; separable",
+   "pos": "verb",
+   "ex": "Nach drei Jahren ohne Urlaub war sie völlig ausgebrannt.",
+   "ex_en": "After three years without a holiday she was completely burnt out.",
+   "forms": "brennt aus, brannte aus, ist ausgebrannt"
+  },
+  {
+   "de": "sich verausgaben",
+   "en": "to wear oneself out, give everything",
+   "pos": "verb",
+   "ex": "Er verausgabt sich für ein Projekt, das niemand würdigt.",
+   "ex_en": "He wears himself out for a project nobody appreciates.",
+   "forms": "verausgabt sich, verausgabte sich, hat sich verausgabt"
+  },
+  {
+   "de": "sich aufreiben",
+   "en": "to wear oneself down (between competing demands); separable",
+   "pos": "verb",
+   "ex": "Viele Pflegekräfte reiben sich zwischen Schichtdienst und Familie auf.",
+   "ex_en": "Many nurses wear themselves down between shift work and family.",
+   "forms": "reibt sich auf, rieb sich auf, hat sich aufgerieben"
+  },
+  {
+   "de": "delegieren",
+   "en": "to delegate",
+   "pos": "verb",
+   "ex": "Wer nicht delegieren kann, wird als Führungskraft scheitern.",
+   "ex_en": "Anyone who can't delegate will fail as a manager.",
+   "forms": "delegiert, delegierte, hat delegiert"
+  },
+  {
+   "de": "honorieren",
+   "en": "to reward, acknowledge (with money or recognition)",
+   "pos": "verb",
+   "ex": "Überstunden werden in dieser Firma weder bezahlt noch anderweitig honoriert.",
+   "ex_en": "Overtime in this company is neither paid nor rewarded in any other way.",
+   "forms": "honoriert, honorierte, hat honoriert"
+  },
+  {
+   "de": "würdigen",
+   "en": "to acknowledge, pay tribute to (formally)",
+   "pos": "verb",
+   "ex": "Die Chefin würdigte in ihrer Rede die Arbeit des Teams.",
+   "ex_en": "In her speech the boss paid tribute to the team's work.",
+   "forms": "würdigt, würdigte, hat gewürdigt"
+  },
+  {
+   "de": "erbringen",
+   "en": "to deliver, provide (eine Leistung erbringen)",
+   "pos": "verb",
+   "ex": "Wer weniger Stunden arbeitet, muss dieselbe Leistung in kürzerer Zeit erbringen.",
+   "ex_en": "Those who work fewer hours have to deliver the same output in less time.",
+   "forms": "erbringt, erbrachte, hat erbracht"
+  },
+  {
+   "de": "ausschöpfen",
+   "en": "to exhaust, make full use of; separable",
+   "pos": "verb",
+   "ex": "Viele Firmen schöpfen das Potenzial älterer Beschäftigter nicht aus.",
+   "ex_en": "Many companies don't make full use of the potential of older employees.",
+   "forms": "schöpft aus, schöpfte aus, hat ausgeschöpft"
+  },
+  {
+   "de": "anstreben",
+   "en": "to aim for, strive for; separable",
+   "pos": "verb",
+   "ex": "Sie strebt keine Führungsposition an, sondern will Expertin bleiben.",
+   "ex_en": "She isn't aiming for a management position; she wants to remain an expert.",
+   "forms": "strebt an, strebte an, hat angestrebt"
+  },
+  {
+   "de": "sich entfalten",
+   "en": "to develop, flourish (personally)",
+   "pos": "verb",
+   "ex": "In dem kleinen Team konnte sie sich endlich entfalten.",
+   "ex_en": "In the small team she was finally able to flourish.",
+   "forms": "entfaltet sich, entfaltete sich, hat sich entfaltet"
+  },
+  {
+   "de": "sinnstiftend",
+   "en": "meaningful, giving a sense of purpose",
+   "pos": "adj",
+   "ex": "Viele suchen eine sinnstiftende Tätigkeit, auch wenn sie dort weniger verdienen.",
+   "ex_en": "Many people look for meaningful work even if they earn less doing it."
+  },
+  {
+   "de": "erwerbstätig",
+   "en": "in (paid) employment",
+   "pos": "adj",
+   "ex": "In Deutschland sind rund 46 Millionen Menschen erwerbstätig.",
+   "ex_en": "In Germany around 46 million people are in employment."
+  },
+  {
+   "de": "unentgeltlich",
+   "en": "unpaid, free of charge (formal)",
+   "pos": "adj",
+   "ex": "Sie arbeitet zwei Tage pro Woche unentgeltlich in einem Hospiz.",
+   "ex_en": "She works unpaid in a hospice two days a week."
+  },
+  {
+   "de": "selbstbestimmt",
+   "en": "self-determined, autonomous",
+   "pos": "adj",
+   "ex": "Selbstbestimmtes Arbeiten setzt Vertrauen voraus.",
+   "ex_en": "Autonomous working requires trust."
+  },
+  {
+   "de": "zeitgemäß",
+   "en": "contemporary, in keeping with the times",
+   "pos": "adj",
+   "ex": "Ist die 40-Stunden-Woche noch zeitgemäß?",
+   "ex_en": "Is the 40-hour week still in keeping with the times?"
+  },
+  {
+   "de": "überholt",
+   "en": "outdated",
+   "pos": "adj",
+   "ex": "Das Bild vom lebenslangen Job bei einer einzigen Firma ist längst überholt.",
+   "ex_en": "The idea of a lifelong job with a single company is long outdated."
+  },
+  {
+   "de": "zermürbend",
+   "en": "gruelling, wearing",
+   "pos": "adj",
+   "ex": "Die ständigen Umstrukturierungen waren zermürbend.",
+   "ex_en": "The constant restructuring was gruelling."
+  },
+  {
+   "de": "ergebnisoffen",
+   "en": "open-ended (without a predetermined outcome)",
+   "pos": "adj",
+   "ex": "Wir sollten die Frage ergebnisoffen diskutieren.",
+   "ex_en": "We should discuss the question with an open mind."
+  },
+  {
+   "de": "nichtsdestotrotz",
+   "en": "nevertheless (emphatic; more formal: nichtsdestoweniger, dennoch)",
+   "pos": "adv",
+   "ex": "Die Stichprobe war klein. Nichtsdestotrotz sind die Ergebnisse bemerkenswert.",
+   "ex_en": "The sample was small. Nevertheless, the results are remarkable."
+  },
+  {
+   "de": "indessen",
+   "en": "(1) meanwhile; (2) however (formal, written)",
+   "pos": "adv",
+   "ex": "Die Geschäftsführung zögerte; die Konkurrenz indessen handelte.",
+   "ex_en": "Management hesitated; the competition, however, acted."
+  },
+  {
+   "de": "demnach",
+   "en": "accordingly, according to this (draws a conclusion from a source or rule)",
+   "pos": "adv",
+   "ex": "Die Umfrage ist eindeutig: Demnach wünschen sich zwei Drittel mehr Flexibilität.",
+   "ex_en": "The survey is clear: according to it, two thirds want more flexibility."
+  },
+  {
+   "de": "insofern … als",
+   "en": "insofar as, in that",
+   "pos": "conj",
+   "ex": "Der Vorschlag ist insofern sinnvoll, als er niemandem schadet.",
+   "ex_en": "The proposal makes sense in that it harms nobody."
+  },
+  {
+   "de": "mithin",
+   "en": "consequently, thus (very formal, academic)",
+   "pos": "adv",
+   "ex": "Die Kosten sinken; der Gewinn steigt mithin.",
+   "ex_en": "Costs are falling; profit is consequently rising."
+  },
+  {
+   "de": "mangels + Gen.",
+   "en": "for lack of (formal)",
+   "pos": "prep",
+   "ex": "Mangels Alternativen blieb er in der Firma.",
+   "ex_en": "For lack of alternatives he stayed with the company."
+  },
+  {
+   "de": "im Falle + Gen.",
+   "en": "in the event of (formal; also: im Fall von + Dat.)",
+   "pos": "prep",
+   "ex": "Im Falle einer Erkrankung melden Sie sich bitte bis neun Uhr ab.",
+   "ex_en": "In the event of illness, please call in sick by nine o'clock."
+  },
+  {
+   "de": "zulasten + Gen. (auch: zu Lasten)",
+   "en": "at the expense of",
+   "pos": "prep",
+   "ex": "Die Flexibilität darf nicht zulasten der Gesundheit gehen.",
+   "ex_en": "Flexibility must not come at the expense of health."
+  },
+  {
+   "de": "die Karriereleiter erklimmen",
+   "en": "to climb the career ladder",
+   "pos": "phrase",
+   "ex": "Sie hat keine Lust mehr, die Karriereleiter zu erklimmen.",
+   "ex_en": "She no longer feels like climbing the career ladder."
+  },
+  {
+   "de": "Dienst nach Vorschrift machen",
+   "en": "to work to rule, do only the bare minimum",
+   "pos": "phrase",
+   "ex": "Seit der Umstrukturierung macht er nur noch Dienst nach Vorschrift.",
+   "ex_en": "Since the restructuring he only does the bare minimum."
+  },
+  {
+   "de": "auf der Stelle treten",
+   "en": "to mark time, make no progress",
+   "pos": "phrase",
+   "ex": "Beruflich trete ich seit Jahren auf der Stelle.",
+   "ex_en": "Professionally I've been marking time for years."
+  },
+  {
+   "de": "Abstriche machen (bei + Dat.)",
+   "en": "to make compromises, cut back (on)",
+   "pos": "phrase",
+   "ex": "Für mehr Freizeit mache ich gern Abstriche beim Gehalt.",
+   "ex_en": "I'm happy to accept less pay in exchange for more free time."
+  },
+  {
+   "de": "etw. auf den Prüfstand stellen",
+   "en": "to put something to the test, scrutinise",
+   "pos": "phrase",
+   "ex": "Die Pandemie hat viele Gewohnheiten auf den Prüfstand gestellt.",
+   "ex_en": "The pandemic put many habits to the test."
+  },
+  {
+   "de": "ins Gewicht fallen",
+   "en": "to carry weight, matter",
+   "pos": "phrase",
+   "ex": "Bei der Entscheidung fiel das Gehalt kaum ins Gewicht.",
+   "ex_en": "Salary hardly mattered in the decision."
+  },
+  {
+   "de": "sich (Dat.) etw. auf die Fahnen schreiben",
+   "en": "to make something one's cause / mission",
+   "pos": "phrase",
+   "ex": "Das Unternehmen hat sich Nachhaltigkeit auf die Fahnen geschrieben.",
+   "ex_en": "The company has made sustainability its mission."
+  },
+  {
+   "de": "Rechenschaft ablegen (über + Akk.)",
+   "en": "to account for, give an account (of)",
+   "pos": "phrase",
+   "ex": "Im Homeoffice muss niemand über jede Minute Rechenschaft ablegen.",
+   "ex_en": "Working from home, nobody has to account for every minute."
+  },
+  {
+   "de": "jdm. über den Kopf wachsen",
+   "en": "to become too much for someone",
+   "pos": "phrase",
+   "ex": "Die Arbeit wuchs ihr allmählich über den Kopf.",
+   "ex_en": "The work was gradually becoming too much for her."
+  },
+  {
+   "de": "einen Gang zurückschalten",
+   "en": "to slow down, take it easier",
+   "pos": "phrase",
+   "ex": "Nach dem Zusammenbruch musste er einen Gang zurückschalten.",
+   "ex_en": "After his breakdown he had to take things easier."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "kausal-konzessiv-konditional-nominalstil-c1",
+   "title": "Kausal, konzessiv, konditional: Verbalstil ↔ Nominalstil (wegen, trotz, bei, im Falle)",
+   "explain": "Formal German likes to express reasons, concessions and conditions not with a clause (*weil, obwohl, wenn*) but with a **preposition + noun**. At C1 you need the full set and the differences between the causal prepositions.\n\n| relation | Verbalstil | Nominalstil |\n|---|---|---|\n| cause | *weil, da* | **wegen, aufgrund, infolge, angesichts** + Gen.; **dank** + Gen. (positive); **mangels** + Gen. (lack of); **aus, vor** + Dat. (no article) |\n| concession | *obwohl, obgleich, auch wenn* | **trotz, ungeachtet** + Gen.; **bei aller / allem** + Dat. (*bei aller Kritik*) |\n| condition | *wenn, falls, sofern* | **bei** + Dat.; **im Falle** + Gen. / **im Fall von** + Dat.; **mit** (positive) / **ohne** (negative) |\n\n**Examples**\n- *Weil Fachkräfte fehlen, …* → ***Mangels** Fachkräften …* / ***Aufgrund** des Fachkräftemangels …* – For lack of skilled workers …\n- *Obwohl die Produktivität gestiegen ist, …* → ***Trotz** der gestiegenen Produktivität …* – Despite the increase in productivity …\n- *Falls Sie erkranken, …* → ***Im Falle** einer Erkrankung …* – In the event of illness …\n\n**The causal prepositions are not interchangeable**\n- **aus** + the motive behind a deliberate action: ***aus** Angst / Überzeugung / Bequemlichkeit (nicht) kündigen*.\n- **vor** + an involuntary physical or emotional reaction: ***vor** Erschöpfung einschlafen, **vor** Wut zittern, **vor** Freude weinen*.\n- **infolge** + Gen.: the consequence of an event (*infolge des Streiks fielen Züge aus*).\n- **angesichts** + Gen.: 'in view of', a circumstance you take into account (*angesichts der hohen Fehlzeiten*).\n- **dank** for a positive cause (*dank der flexiblen Arbeitszeiten*).\n- **mangels** = 'for lack of'; it's used without an article and switches to the Dative plural when the Genitive isn't visible: *mangels **Beweisen***.\n\n**Step by step (clause → noun phrase)**\n2. Turn the verb into a noun (*erkranken → die Erkrankung*; *steigen → der Anstieg*), or the verb into a participle attribute (*die Nachfrage sinkt → bei **sinkender** Nachfrage*; *die Produktivität ist gestiegen → trotz **gestiegener** Produktivität*).\n3. The subject becomes a Genitive or a possessive (*weil die Kosten steigen → wegen des Anstiegs **der Kosten***).\n4. Check the case: Genitive after most of them, Dative after *aus, vor, bei, mit, ohne* (Akk.!).\n\n**Register**\nNominalstil is typical of contracts, company policies, reports and news: *Bei Nichtgefallen Geld zurück. Im Falle eines Brandes Aufzug nicht benutzen.* In conversation it sounds bureaucratic, so say *weil, obwohl, wenn*.\n\n**Pitfalls**\n1. *bei* is temporal and conditional: *Bei Regen findet das Fest im Saal statt* = *wenn es regnet*. Context decides.\n3. Don't mix up *aus* and *vor*: ~~*Sie hat vor Angst nicht gekündigt.*~~ A decision → ***aus** Angst*. But: *Sie zitterte **vor** Angst.*\n\n**Conditions beyond *wenn***\nFormal German has a wider set, which contracts, letters and negotiations rely on:\n\n| form | meaning | example |\n|---|---|---|\n| **sofern** | provided that | *Sofern die Geschäftsführung zustimmt, beginnt die Probephase im März.* |\n| **vorausgesetzt, (dass)** | on condition that | *Das Modell funktioniert, vorausgesetzt, dass alle mitziehen.* |\n| **gesetzt den Fall, (dass)** | supposing that | *Gesetzt den Fall, das Projekt scheitert: Wer trägt die Kosten?* |\n| **es sei denn, (dass)** | unless | *Die Stelle bleibt unbesetzt, es sei denn, der Vorstand gibt mehr Geld frei.* |\n| **andernfalls / sonst** | otherwise | *Sagen Sie bis Freitag zu, andernfalls verfällt das Angebot.* |\n\n*vorausgesetzt* and *gesetzt den Fall* take either a *dass*-clause or plain main-clause word order. *es sei denn* already contains the negation, so don't add *nicht* to express 'unless': *Er kommt nicht, es sei denn, du lädst ihn ein.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "___ des hohen Krankenstands führte die Firma ein neues Arbeitszeitmodell ein.",
+     "answers": [
+      "Wegen",
+      "Aufgrund",
+      "Angesichts",
+      "Infolge"
+     ],
+     "en": "Because of the high sickness rate, the company introduced a new working-time model."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie hat ___ Angst vor dem Scheitern nie gekündigt.",
+     "answers": [
+      "aus"
+     ],
+     "en": "Out of fear of failure she never quit."
+    },
+    {
+     "type": "gap",
+     "prompt": "Nach der Nachtschicht schlief er ___ Erschöpfung am Schreibtisch ein.",
+     "answers": [
+      "vor"
+     ],
+     "en": "After the night shift he fell asleep at his desk from exhaustion."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Nichterreichen der Zielvorgaben entfällt der Bonus.",
+     "answers": [
+      "Bei"
+     ],
+     "en": "If the targets are not met, the bonus will not be paid."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ verlässlicher Daten lässt sich über den Erfolg des Pilotprojekts noch nichts sagen.",
+     "answers": [
+      "Mangels"
+     ],
+     "en": "For lack of reliable data, nothing can yet be said about the success of the pilot project."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ aller Bedenken hat der Vorstand das Pilotprojekt genehmigt.",
+     "answers": [
+      "Trotz",
+      "Ungeachtet"
+     ],
+     "en": "Despite all reservations, the board approved the pilot project."
+    },
+    {
+     "type": "gap",
+     "prompt": "Im ___ einer betriebsbedingten Kündigung erhalten Sie eine Abfindung.",
+     "answers": [
+      "Falle",
+      "Fall"
+     ],
+     "en": "In the event of redundancy you will receive a severance payment."
+    },
+    {
+     "type": "choice",
+     "prompt": "Viele bleiben ___ Bequemlichkeit in einem Job, der sie nicht erfüllt.",
+     "options": [
+      "aus",
+      "vor",
+      "von"
+     ],
+     "answer": 0,
+     "explain": "Staying is a (passive) decision, so the motive takes *aus*. *vor* is for involuntary reactions (*vor Müdigkeit gähnen*)."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ der flexiblen Arbeitszeiten kann sie ihren Vater pflegen.",
+     "options": [
+      "Dank",
+      "Trotz",
+      "Mangels"
+     ],
+     "answer": 0,
+     "explain": "A positive cause → *dank*. *Trotz* would mean the flexible hours are an obstacle; *mangels* means they're missing."
+    },
+    {
+     "type": "choice",
+     "prompt": "„Bei schlechtem Wetter findet die Betriebsfeier in der Kantine statt.“ What does *bei* mean here?",
+     "options": [
+      "if (conditional)",
+      "during (temporal)",
+      "near (local)"
+     ],
+     "answer": 0,
+     "explain": "*bei* + noun often replaces a *wenn*-clause: *Wenn das Wetter schlecht ist, …*"
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalstil (trotz): Obwohl die Produktivität gestiegen ist, wurde das Experiment beendet.",
+     "answers": [
+      "Trotz der gestiegenen Produktivität wurde das Experiment beendet.",
+      "Trotz gestiegener Produktivität wurde das Experiment beendet.",
+      "Trotz des Anstiegs der Produktivität wurde das Experiment beendet.",
+      "Trotz des Produktivitätsanstiegs wurde das Experiment beendet.",
+      "Trotz der Steigerung der Produktivität wurde das Experiment beendet.",
+      "Trotz der Produktivitätssteigerung wurde das Experiment beendet."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalstil (bei): Wenn die Nachfrage sinkt, wird die Arbeitszeit verkürzt.",
+     "answers": [
+      "Bei sinkender Nachfrage wird die Arbeitszeit verkürzt.",
+      "Bei einem Rückgang der Nachfrage wird die Arbeitszeit verkürzt.",
+      "Bei einem Nachfragerückgang wird die Arbeitszeit verkürzt.",
+      "Bei geringerer Nachfrage wird die Arbeitszeit verkürzt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalstil (mangels / aufgrund): Weil es an Fachkräften fehlt, bleiben viele Stellen unbesetzt.",
+     "answers": [
+      "Mangels Fachkräften bleiben viele Stellen unbesetzt.",
+      "Aufgrund des Fachkräftemangels bleiben viele Stellen unbesetzt.",
+      "Wegen des Fachkräftemangels bleiben viele Stellen unbesetzt.",
+      "Aufgrund fehlender Fachkräfte bleiben viele Stellen unbesetzt.",
+      "Wegen fehlender Fachkräfte bleiben viele Stellen unbesetzt.",
+      "Mangels Fachkräften bleiben zahlreiche Stellen unbesetzt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbalstil (falls / wenn): Im Falle einer Erkrankung müssen Sie sich bis neun Uhr abmelden.",
+     "answers": [
+      "Falls Sie erkranken, müssen Sie sich bis neun Uhr abmelden.",
+      "Wenn Sie erkranken, müssen Sie sich bis neun Uhr abmelden.",
+      "Falls Sie krank werden, müssen Sie sich bis neun Uhr abmelden.",
+      "Wenn Sie krank werden, müssen Sie sich bis neun Uhr abmelden.",
+      "Falls Sie krank sind, müssen Sie sich bis neun Uhr abmelden.",
+      "Wenn Sie krank sind, müssen Sie sich bis neun Uhr abmelden.",
+      "Sollten Sie erkranken, müssen Sie sich bis neun Uhr abmelden."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbalstil (obwohl): Ungeachtet seiner Erfolge fühlte er sich leer.",
+     "answers": [
+      "Obwohl er Erfolg hatte, fühlte er sich leer.",
+      "Obwohl er erfolgreich war, fühlte er sich leer.",
+      "Obwohl er Erfolge hatte, fühlte er sich leer.",
+      "Obwohl er Erfolge erzielt hatte, fühlte er sich leer.",
+      "Obwohl er erfolgreich gewesen war, fühlte er sich leer."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Sorge",
+      ".",
+      "ihre",
+      "aufgegeben",
+      "Stelle",
+      "Gesundheit",
+      "die",
+      "Aus",
+      "sie",
+      "um",
+      "hat"
+     ],
+     "answers": [
+      "Aus Sorge um ihre Gesundheit hat sie die Stelle aufgegeben."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Probezeit endet im März, es sei ___, die Firma verlängert sie.",
+     "answers": [
+      "denn"
+     ],
+     "en": "The probation ends in March, unless the company extends it."
+    },
+    {
+     "type": "transform",
+     "prompt": "Begin with Sollte: Falls die Belegschaft ablehnt, wird die Reform verschoben.",
+     "answers": [
+      "Sollte die Belegschaft ablehnen, wird die Reform verschoben.",
+      "Sollte die Belegschaft ablehnen, dann wird die Reform verschoben."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence means: the model won't start *unless management agrees*?",
+     "options": [
+      "Das Modell startet nicht, es sei denn, die Geschäftsführung stimmt nicht zu.",
+      "Das Modell startet nicht, sofern die Geschäftsführung zustimmt.",
+      "Das Modell startet nicht, es sei denn, die Geschäftsführung stimmt zu."
+     ],
+     "answer": 2,
+     "explain": "*es sei denn* = unless, and it already carries the negation. A further *nicht* reverses the sense; *sofern* = provided that."
+    },
+    {
+     "type": "translate",
+     "prompt": "Provided that everyone pulls together, the model will work.",
+     "answers": [
+      "Vorausgesetzt, dass alle mitziehen, wird das Modell funktionieren.",
+      "Vorausgesetzt, alle ziehen mit, wird das Modell funktionieren.",
+      "Sofern alle mitziehen, wird das Modell funktionieren.",
+      "Das Modell wird funktionieren, vorausgesetzt, dass alle mitziehen.",
+      "Das Modell wird funktionieren, vorausgesetzt, alle ziehen mit.",
+      "Das Modell wird funktionieren, sofern alle mitziehen.",
+      "Das Modell funktioniert, sofern alle mitziehen.",
+      "Das Modell funktioniert, vorausgesetzt, dass alle mitziehen.",
+      "Das Modell funktioniert, vorausgesetzt, alle ziehen mit.",
+      "Sofern alle mitziehen, funktioniert das Modell.",
+      "Vorausgesetzt, dass alle mitziehen, funktioniert das Modell.",
+      "Vorausgesetzt, alle ziehen mit, funktioniert das Modell."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbalstil (use weil): Wegen der folgenreichen Fehlentscheidung reklamierten viele Kunden.",
+     "answers": [
+      "Weil die Fehlentscheidung folgenreich war, reklamierten viele Kunden."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalstil (use bei): Wenn die Punktzahl zu niedrig ist, wird der Test wiederholt.",
+     "answers": [
+      "Bei zu niedriger Punktzahl wird der Test wiederholt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Chefin hat seinen Tonfall missverstanden; er schwieg ___ Angst, alles noch schlimmer zu machen.",
+     "answers": [
+      "aus"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Sie hat vor Angst um ihren Arbeitsplatz nicht gekündigt, obwohl sich die Arbeitsbedingungen verschlechtert hatten.",
+     "answers": [
+      "Sie hat aus Angst um ihren Arbeitsplatz nicht gekündigt, obwohl sich die Arbeitsbedingungen verschlechtert hatten.",
+      "Aus Angst um ihren Arbeitsplatz hat sie nicht gekündigt, obwohl sich die Arbeitsbedingungen verschlechtert hatten."
+     ],
+     "explain": "A deliberate decision has a motive, so it takes ***aus** Angst*. ***vor** Angst* is for an involuntary reaction, as in *vor Angst zittern*."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ des anhaltenden Fachkräftemangels führt unser Unternehmen ab März die Viertagewoche ein. ___ der höheren Kosten halten wir an diesem Modell fest. ___ sinkender Auftragszahlen wird die Regelung überprüft. ___ einer längeren Erkrankung gelten weiterhin die gesetzlichen Bestimmungen. ___ ausreichender Daten lässt sich die Wirkung bisher nicht beurteilen.",
+     "answers": [
+      "Aufgrund | Trotz | Bei | Bei | Mangels",
+      "Aufgrund | Trotz | Bei | Im Falle | Mangels",
+      "Aufgrund | Trotz | Im Falle | Bei | Mangels",
+      "Aufgrund | Trotz | Im Falle | Im Falle | Mangels",
+      "Aufgrund | Ungeachtet | Bei | Bei | Mangels",
+      "Aufgrund | Ungeachtet | Bei | Im Falle | Mangels",
+      "Aufgrund | Ungeachtet | Im Falle | Bei | Mangels",
+      "Aufgrund | Ungeachtet | Im Falle | Im Falle | Mangels",
+      "Angesichts | Trotz | Bei | Bei | Mangels",
+      "Angesichts | Trotz | Bei | Im Falle | Mangels",
+      "Angesichts | Trotz | Im Falle | Bei | Mangels",
+      "Angesichts | Trotz | Im Falle | Im Falle | Mangels",
+      "Angesichts | Ungeachtet | Bei | Bei | Mangels",
+      "Angesichts | Ungeachtet | Bei | Im Falle | Mangels",
+      "Angesichts | Ungeachtet | Im Falle | Bei | Mangels",
+      "Angesichts | Ungeachtet | Im Falle | Im Falle | Mangels",
+      "Wegen | Trotz | Bei | Bei | Mangels",
+      "Wegen | Trotz | Bei | Im Falle | Mangels",
+      "Wegen | Trotz | Im Falle | Bei | Mangels",
+      "Wegen | Trotz | Im Falle | Im Falle | Mangels",
+      "Wegen | Ungeachtet | Bei | Bei | Mangels",
+      "Wegen | Ungeachtet | Bei | Im Falle | Mangels",
+      "Wegen | Ungeachtet | Im Falle | Bei | Mangels",
+      "Wegen | Ungeachtet | Im Falle | Im Falle | Mangels",
+      "Infolge | Trotz | Bei | Bei | Mangels",
+      "Infolge | Trotz | Bei | Im Falle | Mangels",
+      "Infolge | Trotz | Im Falle | Bei | Mangels",
+      "Infolge | Trotz | Im Falle | Im Falle | Mangels",
+      "Infolge | Ungeachtet | Bei | Bei | Mangels",
+      "Infolge | Ungeachtet | Bei | Im Falle | Mangels",
+      "Infolge | Ungeachtet | Im Falle | Bei | Mangels",
+      "Infolge | Ungeachtet | Im Falle | Im Falle | Mangels",
+      "Aufgrund | Trotz | Im Fall | Bei | Mangels",
+      "Aufgrund | Trotz | Im Fall | Im Falle | Mangels",
+      "Aufgrund | Ungeachtet | Im Fall | Bei | Mangels",
+      "Aufgrund | Ungeachtet | Im Fall | Im Falle | Mangels",
+      "Angesichts | Trotz | Im Fall | Bei | Mangels",
+      "Angesichts | Trotz | Im Fall | Im Falle | Mangels",
+      "Angesichts | Ungeachtet | Im Fall | Bei | Mangels",
+      "Angesichts | Ungeachtet | Im Fall | Im Falle | Mangels",
+      "Wegen | Trotz | Im Fall | Bei | Mangels",
+      "Wegen | Trotz | Im Fall | Im Falle | Mangels",
+      "Wegen | Ungeachtet | Im Fall | Bei | Mangels",
+      "Wegen | Ungeachtet | Im Fall | Im Falle | Mangels",
+      "Infolge | Trotz | Im Fall | Bei | Mangels",
+      "Infolge | Trotz | Im Fall | Im Falle | Mangels",
+      "Infolge | Ungeachtet | Im Fall | Bei | Mangels",
+      "Infolge | Ungeachtet | Im Fall | Im Falle | Mangels",
+      "Aufgrund | Trotz | Bei | Im Fall | Mangels",
+      "Aufgrund | Trotz | Im Falle | Im Fall | Mangels",
+      "Aufgrund | Ungeachtet | Bei | Im Fall | Mangels",
+      "Aufgrund | Ungeachtet | Im Falle | Im Fall | Mangels",
+      "Angesichts | Trotz | Bei | Im Fall | Mangels",
+      "Angesichts | Trotz | Im Falle | Im Fall | Mangels",
+      "Angesichts | Ungeachtet | Bei | Im Fall | Mangels",
+      "Angesichts | Ungeachtet | Im Falle | Im Fall | Mangels",
+      "Wegen | Trotz | Bei | Im Fall | Mangels",
+      "Wegen | Trotz | Im Falle | Im Fall | Mangels",
+      "Wegen | Ungeachtet | Bei | Im Fall | Mangels",
+      "Wegen | Ungeachtet | Im Falle | Im Fall | Mangels",
+      "Infolge | Trotz | Bei | Im Fall | Mangels",
+      "Infolge | Trotz | Im Falle | Im Fall | Mangels",
+      "Infolge | Ungeachtet | Bei | Im Fall | Mangels",
+      "Infolge | Ungeachtet | Im Falle | Im Fall | Mangels",
+      "Aufgrund | Trotz | Im Fall | Im Fall | Mangels",
+      "Aufgrund | Ungeachtet | Im Fall | Im Fall | Mangels",
+      "Angesichts | Trotz | Im Fall | Im Fall | Mangels",
+      "Angesichts | Ungeachtet | Im Fall | Im Fall | Mangels",
+      "Wegen | Trotz | Im Fall | Im Fall | Mangels",
+      "Wegen | Ungeachtet | Im Fall | Im Fall | Mangels",
+      "Infolge | Trotz | Im Fall | Im Fall | Mangels",
+      "Infolge | Ungeachtet | Im Fall | Im Fall | Mangels"
+     ],
+     "en": "Because of the ongoing shortage of skilled workers, our company is introducing the four-day week from March. Despite the higher costs we are sticking to this model. If orders fall, the arrangement will be reviewed. In the event of a longer illness, the statutory provisions continue to apply. For lack of sufficient data, the effect cannot yet be assessed."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of formal German, write the HR department's notice about a new home-office policy. State a reason for it, a concession and a condition.",
+     "criteria": "Formal company-notice register with Sie or impersonal forms. Cause, concession and condition each as preposition + noun (aufgrund, angesichts, infolge; trotz, ungeachtet; bei, im Falle), with genitive or dative correct. No weil, obwohl or wenn clauses for these three relations. 3-5 sentences.",
+     "model": "Aufgrund der gestiegenen Energiekosten wird die Arbeit im Homeoffice ab Januar ausgeweitet. Trotz dieser Neuregelung bleibt die Anwesenheit im Büro an zwei Tagen pro Woche verpflichtend. Bei längerer Abwesenheit ist die Personalabteilung rechtzeitig zu informieren. Im Falle technischer Störungen steht Ihnen die IT-Abteilung zur Verfügung."
+    }
+   ]
+  },
+  {
+   "id": "konnektoren-c1",
+   "title": "Konnektoren: nichtsdestotrotz, indessen, demnach, folglich, insofern",
+   "explain": "You already know *deshalb, trotzdem* (A2) and *allerdings* (B2). C1 texts use a more precise and more formal set of **connecting adverbs**. They link a sentence to the one before and, like *deshalb*, they take **position 1** (the verb follows immediately) or sit in the **Mittelfeld** after the verb.\n\n| connector | meaning | register / nuance |\n|---|---|---|\n| **nichtsdestotrotz** | nevertheless | emphatic, neutral to slightly informal; more formal: **nichtsdestoweniger**, **dennoch** |\n| **indessen** (also *indes*) | (1) meanwhile; (2) however | formal, written; in meaning (2) usually after the subject or verb: *Die Kosten **indessen** stiegen kaum.* |\n| **demnach** | accordingly, so (according to this) | draws a conclusion **from a source, rule or data** just mentioned |\n| **folglich** | consequently | a strict logical or causal consequence |\n| **insofern** | in that respect, to that extent | refers back; **insofern …, als** = 'insofar as, in that' (verb last in the *als*-clause) |\n\n**Examples**\n- *Die Stichprobe war klein. **Nichtsdestotrotz** sind die Ergebnisse bemerkenswert.* – The sample was small. Nevertheless, the results are remarkable.\n- *Die Geschäftsführung beriet noch; die Belegschaft hatte **indessen** längst eigene Lösungen gefunden.* – Management was still deliberating; meanwhile, staff had long since found their own solutions.\n- *Laut Vertrag beträgt die Arbeitszeit 38 Stunden. **Demnach** gilt jede weitere Stunde als Überstunde.* – According to the contract … so every additional hour counts as overtime.\n- *Ich gebe Ihnen **insofern** recht, **als** flexible Arbeitszeiten Eltern entlasten.* – I agree with you insofar as flexible hours take pressure off parents.\n\n**How to use them**\n2. Position 1 → verb next, subject after: ***Demnach steht** Ihnen ein weiterer Tag zu.* Or Mittelfeld: *Ihnen **steht demnach** ein weiterer Tag zu.*\n3. *insofern … als*: *insofern* goes in the main clause, *als* opens a subordinate clause with the verb at the end.\n\n**Fine distinctions**\n- **demnach vs. folglich**: *Laut der Umfrage … **Demnach** …* reports what follows from a source; *folglich* asserts that the consequence follows logically. Careful writers use *demnach* to keep some distance from a source's claim.\n- **indessen vs. indem**: *indessen* is an adverb (meanwhile / however); *indem* is a conjunction meaning 'by (doing)': *indem man Aufgaben delegiert*.\n- **insofern** on its own can also be a conjunction meaning 'provided that' (*Insofern keine Einwände bestehen, …*). This is formal and rare; prefer *sofern*.\n- **mithin** ('consequently') is very academic; **somit** is a safe formal alternative.\n\n**Register**\nThese connectors belong to written and formal spoken German: reports, essays, presentations, negotiations. In casual speech people say *trotzdem, also, deswegen, aber*. Saying *indessen* to friends sounds ironic or pompous.\n\n**Pitfalls**\n1. ~~*Nichtsdestotrotz ich bleibe.*~~ → ***Nichtsdestotrotz bleibe ich.*** (verb second)\n2. In *insofern … als*, the *als*-clause has the verb at the end: ~~*…, als flexible Zeiten entlasten Eltern*~~ → *…, als flexible Zeiten Eltern **entlasten***.\n3. Don't stack connectors with the same function: ~~*Folglich deshalb …*~~; and don't use *demnach* for a consequence you're inventing yourself.\n\n**Limiting what you say: soweit, soviel, nur dass, wobei**\nCareful writers mark how far a statement holds. All four open a subordinate clause with the verb last.\n\n- **soweit / soviel** ('as far as'): ***Soweit** ich weiß, gilt die Regelung nur für Neueinstellungen.* With facts and data use *soweit*: *soweit die Daten das zulassen*.\n- **nur dass / außer dass** ('except that'): *Das Modell gleicht dem alten, **nur dass** die Arbeitszeit kürzer ist.*\n- **wobei** ('although, mind you') adds a qualification afterwards, and it's very common in speech too: *Die Umfrage ist eindeutig, **wobei** die Stichprobe klein war.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Die Studie umfasste nur 60 Beschäftigte. ___ sind ihre Ergebnisse bemerkenswert.",
+     "answers": [
+      "Nichtsdestotrotz",
+      "Nichtsdestoweniger",
+      "Dennoch",
+      "Trotzdem"
+     ],
+     "en": "The study only included 60 employees. Nevertheless, its results are remarkable."
+    },
+    {
+     "type": "gap",
+     "prompt": "Laut Arbeitsvertrag beträgt die Wochenarbeitszeit 38 Stunden. ___ gilt jede weitere Stunde als Überstunde.",
+     "answers": [
+      "Demnach",
+      "Folglich",
+      "Somit"
+     ],
+     "en": "According to the employment contract, the working week is 38 hours. So every additional hour counts as overtime."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Umsatz stieg um zwölf Prozent, die Kosten ___ nur um drei.",
+     "answers": [
+      "indessen",
+      "hingegen",
+      "dagegen",
+      "jedoch",
+      "aber"
+     ],
+     "en": "Turnover rose by twelve per cent, costs, however, by only three."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Modell ist ___ problematisch, als es Teilzeitkräfte benachteiligt.",
+     "answers": [
+      "insofern",
+      "insoweit"
+     ],
+     "en": "The model is problematic in that it disadvantages part-time staff."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Belegschaft hat dem Plan zugestimmt; ___ kann das Pilotprojekt im Mai beginnen.",
+     "answers": [
+      "folglich",
+      "somit",
+      "demnach",
+      "daher",
+      "deshalb",
+      "deswegen",
+      "mithin"
+     ],
+     "en": "The staff have approved the plan; consequently, the pilot project can start in May."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er sagt, er sei mit seiner Arbeit zufrieden. Sein Verhalten spricht ___ eine andere Sprache.",
+     "answers": [
+      "indessen",
+      "jedoch",
+      "allerdings",
+      "aber",
+      "hingegen",
+      "dagegen"
+     ],
+     "en": "He says he's happy with his work. His behaviour, however, tells a different story."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct in formal writing?",
+     "options": [
+      "Nichtsdestotrotz ist sie geblieben.",
+      "Nichtsdestotrotz sie ist geblieben.",
+      "Nichtsdestotrotz, sie ist geblieben."
+     ],
+     "answer": 0,
+     "explain": "*nichtsdestotrotz* takes position 1, so the verb follows directly."
+    },
+    {
+     "type": "choice",
+     "prompt": "„Während die Geschäftsführung noch beriet, hatten die Mitarbeitenden indessen längst eigene Lösungen gefunden.“ – What does *indessen* mean here?",
+     "options": [
+      "meanwhile",
+      "therefore",
+      "according to that"
+     ],
+     "answer": 0,
+     "explain": "With *während* in the first clause, *indessen* expresses simultaneity: 'in the meantime'."
+    },
+    {
+     "type": "choice",
+     "prompt": "Einer Umfrage zufolge würden 70 Prozent der Beschäftigten gern weniger arbeiten. ___ ist der Wunsch nach kürzeren Arbeitszeiten weit verbreitet.",
+     "options": [
+      "Demnach",
+      "Indessen",
+      "Nichtsdestotrotz"
+     ],
+     "answer": 0,
+     "explain": "The conclusion is drawn from the survey just quoted → *demnach* ('according to this')."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Reform ist ein Fortschritt, ___ sie erstmals auch Teilzeitkräfte einbezieht.",
+     "options": [
+      "insofern, als",
+      "indessen",
+      "indem"
+     ],
+     "answer": 0,
+     "explain": "'In that / insofar as' → *insofern, als* (verb at the end). *indem* means 'by doing', *indessen* is an adverb and would need verb-second order."
+    },
+    {
+     "type": "transform",
+     "prompt": "Combine with 'insofern … als': Ich gebe Ihnen recht. Flexible Arbeitszeiten entlasten Eltern.",
+     "answers": [
+      "Ich gebe Ihnen insofern recht, als flexible Arbeitszeiten Eltern entlasten.",
+      "Ich gebe Ihnen insofern recht, als flexible Arbeitszeiten die Eltern entlasten.",
+      "Insofern gebe ich Ihnen recht, als flexible Arbeitszeiten Eltern entlasten.",
+      "Ich gebe Ihnen insofern Recht, als flexible Arbeitszeiten Eltern entlasten.",
+      "Ich gebe Ihnen insofern Recht, als flexible Arbeitszeiten die Eltern entlasten."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Move 'indessen' into the Mittelfeld (start with the subject): Indessen hatte sich die Lage im Team verschärft.",
+     "answers": [
+      "Die Lage im Team hatte sich indessen verschärft."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Two main clauses, 'folglich' in position 1 of the second: Weil die Fehlzeiten stark gesunken sind, rechnet sich das Modell.",
+     "answers": [
+      "Die Fehlzeiten sind stark gesunken. Folglich rechnet sich das Modell.",
+      "Die Fehlzeiten sind stark gesunken, folglich rechnet sich das Modell.",
+      "Die Fehlzeiten sind stark gesunken; folglich rechnet sich das Modell."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The results are not clear. Nevertheless, the company wants to continue the pilot project.",
+     "answers": [
+      "Die Ergebnisse sind nicht eindeutig. Nichtsdestotrotz will das Unternehmen das Pilotprojekt fortsetzen.",
+      "Die Ergebnisse sind nicht eindeutig. Nichtsdestotrotz möchte das Unternehmen das Pilotprojekt fortsetzen.",
+      "Die Ergebnisse sind nicht eindeutig. Nichtsdestotrotz will die Firma das Pilotprojekt fortsetzen.",
+      "Die Ergebnisse sind nicht eindeutig. Dennoch will das Unternehmen das Pilotprojekt fortsetzen.",
+      "Die Ergebnisse sind nicht eindeutig. Nichtsdestotrotz will das Unternehmen das Pilotprojekt weiterführen.",
+      "Die Ergebnisse sind uneindeutig. Nichtsdestotrotz will das Unternehmen das Pilotprojekt fortsetzen.",
+      "Die Ergebnisse sind nicht klar. Nichtsdestotrotz will das Unternehmen das Pilotprojekt fortsetzen.",
+      "Die Ergebnisse sind nicht eindeutig. Trotzdem will das Unternehmen das Pilotprojekt fortsetzen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "steht",
+      "Demnach",
+      "Ihnen",
+      "Urlaubstag",
+      "ein",
+      "zusätzlicher",
+      "zu",
+      "."
+     ],
+     "answers": [
+      "Demnach steht Ihnen ein zusätzlicher Urlaubstag zu."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ich weiß, gilt die Regelung nur für Neueinstellungen.",
+     "answers": [
+      "Soweit",
+      "Soviel"
+     ],
+     "en": "As far as I know, the rule only applies to new hires."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Modell gleicht dem alten, ___ ___ die Arbeitszeit kürzer ist.",
+     "answers": [
+      "nur | dass",
+      "außer | dass"
+     ],
+     "en": "The model is like the old one, except that the working hours are shorter."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Umfrage spricht für das Modell, ___ die Stichprobe allerdings klein war.",
+     "options": [
+      "wodurch",
+      "wobei",
+      "weshalb"
+     ],
+     "answer": 1,
+     "explain": "*wobei* adds a qualification. *wodurch* gives a means or result, and *weshalb* a consequence, and neither fits."
+    },
+    {
+     "type": "order",
+     "words": [
+      "Soweit",
+      "die",
+      "Daten",
+      "das",
+      "zulassen",
+      ",",
+      "lässt",
+      "sich",
+      "ein",
+      "Trend",
+      "erkennen",
+      "."
+     ],
+     "answers": [
+      "Soweit die Daten das zulassen, lässt sich ein Trend erkennen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "In seinen Memoiren räumt er Fehler ein. ___ blieb er zeitlebens von seinem Kurs überzeugt.",
+     "answers": [
+      "Nichtsdestotrotz",
+      "Dennoch"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Bericht ist eindeutig. ___ müsste die Stadt ihre Pläne für den Stadtrand revidieren.",
+     "answers": [
+      "Demnach",
+      "Folglich"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich gebe Ihnen ___ recht, ___ diese Redewendung oft falsch verwendet wird.",
+     "answers": [
+      "insofern | als"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Die Umstellung auf das neue Arbeitszeitmodell war teuer, nichtsdestotrotz sie hat sich langfristig gelohnt.",
+     "answers": [
+      "Die Umstellung auf das neue Arbeitszeitmodell war teuer, nichtsdestotrotz hat sie sich langfristig gelohnt.",
+      "Die Umstellung auf das neue Arbeitszeitmodell war teuer. Nichtsdestotrotz hat sie sich langfristig gelohnt.",
+      "Die Umstellung auf das neue Arbeitszeitmodell war teuer, sie hat sich nichtsdestotrotz langfristig gelohnt.",
+      "Die Umstellung auf das neue Arbeitszeitmodell war teuer, sie hat sich aber nichtsdestotrotz langfristig gelohnt."
+     ],
+     "explain": "*nichtsdestotrotz* is a connecting **adverb**, not a conjunction: in position 1 the verb follows at once (*… hat sie*). It can also sit in the Mittelfeld."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Belegschaft arbeitet seit einem Jahr überwiegend im Homeoffice. Laut einer internen Umfrage ist die Zufriedenheit deutlich gestiegen; ___ (according to this) hat sich das Modell bewährt. Auch die Kosten für Büroflächen sind gesunken, ___ (consequently) kann das Unternehmen mehr in Weiterbildung investieren. Die Teamleitungen beklagen ___ (however) eine schwächere Bindung an das Unternehmen. Der Vorstand hält ___ (nevertheless) an dem Modell fest. ___ (to that extent) ist die Entscheidung nachvollziehbar.",
+     "answers": [
+      "demnach | folglich | indessen | nichtsdestotrotz | Insofern",
+      "demnach | folglich | indessen | nichtsdestotrotz | Insoweit",
+      "demnach | folglich | indessen | dennoch | Insofern",
+      "demnach | folglich | indessen | dennoch | Insoweit",
+      "demnach | folglich | indessen | trotzdem | Insofern",
+      "demnach | folglich | indessen | trotzdem | Insoweit",
+      "demnach | folglich | jedoch | nichtsdestotrotz | Insofern",
+      "demnach | folglich | jedoch | nichtsdestotrotz | Insoweit",
+      "demnach | folglich | jedoch | dennoch | Insofern",
+      "demnach | folglich | jedoch | dennoch | Insoweit",
+      "demnach | folglich | jedoch | trotzdem | Insofern",
+      "demnach | folglich | jedoch | trotzdem | Insoweit",
+      "demnach | folglich | allerdings | nichtsdestotrotz | Insofern",
+      "demnach | folglich | allerdings | nichtsdestotrotz | Insoweit",
+      "demnach | folglich | allerdings | dennoch | Insofern",
+      "demnach | folglich | allerdings | dennoch | Insoweit",
+      "demnach | folglich | allerdings | trotzdem | Insofern",
+      "demnach | folglich | allerdings | trotzdem | Insoweit",
+      "demnach | somit | indessen | nichtsdestotrotz | Insofern",
+      "demnach | somit | indessen | nichtsdestotrotz | Insoweit",
+      "demnach | somit | indessen | dennoch | Insofern",
+      "demnach | somit | indessen | dennoch | Insoweit",
+      "demnach | somit | indessen | trotzdem | Insofern",
+      "demnach | somit | indessen | trotzdem | Insoweit",
+      "demnach | somit | jedoch | nichtsdestotrotz | Insofern",
+      "demnach | somit | jedoch | nichtsdestotrotz | Insoweit",
+      "demnach | somit | jedoch | dennoch | Insofern",
+      "demnach | somit | jedoch | dennoch | Insoweit",
+      "demnach | somit | jedoch | trotzdem | Insofern",
+      "demnach | somit | jedoch | trotzdem | Insoweit",
+      "demnach | somit | allerdings | nichtsdestotrotz | Insofern",
+      "demnach | somit | allerdings | nichtsdestotrotz | Insoweit",
+      "demnach | somit | allerdings | dennoch | Insofern",
+      "demnach | somit | allerdings | dennoch | Insoweit",
+      "demnach | somit | allerdings | trotzdem | Insofern",
+      "demnach | somit | allerdings | trotzdem | Insoweit"
+     ],
+     "en": "Staff have been working mainly from home for a year. According to an internal survey, satisfaction has risen markedly; accordingly, the model has proved its worth. Office costs have also fallen, so the company can invest more in training. Team leaders, however, complain of a weaker bond with the company. The board is nevertheless sticking to the model. To that extent the decision is understandable."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of formal German, write part of a letter to your company's management, weighing up shorter working hours against the risk of staff shortages.",
+     "criteria": "Formal letter register. At least three different connectors from nichtsdestotrotz, indessen, demnach, folglich, insofern (or equally formal ones such as somit, gleichwohl), each used for the right logical relation and with correct word order (position 1 followed by the verb, or in the Mittelfeld). Not only deshalb and trotzdem. 3-5 sentences.",
+     "model": "Die letzte Mitarbeiterbefragung zeigt, dass sich viele Beschäftigte kürzere Arbeitszeiten wünschen. Demnach könnte ein solches Modell die Bindung an das Unternehmen deutlich stärken. Die Personaldecke ist indessen schon jetzt dünn, folglich müssten zusätzliche Stellen geschaffen werden. Nichtsdestotrotz halte ich einen Versuch in einzelnen Abteilungen für sinnvoll. Insofern bitte ich Sie, diesen Vorschlag wohlwollend zu prüfen."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Karriere ohne Leiter",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Es gehört zu den beliebtesten Erzählungen unserer Zeit: Die junge Generation wolle nicht mehr arbeiten wie ihre Eltern.",
+    "en": "It's one of the most popular stories of our time: the young generation doesn't want to work like its parents any more."
+   },
+   {
+    "de": "Sie verlange Sinn statt Status, Teilzeit statt Überstunden und eine Chefin, die eher Coach als Vorgesetzte sei.",
+    "en": "They supposedly demand meaning rather than status, part-time rather than overtime, and a boss who's more of a coach than a superior."
+   },
+   {
+    "de": "Wer Personalverantwortlichen auf Fachkonferenzen zuhört, gewinnt den Eindruck, die klassische Karriereleiter sei nur noch ein Relikt aus dem vorigen Jahrhundert.",
+    "en": "Listening to HR managers at conferences, you get the impression that the classic career ladder is merely a relic of the last century."
+   },
+   {
+    "de": "Ganz falsch ist diese Diagnose nicht. Umfragen deuten seit Jahren darauf hin, dass der Wunsch nach einer Führungsposition unter Berufseinsteigern abnimmt.",
+    "en": "This diagnosis isn't entirely wrong. For years, surveys have suggested that the desire for a management position is declining among those starting their careers."
+   },
+   {
+    "de": "Viele Unternehmen haben darauf reagiert und neben der Führungslaufbahn sogenannte Fachlaufbahnen eingerichtet, in denen man aufsteigen kann, ohne Personal führen zu müssen.",
+    "en": "Many companies have responded by creating so-called expert tracks alongside the management track, in which you can rise without having to manage staff."
+   },
+   {
+    "de": "Mancherorts wird die Arbeitszeit bei vollem Lohnausgleich verkürzt, anderswo dürfen Teams ihre Ziele selbst festlegen.",
+    "en": "In some places working hours are being cut with no loss of pay; elsewhere teams may set their own targets."
+   },
+   {
+    "de": "Nichtsdestotrotz lohnt sich ein zweiter Blick, denn hinter dem Schlagwort „New Work“ verbirgt sich mehr Widersprüchliches, als die Hochglanzbroschüren vermuten lassen.",
+    "en": "Nevertheless, a second look is worthwhile, because the buzzword 'New Work' hides more contradictions than the glossy brochures suggest."
+   },
+   {
+    "de": "Erstens ist die vermeintliche Arbeitsunlust der Jungen empirisch kaum belegt.",
+    "en": "Firstly, the supposed reluctance of young people to work has hardly any empirical support."
+   },
+   {
+    "de": "Zwar geben Jüngere in Befragungen häufiger an, dass ihnen Freizeit wichtig sei; daraus abzuleiten, sie seien weniger leistungsbereit, wäre jedoch vorschnell.",
+    "en": "It's true that younger people say more often in surveys that free time matters to them; but to conclude from this that they are less willing to perform would be premature."
+   },
+   {
+    "de": "Was sich verändert hat, ist weniger die Leistungsbereitschaft als die Verhandlungsposition.",
+    "en": "What has changed is less their willingness to perform than their bargaining position."
+   },
+   {
+    "de": "Angesichts des Fachkräftemangels können Bewerberinnen und Bewerber heute Bedingungen stellen, von denen ihre Eltern nur träumen konnten.",
+    "en": "In view of the shortage of skilled workers, applicants today can set conditions their parents could only dream of."
+   },
+   {
+    "de": "Demnach handelt es sich womöglich weniger um einen Wertewandel als um eine Verschiebung der Machtverhältnisse auf dem Arbeitsmarkt.",
+    "en": "Accordingly, this may be less a shift in values than a shift in the balance of power on the labour market."
+   },
+   {
+    "de": "Das vertraute Urteil über „die Jungen“ wäre also zu revidieren, ebenso wie die Wahrnehmung, frühere Generationen hätten klaglos jede Überstunde hingenommen.",
+    "en": "The familiar verdict on 'the young' would accordingly need revising, as would the perception that earlier generations accepted every hour of overtime without complaint."
+   },
+   {
+    "de": "Zweitens hat die neue Freiheit ihren Preis. Wo feste Arbeitszeiten und klare Hierarchien wegfallen, wächst die Eigenverantwortung – und mit ihr die Gefahr der Selbstausbeutung.",
+    "en": "Secondly, the new freedom comes at a price. Where fixed working hours and clear hierarchies disappear, personal responsibility grows – and with it the risk of self-exploitation."
+   },
+   {
+    "de": "Wer seine Arbeit als sinnstiftend erlebt, hört schwerer auf; wer das Büro nie mehr verlässt, weil es im Wohnzimmer steht, macht womöglich nie mehr richtig Feierabend.",
+    "en": "If you experience your work as meaningful, it's harder to stop; if you never leave the office because it's in your living room, you may never properly clock off again."
+   },
+   {
+    "de": "Arbeitspsychologen sprechen von Entgrenzung, und es ist kein Zufall, dass gerade dort, wo Beschäftigte sich mit ihrer Aufgabe stark identifizieren, viele ausbrennen.",
+    "en": "Occupational psychologists call this the blurring of boundaries, and it's no coincidence that many burn out precisely where employees identify strongly with their work."
+   },
+   {
+    "de": "Drittens ist „Arbeit neu denken“ bislang vor allem ein Projekt für Wissensarbeiter.",
+    "en": "Thirdly, 'rethinking work' has so far mainly been a project for knowledge workers."
+   },
+   {
+    "de": "Die Busfahrerin kann ihre Schicht nicht ins Homeoffice verlegen, der Paketbote seine Ziele nicht selbst bestimmen.",
+    "en": "The bus driver can't move her shift to her home office, nor can the parcel courier set his own targets."
+   },
+   {
+    "de": "Und der Kassiererin im Supermarkt nützt die schönste Debatte über Sinnhaftigkeit wenig, solange ihre Miete kaum noch zu bezahlen ist.",
+    "en": "And the finest debate about meaningful work is of little use to the supermarket cashier as long as she can barely pay her rent."
+   },
+   {
+    "de": "Insofern verläuft die neue Trennlinie in der Arbeitswelt nicht zwischen Alt und Jung, sondern zwischen jenen, die über ihre Zeit verfügen können, und jenen, die es nicht können.",
+    "en": "In that respect, the new dividing line in the world of work runs not between old and young, but between those who can control their time and those who can't."
+   },
+   {
+    "de": "Heißt das, die Debatte sei bloß ein Luxusproblem? Keineswegs.",
+    "en": "Does that mean the debate is merely a luxury problem? Not at all."
+   },
+   {
+    "de": "Denn die Einsicht, dass sich Erfolg nicht allein am nächsten Titel auf der Visitenkarte messen lässt, könnte allen zugutekommen – vorausgesetzt, sie wird nicht nur in Strategiepapieren gefeiert, sondern in Tarifverträgen, Dienstplänen und Gehaltsstrukturen umgesetzt.",
+    "en": "For the insight that success can't be measured solely by the next title on your business card could benefit everyone – provided it isn't just celebrated in strategy papers but put into practice in collective agreements, rotas and pay structures."
+   },
+   {
+    "de": "Eine Pflegekraft, die nach zwanzig Jahren mehr verdient, ohne Stationsleitung werden zu müssen, profitiert von einer Fachlaufbahn mindestens so sehr wie der Softwareentwickler.",
+    "en": "A nurse who earns more after twenty years without having to become ward manager benefits from an expert track at least as much as the software developer."
+   },
+   {
+    "de": "Die Frage ist indessen, wer die Rechnung bezahlt.",
+    "en": "The question, however, is who foots the bill."
+   },
+   {
+    "de": "Mehr Freiheit für die einen darf nicht zulasten der anderen gehen, etwa wenn Vollzeitkräfte auffangen müssen, was in verkürzten Wochen liegen bleibt.",
+    "en": "More freedom for some must not come at the expense of others, for instance when full-time staff have to pick up what's left undone in shortened weeks."
+   },
+   {
+    "de": "Folglich wird es nicht genügen, Arbeit neu zu denken. Man wird sie auch neu verteilen müssen.",
+    "en": "Consequently, it won't be enough to rethink work. It will also have to be redistributed."
+   },
+   {
+    "de": "Eine solche Neuverteilung wäre folgenreich, zumal sie am Stadtrand und auf dem Land anders aussähe als in den Bürotürmen der Innenstädte.",
+    "en": "Such a redistribution would have far-reaching consequences, especially since it would look different on the outskirts and in the countryside than in the office towers of city centres."
+   },
+   {
+    "de": "Die Leiter mag ausgedient haben. Ob das, was an ihre Stelle tritt, ein offenes Feld wird oder ein Labyrinth, ist noch nicht entschieden.",
+    "en": "The ladder may have had its day. Whether what takes its place becomes an open field or a labyrinth has yet to be decided."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wie geht der Autor mit der Behauptung um, die junge Generation wolle nicht mehr arbeiten wie ihre Eltern?",
+    "options": [
+     "Er stellt sie als verbreitete Annahme vor und prüft sie dann kritisch.",
+     "Er übernimmt sie ohne Einschränkung.",
+     "Er hält sie für eine Erfindung der Gewerkschaften."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie erklärt der Autor die veränderten Ansprüche junger Beschäftigter vor allem?",
+    "options": [
+     "mit ihrer stärkeren Verhandlungsposition infolge des Fachkräftemangels",
+     "mit ihrer geringeren Leistungsbereitschaft",
+     "mit dem Einfluss sozialer Medien"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Welche Gefahr sieht der Autor in der neuen Freiheit?",
+    "options": [
+     "Die Grenzen zwischen Arbeit und Privatleben verschwimmen, was zu Selbstausbeutung führen kann.",
+     "Die Unternehmen verlieren die Kontrolle über ihre Beschäftigten.",
+     "Die Gehälter sinken für alle Beschäftigten."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was meint der Autor mit der „neuen Trennlinie in der Arbeitswelt“?",
+    "options": [
+     "den Unterschied zwischen Menschen, die über ihre Zeit bestimmen können, und solchen, die das nicht können",
+     "den Konflikt zwischen älteren und jüngeren Beschäftigten",
+     "die Spaltung zwischen Führungskräften und Fachkräften"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Unter welcher Bedingung könnte die Debatte laut Autor allen nützen?",
+    "options": [
+     "wenn die Ideen in Tarifverträgen, Dienstplänen und Gehaltsstrukturen konkret umgesetzt werden",
+     "wenn alle Beschäftigten ins Homeoffice wechseln dürfen",
+     "wenn die Karriereleiter vollständig abgeschafft wird"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Der Autor schließt, dass Arbeit nicht nur neu gedacht, sondern auch neu ___ werden muss.",
+    "answers": [
+     "verteilt"
+    ]
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "Emphasis and focus particles in argument",
+  "explain": "In an argument, the melody tells your listener what you are really claiming. **Focus particles** (*nur, sogar, selbst, gerade, erst, auch*) point at one word, and that word carries the main stress. The particle itself usually stays light.\n\nMove the stress and the claim moves too:\n- *Nur die JUNGEN wollen das* – the young, nobody else.\n- *Die Jungen wollen das nur beHAUPten* – they merely claim it.\n- *Sogar die CHEFIN arbeitet Teilzeit* – she of all people.\n\n**Contrast has two peaks.** With *nicht … sondern*, the first contrasted word rises and the voice stays up, then the second falls: *Nicht die JUNgen ↗ sind das Problem, sondern die STRUKturen ↘.* The rise tells the listener that the sentence isn't finished.\n\n**Stressed *auch* and *doch*.** *Auch* normally stays light, but when it stands after the thing it adds to, it can take the stress: *Die Älteren wollen das AUCH.* A stressed *doch* insists against an objection: *Das lohnt sich DOCH.*\n\n**English-speaker trap:** English often marks emphasis with structure (*It's the structures that are the problem*) or with *do* (*It does matter*). German can do it with stress alone, in an ordinary sentence. Don't translate the cleft; lean on the one word instead. Also resist stressing the particle because it feels important: *NUR die Jungen* is possible, but it sounds much sharper and is usually not what you want in a measured argument.",
+  "items": [
+   {
+    "de": "Nur die Jungen wollen das.",
+    "en": "Only the young want that. (stress: JUNgen)"
+   },
+   {
+    "de": "Die Jungen wollen das nur behaupten.",
+    "en": "The young merely want to claim that. (stress: beHAUPten)"
+   },
+   {
+    "de": "Sogar die Chefin arbeitet Teilzeit.",
+    "en": "Even the boss works part-time. (stress: CHEfin)"
+   },
+   {
+    "de": "Nicht die Jungen sind das Problem, sondern die Strukturen.",
+    "en": "The problem isn't the young but the structures. (rise on JUNgen, fall on STRUKturen)"
+   },
+   {
+    "de": "Gerade dort fehlt die Zeit.",
+    "en": "That is exactly where time is lacking. (stress: DORT)"
+   },
+   {
+    "de": "Erst dann lohnt sich die Reform.",
+    "en": "Only then does the reform pay off. (stress: DANN)"
+   },
+   {
+    "de": "Die Älteren wollen das auch.",
+    "en": "The older ones want that too. (stress: AUCH)"
+   },
+   {
+    "de": "Das lohnt sich doch.",
+    "en": "But it is worth it! (stress: DOCH, insisting)"
+   },
+   {
+    "de": "Selbst die Gewerkschaft stimmt zu.",
+    "en": "Even the union agrees. (stress: GeWERKschaft)"
+   },
+   {
+    "de": "Das Problem liegt weniger im Lohn als in der Zeit.",
+    "en": "The problem lies less in the pay than in the time. (rise on LOHN, fall on ZEIT)"
+   }
+  ]
+ },
+ "speak": {
+  "title": "Fachlaufbahn statt Führung – ein Verhandlungsgespräch",
+  "setting_en": "You have led a team of eight for four years and feel close to burnout. You want to give up the management role, move into an expert role (Fachlaufbahn) and reduce your hours to 32 a week, ideally without a big drop in pay. You meet the HR director to negotiate.",
+  "role": "Thomas Wendt, 56, HR director of a medium-sized engineering company in Stuttgart. Courteous and experienced, a tough but fair negotiator; uses 'Sie'. Speaks at full native complexity: formal register, Nominalstil, Konjunktiv II for hypothetical offers, connectors such as nichtsdestotrotz, insofern, demnach. He values the learner but worries about setting a precedent and about the team; he makes counter-offers (e.g. 35 hours, a six-month trial, a smaller pay cut) and only gives way when he hears solid arguments.",
+  "goals": [
+   "Explain what brought you to this step (Doppelbelastung, an meine Grenzen)",
+   "Ask to move from management into an expert role (Fachlaufbahn)",
+   "Ask to reduce your hours to 32 a week",
+   "Say how the company would benefit (insofern …, als …)",
+   "Grant his objection but stand by your request (Nichtsdestotrotz …)",
+   "Turn down part of a counter-offer with a reason",
+   "Propose a compromise (Probephase, Übergabe, Gehalt)",
+   "Sum up what you have agreed (Darf ich festhalten, …)"
+  ],
+  "opener": "Schön, dass wir uns die Zeit nehmen. Ihre Mail hat mich, offen gestanden, etwas überrascht: Sie gehören zu unseren Leistungsträgern, Ihr Team läuft hervorragend, und nun möchten Sie die Leitung abgeben und obendrein Stunden reduzieren. Bevor wir über Einzelheiten sprechen – erklären Sie mir doch bitte, was Sie zu diesem Schritt bewogen hat.",
+  "useful": [
+   "Ich möchte vorausschicken, dass mir meine Arbeit nach wie vor viel bedeutet.",
+   "Aufgrund der Doppelbelastung aus Führung und Fachaufgaben komme ich an meine Grenzen.",
+   "Von meiner Erfahrung würde das Unternehmen insofern profitieren, als …",
+   "Ihren Einwand kann ich nachvollziehen. Nichtsdestotrotz …",
+   "Bei einer Reduzierung auf 35 Stunden müsste ich allerdings …",
+   "Wie wäre es, wenn wir zunächst eine Probephase von sechs Monaten vereinbaren würden?",
+   "Beim Gehalt wäre ich bereit, gewisse Abstriche zu machen, sofern …",
+   "Darf ich festhalten, worauf wir uns geeinigt haben?"
+  ],
+  "lines": [
+   {
+    "de": "Ich möchte vorausschicken, dass mir meine Arbeit nach wie vor viel bedeutet.",
+    "en": "Let me say first that my work still means a great deal to me."
+   },
+   {
+    "de": "Aufgrund der Doppelbelastung aus Führung und Fachaufgaben komme ich an meine Grenzen.",
+    "en": "Because of the double load of management and specialist work, I'm reaching my limits."
+   },
+   {
+    "de": "Von meiner Erfahrung würde das Unternehmen insofern profitieren, als ich mein Fachwissen an Jüngere weitergeben könnte.",
+    "en": "The company would benefit from my experience in that I could pass my expertise on to younger colleagues.",
+    "frame": "Von meiner Erfahrung würde das Unternehmen insofern profitieren, als …"
+   },
+   {
+    "de": "Ihren Einwand kann ich nachvollziehen. Nichtsdestotrotz halte ich an meinem Wunsch fest.",
+    "en": "I can see your objection. Nevertheless, I stand by my request.",
+    "frame": "Ihren Einwand kann ich nachvollziehen. Nichtsdestotrotz …"
+   },
+   {
+    "de": "Bei einer Reduzierung auf 35 Stunden müsste ich allerdings die Teamleitung vollständig abgeben können.",
+    "en": "If I only went down to 35 hours, though, I'd have to be able to hand over the team leadership completely.",
+    "frame": "Bei einer Reduzierung auf 35 Stunden müsste ich allerdings …"
+   },
+   {
+    "de": "Wie wäre es, wenn wir zunächst eine Probephase von sechs Monaten vereinbaren würden?",
+    "en": "How about agreeing on a six-month trial period to start with?"
+   },
+   {
+    "de": "Beim Gehalt wäre ich bereit, gewisse Abstriche zu machen, sofern die Arbeitszeit bei 32 Stunden bleibt.",
+    "en": "On pay I'd be willing to accept some cuts, provided the hours stay at 32.",
+    "frame": "Beim Gehalt wäre ich bereit, gewisse Abstriche zu machen, sofern …"
+   },
+   {
+    "de": "Darf ich festhalten, worauf wir uns geeinigt haben?",
+    "en": "May I put on record what we've agreed?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Your employer is planning to redesign its working-time and career models and has asked staff for their views. Write a formal letter to the management (about 230 words).",
+  "task_de": "Ihr Arbeitgeber plant, die Arbeitszeit- und Karrieremodelle neu zu gestalten, und hat die Belegschaft um Stellungnahmen gebeten. Schreiben Sie einen formellen Brief an die Geschäftsführung (ca. 230 Wörter).",
+  "points": [
+   "Nehmen Sie Bezug auf die Anfrage der Geschäftsführung und nennen Sie den Zweck Ihres Schreibens.",
+   "Schildern Sie kurz Ihre Erfahrungen mit dem bisherigen Modell.",
+   "Machen Sie einen begründeten Vorschlag (z. B. Fachlaufbahn, Vertrauensarbeitszeit, Sabbatical).",
+   "Gehen Sie auf mögliche Einwände ein und zeigen Sie Lösungen auf.",
+   "Bitten Sie um ein Gespräch und verwenden Sie eine angemessene Grußformel."
+  ],
+  "min_words": 220
+ },
+ "real": [
+  {
+   "title": "New-Workisierung von Arbeit",
+   "source": "Aus Politik und Zeitgeschichte (bpb)",
+   "kind": "essay",
+   "url": "https://www.bpb.de/shop/zeitschriften/apuz/new-work-2023/542504/new-workisierung-von-arbeit/",
+   "minutes": 25,
+   "task": "Read the essay and note what New Work promises and what the authors say it depends on. Compare this with 'Karriere ohne Leiter', then list five causal, concessive or conditional phrases in Nominalstil that you find in the essay."
+  },
+  {
+   "title": "Wir müssen mehr arbeiten, nicht weniger",
+   "source": "bpb, Debatte: Vier-Tage-Woche",
+   "kind": "debate article",
+   "url": "https://www.bpb.de/themen/wirtschaft/wirtschaftspolitik/555574/wir-muessen-mehr-arbeiten-nicht-weniger/",
+   "minutes": 10,
+   "task": "Follow the author's argument against a four-day week and note each connector that carries a step in it. Then write three sentences of your own that answer him, using nichtsdestotrotz, folglich and insofern … als."
+  }
+ ]
+}

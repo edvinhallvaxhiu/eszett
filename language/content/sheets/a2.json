@@ -1,0 +1,330 @@
+{
+  "level": "A2",
+  "title": "A2 auf einen Blick",
+  "subtitle": "The A2 grammar of this course on one page",
+  "pages": 1,
+  "blocks": [
+    {
+      "id": "wechselpraepositionen",
+      "type": "table",
+      "title": "Wo? oder Wohin?",
+      "subtitle": "Two-way prepositions and position verbs",
+      "units": ["a2-01"],
+      "points": ["a2-01/wechselpraepositionen-wo-wohin", "a2-01/positionsverben-stellen-stehen"],
+      "head": ["", "Wohin? + Akkusativ (action)", "Wo? + Dativ (state)"],
+      "rowhead": true,
+      "rows": [
+        ["stellen / stehen", "Ich **stelle** die Vase auf **den** Tisch.", "Die Vase **steht** auf **dem** Tisch."],
+        ["legen / liegen", "Er **legt** das Handy in **die** Tasche.", "Das Handy **liegt** in **der** Tasche."],
+        ["hängen / hängen", "Wir **hängen** das Poster an **die** Wand.", "Das Poster **hängt** an **der** Wand."],
+        ["gehen / sein", "Sie geht in **den** Garten.", "Sie ist **im** (in dem) Garten."]
+      ],
+      "note": "The nine: an, auf, hinter, in, neben, über, unter, vor, zwischen. Short forms: ins, ans (Akk.), im, am (Dat.)."
+    },
+    {
+      "id": "partizip",
+      "type": "table",
+      "title": "Partizip II",
+      "subtitle": "Building the Perfekt participle",
+      "units": ["a1-12", "a2-02"],
+      "points": ["a2-02/perfekt-unregelmaessig-trennbar", "a1-12/perfekt-haben-sein"],
+      "head": ["Typ", "Infinitiv", "Perfekt"],
+      "rowhead": true,
+      "rows": [
+        ["regelmäßig", "kaufen", "hat **ge**kauf**t**"],
+        ["unregelmäßig", "trinken", "hat **ge**trunk**en**"],
+        ["trennbar", "einkaufen", "hat ein**ge**kauf**t**"],
+        ["trennbar, unregelmäßig", "ankommen", "ist an**ge**komm**en**"],
+        ["ohne ge-", "besuchen, reparieren", "hat besuch**t**, hat reparier**t**"],
+        ["mit sein", "aufstehen, fliegen", "**ist** auf**ge**standen, **ist** geflogen"]
+      ],
+      "note": "sein for movement from A to B without an object and for change of state (fahren, aufstehen, einschlafen), plus sein, werden, bleiben, passieren. Everything else: haben."
+    },
+    {
+      "id": "nebensaetze",
+      "type": "positions",
+      "title": "Nebensätze",
+      "subtitle": "In a subordinate clause the verb goes last",
+      "units": ["a2-02", "a2-06", "a2-08", "a2-10"],
+      "points": ["a2-02/nebensatz-weil-dass", "a2-06/nebensatz-wenn-als", "a2-08/indirekte-fragen", "a2-10/relativsaetze-nom-akk"],
+      "head": ["Hauptsatz", "Konnektor", "Mittelfeld", "Verb (Ende)"],
+      "rows": [
+        {"label": "weil", "cells": ["Ich bleibe heute zu Hause,", "**weil**", "ich Fieber", "**habe**."]},
+        {"label": "dass", "cells": ["Ich glaube,", "**dass**", "der Bus gleich", "**kommt**."]},
+        {"label": "wenn", "cells": ["Ruf mich an,", "**wenn**", "du Zeit", "**hast**."]},
+        {"label": "als", "cells": ["Ich hatte einen Hund,", "**als**", "ich klein", "**war**."]},
+        {"label": "ob / W-Wort", "cells": ["Weißt du,", "**ob**", "das Museum montags offen", "**ist**?"]},
+        {"label": "Relativsatz", "cells": ["Das ist die Kollegin,", "**die**", "mir oft", "**hilft**."]}
+      ],
+      "note": "als = one event or period in the past; wenn = if, or every time (past, present, future). If the subordinate clause comes first, the main clause starts with its verb: Wenn ich Zeit habe, **komme** ich mit."
+    },
+    {
+      "id": "dativ-verben",
+      "type": "patterns",
+      "title": "Verben mit Dativ",
+      "subtitle": "Who gets something: the dative",
+      "units": ["a2-03"],
+      "points": ["a2-03/dativ-verben", "a2-03/dativ-akkusativ-verben"],
+      "rows": [
+        {
+          "label": "nur Dativ",
+          "pattern": "gefallen, helfen, gehören, schmecken, danken + **Dativ**",
+          "example": "Die Suppe schmeckt **meinem Vater** nicht.",
+          "en": "My father doesn't like the soup."
+        },
+        {
+          "label": "Dativ + Akkusativ",
+          "pattern": "geben, schenken, zeigen + **Person (Dat.)** + **Sache (Akk.)**",
+          "example": "Ich zeige **den Gästen** **den Garten**.",
+          "en": "I'm showing the guests the garden."
+        },
+        {
+          "label": "Pronomen",
+          "pattern": "**Pronomen** vor Nomen; zwei Pronomen: **Akkusativ** vor **Dativ**",
+          "example": "Ich zeige **ihn** **ihnen** morgen.",
+          "en": "I'll show it to them tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "adjektivendungen",
+      "type": "table",
+      "title": "Adjektivendungen",
+      "subtitle": "Adjective endings after der, ein and no article",
+      "units": ["a2-04", "a2-05", "a2-10"],
+      "points": ["a2-04/adjektiv-bestimmter-artikel", "a2-05/adjektiv-unbestimmter-artikel", "a2-10/adjektivdeklination-ohne-artikel"],
+      "head": ["", "maskulin", "feminin", "neutral", "Plural"],
+      "rowhead": true,
+      "rows": [
+        ["der · Nom.", "der rot**e** Rock", "die warm**e** Jacke", "das neu**e** Hemd", "die alt**en** Schuhe"],
+        ["der · Akk.", "den rot**en** Rock", "die warm**e** Jacke", "das neu**e** Hemd", "die alt**en** Schuhe"],
+        ["ein · Nom.", "ein rot**er** Rock", "eine warm**e** Jacke", "ein neu**es** Hemd", "keine alt**en** Schuhe"],
+        ["ein · Akk.", "einen rot**en** Rock", "eine warm**e** Jacke", "ein neu**es** Hemd", "keine alt**en** Schuhe"],
+        ["Dativ (alle)", "dem / einem rot**en** Rock", "der / einer warm**en** Jacke", "dem / einem neu**en** Hemd", "den alt**en** Schuhen"],
+        ["ohne Artikel · Nom.", "frisch**er** Saft", "frisch**e** Milch", "frisch**es** Brot", "frisch**e** Eier"]
+      ],
+      "note": "After ein the adjective shows the gender (-er, -es) because ein can't. Dative after der or ein: always -en; with no article: mit frisch**em** Saft, frisch**er** Milch, frisch**en** Eiern."
+    },
+    {
+      "id": "vergleich",
+      "type": "table",
+      "title": "Komparativ und Superlativ",
+      "subtitle": "Comparing",
+      "units": ["a2-04"],
+      "points": ["a2-04/komparativ-superlativ"],
+      "head": ["Grundform", "Komparativ", "Superlativ"],
+      "rowhead": true,
+      "rows": [
+        ["billig", "billig**er**", "am billig**sten**"],
+        ["alt", "**ä**lt**er**", "am **ä**lt**esten**"],
+        ["groß", "gr**ö**ß**er**", "am gr**ö**ß**ten**"],
+        ["gut", "**besser**", "am **besten**"],
+        ["viel", "**mehr**", "am **meisten**"],
+        ["gern", "**lieber**", "am **liebsten**"]
+      ],
+      "note": "Equal: so teuer **wie** … Different: teurer **als** … Before a noun the endings follow: der billigst**e** Laptop."
+    },
+    {
+      "id": "lokale-praepositionen",
+      "type": "table",
+      "title": "Wohin? Wo? Woher?",
+      "subtitle": "Prepositions for places",
+      "units": ["a2-05"],
+      "points": ["a2-05/lokale-praepositionen-nach-in-zu"],
+      "head": ["Ort", "Wohin?", "Wo?", "Woher?"],
+      "rowhead": true,
+      "rows": [
+        ["Stadt, Land", "**nach** Wien", "**in** Wien", "**aus** Wien"],
+        ["Land mit Artikel", "**in die** Türkei", "**in der** Türkei", "**aus der** Türkei"],
+        ["Gebäude (innen)", "**ins** Kino", "**im** Kino", "**aus dem** Kino"],
+        ["Wasser", "**an den** See", "**am** See", "**vom** See"],
+        ["Person, Arzt", "**zu** Ella, **zum** Arzt", "**bei** Ella, **beim** Arzt", "**von** Ella, **vom** Arzt"],
+        ["zu Hause", "**nach** Hause", "**zu** Hause", "**von** zu Hause"]
+      ],
+      "note": "nach, zu, bei, aus, von always take the dative."
+    },
+    {
+      "id": "reflexiv",
+      "type": "conjugation",
+      "title": "Reflexive Verben",
+      "subtitle": "Verbs with sich",
+      "units": ["a2-06"],
+      "points": ["a2-06/reflexive-verben", "a2-06/reflexiv-dativ"],
+      "persons": ["ich", "du", "er / sie / es", "wir", "ihr", "sie / Sie"],
+      "verbs": [
+        {
+          "inf": "sich freuen (Akk.)",
+          "en": "to be pleased",
+          "forms": ["freue **mich**", "freust **dich**", "freut **sich**", "freuen **uns**", "freut **euch**", "freuen **sich**"]
+        },
+        {
+          "inf": "sich die Haare kämmen (Dat.)",
+          "en": "to comb one's hair",
+          "forms": [
+            "kämme **mir** die Haare",
+            "kämmst **dir** die Haare",
+            "kämmt **sich** die Haare",
+            "kämmen **uns** die Haare",
+            "kämmt **euch** die Haare",
+            "kämmen **sich** die Haare"
+          ]
+        }
+      ],
+      "note": "When there is another object (die Haare, die Hände), the reflexive pronoun is dative: only ich (mir) and du (dir) look different."
+    },
+    {
+      "id": "verben-praepositionen",
+      "type": "table",
+      "title": "Verben mit Präpositionen",
+      "subtitle": "Fixed prepositions, and asking about them",
+      "units": ["a2-07"],
+      "points": ["a2-07/verben-mit-praepositionen", "a2-07/pronominaladverbien"],
+      "head": ["Verb", "Frage (Sache)", "Antwort"],
+      "rowhead": true,
+      "rows": [
+        ["warten auf + Akk.", "**Worauf** wartest du?", "Auf das Paket. Ich warte schon lange **darauf**."],
+        ["sich interessieren für + Akk.", "**Wofür** interessiert ihr euch?", "Für Fußball. Wir interessieren uns sehr **dafür**."],
+        ["sich freuen auf + Akk.", "**Worauf** freust du dich?", "Auf die Ferien. Ich freue mich **darauf**."],
+        ["denken an + Akk.", "**Woran** denkst du?", "An den Termin. Ich denke **daran**."],
+        ["Angst haben vor + Dat.", "**Wovor** hast du Angst?", "Vor Hunden. Ich habe Angst **davor**."]
+      ],
+      "note": "For people keep the preposition: Auf **wen** wartest du? Auf meine Schwester. Ich warte auf **sie**."
+    },
+    {
+      "id": "hoeflich",
+      "type": "patterns",
+      "title": "Höflich fragen",
+      "subtitle": "Polite requests and indirect questions",
+      "units": ["a2-08"],
+      "points": ["a2-08/konjunktiv2-hoefliche-bitten", "a2-08/indirekte-fragen"],
+      "rows": [
+        {
+          "label": "könnte",
+          "pattern": "**Könnten** Sie … + Infinitiv?",
+          "example": "**Könnten** Sie mir den Weg **erklären**?",
+          "en": "Could you explain the way to me?"
+        },
+        {
+          "label": "würde",
+          "pattern": "**Würdest** du … + Infinitiv?",
+          "example": "**Würdest** du kurz das Fenster **schließen**?",
+          "en": "Would you close the window for a moment?"
+        },
+        {
+          "label": "indirekt",
+          "pattern": "Können Sie mir sagen, **W-Wort / ob** … **Verb**?",
+          "example": "Wissen Sie, **wann** der nächste Zug **fährt**?",
+          "en": "Do you know when the next train leaves?"
+        }
+      ],
+      "note": "Also: Ich **hätte** gern … / Ich **würde** gern …"
+    },
+    {
+      "id": "zeit-datum",
+      "type": "table",
+      "title": "Zeit und Datum",
+      "subtitle": "Time prepositions and dates",
+      "units": ["a2-09"],
+      "points": ["a2-09/temporale-praepositionen", "a2-09/ordinalzahlen-datum"],
+      "head": ["Wort", "Kasus", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["seit", "Dativ", "**Seit** zwei Jahr**en** spiele ich Gitarre."],
+        ["vor", "Dativ", "**Vor** einer Woche war ich in Prag."],
+        ["nach", "Dativ", "**Nach dem** Kurs gehen wir essen."],
+        ["während", "Genitiv", "**Während der** Ferien arbeitet sie im Café."],
+        ["bis", "Akkusativ (meist ohne Artikel); mit Artikel: bis zu + Dat.", "**Bis** Freitag! **Bis zum** Wochenende!"],
+        ["Datum", "Ordinalzahl", "Heute ist **der dritte** Mai. Ich komme **am dritten** Mai."]
+      ],
+      "note": "seit + present tense: Ich wohne **seit** 2022 hier (I have lived here since 2022). Ordinals: 2–19 + -te (zweite, vierte), from 20 + -ste (zwanzigste). Irregular: erste, dritte, siebte, achte."
+    },
+    {
+      "id": "zeiten",
+      "type": "timeline",
+      "title": "Die Zeiten",
+      "subtitle": "The tenses at A2",
+      "units": ["a2-02", "a2-11", "a2-12"],
+      "points": ["a2-12/praeteritum-regelmaessig-unregelmaessig", "a2-02/perfekt-unregelmaessig-trennbar", "a2-11/futur1-werden"],
+      "steps": [
+        {
+          "label": "Präteritum (erzählen, schreiben)",
+          "form": "regelmäßig: **-te** (machte); unregelmäßig: neuer Stamm (**ging**, **kam**, **sah**); auch gesprochen: **war**, **hatte**, **konnte**, **musste**, **wollte**",
+          "example": "Als Kind **wohnte** ich am Meer und **ging** jeden Tag schwimmen.",
+          "en": "As a child I lived by the sea and went swimming every day."
+        },
+        {
+          "label": "Perfekt (sprechen)",
+          "form": "**haben / sein** + Partizip II",
+          "example": "Wir **sind** gestern spät **angekommen**.",
+          "en": "We arrived late yesterday."
+        },
+        {"label": "Präsens", "form": "jetzt, immer, bald", "example": "Im Moment **lerne** ich für eine Prüfung.", "en": "At the moment I'm studying for an exam."},
+        {
+          "label": "Futur I",
+          "form": "**werden** + Infinitiv (Vorhersage, Versprechen; Pläne meist im Präsens)",
+          "example": "Ich **werde** dich jeden Tag **anrufen**.",
+          "en": "I'll call you every day."
+        }
+      ]
+    },
+    {
+      "id": "werden",
+      "type": "patterns",
+      "title": "Drei Mal werden",
+      "subtitle": "werden as a verb, for the future and for the passive",
+      "units": ["a2-11"],
+      "points": ["a2-11/futur1-werden", "a2-11/passiv-praesens"],
+      "rows": [
+        {"label": "Vollverb", "pattern": "**werden** + Nomen / Adjektiv", "example": "Meine Tochter **wird** Tierärztin.", "en": "My daughter is going to be a vet."},
+        {
+          "label": "Futur I",
+          "pattern": "**werden** … + **Infinitiv**",
+          "example": "Nächstes Jahr **werden** wir ein Haus **bauen**.",
+          "en": "Next year we will build a house."
+        },
+        {
+          "label": "Passiv",
+          "pattern": "**werden** … + **Partizip II**",
+          "example": "Hier **wird** jeden Morgen frisches Brot **gebacken**.",
+          "en": "Fresh bread is baked here every morning."
+        }
+      ],
+      "note": "werden: werde, wirst, wird, werden, werdet, werden."
+    },
+    {
+      "id": "saetze-verbinden",
+      "type": "patterns",
+      "title": "Sätze verbinden",
+      "subtitle": "deshalb, trotzdem, um … zu, damit",
+      "units": ["a2-11", "a2-12"],
+      "points": ["a2-11/konnektoren-deshalb-trotzdem", "a2-12/finale-saetze-um-zu-damit"],
+      "rows": [
+        {
+          "label": "deshalb (Folge)",
+          "pattern": "Satz 1, **deshalb** + **Verb** + Subjekt …",
+          "example": "Ich bin müde, **deshalb** **gehe** ich früh ins Bett.",
+          "en": "I'm tired, so I'm going to bed early."
+        },
+        {
+          "label": "trotzdem (Gegensatz)",
+          "pattern": "Satz 1, **trotzdem** + **Verb** + Subjekt …",
+          "example": "Ich bin müde, **trotzdem** **gehe** ich noch joggen.",
+          "en": "I'm tired, but I'm still going for a run."
+        },
+        {
+          "label": "um … zu (gleiches Subjekt)",
+          "pattern": "…, **um** … **zu** + Infinitiv",
+          "example": "Ich spare, **um** im Sommer nach Japan **zu** fliegen.",
+          "en": "I'm saving to fly to Japan in the summer."
+        },
+        {
+          "label": "damit (anderes Subjekt)",
+          "pattern": "…, **damit** Subjekt … **Verb**",
+          "example": "Ich spreche langsam, **damit** du mich **verstehst**.",
+          "en": "I'm speaking slowly so that you understand me."
+        }
+      ],
+      "note": "deshalb, trotzdem, dann count as position 1 when they start the clause, so the verb comes straight after them. They can also stand after the verb: Ich gehe **deshalb** früh ins Bett."
+    }
+  ]
+}

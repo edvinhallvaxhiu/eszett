@@ -1,0 +1,1122 @@
+{
+ "id": "b1-04",
+ "level": "B1",
+ "title": "Konsum und Geld",
+ "title_en": "Consumption and money",
+ "can_do": [
+  "Use the key words of everyday banking: accounts, cards, transfers and fees",
+  "Talk about shopping habits, saving and advertising",
+  "Express wishes and talk about unreal situations with the Konjunktiv II",
+  "Give friendly advice with sollte, an deiner Stelle würde ich … and könnte",
+  "Discuss a money problem with a friend and agree on a plan",
+  "Write a short opinion post about money and payment"
+ ],
+ "words": [
+  {
+   "de": "das Konto",
+   "en": "(bank) account",
+   "pos": "noun",
+   "ex": "Ich habe ein Konto bei einer Online-Bank.",
+   "ex_en": "I have an account with an online bank.",
+   "plural": "die Konten"
+  },
+  {
+   "de": "ein Konto eröffnen",
+   "en": "to open an account",
+   "pos": "phrase",
+   "ex": "Um ein Konto zu eröffnen, brauchen Sie Ihren Pass und eine Meldebescheinigung.",
+   "ex_en": "To open an account you need your passport and a registration certificate."
+  },
+  {
+   "de": "die Bank",
+   "en": "bank",
+   "pos": "noun",
+   "ex": "Die Bank hat samstags geschlossen.",
+   "ex_en": "The bank is closed on Saturdays.",
+   "plural": "die Banken"
+  },
+  {
+   "de": "die Kreditkarte",
+   "en": "credit card",
+   "pos": "noun",
+   "ex": "Kann ich mit Kreditkarte bezahlen?",
+   "ex_en": "Can I pay by credit card?",
+   "plural": "die Kreditkarten"
+  },
+  {
+   "de": "das Bargeld",
+   "en": "cash",
+   "pos": "noun",
+   "ex": "Ich habe kaum noch Bargeld dabei.",
+   "ex_en": "I hardly carry any cash any more.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "bar bezahlen",
+   "en": "to pay (in) cash",
+   "pos": "phrase",
+   "ex": "Auf dem Markt bezahle ich meistens bar.",
+   "ex_en": "At the market I usually pay cash."
+  },
+  {
+   "de": "abheben",
+   "en": "to withdraw (money); separable",
+   "pos": "verb",
+   "ex": "Ich muss noch schnell Geld abheben.",
+   "ex_en": "I quickly need to withdraw some money.",
+   "forms": "hebt ab, hob ab, hat abgehoben"
+  },
+  {
+   "de": "überweisen",
+   "en": "to transfer (money)",
+   "pos": "verb",
+   "ex": "Ich überweise dir das Geld heute Abend.",
+   "ex_en": "I'll transfer the money to you this evening.",
+   "forms": "überweist, überwies, hat überwiesen"
+  },
+  {
+   "de": "die Überweisung",
+   "en": "bank transfer",
+   "pos": "noun",
+   "ex": "Die Überweisung dauert ein bis zwei Tage.",
+   "ex_en": "The transfer takes one or two days.",
+   "plural": "die Überweisungen"
+  },
+  {
+   "de": "der Geldautomat",
+   "en": "cash machine, ATM",
+   "pos": "noun",
+   "ex": "Gibt es hier in der Nähe einen Geldautomaten?",
+   "ex_en": "Is there a cash machine near here?",
+   "plural": "die Geldautomaten"
+  },
+  {
+   "de": "die Gebühr",
+   "en": "fee, charge",
+   "pos": "noun",
+   "ex": "Für dieses Konto zahlt man keine Gebühren.",
+   "ex_en": "There are no fees for this account.",
+   "plural": "die Gebühren"
+  },
+  {
+   "de": "die Zinsen (Pl.)",
+   "en": "interest (on money)",
+   "pos": "noun",
+   "ex": "Auf dem Sparkonto bekomme ich kaum Zinsen.",
+   "ex_en": "I hardly get any interest on my savings account.",
+   "plural": "–"
+  },
+  {
+   "de": "sparen",
+   "en": "to save (money)",
+   "pos": "verb",
+   "ex": "Wir sparen für ein eigenes Haus.",
+   "ex_en": "We're saving for a house of our own.",
+   "forms": "spart, sparte, hat gespart"
+  },
+  {
+   "de": "das Sparkonto",
+   "en": "savings account",
+   "pos": "noun",
+   "ex": "Jeden Monat überweise ich 100 Euro auf mein Sparkonto.",
+   "ex_en": "Every month I transfer 100 euros to my savings account.",
+   "plural": "die Sparkonten"
+  },
+  {
+   "de": "die Ersparnisse (Pl.)",
+   "en": "savings",
+   "pos": "noun",
+   "ex": "Für die Weltreise hat sie ihre ganzen Ersparnisse ausgegeben.",
+   "ex_en": "She spent all her savings on the trip around the world.",
+   "plural": "–"
+  },
+  {
+   "de": "ausgeben",
+   "en": "to spend (money); separable",
+   "pos": "verb",
+   "ex": "Wie viel Geld gibst du im Monat für Kleidung aus?",
+   "ex_en": "How much money do you spend on clothes a month?",
+   "forms": "gibt aus, gab aus, hat ausgegeben"
+  },
+  {
+   "de": "die Ausgabe",
+   "en": "expense, expenditure",
+   "pos": "noun",
+   "ex": "Die Miete ist meine größte Ausgabe.",
+   "ex_en": "Rent is my biggest expense.",
+   "plural": "die Ausgaben"
+  },
+  {
+   "de": "die Einnahme",
+   "en": "income, takings",
+   "pos": "noun",
+   "ex": "Wir müssen die Einnahmen und Ausgaben vergleichen.",
+   "ex_en": "We need to compare income and expenditure.",
+   "plural": "die Einnahmen"
+  },
+  {
+   "de": "die Schulden (Pl.)",
+   "en": "debts",
+   "pos": "noun",
+   "ex": "Er hat 5.000 Euro Schulden bei der Bank.",
+   "ex_en": "He owes the bank 5,000 euros.",
+   "plural": "–"
+  },
+  {
+   "de": "Schulden machen",
+   "en": "to get into debt",
+   "pos": "phrase",
+   "ex": "Ich will für ein Auto keine Schulden machen.",
+   "ex_en": "I don't want to get into debt for a car."
+  },
+  {
+   "de": "der Kredit",
+   "en": "loan, credit",
+   "pos": "noun",
+   "ex": "Für die Wohnung haben sie einen Kredit aufgenommen.",
+   "ex_en": "They took out a loan for the flat.",
+   "plural": "die Kredite"
+  },
+  {
+   "de": "einen Kredit aufnehmen",
+   "en": "to take out a loan",
+   "pos": "phrase",
+   "ex": "Für das Haus müssen wir einen Kredit aufnehmen.",
+   "ex_en": "We have to take out a loan for the house."
+  },
+  {
+   "de": "leihen",
+   "en": "to lend; sich etw. leihen: to borrow",
+   "pos": "verb",
+   "ex": "Kannst du mir bis Freitag 20 Euro leihen?",
+   "ex_en": "Can you lend me 20 euros till Friday?",
+   "forms": "leiht, lieh, hat geliehen"
+  },
+  {
+   "de": "sich leisten",
+   "en": "to afford, to treat yourself to",
+   "pos": "verb",
+   "ex": "So ein teures Auto kann ich mir nicht leisten.",
+   "ex_en": "I can't afford such an expensive car.",
+   "forms": "leistet sich, leistete sich, hat sich geleistet"
+  },
+  {
+   "de": "knapp bei Kasse sein",
+   "en": "to be short of money",
+   "pos": "phrase",
+   "ex": "Am Monatsende bin ich immer knapp bei Kasse.",
+   "ex_en": "At the end of the month I'm always short of money."
+  },
+  {
+   "de": "pleite",
+   "en": "broke (colloquial)",
+   "pos": "adj",
+   "ex": "Nach dem Urlaub war ich total pleite.",
+   "ex_en": "After the holiday I was completely broke."
+  },
+  {
+   "de": "verschwenden",
+   "en": "to waste",
+   "pos": "verb",
+   "ex": "Ich finde, du verschwendest dein Geld für Sachen, die du nicht brauchst.",
+   "ex_en": "I think you waste your money on things you don't need.",
+   "forms": "verschwendet, verschwendete, hat verschwendet"
+  },
+  {
+   "de": "sich lohnen",
+   "en": "to be worth it, to pay off",
+   "pos": "verb",
+   "ex": "Eine Reparatur lohnt sich bei diesem alten Handy nicht mehr.",
+   "ex_en": "A repair isn't worth it for this old phone any more.",
+   "forms": "lohnt sich, lohnte sich, hat sich gelohnt"
+  },
+  {
+   "de": "vergleichen",
+   "en": "to compare",
+   "pos": "verb",
+   "ex": "Vor dem Kauf vergleiche ich immer die Preise im Internet.",
+   "ex_en": "Before buying I always compare prices online.",
+   "forms": "vergleicht, verglich, hat verglichen"
+  },
+  {
+   "de": "günstig",
+   "en": "good value, inexpensive",
+   "pos": "adj",
+   "ex": "Im Sommerschlussverkauf ist alles viel günstiger.",
+   "ex_en": "In the summer sale everything is much cheaper."
+  },
+  {
+   "de": "das Sonderangebot",
+   "en": "special offer",
+   "pos": "noun",
+   "ex": "Die Kaffeemaschine war im Sonderangebot.",
+   "ex_en": "The coffee machine was on special offer.",
+   "plural": "die Sonderangebote"
+  },
+  {
+   "de": "der Rabatt",
+   "en": "discount",
+   "pos": "noun",
+   "ex": "Studierende bekommen 20 Prozent Rabatt.",
+   "ex_en": "Students get a 20 per cent discount.",
+   "plural": "die Rabatte"
+  },
+  {
+   "de": "reduziert",
+   "en": "reduced (in price)",
+   "pos": "adj",
+   "ex": "Alle Wintermäntel sind stark reduziert.",
+   "ex_en": "All winter coats are heavily reduced."
+  },
+  {
+   "de": "gebraucht",
+   "en": "second-hand, used",
+   "pos": "adj",
+   "ex": "Mein Fahrrad habe ich gebraucht gekauft.",
+   "ex_en": "I bought my bike second-hand."
+  },
+  {
+   "de": "die Werbung",
+   "en": "advertising; advert",
+   "pos": "noun",
+   "ex": "Im Fernsehen gibt es zu viel Werbung.",
+   "ex_en": "There's too much advertising on TV.",
+   "plural": "–"
+  },
+  {
+   "de": "werben für + Akk.",
+   "en": "to advertise, to promote",
+   "pos": "verb",
+   "ex": "Ein bekannter Fußballspieler wirbt für die neuen Schuhe.",
+   "ex_en": "A famous footballer is advertising the new shoes.",
+   "forms": "wirbt, warb, hat geworben"
+  },
+  {
+   "de": "die Marke",
+   "en": "brand",
+   "pos": "noun",
+   "ex": "Mir ist die Marke egal, Hauptsache, die Qualität stimmt.",
+   "ex_en": "I don't care about the brand as long as the quality is right.",
+   "plural": "die Marken"
+  },
+  {
+   "de": "der Verbraucher",
+   "en": "consumer",
+   "pos": "noun",
+   "ex": "Viele Verbraucher kaufen heute online ein.",
+   "ex_en": "Many consumers shop online today.",
+   "plural": "die Verbraucher"
+  },
+  {
+   "de": "der Konsum",
+   "en": "consumption",
+   "pos": "noun",
+   "ex": "Unser Konsum hat Folgen für die Umwelt.",
+   "ex_en": "Our consumption has consequences for the environment.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Bedürfnis",
+   "en": "need",
+   "pos": "noun",
+   "ex": "Werbung weckt Bedürfnisse, die wir vorher nicht hatten.",
+   "ex_en": "Advertising creates needs we didn't have before.",
+   "plural": "die Bedürfnisse"
+  },
+  {
+   "de": "zurückschicken",
+   "en": "to send back; separable",
+   "pos": "verb",
+   "ex": "Die Schuhe waren zu klein, deshalb habe ich sie zurückgeschickt.",
+   "ex_en": "The shoes were too small, so I sent them back.",
+   "forms": "schickt zurück, schickte zurück, hat zurückgeschickt"
+  },
+  {
+   "de": "umtauschen",
+   "en": "to exchange (goods); separable",
+   "pos": "verb",
+   "ex": "Kann ich den Pullover umtauschen?",
+   "ex_en": "Can I exchange the jumper?",
+   "forms": "tauscht um, tauschte um, hat umgetauscht"
+  },
+  {
+   "de": "die Quittung",
+   "en": "receipt",
+   "pos": "noun",
+   "ex": "Ohne Quittung können Sie die Ware nicht zurückgeben.",
+   "ex_en": "Without a receipt you can't return the goods.",
+   "plural": "die Quittungen"
+  },
+  {
+   "de": "die Garantie",
+   "en": "guarantee, warranty",
+   "pos": "noun",
+   "ex": "Auf den Laptop gibt es zwei Jahre Garantie.",
+   "ex_en": "The laptop comes with a two-year warranty.",
+   "plural": "die Garantien"
+  },
+  {
+   "de": "das Abo",
+   "en": "subscription (short for das Abonnement)",
+   "pos": "noun",
+   "ex": "Ich habe zu viele Abos für Streamingdienste.",
+   "ex_en": "I have too many subscriptions to streaming services.",
+   "plural": "die Abos"
+  },
+  {
+   "de": "ein Abo abschließen / kündigen",
+   "en": "to take out / cancel a subscription",
+   "pos": "phrase",
+   "ex": "Ich habe gestern mein Fitnessstudio-Abo gekündigt.",
+   "ex_en": "I cancelled my gym subscription yesterday."
+  },
+  {
+   "de": "der Haushaltsplan",
+   "en": "(household) budget plan",
+   "pos": "noun",
+   "ex": "Mit einem Haushaltsplan sieht man genau, wohin das Geld geht.",
+   "ex_en": "With a budget plan you can see exactly where the money goes.",
+   "plural": "die Haushaltspläne"
+  },
+  {
+   "de": "der Betrag",
+   "en": "amount, sum",
+   "pos": "noun",
+   "ex": "Bitte überweisen Sie den Betrag bis zum 15. Mai.",
+   "ex_en": "Please transfer the amount by 15 May.",
+   "plural": "die Beträge"
+  },
+  {
+   "de": "monatlich",
+   "en": "monthly",
+   "pos": "adj",
+   "ex": "Die monatlichen Kosten für das Handy sind zu hoch.",
+   "ex_en": "The monthly costs for the phone are too high."
+  },
+  {
+   "de": "der Luxus",
+   "en": "luxury",
+   "pos": "noun",
+   "ex": "Ein eigenes Auto ist für mich Luxus.",
+   "ex_en": "A car of my own is a luxury for me.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "im Lotto gewinnen",
+   "en": "to win the lottery",
+   "pos": "phrase",
+   "ex": "Wenn ich im Lotto gewinnen würde, würde ich ein Haus am Meer kaufen.",
+   "ex_en": "If I won the lottery, I'd buy a house by the sea."
+  },
+  {
+   "de": "der Wunsch",
+   "en": "wish",
+   "pos": "noun",
+   "ex": "Ein eigenes Café – das ist mein größter Wunsch.",
+   "ex_en": "My own café – that's my biggest wish.",
+   "plural": "die Wünsche"
+  },
+  {
+   "de": "wäre / hätte / würde",
+   "en": "would be / would have / would (Konjunktiv II)",
+   "pos": "verb",
+   "ex": "Wenn ich mehr Zeit hätte, wäre ich glücklicher.",
+   "ex_en": "If I had more time, I would be happier."
+  },
+  {
+   "de": "an deiner / Ihrer Stelle",
+   "en": "if I were you (lit. in your place)",
+   "pos": "phrase",
+   "ex": "An deiner Stelle würde ich die Preise vergleichen.",
+   "ex_en": "If I were you, I'd compare the prices."
+  },
+  {
+   "de": "Wie wäre es mit …? / Wie wäre es, wenn …?",
+   "en": "How about …?",
+   "pos": "phrase",
+   "ex": "Wie wäre es mit einem gebrauchten Laptop?",
+   "ex_en": "How about a second-hand laptop?"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "konjunktiv-2-gegenwart",
+   "title": "Konjunktiv II Gegenwart: Wünsche und irreale Bedingungen",
+   "explain": "The **Konjunktiv II** is the German form for things that are **not real**: wishes, dreams, and conditions that aren't true now. English uses *would*, *could* or a past form (*If I **had** more money, I **would** travel*). You already know polite *würde, könnte, hätte* from A2; now you use them for unreal situations.\n\n**The forms.** For most verbs: **würde + infinitive**. For *sein, haben* and the modal verbs, use the one-word forms:\n\n| | sein | haben | werden | können | müssen |\n|---|---|---|---|---|---|\n| ich | **wäre** | **hätte** | **würde** | könnte | müsste |\n| du | wär(e)st | hättest | würdest | könntest | müsstest |\n| er / sie / es | wäre | hätte | würde | könnte | müsste |\n| wir | wären | hätten | würden | könnten | müssten |\n| ihr | wär(e)t | hättet | würdet | könntet | müsstet |\n| sie / Sie | wären | hätten | würden | könnten | müssten |\n\nA few other common verbs also have one-word forms you'll hear a lot: **es gäbe** (es gibt), **ich wüsste** (wissen), **ich käme** (kommen), **es ginge** (gehen).\n\n**1. Unreal conditions** (*wenn* + Konjunktiv II, main clause + Konjunktiv II):\n- **Wenn** ich mehr Geld **hätte**, **würde** ich eine Weltreise **machen**. — If I had more money, I'd travel round the world.\n- **Wenn** die Wohnung nicht so teuer **wäre**, **würden** wir sie **mieten**. — If the flat weren't so expensive, we'd rent it.\n- **Wenn** es hier einen Supermarkt **gäbe**, **müsste** ich nicht so weit fahren.\n\nYou can also drop *wenn* and start with the verb: ***Hätte** ich mehr Geld, **würde** ich …*\n\n**2. Wishes:**\n- Ich **hätte** gern ein eigenes Auto. — I'd like to have a car of my own.\n- **Wenn** ich **doch** mehr Zeit **hätte**! / **Hätte** ich **doch** mehr Zeit! — If only I had more time!\n- Ich **wünschte**, ich **wäre** reich. — I wish I were rich.\n\n**Step by step.**\n1. Start with the real situation: *Ich habe kein Geld. Ich reise nicht.*\n2. Turn it into the opposite: *Geld haben → reisen.*\n3. Put both verbs into the Konjunktiv II: *Wenn ich Geld **hätte**, **würde** ich **reisen**.*\n\n**Pitfalls for English speakers:**\n- Use **wäre / hätte**, not *würde sein / würde haben*: *Wenn ich reich ~~sein würde~~ **wäre** …*\n- **würde** (Konjunktiv II, *would*) ≠ **wurde** (Präteritum of *werden*, *became*). The Umlaut changes the meaning!\n- English puts *would* only in the main clause; German has Konjunktiv II in **both** clauses.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Wenn ich mehr Geld ___, würde ich eine Weltreise machen.",
+     "answers": [
+      "hätte"
+     ],
+     "en": "If I had more money, I would travel around the world."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wenn das Handy nicht so teuer ___, würde ich es kaufen.",
+     "answers": [
+      "wäre"
+     ],
+     "en": "If the phone weren't so expensive, I would buy it."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich ___ gern ein eigenes Auto.",
+     "answers": [
+      "hätte"
+     ],
+     "en": "I'd like to have a car of my own."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich wünschte, ich ___ mehr Zeit für meine Familie.",
+     "answers": [
+      "hätte"
+     ],
+     "en": "I wish I had more time for my family."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wenn wir ein Auto hätten, ___ wir am Wochenende ans Meer fahren. (können)",
+     "answers": [
+      "könnten"
+     ],
+     "en": "If we had a car, we could drive to the sea at the weekend."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wenn er weniger Geld ___, hätte er keine Schulden. (ausgeben)",
+     "answers": [
+      "ausgeben würde",
+      "ausgäbe"
+     ],
+     "en": "If he spent less money, he wouldn't have any debts."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wenn ich reich ___, würde ich nicht mehr arbeiten.",
+     "options": [
+      "wäre",
+      "hätte",
+      "war"
+     ],
+     "answer": 0,
+     "explain": "*sein* has its own Konjunktiv II form: **wäre**. *war* is just the Präteritum (real past)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wenn ich Zeit hätte, ___ ich dir beim Umzug helfen.",
+     "options": [
+      "würde",
+      "wurde",
+      "werde"
+     ],
+     "answer": 0,
+     "explain": "*würde* (with Umlaut) = *would*. *wurde* is the Präteritum of *werden*, *werde* is present/future."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is a wish?",
+     "options": [
+      "Hätte ich doch mehr Geld!",
+      "Hatte ich doch mehr Geld!",
+      "Habe ich doch mehr Geld!"
+     ],
+     "answer": 0,
+     "explain": "Wishes use the Konjunktiv II (*hätte*), often with *doch*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wenn es hier einen Supermarkt ___, müsste ich nicht so weit fahren.",
+     "options": [
+      "gäbe",
+      "gibt",
+      "gab"
+     ],
+     "answer": 0,
+     "explain": "Unreal condition → Konjunktiv II of *es gibt*: **es gäbe**."
+    },
+    {
+     "type": "transform",
+     "prompt": "Irreale Bedingung mit wenn: Ich habe kein Konto. Ich kann nicht online bezahlen.",
+     "answers": [
+      "Wenn ich ein Konto hätte, könnte ich online bezahlen.",
+      "Wenn ich ein Konto hätte, würde ich online bezahlen können."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Irreale Bedingung mit wenn: Die Wohnung ist zu teuer. Wir mieten sie nicht.",
+     "answers": [
+      "Wenn die Wohnung nicht so teuer wäre, würden wir sie mieten.",
+      "Wenn die Wohnung nicht zu teuer wäre, würden wir sie mieten.",
+      "Wenn die Wohnung billiger wäre, würden wir sie mieten.",
+      "Wenn die Wohnung günstiger wäre, würden wir sie mieten."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Wunsch mit wenn … doch: Ich habe keine Stelle.",
+     "answers": [
+      "Wenn ich doch eine Stelle hätte!",
+      "Wenn ich nur eine Stelle hätte!"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "hätte",
+      ".",
+      "würde",
+      "Geld",
+      "mehr",
+      "ich",
+      "reisen",
+      ",",
+      "ich",
+      "mehr",
+      "Wenn"
+     ],
+     "answers": [
+      "Wenn ich mehr Geld hätte, würde ich mehr reisen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "If I were you, I would save more.",
+     "answers": [
+      "Wenn ich du wäre, würde ich mehr sparen.",
+      "An deiner Stelle würde ich mehr sparen.",
+      "Ich an deiner Stelle würde mehr sparen.",
+      "Wenn ich Sie wäre, würde ich mehr sparen.",
+      "An Ihrer Stelle würde ich mehr sparen.",
+      "Ich würde an deiner Stelle mehr sparen.",
+      "Ich würde an Ihrer Stelle mehr sparen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I wish I had more time.",
+     "answers": [
+      "Ich wünschte, ich hätte mehr Zeit.",
+      "Ich wünsche mir, ich hätte mehr Zeit.",
+      "Wenn ich doch mehr Zeit hätte!",
+      "Hätte ich doch mehr Zeit!",
+      "Wenn ich nur mehr Zeit hätte!"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Wenn wir mehr Gemeinsamkeiten ___, würden wir uns besser verstehen.",
+     "answers": [
+      "hätten"
+     ],
+     "en": "If we had more in common, we'd get on better."
+    },
+    {
+     "type": "translate",
+     "prompt": "If he were faithful, I would stay.",
+     "answers": [
+      "Wenn er treu wäre, würde ich bleiben.",
+      "Wenn er treu wäre, bliebe ich."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Eine Fernbeziehung ___ mir zu anstrengend.",
+     "answers": [
+      "wäre"
+     ],
+     "en": "A long-distance relationship would be too tiring for me."
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Wenn ich mehr Geld hätte, ich würde eine kleine Wohnung kaufen.",
+     "answers": [
+      "Wenn ich mehr Geld hätte, würde ich eine kleine Wohnung kaufen.",
+      "Ich würde eine kleine Wohnung kaufen, wenn ich mehr Geld hätte.",
+      "Hätte ich mehr Geld, würde ich eine kleine Wohnung kaufen."
+     ],
+     "explain": "The *wenn* clause fills position 1, so the main clause **starts with its verb**: *…, **würde** ich …* (verb – comma – verb)."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wenn ich mehr Geld ___, ___ ich nicht mehr so viel arbeiten. Ich ___ dann eine Weltreise machen. Wenn meine Freundin Zeit ___, könnte sie mitkommen. Wenn ich doch nur mehr sparen ___!",
+     "answers": [
+      "hätte | würde | würde | hätte | könnte",
+      "hätte | würde | würde | hätte | würde",
+      "hätte | würde | könnte | hätte | könnte",
+      "hätte | würde | könnte | hätte | würde",
+      "hätte | müsste | würde | hätte | könnte",
+      "hätte | müsste | würde | hätte | würde",
+      "hätte | müsste | könnte | hätte | könnte",
+      "hätte | müsste | könnte | hätte | würde"
+     ],
+     "en": "If I had more money, I wouldn't work so much any more. I would go on a trip around the world. If my girlfriend had time, she could come along. If only I could save more!"
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences about what your life would be like with much more money, or one thing you wish were different about how you spend money.",
+     "criteria": "Must use the Konjunktiv II for something not real now, at least one wenn-clause with the verb at the end and the main clause starting with its verb, using hätte, wäre, könnte or würde + infinitive. Present time only, no past Konjunktiv.",
+     "model": "Wenn ich mehr Geld hätte, würde ich weniger arbeiten. Ich wäre dann öfter bei meiner Familie. Wenn ich doch nur nicht so viel für Kleidung ausgeben würde!"
+    }
+   ]
+  },
+  {
+   "id": "konjunktiv-2-ratschlaege",
+   "title": "Ratschläge mit sollte und würde",
+   "explain": "When you give advice in German, the Konjunktiv II makes it sound friendly instead of bossy. There are three common patterns.\n\n**1. sollte + infinitive** (*should*). *sollte* is the Konjunktiv II of *sollen*; it looks exactly like the Präteritum.\n\n| | sollen (Konj. II) |\n|---|---|\n| ich | sollte |\n| du | solltest |\n| er / sie / es | sollte |\n| wir | sollten |\n| ihr | solltet |\n| sie / Sie | sollten |\n\n- Du **solltest** einen Haushaltsplan **machen**. — You should make a budget.\n- Sie **sollten** die Angebote **vergleichen**. — You should compare the offers.\n- Ihr **solltet** nicht so viel Geld für Kleidung **ausgeben**. — You shouldn't spend so much on clothes.\n\n**2. An deiner / Ihrer Stelle würde ich …** (*If I were you, I'd …*). You talk about yourself in the other person's situation:\n- **An deiner Stelle würde ich** das Abo **kündigen**. — If I were you, I'd cancel the subscription.\n- **Ich würde** das Handy gebraucht **kaufen**. — I'd buy the phone second-hand.\n- **Wenn ich du wäre, würde ich** keinen Kredit **aufnehmen**.\n\n**3. Suggestions with *könnte* and *wäre*:**\n- Du **könntest** dein altes Fahrrad verkaufen. — You could sell your old bike.\n- **Es wäre besser, wenn** du jeden Monat etwas sparen würdest. — It would be better if you saved something every month.\n- **Wie wäre es mit** einem Sparkonto? / **Wie wäre es, wenn** wir zusammen kochen? — How about …?\n\n**Step by step.**\n1. Decide on the advice: *Preise vergleichen*.\n2. Choose a pattern: *du solltest* / *an deiner Stelle würde ich*.\n3. Put the conjugated verb in position 2 and the infinitive at the end: *An deiner Stelle **würde** ich die Preise im Internet **vergleichen**.* (Note: *An deiner Stelle* fills position 1, so the verb comes next and *ich* follows.)\n\n**Pitfalls for English speakers:**\n- **du solltest ≠ du sollst.** *Du sollst* means somebody else wants you to (an order or a rule: *Der Arzt sagt, du sollst mehr schlafen*). For advice use **solltest**.\n- *should* + *have done* (*You should have …*) is a different form (B1, unit 10); for now, stay in the present.\n- Word order after *An deiner Stelle*: *~~An deiner Stelle ich würde~~* → *An deiner Stelle **würde ich** …*\n\n**Also useful: nicht … sondern.** After a negation (*nicht, kein*), *but rather* is **sondern**, not *aber*, when the second part replaces the first; there's always a comma and the word order doesn't change: *Du solltest **nicht** das teure Handy kaufen, **sondern** das günstige.* — You shouldn't buy the expensive mobile, but rather the cheap one. / *Ich weiß jetzt, dass viele Wünsche **nicht** von mir kommen, **sondern** von der Werbung.* — I now know that many wishes don't come from me, but from advertising.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Du ___ nicht so viel Geld für Kleidung ausgeben.",
+     "answers": [
+      "solltest"
+     ],
+     "en": "You shouldn't spend so much money on clothes."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie ___ die Preise im Internet vergleichen.",
+     "answers": [
+      "sollten"
+     ],
+     "en": "You should compare the prices online."
+    },
+    {
+     "type": "gap",
+     "prompt": "An deiner Stelle ___ ich das Abo sofort kündigen.",
+     "answers": [
+      "würde"
+     ],
+     "en": "If I were you, I'd cancel the subscription straight away."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ihr ___ jeden Monat ein bisschen sparen.",
+     "answers": [
+      "solltet"
+     ],
+     "en": "You (all) should save a little every month."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wie ___ es, wenn wir zusammen einen Haushaltsplan machen?",
+     "answers": [
+      "wäre"
+     ],
+     "en": "How about making a budget plan together?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Du ___ dein altes Handy verkaufen. (können)",
+     "answers": [
+      "könntest"
+     ],
+     "en": "You could sell your old phone."
+    },
+    {
+     "type": "choice",
+     "prompt": "Your friend has debts. What's the best advice?",
+     "options": [
+      "Du solltest einen Haushaltsplan machen.",
+      "Du sollst einen Haushaltsplan machen.",
+      "Du solltest einen Haushaltsplan gemacht."
+     ],
+     "answer": 0,
+     "explain": "Advice = *solltest* + infinitive at the end. *Du sollst* sounds like an order from someone else."
+    },
+    {
+     "type": "choice",
+     "prompt": "An deiner Stelle ___ das nicht kaufen.",
+     "options": [
+      "würde ich",
+      "ich würde",
+      "würde"
+     ],
+     "answer": 0,
+     "explain": "*An deiner Stelle* is position 1, so the verb comes second: *würde ich*."
+    },
+    {
+     "type": "choice",
+     "prompt": "A bank adviser speaks to a customer: ___ ein Sparkonto eröffnen.",
+     "options": [
+      "Sie sollten",
+      "Du solltest",
+      "Sie sollen"
+     ],
+     "answer": 0,
+     "explain": "Formal advice: *Sie sollten*. *Sie sollen* would mean *you are supposed to* (an instruction)."
+    },
+    {
+     "type": "transform",
+     "prompt": "Ratschlag mit sollte: Er nimmt einen Kredit auf. (Rat: nicht machen!)",
+     "answers": [
+      "Er sollte keinen Kredit aufnehmen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ratschlag mit „An deiner Stelle würde ich …“: Kauf das Handy gebraucht!",
+     "answers": [
+      "An deiner Stelle würde ich das Handy gebraucht kaufen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ratschlag mit sollte (Sie): Vergleichen Sie die Angebote!",
+     "answers": [
+      "Sie sollten die Angebote vergleichen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Monat",
+      "etwas",
+      "Geld",
+      "solltest",
+      ".",
+      "jeden",
+      "sparen",
+      "Du"
+     ],
+     "answers": [
+      "Du solltest jeden Monat etwas Geld sparen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "deiner",
+      "Stelle",
+      "Ich",
+      "bar",
+      "an",
+      "bezahlen",
+      "würde",
+      "."
+     ],
+     "answers": [
+      "Ich würde an deiner Stelle bar bezahlen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "You should return the shoes. (du)",
+     "answers": [
+      "Du solltest die Schuhe zurückschicken.",
+      "Du solltest die Schuhe zurückgeben.",
+      "Du solltest die Schuhe zurückbringen.",
+      "Du solltest die Schuhe umtauschen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "If I were you, I wouldn't take out a loan. (du)",
+     "answers": [
+      "An deiner Stelle würde ich keinen Kredit aufnehmen.",
+      "Ich würde an deiner Stelle keinen Kredit aufnehmen.",
+      "Ich an deiner Stelle würde keinen Kredit aufnehmen.",
+      "Wenn ich du wäre, würde ich keinen Kredit aufnehmen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Du ___ dich mit ihr versöhnen.",
+     "answers": [
+      "solltest"
+     ],
+     "en": "You should make up with her."
+    },
+    {
+     "type": "transform",
+     "prompt": "Give advice with an deiner Stelle: Sei nicht so eifersüchtig.",
+     "answers": [
+      "An deiner Stelle wäre ich nicht so eifersüchtig.",
+      "An deiner Stelle würde ich nicht so eifersüchtig sein."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Deine Freundin ist traurig. Du ___ sie trösten.",
+     "options": [
+      "solltest",
+      "sollst",
+      "solltet"
+     ],
+     "answer": 0,
+     "explain": "Advice to *du*: *solltest*."
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "An deiner Stelle ich würde das Abo kündigen.",
+     "answers": [
+      "An deiner Stelle würde ich das Abo kündigen.",
+      "Ich würde das Abo an deiner Stelle kündigen."
+     ],
+     "explain": "*An deiner Stelle* fills position 1, so the verb comes next and *ich* follows: *An deiner Stelle **würde ich** …*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Du hast schon wieder kein Geld mehr? Du ___ wirklich einen Haushaltsplan machen. An deiner ___ würde ich auch das teure Abo kündigen. Du ___ dein altes Fahrrad verkaufen. Und wie ___ es, wenn wir zusammen kochen, statt essen zu gehen?",
+     "answers": [
+      "solltest | Stelle | könntest | wäre",
+      "solltest | Stelle | solltest | wäre"
+     ],
+     "en": "You're out of money again? You really should make a budget. If I were you, I'd also cancel the expensive subscription. You could sell your old bike. And how about cooking together instead of going out to eat?"
+    },
+    {
+     "type": "free",
+     "prompt": "A friend spends too much money shopping online. Write 2-3 sentences of friendly advice.",
+     "criteria": "Must give advice in at least two different patterns: sollte + infinitive, An deiner Stelle würde ich …, du könntest …, Es wäre besser, wenn … . Friendly tone, no imperatives or müssen as the main advice. The infinitive goes at the end.",
+     "model": "Du solltest nicht jeden Abend im Internet einkaufen. An deiner Stelle würde ich zuerst einen Haushaltsplan machen. Es wäre auch besser, wenn du die Apps von deinem Handy löschen würdest."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Mein Monat ohne Shopping",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Ich gebe es zu: Früher habe ich fast jeden Tag etwas gekauft – meistens online und meistens Dinge, die ich nicht wirklich brauchte.",
+    "en": "I admit it: I used to buy something almost every day – mostly online and mostly things I didn't really need."
+   },
+   {
+    "de": "Am Monatsende war mein Konto oft leer, und ich wusste nicht einmal, wofür ich das Geld ausgegeben hatte.",
+    "en": "At the end of the month my account was often empty, and I didn't even know what I had spent the money on."
+   },
+   {
+    "de": "Deshalb habe ich im März ein Experiment gemacht: Einen Monat lang wollte ich nur Lebensmittel und Dinge kaufen, die wirklich nötig waren.",
+    "en": "So in March I did an experiment: for a month I only wanted to buy food and things that were really necessary."
+   },
+   {
+    "de": "Die erste Woche war schwierig. Jeden Morgen bekam ich E-Mails mit Sonderangeboten und Rabatten.",
+    "en": "The first week was hard. Every morning I got e-mails with special offers and discounts."
+   },
+   {
+    "de": "„Nur heute 30 Prozent auf alle Schuhe!“ – früher habe ich bei so einer Werbung sofort bestellt.",
+    "en": "'Today only: 30 per cent off all shoes!' – in the past I always ordered straight away with ads like that."
+   },
+   {
+    "de": "Ich habe mich dann von allen Newslettern abgemeldet. Das sollte eigentlich jeder machen!",
+    "en": "So I unsubscribed from all the newsletters. Actually, everyone should do that!"
+   },
+   {
+    "de": "In der zweiten Woche habe ich gemerkt, wie oft ich aus Langeweile einkaufe.",
+    "en": "In the second week I noticed how often I shop out of boredom."
+   },
+   {
+    "de": "Statt im Internet zu surfen, bin ich spazieren gegangen oder habe mich mit Freunden getroffen. Mein Freundeskreis fand das am Anfang komisch.",
+    "en": "Instead of surfing the internet, I went for walks or met up with friends. My circle of friends found that strange at first."
+   },
+   {
+    "de": "Natürlich gab es auch Momente, in denen ich schwach werden wollte.",
+    "en": "Of course there were also moments when I wanted to give in."
+   },
+   {
+    "de": "Eine Freundin zeigte mir eine wunderschöne Jacke und sagte: „Wenn ich du wäre, würde ich sie sofort kaufen!“",
+    "en": "A friend showed me a beautiful jacket and said: 'If I were you, I'd buy it straight away!'"
+   },
+   {
+    "de": "Ich habe lange überlegt, aber ich bin hart geblieben. Danach hat sie mich umarmt und gesagt: „Respekt!“",
+    "en": "I thought about it for a long time, but I stayed strong. Then she hugged me and said: “Respect!”"
+   },
+   {
+    "de": "Das Ergebnis nach vier Wochen: Ich habe fast 400 Euro gespart.",
+    "en": "The result after four weeks: I saved almost 400 euros."
+   },
+   {
+    "de": "Wenn ich das jeden Monat schaffen würde, könnte ich mir im Sommer eine schöne Reise leisten. Die Sehnsucht nach dem Meer ist jedenfalls schon groß.",
+    "en": "If I managed that every month, I could afford a nice trip in the summer. My longing for the sea is certainly already great."
+   },
+   {
+    "de": "Aber noch wichtiger ist etwas anderes: Ich fühle mich freier.",
+    "en": "But something else is even more important: I feel freer."
+   },
+   {
+    "de": "Ich weiß jetzt, dass viele Wünsche nicht von mir kommen, sondern von der Werbung.",
+    "en": "I now know that many wishes don't come from me but from advertising."
+   },
+   {
+    "de": "Würde ich das Experiment wiederholen? Auf jeden Fall!",
+    "en": "Would I repeat the experiment? Definitely!"
+   },
+   {
+    "de": "Mein Rat an alle, die zu viel Geld ausgeben: Ihr solltet es einfach mal ausprobieren.",
+    "en": "My advice to everyone who spends too much money: you should just give it a try."
+   },
+   {
+    "de": "Und wenn ihr wirklich etwas braucht, solltet ihr zuerst schauen, ob es das auch gebraucht gibt.",
+    "en": "And if you really need something, you should first check whether you can get it second-hand."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum hat die Autorin das Experiment gemacht?",
+    "options": [
+     "Sie hatte Schulden bei der Bank.",
+     "Sie hat viel Geld für Dinge ausgegeben, die sie nicht brauchte.",
+     "Ihre Freundin hat es ihr empfohlen."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hat sie gegen die vielen Werbe-E-Mails gemacht?",
+    "options": [
+     "Sie hat sich von den Newslettern abgemeldet.",
+     "Sie hat sie gelesen, aber nichts gekauft.",
+     "Sie hat ein neues E-Mail-Konto eröffnet."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hat sie oft gemacht, statt im Internet zu surfen?",
+    "options": [
+     "Sie ist in die Stadt einkaufen gegangen.",
+     "Sie ist spazieren gegangen oder hat Freunde getroffen.",
+     "Sie hat ferngesehen."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Nach vier Wochen hatte sie fast ___ Euro gespart.",
+    "answers": [
+     "400",
+     "vierhundert"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ist für sie das wichtigste Ergebnis?",
+    "options": [
+     "Sie hat eine Reise gebucht.",
+     "Sie fühlt sich freier.",
+     "Sie hat eine neue Jacke."
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Ein teurer Wunsch",
+  "setting_en": "Your flatmate Ben wants to take out a loan to buy the newest smartphone and a gaming laptop. He's already short of money every month. Discuss it with him, give him advice and together find a better plan.",
+  "role": "Ben, 24, the learner's flatmate, a student with a part-time job, spontaneous and a bit careless with money, enthusiastic about technology. Uses 'du'. Speaks casual B1 German, uses Konjunktiv II for wishes (Wenn ich den Laptop hätte, könnte ich …) and argues back at first, but accepts good arguments.",
+  "goals": [
+   "Ask Ben how much money he has left",
+   "Say why the loan is a bad idea (weil …)",
+   "Give advice with An deiner Stelle würde ich …",
+   "Give advice with Du solltest …",
+   "Say what he could do if he saved (Wenn du … würdest, könntest du …)",
+   "Suggest a cheaper alternative (Wie wäre es mit …?)",
+   "Say what advertising has to do with his wish (die Werbung)",
+   "Propose a plan you can both accept (Was hältst du davon, wenn …?)"
+  ],
+  "opener": "Schau mal, das neue Handy! Und dieser Laptop! Ich nehme einfach einen kleinen Kredit auf, dann kann ich beides sofort kaufen. Gute Idee, oder?",
+  "useful": [
+   "Ehrlich gesagt finde ich das keine gute Idee, weil …",
+   "An deiner Stelle würde ich …",
+   "Du solltest lieber …",
+   "Wenn du jeden Monat 50 Euro sparen würdest, könntest du …",
+   "Wie wäre es mit einem gebrauchten …?",
+   "Du könntest auch …",
+   "Was hältst du davon, wenn wir …?",
+   "Okay, dann machen wir es so.",
+   "Das ist doch nur Werbung! Brauchst du das wirklich?",
+   "Wie viel ist denn noch auf deinem Konto?"
+  ],
+  "lines": [
+   {
+    "de": "Ehrlich gesagt finde ich das keine gute Idee, weil ein Kredit teuer ist.",
+    "en": "To be honest, I don't think that's a good idea, because a loan is expensive."
+   },
+   {
+    "de": "An deiner Stelle würde ich zuerst sparen.",
+    "en": "If I were you, I'd save up first.",
+    "frame": "An deiner Stelle würde ich …"
+   },
+   {
+    "de": "Du solltest lieber noch ein paar Monate warten.",
+    "en": "You'd do better to wait a few more months.",
+    "frame": "Du solltest lieber …"
+   },
+   {
+    "de": "Wenn du jeden Monat 50 Euro sparen würdest, könntest du den Laptop bald kaufen.",
+    "en": "If you saved 50 euros every month, you could buy the laptop soon."
+   },
+   {
+    "de": "Wie wäre es mit einem gebrauchten Laptop?",
+    "en": "How about a second-hand laptop?",
+    "frame": "Wie wäre es mit einem gebrauchten …?"
+   },
+   {
+    "de": "Du könntest auch ein günstigeres Modell kaufen.",
+    "en": "You could also buy a cheaper model."
+   },
+   {
+    "de": "Was hältst du davon, wenn wir zusammen einen Haushaltsplan machen?",
+    "en": "What do you think about us making a budget together?",
+    "frame": "Was hältst du davon, wenn wir …?"
+   },
+   {
+    "de": "Okay, dann machen wir es so.",
+    "en": "Okay, let's do it that way then."
+   },
+   {
+    "de": "Brauchst du das wirklich, oder ist das nur Werbung?",
+    "en": "Do you really need that, or is it just advertising?"
+   },
+   {
+    "de": "Wie viel ist denn noch auf deinem Konto?",
+    "en": "How much is left in your account, then?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "On a radio station's website, listeners are discussing: 'Cash or card – how do you prefer to pay?' Write your opinion.",
+  "task_de": "Auf der Webseite eines Radiosenders diskutieren Hörer über das Thema „Bargeld oder Karte – wie bezahlen Sie am liebsten?“. Schreiben Sie Ihre Meinung (etwa 80 Wörter).",
+  "points": [
+   "Wie bezahlen Sie meistens und warum?",
+   "Vorteile und Nachteile von Bargeld",
+   "Was würden Sie machen, wenn es kein Bargeld mehr gäbe?",
+   "Ein Rat für die anderen Hörer"
+  ],
+  "min_words": 80
+ },
+ "real": [
+  {
+   "title": "Tipps und Ratschläge",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/tipps-und-ratschläge/l-38466970",
+   "minutes": 20,
+   "task": "Watch the video and listen for Konjunktiv II advice (du solltest, du könntest, du müsstest). Do all the exercises, then write 3 pieces of advice to a friend with money trouble using sollte and würde."
+  },
+  {
+   "title": "Geldprobleme",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/geldprobleme/l-38466214",
+   "minutes": 15,
+   "task": "Watch the video and note how the characters describe a money problem and how they use deshalb, darum and deswegen. Do the exercises and write 2 Wunschsätze: Wenn ich mehr Geld hätte, würde ich ..."
+  },
+  {
+   "title": "Why Germans Love to Pay in Cash | Easy German 474",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=EIfUd0yKjPg",
+   "minutes": 13,
+   "task": "Watch with German subtitles; note the words for cards, cash and paying (bar zahlen, mit Karte, EC-Karte). Say whether you would rather pay by card or cash and why."
+  }
+ ]
+}

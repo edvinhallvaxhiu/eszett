@@ -1,0 +1,1225 @@
+{
+ "id": "a1-05",
+ "level": "A1",
+ "title": "Essen und Trinken",
+ "title_en": "Food and drink",
+ "can_do": [
+  "Name common food and drinks",
+  "Order food and drink in a café and pay",
+  "Buy food in a shop or at the market, with quantities",
+  "Ask for and understand prices",
+  "Say what you like, eat and don't eat"
+ ],
+ "words": [
+  {
+   "de": "der Apfel",
+   "en": "apple",
+   "pos": "noun",
+   "ex": "Ich esse jeden Tag einen Apfel.",
+   "ex_en": "I eat an apple every day.",
+   "plural": "die Äpfel"
+  },
+  {
+   "de": "die Banane",
+   "en": "banana",
+   "pos": "noun",
+   "ex": "Die Bananen sind sehr süß.",
+   "ex_en": "The bananas are very sweet.",
+   "plural": "die Bananen"
+  },
+  {
+   "de": "die Tomate",
+   "en": "tomato",
+   "pos": "noun",
+   "ex": "Was kosten die Tomaten?",
+   "ex_en": "How much are the tomatoes?",
+   "plural": "die Tomaten"
+  },
+  {
+   "de": "die Kartoffel",
+   "en": "potato",
+   "pos": "noun",
+   "ex": "Wir brauchen ein Kilo Kartoffeln.",
+   "ex_en": "We need a kilo of potatoes.",
+   "plural": "die Kartoffeln"
+  },
+  {
+   "de": "der Salat",
+   "en": "salad; lettuce",
+   "pos": "noun",
+   "ex": "Ich nehme einen Salat.",
+   "ex_en": "I'll have a salad.",
+   "plural": "die Salate"
+  },
+  {
+   "de": "das Obst",
+   "en": "fruit",
+   "pos": "noun",
+   "ex": "Das Obst hier ist frisch.",
+   "ex_en": "The fruit here is fresh.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Gemüse",
+   "en": "vegetables",
+   "pos": "noun",
+   "ex": "Ich esse viel Gemüse.",
+   "ex_en": "I eat a lot of vegetables.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Brot",
+   "en": "bread; loaf",
+   "pos": "noun",
+   "ex": "Das Brot ist noch warm.",
+   "ex_en": "The bread is still warm.",
+   "plural": "die Brote"
+  },
+  {
+   "de": "das Brötchen",
+   "en": "bread roll",
+   "pos": "noun",
+   "ex": "Ich kaufe vier Brötchen.",
+   "ex_en": "I'm buying four rolls.",
+   "plural": "die Brötchen"
+  },
+  {
+   "de": "der Käse",
+   "en": "cheese",
+   "pos": "noun",
+   "ex": "Der Käse kommt aus der Schweiz.",
+   "ex_en": "The cheese comes from Switzerland.",
+   "plural": "die Käse"
+  },
+  {
+   "de": "die Wurst",
+   "en": "sausage; cold meat",
+   "pos": "noun",
+   "ex": "Möchtest du Wurst oder Käse?",
+   "ex_en": "Would you like cold meat or cheese?",
+   "plural": "die Würste"
+  },
+  {
+   "de": "das Fleisch",
+   "en": "meat",
+   "pos": "noun",
+   "ex": "Ich esse kein Fleisch.",
+   "ex_en": "I don't eat meat.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Fisch",
+   "en": "fish",
+   "pos": "noun",
+   "ex": "Heute gibt es Fisch.",
+   "ex_en": "There's fish today.",
+   "plural": "die Fische"
+  },
+  {
+   "de": "das Ei",
+   "en": "egg",
+   "pos": "noun",
+   "ex": "Wir brauchen sechs Eier.",
+   "ex_en": "We need six eggs.",
+   "plural": "die Eier"
+  },
+  {
+   "de": "die Milch",
+   "en": "milk",
+   "pos": "noun",
+   "ex": "Ich trinke Kaffee mit Milch.",
+   "ex_en": "I drink coffee with milk.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Butter",
+   "en": "butter",
+   "pos": "noun",
+   "ex": "Haben wir noch Butter?",
+   "ex_en": "Have we still got butter?",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Zucker",
+   "en": "sugar",
+   "pos": "noun",
+   "ex": "Nehmen Sie Zucker?",
+   "ex_en": "Do you take sugar?",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Reis",
+   "en": "rice",
+   "pos": "noun",
+   "ex": "Wir haben keinen Reis mehr.",
+   "ex_en": "We haven't got any rice left.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Nudel",
+   "en": "noodle; (pl.) pasta",
+   "pos": "noun",
+   "ex": "Die Nudeln sind sehr lecker.",
+   "ex_en": "The pasta is very tasty.",
+   "plural": "die Nudeln"
+  },
+  {
+   "de": "der Kuchen",
+   "en": "cake",
+   "pos": "noun",
+   "ex": "Der Kuchen ist sehr lecker.",
+   "ex_en": "The cake is very tasty.",
+   "plural": "die Kuchen"
+  },
+  {
+   "de": "die Suppe",
+   "en": "soup",
+   "pos": "noun",
+   "ex": "Die Suppe ist heiß.",
+   "ex_en": "The soup is hot.",
+   "plural": "die Suppen"
+  },
+  {
+   "de": "das Wasser",
+   "en": "water (zwei Wasser = two glasses/bottles of water)",
+   "pos": "noun",
+   "ex": "Ein Wasser, bitte.",
+   "ex_en": "A water, please.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Kaffee",
+   "en": "coffee",
+   "pos": "noun",
+   "ex": "Ich möchte einen Kaffee, bitte.",
+   "ex_en": "I'd like a coffee, please.",
+   "plural": "die Kaffees"
+  },
+  {
+   "de": "der Tee",
+   "en": "tea",
+   "pos": "noun",
+   "ex": "Trinkst du einen Tee?",
+   "ex_en": "Will you have a tea?",
+   "plural": "die Tees"
+  },
+  {
+   "de": "der Saft",
+   "en": "juice",
+   "pos": "noun",
+   "ex": "Der Saft ist kalt.",
+   "ex_en": "The juice is cold.",
+   "plural": "die Säfte"
+  },
+  {
+   "de": "das Bier",
+   "en": "beer",
+   "pos": "noun",
+   "ex": "Zwei Bier, bitte!",
+   "ex_en": "Two beers, please!",
+   "plural": "die Biere"
+  },
+  {
+   "de": "der Wein",
+   "en": "wine",
+   "pos": "noun",
+   "ex": "Der Wein kommt aus Italien.",
+   "ex_en": "The wine comes from Italy.",
+   "plural": "die Weine"
+  },
+  {
+   "de": "die Flasche",
+   "en": "bottle",
+   "pos": "noun",
+   "ex": "eine Flasche Wasser",
+   "ex_en": "a bottle of water",
+   "plural": "die Flaschen"
+  },
+  {
+   "de": "das Glas",
+   "en": "glass; jar",
+   "pos": "noun",
+   "ex": "ein Glas Wein",
+   "ex_en": "a glass of wine",
+   "plural": "die Gläser"
+  },
+  {
+   "de": "die Tasse",
+   "en": "cup",
+   "pos": "noun",
+   "ex": "eine Tasse Tee",
+   "ex_en": "a cup of tea",
+   "plural": "die Tassen"
+  },
+  {
+   "de": "das Stück",
+   "en": "piece (after numbers: zwei Stück)",
+   "pos": "noun",
+   "ex": "Ich nehme ein Stück Kuchen.",
+   "ex_en": "I'll have a piece of cake.",
+   "plural": "die Stücke"
+  },
+  {
+   "de": "das Kilo",
+   "en": "kilo (after numbers: zwei Kilo)",
+   "pos": "noun",
+   "ex": "Ein Kilo Äpfel kostet drei Euro.",
+   "ex_en": "A kilo of apples costs three euros.",
+   "plural": "die Kilos"
+  },
+  {
+   "de": "das Gramm",
+   "en": "gram (200 Gramm)",
+   "pos": "noun",
+   "ex": "200 Gramm Käse, bitte.",
+   "ex_en": "200 grams of cheese, please.",
+   "plural": "die Gramm"
+  },
+  {
+   "de": "der Liter",
+   "en": "litre",
+   "pos": "noun",
+   "ex": "Wir brauchen zwei Liter Milch.",
+   "ex_en": "We need two litres of milk.",
+   "plural": "die Liter"
+  },
+  {
+   "de": "die Packung",
+   "en": "packet, pack",
+   "pos": "noun",
+   "ex": "eine Packung Nudeln",
+   "ex_en": "a packet of pasta",
+   "plural": "die Packungen"
+  },
+  {
+   "de": "der Supermarkt",
+   "en": "supermarket",
+   "pos": "noun",
+   "ex": "Der Supermarkt ist neu.",
+   "ex_en": "The supermarket is new.",
+   "plural": "die Supermärkte"
+  },
+  {
+   "de": "der Euro",
+   "en": "euro (after numbers: fünf Euro)",
+   "pos": "noun",
+   "ex": "Das kostet zwei Euro fünfzig.",
+   "ex_en": "That costs two euros fifty.",
+   "plural": "die Euros"
+  },
+  {
+   "de": "die Rechnung",
+   "en": "bill (in a café/restaurant)",
+   "pos": "noun",
+   "ex": "Die Rechnung, bitte!",
+   "ex_en": "The bill, please!",
+   "plural": "die Rechnungen"
+  },
+  {
+   "de": "die Speisekarte",
+   "en": "menu",
+   "pos": "noun",
+   "ex": "Haben Sie eine Speisekarte?",
+   "ex_en": "Do you have a menu?",
+   "plural": "die Speisekarten"
+  },
+  {
+   "de": "essen",
+   "en": "to eat (du isst, er isst)",
+   "pos": "verb",
+   "ex": "Isst du gern Fisch?",
+   "ex_en": "Do you like eating fish?",
+   "forms": "isst, aß, hat gegessen"
+  },
+  {
+   "de": "trinken",
+   "en": "to drink",
+   "pos": "verb",
+   "ex": "Ich trinke einen Tee.",
+   "ex_en": "I'm drinking a tea.",
+   "forms": "trinkt, trank, hat getrunken"
+  },
+  {
+   "de": "kaufen",
+   "en": "to buy",
+   "pos": "verb",
+   "ex": "Wir kaufen einen Kuchen.",
+   "ex_en": "We're buying a cake.",
+   "forms": "kauft, kaufte, hat gekauft"
+  },
+  {
+   "de": "brauchen",
+   "en": "to need",
+   "pos": "verb",
+   "ex": "Brauchst du Milch?",
+   "ex_en": "Do you need milk?",
+   "forms": "braucht, brauchte, hat gebraucht"
+  },
+  {
+   "de": "nehmen",
+   "en": "to take; to have (when ordering) (du nimmst, er nimmt)",
+   "pos": "verb",
+   "ex": "Ich nehme den Fisch.",
+   "ex_en": "I'll have the fish.",
+   "forms": "nimmt, nahm, hat genommen"
+  },
+  {
+   "de": "kosten",
+   "en": "to cost",
+   "pos": "verb",
+   "ex": "Was kostet der Käse?",
+   "ex_en": "How much is the cheese?",
+   "forms": "kostet, kostete, hat gekostet"
+  },
+  {
+   "de": "möchten",
+   "en": "would like (ich/er möchte; past is expressed with wollen)",
+   "pos": "verb",
+   "ex": "Ich möchte ein Glas Wasser.",
+   "ex_en": "I'd like a glass of water.",
+   "forms": "möchte, wollte, hat gewollt"
+  },
+  {
+   "de": "mögen",
+   "en": "to like (ich mag, du magst, er mag)",
+   "pos": "verb",
+   "ex": "Ich mag keinen Käse.",
+   "ex_en": "I don't like cheese.",
+   "forms": "mag, mochte, hat gemocht"
+  },
+  {
+   "de": "bezahlen",
+   "en": "to pay",
+   "pos": "verb",
+   "ex": "Ich möchte bitte bezahlen.",
+   "ex_en": "I'd like to pay, please.",
+   "forms": "bezahlt, bezahlte, hat bezahlt"
+  },
+  {
+   "de": "Ich hätte gern …",
+   "en": "I'd like … (polite, when ordering or shopping)",
+   "pos": "phrase",
+   "ex": "Ich hätte gern ein Kilo Tomaten.",
+   "ex_en": "I'd like a kilo of tomatoes."
+  },
+  {
+   "de": "Zusammen oder getrennt?",
+   "en": "Together or separately? (paying in a café)",
+   "pos": "phrase",
+   "ex": "Zusammen oder getrennt? — Zusammen, bitte.",
+   "ex_en": "Together or separately? — Together, please."
+  },
+  {
+   "de": "Das macht …",
+   "en": "That comes to … (the total)",
+   "pos": "phrase",
+   "ex": "Das macht zwölf Euro.",
+   "ex_en": "That's twelve euros."
+  },
+  {
+   "de": "Guten Appetit!",
+   "en": "Enjoy your meal!",
+   "pos": "phrase",
+   "ex": "Guten Appetit! — Danke, gleichfalls!",
+   "ex_en": "Enjoy your meal! — Thanks, you too!"
+  },
+  {
+   "de": "lecker",
+   "en": "tasty, delicious",
+   "pos": "adj",
+   "ex": "Die Suppe ist lecker!",
+   "ex_en": "The soup is delicious!"
+  },
+  {
+   "de": "frisch",
+   "en": "fresh",
+   "pos": "adj",
+   "ex": "Sind die Brötchen frisch?",
+   "ex_en": "Are the rolls fresh?"
+  },
+  {
+   "de": "das Geld",
+   "en": "money",
+   "pos": "noun",
+   "ex": "Ich möchte einen Kaffee, aber ich habe kein Geld.",
+   "ex_en": "I'd like a coffee, but I have no money.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "viel",
+   "en": "much, a lot of (in the plural: many)",
+   "pos": "adj",
+   "ex": "Ich trinke viel Wasser.",
+   "ex_en": "I drink a lot of water."
+  },
+  {
+   "de": "wenig",
+   "en": "little, not much (in the plural: few)",
+   "pos": "adj",
+   "ex": "Ich esse wenig Fleisch.",
+   "ex_en": "I don't eat much meat."
+  },
+  {
+   "de": "geben",
+   "en": "to give; with es and the accusative: there is, there are",
+   "pos": "verb",
+   "ex": "Gibt es hier einen Supermarkt?",
+   "ex_en": "Is there a supermarket here?",
+   "forms": "gibt, gab, hat gegeben"
+  },
+  {
+   "de": "ohne (+ Akk.)",
+   "en": "without",
+   "pos": "prep",
+   "ex": "Ich trinke Kaffee ohne Milch.",
+   "ex_en": "I drink coffee without milk."
+  },
+  {
+   "de": "alles",
+   "en": "everything",
+   "pos": "pron",
+   "ex": "Nein danke, das ist alles.",
+   "ex_en": "No thanks, that's everything."
+  },
+  {
+   "de": "der Hunger",
+   "en": "hunger; Hunger haben = to be hungry",
+   "pos": "noun",
+   "ex": "Ich habe Hunger.",
+   "ex_en": "I'm hungry.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Durst",
+   "en": "thirst; Durst haben = to be thirsty",
+   "pos": "noun",
+   "ex": "Hast du Durst?",
+   "ex_en": "Are you thirsty?",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Getränk",
+   "en": "drink",
+   "pos": "noun",
+   "ex": "Das Getränk kostet drei Euro.",
+   "ex_en": "The drink costs three euros.",
+   "plural": "die Getränke"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "akkusativ-artikel",
+   "title": "Der Akkusativ: den, einen, keinen",
+   "explain": "The **subject** (who does something) is in the **nominative**; the **direct object** (what the action is done to) is usually in the **accusative** (*Akkusativ*).\n\n*Der Mann **kauft** den Kuchen.* — *Der Mann* does the buying (nominative); *den Kuchen* is what gets bought (accusative).\n\n**The good news: only the masculine changes.** Feminine, neuter and plural look exactly like the nominative.\n\n| | masculine | feminine | neuter | plural |\n|---|---|---|---|---|\n| nominative | **der / ein / kein** Apfel | die / eine / keine Banane | das / ein / kein Ei | die / – / keine Eier |\n| accusative | **den / einen / keinen** Apfel | die / eine / keine Banane | das / ein / kein Ei | die / – / keine Eier |\n\nThe same goes for possessives: *mein Kaffee → Ich trinke mein**en** Kaffee.*\n\n**Verbs that take an accusative object** (the ones in this unit): *haben, nehmen, kaufen, brauchen, essen, trinken, möchten, mögen*, and the phrase ***es gibt*** (*there is / there are*): *Heute gibt es **einen** Kuchen.*\n\n- Ich nehme **einen** Kaffee. — I'll have a coffee.\n- Wir brauchen **keinen** Zucker. — We don't need any sugar.\n- Er kauft **den** Käse und **die** Butter. — He's buying the cheese and the butter.\n\n**How to build it:** find the verb → the subject (who?) → the object (what?) → if it's masculine, use **den / einen / keinen**.\n\n**Word order is freer than in English.** Because *den* marks the object, German can put it first for emphasis: ***Den** Fisch nehme ich.* — *The fish is what I'll have.* The verb is still in position 2.\n\n**Pitfalls:**\n\n1. *sein* never takes an accusative: *Das ist **ein** Apfel* (nominative), but *Ich esse **einen** Apfel*.\n2. Don't change the feminine or neuter: ~~einen Banane~~, ~~einen Ei~~ are wrong.\n3. Check the gender first: *der Käse* → *den Käse*, but *die Milch* → *die Milch*.\n\n### Verbs that change their vowel\n\nSome common verbs change the stem vowel, but **only in the *du* and *er/sie/es* forms**. The endings stay regular.\n\n| | e → i | e → ie | a → ä |\n|---|---|---|---|\n| infinitive | essen, nehmen, geben | sehen, lesen | fahren, schlafen |\n| ich | esse, nehme, gebe | sehe, lese | fahre, schlafe |\n| du | **isst, nimmst, gibst** | **siehst, liest** | **fährst, schläfst** |\n| er / sie / es | **isst, nimmt, gibt** | **sieht, liest** | **fährt, schläft** |\n| wir, ihr, sie / Sie | regular: *wir essen, ihr nehmt* | *wir sehen, ihr lest* | *wir fahren, ihr schlaft* |\n\nYou'll also meet *helfen* (*er hilft*), *treffen* (*er trifft*), *tragen* (*er trägt*) and *laufen* (*er läuft*). In the word lists, a verb's first form is its *er* form.\n\n- Was **nimmst** du? — Ich nehme einen Tee. — What are you having? — I'll have a tea.\n\n**Pitfall:** ~~du esst~~, ~~er nehmt~~. Note that *nehmen* changes its spelling too: *du **nimmst**, er **nimmt***.\n\n### No article at all\n\nSometimes German uses **no article**, and it's not always where English leaves it out:\n\n- **things you can't count, or plurals in general:** *Ich esse **Fleisch**. Ich kaufe **Äpfel**.*\n- **jobs and nationalities after *sein*:** *Er ist **Lehrer**.* (He's **a** teacher.) *Ich bin **Österreicher**.*\n- **languages:** *Ich lerne **Deutsch**.*\n\nThe negative of \"no article\" is *kein*: *Ich esse **kein** Fleisch.*\n\n**Pitfall:** English needs *a* with jobs; German doesn't: ~~Er ist ein Lehrer~~ → *Er ist Lehrer*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich nehme ___ Kaffee. (ein)",
+     "answers": [
+      "einen"
+     ],
+     "en": "I'll have a coffee."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er isst ___ Apfel. (ein)",
+     "answers": [
+      "einen"
+     ],
+     "en": "He's eating an apple."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich nehme ___ Suppe. (eine)",
+     "answers": [
+      "eine"
+     ],
+     "en": "I'll have a soup."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir kaufen ___ Brot. (ein)",
+     "answers": [
+      "ein"
+     ],
+     "en": "We're buying a loaf of bread."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir haben ___ Zucker. (kein)",
+     "answers": [
+      "keinen"
+     ],
+     "en": "We haven't got any sugar."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie trinkt ___ Tee. (kein)",
+     "answers": [
+      "keinen"
+     ],
+     "en": "She doesn't drink tea."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich kaufe ___ Käse und ___ Milch. (der, die)",
+     "answers": [
+      "den | die"
+     ],
+     "en": "I'm buying the cheese and the milk."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wo ist ___ Salat? (der)",
+     "answers": [
+      "der"
+     ],
+     "en": "Where's the salad?",
+     "hint": "Is it the subject or the object?"
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich möchte ___ Wein.",
+     "options": [
+      "ein",
+      "einen",
+      "eine"
+     ],
+     "answer": 1,
+     "explain": "*der Wein* is masculine, and it's the object of *möchte* → *einen*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wir brauchen ___ Butter.",
+     "options": [
+      "keinen",
+      "keine",
+      "kein"
+     ],
+     "answer": 1,
+     "explain": "*die Butter* is feminine, and feminine doesn't change in the accusative → *keine*."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ Kuchen ist lecker.",
+     "options": [
+      "Der",
+      "Den",
+      "Einen"
+     ],
+     "answer": 0,
+     "explain": "*Kuchen* is the subject here (what is tasty?), so it stays nominative: *der*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace 'einen' with 'keinen': Er isst einen Apfel.",
+     "answers": [
+      "Er isst keinen Apfel."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Start with the object: Ich trinke den Saft.",
+     "answers": [
+      "Den Saft trinke ich."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "?",
+      "einen",
+      "Nimmst",
+      "du",
+      "Tee"
+     ],
+     "answers": [
+      "Nimmst du einen Tee?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I'm buying a cake.",
+     "answers": [
+      "Ich kaufe einen Kuchen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We don't need any rice.",
+     "answers": [
+      "Wir brauchen keinen Reis."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Was ___ du? (nehmen)",
+     "answers": [
+      "nimmst"
+     ],
+     "en": "What are you having?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Anna ___ einen Apfel. (essen)",
+     "answers": [
+      "isst"
+     ],
+     "en": "Anna is eating an apple."
+    },
+    {
+     "type": "choice",
+     "prompt": "Paul ___ nach Wien.",
+     "options": [
+      "fahrt",
+      "fährt",
+      "fahren"
+     ],
+     "answer": 1,
+     "explain": "*fahren* changes **a → ä** in the *er* form: *er* **fährt**."
+    },
+    {
+     "type": "transform",
+     "prompt": "Change it to sie (she): Ich lese das Buch.",
+     "answers": [
+      "Sie liest das Buch."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Was ist Maria von Beruf? Sie ist ___.",
+     "options": [
+      "Lehrerin",
+      "eine Lehrerin",
+      "die Lehrerin"
+     ],
+     "answer": 0,
+     "explain": "Jobs after *sein* normally take **no article**: *Sie ist Lehrerin.*"
+    },
+    {
+     "type": "translate",
+     "prompt": "I don't eat meat.",
+     "answers": [
+      "Ich esse kein Fleisch."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "He is a student.",
+     "answers": [
+      "Er ist Student.",
+      "Er ist Schüler."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moechten-mengenangaben",
+   "title": "möchte(n) und Mengenangaben",
+   "explain": "### möchte(n): the polite way to want something\n\n***möchte*** means *would like*. It's the normal, polite word for ordering and shopping. (*Ich will …* = *I want …* sounds demanding in a café.)\n\n| | möchten |\n|---|---|\n| ich | **möchte** |\n| du | **möchtest** |\n| er / sie / es | **möchte** ⚠ |\n| wir | **möchten** |\n| ihr | **möchtet** |\n| sie / Sie | **möchten** |\n\n⚠ *ich* and *er/sie/es* are the same: no *-t*: *Er **möchte** einen Saft.*\n\n*möchte* + a noun takes the **accusative** (unit 5.1): *Ich möchte **einen** Kaffee.* It can also take a second verb, which goes to the **end** of the sentence in the infinitive: *Ich möchte **bezahlen**.* *Was möchten Sie **trinken**?* (You'll practise this pattern a lot with *können* and *wollen* in unit 7.)\n\nAnother polite formula: ***Ich hätte gern*** *ein Glas Wasser.* — *I'd like a glass of water.*\n\n### Quantities (Mengenangaben)\n\nGerman puts the quantity **directly in front of** the noun: **no** word for *of*.\n\n| | |\n|---|---|\n| ein Kilo Äpfel | a kilo of apples |\n| 200 Gramm Käse | 200 grams of cheese |\n| ein Liter Milch | a litre of milk |\n| eine Flasche Wasser | a bottle of water |\n| ein Glas Wein | a glass of wine |\n| eine Tasse Kaffee | a cup of coffee |\n| ein Stück Kuchen | a piece of cake |\n| eine Packung Nudeln | a packet of pasta |\n\n**After a number, masculine and neuter measures stay singular**: *zwei **Kilo**, drei **Liter**, 500 **Gramm**, zwei **Stück** Kuchen, fünf **Euro***. **Feminine ones go plural**: *zwei **Flaschen**, drei **Tassen**, zwei **Packungen***. *Glas* can go either way when ordering (*zwei Glas / zwei Gläser Wein*).\n\n**Asking the price:** the verb agrees with the thing: *Was **kostet** der Käse?* but *Was **kosten** die Tomaten?*\n\n- Ich **möchte** zwei Kilo Kartoffeln. — I'd like two kilos of potatoes.\n- **Möchtest** du eine Tasse Tee? — Would you like a cup of tea?\n- Wir **möchten** bitte bezahlen. — We'd like to pay, please.\n\n**Pitfalls:** ~~eine Flasche von Wasser~~ (no *von*!), ~~er möchtet~~, and ~~zwei Kilos Äpfel~~ when shopping.\n\n### etwas, nichts, alles, mehr\n\nYou'll hear these small words in every shop and café:\n\n| | | |\n|---|---|---|\n| **etwas** | something, anything | Möchten Sie **etwas** trinken? — Would you like something to drink? |\n| **nichts** | nothing | Ich esse jetzt **nichts**. — I'm not eating anything now. |\n| **alles** | everything | Das ist **alles**. — That's everything. |\n| **noch mehr** | some more | Möchten Sie **noch mehr**? — Would you like some more? |\n| **kein … mehr** | no more, none left | Ich habe **keine** Milch **mehr**. — I have no milk left. |\n\n***Sonst noch etwas?*** (Anything else?) is what the person serving you will ask.\n\n**Pitfall:** *nichts* is already negative, so don't add another negative: ~~Ich esse nicht nichts~~. And *nicht* (not) is not *nichts* (nothing): *Ich esse **nichts*** means you eat nothing at all.\n\n### mögen: saying what you like\n\n***möchte*** comes from the verb ***mögen*** (*to like*). Use it with a noun for what you like in general:\n\n| ich mag | du magst | er / sie / es mag | wir mögen | ihr mögt | sie / Sie mögen |\n|---|---|---|---|---|---|\n\n- Ich **mag** Käse. — I like cheese.\n- **Magst** du Fisch? — Nein, ich mag **keinen** Fisch. — Do you like fish? — No, I don't like fish.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich ___ einen Tee, bitte.",
+     "answers": [
+      "möchte"
+     ],
+     "en": "I'd like a tea, please."
+    },
+    {
+     "type": "gap",
+     "prompt": "Was ___ du?",
+     "answers": [
+      "möchtest"
+     ],
+     "en": "What would you like?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Er ___ ein Stück Kuchen.",
+     "answers": [
+      "möchte"
+     ],
+     "en": "He'd like a piece of cake."
+    },
+    {
+     "type": "gap",
+     "prompt": "Was ___ ihr trinken?",
+     "answers": [
+      "möchtet"
+     ],
+     "en": "What would you (all) like to drink?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich hätte gern eine ___ Wasser. (bottle)",
+     "answers": [
+      "Flasche"
+     ],
+     "en": "I'd like a bottle of water."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich brauche drei ___ Wein. (bottle)",
+     "answers": [
+      "Flaschen"
+     ],
+     "en": "I need three bottles of wine."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir brauchen zwei ___ Milch. (litre)",
+     "answers": [
+      "Liter"
+     ],
+     "en": "We need two litres of milk."
+    },
+    {
+     "type": "gap",
+     "prompt": "500 ___ Käse, bitte. (gram)",
+     "answers": [
+      "Gramm"
+     ],
+     "en": "500 grams of cheese, please."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er ___ einen Saft.",
+     "options": [
+      "möchtet",
+      "möchte",
+      "möchtest"
+     ],
+     "answer": 1,
+     "explain": "*er/sie/es möchte*: the same form as *ich*, without *-t*."
+    },
+    {
+     "type": "choice",
+     "prompt": "two kilos of apples",
+     "options": [
+      "zwei Kilos von Äpfeln",
+      "zwei Kilo Äpfel",
+      "zwei Kilo Apfel"
+     ],
+     "answer": 1,
+     "explain": "No *von*, the measure stays singular after a number (*Kilo*), and the apples are plural (*Äpfel*)."
+    },
+    {
+     "type": "choice",
+     "prompt": "You're ordering in a café. What's the polite way?",
+     "options": [
+      "Ich will einen Kaffee.",
+      "Ich möchte einen Kaffee, bitte.",
+      "Kaffee!"
+     ],
+     "answer": 1,
+     "explain": "*Ich will* sounds demanding; *ich möchte* or *ich hätte gern* is polite."
+    },
+    {
+     "type": "choice",
+     "prompt": "Was ___ die Tomaten?",
+     "options": [
+      "kostet",
+      "kosten",
+      "kostest"
+     ],
+     "answer": 1,
+     "explain": "*die Tomaten* is plural → *kosten*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it polite with 'möchte': Ich nehme einen Salat.",
+     "answers": [
+      "Ich möchte einen Salat."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Change 'eine' to 'drei': Ich möchte eine Tasse Tee.",
+     "answers": [
+      "Ich möchte drei Tassen Tee."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I'd like a glass of water, please.",
+     "answers": [
+      "Ich möchte ein Glas Wasser, bitte.",
+      "Ich möchte bitte ein Glas Wasser.",
+      "Ich hätte gern ein Glas Wasser, bitte.",
+      "Ich hätte gern ein Glas Wasser.",
+      "Ich möchte ein Glas Wasser.",
+      "Ein Glas Wasser, bitte."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Would you like a coffee? (informal)",
+     "answers": [
+      "Möchtest du einen Kaffee?",
+      "Möchtet ihr einen Kaffee?"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Möchten Sie ___ trinken? – Ja, einen Tee, bitte.",
+     "answers": [
+      "etwas"
+     ],
+     "en": "Would you like something to drink? – Yes, a tea, please."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe keinen Hunger. Ich esse ___.",
+     "answers": [
+      "nichts"
+     ],
+     "en": "I'm not hungry. I'm not eating anything."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wir haben keine Milch ___.",
+     "options": [
+      "noch",
+      "mehr",
+      "nichts"
+     ],
+     "answer": 1,
+     "explain": "*kein … mehr* means *no more, none left*: *keine Milch* **mehr**."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ du Fisch? – Nein, ich mag keinen Fisch.",
+     "answers": [
+      "Magst"
+     ],
+     "en": "Do you like fish? – No, I don't like fish."
+    },
+    {
+     "type": "translate",
+     "prompt": "We'd like to pay, please.",
+     "answers": [
+      "Wir möchten bitte bezahlen.",
+      "Wir möchten bezahlen, bitte.",
+      "Wir möchten gern bezahlen.",
+      "Wir möchten gerne bezahlen.",
+      "Wir würden gern bezahlen.",
+      "Wir würden gerne bezahlen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Kaffee",
+      "Ich",
+      "einen",
+      "möchte",
+      ",",
+      "bitte",
+      "."
+     ],
+     "answers": [
+      "Ich möchte einen Kaffee, bitte.",
+      "Ich möchte bitte einen Kaffee."
+     ]
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Im Café",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Kellnerin",
+    "de": "Guten Tag! Was möchten Sie trinken?",
+    "en": "Hello! What would you like to drink?"
+   },
+   {
+    "who": "Max",
+    "de": "Ich möchte einen Kaffee, bitte.",
+    "en": "I'd like a coffee, please."
+   },
+   {
+    "who": "Lea",
+    "de": "Und ich nehme einen Tee mit Milch.",
+    "en": "And I'll have a tea with milk."
+   },
+   {
+    "who": "Kellnerin",
+    "de": "Möchten Sie auch etwas essen?",
+    "en": "Would you like something to eat too?"
+   },
+   {
+    "who": "Lea",
+    "de": "Ja, ich hätte gern ein Stück Kuchen. Haben Sie Apfelkuchen?",
+    "en": "Yes, I'd like a piece of cake. Do you have apple cake?"
+   },
+   {
+    "who": "Kellnerin",
+    "de": "Nein, heute haben wir leider keinen Apfelkuchen. Aber der Schokoladenkuchen ist sehr lecker.",
+    "en": "No, unfortunately we don't have apple cake today. But the chocolate cake is very good."
+   },
+   {
+    "who": "Lea",
+    "de": "Gut, dann nehme ich den Schokoladenkuchen.",
+    "en": "OK, then I'll have the chocolate cake."
+   },
+   {
+    "who": "Max",
+    "de": "Ich esse keinen Kuchen. Ich möchte eine Suppe.",
+    "en": "I don't eat cake. I'd like a soup."
+   },
+   {
+    "who": "Kellnerin",
+    "de": "Die Tomatensuppe? Gern.",
+    "en": "The tomato soup? Certainly."
+   },
+   {
+    "who": "Max",
+    "de": "Entschuldigung, wir möchten bitte bezahlen.",
+    "en": "Excuse me, we'd like to pay, please."
+   },
+   {
+    "who": "Kellnerin",
+    "de": "Zusammen oder getrennt?",
+    "en": "Together or separately?"
+   },
+   {
+    "who": "Max",
+    "de": "Zusammen, bitte.",
+    "en": "Together, please."
+   },
+   {
+    "who": "Kellnerin",
+    "de": "Ein Kaffee, ein Tee, ein Kuchen und eine Suppe. Das macht 16,80 Euro.",
+    "en": "A coffee, a tea, a cake and a soup. That's 16.80 euros."
+   },
+   {
+    "who": "Max",
+    "de": "Hier sind 18 Euro. Stimmt so.",
+    "en": "Here's 18 euros. Keep the change."
+   },
+   {
+    "who": "Kellnerin",
+    "de": "Vielen Dank! Einen schönen Tag noch!",
+    "en": "Thank you very much! Have a nice day!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was trinkt Max?",
+    "options": [
+     "einen Tee",
+     "einen Kaffee",
+     "ein Wasser"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum nimmt Lea den Schokoladenkuchen?",
+    "options": [
+     "Sie mag keinen Apfelkuchen.",
+     "Es gibt heute keinen Apfelkuchen.",
+     "Der Schokoladenkuchen ist billig."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was isst Max?",
+    "options": [
+     "einen Kuchen",
+     "eine Suppe",
+     "nichts"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Max und Lea bezahlen …",
+    "options": [
+     "zusammen",
+     "getrennt"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Das macht ___ Euro.",
+    "answers": [
+     "16,80",
+     "16.80",
+     "sechzehn achtzig"
+    ]
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "Long and short vowels",
+  "explain": "Every German vowel comes in a **long** and a **short** version, and the difference changes meaning: *Miete* (rent) vs *Mitte* (middle), *Ofen* (oven) vs *offen* (open). Long vowels are held about twice as long and are **tense and pure**; short vowels are quick and a bit more **open**: short *i* is like English *bit*, short *o* like British *pot*, short *u* like *put*.\n\n**The spelling tells you which it is:**\n\n| long | short |\n|---|---|\n| vowel + **h**: *Sohn, Uhr, nehmen* | vowel + **double consonant**: *Butter, Kaffee, essen, Mitte* |\n| **double vowel**: *Tee, Kaffee, Boot* | vowel + **two or more consonants**: *Milch, Wurst, Saft* (usually) |\n| **ie**: *Miete, Bier, sieben* | **ck** and **tz**: *lecker, jetzt* |\n| vowel + **one consonant**: *Käse, Tomate, Brot* (usually) | |\n\nSo **one consonant after a vowel** usually means long, **two** means short. Before **ß** the vowel is long (*Straße*); before **ss** it's short (*Wasser, essen*).\n\n**The English-speaker trap:** English turns long vowels into glides (*say* = /seɪ/, *go* = /goʊ/), and makes short unstressed vowels into *uh*. In German, keep long vowels **steady from start to finish**, like a held note, and keep short vowels **clear**. Also, length is not stress: *Kaffee* has a short *a* but (in Germany) stress on the first syllable and a long *ee* at the end.\n\nPractise the minimal pairs below: say each pair slowly, exaggerating the difference, then at normal speed.",
+  "items": [
+   {
+    "de": "Miete – Mitte",
+    "en": "rent – middle"
+   },
+   {
+    "de": "Ofen – offen",
+    "en": "oven – open"
+   },
+   {
+    "de": "Staat – Stadt",
+    "en": "state – city"
+   },
+   {
+    "de": "Beet – Bett",
+    "en": "flowerbed – bed"
+   },
+   {
+    "de": "Hüte – Hütte",
+    "en": "hats – hut"
+   },
+   {
+    "de": "Tee",
+    "en": "tea"
+   },
+   {
+    "de": "Käse",
+    "en": "cheese"
+   },
+   {
+    "de": "Brot",
+    "en": "bread"
+   },
+   {
+    "de": "Bier",
+    "en": "beer"
+   },
+   {
+    "de": "Butter",
+    "en": "butter"
+   },
+   {
+    "de": "Milch",
+    "en": "milk"
+   },
+   {
+    "de": "essen",
+    "en": "to eat"
+   },
+   {
+    "de": "Wasser",
+    "en": "water"
+   },
+   {
+    "de": "Ich esse Brot mit Butter und Käse.",
+    "en": "I eat bread with butter and cheese."
+   },
+   {
+    "de": "Einen Tee und ein Wasser, bitte.",
+    "en": "A tea and a water, please."
+   }
+  ]
+ },
+ "speak": {
+  "title": "Auf dem Markt",
+  "setting_en": "It's Saturday morning at the farmers' market. You want to buy fruit, vegetables and cheese for the weekend.",
+  "role": "Herr Bauer, about 55, a friendly market trader, uses 'Sie'. Speaks in short, clear A1 sentences, names prices in euros, asks 'Sonst noch etwas?' after each item, and gives the total at the end.",
+  "goals": [
+   "Ask for something by the kilo (Ich hätte gern …)",
+   "Ask for something in grams (Ich möchte …)",
+   "Ask how much something costs",
+   "Say you don't need something (Ich brauche keinen …)",
+   "Say that's everything (Das ist alles)",
+   "Ask what it all comes to (Wie viel macht das?)"
+  ],
+  "opener": "Guten Morgen! Was möchten Sie?",
+  "useful": [
+   "Ich hätte gern ein Kilo Äpfel.",
+   "Ich möchte 200 Gramm Käse, bitte.",
+   "Was kostet der Käse?",
+   "Was kosten die Tomaten?",
+   "Nein, danke. Ich brauche keinen Salat.",
+   "Das ist alles, danke.",
+   "Wie viel macht das?",
+   "Auf Wiedersehen!"
+  ],
+  "lines": [
+   {
+    "de": "Ich hätte gern ein Kilo Äpfel.",
+    "en": "I'd like a kilo of apples.",
+    "frame": "Ich hätte gern …"
+   },
+   {
+    "de": "Ich möchte 200 Gramm Käse, bitte.",
+    "en": "I'd like 200 grams of cheese, please.",
+    "frame": "Ich möchte …, bitte."
+   },
+   {
+    "de": "Was kostet der Käse?",
+    "en": "How much is the cheese?",
+    "frame": "Was kostet …?"
+   },
+   {
+    "de": "Was kosten die Tomaten?",
+    "en": "How much are the tomatoes?"
+   },
+   {
+    "de": "Nein danke, ich brauche keinen Salat.",
+    "en": "No thanks, I don't need any lettuce."
+   },
+   {
+    "de": "Das ist alles, danke.",
+    "en": "That's everything, thanks."
+   },
+   {
+    "de": "Wie viel macht das?",
+    "en": "How much is that altogether?"
+   },
+   {
+    "de": "Auf Wiedersehen!",
+    "en": "Goodbye!"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Friends are coming for dinner tonight. Write a message to your flatmate: what you're cooking, what you need (with quantities), what you haven't got, and ask him/her to go shopping.",
+  "task_de": "Heute Abend kommen Freunde zum Essen. Schreiben Sie Ihrer Mitbewohnerin / Ihrem Mitbewohner eine Nachricht.",
+  "points": [
+   "Wer kommt?",
+   "Was kochen Sie?",
+   "Was brauchen Sie? (Mengen)",
+   "Was haben Sie nicht? (kein …)",
+   "Bitte um Einkauf: Kaufst du bitte …?"
+  ],
+  "min_words": 30
+ },
+ "real": [
+  {
+   "title": "Eine Pizza bitte!",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/eine-pizza-bitte/l-37279261",
+   "minutes": 15,
+   "task": "Watch how Nico orders and listen for the accusative after nehmen/möchten (einen Kaffee, eine Pizza); do the lesson's exercises."
+  },
+  {
+   "title": "Lebensmittel",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/lebensmittel/l-37597045",
+   "minutes": 15,
+   "task": "Watch and note the food words with articles; do the exercises on nicht/kein, then write 3 sentences about what you have and don't have in your fridge (Ich habe keinen Käse)."
+  },
+  {
+   "title": "At the Bakery in Slow German | Super Easy German 271",
+   "source": "Super Easy German (Easy German)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=1bFgK6wtuNY",
+   "minutes": 15,
+   "task": "Watch with German subtitles and write down how customers order (Ich möchte …, Ich hätte gern …) and quantity phrases (zwei Brötchen, ein Stück); then role-play a bakery order aloud."
+  }
+ ]
+}

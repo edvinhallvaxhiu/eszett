@@ -1,0 +1,1130 @@
+{
+ "id": "a1-11",
+ "level": "A1",
+ "title": "Kleidung und Wetter",
+ "title_en": "Clothes and weather",
+ "can_do": [
+  "Name clothes and colours and say what you like wearing",
+  "Describe clothes and the weather with adjectives",
+  "Ask which item someone means and point things out (welcher? dieser)",
+  "Buy clothes: ask about size and colour, try things on, talk about fit and price",
+  "Talk about the seasons and the weather"
+ ],
+ "words": [
+  {
+   "de": "die Kleidung",
+   "en": "clothes, clothing",
+   "pos": "noun",
+   "ex": "Die Kleidung hier ist sehr teuer.",
+   "ex_en": "The clothes here are very expensive.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Hose",
+   "en": "trousers, pants",
+   "pos": "noun",
+   "ex": "Die Hose ist zu lang.",
+   "ex_en": "The trousers are too long.",
+   "plural": "die Hosen"
+  },
+  {
+   "de": "die Jeans",
+   "en": "jeans",
+   "pos": "noun",
+   "ex": "Ich trage gern Jeans.",
+   "ex_en": "I like wearing jeans.",
+   "plural": "die Jeans"
+  },
+  {
+   "de": "das Hemd",
+   "en": "shirt",
+   "pos": "noun",
+   "ex": "Das Hemd ist weiß.",
+   "ex_en": "The shirt is white.",
+   "plural": "die Hemden"
+  },
+  {
+   "de": "die Bluse",
+   "en": "blouse",
+   "pos": "noun",
+   "ex": "Die Bluse ist sehr schön.",
+   "ex_en": "The blouse is very pretty.",
+   "plural": "die Blusen"
+  },
+  {
+   "de": "das T-Shirt",
+   "en": "T-shirt",
+   "pos": "noun",
+   "ex": "Im Sommer trage ich nur T-Shirts.",
+   "ex_en": "In summer I only wear T-shirts.",
+   "plural": "die T-Shirts"
+  },
+  {
+   "de": "der Pullover",
+   "en": "jumper, sweater",
+   "pos": "noun",
+   "ex": "Der Pullover ist schön warm.",
+   "ex_en": "The jumper is nice and warm.",
+   "plural": "die Pullover"
+  },
+  {
+   "de": "die Jacke",
+   "en": "jacket",
+   "pos": "noun",
+   "ex": "Nimm eine Jacke mit, es ist kalt!",
+   "ex_en": "Take a jacket, it's cold!",
+   "plural": "die Jacken"
+  },
+  {
+   "de": "der Mantel",
+   "en": "coat",
+   "pos": "noun",
+   "ex": "Der Mantel kostet 150 Euro.",
+   "ex_en": "The coat costs 150 euros.",
+   "plural": "die Mäntel"
+  },
+  {
+   "de": "das Kleid",
+   "en": "dress",
+   "pos": "noun",
+   "ex": "Das Kleid ist zu kurz.",
+   "ex_en": "The dress is too short.",
+   "plural": "die Kleider"
+  },
+  {
+   "de": "der Rock",
+   "en": "skirt",
+   "pos": "noun",
+   "ex": "Wie findest du den Rock?",
+   "ex_en": "What do you think of the skirt?",
+   "plural": "die Röcke"
+  },
+  {
+   "de": "der Schuh",
+   "en": "shoe",
+   "pos": "noun",
+   "ex": "Die Schuhe sind sehr bequem.",
+   "ex_en": "The shoes are very comfortable.",
+   "plural": "die Schuhe"
+  },
+  {
+   "de": "die Mütze",
+   "en": "woolly hat, cap",
+   "pos": "noun",
+   "ex": "Im Winter trage ich eine Mütze.",
+   "ex_en": "In winter I wear a woolly hat.",
+   "plural": "die Mützen"
+  },
+  {
+   "de": "die Größe",
+   "en": "size",
+   "pos": "noun",
+   "ex": "Welche Größe haben Sie?",
+   "ex_en": "What size are you?",
+   "plural": "die Größen"
+  },
+  {
+   "de": "die Farbe",
+   "en": "colour",
+   "pos": "noun",
+   "ex": "Welche Farbe hat die Jacke?",
+   "ex_en": "What colour is the jacket?",
+   "plural": "die Farben"
+  },
+  {
+   "de": "rot",
+   "en": "red",
+   "pos": "adj",
+   "ex": "Die Tomaten sind rot.",
+   "ex_en": "The tomatoes are red."
+  },
+  {
+   "de": "blau",
+   "en": "blue",
+   "pos": "adj",
+   "ex": "Der Himmel ist heute blau.",
+   "ex_en": "The sky is blue today."
+  },
+  {
+   "de": "grün",
+   "en": "green",
+   "pos": "adj",
+   "ex": "Im Frühling ist alles grün.",
+   "ex_en": "In spring everything is green."
+  },
+  {
+   "de": "gelb",
+   "en": "yellow",
+   "pos": "adj",
+   "ex": "Die Bananen sind gelb.",
+   "ex_en": "The bananas are yellow."
+  },
+  {
+   "de": "schwarz",
+   "en": "black",
+   "pos": "adj",
+   "ex": "Meine Schuhe sind schwarz.",
+   "ex_en": "My shoes are black."
+  },
+  {
+   "de": "weiß",
+   "en": "white",
+   "pos": "adj",
+   "ex": "Im Winter ist alles weiß.",
+   "ex_en": "In winter everything is white."
+  },
+  {
+   "de": "braun",
+   "en": "brown",
+   "pos": "adj",
+   "ex": "Der Mantel ist braun.",
+   "ex_en": "The coat is brown."
+  },
+  {
+   "de": "eng",
+   "en": "tight, narrow",
+   "pos": "adj",
+   "ex": "Die Jeans ist zu eng.",
+   "ex_en": "The jeans are too tight."
+  },
+  {
+   "de": "weit",
+   "en": "loose, wide (clothes); far",
+   "pos": "adj",
+   "ex": "Der Pullover ist zu weit.",
+   "ex_en": "The jumper is too baggy."
+  },
+  {
+   "de": "kurz",
+   "en": "short",
+   "pos": "adj",
+   "ex": "Der Rock ist kurz.",
+   "ex_en": "The skirt is short."
+  },
+  {
+   "de": "lang",
+   "en": "long",
+   "pos": "adj",
+   "ex": "Die Hose ist zu lang.",
+   "ex_en": "The trousers are too long."
+  },
+  {
+   "de": "die Socke",
+   "en": "sock",
+   "pos": "noun",
+   "ex": "Die Socken sind schön warm.",
+   "ex_en": "The socks are nice and warm.",
+   "plural": "die Socken"
+  },
+  {
+   "de": "der Schal",
+   "en": "scarf",
+   "pos": "noun",
+   "ex": "Nimm einen Schal mit, es ist windig!",
+   "ex_en": "Take a scarf, it's windy!",
+   "plural": "die Schals"
+  },
+  {
+   "de": "zu",
+   "en": "too (+ adjective)",
+   "pos": "adv",
+   "ex": "Die Jacke ist zu teuer.",
+   "ex_en": "The jacket is too expensive."
+  },
+  {
+   "de": "tragen",
+   "en": "to wear; to carry",
+   "pos": "verb",
+   "ex": "Sie trägt heute einen Rock.",
+   "ex_en": "She's wearing a skirt today.",
+   "forms": "trägt, trug, hat getragen"
+  },
+  {
+   "de": "anprobieren",
+   "en": "to try on; separable",
+   "pos": "verb",
+   "ex": "Kann ich die Hose anprobieren?",
+   "ex_en": "Can I try the trousers on?",
+   "forms": "probiert an, probierte an, hat anprobiert"
+  },
+  {
+   "de": "passen + Dat.",
+   "en": "to fit (sb.)",
+   "pos": "verb",
+   "ex": "Die Jacke passt mir gut.",
+   "ex_en": "The jacket fits me well.",
+   "forms": "passt, passte, hat gepasst"
+  },
+  {
+   "de": "stehen + Dat.",
+   "en": "to suit (sb.)",
+   "pos": "verb",
+   "ex": "Rot steht dir gut!",
+   "ex_en": "Red suits you!",
+   "forms": "steht, stand, hat gestanden"
+  },
+  {
+   "de": "das Wetter",
+   "en": "weather",
+   "pos": "noun",
+   "ex": "Wie ist das Wetter heute?",
+   "ex_en": "What's the weather like today?",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Sonne",
+   "en": "sun",
+   "pos": "noun",
+   "ex": "Die Sonne scheint.",
+   "ex_en": "The sun is shining.",
+   "plural": "die Sonnen"
+  },
+  {
+   "de": "der Regen",
+   "en": "rain",
+   "pos": "noun",
+   "ex": "Der Regen hört nicht auf.",
+   "ex_en": "The rain won't stop.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Schnee",
+   "en": "snow",
+   "pos": "noun",
+   "ex": "Die Kinder spielen gern im Schnee.",
+   "ex_en": "The children love playing in the snow.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Wind",
+   "en": "wind",
+   "pos": "noun",
+   "ex": "Der Wind ist heute sehr stark.",
+   "ex_en": "The wind is very strong today.",
+   "plural": "die Winde"
+  },
+  {
+   "de": "der Grad",
+   "en": "degree (temperature)",
+   "pos": "noun",
+   "ex": "Es sind 25 Grad.",
+   "ex_en": "It's 25 degrees.",
+   "plural": "die Grade"
+  },
+  {
+   "de": "regnen",
+   "en": "to rain",
+   "pos": "verb",
+   "ex": "Es regnet schon wieder.",
+   "ex_en": "It's raining again.",
+   "forms": "regnet, regnete, hat geregnet"
+  },
+  {
+   "de": "schneien",
+   "en": "to snow",
+   "pos": "verb",
+   "ex": "Im Januar schneit es oft.",
+   "ex_en": "It often snows in January.",
+   "forms": "schneit, schneite, hat geschneit"
+  },
+  {
+   "de": "scheinen",
+   "en": "to shine",
+   "pos": "verb",
+   "ex": "Heute scheint die Sonne.",
+   "ex_en": "The sun is shining today.",
+   "forms": "scheint, schien, hat geschienen"
+  },
+  {
+   "de": "sonnig",
+   "en": "sunny",
+   "pos": "adj",
+   "ex": "Morgen ist es sonnig.",
+   "ex_en": "Tomorrow it'll be sunny."
+  },
+  {
+   "de": "warm",
+   "en": "warm",
+   "pos": "adj",
+   "ex": "Im Mai ist es schon warm.",
+   "ex_en": "In May it's already warm."
+  },
+  {
+   "de": "kalt",
+   "en": "cold",
+   "pos": "adj",
+   "ex": "Heute ist es sehr kalt.",
+   "ex_en": "It's very cold today."
+  },
+  {
+   "de": "heiß",
+   "en": "hot",
+   "pos": "adj",
+   "ex": "Im August ist es oft heiß.",
+   "ex_en": "In August it's often hot."
+  },
+  {
+   "de": "windig",
+   "en": "windy",
+   "pos": "adj",
+   "ex": "Am Meer ist es oft windig.",
+   "ex_en": "It's often windy by the sea."
+  },
+  {
+   "de": "der Frühling",
+   "en": "spring",
+   "pos": "noun",
+   "ex": "Im Frühling ist das Wetter oft schön.",
+   "ex_en": "In spring the weather is often nice.",
+   "plural": "die Frühlinge"
+  },
+  {
+   "de": "der Sommer",
+   "en": "summer",
+   "pos": "noun",
+   "ex": "Der Sommer ist meine Lieblingsjahreszeit.",
+   "ex_en": "Summer is my favourite season.",
+   "plural": "die Sommer"
+  },
+  {
+   "de": "der Herbst",
+   "en": "autumn, fall",
+   "pos": "noun",
+   "ex": "Im Herbst regnet es viel.",
+   "ex_en": "It rains a lot in autumn.",
+   "plural": "die Herbste"
+  },
+  {
+   "de": "der Winter",
+   "en": "winter",
+   "pos": "noun",
+   "ex": "Der Winter in Berlin ist kalt.",
+   "ex_en": "Winter in Berlin is cold.",
+   "plural": "die Winter"
+  },
+  {
+   "de": "die Jahreszeit",
+   "en": "season",
+   "pos": "noun",
+   "ex": "Welche Jahreszeit magst du am liebsten?",
+   "ex_en": "Which season do you like best?",
+   "plural": "die Jahreszeiten"
+  },
+  {
+   "de": "welcher, welche, welches",
+   "en": "which",
+   "pos": "pron",
+   "ex": "Welcher Pullover ist billig?",
+   "ex_en": "Which jumper is cheap?"
+  },
+  {
+   "de": "dieser, diese, dieses",
+   "en": "this, that (one)",
+   "pos": "pron",
+   "ex": "Dieser Mantel ist zu teuer.",
+   "ex_en": "This coat is too expensive."
+  },
+  {
+   "de": "der Laden",
+   "en": "shop",
+   "pos": "noun",
+   "ex": "Der Laden ist am Samstag offen.",
+   "ex_en": "The shop is open on Saturday.",
+   "plural": "die Läden"
+  },
+  {
+   "de": "andere",
+   "en": "other, different",
+   "pos": "pron",
+   "ex": "Haben Sie auch andere Farben?",
+   "ex_en": "Do you have other colours too?"
+  },
+  {
+   "de": "breit",
+   "en": "wide, broad",
+   "pos": "adj",
+   "ex": "Die Hose ist zu breit.",
+   "ex_en": "The trousers are too wide."
+  },
+  {
+   "de": "wunderbar",
+   "en": "wonderful",
+   "pos": "adj",
+   "ex": "Das Wetter ist wunderbar.",
+   "ex_en": "The weather is wonderful."
+  },
+  {
+   "de": "sich anziehen",
+   "en": "to get dressed; separable",
+   "pos": "verb",
+   "ex": "Es ist kalt. Ich ziehe mich warm an.",
+   "ex_en": "It's cold. I'm dressing warmly.",
+   "forms": "zieht sich an, zog sich an, hat sich angezogen"
+  },
+  {
+   "de": "aussehen",
+   "en": "to look (good, tired …); separable",
+   "pos": "verb",
+   "ex": "Du siehst gut aus.",
+   "ex_en": "You look good.",
+   "forms": "sieht aus, sah aus, hat ausgesehen"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "adjektive-praedikativ",
+   "title": "Adjektive prädikativ: Die Jacke ist schön.",
+   "explain": "When an adjective comes **after a verb** like *sein* or *finden*, it is called **predicative**, and in German it is wonderfully simple: it **never changes**. Masculine, feminine, plural – always the same form, just like in English.\n\n- *Der Rock **ist kurz**.* — The skirt is short.\n- *Die Schuhe **sind bequem**.* — The shoes are comfortable.\n- *Ich **finde** das Kleid **schön**.* — I think the dress is pretty.\n- *Heute **ist es kalt**.* — It's cold today.\n\n**Opposites** are a good way to learn them:\n\n| | | |\n|---|---|---|\n| lang ↔ kurz | eng ↔ weit | groß ↔ klein |\n| teuer ↔ billig | warm ↔ kalt | schön ↔ hässlich |\n\n**Making them stronger or weaker:**\n\n| | meaning | example |\n|---|---|---|\n| sehr | very | *Die Jacke ist **sehr** schön.* |\n| zu | too (a problem!) | *Die Jacke ist **zu** teuer.* |\n| ein bisschen | a bit | *Die Hose ist **ein bisschen** lang.* |\n| nicht so | not very | *Es ist **nicht so** warm.* |\n\n**The weather** uses *es* as a dummy subject: *Es ist sonnig / windig / heiß. Es regnet. Es schneit.* Temperatures: *Es sind 20 Grad.*\n\n**Colours** work the same way: *Das Hemd ist **blau**.* As nouns they are capitalised: *Haben Sie die Jacke auch **in Rot**?*\n\n**How to build it:** subject + *sein* (or *finden* + object) + adjective at the end. Nothing else to change.\n\n**Pitfalls:**\n- **zu ≠ sehr.** *Die Jacke ist **sehr** teuer* = it's very expensive (but maybe you buy it). *Die Jacke ist **zu** teuer* = too expensive, you won't buy it.\n- **Person, thing or weather?** *Mir ist kalt* (I feel cold, unit 10) – *Der Tee ist kalt* (the tea) – *Es ist kalt* (the weather). Never ~~Ich bin kalt~~.\n- Don't forget the *es*: ~~Heute ist kalt~~ → *Heute ist **es** kalt*.\n- *Before* a noun, adjectives do get endings (*eine rote Jacke*) – that comes at A2. For now, put them after the verb.\n\n### Building adjectives: un-, -los, -bar, hell-, dunkel-\n\n| | meaning | examples |\n|---|---|---|\n| **un-** | not | bekannt → **un**bekannt (unknown) |\n| **-los** | without | die Arbeit → arbeits**los** (unemployed) |\n| **-bar** | can be done | erreichen → erreich**bar** (can be reached) |\n| **hell-**, **dunkel-** | light, dark (colours, one word) | **hell**blau, **dunkel**blau |\n\n- Ich bin immer **erreichbar**. — You can always reach me.\n- Die Jacke ist **dunkelblau**. — The jacket is dark blue.\n\n**Seasons and weather** use *im* (unit 6): ***Im** Winter ist es kalt.* ***Im** Sommer ist es heiß.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Die Hose ist nicht kurz, sie ist ___.",
+     "answers": [
+      "lang"
+     ],
+     "en": "The trousers aren't short, they're long."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Schuhe sind nicht weit, sie sind ___.",
+     "answers": [
+      "eng"
+     ],
+     "en": "The shoes aren't loose, they're tight."
+    },
+    {
+     "type": "gap",
+     "prompt": "Im Winter ist es ___.",
+     "answers": [
+      "kalt"
+     ],
+     "en": "In winter it's cold."
+    },
+    {
+     "type": "gap",
+     "prompt": "Es ___ heute. Nimm eine Jacke mit! (regnen)",
+     "answers": [
+      "regnet"
+     ],
+     "en": "It's raining today. Take a jacket!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Mantel kostet 900 Euro. Er ist ___ teuer! Ich kaufe ihn nicht.",
+     "answers": [
+      "zu"
+     ],
+     "en": "The coat costs 900 euros. It's too expensive! I'm not buying it."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Sonne ___. Es ist ___ und sonnig.",
+     "answers": [
+      "scheint | warm",
+      "scheint | heiß"
+     ],
+     "en": "The sun is shining. It's warm and sunny."
+    },
+    {
+     "type": "choice",
+     "prompt": "The jacket is too big (you won't buy it).",
+     "options": [
+      "Die Jacke ist sehr groß.",
+      "Die Jacke ist zu groß.",
+      "Die Jacke ist große."
+     ],
+     "answer": 1,
+     "explain": "*zu* = too (a problem). After *ist*, the adjective has no ending."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Schuhe ___ bequem.",
+     "options": [
+      "ist",
+      "sind",
+      "bin"
+     ],
+     "answer": 1,
+     "explain": "*die Schuhe* is plural → *sind*. The adjective stays *bequem*."
+    },
+    {
+     "type": "choice",
+     "prompt": "How do you say 'It's hot today'?",
+     "options": [
+      "Ich bin heiß.",
+      "Heute ist es heiß.",
+      "Heute ist heiß."
+     ],
+     "answer": 1,
+     "explain": "Weather needs *es*, and after *heute* in position 1 the verb comes second: *Heute ist es heiß.*"
+    },
+    {
+     "type": "order",
+     "words": [
+      "Kleid",
+      "sehr",
+      "finde",
+      ".",
+      "das",
+      "Ich",
+      "schön"
+     ],
+     "answers": [
+      "Ich finde das Kleid sehr schön.",
+      "Das Kleid finde ich sehr schön."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "ist",
+      "Im",
+      "oft",
+      "windig",
+      ".",
+      "Herbst",
+      "es"
+     ],
+     "answers": [
+      "Im Herbst ist es oft windig.",
+      "Es ist im Herbst oft windig."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Say the opposite: Der Pullover ist billig.",
+     "answers": [
+      "Der Pullover ist teuer."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it plural: Das Hemd ist zu eng.",
+     "answers": [
+      "Die Hemden sind zu eng."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The shoes are black.",
+     "answers": [
+      "Die Schuhe sind schwarz."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "It's snowing and it's very cold.",
+     "answers": [
+      "Es schneit und es ist sehr kalt.",
+      "Es schneit und ist sehr kalt.",
+      "Es schneit, und es ist sehr kalt."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I find the trousers too expensive.",
+     "answers": [
+      "Ich finde die Hose zu teuer.",
+      "Die Hose finde ich zu teuer."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Hemd ist nicht hellblau, es ist ___.",
+     "answers": [
+      "dunkelblau"
+     ],
+     "en": "The shirt isn't light blue, it's dark blue."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe keine Arbeit. Ich bin ___.",
+     "answers": [
+      "arbeitslos"
+     ],
+     "en": "I have no job. I'm unemployed."
+    },
+    {
+     "type": "choice",
+     "prompt": "Sie können mich immer anrufen. Ich bin immer ___.",
+     "options": [
+      "unbekannt",
+      "erreichbar",
+      "arbeitslos"
+     ],
+     "answer": 1,
+     "explain": "*erreichbar* means *can be reached*."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Winter ist es kalt.",
+     "answers": [
+      "Im"
+     ],
+     "en": "It's cold in winter."
+    },
+    {
+     "type": "translate",
+     "prompt": "It's hot in summer.",
+     "answers": [
+      "Im Sommer ist es heiß.",
+      "Es ist im Sommer heiß."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "welch-dies-demonstrativ",
+   "title": "Fragen mit welch- und der Demonstrativartikel dies-",
+   "explain": "In a shop you constantly choose between things: *Which jacket? – This one.* German uses **welch-** (*which*) to ask and **dies-** (*this/that*) to point. Both take the **same endings as der/die/das** – just look at the last letter(s) of the article:\n\n| | der (m) | die (f) | das (n) | die (Pl) |\n|---|---|---|---|---|\n| **Nominativ** | welch**er** / dies**er** | welch**e** / dies**e** | welch**es** / dies**es** | welch**e** / dies**e** |\n| **Akkusativ** | welch**en** / dies**en** | welch**e** / dies**e** | welch**es** / dies**es** | welch**e** / dies**e** |\n\nMemory trick: d**er** → dies**er**, di**e** → dies**e**, da**s** → dies**es**, d**en** → dies**en**.\n\n**Asking with welch-:** it starts the question, the verb comes second.\n- ***Welcher** Pullover ist billig?* — Which jumper is cheap? (subject → Nominativ)\n- ***Welchen** Mantel nimmst du?* — Which coat are you taking? (object → Akkusativ)\n- ***Welche** Größe haben Sie?* — What size are you?\n- ***Welche** Farbe hat die Bluse?* — What colour is the blouse?\n\n**Pointing with dies-:**\n- ***Dieser** Mantel ist zu teuer.* — This coat is too expensive.\n- *Ich nehme **diesen** Pullover.* — I'll take this jumper.\n- *Wie findest du **dieses** Kleid?* — What do you think of this dress?\n\nYou can drop the noun when it's clear: *Welche Jacke? – **Diese** hier.* (*hier* = this one here, *da/dort* = that one there.) In everyday speech Germans also simply stress the article: *Die hier! Den da!*\n\n**How to build it:** 1) find the noun's gender, 2) decide if it's subject (Nominativ) or object (Akkusativ), 3) give *welch-/dies-* the ending of *der/die/das/den*.\n\n**Pitfalls:**\n- Masculine **objects** need **-en**: *Ich kaufe **diesen** Rock* (not ~~dieser~~), *Welchen Schuh?*\n- English *which* never changes; German *welch-* always has an ending: ~~Welch Farbe?~~ → *Welche Farbe?*\n- *What colour/size…?* is **Welche Farbe / Welche Größe…?**, not ~~Was Farbe~~.\n\n### welch- without a noun: \"some\"\n\n*welch-* has one more use. In an answer or follow-up, with no noun, it means ***some, any***, and takes the ending of the word it replaces:\n\n- Ich habe keine Milch mehr. Hast du **welche**? — I've no milk left. Do you have any?\n- Wir brauchen Äpfel. – Ich kaufe **welche**. — We need apples. – I'll buy some.\n- Ich möchte Kaffee. Gibt es **welchen**? — I'd like coffee. Is there any?",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "___ Jacke nimmst du? (welch-)",
+     "answers": [
+      "Welche"
+     ],
+     "en": "Which jacket are you taking?"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Pullover ist schön? (welch-)",
+     "answers": [
+      "Welcher"
+     ],
+     "en": "Which jumper is nice?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich nehme ___ Pullover. (dies-)",
+     "answers": [
+      "diesen"
+     ],
+     "en": "I'll take this jumper."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Kleid ist zu kurz. (dies-)",
+     "answers": [
+      "Dieses"
+     ],
+     "en": "This dress is too short."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Mantel möchtest du? (welch-)",
+     "answers": [
+      "Welchen"
+     ],
+     "en": "Which coat would you like?"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Größe haben Sie? (welch-)",
+     "answers": [
+      "Welche"
+     ],
+     "en": "What size are you?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Wie findest du ___ Hemd? (dies-)",
+     "answers": [
+      "dieses"
+     ],
+     "en": "What do you think of this shirt?"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Schuhe sind bequem. (dies-)",
+     "answers": [
+      "Diese"
+     ],
+     "en": "These shoes are comfortable."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich kaufe ___ Rock.",
+     "options": [
+      "dieser",
+      "diesen",
+      "dieses"
+     ],
+     "answer": 1,
+     "explain": "*der Rock* is the object (Akkusativ): den → *diesen*."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ T-Shirt kostet zehn Euro?",
+     "options": [
+      "Welcher",
+      "Welche",
+      "Welches"
+     ],
+     "answer": 2,
+     "explain": "*das T-Shirt* → *welches*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Welche Hose nimmst du? – ___",
+     "options": [
+      "Diese hier.",
+      "Dieser hier.",
+      "Diesen hier."
+     ],
+     "answer": 0,
+     "explain": "*die Hose* is feminine → *diese*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Ask with welch- (du): Ich nehme den Mantel.",
+     "answers": [
+      "Welchen Mantel nimmst du?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace the article with dies-: Die Jacke ist zu teuer.",
+     "answers": [
+      "Diese Jacke ist zu teuer."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace the article with dies-: Ich probiere den Rock an.",
+     "answers": [
+      "Ich probiere diesen Rock an."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Farbe",
+      "die",
+      "?",
+      "Welche",
+      "hat",
+      "Bluse"
+     ],
+     "answers": [
+      "Welche Farbe hat die Bluse?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I'll take this coat.",
+     "answers": [
+      "Ich nehme diesen Mantel.",
+      "Ich nehme den Mantel hier.",
+      "Diesen Mantel nehme ich."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe keine Äpfel mehr. Hast du ___?",
+     "answers": [
+      "welche"
+     ],
+     "en": "I've no apples left. Do you have any?"
+    },
+    {
+     "type": "choice",
+     "prompt": "Wir haben keine Milch mehr. – Kein Problem, ich kaufe ___.",
+     "options": [
+      "welchen",
+      "welches",
+      "welche"
+     ],
+     "answer": 2,
+     "explain": "*die Milch* is feminine, so **welche**."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich möchte Kaffee. Gibt es ___?",
+     "answers": [
+      "welchen"
+     ],
+     "en": "I'd like coffee. Is there any?"
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Im Kleidungsgeschäft",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Verkäuferin",
+    "de": "Guten Tag! Kann ich Ihnen helfen?",
+    "en": "Hello! Can I help you?"
+   },
+   {
+    "who": "Emma",
+    "de": "Ja, gern. Ich suche eine Jacke für den Herbst.",
+    "en": "Yes, please. I'm looking for a jacket for the autumn."
+   },
+   {
+    "who": "Verkäuferin",
+    "de": "Welche Größe haben Sie?",
+    "en": "What size are you?"
+   },
+   {
+    "who": "Emma",
+    "de": "Größe 38.",
+    "en": "Size 38."
+   },
+   {
+    "who": "Verkäuferin",
+    "de": "Und welche Farbe möchten Sie?",
+    "en": "And what colour would you like?"
+   },
+   {
+    "who": "Emma",
+    "de": "Ich trage nicht so gern Schwarz. Haben Sie die Jacke auch in Blau oder Grün?",
+    "en": "I don't really like wearing black. Do you have the jacket in blue or green too?"
+   },
+   {
+    "who": "Verkäuferin",
+    "de": "Ja, diese hier ist blau. Und diese da ist grün.",
+    "en": "Yes, this one here is blue. And that one there is green."
+   },
+   {
+    "who": "Emma",
+    "de": "Diese hier ist schön. Kann ich sie anprobieren?",
+    "en": "This one here is nice. Can I try it on?"
+   },
+   {
+    "who": "Verkäuferin",
+    "de": "Natürlich! Die Kabine ist dort hinten.",
+    "en": "Of course! The changing room is back there."
+   },
+   {
+    "who": "Emma",
+    "de": "Hm, die Jacke ist ein bisschen zu eng. Haben Sie sie auch in 40?",
+    "en": "Hm, the jacket is a bit too tight. Do you have it in a 40 too?"
+   },
+   {
+    "who": "Verkäuferin",
+    "de": "Moment … Ja, hier, bitte. Passt sie?",
+    "en": "Just a moment … Yes, here you are. Does it fit?"
+   },
+   {
+    "who": "Emma",
+    "de": "Ja, sie passt gut! Und sie ist sehr bequem. Was kostet sie?",
+    "en": "Yes, it fits well! And it's very comfortable. How much is it?"
+   },
+   {
+    "who": "Verkäuferin",
+    "de": "89 Euro. Sie ist warm, und Regen ist auch kein Problem.",
+    "en": "89 euros. It's warm, and rain isn't a problem either."
+   },
+   {
+    "who": "Emma",
+    "de": "Gut, dann nehme ich diese Jacke!",
+    "en": "Good, then I'll take this jacket!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was sucht Emma?",
+    "options": [
+     "einen Mantel",
+     "eine Jacke",
+     "ein Kleid"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Welche Farbe trägt Emma nicht so gern?",
+    "options": [
+     "Schwarz",
+     "Blau",
+     "Grün"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Welche Jacke probiert Emma an?",
+    "options": [
+     "die Jacke in Blau",
+     "die Jacke in Grün",
+     "die Jacke in Schwarz"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum braucht Emma Größe 40?",
+    "options": [
+     "Größe 38 ist zu eng.",
+     "Größe 38 ist zu weit.",
+     "Größe 38 ist zu teuer."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Die Jacke kostet ___ Euro.",
+    "answers": [
+     "89",
+     "neunundachtzig"
+    ]
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "Sentence melody: questions and statements",
+  "explain": "German has two basic melodies, and the type of sentence tells you which one to use.\n\n**Falling ↘** – the voice goes **down** at the end:\n- **statements**: *Es regnet. ↘* *Die Hose ist zu eng. ↘*\n- **W-questions** (with *wer, was, wie, welch-…*): *Welche Größe haben Sie? ↘* *Wie ist das Wetter? ↘*\n- **imperatives**: *Nimm eine Jacke mit! ↘*\n\n**Rising ↗** – the voice goes **up** on the last stressed word:\n- **yes/no questions** (verb first): *Regnet es? ↗* *Haben Sie die Jacke in Blau? ↗*\n- asking someone to repeat: *Wie bitte? ↗*\n\n**Lists** rise on each item and fall on the last one: *Ich brauche eine Hose ↗, ein Hemd ↗ und Schuhe. ↘*\n\nNotice that the same words can be a statement or a question just through melody: *Es ist kalt. ↘* vs. *Es ist kalt? ↗* (surprised).\n\n**The English-speaker traps:**\n- **Uptalk:** many English speakers let statements rise at the end. In German that makes every statement sound like a question or very unsure.\n- A **W-question** with a rising end sounds either very friendly or like you're asking again. As a default, let it fall.\n- The melody change happens on the **last stressed word** (*BLAU, KALT*), so make that word clearly stronger.\n\n**Practise** in pairs: say the statement, then the question with the same words. Exaggerate the fall and the rise at first – real speech will soften it.",
+  "items": [
+   {
+    "de": "Es regnet.",
+    "en": "It's raining. (falling ↘)"
+   },
+   {
+    "de": "Regnet es?",
+    "en": "Is it raining? (rising ↗)"
+   },
+   {
+    "de": "Die Hose ist zu eng.",
+    "en": "The trousers are too tight. (falling ↘)"
+   },
+   {
+    "de": "Ist die Hose zu eng?",
+    "en": "Are the trousers too tight? (rising ↗)"
+   },
+   {
+    "de": "Wie ist das Wetter?",
+    "en": "What's the weather like? (falling ↘)"
+   },
+   {
+    "de": "Ist es kalt?",
+    "en": "Is it cold? (rising ↗)"
+   },
+   {
+    "de": "Welche Größe haben Sie?",
+    "en": "What size are you? (falling ↘)"
+   },
+   {
+    "de": "Haben Sie die Jacke in Blau?",
+    "en": "Do you have the jacket in blue? (rising ↗)"
+   },
+   {
+    "de": "Was kostet dieser Mantel?",
+    "en": "How much is this coat? (falling ↘)"
+   },
+   {
+    "de": "Kostet er achtzig Euro?",
+    "en": "Does it cost eighty euros? (rising ↗)"
+   },
+   {
+    "de": "Wie bitte?",
+    "en": "Pardon? (rising ↗)"
+   },
+   {
+    "de": "Ich brauche eine Hose, ein Hemd und Schuhe.",
+    "en": "I need trousers, a shirt and shoes. (rise, rise, fall)"
+   }
+  ]
+ },
+ "speak": {
+  "title": "Im Kleidungsgeschäft",
+  "setting_en": "It's autumn in Hamburg and it's getting cold and rainy. You go into a clothes shop to buy something warm.",
+  "role": "Herr Brandt, about 35, a friendly shop assistant in a clothes shop. Uses 'Sie'. Speaks in short, simple A1 sentences, asks with welch- (Welche Größe? Welche Farbe?), points with dies- (Dieser hier? Diese da?), uses predicative adjectives (zu eng, sehr warm), and may mention the weather (Es regnet heute viel).",
+  "goals": [
+   "Say what you are looking for (Ich suche …)",
+   "Say your size (Ich habe Größe …)",
+   "Say which colour you would like",
+   "Ask to try something on (anprobieren)",
+   "Say whether it fits or what is wrong (zu groß, zu eng …)",
+   "Ask the price (Was kostet dieser …?)",
+   "Say whether you will take it"
+  ],
+  "opener": "Guten Tag! Kann ich Ihnen helfen?",
+  "useful": [
+   "Ich suche einen Pullover / eine Jacke.",
+   "Ich habe Größe …",
+   "Haben Sie das auch in Blau?",
+   "Kann ich diese Hose anprobieren?",
+   "Die Hose ist zu eng / zu lang.",
+   "Was kostet dieser Mantel?",
+   "Ich nehme diesen Pullover.",
+   "Nein danke, das ist mir zu teuer."
+  ],
+  "lines": [
+   {
+    "de": "Ich suche einen Pullover.",
+    "en": "I'm looking for a jumper.",
+    "frame": "Ich suche …"
+   },
+   {
+    "de": "Ich habe Größe 38.",
+    "en": "I'm a size 38.",
+    "frame": "Ich habe Größe …"
+   },
+   {
+    "de": "Haben Sie das auch in Blau?",
+    "en": "Do you have that in blue too?",
+    "frame": "Haben Sie das auch in …?"
+   },
+   {
+    "de": "Kann ich diese Hose anprobieren?",
+    "en": "Can I try these trousers on?"
+   },
+   {
+    "de": "Die Hose ist zu eng.",
+    "en": "The trousers are too tight."
+   },
+   {
+    "de": "Was kostet dieser Mantel?",
+    "en": "How much is this coat?"
+   },
+   {
+    "de": "Ich nehme diesen Pullover.",
+    "en": "I'll take this jumper."
+   },
+   {
+    "de": "Nein danke, das ist mir zu teuer.",
+    "en": "No thanks, that's too expensive for me."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Your friend Mara is coming to visit you next week. Write her a message: what the weather is like at the moment, what clothes she should bring, and suggest going shopping together.",
+  "task_de": "Ihre Freundin Mara besucht Sie nächste Woche. Schreiben Sie ihr eine Nachricht: Wie ist das Wetter im Moment? Welche Kleidung soll sie mitbringen? Möchten Sie zusammen einkaufen gehen? Fragen Sie Mara.",
+  "points": [
+   "Wetter (Temperatur, Regen, Sonne, Wind)",
+   "Kleidung: Was soll Mara mitbringen?",
+   "zusammen einkaufen?"
+  ],
+  "min_words": 30
+ },
+ "real": [
+  {
+   "title": "Mein Lieblingspulli",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/mein-lieblingspulli/l-37656274",
+   "minutes": 15,
+   "task": "Watch and note the clothes, colours and every question with welch- (Welcher Pulli? Welche Jacke?); do the exercises on welch-."
+  },
+  {
+   "title": "Wie wird das Wetter?",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/wie-wird-das-wetter/l-37653197",
+   "minutes": 15,
+   "task": "Watch and note the weather expressions with es (Es regnet, Es ist kalt); do the exercises, then say what you wear in each kind of weather."
+  },
+  {
+   "title": "Clothing | Super Easy German (13)",
+   "source": "Super Easy German (Easy German)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=HXbYSKRNjqE",
+   "minutes": 10,
+   "task": "Watch and list each item of clothing with its article and colour; then describe today's outfit using predicative adjectives (Die Jacke ist blau, Der Pulli ist warm)."
+  }
+ ]
+}

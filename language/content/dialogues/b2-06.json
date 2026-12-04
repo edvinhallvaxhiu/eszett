@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b2-06",
+ "title": "Ein Kollege am Limit",
+ "setting_en": "Your colleague Tobias has seemed exhausted and irritable for weeks, often works late and recently forgot an important meeting. Over coffee you talk to him. Show concern, speculate carefully about what might be wrong, and try to persuade him to change something or get help.",
+ "role": "Tobias Lehmann, 38, project manager, married with a three-year-old daughter, colleague of the learner (uses 'du'). Tired, a bit defensive at first: plays it down ('Ist halt gerade viel los'), claims he sleeps fine. Gradually opens up if the learner is empathetic (sleepless nights, pressure from his boss ('meine Chefin'), guilt towards his family). Rejects quick fixes, but accepts concrete, realistic suggestions. Speaks natural, colloquial B2 German with modal particles and suppositions ('Das wird schon wieder', 'Das dürfte sich bald legen').",
+ "opener": "Ach, hallo! Ja, setz dich ruhig. Sorry, ich bin heute ein bisschen durch den Wind – ist halt gerade viel los. Aber das wird schon wieder. Wie läuft's bei dir?",
+ "beats": [
+  {
+   "partner": "Says hello, apologises for being a bit scatterbrained today ('ist halt gerade viel los'), and asks how things are going.",
+   "task": "Answer briefly, then say what you've noticed about him.",
+   "guide": "Fine, thanks. But can I ask you something? I've noticed you've often been in the office late recently.",
+   "model": "Gut, danke. Aber darf ich dich mal was fragen? Mir ist aufgefallen, dass du in letzter Zeit oft bis spät im Büro bist."
+  },
+  {
+   "partner": "Shrugs it off: that's just normal before a deadline, everyone is working late at the moment.",
+   "task": "Express your concern tactfully, saying how he seems to you.",
+   "guide": "I don't want to overstep, but you've seemed completely worn out for weeks.",
+   "model": "Ich will dir nicht zu nahe treten, aber du wirkst seit Wochen völlig erschöpft."
+  },
+  {
+   "partner": "Admits he is a bit tired and irritable, but says it's nothing serious.",
+   "task": "Speculate about the cause with muss or dürfte.",
+   "guide": "You must be under a lot of pressure. That probably has to do with the new project, doesn't it?",
+   "model": "Du musst ziemlich unter Druck stehen. Das dürfte doch auch mit dem neuen Projekt zu tun haben, oder?"
+  },
+  {
+   "partner": "Plays it down again: it'll settle down soon ('Das dürfte sich bald legen'), and he claims he sleeps fine.",
+   "task": "Push back gently and doubt that he's sleeping well.",
+   "guide": "Are you sure? I expect you've hardly slept lately – you look really tired.",
+   "model": "Bist du sicher? Du wirst in letzter Zeit wohl kaum geschlafen haben – du siehst echt müde aus."
+  },
+  {
+   "partner": "Admits he lies awake brooding at night, and that he forgot Monday's important meeting.",
+   "task": "Guess why he forgot the meeting, using Futur II.",
+   "guide": "No wonder. You'll simply have had too much on your mind – that can happen to anyone.",
+   "model": "Kein Wunder. Du wirst einfach zu viel im Kopf gehabt haben – das kann jedem passieren."
+  },
+  {
+   "partner": "Opens up: pressure from his boss ('meine Chefin'), and guilt because he hardly sees his wife and little daughter.",
+   "task": "Ask him what is getting to him most at the moment.",
+   "guide": "That sounds really hard. What's getting to you most at the moment – work or home?",
+   "model": "Das klingt wirklich hart. Was macht dir im Moment am meisten zu schaffen – die Arbeit oder die Familie?"
+  },
+  {
+   "partner": "Says it's mainly work: his boss (a woman, 'meine Chefin') keeps adding tasks and he can't say no.",
+   "task": "Suggest talking to his boss, who probably doesn't know his workload.",
+   "guide": "Have you ever thought about talking to your boss about it? She probably has no idea how much you've got on.",
+   "model": "Hast du schon mal überlegt, mit deiner Chefin darüber zu reden? Sie dürfte gar nicht wissen, wie viel du um die Ohren hast."
+  },
+  {
+   "partner": "Objects that she would think he can't cope with pressure, and that quick fixes like yoga won't help anyway.",
+   "task": "Concede his point, then suggest seeing a GP first.",
+   "guide": "I do understand that, but asking for help isn't weak. How about going to your GP first?",
+   "model": "Das verstehe ich zwar, aber wer um Hilfe bittet, ist nicht schwach. Wie wäre es, wenn du zuerst zum Hausarzt gehst?"
+  },
+  {
+   "partner": "Hesitates because of the deadline, but admits that something has to change, and asks what exactly he should do now.",
+   "task": "Agree on one concrete next step and offer your help.",
+   "guide": "Then let's agree: you'll make an appointment with your GP this week. I'll take over your meeting on Thursday.",
+   "model": "Dann lass uns festhalten: Du machst diese Woche einen Termin beim Hausarzt. Ich übernehme dafür dein Meeting am Donnerstag."
+  }
+ ]
+}

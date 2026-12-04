@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a1-12",
+ "title": "Wie war dein Wochenende?",
+ "setting_en": "It's Monday morning before your German class. A classmate asks you about your weekend. You tell him what you did and ask about his.",
+ "role": "Kemal, 30, a chatty classmate from the German course. Uses 'du'. Speaks in short A1 sentences using the Perfekt (regular verbs, gegangen, gefahren, geblieben) and war/hatte. His own story: on Sunday it was his birthday, he had a party with friends and got a bike as a present. He reacts to what you say (Toll! Wirklich? So ein Pech!).",
+ "opener": "Hallo! Na, wie war dein Wochenende? Was hast du gemacht?",
+ "beats": [
+  {
+   "partner": "Says hello and asks how the learner's weekend was and what they did.",
+   "task": "Say what you did on Saturday.",
+   "guide": "It was good! On Saturday I did …",
+   "model": "Es war gut! Am Samstag habe ich … gemacht."
+  },
+  {
+   "partner": "Says 'Toll!' and asks what they did on Sunday.",
+   "task": "Say where you went on Sunday.",
+   "guide": "On Sunday I went to …",
+   "model": "Am Sonntag bin ich nach … gefahren."
+  },
+  {
+   "partner": "Reacts with interest and asks where they stayed there.",
+   "task": "Say you were at some friends' place.",
+   "guide": "I was at some friends' place.",
+   "model": "Ich war bei Freunden."
+  },
+  {
+   "partner": "Asks how it was.",
+   "task": "Say it was great, but the journey was tiring.",
+   "guide": "It was great, but the journey was very tiring.",
+   "model": "Das war toll, aber die Reise war sehr anstrengend."
+  },
+  {
+   "partner": "Reacts briefly and waits for a question back.",
+   "task": "Ask Kemal what he did at the weekend.",
+   "guide": "And you? What did you do at the weekend?",
+   "model": "Und du? Was hast du am Wochenende gemacht?"
+  },
+  {
+   "partner": "Says that Sunday was his birthday.",
+   "task": "Wish Kemal a belated happy birthday.",
+   "guide": "Really? Happy belated birthday!",
+   "model": "Wirklich? Herzlichen Glückwunsch nachträglich!"
+  },
+  {
+   "partner": "Thanks them and says he had a party with friends.",
+   "task": "Ask Kemal how the party was.",
+   "guide": "Great! How was the party?",
+   "model": "Toll! Wie war die Party?"
+  },
+  {
+   "partner": "Says the party was super, they celebrated for a long time, and he got a bike.",
+   "task": "Ask Kemal who gave him the bike.",
+   "guide": "A bike? Cool! Who gave it to you?",
+   "model": "Ein Fahrrad? Cool! Wer hat dir das Fahrrad geschenkt?"
+  },
+  {
+   "partner": "Says his friends gave it to him together.",
+   "task": "Tell Kemal the class is starting.",
+   "guide": "Come on, the class is starting.",
+   "model": "Komm, der Kurs beginnt."
+  }
+ ]
+}

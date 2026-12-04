@@ -1,0 +1,1254 @@
+{
+ "id": "c1-01",
+ "level": "C1",
+ "title": "Lebenswege und Wendepunkte",
+ "title_en": "Life paths and turning points",
+ "can_do": [
+  "Understand demanding biographical features and portraits, including the author's implicit stance",
+  "Narrate a life story or turning point coherently, aloud and in a written example, using Präteritum, Plusquamperfekt and future-in-the-past correctly",
+  "Switch between temporal clauses and Nominalstil (bei, nach, vor, seit, während) to suit formal and informal registers",
+  "Reflect on decisions in hindsight and distinguish between triggers and underlying causes",
+  "Discuss the role of chance and choice in a life with nuance in an interview situation"
+ ],
+ "words": [
+  {
+   "de": "die Zäsur",
+   "en": "caesura, decisive break (formal; a clear cut between two periods – stronger and more formal than Einschnitt)",
+   "pos": "noun",
+   "ex": "Der Tod ihres Vaters war eine Zäsur in ihrem Leben.",
+   "ex_en": "Her father's death was a decisive break in her life.",
+   "plural": "die Zäsuren"
+  },
+  {
+   "de": "der Einschnitt",
+   "en": "drastic change, turning point (an event that interrupts the course of life; more everyday than Zäsur)",
+   "pos": "noun",
+   "ex": "Die Arbeitslosigkeit war für ihn ein tiefer Einschnitt.",
+   "ex_en": "Unemployment was a deep turning point for him.",
+   "plural": "die Einschnitte"
+  },
+  {
+   "de": "der Umbruch",
+   "en": "upheaval, radical change (often social or political)",
+   "pos": "noun",
+   "ex": "Nach der Wiedervereinigung erlebte Ostdeutschland einen tiefgreifenden Umbruch.",
+   "ex_en": "After reunification, eastern Germany went through a profound upheaval.",
+   "plural": "die Umbrüche"
+  },
+  {
+   "de": "der Neuanfang",
+   "en": "fresh start",
+   "pos": "noun",
+   "ex": "Mit fünfzig wagte sie in Portugal einen Neuanfang.",
+   "ex_en": "At fifty she dared to make a fresh start in Portugal.",
+   "plural": "die Neuanfänge"
+  },
+  {
+   "de": "der Lebensabschnitt",
+   "en": "phase / chapter of life",
+   "pos": "noun",
+   "ex": "Das Studium war ein unbeschwerter Lebensabschnitt.",
+   "ex_en": "University was a carefree chapter of life.",
+   "plural": "die Lebensabschnitte"
+  },
+  {
+   "de": "der Lebensentwurf",
+   "en": "life plan, idea of how one wants to live",
+   "pos": "noun",
+   "ex": "Ihr Lebensentwurf passte nicht zu den Erwartungen ihrer Eltern.",
+   "ex_en": "Her plan for her life didn't fit her parents' expectations.",
+   "plural": "die Lebensentwürfe"
+  },
+  {
+   "de": "das Elternhaus",
+   "en": "parental home; family background",
+   "pos": "noun",
+   "ex": "Sie stammt aus einem musikalischen Elternhaus.",
+   "ex_en": "She comes from a musical family.",
+   "plural": "die Elternhäuser"
+  },
+  {
+   "de": "das Schicksal",
+   "en": "fate, destiny",
+   "pos": "noun",
+   "ex": "Sie wollte ihr Schicksal selbst in die Hand nehmen.",
+   "ex_en": "She wanted to take her fate into her own hands.",
+   "plural": "die Schicksale"
+  },
+  {
+   "de": "der Schicksalsschlag",
+   "en": "blow of fate, tragic event",
+   "pos": "noun",
+   "ex": "Nach diesem Schicksalsschlag brauchte er Jahre, um wieder Fuß zu fassen.",
+   "ex_en": "After this blow of fate it took him years to get back on his feet.",
+   "plural": "die Schicksalsschläge"
+  },
+  {
+   "de": "die Fügung",
+   "en": "twist of fate, providence (mostly: eine glückliche Fügung)",
+   "pos": "noun",
+   "ex": "Durch eine glückliche Fügung lernten sie sich im Nachtzug kennen.",
+   "ex_en": "By a lucky twist of fate they met on the night train.",
+   "plural": "die Fügungen"
+  },
+  {
+   "de": "der Entschluss",
+   "en": "decision, resolution (the inner resolve you reach; Entscheidung = choosing between options)",
+   "pos": "noun",
+   "ex": "Ihr Entschluss stand fest: Sie würde kündigen.",
+   "ex_en": "Her mind was made up: she would quit.",
+   "plural": "die Entschlüsse"
+  },
+  {
+   "de": "die Tragweite",
+   "en": "full significance, (far-reaching) consequences (of a decision)",
+   "pos": "noun",
+   "ex": "Die Tragweite dieser Entscheidung war ihm damals nicht bewusst.",
+   "ex_en": "At the time he wasn't aware of the full consequences of this decision.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Abwägung",
+   "en": "weighing up, deliberation",
+   "pos": "noun",
+   "ex": "Nach sorgfältiger Abwägung lehnte sie das Angebot ab.",
+   "ex_en": "After careful deliberation she turned the offer down.",
+   "plural": "die Abwägungen"
+  },
+  {
+   "de": "die Ungewissheit",
+   "en": "uncertainty (not knowing how things will turn out)",
+   "pos": "noun",
+   "ex": "Er konnte die Ungewissheit kaum noch ertragen.",
+   "ex_en": "He could hardly bear the uncertainty any longer.",
+   "plural": "die Ungewissheiten"
+  },
+  {
+   "de": "der Rückschlag",
+   "en": "setback",
+   "pos": "noun",
+   "ex": "Trotz mehrerer Rückschläge gab er nicht auf.",
+   "ex_en": "Despite several setbacks he didn't give up.",
+   "plural": "die Rückschläge"
+  },
+  {
+   "de": "das Scheitern",
+   "en": "failure (the noun from scheitern)",
+   "pos": "noun",
+   "ex": "Aus dem Scheitern seiner ersten Firma hat er viel gelernt.",
+   "ex_en": "He learnt a lot from the failure of his first company.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Aufbruch",
+   "en": "departure, setting out; new beginning",
+   "pos": "noun",
+   "ex": "Der Aufbruch in die Großstadt fiel ihr nicht leicht.",
+   "ex_en": "Setting out for the big city wasn't easy for her.",
+   "plural": "die Aufbrüche"
+  },
+  {
+   "de": "der Ausstieg",
+   "en": "exit, dropping out (e.g. from a career)",
+   "pos": "noun",
+   "ex": "Ihr Ausstieg aus der Bankenwelt überraschte alle.",
+   "ex_en": "Her exit from the banking world surprised everyone.",
+   "plural": "die Ausstiege"
+  },
+  {
+   "de": "die Wehmut",
+   "en": "wistfulness, melancholy longing for the past (gentler than Trauer)",
+   "pos": "noun",
+   "ex": "Mit Wehmut denkt er an seine Studienzeit zurück.",
+   "ex_en": "He thinks back wistfully to his student days.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Gelassenheit",
+   "en": "composure, serenity",
+   "pos": "noun",
+   "ex": "Mit dem Alter kam die Gelassenheit.",
+   "ex_en": "Composure came with age.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Lebensabend",
+   "en": "the evening of one's life, old age (elevated)",
+   "pos": "noun",
+   "ex": "Seinen Lebensabend verbrachte er am Bodensee.",
+   "ex_en": "He spent his twilight years on Lake Constance.",
+   "plural": "die Lebensabende"
+  },
+  {
+   "de": "der Ruhestand",
+   "en": "retirement (formal; die Rente = the pension itself)",
+   "pos": "noun",
+   "ex": "Nach vierzig Dienstjahren trat sie in den Ruhestand.",
+   "ex_en": "After forty years of service she retired.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Zeitzeuge / die Zeitzeugin",
+   "en": "contemporary witness (someone who lived through a historical period)",
+   "pos": "noun",
+   "ex": "Als Zeitzeugin berichtet sie an Schulen über ihre Jugend in der DDR.",
+   "ex_en": "As a contemporary witness she talks in schools about her youth in the GDR.",
+   "plural": "die Zeitzeugen / die Zeitzeuginnen"
+  },
+  {
+   "de": "die Memoiren (Pl.)",
+   "en": "memoirs",
+   "pos": "noun",
+   "ex": "In seinen Memoiren schildert er die Jahre im Exil.",
+   "ex_en": "In his memoirs he describes the years in exile.",
+   "plural": "–"
+  },
+  {
+   "de": "die Lebensmitte",
+   "en": "middle of life, midlife",
+   "pos": "noun",
+   "ex": "In der Lebensmitte stellen sich viele die Frage nach dem Sinn.",
+   "ex_en": "In midlife many people ask themselves about the meaning of it all.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Kehrtwende",
+   "en": "U-turn, about-face (eine Kehrtwende vollziehen)",
+   "pos": "noun",
+   "ex": "Mit seinem Wechsel in die Pflege vollzog er eine radikale Kehrtwende.",
+   "ex_en": "By switching to nursing he made a radical about-face.",
+   "plural": "die Kehrtwenden"
+  },
+  {
+   "de": "die Kehrseite",
+   "en": "downside, flip side",
+   "pos": "noun",
+   "ex": "Die Kehrseite der Freiheit ist die Unsicherheit.",
+   "ex_en": "The flip side of freedom is insecurity.",
+   "plural": "die Kehrseiten"
+  },
+  {
+   "de": "der Anlass",
+   "en": "occasion, trigger (the event that sets something off; die Ursache = the underlying cause)",
+   "pos": "noun",
+   "ex": "Der Streit war nur der Anlass, nicht die Ursache der Trennung.",
+   "ex_en": "The argument was only the trigger, not the cause of the separation.",
+   "plural": "die Anlässe"
+  },
+  {
+   "de": "der Jahrgang",
+   "en": "year of birth; age group (Jahrgang 1968 = born in 1968)",
+   "pos": "noun",
+   "ex": "Sie ist Jahrgang 1968 und hat die Wende als junge Frau erlebt.",
+   "ex_en": "She was born in 1968 and experienced the fall of the Wall as a young woman.",
+   "plural": "die Jahrgänge"
+  },
+  {
+   "de": "sich zutragen",
+   "en": "to happen, take place (elevated); separable",
+   "pos": "verb",
+   "ex": "Die Geschichte hat sich tatsächlich so zugetragen.",
+   "ex_en": "The story really did happen like that.",
+   "forms": "trägt sich zu, trug sich zu, hat sich zugetragen"
+  },
+  {
+   "de": "hadern mit + Dat.",
+   "en": "to be at odds with, struggle to accept",
+   "pos": "verb",
+   "ex": "Lange haderte er mit seinem Schicksal.",
+   "ex_en": "For a long time he struggled to accept his fate.",
+   "forms": "hadert, haderte, hat gehadert"
+  },
+  {
+   "de": "einschlagen",
+   "en": "to take, embark on (a path, a direction); separable",
+   "pos": "verb",
+   "ex": "Nach dem Abitur schlug sie eine ganz andere Richtung ein.",
+   "ex_en": "After her A levels she took a completely different direction.",
+   "forms": "schlägt ein, schlug ein, hat eingeschlagen"
+  },
+  {
+   "de": "zurückblicken auf + Akk.",
+   "en": "to look back on; separable",
+   "pos": "verb",
+   "ex": "Heute blickt er dankbar auf diese Zeit zurück.",
+   "ex_en": "Today he looks back on that time with gratitude.",
+   "forms": "blickt zurück, blickte zurück, hat zurückgeblickt"
+  },
+  {
+   "de": "verarbeiten",
+   "en": "to process, come to terms with (experiences)",
+   "pos": "verb",
+   "ex": "Sie schrieb, um den Verlust zu verarbeiten.",
+   "ex_en": "She wrote in order to come to terms with the loss.",
+   "forms": "verarbeitet, verarbeitete, hat verarbeitet"
+  },
+  {
+   "de": "sich durchringen zu + Dat.",
+   "en": "to bring oneself to (after a long inner struggle); separable",
+   "pos": "verb",
+   "ex": "Endlich rang er sich zu einer Entscheidung durch.",
+   "ex_en": "At last he brought himself to make a decision.",
+   "forms": "ringt sich durch, rang sich durch, hat sich durchgerungen"
+  },
+  {
+   "de": "verwerfen",
+   "en": "to reject, discard (a plan, an idea)",
+   "pos": "verb",
+   "ex": "Den Plan, nach Kanada auszuwandern, verwarfen sie wieder.",
+   "ex_en": "They dropped the plan to emigrate to Canada.",
+   "forms": "verwirft, verwarf, hat verworfen"
+  },
+  {
+   "de": "revidieren",
+   "en": "to revise (an opinion, a judgement)",
+   "pos": "verb",
+   "ex": "Im Rückblick musste ich mein Urteil über ihn revidieren.",
+   "ex_en": "In retrospect I had to revise my judgement of him.",
+   "forms": "revidiert, revidierte, hat revidiert"
+  },
+  {
+   "de": "sich besinnen auf + Akk.",
+   "en": "to remember, reflect on (what really matters)",
+   "pos": "verb",
+   "ex": "In der Krise besann sie sich auf das, was ihr wirklich wichtig war.",
+   "ex_en": "In the crisis she reflected on what really mattered to her.",
+   "forms": "besinnt sich, besann sich, hat sich besonnen"
+  },
+  {
+   "de": "zerbrechen an + Dat.",
+   "en": "to break down, fall apart (because of)",
+   "pos": "verb",
+   "ex": "Ihre Ehe zerbrach an der jahrelangen Fernbeziehung.",
+   "ex_en": "Their marriage fell apart because of years of living apart.",
+   "forms": "zerbricht, zerbrach, ist zerbrochen"
+  },
+  {
+   "de": "zehren an + Dat.",
+   "en": "to wear down, sap (strength, nerves)",
+   "pos": "verb",
+   "ex": "Die ständige Ungewissheit zehrte an ihren Kräften.",
+   "ex_en": "The constant uncertainty sapped her strength.",
+   "forms": "zehrt, zehrte, hat gezehrt"
+  },
+  {
+   "de": "sich fügen in + Akk.",
+   "en": "to resign oneself to, submit to",
+   "pos": "verb",
+   "ex": "Sie wollte sich nicht in ihr Schicksal fügen.",
+   "ex_en": "She didn't want to resign herself to her fate.",
+   "forms": "fügt sich, fügte sich, hat sich gefügt"
+  },
+  {
+   "de": "einschneidend",
+   "en": "drastic, radical (of a change or experience)",
+   "pos": "adj",
+   "ex": "Der Umzug war eine einschneidende Veränderung für die Kinder.",
+   "ex_en": "The move was a drastic change for the children."
+  },
+  {
+   "de": "prägend",
+   "en": "formative",
+   "pos": "adj",
+   "ex": "Die Jahre in Japan waren für sie prägend.",
+   "ex_en": "The years in Japan were formative for her."
+  },
+  {
+   "de": "ausschlaggebend",
+   "en": "decisive (being the deciding factor)",
+   "pos": "adj",
+   "ex": "Ausschlaggebend für seinen Entschluss war die Geburt seiner Tochter.",
+   "ex_en": "The deciding factor in his decision was the birth of his daughter."
+  },
+  {
+   "de": "folgenreich",
+   "en": "momentous, with far-reaching consequences",
+   "pos": "adj",
+   "ex": "Es war eine folgenreiche Begegnung.",
+   "ex_en": "It was a momentous encounter."
+  },
+  {
+   "de": "unwiderruflich",
+   "en": "irrevocable",
+   "pos": "adj",
+   "ex": "Die Entscheidung ist unwiderruflich.",
+   "ex_en": "The decision is irrevocable."
+  },
+  {
+   "de": "unbeschwert",
+   "en": "carefree",
+   "pos": "adj",
+   "ex": "Sie hatte eine unbeschwerte Kindheit auf dem Land.",
+   "ex_en": "She had a carefree childhood in the countryside."
+  },
+  {
+   "de": "wehmütig",
+   "en": "wistful, melancholy",
+   "pos": "adj",
+   "ex": "Wehmütig betrachtete er die alten Fotos.",
+   "ex_en": "He looked wistfully at the old photos."
+  },
+  {
+   "de": "zielstrebig",
+   "en": "single-minded, determined",
+   "pos": "adj",
+   "ex": "Zielstrebig arbeitete sie auf ihren Abschluss hin.",
+   "ex_en": "She worked single-mindedly towards her degree."
+  },
+  {
+   "de": "rückblickend",
+   "en": "in retrospect, looking back",
+   "pos": "adv",
+   "ex": "Rückblickend war die Kündigung das Beste, was mir passieren konnte.",
+   "ex_en": "In retrospect, being fired was the best thing that could have happened to me."
+  },
+  {
+   "de": "seinerzeit",
+   "en": "at that time, back then (formal)",
+   "pos": "adv",
+   "ex": "Seinerzeit galt es als Skandal, dass eine Frau allein reiste.",
+   "ex_en": "Back then it was considered a scandal for a woman to travel alone."
+  },
+  {
+   "de": "fortan",
+   "en": "from then on (literary)",
+   "pos": "adv",
+   "ex": "Fortan lebte er nur noch für die Musik.",
+   "ex_en": "From then on he lived only for music."
+  },
+  {
+   "de": "zeitlebens",
+   "en": "all one's life",
+   "pos": "adv",
+   "ex": "Zeitlebens blieb sie ihrer Heimatstadt treu.",
+   "ex_en": "All her life she remained loyal to her home town."
+  },
+  {
+   "de": "die Weichen stellen (für + Akk.)",
+   "en": "to set the course (for)",
+   "pos": "phrase",
+   "ex": "Schon in der Schule wurden die Weichen für ihre Karriere gestellt.",
+   "ex_en": "The course for her career was already set at school."
+  },
+  {
+   "de": "einen Entschluss fassen",
+   "en": "to make a decision, resolve",
+   "pos": "phrase",
+   "ex": "Im Sommer 2015 fasste sie den Entschluss, ihr Leben zu ändern.",
+   "ex_en": "In the summer of 2015 she resolved to change her life."
+  },
+  {
+   "de": "Fuß fassen",
+   "en": "to gain a foothold, establish oneself",
+   "pos": "phrase",
+   "ex": "In Berlin konnte er beruflich schnell Fuß fassen.",
+   "ex_en": "In Berlin he quickly established himself professionally."
+  },
+  {
+   "de": "jdn. aus der Bahn werfen",
+   "en": "to knock someone off course, throw someone off balance",
+   "pos": "phrase",
+   "ex": "Die Trennung hat ihn völlig aus der Bahn geworfen.",
+   "ex_en": "The separation completely threw him off course."
+  },
+  {
+   "de": "einen Schlussstrich ziehen (unter + Akk.)",
+   "en": "to draw a line under",
+   "pos": "phrase",
+   "ex": "Sie zog einen Schlussstrich unter die Beziehung.",
+   "ex_en": "She drew a line under the relationship."
+  },
+  {
+   "de": "das Ruder herumreißen",
+   "en": "to turn things around (drastically)",
+   "pos": "phrase",
+   "ex": "Mit vierzig riss er das Ruder herum und studierte Medizin.",
+   "ex_en": "At forty he turned his life around and studied medicine."
+  },
+  {
+   "de": "mit dem Gedanken spielen, … zu …",
+   "en": "to toy with the idea of …",
+   "pos": "phrase",
+   "ex": "Ich spiele mit dem Gedanken, nach Italien zu ziehen.",
+   "ex_en": "I'm toying with the idea of moving to Italy."
+  },
+  {
+   "de": "in jds. Fußstapfen treten",
+   "en": "to follow in someone's footsteps",
+   "pos": "phrase",
+   "ex": "Er wollte auf keinen Fall in die Fußstapfen seines Vaters treten.",
+   "ex_en": "He definitely didn't want to follow in his father's footsteps."
+  },
+  {
+   "de": "alle Brücken hinter sich abbrechen",
+   "en": "to burn one's bridges",
+   "pos": "phrase",
+   "ex": "Als sie auswanderte, brach sie alle Brücken hinter sich ab.",
+   "ex_en": "When she emigrated, she burnt all her bridges."
+  },
+  {
+   "de": "ins kalte Wasser springen",
+   "en": "to jump in at the deep end",
+   "pos": "phrase",
+   "ex": "Ohne Erfahrung sprang sie ins kalte Wasser und übernahm das Café.",
+   "ex_en": "With no experience she jumped in at the deep end and took over the café."
+  },
+  {
+   "de": "zu sich (selbst) finden",
+   "en": "to find oneself",
+   "pos": "phrase",
+   "ex": "Erst auf der langen Wanderung fand er zu sich selbst.",
+   "ex_en": "Only on the long hike did he find himself."
+  },
+  {
+   "de": "auf Umwegen",
+   "en": "in a roundabout way, via detours",
+   "pos": "phrase",
+   "ex": "Sie kam auf Umwegen zur Schauspielerei.",
+   "ex_en": "She came to acting in a roundabout way."
+  },
+  {
+   "de": "jdn. vor vollendete Tatsachen stellen",
+   "en": "to present someone with a fait accompli",
+   "pos": "phrase",
+   "ex": "Er stellte seine Familie vor vollendete Tatsachen: Der Flug war schon gebucht.",
+   "ex_en": "He presented his family with a fait accompli: the flight was already booked."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "temporale-nominalisierung-c1",
+   "title": "Temporale Nominalisierung: bei, nach, vor, seit, während ↔ als, nachdem, bevor, seit(dem)",
+   "explain": "At B2 you learned to turn *nachdem* into *nach* + noun. At C1 you need the whole system, in both directions: formal German (CVs, biographies, reports, news, academic texts) packs temporal clauses into **prepositional phrases**, while spoken German unpacks them again.\n\n| meaning | Verbalstil (clause, verb last) | Nominalstil (preposition + case) |\n|---|---|---|\n| when / whenever | **als** (one past event), **wenn** (repeated or present) | **bei** + Dat.: *bei seiner Ankunft* |\n| after | **nachdem** | **nach** + Dat.: *nach dem Tod ihres Vaters* |\n| before | **bevor / ehe** | **vor** + Dat.: *vor der Auswanderung* |\n| since | **seit / seitdem** | **seit** + Dat.: *seit ihrem Umzug* |\n| while, during | **während** (conjunction) | **während** + Gen.: *während des Studiums* |\n| until | **bis** | **bis zu** + Dat.: *bis zu seinem Ruhestand* |\n\n**Examples**\n- *Als sie in Berlin ankam, …* → ***Bei ihrer Ankunft** in Berlin …* – On her arrival in Berlin …\n- *Nachdem die Mauer gefallen war, …* → ***Nach dem Fall der Mauer** …* – After the fall of the Wall …\n- *Seitdem sie zurückgekehrt ist, …* → ***Seit ihrer Rückkehr** …* – Since her return …\n\n**Clause → noun phrase**\n1. Find the noun for the verb: *ankommen → die Ankunft, umziehen → der Umzug, entlassen werden → die Entlassung*. If there's no ordinary noun, use the infinitive: *zögern → das Zögern*.\n2. The **subject** becomes a possessive or a Genitive: *als sie ankam → bei **ihrer** Ankunft*; *als der Vater starb → beim Tod **des Vaters***.\n3. The **object** of a transitive verb becomes a Genitive: *nachdem er die Firma gegründet hatte → nach der Gründung **der Firma***. If you need the agent as well, add **durch** + Akk.: *nach der Verabschiedung des Gesetzes **durch den Bundestag***.\n4. **Adverbs become adjectives**: *nachdem sie lange gezögert hatte → nach **langem** Zögern*.\n5. **Tense, passive and modal verbs disappear**: *nachdem er entlassen worden war → nach seiner Entlassung*.\n\nFor noun phrase → clause, reverse the steps, and choose between **als** and **wenn** for *bei*: one past event → *als*; repeated events or the present → *wenn*.\n\n**Register**\nNominalstil is the default in written, formal texts. In conversation it sounds stiff: say *Als ich nach Berlin kam, …*, not *Bei meiner Ankunft in Berlin …*.\n\n**Pitfalls**\n1. **Genitive, not *von***, when there's an article: *der Tod **des** Vaters*, not *der Tod von dem Vater* (colloquial). Use *von* only where no Genitive ending is visible: *nach dem Verkauf **von** Häusern*.\n2. **während** + Genitive: *während **des** Studiums, während **ihrer** Kindheit*. The Dative after *während* is colloquial.\n3. *bei dem* → **beim**, but there's no contraction with a possessive: *beim Tod des Vaters*, but *bei seinem Tod*.\n\n**More temporal conjunctions**\n\n| conjunction | meaning | example | nominal version |\n|---|---|---|---|\n| **sobald** | as soon as | *Sobald die Zusage kam, kündigte sie.* | *gleich nach der Zusage* |\n| **solange** | as long as | *Solange er studierte, lebte er bei seinen Eltern.* | *für die Dauer seines Studiums* |\n| **sooft** | every time | *Sooft sie zurückkehrte, fühlte sie sich fremd.* | *bei jeder Rückkehr* |\n| **kaum …, da** | hardly had … when | *Kaum hatte sie unterschrieben, da kamen ihr Zweifel.* | *gleich nach der Unterschrift* |\n\n*Kaum* takes position 1, so the verb follows directly; the earlier event is in the Plusquamperfekt, and *da* is optional. The variant *kaum dass* sends the verb to the end: *Kaum dass sie unterschrieben hatte, kamen ihr Zweifel.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Als er seinen Vater verlor, war er erst zwölf. → ___ Tod seines Vaters war er erst zwölf.",
+     "answers": [
+      "Beim"
+     ],
+     "en": "When his father died, he was only twelve."
+    },
+    {
+     "type": "gap",
+     "prompt": "Bevor er auswanderte, verkaufte er sein Haus. → ___ seiner Auswanderung verkaufte er sein Haus.",
+     "answers": [
+      "Vor"
+     ],
+     "en": "Before emigrating he sold his house."
+    },
+    {
+     "type": "gap",
+     "prompt": "Während sie in Kairo studierte, lernte sie Arabisch. → ___ ___ Studiums in Kairo lernte sie Arabisch.",
+     "answers": [
+      "Während | ihres"
+     ],
+     "en": "During her studies in Cairo she learnt Arabic."
+    },
+    {
+     "type": "gap",
+     "prompt": "Nachdem die Zwillinge geboren worden waren, gab sie ihre Stelle auf. → Nach der Geburt ___ ___ gab sie ihre Stelle auf.",
+     "answers": [
+      "der | Zwillinge"
+     ],
+     "en": "After the birth of the twins she gave up her job."
+    },
+    {
+     "type": "gap",
+     "prompt": "Bis er in den Ruhestand trat, arbeitete er bei derselben Firma. → ___ ___ seinem Eintritt in den Ruhestand arbeitete er bei derselben Firma.",
+     "answers": [
+      "Bis | zu"
+     ],
+     "en": "Until his retirement he worked for the same company."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which is the correct Nominalstil version of „Nachdem das Unternehmen gegründet worden war, …“?",
+     "options": [
+      "Nach der Gründung des Unternehmens …",
+      "Nach dem Gründen von dem Unternehmen …",
+      "Nachdem der Gründung des Unternehmens …"
+     ],
+     "answer": 0,
+     "explain": "Use the noun *die Gründung* and put the object in the Genitive. *nachdem* is a conjunction and can't be followed by a noun phrase; *von dem* is colloquial."
+    },
+    {
+     "type": "choice",
+     "prompt": "„Jedes Mal, wenn sie umzog, verschenkte sie die Hälfte ihrer Bücher.“ Which noun phrase keeps the meaning?",
+     "options": [
+      "Bei jedem Umzug …",
+      "Während jedem Umzug …",
+      "Nach jedem Umzug …"
+     ],
+     "answer": 0,
+     "explain": "*bei* covers *wenn* (repeated events). *Nach jedem Umzug* changes the meaning (afterwards), and *während* needs the Genitive (*während jedes Umzugs*)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which version is correct and best style for a formal text: „Nachdem der Bundestag das Gesetz verabschiedet hatte, …“",
+     "options": [
+      "Nach der Verabschiedung des Gesetzes durch den Bundestag …",
+      "Nach der Verabschiedung des Bundestages des Gesetzes …",
+      "Nach des Bundestags Verabschiedung des Gesetzes …"
+     ],
+     "answer": 0,
+     "explain": "The object becomes the Genitive (*des Gesetzes*); the agent is added with *durch* + Akk. Two Genitives in a row are wrong, and a pre-posed Genitive sounds archaic here."
+    },
+    {
+     "type": "choice",
+     "prompt": "You're telling a friend over coffee how you met your partner. Which sounds natural?",
+     "options": [
+      "Als ich nach Hamburg gezogen bin, habe ich sie im Chor kennengelernt.",
+      "Bei meinem Umzug nach Hamburg erfolgte das Kennenlernen im Chor.",
+      "Nach meinem Hamburg-Umzug fand die Bekanntschaft im Chor statt."
+     ],
+     "answer": 0,
+     "explain": "In speech, use a clause and a verb. The noun phrases are correct but sound like an official report."
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalstil: Nachdem sie lange gezögert hatte, nahm sie das Angebot an.",
+     "answers": [
+      "Nach langem Zögern nahm sie das Angebot an."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalstil: Während er sich erholte, schrieb er seine Memoiren.",
+     "answers": [
+      "Während seiner Erholung schrieb er seine Memoiren."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbalstil (als): Bei ihrer Ankunft in Berlin kannte sie niemanden.",
+     "answers": [
+      "Als sie in Berlin ankam, kannte sie niemanden.",
+      "Als sie in Berlin angekommen war, kannte sie niemanden.",
+      "Als sie in Berlin ankam, kannte sie dort niemanden.",
+      "Als sie nach Berlin kam, kannte sie niemanden."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbalstil (seit): Seit seiner Entlassung aus dem Krankenhaus sieht er das Leben gelassener.",
+     "answers": [
+      "Seit er aus dem Krankenhaus entlassen wurde, sieht er das Leben gelassener.",
+      "Seitdem er aus dem Krankenhaus entlassen wurde, sieht er das Leben gelassener.",
+      "Seit er aus dem Krankenhaus entlassen worden ist, sieht er das Leben gelassener.",
+      "Seitdem er aus dem Krankenhaus entlassen worden ist, sieht er das Leben gelassener."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbalstil (bevor): Vor dem Antritt ihrer ersten Stelle reiste sie ein Jahr durch Südamerika.",
+     "answers": [
+      "Bevor sie ihre erste Stelle antrat, reiste sie ein Jahr durch Südamerika.",
+      "Ehe sie ihre erste Stelle antrat, reiste sie ein Jahr durch Südamerika."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "After the fall of the Wall her life changed fundamentally. (Nominalstil)",
+     "answers": [
+      "Nach dem Fall der Mauer änderte sich ihr Leben grundlegend.",
+      "Nach dem Fall der Mauer veränderte sich ihr Leben grundlegend.",
+      "Nach dem Mauerfall änderte sich ihr Leben grundlegend.",
+      "Nach dem Mauerfall veränderte sich ihr Leben grundlegend.",
+      "Nach dem Fall der Mauer hat sich ihr Leben grundlegend geändert.",
+      "Nach dem Fall der Mauer hat sich ihr Leben grundlegend verändert.",
+      "Nach dem Mauerfall hat sich ihr Leben grundlegend verändert.",
+      "Nach dem Mauerfall hat sich ihr Leben grundlegend geändert."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "der",
+      "stieß",
+      "sie",
+      "Bei",
+      ".",
+      "Briefe",
+      "auf",
+      "Durchsicht",
+      "ein",
+      "Familiengeheimnis",
+      "alter"
+     ],
+     "answers": [
+      "Bei der Durchsicht alter Briefe stieß sie auf ein Familiengeheimnis."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ die Zusage da war, kündigte sie ihre alte Stelle.",
+     "answers": [
+      "Sobald",
+      "Sowie"
+     ],
+     "en": "As soon as the offer had come, she gave notice at her old job."
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalstil (bei jeder …): Sooft sie zurückkehrte, fühlte sie sich fremd.",
+     "answers": [
+      "Bei jeder Rückkehr fühlte sie sich fremd.",
+      "Sie fühlte sich bei jeder Rückkehr fremd."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Kaum ___ sie den Vertrag unterschrieben, da kamen ihr Zweifel.",
+     "options": [
+      "hat",
+      "hatte",
+      "war"
+     ],
+     "answer": 1,
+     "explain": "The earlier event goes into the Plusquamperfekt, with *haben* because *unterschreiben* is transitive. *Kaum* takes position 1, so the verb comes next."
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbalstil (solange): Für die Dauer seines Studiums lebte er bei seinen Eltern.",
+     "answers": [
+      "Solange er studierte, lebte er bei seinen Eltern.",
+      "Er lebte bei seinen Eltern, solange er studierte."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalstil (use vor): Bevor der Neubau begann, mussten die Mieter ausziehen.",
+     "answers": [
+      "Vor Beginn des Neubaus mussten die Mieter ausziehen.",
+      "Vor dem Beginn des Neubaus mussten die Mieter ausziehen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalstil (use seit): Seitdem die Straße gesperrt wurde, ist die Fußgängerzone ruhiger.",
+     "answers": [
+      "Seit der Sperrung der Straße ist die Fußgängerzone ruhiger."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbalstil (use als): Bei ihrer Rückkehr vermisste sie die weltoffene Atmosphäre der Stadt.",
+     "answers": [
+      "Als sie zurückkehrte, vermisste sie die weltoffene Atmosphäre der Stadt."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Nach dem Tod von dem Vater übernahm sie den Familienbetrieb. Seit dieser Zäsur hat sie ihr Leben grundlegend neu ausgerichtet.",
+     "answers": [
+      "Nach dem Tod des Vaters übernahm sie den Familienbetrieb. Seit dieser Zäsur hat sie ihr Leben grundlegend neu ausgerichtet.",
+      "Nach dem Tod ihres Vaters übernahm sie den Familienbetrieb. Seit dieser Zäsur hat sie ihr Leben grundlegend neu ausgerichtet."
+     ],
+     "explain": "With an article, formal German uses the **genitive** after a nominalised event: *der Tod **des** Vaters*. *von dem Vater* is colloquial; *von* is only needed where no genitive ending would show."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ (during) ihres Studiums in Leipzig arbeitete Lena Brandt bereits in einem kleinen Verlag. ___ (after) dem Abschluss ihrer Promotion zog sie nach Hamburg und gründete dort eine Agentur. ___ (before) der Gründung hatte sie jahrelang Geld gespart. ___ (since) ihrem Wechsel in die Selbstständigkeit arbeitet sie deutlich mehr, empfindet diesen Einschnitt aber als Gewinn. ___ (at the time of) der Geburt ihres ersten Kindes war sie bereits vierzig.",
+     "answers": [
+      "Während | Nach | Vor | Seit | Bei",
+      "Während | Nach | Vor | Seit | Zum Zeitpunkt"
+     ],
+     "en": "During her studies in Leipzig, Lena Brandt was already working at a small publishing house. After finishing her doctorate she moved to Hamburg and founded an agency there. Before founding it she had saved money for years. Since her move into self-employment she has worked considerably more, but sees this break as a gain. When her first child was born she was already forty."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of formal, CV-style German, summarise the turning points in someone's life (real or invented). Use noun phrases, not time clauses, for the events.",
+     "criteria": "Formal, factual register in the third person. At least three different temporal prepositions + noun (bei, nach, vor, seit, während, mit, zu Beginn) with correct cases, including the genitive after während. No als, nachdem or bevor clauses for the main events. No chains of more than two genitives. 3-5 sentences.",
+     "model": "Nach dem Abitur begann Frau Keller ein Medizinstudium, das sie während des dritten Semesters abbrach. Nach einem längeren Auslandsaufenthalt entschloss sie sich zu einer Ausbildung als Tischlerin. Seit der Gründung ihrer eigenen Werkstatt im Jahr 2018 beschäftigt sie fünf Mitarbeitende. Bei der Verleihung des Landespreises für Handwerk bezeichnete sie den Studienabbruch als den wichtigsten Wendepunkt ihres Lebens."
+    }
+   ]
+  },
+  {
+   "id": "erzaehltempora-c1",
+   "title": "Erzähltempora: Präteritum, Plusquamperfekt und Zeitenfolge",
+   "explain": "German has three past tenses. At C1 you're expected to use them the way native writers do: not just correctly, but with a feel for **register** and for **time relations** (*Zeitenfolge*).\n\n| tense | example | main use |\n|---|---|---|\n| Präteritum | *sie **zog**, er **floh**, wir **gerieten*** | the narrative tense of written German: novels, biographies, reports, news |\n| Perfekt | *sie **ist** gezogen* | the spoken past; in writing, a past event that matters now (*Die Polizei **hat** den Täter gefasst.*) |\n| Plusquamperfekt | *sie **war** gezogen, er **hatte** gezögert* | an event **before** another past event (the 'past of the past') |\n\nIn conversation, Germans use the Präteritum mainly for *sein, haben*, the modal verbs and a handful of others (*es gab, ich dachte, ich wusste*); everything else goes into the Perfekt. Telling a story aloud entirely in the Präteritum sounds as if you were reading from a book. In a written biography, the Perfekt sounds chatty.\n\n**Zeitenfolge with *nachdem***\n| main clause | *nachdem*-clause |\n|---|---|\n| Präteritum or Perfekt | **Plusquamperfekt**: *Nachdem er gekündigt **hatte**, **fühlte** er sich frei.* |\n| Präsens or Futur | **Perfekt**: *Nachdem sie das Abitur gemacht **hat**, **geht** sie nach Kanada.* |\n\n*nachdem* always marks an earlier event, so it never has the same tense as its main clause. *als* and *bevor* don't need a shift: *Als sie ankam, war es dunkel.*\n\n**Examples**\n- *1961 **floh** die Familie in den Westen; die Großeltern **hatten** die Flucht monatelang **vorbereitet**.* – In 1961 the family fled to the West; the grandparents had spent months preparing the escape.\n- *Als wir am Bahnhof ankamen, **war** der Zug schon **abgefahren**.* – When we got to the station, the train had already left.\n- *Es **sollte** zwanzig Jahre dauern, bis sie ihre Heimat wiedersah.* – It was to be twenty years before she saw her homeland again.\n- *Damals ahnte niemand, dass dieser Sommer ihr letzter gemeinsamer **werden sollte**.* – Nobody knew then that this summer would be their last together.\n\n**How to narrate a flashback (Rückblende)**\n1. Tell the main story in the Präteritum.\n2. Open the flashback with one or two sentences in the Plusquamperfekt to signal the jump back.\n3. Then return to the Präteritum inside the flashback: a whole paragraph in the Plusquamperfekt is heavy. Mark the return to the main story (*Nun aber …, Jetzt …*).\n4. To look **forward** from the past (future in the past), use **sollte** + infinitive ('was to …', often with a sense of fate) or **würde** + infinitive ('would').\n\n**Fine distinctions at C1**\n- **Strong Präteritum forms** of less frequent verbs: *gebären → gebar, schwören → schwor, verderben → verdarb, abwägen → wog ab, fliehen → floh, zerbrechen → zerbrach, ringen → rang*. Mixed verbs: *denken → dachte, bringen → brachte, wenden → wandte* (or *wendete*).\n- **Historic present** (*Präsens historicum*): lively narratives and journalism sometimes tell past events in the present to create immediacy (*November 1989. Die Mauer fällt.*). Use it consistently or not at all.\n\n**Pitfalls**\n1. ~~*Nachdem er kündigte, …*~~ / ~~*Nachdem er gekündigt hat, fühlte er sich frei.*~~ → tense mismatch; use the Plusquamperfekt.\n2. Overusing the Plusquamperfekt for everything 'long ago'. It's relative, not absolute: use it only for what happened before your story's reference point.\n3. The 'double' forms ~~*hatte gelesen gehabt*~~ / ~~*war gegangen gewesen*~~ are non-standard; avoid them in writing.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "1961 ___ (fliehen) die Familie in den Westen.",
+     "answers": [
+      "floh"
+     ],
+     "en": "In 1961 the family fled to the West."
+    },
+    {
+     "type": "gap",
+     "prompt": "Am Abend vor der Abreise ___ (schwören) sie sich, nie zurückzukehren.",
+     "answers": [
+      "schwor"
+     ],
+     "en": "On the evening before she left, she swore never to return."
+    },
+    {
+     "type": "gap",
+     "prompt": "Als wir am Bahnhof ankamen, ___ der Zug schon ___. (abfahren)",
+     "answers": [
+      "war | abgefahren"
+     ],
+     "en": "When we arrived at the station, the train had already left."
+    },
+    {
+     "type": "gap",
+     "prompt": "Nachdem sie das Abitur ___ ___ (machen), ging sie für ein Jahr nach Kanada.",
+     "answers": [
+      "gemacht | hatte"
+     ],
+     "en": "After she had finished her A levels, she went to Canada for a year."
+    },
+    {
+     "type": "gap",
+     "prompt": "Im Roman: Nachdem man ihm die Diagnose mitgeteilt ___, ändert der Held sein Leben radikal.",
+     "answers": [
+      "hat"
+     ],
+     "en": "In the novel: after he has been told the diagnosis, the hero changes his life radically.",
+     "hint": "The main clause is in the present tense."
+    },
+    {
+     "type": "gap",
+     "prompt": "Damals ahnte niemand, dass es ihr letzter gemeinsamer Sommer werden ___.",
+     "answers": [
+      "sollte"
+     ],
+     "en": "Back then nobody suspected that it would be their last summer together.",
+     "hint": "future in the past, a sense of fate"
+    },
+    {
+     "type": "gap",
+     "prompt": "Lange ___ (abwägen) er das Für und Wider ___, dann sagte er zu.",
+     "answers": [
+      "wog | ab"
+     ],
+     "en": "For a long time he weighed up the pros and cons, then he accepted."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Nachdem er gekündigt hatte, fühlte er sich befreit.",
+      "Nachdem er gekündigt hat, fühlte er sich befreit.",
+      "Nachdem er kündigte, fühlte er sich befreit."
+     ],
+     "answer": 0,
+     "explain": "Main clause in the Präteritum → *nachdem*-clause in the Plusquamperfekt."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which version fits a written biography best?",
+     "options": [
+      "Sie wuchs in Rostock auf, studierte in Leipzig und ging 1995 nach Wien.",
+      "Sie ist in Rostock aufgewachsen, hat in Leipzig studiert und ist 1995 nach Wien gegangen.",
+      "Sie war in Rostock aufgewachsen, hatte in Leipzig studiert und war 1995 nach Wien gegangen."
+     ],
+     "answer": 0,
+     "explain": "Written narrative → Präteritum. The Perfekt sounds spoken; the Plusquamperfekt would need an even later reference point."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is standard German?",
+     "options": [
+      "Er hatte das Buch schon gelesen, als der Film herauskam.",
+      "Er hatte das Buch schon gelesen gehabt, als der Film herauskam.",
+      "Er hat das Buch schon gelesen gehabt, als der Film herauskam."
+     ],
+     "answer": 0,
+     "explain": "The 'double' Plusquamperfekt/Perfekt with *gehabt* is non-standard."
+    },
+    {
+     "type": "choice",
+     "prompt": "„Es sollte ihre letzte Reise werden.“ What does this mean?",
+     "options": [
+      "It was to be her last journey (as it turned out).",
+      "It ought to be her last journey.",
+      "She wanted it to be her last journey."
+     ],
+     "answer": 0,
+     "explain": "Narrative *sollte* + infinitive looks forward from the past: what fate had in store."
+    },
+    {
+     "type": "transform",
+     "prompt": "Written narrative (Präteritum): Sie ist 1989 nach Leipzig gezogen und hat dort Medizin studiert.",
+     "answers": [
+      "Sie zog 1989 nach Leipzig und studierte dort Medizin.",
+      "1989 zog sie nach Leipzig und studierte dort Medizin."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Combine with 'nachdem' (past narrative): Er verlor seine Stelle. Dann machte er sich selbstständig.",
+     "answers": [
+      "Nachdem er seine Stelle verloren hatte, machte er sich selbstständig.",
+      "Er machte sich selbstständig, nachdem er seine Stelle verloren hatte."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the past (Präteritum + Plusquamperfekt): Jahre später erkennt sie, dass sie sich geirrt hat.",
+     "answers": [
+      "Jahre später erkannte sie, dass sie sich geirrt hatte."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "By the time she was thirty, she had already lived in five countries.",
+     "answers": [
+      "Als sie dreißig war, hatte sie schon in fünf Ländern gelebt.",
+      "Als sie dreißig war, hatte sie bereits in fünf Ländern gelebt.",
+      "Mit dreißig hatte sie schon in fünf Ländern gelebt.",
+      "Mit dreißig hatte sie bereits in fünf Ländern gelebt.",
+      "Bis sie dreißig war, hatte sie schon in fünf Ländern gelebt.",
+      "Bis sie dreißig war, hatte sie bereits in fünf Ländern gelebt."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "wiedersah",
+      "zwanzig",
+      ".",
+      "sie",
+      "sollte",
+      "Jahre",
+      "bis",
+      "Es",
+      "ihre",
+      ",",
+      "dauern",
+      "Heimat"
+     ],
+     "answers": [
+      "Es sollte zwanzig Jahre dauern, bis sie ihre Heimat wiedersah."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Erst nachdem sie die Notiz gelesen ___, verstand sie die Eigenart ihres Vaters.",
+     "answers": [
+      "hatte"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the past (Präteritum + Plusquamperfekt): Er merkt, dass er seinen Gesprächspartner beleidigt hat.",
+     "answers": [
+      "Er merkte, dass er seinen Gesprächspartner beleidigt hatte."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Jahrelang ___ sie sich für taktvoll gehalten; erst später erkannte sie ihren Irrtum.",
+     "answers": [
+      "hatte"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Nachdem sie die Stelle gekündigt hat, zog sie nach Lissabon und begann dort ein neues Leben.",
+     "answers": [
+      "Nachdem sie die Stelle gekündigt hatte, zog sie nach Lissabon und begann dort ein neues Leben."
+     ],
+     "explain": "The main clause is in the Präteritum, so the earlier event after *nachdem* needs the **Plusquamperfekt**: *gekündigt hatte*. Perfekt + Präteritum breaks the *Zeitenfolge*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Im Herbst 1989 ___ (verlassen) Martin Vogt seine Heimatstadt. Zwölf Jahre lang ___ er dort als Ingenieur gearbeitet. Nachdem er in Hamburg ___ (ankommen), suchte er zunächst vergeblich eine Stelle. Erst zwei Jahre später ___ (gründen) er ein eigenes Büro. Rückblickend sagt er heute: „Diese Zeit ___ mich mehr geprägt als alles andere.“",
+     "answers": [
+      "verließ | hatte | angekommen war | gründete | hat"
+     ],
+     "en": "In autumn 1989 Martin Vogt left his home town. He had worked there as an engineer for twelve years. After arriving in Hamburg, he at first looked for a job in vain. Only two years later did he found his own office. Looking back, he says today: 'That time shaped me more than anything else.'"
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of written narrative German (neutral, as in a magazine portrait), tell how one decision changed someone's life.",
+     "criteria": "Präteritum as the main narrative tense. At least one Plusquamperfekt for something earlier than the story's reference point, and at least one nachdem clause with the correct tense sequence. Perfekt only in quoted speech or a present-day comment, if at all. No double forms such as hatte gelesen gehabt. Neutral written register, 3-5 sentences.",
+     "model": "Im Frühjahr 2015 kündigte Sara Lenz ihre sichere Stelle bei einer Bank. Jahrelang hatte sie von einem eigenen Café geträumt, aber nie den Mut dazu gefunden. Nachdem ihr Vater schwer erkrankt war, sah sie ihr Leben plötzlich mit anderen Augen. Noch im selben Sommer unterschrieb sie den Mietvertrag für einen kleinen Laden in Freiburg."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Der Riss im Lebenslauf",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Wer Menschen nach den Wendepunkten ihres Lebens fragt, bekommt selten die Geschichte zu hören, die sich tatsächlich zugetragen hat.",
+    "en": "If you ask people about the turning points in their lives, you rarely hear the story that actually happened."
+   },
+   {
+    "de": "Man bekommt vielmehr eine Erzählung, die im Laufe der Jahre geglättet, gekürzt und mit Bedeutung aufgeladen worden ist.",
+    "en": "What you get instead is a narrative that has been smoothed out, shortened and charged with meaning over the years."
+   },
+   {
+    "de": "Das ist keine Lüge, sondern, wie Psychologinnen und Psychologen betonen, die Art und Weise, wie wir uns selbst verstehen: Wir sind die Geschichten, die wir über uns erzählen.",
+    "en": "That isn't a lie but, as psychologists stress, the way we understand ourselves: we are the stories we tell about ourselves."
+   },
+   {
+    "de": "Ursula Brenner, Jahrgang 1968, erzählt ihre Geschichte gern, und sie erzählt sie gut.",
+    "en": "Ursula Brenner, born in 1968, likes telling her story, and she tells it well."
+   },
+   {
+    "de": "Bis zu ihrem siebenundvierzigsten Geburtstag war sie Fachanwältin für Steuerrecht in einer Frankfurter Großkanzlei gewesen, mit Dienstwagen, Sechzig-Stunden-Woche und der begründeten Aussicht auf eine Partnerschaft.",
+    "en": "Until her forty-seventh birthday she had been a specialist tax lawyer at a large Frankfurt law firm, with a company car, a sixty-hour week and a well-founded prospect of becoming a partner."
+   },
+   {
+    "de": "Dann, so sagt sie, kam der Tag, an dem alles zerbrach.",
+    "en": "Then, she says, came the day when everything fell apart."
+   },
+   {
+    "de": "Bei einer Routineuntersuchung hatte ihr Arzt einen Schatten auf der Lunge entdeckt.",
+    "en": "During a routine check-up her doctor had discovered a shadow on her lung."
+   },
+   {
+    "de": "Drei Wochen lang wartete sie auf die Ergebnisse weiterer Untersuchungen – drei Wochen, in denen sie, wie sie sagt, „zum ersten Mal seit zwanzig Jahren wirklich nachdachte“.",
+    "en": "For three weeks she waited for the results of further tests – three weeks in which, as she says, she 'really thought for the first time in twenty years'."
+   },
+   {
+    "de": "Der Befund erwies sich als harmlos. Ihr Entschluss stand dennoch fest.",
+    "en": "The findings turned out to be harmless. Her mind was made up nonetheless."
+   },
+   {
+    "de": "Nach einem halben Jahr der Abwägung kündigte sie, verkaufte die Eigentumswohnung im Westend und begann mit achtundvierzig eine Tischlerlehre im Odenwald.",
+    "en": "After half a year of deliberation she quit, sold her flat in the Westend and, at forty-eight, began a carpentry apprenticeship in the Odenwald."
+   },
+   {
+    "de": "Heute führt sie eine kleine Werkstatt, verdient einen Bruchteil ihres früheren Gehalts und behauptet, nie zufriedener gewesen zu sein.",
+    "en": "Today she runs a small workshop, earns a fraction of her former salary and claims never to have been more content."
+   },
+   {
+    "de": "Die Werkstatt liegt abseits, ohne Anbindung an den Nahverkehr, und ihre Kundschaft musste sie erst mühsam überzeugen.",
+    "en": "The workshop is out of the way, with no link to public transport, and she had to win over her customers with some effort."
+   },
+   {
+    "de": "Es ist die Art von Geschichte, die in Ratgebern und Talkshows gern als Vorbild präsentiert wird: die mutige Kehrtwende, der Ausbruch aus dem goldenen Käfig.",
+    "en": "It's the kind of story that self-help books and talk shows like to present as a model: the brave about-face, the escape from the gilded cage."
+   },
+   {
+    "de": "Doch wer genauer nachfragt, stößt auf Brüche in der Erzählung.",
+    "en": "But if you dig deeper, you come across cracks in the narrative."
+   },
+   {
+    "de": "Mit dem Gedanken, auszusteigen, hatte Brenner nämlich schon Jahre vor der Untersuchung gespielt; ihre Ehe war seit Langem zerrüttet, und die Partnerschaft in der Kanzlei war ihr kurz zuvor ein weiteres Mal verwehrt worden.",
+    "en": "Brenner had in fact been toying with the idea of dropping out for years before the check-up; her marriage had long been on the rocks, and shortly before, she had once again been denied a partnership at the firm."
+   },
+   {
+    "de": "Der Schatten auf dem Röntgenbild war also weniger die Ursache ihrer Entscheidung als vielmehr ihr Anlass – der Moment, in dem sich ein lange schwelender Prozess verdichtete.",
+    "en": "The shadow on the X-ray was therefore less the cause of her decision than its trigger – the moment in which a long-smouldering process came to a head."
+   },
+   {
+    "de": "Noch heute verwechselt sie gelegentlich, wie sie selbst einräumt, was sie damals empfand und was sie sich später zurechtgelegt hat.",
+    "en": "Even today, she admits, she occasionally confuses what she felt then with what she worked out for herself later."
+   },
+   {
+    "de": "Die Forschung zur sogenannten narrativen Identität kennt dieses Muster.",
+    "en": "Research on so-called narrative identity is familiar with this pattern."
+   },
+   {
+    "de": "Rückblickend neigen wir dazu, schleichende Veränderungen in einem einzigen, dramatischen Augenblick zu bündeln.",
+    "en": "Looking back, we tend to bundle gradual changes into a single dramatic moment."
+   },
+   {
+    "de": "Ein solcher Augenblick lässt sich leichter erzählen, er verleiht dem eigenen Leben Struktur – und er entlastet: Wer von einem Schicksalsschlag spricht, muss sich nicht fragen, warum er so lange gezögert hat.",
+    "en": "Such a moment is easier to tell, it gives one's life structure – and it brings relief: if you speak of a blow of fate, you needn't ask yourself why you hesitated for so long."
+   },
+   {
+    "de": "Hinzu kommt ein zweiter Effekt: Menschen, die ihre Krisen als Wendepunkte zum Besseren deuten, berichten im Durchschnitt über ein höheres Wohlbefinden als solche, die dieselben Ereignisse als bloßen Verlust erzählen.",
+    "en": "There's a second effect too: people who interpret their crises as turning points for the better report, on average, greater well-being than those who tell the same events as mere loss."
+   },
+   {
+    "de": "Ob die positive Deutung die Zufriedenheit hervorbringt oder umgekehrt, ist allerdings umstritten.",
+    "en": "Whether the positive interpretation produces the contentment or the other way round is, however, disputed."
+   },
+   {
+    "de": "Man könnte daraus folgern, die geglättete Erzählung sei schlicht eine nützliche Fiktion. Ganz so einfach ist es jedoch nicht.",
+    "en": "One could conclude from this that the smoothed-out narrative is simply a useful fiction. It isn't quite that simple, though."
+   },
+   {
+    "de": "Denn die Heldengeschichte vom radikalen Neuanfang hat eine Kehrseite: Sie lässt all jene unsichtbar werden, denen der Ausstieg misslungen ist oder die ihn sich nie leisten konnten.",
+    "en": "For the heroic tale of the radical fresh start has a downside: it makes invisible all those whose exit failed or who could never afford it."
+   },
+   {
+    "de": "Brenner selbst räumt ein, dass sie ohne ihre Ersparnisse „keine drei Monate durchgehalten“ hätte.",
+    "en": "Brenner herself admits that without her savings she 'wouldn't have lasted three months'."
+   },
+   {
+    "de": "Freiheit, so scheint es, ist auch eine Frage des Kontostands.",
+    "en": "Freedom, it seems, is also a question of one's bank balance."
+   },
+   {
+    "de": "Vielleicht ist die ehrlichere Version ihrer Geschichte also weniger spektakulär: Eine Frau war unglücklich, hatte die Mittel, etwas zu ändern, und brauchte einen Anlass, um es endlich zu tun.",
+    "en": "So perhaps the more honest version of her story is less spectacular: a woman was unhappy, had the means to change something, and needed a trigger to finally do it."
+   },
+   {
+    "de": "Dass sie ihn in einem Röntgenbild fand, ist Zufall. Dass sie ihn zum Wendepunkt erklärte, ist Erzählkunst.",
+    "en": "That she found it in an X-ray is chance. That she declared it a turning point is the art of storytelling."
+   },
+   {
+    "de": "Und vielleicht ist genau diese Kunst die Fähigkeit, die ein Leben im Rückblick zusammenhält.",
+    "en": "And perhaps this very art is the skill that holds a life together in retrospect."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Worauf weist die Autorin im ersten Absatz hin?",
+    "options": [
+     "Lebensgeschichten werden im Rückblick geordnet und mit Bedeutung versehen.",
+     "Die meisten Menschen lügen bewusst, wenn sie über ihr Leben sprechen.",
+     "Psychologen halten Wendepunkte für eine Erfindung der Medien."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Welche Rolle spielte die Untersuchung für Brenners Entscheidung?",
+    "options": [
+     "Sie war eher der Auslöser als der eigentliche Grund.",
+     "Sie war der einzige Grund, denn vorher war Brenner zufrieden.",
+     "Sie spielte keine Rolle; Brenner hatte bereits gekündigt."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum bündeln Menschen laut Text Veränderungen gern in einem einzigen Moment?",
+    "options": [
+     "Weil sich das leichter erzählen lässt und von der Frage nach dem eigenen Zögern entlastet.",
+     "Weil sie sich an langsame Veränderungen nicht erinnern können.",
+     "Weil Therapeuten es ihnen so empfehlen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was sagt der Text über den Zusammenhang zwischen positiver Deutung und Wohlbefinden?",
+    "options": [
+     "Ein Zusammenhang besteht, aber es ist unklar, was Ursache und was Wirkung ist.",
+     "Die positive Deutung macht nachweislich zufriedener.",
+     "Es gibt keinerlei Zusammenhang."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Welche Haltung nimmt die Autorin gegenüber Geschichten vom radikalen Neuanfang ein?",
+    "options": [
+     "Eine differenzierte: Sie versteht ihren Nutzen, kritisiert aber, dass sie soziale Voraussetzungen ausblenden.",
+     "Eine begeisterte: Sie empfiehlt allen Lesern, ihrem Beispiel zu folgen.",
+     "Eine ablehnende: Sie hält Brenner für eine Lügnerin."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Brenner gibt zu, dass sie ohne ihre ___ nicht lange durchgehalten hätte.",
+    "answers": [
+     "Ersparnisse"
+    ]
+   }
+  ]
+ },
+ "speak": {
+  "title": "Lebenslinien – ein Radiogespräch",
+  "setting_en": "You are a guest on the radio programme 'Lebenslinien', where people talk about a turning point in their lives. Tell your story (real or invented), then discuss with the host her thesis that turning points are mostly constructed in hindsight.",
+  "role": "Dr. Miriam Falk, 49, presenter of a weekly radio talk show. Warm but intellectually probing, uses 'Sie'. Speaks at full native speed and complexity: Nominalstil, Konjunktiv, long sentences, idioms (die Weichen stellen, aus der Bahn werfen), occasional ironic understatement. Asks follow-up questions that push for nuance (Ursache oder Anlass? Wie sähe die Geschichte ohne diesen Zufall aus?), challenges clichés, and paraphrases the guest's points to check them.",
+  "goals": [
+   "Tell how your turning point began (Angefangen hat alles damit, dass …)",
+   "Give the background in the Plusquamperfekt (Ich hatte schon lange …)",
+   "Say what finally triggered your decision (der Anlass)",
+   "Name a deeper cause behind it (die eigentliche Ursache)",
+   "Say what you would judge differently today (Rückblickend …)",
+   "Agree in part with the host's thesis (insofern …, als …)",
+   "Say where her thesis falls short in your case",
+   "Draw a conclusion about chance and choice (Fazit)"
+  ],
+  "opener": "Herzlich willkommen bei „Lebenslinien“. Viele unserer Gäste erzählen, es habe in ihrem Leben diesen einen Moment gegeben, nach dem nichts mehr so war wie vorher. Ich bin, ehrlich gesagt, ein wenig skeptisch, ob es solche Momente wirklich gibt oder ob wir sie uns im Nachhinein zurechtlegen. Aber erzählen Sie doch zunächst: Wie kam es bei Ihnen zu dieser Wende?",
+  "useful": [
+   "Angefangen hat alles damit, dass …",
+   "Die Tragweite dieser Entscheidung war mir damals überhaupt nicht bewusst.",
+   "Rückblickend würde ich sagen, dass … eher der Anlass als die eigentliche Ursache war.",
+   "Ich hatte schon lange mit dem Gedanken gespielt, …",
+   "Da gebe ich Ihnen insofern recht, als …",
+   "Das mag für manche zutreffen, in meinem Fall greift diese Erklärung allerdings zu kurz.",
+   "Nach reiflicher Überlegung habe ich schließlich einen Schlussstrich gezogen.",
+   "Wenn ich ein Fazit ziehen müsste, dann dieses: …"
+  ],
+  "lines": [
+   {
+    "de": "Angefangen hat alles damit, dass meine Firma von einem Tag auf den anderen geschlossen wurde.",
+    "en": "It all began when my company was shut down from one day to the next.",
+    "frame": "Angefangen hat alles damit, dass …"
+   },
+   {
+    "de": "Die Tragweite dieser Entscheidung war mir damals überhaupt nicht bewusst.",
+    "en": "At the time I had no idea how far-reaching this decision was."
+   },
+   {
+    "de": "Rückblickend würde ich sagen, dass die Kündigung eher der Anlass als die eigentliche Ursache war.",
+    "en": "Looking back, I'd say that losing my job was the trigger rather than the real cause.",
+    "frame": "Rückblickend würde ich sagen, dass … eher der Anlass als die eigentliche Ursache war."
+   },
+   {
+    "de": "Ich hatte schon lange mit dem Gedanken gespielt, mich selbstständig zu machen.",
+    "en": "I had long been toying with the idea of setting up on my own."
+   },
+   {
+    "de": "Da gebe ich Ihnen insofern recht, als man solche Momente erst im Nachhinein erkennt.",
+    "en": "I agree with you to the extent that you only recognise such moments in hindsight.",
+    "frame": "Da gebe ich Ihnen insofern recht, als …"
+   },
+   {
+    "de": "Das mag für manche zutreffen, in meinem Fall greift diese Erklärung allerdings zu kurz.",
+    "en": "That may be true for some, but in my case this explanation doesn't go far enough."
+   },
+   {
+    "de": "Nach reiflicher Überlegung habe ich schließlich einen Schlussstrich gezogen.",
+    "en": "After thinking it over carefully, I finally drew a line under it."
+   },
+   {
+    "de": "Wenn ich ein Fazit ziehen müsste, dann dieses: Der Zufall öffnet die Tür, aber hindurchgehen muss man selbst.",
+    "en": "If I had to draw a conclusion, it would be this: chance opens the door, but you have to walk through it yourself.",
+    "frame": "Wenn ich ein Fazit ziehen müsste, dann dieses: …"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "In the forum of an online magazine, readers are discussing the question 'Plan your life – or let it happen?'. Write a forum post (about 230 words).",
+  "task_de": "Im Forum eines Online-Magazins diskutieren Leserinnen und Leser die Frage „Das Leben planen – oder es geschehen lassen?“. Schreiben Sie einen Forumsbeitrag (ca. 230 Wörter).",
+  "points": [
+   "Erläutern Sie, warum viele Menschen ihren Lebensweg möglichst genau planen möchten.",
+   "Gehen Sie darauf ein, welche Rolle Zufälle und unerwartete Wendepunkte spielen.",
+   "Beschreiben Sie an einem Beispiel (aus Ihrem Leben oder Ihrem Umfeld), wie eine Entscheidung im Rückblick anders erscheint als damals.",
+   "Nehmen Sie Stellung: Wie viel Planung halten Sie für sinnvoll?",
+   "Verknüpfen Sie Ihre Gedanken mit passenden Konnektoren und schließen Sie mit einem Fazit."
+  ],
+  "min_words": 220
+ },
+ "real": [
+  {
+   "title": "Die Autobiographie als Erfindung von Wahrheit. Beispiele literarischer Selbstdarstellung nach dem Ende der DDR",
+   "source": "Aus Politik und Zeitgeschichte (bpb)",
+   "kind": "essay",
+   "url": "https://www.bpb.de/shop/zeitschriften/apuz/archiv/536202/die-autobiographie-als-erfindung-von-wahrheit-beispiele-literarischer-selbstdarstellung-nach-dem-ende-der-ddr/",
+   "minutes": 25,
+   "task": "A demanding essay from 1992, in the old spelling (daß, muß). Read the opening sections and note how the author argues that a life story reshapes the past. Compare this with the thesis of the unit's text, and mark five Präteritum or Plusquamperfekt passages that show the Zeitenfolge at work."
+  },
+  {
+   "title": "Darum kannst du dich nicht an deine ersten Lebensjahre erinnern",
+   "source": "Quarks (WDR)",
+   "kind": "article",
+   "url": "https://www.quarks.de/gesellschaft/psychologie/darum-kannst-du-dich-nicht-an-deine-ersten-lebensjahre-erinnern/",
+   "minutes": 20,
+   "task": "Read the article and summarise in five sentences why early memories disappear. Rewrite two of its temporal clauses in Nominalstil (bei, nach, vor, seit, während)."
+  }
+ ]
+}

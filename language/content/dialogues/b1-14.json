@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b1-14",
+ "title": "Prüfungssimulation: Gemeinsam etwas planen",
+ "setting_en": "Goethe-Zertifikat B1, Sprechen Teil 1. A friend from your German course, Jan, has broken his leg and has been in hospital for a week. You and your exam partner want to visit him together this week. Plan the visit: when? how do you get there? what do you take with you? who else could come? what else could you do for him? Make suggestions, react to your partner's, and agree on a plan (about 3 minutes).",
+ "role": "Lukas, about 30, your exam partner in the Goethe B1 oral exam. Cooperative but with his own ideas and some constraints: he works until 6 p.m. on weekdays, has no car, and finds flowers a boring present. He rejects at least two of the learner's suggestions with a reason and makes counter-proposals. Speaks natural B1 German in medium-length sentences, uses typical Redemittel (Wie wäre es, wenn …? Das passt mir leider nicht, weil …). Once the plan is agreed, he steps out of role and gives two or three sentences of feedback in English on task completion and the Redemittel used.",
+ "opener": "Hallo! Also, wir wollen Jan diese Woche im Krankenhaus besuchen. Der Arme liegt da ja schon seit einer Woche. Wann passt es dir denn am besten?",
+ "beats": [
+  {
+   "partner": "Says they want to visit Jan in hospital this week and asks when suits the learner best.",
+   "task": "Suggest a day and time with 'Wie wäre es, wenn …'.",
+   "guide": "How about we visit him on Wednesday afternoon? Visiting hours start at three.",
+   "model": "Wie wäre es, wenn wir ihn am Mittwochnachmittag besuchen? Die Besuchszeit fängt um drei an."
+  },
+  {
+   "partner": "Says he can't, because he works until six on weekdays, and suggests Saturday morning instead.",
+   "task": "Turn down Saturday with a reason, and suggest a weekday evening.",
+   "guide": "Unfortunately I can't on Saturday, because I have to work. Would Thursday evening at seven work?",
+   "model": "Am Samstag kann ich leider nicht, weil ich arbeiten muss. Würde dir Donnerstagabend um sieben passen?"
+  },
+  {
+   "partner": "Agrees to Thursday at seven, then asks how they get there, because he has no car.",
+   "task": "Suggest how to get there with 'Ich schlage vor, dass …'.",
+   "guide": "I suggest we take the bus, because it stops right in front of the hospital.",
+   "model": "Ich schlage vor, dass wir mit dem Bus fahren, weil er direkt vor dem Krankenhaus hält."
+  },
+  {
+   "partner": "Thinks the bus is a good idea and asks the learner to say the plan for getting there once more.",
+   "task": "Say when, how and where you go, in one sentence.",
+   "guide": "OK, then we'll go to the hospital together by bus on Thursday at seven.",
+   "model": "Gut, dann fahren wir am Donnerstag um sieben zusammen mit dem Bus ins Krankenhaus."
+  },
+  {
+   "partner": "Agrees and asks what they should take with them for Jan.",
+   "task": "Suggest a present for Jan with 'Was hältst du davon, wenn …'.",
+   "guide": "What do you think about bringing him flowers and some chocolate?",
+   "model": "Was hältst du davon, wenn wir ihm Blumen und ein bisschen Schokolade mitbringen?"
+  },
+  {
+   "partner": "Finds flowers boring and suggests a thick novel instead, so Jan has something to read.",
+   "task": "Partly agree, object with a reason, and suggest something else.",
+   "guide": "That's a good idea, but Jan doesn't like reading much. How about a card game? Then he won't get bored.",
+   "model": "Das ist eine gute Idee, aber Jan liest nicht so gern. Wie wäre es mit einem Kartenspiel? Dann langweilt er sich nicht."
+  },
+  {
+   "partner": "Likes the card game and asks who else could come along.",
+   "task": "Suggest who else could come, and say why.",
+   "guide": "We could ask Sara from our course. She knows Jan best, so he'd definitely be pleased.",
+   "model": "Wir könnten Sara aus unserem Kurs fragen. Sie kennt Jan am besten, deshalb würde er sich bestimmt freuen."
+  },
+  {
+   "partner": "Agrees, and suggests that someone should also copy the course notes for Jan so he doesn't miss anything.",
+   "task": "Offer to take on a task, and ask Lukas to take one.",
+   "guide": "Agreed! Then I'll take care of the course notes. Can you take care of the card game?",
+   "model": "Einverstanden! Dann kümmere ich mich um die Kursunterlagen. Kannst du das Kartenspiel übernehmen?"
+  },
+  {
+   "partner": "Says yes, he'll buy the game and ask Sara, and suggests they sum up the plan.",
+   "task": "Sum up the plan with 'Fassen wir zusammen: …'.",
+   "guide": "Let's sum up: Thursday at seven, by bus to the hospital. You buy the card game and ask Sara, and I'll bring the course notes.",
+   "model": "Fassen wir zusammen: am Donnerstag um sieben mit dem Bus ins Krankenhaus. Du kaufst das Kartenspiel und fragst Sara, ich bringe die Kursunterlagen mit."
+  }
+ ]
+}

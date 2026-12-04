@@ -1,0 +1,58 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a2-06",
+ "title": "Das Vorstellungsgespräch",
+ "setting_en": "You have applied for a part-time job at the reception of a hotel in Munich. Today is your job interview with the hotel manager.",
+ "role": "Herr Wagner, about 50, manager of a mid-sized hotel. Friendly but formal; uses 'Sie'. Speaks clear, slow A2 German: short questions, Perfekt, reflexive verbs (sich vorstellen, sich bewerben) and wenn/als clauses. Asks about experience, strengths, languages and when the learner can work, and answers the learner's questions about the job.",
+ "opener": "Guten Tag! Schön, dass Sie da sind. Bitte nehmen Sie Platz. Stellen Sie sich doch bitte kurz vor.",
+ "beats": [
+  {
+   "partner": "Welcomes the learner, offers a seat and asks them to introduce themselves.",
+   "task": "Introduce yourself and say which job you're applying for.",
+   "guide": "Sure. My name is … and I'm applying for the job at reception.",
+   "model": "Gern. Ich heiße … und ich bewerbe mich um die Stelle am Empfang."
+  },
+  {
+   "partner": "Thanks them and asks whether they already have experience in a hotel or with customers.",
+   "task": "Talk about your experience, using an als-clause.",
+   "guide": "When I lived in …, I worked as a ….",
+   "model": "Als ich in … gewohnt habe, habe ich als … gearbeitet."
+  },
+  {
+   "partner": "Says that sounds good and asks what their strengths are.",
+   "task": "Name two of your strengths.",
+   "guide": "I'm reliable and a good team player.",
+   "model": "Ich bin zuverlässig und teamfähig."
+  },
+  {
+   "partner": "Says many guests come from abroad and asks which languages they speak.",
+   "task": "Say which languages you speak.",
+   "guide": "I speak … and a little German.",
+   "model": "Ich spreche … und ein bisschen Deutsch."
+  },
+  {
+   "partner": "Explains the job is part-time and asks when they can work.",
+   "task": "Say when you can work, using a wenn-clause.",
+   "guide": "I can work in the mornings during the week. If necessary, I can also work at the weekend.",
+   "model": "Ich kann unter der Woche vormittags arbeiten. Wenn es nötig ist, kann ich auch am Wochenende arbeiten."
+  },
+  {
+   "partner": "Says that is very flexible and asks if they have any questions.",
+   "task": "Ask Herr Wagner about the working hours.",
+   "guide": "Yes, I have a question. What are the working hours?",
+   "model": "Ja, ich habe eine Frage. Wie sind die Arbeitszeiten?"
+  },
+  {
+   "partner": "Explains the early and late shifts, about twenty hours a week.",
+   "task": "Ask what your tasks at reception would be.",
+   "guide": "And what are my tasks at reception?",
+   "model": "Und was sind meine Aufgaben am Empfang?"
+  },
+  {
+   "partner": "Lists the tasks and says he will get in touch next week.",
+   "task": "Thank him for the interview and say goodbye.",
+   "guide": "Thank you very much for the interview. I look forward to hearing from you. Goodbye!",
+   "model": "Vielen Dank für das Gespräch! Ich freue mich auf Ihre Nachricht. Auf Wiedersehen!"
+  }
+ ]
+}

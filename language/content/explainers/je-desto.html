@@ -1,0 +1,63 @@
+<!--card {"id": "je-desto", "title": "je ... desto: two comparisons linked", "level": "B1", "summary": "After je plus a comparative the verb goes to the end. Desto or umso plus a comparative phrase takes first place, then the verb.", "points": ["b1-13/je-desto"]} -->
+<style>
+  .jd .ex-sentence { gap: 4px; }
+  .jd .ex-tok { padding: 4px 6px; font-size: 16px; }
+  .jd .ex-tok.ex-hide { position: absolute; }
+  .jd-br { flex-basis: 100%; height: 0; }
+  .jd-p { margin-left: -2px; font-family: var(--serif); }
+  .jd-up { margin-left: 2px; color: var(--accent); font-weight: 700; }
+</style>
+<p class="ex-idea">Two things change together: after <span class="de">je</span> plus a comparative the verb goes to the <b>end</b>; after <span class="de">desto</span> or <span class="de">umso</span> plus a comparative the verb comes <b>straight next</b>.</p>
+<div class="ex-steps jd">
+  <div class="ex-stage">
+    <div class="ex-sentence">
+      <span class="ex-tok" data-t="ich">ich</span>
+      <span class="ex-tok verb" data-t="laufe">laufe</span>
+      <span class="ex-tok" data-t="mehr">mehr<span class="jd-up">↗</span></span>
+      <span class="ex-tok" data-t="je">Je</span>
+      <span class="jd-p" data-t="komma">,</span>
+      <span class="jd-br" data-t="br"></span>
+      <span class="ex-tok" data-t="ich2">ich</span>
+      <span class="ex-tok verb" data-t="schlafe">schlafe</span>
+      <span class="ex-tok" data-t="besser">besser<span class="jd-up">↗</span></span>
+      <span class="ex-tok" data-t="desto">desto</span>
+      <span class="jd-p" data-t="punkt">.</span>
+    </div>
+  </div>
+  <div class="ex-step" data-order="ich laufe mehr je komma br ich2 schlafe besser desto punkt" data-on="laufe schlafe">Two plain facts, with the verb second: <span class="de">Ich laufe mehr. Ich schlafe besser.</span> <span class="en">I run more. I sleep better.</span></div>
+  <div class="ex-step" data-order="je mehr ich laufe komma br ich2 schlafe besser desto punkt" data-show="je komma" data-on="je mehr laufe"><span class="de">Je</span> plus the comparative opens the first half. It works like a <span class="de">weil</span> clause, so the verb goes to the end.</div>
+  <div class="ex-step" data-order="je mehr ich laufe komma br desto besser schlafe ich2 punkt" data-show="desto punkt" data-on="desto besser schlafe"><span class="de">Desto</span> plus the comparative takes first place in the second half. The verb comes next, and here the subject follows.</div>
+  <div class="ex-step" data-on="laufe schlafe"><span class="de" data-say="Je mehr ich laufe, desto besser schlafe ich.">Je mehr ich laufe, desto besser schlafe ich.</span> <span class="en">The more I run, the better I sleep.</span></div>
+</div>
+<div class="ex-list">
+  <div class="ex-ex"><span class="de" data-say="Je später ich ins Bett gehe, desto müder bin ich am Morgen.">Je später ich ins Bett <b>gehe</b>, desto müder <b>bin</b> ich am Morgen.</span><span class="en">The later I go to bed, the more tired I am in the morning.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Je öfter wir Deutsch sprechen, umso leichter wird es.">Je öfter wir Deutsch <b>sprechen</b>, umso leichter <b>wird</b> es.</span><span class="en">The more often we speak German, the easier it gets.</span></div>
+</div>
+<p class="ex-pitfall">English keeps the subject before the verb in both halves: "the better I sleep". German doesn't after <span class="de">desto</span>. Write <span class="de">desto besser schlafe ich</span>, with the verb straight after the <span class="de">desto</span> part. If the subject noun belongs to the comparative, it stays inside that part: <span class="de">desto weniger Leute kommen</span> <span class="en">the fewer people come</span>.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">The longer I wait, the more nervous I get.</span><span class="ex-a de">Je länger ich warte, desto nervöser werde ich.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">The more often I cook, the better it tastes.</span><span class="ex-a de">Je öfter ich koche, umso besser schmeckt es.</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Je wärmer das Wetter ist, ___ länger bleiben die Kinder draußen.", "answers": ["desto", "umso"], "en": "The warmer the weather is, the longer the children stay outside."},
+{"type": "gap", "prompt": "___ schneller du isst, desto früher sind wir fertig.", "answers": ["Je"], "en": "The faster you eat, the sooner we are finished."},
+{"type": "gap", "prompt": "Je ___ die Wohnung ist, desto höher ist die Miete. (groß)", "answers": ["größer"], "en": "The bigger the flat is, the higher the rent is."},
+{"type": "gap", "prompt": "Je mehr Kaffee ich trinke, desto ___ schlafe ich. (schlecht)", "answers": ["schlechter"], "en": "The more coffee I drink, the worse I sleep."},
+{"type": "gap", "prompt": "Je voller der Bus ist, umso ___ wird die Fahrt. (anstrengend)", "answers": ["anstrengender"], "en": "The fuller the bus is, the more tiring the journey gets."},
+{"type": "gap", "prompt": "Je weniger Zucker du ___, desto gesünder lebst du. (essen)", "answers": ["isst"], "en": "The less sugar you eat, the healthier you live.", "explain": "After je the verb goes to the end, and essen changes its vowel with du."},
+{"type": "gap", "prompt": "Je länger der Winter dauert, desto mehr ___ ich mich auf den Frühling. (sich freuen)", "answers": ["freue"], "en": "The longer the winter lasts, the more I look forward to spring.", "explain": "After desto plus the comparative the verb comes straight next."},
+{"type": "choice", "prompt": "Which first half is correct?", "options": ["Je mehr ich arbeite,", "Je mehr arbeite ich,", "Je ich mehr arbeite,"], "answer": 0, "explain": "Je and the comparative stay together at the start, and the verb goes to the end."},
+{"type": "choice", "prompt": "Je ___ der Koffer ist, desto langsamer gehe ich.", "options": ["schwerer", "schwer", "am schwersten"], "answer": 0, "explain": "Both halves need the comparative."},
+{"type": "choice", "prompt": "Je dunkler es wird, ___", "options": ["umso vorsichtiger fahre ich.", "umso ich fahre vorsichtiger.", "umso vorsichtiger ich fahre."], "answer": 0, "explain": "Umso works like desto: comparative first, then the verb, then the subject."},
+{"type": "choice", "prompt": "Je billiger die Pizza ist, ___", "options": ["desto mehr Studenten kaufen sie.", "desto kaufen mehr Studenten sie.", "desto mehr Studenten sie kaufen."], "answer": 0, "explain": "Mehr Studenten belongs with desto and fills first place, then the verb follows."},
+{"type": "order", "words": ["spare", "desto", "Je", "ich", ".", "reicher", ",", "mehr", "ich", "bin"], "answers": ["Je mehr ich spare, desto reicher bin ich.", "Je reicher ich bin, desto mehr spare ich."], "explain": "The verb goes to the end of the je part, and comes straight after desto plus the comparative."},
+{"type": "order", "words": ["kälter", "es", "Tee", ",", "Je", "trinke", "ich", "umso", "ist", "mehr", "."], "answers": ["Je kälter es ist, umso mehr Tee trinke ich.", "Je kälter es ist, umso mehr trinke ich Tee."], "explain": "Es goes before the verb at the end of the je part, and the verb follows straight after umso mehr or umso mehr Tee."},
+{"type": "order", "words": ["lese", "wird", ",", "das", "Je", "spannender", "desto", "Buch", "schneller", "ich", "."], "answers": ["Je spannender das Buch wird, desto schneller lese ich.", "Je schneller ich lese, desto spannender wird das Buch."]},
+{"type": "transform", "prompt": "Combine with je ... desto: Der Weg ist weit. Ich bin müde.", "answers": ["Je weiter der Weg ist, desto müder bin ich.", "Je weiter der Weg ist, umso müder bin ich."]},
+{"type": "transform", "prompt": "Combine with je ... desto: Du übst oft. Du machst wenige Fehler.", "answers": ["Je öfter du übst, desto weniger Fehler machst du.", "Je öfter du übst, umso weniger Fehler machst du."], "explain": "Weniger Fehler stays together and stands before the verb."},
+{"type": "transform", "prompt": "Combine with je ... umso: Die Musik ist laut. Das Baby weint viel.", "answers": ["Je lauter die Musik ist, umso mehr weint das Baby."]},
+{"type": "translate", "prompt": "The older my grandfather gets, the less he walks.", "answers": ["Je älter mein Großvater wird, desto weniger läuft er.", "Je älter mein Großvater wird, umso weniger läuft er.", "Je älter mein Großvater wird, desto weniger geht er.", "Je älter mein Großvater wird, umso weniger geht er.", "Je älter mein Großvater wird, desto weniger geht er zu Fuß.", "Je älter mein Großvater wird, umso weniger geht er zu Fuß.", "Je älter mein Opa wird, desto weniger läuft er.", "Je älter mein Opa wird, umso weniger läuft er.", "Je älter mein Opa wird, desto weniger geht er.", "Je älter mein Opa wird, umso weniger geht er.", "Je älter mein Opa wird, desto weniger geht er zu Fuß.", "Je älter mein Opa wird, umso weniger geht er zu Fuß.", "Je älter mein Großvater wird, desto weniger geht er spazieren.", "Je älter mein Großvater wird, umso weniger geht er spazieren.", "Je älter mein Opa wird, desto weniger geht er spazieren.", "Je älter mein Opa wird, umso weniger geht er spazieren."]},
+{"type": "translate", "prompt": "The more money she earns, the more expensive her clothes are.", "answers": ["Je mehr Geld sie verdient, desto teurer ist ihre Kleidung.", "Je mehr Geld sie verdient, umso teurer ist ihre Kleidung.", "Je mehr Geld sie verdient, desto teurer sind ihre Kleider.", "Je mehr Geld sie verdient, umso teurer sind ihre Kleider.", "Je mehr Geld sie verdient, desto teurer sind ihre Klamotten.", "Je mehr Geld sie verdient, umso teurer sind ihre Klamotten.", "Je mehr Geld sie verdient, desto teurer sind ihre Anziehsachen.", "Je mehr Geld sie verdient, umso teurer sind ihre Anziehsachen."]},
+{"type": "translate", "prompt": "The earlier we leave, the fewer cars there are on the street.", "answers": ["Je früher wir losfahren, desto weniger Autos gibt es auf der Straße.", "Je früher wir losfahren, umso weniger Autos gibt es auf der Straße.", "Je früher wir losfahren, desto weniger Autos sind auf der Straße.", "Je früher wir losfahren, umso weniger Autos sind auf der Straße.", "Je früher wir abfahren, desto weniger Autos gibt es auf der Straße.", "Je früher wir abfahren, umso weniger Autos gibt es auf der Straße.", "Je früher wir abfahren, desto weniger Autos sind auf der Straße.", "Je früher wir abfahren, umso weniger Autos sind auf der Straße.", "Je früher wir fahren, desto weniger Autos gibt es auf der Straße.", "Je früher wir fahren, umso weniger Autos gibt es auf der Straße.", "Je früher wir fahren, desto weniger Autos sind auf der Straße.", "Je früher wir fahren, umso weniger Autos sind auf der Straße.", "Je früher wir gehen, desto weniger Autos gibt es auf der Straße.", "Je früher wir gehen, umso weniger Autos gibt es auf der Straße.", "Je früher wir gehen, desto weniger Autos sind auf der Straße.", "Je früher wir gehen, umso weniger Autos sind auf der Straße.", "Je früher wir losgehen, desto weniger Autos gibt es auf der Straße.", "Je früher wir losgehen, umso weniger Autos gibt es auf der Straße.", "Je früher wir losgehen, desto weniger Autos sind auf der Straße.", "Je früher wir losgehen, umso weniger Autos sind auf der Straße.", "Je früher wir wegfahren, desto weniger Autos gibt es auf der Straße.", "Je früher wir wegfahren, desto weniger Autos sind auf der Straße.", "Je früher wir wegfahren, umso weniger Autos gibt es auf der Straße.", "Je früher wir wegfahren, umso weniger Autos sind auf der Straße.", "Je früher wir weggehen, desto weniger Autos gibt es auf der Straße.", "Je früher wir weggehen, desto weniger Autos sind auf der Straße.", "Je früher wir weggehen, umso weniger Autos gibt es auf der Straße.", "Je früher wir weggehen, umso weniger Autos sind auf der Straße."], "explain": "Weniger Autos stays with desto, and the verb comes straight after it."}
+] -->

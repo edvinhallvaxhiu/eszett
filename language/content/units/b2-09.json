@@ -1,0 +1,1222 @@
+{
+ "id": "b2-09",
+ "level": "B2",
+ "title": "Politik und Engagement",
+ "title_en": "Politics and engagement",
+ "can_do": [
+  "Understand interviews and reports about democracy, elections, the EU and civic engagement",
+  "Criticise past decisions and express regret with hätte … tun sollen/können/müssen",
+  "Talk about what will have happened by a point in the future, and make assumptions about the past, with Futur II",
+  "Take part in a panel debate on a political question, defending your position and reacting to counter-arguments",
+  "Write a forum post giving a reasoned opinion on political participation"
+ ],
+ "words": [
+  {
+   "de": "die Demokratie",
+   "en": "democracy",
+   "pos": "noun",
+   "ex": "Eine Demokratie lebt davon, dass Menschen sich beteiligen.",
+   "ex_en": "A democracy depends on people taking part.",
+   "plural": "die Demokratien"
+  },
+  {
+   "de": "die Wahl",
+   "en": "election; choice",
+   "pos": "noun",
+   "ex": "Die nächste Wahl findet im Herbst statt.",
+   "ex_en": "The next election takes place in autumn.",
+   "plural": "die Wahlen"
+  },
+  {
+   "de": "die Wahlbeteiligung",
+   "en": "voter turnout",
+   "pos": "noun",
+   "ex": "Die Wahlbeteiligung lag bei knapp 77 Prozent.",
+   "ex_en": "Turnout was just under 77 percent.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Wähler",
+   "en": "voter (f: die Wählerin)",
+   "pos": "noun",
+   "ex": "Viele Wähler entscheiden sich erst kurz vor der Wahl.",
+   "ex_en": "Many voters only decide shortly before the election.",
+   "plural": "die Wähler"
+  },
+  {
+   "de": "die Stimme",
+   "en": "vote; voice",
+   "pos": "noun",
+   "ex": "Die Partei hat fast zwei Millionen Stimmen verloren.",
+   "ex_en": "The party lost almost two million votes.",
+   "plural": "die Stimmen"
+  },
+  {
+   "de": "die Partei",
+   "en": "(political) party",
+   "pos": "noun",
+   "ex": "Sie ist mit 19 in eine Partei eingetreten.",
+   "ex_en": "She joined a party at 19.",
+   "plural": "die Parteien"
+  },
+  {
+   "de": "die Regierung",
+   "en": "government",
+   "pos": "noun",
+   "ex": "Die Regierung hat ein neues Klimapaket vorgestellt.",
+   "ex_en": "The government has presented a new climate package.",
+   "plural": "die Regierungen"
+  },
+  {
+   "de": "die Opposition",
+   "en": "opposition",
+   "pos": "noun",
+   "ex": "Die Opposition kritisiert den Plan scharf.",
+   "ex_en": "The opposition sharply criticises the plan.",
+   "plural": "die Oppositionen"
+  },
+  {
+   "de": "die Koalition",
+   "en": "coalition",
+   "pos": "noun",
+   "ex": "Die Koalition hat sich auf einen Kompromiss geeinigt.",
+   "ex_en": "The coalition has agreed on a compromise.",
+   "plural": "die Koalitionen"
+  },
+  {
+   "de": "das Parlament",
+   "en": "parliament",
+   "pos": "noun",
+   "ex": "Das Europäische Parlament wird alle fünf Jahre gewählt.",
+   "ex_en": "The European Parliament is elected every five years.",
+   "plural": "die Parlamente"
+  },
+  {
+   "de": "der Abgeordnete",
+   "en": "member of parliament (adjectival noun: ein Abgeordneter; f: die Abgeordnete)",
+   "pos": "noun",
+   "ex": "Die Abgeordneten stimmen morgen über das Gesetz ab.",
+   "ex_en": "The MPs will vote on the law tomorrow.",
+   "plural": "die Abgeordneten"
+  },
+  {
+   "de": "die Europäische Union",
+   "en": "the European Union (EU)",
+   "pos": "noun",
+   "ex": "Die Europäische Union hat 27 Mitgliedstaaten.",
+   "ex_en": "The European Union has 27 member states.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Mitgliedstaat",
+   "en": "member state",
+   "pos": "noun",
+   "ex": "Jeder Mitgliedstaat schickt einen Kommissar nach Brüssel.",
+   "ex_en": "Every member state sends one commissioner to Brussels.",
+   "plural": "die Mitgliedstaaten"
+  },
+  {
+   "de": "das Gesetz",
+   "en": "law",
+   "pos": "noun",
+   "ex": "Das neue Gesetz tritt im Januar in Kraft.",
+   "ex_en": "The new law comes into force in January.",
+   "plural": "die Gesetze"
+  },
+  {
+   "de": "der Gesetzentwurf",
+   "en": "bill, draft law",
+   "pos": "noun",
+   "ex": "Der Gesetzentwurf wird im Ausschuss diskutiert.",
+   "ex_en": "The bill is being discussed in committee.",
+   "plural": "die Gesetzentwürfe"
+  },
+  {
+   "de": "die Mehrheit",
+   "en": "majority",
+   "pos": "noun",
+   "ex": "Für diese Reform gibt es keine Mehrheit.",
+   "ex_en": "There is no majority for this reform.",
+   "plural": "die Mehrheiten"
+  },
+  {
+   "de": "die Minderheit",
+   "en": "minority",
+   "pos": "noun",
+   "ex": "Auch die Rechte von Minderheiten müssen geschützt werden.",
+   "ex_en": "The rights of minorities must also be protected.",
+   "plural": "die Minderheiten"
+  },
+  {
+   "de": "die Legislaturperiode",
+   "en": "legislative period, term of parliament",
+   "pos": "noun",
+   "ex": "Eine Legislaturperiode des Bundestages dauert vier Jahre.",
+   "ex_en": "A term of the Bundestag lasts four years.",
+   "plural": "die Legislaturperioden"
+  },
+  {
+   "de": "der Gemeinderat",
+   "en": "local council; councillor",
+   "pos": "noun",
+   "ex": "Der Gemeinderat tagt jeden zweiten Dienstag.",
+   "ex_en": "The local council meets every other Tuesday.",
+   "plural": "die Gemeinderäte"
+  },
+  {
+   "de": "die Kommune",
+   "en": "municipality, local authority",
+   "pos": "noun",
+   "ex": "Die Kommunen sind für Schulgebäude zuständig.",
+   "ex_en": "Local authorities are responsible for school buildings.",
+   "plural": "die Kommunen"
+  },
+  {
+   "de": "die Verwaltung",
+   "en": "administration",
+   "pos": "noun",
+   "ex": "Die Verwaltung braucht für jeden Antrag Wochen.",
+   "ex_en": "The administration takes weeks for every application.",
+   "plural": "die Verwaltungen"
+  },
+  {
+   "de": "die Bürgerinitiative",
+   "en": "citizens' action group",
+   "pos": "noun",
+   "ex": "Eine Bürgerinitiative kämpft gegen den Bau der Straße.",
+   "ex_en": "A citizens' group is fighting against the construction of the road.",
+   "plural": "die Bürgerinitiativen"
+  },
+  {
+   "de": "die Petition",
+   "en": "petition",
+   "pos": "noun",
+   "ex": "Über 50.000 Menschen haben die Petition unterzeichnet.",
+   "ex_en": "Over 50,000 people have signed the petition.",
+   "plural": "die Petitionen"
+  },
+  {
+   "de": "die Unterschrift",
+   "en": "signature",
+   "pos": "noun",
+   "ex": "Wir haben in einer Woche 3.000 Unterschriften gesammelt.",
+   "ex_en": "We collected 3,000 signatures in a week.",
+   "plural": "die Unterschriften"
+  },
+  {
+   "de": "die Demonstration",
+   "en": "demonstration, protest",
+   "pos": "noun",
+   "ex": "An der Demonstration nahmen rund 20.000 Menschen teil.",
+   "ex_en": "Around 20,000 people took part in the demonstration.",
+   "plural": "die Demonstrationen"
+  },
+  {
+   "de": "das Ehrenamt",
+   "en": "voluntary post, volunteering",
+   "pos": "noun",
+   "ex": "Millionen Menschen in Deutschland üben ein Ehrenamt aus.",
+   "ex_en": "Millions of people in Germany do voluntary work.",
+   "plural": "die Ehrenämter"
+  },
+  {
+   "de": "das Engagement",
+   "en": "commitment, involvement (civic engagement)",
+   "pos": "noun",
+   "ex": "Ohne das Engagement der Nachbarn gäbe es den Spielplatz nicht.",
+   "ex_en": "Without the neighbours' commitment there would be no playground.",
+   "plural": "die Engagements"
+  },
+  {
+   "de": "die Mitbestimmung",
+   "en": "co-determination, having a say",
+   "pos": "noun",
+   "ex": "Jugendliche wünschen sich mehr Mitbestimmung in der Schule.",
+   "ex_en": "Young people want more say at school.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Wahlrecht",
+   "en": "right to vote; electoral law",
+   "pos": "noun",
+   "ex": "Bei der Europawahl 2024 galt in Deutschland das Wahlrecht ab 16.",
+   "ex_en": "In the 2024 European election the voting age in Germany was 16.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Politikverdrossenheit",
+   "en": "disillusionment with politics",
+   "pos": "noun",
+   "ex": "Politikverdrossenheit ist oft eine Folge gebrochener Versprechen.",
+   "ex_en": "Disillusionment with politics is often a result of broken promises.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Meinungsfreiheit",
+   "en": "freedom of expression",
+   "pos": "noun",
+   "ex": "Die Meinungsfreiheit ist im Grundgesetz garantiert.",
+   "ex_en": "Freedom of expression is guaranteed in the Basic Law.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Haushalt",
+   "en": "budget (public); household",
+   "pos": "noun",
+   "ex": "Der Stadtrat muss bis Dezember den Haushalt beschließen.",
+   "ex_en": "The city council must pass the budget by December.",
+   "plural": "die Haushalte"
+  },
+  {
+   "de": "abstimmen über + Akk.",
+   "en": "to vote on; separable",
+   "pos": "verb",
+   "ex": "Morgen stimmt der Bundestag über das Gesetz ab.",
+   "ex_en": "Tomorrow the Bundestag votes on the law.",
+   "forms": "stimmt ab, stimmte ab, hat abgestimmt"
+  },
+  {
+   "de": "sich engagieren für + Akk.",
+   "en": "to get involved in, be committed to",
+   "pos": "verb",
+   "ex": "Sie engagiert sich seit Jahren für den Tierschutz.",
+   "ex_en": "She has been involved in animal welfare for years.",
+   "forms": "engagiert sich, engagierte sich, hat sich engagiert"
+  },
+  {
+   "de": "sich beteiligen an + Dat.",
+   "en": "to take part in, participate in",
+   "pos": "verb",
+   "ex": "Nur wenige Bürger haben sich an der Umfrage beteiligt.",
+   "ex_en": "Only a few citizens took part in the survey.",
+   "forms": "beteiligt sich, beteiligte sich, hat sich beteiligt"
+  },
+  {
+   "de": "unterschreiben",
+   "en": "to sign; inseparable",
+   "pos": "verb",
+   "ex": "Bitte unterschreiben Sie hier unten.",
+   "ex_en": "Please sign down here.",
+   "forms": "unterschreibt, unterschrieb, hat unterschrieben"
+  },
+  {
+   "de": "fordern",
+   "en": "to demand, call for",
+   "pos": "verb",
+   "ex": "Die Demonstranten fordern mehr Klimaschutz.",
+   "ex_en": "The demonstrators are calling for more climate protection.",
+   "forms": "fordert, forderte, hat gefordert"
+  },
+  {
+   "de": "verabschieden",
+   "en": "to pass (a law); to say goodbye to",
+   "pos": "verb",
+   "ex": "Das Parlament hat das Gesetz mit großer Mehrheit verabschiedet.",
+   "ex_en": "Parliament passed the law with a large majority.",
+   "forms": "verabschiedet, verabschiedete, hat verabschiedet"
+  },
+  {
+   "de": "ein Gesetz verabschieden",
+   "en": "to pass a law",
+   "pos": "phrase",
+   "ex": "Der Bundestag hat das Gesetz mit großer Mehrheit verabschiedet.",
+   "ex_en": "The Bundestag passed the law by a large majority."
+  },
+  {
+   "de": "vertreten",
+   "en": "to represent; to hold (a view)",
+   "pos": "verb",
+   "ex": "Abgeordnete sollen die Interessen ihrer Wähler vertreten.",
+   "ex_en": "MPs are supposed to represent their voters' interests.",
+   "forms": "vertritt, vertrat, hat vertreten"
+  },
+  {
+   "de": "regieren",
+   "en": "to govern, rule",
+   "pos": "verb",
+   "ex": "Die Partei regiert das Land seit acht Jahren.",
+   "ex_en": "The party has governed the country for eight years.",
+   "forms": "regiert, regierte, hat regiert"
+  },
+  {
+   "de": "zurücktreten",
+   "en": "to resign, step down; separable",
+   "pos": "verb",
+   "ex": "Nach dem Skandal ist der Minister zurückgetreten.",
+   "ex_en": "After the scandal the minister resigned.",
+   "forms": "tritt zurück, trat zurück, ist zurückgetreten"
+  },
+  {
+   "de": "durchsetzen",
+   "en": "to push through, enforce; sich ~ = to prevail; separable",
+   "pos": "verb",
+   "ex": "Die Grünen konnten ihre Forderung nicht durchsetzen.",
+   "ex_en": "The Greens couldn't push their demand through.",
+   "forms": "setzt durch, setzte durch, hat durchgesetzt"
+  },
+  {
+   "de": "einführen",
+   "en": "to introduce; separable",
+   "pos": "verb",
+   "ex": "Die Stadt will ein Jugendparlament einführen.",
+   "ex_en": "The city wants to introduce a youth parliament.",
+   "forms": "führt ein, führte ein, hat eingeführt"
+  },
+  {
+   "de": "kandidieren für + Akk.",
+   "en": "to stand (as a candidate), run for",
+   "pos": "verb",
+   "ex": "Sie kandidiert für das Amt der Bürgermeisterin.",
+   "ex_en": "She is running for mayor.",
+   "forms": "kandidiert, kandidierte, hat kandidiert"
+  },
+  {
+   "de": "zögern",
+   "en": "to hesitate",
+   "pos": "verb",
+   "ex": "Ich habe lange gezögert, bevor ich zugesagt habe.",
+   "ex_en": "I hesitated for a long time before I agreed.",
+   "forms": "zögert, zögerte, hat gezögert"
+  },
+  {
+   "de": "wahlberechtigt",
+   "en": "eligible to vote",
+   "pos": "adj",
+   "ex": "In Deutschland sind rund 60 Millionen Menschen wahlberechtigt.",
+   "ex_en": "Around 60 million people in Germany are eligible to vote."
+  },
+  {
+   "de": "überparteilich",
+   "en": "non-partisan, cross-party",
+   "pos": "adj",
+   "ex": "Die Initiative ist überparteilich und offen für alle.",
+   "ex_en": "The initiative is non-partisan and open to everyone."
+  },
+  {
+   "de": "verbindlich",
+   "en": "binding; obliging",
+   "pos": "adj",
+   "ex": "Das Ergebnis der Umfrage ist nicht verbindlich.",
+   "ex_en": "The result of the survey is not binding."
+  },
+  {
+   "de": "bürgernah",
+   "en": "close to the citizens, accessible",
+   "pos": "adj",
+   "ex": "Die Bürgermeisterin gilt als sehr bürgernah.",
+   "ex_en": "The mayor is regarded as very approachable."
+  },
+  {
+   "de": "im Nachhinein",
+   "en": "in retrospect, afterwards",
+   "pos": "adv",
+   "ex": "Im Nachhinein hätte ich anders entschieden.",
+   "ex_en": "In retrospect I would have decided differently."
+  },
+  {
+   "de": "Einfluss nehmen auf + Akk.",
+   "en": "to influence, exert influence on",
+   "pos": "phrase",
+   "ex": "Lobbygruppen nehmen großen Einfluss auf die Politik.",
+   "ex_en": "Lobby groups have a great influence on politics."
+  },
+  {
+   "de": "in Kraft treten",
+   "en": "to come into force",
+   "pos": "phrase",
+   "ex": "Die Reform tritt am 1. Juli in Kraft.",
+   "ex_en": "The reform comes into force on 1 July."
+  },
+  {
+   "de": "zur Wahl gehen",
+   "en": "to go and vote",
+   "pos": "phrase",
+   "ex": "Gehst du am Sonntag zur Wahl?",
+   "ex_en": "Are you going to vote on Sunday?"
+  },
+  {
+   "de": "eine Petition einreichen",
+   "en": "to submit a petition",
+   "pos": "phrase",
+   "ex": "Die Schüler haben beim Landtag eine Petition eingereicht.",
+   "ex_en": "The pupils submitted a petition to the state parliament."
+  },
+  {
+   "de": "Partei ergreifen (für + Akk.)",
+   "en": "to take sides (with)",
+   "pos": "phrase",
+   "ex": "In diesem Streit wollte sie für keine Seite Partei ergreifen.",
+   "ex_en": "In this dispute she didn't want to take either side."
+  },
+  {
+   "de": "Kritik üben an + Dat.",
+   "en": "to criticise (formal)",
+   "pos": "phrase",
+   "ex": "Die Opposition übt scharfe Kritik an dem Haushalt.",
+   "ex_en": "The opposition sharply criticises the budget."
+  },
+  {
+   "de": "einen Antrag stellen",
+   "en": "to submit an application / a motion",
+   "pos": "phrase",
+   "ex": "Die Fraktion hat einen Antrag auf mehr Radwege gestellt.",
+   "ex_en": "The parliamentary group has tabled a motion for more cycle paths."
+  },
+  {
+   "de": "das Grundgesetz",
+   "en": "Basic Law (Germany's constitution)",
+   "pos": "noun",
+   "ex": "Die Meinungsfreiheit ist im Grundgesetz verankert.",
+   "ex_en": "Freedom of expression is enshrined in the Basic Law.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Volksentscheid",
+   "en": "referendum (public vote on a specific question)",
+   "pos": "noun",
+   "ex": "In Berlin hat es schon mehrere Volksentscheide gegeben.",
+   "ex_en": "There have already been several referendums in Berlin.",
+   "plural": "die Volksentscheide"
+  },
+  {
+   "de": "sich Gehör verschaffen",
+   "en": "to make oneself heard",
+   "pos": "phrase",
+   "ex": "Mit der Petition haben sich die Eltern endlich Gehör verschafft.",
+   "ex_en": "With the petition the parents finally made themselves heard."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "konjunktiv-ii-vergangenheit-modalverben",
+   "title": "Konjunktiv II der Vergangenheit mit Modalverben: hätte … machen sollen",
+   "explain": "With Konjunktiv II of the past (*hätte gemacht, wäre gegangen*, B1) you talk about things that did **not** happen. Add a modal verb and you can express the most useful B2 nuances: **reproach, regret and missed chances** — *should have, could have, would have had to*.\n\n**Form: hätte + infinitive + modal infinitive** (the so-called *Doppelinfinitiv*)\n\n| | | main verb | modal | English |\n|---|---|---|---|---|\n| ich | **hätte** | wählen | **sollen** | I should have voted |\n| du | **hättest** | anrufen | **können** | you could have called |\n| er/sie | **hätte** | zurücktreten | **müssen** | he/she would have had to resign |\n| wir | **hätten** | das nicht sagen | **dürfen** | we shouldn't have said that |\n| ihr | **hättet** | kommen | **wollen** | you would have wanted to come |\n\nTwo things are surprising: the auxiliary is **always *hätte*** — even with verbs of movement (*Ich **hätte** gehen sollen*, never ~~wäre~~) — and the modal stays in the **infinitive** (*sollen*, not ~~gesollt~~).\n\n**Meanings**\n- **sollen** → criticism or regret: *Die Regierung **hätte** früher **handeln sollen**.* — *The government should have acted sooner.*\n- **können** → a possibility that wasn't used: *Du **hättest** mich **anrufen können**!* — *You could have called me!*\n- **müssen** → a necessity that wasn't met: *Der Minister **hätte zurücktreten müssen**.* — *The minister should (really) have resigned.*\n- **nicht dürfen** → it was not acceptable: *Das **hättest** du **nicht sagen dürfen**.* — *You shouldn't have said that.*\n\n**Passive** works the same way: *Das Gesetz **hätte** früher **verabschiedet werden müssen**.* — *The law should have been passed earlier.*\n\n**Word order in subordinate clauses.** Normally the conjugated verb goes to the end — but with a Doppelinfinitiv, *hätte* jumps **in front of** the two infinitives:\n*Viele finden, dass der Minister **hätte zurücktreten müssen**.* (not ~~zurücktreten müssen hätte~~)\nEverything else (objects, adverbs) stays before *hätte*: *…, weil wir **früher hätten reagieren müssen**.*\n\n**Pitfalls**\n1. Copying English: ~~Ich sollte gewählt haben~~ doesn't express regret: at most it reports a claim (*I was said to have voted*) or an expectation (*I ought to have voted by now*). For *I should have voted* use → ***Ich hätte wählen sollen.***\n\n**Conditionals without wenn.** You've already seen *wenn* dropped with *hätte* (b1-04, b1-10). It works for any condition: the **verb moves to position 1** and takes the place of *wenn*. Nothing else changes.\n\n| with *wenn* / *falls* | without | meaning |\n|---|---|---|\n| *Wenn ich das gewusst hätte, hätte ich unterschrieben.* | ***Hätte** ich das gewusst, hätte ich unterschrieben.* | If I had known that, I would have signed. |\n| *Wenn die Mehrheit zustimmt, tritt das Gesetz in Kraft.* | ***Stimmt** die Mehrheit zu, tritt das Gesetz in Kraft.* | If the majority agrees, the law comes into force. |\n| *Falls es regnen sollte, bleiben wir zu Hause.* | ***Sollte** es regnen, bleiben wir zu Hause.* | Should it rain, we'll stay at home. |\n\n***Sollte*** here isn't advice: like English *should it rain*, it marks a real but less likely condition. The main clause can be indicative or imperative, and this is a staple of formal letters: ***Sollten** Sie Fragen haben, rufen Sie uns an.* — Should you have any questions, please call us.\n\n**Pitfalls**\n1. The condition usually comes first, and the main clause then starts with its verb (optionally *dann* + verb): *Hätte ich Zeit, **käme** ich mit* / *…, **dann käme** ich mit*, not ~~ich käme mit~~.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Die Regierung ___ früher handeln sollen.",
+     "answers": [
+      "hätte"
+     ],
+     "en": "The government should have acted earlier."
+    },
+    {
+     "type": "gap",
+     "prompt": "Du ___ unbedingt zur Wahl gehen sollen!",
+     "answers": [
+      "hättest"
+     ],
+     "en": "You really should have gone to vote!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir hätten mehr Unterschriften sammeln ___. Die Zeit war da. (können)",
+     "answers": [
+      "können"
+     ],
+     "en": "We could have collected more signatures. There was time."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ihr hättet das Plakat nicht ohne Genehmigung ___ ___. (aufhängen, dürfen)",
+     "answers": [
+      "aufhängen | dürfen"
+     ],
+     "en": "You shouldn't have put up the poster without permission."
+    },
+    {
+     "type": "gap",
+     "prompt": "Viele finden, dass der Minister schon längst ___. (zurücktreten, müssen)",
+     "answers": [
+      "hätte zurücktreten müssen"
+     ],
+     "en": "Many think the minister should have resigned long ago."
+    },
+    {
+     "type": "choice",
+     "prompt": "How do you say *I should have voted*?",
+     "options": [
+      "Ich sollte gewählt haben.",
+      "Ich hätte wählen sollen.",
+      "Ich hätte gewählt sollen."
+     ],
+     "answer": 1,
+     "explain": "*hätte* + infinitive + modal infinitive. *Ich sollte gewählt haben* doesn't express regret: at most it reports a claim or an expectation."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Sie wäre mitkommen können.",
+      "Sie hätte mitkommen können.",
+      "Sie hätte mitgekommen können."
+     ],
+     "answer": 1,
+     "explain": "With a modal verb the auxiliary is always *hätte*, and both verbs are infinitives."
+    },
+    {
+     "type": "choice",
+     "prompt": "Choose the correct subordinate clause: *Es war ein Fehler, …*",
+     "options": [
+      "…, weil wir früher hätten reagieren müssen.",
+      "…, weil wir früher reagieren müssen hätten.",
+      "…, weil wir früher reagiert haben müssten."
+     ],
+     "answer": 0,
+     "explain": "With a Doppelinfinitiv, *hätte* stands **before** the two infinitives at the end of the clause."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Du hättest mir das sagen können.* What does it mean?",
+     "options": [
+      "You could have told me (but you didn't).",
+      "You were able to tell me.",
+      "You must have told me."
+     ],
+     "answer": 0,
+     "explain": "Konjunktiv II past + *können* = an unused possibility, often a gentle reproach."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Das hättest du nicht sagen dürfen.* The speaker thinks that …",
+     "options": [
+      "it was fine to say it",
+      "it was wrong to say it",
+      "you didn't say it"
+     ],
+     "answer": 1,
+     "explain": "*nicht … dürfen* in Konjunktiv II past = it was not acceptable."
+    },
+    {
+     "type": "transform",
+     "prompt": "Kritisieren Sie mit „sollen“: Die Partei hat die Wähler nicht informiert.",
+     "answers": [
+      "Die Partei hätte die Wähler informieren sollen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Drücken Sie Bedauern aus (können): Ich bin nicht zur Demo gegangen.",
+     "answers": [
+      "Ich hätte zur Demo gehen können."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Im Passiv mit „müssen“ und „früher“: Das Gesetz wurde zu spät verabschiedet.",
+     "answers": [
+      "Das Gesetz hätte früher verabschiedet werden müssen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit „dass“: Er ärgert sich. Er hätte mehr Stimmen bekommen können.",
+     "answers": [
+      "Er ärgert sich, dass er mehr Stimmen hätte bekommen können.",
+      "Er ärgert sich darüber, dass er mehr Stimmen hätte bekommen können."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "hätten",
+      "engagieren",
+      ".",
+      "früher",
+      "viel",
+      "uns",
+      "sollen",
+      "Wir"
+     ],
+     "answers": [
+      "Wir hätten uns viel früher engagieren sollen.",
+      "Viel früher hätten wir uns engagieren sollen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "You shouldn't have signed that. (ihr)",
+     "answers": [
+      "Ihr hättet das nicht unterschreiben sollen.",
+      "Das hättet ihr nicht unterschreiben sollen.",
+      "Ihr hättet das nicht unterschreiben dürfen.",
+      "Das hättet ihr nicht unterschreiben dürfen.",
+      "Ihr hättet es nicht unterschreiben sollen.",
+      "Ihr hättet es nicht unterschreiben dürfen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ich mehr Zeit, würde ich mich in einer Partei engagieren.",
+     "answers": [
+      "Hätte"
+     ],
+     "en": "If I had more time, I'd get involved in a party."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ Sie Fragen zur Wahl haben, wenden Sie sich bitte an die Verwaltung.",
+     "options": [
+      "Sollten",
+      "Sollen",
+      "Würden"
+     ],
+     "answer": 0,
+     "explain": "*Sollten Sie …* in position 1 = *should you have questions*: a polite condition without *wenn*, typical of formal letters."
+    },
+    {
+     "type": "transform",
+     "prompt": "Ohne „wenn“, mit „sollte“: Wenn es morgen regnet, verschieben wir die Demonstration.",
+     "answers": [
+      "Sollte es morgen regnen, verschieben wir die Demonstration.",
+      "Sollte es morgen regnen, dann verschieben wir die Demonstration."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "hätte",
+      "anders",
+      "Hätte",
+      ",",
+      "das",
+      "ich",
+      "gewählt",
+      "gewusst",
+      "ich",
+      "."
+     ],
+     "answers": [
+      "Hätte ich das gewusst, hätte ich anders gewählt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Regierung ___ die Plattformen früher regulieren sollen.",
+     "answers": [
+      "hätte"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Doppelinfinitiv (sollen): Der Anbieter hat den Missbrauch der Daten nicht verhindert.",
+     "answers": [
+      "Der Anbieter hätte den Missbrauch der Daten verhindern sollen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "erkennen",
+      "früher",
+      "Investor",
+      "Der",
+      "die",
+      "hätte",
+      "Herausforderung",
+      "müssen",
+      "."
+     ],
+     "answers": [
+      "Der Investor hätte die Herausforderung früher erkennen müssen."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Die Regierung sollte früher gehandelt haben.",
+     "answers": [
+      "Die Regierung hätte früher handeln sollen.",
+      "Die Regierung hätte früher handeln müssen."
+     ],
+     "explain": "English *should have done* isn't *sollte … getan haben*. Regret or criticism takes ***hätte* + infinitive + modal infinitive**: *hätte handeln sollen*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Wahlbeteiligung war niedrig. Die Parteien ___ früher auf junge Wähler zugehen sollen. Der Minister hätte nach dem Skandal zurücktreten ___. Viele finden, dass die Koalition das Gesetz früher ___ verabschieden müssen. ___ wir mehr Unterschriften gesammelt, hätte die Petition Erfolg gehabt.",
+     "answers": [
+      "hätten | müssen | hätte | Hätten",
+      "hätten | sollen | hätte | Hätten"
+     ],
+     "en": "Turnout was low. The parties should have approached young voters earlier. The minister should have resigned after the scandal. Many people think the coalition should have passed the law earlier. If we had collected more signatures, the petition would have succeeded."
+    },
+    {
+     "type": "free",
+     "prompt": "Think of a decision by a town council or a government that you disagree with. Write 2-4 sentences on what should or could have been done instead.",
+     "criteria": "Uses at least two hätte + infinitive + modal infinitive structures with different modals (sollen, können, müssen, nicht dürfen). The auxiliary is always hätte, the modal stays in the infinitive, and in a subordinate clause hätte stands before the two infinitives. 2-4 sentences.",
+     "model": "Der Gemeinderat hätte die Bürger früher informieren müssen. Er hätte auch eine Befragung durchführen können. Viele finden, dass die Stadt das Schwimmbad nicht hätte schließen dürfen."
+    }
+   ]
+  },
+  {
+   "id": "futur-ii-vollendung",
+   "title": "Futur II: Vollendung in der Zukunft",
+   "explain": "You met **Futur II** in b2-06, with its full form table and its most common use, a guess about the past (*Er wird es vergessen haben*). The forms are the same here: *werden* + Partizip II + *haben/sein*, with the auxiliary from the Perfekt. If you need the table, go back to b2-06. What's new in this point is the other meaning, the one political programmes, plans and targets rely on: looking ahead to a moment when something **will be finished**.\n\n**Completed by a point in the future.** It almost always comes with a time marker:\n\n| time marker | example | English |\n|---|---|---|\n| **bis** + date | *Bis 2030 **wird** die EU ihre Emissionen deutlich **gesenkt haben**.* | By 2030 the EU will have cut its emissions considerably. |\n| **bis** + event | *Bis zur nächsten Wahl **wird** der Minister **zurückgetreten sein**.* | By the next election the minister will have resigned. |\n| **bis dahin** | *Bis dahin **werden** wir 10.000 Unterschriften **gesammelt haben**.* | By then we'll have collected 10,000 signatures. |\n| **in** + time span | *In zehn Jahren **werden** viele Dörfer kleiner **geworden sein**.* | In ten years many villages will have got smaller. |\n\n**Futur I or Futur II?** Futur I gives the plan, Futur II the finished result: *Die Regierung **wird** das Gesetz **verabschieden*** (it's going to pass it) ≠ *Bis Juni **wird** die Regierung das Gesetz **verabschiedet haben*** (by June it'll be done).\n\n**In subordinate clauses** the conjugated *werden* goes last: *Ich hoffe, dass wir bis dahin ein Jugendparlament **eingeführt haben werden**.*\n\n**In everyday speech** Germans often use the Perfekt + a time phrase instead: *Bis morgen **habe** ich den Bericht **geschrieben**.* That's completely correct, and Futur II sounds more formal or emphatic.\n\n**For recognition only:** the passive Futur II is *wird … **verabschiedet worden sein*** (*will have been passed*). You'll read it in formal texts.\n\n**Which meaning is it?** The same form is also the guess from b2-06, so let the context decide. With *bis* or a future date, it means completed in the future. With *wohl, sicher, bestimmt* or a past situation, it's a guess: *Sie ist nicht gekommen. Sie **wird** den Termin **vergessen haben**.* — She'll have forgotten the appointment.\n\n**Pitfalls**\n1. ~~Er wird zurückgetreten haben~~: keep the Perfekt auxiliary, ***sein***.\n2. Don't confuse it with the passive: *wird … geschrieben **werden*** (passive future) ≠ *wird … geschrieben **haben*** (Futur II).",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Bis zur nächsten Wahl ___ die Regierung das Gesetz verabschiedet haben.",
+     "answers": [
+      "wird"
+     ],
+     "en": "By the next election the government will have passed the law."
+    },
+    {
+     "type": "gap",
+     "prompt": "Bis Freitag werden wir 10.000 Unterschriften gesammelt ___.",
+     "answers": [
+      "haben"
+     ],
+     "en": "By Friday we will have collected 10,000 signatures."
+    },
+    {
+     "type": "gap",
+     "prompt": "Bis zum Sommer wird der Minister zurückgetreten ___.",
+     "answers": [
+      "sein"
+     ],
+     "en": "By the summer the minister will have resigned."
+    },
+    {
+     "type": "gap",
+     "prompt": "Bis morgen ___ ihr die Petition hoffentlich unterschrieben haben.",
+     "answers": [
+      "werdet"
+     ],
+     "en": "By tomorrow you'll hopefully have signed the petition."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie ist nicht gekommen. Sie wird den Termin vergessen ___.",
+     "answers": [
+      "haben"
+     ],
+     "en": "She didn't come. She'll have forgotten the appointment."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich fürchte, dass die Koalition bis Ende des Jahres ___. (zerbrechen)",
+     "answers": [
+      "zerbrochen sein wird"
+     ],
+     "en": "I'm afraid the coalition will have broken up by the end of the year."
+    },
+    {
+     "type": "choice",
+     "prompt": "Bis 2030 ___ die Stadt alle Busse auf Strom umgestellt haben.",
+     "options": [
+      "wird",
+      "hat",
+      "würde"
+     ],
+     "answer": 0,
+     "explain": "Futur II: *werden* + Partizip II + *haben*."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Der Kandidat wird die Wahl wohl gewonnen haben.* What does it mean?",
+     "options": [
+      "He will win the election.",
+      "He has probably won the election.",
+      "He would have won the election."
+     ],
+     "answer": 1,
+     "explain": "Futur II with *wohl* = an assumption about something already finished."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is **wrong**?",
+     "options": [
+      "Bis morgen habe ich den Bericht geschrieben.",
+      "Bis morgen werde ich den Bericht geschrieben haben.",
+      "Bis morgen werde ich den Bericht geschrieben werden."
+     ],
+     "answer": 2,
+     "explain": "Futur II ends in *haben/sein*, not *werden*. The first sentence (Perfekt + time phrase) is the everyday alternative."
+    },
+    {
+     "type": "choice",
+     "prompt": "In zehn Jahren werden viele Dörfer kleiner ___ ___.",
+     "options": [
+      "geworden haben",
+      "geworden sein",
+      "werden sein"
+     ],
+     "answer": 1,
+     "explain": "*werden* forms its Perfekt with *sein* (*ist geworden*), so Futur II is *geworden sein*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Setzen Sie ins Futur II: Bis Ende des Monats sammeln wir genug Spenden.",
+     "answers": [
+      "Bis Ende des Monats werden wir genug Spenden gesammelt haben.",
+      "Wir werden bis Ende des Monats genug Spenden gesammelt haben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Drücken Sie die Vermutung mit Futur II aus: Wahrscheinlich hat er die E-Mail nicht gelesen.",
+     "answers": [
+      "Er wird die E-Mail nicht gelesen haben.",
+      "Er wird die E-Mail wohl nicht gelesen haben.",
+      "Er wird die E-Mail wahrscheinlich nicht gelesen haben.",
+      "Wahrscheinlich wird er die E-Mail nicht gelesen haben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Setzen Sie ins Futur II: Bis 2035 steigt die Zahl der Briefwähler stark an.",
+     "answers": [
+      "Bis 2035 wird die Zahl der Briefwähler stark angestiegen sein.",
+      "Die Zahl der Briefwähler wird bis 2035 stark angestiegen sein."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Bis",
+      "vieles",
+      "sich",
+      "wird",
+      "haben",
+      "dahin",
+      "verändert",
+      "."
+     ],
+     "answers": [
+      "Bis dahin wird sich vieles verändert haben.",
+      "Vieles wird sich bis dahin verändert haben."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "By the end of the year, parliament will have passed the law.",
+     "answers": [
+      "Bis Ende des Jahres wird das Parlament das Gesetz verabschiedet haben.",
+      "Bis zum Ende des Jahres wird das Parlament das Gesetz verabschiedet haben.",
+      "Das Parlament wird das Gesetz bis Ende des Jahres verabschiedet haben.",
+      "Das Parlament wird das Gesetz bis zum Ende des Jahres verabschiedet haben.",
+      "Bis zum Jahresende wird das Parlament das Gesetz verabschiedet haben."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She has probably already voted. (Futur II)",
+     "answers": [
+      "Sie wird schon gewählt haben.",
+      "Sie wird wohl schon gewählt haben.",
+      "Sie wird bereits gewählt haben.",
+      "Sie wird wohl bereits gewählt haben.",
+      "Sie wird schon abgestimmt haben.",
+      "Sie wird wohl schon abgestimmt haben.",
+      "Sie wird wahrscheinlich schon gewählt haben.",
+      "Sie wird wahrscheinlich bereits gewählt haben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Setzen Sie ins Futur II: Bis 2040 sinkt der Fußabdruck unseres Konsums deutlich.",
+     "answers": [
+      "Bis 2040 wird der Fußabdruck unseres Konsums deutlich gesunken sein."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Setzen Sie ins Futur II: Bis zum Ende der Probezeit löst sie dieses Problem.",
+     "answers": [
+      "Bis zum Ende der Probezeit wird sie dieses Problem gelöst haben."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "In zehn Jahren ___ die Forschung zu dieser Entdeckung große Fortschritte gemacht ___.",
+     "answers": [
+      "wird | haben"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Bis zum Sommer wird der Minister zurückgetreten haben.",
+     "answers": [
+      "Bis zum Sommer wird der Minister zurückgetreten sein.",
+      "Der Minister wird bis zum Sommer zurückgetreten sein."
+     ],
+     "explain": "Keep the Perfekt auxiliary: *er **ist** zurückgetreten*, so *er wird zurückgetreten **sein***."
+    },
+    {
+     "type": "gap",
+     "prompt": "Bis Ende des Jahres ___ die Regierung das neue Gesetz verabschiedet haben. Bis dahin werden wir auch 10.000 Unterschriften gesammelt ___. Ich hoffe, dass die Kommune bis 2030 ein Jugendparlament eingeführt haben ___. Der Bürgermeister wird bis dahin längst zurückgetreten ___.",
+     "answers": [
+      "wird | haben | wird | sein"
+     ],
+     "en": "By the end of the year the government will have passed the new law. By then we'll also have collected 10,000 signatures. I hope the municipality will have introduced a youth parliament by 2030. By then the mayor will long since have resigned."
+    },
+    {
+     "type": "free",
+     "prompt": "Your citizens' initiative is setting goals. Write 2-4 sentences saying what will have been achieved, and by when.",
+     "criteria": "Uses at least two Futur II sentences (werden + Partizip II + haben/sein, with the same auxiliary as in the Perfekt) meaning completed in the future, each with a time marker such as bis or in zwei Jahren. 2-4 sentences.",
+     "model": "Bis Ende des Jahres werden wir 5.000 Unterschriften gesammelt haben. Bis dahin wird auch der Gemeinderat über unsere Petition abgestimmt haben. In zwei Jahren wird die Stadt hoffentlich einen neuen Radweg gebaut haben."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "„Demokratie ist kein Zuschauersport“ – ein Interview",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Redaktion",
+    "de": "Lea Hoffmann ist 24 und das jüngste Mitglied des Gemeinderats in Heilbronn. Wir haben mit ihr über Politikverdrossenheit, Europa und die Frage gesprochen, warum sich Engagement lohnt.",
+    "en": "Lea Hoffmann is 24 and the youngest member of Heilbronn's local council. We talked to her about disillusionment with politics, Europe and why getting involved is worth it."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Frau Hoffmann, viele junge Menschen interessieren sich kaum für Politik. Warum war das bei Ihnen anders?",
+    "en": "Ms Hoffmann, many young people are hardly interested in politics. Why was it different for you?"
+   },
+   {
+    "who": "Lea Hoffmann",
+    "de": "Ehrlich gesagt war es bei mir lange genauso. Mit 18 bin ich nicht einmal zur Kommunalwahl gegangen – im Nachhinein ärgert mich das. Ich hätte wenigstens wählen sollen.",
+    "en": "To be honest, it was the same for me for a long time. At 18 I didn't even vote in the local election – looking back, that annoys me. I should at least have voted."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Was hat sich dann geändert?",
+    "en": "What changed then?"
+   },
+   {
+    "who": "Lea Hoffmann",
+    "de": "In meinem Viertel sollte der einzige Jugendtreff geschlossen werden. Wir haben eine Petition gestartet und in drei Wochen über 4.000 Unterschriften gesammelt.",
+    "en": "The only youth club in my neighbourhood was going to be closed. We started a petition and collected over 4,000 signatures in three weeks."
+   },
+   {
+    "who": "Lea Hoffmann",
+    "de": "Am Ende hat der Gemeinderat die Schließung tatsächlich gestoppt. Da habe ich gemerkt: Man kann Einfluss nehmen, wenn man sich organisiert.",
+    "en": "In the end the council actually stopped the closure. That's when I realised: you can have an influence if you get organised."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Und dann haben Sie selbst kandidiert.",
+    "en": "And then you stood as a candidate yourself."
+   },
+   {
+    "who": "Lea Hoffmann",
+    "de": "Genau. Ein Jahr später hat mich eine Partei gefragt, ob ich auf ihrer Liste kandidieren möchte. Ich habe lange gezögert, weil ich dachte, dafür hätte ich Jura oder Politik studieren müssen. Das ist natürlich Unsinn.",
+    "en": "Exactly. A year later a party asked me whether I'd like to stand on its list. I hesitated for a long time because I thought I would have needed to study law or politics for that. That's nonsense, of course."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Was war die größte Überraschung im Gemeinderat?",
+    "en": "What was the biggest surprise on the council?"
+   },
+   {
+    "who": "Lea Hoffmann",
+    "de": "Wie langsam vieles geht. Ein neuer Radweg braucht von der ersten Idee bis zum Bau oft fünf Jahre. Manchmal denke ich: Das hätte man viel schneller entscheiden können.",
+    "en": "How slowly many things move. A new cycle path often takes five years from the first idea to construction. Sometimes I think: that could have been decided much faster."
+   },
+   {
+    "who": "Lea Hoffmann",
+    "de": "Für die erneuerbaren Energien, für die ich im Rat zuständig bin, gilt das Gleiche: Wir hätten die Bürger viel früher einbeziehen müssen.",
+    "en": "The same applies to renewable energy, which I am responsible for on the council: we should have involved citizens much earlier."
+   },
+   {
+    "who": "Lea Hoffmann",
+    "de": "Aber ich habe auch gelernt, dass Kompromisse kein Zeichen von Schwäche sind. In einer Demokratie muss man Mehrheiten finden, und das kostet Zeit.",
+    "en": "But I've also learned that compromises aren't a sign of weakness. In a democracy you have to find majorities, and that takes time."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Viele junge Menschen halten die EU für weit weg. Wie sehen Sie das?",
+    "en": "Many young people think the EU is far away. How do you see it?"
+   },
+   {
+    "who": "Lea Hoffmann",
+    "de": "Ich verstehe das, aber es stimmt nicht. Viele Regeln, die bei uns in Kraft treten, werden in Brüssel und Straßburg beschlossen – vom Datenschutz bis zum einheitlichen Ladekabel für Handys.",
+    "en": "I understand that, but it's not true. Many rules that come into force here are decided in Brussels and Strasbourg – from data protection to the standard charging cable for phones."
+   },
+   {
+    "who": "Lea Hoffmann",
+    "de": "Wer sich nicht für Europa interessiert, überlässt die Entscheidungen einfach anderen.",
+    "en": "Anyone who isn't interested in Europe simply leaves the decisions to others."
+   },
+   {
+    "who": "Lea Hoffmann",
+    "de": "Das gilt auch für Algorithmen: Wer sie regulieren will, braucht europäische Regeln und eine Generation, die sich einmischt.",
+    "en": "That also goes for algorithms: anyone who wants to regulate them needs European rules and a generation that gets involved."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Was raten Sie jungen Leuten, die etwas verändern wollen?",
+    "en": "What do you advise young people who want to change something?"
+   },
+   {
+    "who": "Lea Hoffmann",
+    "de": "Klein anfangen. Man muss nicht gleich in eine Partei eintreten. Man kann sich in einer Bürgerinitiative engagieren, an einer Demonstration teilnehmen oder einfach eine öffentliche Sitzung des Gemeinderats besuchen. Die sind übrigens fast immer leer.",
+    "en": "Start small. You don't have to join a party straight away. You can get involved in a citizens' group, take part in a demonstration or simply attend a public council meeting. Those are almost always empty, by the way."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Wo sehen Sie sich in zehn Jahren?",
+    "en": "Where do you see yourself in ten years?"
+   },
+   {
+    "who": "Lea Hoffmann",
+    "de": "Hoffentlich bin ich dann noch genauso neugierig wie heute. Und ich wünsche mir, dass wir bis dahin in Heilbronn ein echtes Jugendparlament eingeführt haben werden. Wenn das klappt, wird sich der ganze Aufwand gelohnt haben.",
+    "en": "Hopefully I'll still be just as curious as I am today. And I hope that by then we'll have introduced a real youth parliament in Heilbronn. If that works out, all the effort will have been worth it."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was bedauert Lea Hoffmann heute?",
+    "options": [
+     "dass sie nicht Politik studiert hat",
+     "dass sie mit 18 nicht gewählt hat",
+     "dass sie in eine Partei eingetreten ist"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wodurch ist sie politisch aktiv geworden?",
+    "options": [
+     "durch eine Petition für einen Jugendtreff",
+     "durch ihr Jurastudium",
+     "durch ein Praktikum in Brüssel"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Sie dachte, für eine Kandidatur hätte sie Jura oder Politik ___.",
+    "answers": [
+     "studieren müssen"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hat sie im Gemeinderat gelernt?",
+    "options": [
+     "Kompromisse sind ein Zeichen von Schwäche.",
+     "Demokratische Entscheidungen brauchen Mehrheiten und Zeit.",
+     "Radwege werden in wenigen Monaten gebaut."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum ist die EU für sie nicht „weit weg“?",
+    "options": [
+     "Weil dort viele Regeln beschlossen werden, die auch bei uns gelten.",
+     "Weil sie selbst in Brüssel arbeitet.",
+     "Weil junge Menschen dort wählen müssen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was wünscht sie sich für die Zukunft?",
+    "options": [
+     "ein Jugendparlament in Heilbronn",
+     "einen Sitz im Bundestag",
+     "mehr Sitzungen des Gemeinderats"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "speak": {
+  "title": "Podiumsdiskussion: Wahlpflicht für alle?",
+  "setting_en": "A panel discussion at an adult education centre (Volkshochschule) on the question: should Germany introduce compulsory voting, as in Belgium or Australia? You argue for it; Dr. Berger argues against it. At the end, try to agree on at least one measure that would raise turnout.",
+  "role": "Dr. Thomas Berger, 58, a political scientist and experienced debater. Uses formal 'Sie'. Polite but sharp: he argues against compulsory voting, challenges weak arguments, asks for examples and occasionally interrupts. Speaks fluent, natural B2-C1 German at normal speed, with Konjunktiv II past (man hätte … sollen) and formal connectors, but rephrases when asked.",
+  "goals": [
+   "State your position clearly at the start",
+   "Give two arguments, each with a reason or example",
+   "Agree partly with a counter-argument before disagreeing (Da haben Sie teilweise recht, aber …)",
+   "Criticise a past decision (hätte … sollen/können/müssen)",
+   "Propose a measure that would raise turnout",
+   "Summarise the result (Zusammenfassend lässt sich sagen …)"
+  ],
+  "opener": "Guten Abend und herzlich willkommen. Bei der letzten Bundestagswahl ist fast jeder Fünfte nicht wählen gegangen. Ich halte eine Wahlpflicht trotzdem für den falschen Weg – Demokratie lebt von Freiwilligkeit. Wie sehen Sie das?",
+  "useful": [
+   "Ich vertrete die Auffassung, dass …",
+   "Ein wichtiges Argument dafür/dagegen ist, dass …",
+   "Da muss ich Ihnen widersprechen: …",
+   "Da haben Sie teilweise recht, aber …",
+   "Die Politik hätte schon viel früher … sollen.",
+   "Man hätte zum Beispiel … können.",
+   "Wie wäre es, wenn wir uns darauf einigen, dass …?",
+   "Zusammenfassend lässt sich sagen, dass …"
+  ],
+  "lines": [
+   {
+    "de": "Ich vertrete die Auffassung, dass eine Wahlpflicht die Demokratie stärken würde.",
+    "en": "I take the view that compulsory voting would strengthen democracy.",
+    "frame": "Ich vertrete die Auffassung, dass …"
+   },
+   {
+    "de": "Ein wichtiges Argument dafür ist, dass dann alle Bevölkerungsgruppen im Parlament vertreten wären.",
+    "en": "One important argument in favour is that every section of the population would then be represented in parliament."
+   },
+   {
+    "de": "Da muss ich Ihnen widersprechen: Wählen ist nicht nur ein Recht, sondern auch eine Pflicht.",
+    "en": "I have to disagree with you there: voting is not only a right but also a duty."
+   },
+   {
+    "de": "Da haben Sie teilweise recht, aber Freiwilligkeit allein reicht offensichtlich nicht aus.",
+    "en": "You're partly right, but leaving it voluntary clearly isn't enough.",
+    "frame": "Da haben Sie teilweise recht, aber …"
+   },
+   {
+    "de": "Die Politik hätte schon viel früher auf die sinkende Wahlbeteiligung reagieren sollen.",
+    "en": "Politicians should have reacted to the falling turnout much earlier.",
+    "frame": "Die Politik hätte schon viel früher … sollen."
+   },
+   {
+    "de": "Man hätte zum Beispiel das Wahlalter senken können.",
+    "en": "They could have lowered the voting age, for example.",
+    "frame": "Man hätte zum Beispiel … können."
+   },
+   {
+    "de": "Wie wäre es, wenn wir uns darauf einigen, dass politische Bildung an Schulen gestärkt werden muss?",
+    "en": "How about agreeing that political education in schools needs to be strengthened?"
+   },
+   {
+    "de": "Zusammenfassend lässt sich sagen, dass wir beide eine höhere Wahlbeteiligung wollen.",
+    "en": "To sum up, we both want a higher turnout."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "In an online forum on the topic \"Should voting be compulsory?\", write a post giving and justifying your opinion. Write about 150 words.",
+  "task_de": "Sie schreiben in einem Online-Forum einen Beitrag zum Thema „Sollte es eine Wahlpflicht geben?“. Schreiben Sie circa 150 Wörter.",
+  "points": [
+   "Äußern Sie Ihre Meinung zu einer Wahlpflicht.",
+   "Nennen Sie Gründe, warum manche Menschen nicht wählen gehen.",
+   "Nennen Sie andere Möglichkeiten, sich politisch zu engagieren.",
+   "Machen Sie einen Vorschlag, wie man junge Menschen für Politik gewinnen könnte."
+  ],
+  "min_words": 150
+ },
+ "real": [
+  {
+   "title": "Germany's Political System Explained | Easy German 388",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=v-Wf1UoV-wU",
+   "minutes": 17,
+   "task": "Watch with German subtitles. Note the key terms: Bundestag, Bundesrat, Kanzler, Koalition, Erststimme/Zweitstimme. Write a 4-sentence explanation of how a government is formed."
+  },
+  {
+   "title": "Deutschland und seine Kolonialverbrechen",
+   "source": "DW Top-Thema mit Vokabeln",
+   "kind": "article",
+   "url": "https://learngerman.dw.com/de/deutschland-und-seine-kolonialverbrechen/l-79795301",
+   "minutes": 20,
+   "task": "Read and listen to the article about the Ovaherero and Nama demanding recognition and an apology. Do the exercises. Then write 3 sentences in Konjunktiv II of the past with modal verbs ('Die Regierung hätte sich früher entschuldigen sollen')."
+  }
+ ]
+}

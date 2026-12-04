@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "c1-01",
+ "title": "Lebenslinien – ein Radiogespräch",
+ "setting_en": "You are a guest on the radio programme 'Lebenslinien', where people talk about a turning point in their lives. Tell your story (real or invented), then discuss with the host her thesis that turning points are mostly constructed in hindsight.",
+ "role": "Dr. Miriam Falk, 49, presenter of a weekly radio talk show. Warm but intellectually probing, uses 'Sie'. Speaks at full native speed and complexity: Nominalstil, Konjunktiv, long sentences, idioms (die Weichen stellen, aus der Bahn werfen), occasional ironic understatement. Asks follow-up questions that push for nuance (Ursache oder Anlass? Wie sähe die Geschichte ohne diesen Zufall aus?), challenges clichés, and paraphrases the guest's points to check them.",
+ "opener": "Herzlich willkommen bei „Lebenslinien“. Viele unserer Gäste erzählen, es habe in ihrem Leben diesen einen Moment gegeben, nach dem nichts mehr so war wie vorher. Ich bin, ehrlich gesagt, ein wenig skeptisch, ob es solche Momente wirklich gibt oder ob wir sie uns im Nachhinein zurechtlegen. Aber erzählen Sie doch zunächst: Wie kam es bei Ihnen zu dieser Wende?",
+ "beats": [
+  {
+   "partner": "Welcomes the learner, voices her doubt that single life-changing moments really exist, and asks how their turning point came about.",
+   "task": "Say how your turning point began, with 'Angefangen hat alles damit'.",
+   "guide": "It all began when, at thirty-five, I was offered a promotion that would have chained me to a desk for good.",
+   "model": "Angefangen hat alles damit, dass mir mit fünfunddreißig eine Beförderung angeboten wurde, die mich endgültig an den Schreibtisch gefesselt hätte."
+  },
+  {
+   "partner": "Paraphrases: a promotion as a turning point, an unusual one. Asks whether the wish to leave came out of nowhere.",
+   "task": "Give the background in the Plusquamperfekt.",
+   "guide": "Not at all. I had long been toying with the idea of setting up as a carpenter, but had always shied away from the uncertainty.",
+   "model": "Keineswegs. Ich hatte schon lange mit dem Gedanken gespielt, mich als Schreiner selbstständig zu machen, war aber vor der Ungewissheit stets zurückgeschreckt."
+  },
+  {
+   "partner": "Asks what finally tipped the balance: was there one concrete moment?",
+   "task": "Name the trigger, reporting someone's words in Konjunktiv I.",
+   "guide": "The trigger was a conversation with my father after he retired. He said he had wasted his working life.",
+   "model": "Der Anlass war ein Gespräch mit meinem Vater nach seinem Eintritt in den Ruhestand. Er sagte, er habe sein Berufsleben vergeudet."
+  },
+  {
+   "partner": "Pushes back ironically: so one sentence from his father turned everything upside down? Cause or trigger?",
+   "task": "Distinguish the trigger from the deeper cause.",
+   "guide": "Strictly speaking, the conversation was more the trigger. The real cause was a dissatisfaction that had been gnawing at me for years.",
+   "model": "Genau genommen war das Gespräch eher der Anlass. Die eigentliche Ursache war eine Unzufriedenheit, die seit Jahren an mir gezehrt hatte."
+  },
+  {
+   "partner": "Paraphrases the point, then asks what the story would look like without that conversation (Wie sähe sie aus?).",
+   "task": "Speculate in Konjunktiv II about what would have happened otherwise.",
+   "guide": "Without that conversation I would probably have accepted the promotion, but sooner or later I would presumably have turned things around anyway.",
+   "model": "Ohne dieses Gespräch hätte ich die Beförderung wohl angenommen, aber vermutlich hätte ich früher oder später trotzdem das Ruder herumgerissen."
+  },
+  {
+   "partner": "Asks whether, with hindsight, they would judge anything differently today.",
+   "task": "Say what you would judge differently today, with 'Rückblickend'.",
+   "guide": "Looking back, I wouldn't judge the exit itself any differently, but I would judge how I went about it: I shouldn't have presented my family with a fait accompli.",
+   "model": "Rückblickend würde ich den Ausstieg nicht anders bewerten, wohl aber mein Vorgehen: Ich hätte meine Familie nicht vor vollendete Tatsachen stellen sollen."
+  },
+  {
+   "partner": "States her thesis: turning points are mostly constructed in hindsight, and asks if the learner isn't telling a neat story after the fact.",
+   "task": "Agree in part, with 'insofern …, als …'.",
+   "guide": "I agree with you to the extent that back then I had no idea how far-reaching this decision would turn out to be.",
+   "model": "Da gebe ich Ihnen insofern recht, als ich damals nicht ahnte, welche Tragweite dieser Entschluss haben sollte."
+  },
+  {
+   "partner": "Takes this as confirmation of her thesis: turning points in general are stories we tell ourselves afterwards.",
+   "task": "Say where her thesis falls short in your case, with a reason.",
+   "guide": "That may be true for some, but in my case the explanation falls short: I handed in my notice deliberately, after careful thought.",
+   "model": "Das mag für manche zutreffen, in meinem Fall greift diese Erklärung allerdings zu kurz: Ich habe nach reiflicher Überlegung bewusst gekündigt."
+  },
+  {
+   "partner": "Concedes the point with ironic understatement and remarks that she herself has never had such a moment.",
+   "task": "Turn the question back on the host, diplomatically.",
+   "guide": "May I turn the question back on you: was there no such moment in your life, or did you simply not recognise it as one?",
+   "model": "Darf ich Ihnen die Frage zurückgeben: Gab es in Ihrem Leben keinen solchen Moment, oder haben Sie ihn nur nicht als solchen erkannt?"
+  },
+  {
+   "partner": "Laughs, admits that may be so, and asks for a final verdict: chance or choice?",
+   "task": "Draw a conclusion about chance and choice.",
+   "guide": "If I had to draw a conclusion, it would be this: chance creates opportunities, but whether you seize them is a conscious decision.",
+   "model": "Wenn ich ein Fazit ziehen müsste, dann dieses: Der Zufall schafft Gelegenheiten, doch ob man sie ergreift, ist eine bewusste Entscheidung."
+  }
+ ]
+}

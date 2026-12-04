@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b1-09",
+ "title": "Studium oder Ausbildung – was rätst du mir?",
+ "setting_en": "Tim, the 17-year-old younger brother of a friend, is finishing school and can't decide between going to university and doing an apprenticeship. His parents want him to study. He asks for your advice over coffee.",
+ "role": "Tim, 17, a friend's younger brother. Likes computers and working with his hands, average marks, a bit unsure of himself; says things like 'Meine Eltern finden, ich sollte unbedingt studieren' and 'Ich habe ein bisschen Angst, die falsche Entscheidung zu treffen'. Speaks natural, informal B1 German (du), medium-length sentences, and keeps asking 'Und was würdest du machen?'. He pushes back if the advice is too general. At some point he asks how school works in the learner's country.",
+ "opener": "Danke, dass du Zeit hast! Ich mache nächstes Jahr meinen Abschluss und habe echt keine Ahnung, was danach kommt. Meine Eltern wollen unbedingt, dass ich studiere. Aber ich weiß nicht … Was meinst du?",
+ "beats": [
+  {
+   "partner": "Thanks the learner for their time, says he finishes school next year, his parents want him to study, and asks what they think.",
+   "task": "React, then ask Tim what he is interested in.",
+   "guide": "That's a big decision. Tell me, what are you actually interested in?",
+   "model": "Das ist eine große Entscheidung. Sag mal, wofür interessierst du dich eigentlich?"
+  },
+  {
+   "partner": "Says he's into computers and likes working with his hands, for example repairing bikes.",
+   "task": "Ask Tim what he is good at in school.",
+   "guide": "That sounds good. And what are you good at in school?",
+   "model": "Das klingt gut. Und worin bist du in der Schule gut?"
+  },
+  {
+   "partner": "Says he's good at computer science and physics, but his marks are only average, and asks what an apprenticeship would bring him.",
+   "task": "Name an advantage of an apprenticeship, with dass.",
+   "guide": "One advantage of an apprenticeship is that you earn money straight away and learn a lot of practical things at the company.",
+   "model": "Ein Vorteil einer Ausbildung ist, dass man sofort Geld verdient und im Betrieb viel Praktisches lernt."
+  },
+  {
+   "partner": "Objects that his parents say with a degree he'd earn more later.",
+   "task": "Partly agree and name an advantage of a degree.",
+   "guide": "Your parents are partly right. With a degree you have more options later, although it's often very theoretical.",
+   "model": "Da haben deine Eltern teilweise recht. Bei einem Studium hat man später mehr Möglichkeiten, obwohl es oft sehr theoretisch ist."
+  },
+  {
+   "partner": "Asks what the learner did after school and how it went for them.",
+   "task": "Share a good experience of your own, with gute Erfahrungen mit.",
+   "guide": "I had good experiences with my internship. As an intern I learned a lot from a colleague.",
+   "model": "Ich habe gute Erfahrungen mit meinem Praktikum gemacht. Als Praktikant habe ich von einem Kollegen sehr viel gelernt."
+  },
+  {
+   "partner": "Pushes back that this is all too general and asks 'Und was würdest du an meiner Stelle machen?'",
+   "task": "Advise a concrete next step with An deiner Stelle würde ich.",
+   "guide": "If I were you, I'd do an internship at an IT company in the holidays. Then you'll see if you like the work.",
+   "model": "An deiner Stelle würde ich in den Ferien ein Praktikum in einer IT-Firma machen. Dann siehst du, ob dir die Arbeit gefällt."
+  },
+  {
+   "partner": "Likes the idea, but sounds unsure and mentions his parents again.",
+   "task": "Ask if he's afraid of a wrong decision, then reassure him.",
+   "guide": "Are you afraid of making the wrong decision? You know, you can still study later.",
+   "model": "Hast du Angst davor, dass du die falsche Entscheidung triffst? Du kannst doch später immer noch studieren."
+  },
+  {
+   "partner": "Admits he is afraid of choosing wrong, then asks how school works in the learner's country.",
+   "task": "Say how school works in your country, with Bei uns.",
+   "guide": "In my country you go to primary school for … years, and after that to a secondary school for … years.",
+   "model": "Bei uns geht man … Jahre in die Grundschule und danach … Jahre auf eine weiterführende Schule."
+  },
+  {
+   "partner": "Finds that interesting, thanks the learner and says he'll talk to his parents tonight.",
+   "task": "Encourage Tim and say you're curious about his decision.",
+   "guide": "You're welcome! Tell them about the internship idea. I'm curious about your decision. Good luck!",
+   "model": "Gern! Erzähl ihnen von der Idee mit dem Praktikum. Ich bin gespannt auf deine Entscheidung. Viel Glück!"
+  }
+ ]
+}

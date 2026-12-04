@@ -1,0 +1,1254 @@
+{
+ "id": "c1-04",
+ "level": "C1",
+ "title": "Medien, Macht und Manipulation",
+ "title_en": "Media, power and manipulation",
+ "can_do": [
+  "Understand demanding commentary on framing, algorithms and media power, including irony and implicit criticism",
+  "Report statements, questions and demands accurately in indirect speech with Konjunktiv I and its replacement forms",
+  "Choose precise reporting verbs (behaupten, einräumen, bestreiten, betonen, zurückweisen) and recognise how they colour a report",
+  "Mediate between conflicting positions in a media dispute and negotiate a fair solution",
+  "Write a reasoned commentary that reproduces different positions before taking a stand"
+ ],
+ "words": [
+  {
+   "de": "die Propaganda",
+   "en": "propaganda",
+   "pos": "noun",
+   "ex": "Das Regime setzte gezielt auf Propaganda in sozialen Netzwerken.",
+   "ex_en": "The regime deliberately relied on propaganda on social networks.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Framing",
+   "en": "framing (presenting an issue within a particular interpretive frame)",
+   "pos": "noun",
+   "ex": "Schon die Wortwahl in der Überschrift ist eine Form von Framing.",
+   "ex_en": "The choice of words in the headline is already a form of framing.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Deutungsrahmen",
+   "en": "interpretive frame",
+   "pos": "noun",
+   "ex": "Derselbe Sachverhalt erscheint in einem anderen Deutungsrahmen völlig anders.",
+   "ex_en": "The same facts look completely different in another interpretive frame.",
+   "plural": "die Deutungsrahmen"
+  },
+  {
+   "de": "die Deutungshoheit",
+   "en": "control over how something is interpreted, interpretive authority",
+   "pos": "noun",
+   "ex": "Im Streit um die Reform ringen beide Lager um die Deutungshoheit.",
+   "ex_en": "In the dispute over the reform, both camps are fighting for control of the narrative.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Narrativ",
+   "en": "narrative (a dominant story used to explain events)",
+   "pos": "noun",
+   "ex": "Die Partei bedient das Narrativ von der abgehobenen Elite.",
+   "ex_en": "The party plays to the narrative of the out-of-touch elite.",
+   "plural": "die Narrative"
+  },
+  {
+   "de": "die Stimmungsmache",
+   "en": "stirring up feeling, scaremongering (pejorative)",
+   "pos": "noun",
+   "ex": "Der Artikel ist keine Recherche, sondern reine Stimmungsmache.",
+   "ex_en": "The article isn't research; it's pure scaremongering.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Hetze",
+   "en": "hate campaign, incitement (also: die Hetzkampagne)",
+   "pos": "noun",
+   "ex": "Gegen die Journalistin wurde im Netz massiv Hetze betrieben.",
+   "ex_en": "A massive hate campaign was waged online against the journalist.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Polarisierung",
+   "en": "polarisation",
+   "pos": "noun",
+   "ex": "Die Polarisierung der Gesellschaft zeigt sich besonders in den Kommentarspalten.",
+   "ex_en": "The polarisation of society is particularly visible in the comment sections.",
+   "plural": "die Polarisierungen"
+  },
+  {
+   "de": "die Empörung",
+   "en": "outrage, indignation",
+   "pos": "noun",
+   "ex": "Empörung erzeugt mehr Klicks als Nachdenklichkeit.",
+   "ex_en": "Outrage generates more clicks than reflection.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Aufmerksamkeitsökonomie",
+   "en": "attention economy",
+   "pos": "noun",
+   "ex": "In der Aufmerksamkeitsökonomie gewinnt, wer am lautesten ist.",
+   "ex_en": "In the attention economy, whoever is loudest wins.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Echokammer",
+   "en": "echo chamber (a self-chosen like-minded group; die Filterblase = created by algorithms)",
+   "pos": "noun",
+   "ex": "In der Echokammer hört man nur noch die eigene Meinung in vielfacher Wiederholung.",
+   "ex_en": "In an echo chamber you only hear your own opinion repeated many times.",
+   "plural": "die Echokammern"
+  },
+  {
+   "de": "die Verschwörungserzählung",
+   "en": "conspiracy narrative (now often preferred to 'Verschwörungstheorie', since it isn't a theory)",
+   "pos": "noun",
+   "ex": "Die Verschwörungserzählung verbreitete sich innerhalb weniger Stunden.",
+   "ex_en": "The conspiracy narrative spread within a few hours.",
+   "plural": "die Verschwörungserzählungen"
+  },
+  {
+   "de": "die Meinungsvielfalt",
+   "en": "diversity of opinion, pluralism",
+   "pos": "noun",
+   "ex": "Eine Demokratie lebt von Meinungsvielfalt.",
+   "ex_en": "A democracy depends on a diversity of opinion.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Medienlandschaft",
+   "en": "media landscape",
+   "pos": "noun",
+   "ex": "Die Medienlandschaft hat sich durch das Internet grundlegend verändert.",
+   "ex_en": "The media landscape has changed fundamentally because of the internet.",
+   "plural": "die Medienlandschaften"
+  },
+  {
+   "de": "die Einflussnahme",
+   "en": "(attempt at) influence (formal, often improper)",
+   "pos": "noun",
+   "ex": "Der Sender weist jede politische Einflussnahme zurück.",
+   "ex_en": "The broadcaster rejects any political interference.",
+   "plural": "die Einflussnahmen"
+  },
+  {
+   "de": "die vierte Gewalt",
+   "en": "the fourth estate (the press as a check on power)",
+   "pos": "phrase",
+   "ex": "Die Presse gilt als vierte Gewalt im Staat.",
+   "ex_en": "The press is regarded as the fourth estate."
+  },
+  {
+   "de": "der Pressekodex",
+   "en": "press code (the German Press Council's code of ethics)",
+   "pos": "noun",
+   "ex": "Laut Pressekodex soll die Herkunft von Verdächtigen nur bei begründetem öffentlichem Interesse genannt werden.",
+   "ex_en": "According to the press code, a suspect's origin should only be mentioned if there is a justified public interest.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Sorgfaltspflicht",
+   "en": "duty of care (journalistic diligence)",
+   "pos": "noun",
+   "ex": "Die Redaktion hat ihre Sorgfaltspflicht verletzt.",
+   "ex_en": "The editorial team breached its duty of care.",
+   "plural": "die Sorgfaltspflichten"
+  },
+  {
+   "de": "die Gegendarstellung",
+   "en": "reply, counterstatement (which a newspaper may be legally obliged to print)",
+   "pos": "noun",
+   "ex": "Die Zeitung musste eine Gegendarstellung abdrucken.",
+   "ex_en": "The newspaper had to print a counterstatement.",
+   "plural": "die Gegendarstellungen"
+  },
+  {
+   "de": "der Quellenschutz",
+   "en": "protection of sources",
+   "pos": "noun",
+   "ex": "Der Quellenschutz ist eine Grundlage des investigativen Journalismus.",
+   "ex_en": "Protection of sources is a foundation of investigative journalism.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Hinweisgeber / die Hinweisgeberin",
+   "en": "whistleblower (official German term)",
+   "pos": "noun",
+   "ex": "Die Hinweisgeberin hatte interne Dokumente an die Presse weitergegeben.",
+   "ex_en": "The whistleblower had passed internal documents to the press.",
+   "plural": "die Hinweisgeber / die Hinweisgeberinnen"
+  },
+  {
+   "de": "der Urheber / die Urheberin",
+   "en": "originator, author (of content, a campaign)",
+   "pos": "noun",
+   "ex": "Die Urheber der Kampagne sind bis heute unbekannt.",
+   "ex_en": "The originators of the campaign are still unknown.",
+   "plural": "die Urheber / die Urheberinnen"
+  },
+  {
+   "de": "der Bot",
+   "en": "bot",
+   "pos": "noun",
+   "ex": "Ein Teil der Kommentare stammte offenbar von Bots.",
+   "ex_en": "Some of the comments apparently came from bots.",
+   "plural": "die Bots"
+  },
+  {
+   "de": "öffentlich-rechtlich",
+   "en": "public-service (broadcasting), under public law",
+   "pos": "adj",
+   "ex": "Der öffentlich-rechtliche Rundfunk wird über einen Beitrag finanziert.",
+   "ex_en": "Public-service broadcasting is funded by a licence fee."
+  },
+  {
+   "de": "suggerieren",
+   "en": "to suggest, insinuate (create an impression without saying it outright)",
+   "pos": "verb",
+   "ex": "Das Foto suggeriert eine Nähe, die es nie gegeben hat.",
+   "ex_en": "The photo suggests a closeness that never existed.",
+   "forms": "suggeriert, suggerierte, hat suggeriert"
+  },
+  {
+   "de": "unterstellen + Dat.",
+   "en": "to insinuate, impute (sth to sb); inseparable",
+   "pos": "verb",
+   "ex": "Man unterstellt ihr, sie arbeite heimlich für eine Partei.",
+   "ex_en": "People insinuate that she secretly works for a party.",
+   "forms": "unterstellt, unterstellte, hat unterstellt"
+  },
+  {
+   "de": "verharmlosen",
+   "en": "to play down, trivialise",
+   "pos": "verb",
+   "ex": "Der Beitrag verharmlost die Gefahr.",
+   "ex_en": "The report plays down the danger.",
+   "forms": "verharmlost, verharmloste, hat verharmlost"
+  },
+  {
+   "de": "diffamieren",
+   "en": "to defame, smear",
+   "pos": "verb",
+   "ex": "Kritische Journalisten wurden öffentlich diffamiert.",
+   "ex_en": "Critical journalists were publicly smeared.",
+   "forms": "diffamiert, diffamierte, hat diffamiert"
+  },
+  {
+   "de": "instrumentalisieren",
+   "en": "to exploit (for one's own purposes)",
+   "pos": "verb",
+   "ex": "Die Tragödie wurde für politische Zwecke instrumentalisiert.",
+   "ex_en": "The tragedy was exploited for political purposes.",
+   "forms": "instrumentalisiert, instrumentalisierte, hat instrumentalisiert"
+  },
+  {
+   "de": "verzerren",
+   "en": "to distort",
+   "pos": "verb",
+   "ex": "Die Grafik verzerrt die tatsächlichen Verhältnisse.",
+   "ex_en": "The graph distorts the actual proportions.",
+   "forms": "verzerrt, verzerrte, hat verzerrt"
+  },
+  {
+   "de": "zuspitzen",
+   "en": "to sharpen, exaggerate for effect; separable (sich zuspitzen = to come to a head)",
+   "pos": "verb",
+   "ex": "Überschriften spitzen den Inhalt oft stark zu.",
+   "ex_en": "Headlines often exaggerate the content considerably.",
+   "forms": "spitzt zu, spitzte zu, hat zugespitzt"
+  },
+  {
+   "de": "lancieren",
+   "en": "to plant, launch (a story, a rumour) deliberately",
+   "pos": "verb",
+   "ex": "Die Meldung wurde offenbar gezielt lanciert.",
+   "ex_en": "The report was apparently planted on purpose.",
+   "forms": "lanciert, lancierte, hat lanciert"
+  },
+  {
+   "de": "aufdecken",
+   "en": "to uncover, expose; separable",
+   "pos": "verb",
+   "ex": "Zwei Reporterinnen deckten den Skandal auf.",
+   "ex_en": "Two reporters uncovered the scandal.",
+   "forms": "deckt auf, deckte auf, hat aufgedeckt"
+  },
+  {
+   "de": "vertuschen",
+   "en": "to cover up",
+   "pos": "verb",
+   "ex": "Das Ministerium versuchte, die Panne zu vertuschen.",
+   "ex_en": "The ministry tried to cover up the blunder.",
+   "forms": "vertuscht, vertuschte, hat vertuscht"
+  },
+  {
+   "de": "anprangern",
+   "en": "to denounce, pillory; separable",
+   "pos": "verb",
+   "ex": "Die Organisation prangert die Verhaftung von Journalisten an.",
+   "ex_en": "The organisation denounces the arrest of journalists.",
+   "forms": "prangert an, prangerte an, hat angeprangert"
+  },
+  {
+   "de": "bestreiten",
+   "en": "to deny, dispute (that something is true)",
+   "pos": "verb",
+   "ex": "Der Konzern bestreitet, Nutzerdaten verkauft zu haben.",
+   "ex_en": "The company denies having sold user data.",
+   "forms": "bestreitet, bestritt, hat bestritten"
+  },
+  {
+   "de": "abstreiten",
+   "en": "to deny (one's own involvement); separable",
+   "pos": "verb",
+   "ex": "Er stritt jede Beteiligung an der Kampagne ab.",
+   "ex_en": "He denied any involvement in the campaign.",
+   "forms": "streitet ab, stritt ab, hat abgestritten"
+  },
+  {
+   "de": "dementieren",
+   "en": "to deny officially (a report, a rumour)",
+   "pos": "verb",
+   "ex": "Das Kanzleramt dementierte den Bericht noch am selben Abend.",
+   "ex_en": "The Chancellery officially denied the report that same evening.",
+   "forms": "dementiert, dementierte, hat dementiert"
+  },
+  {
+   "de": "beteuern",
+   "en": "to protest, insist (often on one's innocence; others may doubt it)",
+   "pos": "verb",
+   "ex": "Sie beteuerte immer wieder, von nichts gewusst zu haben.",
+   "ex_en": "She repeatedly insisted that she hadn't known anything.",
+   "forms": "beteuert, beteuerte, hat beteuert"
+  },
+  {
+   "de": "bekräftigen",
+   "en": "to reaffirm, reinforce",
+   "pos": "verb",
+   "ex": "Die Ministerin bekräftigte ihre Forderung nach mehr Transparenz.",
+   "ex_en": "The minister reaffirmed her demand for more transparency.",
+   "forms": "bekräftigt, bekräftigte, hat bekräftigt"
+  },
+  {
+   "de": "zurückweisen",
+   "en": "to reject (an accusation); separable",
+   "pos": "verb",
+   "ex": "Der Sprecher wies die Vorwürfe entschieden zurück.",
+   "ex_en": "The spokesman firmly rejected the accusations.",
+   "forms": "weist zurück, wies zurück, hat zurückgewiesen"
+  },
+  {
+   "de": "monieren",
+   "en": "to criticise, complain about (formal)",
+   "pos": "verb",
+   "ex": "Leser monierten die einseitige Auswahl der Experten.",
+   "ex_en": "Readers complained about the one-sided choice of experts.",
+   "forms": "moniert, monierte, hat moniert"
+  },
+  {
+   "de": "zugestehen",
+   "en": "to concede, grant; separable",
+   "pos": "verb",
+   "ex": "Man muss dem Sender zugestehen, dass er den Fehler schnell korrigiert hat.",
+   "ex_en": "You have to grant the broadcaster that it corrected the error quickly.",
+   "forms": "gesteht zu, gestand zu, hat zugestanden"
+  },
+  {
+   "de": "mutmaßen",
+   "en": "to speculate, surmise; inseparable",
+   "pos": "verb",
+   "ex": "Die Boulevardpresse mutmaßte über die Gründe des Rücktritts.",
+   "ex_en": "The tabloids speculated about the reasons for the resignation.",
+   "forms": "mutmaßt, mutmaßte, hat gemutmaßt"
+  },
+  {
+   "de": "tendenziös",
+   "en": "tendentious, slanted",
+   "pos": "adj",
+   "ex": "Die Berichterstattung des Senders gilt als tendenziös.",
+   "ex_en": "The broadcaster's coverage is considered slanted."
+  },
+  {
+   "de": "unterschwellig",
+   "en": "subliminal, subtle, underlying",
+   "pos": "adj",
+   "ex": "In dem Beitrag schwingt eine unterschwellige Botschaft mit.",
+   "ex_en": "There's an underlying message in the report."
+  },
+  {
+   "de": "perfide",
+   "en": "perfidious, insidious",
+   "pos": "adj",
+   "ex": "Die Kampagne war perfide, weil sie mit echten Zitaten arbeitete.",
+   "ex_en": "The campaign was insidious because it used real quotes."
+  },
+  {
+   "de": "subtil",
+   "en": "subtle",
+   "pos": "adj",
+   "ex": "Manipulation funktioniert oft subtiler, als man denkt.",
+   "ex_en": "Manipulation often works more subtly than you'd think."
+  },
+  {
+   "de": "meinungsbildend",
+   "en": "opinion-forming",
+   "pos": "adj",
+   "ex": "Talkshows haben eine stark meinungsbildende Wirkung.",
+   "ex_en": "Talk shows have a strong influence on public opinion."
+  },
+  {
+   "de": "unverhohlen",
+   "en": "undisguised, open (of hostility, propaganda)",
+   "pos": "adj",
+   "ex": "Der Kommentar enthielt unverhohlene Drohungen.",
+   "ex_en": "The comment contained undisguised threats."
+  },
+  {
+   "de": "mutmaßlich",
+   "en": "alleged, presumed",
+   "pos": "adj",
+   "ex": "Der mutmaßliche Urheber des Videos wurde inzwischen ermittelt.",
+   "ex_en": "The alleged originator of the video has now been identified."
+  },
+  {
+   "de": "etw. aus dem Zusammenhang reißen",
+   "en": "to take something out of context",
+   "pos": "phrase",
+   "ex": "Das Zitat wurde völlig aus dem Zusammenhang gerissen.",
+   "ex_en": "The quote was taken completely out of context."
+  },
+  {
+   "de": "Öl ins Feuer gießen",
+   "en": "to add fuel to the fire",
+   "pos": "phrase",
+   "ex": "Mit diesem Tweet hat der Minister nur Öl ins Feuer gegossen.",
+   "ex_en": "With this tweet the minister only added fuel to the fire."
+  },
+  {
+   "de": "Stimmung machen gegen + Akk.",
+   "en": "to stir up feeling against",
+   "pos": "phrase",
+   "ex": "Das Blatt macht seit Wochen Stimmung gegen die Reform.",
+   "ex_en": "The paper has been stirring up feeling against the reform for weeks."
+  },
+  {
+   "de": "jdm. nach dem Mund reden",
+   "en": "to tell someone what they want to hear",
+   "pos": "phrase",
+   "ex": "Populisten reden ihrem Publikum nach dem Mund.",
+   "ex_en": "Populists tell their audience what it wants to hear."
+  },
+  {
+   "de": "die Wahrheit verdrehen",
+   "en": "to twist the truth",
+   "pos": "phrase",
+   "ex": "Wer Statistiken selektiv zitiert, verdreht die Wahrheit.",
+   "ex_en": "Anyone who quotes statistics selectively is twisting the truth."
+  },
+  {
+   "de": "mit zweierlei Maß messen",
+   "en": "to apply double standards",
+   "pos": "phrase",
+   "ex": "Die Zeitung misst bei Regierung und Opposition mit zweierlei Maß.",
+   "ex_en": "The paper applies double standards to the government and the opposition."
+  },
+  {
+   "de": "jdm. Sand in die Augen streuen",
+   "en": "to pull the wool over someone's eyes",
+   "pos": "phrase",
+   "ex": "Mit diesen Zahlen will man den Wählern Sand in die Augen streuen.",
+   "ex_en": "These figures are meant to pull the wool over the voters' eyes."
+  },
+  {
+   "de": "hinter vorgehaltener Hand",
+   "en": "privately, off the record",
+   "pos": "phrase",
+   "ex": "Hinter vorgehaltener Hand räumen Redakteure Fehler ein.",
+   "ex_en": "Off the record, editors admit mistakes."
+  },
+  {
+   "de": "Gehör finden",
+   "en": "to get a hearing, be listened to",
+   "pos": "phrase",
+   "ex": "Kritische Stimmen fanden in der Debatte kaum Gehör.",
+   "ex_en": "Critical voices were hardly heard in the debate."
+  },
+  {
+   "de": "jdn. ins Visier nehmen",
+   "en": "to target someone",
+   "pos": "phrase",
+   "ex": "Die Trolle nahmen gezielt Journalistinnen ins Visier.",
+   "ex_en": "The trolls deliberately targeted female journalists."
+  },
+  {
+   "de": "jdm. etw. in den Mund legen",
+   "en": "to put words in someone's mouth",
+   "pos": "phrase",
+   "ex": "Der Artikel legt der Ministerin Worte in den Mund, die sie nie gesagt hat.",
+   "ex_en": "The article puts words in the minister's mouth that she never said."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "indirekte-rede-c1",
+   "title": "Indirekte Rede komplett: Konjunktiv I und Ersatzformen, Vergangenheit, Fragen und Aufforderungen",
+   "explain": "In journalism, academic writing and formal reports, German marks reported statements with the **Konjunktiv I**. It signals: *this is what someone said – I'm reporting it, not vouching for it.* At C1 you need every form: present, past, future, passive, questions and commands, plus the rules for replacing Konjunktiv I when it isn't distinct.\n\n**Konjunktiv I** = infinitive stem + *-e, -est, -e, -en, -et, -en*. In practice you mostly need the 3rd person: *er/sie/es **habe, sei, werde, könne, müsse, gebe, wisse***.\n\n| time / type | direct speech | reported speech |\n|---|---|---|\n| present | *„Ich **weiß** nichts.“* | *Er sagt, er **wisse** nichts.* |\n| past (any past tense) | *„Ich **wusste** / **habe** nichts **gewusst**.“* | *Er sagt, er **habe** nichts **gewusst**.* |\n| future | *„Ich **werde** nichts sagen.“* | *Er sagt, er **werde** nichts sagen.* |\n| passive (past) | *„Das Video **wurde** manipuliert.“* | *Es heißt, das Video **sei** manipuliert **worden**.* |\n| yes/no question | *„**Ist** die Quelle zuverlässig?“* | *Sie fragt, **ob** die Quelle zuverlässig **sei**.* |\n| W-question | *„**Wann** haben Sie davon erfahren?“* | *Sie fragt, **wann** er davon erfahren **habe**.* |\n| command | *„**Prüfen** Sie die Zitate!“* | *Er sagt, sie **solle** die Zitate prüfen.* |\n| polite request | *„**Bitte** nennen Sie meinen Namen nicht.“* | *Sie bittet, man **möge** ihren Namen nicht nennen.* |\n\n**Replacement rules (Ersatzformen)**\n1. If the Konjunktiv I looks like the indicative (mostly *ich, wir, sie* plural: *sie **haben***), use the **Konjunktiv II**: *Sie sagen, sie **hätten** keine Zeit.*\n2. If the Konjunktiv II also looks like the indicative (weak verbs: *sie **veränderten***) or sounds archaic (*stünden, hülfen*), you may use **würde + infinitive**: *Kritiker meinen, die Plattformen **würden** ihre Algorithmen bewusst **verändern**.*\n\n**Examples**\n- *Der Minister erklärte, er **habe** von den Vorwürfen nichts **gewusst**.* – The minister stated that he had known nothing about the allegations.\n\n**Step by step**\n1. Change pronouns and possessives to the reporter's perspective (*ich → er/sie, mein → sein/ihr, wir → sie / man*).\n2. Shift time and place words where needed: *heute → am selben Tag, gestern → am Vortag / tags zuvor, morgen → am folgenden Tag, hier → dort*.\n3. Choose the time according to the **original** statement (present, past, future); the tense of the introducing verb (*sagt / sagte*) doesn't matter.\n4. Form the Konjunktiv I, check whether it differs from the indicative, and replace it if it doesn't.\n\n**Register**\nIn everyday speech, people usually use the indicative (*Er hat gesagt, er hat keine Zeit*) or the Konjunktiv II (*er hätte keine Zeit*). Konjunktiv I is the norm in news, minutes, academic summaries.\n\n**Pitfalls**\n1. Konjunktiv II where Konjunktiv I is distinct (*er **hätte** keine Zeit* instead of *er **habe***) can suggest that you doubt the speaker – avoid it in neutral reporting.\n3. Commands need **sollen** (or *mögen* for polite requests), never the imperative.\n\n**Konjunktiv I outside reported speech**\nYou'll meet a few other uses when reading. Recognise them; you won't need to build new ones.\n\n- **Instructions** in old-fashioned recipes and in maths: *Man **nehme** zwei Eier. **Gegeben sei** ein Dreieck.*\n- **Wishes and slogans**: *Es **lebe** die Pressefreiheit! Gott **sei** Dank!*\n- **Fixed phrases**: *es sei denn* (unless), *wie dem auch sei* (be that as it may), *sei es … sei es* (whether … or): ***Sei es** in der Zeitung, **sei es** auf einer Plattform: Jede Nachricht ist eine Auswahl.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Der Minister sagte, er ___ von den Vorwürfen nichts gewusst.",
+     "answers": [
+      "habe"
+     ],
+     "en": "The minister said he had known nothing about the allegations."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Sprecherin erklärte, die Redaktion ___ völlig unabhängig. (sein)",
+     "answers": [
+      "sei"
+     ],
+     "en": "The spokeswoman stated that the editorial team was completely independent."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Journalisten sagen, sie ___ keine Angst vor Klagen. (haben)",
+     "answers": [
+      "hätten"
+     ],
+     "en": "The journalists say they aren't afraid of lawsuits.",
+     "hint": "Konjunktiv I would look like the indicative."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie fragte, ___ die Quelle zuverlässig ___.",
+     "answers": [
+      "ob | sei"
+     ],
+     "en": "She asked whether the source was reliable."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Redakteur sagte dem Praktikanten, er ___ die Zitate noch einmal prüfen.",
+     "answers": [
+      "solle",
+      "müsse"
+     ],
+     "en": "The editor told the intern to check the quotes again."
+    },
+    {
+     "type": "gap",
+     "prompt": "Es hieß, das Video ___ nachträglich manipuliert ___.",
+     "answers": [
+      "sei | worden"
+     ],
+     "en": "It was said that the video had been manipulated afterwards."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Leserin bat, man ___ ihren Namen nicht nennen.",
+     "answers": [
+      "möge"
+     ],
+     "en": "The reader asked that her name not be mentioned."
+    },
+    {
+     "type": "choice",
+     "prompt": "A news agency reports neutrally. Which version is best?",
+     "options": [
+      "Laut Polizei habe der Täter allein gehandelt.",
+      "Laut Polizei hätte der Täter allein gehandelt.",
+      "Laut Polizei würde der Täter allein gehandelt haben."
+     ],
+     "answer": 0,
+     "explain": "*habe* is a distinct Konjunktiv I form, so use it. *hätte* is only needed as a replacement and otherwise may sound doubtful; the *würde* form is clumsy."
+    },
+    {
+     "type": "choice",
+     "prompt": "„Wir haben nichts verschwiegen“, sagen die Verantwortlichen. → Die Verantwortlichen sagen, sie ___ nichts verschwiegen.",
+     "options": [
+      "hätten",
+      "haben",
+      "habe"
+     ],
+     "answer": 0,
+     "explain": "*sie haben* (Konj. I) = indicative, so replace it with Konj. II *hätten*. *habe* is singular."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence correctly reports the question „Warum hat niemand reagiert?“",
+     "options": [
+      "Sie fragte, warum niemand reagiert habe.",
+      "Sie fragte, warum hat niemand reagiert.",
+      "Sie fragte, ob warum niemand reagiert habe."
+     ],
+     "answer": 0,
+     "explain": "W-questions keep the question word as the conjunction; the verb goes to the end."
+    },
+    {
+     "type": "transform",
+     "prompt": "Indirekte Rede: Der Journalist sagte: „Ich werde meine Quelle niemals preisgeben.“",
+     "answers": [
+      "Der Journalist sagte, er werde seine Quelle niemals preisgeben.",
+      "Der Journalist sagte, dass er seine Quelle niemals preisgeben werde."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Indirekte Rede: Die Moderatorin fragte den Minister: „Wann haben Sie von dem Vorfall erfahren?“",
+     "answers": [
+      "Die Moderatorin fragte den Minister, wann er von dem Vorfall erfahren habe."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Indirekte Rede: Die Chefredakteurin sagte zu uns: „Veröffentlichen Sie nichts ohne zweite Quelle!“",
+     "answers": [
+      "Die Chefredakteurin sagte zu uns, wir sollten nichts ohne zweite Quelle veröffentlichen.",
+      "Die Chefredakteurin sagte uns, wir sollten nichts ohne zweite Quelle veröffentlichen.",
+      "Die Chefredakteurin sagte zu uns, dass wir nichts ohne zweite Quelle veröffentlichen sollten.",
+      "Die Chefredakteurin sagte uns, dass wir nichts ohne zweite Quelle veröffentlichen sollten.",
+      "Die Chefredakteurin sagte zu uns, wir sollten nichts ohne eine zweite Quelle veröffentlichen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Indirekte Rede (shift the time word): Der Sprecher sagte am Montag: „Wir haben gestern alle Vorwürfe geprüft.“",
+     "answers": [
+      "Der Sprecher sagte am Montag, man habe am Vortag alle Vorwürfe geprüft.",
+      "Der Sprecher sagte am Montag, sie hätten am Vortag alle Vorwürfe geprüft.",
+      "Der Sprecher sagte am Montag, man habe tags zuvor alle Vorwürfe geprüft.",
+      "Der Sprecher sagte am Montag, sie hätten tags zuvor alle Vorwürfe geprüft.",
+      "Der Sprecher sagte am Montag, man habe am Sonntag alle Vorwürfe geprüft.",
+      "Der Sprecher sagte am Montag, sie hätten am Sonntag alle Vorwürfe geprüft.",
+      "Der Sprecher sagte am Montag, man habe am Tag zuvor alle Vorwürfe geprüft.",
+      "Der Sprecher sagte am Montag, sie hätten am Tag zuvor alle Vorwürfe geprüft."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The company claims that it has never sold data. (Konjunktiv I)",
+     "answers": [
+      "Das Unternehmen behauptet, es habe nie Daten verkauft.",
+      "Das Unternehmen behauptet, es habe niemals Daten verkauft.",
+      "Das Unternehmen behauptet, dass es nie Daten verkauft habe.",
+      "Das Unternehmen behauptet, dass es niemals Daten verkauft habe.",
+      "Die Firma behauptet, sie habe nie Daten verkauft.",
+      "Die Firma behauptet, sie habe niemals Daten verkauft.",
+      "Der Konzern behauptet, er habe nie Daten verkauft."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "geprüft",
+      "habe",
+      "die",
+      "sagte",
+      ",",
+      "Vorwürfe",
+      "man",
+      "Sprecher",
+      "sorgfältig",
+      "Ein",
+      "."
+     ],
+     "answers": [
+      "Ein Sprecher sagte, man habe die Vorwürfe sorgfältig geprüft."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "*Man nehme zwei Eier.* What is this?",
+     "options": [
+      "a report of what someone said",
+      "an instruction in old-fashioned recipe style",
+      "a wish about the past"
+     ],
+     "answer": 1,
+     "explain": "Konjunktiv I with *man* gives an instruction here, not reported speech. Modern recipes use the infinitive or imperative."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wie dem auch ___: Die Redaktion muss sich entschuldigen.",
+     "answers": [
+      "sei"
+     ],
+     "en": "Be that as it may, the editorial team has to apologise."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ es in der Zeitung, ___ es auf einer Plattform: Jede Nachricht ist eine Auswahl.",
+     "answers": [
+      "Sei | sei"
+     ],
+     "en": "Whether in a newspaper or on a platform, every news item is a selection."
+    },
+    {
+     "type": "transform",
+     "prompt": "Report it (Konjunktiv I): Der Forscher sagte: „Die Theorie ist längst überholt.“",
+     "answers": [
+      "Der Forscher sagte, die Theorie sei längst überholt.",
+      "Der Forscher sagte, dass die Theorie längst überholt sei."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Report the question: Die Moderatorin fragte den Minister: „Haben Sie den Nachweis erbracht?“",
+     "answers": [
+      "Die Moderatorin fragte den Minister, ob er den Nachweis erbracht habe."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Kritiker sagten, die Zahlen ___ nicht stichhaltig.",
+     "answers": [
+      "seien"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Die Sprecherin erklärte, die Plattform habe keine Kenntnis von den gefälschten Konten gehabt und würde den Fall nun prüfen.",
+     "answers": [
+      "Die Sprecherin erklärte, die Plattform habe keine Kenntnis von den gefälschten Konten gehabt und prüfe den Fall nun.",
+      "Die Sprecherin erklärte, die Plattform habe keine Kenntnis von den gefälschten Konten gehabt und prüfe den Fall jetzt.",
+      "Die Sprecherin erklärte, die Plattform habe keine Kenntnis von den gefälschten Konten gehabt und werde den Fall nun prüfen."
+     ],
+     "explain": "*würde* is a fallback, not a default. The Konjunktiv I form *prüfe* is clearly different from the indicative *prüft*, so neutral reporting uses it."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Minister erklärte, die Regierung ___ (haben) die Gefahr von Desinformation lange unterschätzt. Man ___ (sein) nun jedoch entschlossen zu handeln. Die Plattformen ___ (müssen) künftig für gezielte Falschmeldungen haften. Er fragte die anwesenden Journalisten, ob sie eine bessere Lösung ___ (haben). Die Betreiber ___ ihre Algorithmen offenlegen, forderte er. (Original: „Legen Sie Ihre Algorithmen offen!“)",
+     "answers": [
+      "habe | sei | müssten | hätten | sollten",
+      "habe | sei | müssten | hätten | mögen"
+     ],
+     "en": "The minister stated that the government had long underestimated the danger of disinformation. It was, however, now determined to act. Platforms would have to be liable for deliberate false reports in future. He asked the journalists present whether they had a better solution. The operators should disclose their algorithms, he demanded."
+    },
+    {
+     "type": "free",
+     "prompt": "A minister said at a press conference: 'We have underestimated fake news. The platforms must act now. Do you have a better idea? Publish your data!' In 3-5 sentences, report this in the neutral style of a news agency.",
+     "criteria": "Neutral news register, with no first person. A reporting verb, then Konjunktiv I throughout; Konjunktiv II where Konjunktiv I would look like the indicative (e.g. müssten, hätten). The past as habe/hätten + Partizip II. The question as an ob clause. The command with sollen (sollten), no imperative. Pronouns shifted correctly. 3-5 sentences.",
+     "model": "Der Minister räumte auf der Pressekonferenz ein, die Regierung habe Falschmeldungen unterschätzt. Die Plattformen müssten nun handeln, erklärte er. An die Anwesenden gewandt fragte er, ob sie eine bessere Idee hätten. Die Betreiber sollten ihre Daten veröffentlichen."
+    }
+   ]
+  },
+  {
+   "id": "redeeinleitende-verben-c1",
+   "title": "Redeeinleitende Verben: behaupten, einräumen, bestreiten, betonen",
+   "explain": "*Sagen* is neutral but bland. Journalists and academics choose the verb that introduces reported speech carefully, because it **characterises the statement**: is it a claim, a concession, a denial, an emphasis? The verb can make a report fair – or quietly biased.\n\n| function | verbs | constructions |\n|---|---|---|\n| neutral | *sagen, erklären, mitteilen, angeben, äußern* | + Konj. I / *dass* |\n| claim (with distance!) | **behaupten**, *mutmaßen, unterstellen* (+ Dat.) | + Konj. I / *dass* / *zu*-inf. |\n| assurance | *versichern, beteuern* | + Konj. I / *dass* / *zu*-inf. |\n| emphasis | **betonen**, *hervorheben, unterstreichen, bekräftigen* | + Konj. I / *dass* |\n| concession | **einräumen**, *zugeben, zugestehen* | + *dass* / *zu*-inf. |\n| denial | **bestreiten**, *abstreiten, dementieren*; *zurückweisen* (+ Akk.) | + *zu*-inf. / *dass* / Akk. |\n| criticism | *kritisieren, bemängeln, monieren*; *jdm. etw. vorwerfen* | + Akk. / *dass* / *zu*-inf. |\n| demand, appeal | *fordern, verlangen*; *appellieren an* + Akk. | + *dass* / *zu*-inf. |\n\n**Examples**\n- *Die Ministerin **räumte ein**, Fehler gemacht zu haben.* – The minister conceded that she had made mistakes.\n- *Der Konzern **bestreitet**, Daten verkauft zu haben.* – The company denies having sold data.\n- *Die Redaktion **betonte**, der Bericht sei von zwei Redakteuren geprüft worden.* – The editorial team stressed that the report had been checked by two editors.\n- *Die Opposition **wirft** der Regierung **vor**, die Presse unter Druck zu setzen.* – The opposition accuses the government of putting pressure on the press.\n- *Ein Sprecher **wies** die Vorwürfe entschieden **zurück**.* – A spokesman firmly rejected the accusations.\n\n**How to choose and build**\n1. Ask what the original speaker is *doing*: stating, admitting, denying, emphasising, accusing?\n2. Pick the verb and check its construction. If the reported statement has the same subject as the speaker, the *zu*-infinitive is elegant: *Er bestreitet, gelogen **zu haben*** (past: participle + *zu haben / zu sein*).\n3. Otherwise use Konjunktiv I or a *dass*-clause (*dass* + Konj. I in formal writing).\n\n**Fine distinctions**\n- **behaupten** implies that the claim is unproven or doubtful. Neutral reporting prefers *sagen, erklären, angeben*. Writing *Der Minister behauptet, …* is already a judgement.\n- **bestreiten / abstreiten / dementieren / zurückweisen**: *bestreiten* = dispute that something is true (also with facts: *Niemand bestreitet, dass …*); *abstreiten* = deny one's own involvement (*Er stritt alles ab*); *dementieren* = officially deny a report (governments, companies); *zurückweisen* = reject an accusation (+ Akk.: *die Vorwürfe zurückweisen*).\n- **einräumen vs. zugeben**: both mean 'admit'; *einräumen* is more formal and suggests a limited concession within an argument (*Sie räumte ein, dass …, betonte aber …*); *zugeben* is everyday and often about wrongdoing.\n- **beteuern** = insist repeatedly and emphatically – which hints that others doubt it.\n\n**Register**\nIn everyday speech, *meinen, sagen, zugeben* are enough. In news, minutes and the Goethe C1 exam (summarising positions, reporting a discussion), varied and precise reporting verbs are expected.\n\n**Pitfalls**\n1. **No double negative with bestreiten**: ~~*Er bestreitet, **nicht** gelogen zu haben*~~ means the opposite. *bestreiten* already contains the 'not'.\n2. *betonen* has no preposition: ~~*betonte darauf, dass*~~ → *betonte, dass*.\n3. *vorwerfen*: the accused person is in the **Dative**, the accusation in the Accusative or a *zu*-infinitive: *Sie warf **ihm** Manipulation vor.*",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "Which reporting verb shows that the journalist doubts the statement?",
+     "options": [
+      "Der Konzern behauptete, die Daten seien anonymisiert.",
+      "Der Konzern teilte mit, die Daten seien anonymisiert.",
+      "Der Konzern erklärte, die Daten seien anonymisiert."
+     ],
+     "answer": 0,
+     "explain": "*behaupten* signals distance or doubt; *mitteilen* and *erklären* are neutral."
+    },
+    {
+     "type": "choice",
+     "prompt": "„Der Minister bestreitet, von der Zahlung gewusst zu haben.“ What does the minister say?",
+     "options": [
+      "He didn't know about the payment.",
+      "He did know about the payment.",
+      "He doesn't remember the payment."
+     ],
+     "answer": 0,
+     "explain": "*bestreiten* = deny; the 'not' is already in the verb."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Ministerin ___ ein, Fehler gemacht zu haben.",
+     "answers": [
+      "räumte",
+      "räumt"
+     ],
+     "en": "The minister conceded that she had made mistakes."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Sprecher ___ die Vorwürfe entschieden ___.",
+     "answers": [
+      "wies | zurück",
+      "weist | zurück"
+     ],
+     "en": "The spokesman firmly rejected the accusations."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Ministerium ___ den Bericht noch am selben Abend: An der Meldung sei nichts dran.",
+     "answers": [
+      "dementierte",
+      "dementiert"
+     ],
+     "en": "The ministry officially denied the report the same evening: there was nothing to it."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Reporterin ___, dass die Recherche ein halbes Jahr gedauert habe.",
+     "answers": [
+      "betonte",
+      "betont",
+      "unterstrich",
+      "unterstreicht",
+      "hob hervor",
+      "hebt hervor"
+     ],
+     "en": "The reporter stressed that the research had taken six months."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Opposition wirft der Regierung ___, die Presse unter Druck zu setzen.",
+     "answers": [
+      "vor"
+     ],
+     "en": "The opposition accuses the government of putting pressure on the press."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er ___ immer wieder, er habe nichts von der Kampagne gewusst.",
+     "answers": [
+      "beteuerte",
+      "beteuert",
+      "versicherte",
+      "versichert"
+     ],
+     "en": "He kept insisting he had known nothing about the campaign."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Journalistin appellierte ___ die Leserschaft, Quellen kritisch zu prüfen.",
+     "options": [
+      "an",
+      "auf",
+      "zu"
+     ],
+     "answer": 0,
+     "explain": "*appellieren an* + Akk."
+    },
+    {
+     "type": "choice",
+     "prompt": "A politician says: „Gut, in diesem einen Punkt haben Sie recht.“ Which verb fits best in a report?",
+     "options": [
+      "Er räumte ein, dass sein Gegenüber in diesem Punkt recht habe.",
+      "Er beteuerte, dass sein Gegenüber in diesem Punkt recht habe.",
+      "Er bestritt, dass sein Gegenüber in diesem Punkt recht habe."
+     ],
+     "answer": 0,
+     "explain": "Admitting a limited point in an argument → *einräumen*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'einräumen' + zu-infinitive: Der Chefredakteur sagte: „Ja, ich habe zu spät reagiert.“",
+     "answers": [
+      "Der Chefredakteur räumte ein, zu spät reagiert zu haben.",
+      "Der Chefredakteur räumte ein, dass er zu spät reagiert habe.",
+      "Der Chefredakteur räumte ein, er habe zu spät reagiert."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'bestreiten' + zu-infinitive: „Ich habe die Fotos nicht bearbeitet“, sagte die Fotografin.",
+     "answers": [
+      "Die Fotografin bestritt, die Fotos bearbeitet zu haben.",
+      "Die Fotografin bestreitet, die Fotos bearbeitet zu haben.",
+      "Die Fotografin bestritt, dass sie die Fotos bearbeitet habe."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'vorwerfen': „Sie verbreiten Propaganda!“, rief der Abgeordnete dem Sender zu.",
+     "answers": [
+      "Der Abgeordnete warf dem Sender vor, Propaganda zu verbreiten.",
+      "Der Abgeordnete warf dem Sender vor, er verbreite Propaganda.",
+      "Der Abgeordnete warf dem Sender vor, dass er Propaganda verbreite."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The spokeswoman stressed that the report had been checked by two editors.",
+     "answers": [
+      "Die Sprecherin betonte, der Bericht sei von zwei Redakteuren geprüft worden.",
+      "Die Sprecherin betonte, dass der Bericht von zwei Redakteuren geprüft worden sei.",
+      "Die Sprecherin unterstrich, der Bericht sei von zwei Redakteuren geprüft worden.",
+      "Die Sprecherin betonte, der Bericht sei von zwei Redakteurinnen geprüft worden.",
+      "Die Sprecherin betonte, der Bericht sei von zwei Redakteuren überprüft worden.",
+      "Die Sprecherin hob hervor, der Bericht sei von zwei Redakteuren geprüft worden."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Critics complain that the article takes quotes out of context.",
+     "answers": [
+      "Kritiker bemängeln, der Artikel reiße Zitate aus dem Zusammenhang.",
+      "Kritiker monieren, der Artikel reiße Zitate aus dem Zusammenhang.",
+      "Kritiker bemängeln, dass der Artikel Zitate aus dem Zusammenhang reiße.",
+      "Kritiker monieren, dass der Artikel Zitate aus dem Zusammenhang reiße.",
+      "Kritiker beklagen, der Artikel reiße Zitate aus dem Zusammenhang.",
+      "Kritiker kritisieren, dass der Artikel Zitate aus dem Zusammenhang reiße.",
+      "Kritiker bemängeln, der Artikel reiße Zitate aus dem Kontext."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "entschieden",
+      "zurück",
+      "der",
+      "Einflussnahme",
+      "den",
+      "wies",
+      ".",
+      "Die",
+      "Ministerin",
+      "Vorwurf"
+     ],
+     "answers": [
+      "Die Ministerin wies den Vorwurf der Einflussnahme entschieden zurück."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'einräumen': „Ja, es war eine Kehrtwende“, sagte die Ministerin.",
+     "answers": [
+      "Die Ministerin räumte ein, es sei eine Kehrtwende gewesen.",
+      "Die Ministerin räumte ein, dass es eine Kehrtwende gewesen sei."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'bestreiten': „Ich habe das nicht angedeutet“, sagte der Sprecher.",
+     "answers": [
+      "Der Sprecher bestritt, das angedeutet zu haben.",
+      "Der Sprecher bestritt, dass er das angedeutet habe."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "In ihrer Rede ___ die Ministerin die Verdienste der Forscherin (to pay tribute to).",
+     "answers": [
+      "würdigte"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Im Gegensatz zu ihrem Vorgänger ___ sie, die Reform sei entscheidend.",
+     "answers": [
+      "betonte",
+      "erklärte",
+      "behauptete"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Der Konzernchef bestritt, nicht von den Manipulationen gewusst zu haben, und forderte eine unabhängige Untersuchung.",
+     "answers": [
+      "Der Konzernchef bestritt, von den Manipulationen gewusst zu haben, und forderte eine unabhängige Untersuchung.",
+      "Der Konzernchef behauptete, nicht von den Manipulationen gewusst zu haben, und forderte eine unabhängige Untersuchung."
+     ],
+     "explain": "*bestreiten* already contains the 'not'. With an added *nicht* he would be denying that he was ignorant, which is the opposite of what is meant."
+    },
+    {
+     "type": "gap",
+     "prompt": "In der Talkshow ___ (claimed) der Medienunternehmer, seine Zeitungen berichteten stets ausgewogen. Die Journalistin ___ ihm daraufhin vor, unliebsame Fakten zu verschweigen. Er ___ (denied) diesen Vorwurf entschieden. Immerhin ___ er ein, dass einzelne Artikel einseitig gewesen seien. Zum Schluss ___ (stressed) er, die Pressefreiheit sei für ihn unantastbar.",
+     "answers": [
+      "behauptete | warf | bestritt | räumte | betonte",
+      "behauptete | warf | bestritt | räumte | unterstrich",
+      "behauptete | warf | dementierte | räumte | betonte",
+      "behauptete | warf | dementierte | räumte | unterstrich"
+     ],
+     "en": "On the talk show the media entrepreneur claimed that his newspapers always reported in a balanced way. The journalist then accused him of concealing inconvenient facts. He firmly denied this accusation. He did at least admit that individual articles had been one-sided. Finally he stressed that press freedom was inviolable for him."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of neutral journalistic German, report a public dispute between a politician and a platform company about hate speech online.",
+     "criteria": "Neutral journalistic register. At least three different reporting verbs chosen for what they imply (behaupten, einräumen, bestreiten, betonen, vorwerfen, zurückweisen, not just sagen), with their constructions correct: vorwerfen with dative, no nicht after bestreiten, no preposition after betonen. Konjunktiv I in the reported content. 3-5 sentences.",
+     "model": "Die Abgeordnete warf dem Konzern vor, Hassrede aus wirtschaftlichen Gründen zu dulden. Ein Unternehmenssprecher bestritt dies und betonte, man lösche strafbare Inhalte innerhalb weniger Stunden. Er räumte allerdings ein, dass die automatische Erkennung noch nicht zuverlässig sei. Die Abgeordnete behauptete daraufhin, das Problem sei seit Jahren bekannt."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Die unsichtbare Brille – ein Kommentar über Framing",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Wer von „Steuerlast“ spricht, hat die Debatte bereits halb gewonnen, bevor das erste Argument gefallen ist.",
+    "en": "Anyone who speaks of the 'tax burden' has already half won the debate before the first argument has been made."
+   },
+   {
+    "de": "Denn das Wort, so argumentieren Sprachwissenschaftlerinnen seit Langem, aktiviere ein ganzes Bild: Steuern seien etwas, das man trägt, das drückt und von dem man befreit werden möchte.",
+    "en": "For the word, linguists have long argued, activates a whole image: taxes are something you carry, that weighs you down and that you want to be freed from."
+   },
+   {
+    "de": "Wer hingegen von „Steuerbeitrag“ spreche, rücke die Gemeinschaft in den Vordergrund, zu der man etwas beiträgt.",
+    "en": "Whoever speaks of a 'tax contribution', on the other hand, puts the community you contribute to in the foreground."
+   },
+   {
+    "de": "Dieselben Fakten, zwei Deutungsrahmen – und zwei sehr unterschiedliche Schlussfolgerungen.",
+    "en": "The same facts, two interpretive frames – and two very different conclusions."
+   },
+   {
+    "de": "Framing nennt man dieses Phänomen, und spätestens seit 2019 ist der Begriff in Deutschland auch außerhalb der Linguistik bekannt.",
+    "en": "This phenomenon is called framing, and since 2019 at the latest the term has been known in Germany outside linguistics too."
+   },
+   {
+    "de": "Damals wurde publik, dass die ARD ein sogenanntes Framing-Manual in Auftrag gegeben hatte, das Empfehlungen enthielt, wie man über den öffentlich-rechtlichen Rundfunk sprechen solle.",
+    "en": "That was when it became public that the ARD had commissioned a so-called framing manual containing recommendations on how to talk about public-service broadcasting."
+   },
+   {
+    "de": "Kritiker warfen dem Sender vor, er wolle seine Mitarbeitenden sprachlich auf Linie bringen; von Propaganda war die Rede.",
+    "en": "Critics accused the broadcaster of wanting to bring its staff into line linguistically; there was talk of propaganda."
+   },
+   {
+    "de": "Die ARD betonte dagegen, es habe sich lediglich um eine interne Diskussionsgrundlage gehandelt, die nie verbindlich gewesen sei.",
+    "en": "The ARD, by contrast, stressed that it had merely been an internal basis for discussion that had never been binding."
+   },
+   {
+    "de": "Zu einer Kehrtwende sehe man keinen Anlass, hieß es weiter; stichhaltige Belege für eine Einflussnahme habe niemand vorgelegt.",
+    "en": "It saw no reason for a U-turn, it went on to say; nobody had presented sound evidence of any influence being exerted."
+   },
+   {
+    "de": "Die Empörung war groß – und sie war, bei Licht betrachtet, ein wenig scheinheilig.",
+    "en": "The outrage was great – and, on closer inspection, a little hypocritical."
+   },
+   {
+    "de": "Denn wer glaubt, es gebe eine Sprache ohne Rahmen, unterliegt selbst einem Irrtum.",
+    "en": "For anyone who believes there is a language without frames is mistaken."
+   },
+   {
+    "de": "Jede Nachricht muss auswählen, was sie zuerst nennt, welche Stimmen sie zu Wort kommen lässt und welches Bild sie über den Text setzt.",
+    "en": "Every news item has to choose what it mentions first, which voices it lets speak and which picture it puts above the text."
+   },
+   {
+    "de": "Ob eine Regierung „Reformen“ ankündigt oder „Kürzungen“, ob Demonstrierende als „Aktivisten“ oder als „Störer“ bezeichnet werden – nichts davon ist neutral.",
+    "en": "Whether a government announces 'reforms' or 'cuts', whether demonstrators are called 'activists' or 'troublemakers' – none of it is neutral."
+   },
+   {
+    "de": "Ob in einem Stadtviertel von „Aufwertung“ oder von „Gentrifizierung“ die Rede ist, sagt oft mehr über den Standpunkt aus als über die Lebensqualität der Anwohner.",
+    "en": "Whether people speak of 'upgrading' or 'gentrification' in a neighbourhood often says more about their standpoint than about the residents' quality of life."
+   },
+   {
+    "de": "Die eigentliche Frage lautet daher nicht, ob Medien framen, sondern ob sie es offenlegen und ob das Publikum es erkennt.",
+    "en": "The real question, then, isn't whether the media frame, but whether they disclose it and whether the audience recognises it."
+   },
+   {
+    "de": "Hier kommen die Plattformen ins Spiel.",
+    "en": "This is where the platforms come in."
+   },
+   {
+    "de": "Ihre Algorithmen, so räumen inzwischen selbst ehemalige Entwickler ein, belohnten Inhalte, die starke Gefühle auslösen, weil diese die Nutzer länger auf dem Bildschirm hielten.",
+    "en": "Their algorithms, as even former developers now admit, reward content that triggers strong emotions, because it keeps users on the screen for longer."
+   },
+   {
+    "de": "Empörung sei in der Aufmerksamkeitsökonomie die härteste Währung.",
+    "en": "Outrage, they say, is the hardest currency in the attention economy."
+   },
+   {
+    "de": "Wer zuspitzt, wird geteilt; wer differenziert, geht unter.",
+    "en": "Whoever exaggerates gets shared; whoever differentiates goes under."
+   },
+   {
+    "de": "Das verändert nicht nur, welche Inhalte uns erreichen, sondern auch, wie Redaktionen schreiben: Überschriften werden auf ihre Klickrate getestet, ehe sie überhaupt erscheinen.",
+    "en": "This changes not only which content reaches us but also how newsrooms write: headlines are tested for their click rate before they even appear."
+   },
+   {
+    "de": "Die gängige Antwort auf all das lautet: Medienkompetenz.",
+    "en": "The usual answer to all this is: media literacy."
+   },
+   {
+    "de": "Schulen sollten Kindern beibringen, Quellen zu prüfen, Bots zu erkennen und Verschwörungserzählungen zu durchschauen, heißt es in zahllosen Positionspapieren.",
+    "en": "Schools should teach children to check sources, recognise bots and see through conspiracy narratives, say countless position papers."
+   },
+   {
+    "de": "Das ist richtig, aber es greift zu kurz.",
+    "en": "That's right, but it doesn't go far enough."
+   },
+   {
+    "de": "Denn Framing wirkt gerade dort, wo wir uns sicher fühlen: in den Wörtern, die uns selbstverständlich erscheinen, und in den Medien, denen wir ohnehin vertrauen.",
+    "en": "For framing works precisely where we feel safe: in the words that seem self-evident to us and in the media we trust anyway."
+   },
+   {
+    "de": "Die Forschung zeigt seit Jahrzehnten, dass Menschen Verzerrungen vor allem bei der Gegenseite wahrnehmen und ausgewogene Berichte oft für parteiisch halten – gegen sich selbst.",
+    "en": "Research has shown for decades that people perceive bias above all on the other side and often consider balanced reports partisan – against themselves."
+   },
+   {
+    "de": "Medienkompetenz, die nur das Misstrauen gegenüber den anderen schärft, könnte somit genau die Polarisierung verstärken, die sie bekämpfen will.",
+    "en": "Media literacy that only sharpens mistrust of others could therefore reinforce the very polarisation it aims to combat."
+   },
+   {
+    "de": "Was also bleibt? Vielleicht die unbequeme Übung, gerade jene Texte gegen den Strich zu lesen, denen man spontan zustimmt.",
+    "en": "So what's left? Perhaps the uncomfortable exercise of reading against the grain precisely those texts you instinctively agree with."
+   },
+   {
+    "de": "Wer sich bei einer Schlagzeile fragt, warum sie ihm so gut gefällt, hat mehr über Manipulation verstanden als jemand, der nur die Fehler der anderen sammelt.",
+    "en": "Anyone who asks themselves why they like a headline so much has understood more about manipulation than someone who only collects other people's mistakes."
+   },
+   {
+    "de": "Die Pressefreiheit schützt das Recht, die Welt zu deuten. Die Pflicht, diese Deutungen zu hinterfragen, kann uns niemand abnehmen.",
+    "en": "Press freedom protects the right to interpret the world. Nobody can relieve us of the duty to question these interpretations."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was soll das Beispiel „Steuerlast“ und „Steuerbeitrag“ zeigen?",
+    "options": [
+     "Wörter lenken die Deutung eines Sachverhalts, ohne die Fakten zu verändern.",
+     "Steuern werden in Deutschland als zu hoch empfunden.",
+     "Sprachwissenschaftler sind sich über Steuern uneinig."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie beurteilt der Autor die Empörung über das Framing-Manual?",
+    "options": [
+     "als teilweise scheinheilig, weil jede Sprache Deutungsrahmen enthält",
+     "als völlig berechtigt, weil die ARD Propaganda betrieben habe",
+     "als übertrieben, weil das Manual nie existiert habe"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Welche Rolle spielen laut Text die Algorithmen der Plattformen?",
+    "options": [
+     "Sie bevorzugen emotionale, zugespitzte Inhalte und beeinflussen so auch, wie Redaktionen schreiben.",
+     "Sie sorgen dafür, dass differenzierte Inhalte häufiger geteilt werden.",
+     "Sie haben auf Redaktionen keinen Einfluss."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum hält der Autor Medienkompetenz allein für unzureichend?",
+    "options": [
+     "Weil sie oft nur das Misstrauen gegenüber anderen stärkt und die eigenen Lieblingsmedien ausspart.",
+     "Weil Kinder zu jung sind, um Quellen zu prüfen.",
+     "Weil es keine Positionspapiere zu diesem Thema gibt."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was empfiehlt der Autor am Ende?",
+    "options": [
+     "gerade Texte kritisch zu lesen, denen man spontan zustimmt",
+     "nur noch öffentlich-rechtliche Medien zu nutzen",
+     "auf soziale Medien ganz zu verzichten"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Laut ARD sei das Framing-Manual nie ___ gewesen.",
+    "answers": [
+     "verbindlich"
+    ]
+   }
+  ]
+ },
+ "speak": {
+  "title": "Leserbeschwerde: Vermittlung zwischen Redaktion und Leserschaft",
+  "setting_en": "You are the readers' ombudsperson at the regional newspaper 'Mittelstädter Tagblatt'. After the headline 'Klima-Chaoten legen Innenstadt lahm' about a local climate protest, more than 200 readers complained that it was biased. You meet the editor-in-chief to mediate: report the readers' criticism accurately, hear his side, and work out a fair response.",
+  "role": "Rainer Hollmann, 61, editor-in-chief of the 'Mittelstädter Tagblatt'. Experienced, proud of his paper and somewhat defensive; uses 'Sie'. Speaks at full native complexity and speed, with irony, idioms (Öl ins Feuer gießen, mit zweierlei Maß messen) and reported speech. Insists that headlines have to be punchy and that the protest really did block the city centre; challenges vague criticism ('Wer genau sagt das?'). He can be moved towards a compromise (e.g. replacing the word 'Chaoten' online, an explanatory piece, a readers' forum) if the learner reports the criticism precisely and fairly.",
+  "goals": [
+   "Report the main criticism in indirect speech (bemängeln, … sei …)",
+   "Report what readers concede (Viele räumen ein, dass …)",
+   "Ask the editor to explain his reasoning",
+   "Paraphrase his view (Wenn ich Sie richtig verstehe, …)",
+   "Say how the headline frames the event (Deutungsrahmen)",
+   "Suggest an alternative wording for the headline",
+   "Propose a concrete response (Was halten Sie davon, wenn wir …)",
+   "Sum up what you have agreed (Halten wir fest: …)"
+  ],
+  "opener": "Kommen Sie rein, setzen Sie sich. Ich ahne schon, worum es geht – die Schlagzeile vom Samstag. Ich habe ein paar der Mails überflogen, und ehrlich gesagt: viel Lärm um nichts. Die Leute haben die Innenstadt drei Stunden lang blockiert, das ist doch eine Tatsache. Aber bitte, sagen Sie mir, was die Leserinnen und Leser genau stört.",
+  "useful": [
+   "Mehrere Leser bemängeln, die Überschrift sei einseitig.",
+   "Eine Leserin schreibt, sie habe sich durch das Wort „Chaoten“ vorverurteilt gefühlt.",
+   "Viele räumen durchaus ein, dass der Verkehr blockiert war, betonen aber, dass …",
+   "Wenn ich Sie richtig verstehe, sind Sie der Ansicht, dass …",
+   "Es geht weniger um die Fakten als um den Deutungsrahmen.",
+   "Wäre eine Überschrift wie „Klimaprotest legt Innenstadt lahm“ nicht ebenso prägnant, aber fairer?",
+   "Was halten Sie davon, wenn wir …",
+   "Halten wir fest: …"
+  ],
+  "lines": [
+   {
+    "de": "Mehrere Leser bemängeln, die Überschrift sei einseitig.",
+    "en": "Several readers complain that the headline is one-sided."
+   },
+   {
+    "de": "Eine Leserin schreibt, sie habe sich durch das Wort „Chaoten“ vorverurteilt gefühlt.",
+    "en": "One reader writes that the word 'Chaoten' made her feel judged in advance."
+   },
+   {
+    "de": "Viele räumen durchaus ein, dass der Verkehr blockiert war, betonen aber, dass der Protest friedlich verlaufen sei.",
+    "en": "Many readily admit that traffic was blocked, but stress that the protest was peaceful.",
+    "frame": "Viele räumen durchaus ein, dass der Verkehr blockiert war, betonen aber, dass …"
+   },
+   {
+    "de": "Wenn ich Sie richtig verstehe, sind Sie der Ansicht, dass eine Schlagzeile zuspitzen darf.",
+    "en": "If I understand you correctly, your view is that a headline is allowed to sharpen things.",
+    "frame": "Wenn ich Sie richtig verstehe, sind Sie der Ansicht, dass …"
+   },
+   {
+    "de": "Es geht weniger um die Fakten als um den Deutungsrahmen.",
+    "en": "It's less about the facts than about the frame they are put in."
+   },
+   {
+    "de": "Wäre eine Überschrift wie „Klimaprotest legt Innenstadt lahm“ nicht ebenso prägnant, aber fairer?",
+    "en": "Wouldn't a headline like 'Klimaprotest legt Innenstadt lahm' be just as punchy, but fairer?"
+   },
+   {
+    "de": "Was halten Sie davon, wenn wir das Wort „Chaoten“ online ersetzen?",
+    "en": "What would you say to replacing the word 'Chaoten' online?",
+    "frame": "Was halten Sie davon, wenn wir …"
+   },
+   {
+    "de": "Halten wir fest: Die Redaktion ändert die Überschrift und erklärt ihre Entscheidung in einem eigenen Beitrag.",
+    "en": "Let's put it on record: the newsroom changes the headline and explains its decision in a separate piece.",
+    "frame": "Halten wir fest: …"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "A news website asks its readers: 'Should platforms be held liable for disinformation?' Write a commentary (about 240 words) in which you present different positions and take a reasoned stand.",
+  "task_de": "Ein Nachrichtenportal fragt seine Leserschaft: „Sollen Plattformen für Desinformation haften?“ Schreiben Sie einen Kommentar (ca. 240 Wörter).",
+  "points": [
+   "Erläutern Sie, warum Desinformation auf Plattformen als Problem gilt.",
+   "Geben Sie die Position der Befürworter einer Haftung in indirekter Rede wieder.",
+   "Geben Sie die Gegenposition wieder, z. B. die Sorge um die Meinungsfreiheit.",
+   "Nehmen Sie begründet Stellung.",
+   "Machen Sie einen konkreten Vorschlag."
+  ],
+  "min_words": 220
+ },
+ "real": [
+  {
+   "title": "Funktionen politischer Sprache",
+   "source": "bpb, Sprache und Politik",
+   "kind": "article",
+   "url": "https://www.bpb.de/themen/parteien/sprache-und-politik/42687/funktionen-politischer-sprache/",
+   "minutes": 15,
+   "task": "Read the article and note the functions of political language it distinguishes. Report the author's main claims in five sentences of indirect speech, each with a different reporting verb (betonen, einräumen, hervorheben, unterscheiden, erklären)."
+  },
+  {
+   "title": "Hintergrund: Wie wirkt sich die Nutzung digitaler Plattformen auf Meinungsbildungsprozesse aus?",
+   "source": "bpb, Politische Bildung in einer digitalen Welt",
+   "kind": "article",
+   "url": "https://www.bpb.de/lernen/digitale-bildung/politische-bildung-in-einer-digitalen-welt/unterrichtsmaterialien/506332/hintergrund-wie-wirkt-sich-die-nutzung-digitaler-plattformen-auf-meinungsbildungsprozesse-aus/",
+   "minutes": 25,
+   "task": "Read what is said about filter bubbles and how firm the evidence is. Compare it with the commentary in this unit: where is the commentary sharper than the research? Summarise the difference in five sentences with Konjunktiv I."
+  }
+ ]
+}

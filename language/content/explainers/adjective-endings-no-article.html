@@ -1,0 +1,66 @@
+<!--card {"id": "adjective-endings-no-article", "title": "No article: the adjective takes over its ending", "level": "A2", "summary": "With no article in front, the adjective shows gender and case itself, using the article's ending: der becomes -er, das becomes -es, dem becomes -em.", "points": ["a2-10/adjektivdeklination-ohne-artikel"]} -->
+<style>
+  .an-end { display: inline-grid; justify-items: start; }
+  .an-end > span { grid-area: 1 / 1; }
+</style>
+<p class="ex-idea">With no article in front, the <b>adjective</b> takes the article's ending: <span class="de">der</span> gives <span class="de">-er</span>, <span class="de">das</span> gives <span class="de">-es</span>, <span class="de">dem</span> gives <span class="de">-em</span>.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <div class="ex-sentence">
+      <span class="ex-tok" data-t="der">der</span>
+      <span class="ex-tok" data-t="heiss">heiß<span class="an-end"><span class="ex-end" data-t="e1">e</span><span class="ex-end" data-t="er">er</span></span></span>
+      <span class="ex-tok" data-t="kaffee">Kaffee</span>
+    </div>
+    <div class="ex-sentence">
+      <span class="ex-tok" data-t="das">das</span>
+      <span class="ex-tok" data-t="kalt">kalt<span class="an-end"><span class="ex-end" data-t="e2">e</span><span class="ex-end" data-t="es">es</span></span></span>
+      <span class="ex-tok" data-t="wasser">Wasser</span>
+    </div>
+    <div class="ex-sentence">
+      <span class="ex-tok" data-t="mit">mit</span>
+      <span class="ex-tok" data-t="dem">dem</span>
+      <span class="ex-tok" data-t="warm">warm<span class="an-end"><span class="ex-end" data-t="en">en</span><span class="ex-end" data-t="em">em</span></span></span>
+      <span class="ex-tok" data-t="tee">Tee</span>
+    </div>
+  </div>
+  <div class="ex-step" data-on="der das dem">The articles show gender and case, so the adjectives just take a short ending.</div>
+  <div class="ex-step" data-show="er" data-hide="der e1" data-on="heiss">Take away <span class="de">der</span>. Its <b>-er</b> moves to the adjective: <span class="de" data-say="heißer Kaffee">heißer Kaffee</span>.</div>
+  <div class="ex-step" data-show="es" data-hide="das e2" data-on="kalt">Take away <span class="de">das</span>. Its <b>-es</b> moves too: <span class="de" data-say="kaltes Wasser">kaltes Wasser</span>.</div>
+  <div class="ex-step" data-show="em" data-hide="dem en" data-on="warm">Take away <span class="de">dem</span>. Its <b>-em</b> moves as well: <span class="de" data-say="mit warmem Tee">mit warmem Tee</span>.</div>
+</div>
+<div class="ex-table-wrap"><table class="ex-table">
+  <thead><tr><th></th><th>m</th><th>f</th><th>n</th><th>pl</th></tr></thead>
+  <tbody>
+    <tr><td>Nom</td><td class="de">stark<b>er</b> Wein</td><td class="de">frisch<b>e</b> Luft</td><td class="de">gut<b>es</b> Bier</td><td class="de">neu<b>e</b> Schuhe</td></tr>
+    <tr><td>Akk</td><td class="de">stark<b>en</b> Wein</td><td class="de">frisch<b>e</b> Luft</td><td class="de">gut<b>es</b> Bier</td><td class="de">neu<b>e</b> Schuhe</td></tr>
+    <tr><td>Dat</td><td class="de">stark<b>em</b> Wein</td><td class="de">frisch<b>er</b> Luft</td><td class="de">gut<b>em</b> Bier</td><td class="de">neu<b>en</b> Schuhen</td></tr>
+  </tbody>
+</table></div>
+<p class="ex-pitfall">English adjectives never change, so it's easy to write <span class="de">mit kaltes Wasser</span>. After <span class="de">mit</span> you need the dative: <span class="de">mit kaltem Wasser</span>.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">cold milk (subject; die Milch)</span><span class="ex-a de">kalte Milch</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">with good friends</span><span class="ex-a de">mit guten Freunden</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Ich esse gern ___ Brot. (frisch)", "answers": ["frisches"], "en": "I like eating fresh bread."},
+{"type": "gap", "prompt": "___ Kaffee schmeckt mir nicht. (kalt)", "answers": ["Kalter"], "en": "I don't like cold coffee."},
+{"type": "gap", "prompt": "Wir trinken ___ Saft. (süß)", "answers": ["süßen"], "en": "We're drinking sweet juice.", "explain": "*der Saft* is the object here: accusative, like *den*."},
+{"type": "gap", "prompt": "Ich möchte ___ Suppe. (heiß)", "answers": ["heiße"], "en": "I'd like hot soup."},
+{"type": "gap", "prompt": "Wir suchen eine Wohnung mit ___ Garten. (groß)", "answers": ["großem"], "en": "We're looking for a flat with a big garden."},
+{"type": "gap", "prompt": "Tee mit ___ Zitrone, bitte. (frisch)", "answers": ["frischer"], "en": "Tea with fresh lemon, please.", "explain": "*die Zitrone* in the dative: *der* gives *-er*."},
+{"type": "gap", "prompt": "Er arbeitet mit ___ Kollegen. (jung)", "answers": ["jungen"], "en": "He works with young colleagues.", "explain": "Dative plural: *den* gives *-en*."},
+{"type": "gap", "prompt": "___ Wetter macht mich froh. (schön)", "answers": ["Schönes"], "en": "Nice weather makes me happy."},
+{"type": "gap", "prompt": "Haben Sie ___ Eier? (frisch)", "answers": ["frische"], "en": "Do you have fresh eggs?"},
+{"type": "translate", "prompt": "Good wine is expensive.", "answers": ["Guter Wein ist teuer."]},
+{"type": "choice", "prompt": "Wasch das Obst mit … Wasser.", "options": ["kalte", "kaltes", "kaltem"], "answer": 2, "explain": "*mit* takes the dative, and *dem* gives *-em*."},
+{"type": "choice", "prompt": "… Käse ist teuer.", "options": ["Französische", "Französischer", "Französischen"], "answer": 1, "explain": "*der Käse* is the subject, so *der* gives *-er*."},
+{"type": "choice", "prompt": "Ich kaufe … Wein.", "options": ["roter", "roten", "rotem"], "answer": 1, "explain": "*der Wein* is the object: accusative, like *den*."},
+{"type": "choice", "prompt": "Your friend has a birthday. You say:", "options": ["Herzlicher Glückwunsch!", "Herzlichen Glückwunsch!", "Herzlichem Glückwunsch!"], "answer": 1, "explain": "A set phrase in the accusative, like *Vielen Dank*."},
+{"type": "order", "words": ["Wir", "essen", "gern", "frischen", "Fisch", "."], "answers": ["Wir essen gern frischen Fisch."], "en": "We like eating fresh fish."},
+{"type": "order", "words": ["Familie", "sucht", "Haus", "mit", "großem", "Garten", "Junge", "."], "answers": ["Junge Familie sucht Haus mit großem Garten."], "en": "Young family seeks house with a big garden."},
+{"type": "transform", "prompt": "Remove the article: Der frische Salat ist lecker.", "answers": ["Frischer Salat ist lecker."]},
+{"type": "transform", "prompt": "Remove the article: Ich trinke das kalte Bier.", "answers": ["Ich trinke kaltes Bier."]},
+{"type": "transform", "prompt": "Make it plural, with no article: Ich habe einen alten Freund.", "answers": ["Ich habe alte Freunde."]},
+{"type": "translate", "prompt": "with warm water", "answers": ["mit warmem Wasser"]}
+] -->

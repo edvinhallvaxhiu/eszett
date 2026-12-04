@@ -1,0 +1,1092 @@
+{
+ "id": "a2-07",
+ "level": "A2",
+ "title": "Gesundheit und Sport",
+ "title_en": "Health and sport",
+ "can_do": [
+  "Talk about sport, fitness and healthy habits",
+  "Make, move and cancel an appointment at the doctor's",
+  "Say what you're interested in, waiting for, looking forward to or annoyed about",
+  "Ask and answer questions with worauf/wofür and darauf/dafür",
+  "Describe a small injury and how it happened"
+ ],
+ "words": [
+  {
+   "de": "die Gesundheit",
+   "en": "health",
+   "pos": "noun",
+   "ex": "Für meine Gesundheit gehe ich jeden Tag spazieren.",
+   "ex_en": "For my health I go for a walk every day.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Sportart",
+   "en": "(type of) sport",
+   "pos": "noun",
+   "ex": "Welche Sportart machst du am liebsten?",
+   "ex_en": "Which sport do you like doing best?",
+   "plural": "die Sportarten"
+  },
+  {
+   "de": "das Training",
+   "en": "training, practice (session)",
+   "pos": "noun",
+   "ex": "Das Training beginnt um 18 Uhr.",
+   "ex_en": "Training starts at 6 p.m.",
+   "plural": "die Trainings"
+  },
+  {
+   "de": "der Muskelkater",
+   "en": "sore muscles (after exercise)",
+   "pos": "noun",
+   "ex": "Nach dem Training habe ich immer Muskelkater.",
+   "ex_en": "After training my muscles are always sore.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Fitnessstudio",
+   "en": "gym",
+   "pos": "noun",
+   "ex": "Nach der Arbeit gehe ich ins Fitnessstudio.",
+   "ex_en": "After work I go to the gym.",
+   "plural": "die Fitnessstudios"
+  },
+  {
+   "de": "die Mannschaft",
+   "en": "team",
+   "pos": "noun",
+   "ex": "Unsere Mannschaft hat am Samstag gewonnen.",
+   "ex_en": "Our team won on Saturday.",
+   "plural": "die Mannschaften"
+  },
+  {
+   "de": "das Spiel",
+   "en": "game, match",
+   "pos": "noun",
+   "ex": "Das Spiel war sehr spannend.",
+   "ex_en": "The match was very exciting.",
+   "plural": "die Spiele"
+  },
+  {
+   "de": "der Termin",
+   "en": "appointment",
+   "pos": "noun",
+   "ex": "Ich brauche einen Termin beim Zahnarzt.",
+   "ex_en": "I need an appointment at the dentist's.",
+   "plural": "die Termine"
+  },
+  {
+   "de": "die Praxis",
+   "en": "(doctor's) practice, surgery",
+   "pos": "noun",
+   "ex": "Die Praxis ist am Mittwochnachmittag geschlossen.",
+   "ex_en": "The practice is closed on Wednesday afternoons.",
+   "plural": "die Praxen"
+  },
+  {
+   "de": "die Sprechstunde",
+   "en": "consulting hours, surgery hours",
+   "pos": "noun",
+   "ex": "Die Sprechstunde ist von 8 bis 12 Uhr.",
+   "ex_en": "Consulting hours are from 8 to 12.",
+   "plural": "die Sprechstunden"
+  },
+  {
+   "de": "das Wartezimmer",
+   "en": "waiting room",
+   "pos": "noun",
+   "ex": "Bitte nehmen Sie im Wartezimmer Platz.",
+   "ex_en": "Please take a seat in the waiting room.",
+   "plural": "die Wartezimmer"
+  },
+  {
+   "de": "die Ernährung",
+   "en": "diet, nutrition",
+   "pos": "noun",
+   "ex": "Eine gesunde Ernährung ist wichtig.",
+   "ex_en": "A healthy diet is important.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Verletzung",
+   "en": "injury",
+   "pos": "noun",
+   "ex": "Die Verletzung ist zum Glück nicht schlimm.",
+   "ex_en": "Luckily the injury isn't serious.",
+   "plural": "die Verletzungen"
+  },
+  {
+   "de": "der Unfall",
+   "en": "accident",
+   "pos": "noun",
+   "ex": "Er hatte beim Skifahren einen Unfall.",
+   "ex_en": "He had an accident while skiing.",
+   "plural": "die Unfälle"
+  },
+  {
+   "de": "das Knie",
+   "en": "knee",
+   "pos": "noun",
+   "ex": "Mein linkes Knie tut weh.",
+   "ex_en": "My left knee hurts.",
+   "plural": "die Knie"
+  },
+  {
+   "de": "der Muskel",
+   "en": "muscle",
+   "pos": "noun",
+   "ex": "Nach dem Training tun mir alle Muskeln weh.",
+   "ex_en": "After training all my muscles ache.",
+   "plural": "die Muskeln"
+  },
+  {
+   "de": "die Krankenkasse",
+   "en": "health insurance (company)",
+   "pos": "noun",
+   "ex": "Die Krankenkasse bezahlt einen Teil vom Kurs.",
+   "ex_en": "The health insurance pays part of the course.",
+   "plural": "die Krankenkassen"
+  },
+  {
+   "de": "die Salbe",
+   "en": "ointment, cream",
+   "pos": "noun",
+   "ex": "Die Salbe hilft gegen die Schmerzen im Knie.",
+   "ex_en": "The ointment helps with the pain in my knee.",
+   "plural": "die Salben"
+  },
+  {
+   "de": "der Stress",
+   "en": "stress",
+   "pos": "noun",
+   "ex": "Sport hilft mir gegen Stress.",
+   "ex_en": "Sport helps me deal with stress.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Bewegung",
+   "en": "movement; exercise, physical activity",
+   "pos": "noun",
+   "ex": "Du brauchst mehr Bewegung an der frischen Luft.",
+   "ex_en": "You need more exercise in the fresh air.",
+   "plural": "die Bewegungen"
+  },
+  {
+   "de": "die Gewohnheit",
+   "en": "habit",
+   "pos": "noun",
+   "ex": "Jeden Morgen joggen – das ist eine gute Gewohnheit.",
+   "ex_en": "Jogging every morning – that's a good habit.",
+   "plural": "die Gewohnheiten"
+  },
+  {
+   "de": "der Schlaf",
+   "en": "sleep",
+   "pos": "noun",
+   "ex": "Ich brauche acht Stunden Schlaf.",
+   "ex_en": "I need eight hours of sleep.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Ziel",
+   "en": "goal, aim; finish (line)",
+   "pos": "noun",
+   "ex": "Mein Ziel für dieses Jahr: fünf Kilo abnehmen.",
+   "ex_en": "My goal for this year: lose five kilos.",
+   "plural": "die Ziele"
+  },
+  {
+   "de": "warten auf + Akk.",
+   "en": "to wait for",
+   "pos": "verb",
+   "ex": "Ich warte schon zwanzig Minuten auf den Arzt.",
+   "ex_en": "I've already been waiting twenty minutes for the doctor.",
+   "forms": "wartet, wartete, hat gewartet"
+  },
+  {
+   "de": "sich interessieren für + Akk.",
+   "en": "to be interested in",
+   "pos": "verb",
+   "ex": "Interessierst du dich für Fußball?",
+   "ex_en": "Are you interested in football?",
+   "forms": "interessiert sich, interessierte sich, hat sich interessiert"
+  },
+  {
+   "de": "sich freuen auf + Akk.",
+   "en": "to look forward to",
+   "pos": "verb",
+   "ex": "Ich freue mich schon auf das Spiel am Samstag.",
+   "ex_en": "I'm already looking forward to the match on Saturday.",
+   "forms": "freut sich, freute sich, hat sich gefreut"
+  },
+  {
+   "de": "sich freuen über + Akk.",
+   "en": "to be pleased about, happy about",
+   "pos": "verb",
+   "ex": "Sie freut sich sehr über die Medaille.",
+   "ex_en": "She's very happy about the medal.",
+   "forms": "freut sich, freute sich, hat sich gefreut"
+  },
+  {
+   "de": "sich ärgern über + Akk.",
+   "en": "to be annoyed about",
+   "pos": "verb",
+   "ex": "Er ärgert sich über das schlechte Wetter.",
+   "ex_en": "He's annoyed about the bad weather.",
+   "forms": "ärgert sich, ärgerte sich, hat sich geärgert"
+  },
+  {
+   "de": "denken an + Akk.",
+   "en": "to think of/about; to remember",
+   "pos": "verb",
+   "ex": "Denk bitte an deinen Termin morgen!",
+   "ex_en": "Please remember your appointment tomorrow!",
+   "forms": "denkt, dachte, hat gedacht"
+  },
+  {
+   "de": "sprechen über + Akk.",
+   "en": "to talk about",
+   "pos": "verb",
+   "ex": "Wir sprechen oft über gesunde Ernährung.",
+   "ex_en": "We often talk about healthy eating.",
+   "forms": "spricht, sprach, hat gesprochen"
+  },
+  {
+   "de": "sich kümmern um + Akk.",
+   "en": "to take care of, look after",
+   "pos": "verb",
+   "ex": "Wer kümmert sich um den Hund, wenn du im Krankenhaus bist?",
+   "ex_en": "Who looks after the dog when you're in hospital?",
+   "forms": "kümmert sich, kümmerte sich, hat sich gekümmert"
+  },
+  {
+   "de": "achten auf + Akk.",
+   "en": "to pay attention to, watch",
+   "pos": "verb",
+   "ex": "Ich achte auf meine Ernährung.",
+   "ex_en": "I watch what I eat.",
+   "forms": "achtet, achtete, hat geachtet"
+  },
+  {
+   "de": "teilnehmen an + Dat.",
+   "en": "to take part in; separable",
+   "pos": "verb",
+   "ex": "Nächsten Monat nehme ich an einem Lauf teil.",
+   "ex_en": "Next month I'm taking part in a race.",
+   "forms": "nimmt teil, nahm teil, hat teilgenommen"
+  },
+  {
+   "de": "sich erinnern an + Akk.",
+   "en": "to remember",
+   "pos": "verb",
+   "ex": "Erinnerst du dich an unser erstes Spiel?",
+   "ex_en": "Do you remember our first match?",
+   "forms": "erinnert sich, erinnerte sich, hat sich erinnert"
+  },
+  {
+   "de": "träumen von + Dat.",
+   "en": "to dream of/about",
+   "pos": "verb",
+   "ex": "Sie träumt von einer Reise nach Neuseeland.",
+   "ex_en": "She dreams of a trip to New Zealand.",
+   "forms": "träumt, träumte, hat geträumt"
+  },
+  {
+   "de": "sich gewöhnen an + Akk.",
+   "en": "to get used to",
+   "pos": "verb",
+   "ex": "Langsam gewöhne ich mich an das frühe Training.",
+   "ex_en": "I'm slowly getting used to the early training.",
+   "forms": "gewöhnt sich, gewöhnte sich, hat sich gewöhnt"
+  },
+  {
+   "de": "aufhören mit + Dat.",
+   "en": "to stop (doing something); separable",
+   "pos": "verb",
+   "ex": "Mein Vater hat mit dem Rauchen aufgehört.",
+   "ex_en": "My father has stopped smoking.",
+   "forms": "hört auf, hörte auf, hat aufgehört"
+  },
+  {
+   "de": "anfangen mit + Dat.",
+   "en": "to start (with); separable",
+   "pos": "verb",
+   "ex": "Wann fängst du mit dem Training an?",
+   "ex_en": "When are you starting training?",
+   "forms": "fängt an, fing an, hat angefangen"
+  },
+  {
+   "de": "sich vorbereiten auf + Akk.",
+   "en": "to prepare for; separable",
+   "pos": "verb",
+   "ex": "Die Mannschaft bereitet sich auf das Spiel vor.",
+   "ex_en": "The team is preparing for the match.",
+   "forms": "bereitet sich vor, bereitete sich vor, hat sich vorbereitet"
+  },
+  {
+   "de": "sich entscheiden für + Akk.",
+   "en": "to decide on, choose",
+   "pos": "verb",
+   "ex": "Ich habe mich für einen Yogakurs entschieden.",
+   "ex_en": "I've decided on a yoga course.",
+   "forms": "entscheidet sich, entschied sich, hat sich entschieden"
+  },
+  {
+   "de": "trainieren",
+   "en": "to train, work out",
+   "pos": "verb",
+   "ex": "Wir trainieren zweimal pro Woche.",
+   "ex_en": "We train twice a week.",
+   "forms": "trainiert, trainierte, hat trainiert"
+  },
+  {
+   "de": "abnehmen",
+   "en": "to lose weight; separable",
+   "pos": "verb",
+   "ex": "Er hat fünf Kilo abgenommen.",
+   "ex_en": "He has lost five kilos.",
+   "forms": "nimmt ab, nahm ab, hat abgenommen"
+  },
+  {
+   "de": "sich verletzen",
+   "en": "to injure oneself, get hurt",
+   "pos": "verb",
+   "ex": "Ich habe mich beim Fußball verletzt.",
+   "ex_en": "I got hurt playing football.",
+   "forms": "verletzt sich, verletzte sich, hat sich verletzt"
+  },
+  {
+   "de": "vereinbaren",
+   "en": "to arrange, agree on (e.g. an appointment)",
+   "pos": "verb",
+   "ex": "Ich möchte einen Termin vereinbaren.",
+   "ex_en": "I'd like to make an appointment.",
+   "forms": "vereinbart, vereinbarte, hat vereinbart"
+  },
+  {
+   "de": "absagen",
+   "en": "to cancel; separable",
+   "pos": "verb",
+   "ex": "Ich muss meinen Termin leider absagen.",
+   "ex_en": "Unfortunately I have to cancel my appointment.",
+   "forms": "sagt ab, sagte ab, hat abgesagt"
+  },
+  {
+   "de": "verschieben",
+   "en": "to postpone, move (to another time)",
+   "pos": "verb",
+   "ex": "Können wir das Training auf Freitag verschieben?",
+   "ex_en": "Can we move training to Friday?",
+   "forms": "verschiebt, verschob, hat verschoben"
+  },
+  {
+   "de": "ungesund",
+   "en": "unhealthy",
+   "pos": "adj",
+   "ex": "Zu viel Zucker ist ungesund.",
+   "ex_en": "Too much sugar is unhealthy."
+  },
+  {
+   "de": "fit",
+   "en": "fit, in shape",
+   "pos": "adj",
+   "ex": "Durch das Training bin ich jetzt richtig fit.",
+   "ex_en": "Thanks to the training I'm really fit now."
+  },
+  {
+   "de": "regelmäßig",
+   "en": "regular(ly)",
+   "pos": "adj",
+   "ex": "Sie macht regelmäßig Sport.",
+   "ex_en": "She does sport regularly."
+  },
+  {
+   "de": "sportlich",
+   "en": "sporty, athletic",
+   "pos": "adj",
+   "ex": "Mein Bruder ist sehr sportlich.",
+   "ex_en": "My brother is very sporty."
+  },
+  {
+   "de": "Angst haben vor + Dat.",
+   "en": "to be afraid of",
+   "pos": "phrase",
+   "ex": "Ich habe Angst vor der Spritze.",
+   "ex_en": "I'm afraid of the injection."
+  },
+  {
+   "de": "Lust haben auf + Akk.",
+   "en": "to feel like, fancy",
+   "pos": "phrase",
+   "ex": "Hast du Lust auf eine Runde Tennis?",
+   "ex_en": "Do you fancy a game of tennis?"
+  },
+  {
+   "de": "Wie oft …?",
+   "en": "How often …?",
+   "pos": "phrase",
+   "ex": "Wie oft gehst du ins Fitnessstudio?",
+   "ex_en": "How often do you go to the gym?"
+  },
+  {
+   "de": "zweimal pro Woche",
+   "en": "twice a week",
+   "pos": "phrase",
+   "ex": "Ich gehe zweimal pro Woche schwimmen.",
+   "ex_en": "I go swimming twice a week."
+  },
+  {
+   "de": "worauf",
+   "en": "what … for/on/to (question about a thing)",
+   "pos": "adv",
+   "ex": "Worauf wartest du?",
+   "ex_en": "What are you waiting for?"
+  },
+  {
+   "de": "darauf",
+   "en": "for it, on it, to it",
+   "pos": "adv",
+   "ex": "Das Spiel ist am Samstag. Ich freue mich schon darauf.",
+   "ex_en": "The match is on Saturday. I'm already looking forward to it."
+  },
+  {
+   "de": "wofür",
+   "en": "what … for/in (question about a thing)",
+   "pos": "adv",
+   "ex": "Wofür interessierst du dich?",
+   "ex_en": "What are you interested in?"
+  },
+  {
+   "de": "dafür",
+   "en": "for it, in it, for that",
+   "pos": "adv",
+   "ex": "Basketball? Dafür interessiere ich mich nicht.",
+   "ex_en": "Basketball? I'm not interested in that."
+  },
+  {
+   "de": "gewinnen",
+   "en": "to win",
+   "pos": "verb",
+   "forms": "gewinnt, gewann, hat gewonnen",
+   "ex": "Unsere Mannschaft hat am Samstag gewonnen.",
+   "ex_en": "Our team won on Saturday."
+  },
+  {
+   "de": "der Vorschlag",
+   "en": "suggestion, proposal",
+   "pos": "noun",
+   "plural": "die Vorschläge",
+   "ex": "Hast du einen Vorschlag für das Wochenende?",
+   "ex_en": "Do you have a suggestion for the weekend?"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "verben-mit-praepositionen",
+   "title": "Verben mit Präpositionen",
+   "explain": "Many German verbs come with a **fixed preposition**, just as English has *wait **for***, *think **of***, *look forward **to***. The trouble: the German preposition is often a different one (*wait for* = warten **auf**), and the preposition decides the **case** of what follows. So learn each verb as a three-part chunk: **verb + preposition + case**.\n\n| verb + preposition | case | example |\n|---|---|---|\n| warten **auf** | Akk. | Ich warte **auf den** Bus. |\n| sich freuen **auf** | Akk. | Wir freuen uns **auf das** Wochenende. |\n| sich freuen **über** | Akk. | Sie freut sich **über das** Geschenk. |\n| sich ärgern **über** | Akk. | Er ärgert sich **über den** Lärm. |\n| sprechen **über** | Akk. | Wir sprechen **über das** Spiel. |\n| achten **auf** | Akk. | Achte **auf deine** Ernährung! |\n| sich vorbereiten **auf** | Akk. | Ich bereite mich **auf die** Prüfung vor. |\n| denken / sich erinnern **an** | Akk. | Ich denke oft **an meine** Oma. |\n| sich gewöhnen **an** | Akk. | Ich gewöhne mich **an das** Training. |\n| sich interessieren **für** | Akk. | Sie interessiert sich **für** Tennis. |\n| sich entscheiden **für** | Akk. | Wir entscheiden uns **für den** Yogakurs. |\n| sich kümmern **um** | Akk. | Er kümmert sich **um seine** Mutter. |\n| teilnehmen **an** | Dat. | Sie nimmt **an einem** Kurs teil. |\n| träumen **von** | Dat. | Er träumt **von einem** Haus am Meer. |\n| Angst haben **vor** | Dat. | Ich habe Angst **vor dem** Zahnarzt. |\n| anfangen / aufhören **mit** | Dat. | Er hört **mit dem** Rauchen auf. |\n\nA rule of thumb: in these verb chunks **auf** and **über** almost always take the **accusative**. **mit** and **von** are always dative, because they are dative prepositions anyway. **vor** is dative too (*Angst haben vor*). **an** can go either way (*denken an* + Akk., *teilnehmen an* + Dat.), so learn it with the verb.\n\n- *Ich warte schon lange **auf den** Arzt.* — I've been waiting for the doctor for a long time.\n- *Interessierst du dich **für** Yoga?* — Are you interested in yoga?\n- *Wir **nehmen an** einem Lauf **teil**.* — We're taking part in a race.\n- *Sie hat Angst **vor der** Prüfung.* — She's afraid of the exam.\n\n**How to build it:** (1) Find the chunk: *sich freuen auf + Akk.* (2) Conjugate the verb and, if it's reflexive, put the reflexive pronoun right after it: *Ich freue **mich***. (3) Add the preposition and the noun in the right case: *… **auf den** Urlaub*. Separable verbs still send their prefix to the end: *Ich bereite mich auf das Spiel **vor**.*\n\n**Pitfall 1:** don't translate the English preposition. ~~warten für~~ → *warten **auf***; ~~sich interessieren in~~ → *sich interessieren **für***.\n\n**Pitfall 2:** *sich freuen **auf*** is for something still to come (looking forward); *sich freuen **über*** is for something that is here or has happened (being pleased). *Ich freue mich **auf** die Party* (it's on Saturday) — *Ich freue mich **über** die Blumen* (I've just got them).",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich warte ___ den Bus.",
+     "answers": [
+      "auf"
+     ],
+     "en": "I'm waiting for the bus."
+    },
+    {
+     "type": "gap",
+     "prompt": "Interessierst du dich ___ Fußball?",
+     "answers": [
+      "für"
+     ],
+     "en": "Are you interested in football?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir freuen uns schon ___ den Urlaub.",
+     "answers": [
+      "auf"
+     ],
+     "en": "We're already looking forward to the holiday."
+    },
+    {
+     "type": "gap",
+     "prompt": "Max nimmt ___ einem Yogakurs teil.",
+     "answers": [
+      "an"
+     ],
+     "en": "Max is taking part in a yoga course."
+    },
+    {
+     "type": "gap",
+     "prompt": "Hast du Angst ___ dem Zahnarzt?",
+     "answers": [
+      "vor"
+     ],
+     "en": "Are you afraid of the dentist?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich denke oft an ___ Oma. (mein)",
+     "answers": [
+      "meine"
+     ],
+     "en": "I often think of my grandma."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er träumt von ___ eigenen Fitnessstudio. (ein)",
+     "answers": [
+      "einem"
+     ],
+     "en": "He dreams of his own gym."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie kümmert sich um ___ kranken Vater. (ihr)",
+     "answers": [
+      "ihren"
+     ],
+     "en": "She looks after her sick father."
+    },
+    {
+     "type": "choice",
+     "prompt": "It's Tuesday, the party is on Saturday: Ich freue mich ___ die Party.",
+     "options": [
+      "auf",
+      "über",
+      "für"
+     ],
+     "answer": 0,
+     "explain": "The party is still to come, so *sich freuen **auf***."
+    },
+    {
+     "type": "choice",
+     "prompt": "Your friend has just given you a present: Ich freue mich ___ das Geschenk.",
+     "options": [
+      "auf",
+      "über",
+      "an"
+     ],
+     "answer": 1,
+     "explain": "The present is already here, so *sich freuen **über***."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er wartet ___ seine Freundin.",
+     "options": [
+      "für",
+      "auf",
+      "an"
+     ],
+     "answer": 1,
+     "explain": "*warten **auf** + Akk.* — English *for* tempts you into *für*, but German waits *auf* someone."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich habe keine Lust mehr. Ich höre ___ auf.",
+     "options": [
+      "mit dem Training",
+      "das Training",
+      "mit das Training"
+     ],
+     "answer": 0,
+     "explain": "*aufhören **mit** + Dat.*: *mit dem Training*."
+    },
+    {
+     "type": "order",
+     "words": [
+      "vor",
+      "bereiten",
+      ".",
+      "uns",
+      "auf",
+      "Wir",
+      "das",
+      "Spiel"
+     ],
+     "answers": [
+      "Wir bereiten uns auf das Spiel vor."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Ich",
+      "sehr",
+      "für",
+      "Sport",
+      "mich",
+      "interessiere",
+      "."
+     ],
+     "answers": [
+      "Ich interessiere mich sehr für Sport."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I'm waiting for the doctor.",
+     "answers": [
+      "Ich warte auf den Arzt.",
+      "Ich warte auf die Ärztin."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Are you looking forward to the holidays? (informal)",
+     "answers": [
+      "Freust du dich auf die Ferien?",
+      "Freust du dich auf den Urlaub?",
+      "Freust du dich schon auf die Ferien?",
+      "Freust du dich schon auf den Urlaub?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Unfortunately I have to cancel the appointment.",
+     "answers": [
+      "Ich muss den Termin leider absagen.",
+      "Leider muss ich den Termin absagen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich kann am Freitag nicht. Können wir den Termin auf Montag ___?",
+     "answers": [
+      "verschieben",
+      "verlegen"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich kümmere mich um das Gepäck, und du kümmerst dich ___ die Buchung.",
+     "answers": [
+      "um"
+     ],
+     "en": "I'll take care of the luggage and you take care of the booking."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir interessieren uns ___ die Sehenswürdigkeiten in der Altstadt.",
+     "answers": [
+      "für"
+     ],
+     "en": "We're interested in the sights in the old town."
+    },
+    {
+     "type": "translate",
+     "prompt": "The company asks about work experience.",
+     "answers": [
+      "Die Firma fragt nach der Berufserfahrung.",
+      "Die Firma fragt nach Berufserfahrung."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pronominaladverbien",
+   "title": "Pronominaladverbien: worauf/darauf, wofür/dafür",
+   "explain": "When everyone already knows what you're talking about, you don't repeat the thing after the preposition. But you also **can't** put *es / ihn / sie* after a preposition when you mean a thing. Instead German glues **da-** onto the preposition: *dafür* = for it, *darauf* = on it / for it. To **ask** about a thing, glue on **wo-**: *Worauf wartest du?* = What are you waiting for?\n\nIf the preposition starts with a vowel, add an **-r-** so it's easy to say: da**r**auf, wo**r**an, da**r**über.\n\n| preposition | answer (it/that) | question (what?) |\n|---|---|---|\n| auf | **darauf** | **worauf** |\n| für | **dafür** | **wofür** |\n| über | **darüber** | **worüber** |\n| an | **daran** | **woran** |\n| um | **darum** | **worum** |\n| mit | **damit** | **womit** |\n| von | **davon** | **wovon** |\n| vor | **davor** | **wovor** |\n\n**People are different.** For a person, keep the preposition and use a pronoun, or ask with *wen* (Akk.) / *wem* (Dat.):\n\n| | thing | person |\n|---|---|---|\n| question | **Worauf** wartest du? | **Auf wen** wartest du? |\n| answer | Ich warte **darauf**. | Ich warte **auf ihn / sie**. |\n\n- *Worüber sprecht ihr?* — **Über das Training.** — What are you talking about? — About the training.\n- *Freust du dich auf den Urlaub? — Ja, ich freue mich sehr **darauf**.* — Yes, I'm really looking forward to it.\n- *Hast du mit dem Rauchen aufgehört? — Ja, ich habe letztes Jahr **damit** aufgehört.*\n- *Denkst du oft an deine Oma? — Ja, ich denke oft **an sie**.*\n\n**How to build it:** (1) Take the verb's preposition (*sich interessieren **für***). (2) Thing or person? (3) Thing: *da(r)-* + preposition in the answer, *wo(r)-* + preposition in the question. Person: preposition + *ihn/sie/ihm/ihr…* or *wen/wem*.\n\n**Pitfall 1:** English leaves the preposition dangling at the end (*What are you waiting for?*). German never does: ~~Was wartest du auf?~~ → ***Worauf** wartest du?* (In casual speech you'll hear *Auf was wartest du?*, but learn *worauf*.)\n\n**Pitfall 2:** don't use *da-/wo-* words for people, and don't use *ihn/sie/es* for things: *der Urlaub* is masculine, but *Ich freue mich ~~auf ihn~~* is wrong — say *Ich freue mich **darauf**.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Interessierst du dich für Politik? — Nein, ___ interessiere ich mich nicht.",
+     "answers": [
+      "dafür"
+     ],
+     "en": "Are you interested in politics? — No, I'm not interested in it."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ wartest du? — Auf den Bus.",
+     "answers": [
+      "Worauf"
+     ],
+     "en": "What are you waiting for? — For the bus."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ wartest du? — Auf meinen Bruder.",
+     "answers": [
+      "Auf wen"
+     ],
+     "en": "Who are you waiting for? — For my brother."
+    },
+    {
+     "type": "gap",
+     "prompt": "Freust du dich auf die Party? — Ja, ich freue mich sehr ___.",
+     "answers": [
+      "darauf"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ denkst du gerade? — An meine Prüfung.",
+     "answers": [
+      "Woran"
+     ],
+     "en": "What are you thinking about? — About my exam."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ hast du Angst? — Vor der Spritze.",
+     "answers": [
+      "Wovor"
+     ],
+     "en": "What are you afraid of? — The injection."
+    },
+    {
+     "type": "gap",
+     "prompt": "Hast du mit dem Rauchen aufgehört? — Ja, ich habe letztes Jahr ___ aufgehört.",
+     "answers": [
+      "damit"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Sprecht ihr über den Trainer? — Ja, wir sprechen über ___.",
+     "answers": [
+      "ihn"
+     ],
+     "en": "Are you talking about the coach? — Yes, we're talking about him."
+    },
+    {
+     "type": "choice",
+     "prompt": "Erinnerst du dich an den Urlaub in Spanien? — Ja, ich erinnere mich gut ___.",
+     "options": [
+      "an ihn",
+      "daran",
+      "woran"
+     ],
+     "answer": 1,
+     "explain": "*der Urlaub* is a thing, so *daran* — not *an ihn*, even though *Urlaub* is masculine."
+    },
+    {
+     "type": "choice",
+     "prompt": "Erinnerst du dich an Frau Kaya? — Ja, ich erinnere mich gut ___.",
+     "options": [
+      "daran",
+      "an sie",
+      "an ihr"
+     ],
+     "answer": 1,
+     "explain": "Frau Kaya is a person: preposition + pronoun. *an* here takes the accusative, so *an sie*."
+    },
+    {
+     "type": "choice",
+     "prompt": "How do you ask \"What are you interested in?\"",
+     "options": [
+      "Was interessierst du dich für?",
+      "Wofür interessierst du dich?",
+      "Für was du interessierst dich?"
+     ],
+     "answer": 1,
+     "explain": "The preposition goes to the front, glued to *wo-*: *Wofür …?* The verb stays in position 2."
+    },
+    {
+     "type": "transform",
+     "prompt": "Ask the question for this answer: Sie wartet auf den Termin.",
+     "answers": [
+      "Worauf wartet sie?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ask the question for this answer: Er ärgert sich über das Wetter.",
+     "answers": [
+      "Worüber ärgert er sich?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace the object with a da-word: Ich achte auf meine Ernährung.",
+     "answers": [
+      "Ich achte darauf."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "?",
+      "gerade",
+      "sprecht",
+      "ihr",
+      "Worüber"
+     ],
+     "answers": [
+      "Worüber sprecht ihr gerade?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "What are you looking forward to? (informal)",
+     "answers": [
+      "Worauf freust du dich?"
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Sie ist teamfähig. Ihre Chefin freut sich ___.",
+     "options": [
+      "darüber",
+      "dafür",
+      "damit"
+     ],
+     "answer": 0,
+     "explain": "*sich freuen über* something present or past: *darüber*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Sitzplatz ist reserviert. ___ wartest du noch?",
+     "options": [
+      "Worauf",
+      "Wofür",
+      "Woran"
+     ],
+     "answer": 0,
+     "explain": "*warten auf* gives *worauf*."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "In der Mittagspause",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Jana",
+    "de": "Hallo Tim! Warum gehst du denn so langsam?",
+    "en": "Hi Tim! Why are you walking so slowly?"
+   },
+   {
+    "who": "Tim",
+    "de": "Ach, ich habe mich am Samstag beim Fußball am Knie verletzt.",
+    "en": "Oh, I hurt my knee playing football on Saturday."
+   },
+   {
+    "who": "Jana",
+    "de": "Oh nein! Warst du schon beim Arzt?",
+    "en": "Oh no! Have you been to the doctor yet?"
+   },
+   {
+    "who": "Tim",
+    "de": "Nein, ich warte noch auf einen Termin. Die Praxis hat erst nächsten Donnerstag Zeit.",
+    "en": "No, I'm still waiting for an appointment. The practice can't fit me in until next Thursday."
+   },
+   {
+    "who": "Jana",
+    "de": "So lange? Ärgerst du dich nicht darüber?",
+    "en": "That long? Doesn't that annoy you?"
+   },
+   {
+    "who": "Tim",
+    "de": "Doch, natürlich. Aber das Knie tut nicht mehr so weh. Und du? Machst du noch Yoga?",
+    "en": "Of course it does. But my knee doesn't hurt so much any more. And you? Are you still doing yoga?"
+   },
+   {
+    "who": "Jana",
+    "de": "Nein, ich habe damit aufgehört. Ich laufe jetzt mit einer Gruppe aus meinem Verein.",
+    "en": "No, I've stopped. I run with a group from my club now."
+   },
+   {
+    "who": "Tim",
+    "de": "Laufen? Dafür hast du dich doch nie interessiert!",
+    "en": "Running? You've never been interested in that!"
+   },
+   {
+    "who": "Jana",
+    "de": "Stimmt. Aber meine Ärztin hat gesagt, dass ich mehr auf meine Gesundheit achten muss.",
+    "en": "True. But my doctor said that I have to pay more attention to my health."
+   },
+   {
+    "who": "Tim",
+    "de": "Und wie oft trainierst du?",
+    "en": "And how often do you train?"
+   },
+   {
+    "who": "Jana",
+    "de": "Dreimal pro Woche. Im Mai nehme ich sogar an einem Zehn-Kilometer-Lauf teil. Danach fahren wir auf eine Insel und trainieren am Strand.",
+    "en": "Three times a week. In May I'm even taking part in a ten-kilometre race. Afterwards we're going to an island and training on the beach."
+   },
+   {
+    "who": "Tim",
+    "de": "Wow! Hast du keine Angst davor?",
+    "en": "Wow! Aren't you afraid of it?"
+   },
+   {
+    "who": "Jana",
+    "de": "Ein bisschen. Aber ich bereite mich gut darauf vor, und ich freue mich schon sehr darauf.",
+    "en": "A bit. But I'm preparing well for it, and I'm really looking forward to it."
+   },
+   {
+    "who": "Tim",
+    "de": "Super. Wenn mein Knie wieder fit ist, komme ich vielleicht mal mit.",
+    "en": "Great. When my knee is OK again, maybe I'll come along some time."
+   },
+   {
+    "who": "Jana",
+    "de": "Gern! Aber jetzt kümmerst du dich erst mal um dein Knie. Gute Besserung!",
+    "en": "Sure! But for now you look after your knee. Get well soon!"
+   },
+   {
+    "who": "Tim",
+    "de": "Danke! Und im Mai denke ich an dich! Aber jetzt muss ich mich beeilen, die Pause ist gleich zu Ende.",
+    "en": "Thanks! And in May I'll be thinking of you! But now I have to hurry, the break is nearly over."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was ist mit Tim passiert?",
+    "options": [
+     "Er hat sich beim Fußball am Knie verletzt.",
+     "Er hatte einen Unfall mit dem Fahrrad.",
+     "Er ist krank und hat Fieber."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Worauf wartet Tim?",
+    "options": [
+     "auf einen Termin beim Arzt",
+     "auf seine Kollegin",
+     "auf das nächste Spiel"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Womit hat Jana aufgehört?",
+    "options": [
+     "mit dem Laufen",
+     "mit Yoga",
+     "mit Fußball"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Jana trainiert ___ pro Woche.",
+    "answers": [
+     "dreimal",
+     "drei Mal"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum macht Jana jetzt mehr Sport?",
+    "options": [
+     "Ihre Ärztin hat es ihr gesagt.",
+     "Tim hat es ihr gesagt.",
+     "Sie möchte einen Preis gewinnen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie fühlt sich Jana vor dem Lauf im Mai?",
+    "options": [
+     "Sie hat ein bisschen Angst, aber sie freut sich darauf.",
+     "Sie hat keine Lust mehr.",
+     "Sie ärgert sich darüber."
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "speak": {
+  "title": "Einen Termin vereinbaren",
+  "setting_en": "You hurt your knee playing sport a few days ago and it still hurts. You phone your GP's practice to get an appointment as soon as possible. Your mornings are difficult because of work.",
+  "role": "Frau Schneider, the receptionist at Dr. Albrecht's practice, about 45, friendly but busy. Uses 'Sie'. Speaks clear, simple A2 German at a calm pace; offers concrete days and times, asks for the learner's name and health insurance, and asks them to repeat or spell if needed.",
+  "goals": [
+   "Say you'd like an appointment (einen Termin vereinbaren)",
+   "Say how you hurt yourself (Ich habe mich … verletzt)",
+   "Say what still hurts (… tut weh)",
+   "Say when you can't come (Am Vormittag muss ich …)",
+   "Ask for a different day or time (Geht es auch …?)",
+   "Confirm the day and time",
+   "Say which health insurance you have (Ich bin bei der … versichert)",
+   "Ask what you need to bring"
+  ],
+  "opener": "Praxis Dr. Albrecht, Schneider am Apparat. Guten Morgen, was kann ich für Sie tun?",
+  "useful": [
+   "Ich möchte einen Termin vereinbaren.",
+   "Ich habe mich beim Sport am Knie verletzt.",
+   "Das Knie tut immer noch weh.",
+   "Am Vormittag muss ich leider arbeiten.",
+   "Geht es auch am Nachmittag?",
+   "Können wir den Termin auf Freitag verschieben?",
+   "Was muss ich mitbringen?",
+   "Ich bin bei der … versichert."
+  ],
+  "lines": [
+   {
+    "de": "Ich möchte einen Termin vereinbaren.",
+    "en": "I'd like to make an appointment."
+   },
+   {
+    "de": "Ich habe mich beim Sport am Knie verletzt.",
+    "en": "I hurt my knee doing sport."
+   },
+   {
+    "de": "Das Knie tut immer noch weh.",
+    "en": "My knee still hurts."
+   },
+   {
+    "de": "Am Vormittag muss ich leider arbeiten.",
+    "en": "Unfortunately I have to work in the morning."
+   },
+   {
+    "de": "Geht es auch am Nachmittag?",
+    "en": "Is the afternoon possible too?",
+    "frame": "Geht es auch …?"
+   },
+   {
+    "de": "Können wir den Termin auf Freitag verschieben?",
+    "en": "Can we move the appointment to Friday?",
+    "frame": "Können wir den Termin auf … verschieben?"
+   },
+   {
+    "de": "Was muss ich mitbringen?",
+    "en": "What do I need to bring?"
+   },
+   {
+    "de": "Ich bin bei der Techniker Krankenkasse versichert.",
+    "en": "I'm insured with Techniker Krankenkasse.",
+    "frame": "Ich bin bei der … versichert."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You can't go to training with your friend Lukas on Saturday because you are injured. Write him a message: say why you can't come, what happened, what you are waiting for now, and suggest something else you can do together.",
+  "task_de": "Sie können am Samstag nicht mit Ihrem Freund Lukas zum Training gehen. Schreiben Sie ihm eine Nachricht.",
+  "points": [
+   "Warum Sie nicht kommen können",
+   "Was passiert ist",
+   "Worauf Sie jetzt warten",
+   "Vorschlag für ein anderes Treffen"
+  ],
+  "min_words": 50
+ },
+ "real": [
+  {
+   "title": "Ich bin Fußballfan",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/ich-bin-fußballfan/l-40604760",
+   "minutes": 20,
+   "task": "Watch and do the exercises on talking about sport with words like echt, total and super. Then write two sentences of your own with sich interessieren für and sich freuen auf, and turn each into a wofür?/dafür or worauf?/darauf question and answer."
+  },
+  {
+   "title": "Sports in Slow German",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=hxGSArgzNN8",
+   "minutes": 6,
+   "task": "Watch twice, the second time without subtitles. Then say aloud which sports you do, how often, and what you pay attention to for a healthy life (Ich achte auf ...)."
+  }
+ ]
+}

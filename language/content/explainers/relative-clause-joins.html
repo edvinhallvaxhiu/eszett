@@ -1,0 +1,63 @@
+<!--card {"id": "relative-clause-joins", "title": "Relative clauses: joining two sentences", "level": "A2", "summary": "A relative pronoun joins two sentences: gender and number come from the noun, case from its role in its own clause, and the conjugated verb goes to the end.", "points": ["a2-10/relativsaetze-nom-akk"]} -->
+<style>
+  .rc-line { align-content: flex-start; min-height: 112px; }
+  .rc-break { flex-basis: 100%; height: 0; }
+  .rc-swap { display: inline-grid; }
+  .rc-swap > span { grid-area: 1 / 1; transition: opacity .25s; }
+  .rc-swap > [data-t="small"] { justify-self: end; }
+</style>
+<p class="ex-idea">A relative pronoun joins two sentences. The noun gives its gender and number, its own clause gives its case, and the conjugated verb goes to the end.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <div class="ex-sentence rc-line">
+      <span class="ex-tok" data-t="das">Das</span>
+      <span class="ex-tok" data-t="ist">ist</span>
+      <span class="ex-tok c-nom" data-t="der">der</span>
+      <span class="ex-tok" data-t="mann">Mann<span class="rc-swap"><span data-t="stop">.</span><span data-t="comma">,</span></span></span>
+      <span class="rc-break" data-t="break"></span>
+      <span class="ex-tok" data-t="ich"><span class="rc-swap"><span data-t="big">I</span><span data-t="small">i</span></span>ch</span>
+      <span class="ex-tok verb" data-t="kenne">kenne<span data-t="end">.</span></span>
+      <span class="ex-tok c-akk" data-t="den">den</span>
+      <span class="ex-tok" data-t="mann2">Mann</span>
+      <span class="ex-tok" data-t="gut">gut<span data-t="stop2">.</span></span>
+    </div>
+  </div>
+  <div class="ex-step" data-order="das ist der mann break ich kenne den mann2 gut" data-on="mann mann2">Two sentences about the same man. <span class="en">That's the man. I know the man well.</span></div>
+  <div class="ex-step" data-order="das ist der mann break ich kenne den gut" data-on="der mann den">Drop the second <span class="de">Mann</span>: <span class="de">den</span> is now the pronoun. Its gender and number come from <span class="de">der Mann</span>, masculine singular.</div>
+  <div class="ex-step" data-on="ich kenne den">Its case comes from its own clause. I know him, so he's the object. That makes it <b class="c-akk">accusative</b>: <span class="de">den</span>.</div>
+  <div class="ex-step" data-order="das ist der mann den ich gut kenne" data-on="den kenne" data-show="comma small end" data-hide="stop stop2 big">Move <span class="de">den</span> to the front of its clause and send the verb to the end. A comma joins the sentences: <span class="de" data-say="Das ist der Mann, den ich gut kenne.">Das ist der Mann, den ich gut kenne.</span> <span class="en">That's the man I know well.</span></div>
+</div>
+<div class="ex-list">
+  <p class="ex-label">The pronoun in its own clause: <span class="c-nom">nominative</span> or <span class="c-akk">accusative</span></p>
+  <div class="ex-ex"><span class="de" data-say="Ich habe einen Bruder, der in Wien wohnt.">Ich habe einen Bruder, <b class="c-nom">der</b> in Wien <b>wohnt</b>.</span><span class="en">I have a brother who lives in Vienna.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Das ist die Jacke, die ich morgen kaufe.">Das ist die Jacke, <b class="c-akk">die</b> ich morgen <b>kaufe</b>.</span><span class="en">That's the jacket I'm buying tomorrow.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Wo ist das Buch, das ich gestern gekauft habe?">Wo ist das Buch, <b class="c-akk">das</b> ich gestern gekauft <b>habe</b>?</span><span class="en">Where's the book I bought yesterday?</span></div>
+</div>
+<p class="ex-pitfall">English can drop the pronoun: <i>the man I know</i>. German always keeps it, with a comma in front.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">the friend I'm visiting</span><span class="ex-a de">der Freund, den ich besuche</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">the children who live here</span><span class="ex-a de">die Kinder, die hier wohnen</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Ich habe einen Hund, ___ sehr laut ist.", "answers": ["der"], "en": "I have a dog that is very loud.", "explain": "He is the subject of his clause (*er ist laut*), and *Hund* is masculine, so *der*."},
+{"type": "gap", "prompt": "Meine Lehrerin, ___ aus Köln kommt, ist sehr nett.", "answers": ["die"], "en": "My teacher, who comes from Cologne, is very nice."},
+{"type": "gap", "prompt": "Ich kaufe ein Brot, ___ noch warm ist.", "answers": ["das"], "en": "I'm buying a loaf of bread that is still warm."},
+{"type": "gap", "prompt": "Das sind meine Schuhe, ___ mir gut gefallen.", "answers": ["die"], "en": "Those are my shoes, which I really like.", "explain": "*Schuhe* is plural, so the pronoun is *die*, and the verb is plural too."},
+{"type": "gap", "prompt": "Wo ist der Kuchen, ___ du gebacken hast?", "answers": ["den"], "en": "Where's the cake you baked?", "explain": "*Du hast den Kuchen gebacken*: the cake is the object, so masculine accusative: *den*."},
+{"type": "gap", "prompt": "Wie heißt der Film, ___ wir gestern gesehen haben?", "answers": ["den"], "en": "What's the film we saw yesterday called?", "explain": "*Wir haben den Film gesehen*: the film is the object of its clause, so *den*."},
+{"type": "gap", "prompt": "Deine Tasche, ___ du suchst, ist im Auto.", "answers": ["die"], "en": "Your bag, which you're looking for, is in the car.", "explain": "Feminine has the same form in nominative and accusative: *die*."},
+{"type": "choice", "prompt": "Mein Kollege, ___ neben mir sitzt, kommt aus Polen.", "options": ["der", "den", "das"], "answer": 0, "explain": "*Er sitzt neben mir*: he is the subject of the clause, so masculine nominative: *der*."},
+{"type": "choice", "prompt": "Wie findest du mein Kleid, ___ ich gestern gekauft habe?", "options": ["die", "das", "was", "den"], "answer": 1, "explain": "*Kleid* is neuter (*das Kleid*), and it is the object of the clause. Neuter accusative is *das*. After a normal noun like *Kleid*, the pronoun is *das*, not *was*."},
+{"type": "choice", "prompt": "Ich nehme den Bus, ___ um acht Uhr kommt.", "options": ["den", "der", "das"], "answer": 1, "explain": "*Bus* is accusative in the main clause, but the case comes from its own clause: *er kommt*, the subject, so *der*."},
+{"type": "choice", "prompt": "The doctor I'm calling today is very good.", "options": ["Der Arzt ich heute anrufe, ist sehr gut.", "Der Arzt, den ich heute anrufe, ist sehr gut.", "Der Arzt, der ich heute anrufe, ist sehr gut.", "Der Arzt, den ich anrufe heute, ist sehr gut."], "answer": 1, "explain": "German keeps the pronoun, the doctor is the object (*den*), and the conjugated verb goes to the end of the clause."},
+{"type": "order", "words": ["schläft", ",", "eine", "gern", "Katze", ".", "Ich", "die", "habe"], "answers": ["Ich habe eine Katze, die gern schläft."]},
+{"type": "order", "words": ["gekocht", "Der", ",", "gut", "du", "hast", "schmeckt", ",", "Kaffee", ".", "den"], "answers": ["Der Kaffee, den du gekocht hast, schmeckt gut."]},
+{"type": "transform", "prompt": "Join with a relative clause: Das ist die Ärztin. Sie hilft meiner Mutter.", "answers": ["Das ist die Ärztin, die meiner Mutter hilft."]},
+{"type": "transform", "prompt": "Join with a relative clause: Ich kaufe den Tisch. Er ist sehr billig.", "answers": ["Ich kaufe den Tisch, der sehr billig ist.", "Den Tisch, der sehr billig ist, kaufe ich."], "explain": "*Er ist billig*: the table is the subject of the new clause, so *der*, even though it is *den Tisch* in the main clause."},
+{"type": "transform", "prompt": "Join with a relative clause: Hier ist der Schlüssel. Du hast ihn gesucht.", "answers": ["Hier ist der Schlüssel, den du gesucht hast.", "Der Schlüssel, den du gesucht hast, ist hier."], "explain": "*ihn* is the object, so the pronoun is *den*. The conjugated verb *hast* goes to the end."},
+{"type": "transform", "prompt": "Join with a relative clause: Die Bilder sind schön. Du hast sie gemacht.", "answers": ["Die Bilder, die du gemacht hast, sind schön.", "Die Bilder sind schön, die du gemacht hast."], "explain": "The clause usually follows *Bilder* directly, with a comma on each side. It can also come at the very end."},
+{"type": "translate", "prompt": "The woman who works here is very nice.", "answers": ["Die Frau, die hier arbeitet, ist sehr nett.", "Die Frau ist sehr nett, die hier arbeitet.", "Die Frau, die hier arbeitet, ist sehr freundlich.", "Die Frau, die hier arbeitet, ist sehr sympathisch."]},
+{"type": "translate", "prompt": "I'm reading the letter you wrote.", "answers": ["Ich lese den Brief, den du geschrieben hast.", "Ich lese gerade den Brief, den du geschrieben hast.", "Ich lese den Brief, den Sie geschrieben haben.", "Ich lese gerade den Brief, den Sie geschrieben haben.", "Ich lese den Brief, den ihr geschrieben habt.", "Ich lese gerade den Brief, den ihr geschrieben habt."], "explain": "English drops the pronoun, German keeps it: *den Brief, den du geschrieben hast*."},
+{"type": "translate", "prompt": "The car we bought yesterday is red.", "answers": ["Das Auto, das wir gestern gekauft haben, ist rot.", "Das Auto ist rot, das wir gestern gekauft haben.", "Der Wagen, den wir gestern gekauft haben, ist rot."], "explain": "*das Auto* is neuter, so the pronoun is *das*, with commas around the clause and *haben* at its end."}
+] -->

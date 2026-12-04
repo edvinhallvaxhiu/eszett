@@ -1,0 +1,1285 @@
+{
+ "id": "b1-09",
+ "level": "B1",
+ "title": "Bildung und Ausbildung",
+ "title_en": "Education and training",
+ "can_do": [
+  "Describe the main stages of German schooling (Grundschule, Gymnasium, Abitur) and the difference between a degree and a dual apprenticeship",
+  "Talk about your own education, exams and plans for training or study",
+  "Use weak masculine nouns correctly (den Studenten, dem Kollegen, des Praktikanten)",
+  "Use adjectives and nouns with fixed prepositions (stolz auf, zufrieden mit, Angst vor)",
+  "Give advice to someone choosing between university and an apprenticeship",
+  "Write a semi-formal e-mail applying for an internship"
+ ],
+ "words": [
+  {
+   "de": "die Bildung",
+   "en": "education",
+   "pos": "noun",
+   "ex": "Gute Bildung sollte für alle kostenlos sein.",
+   "ex_en": "Good education should be free for everyone.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Schulsystem",
+   "en": "school system",
+   "pos": "noun",
+   "ex": "Das Schulsystem ist von Bundesland zu Bundesland verschieden.",
+   "ex_en": "The school system differs from state to state.",
+   "plural": "die Schulsysteme"
+  },
+  {
+   "de": "die Grundschule",
+   "en": "primary school",
+   "pos": "noun",
+   "ex": "In den meisten Bundesländern geht man vier Jahre in die Grundschule.",
+   "ex_en": "In most German states you go to primary school for four years.",
+   "plural": "die Grundschulen"
+  },
+  {
+   "de": "das Gymnasium",
+   "en": "academic secondary school (leads to the Abitur)",
+   "pos": "noun",
+   "ex": "Nach der Grundschule ist meine Tochter aufs Gymnasium gewechselt.",
+   "ex_en": "After primary school my daughter moved up to the Gymnasium.",
+   "plural": "die Gymnasien"
+  },
+  {
+   "de": "das Abitur",
+   "en": "school-leaving exam / qualification for university (like A levels)",
+   "pos": "noun",
+   "ex": "Mein Bruder macht nächstes Jahr Abitur.",
+   "ex_en": "My brother is taking his Abitur next year.",
+   "plural": "die Abiture"
+  },
+  {
+   "de": "der Abschluss",
+   "en": "qualification; degree; completion",
+   "pos": "noun",
+   "ex": "Ohne Abschluss ist es schwer, einen guten Job zu finden.",
+   "ex_en": "Without a qualification it's hard to find a good job.",
+   "plural": "die Abschlüsse"
+  },
+  {
+   "de": "das Zeugnis",
+   "en": "school report; certificate",
+   "pos": "noun",
+   "ex": "Am Ende des Schuljahres bekommen die Schüler ihr Zeugnis.",
+   "ex_en": "At the end of the school year the pupils get their report.",
+   "plural": "die Zeugnisse"
+  },
+  {
+   "de": "die Note",
+   "en": "mark, grade",
+   "pos": "noun",
+   "ex": "In Deutschland ist eine Eins die beste Note.",
+   "ex_en": "In Germany a 1 is the best mark.",
+   "plural": "die Noten"
+  },
+  {
+   "de": "das Fach",
+   "en": "(school) subject",
+   "pos": "noun",
+   "ex": "Mein Lieblingsfach war immer Geschichte.",
+   "ex_en": "My favourite subject was always history.",
+   "plural": "die Fächer"
+  },
+  {
+   "de": "die Prüfung",
+   "en": "exam",
+   "pos": "noun",
+   "ex": "Die mündliche Prüfung dauert fünfzehn Minuten.",
+   "ex_en": "The oral exam lasts fifteen minutes.",
+   "plural": "die Prüfungen"
+  },
+  {
+   "de": "die Klausur",
+   "en": "written exam (at school or university)",
+   "pos": "noun",
+   "ex": "Morgen schreiben wir eine Klausur in Chemie.",
+   "ex_en": "Tomorrow we're writing a chemistry exam.",
+   "plural": "die Klausuren"
+  },
+  {
+   "de": "das Referat",
+   "en": "presentation (in class), paper",
+   "pos": "noun",
+   "ex": "Ich muss nächste Woche ein Referat über Goethe halten.",
+   "ex_en": "Next week I have to give a presentation on Goethe.",
+   "plural": "die Referate"
+  },
+  {
+   "de": "die Ausbildung",
+   "en": "vocational training, apprenticeship",
+   "pos": "noun",
+   "ex": "Eine duale Ausbildung dauert meistens drei Jahre.",
+   "ex_en": "A dual apprenticeship usually lasts three years.",
+   "plural": "die Ausbildungen"
+  },
+  {
+   "de": "der Azubi",
+   "en": "trainee, apprentice (short for der/die Auszubildende; also: die Azubi)",
+   "pos": "noun",
+   "ex": "Unser Betrieb sucht zwei neue Azubis.",
+   "ex_en": "Our company is looking for two new apprentices.",
+   "plural": "die Azubis"
+  },
+  {
+   "de": "der Ausbilder",
+   "en": "trainer (in a company)",
+   "pos": "noun",
+   "ex": "Mein Ausbilder erklärt alles sehr geduldig.",
+   "ex_en": "My trainer explains everything very patiently.",
+   "plural": "die Ausbilder"
+  },
+  {
+   "de": "der Ausbildungsplatz",
+   "en": "apprenticeship place",
+   "pos": "noun",
+   "ex": "In der Region gibt es noch freie Ausbildungsplätze.",
+   "ex_en": "There are still free apprenticeship places in the region.",
+   "plural": "die Ausbildungsplätze"
+  },
+  {
+   "de": "der Betrieb",
+   "en": "company, firm; workplace",
+   "pos": "noun",
+   "ex": "Im Betrieb lerne ich mehr als in der Schule.",
+   "ex_en": "I learn more at the company than at school.",
+   "plural": "die Betriebe"
+  },
+  {
+   "de": "die Berufsschule",
+   "en": "vocational school",
+   "pos": "noun",
+   "ex": "Zweimal pro Woche gehe ich in die Berufsschule.",
+   "ex_en": "Twice a week I go to vocational school.",
+   "plural": "die Berufsschulen"
+  },
+  {
+   "de": "das Studium",
+   "en": "(university) studies, degree course",
+   "pos": "noun",
+   "ex": "Nach dem Studium möchte ich ins Ausland gehen.",
+   "ex_en": "After my degree I'd like to go abroad.",
+   "plural": "die Studien"
+  },
+  {
+   "de": "der Studiengang",
+   "en": "degree programme",
+   "pos": "noun",
+   "ex": "Der Studiengang Informatik ist sehr beliebt.",
+   "ex_en": "The computer science programme is very popular.",
+   "plural": "die Studiengänge"
+  },
+  {
+   "de": "die Hochschule",
+   "en": "university, college of higher education",
+   "pos": "noun",
+   "ex": "Sie studiert an einer Hochschule für Musik.",
+   "ex_en": "She studies at a college of music.",
+   "plural": "die Hochschulen"
+  },
+  {
+   "de": "das Semester",
+   "en": "semester, term (at university)",
+   "pos": "noun",
+   "ex": "Ich bin jetzt im dritten Semester.",
+   "ex_en": "I'm in my third semester now.",
+   "plural": "die Semester"
+  },
+  {
+   "de": "die Vorlesung",
+   "en": "lecture",
+   "pos": "noun",
+   "ex": "Die Vorlesung fängt um acht Uhr an.",
+   "ex_en": "The lecture starts at eight o'clock.",
+   "plural": "die Vorlesungen"
+  },
+  {
+   "de": "das Seminar",
+   "en": "seminar",
+   "pos": "noun",
+   "ex": "Im Seminar diskutieren wir in kleinen Gruppen.",
+   "ex_en": "In the seminar we discuss in small groups.",
+   "plural": "die Seminare"
+  },
+  {
+   "de": "das Stipendium",
+   "en": "scholarship, grant",
+   "pos": "noun",
+   "ex": "Ohne mein Stipendium könnte ich nicht studieren.",
+   "ex_en": "Without my scholarship I couldn't study.",
+   "plural": "die Stipendien"
+  },
+  {
+   "de": "die Studiengebühren (Pl.)",
+   "en": "tuition fees",
+   "pos": "noun",
+   "ex": "An staatlichen Universitäten in Deutschland gibt es fast keine Studiengebühren.",
+   "ex_en": "At state universities in Germany there are almost no tuition fees.",
+   "plural": "–"
+  },
+  {
+   "de": "das Praktikum",
+   "en": "internship, work placement",
+   "pos": "noun",
+   "ex": "Im Sommer mache ich ein Praktikum bei einer Zeitung.",
+   "ex_en": "In summer I'm doing an internship at a newspaper.",
+   "plural": "die Praktika"
+  },
+  {
+   "de": "der Master",
+   "en": "master's degree",
+   "pos": "noun",
+   "ex": "Für diese Stelle braucht man einen Master.",
+   "ex_en": "You need a master's for this job.",
+   "plural": "die Master"
+  },
+  {
+   "de": "die Realschule",
+   "en": "secondary school (up to year 10)",
+   "pos": "noun",
+   "ex": "Meine Schwester geht auf die Realschule.",
+   "ex_en": "My sister goes to a Realschule.",
+   "plural": "die Realschulen"
+  },
+  {
+   "de": "die Chance",
+   "en": "chance, opportunity",
+   "pos": "noun",
+   "ex": "Mit einer Ausbildung hat man gute Chancen auf dem Arbeitsmarkt.",
+   "ex_en": "With vocational training you have good chances on the job market.",
+   "plural": "die Chancen"
+  },
+  {
+   "de": "die Fachkraft",
+   "en": "skilled worker, specialist",
+   "pos": "noun",
+   "ex": "In vielen Branchen fehlen Fachkräfte.",
+   "ex_en": "Many sectors are short of skilled workers.",
+   "plural": "die Fachkräfte"
+  },
+  {
+   "de": "der Student",
+   "en": "(male) student; n-Deklination: den/dem/des Studenten",
+   "pos": "noun",
+   "ex": "Ich wohne mit einem Studenten aus Spanien zusammen.",
+   "ex_en": "I share a flat with a student from Spain.",
+   "plural": "die Studenten"
+  },
+  {
+   "de": "der Kommilitone",
+   "en": "fellow student (m); n-Deklination: den/dem/des Kommilitonen",
+   "pos": "noun",
+   "ex": "Ich lerne oft mit einem Kommilitonen für die Klausuren.",
+   "ex_en": "I often study for exams with a fellow student.",
+   "plural": "die Kommilitonen"
+  },
+  {
+   "de": "der Praktikant",
+   "en": "(male) intern; n-Deklination: den/dem/des Praktikanten",
+   "pos": "noun",
+   "ex": "Kannst du dem neuen Praktikanten das Büro zeigen?",
+   "ex_en": "Can you show the new intern the office?",
+   "plural": "die Praktikanten"
+  },
+  {
+   "de": "der Absolvent",
+   "en": "graduate (m); n-Deklination: den/dem/des Absolventen",
+   "pos": "noun",
+   "ex": "Die Firma stellt jedes Jahr zehn Absolventen ein.",
+   "ex_en": "The company takes on ten graduates every year.",
+   "plural": "die Absolventen"
+  },
+  {
+   "de": "der Kollege",
+   "en": "(male) colleague; n-Deklination: den/dem/des Kollegen",
+   "pos": "noun",
+   "ex": "Ich frage mal meinen Kollegen.",
+   "ex_en": "I'll just ask my colleague.",
+   "plural": "die Kollegen"
+  },
+  {
+   "de": "der Experte",
+   "en": "expert (m); n-Deklination: den/dem/des Experten",
+   "pos": "noun",
+   "ex": "Laut einem Experten fehlen in Deutschland Tausende Lehrer.",
+   "ex_en": "According to an expert, Germany is short of thousands of teachers.",
+   "plural": "die Experten"
+  },
+  {
+   "de": "der Mensch",
+   "en": "human being, person; n-Deklination: den/dem/des Menschen",
+   "pos": "noun",
+   "ex": "Bildung kann das Leben eines Menschen verändern.",
+   "ex_en": "Education can change a person's life.",
+   "plural": "die Menschen"
+  },
+  {
+   "de": "bestehen",
+   "en": "to pass (an exam)",
+   "pos": "verb",
+   "ex": "Ich habe die Prüfung mit einer Zwei bestanden.",
+   "ex_en": "I passed the exam with a 2 (= good).",
+   "forms": "besteht, bestand, hat bestanden"
+  },
+  {
+   "de": "durchfallen",
+   "en": "to fail (an exam); separable",
+   "pos": "verb",
+   "ex": "Wenn ich nicht lerne, falle ich durch.",
+   "ex_en": "If I don't study, I'll fail.",
+   "forms": "fällt durch, fiel durch, ist durchgefallen"
+  },
+  {
+   "de": "die Gesamtschule",
+   "en": "comprehensive school",
+   "pos": "noun",
+   "ex": "Unsere Tochter besucht eine Gesamtschule.",
+   "ex_en": "Our daughter attends a comprehensive school.",
+   "plural": "die Gesamtschulen"
+  },
+  {
+   "de": "sich einschreiben",
+   "en": "to enrol (at university); separable",
+   "pos": "verb",
+   "ex": "Bis Ende September muss ich mich an der Uni einschreiben.",
+   "ex_en": "I have to enrol at the university by the end of September.",
+   "forms": "schreibt sich ein, schrieb sich ein, hat sich eingeschrieben"
+  },
+  {
+   "de": "abbrechen",
+   "en": "to break off; to drop out of; separable",
+   "pos": "verb",
+   "ex": "Sie hat ihr Studium abgebrochen und eine Ausbildung angefangen.",
+   "ex_en": "She dropped out of university and started an apprenticeship.",
+   "forms": "bricht ab, brach ab, hat abgebrochen"
+  },
+  {
+   "de": "wiederholen",
+   "en": "to repeat; to revise",
+   "pos": "verb",
+   "ex": "Er musste die achte Klasse wiederholen.",
+   "ex_en": "He had to repeat year eight.",
+   "forms": "wiederholt, wiederholte, hat wiederholt"
+  },
+  {
+   "de": "unterrichten",
+   "en": "to teach",
+   "pos": "verb",
+   "ex": "Frau Kraus unterrichtet Deutsch und Englisch.",
+   "ex_en": "Ms Kraus teaches German and English.",
+   "forms": "unterrichtet, unterrichtete, hat unterrichtet"
+  },
+  {
+   "de": "beibringen",
+   "en": "to teach (someone something); separable",
+   "pos": "verb",
+   "ex": "Mein Opa hat mir das Schachspielen beigebracht.",
+   "ex_en": "My grandpa taught me to play chess.",
+   "forms": "bringt bei, brachte bei, hat beigebracht"
+  },
+  {
+   "de": "die Fachhochschule",
+   "en": "university of applied sciences",
+   "pos": "noun",
+   "ex": "An der Fachhochschule ist das Studium sehr praxisnah.",
+   "ex_en": "At a university of applied sciences the course is very practical.",
+   "plural": "die Fachhochschulen"
+  },
+  {
+   "de": "absolvieren",
+   "en": "to complete (a course, training)",
+   "pos": "verb",
+   "ex": "Er hat sein Praktikum bei einer Bank absolviert.",
+   "ex_en": "He did his internship at a bank.",
+   "forms": "absolviert, absolvierte, hat absolviert"
+  },
+  {
+   "de": "der Hörsaal",
+   "en": "lecture hall",
+   "pos": "noun",
+   "ex": "Die Vorlesung findet im großen Hörsaal statt.",
+   "ex_en": "The lecture takes place in the big lecture hall.",
+   "plural": "die Hörsäle"
+  },
+  {
+   "de": "die Mensa",
+   "en": "university canteen",
+   "pos": "noun",
+   "ex": "Mittags essen wir in der Mensa.",
+   "ex_en": "We have lunch in the canteen.",
+   "plural": "die Mensen"
+  },
+  {
+   "de": "zufrieden mit + Dat.",
+   "en": "satisfied with, happy with",
+   "pos": "adj",
+   "ex": "Bist du mit deiner Note zufrieden?",
+   "ex_en": "Are you happy with your mark?"
+  },
+  {
+   "de": "interessiert an + Dat.",
+   "en": "interested in",
+   "pos": "adj",
+   "ex": "Ich bin an einem Praktikum in Ihrer Firma interessiert.",
+   "ex_en": "I'm interested in an internship at your company."
+  },
+  {
+   "de": "gespannt auf + Akk.",
+   "en": "eager to know / see, curious about",
+   "pos": "adj",
+   "ex": "Ich bin gespannt auf meine Prüfungsergebnisse.",
+   "ex_en": "I can't wait to see my exam results."
+  },
+  {
+   "de": "verantwortlich für + Akk.",
+   "en": "responsible for",
+   "pos": "adj",
+   "ex": "Frau Lang ist für die Azubis verantwortlich.",
+   "ex_en": "Ms Lang is responsible for the apprentices."
+  },
+  {
+   "de": "begabt für + Akk.",
+   "en": "gifted at, talented in",
+   "pos": "adj",
+   "ex": "Er ist sehr begabt für Sprachen.",
+   "ex_en": "He's very gifted at languages."
+  },
+  {
+   "de": "begeistert von + Dat.",
+   "en": "enthusiastic about, thrilled with",
+   "pos": "adj",
+   "ex": "Die Schüler waren von dem Ausflug begeistert.",
+   "ex_en": "The pupils were thrilled with the trip."
+  },
+  {
+   "de": "gut in + Dat.",
+   "en": "good at (a subject)",
+   "pos": "adj",
+   "ex": "Ich war nie gut in Mathe.",
+   "ex_en": "I was never good at maths."
+  },
+  {
+   "de": "bereit (zu + Dat.)",
+   "en": "ready, willing (to)",
+   "pos": "adj",
+   "ex": "Ich bin bereit, jeden Tag zwei Stunden zu lernen.",
+   "ex_en": "I'm willing to study for two hours every day."
+  },
+  {
+   "de": "die Angst vor + Dat.",
+   "en": "fear of",
+   "pos": "noun",
+   "ex": "Viele Schüler haben Angst vor Prüfungen.",
+   "ex_en": "Many pupils are afraid of exams.",
+   "plural": "die Ängste"
+  },
+  {
+   "de": "das Interesse an + Dat.",
+   "en": "interest in",
+   "pos": "noun",
+   "ex": "Sein Interesse an Technik ist sehr groß.",
+   "ex_en": "He has a great interest in technology.",
+   "plural": "die Interessen"
+  },
+  {
+   "de": "die Lust auf + Akk.",
+   "en": "being in the mood for, wanting",
+   "pos": "noun",
+   "ex": "Ich habe heute keine Lust auf Mathe.",
+   "ex_en": "I'm not in the mood for maths today.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Vorbereitung auf + Akk.",
+   "en": "preparation for",
+   "pos": "noun",
+   "ex": "Die Vorbereitung auf das Abitur war anstrengend.",
+   "ex_en": "Preparing for the Abitur was exhausting.",
+   "plural": "die Vorbereitungen"
+  },
+  {
+   "de": "die Erfahrung mit + Dat.",
+   "en": "experience with",
+   "pos": "noun",
+   "ex": "Haben Sie schon Erfahrung mit Kunden?",
+   "ex_en": "Do you have any experience with customers?",
+   "plural": "die Erfahrungen"
+  },
+  {
+   "de": "eine Ausbildung machen (zum/zur …)",
+   "en": "to train as a …, to do an apprenticeship",
+   "pos": "phrase",
+   "ex": "Mein Bruder macht eine Ausbildung zum Koch.",
+   "ex_en": "My brother is training to be a chef."
+  },
+  {
+   "de": "einen Abschluss machen",
+   "en": "to get a qualification / degree",
+   "pos": "phrase",
+   "ex": "Sie hat ihren Abschluss in Wien gemacht.",
+   "ex_en": "She got her degree in Vienna."
+  },
+  {
+   "de": "der Bachelor",
+   "en": "bachelor's degree",
+   "pos": "noun",
+   "ex": "Nach dem Bachelor möchte ich erst einmal arbeiten.",
+   "ex_en": "After my bachelor's I'd like to work for a while.",
+   "plural": "die Bachelors"
+  },
+  {
+   "de": "Wert legen auf + Akk.",
+   "en": "to attach importance to, to value",
+   "pos": "phrase",
+   "ex": "Unser Betrieb legt großen Wert auf Teamarbeit.",
+   "ex_en": "Our company places great value on teamwork."
+  },
+  {
+   "de": "die Schule abschließen",
+   "en": "to finish school",
+   "pos": "phrase",
+   "ex": "Nachdem sie die Schule abgeschlossen hatte, ging sie für ein Jahr nach Australien.",
+   "ex_en": "After finishing school she went to Australia for a year."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "n-deklination",
+   "title": "Die n-Deklination",
+   "explain": "Most masculine nouns change only in the genitive (*des Lehrer**s***). A special group, the **n-Deklination** (\"weak nouns\"), works differently: they add **-n** or **-en** in **every form except the nominative singular**.\n\n| | Singular | Singular | Singular | Plural |\n|---|---|---|---|---|\n| Nom. | der Student | der Kollege | der Herr | die Student**en** |\n| Akk. | den Student**en** | den Kolleg**en** | den Herr**n** | die Student**en** |\n| Dat. | dem Student**en** | dem Kolleg**en** | dem Herr**n** | den Student**en** |\n| Gen. | des Student**en** | des Kolleg**en** | des Herr**n** | der Student**en** |\n\nNote: the genitive gets **no extra -s** (*des Studenten*, not ~~des Studentens~~). *Herr* takes **-n** in the singular and **-en** in the plural (*die Herren*).\n\n**Which nouns?** Almost all are masculine, and most name people or animals. You can recognise three groups:\n\n1. Masculine nouns ending in **-e**: *der Kollege, der Kunde, der Junge, der Kommilitone, der Experte, der Löwe*.\n2. Masculine foreign words ending in **-ent, -ant, -ist, -oge, -at**: *der Student, der Praktikant, der Tourist, der Biologe, der Soldat*, also *der Präsident, der Assistent, der Absolvent*.\n3. A few you just learn: *der Mensch, der Herr, der Nachbar, der Bauer, der Held*.\n\nA handful of abstract nouns add **-n** but take **-ns** in the genitive: *der Name → den Namen, des Namens*; also *der Gedanke, der Buchstabe*. And one neuter: *das Herz → dem Herzen, des Herzens*.\n\n**Examples**\n\n- Kannst du dem neu**en** Praktikant**en** helfen? — *Can you help the new intern?*\n- Ich habe gestern einen Kommiliton**en** getroffen. — *I met a fellow student yesterday.*\n- Sehr geehrter Herr Braun, … / ein Brief an Herr**n** Braun — *Dear Mr Braun, … / a letter to Mr Braun*\n\n**Step by step:** masculine, a person or animal, ending in *-e, -ent, -ant, -ist, -oge*? Then the nominative singular stays plain and **everything else ends in -(e)n**.\n\n**Pitfalls for English speakers**\n\n- Forgetting the ending in the accusative and dative, which sounds very foreign to Germans: ~~Ich frage den Student~~ → *Ich frage den Student**en***.\n- Over-applying it: many masculine people-words are **not** weak: *der Lehrer, der Professor, der Arzt, der Freund* (den Lehrer, dem Professor, des Arztes).\n- The feminine forms are completely normal: *die Studentin, der Studentin*.\n\n**Nouns you can build yourself.** Many nouns come straight from a verb or another noun, and you can often tell the gender from how they are built:\n\n| how | gender | examples |\n|---|---|---|\n| infinitive with a capital letter | always **das** | lernen → **das Lernen**, parken → **das Parken** |\n| verb stem + **-ung** | always **die** | üben → **die Übung**, bewerben → **die Bewerbung** |\n| verb stem + **-er** (a person or a tool) | **der** (woman: *-in*) | fahren → **der Fahrer, die Fahrerin**; drucken → **der Drucker** |\n| participle used as a noun (b1-07) | **der/die**, with adjective endings | reisen → **der/die Reisende**; teilnehmen → **die Teilnehmenden** |\n| **-chen** (small) | always **das** | das Brot → **das Brötchen** |\n| two nouns together | the **last** noun's gender | der Arzt + der Termin → **der Arzttermin**; die Arbeit + die Stelle → **die Arbeitsstelle** |\n\nCompounds often have a linking **-s-** or **-n-**: *die Arbeit**s**stelle, die Straße**n**bahn*.\n\nThe infinitive noun is very handy after *beim* (while doing something) and *zum* (for doing something):\n\n- **Beim Lernen** höre ich gern Musik. — *I like listening to music while I study.*\n- **Zum Lernen** brauche ich Ruhe. — *I need quiet to study.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich habe gestern mit einem Student___ aus Korea gesprochen.",
+     "answers": [
+      "en"
+     ],
+     "en": "Yesterday I spoke to a student from Korea."
+    },
+    {
+     "type": "gap",
+     "prompt": "Kennst du schon den neuen Kolleg___?",
+     "answers": [
+      "en"
+     ],
+     "en": "Do you already know the new colleague?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Chefin hat dem Praktikant___ alles erklärt.",
+     "answers": [
+      "en"
+     ],
+     "en": "The boss explained everything to the intern."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist das Büro des Präsident___.",
+     "answers": [
+      "en"
+     ],
+     "en": "This is the president's office."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir haben einen Brief an Herr___ Müller geschrieben.",
+     "answers": [
+      "n"
+     ],
+     "en": "We wrote a letter to Mr Müller."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Verkäufer berät gerade einen Kunde___.",
+     "answers": [
+      "n"
+     ],
+     "en": "The salesman is advising a customer right now.",
+     "hint": "der Kunde already ends in -e"
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich helfe ___ bei den Hausaufgaben.",
+     "options": [
+      "dem Junge",
+      "dem Jungen",
+      "den Junge"
+     ],
+     "answer": 1,
+     "explain": "*helfen* takes the dative, and *der Junge* is a weak noun: **dem Jungen**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Kennst du ___?",
+     "options": [
+      "den Nachbar",
+      "den Nachbarn",
+      "dem Nachbarn"
+     ],
+     "answer": 1,
+     "explain": "Accusative of the weak noun *der Nachbar*: **den Nachbarn**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which noun is NOT part of the n-Deklination?",
+     "options": [
+      "der Kollege",
+      "der Lehrer",
+      "der Tourist"
+     ],
+     "answer": 1,
+     "explain": "*der Lehrer* is a normal masculine noun: *den Lehrer, des Lehrers*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Idee ___ war sehr gut.",
+     "options": [
+      "des Studentens",
+      "des Studenten",
+      "des Student"
+     ],
+     "answer": 1,
+     "explain": "Weak nouns take **-en** in the genitive but no extra **-s**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich habe ___ leider vergessen.",
+     "options": [
+      "seinen Name",
+      "seinen Namen",
+      "seinem Namen"
+     ],
+     "answer": 1,
+     "explain": "*vergessen* takes the accusative; *der Name* adds **-n**: **seinen Namen**."
+    },
+    {
+     "type": "transform",
+     "prompt": "Complete with the noun in the dative: Der Praktikant bekommt ein Buch. → Ich gebe …",
+     "answers": [
+      "Ich gebe dem Praktikanten ein Buch."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Complete with the noun in the accusative: Der Kunde wartet. → Ich sehe …",
+     "answers": [
+      "Ich sehe den Kunden."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "gegeben",
+      "dem",
+      "Lehrerin",
+      "Studenten",
+      "Note",
+      "Die",
+      ".",
+      "gute",
+      "hat",
+      "eine"
+     ],
+     "answers": [
+      "Die Lehrerin hat dem Studenten eine gute Note gegeben.",
+      "Dem Studenten hat die Lehrerin eine gute Note gegeben."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I asked the professor and the student.",
+     "answers": [
+      "Ich habe den Professor und den Studenten gefragt.",
+      "Ich fragte den Professor und den Studenten."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Do you know my neighbour's name?",
+     "answers": [
+      "Kennst du den Namen meines Nachbarn?",
+      "Kennen Sie den Namen meines Nachbarn?",
+      "Weißt du den Namen meines Nachbarn?",
+      "Wissen Sie den Namen meines Nachbarn?"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Lernen höre ich gern Musik.",
+     "answers": [
+      "Beim"
+     ],
+     "en": "I like listening to music while I study."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which article? ___ Bewerbung",
+     "options": [
+      "die",
+      "der",
+      "das"
+     ],
+     "answer": 0,
+     "explain": "Nouns in *-ung* are always feminine."
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit zum + Nomen: Ich brauche Ruhe, um zu arbeiten.",
+     "answers": [
+      "Zum Arbeiten brauche ich Ruhe.",
+      "Ich brauche Ruhe zum Arbeiten."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ein Termin beim Arzt ist ein ___.",
+     "answers": [
+      "Arzttermin"
+     ],
+     "en": "An appointment at the doctor's is a doctor's appointment."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Frau unterrichtet an einer Schule. Sie ist ___.",
+     "answers": [
+      "Lehrerin"
+     ],
+     "en": "The woman teaches at a school. She's a teacher."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Experte erklärt dem ___ das Kraftwerk.",
+     "answers": [
+      "Studenten"
+     ],
+     "en": "The expert explains the power station to the student.",
+     "hint": "Student"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich frage den ___ nach der Atomkraft.",
+     "answers": [
+      "Kollegen"
+     ],
+     "en": "I ask my colleague about nuclear power.",
+     "hint": "Kollege"
+    },
+    {
+     "type": "translate",
+     "prompt": "The intern is showing the tourist the wind turbine.",
+     "answers": [
+      "Der Praktikant zeigt dem Touristen das Windrad."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Der Professor hat dem Student eine gute Note gegeben.",
+     "answers": [
+      "Der Professor hat dem Studenten eine gute Note gegeben."
+     ],
+     "explain": "*der Student* is an n-noun: it adds **-en** in every form except the nominative singular."
+    },
+    {
+     "type": "gap",
+     "prompt": "Gestern habe ich mit einem jungen ___ (Student) gesprochen. Er macht gerade ein Praktikum bei einem ___ (Journalist). Dort hilft er einem ___ (Kollege) bei einem großen Projekt. Jeden Morgen begrüßt er zuerst ___ (Herr) Bauer, den Chef der Firma.",
+     "answers": [
+      "Studenten | Journalisten | Kollegen | Herrn"
+     ],
+     "en": "Yesterday I spoke to a young student. He's doing an internship with a journalist at the moment. There he's helping a colleague on a big project. Every morning he first greets Mr Bauer, the head of the company."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences about people you met during your studies, training or an internship.",
+     "criteria": "Must use at least two different n-nouns (Student, Kollege, Praktikant, Journalist, Herr, Mensch …) outside the nominative singular, with -n/-en. The sentence must need accusative, dative or genitive.",
+     "model": "Gestern habe ich einen Studenten aus meinem Kurs getroffen. Er hat mir von seinem Praktikum bei einem Journalisten erzählt. Davon habe ich dann meinem Kollegen berichtet."
+    }
+   ]
+  },
+  {
+   "id": "praepositionen-nomen-adjektive",
+   "title": "Nomen und Adjektive mit Präpositionen",
+   "explain": "You already know verbs with fixed prepositions (*warten auf, sich interessieren für*). Many **adjectives** and **nouns** also come with a fixed preposition, and each preposition fixes the case. Learn them as a chunk: ***stolz auf + Akk.***, not just *stolz*.\n\n**Adjectives**\n\n| Adjektiv | Präposition | example |\n|---|---|---|\n| stolz | auf + Akk. | Ich bin stolz **auf meinen** Abschluss. |\n| gespannt | auf + Akk. | Wir sind gespannt **auf die** Ergebnisse. |\n| verantwortlich | für + Akk. | Sie ist **für die** Azubis verantwortlich. |\n| zufrieden | mit + Dat. | Bist du **mit deiner** Note zufrieden? |\n| interessiert | an + Dat. | Ich bin **an einem** Praktikum interessiert. |\n| abhängig | von + Dat. | Das ist **vom** Wetter abhängig. |\n| begeistert | von + Dat. | Er ist **von der** Uni begeistert. |\n| gut / schlecht | in + Dat. | Sie ist gut **in** Physik. |\n\n**Nouns**\n\n| Nomen | Präposition | example |\n|---|---|---|\n| die Angst | vor + Dat. | Angst **vor der** Prüfung |\n| das Interesse | an + Dat. | Interesse **an** Technik |\n| die Lust | auf + Akk. | Lust **auf einen** Kaffee |\n| die Vorbereitung | auf + Akk. | die Vorbereitung **auf das** Abitur |\n| die Erfahrung | mit + Dat. | Erfahrung **mit** Kunden |\n\nOften the noun or adjective keeps the preposition of the related verb (*sich vorbereiten auf → die Vorbereitung auf*; *sich freuen über → froh über*). But not always: *sich interessieren **für*** but *interessiert **an*** and *das Interesse **an***.\n\n**Questions and pronouns** work as with verbs (A2): for things use **wo(r)- / da(r)-**, for people use preposition + pronoun.\n\n- **Worauf** bist du stolz? — Auf meine Note. Ich bin sehr stolz **darauf**.\n- **Auf wen** bist du stolz? — Auf meinen Sohn. Ich bin stolz **auf ihn**.\n\n**With a clause:** put *da(r)-* + preposition in the main clause, then a *dass*-clause or *zu*-infinitive:\n\n- Ich bin stolz **darauf**, **dass** ich die Prüfung bestanden habe. — *I'm proud that I passed the exam.*\n- Ich habe keine Lust (**dazu**), heute **zu** lernen. — *I don't feel like studying today.*\n\n**Pitfalls for English speakers**\n\n- Translating the English preposition: *proud **of*** is ~~stolz von~~ → *stolz **auf***; *interested **in*** is ~~interessiert in~~ → *interessiert **an***; *afraid **of*** is *Angst **vor***.\n- The case after two-way prepositions is fixed by the expression, not by movement: *auf* is accusative in *stolz auf, gespannt auf, Lust auf*, but *an* is dative in *interessiert an, Interesse an*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich bin sehr stolz ___ meine Tochter.",
+     "answers": [
+      "auf"
+     ],
+     "en": "I'm very proud of my daughter."
+    },
+    {
+     "type": "gap",
+     "prompt": "Bist du zufrieden ___ deiner Note?",
+     "answers": [
+      "mit"
+     ],
+     "en": "Are you happy with your mark?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich bin ___ einem Praktikum in Ihrer Firma interessiert.",
+     "answers": [
+      "an"
+     ],
+     "en": "I'm interested in an internship at your company."
+    },
+    {
+     "type": "gap",
+     "prompt": "Viele Schüler haben Angst ___ Prüfungen.",
+     "answers": [
+      "vor"
+     ],
+     "en": "Many pupils are afraid of exams."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir sind schon sehr gespannt ___ das Ergebnis.",
+     "answers": [
+      "auf"
+     ],
+     "en": "We can't wait to hear the result."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wer ist ___ die Organisation des Festes verantwortlich?",
+     "answers": [
+      "für"
+     ],
+     "en": "Who is responsible for organising the party?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Vorbereitung auf ___ Prüfung hat drei Monate gedauert.",
+     "answers": [
+      "die"
+     ],
+     "en": "Preparing for the exam took three months."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er ist ___ seinem neuen Job begeistert.",
+     "options": [
+      "von",
+      "über",
+      "für"
+     ],
+     "answer": 0,
+     "explain": "*begeistert* goes with **von + Dativ**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das Interesse ___ einer Ausbildung steigt wieder.",
+     "options": [
+      "für",
+      "an",
+      "auf"
+     ],
+     "answer": 1,
+     "explain": "The verb is *sich interessieren **für***, but the noun *das Interesse* and the adjective *interessiert* take **an + Dativ**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Bist du gut ___ Mathe?",
+     "options": [
+      "in",
+      "bei",
+      "an"
+     ],
+     "answer": 0,
+     "explain": "Good at a subject: **gut in**."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ bist du so gespannt? — Auf die Ergebnisse der Prüfung.",
+     "options": [
+      "Wofür",
+      "Worauf",
+      "Woran"
+     ],
+     "answer": 1,
+     "explain": "*gespannt auf* → the question word is **worauf**."
+    },
+    {
+     "type": "transform",
+     "prompt": "Answer with a Pronominaladverb: Bist du stolz auf deinen Abschluss? — Ja, ich bin sehr …",
+     "answers": [
+      "Ja, ich bin sehr stolz darauf."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Combine with darauf, dass: Ich bin stolz. Ich habe die Prüfung bestanden.",
+     "answers": [
+      "Ich bin stolz darauf, dass ich die Prüfung bestanden habe."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "die",
+      ",",
+      "keine",
+      "heute",
+      ".",
+      "zu",
+      "lernen",
+      "für",
+      "habe",
+      "Ich",
+      "Lust",
+      "Klausur"
+     ],
+     "answers": [
+      "Ich habe keine Lust, heute für die Klausur zu lernen.",
+      "Ich habe heute keine Lust, für die Klausur zu lernen.",
+      "Heute habe ich keine Lust, für die Klausur zu lernen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She is responsible for the apprentices.",
+     "answers": [
+      "Sie ist für die Azubis verantwortlich.",
+      "Sie ist verantwortlich für die Azubis.",
+      "Sie ist für die Auszubildenden verantwortlich.",
+      "Sie ist verantwortlich für die Auszubildenden."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Are you satisfied with your training?",
+     "answers": [
+      "Bist du mit deiner Ausbildung zufrieden?",
+      "Sind Sie mit Ihrer Ausbildung zufrieden?",
+      "Bist du zufrieden mit deiner Ausbildung?",
+      "Sind Sie zufrieden mit Ihrer Ausbildung?",
+      "Seid ihr mit eurer Ausbildung zufrieden?"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Viele Menschen haben Angst ___ dem Hochwasser.",
+     "answers": [
+      "vor"
+     ],
+     "en": "Many people are afraid of the flood."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Firma hat großes Interesse ___ Rohstoffen.",
+     "options": [
+      "an",
+      "für",
+      "auf"
+     ],
+     "answer": 0,
+     "explain": "*Interesse an + Dat.*"
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Sie ist für ein Praktikum interessiert.",
+     "answers": [
+      "Sie ist an einem Praktikum interessiert.",
+      "Sie ist interessiert an einem Praktikum.",
+      "Sie interessiert sich für ein Praktikum."
+     ],
+     "explain": "*sich interessieren **für***, but ***interessiert an** + Dat.*: the adjective has its own preposition, and *an* here takes the dative."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mein Sohn macht eine Ausbildung, und wir sind sehr stolz ___ ihn. Er ist ___ seiner Arbeit zufrieden, aber er hat ein bisschen Angst ___ der Abschlussprüfung. Die Vorbereitung ___ die Prüfung ist anstrengend, doch seine Chefin ist begeistert ___ seinen Ideen.",
+     "answers": [
+      "auf | mit | vor | auf | von"
+     ],
+     "en": "My son is doing an apprenticeship, and we're very proud of him. He's happy with his work, but he's a bit afraid of the final exam. Preparing for the exam is tiring, but his boss is enthusiastic about his ideas."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences about how your learning or training is going.",
+     "criteria": "Must use at least three adjectives or nouns with their fixed preposition and the right case (e.g. zufrieden mit, stolz auf, Angst vor, gespannt auf, gut in, Interesse an).",
+     "model": "Ich bin sehr zufrieden mit meinem Deutschkurs, aber ich habe Angst vor der Prüfung. Zum Glück bin ich gut in Grammatik. Ich bin gespannt darauf, ob ich bestehe."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Studium oder Ausbildung?",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Moderatorin",
+    "de": "Herzlich willkommen zu „Wege in den Beruf“! Heute geht es um eine große Frage: Studium oder Ausbildung?",
+    "en": "Welcome to 'Paths into Work'! Today it's about a big question: university or vocational training?"
+   },
+   {
+    "who": "Moderatorin",
+    "de": "Bei mir im Studio sind Jonas, 19, und Selin, 22. Jonas, du machst eine Ausbildung. Erzähl mal!",
+    "en": "With me in the studio are Jonas, 19, and Selin, 22. Jonas, you're doing an apprenticeship. Tell us about it!"
+   },
+   {
+    "who": "Jonas",
+    "de": "Ich mache eine Ausbildung zum Mechatroniker bei einem Autohersteller. Das ist eine duale Ausbildung.",
+    "en": "I'm training to be a mechatronics technician at a car manufacturer. It's a dual apprenticeship."
+   },
+   {
+    "who": "Jonas",
+    "de": "Das heißt, ich bin drei Tage pro Woche im Betrieb und zwei Tage in der Berufsschule. Zur Berufsschule fahre ich mit einer Fahrgemeinschaft.",
+    "en": "That means I'm at the company three days a week and at vocational school for two. I get to vocational school by carpool."
+   },
+   {
+    "who": "Moderatorin",
+    "de": "Warum hast du dich für eine Ausbildung entschieden?",
+    "en": "Why did you decide on an apprenticeship?"
+   },
+   {
+    "who": "Jonas",
+    "de": "Ich war in der Schule nie besonders gut in Mathe, und ehrlich gesagt hatte ich keine Lust auf noch mehr Theorie.",
+    "en": "I was never particularly good at maths at school, and to be honest I didn't feel like doing even more theory."
+   },
+   {
+    "who": "Jonas",
+    "de": "Aber an Technik war ich schon immer interessiert. Und ich verdiene jetzt schon mein eigenes Geld. Später möchte ich vielleicht an Elektroautos oder Solaranlagen arbeiten.",
+    "en": "But I've always been interested in technology. And I'm already earning my own money. Later I'd maybe like to work on electric cars or solar systems."
+   },
+   {
+    "who": "Moderatorin",
+    "de": "Wie ist es im Betrieb?",
+    "en": "What's it like at the company?"
+   },
+   {
+    "who": "Jonas",
+    "de": "Super. Am Anfang hatte ich ein bisschen Angst vor der Verantwortung, aber ich arbeite mit einem erfahrenen Kollegen zusammen, der mir alles geduldig erklärt.",
+    "en": "Great. At first I was a bit afraid of the responsibility, but I work with an experienced colleague who explains everything to me patiently."
+   },
+   {
+    "who": "Jonas",
+    "de": "Letzte Woche durfte ich zum ersten Mal allein einen Kunden beraten. Darauf war ich ziemlich stolz!",
+    "en": "Last week I was allowed to advise a customer on my own for the first time. I was pretty proud of that!"
+   },
+   {
+    "who": "Moderatorin",
+    "de": "Selin, du studierst. Was genau?",
+    "en": "Selin, you're at university. What exactly are you studying?"
+   },
+   {
+    "who": "Selin",
+    "de": "Ich studiere Biologie im fünften Semester. Nach dem Abitur wollte ich unbedingt an die Uni, weil mich die Forschung so fasziniert. Mich interessieren vor allem Naturschutz und der Regenwald.",
+    "en": "I'm studying biology, in my fifth semester. After the Abitur I really wanted to go to university because research fascinates me so much. I'm especially interested in nature conservation and the rainforest."
+   },
+   {
+    "who": "Selin",
+    "de": "Das Studium ist sehr theoretisch: Wir haben viele Vorlesungen und Seminare und am Ende jedes Semesters Klausuren.",
+    "en": "The course is very theoretical: we have lots of lectures and seminars, and exams at the end of every semester."
+   },
+   {
+    "who": "Moderatorin",
+    "de": "Bist du mit deiner Entscheidung zufrieden?",
+    "en": "Are you happy with your decision?"
+   },
+   {
+    "who": "Selin",
+    "de": "Meistens schon. Aber neben dem Studium muss ich in einem Café jobben, weil das Geld sonst nicht reicht.",
+    "en": "Mostly, yes. But I have to work in a café alongside my studies, because otherwise the money isn't enough."
+   },
+   {
+    "who": "Selin",
+    "de": "Außerdem fehlt mir manchmal die Praxis. Deshalb mache ich im Sommer ein Praktikum bei einem Biologen in einem Forschungsinstitut.",
+    "en": "Also, I sometimes miss the practical side. That's why I'm doing an internship with a biologist at a research institute this summer."
+   },
+   {
+    "who": "Moderatorin",
+    "de": "Was würdet ihr Schülern raten, die noch nicht wissen, was sie machen wollen?",
+    "en": "What would you advise pupils who don't know yet what they want to do?"
+   },
+   {
+    "who": "Jonas",
+    "de": "Macht Praktika! Nur so merkt man, was man wirklich gern macht.",
+    "en": "Do internships! That's the only way to find out what you really enjoy."
+   },
+   {
+    "who": "Selin",
+    "de": "Und habt keine Angst vor Fehlern. Ich kenne viele Studenten, die ihr Studium abgebrochen und dann eine Ausbildung angefangen haben. Heute sind sie sehr glücklich.",
+    "en": "And don't be afraid of making mistakes. I know lots of students who dropped out of university and then started an apprenticeship. Today they're very happy."
+   },
+   {
+    "who": "Moderatorin",
+    "de": "Vielen Dank, ihr beiden, und viel Erfolg!",
+    "en": "Thank you both very much, and good luck!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wo verbringt Jonas drei Tage pro Woche?",
+    "options": [
+     "in der Berufsschule",
+     "im Betrieb",
+     "an der Universität"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum hat sich Jonas für eine Ausbildung entschieden?",
+    "options": [
+     "Er hatte keine Lust auf noch mehr Theorie.",
+     "Er hatte schlechte Noten in Technik.",
+     "Seine Eltern wollten das."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Jonas war stolz, weil er zum ersten Mal allein einen ___ beraten durfte.",
+    "answers": [
+     "Kunden"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum jobbt Selin in einem Café?",
+    "options": [
+     "Weil ihr das Studium zu theoretisch ist.",
+     "Weil sie sonst nicht genug Geld hat.",
+     "Weil sie dort Praxis sammeln will."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was macht Selin im Sommer?",
+    "options": [
+     "eine Ausbildung",
+     "ein Praktikum bei einem Biologen",
+     "Urlaub mit Kommilitonen"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Welchen Rat geben die beiden?",
+    "options": [
+     "Man sollte sofort studieren.",
+     "Man sollte Praktika machen und keine Angst vor Fehlern haben.",
+     "Man sollte nie ein Studium abbrechen."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ist eine duale Ausbildung?",
+    "options": [
+     "Man arbeitet im Betrieb und lernt in der Berufsschule.",
+     "Man studiert an zwei Universitäten.",
+     "Man macht nacheinander zwei Praktika."
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "speak": {
+  "title": "Studium oder Ausbildung – was rätst du mir?",
+  "setting_en": "Tim, the 17-year-old younger brother of a friend, is finishing school and can't decide between going to university and doing an apprenticeship. His parents want him to study. He asks for your advice over coffee.",
+  "role": "Tim, 17, a friend's younger brother. Likes computers and working with his hands, average marks, a bit unsure of himself; says things like 'Meine Eltern finden, ich sollte unbedingt studieren' and 'Ich habe ein bisschen Angst, die falsche Entscheidung zu treffen'. Speaks natural, informal B1 German (du), medium-length sentences, and keeps asking 'Und was würdest du machen?'. He pushes back if the advice is too general. At some point he asks how school works in the learner's country.",
+  "goals": [
+   "Ask Tim what he is interested in (Wofür …?)",
+   "Ask Tim what he is good at (Worin …?)",
+   "Name an advantage of an apprenticeship",
+   "Name an advantage of a degree",
+   "Share an experience of your own (gute Erfahrungen mit …)",
+   "Advise him on a concrete next step (An deiner Stelle würde ich …)",
+   "Say how school works in your country (Bei uns …)"
+  ],
+  "opener": "Danke, dass du Zeit hast! Ich mache nächstes Jahr meinen Abschluss und habe echt keine Ahnung, was danach kommt. Meine Eltern wollen unbedingt, dass ich studiere. Aber ich weiß nicht … Was meinst du?",
+  "useful": [
+   "Wofür interessierst du dich eigentlich?",
+   "Worin bist du in der Schule gut?",
+   "Ein Vorteil einer Ausbildung ist, dass …",
+   "Bei einem Studium …",
+   "Hast du Angst davor, dass …?",
+   "An deiner Stelle würde ich …",
+   "Ich habe gute Erfahrungen mit … gemacht.",
+   "Wie wäre es mit einem Praktikum?",
+   "Bei uns geht man … Jahre in die Grundschule."
+  ],
+  "lines": [
+   {
+    "de": "Wofür interessierst du dich eigentlich?",
+    "en": "What are you actually interested in?"
+   },
+   {
+    "de": "Worin bist du in der Schule gut?",
+    "en": "What are you good at in school?"
+   },
+   {
+    "de": "Ein Vorteil einer Ausbildung ist, dass man sofort Geld verdient.",
+    "en": "One advantage of an apprenticeship is that you earn money straight away.",
+    "frame": "Ein Vorteil einer Ausbildung ist, dass …"
+   },
+   {
+    "de": "Bei einem Studium hat man später mehr Möglichkeiten.",
+    "en": "With a degree you have more options later on."
+   },
+   {
+    "de": "Hast du Angst davor, dass du die falsche Entscheidung triffst?",
+    "en": "Are you afraid of making the wrong decision?"
+   },
+   {
+    "de": "An deiner Stelle würde ich eine Ausbildung machen.",
+    "en": "If I were you, I'd do an apprenticeship.",
+    "frame": "An deiner Stelle würde ich …"
+   },
+   {
+    "de": "Ich habe gute Erfahrungen mit meiner Ausbildung gemacht.",
+    "en": "I had a good experience with my apprenticeship.",
+    "frame": "Ich habe gute Erfahrungen mit … gemacht."
+   },
+   {
+    "de": "Wie wäre es mit einem Praktikum?",
+    "en": "How about an internship?"
+   },
+   {
+    "de": "Bei uns geht man sechs Jahre in die Grundschule.",
+    "en": "In my country you go to primary school for six years.",
+    "frame": "Bei uns geht man … Jahre in die Grundschule."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You have seen an advert: a company in your town offers internships for the summer. Write an e-mail to the person responsible, Frau Wagner (about 80-100 words).",
+  "task_de": "Sie haben eine Anzeige gelesen: Eine Firma in Ihrer Stadt bietet Praktika für den Sommer an. Schreiben Sie eine E-Mail an die Verantwortliche, Frau Wagner (ca. 80-100 Wörter).",
+  "points": [
+   "Stellen Sie sich kurz vor (Schule, Studium oder Ausbildung).",
+   "Erklären Sie, warum Sie an dem Praktikum interessiert sind.",
+   "Beschreiben Sie Ihre Kenntnisse und Erfahrungen.",
+   "Fragen Sie nach Zeitraum und Bezahlung."
+  ],
+  "min_words": 80
+ },
+ "real": [
+  {
+   "title": "Schule",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/schule/l-38483735",
+   "minutes": 20,
+   "task": "Watch the video and note school subjects and how people talk about their school days. Do the exercises, then tell your own school story in 4 sentences, using one adjective + preposition (interessiert an, gut in)."
+  },
+  {
+   "title": "Studium und Beruf",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/studium-und-beruf/l-38487338",
+   "minutes": 20,
+   "task": "Watch the video and note how the characters talk about their studies and what they learn. Do the exercises, then explain in 3 sentences Studium vs. duale Ausbildung, using one n-noun (den Studenten, dem Kollegen)."
+  }
+ ]
+}

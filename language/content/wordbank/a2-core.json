@@ -1,0 +1,1207 @@
+{
+ "level": "A2",
+ "packs": [
+  {
+   "id": "a2-core-haeufige-verben",
+   "title": "Häufige Verben",
+   "title_en": "Common verbs",
+   "words": [
+    {
+     "de": "führen",
+     "en": "to lead; to guide",
+     "pos": "verb",
+     "ex": "Diese Straße führt direkt zum Bahnhof.",
+     "ex_en": "This street leads straight to the station.",
+     "forms": "führt, führte, hat geführt"
+    },
+    {
+     "de": "ziehen",
+     "en": "to pull; to move (house, with ist)",
+     "pos": "verb",
+     "ex": "Du musst an der Tür ziehen, nicht drücken.",
+     "ex_en": "You have to pull the door, not push.",
+     "forms": "zieht, zog, hat gezogen"
+    },
+    {
+     "de": "folgen + Dat.",
+     "en": "to follow",
+     "pos": "verb",
+     "ex": "Folgen Sie einfach den Schildern!",
+     "ex_en": "Just follow the signs!",
+     "forms": "folgt, folgte, ist gefolgt"
+    },
+    {
+     "de": "wachsen",
+     "en": "to grow",
+     "pos": "verb",
+     "ex": "Unsere Tochter ist in diesem Jahr stark gewachsen.",
+     "ex_en": "Our daughter has grown a lot this year.",
+     "forms": "wächst, wuchs, ist gewachsen"
+    },
+    {
+     "de": "werfen",
+     "en": "to throw",
+     "pos": "verb",
+     "ex": "Die Kinder werfen den Ball ins Wasser.",
+     "ex_en": "The children throw the ball into the water.",
+     "forms": "wirft, warf, hat geworfen"
+    },
+    {
+     "de": "springen",
+     "en": "to jump",
+     "pos": "verb",
+     "ex": "Der Hund ist über den Zaun gesprungen.",
+     "ex_en": "The dog jumped over the fence.",
+     "forms": "springt, sprang, ist gesprungen"
+    },
+    {
+     "de": "schlagen",
+     "en": "to hit; to beat",
+     "pos": "verb",
+     "ex": "Unsere Mannschaft hat Bayern zwei zu eins geschlagen.",
+     "ex_en": "Our team beat Bayern two to one.",
+     "forms": "schlägt, schlug, hat geschlagen"
+    },
+    {
+     "de": "füllen",
+     "en": "to fill",
+     "pos": "verb",
+     "ex": "Kannst du bitte die Flasche mit Wasser füllen?",
+     "ex_en": "Can you fill the bottle with water, please?",
+     "forms": "füllt, füllte, hat gefüllt"
+    },
+    {
+     "de": "genießen",
+     "en": "to enjoy",
+     "pos": "verb",
+     "ex": "Im Urlaub genieße ich die Ruhe am Meer.",
+     "ex_en": "On holiday I enjoy the peace by the sea.",
+     "forms": "genießt, genoss, hat genossen"
+    },
+    {
+     "de": "behalten",
+     "en": "to keep",
+     "pos": "verb",
+     "ex": "Du kannst das Buch gern behalten.",
+     "ex_en": "You're welcome to keep the book.",
+     "forms": "behält, behielt, hat behalten"
+    },
+    {
+     "de": "besprechen",
+     "en": "to discuss, to talk over",
+     "pos": "verb",
+     "ex": "Das müssen wir noch mit dem Chef besprechen.",
+     "ex_en": "We still have to discuss that with the boss.",
+     "forms": "bespricht, besprach, hat besprochen"
+    },
+    {
+     "de": "landen",
+     "en": "to land",
+     "pos": "verb",
+     "ex": "Unser Flugzeug ist pünktlich in Wien gelandet.",
+     "ex_en": "Our plane landed in Vienna on time.",
+     "forms": "landet, landete, ist gelandet"
+    },
+    {
+     "de": "überlegen",
+     "en": "to think about, to consider",
+     "pos": "verb",
+     "ex": "Ich muss noch überlegen, was ich kaufe.",
+     "ex_en": "I still have to think about what to buy.",
+     "forms": "überlegt, überlegte, hat überlegt"
+    },
+    {
+     "de": "reichen",
+     "en": "to be enough",
+     "pos": "verb",
+     "ex": "Zwei Stück Kuchen reichen mir.",
+     "ex_en": "Two pieces of cake are enough for me.",
+     "forms": "reicht, reichte, hat gereicht"
+    },
+    {
+     "de": "sorgen für + Akk.",
+     "en": "to take care of, to provide",
+     "pos": "verb",
+     "ex": "Wer sorgt für den Hund, wenn ihr im Urlaub seid?",
+     "ex_en": "Who takes care of the dog when you're on holiday?",
+     "forms": "sorgt, sorgte, hat gesorgt"
+    },
+    {
+     "de": "abstellen",
+     "en": "to put down, to park; to turn off; separable",
+     "pos": "verb",
+     "ex": "Du kannst dein Fahrrad im Hof abstellen.",
+     "ex_en": "You can leave your bike in the yard.",
+     "forms": "stellt ab, stellte ab, hat abgestellt"
+    },
+    {
+     "de": "losgehen",
+     "en": "to set off; to start; separable",
+     "pos": "verb",
+     "ex": "Der Film geht gleich los.",
+     "ex_en": "The film is about to start.",
+     "forms": "geht los, ging los, ist losgegangen"
+    },
+    {
+     "de": "weitergehen",
+     "en": "to go on, to continue; separable",
+     "pos": "verb",
+     "ex": "Wir machen eine Pause, dann geht es weiter.",
+     "ex_en": "We'll take a break, then we'll carry on.",
+     "forms": "geht weiter, ging weiter, ist weitergegangen"
+    },
+    {
+     "de": "mitfahren",
+     "en": "to come along (in a vehicle); separable",
+     "pos": "verb",
+     "ex": "Möchtest du am Samstag nach Köln mitfahren?",
+     "ex_en": "Would you like to come along to Cologne on Saturday?",
+     "forms": "fährt mit, fuhr mit, ist mitgefahren"
+    },
+    {
+     "de": "vorbeikommen",
+     "en": "to drop by; separable",
+     "pos": "verb",
+     "ex": "Kommst du heute Abend bei uns vorbei?",
+     "ex_en": "Are you dropping by this evening?",
+     "forms": "kommt vorbei, kam vorbei, ist vorbeigekommen"
+    },
+    {
+     "de": "vorbeigehen",
+     "en": "to go past, to pass; separable",
+     "pos": "verb",
+     "ex": "Er ist einfach an mir vorbeigegangen.",
+     "ex_en": "He just walked past me.",
+     "forms": "geht vorbei, ging vorbei, ist vorbeigegangen"
+    },
+    {
+     "de": "wegfahren",
+     "en": "to go away, to drive off; separable",
+     "pos": "verb",
+     "ex": "Wir fahren am Wochenende weg.",
+     "ex_en": "We're going away at the weekend.",
+     "forms": "fährt weg, fuhr weg, ist weggefahren"
+    },
+    {
+     "de": "wegnehmen",
+     "en": "to take away; separable",
+     "pos": "verb",
+     "ex": "Der Bruder hat ihr das Spielzeug weggenommen.",
+     "ex_en": "Her brother took the toy away from her.",
+     "forms": "nimmt weg, nahm weg, hat weggenommen"
+    },
+    {
+     "de": "aussuchen",
+     "en": "to choose, to pick out; separable",
+     "pos": "verb",
+     "ex": "Such dir ein Eis aus!",
+     "ex_en": "Pick yourself an ice cream!",
+     "forms": "sucht aus, suchte aus, hat ausgesucht"
+    },
+    {
+     "de": "ausprobieren",
+     "en": "to try out; separable",
+     "pos": "verb",
+     "ex": "Ich möchte das neue Rezept ausprobieren.",
+     "ex_en": "I'd like to try out the new recipe.",
+     "forms": "probiert aus, probierte aus, hat ausprobiert"
+    },
+    {
+     "de": "herausfinden",
+     "en": "to find out; separable",
+     "pos": "verb",
+     "ex": "Ich habe herausgefunden, wann der Kurs beginnt.",
+     "ex_en": "I found out when the course starts.",
+     "forms": "findet heraus, fand heraus, hat herausgefunden"
+    },
+    {
+     "de": "hingehen",
+     "en": "to go there; separable",
+     "pos": "verb",
+     "ex": "Das Konzert ist am Freitag. Gehst du hin?",
+     "ex_en": "The concert is on Friday. Are you going?",
+     "forms": "geht hin, ging hin, ist hingegangen"
+    },
+    {
+     "de": "weitermachen",
+     "en": "to carry on (doing something); separable",
+     "pos": "verb",
+     "ex": "Nach der Pause machen wir mit Übung drei weiter.",
+     "ex_en": "After the break we'll carry on with exercise three.",
+     "forms": "macht weiter, machte weiter, hat weitergemacht"
+    },
+    {
+     "de": "nachsehen",
+     "en": "to check, to look up; separable",
+     "pos": "verb",
+     "ex": "Ich sehe mal im Kalender nach.",
+     "ex_en": "I'll check in my calendar.",
+     "forms": "sieht nach, sah nach, hat nachgesehen"
+    },
+    {
+     "de": "umfallen",
+     "en": "to fall over; separable",
+     "pos": "verb",
+     "ex": "Die Flasche ist umgefallen.",
+     "ex_en": "The bottle fell over.",
+     "forms": "fällt um, fiel um, ist umgefallen"
+    },
+    {
+     "de": "zuschauen",
+     "en": "to watch, to look on; separable",
+     "pos": "verb",
+     "ex": "Die Eltern schauen beim Fußball zu.",
+     "ex_en": "The parents are watching the football.",
+     "forms": "schaut zu, schaute zu, hat zugeschaut"
+    },
+    {
+     "de": "aufhängen",
+     "en": "to hang up; separable",
+     "pos": "verb",
+     "ex": "Häng bitte deine Jacke auf!",
+     "ex_en": "Please hang up your jacket!",
+     "forms": "hängt auf, hängte auf, hat aufgehängt"
+    },
+    {
+     "de": "eröffnen",
+     "en": "to open (a shop, an account)",
+     "pos": "verb",
+     "ex": "Im Zentrum hat ein neues Café eröffnet.",
+     "ex_en": "A new café has opened in the centre.",
+     "forms": "eröffnet, eröffnete, hat eröffnet"
+    },
+    {
+     "de": "testen",
+     "en": "to test",
+     "pos": "verb",
+     "ex": "Wir testen heute die neue App.",
+     "ex_en": "We're testing the new app today.",
+     "forms": "testet, testete, hat getestet"
+    },
+    {
+     "de": "räumen",
+     "en": "to clear, to move (things)",
+     "pos": "verb",
+     "ex": "Kannst du die Teller vom Tisch räumen?",
+     "ex_en": "Can you clear the plates from the table?",
+     "forms": "räumt, räumte, hat geräumt"
+    }
+   ]
+  },
+  {
+   "id": "a2-core-wichtige-nomen",
+   "title": "Wichtige Nomen",
+   "title_en": "Important nouns",
+   "words": [
+    {
+     "de": "der Grund",
+     "en": "reason, cause; ground",
+     "pos": "noun",
+     "ex": "Aus welchem Grund bist du nach Deutschland gekommen?",
+     "ex_en": "For what reason did you come to Germany?",
+     "plural": "die Gründe"
+    },
+    {
+     "de": "das Herz",
+     "en": "heart",
+     "pos": "noun",
+     "ex": "Mein Herz schlägt beim Sport sehr schnell.",
+     "ex_en": "My heart beats very fast when I do sport.",
+     "plural": "die Herzen"
+    },
+    {
+     "de": "der Punkt",
+     "en": "point; full stop",
+     "pos": "noun",
+     "ex": "Am Ende des Satzes steht ein Punkt.",
+     "ex_en": "There is a full stop at the end of the sentence.",
+     "plural": "die Punkte"
+    },
+    {
+     "de": "das Glück",
+     "en": "luck; happiness",
+     "pos": "noun",
+     "ex": "Zum Glück habe ich den Zug noch bekommen.",
+     "ex_en": "Luckily I still caught the train.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "das Pech",
+     "en": "bad luck",
+     "pos": "noun",
+     "ex": "So ein Pech, der Laden ist schon zu!",
+     "ex_en": "What bad luck, the shop is already closed!",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "der Schritt",
+     "en": "step",
+     "pos": "noun",
+     "ex": "Das Café ist nur ein paar Schritte von hier.",
+     "ex_en": "The café is only a few steps from here.",
+     "plural": "die Schritte"
+    },
+    {
+     "de": "der Stein",
+     "en": "stone",
+     "pos": "noun",
+     "ex": "Die Kinder werfen Steine in den See.",
+     "ex_en": "The children throw stones into the lake.",
+     "plural": "die Steine"
+    },
+    {
+     "de": "das Blut",
+     "en": "blood",
+     "pos": "noun",
+     "ex": "Der Arzt möchte Ihr Blut untersuchen.",
+     "ex_en": "The doctor wants to test your blood.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Krankheit",
+     "en": "illness, disease",
+     "pos": "noun",
+     "ex": "Wegen seiner Krankheit konnte er nicht arbeiten.",
+     "ex_en": "He couldn't work because of his illness.",
+     "plural": "die Krankheiten"
+    },
+    {
+     "de": "der Spieler / die Spielerin",
+     "en": "player",
+     "pos": "noun",
+     "ex": "Ein Spieler hat sich am Bein verletzt.",
+     "ex_en": "One player has hurt his leg.",
+     "plural": "die Spieler / die Spielerinnen"
+    },
+    {
+     "de": "der Besucher / die Besucherin",
+     "en": "visitor",
+     "pos": "noun",
+     "ex": "Das Museum hatte gestern viele Besucher.",
+     "ex_en": "The museum had a lot of visitors yesterday.",
+     "plural": "die Besucher / die Besucherinnen"
+    },
+    {
+     "de": "der Teilnehmer / die Teilnehmerin",
+     "en": "participant",
+     "pos": "noun",
+     "ex": "Der Kurs hat zwölf Teilnehmer.",
+     "ex_en": "The course has twelve participants.",
+     "plural": "die Teilnehmer / die Teilnehmerinnen"
+    },
+    {
+     "de": "der Besitzer / die Besitzerin",
+     "en": "owner",
+     "pos": "noun",
+     "ex": "Der Besitzer des Hundes hat sich sehr gefreut.",
+     "ex_en": "The dog's owner was very pleased.",
+     "plural": "die Besitzer / die Besitzerinnen"
+    },
+    {
+     "de": "die Bedeutung",
+     "en": "meaning; importance",
+     "pos": "noun",
+     "ex": "Ich kenne die Bedeutung von diesem Wort nicht.",
+     "ex_en": "I don't know the meaning of this word.",
+     "plural": "die Bedeutungen"
+    },
+    {
+     "de": "die Erklärung",
+     "en": "explanation",
+     "pos": "noun",
+     "ex": "Die Lehrerin gibt uns eine einfache Erklärung.",
+     "ex_en": "The teacher gives us a simple explanation.",
+     "plural": "die Erklärungen"
+    },
+    {
+     "de": "die Million",
+     "en": "million",
+     "pos": "noun",
+     "ex": "In Berlin wohnen fast vier Millionen Menschen.",
+     "ex_en": "Almost four million people live in Berlin.",
+     "plural": "die Millionen"
+    },
+    {
+     "de": "die Milliarde",
+     "en": "billion",
+     "pos": "noun",
+     "ex": "Auf der Erde leben mehr als acht Milliarden Menschen.",
+     "ex_en": "More than eight billion people live on Earth.",
+     "plural": "die Milliarden"
+    },
+    {
+     "de": "das Prozent",
+     "en": "per cent",
+     "pos": "noun",
+     "ex": "Heute ist alles zwanzig Prozent billiger.",
+     "ex_en": "Today everything is twenty per cent cheaper.",
+     "plural": "die Prozente"
+    },
+    {
+     "de": "die Länge",
+     "en": "length",
+     "pos": "noun",
+     "ex": "Die Hose hat die richtige Länge.",
+     "ex_en": "The trousers are the right length.",
+     "plural": "die Längen"
+    },
+    {
+     "de": "die Kälte",
+     "en": "cold (the cold)",
+     "pos": "noun",
+     "ex": "Bei dieser Kälte bleibe ich lieber zu Hause.",
+     "ex_en": "I'd rather stay at home in this cold.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "das Geräusch",
+     "en": "noise, sound",
+     "pos": "noun",
+     "ex": "Das Auto macht ein komisches Geräusch.",
+     "ex_en": "The car is making a strange noise.",
+     "plural": "die Geräusche"
+    },
+    {
+     "de": "der Geruch",
+     "en": "smell",
+     "pos": "noun",
+     "ex": "Ich mag den Geruch von frischem Kaffee.",
+     "ex_en": "I like the smell of fresh coffee.",
+     "plural": "die Gerüche"
+    },
+    {
+     "de": "der Ton",
+     "en": "sound, tone",
+     "pos": "noun",
+     "ex": "Bei meinem Fernseher geht der Ton nicht.",
+     "ex_en": "The sound on my TV isn't working.",
+     "plural": "die Töne"
+    },
+    {
+     "de": "der Rauch",
+     "en": "smoke",
+     "pos": "noun",
+     "ex": "Aus dem Fenster kam dicker Rauch.",
+     "ex_en": "Thick smoke was coming out of the window.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "der Sand",
+     "en": "sand",
+     "pos": "noun",
+     "ex": "Die Kinder spielen im Sand.",
+     "ex_en": "The children are playing in the sand.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "das Zeichen",
+     "en": "sign, signal; symbol",
+     "pos": "noun",
+     "ex": "Sie hat mir ein Zeichen mit der Hand gegeben.",
+     "ex_en": "She gave me a sign with her hand.",
+     "plural": "die Zeichen"
+    },
+    {
+     "de": "die Vorsicht",
+     "en": "caution",
+     "pos": "noun",
+     "ex": "Vorsicht, der Boden ist nass!",
+     "ex_en": "Careful, the floor is wet!",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "das Verbot",
+     "en": "ban, prohibition",
+     "pos": "noun",
+     "ex": "In der Innenstadt gibt es ein Verbot für Autos.",
+     "ex_en": "Cars are banned in the town centre.",
+     "plural": "die Verbote"
+    },
+    {
+     "de": "die Feuerwehr",
+     "en": "fire brigade",
+     "pos": "noun",
+     "ex": "Die Feuerwehr war in fünf Minuten da.",
+     "ex_en": "The fire brigade was there in five minutes.",
+     "plural": "die Feuerwehren"
+    },
+    {
+     "de": "die Dauer",
+     "en": "duration, length of time",
+     "pos": "noun",
+     "ex": "Wir mieten die Wohnung für die Dauer von einem Jahr.",
+     "ex_en": "We're renting the flat for a period of one year.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Wiederholung",
+     "en": "repetition; repeat, revision",
+     "pos": "noun",
+     "ex": "Vor der Prüfung machen wir eine Wiederholung.",
+     "ex_en": "We'll do some revision before the exam.",
+     "plural": "die Wiederholungen"
+    },
+    {
+     "de": "der Präsident / die Präsidentin",
+     "en": "president; n-Deklination: den Präsidenten",
+     "pos": "noun",
+     "ex": "Der Präsident hält heute eine kurze Rede.",
+     "ex_en": "The president is giving a short speech today.",
+     "plural": "die Präsidenten / die Präsidentinnen"
+    },
+    {
+     "de": "der Minister / die Ministerin",
+     "en": "minister (in government)",
+     "pos": "noun",
+     "ex": "Die Ministerin besucht morgen unsere Stadt.",
+     "ex_en": "The minister is visiting our town tomorrow.",
+     "plural": "die Minister / die Ministerinnen"
+    },
+    {
+     "de": "der Soldat / die Soldatin",
+     "en": "soldier; n-Deklination: den Soldaten",
+     "pos": "noun",
+     "ex": "Sein Großvater war Soldat im Krieg.",
+     "ex_en": "His grandfather was a soldier in the war.",
+     "plural": "die Soldaten / die Soldatinnen"
+    },
+    {
+     "de": "der Trainer / die Trainerin",
+     "en": "coach, trainer",
+     "pos": "noun",
+     "ex": "Unser Trainer ist sehr streng.",
+     "ex_en": "Our coach is very strict.",
+     "plural": "die Trainer / die Trainerinnen"
+    },
+    {
+     "de": "die Website",
+     "en": "website",
+     "pos": "noun",
+     "ex": "Die Öffnungszeiten stehen auf unserer Website.",
+     "ex_en": "The opening times are on our website.",
+     "plural": "die Websites"
+    }
+   ]
+  },
+  {
+   "id": "a2-core-haushalt-essen-unterwegs",
+   "title": "Haushalt, Essen, unterwegs",
+   "title_en": "Home, food, out and about",
+   "words": [
+    {
+     "de": "der Backofen",
+     "en": "oven",
+     "pos": "noun",
+     "ex": "Der Kuchen ist noch im Backofen.",
+     "ex_en": "The cake is still in the oven.",
+     "plural": "die Backöfen"
+    },
+    {
+     "de": "die Spülmaschine",
+     "en": "dishwasher",
+     "pos": "noun",
+     "ex": "Stell die Teller bitte in die Spülmaschine.",
+     "ex_en": "Please put the plates in the dishwasher.",
+     "plural": "die Spülmaschinen"
+    },
+    {
+     "de": "die Mikrowelle",
+     "en": "microwave",
+     "pos": "noun",
+     "ex": "Ich mache die Suppe in der Mikrowelle warm.",
+     "ex_en": "I'm heating the soup in the microwave.",
+     "plural": "die Mikrowellen"
+    },
+    {
+     "de": "das Besteck",
+     "en": "cutlery",
+     "pos": "noun",
+     "ex": "Das Besteck liegt schon auf dem Tisch.",
+     "ex_en": "The cutlery is already on the table.",
+     "plural": "die Bestecke"
+    },
+    {
+     "de": "der Becher",
+     "en": "mug, cup (without a saucer)",
+     "pos": "noun",
+     "ex": "Er trinkt morgens einen großen Becher Kaffee.",
+     "ex_en": "He drinks a big mug of coffee in the morning.",
+     "plural": "die Becher"
+    },
+    {
+     "de": "das Spielzeug",
+     "en": "toy; toys",
+     "pos": "noun",
+     "ex": "Räum bitte dein Spielzeug auf!",
+     "ex_en": "Please tidy up your toys!",
+     "plural": "die Spielzeuge"
+    },
+    {
+     "de": "der Nachtisch",
+     "en": "dessert",
+     "pos": "noun",
+     "ex": "Zum Nachtisch gibt es Eis.",
+     "ex_en": "There's ice cream for dessert.",
+     "plural": "die Nachtische"
+    },
+    {
+     "de": "die Vorspeise",
+     "en": "starter",
+     "pos": "noun",
+     "ex": "Als Vorspeise nehme ich die Suppe.",
+     "ex_en": "I'll have the soup as a starter.",
+     "plural": "die Vorspeisen"
+    },
+    {
+     "de": "das Hauptgericht",
+     "en": "main course",
+     "pos": "noun",
+     "ex": "Das Hauptgericht war etwas zu salzig.",
+     "ex_en": "The main course was a bit too salty.",
+     "plural": "die Hauptgerichte"
+    },
+    {
+     "de": "die Bedienung",
+     "en": "service; waiter or waitress",
+     "pos": "noun",
+     "ex": "Die Bedienung in diesem Restaurant ist sehr freundlich.",
+     "ex_en": "The service in this restaurant is very friendly.",
+     "plural": "die Bedienungen"
+    },
+    {
+     "de": "das Rindfleisch",
+     "en": "beef",
+     "pos": "noun",
+     "ex": "Ich esse lieber Rindfleisch als Hähnchen.",
+     "ex_en": "I prefer beef to chicken.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "das Schweinefleisch",
+     "en": "pork",
+     "pos": "noun",
+     "ex": "Viele meiner Freunde essen kein Schweinefleisch.",
+     "ex_en": "Many of my friends don't eat pork.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "der Knoblauch",
+     "en": "garlic",
+     "pos": "noun",
+     "ex": "In die Soße kommt viel Knoblauch.",
+     "ex_en": "A lot of garlic goes in the sauce.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Paprika",
+     "en": "pepper (the vegetable)",
+     "pos": "noun",
+     "ex": "Für den Salat brauche ich eine rote Paprika.",
+     "ex_en": "I need a red pepper for the salad.",
+     "plural": "die Paprikas"
+    },
+    {
+     "de": "die Traube",
+     "en": "grape",
+     "pos": "noun",
+     "ex": "Die Trauben sind süß und frisch.",
+     "ex_en": "The grapes are sweet and fresh.",
+     "plural": "die Trauben"
+    },
+    {
+     "de": "die Nuss",
+     "en": "nut",
+     "pos": "noun",
+     "ex": "Ich darf keine Nüsse essen.",
+     "ex_en": "I'm not allowed to eat nuts.",
+     "plural": "die Nüsse"
+    },
+    {
+     "de": "die Übernachtung",
+     "en": "overnight stay",
+     "pos": "noun",
+     "ex": "Eine Übernachtung kostet achtzig Euro.",
+     "ex_en": "One night costs eighty euros.",
+     "plural": "die Übernachtungen"
+    },
+    {
+     "de": "die Rückfahrt",
+     "en": "return journey",
+     "pos": "noun",
+     "ex": "Auf der Rückfahrt haben wir im Stau gestanden.",
+     "ex_en": "We got stuck in traffic on the way back.",
+     "plural": "die Rückfahrten"
+    },
+    {
+     "de": "die Landkarte",
+     "en": "map",
+     "pos": "noun",
+     "ex": "Wir suchen das Dorf auf der Landkarte.",
+     "ex_en": "We're looking for the village on the map.",
+     "plural": "die Landkarten"
+    },
+    {
+     "de": "der Marktplatz",
+     "en": "market square",
+     "pos": "noun",
+     "ex": "Treffen wir uns um drei auf dem Marktplatz?",
+     "ex_en": "Shall we meet at three in the market square?",
+     "plural": "die Marktplätze"
+    },
+    {
+     "de": "der Lastwagen",
+     "en": "lorry, truck",
+     "pos": "noun",
+     "ex": "Vor uns fährt ein langsamer Lastwagen.",
+     "ex_en": "There's a slow lorry in front of us.",
+     "plural": "die Lastwagen"
+    },
+    {
+     "de": "der Autofahrer / die Autofahrerin",
+     "en": "car driver",
+     "pos": "noun",
+     "ex": "Der Autofahrer hat die Ampel nicht gesehen.",
+     "ex_en": "The driver didn't see the traffic light.",
+     "plural": "die Autofahrer / die Autofahrerinnen"
+    },
+    {
+     "de": "der Radfahrer / die Radfahrerin",
+     "en": "cyclist",
+     "pos": "noun",
+     "ex": "In dieser Stadt gibt es viele Radfahrer.",
+     "ex_en": "There are a lot of cyclists in this city.",
+     "plural": "die Radfahrer / die Radfahrerinnen"
+    },
+    {
+     "de": "die Kleinstadt",
+     "en": "small town",
+     "pos": "noun",
+     "ex": "Ich bin in einer Kleinstadt aufgewachsen.",
+     "ex_en": "I grew up in a small town.",
+     "plural": "die Kleinstädte"
+    },
+    {
+     "de": "die Internetseite",
+     "en": "web page",
+     "pos": "noun",
+     "ex": "Die Adresse finden Sie auf unserer Internetseite.",
+     "ex_en": "You'll find the address on our web page.",
+     "plural": "die Internetseiten"
+    }
+   ]
+  },
+  {
+   "id": "a2-core-kleine-woerter",
+   "title": "Kleine Wörter und Adverbien",
+   "title_en": "Small words and adverbs",
+   "words": [
+    {
+     "de": "gegen + Akk.",
+     "en": "against; around (time)",
+     "pos": "prep",
+     "ex": "Ich habe nichts gegen deinen Plan.",
+     "ex_en": "I have nothing against your plan."
+    },
+    {
+     "de": "durch + Akk.",
+     "en": "through; by means of",
+     "pos": "prep",
+     "ex": "Wir gehen durch den Park nach Hause.",
+     "ex_en": "We walk home through the park."
+    },
+    {
+     "de": "entlang + Akk.",
+     "en": "along (after the noun)",
+     "pos": "prep",
+     "ex": "Gehen Sie die Straße entlang bis zur Kirche.",
+     "ex_en": "Go along the street as far as the church."
+    },
+    {
+     "de": "pro",
+     "en": "per",
+     "pos": "prep",
+     "ex": "Das Zimmer kostet sechzig Euro pro Nacht.",
+     "ex_en": "The room costs sixty euros per night."
+    },
+    {
+     "de": "sondern",
+     "en": "but (rather), after a negative",
+     "pos": "conj",
+     "ex": "Er kommt nicht aus Polen, sondern aus Tschechien.",
+     "ex_en": "He isn't from Poland but from the Czech Republic."
+    },
+    {
+     "de": "daher",
+     "en": "that's why, therefore; from there",
+     "pos": "adv",
+     "ex": "Es hat stark geregnet, daher sind wir zu Hause geblieben.",
+     "ex_en": "It rained heavily, so we stayed at home."
+    },
+    {
+     "de": "darum",
+     "en": "that's why",
+     "pos": "adv",
+     "ex": "Ich war krank, darum habe ich dich nicht angerufen.",
+     "ex_en": "I was ill, that's why I didn't call you."
+    },
+    {
+     "de": "deswegen",
+     "en": "that's why, for that reason",
+     "pos": "adv",
+     "ex": "Der Bus ist nicht gekommen, deswegen bin ich zu spät.",
+     "ex_en": "The bus didn't come, that's why I'm late."
+    },
+    {
+     "de": "mehrere",
+     "en": "several",
+     "pos": "pron",
+     "ex": "In der Stadt gibt es mehrere Parks.",
+     "ex_en": "There are several parks in the town."
+    },
+    {
+     "de": "viele",
+     "en": "many",
+     "pos": "pron",
+     "ex": "Viele Leute fahren im Sommer ans Meer.",
+     "ex_en": "Many people go to the seaside in summer."
+    },
+    {
+     "de": "wenige",
+     "en": "few",
+     "pos": "pron",
+     "ex": "Nur wenige Gäste sind geblieben.",
+     "ex_en": "Only a few guests stayed."
+    },
+    {
+     "de": "niemals",
+     "en": "never (stronger than nie)",
+     "pos": "adv",
+     "ex": "Das würde ich niemals machen!",
+     "ex_en": "I would never do that!"
+    },
+    {
+     "de": "zuletzt",
+     "en": "last, most recently",
+     "pos": "adv",
+     "ex": "Wann hast du ihn zuletzt gesehen?",
+     "ex_en": "When did you last see him?"
+    },
+    {
+     "de": "mehrmals",
+     "en": "several times",
+     "pos": "adv",
+     "ex": "Ich habe schon mehrmals bei dir angerufen.",
+     "ex_en": "I've already called you several times."
+    },
+    {
+     "de": "diesmal",
+     "en": "this time",
+     "pos": "adv",
+     "ex": "Diesmal fahren wir mit dem Zug.",
+     "ex_en": "This time we're going by train."
+    },
+    {
+     "de": "nochmal",
+     "en": "again, once more",
+     "pos": "adv",
+     "ex": "Kannst du das bitte nochmal sagen?",
+     "ex_en": "Can you say that again, please?"
+    },
+    {
+     "de": "irgendwo",
+     "en": "somewhere",
+     "pos": "adv",
+     "ex": "Meine Brille muss irgendwo im Haus sein.",
+     "ex_en": "My glasses must be somewhere in the house."
+    },
+    {
+     "de": "irgendwann",
+     "en": "at some point",
+     "pos": "adv",
+     "ex": "Irgendwann möchte ich nach Japan reisen.",
+     "ex_en": "I'd like to travel to Japan one day."
+    },
+    {
+     "de": "irgendwie",
+     "en": "somehow",
+     "pos": "adv",
+     "ex": "Irgendwie finde ich den Film langweilig.",
+     "ex_en": "Somehow I find the film boring."
+    },
+    {
+     "de": "woanders",
+     "en": "somewhere else",
+     "pos": "adv",
+     "ex": "Hier ist es zu laut, gehen wir woanders hin.",
+     "ex_en": "It's too loud here, let's go somewhere else."
+    },
+    {
+     "de": "los",
+     "en": "off, away (time to go)",
+     "pos": "adv",
+     "ex": "Wir müssen los, der Zug kommt gleich.",
+     "ex_en": "We have to go, the train is coming soon."
+    },
+    {
+     "de": "hin",
+     "en": "there (towards)",
+     "pos": "adv",
+     "ex": "Das Fest ist toll, geh doch auch hin!",
+     "ex_en": "The party is great, why don't you go too!"
+    },
+    {
+     "de": "hinein",
+     "en": "in, inside (going in)",
+     "pos": "adv",
+     "ex": "Die Tür ist offen, geh einfach hinein.",
+     "ex_en": "The door is open, just go in."
+    },
+    {
+     "de": "hinaus",
+     "en": "out (going out)",
+     "pos": "adv",
+     "ex": "Die Kinder laufen in den Garten hinaus.",
+     "ex_en": "The children run out into the garden."
+    },
+    {
+     "de": "hinauf",
+     "en": "up (going up)",
+     "pos": "adv",
+     "ex": "Der Weg führt den Berg hinauf.",
+     "ex_en": "The path leads up the mountain."
+    },
+    {
+     "de": "hinunter",
+     "en": "down (going down)",
+     "pos": "adv",
+     "ex": "Die Katze springt vom Tisch hinunter.",
+     "ex_en": "The cat jumps down from the table."
+    },
+    {
+     "de": "miteinander",
+     "en": "with each other",
+     "pos": "adv",
+     "ex": "Die beiden sprechen nicht mehr miteinander.",
+     "ex_en": "The two of them aren't talking to each other any more."
+    },
+    {
+     "de": "davon",
+     "en": "of it, from it",
+     "pos": "adv",
+     "ex": "Der Kuchen ist lecker, möchtest du auch etwas davon?",
+     "ex_en": "The cake is delicious, would you like some of it too?"
+    },
+    {
+     "de": "dazu",
+     "en": "to it, with it",
+     "pos": "adv",
+     "ex": "Es gibt Fisch und dazu Kartoffeln.",
+     "ex_en": "There's fish, and potatoes with it."
+    },
+    {
+     "de": "daran",
+     "en": "on it, of it",
+     "pos": "adv",
+     "ex": "Das ist wichtig, denk bitte daran!",
+     "ex_en": "This is important, please remember it!"
+    },
+    {
+     "de": "darüber",
+     "en": "about it; above it",
+     "pos": "adv",
+     "ex": "Wir haben lange darüber gesprochen.",
+     "ex_en": "We talked about it for a long time."
+    },
+    {
+     "de": "darin",
+     "en": "in it",
+     "pos": "adv",
+     "ex": "Der Koffer ist schwer, was ist denn darin?",
+     "ex_en": "The suitcase is heavy, what's in it?"
+    }
+   ]
+  },
+  {
+   "id": "a2-core-adjektive",
+   "title": "Häufige Adjektive",
+   "title_en": "Common adjectives",
+   "words": [
+    {
+     "de": "erfolgreich",
+     "en": "successful",
+     "pos": "adj",
+     "ex": "Ihr Geschäft ist sehr erfolgreich.",
+     "ex_en": "Her business is very successful."
+    },
+    {
+     "de": "beschäftigt",
+     "en": "busy",
+     "pos": "adj",
+     "ex": "Tut mir leid, ich bin gerade sehr beschäftigt.",
+     "ex_en": "Sorry, I'm very busy at the moment."
+    },
+    {
+     "de": "berufstätig",
+     "en": "working, employed",
+     "pos": "adj",
+     "ex": "Beide Eltern sind berufstätig.",
+     "ex_en": "Both parents work."
+    },
+    {
+     "de": "unmöglich",
+     "en": "impossible",
+     "pos": "adj",
+     "ex": "Bis morgen ist das leider unmöglich.",
+     "ex_en": "Unfortunately that's impossible by tomorrow."
+    },
+    {
+     "de": "unsicher",
+     "en": "unsure; unsafe",
+     "pos": "adj",
+     "ex": "Ich bin mir bei dieser Antwort unsicher.",
+     "ex_en": "I'm not sure about this answer."
+    },
+    {
+     "de": "unbekannt",
+     "en": "unknown",
+     "pos": "adj",
+     "ex": "Der Name ist mir unbekannt.",
+     "ex_en": "I don't know that name."
+    },
+    {
+     "de": "unzufrieden",
+     "en": "dissatisfied",
+     "pos": "adj",
+     "ex": "Der Kunde war mit dem Service unzufrieden.",
+     "ex_en": "The customer was dissatisfied with the service."
+    },
+    {
+     "de": "unfreundlich",
+     "en": "unfriendly",
+     "pos": "adj",
+     "ex": "Der Mann an der Kasse war sehr unfreundlich.",
+     "ex_en": "The man at the till was very unfriendly."
+    },
+    {
+     "de": "unangenehm",
+     "en": "unpleasant",
+     "pos": "adj",
+     "ex": "Das Gespräch war mir sehr unangenehm.",
+     "ex_en": "I found the conversation very unpleasant."
+    },
+    {
+     "de": "unglücklich",
+     "en": "unhappy",
+     "pos": "adj",
+     "ex": "Sie war in ihrem alten Job unglücklich.",
+     "ex_en": "She was unhappy in her old job."
+    },
+    {
+     "de": "geduldig",
+     "en": "patient",
+     "pos": "adj",
+     "ex": "Unsere Lehrerin ist sehr geduldig mit uns.",
+     "ex_en": "Our teacher is very patient with us."
+    },
+    {
+     "de": "fröhlich",
+     "en": "cheerful",
+     "pos": "adj",
+     "ex": "Sie ist immer fröhlich und lacht viel.",
+     "ex_en": "She's always cheerful and laughs a lot."
+    },
+    {
+     "de": "ängstlich",
+     "en": "anxious, fearful",
+     "pos": "adj",
+     "ex": "Der kleine Hund ist sehr ängstlich.",
+     "ex_en": "The little dog is very nervous."
+    },
+    {
+     "de": "aufgeregt",
+     "en": "excited; nervous",
+     "pos": "adj",
+     "ex": "Vor der Prüfung war ich sehr aufgeregt.",
+     "ex_en": "I was very nervous before the exam."
+    },
+    {
+     "de": "ärgerlich",
+     "en": "annoying; annoyed",
+     "pos": "adj",
+     "ex": "Es ist ärgerlich, dass der Zug schon wieder zu spät ist.",
+     "ex_en": "It's annoying that the train is late again."
+    },
+    {
+     "de": "erkältet",
+     "en": "having a cold",
+     "pos": "adj",
+     "ex": "Ich bin erkältet und bleibe heute im Bett.",
+     "ex_en": "I have a cold and I'm staying in bed today."
+    },
+    {
+     "de": "wertvoll",
+     "en": "valuable",
+     "pos": "adj",
+     "ex": "Dieser Ring ist sehr wertvoll.",
+     "ex_en": "This ring is very valuable."
+    },
+    {
+     "de": "nahe",
+     "en": "near, close",
+     "pos": "adj",
+     "ex": "Der Bahnhof ist ganz nahe.",
+     "ex_en": "The station is very close."
+    },
+    {
+     "de": "nördlich",
+     "en": "northern, to the north",
+     "pos": "adj",
+     "ex": "Hamburg liegt nördlich von Hannover.",
+     "ex_en": "Hamburg is north of Hanover."
+    },
+    {
+     "de": "südlich",
+     "en": "southern, to the south",
+     "pos": "adj",
+     "ex": "München liegt im südlichen Teil von Deutschland.",
+     "ex_en": "Munich is in the southern part of Germany."
+    },
+    {
+     "de": "östlich",
+     "en": "eastern, to the east",
+     "pos": "adj",
+     "ex": "Das Dorf liegt östlich von hier.",
+     "ex_en": "The village is to the east of here."
+    },
+    {
+     "de": "westlich",
+     "en": "western, to the west",
+     "pos": "adj",
+     "ex": "Köln liegt westlich von Frankfurt.",
+     "ex_en": "Cologne is west of Frankfurt."
+    },
+    {
+     "de": "wöchentlich",
+     "en": "weekly",
+     "pos": "adj",
+     "ex": "Der Kurs findet wöchentlich statt.",
+     "ex_en": "The course takes place weekly."
+    },
+    {
+     "de": "einzig",
+     "en": "only, single",
+     "pos": "adj",
+     "ex": "Das war meine einzige Chance.",
+     "ex_en": "That was my only chance."
+    },
+    {
+     "de": "körperlich",
+     "en": "physical",
+     "pos": "adj",
+     "ex": "Seine Arbeit ist körperlich sehr anstrengend.",
+     "ex_en": "His work is physically very tiring."
+    }
+   ]
+  }
+ ]
+}

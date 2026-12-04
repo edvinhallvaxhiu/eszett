@@ -1,0 +1,1336 @@
+{
+ "id": "c1-09",
+ "level": "C1",
+ "title": "Kunst und Kreativität",
+ "title_en": "Art and creativity",
+ "can_do": [
+  "Understand demanding feature articles and reviews about art, literature and the art market, including implicit criticism and irony",
+  "Describe appearances and behaviour vividly with irreale Vergleichssätze (als ob, als wenn, als + verb)",
+  "Express concession and unreal consequence elegantly with so … auch, wie … auch and zu …, als dass",
+  "Present and defend a funding proposal for a cultural project and negotiate its conditions",
+  "Write a well-structured argumentative text on public arts funding that weighs different positions"
+ ],
+ "words": [
+  {
+   "de": "die Kulturförderung",
+   "en": "public funding of the arts",
+   "pos": "noun",
+   "ex": "Die Kulturförderung ist in Deutschland vor allem Aufgabe der Länder und Kommunen.",
+   "ex_en": "In Germany, arts funding is mainly the responsibility of the federal states and municipalities.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die öffentliche Hand",
+   "en": "the public sector, the state as funder (formal)",
+   "pos": "phrase",
+   "ex": "Ohne Gelder der öffentlichen Hand müssten viele Theater schließen.",
+   "ex_en": "Without money from the public sector, many theatres would have to close."
+  },
+  {
+   "de": "der Etat",
+   "en": "budget (formal; ≈ der Haushalt, but usually for one institution or area)",
+   "pos": "noun",
+   "ex": "Der Etat des Stadttheaters wurde um zehn Prozent gekürzt.",
+   "ex_en": "The municipal theatre's budget was cut by ten per cent.",
+   "plural": "die Etats"
+  },
+  {
+   "de": "den Rotstift ansetzen (bei + Dat.)",
+   "en": "to make cuts (lit. to apply the red pencil); separable",
+   "pos": "phrase",
+   "ex": "Wenn gespart werden muss, setzt die Politik den Rotstift zuerst bei der Kultur an.",
+   "ex_en": "When savings have to be made, politicians cut culture first."
+  },
+  {
+   "de": "das Mäzenatentum",
+   "en": "patronage of the arts by private individuals",
+   "pos": "noun",
+   "ex": "Das Mäzenatentum hat in den USA eine viel längere Tradition als in Deutschland.",
+   "ex_en": "Private patronage of the arts has a much longer tradition in the USA than in Germany.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Mäzen / die Mäzenin",
+   "en": "patron of the arts (gives money without expecting anything in return; ≠ der Sponsor, who expects publicity)",
+   "pos": "noun",
+   "ex": "Ein anonymer Mäzen hat die Restaurierung der Orgel bezahlt.",
+   "ex_en": "An anonymous patron paid for the restoration of the organ.",
+   "plural": "die Mäzene / die Mäzeninnen"
+  },
+  {
+   "de": "die Auftragsarbeit",
+   "en": "commissioned work",
+   "pos": "noun",
+   "ex": "Viele Werke der Renaissance waren Auftragsarbeiten für Kirche und Adel.",
+   "ex_en": "Many Renaissance works were commissioned by the church and the nobility.",
+   "plural": "die Auftragsarbeiten"
+  },
+  {
+   "de": "etwas in Auftrag geben",
+   "en": "to commission something",
+   "pos": "phrase",
+   "ex": "Die Stadt hat für den neuen Platz eine Skulptur in Auftrag gegeben.",
+   "ex_en": "The city has commissioned a sculpture for the new square."
+  },
+  {
+   "de": "der Kunstbetrieb",
+   "en": "the art world, the arts establishment (often slightly critical)",
+   "pos": "noun",
+   "ex": "Sie hat sich nie um die Regeln des Kunstbetriebs gekümmert.",
+   "ex_en": "She never cared about the rules of the art world.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Kunstmarkt",
+   "en": "art market",
+   "pos": "noun",
+   "ex": "Auf dem Kunstmarkt entscheiden oft wenige Sammler über den Wert eines Werks.",
+   "ex_en": "On the art market, a few collectors often decide what a work is worth.",
+   "plural": "die Kunstmärkte"
+  },
+  {
+   "de": "der Sammler / die Sammlerin",
+   "en": "collector",
+   "pos": "noun",
+   "ex": "Die Sammlerin leiht ihre Bilder regelmäßig an Museen aus.",
+   "ex_en": "The collector regularly lends her paintings to museums.",
+   "plural": "die Sammler / die Sammlerinnen"
+  },
+  {
+   "de": "die Versteigerung",
+   "en": "auction (≈ die Auktion)",
+   "pos": "noun",
+   "ex": "Bei der Versteigerung wurde ein neuer Rekordpreis erzielt.",
+   "ex_en": "A new record price was achieved at the auction.",
+   "plural": "die Versteigerungen"
+  },
+  {
+   "de": "unter den Hammer kommen",
+   "en": "to be auctioned off (idiom)",
+   "pos": "phrase",
+   "ex": "Der Nachlass des Malers kommt nächste Woche unter den Hammer.",
+   "ex_en": "The painter's estate goes under the hammer next week."
+  },
+  {
+   "de": "die Wertanlage",
+   "en": "investment, store of value",
+   "pos": "noun",
+   "ex": "Für manche Käufer ist ein Gemälde vor allem eine Wertanlage.",
+   "ex_en": "For some buyers a painting is above all an investment.",
+   "plural": "die Wertanlagen"
+  },
+  {
+   "de": "der Nachlass",
+   "en": "estate (of someone who has died), papers and works left behind",
+   "pos": "noun",
+   "ex": "Im Nachlass der Autorin fand man zwei unveröffentlichte Romane.",
+   "ex_en": "Two unpublished novels were found among the author's papers.",
+   "plural": "die Nachlässe"
+  },
+  {
+   "de": "die Leihgabe",
+   "en": "loan (of an artwork to a museum)",
+   "pos": "noun",
+   "ex": "Das berühmteste Bild der Ausstellung ist eine Leihgabe aus Madrid.",
+   "ex_en": "The most famous picture in the exhibition is on loan from Madrid.",
+   "plural": "die Leihgaben"
+  },
+  {
+   "de": "kuratieren",
+   "en": "to curate",
+   "pos": "verb",
+   "ex": "Die Ausstellung wurde von einem jungen Kollektiv kuratiert.",
+   "ex_en": "The exhibition was curated by a young collective.",
+   "forms": "kuratiert, kuratierte, hat kuratiert"
+  },
+  {
+   "de": "die Vernissage",
+   "en": "private view, opening of an exhibition",
+   "pos": "noun",
+   "ex": "Zur Vernissage kamen mehr Gäste als erwartet.",
+   "ex_en": "More guests came to the opening than expected.",
+   "plural": "die Vernissagen"
+  },
+  {
+   "de": "das Gesamtwerk",
+   "en": "complete works, oeuvre",
+   "pos": "noun",
+   "ex": "Das Frühwerk nimmt im Gesamtwerk des Komponisten eine Sonderstellung ein.",
+   "ex_en": "The early work occupies a special place in the composer's oeuvre.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Schaffensprozess",
+   "en": "creative process",
+   "pos": "noun",
+   "ex": "Über ihren Schaffensprozess spricht die Autorin nur ungern.",
+   "ex_en": "The author is reluctant to talk about her creative process.",
+   "plural": "die Schaffensprozesse"
+  },
+  {
+   "de": "die Schaffenskrise",
+   "en": "creative block, creative crisis",
+   "pos": "noun",
+   "ex": "Nach dem Welterfolg geriet der Regisseur in eine tiefe Schaffenskrise.",
+   "ex_en": "After his worldwide success, the director fell into a deep creative crisis.",
+   "plural": "die Schaffenskrisen"
+  },
+  {
+   "de": "schöpferisch",
+   "en": "creative (more elevated than kreativ; refers to the power to create something new)",
+   "pos": "adj",
+   "ex": "Langeweile kann eine schöpferische Kraft entfalten.",
+   "ex_en": "Boredom can unleash a creative force."
+  },
+  {
+   "de": "der Geistesblitz",
+   "en": "flash of inspiration, brainwave",
+   "pos": "noun",
+   "ex": "Die Idee zum Roman kam ihr als Geistesblitz unter der Dusche.",
+   "ex_en": "The idea for the novel came to her as a brainwave in the shower.",
+   "plural": "die Geistesblitze"
+  },
+  {
+   "de": "die Eingebung",
+   "en": "(sudden) inspiration, intuition (≈ die Inspiration, but more spontaneous, almost mystical)",
+   "pos": "noun",
+   "ex": "Einer plötzlichen Eingebung folgend, strich er das ganze Kapitel.",
+   "ex_en": "Following a sudden inspiration, he deleted the whole chapter.",
+   "plural": "die Eingebungen"
+  },
+  {
+   "de": "von der Muse geküsst werden",
+   "en": "to be inspired (lit. kissed by the Muse; often ironic)",
+   "pos": "phrase",
+   "ex": "Ich warte nicht darauf, von der Muse geküsst zu werden – ich setze mich jeden Morgen an den Schreibtisch.",
+   "ex_en": "I don't wait to be kissed by the Muse – I sit down at my desk every morning."
+  },
+  {
+   "de": "sich inspirieren lassen von + Dat.",
+   "en": "to draw inspiration from",
+   "pos": "verb",
+   "ex": "Für ihre Serie hat sie sich von alten Familienfotos inspirieren lassen.",
+   "ex_en": "For her series she drew inspiration from old family photos.",
+   "forms": "lässt sich inspirieren, ließ sich inspirieren, hat sich inspirieren lassen"
+  },
+  {
+   "de": "die Vorlage",
+   "en": "model, source, template (that a work is based on)",
+   "pos": "noun",
+   "ex": "Der Film hält sich eng an die literarische Vorlage.",
+   "ex_en": "The film sticks closely to the literary source.",
+   "plural": "die Vorlagen"
+  },
+  {
+   "de": "zur Geltung kommen",
+   "en": "to show to advantage, to come into its own",
+   "pos": "phrase",
+   "ex": "In dem hellen Raum kommen die Farben erst richtig zur Geltung.",
+   "ex_en": "The colours only really come into their own in the bright room."
+  },
+  {
+   "de": "Anklang finden (bei + Dat.)",
+   "en": "to meet with approval, to go down well",
+   "pos": "phrase",
+   "ex": "Das Experiment fand beim jungen Publikum großen Anklang.",
+   "ex_en": "The experiment went down very well with the young audience."
+  },
+  {
+   "de": "auf Resonanz stoßen",
+   "en": "to meet with a response (große/geringe Resonanz)",
+   "pos": "phrase",
+   "ex": "Der Aufruf stieß in der Kulturszene auf breite Resonanz.",
+   "ex_en": "The appeal met with a broad response in the arts scene."
+  },
+  {
+   "de": "die Rezension",
+   "en": "review (of a book, film, play)",
+   "pos": "noun",
+   "ex": "Die Rezension in der Wochenzeitung war ausgesprochen wohlwollend.",
+   "ex_en": "The review in the weekly paper was extremely favourable.",
+   "plural": "die Rezensionen"
+  },
+  {
+   "de": "der Verriss",
+   "en": "scathing review, hatchet job",
+   "pos": "noun",
+   "ex": "Nach dem Verriss im Feuilleton blieben die Zuschauer aus.",
+   "ex_en": "After the hatchet job in the arts pages, audiences stayed away.",
+   "plural": "die Verrisse"
+  },
+  {
+   "de": "verreißen",
+   "en": "to pan, to tear to pieces (a work, in a review)",
+   "pos": "verb",
+   "ex": "Die Kritiker haben die Inszenierung einhellig verrissen.",
+   "ex_en": "The critics unanimously panned the production.",
+   "forms": "verreißt, verriss, hat verrissen"
+  },
+  {
+   "de": "das Feuilleton",
+   "en": "the arts and culture section of a newspaper; also: its style",
+   "pos": "noun",
+   "ex": "Im Feuilleton wird seit Wochen über den Roman gestritten.",
+   "ex_en": "The novel has been debated in the arts pages for weeks.",
+   "plural": "die Feuilletons"
+  },
+  {
+   "de": "wohlwollend",
+   "en": "benevolent, favourable",
+   "pos": "adj",
+   "ex": "Der Roman wurde von der Kritik wohlwollend aufgenommen.",
+   "ex_en": "The novel was received favourably by the critics."
+  },
+  {
+   "de": "polarisieren",
+   "en": "to polarise, to divide opinion",
+   "pos": "verb",
+   "ex": "Kaum ein Künstler polarisiert so stark wie er.",
+   "ex_en": "Hardly any artist divides opinion as much as he does.",
+   "forms": "polarisiert, polarisierte, hat polarisiert"
+  },
+  {
+   "de": "verstörend",
+   "en": "disturbing, unsettling",
+   "pos": "adj",
+   "ex": "Die Bilder sind verstörend, aber man kann sich ihnen kaum entziehen.",
+   "ex_en": "The pictures are disturbing, but you can hardly escape their pull."
+  },
+  {
+   "de": "sich entziehen + Dat.",
+   "en": "to elude, to escape (sich einer Deutung / Kontrolle entziehen)",
+   "pos": "verb",
+   "ex": "Sein Werk entzieht sich jeder eindeutigen Interpretation.",
+   "ex_en": "His work eludes any clear-cut interpretation.",
+   "forms": "entzieht sich, entzog sich, hat sich entzogen"
+  },
+  {
+   "de": "die Lesart",
+   "en": "reading, interpretation (of a text or work)",
+   "pos": "noun",
+   "ex": "Es gibt mindestens zwei Lesarten dieses Gedichts.",
+   "ex_en": "There are at least two readings of this poem.",
+   "plural": "die Lesarten"
+  },
+  {
+   "de": "vieldeutig",
+   "en": "ambiguous, open to many interpretations (positive; ≠ zweideutig = suggestive, double-edged)",
+   "pos": "adj",
+   "ex": "Das Ende des Films ist bewusst vieldeutig gehalten.",
+   "ex_en": "The ending of the film is deliberately kept open to interpretation."
+  },
+  {
+   "de": "die Deutungshoheit",
+   "en": "authority to define what something means, interpretive sovereignty",
+   "pos": "noun",
+   "ex": "Wer hat die Deutungshoheit darüber, was gute Kunst ist?",
+   "ex_en": "Who has the authority to decide what good art is?",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Tabubruch",
+   "en": "breaking of a taboo",
+   "pos": "noun",
+   "ex": "Was damals als Tabubruch galt, ist heute längst Mainstream.",
+   "ex_en": "What was then regarded as breaking a taboo has long since become mainstream.",
+   "plural": "die Tabubrüche"
+  },
+  {
+   "de": "die Kunstfreiheit",
+   "en": "artistic freedom (protected by Art. 5 of the Grundgesetz)",
+   "pos": "noun",
+   "ex": "Die Kunstfreiheit schützt auch Werke, die provozieren.",
+   "ex_en": "Artistic freedom also protects works that provoke.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "zweckfrei",
+   "en": "free of any purpose, for its own sake",
+   "pos": "adj",
+   "ex": "Kunst muss zweckfrei sein dürfen.",
+   "ex_en": "Art must be allowed to exist for its own sake."
+  },
+  {
+   "de": "der Selbstzweck",
+   "en": "end in itself",
+   "pos": "noun",
+   "ex": "Die Provokation darf nicht zum Selbstzweck werden.",
+   "ex_en": "Provocation must not become an end in itself.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Hochkultur",
+   "en": "high culture (as opposed to die Populärkultur)",
+   "pos": "noun",
+   "ex": "Die Grenze zwischen Hochkultur und Populärkultur verschwimmt zunehmend.",
+   "ex_en": "The boundary between high and popular culture is becoming increasingly blurred.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die freie Szene",
+   "en": "the independent arts scene (artists and groups outside state institutions)",
+   "pos": "phrase",
+   "ex": "Die freie Szene arbeitet oft unter prekären Bedingungen.",
+   "ex_en": "The independent arts scene often works under precarious conditions."
+  },
+  {
+   "de": "prekär",
+   "en": "precarious (esp. of jobs and incomes)",
+   "pos": "adj",
+   "ex": "Viele Schauspieler leben in prekären Verhältnissen.",
+   "ex_en": "Many actors live in precarious circumstances."
+  },
+  {
+   "de": "brotlose Kunst",
+   "en": "an unprofitable occupation (idiom; lit. breadless art)",
+   "pos": "phrase",
+   "ex": "Lyrik zu schreiben ist eine brotlose Kunst, sagen ihre Eltern.",
+   "ex_en": "Writing poetry doesn't pay, her parents say."
+  },
+  {
+   "de": "am Hungertuch nagen",
+   "en": "to be on the breadline (idiom)",
+   "pos": "phrase",
+   "ex": "Das Klischee vom Künstler, der am Hungertuch nagt, ist leider oft wahr.",
+   "ex_en": "The cliché of the starving artist is unfortunately often true."
+  },
+  {
+   "de": "sich über Wasser halten (mit + Dat.)",
+   "en": "to keep one's head above water",
+   "pos": "phrase",
+   "ex": "Er hält sich mit Gelegenheitsjobs über Wasser.",
+   "ex_en": "He keeps his head above water with odd jobs."
+  },
+  {
+   "de": "sich einen Namen machen (als + Nom.)",
+   "en": "to make a name for oneself",
+   "pos": "phrase",
+   "ex": "Sie hat sich zunächst als Illustratorin einen Namen gemacht.",
+   "ex_en": "She first made a name for herself as an illustrator."
+  },
+  {
+   "de": "den Durchbruch schaffen",
+   "en": "to make one's breakthrough",
+   "pos": "phrase",
+   "ex": "Mit seinem dritten Album schaffte der Sänger endlich den Durchbruch.",
+   "ex_en": "With his third album the singer finally made his breakthrough."
+  },
+  {
+   "de": "das Ausnahmetalent",
+   "en": "exceptional talent (a person)",
+   "pos": "noun",
+   "ex": "Schon mit zwölf galt die Pianistin als Ausnahmetalent.",
+   "ex_en": "By the age of twelve the pianist was considered an exceptional talent.",
+   "plural": "die Ausnahmetalente"
+  },
+  {
+   "de": "das Urheberrecht",
+   "en": "copyright",
+   "pos": "noun",
+   "ex": "Das Urheberrecht erlischt in Deutschland 70 Jahre nach dem Tod des Urhebers.",
+   "ex_en": "In Germany copyright expires 70 years after the author's death.",
+   "plural": "die Urheberrechte"
+  },
+  {
+   "de": "das Plagiat",
+   "en": "plagiarism; a plagiarised work",
+   "pos": "noun",
+   "ex": "Der Vorwurf, das Lied sei ein Plagiat, wurde vor Gericht widerlegt.",
+   "ex_en": "The accusation that the song was plagiarised was refuted in court.",
+   "plural": "die Plagiate"
+  },
+  {
+   "de": "der Kitsch",
+   "en": "kitsch",
+   "pos": "noun",
+   "ex": "Zwischen Kunst und Kitsch liegt manchmal nur ein schmaler Grat.",
+   "ex_en": "There is sometimes only a fine line between art and kitsch.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "salonfähig",
+   "en": "socially acceptable, respectable (lit. fit for the salon)",
+   "pos": "adj",
+   "ex": "Street-Art ist inzwischen salonfähig geworden.",
+   "ex_en": "Street art has now become respectable."
+  },
+  {
+   "de": "der Zeitgeist",
+   "en": "spirit of the age, zeitgeist",
+   "pos": "noun",
+   "ex": "Der Roman hat den Zeitgeist der Neunzigerjahre genau getroffen.",
+   "ex_en": "The novel exactly captured the spirit of the nineties.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "Das ist Geschmackssache.",
+   "en": "That's a matter of taste.",
+   "pos": "phrase",
+   "ex": "Ob man die Fassade schön findet, ist Geschmackssache.",
+   "ex_en": "Whether you find the façade beautiful is a matter of taste."
+  },
+  {
+   "de": "über etwas lässt sich streiten",
+   "en": "that's debatable, opinions differ on that",
+   "pos": "phrase",
+   "ex": "Über den künstlerischen Wert der Installation lässt sich streiten.",
+   "ex_en": "The artistic merit of the installation is debatable."
+  },
+  {
+   "de": "bahnbrechend / wegweisend",
+   "en": "groundbreaking / pioneering, pointing the way (wegweisend: sets the direction for others)",
+   "pos": "adj",
+   "ex": "Ihre frühen Videoarbeiten gelten heute als wegweisend.",
+   "ex_en": "Her early video works are now regarded as pioneering."
+  },
+  {
+   "de": "würdigen",
+   "en": "to honour, to appreciate (formally), to give due recognition to",
+   "pos": "verb",
+   "ex": "Das Museum würdigt das Lebenswerk der Fotografin mit einer großen Retrospektive.",
+   "ex_en": "The museum is honouring the photographer's life's work with a major retrospective.",
+   "forms": "würdigt, würdigte, hat gewürdigt"
+  },
+  {
+   "de": "die Retrospektive",
+   "en": "retrospective (exhibition)",
+   "pos": "noun",
+   "ex": "Die Retrospektive zeigt Arbeiten aus sechs Jahrzehnten.",
+   "ex_en": "The retrospective shows works from six decades.",
+   "plural": "die Retrospektiven"
+  },
+  {
+   "de": "ein Schattendasein führen",
+   "en": "to lead a shadowy existence, to be overlooked",
+   "pos": "phrase",
+   "ex": "Die Zeichnung führte lange ein Schattendasein im Depot des Museums.",
+   "ex_en": "The drawing spent a long time forgotten in the museum's storeroom."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "irreale-vergleichssaetze-c1",
+   "title": "Irreale Vergleichssätze: als ob, als wenn, als + Verb",
+   "explain": "**Irreale Vergleichssätze** compare something real with something that is *not* (or probably not) the case: *He talks as if he were an expert* – but he isn't. German marks this unreality with the **subjunctive** (Konjunktiv II, in formal writing also Konjunktiv I).\n\n| Type | word order | example |\n|---|---|---|\n| **als ob** + … verb last | subordinate clause | *Er tut so, **als ob** er alles **wüsste**.* |\n| **als wenn** + … verb last | the same, a little more colloquial | *Er tut so, **als wenn** er alles **wüsste**.* |\n| **als** + verb **directly after** | verb in position 2 of the clause | *Er tut so, **als wüsste** er alles.* |\n\n**Time: simultaneous or earlier?**\n\n| relation to the main clause | Konjunktiv II | Konjunktiv I (formal written) |\n|---|---|---|\n| at the same time | *als **wäre** er krank / als **würde** er nichts **hören*** | *als **sei** er krank* |\n| before (completed) | *als **hätte** er nichts **bemerkt** / als **wäre** er nie **weg gewesen*** | *als **habe** er nichts bemerkt* |\n| passive, before | *als **wäre** es gestern **gemalt worden*** | *als **sei** es gestern gemalt worden* |\n\n**Examples**\n- *Die Kuratorin lächelte, **als wäre** nichts geschehen.* – The curator smiled as if nothing had happened.\n- *Er spricht über den Roman, **als ob** er ihn selbst geschrieben **hätte**.* – He talks about the novel as if he had written it himself.\n- ***Als ob** ich das nicht selbst **wüsste**!* – As if I didn't know that myself! (an independent exclamation: irritation)\n\n**Building it step by step**\n1. Main clause with a verb of appearance or behaviour: *so tun, aussehen, wirken, klingen, sich verhalten, scheinen, es ist mir, …* – often with **so** as a signpost: *Er tut **so**, als …*\n2. Decide: same time or earlier? → *wäre/hätte/würde + Inf.* or *hätte/wäre + Partizip II*.\n3. Choose the conjunction: *als ob/als wenn* → verb at the end; *als* alone → the conjugated verb moves **right behind *als***: *als **hätte** er nichts bemerkt*.\n\n**Register.** *als* + verb is the most elegant and the most frequent in writing. *als ob* is neutral, *als wenn* slightly more colloquial, *wie wenn* is regional/spoken. In journalism and academic prose you'll often find Konjunktiv I (*als sei, als habe*); in speech Konjunktiv II and *würde* + infinitive dominate. In casual speech many Germans even use the indicative (*Er tut so, als ob er krank ist*) – you'll hear it, but don't write it in an exam: it blurs the unreality.\n\n**Fine distinctions B2 learners still get wrong**\n1. **Word order after *als*.** *als er hätte nichts bemerkt* ✗ – after *als* (without *ob/wenn*) the finite verb comes **immediately**: *als **hätte** er nichts bemerkt*. And never combine both: *als ob hätte er* ✗.\n2. **Time.** *Er tut so, als ob er krank wäre* (now) ≠ *als ob er krank gewesen wäre* (earlier). Don't use *würde* for the past: *als würde er nichts bemerkt haben* is clumsy.\n3. ***Es sieht so aus, als ob …*** can also express a **real** probability (*Es sieht so aus, als ob es gleich regnet/regnen würde*). Here the indicative is acceptable even in neutral style – the unreality is not the point. With *so tun, als ob* (pretending) the subjunctive is the rule.\n4. English *like* is not a conjunction here: *Er tut wie ein Experte* ✗ → *Er tut so, als wäre er ein Experte* or *Er gibt sich wie ein Experte*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Er tut so, ___ er das Bild verstanden hätte.",
+     "answers": [
+      "als ob",
+      "als wenn"
+     ],
+     "en": "He acts as if he had understood the picture.",
+     "hint": "two words; verb at the end"
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie redet über moderne Kunst, als ___ sie Expertin. (sein)",
+     "answers": [
+      "wäre",
+      "sei"
+     ],
+     "en": "She talks about modern art as if she were an expert."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Er sah aus, als er hätte tagelang nicht geschlafen.",
+      "Er sah aus, als hätte er tagelang nicht geschlafen.",
+      "Er sah aus, als ob hätte er tagelang nicht geschlafen."
+     ],
+     "answer": 1,
+     "explain": "After *als* alone, the finite verb comes immediately: *als **hätte** er …*. With *als ob*, it goes to the end: *als ob er … geschlafen hätte*. Never mix the two."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er spricht über den Roman, als ob er ihn selbst ___ ___.",
+     "answers": [
+      "geschrieben | hätte"
+     ],
+     "en": "He talks about the novel as if he had written it himself.",
+     "hint": "earlier than the main clause"
+    },
+    {
+     "type": "choice",
+     "prompt": "*Er tut so, als ob er krank ist.* In a C1 essay, this sentence …",
+     "options": [
+      "is perfect: the indicative is the standard form here.",
+      "is too colloquial: write *als ob er krank wäre* or *als sei er krank*.",
+      "is wrong because *als ob* always needs *würde*."
+     ],
+     "answer": 1,
+     "explain": "With *so tun, als ob* (pretending) the unreality should be marked by the subjunctive in writing. The indicative is common in casual speech only."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ich das nicht selbst wüsste!",
+     "answers": [
+      "Als ob",
+      "Als wenn"
+     ],
+     "en": "As if I didn't know that myself!",
+     "hint": "an exclamation of irritation"
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with *als* + verb: Die Kuratorin lächelte, als ob nichts geschehen wäre.",
+     "answers": [
+      "Die Kuratorin lächelte, als wäre nichts geschehen.",
+      "Die Kuratorin lächelte, als sei nichts geschehen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join the sentences with *als* + verb (same time): Der Maler tut so. Er hört die Kritik nicht. (but he does hear it)",
+     "answers": [
+      "Der Maler tut so, als hörte er die Kritik nicht.",
+      "Der Maler tut so, als würde er die Kritik nicht hören.",
+      "Der Maler tut so, als höre er die Kritik nicht."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Sie",
+      "tat",
+      "so",
+      ",",
+      "als",
+      "hätte",
+      "sie",
+      "nichts",
+      "bemerkt",
+      "."
+     ],
+     "answers": [
+      "Sie tat so, als hätte sie nichts bemerkt.",
+      "Sie tat so, als hätte sie nichts bemerkt"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with *als* + verb (passive, earlier): Das Gemälde sieht aus, als ob es erst gestern gemalt worden wäre.",
+     "answers": [
+      "Das Gemälde sieht aus, als wäre es erst gestern gemalt worden.",
+      "Das Gemälde sieht aus, als sei es erst gestern gemalt worden."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "A newspaper review. Which version is the most typical of formal written style?",
+     "options": [
+      "Der Regisseur inszeniert das Stück, als wäre seit 1890 nichts passiert.",
+      "Der Regisseur inszeniert das Stück, als sei seit 1890 nichts geschehen.",
+      "Der Regisseur inszeniert das Stück, wie wenn seit 1890 nichts passiert wäre."
+     ],
+     "answer": 1,
+     "explain": "All three are understandable, but Konjunktiv I (*als sei*) plus the more formal *geschehen* is the classic Feuilleton register; *wie wenn* is colloquial."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Es sieht so aus, als ob das Museum bald schließen muss.* Is the indicative acceptable here?",
+     "options": [
+      "Yes: *es sieht so aus, als ob* can express a real probability, not a pretence.",
+      "No: *als ob* always needs Konjunktiv II.",
+      "No: it must be *als ob … müssen wird*."
+     ],
+     "answer": 0,
+     "explain": "When the speaker thinks it is *likely* true, the indicative (or *müsste*) is fine. With *so tun, als ob* the content is false, so the subjunctive is required."
+    },
+    {
+     "type": "order",
+     "words": [
+      "Das",
+      "Ende",
+      "klingt",
+      ",",
+      "als",
+      "wäre",
+      "der",
+      "Autorin",
+      "die",
+      "Zeit",
+      "ausgegangen",
+      "."
+     ],
+     "answers": [
+      "Das Ende klingt, als wäre der Autorin die Zeit ausgegangen.",
+      "Das Ende klingt, als wäre der Autorin die Zeit ausgegangen"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "He acts as if he were a misunderstood genius.",
+     "answers": [
+      "Er tut so, als wäre er ein verkanntes Genie.",
+      "Er tut so, als ob er ein verkanntes Genie wäre.",
+      "Er tut so, als wenn er ein verkanntes Genie wäre.",
+      "Er tut so, als sei er ein verkanntes Genie.",
+      "Er tut, als wäre er ein verkanntes Genie.",
+      "Er tut, als ob er ein verkanntes Genie wäre.",
+      "Er gibt sich, als wäre er ein verkanntes Genie."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The critic wrote as if he had not seen the play at all.",
+     "answers": [
+      "Der Kritiker schrieb, als hätte er das Stück gar nicht gesehen.",
+      "Der Kritiker schrieb, als ob er das Stück gar nicht gesehen hätte.",
+      "Der Kritiker schrieb, als wenn er das Stück gar nicht gesehen hätte.",
+      "Der Kritiker schrieb, als habe er das Stück gar nicht gesehen.",
+      "Der Kritiker schrieb, als hätte er das Stück überhaupt nicht gesehen.",
+      "Der Kritiker schrieb, als ob er das Stück überhaupt nicht gesehen hätte.",
+      "Der Kritiker hat geschrieben, als hätte er das Stück gar nicht gesehen.",
+      "Der Kritiker hat geschrieben, als ob er das Stück gar nicht gesehen hätte."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with *als* + verb: Er tut so, als ob er den Entschluss nie bereut hätte.",
+     "answers": [
+      "Er tut so, als hätte er den Entschluss nie bereut."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie sprach über die Zäsur, als ___ sie erst gestern gewesen.",
+     "answers": [
+      "wäre",
+      "sei"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with *als ob*: Das Schicksal des Theaters wirkt, als wäre es längst besiegelt.",
+     "answers": [
+      "Das Schicksal des Theaters wirkt, als ob es längst besiegelt wäre."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Der Kurator spricht über die Ausstellung, als ob er sie selbst organisiert hat, dabei war er kaum beteiligt.",
+     "answers": [
+      "Der Kurator spricht über die Ausstellung, als ob er sie selbst organisiert hätte, dabei war er kaum beteiligt.",
+      "Der Kurator spricht über die Ausstellung, als hätte er sie selbst organisiert, dabei war er kaum beteiligt.",
+      "Der Kurator spricht über die Ausstellung, als wenn er sie selbst organisiert hätte, dabei war er kaum beteiligt.",
+      "Der Kurator spricht über die Ausstellung, als habe er sie selbst organisiert, dabei war er kaum beteiligt.",
+      "Der Kurator spricht über die Ausstellung, als ob er sie selbst organisiert habe, dabei war er kaum beteiligt."
+     ],
+     "explain": "The comparison is unreal, as *dabei war er kaum beteiligt* makes clear, so it takes the **subjunctive**: *als ob er … organisiert **hätte***, or with the verb straight after *als*: *als **hätte** er …*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Künstler tritt auf, als ___ er die Kunstgeschichte neu erfunden. Seine Bilder wirken, als ___ sie von einem Kind gemalt worden. Er redet, als ob es keine Konkurrenz ___. Die Kritiker tun so, als ___ sie das Werk verstanden. Das Publikum applaudiert, als ___ nichts geschehen.",
+     "answers": [
+      "hätte | wären | gäbe | hätten | wäre",
+      "hätte | wären | gäbe | hätten | sei",
+      "hätte | wären | gebe | hätten | wäre",
+      "hätte | wären | gebe | hätten | sei",
+      "hätte | seien | gäbe | hätten | wäre",
+      "hätte | seien | gäbe | hätten | sei",
+      "hätte | seien | gebe | hätten | wäre",
+      "hätte | seien | gebe | hätten | sei",
+      "habe | wären | gäbe | hätten | wäre",
+      "habe | wären | gäbe | hätten | sei",
+      "habe | wären | gebe | hätten | wäre",
+      "habe | wären | gebe | hätten | sei",
+      "habe | seien | gäbe | hätten | wäre",
+      "habe | seien | gäbe | hätten | sei",
+      "habe | seien | gebe | hätten | wäre",
+      "habe | seien | gebe | hätten | sei"
+     ],
+     "en": "The artist behaves as if he had reinvented art history. His paintings look as if they had been painted by a child. He talks as if there were no competition. The critics act as if they had understood the work. The audience applauds as if nothing had happened."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of neutral to formal German (a culture column, slightly ironic), describe the guests at a gallery opening who pretend to understand the art.",
+     "criteria": "Written column register, with mild irony allowed. At least three irreal comparisons with correct subjunctive, including one with als + verb directly after it (als wäre/hätte …) and one about the past (als ob … hätte/wäre + Partizip II). No würde for the past, and no bare wie used as a conjunction. 3-5 sentences.",
+     "model": "Die Gäste betrachten die leere Leinwand, als enthielte sie die Antwort auf alle Fragen. Ein Herr nickt so ernst, als ob er den Künstler persönlich beraten hätte. Seine Begleiterin tut so, als wäre sie schon immer eine Kennerin gewesen. Niemand wagt zu fragen, was das Bild bedeutet, als könnte man sich damit für immer blamieren."
+    }
+   ]
+  },
+  {
+   "id": "konzessive-irreale-konsekutivsaetze-c1",
+   "title": "Konzessive und irreale Konsekutivsätze: so … auch, wie … auch, zu …, als dass",
+   "explain": "**1. Concessive clauses with *so … auch / wie … auch*** – \"however (much) …\". They say: *no matter how much X is true, the main clause still holds.*\n\n| pattern | example |\n|---|---|\n| **so** + adj/adv … **auch** (+ verb last) | ***So** teuer das Bild **auch** ist, es findet einen Käufer.* |\n| **wie** + adj/adv … **auch** | ***Wie** sehr sie sich **auch** bemühte, sie fand keinen Verlag.* |\n| **was / wer / wo / wann … auch (immer)** | ***Was** die Kritiker **auch** schreiben, das Publikum liebt den Film.* |\n| + **mögen** (formal, concessive) | *So berechtigt die Einwände auch sein **mögen**, die Entscheidung steht.* |\n| **noch so** (in a main clause, + *mögen/können*) | *Der Etat mag **noch so** knapp sein – ohne Theater stirbt die Stadt.* |\n\nWord order: the *so/wie*-clause has the verb **last**. If it comes first, the main clause **usually starts afresh** with normal order (*…, **es findet** einen Käufer*), because the clause stands outside the sentence like *Na ja, …*. With *so … auch*, inversion (*…, findet es einen Käufer*) also occurs, but the uninverted version is the safer choice. With *was/wer … auch* use only the uninverted order. Placed after the main clause, there's no problem: *Sie fand keinen Verlag, so sehr sie sich auch bemühte.*\n\n**2. Irreale Konsekutivsätze: *zu …, als dass*** – \"too … for something to happen\". The consequence does **not** happen, so it is in **Konjunktiv II**.\n\n| | example |\n|---|---|\n| present | *Das Gemälde ist **zu** wertvoll, **als dass** man es verleihen **könnte**.* |\n| past | *Der Skandal war **zu** groß, **als dass** man ihn **hätte verschweigen können**.* |\n| *nicht genug / zu wenig* | *Er verdient **zu wenig**, **als dass** er davon leben **könnte**.* |\n| same subject → *um … zu* | *Sie ist **zu** erfahren, **um** auf diesen Trick hereinzufallen.* |\n\n**Examples**\n\n**Building it step by step**\n2. In the past with a modal: **double infinitive with *hätte* in front**: *…, als dass man ihn hätte verschweigen können* (not ~~verschweigen können hätte~~).\n\n**Pitfalls**\n1. **No *nicht* in the *als dass* clause.** The negation is already in *zu*: *zu vieldeutig, als dass man ihn eindeutig interpretieren könnte* = you **can't**. Adding *nicht* reverses the meaning: *Er ist zu klug, als dass er das nicht verstünde* = he certainly understands it.\n3. **Register.** *als dass*, *mögen* and *noch so* are typical of writing and formal speech; in conversation people say *Egal wie teuer es ist, …* or *Es ist zu teuer, das kann man nicht verleihen.* Use the elegant forms in essays and presentations, and recognise *egal wie/was* as the spoken equivalent.\n\n**Other concessive and consecutive forms**\n\n| form | use | example |\n|---|---|---|\n| **wenngleich, obgleich** | formal *obwohl*, verb last | ***Wenngleich** die Kritiken gut waren, blieb der Saal leer.* |\n| **wenn auch** | shortened concession, often without a verb | *Das Stück war ein Erfolg, **wenn auch** ein kleiner.* |\n| **selbst wenn** | hypothetical ('even if'), often with Konj. II | ***Selbst wenn** die Förderung käme, wäre das Projekt nicht zu retten.* |\n| **so / derart / dermaßen …, dass** | a **real** consequence, indicative | *Der Andrang war **derart** groß, **dass** die Ausstellung verlängert wurde.* |\n\nKeep the two kinds of consequence apart: *so groß, dass …* says it happened (indicative); *zu groß, als dass …* says it didn't (Konjunktiv II). And *obwohl* states a fact, while *selbst wenn* imagines a case.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "___ sehr sie sich auch bemühte, der Roman blieb unvollendet.",
+     "answers": [
+      "So",
+      "Wie"
+     ],
+     "en": "However hard she tried, the novel remained unfinished."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Gemälde ist zu wertvoll, ___ ___ man es verleihen könnte.",
+     "answers": [
+      "als | dass"
+     ],
+     "en": "The painting is too valuable to be lent out."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Etat ist zu knapp, als dass alle Projekte gefördert werden ___. (können)",
+     "answers": [
+      "könnten"
+     ],
+     "en": "The budget is too tight for all the projects to be funded."
+    },
+    {
+     "type": "gap",
+     "prompt": "So berechtigt die Einwände auch sein ___, die Entscheidung steht fest.",
+     "answers": [
+      "mögen"
+     ],
+     "en": "However justified the objections may be, the decision is final."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ auch immer das Bild gemalt hat, es ist ein Meisterwerk.",
+     "answers": [
+      "Wer"
+     ],
+     "en": "Whoever painted the picture, it is a masterpiece."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Kritik war zu harsch, als dass man sie …",
+     "options": [
+      "ignorieren können hätte.",
+      "hätte ignorieren können.",
+      "ignoriert hätte können."
+     ],
+     "answer": 1,
+     "explain": "Past + modal in a subordinate clause: the finite *hätte* goes **before** the double infinitive: *hätte ignorieren können*."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Er ist zu klug, als dass er das nicht verstünde.* What does it mean?",
+     "options": [
+      "He is too clever to understand it.",
+      "He is clever enough, so he certainly understands it.",
+      "He doesn't understand it although he's clever."
+     ],
+     "answer": 1,
+     "explain": "*zu …, als dass* already negates the consequence. The extra *nicht* cancels it out: he **does** understand it. Without *nicht*, the sentence would mean he can't understand it."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is **not** correct?",
+     "options": [
+      "Sie ist zu erfahren, um auf diesen Trick hereinzufallen.",
+      "Sie ist zu erfahren, als dass sie auf diesen Trick hereinfallen würde.",
+      "Sie ist zu erfahren, als dass auf diesen Trick hereinzufallen."
+     ],
+     "answer": 2,
+     "explain": "*als dass* introduces a full clause with a subject and a finite verb; the infinitive with *zu* goes with *um*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with *zu …, als dass*: Der Text ist so vieldeutig, dass man ihn nicht eindeutig interpretieren kann.",
+     "answers": [
+      "Der Text ist zu vieldeutig, als dass man ihn eindeutig interpretieren könnte.",
+      "Der Text ist zu vieldeutig, als dass man ihn eindeutig interpretieren kann."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with *was … auch*: Es ist egal, was die Kritiker schreiben – das Publikum liebt den Film.",
+     "answers": [
+      "Was die Kritiker auch schreiben, das Publikum liebt den Film.",
+      "Was auch immer die Kritiker schreiben, das Publikum liebt den Film.",
+      "Was die Kritiker auch immer schreiben, das Publikum liebt den Film.",
+      "Das Publikum liebt den Film, was die Kritiker auch schreiben.",
+      "Das Publikum liebt den Film, was auch immer die Kritiker schreiben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with *so … auch*, putting the concessive clause after the main clause: Das Bild ist sehr teuer. Trotzdem findet es einen Käufer.",
+     "answers": [
+      "Das Bild findet einen Käufer, so teuer es auch ist.",
+      "Es findet einen Käufer, so teuer das Bild auch ist."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Der",
+      "Skandal",
+      "war",
+      "zu",
+      "groß",
+      ",",
+      "als",
+      "dass",
+      "man",
+      "ihn",
+      "hätte",
+      "verschweigen",
+      "können",
+      "."
+     ],
+     "answers": [
+      "Der Skandal war zu groß, als dass man ihn hätte verschweigen können.",
+      "Der Skandal war zu groß, als dass man ihn hätte verschweigen können"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Der",
+      "Etat",
+      "mag",
+      "noch",
+      "so",
+      "knapp",
+      "sein",
+      ",",
+      "auf",
+      "Kultur",
+      "dürfen",
+      "wir",
+      "nicht",
+      "verzichten",
+      "."
+     ],
+     "answers": [
+      "Der Etat mag noch so knapp sein, auf Kultur dürfen wir nicht verzichten.",
+      "Der Etat mag noch so knapp sein, wir dürfen nicht auf Kultur verzichten.",
+      "Der Etat mag noch so knapp sein, wir dürfen auf Kultur nicht verzichten."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "However hard she tried, she never found a publisher.",
+     "answers": [
+      "So sehr sie sich auch bemühte, sie fand nie einen Verlag.",
+      "Wie sehr sie sich auch bemühte, sie fand nie einen Verlag.",
+      "So sehr sie sich auch bemühte, fand sie nie einen Verlag.",
+      "So sehr sie sich auch anstrengte, sie fand nie einen Verlag.",
+      "Wie sehr sie sich auch anstrengte, sie fand nie einen Verlag.",
+      "So sehr sie sich auch bemühte, sie hat nie einen Verlag gefunden.",
+      "Wie sehr sie sich auch bemühte, sie hat nie einen Verlag gefunden.",
+      "So sehr sie sich auch bemüht hat, sie hat nie einen Verlag gefunden.",
+      "Sie fand nie einen Verlag, so sehr sie sich auch bemühte.",
+      "Sie fand nie einen Verlag, wie sehr sie sich auch bemühte."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The installation was too disturbing for the city to be able to fund it.",
+     "answers": [
+      "Die Installation war zu verstörend, als dass die Stadt sie hätte fördern können.",
+      "Die Installation war zu verstörend, als dass die Stadt sie hätte finanzieren können.",
+      "Die Installation war zu verstörend, als dass die Stadt sie fördern könnte.",
+      "Die Installation war zu verstörend, als dass die Stadt sie finanzieren könnte."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Stück war ein Erfolg, ___ ___ ein kleiner.",
+     "answers": [
+      "wenn | auch"
+     ],
+     "en": "The play was a success, if only a small one."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Andrang war ___ groß, dass die Ausstellung verlängert wurde.",
+     "answers": [
+      "so",
+      "derart",
+      "dermaßen"
+     ],
+     "en": "The rush was so great that the exhibition was extended."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ die Förderung käme, wäre das Projekt nicht mehr zu retten.",
+     "options": [
+      "Obwohl",
+      "Selbst wenn",
+      "Wobei"
+     ],
+     "answer": 1,
+     "explain": "It's a hypothetical case (*käme, wäre*), so *selbst wenn*. *obwohl* would state a fact and take the indicative."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use wenngleich: Obwohl die Kritiken gut waren, blieb der Saal leer.",
+     "answers": [
+      "Wenngleich die Kritiken gut waren, blieb der Saal leer.",
+      "Der Saal blieb leer, wenngleich die Kritiken gut waren."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use so … auch: Der Rückschlag war schwer. Sie gab nicht auf.",
+     "answers": [
+      "So schwer der Rückschlag auch war, sie gab nicht auf."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use zu …, als dass: Die Tragweite ist groß. Man kann sie nicht ignorieren.",
+     "answers": [
+      "Die Tragweite ist zu groß, als dass man sie ignorieren könnte."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Wie renommiert der Kritiker ___ sein mag, sein Urteil bleibt tendenziös.",
+     "answers": [
+      "auch"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use wenngleich: Obwohl der Ausstieg zwangsläufig war, schmerzte er.",
+     "answers": [
+      "Wenngleich der Ausstieg zwangsläufig war, schmerzte er."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Das Werk ist zu vieldeutig, als dass man es nicht eindeutig interpretieren könnte.",
+     "answers": [
+      "Das Werk ist zu vieldeutig, als dass man es eindeutig interpretieren könnte.",
+      "Das Werk ist zu vieldeutig, als dass man es eindeutig interpretieren kann.",
+      "Das Werk ist so vieldeutig, dass man es nicht eindeutig interpretieren kann.",
+      "Das Werk ist zu vieldeutig, um es eindeutig interpretieren zu können."
+     ],
+     "explain": "*zu … als dass* already negates: it means you **can't** interpret it clearly. An added *nicht* reverses this, so that you certainly could."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Stadt will ein berühmtes Gemälde für ihr Museum erwerben. ___ teuer das Bild ___ ist, das Haus kann es sich kaum entgehen lassen. Es ist zu bedeutend, ___ man es einem privaten Sammler überlassen ___. ___ sehr sich die Kuratorin ___ bemüht hat, die Stifter blieben bisher zurückhaltend. Am Ende wird der Stadtrat entscheiden.",
+     "answers": [
+      "So | auch | als dass | dürfte | So | auch",
+      "So | auch | als dass | dürfte | Wie | auch",
+      "So | auch | als dass | könnte | So | auch",
+      "So | auch | als dass | könnte | Wie | auch",
+      "So | auch | als dass | sollte | So | auch",
+      "So | auch | als dass | sollte | Wie | auch",
+      "Wie | auch | als dass | dürfte | So | auch",
+      "Wie | auch | als dass | dürfte | Wie | auch",
+      "Wie | auch | als dass | könnte | So | auch",
+      "Wie | auch | als dass | könnte | Wie | auch",
+      "Wie | auch | als dass | sollte | So | auch",
+      "Wie | auch | als dass | sollte | Wie | auch",
+      "So | auch | als dass | würde | So | auch",
+      "So | auch | als dass | würde | Wie | auch",
+      "Wie | auch | als dass | würde | So | auch",
+      "Wie | auch | als dass | würde | Wie | auch",
+      "So | auch | als dass | darf | So | auch",
+      "So | auch | als dass | darf | Wie | auch",
+      "Wie | auch | als dass | darf | So | auch",
+      "Wie | auch | als dass | darf | Wie | auch",
+      "So | auch | als dass | kann | So | auch",
+      "So | auch | als dass | kann | Wie | auch",
+      "Wie | auch | als dass | kann | So | auch",
+      "Wie | auch | als dass | kann | Wie | auch"
+     ],
+     "en": "The city wants to acquire a famous painting for its museum. However expensive the picture is, the museum can hardly let it slip by. It is too important to be left to a private collector. However hard the curator has tried, the donors have so far held back. In the end the city council will decide."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of formal German (the argument part of an essay), defend public funding for a small theatre that doesn't pay for itself.",
+     "criteria": "Formal essay register. At least one concessive clause with so … auch or wie … auch (verb last, auch after the subject, main clause following) and one zu … als dass with Konjunktiv II and no nicht. Natural flow, not a list of structures. 3-5 sentences.",
+     "model": "So knapp die öffentlichen Mittel auch sein mögen, an der Kultur sollte zuletzt gespart werden. Ein Stadttheater ist schlicht zu wichtig für das Zusammenleben, als dass man es allein nach seinen Einnahmen beurteilen könnte. Wie gering die Besucherzahlen auch sind, es erreicht Menschen, die sonst kaum Zugang zu Kunst hätten. Der Rotstift wäre daher hier am falschen Platz."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Wer bezahlt die Muse?",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Am Abend der Versteigerung in London wirkte der Saal, als hätte jemand die Zeit angehalten.",
+    "en": "On the evening of the auction in London, the room looked as if someone had stopped time."
+   },
+   {
+    "de": "Als der Hammer fiel, stand fest: Ein Bild, das noch vor zwanzig Jahren in einem Depot ein Schattendasein geführt hatte, war mehr wert als der Jahresetat sämtlicher Theater einer mittelgroßen deutschen Stadt.",
+    "en": "When the hammer fell, it was settled: a picture that only twenty years ago had languished forgotten in a storeroom was worth more than the annual budget of all the theatres in a medium-sized German city."
+   },
+   {
+    "de": "Applaus brandete auf, als ginge es um eine künstlerische Leistung und nicht um eine Transaktion.",
+    "en": "Applause broke out as if it were about an artistic achievement and not a transaction."
+   },
+   {
+    "de": "Solche Abende nähren eine bequeme Erzählung: Der Kunstmarkt boomt, also geht es der Kunst gut.",
+    "en": "Evenings like this feed a comfortable narrative: the art market is booming, so art is doing well."
+   },
+   {
+    "de": "Doch wer genauer hinsieht, erkennt zwei Welten, die kaum etwas miteinander zu tun haben.",
+    "en": "But anyone who looks more closely will see two worlds that have hardly anything to do with each other."
+   },
+   {
+    "de": "In der einen werden etablierte Namen gehandelt wie Aktien; Sammler betrachten Gemälde als Wertanlage, und manches Werk verlässt nach dem Kauf nie wieder ein klimatisiertes Zollfreilager.",
+    "en": "In one, established names are traded like shares; collectors regard paintings as an investment, and many a work never leaves an air-conditioned freeport again after its purchase."
+   },
+   {
+    "de": "In der anderen Welt – und in ihr lebt die große Mehrheit der Kunstschaffenden – hält man sich mit Lehraufträgen, Stipendien und Nebenjobs über Wasser.",
+    "en": "In the other world – and that is where the great majority of artists live – people keep their heads above water with teaching contracts, grants and side jobs."
+   },
+   {
+    "de": "Viele wirken nach Jahren solcher Nebenjobs ausgelaugt, und jeden Rückschlag bei einem Antrag können sie kaum kompensieren.",
+    "en": "After years of such side jobs, many seem drained, and they can hardly make up for any setback on an application."
+   },
+   {
+    "de": "Das durchschnittliche Jahreseinkommen freischaffender bildender Künstlerinnen und Künstler liegt in Deutschland Erhebungen zufolge deutlich unter dem Durchschnittsverdienst, so oft auch vom „Boom“ die Rede sein mag.",
+    "en": "According to surveys, the average annual income of freelance visual artists in Germany is well below average earnings, however often people may talk of a 'boom'."
+   },
+   {
+    "de": "Brotlose Kunst also, wie eh und je?",
+    "en": "So it's an unprofitable art, as it always has been?"
+   },
+   {
+    "de": "Die Antwort der öffentlichen Hand fällt in Deutschland traditionell großzügiger aus als anderswo.",
+    "en": "In Germany, the public sector's answer has traditionally been more generous than elsewhere."
+   },
+   {
+    "de": "Rund 140 Stadt- und Staatstheater, zahlreiche Museen und ein dichtes Netz von Orchestern werden überwiegend aus Steuergeldern finanziert.",
+    "en": "Around 140 municipal and state theatres, numerous museums and a dense network of orchestras are mainly financed from taxpayers' money."
+   },
+   {
+    "de": "Kulturförderung gilt hier nicht als Almosen, sondern als Ausdruck eines Selbstverständnisses: Eine Gesellschaft, die sich Kunst nur leistet, wenn sie sich rechnet, hat nach dieser Lesart bereits etwas Wesentliches verloren.",
+    "en": "Arts funding here is not regarded as charity but as the expression of a self-image: according to this reading, a society that only affords art when it pays has already lost something essential."
+   },
+   {
+    "de": "Kunst müsse zweckfrei sein dürfen, heißt es in Sonntagsreden gern – gerade dann, wenn am Montag der Rotstift angesetzt wird.",
+    "en": "Art must be allowed to be free of purpose, people like to say in fine speeches – precisely when the red pencil is applied on Monday."
+   },
+   {
+    "de": "Denn so selbstverständlich das System erscheint, es hat blinde Flecken.",
+    "en": "For however self-evident the system appears, it has blind spots."
+   },
+   {
+    "de": "Ein Großteil der Mittel fließt in Institutionen der Hochkultur, deren Publikum im Durchschnitt älter, gebildeter und wohlhabender ist als die Bevölkerung.",
+    "en": "A large part of the funds flows into institutions of high culture whose audiences are, on average, older, more educated and wealthier than the population."
+   },
+   {
+    "de": "Die freie Szene dagegen, aus der viele der wegweisenden Impulse der letzten Jahrzehnte stammen, arbeitet häufig projektweise und unter prekären Bedingungen.",
+    "en": "The independent scene, on the other hand, from which many of the pioneering impulses of recent decades have come, often works project by project and under precarious conditions."
+   },
+   {
+    "de": "Ihre Anträge sind oft zu aufwendig, als dass sich eine Einzelkünstlerin neben der eigentlichen Arbeit ernsthaft darum kümmern könnte.",
+    "en": "Its applications are often too time-consuming for an individual artist to deal with them seriously alongside her actual work."
+   },
+   {
+    "de": "Manche sehen darin eine Doppelmoral, andere schlicht die Ungewissheit knapper Haushalte.",
+    "en": "Some see double standards in this, others simply the uncertainty of tight budgets."
+   },
+   {
+    "de": "Wer fördert, entscheidet zudem mit, was als förderungswürdig gilt – eine Form von Deutungshoheit, die selten offen diskutiert wird.",
+    "en": "Moreover, whoever provides funding helps decide what is considered worthy of funding – a form of interpretive authority that is rarely discussed openly."
+   },
+   {
+    "de": "Mancher Kritiker befürchtet, dass Jurys unbewusst Kunst belohnen, die sich gut beantragen lässt: gesellschaftlich relevant, partizipativ, leicht zu erklären.",
+    "en": "Some critics fear that juries unconsciously reward art that lends itself well to funding applications: socially relevant, participatory, easy to explain."
+   },
+   {
+    "de": "Was sich einer schnellen Deutung entzieht, hat es schwerer.",
+    "en": "Whatever eludes quick interpretation has a harder time."
+   },
+   {
+    "de": "Private Geldgeber sind keine einfache Alternative.",
+    "en": "Private donors are not a simple alternative."
+   },
+   {
+    "de": "Das klassische Mäzenatentum, bei dem jemand gibt, ohne etwas zu verlangen, ist selten geworden; Sponsoren erwarten Sichtbarkeit, und mancher Name an einer Museumsfassade hat in den letzten Jahren eher Proteste als Dankbarkeit ausgelöst.",
+    "en": "Classic patronage, in which someone gives without asking for anything in return, has become rare; sponsors expect visibility, and in recent years quite a few names on museum façades have triggered protests rather than gratitude."
+   },
+   {
+    "de": "Und doch wäre es zu einfach, Markt und Staat gegeneinander auszuspielen.",
+    "en": "And yet it would be too simple to play the market and the state off against each other."
+   },
+   {
+    "de": "Auch Auftragsarbeiten haben Meisterwerke hervorgebracht – die Sixtinische Kapelle ist bekanntlich kein Produkt künstlerischer Autonomie.",
+    "en": "Commissioned works have also produced masterpieces – the Sistine Chapel, as is well known, is not a product of artistic autonomy."
+   },
+   {
+    "de": "Die eigentliche Frage lautet vielleicht nicht, wer bezahlt, sondern wie viel Freiheit das Geld lässt.",
+    "en": "Perhaps the real question is not who pays, but how much freedom the money allows."
+   },
+   {
+    "de": "Eine Förderung, die Künstlerinnen und Künstlern Zeit schenkt, statt Ergebnisse zu bestellen, wäre ein Anfang: mehrjährige Stipendien, unbürokratische Arbeitsräume, ein Grundeinkommen auf Probe, wie es Irland 2022 eingeführt hat.",
+    "en": "Funding that gives artists time instead of ordering results would be a start: grants lasting several years, unbureaucratic studio spaces, a trial basic income, as Ireland introduced in 2022."
+   },
+   {
+    "de": "Ob daraus große Kunst entsteht, lässt sich nicht planen.",
+    "en": "Whether great art will come of it cannot be planned."
+   },
+   {
+    "de": "Aber dass sie ohne Zeit entsteht, ist noch unwahrscheinlicher.",
+    "en": "But it is even less likely to come about without time."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wie beschreibt die Autorin die Stimmung bei der Versteigerung?",
+    "options": [
+     "Die Anwesenden feierten den Preis, als handle es sich um eine künstlerische Leistung.",
+     "Das Publikum protestierte gegen den hohen Preis.",
+     "Die Stimmung war gelangweilt, weil das Ergebnis vorhersehbar war."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was meint die Autorin mit den „zwei Welten“?",
+    "options": [
+     "Den Kunstmarkt in London und den in Deutschland.",
+     "Einen Markt für wenige etablierte Namen und die prekäre Realität der meisten Kunstschaffenden.",
+     "Die Welt der Museen und die Welt der Theater."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie steht die Autorin zu Sonntagsreden über zweckfreie Kunst?",
+    "options": [
+     "Sie hält sie für überzeugend und ehrlich.",
+     "Sie hält sie für teilweise scheinheilig, weil gleichzeitig gekürzt wird.",
+     "Sie lehnt die Idee zweckfreier Kunst grundsätzlich ab."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Welches Problem der öffentlichen Förderung nennt der Text?",
+    "options": [
+     "Sie begünstigt Kunst, die sich leicht erklären und beantragen lässt.",
+     "Sie fließt überwiegend an junge Künstlerinnen und Künstler.",
+     "Sie wird in Deutschland vollständig von Sponsoren übernommen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum erwähnt die Autorin die Sixtinische Kapelle?",
+    "options": [
+     "Um zu zeigen, dass private Förderung immer besser ist.",
+     "Um zu zeigen, dass auch Auftragskunst bedeutend sein kann.",
+     "Um vor dem Einfluss der Kirche auf die Kunst zu warnen."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was schlägt die Autorin am Ende vor?",
+    "options": [
+     "Mehr Geld für große Staatstheater.",
+     "Förderung, die Zeit und Freiheit gibt, statt Ergebnisse zu verlangen.",
+     "Die Abschaffung aller Stipendien zugunsten des Marktes."
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Verhandlung im Kulturausschuss: Geld für die freie Szene",
+  "setting_en": "You represent a network of independent artists (theatre, dance, visual arts) in a mid-sized German city. The city plans to cut its culture budget by 8 %, and the proposal is to take the cut mainly from project funding for the independent scene, while the municipal theatre is spared. You have 20 minutes with the city's head of culture before the committee meeting. Present your case briefly (2-3 minutes), respond to her figures and objections, and negotiate a concrete compromise you can both take to the committee.",
+  "role": "Dr. Henrike Vollmer, 56, Kulturdezernentin (head of the city's culture department). Formal 'Sie', highly articulate, diplomatic but tough; speaks at full native complexity and speed, with Nominalstil, Konjunktiv, idioms (den Rotstift ansetzen, Prioritäten setzen, auf der Kippe stehen) and occasional irony. Argues that the Stadttheater has fixed costs and long-term contracts, that the independent scene reaches fewer people, and that she has to justify every euro to the city council. She interrupts vague claims, asks for numbers and evidence, and only moves if the learner offers something in return (e.g. audience development, shared venues, a transparent evaluation). Concedes partially to well-structured arguments.",
+  "goals": [
+   "Set out your position against the cut",
+   "Give two arguments for funding the independent scene",
+   "Grant her a point and counter it (Da gebe ich Ihnen recht – allerdings …)",
+   "Use a concessive so … auch (So nachvollziehbar … auch sind, …)",
+   "Use an unreal comparison (als ob …, als wäre …)",
+   "Offer something in return (im Gegenzug)",
+   "Propose a concrete compromise (Was halten Sie davon, wenn …)",
+   "Sum up what you have agreed (Lassen Sie mich kurz festhalten, …)"
+  ],
+  "opener": "Guten Tag, schön, dass Sie es so kurzfristig einrichten konnten. Ich will offen sein: Die Lage ist ernst. Wir müssen im kommenden Haushalt rund 1,2 Millionen Euro einsparen, und so sehr ich die Arbeit der freien Szene schätze – beim Stadttheater sind uns durch Tarifverträge weitgehend die Hände gebunden. Überzeugen Sie mich, warum wir den Rotstift nicht bei der Projektförderung ansetzen sollten.",
+  "useful": [
+   "Ich möchte meine Position in drei Punkten darlegen.",
+   "So nachvollziehbar Ihre Sparzwänge auch sind, eine Kürzung um 40 Prozent käme einem Aus gleich.",
+   "Es wäre zu kurz gegriffen, Kultur nur nach Besucherzahlen zu bewerten.",
+   "Da gebe ich Ihnen recht – allerdings übersehen Sie dabei, dass …",
+   "Man tut oft so, als wäre die freie Szene ein Luxus. Dabei …",
+   "Wären Sie bereit, im Gegenzug …?",
+   "Was halten Sie davon, wenn wir uns auf folgende Lösung verständigen: …",
+   "Lassen Sie mich kurz festhalten, worauf wir uns geeinigt haben."
+  ],
+  "lines": [
+   {
+    "de": "Ich möchte meine Position in drei Punkten darlegen.",
+    "en": "I'd like to set out my position in three points."
+   },
+   {
+    "de": "So nachvollziehbar Ihre Sparzwänge auch sind, eine Kürzung um 40 Prozent käme einem Aus gleich.",
+    "en": "Understandable as your need to save is, a 40 per cent cut would amount to the end for us.",
+    "frame": "So nachvollziehbar Ihre Sparzwänge auch sind, …"
+   },
+   {
+    "de": "Es wäre zu kurz gegriffen, Kultur nur nach Besucherzahlen zu bewerten.",
+    "en": "It would be too simplistic to judge culture by visitor numbers alone."
+   },
+   {
+    "de": "Da gebe ich Ihnen recht – allerdings übersehen Sie dabei, dass die freie Szene das junge Publikum erreicht.",
+    "en": "You're right there – but you're overlooking the fact that the independent scene reaches the young audience.",
+    "frame": "Da gebe ich Ihnen recht – allerdings übersehen Sie dabei, dass …"
+   },
+   {
+    "de": "Man tut oft so, als wäre die freie Szene ein Luxus. Dabei entsteht gerade dort das Neue.",
+    "en": "People often act as if the independent scene were a luxury. Yet that is exactly where new things emerge."
+   },
+   {
+    "de": "Wären Sie bereit, im Gegenzug die Förderung für drei Jahre zuzusagen?",
+    "en": "Would you be willing, in return, to commit to the funding for three years?",
+    "frame": "Wären Sie bereit, im Gegenzug …?"
+   },
+   {
+    "de": "Was halten Sie davon, wenn wir uns auf folgende Lösung verständigen: eine geringere Kürzung und gemeinsam genutzte Proberäume?",
+    "en": "What would you say to agreeing on the following solution: a smaller cut and shared rehearsal spaces?",
+    "frame": "Was halten Sie davon, wenn wir uns auf folgende Lösung verständigen: …"
+   },
+   {
+    "de": "Lassen Sie mich kurz festhalten, worauf wir uns geeinigt haben.",
+    "en": "Let me briefly sum up what we have agreed."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Goethe-Zertifikat C1, Schreiben Teil 1 style. An online culture magazine is running a debate: \"Kunst nur, wenn sie sich rechnet? Sollte der Staat bei der Kulturförderung sparen?\". Write an argumentative contribution (about 230 words) that connects the points below in a logical order, with an introduction and a conclusion.",
+  "task_de": "Ein Online-Kulturmagazin führt eine Debatte zum Thema „Kunst nur, wenn sie sich rechnet? Sollte der Staat bei der Kulturförderung sparen?“. Schreiben Sie einen Beitrag (circa 230 Wörter), in dem Sie die folgenden Punkte in einer sinnvollen Reihenfolge behandeln. Achten Sie auf eine Einleitung, einen Schluss und darauf, dass Ihre Argumente gut miteinander verknüpft sind.",
+  "points": [
+   "Bedeutung von Kunst und Kultur für eine Gesellschaft",
+   "Argumente für und gegen eine Finanzierung aus Steuergeldern",
+   "Rolle privater Geldgeber (Mäzene, Sponsoren) und ihre Grenzen",
+   "Vorschläge, wie Förderung gerechter oder wirksamer gestaltet werden könnte"
+  ],
+  "min_words": 230
+ },
+ "real": [
+  {
+   "title": "Kulturförderung",
+   "source": "bpb, Kulturelle Bildung",
+   "kind": "article",
+   "url": "https://www.bpb.de/lernen/kulturelle-bildung/60075/kulturfoerderung/",
+   "minutes": 10,
+   "task": "Read how funding practice has changed and why it increasingly follows trends. Note two arguments for this unit's negotiation, and rephrase one with so … auch."
+  },
+  {
+   "title": "Risikogeschäft: Kulturpolitik und ihre Folgen für darstellende Künstler",
+   "source": "Aus Politik und Zeitgeschichte (bpb)",
+   "kind": "essay",
+   "url": "https://www.bpb.de/shop/zeitschriften/apuz/227647/risikogeschaeft-kulturpolitik-und-ihre-folgen-fuer-darstellende-kuenstler/",
+   "minutes": 25,
+   "task": "Read about the situation of performing artists and compare it with 'Wer bezahlt die Muse?'. Write three sentences with zu …, als dass and als ob about the risks the essay describes."
+  }
+ ]
+}

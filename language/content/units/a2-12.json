@@ -1,0 +1,1121 @@
+{
+ "id": "a2-12",
+ "level": "A2",
+ "title": "Geschichten erzählen",
+ "title_en": "Telling stories",
+ "can_do": [
+  "Understand simple written stories, fairy tales and biographies in the Präteritum",
+  "Tell the story of a person's life in order",
+  "Say why someone did something with um … zu and damit",
+  "Retell a fairy tale or a family story in simple sentences",
+  "Speak in smooth chunks instead of word by word",
+  "Know how the Goethe-Zertifikat A2 works, and write its SMS and e-mail tasks"
+ ],
+ "words": [
+  {
+   "de": "die Geschichte",
+   "en": "story; history",
+   "pos": "noun",
+   "ex": "Opa erzählt uns eine Geschichte aus seiner Kindheit.",
+   "ex_en": "Grandpa tells us a story from his childhood.",
+   "plural": "die Geschichten"
+  },
+  {
+   "de": "das Märchen",
+   "en": "fairy tale",
+   "pos": "noun",
+   "ex": "Kennst du das Märchen von Hänsel und Gretel?",
+   "ex_en": "Do you know the fairy tale of Hansel and Gretel?",
+   "plural": "die Märchen"
+  },
+  {
+   "de": "der König",
+   "en": "king",
+   "pos": "noun",
+   "ex": "Der König lebte in einem großen Schloss.",
+   "ex_en": "The king lived in a big castle.",
+   "plural": "die Könige"
+  },
+  {
+   "de": "die Königin",
+   "en": "queen",
+   "pos": "noun",
+   "ex": "Die Königin hatte keine Kinder.",
+   "ex_en": "The queen had no children.",
+   "plural": "die Königinnen"
+  },
+  {
+   "de": "der Prinz",
+   "en": "prince",
+   "pos": "noun",
+   "ex": "Der Prinz suchte eine Frau.",
+   "ex_en": "The prince was looking for a wife.",
+   "plural": "die Prinzen"
+  },
+  {
+   "de": "die Prinzessin",
+   "en": "princess",
+   "pos": "noun",
+   "ex": "Die Prinzessin schlief hundert Jahre.",
+   "ex_en": "The princess slept for a hundred years.",
+   "plural": "die Prinzessinnen"
+  },
+  {
+   "de": "die Hexe",
+   "en": "witch",
+   "pos": "noun",
+   "ex": "Die böse Hexe wohnte in einem Haus aus Lebkuchen.",
+   "ex_en": "The wicked witch lived in a gingerbread house.",
+   "plural": "die Hexen"
+  },
+  {
+   "de": "der Wolf",
+   "en": "wolf",
+   "pos": "noun",
+   "ex": "Im Wald traf Rotkäppchen einen Wolf.",
+   "ex_en": "In the forest Little Red Riding Hood met a wolf.",
+   "plural": "die Wölfe"
+  },
+  {
+   "de": "das Schloss",
+   "en": "castle, palace; lock",
+   "pos": "noun",
+   "ex": "Das Schloss stand auf einem hohen Berg.",
+   "ex_en": "The castle stood on a high mountain.",
+   "plural": "die Schlösser"
+  },
+  {
+   "de": "der Zwerg",
+   "en": "dwarf",
+   "pos": "noun",
+   "ex": "Schneewittchen lebte bei den sieben Zwergen.",
+   "ex_en": "Snow White lived with the seven dwarfs.",
+   "plural": "die Zwerge"
+  },
+  {
+   "de": "das Leben",
+   "en": "life",
+   "pos": "noun",
+   "ex": "Er hatte ein langes und glückliches Leben.",
+   "ex_en": "He had a long and happy life.",
+   "plural": "die Leben"
+  },
+  {
+   "de": "die Kindheit",
+   "en": "childhood",
+   "pos": "noun",
+   "ex": "In meiner Kindheit wohnten wir auf dem Land.",
+   "ex_en": "In my childhood we lived in the countryside.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Jugend",
+   "en": "youth",
+   "pos": "noun",
+   "ex": "In ihrer Jugend spielte sie Klavier.",
+   "ex_en": "In her youth she played the piano.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Biografie",
+   "en": "biography",
+   "pos": "noun",
+   "ex": "Ich lese gerade eine Biografie über Mozart.",
+   "ex_en": "I'm reading a biography of Mozart at the moment.",
+   "plural": "die Biografien"
+  },
+  {
+   "de": "der Anfang",
+   "en": "beginning, start",
+   "pos": "noun",
+   "ex": "Am Anfang verstand ich kein Wort.",
+   "ex_en": "At the beginning I didn't understand a word.",
+   "plural": "die Anfänge"
+  },
+  {
+   "de": "das Ende",
+   "en": "end",
+   "pos": "noun",
+   "ex": "Am Ende heirateten der Prinz und die Prinzessin.",
+   "ex_en": "In the end the prince and the princess got married.",
+   "plural": "die Enden"
+  },
+  {
+   "de": "der Schriftsteller",
+   "en": "writer, author",
+   "pos": "noun",
+   "ex": "Thomas Mann war ein berühmter Schriftsteller.",
+   "ex_en": "Thomas Mann was a famous writer.",
+   "plural": "die Schriftsteller"
+  },
+  {
+   "de": "das Abenteuer",
+   "en": "adventure",
+   "pos": "noun",
+   "ex": "Die Reise war ein großes Abenteuer.",
+   "ex_en": "The journey was a big adventure.",
+   "plural": "die Abenteuer"
+  },
+  {
+   "de": "geschehen",
+   "en": "to happen (more formal than passieren)",
+   "pos": "verb",
+   "ex": "Was geschah dann?",
+   "ex_en": "What happened then?",
+   "forms": "geschieht, geschah, ist geschehen"
+  },
+  {
+   "de": "der Erfolg",
+   "en": "success",
+   "pos": "noun",
+   "ex": "Ihr erstes Buch war ein großer Erfolg.",
+   "ex_en": "Her first book was a big success.",
+   "plural": "die Erfolge"
+  },
+  {
+   "de": "der Krieg",
+   "en": "war",
+   "pos": "noun",
+   "ex": "Nach dem Krieg wohnte die Familie in Hamburg.",
+   "ex_en": "After the war the family lived in Hamburg.",
+   "plural": "die Kriege"
+  },
+  {
+   "de": "die Welt",
+   "en": "world",
+   "pos": "noun",
+   "ex": "Er reiste einmal um die ganze Welt.",
+   "ex_en": "He once travelled around the whole world.",
+   "plural": "die Welten"
+  },
+  {
+   "de": "der Traum",
+   "en": "dream",
+   "pos": "noun",
+   "ex": "Ihr Traum war ein eigenes Café.",
+   "ex_en": "Her dream was a café of her own.",
+   "plural": "die Träume"
+  },
+  {
+   "de": "die Erinnerung",
+   "en": "memory",
+   "pos": "noun",
+   "ex": "Ich habe schöne Erinnerungen an diesen Sommer.",
+   "ex_en": "I have lovely memories of that summer.",
+   "plural": "die Erinnerungen"
+  },
+  {
+   "de": "erzählen",
+   "en": "to tell (a story)",
+   "pos": "verb",
+   "ex": "Meine Mutter erzählte uns jeden Abend ein Märchen.",
+   "ex_en": "My mother told us a fairy tale every evening.",
+   "forms": "erzählt, erzählte, hat erzählt"
+  },
+  {
+   "de": "passieren",
+   "en": "to happen",
+   "pos": "verb",
+   "ex": "Und was passierte dann?",
+   "ex_en": "And what happened then?",
+   "forms": "passiert, passierte, ist passiert"
+  },
+  {
+   "de": "leben",
+   "en": "to live (be alive; live somewhere)",
+   "pos": "verb",
+   "ex": "Mein Urgroßvater lebte auf einem Bauernhof.",
+   "ex_en": "My great-grandfather lived on a farm.",
+   "forms": "lebt, lebte, hat gelebt"
+  },
+  {
+   "de": "sterben",
+   "en": "to die",
+   "pos": "verb",
+   "ex": "Goethe starb 1832 in Weimar.",
+   "ex_en": "Goethe died in Weimar in 1832.",
+   "forms": "stirbt, starb, ist gestorben"
+  },
+  {
+   "de": "der Riese",
+   "en": "giant",
+   "pos": "noun",
+   "ex": "Im Märchen lebt ein Riese im Wald.",
+   "ex_en": "In the fairy tale a giant lives in the forest.",
+   "plural": "die Riesen"
+  },
+  {
+   "de": "verlassen",
+   "en": "to leave (a place or a person)",
+   "pos": "verb",
+   "ex": "Mit achtzehn verließ er sein Dorf.",
+   "ex_en": "At eighteen he left his village.",
+   "forms": "verlässt, verließ, hat verlassen"
+  },
+  {
+   "de": "auswandern",
+   "en": "to emigrate; separable",
+   "pos": "verb",
+   "ex": "1965 wanderte sie nach Australien aus.",
+   "ex_en": "In 1965 she emigrated to Australia.",
+   "forms": "wandert aus, wanderte aus, ist ausgewandert"
+  },
+  {
+   "de": "gründen",
+   "en": "to found, set up",
+   "pos": "verb",
+   "ex": "1998 gründeten zwei Studenten die Firma.",
+   "ex_en": "In 1998 two students founded the company.",
+   "forms": "gründet, gründete, hat gegründet"
+  },
+  {
+   "de": "erfinden",
+   "en": "to invent",
+   "pos": "verb",
+   "ex": "Wer erfand das Telefon?",
+   "ex_en": "Who invented the telephone?",
+   "forms": "erfindet, erfand, hat erfunden"
+  },
+  {
+   "de": "sich verlieben (in + Akk.)",
+   "en": "to fall in love (with)",
+   "pos": "verb",
+   "ex": "Der Prinz verliebte sich sofort in sie.",
+   "ex_en": "The prince fell in love with her immediately.",
+   "forms": "verliebt sich, verliebte sich, hat sich verliebt"
+  },
+  {
+   "de": "retten",
+   "en": "to save, rescue",
+   "pos": "verb",
+   "ex": "Der Jäger rettete die Großmutter.",
+   "ex_en": "The hunter rescued the grandmother.",
+   "forms": "rettet, rettete, hat gerettet"
+  },
+  {
+   "de": "küssen",
+   "en": "to kiss",
+   "pos": "verb",
+   "ex": "Die Prinzessin küsste den Frosch.",
+   "ex_en": "The princess kissed the frog.",
+   "forms": "küsst, küsste, hat geküsst"
+  },
+  {
+   "de": "aufwachsen",
+   "en": "to grow up; separable",
+   "pos": "verb",
+   "ex": "Ich wuchs in einer kleinen Stadt auf.",
+   "ex_en": "I grew up in a small town.",
+   "forms": "wächst auf, wuchs auf, ist aufgewachsen"
+  },
+  {
+   "de": "verschwinden",
+   "en": "to disappear",
+   "pos": "verb",
+   "ex": "Plötzlich verschwand die Hexe.",
+   "ex_en": "Suddenly the witch disappeared.",
+   "forms": "verschwindet, verschwand, ist verschwunden"
+  },
+  {
+   "de": "verwandeln (in + Akk.)",
+   "en": "to turn (into), transform",
+   "pos": "verb",
+   "ex": "Die Hexe verwandelte ihn in einen Frosch.",
+   "ex_en": "The witch turned him into a frog.",
+   "forms": "verwandelt, verwandelte, hat verwandelt"
+  },
+  {
+   "de": "zurückkommen",
+   "en": "to come back; separable",
+   "pos": "verb",
+   "ex": "Nach zehn Jahren kam er in seine Heimat zurück.",
+   "ex_en": "After ten years he came back to his homeland.",
+   "forms": "kommt zurück, kam zurück, ist zurückgekommen"
+  },
+  {
+   "de": "weinen",
+   "en": "to cry",
+   "pos": "verb",
+   "ex": "Das Mädchen saß im Wald und weinte.",
+   "ex_en": "The girl sat in the forest and cried.",
+   "forms": "weint, weinte, hat geweint"
+  },
+  {
+   "de": "lachen",
+   "en": "to laugh",
+   "pos": "verb",
+   "ex": "Alle lachten über seine Geschichte.",
+   "ex_en": "Everyone laughed at his story.",
+   "forms": "lacht, lachte, hat gelacht"
+  },
+  {
+   "de": "damals",
+   "en": "back then, at that time",
+   "pos": "adv",
+   "ex": "Damals gab es noch keine Handys.",
+   "ex_en": "Back then there were no mobile phones yet."
+  },
+  {
+   "de": "plötzlich",
+   "en": "suddenly",
+   "pos": "adv",
+   "ex": "Plötzlich klopfte es an der Tür.",
+   "ex_en": "Suddenly there was a knock at the door."
+  },
+  {
+   "de": "schließlich",
+   "en": "finally, in the end",
+   "pos": "adv",
+   "ex": "Schließlich fanden sie den Weg nach Hause.",
+   "ex_en": "Finally they found the way home."
+  },
+  {
+   "de": "am Ende",
+   "en": "in the end, at the end",
+   "pos": "phrase",
+   "ex": "Am Ende war alles gut.",
+   "ex_en": "In the end everything was fine."
+  },
+  {
+   "de": "eines Tages",
+   "en": "one day",
+   "pos": "phrase",
+   "ex": "Eines Tages kam ein Brief aus Amerika.",
+   "ex_en": "One day a letter came from America."
+  },
+  {
+   "de": "Es war einmal …",
+   "en": "Once upon a time there was …",
+   "pos": "phrase",
+   "ex": "Es war einmal ein armes Mädchen.",
+   "ex_en": "Once upon a time there was a poor girl."
+  },
+  {
+   "de": "Und wenn sie nicht gestorben sind, dann leben sie noch heute.",
+   "en": "… and they lived happily ever after (the usual fairy-tale ending)",
+   "pos": "phrase",
+   "ex": "Der Prinz und die Prinzessin heirateten. Und wenn sie nicht gestorben sind, dann leben sie noch heute.",
+   "ex_en": "The prince and the princess got married. And they lived happily ever after."
+  },
+  {
+   "de": "um … zu",
+   "en": "(in order) to",
+   "pos": "conj",
+   "ex": "Er ging in die Stadt, um Arbeit zu finden.",
+   "ex_en": "He went to the city to find work."
+  },
+  {
+   "de": "damit",
+   "en": "so that",
+   "pos": "conj",
+   "ex": "Sie sprach langsam, damit die Kinder alles verstanden.",
+   "ex_en": "She spoke slowly so that the children understood everything."
+  },
+  {
+   "de": "arm",
+   "en": "poor",
+   "pos": "adj",
+   "ex": "Die Familie war sehr arm.",
+   "ex_en": "The family was very poor."
+  },
+  {
+   "de": "reich",
+   "en": "rich",
+   "pos": "adj",
+   "ex": "Der Kaufmann wurde sehr reich.",
+   "ex_en": "The merchant became very rich."
+  },
+  {
+   "de": "böse",
+   "en": "evil, wicked; angry",
+   "pos": "adj",
+   "ex": "Die böse Stiefmutter hasste Schneewittchen.",
+   "ex_en": "The wicked stepmother hated Snow White."
+  },
+  {
+   "de": "berühmt",
+   "en": "famous",
+   "pos": "adj",
+   "ex": "Die Brüder Grimm sind auf der ganzen Welt berühmt.",
+   "ex_en": "The Brothers Grimm are famous all over the world."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "praeteritum-regelmaessig-unregelmaessig",
+   "title": "Präteritum: regelmäßige und häufige unregelmäßige Verben",
+   "explain": "You already know the Präteritum of *sein* and *haben* (*war, hatte*). In **written** stories — fairy tales, biographies, novels, news reports — German uses the Präteritum for **all** verbs. In everyday **speech**, most verbs stay in the Perfekt; only *sein, haben*, the modal verbs and a few others (*es gab, ich dachte, ich wusste*) are commonly spoken in the Präteritum.\n\n**Regular verbs: stem + -te + ending**\n\n| | machen | arbeiten |\n|---|---|---|\n| ich | mach**te** | arbeit**ete** |\n| du | mach**test** | arbeit**etest** |\n| er / sie / es | mach**te** | arbeit**ete** |\n| wir | mach**ten** | arbeit**eten** |\n| ihr | mach**tet** | arbeit**etet** |\n| sie / Sie | mach**ten** | arbeit**eten** |\n\nIf the stem ends in *-t* or *-d*, add an extra *-e-*: *arbeitete, wartete, redete*. Separable verbs send the prefix to the end, as always: *Sie **wanderte** 1965 nach Kanada **aus**.*\n\n**Irregular verbs: the vowel changes, and there's no -te.** *ich* and *er/sie/es* have **no ending**:\n\n| | gehen | kommen |\n|---|---|---|\n| ich | **ging** | **kam** |\n| du | ging**st** | kam**st** |\n| er / sie / es | **ging** | **kam** |\n| wir | ging**en** | kam**en** |\n| ihr | ging**t** | kam**t** |\n| sie / Sie | ging**en** | kam**en** |\n\nThe most common ones: *fahren → fuhr, sehen → sah, geben → gab, nehmen → nahm, finden → fand, sprechen → sprach, lesen → las, laufen → lief, schreiben → schrieb, bleiben → blieb, trinken → trank, essen → aß, stehen → stand, sitzen → saß, treffen → traf, werden → wurde*. Some verbs mix both patterns: *denken → dachte, bringen → brachte, wissen → wusste, kennen → kannte*. Modal verbs lose their umlaut: *können → konnte, müssen → musste, dürfen → durfte, wollen → wollte, sollen → sollte*.\n\nTip: in the word lists, the **middle form** (*fährt, **fuhr**, ist gefahren*) is the Präteritum.\n\n- *Es **war** einmal ein König, der drei Töchter **hatte**.* — Once upon a time there was a king who had three daughters.\n- *Eines Tages **ging** die jüngste Tochter in den Wald.* — One day the youngest daughter went into the forest.\n- *Meine Oma **wuchs** in Polen **auf** und **arbeitete** als Lehrerin.* — My grandma grew up in Poland and worked as a teacher.\n- *Plötzlich **kam** ein Wolf und **sprach** mit ihr.* — Suddenly a wolf came and spoke to her.\n\n**Pitfall 1:** the *ich* and *er* forms are the same, with no *-t*: *ich ging, er ging* (not ~~er gingt~~).\n\n**Pitfall 2:** don't add *-te* to irregular verbs: ~~gehte~~ → ***ging***, ~~laufte~~ → ***lief***.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Früher ___ meine Großeltern in Polen. (leben)",
+     "answers": [
+      "lebten"
+     ],
+     "en": "My grandparents used to live in Poland."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der König ___ drei Töchter. (haben)",
+     "answers": [
+      "hatte"
+     ],
+     "en": "The king had three daughters."
+    },
+    {
+     "type": "gap",
+     "prompt": "Es ___ einmal ein armes Mädchen. (sein)",
+     "answers": [
+      "war"
+     ],
+     "en": "Once upon a time there was a poor girl."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie ___ jeden Tag zehn Stunden in der Fabrik. (arbeiten)",
+     "answers": [
+      "arbeitete"
+     ],
+     "en": "She worked ten hours a day in the factory."
+    },
+    {
+     "type": "gap",
+     "prompt": "Plötzlich ___ ein Wolf aus dem Wald. (kommen)",
+     "answers": [
+      "kam"
+     ],
+     "en": "Suddenly a wolf came out of the forest."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Prinz ___ die Prinzessin und ___ sie. (sehen, küssen)",
+     "answers": [
+      "sah | küsste"
+     ],
+     "en": "The prince saw the princess and kissed her."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir ___ lange auf den Bus. (warten)",
+     "answers": [
+      "warteten"
+     ],
+     "en": "We waited a long time for the bus."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich ___ ihm einen langen Brief. (schreiben)",
+     "answers": [
+      "schrieb"
+     ],
+     "en": "I wrote him a long letter."
+    },
+    {
+     "type": "choice",
+     "prompt": "Gestern ___ ich früh ins Bett.",
+     "options": [
+      "ging",
+      "gehte",
+      "gingte"
+     ],
+     "answer": 0,
+     "explain": "*gehen* is irregular: *ging*, with no *-te*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Junge ___ schnell nach Hause.",
+     "options": [
+      "lief",
+      "laufte",
+      "liefte"
+     ],
+     "answer": 0,
+     "explain": "*laufen → lief*. Irregular verbs change the vowel and don't take *-te*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Als Kind ___ ich nicht schwimmen.",
+     "options": [
+      "konnte",
+      "könnte",
+      "kann"
+     ],
+     "answer": 0,
+     "explain": "Past of *können* = *konnte* (no umlaut). *könnte* is the polite Konjunktiv II (*could*)."
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into Präteritum: Sie fährt nach Berlin und findet dort Arbeit.",
+     "answers": [
+      "Sie fuhr nach Berlin und fand dort Arbeit."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into Präteritum: Wir trinken Tee und sprechen über das Leben.",
+     "answers": [
+      "Wir tranken Tee und sprachen über das Leben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into Präteritum: Er wandert 1960 nach Amerika aus.",
+     "answers": [
+      "Er wanderte 1960 nach Amerika aus."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "verließ",
+      "die",
+      "das",
+      ".",
+      "Eines",
+      "Tages",
+      "Schloss",
+      "Prinzessin"
+     ],
+     "answers": [
+      "Eines Tages verließ die Prinzessin das Schloss.",
+      "Die Prinzessin verließ eines Tages das Schloss."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Once upon a time there was a king who had a beautiful daughter.",
+     "answers": [
+      "Es war einmal ein König, der eine schöne Tochter hatte.",
+      "Es war einmal ein König, der hatte eine schöne Tochter."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Waldbrand ___ viele Bäume.",
+     "answers": [
+      "zerstörte"
+     ],
+     "en": "The forest fire destroyed many trees.",
+     "hint": "zerstören"
+    },
+    {
+     "type": "gap",
+     "prompt": "Am Mittag ___ die Temperatur auf 35 Grad.",
+     "answers": [
+      "stieg"
+     ],
+     "en": "At midday the temperature rose to 35 degrees.",
+     "hint": "steigen"
+    }
+   ]
+  },
+  {
+   "id": "finale-saetze-um-zu-damit",
+   "title": "Finale Sätze: um … zu und damit",
+   "explain": "Both of these answer the question ***Wozu?*** (*What for?*): they give a **purpose**, like English *(in order) to* and *so that*.\n\n**um … zu + infinitive** — when both parts have the **same subject**:\n*Ich lerne Deutsch. Ich will in Wien arbeiten.* → *Ich lerne Deutsch, **um** in Wien **zu arbeiten**.*\nThe subject disappears, so does a modal like *wollen / möchten*, and **zu + infinitive** goes to the end.\n\n**damit + verb at the end** — when the subjects are **different**:\n*Ich spreche langsam. Alle sollen mich verstehen.* → *Ich spreche langsam, **damit** alle mich **verstehen**.*\n*damit* starts a subordinate clause, like *weil*. Modals such as *sollen / wollen* are usually dropped; *können* often stays (*damit du mich anrufen **kannst***).\n\n| | same subject | different subjects |\n|---|---|---|\n| | **um … zu** + infinitive | **damit** + verb at the end |\n| | *Sie spart, **um** ein Auto **zu kaufen**.* | *Sie spart, **damit** ihre Kinder studieren **können**.* |\n\nWith **separable verbs**, *zu* goes between the prefix and the verb, written as one word: *auf**zu**stehen, an**zu**rufen, mit**zu**nehmen*.\n\n- *Er ging nach Hamburg, **um** Arbeit **zu finden**.* — He went to Hamburg to find work.\n- *Die Mutter erzählt eine Geschichte, **damit** das Kind **einschläft**.* — The mother tells a story so that the child falls asleep.\n- *Ich gebe dir meine Nummer, **damit** du mich anrufen **kannst**.* — I'll give you my number so that you can call me.\n\n**How to build um … zu:** (1) comma; (2) *um*; (3) the rest of the clause **without** a subject; (4) *zu* + infinitive at the very end. **How to build damit:** (1) comma; (2) *damit*; (3) the new subject; (4) the rest; (5) the conjugated verb at the end.\n\n**Pitfall 1:** English *for* or *to* is not *für*: ~~Ich gehe zur Bank für Geld holen~~ → *Ich gehe zur Bank, **um** Geld **zu holen**.*\n\n**Pitfall 2:** no subject and no conjugated verb in an *um … zu* clause: ~~um ich kann arbeiten~~ → *um **zu arbeiten***. If two different people are involved, you **must** use *damit*.\n\n(*damit* can also mean *with it* — you met that in unit A2-07. As a conjunction it means *so that* and sends the verb to the end.)\n\n**Ready for the exam: Goethe-Zertifikat A2**\n\nThis is the adult exam as the Goethe-Institut describes it (regulations of September 2025). Check the [latest Modellsatz](https://www.goethe.de/pro/relaunch/prf/materialien/A2/A2_Modellsatz_Erwachsene.pdf) and your exam centre, as details can change.\n\n| part | time | what you do |\n|---|---|---|\n| **Lesen** | 30 min | 20 items in 4 parts |\n| **Hören** | about 30 min | 20 items in 4 parts; two parts play only once |\n| **Schreiben** | 30 min | a message to a friend (20–30 words) and a more formal e-mail (30–40 words), three points each |\n| **Sprechen** | about 15 min for two | questions from word cards, talk about your life, plan something together; no preparation time |\n\n**To pass:** at least 60 of 100 points (25 per part), including 45 of 75 for the written parts and 15 of 25 for Sprechen. No dictionaries or phones.\n\n**Strategy:** read the questions first; you don't need every word. In Schreiben cover **all three points** and fit the tone: *Liebe Anna, … Viele Grüße* with *du*, *Sehr geehrte Frau Albrecht, … Mit freundlichen Grüßen* with *Sie*. In Sprechen a one-word card becomes a full question (*Beruf?* → *Was sind Sie von Beruf?*), and in Teil 3 keep suggesting until you agree.\n\nBefore the exam, do the whole Modellsatz once with a timer.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich lerne Deutsch, ___ in Wien zu arbeiten.",
+     "answers": [
+      "um"
+     ],
+     "en": "I'm learning German in order to work in Vienna."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich spreche langsam, ___ alle mich verstehen.",
+     "answers": [
+      "damit"
+     ],
+     "en": "I speak slowly so that everyone understands me."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie spart Geld, um eine Weltreise zu ___. (machen)",
+     "answers": [
+      "machen"
+     ],
+     "en": "She's saving money to go on a trip around the world."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir fahren in die Stadt, um Freunde ___. (treffen)",
+     "answers": [
+      "zu treffen"
+     ],
+     "en": "We're going into town to meet friends."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich stelle den Wecker, um früh ___. (aufstehen)",
+     "answers": [
+      "aufzustehen"
+     ],
+     "en": "I'm setting the alarm so as to get up early."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Mutter erzählt eine Geschichte, ___ das Kind einschläft.",
+     "answers": [
+      "damit"
+     ],
+     "en": "The mother tells a story so that the child falls asleep."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich gehe zur Bank, ___ Geld zu holen.",
+     "options": [
+      "um",
+      "damit",
+      "für"
+     ],
+     "answer": 0,
+     "explain": "Same subject (*ich*) and *zu* + infinitive at the end: **um … zu**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich gebe dir meine Nummer, ___ du mich anrufen kannst.",
+     "options": [
+      "um",
+      "damit",
+      "dass"
+     ],
+     "answer": 1,
+     "explain": "Different subjects (*ich* / *du*) and a conjugated verb at the end: **damit**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Why are you learning German? — To read fairy tales in the original.",
+     "options": [
+      "Für Märchen im Original lesen.",
+      "Um Märchen im Original zu lesen.",
+      "Um zu lesen Märchen im Original."
+     ],
+     "answer": 1,
+     "explain": "*um* first, *zu* + infinitive at the very end."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er steht früh auf, ___.",
+     "options": [
+      "um den Zug nicht zu verpassen",
+      "damit er verpasst den Zug nicht",
+      "um er den Zug nicht verpasst"
+     ],
+     "answer": 0,
+     "explain": "Same subject: *um … zu*, with no subject and the infinitive at the end."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with um … zu: Ich fahre nach Hamburg. Ich besuche meine Tante.",
+     "answers": [
+      "Ich fahre nach Hamburg, um meine Tante zu besuchen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with damit: Ich mache das Licht an. Die Kinder können lesen.",
+     "answers": [
+      "Ich mache das Licht an, damit die Kinder lesen können."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with um … zu or damit: Ich lerne jeden Tag. Ich bestehe die Prüfung.",
+     "answers": [
+      "Ich lerne jeden Tag, um die Prüfung zu bestehen.",
+      "Ich lerne jeden Tag, damit ich die Prüfung bestehe."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "ein",
+      "beginnen",
+      "Leben",
+      "wanderte",
+      "Sie",
+      "neues",
+      "Kanada",
+      "nach",
+      "zu",
+      "um",
+      ".",
+      "aus",
+      ","
+     ],
+     "answers": [
+      "Sie wanderte nach Kanada aus, um ein neues Leben zu beginnen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I'm saving money to buy a car.",
+     "answers": [
+      "Ich spare Geld, um ein Auto zu kaufen.",
+      "Ich spare, um ein Auto zu kaufen.",
+      "Ich spare Geld, damit ich ein Auto kaufen kann.",
+      "Ich spare, damit ich ein Auto kaufen kann."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Speak louder so that everyone can hear you. (du)",
+     "answers": [
+      "Sprich lauter, damit alle dich hören können.",
+      "Sprich lauter, damit dich alle hören können.",
+      "Sprich lauter, damit alle dich hören.",
+      "Sprich lauter, damit dich alle hören.",
+      "Sprich lauter, damit jeder dich hören kann.",
+      "Sprich lauter, damit dich jeder hören kann."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "In der Prüfung schreiben Sie Ihrem Chef, Herrn Wolf, eine E-Mail. Wie beginnen Sie?",
+     "options": [
+      "Sehr geehrter Herr Wolf,",
+      "Hallo Wolf,",
+      "Lieber Chef!"
+     ],
+     "answer": 0,
+     "explain": "A boss gets the formal greeting, with the ending *-er* for a man. It ends with *Mit freundlichen Grüßen*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Prüfung, Sprechen Teil 1. Karte: *Beruf?* Fragen Sie Ihre Partnerin (du).",
+     "answers": [
+      "Was bist du von Beruf?",
+      "Was machst du beruflich?",
+      "Was ist dein Beruf?",
+      "Als was arbeitest du?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Prüfung, Sprechen Teil 1. Karte: *Wohnort?* Fragen Sie Ihre Partnerin (du).",
+     "answers": [
+      "Wo wohnst du?",
+      "Wo lebst du?",
+      "Was ist dein Wohnort?"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Prüfung, Sprechen Teil 3: Am Samstag kann ich nicht. ___ du am Sonntag Zeit?",
+     "answers": [
+      "Hast"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir sammeln Müll, ___ der Park sauber bleibt.",
+     "answers": [
+      "damit"
+     ],
+     "en": "We collect rubbish so that the park stays clean."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with um … zu: Sie bringt die Pfandflaschen zurück. Sie möchte das Pfand bekommen.",
+     "answers": [
+      "Sie bringt die Pfandflaschen zurück, um das Pfand zu bekommen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with um … zu: Er sammelt Altpapier. Er will etwas für den Umweltschutz tun.",
+     "answers": [
+      "Er sammelt Altpapier, um etwas für den Umweltschutz zu tun."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Wir nehmen keine Plastiktüte, ___ die Natur nicht so verschmutzt wird.",
+     "options": [
+      "damit",
+      "um",
+      "dass"
+     ],
+     "answer": 0,
+     "explain": "Different subjects, so *damit*, with the verb at the end."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Die Geschichte meiner Oma",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Meine Oma Erika kam 1948 in einem kleinen Dorf bei Dresden zur Welt.",
+    "en": "My grandma Erika was born in 1948 in a small village near Dresden."
+   },
+   {
+    "de": "Ihre Familie war arm, und sie wuchs mit fünf Geschwistern auf. Im Sommer spielten die Kinder auf der Wiese hinter dem Haus.",
+    "en": "Her family was poor, and she grew up with five brothers and sisters. In summer the children played in the meadow behind the house."
+   },
+   {
+    "de": "Schon als Kind liebte sie Geschichten. Jeden Abend las sie ihren kleinen Brüdern Märchen vor.",
+    "en": "Even as a child she loved stories. Every evening she read fairy tales to her little brothers."
+   },
+   {
+    "de": "Mit sechzehn musste sie die Schule verlassen. Sie arbeitete in einer Fabrik, damit ihre Familie mehr Geld hatte.",
+    "en": "At sixteen she had to leave school. She worked in a factory so that her family had more money."
+   },
+   {
+    "de": "Aber sie hatte einen Traum: Sie wollte Schriftstellerin werden.",
+    "en": "But she had a dream: she wanted to become a writer."
+   },
+   {
+    "de": "Deshalb schrieb sie jede Nacht nach der Arbeit kleine Geschichten in ein Heft. Auch bei Gewitter ohne Strom schrieb sie weiter, mit einer Kerze.",
+    "en": "So every night after work she wrote little stories in a notebook. Even in a thunderstorm with no electricity she kept writing, by candlelight."
+   },
+   {
+    "de": "1968 lernte sie auf einem Tanzabend meinen Opa Klaus kennen. Die beiden verliebten sich sofort.",
+    "en": "In 1968 she met my grandpa Klaus at a dance. The two of them fell in love straight away."
+   },
+   {
+    "de": "Zwei Jahre später heirateten sie und zogen nach Leipzig. Zuerst wohnten sie in einer Wohngemeinschaft.",
+    "en": "Two years later they got married and moved to Leipzig. At first they lived in a flat-share."
+   },
+   {
+    "de": "Dort bekam sie zwei Kinder, meine Mutter und meinen Onkel.",
+    "en": "There she had two children, my mother and my uncle."
+   },
+   {
+    "de": "Damals hatte sie wenig Zeit für sich. Trotzdem schrieb sie weiter, meistens am frühen Morgen.",
+    "en": "At that time she had little time for herself. She kept on writing anyway, mostly early in the morning."
+   },
+   {
+    "de": "Mit fünfzig schickte sie endlich ein Buch mit Kindergeschichten an einen Verlag.",
+    "en": "At fifty she finally sent a book of children's stories to a publisher."
+   },
+   {
+    "de": "Niemand glaubte daran, aber plötzlich kam ein Brief: Der Verlag wollte das Buch drucken!",
+    "en": "Nobody believed it would work, but suddenly a letter came: the publisher wanted to print the book!"
+   },
+   {
+    "de": "Das Buch hatte großen Erfolg, und Oma wurde in unserer Stadt ein bisschen berühmt.",
+    "en": "The book was a great success, and Grandma became a little bit famous in our town."
+   },
+   {
+    "de": "Heute ist sie achtundsiebzig und erzählt ihren Enkeln immer noch Geschichten.",
+    "en": "Today she's seventy-eight and still tells her grandchildren stories."
+   },
+   {
+    "de": "Und manchmal sagt sie: „Man ist nie zu alt, um einen Traum wahr zu machen.“",
+    "en": "And sometimes she says: 'You're never too old to make a dream come true.'"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wo kam Erika zur Welt?",
+    "options": [
+     "in Leipzig",
+     "in einem Dorf bei Dresden",
+     "in Dresden"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum arbeitete sie mit sechzehn in einer Fabrik?",
+    "options": [
+     "damit ihre Familie mehr Geld hatte",
+     "um Schriftstellerin zu werden",
+     "weil sie die Schule nicht mochte"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "1968 ___ sie Klaus auf einem Tanzabend kennen.",
+    "answers": [
+     "lernte"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Wann schrieb sie, als ihre Kinder klein waren?",
+    "options": [
+     "meistens am frühen Morgen",
+     "in der Fabrik",
+     "nie"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was machte Erika mit fünfzig?",
+    "options": [
+     "Sie schickte ein Buch an einen Verlag.",
+     "Sie heiratete Klaus.",
+     "Sie zog nach Dresden."
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "Fluency: linking words in connected speech",
+  "explain": "At A2 you can already build long sentences. The next step is to **say them as one smooth line** instead of word by word. Native speakers group words into **chunks** (*Sinngruppen*) and run the words inside a chunk together, without pauses.\n\n**1. Speak in chunks.** *Es war einmal | ein armer König, | der drei Töchter hatte.* Pause only at commas and between chunks; inside a chunk, glide from word to word.\n\n**2. Consonants run together.** When a word ends with the same (or a very similar) consonant as the next one begins with, say it **once**, just a little longer: *und‿dann*, *mit‿dem Zug*, *hat‿trotzdem*, *ist‿toll*.\n\n**3. But don't link into vowels.** English links *an‿apple*, and French links too, but German keeps the **glottal stop** (the little catch from unit A1-10) before a word that starts with a vowel: *ein | Apfel*, *am | Abend*, *sie | ist | eingeschlafen*. Linking here (*einapfel*) is one of the things that makes English speakers sound foreign.\n\n**4. Little words get short.** Unstressed words like *es, ein, den, du, und* are said quickly and weakly, so the stressed words stand out. Some are even written short: *Wie geht's? Gibt's hier …?* In relaxed speech you'll also hear *haste* (*hast du*), *ham wir* (*haben wir*) and *'n* (*ein*). Learn to understand these; in your own speech the gentle forms (*geht's, gibt's, hab' ich*) are enough.\n\n**The trap for English speakers:** either chopping every word apart (robotic), or linking across vowels the English way. Practise each line below slowly in chunks, then faster, keeping the glottal stops.",
+  "items": [
+   {
+    "de": "Wie geht's?",
+    "en": "How are you? (geht es → geht's)"
+   },
+   {
+    "de": "Gibt's hier ein Café?",
+    "en": "Is there a café here? (gibt es → gibt's)"
+   },
+   {
+    "de": "und dann",
+    "en": "and then (one long d)"
+   },
+   {
+    "de": "mit dem Zug",
+    "en": "by train (mit‿dem: one t/d sound)"
+   },
+   {
+    "de": "Er hat trotzdem gelacht.",
+    "en": "He laughed anyway. (hat‿trotzdem: one long t)"
+   },
+   {
+    "de": "Hast du Zeit?",
+    "en": "Have you got time? (casual: 'haste Zeit?')"
+   },
+   {
+    "de": "am Abend",
+    "en": "in the evening (glottal stop: am | Abend)"
+   },
+   {
+    "de": "ein altes Auto",
+    "en": "an old car (no linking: ein | altes | Auto)"
+   },
+   {
+    "de": "Es war einmal ein König.",
+    "en": "Once upon a time there was a king."
+   },
+   {
+    "de": "Eines Tages ging sie in den Wald.",
+    "en": "One day she went into the forest."
+   },
+   {
+    "de": "Sie ist um sechs Uhr aufgestanden.",
+    "en": "She got up at six o'clock. (sie | ist | um …)"
+   },
+   {
+    "de": "Ich lerne Deutsch, um in Wien zu arbeiten.",
+    "en": "I'm learning German to work in Vienna. (two chunks: pause at the comma)"
+   },
+   {
+    "de": "Und wenn sie nicht gestorben sind, dann leben sie noch heute.",
+    "en": "And they lived happily ever after. (two chunks)"
+   }
+  ]
+ },
+ "speak": {
+  "title": "Familiengeschichten",
+  "setting_en": "In the coffee break your colleague Paula tells you about her Italian grandmother, who came to Germany in the 1960s. She asks about your family. Tell her the story of a person in your family (or a famous person you admire): where they grew up, what they did, an important decision and why they made it.",
+  "role": "Paula, 35, your colleague, warm and curious, a good listener. Uses 'du'. Speaks A2 German: tells her own story in short Präteritum sentences (kam, wanderte aus, arbeitete), asks follow-up questions ('Und was passierte dann?', 'Warum ist sie weggegangen?'), and reacts with interest ('Echt? Wie spannend!').",
+  "goals": [
+   "Say where the person grew up (… wuchs in … auf)",
+   "Say what they did, in the Präteritum (arbeitete, ging, lebte …)",
+   "Tell what happened one day (Eines Tages …)",
+   "Explain why they did it with um … zu or damit",
+   "Say how the story ended (Am Ende …)",
+   "Ask Paula a question about her grandmother",
+   "React to Paula's story (Wie spannend!)"
+  ],
+  "opener": "Weißt du, meine Oma kam aus Italien. Sie wanderte 1964 nach Deutschland aus, um hier zu arbeiten. Und deine Familie? Hast du auch so eine Geschichte?",
+  "useful": [
+   "Mein Opa wuchs in … auf.",
+   "Damals war das Leben sehr schwer.",
+   "Mit zwanzig ging er nach …, um … zu …",
+   "Sie arbeitete viel, damit ihre Kinder …",
+   "Eines Tages …",
+   "Am Ende …",
+   "Und was passierte dann?",
+   "Wie spannend!"
+  ],
+  "lines": [
+   {
+    "de": "Mein Opa wuchs in einem kleinen Dorf auf.",
+    "en": "My grandad grew up in a small village.",
+    "frame": "… wuchs in … auf."
+   },
+   {
+    "de": "Damals war das Leben sehr schwer.",
+    "en": "Life was very hard back then."
+   },
+   {
+    "de": "Mit zwanzig ging er nach Deutschland, um Arbeit zu finden.",
+    "en": "At twenty he went to Germany to find work.",
+    "frame": "… ging er nach …, um … zu …"
+   },
+   {
+    "de": "Sie arbeitete viel, damit ihre Kinder studieren konnten.",
+    "en": "She worked a lot so that her children could study.",
+    "frame": "Sie arbeitete viel, damit ihre Kinder …"
+   },
+   {
+    "de": "Eines Tages lernte er meine Oma kennen.",
+    "en": "One day he met my grandma."
+   },
+   {
+    "de": "Am Ende blieb er für immer in Deutschland.",
+    "en": "In the end he stayed in Germany for good."
+   },
+   {
+    "de": "Und was passierte dann?",
+    "en": "And what happened then?"
+   },
+   {
+    "de": "Wie spannend!",
+    "en": "How exciting."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Exam practice: this is the format of the writing part of the Goethe-Zertifikat A2 (30 minutes). Write both texts and cover all three points in each. Part 1: you can't go to the cinema with your friend Jonas tonight. Write him a text message (20-30 words). Part 2: your landlady, Frau Albrecht, has written to you: on Friday at 9 o'clock a tradesman is coming to repair the heating. Write her an e-mail (30-40 words).",
+  "task_de": "Teil 1: Sie können heute Abend nicht mit Ihrem Freund Jonas ins Kino gehen. Schreiben Sie ihm eine SMS (20–30 Wörter). Teil 2: Ihre Vermieterin, Frau Albrecht, schreibt Ihnen: Am Freitag um 9 Uhr kommt ein Handwerker und repariert die Heizung. Schreiben Sie Frau Albrecht eine E-Mail (30–40 Wörter).",
+  "points": [
+   "Teil 1: Entschuldigen Sie sich.",
+   "Teil 1: Schreiben Sie, warum Sie nicht kommen können.",
+   "Teil 1: Schlagen Sie einen neuen Tag vor.",
+   "Teil 2: Bedanken Sie sich für die Information.",
+   "Teil 2: Schreiben Sie, warum Sie am Freitag nicht zu Hause sind.",
+   "Teil 2: Fragen Sie nach einem neuen Termin."
+  ],
+  "min_words": 50
+ },
+ "real": [
+  {
+   "title": "Ein Bürger dieser Stadt",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/ein-bürger-dieser-stadt/l-40608781",
+   "minutes": 20,
+   "task": "Watch, then do the exercises on irregular Präteritum verbs and the longer reading text. Make a list of the Präteritum forms (war, ging, kam, fand) with their infinitives."
+  },
+  {
+   "title": "🇩🇪 Die Gebrüder Grimm | Märchen | langsames Deutsch",
+   "source": "Slow German - lerne Deutsch mit Annik!",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=ksUHSevJGoI",
+   "minutes": 6,
+   "task": "Listen to this short slow-German biography of the Brothers Grimm. Note every Präteritum verb, then retell their story in 5 sentences, with one um ... zu clause (Sie reisten, um Märchen zu sammeln)."
+  },
+  {
+   "title": "Das brauche ich!",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/das-brauche-ich/l-40606838",
+   "minutes": 18,
+   "task": "Watch and do the exercises on clauses with um ... zu and damit. Write 3 sentences about why a character in a story did something, using each form."
+  }
+ ]
+}

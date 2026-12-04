@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "c1-11",
+ "title": "Referat im Seminar: Ergebnisse präsentieren und verteidigen",
+ "setting_en": "You are a master's student in a sociology seminar at a German university. You present the results of a small study (choose your own topic or use this one: an online survey of 180 students at your university on how they use AI tools for academic writing – 63 % use them at least weekly, mostly for research and phrasing, 12 % for whole text passages; students in their first year use them more than advanced students). Give a structured 3-4 minute presentation (question, method, key results with a chart description, interpretation, limitations), then answer critical questions from your professor and discuss the implications.",
+ "role": "Prof. Dr. Thomas Reinhardt, 58, professor of sociology. Formal 'Sie', courteous but exacting, speaks fluent academic German at full native complexity: Nominalstil, Konjunktiv, hedging and some Latin-based terms (Selektionseffekt, Kausalität, Operationalisierung). He lets the learner finish the presentation, then probes methodology (sample size, self-selection, how 'use' was defined, correlation vs causation), challenges overconfident claims, asks for alternative explanations and asks what follows for university policy. Praises precise hedging and good structure; if the learner gets stuck, he rephrases the question once.",
+ "opener": "So, dann kommen wir zum Referat von heute. Sie haben ja eine kleine eigene Erhebung durchgeführt – da bin ich gespannt. Sie haben etwa vier Minuten, danach möchte ich mit Ihnen und der Gruppe vor allem über die Methodik sprechen. Bitte, Sie haben das Wort.",
+ "beats": [
+  {
+   "partner": "Opens the session, gives the learner about four minutes and hands them the floor.",
+   "task": "State your research question with 'inwiefern'.",
+   "guide": "Thank you. My presentation is about the question of how far students use AI tools in academic writing.",
+   "model": "Vielen Dank. In meinem Referat geht es um die Frage, inwiefern Studierende KI-Werkzeuge beim wissenschaftlichen Schreiben nutzen."
+  },
+  {
+   "partner": "Nods and lets them go on with the presentation.",
+   "task": "Describe your method, naming the survey and the sample.",
+   "guide": "First, the method: I collected the data by means of an online survey; the sample comprises 180 students from all subjects.",
+   "model": "Zunächst zur Methodik: Die Daten habe ich mittels einer Online-Erhebung gewonnen; die Stichprobe umfasst 180 Studierende aller Fachrichtungen."
+  },
+  {
+   "partner": "Listens attentively, looking at the chart on the screen.",
+   "task": "Describe the key result with a precise figure from the chart.",
+   "guide": "As you can see from the chart, the proportion of those who use AI at least weekly is 63 per cent.",
+   "model": "Wie Sie dem Schaubild entnehmen können, liegt der Anteil derjenigen, die KI mindestens wöchentlich nutzen, bei 63 Prozent."
+  },
+  {
+   "partner": "Makes a brief note and lets them continue.",
+   "task": "Compare first-year and advanced students in percentage points.",
+   "guide": "Among advanced students, the figure is around ten percentage points lower than among first-year students.",
+   "model": "Bei den höheren Semestern liegt der Wert im Vergleich zu den Erstsemestern um rund zehn Prozentpunkte niedriger."
+  },
+  {
+   "partner": "Raises an eyebrow, curious how they will interpret the difference.",
+   "task": "Interpret the difference cautiously, with 'deuten darauf hin'.",
+   "guide": "The findings suggest that first-year students compensate for a lack of writing routine by turning to AI more often.",
+   "model": "Die Befunde deuten darauf hin, dass Erstsemester fehlende Schreibroutinen kompensieren, indem sie häufiger auf KI zurückgreifen."
+  },
+  {
+   "partner": "Glances at the clock as the presentation nears its end.",
+   "task": "Name a limitation of your study.",
+   "guide": "It should be noted that the results can only partly be generalised, since the sample comes from a single university.",
+   "model": "Einschränkend ist anzumerken, dass die Ergebnisse nur bedingt verallgemeinerbar sind, da die Stichprobe aus einer einzigen Hochschule stammt."
+  },
+  {
+   "partner": "Thanks them, praises the clear structure, then asks whether a voluntary online survey mainly attracts students who already like AI.",
+   "task": "Accept the objection and name the selection effect.",
+   "guide": "That's a fair objection. A selection effect can't be ruled out, since participation was voluntary.",
+   "model": "Das ist ein berechtigter Einwand. Ein Selektionseffekt lässt sich nicht ausschließen, da die Teilnahme freiwillig war."
+  },
+  {
+   "partner": "Probes further: 'use' seems so broadly defined that even a spell-checker would count.",
+   "task": "Politely disagree and explain how you defined 'use'.",
+   "guide": "I'd like to disagree with you a little there: in the questionnaire, the term \"use\" explicitly referred to generative AI, broken down into research, phrasing and whole passages.",
+   "model": "Da möchte ich Ihnen etwas widersprechen: Im Fragebogen bezog sich der Begriff „Nutzung“ ausdrücklich auf generative KI, differenziert nach Recherche, Formulierung und ganzen Passagen."
+  },
+  {
+   "partner": "Challenges the interpretation: isn't it rash to read missing skills into a mere correlation? What else could explain it?",
+   "task": "Concede the point and offer an alternative explanation.",
+   "guide": "Admittedly, a correlation is not yet a causal link. In my view, a cohort effect is also conceivable: younger students are simply more familiar with the tools.",
+   "model": "Ein Zusammenhang ist zugegebenermaßen noch kein Kausalzusammenhang. Denkbar wäre meines Erachtens auch ein Kohorteneffekt: Jüngere sind mit den Werkzeugen schlicht vertrauter."
+  },
+  {
+   "partner": "Accepts that, praises the careful hedging and asks what follows from all this for university policy.",
+   "task": "Put a thesis up for discussion and ask his view.",
+   "guide": "Finally, I'd like to put this thesis up for discussion: universities should teach how to use AI instead of banning it. What do you think?",
+   "model": "Abschließend möchte ich folgende These zur Diskussion stellen: Hochschulen sollten den Umgang mit KI lehren, statt ihn zu verbieten. Wie sehen Sie das?"
+  }
+ ]
+}

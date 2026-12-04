@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-app="language">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eszett</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='%232e7a8a'/%3E%3Ctext x='14.5' y='25' text-anchor='middle' font-family='New York, ui-serif, Georgia, serif' font-size='26' font-weight='700' fill='%23ffffff'%3E%C3%9F%3C/text%3E%3Ccircle cx='24.3' cy='23.6' r='1.9' fill='%23d97757'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/vendor/codemirror_5.65.16_codemirror.min.css">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/learn.css">
+  <link rel="stylesheet" href="/language/deutsch.css">
+  <link rel="stylesheet" href="/language/playground.css">
+  <script src="/vendor/codemirror_5.65.16_codemirror.min.js"></script>
+  <script src="/vendor/codemirror_5.65.16_mode_python_python.min.js"></script>
+  <script src="/vendor/codemirror_5.65.16_mode_javascript_javascript.min.js"></script>
+  <script src="/vendor/codemirror_5.65.16_mode_shell_shell.min.js"></script>
+  <script src="/vendor/codemirror_5.65.16_mode_sql_sql.min.js"></script>
+  <script src="/vendor/codemirror_5.65.16_addon_runmode_runmode.min.js"></script>
+  <script src="/vendor/marked_12.0.2_marked.min.js"></script>
+  <script src="/vendor/dompurify_3.1.6_purify.min.js"></script>
+</head>
+<body>
+<div id="app" class="show-assistant">
+  <aside id="nav">
+    <div class="nav-head">
+      <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">ß</span><span id="brand-name">Eszett</span></a>
+      <button class="icon-btn" id="nav-collapse" title="Hide sidebar" data-icon="panelLeft"></button>
+    </div>
+    <nav class="nav-links fade-top" id="nav-de">
+      <a class="nav-item" href="#/de" data-nav="de"><span data-icon="home"></span><span class="name">Today</span></a>
+      <a class="nav-item" href="#/de/path" data-nav="de/path de/unit de/words de/level de/mix de/tests"><span data-icon="map"></span><span class="name">Course</span><span class="badge" id="badge-de-level"></span></a>
+      <a class="nav-item" href="#/de/review" data-nav="de/review"><span data-icon="layers"></span><span class="name">Review</span><span class="badge" id="badge-de-review"></span></a>
+      <a class="nav-item" href="#/de/vocab" data-nav="de/vocab"><span data-icon="book"></span><span class="name">Vocabulary</span></a>
+      <a class="nav-item" href="#/de/dict" data-nav="de/dict"><span data-icon="library"></span><span class="name">Dictionary</span><span class="kbd nav-kbd" id="nav-kbd-k" title="Look a word up from any page">⌘K</span></a>
+      <a class="nav-item" href="#/de/grammar" data-nav="de/grammar"><span data-icon="type"></span><span class="name">Grammar</span></a>
+      <a class="nav-item" href="#/de/speak" data-nav="de/speak de/input de/write de/playground de/drills"><span data-icon="spark"></span><span class="name">Practice</span></a>
+      <a class="nav-item" href="#/de/progress" data-nav="de/progress de/mind de/settings"><span data-icon="chart"></span><span class="name">You</span></a>
+    </nav>
+    <div class="nav-foot">
+      <button class="icon-btn" id="theme-toggle" title="Theme: system" data-icon="sun"></button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <button class="icon-btn" id="nav-expand" data-open-nav title="Show sidebar" data-icon="panelLeft"></button>
+    <div id="view"></div>
+  </main>
+
+  <div id="resizer" title="Drag to resize"></div>
+
+  <!-- With the assistant closed, its button has a column of its own: pages end before it, never under it. -->
+  <div id="as-rail"><button id="assistant-fab" title="Assistant (⌘J)"><span data-icon="spark"></span></button></div>
+
+  <aside id="assistant">
+    <header class="as-head">
+      <span class="ctx-label" id="ctx-chip" title="What the assistant sees with your next message"><span data-icon="eye"></span><span class="txt">This page</span></span>
+      <span class="interview-badge" id="interview-badge" hidden>Help limited: exam in progress</span>
+      <span class="mode-chip" id="mode-chip" hidden></span>
+      <div class="spacer"></div>
+      <select id="model" hidden>
+        <option value="">Default</option>
+        <option value="opus">Opus</option>
+        <option value="sonnet">Sonnet</option>
+        <option value="haiku">Haiku</option>
+      </select>
+      <button class="icon-btn" id="as-menu-btn" title="Context and model" data-icon="more" aria-haspopup="menu" aria-expanded="false"></button>
+      <button class="icon-btn" id="new-chat" title="New conversation" data-icon="newChat"></button>
+      <button class="icon-btn" id="assistant-close" title="Close (⌘J)" data-icon="x"></button>
+      <div class="as-menu" id="as-menu" role="menu" hidden></div>
+    </header>
+    <div id="chat" class="fade-top">
+      <div class="empty" id="chat-empty">
+        <span class="spark big" data-icon="spark"></span>
+        <h2>How can I help?</h2>
+        <p>I'm your German teacher. I see the page you're on: the unit, the exercise, your answer, the card. Ask me anything, in English or German; I'll nudge before I tell on graded work.</p>
+        <div class="suggestions" id="suggestions"></div>
+      </div>
+      <div id="chat-spacer"></div>
+    </div>
+    <form id="composer">
+      <button type="button" id="scroll-bottom" title="Scroll to bottom" data-icon="arrowDown"></button>
+      <div class="composer-box">
+        <textarea id="prompt" rows="1" placeholder="Ask your German teacher…" spellcheck="true"></textarea>
+        <button type="submit" class="send-btn" id="send" title="Send (Enter)" data-icon="enter"></button>
+      </div>
+    </form>
+  </aside>
+</div>
+<div id="modal-root"></div>
+<div id="toast"></div>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

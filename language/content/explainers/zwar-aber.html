@@ -1,0 +1,59 @@
+<!--card {"id": "zwar-aber", "title": "zwar … aber: admit one thing, stress another", "level": "B1", "summary": "zwar admits a point and tells the listener that a contrast is coming with aber. Position 1 is possible, but then the verb follows.", "points": ["b1-06/konnektor-zwar-aber"]} -->
+<style>
+  .zw-mark { margin-left: -3px; font-family: var(--serif); font-size: 17px; }
+  .zw-cap { display: inline-grid; justify-items: center; }
+  .zw-cap > span { grid-area: 1 / 1; transition: opacity .25s; }
+</style>
+<p class="ex-idea"><span class="de">zwar</span> admits a point and announces a contrast: <em>yes, X is true, but Y</em>. The real message comes with <span class="de">aber</span>.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <div class="ex-sentence">
+      <span class="ex-tok" data-t="das"><span class="zw-cap"><span data-t="big-d">D</span><span data-t="small-d">d</span></span>as Zimmer</span>
+      <span class="ex-tok verb" data-t="ist">ist</span>
+      <span class="ex-tok" data-t="zwar"><span class="zw-cap"><span data-t="small-z">z</span><span data-t="big-z">Z</span></span>war</span>
+      <span class="ex-tok" data-t="klein">klein</span>
+      <span class="zw-mark" data-t="comma">,</span>
+      <span class="ex-tok" data-t="aber">aber</span>
+      <span class="ex-tok" data-t="es">es</span>
+      <span class="ex-tok verb" data-t="ist2">ist</span>
+      <span class="ex-tok" data-t="billig">billig</span>
+      <span class="zw-mark" data-t="stop">.</span>
+    </div>
+  </div>
+  <div class="ex-step" data-order="das ist klein comma aber es ist2 billig stop" data-show="big-d small-z" data-on="aber">Plain <span class="de">aber</span> links the two facts. <span class="en">The room is small, but it's cheap.</span></div>
+  <div class="ex-step" data-order="das ist zwar klein comma aber es ist2 billig stop" data-on="zwar aber"><span class="de">zwar</span> usually goes after the verb. It tells the listener: the contrast is coming. <span class="en">The room is small, it's true, but it's cheap.</span></div>
+  <div class="ex-step" data-order="zwar ist das klein comma aber es ist2 billig stop" data-show="big-z small-d" data-hide="small-z big-d" data-on="zwar ist"><span class="de">Zwar</span> can start the sentence. It takes position 1, so the verb comes straight after it.</div>
+  <div class="ex-step" data-order="das ist zwar klein comma aber billig stop" data-show="small-z big-d" data-hide="big-z small-d" data-on="aber billig">With the same subject and verb, you can cut <span class="de">es ist</span> from the second part.</div>
+</div>
+<div class="ex-list">
+  <div class="ex-ex"><span class="de" data-say="Ich verdiene zwar nicht viel, aber die Arbeit macht Spaß.">Ich verdiene <b>zwar</b> nicht viel, <b>aber</b> die Arbeit macht Spaß.</span><span class="en">I don't earn much, it's true, but the work is fun.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Zwar ist die Straße laut, aber der Garten ist ruhig.">Zwar <b>ist</b> die Straße laut, aber der Garten ist ruhig.</span><span class="en">The street is noisy, admittedly, but the garden is quiet.</span></div>
+</div>
+<p class="ex-pitfall"><span class="de">zwar</span> is not <em>although</em>. It doesn't send the verb to the end, and <span class="de">Zwar das Zimmer ist klein</span> is wrong too. At the start, it's <span class="de">Zwar ist das Zimmer klein</span>.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">The car is old, it's true, but it's reliable.</span><span class="ex-a de">Das Auto ist zwar alt, aber es ist zuverlässig.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">Start with Zwar: Die Reise war lang, aber schön.</span><span class="ex-a de">Zwar war die Reise lang, aber sie war schön.</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Die Wohnung ist ___ alt, aber sie hat einen schönen Balkon.", "answers": ["zwar"], "en": "The flat is old, it's true, but it has a lovely balcony."},
+{"type": "gap", "prompt": "Ich spreche zwar kein Französisch, ___ ich verstehe viel.", "answers": ["aber", "doch"], "en": "I don't speak French, it's true, but I understand a lot."},
+{"type": "gap", "prompt": "Zwar ___ der Test schwer, aber ich habe ihn bestanden. (sein, Präteritum)", "answers": ["war"], "en": "The test was difficult, admittedly, but I passed it."},
+{"type": "gap", "prompt": "Zwar ___ mein Bruder gut kochen, aber er macht es selten. (können)", "answers": ["kann"], "en": "My brother can cook well, it's true, but he rarely does."},
+{"type": "gap", "prompt": "Der Urlaub war zwar teuer, ___ sehr schön.", "answers": ["aber", "doch"], "en": "The holiday was expensive, it's true, but very nice."},
+{"type": "gap", "prompt": "Wir haben ___ wenig Zeit, aber wir kommen vorbei.", "answers": ["zwar"], "en": "We don't have much time, it's true, but we'll drop by."},
+{"type": "gap", "prompt": "Das Auto ist zwar klein, es ___ aber genug Platz. (haben)", "answers": ["hat"], "en": "The car is small, admittedly, but it has enough room.", "explain": "*aber* can also stand after the verb in the second clause."},
+{"type": "gap", "prompt": "Er ist ___ müde, geht ___ trotzdem joggen.", "answers": ["zwar | aber"], "en": "He's tired, it's true, but he's still going for a run."},
+{"type": "choice", "prompt": "Which sentence is right?", "options": ["Zwar der Kurs ist teuer, aber er ist gut.", "Zwar ist der Kurs teuer, aber er ist gut.", "Zwar der Kurs teuer ist, aber er ist gut."], "answer": 1, "explain": "*Zwar* takes position 1, so the verb comes next."},
+{"type": "choice", "prompt": "Where does zwar go?", "options": ["Ich habe zwar ein Fahrrad, aber ich fahre selten.", "Ich zwar habe ein Fahrrad, aber ich fahre selten.", "Ich habe ein Fahrrad zwar, aber fahre ich selten."], "answer": 0},
+{"type": "choice", "prompt": "*Sie ist zwar jung, aber sehr erfahren.* What's the speaker's main point?", "options": ["She is young.", "She is experienced, even though she is young.", "She is not experienced."], "answer": 1},
+{"type": "choice", "prompt": "Das Hotel liegt zwar zentral, … es ist laut.", "options": ["weil", "aber", "denn"], "answer": 1},
+{"type": "order", "words": ["Das", "Essen", "war", "zwar", "gut", ",", "aber", "teuer", "."], "answers": ["Das Essen war zwar gut, aber teuer."], "en": "The food was good, it's true, but expensive."},
+{"type": "order", "words": ["Zwar", "regnet", "es", ",", "aber", "wir", "gehen", "spazieren", "."], "answers": ["Zwar regnet es, aber wir gehen spazieren."], "en": "It's raining, admittedly, but we're going for a walk."},
+{"type": "transform", "prompt": "Join with zwar … aber: Die Jacke ist schön. Sie passt mir nicht.", "answers": ["Die Jacke ist zwar schön, aber sie passt mir nicht.", "Zwar ist die Jacke schön, aber sie passt mir nicht.", "Die Jacke ist zwar schön, sie passt mir aber nicht.", "Zwar ist die Jacke schön, sie passt mir aber nicht.", "Die Jacke ist zwar schön, passt mir aber nicht.", "Die Jacke ist zwar schön, aber passt mir nicht."]},
+{"type": "transform", "prompt": "Start with Zwar: Mein Chef ist streng. Er ist fair.", "answers": ["Zwar ist mein Chef streng, aber er ist fair.", "Zwar ist mein Chef streng, er ist aber fair."]},
+{"type": "transform", "prompt": "Put zwar after the verb: Zwar lernt Max viel, aber er vergisst alles.", "answers": ["Max lernt zwar viel, aber er vergisst alles.", "Max lernt zwar viel, er vergisst aber alles.", "Max lernt zwar viel, vergisst aber alles.", "Max lernt zwar viel, aber vergisst alles."]},
+{"type": "translate", "prompt": "The bike is old, it's true, but it runs well. (with zwar … aber)", "answers": ["Das Fahrrad ist zwar alt, aber es fährt gut.", "Das Fahrrad ist zwar alt, es fährt aber gut.", "Das Fahrrad ist zwar alt, fährt aber gut.", "Zwar ist das Fahrrad alt, aber es fährt gut.", "Das Fahrrad ist zwar alt, aber es funktioniert gut.", "Das Fahrrad ist zwar alt, funktioniert aber gut.", "Zwar ist das Fahrrad alt, aber es funktioniert gut.", "Das Rad ist zwar alt, aber es fährt gut.", "Das Rad ist zwar alt, fährt aber gut.", "Zwar ist das Rad alt, aber es fährt gut."]},
+{"type": "translate", "prompt": "I do have time, but I don't feel like it. (with zwar … aber)", "answers": ["Ich habe zwar Zeit, aber ich habe keine Lust.", "Ich habe zwar Zeit, aber keine Lust.", "Zwar habe ich Zeit, aber ich habe keine Lust.", "Zwar habe ich Zeit, aber keine Lust.", "Ich habe zwar Zeit, habe aber keine Lust."]},
+{"type": "translate", "prompt": "The exam was short, it's true, but difficult. (with zwar … aber)", "answers": ["Die Prüfung war zwar kurz, aber schwer.", "Die Prüfung war zwar kurz, aber schwierig.", "Zwar war die Prüfung kurz, aber sie war schwer.", "Zwar war die Prüfung kurz, aber sie war schwierig.", "Die Prüfung war zwar kurz, aber sie war schwer.", "Die Prüfung war zwar kurz, aber sie war schwierig.", "Zwar war die Prüfung kurz, aber schwer.", "Zwar war die Prüfung kurz, aber schwierig."]}
+] -->

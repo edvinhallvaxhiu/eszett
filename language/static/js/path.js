@@ -1,0 +1,169 @@
+// Deutsch · Course: the five levels and their 64 units, in order, with where you are.
+import { $, esc, ICONS, pageContext, ring, refreshBadges, store, renderMarkdown } from "/js/core.js";
+import { de, STEP, LEVEL_NAME, studyKind, exercise, answersFor, deThread, ownKey, CORE_EXERCISES, fold, fmtDuration } from "./common.js";
+
+const CAN = {
+  A1: "Introduce yourself, shop, order, ask the way, talk about your day and family in simple sentences.",
+  A2: "Talk about your past, work, home and plans; handle errands, appointments and simple e-mails.",
+  B1: "Travel and work in German, tell a story, give and justify an opinion, write a personal or semi-formal e-mail.",
+  B2: "Discuss abstract topics fluently with native speakers, follow the news, write a clear argued text: the B2 exam.",
+  C1: "Use German flexibly at work and university: follow lectures and complex texts, present and debate with nuance, write well-structured texts: the C1 exam.",
+};
+
+// Goethe's free official Modellsatz for each level (candidate sheets, answer keys, Hören transcripts).
+const MODELLSATZ = {
+  A1: "https://www.goethe.de/pro/relaunch/prf/materialien/A1_sd1/sd_1_modellsatz.pdf",
+  A2: "https://www.goethe.de/pro/relaunch/prf/materialien/A2/A2_Modellsatz_Erwachsene.pdf",
+  B1: "https://www.goethe.de/pro/relaunch/prf/materialien/B1/b1_modellsatz_erwachsene.pdf",
+  B2: "https://www.goethe.de/pro/relaunch/prf/materialien/B2/b2_modellsatz_erwachsene.pdf",
+  C1: "https://www.goethe.de/pro/relaunch/prf/materialien/C1_modular/c1-modular_modellsatz.pdf",
+};
+
+export async function render(view) {
+  studyKind("browse"); // (the course map: looking, not learning)
+  const [s, bank] = await Promise.all([de("syllabus"), de("wordbank").catch(() => ({ levels: [] }))]);
+  const byLevel = Object.groupBy ? Object.groupBy(s.units, (u) => u.level) : s.units.reduce((a, u) => ((a[u.level] ||= []).push(u), a), {});
+  // One level at a time: the current unit's, or the one they picked (until the current unit moves to another level).
+  const here = s.units.find((u) => u.id === s.current)?.level || s.levels[0].id;
+  const saved = store.get(ownKey("course.level"), null);
+  let shown = saved?.at === here && s.levels.some((L) => L.id === saved.pick) ? saved.pick : here;
+  view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner">
+    <div class="page-head"><div><h1>Course</h1>
+      <p class="sub">${s.units.length} units. A unit is clear when each of its skills reaches its bar; know one already? Test out of it.</p></div>
+      <span class="level-pick"><select id="level-pick" title="Level" aria-label="Level">${s.levels.map((L) =>
+        `<option value="${L.id}">${L.id} · ${LEVEL_NAME[L.id]}</option>`).join("")}</select></span></div>
+    <div id="level-view"></div>
+  </div></div>`;
+  const paint = () => {
+    $("#level-pick", view).value = shown;
+    $("#level-view", view).innerHTML = s.levels.filter((L) => L.id === shown).map((L) => {
+      const units = byLevel[L.id] || [];
+      const done = units.filter((u) => u.clear).length;
+      return `<section class="level-block">
+        <div class="level-title"><span class="level-badge lv-${L.id}">${L.id}</span>
+          <div><h2>${LEVEL_NAME[L.id]}</h2><p class="muted small">${CAN[L.id]}</p></div>
+          <span class="level-meta muted small">${done}/${units.length} units clear · ~${fmtDuration(L.hours * 60)} · ~${L.words_target.toLocaleString("en")} words</span></div>
+        <div class="unit-grid">${units.map((u) => card(u, s.current) + (s.mix_after.includes(u.id) ? mixCard(u, s.mixes[u.id]) : "")).join("")}
+          <a class="unit-card level-test ${s.levels_passed[L.id]?.complete ? "mastered" : ""}" href="#/de/level/${L.id}">
+            <div class="week-top"><span class="week-n">End of ${L.id}</span>${s.levels_passed[L.id]?.complete ? `<span class="chip ok">${ICONS.check}passed</span>` : s.levels_passed[L.id]?.done ? `<span class="chip">${s.levels_passed[L.id].done} of ${s.levels_passed[L.id].total}</span>` : ""}</div>
+            <span class="week-title">Prüfung ${L.id}</span><span class="muted small">Written, Lesen, Hören, Sprechen, Schreiben.</span></a>
+          ${((b) => b ? `<a class="unit-card" href="#/de/words/${L.id}">
+            <div class="week-top"><span class="week-n">More words</span>${b.known >= b.n ? `<span class="chip ok">${ICONS.check}learned</span>` : b.known ? ring(b.known / b.n, 22, 3) : ""}</div>
+            <span class="week-title">Word bank ${L.id}</span><span class="muted small">${b.n.toLocaleString("en")} more words in ${b.packs.length} themed packs. ${b.known} learned.</span></a>` : "")(bank.levels.find((x) => x.id === L.id))}</div>
+      </section>`;
+    }).join("");
+  };
+  paint();
+  $("#level-pick", view).onchange = (e) => {
+    shown = e.target.value;
+    store.set(ownKey("course.level"), { pick: shown, at: here });
+    paint();
+    view.querySelector(".page.scroll")?.scrollTo({ top: 0 });
+  };
+  view.querySelector(".unit-card.current")?.scrollIntoView({ block: "center" });
+  pageContext.set(() => ({ label: "Deutsch · Course", thread: deThread(),
+    context: { page: "Deutsch hub: the course map (all units)", current: s.current,
+      clear: s.units.filter((u) => u.clear).map((u) => u.id).join(", ") || "none yet",
+      started_not_clear: s.units.filter((u) => u.started && !u.clear).map((u) => `${u.id} (${Object.entries(u.skills || {}).filter(([, v]) => !v.ok).map(([k]) => k).join(", ")} to do)`).join("; ") || "none" },
+    suggestions: ["How long will it take me to reach C1?", "What's in A2 that isn't in A1?", "How should I use this course each day?"] }));
+}
+
+function mixCard(u, rec) {
+  return `<a class="unit-card ${rec?.best >= 0.8 ? "mastered" : ""}" href="#/de/mix/${u.id}">
+    <div class="week-top"><span class="week-n">Mixed review</span>${rec?.best ? `<span class="chip ${rec.best >= 0.8 ? "ok" : ""}">${Math.round(rec.best * 100)}%</span>` : ""}</div>
+    <span class="week-title">Up to Unit ${u.n}</span><span class="muted small">12 from the last four units.</span></a>`;
+}
+
+const SKILL_WORD = { words: "words", grammar: "grammar", read: "reading", speak: "speaking", write: "writing", check: "the Check" };
+
+function card(u, current) {
+  if (!u.available) return `<div class="unit-card soon"><div class="week-top"><span class="week-n">Unit ${u.n}</span></div>
+    <span class="week-title">${esc(u.title)}</span><span class="muted small">${esc(u.title_en)} · being written</span></div>`;
+  const sk = Object.values(u.skills || {}), ok = sk.filter((x) => x.ok).length;
+  const todo = Object.entries(u.skills || {}).filter(([, v]) => !v.ok).map(([k]) => SKILL_WORD[k]);
+  const mark = u.clear ? `<span class="chip ok" title="${u.tested_out ? "Tested out" : u.clear_kept ? "Its Check was passed before units were measured as clear: it stays clear" : "Every skill at its bar"}">${ICONS.check}${u.tested_out ? "Tested out" : "Clear"}</span>`
+    : u.started ? `<span class="unit-started">${u.mastered ? `<span class="unit-checked small" title="Check passed${u.best ? `, best ${Math.round(u.best * 100)}%` : ""}">${ICONS.check}Check</span>` : ""}<span title="${esc(`Started: ${ok} of ${sk.length} skills at their bar${todo.length ? `; still to do: ${todo.join(", ")}` : ""}`)}">${ring(sk.length ? ok / sk.length : u.progress, 22, 3)}</span></span>` : "";
+  return `<a class="unit-card ${u.id === current ? "current" : ""} ${u.clear ? "mastered" : ""}" href="#/de/unit/${u.id}">
+    <div class="week-top"><span class="week-n">Unit ${u.n}</span>${mark}</div>
+    <span class="week-title">${esc(u.title)}</span>
+    <span class="muted small">${esc(u.title_en)}</span>
+    <span class="unit-gram small">${u.grammar.map((g) => esc(g.split(":")[0])).join(" · ")}</span>
+    ${u.started && !u.clear && todo.length ? `<span class="unit-todo small">${esc(todo.length > 2 ? `${todo.length} skills to do` : `${todo.join(" and ")} to do`).replace(/^./, (c) => c.toUpperCase())}</span>` : ""}
+    <span class="week-parts">${u.steps.map((k) => `<span class="${u.done.includes(k) ? "full" : ""}" title="${STEP[k][0]}">${STEP[k][0]}</span>`).join("")}</span>
+  </a>`;
+}
+
+/* ----- the level test: 40 written items across the level, then the exam simulations ----- */
+export async function renderLevelTest(view, L) {
+  studyKind("study");
+  const d = await de("level/" + L);
+  const parts = d.parts;
+  const part = (k) => (parts.scores[k] ? `<span class="chip ${parts.ok[k] || (k === "sprachbausteine" && parts.scores[k] >= 0.6) ? "ok" : ""}">${parts.ok[k] ? ICONS.check : ""}${Math.round(parts.scores[k] * 100)}%</span>` : "");
+  // A topic cheat sheet for this level's part (its phrases, to prepare with), linked after the part's line.
+  const sheetFor = (k) => { const sh = (d.sheets || []).find((x) => x.part === k); return sh ? ` Phrases to prepare: <a href="#/de/grammar/sheets/${esc(sh.id)}">${esc(sh.title)}</a>.` : ""; };
+  view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner narrow">
+    <a class="back top" href="#/de/path">${ICONS.arrowLeft}Course</a>
+    <div class="page-head"><div><h1>Prüfung ${L}</h1>
+      <p class="sub">${d.clear} of ${d.units.length} units clear · ${parts.complete ? "<b>Passed</b>" : `${parts.done} of ${parts.total} parts passed`}</p></div></div>
+    ${d.guide ? fold("How this exam works",`<div class="md-render">${renderMarkdown(d.guide)}</div>`) : ""}
+    <section class="card" id="lt-intro"><div class="card-head"><h3>Written</h3>${part("written")}</div>
+      <p class="muted small">40 questions from the whole level, typed in German. 75% passes.</p>
+      <div class="row-gap"><button class="btn primary" id="lt-start">Start</button></div></section>
+    <div id="lt-host"></div>
+    ${["lesen", "hoeren"].map((k) => `<section class="card"><div class="card-head"><h3>${k === "lesen" ? "Lesen" : "Hören"}</h3>${part(k)}</div>
+      <p class="muted small">In the exam's formats, timed. 60% passes.</p>
+      <div class="row-gap">${d.exams.filter((x) => x.part === k).map((x) => `<a class="btn" href="#/de/level/${L}/exam/${x.id}">${esc(x.title)} · ${fmtDuration(x.minutes)}</a>`).join("") || `<span class="muted small">Coming soon.</span>`}</div></section>`).join("")}
+    ${d.exams.some((x) => x.part === "sprachbausteine") ? `<section class="card"><div class="card-head"><h3>Sprachbausteine</h3>${part("sprachbausteine")}</div>
+      <p class="muted small">Extra practice for telc only: grammar and words in a text.</p>
+      <div class="row-gap">${d.exams.filter((x) => x.part === "sprachbausteine").map((x) => `<a class="btn" href="#/de/level/${L}/exam/${x.id}">${esc(x.title)} · ${fmtDuration(x.minutes)}</a>`).join("")}</div></section>` : ""}
+    <section class="card"><div class="card-head"><h3>Sprechen</h3>${part("sprechen")}</div>
+      <p class="muted small">With Claude as the examiner and your partner.${sheetFor("sprechen")}</p>
+      <a class="btn" href="#/de/speak?mode=exam&level=${L}">Start the speaking exam</a></section>
+    <section class="card"><div class="card-head"><h3>Schreiben</h3>${part("schreiben")}</div>
+      <p class="muted small">The exam's writing tasks, scored on its criteria.${sheetFor("schreiben")}</p>
+      <a class="btn" href="#/de/write?level=${L}">Choose an exam task</a></section>
+    <section class="card"><div class="card-head"><h3>Practice tests</h3>${d.tests?.length ? `<a class="muted small" href="#/de/tests">All tests</a>` : ""}</div>
+      ${d.tests?.length ? `<div class="task-list">${d.tests.map((t) => {
+        const passed = t.parts.filter((p) => p.best >= 0.6).length;
+        return `<a class="task-row" href="#/de/tests/${t.id}"><span class="chip">${esc(t.exam)}</span><span>${esc(t.title)}</span>
+          <span class="muted small">${passed ? `${passed} of ${t.parts.length} parts passed` : `${t.parts.length} part${t.parts.length === 1 ? "" : "s"}`}</span></a>`;
+      }).join("")}</div>` : `<p class="muted small">Mock exams you upload as files, such as a telc Deutsch ${L} Übungstest: each part timed and marked like the exam, and counted here.</p>`}
+      <div class="row-gap"><a class="btn" href="#/de/tests">${ICONS.plus}Upload a test</a></div></section>
+    <p class="muted small">Practice in the exam's style, not official papers. <a href="${MODELLSATZ[L]}" target="_blank" rel="noopener">Goethe's own model paper ${ICONS.external}</a></p>
+  </div></div>`;
+  $("#lt-start").onclick = () => {
+    $("#lt-intro").hidden = true;
+    const pick = (arr, n) => [...arr].sort(() => Math.random() - 0.5).slice(0, n);
+    // Held out where it can be: exercises past each point's step, then the rest. Words from the units and the word bank.
+    const fromUnits = (rest) => d.units.flatMap((u) => u.grammar.flatMap((g) => (rest ? g.exercises.slice(CORE_EXERCISES) : g.exercises.slice(0, CORE_EXERCISES)).map((ex) => ({ ex, topic: g.title }))));
+    const held = pick(fromUnits(true), 28);
+    const gram = [...held, ...pick(fromUnits(false), 28 - held.length)];
+    const words = [...pick(d.units.flatMap((u) => u.words.filter((w) => w.pos !== "num")), 7), ...pick(d.bank.filter((w) => w.pos !== "num"), d.bank.length ? 5 : 0)].map((w) => ({ ex: { type: "translate", prompt: w.en + (w.pos === "noun" ? " (with article)" : ""), answers: answersFor(w.de) }, topic: "Wortschatz" }));
+    const items = [...gram, ...words].sort(() => Math.random() - 0.5);
+    const results = new Array(items.length).fill(null);
+    const host = $("#lt-host");
+    host.innerHTML = `<div class="check-list"></div><div class="row-gap step-end"><span class="muted small" id="lt-count">0 / ${items.length}</span><span class="spacer"></span><button class="btn primary" id="lt-finish" disabled>Finish</button></div>`;
+    items.forEach((it, i) => {
+      const h = document.createElement("div"); $(".check-list", host).appendChild(h);
+      exercise(h, { ...it.ex, explain: undefined }, { n: i + 1, seed: i + 9, topic: it.topic, onResult: (res) => {
+        if (results[i] && !res.judged) return;
+        results[i] = res;
+        const n = results.filter(Boolean).length;
+        $("#lt-count").textContent = `${n} / ${items.length}`;
+        $("#lt-finish").disabled = n < items.length;
+      } });
+    });
+    pageContext.changed();
+    $("#lt-finish").onclick = async () => {
+      const right = results.filter((x) => x?.ok).length, score = right / items.length;
+      const missed = [...new Set(results.map((x, i) => (!x?.ok ? items[i].topic : null)).filter(Boolean))];
+      const res = await de(`level/${L}/test`, { score, missed_topics: missed });
+      view.querySelector(".page").scrollTop = 0;
+      host.innerHTML = `<section class="card check-result ${res.passed ? "pass" : ""}"><div class="big-score">${Math.round(score * 100)}%</div>
+        <h2>${res.passed ? `${L} bestanden!` : "Not yet: 75% to pass."}</h2><p>${right} of ${items.length} right.${missed.length ? ` To revise: <b>${missed.slice(0, 8).map(esc).join(", ")}</b>.` : ""}</p></section>`;
+      refreshBadges();
+      pageContext.changed();
+    };
+  };
+  pageContext.set(() => ({ label: `Deutsch · Prüfung ${L}`, thread: deThread(), examMode: !!$("#lt-host .check-list"), context: { page: `Deutsch hub: the ${L} Prüfung`, note: "The learner may be taking the test: don't give answers to its questions." } }));
+}

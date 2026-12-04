@@ -1,0 +1,1098 @@
+{
+ "id": "a2-11",
+ "level": "A2",
+ "title": "Natur und Umwelt",
+ "title_en": "Nature and the environment",
+ "can_do": [
+  "Talk about nature, the weather and environmental problems",
+  "Understand signs, instructions and news that use the passive, such as how rubbish is sorted and recycled",
+  "Make predictions and promises about the future",
+  "Give consequences and contrasts with deshalb and trotzdem",
+  "Say what you do, and will do, for the environment"
+ ],
+ "words": [
+  {
+   "de": "die Natur",
+   "en": "nature",
+   "pos": "noun",
+   "ex": "Am Wochenende sind wir gern in der Natur.",
+   "ex_en": "At the weekend we like being out in nature.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Umwelt",
+   "en": "environment",
+   "pos": "noun",
+   "ex": "Plastiktüten sind schlecht für die Umwelt.",
+   "ex_en": "Plastic bags are bad for the environment.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Umweltschutz",
+   "en": "environmental protection",
+   "pos": "noun",
+   "ex": "Umweltschutz beginnt zu Hause.",
+   "ex_en": "Protecting the environment starts at home.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Klimawandel",
+   "en": "climate change",
+   "pos": "noun",
+   "ex": "Der Klimawandel ist ein großes Problem.",
+   "ex_en": "Climate change is a big problem.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Wald",
+   "en": "forest, woods",
+   "pos": "noun",
+   "ex": "Sonntags gehen wir im Wald spazieren.",
+   "ex_en": "On Sundays we go for a walk in the woods.",
+   "plural": "die Wälder"
+  },
+  {
+   "de": "der Fluss",
+   "en": "river",
+   "pos": "noun",
+   "ex": "Der Rhein ist ein langer Fluss.",
+   "ex_en": "The Rhine is a long river.",
+   "plural": "die Flüsse"
+  },
+  {
+   "de": "der See",
+   "en": "lake (careful: die See = the sea)",
+   "pos": "noun",
+   "ex": "Im Sommer schwimmen wir im See.",
+   "ex_en": "In summer we swim in the lake.",
+   "plural": "die Seen"
+  },
+  {
+   "de": "das Meer",
+   "en": "sea",
+   "pos": "noun",
+   "ex": "Im Urlaub fahren wir ans Meer.",
+   "ex_en": "On holiday we go to the seaside.",
+   "plural": "die Meere"
+  },
+  {
+   "de": "die Wiese",
+   "en": "meadow",
+   "pos": "noun",
+   "ex": "Auf der Wiese blühen viele Blumen.",
+   "ex_en": "Lots of flowers are blooming in the meadow.",
+   "plural": "die Wiesen"
+  },
+  {
+   "de": "die Pflanze",
+   "en": "plant",
+   "pos": "noun",
+   "ex": "Meine Pflanzen brauchen jeden Tag Wasser.",
+   "ex_en": "My plants need water every day.",
+   "plural": "die Pflanzen"
+  },
+  {
+   "de": "die Luft",
+   "en": "air",
+   "pos": "noun",
+   "ex": "In den Bergen ist die Luft sehr sauber.",
+   "ex_en": "The air in the mountains is very clean.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Energie",
+   "en": "energy",
+   "pos": "noun",
+   "ex": "Mit LED-Lampen spart man Energie.",
+   "ex_en": "You save energy with LED lights.",
+   "plural": "die Energien"
+  },
+  {
+   "de": "der Strom",
+   "en": "electricity, power",
+   "pos": "noun",
+   "ex": "Unser Strom kommt aus Sonne und Wind.",
+   "ex_en": "Our electricity comes from sun and wind.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Abfall",
+   "en": "waste, rubbish",
+   "pos": "noun",
+   "ex": "Bitte werfen Sie keinen Abfall in den Wald.",
+   "ex_en": "Please don't throw rubbish in the woods.",
+   "plural": "die Abfälle"
+  },
+  {
+   "de": "die Verpackung",
+   "en": "packaging",
+   "pos": "noun",
+   "ex": "Viele Produkte haben zu viel Verpackung.",
+   "ex_en": "Many products have too much packaging.",
+   "plural": "die Verpackungen"
+  },
+  {
+   "de": "das Plastik",
+   "en": "plastic",
+   "pos": "noun",
+   "ex": "Im Meer schwimmt sehr viel Plastik.",
+   "ex_en": "There's a huge amount of plastic floating in the sea.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Altpapier",
+   "en": "waste paper (for recycling)",
+   "pos": "noun",
+   "ex": "Das Altpapier kommt in die blaue Tonne.",
+   "ex_en": "Waste paper goes in the blue bin.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Biomüll",
+   "en": "organic waste",
+   "pos": "noun",
+   "ex": "Kaffeefilter gehören in den Biomüll.",
+   "ex_en": "Coffee filters go in the organic waste.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Pfandflasche",
+   "en": "deposit bottle",
+   "pos": "noun",
+   "ex": "Pfandflaschen bringe ich in den Supermarkt zurück.",
+   "ex_en": "I take deposit bottles back to the supermarket.",
+   "plural": "die Pfandflaschen"
+  },
+  {
+   "de": "das Gewitter",
+   "en": "thunderstorm",
+   "pos": "noun",
+   "ex": "Heute Abend gibt es ein Gewitter.",
+   "ex_en": "There's going to be a thunderstorm this evening.",
+   "plural": "die Gewitter"
+  },
+  {
+   "de": "der Sturm",
+   "en": "storm, gale",
+   "pos": "noun",
+   "ex": "Der Sturm hat viele Bäume umgeworfen.",
+   "ex_en": "The storm blew down lots of trees.",
+   "plural": "die Stürme"
+  },
+  {
+   "de": "die Überschwemmung",
+   "en": "flood",
+   "pos": "noun",
+   "ex": "Nach starkem Regen gibt es hier oft Überschwemmungen.",
+   "ex_en": "After heavy rain there are often floods here.",
+   "plural": "die Überschwemmungen"
+  },
+  {
+   "de": "die Hitze",
+   "en": "heat",
+   "pos": "noun",
+   "ex": "Bei dieser Hitze bleibe ich lieber zu Hause.",
+   "ex_en": "In this heat I'd rather stay at home.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Hitzewelle",
+   "en": "heatwave",
+   "pos": "noun",
+   "ex": "Im Sommer gibt es immer öfter Hitzewellen.",
+   "ex_en": "In summer there are more and more heatwaves.",
+   "plural": "die Hitzewellen"
+  },
+  {
+   "de": "die Trockenheit",
+   "en": "drought, dryness",
+   "pos": "noun",
+   "ex": "Die Trockenheit ist ein Problem für die Bauern.",
+   "ex_en": "The drought is a problem for the farmers.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Temperatur",
+   "en": "temperature",
+   "pos": "noun",
+   "ex": "Die Temperaturen steigen jedes Jahr.",
+   "ex_en": "Temperatures are rising every year.",
+   "plural": "die Temperaturen"
+  },
+  {
+   "de": "die Zukunft",
+   "en": "future",
+   "pos": "noun",
+   "ex": "Wie sieht die Zukunft aus?",
+   "ex_en": "What does the future look like?",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Insel",
+   "en": "island",
+   "pos": "noun",
+   "ex": "Wir machen Urlaub auf einer Insel in der Nordsee.",
+   "ex_en": "We're going on holiday to an island in the North Sea.",
+   "plural": "die Inseln"
+  },
+  {
+   "de": "schützen",
+   "en": "to protect",
+   "pos": "verb",
+   "ex": "Wir müssen die Natur schützen.",
+   "ex_en": "We have to protect nature.",
+   "forms": "schützt, schützte, hat geschützt"
+  },
+  {
+   "de": "recyceln",
+   "en": "to recycle",
+   "pos": "verb",
+   "ex": "Glas kann man gut recyceln.",
+   "ex_en": "Glass can be recycled easily.",
+   "forms": "recycelt, recycelte, hat recycelt"
+  },
+  {
+   "de": "die Plastiktüte",
+   "en": "plastic bag",
+   "pos": "noun",
+   "ex": "Plastiktüten werden hier nicht mehr verkauft.",
+   "ex_en": "Plastic bags are no longer sold here.",
+   "plural": "die Plastiktüten"
+  },
+  {
+   "de": "verbrauchen",
+   "en": "to use (up), consume",
+   "pos": "verb",
+   "ex": "Ein alter Kühlschrank verbraucht viel Strom.",
+   "ex_en": "An old fridge uses a lot of electricity.",
+   "forms": "verbraucht, verbrauchte, hat verbraucht"
+  },
+  {
+   "de": "vermeiden",
+   "en": "to avoid",
+   "pos": "verb",
+   "ex": "Ich vermeide Plastiktüten.",
+   "ex_en": "I avoid plastic bags.",
+   "forms": "vermeidet, vermied, hat vermieden"
+  },
+  {
+   "de": "produzieren",
+   "en": "to produce",
+   "pos": "verb",
+   "ex": "Deutschland produziert viel Müll.",
+   "ex_en": "Germany produces a lot of rubbish.",
+   "forms": "produziert, produzierte, hat produziert"
+  },
+  {
+   "de": "sammeln",
+   "en": "to collect",
+   "pos": "verb",
+   "ex": "Die Kinder sammeln Müll im Park.",
+   "ex_en": "The children are collecting rubbish in the park.",
+   "forms": "sammelt, sammelte, hat gesammelt"
+  },
+  {
+   "de": "pflanzen",
+   "en": "to plant",
+   "pos": "verb",
+   "ex": "Wir pflanzen einen Baum im Garten.",
+   "ex_en": "We're planting a tree in the garden.",
+   "forms": "pflanzt, pflanzte, hat gepflanzt"
+  },
+  {
+   "de": "werden",
+   "en": "to become, get; (+ infinitive) will; (+ Partizip II) passive",
+   "pos": "verb",
+   "ex": "Es wird kalt. Morgen wird es schneien.",
+   "ex_en": "It's getting cold. It will snow tomorrow.",
+   "forms": "wird, wurde, ist geworden"
+  },
+  {
+   "de": "steigen",
+   "en": "to rise, climb",
+   "pos": "verb",
+   "ex": "Der Meeresspiegel steigt.",
+   "ex_en": "The sea level is rising.",
+   "forms": "steigt, stieg, ist gestiegen"
+  },
+  {
+   "de": "verschmutzen",
+   "en": "to pollute, dirty",
+   "pos": "verb",
+   "ex": "Autos verschmutzen die Luft.",
+   "ex_en": "Cars pollute the air.",
+   "forms": "verschmutzt, verschmutzte, hat verschmutzt"
+  },
+  {
+   "de": "zerstören",
+   "en": "to destroy",
+   "pos": "verb",
+   "ex": "Der Sturm hat das Dach zerstört.",
+   "ex_en": "The storm destroyed the roof.",
+   "forms": "zerstört, zerstörte, hat zerstört"
+  },
+  {
+   "de": "umweltfreundlich",
+   "en": "environmentally friendly",
+   "pos": "adj",
+   "ex": "Fahrradfahren ist umweltfreundlich.",
+   "ex_en": "Cycling is environmentally friendly."
+  },
+  {
+   "de": "das Pfand",
+   "en": "deposit (on bottles and crates)",
+   "pos": "noun",
+   "ex": "Auf diese Flasche gibt es 25 Cent Pfand.",
+   "ex_en": "There's a 25-cent deposit on this bottle.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "trocken",
+   "en": "dry",
+   "pos": "adj",
+   "ex": "Der Sommer war sehr heiß und trocken.",
+   "ex_en": "The summer was very hot and dry."
+  },
+  {
+   "de": "sauber",
+   "en": "clean",
+   "pos": "adj",
+   "ex": "Das Wasser im See ist sehr sauber.",
+   "ex_en": "The water in the lake is very clean."
+  },
+  {
+   "de": "schädlich",
+   "en": "harmful",
+   "pos": "adj",
+   "ex": "Plastik ist schädlich für die Tiere im Meer.",
+   "ex_en": "Plastic is harmful to the animals in the sea."
+  },
+  {
+   "de": "deshalb",
+   "en": "therefore, that's why",
+   "pos": "adv",
+   "ex": "Es regnet, deshalb nehme ich den Bus.",
+   "ex_en": "It's raining, so I'm taking the bus."
+  },
+  {
+   "de": "trotzdem",
+   "en": "nevertheless, still, anyway",
+   "pos": "adv",
+   "ex": "Es ist kalt. Trotzdem gehe ich schwimmen.",
+   "ex_en": "It's cold. I'm going swimming anyway."
+  },
+  {
+   "de": "wahrscheinlich",
+   "en": "probably",
+   "pos": "adv",
+   "ex": "Morgen wird es wahrscheinlich regnen.",
+   "ex_en": "It will probably rain tomorrow."
+  },
+  {
+   "de": "weltweit",
+   "en": "worldwide",
+   "pos": "adv",
+   "ex": "Weltweit steigen die Temperaturen.",
+   "ex_en": "Temperatures are rising worldwide."
+  },
+  {
+   "de": "in Zukunft",
+   "en": "in (the) future",
+   "pos": "phrase",
+   "ex": "In Zukunft werde ich mehr mit dem Rad fahren.",
+   "ex_en": "In future I'll cycle more."
+  },
+  {
+   "de": "Müll trennen",
+   "en": "to sort (separate) rubbish",
+   "pos": "phrase",
+   "ex": "Bei uns im Haus trennen alle den Müll.",
+   "ex_en": "Everyone in our building sorts their rubbish."
+  },
+  {
+   "de": "der Waldbrand",
+   "en": "forest fire",
+   "pos": "noun",
+   "ex": "Im Sommer gibt es immer mehr Waldbrände.",
+   "ex_en": "There are more and more forest fires in summer.",
+   "plural": "die Waldbrände"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "passiv-praesens",
+   "title": "Passiv Präsens: werden + Partizip II",
+   "explain": "**Your goal at A2: recognise and understand the passive.** You'll meet it on signs, in instructions and in the news. You don't need to use it freely yet: active production comes at B1. To say these things yourself, the active with *man* is fine: *Man trennt den Müll.* The exercises have you form it because building a form is the quickest way to learn to spot it.\n\nAn active sentence focuses on **who** does something: *Die Stadt **sammelt** den Müll.* But often it doesn't matter who does it, or everyone knows anyway. Then German uses the **passive**, which focuses on **what happens**: *Der Müll **wird gesammelt**.* — The rubbish is collected.\n\n**Form: werden (conjugated) + Partizip II (at the end)**\n\n| | werden | | Partizip II |\n|---|---|---|---|\n| ich | werde | … | gefragt |\n| du | wirst | … | gefragt |\n| er / sie / es | **wird** | … | gesammelt |\n| wir | werden | … | gefragt |\n| ihr | werdet | … | gefragt |\n| sie / Sie | **werden** | … | gesammelt |\n\nIn practice you'll mostly meet the third person: **wird** (singular) and **werden** (plural).\n\n| Aktiv | Passiv |\n|---|---|\n| Man **trennt** den Müll. | Der Müll **wird** getrennt. |\n| Die Stadt **pflanzt** neue Bäume. | Neue Bäume **werden** (von der Stadt) gepflanzt. |\n| Man **holt** das Altpapier montags **ab**. | Das Altpapier **wird** montags abgeholt. |\n\n- *In Deutschland **wird** der Müll **getrennt**.* — In Germany rubbish is sorted.\n- *Pfandflaschen **werden** im Supermarkt **zurückgegeben**.* — Deposit bottles are returned at the supermarket.\n- *Hier **wird** viel Energie **gespart**.* — A lot of energy is saved here.\n- *Aus Biomüll **wird** Erde **gemacht**.* — Soil is made from organic waste.\n\nThe passive is typical of processes, rules, instructions and the news: *Hier wird Deutsch gesprochen.*\n\n**How it's built**, so you can take a passive sentence apart when you read one: (1) The accusative object of the active sentence becomes the **subject** (Nominativ): *den Müll* → *der Müll*. (2) Conjugate *werden* to match the new subject: *wird* or *werden*. (3) Put the Partizip II at the end. (4) Who does it? Usually leave it out. If you need it, use **von + Dativ**: *von der Stadt, von vielen Menschen*.\n\n**Pitfall 1:** English builds the passive with *to be* (*is collected*). German uses **werden**, not *sein*: ~~Der Müll ist gesammelt~~ → *Der Müll **wird** gesammelt.*\n\n**Pitfall 2:** *werden* has three jobs. As a full verb it means *become / get* (*Es wird kalt*). With an **infinitive** it's the future (*Es wird regnen*). With a **Partizip II** it's the passive (*Es wird gebaut*). Look at the end of the sentence to see which one you have.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Das Altpapier ___ jeden Montag abgeholt.",
+     "answers": [
+      "wird"
+     ],
+     "en": "The waste paper is collected every Monday."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Pfandflaschen ___ im Supermarkt zurückgegeben.",
+     "answers": [
+      "werden"
+     ],
+     "en": "The deposit bottles are returned at the supermarket."
+    },
+    {
+     "type": "gap",
+     "prompt": "Im Wald ___ viele neue Bäume gepflanzt.",
+     "answers": [
+      "werden"
+     ],
+     "en": "Lots of new trees are being planted in the forest."
+    },
+    {
+     "type": "gap",
+     "prompt": "Plastik ___ in der gelben Tonne gesammelt.",
+     "answers": [
+      "wird"
+     ],
+     "en": "Plastic is collected in the yellow bin."
+    },
+    {
+     "type": "gap",
+     "prompt": "Hier wird viel Energie ___. (sparen)",
+     "answers": [
+      "gespart"
+     ],
+     "en": "A lot of energy is saved here."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Flaschen werden ___. (recyceln)",
+     "answers": [
+      "recycelt"
+     ],
+     "en": "The bottles are recycled."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Biomüll wird jede Woche ___. (abholen)",
+     "answers": [
+      "abgeholt"
+     ],
+     "en": "The organic waste is collected every week."
+    },
+    {
+     "type": "choice",
+     "prompt": "Paper is recycled.",
+     "options": [
+      "Papier ist recycelt.",
+      "Papier wird recycelt.",
+      "Papier wird recyceln."
+     ],
+     "answer": 1,
+     "explain": "Passive = *werden* + **Partizip II**. *wird recyceln* would be the future, and *ist recycelt* is the English pattern."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Wald wird ___ Menschen zerstört.",
+     "options": [
+      "von den",
+      "bei den",
+      "mit den"
+     ],
+     "answer": 0,
+     "explain": "The doer in a passive sentence comes with **von** + Dativ."
+    },
+    {
+     "type": "choice",
+     "prompt": "In Deutschland ___ der Müll getrennt.",
+     "options": [
+      "wird",
+      "werden",
+      "ist"
+     ],
+     "answer": 0,
+     "explain": "*der Müll* is singular, so *wird*. *ist getrennt* would describe a finished state, not what regularly happens (see Pitfall 1)."
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it passive: Man trennt den Müll.",
+     "answers": [
+      "Der Müll wird getrennt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it passive: Die Stadt pflanzt neue Bäume.",
+     "answers": [
+      "Neue Bäume werden von der Stadt gepflanzt.",
+      "Von der Stadt werden neue Bäume gepflanzt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it passive (without 'von'): Viele Leute werfen Plastik weg.",
+     "answers": [
+      "Plastik wird weggeworfen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Hier",
+      "Strom",
+      "verbraucht",
+      ".",
+      "wird",
+      "viel"
+     ],
+     "answers": [
+      "Hier wird viel Strom verbraucht.",
+      "Viel Strom wird hier verbraucht."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Glass is collected here.",
+     "answers": [
+      "Hier wird Glas gesammelt.",
+      "Glas wird hier gesammelt."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The bottles are recycled.",
+     "answers": [
+      "Die Flaschen werden recycelt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "futur1-werden",
+   "title": "Futur I: werden + Infinitiv",
+   "explain": "**Futur I: werden + infinitive**\n\n| | werden | | infinitive (end) |\n|---|---|---|---|\n| ich | werde | weniger | fliegen |\n| du | wirst | mehr Rad | fahren |\n| er / sie / es | wird | morgen | regnen |\n| wir | werden | Energie | sparen |\n| ihr | werdet | das | sehen |\n| sie / Sie | werden | mehr Bäume | pflanzen |\n\nUse it for **predictions** (*In zwanzig Jahren **wird** es mehr Hitzewellen **geben**.*) and for **promises and resolutions** (*Ich **werde** weniger Plastik **kaufen**.*). For ordinary plans with a time word, German usually just uses the present: *Morgen **fahre** ich mit dem Rad.* The future then sounds more serious, like a promise.\n\n- *Morgen **wird** es sehr heiß.* — It will be very hot tomorrow.\n- *Ich **werde** in Zukunft mehr zu Fuß **gehen**.* — I'll walk more in future.\n- *Nächstes Jahr **werden** wir weniger **fliegen**.* — Next year we'll fly less.\n\n**How to build it:** conjugate *werden* in position 2 and send the infinitive to the end.\n\n**Pitfall 1:** *Ich will* does **not** mean *I will*. *Ich will* = I want to. *I will* = ***Ich werde***.\n\n**Pitfall 2:** *werden* has three jobs, and what comes with it tells you which. With an **infinitive** it is the future: *Die Temperaturen **werden steigen**.* With a **Partizip II** it is the passive: *Der Müll **wird abgeholt**.* With an **adjective or noun** it means *to become*: *Das Wetter **wird schlechter**.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Morgen ___ es wahrscheinlich regnen.",
+     "answers": [
+      "wird"
+     ],
+     "en": "It will probably rain tomorrow."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir ___ in Zukunft weniger Plastik kaufen.",
+     "answers": [
+      "werden"
+     ],
+     "en": "We will buy less plastic in future."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ du jetzt mit dem Rad zur Arbeit fahren?",
+     "answers": [
+      "Wirst"
+     ],
+     "en": "Are you going to cycle to work now?"
+    },
+    {
+     "type": "choice",
+     "prompt": "I will save energy.",
+     "options": [
+      "Ich will Energie sparen.",
+      "Ich werde Energie sparen.",
+      "Ich werde Energie gespart."
+     ],
+     "answer": 1,
+     "explain": "Future = *werden* + **infinitive**. *Ich will* means *I want to*; *werde … gespart* mixes in the passive."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is in the future tense (Futur I)?",
+     "options": [
+      "Der Müll wird abgeholt.",
+      "Die Temperaturen werden steigen.",
+      "Das Wetter wird schlechter."
+     ],
+     "answer": 1,
+     "explain": "*werden* + **infinitive** (*steigen*) = future. *wird abgeholt* is passive, and *wird schlechter* means *is getting worse*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into Futur I: Ich spare Energie.",
+     "answers": [
+      "Ich werde Energie sparen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into Futur I: Es gibt mehr Hitzewellen.",
+     "answers": [
+      "Es wird mehr Hitzewellen geben."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "It will be very hot tomorrow.",
+     "answers": [
+      "Morgen wird es sehr heiß.",
+      "Morgen wird es sehr heiß sein.",
+      "Es wird morgen sehr heiß.",
+      "Es wird morgen sehr heiß sein."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Hausmeister ___ morgen die Klingel reparieren.",
+     "answers": [
+      "wird"
+     ],
+     "en": "The caretaker will repair the bell tomorrow."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ihr ___ morgen eure Mitbewohner kennenlernen.",
+     "answers": [
+      "werdet"
+     ],
+     "en": "You'll meet your flatmates tomorrow."
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into Futur I: Mein Mitbewohner macht den Putzplan.",
+     "answers": [
+      "Mein Mitbewohner wird den Putzplan machen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "ein",
+      "Bald",
+      "wir",
+      "werden",
+      "Haustier",
+      "haben",
+      "."
+     ],
+     "answers": [
+      "Bald werden wir ein Haustier haben.",
+      "Wir werden bald ein Haustier haben."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "My neighbour will lend me the bike.",
+     "answers": [
+      "Mein Nachbar wird mir das Fahrrad borgen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "konnektoren-deshalb-trotzdem",
+   "title": "Konnektoren: deshalb, trotzdem, dann",
+   "explain": "**deshalb, trotzdem and dann** link two main clauses, and each one tells your listener how the second sentence relates to the first.\n\n- **deshalb** = *that's why, so, therefore*: the second sentence is a **consequence**.\n- **trotzdem** = *still, anyway, nevertheless*: the second sentence happens **in spite of** the first.\n\nThey are adverbs, so they take up a position of their own. Most often they go **first**, and then the verb comes next, before the subject:\n\n| position 1 | verb | subject | rest |\n|---|---|---|---|\n| Es regnet. **Deshalb** | **nehme** | ich | den Bus. |\n| Es regnet. **Trotzdem** | **fahre** | ich | mit dem Rad. |\n\nThey can also go after the verb: *Ich nehme **deshalb** den Bus.* Compare *weil*, which sends the verb to the end: *Ich nehme den Bus, weil es regnet.*\n\n- *Bio-Obst ist teurer. **Trotzdem kaufe** ich es.* — Organic fruit is more expensive. I still buy it.\n- *Der See ist sehr sauber, **deshalb kann** man darin schwimmen.* — The lake is very clean, so you can swim in it.\n\n**How to build it:** write the first sentence, then *Deshalb* / *Trotzdem* + **verb** + subject + rest.\n\n**Pitfall:** after *deshalb* or *trotzdem* in position 1, the verb comes straight next: ~~Deshalb ich fahre~~ → ***Deshalb fahre ich***.\n\n**For reading: obwohl.** You may come across *obwohl* (*although*), the subordinate partner of *trotzdem*. It says the same thing, but with the verb at the end of its clause: *Es regnet. **Trotzdem** fahre ich mit dem Rad.* = ***Obwohl** es **regnet**, fahre ich mit dem Rad.* For now you only need to understand it; you'll practise it at B1.\n\n**All the connectors at a glance.** What matters is what happens to the verb:\n\n| connector | what the verb does | example |\n|---|---|---|\n| **und, aber, oder, denn** | nothing changes: they don't take up a position | Ich bleibe zu Hause, **denn** es **regnet**. |\n| **dann, deshalb, trotzdem** | they take position 1, so the verb comes next | Ich muss noch telefonieren, **dann gehen** wir. |\n| **weil, dass, wenn, als, ob** | the verb goes to the end | Ich bleibe zu Hause, **weil** es **regnet**. |\n\n**dann** = *then, next*. It's the natural way to put steps in order: *Zuerst trennen wir den Müll, **dann bringen** wir ihn raus.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Es ist sehr heiß. ___ bleiben wir zu Hause.",
+     "answers": [
+      "Deshalb",
+      "Deswegen",
+      "Darum",
+      "Daher"
+     ],
+     "en": "It's very hot. That's why we're staying at home."
+    },
+    {
+     "type": "gap",
+     "prompt": "Es regnet. ___ fahre ich mit dem Rad.",
+     "answers": [
+      "Trotzdem"
+     ],
+     "en": "It's raining. I'm cycling anyway."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe kein Auto, ___ fahre ich viel Bus.",
+     "answers": [
+      "deshalb",
+      "deswegen",
+      "darum",
+      "daher"
+     ],
+     "en": "I don't have a car, so I take the bus a lot."
+    },
+    {
+     "type": "choice",
+     "prompt": "Es gibt ein Gewitter. Deshalb ___.",
+     "options": [
+      "wir gehen nicht schwimmen",
+      "gehen wir nicht schwimmen",
+      "wir nicht schwimmen gehen"
+     ],
+     "answer": 1,
+     "explain": "*Deshalb* takes position 1, so the verb comes next: *Deshalb **gehen** wir …*"
+    },
+    {
+     "type": "choice",
+     "prompt": "Bio-Obst ist teurer. ___ kaufe ich es.",
+     "options": [
+      "Deshalb",
+      "Trotzdem",
+      "Weil"
+     ],
+     "answer": 1,
+     "explain": "Buying it although it's more expensive: **trotzdem**."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with deshalb: Der See ist sauber. Man kann darin schwimmen.",
+     "answers": [
+      "Der See ist sauber, deshalb kann man darin schwimmen.",
+      "Der See ist sauber. Deshalb kann man darin schwimmen.",
+      "Der See ist sauber, man kann deshalb darin schwimmen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with trotzdem: Es ist kalt. Wir gehen im See schwimmen.",
+     "answers": [
+      "Es ist kalt, trotzdem gehen wir im See schwimmen.",
+      "Es ist kalt. Trotzdem gehen wir im See schwimmen.",
+      "Es ist kalt, wir gehen trotzdem im See schwimmen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "dem",
+      "Deshalb",
+      "werde",
+      "ich",
+      "mit",
+      "fahren",
+      "Zug",
+      "."
+     ],
+     "answers": [
+      "Deshalb werde ich mit dem Zug fahren.",
+      "Ich werde deshalb mit dem Zug fahren."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich muss noch telefonieren, dann ___ wir.",
+     "answers": [
+      "gehen"
+     ],
+     "hint": "gehen"
+    },
+    {
+     "type": "choice",
+     "prompt": "Zuerst trennen wir den Müll, ___",
+     "options": [
+      "dann bringen wir ihn raus.",
+      "dann wir bringen ihn raus.",
+      "dann wir ihn rausbringen."
+     ],
+     "answer": 0,
+     "explain": "*dann* takes position 1, so the verb comes straight after it."
+    },
+    {
+     "type": "choice",
+     "prompt": "Es regnet, ___ bleibe ich zu Hause.",
+     "options": [
+      "deshalb",
+      "denn",
+      "weil"
+     ],
+     "answer": 0,
+     "explain": "The verb comes straight after the gap, so it must be *deshalb*. With *denn* you'd need *denn ich bleibe*, and with *weil* the verb would go to the end."
+    },
+    {
+     "type": "order",
+     "words": [
+      "denn",
+      "regnet",
+      "Ich",
+      "den",
+      ",",
+      "es",
+      "nehme",
+      "Bus",
+      "."
+     ],
+     "answers": [
+      "Ich nehme den Bus, denn es regnet."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Klingel ist kaputt. ___ klopfe ich an die Tür.",
+     "answers": [
+      "Deshalb",
+      "Deswegen",
+      "Darum",
+      "Daher"
+     ],
+     "en": "The bell is broken. That's why I'm knocking on the door."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with trotzdem: Der Nachbar ist hilfsbereit. Ich frage ihn nicht.",
+     "answers": [
+      "Der Nachbar ist hilfsbereit, trotzdem frage ich ihn nicht.",
+      "Der Nachbar ist hilfsbereit. Trotzdem frage ich ihn nicht.",
+      "Der Nachbar ist hilfsbereit, ich frage ihn trotzdem nicht."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Quiet hours start at ten. That's why we're being quiet.",
+     "answers": [
+      "Die Nachtruhe beginnt um zehn. Deshalb sind wir leise.",
+      "Die Nachtruhe beginnt um zehn, deshalb sind wir leise."
+     ]
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Was passiert mit unserem Müll?",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Lena",
+    "de": "Guten Tag, Herr Wolf. Danke, dass Sie Zeit für unsere Schülerzeitung haben.",
+    "en": "Hello, Mr Wolf. Thank you for making time for our school newspaper."
+   },
+   {
+    "who": "Herr Wolf",
+    "de": "Gern. Umweltschutz ist ja ein wichtiges Thema.",
+    "en": "My pleasure. Environmental protection is an important topic, after all."
+   },
+   {
+    "who": "Lena",
+    "de": "Was passiert eigentlich mit unserem Müll, wenn er abgeholt wird?",
+    "en": "What actually happens to our rubbish when it's collected?"
+   },
+   {
+    "who": "Herr Wolf",
+    "de": "Das kommt darauf an. Altpapier wird zu neuem Papier recycelt, und aus Biomüll wird Erde gemacht.",
+    "en": "That depends. Waste paper is recycled into new paper, and organic waste is made into soil."
+   },
+   {
+    "who": "Lena",
+    "de": "Und Plastik?",
+    "en": "And plastic?"
+   },
+   {
+    "who": "Herr Wolf",
+    "de": "Plastik ist schwieriger. Nur ein Teil wird recycelt, der Rest wird verbrannt.",
+    "en": "Plastic is more difficult. Only part of it is recycled; the rest is burned."
+   },
+   {
+    "who": "Lena",
+    "de": "Das klingt nicht gut. Was können wir tun?",
+    "en": "That doesn't sound good. What can we do?"
+   },
+   {
+    "who": "Herr Wolf",
+    "de": "Vor allem Verpackungen vermeiden. Kaufen Sie Obst und Gemüse ohne Plastik und nehmen Sie eine Tasche mit. Seien Sie auch rücksichtsvoll: Werfen Sie alles in die richtige Mülltonne.",
+    "en": "Above all, avoid packaging. Buy fruit and vegetables without plastic and take a bag with you. Be considerate too: put everything in the right bin."
+   },
+   {
+    "who": "Lena",
+    "de": "Viele Leute sagen: Ich allein kann das Klima nicht retten. Deshalb mache ich nichts.",
+    "en": "Lots of people say: I can't save the climate on my own. So I don't do anything."
+   },
+   {
+    "who": "Herr Wolf",
+    "de": "Das höre ich oft. Trotzdem ist jeder kleine Schritt wichtig. Bei uns hängt der Hausmeister Zettel auf, und jetzt trennen alle den Müll.",
+    "en": "I hear that a lot. Still, every small step is important. At our place the caretaker puts up notes, and now everyone separates their rubbish."
+   },
+   {
+    "who": "Lena",
+    "de": "Wie wird unsere Stadt in zwanzig Jahren aussehen? Was glauben Sie?",
+    "en": "What will our town look like in twenty years? What do you think?"
+   },
+   {
+    "who": "Herr Wolf",
+    "de": "Es wird mehr Hitzewellen geben. Deshalb pflanzt die Stadt schon jetzt viele neue Bäume.",
+    "en": "There will be more heatwaves. That's why the town is already planting lots of new trees."
+   },
+   {
+    "who": "Lena",
+    "de": "Werden wir auch weniger Autos sehen?",
+    "en": "Will we see fewer cars too?"
+   },
+   {
+    "who": "Herr Wolf",
+    "de": "Ich hoffe es. Nächstes Jahr wird ein neuer Radweg am Fluss gebaut.",
+    "en": "I hope so. Next year a new cycle path is being built along the river."
+   },
+   {
+    "who": "Lena",
+    "de": "Und Sie persönlich? Was werden Sie selbst ändern?",
+    "en": "And you personally? What will you change yourself?"
+   },
+   {
+    "who": "Herr Wolf",
+    "de": "Ich fahre schon mit dem Rad. Aber ich werde weniger fliegen. Das ist nicht leicht, weil meine Tochter in Kanada wohnt.",
+    "en": "I already cycle. But I'll fly less. That isn't easy, because my daughter lives in Canada."
+   },
+   {
+    "who": "Lena",
+    "de": "Vielen Dank für das Gespräch, Herr Wolf!",
+    "en": "Thank you very much for the interview, Mr Wolf!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was wird aus Biomüll gemacht?",
+    "options": [
+     "neues Papier",
+     "Erde",
+     "Plastik"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was passiert mit einem Teil vom Plastik?",
+    "options": [
+     "Es wird verbrannt.",
+     "Es wird verkauft.",
+     "Es wird im Wald gesammelt."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ist laut Herrn Wolf am wichtigsten?",
+    "options": [
+     "Verpackungen vermeiden",
+     "weniger Bäume pflanzen",
+     "Plastik sammeln und verkaufen"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum pflanzt die Stadt neue Bäume?",
+    "options": [
+     "Weil es mehr Hitzewellen geben wird.",
+     "Weil die alten Bäume krank sind.",
+     "Weil die Schüler es wollen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Nächstes Jahr wird am Fluss ein neuer Radweg ___.",
+    "answers": [
+     "gebaut"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum ist weniger fliegen für Herrn Wolf nicht leicht?",
+    "options": [
+     "Seine Tochter wohnt in Kanada.",
+     "Er fliegt beruflich sehr oft.",
+     "Er fährt nicht gern Rad."
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "speak": {
+  "title": "Eine grüne Woche im Büro",
+  "setting_en": "Your boss wants the team to plan a 'green week' at the office. Your colleague Emma is sceptical. Talk with her: describe what happens in the office now, suggest changes, answer her objections, and agree on two or three things you will both do.",
+  "role": "Emma, 32, your colleague, friendly but sceptical and a bit lazy about the idea ('Das bringt doch nichts', 'Das ist zu teuer'). Uses 'du'. Speaks clear A2 German; uses the passive now and then ('Hier wird viel Papier gedruckt') and the future. Slowly lets herself be convinced if the learner gives reasons.",
+  "goals": [
+   "Say what happens in the office, in the passive (… wird …)",
+   "Suggest a change (Ich schlage vor, dass …)",
+   "Say what you will do (Wir werden …)",
+   "Answer one of Emma's objections with trotzdem",
+   "Give a reason with deshalb",
+   "Name two or three steps you both agree on"
+  ],
+  "opener": "Unser Chef möchte, dass wir eine grüne Woche im Büro planen. Ehrlich gesagt: Ich glaube, das bringt nicht viel. Was meinst du?",
+  "useful": [
+   "Bei uns wird zu viel Papier gedruckt.",
+   "Abends wird das Licht nie ausgeschaltet.",
+   "Wir werden …",
+   "Das ist teurer. Trotzdem …",
+   "…, deshalb …",
+   "Ich schlage vor, dass …",
+   "Was hältst du davon?"
+  ],
+  "lines": [
+   {
+    "de": "Bei uns wird zu viel Papier gedruckt.",
+    "en": "Too much paper gets printed here."
+   },
+   {
+    "de": "Abends wird das Licht nie ausgeschaltet.",
+    "en": "The lights are never switched off in the evening."
+   },
+   {
+    "de": "Wir werden weniger Papier verbrauchen.",
+    "en": "We will use less paper.",
+    "frame": "Wir werden …"
+   },
+   {
+    "de": "Das ist teurer, trotzdem ist es besser für die Umwelt.",
+    "en": "It costs more, but it's still better for the environment.",
+    "frame": "Das ist teurer, trotzdem …"
+   },
+   {
+    "de": "Strom ist teuer, deshalb schalten wir abends das Licht aus.",
+    "en": "Electricity is expensive, so we switch the lights off in the evening.",
+    "frame": "…, deshalb …"
+   },
+   {
+    "de": "Ich schlage vor, dass wir den Müll trennen.",
+    "en": "I suggest that we sort the rubbish."
+   },
+   {
+    "de": "Was hältst du davon?",
+    "en": "What do you think of that?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Your friend Kim is writing a project on the environment and asks how people live in your town. Write her an e-mail: say what is done for the environment in your town, what you do yourself, what you will change in future, and ask her a question.",
+  "task_de": "Ihre Freundin Kim macht ein Projekt zum Thema Umwelt. Schreiben Sie ihr eine E-Mail über Ihre Stadt und über sich.",
+  "points": [
+   "Was wird in Ihrer Stadt für die Umwelt gemacht?",
+   "Was machen Sie selbst?",
+   "Was werden Sie in Zukunft ändern?",
+   "Eine Frage an Kim"
+  ],
+  "min_words": 60
+ },
+ "real": [
+  {
+   "title": "Waste Separation in Germany | Super Easy German 212",
+   "source": "Super Easy German (Easy German)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=pw_OFrku4u0",
+   "minutes": 16,
+   "task": "Watch with German subtitles and note each bin and what goes in it. Write 4 Passiv sentences (Glas wird in den Glascontainer geworfen) and one with deshalb or trotzdem."
+  },
+  {
+   "title": "Das funktioniert so!",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/das-funktioniert-so/l-40607874",
+   "minutes": 20,
+   "task": "Watch, then do the exercises on the Passiv with werden in the Präsens. Afterwards say 2 sentences in Futur I about how the environment will change (Es wird wärmer werden)."
+  }
+ ]
+}

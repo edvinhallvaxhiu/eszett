@@ -1,0 +1,480 @@
+{
+  "level": "A1",
+  "guide": "## Goethe-Zertifikat A1: Start Deutsch 1\n\nThe A1 exam is called **Start Deutsch 1**. It has four parts, roughly 65-80 minutes in all. These details are from memory, so check Goethe's current handbook for exact timings.\n\n- **Hören (about 20 min):** short announcements and phone messages. Read the question before each recording, so you know whether to listen for a time, a place or a price.\n- **Lesen (about 25 min):** notices, short emails and adverts. Find the key word from the question in the text; you don't need every other word.\n- **Schreiben (about 20 min):** a form and a short message. Learn a set opening and closing, and make sure you cover every point you're asked about.\n- **Sprechen (about 15 min, in a group):** introduce yourself, ask and answer, make requests. Practise spelling your name and saying numbers aloud.\n\nHere, the Prüfung page has five parts. **Written** is 40 typed questions from the whole level (75% passes). **Lesen** and **Hören** are timed sets in the exam's formats (60% passes), with two plays per Hören task. **Sprechen** puts Claude in the examiner's and partner's seats. **Schreiben** scores you on the exam's criteria.\n\nDo one Lesen and one Hören set under time, go through the explanations, and try the second set a few days later. Add Sprechen and Schreiben when the units feel comfortable.",
+  "sets": [
+    {
+      "id": "a1-lesen-1",
+      "part": "lesen",
+      "title": "Lesen 1",
+      "minutes": 25,
+      "tasks": [
+        {
+          "title": "Teil 1: Kurze Nachrichten",
+          "instructions": "Lesen Sie die zwei Nachrichten. Sind die Sätze richtig oder falsch?",
+          "text": "**E-Mail**\n\nHallo Marco,\n\nam Samstag habe ich Geburtstag. Ich mache um 19 Uhr eine kleine Party bei mir zu Hause. Kommst du auch? Bring bitte nur Getränke mit, das Essen mache ich. Meine neue Adresse ist Gartenstraße 12.\n\nLiebe Grüße  \nJana\n\n---\n\n**SMS**\n\nHallo Papa, mein Zug hat Verspätung. Ich komme nicht um 17 Uhr in Köln an, sondern erst um 18:30 Uhr. Kannst du mich trotzdem am Bahnhof abholen? Lena",
+          "questions": [
+            {
+              "prompt": "Die Party ist am Samstagabend.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "Jana writes that her birthday is on Saturday and the party starts at 19 Uhr, which is the evening."
+            },
+            {
+              "prompt": "Marco soll das Essen mitbringen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "Marco should bring only drinks: \"Bring bitte nur Getränke mit, das Essen mache ich.\""
+            },
+            {
+              "prompt": "Jana wohnt jetzt in der Gartenstraße.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "She writes \"Meine neue Adresse ist Gartenstraße 12\", so that is where she lives now."
+            },
+            {
+              "prompt": "Lena kommt um 17 Uhr in Köln an.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "The train is late: she arrives \"nicht um 17 Uhr\" but only at 18:30."
+            },
+            {
+              "prompt": "Der Vater soll Lena am Bahnhof abholen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "Lena asks him directly: \"Kannst du mich trotzdem am Bahnhof abholen?\""
+            }
+          ]
+        },
+        {
+          "title": "Teil 2: Anzeigen",
+          "instructions": "Lesen Sie die Anzeigen. Welche Anzeige passt: A oder B?",
+          "text": "**Nummer 1**\n\n| Anzeige A | Anzeige B |\n|---|---|\n| **Sprachschule Lingua:** Deutschkurse von Montag bis Freitag, 9 bis 12 Uhr | **Volkshochschule:** Deutsch am Samstag, 10 bis 13 Uhr |\n\n**Nummer 2**\n\n| Anzeige A | Anzeige B |\n|---|---|\n| **Zu vermieten:** 1-Zimmer-Wohnung, 35 m², Balkon, 480 Euro | **Zu vermieten:** Haus mit 5 Zimmern, 140 m², Garten, 1.600 Euro |\n\n**Nummer 3**\n\n| Anzeige A | Anzeige B |\n|---|---|\n| **Restaurant Adria:** Dienstag bis Sonntag 12 bis 23 Uhr, Montag geschlossen | **Pizzeria Roma:** jeden Tag 11 bis 23 Uhr |\n\n**Nummer 4**\n\n| Anzeige A | Anzeige B |\n|---|---|\n| **Fahrrad zu verkaufen:** alt, aber gut, nur 60 Euro | **Fahrrad-Haus Berger:** neue Elektrofahrräder ab 1.900 Euro |",
+          "questions": [
+            {
+              "prompt": "Nummer 1: Sie arbeiten von Montag bis Freitag und möchten am Wochenende Deutsch lernen.",
+              "options": ["Anzeige A", "Anzeige B"],
+              "answer": 1,
+              "explain": "Only the Volkshochschule has a course on a weekend day: \"Deutsch am Samstag\". Lingua teaches Monday to Friday."
+            },
+            {
+              "prompt": "Nummer 2: Sie wohnen allein und suchen eine kleine Wohnung mit Balkon.",
+              "options": ["Anzeige A", "Anzeige B"],
+              "answer": 0,
+              "explain": "Ad A is a one-room flat of 35 m² with a Balkon. Ad B is a large house with a garden."
+            },
+            {
+              "prompt": "Nummer 3: Sie möchten am Montagabend essen gehen.",
+              "options": ["Anzeige A", "Anzeige B"],
+              "answer": 1,
+              "explain": "Pizzeria Roma is open \"jeden Tag\", but Restaurant Adria is \"Montag geschlossen\"."
+            },
+            {
+              "prompt": "Nummer 4: Sie möchten ein billiges Fahrrad kaufen.",
+              "options": ["Anzeige A", "Anzeige B"],
+              "answer": 0,
+              "explain": "Ad A offers a used bike for only 60 Euro. The bikes in ad B cost from 1,900 Euro."
+            }
+          ]
+        },
+        {
+          "title": "Teil 3: Schilder",
+          "instructions": "Lesen Sie die Schilder. Sind die Sätze richtig oder falsch?",
+          "text": "**Schild 1: an der Tür einer Apotheke**\n\n> Wegen Urlaub vom 3. bis 14. August **geschlossen**.  \n> Bitte gehen Sie zur Stadt-Apotheke, Marktplatz 4.\n\n**Schild 2: im Schwimmbad**\n\n> Kinder unter 6 Jahren **nur mit Erwachsenen**!  \n> Eintritt: Erwachsene 4 Euro, Kinder 2 Euro\n\n**Schild 3: im Kaufhaus**\n\n> **Café** im 3. Stock. Bitte nehmen Sie den Aufzug rechts.\n\n**Schild 4: an einer Arztpraxis**\n\n> **Sprechstunde**  \n> Montag, Dienstag, Donnerstag: 8 bis 12 Uhr und 15 bis 18 Uhr  \n> Mittwoch, Freitag: 8 bis 12 Uhr",
+          "questions": [
+            {
+              "prompt": "Schild 1: Am 10. August können Sie in dieser Apotheke Medikamente kaufen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "The pharmacy is closed from 3 to 14 August, and 10 August falls in that period."
+            },
+            {
+              "prompt": "Schild 2: Ein Kind mit fünf Jahren darf allein ins Schwimmbad gehen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "Children under six may only come with adults: \"Kinder unter 6 Jahren nur mit Erwachsenen\"."
+            },
+            {
+              "prompt": "Schild 3: Sie können im dritten Stock Kaffee trinken.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "The sign says the Café is \"im 3. Stock\"."
+            },
+            {
+              "prompt": "Schild 4: Am Dienstagnachmittag um 16 Uhr ist die Praxis offen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "On Tuesdays there are consulting hours from 15 to 18 Uhr, so 16 Uhr is included."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-lesen-2",
+      "part": "lesen",
+      "title": "Lesen 2",
+      "minutes": 25,
+      "tasks": [
+        {
+          "title": "Teil 1: Kurze Nachrichten",
+          "instructions": "Lesen Sie die zwei Nachrichten. Sind die Sätze richtig oder falsch?",
+          "text": "**E-Mail**\n\nLiebe Frau Novak,\n\nunser Deutschkurs beginnt nächste Woche nicht am Montag, sondern am Dienstag. Der Kurs ist jetzt in Raum 204 im zweiten Stock. Das Buch kaufen Sie bitte im Sekretariat. Es kostet 18 Euro. Haben Sie noch Fragen? Am Freitag bin ich bis 14 Uhr im Büro.\n\nMit freundlichen Grüßen  \nPetra Kühn\n\n---\n\n**SMS**\n\nHallo Ali, ich bin noch im Supermarkt und kaufe Milch und Eier. Brauchst du noch etwas? Der Schlüssel ist bei Frau Meier im ersten Stock. Bis später! Anna",
+          "questions": [
+            {
+              "prompt": "Der Kurs beginnt nächste Woche am Montag.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "The course starts \"nicht am Montag, sondern am Dienstag\"."
+            },
+            {
+              "prompt": "Das Buch kostet 18 Euro.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "Frau Kühn writes about the book: \"Es kostet 18 Euro.\""
+            },
+            {
+              "prompt": "Frau Kühn ist am Freitag um 15 Uhr im Büro.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "On Friday she is in the office only until 14 Uhr, so she is gone by 15 Uhr."
+            },
+            {
+              "prompt": "Anna kauft im Supermarkt ein.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "She writes that she is still at the supermarket buying milk and eggs."
+            },
+            {
+              "prompt": "Ali bekommt den Schlüssel bei Frau Meier.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "Anna tells him: \"Der Schlüssel ist bei Frau Meier im ersten Stock.\""
+            }
+          ]
+        },
+        {
+          "title": "Teil 2: Anzeigen",
+          "instructions": "Lesen Sie die Anzeigen. Welche Anzeige passt: A oder B?",
+          "text": "**Nummer 1**\n\n| Anzeige A | Anzeige B |\n|---|---|\n| **Blau-Bus:** Hamburg – Berlin, jeden Tag um 7:15 und 14:30 Uhr, 19 Euro | **Nord-Bus:** Hamburg – Bremen, jeden Tag um 8:00 und 16:00 Uhr, 12 Euro |\n\n**Nummer 2**\n\n| Anzeige A | Anzeige B |\n|---|---|\n| **Café Sonne** sucht Kellner: Montag bis Freitag, 7 bis 13 Uhr | **Restaurant Linde** sucht Kellner: Freitag bis Sonntag, 18 bis 23 Uhr |\n\n**Nummer 3**\n\n| Anzeige A | Anzeige B |\n|---|---|\n| **Schwimmen lernen:** Kurs für Kinder von 6 bis 10 Jahren, Mittwoch um 16 Uhr | **Fit im Wasser:** Sport im Schwimmbad für Erwachsene ab 50 Jahren, Mittwoch um 10 Uhr |\n\n**Nummer 4**\n\n| Anzeige A | Anzeige B |\n|---|---|\n| **Stadtmuseum:** Dienstag bis Samstag 10 bis 17 Uhr | **Technik-Museum:** jeden Tag 9 bis 18 Uhr |",
+          "questions": [
+            {
+              "prompt": "Nummer 1: Sie möchten morgen früh mit dem Bus nach Berlin fahren.",
+              "options": ["Anzeige A", "Anzeige B"],
+              "answer": 0,
+              "explain": "Blau-Bus goes to Berlin and leaves at 7:15. Nord-Bus only goes to Bremen."
+            },
+            {
+              "prompt": "Nummer 2: Sie studieren am Tag und suchen eine Arbeit für den Abend.",
+              "options": ["Anzeige A", "Anzeige B"],
+              "answer": 1,
+              "explain": "Restaurant Linde needs a waiter from 18 to 23 Uhr. The hours at Café Sonne, 7 to 13 Uhr, are in the morning."
+            },
+            {
+              "prompt": "Nummer 3: Ihre Tochter ist acht Jahre alt und möchte schwimmen lernen.",
+              "options": ["Anzeige A", "Anzeige B"],
+              "answer": 0,
+              "explain": "Ad A is a swimming course for children aged 6 to 10. Ad B is only for adults from 50."
+            },
+            {
+              "prompt": "Nummer 4: Sie möchten am Sonntag ins Museum gehen.",
+              "options": ["Anzeige A", "Anzeige B"],
+              "answer": 1,
+              "explain": "The Technik-Museum is open \"jeden Tag\". The Stadtmuseum is only open from Tuesday to Saturday."
+            }
+          ]
+        },
+        {
+          "title": "Teil 3: Schilder",
+          "instructions": "Lesen Sie die Schilder. Sind die Sätze richtig oder falsch?",
+          "text": "**Schild 1: am Bahnhof**\n\n> Heute fahren die Züge nach Mainz **nicht von Gleis 5**, sondern von **Gleis 7**.\n\n**Schild 2: in der Bibliothek**\n\n> Bitte nicht essen und nicht trinken!  \n> Bitte nicht telefonieren!\n\n**Schild 3: am Supermarkt**\n\n> **Neue Öffnungszeiten ab 1. März**  \n> Montag bis Samstag: 7 bis 21 Uhr  \n> Sonntag: geschlossen\n\n**Schild 4: im Wohnhaus**\n\n> Liebe Nachbarn,  \n> am Donnerstag gibt es von 8 bis 12 Uhr **kein Wasser**.  \n> Ihr Hausmeister",
+          "questions": [
+            {
+              "prompt": "Schild 1: Der Zug nach Mainz fährt heute von Gleis 7.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "The sign says trains to Mainz leave today \"von Gleis 7\" and not from platform 5."
+            },
+            {
+              "prompt": "Schild 2: In der Bibliothek dürfen Sie Kaffee trinken.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "The sign forbids it: \"Bitte nicht essen und nicht trinken!\""
+            },
+            {
+              "prompt": "Schild 3: Ab März können Sie am Samstag um 20 Uhr einkaufen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "From 1 March the shop is open Monday to Saturday until 21 Uhr, which includes 20 Uhr on Saturday."
+            },
+            {
+              "prompt": "Schild 4: Am Donnerstag um 15 Uhr gibt es kein Wasser.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "The water is off only from 8 to 12 Uhr, so it is back on by 15 Uhr."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-hoeren-1",
+      "part": "hoeren",
+      "title": "Hören 1",
+      "minutes": 20,
+      "tasks": [
+        {
+          "title": "Teil 1: Kurze Gespräche",
+          "instructions": "Sie hören vier kurze Gespräche. Was ist richtig? Wählen Sie die richtige Antwort.",
+          "lines": [
+            { "de": "Nummer eins." },
+            { "who": "Frau", "de": "Entschuldigung, wann fährt der nächste Bus zum Bahnhof?" },
+            { "who": "Mann", "de": "Um zehn nach neun. Und danach um halb zehn." },
+            { "who": "Frau", "de": "Danke. Dann nehme ich den Bus um zehn nach neun." },
+            { "de": "Nummer zwei." },
+            { "who": "Verkäuferin", "de": "Guten Tag, was möchten Sie?" },
+            { "who": "Kunde", "de": "Zwei Brötchen und ein Stück Apfelkuchen, bitte." },
+            { "who": "Verkäuferin", "de": "Gern. Das macht vier Euro zwanzig." },
+            { "de": "Nummer drei." },
+            { "who": "Mann", "de": "Wo ist denn mein Handy? Ist es im Wohnzimmer?" },
+            { "who": "Frau", "de": "Nein, im Wohnzimmer ist es nicht." },
+            { "who": "Mann", "de": "Und in der Küche?" },
+            { "who": "Frau", "de": "Ja, hier ist es, neben dem Kühlschrank." },
+            { "de": "Nummer vier." },
+            { "who": "Praxis", "de": "Praxis Doktor Lang, guten Tag." },
+            { "who": "Herr Müller", "de": "Guten Tag, hier ist Müller. Ich brauche einen Termin." },
+            { "who": "Praxis", "de": "Können Sie am Mittwoch um zehn Uhr kommen?" },
+            { "who": "Herr Müller", "de": "Am Mittwoch kann ich leider nicht. Geht es am Donnerstag?" },
+            { "who": "Praxis", "de": "Ja, am Donnerstag um elf Uhr." },
+            { "who": "Herr Müller", "de": "Gut, vielen Dank." }
+          ],
+          "questions": [
+            {
+              "prompt": "Nummer 1: Wann fährt die Frau?",
+              "options": ["Um 9:10 Uhr", "Um 9:30 Uhr", "Um 10:10 Uhr"],
+              "answer": 0,
+              "explain": "She decides: \"Dann nehme ich den Bus um zehn nach neun.\" Half past nine is only the bus after that."
+            },
+            {
+              "prompt": "Nummer 2: Wie viel muss der Kunde bezahlen?",
+              "options": ["2,40 Euro", "4,20 Euro", "4,40 Euro"],
+              "answer": 1,
+              "explain": "The shop assistant says \"vier Euro zwanzig\", which is 4,20 Euro."
+            },
+            {
+              "prompt": "Nummer 3: Wo ist das Handy?",
+              "options": ["Im Wohnzimmer", "Im Flur", "In der Küche"],
+              "answer": 2,
+              "explain": "It is not in the living room. In answer to \"Und in der Küche?\" she says it is there, next to the fridge."
+            },
+            {
+              "prompt": "Nummer 4: Wann hat Herr Müller einen Termin?",
+              "options": ["Am Donnerstag um 11 Uhr", "Am Mittwoch um 10 Uhr", "Am Donnerstag um 10:30 Uhr"],
+              "answer": 0,
+              "explain": "He cannot come on Wednesday, and the practice offers \"am Donnerstag um elf Uhr\", which he accepts."
+            }
+          ]
+        },
+        {
+          "title": "Teil 2: Durchsagen",
+          "instructions": "Sie hören vier Durchsagen. Sind die Sätze richtig oder falsch?",
+          "lines": [
+            { "de": "Durchsage eins." },
+            { "de": "Achtung auf Gleis drei: Der Regionalzug nach Stuttgart, Abfahrt vierzehn Uhr fünfundzwanzig, hat heute etwa zwanzig Minuten Verspätung. Wir bitten um Entschuldigung." },
+            { "de": "Durchsage zwei." },
+            { "de": "Liebe Kundinnen und Kunden, heute bei uns im Erdgeschoss: ein Kilo Äpfel für nur einen Euro fünfzig. Unser Supermarkt ist heute bis zwanzig Uhr geöffnet." },
+            { "de": "Durchsage drei." },
+            { "de": "Die Fluggäste nach Wien, Flug LH vier drei acht: Bitte kommen Sie jetzt zum Ausgang B zwölf." },
+            { "de": "Durchsage vier." },
+            { "de": "Liebe Besucher, unser Museum schließt in fünfzehn Minuten. Bitte gehen Sie jetzt zum Ausgang. Morgen sind wir ab neun Uhr wieder für Sie da." }
+          ],
+          "questions": [
+            {
+              "prompt": "Durchsage 1: Der Zug nach Stuttgart kommt pünktlich.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "The train is delayed: \"etwa zwanzig Minuten Verspätung\"."
+            },
+            {
+              "prompt": "Durchsage 2: Die Äpfel gibt es im Erdgeschoss.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "The announcement says \"heute bei uns im Erdgeschoss: ein Kilo Äpfel\"."
+            },
+            {
+              "prompt": "Durchsage 3: Die Fluggäste nach Wien sollen zum Ausgang B 12 gehen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "They are told: \"Bitte kommen Sie jetzt zum Ausgang B zwölf.\""
+            },
+            {
+              "prompt": "Durchsage 4: Das Museum ist morgen geschlossen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "It opens again tomorrow: \"Morgen sind wir ab neun Uhr wieder für Sie da.\""
+            }
+          ]
+        },
+        {
+          "title": "Teil 3: Telefonnachrichten",
+          "instructions": "Sie hören drei Nachrichten auf dem Anrufbeantworter. Was ist richtig? Wählen Sie die richtige Antwort.",
+          "lines": [
+            { "de": "Nachricht eins." },
+            { "who": "Kerstin", "de": "Hallo Sandra, hier ist Kerstin. Das Kino heute Abend geht leider nicht, mein Sohn ist krank. Können wir am Samstag gehen? Ruf mich bitte an. Tschüs!" },
+            { "de": "Nachricht zwei." },
+            { "who": "Werkstatt", "de": "Guten Tag, Herr Schneider, hier ist die Autowerkstatt Beck. Ihr Auto ist fertig. Sie können es heute bis achtzehn Uhr abholen. Auf Wiederhören." },
+            { "de": "Nachricht drei." },
+            { "who": "Mia", "de": "Hallo Papa, hier ist Mia. Ich bin bei Lisa, wir machen zusammen Hausaufgaben. Ich komme nicht um sechs nach Hause, sondern um sieben. Bis dann!" }
+          ],
+          "questions": [
+            {
+              "prompt": "Nachricht 1: Was sagt Kerstin?",
+              "options": ["Sie ist krank.", "Sie kann heute nicht ins Kino gehen.", "Sie hat am Samstag keine Zeit."],
+              "answer": 1,
+              "explain": "\"Das Kino heute Abend geht leider nicht.\" It is her son who is ill, and she suggests Saturday instead."
+            },
+            {
+              "prompt": "Nachricht 2: Was soll Herr Schneider machen?",
+              "options": ["Die Werkstatt anrufen", "Sein Auto zur Werkstatt bringen", "Sein Auto abholen"],
+              "answer": 2,
+              "explain": "The garage says the car is ready: \"Sie können es heute bis achtzehn Uhr abholen.\""
+            },
+            {
+              "prompt": "Nachricht 3: Wann kommt Mia nach Hause?",
+              "options": ["Um sieben Uhr", "Um sechs Uhr", "Um acht Uhr"],
+              "answer": 0,
+              "explain": "She says \"nicht um sechs nach Hause, sondern um sieben\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-hoeren-2",
+      "part": "hoeren",
+      "title": "Hören 2",
+      "minutes": 20,
+      "tasks": [
+        {
+          "title": "Teil 1: Kurze Gespräche",
+          "instructions": "Sie hören vier kurze Gespräche. Was ist richtig? Wählen Sie die richtige Antwort.",
+          "lines": [
+            { "de": "Nummer eins." },
+            { "who": "Kundin", "de": "Entschuldigung, wo finde ich hier Kinderschuhe?" },
+            { "who": "Verkäufer", "de": "Schuhe für Erwachsene sind im zweiten Stock, Kinderschuhe im dritten Stock." },
+            { "who": "Kundin", "de": "Danke schön." },
+            { "de": "Nummer zwei." },
+            { "who": "Frau", "de": "Was machst du am Wochenende, Stefan?" },
+            { "who": "Mann", "de": "Am Samstag arbeite ich. Aber am Sonntag fahre ich mit meiner Schwester nach Bonn." },
+            { "who": "Frau", "de": "Oh, schön. Viel Spaß!" },
+            { "de": "Nummer drei." },
+            { "who": "Mann", "de": "Hallo Oma! Wie ist das Wetter bei euch in München?" },
+            { "who": "Frau", "de": "Gestern war es schön, aber heute regnet es den ganzen Tag. Und morgen soll es schneien." },
+            { "de": "Nummer vier." },
+            { "who": "Kellner", "de": "Was möchten Sie essen?" },
+            { "who": "Gast", "de": "Haben Sie heute die Suppe?" },
+            { "who": "Kellner", "de": "Nein, leider nicht mehr. Aber der Fisch ist sehr gut." },
+            { "who": "Gast", "de": "Gut, dann nehme ich den Fisch." }
+          ],
+          "questions": [
+            {
+              "prompt": "Nummer 1: Wo sind die Kinderschuhe?",
+              "options": ["Im Erdgeschoss", "Im zweiten Stock", "Im dritten Stock"],
+              "answer": 2,
+              "explain": "The assistant says \"Kinderschuhe im dritten Stock\". The second floor is for adult shoes."
+            },
+            {
+              "prompt": "Nummer 2: Was macht Stefan am Sonntag?",
+              "options": ["Er fährt nach Bonn.", "Er arbeitet.", "Er bleibt zu Hause."],
+              "answer": 0,
+              "explain": "He works on Saturday, but \"am Sonntag fahre ich mit meiner Schwester nach Bonn\"."
+            },
+            {
+              "prompt": "Nummer 3: Wie ist das Wetter heute in München?",
+              "options": ["Die Sonne scheint.", "Es regnet.", "Es schneit."],
+              "answer": 1,
+              "explain": "\"Heute regnet es den ganzen Tag.\" The fine weather was yesterday, and the snow is expected tomorrow."
+            },
+            {
+              "prompt": "Nummer 4: Was isst der Gast?",
+              "options": ["Suppe", "Salat", "Fisch"],
+              "answer": 2,
+              "explain": "There is no soup left, so the guest says \"dann nehme ich den Fisch\"."
+            }
+          ]
+        },
+        {
+          "title": "Teil 2: Durchsagen",
+          "instructions": "Sie hören vier Durchsagen. Sind die Sätze richtig oder falsch?",
+          "lines": [
+            { "de": "Durchsage eins." },
+            { "de": "Und jetzt der Verkehr: Auf der Autobahn A fünf zwischen Frankfurt und Darmstadt gibt es Stau, fünf Kilometer lang." },
+            { "de": "Durchsage zwei." },
+            { "de": "Liebe Fahrgäste, die Buslinie zwölf fährt heute nicht. Bitte nehmen Sie die Straßenbahn Linie vier." },
+            { "de": "Durchsage drei." },
+            { "de": "Der kleine Paul sucht seine Mutter. Frau Kaiser, bitte kommen Sie zur Information im Erdgeschoss. Paul wartet dort auf Sie." },
+            { "de": "Durchsage vier." },
+            { "de": "Liebe Kursteilnehmer, die Cafeteria ist heute geschlossen. Kaffee gibt es am Automaten im ersten Stock." }
+          ],
+          "questions": [
+            {
+              "prompt": "Durchsage 1: Zwischen Frankfurt und Darmstadt ist Stau.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "The traffic report says there is a five-kilometre Stau \"zwischen Frankfurt und Darmstadt\"."
+            },
+            {
+              "prompt": "Durchsage 2: Die Fahrgäste sollen heute die Buslinie 12 nehmen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "Bus line 12 is not running today, so they should take \"die Straßenbahn Linie vier\"."
+            },
+            {
+              "prompt": "Durchsage 3: Paul wartet im ersten Stock.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "He is waiting at the information desk \"im Erdgeschoss\", the ground floor."
+            },
+            {
+              "prompt": "Durchsage 4: Die Kursteilnehmer können heute Kaffee am Automaten bekommen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "The cafeteria is closed, but \"Kaffee gibt es am Automaten im ersten Stock\"."
+            }
+          ]
+        },
+        {
+          "title": "Teil 3: Telefonnachrichten",
+          "instructions": "Sie hören drei Nachrichten auf dem Anrufbeantworter. Was ist richtig? Wählen Sie die richtige Antwort.",
+          "lines": [
+            { "de": "Nachricht eins." },
+            { "who": "Praxis", "de": "Guten Tag, Frau Bauer, hier ist die Praxis Doktor Sommer. Ihr Termin morgen um neun Uhr geht leider nicht, der Doktor ist nicht da. Können Sie am Freitag um neun Uhr kommen? Bitte rufen Sie uns an." },
+            { "de": "Nachricht zwei." },
+            { "who": "Oma", "de": "Hallo Ben, hier ist Oma. Ich komme am Sonntag um elf Uhr mit dem Zug. Kannst du mich abholen? Ich bringe auch Kuchen mit. Bis Sonntag!" },
+            { "de": "Nachricht drei." },
+            { "who": "Katrin", "de": "Hallo Jonas, hier ist Katrin. Ich stehe vor dem Kino. Wo bist du? Der Film beginnt in zehn Minuten, und ich habe die Karten schon." }
+          ],
+          "questions": [
+            {
+              "prompt": "Nachricht 1: Was soll Frau Bauer machen?",
+              "options": ["In der Praxis anrufen", "Morgen um neun Uhr kommen", "Einen anderen Arzt suchen"],
+              "answer": 0,
+              "explain": "The message ends \"Bitte rufen Sie uns an\". Tomorrow's appointment cannot go ahead because the doctor is away."
+            },
+            {
+              "prompt": "Nachricht 2: Wann kommt Oma?",
+              "options": ["Am Samstag um 11 Uhr", "Am Sonntag um 10:30 Uhr", "Am Sonntag um 11 Uhr"],
+              "answer": 2,
+              "explain": "She says: \"Ich komme am Sonntag um elf Uhr mit dem Zug.\""
+            },
+            {
+              "prompt": "Nachricht 3: Wo ist Katrin?",
+              "options": ["Zu Hause", "Vor dem Kino", "Im Café"],
+              "answer": 1,
+              "explain": "She says \"Ich stehe vor dem Kino\" and is waiting there for Jonas."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

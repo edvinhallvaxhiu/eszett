@@ -1,0 +1,83 @@
+/* What every explainer card can use. It runs inside the card's frame: the app's colours arrive as the same variables. */
+:root {
+  --nom: #4f6fa8; --akk: #b4553a; --dat: #357452; --gen: #8a5a9e;
+  --nom-soft: color-mix(in srgb, var(--nom) 14%, transparent); --akk-soft: color-mix(in srgb, var(--akk) 14%, transparent);
+  --dat-soft: color-mix(in srgb, var(--dat) 14%, transparent); --gen-soft: color-mix(in srgb, var(--gen) 14%, transparent);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+:root[data-dark] { --nom: #8fb0e6; --akk: #e89a7f; --dat: #86c9a3; --gen: #c9a2dc; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: transparent; }
+body { font: var(--fs-heading)/1.5 var(--sans); color: var(--text); overflow-x: hidden; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.ex { display: flex; flex-direction: column; gap: 14px; padding: 2px; }
+.ex p { margin: 0; }
+.ex h3, .ex-label { margin: 0; font-size: var(--fs-caption); font-weight: 500; color: var(--muted); }
+.ex strong, .ex b { font-weight: 600; }
+.ex-idea { font-size: var(--fs-reading); line-height: 1.5; }
+.en { color: var(--muted); font-size: var(--fs-footnote); }
+.de { font-family: var(--serif); font-size: 1.06em; }
+
+/* Word tokens in a sentence: .ex-sentence > .ex-tok[data-t]. .on picks one out, .ex-hide takes it away with no jump. */
+.ex-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px; }
+.ex-tok { display: inline-flex; align-items: baseline; padding: 5px 10px; border-radius: var(--r-ctl); background: var(--surface-2); border: 1px solid var(--border); font-family: var(--serif); font-size: var(--fs-reading); line-height: 1.2; transition: background .25s, border-color .25s, color .25s, opacity .25s, transform .25s var(--ease); }
+.ex-tok.on { border-color: var(--accent); background: var(--accent-soft); }
+.ex-tok.verb { color: var(--accent-strong); font-weight: 600; }
+.ex-tok.ex-hide, [data-t].ex-hide { opacity: 0; pointer-events: none; }
+.ex-gone { display: none !important; }
+.ex-end { color: var(--accent-strong); font-weight: 600; display: inline-block; transition: opacity .25s, transform .3s var(--ease); }
+.ex-end.ex-hide { opacity: 0; transform: translateY(-5px); }
+
+/* Colour means the same on every card. */
+.c-nom { color: var(--nom); } .c-akk { color: var(--akk); } .c-dat { color: var(--dat); } .c-gen { color: var(--gen); }
+.bg-nom { background: var(--nom-soft); border-color: var(--nom); } .bg-akk { background: var(--akk-soft); border-color: var(--akk); }
+.bg-dat { background: var(--dat-soft); border-color: var(--dat); } .bg-gen { background: var(--gen-soft); border-color: var(--gen); }
+
+/* Steps: every caption sits in one grid cell, so moving between them never changes the card's height. */
+.ex-steps { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: var(--r-card); background: var(--surface-2); }
+.ex-stage { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ex-stage .ex-tok { background: var(--surface); }
+.ex-step-body { display: grid; min-width: 0; }
+.ex-step { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; transition: opacity .25s; font-size: var(--fs-body); }
+.ex-step.now { visibility: visible; opacity: 1; }
+.ex-nav { display: flex; align-items: center; gap: 8px; }
+.ex-dots { display: flex; gap: 5px; margin-right: auto; }
+.ex-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); transition: background .2s; }
+.ex-dots i.on { background: var(--accent); }
+:where(.ex) button { font: inherit; color: inherit; }  /* (weak, so a button's own class sets its size) */
+/* The app's buttons: the secondary fill, the primary for the way on, one height. */
+.ex-btn { border: 1px solid transparent; background: var(--lh-btn); border-radius: var(--r-ctl); height: var(--ctl); padding: 0 12px; font-size: var(--fs-footnote); cursor: pointer; }
+.ex-btn:hover:not(:disabled) { background: var(--lh-btn-hover); }
+.ex-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.ex-btn:disabled { opacity: .5; cursor: default; }
+.ex-btn.go { background: var(--act, var(--lh-ink)); color: var(--on-act, var(--lh-on-ink)); }
+.ex-btn.go:hover:not(:disabled) { background: var(--act-hover, var(--lh-ink-hover)); }
+
+/* Tables and rows of examples. */
+.ex-table-wrap { overflow-x: auto; }
+.ex-table { border-collapse: collapse; width: 100%; font-size: var(--fs-body); }
+.ex-table th, .ex-table td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+.ex-table th { color: var(--text-2); font-weight: 500; font-size: var(--fs-caption); }
+.ex-table tr:last-child td { border-bottom: 0; }
+.ex-ex { display: flex; flex-direction: column; gap: 1px; }
+.ex-list { display: flex; flex-direction: column; gap: 8px; }
+/* (a block inside a card: the steps' inset and corner, the neutral tint; the label says what it is, not a colour) */
+.ex-pitfall { padding: 12px 16px; border-radius: var(--r-card); background: var(--surface-2); font-size: var(--fs-body); }
+.ex-pitfall::before { content: "Watch out  "; font-weight: 600; white-space: pre; }
+.ex-rule { padding: 12px 16px; border-radius: var(--r-card); border: 1px solid var(--border); font-size: var(--fs-body); }
+
+/* data-say: tap to hear it */
+[data-say] { cursor: pointer; text-decoration: underline dotted var(--border-strong); text-underline-offset: 3px; }
+[data-say]:hover { text-decoration-color: var(--accent); }
+
+/* Try it: a flash card, tap to turn. Both sides share a cell, so it keeps its size. */
+.ex-try { display: flex; flex-direction: column; gap: 8px; }
+.ex-flash { display: grid; width: 100%; padding: 0; text-align: left; border: 0; background: transparent; cursor: pointer; perspective: 800px; }
+.ex-q, .ex-a { grid-area: 1 / 1; display: block; padding: 12px 16px; border-radius: var(--r-card); border: 1px solid var(--border); background: var(--surface); backface-visibility: hidden; transition: transform .4s var(--ease); min-width: 0; }
+.ex-a { transform: rotateX(180deg); border-color: var(--border-strong); }
+.ex-flash.turned .ex-q { transform: rotateX(-180deg); }
+.ex-flash.turned .ex-a { transform: rotateX(0deg); }
+.ex-flash:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; border-radius: var(--r-card); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

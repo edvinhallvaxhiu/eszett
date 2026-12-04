@@ -1,0 +1,152 @@
+{
+  "id": "verben-mit-praepositionen",
+  "title": "Verben mit Präpositionen",
+  "subtitle": "Verbs with a fixed preposition, grouped by preposition and case",
+  "level": "B1",
+  "pages": 1,
+  "blocks": [
+    {
+      "id": "an-akk",
+      "type": "table",
+      "title": "an + Akkusativ",
+      "subtitle": "Thoughts that go towards someone or something",
+      "units": ["a2-07"],
+      "points": ["a2-07/verben-mit-praepositionen"],
+      "head": ["Verb", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["denken an", "think of, about", "Ich denke oft **an** meine Oma."],
+        ["sich erinnern an", "remember", "Erinnerst du dich **an** den Sommer in Rom?"],
+        ["sich gewöhnen an", "get used to", "Ich habe mich **an** das Wetter gewöhnt."]
+      ],
+      "note": "Picture an as a direction: your thoughts go towards someone or something. But teilnehmen **an** takes the Dativ: Ich nehme **am** Kurs teil."
+    },
+    {
+      "id": "auf-akk",
+      "type": "table",
+      "title": "auf + Akkusativ",
+      "subtitle": "Often something ahead of you",
+      "units": ["a2-07"],
+      "points": ["a2-07/verben-mit-praepositionen"],
+      "head": ["Verb", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["warten auf", "wait for", "Ich warte schon zehn Minuten **auf** dich."],
+        ["sich freuen auf", "look forward to", "Wir freuen uns **auf** die Ferien."],
+        ["sich vorbereiten auf", "prepare for", "Sie bereitet sich **auf** die Prüfung vor."],
+        ["sich konzentrieren auf", "concentrate on", "Ich konzentriere mich jetzt **auf** die Arbeit."],
+        ["achten / aufpassen auf", "pay attention to, look after", "Pass bitte **auf** die Kinder auf!"],
+        ["sich verlassen auf", "rely on", "Auf ihn kann man sich verlassen."]
+      ],
+      "note": "Memory hook: auf often points to something still coming: what you wait for, look forward to, get ready for."
+    },
+    {
+      "id": "ueber-akk",
+      "type": "table",
+      "title": "über + Akkusativ",
+      "subtitle": "Talking, thinking and feeling about a topic",
+      "units": ["a2-07"],
+      "points": ["a2-07/verben-mit-praepositionen"],
+      "head": ["Verb", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["sprechen / reden über", "talk about", "Wir sprechen **über** den Urlaub."],
+        ["nachdenken über", "think about, consider", "Ich denke **über** dein Angebot nach."],
+        ["sich informieren über", "find out about", "Sie informiert sich **über** die Kurse."],
+        ["sich freuen über", "be pleased about", "Er freut sich **über** das Geschenk."],
+        ["sich ärgern über", "be annoyed about", "Ärgerst du dich **über** den Lärm?"],
+        ["sich beschweren über", "complain about", "Die Gäste beschweren sich **über** das Zimmer."]
+      ],
+      "note": "sich freuen **über** something here now (a gift), sich freuen **auf** something still to come (the weekend)."
+    },
+    {
+      "id": "fuer-um-akk",
+      "type": "table",
+      "title": "für · um + Akkusativ",
+      "subtitle": "Always Akkusativ",
+      "units": ["a2-07"],
+      "points": ["a2-07/verben-mit-praepositionen"],
+      "head": ["Verb", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["sich interessieren für", "be interested in", "Ich interessiere mich **für** Fotografie."],
+        ["sich entscheiden für", "decide on, choose", "Wir haben uns **für** die kleine Wohnung entschieden."],
+        ["sich bedanken für", "thank for", "Ich bedanke mich **für** die Einladung."],
+        ["kämpfen für", "fight for", "Sie kämpfen **für** bessere Löhne."],
+        ["sich kümmern um", "look after, take care of", "Wer kümmert sich **um** den Hund?"],
+        ["bitten um", "ask for", "Darf ich Sie **um** einen Gefallen bitten?"],
+        ["sich bewerben um", "apply for", "Er bewirbt sich **um** eine Stelle als Koch."],
+        ["es geht um", "it's about", "In dem Film geht es **um** eine Familie."]
+      ]
+    },
+    {
+      "id": "mit-bei-dat",
+      "type": "table",
+      "title": "mit · bei + Dativ",
+      "subtitle": "Always Dativ",
+      "units": ["a2-07"],
+      "points": ["a2-07/verben-mit-praepositionen"],
+      "head": ["Verb", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["sprechen / telefonieren mit", "talk / be on the phone with", "Ich telefoniere jeden Sonntag **mit** meiner Schwester."],
+        ["sich treffen / verabreden mit", "meet / arrange to meet", "Ich habe mich **mit** Jana im Café verabredet."],
+        ["sich streiten mit", "argue with", "Er streitet sich oft **mit** seinem Bruder."],
+        ["anfangen / aufhören mit", "start / stop (doing)", "Wann hast du **mit** dem Rauchen aufgehört?"],
+        ["helfen bei", "help with", "Kannst du mir **bei** dem Umzug helfen?"],
+        ["sich bedanken bei", "thank (someone)", "Ich bedanke mich **bei** dir **für** die Hilfe."],
+        ["arbeiten bei", "work at, for (a company)", "Sie arbeitet **bei** einer Bank."]
+      ],
+      "note": "sich bedanken **bei** the person, **für** the thing."
+    },
+    {
+      "id": "nach-von-vor-zu-dat",
+      "type": "table",
+      "title": "nach · von · vor · zu + Dativ",
+      "subtitle": "Always Dativ",
+      "units": ["a2-07"],
+      "points": ["a2-07/verben-mit-praepositionen"],
+      "head": ["Verb", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["fragen nach", "ask about, for", "Der Tourist fragt **nach** dem Weg zum Museum."],
+        ["sich erkundigen nach", "enquire about", "Ich erkundige mich **nach** den Öffnungszeiten."],
+        ["träumen von", "dream of", "Sie träumt **von** einem Haus am Meer."],
+        ["erzählen von", "tell about", "Erzähl mal **von** deiner Reise!"],
+        ["Angst haben vor", "be afraid of", "Mein Sohn hat Angst **vor** Hunden."],
+        ["gratulieren zu", "congratulate on", "Wir gratulieren dir **zum** Geburtstag!"],
+        ["passen zu", "go with, suit", "Die Jacke passt gut **zur** Hose."]
+      ]
+    },
+    {
+      "id": "wo-da",
+      "type": "patterns",
+      "title": "wo(r)- und da(r)-",
+      "subtitle": "Asking and referring back: things, not people",
+      "units": ["a2-07"],
+      "points": ["a2-07/pronominaladverbien"],
+      "rows": [
+        {"label": "Frage: Sache", "pattern": "**wo** + Präposition", "example": "**Worauf** wartest du? – Auf das Paket.", "en": "What are you waiting for? – The parcel."},
+        {"label": "Antwort: Sache", "pattern": "**da** + Präposition", "example": "Ich warte schon lange **darauf**.", "en": "I've been waiting for it for a long time."},
+        {"label": "Person", "pattern": "Präposition + **wen / wem**, Pronomen", "example": "**Auf wen** wartest du? – **Auf** meinen Bruder. Ich warte **auf ihn**.", "en": "Who are you waiting for? – My brother. I'm waiting for him."},
+        {"label": "+ Nebensatz", "pattern": "**da(r)** + Präposition, dass / zu …", "example": "Ich freue mich **darauf**, dass du kommst.", "en": "I'm looking forward to you coming."}
+      ],
+      "note": "An r before a vowel: wo**r**an, da**r**über, wo**r**auf; but womit, dafür, wovon."
+    },
+    {
+      "id": "lernen",
+      "type": "rules",
+      "title": "So lernt man sie",
+      "subtitle": "How to learn them",
+      "units": ["a2-07", "b1-09"],
+      "points": ["a2-07/verben-mit-praepositionen", "b1-09/praepositionen-nomen-adjektive"],
+      "items": [
+        "Learn the verb, the preposition and the case together: warten **auf + A**, helfen **bei + D**.",
+        "mit, bei, nach, von, vor, zu: always Dativ. für, um: always Akkusativ. With an, auf, über, the verb decides (mostly Akkusativ).",
+        "A reflexive verb keeps its sich: Ich **freue mich** auf …, Wir **interessieren uns** für …",
+        "A separable verb sends its prefix to the end: Ich denke über deinen Vorschlag **nach**.",
+        "Nouns and adjectives have them too: stolz **auf** + A, die Angst **vor** + D, zufrieden **mit** + D."
+      ]
+    }
+  ]
+}

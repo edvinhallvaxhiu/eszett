@@ -1,0 +1,4210 @@
+{
+ "level": "C1",
+ "packs": [
+  {
+   "id": "c1-1-forschungsbetrieb",
+   "title": "Der Forschungsbetrieb",
+   "title_en": "The world of research",
+   "words": [
+    {
+     "de": "die Forschungseinrichtung",
+     "en": "research institution (a body that carries out research, not necessarily a university)",
+     "pos": "noun",
+     "ex": "Die neue Forschungseinrichtung beschäftigt rund 300 Fachleute aus aller Welt.",
+     "ex_en": "The new research institution employs around 300 specialists from all over the world.",
+     "plural": "die Forschungseinrichtungen",
+     "use": "produce"
+    },
+    {
+     "de": "das Forschungsvorhaben",
+     "en": "research project (formal; a planned piece of research, often in a funding context)",
+     "pos": "noun",
+     "ex": "Das Forschungsvorhaben wird über drei Jahre vom Bund finanziert.",
+     "ex_en": "The research project is being funded by the federal government over three years.",
+     "plural": "die Forschungsvorhaben",
+     "use": "produce"
+    },
+    {
+     "de": "das Forschungsfeld",
+     "en": "field of research, an area under active study",
+     "pos": "noun",
+     "ex": "Die Quanteninformatik gilt als eines der dynamischsten Forschungsfelder der Gegenwart.",
+     "ex_en": "Quantum computing is considered one of the most dynamic fields of research today.",
+     "plural": "die Forschungsfelder",
+     "use": "produce"
+    },
+    {
+     "de": "die Forschungsfrage",
+     "en": "research question (the precise question a study sets out to answer)",
+     "pos": "noun",
+     "ex": "Eine gute Arbeit beginnt mit einer klar eingegrenzten Forschungsfrage.",
+     "ex_en": "A good paper begins with a clearly narrowed research question.",
+     "plural": "die Forschungsfragen",
+     "use": "produce"
+    },
+    {
+     "de": "das Forschungsergebnis",
+     "en": "research finding, result of a study",
+     "pos": "noun",
+     "ex": "Die Forschungsergebnisse wurden erst nach einer unabhängigen Prüfung veröffentlicht.",
+     "ex_en": "The research findings were only published after an independent review.",
+     "plural": "die Forschungsergebnisse",
+     "use": "produce"
+    },
+    {
+     "de": "der Forschungsgegenstand",
+     "en": "object of study, what a piece of research examines",
+     "pos": "noun",
+     "ex": "Lange galt die Alltagssprache nicht als ernsthafter Forschungsgegenstand.",
+     "ex_en": "For a long time everyday language was not regarded as a serious object of study.",
+     "plural": "die Forschungsgegenstände",
+     "use": "recognise"
+    },
+    {
+     "de": "die Grundlagenforschung",
+     "en": "basic research (without an immediate practical application in view)",
+     "pos": "noun",
+     "ex": "Ohne Grundlagenforschung wären viele spätere Anwendungen nie entstanden.",
+     "ex_en": "Without basic research, many later applications would never have come about.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fördermittel (Pl.)",
+     "en": "public or foundation funding, grant money",
+     "pos": "noun",
+     "ex": "Die Fördermittel für das Projekt laufen Ende des Jahres aus.",
+     "ex_en": "The grant money for the project runs out at the end of the year.",
+     "plural": "–",
+     "use": "recognise"
+    },
+    {
+     "de": "der Förderantrag",
+     "en": "grant application",
+     "pos": "noun",
+     "ex": "Ein Förderantrag kostet oft mehr Zeit als die eigentliche Forschung.",
+     "ex_en": "A grant application often takes more time than the actual research.",
+     "plural": "die Förderanträge",
+     "use": "recognise"
+    },
+    {
+     "de": "die Koryphäe",
+     "en": "outstanding authority in a field, luminary (always respectful; stronger than expert)",
+     "pos": "noun",
+     "ex": "Die Chirurgin gilt weltweit als Koryphäe auf ihrem Gebiet.",
+     "ex_en": "The surgeon is regarded worldwide as a leading authority in her field.",
+     "plural": "die Koryphäen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Wissenschaftsbetrieb",
+     "en": "academia as an institution, with its routines and pressures (often said critically)",
+     "pos": "noun",
+     "ex": "Im heutigen Wissenschaftsbetrieb zählt häufig die Zahl der Veröffentlichungen mehr als deren Qualität.",
+     "ex_en": "In today's academia the number of publications often counts for more than their quality.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Fachgebiet",
+     "en": "specialist area, the field in which someone is an expert",
+     "pos": "noun",
+     "ex": "Zu diesem Thema kann er wenig sagen, das liegt außerhalb seines Fachgebiets.",
+     "ex_en": "He can say little on this topic; it lies outside his specialist area.",
+     "plural": "die Fachgebiete",
+     "use": "produce"
+    },
+    {
+     "de": "die Fachrichtung",
+     "en": "branch of study, one of the subdivisions of a subject (Fachgebiet stresses expertise, this stresses the course of study)",
+     "pos": "noun",
+     "ex": "An der Tagung nahmen Ärzte verschiedener Fachrichtungen teil.",
+     "ex_en": "Doctors from various branches of medicine took part in the conference.",
+     "plural": "die Fachrichtungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Wissenschaftler",
+     "en": "researcher, scholar (in any discipline, including the humanities)",
+     "pos": "noun",
+     "ex": "Mehrere Wissenschaftler haben die Studie öffentlich kritisiert.",
+     "ex_en": "Several researchers have publicly criticised the study.",
+     "plural": "die Wissenschaftler",
+     "use": "produce"
+    },
+    {
+     "de": "die Disziplin",
+     "en": "discipline",
+     "pos": "noun",
+     "ex": "Die Bioinformatik verbindet zwei Disziplinen, die lange getrennt waren.",
+     "ex_en": "Bioinformatics connects two disciplines that were long separate.",
+     "plural": "die Disziplinen",
+     "use": "produce"
+    },
+    {
+     "de": "die Expertise",
+     "en": "expertise; expert's written report",
+     "pos": "noun",
+     "ex": "Für diese Analyse fehlt uns die nötige Expertise im eigenen Haus.",
+     "ex_en": "We lack the necessary expertise in-house for this analysis.",
+     "plural": "die Expertisen",
+     "use": "produce"
+    },
+    {
+     "de": "der Forschungsaufenthalt",
+     "en": "research stay, a period spent researching at another institution",
+     "pos": "noun",
+     "ex": "Während ihres Forschungsaufenthalts in Boston arbeitete sie an einem neuen Impfstoff.",
+     "ex_en": "During her research stay in Boston she worked on a new vaccine.",
+     "plural": "die Forschungsaufenthalte",
+     "use": "recognise"
+    },
+    {
+     "de": "die Pionierarbeit",
+     "en": "groundbreaking work that opens up a new field (often with leisten)",
+     "pos": "noun",
+     "ex": "Marie Curie leistete Pionierarbeit auf dem Gebiet der Strahlenforschung.",
+     "ex_en": "Marie Curie did groundbreaking work in the field of radiation research.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Spitzenforschung",
+     "en": "cutting-edge research at the highest international level",
+     "pos": "noun",
+     "ex": "Spitzenforschung braucht teure Geräte und international vernetzte Teams.",
+     "ex_en": "Cutting-edge research needs expensive equipment and internationally connected teams.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Wissensgesellschaft",
+     "en": "society whose economy depends chiefly on knowledge and education",
+     "pos": "noun",
+     "ex": "In einer Wissensgesellschaft wird Bildung zum wichtigsten Rohstoff.",
+     "ex_en": "In a knowledge society, education becomes the most important raw material.",
+     "plural": "die Wissensgesellschaften",
+     "use": "recognise"
+    },
+    {
+     "de": "der Erkenntnisstand",
+     "en": "current state of knowledge (what is known at a given time)",
+     "pos": "noun",
+     "ex": "Nach dem heutigen Erkenntnisstand ist dieses Verfahren unbedenklich.",
+     "ex_en": "According to the current state of knowledge this procedure is safe.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kooperation",
+     "en": "cooperation, partnership",
+     "pos": "noun",
+     "ex": "Die Kooperation zwischen den beiden Universitäten besteht seit 2015.",
+     "ex_en": "The cooperation between the two universities has existed since 2015.",
+     "plural": "die Kooperationen",
+     "use": "produce"
+    },
+    {
+     "de": "interdisziplinär",
+     "en": "interdisciplinary",
+     "pos": "adj",
+     "ex": "Das Problem lässt sich nur interdisziplinär lösen.",
+     "ex_en": "The problem can only be solved in an interdisciplinary way.",
+     "use": "produce"
+    },
+    {
+     "de": "wissenschaftlich",
+     "en": "scientific, scholarly (in any discipline, not only the natural sciences)",
+     "pos": "adj",
+     "ex": "Diese Behauptung ist wissenschaftlich nicht haltbar.",
+     "ex_en": "This claim is not scientifically tenable.",
+     "use": "produce"
+    },
+    {
+     "de": "federführend",
+     "en": "leading, in overall charge of a joint project (formal)",
+     "pos": "adj",
+     "ex": "Die Universität Bonn ist federführend an dem Projekt beteiligt.",
+     "ex_en": "The University of Bonn has the leading role in the project.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-methodik",
+   "title": "Empirische Methoden",
+   "title_en": "Empirical methods",
+   "words": [
+    {
+     "de": "die Befragung",
+     "en": "questioning of people for a study, survey (more formal and method-focused than Umfrage)",
+     "pos": "noun",
+     "ex": "An der Befragung nahmen über 2000 Studierende teil.",
+     "ex_en": "Over 2,000 students took part in the survey.",
+     "plural": "die Befragungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Fragebogen",
+     "en": "questionnaire, a written form of questions for participants to fill in",
+     "pos": "noun",
+     "ex": "Der Fragebogen enthält vierzig geschlossene und zwei offene Fragen.",
+     "ex_en": "The questionnaire contains forty closed and two open questions.",
+     "plural": "die Fragebögen",
+     "use": "produce"
+    },
+    {
+     "de": "die Versuchsperson",
+     "en": "participant in an experiment (plainer than Proband; grammatically feminine for all)",
+     "pos": "noun",
+     "ex": "Jede Versuchsperson musste am Bildschirm auf ein Signal reagieren.",
+     "ex_en": "Each participant had to react to a signal on the screen.",
+     "plural": "die Versuchspersonen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Variable",
+     "en": "variable",
+     "pos": "noun",
+     "ex": "Alter und Einkommen wurden als unabhängige Variablen berücksichtigt.",
+     "ex_en": "Age and income were taken into account as independent variables.",
+     "plural": "die Variablen",
+     "use": "produce"
+    },
+    {
+     "de": "der Kausalzusammenhang",
+     "en": "cause-and-effect link (stronger than a mere correlation)",
+     "pos": "noun",
+     "ex": "Ein Kausalzusammenhang zwischen Handynutzung und schlechten Noten ist nicht belegt.",
+     "ex_en": "A cause-and-effect link between mobile phone use and poor marks has not been proven.",
+     "plural": "die Kausalzusammenhänge",
+     "use": "recognise"
+    },
+    {
+     "de": "die Signifikanz",
+     "en": "significance",
+     "pos": "noun",
+     "ex": "Die Unterschiede zwischen den Gruppen erreichten keine statistische Signifikanz.",
+     "ex_en": "The differences between the groups did not reach statistical significance.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Messung",
+     "en": "measurement, the act of measuring",
+     "pos": "noun",
+     "ex": "Die Messungen wurden an drei Tagen wiederholt.",
+     "ex_en": "The measurements were repeated on three days.",
+     "plural": "die Messungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Messwert",
+     "en": "measured value, reading",
+     "pos": "noun",
+     "ex": "Die Messwerte schwanken stark je nach Tageszeit.",
+     "ex_en": "The readings vary greatly depending on the time of day.",
+     "plural": "die Messwerte",
+     "use": "recognise"
+    },
+    {
+     "de": "die Validität",
+     "en": "validity",
+     "pos": "noun",
+     "ex": "Die Validität des Tests wird von vielen Fachleuten bezweifelt.",
+     "ex_en": "The validity of the test is doubted by many experts.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Reliabilität",
+     "en": "reliability",
+     "pos": "noun",
+     "ex": "Um die Reliabilität zu prüfen, wurde der Test nach vier Wochen wiederholt.",
+     "ex_en": "To check its reliability, the test was repeated after four weeks.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Repräsentativität",
+     "en": "representativeness",
+     "pos": "noun",
+     "ex": "Wegen der kleinen Stichprobe ist die Repräsentativität der Umfrage fraglich.",
+     "ex_en": "Because of the small sample, the representativeness of the survey is questionable.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Störfaktor",
+     "en": "confounding factor, something that distorts a result",
+     "pos": "noun",
+     "ex": "Lärm kann bei solchen Experimenten ein erheblicher Störfaktor sein.",
+     "ex_en": "Noise can be a considerable confounding factor in such experiments.",
+     "plural": "die Störfaktoren",
+     "use": "recognise"
+    },
+    {
+     "de": "die Längsschnittstudie",
+     "en": "longitudinal study, following the same people over years",
+     "pos": "noun",
+     "ex": "Die Längsschnittstudie begleitet 5000 Kinder von der Geburt bis zum 18. Lebensjahr.",
+     "ex_en": "The longitudinal study follows 5,000 children from birth to the age of 18.",
+     "plural": "die Längsschnittstudien",
+     "use": "recognise"
+    },
+    {
+     "de": "die Querschnittsstudie",
+     "en": "cross-sectional study, comparing different groups at one point in time",
+     "pos": "noun",
+     "ex": "Eine Querschnittsstudie kann keine Entwicklungen über die Zeit abbilden.",
+     "ex_en": "A cross-sectional study cannot show developments over time.",
+     "plural": "die Querschnittsstudien",
+     "use": "recognise"
+    },
+    {
+     "de": "das Placebo",
+     "en": "placebo",
+     "pos": "noun",
+     "ex": "Die Hälfte der Teilnehmer erhielt lediglich ein Placebo.",
+     "ex_en": "Half of the participants received only a placebo.",
+     "plural": "die Placebos",
+     "use": "recognise"
+    },
+    {
+     "de": "der Versuchsaufbau",
+     "en": "experimental set-up, how an experiment is arranged",
+     "pos": "noun",
+     "ex": "Der Versuchsaufbau wird im zweiten Kapitel genau beschrieben.",
+     "ex_en": "The experimental set-up is described in detail in the second chapter.",
+     "plural": "die Versuchsaufbauten",
+     "use": "recognise"
+    },
+    {
+     "de": "der Datensatz",
+     "en": "data set, a body of collected data; also a single record",
+     "pos": "noun",
+     "ex": "Der Datensatz umfasst Angaben zu mehr als einer Million Patienten.",
+     "ex_en": "The data set includes information on more than a million patients.",
+     "plural": "die Datensätze",
+     "use": "produce"
+    },
+    {
+     "de": "die Datenerhebung",
+     "en": "data collection as a stage of research",
+     "pos": "noun",
+     "ex": "Die Datenerhebung erfolgte zwischen März und Juni.",
+     "ex_en": "The data collection took place between March and June.",
+     "plural": "die Datenerhebungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Datenlage",
+     "en": "the available data, the state of the evidence",
+     "pos": "noun",
+     "ex": "Angesichts der dünnen Datenlage sind sichere Aussagen kaum möglich.",
+     "ex_en": "Given the thin evidence, firm statements are hardly possible.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Auswertung",
+     "en": "analysis and evaluation of collected data",
+     "pos": "noun",
+     "ex": "Die Auswertung der Fragebögen dauerte mehrere Monate.",
+     "ex_en": "The analysis of the questionnaires took several months.",
+     "plural": "die Auswertungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Mittelwert",
+     "en": "mean, the arithmetic average of a set of values",
+     "pos": "noun",
+     "ex": "Der Mittelwert allein sagt wenig über die Verteilung aus.",
+     "ex_en": "The mean alone says little about the distribution.",
+     "plural": "die Mittelwerte",
+     "use": "produce"
+    },
+    {
+     "de": "die Streuung",
+     "en": "spread of values around the average",
+     "pos": "noun",
+     "ex": "Die Streuung der Ergebnisse war in der zweiten Gruppe deutlich größer.",
+     "ex_en": "The spread of the results was clearly greater in the second group.",
+     "plural": "die Streuungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Ausreißer",
+     "en": "outlier, a value far from all the others",
+     "pos": "noun",
+     "ex": "Zwei Ausreißer wurden aus der Berechnung herausgenommen.",
+     "ex_en": "Two outliers were removed from the calculation.",
+     "plural": "die Ausreißer",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fallstudie",
+     "en": "case study, an in-depth look at one example",
+     "pos": "noun",
+     "ex": "Die Fallstudie untersucht den Strukturwandel in einer einzigen Region.",
+     "ex_en": "The case study examines structural change in a single region.",
+     "plural": "die Fallstudien",
+     "use": "produce"
+    },
+    {
+     "de": "die Reproduzierbarkeit",
+     "en": "reproducibility",
+     "pos": "noun",
+     "ex": "Die mangelnde Reproduzierbarkeit vieler Studien beschäftigt die Psychologie seit Jahren.",
+     "ex_en": "The lack of reproducibility of many studies has occupied psychology for years.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "stichprobenartig",
+     "en": "by random spot checks, on a sampling basis",
+     "pos": "adj",
+     "ex": "Die Daten wurden stichprobenartig überprüft.",
+     "ex_en": "The data were checked by random spot checks.",
+     "use": "recognise"
+    },
+    {
+     "de": "methodisch",
+     "en": "relating to research procedure; systematic",
+     "pos": "adj",
+     "ex": "Methodisch weist die Untersuchung einige Schwächen auf.",
+     "ex_en": "Methodologically, the investigation has some weaknesses.",
+     "use": "produce"
+    },
+    {
+     "de": "erheben",
+     "en": "to collect (data, in a survey); also to raise (objections, a charge)",
+     "pos": "verb",
+     "ex": "Die Daten wurden über einen Zeitraum von zehn Jahren erhoben.",
+     "ex_en": "The data were collected over a period of ten years.",
+     "forms": "erhebt, erhob, hat erhoben",
+     "use": "produce"
+    },
+    {
+     "de": "operationalisieren",
+     "en": "to operationalise",
+     "pos": "verb",
+     "ex": "Wie lässt sich ein Begriff wie Lebensqualität überhaupt operationalisieren?",
+     "ex_en": "How can a term like quality of life be operationalised at all?",
+     "forms": "operationalisiert, operationalisierte, hat operationalisiert",
+     "use": "recognise"
+    },
+    {
+     "de": "verifizieren",
+     "en": "to verify",
+     "pos": "verb",
+     "ex": "Die Ergebnisse müssen von einem zweiten Labor verifiziert werden.",
+     "ex_en": "The results must be verified by a second laboratory.",
+     "forms": "verifiziert, verifizierte, hat verifiziert",
+     "use": "recognise"
+    },
+    {
+     "de": "erfassen",
+     "en": "to record systematically; also to grasp (a meaning)",
+     "pos": "verb",
+     "ex": "Alle Fälle werden in einem zentralen Register erfasst.",
+     "ex_en": "All cases are recorded in a central register.",
+     "forms": "erfasst, erfasste, hat erfasst",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-theorie",
+   "title": "Theorie und Erkenntnis",
+   "title_en": "Theory and knowledge",
+   "words": [
+    {
+     "de": "das Axiom",
+     "en": "axiom",
+     "pos": "noun",
+     "ex": "Die euklidische Geometrie baut auf wenigen Axiomen auf.",
+     "ex_en": "Euclidean geometry is built on a few axioms.",
+     "plural": "die Axiome",
+     "use": "recognise"
+    },
+    {
+     "de": "das Paradigma",
+     "en": "paradigm",
+     "pos": "noun",
+     "ex": "Lange beherrschte das behavioristische Paradigma die Psychologie.",
+     "ex_en": "The behaviourist paradigm long dominated psychology.",
+     "plural": "die Paradigmen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Paradigmenwechsel",
+     "en": "paradigm shift",
+     "pos": "noun",
+     "ex": "Die Quantenmechanik löste in der Physik einen Paradigmenwechsel aus.",
+     "ex_en": "Quantum mechanics triggered a paradigm shift in physics.",
+     "plural": "die Paradigmenwechsel",
+     "use": "recognise"
+    },
+    {
+     "de": "die Synthese",
+     "en": "synthesis",
+     "pos": "noun",
+     "ex": "Die Arbeit versucht eine Synthese aus Soziologie und Hirnforschung.",
+     "ex_en": "The paper attempts a synthesis of sociology and brain research.",
+     "plural": "die Synthesen",
+     "use": "produce"
+    },
+    {
+     "de": "die Grundannahme",
+     "en": "basic assumption on which a theory rests",
+     "pos": "noun",
+     "ex": "Die Studie stellt eine Grundannahme der klassischen Ökonomie infrage.",
+     "ex_en": "The study calls into question a basic assumption of classical economics.",
+     "plural": "die Grundannahmen",
+     "use": "produce"
+    },
+    {
+     "de": "der Trugschluss",
+     "en": "fallacy, a conclusion that seems right but is wrong",
+     "pos": "noun",
+     "ex": "Es ist ein Trugschluss, dass mehr Daten automatisch zu besseren Entscheidungen führen.",
+     "ex_en": "It is a fallacy that more data automatically lead to better decisions.",
+     "plural": "die Trugschlüsse",
+     "use": "recognise"
+    },
+    {
+     "de": "die Darlegung",
+     "en": "detailed, orderly exposition of facts or reasoning (formal)",
+     "pos": "noun",
+     "ex": "Nach einer ausführlichen Darlegung der Methode folgen die Ergebnisse.",
+     "ex_en": "After a detailed exposition of the method come the results.",
+     "plural": "die Darlegungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kernfrage",
+     "en": "central question, the crux of an issue",
+     "pos": "noun",
+     "ex": "Die Kernfrage bleibt, wer für die Folgen haftet.",
+     "ex_en": "The central question remains who is liable for the consequences.",
+     "plural": "die Kernfragen",
+     "use": "produce"
+    },
+    {
+     "de": "die Widerlegung",
+     "en": "refutation, showing a claim to be false",
+     "pos": "noun",
+     "ex": "Ein einziges Gegenbeispiel kann zur Widerlegung der Hypothese genügen.",
+     "ex_en": "A single counter-example can suffice to refute the hypothesis.",
+     "plural": "die Widerlegungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Zirkelschluss",
+     "en": "circular reasoning, assuming what one is trying to prove",
+     "pos": "noun",
+     "ex": "Die Argumentation läuft auf einen Zirkelschluss hinaus.",
+     "ex_en": "The argument amounts to circular reasoning.",
+     "plural": "die Zirkelschlüsse",
+     "use": "recognise"
+    },
+    {
+     "de": "die Induktion",
+     "en": "induction",
+     "pos": "noun",
+     "ex": "Die Induktion schließt von Einzelbeobachtungen auf ein allgemeines Gesetz.",
+     "ex_en": "Induction infers a general law from individual observations.",
+     "plural": "die Induktionen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Deduktion",
+     "en": "deduction",
+     "pos": "noun",
+     "ex": "Durch Deduktion leitet er aus der Theorie konkrete Vorhersagen ab.",
+     "ex_en": "Through deduction he derives concrete predictions from the theory.",
+     "plural": "die Deduktionen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Abstraktion",
+     "en": "abstraction",
+     "pos": "noun",
+     "ex": "Mathematik verlangt ein hohes Maß an Abstraktion.",
+     "ex_en": "Mathematics demands a high degree of abstraction.",
+     "plural": "die Abstraktionen",
+     "use": "produce"
+    },
+    {
+     "de": "das Paradox",
+     "en": "paradox",
+     "pos": "noun",
+     "ex": "Es ist ein Paradox, dass mehr Straßen oft zu mehr Stau führen.",
+     "ex_en": "It is a paradox that more roads often lead to more traffic jams.",
+     "plural": "die Paradoxe",
+     "use": "produce"
+    },
+    {
+     "de": "das Dilemma",
+     "en": "dilemma",
+     "pos": "noun",
+     "ex": "Die Regierung steckt in einem Dilemma: Beide Lösungen haben schwere Nachteile.",
+     "ex_en": "The government is in a dilemma: both solutions have serious disadvantages.",
+     "plural": "die Dilemmata",
+     "use": "produce"
+    },
+    {
+     "de": "die Ambivalenz",
+     "en": "ambivalence",
+     "pos": "noun",
+     "ex": "Der Roman lebt von der moralischen Ambivalenz seiner Hauptfigur.",
+     "ex_en": "The novel thrives on the moral ambivalence of its main character.",
+     "plural": "die Ambivalenzen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Denkansatz",
+     "en": "line of thought, a way of beginning to tackle a problem",
+     "pos": "noun",
+     "ex": "Der Vortrag lieferte einige interessante Denkansätze, aber keine fertigen Lösungen.",
+     "ex_en": "The talk offered some interesting lines of thought but no finished solutions.",
+     "plural": "die Denkansätze",
+     "use": "recognise"
+    },
+    {
+     "de": "das Phänomen",
+     "en": "phenomenon",
+     "pos": "noun",
+     "ex": "Dieses Phänomen wurde erstmals in den 1970er-Jahren beschrieben.",
+     "ex_en": "This phenomenon was first described in the 1970s.",
+     "plural": "die Phänomene",
+     "use": "produce"
+    },
+    {
+     "de": "die Gesetzmäßigkeit",
+     "en": "regular pattern that follows a natural or logical law",
+     "pos": "noun",
+     "ex": "Die Studie zeigt, dass auch Sprachwandel bestimmten Gesetzmäßigkeiten folgt.",
+     "ex_en": "The study shows that language change also follows certain regular patterns.",
+     "plural": "die Gesetzmäßigkeiten",
+     "use": "recognise"
+    },
+    {
+     "de": "die Plausibilität",
+     "en": "plausibility",
+     "pos": "noun",
+     "ex": "An der Plausibilität dieser Erklärung gibt es erhebliche Zweifel.",
+     "ex_en": "There are considerable doubts about the plausibility of this explanation.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Terminologie",
+     "en": "terminology",
+     "pos": "noun",
+     "ex": "Jede Wissenschaft entwickelt ihre eigene Terminologie.",
+     "ex_en": "Every science develops its own terminology.",
+     "plural": "die Terminologien",
+     "use": "produce"
+    },
+    {
+     "de": "der Fachbegriff",
+     "en": "technical term",
+     "pos": "noun",
+     "ex": "Fachbegriffe sollten beim ersten Vorkommen erklärt werden.",
+     "ex_en": "Technical terms should be explained when they first appear.",
+     "plural": "die Fachbegriffe",
+     "use": "produce"
+    },
+    {
+     "de": "die Objektivität",
+     "en": "objectivity",
+     "pos": "noun",
+     "ex": "Vollkommene Objektivität ist in den Sozialwissenschaften kaum zu erreichen.",
+     "ex_en": "Complete objectivity can hardly be achieved in the social sciences.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "plausibel",
+     "en": "plausible",
+     "pos": "adj",
+     "ex": "Das klingt plausibel, muss aber noch überprüft werden.",
+     "ex_en": "That sounds plausible but still has to be checked.",
+     "use": "produce"
+    },
+    {
+     "de": "schlüssig",
+     "en": "logically coherent, conclusive",
+     "pos": "adj",
+     "ex": "Der Anwalt konnte keine schlüssige Erklärung vorlegen.",
+     "ex_en": "The lawyer could not present a conclusive explanation.",
+     "use": "produce"
+    },
+    {
+     "de": "zweifelhaft",
+     "en": "doubtful, questionable (of a claim's truth or of someone's honesty)",
+     "pos": "adj",
+     "ex": "Es ist zweifelhaft, ob die Maßnahme tatsächlich etwas bewirkt hat.",
+     "ex_en": "It is doubtful whether the measure really achieved anything.",
+     "use": "produce"
+    },
+    {
+     "de": "hypothetisch",
+     "en": "hypothetical",
+     "pos": "adj",
+     "ex": "Das ist vorerst eine rein hypothetische Frage.",
+     "ex_en": "For the time being that is a purely hypothetical question.",
+     "use": "produce"
+    },
+    {
+     "de": "vorschnell",
+     "en": "overhasty, done without enough thought (of judgements, conclusions)",
+     "pos": "adj",
+     "ex": "Aus einer einzigen Studie sollte man keine vorschnellen Schlüsse ziehen.",
+     "ex_en": "One should not draw overhasty conclusions from a single study.",
+     "use": "produce"
+    },
+    {
+     "de": "zwiespältig",
+     "en": "ambivalent, leaving mixed impressions",
+     "pos": "adj",
+     "ex": "Das Buch hinterlässt bei vielen Lesern einen zwiespältigen Eindruck.",
+     "ex_en": "The book leaves many readers with mixed impressions.",
+     "use": "recognise"
+    },
+    {
+     "de": "herleiten",
+     "en": "to derive step by step, especially a formula or word origin; separable",
+     "pos": "verb",
+     "ex": "Die Formel lässt sich aus zwei einfachen Annahmen herleiten.",
+     "ex_en": "The formula can be derived from two simple assumptions.",
+     "forms": "leitet her, leitete her, hat hergeleitet",
+     "use": "produce"
+    },
+    {
+     "de": "postulieren",
+     "en": "to postulate",
+     "pos": "verb",
+     "ex": "Einstein postulierte, dass die Lichtgeschwindigkeit konstant ist.",
+     "ex_en": "Einstein postulated that the speed of light is constant.",
+     "forms": "postuliert, postulierte, hat postuliert",
+     "use": "recognise"
+    },
+    {
+     "de": "schlussfolgern",
+     "en": "to conclude, to infer (formal; inseparable)",
+     "pos": "verb",
+     "ex": "Die Autoren schlussfolgern, dass weitere Untersuchungen nötig sind.",
+     "ex_en": "The authors conclude that further investigations are necessary.",
+     "forms": "schlussfolgert, schlussfolgerte, hat geschlussfolgert",
+     "use": "produce"
+    },
+    {
+     "de": "anzweifeln",
+     "en": "to question the truth of something (with Akk.; separable)",
+     "pos": "verb",
+     "ex": "Mehrere Fachleute zweifeln die Echtheit des Dokuments an.",
+     "ex_en": "Several experts question the authenticity of the document.",
+     "forms": "zweifelt an, zweifelte an, hat angezweifelt",
+     "use": "produce"
+    },
+    {
+     "de": "entkräften",
+     "en": "to invalidate, to take the force out of (an argument, a suspicion)",
+     "pos": "verb",
+     "ex": "Mit neuen Daten konnte sie den Vorwurf entkräften.",
+     "ex_en": "With new data she was able to invalidate the accusation.",
+     "forms": "entkräftet, entkräftete, hat entkräftet",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-schreiben",
+   "title": "Wissenschaftliches Schreiben und Publizieren",
+   "title_en": "Academic writing and publishing",
+   "words": [
+    {
+     "de": "die Abhandlung",
+     "en": "treatise, a long formal paper on a subject",
+     "pos": "noun",
+     "ex": "Seine Abhandlung über die Französische Revolution gilt noch heute als lesenswert.",
+     "ex_en": "His treatise on the French Revolution is still considered worth reading today.",
+     "plural": "die Abhandlungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Dissertation",
+     "en": "dissertation, doctoral thesis",
+     "pos": "noun",
+     "ex": "Sie schrieb ihre Dissertation über Dialekte im Alpenraum.",
+     "ex_en": "She wrote her dissertation on dialects in the Alpine region.",
+     "plural": "die Dissertationen",
+     "use": "produce"
+    },
+    {
+     "de": "der Aufsatz",
+     "en": "article or paper in a journal; at school, an essay",
+     "pos": "noun",
+     "ex": "In seinem Aufsatz vertritt er eine ungewöhnliche These.",
+     "ex_en": "In his paper he puts forward an unusual thesis.",
+     "plural": "die Aufsätze",
+     "use": "produce"
+    },
+    {
+     "de": "der Fachartikel",
+     "en": "article in a specialist journal",
+     "pos": "noun",
+     "ex": "Der Fachartikel erschien in einer renommierten medizinischen Zeitschrift.",
+     "ex_en": "The specialist article appeared in a renowned medical journal.",
+     "plural": "die Fachartikel",
+     "use": "produce"
+    },
+    {
+     "de": "die Fachliteratur",
+     "en": "specialist publications on a subject",
+     "pos": "noun",
+     "ex": "In der Fachliteratur wird diese Frage kontrovers diskutiert.",
+     "ex_en": "In the specialist publications this question is discussed controversially.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Quellenangabe",
+     "en": "citation, reference naming where information comes from",
+     "pos": "noun",
+     "ex": "Ohne Quellenangabe gilt die Übernahme fremder Gedanken als Plagiat.",
+     "ex_en": "Taking over others' ideas without a citation counts as plagiarism.",
+     "plural": "die Quellenangaben",
+     "use": "produce"
+    },
+    {
+     "de": "die Primärquelle",
+     "en": "primary source",
+     "pos": "noun",
+     "ex": "Historiker stützen sich möglichst auf Primärquellen wie Briefe und Akten.",
+     "ex_en": "Historians rely wherever possible on primary sources such as letters and files.",
+     "plural": "die Primärquellen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Verweis",
+     "en": "cross-reference pointing to another passage or work; also an official reprimand",
+     "pos": "noun",
+     "ex": "Der Verweis am Ende des Kapitels führt zu weiterführender Literatur.",
+     "ex_en": "The cross-reference at the end of the chapter leads to further reading.",
+     "plural": "die Verweise",
+     "use": "recognise"
+    },
+    {
+     "de": "der Herausgeber",
+     "en": "editor who compiles a volume or runs a journal; publisher of a newspaper",
+     "pos": "noun",
+     "ex": "Die Herausgeber des Bandes haben Beiträge aus zwölf Ländern gesammelt.",
+     "ex_en": "The volume's editors have collected contributions from twelve countries.",
+     "plural": "die Herausgeber",
+     "use": "recognise"
+    },
+    {
+     "de": "der Sammelband",
+     "en": "edited volume, a book of papers by different authors",
+     "pos": "noun",
+     "ex": "Der Sammelband vereint die wichtigsten Vorträge der Konferenz.",
+     "ex_en": "The edited volume brings together the most important talks of the conference.",
+     "plural": "die Sammelbände",
+     "use": "recognise"
+    },
+    {
+     "de": "die Monografie",
+     "en": "monograph",
+     "pos": "noun",
+     "ex": "Über das Thema ist bislang keine umfassende Monografie erschienen.",
+     "ex_en": "So far no comprehensive monograph on the subject has appeared.",
+     "plural": "die Monografien",
+     "use": "recognise"
+    },
+    {
+     "de": "die Publikation",
+     "en": "publication",
+     "pos": "noun",
+     "ex": "Die Publikation der Daten wurde um ein Jahr verschoben.",
+     "ex_en": "The publication of the data was postponed by a year.",
+     "plural": "die Publikationen",
+     "use": "produce"
+    },
+    {
+     "de": "das Manuskript",
+     "en": "manuscript",
+     "pos": "noun",
+     "ex": "Das Manuskript wurde mit zahlreichen Änderungswünschen zurückgeschickt.",
+     "ex_en": "The manuscript was sent back with numerous requests for changes.",
+     "plural": "die Manuskripte",
+     "use": "recognise"
+    },
+    {
+     "de": "das Gutachten",
+     "en": "expert report, a formal written expert opinion",
+     "pos": "noun",
+     "ex": "Laut einem unabhängigen Gutachten ist das Gebäude einsturzgefährdet.",
+     "ex_en": "According to an independent expert report the building is in danger of collapse.",
+     "plural": "die Gutachten",
+     "use": "produce"
+    },
+    {
+     "de": "das Standardwerk",
+     "en": "standard work",
+     "pos": "noun",
+     "ex": "Dieses Buch gilt bis heute als Standardwerk der Soziologie.",
+     "ex_en": "This book is still considered the standard work of sociology.",
+     "plural": "die Standardwerke",
+     "use": "recognise"
+    },
+    {
+     "de": "die Neuerscheinung",
+     "en": "newly published book",
+     "pos": "noun",
+     "ex": "Der Verlag stellt seine Neuerscheinungen auf der Buchmesse vor.",
+     "ex_en": "The publisher is presenting its new titles at the book fair.",
+     "plural": "die Neuerscheinungen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Inhaltsverzeichnis",
+     "en": "table of contents",
+     "pos": "noun",
+     "ex": "Das Inhaltsverzeichnis gibt einen ersten Überblick über den Aufbau der Arbeit.",
+     "ex_en": "The table of contents gives a first overview of the paper's structure.",
+     "plural": "die Inhaltsverzeichnisse",
+     "use": "produce"
+    },
+    {
+     "de": "die Argumentation",
+     "en": "argumentation, line of reasoning",
+     "pos": "noun",
+     "ex": "Seine Argumentation ist in sich stimmig, geht aber von falschen Voraussetzungen aus.",
+     "ex_en": "His argument is internally consistent but starts from false premises.",
+     "plural": "die Argumentationen",
+     "use": "produce"
+    },
+    {
+     "de": "der Ausblick",
+     "en": "outlook; closing section on what may come next (also a view from a place)",
+     "pos": "noun",
+     "ex": "Die Arbeit schließt mit einem Ausblick auf künftige Forschung.",
+     "ex_en": "The paper closes with an outlook on future research.",
+     "plural": "die Ausblicke",
+     "use": "produce"
+    },
+    {
+     "de": "verweisen auf + Akk.",
+     "en": "to refer to, to point the reader to",
+     "pos": "verb",
+     "ex": "Die Autorin verweist auf eine ältere Untersuchung aus den USA.",
+     "ex_en": "The author refers to an older study from the USA.",
+     "forms": "verweist, verwies, hat verwiesen",
+     "use": "produce"
+    },
+    {
+     "de": "überarbeiten",
+     "en": "to revise, to rework a text (inseparable)",
+     "pos": "verb",
+     "ex": "Nach dem Gutachten musste sie das zweite Kapitel gründlich überarbeiten.",
+     "ex_en": "After the review she had to thoroughly revise the second chapter.",
+     "forms": "überarbeitet, überarbeitete, hat überarbeitet",
+     "use": "produce"
+    },
+    {
+     "de": "plagiieren",
+     "en": "to plagiarise",
+     "pos": "verb",
+     "ex": "Der Minister soll in seiner Doktorarbeit ganze Seiten plagiiert haben.",
+     "ex_en": "The minister is said to have plagiarised whole pages in his doctoral thesis.",
+     "forms": "plagiiert, plagiierte, hat plagiiert",
+     "use": "recognise"
+    },
+    {
+     "de": "verfassen",
+     "en": "to write, to author (a text; formal, stresses the composing)",
+     "pos": "verb",
+     "ex": "Der Bericht wurde von einer unabhängigen Kommission verfasst.",
+     "ex_en": "The report was written by an independent commission.",
+     "forms": "verfasst, verfasste, hat verfasst",
+     "use": "produce"
+    },
+    {
+     "de": "herausgeben",
+     "en": "to edit and publish (a volume, a journal); separable",
+     "pos": "verb",
+     "ex": "Das Institut gibt seit 1980 eine eigene Zeitschrift heraus.",
+     "ex_en": "The institute has been publishing its own journal since 1980.",
+     "forms": "gibt heraus, gab heraus, hat herausgegeben",
+     "use": "recognise"
+    },
+    {
+     "de": "rezensieren",
+     "en": "to review critically (a book, a film) in a publication",
+     "pos": "verb",
+     "ex": "Das Buch wurde in allen großen Zeitungen rezensiert.",
+     "ex_en": "The book was reviewed in all the major newspapers.",
+     "forms": "rezensiert, rezensierte, hat rezensiert",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-verben",
+   "title": "Wissenschaftlich argumentieren: Verben",
+   "title_en": "Arguing academically: verbs",
+   "words": [
+    {
+     "de": "ausklammern",
+     "en": "to deliberately leave out of consideration (a topic); separable",
+     "pos": "verb",
+     "ex": "Die Studie klammert die wirtschaftlichen Folgen bewusst aus.",
+     "ex_en": "The study deliberately leaves the economic consequences out of consideration.",
+     "forms": "klammert aus, klammerte aus, hat ausgeklammert",
+     "use": "recognise"
+    },
+    {
+     "de": "aufgreifen",
+     "en": "to take up (an idea, a topic, a suggestion) and develop it; separable",
+     "pos": "verb",
+     "ex": "Die Autorin greift einen Gedanken von Max Weber auf.",
+     "ex_en": "The author takes up an idea from Max Weber.",
+     "forms": "greift auf, griff auf, hat aufgegriffen",
+     "use": "produce"
+    },
+    {
+     "de": "gegenüberstellen",
+     "en": "to contrast, to set side by side for comparison; separable",
+     "pos": "verb",
+     "ex": "Der Text stellt die beiden Positionen einander gegenüber.",
+     "ex_en": "The text contrasts the two positions with each other.",
+     "forms": "stellt gegenüber, stellte gegenüber, hat gegenübergestellt",
+     "use": "produce"
+    },
+    {
+     "de": "konkretisieren",
+     "en": "to make concrete, to spell out",
+     "pos": "verb",
+     "ex": "Die Ministerin wollte ihre Pläne zunächst nicht konkretisieren.",
+     "ex_en": "The minister did not initially want to spell out her plans in specific terms.",
+     "forms": "konkretisiert, konkretisierte, hat konkretisiert",
+     "use": "produce"
+    },
+    {
+     "de": "nachvollziehen",
+     "en": "to follow a line of thought and understand why; separable",
+     "pos": "verb",
+     "ex": "Die Entscheidung des Gerichts ist für viele Beobachter schwer nachzuvollziehen.",
+     "ex_en": "The court's decision is hard for many observers to follow and understand.",
+     "forms": "vollzieht nach, vollzog nach, hat nachvollzogen",
+     "use": "produce"
+    },
+    {
+     "de": "thematisieren",
+     "en": "to make something a topic of discussion, to address explicitly",
+     "pos": "verb",
+     "ex": "Der Film thematisiert das Leben in der ehemaligen DDR.",
+     "ex_en": "The film addresses life in the former GDR.",
+     "forms": "thematisiert, thematisierte, hat thematisiert",
+     "use": "produce"
+    },
+    {
+     "de": "vernachlässigen",
+     "en": "to neglect, to give too little attention to; also to treat as negligible",
+     "pos": "verb",
+     "ex": "Dieser Faktor kann bei der Berechnung vernachlässigt werden.",
+     "ex_en": "This factor can be treated as negligible in the calculation.",
+     "forms": "vernachlässigt, vernachlässigte, hat vernachlässigt",
+     "use": "produce"
+    },
+    {
+     "de": "abgrenzen",
+     "en": "to delimit, to set apart from something else (often von + Dat.); separable",
+     "pos": "verb",
+     "ex": "Zunächst muss der Begriff von verwandten Konzepten abgegrenzt werden.",
+     "ex_en": "First the term must be set apart from related concepts.",
+     "forms": "grenzt ab, grenzte ab, hat abgegrenzt",
+     "use": "recognise"
+    },
+    {
+     "de": "untergraben",
+     "en": "to undermine gradually (trust, authority); inseparable",
+     "pos": "verb",
+     "ex": "Solche Fälschungen untergraben das Vertrauen in die Wissenschaft.",
+     "ex_en": "Such forgeries undermine trust in science.",
+     "forms": "untergräbt, untergrub, hat untergraben",
+     "use": "recognise"
+    },
+    {
+     "de": "durchdringen",
+     "en": "to fully grasp a complex subject; to penetrate; inseparable",
+     "pos": "verb",
+     "ex": "Nur wenige haben das Thema wirklich durchdrungen.",
+     "ex_en": "Only a few have really fully grasped the subject.",
+     "forms": "durchdringt, durchdrang, hat durchdrungen",
+     "use": "recognise"
+    },
+    {
+     "de": "befürworten",
+     "en": "to advocate, to be in favour of (a measure, a proposal; formal)",
+     "pos": "verb",
+     "ex": "Die meisten Fachleute befürworten eine frühere Einschulung nicht.",
+     "ex_en": "Most experts are not in favour of starting school earlier.",
+     "forms": "befürwortet, befürwortete, hat befürwortet",
+     "use": "produce"
+    },
+    {
+     "de": "vertiefen",
+     "en": "to deepen, to go further into (knowledge, a topic)",
+     "pos": "verb",
+     "ex": "Das Seminar dient dazu, das in der Vorlesung erworbene Wissen zu vertiefen.",
+     "ex_en": "The seminar serves to deepen the knowledge acquired in the lecture.",
+     "forms": "vertieft, vertiefte, hat vertieft",
+     "use": "produce"
+    },
+    {
+     "de": "beleuchten",
+     "en": "to examine, to shed light on (a question, from several angles)",
+     "pos": "verb",
+     "ex": "Der Band beleuchtet das Thema aus historischer und juristischer Sicht.",
+     "ex_en": "The volume sheds light on the topic from a historical and legal point of view.",
+     "forms": "beleuchtet, beleuchtete, hat beleuchtet",
+     "use": "produce"
+    },
+    {
+     "de": "aufzeigen",
+     "en": "to point out, to demonstrate (problems, possibilities); separable; more formal than plain \"show\"",
+     "pos": "verb",
+     "ex": "Die Untersuchung zeigt deutliche Schwächen im System auf.",
+     "ex_en": "The investigation points out clear weaknesses in the system.",
+     "forms": "zeigt auf, zeigte auf, hat aufgezeigt",
+     "use": "produce"
+    },
+    {
+     "de": "skizzieren",
+     "en": "to sketch, to outline",
+     "pos": "verb",
+     "ex": "Im ersten Abschnitt wird der Forschungsstand kurz skizziert.",
+     "ex_en": "In the first section the state of research is briefly outlined.",
+     "forms": "skizziert, skizzierte, hat skizziert",
+     "use": "produce"
+    },
+    {
+     "de": "resümieren",
+     "en": "to sum up in closing (formal)",
+     "pos": "verb",
+     "ex": "Die Autoren resümieren, dass das Programm nur teilweise erfolgreich war.",
+     "ex_en": "The authors sum up by saying that the programme was only partly successful.",
+     "forms": "resümiert, resümierte, hat resümiert",
+     "use": "recognise"
+    },
+    {
+     "de": "präzisieren",
+     "en": "to state more exactly, to refine (a statement, a question)",
+     "pos": "verb",
+     "ex": "Können Sie Ihre Frage bitte präzisieren?",
+     "ex_en": "Could you please state your question more exactly?",
+     "forms": "präzisiert, präzisierte, hat präzisiert",
+     "use": "produce"
+    },
+    {
+     "de": "aufwerfen",
+     "en": "to raise (a question, a problem); separable",
+     "pos": "verb",
+     "ex": "Die Ergebnisse werfen neue Fragen auf.",
+     "ex_en": "The results raise new questions.",
+     "forms": "wirft auf, warf auf, hat aufgeworfen",
+     "use": "recognise"
+    },
+    {
+     "de": "zugrunde liegen + Dat.",
+     "en": "to underlie, to be the basis of",
+     "pos": "verb",
+     "ex": "Dem Modell liegt die Annahme zugrunde, dass Menschen rational handeln.",
+     "ex_en": "The model is based on the assumption that people act rationally.",
+     "forms": "liegt zugrunde, lag zugrunde, hat zugrunde gelegen",
+     "use": "produce"
+    },
+    {
+     "de": "sich abzeichnen",
+     "en": "to become apparent, to begin to emerge (a trend); separable",
+     "pos": "verb",
+     "ex": "Es zeichnet sich ab, dass die Zahl der Studienanfänger weiter sinkt.",
+     "ex_en": "It is becoming apparent that the number of first-year students will continue to fall.",
+     "forms": "zeichnet sich ab, zeichnete sich ab, hat sich abgezeichnet",
+     "use": "produce"
+    },
+    {
+     "de": "bewirken",
+     "en": "to bring about, to cause (a result, more neutral than verursachen)",
+     "pos": "verb",
+     "ex": "Schon kleine Änderungen können viel bewirken.",
+     "ex_en": "Even small changes can bring about a great deal.",
+     "forms": "bewirkt, bewirkte, hat bewirkt",
+     "use": "produce"
+    },
+    {
+     "de": "hervorrufen",
+     "en": "to provoke, to give rise to (a reaction, symptoms); separable",
+     "pos": "verb",
+     "ex": "Der Wirkstoff kann allergische Reaktionen hervorrufen.",
+     "ex_en": "The active ingredient can give rise to allergic reactions.",
+     "forms": "ruft hervor, rief hervor, hat hervorgerufen",
+     "use": "produce"
+    },
+    {
+     "de": "kategorisieren",
+     "en": "to categorise",
+     "pos": "verb",
+     "ex": "Die Antworten wurden nach Themen kategorisiert.",
+     "ex_en": "The answers were categorised by topic.",
+     "forms": "kategorisiert, kategorisierte, hat kategorisiert",
+     "use": "recognise"
+    },
+    {
+     "de": "beruhen auf + Dat.",
+     "en": "to be based on (of findings, claims, feelings)",
+     "pos": "verb",
+     "ex": "Die Schätzung beruht auf Zahlen aus dem Jahr 2020.",
+     "ex_en": "The estimate is based on figures from 2020.",
+     "forms": "beruht, beruhte, hat beruht",
+     "use": "produce"
+    },
+    {
+     "de": "schließen aus + Dat.",
+     "en": "to conclude from, to infer from",
+     "pos": "verb",
+     "ex": "Aus diesen Daten lässt sich nicht schließen, dass das Medikament wirkt.",
+     "ex_en": "It cannot be concluded from these data that the drug works.",
+     "forms": "schließt, schloss, hat geschlossen",
+     "use": "produce"
+    },
+    {
+     "de": "einbeziehen",
+     "en": "to include, to take into account (often in + Akk.); separable",
+     "pos": "verb",
+     "ex": "In die Analyse wurden auch ältere Studien einbezogen.",
+     "ex_en": "Older studies were also included in the analysis.",
+     "forms": "bezieht ein, bezog ein, hat einbezogen",
+     "use": "produce"
+    },
+    {
+     "de": "aufschlüsseln",
+     "en": "to break down (figures) by category; separable",
+     "pos": "verb",
+     "ex": "Die Tabelle schlüsselt die Ausgaben nach Bundesländern auf.",
+     "ex_en": "The table breaks down the expenditure by federal state.",
+     "forms": "schlüsselt auf, schlüsselte auf, hat aufgeschlüsselt",
+     "use": "recognise"
+    },
+    {
+     "de": "beimessen",
+     "en": "to attach (importance) to, with Dat.; separable",
+     "pos": "verb",
+     "ex": "Die Autorin misst diesem Detail zu große Bedeutung bei.",
+     "ex_en": "The author attaches too much importance to this detail.",
+     "forms": "misst bei, maß bei, hat beigemessen",
+     "use": "recognise"
+    },
+    {
+     "de": "zuschreiben",
+     "en": "to attribute (a work, a quality) to, with Dat.; separable",
+     "pos": "verb",
+     "ex": "Das Gemälde wird heute einem Schüler Rembrandts zugeschrieben.",
+     "ex_en": "The painting is today attributed to a pupil of Rembrandt.",
+     "forms": "schreibt zu, schrieb zu, hat zugeschrieben",
+     "use": "produce"
+    },
+    {
+     "de": "bemängeln",
+     "en": "to find fault with, to criticise specific flaws (formal)",
+     "pos": "verb",
+     "ex": "Die Gutachter bemängelten vor allem die kleine Stichprobe.",
+     "ex_en": "The reviewers mainly found fault with the small sample.",
+     "forms": "bemängelt, bemängelte, hat bemängelt",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-redemittel",
+   "title": "Feste Wendungen in Fachtexten",
+   "title_en": "Set phrases in academic texts",
+   "words": [
+    {
+     "de": "etwas zur Debatte stellen",
+     "en": "to put something up for discussion",
+     "pos": "phrase",
+     "ex": "Der Rektor stellte die Abschaffung der Anwesenheitspflicht zur Debatte.",
+     "ex_en": "The vice-chancellor put the abolition of compulsory attendance up for discussion.",
+     "use": "produce"
+    },
+    {
+     "de": "außer Frage stehen",
+     "en": "to be beyond doubt",
+     "pos": "phrase",
+     "ex": "Dass die Temperaturen steigen, steht außer Frage.",
+     "ex_en": "It is beyond doubt that temperatures are rising.",
+     "use": "produce"
+    },
+    {
+     "de": "etwas auf den Punkt bringen",
+     "en": "to express something concisely and exactly, to get to the heart of it",
+     "pos": "phrase",
+     "ex": "In einem einzigen Satz bringt die Autorin das Problem auf den Punkt.",
+     "ex_en": "In a single sentence the author gets to the heart of the problem.",
+     "use": "produce"
+    },
+    {
+     "de": "den Ausschlag geben",
+     "en": "to be the decisive factor (in a decision)",
+     "pos": "phrase",
+     "ex": "Am Ende gab die Finanzierung den Ausschlag.",
+     "ex_en": "In the end the funding was the decisive factor.",
+     "use": "recognise"
+    },
+    {
+     "de": "zu dem Schluss kommen",
+     "en": "to come to the conclusion",
+     "pos": "phrase",
+     "ex": "Die Kommission kam zu dem Schluss, dass das Verfahren sicher ist.",
+     "ex_en": "The commission came to the conclusion that the procedure is safe.",
+     "use": "produce"
+    },
+    {
+     "de": "einer Frage nachgehen",
+     "en": "to pursue a question, to investigate it",
+     "pos": "phrase",
+     "ex": "Die Arbeit geht der Frage nach, warum so viele ihr Studium abbrechen.",
+     "ex_en": "The paper investigates the question of why so many drop out of their studies.",
+     "use": "produce"
+    },
+    {
+     "de": "eine These aufstellen",
+     "en": "to put forward a thesis or theory",
+     "pos": "phrase",
+     "ex": "Bereits 1912 stellte Wegener die These von der Kontinentaldrift auf.",
+     "ex_en": "As early as 1912 Wegener put forward the theory of continental drift.",
+     "use": "produce"
+    },
+    {
+     "de": "Aufschluss geben über + Akk.",
+     "en": "to shed light on, to give information about",
+     "pos": "phrase",
+     "ex": "Die Daten geben Aufschluss über das Leseverhalten von Jugendlichen.",
+     "ex_en": "The data shed light on the reading habits of young people.",
+     "use": "recognise"
+    },
+    {
+     "de": "in erster Linie",
+     "en": "first and foremost, primarily",
+     "pos": "phrase",
+     "ex": "Das Programm richtet sich in erster Linie an Studienanfänger.",
+     "ex_en": "The programme is aimed primarily at first-year students.",
+     "use": "produce"
+    },
+    {
+     "de": "am Rande bemerkt",
+     "en": "incidentally, as a side note",
+     "pos": "phrase",
+     "ex": "Am Rande bemerkt: Auch diese Zahl stammt aus einer umstrittenen Quelle.",
+     "ex_en": "Incidentally, this figure too comes from a controversial source.",
+     "use": "recognise"
+    },
+    {
+     "de": "auf lange Sicht",
+     "en": "in the long term, looking far ahead",
+     "pos": "phrase",
+     "ex": "Auf lange Sicht dürfte sich die Investition in Bildung auszahlen.",
+     "ex_en": "In the long term the investment in education is likely to pay off.",
+     "use": "produce"
+    },
+    {
+     "de": "im Hinblick auf + Akk.",
+     "en": "with regard to; also with a view to (a goal)",
+     "pos": "phrase",
+     "ex": "Im Hinblick auf die Prüfungen wurde der Stoff wiederholt.",
+     "ex_en": "With a view to the exams the material was revised.",
+     "use": "produce"
+    },
+    {
+     "de": "im Zuge + Gen.",
+     "en": "in the course of, as part of (a development)",
+     "pos": "phrase",
+     "ex": "Im Zuge der Reform wurden viele Studiengänge neu geordnet.",
+     "ex_en": "In the course of the reform many degree programmes were reorganised.",
+     "use": "recognise"
+    },
+    {
+     "de": "in Anbetracht + Gen.",
+     "en": "in view of, considering (very formal)",
+     "pos": "phrase",
+     "ex": "In Anbetracht der Kosten wurde das Projekt eingestellt.",
+     "ex_en": "In view of the costs the project was discontinued.",
+     "use": "recognise"
+    },
+    {
+     "de": "nach Maßgabe + Gen.",
+     "en": "in accordance with, as laid down by (legal and administrative)",
+     "pos": "phrase",
+     "ex": "Die Mittel werden nach Maßgabe der geltenden Richtlinien vergeben.",
+     "ex_en": "The funds are awarded in accordance with the applicable guidelines.",
+     "use": "recognise"
+    },
+    {
+     "de": "im Wesentlichen",
+     "en": "essentially, in the main",
+     "pos": "phrase",
+     "ex": "Die beiden Studien kommen im Wesentlichen zum selben Ergebnis.",
+     "ex_en": "The two studies essentially come to the same result.",
+     "use": "produce"
+    },
+    {
+     "de": "im Folgenden",
+     "en": "in what follows (in a text)",
+     "pos": "phrase",
+     "ex": "Im Folgenden werden drei Erklärungsansätze vorgestellt.",
+     "ex_en": "In what follows three explanatory approaches are presented.",
+     "use": "produce"
+    },
+    {
+     "de": "im Vorfeld",
+     "en": "in the run-up, beforehand (+ Gen. or von)",
+     "pos": "phrase",
+     "ex": "Im Vorfeld der Tagung gab es heftige Diskussionen.",
+     "ex_en": "In the run-up to the conference there were heated discussions.",
+     "use": "produce"
+    },
+    {
+     "de": "vor dem Hintergrund + Gen.",
+     "en": "against the background of",
+     "pos": "phrase",
+     "ex": "Vor dem Hintergrund des Lehrermangels gewinnt die Debatte an Schärfe.",
+     "ex_en": "Against the background of the teacher shortage the debate is intensifying.",
+     "use": "produce"
+    },
+    {
+     "de": "unter Berücksichtigung + Gen.",
+     "en": "taking into account",
+     "pos": "phrase",
+     "ex": "Unter Berücksichtigung aller Faktoren erscheint der Effekt eher gering.",
+     "ex_en": "Taking all factors into account, the effect seems rather small.",
+     "use": "produce"
+    },
+    {
+     "de": "im Rahmen + Gen.",
+     "en": "within the scope of, as part of (a project, an event)",
+     "pos": "phrase",
+     "ex": "Die Befragung fand im Rahmen eines europäischen Projekts statt.",
+     "ex_en": "The survey took place as part of a European project.",
+     "use": "produce"
+    },
+    {
+     "de": "zu bedenken geben",
+     "en": "to point out as something worth considering (a polite objection)",
+     "pos": "phrase",
+     "ex": "Die Gutachterin gab zu bedenken, dass die Stichprobe sehr klein sei.",
+     "ex_en": "The reviewer pointed out that the sample was very small.",
+     "use": "recognise"
+    },
+    {
+     "de": "sich als stichhaltig erweisen",
+     "en": "to prove sound, to hold up under scrutiny",
+     "pos": "phrase",
+     "ex": "Keiner dieser Einwände hat sich als stichhaltig erwiesen.",
+     "ex_en": "None of these objections has proved sound.",
+     "use": "recognise"
+    },
+    {
+     "de": "in Bezug auf + Akk.",
+     "en": "with reference to, regarding",
+     "pos": "phrase",
+     "ex": "In Bezug auf die Kosten liefert der Bericht keine genauen Angaben.",
+     "ex_en": "With reference to the costs the report gives no exact figures.",
+     "use": "produce"
+    },
+    {
+     "de": "von Belang sein",
+     "en": "to be of relevance, to matter (formal)",
+     "pos": "phrase",
+     "ex": "Für die Fragestellung ist dieser Unterschied nicht von Belang.",
+     "ex_en": "For the research question this difference is of no relevance.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-konnektoren",
+   "title": "Verknüpfen und präzise urteilen",
+   "title_en": "Linking ideas and judging precisely",
+   "words": [
+    {
+     "de": "gleichwohl",
+     "en": "nevertheless (formal, elevated; with verb second)",
+     "pos": "adv",
+     "ex": "Die Datenlage ist dünn, gleichwohl lassen sich erste Schlüsse ziehen.",
+     "ex_en": "The data are thin; nevertheless, initial conclusions can be drawn.",
+     "use": "recognise"
+    },
+    {
+     "de": "demgegenüber",
+     "en": "by contrast, on the other hand",
+     "pos": "adv",
+     "ex": "In Bayern stiegen die Zahlen, demgegenüber blieben sie in Hessen stabil.",
+     "ex_en": "In Bavaria the figures rose; by contrast, they stayed stable in Hesse.",
+     "use": "recognise"
+    },
+    {
+     "de": "infolgedessen",
+     "en": "as a consequence, consequently (formal)",
+     "pos": "adv",
+     "ex": "Die Mittel wurden gekürzt, infolgedessen musste das Labor schließen.",
+     "ex_en": "The funds were cut; as a consequence, the lab had to close.",
+     "use": "produce"
+    },
+    {
+     "de": "nichtsdestoweniger",
+     "en": "nonetheless (very formal)",
+     "pos": "adv",
+     "ex": "Der Versuch schlug fehl, nichtsdestoweniger lieferte er wertvolle Daten.",
+     "ex_en": "The experiment failed; nonetheless, it provided valuable data.",
+     "use": "recognise"
+    },
+    {
+     "de": "allenfalls",
+     "en": "at most, at best (with a low estimate)",
+     "pos": "adv",
+     "ex": "Die Maßnahme hat allenfalls eine geringe Wirkung.",
+     "ex_en": "The measure has at most a slight effect.",
+     "use": "recognise"
+    },
+    {
+     "de": "schlechterdings",
+     "en": "absolutely, downright (elevated; usually with unmöglich and similar)",
+     "pos": "adv",
+     "ex": "Ein Beweis ist unter diesen Umständen schlechterdings unmöglich.",
+     "ex_en": "Proof is absolutely impossible under these circumstances.",
+     "use": "recognise"
+    },
+    {
+     "de": "schlichtweg",
+     "en": "simply, quite frankly (emphatic)",
+     "pos": "adv",
+     "ex": "Diese Behauptung ist schlichtweg falsch.",
+     "ex_en": "This claim is simply wrong.",
+     "use": "produce"
+    },
+    {
+     "de": "indes",
+     "en": "meanwhile; however (elevated, journalistic)",
+     "pos": "adv",
+     "ex": "Die Regierung versprach Reformen, die Probleme blieben indes bestehen.",
+     "ex_en": "The government promised reforms; the problems, however, remained.",
+     "use": "recognise"
+    },
+    {
+     "de": "gleichermaßen",
+     "en": "equally, to the same degree",
+     "pos": "adv",
+     "ex": "Die Reform betrifft Schulen und Hochschulen gleichermaßen.",
+     "ex_en": "The reform affects schools and universities equally.",
+     "use": "produce"
+    },
+    {
+     "de": "wohingegen",
+     "en": "whereas (subordinating; verb last; marks a contrast)",
+     "pos": "conj",
+     "ex": "Die Physik wirbt viele Drittmittel ein, wohingegen die Philosophie kaum welche erhält.",
+     "ex_en": "Physics attracts a lot of third-party funding, whereas philosophy receives hardly any.",
+     "use": "produce"
+    },
+    {
+     "de": "wenngleich",
+     "en": "although (subordinating; verb last; more formal than obwohl)",
+     "pos": "conj",
+     "ex": "Der Befund ist interessant, wenngleich er noch bestätigt werden muss.",
+     "ex_en": "The finding is interesting, although it still has to be confirmed.",
+     "use": "produce"
+    },
+    {
+     "de": "obgleich",
+     "en": "although (subordinating; verb last; elevated, literary style)",
+     "pos": "conj",
+     "ex": "Obgleich die Theorie alt ist, wird sie noch immer gelehrt.",
+     "ex_en": "Although the theory is old, it is still being taught.",
+     "use": "recognise"
+    },
+    {
+     "de": "dergestalt",
+     "en": "in such a way (formal, usually followed by dass)",
+     "pos": "adv",
+     "ex": "Der Text wurde dergestalt verändert, dass sein Sinn verloren ging.",
+     "ex_en": "The text was altered in such a way that its meaning was lost.",
+     "use": "recognise"
+    },
+    {
+     "de": "annähernd",
+     "en": "approximately, nearly (often after nicht: not remotely)",
+     "pos": "adv",
+     "ex": "Annähernd die Hälfte der Studierenden arbeitet neben dem Studium.",
+     "ex_en": "Nearly half of the students work alongside their studies.",
+     "use": "produce"
+    },
+    {
+     "de": "ausnahmslos",
+     "en": "without exception",
+     "pos": "adv",
+     "ex": "Die Befragten bewerteten den Kurs ausnahmslos positiv.",
+     "ex_en": "The respondents rated the course positively without exception.",
+     "use": "produce"
+    },
+    {
+     "de": "ausgerechnet",
+     "en": "of all things, of all people (expresses surprise or annoyance)",
+     "pos": "adv",
+     "ex": "Ausgerechnet der Kritiker der Methode wurde mit der Prüfung beauftragt.",
+     "ex_en": "The critic of the method, of all people, was commissioned to carry out the review.",
+     "use": "produce"
+    },
+    {
+     "de": "bezüglich + Gen.",
+     "en": "regarding, concerning (formal, official style)",
+     "pos": "prep",
+     "ex": "Bezüglich der Anmeldung wenden Sie sich bitte an das Prüfungsamt.",
+     "ex_en": "Regarding registration, please contact the examinations office.",
+     "use": "produce"
+    },
+    {
+     "de": "anhand + Gen.",
+     "en": "by means of, on the basis of (an example or data)",
+     "pos": "prep",
+     "ex": "Die Theorie wird anhand mehrerer Beispiele erläutert.",
+     "ex_en": "The theory is explained on the basis of several examples.",
+     "use": "produce"
+    },
+    {
+     "de": "explizit",
+     "en": "explicit",
+     "pos": "adj",
+     "ex": "Der Autor äußert sich an keiner Stelle explizit zu dieser Frage.",
+     "ex_en": "The author nowhere comments explicitly on this question.",
+     "use": "produce"
+    },
+    {
+     "de": "implizit",
+     "en": "implicit",
+     "pos": "adj",
+     "ex": "Die Frage enthält implizit bereits eine Wertung.",
+     "ex_en": "The question already contains an implicit value judgement.",
+     "use": "produce"
+    },
+    {
+     "de": "grundlegend",
+     "en": "fundamental, basic (of changes, questions, works)",
+     "pos": "adj",
+     "ex": "Die Reform hat das Studium grundlegend verändert.",
+     "ex_en": "The reform has fundamentally changed degree courses.",
+     "use": "produce"
+    },
+    {
+     "de": "differenziert",
+     "en": "nuanced, taking distinctions into account",
+     "pos": "adj",
+     "ex": "Der Artikel bietet eine differenzierte Darstellung des Konflikts.",
+     "ex_en": "The article offers a nuanced account of the conflict.",
+     "use": "produce"
+    },
+    {
+     "de": "einschlägig",
+     "en": "relevant, pertinent; of experience or literature in exactly this field",
+     "pos": "adj",
+     "ex": "Bewerber sollten einschlägige Erfahrung in der Forschung nachweisen.",
+     "ex_en": "Applicants should be able to show relevant experience in research.",
+     "use": "recognise"
+    },
+    {
+     "de": "gängig",
+     "en": "common, widespread (of practices, opinions, products)",
+     "pos": "adj",
+     "ex": "Die gängige Erklärung greift aus Sicht der Autorin zu kurz.",
+     "ex_en": "In the author's view the common explanation does not go far enough.",
+     "use": "produce"
+    },
+    {
+     "de": "stringent",
+     "en": "stringent, tightly logical",
+     "pos": "adj",
+     "ex": "Die Arbeit überzeugt durch ihren stringenten Aufbau.",
+     "ex_en": "The paper is convincing because of its stringent structure.",
+     "use": "recognise"
+    },
+    {
+     "de": "kohärent",
+     "en": "coherent",
+     "pos": "adj",
+     "ex": "Aus den einzelnen Befunden ergibt sich noch kein kohärentes Bild.",
+     "ex_en": "The individual findings do not yet produce a coherent picture.",
+     "use": "recognise"
+    },
+    {
+     "de": "konsistent",
+     "en": "consistent",
+     "pos": "adj",
+     "ex": "Die Daten sind nicht konsistent, einige Werte widersprechen sich.",
+     "ex_en": "The data are not consistent; some values contradict each other.",
+     "use": "produce"
+    },
+    {
+     "de": "gravierend",
+     "en": "serious, grave (of errors, consequences)",
+     "pos": "adj",
+     "ex": "Das Gutachten deckte gravierende Mängel auf.",
+     "ex_en": "The expert report revealed serious flaws.",
+     "use": "produce"
+    },
+    {
+     "de": "hinreichend",
+     "en": "sufficient, adequate (formal; also the logician's sufficient condition)",
+     "pos": "adj",
+     "ex": "Für diese Behauptung gibt es keine hinreichenden Belege.",
+     "ex_en": "There is no sufficient evidence for this claim.",
+     "use": "produce"
+    },
+    {
+     "de": "unzureichend",
+     "en": "inadequate, not enough",
+     "pos": "adj",
+     "ex": "Die Schulen sind technisch nach wie vor unzureichend ausgestattet.",
+     "ex_en": "The schools are still inadequately equipped in technical terms.",
+     "use": "produce"
+    },
+    {
+     "de": "abstrakt",
+     "en": "abstract",
+     "pos": "adj",
+     "ex": "Für Kinder sind solche Begriffe oft zu abstrakt.",
+     "ex_en": "Such concepts are often too abstract for children.",
+     "use": "produce"
+    },
+    {
+     "de": "präzise",
+     "en": "precise",
+     "pos": "adj",
+     "ex": "Die Forschungsfrage muss so präzise wie möglich formuliert sein.",
+     "ex_en": "The research question must be phrased as precisely as possible.",
+     "use": "produce"
+    },
+    {
+     "de": "gegensätzlich",
+     "en": "opposing, contrary",
+     "pos": "adj",
+     "ex": "Die beiden Schulen vertreten gegensätzliche Positionen.",
+     "ex_en": "The two schools of thought hold opposing positions.",
+     "use": "produce"
+    },
+    {
+     "de": "tragfähig",
+     "en": "viable, sound enough to build on (of an idea, a theory, a concept)",
+     "pos": "adj",
+     "ex": "Für diese Theorie fehlt bislang eine tragfähige empirische Grundlage.",
+     "ex_en": "So far this theory lacks a viable empirical basis.",
+     "use": "recognise"
+    },
+    {
+     "de": "lückenhaft",
+     "en": "patchy, incomplete",
+     "pos": "adj",
+     "ex": "Die Überlieferung aus dieser Zeit ist äußerst lückenhaft.",
+     "ex_en": "The record from this period is extremely patchy.",
+     "use": "produce"
+    },
+    {
+     "de": "unumstritten",
+     "en": "undisputed",
+     "pos": "adj",
+     "ex": "Dass Rauchen schadet, ist heute unumstritten.",
+     "ex_en": "That smoking is harmful is undisputed today.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-studium",
+   "title": "Rund ums Studium",
+   "title_en": "University life",
+   "words": [
+    {
+     "de": "die Immatrikulation",
+     "en": "enrolment at a university",
+     "pos": "noun",
+     "ex": "Für die Immatrikulation braucht man das Abiturzeugnis.",
+     "ex_en": "For enrolment you need the school-leaving certificate.",
+     "plural": "die Immatrikulationen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Exmatrikulation",
+     "en": "official removal from a university's register of students",
+     "pos": "noun",
+     "ex": "Wer die Gebühren nicht zahlt, muss mit der Exmatrikulation rechnen.",
+     "ex_en": "Anyone who does not pay the fees must expect to be removed from the student register.",
+     "plural": "die Exmatrikulationen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Vorlesungsverzeichnis",
+     "en": "university course catalogue",
+     "pos": "noun",
+     "ex": "Das Vorlesungsverzeichnis erscheint heute nur noch online.",
+     "ex_en": "The course catalogue now appears online only.",
+     "plural": "die Vorlesungsverzeichnisse",
+     "use": "recognise"
+    },
+    {
+     "de": "der Leistungspunkt",
+     "en": "credit earned for a module (ECTS)",
+     "pos": "noun",
+     "ex": "Für das Seminar erhält man sechs Leistungspunkte.",
+     "ex_en": "You get six credits for the seminar.",
+     "plural": "die Leistungspunkte",
+     "use": "recognise"
+    },
+    {
+     "de": "der Numerus clausus",
+     "en": "numerus clausus (grade-based limit on admission, NC)",
+     "pos": "noun",
+     "ex": "Für Medizin gilt seit Jahrzehnten ein strenger Numerus clausus.",
+     "ex_en": "Medicine has had a strict numerus clausus for decades.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das BAföG",
+     "en": "German state financial support for students",
+     "pos": "noun",
+     "ex": "Ohne BAföG hätte sie sich das Studium nicht leisten können.",
+     "ex_en": "Without BAföG she could not have afforded her studies.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Stipendiat",
+     "en": "holder of a scholarship (weak noun: accusative in -en)",
+     "pos": "noun",
+     "ex": "Die Stiftung fördert jedes Jahr rund hundert Stipendiaten.",
+     "ex_en": "The foundation supports around a hundred scholarship holders every year.",
+     "plural": "die Stipendiaten",
+     "use": "recognise"
+    },
+    {
+     "de": "der Tutor",
+     "en": "tutor",
+     "pos": "noun",
+     "ex": "Die Tutoren helfen Erstsemestern bei den Übungsaufgaben.",
+     "ex_en": "The tutors help first-years with the practice exercises.",
+     "plural": "die Tutoren",
+     "use": "produce"
+    },
+    {
+     "de": "der Akademiker",
+     "en": "academic, university graduate",
+     "pos": "noun",
+     "ex": "Unter Akademikern ist die Arbeitslosigkeit deutlich niedriger als im Durchschnitt.",
+     "ex_en": "Among university graduates, unemployment is clearly lower than average.",
+     "plural": "die Akademiker",
+     "use": "produce"
+    },
+    {
+     "de": "die Fakultät",
+     "en": "faculty, a university's division for a group of subjects",
+     "pos": "noun",
+     "ex": "Die juristische Fakultät hat ihren Sitz in einem Altbau.",
+     "ex_en": "The law faculty is based in an old building.",
+     "plural": "die Fakultäten",
+     "use": "produce"
+    },
+    {
+     "de": "der Fachbereich",
+     "en": "academic department; in a company, a specialised division",
+     "pos": "noun",
+     "ex": "Der Fachbereich Physik sucht einen neuen Laborleiter.",
+     "ex_en": "The physics department is looking for a new head of laboratory.",
+     "plural": "die Fachbereiche",
+     "use": "produce"
+    },
+    {
+     "de": "der Rektor",
+     "en": "rector, vice-chancellor",
+     "pos": "noun",
+     "ex": "Der Rektor eröffnete das akademische Jahr mit einer Rede.",
+     "ex_en": "The vice-chancellor opened the academic year with a speech.",
+     "plural": "die Rektoren",
+     "use": "recognise"
+    },
+    {
+     "de": "der Dekan",
+     "en": "dean",
+     "pos": "noun",
+     "ex": "Der Dekan muss der Änderung des Studiengangs zustimmen.",
+     "ex_en": "The dean must agree to the change to the degree programme.",
+     "plural": "die Dekane",
+     "use": "recognise"
+    },
+    {
+     "de": "das Kolloquium",
+     "en": "colloquium",
+     "pos": "noun",
+     "ex": "Im Kolloquium stellen die Doktoranden ihre Projekte vor.",
+     "ex_en": "In the colloquium the doctoral students present their projects.",
+     "plural": "die Kolloquien",
+     "use": "recognise"
+    },
+    {
+     "de": "der Gasthörer",
+     "en": "person auditing university lectures without being enrolled",
+     "pos": "noun",
+     "ex": "Viele Rentner besuchen als Gasthörer Vorlesungen in Geschichte.",
+     "ex_en": "Many pensioners attend history lectures without being enrolled.",
+     "plural": "die Gasthörer",
+     "use": "recognise"
+    },
+    {
+     "de": "das Auslandssemester",
+     "en": "term spent studying at a foreign university",
+     "pos": "noun",
+     "ex": "Sein Auslandssemester verbrachte er in Lissabon.",
+     "ex_en": "He spent his term abroad in Lisbon.",
+     "plural": "die Auslandssemester",
+     "use": "produce"
+    },
+    {
+     "de": "das Nebenfach",
+     "en": "minor subject of a degree",
+     "pos": "noun",
+     "ex": "Neben Germanistik studiert sie Philosophie im Nebenfach.",
+     "ex_en": "Alongside German studies she is doing philosophy as a minor subject.",
+     "plural": "die Nebenfächer",
+     "use": "produce"
+    },
+    {
+     "de": "das Hauptfach",
+     "en": "major subject of a degree",
+     "pos": "noun",
+     "ex": "Sein Hauptfach ist Volkswirtschaftslehre.",
+     "ex_en": "His main subject is economics.",
+     "plural": "die Hauptfächer",
+     "use": "produce"
+    },
+    {
+     "de": "der Studienabbruch",
+     "en": "dropping out of a degree course",
+     "pos": "noun",
+     "ex": "Zu den häufigsten Gründen für einen Studienabbruch zählt Geldmangel.",
+     "ex_en": "Lack of money is one of the most common reasons for dropping out of a degree.",
+     "plural": "die Studienabbrüche",
+     "use": "produce"
+    },
+    {
+     "de": "der Hochschulabschluss",
+     "en": "university degree",
+     "pos": "noun",
+     "ex": "Für die Stelle wird ein Hochschulabschluss vorausgesetzt.",
+     "ex_en": "A university degree is required for the job.",
+     "plural": "die Hochschulabschlüsse",
+     "use": "produce"
+    },
+    {
+     "de": "die Bachelorarbeit",
+     "en": "final dissertation for a first degree",
+     "pos": "noun",
+     "ex": "Für die Bachelorarbeit stehen in der Regel drei Monate zur Verfügung.",
+     "ex_en": "Usually three months are allowed for the first-degree dissertation.",
+     "plural": "die Bachelorarbeiten",
+     "use": "produce"
+    },
+    {
+     "de": "die Masterarbeit",
+     "en": "final dissertation for a postgraduate degree",
+     "pos": "noun",
+     "ex": "Seine Masterarbeit wurde mit der Note 1,0 bewertet.",
+     "ex_en": "His postgraduate dissertation was given a mark of 1.0.",
+     "plural": "die Masterarbeiten",
+     "use": "produce"
+    },
+    {
+     "de": "die Zulassungsbeschränkung",
+     "en": "restriction on admission to a course",
+     "pos": "noun",
+     "ex": "Immer mehr Studiengänge unterliegen einer Zulassungsbeschränkung.",
+     "ex_en": "More and more degree courses are subject to a restriction on admission.",
+     "plural": "die Zulassungsbeschränkungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Mitschrift",
+     "en": "notes taken during a lecture",
+     "pos": "noun",
+     "ex": "Sie lieh sich die Mitschrift einer Kommilitonin aus.",
+     "ex_en": "She borrowed a fellow student's lecture notes.",
+     "plural": "die Mitschriften",
+     "use": "produce"
+    },
+    {
+     "de": "das Skript",
+     "en": "lecture notes, course script",
+     "pos": "noun",
+     "ex": "Das Skript zur Vorlesung steht im Netz zum Download bereit.",
+     "ex_en": "The lecture notes are available to download online.",
+     "plural": "die Skripte",
+     "use": "produce"
+    },
+    {
+     "de": "die Fachschaft",
+     "en": "student representative body of one subject",
+     "pos": "noun",
+     "ex": "Die Fachschaft organisiert eine Einführungswoche für Erstsemester.",
+     "ex_en": "The student subject committee organises an introduction week for first-years.",
+     "plural": "die Fachschaften",
+     "use": "recognise"
+    },
+    {
+     "de": "exmatrikulieren",
+     "en": "to take off the university register (on leaving or by force)",
+     "pos": "verb",
+     "ex": "Nach dem Abschluss wird man automatisch exmatrikuliert.",
+     "ex_en": "After graduating you are automatically removed from the student register.",
+     "forms": "exmatrikuliert, exmatrikulierte, hat exmatrikuliert",
+     "use": "recognise"
+    },
+    {
+     "de": "akademisch",
+     "en": "academic",
+     "pos": "adj",
+     "ex": "Sie strebt eine akademische Laufbahn an.",
+     "ex_en": "She is aiming for an academic career.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-laufbahn",
+   "title": "Die akademische Laufbahn",
+   "title_en": "The academic career",
+   "words": [
+    {
+     "de": "der Doktorand",
+     "en": "doctoral student (weak noun: accusative in -en)",
+     "pos": "noun",
+     "ex": "Die Doktoranden betreuen nebenbei auch Übungsgruppen.",
+     "ex_en": "The doctoral students also supervise practice groups on the side.",
+     "plural": "die Doktoranden",
+     "use": "produce"
+    },
+    {
+     "de": "der Doktorvater",
+     "en": "male doctoral supervisor (female: die Doktormutter)",
+     "pos": "noun",
+     "ex": "Sein Doktorvater riet ihm, das Thema einzugrenzen.",
+     "ex_en": "His doctoral supervisor advised him to narrow down the topic.",
+     "plural": "die Doktorväter",
+     "use": "recognise"
+    },
+    {
+     "de": "die Disputation",
+     "en": "disputation, oral defence of a doctoral thesis",
+     "pos": "noun",
+     "ex": "Die Disputation findet Ende Oktober vor der Prüfungskommission statt.",
+     "ex_en": "The disputation takes place in front of the examination board at the end of October.",
+     "plural": "die Disputationen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Rigorosum",
+     "en": "strict oral doctoral exam (especially Austria, medicine, law)",
+     "pos": "noun",
+     "ex": "Sie bestand das Rigorosum mit Auszeichnung.",
+     "ex_en": "She passed the Rigorosum with distinction.",
+     "plural": "die Rigorosa",
+     "use": "recognise"
+    },
+    {
+     "de": "die Habilitation",
+     "en": "post-doctoral qualification to hold a professorship",
+     "pos": "noun",
+     "ex": "Die Habilitation gilt in vielen Fächern noch immer als Voraussetzung für eine Professur.",
+     "ex_en": "In many subjects the Habilitation is still considered a prerequisite for a professorship.",
+     "plural": "die Habilitationen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Lehrauftrag",
+     "en": "paid assignment to teach a specific university course, usually temporary",
+     "pos": "noun",
+     "ex": "Viele Geisteswissenschaftler halten sich mit schlecht bezahlten Lehraufträgen über Wasser.",
+     "ex_en": "Many humanities scholars keep their heads above water with poorly paid teaching assignments.",
+     "plural": "die Lehraufträge",
+     "use": "recognise"
+    },
+    {
+     "de": "der Privatdozent",
+     "en": "post-doctoral lecturer licensed to teach, without a chair",
+     "pos": "noun",
+     "ex": "Als Privatdozent wartete er lange auf eine feste Stelle.",
+     "ex_en": "As a Privatdozent he waited a long time for a permanent post.",
+     "plural": "die Privatdozenten",
+     "use": "recognise"
+    },
+    {
+     "de": "der Juniorprofessor",
+     "en": "junior professor (fixed-term, without a Habilitation)",
+     "pos": "noun",
+     "ex": "Als Juniorprofessor leitet er eine eigene kleine Arbeitsgruppe.",
+     "ex_en": "As a junior professor he runs his own small working group.",
+     "plural": "die Juniorprofessoren",
+     "use": "recognise"
+    },
+    {
+     "de": "die Professur",
+     "en": "professorship, chair",
+     "pos": "noun",
+     "ex": "Die Professur für Klimaforschung ist neu ausgeschrieben worden.",
+     "ex_en": "The chair of climate research has been re-advertised.",
+     "plural": "die Professuren",
+     "use": "produce"
+    },
+    {
+     "de": "der Ruf",
+     "en": "offer of a professorship (also: reputation)",
+     "pos": "noun",
+     "ex": "Sie erhielt einen Ruf an die Universität Wien.",
+     "ex_en": "She received an offer of a professorship at the University of Vienna.",
+     "plural": "die Rufe",
+     "use": "recognise"
+    },
+    {
+     "de": "der Lehrkörper",
+     "en": "teaching staff of a university or school (formal, collective)",
+     "pos": "noun",
+     "ex": "Frauen sind im Lehrkörper der Universität noch immer unterrepräsentiert.",
+     "ex_en": "Women are still underrepresented among the university's teaching staff.",
+     "plural": "die Lehrkörper",
+     "use": "recognise"
+    },
+    {
+     "de": "der wissenschaftliche Mitarbeiter",
+     "en": "research associate (salaried academic below professor)",
+     "pos": "phrase",
+     "ex": "Als wissenschaftlicher Mitarbeiter hat er nur einen Zweijahresvertrag.",
+     "ex_en": "As a research associate he has only a two-year contract.",
+     "use": "produce"
+    },
+    {
+     "de": "die Hilfskraft",
+     "en": "assistant; (university) student assistant",
+     "pos": "noun",
+     "ex": "Die studentische Hilfskraft sucht Literatur für das Seminar heraus.",
+     "ex_en": "The student assistant looks out literature for the seminar.",
+     "plural": "die Hilfskräfte",
+     "use": "produce"
+    },
+    {
+     "de": "die Befristung",
+     "en": "fixed-term limit on a contract",
+     "pos": "noun",
+     "ex": "Die häufige Befristung von Stellen macht jungen Forschenden die Lebensplanung schwer.",
+     "ex_en": "The frequent fixed-term limits on posts make life planning difficult for young researchers.",
+     "plural": "die Befristungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Publikationsliste",
+     "en": "publication list",
+     "pos": "noun",
+     "ex": "Bei Bewerbungen ist eine lange Publikationsliste oft entscheidend.",
+     "ex_en": "In job applications a long publication list is often decisive.",
+     "plural": "die Publikationslisten",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ehrendoktorwürde",
+     "en": "honorary doctorate",
+     "pos": "noun",
+     "ex": "Die Universität verlieh der Autorin die Ehrendoktorwürde.",
+     "ex_en": "The university awarded the author an honorary doctorate.",
+     "plural": "die Ehrendoktorwürden",
+     "use": "recognise"
+    },
+    {
+     "de": "der Nachwuchswissenschaftler",
+     "en": "early-career researcher",
+     "pos": "noun",
+     "ex": "Das Programm unterstützt Nachwuchswissenschaftler beim Aufbau eigener Gruppen.",
+     "ex_en": "The programme supports early-career researchers in setting up their own groups.",
+     "plural": "die Nachwuchswissenschaftler",
+     "use": "recognise"
+    },
+    {
+     "de": "das Graduiertenkolleg",
+     "en": "structured doctoral programme with a research theme",
+     "pos": "noun",
+     "ex": "Das Graduiertenkolleg vergibt Stipendien an zwanzig Promovierende.",
+     "ex_en": "The graduate programme awards scholarships to twenty doctoral candidates.",
+     "plural": "die Graduiertenkollegs",
+     "use": "recognise"
+    },
+    {
+     "de": "die Akademie",
+     "en": "academy",
+     "pos": "noun",
+     "ex": "Die Akademie der Wissenschaften berät die Politik in Klimafragen.",
+     "ex_en": "The academy of sciences advises politicians on climate issues.",
+     "plural": "die Akademien",
+     "use": "produce"
+    },
+    {
+     "de": "die Betreuung",
+     "en": "supervision, support (of students; also of children or patients)",
+     "pos": "noun",
+     "ex": "Viele Doktoranden klagen über mangelnde Betreuung.",
+     "ex_en": "Many doctoral students complain about poor supervision.",
+     "plural": "die Betreuungen",
+     "use": "produce"
+    },
+    {
+     "de": "habilitieren",
+     "en": "to qualify as a university professor after the doctorate (usually reflexive)",
+     "pos": "verb",
+     "ex": "Sie habilitierte sich mit einer Arbeit über Goethes Briefe.",
+     "ex_en": "She qualified for a professorship with a work on Goethe's letters.",
+     "forms": "habilitiert, habilitierte, hat habilitiert",
+     "use": "recognise"
+    },
+    {
+     "de": "emeritieren",
+     "en": "to retire a professor (mostly used in the passive)",
+     "pos": "verb",
+     "ex": "Der Physiker wurde 2019 emeritiert, forscht aber weiter.",
+     "ex_en": "The physicist retired from his chair in 2019 but continues to do research.",
+     "forms": "emeritiert, emeritierte, hat emeritiert",
+     "use": "recognise"
+    },
+    {
+     "de": "berufen",
+     "en": "to appoint to a post, especially a professorship",
+     "pos": "verb",
+     "ex": "Sie wurde auf den Lehrstuhl für Neuere Geschichte berufen.",
+     "ex_en": "She was appointed to the chair of modern history.",
+     "forms": "beruft, berief, hat berufen",
+     "use": "recognise"
+    },
+    {
+     "de": "dozieren",
+     "en": "to lecture; also to hold forth pompously",
+     "pos": "verb",
+     "ex": "Der Professor dozierte zwei Stunden lang, ohne einmal aufzublicken.",
+     "ex_en": "The professor lectured for two hours without once looking up.",
+     "forms": "doziert, dozierte, hat doziert",
+     "use": "recognise"
+    },
+    {
+     "de": "der Lehrstuhlinhaber",
+     "en": "holder of a university chair, a full professor",
+     "pos": "noun",
+     "ex": "Der Lehrstuhlinhaber entscheidet über die Stellen an seinem Institut.",
+     "ex_en": "The holder of the chair decides on the posts at his institute.",
+     "plural": "die Lehrstuhlinhaber",
+     "use": "recognise"
+    },
+    {
+     "de": "die Doktorarbeit",
+     "en": "the written work for a doctorate (everyday word; Dissertation is the formal one)",
+     "pos": "noun",
+     "ex": "An ihrer Doktorarbeit schrieb sie fast fünf Jahre.",
+     "ex_en": "She spent nearly five years writing her PhD thesis.",
+     "plural": "die Doktorarbeiten",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-tagung",
+   "title": "Tagungen und Vorträge",
+   "title_en": "Conferences and talks",
+   "words": [
+    {
+     "de": "die Tagung",
+     "en": "academic or professional conference (smaller and more specialist than Kongress)",
+     "pos": "noun",
+     "ex": "Die Tagung zur Mehrsprachigkeit findet im Herbst in Graz statt.",
+     "ex_en": "The conference on multilingualism takes place in Graz in the autumn.",
+     "plural": "die Tagungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Kongress",
+     "en": "congress, convention",
+     "pos": "noun",
+     "ex": "Zu dem Kongress in Berlin kamen über 4000 Ärzte.",
+     "ex_en": "Over 4,000 doctors came to the congress in Berlin.",
+     "plural": "die Kongresse",
+     "use": "produce"
+    },
+    {
+     "de": "die Podiumsdiskussion",
+     "en": "panel discussion in front of an audience",
+     "pos": "noun",
+     "ex": "An der Podiumsdiskussion nahmen auch zwei Abgeordnete teil.",
+     "ex_en": "Two members of parliament also took part in the panel discussion.",
+     "plural": "die Podiumsdiskussionen",
+     "use": "produce"
+    },
+    {
+     "de": "der Referent",
+     "en": "speaker giving a talk (weak noun: accusative in -en); also an adviser in a ministry",
+     "pos": "noun",
+     "ex": "Der Referent wies auf die Grenzen der Methode hin.",
+     "ex_en": "The speaker pointed out the limits of the method.",
+     "plural": "die Referenten",
+     "use": "produce"
+    },
+    {
+     "de": "das Thesenpapier",
+     "en": "handout stating the main claims of a talk",
+     "pos": "noun",
+     "ex": "Bitte verteilen Sie das Thesenpapier vor Ihrem Referat.",
+     "ex_en": "Please hand out your thesis paper before your talk.",
+     "plural": "die Thesenpapiere",
+     "use": "recognise"
+    },
+    {
+     "de": "der Tagungsband",
+     "en": "published volume of a conference's papers",
+     "pos": "noun",
+     "ex": "Alle Vorträge erscheinen später in einem Tagungsband.",
+     "ex_en": "All the talks will later appear in a volume of conference proceedings.",
+     "plural": "die Tagungsbände",
+     "use": "recognise"
+    },
+    {
+     "de": "das Symposium",
+     "en": "symposium",
+     "pos": "noun",
+     "ex": "Das Symposium widmet sich der Ethik der Gentechnik.",
+     "ex_en": "The symposium is devoted to the ethics of genetic engineering.",
+     "plural": "die Symposien",
+     "use": "recognise"
+    },
+    {
+     "de": "der Fachvortrag",
+     "en": "talk on a specialist subject",
+     "pos": "noun",
+     "ex": "Der Fachvortrag richtete sich an ein Publikum mit soliden Vorkenntnissen.",
+     "ex_en": "The specialist talk was aimed at an audience with solid prior knowledge.",
+     "plural": "die Fachvorträge",
+     "use": "produce"
+    },
+    {
+     "de": "der Diskussionsbeitrag",
+     "en": "contribution to a discussion",
+     "pos": "noun",
+     "ex": "Ihr Diskussionsbeitrag löste heftigen Widerspruch aus.",
+     "ex_en": "Her contribution to the discussion provoked fierce disagreement.",
+     "plural": "die Diskussionsbeiträge",
+     "use": "produce"
+    },
+    {
+     "de": "die Anmerkung",
+     "en": "remark, brief comment; (in a text) a note",
+     "pos": "noun",
+     "ex": "Gestatten Sie mir eine kurze Anmerkung zur Methodik.",
+     "ex_en": "Allow me a brief remark on the methodology.",
+     "plural": "die Anmerkungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Wortmeldung",
+     "en": "request to speak; contribution from the floor",
+     "pos": "noun",
+     "ex": "Gibt es weitere Wortmeldungen, bevor wir abstimmen?",
+     "ex_en": "Are there any further requests to speak before we vote?",
+     "plural": "die Wortmeldungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Zwischenfrage",
+     "en": "question interrupting a speaker",
+     "pos": "noun",
+     "ex": "Die Rednerin ließ während ihres Vortrags keine Zwischenfragen zu.",
+     "ex_en": "The speaker allowed no interrupting questions during her talk.",
+     "plural": "die Zwischenfragen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Fachpublikum",
+     "en": "audience of specialists",
+     "pos": "noun",
+     "ex": "Vor einem Fachpublikum kann man mehr voraussetzen als vor Laien.",
+     "ex_en": "With an audience of specialists you can assume more than with lay people.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fachsprache",
+     "en": "technical language of a profession or subject",
+     "pos": "noun",
+     "ex": "Die medizinische Fachsprache bedient sich vieler lateinischer Ausdrücke.",
+     "ex_en": "The technical language of medicine makes use of many Latin expressions.",
+     "plural": "die Fachsprachen",
+     "use": "produce"
+    },
+    {
+     "de": "das Grußwort",
+     "en": "short formal welcome speech at the start of an event",
+     "pos": "noun",
+     "ex": "Die Staatssekretärin sprach zu Beginn ein Grußwort.",
+     "ex_en": "At the beginning the state secretary gave a short speech of welcome.",
+     "plural": "die Grußworte",
+     "use": "recognise"
+    },
+    {
+     "de": "der Gastvortrag",
+     "en": "talk by a visiting speaker",
+     "pos": "noun",
+     "ex": "Die Nobelpreisträgerin hielt einen Gastvortrag an der Universität Heidelberg.",
+     "ex_en": "The Nobel Prize winner gave a guest lecture at the University of Heidelberg.",
+     "plural": "die Gastvorträge",
+     "use": "produce"
+    },
+    {
+     "de": "das Impulsreferat",
+     "en": "short talk meant to kick off a discussion",
+     "pos": "noun",
+     "ex": "Ein kurzes Impulsreferat eröffnet die anschließende Gruppenarbeit.",
+     "ex_en": "A short opening talk starts the group work that follows.",
+     "plural": "die Impulsreferate",
+     "use": "recognise"
+    },
+    {
+     "de": "der Tagungsteilnehmer",
+     "en": "conference delegate",
+     "pos": "noun",
+     "ex": "Die Tagungsteilnehmer erhalten ihre Unterlagen am Empfang.",
+     "ex_en": "Conference delegates receive their documents at reception.",
+     "plural": "die Tagungsteilnehmer",
+     "use": "recognise"
+    },
+    {
+     "de": "der Vortragende",
+     "en": "person giving a talk (takes adjective endings)",
+     "pos": "noun",
+     "ex": "Der Vortragende beantwortete im Anschluss noch einige Fragen.",
+     "ex_en": "The person giving the talk then answered a few more questions.",
+     "plural": "die Vortragenden",
+     "use": "produce"
+    },
+    {
+     "de": "das Schlusswort",
+     "en": "closing remarks ending an event",
+     "pos": "noun",
+     "ex": "Mit einem kurzen Schlusswort beendete der Präsident die Konferenz.",
+     "ex_en": "The president ended the conference with a short closing remark.",
+     "plural": "die Schlussworte",
+     "use": "recognise"
+    },
+    {
+     "de": "der Forschungsbericht",
+     "en": "report on research carried out",
+     "pos": "noun",
+     "ex": "Der jährliche Forschungsbericht listet alle laufenden Projekte auf.",
+     "ex_en": "The annual research report lists all ongoing projects.",
+     "plural": "die Forschungsberichte",
+     "use": "produce"
+    },
+    {
+     "de": "referieren",
+     "en": "to give a talk or summary on a topic (über + Akk.; formal)",
+     "pos": "verb",
+     "ex": "Sie referierte über neue Ansätze in der Krebstherapie.",
+     "ex_en": "She gave a talk on new approaches in cancer therapy.",
+     "forms": "referiert, referierte, hat referiert",
+     "use": "produce"
+    },
+    {
+     "de": "vortragen",
+     "en": "to present a talk or poem to an audience; separable",
+     "pos": "verb",
+     "ex": "Am zweiten Tag trägt sie die ersten Ergebnisse der Studie vor.",
+     "ex_en": "On the second day she presents the first results of the study.",
+     "forms": "trägt vor, trug vor, hat vorgetragen",
+     "use": "produce"
+    },
+    {
+     "de": "moderieren",
+     "en": "to moderate, to chair (a discussion); to present (a programme)",
+     "pos": "verb",
+     "ex": "Eine Journalistin moderierte die Debatte über künstliche Intelligenz.",
+     "ex_en": "A journalist chaired the debate on artificial intelligence.",
+     "forms": "moderiert, moderierte, hat moderiert",
+     "use": "produce"
+    },
+    {
+     "de": "der Teilnehmerkreis",
+     "en": "the group of people taking part (formal)",
+     "pos": "noun",
+     "ex": "Der Teilnehmerkreis des Workshops ist auf zwanzig Personen begrenzt.",
+     "ex_en": "The workshop's group of participants is limited to twenty people.",
+     "plural": "die Teilnehmerkreise",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-physik-chemie",
+   "title": "Physik und Chemie",
+   "title_en": "Physics and chemistry",
+   "words": [
+    {
+     "de": "das Teilchen",
+     "en": "tiny particle of matter",
+     "pos": "noun",
+     "ex": "Im Beschleuniger prallen winzige Teilchen fast mit Lichtgeschwindigkeit aufeinander.",
+     "ex_en": "In the accelerator tiny particles collide at almost the speed of light.",
+     "plural": "die Teilchen",
+     "use": "produce"
+    },
+    {
+     "de": "das Molekül",
+     "en": "molecule",
+     "pos": "noun",
+     "ex": "Ein Wassermolekül besteht aus zwei Wasserstoffatomen und einem Sauerstoffatom.",
+     "ex_en": "A water molecule consists of two hydrogen atoms and one oxygen atom.",
+     "plural": "die Moleküle",
+     "use": "produce"
+    },
+    {
+     "de": "die Schwerkraft",
+     "en": "gravity, the force pulling masses together",
+     "pos": "noun",
+     "ex": "Auf dem Mond ist die Schwerkraft sechsmal schwächer als auf der Erde.",
+     "ex_en": "On the moon gravity is six times weaker than on Earth.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Relativitätstheorie",
+     "en": "the theory of relativity",
+     "pos": "noun",
+     "ex": "Die Relativitätstheorie veränderte unser Verständnis von Raum und Zeit.",
+     "ex_en": "The theory of relativity changed our understanding of space and time.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Quantenphysik",
+     "en": "quantum physics",
+     "pos": "noun",
+     "ex": "Die Quantenphysik widerspricht oft unserer alltäglichen Anschauung.",
+     "ex_en": "Quantum physics often contradicts our everyday intuition.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die chemische Verbindung",
+     "en": "chemical compound",
+     "pos": "phrase",
+     "ex": "Kochsalz ist eine chemische Verbindung aus Natrium und Chlor.",
+     "ex_en": "Table salt is a chemical compound of sodium and chlorine.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Materie",
+     "en": "matter; also a complex subject area",
+     "pos": "noun",
+     "ex": "Dunkle Materie lässt sich bisher nur indirekt nachweisen.",
+     "ex_en": "Dark matter can so far only be detected indirectly.",
+     "plural": "die Materien",
+     "use": "produce"
+    },
+    {
+     "de": "der Aggregatzustand",
+     "en": "state of matter (solid, liquid, gas)",
+     "pos": "noun",
+     "ex": "Wasser kann alle drei Aggregatzustände annehmen.",
+     "ex_en": "Water can take on all three states of matter.",
+     "plural": "die Aggregatzustände",
+     "use": "recognise"
+    },
+    {
+     "de": "die Wellenlänge",
+     "en": "wavelength",
+     "pos": "noun",
+     "ex": "Rotes Licht hat eine größere Wellenlänge als blaues.",
+     "ex_en": "Red light has a longer wavelength than blue.",
+     "plural": "die Wellenlängen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Katalysator",
+     "en": "catalyst; catalytic converter",
+     "pos": "noun",
+     "ex": "Ein Katalysator beschleunigt die Reaktion, ohne selbst verbraucht zu werden.",
+     "ex_en": "A catalyst speeds up the reaction without itself being used up.",
+     "plural": "die Katalysatoren",
+     "use": "recognise"
+    },
+    {
+     "de": "die Legierung",
+     "en": "alloy, a mixture of metals",
+     "pos": "noun",
+     "ex": "Messing ist eine Legierung aus Kupfer und Zink.",
+     "ex_en": "Brass is an alloy of copper and zinc.",
+     "plural": "die Legierungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kernspaltung",
+     "en": "nuclear fission",
+     "pos": "noun",
+     "ex": "Bei der Kernspaltung wird eine enorme Menge Energie frei.",
+     "ex_en": "In nuclear fission an enormous amount of energy is released.",
+     "plural": "die Kernspaltungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Radioaktivität",
+     "en": "radioactivity",
+     "pos": "noun",
+     "ex": "Die Radioaktivität in der Region liegt noch immer über dem Grenzwert.",
+     "ex_en": "The radioactivity in the region is still above the limit value.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Strahlung",
+     "en": "radiation (Plural for different types)",
+     "pos": "noun",
+     "ex": "Ultraviolette Strahlung kann die Haut dauerhaft schädigen.",
+     "ex_en": "Ultraviolet radiation can cause lasting damage to the skin.",
+     "plural": "die Strahlungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Schwingung",
+     "en": "vibration, oscillation",
+     "pos": "noun",
+     "ex": "Schall entsteht durch Schwingungen der Luft.",
+     "ex_en": "Sound is produced by vibrations of the air.",
+     "plural": "die Schwingungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Dichte",
+     "en": "density",
+     "pos": "noun",
+     "ex": "Eis schwimmt, weil seine Dichte geringer ist als die von Wasser.",
+     "ex_en": "Ice floats because its density is lower than that of water.",
+     "plural": "die Dichten",
+     "use": "produce"
+    },
+    {
+     "de": "die Reibung",
+     "en": "friction",
+     "pos": "noun",
+     "ex": "Durch Reibung entsteht Wärme.",
+     "ex_en": "Friction produces heat.",
+     "plural": "die Reibungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Trägheit",
+     "en": "inertia, also sluggishness or laziness",
+     "pos": "noun",
+     "ex": "Wegen der Trägheit bewegt sich ein Körper ohne äußere Kraft einfach weiter.",
+     "ex_en": "Because of inertia a body simply keeps moving without an external force.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Lichtgeschwindigkeit",
+     "en": "speed of light",
+     "pos": "noun",
+     "ex": "Nichts kann sich schneller bewegen als mit Lichtgeschwindigkeit.",
+     "ex_en": "Nothing can move faster than the speed of light.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Periodensystem",
+     "en": "periodic table of chemical elements",
+     "pos": "noun",
+     "ex": "Mendelejew ordnete die Elemente im Periodensystem nach ihrer Atommasse.",
+     "ex_en": "Mendeleev arranged the elements in the periodic table by atomic mass.",
+     "plural": "die Periodensysteme",
+     "use": "recognise"
+    },
+    {
+     "de": "der Wasserstoff",
+     "en": "hydrogen",
+     "pos": "noun",
+     "ex": "Grüner Wasserstoff wird mit Strom aus erneuerbaren Quellen erzeugt.",
+     "ex_en": "Green hydrogen is produced using electricity from renewable sources.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Kohlenstoff",
+     "en": "carbon",
+     "pos": "noun",
+     "ex": "Alles bekannte Leben auf der Erde beruht auf Kohlenstoff.",
+     "ex_en": "All known life on Earth is based on carbon.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Säure",
+     "en": "acid; (of food) sourness",
+     "pos": "noun",
+     "ex": "Eine starke Säure kann Metall angreifen.",
+     "ex_en": "A strong acid can attack metal.",
+     "plural": "die Säuren",
+     "use": "produce"
+    },
+    {
+     "de": "der Halbleiter",
+     "en": "semiconductor (the basis of computer chips)",
+     "pos": "noun",
+     "ex": "Ohne Halbleiter gäbe es keine modernen Computer.",
+     "ex_en": "Without semiconductors there would be no modern computers.",
+     "plural": "die Halbleiter",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kernkraft",
+     "en": "nuclear power",
+     "pos": "noun",
+     "ex": "Deutschland ist 2023 endgültig aus der Kernkraft ausgestiegen.",
+     "ex_en": "Germany finally phased out nuclear power in 2023.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-biologie",
+   "title": "Biologie und medizinische Forschung",
+   "title_en": "Biology and medical research",
+   "words": [
+    {
+     "de": "das Erbgut",
+     "en": "genetic material, a being's DNA as a whole",
+     "pos": "noun",
+     "ex": "Die Forscher haben das gesamte Erbgut der Pflanze entschlüsselt.",
+     "ex_en": "The researchers have decoded the plant's entire genetic material.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Gen",
+     "en": "gene",
+     "pos": "noun",
+     "ex": "Dieses Gen beeinflusst das Risiko für bestimmte Krebsarten.",
+     "ex_en": "This gene influences the risk of certain types of cancer.",
+     "plural": "die Gene",
+     "use": "produce"
+    },
+    {
+     "de": "die Stammzelle",
+     "en": "stem cell",
+     "pos": "noun",
+     "ex": "Aus Stammzellen lässt sich im Labor Gewebe züchten.",
+     "ex_en": "Tissue can be grown from stem cells in the lab.",
+     "plural": "die Stammzellen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Evolution",
+     "en": "evolution",
+     "pos": "noun",
+     "ex": "Die Evolution hat diese Fähigkeit mehrmals unabhängig hervorgebracht.",
+     "ex_en": "Evolution has produced this ability several times independently.",
+     "plural": "die Evolutionen",
+     "use": "produce"
+    },
+    {
+     "de": "die Mutation",
+     "en": "mutation",
+     "pos": "noun",
+     "ex": "Durch eine Mutation wurde das Virus deutlich ansteckender.",
+     "ex_en": "Through a mutation the virus became considerably more infectious.",
+     "plural": "die Mutationen",
+     "use": "produce"
+    },
+    {
+     "de": "der Organismus",
+     "en": "organism",
+     "pos": "noun",
+     "ex": "Der menschliche Organismus passt sich erstaunlich schnell an große Höhen an.",
+     "ex_en": "The human organism adapts surprisingly quickly to high altitudes.",
+     "plural": "die Organismen",
+     "use": "produce"
+    },
+    {
+     "de": "das Bakterium",
+     "en": "bacterium",
+     "pos": "noun",
+     "ex": "Nicht jedes Bakterium ist schädlich, viele sind sogar lebenswichtig.",
+     "ex_en": "Not every bacterium is harmful; many are even essential to life.",
+     "plural": "die Bakterien",
+     "use": "produce"
+    },
+    {
+     "de": "das Enzym",
+     "en": "enzyme",
+     "pos": "noun",
+     "ex": "Dieses Enzym hilft dem Körper, Milchzucker abzubauen.",
+     "ex_en": "This enzyme helps the body to break down lactose.",
+     "plural": "die Enzyme",
+     "use": "recognise"
+    },
+    {
+     "de": "der Stoffwechsel",
+     "en": "metabolism",
+     "pos": "noun",
+     "ex": "Im Alter verlangsamt sich der Stoffwechsel.",
+     "ex_en": "Metabolism slows down in old age.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Genschere",
+     "en": "gene scissors (CRISPR)",
+     "pos": "noun",
+     "ex": "Mit der Genschere lassen sich einzelne Abschnitte der DNA gezielt verändern.",
+     "ex_en": "With gene scissors individual sections of DNA can be precisely altered.",
+     "plural": "die Genscheren",
+     "use": "recognise"
+    },
+    {
+     "de": "der Impfstoff",
+     "en": "vaccine",
+     "pos": "noun",
+     "ex": "Der neue Impfstoff wurde in Rekordzeit entwickelt.",
+     "ex_en": "The new vaccine was developed in record time.",
+     "plural": "die Impfstoffe",
+     "use": "produce"
+    },
+    {
+     "de": "der Tierversuch",
+     "en": "animal experiment",
+     "pos": "noun",
+     "ex": "Tierversuche sind in der Kosmetik in der EU verboten.",
+     "ex_en": "Animal testing for cosmetics is banned in the EU.",
+     "plural": "die Tierversuche",
+     "use": "produce"
+    },
+    {
+     "de": "die Nervenzelle",
+     "en": "nerve cell, neuron",
+     "pos": "noun",
+     "ex": "Bei Alzheimer sterben nach und nach Nervenzellen im Gehirn ab.",
+     "ex_en": "With Alzheimer's, nerve cells in the brain gradually die off.",
+     "plural": "die Nervenzellen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Hirnforschung",
+     "en": "brain research, neuroscience",
+     "pos": "noun",
+     "ex": "Die Hirnforschung hat gezeigt, dass das Gehirn lebenslang formbar bleibt.",
+     "ex_en": "Brain research has shown that the brain remains malleable throughout life.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Resistenz",
+     "en": "resistance (to a drug, a pest, a pathogen)",
+     "pos": "noun",
+     "ex": "Der übermäßige Einsatz von Antibiotika fördert die Bildung von Resistenzen.",
+     "ex_en": "The excessive use of antibiotics encourages the development of resistance.",
+     "plural": "die Resistenzen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fotosynthese",
+     "en": "photosynthesis",
+     "pos": "noun",
+     "ex": "Durch Fotosynthese produzieren Pflanzen Sauerstoff.",
+     "ex_en": "Plants produce oxygen through photosynthesis.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Vererbung",
+     "en": "passing on of traits from parents to offspring",
+     "pos": "noun",
+     "ex": "Mendel entdeckte die Gesetze der Vererbung an Erbsen.",
+     "ex_en": "Mendel discovered the laws of heredity by working with peas.",
+     "plural": "die Vererbungen",
+     "use": "produce"
+    },
+    {
+     "de": "das Gewebe",
+     "en": "(biological) tissue; also woven fabric",
+     "pos": "noun",
+     "ex": "Das entnommene Gewebe wird im Labor untersucht.",
+     "ex_en": "The tissue removed is examined in the laboratory.",
+     "plural": "die Gewebe",
+     "use": "produce"
+    },
+    {
+     "de": "das Säugetier",
+     "en": "mammal",
+     "pos": "noun",
+     "ex": "Wale gehören nicht zu den Fischen, sondern zu den Säugetieren.",
+     "ex_en": "Whales do not belong to the fish but to the mammals.",
+     "plural": "die Säugetiere",
+     "use": "produce"
+    },
+    {
+     "de": "das Lebewesen",
+     "en": "living creature, any organism",
+     "pos": "noun",
+     "ex": "Alle Lebewesen brauchen Wasser.",
+     "ex_en": "All living creatures need water.",
+     "plural": "die Lebewesen",
+     "use": "produce"
+    },
+    {
+     "de": "die Fortpflanzung",
+     "en": "reproduction, producing offspring",
+     "pos": "noun",
+     "ex": "Die Temperatur beeinflusst die Fortpflanzung vieler Reptilien.",
+     "ex_en": "Temperature affects the reproduction of many reptiles.",
+     "plural": "die Fortpflanzungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Genetik",
+     "en": "genetics",
+     "pos": "noun",
+     "ex": "Fortschritte in der Genetik ermöglichen individuell abgestimmte Therapien.",
+     "ex_en": "Progress in genetics makes individually tailored therapies possible.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die klinische Studie",
+     "en": "clinical trial on patients",
+     "pos": "phrase",
+     "ex": "Das Medikament befindet sich in der letzten Phase der klinischen Studie.",
+     "ex_en": "The drug is in the last phase of the clinical trial.",
+     "use": "produce"
+    },
+    {
+     "de": "der Nährboden",
+     "en": "culture medium in a lab; figurative: breeding ground",
+     "pos": "noun",
+     "ex": "Ungleichheit ist oft ein Nährboden für Extremismus.",
+     "ex_en": "Inequality is often a breeding ground for extremism.",
+     "plural": "die Nährböden",
+     "use": "recognise"
+    },
+    {
+     "de": "genetisch",
+     "en": "genetic",
+     "pos": "adj",
+     "ex": "Die Krankheit ist zum Teil genetisch bedingt.",
+     "ex_en": "The disease is partly genetic.",
+     "use": "produce"
+    },
+    {
+     "de": "mutieren",
+     "en": "to change genetically; figurative: to turn into",
+     "pos": "verb",
+     "ex": "Das Virus mutiert so schnell, dass der Impfstoff regelmäßig angepasst wird.",
+     "ex_en": "The virus mutates so quickly that the vaccine is regularly adapted.",
+     "forms": "mutiert, mutierte, ist mutiert",
+     "use": "recognise"
+    },
+    {
+     "de": "züchten",
+     "en": "to breed (animals, plants); to grow (cells, cultures)",
+     "pos": "verb",
+     "ex": "Im Labor werden Hautzellen für Brandopfer gezüchtet.",
+     "ex_en": "Skin cells for burn victims are grown in the lab.",
+     "forms": "züchtet, züchtete, hat gezüchtet",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-mathe-all",
+   "title": "Mathematik und Weltall",
+   "title_en": "Mathematics and space",
+   "words": [
+    {
+     "de": "die Gleichung",
+     "en": "equation",
+     "pos": "noun",
+     "ex": "Die Schüler sollen eine Gleichung mit zwei Unbekannten lösen.",
+     "ex_en": "The pupils are to solve an equation with two unknowns.",
+     "plural": "die Gleichungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Wahrscheinlichkeit",
+     "en": "probability, likelihood",
+     "pos": "noun",
+     "ex": "Die Wahrscheinlichkeit eines Treffers liegt bei fünf Prozent.",
+     "ex_en": "The probability of a hit is five per cent.",
+     "plural": "die Wahrscheinlichkeiten",
+     "use": "produce"
+    },
+    {
+     "de": "die Ableitung",
+     "en": "(mathematics) derivative; (linguistics) a derived word",
+     "pos": "noun",
+     "ex": "Die Ableitung dieser Funktion ist eine Gerade.",
+     "ex_en": "The derivative of this function is a straight line.",
+     "plural": "die Ableitungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Primzahl",
+     "en": "prime number",
+     "pos": "noun",
+     "ex": "Die Verschlüsselung beruht auf sehr großen Primzahlen.",
+     "ex_en": "The encryption is based on very large prime numbers.",
+     "plural": "die Primzahlen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Potenz",
+     "en": "(maths) power of a number; also potency",
+     "pos": "noun",
+     "ex": "Zehn hoch drei ist die dritte Potenz von zehn.",
+     "ex_en": "Ten to the power of three is the third power of ten.",
+     "plural": "die Potenzen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Standardabweichung",
+     "en": "standard deviation",
+     "pos": "noun",
+     "ex": "Die Standardabweichung gibt an, wie stark die Werte um den Mittelwert streuen.",
+     "ex_en": "The standard deviation indicates how widely the values are spread around the mean.",
+     "plural": "die Standardabweichungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Prognose",
+     "en": "prognosis, forecast",
+     "pos": "noun",
+     "ex": "Die Prognosen für das nächste Jahr wurden nach unten korrigiert.",
+     "ex_en": "The forecasts for next year were revised downwards.",
+     "plural": "die Prognosen",
+     "use": "produce"
+    },
+    {
+     "de": "die Berechnung",
+     "en": "calculation",
+     "pos": "noun",
+     "ex": "Nach ihren Berechnungen reicht das Budget nur bis Mai.",
+     "ex_en": "According to her calculations the budget will only last until May.",
+     "plural": "die Berechnungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Unbekannte",
+     "en": "(maths and figurative) unknown factor (adjective endings)",
+     "pos": "noun",
+     "ex": "Die größte Unbekannte in der Rechnung bleibt der Ölpreis.",
+     "ex_en": "The biggest unknown factor in the calculation remains the oil price.",
+     "plural": "die Unbekannten",
+     "use": "recognise"
+    },
+    {
+     "de": "das Koordinatensystem",
+     "en": "coordinate system, x-y axes for plotting points",
+     "pos": "noun",
+     "ex": "Tragen Sie die Werte in das Koordinatensystem ein.",
+     "ex_en": "Enter the values in the coordinate system.",
+     "plural": "die Koordinatensysteme",
+     "use": "recognise"
+    },
+    {
+     "de": "die Rechenleistung",
+     "en": "computing power",
+     "pos": "noun",
+     "ex": "Das Training solcher Modelle erfordert eine enorme Rechenleistung.",
+     "ex_en": "Training such models requires enormous computing power.",
+     "plural": "die Rechenleistungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Informatik",
+     "en": "computer science",
+     "pos": "noun",
+     "ex": "An der Fakultät für Informatik sind Frauen noch immer in der Minderheit.",
+     "ex_en": "In the computer science faculty women are still in the minority.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "exponentiell",
+     "en": "exponential",
+     "pos": "adj",
+     "ex": "Die Zahl der Fälle stieg zunächst exponentiell.",
+     "ex_en": "The number of cases at first rose exponentially.",
+     "use": "recognise"
+    },
+    {
+     "de": "linear",
+     "en": "linear",
+     "pos": "adj",
+     "ex": "Die Entwicklung verlief keineswegs linear.",
+     "ex_en": "The development was by no means linear.",
+     "use": "recognise"
+    },
+    {
+     "de": "proportional",
+     "en": "proportional (zu + Dat.)",
+     "pos": "adj",
+     "ex": "Der Druck steigt proportional zur Temperatur.",
+     "ex_en": "The pressure rises in proportion to the temperature.",
+     "use": "produce"
+    },
+    {
+     "de": "hochrechnen",
+     "en": "to extrapolate from partial data; separable",
+     "pos": "verb",
+     "ex": "Auf das ganze Jahr hochgerechnet ergibt das einen Verlust von zwei Millionen.",
+     "ex_en": "Extrapolated to the whole year this makes a loss of two million.",
+     "forms": "rechnet hoch, rechnete hoch, hat hochgerechnet",
+     "use": "recognise"
+    },
+    {
+     "de": "das Weltall",
+     "en": "outer space, the universe",
+     "pos": "noun",
+     "ex": "Das Teleskop liefert Bilder aus den Tiefen des Weltalls.",
+     "ex_en": "The telescope supplies images from the depths of outer space.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Urknall",
+     "en": "Big Bang",
+     "pos": "noun",
+     "ex": "Das Universum entstand nach heutigem Wissen vor rund 13,8 Milliarden Jahren im Urknall.",
+     "ex_en": "According to present knowledge, the universe came into being in the Big Bang around 13.8 billion years ago.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Schwarze Loch",
+     "en": "black hole",
+     "pos": "noun",
+     "ex": "Im Zentrum unserer Galaxie befindet sich ein riesiges Schwarzes Loch.",
+     "ex_en": "At the centre of our galaxy there is a huge black hole.",
+     "plural": "die Schwarzen Löcher",
+     "use": "produce"
+    },
+    {
+     "de": "der Himmelskörper",
+     "en": "heavenly body such as a star or planet",
+     "pos": "noun",
+     "ex": "Der Himmelskörper wurde erst vor wenigen Jahren entdeckt.",
+     "ex_en": "The heavenly body was only discovered a few years ago.",
+     "plural": "die Himmelskörper",
+     "use": "recognise"
+    },
+    {
+     "de": "die Umlaufbahn",
+     "en": "orbit",
+     "pos": "noun",
+     "ex": "Der Satellit wurde erfolgreich in seine Umlaufbahn gebracht.",
+     "ex_en": "The satellite was successfully placed in orbit.",
+     "plural": "die Umlaufbahnen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Lichtjahr",
+     "en": "light year",
+     "pos": "noun",
+     "ex": "Der nächste Stern ist gut vier Lichtjahre entfernt.",
+     "ex_en": "The nearest star is a good four light years away.",
+     "plural": "die Lichtjahre",
+     "use": "recognise"
+    },
+    {
+     "de": "die Raumsonde",
+     "en": "unmanned spacecraft sent to explore",
+     "pos": "noun",
+     "ex": "Die Raumsonde hat das Sonnensystem längst verlassen.",
+     "ex_en": "The unmanned spacecraft has long since left the solar system.",
+     "plural": "die Raumsonden",
+     "use": "recognise"
+    },
+    {
+     "de": "die Erdkruste",
+     "en": "the Earth's crust",
+     "pos": "noun",
+     "ex": "Erdbeben entstehen durch Spannungen in der Erdkruste.",
+     "ex_en": "Earthquakes arise from tensions in the Earth's crust.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Geologie",
+     "en": "geology",
+     "pos": "noun",
+     "ex": "Für die Standortsuche sind Kenntnisse der Geologie unverzichtbar.",
+     "ex_en": "Knowledge of geology is indispensable in the search for a site.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-geisteswissenschaft",
+   "title": "Geistes- und Sozialwissenschaften",
+   "title_en": "Humanities and social sciences",
+   "words": [
+    {
+     "de": "die Geisteswissenschaft",
+     "en": "the humanities as a branch of learning (usually plural; history, philosophy, literature)",
+     "pos": "noun",
+     "ex": "Die Geisteswissenschaften müssen ihren Nutzen heute oft besonders rechtfertigen.",
+     "ex_en": "Today the humanities often have to justify their usefulness in particular.",
+     "plural": "die Geisteswissenschaften",
+     "use": "produce"
+    },
+    {
+     "de": "die Naturwissenschaft",
+     "en": "natural science (physics, chemistry, biology)",
+     "pos": "noun",
+     "ex": "Mädchen entscheiden sich noch immer seltener für Naturwissenschaften.",
+     "ex_en": "Girls still less often choose natural sciences.",
+     "plural": "die Naturwissenschaften",
+     "use": "produce"
+    },
+    {
+     "de": "die Sozialwissenschaft",
+     "en": "social science (usually plural)",
+     "pos": "noun",
+     "ex": "Die Sozialwissenschaften arbeiten häufig mit Umfragedaten.",
+     "ex_en": "The social sciences often work with survey data.",
+     "plural": "die Sozialwissenschaften",
+     "use": "produce"
+    },
+    {
+     "de": "die Soziologie",
+     "en": "sociology",
+     "pos": "noun",
+     "ex": "Die Soziologie fragt danach, wie gesellschaftliche Ungleichheit entsteht.",
+     "ex_en": "Sociology asks how social inequality arises.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Philologie",
+     "en": "philology",
+     "pos": "noun",
+     "ex": "Die klassische Philologie beschäftigt sich mit griechischen und lateinischen Texten.",
+     "ex_en": "Classical philology deals with Greek and Latin texts.",
+     "plural": "die Philologien",
+     "use": "recognise"
+    },
+    {
+     "de": "die Linguistik",
+     "en": "linguistics",
+     "pos": "noun",
+     "ex": "In der Linguistik unterscheidet man zwischen Sprachsystem und Sprachgebrauch.",
+     "ex_en": "In linguistics a distinction is made between language system and language use.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Literaturwissenschaft",
+     "en": "academic study of literature",
+     "pos": "noun",
+     "ex": "Die Literaturwissenschaft interessiert sich auch für die Lesegewohnheiten früherer Zeiten.",
+     "ex_en": "The academic study of literature is also interested in the reading habits of earlier times.",
+     "plural": "die Literaturwissenschaften",
+     "use": "recognise"
+    },
+    {
+     "de": "die Germanistik",
+     "en": "German studies",
+     "pos": "noun",
+     "ex": "Sie studierte Germanistik und Geschichte auf Lehramt.",
+     "ex_en": "She studied German and history to become a teacher.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Hermeneutik",
+     "en": "hermeneutics",
+     "pos": "noun",
+     "ex": "Die Hermeneutik fragt, wie wir Texte aus fremden Zeiten verstehen können.",
+     "ex_en": "Hermeneutics asks how we can understand texts from other eras.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Archäologie",
+     "en": "archaeology",
+     "pos": "noun",
+     "ex": "Die Archäologie hat unser Bild von den Römern in Germanien stark verändert.",
+     "ex_en": "Archaeology has greatly changed our picture of the Romans in Germania.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Ethnologie",
+     "en": "ethnology",
+     "pos": "noun",
+     "ex": "Die Ethnologie untersucht Kulturen meist durch lange Aufenthalte vor Ort.",
+     "ex_en": "Ethnology usually studies cultures through long stays on the spot.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Feldforschung",
+     "en": "field research",
+     "pos": "noun",
+     "ex": "Für ihre Feldforschung lebte sie zwei Jahre in einem Dorf in Bolivien.",
+     "ex_en": "For her fieldwork she lived for two years in a village in Bolivia.",
+     "plural": "die Feldforschungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Diskurs",
+     "en": "discourse",
+     "pos": "noun",
+     "ex": "Der Begriff prägt seit Jahren den politischen Diskurs.",
+     "ex_en": "The term has shaped political discourse for years.",
+     "plural": "die Diskurse",
+     "use": "recognise"
+    },
+    {
+     "de": "die Erziehungswissenschaft",
+     "en": "academic study of education and upbringing",
+     "pos": "noun",
+     "ex": "Sie forscht in der Erziehungswissenschaft zu Lernmotivation.",
+     "ex_en": "She carries out research in education studies on motivation for learning.",
+     "plural": "die Erziehungswissenschaften",
+     "use": "recognise"
+    },
+    {
+     "de": "die Erkenntnistheorie",
+     "en": "branch of philosophy concerned with what we can know",
+     "pos": "noun",
+     "ex": "Kant gehört zu den wichtigsten Vertretern der Erkenntnistheorie.",
+     "ex_en": "Kant is one of the most important representatives of epistemology.",
+     "plural": "die Erkenntnistheorien",
+     "use": "recognise"
+    },
+    {
+     "de": "die Quellenkritik",
+     "en": "critical testing of sources for reliability",
+     "pos": "noun",
+     "ex": "Ohne Quellenkritik lässt sich kein historisches Dokument seriös auswerten.",
+     "ex_en": "No historical document can be seriously analysed without source criticism.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Kanon",
+     "en": "canon; (music) round",
+     "pos": "noun",
+     "ex": "Lange bestand der literarische Kanon fast nur aus Werken von Männern.",
+     "ex_en": "For a long time the literary canon consisted almost only of works by men.",
+     "plural": "die Kanons",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ideologie",
+     "en": "ideology",
+     "pos": "noun",
+     "ex": "Die Geschichtsschreibung stand damals im Dienst der herrschenden Ideologie.",
+     "ex_en": "Historiography at that time served the ruling ideology.",
+     "plural": "die Ideologien",
+     "use": "produce"
+    },
+    {
+     "de": "die Semantik",
+     "en": "semantics",
+     "pos": "noun",
+     "ex": "Die Semantik untersucht, wie Bedeutung in der Sprache entsteht.",
+     "ex_en": "Semantics examines how meaning arises in language.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Deutung",
+     "en": "interpretation of meaning (a text, a dream, an event)",
+     "pos": "noun",
+     "ex": "Für diese Stelle im Gedicht gibt es verschiedene Deutungen.",
+     "ex_en": "There are various interpretations of this passage in the poem.",
+     "plural": "die Deutungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Auslegung",
+     "en": "interpretation of a text, especially legal or religious",
+     "pos": "noun",
+     "ex": "Über die Auslegung des Gesetzes streiten die Juristen noch immer.",
+     "ex_en": "The lawyers are still arguing about the interpretation of the law.",
+     "plural": "die Auslegungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Kontext",
+     "en": "context",
+     "pos": "noun",
+     "ex": "Aus dem Kontext gerissen, klingt das Zitat viel radikaler.",
+     "ex_en": "Taken out of context, the quotation sounds much more radical.",
+     "plural": "die Kontexte",
+     "use": "produce"
+    },
+    {
+     "de": "die Weltanschauung",
+     "en": "overall philosophy of life and world view",
+     "pos": "noun",
+     "ex": "Niemand darf wegen seiner Weltanschauung benachteiligt werden.",
+     "ex_en": "No one may be discriminated against because of their world view.",
+     "plural": "die Weltanschauungen",
+     "use": "recognise"
+    },
+    {
+     "de": "auslegen",
+     "en": "to interpret (a text, a law); also to lay out; separable",
+     "pos": "verb",
+     "ex": "Das Gericht legte die Vorschrift sehr eng aus.",
+     "ex_en": "The court interpreted the regulation very narrowly.",
+     "forms": "legt aus, legte aus, hat ausgelegt",
+     "use": "recognise"
+    },
+    {
+     "de": "deuten",
+     "en": "to interpret, to explain the meaning of; auf + Akk.: to point to",
+     "pos": "verb",
+     "ex": "Die Forscher deuten die Zeichnungen als religiöse Symbole.",
+     "ex_en": "The researchers interpret the drawings as religious symbols.",
+     "forms": "deutet, deutete, hat gedeutet",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-forschungsethik",
+   "title": "Wissenschaft, Ethik und Öffentlichkeit",
+   "title_en": "Science, ethics and the public",
+   "words": [
+    {
+     "de": "die Forschungsethik",
+     "en": "research ethics",
+     "pos": "noun",
+     "ex": "Die Forschungsethik verlangt die informierte Zustimmung aller Beteiligten.",
+     "ex_en": "Research ethics requires the informed consent of all those involved.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Ethikkommission",
+     "en": "ethics committee",
+     "pos": "noun",
+     "ex": "Bevor die Studie beginnt, muss die Ethikkommission zustimmen.",
+     "ex_en": "Before the study begins, the ethics committee must agree.",
+     "plural": "die Ethikkommissionen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fälschung",
+     "en": "forgery, falsification",
+     "pos": "noun",
+     "ex": "Die Daten der Studie erwiesen sich als Fälschung.",
+     "ex_en": "The study's data turned out to be falsified.",
+     "plural": "die Fälschungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Wissenschaftsbetrug",
+     "en": "research fraud",
+     "pos": "noun",
+     "ex": "Die Affäre gilt als einer der größten Fälle von Wissenschaftsbetrug.",
+     "ex_en": "The affair is considered one of the biggest cases of research fraud.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Datenmanipulation",
+     "en": "data manipulation",
+     "pos": "noun",
+     "ex": "Der Verdacht der Datenmanipulation konnte nicht ausgeräumt werden.",
+     "ex_en": "The suspicion of data manipulation could not be dispelled.",
+     "plural": "die Datenmanipulationen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Wissenschaftsfreiheit",
+     "en": "academic freedom (a constitutional right in Germany)",
+     "pos": "noun",
+     "ex": "Die Wissenschaftsfreiheit ist im Grundgesetz verankert.",
+     "ex_en": "Academic freedom is enshrined in the Basic Law.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Technikfolgenabschätzung",
+     "en": "assessment of the social effects of technology",
+     "pos": "noun",
+     "ex": "Die Technikfolgenabschätzung soll Risiken erkennen, bevor sie eintreten.",
+     "ex_en": "Technology assessment is meant to detect risks before they occur.",
+     "plural": "die Technikfolgenabschätzungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Wissenstransfer",
+     "en": "knowledge transfer",
+     "pos": "noun",
+     "ex": "Der Wissenstransfer zwischen Hochschulen und Unternehmen soll verbessert werden.",
+     "ex_en": "Knowledge transfer between universities and companies is to be improved.",
+     "plural": "die Wissenstransfers",
+     "use": "recognise"
+    },
+    {
+     "de": "die Innovation",
+     "en": "innovation",
+     "pos": "noun",
+     "ex": "Der Mittelstand gilt als Motor technischer Innovationen.",
+     "ex_en": "Medium-sized companies are regarded as the driving force of technical innovation.",
+     "plural": "die Innovationen",
+     "use": "produce"
+    },
+    {
+     "de": "der Nobelpreis",
+     "en": "Nobel Prize",
+     "pos": "noun",
+     "ex": "Für diese Entdeckung erhielt sie 2023 den Nobelpreis für Medizin.",
+     "ex_en": "She received the Nobel Prize in Medicine for this discovery in 2023.",
+     "plural": "die Nobelpreise",
+     "use": "produce"
+    },
+    {
+     "de": "der Preisträger",
+     "en": "prize winner",
+     "pos": "noun",
+     "ex": "Die diesjährigen Preisträger werden im Oktober bekannt gegeben.",
+     "ex_en": "This year's prize winners will be announced in October.",
+     "plural": "die Preisträger",
+     "use": "produce"
+    },
+    {
+     "de": "die Wissenschaftsskepsis",
+     "en": "scepticism about science",
+     "pos": "noun",
+     "ex": "In der Pandemie nahm die Wissenschaftsskepsis in manchen Gruppen deutlich zu.",
+     "ex_en": "During the pandemic, scepticism about science increased markedly in some groups.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Pseudowissenschaft",
+     "en": "pseudoscience",
+     "pos": "noun",
+     "ex": "Astrologie wird heute allgemein als Pseudowissenschaft eingestuft.",
+     "ex_en": "Astrology is today generally classified as pseudoscience.",
+     "plural": "die Pseudowissenschaften",
+     "use": "recognise"
+    },
+    {
+     "de": "die Nachvollziehbarkeit",
+     "en": "whether others can follow and check how a result was reached",
+     "pos": "noun",
+     "ex": "Die Nachvollziehbarkeit der Ergebnisse setzt offene Daten voraus.",
+     "ex_en": "Traceability of the results requires open data.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Fehlverhalten",
+     "en": "misconduct (Plural is not used)",
+     "pos": "noun",
+     "ex": "Die Kommission untersucht Vorwürfe wissenschaftlichen Fehlverhaltens.",
+     "ex_en": "The commission investigates accusations of scientific misconduct.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Anonymisierung",
+     "en": "anonymisation",
+     "pos": "noun",
+     "ex": "Vor der Veröffentlichung ist eine vollständige Anonymisierung der Daten nötig.",
+     "ex_en": "Before publication the data must be fully anonymised.",
+     "plural": "die Anonymisierungen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Vorsorgeprinzip",
+     "en": "principle of acting against possible harm despite uncertainty",
+     "pos": "noun",
+     "ex": "Nach dem Vorsorgeprinzip darf der Stoff vorerst nicht verwendet werden.",
+     "ex_en": "According to the precautionary principle the substance may not be used for the time being.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ausgründung",
+     "en": "company spun off from a university or firm",
+     "pos": "noun",
+     "ex": "Viele Ausgründungen der Hochschule entwickeln medizinische Geräte.",
+     "ex_en": "Many of the university's spin-off companies develop medical devices.",
+     "plural": "die Ausgründungen",
+     "use": "recognise"
+    },
+    {
+     "de": "patentieren",
+     "en": "to patent",
+     "pos": "verb",
+     "ex": "Das Unternehmen ließ das Verfahren sofort patentieren.",
+     "ex_en": "The company immediately had the process patented.",
+     "forms": "patentiert, patentierte, hat patentiert",
+     "use": "recognise"
+    },
+    {
+     "de": "fälschen",
+     "en": "to forge, to falsify",
+     "pos": "verb",
+     "ex": "Sie soll Messergebnisse in mehreren Studien gefälscht haben.",
+     "ex_en": "She is alleged to have falsified measurement results in several studies.",
+     "forms": "fälscht, fälschte, hat gefälscht",
+     "use": "produce"
+    },
+    {
+     "de": "anonymisieren",
+     "en": "to anonymise",
+     "pos": "verb",
+     "ex": "Alle Antworten wurden vor der Auswertung anonymisiert.",
+     "ex_en": "All responses were anonymised before the analysis.",
+     "forms": "anonymisiert, anonymisierte, hat anonymisiert",
+     "use": "recognise"
+    },
+    {
+     "de": "einwilligen in + Akk.",
+     "en": "to give consent to (formal); separable",
+     "pos": "verb",
+     "ex": "Die Teilnehmer müssen in die Verwendung ihrer Daten einwilligen.",
+     "ex_en": "Participants must consent to the use of their data.",
+     "forms": "willigt ein, willigte ein, hat eingewilligt",
+     "use": "recognise"
+    },
+    {
+     "de": "ethisch",
+     "en": "ethical",
+     "pos": "adj",
+     "ex": "Diese Versuche sind ethisch nicht vertretbar.",
+     "ex_en": "These experiments are not ethically justifiable.",
+     "use": "produce"
+    },
+    {
+     "de": "fragwürdig",
+     "en": "dubious, ethically or logically suspect",
+     "pos": "adj",
+     "ex": "Die Methoden des Instituts gelten als äußerst fragwürdig.",
+     "ex_en": "The institute's methods are considered extremely dubious.",
+     "use": "produce"
+    },
+    {
+     "de": "unlauter",
+     "en": "dishonest, unfair (of methods, competition; formal)",
+     "pos": "adj",
+     "ex": "Solche unlauteren Mittel schaden dem Ruf der gesamten Fachrichtung.",
+     "ex_en": "Such dishonest methods damage the reputation of the entire discipline.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-bildungssystem",
+   "title": "Das Bildungssystem",
+   "title_en": "The education system",
+   "words": [
+    {
+     "de": "die Bildungspolitik",
+     "en": "policy on schools and education",
+     "pos": "noun",
+     "ex": "In Deutschland ist die Bildungspolitik weitgehend Sache der Länder.",
+     "ex_en": "In Germany education policy is largely a matter for the federal states.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Förderschule",
+     "en": "school for children with special educational needs",
+     "pos": "noun",
+     "ex": "Immer weniger Kinder besuchen eine Förderschule.",
+     "ex_en": "Fewer and fewer children attend a special needs school.",
+     "plural": "die Förderschulen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Kultusministerium",
+     "en": "ministry of education of a German federal state",
+     "pos": "noun",
+     "ex": "Das Kultusministerium hat die Abiturtermine geändert.",
+     "ex_en": "The state ministry of education has changed the Abitur dates.",
+     "plural": "die Kultusministerien",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kultusministerkonferenz",
+     "en": "conference of German state education ministers (KMK)",
+     "pos": "noun",
+     "ex": "Die Kultusministerkonferenz soll einheitliche Standards festlegen.",
+     "ex_en": "The Standing Conference of education ministers is to set uniform standards.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Schulabbrecher",
+     "en": "person who leaves school without qualifications",
+     "pos": "noun",
+     "ex": "Die Zahl der Schulabbrecher ist zuletzt wieder gestiegen.",
+     "ex_en": "The number of people leaving school without qualifications has recently risen again.",
+     "plural": "die Schulabbrecher",
+     "use": "produce"
+    },
+    {
+     "de": "die Frühförderung",
+     "en": "early-years support for children",
+     "pos": "noun",
+     "ex": "Sprachliche Frühförderung kann spätere Nachteile ausgleichen.",
+     "ex_en": "Early language support can compensate for later disadvantages.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Erwachsenenbildung",
+     "en": "education for adults outside the first school or degree path",
+     "pos": "noun",
+     "ex": "Volkshochschulen spielen in der Erwachsenenbildung eine zentrale Rolle.",
+     "ex_en": "Adult education centres play a central role in adult education.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der zweite Bildungsweg",
+     "en": "route to qualifications as an adult, after work or an interrupted school career",
+     "pos": "phrase",
+     "ex": "Auf dem zweiten Bildungsweg holte er mit 28 das Abitur nach.",
+     "ex_en": "Via the second-chance route he caught up on his Abitur at 28.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Bildungsniveau",
+     "en": "level of education",
+     "pos": "noun",
+     "ex": "Das Bildungsniveau der Eltern hat großen Einfluss auf den Schulerfolg.",
+     "ex_en": "The parents' level of education has a great influence on success at school.",
+     "plural": "die Bildungsniveaus",
+     "use": "produce"
+    },
+    {
+     "de": "die Kindertagesstätte",
+     "en": "day-care centre for young children (short: die Kita)",
+     "pos": "noun",
+     "ex": "Die Stadt will zwei neue Kindertagesstätten bauen.",
+     "ex_en": "The town wants to build two new day-care centres.",
+     "plural": "die Kindertagesstätten",
+     "use": "produce"
+    },
+    {
+     "de": "die Hauptschule",
+     "en": "lower-track secondary school ending after year 9 or 10",
+     "pos": "noun",
+     "ex": "In vielen Bundesländern wurde die Hauptschule abgeschafft.",
+     "ex_en": "In many federal states the Hauptschule has been abolished.",
+     "plural": "die Hauptschulen",
+     "use": "produce"
+    },
+    {
+     "de": "die duale Ausbildung",
+     "en": "dual vocational training (company and college)",
+     "pos": "phrase",
+     "ex": "Die duale Ausbildung gilt im Ausland oft als Vorbild.",
+     "ex_en": "The dual vocational training system is often seen as a model abroad.",
+     "use": "produce"
+    },
+    {
+     "de": "die Volkshochschule",
+     "en": "public adult education centre",
+     "pos": "noun",
+     "ex": "An der Volkshochschule kann man auch Prüfungen ablegen.",
+     "ex_en": "You can also take exams at the adult education centre.",
+     "plural": "die Volkshochschulen",
+     "use": "produce"
+    },
+    {
+     "de": "das lebenslange Lernen",
+     "en": "continuing to acquire knowledge throughout life",
+     "pos": "phrase",
+     "ex": "Das lebenslange Lernen ist in vielen Berufen längst Normalität.",
+     "ex_en": "Lifelong learning has long been normal in many professions.",
+     "use": "produce"
+    },
+    {
+     "de": "der Bildungsaufstieg",
+     "en": "achieving a higher level of education than one's parents",
+     "pos": "noun",
+     "ex": "Das Stipendium soll Kindern aus Arbeiterfamilien den Bildungsaufstieg erleichtern.",
+     "ex_en": "The scholarship is to help children from working-class families reach a higher level of education.",
+     "plural": "die Bildungsaufstiege",
+     "use": "recognise"
+    },
+    {
+     "de": "der Bildungsauftrag",
+     "en": "the mandate of schools or broadcasters to educate",
+     "pos": "noun",
+     "ex": "Auch der öffentlich-rechtliche Rundfunk hat einen Bildungsauftrag.",
+     "ex_en": "Public broadcasting too has a mandate to educate.",
+     "plural": "die Bildungsaufträge",
+     "use": "recognise"
+    },
+    {
+     "de": "das Schulwesen",
+     "en": "school system as an institution",
+     "pos": "noun",
+     "ex": "Das Schulwesen ist in Deutschland föderal organisiert.",
+     "ex_en": "The school system in Germany is organised on a federal basis.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Privatschule",
+     "en": "private school",
+     "pos": "noun",
+     "ex": "Immer mehr Eltern schicken ihre Kinder auf eine Privatschule.",
+     "ex_en": "More and more parents are sending their children to a private school.",
+     "plural": "die Privatschulen",
+     "use": "produce"
+    },
+    {
+     "de": "die Einschulung",
+     "en": "starting primary school, school enrolment",
+     "pos": "noun",
+     "ex": "Zur Einschulung bekommen die Kinder in Deutschland eine Schultüte.",
+     "ex_en": "In Germany children get a cone of sweets when they start school.",
+     "plural": "die Einschulungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Elternbeirat",
+     "en": "elected parents' council at a school",
+     "pos": "noun",
+     "ex": "Der Elternbeirat hat sich beim Schulamt über den Unterrichtsausfall beschwert.",
+     "ex_en": "The parents' council complained to the education authority about lessons being cancelled.",
+     "plural": "die Elternbeiräte",
+     "use": "recognise"
+    },
+    {
+     "de": "die Durchlässigkeit",
+     "en": "possibility of moving between school tracks or social levels",
+     "pos": "noun",
+     "ex": "Die Durchlässigkeit zwischen den Schulformen ist in der Praxis gering.",
+     "ex_en": "In practice there is little permeability between the school types.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Bildungsausgaben (Pl.)",
+     "en": "public spending on education",
+     "pos": "noun",
+     "ex": "Die Bildungsausgaben liegen unter dem OECD-Durchschnitt.",
+     "ex_en": "Spending on education is below the OECD average.",
+     "plural": "–",
+     "use": "recognise"
+    },
+    {
+     "de": "schulpflichtig",
+     "en": "of an age at which school attendance is legally required",
+     "pos": "adj",
+     "ex": "Das Kind wird im nächsten Jahr schulpflichtig.",
+     "ex_en": "The child will reach the age of required school attendance next year.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Bildungshintergrund",
+     "en": "the education of someone's family or their own schooling, as a factor in their chances",
+     "pos": "noun",
+     "ex": "Der Bildungshintergrund der Familie prägt die Schullaufbahn oft stärker als die Begabung.",
+     "ex_en": "A family's educational background often shapes a school career more than talent does.",
+     "plural": "die Bildungshintergründe",
+     "use": "produce"
+    },
+    {
+     "de": "die Erziehungsberechtigten (Pl.)",
+     "en": "legal guardians of a child (official term)",
+     "pos": "noun",
+     "ex": "Die Einverständniserklärung muss von den Erziehungsberechtigten unterschrieben werden.",
+     "ex_en": "The consent form must be signed by the legal guardians.",
+     "plural": "–",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-1-paedagogik",
+   "title": "Lehren und Lernen",
+   "title_en": "Teaching and learning",
+   "words": [
+    {
+     "de": "die Didaktik",
+     "en": "didactics",
+     "pos": "noun",
+     "ex": "In der Didaktik geht es darum, wie man Inhalte verständlich vermittelt.",
+     "ex_en": "Didactics is about how content can be taught comprehensibly.",
+     "plural": "die Didaktiken",
+     "use": "recognise"
+    },
+    {
+     "de": "die Pädagogik",
+     "en": "pedagogy",
+     "pos": "noun",
+     "ex": "Die moderne Pädagogik setzt auf selbstständiges Lernen.",
+     "ex_en": "Modern pedagogy relies on independent learning.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Lernziel",
+     "en": "what learners are meant to achieve (in a lesson or course)",
+     "pos": "noun",
+     "ex": "Am Anfang jeder Einheit werden die Lernziele formuliert.",
+     "ex_en": "At the beginning of each unit the learning aims are set out.",
+     "plural": "die Lernziele",
+     "use": "produce"
+    },
+    {
+     "de": "der Lernerfolg",
+     "en": "learning outcome, success in acquiring knowledge",
+     "pos": "noun",
+     "ex": "Der Lernerfolg hängt stark von der Motivation ab.",
+     "ex_en": "Success in learning depends greatly on motivation.",
+     "plural": "die Lernerfolge",
+     "use": "produce"
+    },
+    {
+     "de": "die Benotung",
+     "en": "marking, the giving of grades",
+     "pos": "noun",
+     "ex": "Viele Schulen verzichten in den ersten Jahren auf eine Benotung.",
+     "ex_en": "Many schools do without giving grades in the first years.",
+     "plural": "die Benotungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Frontalunterricht",
+     "en": "traditional teacher-centred class teaching",
+     "pos": "noun",
+     "ex": "Reiner Frontalunterricht gilt heute als überholt.",
+     "ex_en": "Purely frontal teaching is now considered outdated.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Referendariat",
+     "en": "practical teacher or law training period after university",
+     "pos": "noun",
+     "ex": "Nach dem Studium folgt ein anderthalbjähriges Referendariat an einer Schule.",
+     "ex_en": "After university comes eighteen months of practical teacher training at a school.",
+     "plural": "die Referendariate",
+     "use": "recognise"
+    },
+    {
+     "de": "die Hochbegabung",
+     "en": "exceptional intellectual talent",
+     "pos": "noun",
+     "ex": "Eine Hochbegabung wird bei Kindern oft erst spät erkannt.",
+     "ex_en": "Giftedness in children is often only recognised late.",
+     "plural": "die Hochbegabungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Legasthenie",
+     "en": "dyslexia",
+     "pos": "noun",
+     "ex": "Kinder mit Legasthenie haben Anspruch auf einen Nachteilsausgleich.",
+     "ex_en": "Children with dyslexia have a right to compensation for disadvantages.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Schlüsselkompetenz",
+     "en": "core transferable skill such as teamwork or critical thinking",
+     "pos": "noun",
+     "ex": "Kritisches Denken zählt zu den Schlüsselkompetenzen des 21. Jahrhunderts.",
+     "ex_en": "Critical thinking is among the core skills of the 21st century.",
+     "plural": "die Schlüsselkompetenzen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Wissensvermittlung",
+     "en": "passing on knowledge, teaching",
+     "pos": "noun",
+     "ex": "Schule darf sich nicht auf reine Wissensvermittlung beschränken.",
+     "ex_en": "School must not limit itself to merely passing on knowledge.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Lernprozess",
+     "en": "process of learning",
+     "pos": "noun",
+     "ex": "Fehler sind ein notwendiger Teil des Lernprozesses.",
+     "ex_en": "Mistakes are a necessary part of the learning process.",
+     "plural": "die Lernprozesse",
+     "use": "produce"
+    },
+    {
+     "de": "die Lernschwäche",
+     "en": "learning difficulty",
+     "pos": "noun",
+     "ex": "Eine Lernschwäche sagt nichts über die Intelligenz eines Kindes aus.",
+     "ex_en": "A learning difficulty says nothing about a child's intelligence.",
+     "plural": "die Lernschwächen",
+     "use": "produce"
+    },
+    {
+     "de": "der Lehrstoff",
+     "en": "material to be covered in lessons",
+     "pos": "noun",
+     "ex": "Der Lehrstoff ist in vielen Fächern viel zu umfangreich.",
+     "ex_en": "The material to be covered is far too extensive in many subjects.",
+     "plural": "die Lehrstoffe",
+     "use": "recognise"
+    },
+    {
+     "de": "das Vorwissen",
+     "en": "prior knowledge",
+     "pos": "noun",
+     "ex": "Der Kurs setzt kein besonderes Vorwissen voraus.",
+     "ex_en": "The course does not assume any particular prior knowledge.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Selbstreflexion",
+     "en": "self-reflection",
+     "pos": "noun",
+     "ex": "Gute Lehrkräfte zeichnen sich auch durch die Fähigkeit zur Selbstreflexion aus.",
+     "ex_en": "Good teachers also stand out through the capacity for self-reflection.",
+     "plural": "die Selbstreflexionen",
+     "use": "produce"
+    },
+    {
+     "de": "die Überforderung",
+     "en": "being asked to do too much; excessive demands",
+     "pos": "noun",
+     "ex": "Hausaufgaben führen bei manchen Kindern zur Überforderung.",
+     "ex_en": "Homework leads to excessive demands on some children.",
+     "plural": "die Überforderungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Mündigkeit",
+     "en": "maturity, the capacity to think and decide for oneself (a key aim of education; legally: being of age)",
+     "pos": "noun",
+     "ex": "Ziel der Schule ist die Mündigkeit der Schülerinnen und Schüler.",
+     "ex_en": "The aim of school is for pupils to become mature, independent thinkers.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Anforderung",
+     "en": "demand, requirement (what a task or job requires)",
+     "pos": "noun",
+     "ex": "Die Anforderungen im Studium werden oft unterschätzt.",
+     "ex_en": "The demands of university study are often underestimated.",
+     "plural": "die Anforderungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Ansporn",
+     "en": "incentive, spur to greater effort",
+     "pos": "noun",
+     "ex": "Gute Noten sind für viele Schüler ein Ansporn.",
+     "ex_en": "Good marks are an incentive for many pupils.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "fächerübergreifend",
+     "en": "cutting across several school subjects",
+     "pos": "adj",
+     "ex": "Das Thema Klima eignet sich besonders für fächerübergreifenden Unterricht.",
+     "ex_en": "The topic of climate is particularly suited to teaching across subjects.",
+     "use": "recognise"
+    },
+    {
+     "de": "praxisnah",
+     "en": "closely related to real-world application",
+     "pos": "adj",
+     "ex": "Die Ausbildung ist sehr praxisnah angelegt.",
+     "ex_en": "The training is designed to be very closely related to practice.",
+     "use": "produce"
+    },
+    {
+     "de": "didaktisch",
+     "en": "didactic",
+     "pos": "adj",
+     "ex": "Das Lehrbuch ist didaktisch hervorragend aufgebaut.",
+     "ex_en": "The textbook is excellently structured didactically.",
+     "use": "recognise"
+    },
+    {
+     "de": "vermitteln",
+     "en": "to impart (knowledge, values); also to arrange, to mediate",
+     "pos": "verb",
+     "ex": "Die Schule soll nicht nur Wissen, sondern auch Werte vermitteln.",
+     "ex_en": "School should not only impart knowledge but also values.",
+     "forms": "vermittelt, vermittelte, hat vermittelt",
+     "use": "produce"
+    },
+    {
+     "de": "benoten",
+     "en": "to give a mark or grade to (a piece of work)",
+     "pos": "verb",
+     "ex": "Die Referate werden von zwei Lehrkräften benotet.",
+     "ex_en": "The presentations are marked by two teachers.",
+     "forms": "benotet, benotete, hat benotet",
+     "use": "produce"
+    },
+    {
+     "de": "überfordern",
+     "en": "to ask too much of someone (inseparable)",
+     "pos": "verb",
+     "ex": "Der neue Lehrplan überfordert viele Kinder in der Grundschule.",
+     "ex_en": "The new curriculum asks too much of many primary school children.",
+     "forms": "überfordert, überforderte, hat überfordert",
+     "use": "produce"
+    },
+    {
+     "de": "unterfordern",
+     "en": "to give someone too little challenge (inseparable)",
+     "pos": "verb",
+     "ex": "Hochbegabte fühlen sich im normalen Unterricht oft unterfordert.",
+     "ex_en": "Gifted pupils often feel under-challenged in normal lessons.",
+     "forms": "unterfordert, unterforderte, hat unterfordert",
+     "use": "recognise"
+    }
+   ]
+  }
+ ]
+}

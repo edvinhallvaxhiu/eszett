@@ -1,0 +1,58 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a2-11",
+ "title": "Eine grüne Woche im Büro",
+ "setting_en": "Your boss wants the team to plan a 'green week' at the office. Your colleague Emma is sceptical. Talk with her: describe what happens in the office now, suggest changes, answer her objections, and agree on two or three things you will both do.",
+ "role": "Emma, 32, your colleague, friendly but sceptical and a bit lazy about the idea ('Das bringt doch nichts', 'Das ist zu teuer'). Uses 'du'. Speaks clear A2 German; uses the passive now and then ('Hier wird viel Papier gedruckt') and the future. Slowly lets herself be convinced if the learner gives reasons.",
+ "opener": "Unser Chef möchte, dass wir eine grüne Woche im Büro planen. Ehrlich gesagt: Ich glaube, das bringt nicht viel. Was meinst du?",
+ "beats": [
+  {
+   "partner": "Says the boss wants a green week at the office, doubts it helps and asks what the learner thinks.",
+   "task": "Disagree politely: say too much paper gets printed here.",
+   "guide": "I think it's a good idea. Too much paper gets printed here.",
+   "model": "Ich finde die Idee gut. Bei uns wird zu viel Papier gedruckt."
+  },
+  {
+   "partner": "Admits that's true and asks what else is a problem in the office.",
+   "task": "Say the lights are never switched off in the evening.",
+   "guide": "And the lights are never switched off in the evening.",
+   "model": "Und abends wird das Licht nie ausgeschaltet."
+  },
+  {
+   "partner": "Shrugs and says that's not really their problem, the company pays for it.",
+   "task": "Give a reason with deshalb to switch the lights off.",
+   "guide": "But we use too much electricity, so we have to switch the lights off in the evening.",
+   "model": "Aber wir verbrauchen zu viel Strom, deshalb müssen wir abends das Licht ausschalten."
+  },
+  {
+   "partner": "Agrees about the lights and asks what else they could change.",
+   "task": "Suggest sorting the rubbish and ask Emma's opinion.",
+   "guide": "I suggest that we sort the rubbish. What do you think of that?",
+   "model": "Ich schlage vor, dass wir den Müll trennen. Was hältst du davon?"
+  },
+  {
+   "partner": "Objects that new bins cost money and that it's too expensive.",
+   "task": "Answer her objection with trotzdem.",
+   "guide": "Yes, new bins cost money, but it's still better for the environment.",
+   "model": "Ja, neue Mülleimer kosten Geld, trotzdem ist das besser für die Umwelt."
+  },
+  {
+   "partner": "Slowly comes round and asks what the learner will do themselves.",
+   "task": "Say what you will do yourself during the green week.",
+   "guide": "I'll cycle to the office and avoid plastic bags.",
+   "model": "Ich werde mit dem Rad ins Büro fahren und Plastiktüten vermeiden."
+  },
+  {
+   "partner": "Says that's a good idea and waits for a question back.",
+   "task": "Ask Emma what she will do.",
+   "guide": "And you? What will you do?",
+   "model": "Und du? Was wirst du machen?"
+  },
+  {
+   "partner": "Says she'll take her deposit bottles back and asks what they should tell the boss.",
+   "task": "Name the three steps you both agree on.",
+   "guide": "OK: we'll switch off the lights in the evening, print less and sort the rubbish.",
+   "model": "Gut, also: Wir werden abends das Licht ausschalten, weniger drucken und den Müll trennen."
+  }
+ ]
+}

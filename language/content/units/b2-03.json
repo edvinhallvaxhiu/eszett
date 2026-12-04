@@ -1,0 +1,1180 @@
+{
+ "id": "b2-03",
+ "level": "B2",
+ "title": "Gesellschaft und Zusammenleben",
+ "title_en": "Society and living together",
+ "can_do": [
+  "Understand reports and features about migration, generations and social cohesion",
+  "Recognise and use Konjunktiv I to report what others have said",
+  "Name sources and distance yourself from claims with laut, zufolge and sollen",
+  "Take part in a debate on a social issue, citing and responding to other people's views",
+  "Write a forum post arguing for or against a social policy proposal"
+ ],
+ "words": [
+  {
+   "de": "die Gesellschaft",
+   "en": "society",
+   "pos": "noun",
+   "plural": "die Gesellschaften",
+   "ex": "Wir leben in einer immer älter werdenden Gesellschaft.",
+   "ex_en": "We live in an increasingly ageing society."
+  },
+  {
+   "de": "der Zusammenhalt",
+   "en": "cohesion, solidarity",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Feste im Viertel stärken den Zusammenhalt.",
+   "ex_en": "Neighbourhood festivals strengthen cohesion."
+  },
+  {
+   "de": "das Zusammenleben",
+   "en": "living together, coexistence",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Für das Zusammenleben im Haus gibt es klare Regeln.",
+   "ex_en": "There are clear rules for living together in the building."
+  },
+  {
+   "de": "die Migration",
+   "en": "migration",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Migration hat Deutschland in den letzten Jahrzehnten stark geprägt.",
+   "ex_en": "Migration has shaped Germany strongly in recent decades."
+  },
+  {
+   "de": "die Zuwanderung",
+   "en": "immigration, influx of people (the usual word in politics)",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Ohne Zuwanderung würde die Bevölkerung schrumpfen.",
+   "ex_en": "Without immigration the population would shrink."
+  },
+  {
+   "de": "der Zuwanderer / die Zuwanderin",
+   "en": "immigrant",
+   "pos": "noun",
+   "plural": "die Zuwanderer / die Zuwanderinnen",
+   "ex": "Viele Zuwanderer arbeiten in der Pflege.",
+   "ex_en": "Many immigrants work in care."
+  },
+  {
+   "de": "der Geflüchtete / die Geflüchtete",
+   "en": "refugee (declined like an adjective: ein Geflüchteter)",
+   "pos": "noun",
+   "plural": "die Geflüchteten",
+   "ex": "Die Stadt hat 300 Geflüchtete aufgenommen.",
+   "ex_en": "The town has taken in 300 refugees."
+  },
+  {
+   "de": "der Migrationshintergrund",
+   "en": "migrant background",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Mehr als ein Viertel der Bevölkerung hat einen Migrationshintergrund.",
+   "ex_en": "More than a quarter of the population has a migrant background."
+  },
+  {
+   "de": "die Integration",
+   "en": "integration",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Sprache ist der Schlüssel zur Integration.",
+   "ex_en": "Language is the key to integration."
+  },
+  {
+   "de": "die Vielfalt",
+   "en": "diversity, variety",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Die kulturelle Vielfalt macht die Stadt lebendig.",
+   "ex_en": "Cultural diversity makes the city lively."
+  },
+  {
+   "de": "die Herkunft",
+   "en": "origin, background",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Die Herkunft darf bei der Wohnungssuche keine Rolle spielen.",
+   "ex_en": "Origin must play no role when looking for a flat."
+  },
+  {
+   "de": "die Generation",
+   "en": "generation",
+   "pos": "noun",
+   "plural": "die Generationen",
+   "ex": "In unserem Haus leben drei Generationen zusammen.",
+   "ex_en": "Three generations live together in our house."
+  },
+  {
+   "de": "der Generationenkonflikt",
+   "en": "generational conflict",
+   "pos": "noun",
+   "plural": "die Generationenkonflikte",
+   "ex": "Beim Thema Klimaschutz zeigt sich oft ein Generationenkonflikt.",
+   "ex_en": "A generational conflict often shows up on the topic of climate protection."
+  },
+  {
+   "de": "die Rente",
+   "en": "pension; retirement",
+   "pos": "noun",
+   "plural": "die Renten",
+   "ex": "Meine Oma ist seit zehn Jahren in Rente.",
+   "ex_en": "My grandma has been retired for ten years."
+  },
+  {
+   "de": "der Rentner / die Rentnerin",
+   "en": "pensioner, retiree",
+   "pos": "noun",
+   "plural": "die Rentner / die Rentnerinnen",
+   "ex": "Viele Rentner engagieren sich ehrenamtlich.",
+   "ex_en": "Many pensioners do voluntary work."
+  },
+  {
+   "de": "die Einsamkeit",
+   "en": "loneliness",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Einsamkeit betrifft nicht nur alte Menschen.",
+   "ex_en": "Loneliness doesn't only affect old people."
+  },
+  {
+   "de": "das Vorurteil",
+   "en": "prejudice",
+   "pos": "noun",
+   "plural": "die Vorurteile",
+   "ex": "Persönliche Begegnungen helfen, Vorurteile abzubauen.",
+   "ex_en": "Personal encounters help to break down prejudices."
+  },
+  {
+   "de": "die Diskriminierung",
+   "en": "discrimination",
+   "pos": "noun",
+   "plural": "die Diskriminierungen",
+   "ex": "Diskriminierung am Arbeitsplatz ist gesetzlich verboten.",
+   "ex_en": "Discrimination in the workplace is prohibited by law."
+  },
+  {
+   "de": "die Chancengleichheit",
+   "en": "equal opportunities",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Gute Schulen sind die Basis für Chancengleichheit.",
+   "ex_en": "Good schools are the basis for equal opportunities."
+  },
+  {
+   "de": "der Generationenvertrag",
+   "en": "intergenerational contract (the young pay for the pensions of the old)",
+   "pos": "noun",
+   "ex": "Der Generationenvertrag bedeutet: Die Jungen zahlen die Renten der Alten.",
+   "ex_en": "The intergenerational contract means the young pay the pensions of the old.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Willkommenskultur",
+   "en": "culture of welcoming newcomers",
+   "pos": "noun",
+   "ex": "Die Stadt will ihre Willkommenskultur stärken.",
+   "ex_en": "The city wants to strengthen its culture of welcoming newcomers.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Einwanderung",
+   "en": "immigration (moving to a country to settle there)",
+   "pos": "noun",
+   "ex": "Laut der Studie ist Einwanderung für den Arbeitsmarkt wichtig.",
+   "ex_en": "According to the study, immigration is important for the labour market.",
+   "plural": "die Einwanderungen"
+  },
+  {
+   "de": "die Benachteiligung",
+   "en": "discrimination, disadvantage",
+   "pos": "noun",
+   "ex": "Menschen mit ausländischem Namen erleben oft Benachteiligung bei der Wohnungssuche.",
+   "ex_en": "People with foreign names often experience discrimination when looking for a flat.",
+   "plural": "die Benachteiligungen"
+  },
+  {
+   "de": "der Befragte / die Befragte",
+   "en": "respondent, person surveyed (declined like an adjective)",
+   "pos": "noun",
+   "plural": "die Befragten",
+   "ex": "Zwei Drittel der Befragten fühlen sich in ihrer Stadt wohl.",
+   "ex_en": "Two thirds of those surveyed feel at home in their town."
+  },
+  {
+   "de": "die Staatsangehörigkeit",
+   "en": "nationality, citizenship",
+   "pos": "noun",
+   "plural": "die Staatsangehörigkeiten",
+   "ex": "Seit 2024 ist die doppelte Staatsangehörigkeit in Deutschland leichter möglich.",
+   "ex_en": "Since 2024 dual citizenship has been easier to obtain in Germany."
+  },
+  {
+   "de": "die Einbürgerung",
+   "en": "naturalisation",
+   "pos": "noun",
+   "plural": "die Einbürgerungen",
+   "ex": "Für die Einbürgerung braucht man unter anderem Deutschkenntnisse auf B1-Niveau.",
+   "ex_en": "Among other things you need German at B1 level for naturalisation."
+  },
+  {
+   "de": "die Teilhabe",
+   "en": "participation, inclusion",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Alle sollen gleiche Teilhabe am gesellschaftlichen Leben haben.",
+   "ex_en": "Everyone should have equal participation in social life."
+  },
+  {
+   "de": "das Mehrgenerationenhaus",
+   "en": "multigenerational house",
+   "pos": "noun",
+   "plural": "die Mehrgenerationenhäuser",
+   "ex": "Im Mehrgenerationenhaus helfen sich Jung und Alt gegenseitig.",
+   "ex_en": "In the multigenerational house young and old help each other."
+  },
+  {
+   "de": "die Spaltung",
+   "en": "division, split",
+   "pos": "noun",
+   "plural": "die Spaltungen",
+   "ex": "Viele warnen vor einer Spaltung der Gesellschaft.",
+   "ex_en": "Many warn of a division in society."
+  },
+  {
+   "de": "der Soziologe / die Soziologin",
+   "en": "sociologist (n-Deklination: den/dem/des Soziologen)",
+   "pos": "noun",
+   "plural": "die Soziologen / die Soziologinnen",
+   "ex": "Der Soziologe hält die Gesellschaft für weniger gespalten als oft behauptet.",
+   "ex_en": "The sociologist thinks society is less divided than is often claimed."
+  },
+  {
+   "de": "zusammenleben",
+   "en": "to live together; separable",
+   "pos": "verb",
+   "forms": "lebt zusammen, lebte zusammen, hat zusammengelebt",
+   "ex": "Menschen aus über 100 Nationen leben in Frankfurt zusammen.",
+   "ex_en": "People from over 100 nations live together in Frankfurt."
+  },
+  {
+   "de": "sich integrieren",
+   "en": "to integrate (oneself)",
+   "pos": "verb",
+   "forms": "integriert sich, integrierte sich, hat sich integriert",
+   "ex": "Durch den Sportverein hat er sich schnell integriert.",
+   "ex_en": "He integrated quickly through the sports club."
+  },
+  {
+   "de": "auswandern",
+   "en": "to emigrate; separable",
+   "pos": "verb",
+   "forms": "wandert aus, wanderte aus, ist ausgewandert",
+   "ex": "Ihre Großeltern sind in den Sechzigerjahren nach Australien ausgewandert.",
+   "ex_en": "Her grandparents emigrated to Australia in the sixties."
+  },
+  {
+   "de": "einwandern",
+   "en": "to immigrate; separable",
+   "pos": "verb",
+   "forms": "wandert ein, wanderte ein, ist eingewandert",
+   "ex": "Seine Eltern sind aus der Türkei eingewandert.",
+   "ex_en": "His parents immigrated from Turkey."
+  },
+  {
+   "de": "benachteiligen",
+   "en": "to disadvantage, discriminate against",
+   "pos": "verb",
+   "forms": "benachteiligt, benachteiligte, hat benachteiligt",
+   "ex": "Bewerber mit ausländischem Namen werden oft benachteiligt.",
+   "ex_en": "Applicants with foreign names are often disadvantaged."
+  },
+  {
+   "de": "die Ausgrenzung",
+   "en": "(social) exclusion",
+   "pos": "noun",
+   "ex": "Viele Betroffene berichten von Ausgrenzung im Alltag.",
+   "ex_en": "Many of those affected report being excluded in everyday life.",
+   "plural": "die Ausgrenzungen"
+  },
+  {
+   "de": "betonen",
+   "en": "to emphasise, stress",
+   "pos": "verb",
+   "forms": "betont, betonte, hat betont",
+   "ex": "Die Ministerin betonte, Integration sei eine gemeinsame Aufgabe.",
+   "ex_en": "The minister stressed that integration was a shared task."
+  },
+  {
+   "de": "berichten über + Akk.",
+   "en": "to report on",
+   "pos": "verb",
+   "forms": "berichtet, berichtete, hat berichtet",
+   "ex": "Die Zeitung berichtet über das Nachbarschaftsprojekt.",
+   "ex_en": "The newspaper is reporting on the neighbourhood project."
+  },
+  {
+   "de": "warnen vor + Dat.",
+   "en": "to warn of / against",
+   "pos": "verb",
+   "forms": "warnt, warnte, hat gewarnt",
+   "ex": "Experten warnen vor wachsender Einsamkeit im Alter.",
+   "ex_en": "Experts warn of growing loneliness in old age."
+  },
+  {
+   "de": "die Überalterung",
+   "en": "ageing (of a population)",
+   "pos": "noun",
+   "ex": "Experten zufolge ist die Überalterung der Gesellschaft ein großes Problem.",
+   "ex_en": "According to experts, the ageing of society is a big problem.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Solidarität",
+   "en": "solidarity",
+   "pos": "noun",
+   "ex": "Die Menschen zeigten große Solidarität mit den Flutopfern.",
+   "ex_en": "People showed great solidarity with the flood victims.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "einräumen",
+   "en": "to admit, concede; separable",
+   "pos": "verb",
+   "forms": "räumt ein, räumte ein, hat eingeräumt",
+   "ex": "Der Bürgermeister räumte ein, man habe Fehler gemacht.",
+   "ex_en": "The mayor conceded that mistakes had been made."
+  },
+  {
+   "de": "laut + Dat. / Gen.",
+   "en": "according to",
+   "pos": "prep",
+   "ex": "Laut einer Umfrage fühlen sich viele junge Menschen einsam.",
+   "ex_en": "According to a survey, many young people feel lonely."
+  },
+  {
+   "de": "zufolge + Dat. (nachgestellt)",
+   "en": "according to (placed after the noun)",
+   "pos": "prep",
+   "ex": "Dem Bericht zufolge ist die Zahl der Einbürgerungen gestiegen.",
+   "ex_en": "According to the report, the number of naturalisations has risen."
+  },
+  {
+   "de": "angeblich",
+   "en": "allegedly, supposedly",
+   "pos": "adv",
+   "ex": "Angeblich sollen hier bald neue Wohnungen gebaut werden.",
+   "ex_en": "Supposedly new flats are going to be built here soon."
+  },
+  {
+   "de": "vielfältig",
+   "en": "diverse, varied",
+   "pos": "adj",
+   "ex": "Die Gründe für Einsamkeit sind vielfältig.",
+   "ex_en": "The reasons for loneliness are many and varied."
+  },
+  {
+   "de": "gesellschaftlich",
+   "en": "social, societal",
+   "pos": "adj",
+   "ex": "Ehrenamt leistet einen wichtigen gesellschaftlichen Beitrag.",
+   "ex_en": "Volunteering makes an important contribution to society."
+  },
+  {
+   "de": "gleichberechtigt",
+   "en": "having equal rights, equal",
+   "pos": "adj",
+   "ex": "Frauen und Männer sind gesetzlich gleichberechtigt.",
+   "ex_en": "Women and men have equal rights by law."
+  },
+  {
+   "de": "weltoffen",
+   "en": "cosmopolitan, open-minded",
+   "pos": "adj",
+   "ex": "Hamburg gilt als weltoffene Stadt.",
+   "ex_en": "Hamburg is regarded as a cosmopolitan city."
+  },
+  {
+   "de": "nach Angaben + Gen. / von + Dat.",
+   "en": "according to (figures/statements from)",
+   "pos": "phrase",
+   "ex": "Nach Angaben der Stadt fehlen 2000 Wohnungen.",
+   "ex_en": "According to the city, 2,000 flats are lacking."
+  },
+  {
+   "de": "Vorurteile abbauen",
+   "en": "to break down prejudices",
+   "pos": "phrase",
+   "ex": "Gemeinsame Projekte helfen, Vorurteile abzubauen.",
+   "ex_en": "Joint projects help to break down prejudices."
+  },
+  {
+   "de": "Brücken bauen",
+   "en": "to build bridges",
+   "pos": "phrase",
+   "ex": "Das Sprachcafé baut Brücken zwischen Einheimischen und Neuankömmlingen.",
+   "ex_en": "The language café builds bridges between locals and newcomers."
+  },
+  {
+   "de": "den Zusammenhalt stärken",
+   "en": "to strengthen cohesion",
+   "pos": "phrase",
+   "ex": "Das Straßenfest soll den Zusammenhalt im Viertel stärken.",
+   "ex_en": "The street party is meant to strengthen cohesion in the neighbourhood."
+  },
+  {
+   "de": "in Kontakt kommen mit + Dat.",
+   "en": "to come into contact with",
+   "pos": "phrase",
+   "ex": "Im Verein kommt man schnell mit Einheimischen in Kontakt.",
+   "ex_en": "In a club you quickly come into contact with locals."
+  },
+  {
+   "de": "die Ansicht vertreten, dass …",
+   "en": "to take the view that …",
+   "pos": "phrase",
+   "ex": "Die Autorin vertritt die Ansicht, dass Integration Zeit braucht.",
+   "ex_en": "The author takes the view that integration takes time."
+  },
+  {
+   "de": "sich ein Bild machen von + Dat.",
+   "en": "to form a picture / an impression of",
+   "pos": "phrase",
+   "ex": "Machen Sie sich selbst ein Bild von der Lage.",
+   "ex_en": "Form your own impression of the situation."
+  },
+  {
+   "de": "Wurzeln schlagen",
+   "en": "to put down roots",
+   "pos": "phrase",
+   "ex": "Nach zehn Jahren hat die Familie in Leipzig Wurzeln geschlagen.",
+   "ex_en": "After ten years the family has put down roots in Leipzig."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "konjunktiv-1-indirekte-rede",
+   "title": "Konjunktiv I: indirekte Rede",
+   "explain": "When newspapers, news programmes and reports repeat what someone said, they use the **Konjunktiv I**. It signals: *this is what X said — I'm only reporting it.* In everyday speech Germans mostly use the indicative or Konjunktiv II instead, but at B2 you must understand Konjunktiv I and use it in formal writing.\n\n**Forms.** Take the infinitive stem and add *-e, -est, -e, -en, -et, -en*. In practice you mainly need the **3rd person singular**, which always ends in **-e** (except *sein*):\n\n| | sein | haben | werden | können | kommen |\n|---|---|---|---|---|---|\n| ich | sei | *habe* | *werde* | könne | *komme* |\n| du | sei(e)st | habest | werdest | könnest | kommest |\n| er / sie / es | **sei** | **habe** | **werde** | **könne** | **komme** |\n| wir | seien | *haben* | *werden* | *können* | *kommen* |\n| ihr | seiet | habet | *werdet* | könnet | kommet |\n| sie / Sie | **seien** | *haben* | *werden* | *können* | *kommen* |\n\nThe forms in *italics* look exactly like the indicative, so they don't show that it's reported speech. **Replace them with Konjunktiv II**: *sie haben → sie **hätten***, *sie kommen → sie **würden kommen*** (or *kämen*), *sie können → sie **könnten***.\n\n**Time in indirect speech**\n- present: *Sie sagt, sie **habe** keine Zeit.* — She says she has no time.\n- past: *Konjunktiv I of haben/sein* + Partizip II: *Er sagt, er **sei** nach Kanada **ausgewandert** / er **habe** dort **gearbeitet**.*\n- future: *Sie sagt, sie **werde** sich darum kümmern.*\n\n**Examples**\n- *Die Ministerin betonte, Integration **sei** eine gemeinsame Aufgabe.* — The minister stressed that integration was a shared task.\n- *Der Bürgermeister räumte ein, man **habe** Fehler gemacht.* — The mayor admitted that mistakes had been made.\n- *Die Befragten gaben an, sie **hätten** kaum Kontakt zu ihren Nachbarn.* — Respondents said they had hardly any contact with their neighbours.\n- *Er fragte, ob ich schon lange hier **wohne**.* — He asked whether I'd lived here long.\n\n**Step by step**\n1. Change the pronouns (and words like *hier, heute*) to fit the reporter's perspective: *„Ich bin müde“* → *sie …*\n2. Put the verb into Konjunktiv I: *sie **sei** müde.*\n3. If Konjunktiv I = indicative, switch to Konjunktiv II.\n4. Questions: *ob* or the W-word + verb at the end: *Sie fragt, **wann** der Kurs **beginne**.* Requests: *sollen* — *„Kommen Sie pünktlich!“ → Er sagt, wir **sollten** pünktlich kommen.*\n5. *dass* is optional; without it, keep main-clause word order: *Sie sagt, **dass** sie müde **sei**.* / *Sie sagt, sie **sei** müde.*\n\n**Pitfalls**\n- English shifts the tense back (*she said she was tired*). German doesn't: the Konjunktiv I keeps the original tense. *„Ich bin müde“* → *sie **sei** müde*, not *sie **wäre** gewesen*.\n- Past events always use the compound form: *er **sei** gegangen*, *sie **habe** gesagt* — there's no Konjunktiv I of the Präteritum.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Die Ministerin sagt, Integration ___ eine gemeinsame Aufgabe. (sein)",
+     "answers": [
+      "sei"
+     ],
+     "en": "The minister says integration is a shared task."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Bürgermeister erklärt, die Stadt ___ mehr Sozialwohnungen. (brauchen)",
+     "answers": [
+      "brauche"
+     ],
+     "en": "The mayor says the town needs more social housing."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Forscher betont, man ___ Vorurteile nur durch Kontakt abbauen. (können)",
+     "answers": [
+      "könne"
+     ],
+     "en": "The researcher stresses that prejudice can only be broken down through contact."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er sagte, er ___ letztes Jahr nach Kanada ausgewandert.",
+     "answers": [
+      "sei"
+     ],
+     "en": "He said he had emigrated to Canada last year."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie erzählte, sie ___ als Kind kein Wort Deutsch gesprochen.",
+     "answers": [
+      "habe"
+     ],
+     "en": "She said she hadn't spoken a word of German as a child."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Befragten gaben an, sie ___ kaum Kontakt zu ihren Nachbarn. (haben)",
+     "answers": [
+      "hätten"
+     ],
+     "en": "Respondents said they had hardly any contact with their neighbours.",
+     "hint": "Konjunktiv I = indicative here → use the Ersatzform"
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Politiker sagte: „Ich werde mich für die Rentner einsetzen.“ → Der Politiker sagte, er ___ sich für die Rentner einsetzen. (Konjunktiv I)",
+     "options": [
+      "werde",
+      "wurde",
+      "worden"
+     ],
+     "answer": 0,
+     "explain": "Konjunktiv I of *werden*, 3rd person singular: *er werde*. *wurde* is the Präteritum indicative."
+    },
+    {
+     "type": "choice",
+     "prompt": "Formal report: Die Eltern sagten: „Wir haben keine Zeit.“ → Die Eltern sagten, sie ___ keine Zeit.",
+     "options": [
+      "hätten",
+      "haben",
+      "habe"
+     ],
+     "answer": 0,
+     "explain": "Konjunktiv I *sie haben* looks like the indicative, so formal German uses Konjunktiv II *hätten*. *habe* is singular."
+    },
+    {
+     "type": "choice",
+     "prompt": "Sie fragt ihn: „Wohnen Sie schon lange dort?“ → ?",
+     "options": [
+      "Sie fragt ihn, ob er schon lange dort wohne.",
+      "Sie fragt ihn, wohne er schon lange dort.",
+      "Sie fragt ihn, dass er schon lange dort wohne."
+     ],
+     "answer": 0,
+     "explain": "A yes/no question becomes an *ob*-clause with the verb at the end."
+    },
+    {
+     "type": "choice",
+     "prompt": "„Ich bin müde“, sagte sie. → Sie sagte, sie ___ müde.",
+     "options": [
+      "sei",
+      "wäre gewesen",
+      "war"
+     ],
+     "answer": 0,
+     "explain": "Konjunktiv I keeps the original tense: she said 'I am tired' → *sie sei müde*. German doesn't backshift like English."
+    },
+    {
+     "type": "transform",
+     "prompt": "Indirekte Rede: Die Soziologin sagt: „Die Gesellschaft ist nicht gespalten.“",
+     "answers": [
+      "Die Soziologin sagt, die Gesellschaft sei nicht gespalten.",
+      "Die Soziologin sagt, dass die Gesellschaft nicht gespalten sei."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Indirekte Rede: Herr Yilmaz sagt: „Ich lebe seit 30 Jahren in Duisburg.“",
+     "answers": [
+      "Herr Yilmaz sagt, er lebe seit 30 Jahren in Duisburg.",
+      "Herr Yilmaz sagt, dass er seit 30 Jahren in Duisburg lebe."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Indirekte Rede: Die Bürgermeisterin sagte: „Wir haben viel erreicht.“",
+     "answers": [
+      "Die Bürgermeisterin sagte, sie hätten viel erreicht.",
+      "Die Bürgermeisterin sagte, dass sie viel erreicht hätten.",
+      "Die Bürgermeisterin sagte, man habe viel erreicht.",
+      "Die Bürgermeisterin sagte, dass man viel erreicht habe."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Indirekte Rede: Der Lehrer sagt zu den Eltern: „Kommen Sie bitte pünktlich!“",
+     "answers": [
+      "Der Lehrer sagt zu den Eltern, sie sollten bitte pünktlich kommen.",
+      "Der Lehrer sagt zu den Eltern, sie sollten pünktlich kommen.",
+      "Der Lehrer sagt zu den Eltern, sie sollen bitte pünktlich kommen.",
+      "Der Lehrer sagt zu den Eltern, sie sollen pünktlich kommen.",
+      "Der Lehrer sagt den Eltern, sie sollten bitte pünktlich kommen.",
+      "Der Lehrer sagt den Eltern, sie sollten pünktlich kommen.",
+      "Der Lehrer sagt den Eltern, sie sollen bitte pünktlich kommen.",
+      "Der Lehrer sagt den Eltern, sie sollen pünktlich kommen.",
+      "Der Lehrer sagt, sie sollten bitte pünktlich kommen.",
+      "Der Lehrer sagt, sie sollten pünktlich kommen.",
+      "Der Lehrer sagt, sie sollen bitte pünktlich kommen.",
+      "Der Lehrer sagt, sie sollen pünktlich kommen.",
+      "Der Lehrer sagt zu den Eltern, dass sie bitte pünktlich kommen sollten.",
+      "Der Lehrer sagt zu den Eltern, dass sie bitte pünktlich kommen sollen.",
+      "Der Lehrer sagt zu den Eltern, dass sie pünktlich kommen sollten.",
+      "Der Lehrer sagt zu den Eltern, dass sie pünktlich kommen sollen.",
+      "Der Lehrer sagt den Eltern, dass sie bitte pünktlich kommen sollten.",
+      "Der Lehrer sagt den Eltern, dass sie bitte pünktlich kommen sollen.",
+      "Der Lehrer sagt den Eltern, dass sie pünktlich kommen sollten.",
+      "Der Lehrer sagt den Eltern, dass sie pünktlich kommen sollen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "alle",
+      "offen",
+      "Stadt",
+      "für",
+      ".",
+      "Der",
+      "sei",
+      "die",
+      "betonte",
+      ",",
+      "Sprecher"
+     ],
+     "answers": [
+      "Der Sprecher betonte, die Stadt sei offen für alle.",
+      "Der Sprecher betonte, die Stadt sei für alle offen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She says she has no time.",
+     "answers": [
+      "Sie sagt, sie habe keine Zeit.",
+      "Sie sagt, dass sie keine Zeit habe."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Indirekte Rede: Die Forscherin sagt: „Der Durchbruch ist uns noch nicht gelungen.“",
+     "answers": [
+      "Die Forscherin sagt, der Durchbruch sei ihnen noch nicht gelungen.",
+      "Die Forscherin sagt, dass der Durchbruch ihnen noch nicht gelungen sei.",
+      "Die Forscherin sagt, dass ihnen der Durchbruch noch nicht gelungen sei.",
+      "Die Forscherin sagt, ihnen sei der Durchbruch noch nicht gelungen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Gewerkschaft erklärte, die Gleitzeit ___ für die Beschäftigten unverzichtbar.",
+     "answers": [
+      "sei"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Indirekte Rede: Der Minister sagt: „Wir brauchen mehr Transparenz in der Gentechnik.“",
+     "answers": [
+      "Der Minister sagt, sie bräuchten mehr Transparenz in der Gentechnik.",
+      "Der Minister sagt, sie brauchten mehr Transparenz in der Gentechnik.",
+      "Der Minister sagt, man brauche mehr Transparenz in der Gentechnik.",
+      "Der Minister sagt, dass sie mehr Transparenz in der Gentechnik bräuchten."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Die Befragten gaben an, sie haben kaum Kontakt zu ihren Nachbarn.",
+     "answers": [
+      "Die Befragten gaben an, sie hätten kaum Kontakt zu ihren Nachbarn.",
+      "Die Befragten gaben an, dass sie kaum Kontakt zu ihren Nachbarn hätten.",
+      "Die Befragten gaben an, kaum Kontakt zu ihren Nachbarn zu haben."
+     ],
+     "explain": "The Konjunktiv I *sie haben* looks just like the indicative, so it doesn't show reported speech. Switch to Konjunktiv II: *sie **hätten***."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Soziologin erklärte, die Gesellschaft ___ (sein) heute vielfältiger als früher. Viele junge Menschen ___ (haben) kaum noch Kontakt zu Älteren. Ein Mehrgenerationenhaus ___ (können) dagegen helfen. Sie selbst ___ (wohnen) seit drei Jahren in so einem Haus und ___ (haben) dort viel gelernt.",
+     "answers": [
+      "sei | hätten | könne | wohne | habe"
+     ],
+     "en": "The sociologist explained that society is more diverse today than it used to be. Many young people have hardly any contact with older people any more. A multi-generation house could help with this. She herself has lived in such a house for three years and has learned a lot there."
+    },
+    {
+     "type": "free",
+     "prompt": "Minister Lang told a newspaper: „Wir haben Fehler gemacht. Die Integration ist unsere wichtigste Aufgabe. Ich werde mehr Sprachkurse anbieten.“ Report this in 2-4 sentences for a news item.",
+     "criteria": "Reports all three statements in Konjunktiv I (habe/sei/werde), with Konjunktiv II only where Konjunktiv I would look like the indicative (e.g. sie hätten). Pronouns change to the reporter's perspective, and a reporting verb introduces the speech. No indicative in the reported clauses.",
+     "model": "Die Ministerin räumte ein, man habe Fehler gemacht. Die Integration sei die wichtigste Aufgabe der Regierung. Sie werde mehr Sprachkurse anbieten."
+    }
+   ]
+  },
+  {
+   "id": "redewiedergabe-laut-zufolge-sollen",
+   "title": "Redewiedergabe: laut, zufolge, sollen",
+   "explain": "Journalists constantly signal **where information comes from** and how sure it is. Besides the Konjunktiv I, German has three compact tools for this: the prepositions **laut** and **zufolge**, and the modal verb **sollen** in the sense of \"is said to\".\n\n| tool | form | example |\n|---|---|---|\n| **laut** | before the noun, + Dativ (or Genitiv) | ***Laut** einer Umfrage fühlen sich viele einsam.* |\n| **zufolge** | **after** the noun, + Dativ | *Einer Umfrage **zufolge** fühlen sich viele einsam.* |\n| **nach Angaben** | + Genitiv / von + Dativ | ***Nach Angaben** der Stadt fehlen 2000 Wohnungen.* |\n| **wie** + verb | as a clause | ***Wie** die Polizei **mitteilte**, wurde niemand verletzt.* |\n| **sollen** | *sollen* + Infinitiv | *Der Minister **soll** krank **sein**.* (= he's said to be ill) |\n\n**laut and zufolge** introduce a source, and the sentence that follows stays in the **indicative**: *Laut dem Bericht **ist** die Zahl gestiegen.* With a single noun without article, *laut* often has no visible case: *laut Polizei, laut Statistik*. *zufolge* is more formal and always follows its noun: *dem Bericht zufolge*, *Experten zufolge*.\n\n**sollen = hearsay.** *Er **soll** sehr reich **sein**.* — He's said to be very rich. The speaker distances themselves: they've heard it, but they don't vouch for it. For something in the past, use *sollen* + **Infinitiv Perfekt** (Partizip II + *haben/sein*):\n- *Der Täter **soll** über die Grenze **geflohen sein**.* — The culprit is said to have fled across the border.\n- *Die Nachbarn **sollen** die Polizei **gerufen haben**.* — The neighbours reportedly called the police.\n\n**Examples**\n- ***Laut** einer neuen Studie engagieren sich junge Menschen häufiger ehrenamtlich.* — According to a new study, young people volunteer more often.\n- *In vielen Städten **sollen** die Wartelisten länger sein als für einen Kitaplatz.* — In many cities the waiting lists are said to be longer than for a nursery place.\n\n**Step by step (sollen)**\n1. Start from *Man sagt, dass der Bürgermeister zurückgetreten ist.*\n2. Make the person the subject and use *sollen* in the present: *Der Bürgermeister **soll** …*\n3. Put the verb at the end as Infinitiv Perfekt: *… zurückgetreten **sein**.*\n\n**Reporting your own past: Infinitiv Perfekt with zu.** After verbs of claiming and admitting (*behaupten, bestreiten, zugeben, angeben, bedauern*), a *dass*-clause with the same subject can shrink to an infinitive clause. If the action came **before** the verb of saying, use **Partizip II + zu + haben/sein**:\n\n| dass-clause | infinitive clause |\n|---|---|\n| *Er behauptet, dass er krank **ist**.* | *Er behauptet, krank **zu sein**.* |\n| *Er behauptet, dass er krank **war**.* | *Er behauptet, krank **gewesen zu sein**.* |\n| *Sie bestreitet, dass sie das Geld **genommen hat**.* | *Sie bestreitet, das Geld **genommen zu haben**.* |\n\nChoose *haben* or *sein* as in the Perfekt: *Er gibt an, um acht nach Hause **gegangen zu sein**.*\n\n**In conversation** people usually skip all of this and use the indicative with no *dass*: *Er hat gesagt, er kommt später.* That's normal when speaking; in a report or an exam text, use Konjunktiv I or one of the tools above.\n\n**Pitfalls**\n- *sollen* has two meanings. *Sie **soll** morgen nach Brüssel fliegen* can be hearsay (\"she's said to be flying\") or a plan/obligation (\"she's supposed to fly\"). Context decides.\n- Hearsay about the past is *soll … gemacht haben* (present of *sollen*), not *sollte … machen*: *Er **soll** das Geld **gestohlen haben**.*\n- Don't put *zufolge* in front: *~~zufolge dem Bericht~~* → *dem Bericht zufolge*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "___ einer aktuellen Umfrage fühlen sich viele Senioren einsam.",
+     "answers": [
+      "Laut",
+      "Nach"
+     ],
+     "en": "According to a recent survey, many senior citizens feel lonely."
+    },
+    {
+     "type": "gap",
+     "prompt": "Einer aktuellen Umfrage ___ fühlen sich viele Senioren einsam.",
+     "answers": [
+      "zufolge"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Dem Bericht ___ ist die Zahl der Einbürgerungen gestiegen.",
+     "answers": [
+      "zufolge"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Man sagt, der Bürgermeister ist zurückgetreten. → Der Bürgermeister ___ zurückgetreten sein.",
+     "answers": [
+      "soll"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Es heißt, die Nachbarn haben die Polizei gerufen. → Die Nachbarn sollen die Polizei gerufen ___.",
+     "answers": [
+      "haben"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Man sagt, der Täter ist geflohen. → Der Täter soll geflohen ___.",
+     "answers": [
+      "sein"
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "*Der Firmenchef soll Steuern hinterzogen haben.* means:",
+     "options": [
+      "Es wird behauptet, dass er Steuern hinterzogen hat.",
+      "Er muss Steuern hinterziehen.",
+      "Er hätte Steuern hinterziehen sollen."
+     ],
+     "answer": 0,
+     "explain": "*sollen* + Infinitiv Perfekt = hearsay about the past: people say he evaded taxes."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which is correct?",
+     "options": [
+      "Den Experten zufolge",
+      "Zufolge den Experten",
+      "Den Experten laut"
+     ],
+     "answer": 0,
+     "explain": "*zufolge* follows its noun (+ Dativ); *laut* comes before it."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence reports a rumour about the past?",
+     "options": [
+      "Er soll das Geld gestohlen haben.",
+      "Er soll das Geld stehlen.",
+      "Er hat das Geld stehlen sollen."
+     ],
+     "answer": 0,
+     "explain": "Rumour about the past: present of *sollen* + Partizip II + *haben/sein*. *Er hat … stehlen sollen* means he was supposed to steal it."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Laut Polizei ___ niemand verletzt.*",
+     "options": [
+      "wurde",
+      "werde",
+      "würde"
+     ],
+     "answer": 0,
+     "explain": "After *laut* or *zufolge* the source is already named, so the sentence normally stays in the indicative."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'sollen': Man sagt, dass die Mieten im Viertel stark gestiegen sind.",
+     "answers": [
+      "Die Mieten im Viertel sollen stark gestiegen sein.",
+      "Im Viertel sollen die Mieten stark gestiegen sein."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'zufolge': Die Polizei sagt, dass der Täter geflohen ist.",
+     "answers": [
+      "Der Polizei zufolge ist der Täter geflohen.",
+      "Der Täter ist der Polizei zufolge geflohen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'laut': Die Studie zeigt, dass sich junge Menschen häufiger engagieren.",
+     "answers": [
+      "Laut der Studie engagieren sich junge Menschen häufiger.",
+      "Laut Studie engagieren sich junge Menschen häufiger.",
+      "Junge Menschen engagieren sich laut der Studie häufiger."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Konjunktiv I: Laut dem Bürgermeister gibt es zu wenige Kitaplätze. → Der Bürgermeister sagt, …",
+     "answers": [
+      "Der Bürgermeister sagt, es gebe zu wenige Kitaplätze.",
+      "Der Bürgermeister sagt, dass es zu wenige Kitaplätze gebe."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "immer",
+      "Einer",
+      "mehr",
+      "Studie",
+      "zufolge",
+      "allein",
+      ".",
+      "ältere",
+      "Menschen",
+      "neuen",
+      "leben"
+     ],
+     "answers": [
+      "Einer neuen Studie zufolge leben immer mehr ältere Menschen allein.",
+      "Immer mehr ältere Menschen leben einer neuen Studie zufolge allein."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The singer is said to live in Hamburg now.",
+     "answers": [
+      "Der Sänger soll jetzt in Hamburg leben.",
+      "Der Sänger soll jetzt in Hamburg wohnen.",
+      "Der Sänger soll inzwischen in Hamburg leben.",
+      "Der Sänger soll inzwischen in Hamburg wohnen.",
+      "Der Sänger soll mittlerweile in Hamburg leben.",
+      "Der Sänger soll mittlerweile in Hamburg wohnen.",
+      "Die Sängerin soll jetzt in Hamburg leben.",
+      "Die Sängerin soll jetzt in Hamburg wohnen.",
+      "Die Sängerin soll inzwischen in Hamburg leben.",
+      "Die Sängerin soll inzwischen in Hamburg wohnen.",
+      "Die Sängerin soll mittlerweile in Hamburg leben.",
+      "Die Sängerin soll mittlerweile in Hamburg wohnen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Minister behauptet, von nichts gewusst ___.",
+     "answers": [
+      "zu haben"
+     ],
+     "en": "The minister claims to have known nothing."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie gibt an, um acht nach Hause gegangen ___.",
+     "answers": [
+      "zu sein"
+     ],
+     "en": "She states that she went home at eight."
+    },
+    {
+     "type": "transform",
+     "prompt": "Bilden Sie einen Infinitivsatz: Er bestreitet, dass er die Studie gefälscht hat.",
+     "answers": [
+      "Er bestreitet, die Studie gefälscht zu haben."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She claims to have read the report.",
+     "answers": [
+      "Sie behauptet, den Bericht gelesen zu haben.",
+      "Sie behauptet, sie habe den Bericht gelesen.",
+      "Sie behauptet, dass sie den Bericht gelesen habe.",
+      "Sie behauptet, dass sie den Bericht gelesen hat."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use zufolge: Laut der Ethik-Kommission ist der Versuch vertretbar.",
+     "answers": [
+      "Der Ethik-Kommission zufolge ist der Versuch vertretbar."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use sollen: Man sagt, das Unternehmen hat den Prototyp schon getestet.",
+     "answers": [
+      "Das Unternehmen soll den Prototyp schon getestet haben."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Angaben der Gewerkschaft fehlen auf dem Arbeitsmarkt der Region 2000 Fachkräfte.",
+     "answers": [
+      "Nach"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Zufolge dem Bericht ist die Zahl der Einbürgerungen gestiegen.",
+     "answers": [
+      "Dem Bericht zufolge ist die Zahl der Einbürgerungen gestiegen.",
+      "Laut dem Bericht ist die Zahl der Einbürgerungen gestiegen.",
+      "Laut Bericht ist die Zahl der Einbürgerungen gestiegen.",
+      "Nach dem Bericht ist die Zahl der Einbürgerungen gestiegen.",
+      "Laut des Berichts ist die Zahl der Einbürgerungen gestiegen."
+     ],
+     "explain": "*zufolge* always comes **after** its noun: *dem Bericht zufolge*. If you want the source word in front, use *laut*."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ einer neuen Umfrage fühlen sich viele Rentner einsam. Der Studie ___ hat sich ihre Zahl in zehn Jahren verdoppelt. In manchen Städten ___ die Wartelisten für Mehrgenerationenhäuser sehr lang sein. Der Bürgermeister ___ ein neues Projekt schon vor einem Jahr gestoppt haben.",
+     "answers": [
+      "Laut | zufolge | sollen | soll",
+      "Nach | zufolge | sollen | soll"
+     ],
+     "en": "According to a new survey, many pensioners feel lonely. According to the study, their number has doubled in ten years. In some cities the waiting lists for multi-generation houses are said to be very long. The mayor is said to have stopped a new project a year ago."
+    },
+    {
+     "type": "free",
+     "prompt": "You've read a study about your neighbourhood and also heard an unconfirmed rumour. Write 2-4 sentences in the style of a local newspaper, naming your source and making clear what is only hearsay.",
+     "criteria": "Uses laut or zufolge with the correct case and position, with the indicative after them, and sollen for hearsay (Infinitiv Perfekt if it's about the past: soll … gekauft haben). 2-4 sentences.",
+     "model": "Laut einer Studie der Stadt leben im Viertel immer mehr ältere Menschen allein. Den Befragten zufolge fehlen vor allem Treffpunkte. Die Stadt soll deshalb schon ein altes Haus gekauft haben."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Unter einem Dach: Wie Jung und Alt in Kassel zusammenleben",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Im Erdgeschoss riecht es nach frisch gebackenem Kuchen, im zweiten Stock übt jemand Klavier, und im Garten spielen Kinder Fußball.",
+    "en": "On the ground floor there's a smell of freshly baked cake, on the second floor someone is practising the piano, and children are playing football in the garden."
+   },
+   {
+    "de": "Das Mehrgenerationenhaus „Lindenhof“ in Kassel ist seit sechs Jahren das Zuhause von 42 Menschen zwischen acht Monaten und 91 Jahren.",
+    "en": "For six years the 'Lindenhof' multigenerational house in Kassel has been home to 42 people aged between eight months and 91 years."
+   },
+   {
+    "de": "Hier wohnen Studierende neben Rentnerinnen, eine Familie aus Syrien neben einem pensionierten Lehrer aus Bayern.",
+    "en": "Here students live next to pensioners, a family from Syria next to a retired teacher from Bavaria."
+   },
+   {
+    "de": "Die Idee stammt von Ingrid Becker, einer ehemaligen Sozialarbeiterin.",
+    "en": "The idea came from Ingrid Becker, a former social worker."
+   },
+   {
+    "de": "Sie habe in ihrem Beruf zu oft erlebt, wie einsam alte Menschen in der Stadt seien, erzählt die 72-Jährige.",
+    "en": "In her job she had seen too often how lonely old people in the city are, the 72-year-old says."
+   },
+   {
+    "de": "„Gleichzeitig suchen junge Familien verzweifelt nach bezahlbarem Wohnraum. Warum bringt man die beiden nicht zusammen?“",
+    "en": "'At the same time young families are desperately looking for affordable housing. Why not bring the two together?'"
+   },
+   {
+    "de": "Das Prinzip ist einfach: Jeder hat seine eigene Wohnung, doch es gibt einen Gemeinschaftsraum, einen großen Garten und feste Regeln für das Zusammenleben.",
+    "en": "The principle is simple: everyone has their own flat, but there's a common room, a big garden and fixed rules for living together."
+   },
+   {
+    "de": "Wer einzieht, verpflichtet sich, mindestens zwei Stunden pro Woche für die Gemeinschaft da zu sein – ob beim Babysitten, beim Einkaufen für ältere Nachbarn oder bei der Hausaufgabenhilfe.",
+    "en": "Anyone who moves in commits to being there for the community for at least two hours a week – whether babysitting, shopping for older neighbours or helping with homework."
+   },
+   {
+    "de": "Für Rania Haddad war das ein Glücksfall. Die Ingenieurin kam 2016 mit ihrem Mann und zwei kleinen Kindern aus Aleppo nach Deutschland.",
+    "en": "For Rania Haddad it was a stroke of luck. The engineer came to Germany from Aleppo in 2016 with her husband and two small children."
+   },
+   {
+    "de": "Anfangs habe sie sich fremd gefühlt, sagt sie, und kaum jemanden außerhalb ihrer Familie gekannt.",
+    "en": "At first she felt like a stranger, she says, and hardly knew anyone outside her family."
+   },
+   {
+    "de": "Heute sei Herr Wagner aus dem dritten Stock für ihre Kinder wie ein Großvater. Er habe ihnen das Fahrradfahren beigebracht und ihr selbst bei Briefen von Behörden geholfen.",
+    "en": "Today Mr Wagner from the third floor is like a grandfather to her children. He taught them to ride a bike and helped her with letters from the authorities."
+   },
+   {
+    "de": "Der 84-jährige Gerhard Wagner winkt ab: Er profitiere mindestens genauso viel.",
+    "en": "84-year-old Gerhard Wagner waves this away: he benefits at least as much, he says."
+   },
+   {
+    "de": "„Seit die Kinder hier sind, habe ich wieder eine Aufgabe. Und ich lerne sogar ein bisschen Arabisch.“",
+    "en": "'Since the children have been here, I have a purpose again. And I'm even learning a bit of Arabic.'"
+   },
+   {
+    "de": "Natürlich gebe es auch Konflikte, räumt Ingrid Becker ein. Mal sei es zu laut, mal werde der Gemeinschaftsraum nicht aufgeräumt.",
+    "en": "Of course there are conflicts too, Ingrid Becker admits. Sometimes it's too loud, sometimes the common room isn't tidied up."
+   },
+   {
+    "de": "Doch die Bewohnerinnen und Bewohner hätten gelernt, Probleme offen anzusprechen. Einmal im Monat trifft sich deshalb die Hausversammlung.",
+    "en": "But the residents have learned to address problems openly. That's why the house meeting gets together once a month."
+   },
+   {
+    "de": "Projekte wie der Lindenhof liegen im Trend. Umfragen zufolge kann sich inzwischen ein beachtlicher Teil der Bevölkerung vorstellen, mit mehreren Generationen unter einem Dach zu leben.",
+    "en": "Projects like the Lindenhof are on trend. According to surveys, a sizeable share of the population can now imagine living under one roof with several generations."
+   },
+   {
+    "de": "Fachleute sehen darin eine Chance für den gesellschaftlichen Zusammenhalt.",
+    "en": "Experts see this as an opportunity for social cohesion."
+   },
+   {
+    "de": "Wer im Alltag miteinander zu tun habe, baue Vorurteile schneller ab, betont die Soziologin Miriam Albers.",
+    "en": "People who deal with each other in everyday life break down prejudices faster, stresses the sociologist Miriam Albers."
+   },
+   {
+    "de": "Laut einer Umfrage unter mittelständischen Betrieben ermöglicht das gemeinsame Wohnen manchen Eltern sogar die Rückkehr in den Arbeitsmarkt, weil die Nachbarn bei der Kinderbetreuung helfen.",
+    "en": "According to a survey of medium-sized firms, living together even enables some parents to return to the labour market, because the neighbours help with childcare."
+   },
+   {
+    "de": "Allerdings sollen die Wartelisten für solche Projekte in vielen Städten inzwischen länger sein als für einen Kitaplatz.",
+    "en": "However, in many cities the waiting lists for such projects are now said to be longer than for a nursery place."
+   },
+   {
+    "de": "Auch im Lindenhof ist keine Wohnung mehr frei. Ingrid Becker hat deshalb schon ein neues Ziel: ein zweites Haus, gleich nebenan.",
+    "en": "There's no free flat left in the Lindenhof either. So Ingrid Becker already has a new goal: a second house, right next door."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum hat Ingrid Becker das Projekt gegründet?",
+    "options": [
+     "Sie wollte mit den Mieten Geld verdienen.",
+     "Sie hatte erlebt, wie einsam alte Menschen sind, und junge Familien suchten Wohnungen.",
+     "Die Stadt Kassel hat sie darum gebeten."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wozu verpflichten sich die Bewohnerinnen und Bewohner?",
+    "options": [
+     "mindestens zwei Stunden pro Woche für die Gemeinschaft da zu sein",
+     "die Miete ein Jahr im Voraus zu zahlen",
+     "jeden Abend gemeinsam zu kochen"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hat Herr Wagner für Familie Haddad getan?",
+    "options": [
+     "Er hat ihr eine Wohnung vermittelt.",
+     "Er hat den Kindern das Fahrradfahren beigebracht und bei Briefen von Behörden geholfen.",
+     "Er hat Rania Haddad Arabisch beigebracht."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Einmal im Monat trifft sich die ___.",
+    "answers": [
+     "Hausversammlung"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Was sagt die Soziologin Miriam Albers?",
+    "options": [
+     "Wer im Alltag miteinander zu tun hat, baut Vorurteile schneller ab.",
+     "Mehrgenerationenhäuser sind zu teuer.",
+     "Junge und alte Menschen sollten getrennt wohnen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was bedeutet: „Die Wartelisten sollen länger sein als für einen Kitaplatz“?",
+    "options": [
+     "Es wird berichtet, dass die Wartelisten länger sind.",
+     "Die Wartelisten müssen länger werden.",
+     "Die Stadt will die Wartelisten verlängern."
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "speak": {
+  "title": "Ein Pflichtjahr für alle? Diskussion im Radio",
+  "setting_en": "A radio station has invited you to a short live discussion: should every young person do a compulsory year of social service (e.g. in care homes, schools, environmental projects) after school? Take a position, refer to what others have said, and react to the other guest.",
+  "role": "Jonas Albrecht, 22, politics student from Münster and the other guest. Lively, uses 'Sie' on air but is relaxed. Firmly against a compulsory year: he says it restricts young people's freedom, that volunteering must be voluntary, and that care homes need trained staff, not unwilling teenagers. Speaks quick, natural B2 German, quotes studies and politicians using laut/zufolge and Konjunktiv I ('Die Ministerin hat ja gesagt, das sei …'). Challenges the learner to back up claims, but acknowledges good points.",
+  "goals": [
+   "State your position on the compulsory year",
+   "Give two reasons for your position",
+   "Report what someone said (Konjunktiv I or laut/zufolge)",
+   "Respond directly to one of Jonas's arguments",
+   "Name an advantage for social cohesion or between generations",
+   "State one point you both agree on (Immerhin sind wir uns einig …)",
+   "Sum up your view (Unterm Strich …)"
+  ],
+  "opener": "Hallo und danke für die Einladung! Ich sage es gleich vorweg: Ich halte ein soziales Pflichtjahr für eine schlechte Idee. Laut einer Umfrage, die ich neulich gelesen habe, lehnt die Mehrheit der jungen Leute es ab – und ich verstehe sie. Wie sehen Sie das?",
+  "useful": [
+   "Ich sehe das etwas anders, und zwar aus folgendem Grund: …",
+   "Sie haben vorhin gesagt, ein Pflichtjahr sei unfair. Aber …",
+   "Laut einer Studie / Einer Studie zufolge …",
+   "Ein Pflichtjahr könnte dazu beitragen, Vorurteile abzubauen.",
+   "Da gebe ich Ihnen recht, aber man darf nicht vergessen, dass …",
+   "Immerhin sind wir uns darin einig, dass …",
+   "Unterm Strich bin ich der Ansicht, dass …"
+  ],
+  "lines": [
+   {
+    "de": "Ich sehe das etwas anders, und zwar aus folgendem Grund: Junge Leute lernen dabei andere Lebenswelten kennen.",
+    "en": "I see it a bit differently, for this reason: young people get to know other walks of life."
+   },
+   {
+    "de": "Sie haben vorhin gesagt, ein Pflichtjahr sei unfair.",
+    "en": "You said earlier that a compulsory year is unfair.",
+    "frame": "Sie haben vorhin gesagt, ein Pflichtjahr sei …"
+   },
+   {
+    "de": "Laut einer Studie fühlen sich viele ältere Menschen einsam.",
+    "en": "According to one study, many older people feel lonely.",
+    "frame": "Laut einer Studie …"
+   },
+   {
+    "de": "Einer Studie zufolge stärkt soziales Engagement den Zusammenhalt.",
+    "en": "According to one study, community work strengthens social cohesion.",
+    "frame": "Einer Studie zufolge …"
+   },
+   {
+    "de": "Ein Pflichtjahr könnte dazu beitragen, Vorurteile abzubauen.",
+    "en": "A compulsory year could help break down prejudices."
+   },
+   {
+    "de": "Da gebe ich Ihnen recht, aber man darf nicht vergessen, dass Pflegeheime dringend Unterstützung brauchen.",
+    "en": "You're right about that, but we mustn't forget that care homes badly need support."
+   },
+   {
+    "de": "Immerhin sind wir uns darin einig, dass soziales Engagement wichtig ist.",
+    "en": "At least we agree that getting involved in the community matters."
+   },
+   {
+    "de": "Unterm Strich bin ich der Ansicht, dass ein Pflichtjahr der Gesellschaft mehr nützt als schadet.",
+    "en": "All in all, I think a compulsory year does society more good than harm.",
+    "frame": "Unterm Strich bin ich der Ansicht, dass …"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "In an online forum you've read: 'Every young person should do a compulsory year of social service after school.' Write a forum post (about 150 words) giving your opinion.",
+  "task_de": "In einem Online-Forum haben Sie folgende Aussage gelesen: „Jeder junge Mensch sollte nach der Schule ein soziales Pflichtjahr machen.“ Schreiben Sie einen Forumsbeitrag (circa 150 Wörter).",
+  "points": [
+   "Äußern Sie Ihre Meinung zum sozialen Pflichtjahr.",
+   "Nennen Sie Gründe für ein Pflichtjahr (z. B. Zusammenhalt, Kontakt zwischen Generationen).",
+   "Nennen Sie Gründe dagegen.",
+   "Geben Sie wieder, was eine andere Person oder eine Studie dazu sagt (laut, zufolge, Konjunktiv I)."
+  ],
+  "min_words": 150
+ },
+ "real": [
+  {
+   "title": "Is Germany an Attractive Country For Immigration? | Easy German 612",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=OyuXSJ9pG6M",
+   "minutes": 14,
+   "task": "Watch with German subtitles. Pick 4 interviewees and report what they said in Konjunktiv I ('Eine Frau sagt, Deutschland sei ...; laut einem Mann habe man ...')."
+  },
+  {
+   "title": "Deutsch-israelischer Schüleraustausch unter Druck",
+   "source": "DW Video-Thema",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/deutsch-israelischer-schüleraustausch-unter-druck/l-79659889",
+   "minutes": 20,
+   "task": "Watch the report on a German-Israeli school exchange. Do the exercises 'Was wird im Video gesagt? 1/2' and 'Welcher Ausdruck passt?'. Then summarise in 3 sentences what the pupils and teachers said, using indirect speech and 'laut'/'zufolge'."
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a2-02",
+ "title": "Wie war deine Schulzeit?",
+ "setting_en": "You meet your German tandem partner in a café. You talk about your school days and about learning languages.",
+ "role": "Leonie, 28, a friendly primary school teacher from Freiburg and your tandem partner. Uses 'du'. Speaks clear A2 German: Perfekt with common irregular and separable verbs, short weil- and dass-clauses, no complicated structures. Asks follow-up questions (Warum? Und dann?) and shares her own school memories.",
+ "opener": "Hallo! Schön, dich zu sehen. Sag mal, warst du eigentlich gern in der Schule?",
+ "beats": [
+  {
+   "partner": "Greets the learner and asks if they liked school.",
+   "task": "Say that you liked going to school.",
+   "guide": "Hi! Yes, I liked going to school.",
+   "model": "Hallo! Ja, ich bin gern zur Schule gegangen."
+  },
+  {
+   "partner": "Is pleased and asks where they went to school.",
+   "task": "Say where you went to school.",
+   "guide": "I went to school in …",
+   "model": "Ich bin in … zur Schule gegangen."
+  },
+  {
+   "partner": "Asks what their favourite subject was, and why.",
+   "task": "Name your favourite subject and give a reason with weil.",
+   "guide": "My favourite subject was history, because the lessons were exciting.",
+   "model": "Mein Lieblingsfach war Geschichte, weil der Unterricht spannend war."
+  },
+  {
+   "partner": "Reacts and asks if there was a subject they weren't good at.",
+   "task": "Say which subject you weren't good at, and why, with denn.",
+   "guide": "I wasn't so good at maths, because the tests were always difficult.",
+   "model": "In Mathe war ich nicht so gut, denn die Tests waren immer schwierig."
+  },
+  {
+   "partner": "Laughs, says she once forgot her homework, and asks for one of their memories.",
+   "task": "Tell one memory from your school days in the Perfekt.",
+   "guide": "Once I fell asleep in physics. The teacher saw it!",
+   "model": "Einmal bin ich in Physik eingeschlafen. Der Lehrer hat das gesehen!"
+  },
+  {
+   "partner": "Says she also had a lot of fun at school herself.",
+   "task": "Ask Leonie what her favourite subject was.",
+   "guide": "And you? What was your favourite subject?",
+   "model": "Und du? Was war dein Lieblingsfach?"
+  },
+  {
+   "partner": "Says her favourite subject was art because the teacher wasn't strict, then asks why the learner is learning German.",
+   "task": "Say why you are learning German, with weil.",
+   "guide": "I'm learning German because I'd like to work in Germany.",
+   "model": "Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte."
+  },
+  {
+   "partner": "Asks what they find easy or difficult in German.",
+   "task": "Say what you find difficult and easy, with dass.",
+   "guide": "I think that the grammar is difficult, but that the pronunciation is easy.",
+   "model": "Ich finde, dass die Grammatik schwierig ist, aber dass die Aussprache leicht ist."
+  },
+  {
+   "partner": "Agrees that der, die, das is hard and says she speaks English and French.",
+   "task": "Ask Leonie how she learned English.",
+   "guide": "And how did you learn English? With an app?",
+   "model": "Und wie hast du Englisch gelernt? Mit einer App?"
+  }
+ ]
+}

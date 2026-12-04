@@ -1,0 +1,1223 @@
+{
+ "id": "b1-11",
+ "level": "B1",
+ "title": "Gesellschaft und Politik",
+ "title_en": "Society and politics",
+ "can_do": [
+  "Talk about elections, political participation and social issues",
+  "Describe voluntary work and why people get involved",
+  "Express contrasts and unexpected results with obwohl and trotzdem",
+  "Express consequences with sodass and so … dass",
+  "Talk about conditions with falls and about methods with indem",
+  "Argue for or against a political proposal in a discussion"
+ ],
+ "words": [
+  {
+   "de": "die Gesellschaft",
+   "en": "society; company (business)",
+   "pos": "noun",
+   "ex": "In unserer Gesellschaft werden die Menschen immer älter.",
+   "ex_en": "In our society people are living longer and longer.",
+   "plural": "die Gesellschaften"
+  },
+  {
+   "de": "die Politik",
+   "en": "politics; policy",
+   "pos": "noun",
+   "ex": "Viele junge Leute interessieren sich für Politik.",
+   "ex_en": "Lots of young people are interested in politics.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Politiker",
+   "en": "politician",
+   "pos": "noun",
+   "ex": "Die Politiker diskutieren über ein neues Gesetz.",
+   "ex_en": "The politicians are debating a new law.",
+   "plural": "die Politiker"
+  },
+  {
+   "de": "die Wahl",
+   "en": "election; choice",
+   "pos": "noun",
+   "ex": "Die nächste Wahl ist im Herbst.",
+   "ex_en": "The next election is in autumn.",
+   "plural": "die Wahlen"
+  },
+  {
+   "de": "die Wahlbeteiligung",
+   "en": "voter turnout",
+   "pos": "noun",
+   "ex": "Die Wahlbeteiligung lag bei 76 Prozent.",
+   "ex_en": "Voter turnout was 76 per cent.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Wähler",
+   "en": "voter",
+   "pos": "noun",
+   "ex": "Die Partei hat viele junge Wähler verloren.",
+   "ex_en": "The party has lost many young voters.",
+   "plural": "die Wähler"
+  },
+  {
+   "de": "die Partei",
+   "en": "(political) party",
+   "pos": "noun",
+   "ex": "Welche Partei hast du gewählt?",
+   "ex_en": "Which party did you vote for?",
+   "plural": "die Parteien"
+  },
+  {
+   "de": "die Stimme",
+   "en": "vote; voice",
+   "pos": "noun",
+   "ex": "Jede Stimme zählt!",
+   "ex_en": "Every vote counts!",
+   "plural": "die Stimmen"
+  },
+  {
+   "de": "die Demokratie",
+   "en": "democracy",
+   "pos": "noun",
+   "ex": "In einer Demokratie darf jeder seine Meinung sagen.",
+   "ex_en": "In a democracy everyone may say what they think.",
+   "plural": "die Demokratien"
+  },
+  {
+   "de": "der Bundestag",
+   "en": "German federal parliament",
+   "pos": "noun",
+   "ex": "Der Bundestag wird alle vier Jahre gewählt.",
+   "ex_en": "The Bundestag is elected every four years.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Gesetz",
+   "en": "law",
+   "pos": "noun",
+   "ex": "Das neue Gesetz gilt ab Januar.",
+   "ex_en": "The new law applies from January.",
+   "plural": "die Gesetze"
+  },
+  {
+   "de": "das Recht",
+   "en": "right; law",
+   "pos": "noun",
+   "ex": "Alle Menschen haben die gleichen Rechte.",
+   "ex_en": "All people have the same rights.",
+   "plural": "die Rechte"
+  },
+  {
+   "de": "die Pflicht",
+   "en": "duty, obligation",
+   "pos": "noun",
+   "ex": "Wählen ist ein Recht, aber in Deutschland keine Pflicht.",
+   "ex_en": "Voting is a right, but in Germany it isn't compulsory.",
+   "plural": "die Pflichten"
+  },
+  {
+   "de": "der Bürger",
+   "en": "citizen",
+   "pos": "noun",
+   "ex": "Die Bürger können ihre Ideen auf einer Versammlung vorstellen.",
+   "ex_en": "The citizens can present their ideas at a meeting.",
+   "plural": "die Bürger"
+  },
+  {
+   "de": "die Gemeinde",
+   "en": "municipality, local community",
+   "pos": "noun",
+   "ex": "Unsere Gemeinde hat einen neuen Bürgermeister.",
+   "ex_en": "Our municipality has a new mayor.",
+   "plural": "die Gemeinden"
+  },
+  {
+   "de": "der Stadtrat",
+   "en": "town council; councillor",
+   "pos": "noun",
+   "ex": "Der Stadtrat stimmt nächste Woche über die neuen Radwege ab.",
+   "ex_en": "The town council votes on the new cycle paths next week.",
+   "plural": "die Stadträte"
+  },
+  {
+   "de": "die Demonstration",
+   "en": "demonstration, protest (short: die Demo)",
+   "pos": "noun",
+   "ex": "Am Samstag gibt es eine Demonstration für mehr Klimaschutz.",
+   "ex_en": "On Saturday there's a demonstration for more climate protection.",
+   "plural": "die Demonstrationen"
+  },
+  {
+   "de": "die Unterschrift",
+   "en": "signature",
+   "pos": "noun",
+   "ex": "Die Initiative hat 5000 Unterschriften gesammelt.",
+   "ex_en": "The initiative collected 5,000 signatures.",
+   "plural": "die Unterschriften"
+  },
+  {
+   "de": "die Umfrage",
+   "en": "survey, opinion poll",
+   "pos": "noun",
+   "ex": "Laut einer Umfrage ist die Mehrheit für das Gesetz.",
+   "ex_en": "According to a poll, the majority is in favour of the law.",
+   "plural": "die Umfragen"
+  },
+  {
+   "de": "die Mehrheit",
+   "en": "majority",
+   "pos": "noun",
+   "ex": "Die Mehrheit der Bürger hat dagegen gestimmt.",
+   "ex_en": "The majority of citizens voted against it.",
+   "plural": "die Mehrheiten"
+  },
+  {
+   "de": "die Minderheit",
+   "en": "minority",
+   "pos": "noun",
+   "ex": "Auch Minderheiten müssen geschützt werden.",
+   "ex_en": "Minorities must be protected too.",
+   "plural": "die Minderheiten"
+  },
+  {
+   "de": "das Ehrenamt",
+   "en": "voluntary work, unpaid post",
+   "pos": "noun",
+   "ex": "Neben dem Beruf hat sie ein Ehrenamt bei der Feuerwehr.",
+   "ex_en": "Alongside her job she volunteers with the fire brigade.",
+   "plural": "die Ehrenämter"
+  },
+  {
+   "de": "das Engagement",
+   "en": "commitment, involvement",
+   "pos": "noun",
+   "ex": "Wir danken allen Helfern für ihr Engagement.",
+   "ex_en": "We thank all the helpers for their commitment.",
+   "plural": "die Engagements"
+  },
+  {
+   "de": "der Verein",
+   "en": "club, association",
+   "pos": "noun",
+   "ex": "Ich bin seit zehn Jahren Mitglied im Sportverein.",
+   "ex_en": "I've been a member of the sports club for ten years.",
+   "plural": "die Vereine"
+  },
+  {
+   "de": "die Tafel",
+   "en": "food bank; (also: blackboard)",
+   "pos": "noun",
+   "ex": "Die Tafel verteilt Lebensmittel an Menschen mit wenig Geld.",
+   "ex_en": "The food bank hands out food to people with little money.",
+   "plural": "die Tafeln"
+  },
+  {
+   "de": "die Spende",
+   "en": "donation",
+   "pos": "noun",
+   "ex": "Die Organisation lebt von Spenden.",
+   "ex_en": "The organisation depends on donations.",
+   "plural": "die Spenden"
+  },
+  {
+   "de": "die Hilfsorganisation",
+   "en": "aid organisation, charity",
+   "pos": "noun",
+   "ex": "Mein Bruder arbeitet für eine Hilfsorganisation in Afrika.",
+   "ex_en": "My brother works for an aid organisation in Africa.",
+   "plural": "die Hilfsorganisationen"
+  },
+  {
+   "de": "die Armut",
+   "en": "poverty",
+   "pos": "noun",
+   "ex": "Auch in reichen Ländern gibt es Armut.",
+   "ex_en": "There is poverty in rich countries too.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Arbeitslosigkeit",
+   "en": "unemployment",
+   "pos": "noun",
+   "ex": "Die Arbeitslosigkeit ist im letzten Jahr gesunken.",
+   "ex_en": "Unemployment fell last year.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Altersarmut",
+   "en": "poverty in old age",
+   "pos": "noun",
+   "ex": "Viele Frauen sind von Altersarmut betroffen.",
+   "ex_en": "Many women are affected by poverty in old age.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Steuer",
+   "en": "tax",
+   "pos": "noun",
+   "ex": "Wer mehr verdient, zahlt mehr Steuern.",
+   "ex_en": "Anyone who earns more pays more tax.",
+   "plural": "die Steuern"
+  },
+  {
+   "de": "die Gleichberechtigung",
+   "en": "equality (of rights), equal rights",
+   "pos": "noun",
+   "ex": "Frauen kämpfen seit über hundert Jahren für Gleichberechtigung.",
+   "ex_en": "Women have been fighting for equal rights for over a hundred years.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Integration",
+   "en": "integration",
+   "pos": "noun",
+   "ex": "Sprachkurse sind wichtig für die Integration.",
+   "ex_en": "Language courses are important for integration.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Mindestlohn",
+   "en": "minimum wage",
+   "pos": "noun",
+   "ex": "Obwohl der Mindestlohn gestiegen ist, reicht vielen das Geld nicht.",
+   "ex_en": "Although the minimum wage has gone up, many people don't have enough money.",
+   "plural": "die Mindestlöhne"
+  },
+  {
+   "de": "wählen",
+   "en": "to vote; to elect; to choose",
+   "pos": "verb",
+   "ex": "In Deutschland darf man ab 18 den Bundestag wählen.",
+   "ex_en": "In Germany you can vote in Bundestag elections from age 18.",
+   "forms": "wählt, wählte, hat gewählt"
+  },
+  {
+   "de": "abstimmen über + Akk.",
+   "en": "to vote on; separable",
+   "pos": "verb",
+   "ex": "Die Bürger stimmen über den neuen Park ab.",
+   "ex_en": "The citizens are voting on the new park.",
+   "forms": "stimmt ab, stimmte ab, hat abgestimmt"
+  },
+  {
+   "de": "sich einsetzen für + Akk.",
+   "en": "to stand up for, to campaign for; separable",
+   "pos": "verb",
+   "ex": "Sie setzt sich für die Rechte von Kindern ein.",
+   "ex_en": "She campaigns for children's rights.",
+   "forms": "setzt sich ein, setzte sich ein, hat sich eingesetzt"
+  },
+  {
+   "de": "demonstrieren",
+   "en": "to demonstrate, to protest",
+   "pos": "verb",
+   "ex": "Tausende Menschen haben gegen das Gesetz demonstriert.",
+   "ex_en": "Thousands of people demonstrated against the law.",
+   "forms": "demonstriert, demonstrierte, hat demonstriert"
+  },
+  {
+   "de": "spenden",
+   "en": "to donate",
+   "pos": "verb",
+   "ex": "Jedes Jahr zu Weihnachten spende ich Geld.",
+   "ex_en": "Every year at Christmas I donate money.",
+   "forms": "spendet, spendete, hat gespendet"
+  },
+  {
+   "de": "unterstützen",
+   "en": "to support",
+   "pos": "verb",
+   "ex": "Die Stadt unterstützt Vereine mit Geld.",
+   "ex_en": "The town supports clubs with money.",
+   "forms": "unterstützt, unterstützte, hat unterstützt"
+  },
+  {
+   "de": "fordern",
+   "en": "to demand",
+   "pos": "verb",
+   "ex": "Die Gewerkschaft fordert höhere Löhne.",
+   "ex_en": "The union is demanding higher wages.",
+   "forms": "fordert, forderte, hat gefordert"
+  },
+  {
+   "de": "beschließen",
+   "en": "to decide (formally), to pass (a law)",
+   "pos": "verb",
+   "ex": "Der Bundestag hat ein neues Gesetz beschlossen.",
+   "ex_en": "The Bundestag has passed a new law.",
+   "forms": "beschließt, beschloss, hat beschlossen"
+  },
+  {
+   "de": "sich beteiligen an + Dat.",
+   "en": "to take part in",
+   "pos": "verb",
+   "ex": "Viele Schüler haben sich an der Aktion beteiligt.",
+   "ex_en": "Many pupils took part in the campaign.",
+   "forms": "beteiligt sich, beteiligte sich, hat sich beteiligt"
+  },
+  {
+   "de": "benachteiligen",
+   "en": "to discriminate against, to put at a disadvantage",
+   "pos": "verb",
+   "ex": "Niemand darf wegen seiner Herkunft benachteiligt werden.",
+   "ex_en": "No one may be discriminated against because of their origin.",
+   "forms": "benachteiligt, benachteiligte, hat benachteiligt"
+  },
+  {
+   "de": "verbessern",
+   "en": "to improve",
+   "pos": "verb",
+   "ex": "Die Stadt will die Situation der Obdachlosen verbessern.",
+   "ex_en": "The city wants to improve the situation of homeless people.",
+   "forms": "verbessert, verbesserte, hat verbessert"
+  },
+  {
+   "de": "politisch",
+   "en": "political",
+   "pos": "adj",
+   "ex": "Ich bin nicht in einer Partei, aber politisch interessiert.",
+   "ex_en": "I'm not in a party, but I'm interested in politics."
+  },
+  {
+   "de": "sozial",
+   "en": "social",
+   "pos": "adj",
+   "ex": "Sie macht ein freiwilliges soziales Jahr in einem Krankenhaus.",
+   "ex_en": "She's doing a voluntary social year in a hospital."
+  },
+  {
+   "de": "ehrenamtlich",
+   "en": "voluntary, unpaid",
+   "pos": "adj",
+   "ex": "Er arbeitet ehrenamtlich als Trainer.",
+   "ex_en": "He works as a coach on a voluntary basis."
+  },
+  {
+   "de": "freiwillig",
+   "en": "voluntary",
+   "pos": "adj",
+   "ex": "Die Teilnahme ist freiwillig.",
+   "ex_en": "Taking part is voluntary."
+  },
+  {
+   "de": "gerecht",
+   "en": "fair, just",
+   "pos": "adj",
+   "ex": "Ist es gerecht, dass alle die gleiche Steuer zahlen?",
+   "ex_en": "Is it fair that everyone pays the same tax?"
+  },
+  {
+   "de": "wahlberechtigt",
+   "en": "eligible to vote",
+   "pos": "adj",
+   "ex": "Rund 60 Millionen Deutsche sind wahlberechtigt.",
+   "ex_en": "Around 60 million Germans are eligible to vote."
+  },
+  {
+   "de": "obwohl",
+   "en": "although (verb at the end)",
+   "pos": "conj",
+   "ex": "Obwohl ich müde war, bin ich zur Versammlung gegangen.",
+   "ex_en": "Although I was tired, I went to the meeting."
+  },
+  {
+   "de": "trotzdem",
+   "en": "nevertheless, still, anyway",
+   "pos": "adv",
+   "ex": "Es hat geregnet. Trotzdem sind viele gekommen.",
+   "ex_en": "It rained. Nevertheless, lots of people came."
+  },
+  {
+   "de": "sodass / so dass",
+   "en": "so that, with the result that (verb at the end)",
+   "pos": "conj",
+   "ex": "Der Bus kam nicht, sodass ich zu spät kam.",
+   "ex_en": "The bus didn't come, so I was late."
+  },
+  {
+   "de": "falls",
+   "en": "if, in case (verb at the end)",
+   "pos": "conj",
+   "ex": "Falls du Hilfe brauchst, ruf mich an.",
+   "ex_en": "If you need help, call me."
+  },
+  {
+   "de": "indem",
+   "en": "by (doing something) (verb at the end)",
+   "pos": "conj",
+   "ex": "Man kann helfen, indem man Kleidung spendet.",
+   "ex_en": "You can help by donating clothes."
+  },
+  {
+   "de": "zur Wahl gehen",
+   "en": "to go and vote",
+   "pos": "phrase",
+   "ex": "Am Sonntag gehe ich zur Wahl.",
+   "ex_en": "On Sunday I'm going to vote."
+  },
+  {
+   "de": "der Wahlkampf",
+   "en": "election campaign",
+   "pos": "noun",
+   "ex": "Im Wahlkampf versprechen die Parteien viel.",
+   "ex_en": "During an election campaign the parties promise a lot.",
+   "plural": "die Wahlkämpfe"
+  },
+  {
+   "de": "sich Gedanken machen über + Akk.",
+   "en": "to think about, to be concerned about",
+   "pos": "phrase",
+   "ex": "Ich mache mir Gedanken über die Zukunft meiner Kinder.",
+   "ex_en": "I'm concerned about my children's future."
+  },
+  {
+   "de": "Stellung nehmen zu + Dat.",
+   "en": "to comment on, to state one's position on",
+   "pos": "phrase",
+   "ex": "Die Ministerin wollte nicht zu dem Thema Stellung nehmen.",
+   "ex_en": "The minister didn't want to comment on the issue."
+  },
+  {
+   "de": "auf die Straße gehen",
+   "en": "to take to the streets, to protest",
+   "pos": "phrase",
+   "ex": "Für ihre Rechte sind die Menschen auf die Straße gegangen.",
+   "ex_en": "People took to the streets for their rights."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "konzessiv-konsekutiv",
+   "title": "Konzessive und konsekutive Sätze: obwohl/trotzdem, sodass/so … dass",
+   "explain": "Two kinds of clause common in discussions: the **concessive** (something happens *despite* a reason against it) and the **consecutive** (the *result* of something else).\n\n**1. Concessive: obwohl and trotzdem**\n\n| | type | word order | example |\n|---|---|---|---|\n| **obwohl** | conjunction (subordinate clause) | verb at the **end** | **Obwohl** es **regnete**, kamen viele Leute. |\n| **trotzdem** | adverb (main clause) | verb **second** | Es regnete. **Trotzdem kamen** viele Leute. |\n| *trotz* + Gen. | preposition (b1-08) | + noun | **Trotz des Regens** kamen viele Leute. |\n\nAll three say the same thing. *obwohl* introduces the \"obstacle\"; *trotzdem* stands in the clause with the unexpected result. *trotzdem* can also move into the middle: *Viele Leute kamen **trotzdem**.*\n\n**2. Consecutive: sodass and so … dass**\n\n| | meaning | example |\n|---|---|---|\n| **sodass** (also: *so dass*) | so that, with the result that | Der Saal war voll, **sodass** viele draußen stehen **mussten**. |\n| **so** + adjective/adverb … **dass** | so … that | Der Saal war **so** voll, **dass** viele draußen stehen **mussten**. |\n\nBoth clauses have the verb at the end. Use *so … dass* when you want to stress the adjective (*so voll*); use *sodass* when the result simply follows. Compare *deshalb* (A2), which starts a main clause: *Der Saal war voll. **Deshalb mussten** viele draußen stehen.*\n\n**Examples**\n\n- **Obwohl** sie wenig Zeit **hat**, arbeitet sie ehrenamtlich. — *Although she has little time, she volunteers.*\n- Die Rede war **so** langweilig, **dass** viele Zuhörer **gingen**. — *The speech was so boring that many listeners left.*\n\n**Word order:** conjunction → verb at the end; *trotzdem* at the start → verb right after it. If the *obwohl*-clause comes first, the main clause starts with its verb: ***Obwohl** es regnete, **kamen** viele.*\n\n**Pitfalls for English speakers**\n\n- Treating *trotzdem* like *although*: ~~Trotzdem es regnet, …~~ → ***Obwohl** es regnet, …*\n- Forgetting the inversion after *trotzdem*: ~~Trotzdem viele Leute kamen~~ → *Trotzdem **kamen** viele Leute.*\n- English *so that* can mean purpose (*damit*, A2) or result (*sodass*). German keeps them apart: *Ich spreche laut, **damit** alle mich hören* (purpose) vs. *Ich sprach laut, **sodass** alle mich hörten* (result).\n\n**The reason family: weil, da, denn, nämlich and deshalb, deswegen, darum, daher.** Giving a reason is the other half of every argument. You know *weil* and *denn* (A2) and *deshalb* (A2); here is the whole family:\n\n| word | type | word order | example |\n|---|---|---|---|\n| **weil** | conjunction | verb at the **end** | Ich bleibe zu Hause, **weil** ich krank **bin**. |\n| **da** | conjunction, often first; a bit more formal | verb at the **end** | **Da** ich krank **bin**, bleibe ich zu Hause. |\n| **denn** | links two main clauses | **normal** order | Ich bleibe zu Hause, **denn** ich **bin** krank. |\n| **nämlich** | adverb, in the middle of the second sentence | verb second | Ich bleibe zu Hause. Ich **bin nämlich** krank. |\n\nFor the **result**, *deshalb*, *deswegen* and *darum* mean the same; *daher* is the same but a little more formal. All four count as position 1, so the verb follows: *Ich bin krank. **Deshalb / Deswegen / Darum / Daher bleibe** ich zu Hause.*\n\n- To answer the question *Warum?*, use ***Weil** ich krank bin.* It can stand alone, unlike *denn*.\n- *nämlich* never stands at the start of the sentence: ~~Nämlich ich bin krank~~.\n- Don't confuse *da* (since, because: verb at the end) with *da* (there, then: verb second): *Da **war** niemand.* — *There was nobody there.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "___ er krank war, ist er zur Wahl gegangen.",
+     "answers": [
+      "Obwohl"
+     ],
+     "en": "Although he was ill, he went to vote."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er war krank. ___ ist er zur Wahl gegangen.",
+     "answers": [
+      "Trotzdem"
+     ],
+     "en": "He was ill. Even so, he went to vote."
+    },
+    {
+     "type": "gap",
+     "prompt": "Es regnete stark, ___ die Demonstration abgesagt wurde.",
+     "answers": [
+      "sodass",
+      "so dass"
+     ],
+     "en": "It rained heavily, so the demonstration was called off."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Rede war ___ langweilig, dass viele Zuhörer gegangen sind.",
+     "answers": [
+      "so"
+     ],
+     "en": "The speech was so boring that many listeners left."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich engagiere mich im Verein, obwohl ich wenig Zeit ___.",
+     "answers": [
+      "habe"
+     ],
+     "en": "I'm active in the club although I have little time."
+    },
+    {
+     "type": "choice",
+     "prompt": "Obwohl die Wahlbeteiligung hoch war, ___",
+     "options": [
+      "die Partei hat verloren.",
+      "hat die Partei verloren.",
+      "verloren die Partei hat."
+     ],
+     "answer": 1,
+     "explain": "After a subordinate clause in first position, the main clause starts with its **verb**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Sie hat wenig Geld. ___ spendet sie jeden Monat 20 Euro.",
+     "options": [
+      "Obwohl",
+      "Trotzdem",
+      "Sodass"
+     ],
+     "answer": 1,
+     "explain": "The verb comes right after the gap, so we need the adverb **trotzdem** (verb second)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Saal war voll, ___ viele draußen stehen mussten.",
+     "options": [
+      "sodass",
+      "obwohl",
+      "trotzdem"
+     ],
+     "answer": 0,
+     "explain": "The second part is the **result** of the first: **sodass**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er war ___ nervös, ___ er kaum sprechen konnte.",
+     "options": [
+      "so … dass",
+      "sodass … so",
+      "zu … dass"
+     ],
+     "answer": 0,
+     "explain": "Stressing the adjective: **so** nervös, **dass** …"
+    },
+    {
+     "type": "transform",
+     "prompt": "Use obwohl: Das Wetter war schlecht. Trotzdem kamen viele Leute zur Demo.",
+     "answers": [
+      "Obwohl das Wetter schlecht war, kamen viele Leute zur Demo.",
+      "Viele Leute kamen zur Demo, obwohl das Wetter schlecht war."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use trotzdem: Obwohl er keine Zeit hat, hilft er bei der Tafel.",
+     "answers": [
+      "Er hat keine Zeit. Trotzdem hilft er bei der Tafel.",
+      "Er hat keine Zeit, trotzdem hilft er bei der Tafel.",
+      "Er hat keine Zeit. Er hilft trotzdem bei der Tafel.",
+      "Er hat keine Zeit, er hilft trotzdem bei der Tafel."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use so … dass: Der Kandidat sprach sehr leise. Niemand verstand ihn.",
+     "answers": [
+      "Der Kandidat sprach so leise, dass niemand ihn verstand.",
+      "Der Kandidat sprach so leise, dass ihn niemand verstand."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use sodass: Es gab einen Stau. Ich kam zu spät zur Sitzung.",
+     "answers": [
+      "Es gab einen Stau, sodass ich zu spät zur Sitzung kam.",
+      "Es gab einen Stau, so dass ich zu spät zur Sitzung kam."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "ehrenamtlich",
+      "Zeit",
+      "sie",
+      "hat",
+      "sie",
+      "Obwohl",
+      ".",
+      "arbeitet",
+      "wenig",
+      ","
+     ],
+     "answers": [
+      "Obwohl sie wenig Zeit hat, arbeitet sie ehrenamtlich.",
+      "Sie arbeitet ehrenamtlich, obwohl sie wenig Zeit hat."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Although many people are dissatisfied, they don't vote.",
+     "answers": [
+      "Obwohl viele Menschen unzufrieden sind, gehen sie nicht wählen.",
+      "Obwohl viele Menschen unzufrieden sind, wählen sie nicht.",
+      "Obwohl viele Leute unzufrieden sind, gehen sie nicht wählen.",
+      "Obwohl viele Leute unzufrieden sind, wählen sie nicht.",
+      "Obwohl viele Menschen unzufrieden sind, gehen sie nicht zur Wahl.",
+      "Obwohl viele Leute unzufrieden sind, gehen sie nicht zur Wahl."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The speech was so good that everyone clapped.",
+     "answers": [
+      "Die Rede war so gut, dass alle geklatscht haben.",
+      "Die Rede war so gut, dass alle klatschten.",
+      "Die Rede war so gut, dass alle applaudiert haben.",
+      "Die Rede war so gut, dass alle applaudierten."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ es stark regnete, sind nur wenige Leute zur Demonstration gekommen.",
+     "answers": [
+      "Da",
+      "Weil"
+     ],
+     "en": "Since it was raining hard, only a few people came to the demonstration."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Er geht nicht wählen, denn er ist erst 16.",
+      "Er geht nicht wählen, denn er erst 16 ist.",
+      "Er geht nicht wählen, denn ist er erst 16."
+     ],
+     "answer": 0,
+     "explain": "After *denn* the clause keeps normal word order: subject, then verb."
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit nämlich, in zwei Sätzen: Ich kann nicht kommen, weil ich arbeiten muss.",
+     "answers": [
+      "Ich kann nicht kommen. Ich muss nämlich arbeiten."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Deswegen",
+      "engagiert",
+      "sie",
+      "sich",
+      "im",
+      "Verein",
+      "."
+     ],
+     "answers": [
+      "Deswegen engagiert sie sich im Verein."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Since the bus didn't come, we walked.",
+     "answers": [
+      "Da der Bus nicht kam, sind wir zu Fuß gegangen.",
+      "Da der Bus nicht kam, gingen wir zu Fuß.",
+      "Weil der Bus nicht kam, sind wir zu Fuß gegangen.",
+      "Weil der Bus nicht kam, gingen wir zu Fuß.",
+      "Da der Bus nicht gekommen ist, sind wir zu Fuß gegangen.",
+      "Weil der Bus nicht gekommen ist, sind wir zu Fuß gegangen.",
+      "Da der Bus nicht kam, sind wir gelaufen.",
+      "Weil der Bus nicht kam, sind wir gelaufen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ die Kaltmiete niedrig ist, ist die Wohnung am Ende teuer.",
+     "answers": [
+      "Obwohl"
+     ],
+     "en": "Although the basic rent is low, the flat ends up expensive."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with sodass: Der Aufzug ist kaputt. Wir müssen die Treppe nehmen.",
+     "answers": [
+      "Der Aufzug ist kaputt, sodass wir die Treppe nehmen müssen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Wohnungsnot ist ___ groß, ___ viele Leute weit pendeln.",
+     "answers": [
+      "so | dass"
+     ],
+     "en": "The housing shortage is so great that many people commute a long way."
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Er geht wählen, trotzdem er keine Partei gut findet.",
+     "answers": [
+      "Er geht wählen, obwohl er keine Partei gut findet.",
+      "Obwohl er keine Partei gut findet, geht er wählen.",
+      "Er findet keine Partei gut, trotzdem geht er wählen.",
+      "Er findet keine Partei gut. Trotzdem geht er wählen.",
+      "Er findet keine Partei gut, geht aber trotzdem wählen."
+     ],
+     "explain": "*trotzdem* is an adverb: it takes the verb right after it, not at the end. To send the verb to the end, use the conjunction **obwohl**."
+    },
+    {
+     "type": "gap",
+     "prompt": "Meine Schwester hilft jeden Samstag in einem Verein, ___ sie sehr wenig Freizeit hat. Die Arbeit ist anstrengend, ___ macht sie ihr Spaß. Letzten Monat kamen so viele Leute, ___ der Platz im Saal nicht reichte. Viele Helfer fehlten, ___ sie bis zum Abend bleiben musste.",
+     "answers": [
+      "obwohl | trotzdem | dass | sodass",
+      "obwohl | trotzdem | dass | so dass",
+      "obwohl | dennoch | dass | sodass",
+      "obwohl | dennoch | dass | so dass",
+      "auch wenn | trotzdem | dass | sodass",
+      "auch wenn | trotzdem | dass | so dass",
+      "auch wenn | dennoch | dass | sodass",
+      "auch wenn | dennoch | dass | so dass",
+      "obwohl | trotzdem | dass | weshalb",
+      "obwohl | dennoch | dass | weshalb",
+      "auch wenn | trotzdem | dass | weshalb",
+      "auch wenn | dennoch | dass | weshalb"
+     ],
+     "en": "My sister helps at a club every Saturday, although she has very little free time. The work is tiring, but she still enjoys it. Last month so many people came that there wasn't enough room in the hall. Many helpers were missing, so she had to stay until the evening."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences about volunteering (yours or someone else's).",
+     "criteria": "Must use obwohl or trotzdem, and sodass or so … dass, with the correct word order: verb at the end after obwohl, sodass and dass; verb straight after trotzdem.",
+     "model": "Obwohl ich viel arbeite, helfe ich einmal pro Woche im Altenheim. Die Arbeit ist manchmal schwer, trotzdem macht sie mir Spaß. Die alten Leute freuen sich so sehr, dass ich gern wiederkomme."
+    }
+   ]
+  },
+  {
+   "id": "konditional-modal-falls-indem",
+   "title": "Konditionale und modale Sätze: falls, indem",
+   "explain": "Two more subordinating conjunctions (verb at the end) help you argue and explain: **falls** for conditions and **indem** for the way something is done.\n\n**1. falls: if, in case**\n\n*falls* introduces a **condition** that may or may not happen. It is close to *wenn*, but there is a difference:\n\n| | conditional (*if*) | temporal (*when, whenever*) |\n|---|---|---|\n| **wenn** | ✓ *Wenn es regnet, bleiben wir drinnen.* | ✓ *Wenn ich nach Hause komme, koche ich.* |\n| **falls** | ✓ *Falls es regnet, bleiben wir drinnen.* | ✗ |\n\nSo *falls* makes clear that you mean \"if / in case\", and it stresses that the thing is only possible. It's common in instructions and offers: ***Falls** Sie Fragen haben, melden Sie sich.* For extra politeness or uncertainty you can add *sollte*: *Falls Sie Fragen haben **sollten**, …*\n\n**2. indem: by (doing)**\n\n*indem* answers the question **Wie?** (*how? by what means?*). It is the German for English *by + -ing*. Usually both clauses have the **same subject**, but they don't have to.\n\n| question | answer with indem |\n|---|---|\n| **Wie** kann man Menschen helfen? | Man kann helfen, **indem** man Geld **spendet**. |\n| **Wie** hat sie Deutsch gelernt? | Sie hat Deutsch gelernt, **indem** sie viel **gelesen hat**. |\n\nYou can also use *dadurch, dass*: *Man kann **dadurch** helfen, **dass** man Geld spendet* (more formal). With a noun, use *durch* + Akk.: ***durch** Spenden*.\n\n**Examples**\n\n- **Falls** du morgen Zeit **hast**, komm doch zur Versammlung. — *If you have time tomorrow, do come to the meeting.*\n- Nimm einen Schirm mit, **falls** es **regnet**. — *Take an umbrella in case it rains.*\n- Die Stadt will die Wahlbeteiligung erhöhen, **indem** sie die Bürger besser **informiert**. — *The city wants to raise turnout by informing citizens better.*\n- **Indem** wir weniger Auto fahren, schützen wir die Umwelt. — *By driving less we protect the environment.*\n\n**Step by step:** for a possible condition, start with *falls* and put the verb at the end; the main clause then begins with its verb (***Falls** du Hilfe **brauchst**, **ruf** mich an*). For a method, finish the main clause, add a comma, *indem* + the means + verb at the end.\n\n**Pitfalls for English speakers**\n\n- Translating *by -ing* with a preposition: ~~durch spenden Geld~~ / ~~bei Spenden~~ → *indem man Geld **spendet***.\n- Using *falls* for time: ~~Falls ich 18 bin, …~~ (that will certainly happen) → *Wenn ich 18 bin, …*\n- Forgetting that *indem* needs a full clause with a subject: ~~indem Flyer verteilen~~ → *indem **wir** Flyer **verteilen***.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "___ es morgen regnet, findet das Fest im Saal statt.",
+     "answers": [
+      "Falls",
+      "Wenn"
+     ],
+     "en": "If it rains tomorrow, the party will take place in the hall."
+    },
+    {
+     "type": "gap",
+     "prompt": "Man kann Menschen helfen, ___ man Geld spendet.",
+     "answers": [
+      "indem"
+     ],
+     "en": "You can help people by donating money."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich bleibe zu Hause, falls mein Sohn krank ___.",
+     "answers": [
+      "ist",
+      "wird"
+     ],
+     "en": "I'll stay at home in case my son is ill."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wie kann man die Wahlbeteiligung erhöhen? — ___ man die Bürger besser informiert.",
+     "answers": [
+      "Indem"
+     ],
+     "en": "How can turnout be increased? — By informing citizens better."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er hat Deutsch gelernt, indem er viele Filme gesehen ___.",
+     "answers": [
+      "hat"
+     ],
+     "en": "He learned German by watching lots of films."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wie habt ihr so viele Leute erreicht? — ___ wir Flyer verteilt haben.",
+     "options": [
+      "Indem",
+      "Falls",
+      "Sodass"
+     ],
+     "answer": 0,
+     "explain": "The answer to **wie?** (by what means) is an **indem**-clause."
+    },
+    {
+     "type": "choice",
+     "prompt": "Nimm einen Schirm mit, ___ es regnet.",
+     "options": [
+      "indem",
+      "falls",
+      "obwohl"
+     ],
+     "answer": 1,
+     "explain": "A possible condition, *in case*: **falls**."
+    },
+    {
+     "type": "choice",
+     "prompt": "You can save energy by switching off the light.",
+     "options": [
+      "Man kann Energie sparen, indem man das Licht ausschaltet.",
+      "Man kann Energie sparen, durch man das Licht ausschaltet.",
+      "Man kann Energie sparen, indem das Licht ausschalten."
+     ],
+     "answer": 0,
+     "explain": "*by + -ing* = **indem** + a full clause with subject and verb at the end."
+    },
+    {
+     "type": "choice",
+     "prompt": "Falls Sie Hilfe brauchen, ___",
+     "options": [
+      "melden Sie sich bei uns.",
+      "Sie melden sich bei uns.",
+      "sich bei uns melden Sie."
+     ],
+     "answer": 0,
+     "explain": "After the *falls*-clause, the main clause starts with its **verb**."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ ich 18 bin, darf ich wählen.",
+     "options": [
+      "Falls",
+      "Wenn",
+      "Indem"
+     ],
+     "answer": 1,
+     "explain": "Turning 18 is certain to happen, so this is about time: **wenn**, not *falls*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Answer with indem: Wie schützt man die Umwelt? (mit dem Rad fahren)",
+     "answers": [
+      "Indem man mit dem Rad fährt.",
+      "Man schützt die Umwelt, indem man mit dem Rad fährt.",
+      "Indem man mit dem Fahrrad fährt.",
+      "Man schützt die Umwelt, indem man mit dem Fahrrad fährt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use falls: Vielleicht kommt der Bürgermeister. Dann begrüßen wir ihn.",
+     "answers": [
+      "Falls der Bürgermeister kommt, begrüßen wir ihn.",
+      "Wir begrüßen den Bürgermeister, falls er kommt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use indem: Sie unterstützt die Tafel. Sie sammelt Lebensmittel.",
+     "answers": [
+      "Sie unterstützt die Tafel, indem sie Lebensmittel sammelt."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Zeit",
+      "hilf",
+      ",",
+      "doch",
+      ".",
+      "uns",
+      "Stadtfest",
+      "du",
+      "Falls",
+      "hast",
+      "beim"
+     ],
+     "answers": [
+      "Falls du Zeit hast, hilf uns doch beim Stadtfest.",
+      "Hilf uns doch beim Stadtfest, falls du Zeit hast."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "If you can't come, please call me.",
+     "answers": [
+      "Falls du nicht kommen kannst, ruf mich bitte an.",
+      "Falls du nicht kommen kannst, ruf mich an.",
+      "Falls Sie nicht kommen können, rufen Sie mich bitte an.",
+      "Falls Sie nicht kommen können, rufen Sie mich an.",
+      "Wenn du nicht kommen kannst, ruf mich bitte an.",
+      "Wenn Sie nicht kommen können, rufen Sie mich bitte an.",
+      "Falls ihr nicht kommen könnt, ruft mich bitte an.",
+      "Wenn du nicht kommen kannst, ruf mich an.",
+      "Wenn Sie nicht kommen können, rufen Sie mich an.",
+      "Falls ihr nicht kommen könnt, ruft mich an.",
+      "Wenn ihr nicht kommen könnt, ruft mich bitte an.",
+      "Ruf mich bitte an, falls du nicht kommen kannst.",
+      "Ruf mich bitte an, wenn du nicht kommen kannst.",
+      "Rufen Sie mich bitte an, falls Sie nicht kommen können.",
+      "Rufen Sie mich bitte an, wenn Sie nicht kommen können."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She improves her German by speaking a lot.",
+     "answers": [
+      "Sie verbessert ihr Deutsch, indem sie viel spricht.",
+      "Sie verbessert ihr Deutsch, indem sie viel redet."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Er spart Geld, ___ er einen Untermieter sucht.",
+     "answers": [
+      "indem"
+     ],
+     "en": "He saves money by looking for a lodger."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with falls: Der Makler ruft an. Sag ihm bitte Bescheid.",
+     "answers": [
+      "Falls der Makler anruft, sag ihm bitte Bescheid."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We save money by renovating the kitchen ourselves.",
+     "answers": [
+      "Wir sparen Geld, indem wir die Küche selbst renovieren."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Man kann anderen Menschen helfen, indem man spendet Geld.",
+     "answers": [
+      "Man kann anderen Menschen helfen, indem man Geld spendet.",
+      "Indem man Geld spendet, kann man anderen Menschen helfen."
+     ],
+     "explain": "*indem* is a subordinating conjunction, so the conjugated verb goes to the **end** of the clause."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Sie wählen möchten, aber am Sonntag keine Zeit haben, können Sie Briefwahl beantragen. Sie wählen dann, ___ Sie die Unterlagen rechtzeitig zurückschicken. ___ Ihnen etwas fehlt, rufen Sie im Rathaus an. So kann jeder etwas verändern, ___ er seine Stimme abgibt.",
+     "answers": [
+      "Falls | indem | Falls | indem",
+      "Falls | indem | Wenn | indem",
+      "Wenn | indem | Falls | indem",
+      "Wenn | indem | Wenn | indem"
+     ],
+     "en": "If you'd like to vote but have no time on Sunday, you can apply for a postal vote. You then vote by sending the documents back in time. If anything is missing, call the town hall. In this way everyone can change something by casting their vote."
+    },
+    {
+     "type": "free",
+     "prompt": "A friend wants to get involved in your town. Write 2-3 sentences telling them how they can do it, and what to do if they have little time.",
+     "criteria": "Must use indem (the way something is done) and falls (a possible condition), each with the verb at the end. If the clause comes first, the main clause starts with its verb.",
+     "model": "Du kannst der Stadt helfen, indem du bei einem Verein mitmachst. Falls du wenig Zeit hast, kannst du auch Geld spenden. Außerdem verändert man etwas, indem man wählen geht."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Ehrenamt: Helfen, obwohl die Zeit knapp ist",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Millionen Menschen in Deutschland engagieren sich ehrenamtlich – in Sportvereinen, bei der Feuerwehr oder in sozialen Projekten.",
+    "en": "Millions of people in Germany do voluntary work – in sports clubs, with the fire brigade or in social projects."
+   },
+   {
+    "de": "Eine von ihnen ist Renate Vogel aus Kassel.",
+    "en": "One of them is Renate Vogel from Kassel."
+   },
+   {
+    "de": "Obwohl sie mit 68 Jahren eigentlich im Ruhestand ist, steht sie jeden Dienstag und Freitag bei der Tafel hinter der Theke.",
+    "en": "Although at 68 she is actually retired, she stands behind the counter at the food bank every Tuesday and Friday."
+   },
+   {
+    "de": "Die Tafel sammelt Lebensmittel, die Supermärkte nicht mehr verkaufen können, und gibt sie an Menschen mit wenig Geld weiter.",
+    "en": "The food bank collects food that supermarkets can no longer sell and passes it on to people with little money."
+   },
+   {
+    "de": "„Die Nachfrage ist in den letzten Jahren so stark gestiegen, dass wir manchmal nicht genug für alle haben“, erzählt sie.",
+    "en": "'Demand has risen so much in recent years that sometimes we don't have enough for everyone,' she says."
+   },
+   {
+    "de": "„Trotzdem gehe ich jedes Mal mit einem guten Gefühl nach Hause.“",
+    "en": "'Even so, I go home with a good feeling every time.'"
+   },
+   {
+    "de": "Früher war Renate Lehrerin. Heute unterstützt sie außerdem Kinder aus geflüchteten Familien, indem sie zweimal pro Woche mit ihnen Hausaufgaben macht.",
+    "en": "Renate used to be a teacher. Today she also supports children from refugee families by doing homework with them twice a week."
+   },
+   {
+    "de": "Auch junge Menschen wollen die Gesellschaft mitgestalten.",
+    "en": "Young people want to help shape society too."
+   },
+   {
+    "de": "Der 19-jährige Malik studiert Politik in Göttingen und hat bei der letzten Bundestagswahl zum ersten Mal gewählt.",
+    "en": "Nineteen-year-old Malik studies politics in Göttingen and voted for the first time in the last federal election."
+   },
+   {
+    "de": "„Viele in meinem Alter gehen nicht zur Wahl, weil sie denken, dass ihre Stimme nichts ändert“, sagt er.",
+    "en": "'Lots of people my age don't vote because they think their vote doesn't change anything,' he says."
+   },
+   {
+    "de": "„Das sehe ich anders. Falls wir nicht wählen, entscheiden eben andere für uns.“",
+    "en": "'I see it differently. If we don't vote, then other people decide for us.'"
+   },
+   {
+    "de": "Malik engagiert sich in einer Initiative für mehr Radwege in seiner Stadt. In manchen Stadtteilen fehlen auch Busse, und in den Vororten ist die Infrastruktur schlecht.",
+    "en": "Malik is involved in an initiative for more cycle paths in his town. In some districts there aren't enough buses either, and in the suburbs the infrastructure is poor."
+   },
+   {
+    "de": "Die Gruppe hat so viele Unterschriften gesammelt, dass der Stadtrat jetzt über das Thema abstimmen muss.",
+    "en": "The group has collected so many signatures that the town council now has to vote on the issue."
+   },
+   {
+    "de": "Doch das Ehrenamt hat auch Probleme.",
+    "en": "But voluntary work has its problems too."
+   },
+   {
+    "de": "Viele Vereine finden keine jungen Mitglieder mehr, sodass manche Angebote bald verschwinden könnten. Besonders in ländlichen Regionen ist das ein Problem.",
+    "en": "Many clubs can no longer find young members, so some activities could soon disappear. This is a problem especially in rural regions."
+   },
+   {
+    "de": "Experten fordern deshalb mehr Anerkennung für Ehrenamtliche, zum Beispiel, indem Firmen ihr Engagement bei Bewerbungen positiv bewerten.",
+    "en": "Experts are therefore calling for more recognition for volunteers, for example by companies rating their commitment positively in job applications."
+   },
+   {
+    "de": "Für Renate ist die Sache klar: „Wer hilft, bekommt viel zurück.",
+    "en": "For Renate it's clear: 'Anyone who helps gets a lot back.'"
+   },
+   {
+    "de": "Und falls jemand Lust hat, mitzumachen: Wir suchen immer Leute!“",
+    "en": "'And if anyone fancies joining in: we're always looking for people!'"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wo engagiert sich Renate Vogel?",
+    "options": [
+     "bei der Tafel und bei der Hausaufgabenhilfe",
+     "in einem Sportverein",
+     "bei der Feuerwehr"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ist das Problem der Tafel?",
+    "options": [
+     "Es gibt zu viele Helfer.",
+     "Die Nachfrage ist so stark gestiegen, dass es manchmal nicht genug für alle gibt.",
+     "Die Supermärkte geben keine Lebensmittel mehr."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Viele junge Leute wählen nicht, weil sie denken, dass ihre ___ nichts ändert.",
+    "answers": [
+     "Stimme"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hat Maliks Initiative erreicht?",
+    "options": [
+     "Die Stadt hat neue Radwege gebaut.",
+     "Der Stadtrat muss über das Thema abstimmen.",
+     "Malik ist jetzt im Stadtrat."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was fordern Experten?",
+    "options": [
+     "mehr Anerkennung für Ehrenamtliche",
+     "mehr Geld für Sportvereine",
+     "eine Pflicht zum Ehrenamt"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "speak": {
+  "title": "Wählen ab 16?",
+  "setting_en": "At a neighbourhood café, your neighbour Herr Krüger reads in the paper that some politicians want to lower the voting age for Bundestag elections to 16. Discuss whether that's a good idea and how young people could be interested in politics.",
+  "role": "Herr Krüger, 63, your neighbour, a retired engineer. Polite (uses 'Sie'), well-informed, sceptical: he thinks 16-year-olds aren't mature enough and are too influenced by social media. He can be convinced in part. Speaks clear, fairly formal B1 German, uses obwohl/trotzdem himself, and asks for concrete examples.",
+  "goals": [
+   "Say whether you are for or against voting at 16",
+   "Give a reason for your position (weil …)",
+   "Counter one of his arguments with obwohl or trotzdem",
+   "Describe a consequence with sodass or so … dass",
+   "Say how to reach young people, with indem",
+   "Say what should happen in a certain case (Falls …)",
+   "Name a point you both agree on (In diesem Punkt …)"
+  ],
+  "opener": "Haben Sie das gelesen? Einige Politiker wollen, dass schon Sechzehnjährige den Bundestag wählen dürfen. Also, ich weiß nicht … Was halten Sie davon?",
+  "useful": [
+   "Ich bin dafür / dagegen, weil …",
+   "Obwohl viele Jugendliche …, finde ich …",
+   "Das stimmt schon. Trotzdem …",
+   "Das hätte zur Folge, dass …",
+   "Man könnte junge Leute erreichen, indem …",
+   "Falls die Wahlbeteiligung …, dann …",
+   "Da haben Sie recht, aber …",
+   "In diesem Punkt sind wir uns einig."
+  ],
+  "lines": [
+   {
+    "de": "Ich bin dafür, weil es um die Zukunft der Jugendlichen geht.",
+    "en": "I'm in favour, because it's about young people's future.",
+    "frame": "Ich bin dafür, weil …"
+   },
+   {
+    "de": "Obwohl viele Jugendliche wenig Erfahrung haben, finde ich die Idee richtig.",
+    "en": "Although many young people have little experience, I think the idea is right.",
+    "frame": "Obwohl viele Jugendliche …, finde ich …"
+   },
+   {
+    "de": "Das stimmt schon, trotzdem informieren sich viele Jugendliche gut.",
+    "en": "That's true, but even so, many young people keep themselves well informed."
+   },
+   {
+    "de": "Das hätte zur Folge, dass mehr junge Leute zur Wahl gehen.",
+    "en": "The result would be that more young people go and vote."
+   },
+   {
+    "de": "Man könnte junge Leute erreichen, indem man Politik in der Schule diskutiert.",
+    "en": "You could reach young people by discussing politics at school.",
+    "frame": "Man könnte junge Leute erreichen, indem …"
+   },
+   {
+    "de": "Falls die Wahlbeteiligung sinkt, dann kann man das Gesetz wieder ändern.",
+    "en": "If turnout falls, the law can always be changed back.",
+    "frame": "Falls die Wahlbeteiligung …, dann …"
+   },
+   {
+    "de": "Da haben Sie recht, aber das gilt auch für viele Erwachsene.",
+    "en": "You're right there, but that's true of many adults too."
+   },
+   {
+    "de": "In diesem Punkt sind wir uns einig.",
+    "en": "On this point we agree."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "In an online forum people are discussing: \"Should every young person do a compulsory social year after school (e.g. in a hospital or a care home)?\" Write your opinion (about 100-120 words).",
+  "task_de": "In einem Online-Forum wird diskutiert: „Sollen alle jungen Leute nach der Schule ein Pflichtjahr im sozialen Bereich machen (z. B. im Krankenhaus oder Altenheim)?“ Schreiben Sie Ihre Meinung (ca. 100-120 Wörter).",
+  "points": [
+   "Ihre Meinung zu einem sozialen Pflichtjahr",
+   "Vorteile und Nachteile (obwohl …, trotzdem …)",
+   "Eigene Erfahrungen mit Ehrenamt oder sozialem Engagement",
+   "Ein Vorschlag, wie man junge Menschen für soziale Arbeit gewinnen kann (indem …)"
+  ],
+  "min_words": 100
+ },
+ "real": [
+  {
+   "title": "Wir haben die Wahl",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/wir-haben-die-wahl/l-38573876",
+   "minutes": 20,
+   "task": "Watch the video and note the words for elections and the political system (Bundestag, Partei, Stimme). Do the exercises, then write 3 sentences with obwohl, trotzdem and sodass about voting."
+  },
+  {
+   "title": "German Federal Elections (Bundestagswahl) | Easy German 417",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=jy7IDjU2mUo",
+   "minutes": 14,
+   "task": "Watch with German subtitles; note why people vote or don't and which issues matter to them. Give your view in 3 sentences using falls and indem."
+  }
+ ]
+}

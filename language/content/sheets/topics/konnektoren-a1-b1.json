@@ -1,0 +1,192 @@
+{
+  "id": "konnektoren-a1-b1",
+  "title": "Konnektoren A1–B1",
+  "subtitle": "Connectors by where the verb goes, with their meaning",
+  "level": "B1",
+  "pages": 1,
+  "blocks": [
+    {
+      "id": "drei-gruppen",
+      "type": "patterns",
+      "title": "Drei Gruppen",
+      "subtitle": "One sentence, three kinds of connector",
+      "units": ["a1-02", "a2-02"],
+      "points": ["a1-02/verbposition-v2-v1", "a2-02/nebensatz-weil-dass"],
+      "rows": [
+        {
+          "label": "Position 0: nichts ändert sich",
+          "pattern": "Hauptsatz, **aber / denn / und …** Subjekt + **Verb** …",
+          "example": "Ich bin müde, **aber** ich **gehe** noch einkaufen.",
+          "en": "I'm tired, but I'm still going shopping."
+        },
+        {
+          "label": "Position 1: Verb direkt danach",
+          "pattern": "Hauptsatz, **deshalb / trotzdem …** + **Verb** + Subjekt …",
+          "example": "Ich bin müde, **trotzdem gehe** ich noch einkaufen.",
+          "en": "I'm tired, but I'm going shopping anyway."
+        },
+        {
+          "label": "Nebensatz: Verb am Ende",
+          "pattern": "Hauptsatz, **weil / obwohl …** Subjekt … + **Verb**",
+          "example": "Ich gehe noch einkaufen, **obwohl** ich müde **bin**.",
+          "en": "I'm going shopping, although I'm tired."
+        }
+      ]
+    },
+    {
+      "id": "position-0",
+      "type": "table",
+      "title": "Gruppe 1: Position 0",
+      "subtitle": "The verb stays in position 2",
+      "units": ["a1-08"],
+      "points": ["a1-08/konnektor-aber-denn"],
+      "head": ["Konnektor", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["und", "and", "Ich koche, **und** du **deckst** den Tisch."],
+        ["oder", "or", "Fahren wir mit dem Rad, **oder** **nehmen** wir den Bus?"],
+        ["aber", "but", "Das Hotel war teuer, **aber** es **war** sehr schön."],
+        ["denn", "because", "Ich bleibe heute zu Hause, **denn** ich **bin** erkältet."],
+        ["sondern", "but rather (after nicht / kein)", "Sie trinkt **keinen** Kaffee, **sondern** Tee."]
+      ],
+      "note": "Memory hook: ADUSO (aber, denn, und, sondern, oder). A comma before aber, denn and sondern; none needed before und and oder."
+    },
+    {
+      "id": "position-1",
+      "type": "table",
+      "title": "Gruppe 2: Position 1",
+      "subtitle": "Konnektoradverbien: the verb comes straight after",
+      "units": ["a2-11", "b1-11"],
+      "points": ["a2-11/konnektoren-deshalb-trotzdem", "b1-11/konzessiv-konsekutiv"],
+      "head": ["Konnektor", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["deshalb / deswegen / darum", "that's why, so", "Es regnet, **deshalb bleibe** ich zu Hause."],
+        ["trotzdem / dennoch", "still, anyway", "Der Kurs ist teuer, **trotzdem mache** ich ihn."],
+        ["also", "so (a conclusion)", "Der Bus kommt nicht, **also nehmen** wir ein Taxi."],
+        ["außerdem", "besides, also", "Die Wohnung ist hell. **Außerdem ist** sie billig."],
+        ["zuerst … dann / danach", "first … then / afterwards", "**Zuerst** kaufe ich ein, **dann koche** ich."],
+        ["sonst", "otherwise", "Beeil dich, **sonst verpassen** wir den Zug."]
+      ],
+      "note": "The connector takes position 1, so the verb comes next and the subject after it: deshalb **bleibe ich**, not ~~deshalb ich bleibe~~."
+    },
+    {
+      "id": "verb-am-ende",
+      "type": "table",
+      "title": "Gruppe 3: Verb am Ende",
+      "subtitle": "Subordinating connectors start a Nebensatz",
+      "units": ["a2-02", "a2-06", "a2-08", "a2-12", "b1-01", "b1-11"],
+      "points": ["a2-02/nebensatz-weil-dass", "a2-06/nebensatz-wenn-als", "a2-08/indirekte-fragen", "a2-12/finale-saetze-um-zu-damit", "b1-01/temporale-nebensaetze-nachdem-bevor", "b1-11/konzessiv-konsekutiv"],
+      "head": ["Konnektor", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["dass", "that", "Schade, **dass** du nicht kommen **kannst**."],
+        ["weil / da", "because / as, since (da: the reason is already known; more formal, often first)", "Ich nehme den Schirm mit, **weil** es **regnet**. **Da** ich am Montag keine Zeit **habe**, müssen wir den Termin verschieben."],
+        ["ob", "whether, if", "Ich weiß nicht, **ob** er heute **kommt**."],
+        ["wenn", "when, whenever; if", "**Wenn** ich Zeit **habe**, helfe ich dir."],
+        ["als", "when (once, in the past)", "**Als** ich klein **war**, wohnten wir in Graz."],
+        ["obwohl", "although", "Er ist müde, **obwohl** er lange geschlafen **hat**."],
+        ["damit", "so that", "Ich gebe dir meine Nummer, **damit** du mich anrufen **kannst**."],
+        ["bis", "until", "Wir warten hier, **bis** der Regen **aufhört**."],
+        ["seit(dem)", "since (and still)", "**Seitdem** ich in Köln **wohne**, fahre ich Rad."],
+        ["nachdem", "after", "**Nachdem** ich gegessen **habe**, rufe ich dich an."],
+        ["während", "while", "**Während** ich **jogge**, höre ich Musik."],
+        ["bevor", "before", "**Bevor** du **gehst**, mach bitte das Licht aus."]
+      ],
+      "note": "When the Nebensatz comes first, the main clause starts with its verb: **Wenn** ich Zeit habe, **helfe** ich dir."
+    },
+    {
+      "id": "aber-sondern",
+      "type": "contrast",
+      "title": "aber oder sondern?",
+      "subtitle": "Two words for 'but'",
+      "units": ["a1-08"],
+      "points": ["a1-08/konnektor-aber-denn"],
+      "sides": [
+        {
+          "label": "aber",
+          "rule": "but: adds a contrast; the first part may be positive or negative",
+          "examples": ["Die Wohnung ist klein, **aber** gemütlich.", "Ich habe heute **keine** Zeit, **aber** morgen geht es."]
+        },
+        {
+          "label": "sondern",
+          "rule": "but rather: only after nicht or kein, puts the right thing in place of the denied one",
+          "examples": ["Ich fahre **nicht** mit dem Auto, **sondern** mit dem Rad.", "Das ist **kein** Tee, **sondern** Kaffee."]
+        }
+      ]
+    },
+    {
+      "id": "wenn-als",
+      "type": "contrast",
+      "title": "wenn oder als?",
+      "subtitle": "Two words for 'when'",
+      "units": ["a2-06"],
+      "points": ["a2-06/nebensatz-wenn-als"],
+      "sides": [
+        {
+          "label": "wenn",
+          "rule": "now or in the future, every time (also in the past), or if",
+          "examples": ["**Wenn** ich nach Hause komme, koche ich.", "**Immer wenn** es regnete, blieben wir drinnen.", "**Wenn** du willst, **können** wir zusammen lernen."]
+        },
+        {
+          "label": "als",
+          "rule": "one event or one period in the past",
+          "examples": ["**Als** ich 18 war, zog ich nach Wien.", "**Als** der Film zu Ende war, gingen wir nach Hause."]
+        }
+      ],
+      "note": "als also compares and names a role: Sie ist größer **als** ihr Bruder. Er arbeitet **als** Koch."
+    },
+    {
+      "id": "damit-um-zu",
+      "type": "contrast",
+      "title": "um … zu oder damit?",
+      "subtitle": "Saying what something is for",
+      "units": ["a2-12", "b1-02"],
+      "points": ["a2-12/finale-saetze-um-zu-damit", "b1-02/infinitiv-um-ohne-statt-zu"],
+      "sides": [
+        {
+          "label": "um … zu",
+          "rule": "the same subject in both parts: no subject, zu + infinitive at the end",
+          "examples": ["Ich lerne Deutsch, **um** in Deutschland **zu arbeiten**.", "Er spart, **um** ein Auto **zu kaufen**."]
+        },
+        {
+          "label": "damit",
+          "rule": "another subject (or the same): a full Nebensatz, the verb at the end",
+          "examples": ["Ich spreche langsam, **damit** du mich **verstehst**.", "Sie schreibt alles auf, **damit** sie nichts **vergisst**."]
+        }
+      ]
+    },
+    {
+      "id": "zweiteilige",
+      "type": "table",
+      "title": "Zweiteilige Konnektoren",
+      "subtitle": "Two-part connectors (B1)",
+      "units": ["b1-06", "b1-13"],
+      "points": ["b1-06/zweiteilige-konnektoren", "b1-06/konnektor-zwar-aber", "b1-13/je-desto"],
+      "head": ["Konnektor", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["sowohl … als auch", "both … and", "Ich mag **sowohl** Hunde **als auch** Katzen."],
+        ["nicht nur … sondern auch", "not only … but also", "Sie singt **nicht nur**, **sondern** sie tanzt **auch**."],
+        ["entweder … oder", "either … or", "**Entweder** wir kochen, **oder** wir bestellen Pizza."],
+        ["weder … noch", "neither … nor", "Ich habe **weder** Zeit **noch** Lust."],
+        ["zwar … aber", "admittedly … but", "Der Weg ist **zwar** lang, **aber** schön."],
+        ["je … desto", "the more … the more", "**Je** mehr ich übe, **desto** sicherer werde ich."]
+      ]
+    },
+    {
+      "id": "kurz-notiert",
+      "type": "rules",
+      "title": "Kurz notiert",
+      "subtitle": "Small things that cost points",
+      "units": ["a2-02"],
+      "points": ["a2-02/nebensatz-weil-dass"],
+      "items": [
+        "Two verbs in a Nebensatz: the conjugated one goes last: …, weil ich heute arbeiten **muss**.",
+        "A separable verb is whole again at the end: …, wenn der Zug **ankommt**.",
+        "Perfekt in a Nebensatz: …, obwohl er gut geschlafen **hat**.",
+        "denn, weil and da all give a reason; after weil and da the verb goes to the end, after denn it stays in position 2: …, denn ich **bin** krank / …, weil ich krank **bin**."
+      ]
+    }
+  ]
+}

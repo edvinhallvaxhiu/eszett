@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a1-03",
+ "title": "Das ist meine Familie",
+ "setting_en": "A colleague shows you photos of his family in the lunch break, then asks about yours.",
+ "role": "Lukas, 28, a friendly colleague from Leipzig, uses 'du'. Shows photos of his parents, his brother Felix and Felix's little daughter (he says 'die Tochter von Felix'). Speaks in short A1 sentences with haben, sein and mein/dein/sein/ihr; asks one question at a time and reacts warmly ('Oh, schön!', 'Wie nett!').",
+ "opener": "Hier, das ist meine Familie. Das sind meine Eltern und das ist mein Bruder Felix. Und du? Hast du Geschwister?",
+ "beats": [
+  {
+   "partner": "Shows a photo of his parents and his brother Felix, then asks if the learner has siblings.",
+   "task": "Say whether you have brothers or sisters.",
+   "guide": "Yes, I have … (a sister, two brothers …).",
+   "model": "Ja, ich habe … (eine Schwester, zwei Brüder …)."
+  },
+  {
+   "partner": "Says 'Oh, schön!' and asks the sibling's name and age.",
+   "task": "Give your sibling's name and age.",
+   "guide": "Her name is … and she's … years old.",
+   "model": "Sie heißt … und ist … Jahre alt."
+  },
+  {
+   "partner": "Reacts warmly and asks what the sibling is like.",
+   "task": "Describe your sibling with one or two adjectives.",
+   "guide": "She's very nice and quite funny.",
+   "model": "Sie ist sehr nett und ziemlich lustig."
+  },
+  {
+   "partner": "Asks about the learner's parents and where they live.",
+   "task": "Say where your parents live.",
+   "guide": "My parents live in …",
+   "model": "Meine Eltern wohnen in …"
+  },
+  {
+   "partner": "Shows another photo: a woman holding a little girl, and waits.",
+   "task": "Ask Lukas if the woman is his mother.",
+   "guide": "And who is that? Is that your mother?",
+   "model": "Und wer ist das? Ist das deine Mutter?"
+  },
+  {
+   "partner": "Says yes, that's his mother, and the girl is the daughter of Felix.",
+   "task": "Ask how old Felix's daughter is.",
+   "guide": "Oh, how sweet! How old is Felix's daughter?",
+   "model": "Oh, wie süß! Wie alt ist die Tochter von Felix?"
+  },
+  {
+   "partner": "Says she is three, then asks if the learner is married.",
+   "task": "Say whether you are married or single.",
+   "guide": "I'm … (single or married).",
+   "model": "Ich bin … (ledig oder verheiratet)."
+  },
+  {
+   "partner": "Reacts briefly and waits for a question back.",
+   "task": "Ask Lukas whether he is married.",
+   "guide": "And you? Are you married?",
+   "model": "Und du? Bist du verheiratet?"
+  },
+  {
+   "partner": "Says no, but he lives together with his girlfriend Anna, and the break is over.",
+   "task": "Tell Lukas his family is really nice.",
+   "guide": "Your family is really nice!",
+   "model": "Deine Familie ist sehr sympathisch!"
+  }
+ ]
+}

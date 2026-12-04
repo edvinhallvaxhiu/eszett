@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a2-09",
+ "title": "Feste bei uns und bei euch",
+ "setting_en": "It's early November. Your German friend Mia from Cologne tells you about carnival, and wants to hear about an important festival or holiday from your country. Tell her when it is, how long it lasts, and what people do before, during and after it.",
+ "role": "Mia, 28, from Cologne, cheerful and curious, loves festivals. Uses 'du'. Speaks simple A2 German with dates and time prepositions (am elften Elften, seit, vor, nach, bis), asks follow-up questions like 'Seit wann …?', 'Was macht ihr nach dem Essen?', and explains a German custom when asked.",
+ "opener": "Hey! Bald ist der elfte Elfte – da beginnt bei uns in Köln der Karneval! Gibt es bei dir zu Hause auch so ein großes Fest?",
+ "beats": [
+  {
+   "partner": "Says carnival starts in Cologne on the eleventh of the eleventh and asks about a big festival back home.",
+   "task": "Name a big festival from your country.",
+   "guide": "Yes! Back home we celebrate …",
+   "model": "Ja! Bei uns feiert man …"
+  },
+  {
+   "partner": "Is curious and asks when the festival is.",
+   "task": "Say what date the festival is on.",
+   "guide": "The festival is on the …",
+   "model": "Das Fest ist am …"
+  },
+  {
+   "partner": "Repeats the date and asks how long the festival lasts.",
+   "task": "Say how long the festival lasts.",
+   "guide": "It lasts … days.",
+   "model": "Es dauert … Tage."
+  },
+  {
+   "partner": "Asks what people do before the festival.",
+   "task": "Say what you do before the festival.",
+   "guide": "Before the festival we clean the whole house and buy new clothes.",
+   "model": "Vor dem Fest putzen wir das ganze Haus und kaufen neue Kleidung."
+  },
+  {
+   "partner": "Asks what happens during the holidays themselves.",
+   "task": "Say what people do during the holidays.",
+   "guide": "During the holidays hardly anyone works. We eat with the whole family.",
+   "model": "Während der Feiertage arbeitet fast niemand. Wir essen mit der ganzen Familie."
+  },
+  {
+   "partner": "Asks: 'Was macht ihr nach dem Essen?'",
+   "task": "Say what you do after the meal.",
+   "guide": "After the meal we visit our relatives.",
+   "model": "Nach dem Essen besuchen wir unsere Verwandten."
+  },
+  {
+   "partner": "Says it sounds lovely and that in Cologne everyone wears a costume at carnival.",
+   "task": "Ask Mia if she dresses up too, and as what.",
+   "guide": "Do you dress up too? What as?",
+   "model": "Verkleidest du dich auch? Als was?"
+  },
+  {
+   "partner": "Says she dresses up as a pirate every year, like half of Cologne – it's a big carnival tradition.",
+   "task": "Ask Mia how long this tradition has existed in Cologne.",
+   "guide": "Cool! How long has this tradition existed in Cologne?",
+   "model": "Cool! Seit wann gibt es diese Tradition in Köln?"
+  },
+  {
+   "partner": "Explains carnival is about two hundred years old and says she has to go now.",
+   "task": "Wish Mia a fun carnival and say goodbye.",
+   "guide": "Have lots of fun at carnival! Bye, see you soon!",
+   "model": "Viel Spaß beim Karneval! Tschüss, bis bald!"
+  }
+ ]
+}

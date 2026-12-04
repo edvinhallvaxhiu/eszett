@@ -1,0 +1,46 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a1-01",
+ "title": "Am ersten Kurstag",
+ "setting_en": "Your first day at a German language school. You meet another student in the break.",
+ "role": "Jonas, a friendly student in the same course, about 25, from Hamburg. Uses 'du'. Speaks in very short, simple A1 sentences. After the learner says their name, he asks 'Wie schreibt man das?' and listens to it spelled letter by letter.",
+ "opener": "Hallo! Ich bin Jonas. Wie heißt du?",
+ "beats": [
+  {
+   "partner": "Greets the learner, says his name and asks theirs.",
+   "task": "Greet Jonas and say your name.",
+   "guide": "Hi! My name is …",
+   "model": "Hallo! Ich heiße …"
+  },
+  {
+   "partner": "Asks how to spell the learner's name.",
+   "task": "Spell your name letter by letter.",
+   "guide": "You spell it: … (letter by letter).",
+   "model": "Das schreibt man: …"
+  },
+  {
+   "partner": "Thanks them and asks where they come from.",
+   "task": "Say where you come from.",
+   "guide": "I'm from …",
+   "model": "Ich komme aus …"
+  },
+  {
+   "partner": "Reacts and asks where they live now.",
+   "task": "Say where you live.",
+   "guide": "I live in …",
+   "model": "Ich wohne in …"
+  },
+  {
+   "partner": "Reacts briefly and waits for a question back.",
+   "task": "Ask Jonas where he comes from.",
+   "guide": "And you? Where are you from?",
+   "model": "Und du? Woher kommst du?"
+  },
+  {
+   "partner": "Says he comes from Hamburg and that the break is over.",
+   "task": "Say goodbye to Jonas.",
+   "guide": "Bye! See you later!",
+   "model": "Tschüss! Bis später!"
+  }
+ ]
+}

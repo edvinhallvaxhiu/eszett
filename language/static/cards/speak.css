@@ -1,0 +1,86 @@
+/* Playground speaking cards (js/cards/speak.js): picture, role-play, short talk, question cards, shadowing. */
+
+/* the task */
+.sp-fig img { width: 100%; max-height: 460px; object-fit: cover; border-radius: var(--r-ctl); display: block; }
+.sp-tasks, .sp-structure { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
+.sp-tasks li, .sp-structure li { line-height: 1.5; }
+.sp-topic { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0; font-size: var(--fs-reading); }
+.sp-topic .eyebrow { margin: 0; }
+
+/* recording and what was heard */
+.sp-ctrl { display: grid; gap: 12px; }
+.sp-ctrl[hidden] { display: none; }
+.sp-bar, .sp-prep { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.sp-bar[hidden], .sp-prep[hidden] { display: none; }
+.sp-take:empty, .sp-target:empty, .sp-exam:empty { display: none; }
+.sp-bar .sp-rec { flex: 1 1 260px; min-width: 0; }
+.sp-said { padding: 12px; border-radius: var(--r-ctl); background: var(--surface-2); }
+.sp-said .eyebrow { margin-bottom: 4px; }
+.sp-said p { margin: 0; line-height: 1.6; }
+.sp-take > p { margin: 8px 0 0; }
+.sp-out { display: flex; flex-direction: column; gap: 12px; }
+
+/* question cards */
+.sp-qcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 0; }
+.sp-qcard { display: grid; gap: 8px; align-content: start; padding: 12px; border-radius: var(--r-ctl); border: 1px solid var(--border); background: var(--surface); }
+.sp-qcard.is-ok { border-color: color-mix(in srgb, var(--ok) 45%, var(--border)); }
+.sp-qcard.is-bad { border-color: color-mix(in srgb, var(--danger) 40%, var(--border)); }
+.sp-qword { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: var(--fs-reading); }
+.sp-qword svg { width: var(--icon); height: var(--icon); flex: none; }
+.sp-qcard.is-ok .sp-qword svg { color: var(--ok); }
+.sp-qcard.is-bad .sp-qword svg { color: var(--danger); }
+.sp-qrec[hidden] { display: none; }
+.sp-qsaid:empty { display: none; }
+.sp-qsaid { line-height: 1.5; color: var(--text-2); }
+
+/* shadowing */
+.sp-sh-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: sp-sh; }
+.sp-sh { display: grid; gap: 8px; padding: 12px; border-radius: var(--r-ctl); border: 1px solid var(--border); counter-increment: sp-sh; }
+.sp-sh.is-ok { border-color: color-mix(in srgb, var(--ok) 45%, var(--border)); }
+.sp-sh.is-bad { border-color: color-mix(in srgb, var(--danger) 40%, var(--border)); }
+.sp-sh-line { display: flex; align-items: center; gap: 8px; font-size: var(--fs-reading); line-height: 1.5; }
+.sp-sh-line::before { content: counter(sp-sh); color: var(--muted); font-size: var(--fs-caption); min-width: 14px; }
+.sp-sh-heard:empty { display: none; }
+.sp-sh-heard { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+.sp-sh-heard svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; align-self: center; }
+.sp-sh.is-ok .sp-sh-heard svg { color: var(--ok); }
+.sp-sh.is-bad .sp-sh-heard svg { color: var(--danger); }
+
+/* role-play */
+.sp-rp-scene p { margin: 0 0 4px; line-height: 1.5; }
+.sp-rp-scene p:last-child { margin-bottom: 0; }
+.sp-rp-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 16px; margin: 0; }
+.sp-goals { margin: 4px 0 0; padding-left: 22px; display: grid; gap: 3px; }
+.sp-goals li { line-height: 1.5; transition: color 0.2s; }
+.sp-goals li.done { color: var(--ok); }
+.sp-goals li.done::marker { content: "✓  "; }
+.sp-useful { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; }
+.sp-useful li { display: flex; align-items: center; gap: 6px; }
+/* The conversation sits on the card, no box: where it scrolls, its top and bottom 8px fade out. */
+.sp-log { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; padding: 8px 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 8px, #000 calc(100% - 8px), transparent); mask-image: linear-gradient(transparent, #000 8px, #000 calc(100% - 8px), transparent); }
+.sp-log[hidden] { display: none; }
+.sp-log.done { max-height: 420px; }
+.sp-turn { display: flex; flex-direction: column; max-width: 82%; align-self: flex-start; }  /* (a bubble is as wide as its words) */
+.sp-turn.you { align-self: flex-end; align-items: flex-end; }
+.sp-bubble { padding: 8px 12px; border-radius: var(--r-card); line-height: 1.5; }
+.sp-turn.partner .sp-bubble { background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: var(--r-mark); }
+.sp-turn.you .sp-bubble { background: var(--user-bubble); border-bottom-right-radius: var(--r-mark); }
+.sp-turn.err .sp-bubble { color: var(--danger); }
+.sp-turn-tools { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; vertical-align: middle; }
+.sp-en { margin-top: 4px; }
+.sp-fix { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--text-2); }
+.sp-fix svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; color: var(--warn); }
+.sp-rp-foot { display: grid; gap: 10px; justify-items: start; }
+.sp-rp-talk { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; width: 100%; }
+.sp-rp-talk .sp-rec { flex: 1 1 220px; min-width: 0; }
+.sp-type { display: flex; gap: 6px; flex: 1 1 240px; min-width: 0; }
+.sp-type input { flex: 1; min-width: 0; }
+.sp-rp-end { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.sp-upgrades { display: grid; gap: 4px; margin: 0; }
+.sp-upgrade { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+
+@media (max-width: 560px) {
+  .sp-turn { max-width: 92%; }
+  .sp-fig img { max-height: 300px; }
+}

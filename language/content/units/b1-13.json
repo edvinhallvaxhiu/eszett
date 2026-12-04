@@ -1,0 +1,1221 @@
+{
+ "id": "b1-13",
+ "level": "B1",
+ "title": "Kunst und Kultur",
+ "title_en": "Art and culture",
+ "can_do": [
+  "Talk about films, books, music, theatre and exhibitions you like or dislike",
+  "Summarise the plot of a film or book and give your opinion of it",
+  "Read and write a short review",
+  "Link two developments with je … desto / umso",
+  "Talk about people and things in general with man, jemand, niemand, etwas, nichts, einige, manche and irgend-",
+  "Present a film or book and answer questions about it"
+ ],
+ "words": [
+  {
+   "de": "die Kunst",
+   "en": "art",
+   "pos": "noun",
+   "ex": "Ich interessiere mich vor allem für moderne Kunst.",
+   "ex_en": "I'm interested above all in modern art.",
+   "plural": "die Künste"
+  },
+  {
+   "de": "die Kultur",
+   "en": "culture",
+   "pos": "noun",
+   "ex": "Wien ist eine Stadt mit viel Kultur: Theater, Museen, Konzerte.",
+   "ex_en": "Vienna is a city with a lot of culture: theatres, museums, concerts.",
+   "plural": "die Kulturen"
+  },
+  {
+   "de": "die Ausstellung",
+   "en": "exhibition",
+   "pos": "noun",
+   "ex": "Die Ausstellung ist noch bis Ende Mai zu sehen.",
+   "ex_en": "The exhibition is on until the end of May.",
+   "plural": "die Ausstellungen"
+  },
+  {
+   "de": "das Gemälde",
+   "en": "painting",
+   "pos": "noun",
+   "ex": "Das berühmteste Gemälde des Museums hängt im ersten Stock.",
+   "ex_en": "The museum's most famous painting hangs on the first floor.",
+   "plural": "die Gemälde"
+  },
+  {
+   "de": "das Kunstwerk",
+   "en": "work of art",
+   "pos": "noun",
+   "ex": "Im Park stehen mehrere moderne Kunstwerke.",
+   "ex_en": "There are several modern works of art in the park.",
+   "plural": "die Kunstwerke"
+  },
+  {
+   "de": "der Künstler",
+   "en": "artist (f: die Künstlerin)",
+   "pos": "noun",
+   "ex": "Die Künstlerin hat das Bild in nur einer Woche gemalt.",
+   "ex_en": "The artist painted the picture in just one week.",
+   "plural": "die Künstler"
+  },
+  {
+   "de": "die Skulptur",
+   "en": "sculpture",
+   "pos": "noun",
+   "ex": "Die Skulptur ist aus Holz.",
+   "ex_en": "The sculpture is made of wood.",
+   "plural": "die Skulpturen"
+  },
+  {
+   "de": "die Führung",
+   "en": "guided tour",
+   "pos": "noun",
+   "ex": "Um 15 Uhr gibt es eine Führung durch die Ausstellung.",
+   "ex_en": "There's a guided tour of the exhibition at 3 p.m.",
+   "plural": "die Führungen"
+  },
+  {
+   "de": "die Bühne",
+   "en": "stage",
+   "pos": "noun",
+   "ex": "Nach dem Konzert kam die Band noch einmal auf die Bühne.",
+   "ex_en": "After the concert the band came back on stage.",
+   "plural": "die Bühnen"
+  },
+  {
+   "de": "die Aufführung",
+   "en": "performance",
+   "pos": "noun",
+   "ex": "Die Aufführung dauert drei Stunden mit Pause.",
+   "ex_en": "The performance lasts three hours with an interval.",
+   "plural": "die Aufführungen"
+  },
+  {
+   "de": "das Theaterstück",
+   "en": "play",
+   "pos": "noun",
+   "ex": "Wir haben ein Theaterstück von Brecht gesehen.",
+   "ex_en": "We saw a play by Brecht.",
+   "plural": "die Theaterstücke"
+  },
+  {
+   "de": "die Oper",
+   "en": "opera; opera house",
+   "pos": "noun",
+   "ex": "Zum Geburtstag hat sie Karten für die Oper bekommen.",
+   "ex_en": "For her birthday she got tickets for the opera.",
+   "plural": "die Opern"
+  },
+  {
+   "de": "der Regisseur",
+   "en": "director (film, theatre) (f: die Regisseurin)",
+   "pos": "noun",
+   "ex": "Der Regisseur hat schon drei Preise gewonnen.",
+   "ex_en": "The director has already won three prizes.",
+   "plural": "die Regisseure"
+  },
+  {
+   "de": "der Schauspieler",
+   "en": "actor (f: die Schauspielerin)",
+   "pos": "noun",
+   "ex": "Die Schauspieler waren alle großartig.",
+   "ex_en": "The actors were all brilliant.",
+   "plural": "die Schauspieler"
+  },
+  {
+   "de": "die Hauptrolle",
+   "en": "leading role",
+   "pos": "noun",
+   "ex": "Wer spielt die Hauptrolle in dem Film?",
+   "ex_en": "Who plays the lead in the film?",
+   "plural": "die Hauptrollen"
+  },
+  {
+   "de": "die Handlung",
+   "en": "plot, story",
+   "pos": "noun",
+   "ex": "Die Handlung ist etwas kompliziert, aber spannend.",
+   "ex_en": "The plot is a bit complicated but exciting.",
+   "plural": "die Handlungen"
+  },
+  {
+   "de": "die Spannung",
+   "en": "suspense; tension",
+   "pos": "noun",
+   "ex": "Bis zur letzten Minute bleibt die Spannung hoch.",
+   "ex_en": "The suspense stays high until the very last minute.",
+   "plural": "die Spannungen"
+  },
+  {
+   "de": "die Verfilmung",
+   "en": "film adaptation",
+   "pos": "noun",
+   "ex": "Die Verfilmung ist leider nicht so gut wie das Buch.",
+   "ex_en": "Unfortunately the film adaptation isn't as good as the book.",
+   "plural": "die Verfilmungen"
+  },
+  {
+   "de": "die Serie",
+   "en": "(TV) series",
+   "pos": "noun",
+   "ex": "Am Wochenende habe ich eine ganze Serie an einem Stück geschaut.",
+   "ex_en": "At the weekend I watched a whole series in one go.",
+   "plural": "die Serien"
+  },
+  {
+   "de": "der Untertitel",
+   "en": "subtitle",
+   "pos": "noun",
+   "ex": "Ich schaue Filme gern mit deutschen Untertiteln.",
+   "ex_en": "I like watching films with German subtitles.",
+   "plural": "die Untertitel"
+  },
+  {
+   "de": "der Roman",
+   "en": "novel",
+   "pos": "noun",
+   "ex": "Ihr erster Roman wurde ein Bestseller.",
+   "ex_en": "Her first novel became a bestseller.",
+   "plural": "die Romane"
+  },
+  {
+   "de": "der Autor",
+   "en": "author (f: die Autorin); not n-Deklination: den Autor, des Autors",
+   "pos": "noun",
+   "ex": "Der Autor liest heute Abend in der Buchhandlung aus seinem neuen Buch.",
+   "ex_en": "The author is reading from his new book in the bookshop this evening.",
+   "plural": "die Autoren"
+  },
+  {
+   "de": "die Figur",
+   "en": "character (in a story); figure",
+   "pos": "noun",
+   "ex": "Die Hauptfigur ist eine junge Ärztin.",
+   "ex_en": "The main character is a young doctor.",
+   "plural": "die Figuren"
+  },
+  {
+   "de": "das Kapitel",
+   "en": "chapter",
+   "pos": "noun",
+   "ex": "Das letzte Kapitel hat mich zum Weinen gebracht.",
+   "ex_en": "The last chapter made me cry.",
+   "plural": "die Kapitel"
+  },
+  {
+   "de": "die Kritik",
+   "en": "review; criticism",
+   "pos": "noun",
+   "ex": "Der Film hat sehr gute Kritiken bekommen.",
+   "ex_en": "The film has had very good reviews.",
+   "plural": "die Kritiken"
+  },
+  {
+   "de": "das Publikum",
+   "en": "audience",
+   "pos": "noun",
+   "ex": "Das Publikum hat am Ende zehn Minuten geklatscht.",
+   "ex_en": "The audience applauded for ten minutes at the end.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Sänger",
+   "en": "singer (f: die Sängerin)",
+   "pos": "noun",
+   "ex": "Die Sängerin hat eine wunderbare Stimme.",
+   "ex_en": "The singer has a wonderful voice.",
+   "plural": "die Sänger"
+  },
+  {
+   "de": "das Orchester",
+   "en": "orchestra",
+   "pos": "noun",
+   "ex": "Das Orchester spielt heute Beethoven.",
+   "ex_en": "The orchestra is playing Beethoven today.",
+   "plural": "die Orchester"
+  },
+  {
+   "de": "das Festival",
+   "en": "festival",
+   "pos": "noun",
+   "ex": "Im Sommer fahren wir auf ein Musikfestival.",
+   "ex_en": "In summer we're going to a music festival.",
+   "plural": "die Festivals"
+  },
+  {
+   "de": "der Geschmack",
+   "en": "taste",
+   "pos": "noun",
+   "ex": "Über Geschmack kann man nicht streiten.",
+   "ex_en": "There's no accounting for taste.",
+   "plural": "die Geschmäcker"
+  },
+  {
+   "de": "ausstellen",
+   "en": "to exhibit, to display; separable",
+   "pos": "verb",
+   "ex": "Das Museum stellt Bilder von jungen Künstlern aus.",
+   "ex_en": "The museum exhibits pictures by young artists.",
+   "forms": "stellt aus, stellte aus, hat ausgestellt"
+  },
+  {
+   "de": "malen",
+   "en": "to paint",
+   "pos": "verb",
+   "ex": "Monet hat oft Seerosen gemalt.",
+   "ex_en": "Monet often painted water lilies.",
+   "forms": "malt, malte, hat gemalt"
+  },
+  {
+   "de": "auftreten",
+   "en": "to perform, to appear (on stage); separable",
+   "pos": "verb",
+   "ex": "Die Band tritt heute Abend im Stadtpark auf.",
+   "ex_en": "The band is performing in the city park this evening.",
+   "forms": "tritt auf, trat auf, ist aufgetreten"
+  },
+  {
+   "de": "handeln von + Dat.",
+   "en": "to be about (a book, film)",
+   "pos": "verb",
+   "ex": "Der Roman handelt von einer Familie in Berlin.",
+   "ex_en": "The novel is about a family in Berlin.",
+   "forms": "handelt, handelte, hat gehandelt"
+  },
+  {
+   "de": "verfilmen",
+   "en": "to make into a film, to adapt for the screen",
+   "pos": "verb",
+   "ex": "Das Buch wurde schon zweimal verfilmt.",
+   "ex_en": "The book has already been filmed twice.",
+   "forms": "verfilmt, verfilmte, hat verfilmt"
+  },
+  {
+   "de": "empfehlen",
+   "en": "to recommend",
+   "pos": "verb",
+   "ex": "Ich kann dir diesen Film nur empfehlen.",
+   "ex_en": "I can really recommend this film to you.",
+   "forms": "empfiehlt, empfahl, hat empfohlen"
+  },
+  {
+   "de": "beeindrucken",
+   "en": "to impress",
+   "pos": "verb",
+   "ex": "Die Bilder haben mich sehr beeindruckt.",
+   "ex_en": "The pictures impressed me a lot.",
+   "forms": "beeindruckt, beeindruckte, hat beeindruckt"
+  },
+  {
+   "de": "berühren",
+   "en": "to touch, to move (emotionally)",
+   "pos": "verb",
+   "ex": "Die Geschichte hat mich tief berührt.",
+   "ex_en": "The story moved me deeply.",
+   "forms": "berührt, berührte, hat berührt"
+  },
+  {
+   "de": "sich langweilen",
+   "en": "to be bored",
+   "pos": "verb",
+   "ex": "In der Oper habe ich mich ein bisschen gelangweilt.",
+   "ex_en": "I was a bit bored at the opera.",
+   "forms": "langweilt sich, langweilte sich, hat sich gelangweilt"
+  },
+  {
+   "de": "bewerten",
+   "en": "to rate, to assess",
+   "pos": "verb",
+   "ex": "Die Zuschauer haben den Film mit vier Sternen bewertet.",
+   "ex_en": "The audience gave the film four stars.",
+   "forms": "bewertet, bewertete, hat bewertet"
+  },
+  {
+   "de": "veröffentlichen",
+   "en": "to publish, to release",
+   "pos": "verb",
+   "ex": "Die Band veröffentlicht im Herbst ein neues Album.",
+   "ex_en": "The band is releasing a new album in the autumn.",
+   "forms": "veröffentlicht, veröffentlichte, hat veröffentlicht"
+  },
+  {
+   "de": "verraten",
+   "en": "to give away, to reveal",
+   "pos": "verb",
+   "ex": "Bitte verrate mir nicht das Ende!",
+   "ex_en": "Please don't tell me the ending!",
+   "forms": "verrät, verriet, hat verraten"
+  },
+  {
+   "de": "beeindruckend",
+   "en": "impressive",
+   "pos": "adj",
+   "ex": "Die Aussicht vom Dach des Museums ist beeindruckend.",
+   "ex_en": "The view from the museum roof is impressive."
+  },
+  {
+   "de": "bewegend",
+   "en": "moving",
+   "pos": "adj",
+   "ex": "Es war ein sehr bewegender Film.",
+   "ex_en": "It was a very moving film."
+  },
+  {
+   "de": "unterhaltsam",
+   "en": "entertaining",
+   "pos": "adj",
+   "ex": "Das Stück ist leicht und unterhaltsam.",
+   "ex_en": "The play is light and entertaining."
+  },
+  {
+   "de": "anspruchsvoll",
+   "en": "demanding, challenging, sophisticated",
+   "pos": "adj",
+   "ex": "Der Roman ist ziemlich anspruchsvoll.",
+   "ex_en": "The novel is quite demanding."
+  },
+  {
+   "de": "überzeugend",
+   "en": "convincing",
+   "pos": "adj",
+   "ex": "Die Schauspielerin spielt sehr überzeugend.",
+   "ex_en": "The actress gives a very convincing performance."
+  },
+  {
+   "de": "kitschig",
+   "en": "kitschy, cheesy",
+   "pos": "adj",
+   "ex": "Das Ende war mir ein bisschen zu kitschig.",
+   "ex_en": "The ending was a bit too cheesy for me."
+  },
+  {
+   "de": "sehenswert",
+   "en": "worth seeing",
+   "pos": "adj",
+   "ex": "Die neue Ausstellung ist wirklich sehenswert.",
+   "ex_en": "The new exhibition is really worth seeing."
+  },
+  {
+   "de": "ausverkauft",
+   "en": "sold out",
+   "pos": "adj",
+   "ex": "Das Konzert ist leider schon ausverkauft.",
+   "ex_en": "Unfortunately the concert is already sold out."
+  },
+  {
+   "de": "je … desto / umso",
+   "en": "the … the …",
+   "pos": "conj",
+   "ex": "Je länger ich warte, desto nervöser werde ich.",
+   "ex_en": "The longer I wait, the more nervous I get."
+  },
+  {
+   "de": "jemand",
+   "en": "somebody, anybody",
+   "pos": "pron",
+   "ex": "Hat jemand meine Brille gesehen?",
+   "ex_en": "Has anybody seen my glasses?"
+  },
+  {
+   "de": "niemand",
+   "en": "nobody",
+   "pos": "pron",
+   "ex": "Niemand wusste, wie der Film endet.",
+   "ex_en": "Nobody knew how the film ends."
+  },
+  {
+   "de": "einige",
+   "en": "some, a few",
+   "pos": "pron",
+   "ex": "Einige Zuschauer sind in der Pause gegangen.",
+   "ex_en": "A few spectators left during the interval."
+  },
+  {
+   "de": "Es geht um + Akk.",
+   "en": "It's about …",
+   "pos": "phrase",
+   "ex": "In dem Buch geht es um eine Reise durch Afrika.",
+   "ex_en": "The book is about a journey through Africa."
+  },
+  {
+   "de": "Das ist Geschmackssache.",
+   "en": "That's a matter of taste.",
+   "pos": "phrase",
+   "ex": "Ob man Opern mag, ist Geschmackssache.",
+   "ex_en": "Whether you like opera is a matter of taste."
+  },
+  {
+   "de": "Das ist nicht mein Fall.",
+   "en": "It's not my thing.",
+   "pos": "phrase",
+   "ex": "Horrorfilme sind nicht mein Fall.",
+   "ex_en": "Horror films aren't my thing."
+  },
+  {
+   "de": "jemanden kaltlassen",
+   "en": "to leave someone cold; separable",
+   "pos": "phrase",
+   "ex": "Die Musik hat mich völlig kaltgelassen.",
+   "ex_en": "The music left me completely cold."
+  },
+  {
+   "de": "auf dem Programm stehen",
+   "en": "to be on the programme",
+   "pos": "phrase",
+   "ex": "Heute Abend steht Mozart auf dem Programm.",
+   "ex_en": "Mozart is on the programme this evening."
+  },
+  {
+   "de": "ein Muss sein",
+   "en": "to be a must",
+   "pos": "phrase",
+   "ex": "Für Kunstfans ist diese Ausstellung ein Muss.",
+   "ex_en": "For art lovers this exhibition is a must."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "je-desto",
+   "title": "je … desto / umso",
+   "explain": "**je … desto** (or **je … umso**) links two comparisons: when one thing increases, the other does too, the English *the … the …*:\n\n***Je** länger ich das Bild ansehe, **desto** besser gefällt es mir.* — *The longer I look at the picture, the more I like it.*\n\n**Form:** both halves contain a **comparative** (A2: *länger, besser, mehr, lieber, öfter …*). The word order is special:\n\n| part | structure | example |\n|---|---|---|\n| **je**-clause (subordinate) | **je** + comparative + … + **verb at the end** | Je mehr ich **lese**, |\n| **desto/umso**-clause (main) | **desto** + comparative + **verb** + subject … | desto mehr **verstehe** ich. |\n\nSo the *je*-part works like a *weil*-clause (verb last), while *desto* + comparative takes position 1 of the main clause, and the verb follows immediately.\n\n*desto* and *umso* mean exactly the same. The *je*-clause normally comes first.\n\n**Examples**\n\n- **Je** spannender der Film **ist**, **desto** schneller **vergeht** die Zeit. — *The more exciting the film, the faster time goes.*\n- **Je** älter ich **werde**, **umso** lieber **höre** ich klassische Musik. — *The older I get, the more I like listening to classical music.*\n- **Je** teurer die Karten **sind**, **desto** weniger Leute **kommen**. — *The more expensive the tickets, the fewer people come.*\n- **Je** früher, **desto** besser! — *The earlier, the better!* (short form without verbs)\n\n**Step by step**\n\n1. Take two sentences: *Man übt viel. Man spielt gut.*\n2. Make both adjectives comparative: *mehr … besser.*\n3. *je* + comparative + rest + verb at the end: ***Je** mehr man **übt**,*\n4. *desto* + comparative + verb + subject: ***desto** besser **spielt** man.*\n\nIf the comparative belongs to a noun, it stays with it: *Je **mehr Bücher** ich lese, desto **größer** wird mein Wortschatz.*\n\n**Pitfalls for English speakers**\n\n- Copying English word order in the second half: ~~desto ich verstehe mehr~~ → *desto mehr **verstehe** ich.*\n- Forgetting the verb at the end of the *je*-clause: ~~Je mehr ich lese Bücher~~ → *Je mehr Bücher ich **lese***.\n- Using the positive instead of the comparative: ~~je lang … desto gut~~ → *je läng**er** … desto bess**er***.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Je länger ich das Bild ansehe, ___ besser gefällt es mir.",
+     "answers": [
+      "desto",
+      "umso"
+     ],
+     "en": "The longer I look at the picture, the more I like it."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ mehr Leute kommen, desto besser ist die Stimmung.",
+     "answers": [
+      "Je"
+     ],
+     "en": "The more people come, the better the atmosphere."
+    },
+    {
+     "type": "gap",
+     "prompt": "Je ___ der Film ist, desto schneller vergeht die Zeit. (spannend)",
+     "answers": [
+      "spannender"
+     ],
+     "en": "The more exciting the film, the faster time passes."
+    },
+    {
+     "type": "gap",
+     "prompt": "Je älter ich werde, desto lieber ___ ich klassische Musik.",
+     "answers": [
+      "höre"
+     ],
+     "en": "The older I get, the more I like listening to classical music."
+    },
+    {
+     "type": "gap",
+     "prompt": "Je mehr ich lese, umso ___ wird mein Wortschatz. (groß)",
+     "answers": [
+      "größer"
+     ],
+     "en": "The more I read, the bigger my vocabulary gets."
+    },
+    {
+     "type": "gap",
+     "prompt": "Je öfter ich das Lied höre, ___ ___ gefällt es mir.",
+     "answers": [
+      "desto | mehr",
+      "umso | mehr",
+      "desto | besser",
+      "umso | besser"
+     ],
+     "en": "The more often I hear the song, the more I like it."
+    },
+    {
+     "type": "choice",
+     "prompt": "Je teurer die Karten sind, ___",
+     "options": [
+      "desto weniger Leute kommen.",
+      "desto kommen weniger Leute.",
+      "weniger Leute kommen desto."
+     ],
+     "answer": 0,
+     "explain": "*desto* + comparative phrase (*weniger Leute*) fills position 1, then the **verb**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Je ___ der Film, desto besser.",
+     "options": [
+      "kürzer",
+      "kurz",
+      "am kürzesten"
+     ],
+     "answer": 0,
+     "explain": "Both halves need the **comparative**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Je mehr Kritiken ich lese, ___",
+     "options": [
+      "desto unsicherer werde ich.",
+      "desto ich werde unsicherer.",
+      "desto unsicherer ich werde."
+     ],
+     "answer": 0,
+     "explain": "After *desto* + comparative the **verb** comes next, then the subject."
+    },
+    {
+     "type": "choice",
+     "prompt": "„Je früher, desto besser.“ means …",
+     "options": [
+      "The earlier, the better.",
+      "Earlier is not always better.",
+      "As early as possible, but not too early."
+     ],
+     "answer": 0,
+     "explain": "A short form without verbs: *the …, the …*"
+    },
+    {
+     "type": "transform",
+     "prompt": "Combine with je … desto: Man übt viel. Man spielt gut Klavier.",
+     "answers": [
+      "Je mehr man übt, desto besser spielt man Klavier.",
+      "Je mehr man übt, umso besser spielt man Klavier."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Combine with je … desto: Der Film ist lang. Die Zuschauer werden müde.",
+     "answers": [
+      "Je länger der Film ist, desto müder werden die Zuschauer.",
+      "Je länger der Film ist, umso müder werden die Zuschauer."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Combine with je … desto: Ich kenne den Künstler gut. Ich mag seine Bilder sehr.",
+     "answers": [
+      "Je besser ich den Künstler kenne, desto mehr mag ich seine Bilder.",
+      "Je besser ich den Künstler kenne, umso mehr mag ich seine Bilder."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "ins",
+      "für",
+      ".",
+      "desto",
+      "mich",
+      "Museum",
+      "Kunst",
+      "interessiere",
+      "mehr",
+      "öfter",
+      "Je",
+      "ich",
+      ",",
+      "ich",
+      "gehe"
+     ],
+     "answers": [
+      "Je öfter ich ins Museum gehe, desto mehr interessiere ich mich für Kunst."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The more I read, the more I understand.",
+     "answers": [
+      "Je mehr ich lese, desto mehr verstehe ich.",
+      "Je mehr ich lese, umso mehr verstehe ich."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The louder the music, the better!",
+     "answers": [
+      "Je lauter die Musik, desto besser!",
+      "Je lauter die Musik, umso besser!",
+      "Je lauter die Musik ist, desto besser!",
+      "Je lauter die Musik ist, umso besser!"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Je länger die Videokonferenz dauert, ___ müder werde ich.",
+     "answers": [
+      "desto",
+      "umso"
+     ],
+     "en": "The longer the video call lasts, the more tired I get."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with je … desto: Der Betreff ist genau. Die Antwort kommt schnell.",
+     "answers": [
+      "Je genauer der Betreff ist, desto schneller kommt die Antwort.",
+      "Je genauer der Betreff ist, umso schneller kommt die Antwort."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Je mehr ich lese, desto ich verstehe besser.",
+     "answers": [
+      "Je mehr ich lese, desto besser verstehe ich.",
+      "Je mehr ich lese, umso besser verstehe ich."
+     ],
+     "explain": "After *desto* comes the comparative, then straight away the **verb**: *desto **besser verstehe** ich*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich gehe gern ins Kunstmuseum. ___ länger ich vor einem Bild stehe, ___ besser gefällt es mir. Je mehr ich über die Künstlerin lese, desto ___ (interessant) finde ich ihre Arbeit. Am liebsten gehe ich früh am Morgen, denn je ___ (wenig) Leute da sind, desto ruhiger ist es.",
+     "answers": [
+      "Je | desto | interessanter | weniger",
+      "Je | umso | interessanter | weniger"
+     ],
+     "en": "I like going to the art museum. The longer I stand in front of a picture, the more I like it. The more I read about the artist, the more interesting I find her work. I prefer to go early in the morning, because the fewer people there are, the quieter it is."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences about how your taste in films, books or music works.",
+     "criteria": "Must use je … desto/umso at least twice, with a comparative in both halves, the verb at the end of the je-part and straight after the comparative in the desto-part.",
+     "model": "Je öfter ich ins Kino gehe, desto besser verstehe ich deutsche Filme. Je spannender ein Buch ist, umso schneller lese ich es. Und je lauter die Musik ist, desto weniger gefällt sie mir."
+    }
+   ]
+  },
+  {
+   "id": "indefinitpronomen",
+   "title": "Indefinitpronomen: man, jemand, niemand, etwas, nichts, einige",
+   "explain": "**Indefinite pronouns** talk about people or things without saying who or what: *somebody, nobody, something, some, one/you*. At B1 you need their **case forms**.\n\n**People: man, jemand, niemand**\n\n| | man | jemand | niemand |\n|---|---|---|---|\n| Nom. | **man** | **jemand** | **niemand** |\n| Akk. | **einen** | **jemand(en)** | **niemand(en)** |\n| Dat. | **einem** | **jemand(em)** | **niemand(em)** |\n\n- *man* (one, you, people in general) always takes the **3rd person singular**: *Im Museum **darf man** nicht fotografieren.* In the accusative and dative it becomes *einen / einem*: *Diese Musik gibt **einem** ein gutes Gefühl.* Its possessive is *sein* and its reflexive *sich*.\n- *jemand* (somebody, anybody) and *niemand* (nobody) can drop the endings in speech (*Ich habe niemand gesehen*), but the forms with endings are standard: *Kennst du **jemanden**, der Karten hat? Ich habe **niemandem** etwas gesagt.*\n\n**Things: etwas, nichts**\n\n*etwas* (something) and *nichts* (nothing) never change. A following adjective becomes a **noun** with a capital letter and the ending **-es**: *etwas **Neues**, nichts **Besonderes**, etwas **Interessantes***. In speech *etwas* is often shortened to *was*: *Hast du was gehört?*\n\n**Some: einige**\n\n*einige* (some, a few) is plural. It declines like the plural article *die* (*einige, einigen, einiger*), and an adjective after it has the **strong** ending: *einige **gute** Filme, mit einigen **guten** Freunden*. Used alone: ***Einige** sind in der Pause gegangen.* The singular *einiges* means *quite a lot (of things)*: *Der Regisseur hat **einiges** verändert.*\n\n**Examples**\n\n- Der Film war okay, aber **nichts Besonderes**. — *The film was OK, but nothing special.*\n\n**Pitfalls for English speakers**\n\n- Double negatives: ~~Niemand hat nichts gesagt~~ means the opposite of what you want. *Niemand hat **etwas** gesagt.* (Nobody said anything.)\n- English *anything* in a negative sentence is *nichts*, not ~~nicht etwas~~: *Ich habe **nichts** gesehen.*\n- Replacing *man* with *er* later in the sentence: ~~Wenn man müde ist, sollte er schlafen~~ → *…, sollte **man** schlafen.*\n\n**More words for \"some\": manche, mehrere, beide, solche, irgend-**\n\n| word | meaning | example |\n|---|---|---|\n| **manche** | some (but not all); endings like *die* | **Manche** Filme sind einfach zu lang. |\n| **mehrere** | several; adjective endings | Ich habe den Film **mehrere** Male gesehen. |\n| **beide** | both; after an article *beiden* | **Beide** Schwestern singen. / Meine **beiden** Schwestern singen. |\n| **solche** | such, like these | **Solche** Musik mag ich nicht. |\n\n***irgend-*** means *some … or other*: **irgendjemand / irgendwer** (somebody), **irgendetwas / irgendwas** (something), **irgendwo** (somewhere), **irgendwann** (sometime), **irgendwie** (somehow), **irgendein** (some or other): *Hat **irgendjemand** das Buch gelesen?*\n\n**Pronouns that replace a noun: einer, keiner, welche.** Without a noun, *ein-* and *kein-* show the gender in their ending. For a plural or an uncounted thing, *some* is **welche**:\n\n| | m | n | f | Pl. |\n|---|---|---|---|---|\n| Nom. | **einer / keiner** | **eins / keins** | **eine / keine** | **welche / keine** |\n| Akk. | **einen / keinen** | **eins / keins** | **eine / keine** | **welche / keine** |\n\n- Hast du einen Stift? — Ja, ich habe **einen**. / Nein, **keinen**.\n- Brauchst du Karten? — Nein, ich habe schon **welche**.\n\n**Pointing: der, die, das as pronouns, and derselbe.** In conversation *der, die, das* often replace a noun just mentioned, with the article's forms, first and stressed: *Kennst du den Film? — Nein, **den** kenne ich nicht.* (Dative plural: *denen*.)\n\n*the same* is **derselbe, dieselbe, dasselbe**, with both parts declined: *Wir haben **denselben** Geschmack.* Strictly, *der gleiche* is one just like it and *derselbe* the very same one.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Im Museum darf ___ nicht fotografieren.",
+     "answers": [
+      "man"
+     ],
+     "en": "You're not allowed to take photos in the museum."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe angerufen, aber ___ ist ans Telefon gegangen.",
+     "answers": [
+      "niemand"
+     ],
+     "en": "I phoned, but nobody answered."
+    },
+    {
+     "type": "gap",
+     "prompt": "Hast du am Wochenende ___ Interessantes erlebt?",
+     "answers": [
+      "etwas",
+      "was"
+     ],
+     "en": "Did you do anything interesting at the weekend?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Film war okay, aber ___ Besonderes.",
+     "answers": [
+      "nichts"
+     ],
+     "en": "The film was OK, but nothing special."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Zuschauer sind schon in der Pause gegangen.",
+     "answers": [
+      "Einige"
+     ],
+     "en": "Some spectators left during the interval."
+    },
+    {
+     "type": "gap",
+     "prompt": "Kennst du ___, der Karten für das Konzert hat?",
+     "answers": [
+      "jemanden",
+      "jemand"
+     ],
+     "en": "Do you know anyone who has tickets for the concert?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Diese Musik gibt ___ so ein gutes Gefühl.",
+     "answers": [
+      "einem"
+     ],
+     "en": "This music gives you such a good feeling."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich habe ___ im Theater getroffen.",
+     "options": [
+      "niemanden",
+      "nicht jemand",
+      "keinen jemand"
+     ],
+     "answer": 0,
+     "explain": "*nobody* in the accusative: **niemanden** (or *niemand*)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Hast du ___ Neues von Lisa gehört?",
+     "options": [
+      "etwas",
+      "einige",
+      "jemand"
+     ],
+     "answer": 0,
+     "explain": "Before a nominalised adjective (*Neues*) we use **etwas**."
+    },
+    {
+     "type": "choice",
+     "prompt": "In der Ausstellung gab es ___ sehr schöne Bilder.",
+     "options": [
+      "einige",
+      "einiges",
+      "etwas"
+     ],
+     "answer": 0,
+     "explain": "With a plural noun (*Bilder*) use the plural **einige**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wenn man einen Film im Original sieht, versteht ___ am Anfang nicht alles.",
+     "options": [
+      "er",
+      "man",
+      "sie"
+     ],
+     "answer": 1,
+     "explain": "*man* is repeated as **man**, never replaced by *er*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it negative: Ich habe jemanden gefragt.",
+     "answers": [
+      "Ich habe niemanden gefragt.",
+      "Ich habe niemand gefragt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it negative: Er hat etwas gesagt.",
+     "answers": [
+      "Er hat nichts gesagt."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "der",
+      "etwas",
+      "in",
+      "Interessantes",
+      "gelesen",
+      "jemand",
+      "Hat",
+      "?",
+      "Zeitung"
+     ],
+     "answers": [
+      "Hat jemand etwas Interessantes in der Zeitung gelesen?",
+      "Hat jemand in der Zeitung etwas Interessantes gelesen?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Nobody liked the film.",
+     "answers": [
+      "Der Film hat niemandem gefallen.",
+      "Niemandem hat der Film gefallen.",
+      "Der Film gefiel niemandem.",
+      "Niemand mochte den Film.",
+      "Niemand hat den Film gemocht."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Some of the pictures are very old.",
+     "answers": [
+      "Einige der Bilder sind sehr alt.",
+      "Einige von den Bildern sind sehr alt.",
+      "Einige Bilder sind sehr alt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Zuschauer haben den Film sehr gemocht, aber nicht alle.",
+     "answers": [
+      "Manche",
+      "Einige"
+     ],
+     "en": "Some of the audience really liked the film, but not all of them."
+    },
+    {
+     "type": "gap",
+     "prompt": "Hast du einen Regenschirm? – Ja, ich habe ___.",
+     "answers": [
+      "einen"
+     ],
+     "en": "Do you have an umbrella? – Yes, I have one."
+    },
+    {
+     "type": "gap",
+     "prompt": "Brauchst du noch Karten für das Konzert? – Nein, ich habe schon ___.",
+     "answers": [
+      "welche"
+     ],
+     "en": "Do you still need tickets for the concert? – No, I already have some."
+    },
+    {
+     "type": "choice",
+     "prompt": "Kennst du den Roman? – Nein, …",
+     "options": [
+      "den kenne ich nicht.",
+      "der kenne ich nicht.",
+      "das kenne ich nicht."
+     ],
+     "answer": 0,
+     "explain": "*der Roman* is the object here, so it's accusative masculine: *den*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir haben ___ Lehrer wie letztes Jahr. (the same)",
+     "answers": [
+      "denselben",
+      "den gleichen"
+     ],
+     "en": "We have the same teacher as last year."
+    },
+    {
+     "type": "translate",
+     "prompt": "Somebody or other told me that.",
+     "answers": [
+      "Irgendjemand hat mir das erzählt.",
+      "Irgendwer hat mir das erzählt.",
+      "Irgendjemand hat mir das gesagt.",
+      "Irgendwer hat mir das gesagt.",
+      "Das hat mir irgendjemand erzählt.",
+      "Das hat mir irgendwer erzählt.",
+      "Das hat mir irgendjemand gesagt.",
+      "Das hat mir irgendwer gesagt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Meine ___ Schwestern gehen gern ins Theater.",
+     "answers": [
+      "beiden"
+     ],
+     "en": "Both my sisters like going to the theatre."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ hat das Protokoll gelesen. Alle haben es vergessen.",
+     "answers": [
+      "Niemand"
+     ],
+     "en": "Nobody read the minutes. Everyone forgot."
+    },
+    {
+     "type": "choice",
+     "prompt": "Hat ___ den Anhang schon gesehen?",
+     "options": [
+      "jemand",
+      "jemandem",
+      "man"
+     ],
+     "answer": 0,
+     "explain": "Subject, so nominative: *jemand*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe heute noch ___ erledigt.",
+     "answers": [
+      "nichts"
+     ],
+     "en": "I haven't got anything done yet today."
+    },
+    {
+     "type": "translate",
+     "prompt": "Some requests are urgent.",
+     "answers": [
+      "Einige Anliegen sind dringend."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Ich habe gestern im Museum etwas interessant gesehen.",
+     "answers": [
+      "Ich habe gestern im Museum etwas Interessantes gesehen.",
+      "Gestern habe ich im Museum etwas Interessantes gesehen."
+     ],
+     "explain": "After *etwas* and *nichts* an adjective becomes a noun: capital letter and **-es**: *etwas **Interessantes***."
+    },
+    {
+     "type": "gap",
+     "prompt": "Gestern war ich allein im Kino, und ich kannte dort ___. Der Film war nichts ___ (besonders). ___ Zuschauer gingen schon nach einer Stunde. Hat ___ von euch den Film gesehen? Wenn ___ müde ist, bleibt man lieber zu Hause.",
+     "answers": [
+      "niemanden | Besonderes | Einige | jemand | man",
+      "niemanden | Besonderes | Manche | jemand | man",
+      "niemanden | Besonderes | Viele | jemand | man",
+      "niemand | Besonderes | Einige | jemand | man",
+      "niemand | Besonderes | Manche | jemand | man",
+      "niemand | Besonderes | Viele | jemand | man",
+      "niemanden | Besonderes | Ein paar | jemand | man",
+      "niemand | Besonderes | Ein paar | jemand | man",
+      "niemanden | Besonderes | Mehrere | jemand | man",
+      "niemand | Besonderes | Mehrere | jemand | man",
+      "niemanden | Besonderes | Einige | einer | man",
+      "niemanden | Besonderes | Manche | einer | man",
+      "niemanden | Besonderes | Viele | einer | man",
+      "niemand | Besonderes | Einige | einer | man",
+      "niemand | Besonderes | Manche | einer | man",
+      "niemand | Besonderes | Viele | einer | man",
+      "niemanden | Besonderes | Ein paar | einer | man",
+      "niemand | Besonderes | Ein paar | einer | man",
+      "niemanden | Besonderes | Mehrere | einer | man",
+      "niemand | Besonderes | Mehrere | einer | man"
+     ],
+     "en": "Yesterday I was at the cinema alone, and I didn't know anyone there. The film was nothing special. Some of the audience left after just an hour. Has anyone of you seen the film? When you're tired, you'd rather stay at home."
+    },
+    {
+     "type": "free",
+     "prompt": "You went to an exhibition alone. Write 2-3 sentences about it.",
+     "criteria": "Must use at least three of man, jemand, niemand, etwas, nichts, einige, with correct forms: jemanden/niemanden and jemandem/niemandem where the case needs them, etwas/nichts + capitalised adjective in -es. No double negatives.",
+     "model": "Im Museum kannte ich niemanden, aber ich habe mit jemandem über die Bilder gesprochen. Einige Bilder waren wirklich schön. Man sieht dort immer etwas Neues."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Kinotipp: „Das Haus am See“",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Kennen Sie das Gefühl, dass man nach einem Film einfach noch nicht nach Hause gehen will?",
+    "en": "Do you know the feeling that you just don't want to go home yet after a film?"
+   },
+   {
+    "de": "Genau so ging es mir am Freitag nach der Premiere von „Das Haus am See“, der Verfilmung des gleichnamigen Romans von Clara Wendt.",
+    "en": "That's exactly how I felt on Friday after the premiere of 'The House by the Lake', the film adaptation of Clara Wendt's novel of the same name."
+   },
+   {
+    "de": "Der Film handelt von drei Geschwistern, die sich nach dem Tod ihrer Mutter im alten Ferienhaus der Familie an einem See in Brandenburg treffen.",
+    "en": "The film is about three siblings who meet in the family's old holiday home by a lake in Brandenburg after their mother's death."
+   },
+   {
+    "de": "Seit Jahren hat niemand von ihnen mit den anderen gesprochen, und jeder bringt seine eigenen Probleme mit. Wenn sie sich treffen, machen sie zuerst nur Smalltalk.",
+    "en": "None of them has spoken to the others for years, and each brings along their own problems. When they meet, at first they just make small talk."
+   },
+   {
+    "de": "Am Anfang passiert scheinbar nichts Besonderes: Man sieht lange Spaziergänge am See, gemeinsame Abendessen und kleine Streitereien.",
+    "en": "At first nothing special seems to happen: you see long walks by the lake, shared dinners and little arguments."
+   },
+   {
+    "de": "Doch je länger die drei zusammen sind, desto deutlicher wird, dass jemand in der Familie ein großes Geheimnis hat.",
+    "en": "But the longer the three are together, the clearer it becomes that someone in the family has a big secret."
+   },
+   {
+    "de": "Mehr möchte ich nicht verraten – nur so viel: Das Ende hat mich tief berührt.",
+    "en": "I don't want to give away any more – only this much: the ending moved me deeply."
+   },
+   {
+    "de": "Besonders beeindruckend sind die Schauspieler. Lea Brandt spielt die älteste Schwester so überzeugend, dass man fast vergisst, dass es nur ein Film ist.",
+    "en": "The actors are particularly impressive. Lea Brandt plays the eldest sister so convincingly that you almost forget it's only a film."
+   },
+   {
+    "de": "Auch die Musik passt perfekt: Je ruhiger die Bilder werden, umso stärker wirkt sie.",
+    "en": "The music fits perfectly too: the quieter the images become, the stronger its effect."
+   },
+   {
+    "de": "Natürlich hat der Film auch Schwächen.",
+    "en": "Of course the film has its weaknesses too."
+   },
+   {
+    "de": "Einige Szenen in der Mitte sind etwas zu lang, und wer Action erwartet, wird sich wahrscheinlich langweilen.",
+    "en": "Some scenes in the middle are a bit too long, and anyone expecting action will probably be bored."
+   },
+   {
+    "de": "Neben mir haben tatsächlich einige Zuschauer immer wieder auf ihr Handy geschaut. Ein Zuschauer hat sogar telefoniert, und niemand hat ihn unterbrochen.",
+    "en": "Next to me, some members of the audience actually kept looking at their phones. One viewer even made a phone call and nobody interrupted him."
+   },
+   {
+    "de": "Wer den Roman kennt, wird außerdem merken, dass der Regisseur einiges verändert hat.",
+    "en": "Anyone who knows the novel will also notice that the director has changed quite a few things."
+   },
+   {
+    "de": "Eine wichtige Figur aus dem Buch fehlt sogar ganz, was manche Fans sicher ärgern wird.",
+    "en": "One important character from the book is even missing completely, which will surely annoy some fans."
+   },
+   {
+    "de": "Trotzdem ist „Das Haus am See“ für mich einer der schönsten deutschen Filme des Jahres.",
+    "en": "Even so, for me 'The House by the Lake' is one of the best German films of the year."
+   },
+   {
+    "de": "Er ist kein Film für einen lustigen Abend mit Popcorn, sondern einer, über den man noch tagelang nachdenkt. Karten bekommt man übrigens telefonisch oder online, ich hing allerdings zehn Minuten in der Warteschleife.",
+    "en": "It isn't a film for a fun evening with popcorn, but one you keep thinking about for days. You can get tickets by phone or online, by the way, though I was left on hold for ten minutes."
+   },
+   {
+    "de": "Und wer Deutsch lernt: Sehen Sie ihn mit deutschen Untertiteln! Je genauer man zuhört, desto mehr entdeckt man.",
+    "en": "And if you're learning German: watch it with German subtitles! The more closely you listen, the more you discover."
+   },
+   {
+    "de": "Meine Bewertung: vier von fünf Sternen.",
+    "en": "My rating: four out of five stars."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wovon handelt der Film?",
+    "options": [
+     "von drei Geschwistern, die sich nach dem Tod ihrer Mutter treffen",
+     "von einer Familie, die ein Haus am See kauft",
+     "von einer Autorin, die einen Roman schreibt"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was wird deutlich, je länger die Geschwister zusammen sind?",
+    "options": [
+     "Das Ferienhaus wird verkauft.",
+     "Jemand in der Familie hat ein Geheimnis.",
+     "Die Mutter lebt noch."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was kritisiert die Autorin des Textes?",
+    "options": [
+     "Einige Szenen sind zu lang.",
+     "Die Schauspieler sind nicht überzeugend.",
+     "Die Musik passt nicht zu den Bildern."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Wer wird sich bei dem Film wahrscheinlich langweilen?",
+    "options": [
+     "Leute, die den Roman kennen",
+     "Leute, die Action erwarten",
+     "Leute, die Deutsch lernen"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Die Autorin bewertet den Film mit vier von fünf ___.",
+    "answers": [
+     "Sternen"
+    ]
+   }
+  ]
+ },
+ "speak": {
+  "title": "Mein Kulturtipp",
+  "setting_en": "In your German course everyone presents a film, book, series or album they love. It's your turn: give a short presentation (about 3 minutes), then answer questions from a fellow course participant. It's practice for Teil 2 and 3 of the Goethe B1 oral exam, where you get a set topic and five slides (see b1-14).",
+  "role": "Sophie, 29, a fellow course participant from Lyon, curious and talkative, with quite different taste (she prefers comedies and pop music). After the learner's presentation she asks two or three follow-up questions ('Für wen ist der Film eher nichts?', 'Wie endet das Buch – ohne zu viel zu verraten?') and gives her own opinion. Speaks natural B1 German in medium-length sentences; if the learner doesn't start presenting, she prompts: 'Erzähl doch mal: Worum geht es?'",
+  "goals": [
+   "Say who made the work",
+   "Say what it is about (Es geht um …)",
+   "Say what you liked most, with a reason",
+   "Say what you liked less (Nicht so gut fand ich, dass …)",
+   "Make a je … desto sentence about it",
+   "Recommend it to someone (Ich kann es jedem empfehlen, der …)",
+   "Answer one of Sophie's questions in a full sentence"
+  ],
+  "opener": "So, jetzt bist du dran! Ich bin schon gespannt. Was hast du uns mitgebracht – einen Film, ein Buch oder Musik?",
+  "useful": [
+   "Ich möchte euch heute … vorstellen.",
+   "Es handelt von … / Es geht um …",
+   "Die Hauptfigur ist …",
+   "Besonders gut gefallen hat mir …",
+   "Nicht so gut fand ich, dass …",
+   "Je länger …, desto …",
+   "Ich kann es jedem empfehlen, der …",
+   "Für jemanden, der …, ist es eher nichts."
+  ],
+  "lines": [
+   {
+    "de": "Ich möchte euch heute meinen Lieblingsfilm vorstellen.",
+    "en": "Today I'd like to present my favourite film to you."
+   },
+   {
+    "de": "Es handelt von einer Familie, die nach Amerika auswandert.",
+    "en": "It's about a family who emigrate to America."
+   },
+   {
+    "de": "Es geht um eine junge Frau, die ihren Vater sucht.",
+    "en": "It's about a young woman looking for her father.",
+    "frame": "Es geht um …"
+   },
+   {
+    "de": "Die Hauptfigur ist ein alter Musiker aus Wien.",
+    "en": "The main character is an old musician from Vienna."
+   },
+   {
+    "de": "Besonders gut gefallen hat mir die Musik.",
+    "en": "What I liked especially was the music.",
+    "frame": "Besonders gut gefallen hat mir …"
+   },
+   {
+    "de": "Nicht so gut fand ich, dass das Ende zu kitschig ist.",
+    "en": "What I didn't like so much was that the ending is too kitschy."
+   },
+   {
+    "de": "Je länger man zuschaut, desto besser versteht man die Figuren.",
+    "en": "The longer you watch, the better you understand the characters.",
+    "frame": "Je länger …, desto …"
+   },
+   {
+    "de": "Ich kann es jedem empfehlen, der spannende Geschichten mag.",
+    "en": "I can recommend it to anyone who likes gripping stories.",
+    "frame": "Ich kann es jedem empfehlen, der …"
+   },
+   {
+    "de": "Für jemanden, der Komödien liebt, ist es eher nichts.",
+    "en": "For someone who loves comedies, it's probably not the right thing."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "The culture blog of your town asks readers for short reviews. Write a review of a film, book, concert or exhibition you have recently seen or read (about 100-120 words).",
+  "task_de": "Der Kulturblog Ihrer Stadt sucht kurze Kritiken von Leserinnen und Lesern. Schreiben Sie eine Rezension über einen Film, ein Buch, ein Konzert oder eine Ausstellung (ca. 100-120 Wörter).",
+  "points": [
+   "Was haben Sie gesehen, gehört oder gelesen (wann, wo)?",
+   "Worum geht es?",
+   "Was hat Ihnen gefallen, was nicht?",
+   "Ihre Empfehlung: Für wen ist es etwas, für wen nicht?"
+  ],
+  "min_words": 100
+ },
+ "real": [
+  {
+   "title": "Kultur",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/kultur/l-38594790",
+   "minutes": 20,
+   "task": "Watch the video and note the words for cultural events (Ausstellung, Aufführung, Konzert). Do the exercises, then write 3 sentences with je ... desto about a film, book or concert."
+  },
+  {
+   "title": "Berliners Discuss Their All-Time Favourite Movies | Easy German 608",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=T451mrJR0Sk",
+   "minutes": 14,
+   "task": "Watch with German subtitles; note how people say why they like a film. Describe your favourite film using indefinite pronouns (Jemand ..., niemand ..., etwas ...)."
+  }
+ ]
+}

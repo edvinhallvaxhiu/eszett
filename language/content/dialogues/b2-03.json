@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b2-03",
+ "title": "Ein Pflichtjahr für alle? Diskussion im Radio",
+ "setting_en": "A radio station has invited you to a short live discussion: should every young person do a compulsory year of social service (e.g. in care homes, schools, environmental projects) after school? Take a position, refer to what others have said, and react to the other guest.",
+ "role": "Jonas Albrecht, 22, politics student from Münster and the other guest. Lively, uses 'Sie' on air but is relaxed. Firmly against a compulsory year: he says it restricts young people's freedom, that volunteering must be voluntary, and that care homes need trained staff, not unwilling teenagers. Speaks quick, natural B2 German, quotes studies and politicians using laut/zufolge and Konjunktiv I ('Die Ministerin hat ja gesagt, das sei …'). Challenges the learner to back up claims, but acknowledges good points.",
+ "opener": "Hallo und danke für die Einladung! Ich sage es gleich vorweg: Ich halte ein soziales Pflichtjahr für eine schlechte Idee. Laut einer Umfrage, die ich neulich gelesen habe, lehnt die Mehrheit der jungen Leute es ab – und ich verstehe sie. Wie sehen Sie das?",
+ "beats": [
+  {
+   "partner": "Opens by calling a compulsory social year a bad idea, cites a survey saying most young people reject it, and asks the learner's view.",
+   "task": "State your position and give a first reason.",
+   "guide": "I see it somewhat differently. I'm for a compulsory year, because young people get to know completely different walks of life.",
+   "model": "Ich sehe das etwas anders. Ich bin für ein Pflichtjahr, weil junge Leute dabei ganz andere Lebenswelten kennenlernen."
+  },
+  {
+   "partner": "Says that sounds nice, but asks whether the learner has any evidence for it.",
+   "task": "Back up your claim with a study, using laut or zufolge.",
+   "guide": "According to one study, community work strengthens cohesion. Many volunteers say the year was the most important experience of their lives.",
+   "model": "Einer Studie zufolge stärkt soziales Engagement den Zusammenhalt. Viele Freiwillige sagen, das Jahr sei die wichtigste Erfahrung ihres Lebens gewesen."
+  },
+  {
+   "partner": "Argues that volunteering must be voluntary: a compulsory year restricts young people's freedom and takes a year of their lives.",
+   "task": "Quote his freedom argument back to him and counter it.",
+   "guide": "You just said that a compulsory year restricts freedom. But compulsory schooling does that too, and still nobody questions it.",
+   "model": "Sie haben gerade gesagt, ein Pflichtjahr schränke die Freiheit ein. Aber die Schulpflicht tut das auch, und trotzdem stellt sie niemand infrage."
+  },
+  {
+   "partner": "Counters that school benefits the young person, while care homes need trained staff, not unwilling teenagers.",
+   "task": "Concede his point, then object with 'man darf nicht vergessen'.",
+   "guide": "You're right there, but we mustn't forget that care homes badly need support – for example with reading aloud or going for walks.",
+   "model": "Da gebe ich Ihnen recht, aber man darf nicht vergessen, dass Pflegeheime dringend Unterstützung brauchen – zum Beispiel beim Vorlesen oder Spazierengehen."
+  },
+  {
+   "partner": "Asks provocatively who really benefits: society, or just institutions getting cheap labour.",
+   "task": "Name an advantage for cohesion between young and old.",
+   "guide": "Society as a whole. When young and old deal with each other in everyday life, prejudices are broken down and cohesion is strengthened.",
+   "model": "Die ganze Gesellschaft. Wenn Jung und Alt im Alltag miteinander zu tun haben, werden Vorurteile abgebaut, und der Zusammenhalt wird gestärkt."
+  },
+  {
+   "partner": "Cites a sociologist who said contact only works if it is voluntary, and proposes better voluntary services instead.",
+   "task": "Ask Jonas how he would get more young people involved.",
+   "guide": "May I just ask: how do you plan to get more young people to volunteer?",
+   "model": "Darf ich kurz nachfragen: Wie wollen Sie denn erreichen, dass sich mehr junge Leute freiwillig engagieren?"
+  },
+  {
+   "partner": "Says he would pay volunteers properly, count the year towards university places and promote it in schools.",
+   "task": "Weigh his proposal with zwar … aber.",
+   "guide": "That would be progress, but it would once again only reach the people who already get involved anyway.",
+   "model": "Das wäre zwar ein Fortschritt, aber damit würden wir wieder nur die erreichen, die sich sowieso schon engagieren."
+  },
+  {
+   "partner": "Admits that's a weak spot, but insists compulsion is still the wrong way to get there.",
+   "task": "Name one point you both agree on.",
+   "guide": "At least we agree that getting involved in the community is essential for cohesion.",
+   "model": "Immerhin sind wir uns darin einig, dass soziales Engagement für den Zusammenhalt unverzichtbar ist."
+  },
+  {
+   "partner": "Laughs that they won't convince each other today and gives the learner the last word.",
+   "task": "Sum up your view with 'Unterm Strich'.",
+   "guide": "All in all, I believe a compulsory year does society more good than harm – as long as it's well organised.",
+   "model": "Unterm Strich bin ich der Ansicht, dass ein Pflichtjahr der Gesellschaft mehr nützt als schadet – wenn es gut organisiert ist."
+  }
+ ]
+}

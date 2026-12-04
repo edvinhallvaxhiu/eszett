@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b2-07",
+ "title": "Das Vorstellungsgespräch",
+ "setting_en": "You've applied for a job as a project coordinator at a medium-sized company that organises trade fairs. You are switching from a different field (choose your previous job). This is the job interview with the head of HR.",
+ "role": "Claudia Wiegand, 49, head of HR at a trade-fair organiser in Düsseldorf. Professional, friendly but probing; uses 'Sie'. Follows a typical German interview structure: small talk, 'Erzählen Sie etwas über sich', reasons for the career change, strengths and weaknesses, a situational question (a conflict under time pressure), salary expectations and the learner's questions. Speaks clear, formal B2 German with Nomen-Verb-Verbindungen and Funktionsverbgefüge ('Welche Erfahrungen konnten Sie sammeln?', 'Was kommt für Sie in Betracht?'). Asks follow-up questions if answers are vague.",
+ "opener": "Guten Tag, schön, dass Sie da sind! Haben Sie gut zu uns gefunden? Nehmen Sie doch Platz. Ihr Lebenslauf hat uns neugierig gemacht – Sie kommen ja aus einer ganz anderen Branche. Erzählen Sie doch zuerst einmal etwas über Ihren beruflichen Werdegang.",
+ "beats": [
+  {
+   "partner": "Welcomes the learner, offers a seat, says their CV made them curious because they come from another industry, and asks about their career path.",
+   "task": "Briefly present your career path so far.",
+   "guide": "Thank you. After graduating I first worked as … for six years, and there I gained valuable experience in project planning.",
+   "model": "Vielen Dank. Nach meinem Abschluss habe ich zunächst sechs Jahre als … gearbeitet und dort wertvolle Erfahrungen in der Projektplanung gesammelt."
+  },
+  {
+   "partner": "Says that's a big step after so many years and asks why they want to change field now.",
+   "task": "Explain why you want to change field.",
+   "guide": "I decided to make a change because I'm looking for a new challenge, and project work has always been what I enjoy most.",
+   "model": "Ich habe mich für einen Wechsel entschieden, weil ich eine neue Herausforderung suche und mir Projektarbeit schon immer am meisten Spaß gemacht hat."
+  },
+  {
+   "partner": "Probes: they have no trade-fair experience at all, so why should the company hire someone from outside the industry?",
+   "task": "Concede the point, then argue why your background helps.",
+   "guide": "It's true that I don't have any trade-fair experience yet, but precisely because I come from another industry, I bring a fresh perspective.",
+   "model": "Zwar habe ich noch keine Messeerfahrung, aber gerade weil ich aus einer anderen Branche komme, bringe ich einen frischen Blick mit."
+  },
+  {
+   "partner": "Accepts that for now and asks what their strengths are, ideally with a concrete example.",
+   "task": "Name one strength and back it up with an example.",
+   "guide": "One of my strengths is that I keep track of things under time pressure, for example at a conference with 200 guests that I organised.",
+   "model": "Zu meinen Stärken gehört, dass ich unter Zeitdruck den Überblick behalte, zum Beispiel bei einer Konferenz mit 200 Gästen, die ich organisiert habe."
+  },
+  {
+   "partner": "Nods, says the company attaches great importance to teamwork, and asks for a second strength.",
+   "task": "Name a second strength, with an example.",
+   "guide": "I'm also good at mediating between people: in my team I often resolved conflicts before they could escalate.",
+   "model": "Außerdem kann ich gut zwischen Menschen vermitteln: In meinem Team habe ich oft Konflikte gelöst, bevor sie eskalieren konnten."
+  },
+  {
+   "partner": "Asks the classic question: where do they see their weaknesses?",
+   "task": "Name a weakness and say how you're working on it.",
+   "guide": "One of my weaknesses is my perfectionism, but I'm working on it by setting myself a fixed time limit for every task.",
+   "model": "Eine meiner Schwächen ist mein Perfektionismus, aber ich arbeite daran, indem ich mir für jede Aufgabe ein festes Zeitlimit setze."
+  },
+  {
+   "partner": "Asks them to describe a specific situation where there was a conflict under time pressure, and what they did.",
+   "task": "Describe a conflict under time pressure and how you solved it.",
+   "guide": "Shortly before a deadline two colleagues got into an argument. I raised the problem straight away, and we redistributed the tasks.",
+   "model": "Kurz vor einer Deadline gerieten zwei Kollegen in Streit. Ich habe das Problem sofort zur Sprache gebracht, und wir haben die Aufgaben neu verteilt."
+  },
+  {
+   "partner": "Moves on to salary and asks what they have in mind.",
+   "task": "State your salary expectation and give a reason.",
+   "guide": "I'm looking for 50,000 euros gross a year, as I already have many years of experience in project planning.",
+   "model": "Meine Gehaltsvorstellung liegt bei 50.000 Euro brutto im Jahr, da ich bereits langjährige Erfahrung in der Projektplanung mitbringe."
+  },
+  {
+   "partner": "Says that's more than they usually pay career changers: they normally start them at 45,000.",
+   "task": "Acknowledge her point and propose a compromise.",
+   "guide": "I understand your point. Would it be possible to start at 47,000 euros and negotiate again after the probationary period?",
+   "model": "Ich verstehe Ihren Standpunkt. Wäre es denkbar, mit 47.000 Euro einzusteigen und nach der Probezeit erneut zu verhandeln?"
+  },
+  {
+   "partner": "Says she'll take that back to management, and asks whether they have any questions for the company.",
+   "task": "Ask about further training and the probationary period.",
+   "guide": "Yes, two questions: what opportunities for further training do you offer? And how long is the probationary period?",
+   "model": "Ja, zwei Fragen: Welche Weiterbildungsmöglichkeiten bieten Sie an? Und wie lange dauert die Probezeit?"
+  }
+ ]
+}

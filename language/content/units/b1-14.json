@@ -1,0 +1,1258 @@
+{
+ "id": "b1-14",
+ "level": "B1",
+ "title": "Meinungen und Diskussion",
+ "title_en": "Opinions and discussion",
+ "can_do": [
+  "Give and justify your opinion with a range of Redemittel",
+  "Agree, partly agree and disagree politely in a discussion",
+  "Plan something together with a partner, make and react to suggestions, and sum up the result (Goethe B1 Sprechen Teil 1)",
+  "Order time, reason, manner and place naturally in a sentence (TeKaMoLo)",
+  "Write a forum post with an argued opinion (Goethe B1 Schreiben Aufgabe 2)",
+  "Know the shape of the Goethe B1 modules; practise them in the Prüfung B1"
+ ],
+ "words": [
+  {
+   "de": "die Meinung",
+   "en": "opinion",
+   "pos": "noun",
+   "ex": "Was ist deine Meinung zu diesem Thema?",
+   "ex_en": "What's your opinion on this topic?",
+   "plural": "die Meinungen"
+  },
+  {
+   "de": "die Ansicht",
+   "en": "view, opinion",
+   "pos": "noun",
+   "ex": "Ich bin der Ansicht, dass wir mehr Zeit brauchen.",
+   "ex_en": "I'm of the view that we need more time.",
+   "plural": "die Ansichten"
+  },
+  {
+   "de": "der Standpunkt",
+   "en": "point of view, standpoint",
+   "pos": "noun",
+   "ex": "Ich verstehe deinen Standpunkt, aber ich sehe das anders.",
+   "ex_en": "I understand your point of view, but I see it differently.",
+   "plural": "die Standpunkte"
+  },
+  {
+   "de": "das Argument",
+   "en": "argument, point",
+   "pos": "noun",
+   "ex": "Das ist ein gutes Argument.",
+   "ex_en": "That's a good point.",
+   "plural": "die Argumente"
+  },
+  {
+   "de": "die Begründung",
+   "en": "reason, justification",
+   "pos": "noun",
+   "ex": "Bitte nennen Sie für Ihre Meinung eine Begründung.",
+   "ex_en": "Please give a reason for your opinion.",
+   "plural": "die Begründungen"
+  },
+  {
+   "de": "der Vorteil",
+   "en": "advantage",
+   "pos": "noun",
+   "ex": "Ein Vorteil des Plans ist, dass er wenig kostet.",
+   "ex_en": "One advantage of the plan is that it costs little.",
+   "plural": "die Vorteile"
+  },
+  {
+   "de": "der Nachteil",
+   "en": "disadvantage",
+   "pos": "noun",
+   "ex": "Der größte Nachteil ist die lange Fahrt.",
+   "ex_en": "The biggest disadvantage is the long journey.",
+   "plural": "die Nachteile"
+  },
+  {
+   "de": "die Diskussion",
+   "en": "discussion",
+   "pos": "noun",
+   "ex": "Nach dem Film gab es eine lebhafte Diskussion.",
+   "ex_en": "After the film there was a lively discussion.",
+   "plural": "die Diskussionen"
+  },
+  {
+   "de": "der Vorschlag",
+   "en": "suggestion, proposal",
+   "pos": "noun",
+   "ex": "Hast du einen besseren Vorschlag?",
+   "ex_en": "Have you got a better suggestion?",
+   "plural": "die Vorschläge"
+  },
+  {
+   "de": "der Kompromiss",
+   "en": "compromise",
+   "pos": "noun",
+   "ex": "Am Ende haben wir einen Kompromiss gefunden.",
+   "ex_en": "In the end we found a compromise.",
+   "plural": "die Kompromisse"
+  },
+  {
+   "de": "die Lösung",
+   "en": "solution",
+   "pos": "noun",
+   "ex": "Wir brauchen eine Lösung, mit der alle zufrieden sind.",
+   "ex_en": "We need a solution everyone is happy with.",
+   "plural": "die Lösungen"
+  },
+  {
+   "de": "die Zustimmung",
+   "en": "agreement, approval",
+   "pos": "noun",
+   "ex": "Der Vorschlag fand große Zustimmung.",
+   "ex_en": "The proposal met with broad approval.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Widerspruch",
+   "en": "contradiction; objection",
+   "pos": "noun",
+   "ex": "Ohne Widerspruch wird eine Diskussion schnell langweilig.",
+   "ex_en": "Without disagreement a discussion soon gets boring.",
+   "plural": "die Widersprüche"
+  },
+  {
+   "de": "der Gesprächspartner",
+   "en": "conversation partner (f: die Gesprächspartnerin)",
+   "pos": "noun",
+   "ex": "In der Prüfung sprechen Sie mit einem Gesprächspartner.",
+   "ex_en": "In the exam you talk with a partner.",
+   "plural": "die Gesprächspartner"
+  },
+  {
+   "de": "der Prüfer",
+   "en": "examiner (f: die Prüferin)",
+   "pos": "noun",
+   "ex": "Die Prüferin hört zu und macht Notizen.",
+   "ex_en": "The examiner listens and takes notes.",
+   "plural": "die Prüfer"
+  },
+  {
+   "de": "die Aufgabe",
+   "en": "task, exercise",
+   "pos": "noun",
+   "ex": "Lesen Sie die Aufgabe genau, bevor Sie anfangen.",
+   "ex_en": "Read the task carefully before you start.",
+   "plural": "die Aufgaben"
+  },
+  {
+   "de": "die Präsentation",
+   "en": "presentation",
+   "pos": "noun",
+   "ex": "In Teil 2 halten Sie eine kurze Präsentation.",
+   "ex_en": "In part 2 you give a short presentation.",
+   "plural": "die Präsentationen"
+  },
+  {
+   "de": "die Folie",
+   "en": "slide (in a presentation)",
+   "pos": "noun",
+   "ex": "Auf der zweiten Folie sehen Sie meine Erfahrungen.",
+   "ex_en": "On the second slide you can see my experiences.",
+   "plural": "die Folien"
+  },
+  {
+   "de": "der Vortrag",
+   "en": "talk, lecture",
+   "pos": "noun",
+   "ex": "Am Ende des Vortrags gibt es Zeit für Fragen.",
+   "ex_en": "At the end of the talk there's time for questions.",
+   "plural": "die Vorträge"
+  },
+  {
+   "de": "die Abschiedsfeier",
+   "en": "farewell party",
+   "pos": "noun",
+   "ex": "Wir planen eine Abschiedsfeier für unsere Lehrerin.",
+   "ex_en": "We're planning a farewell party for our teacher.",
+   "plural": "die Abschiedsfeiern"
+  },
+  {
+   "de": "der Gutschein",
+   "en": "voucher, gift card",
+   "pos": "noun",
+   "ex": "Zum Geburtstag hat er einen Gutschein für ein Restaurant bekommen.",
+   "ex_en": "For his birthday he got a voucher for a restaurant.",
+   "plural": "die Gutscheine"
+  },
+  {
+   "de": "meinen",
+   "en": "to think, to be of the opinion; to mean",
+   "pos": "verb",
+   "ex": "Was meinst du: Sollen wir mit dem Zug fahren?",
+   "ex_en": "What do you think: shall we go by train?",
+   "forms": "meint, meinte, hat gemeint"
+  },
+  {
+   "de": "zustimmen + Dat.",
+   "en": "to agree with; separable",
+   "pos": "verb",
+   "ex": "Da stimme ich dir völlig zu.",
+   "ex_en": "I completely agree with you there.",
+   "forms": "stimmt zu, stimmte zu, hat zugestimmt"
+  },
+  {
+   "de": "widersprechen + Dat.",
+   "en": "to contradict, to disagree with (not separable)",
+   "pos": "verb",
+   "ex": "Da muss ich dir leider widersprechen.",
+   "ex_en": "I'm afraid I have to disagree with you there.",
+   "forms": "widerspricht, widersprach, hat widersprochen"
+  },
+  {
+   "de": "überzeugen",
+   "en": "to convince, to persuade",
+   "pos": "verb",
+   "ex": "Deine Argumente haben mich überzeugt.",
+   "ex_en": "Your arguments have convinced me.",
+   "forms": "überzeugt, überzeugte, hat überzeugt"
+  },
+  {
+   "de": "begründen",
+   "en": "to give reasons for, to justify",
+   "pos": "verb",
+   "ex": "Bitte begründen Sie Ihre Meinung.",
+   "ex_en": "Please give reasons for your opinion.",
+   "forms": "begründet, begründete, hat begründet"
+  },
+  {
+   "de": "vorschlagen",
+   "en": "to suggest, to propose; separable",
+   "pos": "verb",
+   "ex": "Ich schlage vor, dass wir am Samstag feiern.",
+   "ex_en": "I suggest we celebrate on Saturday.",
+   "forms": "schlägt vor, schlug vor, hat vorgeschlagen"
+  },
+  {
+   "de": "sich einigen auf + Akk.",
+   "en": "to agree on",
+   "pos": "verb",
+   "ex": "Wir haben uns auf einen Termin geeinigt.",
+   "ex_en": "We've agreed on a date.",
+   "forms": "einigt sich, einigte sich, hat sich geeinigt"
+  },
+  {
+   "de": "halten von + Dat.",
+   "en": "to think of, to have an opinion of",
+   "pos": "verb",
+   "ex": "Was hältst du von meiner Idee?",
+   "ex_en": "What do you think of my idea?",
+   "forms": "hält, hielt, hat gehalten"
+  },
+  {
+   "de": "übernehmen",
+   "en": "to take on, to take over",
+   "pos": "verb",
+   "ex": "Ich übernehme die Getränke.",
+   "ex_en": "I'll take care of the drinks.",
+   "forms": "übernimmt, übernahm, hat übernommen"
+  },
+  {
+   "de": "diskutieren über + Akk.",
+   "en": "to discuss, to debate",
+   "pos": "verb",
+   "ex": "Wir haben lange über das Thema diskutiert.",
+   "ex_en": "We discussed the topic for a long time.",
+   "forms": "diskutiert, diskutierte, hat diskutiert"
+  },
+  {
+   "de": "zweifeln an + Dat.",
+   "en": "to doubt",
+   "pos": "verb",
+   "ex": "Ich zweifle daran, dass wir genug Geld haben.",
+   "ex_en": "I doubt that we have enough money.",
+   "forms": "zweifelt, zweifelte, hat gezweifelt"
+  },
+  {
+   "de": "behaupten",
+   "en": "to claim, to maintain",
+   "pos": "verb",
+   "ex": "Er behauptet, dass Homeoffice produktiver ist.",
+   "ex_en": "He claims that working from home is more productive.",
+   "forms": "behauptet, behauptete, hat behauptet"
+  },
+  {
+   "de": "einverstanden (mit + Dat.)",
+   "en": "agreed; in agreement (with)",
+   "pos": "adj",
+   "ex": "Bist du mit dem Plan einverstanden?",
+   "ex_en": "Are you OK with the plan?"
+  },
+  {
+   "de": "überzeugt von + Dat.",
+   "en": "convinced of",
+   "pos": "adj",
+   "ex": "Ich bin fest davon überzeugt, dass das funktioniert.",
+   "ex_en": "I'm firmly convinced that it will work."
+  },
+  {
+   "de": "sinnvoll",
+   "en": "sensible, meaningful",
+   "pos": "adj",
+   "ex": "Ich finde es sinnvoll, vorher zu reservieren.",
+   "ex_en": "I think it's sensible to book in advance."
+  },
+  {
+   "de": "einerseits … andererseits",
+   "en": "on the one hand … on the other hand",
+   "pos": "adv",
+   "ex": "Einerseits ist das Auto praktisch, andererseits ist es teuer.",
+   "ex_en": "On the one hand the car is practical, on the other it's expensive."
+  },
+  {
+   "de": "allerdings",
+   "en": "however, though",
+   "pos": "adv",
+   "ex": "Die Idee ist gut, allerdings fehlt uns das Geld.",
+   "ex_en": "The idea is good; we don't have the money, though."
+  },
+  {
+   "de": "außerdem",
+   "en": "besides, in addition",
+   "pos": "adv",
+   "ex": "Das Café ist zu laut. Außerdem ist es teuer.",
+   "ex_en": "The café is too noisy. Besides, it's expensive."
+  },
+  {
+   "de": "Meiner Meinung nach …",
+   "en": "In my opinion … (verb comes next)",
+   "pos": "phrase",
+   "ex": "Meiner Meinung nach ist das zu teuer.",
+   "ex_en": "In my opinion that's too expensive."
+  },
+  {
+   "de": "Ich bin der Meinung, dass …",
+   "en": "I'm of the opinion that …",
+   "pos": "phrase",
+   "ex": "Ich bin der Meinung, dass Kinder mehr Sport machen sollten.",
+   "ex_en": "I'm of the opinion that children should do more sport."
+  },
+  {
+   "de": "Aus meiner Sicht …",
+   "en": "From my point of view …",
+   "pos": "phrase",
+   "ex": "Aus meiner Sicht spricht nichts dagegen.",
+   "ex_en": "From my point of view there's nothing against it."
+  },
+  {
+   "de": "Das sehe ich auch so.",
+   "en": "I see it the same way.",
+   "pos": "phrase",
+   "ex": "Das sehe ich auch so: Wir sollten früher anfangen.",
+   "ex_en": "I agree: we should start earlier."
+  },
+  {
+   "de": "Da hast du recht.",
+   "en": "You're right about that.",
+   "pos": "phrase",
+   "ex": "Da hast du recht, daran habe ich nicht gedacht.",
+   "ex_en": "You're right, I didn't think of that."
+  },
+  {
+   "de": "Ich bin ganz deiner Meinung.",
+   "en": "I completely agree with you.",
+   "pos": "phrase",
+   "ex": "Ich bin ganz deiner Meinung, das Fotobuch ist die beste Idee.",
+   "ex_en": "I completely agree, the photo book is the best idea."
+  },
+  {
+   "de": "Das sehe ich anders.",
+   "en": "I see it differently.",
+   "pos": "phrase",
+   "ex": "Das sehe ich anders, weil das Café viel zu laut ist.",
+   "ex_en": "I see it differently, because the café is far too noisy."
+  },
+  {
+   "de": "Da bin ich anderer Meinung.",
+   "en": "I disagree there.",
+   "pos": "phrase",
+   "ex": "Da bin ich anderer Meinung: Ein Gutschein ist zu unpersönlich.",
+   "ex_en": "I disagree there: a voucher is too impersonal."
+  },
+  {
+   "de": "Das stimmt so nicht ganz.",
+   "en": "That's not quite right.",
+   "pos": "phrase",
+   "ex": "Das stimmt so nicht ganz. Der Kurs endet erst im Juli.",
+   "ex_en": "That's not quite right. The course doesn't end until July."
+  },
+  {
+   "de": "Ich bin mir nicht sicher, ob …",
+   "en": "I'm not sure whether …",
+   "pos": "phrase",
+   "ex": "Ich bin mir nicht sicher, ob alle am Freitag Zeit haben.",
+   "ex_en": "I'm not sure whether everyone is free on Friday."
+  },
+  {
+   "de": "Wie wäre es, wenn …?",
+   "en": "How about if …?",
+   "pos": "phrase",
+   "ex": "Wie wäre es, wenn wir im Park grillen?",
+   "ex_en": "How about having a barbecue in the park?"
+  },
+  {
+   "de": "Was hältst du davon, wenn …?",
+   "en": "What do you think about …?",
+   "pos": "phrase",
+   "ex": "Was hältst du davon, wenn jeder etwas mitbringt?",
+   "ex_en": "What do you think about everyone bringing something?"
+  },
+  {
+   "de": "Ich schlage vor, dass …",
+   "en": "I suggest that …",
+   "pos": "phrase",
+   "ex": "Ich schlage vor, dass wir uns um sieben treffen.",
+   "ex_en": "I suggest we meet at seven."
+  },
+  {
+   "de": "Einverstanden!",
+   "en": "Agreed! / OK!",
+   "pos": "phrase",
+   "ex": "Einverstanden, dann machen wir es so!",
+   "ex_en": "Agreed, let's do it that way!"
+  },
+  {
+   "de": "Wer kümmert sich um …?",
+   "en": "Who's going to take care of …?",
+   "pos": "phrase",
+   "ex": "Wer kümmert sich um die Musik?",
+   "ex_en": "Who's going to take care of the music?"
+  },
+  {
+   "de": "Fassen wir zusammen: …",
+   "en": "Let's sum up: …",
+   "pos": "phrase",
+   "ex": "Fassen wir zusammen: Du kaufst ein, und ich koche.",
+   "ex_en": "Let's sum up: you do the shopping and I'll cook."
+  },
+  {
+   "de": "die Rückmeldung",
+   "en": "feedback (on a presentation, for example)",
+   "pos": "noun",
+   "ex": "Sie gibt ihrer Partnerin eine kurze Rückmeldung zur Präsentation.",
+   "ex_en": "She gives her partner some brief feedback on the presentation.",
+   "plural": "die Rückmeldungen"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "redemittel-meinung",
+   "title": "Redemittel: Meinung, Zustimmung, Widerspruch",
+   "explain": "In discussions, and in parts 1 and 3 of the Goethe B1 speaking exam, you need ready-made phrases (**Redemittel**) to give your opinion, agree and disagree, and you need to fit them into a sentence with the **right word order**. Learn them as chunks.\n\n**1. Giving your opinion**\n\n| Redemittel | what follows | example |\n|---|---|---|\n| **Meiner Meinung nach** / **Aus meiner Sicht** | the **verb** (they fill position 1) | Meiner Meinung nach **ist** das zu teuer. |\n| **Ich finde / denke / glaube / meine,** | a main clause **or** a *dass*-clause | Ich finde, das **ist** zu teuer. / Ich finde, dass das zu teuer **ist**. |\n| **Ich bin der Meinung / Ansicht, dass …** | *dass*-clause, verb at the end | Ich bin der Meinung, dass wir mehr Zeit **brauchen**. |\n| **Ich bin dafür / dagegen, dass …** | *dass*-clause | Ich bin dagegen, dass Handys in der Schule erlaubt **sind**. |\n\n**2. Agreeing**\n\n- *Da hast du **recht**.* / *Das sehe ich **auch so**.* / *Genau!*\n- *Ich **stimme** dir **zu**.* (*zustimmen* + dative, separable)\n- *Ich bin ganz **deiner** / **Ihrer** Meinung.* (genitive!)\n\n**3. Partly agreeing**\n\n- *Das **stimmt zwar**, **aber** …* (b1-06)\n- ***Einerseits** …, **andererseits** …* — each part is followed by the verb: *Einerseits **ist** das Café gemütlich, andererseits **ist** es laut.*\n\n**4. Disagreeing politely**\n\n- *Das sehe ich **anders**.* / *Da bin ich **anderer Meinung**.* (genitive)\n- *Das stimmt so nicht ganz.* / *Da muss ich dir **widersprechen**.* (dative)\n- *Ich bin mir nicht sicher, **ob** das eine gute Idee ist.*\n\n**Examples**\n\n- **Meiner Meinung nach sollten** Museen am Sonntag kostenlos sein. — *In my opinion museums should be free on Sundays.*\n- **Das stimmt zwar**, **aber** viele Leute haben am Sonntag keine Zeit. — *That's true, but many people have no time on Sundays.*\n- **Da bin ich anderer Meinung**, weil die Museen das Geld brauchen. — *I disagree there, because the museums need the money.*\n\n**Always add a reason.** The exam asks you to justify what you say (*begründen*), so follow your opinion with *weil …, denn …, deshalb …* or *zum Beispiel …*.\n\n**Pitfalls for English speakers**\n\n- After *Meiner Meinung nach* the verb comes **immediately**: ~~Meiner Meinung nach das ist zu teuer~~ → *Meiner Meinung nach **ist** das zu teuer.*\n- *Einverstanden!* means *OK, I accept (your plan)*. To agree with someone's **opinion**, say *Ich stimme dir zu* or *Ich bin deiner Meinung*.\n- *Ich habe recht* (I'm right), but not ~~Ich bin richtig~~.\n\n**For the exam**\n\n- **Sprechen Teil 2** is a presentation following five slides: the topic and structure (*Ich möchte Ihnen heute das Thema … vorstellen. Zuerst erzähle ich von …*), your own experience, your home country, advantages and disadvantages with your opinion, and thanks (*Vielen Dank fürs Zuhören!*). In Teil 3 you give feedback: *Deine Präsentation hat mir gut gefallen.*\n- **Schreiben Aufgabe 3** is a short, polite e-mail: *Sehr geehrter Herr Weber, … Mit freundlichen Grüßen*.\n- **Hören:** Teil 1 and 4 are played twice, Teil 2 and 3 only once.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "___ Meinung nach ist das keine gute Idee.",
+     "answers": [
+      "Meiner"
+     ],
+     "en": "In my opinion that's not a good idea."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich bin ganz ___ Meinung, das machen wir so!",
+     "answers": [
+      "deiner",
+      "Ihrer",
+      "eurer"
+     ],
+     "en": "I completely agree with you, let's do it that way!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Da bin ich ___ Meinung: Ich finde die Idee gar nicht gut.",
+     "answers": [
+      "anderer"
+     ],
+     "en": "I disagree there: I don't like the idea at all."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich ___ dir völlig zu.",
+     "answers": [
+      "stimme"
+     ],
+     "en": "I completely agree with you."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das sehe ich ___. Ich glaube nicht, dass das funktioniert.",
+     "answers": [
+      "anders"
+     ],
+     "en": "I see it differently. I don't think that will work."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ist das Auto praktisch, andererseits ist es schlecht für die Umwelt.",
+     "answers": [
+      "Einerseits"
+     ],
+     "en": "On the one hand the car is practical, on the other it's bad for the environment."
+    },
+    {
+     "type": "choice",
+     "prompt": "Meiner Meinung nach ___",
+     "options": [
+      "ist das zu teuer.",
+      "das ist zu teuer.",
+      "das zu teuer ist."
+     ],
+     "answer": 0,
+     "explain": "*Meiner Meinung nach* fills position 1, so the **verb** comes next."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which reaction shows agreement?",
+     "options": [
+      "Das sehe ich genauso.",
+      "Da bin ich anderer Meinung.",
+      "Das stimmt so nicht."
+     ],
+     "answer": 0,
+     "explain": "*Das sehe ich genauso / auch so* = I agree."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which reaction is a polite, partial disagreement?",
+     "options": [
+      "So ein Quatsch!",
+      "Da hast du zwar recht, aber man muss auch an die Kosten denken.",
+      "Genau, das finde ich auch."
+     ],
+     "answer": 1,
+     "explain": "*zwar …, aber …* accepts part of the argument and adds a counter-argument, which is polite and exactly what examiners want to hear."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich bin der Meinung, ___",
+     "options": [
+      "dass wir mehr Radwege brauchen.",
+      "dass wir brauchen mehr Radwege.",
+      "wir mehr Radwege brauchen."
+     ],
+     "answer": 0,
+     "explain": "*Ich bin der Meinung* is followed by a **dass**-clause with the verb at the end."
+    },
+    {
+     "type": "transform",
+     "prompt": "Start with 'Meiner Meinung nach': Ich finde, dass Kinder weniger fernsehen sollten.",
+     "answers": [
+      "Meiner Meinung nach sollten Kinder weniger fernsehen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Start with 'Ich bin der Meinung, dass': Handys sollten in der Schule verboten sein.",
+     "answers": [
+      "Ich bin der Meinung, dass Handys in der Schule verboten sein sollten."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Disagree with 'Das sehe ich anders, weil …': Homeoffice ist für alle besser. (Man hat weniger Kontakt zu Kollegen.)",
+     "answers": [
+      "Das sehe ich anders, weil man weniger Kontakt zu Kollegen hat."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "nicht",
+      "Idee",
+      ".",
+      "das",
+      "gute",
+      "sicher",
+      "ist",
+      "eine",
+      "bin",
+      "Ich",
+      "ob",
+      "mir",
+      ","
+     ],
+     "answers": [
+      "Ich bin mir nicht sicher, ob das eine gute Idee ist."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I agree with you.",
+     "answers": [
+      "Ich stimme dir zu.",
+      "Ich stimme Ihnen zu.",
+      "Ich stimme euch zu.",
+      "Ich bin deiner Meinung.",
+      "Ich bin Ihrer Meinung.",
+      "Ich bin eurer Meinung.",
+      "Da stimme ich dir zu.",
+      "Da stimme ich Ihnen zu.",
+      "Da stimme ich euch zu."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "In my opinion, that isn't fair.",
+     "answers": [
+      "Meiner Meinung nach ist das nicht gerecht.",
+      "Meiner Meinung nach ist das nicht fair.",
+      "Ich finde, das ist nicht gerecht.",
+      "Ich finde, das ist nicht fair.",
+      "Ich finde, dass das nicht gerecht ist.",
+      "Ich finde, dass das nicht fair ist.",
+      "Aus meiner Sicht ist das nicht gerecht.",
+      "Aus meiner Sicht ist das nicht fair."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Sprechen Teil 2: Which sentence belongs on the last slide?",
+     "options": [
+      "Vielen Dank fürs Zuhören!",
+      "Ein Nachteil ist, dass es teuer ist.",
+      "In meinem Heimatland ist es so: …"
+     ],
+     "answer": 0,
+     "explain": "Slide 5 is *Abschluss und Dank*: finish and thank your listeners. Advantages and disadvantages are on slide 4, your home country on slide 3."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich möchte Ihnen heute das Thema „Lernen im Internet“ ___.",
+     "answers": [
+      "vorstellen",
+      "präsentieren"
+     ],
+     "en": "Today I'd like to present the topic 'Learning on the internet' to you."
+    },
+    {
+     "type": "gap",
+     "prompt": "Deine Präsentation hat ___ sehr gut gefallen.",
+     "answers": [
+      "mir"
+     ],
+     "en": "I liked your presentation very much."
+    },
+    {
+     "type": "order",
+     "words": [
+      "erzähle",
+      "Zuerst",
+      "ich",
+      "von",
+      "meinen",
+      "Erfahrungen",
+      "."
+     ],
+     "answers": [
+      "Zuerst erzähle ich von meinen Erfahrungen."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Schreiben Aufgabe 3: You write to your course leader, Herr Weber. Which salutation fits?",
+     "options": [
+      "Sehr geehrter Herr Weber,",
+      "Hallo Weber,",
+      "Lieber Herr,"
+     ],
+     "answer": 0,
+     "explain": "Aufgabe 3 is a polite, semi-formal e-mail, so use *Sehr geehrter Herr … / Sehr geehrte Frau …* and end with *Mit freundlichen Grüßen*."
+    },
+    {
+     "type": "translate",
+     "prompt": "I'm sorry that I can't come to the first lesson.",
+     "answers": [
+      "Es tut mir leid, dass ich nicht zur ersten Stunde kommen kann.",
+      "Es tut mir leid, dass ich zur ersten Stunde nicht kommen kann.",
+      "Leider kann ich nicht zur ersten Stunde kommen.",
+      "Leider kann ich zur ersten Stunde nicht kommen.",
+      "Entschuldigung, dass ich nicht zur ersten Stunde kommen kann.",
+      "Entschuldigen Sie, dass ich nicht zur ersten Stunde kommen kann.",
+      "Es tut mir leid, dass ich nicht zum ersten Termin kommen kann.",
+      "Es tut mir leid, dass ich zum ersten Termin nicht kommen kann.",
+      "Es tut mir leid, dass ich nicht zur ersten Unterrichtsstunde kommen kann."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Hören Teil 3: Wie oft hören Sie das Gespräch?",
+     "options": [
+      "einmal",
+      "zweimal",
+      "dreimal"
+     ],
+     "answer": 0,
+     "explain": "Teil 2 and Teil 3 are played **once**, Teil 1 and Teil 4 **twice**. Read the items carefully in the 60 seconds you get first."
+    },
+    {
+     "type": "gap",
+     "prompt": "Meiner ___ nach ist die Serie sehr unterhaltsam.",
+     "answers": [
+      "Meinung"
+     ],
+     "en": "In my opinion the series is very entertaining."
+    },
+    {
+     "type": "choice",
+     "prompt": "A: Das Festival war toll! B: ___ Es war ausverkauft und zu voll.",
+     "options": [
+      "Das sehe ich anders.",
+      "Da hast du recht.",
+      "Ich bin ganz deiner Meinung."
+     ],
+     "answer": 0,
+     "explain": "B disagrees: *Das sehe ich anders*."
+    },
+    {
+     "type": "translate",
+     "prompt": "I'm not sure whether she suits the leading role.",
+     "answers": [
+      "Ich bin mir nicht sicher, ob sie zur Hauptrolle passt."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Ich bin ganz deine Meinung: Wir brauchen mehr Busse.",
+     "answers": [
+      "Ich bin ganz deiner Meinung: Wir brauchen mehr Busse.",
+      "Ich bin ganz deiner Meinung, wir brauchen mehr Busse.",
+      "Ich bin ganz deiner Meinung. Wir brauchen mehr Busse."
+     ],
+     "explain": "*jemandes Meinung sein* is a fixed phrase with the **genitive**: *Ich bin **deiner** Meinung*."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Meinung nach sollten die Busse am Wochenende kostenlos sein. – Da ___ ich dir zu, denn viele Leute haben kein Auto. – Das stimmt ___, aber die Stadt braucht das Geld. – ___ ist das richtig, andererseits fahren dann weniger Leute mit dem Auto.",
+     "answers": [
+      "Meiner | stimme | zwar | Einerseits",
+      "Meiner | stimme | schon | Einerseits",
+      "Meiner | stimme | ja | Einerseits"
+     ],
+     "en": "In my opinion the buses should be free at the weekend. – I agree with you, because many people don't have a car. – That's true, but the city needs the money. – On the one hand that's right, on the other hand fewer people will then drive."
+    },
+    {
+     "type": "free",
+     "prompt": "A friend says: „Alle Autos sollten aus der Innenstadt verschwinden.“ React in 2-3 sentences: give your opinion, partly agree or disagree, and give a reason.",
+     "criteria": "Must use at least two Redemittel from this point (e.g. Meiner Meinung nach + verb, Ich bin der Meinung, dass, Das stimmt zwar, aber, Das sehe ich anders, Ich bin dafür/dagegen, dass) with the correct word order, and a reason with weil, denn or deshalb.",
+     "model": "Das stimmt zwar, die Luft wäre dann besser, aber viele Menschen brauchen ihr Auto. Meiner Meinung nach sollten wir zuerst mehr Busse anbieten. Ich bin dagegen, dass man Autos einfach verbietet, weil das für ältere Menschen schwierig ist."
+    }
+   ]
+  },
+  {
+   "id": "satzbau-tekamolo",
+   "title": "Satzbau im Mittelfeld: TeKaMoLo",
+   "explain": "A German main clause has a fixed frame: the conjugated verb in **position 2** and, if there is one, a second verb part at the **end**. Everything in between is the **Mittelfeld** (middle field). When several pieces of information meet there, German has a typical order.\n\n**The rule of thumb: TeKaMoLo**\n\n| Te | Ka | Mo | Lo |\n|---|---|---|---|\n| **temporal** – *wann?* | **kausal** – *warum?* | **modal** – *wie?* | **lokal** – *wo? wohin?* |\n| morgen, am Freitag | wegen der Konferenz | mit dem Zug, schnell | nach Berlin, im Café |\n\n*Ich fahre **morgen** **wegen der Konferenz** **mit dem Zug** **nach Berlin**.* — *I'm going to Berlin by train tomorrow because of the conference.*\n\nYou won't always have all four. Just keep the ones you have in this order: *Wir treffen uns **am Samstag** (Te) **vor dem Kino** (Lo).* / *Sie ist **gestern** (Te) **mit dem Fahrrad** (Mo) **zur Arbeit** (Lo) gefahren.*\n\n**Where do the other elements go?**\n\n1. **Pronouns** come first, straight after the verb (or after the subject): *Er hat **mir** gestern geholfen.* Two pronouns: accusative before dative: *Ich gebe **es dir** morgen.*\n2. **Noun objects:** dative before accusative (A2): *Ich habe **meiner Schwester** gestern **ein Buch** geschenkt.* A new, indefinite accusative object (*ein Buch*) usually comes after the time information.\n3. **Destinations** (*wohin?*: *nach Berlin, ins Kino*) stand at the very end of the middle field, right before the final verb part.\n\n**Position 1 is flexible.** To stress something or link to the previous sentence, put it first; the rest keeps the TeKaMoLo order: ***Wegen der Erkältung** bleibe ich heute zu Hause.* / ***Am Sonntag** gehen wir ins Museum.*\n\n**Examples**\n\n- Wir haben uns **gestern wegen des Projekts im Café** getroffen. — *We met at the café yesterday because of the project.*\n- Sie ist **gestern Abend wegen starker Schmerzen mit dem Taxi ins Krankenhaus** gefahren. — *Last night she went to hospital by taxi because of severe pain.*\n- Ich gebe **es dir morgen** zurück. — *I'll give it back to you tomorrow.*\n\n**Pitfalls for English speakers**\n\n- English usually puts time **last** (*I'm going to Munich by train tomorrow*: place – manner – time). German is almost the opposite: ***morgen** mit dem Zug nach München*.\n- Don't put the time between subject and verb as in English (*I often go*): ~~Ich oft gehe ins Kino~~ → *Ich **gehe oft** ins Kino.*\n- TeKaMoLo is a strong tendency, not an iron law: native speakers sometimes change it to stress something. If in doubt, follow it and you'll sound natural.",
+   "exercises": [
+    {
+     "type": "order",
+     "words": [
+      "dem",
+      "morgen",
+      "Konferenz",
+      "Berlin",
+      "Ich",
+      "Zug",
+      "der",
+      "nach",
+      "wegen",
+      "fahre",
+      ".",
+      "mit"
+     ],
+     "answers": [
+      "Ich fahre morgen wegen der Konferenz mit dem Zug nach Berlin.",
+      "Morgen fahre ich wegen der Konferenz mit dem Zug nach Berlin.",
+      "Wegen der Konferenz fahre ich morgen mit dem Zug nach Berlin."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "um",
+      "uns",
+      "am",
+      "dem",
+      "Samstag",
+      "vor",
+      "treffen",
+      "Wir",
+      "zehn",
+      ".",
+      "Kino"
+     ],
+     "answers": [
+      "Wir treffen uns am Samstag um zehn vor dem Kino.",
+      "Am Samstag treffen wir uns um zehn vor dem Kino.",
+      "Am Samstag um zehn treffen wir uns vor dem Kino."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "dem",
+      "mit",
+      "trotz",
+      "Arbeit",
+      "Regens",
+      "gefahren",
+      "Sie",
+      ".",
+      "des",
+      "zur",
+      "ist",
+      "Fahrrad",
+      "gestern"
+     ],
+     "answers": [
+      "Sie ist gestern trotz des Regens mit dem Fahrrad zur Arbeit gefahren.",
+      "Gestern ist sie trotz des Regens mit dem Fahrrad zur Arbeit gefahren.",
+      "Trotz des Regens ist sie gestern mit dem Fahrrad zur Arbeit gefahren."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Which word order is the most natural?",
+     "options": [
+      "Ich gehe heute wegen des Wetters zu Fuß nach Hause.",
+      "Ich gehe nach Hause heute zu Fuß wegen des Wetters.",
+      "Ich gehe zu Fuß heute nach Hause wegen des Wetters."
+     ],
+     "answer": 0,
+     "explain": "**Te**mporal (heute) – **Ka**usal (wegen des Wetters) – **Mo**dal (zu Fuß) – **Lo**kal (nach Hause)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Er hat mir gestern das Buch gegeben.",
+      "Er hat gestern das Buch mir gegeben.",
+      "Er hat das Buch gestern mir gegeben."
+     ],
+     "answer": 0,
+     "explain": "Pronouns (*mir*) come first in the middle field, straight after the verb."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which word order is the most neutral?",
+     "options": [
+      "Wir fahren nächste Woche mit dem Auto in die Berge.",
+      "Wir fahren in die Berge nächste Woche mit dem Auto.",
+      "Wir fahren mit dem Auto in die Berge nächste Woche."
+     ],
+     "answer": 0,
+     "explain": "Time – manner – place, and the destination (*in die Berge*) at the end."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er ist ___ nach Hause gegangen.",
+     "options": [
+      "gestern wegen des Regens schnell",
+      "schnell gestern wegen des Regens",
+      "wegen des Regens schnell gestern"
+     ],
+     "answer": 0,
+     "explain": "Te (gestern) – Ka (wegen des Regens) – Mo (schnell) – Lo (nach Hause)."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich gebe ___ ___ morgen zurück. (it / to you, du)",
+     "answers": [
+      "es | dir"
+     ],
+     "en": "I'll give it back to you tomorrow.",
+     "hint": "two pronouns: accusative before dative"
+    },
+    {
+     "type": "transform",
+     "prompt": "Add the information in the right order: Ich fahre nach Hamburg. (mit dem Zug / am Freitag)",
+     "answers": [
+      "Ich fahre am Freitag mit dem Zug nach Hamburg.",
+      "Am Freitag fahre ich mit dem Zug nach Hamburg."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Add the information in the right order: Sie ist ins Krankenhaus gefahren. (mit dem Taxi / gestern Abend / wegen starker Schmerzen)",
+     "answers": [
+      "Sie ist gestern Abend wegen starker Schmerzen mit dem Taxi ins Krankenhaus gefahren.",
+      "Gestern Abend ist sie wegen starker Schmerzen mit dem Taxi ins Krankenhaus gefahren."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Start with the time: Wir gehen am Sonntag ins Museum.",
+     "answers": [
+      "Am Sonntag gehen wir ins Museum."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Start with the reason: Ich bleibe wegen der Erkältung heute zu Hause.",
+     "answers": [
+      "Wegen der Erkältung bleibe ich heute zu Hause.",
+      "Wegen der Erkältung bleibe ich heute zuhause."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace both objects with pronouns: Ich schenke meiner Schwester das Buch.",
+     "answers": [
+      "Ich schenke es ihr."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I'm going to Munich by train tomorrow.",
+     "answers": [
+      "Ich fahre morgen mit dem Zug nach München.",
+      "Morgen fahre ich mit dem Zug nach München."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We met at the café yesterday because of the project.",
+     "answers": [
+      "Wir haben uns gestern wegen des Projekts im Café getroffen.",
+      "Wir haben uns gestern wegen des Projektes im Café getroffen.",
+      "Gestern haben wir uns wegen des Projekts im Café getroffen.",
+      "Gestern haben wir uns wegen des Projektes im Café getroffen.",
+      "Wir trafen uns gestern wegen des Projekts im Café.",
+      "Wir trafen uns gestern wegen des Projektes im Café."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She often goes to the cinema with her friends on Sundays.",
+     "answers": [
+      "Sie geht sonntags oft mit ihren Freunden ins Kino.",
+      "Sie geht sonntags oft mit ihren Freundinnen ins Kino.",
+      "Sonntags geht sie oft mit ihren Freunden ins Kino.",
+      "Sonntags geht sie oft mit ihren Freundinnen ins Kino.",
+      "Sie geht am Sonntag oft mit ihren Freunden ins Kino.",
+      "Am Sonntag geht sie oft mit ihren Freunden ins Kino.",
+      "Sie geht am Sonntag oft mit ihren Freundinnen ins Kino.",
+      "Am Sonntag geht sie oft mit ihren Freundinnen ins Kino."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "müde",
+      "Die",
+      "gestern",
+      "Schauspieler",
+      "standen",
+      "auf",
+      "Bühne",
+      "der",
+      "."
+     ],
+     "answers": [
+      "Die Schauspieler standen gestern müde auf der Bühne.",
+      "Gestern standen die Schauspieler müde auf der Bühne."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put in TeKaMoLo order: Wir sehen die Skulptur (im Museum / morgen / mit Freunden).",
+     "answers": [
+      "Wir sehen morgen mit Freunden die Skulptur im Museum.",
+      "Wir sehen die Skulptur morgen mit Freunden im Museum.",
+      "Wir sehen morgen mit Freunden im Museum die Skulptur."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Ich fahre nach Berlin morgen mit dem Zug.",
+     "answers": [
+      "Ich fahre morgen mit dem Zug nach Berlin.",
+      "Morgen fahre ich mit dem Zug nach Berlin."
+     ],
+     "explain": "The middle field runs **time – manner – place**: *morgen – mit dem Zug – nach Berlin*, almost the reverse of English."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir haben uns ___ (im Café / gestern) getroffen. Dann ist Lena ___ (nach Hause / wegen des Regens / mit dem Bus) gefahren. Ich bin ___ (in die Stadt / zu Fuß) gegangen. Nächste Woche fahren wir ___ (nach Köln / am Samstag / mit dem Auto).",
+     "answers": [
+      "gestern im Café | wegen des Regens mit dem Bus nach Hause | zu Fuß in die Stadt | am Samstag mit dem Auto nach Köln"
+     ],
+     "en": "We met at the café yesterday. Then Lena went home by bus because of the rain. I walked into town. Next week we're driving to Cologne on Saturday."
+    },
+    {
+     "type": "free",
+     "prompt": "You're planning a day trip with friends. Write 2-3 sentences saying when, why, how and where you're going.",
+     "criteria": "Must have the verb in position 2 and at least one sentence with three or more of time, reason, manner and place in the TeKaMoLo order in the middle field (one may stand in position 1), with the destination last.",
+     "model": "Wir fahren am Samstag wegen des schönen Wetters mit dem Fahrrad an den See. Am Abend essen wir bei meinen Eltern im Garten. Danach fahre ich um acht Uhr mit dem Zug nach Hause."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Gemeinsam etwas planen: Eine Abschiedsfeier",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Aylin",
+    "de": "Du, hast du schon gehört? Frau Berger verlässt Ende des Monats unsere Sprachschule. Ich finde, wir sollten eine kleine Abschiedsfeier für sie organisieren.",
+    "en": "Hey, have you heard? Ms Berger is leaving our language school at the end of the month. I think we should organise a little farewell party for her."
+   },
+   {
+    "who": "Marco",
+    "de": "Das ist eine tolle Idee! Wann wollen wir feiern? Wie wäre es mit Freitag nach dem Unterricht?",
+    "en": "That's a great idea! When shall we celebrate? How about Friday after class?"
+   },
+   {
+    "who": "Aylin",
+    "de": "Hm, Freitag ist schwierig. Einige aus dem Kurs arbeiten freitags nachmittags. Ich schlage vor, dass wir am Donnerstag in der letzten Stunde feiern.",
+    "en": "Hmm, Friday's difficult. Some people in the course work on Friday afternoons. I suggest we celebrate on Thursday in the last lesson."
+   },
+   {
+    "who": "Marco",
+    "de": "Da hast du recht, dann sind bestimmt alle da. Und wo? Im Kursraum?",
+    "en": "You're right, then everyone will definitely be there. And where? In the classroom?"
+   },
+   {
+    "who": "Aylin",
+    "de": "Ehrlich gesagt finde ich den Kursraum ein bisschen langweilig. Meiner Meinung nach wäre das Café gegenüber schöner. Aber das ist vielleicht Geschmackssache.",
+    "en": "To be honest I find the classroom a bit boring. In my opinion the café opposite would be nicer. But maybe that's a matter of taste."
+   },
+   {
+    "who": "Marco",
+    "de": "Das sehe ich anders. Im Café ist es oft sehr laut, und wir müssten reservieren. Außerdem ist es ziemlich teuer.",
+    "en": "I see it differently. The café is often very noisy, and we'd have to book. Besides, it's quite expensive."
+   },
+   {
+    "who": "Aylin",
+    "de": "Okay, das stimmt zwar, aber dann sollten wir den Kursraum wenigstens schön dekorieren.",
+    "en": "OK, that's true, but then we should at least decorate the classroom nicely."
+   },
+   {
+    "who": "Marco",
+    "de": "Einverstanden! Das übernehme ich. Ich bringe Luftballons und eine Lichterkette mit.",
+    "en": "Agreed! I'll take care of that. I'll bring balloons and fairy lights."
+   },
+   {
+    "who": "Aylin",
+    "de": "Super. Und was machen wir mit dem Essen? Sollen wir Pizza bestellen?",
+    "en": "Great. And what shall we do about food? Shall we order pizza?"
+   },
+   {
+    "who": "Marco",
+    "de": "Ich bin mir nicht sicher, ob das eine gute Idee ist. Wir kommen doch aus so vielen Ländern. Was hältst du davon, wenn jeder etwas Typisches aus seiner Heimat mitbringt?",
+    "en": "I'm not sure that's a good idea. We come from so many countries, after all. What do you think about everyone bringing something typical from home?"
+   },
+   {
+    "who": "Aylin",
+    "de": "Das finde ich super! Dann haben wir ein internationales Buffet. Ich mache Börek.",
+    "en": "I think that's great! Then we'll have an international buffet. I'll make börek."
+   },
+   {
+    "who": "Marco",
+    "de": "Und ich kaufe am Donnerstagmorgen die Getränke im Supermarkt.",
+    "en": "And I'll buy the drinks at the supermarket on Thursday morning."
+   },
+   {
+    "who": "Aylin",
+    "de": "Gut. Jetzt fehlt nur noch das Geschenk. Was könnten wir ihr schenken?",
+    "en": "Good. Now we just need a present. What could we give her?"
+   },
+   {
+    "who": "Marco",
+    "de": "Vielleicht einen Gutschein? Dann kann sie sich selbst etwas aussuchen. Zum Beispiel für die Oper oder ein Theaterstück.",
+    "en": "Maybe a voucher? Then she can choose something herself. For the opera or a play, for example."
+   },
+   {
+    "who": "Aylin",
+    "de": "Ein Gutschein ist mir ein bisschen zu unpersönlich. Wie wäre es mit einem Fotobuch mit Bildern aus unserem Kurs? Jeder könnte auch ein paar Sätze hineinschreiben.",
+    "en": "A voucher is a bit too impersonal for me. How about a photo book with pictures from our course? Everyone could also write a few lines in it."
+   },
+   {
+    "who": "Marco",
+    "de": "Stimmt, das ist viel persönlicher. Ich bin ganz deiner Meinung. Aber wer kümmert sich darum? Das macht ziemlich viel Arbeit.",
+    "en": "True, that's much more personal. I completely agree. But who's going to take care of it? It's quite a lot of work."
+   },
+   {
+    "who": "Aylin",
+    "de": "Ich habe am Wochenende Zeit, das kann ich übernehmen. Sammelst du bis Mittwoch das Geld von den anderen ein?",
+    "en": "I've got time at the weekend; I can take that on. Will you collect the money from the others by Wednesday?"
+   },
+   {
+    "who": "Marco",
+    "de": "Klar. Ich schreibe heute Abend gleich in unseren Gruppenchat.",
+    "en": "Sure. I'll post in our group chat this evening."
+   },
+   {
+    "who": "Aylin",
+    "de": "Prima. Fassen wir zusammen: Wir feiern am Donnerstag in der letzten Stunde im Kursraum, jeder bringt etwas zu essen mit, und ich mache das Fotobuch.",
+    "en": "Great. Let's sum up: we'll celebrate on Thursday in the last lesson in the classroom, everyone brings something to eat, and I'll make the photo book."
+   },
+   {
+    "who": "Marco",
+    "de": "Perfekt. Frau Berger wird sich bestimmt freuen! Aber verrate ihr nichts!",
+    "en": "Perfect. Ms Berger will definitely be pleased! But don't give anything away to her!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum feiern sie nicht am Freitag?",
+    "options": [
+     "Weil einige Kursteilnehmer freitags nachmittags arbeiten.",
+     "Weil Frau Berger am Freitag keine Zeit hat.",
+     "Weil das Café am Freitag geschlossen ist."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum ist Marco gegen das Café?",
+    "options": [
+     "Es ist zu weit weg.",
+     "Es ist oft laut, man muss reservieren, und es ist teuer.",
+     "Frau Berger mag das Café nicht."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Zum Essen bringt jeder etwas ___ aus seiner Heimat mit.",
+    "answers": [
+     "Typisches"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum möchte Aylin keinen Gutschein schenken?",
+    "options": [
+     "Er ist zu teuer.",
+     "Er ist ihr zu unpersönlich.",
+     "Frau Berger hat schon einen."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wer kümmert sich um das Fotobuch?",
+    "options": [
+     "Marco",
+     "Aylin",
+     "Frau Berger"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was macht Marco bis Mittwoch?",
+    "options": [
+     "Er sammelt das Geld von den anderen ein.",
+     "Er bestellt Pizza.",
+     "Er reserviert einen Tisch im Café."
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "speak": {
+  "title": "Prüfungssimulation: Gemeinsam etwas planen",
+  "setting_en": "Goethe-Zertifikat B1, Sprechen Teil 1. A friend from your German course, Jan, has broken his leg and has been in hospital for a week. You and your exam partner want to visit him together this week. Plan the visit: when? how do you get there? what do you take with you? who else could come? what else could you do for him? Make suggestions, react to your partner's, and agree on a plan (about 3 minutes).",
+  "role": "Lukas, about 30, your exam partner in the Goethe B1 oral exam. Cooperative but with his own ideas and some constraints: he works until 6 p.m. on weekdays, has no car, and finds flowers a boring present. He rejects at least two of the learner's suggestions with a reason and makes counter-proposals. Speaks natural B1 German in medium-length sentences, uses typical Redemittel (Wie wäre es, wenn …? Das passt mir leider nicht, weil …). Once the plan is agreed, he steps out of role and gives two or three sentences of feedback in English on task completion and the Redemittel used.",
+  "goals": [
+   "Suggest a day and time (Wie wäre es, wenn wir am …?)",
+   "Suggest how to get there (Ich schlage vor, dass wir …)",
+   "Suggest what to bring for Jan",
+   "Suggest who else could come",
+   "Turn down one of Lukas's ideas, with a reason",
+   "Say when, how and where you go in one sentence",
+   "Offer to take on a task (Dann kümmere ich mich um …)",
+   "Sum up the plan (Fassen wir zusammen: …)"
+  ],
+  "opener": "Hallo! Also, wir wollen Jan diese Woche im Krankenhaus besuchen. Der Arme liegt da ja schon seit einer Woche. Wann passt es dir denn am besten?",
+  "useful": [
+   "Wie wäre es, wenn wir am … ?",
+   "Am … kann ich leider nicht, weil …",
+   "Ich schlage vor, dass wir …",
+   "Das ist eine gute Idee, aber …",
+   "Was hältst du davon, wenn …?",
+   "Einverstanden! Dann kümmere ich mich um …",
+   "Kannst du … übernehmen?",
+   "Fassen wir zusammen: …"
+  ],
+  "lines": [
+   {
+    "de": "Wie wäre es, wenn wir am Samstag zu ihm fahren?",
+    "en": "How about we go and see him on Saturday?",
+    "frame": "Wie wäre es, wenn wir am …?"
+   },
+   {
+    "de": "Am Donnerstag kann ich leider nicht, weil ich lange arbeiten muss.",
+    "en": "I'm afraid I can't on Thursday, because I have to work late.",
+    "frame": "Am … kann ich leider nicht, weil …"
+   },
+   {
+    "de": "Ich schlage vor, dass wir mit dem Bus fahren.",
+    "en": "I suggest we go by bus."
+   },
+   {
+    "de": "Das ist eine gute Idee, aber Jan liest nicht so gern.",
+    "en": "That's a good idea, but Jan isn't much of a reader."
+   },
+   {
+    "de": "Was hältst du davon, wenn noch jemand aus dem Kurs mitkommt?",
+    "en": "What do you think about someone else from the course coming along?"
+   },
+   {
+    "de": "Einverstanden, dann kümmere ich mich um das Geschenk.",
+    "en": "Agreed, then I'll take care of the present.",
+    "frame": "Einverstanden, dann kümmere ich mich um …"
+   },
+   {
+    "de": "Kannst du die Karte für Jan übernehmen?",
+    "en": "Can you take care of the card for Jan?",
+    "frame": "Kannst du … übernehmen?"
+   },
+   {
+    "de": "Fassen wir zusammen: Wir fahren am Samstag mit dem Bus ins Krankenhaus.",
+    "en": "Let's sum up: we're going to the hospital by bus on Saturday."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You saw a TV discussion on the question \"Should mobile phones be banned in schools?\". In the programme's online guestbook you read: \"A ban is the only solution. Pupils can't concentrate any more.\" (Petra, 46). Write your opinion (about 120 words). The exam itself asks for about 80 words; the extra length here prepares you for B2.",
+  "task_de": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Handyverbot an Schulen?“ gesehen. Im Online-Gästebuch der Sendung lesen Sie: „Ein Verbot ist die einzige Lösung. Die Schüler können sich gar nicht mehr konzentrieren.“ (Petra, 46). Schreiben Sie Ihre Meinung (ca. 120 Wörter).",
+  "points": [
+   "Ihre Meinung zum Thema mit Begründung",
+   "Reagieren Sie auf Petras Meinung: Stimmen Sie zu oder widersprechen Sie?",
+   "Nennen Sie Vorteile und Nachteile (einerseits … andererseits)",
+   "Ein Beispiel aus Ihrer Erfahrung"
+  ],
+  "min_words": 120
+ },
+ "real": [
+  {
+   "title": "How to argue in German | Super Easy German (108)",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=MBtXt8VeRUk",
+   "minutes": 8,
+   "task": "Watch and write down the Redemittel for agreeing and disagreeing. Sort them into Meinung / Zustimmung / Widerspruch."
+  },
+  {
+   "title": "Germans Share Their Unpopular Opinions | Easy German 654",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=SoZhk9FB0G8",
+   "minutes": 14,
+   "task": "Watch with German subtitles; pick 2 opinions and react to each in German with a Redemittel and a reason, ordering the middle field TeKaMoLo (Ich fahre morgen wegen ... mit dem Zug nach ...)."
+  }
+ ]
+}

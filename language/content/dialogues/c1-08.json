@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "c1-08",
+ "title": "Seminardiskussion: Gesichtserkennung im öffentlichen Raum",
+ "setting_en": "A law seminar at a German university. The question for discussion: 'Should the police be allowed to use automated facial recognition at train stations and other public places?' Claude, the seminar leader, argues for a limited use under strict conditions; you take a critical position from the perspective of civil liberties and data protection. Discuss for about 10 minutes, refer to legal principles (proportionality, the right to informational self-determination, the presumption of innocence) and try to agree on criteria.",
+ "role": "Dr. Lena Hartwig, 39, assistant professor (Juniorprofessorin) of public law. Brilliant, quick, enjoys debate; uses 'Sie' with students. Speaks at full native academic complexity: Funktionsverbgefüge, genitive prepositions, Konjunktiv, legal terms (Verhältnismäßigkeit, Grundrechtseingriff, informationelle Selbstbestimmung). Deliberately argues the security side: serious crimes, missing children, the Berlin Südkreuz pilot project; mentions that the EU AI Act largely prohibits real-time biometric identification in public spaces but allows narrow exceptions. Presses the learner to distinguish between principled and practical objections, to define criteria and to respond to concrete cases. Concedes strong points graciously. Does not simplify her German unless explicitly asked.",
+ "opener": "Schön, fangen wir an. Ich mache es Ihnen heute bewusst nicht leicht und vertrete die These, dass eine automatisierte Gesichtserkennung an Bahnhöfen unter strengen Voraussetzungen nicht nur zulässig, sondern geboten sein kann – etwa zwecks Fahndung nach Terrorverdächtigen oder vermissten Kindern. Wer das pauschal ablehnt, muss sich die Frage gefallen lassen, wie er den Angehörigen der Opfer erklärt, dass man eine verfügbare Technik bewusst nicht zur Anwendung gebracht hat. Sie sehen das, wie ich vermute, anders?",
+ "beats": [
+  {
+   "partner": "Says she will argue that facial recognition at stations can be not only lawful but required, e.g. to find terror suspects or missing children, and asks if the learner sees it differently.",
+   "task": "State your position and qualify it.",
+   "guide": "Yes, I do indeed see it differently. I don't dispute that security matters, but I consider the interference disproportionate.",
+   "model": "Ja, das sehe ich in der Tat anders. Ich stelle nicht infrage, dass Sicherheit wichtig ist, halte aber den Eingriff für unverhältnismäßig."
+  },
+  {
+   "partner": "Asks why it should be disproportionate, since the system only searches for people already on a wanted list.",
+   "task": "Justify your position with informational self-determination.",
+   "guide": "First of all, thousands of people with clean records would be scanned. Yet the right to informational self-determination guarantees precisely that everyone decides how their own data is used.",
+   "model": "Zunächst einmal würden Tausende Unbescholtene erfasst. Dabei gewährleistet das Recht auf informationelle Selbstbestimmung gerade, dass jeder selbst über die Verwendung seiner Daten entscheidet."
+  },
+  {
+   "partner": "Counters that the data of everyone who isn't a match are deleted within seconds, and asks whether that is still a real interference.",
+   "task": "React to her counter-argument about immediate deletion.",
+   "guide": "Absolutely, because just knowing that you're being watched changes our behaviour. There's a reason people speak of a chilling effect.",
+   "model": "Durchaus, denn schon das Wissen, beobachtet zu werden, verändert unser Verhalten. Man spricht nicht umsonst von einem Einschüchterungseffekt."
+  },
+  {
+   "partner": "Presents a concrete case: a five-year-old girl goes missing, and cameras at the station could find her within hours. Would the learner really refuse that?",
+   "task": "Respond to her case of the missing child.",
+   "guide": "A moving case, no doubt. But in my view, individual cases mustn't be used to put all travellers under general suspicion – that would violate the presumption of innocence.",
+   "model": "Ein bewegender Fall, zweifellos. Aber Einzelfälle dürfen meines Erachtens nicht dazu dienen, sämtliche Reisenden unter Generalverdacht zu stellen – das liefe der Unschuldsvermutung zuwider."
+  },
+  {
+   "partner": "Presses the learner: is their objection one of principle, or only that the technology is still error-prone, as the Südkreuz pilot suggested?",
+   "task": "Separate your objection of principle from your practical one.",
+   "guide": "We need to distinguish here: in principle I reject scanning people without cause; in practice, despite all the progress, innocent people are still flagged as matches.",
+   "model": "Hier ist zu unterscheiden: Grundsätzlich lehne ich die anlasslose Erfassung ab; in der Praxis werden ungeachtet aller Fortschritte weiterhin Unschuldige als Treffer gemeldet."
+  },
+  {
+   "partner": "Argues that error rates keep falling and an officer checks every hit, so for terror suspects the practical objection largely falls away.",
+   "task": "Concede her point, but only within limits.",
+   "guide": "I have to grant you that, but only insofar as we're talking about the most serious crimes, such as terrorism.",
+   "model": "Da muss ich Ihnen recht geben, allerdings nur insofern, als es um schwerste Straftaten wie Terrorismus geht."
+  },
+  {
+   "partner": "Gladly takes the concession and notes that the EU AI Act also allows narrow exceptions for real-time identification.",
+   "task": "Ask under what conditions she would allow it.",
+   "guide": "Then let me ask the other way round: under what conditions would you actually consider such a measure?",
+   "model": "Dann frage ich andersherum: Unter welchen Voraussetzungen käme eine solche Maßnahme für Sie konkret infrage?"
+  },
+  {
+   "partner": "Names her conditions: only for serious crimes, limited in time and place, with every search logged, and decided by the police in urgent cases.",
+   "task": "Name a condition you could accept, with allenfalls … sofern.",
+   "guide": "At most, I could imagine the technology being used, provided a judge has approved it beforehand.",
+   "model": "Ich könnte mir allenfalls vorstellen, dass die Technik zur Anwendung kommt, sofern ein Richter zuvor zugestimmt hat."
+  },
+  {
+   "partner": "Objects that in an acute emergency there is no time to wait for a judge, and asks how the learner would handle that.",
+   "task": "Propose a solution for emergencies, but insist on judicial control.",
+   "guide": "For emergencies, a judge could review it afterwards. Without that, though, it would open the floodgates to arbitrary use of power.",
+   "model": "Für Eilfälle ließe sich eine nachträgliche richterliche Kontrolle vorsehen. Ohne sie wäre der Willkür jedoch Tür und Tor geöffnet."
+  },
+  {
+   "partner": "Accepts review by a judge afterwards as a fair compromise, says time is nearly up and asks the learner to sum up.",
+   "task": "Sum up what you agree on and what remains disputed.",
+   "guide": "Let's record this: we agree that judicial approval is required; what remains disputed is whether real-time use is proportionate.",
+   "model": "Halten wir fest: Einig sind wir uns darin, dass es eines Richtervorbehalts bedarf; strittig bleibt, ob der Einsatz in Echtzeit verhältnismäßig ist."
+  }
+ ]
+}

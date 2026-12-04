@@ -1,0 +1,1252 @@
+{
+ "id": "c1-06",
+ "level": "C1",
+ "title": "Körper und Geist",
+ "title_en": "Body and mind",
+ "can_do": [
+  "Understand demanding features on health, sleep and stress research, including the author's implicit stance",
+  "Express precisely graded assumptions about the past (muss/dürfte/kann/könnte … gewesen sein)",
+  "Report unconfirmed claims and signal distance (soll/will … haben, angeblich, Konjunktiv I)",
+  "Distinguish anscheinend, scheinbar, offenbar, offensichtlich and vermeintlich, and use scheinen zu in all tenses",
+  "Give a short academic presentation on research findings and defend it in a critical discussion",
+  "Write a reader's letter that responds to an article with differentiated arguments"
+ ],
+ "words": [
+  {
+   "de": "die Selbstoptimierung",
+   "en": "self-optimisation",
+   "pos": "noun",
+   "ex": "Der Trend zur Selbstoptimierung hat längst auch den Schlaf erfasst.",
+   "ex_en": "The self-optimisation trend has long since reached sleep as well.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Selbstvermessung",
+   "en": "self-tracking (measuring one's body data)",
+   "pos": "noun",
+   "ex": "Kritiker sehen in der Selbstvermessung eine neue Form der Selbstkontrolle.",
+   "ex_en": "Critics see self-tracking as a new form of self-control.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Fitnesstracker",
+   "en": "fitness tracker (also: das Fitnessarmband)",
+   "pos": "noun",
+   "ex": "Ihr Fitnesstracker zählt jeden Schritt und jeden Herzschlag.",
+   "ex_en": "Her fitness tracker counts every step and every heartbeat.",
+   "plural": "die Fitnesstracker"
+  },
+  {
+   "de": "die Leistungsfähigkeit",
+   "en": "capacity to perform, (physical/mental) fitness",
+   "pos": "noun",
+   "ex": "Chronischer Schlafmangel mindert die Leistungsfähigkeit erheblich.",
+   "ex_en": "Chronic lack of sleep significantly reduces performance.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Biorhythmus",
+   "en": "biorhythm, body clock",
+   "pos": "noun",
+   "ex": "Schichtarbeit bringt den Biorhythmus durcheinander.",
+   "ex_en": "Shift work throws the body clock out of balance.",
+   "plural": "die Biorhythmen"
+  },
+  {
+   "de": "die Tiefschlafphase",
+   "en": "deep-sleep phase",
+   "pos": "noun",
+   "ex": "In der Tiefschlafphase regeneriert sich der Körper besonders gut.",
+   "ex_en": "The body regenerates especially well in the deep-sleep phase.",
+   "plural": "die Tiefschlafphasen"
+  },
+  {
+   "de": "der Schlafentzug",
+   "en": "sleep deprivation",
+   "pos": "noun",
+   "ex": "Schlafentzug wurde früher sogar als Foltermethode eingesetzt.",
+   "ex_en": "Sleep deprivation was even used as a method of torture in the past.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Schlaflosigkeit",
+   "en": "insomnia, sleeplessness (medical term: die Insomnie)",
+   "pos": "noun",
+   "ex": "Fast jeder Zehnte leidet unter chronischer Schlaflosigkeit.",
+   "ex_en": "Almost one in ten people suffers from chronic insomnia.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Leidensdruck",
+   "en": "level of suffering, distress (that makes someone seek help)",
+   "pos": "noun",
+   "ex": "Erst wenn der Leidensdruck groß genug ist, suchen viele Hilfe.",
+   "ex_en": "Many only seek help when the distress becomes great enough.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Volkskrankheit",
+   "en": "widespread disease, common illness",
+   "pos": "noun",
+   "ex": "Depressionen gelten inzwischen als Volkskrankheit.",
+   "ex_en": "Depression is now considered a widespread disease.",
+   "plural": "die Volkskrankheiten"
+  },
+  {
+   "de": "die Anfälligkeit (für + Akk.)",
+   "en": "susceptibility (to)",
+   "pos": "noun",
+   "ex": "Stress erhöht die Anfälligkeit für Infekte.",
+   "ex_en": "Stress increases susceptibility to infections.",
+   "plural": "die Anfälligkeiten"
+  },
+  {
+   "de": "der Placeboeffekt",
+   "en": "placebo effect (also der Placebo-Effekt; the opposite: der Noceboeffekt)",
+   "pos": "noun",
+   "ex": "Der Placeboeffekt wirkt sogar, wenn Patienten wissen, dass sie ein Placebo bekommen.",
+   "ex_en": "The placebo effect works even when patients know they're getting a placebo.",
+   "plural": "die Placeboeffekte"
+  },
+  {
+   "de": "der Wirkstoff",
+   "en": "active ingredient",
+   "pos": "noun",
+   "ex": "Globuli enthalten in der Regel kein einziges Molekül des Wirkstoffs mehr.",
+   "ex_en": "Globules generally no longer contain a single molecule of the active ingredient.",
+   "plural": "die Wirkstoffe"
+  },
+  {
+   "de": "die Wirksamkeit",
+   "en": "effectiveness, efficacy",
+   "pos": "noun",
+   "ex": "Die Wirksamkeit des Präparats ist wissenschaftlich nicht belegt.",
+   "ex_en": "The product's efficacy has not been scientifically proven.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Wechselwirkung",
+   "en": "interaction (between drugs); interplay",
+   "pos": "noun",
+   "ex": "Fragen Sie Ihre Ärztin nach möglichen Wechselwirkungen.",
+   "ex_en": "Ask your doctor about possible interactions.",
+   "plural": "die Wechselwirkungen"
+  },
+  {
+   "de": "die Studienlage",
+   "en": "state of research, body of evidence",
+   "pos": "noun",
+   "ex": "Die Studienlage zu Nahrungsergänzungsmitteln ist dünn.",
+   "ex_en": "The body of evidence on food supplements is thin.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Schulmedizin",
+   "en": "conventional (mainstream) medicine",
+   "pos": "noun",
+   "ex": "Viele kombinieren Schulmedizin mit alternativen Verfahren.",
+   "ex_en": "Many people combine conventional medicine with alternative treatments.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Homöopathie",
+   "en": "homeopathy",
+   "pos": "noun",
+   "ex": "Ob Krankenkassen Homöopathie bezahlen sollten, ist heftig umstritten.",
+   "ex_en": "Whether health insurers should pay for homeopathy is hotly disputed.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Heilpraktiker / die Heilpraktikerin",
+   "en": "non-medical practitioner (state-licensed alternative healer in Germany)",
+   "pos": "noun",
+   "ex": "Heilpraktiker brauchen in Deutschland kein Medizinstudium.",
+   "ex_en": "In Germany, Heilpraktiker don't need a medical degree.",
+   "plural": "die Heilpraktiker / die Heilpraktikerinnen"
+  },
+  {
+   "de": "das Heilsversprechen",
+   "en": "promise of salvation, miracle promise",
+   "pos": "noun",
+   "ex": "Die Wellnessbranche lebt von großen Heilsversprechen.",
+   "ex_en": "The wellness industry lives on grand promises of salvation.",
+   "plural": "die Heilsversprechen"
+  },
+  {
+   "de": "das Wundermittel",
+   "en": "miracle cure",
+   "pos": "noun",
+   "ex": "Ein Wundermittel gegen Stress gibt es nicht.",
+   "ex_en": "There is no miracle cure for stress.",
+   "plural": "die Wundermittel"
+  },
+  {
+   "de": "der Scharlatan",
+   "en": "charlatan, quack",
+   "pos": "noun",
+   "ex": "Im Internet tummeln sich zahlreiche Scharlatane mit dubiosen Kuren.",
+   "ex_en": "The internet is teeming with charlatans selling dubious cures.",
+   "plural": "die Scharlatane"
+  },
+  {
+   "de": "abklingen",
+   "en": "to subside, to wear off; separable",
+   "pos": "verb",
+   "ex": "Die Beschwerden sind nach wenigen Tagen von selbst abgeklungen.",
+   "ex_en": "The symptoms subsided on their own after a few days.",
+   "forms": "klingt ab, klang ab, ist abgeklungen"
+  },
+  {
+   "de": "vorbeugen + Dat.",
+   "en": "to prevent, to take preventive action against; separable",
+   "pos": "verb",
+   "ex": "Regelmäßige Bewegung beugt vielen Krankheiten vor.",
+   "ex_en": "Regular exercise helps prevent many diseases.",
+   "forms": "beugt vor, beugte vor, hat vorgebeugt"
+  },
+  {
+   "de": "sich (Dat.) etwas einbilden",
+   "en": "to imagine something (wrongly); separable",
+   "pos": "verb",
+   "ex": "Die Schmerzen sind echt – er bildet sie sich nicht ein.",
+   "ex_en": "The pain is real – he's not imagining it.",
+   "forms": "bildet sich ein, bildete sich ein, hat sich eingebildet"
+  },
+  {
+   "de": "beteuern",
+   "en": "to protest, to insist (that something is true)",
+   "pos": "verb",
+   "ex": "Der Sportler beteuerte seine Unschuld.",
+   "ex_en": "The athlete protested his innocence.",
+   "forms": "beteuert, beteuerte, hat beteuert"
+  },
+  {
+   "de": "grübeln (über + Akk.)",
+   "en": "to brood, to ruminate (about)",
+   "pos": "verb",
+   "ex": "Nachts liegt sie wach und grübelt über ihre Arbeit.",
+   "ex_en": "At night she lies awake brooding about her work.",
+   "forms": "grübelt, grübelte, hat gegrübelt"
+  },
+  {
+   "de": "auswerten",
+   "en": "to analyse, to evaluate (data); separable",
+   "pos": "verb",
+   "ex": "Die App wertet die Schlafdaten automatisch aus.",
+   "ex_en": "The app analyses the sleep data automatically.",
+   "forms": "wertet aus, wertete aus, hat ausgewertet"
+  },
+  {
+   "de": "suggerieren",
+   "en": "to suggest, to insinuate (create an impression, often misleadingly)",
+   "pos": "verb",
+   "ex": "Die Werbung suggeriert, das Mittel sei völlig unbedenklich.",
+   "ex_en": "The advertising suggests that the product is completely harmless.",
+   "forms": "suggeriert, suggerierte, hat suggeriert"
+  },
+  {
+   "de": "verharmlosen",
+   "en": "to play down, to trivialise",
+   "pos": "verb",
+   "ex": "Man sollte Schlafstörungen nicht verharmlosen.",
+   "ex_en": "Sleep disorders shouldn't be played down.",
+   "forms": "verharmlost, verharmloste, hat verharmlost"
+  },
+  {
+   "de": "in sich hineinhorchen",
+   "en": "to listen to one's body / inner self; separable",
+   "pos": "verb",
+   "ex": "Statt auf die App zu schauen, sollte man lieber in sich hineinhorchen.",
+   "ex_en": "Instead of looking at the app, you'd better listen to your body.",
+   "forms": "horcht in sich hinein, horchte in sich hinein, hat in sich hineingehorcht"
+  },
+  {
+   "de": "vermeintlich",
+   "en": "supposed, alleged (and probably not true); before nouns and adjectives (der vermeintlich harmlose Fehler)",
+   "pos": "adj",
+   "ex": "Das vermeintliche Wundermittel entpuppte sich als Zuckerpille.",
+   "ex_en": "The supposed miracle cure turned out to be a sugar pill."
+  },
+  {
+   "de": "nachweislich",
+   "en": "demonstrably, provably",
+   "pos": "adj",
+   "ex": "Rauchen ist nachweislich gesundheitsschädlich.",
+   "ex_en": "Smoking is demonstrably harmful to health."
+  },
+  {
+   "de": "unbedenklich",
+   "en": "harmless, safe (gesundheitlich unbedenklich)",
+   "pos": "adj",
+   "ex": "Das Präparat gilt in dieser Dosierung als unbedenklich.",
+   "ex_en": "The preparation is considered safe at this dosage."
+  },
+  {
+   "de": "trügerisch",
+   "en": "deceptive, illusory",
+   "pos": "adj",
+   "ex": "Die Ruhe nach dem Urlaub ist oft trügerisch.",
+   "ex_en": "The calm after a holiday is often deceptive."
+  },
+  {
+   "de": "ausgelaugt",
+   "en": "drained, worn out",
+   "pos": "adj",
+   "ex": "Nach der Prüfungsphase fühlte er sich völlig ausgelaugt.",
+   "ex_en": "After the exam period he felt completely drained."
+  },
+  {
+   "de": "psychosomatisch",
+   "en": "psychosomatic",
+   "pos": "adj",
+   "ex": "Rückenschmerzen können auch psychosomatische Ursachen haben.",
+   "ex_en": "Back pain can also have psychosomatic causes."
+  },
+  {
+   "de": "kontraproduktiv",
+   "en": "counterproductive",
+   "pos": "adj",
+   "ex": "Ständiges Messen kann beim Einschlafen kontraproduktiv sein.",
+   "ex_en": "Constant measuring can be counterproductive when trying to fall asleep."
+  },
+  {
+   "de": "wie gerädert sein",
+   "en": "to feel shattered, to ache all over",
+   "pos": "phrase",
+   "ex": "Nach dem Nachtflug war ich wie gerädert.",
+   "ex_en": "After the night flight I felt completely shattered."
+  },
+  {
+   "de": "kein Auge zutun",
+   "en": "not to sleep a wink",
+   "pos": "phrase",
+   "ex": "Vor der Operation habe ich kein Auge zugetan.",
+   "ex_en": "I didn't sleep a wink before the operation."
+  },
+  {
+   "de": "auf dem Zahnfleisch gehen",
+   "en": "to be on one's last legs (colloquial)",
+   "pos": "phrase",
+   "ex": "Nach drei Nachtschichten gehen die Pflegekräfte auf dem Zahnfleisch.",
+   "ex_en": "After three night shifts the nurses are on their last legs."
+  },
+  {
+   "de": "jemandem an die Nieren gehen",
+   "en": "to affect someone deeply, to get to someone",
+   "pos": "phrase",
+   "ex": "Der Tod seiner Patientin ist ihm sehr an die Nieren gegangen.",
+   "ex_en": "His patient's death really got to him."
+  },
+  {
+   "de": "Stein und Bein schwören",
+   "en": "to swear blind",
+   "pos": "phrase",
+   "ex": "Er schwört Stein und Bein, dass ihm die Globuli geholfen haben.",
+   "ex_en": "He swears blind that the globules helped him."
+  },
+  {
+   "de": "die Notbremse ziehen",
+   "en": "to pull the emergency brake, to call a halt",
+   "pos": "phrase",
+   "ex": "Als sie nicht mehr schlafen konnte, zog sie die Notbremse und ließ sich krankschreiben.",
+   "ex_en": "When she could no longer sleep she called a halt and got a sick note."
+  },
+  {
+   "de": "einer Sache auf den Grund gehen",
+   "en": "to get to the bottom of something",
+   "pos": "phrase",
+   "ex": "Die Forscher wollen dem Phänomen auf den Grund gehen.",
+   "ex_en": "The researchers want to get to the bottom of the phenomenon."
+  },
+  {
+   "de": "sich (Dat.) etwas zu Herzen nehmen",
+   "en": "to take something to heart",
+   "pos": "phrase",
+   "ex": "Sie nimmt sich jede Kritik sehr zu Herzen.",
+   "ex_en": "She takes every criticism very much to heart."
+  },
+  {
+   "de": "die Seele baumeln lassen",
+   "en": "to unwind, to let one's mind wander",
+   "pos": "phrase",
+   "ex": "Im Urlaub will ich einfach die Seele baumeln lassen.",
+   "ex_en": "On holiday I just want to unwind."
+  },
+  {
+   "de": "der Noceboeffekt",
+   "en": "nocebo effect (negative expectations cause real symptoms)",
+   "pos": "noun",
+   "ex": "Wer den Beipackzettel liest, spürt manchmal genau die beschriebenen Nebenwirkungen – ein klassischer Noceboeffekt.",
+   "ex_en": "Anyone who reads the package leaflet sometimes feels exactly the side effects described – a classic nocebo effect.",
+   "plural": "die Noceboeffekte"
+  },
+  {
+   "de": "die Orthosomnie",
+   "en": "orthosomnia (obsession with perfect sleep data)",
+   "pos": "noun",
+   "ex": "Orthosomnie ist keine offizielle Diagnose, beschreibt aber ein reales Phänomen.",
+   "ex_en": "Orthosomnia is not an official diagnosis, but it describes a real phenomenon.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Schlafapnoe",
+   "en": "sleep apnoea",
+   "pos": "noun",
+   "ex": "Unbehandelte Schlafapnoe erhöht das Risiko für Herzkrankheiten.",
+   "ex_en": "Untreated sleep apnoea increases the risk of heart disease.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Schlaflabor",
+   "en": "sleep laboratory",
+   "pos": "noun",
+   "ex": "Im Schlaflabor wird die Nacht mit Elektroden überwacht.",
+   "ex_en": "In the sleep laboratory the night is monitored with electrodes.",
+   "plural": "die Schlaflabore"
+  },
+  {
+   "de": "der Ruhepuls",
+   "en": "resting pulse, resting heart rate",
+   "pos": "noun",
+   "ex": "Ein niedriger Ruhepuls gilt als Zeichen guter Fitness.",
+   "ex_en": "A low resting pulse is considered a sign of good fitness.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Präparat",
+   "en": "preparation, medication (formal)",
+   "pos": "noun",
+   "ex": "Das Präparat ist rezeptfrei in der Apotheke erhältlich.",
+   "ex_en": "The preparation is available over the counter at the pharmacy.",
+   "plural": "die Präparate"
+  },
+  {
+   "de": "das Scheinpräparat",
+   "en": "dummy pill, placebo",
+   "pos": "noun",
+   "ex": "Die Hälfte der Teilnehmenden bekam ein Scheinpräparat.",
+   "ex_en": "Half of the participants received a dummy pill.",
+   "plural": "die Scheinpräparate"
+  },
+  {
+   "de": "die Effektstärke",
+   "en": "effect size (statistics)",
+   "pos": "noun",
+   "ex": "Der Effekt ist zwar signifikant, die Effektstärke aber gering.",
+   "ex_en": "The effect is significant, admittedly, but the effect size is small.",
+   "plural": "die Effektstärken"
+  },
+  {
+   "de": "anschlagen",
+   "en": "to take effect, to work (of a treatment); separable",
+   "pos": "verb",
+   "ex": "Die Therapie hat bei ihr sofort angeschlagen.",
+   "ex_en": "The therapy worked for her straight away.",
+   "forms": "schlägt an, schlug an, hat angeschlagen"
+  },
+  {
+   "de": "erzwingen",
+   "en": "to force, to compel",
+   "pos": "verb",
+   "ex": "Schlaf lässt sich nicht erzwingen.",
+   "ex_en": "Sleep can't be forced.",
+   "forms": "erzwingt, erzwang, hat erzwungen"
+  },
+  {
+   "de": "schlapp",
+   "en": "washed out, listless (colloquial)",
+   "pos": "adj",
+   "ex": "Seit der Grippe fühle ich mich ständig schlapp.",
+   "ex_en": "Since the flu I've constantly felt washed out."
+  },
+  {
+   "de": "übermüdet",
+   "en": "overtired, exhausted from lack of sleep",
+   "pos": "adj",
+   "ex": "Übermüdete Autofahrer reagieren so langsam wie Betrunkene.",
+   "ex_en": "Overtired drivers react as slowly as drunk ones."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "subjektive-modalverben-vergangenheit-c1",
+   "title": "Subjektive Modalverben in der Vergangenheit: soll gewesen sein, will gesehen haben, dürfte vergessen haben",
+   "explain": "Modal verbs have two uses. **Objectively** they describe ability, obligation or permission: *Er **musste** gestern operiert werden.* **Subjectively** they express the *speaker's* estimate of how likely something is, or report what someone claims. For the past, the subjective use has its own form: **modal verb (present or Konjunktiv II) + Infinitiv Perfekt** (Partizip II + *haben/sein*):\n\n***Sie muss sehr erschöpft gewesen sein.*** – She must have been very exhausted.\n\n| form | meaning | certainty | example |\n|---|---|---|---|\n| *muss … haben/sein* | I'm (almost) sure | ~90% | *Er **muss** den Termin **vergessen haben**.* |\n| *dürfte … haben/sein* | very probably | ~75% | *Das **dürfte** ihn sehr **gekränkt haben**.* |\n| *wird … haben/sein* (Futur II) | I assume | ~70% | *Sie **wird** wohl **verschlafen haben**.* |\n| *kann … haben/sein* | it's possible | ~50% | *Er **kann** sich auch **geirrt haben**.* |\n| *könnte … haben/sein* | it's conceivable | ~40% | *Der Wirkstoff **könnte** die Beschwerden **ausgelöst haben**.* |\n| *kann nicht … haben/sein* | impossible | 0% | *Das **kann** er nicht **gesagt haben**.* |\n| *soll … haben/sein* | others say so | – | *Der Heiler **soll** Hunderte **geheilt haben**.* |\n| *will … haben/sein* | the subject claims it | – | *Sie **will** nichts **bemerkt haben**.* |\n\n*soll* and *will* don't express the speaker's estimate but a **source**: with *soll* other people claim it (≈ *angeblich, man sagt*); with *will* the subject claims it about him- or herself, and the speaker signals doubt. *mögen* is concessive and literary: *Das **mag** früher so **gewesen sein**, aber …* – That may have been so in the past, but …\n\n**Step by step** (*Ich bin sicher, dass sie den Wecker überhört hat.*):\n1. Choose the modal that matches the certainty: sure → *müssen*.\n2. Conjugate it for the subject, in the **present**: *sie muss*. The assessment is made now, even though the event is past.\n3. Put the Infinitiv Perfekt at the end – Partizip II + the auxiliary the verb takes in the Perfekt: *überhört haben*, *gewesen sein*, *eingeschlafen sein*.\n→ *Sie muss den Wecker überhört haben.* Passive: Partizip II + *worden sein*: *Die Daten sollen manipuliert worden sein.*\nIn a subordinate clause the modal goes right to the end: *…, weil er den Termin vergessen haben **muss**.*\n\n**Subjective vs objective past** – the distinction B2 learners still mix up:\n- *Er **musste** zum Arzt. / Er **hat** zum Arzt **gehen müssen**.* – He had to go to the doctor (obligation).\n- *Er **muss** beim Arzt **gewesen sein**.* – He must have been at the doctor's (my conclusion).\n- *Er **soll** beim Arzt **gewesen sein**.* – He's said to have been at the doctor's.\n- *Er **hätte** zum Arzt **gehen sollen**.* – He should have gone to the doctor (but didn't).\n\n**Register.** *muss / kann / könnte … haben* are everyday spoken German. *soll … haben* is the standard way news reports present unconfirmed claims (*Der Täter soll über die Grenze geflohen sein*). *dürfte* sounds slightly formal and is very common in commentary and analysis.\n\n**Pitfalls**\n- English *should have* = *hätte … sollen*, never *soll … haben*.\n- English *must not have* (= surely didn't) = *kann nicht … haben*: *Er **kann** es nicht **gehört haben**.* *Er muss es nicht gehört haben* means \"he didn't necessarily hear it\".\n- Don't put the modal in the past to talk about the past from today's perspective: *Er muss es vergessen haben*, not *Er musste es vergessen haben* (that only works in narrative, for a character's conclusion at the time).",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Zeugen zufolge ___ der Patient vor der Operation nichts gegessen ___.",
+     "answers": [
+      "soll | haben"
+     ],
+     "en": "According to witnesses, the patient is said to have eaten nothing before the operation."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er ___ den Unfall mit eigenen Augen gesehen ___ – aber niemand glaubt ihm.",
+     "answers": [
+      "will | haben"
+     ],
+     "en": "He claims to have seen the accident with his own eyes – but nobody believes him."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie hat vierzehn Stunden geschlafen. Sie ___ völlig erschöpft gewesen ___.",
+     "answers": [
+      "muss | sein"
+     ],
+     "en": "She slept fourteen hours. She must have been completely exhausted."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ___ er nicht gewusst haben – er war doch gar nicht dabei.",
+     "answers": [
+      "kann"
+     ],
+     "en": "He can't have known that – he wasn't even there."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Termin ___ ihm entfallen sein – sonst ist er immer pünktlich.",
+     "answers": [
+      "dürfte"
+     ],
+     "en": "He probably forgot the appointment – he's usually always punctual.",
+     "hint": "probability, about 75%"
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Daten sollen von der Firma manipuliert ___ ___.",
+     "answers": [
+      "worden | sein"
+     ],
+     "en": "The data are said to have been manipulated by the company."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Der Heiler soll Hunderte Patienten geheilt haben.* What does it mean?",
+     "options": [
+      "He was supposed to heal hundreds of patients.",
+      "He is said to have healed hundreds of patients.",
+      "He claims to have healed hundreds of patients."
+     ],
+     "answer": 1,
+     "explain": "*sollen* + Infinitiv Perfekt = others say so (hearsay). The claim about oneself would be *will … geheilt haben*."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Sie will von den Nebenwirkungen nichts gewusst haben.* What does it mean?",
+     "options": [
+      "She claims she knew nothing about the side effects.",
+      "She doesn't want to know anything about the side effects.",
+      "She wanted to know nothing about the side effects."
+     ],
+     "answer": 0,
+     "explain": "*wollen* + Infinitiv Perfekt = the subject claims something about herself – and the speaker doubts it."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence means *He should have gone to the doctor*?",
+     "options": [
+      "Er soll zum Arzt gegangen sein.",
+      "Er hätte zum Arzt gehen sollen.",
+      "Er musste zum Arzt gehen."
+     ],
+     "answer": 1,
+     "explain": "English *should have done* = *hätte … tun sollen* (Konjunktiv II, unreal past). *Er soll zum Arzt gegangen sein* = he's said to have gone."
+    },
+    {
+     "type": "choice",
+     "prompt": "*He must not have heard the alarm.* (= I'm sure he didn't hear it)",
+     "options": [
+      "Er muss den Wecker nicht gehört haben.",
+      "Er kann den Wecker nicht gehört haben.",
+      "Er darf den Wecker nicht gehört haben."
+     ],
+     "answer": 1,
+     "explain": "Certainty that something did *not* happen = *kann nicht … haben*. *muss nicht* means 'not necessarily'."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'sollen': Es wird berichtet, dass die Studie manipuliert worden ist.",
+     "answers": [
+      "Die Studie soll manipuliert worden sein."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'wollen': Der Sportler behauptet, er habe nie verbotene Mittel genommen.",
+     "answers": [
+      "Der Sportler will nie verbotene Mittel genommen haben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'müssen': Ich bin sicher, dass sie den Wecker überhört hat.",
+     "answers": [
+      "Sie muss den Wecker überhört haben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with 'obwohl': Er will den Arzt nie getroffen haben. Seine Akte sagt etwas anderes.",
+     "answers": [
+      "Obwohl er den Arzt nie getroffen haben will, sagt seine Akte etwas anderes.",
+      "Seine Akte sagt etwas anderes, obwohl er den Arzt nie getroffen haben will."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Die",
+      "Firma",
+      "soll",
+      "die",
+      "Nebenwirkungen",
+      "jahrelang",
+      "verschwiegen",
+      "haben",
+      "."
+     ],
+     "answers": [
+      "Die Firma soll die Nebenwirkungen jahrelang verschwiegen haben.",
+      "Die Firma soll jahrelang die Nebenwirkungen verschwiegen haben."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She is said to have been ill for weeks.",
+     "answers": [
+      "Sie soll wochenlang krank gewesen sein.",
+      "Sie soll mehrere Wochen krank gewesen sein.",
+      "Sie soll mehrere Wochen lang krank gewesen sein."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'soll': Man sagt, die Firma hat die Kosten auf die Kunden abgewälzt.",
+     "answers": [
+      "Die Firma soll die Kosten auf die Kunden abgewälzt haben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'will': Er behauptet, im Stau gestanden zu haben.",
+     "answers": [
+      "Er will im Stau gestanden haben."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ___ für ihn folgenschwer gewesen sein (I'm almost sure).",
+     "answers": [
+      "muss"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Die Ärztin soll die Nebenwirkungen früher erkannt haben, denn das hätte der Patientin viel Leid erspart.",
+     "answers": [
+      "Die Ärztin hätte die Nebenwirkungen früher erkennen sollen, denn das hätte der Patientin viel Leid erspart.",
+      "Die Ärztin hätte die Nebenwirkungen früher erkennen müssen, denn das hätte der Patientin viel Leid erspart."
+     ],
+     "explain": "English *should have* is ***hätte … sollen***. *soll … erkannt haben* is the subjective use and means 'she is said to have recognised them', which doesn't fit here."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Influencer ___ (reportedly) mit einem Wundermittel Millionen verdient haben. Er selbst ___ (he claims) von den Risiken nichts gewusst haben. Angesichts zahlreicher Warnungen ___ (surely) er allerdings davon erfahren haben. Seine Anwälte ___ (probably) die Beweislage unterschätzt haben. Die Behörden ___ (impossibly) die Hinweise nicht übersehen haben.",
+     "answers": [
+      "soll | will | muss | dürften | können"
+     ],
+     "en": "The influencer is said to have earned millions with a miracle remedy. He himself claims to have known nothing about the risks. Given numerous warnings, however, he must have heard about them. His lawyers have probably underestimated the evidence. The authorities cannot have overlooked the indications."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of neutral journalistic German, report a scandal around a fitness clinic, distinguishing what others say, what the owner claims and what you conclude.",
+     "criteria": "Neutral journalistic register. At least three subjective modals with a past infinitive: soll (others report), will (own claim), muss (firm conclusion), dürfte (likely), kann nicht (impossible), all in the form modal + Partizip II + haben/sein. No past form of the modal (not musste … haben). 3-5 sentences.",
+     "model": "Die Klinik soll jahrelang ungeprüfte Präparate verkauft haben. Der Inhaber will davon nichts gewusst haben. Angesichts der vorliegenden Rechnungen muss er die Lieferungen jedoch bemerkt haben. Mehrere Patienten dürften gesundheitliche Schäden davongetragen haben."
+    }
+   ]
+  },
+  {
+   "id": "vermutung-distanz-c1",
+   "title": "Ausdrücke der Vermutung und Distanz: angeblich, offenbar, anscheinend, scheinen zu",
+   "explain": "German has a whole toolkit for saying **how sure you are** and **where a claim comes from**. At C1 you're expected to use it precisely – it's what separates a careful text from a gullible one.\n\n| expression | what it signals | example |\n|---|---|---|\n| *offenbar* | evidence makes it clear; speaker fairly sure | *Die Therapie hat **offenbar** angeschlagen.* |\n| *anscheinend* | it appears so, judging by what I see | *Sie ist **anscheinend** krank – sie ist nicht gekommen.* |\n| *scheinen zu* + Inf. | verb version of *anscheinend* | *Sie **scheint** krank **zu sein**.* |\n| *angeblich* | someone claims it; speaker doubts | *Das Mittel heilt **angeblich** Migräne.* |\n| *vermeintlich* (before nouns) | supposed – and probably wrong | *das **vermeintliche** Wundermittel* |\n| *scheinbar* | only seemingly – actually *not* | *Das Problem ist nur **scheinbar** gelöst.* |\n| *offensichtlich* | obvious, beyond doubt | *Er hat **offensichtlich** gelogen.* |\n| *vermutlich, wahrscheinlich, wohl* | the speaker's own guess | *Er hat **vermutlich** verschlafen.* |\n| *laut* + Dat., Dat. + *zufolge*, *nach* + Dat. | names the source | ***Laut** Hersteller …, **dem** Hersteller **zufolge** …* |\n\n**scheinen zu** works like a modal verb with *zu*:\n- present: *Er **scheint** müde **zu sein**.*\n- past event: Infinitiv Perfekt – *Er **scheint** den Termin **vergessen zu haben**. Sie **scheint** krank **gewesen zu sein**.*\n- passive: *Die Studie **scheint** manipuliert **worden zu sein**.*\nWith adjectives *zu sein* can be dropped: *Er scheint müde.*\n\n**Distance in reported claims.** In written German, **Konjunktiv I** shows that you are only reporting: *Der Hersteller behauptet, das Mittel **wirke** sofort.* With the indicative (*wirkt*) a reader may assume you accept the claim.\n\n**Register.** *anscheinend, offenbar, angeblich* are neutral and common in speech. *vermeintlich, Dat. + zufolge* and Konjunktiv I belong to written, formal style. In speech, people mark hearsay with *Ich hab gehört, dass …* or *Die sagen, …*.\n\n**Pitfalls**\n- **scheinbar ≠ anscheinend.** Many native speakers use *scheinbar* for 'apparently', but in careful writing (and in exams) *scheinbar* means 'only seemingly, not really'. Keep them apart.\n- **No attributive *anscheinend***: *der anscheinende Grund* is wrong – use *der vermeintliche / scheinbare / mutmaßliche Grund*.\n- **Don't double the distance**: *Er soll angeblich gelogen haben* is common but redundant – *soll* already means *angeblich*.\n- *zufolge* follows its noun and takes the dative: *dem Bericht zufolge*, not *zufolge des Berichts*.\n\n**Modalpartikeln: stance in spoken German**\n*ja, doch, eben, wohl* and their relatives don't change the facts of a sentence; they show what the speaker assumes or feels.\n\n| particle | signals | example |\n|---|---|---|\n| **ja** | 'as we both know' | *Schlafmangel ist **ja** ungesund.* |\n| **doch** | a reminder or mild objection; softens an imperative | *Das habe ich dir **doch** gesagt. Komm **doch** mit!* |\n| **eben / halt** | 'that's just how it is' (*halt* is more colloquial) | *Schlaf lässt sich **eben** nicht erzwingen.* |\n| **wohl** | a supposition | *Er hat **wohl** verschlafen.* |\n| **schon** | a concession ('yes, but') or reassurance | *Das stimmt **schon**, aber … Das wird **schon**.* |\n| **denn** | interest, in questions | *Was ist **denn** los?* |\n| **etwa** | an alarmed question that expects 'no' | *Glaubst du das **etwa**?* |\n| **mal / ruhig** | softens a request / gives permission | *Schau **mal**! Frag **ruhig**.* |\n\n**Rules.** They are normally unstressed and sit in the Mittelfeld, never in position 1. They come after the finite verb and pronouns, and usually before the new information.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Er ___ den Termin vergessen zu haben.",
+     "answers": [
+      "scheint"
+     ],
+     "en": "He seems to have forgotten the appointment."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Wirkung des Medikaments scheint lange überschätzt worden ___ ___.",
+     "answers": [
+      "zu | sein"
+     ],
+     "en": "The drug's effect seems to have been overestimated for a long time."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Angaben des Herstellers wirkt das Mittel innerhalb von Minuten.",
+     "answers": [
+      "Laut",
+      "Nach"
+     ],
+     "en": "According to the manufacturer, the product works within minutes."
+    },
+    {
+     "type": "gap",
+     "prompt": "Den Angaben des Herstellers ___ wirkt das Mittel innerhalb von Minuten.",
+     "answers": [
+      "zufolge"
+     ],
+     "en": "According to the manufacturer, the product works within minutes."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Lösung ist nur ___ einfach – in Wahrheit ist sie hochkomplex.",
+     "options": [
+      "scheinbar",
+      "anscheinend",
+      "angeblich"
+     ],
+     "answer": 0,
+     "explain": "*scheinbar* = it only looks that way, but it isn't so. *anscheinend* = it appears to be so (and probably is)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Sie ist ___ krank – jedenfalls ist sie heute nicht zur Arbeit gekommen.",
+     "options": [
+      "scheinbar",
+      "anscheinend",
+      "vermeintlich"
+     ],
+     "answer": 1,
+     "explain": "The speaker draws a conclusion from evidence and thinks it's probably true: *anscheinend*. In careful German *scheinbar* would mean she's *not* really ill. *vermeintlich* marks the assumption as probably false and normally stands before a noun or adjective, so it doesn't fit here."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das ___ Wundermittel entpuppte sich als Zuckerpille.",
+     "options": [
+      "vermeintliche",
+      "anscheinende",
+      "offenbare"
+     ],
+     "answer": 0,
+     "explain": "Before a noun, 'supposed (but not really)' is *vermeintlich* (or *angeblich*). *anscheinend* can't stand before a noun. *offenbar* can, but then means 'evident' (*ein offenbarer Irrtum*), not 'supposed'."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er hat ___ gelogen – das Video beweist es eindeutig.",
+     "options": [
+      "angeblich",
+      "scheinbar",
+      "offensichtlich"
+     ],
+     "answer": 2,
+     "explain": "With clear proof the fact is evident: *offensichtlich* (obviously). *angeblich* would distance you from the claim; *scheinbar* would mean he didn't really lie."
+    },
+    {
+     "type": "choice",
+     "prompt": "A journalist reports a claim without endorsing it. Which sentence shows distance?",
+     "options": [
+      "Der Heilpraktiker sagt, das Mittel heilt Migräne.",
+      "Der Heilpraktiker behauptet, das Mittel heile Migräne.",
+      "Das Mittel heilt Migräne, sagt der Heilpraktiker zu Recht."
+     ],
+     "answer": 1,
+     "explain": "Konjunktiv I (*heile*) plus the verb *behaupten* signal reported speech and distance. In written reporting, Indikativ after *sagen* sounds as if the writer agrees."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'scheinen zu': Offenbar hat die Therapie gewirkt.",
+     "answers": [
+      "Die Therapie scheint gewirkt zu haben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'scheinen zu': Anscheinend leidet er seit Jahren unter Schlafmangel.",
+     "answers": [
+      "Er scheint seit Jahren unter Schlafmangel zu leiden.",
+      "Er scheint seit Jahren an Schlafmangel zu leiden."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'angeblich' (no modal verb): Die Firma soll die Daten gefälscht haben.",
+     "answers": [
+      "Die Firma hat angeblich die Daten gefälscht.",
+      "Angeblich hat die Firma die Daten gefälscht.",
+      "Die Firma hat die Daten angeblich gefälscht."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Die",
+      "Patientin",
+      "scheint",
+      "die",
+      "Nebenwirkungen",
+      "nicht",
+      "bemerkt",
+      "zu",
+      "haben",
+      "."
+     ],
+     "answers": [
+      "Die Patientin scheint die Nebenwirkungen nicht bemerkt zu haben."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Apparently he didn't sleep a wink.",
+     "answers": [
+      "Anscheinend hat er kein Auge zugetan.",
+      "Offenbar hat er kein Auge zugetan.",
+      "Er hat anscheinend kein Auge zugetan.",
+      "Er hat offenbar kein Auge zugetan.",
+      "Er scheint kein Auge zugetan zu haben.",
+      "Anscheinend hat er überhaupt nicht geschlafen.",
+      "Offenbar hat er überhaupt nicht geschlafen.",
+      "Er scheint überhaupt nicht geschlafen zu haben."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The supposed expert has no medical training.",
+     "answers": [
+      "Der vermeintliche Experte hat keine medizinische Ausbildung.",
+      "Der angebliche Experte hat keine medizinische Ausbildung.",
+      "Die vermeintliche Expertin hat keine medizinische Ausbildung.",
+      "Die angebliche Expertin hat keine medizinische Ausbildung."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "You remind your listener of something you both know: *Schlafmangel ist ___ ungesund.*",
+     "options": [
+      "etwa",
+      "ja",
+      "denn"
+     ],
+     "answer": 1,
+     "explain": "*ja* marks shared knowledge. *etwa* and *denn* belong in questions."
+    },
+    {
+     "type": "choice",
+     "prompt": "You're alarmed and expect the answer 'no': *Glaubst du ___, dass das Armband recht hat?*",
+     "options": [
+      "ja",
+      "eben",
+      "etwa"
+     ],
+     "answer": 2,
+     "explain": "*etwa* in a question signals surprise or disapproval and expects 'no'."
+    },
+    {
+     "type": "gap",
+     "prompt": "Schlaf lässt sich ___ nicht erzwingen, so ist das nun mal.",
+     "answers": [
+      "eben",
+      "halt",
+      "einfach"
+     ],
+     "en": "You just can't force sleep, that's how it is."
+    },
+    {
+     "type": "transform",
+     "prompt": "Soften this request with a particle: Probier das aus!",
+     "answers": [
+      "Probier das mal aus!",
+      "Probier das doch aus!",
+      "Probier das doch mal aus!",
+      "Probier das ruhig aus!",
+      "Probier das ruhig mal aus!",
+      "Probier das einfach aus!",
+      "Probier das einfach mal aus!"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use scheinen zu: Anscheinend hat der Minister die Kritik unverhohlen zurückgewiesen.",
+     "answers": [
+      "Der Minister scheint die Kritik unverhohlen zurückgewiesen zu haben."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Studie ist mitnichten aussagekräftig; sie wirkt nur ___ seriös (seemingly, not really).",
+     "answers": [
+      "scheinbar"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Hersteller behauptet, die Akzeptanz ___ gestiegen (Konjunktiv I).",
+     "answers": [
+      "sei"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'angeblich': Der Betrieb soll bezahlbaren Wohnraum geschaffen haben.",
+     "answers": [
+      "Der Betrieb hat angeblich bezahlbaren Wohnraum geschaffen."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Der Patient war anscheinend gesund, tatsächlich litt er jedoch seit Jahren an einer unerkannten Herzschwäche.",
+     "answers": [
+      "Der Patient war scheinbar gesund, tatsächlich litt er jedoch seit Jahren an einer unerkannten Herzschwäche.",
+      "Der Patient war vermeintlich gesund, tatsächlich litt er jedoch seit Jahren an einer unerkannten Herzschwäche."
+     ],
+     "explain": "He only *seemed* healthy and wasn't, so careful writing needs ***scheinbar***. *anscheinend* would mean that he probably was healthy, which *tatsächlich* then contradicts."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ (allegedly) wirkt das Präparat schon nach wenigen Tagen. Das behauptet jedenfalls der Hersteller. Einer aktuellen Studie ___ (according to) ist die Wirkung jedoch gering. Die Autoren ___ die Daten sorgfältig geprüft zu haben. ___ (evidently) hat der Hersteller diese Ergebnisse gekannt. Die ___ (alleged) Wunderwirkung beruht wohl auf dem Placeboeffekt.",
+     "answers": [
+      "Angeblich | zufolge | scheinen | Offenbar | angebliche",
+      "Angeblich | zufolge | scheinen | Offenbar | vermeintliche",
+      "Angeblich | zufolge | scheinen | Offensichtlich | angebliche",
+      "Angeblich | zufolge | scheinen | Offensichtlich | vermeintliche",
+      "Angeblich | zufolge | scheinen | Anscheinend | angebliche",
+      "Angeblich | zufolge | scheinen | Anscheinend | vermeintliche",
+      "Angeblich | nach | scheinen | Offenbar | angebliche",
+      "Angeblich | nach | scheinen | Offenbar | vermeintliche",
+      "Angeblich | nach | scheinen | Offensichtlich | angebliche",
+      "Angeblich | nach | scheinen | Offensichtlich | vermeintliche",
+      "Angeblich | nach | scheinen | Anscheinend | angebliche",
+      "Angeblich | nach | scheinen | Anscheinend | vermeintliche"
+     ],
+     "en": "The product allegedly works after just a few days. At least that is what the manufacturer claims. According to a recent study, however, the effect is slight. The authors seem to have checked the data carefully. The manufacturer evidently knew these results. The alleged miracle effect is probably based on the placebo effect."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of neutral, measured German, comment on a fitness app that promises better sleep. Keep the manufacturer's claim, the available evidence and your own guess clearly apart.",
+     "criteria": "Neutral commentary register. At least three different markers used precisely: angeblich for a doubted claim, offenbar or anscheinend for an inference from evidence, scheinen zu, dem + noun + zufolge with dative after the noun, wohl or vermutlich for a guess. scheinbar only for 'seemingly but not really'. No doubled distance (soll angeblich). 3-5 sentences.",
+     "model": "Die App verbessert angeblich schon nach einer Woche den Schlaf. Einer unabhängigen Untersuchung zufolge ist dieser Effekt allerdings kaum messbar. Offenbar schlafen die Nutzer vor allem deshalb besser, weil sie früher ins Bett gehen. Die Technik scheint dabei eine geringere Rolle zu spielen. Der Erfolg dürfte also vor allem auf veränderten Gewohnheiten beruhen."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Schlaf nach Zahlen",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Acht Stunden, davon mindestens anderthalb im Tiefschlaf, ein Ruhepuls unter sechzig: So sieht für Markus Lehner eine gute Nacht aus. Woher er das weiß? Von seinem Fitnessarmband.",
+    "en": "Eight hours, at least an hour and a half of it in deep sleep, a resting pulse under sixty: that's what a good night looks like for Markus Lehner. How does he know? From his fitness band."
+   },
+   {
+    "de": "Seit drei Jahren vermisst der 38-jährige Unternehmensberater seinen Schlaf, Nacht für Nacht, und wertet die Daten morgens beim Kaffee aus.",
+    "en": "For three years the 38-year-old management consultant has been measuring his sleep, night after night, and analysing the data over his morning coffee."
+   },
+   {
+    "de": "Irgendwann, erzählt er, habe er nicht mehr einschlafen können – aus Angst vor einer schlechten Bewertung.",
+    "en": "At some point, he says, he could no longer fall asleep – for fear of a bad score."
+   },
+   {
+    "de": "Was wie eine Pointe klingt, hat inzwischen einen Namen: Orthosomnie, das zwanghafte Streben nach dem perfekten Schlaf.",
+    "en": "What sounds like a punchline now has a name: orthosomnia, the compulsive pursuit of perfect sleep."
+   },
+   {
+    "de": "Geprägt wurde der Begriff 2017 von amerikanischen Schlafmedizinern. Ihre Patienten sollen nachts stundenlang wachgelegen haben – nicht trotz, sondern wegen ihrer Tracker.",
+    "en": "The term was coined in 2017 by American sleep doctors. Their patients are said to have lain awake for hours at night – not despite but because of their trackers."
+   },
+   {
+    "de": "Manche wollen sogar bemerkt haben, dass sie sich nach einer an sich erholsamen Nacht schlapp fühlten, sobald die App ihnen schlechte Werte anzeigte.",
+    "en": "Some even claim to have noticed that after a night that was actually restful they felt washed out as soon as the app showed them bad scores."
+   },
+   {
+    "de": "Das ist weniger absurd, als es scheint. Die bloße Überzeugung, schlecht geschlafen zu haben, kann offenbar ähnlich wirken wie tatsächlicher Schlafmangel.",
+    "en": "That's less absurd than it seems. The mere conviction of having slept badly can apparently have a similar effect to actual lack of sleep."
+   },
+   {
+    "de": "Fachleute sprechen von einem Noceboeffekt, dem bösen Zwilling des Placeboeffekts.",
+    "en": "Experts speak of a nocebo effect, the evil twin of the placebo effect."
+   },
+   {
+    "de": "Hinzu kommt, dass die Geräte weit weniger präzise messen, als die Werbung suggeriert.",
+    "en": "On top of that, the devices measure far less precisely than the advertising suggests."
+   },
+   {
+    "de": "Ein Armband registriert vor allem Bewegungen und Puls. Ob jemand gerade im Tiefschlaf liegt oder nur reglos daliegt und grübelt, kann es streng genommen gar nicht wissen.",
+    "en": "A wristband mainly records movement and pulse. Strictly speaking, it can't know whether someone is in deep sleep or just lying there motionless, brooding."
+   },
+   {
+    "de": "Im Schlaflabor dagegen werden Hirnströme, Augenbewegungen und Muskelspannung gemessen. Vergleichsstudien zufolge liegen handelsübliche Tracker bei der Bestimmung der Schlafphasen häufig daneben.",
+    "en": "In a sleep laboratory, by contrast, brain waves, eye movements and muscle tension are measured. According to comparative studies, commercially available trackers are often wrong in determining sleep phases."
+   },
+   {
+    "de": "Die Hersteller räumen das durchaus ein – allerdings eher im Kleingedruckten als auf der Verpackung.",
+    "en": "The manufacturers do admit this – though in the small print rather than on the packaging."
+   },
+   {
+    "de": "Ob die Werte wirklich aussagekräftig sind, wird selten gefragt; Verbraucherschützer monieren das seit Jahren.",
+    "en": "Whether the values are really meaningful is rarely asked; consumer advocates have been criticising this for years."
+   },
+   {
+    "de": "Dass dennoch Millionen Menschen ihre Nächte vermessen, dürfte mit einem Trend zusammenhängen, der weit über den Schlaf hinausreicht: der Selbstoptimierung.",
+    "en": "The fact that millions of people still measure their nights is probably connected with a trend that reaches far beyond sleep: self-optimisation."
+   },
+   {
+    "de": "Schritte, Kalorien, Herzfrequenz – was sich zählen lässt, scheint sich auch verbessern zu lassen.",
+    "en": "Steps, calories, heart rate – whatever can be counted seems to be improvable as well."
+   },
+   {
+    "de": "Schlaf gilt in dieser Logik nicht mehr als Zeit, in der man die Seele baumeln lässt, sondern als Ressource, die es effizient zu nutzen gilt.",
+    "en": "In this logic, sleep is no longer seen as time for letting your mind wander, but as a resource to be used efficiently."
+   },
+   {
+    "de": "Ausgerechnet diese Haltung dürfte das Einschlafen erschweren. Denn Schlaf ist einer der wenigen Bereiche, in denen Anstrengung kontraproduktiv ist: Wer ihn erzwingen will, verscheucht ihn.",
+    "en": "Of all things, this attitude is likely to make it harder to fall asleep. For sleep is one of the few areas where effort is counterproductive: whoever tries to force it drives it away."
+   },
+   {
+    "de": "Zwischen gesunder Aufmerksamkeit und Zwang liegt eine Gratwanderung, die kein Tracker abbildet.",
+    "en": "Between healthy attention and compulsion lies a tightrope walk that no tracker can capture."
+   },
+   {
+    "de": "Die Schlafmedizinerin Ingrid Hollmann, die in Freiburg ein Schlaflabor leitet, sieht die Geräte dennoch nicht nur kritisch.",
+    "en": "The sleep physician Ingrid Hollmann, who runs a sleep laboratory in Freiburg, nevertheless doesn't see the devices only critically."
+   },
+   {
+    "de": "„Manche Patienten kommen überhaupt erst durch ihre Daten zu uns, und bei einigen stellt sich heraus, dass sie tatsächlich an einer Schlafapnoe leiden“, sagt sie.",
+    "en": "'Some patients only come to us in the first place because of their data, and some of them turn out to really have sleep apnoea,' she says."
+   },
+   {
+    "de": "„Problematisch wird es, wenn Menschen ihrem Armband mehr glauben als ihrem eigenen Körper.“",
+    "en": "'It becomes problematic when people believe their wristband more than their own body.'"
+   },
+   {
+    "de": "Sie rät, in sich hineinzuhorchen: Wer morgens ausgeruht sei und tagsüber leistungsfähig, schlafe genug – ganz gleich, was die App behaupte.",
+    "en": "She advises listening to your body: whoever is rested in the morning and fit during the day is getting enough sleep – no matter what the app claims."
+   },
+   {
+    "de": "Und wer wie gerädert aufwacht, obwohl der Tracker eine Bestnote vergeben hat, sollte eher eine Ärztin aufsuchen als nach einem Software-Update suchen.",
+    "en": "And anyone who wakes up feeling shattered although the tracker has awarded top marks should see a doctor rather than look for a software update."
+   },
+   {
+    "de": "Markus Lehner hat inzwischen die Notbremse gezogen. Das Armband liegt in der Schublade, auf dem Nachttisch steht wieder ein ganz gewöhnlicher Wecker.",
+    "en": "Markus Lehner has since called a halt. The wristband is in the drawer, and an ordinary alarm clock is back on the bedside table."
+   },
+   {
+    "de": "Er schlafe seitdem deutlich besser, beteuert er. Beweisen kann er es allerdings nicht mehr – und genau das, sagt er lachend, sei vermutlich der Punkt.",
+    "en": "He has been sleeping much better since then, he insists. He can no longer prove it, though – and that, he says with a laugh, is probably exactly the point."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum konnte Markus Lehner zeitweise nicht mehr einschlafen?",
+    "options": [
+     "Er arbeitete nachts an Projekten.",
+     "Er fürchtete eine schlechte Bewertung durch seine App.",
+     "Das Armband störte ihn körperlich."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was versteht man unter Orthosomnie?",
+    "options": [
+     "eine angeborene Schlafstörung",
+     "das zwanghafte Streben nach perfektem Schlaf",
+     "einen Messfehler von Fitnesstrackern"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum sind die Messungen der Armbänder laut Text unzuverlässig?",
+    "options": [
+     "Sie erfassen nur Bewegung und Puls, nicht die Hirnaktivität.",
+     "Die Akkus halten keine ganze Nacht.",
+     "Die Hersteller fälschen die Daten absichtlich."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie steht Ingrid Hollmann zu Schlaftrackern?",
+    "options": [
+     "Sie lehnt sie grundsätzlich ab.",
+     "Sie hält sie für genauso zuverlässig wie ein Schlaflabor.",
+     "Sie sieht einen gewissen Nutzen, warnt aber vor blindem Vertrauen."
+    ],
+    "answer": 2
+   },
+   {
+    "type": "gap",
+    "prompt": "Den umgekehrten Placeboeffekt nennen Fachleute ___.",
+    "answers": [
+     "Noceboeffekt",
+     "Nocebo-Effekt",
+     "den Noceboeffekt",
+     "den Nocebo-Effekt"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Welche Haltung kommt im letzten Satz zum Ausdruck?",
+    "options": [
+     "leise Ironie: Gerade der Verzicht auf Messung scheint zu helfen.",
+     "Bedauern darüber, dass er keine Daten mehr hat",
+     "Kritik an Ärzten, die keine Tracker empfehlen"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "Intonation signalling irony or hedging",
+  "explain": "The same words can state a fact, hold it at arm's length or mean the opposite. At C1 you need to hear the difference and to choose it yourself. These are tendencies, not fixed rules, and speakers vary.\n\n**Hedging: leave the end open.** A plain statement falls firmly: *Das stimmt.* ↘ A hedged one often falls only a little or stays level, and the hedge word is said a touch more slowly: *Das dürfte stimmen* →. A rise on *eigentlich* or *an sich* announces a *but* before you've said it: *Eigentlich ↗ stimmt das … aber.* A level ending invites the listener to object.\n\n**Distance words.** *angeblich* (stress: an-GEB-lich) said with a slightly longer, higher stressed syllable signals real doubt: *Das Mittel wirkt anGEBlich sofort.* In *vermeintlich*, the stress is on -MEINT-.\n\n**Irony: the melody doesn't match the words.** Praise said flatly, with low pitch and little movement, is usually heard as ironic: *Na, großartig.* An exaggerated melody with a long stressed vowel can do the same: *Das ist ja eine TOLLE Idee.* The context has to make clear that the praise can't be meant.\n\n**English-speaker trap:** English irony is often very understated, and many English speakers keep their usual pleasant tone. In German, a warm rising tone on *Das ist ja toll!* will simply be taken as enthusiasm. Equally, a final rise on a statement can sound like a real question rather than a polite hedge, so hedge with the words and a level ending, not a question tune.",
+  "items": [
+   {
+    "de": "Das stimmt.",
+    "en": "That's right. (firm fall)"
+   },
+   {
+    "de": "Das dürfte stimmen.",
+    "en": "That's probably right. (level ending, cautious)"
+   },
+   {
+    "de": "Eigentlich stimmt das, aber …",
+    "en": "Actually that's true, but … (rise on EIgentlich)"
+   },
+   {
+    "de": "An sich ist das richtig.",
+    "en": "In itself that's correct. (a 'but' is expected)"
+   },
+   {
+    "de": "Das Mittel wirkt angeblich sofort.",
+    "en": "The remedy supposedly works at once. (longer anGEBlich: doubt)"
+   },
+   {
+    "de": "Er will nichts bemerkt haben.",
+    "en": "He claims not to have noticed anything. (stress: WILL, sceptical)"
+   },
+   {
+    "de": "Das ist ja toll!",
+    "en": "That's great! (warm, lively: real enthusiasm)"
+   },
+   {
+    "de": "Na, großartig.",
+    "en": "Oh, great. (flat and low: ironic)"
+   },
+   {
+    "de": "Das ist ja eine tolle Idee.",
+    "en": "What a great idea. (long, exaggerated TOLLE: usually ironic)"
+   },
+   {
+    "de": "Sie scheint das wohl vergessen zu haben.",
+    "en": "She seems to have forgotten that. (light wohl, level ending)"
+   }
+  ]
+ },
+ "speak": {
+  "title": "Seminarvortrag: Was kann der Placeboeffekt?",
+  "setting_en": "A master's seminar in health sciences at a German university. You give a short presentation (about 3 minutes) on the placebo effect: what it is, what research has shown (e.g. placebos that work even when patients know they're placebos, the nocebo effect), and what it means for alternative medicine. Then the professor questions you critically. Use what you know; where you're not sure of a finding, say so with the language of assumption and distance.",
+  "role": "Prof. Dr. Martin Albrecht, 58, pharmacologist, chairs the seminar. Precise, dry humour, sceptical of sweeping claims; uses 'Sie'. Speaks at full native academic complexity: long, nominal sentences, technical terms (Doppelblindstudie, Kontrollgruppe, Effektstärke, Korrelation vs. Kausalität), subjunctive and hedging. After the learner's presentation he asks 3-5 probing questions: Where does that finding come from? Is it causal or only correlational? Doesn't that argument justify paying for homeopathy? He pushes back if the learner states claims as facts, and acknowledges good answers. Does not simplify his German unless explicitly asked.",
+  "goals": [
+   "Outline the structure of your talk (zunächst …, anschließend …, abschließend …)",
+   "Define the placebo effect (Unter dem Placeboeffekt versteht man …)",
+   "Report a study finding with distance (soll gezeigt haben, dass …)",
+   "Say what is actually proven (Nachweislich belegt ist nur, dass …)",
+   "Offer a cautious explanation (Das dürfte daran liegen, dass …)",
+   "Admit a limit of the evidence when questioned (Da muss ich einräumen, …)",
+   "Take a position on insurers paying for such treatments",
+   "Close with a short summary (Zusammenfassend lässt sich festhalten, …)"
+  ],
+  "opener": "Gut, dann sind wir vollzählig. Sie haben sich ja das Thema Placeboeffekt ausgesucht – ein ausgesprochen dankbares, aber, wie ich aus Erfahrung weiß, auch ein tückisches Thema, weil sich Befunde und Wunschdenken dabei gern vermischen. Sie haben etwa drei Minuten; danach habe ich, wie Sie sich denken können, ein paar Rückfragen. Bitte schön, Sie haben das Wort.",
+  "useful": [
+   "In meinem Kurzvortrag möchte ich zunächst …, anschließend … und abschließend …",
+   "Unter dem Placeboeffekt versteht man …",
+   "Eine viel zitierte Studie soll gezeigt haben, dass …",
+   "Nachweislich belegt ist allerdings nur, dass …",
+   "Das dürfte vor allem daran liegen, dass …",
+   "Da muss ich einräumen, dass die Studienlage nicht eindeutig ist.",
+   "Hier sollte man zwischen Korrelation und Kausalität unterscheiden.",
+   "Zusammenfassend lässt sich festhalten, dass …"
+  ],
+  "lines": [
+   {
+    "de": "In meinem Kurzvortrag möchte ich zunächst den Begriff klären, anschließend die Studienlage vorstellen und abschließend Stellung nehmen.",
+    "en": "In my short talk I'd first like to clarify the term, then present the state of research and finally take a position.",
+    "frame": "In meinem Kurzvortrag möchte ich zunächst …, anschließend … und abschließend …"
+   },
+   {
+    "de": "Unter dem Placeboeffekt versteht man die Wirkung einer Behandlung ohne spezifischen Wirkstoff.",
+    "en": "The placebo effect is the effect of a treatment that has no specific active ingredient."
+   },
+   {
+    "de": "Eine viel zitierte Studie soll gezeigt haben, dass Placebos auch dann wirken, wenn die Patienten Bescheid wissen.",
+    "en": "A much-cited study is said to have shown that placebos work even when the patients know.",
+    "frame": "Eine viel zitierte Studie soll gezeigt haben, dass …"
+   },
+   {
+    "de": "Nachweislich belegt ist allerdings nur, dass sich das subjektive Befinden bessert.",
+    "en": "What has actually been proven, however, is only that people feel subjectively better.",
+    "frame": "Nachweislich belegt ist allerdings nur, dass …"
+   },
+   {
+    "de": "Das dürfte vor allem daran liegen, dass die Erwartung der Patienten eine große Rolle spielt.",
+    "en": "That is probably mainly because the patients' expectations play a big part.",
+    "frame": "Das dürfte vor allem daran liegen, dass …"
+   },
+   {
+    "de": "Da muss ich einräumen, dass die Studienlage nicht eindeutig ist.",
+    "en": "There I have to admit that the research isn't conclusive."
+   },
+   {
+    "de": "Hier sollte man zwischen Korrelation und Kausalität unterscheiden.",
+    "en": "Here one should distinguish between correlation and causation."
+   },
+   {
+    "de": "Zusammenfassend lässt sich festhalten, dass der Placeboeffekt real, aber begrenzt ist.",
+    "en": "To sum up, the placebo effect is real but limited."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "A national newspaper has published an article reporting that health insurers want to reward members who prove with fitness trackers that they live healthily – with lower contributions. Write a reader's letter to the editors.",
+  "task_de": "In einer überregionalen Zeitung ist ein Artikel mit der Überschrift „Gesund leben, weniger zahlen?“ erschienen. Darin wird berichtet, dass Krankenkassen Mitglieder mit niedrigeren Beiträgen belohnen wollen, wenn diese mit Fitnesstrackern nachweisen, dass sie gesund leben. Schreiben Sie einen Leserbrief an die Redaktion (mindestens 220 Wörter).",
+  "points": [
+   "Nehmen Sie Bezug auf den Artikel und nennen Sie den Anlass Ihres Schreibens.",
+   "Legen Sie Ihre Position zu dem Vorschlag dar.",
+   "Gehen Sie auf die Folgen für chronisch Kranke und auf das Solidarprinzip ein.",
+   "Erörtern Sie die Frage des Datenschutzes.",
+   "Machen Sie einen alternativen Vorschlag, wie Krankenkassen Gesundheit fördern könnten."
+  ],
+  "min_words": 220
+ },
+ "real": [
+  {
+   "title": "Placebo-Effekt: Wer heilt, hat recht?",
+   "source": "Quarks Daily Spezial (WDR)",
+   "kind": "podcast + article",
+   "url": "https://www.quarks.de/podcast/placebo-effekt-medikamente-homoeopathie/",
+   "minutes": 15,
+   "task": "Read the page and listen to the episode if the player is available. Sort its statements into proven findings and open questions, then report them with nachweislich, dürfte, offenbar and soll … haben. It's useful preparation for this unit's speaking task."
+  },
+  {
+   "title": "Psychosomatik: Der Nocebo-Effekt",
+   "source": "Planet Wissen (SWR, WDR, ARD-alpha)",
+   "kind": "article",
+   "url": "https://www.planet-wissen.de/gesellschaft/medizin/psychosomatik/pwiedernoceboeffekt100.html",
+   "minutes": 10,
+   "task": "Read the article and explain the nocebo effect in three sentences. Add two graded assumptions about Markus Lehner from the unit's text, using muss … haben and könnte … haben."
+  }
+ ]
+}

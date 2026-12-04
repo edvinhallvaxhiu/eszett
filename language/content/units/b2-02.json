@@ -1,0 +1,1278 @@
+{
+ "id": "b2-02",
+ "level": "B2",
+ "title": "Wissenschaft und Technik",
+ "title_en": "Science and technology",
+ "can_do": [
+  "Follow an interview or article about research, AI and new technologies",
+  "Distinguish between a process (wird geöffnet) and a resulting state (ist geöffnet)",
+  "Use passive substitutes (lässt sich lösen, ist lösbar, ist zu lösen) in formal texts",
+  "Discuss the opportunities and risks of a technology and defend a position in a debate",
+  "Write a forum post weighing up the use of AI in everyday life"
+ ],
+ "words": [
+  {
+   "de": "die Wissenschaft",
+   "en": "science; academia",
+   "pos": "noun",
+   "plural": "die Wissenschaften",
+   "ex": "In der Wissenschaft muss man jedes Ergebnis überprüfen können.",
+   "ex_en": "In science you have to be able to check every result."
+  },
+  {
+   "de": "die Forschung",
+   "en": "research",
+   "pos": "noun",
+   "plural": "die Forschungen",
+   "ex": "Die Forschung zu Alzheimer hat große Fortschritte gemacht.",
+   "ex_en": "Research into Alzheimer's has made great progress."
+  },
+  {
+   "de": "der Forscher / die Forscherin",
+   "en": "researcher",
+   "pos": "noun",
+   "plural": "die Forscher / die Forscherinnen",
+   "ex": "Eine Forscherin aus Jena hat das Verfahren entwickelt.",
+   "ex_en": "A researcher from Jena developed the procedure."
+  },
+  {
+   "de": "die Erfindung",
+   "en": "invention",
+   "pos": "noun",
+   "plural": "die Erfindungen",
+   "ex": "Der Buchdruck war eine der wichtigsten Erfindungen der Geschichte.",
+   "ex_en": "Printing was one of the most important inventions in history."
+  },
+  {
+   "de": "die Entdeckung",
+   "en": "discovery",
+   "pos": "noun",
+   "plural": "die Entdeckungen",
+   "ex": "Die Entdeckung des Penicillins hat Millionen Leben gerettet.",
+   "ex_en": "The discovery of penicillin saved millions of lives."
+  },
+  {
+   "de": "die KI (künstliche Intelligenz)",
+   "en": "AI (artificial intelligence)",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "KI wird inzwischen in fast allen Branchen eingesetzt.",
+   "ex_en": "AI is now used in almost every industry."
+  },
+  {
+   "de": "der Algorithmus",
+   "en": "algorithm",
+   "pos": "noun",
+   "plural": "die Algorithmen",
+   "ex": "Ein Algorithmus entscheidet, welche Videos du als Nächstes siehst.",
+   "ex_en": "An algorithm decides which videos you see next."
+  },
+  {
+   "de": "das Sprachmodell",
+   "en": "language model",
+   "pos": "noun",
+   "plural": "die Sprachmodelle",
+   "ex": "Sprachmodelle können Texte schreiben, machen aber auch Fehler.",
+   "ex_en": "Language models can write texts, but they also make mistakes."
+  },
+  {
+   "de": "die Daten (Pl.)",
+   "en": "data",
+   "pos": "noun",
+   "plural": "–",
+   "ex": "Die Daten werden verschlüsselt übertragen.",
+   "ex_en": "The data is transmitted in encrypted form."
+  },
+  {
+   "de": "der Datenschutz",
+   "en": "data protection, privacy",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Beim Datenschutz ist Deutschland besonders streng.",
+   "ex_en": "Germany is particularly strict about data protection."
+  },
+  {
+   "de": "das Experiment",
+   "en": "experiment",
+   "pos": "noun",
+   "plural": "die Experimente",
+   "ex": "Das Experiment musste dreimal wiederholt werden.",
+   "ex_en": "The experiment had to be repeated three times."
+  },
+  {
+   "de": "die Studie",
+   "en": "study",
+   "pos": "noun",
+   "plural": "die Studien",
+   "ex": "Laut einer neuen Studie schlafen Jugendliche zu wenig.",
+   "ex_en": "According to a new study, young people don't sleep enough."
+  },
+  {
+   "de": "das Ergebnis",
+   "en": "result",
+   "pos": "noun",
+   "plural": "die Ergebnisse",
+   "ex": "Die Ergebnisse sind noch nicht veröffentlicht.",
+   "ex_en": "The results haven't been published yet."
+  },
+  {
+   "de": "die Hypothese",
+   "en": "hypothesis",
+   "pos": "noun",
+   "plural": "die Hypothesen",
+   "ex": "Die Hypothese ließ sich nicht bestätigen.",
+   "ex_en": "The hypothesis could not be confirmed."
+  },
+  {
+   "de": "das Labor",
+   "en": "laboratory, lab",
+   "pos": "noun",
+   "plural": "die Labore (auch: die Labors)",
+   "ex": "Im Labor muss man immer eine Schutzbrille tragen.",
+   "ex_en": "You always have to wear safety goggles in the lab."
+  },
+  {
+   "de": "die Anwendung",
+   "en": "application, use",
+   "pos": "noun",
+   "plural": "die Anwendungen",
+   "ex": "Die Technik hat viele Anwendungen in der Medizin.",
+   "ex_en": "The technology has many applications in medicine."
+  },
+  {
+   "de": "das Verfahren",
+   "en": "procedure, method, process",
+   "pos": "noun",
+   "plural": "die Verfahren",
+   "ex": "Mit dem neuen Verfahren lassen sich Tumore früher erkennen.",
+   "ex_en": "With the new method, tumours can be detected earlier."
+  },
+  {
+   "de": "der Fortschritt",
+   "en": "progress, advance",
+   "pos": "noun",
+   "plural": "die Fortschritte",
+   "ex": "Technischer Fortschritt bringt nicht automatisch ein besseres Leben.",
+   "ex_en": "Technological progress doesn't automatically bring a better life."
+  },
+  {
+   "de": "das Risiko",
+   "en": "risk",
+   "pos": "noun",
+   "plural": "die Risiken",
+   "ex": "Die Risiken der neuen Technologie sind noch nicht abzuschätzen.",
+   "ex_en": "The risks of the new technology can't be assessed yet."
+  },
+  {
+   "de": "die Ethik",
+   "en": "ethics",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Fragen der Ethik spielen in der Gentechnik eine große Rolle.",
+   "ex_en": "Ethical questions play a big role in genetic engineering."
+  },
+  {
+   "de": "die Gentechnik",
+   "en": "genetic engineering",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Viele Verbraucher lehnen Lebensmittel ab, die mit Gentechnik hergestellt wurden.",
+   "ex_en": "Many consumers reject food produced using genetic engineering."
+  },
+  {
+   "de": "der Roboter",
+   "en": "robot",
+   "pos": "noun",
+   "plural": "die Roboter",
+   "ex": "In der Autoindustrie arbeiten seit Jahrzehnten Roboter.",
+   "ex_en": "Robots have been working in the car industry for decades."
+  },
+  {
+   "de": "das Patent",
+   "en": "patent",
+   "pos": "noun",
+   "plural": "die Patente",
+   "ex": "Das Unternehmen hat ein Patent auf das Verfahren.",
+   "ex_en": "The company holds a patent on the process."
+  },
+  {
+   "de": "die Förderung",
+   "en": "funding; support, promotion",
+   "pos": "noun",
+   "plural": "die Förderungen",
+   "ex": "Ohne staatliche Förderung wäre das Projekt nicht möglich gewesen.",
+   "ex_en": "Without state funding the project wouldn't have been possible."
+  },
+  {
+   "de": "die Überwachung",
+   "en": "surveillance, monitoring",
+   "pos": "noun",
+   "plural": "die Überwachungen",
+   "ex": "Viele Bürger haben Angst vor totaler Überwachung.",
+   "ex_en": "Many citizens are afraid of total surveillance."
+  },
+  {
+   "de": "die Gesichtserkennung",
+   "en": "facial recognition",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Die Gesichtserkennung am Bahnhof ist umstritten.",
+   "ex_en": "Facial recognition at the station is controversial."
+  },
+  {
+   "de": "der Missbrauch",
+   "en": "misuse, abuse",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Ein Missbrauch der Daten ist nicht auszuschließen.",
+   "ex_en": "Misuse of the data can't be ruled out."
+  },
+  {
+   "de": "die Transparenz",
+   "en": "transparency",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Experten fordern mehr Transparenz beim Einsatz von Algorithmen in Behörden.",
+   "ex_en": "Experts demand more transparency in the use of algorithms by public authorities."
+  },
+  {
+   "de": "der Prototyp",
+   "en": "prototype",
+   "pos": "noun",
+   "ex": "Der Prototyp lässt sich noch nicht in Serie herstellen.",
+   "ex_en": "The prototype can't yet be mass-produced.",
+   "plural": "die Prototypen"
+  },
+  {
+   "de": "der Einsatz",
+   "en": "use, deployment",
+   "pos": "noun",
+   "plural": "die Einsätze",
+   "ex": "Der Einsatz von KI in Schulen wird heftig diskutiert.",
+   "ex_en": "The use of AI in schools is being hotly debated."
+  },
+  {
+   "de": "forschen",
+   "en": "to do research",
+   "pos": "verb",
+   "forms": "forscht, forschte, hat geforscht",
+   "ex": "Sie forscht seit Jahren an neuen Batterien.",
+   "ex_en": "She has been researching new batteries for years."
+  },
+  {
+   "de": "erforschen",
+   "en": "to research, investigate (something)",
+   "pos": "verb",
+   "forms": "erforscht, erforschte, hat erforscht",
+   "ex": "Die Tiefsee ist kaum erforscht.",
+   "ex_en": "The deep sea has barely been explored."
+  },
+  {
+   "de": "erfinden",
+   "en": "to invent",
+   "pos": "verb",
+   "forms": "erfindet, erfand, hat erfunden",
+   "ex": "Wer hat eigentlich das Fahrrad erfunden?",
+   "ex_en": "Who actually invented the bicycle?"
+  },
+  {
+   "de": "entdecken",
+   "en": "to discover",
+   "pos": "verb",
+   "forms": "entdeckt, entdeckte, hat entdeckt",
+   "ex": "Astronomen haben einen neuen Planeten entdeckt.",
+   "ex_en": "Astronomers have discovered a new planet."
+  },
+  {
+   "de": "nachweisen",
+   "en": "to prove, detect; separable",
+   "pos": "verb",
+   "forms": "weist nach, wies nach, hat nachgewiesen",
+   "ex": "Die Wirkung des Medikaments konnte nicht nachgewiesen werden.",
+   "ex_en": "The effect of the drug could not be proven."
+  },
+  {
+   "de": "überprüfen",
+   "en": "to check, verify",
+   "pos": "verb",
+   "forms": "überprüft, überprüfte, hat überprüft",
+   "ex": "Bitte überprüfen Sie die Angaben noch einmal.",
+   "ex_en": "Please check the information again."
+  },
+  {
+   "de": "speichern",
+   "en": "to save, store",
+   "pos": "verb",
+   "forms": "speichert, speicherte, hat gespeichert",
+   "ex": "Wo werden meine Daten gespeichert?",
+   "ex_en": "Where is my data stored?"
+  },
+  {
+   "de": "verbieten",
+   "en": "to ban, forbid",
+   "pos": "verb",
+   "forms": "verbietet, verbot, hat verboten",
+   "ex": "Einige Städte haben die Gesichtserkennung verboten.",
+   "ex_en": "Some cities have banned facial recognition."
+  },
+  {
+   "de": "regulieren",
+   "en": "to regulate",
+   "pos": "verb",
+   "forms": "reguliert, regulierte, hat reguliert",
+   "ex": "Die EU will den Einsatz von KI stärker regulieren.",
+   "ex_en": "The EU wants to regulate the use of AI more strictly."
+  },
+  {
+   "de": "ermöglichen",
+   "en": "to make possible, enable",
+   "pos": "verb",
+   "forms": "ermöglicht, ermöglichte, hat ermöglicht",
+   "ex": "Das Stipendium hat mir das Studium ermöglicht.",
+   "ex_en": "The scholarship made it possible for me to study."
+  },
+  {
+   "de": "der Durchbruch",
+   "en": "breakthrough",
+   "pos": "noun",
+   "ex": "Den Forschern ist ein wissenschaftlicher Durchbruch gelungen.",
+   "ex_en": "The researchers have achieved a scientific breakthrough.",
+   "plural": "die Durchbrüche"
+  },
+  {
+   "de": "abschätzen",
+   "en": "to assess, estimate; separable",
+   "pos": "verb",
+   "forms": "schätzt ab, schätzte ab, hat abgeschätzt",
+   "ex": "Die Folgen lassen sich noch nicht abschätzen.",
+   "ex_en": "The consequences can't be assessed yet."
+  },
+  {
+   "de": "machbar",
+   "en": "feasible, doable",
+   "pos": "adj",
+   "ex": "Technisch ist das machbar, aber ist es auch sinnvoll?",
+   "ex_en": "It's technically feasible, but does it make sense?"
+  },
+  {
+   "de": "nachvollziehbar",
+   "en": "comprehensible, understandable (can be followed)",
+   "pos": "adj",
+   "ex": "Die Entscheidung der KI muss für Menschen nachvollziehbar sein.",
+   "ex_en": "The AI's decision has to be understandable for humans."
+  },
+  {
+   "de": "vorhersehbar",
+   "en": "foreseeable, predictable",
+   "pos": "adj",
+   "ex": "Die Folgen waren nicht vorhersehbar.",
+   "ex_en": "The consequences were not foreseeable."
+  },
+  {
+   "de": "störanfällig",
+   "en": "prone to faults, unreliable (of a machine or system)",
+   "pos": "adj",
+   "ex": "Das neue System ist leider noch sehr störanfällig.",
+   "ex_en": "Unfortunately the new system is still very prone to faults."
+  },
+  {
+   "de": "umstritten",
+   "en": "controversial, disputed",
+   "pos": "adj",
+   "ex": "Die Studie ist unter Fachleuten umstritten.",
+   "ex_en": "The study is disputed among experts."
+  },
+  {
+   "de": "bahnbrechend",
+   "en": "groundbreaking",
+   "pos": "adj",
+   "ex": "Die Erfindung des Internets war bahnbrechend.",
+   "ex_en": "The invention of the internet was groundbreaking."
+  },
+  {
+   "de": "ethisch vertretbar",
+   "en": "ethically justifiable",
+   "pos": "phrase",
+   "ex": "Ist es ethisch vertretbar, Embryonen genetisch zu verändern?",
+   "ex_en": "Is it ethically justifiable to genetically modify embryos?"
+  },
+  {
+   "de": "eine Studie durchführen",
+   "en": "to carry out a study",
+   "pos": "phrase",
+   "ex": "Die Universität hat eine Studie mit 2000 Teilnehmenden durchgeführt.",
+   "ex_en": "The university carried out a study with 2,000 participants."
+  },
+  {
+   "de": "zu einem Ergebnis kommen",
+   "en": "to come to a result / conclusion",
+   "pos": "phrase",
+   "ex": "Die Forscher kamen zu einem überraschenden Ergebnis.",
+   "ex_en": "The researchers came to a surprising conclusion."
+  },
+  {
+   "de": "eine Hypothese aufstellen",
+   "en": "to put forward a hypothesis",
+   "pos": "phrase",
+   "ex": "Zuerst stellt man eine Hypothese auf, dann prüft man sie.",
+   "ex_en": "First you put forward a hypothesis, then you test it."
+  },
+  {
+   "de": "Daten erheben",
+   "en": "to collect data",
+   "pos": "phrase",
+   "ex": "Für die Studie wurden Daten von 500 Kliniken erhoben.",
+   "ex_en": "Data from 500 hospitals was collected for the study."
+  },
+  {
+   "de": "Fortschritte machen",
+   "en": "to make progress",
+   "pos": "phrase",
+   "ex": "Die Medizin hat in den letzten Jahren enorme Fortschritte gemacht.",
+   "ex_en": "Medicine has made enormous progress in recent years."
+  },
+  {
+   "de": "ein Patent anmelden",
+   "en": "to apply for a patent",
+   "pos": "phrase",
+   "ex": "Das Start-up hat drei Patente angemeldet.",
+   "ex_en": "The start-up has applied for three patents."
+  },
+  {
+   "de": "Bedenken äußern",
+   "en": "to express concerns",
+   "pos": "phrase",
+   "ex": "Datenschützer haben große Bedenken geäußert.",
+   "ex_en": "Data protection officials have expressed serious concerns."
+  },
+  {
+   "de": "auf Kritik stoßen",
+   "en": "to meet with criticism",
+   "pos": "phrase",
+   "ex": "Der Plan stößt bei Datenschützern auf heftige Kritik.",
+   "ex_en": "The plan is meeting with fierce criticism from privacy advocates."
+  },
+  {
+   "de": "eine Debatte auslösen",
+   "en": "to spark a debate",
+   "pos": "phrase",
+   "ex": "Das neue Sprachmodell hat eine heftige Debatte ausgelöst.",
+   "ex_en": "The new language model has sparked a heated debate."
+  },
+  {
+   "de": "im Einsatz sein",
+   "en": "to be in use, deployed",
+   "pos": "phrase",
+   "ex": "Das System ist bereits in mehreren Kliniken im Einsatz.",
+   "ex_en": "The system is already in use in several hospitals."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "zustandspassiv",
+   "title": "Zustandspassiv: sein + Partizip II",
+   "explain": "German has two passives. The **Vorgangspassiv** (*werden* + Partizip II), which you already know, describes a **process** — something is being done. The **Zustandspassiv** (*sein* + Partizip II) describes the **state** that results once the action is finished.\n\n| | Vorgangspassiv (process) | Zustandspassiv (state) |\n|---|---|---|\n| Präsens | Die Tür **wird** geschlossen. | Die Tür **ist** geschlossen. |\n| Präteritum | Die Tür **wurde** geschlossen. | Die Tür **war** geschlossen. |\n| with a modal | Die Tür **muss** geschlossen **werden**. | Die Tür **muss** geschlossen **sein**. |\n\nThink of it as a film versus a photo: *Die Daten **werden** gespeichert* — the saving is in progress. *Die Daten **sind** gespeichert* — it's done, they're safe now.\n\n**Examples**\n- *Das Labor **wird** gerade gereinigt.* — The lab is being cleaned (right now).\n- *Das Labor **ist** gereinigt, wir können anfangen.* — The lab has been cleaned (is clean), we can start.\n- *Die Studie **ist** seit Mai veröffentlicht.* — The study has been published since May.\n- *Bis Montag **muss** alles vorbereitet **sein**.* — Everything has to be ready by Monday.\n\n**How to build it**\n1. Take a transitive verb whose action produces a visible result (*öffnen, schließen, reparieren, speichern, veröffentlichen, lösen*).\n2. Make the object of the active sentence the subject: *Man hat **das Gerät** repariert.* → ***Das Gerät** …*\n3. Add *sein* in the right tense + Partizip II at the end: *Das Gerät **ist** repariert.*\n\nThe Zustandspassiv is often the shortened form of a Perfekt passive: *Das Gerät ist repariert worden* (it has been repaired — process) → *Das Gerät ist repariert* (it's repaired — state).\n\n**Who or what did it: von or durch?** In any passive, **von** + Dativ names the person or force behind the action, and **durch** + Akkusativ names the means or the cause.\n\n- *Das Labor wurde **von** einer jungen Forscherin gegründet.* — The lab was founded by a young researcher.\n- *Die Daten wurden **durch** einen Softwarefehler gelöscht.* — The data were deleted by a software error.\n- *Durch den Stromausfall war das Labor stundenlang geschlossen.* — Because of the power cut, the lab was closed for hours.\n\nRule of thumb: a person who acts takes *von*; a cause, event or means usually takes *durch*. Watch the case: ***von** einem Fehler* but ***durch** einen Fehler*.\n\n**Passive without a subject: the impersonal passive.** Verbs with no accusative object (*tanzen, arbeiten, rauchen, helfen*) can still form a Vorgangspassiv when the activity matters and not who does it. There's no real subject, so the verb is always **singular**. *es* only fills position 1 and disappears once something else stands there:\n\n- ***Es** wird getanzt.* — There's dancing. / People are dancing.\n- ***Hier** wird nicht geraucht.* — There's no smoking here. (not ~~Hier wird es nicht geraucht~~)\n- *Am Wochenende **wurde** im Labor **gearbeitet**.* — People worked in the lab at the weekend.\n- *Den Forschern **wurde geholfen**.* — The researchers were helped. (*helfen* keeps its dative)\n\nIt only exists as a Vorgangspassiv: ~~Hier ist nicht geraucht~~ is wrong.\n\n**Pitfalls**\n- English \"is closed\" covers both meanings, German doesn't. *Das Labor **wird** geschlossen* = it is being / is going to be closed; *Das Labor **ist** geschlossen* = it's closed (now).\n- Don't confuse the Zustandspassiv with the Perfekt of verbs that take *sein*: *Der Forscher **ist** nach Boston **geflogen*** is an active past tense (he flew), not a passive. A Zustandspassiv only works with transitive verbs: *Das Problem **ist gelöst**.*\n- Verbs without a lasting result (*loben, fragen, sehen*) don't form a Zustandspassiv: not *Er ist gelobt.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Man hat das Labor gestern gereinigt. Jetzt ___ es gereinigt.",
+     "answers": [
+      "ist"
+     ],
+     "en": "They cleaned the lab yesterday. Now it's clean."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Daten werden gerade gespeichert. In fünf Minuten ___ sie gespeichert.",
+     "answers": [
+      "sind"
+     ],
+     "en": "The data is being saved. In five minutes it will be saved."
+    },
+    {
+     "type": "gap",
+     "prompt": "Als wir ankamen, ___ das Experiment schon abgeschlossen.",
+     "answers": [
+      "war"
+     ],
+     "en": "When we arrived, the experiment was already finished."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Studie ist seit März ___. (veröffentlichen)",
+     "answers": [
+      "veröffentlicht"
+     ],
+     "en": "The study has been published since March."
+    },
+    {
+     "type": "gap",
+     "prompt": "Keine Sorge, alle Geräte ___ ausgeschaltet.",
+     "answers": [
+      "sind"
+     ],
+     "en": "Don't worry, all the devices are switched off."
+    },
+    {
+     "type": "choice",
+     "prompt": "The lab is being cleaned (right now).",
+     "options": [
+      "Das Labor wird gerade gereinigt.",
+      "Das Labor ist gerade gereinigt.",
+      "Das Labor hat gerade gereinigt."
+     ],
+     "answer": 0,
+     "explain": "A process in progress needs the Vorgangspassiv with *werden*. *ist gereinigt* would describe the finished state."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Tür ___ abgeschlossen – wir kommen nicht rein.",
+     "options": [
+      "ist",
+      "wird",
+      "hat"
+     ],
+     "answer": 0,
+     "explain": "We're describing the current state (it's locked), so *sein*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence describes a state, not a process?",
+     "options": [
+      "Der Antrag ist genehmigt.",
+      "Der Antrag wird genehmigt.",
+      "Der Antrag wurde gestern genehmigt."
+     ],
+     "answer": 0,
+     "explain": "*ist genehmigt* = it's approved (state). *wird/wurde genehmigt* describe the act of approving."
+    },
+    {
+     "type": "choice",
+     "prompt": "In which sentence is *ist* + Partizip II a Zustandspassiv?",
+     "options": [
+      "Das Problem ist gelöst.",
+      "Der Forscher ist nach Boston geflogen.",
+      "Die Zahl der Patente ist gestiegen."
+     ],
+     "answer": 0,
+     "explain": "*fliegen* and *steigen* are intransitive verbs that form their Perfekt with *sein* — those are active past tenses. Only *lösen* (transitive) gives a Zustandspassiv."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wenn die Besucher um neun kommen, muss schon alles vorbereitet ___.",
+     "options": [
+      "sein",
+      "werden",
+      "haben"
+     ],
+     "answer": 0,
+     "explain": "*schon* and the moment the visitors arrive point to a finished state that must exist by then: Zustandspassiv with a modal = modal + Partizip II + *sein*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Zustandspassiv: Man hat die Ergebnisse veröffentlicht.",
+     "answers": [
+      "Die Ergebnisse sind veröffentlicht."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Zustandspassiv Präteritum: Man hatte die Daten schon gelöscht.",
+     "answers": [
+      "Die Daten waren schon gelöscht.",
+      "Die Daten waren bereits gelöscht."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Vorgangspassiv Präsens: Das Programm ist installiert.",
+     "answers": [
+      "Das Programm wird installiert."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "geschlossen",
+      "Gebäude",
+      "Besucher",
+      "ist",
+      "gestern",
+      "für",
+      "seit",
+      "Das",
+      "."
+     ],
+     "answers": [
+      "Das Gebäude ist seit gestern für Besucher geschlossen.",
+      "Seit gestern ist das Gebäude für Besucher geschlossen.",
+      "Das Gebäude ist für Besucher seit gestern geschlossen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The data is stored on a server in Frankfurt.",
+     "answers": [
+      "Die Daten sind auf einem Server in Frankfurt gespeichert.",
+      "Die Daten werden auf einem Server in Frankfurt gespeichert."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "When I arrived, the lab was already closed.",
+     "answers": [
+      "Als ich ankam, war das Labor schon geschlossen.",
+      "Als ich ankam, war das Labor bereits geschlossen.",
+      "Als ich angekommen bin, war das Labor schon geschlossen.",
+      "Als ich angekommen bin, war das Labor bereits geschlossen.",
+      "Das Labor war schon geschlossen, als ich ankam.",
+      "Das Labor war schon geschlossen, als ich angekommen bin.",
+      "Das Labor war bereits geschlossen, als ich ankam.",
+      "Das Labor war bereits geschlossen, als ich angekommen bin."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Studie wurde ___ einer Forscherin aus Bonn geleitet.",
+     "answers": [
+      "von"
+     ],
+     "en": "The study was led by a researcher from Bonn."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Server wurde ___ einen Stromausfall beschädigt.",
+     "answers": [
+      "durch"
+     ],
+     "en": "The server was damaged by a power cut."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Die Entdeckung wurde von einem jungen Team gemacht.",
+      "Die Entdeckung wurde durch einem jungen Team gemacht.",
+      "Die Entdeckung wurde mit einem jungen Team gemacht."
+     ],
+     "answer": 0,
+     "explain": "The people who act take *von* + Dativ. *durch* would need the accusative, and *mit* names a tool or companion, not the agent."
+    },
+    {
+     "type": "translate",
+     "prompt": "The data were deleted by a software error.",
+     "answers": [
+      "Die Daten wurden durch einen Softwarefehler gelöscht.",
+      "Durch einen Softwarefehler wurden die Daten gelöscht.",
+      "Die Daten sind durch einen Softwarefehler gelöscht worden.",
+      "Durch einen Softwarefehler sind die Daten gelöscht worden."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "In diesem Labor ___ nicht geraucht.",
+     "answers": [
+      "wird"
+     ],
+     "en": "There's no smoking in this lab."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Den Forschern wurde geholfen.",
+      "Die Forscher wurden geholfen.",
+      "Den Forschern wurden geholfen."
+     ],
+     "answer": 0,
+     "explain": "*helfen* takes the dative, and the dative stays in the passive. With no subject, the verb is singular: *wurde*."
+    },
+    {
+     "type": "order",
+     "words": [
+      "wird",
+      "nicht",
+      "Hier",
+      "gearbeitet",
+      "."
+     ],
+     "answers": [
+      "Hier wird nicht gearbeitet."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Stellen Sie „im Labor“ an den Anfang: Es wird im Labor nicht gegessen.",
+     "answers": [
+      "Im Labor wird nicht gegessen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Bilden Sie das unpersönliche Passiv mit es: Man forscht an dieser Universität intensiv.",
+     "answers": [
+      "Es wird an dieser Universität intensiv geforscht."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "There was a lot of discussion at the conference.",
+     "answers": [
+      "Auf der Konferenz wurde viel diskutiert.",
+      "Es wurde auf der Konferenz viel diskutiert.",
+      "Bei der Konferenz wurde viel diskutiert.",
+      "Es wurde bei der Konferenz viel diskutiert."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Präsenzpflicht ___ seit Januar aufgehoben, wir arbeiten also von zu Hause.",
+     "answers": [
+      "ist"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Bilden Sie das Zustandspassiv: Man hat die Arbeitsabläufe umgestellt.",
+     "answers": [
+      "Die Arbeitsabläufe sind umgestellt."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Das Labor wird seit Montag geschlossen, wir können also nicht arbeiten.",
+     "answers": [
+      "Das Labor ist seit Montag geschlossen, wir können also nicht arbeiten.",
+      "Seit Montag ist das Labor geschlossen, wir können also nicht arbeiten."
+     ],
+     "explain": "*seit Montag* describes a lasting **state**, so German uses *sein* + Partizip II. *wird geschlossen* would mean that the closing is happening now."
+    },
+    {
+     "type": "gap",
+     "prompt": "Unser Prototyp ___ gerade getestet. Die ersten Daten ___ schon gespeichert, wir können sie also auswerten. Gestern ___ die Geräte von einem Techniker repariert, und jetzt ___ alles vorbereitet. Im Labor ___ übrigens nicht geraucht.",
+     "answers": [
+      "wird | sind | wurden | ist | wird",
+      "wird | wurden | wurden | ist | wird"
+     ],
+     "en": "Our prototype is being tested at the moment. The first data have already been saved, so we can analyse them. Yesterday the devices were repaired by a technician, and now everything is ready. By the way, there is no smoking in the lab."
+    },
+    {
+     "type": "free",
+     "prompt": "You're a researcher sending a short status update on a project. Write 2-4 sentences: what is already finished, and what is still in progress.",
+     "criteria": "Uses at least two Zustandspassiv forms (sein + Partizip II, e.g. ist abgeschlossen, sind gespeichert) for finished results and at least one Vorgangspassiv (wird/werden + Partizip II) for something in progress. 2-4 sentences.",
+     "model": "Die Daten sind gespeichert, und das erste Experiment ist abgeschlossen. Zurzeit werden die Ergebnisse ausgewertet. Bis Freitag muss der Bericht geschrieben sein."
+    }
+   ]
+  },
+  {
+   "id": "passiversatz-lassen-bar-zu",
+   "title": "Passiversatzformen: sich lassen, -bar, sein + zu",
+   "explain": "Formal German often avoids the full passive with a modal verb (*kann gelöst werden*, *muss geprüft werden*) and uses shorter **Passiversatzformen** (passive substitutes) instead. You'll meet them constantly in science journalism, instructions and official texts.\n\n| Passive with a modal | Ersatzform | |\n|---|---|---|\n| Das Problem **kann gelöst werden**. | Das Problem **lässt sich lösen**. | *sich lassen* + Infinitiv |\n| Das Problem **kann gelöst werden**. | Das Problem **ist lösbar**. | adjective in *-bar* |\n| Das Problem **kann / muss gelöst werden**. | Das Problem **ist zu lösen**. | *sein* + *zu* + Infinitiv |\n\n**1. sich lassen + Infinitiv = *können* + Passiv**\n*Mit KI **lassen sich** Tumore früher **erkennen**.* — Tumours can be detected earlier with AI.\n*Das **lässt sich** nicht **ändern**.* — That can't be changed.\nThe subject is the thing that is (or isn't) doable; *lassen* agrees with it: *Die Ergebnisse **lassen** sich nicht wiederholen.*\n\n**2. -bar = *können* + Passiv**\nAdd *-bar* to the verb stem: *machen → machbar*, *vorhersehen → vorhersehbar*, *lösen → lösbar*, *trinken → trinkbar*. Negate with *un-* or *nicht*: *unlösbar*, *nicht vorhersehbar*.\n*Das Wasser ist nicht **trinkbar**.* — The water isn't drinkable (can't be drunk).\n\n**3. sein + zu + Infinitiv = *können* or *müssen* + Passiv**\nThe context decides which:\n*Der Fehler **ist** leicht **zu vermeiden**.* — The mistake can easily be avoided.\n*Die Formulare **sind** bis Freitag **abzugeben**.* — The forms must be handed in by Friday.\nWith a separable verb, *zu* goes between prefix and stem: *ab**zu**geben, ein**zu**reichen*.\n\n**Step by step (sich lassen)**\n1. Start from *X kann (nicht) + Partizip II + werden*: *Die Folgen **können** nicht **abgeschätzt werden**.*\n2. Replace *können … werden* with *lassen sich* and put the infinitive at the end: *Die Folgen **lassen sich** nicht **abschätzen**.*\n\n**The active twin: haben + zu.** *sein + zu* has no person doing the action. If you name the person, use **haben + zu + Infinitiv**, which means *müssen*. It's formal and often sounds like an instruction:\n\n- *Die Teilnehmer **haben** das Formular bis Freitag **auszufüllen**.* = Die Teilnehmer müssen das Formular bis Freitag ausfüllen.\n- *Das Formular **ist** bis Freitag **auszufüllen**.* = Das Formular muss bis Freitag ausgefüllt werden.\n\nWith *nichts* and *viel* it's everyday German: *Ich habe nichts zu verbergen.* — I have nothing to hide. *Wir haben viel zu tun.* — We have a lot to do.\n\n**Pitfalls**\n- After *sich lassen* use the **infinitive**, not the Partizip: *Das lässt sich erklären* — not *lässt sich erklärt*.\n- *sein + zu* is ambiguous: *Die Daten sind zu löschen* usually means \"must be deleted\", but *Das ist nicht zu verstehen* means \"can't be understood\". Read the context.\n- Only verbs that take an accusative object form *-bar* adjectives, and not all of them: there's *lösbar*, *machbar*, *erreichbar* — but no *sagbar* in everyday use. When in doubt, use *sich lassen*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Das Problem kann gelöst werden. → Das Problem lässt ___ lösen.",
+     "answers": [
+      "sich"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Daten können nicht gelöscht werden. → Die Daten ___ sich nicht löschen.",
+     "answers": [
+      "lassen"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das kann man nicht vorhersehen. → Das ist nicht ___.",
+     "answers": [
+      "vorhersehbar",
+      "vorherzusehen"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Text kann leicht gelesen werden. → Der Text ist leicht ___.",
+     "answers": [
+      "lesbar",
+      "zu lesen"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Formulare müssen bis Freitag abgegeben werden. → Die Formulare sind bis Freitag ___.",
+     "answers": [
+      "abzugeben"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Dieser Fehler ist leider nicht zu ___. (vermeiden)",
+     "answers": [
+      "vermeiden"
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "*Die Ergebnisse sind sorgfältig zu prüfen.* means:",
+     "options": [
+      "Die Ergebnisse müssen sorgfältig geprüft werden.",
+      "Die Ergebnisse werden gerade sorgfältig geprüft.",
+      "Die Ergebnisse sind schon geprüft."
+     ],
+     "answer": 0,
+     "explain": "*sein + zu* = *müssen* or *können* + Passiv. In an instruction like this, it's *müssen*."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Das Gerät ist nicht mehr zu reparieren.* means:",
+     "options": [
+      "Das Gerät kann nicht mehr repariert werden.",
+      "Das Gerät muss nicht mehr repariert werden.",
+      "Das Gerät ist schon repariert."
+     ],
+     "answer": 0,
+     "explain": "With *nicht*, *sein + zu* usually expresses impossibility: it can't be repaired any more."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Das lässt sich leicht erklären.",
+      "Das lässt sich leicht erklärt.",
+      "Das lässt leicht erklärt werden."
+     ],
+     "answer": 0,
+     "explain": "*sich lassen* + **infinitive**: *lässt sich erklären*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which adjective means *kann nicht gelöst werden*?",
+     "options": [
+      "unlösbar",
+      "nicht lösenbar",
+      "unlösend"
+     ],
+     "answer": 0,
+     "explain": "*-bar* is added to the stem (*lös-*), negated with *un-*: *unlösbar*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'sich lassen': Die Ergebnisse können nicht wiederholt werden.",
+     "answers": [
+      "Die Ergebnisse lassen sich nicht wiederholen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use an adjective in -bar: Die Folgen können nicht vorhergesehen werden.",
+     "answers": [
+      "Die Folgen sind nicht vorhersehbar.",
+      "Die Folgen sind unvorhersehbar."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'sein + zu': Der Antrag muss bis Ende Mai eingereicht werden.",
+     "answers": [
+      "Der Antrag ist bis Ende Mai einzureichen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use a modal verb + Passiv: Diese Entwicklung lässt sich nicht aufhalten.",
+     "answers": [
+      "Diese Entwicklung kann nicht aufgehalten werden."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Mit",
+      "früher",
+      "sich",
+      "Krankheiten",
+      "lassen",
+      "KI",
+      "erkennen",
+      ".",
+      "viele"
+     ],
+     "answers": [
+      "Mit KI lassen sich viele Krankheiten früher erkennen.",
+      "Viele Krankheiten lassen sich mit KI früher erkennen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "This mistake can easily be avoided.",
+     "answers": [
+      "Dieser Fehler lässt sich leicht vermeiden.",
+      "Dieser Fehler ist leicht zu vermeiden.",
+      "Dieser Fehler ist leicht vermeidbar.",
+      "Dieser Fehler kann leicht vermieden werden."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie müssen die Daten löschen. → Sie ___ die Daten zu löschen.",
+     "answers": [
+      "haben"
+     ],
+     "en": "You have to delete the data."
+    },
+    {
+     "type": "transform",
+     "prompt": "Ersetzen Sie müssen durch haben + zu: Die Teilnehmer müssen das Formular ausfüllen.",
+     "answers": [
+      "Die Teilnehmer haben das Formular auszufüllen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ersetzen Sie das Passiv durch sein + zu: Das Formular muss ausgefüllt werden.",
+     "answers": [
+      "Das Formular ist auszufüllen."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "*Die Forscher haben die Regeln einzuhalten.* means the researchers …",
+     "options": [
+      "must keep to the rules.",
+      "have kept to the rules.",
+      "may keep to the rules."
+     ],
+     "answer": 0,
+     "explain": "*haben + zu + Infinitiv* = *müssen*. The Perfekt would be *haben eingehalten*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Ersetzen Sie das Passiv durch sich lassen: Die Videokonferenz kann problemlos verschoben werden.",
+     "answers": [
+      "Die Videokonferenz lässt sich problemlos verschieben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ersetzen Sie das Passiv durch sein + zu: Die Automatisierung kann nicht aufgehalten werden.",
+     "answers": [
+      "Die Automatisierung ist nicht aufzuhalten."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Kernarbeitszeit ___ unbedingt einzuhalten; außerhalb davon gilt Gleitzeit.",
+     "answers": [
+      "ist"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Das Problem lässt sich leicht gelöst.",
+     "answers": [
+      "Das Problem lässt sich leicht lösen.",
+      "Das Problem ist leicht zu lösen.",
+      "Das Problem ist leicht lösbar."
+     ],
+     "explain": "After *sich lassen* comes the **infinitive**, not the Partizip II: *lässt sich lösen*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Viele Folgen der KI lassen sich heute noch nicht ___ (abschätzen). Eines ist aber klar: Der Missbrauch von Daten ist nicht zu ___ (unterschätzen). Anträge auf Förderung sind bis Ende Mai ___ (einreichen, mit zu). Unser Ziel ist ___ (machen, mit -bar), aber es wird viel Arbeit kosten.",
+     "answers": [
+      "abschätzen | unterschätzen | einzureichen | machbar"
+     ],
+     "en": "Many consequences of AI can't yet be assessed today. But one thing is clear: the misuse of data must not be underestimated. Applications for funding must be submitted by the end of May. Our goal is achievable, but it will take a lot of work."
+    },
+    {
+     "type": "free",
+     "prompt": "A colleague asks whether a new AI tool would be useful in your lab. Write 2-4 sentences saying what it can and can't do, and giving one rule for people who use it.",
+     "criteria": "Uses at least two different Passiversatzformen (sich lassen + infinitive, an adjective in -bar, sein + zu + infinitive) instead of a modal + passive. Infinitive, not participle, after sich lassen. 2-4 sentences.",
+     "model": "Mit dem neuen Tool lassen sich Daten viel schneller auswerten. Die Ergebnisse sind aber nicht immer nachvollziehbar. Deshalb sind sie von einem Menschen zu prüfen."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "„KI ist ein Werkzeug, kein Orakel“ – ein Interview",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Redaktion",
+    "de": "Frau Brenner, Sie erforschen den Einsatz von künstlicher Intelligenz in der Medizin. Wo steht die Forschung heute?",
+    "en": "Ms Brenner, you research the use of artificial intelligence in medicine. Where does research stand today?"
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Weiter, als viele denken. Bestimmte Formen von Hautkrebs erkennt KI inzwischen ähnlich zuverlässig wie erfahrene Fachärzte.",
+    "en": "Further than many people think. AI now detects certain forms of skin cancer about as reliably as experienced specialists."
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Unser System wurde mit Hunderttausenden von Fotos trainiert und ist mittlerweile in mehreren Kliniken im Einsatz.",
+    "en": "Our system was trained on hundreds of thousands of photos and is now in use in several hospitals."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Wie muss man sich das konkret vorstellen?",
+    "en": "What does that look like in practice?"
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Die Hautärztin fotografiert eine auffällige Stelle, und das Programm berechnet innerhalb von Sekunden, wie hoch das Risiko für einen Tumor ist.",
+    "en": "The dermatologist photographs a suspicious spot, and within seconds the program calculates how high the risk of a tumour is."
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Ist der Wert hoch, wird eine Gewebeprobe entnommen und im Labor untersucht.",
+    "en": "If the value is high, a tissue sample is taken and examined in the lab."
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Dank der Digitalisierung sind die Arbeitsabläufe in den Kliniken zunehmend vereinfacht: Das Foto ist gespeichert und geprüft, bevor die Patientin wieder angezogen ist.",
+    "en": "Thanks to digitalisation, workflows in the clinics are increasingly simplified: the photo is saved and checked before the patient has got dressed again."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Heißt das, Ärztinnen und Ärzte sind bald überflüssig?",
+    "en": "Does that mean doctors will soon be superfluous?"
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Nein, ganz sicher nicht. KI ist ein Werkzeug, kein Orakel. Die endgültige Diagnose ist immer von einem Menschen zu stellen – das ist bei uns auch vertraglich so geregelt.",
+    "en": "No, certainly not. AI is a tool, not an oracle. The final diagnosis must always be made by a human being – that's also laid down in our contracts."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Kritiker bemängeln, dass man nicht nachvollziehen kann, wie solche Systeme zu ihren Ergebnissen kommen.",
+    "en": "Critics complain that you can't follow how such systems arrive at their results."
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Diese Kritik ist berechtigt. Viele Algorithmen sind tatsächlich eine Art Blackbox, und daran arbeiten wir.",
+    "en": "That criticism is justified. Many algorithms really are a kind of black box, and we're working on that."
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Eine Ärztin muss sehen können, welche Merkmale auf einem Bild für die KI ausschlaggebend waren. Nur dann lässt sich ein Fehler überhaupt erkennen.",
+    "en": "A doctor has to be able to see which features in an image were decisive for the AI. Only then can a mistake be spotted at all."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Was ist mit dem Datenschutz? Für das Training brauchen Sie ja riesige Mengen an Patientendaten.",
+    "en": "What about data protection? For training you need huge amounts of patient data, after all."
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Das ist der heikelste Punkt. Bei uns sind alle Daten anonymisiert, bevor sie überhaupt auf unsere Server gelangen.",
+    "en": "That's the most delicate point. With us, all data is anonymised before it even reaches our servers."
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Trotzdem ist ein Missbrauch nie ganz auszuschließen. Ein absolut sicheres System gibt es nicht – wer etwas anderes behauptet, sagt nicht die Wahrheit.",
+    "en": "Even so, misuse can never be completely ruled out. There's no such thing as an absolutely secure system – anyone who claims otherwise isn't telling the truth."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Brauchen wir also strengere Gesetze?",
+    "en": "So do we need stricter laws?"
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Wir brauchen vor allem klare Regeln, die sich auch kontrollieren lassen. Die EU hat mit ihrer KI-Verordnung einen wichtigen ersten Schritt gemacht.",
+    "en": "Above all we need clear rules that can actually be enforced. The EU has taken an important first step with its AI Act."
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Aber Gesetze allein reichen nicht. Auch wir Forschenden müssen Verantwortung übernehmen und uns fragen: Ist alles, was technisch machbar ist, auch ethisch vertretbar?",
+    "en": "But laws alone aren't enough. We researchers have to take responsibility too and ask ourselves: is everything that's technically feasible also ethically justifiable?"
+   },
+   {
+    "who": "Redaktion",
+    "de": "Und wie lautet Ihre Antwort?",
+    "en": "And what's your answer?"
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Nicht immer. Ein Programm, das vorhersagt, wie lange ein Mensch noch leben wird, ließe sich heute vermutlich schon entwickeln.",
+    "en": "Not always. A program that predicts how much longer a person will live could probably already be developed today."
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Aber ich halte es für gefährlich, solche Prognosen Versicherungen oder Arbeitgebern zur Verfügung zu stellen.",
+    "en": "But I think it's dangerous to make such forecasts available to insurance companies or employers."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Was wünschen Sie sich für die Zukunft?",
+    "en": "What do you hope for in the future?"
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Eine ehrliche öffentliche Debatte. Viele Menschen haben entweder übertriebene Angst vor KI oder übertriebene Erwartungen.",
+    "en": "An honest public debate. Many people either have exaggerated fears of AI or exaggerated expectations."
+   },
+   {
+    "who": "Prof. Brenner",
+    "de": "Beides hilft nicht weiter. Die Technik ist weder Wundermittel noch Teufelszeug – es kommt darauf an, was wir daraus machen.",
+    "en": "Neither helps. The technology is neither a miracle cure nor the work of the devil – it depends on what we make of it."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Frau Brenner, vielen Dank für das Gespräch.",
+    "en": "Ms Brenner, thank you very much for talking to us."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was kann die KI laut Prof. Brenner schon heute?",
+    "options": [
+     "bestimmte Formen von Hautkrebs zuverlässig erkennen",
+     "Ärztinnen und Ärzte vollständig ersetzen",
+     "die Lebenserwartung jedes Menschen genau berechnen"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Wer stellt in ihrer Klinik die endgültige Diagnose?",
+    "options": [
+     "die KI",
+     "ein Mensch",
+     "die Versicherung"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum sollen die Entscheidungen der KI nachvollziehbar sein?",
+    "options": [
+     "damit sich Fehler erkennen lassen",
+     "damit die Programme schneller arbeiten",
+     "weil die Patienten es verlangen"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Alle Daten sind ___, bevor sie auf die Server gelangen.",
+    "answers": [
+     "anonymisiert"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hält Prof. Brenner für gefährlich?",
+    "options": [
+     "Prognosen zur Lebenserwartung an Versicherungen oder Arbeitgeber weiterzugeben",
+     "KI in Kliniken einzusetzen",
+     "strenge Gesetze zu beschließen"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Welche Haltung hat Prof. Brenner insgesamt zur KI?",
+    "options": [
+     "Sie hat große Angst davor.",
+     "Sie sieht Chancen und Risiken.",
+     "Sie hält KI für ein Wundermittel."
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Gesichtserkennung am Hauptbahnhof? Eine Debatte",
+  "setting_en": "Your city council plans to install cameras with facial recognition at the main station to fight crime. You speak for a citizens' initiative at a public debate. Argue your case, respond to the councillor's arguments and suggest alternatives.",
+  "role": "Thomas Wendt, 48, city councillor responsible for public safety. Confident, speaks in a politician's style, uses 'Sie'. Argues that the technology is reliable, that innocent people have nothing to hide and that other cities have had good results. Uses natural B2 German with Zustandspassiv and passive substitutes (lässt sich verhindern, ist nicht zu unterschätzen). Interrupts politely when the learner is vague and asks for evidence; concedes points if they are well argued.",
+  "goals": [
+   "Say why the initiative is against facial recognition",
+   "Name a risk (e.g. data protection, error rates, misuse)",
+   "Ask Herr Wendt for evidence for one of his claims",
+   "Use two passive substitutes (lässt sich …, ist … zu …, -bar)",
+   "Concede a point before countering it (Das mag …, aber …)",
+   "Propose another way to make the station safer",
+   "Give a clear closing statement (Zusammenfassend …)"
+  ],
+  "opener": "Guten Abend, meine Damen und Herren. Die Kriminalität am Hauptbahnhof ist in den letzten Jahren deutlich gestiegen, und das lässt sich nicht länger ignorieren. Mit moderner Gesichtserkennung können gesuchte Straftäter in Sekunden identifiziert werden. Sie sind dagegen – warum eigentlich?",
+  "useful": [
+   "Ich möchte zunächst klarstellen, dass auch wir mehr Sicherheit wollen.",
+   "Das Problem ist, dass sich Fehler bei der Gesichtserkennung nicht ausschließen lassen.",
+   "Welche Belege haben Sie dafür?",
+   "Ein Missbrauch der Daten ist nicht auszuschließen.",
+   "Das mag in anderen Städten funktioniert haben, aber …",
+   "Statt Kameras schlagen wir vor, mehr Personal einzusetzen.",
+   "Zusammenfassend lässt sich sagen, dass …"
+  ],
+  "lines": [
+   {
+    "de": "Ich möchte zunächst klarstellen, dass auch wir mehr Sicherheit wollen.",
+    "en": "First let me make clear that we want more safety too."
+   },
+   {
+    "de": "Das Problem ist, dass sich Fehler bei der Gesichtserkennung nicht ausschließen lassen.",
+    "en": "The problem is that errors in facial recognition can't be ruled out."
+   },
+   {
+    "de": "Welche Belege haben Sie dafür?",
+    "en": "What evidence do you have for that?"
+   },
+   {
+    "de": "Ein Missbrauch der Daten ist nicht auszuschließen.",
+    "en": "Misuse of the data can't be ruled out.",
+    "frame": "… ist nicht auszuschließen."
+   },
+   {
+    "de": "Das mag in anderen Städten funktioniert haben, aber die Fehlerquote ist nach wie vor zu hoch.",
+    "en": "That may have worked in other cities, but the error rate is still too high.",
+    "frame": "Das mag in anderen Städten funktioniert haben, aber …"
+   },
+   {
+    "de": "Statt Kameras schlagen wir vor, mehr Personal einzusetzen.",
+    "en": "Instead of cameras we suggest putting more staff on duty."
+   },
+   {
+    "de": "Zusammenfassend lässt sich sagen, dass die Risiken dieser Technik größer sind als ihr Nutzen.",
+    "en": "To sum up, the risks of this technology outweigh its benefits.",
+    "frame": "Zusammenfassend lässt sich sagen, dass …"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "An online magazine asks its readers: 'Artificial intelligence in everyday life – a blessing or a curse?'. Write a forum post (about 150 words) giving your opinion.",
+  "task_de": "Ein Online-Magazin fragt seine Leserinnen und Leser: „Künstliche Intelligenz im Alltag – Segen oder Fluch?“ Schreiben Sie einen Forumsbeitrag (circa 150 Wörter).",
+  "points": [
+   "Beschreiben Sie, wo Sie selbst KI oder moderne Technik nutzen.",
+   "Nennen Sie Vorteile dieser Technik.",
+   "Nennen Sie Risiken, z. B. beim Datenschutz.",
+   "Machen Sie einen Vorschlag, wie man KI verantwortungsvoll einsetzen kann."
+  ],
+  "min_words": 150
+ },
+ "real": [
+  {
+   "title": "Algentest statt Tierversuch",
+   "source": "DW Video-Thema",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/algentest-statt-tierversuch/l-78335584",
+   "minutes": 20,
+   "task": "Watch the report on an algae-based alternative to animal testing. Write down passive and passive-substitute forms describing research (e.g. 'lässt sich ersetzen'). Then do all exercises ('Im Labor', 'Welche Verben passen?', 'Was wird im Video gesagt? 1/2')."
+  },
+  {
+   "title": "Will robots replace our jobs? | Easy German 207",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=tnagbAbsmSU",
+   "minutes": 10,
+   "task": "Watch with German subtitles and listen to opinions on automation. Afterwards, write 4 sentences using sich lassen, -bar and sein + zu about what machines can and cannot do (e.g. 'Pflege ist nicht automatisierbar')."
+  }
+ ]
+}

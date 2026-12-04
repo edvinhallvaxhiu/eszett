@@ -1,0 +1,545 @@
+{
+ "level": "C1",
+ "packs": [
+  {
+   "id": "c1-core-nomen",
+   "title": "Nomen für Debatte und Analyse",
+   "title_en": "Nouns for debate and analysis",
+   "words": [
+    {
+     "de": "die Diktatur",
+     "en": "dictatorship",
+     "pos": "noun",
+     "ex": "Das Land litt jahrzehntelang unter einer brutalen Diktatur.",
+     "ex_en": "The country suffered for decades under a brutal dictatorship.",
+     "plural": "die Diktaturen",
+     "use": "produce"
+    },
+    {
+     "de": "die Geisel",
+     "en": "hostage",
+     "pos": "noun",
+     "ex": "Nach zähen Verhandlungen kamen sämtliche Geiseln frei.",
+     "ex_en": "After tough negotiations all the hostages were freed.",
+     "plural": "die Geiseln",
+     "use": "produce"
+    },
+    {
+     "de": "der Terror",
+     "en": "terror",
+     "pos": "noun",
+     "ex": "Der Kampf gegen den Terror dient oft als Begründung für schärfere Gesetze.",
+     "ex_en": "The fight against terror often serves as justification for tougher laws.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Anschlag",
+     "en": "attack (terrorist); notice",
+     "pos": "noun",
+     "ex": "Zu dem Anschlag hat sich bislang niemand bekannt.",
+     "ex_en": "So far nobody has claimed responsibility for the attack.",
+     "plural": "die Anschläge",
+     "use": "produce"
+    },
+    {
+     "de": "die Mentalität",
+     "en": "mentality",
+     "pos": "noun",
+     "ex": "Der Wandel setzt eine andere Mentalität in den Führungsetagen voraus.",
+     "ex_en": "The change presupposes a different mentality in the boardrooms.",
+     "plural": "die Mentalitäten",
+     "use": "produce"
+    },
+    {
+     "de": "die Provokation",
+     "en": "provocation",
+     "pos": "noun",
+     "ex": "Die Regierung wertete die Äußerung als gezielte Provokation.",
+     "ex_en": "The government viewed the remark as a deliberate provocation.",
+     "plural": "die Provokationen",
+     "use": "produce"
+    },
+    {
+     "de": "der Vorwand",
+     "en": "pretext",
+     "pos": "noun",
+     "ex": "Unter einem Vorwand verschaffte er sich Zugang zu den Akten.",
+     "ex_en": "Under a pretext he gained access to the files.",
+     "plural": "die Vorwände",
+     "use": "produce"
+    },
+    {
+     "de": "der Wahnsinn",
+     "en": "madness",
+     "pos": "noun",
+     "ex": "Es wäre Wahnsinn, das Projekt jetzt noch aufzugeben.",
+     "ex_en": "It would be madness to give up the project now.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Gestalt",
+     "en": "figure, form",
+     "pos": "noun",
+     "ex": "Der Plan nimmt allmählich konkrete Gestalt an.",
+     "ex_en": "The plan is gradually taking concrete shape.",
+     "plural": "die Gestalten",
+     "use": "recognise"
+    },
+    {
+     "de": "das Gewerbe",
+     "en": "trade, business",
+     "pos": "noun",
+     "ex": "Wer ein Gewerbe anmeldet, muss mit erheblichem Verwaltungsaufwand rechnen.",
+     "ex_en": "Anyone who registers a business must expect a considerable administrative burden.",
+     "plural": "die Gewerbe",
+     "use": "recognise"
+    },
+    {
+     "de": "die Illusion",
+     "en": "illusion",
+     "pos": "noun",
+     "ex": "Man sollte sich keine Illusionen über die Erfolgsaussichten machen.",
+     "ex_en": "You shouldn't have any illusions about the prospects of success.",
+     "plural": "die Illusionen",
+     "use": "produce"
+    },
+    {
+     "de": "die Strömung",
+     "en": "current; movement",
+     "pos": "noun",
+     "ex": "Innerhalb der Partei gibt es mehrere konkurrierende Strömungen.",
+     "ex_en": "There are several competing currents within the party.",
+     "plural": "die Strömungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Ruhm",
+     "en": "fame, glory",
+     "pos": "noun",
+     "ex": "Der späte Ruhm kam für den Maler völlig überraschend.",
+     "ex_en": "The late fame came as a complete surprise to the painter.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Intensität",
+     "en": "intensity",
+     "pos": "noun",
+     "ex": "Die Intensität der Debatte hat selbst Beobachter überrascht.",
+     "ex_en": "The intensity of the debate surprised even observers.",
+     "plural": "die Intensitäten",
+     "use": "produce"
+    },
+    {
+     "de": "die Kapazität",
+     "en": "capacity",
+     "pos": "noun",
+     "ex": "Die Kliniken stoßen an die Grenzen ihrer Kapazität.",
+     "ex_en": "The hospitals are reaching the limits of their capacity.",
+     "plural": "die Kapazitäten",
+     "use": "produce"
+    },
+    {
+     "de": "die Neigung",
+     "en": "tendency, inclination",
+     "pos": "noun",
+     "ex": "Die Neigung, Risiken zu unterschätzen, ist weit verbreitet.",
+     "ex_en": "The tendency to underestimate risks is widespread.",
+     "plural": "die Neigungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Genuss",
+     "en": "enjoyment, pleasure",
+     "pos": "noun",
+     "ex": "In den Genuss der Förderung kommen nur wenige Unternehmen.",
+     "ex_en": "Only a few companies get to benefit from the funding.",
+     "plural": "die Genüsse",
+     "use": "produce"
+    },
+    {
+     "de": "die Notwendigkeit",
+     "en": "necessity",
+     "pos": "noun",
+     "ex": "Über die Notwendigkeit einer Reform besteht weitgehend Einigkeit.",
+     "ex_en": "There is broad agreement on the necessity of reform.",
+     "plural": "die Notwendigkeiten",
+     "use": "produce"
+    },
+    {
+     "de": "der Ursprung",
+     "en": "origin",
+     "pos": "noun",
+     "ex": "Der Ursprung dieses Brauchs ist bis heute ungeklärt.",
+     "ex_en": "The origin of this custom remains unexplained to this day.",
+     "plural": "die Ursprünge",
+     "use": "produce"
+    },
+    {
+     "de": "die Institution",
+     "en": "institution",
+     "pos": "noun",
+     "ex": "Das Vertrauen in staatliche Institutionen schwindet.",
+     "ex_en": "Trust in state institutions is dwindling.",
+     "plural": "die Institutionen",
+     "use": "produce"
+    },
+    {
+     "de": "die Initiative",
+     "en": "initiative",
+     "pos": "noun",
+     "ex": "Die Reform geht auf eine Initiative mehrerer Abgeordneter zurück.",
+     "ex_en": "The reform goes back to an initiative by several members of parliament.",
+     "plural": "die Initiativen",
+     "use": "produce"
+    },
+    {
+     "de": "der Zwang",
+     "en": "compulsion, constraint",
+     "pos": "noun",
+     "ex": "Wirtschaftliche Zwänge lassen den Kommunen kaum Spielraum.",
+     "ex_en": "Economic constraints leave local authorities hardly any room for manoeuvre.",
+     "plural": "die Zwänge",
+     "use": "produce"
+    },
+    {
+     "de": "die Unterlage",
+     "en": "document (usually plural)",
+     "pos": "noun",
+     "ex": "Die vollständigen Unterlagen sind bis Monatsende einzureichen.",
+     "ex_en": "The complete documents are to be submitted by the end of the month.",
+     "plural": "die Unterlagen",
+     "use": "produce"
+    },
+    {
+     "de": "die Panik",
+     "en": "panic",
+     "pos": "noun",
+     "ex": "Die Falschmeldung löste unter den Anlegern Panik aus.",
+     "ex_en": "The false report caused panic among investors.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Rückkehr",
+     "en": "return",
+     "pos": "noun",
+     "ex": "Nach seiner Rückkehr aus dem Exil zog er sich aus der Politik zurück.",
+     "ex_en": "After his return from exile he withdrew from politics.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-core-verben-adjektive",
+   "title": "Verben und Adjektive",
+   "title_en": "Verbs and adjectives",
+   "words": [
+    {
+     "de": "begehen",
+     "en": "to commit (a crime, an error)",
+     "pos": "verb",
+     "ex": "Wer einen solchen Fehler begeht, muss dafür geradestehen.",
+     "ex_en": "Anyone who commits such an error has to answer for it.",
+     "forms": "begeht, beging, hat begangen",
+     "use": "produce"
+    },
+    {
+     "de": "sich bekennen zu + Dat.",
+     "en": "to profess, to admit to",
+     "pos": "verb",
+     "ex": "Die Regierung bekennt sich ausdrücklich zu den Klimazielen.",
+     "ex_en": "The government expressly commits itself to the climate targets.",
+     "forms": "bekennt sich, bekannte sich, hat sich bekannt",
+     "use": "produce"
+    },
+    {
+     "de": "besagen",
+     "en": "to state, to say",
+     "pos": "verb",
+     "ex": "Die Regel besagt, dass der Vertrag schriftlich zu kündigen ist.",
+     "ex_en": "The rule states that the contract must be terminated in writing.",
+     "forms": "besagt, besagte, hat besagt",
+     "use": "recognise"
+    },
+    {
+     "de": "beschuldigen",
+     "en": "to accuse",
+     "pos": "verb",
+     "ex": "Der Vorstand wird beschuldigt, die Anleger getäuscht zu haben.",
+     "ex_en": "The board is accused of having misled investors.",
+     "forms": "beschuldigt, beschuldigte, hat beschuldigt",
+     "use": "produce"
+    },
+    {
+     "de": "bescheinigen",
+     "en": "to certify, to attest",
+     "pos": "verb",
+     "ex": "Das Gutachten bescheinigt dem Gebäude erhebliche Mängel.",
+     "ex_en": "The expert report certifies that the building has considerable defects.",
+     "forms": "bescheinigt, bescheinigte, hat bescheinigt",
+     "use": "recognise"
+    },
+    {
+     "de": "dominieren",
+     "en": "to dominate",
+     "pos": "verb",
+     "ex": "Wenige Konzerne dominieren den digitalen Werbemarkt.",
+     "ex_en": "A few corporations dominate the digital advertising market.",
+     "forms": "dominiert, dominierte, hat dominiert",
+     "use": "produce"
+    },
+    {
+     "de": "sich empören über + Akk.",
+     "en": "to be outraged by",
+     "pos": "verb",
+     "ex": "Viele Bürger empörten sich über die Entscheidung des Gerichts.",
+     "ex_en": "Many citizens were outraged by the court's decision.",
+     "forms": "empört sich, empörte sich, hat sich empört",
+     "use": "produce"
+    },
+    {
+     "de": "ergreifen",
+     "en": "to seize, to take (measures)",
+     "pos": "verb",
+     "ex": "Die Stadt hat umgehend Maßnahmen ergriffen.",
+     "ex_en": "The city took measures immediately.",
+     "forms": "ergreift, ergriff, hat ergriffen",
+     "use": "produce"
+    },
+    {
+     "de": "erlassen",
+     "en": "to enact, to issue; to waive",
+     "pos": "verb",
+     "ex": "Das Parlament hat ein neues Gesetz zum Datenschutz erlassen.",
+     "ex_en": "Parliament has enacted a new data protection law.",
+     "forms": "erlässt, erließ, hat erlassen",
+     "use": "produce"
+    },
+    {
+     "de": "mindern",
+     "en": "to reduce, to lessen",
+     "pos": "verb",
+     "ex": "Lärm mindert nachweislich die Konzentrationsfähigkeit.",
+     "ex_en": "Noise has been shown to reduce the ability to concentrate.",
+     "forms": "mindert, minderte, hat gemindert",
+     "use": "produce"
+    },
+    {
+     "de": "mildern",
+     "en": "to ease, to soften",
+     "pos": "verb",
+     "ex": "Das Programm soll die sozialen Folgen der Krise mildern.",
+     "ex_en": "The programme is intended to ease the social consequences of the crisis.",
+     "forms": "mildert, milderte, hat gemildert",
+     "use": "produce"
+    },
+    {
+     "de": "missbrauchen",
+     "en": "to abuse, to misuse",
+     "pos": "verb",
+     "ex": "Er soll sein Amt für private Zwecke missbraucht haben.",
+     "ex_en": "He is said to have abused his office for private purposes.",
+     "forms": "missbraucht, missbrauchte, hat missbraucht",
+     "use": "produce"
+    },
+    {
+     "de": "repräsentieren",
+     "en": "to represent",
+     "pos": "verb",
+     "ex": "Die Umfrage repräsentiert die Meinung der Gesamtbevölkerung nur bedingt.",
+     "ex_en": "The survey only partly represents the opinion of the population as a whole.",
+     "forms": "repräsentiert, repräsentierte, hat repräsentiert",
+     "use": "produce"
+    },
+    {
+     "de": "veranlassen",
+     "en": "to prompt; to arrange for",
+     "pos": "verb",
+     "ex": "Was hat Sie zu diesem Schritt veranlasst?",
+     "ex_en": "What prompted you to take this step?",
+     "forms": "veranlasst, veranlasste, hat veranlasst",
+     "use": "produce"
+    },
+    {
+     "de": "verantworten",
+     "en": "to be responsible for, to answer for",
+     "pos": "verb",
+     "ex": "Sie verantwortet seit Jahren den gesamten Einkauf des Konzerns.",
+     "ex_en": "For years she has been responsible for the corporation's entire purchasing.",
+     "forms": "verantwortet, verantwortete, hat verantwortet",
+     "use": "produce"
+    },
+    {
+     "de": "verleiten zu + Dat.",
+     "en": "to lead astray, to tempt",
+     "pos": "verb",
+     "ex": "Niedrige Zinsen verleiten viele zu riskanten Investitionen.",
+     "ex_en": "Low interest rates tempt many into risky investments.",
+     "forms": "verleitet, verleitete, hat verleitet",
+     "use": "recognise"
+    },
+    {
+     "de": "unterzeichnen",
+     "en": "to sign (formally)",
+     "pos": "verb",
+     "ex": "Beide Staaten haben das Abkommen gestern unterzeichnet.",
+     "ex_en": "Both states signed the agreement yesterday.",
+     "forms": "unterzeichnet, unterzeichnete, hat unterzeichnet",
+     "use": "produce"
+    },
+    {
+     "de": "untersagen",
+     "en": "to prohibit",
+     "pos": "verb",
+     "ex": "Das Gericht untersagte dem Unternehmen die weitere Nutzung der Daten.",
+     "ex_en": "The court prohibited the company from continuing to use the data.",
+     "forms": "untersagt, untersagte, hat untersagt",
+     "use": "produce"
+    },
+    {
+     "de": "überwältigen",
+     "en": "to overwhelm, to overpower",
+     "pos": "verb",
+     "ex": "Passanten überwältigten den Täter noch am Tatort.",
+     "ex_en": "Passers-by overpowered the perpetrator at the scene.",
+     "forms": "überwältigt, überwältigte, hat überwältigt",
+     "use": "recognise"
+    },
+    {
+     "de": "verschonen",
+     "en": "to spare",
+     "pos": "verb",
+     "ex": "Die Krise hat auch den Mittelstand nicht verschont.",
+     "ex_en": "The crisis hasn't spared medium-sized businesses either.",
+     "forms": "verschont, verschonte, hat verschont",
+     "use": "recognise"
+    },
+    {
+     "de": "schädigen",
+     "en": "to damage, to harm",
+     "pos": "verb",
+     "ex": "Die Affäre hat das Ansehen der Partei nachhaltig geschädigt.",
+     "ex_en": "The affair has lastingly damaged the party's reputation.",
+     "forms": "schädigt, schädigte, hat geschädigt",
+     "use": "recognise"
+    },
+    {
+     "de": "aufrichtig",
+     "en": "sincere",
+     "pos": "adj",
+     "ex": "Mein aufrichtiges Beileid zum Tod Ihres Vaters.",
+     "ex_en": "My sincere condolences on the death of your father.",
+     "use": "produce"
+    },
+    {
+     "de": "außerordentlich",
+     "en": "extraordinary; exceptionally",
+     "pos": "adj",
+     "ex": "Die Verhandlungen gestalteten sich außerordentlich schwierig.",
+     "ex_en": "The negotiations turned out to be exceptionally difficult.",
+     "use": "produce"
+    },
+    {
+     "de": "bedauerlich",
+     "en": "regrettable",
+     "pos": "adj",
+     "ex": "Es ist bedauerlich, dass die Frist nicht eingehalten wurde.",
+     "ex_en": "It is regrettable that the deadline was not met.",
+     "use": "produce"
+    },
+    {
+     "de": "entsetzlich",
+     "en": "dreadful, appalling",
+     "pos": "adj",
+     "ex": "Die Berichte über die Zustände im Lager sind entsetzlich.",
+     "ex_en": "The reports about the conditions in the camp are appalling.",
+     "use": "produce"
+    },
+    {
+     "de": "fruchtbar",
+     "en": "fertile; fruitful",
+     "pos": "adj",
+     "ex": "Die Gespräche erwiesen sich als überaus fruchtbar.",
+     "ex_en": "The talks proved to be extremely fruitful.",
+     "use": "produce"
+    },
+    {
+     "de": "gewiss",
+     "en": "certain",
+     "pos": "adj",
+     "ex": "Mit einem gewissen Stolz blickte sie auf ihre Karriere zurück.",
+     "ex_en": "She looked back on her career with a certain pride.",
+     "use": "produce"
+    },
+    {
+     "de": "kontinuierlich",
+     "en": "continuous",
+     "pos": "adj",
+     "ex": "Die Nachfrage ist in den vergangenen Jahren kontinuierlich gestiegen.",
+     "ex_en": "Demand has risen continuously over the past few years.",
+     "use": "produce"
+    },
+    {
+     "de": "lebhaft",
+     "en": "lively, vivid",
+     "pos": "adj",
+     "ex": "Über den Vorschlag entbrannte eine lebhafte Diskussion.",
+     "ex_en": "A lively discussion broke out over the proposal.",
+     "use": "produce"
+    },
+    {
+     "de": "nachträglich",
+     "en": "subsequent, belated",
+     "pos": "adj",
+     "ex": "Die Änderungen wurden nachträglich in den Vertrag aufgenommen.",
+     "ex_en": "The changes were subsequently added to the contract.",
+     "use": "produce"
+    },
+    {
+     "de": "neuerdings",
+     "en": "recently, of late",
+     "pos": "adv",
+     "ex": "Neuerdings verlangt die Behörde sämtliche Nachweise in digitaler Form.",
+     "ex_en": "Recently the authority has been requiring all proof in digital form.",
+     "use": "produce"
+    },
+    {
+     "de": "provisorisch",
+     "en": "provisional, makeshift",
+     "pos": "adj",
+     "ex": "Die Flüchtlinge wurden zunächst provisorisch in Turnhallen untergebracht.",
+     "ex_en": "The refugees were initially housed provisionally in sports halls.",
+     "use": "produce"
+    },
+    {
+     "de": "unzählig",
+     "en": "countless",
+     "pos": "adj",
+     "ex": "Unzählige Studien belegen diesen Zusammenhang.",
+     "ex_en": "Countless studies prove this connection.",
+     "use": "produce"
+    },
+    {
+     "de": "zäh",
+     "en": "tough; sluggish",
+     "pos": "adj",
+     "ex": "Die zähen Tarifverhandlungen dauerten bis in die Nacht.",
+     "ex_en": "The tough wage negotiations lasted well into the night.",
+     "use": "produce"
+    },
+    {
+     "de": "widerlich",
+     "en": "disgusting",
+     "pos": "adj",
+     "ex": "Ich finde solche Hetze im Netz einfach widerlich.",
+     "ex_en": "I find such online hate campaigns simply disgusting.",
+     "use": "produce"
+    }
+   ]
+  }
+ ]
+}

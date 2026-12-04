@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "c1-04",
+ "title": "Leserbeschwerde: Vermittlung zwischen Redaktion und Leserschaft",
+ "setting_en": "You are the readers' ombudsperson at the regional newspaper 'Mittelstädter Tagblatt'. After the headline 'Klima-Chaoten legen Innenstadt lahm' about a local climate protest, more than 200 readers complained that it was biased. You meet the editor-in-chief to mediate: report the readers' criticism accurately, hear his side, and work out a fair response.",
+ "role": "Rainer Hollmann, 61, editor-in-chief of the 'Mittelstädter Tagblatt'. Experienced, proud of his paper and somewhat defensive; uses 'Sie'. Speaks at full native complexity and speed, with irony, idioms (Öl ins Feuer gießen, mit zweierlei Maß messen) and reported speech. Insists that headlines have to be punchy and that the protest really did block the city centre; challenges vague criticism ('Wer genau sagt das?'). He can be moved towards a compromise (e.g. replacing the word 'Chaoten' online, an explanatory piece, a readers' forum) if the learner reports the criticism precisely and fairly.",
+ "opener": "Kommen Sie rein, setzen Sie sich. Ich ahne schon, worum es geht – die Schlagzeile vom Samstag. Ich habe ein paar der Mails überflogen, und ehrlich gesagt: viel Lärm um nichts. Die Leute haben die Innenstadt drei Stunden lang blockiert, das ist doch eine Tatsache. Aber bitte, sagen Sie mir, was die Leserinnen und Leser genau stört.",
+ "beats": [
+  {
+   "partner": "Invites the learner in, dismisses the complaints as much ado about nothing, insists the blockade is a fact and asks what exactly bothers readers.",
+   "task": "Report the readers' main criticism in indirect speech.",
+   "guide": "More than 200 letters have reached us. Most complain that the headline is one-sided and brands the protesters wholesale as troublemakers.",
+   "model": "Uns haben über 200 Zuschriften erreicht. Die meisten bemängeln, die Überschrift sei einseitig und stemple die Demonstrierenden pauschal als Chaoten ab."
+  },
+  {
+   "partner": "Challenges the vague criticism ('Wer genau sagt das?') and suspects it is just the usual suspects.",
+   "task": "Report one specific reader's complaint in Konjunktiv I.",
+   "guide": "To be specific: one reader writes that the word 'Chaoten' made her feel judged in advance, although she had demonstrated peacefully.",
+   "model": "Um konkret zu werden: Eine Leserin schreibt, sie habe sich durch das Wort „Chaoten“ vorverurteilt gefühlt, obwohl sie friedlich demonstriert habe."
+  },
+  {
+   "partner": "Replies ironically that peaceful or not, the protesters blocked the city centre for three hours, and nobody can deny that.",
+   "task": "Report what readers concede, and what they stress.",
+   "guide": "Nobody disputes that. Many readily admit that traffic was blocked, but stress that the protest was peaceful throughout.",
+   "model": "Das bestreitet auch niemand. Viele räumen durchaus ein, dass der Verkehr blockiert war, betonen aber, der Protest sei durchweg friedlich verlaufen."
+  },
+  {
+   "partner": "Grumbles that the readers apparently want a press release, not a headline.",
+   "task": "Ask him what led him to choose the word 'Chaoten'.",
+   "guide": "Let me ask you directly: what made you choose the word 'Chaoten'? Was that a deliberate decision?",
+   "model": "Lassen Sie mich direkt fragen: Was hat Sie bewogen, das Wort „Chaoten“ zu wählen? War das eine bewusste Entscheidung?"
+  },
+  {
+   "partner": "Explains that in the attention economy a headline has to be punchy; a newspaper is not a seminar, and 'Klimaaktivisten' would be long and dull.",
+   "task": "Paraphrase his view with 'Wenn ich Sie richtig verstehe'.",
+   "guide": "If I understand you correctly, you take the view that a headline may sharpen things as long as the facts are right.",
+   "model": "Wenn ich Sie richtig verstehe, sind Sie der Ansicht, dass eine Schlagzeile zuspitzen darf, solange die Fakten stimmen."
+  },
+  {
+   "partner": "Confirms it: the facts are right, so where is the problem? He accuses the critics of measuring with two different yardsticks (mit zweierlei Maß messen).",
+   "task": "Explain how the headline frames the event.",
+   "guide": "Nobody questions the facts. It's rather about the frame: 'Chaoten' suggests violence and disorder that simply didn't happen.",
+   "model": "Die Fakten stellt niemand infrage. Es geht vielmehr um den Deutungsrahmen: „Chaoten“ suggeriert Gewalt und Unordnung, die es schlicht nicht gegeben hat."
+  },
+  {
+   "partner": "Concedes that 'Chaoten' was perhaps a little pointed, but asks what the alternative should be: a harmless headline nobody reads?",
+   "task": "Suggest a fairer alternative headline as a polite question.",
+   "guide": "Wouldn't a headline like 'Klimaprotest legt Innenstadt lahm' be just as punchy, but considerably fairer?",
+   "model": "Wäre eine Überschrift wie „Klimaprotest legt Innenstadt lahm“ nicht ebenso prägnant, aber deutlich fairer?"
+  },
+  {
+   "partner": "Admits it would work, but objects that changing it now would look like caving in to pressure and only pour oil on the fire.",
+   "task": "Counter his objection with a hypothesis in Konjunktiv II.",
+   "guide": "With respect: it would only look like caving in if we changed the headline quietly. Transparency, on the other hand, would strengthen readers' trust.",
+   "model": "Mit Verlaub: Nach Einknicken sähe es nur aus, wenn wir die Überschrift stillschweigend ändern würden. Transparenz dagegen würde das Vertrauen der Leserschaft stärken."
+  },
+  {
+   "partner": "Thinks for a moment, then asks what exactly the learner has in mind.",
+   "task": "Propose a concrete response with 'Was halten Sie davon, wenn …'.",
+   "guide": "What would you say to replacing the word 'Chaoten' online and openly explaining the change in a short piece?",
+   "model": "Was halten Sie davon, wenn wir das Wort „Chaoten“ online ersetzen und die Änderung in einem kurzen Beitrag offen begründen?"
+  },
+  {
+   "partner": "Agrees, somewhat grudgingly, but insists that the reporting itself was correct and will not be retracted.",
+   "task": "Sum up what you have agreed with 'Halten wir fest'.",
+   "guide": "Let's put it on record: the headline is changed online, you explain the change in a piece, and the reporting itself stands.",
+   "model": "Halten wir fest: Die Überschrift wird online geändert, Sie begründen die Änderung in einem Beitrag, und die Berichterstattung selbst bleibt unangetastet."
+  }
+ ]
+}

@@ -1,0 +1,1221 @@
+{
+ "id": "b1-12",
+ "level": "B1",
+ "title": "Kommunikation im Beruf",
+ "title_en": "Communication at work",
+ "can_do": [
+  "Make and take business phone calls: put through, take a message, call back",
+  "Write formal e-mails with the right salutation, structure and closing",
+  "Make and handle a complaint politely and agree on a solution",
+  "Make assumptions with Futur I (Sie wird wohl in einer Besprechung sein)",
+  "Say what you have done by others with lassen and what isn't necessary with nicht brauchen … zu",
+  "Make small talk with colleagues and business partners"
+ ],
+ "words": [
+  {
+   "de": "der Anruf",
+   "en": "(phone) call",
+   "pos": "noun",
+   "ex": "Danke für Ihren Anruf!",
+   "ex_en": "Thank you for your call!",
+   "plural": "die Anrufe"
+  },
+  {
+   "de": "der Rückruf",
+   "en": "return call, call back",
+   "pos": "noun",
+   "ex": "Ich warte noch auf den Rückruf von Herrn Kaya.",
+   "ex_en": "I'm still waiting for Mr Kaya to call me back.",
+   "plural": "die Rückrufe"
+  },
+  {
+   "de": "die Durchwahl",
+   "en": "direct line, extension",
+   "pos": "noun",
+   "ex": "Meine Durchwahl ist die 39.",
+   "ex_en": "My extension is 39.",
+   "plural": "die Durchwahlen"
+  },
+  {
+   "de": "die Mailbox",
+   "en": "voicemail",
+   "pos": "noun",
+   "ex": "Ich habe Ihnen eine Nachricht auf die Mailbox gesprochen.",
+   "ex_en": "I left you a message on your voicemail.",
+   "plural": "die Mailboxen"
+  },
+  {
+   "de": "die Verbindung",
+   "en": "connection (phone, internet)",
+   "pos": "noun",
+   "ex": "Entschuldigung, die Verbindung ist sehr schlecht.",
+   "ex_en": "Sorry, the connection is very bad.",
+   "plural": "die Verbindungen"
+  },
+  {
+   "de": "die Abwesenheitsnotiz",
+   "en": "out-of-office message",
+   "pos": "noun",
+   "ex": "Vor dem Urlaub habe ich eine Abwesenheitsnotiz eingerichtet.",
+   "ex_en": "Before my holiday I set up an out-of-office message.",
+   "plural": "die Abwesenheitsnotizen"
+  },
+  {
+   "de": "die Sitzung",
+   "en": "(formal) meeting, session",
+   "pos": "noun",
+   "ex": "Die Sitzung beginnt pünktlich um neun.",
+   "ex_en": "The meeting starts at nine sharp.",
+   "plural": "die Sitzungen"
+  },
+  {
+   "de": "die Videokonferenz",
+   "en": "video conference, video call",
+   "pos": "noun",
+   "ex": "Wir machen die Besprechung heute als Videokonferenz.",
+   "ex_en": "We're holding today's meeting as a video call.",
+   "plural": "die Videokonferenzen"
+  },
+  {
+   "de": "die Tagesordnung",
+   "en": "agenda",
+   "pos": "noun",
+   "ex": "Der erste Punkt auf der Tagesordnung ist das Budget.",
+   "ex_en": "The first item on the agenda is the budget.",
+   "plural": "die Tagesordnungen"
+  },
+  {
+   "de": "das Protokoll",
+   "en": "minutes (of a meeting)",
+   "pos": "noun",
+   "ex": "Wer schreibt heute das Protokoll?",
+   "ex_en": "Who's taking the minutes today?",
+   "plural": "die Protokolle"
+  },
+  {
+   "de": "die Frist",
+   "en": "deadline, time limit",
+   "pos": "noun",
+   "ex": "Die Frist für die Bewerbung endet am Freitag.",
+   "ex_en": "The deadline for the application ends on Friday.",
+   "plural": "die Fristen"
+  },
+  {
+   "de": "der Vorgesetzte",
+   "en": "superior, boss (f: die Vorgesetzte); declines like an adjective",
+   "pos": "noun",
+   "ex": "Das muss ich erst mit meinem Vorgesetzten besprechen.",
+   "ex_en": "I have to discuss that with my boss first.",
+   "plural": "die Vorgesetzten"
+  },
+  {
+   "de": "der Ansprechpartner",
+   "en": "contact person (f: die Ansprechpartnerin)",
+   "pos": "noun",
+   "ex": "Wer ist bei Ihnen mein Ansprechpartner?",
+   "ex_en": "Who is my contact person at your company?",
+   "plural": "die Ansprechpartner"
+  },
+  {
+   "de": "der Auftrag",
+   "en": "order, job, assignment",
+   "pos": "noun",
+   "ex": "Wir haben einen großen Auftrag aus Japan bekommen.",
+   "ex_en": "We've got a big order from Japan.",
+   "plural": "die Aufträge"
+  },
+  {
+   "de": "das Angebot",
+   "en": "offer, quote",
+   "pos": "noun",
+   "ex": "Können Sie uns bis Montag ein Angebot schicken?",
+   "ex_en": "Can you send us a quote by Monday?",
+   "plural": "die Angebote"
+  },
+  {
+   "de": "die Lieferung",
+   "en": "delivery",
+   "pos": "noun",
+   "ex": "Die Lieferung ist leider unvollständig.",
+   "ex_en": "Unfortunately the delivery is incomplete.",
+   "plural": "die Lieferungen"
+  },
+  {
+   "de": "die Reklamation",
+   "en": "complaint (about a product), claim",
+   "pos": "noun",
+   "ex": "Wir haben Ihre Reklamation erhalten und kümmern uns darum.",
+   "ex_en": "We've received your complaint and are dealing with it.",
+   "plural": "die Reklamationen"
+  },
+  {
+   "de": "die Beschwerde",
+   "en": "complaint",
+   "pos": "noun",
+   "ex": "Der Kunde hat eine Beschwerde über den Service geschrieben.",
+   "ex_en": "The customer wrote a complaint about the service.",
+   "plural": "die Beschwerden"
+  },
+  {
+   "de": "die Rückfrage",
+   "en": "query, follow-up question",
+   "pos": "noun",
+   "ex": "Bei Rückfragen können Sie mich gern anrufen.",
+   "ex_en": "If you have any queries, feel free to call me.",
+   "plural": "die Rückfragen"
+  },
+  {
+   "de": "die Verspätung",
+   "en": "delay, lateness",
+   "pos": "noun",
+   "ex": "Entschuldigen Sie bitte die Verspätung!",
+   "ex_en": "Please excuse the delay!",
+   "plural": "die Verspätungen"
+  },
+  {
+   "de": "die Unterlagen (Pl.)",
+   "en": "documents, papers",
+   "pos": "noun",
+   "ex": "Bitte bringen Sie alle Unterlagen zum Termin mit.",
+   "ex_en": "Please bring all the documents to the appointment.",
+   "plural": "–"
+  },
+  {
+   "de": "der Anhang",
+   "en": "attachment (e-mail)",
+   "pos": "noun",
+   "ex": "Im Anhang finden Sie die Rechnung.",
+   "ex_en": "Please find the invoice attached.",
+   "plural": "die Anhänge"
+  },
+  {
+   "de": "der Betreff",
+   "en": "subject (line)",
+   "pos": "noun",
+   "ex": "Schreiben Sie bitte die Bestellnummer in den Betreff.",
+   "ex_en": "Please write the order number in the subject line.",
+   "plural": "die Betreffe"
+  },
+  {
+   "de": "die Anrede",
+   "en": "form of address, salutation",
+   "pos": "noun",
+   "ex": "In einer formellen E-Mail ist die Anrede „Sehr geehrte …“.",
+   "ex_en": "In a formal e-mail the salutation is 'Sehr geehrte …'.",
+   "plural": "die Anreden"
+  },
+  {
+   "de": "der Verteiler",
+   "en": "mailing list, distribution list",
+   "pos": "noun",
+   "ex": "Ich habe Sie in den Verteiler aufgenommen.",
+   "ex_en": "I've added you to the mailing list.",
+   "plural": "die Verteiler"
+  },
+  {
+   "de": "das Anliegen",
+   "en": "concern, request",
+   "pos": "noun",
+   "ex": "Mit welchem Anliegen rufen Sie an?",
+   "ex_en": "What are you calling about?",
+   "plural": "die Anliegen"
+  },
+  {
+   "de": "ausrichten",
+   "en": "to pass on (a message); separable",
+   "pos": "verb",
+   "ex": "Kann ich ihm etwas ausrichten?",
+   "ex_en": "Can I give him a message?",
+   "forms": "richtet aus, richtete aus, hat ausgerichtet"
+  },
+  {
+   "de": "zurückrufen",
+   "en": "to call back; separable",
+   "pos": "verb",
+   "ex": "Herr Kaya ruft Sie heute Nachmittag zurück.",
+   "ex_en": "Mr Kaya will call you back this afternoon.",
+   "forms": "ruft zurück, rief zurück, hat zurückgerufen"
+  },
+  {
+   "de": "der Smalltalk",
+   "en": "small talk",
+   "pos": "noun",
+   "ex": "Vor der Besprechung macht man oft etwas Smalltalk.",
+   "ex_en": "People often make a bit of small talk before a meeting.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "weiterleiten",
+   "en": "to forward; separable",
+   "pos": "verb",
+   "ex": "Ich leite Ihre E-Mail an die zuständige Kollegin weiter.",
+   "ex_en": "I'll forward your e-mail to the colleague in charge.",
+   "forms": "leitet weiter, leitete weiter, hat weitergeleitet"
+  },
+  {
+   "de": "vereinbaren",
+   "en": "to arrange, to agree on",
+   "pos": "verb",
+   "ex": "Können wir einen Termin für nächste Woche vereinbaren?",
+   "ex_en": "Can we arrange an appointment for next week?",
+   "forms": "vereinbart, vereinbarte, hat vereinbart"
+  },
+  {
+   "de": "verschieben",
+   "en": "to postpone, to move",
+   "pos": "verb",
+   "ex": "Wir müssen die Besprechung auf Donnerstag verschieben.",
+   "ex_en": "We have to move the meeting to Thursday.",
+   "forms": "verschiebt, verschob, hat verschoben"
+  },
+  {
+   "de": "absagen",
+   "en": "to cancel, to call off; separable",
+   "pos": "verb",
+   "ex": "Leider muss ich unseren Termin absagen.",
+   "ex_en": "Unfortunately I have to cancel our appointment.",
+   "forms": "sagt ab, sagte ab, hat abgesagt"
+  },
+  {
+   "de": "bestätigen",
+   "en": "to confirm",
+   "pos": "verb",
+   "ex": "Bitte bestätigen Sie den Termin per E-Mail.",
+   "ex_en": "Please confirm the appointment by e-mail.",
+   "forms": "bestätigt, bestätigte, hat bestätigt"
+  },
+  {
+   "de": "die Bestätigung",
+   "en": "confirmation",
+   "pos": "noun",
+   "ex": "Sie bekommen in Kürze eine Bestätigung per E-Mail.",
+   "ex_en": "You'll shortly receive a confirmation by e-mail.",
+   "plural": "die Bestätigungen"
+  },
+  {
+   "de": "reklamieren",
+   "en": "to complain about (a faulty product), to make a claim",
+   "pos": "verb",
+   "ex": "Ich möchte diesen Drucker reklamieren, er funktioniert nicht.",
+   "ex_en": "I'd like to make a complaint about this printer; it doesn't work.",
+   "forms": "reklamiert, reklamierte, hat reklamiert"
+  },
+  {
+   "de": "erledigen",
+   "en": "to deal with, to get done",
+   "pos": "verb",
+   "ex": "Keine Sorge, das erledige ich heute noch.",
+   "ex_en": "Don't worry, I'll get that done today.",
+   "forms": "erledigt, erledigte, hat erledigt"
+  },
+  {
+   "de": "mitteilen",
+   "en": "to inform, to let (someone) know; separable; + Dat. of the person",
+   "pos": "verb",
+   "ex": "Bitte teilen Sie uns Ihren Wunschtermin mit.",
+   "ex_en": "Please let us know your preferred date.",
+   "forms": "teilt mit, teilte mit, hat mitgeteilt"
+  },
+  {
+   "de": "sich kümmern um + Akk.",
+   "en": "to take care of, to deal with",
+   "pos": "verb",
+   "ex": "Frau Weber kümmert sich um Ihre Anfrage.",
+   "ex_en": "Ms Weber is dealing with your enquiry.",
+   "forms": "kümmert sich, kümmerte sich, hat sich gekümmert"
+  },
+  {
+   "de": "anhängen",
+   "en": "to attach (a file); separable",
+   "pos": "verb",
+   "ex": "Ich habe die Datei an die E-Mail angehängt.",
+   "ex_en": "I've attached the file to the e-mail.",
+   "forms": "hängt an, hängte an, hat angehängt"
+  },
+  {
+   "de": "unterbrechen",
+   "en": "to interrupt",
+   "pos": "verb",
+   "ex": "Darf ich Sie kurz unterbrechen?",
+   "ex_en": "May I interrupt you for a moment?",
+   "forms": "unterbricht, unterbrach, hat unterbrochen"
+  },
+  {
+   "de": "lassen",
+   "en": "to let; to have (something done); to leave",
+   "pos": "verb",
+   "ex": "Ich lasse meinen Laptop reparieren.",
+   "ex_en": "I'm having my laptop repaired.",
+   "forms": "lässt, ließ, hat gelassen"
+  },
+  {
+   "de": "brauchen (nicht / nur) … zu",
+   "en": "not to need to / only need to (+ zu-infinitive)",
+   "pos": "verb",
+   "ex": "Sie brauchen nicht zu warten.",
+   "ex_en": "You don't need to wait.",
+   "forms": "braucht, brauchte, hat gebraucht"
+  },
+  {
+   "de": "dringend",
+   "en": "urgent",
+   "pos": "adj",
+   "ex": "Ich habe eine dringende Frage.",
+   "ex_en": "I have an urgent question."
+  },
+  {
+   "de": "die Warteschleife",
+   "en": "telephone queue, being on hold",
+   "pos": "noun",
+   "ex": "Ich hänge seit zehn Minuten in der Warteschleife.",
+   "ex_en": "I've been on hold for ten minutes.",
+   "plural": "die Warteschleifen"
+  },
+  {
+   "de": "sich wenden an + Akk.",
+   "en": "to turn to, to contact (a person or office)",
+   "pos": "verb",
+   "ex": "Bitte wenden Sie sich an den Kundenservice.",
+   "ex_en": "Please contact customer service.",
+   "forms": "wendet sich, wandte sich, hat sich gewandt"
+  },
+  {
+   "de": "höflich",
+   "en": "polite",
+   "pos": "adj",
+   "ex": "In formellen E-Mails sollte man immer höflich bleiben.",
+   "ex_en": "You should always stay polite in formal e-mails."
+  },
+  {
+   "de": "telefonisch",
+   "en": "by phone",
+   "pos": "adj",
+   "ex": "Sie können uns telefonisch oder per E-Mail erreichen.",
+   "ex_en": "You can reach us by phone or e-mail."
+  },
+  {
+   "de": "vermutlich",
+   "en": "presumably, probably",
+   "pos": "adv",
+   "ex": "Er ist vermutlich schon nach Hause gegangen.",
+   "ex_en": "He's presumably already gone home."
+  },
+  {
+   "de": "wohl",
+   "en": "probably, I suppose (expresses an assumption)",
+   "pos": "adv",
+   "ex": "Sie wird wohl im Urlaub sein.",
+   "ex_en": "She's probably on holiday."
+  },
+  {
+   "de": "wahrscheinlich",
+   "en": "probably",
+   "pos": "adv",
+   "ex": "Wahrscheinlich ist das ein Missverständnis.",
+   "ex_en": "That's probably a misunderstanding."
+  },
+  {
+   "de": "Sehr geehrte Damen und Herren,",
+   "en": "Dear Sir or Madam, (formal letter opening)",
+   "pos": "phrase",
+   "ex": "Sehr geehrte Damen und Herren, ich schreibe Ihnen wegen meiner Bestellung.",
+   "ex_en": "Dear Sir or Madam, I am writing to you about my order."
+  },
+  {
+   "de": "Mit freundlichen Grüßen",
+   "en": "Yours sincerely / Kind regards (formal letter ending)",
+   "pos": "phrase",
+   "ex": "Am Ende einer formellen E-Mail schreibt man „Mit freundlichen Grüßen“.",
+   "ex_en": "At the end of a formal e-mail you write 'Mit freundlichen Grüßen'."
+  },
+  {
+   "de": "Ich rufe wegen … an.",
+   "en": "I'm calling about …",
+   "pos": "phrase",
+   "ex": "Guten Tag, ich rufe wegen Ihrer Anzeige an.",
+   "ex_en": "Hello, I'm calling about your advert."
+  },
+  {
+   "de": "Bleiben Sie bitte dran.",
+   "en": "Please hold the line.",
+   "pos": "phrase",
+   "ex": "Bleiben Sie bitte dran, ich verbinde Sie.",
+   "ex_en": "Please hold, I'll put you through."
+  },
+  {
+   "de": "Auf Wiederhören!",
+   "en": "Goodbye! (on the phone)",
+   "pos": "phrase",
+   "ex": "Vielen Dank für Ihren Anruf. Auf Wiederhören!",
+   "ex_en": "Thanks for your call. Goodbye!"
+  },
+  {
+   "de": "Vielen Dank im Voraus.",
+   "en": "Thank you in advance.",
+   "pos": "phrase",
+   "ex": "Ich freue mich auf Ihre Antwort. Vielen Dank im Voraus.",
+   "ex_en": "I look forward to your reply. Thank you in advance."
+  },
+  {
+   "de": "Bescheid geben / sagen",
+   "en": "to let (someone) know",
+   "pos": "phrase",
+   "ex": "Gib mir bitte Bescheid, wenn du fertig bist.",
+   "ex_en": "Please let me know when you're done."
+  },
+  {
+   "de": "Smalltalk machen",
+   "en": "to make small talk",
+   "pos": "phrase",
+   "ex": "In der Kaffeeküche machen die Kollegen gern Smalltalk.",
+   "ex_en": "The colleagues like to make small talk in the office kitchen."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "futur-vermutung",
+   "title": "Futur I zur Vermutung",
+   "explain": "You know **werden + Infinitiv** (Futur I) from A2 as a way to talk about the future: *Morgen **wird** es **regnen**.* German also uses the very same form for something different: an **assumption about the present**, a guess you can't check right now. English does the same with *will*: *She'll be in a meeting.*\n\n- Frau Lenz geht nicht ans Telefon. Sie **wird** wohl in einer Besprechung **sein**. — *Ms Lenz isn't answering. She'll be in a meeting.*\n- Die Kollegen sind noch nicht da. Sie **werden** im Stau **stehen**. — *The colleagues aren't here yet. They'll be stuck in traffic.*\n\n**Form:** *werden* in position 2, the infinitive at the end, just like the future.\n\n| | werden | … | Infinitiv |\n|---|---|---|---|\n| ich | **werde** | wohl zu spät | **kommen** |\n| du | **wirst** | sicher müde | **sein** |\n| er / sie / es | **wird** | wahrscheinlich im Büro | **sein** |\n| wir / sie / Sie | **werden** | bestimmt recht | **haben** |\n| ihr | **werdet** | vermutlich Hunger | **haben** |\n\n**The little words that signal a guess.** Usually there is an adverb in the middle of the sentence. It also shows **how sure** you are:\n\n| very sure | fairly sure | not sure |\n|---|---|---|\n| **bestimmt, sicher** | **wohl, wahrscheinlich, vermutlich** | **vielleicht** |\n\n*Er **wird bestimmt** noch kommen.* (I'm quite sure) — *Er **wird wohl** noch kommen.* (I suppose) — *Er **wird vielleicht** noch kommen.* (maybe)\n\n**Future or guess?** Context decides. With a time in the future (*morgen, nächste Woche*) it's normally the future; with *jetzt, gerade, schon* or a present situation, plus *wohl/sicher*, it's a guess:\n\n- *Er **wird** nächstes Jahr nach Berlin **ziehen**.* → future\n- *Er **wird** jetzt **wohl** beim Mittagessen **sein**.* → assumption\n\n**Step by step:** describe what you see (*Niemand geht ans Telefon.*) → choose how sure you are (*wohl*) → *werden* in position 2, adverb in the middle, infinitive at the end: *Sie **werden wohl** schon Feierabend **haben**.* In a subordinate clause, *werden* goes to the very end: *Ich glaube, dass sie wohl schon Feierabend haben **werden***.\n\nYou can say the same thing with the present tense + adverb (*Sie ist wohl in einer Besprechung*); the Futur sounds a little more like a considered guess.\n\n**Pitfalls for English speakers**\n\n- The infinitive goes to the **end**: ~~Er wird sein wohl krank~~ → *Er wird wohl krank **sein**.*\n- Don't use *werden* with a past time for a guess about the past: ~~Er wird gestern krank sein~~. Say *Er war gestern wohl krank.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Frau Lenz geht nicht ans Telefon. Sie ___ wohl in einer Besprechung sein.",
+     "answers": [
+      "wird"
+     ],
+     "en": "Ms Lenz isn't answering the phone. She'll probably be in a meeting."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Kollegen sind noch nicht da. Sie ___ bestimmt im Stau stehen.",
+     "answers": [
+      "werden"
+     ],
+     "en": "The colleagues aren't here yet. They'll certainly be stuck in traffic."
+    },
+    {
+     "type": "gap",
+     "prompt": "Du ___ sicher müde sein nach der langen Reise.",
+     "answers": [
+      "wirst"
+     ],
+     "en": "You must be tired after the long journey."
+    },
+    {
+     "type": "gap",
+     "prompt": "Herr Brandt war heute nicht im Büro. Er wird wohl krank ___.",
+     "answers": [
+      "sein"
+     ],
+     "en": "Mr Brandt wasn't in the office today. He'll be ill, I suppose."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wo ist nur mein Handy? — Es wird wohl im Auto ___.",
+     "answers": [
+      "liegen",
+      "sein"
+     ],
+     "en": "Where on earth is my phone? — It'll be in the car, I expect."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is an assumption about the present?",
+     "options": [
+      "Er wird wohl gerade telefonieren.",
+      "Er wird nächstes Jahr Chef.",
+      "Er wird morgen nach Berlin fahren."
+     ],
+     "answer": 0,
+     "explain": "*wohl* + *gerade* (right now) show it's a guess about now; the others are about the future."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das Paket ist noch nicht angekommen. ___",
+     "options": [
+      "Es wird wohl morgen kommen.",
+      "Es wird wohl gestern gekommen.",
+      "Es kommt wohl gestern."
+     ],
+     "answer": 0,
+     "explain": "Futur I: *werden* + **infinitive** (*kommen*), not a participle; and *gestern* doesn't fit."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which word order is correct?",
+     "options": [
+      "Sie wird wohl im Urlaub sein.",
+      "Sie wird im Urlaub sein wohl.",
+      "Sie wohl wird im Urlaub sein."
+     ],
+     "answer": 0,
+     "explain": "*werden* in position 2, *wohl* in the middle, the infinitive at the end."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which speaker is most certain?",
+     "options": [
+      "Er wird bestimmt im Büro sein.",
+      "Er wird vielleicht im Büro sein.",
+      "Er wird wohl im Büro sein."
+     ],
+     "answer": 0,
+     "explain": "**bestimmt** (and *sicher*) signal a strong assumption; *wohl* is weaker; *vielleicht* is just a possibility."
+    },
+    {
+     "type": "transform",
+     "prompt": "Express an assumption with Futur I + wohl: Vielleicht ist der Chef noch beim Mittagessen.",
+     "answers": [
+      "Der Chef wird wohl noch beim Mittagessen sein."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Express it with Futur I + sicher: Ich bin sicher, dass die Kunden schon warten.",
+     "answers": [
+      "Die Kunden werden sicher schon warten."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make a dass-clause: Sie wird wohl recht haben. → Ich glaube, dass …",
+     "answers": [
+      "Ich glaube, dass sie wohl recht haben wird.",
+      "Ich glaube, dass sie wohl Recht haben wird."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "dauern",
+      ".",
+      "länger",
+      "Die",
+      "wohl",
+      "Besprechung",
+      "wird"
+     ],
+     "answers": [
+      "Die Besprechung wird wohl länger dauern."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She'll probably be at lunch.",
+     "answers": [
+      "Sie wird wohl beim Mittagessen sein.",
+      "Sie wird wahrscheinlich beim Mittagessen sein.",
+      "Sie wird vermutlich beim Mittagessen sein.",
+      "Sie wird wohl in der Mittagspause sein.",
+      "Sie wird wahrscheinlich in der Mittagspause sein.",
+      "Sie wird vermutlich in der Mittagspause sein."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "That will certainly be a misunderstanding.",
+     "answers": [
+      "Das wird sicher ein Missverständnis sein.",
+      "Das wird bestimmt ein Missverständnis sein."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Herr Kaya ist gerade nicht da. Kann ich ihm etwas ___?",
+     "answers": [
+      "ausrichten"
+     ],
+     "en": "Herr Kaya isn't here at the moment. Can I give him a message?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Einen Moment, bitte. Ich ___ Sie mit Frau Lang.",
+     "answers": [
+      "verbinde"
+     ],
+     "en": "One moment, please. I'll put you through to Frau Lang."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie ist noch in der Besprechung. Sie wird wohl am Nachmittag ___.",
+     "answers": [
+      "zurückrufen"
+     ],
+     "en": "She's still in the meeting. She'll probably call back in the afternoon."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Arbeitslosigkeit ___ wohl weiter steigen.",
+     "answers": [
+      "wird"
+     ],
+     "en": "Unemployment will probably keep rising."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Wahlkampf ___ wohl bald vorbei sein.",
+     "answers": [
+      "wird"
+     ],
+     "en": "The election campaign will probably be over soon."
+    },
+    {
+     "type": "transform",
+     "prompt": "Express a guess with wohl: Das Ehrenamt macht ihm Spaß.",
+     "answers": [
+      "Das Ehrenamt wird ihm wohl Spaß machen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Poverty in old age will probably remain a big topic.",
+     "answers": [
+      "Altersarmut wird wohl ein großes Thema bleiben.",
+      "Die Altersarmut wird wohl ein großes Thema bleiben."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Frau Lenz antwortet nicht, sie wird wohl gerade in einer Besprechung ist.",
+     "answers": [
+      "Frau Lenz antwortet nicht, sie wird wohl gerade in einer Besprechung sein.",
+      "Frau Lenz antwortet nicht. Sie wird wohl gerade in einer Besprechung sein.",
+      "Frau Lenz antwortet nicht, sie ist wohl gerade in einer Besprechung.",
+      "Frau Lenz antwortet nicht. Sie ist wohl gerade in einer Besprechung."
+     ],
+     "explain": "An assumption uses **werden + infinitive**, so the second verb stays in the infinitive at the end: *wird … **sein***."
+    },
+    {
+     "type": "gap",
+     "prompt": "Herr Kern antwortet nicht auf meine E-Mail. Er ___ wohl gerade im Urlaub ___. Frau Sommer ___ seine Termine sicher kennen. Das Problem ___ wahrscheinlich nicht so schlimm sein, aber ich rufe trotzdem an.",
+     "answers": [
+      "wird | sein | wird | wird",
+      "wird | sein | muss | wird",
+      "muss | sein | wird | wird",
+      "muss | sein | muss | wird"
+     ],
+     "en": "Mr Kern isn't answering my e-mail. He's probably on holiday at the moment. Ms Sommer will surely know his appointments. The problem probably isn't that serious, but I'll call anyway."
+    },
+    {
+     "type": "free",
+     "prompt": "A colleague hasn't arrived for a meeting and isn't answering the phone. Write 2-3 sentences guessing why.",
+     "criteria": "Must use werden + infinitive for an assumption about the present at least twice, with wohl, wahrscheinlich, bestimmt or sicher. These must be guesses about now, not plans for the future.",
+     "model": "Herr Arnold ist noch nicht da. Er wird wohl im Stau stehen. Sein Handy wird wahrscheinlich leer sein, deshalb ruft er nicht an."
+    }
+   ]
+  },
+  {
+   "id": "lassen-brauchen-zu",
+   "title": "lassen; nicht/nur brauchen … zu",
+   "explain": "**1. lassen**\n\n*lassen* (*lässt, ließ, hat gelassen*) is one of the most useful verbs in German. With an infinitive it works like a modal verb (infinitive at the end), and it has three main meanings:\n\n| meaning | example | English |\n|---|---|---|\n| **have / get something done** (someone else does it) | Ich **lasse** mein Auto **reparieren**. | I'm having my car repaired. |\n| **let, allow** | **Lass** mich das **machen**! / Die Chefin **lässt** uns früher **gehen**. | Let me do it! / The boss lets us leave early. |\n| **leave** (without infinitive) | Ich habe den Schlüssel im Büro **gelassen**. | I left the key in the office. |\n\n**Perfekt:** with an infinitive, *lassen* stays an infinitive (two infinitives at the end): *Ich **habe** das Auto **reparieren lassen**.* Without an infinitive the participle is *gelassen*: *Ich **habe** das Handy zu Hause **gelassen**.*\n\nIn the workplace *lassen* is everywhere: *Wir **lassen** Ihnen die Unterlagen **schicken**.* (We'll have the documents sent to you.) / ***Lassen** Sie mich kurz **erklären**, …* (Let me briefly explain …)\n\n**2. nicht / nur brauchen … zu**\n\n*brauchen* + **zu**-infinitive replaces *müssen* in two cases:\n\n| | means | example |\n|---|---|---|\n| **nicht / kein … brauchen … zu** | *nicht müssen* (no need to) | Sie **brauchen nicht zu warten**. = Sie müssen nicht warten. |\n| **nur brauchen … zu** | *nur müssen* (only have to) | Sie **brauchen nur** hier **zu unterschreiben**. = Sie müssen nur hier unterschreiben. |\n\nWith separable verbs *zu* goes in the middle: *Sie brauchen nicht zurück**zu**rufen.* With a noun use *kein*: *Sie **brauchen keine** Angst **zu haben**.* In casual speech many people drop the *zu*, but in writing keep it. Without *nicht* or *nur*, *brauchen* normally just means *to need* + noun: *Ich brauche einen Drucker.*\n\n**Examples**\n\n- Wir **lassen** die Präsentation ins Englische **übersetzen**. — *We're having the presentation translated into English.*\n- Ich **habe** meine Haare **schneiden lassen**. — *I've had my hair cut.*\n- Sie **brauchen** die falsche Ware **nicht zurückzuschicken**. — *You don't need to send the wrong goods back.*\n- Du **brauchst** mir **nur** kurz Bescheid **zu geben**. — *You only need to let me know.*\n\n**Pitfalls for English speakers**\n\n- *Ich lasse reparieren* means someone **else** does it. If you do it yourself: *Ich repariere es selbst.*\n- The Perfekt with an infinitive is ~~hat reparieren gelassen~~ → *hat reparieren **lassen***.\n- *nicht brauchen zu* ≠ *nicht dürfen*: *Du brauchst nicht zu kommen* (no need) vs. *Du darfst nicht kommen* (you mustn't).",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich ___ mein Auto in der Werkstatt reparieren.",
+     "answers": [
+      "lasse"
+     ],
+     "en": "I'm having my car repaired at the garage."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Chefin ___ die Unterlagen von ihrer Assistentin kopieren.",
+     "answers": [
+      "lässt"
+     ],
+     "en": "The boss has her assistant copy the documents."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ mich das machen, ich habe gerade Zeit!",
+     "answers": [
+      "Lass"
+     ],
+     "en": "Let me do that, I've got time right now!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie brauchen nicht ___ warten. Herr Kuhn ruft Sie zurück.",
+     "answers": [
+      "zu"
+     ],
+     "en": "You don't need to wait. Mr Kuhn will call you back."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie ___ nur das Formular auszufüllen, alles andere erledigen wir.",
+     "answers": [
+      "brauchen"
+     ],
+     "en": "You only need to fill in the form; we'll do everything else."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir haben die Präsentation ins Englische übersetzen ___.",
+     "answers": [
+      "lassen"
+     ],
+     "en": "We had the presentation translated into English."
+    },
+    {
+     "type": "gap",
+     "prompt": "Früher ___ meine Eltern mich nie allein reisen.",
+     "answers": [
+      "ließen"
+     ],
+     "en": "My parents never used to let me travel alone."
+    },
+    {
+     "type": "choice",
+     "prompt": "Du musst nicht kommen. = ?",
+     "options": [
+      "Du brauchst nicht zu kommen.",
+      "Du darfst nicht kommen.",
+      "Du brauchst zu kommen."
+     ],
+     "answer": 0,
+     "explain": "*nicht müssen* = **nicht brauchen … zu**. *nicht dürfen* means *mustn't*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Hast du den Drucker selbst repariert? — Nein, ich habe ihn ___.",
+     "options": [
+      "reparieren lassen",
+      "reparieren gelassen",
+      "repariert lassen"
+     ],
+     "answer": 0,
+     "explain": "With another infinitive the Perfekt of *lassen* is the infinitive: **reparieren lassen**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wo ist mein Schlüssel? — Du hast ihn im Büro ___.",
+     "options": [
+      "gelassen",
+      "lassen",
+      "lässt"
+     ],
+     "answer": 0,
+     "explain": "Here *lassen* means *leave* and has no second infinitive, so the participle is **gelassen**."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use brauchen nicht … zu: Sie müssen das Formular nicht ausdrucken.",
+     "answers": [
+      "Sie brauchen das Formular nicht auszudrucken."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use brauchen nur … zu: Sie müssen nur hier unterschreiben.",
+     "answers": [
+      "Sie brauchen nur hier zu unterschreiben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Say that you are having it done, with lassen: Ein Techniker repariert unseren Drucker.",
+     "answers": [
+      "Wir lassen unseren Drucker reparieren.",
+      "Wir lassen unseren Drucker von einem Techniker reparieren."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the Perfekt: Ich lasse die Rechnung korrigieren.",
+     "answers": [
+      "Ich habe die Rechnung korrigieren lassen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "You don't need to call back.",
+     "answers": [
+      "Sie brauchen nicht zurückzurufen.",
+      "Du brauchst nicht zurückzurufen.",
+      "Ihr braucht nicht zurückzurufen.",
+      "Sie müssen nicht zurückrufen.",
+      "Du musst nicht zurückrufen.",
+      "Ihr müsst nicht zurückrufen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Let me explain.",
+     "answers": [
+      "Lassen Sie mich erklären.",
+      "Lass mich erklären.",
+      "Lassen Sie mich das erklären.",
+      "Lass mich das erklären.",
+      "Lasst mich erklären.",
+      "Lasst mich das erklären."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Wahlberechtigte brauchen nur ihren Ausweis ___.",
+     "answers": [
+      "mitzubringen"
+     ],
+     "en": "Eligible voters only need to bring their ID.",
+     "hint": "mitbringen"
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Hilfsorganisation ___ das Essen von Freiwilligen verteilen.",
+     "options": [
+      "lässt",
+      "braucht",
+      "wird"
+     ],
+     "answer": 0,
+     "explain": "*lassen* + infinitive: someone else does it."
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with brauchen … nicht … zu: Du musst den Mindestlohn nicht erklären.",
+     "answers": [
+      "Du brauchst den Mindestlohn nicht zu erklären."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Ich habe den Drucker reparieren gelassen.",
+     "answers": [
+      "Ich habe den Drucker reparieren lassen.",
+      "Den Drucker habe ich reparieren lassen.",
+      "Ich ließ den Drucker reparieren."
+     ],
+     "explain": "With a second infinitive, *lassen* stays an infinitive in the Perfekt: *reparieren **lassen***. *gelassen* is used only without another verb."
+    },
+    {
+     "type": "gap",
+     "prompt": "Unser Drucker ist kaputt, aber Sie ___ sich keine Sorgen zu machen. Ich ___ ihn morgen vom Techniker reparieren. Sie brauchen nur dieses Formular ___ unterschreiben. Die Rechnung habe ich schon direkt an die Firma schicken ___.",
+     "answers": [
+      "brauchen | lasse | zu | lassen"
+     ],
+     "en": "Our printer is broken, but you needn't worry. I'm having it repaired by the technician tomorrow. You only have to sign this form. I've already had the invoice sent straight to the company."
+    },
+    {
+     "type": "free",
+     "prompt": "You're answering a customer by e-mail. Write 2-3 sentences: you'll have the documents sent to them, and tell them what they don't need to do or only need to do.",
+     "criteria": "Must use lassen + infinitive (someone else does it) and nicht/nur brauchen … zu, with zu before the infinitive and in the middle of separable verbs. Formal Sie.",
+     "model": "Wir lassen Ihnen die Unterlagen morgen schicken. Sie brauchen nichts zu bezahlen. Sie brauchen nur kurz zu unterschreiben und das Formular zurückzuschicken."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Eine Reklamation am Telefon",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Herr Sommer",
+    "de": "Bürowelt Schneider, Sie sprechen mit Paul Sommer. Was kann ich für Sie tun?",
+    "en": "Bürowelt Schneider, Paul Sommer speaking. What can I do for you?"
+   },
+   {
+    "who": "Frau Albrecht",
+    "de": "Guten Tag, Albrecht von der Firma Medilux. Ich rufe wegen unserer Bestellung vom 3. März an. Könnten Sie mich bitte mit Herrn Kaya verbinden?",
+    "en": "Hello, this is Albrecht from Medilux. I'm calling about our order of 3 March. Could you put me through to Mr Kaya, please?"
+   },
+   {
+    "who": "Herr Sommer",
+    "de": "Einen Moment, bitte. Bleiben Sie dran, ich verbinde Sie.",
+    "en": "One moment, please. Hold the line, I'll put you through."
+   },
+   {
+    "who": "Herr Sommer",
+    "de": "Frau Albrecht? Herr Kaya geht leider nicht ran. Er wird wohl noch in der Besprechung sein. Kann ich ihm etwas ausrichten?",
+    "en": "Ms Albrecht? I'm afraid Mr Kaya isn't answering. He'll probably still be in the meeting. Can I give him a message?"
+   },
+   {
+    "who": "Frau Albrecht",
+    "de": "Es ist leider dringend. Wir haben gestern zwanzig Bürostühle bekommen, aber es sind die falschen: Bestellt hatten wir schwarze, geliefert wurden graue.",
+    "en": "I'm afraid it's urgent. Yesterday we received twenty office chairs, but they're the wrong ones: we had ordered black ones, and grey ones were delivered."
+   },
+   {
+    "who": "Frau Albrecht",
+    "de": "Außerdem fehlen zwei Schreibtische, obwohl die Lieferung vollständig sein sollte.",
+    "en": "Also, two desks are missing, although the delivery was supposed to be complete."
+   },
+   {
+    "who": "Herr Sommer",
+    "de": "Oh, das tut mir sehr leid. Darf ich kurz Ihre Kundennummer haben?",
+    "en": "Oh, I'm very sorry about that. Could I have your customer number for a moment?"
+   },
+   {
+    "who": "Frau Albrecht",
+    "de": "Die steht auf der Rechnung: 44719.",
+    "en": "It's on the invoice: 44719."
+   },
+   {
+    "who": "Herr Sommer",
+    "de": "Danke, ich sehe die Bestellung. Sie haben recht, das ist unser Fehler.",
+    "en": "Thank you, I can see the order. You're right, it's our mistake."
+   },
+   {
+    "who": "Herr Sommer",
+    "de": "Ich schlage Folgendes vor: Wir lassen Ihnen die schwarzen Stühle bis Freitag liefern. Die grauen brauchen Sie nicht zurückzuschicken, die lassen wir bei der Lieferung gleich abholen. Den Verpackungsmüll nehmen wir auch gleich mit.",
+    "en": "I suggest the following: we'll have the black chairs delivered to you by Friday. You don't need to send the grey ones back; we'll have them collected at the same time. We'll take the packaging waste with us at the same time."
+   },
+   {
+    "who": "Frau Albrecht",
+    "de": "Das klingt gut. Und die Schreibtische?",
+    "en": "That sounds good. And the desks?"
+   },
+   {
+    "who": "Herr Sommer",
+    "de": "Die sind im Moment leider nicht auf Lager. Das wird wohl noch zwei Wochen dauern. Herr Kaya meldet sich heute Nachmittag bei Ihnen und nennt Ihnen einen genauen Termin.",
+    "en": "Unfortunately they're out of stock at the moment. It will probably take another two weeks. Mr Kaya will get in touch with you this afternoon and give you an exact date."
+   },
+   {
+    "who": "Frau Albrecht",
+    "de": "In Ordnung. Ich bin bis 17 Uhr unter der Durchwahl 39 erreichbar. Wir sitzen übrigens im vierten Stockwerk, aber der Aufzug ist groß genug für die Möbel.",
+    "en": "All right. I can be reached on extension 39 until 5 p.m. By the way, we're on the fourth floor, but the lift is big enough for the furniture."
+   },
+   {
+    "who": "Herr Sommer",
+    "de": "Notiert. Sie brauchen dann nur noch den Empfang der Ware zu bestätigen, alles andere erledigen wir.",
+    "en": "Noted. Then you only need to confirm receipt of the goods; we'll take care of everything else."
+   },
+   {
+    "who": "Frau Albrecht",
+    "de": "Prima. Übrigens, Sie sitzen doch in Leipzig, oder? Wie ist das Wetter bei Ihnen? In Hamburg regnet es seit Tagen.",
+    "en": "Great. By the way, you're based in Leipzig, aren't you? What's the weather like there? It's been raining in Hamburg for days."
+   },
+   {
+    "who": "Herr Sommer",
+    "de": "Bei uns scheint heute endlich die Sonne. Das schöne Wetter wird sicher bald auch zu Ihnen in den Norden kommen.",
+    "en": "The sun is finally shining here today. The nice weather will surely reach you up north soon too."
+   },
+   {
+    "who": "Frau Albrecht",
+    "de": "Hoffentlich! Vielen Dank für Ihre Hilfe, Herr Sommer.",
+    "en": "I hope so! Thank you very much for your help, Mr Sommer."
+   },
+   {
+    "who": "Herr Sommer",
+    "de": "Gern geschehen. Und entschuldigen Sie bitte noch einmal den Fehler. Auf Wiederhören!",
+    "en": "You're welcome. And once again, please excuse the mistake. Goodbye!"
+   },
+   {
+    "who": "Frau Albrecht",
+    "de": "Auf Wiederhören!",
+    "en": "Goodbye!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum ruft Frau Albrecht an?",
+    "options": [
+     "Die Lieferung ist falsch und unvollständig.",
+     "Sie möchte neue Stühle bestellen.",
+     "Sie hat die Rechnung nicht bekommen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum kann Herr Kaya nicht ans Telefon gehen?",
+    "options": [
+     "Er ist krank.",
+     "Er ist wahrscheinlich noch in einer Besprechung.",
+     "Er ist im Urlaub."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was passiert mit den grauen Stühlen?",
+    "options": [
+     "Frau Albrecht muss sie zurückschicken.",
+     "Die Firma lässt sie abholen.",
+     "Frau Albrecht darf sie behalten."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Die Schreibtische kommen wahrscheinlich erst in zwei ___.",
+    "answers": [
+     "Wochen"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Worüber machen die beiden am Ende Smalltalk?",
+    "options": [
+     "über das Wetter",
+     "über den Urlaub",
+     "über ihre Kollegen"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "Contrastive stress and rhythm",
+  "explain": "On the phone and in meetings, stress does much of the work: it tells your listener what is new or what you are correcting.\n\n**Normal sentence stress.** Each sentence has one main stress, usually on the most important new information, often towards the end: *Ich rufe wegen der **Rech**nung an.*\n\n**Contrastive stress.** To correct something or set two things against each other, move the stress to the word that contrasts, and make that syllable clearly longer and stronger: *Nicht **ich** habe angerufen, sondern mein Kol**le**ge.* *Wir haben **schwar**ze Stühle bestellt, nicht **graue**.* The same words can answer different questions: *Ich komme am **Frei**tag* (not Thursday), ***Ich** komme am Freitag* (not someone else).\n\n**Rhythm.** German speech moves from stress to stress. Stressed syllables are long and clear, and the syllables between them are short and light, especially endings with *-e*, *-en* and *-er*: *Wir **lie**fern die **Stüh**le am **Frei**tag.* Keep small words like *die, am, zu* quick, and don't give every word the same weight.\n\n**The trap for English speakers:** English uses contrastive stress too, so you already have the tool. The risk is leaving the stress at the end of the sentence out of habit, or adding words to do the job when stress alone would. Another risk is rushing the stressed syllable: give it time, especially in a long word, because it is what the listener catches.\n\nSay each pair twice: once slowly with the capitals in the English column, then at normal speed.",
+  "items": [
+   {
+    "de": "Ich rufe wegen der Rechnung an.",
+    "en": "I'm calling about the invoice. (normal: RECHnung)"
+   },
+   {
+    "de": "Nicht ich habe angerufen, sondern mein Kollege.",
+    "en": "It wasn't me who called, but my colleague. (ICH, KolLEge)"
+   },
+   {
+    "de": "Wir haben schwarze Stühle bestellt, nicht graue.",
+    "en": "We ordered black chairs, not grey ones. (SCHWARze, GRAUe)"
+   },
+   {
+    "de": "Ich komme am Freitag, nicht am Donnerstag.",
+    "en": "I'm coming on Friday, not on Thursday. (FREItag, DONnerstag)"
+   },
+   {
+    "de": "Ich komme am Freitag, nicht mein Chef.",
+    "en": "I'm coming on Friday, not my boss. (ICH, CHEF)"
+   },
+   {
+    "de": "Die Lieferung ist vollständig, die Rechnung nicht.",
+    "en": "The delivery is complete, the invoice isn't. (LIEferung, RECHnung)"
+   },
+   {
+    "de": "Sie haben recht, das ist unser Fehler.",
+    "en": "You're right, that's our mistake. (UNser)"
+   },
+   {
+    "de": "Wir liefern die Stühle am Freitag.",
+    "en": "We'll deliver the chairs on Friday. (rhythm: LIEfern, STÜHle, FREItag)"
+   },
+   {
+    "de": "Können Sie mich bitte mit Herrn Kaya verbinden?",
+    "en": "Could you please put me through to Mr Kaya? (rhythm: KÖNnen, KAya, verBINden)"
+   },
+   {
+    "de": "Heute Nachmittag bin ich im Büro.",
+    "en": "This afternoon I'm in the office. (rhythm: NACHmittag, BüRO)"
+   },
+   {
+    "de": "Nicht heute, sondern morgen.",
+    "en": "Not today, but tomorrow. (HEUte, MORgen)"
+   },
+   {
+    "de": "Das habe ich nicht gesagt.",
+    "en": "I didn't say that. (DAS, or NICHT: try both)"
+   }
+  ]
+ },
+ "speak": {
+  "title": "Reklamation bei der Druckerei",
+  "setting_en": "You work for a small company. You ordered 500 printed brochures for a trade fair next Wednesday. They arrived today, but your company's phone number is printed wrongly and 100 brochures are missing. Call the print shop and find a solution.",
+  "role": "Frau Hoffmann, about 45, customer service at Druckerei Lehmann. Professional and friendly (uses 'Sie'), first a bit defensive ('Die Druckdatei kam aber von Ihnen …'), then helpful. Her first offer is a reprint in ten days, which is too late, so the learner must negotiate. Speaks clear, formal B1 German, uses lassen ('Ich lasse das prüfen') and Futur for guesses ('Das wird wohl ein Fehler in der Datei sein'). Once the problem is solved, she is happy to chat for a moment.",
+  "goals": [
+   "Give your name and company",
+   "Say why you are calling (Ich rufe wegen … an)",
+   "Describe both problems (Leider gibt es zwei Probleme: …)",
+   "Guess what went wrong (Das wird wohl … sein)",
+   "Turn down her first offer with a reason (zu spät, weil …)",
+   "Ask for delivery by a date (Könnten Sie … bis … liefern lassen?)",
+   "Confirm what happens next (Wir brauchen also nur noch …)",
+   "Make a little small talk (the weather, the trade fair)"
+  ],
+  "opener": "Druckerei Lehmann, Hoffmann am Apparat. Guten Tag! Was kann ich für Sie tun?",
+  "useful": [
+   "Guten Tag, mein Name ist … von der Firma …",
+   "Ich rufe wegen unserer Bestellung vom … an.",
+   "Leider gibt es zwei Probleme: …",
+   "Das wird wohl ein Fehler bei … sein.",
+   "Das ist leider zu spät, weil …",
+   "Könnten Sie die Broschüren bis … liefern lassen?",
+   "Wir brauchen also nur noch …",
+   "Vielen Dank für Ihre Hilfe. Auf Wiederhören!",
+   "Übrigens, wie ist das Wetter bei Ihnen?"
+  ],
+  "lines": [
+   {
+    "de": "Guten Tag, mein Name ist Anna Weber von der Firma Neumann.",
+    "en": "Hello, my name is Anna Weber, from the Neumann company.",
+    "frame": "Guten Tag, mein Name ist … von der Firma …"
+   },
+   {
+    "de": "Ich rufe wegen unserer Bestellung vom letzten Montag an.",
+    "en": "I'm calling about our order from last Monday.",
+    "frame": "Ich rufe wegen unserer Bestellung vom … an."
+   },
+   {
+    "de": "Leider gibt es zwei Probleme mit der Lieferung.",
+    "en": "Unfortunately there are two problems with the delivery."
+   },
+   {
+    "de": "Das wird wohl ein Fehler beim Drucken sein.",
+    "en": "That'll probably be a mistake in the printing."
+   },
+   {
+    "de": "Das ist leider zu spät, weil die Messe schon am Mittwoch ist.",
+    "en": "I'm afraid that's too late, because the trade fair is already on Wednesday.",
+    "frame": "Das ist leider zu spät, weil …"
+   },
+   {
+    "de": "Könnten Sie die Broschüren bis Dienstag liefern lassen?",
+    "en": "Could you have the brochures delivered by Tuesday?",
+    "frame": "Könnten Sie die Broschüren bis … liefern lassen?"
+   },
+   {
+    "de": "Wir brauchen also nur noch Ihre Bestätigung per E-Mail.",
+    "en": "So all we need now is your confirmation by e-mail."
+   },
+   {
+    "de": "Vielen Dank für Ihre Hilfe.",
+    "en": "Thank you very much for your help."
+   },
+   {
+    "de": "Auf Wiederhören!",
+    "en": "Goodbye. (on the phone)"
+   },
+   {
+    "de": "Übrigens, wie ist das Wetter bei Ihnen?",
+    "en": "By the way, what's the weather like where you are?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "This task has two parts. Part 1: You ordered a new office printer from an online shop. It arrived two weeks late, and it doesn't work properly. Write a formal e-mail of complaint to the customer service team (about 80 words). Part 2 (as in Goethe B1 Schreiben, Aufgabe 3): You can't come to Friday's meeting with your manager, Frau Lang. Write her a short e-mail (about 40 words): apologise politely and say why you can't come. Don't forget the salutation and the closing.",
+  "task_de": "Diese Aufgabe hat zwei Teile. Teil 1: Sie haben bei einem Online-Shop einen Drucker für Ihr Büro bestellt. Er kam zwei Wochen zu spät und funktioniert nicht richtig. Schreiben Sie eine formelle E-Mail an den Kundenservice (ca. 80 Wörter). Teil 2: Sie können am Freitag nicht zu der Besprechung mit Ihrer Chefin, Frau Lang, kommen. Schreiben Sie ihr eine kurze E-Mail (ca. 40 Wörter): Entschuldigen Sie sich höflich und erklären Sie, warum Sie nicht kommen können. Vergessen Sie nicht die Anrede und den Gruß am Schluss.",
+  "points": [
+   "Teil 1: Was Sie wann bestellt haben (Bestellnummer)",
+   "Teil 1: Welche Probleme es gibt",
+   "Teil 1: Was Sie jetzt erwarten (Reparatur, Umtausch oder Geld zurück)",
+   "Teil 1: Bis wann Sie eine Antwort brauchen",
+   "Teil 2: Höfliche Entschuldigung",
+   "Teil 2: Warum Sie nicht kommen können",
+   "Teil 2: Anrede und Gruß am Schluss"
+  ],
+  "min_words": 120
+ },
+ "real": [
+  {
+   "title": "20 Useful Sentences For Making Phone Calls In German | Super Easy German (157)",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=96wZCup1-Ws",
+   "minutes": 8,
+   "task": "Watch and copy the phrases for putting through, taking a message and calling back (Ich verbinde Sie, Kann ich etwas ausrichten?). Practice saying each one aloud."
+  },
+  {
+   "title": "Making Phone Calls in Slow German | Easy German Live",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=ftLlGV4tGVc",
+   "minutes": 25,
+   "task": "Watch the first 25 minutes with German subtitles; follow the role-play calls and note how callers leave messages. Then role-play a business call yourself and use lassen once (Ich lasse ihn zurückrufen)."
+  }
+ ]
+}

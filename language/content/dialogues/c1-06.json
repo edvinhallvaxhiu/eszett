@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "c1-06",
+ "title": "Seminarvortrag: Was kann der Placeboeffekt?",
+ "setting_en": "A master's seminar in health sciences at a German university. You give a short presentation (about 3 minutes) on the placebo effect: what it is, what research has shown (e.g. placebos that work even when patients know they're placebos, the nocebo effect), and what it means for alternative medicine. Then the professor questions you critically. Use what you know; where you're not sure of a finding, say so with the language of assumption and distance.",
+ "role": "Prof. Dr. Martin Albrecht, 58, pharmacologist, chairs the seminar. Precise, dry humour, sceptical of sweeping claims; uses 'Sie'. Speaks at full native academic complexity: long, nominal sentences, technical terms (Doppelblindstudie, Kontrollgruppe, Effektstärke, Korrelation vs. Kausalität), subjunctive and hedging. After the learner's presentation he asks 3-5 probing questions: Where does that finding come from? Is it causal or only correlational? Doesn't that argument justify paying for homeopathy? He pushes back if the learner states claims as facts, and acknowledges good answers. Does not simplify his German unless explicitly asked.",
+ "opener": "Gut, dann sind wir vollzählig. Sie haben sich ja das Thema Placeboeffekt ausgesucht – ein ausgesprochen dankbares, aber, wie ich aus Erfahrung weiß, auch ein tückisches Thema, weil sich Befunde und Wunschdenken dabei gern vermischen. Sie haben etwa drei Minuten; danach habe ich, wie Sie sich denken können, ein paar Rückfragen. Bitte schön, Sie haben das Wort.",
+ "beats": [
+  {
+   "partner": "Welcomes everyone, calls the topic rewarding but tricky, and gives the learner the floor.",
+   "task": "Thank him and outline the structure of your talk.",
+   "guide": "Thank you. In my short talk I'd first like to clarify the term, then present the research and finally take a position.",
+   "model": "Vielen Dank. In meinem Kurzvortrag möchte ich zunächst den Begriff klären, anschließend die Studienlage vorstellen und abschließend Stellung nehmen."
+  },
+  {
+   "partner": "Nods, makes a note and waits for them to begin.",
+   "task": "Define the placebo effect with 'Unter … versteht man'.",
+   "guide": "First, the term: the placebo effect means the effect of a treatment that contains no specific active ingredient.",
+   "model": "Zunächst zum Begriff: Unter dem Placeboeffekt versteht man die Wirkung einer Behandlung, die keinen spezifischen Wirkstoff enthält."
+  },
+  {
+   "partner": "Listens without interrupting, eyebrows slightly raised.",
+   "task": "Report a study finding with distance, using soll … haben.",
+   "guide": "Next, the research: a much-cited study is said to have shown that placebos work even when patients know they're getting a dummy pill.",
+   "model": "Anschließend zur Studienlage: Eine viel zitierte Studie soll gezeigt haben, dass Placebos sogar dann wirken, wenn die Patienten wissen, dass sie ein Scheinmedikament bekommen."
+  },
+  {
+   "partner": "Keeps listening and writes something down.",
+   "task": "Say what has actually been proven, with nachweislich.",
+   "guide": "What has actually been proven, though, is only that people feel better subjectively, for example with pain or nausea.",
+   "model": "Nachweislich belegt ist allerdings nur, dass sich das subjektive Befinden bessert, etwa bei Schmerzen oder Übelkeit."
+  },
+  {
+   "partner": "Murmurs 'Interessant' and waits for an explanation of why this happens.",
+   "task": "Offer a cautious explanation with 'Das dürfte daran liegen'.",
+   "guide": "That's probably mainly because expectations trigger the body's own processes, for good and for ill: think of the nocebo effect.",
+   "model": "Das dürfte vor allem daran liegen, dass Erwartungen körpereigene Prozesse auslösen, und zwar im Guten wie im Schlechten, Stichwort Noceboeffekt."
+  },
+  {
+   "partner": "Thanks them, then asks where exactly that study comes from and how solid it is.",
+   "task": "Admit you don't know the details; ask about the sample size.",
+   "guide": "I have to admit that I don't know the original study in detail. Do you know how big the sample was?",
+   "model": "Da muss ich einräumen, dass ich die Originalstudie nicht im Detail kenne. Wissen Sie, wie groß die Stichprobe war?"
+  },
+  {
+   "partner": "Says it had only about eighty patients, and asks if the effect is causal or merely correlational.",
+   "task": "Concede his point and distinguish correlation from causation.",
+   "guide": "You're right: here one should distinguish correlation and causation. Part of the improvement was probably due to the symptoms subsiding naturally.",
+   "model": "Da haben Sie recht: Hier sollte man Korrelation und Kausalität unterscheiden. Ein Teil der Besserung dürfte auf das natürliche Abklingen der Beschwerden zurückgegangen sein."
+  },
+  {
+   "partner": "Asks provocatively whether their argument doesn't justify health insurers paying for homeopathy.",
+   "task": "Take a position on insurers paying for homeopathy.",
+   "guide": "In my view, no. If insurers pay for homeopathy, they lend it the appearance of an effectiveness that cannot be demonstrated beyond the placebo effect.",
+   "model": "Meines Erachtens nicht. Wenn Krankenkassen Homöopathie bezahlen, verleihen sie ihr den Anschein einer Wirksamkeit, die sich über den Placeboeffekt hinaus nicht nachweisen lässt."
+  },
+  {
+   "partner": "Plays devil's advocate: if patients feel better, surely that is what counts?",
+   "task": "Concede partly and propose a better use of the money.",
+   "guide": "That may be true in individual cases. But it would make more sense to pay doctors better for talking to patients, since much of the placebo effect comes from attention.",
+   "model": "Das mag im Einzelfall zutreffen. Sinnvoller wäre es allerdings, ärztliche Gespräche besser zu vergüten, denn ein Gutteil des Placeboeffekts beruht ja auf Zuwendung."
+  },
+  {
+   "partner": "Calls that a reasonable answer and asks them to round off.",
+   "task": "Close with a short summary, using zusammenfassend.",
+   "guide": "To sum up, the placebo effect is real but limited, and it is by no means a licence for miracle cures.",
+   "model": "Zusammenfassend lässt sich festhalten, dass der Placeboeffekt zwar real, aber begrenzt ist und keinesfalls einen Freibrief für Wundermittel darstellt."
+  }
+ ]
+}

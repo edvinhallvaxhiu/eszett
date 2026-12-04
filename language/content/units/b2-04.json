@@ -1,0 +1,1127 @@
+{
+ "id": "b2-04",
+ "level": "B2",
+ "title": "Medien und Meinungsbildung",
+ "title_en": "Media and opinion-forming",
+ "can_do": [
+  "Understand demanding newspaper articles about journalism, fake news and public opinion",
+  "Read extended participial attributes quickly by finding the noun and working backwards",
+  "Convert participial attributes into relative clauses and vice versa",
+  "Give a short presentation on a media topic and answer critical follow-up questions",
+  "Write a letter to the editor responding to an article"
+ ],
+ "words": [
+  {
+   "de": "die Meinungsbildung",
+   "en": "opinion-forming",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Medien spielen bei der Meinungsbildung eine zentrale Rolle.",
+   "ex_en": "The media play a central role in forming opinions."
+  },
+  {
+   "de": "die Öffentlichkeit",
+   "en": "the public; publicity",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Der Skandal wurde erst nach Monaten der Öffentlichkeit bekannt.",
+   "ex_en": "The scandal only became known to the public months later."
+  },
+  {
+   "de": "der Journalismus",
+   "en": "journalism",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Guter Journalismus kostet Zeit und Geld.",
+   "ex_en": "Good journalism costs time and money."
+  },
+  {
+   "de": "der Journalist / die Journalistin",
+   "en": "journalist (n-Deklination: den/dem/des Journalisten)",
+   "pos": "noun",
+   "plural": "die Journalisten / die Journalistinnen",
+   "ex": "Die Journalistin hat monatelang zu dem Fall recherchiert.",
+   "ex_en": "The journalist researched the case for months."
+  },
+  {
+   "de": "die Redaktion",
+   "en": "editorial office / team",
+   "pos": "noun",
+   "plural": "die Redaktionen",
+   "ex": "Die Redaktion hat den Artikel noch einmal geprüft.",
+   "ex_en": "The editorial team checked the article again."
+  },
+  {
+   "de": "der Redakteur / die Redakteurin",
+   "en": "editor",
+   "pos": "noun",
+   "plural": "die Redakteure / die Redakteurinnen",
+   "ex": "Ein Redakteur entscheidet, welche Themen auf die Titelseite kommen.",
+   "ex_en": "An editor decides which topics go on the front page."
+  },
+  {
+   "de": "die Schlagzeile",
+   "en": "headline",
+   "pos": "noun",
+   "plural": "die Schlagzeilen",
+   "ex": "Die Schlagzeile war reißerisch, der Artikel eher sachlich.",
+   "ex_en": "The headline was sensationalist, the article rather matter-of-fact."
+  },
+  {
+   "de": "der Beitrag",
+   "en": "post, contribution; report (TV/radio)",
+   "pos": "noun",
+   "plural": "die Beiträge",
+   "ex": "Ihr Beitrag wurde über 10.000 Mal geteilt.",
+   "ex_en": "Her post was shared over 10,000 times."
+  },
+  {
+   "de": "der Kommentar",
+   "en": "comment; opinion piece",
+   "pos": "noun",
+   "plural": "die Kommentare",
+   "ex": "Unter dem Video standen Hunderte Kommentare.",
+   "ex_en": "There were hundreds of comments under the video."
+  },
+  {
+   "de": "die Berichterstattung",
+   "en": "reporting, coverage",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Die Berichterstattung über den Prozess war sehr einseitig.",
+   "ex_en": "The coverage of the trial was very one-sided."
+  },
+  {
+   "de": "die Quelle",
+   "en": "source",
+   "pos": "noun",
+   "plural": "die Quellen",
+   "ex": "Seriöse Medien nennen ihre Quellen.",
+   "ex_en": "Reputable media name their sources."
+  },
+  {
+   "de": "die Falschmeldung",
+   "en": "false report, fake news",
+   "pos": "noun",
+   "plural": "die Falschmeldungen",
+   "ex": "Falschmeldungen verbreiten sich oft schneller als die Wahrheit.",
+   "ex_en": "False reports often spread faster than the truth."
+  },
+  {
+   "de": "die Desinformation",
+   "en": "disinformation",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Gezielte Desinformation soll Wahlen beeinflussen.",
+   "ex_en": "Targeted disinformation is meant to influence elections."
+  },
+  {
+   "de": "das Gerücht",
+   "en": "rumour",
+   "pos": "noun",
+   "plural": "die Gerüchte",
+   "ex": "An dem Gerücht ist nichts dran.",
+   "ex_en": "There's nothing in the rumour."
+  },
+  {
+   "de": "die Glaubwürdigkeit",
+   "en": "credibility",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Ein einziger Fehler kann die Glaubwürdigkeit einer Zeitung beschädigen.",
+   "ex_en": "A single mistake can damage a newspaper's credibility."
+  },
+  {
+   "de": "die Pressefreiheit",
+   "en": "freedom of the press",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Die Pressefreiheit ist im Grundgesetz garantiert.",
+   "ex_en": "Freedom of the press is guaranteed in the Basic Law."
+  },
+  {
+   "de": "die Meinungsfreiheit",
+   "en": "freedom of expression",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Meinungsfreiheit bedeutet nicht, dass man alles sagen darf.",
+   "ex_en": "Freedom of expression doesn't mean you can say anything."
+  },
+  {
+   "de": "die Zensur",
+   "en": "censorship",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "In vielen Ländern gibt es eine strenge Zensur.",
+   "ex_en": "There's strict censorship in many countries."
+  },
+  {
+   "de": "der Faktencheck",
+   "en": "fact check",
+   "pos": "noun",
+   "plural": "die Faktenchecks",
+   "ex": "Der Faktencheck hat die Behauptung klar widerlegt.",
+   "ex_en": "The fact check clearly refuted the claim."
+  },
+  {
+   "de": "die Filterblase",
+   "en": "filter bubble",
+   "pos": "noun",
+   "plural": "die Filterblasen",
+   "ex": "In der eigenen Filterblase hört man nur Meinungen, die man schon teilt.",
+   "ex_en": "In your own filter bubble you only hear opinions you already share."
+  },
+  {
+   "de": "das Leitmedium",
+   "en": "leading / agenda-setting medium",
+   "pos": "noun",
+   "plural": "die Leitmedien",
+   "ex": "Das Fernsehen war lange das wichtigste Leitmedium.",
+   "ex_en": "For a long time television was the most important leading medium."
+  },
+  {
+   "de": "der Rundfunk",
+   "en": "broadcasting (radio and TV)",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Der öffentlich-rechtliche Rundfunk wird über einen Beitrag finanziert.",
+   "ex_en": "Public broadcasting is financed by a licence fee."
+  },
+  {
+   "de": "der Zuschauer / die Zuschauerin",
+   "en": "viewer, spectator",
+   "pos": "noun",
+   "plural": "die Zuschauer / die Zuschauerinnen",
+   "ex": "Die Sendung hatte über fünf Millionen Zuschauer.",
+   "ex_en": "The programme had over five million viewers."
+  },
+  {
+   "de": "die Reichweite",
+   "en": "reach (audience size); range",
+   "pos": "noun",
+   "plural": "die Reichweiten",
+   "ex": "Influencer haben oft eine größere Reichweite als Zeitungen.",
+   "ex_en": "Influencers often have a bigger reach than newspapers."
+  },
+  {
+   "de": "der Hasskommentar",
+   "en": "hate comment",
+   "pos": "noun",
+   "plural": "die Hasskommentare",
+   "ex": "Die Plattform löscht Hasskommentare oft zu spät.",
+   "ex_en": "The platform often deletes hate comments too late."
+  },
+  {
+   "de": "die Manipulation",
+   "en": "manipulation",
+   "pos": "noun",
+   "plural": "die Manipulationen",
+   "ex": "Bilder lassen sich heute leicht manipulieren – Manipulationen sind kaum zu erkennen.",
+   "ex_en": "Images are easy to manipulate today – manipulations are hard to spot."
+  },
+  {
+   "de": "das Vertrauen",
+   "en": "trust",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Das Vertrauen in die Medien ist in den letzten Jahren gesunken.",
+   "ex_en": "Trust in the media has fallen in recent years."
+  },
+  {
+   "de": "die Medienkompetenz",
+   "en": "media literacy",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Medienkompetenz sollte schon in der Grundschule ein Thema sein.",
+   "ex_en": "Media literacy should be a topic as early as primary school."
+  },
+  {
+   "de": "die Behauptung",
+   "en": "claim, assertion",
+   "pos": "noun",
+   "plural": "die Behauptungen",
+   "ex": "Für diese Behauptung gibt es keine Belege.",
+   "ex_en": "There's no evidence for this claim."
+  },
+  {
+   "de": "recherchieren",
+   "en": "to research (journalistically), investigate",
+   "pos": "verb",
+   "forms": "recherchiert, recherchierte, hat recherchiert",
+   "ex": "Sie hat drei Monate für die Reportage recherchiert.",
+   "ex_en": "She researched the feature for three months."
+  },
+  {
+   "de": "veröffentlichen",
+   "en": "to publish",
+   "pos": "verb",
+   "forms": "veröffentlicht, veröffentlichte, hat veröffentlicht",
+   "ex": "Die Zeitung hat die Dokumente gestern veröffentlicht.",
+   "ex_en": "The newspaper published the documents yesterday."
+  },
+  {
+   "de": "verbreiten",
+   "en": "to spread, disseminate",
+   "pos": "verb",
+   "forms": "verbreitet, verbreitete, hat verbreitet",
+   "ex": "Wer Falschmeldungen verbreitet, macht sich mitschuldig.",
+   "ex_en": "Anyone who spreads fake news shares the blame."
+  },
+  {
+   "de": "sich verbreiten",
+   "en": "to spread (by itself)",
+   "pos": "verb",
+   "forms": "verbreitet sich, verbreitete sich, hat sich verbreitet",
+   "ex": "Das Video hat sich rasend schnell verbreitet.",
+   "ex_en": "The video spread incredibly fast."
+  },
+  {
+   "de": "entlarven",
+   "en": "to expose, unmask",
+   "pos": "verb",
+   "forms": "entlarvt, entlarvte, hat entlarvt",
+   "ex": "Das Team hat das Foto als Fälschung entlarvt.",
+   "ex_en": "The team exposed the photo as a fake."
+  },
+  {
+   "de": "beeinflussen",
+   "en": "to influence",
+   "pos": "verb",
+   "forms": "beeinflusst, beeinflusste, hat beeinflusst",
+   "ex": "Lassen Sie sich nicht von reißerischen Schlagzeilen beeinflussen.",
+   "ex_en": "Don't let yourself be influenced by sensationalist headlines."
+  },
+  {
+   "de": "manipulieren",
+   "en": "to manipulate",
+   "pos": "verb",
+   "forms": "manipuliert, manipulierte, hat manipuliert",
+   "ex": "Das Bild wurde nachträglich manipuliert.",
+   "ex_en": "The picture was manipulated afterwards."
+  },
+  {
+   "de": "misstrauen + Dat.",
+   "en": "to mistrust, distrust",
+   "pos": "verb",
+   "forms": "misstraut, misstraute, hat misstraut",
+   "ex": "Viele Menschen misstrauen den etablierten Medien.",
+   "ex_en": "Many people distrust the established media."
+  },
+  {
+   "de": "erscheinen",
+   "en": "to appear, be published",
+   "pos": "verb",
+   "forms": "erscheint, erschien, ist erschienen",
+   "ex": "Die Zeitschrift erscheint einmal im Monat.",
+   "ex_en": "The magazine comes out once a month."
+  },
+  {
+   "de": "der Leitartikel",
+   "en": "editorial, leading article",
+   "pos": "noun",
+   "ex": "Der in der Zeitung erschienene Leitartikel löste heftige Reaktionen aus.",
+   "ex_en": "The editorial published in the newspaper provoked strong reactions.",
+   "plural": "die Leitartikel"
+  },
+  {
+   "de": "zitieren",
+   "en": "to quote",
+   "pos": "verb",
+   "forms": "zitiert, zitierte, hat zitiert",
+   "ex": "Der Artikel zitiert einen anonymen Mitarbeiter.",
+   "ex_en": "The article quotes an anonymous employee."
+  },
+  {
+   "de": "hinterfragen",
+   "en": "to question, scrutinise (inseparable)",
+   "pos": "verb",
+   "forms": "hinterfragt, hinterfragte, hat hinterfragt",
+   "ex": "Man sollte jede Quelle kritisch hinterfragen.",
+   "ex_en": "You should question every source critically."
+  },
+  {
+   "de": "hereinfallen auf + Akk.",
+   "en": "to fall for; separable",
+   "pos": "verb",
+   "forms": "fällt herein, fiel herein, ist hereingefallen",
+   "ex": "Auch kluge Menschen fallen auf Falschmeldungen herein.",
+   "ex_en": "Even clever people fall for fake news."
+  },
+  {
+   "de": "glaubwürdig",
+   "en": "credible, believable",
+   "pos": "adj",
+   "ex": "Die Zeugin wirkte sehr glaubwürdig.",
+   "ex_en": "The witness seemed very credible."
+  },
+  {
+   "de": "seriös",
+   "en": "reputable, serious, trustworthy",
+   "pos": "adj",
+   "ex": "Informieren Sie sich bei seriösen Nachrichtenquellen.",
+   "ex_en": "Get your information from reputable news sources."
+  },
+  {
+   "de": "sachlich",
+   "en": "objective, matter-of-fact, factual",
+   "pos": "adj",
+   "ex": "Bitte bleiben Sie in der Diskussion sachlich.",
+   "ex_en": "Please keep the discussion objective."
+  },
+  {
+   "de": "einseitig",
+   "en": "one-sided, biased",
+   "pos": "adj",
+   "ex": "Der Bericht war mir zu einseitig.",
+   "ex_en": "The report was too one-sided for me."
+  },
+  {
+   "de": "unabhängig",
+   "en": "independent",
+   "pos": "adj",
+   "ex": "Eine Demokratie braucht unabhängige Medien.",
+   "ex_en": "A democracy needs independent media."
+  },
+  {
+   "de": "irreführend",
+   "en": "misleading",
+   "pos": "adj",
+   "ex": "Die Überschrift ist irreführend.",
+   "ex_en": "The headline is misleading."
+  },
+  {
+   "de": "reißerisch",
+   "en": "sensationalist, lurid",
+   "pos": "adj",
+   "ex": "Reißerische Überschriften sollen Klicks bringen.",
+   "ex_en": "Sensationalist headlines are meant to generate clicks."
+  },
+  {
+   "de": "Stellung nehmen zu + Dat.",
+   "en": "to comment on, give one's position on",
+   "pos": "phrase",
+   "ex": "Die Ministerin wollte zu den Vorwürfen nicht Stellung nehmen.",
+   "ex_en": "The minister didn't want to comment on the accusations."
+  },
+  {
+   "de": "sich eine Meinung bilden über + Akk.",
+   "en": "to form an opinion about",
+   "pos": "phrase",
+   "ex": "Bevor ich mir eine Meinung bilde, lese ich mehrere Quellen.",
+   "ex_en": "Before I form an opinion, I read several sources."
+  },
+  {
+   "de": "Schlagzeilen machen",
+   "en": "to make headlines",
+   "pos": "phrase",
+   "ex": "Der Fall hat bundesweit Schlagzeilen gemacht.",
+   "ex_en": "The case made headlines across the country."
+  },
+  {
+   "de": "an Glaubwürdigkeit verlieren",
+   "en": "to lose credibility",
+   "pos": "phrase",
+   "ex": "Durch den Skandal hat der Sender an Glaubwürdigkeit verloren.",
+   "ex_en": "The broadcaster lost credibility because of the scandal."
+  },
+  {
+   "de": "die öffentliche Meinung beeinflussen",
+   "en": "to influence public opinion",
+   "pos": "phrase",
+   "ex": "Bots versuchen, die öffentliche Meinung zu beeinflussen.",
+   "ex_en": "Bots try to influence public opinion."
+  },
+  {
+   "de": "Gerüchte in die Welt setzen",
+   "en": "to start rumours",
+   "pos": "phrase",
+   "ex": "Wer hat dieses Gerücht in die Welt gesetzt?",
+   "ex_en": "Who started this rumour?"
+  },
+  {
+   "de": "zu Wort kommen",
+   "en": "to get a chance to speak, be heard",
+   "pos": "phrase",
+   "ex": "In der Reportage kommen auch Betroffene zu Wort.",
+   "ex_en": "Those affected also get to speak in the report."
+  },
+  {
+   "de": "in einen falschen Zusammenhang stellen",
+   "en": "to put into a false context",
+   "pos": "phrase",
+   "ex": "Das Zitat wurde in einen falschen Zusammenhang gestellt.",
+   "ex_en": "The quote was taken out of context."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "partizipialattribute-erweitert",
+   "title": "Erweiterte Partizipialattribute",
+   "explain": "Newspapers love to pack a whole relative clause **in front of** a noun. The result is an **erweitertes Partizipialattribut** (extended participial attribute):\n\n*der Artikel, **der gestern von der Redaktion veröffentlicht wurde*** → *der **gestern von der Redaktion veröffentlichte** Artikel*\n\nEnglish can't do this beyond a word or two (\"the recently published article\"), so these phrases are one of the biggest reading hurdles at B2.\n\n**The structure**\n\n| article | extension | participle + ending | noun |\n|---|---|---|---|\n| die | ständig | wachsend**e** | Zahl |\n| der | gestern von der Redaktion | veröffentlicht**e** | Artikel |\n| ein | in den sozialen Netzwerken massenhaft | geteilt**es** | Video |\n| die | noch | zu prüfend**en** | Quellen |\n\nThe participle takes normal **adjective endings** (*der veröffentlichte Artikel, ein veröffentlichter Artikel, mit dem veröffentlichten Artikel*).\n\n**Which participle?**\n- **Partizip I** (infinitive + *-d*) = **active**, happening **at the same time**: *die steigende Zahl* = the number that is rising. *die lesenden Kinder* = the children who are reading.\n- **Partizip II** of a transitive verb = **passive**: *der veröffentlichte Artikel* = the article that was/has been published.\n- **Partizip II** of a *sein*-verb = **completed action**: *die zurückgetretene Ministerin* = the minister who has resigned; *der verspätet angekommene Zug*.\n- ***zu* + Partizip I** = **must / can be done**: *die zu prüfenden Quellen* = the sources that must be checked; *ein nicht zu unterschätzendes Risiko* = a risk that mustn't be underestimated.\n\n**How to read them (step by step)**\n1. When an article is followed by something that clearly doesn't belong to a normal noun phrase — a preposition, an adverb, *von* + agent — you're in an attribute.\n2. Jump forward to the **noun** (the first capitalised word after the participle) and the **participle** just before it.\n3. Then read the middle part as a relative clause: *die in den sozialen Netzwerken massenhaft geteilten Videos* → the videos **that were shared** massively on social networks.\n\n**Examples**\n- *Die **ständig wachsende** Zahl von Falschmeldungen beunruhigt Fachleute.* — The constantly growing number of fake reports worries experts.\n- *Der **von Millionen geteilte** Clip war gefälscht.* — The clip shared by millions was fake.\n- *Die **plötzlich berühmt gewordene** Influencerin gab ein Interview.* — The influencer who'd suddenly become famous gave an interview.\n- *Das ist ein **ernst zu nehmendes** Problem.* — That's a problem that has to be taken seriously.\n\n**Pitfalls**\n- Don't forget the adjective ending: *der veröffentlicht**e** Artikel*, *ein sorgfältig recherchiert**er** Bericht*.\n- Partizip I vs II: *die **verbreitenden** Nutzer* (users who spread something) ≠ *die **verbreiteten** Nachrichten* (news that has been spread). Ask: does the noun do the action (I) or undergo it (II)?\n- Everything that belongs to the participle goes **between** article and participle: not *~~der veröffentlichte gestern Artikel~~*.\n\n**Looking ahead:** *zu* + Partizip I is called the **Modalpartizip**. Here you only need to recognise it when reading; c1-05 teaches it properly.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "die Zahl, die stark steigt → die stark ___ Zahl",
+     "answers": [
+      "steigende"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "der Artikel, der gestern veröffentlicht wurde → der gestern ___ Artikel",
+     "answers": [
+      "veröffentlichte"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "die Nachrichten, die sich schnell verbreiten → die sich schnell ___ Nachrichten",
+     "answers": [
+      "verbreitenden"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "ein Bericht, der sorgfältig recherchiert wurde → ein sorgfältig ___ Bericht",
+     "answers": [
+      "recherchierter"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir sprachen mit der vor Kurzem ___ Chefredakteurin. (zurücktreten – sie ist zurückgetreten)",
+     "answers": [
+      "zurückgetretenen"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "In der ___ Woche erscheint das Interview. (kommen)",
+     "answers": [
+      "kommenden"
+     ],
+     "en": "The interview will appear in the coming week."
+    },
+    {
+     "type": "choice",
+     "prompt": "'the article read by millions'",
+     "options": [
+      "der von Millionen gelesene Artikel",
+      "der von Millionen lesende Artikel",
+      "der gelesene von Millionen Artikel"
+     ],
+     "answer": 0,
+     "explain": "The article is read (passive) → Partizip II *gelesen*; everything belonging to it goes between article and participle."
+    },
+    {
+     "type": "choice",
+     "prompt": "*die ständig wachsende Zahl von Falschmeldungen* – what does the participle tell you?",
+     "options": [
+      "The number keeps growing (active, ongoing).",
+      "The number has grown and is now stable.",
+      "The number has to grow."
+     ],
+     "answer": 0,
+     "explain": "Partizip I = active and simultaneous: the number *is* growing."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Die in den sozialen Medien massenhaft geteilten Videos waren gefälscht.* Which noun does the attribute belong to?",
+     "options": [
+      "Videos",
+      "Medien",
+      "sozialen"
+     ],
+     "answer": 0,
+     "explain": "*Die* … *Videos*: jump from the article to the noun after the participle *geteilten*. *in den sozialen Medien* is part of the extension."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die ___ Ergebnisse der Umfrage überraschten viele.",
+     "options": [
+      "gestern veröffentlichten",
+      "gestern veröffentlichenden",
+      "gestern veröffentlicht"
+     ],
+     "answer": 0,
+     "explain": "The results were published (passive) → Partizip II with an adjective ending: *die … veröffentlichten Ergebnisse*."
+    },
+    {
+     "type": "choice",
+     "prompt": "*ein nicht zu unterschätzendes Risiko* means:",
+     "options": [
+      "a risk that must not be underestimated",
+      "a risk that has not been underestimated",
+      "a risk that underestimates nothing"
+     ],
+     "answer": 0,
+     "explain": "*zu* + Partizip I = must / can be done (passive meaning)."
+    },
+    {
+     "type": "transform",
+     "prompt": "Participial attribute: die Zeitung, die jeden Tag erscheint",
+     "answers": [
+      "die jeden Tag erscheinende Zeitung",
+      "die täglich erscheinende Zeitung"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Participial attribute: der Kommentar, der von vielen Lesern kritisiert wurde",
+     "answers": [
+      "der von vielen Lesern kritisierte Kommentar"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Participial attribute: die Influencerin, die plötzlich berühmt geworden ist",
+     "answers": [
+      "die plötzlich berühmt gewordene Influencerin"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Redaktion",
+      "Die",
+      ".",
+      "korrekt",
+      "Fakten",
+      "sorgfältig",
+      "waren",
+      "geprüften",
+      "der",
+      "von"
+     ],
+     "answers": [
+      "Die von der Redaktion sorgfältig geprüften Fakten waren korrekt.",
+      "Die sorgfältig von der Redaktion geprüften Fakten waren korrekt."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "the rapidly growing number of podcasts",
+     "answers": [
+      "die schnell wachsende Zahl von Podcasts",
+      "die schnell wachsende Zahl der Podcasts",
+      "die rasch wachsende Zahl von Podcasts",
+      "die rasch wachsende Zahl der Podcasts",
+      "die rasant wachsende Zahl von Podcasts",
+      "die rasant wachsende Zahl der Podcasts",
+      "die schnell steigende Zahl von Podcasts",
+      "die schnell steigende Zahl der Podcasts",
+      "die rasch steigende Zahl von Podcasts",
+      "die rasch steigende Zahl der Podcasts",
+      "die rasant steigende Zahl von Podcasts",
+      "die rasant steigende Zahl der Podcasts"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Participial attribute: der Roboter, der in der Klinik eingesetzt wird",
+     "answers": [
+      "der in der Klinik eingesetzte Roboter"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Participial attribute: die Mitarbeiter, die unbefristet angestellt sind",
+     "answers": [
+      "die unbefristet angestellten Mitarbeiter"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die in vielen Firmen ___ (einführen) Großraumbüros verlängern zwar nicht den Arbeitsweg, sind aber oft unbeliebt.",
+     "answers": [
+      "eingeführten"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Der veröffentlichte gestern Artikel war voller Fehler.",
+     "answers": [
+      "Der gestern veröffentlichte Artikel war voller Fehler."
+     ],
+     "explain": "Everything that belongs to the participle goes **between** the article and the participle: *der **gestern** veröffentlichte Artikel*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die ständig ___ (wachsen) Zahl von Falschmeldungen beunruhigt viele Journalisten. Ein von Millionen ___ (teilen) Video kann die Meinungsbildung stark beeinflussen. Die von der Redaktion sorgfältig ___ (prüfen) Quellen sind deshalb besonders wichtig. Auch die plötzlich berühmt ___ (werden) Influencerin musste das lernen.",
+     "answers": [
+      "wachsende | geteiltes | geprüften | gewordene"
+     ],
+     "en": "The constantly growing number of fake reports worries many journalists. A video shared by millions can strongly influence public opinion. The sources carefully checked by the editorial team are therefore especially important. The influencer who suddenly became famous had to learn that too."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-4 sentences of a news report about a fake video that went viral and was later removed from a platform.",
+     "criteria": "Uses at least two extended participial attributes (article + extension + participle with the correct adjective ending + noun). Partizip I for what the noun is doing, Partizip II for what was done to it. 2-4 sentences.",
+     "model": "Das von Millionen geteilte Video war gefälscht. Die in den sozialen Netzwerken schnell wachsende Zahl der Kommentare zeigt, wie groß das Interesse war. Inzwischen hat die Plattform den von einem Faktencheck entlarvten Clip gelöscht."
+    }
+   ]
+  },
+  {
+   "id": "partizipialattribute-relativsaetze",
+   "title": "Partizipialattribute in Relativsätze umformen",
+   "explain": "At B2 you need to do two things with participial attributes: **unpack** them into relative clauses to understand them, and occasionally **pack** a relative clause into an attribute when you write formally. The conversion follows fixed rules.\n\n| attribute | relative clause | rule |\n|---|---|---|\n| die **steigenden** Preise | die Preise, die **steigen** | Partizip I → active, same tense as the main clause |\n| der gestern **veröffentlichte** Artikel | der Artikel, der gestern veröffentlicht **wurde** | Partizip II (transitive) → passive |\n| die **zurückgetretene** Ministerin | die Ministerin, die zurückgetreten **ist** | Partizip II (*sein*-verb) → Perfekt / Plusquamperfekt active |\n| die **zu prüfenden** Quellen | die Quellen, die geprüft werden **müssen** | *zu* + Partizip I → modal + passive (or *sein + zu*) |\n\n**Step by step: attribute → relative clause**\n1. Find the noun and put it first: *die … Quellen* → *die Quellen*.\n2. Choose the relative pronoun: gender and number from the noun, case from its role in the relative clause — usually **nominative**: *die Quellen, **die** …*\n3. Copy the extension in the same order: *…, die **noch** …*\n4. Turn the participle into a finite verb at the end, using the rules in the table: *…, die noch geprüft werden **müssen**.*\n\n**Tense.** Match the main clause. *Die **steigenden** Preise ärgerten viele* → *Die Preise, die **stiegen**, ärgerten viele.* For Partizip II, *wurde* or *worden war/ist* are both common: *Die von Experten entlarvte Meldung …* → *Die Meldung, die von Experten entlarvt **worden war** / entlarvt **wurde**, …*\n\n**Relative clause → attribute** works backwards: delete the relative pronoun, turn the verb into a participle with an adjective ending, and put everything in front of the noun: *das Video, das von Millionen gesehen wurde* → *das **von Millionen gesehene** Video*.\n\n**Examples**\n- *die **immer mehr Menschen erreichenden** Podcasts* = *die Podcasts, **die immer mehr Menschen erreichen*** — the podcasts that reach more and more people.\n- *der **von der Redakteurin gelöschte** Kommentar* = *der Kommentar, **der von der Redakteurin gelöscht wurde*** — or active: *der Kommentar, **den die Redakteurin gelöscht hat***.\n- *ein **nicht zu übersehender** Fehler* = *ein Fehler, **der nicht zu übersehen ist*** — a mistake you can't miss.\n\n**Pitfalls**\n- Partizip II isn't always passive: with *sein*-verbs it's active. *die angekommenen Reporter* = the reporters who **have arrived**, not *~~who were arrived~~*.\n- In the active version of a passive attribute, the agent becomes the subject and the relative pronoun is **accusative**: *der Kommentar, **den** die Redakteurin gelöscht hat*.\n- In writing, don't overdo it: one extended attribute per sentence is elegant, three are bureaucratic.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "die steigenden Preise → die Preise, die ___",
+     "answers": [
+      "steigen"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "der gestern veröffentlichte Artikel → der Artikel, der gestern veröffentlicht ___",
+     "answers": [
+      "wurde",
+      "worden ist",
+      "worden war"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "die zurückgetretene Ministerin → die Ministerin, die zurückgetreten ___",
+     "answers": [
+      "ist",
+      "war"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "die zu prüfenden Quellen → die Quellen, die geprüft werden ___",
+     "answers": [
+      "müssen"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "das von Millionen gesehene Video → das Video, ___ von Millionen gesehen wurde",
+     "answers": [
+      "das"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "die von der Redakteurin gelöschten Kommentare → die Kommentare, ___ die Redakteurin gelöscht hat",
+     "answers": [
+      "die"
+     ],
+     "hint": "Active version: the editor is the subject, so the relative pronoun is accusative."
+    },
+    {
+     "type": "choice",
+     "prompt": "*der zu erwartende Protest* =",
+     "options": [
+      "der Protest, den man erwarten muss / kann",
+      "der Protest, der erwartet hat",
+      "der Protest, der schon stattgefunden hat"
+     ],
+     "answer": 0,
+     "explain": "*zu* + Partizip I = something that must or can be done: a protest that is to be expected."
+    },
+    {
+     "type": "choice",
+     "prompt": "*die angekommenen Reporter* =",
+     "options": [
+      "die Reporter, die angekommen sind",
+      "die Reporter, die angekommen werden",
+      "die Reporter, die ankommen werden"
+     ],
+     "answer": 0,
+     "explain": "*ankommen* forms its Perfekt with *sein*, so the Partizip II is active and completed."
+    },
+    {
+     "type": "choice",
+     "prompt": "*die immer mehr Menschen erreichenden Podcasts* =",
+     "options": [
+      "die Podcasts, die immer mehr Menschen erreichen",
+      "die Podcasts, die von immer mehr Menschen erreicht werden",
+      "die Podcasts, die immer mehr Menschen erreicht haben"
+     ],
+     "answer": 0,
+     "explain": "Partizip I = active and simultaneous: the podcasts reach more and more people."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Die steigenden Preise ärgerten viele Leser.* → Die Preise, die ___, ärgerten viele Leser.",
+     "options": [
+      "stiegen",
+      "steigen werden",
+      "gestiegen werden"
+     ],
+     "answer": 0,
+     "explain": "Partizip I takes the tense of the main clause: *ärgerten* is Präteritum, so *stiegen*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Relative clause: die viel diskutierte Studie",
+     "answers": [
+      "die Studie, die viel diskutiert wird",
+      "die Studie, die viel diskutiert wurde",
+      "die Studie, die viel diskutiert worden ist"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Relative clause: Die von Experten entlarvte Falschmeldung verbreitete sich trotzdem weiter.",
+     "answers": [
+      "Die Falschmeldung, die von Experten entlarvt worden war, verbreitete sich trotzdem weiter.",
+      "Die Falschmeldung, die von Experten entlarvt wurde, verbreitete sich trotzdem weiter.",
+      "Die Falschmeldung, die Experten entlarvt hatten, verbreitete sich trotzdem weiter."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Relative clause: Viele Leser misstrauen den schnell wachsenden Online-Portalen.",
+     "answers": [
+      "Viele Leser misstrauen den Online-Portalen, die schnell wachsen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Relative clause: Das sind die noch zu überprüfenden Behauptungen.",
+     "answers": [
+      "Das sind die Behauptungen, die noch überprüft werden müssen.",
+      "Das sind die Behauptungen, die noch zu überprüfen sind."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Die",
+      "schnell",
+      "hatte",
+      "falsch",
+      "sich",
+      ",",
+      "Netz",
+      "rasend",
+      "war",
+      ".",
+      "im",
+      "Nachricht",
+      "verbreitet",
+      ",",
+      "die"
+     ],
+     "answers": [
+      "Die Nachricht, die sich im Netz rasend schnell verbreitet hatte, war falsch.",
+      "Die Nachricht, die sich rasend schnell im Netz verbreitet hatte, war falsch."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The study, which was published last week, is controversial.",
+     "answers": [
+      "Die Studie, die letzte Woche veröffentlicht wurde, ist umstritten.",
+      "Die Studie, die letzte Woche veröffentlicht worden ist, ist umstritten.",
+      "Die Studie, die vergangene Woche veröffentlicht wurde, ist umstritten.",
+      "Die Studie, die vergangene Woche veröffentlicht worden ist, ist umstritten.",
+      "Die letzte Woche veröffentlichte Studie ist umstritten.",
+      "Die vergangene Woche veröffentlichte Studie ist umstritten."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Relative clause: Die wegen der Überalterung dringend benötigten Pflegekräfte fehlen.",
+     "answers": [
+      "Die Pflegekräfte, die wegen der Überalterung dringend benötigt werden, fehlen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Relative clause: Das ist ein schwer abzuschätzendes Risiko.",
+     "answers": [
+      "Das ist ein Risiko, das schwer abzuschätzen ist.",
+      "Das ist ein Risiko, das schwer abgeschätzt werden kann."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Relative clause: Die aus Solidarität gespendeten Kleider wurden schnell verteilt.",
+     "answers": [
+      "Die Kleider, die aus Solidarität gespendet wurden, wurden schnell verteilt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Relative clause: die bis heute nicht geklärte Frage der Staatsangehörigkeit",
+     "answers": [
+      "die Frage der Staatsangehörigkeit, die bis heute nicht geklärt ist",
+      "die Frage der Staatsangehörigkeit, die bis heute nicht geklärt wurde"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Der Kommentar, der die Redakteurin gelöscht hat, war beleidigend.",
+     "answers": [
+      "Der Kommentar, den die Redakteurin gelöscht hat, war beleidigend.",
+      "Der Kommentar, der von der Redakteurin gelöscht wurde, war beleidigend.",
+      "Der Kommentar, der von der Redakteurin gelöscht worden ist, war beleidigend.",
+      "Der von der Redakteurin gelöschte Kommentar war beleidigend."
+     ],
+     "explain": "In the active version the editor is the subject, so the comment is the object and the relative pronoun is **accusative**: *den*. Or stay passive: *der von der Redakteurin gelöscht wurde*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Viele Nutzer glauben Meldungen, die millionenfach geteilt ___. Die Quellen, die noch geprüft werden ___, liegen in der Redaktion. Die Reporterin, die gestern aus Berlin angekommen ___, schreibt darüber einen Bericht. Der Artikel, ___ sie schreibt, soll morgen erscheinen.",
+     "answers": [
+      "werden | müssen | ist | den",
+      "wurden | müssen | ist | den",
+      "worden sind | müssen | ist | den"
+     ],
+     "en": "Many users believe reports that are shared millions of times. The sources that still have to be checked are at the editorial office. The reporter who arrived from Berlin yesterday is writing a report about it. The article she is writing is due to appear tomorrow."
+    },
+    {
+     "type": "free",
+     "prompt": "Explain this headline to a friend in 2-4 plain sentences, using relative clauses: *Die gestern von der Redaktion zurückgezogene Meldung über den plötzlich zurückgetretenen Minister enthielt mehrere nicht zu übersehende Fehler.*",
+     "criteria": "Turns the participial attributes into at least two correct relative clauses, with the right pronoun case and the finite verb last. Keeps the meaning: the report was withdrawn yesterday, the minister has resigned, the mistakes couldn't be missed. 2-4 sentences.",
+     "model": "Die Meldung, die gestern von der Redaktion zurückgezogen wurde, handelte von einem Minister, der plötzlich zurückgetreten ist. Sie enthielt mehrere Fehler, die nicht zu übersehen waren."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Jagd auf Falschmeldungen: Ein Tag im Faktencheck-Team",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Es ist kurz nach neun Uhr, als auf Lena Schusters Bildschirm das erste verdächtige Video erscheint.",
+    "en": "It's just after nine o'clock when the first suspicious video appears on Lena Schuster's screen."
+   },
+   {
+    "de": "Die 31-jährige Journalistin arbeitet im Faktencheck-Team einer großen Nachrichtenagentur in Hamburg.",
+    "en": "The 31-year-old journalist works on the fact-checking team of a big news agency in Hamburg."
+   },
+   {
+    "de": "Ihre Aufgabe: die täglich in den sozialen Netzwerken kursierenden Behauptungen zu überprüfen – und Falschmeldungen zu entlarven, bevor sie zu viel Schaden anrichten.",
+    "en": "Her job: to check the claims circulating on social networks every day – and to expose fake news before it does too much damage."
+   },
+   {
+    "de": "Das Video an diesem Morgen zeigt angeblich randalierende Fußballfans in einer deutschen Innenstadt.",
+    "en": "This morning's video supposedly shows rioting football fans in a German city centre."
+   },
+   {
+    "de": "Innerhalb weniger Stunden wurde der mit einer reißerischen Überschrift versehene Clip über 200.000 Mal geteilt.",
+    "en": "Within a few hours the clip, which came with a sensationalist headline, had been shared over 200,000 times."
+   },
+   {
+    "de": "Schuster braucht nur zwanzig Minuten, um die Wahrheit herauszufinden: Die Aufnahmen stammen aus einem anderen Land und sind mehr als fünf Jahre alt.",
+    "en": "Schuster needs only twenty minutes to find out the truth: the footage is from another country and more than five years old."
+   },
+   {
+    "de": "„Das ist ein typischer Fall“, erklärt sie. „Echtes Material wird in einen falschen Zusammenhang gestellt. Das ist viel schwerer zu erkennen als ein komplett gefälschtes Bild.“",
+    "en": "'That's a typical case,' she explains. 'Real material is put into a false context. That's much harder to spot than a completely faked picture.'"
+   },
+   {
+    "de": "Für ihre Recherche nutzt sie eine Mischung aus moderner Technik und klassischem Handwerk.",
+    "en": "For her research she uses a mixture of modern technology and traditional craft."
+   },
+   {
+    "de": "Mithilfe einer umgekehrten Bildersuche lässt sich oft herausfinden, wann und wo ein Foto zum ersten Mal im Netz aufgetaucht ist.",
+    "en": "With a reverse image search you can often find out when and where a photo first appeared online."
+   },
+   {
+    "de": "Genauso wichtig sind aber Telefonate mit Polizei, Behörden und Augenzeugen. „Am Ende zählt immer die Quelle“, sagt Schuster.",
+    "en": "But phone calls with the police, authorities and eyewitnesses are just as important. 'In the end, it's always the source that counts,' says Schuster."
+   },
+   {
+    "de": "Die Zahl der zu überprüfenden Inhalte wächst stetig.",
+    "en": "The amount of content that needs checking is growing steadily."
+   },
+   {
+    "de": "Seit es frei zugängliche KI-Programme gibt, die täuschend echt wirkende Bilder und Stimmen erzeugen, hat sich die Arbeit des Teams grundlegend verändert.",
+    "en": "Since freely available AI programs have existed that generate deceptively real-looking images and voices, the team's work has changed fundamentally."
+   },
+   {
+    "de": "Ein von einer KI erzeugtes Foto des Papstes in einer weißen Daunenjacke ging 2023 um die Welt – und viele Menschen hielten es für echt.",
+    "en": "An AI-generated photo of the Pope in a white puffer jacket went around the world in 2023 – and many people thought it was real."
+   },
+   {
+    "de": "Medienwissenschaftler sehen darin eine ernst zu nehmende Gefahr für die Demokratie.",
+    "en": "Media researchers see this as a danger to democracy that must be taken seriously."
+   },
+   {
+    "de": "Wer sich nur noch in seiner eigenen Filterblase informiert, verliert den Kontakt zu anderen Perspektiven, und das Vertrauen in seriöse Medien sinkt.",
+    "en": "Anyone who only gets their information inside their own filter bubble loses contact with other perspectives, and trust in reputable media falls."
+   },
+   {
+    "de": "Studien deuten außerdem darauf hin, dass gerade junge Menschen die in sozialen Netzwerken verbreiteten Inhalte häufiger nutzen als klassische Nachrichtenquellen.",
+    "en": "Studies also suggest that young people in particular use content spread on social networks more often than traditional news sources."
+   },
+   {
+    "de": "Besonders schnell verbreiten sich Inhalte, die bestehende Vorurteile bestätigen: Ein Beitrag über angebliche Diskriminierung bei der Einbürgerung erreichte kürzlich Hunderttausende, obwohl die darin genannten Zahlen frei erfunden waren.",
+    "en": "Content that confirms existing prejudices spreads particularly fast: a post about alleged discrimination in naturalisation recently reached hundreds of thousands, although the figures it gave were entirely made up."
+   },
+   {
+    "de": "Faktenchecks allein können das Problem deshalb nicht lösen, betont Schuster. Viel wichtiger sei Medienkompetenz: die Fähigkeit, Quellen kritisch zu hinterfragen, bevor man etwas weiterleitet.",
+    "en": "Fact checks alone can't solve the problem, Schuster stresses. Media literacy is much more important, she says: the ability to question sources critically before you forward anything."
+   },
+   {
+    "de": "Ihr Rat ist simpel: „Wenn eine Nachricht einen sehr wütend oder sehr ängstlich macht, sollte man kurz innehalten. Genau das ist nämlich das Ziel vieler Falschmeldungen.“",
+    "en": "Her advice is simple: 'If a news item makes you very angry or very scared, you should pause for a moment. Because that's exactly what a lot of fake news is aiming for.'"
+   },
+   {
+    "de": "Um 18 Uhr veröffentlicht das Team seinen Faktencheck zum Fußball-Video.",
+    "en": "At 6 pm the team publishes its fact check on the football video."
+   },
+   {
+    "de": "Er wird knapp 3000 Mal geteilt – ein Bruchteil der Reichweite, die die Falschmeldung erreicht hatte.",
+    "en": "It's shared just under 3,000 times – a fraction of the reach the fake report had achieved."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was ist Lena Schusters Aufgabe?",
+    "options": [
+     "Videos für soziale Netzwerke zu produzieren",
+     "Behauptungen aus sozialen Netzwerken zu überprüfen",
+     "Hasskommentare zu löschen"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was war das Problem mit dem Fußball-Video?",
+    "options": [
+     "Es war von einer KI erzeugt.",
+     "Es war echt, stammte aber aus einem anderen Land und war alt.",
+     "Es zeigte gar keine Fußballfans."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Mithilfe einer umgekehrten ___ kann man herausfinden, wann ein Foto zum ersten Mal im Netz aufgetaucht ist.",
+    "answers": [
+     "Bildersuche"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Was bedeutet „die Zahl der zu überprüfenden Inhalte“?",
+    "options": [
+     "die Zahl der Inhalte, die überprüft werden müssen",
+     "die Zahl der Inhalte, die schon überprüft wurden",
+     "die Zahl der Inhalte, die andere überprüfen"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ist laut Schuster wichtiger als Faktenchecks?",
+    "options": [
+     "Medienkompetenz",
+     "strengere Gesetze",
+     "mehr Journalistinnen und Journalisten"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was zeigt das Ende des Textes?",
+    "options": [
+     "Der Faktencheck erreicht viel weniger Menschen als die Falschmeldung.",
+     "Der Faktencheck wird öfter geteilt als das Video.",
+     "Das Video wurde von der Plattform gelöscht."
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "speak": {
+  "title": "Kurzvortrag: Sollen Plattformen für Falschmeldungen haften?",
+  "setting_en": "In a university seminar on media, you give a short presentation (about 3 minutes) on the question 'Should social media platforms be legally liable for fake news on their sites?' Then the seminar leader asks you critical follow-up questions.",
+  "role": "Dr. Martin Vogel, 61, media studies lecturer in Mainz. Courteous, academic, uses 'Sie'. First invites the learner to present and listens without interrupting (only short encouragement). Then asks two or three probing follow-up questions (e.g. about freedom of expression, who decides what is false, practical enforcement). Speaks precise B2-level German with participial attributes and Nominalstil ('die von Ihnen genannten Beispiele', 'die zu klärende Frage').",
+  "goals": [
+   "Introduce your topic (In meinem Vortrag geht es um …)",
+   "Say how your presentation is structured",
+   "Give two arguments for liability",
+   "Give two arguments against liability",
+   "Give an example (e.g. a fake video or a rumour)",
+   "State your own opinion with a reason",
+   "Answer a follow-up question from Dr. Vogel with a reason"
+  ],
+  "opener": "Guten Tag! Schön, dass Sie heute den Anfang machen. Ihr Thema ist die viel diskutierte Frage, ob Plattformen für die dort verbreiteten Falschmeldungen haften sollten. Sie haben etwa drei Minuten – bitte, fangen Sie an.",
+  "useful": [
+   "In meinem Vortrag geht es um die Frage, ob …",
+   "Zunächst möchte ich …, danach …, und zum Schluss …",
+   "Ein häufig genanntes Argument dafür ist, dass …",
+   "Kritiker wenden jedoch ein, dass …",
+   "Ein gutes Beispiel dafür ist das 2023 um die Welt gegangene KI-Foto des Papstes.",
+   "Meiner Ansicht nach überwiegen die Vorteile / Nachteile, weil …",
+   "Das ist eine berechtigte Frage. Ich würde sagen, …"
+  ],
+  "lines": [
+   {
+    "de": "In meinem Vortrag geht es um die Frage, ob Plattformen für Falschmeldungen haften sollten.",
+    "en": "My presentation is about whether platforms should be liable for fake news."
+   },
+   {
+    "de": "Zunächst möchte ich die Vorteile nennen, danach die Nachteile, und zum Schluss meine eigene Meinung.",
+    "en": "First I'd like to set out the advantages, then the disadvantages, and finally my own opinion.",
+    "frame": "Zunächst möchte ich …, danach …, und zum Schluss …"
+   },
+   {
+    "de": "Ein häufig genanntes Argument dafür ist, dass sich Falschmeldungen im Netz rasend schnell verbreiten.",
+    "en": "One argument often made in favour is that fake news spreads extremely fast online."
+   },
+   {
+    "de": "Kritiker wenden jedoch ein, dass eine solche Haftung die Meinungsfreiheit einschränken könnte.",
+    "en": "Critics object, however, that such liability could restrict freedom of expression.",
+    "frame": "Kritiker wenden jedoch ein, dass …"
+   },
+   {
+    "de": "Ein gutes Beispiel dafür ist das um die Welt gegangene KI-Foto des Papstes.",
+    "en": "A good example is the AI photo of the Pope that went around the world."
+   },
+   {
+    "de": "Meiner Ansicht nach überwiegen die Vorteile, weil Plattformen dann schneller gegen Falschmeldungen vorgehen würden.",
+    "en": "In my view the advantages win out, because platforms would then act faster against fake news.",
+    "frame": "Meiner Ansicht nach überwiegen …, weil …"
+   },
+   {
+    "de": "Das ist eine berechtigte Frage. Ich würde sagen, darüber sollten unabhängige Gerichte entscheiden.",
+    "en": "That's a fair question. I'd say independent courts should decide that."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "A newspaper published an article titled 'Young people now only get their news from TikTok'. Write a letter to the editor (about 150 words).",
+  "task_de": "In einer Zeitung ist der Artikel „Junge Menschen informieren sich nur noch über TikTok“ erschienen. Schreiben Sie einen Leserbrief an die Redaktion (circa 150 Wörter).",
+  "points": [
+   "Nehmen Sie Bezug auf den Artikel und sagen Sie, warum Sie schreiben.",
+   "Beschreiben Sie, wie Sie selbst sich informieren.",
+   "Nennen Sie Gefahren von Nachrichten aus sozialen Netzwerken.",
+   "Machen Sie einen Vorschlag, wie man die Medienkompetenz junger Menschen stärken kann."
+  ],
+  "min_words": 150
+ },
+ "real": [
+  {
+   "title": "Autorin: KI",
+   "source": "DW Top-Thema mit Vokabeln",
+   "kind": "article",
+   "url": "https://learngerman.dw.com/de/autorin-ki/l-79650792",
+   "minutes": 20,
+   "task": "Read the article (and listen to the audio) about AI-written books and whether readers can tell them apart. Underline every extended participle attribute and turn two of them into relative clauses. Then do the exercises, including 'Welche Adjektive und Partizipien passen?'."
+  },
+  {
+   "title": "How Germans Get Their News | Easy German 405",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=zrPEYs-NOkU",
+   "minutes": 12,
+   "task": "Watch with German subtitles. Note which media people trust and why, plus any mention of social media or fake news. Write a short paragraph on your own news habits that uses at least one Partizipialattribut (e.g. 'die von Algorithmen ausgewählten Nachrichten')."
+  }
+ ]
+}

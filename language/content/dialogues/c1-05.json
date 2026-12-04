@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "c1-05",
+ "title": "Bürgerversammlung: Windpark im Stadtwald?",
+ "setting_en": "A public meeting in a small town in Hesse. A developer wants to build five wind turbines in the municipal beech forest; the town council supports the project, a citizens' initiative is fighting it. You are the professional mediator hired by the council, and you are strictly neutral (allparteilich). Claude plays the spokesperson of the citizens' initiative. Your job: open the meeting, summarise both positions fairly, uncover the interests behind them and work towards concrete points of agreement (e.g. a different site, compensation areas, citizens sharing in the profits).",
+ "role": "Dr. Gerhard Kessler, 61, retired forester and spokesperson of the citizens' initiative 'Gegenwind Stadtwald'. Articulate, courteous but combative; uses 'Sie'. Speaks at full native speed and complexity: long sentences, Nominalstil, idioms (das Kind mit dem Bade ausschütten, auf Kosten der Natur, etwas aufs Spiel setzen), occasional irony. Argues with biodiversity (bats, red kites, century-old beeches), soil sealing for access roads and the feeling of being steamrolled by the council. Supports the energy transition in principle and can be won over to a compromise if the learner takes his concerns seriously and makes concrete proposals; becomes sharper if the learner sounds partisan. Does not simplify his German unless explicitly asked.",
+ "opener": "Guten Abend. Ich will gleich mit offenen Karten spielen: Wir von der Bürgerinitiative sind keine Gegner der Energiewende – mitnichten. Aber dass ausgerechnet ein weit über hundert Jahre alter Buchenwald für fünf Windräder samt Zufahrtsstraßen geopfert werden soll, und zwar ohne dass man uns ernsthaft gefragt hätte, ist für uns schlicht nicht hinnehmbar. Ich bin gespannt, was Sie uns als Vermittler anzubieten haben.",
+ "beats": [
+  {
+   "partner": "Says the initiative is by no means against the energy transition, but sacrificing a century-old beech forest without consultation is unacceptable; asks what the mediator has to offer.",
+   "task": "Thank him and explain your role as a neutral mediator.",
+   "guide": "First of all, thank you for your frankness. Let me explain my role: I'm impartial, so I don't represent either side.",
+   "model": "Zunächst danke ich Ihnen für Ihre Offenheit. Lassen Sie mich meine Rolle erläutern: Ich bin allparteilich, ich vertrete also keine Seite."
+  },
+  {
+   "partner": "Remarks with some irony that the council is paying the mediator, so he'll believe in this neutrality when he sees it.",
+   "task": "Acknowledge his scepticism and suggest a ground rule.",
+   "guide": "I can understand your scepticism. I therefore suggest a ground rule: we let each other finish and stick to the issues.",
+   "model": "Ihre Skepsis kann ich nachvollziehen. Ich schlage daher eine Grundregel vor: Wir lassen einander ausreden und bleiben bei der Sache."
+  },
+  {
+   "partner": "Agrees, then sets out his concerns at length: bats and red kites, century-old beeches, soil sealing for access roads, and citizens being steamrolled by the council.",
+   "task": "Paraphrase his main concern, with 'Wenn ich Sie richtig verstehe'.",
+   "guide": "If I understand you correctly, your main concern is that a unique habitat would be irretrievably lost and that nobody involved you.",
+   "model": "Wenn ich Sie richtig verstehe, geht es Ihnen vor allem darum, dass ein einzigartiger Lebensraum unwiederbringlich verloren ginge und man Sie nicht einbezogen hat."
+  },
+  {
+   "partner": "Confirms, and asks rather sharply why the council insists on this forest of all places.",
+   "task": "Put the council's case neutrally, in reported speech.",
+   "guide": "The council argues that the forest site is the windiest in the district and that without it the town would miss its climate targets.",
+   "model": "Der Gemeinderat argumentiert, der Standort im Wald sei der windreichste im Landkreis und ohne ihn verfehle die Stadt ihre Klimaziele."
+  },
+  {
+   "partner": "Retorts ironically that climate protection at the expense of nature is hardly a climate policy worth the name.",
+   "task": "Bridge both positions and name the goal both sides share.",
+   "guide": "What I'm hearing is that both sides ultimately pursue the same goal, namely protecting the climate and nature. The only question is how.",
+   "model": "Ich höre heraus, dass beide Seiten letztlich dasselbe Ziel verfolgen, nämlich Klima und Natur zu schützen. Die Frage ist nur, wie."
+  },
+  {
+   "partner": "Concedes that in principle, but says trust is gone and the initiative won't be fobbed off with vague promises.",
+   "task": "Ask under what conditions he could agree to the project.",
+   "guide": "Then let me ask quite concretely: under what conditions could you agree to the project, at least in part?",
+   "model": "Dann frage ich ganz konkret: Unter welchen Bedingungen könnten Sie dem Projekt zustimmen, zumindest in Teilen?"
+  },
+  {
+   "partner": "Names his conditions: the old beeches stay untouched, and not a single new road is built through the forest.",
+   "task": "Question the no-roads condition diplomatically and offer an alternative.",
+   "guide": "If I may raise one objection: without access, wind turbines simply can't be built. One conceivable option, though, would be to use the existing forest tracks.",
+   "model": "Gestatten Sie mir einen Einwand: Ohne Zufahrt lassen sich Windräder schlicht nicht errichten. Denkbar wäre aber, die vorhandenen Forstwege zu nutzen."
+  },
+  {
+   "partner": "Grudgingly admits the forest tracks might do, but insists the old beeches are not negotiable.",
+   "task": "Propose a different site, with 'Wäre es für Sie denkbar, dass …?'.",
+   "guide": "Could you imagine the turbines being built on the storm-damaged spruce area at the edge of the forest instead?",
+   "model": "Wäre es für Sie denkbar, dass die Windräder stattdessen auf der vom Sturm geschädigten Fichtenfläche am Waldrand gebaut werden?"
+  },
+  {
+   "partner": "Finds the spruce site worth considering, but doubts the developer will accept a lower yield, and says the profits would leave town anyway.",
+   "task": "Concede his objection and add a proposal on sharing profits.",
+   "guide": "A legitimate objection that an independent expert should examine. Beyond that, citizens could share in the profits through an energy cooperative.",
+   "model": "Ein berechtigter Einwand, den ein unabhängiger Gutachter prüfen sollte. Darüber hinaus ließen sich die Bürger über eine Energiegenossenschaft am Gewinn beteiligen."
+  },
+  {
+   "partner": "Says he could take that to his members, provided it is put down in writing.",
+   "task": "Sum up what has been agreed, with 'Halten wir fest'.",
+   "guide": "Let's record this: an independent expert will examine the spruce area, with access via existing forest tracks, and an energy cooperative model; the results will be put down in writing.",
+   "model": "Halten wir fest: Ein unabhängiger Gutachter prüft die Fichtenfläche samt Zufahrt über vorhandene Forstwege sowie das Modell einer Energiegenossenschaft; die Ergebnisse werden schriftlich festgehalten."
+  }
+ ]
+}

@@ -1,0 +1,4377 @@
+{
+ "level": "C1",
+ "packs": [
+  {
+   "id": "c1-4-landschaft",
+   "title": "Landschaften und Naturgewalten",
+   "title_en": "Landscapes and the forces of nature",
+   "words": [
+    {
+     "de": "der Hang",
+     "en": "slope of a hill or mountain",
+     "pos": "noun",
+     "ex": "Am steilen Hang wachsen fast nur noch Kiefern und Gräser.",
+     "ex_en": "On the steep slope almost nothing but pines and grasses grows.",
+     "plural": "die Hänge",
+     "use": "produce"
+    },
+    {
+     "de": "die Schlucht",
+     "en": "gorge, ravine (narrow, deep and steep-sided)",
+     "pos": "noun",
+     "ex": "Der Wanderweg führt durch eine enge Schlucht bis zum Wasserfall.",
+     "ex_en": "The hiking trail leads through a narrow gorge to the waterfall.",
+     "plural": "die Schluchten",
+     "use": "produce"
+    },
+    {
+     "de": "die Klippe",
+     "en": "cliff, rock face by the sea; figuratively a hurdle",
+     "pos": "noun",
+     "ex": "Von den Klippen aus sieht man bei klarem Wetter bis nach Dänemark.",
+     "ex_en": "In clear weather you can see as far as Denmark from the cliffs.",
+     "plural": "die Klippen",
+     "use": "produce"
+    },
+    {
+     "de": "die Düne",
+     "en": "dune",
+     "pos": "noun",
+     "ex": "Die Dünen schützen die Insel bei Sturm vor dem Meer.",
+     "ex_en": "The dunes protect the island from the sea in storms.",
+     "plural": "die Dünen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Watt",
+     "en": "tidal mudflats (North Sea coast)",
+     "pos": "noun",
+     "ex": "Bei Niedrigwasser kann man mit einem Führer durch das Watt laufen.",
+     "ex_en": "At low water you can walk across the mudflats with a guide.",
+     "plural": "die Watten",
+     "use": "recognise"
+    },
+    {
+     "de": "die Gezeiten (Pl.)",
+     "en": "the tides",
+     "pos": "noun",
+     "ex": "Die Gezeiten bestimmen das Leben der Tiere an der Nordseeküste.",
+     "ex_en": "The tides determine the life of the animals on the North Sea coast.",
+     "plural": "–",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ebbe",
+     "en": "low tide, ebb; figuratively a shortage (of money)",
+     "pos": "noun",
+     "ex": "Bei Ebbe liegen die Boote im Hafen auf dem Trockenen.",
+     "ex_en": "At low tide the boats in the harbour sit on dry ground.",
+     "plural": "die Ebben",
+     "use": "produce"
+    },
+    {
+     "de": "die Flut",
+     "en": "high tide; figuratively a flood (of information)",
+     "pos": "noun",
+     "ex": "Die Flut kommt hier schneller, als viele Urlauber vermuten.",
+     "ex_en": "High tide comes in faster here than many holidaymakers suspect.",
+     "plural": "die Fluten",
+     "use": "produce"
+    },
+    {
+     "de": "der Sumpf",
+     "en": "swamp, marsh",
+     "pos": "noun",
+     "ex": "Früher wurden viele Sümpfe trockengelegt, um Ackerland zu gewinnen.",
+     "ex_en": "In the past many swamps were drained to gain farmland.",
+     "plural": "die Sümpfe",
+     "use": "produce"
+    },
+    {
+     "de": "die Heide",
+     "en": "heath, moorland with heather",
+     "pos": "noun",
+     "ex": "Im August blüht die Heide in der Lüneburger Gegend violett.",
+     "ex_en": "In August the heath in the Lüneburg area blooms purple.",
+     "plural": "die Heiden",
+     "use": "recognise"
+    },
+    {
+     "de": "die Steppe",
+     "en": "steppe",
+     "pos": "noun",
+     "ex": "In der Steppe fällt zu wenig Regen, als dass dort Wälder wachsen könnten.",
+     "ex_en": "Too little rain falls on the steppe for forests to grow there.",
+     "plural": "die Steppen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Urwald",
+     "en": "primeval forest, jungle (never cleared by humans)",
+     "pos": "noun",
+     "ex": "Echte Urwälder gibt es in Mitteleuropa kaum noch.",
+     "ex_en": "True primeval forests hardly exist any more in central Europe.",
+     "plural": "die Urwälder",
+     "use": "produce"
+    },
+    {
+     "de": "die Mündung",
+     "en": "river mouth, estuary",
+     "pos": "noun",
+     "ex": "An der Mündung der Elbe mischt sich Süßwasser mit Salzwasser.",
+     "ex_en": "At the mouth of the Elbe fresh water mixes with salt water.",
+     "plural": "die Mündungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Bucht",
+     "en": "bay, cove",
+     "pos": "noun",
+     "ex": "Die Fischerboote suchten bei Sturm Schutz in der Bucht.",
+     "ex_en": "The fishing boats sought shelter in the bay during the storm.",
+     "plural": "die Buchten",
+     "use": "produce"
+    },
+    {
+     "de": "das Flussbett",
+     "en": "riverbed",
+     "pos": "noun",
+     "ex": "Nach dem trockenen Sommer lag das Flussbett stellenweise frei.",
+     "ex_en": "After the dry summer the riverbed lay exposed in places.",
+     "plural": "die Flussbetten",
+     "use": "recognise"
+    },
+    {
+     "de": "das Feuchtgebiet",
+     "en": "wetland",
+     "pos": "noun",
+     "ex": "Feuchtgebiete speichern große Mengen Kohlenstoff und Wasser.",
+     "ex_en": "Wetlands store large amounts of carbon and water.",
+     "plural": "die Feuchtgebiete",
+     "use": "recognise"
+    },
+    {
+     "de": "das Gestein",
+     "en": "rock (as a material or geological mass)",
+     "pos": "noun",
+     "ex": "Das poröse Gestein filtert das versickernde Regenwasser.",
+     "ex_en": "The porous rock filters the rainwater seeping through.",
+     "plural": "die Gesteine",
+     "use": "recognise"
+    },
+    {
+     "de": "das Geröll",
+     "en": "scree, loose stones on a slope or riverbed",
+     "pos": "noun",
+     "ex": "Das Geröll machte den Abstieg vom Berg gefährlich.",
+     "ex_en": "The scree made the descent from the mountain dangerous.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ablagerung",
+     "en": "deposit, sediment (material laid down over time)",
+     "pos": "noun",
+     "ex": "Die Ablagerungen am Seegrund verraten viel über das Klima vergangener Jahrtausende.",
+     "ex_en": "The deposits on the lake bed reveal a lot about the climate of past millennia.",
+     "plural": "die Ablagerungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Erosion",
+     "en": "erosion",
+     "pos": "noun",
+     "ex": "Ohne Pflanzendecke ist der Boden der Erosion schutzlos ausgeliefert.",
+     "ex_en": "Without plant cover the soil is defenceless against erosion.",
+     "plural": "die Erosionen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Vulkan",
+     "en": "volcano",
+     "pos": "noun",
+     "ex": "Der Vulkan auf Island legte tagelang den Flugverkehr lahm.",
+     "ex_en": "The volcano in Iceland paralysed air traffic for days.",
+     "plural": "die Vulkane",
+     "use": "produce"
+    },
+    {
+     "de": "der Ausbruch",
+     "en": "eruption, outbreak (of a volcano, disease, war or feeling)",
+     "pos": "noun",
+     "ex": "Beim Ausbruch des Vulkans wurden mehrere Dörfer evakuiert.",
+     "ex_en": "When the volcano erupted, several villages were evacuated.",
+     "plural": "die Ausbrüche",
+     "use": "produce"
+    },
+    {
+     "de": "das Erdbeben",
+     "en": "earthquake",
+     "pos": "noun",
+     "ex": "Das Erdbeben der Stärke 6,5 richtete schwere Schäden an.",
+     "ex_en": "The magnitude 6.5 earthquake caused severe damage.",
+     "plural": "die Erdbeben",
+     "use": "produce"
+    },
+    {
+     "de": "die Lawine",
+     "en": "avalanche",
+     "pos": "noun",
+     "ex": "Die Skifahrer wurden von einer Lawine überrascht, die sich oberhalb der Piste gelöst hatte.",
+     "ex_en": "The skiers were surprised by an avalanche that had broken loose above the slope.",
+     "plural": "die Lawinen",
+     "use": "produce"
+    },
+    {
+     "de": "der Erdrutsch",
+     "en": "landslide; figuratively a sweeping election result",
+     "pos": "noun",
+     "ex": "Der tagelange Regen löste einen Erdrutsch aus, der die Straße verschüttete.",
+     "ex_en": "The days of rain set off a landslide that buried the road.",
+     "plural": "die Erdrutsche",
+     "use": "produce"
+    },
+    {
+     "de": "der Wirbelsturm",
+     "en": "hurricane, cyclone (rotating storm)",
+     "pos": "noun",
+     "ex": "Der Wirbelsturm zog mit über 200 Stundenkilometern über die Karibik.",
+     "ex_en": "The cyclone swept across the Caribbean at over 200 kilometres per hour.",
+     "plural": "die Wirbelstürme",
+     "use": "produce"
+    },
+    {
+     "de": "der Orkan",
+     "en": "hurricane-force wind, violent gale (non-rotating, also in Europe)",
+     "pos": "noun",
+     "ex": "Ein Orkan knickte im Harz Tausende Fichten um.",
+     "ex_en": "A violent gale snapped thousands of spruce trees in the Harz.",
+     "plural": "die Orkane",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sturmflut",
+     "en": "storm surge flooding a coast",
+     "pos": "noun",
+     "ex": "Die Deiche haben der Sturmflut standgehalten.",
+     "ex_en": "The dykes withstood the storm surge.",
+     "plural": "die Sturmfluten",
+     "use": "recognise"
+    },
+    {
+     "de": "das Unwetter",
+     "en": "severe storm (thunder, hail, heavy rain)",
+     "pos": "noun",
+     "ex": "Das Unwetter hat in der Region Schäden in Millionenhöhe verursacht.",
+     "ex_en": "The severe storm caused damage running into millions in the region.",
+     "plural": "die Unwetter",
+     "use": "produce"
+    },
+    {
+     "de": "die Naturgewalt",
+     "en": "force of nature",
+     "pos": "noun",
+     "ex": "Trotz aller Technik bleibt der Mensch den Naturgewalten ausgeliefert.",
+     "ex_en": "Despite all technology, humans remain at the mercy of the forces of nature.",
+     "plural": "die Naturgewalten",
+     "use": "produce"
+    },
+    {
+     "de": "die Schneeschmelze",
+     "en": "spring thaw, melting of snow",
+     "pos": "noun",
+     "ex": "Während der Schneeschmelze führen die Alpenflüsse besonders viel Wasser.",
+     "ex_en": "During the spring thaw, the Alpine rivers carry particularly large amounts of water.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Niederschlag",
+     "en": "precipitation (rain, snow, hail)",
+     "pos": "noun",
+     "ex": "In den kommenden Jahrzehnten dürften die Niederschläge im Sommer deutlich abnehmen.",
+     "ex_en": "Summer precipitation is likely to decrease markedly in the coming decades.",
+     "plural": "die Niederschläge",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-4-tierwelt",
+   "title": "Tiere, Pflanzen, Artenvielfalt",
+   "title_en": "Animals, plants and biodiversity",
+   "words": [
+    {
+     "de": "der Artenschwund",
+     "en": "decline in the number of species",
+     "pos": "noun",
+     "ex": "Der Artenschwund vollzieht sich heute schneller als je zuvor in der Menschheitsgeschichte.",
+     "ex_en": "The decline in species is happening faster today than ever before in human history.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Biodiversität",
+     "en": "biodiversity",
+     "pos": "noun",
+     "ex": "Hecken und Blühstreifen fördern die Biodiversität auf dem Acker.",
+     "ex_en": "Hedges and flower strips promote biodiversity on farmland.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Biotop",
+     "en": "biotope",
+     "pos": "noun",
+     "ex": "Der alte Steinbruch hat sich zu einem wertvollen Biotop entwickelt.",
+     "ex_en": "The old quarry has developed into a valuable biotope.",
+     "plural": "die Biotope",
+     "use": "recognise"
+    },
+    {
+     "de": "die Nahrungskette",
+     "en": "food chain",
+     "pos": "noun",
+     "ex": "Über die Nahrungskette gelangen Schadstoffe bis auf den Teller.",
+     "ex_en": "Pollutants reach our plates via the food chain.",
+     "plural": "die Nahrungsketten",
+     "use": "produce"
+    },
+    {
+     "de": "die Population",
+     "en": "population (of one species)",
+     "pos": "noun",
+     "ex": "Die Population der Wölfe in Deutschland wächst seit Jahren.",
+     "ex_en": "The wolf population in Germany has been growing for years.",
+     "plural": "die Populationen",
+     "use": "produce"
+    },
+    {
+     "de": "die Spezies",
+     "en": "species (scientific or ironic)",
+     "pos": "noun",
+     "ex": "Forscher entdeckten im Amazonasgebiet eine bislang unbekannte Spezies von Fröschen.",
+     "ex_en": "Researchers discovered a previously unknown species of frog in the Amazon region.",
+     "plural": "die Spezies",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fauna",
+     "en": "fauna",
+     "pos": "noun",
+     "ex": "Die Fauna der Insel konnte sich über Jahrmillionen isoliert entwickeln.",
+     "ex_en": "The island's fauna was able to develop in isolation over millions of years.",
+     "plural": "die Faunen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Flora",
+     "en": "flora",
+     "pos": "noun",
+     "ex": "Die Flora der Alpen reagiert empfindlich auf steigende Temperaturen.",
+     "ex_en": "The flora of the Alps reacts sensitively to rising temperatures.",
+     "plural": "die Floren",
+     "use": "recognise"
+    },
+    {
+     "de": "das Raubtier",
+     "en": "predator, beast of prey",
+     "pos": "noun",
+     "ex": "Der Luchs gehört zu den seltensten Raubtieren Europas.",
+     "ex_en": "The lynx is one of the rarest predators in Europe.",
+     "plural": "die Raubtiere",
+     "use": "produce"
+    },
+    {
+     "de": "das Beutetier",
+     "en": "prey animal",
+     "pos": "noun",
+     "ex": "Wird ein Beutetier selten, leiden auch seine Jäger.",
+     "ex_en": "If a prey animal becomes rare, its hunters suffer too.",
+     "plural": "die Beutetiere",
+     "use": "recognise"
+    },
+    {
+     "de": "der Schädling",
+     "en": "pest (insect or animal harming crops)",
+     "pos": "noun",
+     "ex": "Der Borkenkäfer gilt als gefährlichster Schädling in Fichtenwäldern.",
+     "ex_en": "The bark beetle is considered the most dangerous pest in spruce forests.",
+     "plural": "die Schädlinge",
+     "use": "produce"
+    },
+    {
+     "de": "der Nützling",
+     "en": "beneficial organism (insect that helps the gardener or farmer)",
+     "pos": "noun",
+     "ex": "Marienkäfer sind Nützlinge, weil sie massenhaft Blattläuse fressen.",
+     "ex_en": "Ladybirds are beneficial because they eat aphids en masse.",
+     "plural": "die Nützlinge",
+     "use": "recognise"
+    },
+    {
+     "de": "die Hummel",
+     "en": "bumblebee",
+     "pos": "noun",
+     "ex": "Hummeln fliegen schon bei niedrigen Temperaturen und bestäuben Obstbäume.",
+     "ex_en": "Bumblebees fly even at low temperatures and pollinate fruit trees.",
+     "plural": "die Hummeln",
+     "use": "recognise"
+    },
+    {
+     "de": "das Reptil",
+     "en": "reptile",
+     "pos": "noun",
+     "ex": "Als wechselwarme Tiere sind Reptilien auf die Wärme der Sonne angewiesen.",
+     "ex_en": "As cold-blooded animals, reptiles depend on the warmth of the sun.",
+     "plural": "die Reptilien",
+     "use": "produce"
+    },
+    {
+     "de": "das Amphibium",
+     "en": "amphibian",
+     "pos": "noun",
+     "ex": "Amphibien leiden besonders unter dem Verlust kleiner Gewässer.",
+     "ex_en": "Amphibians suffer particularly from the loss of small bodies of water.",
+     "plural": "die Amphibien",
+     "use": "recognise"
+    },
+    {
+     "de": "das Nagetier",
+     "en": "rodent",
+     "pos": "noun",
+     "ex": "Der Biber ist das größte Nagetier Europas.",
+     "ex_en": "The beaver is the largest rodent in Europe.",
+     "plural": "die Nagetiere",
+     "use": "recognise"
+    },
+    {
+     "de": "der Greifvogel",
+     "en": "bird of prey",
+     "pos": "noun",
+     "ex": "Über dem Feld kreiste ein Greifvogel auf der Suche nach Mäusen.",
+     "ex_en": "A bird of prey circled above the field in search of mice.",
+     "plural": "die Greifvögel",
+     "use": "recognise"
+    },
+    {
+     "de": "der Zugvogel",
+     "en": "migratory bird",
+     "pos": "noun",
+     "ex": "Viele Zugvögel kehren inzwischen früher aus dem Süden zurück.",
+     "ex_en": "Many migratory birds now return earlier from the south.",
+     "plural": "die Zugvögel",
+     "use": "produce"
+    },
+    {
+     "de": "der Pilz",
+     "en": "mushroom, fungus (also skin or foot fungus)",
+     "pos": "noun",
+     "ex": "Pilze versorgen die Wurzeln der Bäume mit Mineralstoffen.",
+     "ex_en": "Fungi supply the roots of trees with minerals.",
+     "plural": "die Pilze",
+     "use": "produce"
+    },
+    {
+     "de": "der Laubbaum",
+     "en": "deciduous tree",
+     "pos": "noun",
+     "ex": "Laubbäume kommen mit Hitze oft besser zurecht als Fichten.",
+     "ex_en": "Deciduous trees often cope better with heat than spruces.",
+     "plural": "die Laubbäume",
+     "use": "recognise"
+    },
+    {
+     "de": "der Nadelbaum",
+     "en": "conifer",
+     "pos": "noun",
+     "ex": "Nadelbäume wurden wegen ihres schnellen Wuchses massenhaft angepflanzt.",
+     "ex_en": "Conifers were planted on a massive scale because of their fast growth.",
+     "plural": "die Nadelbäume",
+     "use": "recognise"
+    },
+    {
+     "de": "die Buche",
+     "en": "beech",
+     "pos": "noun",
+     "ex": "Ohne menschlichen Einfluss wäre Deutschland überwiegend von Buchen bedeckt.",
+     "ex_en": "Without human influence, Germany would be covered mainly by beech trees.",
+     "plural": "die Buchen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fichte",
+     "en": "spruce",
+     "pos": "noun",
+     "ex": "Die Fichte leidet stark unter Hitze und Borkenkäfern.",
+     "ex_en": "The spruce suffers badly from heat and bark beetles.",
+     "plural": "die Fichten",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kiefer",
+     "en": "pine tree; the masculine form of the same noun means jaw",
+     "pos": "noun",
+     "ex": "Auf den sandigen Böden Brandenburgs wachsen vor allem Kiefern.",
+     "ex_en": "On the sandy soils of Brandenburg it is mainly pines that grow.",
+     "plural": "die Kiefern",
+     "use": "recognise"
+    },
+    {
+     "de": "der Stamm",
+     "en": "trunk of a tree; also a tribe",
+     "pos": "noun",
+     "ex": "Der Stamm der alten Linde ist innen längst hohl.",
+     "ex_en": "The trunk of the old lime tree has long been hollow inside.",
+     "plural": "die Stämme",
+     "use": "produce"
+    },
+    {
+     "de": "der Ast",
+     "en": "thick branch",
+     "pos": "noun",
+     "ex": "Der Sturm riss schwere Äste von den Bäumen.",
+     "ex_en": "The storm tore heavy branches from the trees.",
+     "plural": "die Äste",
+     "use": "produce"
+    },
+    {
+     "de": "das Laub",
+     "en": "foliage, fallen leaves (collective)",
+     "pos": "noun",
+     "ex": "Das herabgefallene Laub dient im Winter vielen Kleintieren als Unterschlupf.",
+     "ex_en": "The fallen leaves serve as shelter for many small animals in winter.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Moos",
+     "en": "moss",
+     "pos": "noun",
+     "ex": "Moos kann ein Vielfaches seines Gewichts an Wasser speichern.",
+     "ex_en": "Moss can store many times its weight in water.",
+     "plural": "die Moose",
+     "use": "produce"
+    },
+    {
+     "de": "das Unkraut",
+     "en": "weeds (collective, unwanted plants)",
+     "pos": "noun",
+     "ex": "Was der eine als Unkraut ausreißt, ist für Insekten eine wichtige Nahrungsquelle.",
+     "ex_en": "What one person pulls up as weeds is an important food source for insects.",
+     "plural": "die Unkräuter",
+     "use": "produce"
+    },
+    {
+     "de": "der Humus",
+     "en": "humus",
+     "pos": "noun",
+     "ex": "Eine dicke Schicht Humus macht den Boden fruchtbar und speichert Wasser.",
+     "ex_en": "A thick layer of humus makes the soil fertile and stores water.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "heimisch",
+     "en": "native to a region; also feeling at home",
+     "pos": "adj",
+     "ex": "Heimische Sträucher bieten Vögeln mehr Nahrung als exotische Ziergewächse.",
+     "ex_en": "Native shrubs offer birds more food than exotic ornamental plants.",
+     "use": "produce"
+    },
+    {
+     "de": "invasiv",
+     "en": "invasive",
+     "pos": "adj",
+     "ex": "Invasive Arten verdrängen häufig die ursprünglich dort lebenden Pflanzen.",
+     "ex_en": "Invasive species often displace the plants originally living there.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-4-naturschutz",
+   "title": "Naturschutz und Landnutzung",
+   "title_en": "Conservation and land use",
+   "words": [
+    {
+     "de": "der Artenschutz",
+     "en": "protection of endangered species",
+     "pos": "noun",
+     "ex": "Der Artenschutz kollidiert mitunter mit dem Ausbau der Windkraft.",
+     "ex_en": "Species protection sometimes clashes with the expansion of wind power.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Nationalpark",
+     "en": "national park",
+     "pos": "noun",
+     "ex": "Im Nationalpark Bayerischer Wald bleibt die Natur weitgehend sich selbst überlassen.",
+     "ex_en": "In the Bavarian Forest national park, nature is largely left to itself.",
+     "plural": "die Nationalparks",
+     "use": "produce"
+    },
+    {
+     "de": "roden",
+     "en": "to clear land of trees, stumps and all",
+     "pos": "verb",
+     "ex": "Für die Erweiterung des Tagebaus wurde ein jahrhundertealter Wald gerodet.",
+     "ex_en": "A centuries-old forest was cleared for the expansion of the open-cast mine.",
+     "forms": "rodet, rodete, hat gerodet",
+     "use": "recognise"
+    },
+    {
+     "de": "die Rodung",
+     "en": "clearing of forest for other land use",
+     "pos": "noun",
+     "ex": "Gegen die Rodung des Waldstücks protestierten Hunderte Anwohner.",
+     "ex_en": "Hundreds of residents protested against the clearing of the patch of forest.",
+     "plural": "die Rodungen",
+     "use": "recognise"
+    },
+    {
+     "de": "aufforsten",
+     "en": "to replant trees on an area, reforest; separable",
+     "pos": "verb",
+     "ex": "Nach den Dürrejahren muss die Forstverwaltung große Flächen aufforsten.",
+     "ex_en": "After the drought years the state forestry service has to replant large areas with trees.",
+     "forms": "forstet auf, forstete auf, hat aufgeforstet",
+     "use": "recognise"
+    },
+    {
+     "de": "die Aufforstung",
+     "en": "planting of new forest",
+     "pos": "noun",
+     "ex": "Bei der Aufforstung setzen Förster heute auf Mischwald statt auf Monokulturen.",
+     "ex_en": "When planting new forest, foresters now rely on mixed woodland rather than monocultures.",
+     "plural": "die Aufforstungen",
+     "use": "produce"
+    },
+    {
+     "de": "das Waldsterben",
+     "en": "large-scale forest dieback",
+     "pos": "noun",
+     "ex": "In den Achtzigerjahren wurde das Waldsterben zu einem beherrschenden Thema der Umweltbewegung.",
+     "ex_en": "In the eighties forest dieback became a dominant topic for the environmental movement.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "ausrotten",
+     "en": "to wipe out, eradicate (a species, a disease); separable",
+     "pos": "verb",
+     "ex": "Im 19. Jahrhundert wurde der Wolf in Deutschland nahezu ausgerottet.",
+     "ex_en": "In the 19th century the wolf was almost wiped out in Germany.",
+     "forms": "rottet aus, rottete aus, hat ausgerottet",
+     "use": "produce"
+    },
+    {
+     "de": "die Ausrottung",
+     "en": "extermination, eradication",
+     "pos": "noun",
+     "ex": "Die Ausrottung der Pocken gilt als einer der größten Erfolge der Medizin.",
+     "ex_en": "The eradication of smallpox is considered one of medicine's greatest successes.",
+     "plural": "die Ausrottungen",
+     "use": "produce"
+    },
+    {
+     "de": "renaturieren",
+     "en": "to restore to a natural state (river, moor); not separable",
+     "pos": "verb",
+     "ex": "Der begradigte Fluss wird auf zehn Kilometern renaturiert.",
+     "ex_en": "The straightened river is being restored to its natural state along ten kilometres.",
+     "forms": "renaturiert, renaturierte, hat renaturiert",
+     "use": "recognise"
+    },
+    {
+     "de": "ansiedeln",
+     "en": "to settle, introduce (a species, a business) in a place; separable",
+     "pos": "verb",
+     "ex": "Im Pfälzerwald wurden erfolgreich Luchse angesiedelt.",
+     "ex_en": "Lynxes were successfully introduced in the Palatinate Forest.",
+     "forms": "siedelt an, siedelte an, hat angesiedelt",
+     "use": "produce"
+    },
+    {
+     "de": "bestäuben",
+     "en": "to pollinate",
+     "pos": "verb",
+     "ex": "Rund drei Viertel unserer Nutzpflanzen werden von Insekten bestäubt.",
+     "ex_en": "Around three quarters of our crops are pollinated by insects.",
+     "forms": "bestäubt, bestäubte, hat bestäubt",
+     "use": "recognise"
+    },
+    {
+     "de": "gefährdet",
+     "en": "at risk, endangered (less acute than the next stage, threatened with extinction)",
+     "pos": "adj",
+     "ex": "Rund ein Drittel der heimischen Vogelarten gilt als gefährdet.",
+     "ex_en": "Around a third of native bird species are considered at risk.",
+     "use": "produce"
+    },
+    {
+     "de": "die Überfischung",
+     "en": "catching more fish than can be replaced",
+     "pos": "noun",
+     "ex": "Die Überfischung hat die Kabeljaubestände in der Ostsee drastisch schrumpfen lassen.",
+     "ex_en": "Catching too many fish has made the cod stocks in the Baltic shrink drastically.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Düngemittel",
+     "en": "fertiliser (the product)",
+     "pos": "noun",
+     "ex": "Zu viel Düngemittel gelangt über den Regen in Bäche und Grundwasser.",
+     "ex_en": "Too much fertiliser gets into streams and groundwater via the rain.",
+     "plural": "die Düngemittel",
+     "use": "produce"
+    },
+    {
+     "de": "düngen",
+     "en": "to fertilise (a field, a plant)",
+     "pos": "verb",
+     "ex": "Viele Biobetriebe düngen ihre Felder mit Kompost und Mist.",
+     "ex_en": "Many organic farms fertilise their fields with compost and manure.",
+     "forms": "düngt, düngte, hat gedüngt",
+     "use": "recognise"
+    },
+    {
+     "de": "der Ökolandbau",
+     "en": "organic farming",
+     "pos": "noun",
+     "ex": "Der Ökolandbau verzichtet auf synthetische Pflanzenschutzmittel.",
+     "ex_en": "Organic farming does without synthetic crop protection agents.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Bodenversiegelung",
+     "en": "sealing of soil under concrete and asphalt",
+     "pos": "noun",
+     "ex": "Durch die Bodenversiegelung kann Regenwasser in den Städten kaum noch versickern.",
+     "ex_en": "Because the soil is sealed under concrete, rainwater can hardly seep away in the cities.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Versteppung",
+     "en": "gradual turning of land into dry grassland",
+     "pos": "noun",
+     "ex": "Forscher warnen vor einer Versteppung ganzer Regionen Südeuropas.",
+     "ex_en": "Researchers warn of whole regions of southern Europe turning into dry grassland.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Wüstenbildung",
+     "en": "spread of arid desert land, desertification",
+     "pos": "noun",
+     "ex": "Überweidung gilt als eine Hauptursache der Wüstenbildung in der Sahelzone.",
+     "ex_en": "Overgrazing is considered a main cause of desertification in the Sahel.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Versauerung",
+     "en": "acidification (of oceans or soil)",
+     "pos": "noun",
+     "ex": "Die Versauerung der Ozeane bedroht vor allem Korallen und Muscheln.",
+     "ex_en": "The acidification of the oceans threatens above all corals and mussels.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kulturlandschaft",
+     "en": "cultural landscape",
+     "pos": "noun",
+     "ex": "Die Almen sind eine jahrhundertealte Kulturlandschaft, die ohne Beweidung verschwinden würde.",
+     "ex_en": "The Alpine pastures are a centuries-old cultural landscape that would vanish without grazing.",
+     "plural": "die Kulturlandschaften",
+     "use": "recognise"
+    },
+    {
+     "de": "das Pflanzenschutzmittel",
+     "en": "crop protection agent (official, neutral term for pesticide)",
+     "pos": "noun",
+     "ex": "Die Zulassung neuer Pflanzenschutzmittel wird in der EU streng geprüft.",
+     "ex_en": "The approval of new crop protection agents is strictly examined in the EU.",
+     "plural": "die Pflanzenschutzmittel",
+     "use": "recognise"
+    },
+    {
+     "de": "der Mischwald",
+     "en": "mixed forest (deciduous and coniferous)",
+     "pos": "noun",
+     "ex": "Ein Mischwald ist deutlich widerstandsfähiger gegen Stürme und Schädlinge.",
+     "ex_en": "A mixed forest is much more resistant to storms and pests.",
+     "plural": "die Mischwälder",
+     "use": "recognise"
+    },
+    {
+     "de": "das Totholz",
+     "en": "dead wood left standing or lying in a forest",
+     "pos": "noun",
+     "ex": "Wer das Totholz im Wald liegen lässt, schafft Lebensraum für seltene Arten.",
+     "ex_en": "Anyone who leaves dead wood lying in the forest creates a habitat for rare species.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-4-klima",
+   "title": "Klima im Wandel",
+   "title_en": "The changing climate",
+   "words": [
+    {
+     "de": "das Kohlendioxid",
+     "en": "carbon dioxide (CO₂)",
+     "pos": "noun",
+     "ex": "Wälder und Moore entziehen der Atmosphäre große Mengen Kohlendioxid.",
+     "ex_en": "Forests and moors remove large amounts of carbon dioxide from the atmosphere.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Methan",
+     "en": "methane",
+     "pos": "noun",
+     "ex": "Rinder stoßen bei der Verdauung erhebliche Mengen Methan aus.",
+     "ex_en": "During digestion, cattle emit considerable quantities of methane.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Atmosphäre",
+     "en": "atmosphere",
+     "pos": "noun",
+     "ex": "Der Anteil an Treibhausgasen in der Atmosphäre steigt weiter an.",
+     "ex_en": "The proportion of greenhouse gases in the atmosphere continues to rise.",
+     "plural": "die Atmosphären",
+     "use": "produce"
+    },
+    {
+     "de": "die Ozonschicht",
+     "en": "ozone layer",
+     "pos": "noun",
+     "ex": "Dank des weltweiten FCKW-Verbots erholt sich die Ozonschicht allmählich.",
+     "ex_en": "Thanks to the worldwide CFC ban, the ozone layer is gradually recovering.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Permafrost",
+     "en": "permafrost",
+     "pos": "noun",
+     "ex": "Wenn der Permafrost in Sibirien taut, werden große Mengen Treibhausgase frei.",
+     "ex_en": "When the permafrost in Siberia thaws, large quantities of greenhouse gases are released.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "abschmelzen",
+     "en": "to melt away (of ice, gradually and on a large scale); separable",
+     "pos": "verb",
+     "ex": "Die Alpengletscher könnten bis zum Ende des Jahrhunderts fast vollständig abschmelzen.",
+     "ex_en": "The Alpine glaciers could almost completely melt away by the end of the century.",
+     "forms": "schmilzt ab, schmolz ab, ist abgeschmolzen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Polkappe",
+     "en": "polar ice cap",
+     "pos": "noun",
+     "ex": "Das Schmelzen der Polkappen trägt zum Anstieg des Meeresspiegels bei.",
+     "ex_en": "The melting of the polar ice caps contributes to the rise in sea level.",
+     "plural": "die Polkappen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Klimakrise",
+     "en": "climate crisis (more urgent framing than \"climate change\")",
+     "pos": "noun",
+     "ex": "Viele Medien sprechen inzwischen bewusst von der Klimakrise.",
+     "ex_en": "Many media outlets now deliberately speak of the climate crisis.",
+     "plural": "die Klimakrisen",
+     "use": "produce"
+    },
+    {
+     "de": "die Erderhitzung",
+     "en": "global heating (stronger framing than \"warming\")",
+     "pos": "noun",
+     "ex": "Die Erderhitzung verstärkt Dürren ebenso wie Starkregen.",
+     "ex_en": "Global heating intensifies droughts as well as heavy rain.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Klimaanpassung",
+     "en": "climate adaptation",
+     "pos": "noun",
+     "ex": "Zur Klimaanpassung pflanzen viele Städte hitzeresistente Bäume.",
+     "ex_en": "For climate adaptation, many cities are planting heat-resistant trees.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Klimaabkommen",
+     "en": "international climate agreement",
+     "pos": "noun",
+     "ex": "Das Pariser Klimaabkommen sieht vor, die Erwärmung deutlich unter zwei Grad zu halten.",
+     "ex_en": "The Paris climate agreement provides for keeping warming well below two degrees.",
+     "plural": "die Klimaabkommen",
+     "use": "produce"
+    },
+    {
+     "de": "der Weltklimarat",
+     "en": "the IPCC (UN body assessing climate science)",
+     "pos": "noun",
+     "ex": "Der Weltklimarat fasst den Stand der Forschung regelmäßig in umfangreichen Berichten zusammen.",
+     "ex_en": "The IPCC regularly summarises the state of research in extensive reports.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der CO₂-Ausstoß",
+     "en": "carbon emissions (amount released)",
+     "pos": "noun",
+     "ex": "Bis 2030 soll der CO₂-Ausstoß im Vergleich zu 1990 um 65 Prozent sinken.",
+     "ex_en": "By 2030 carbon emissions are to fall by 65 percent compared with 1990.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der CO₂-Fußabdruck",
+     "en": "carbon footprint",
+     "pos": "noun",
+     "ex": "Wer seltener Fleisch isst, verkleinert seinen CO₂-Fußabdruck spürbar.",
+     "ex_en": "Anyone who eats meat less often noticeably reduces their carbon footprint.",
+     "plural": "die CO₂-Fußabdrücke",
+     "use": "produce"
+    },
+    {
+     "de": "die Kompensation",
+     "en": "compensation; offsetting",
+     "pos": "noun",
+     "ex": "Baumpflanzungen zur Kompensation von Emissionen sind wissenschaftlich umstritten.",
+     "ex_en": "Planting trees to offset emissions is scientifically controversial.",
+     "plural": "die Kompensationen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Wetterextrem",
+     "en": "extreme weather event",
+     "pos": "noun",
+     "ex": "Hitzewellen und andere Wetterextreme kosten die Landwirtschaft jedes Jahr Milliarden.",
+     "ex_en": "Heatwaves and other extreme weather events cost agriculture billions every year.",
+     "plural": "die Wetterextreme",
+     "use": "recognise"
+    },
+    {
+     "de": "die Trockenperiode",
+     "en": "prolonged dry spell",
+     "pos": "noun",
+     "ex": "Nach der langen Trockenperiode kam es in vielen Regionen zu Ernteausfällen.",
+     "ex_en": "After the long dry spell there were crop failures in many regions.",
+     "plural": "die Trockenperioden",
+     "use": "recognise"
+    },
+    {
+     "de": "der Golfstrom",
+     "en": "the Gulf Stream, the warm Atlantic current",
+     "pos": "noun",
+     "ex": "Ohne den Golfstrom wäre es in Nordeuropa um einige Grad kälter.",
+     "ex_en": "Without the Gulf Stream northern Europe would be several degrees colder.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Korallenriff",
+     "en": "coral reef",
+     "pos": "noun",
+     "ex": "Die steigenden Wassertemperaturen setzen den Korallenriffen schwer zu.",
+     "ex_en": "The rising water temperatures are taking a heavy toll on the coral reefs.",
+     "plural": "die Korallenriffe",
+     "use": "produce"
+    },
+    {
+     "de": "die Klimagerechtigkeit",
+     "en": "climate justice",
+     "pos": "noun",
+     "ex": "Klimagerechtigkeit bedeutet auch, dass Hauptverursacher die ärmsten Länder unterstützen.",
+     "ex_en": "Climate justice also means that the main polluters support the poorest countries.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Durchschnittstemperatur",
+     "en": "average temperature",
+     "pos": "noun",
+     "ex": "Die globale Durchschnittstemperatur liegt inzwischen deutlich über dem vorindustriellen Niveau.",
+     "ex_en": "The global average temperature is now well above the pre-industrial level.",
+     "plural": "die Durchschnittstemperaturen",
+     "use": "produce"
+    },
+    {
+     "de": "vorindustriell",
+     "en": "pre-industrial",
+     "pos": "adj",
+     "ex": "Der Wert wird üblicherweise mit dem vorindustriellen Zeitalter verglichen.",
+     "ex_en": "The value is usually compared with the pre-industrial age.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Eisschmelze",
+     "en": "melting of polar and glacier ice",
+     "pos": "noun",
+     "ex": "Die Eisschmelze in Grönland hat sich in den letzten Jahren beschleunigt.",
+     "ex_en": "The melting of the ice in Greenland has accelerated in recent years.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Klimaforschung",
+     "en": "climate research",
+     "pos": "noun",
+     "ex": "Die Klimaforschung arbeitet heute mit immer genaueren Computermodellen.",
+     "ex_en": "Climate research now works with ever more precise computer models.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Hitzeperiode",
+     "en": "spell of very hot weather",
+     "pos": "noun",
+     "ex": "Längere Hitzeperioden belasten vor allem ältere Menschen.",
+     "ex_en": "Longer spells of hot weather are especially hard on older people.",
+     "plural": "die Hitzeperioden",
+     "use": "produce"
+    },
+    {
+     "de": "der Starkregen",
+     "en": "torrential rain (term used by meteorologists)",
+     "pos": "noun",
+     "ex": "Starkregen überfordert die Kanalisation vieler Städte.",
+     "ex_en": "Torrential rain overwhelms the sewers of many cities.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Überhitzung",
+     "en": "overheating",
+     "pos": "noun",
+     "ex": "Gründächer können die Überhitzung der Innenstädte im Sommer verringern.",
+     "ex_en": "Green roofs can reduce the overheating of city centres in summer.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-4-umweltschaeden",
+   "title": "Belastung, Müll und Schadstoffe",
+   "title_en": "Pollution, waste and harmful substances",
+   "words": [
+    {
+     "de": "die Umweltverschmutzung",
+     "en": "environmental pollution",
+     "pos": "noun",
+     "ex": "Die Umweltverschmutzung macht nicht an Staatsgrenzen halt.",
+     "ex_en": "Environmental pollution does not stop at national borders.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "umweltverträglich",
+     "en": "not harmful to the environment, ecologically sound",
+     "pos": "adj",
+     "ex": "Die Hersteller sollen ihre Verpackungen umweltverträglicher gestalten.",
+     "ex_en": "The manufacturers are to make their packaging more ecologically sound.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Umweltauflage",
+     "en": "environmental requirement imposed by the authorities",
+     "pos": "noun",
+     "ex": "Wegen strenger Umweltauflagen verzögerte sich der Bau der Fabrik.",
+     "ex_en": "Because of strict environmental requirements, construction of the factory was delayed.",
+     "plural": "die Umweltauflagen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Abgas",
+     "en": "exhaust gas, fumes",
+     "pos": "noun",
+     "ex": "Die Abgase der Dieselfahrzeuge belasten die Luft in den Innenstädten.",
+     "ex_en": "The exhaust fumes from diesel vehicles pollute the air in city centres.",
+     "plural": "die Abgase",
+     "use": "produce"
+    },
+    {
+     "de": "der Feinstaub",
+     "en": "fine particulate matter in the air",
+     "pos": "noun",
+     "ex": "Feinstaub dringt tief in die Lunge ein und kann Entzündungen auslösen.",
+     "ex_en": "Fine particulate matter penetrates deep into the lungs and can trigger inflammation.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Mikroplastik",
+     "en": "microplastics",
+     "pos": "noun",
+     "ex": "Forscher haben Mikroplastik sogar im Eis der Arktis nachgewiesen.",
+     "ex_en": "Researchers have even detected microplastics in Arctic ice.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Giftstoff",
+     "en": "toxin, poisonous substance",
+     "pos": "noun",
+     "ex": "Beim Verbrennen von Kunststoffen können Giftstoffe entstehen.",
+     "ex_en": "Toxins can be produced when plastics are burned.",
+     "plural": "die Giftstoffe",
+     "use": "produce"
+    },
+    {
+     "de": "das Schwermetall",
+     "en": "heavy metal (lead, mercury, cadmium)",
+     "pos": "noun",
+     "ex": "Das Flusswasser wies eine hohe Konzentration an Schwermetallen auf.",
+     "ex_en": "The river water showed a high concentration of heavy metals.",
+     "plural": "die Schwermetalle",
+     "use": "recognise"
+    },
+    {
+     "de": "der Grenzwert",
+     "en": "legal limit, threshold value",
+     "pos": "noun",
+     "ex": "An der Messstelle wurde der Grenzwert für Stickoxide mehrfach überschritten.",
+     "ex_en": "At the measuring station the limit for nitrogen oxides was exceeded several times.",
+     "plural": "die Grenzwerte",
+     "use": "produce"
+    },
+    {
+     "de": "verseuchen",
+     "en": "to contaminate heavily (with poison, radiation or germs)",
+     "pos": "verb",
+     "ex": "Der Chemieunfall hat den Fluss auf Jahre hinaus verseucht.",
+     "ex_en": "The chemical accident contaminated the river for years to come.",
+     "forms": "verseucht, verseuchte, hat verseucht",
+     "use": "recognise"
+    },
+    {
+     "de": "die Verseuchung",
+     "en": "heavy contamination",
+     "pos": "noun",
+     "ex": "Die radioaktive Verseuchung des Gebiets hält noch Jahrzehnte an.",
+     "ex_en": "The radioactive contamination of the area will last for decades yet.",
+     "plural": "die Verseuchungen",
+     "use": "recognise"
+    },
+    {
+     "de": "verunreinigen",
+     "en": "to pollute, make impure (milder than heavy contamination)",
+     "pos": "verb",
+     "ex": "Auslaufendes Heizöl hat das Erdreich rund um das Haus verunreinigt.",
+     "ex_en": "Leaking heating oil polluted the soil around the house.",
+     "forms": "verunreinigt, verunreinigte, hat verunreinigt",
+     "use": "recognise"
+    },
+    {
+     "de": "die Verunreinigung",
+     "en": "impurity, pollution",
+     "pos": "noun",
+     "ex": "Wegen einer bakteriellen Verunreinigung des Trinkwassers musste es abgekocht werden.",
+     "ex_en": "Because of bacterial impurities in the drinking water, it had to be boiled.",
+     "plural": "die Verunreinigungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Altlast",
+     "en": "contaminated old site or legacy burden left by earlier generations",
+     "pos": "noun",
+     "ex": "Die Stadt muss nun die Altlasten der ehemaligen Chemiefabrik sanieren.",
+     "ex_en": "The town must now clean up the contamination left by the former chemical factory.",
+     "plural": "die Altlasten",
+     "use": "recognise"
+    },
+    {
+     "de": "der Sondermüll",
+     "en": "hazardous waste needing special disposal",
+     "pos": "noun",
+     "ex": "Alte Farben und Batterien gehören in den Sondermüll.",
+     "ex_en": "Old paints and batteries belong in the hazardous waste.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Mülldeponie",
+     "en": "landfill site",
+     "pos": "noun",
+     "ex": "Aus alten Mülldeponien können Schadstoffe ins Grundwasser sickern.",
+     "ex_en": "Pollutants can seep into the groundwater from old landfill sites.",
+     "plural": "die Mülldeponien",
+     "use": "produce"
+    },
+    {
+     "de": "die Abfallvermeidung",
+     "en": "avoiding waste in the first place",
+     "pos": "noun",
+     "ex": "Abfallvermeidung ist sinnvoller als das beste Recycling.",
+     "ex_en": "Avoiding waste in the first place makes more sense than the best recycling.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Elektroschrott",
+     "en": "e-waste, electronic scrap",
+     "pos": "noun",
+     "ex": "Elektroschrott enthält wertvolle Metalle, die zurückgewonnen werden könnten.",
+     "ex_en": "E-waste contains valuable metals that could be recovered.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "wiederverwerten",
+     "en": "to recycle, reuse material; separable",
+     "pos": "verb",
+     "ex": "Aluminium lässt sich nahezu unbegrenzt wiederverwerten.",
+     "ex_en": "Aluminium can be recycled almost indefinitely.",
+     "forms": "verwertet wieder, verwertete wieder, hat wiederverwertet",
+     "use": "produce"
+    },
+    {
+     "de": "die Wiederverwertung",
+     "en": "recycling, reuse of materials",
+     "pos": "noun",
+     "ex": "Bei der Wiederverwertung von Kunststoffen geht oft Qualität verloren.",
+     "ex_en": "Quality is often lost when plastics are recycled.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kläranlage",
+     "en": "sewage treatment plant",
+     "pos": "noun",
+     "ex": "Medikamentenrückstände können von vielen Kläranlagen nicht herausgefiltert werden.",
+     "ex_en": "Medicine residues cannot be filtered out by many sewage treatment plants.",
+     "plural": "die Kläranlagen",
+     "use": "produce"
+    },
+    {
+     "de": "das Abwasser",
+     "en": "waste water, sewage",
+     "pos": "noun",
+     "ex": "Die Fabrik leitete jahrelang ungereinigte Abwässer in den Fluss.",
+     "ex_en": "For years the factory discharged untreated waste water into the river.",
+     "plural": "die Abwässer",
+     "use": "produce"
+    },
+    {
+     "de": "die Ölpest",
+     "en": "oil spill and the resulting pollution of a coast",
+     "pos": "noun",
+     "ex": "Die Ölpest vor der Küste tötete Tausende Seevögel.",
+     "ex_en": "The oil spill off the coast killed thousands of seabirds.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Lärmbelästigung",
+     "en": "noise nuisance",
+     "pos": "noun",
+     "ex": "Die Anwohner klagen über die Lärmbelästigung durch den Flughafen.",
+     "ex_en": "The residents complain about the noise nuisance from the airport.",
+     "plural": "die Lärmbelästigungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Lichtverschmutzung",
+     "en": "excess artificial light at night",
+     "pos": "noun",
+     "ex": "Die Lichtverschmutzung bringt nachtaktive Insekten um ihre Orientierung.",
+     "ex_en": "Excess artificial light at night robs nocturnal insects of their sense of direction.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "schonen",
+     "en": "to spare, treat gently, conserve (resources, health)",
+     "pos": "verb",
+     "ex": "Wer weniger Neues kauft, schont die natürlichen Ressourcen.",
+     "ex_en": "Anyone who buys less new stuff conserves natural resources.",
+     "forms": "schont, schonte, hat geschont",
+     "use": "produce"
+    },
+    {
+     "de": "die Ressourcenschonung",
+     "en": "careful use of natural raw materials",
+     "pos": "noun",
+     "ex": "Die Ressourcenschonung spielt beim Bauen eine immer größere Rolle.",
+     "ex_en": "The careful use of raw materials is playing an ever greater role in construction.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "abbaubar",
+     "en": "able to be broken down naturally, usually by microbes",
+     "pos": "adj",
+     "ex": "Die neue Verpackung ist biologisch abbaubar und kann auf den Kompost.",
+     "ex_en": "The new packaging is biodegradable and can go on the compost.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ökobilanz",
+     "en": "life-cycle environmental assessment of a product",
+     "pos": "noun",
+     "ex": "Eine Ökobilanz zeigt, dass Elektroautos erst nach einigen Jahren im Vorteil sind.",
+     "ex_en": "An environmental assessment shows that electric cars only come out ahead after a few years.",
+     "plural": "die Ökobilanzen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ökologie",
+     "en": "ecology",
+     "pos": "noun",
+     "ex": "Ökologie und Ökonomie werden oft zu Unrecht als Gegensätze dargestellt.",
+     "ex_en": "Ecology and economics are often wrongly portrayed as opposites.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Konsumverzicht",
+     "en": "deliberately buying less",
+     "pos": "noun",
+     "ex": "Konsumverzicht allein wird das Klimaproblem nicht lösen.",
+     "ex_en": "Deliberately buying less will not solve the climate problem on its own.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Verursacherprinzip",
+     "en": "polluter-pays principle",
+     "pos": "noun",
+     "ex": "Nach dem Verursacherprinzip muss das Unternehmen für die Schäden aufkommen.",
+     "ex_en": "According to the polluter-pays principle, the company has to pay for the damage.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-4-energie",
+   "title": "Energie und Energiewende",
+   "title_en": "Energy and the energy transition",
+   "words": [
+    {
+     "de": "das Atomkraftwerk",
+     "en": "nuclear power station (AKW)",
+     "pos": "noun",
+     "ex": "Das letzte deutsche Atomkraftwerk ging im April 2023 vom Netz.",
+     "ex_en": "The last German nuclear power station went offline in April 2023.",
+     "plural": "die Atomkraftwerke",
+     "use": "produce"
+    },
+    {
+     "de": "der Atomausstieg",
+     "en": "phasing out of nuclear power",
+     "pos": "noun",
+     "ex": "Der Atomausstieg wurde nach der Katastrophe von Fukushima beschlossen.",
+     "ex_en": "The phase-out of nuclear power was decided after the Fukushima disaster.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Atommüll",
+     "en": "nuclear waste",
+     "pos": "noun",
+     "ex": "Atommüll bleibt über Hunderttausende von Jahren gefährlich.",
+     "ex_en": "Nuclear waste remains dangerous for hundreds of thousands of years.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Endlager",
+     "en": "permanent disposal site for radioactive waste",
+     "pos": "noun",
+     "ex": "Die Suche nach einem Endlager dürfte noch Jahrzehnte dauern.",
+     "ex_en": "The search for a permanent disposal site is likely to take decades yet.",
+     "plural": "die Endlager",
+     "use": "recognise"
+    },
+    {
+     "de": "der Reaktor",
+     "en": "reactor",
+     "pos": "noun",
+     "ex": "Nach dem Erdbeben wurde der Reaktor automatisch abgeschaltet.",
+     "ex_en": "After the earthquake the reactor was automatically shut down.",
+     "plural": "die Reaktoren",
+     "use": "produce"
+    },
+    {
+     "de": "die Kernschmelze",
+     "en": "meltdown of a nuclear core",
+     "pos": "noun",
+     "ex": "Bei einer Kernschmelze können große Mengen Radioaktivität freigesetzt werden.",
+     "ex_en": "In a meltdown large amounts of radioactivity can be released.",
+     "plural": "die Kernschmelzen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kernfusion",
+     "en": "nuclear fusion",
+     "pos": "noun",
+     "ex": "Die Kernfusion wird von manchen als Energiequelle der Zukunft gefeiert.",
+     "ex_en": "Nuclear fusion is celebrated by some as the energy source of the future.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "radioaktiv",
+     "en": "radioactive",
+     "pos": "adj",
+     "ex": "Radioaktive Abfälle müssen sicher von der Umwelt abgeschirmt werden.",
+     "ex_en": "Radioactive waste must be securely shielded from the environment.",
+     "use": "produce"
+    },
+    {
+     "de": "die Wasserkraft",
+     "en": "hydropower",
+     "pos": "noun",
+     "ex": "Norwegen deckt seinen Strombedarf fast vollständig aus Wasserkraft.",
+     "ex_en": "Norway covers almost all its electricity needs with hydropower.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Photovoltaik",
+     "en": "photovoltaics",
+     "pos": "noun",
+     "ex": "Die Photovoltaik auf Hausdächern hat sich in den letzten Jahren stark verbilligt.",
+     "ex_en": "Photovoltaics on the roofs of houses has become much cheaper in recent years.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Solarzelle",
+     "en": "photovoltaic cell",
+     "pos": "noun",
+     "ex": "Moderne Solarzellen wandeln über 20 Prozent des Lichts in Strom um.",
+     "ex_en": "Modern photovoltaic cells convert over 20 percent of light into electricity.",
+     "plural": "die Solarzellen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Erdwärme",
+     "en": "geothermal heat (everyday word)",
+     "pos": "noun",
+     "ex": "Das Neubaugebiet wird vollständig mit Erdwärme beheizt.",
+     "ex_en": "The new housing estate is heated entirely by geothermal heat.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Biomasse",
+     "en": "biomass",
+     "pos": "noun",
+     "ex": "In der Anlage wird Biomasse aus der Landwirtschaft zu Strom und Wärme.",
+     "ex_en": "In the plant, biomass from farming is turned into electricity and heat.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Biogas",
+     "en": "biogas",
+     "pos": "noun",
+     "ex": "Viele Landwirte erzeugen aus Gülle und Mais Biogas.",
+     "ex_en": "Many farmers produce biogas from slurry and maize.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Windpark",
+     "en": "wind farm",
+     "pos": "noun",
+     "ex": "Vor der Nordseeküste entsteht ein weiterer großer Windpark.",
+     "ex_en": "Another big wind farm is being built off the North Sea coast.",
+     "plural": "die Windparks",
+     "use": "produce"
+    },
+    {
+     "de": "die Turbine",
+     "en": "turbine",
+     "pos": "noun",
+     "ex": "Der Dampf treibt in einem Kraftwerk die Turbinen an.",
+     "ex_en": "In a power station the steam drives the turbines.",
+     "plural": "die Turbinen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Kohlekraftwerk",
+     "en": "coal-fired power station",
+     "pos": "noun",
+     "ex": "Bis spätestens 2038 sollen alle Kohlekraftwerke stillgelegt werden.",
+     "ex_en": "All coal-fired power stations are to be closed down by 2038 at the latest.",
+     "plural": "die Kohlekraftwerke",
+     "use": "produce"
+    },
+    {
+     "de": "die Braunkohle",
+     "en": "lignite, brown coal",
+     "pos": "noun",
+     "ex": "Die Lausitz lebte jahrzehntelang vom Abbau der Braunkohle.",
+     "ex_en": "Lusatia lived for decades from mining brown coal.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Steinkohle",
+     "en": "hard coal (black, mined underground)",
+     "pos": "noun",
+     "ex": "Bis 2018 wurde in Deutschland noch Steinkohle gefördert.",
+     "ex_en": "Until 2018 hard coal was still being mined in Germany.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Tagebau",
+     "en": "open-cast mining; open-cast mine",
+     "pos": "noun",
+     "ex": "Für den Tagebau mussten ganze Dörfer umgesiedelt werden.",
+     "ex_en": "Whole villages had to be relocated for the open-cast mine.",
+     "plural": "die Tagebaue",
+     "use": "recognise"
+    },
+    {
+     "de": "der Brennstoff",
+     "en": "fuel in general (coal, wood, gas, oil)",
+     "pos": "noun",
+     "ex": "Die Verbrennung fossiler Brennstoffe ist die Hauptursache der Erderwärmung.",
+     "ex_en": "Burning fossil fuels is the main cause of global warming.",
+     "plural": "die Brennstoffe",
+     "use": "recognise"
+    },
+    {
+     "de": "das Fracking",
+     "en": "fracking",
+     "pos": "noun",
+     "ex": "In Deutschland ist das kommerzielle Fracking weitgehend verboten.",
+     "ex_en": "In Germany commercial fracking is largely banned.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Flüssiggas",
+     "en": "liquefied gas (LNG, LPG)",
+     "pos": "noun",
+     "ex": "Nach 2022 setzte Deutschland verstärkt auf Importe von Flüssiggas.",
+     "ex_en": "After 2022 Germany relied increasingly on imports of liquefied gas.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Pipeline",
+     "en": "pipeline",
+     "pos": "noun",
+     "ex": "Die Pipeline verläuft auf dem Grund der Ostsee.",
+     "ex_en": "The pipeline runs along the bed of the Baltic.",
+     "plural": "die Pipelines",
+     "use": "produce"
+    },
+    {
+     "de": "das Stromnetz",
+     "en": "electricity grid",
+     "pos": "noun",
+     "ex": "Das Stromnetz muss für die dezentrale Einspeisung umgebaut werden.",
+     "ex_en": "The electricity grid has to be rebuilt to take decentralised feed-in.",
+     "plural": "die Stromnetze",
+     "use": "produce"
+    },
+    {
+     "de": "die Hochspannungsleitung",
+     "en": "high-voltage power line",
+     "pos": "noun",
+     "ex": "Die geplante Hochspannungsleitung stößt in der Region auf heftigen Widerstand.",
+     "ex_en": "The planned high-voltage power line is meeting fierce resistance in the region.",
+     "plural": "die Hochspannungsleitungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Netzbetreiber",
+     "en": "grid operator",
+     "pos": "noun",
+     "ex": "Der Netzbetreiber muss Angebot und Nachfrage im Sekundentakt ausgleichen.",
+     "ex_en": "The grid operator has to balance supply and demand second by second.",
+     "plural": "die Netzbetreiber",
+     "use": "recognise"
+    },
+    {
+     "de": "der Stromspeicher",
+     "en": "device for storing electricity",
+     "pos": "noun",
+     "ex": "Ohne große Stromspeicher lassen sich windstille Tage kaum überbrücken.",
+     "ex_en": "Without large devices for storing electricity, windless days can hardly be bridged.",
+     "plural": "die Stromspeicher",
+     "use": "recognise"
+    },
+    {
+     "de": "einspeisen",
+     "en": "to feed (electricity) into the grid; separable",
+     "pos": "verb",
+     "ex": "Überschüssigen Solarstrom können Hausbesitzer gegen eine Vergütung ins Netz einspeisen.",
+     "ex_en": "Homeowners can feed surplus solar electricity into the grid for a payment.",
+     "forms": "speist ein, speiste ein, hat eingespeist",
+     "use": "recognise"
+    },
+    {
+     "de": "die Stromerzeugung",
+     "en": "electricity generation",
+     "pos": "noun",
+     "ex": "Erneuerbare Energien liefern inzwischen mehr als die Hälfte der deutschen Stromerzeugung.",
+     "ex_en": "Renewables now provide more than half of German electricity generation.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Energieverbrauch",
+     "en": "energy consumption",
+     "pos": "noun",
+     "ex": "Gebäude verursachen rund ein Drittel des gesamten Energieverbrauchs.",
+     "ex_en": "Buildings account for around a third of total energy consumption.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Energieträger",
+     "en": "energy source in a material form (coal, oil, hydrogen)",
+     "pos": "noun",
+     "ex": "Erdgas galt lange als vergleichsweise sauberer Energieträger.",
+     "ex_en": "Natural gas was long considered a comparatively clean energy source.",
+     "plural": "die Energieträger",
+     "use": "recognise"
+    },
+    {
+     "de": "die Energieeffizienz",
+     "en": "energy efficiency",
+     "pos": "noun",
+     "ex": "Beim Kauf von Kühlschränken achten viele Kunden auf die Energieeffizienz.",
+     "ex_en": "When buying fridges, many customers pay attention to energy efficiency.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Versorgungssicherheit",
+     "en": "security of supply",
+     "pos": "noun",
+     "ex": "Der Krieg rückte die Versorgungssicherheit ganz nach oben auf die politische Agenda.",
+     "ex_en": "The war moved security of supply right to the top of the political agenda.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "dämmen",
+     "en": "to insulate (a building) against heat or noise",
+     "pos": "verb",
+     "ex": "Wer sein Dach dämmt, spart auf Dauer erheblich Heizkosten.",
+     "ex_en": "Anyone who insulates their roof saves considerable heating costs in the long run.",
+     "forms": "dämmt, dämmte, hat gedämmt",
+     "use": "produce"
+    },
+    {
+     "de": "die Dämmung",
+     "en": "insulation",
+     "pos": "noun",
+     "ex": "Eine gute Dämmung senkt den Wärmebedarf von Altbauten um bis zu 50 Prozent.",
+     "ex_en": "Good insulation reduces the heating needs of old buildings by up to 50 percent.",
+     "plural": "die Dämmungen",
+     "use": "produce"
+    },
+    {
+     "de": "energetisch",
+     "en": "relating to energy use, as in an energy-saving renovation; not \"lively\"",
+     "pos": "adj",
+     "ex": "Der Staat fördert die energetische Sanierung von Wohnhäusern.",
+     "ex_en": "The state subsidises the energy-saving renovation of residential buildings.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Verbrenner",
+     "en": "car with a combustion engine (colloquial, in the news)",
+     "pos": "noun",
+     "ex": "Über das Aus für neue Verbrenner wird in Brüssel weiter gestritten.",
+     "ex_en": "The end of new combustion-engine cars is still being disputed in Brussels.",
+     "plural": "die Verbrenner",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-4-koerperbau",
+   "title": "Der Körper von innen",
+   "title_en": "The inside of the body",
+   "words": [
+    {
+     "de": "die Niere",
+     "en": "kidney",
+     "pos": "noun",
+     "ex": "Die Nieren filtern täglich rund 1500 Liter Blut.",
+     "ex_en": "The kidneys filter around 1500 litres of blood every day.",
+     "plural": "die Nieren",
+     "use": "produce"
+    },
+    {
+     "de": "die Leber",
+     "en": "liver",
+     "pos": "noun",
+     "ex": "Die Leber baut den Alkohol im Körper langsam ab.",
+     "ex_en": "The liver slowly breaks down the alcohol in the body.",
+     "plural": "die Lebern",
+     "use": "produce"
+    },
+    {
+     "de": "die Milz",
+     "en": "spleen",
+     "pos": "noun",
+     "ex": "Nach dem Unfall musste dem Patienten die Milz entfernt werden.",
+     "ex_en": "After the accident the patient's spleen had to be removed.",
+     "plural": "die Milzen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Galle",
+     "en": "bile; gall bladder (also figuratively: bitterness)",
+     "pos": "noun",
+     "ex": "Die Galle hilft dem Körper, Fette zu verdauen.",
+     "ex_en": "Bile helps the body to digest fats.",
+     "plural": "die Gallen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Bauchspeicheldrüse",
+     "en": "pancreas",
+     "pos": "noun",
+     "ex": "Die Bauchspeicheldrüse produziert das Hormon Insulin.",
+     "ex_en": "The pancreas produces the hormone insulin.",
+     "plural": "die Bauchspeicheldrüsen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Schilddrüse",
+     "en": "thyroid gland",
+     "pos": "noun",
+     "ex": "Eine Störung der Schilddrüse kann zu Müdigkeit und Gewichtszunahme führen.",
+     "ex_en": "A thyroid disorder can lead to tiredness and weight gain.",
+     "plural": "die Schilddrüsen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Darm",
+     "en": "intestine, bowel",
+     "pos": "noun",
+     "ex": "Im Darm leben Billionen von Bakterien, die unsere Gesundheit beeinflussen.",
+     "ex_en": "Trillions of bacteria that influence our health live in the bowel.",
+     "plural": "die Därme",
+     "use": "produce"
+    },
+    {
+     "de": "die Speiseröhre",
+     "en": "oesophagus, gullet",
+     "pos": "noun",
+     "ex": "Bei Sodbrennen fließt Magensäure zurück in die Speiseröhre.",
+     "ex_en": "With heartburn, stomach acid flows back into the oesophagus.",
+     "plural": "die Speiseröhren",
+     "use": "recognise"
+    },
+    {
+     "de": "das Zwerchfell",
+     "en": "diaphragm (breathing muscle)",
+     "pos": "noun",
+     "ex": "Beim tiefen Einatmen senkt sich das Zwerchfell.",
+     "ex_en": "When you breathe in deeply, the diaphragm lowers.",
+     "plural": "die Zwerchfelle",
+     "use": "recognise"
+    },
+    {
+     "de": "das Rückenmark",
+     "en": "spinal cord",
+     "pos": "noun",
+     "ex": "Eine Verletzung des Rückenmarks kann zu dauerhaften Lähmungen führen.",
+     "ex_en": "An injury to the spinal cord can lead to permanent paralysis.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Wirbel",
+     "en": "vertebra; also whirl or commotion",
+     "pos": "noun",
+     "ex": "Beim Sturz brach sich die Reiterin zwei Wirbel.",
+     "ex_en": "When she fell, the rider broke two vertebrae.",
+     "plural": "die Wirbel",
+     "use": "recognise"
+    },
+    {
+     "de": "das Skelett",
+     "en": "skeleton",
+     "pos": "noun",
+     "ex": "Das menschliche Skelett besteht aus etwa 206 Knochen.",
+     "ex_en": "The human skeleton consists of around 206 bones.",
+     "plural": "die Skelette",
+     "use": "produce"
+    },
+    {
+     "de": "der Knorpel",
+     "en": "cartilage",
+     "pos": "noun",
+     "ex": "Mit dem Alter nutzt sich der Knorpel in den Kniegelenken ab.",
+     "ex_en": "With age the cartilage in the knee joints wears down.",
+     "plural": "die Knorpel",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sehne",
+     "en": "tendon",
+     "pos": "noun",
+     "ex": "Die Sehne verbindet den Muskel mit dem Knochen.",
+     "ex_en": "The tendon connects the muscle to the bone.",
+     "plural": "die Sehnen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Rippe",
+     "en": "rib",
+     "pos": "noun",
+     "ex": "Beim Aufprall brach sich der Fahrer mehrere Rippen.",
+     "ex_en": "On impact the driver broke several ribs.",
+     "plural": "die Rippen",
+     "use": "produce"
+    },
+    {
+     "de": "das Becken",
+     "en": "pelvis; also a basin or pool",
+     "pos": "noun",
+     "ex": "Ältere Menschen brechen sich bei Stürzen häufig das Becken.",
+     "ex_en": "Elderly people often break their pelvis when they fall.",
+     "plural": "die Becken",
+     "use": "recognise"
+    },
+    {
+     "de": "der Schädel",
+     "en": "skull",
+     "pos": "noun",
+     "ex": "Der Helm schützt den Schädel bei einem Sturz.",
+     "ex_en": "The helmet protects the skull in a fall.",
+     "plural": "die Schädel",
+     "use": "produce"
+    },
+    {
+     "de": "der Nerv",
+     "en": "nerve",
+     "pos": "noun",
+     "ex": "Ein eingeklemmter Nerv kann bis ins Bein ausstrahlende Schmerzen verursachen.",
+     "ex_en": "A trapped nerve can cause pain radiating down into the leg.",
+     "plural": "die Nerven",
+     "use": "produce"
+    },
+    {
+     "de": "das Nervensystem",
+     "en": "nervous system",
+     "pos": "noun",
+     "ex": "Dauerstress hält das vegetative Nervensystem in ständiger Alarmbereitschaft.",
+     "ex_en": "Constant stress keeps the autonomic nervous system on permanent alert.",
+     "plural": "die Nervensysteme",
+     "use": "produce"
+    },
+    {
+     "de": "die Vene",
+     "en": "vein",
+     "pos": "noun",
+     "ex": "Blut wird meist aus einer Vene in der Armbeuge abgenommen.",
+     "ex_en": "Blood is usually taken from a vein in the crook of the arm.",
+     "plural": "die Venen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Arterie",
+     "en": "artery",
+     "pos": "noun",
+     "ex": "Bei einem Herzinfarkt ist eine Arterie plötzlich verschlossen.",
+     "ex_en": "During a heart attack an artery is suddenly blocked.",
+     "plural": "die Arterien",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ader",
+     "en": "blood vessel (everyday word); also a talent, as in \"a creative streak\"",
+     "pos": "noun",
+     "ex": "An seinen Schläfen traten die Adern deutlich hervor.",
+     "ex_en": "The veins on his temples stood out clearly.",
+     "plural": "die Adern",
+     "use": "produce"
+    },
+    {
+     "de": "der Blutkreislauf",
+     "en": "blood circulation",
+     "pos": "noun",
+     "ex": "Über den Blutkreislauf gelangt der Wirkstoff in alle Organe.",
+     "ex_en": "The active ingredient reaches all the organs via the blood circulation.",
+     "plural": "die Blutkreisläufe",
+     "use": "produce"
+    },
+    {
+     "de": "der Puls",
+     "en": "pulse",
+     "pos": "noun",
+     "ex": "Beim Joggen steigt der Puls schnell auf über 150 Schläge pro Minute.",
+     "ex_en": "When jogging, your pulse quickly rises to over 150 beats per minute.",
+     "plural": "die Pulse",
+     "use": "produce"
+    },
+    {
+     "de": "die Zelle",
+     "en": "cell (biological; also a prison cell or battery cell)",
+     "pos": "noun",
+     "ex": "Krebs entsteht, wenn sich Zellen unkontrolliert teilen.",
+     "ex_en": "Cancer develops when cells divide uncontrollably.",
+     "plural": "die Zellen",
+     "use": "produce"
+    },
+    {
+     "de": "das Eiweiß",
+     "en": "protein (everyday and nutrition word); also egg white",
+     "pos": "noun",
+     "ex": "Hülsenfrüchte enthalten besonders viel pflanzliches Eiweiß.",
+     "ex_en": "Pulses contain particularly large amounts of plant protein.",
+     "plural": "die Eiweiße",
+     "use": "produce"
+    },
+    {
+     "de": "die Netzhaut",
+     "en": "retina",
+     "pos": "noun",
+     "ex": "Eine abgelöste Netzhaut muss schnell operiert werden.",
+     "ex_en": "A detached retina has to be operated on quickly.",
+     "plural": "die Netzhäute",
+     "use": "recognise"
+    },
+    {
+     "de": "das Trommelfell",
+     "en": "eardrum",
+     "pos": "noun",
+     "ex": "Der laute Knall hat sein Trommelfell verletzt.",
+     "ex_en": "The loud bang injured his eardrum.",
+     "plural": "die Trommelfelle",
+     "use": "recognise"
+    },
+    {
+     "de": "das Zahnfleisch",
+     "en": "gums",
+     "pos": "noun",
+     "ex": "Blutendes Zahnfleisch kann auf eine Entzündung hinweisen.",
+     "ex_en": "Bleeding gums may indicate an inflammation.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Mandel",
+     "en": "tonsil; also almond",
+     "pos": "noun",
+     "ex": "Dem Jungen mussten wegen ständiger Entzündungen die Mandeln entfernt werden.",
+     "ex_en": "The boy had to have his tonsils removed because of constant inflammation.",
+     "plural": "die Mandeln",
+     "use": "recognise"
+    },
+    {
+     "de": "die Schläfe",
+     "en": "temple (side of the head)",
+     "pos": "noun",
+     "ex": "Bei Migräne pocht der Schmerz oft in den Schläfen.",
+     "ex_en": "With a migraine the pain often throbs in the temples.",
+     "plural": "die Schläfen",
+     "use": "produce"
+    },
+    {
+     "de": "der Knöchel",
+     "en": "ankle; also a knuckle",
+     "pos": "noun",
+     "ex": "Beim Basketball hat sich der Spieler den Knöchel verstaucht.",
+     "ex_en": "The player sprained his ankle at basketball.",
+     "plural": "die Knöchel",
+     "use": "produce"
+    },
+    {
+     "de": "das Handgelenk",
+     "en": "wrist",
+     "pos": "noun",
+     "ex": "Viele Menschen tragen heute am Handgelenk einen Fitnesstracker.",
+     "ex_en": "Many people today wear a fitness tracker on their wrist.",
+     "plural": "die Handgelenke",
+     "use": "produce"
+    },
+    {
+     "de": "der Oberschenkel",
+     "en": "thigh",
+     "pos": "noun",
+     "ex": "Der Oberschenkel enthält die stärksten Muskeln des Körpers.",
+     "ex_en": "The thigh contains the strongest muscles in the body.",
+     "plural": "die Oberschenkel",
+     "use": "produce"
+    },
+    {
+     "de": "die Immunabwehr",
+     "en": "immune defence",
+     "pos": "noun",
+     "ex": "Schlafmangel schwächt nachweislich die Immunabwehr.",
+     "ex_en": "Lack of sleep demonstrably weakens the immune defence.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-4-krankheiten",
+   "title": "Krankheiten und Beschwerden",
+   "title_en": "Illnesses and complaints",
+   "words": [
+    {
+     "de": "der Keim",
+     "en": "germ (microbe); also a sprout",
+     "pos": "noun",
+     "ex": "In Krankenhäusern sind resistente Keime ein wachsendes Problem.",
+     "ex_en": "In hospitals resistant germs are a growing problem.",
+     "plural": "die Keime",
+     "use": "recognise"
+    },
+    {
+     "de": "die Seuche",
+     "en": "contagious disease spreading widely, plague (dramatic, historical)",
+     "pos": "noun",
+     "ex": "Im Mittelalter entvölkerten Seuchen ganze Landstriche.",
+     "ex_en": "In the Middle Ages plagues depopulated whole regions.",
+     "plural": "die Seuchen",
+     "use": "produce"
+    },
+    {
+     "de": "die Epidemie",
+     "en": "epidemic",
+     "pos": "noun",
+     "ex": "Dank schneller Maßnahmen blieb die Epidemie regional begrenzt.",
+     "ex_en": "Thanks to rapid measures, the epidemic remained regionally confined.",
+     "plural": "die Epidemien",
+     "use": "produce"
+    },
+    {
+     "de": "die Pandemie",
+     "en": "pandemic",
+     "pos": "noun",
+     "ex": "Die Pandemie hat die Schwächen vieler Gesundheitssysteme offengelegt.",
+     "ex_en": "The pandemic exposed the weaknesses of many health systems.",
+     "plural": "die Pandemien",
+     "use": "produce"
+    },
+    {
+     "de": "die Immunität",
+     "en": "immunity",
+     "pos": "noun",
+     "ex": "Nach einer überstandenen Infektion besteht oft eine vorübergehende Immunität.",
+     "ex_en": "After surviving an infection there is often temporary immunity.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Thrombose",
+     "en": "thrombosis",
+     "pos": "noun",
+     "ex": "Auf Langstreckenflügen steigt das Risiko einer Thrombose.",
+     "ex_en": "On long-haul flights the risk of thrombosis rises.",
+     "plural": "die Thrombosen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Tumor",
+     "en": "tumour",
+     "pos": "noun",
+     "ex": "Der Tumor wurde früh entdeckt und vollständig entfernt.",
+     "ex_en": "The tumour was discovered early and completely removed.",
+     "plural": "die Tumoren",
+     "use": "produce"
+    },
+    {
+     "de": "die Metastase",
+     "en": "metastasis",
+     "pos": "noun",
+     "ex": "Bei der Untersuchung fanden die Ärzte keine Metastasen.",
+     "ex_en": "During the examination the doctors found no metastases.",
+     "plural": "die Metastasen",
+     "use": "recognise"
+    },
+    {
+     "de": "bösartig",
+     "en": "malignant; also malicious",
+     "pos": "adj",
+     "ex": "Die Gewebeprobe zeigte, dass der Knoten nicht bösartig war.",
+     "ex_en": "The tissue sample showed that the lump was not malignant.",
+     "use": "produce"
+    },
+    {
+     "de": "gutartig",
+     "en": "benign (of a tumour)",
+     "pos": "adj",
+     "ex": "Zum Glück stellte sich die Geschwulst als gutartig heraus.",
+     "ex_en": "Fortunately the growth turned out to be benign.",
+     "use": "produce"
+    },
+    {
+     "de": "der Diabetes",
+     "en": "diabetes",
+     "pos": "noun",
+     "ex": "Bei Diabetes vom Typ 2 kann eine Umstellung der Ernährung viel bewirken.",
+     "ex_en": "With type 2 diabetes, a change in diet can achieve a great deal.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Demenz",
+     "en": "dementia",
+     "pos": "noun",
+     "ex": "Mit einer Demenz verändert sich auch das Leben der Angehörigen.",
+     "ex_en": "With dementia the lives of relatives change too.",
+     "plural": "die Demenzen",
+     "use": "produce"
+    },
+    {
+     "de": "das Asthma",
+     "en": "asthma",
+     "pos": "noun",
+     "ex": "Das Kind leidet seit Jahren an allergischem Asthma.",
+     "ex_en": "The child has suffered from allergic asthma for years.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Heuschnupfen",
+     "en": "hay fever",
+     "pos": "noun",
+     "ex": "Bei Heuschnupfen beginnt die Leidenszeit im Frühjahr mit dem Pollenflug.",
+     "ex_en": "With hay fever the suffering starts in spring when the pollen begins to fly.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Unverträglichkeit",
+     "en": "intolerance (to a food or medicine)",
+     "pos": "noun",
+     "ex": "Wegen einer Unverträglichkeit muss der Patient auf Laktose verzichten.",
+     "ex_en": "Because of an intolerance the patient has to avoid lactose.",
+     "plural": "die Unverträglichkeiten",
+     "use": "produce"
+    },
+    {
+     "de": "die Lungenentzündung",
+     "en": "pneumonia",
+     "pos": "noun",
+     "ex": "Vor allem bei Älteren kann eine Lungenentzündung lebensbedrohlich sein.",
+     "ex_en": "Especially in older people, pneumonia can be life-threatening.",
+     "plural": "die Lungenentzündungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Masern (Pl.)",
+     "en": "measles",
+     "pos": "noun",
+     "ex": "Die Masern sind weitaus gefährlicher, als viele Eltern annehmen.",
+     "ex_en": "Measles is far more dangerous than many parents assume.",
+     "plural": "–",
+     "use": "produce"
+    },
+    {
+     "de": "das Rheuma",
+     "en": "rheumatism",
+     "pos": "noun",
+     "ex": "Das Rheuma macht ihr vor allem in den Händen zu schaffen.",
+     "ex_en": "The rheumatism troubles her above all in her hands.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Arthrose",
+     "en": "osteoarthritis",
+     "pos": "noun",
+     "ex": "Wegen einer Arthrose im Knie kann er kaum noch Treppen steigen.",
+     "ex_en": "Because of osteoarthritis in his knee he can hardly climb stairs any more.",
+     "plural": "die Arthrosen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Migräne",
+     "en": "migraine",
+     "pos": "noun",
+     "ex": "Während ihrer Migräne verträgt sie weder Licht noch Lärm.",
+     "ex_en": "During a migraine attack she can tolerate neither light nor noise.",
+     "plural": "die Migränen",
+     "use": "produce"
+    },
+    {
+     "de": "der Tinnitus",
+     "en": "tinnitus",
+     "pos": "noun",
+     "ex": "Ein Tinnitus kann auch durch starken Stress ausgelöst werden.",
+     "ex_en": "Tinnitus can also be triggered by severe stress.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Bandscheibenvorfall",
+     "en": "slipped disc",
+     "pos": "noun",
+     "ex": "Nach dem Bandscheibenvorfall hatte er monatelang Rückenschmerzen.",
+     "ex_en": "After the slipped disc he had back pain for months.",
+     "plural": "die Bandscheibenvorfälle",
+     "use": "recognise"
+    },
+    {
+     "de": "die Erbkrankheit",
+     "en": "hereditary disease",
+     "pos": "noun",
+     "ex": "Die Erbkrankheit tritt in der Familie seit Generationen auf.",
+     "ex_en": "The hereditary disease has occurred in the family for generations.",
+     "plural": "die Erbkrankheiten",
+     "use": "recognise"
+    },
+    {
+     "de": "erblich",
+     "en": "hereditary, inherited",
+     "pos": "adj",
+     "ex": "Die Neigung zu hohem Blutdruck ist teilweise erblich.",
+     "ex_en": "The tendency to high blood pressure is partly hereditary.",
+     "use": "produce"
+    },
+    {
+     "de": "akut",
+     "en": "acute",
+     "pos": "adj",
+     "ex": "Bei akuten Schmerzen sollte man nicht bis zum nächsten Tag warten.",
+     "ex_en": "With acute pain you should not wait until the next day.",
+     "use": "produce"
+    },
+    {
+     "de": "die Lähmung",
+     "en": "paralysis",
+     "pos": "noun",
+     "ex": "Nach dem Schlaganfall blieb eine Lähmung der rechten Körperhälfte zurück.",
+     "ex_en": "After the stroke, paralysis of the right side of the body remained.",
+     "plural": "die Lähmungen",
+     "use": "produce"
+    },
+    {
+     "de": "gelähmt",
+     "en": "paralysed",
+     "pos": "adj",
+     "ex": "Seit dem Unfall ist er von der Hüfte abwärts gelähmt.",
+     "ex_en": "Since the accident he has been paralysed from the hips down.",
+     "use": "produce"
+    },
+    {
+     "de": "die Vorerkrankung",
+     "en": "pre-existing condition",
+     "pos": "noun",
+     "ex": "Patienten mit Vorerkrankungen gelten bei Grippe als besonders gefährdet.",
+     "ex_en": "Patients with pre-existing conditions are considered particularly at risk from flu.",
+     "plural": "die Vorerkrankungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Komplikation",
+     "en": "complication",
+     "pos": "noun",
+     "ex": "Die Operation verlief ohne Komplikationen.",
+     "ex_en": "The operation went without complications.",
+     "plural": "die Komplikationen",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-4-beschwerden",
+   "title": "Verletzungen und Beschwerden",
+   "title_en": "Injuries and complaints",
+   "words": [
+    {
+     "de": "die Zerrung",
+     "en": "pulled muscle, strain",
+     "pos": "noun",
+     "ex": "Der Stürmer musste wegen einer Zerrung ausgewechselt werden.",
+     "ex_en": "The striker had to be substituted because of a pulled muscle.",
+     "plural": "die Zerrungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Verstauchung",
+     "en": "sprain",
+     "pos": "noun",
+     "ex": "Bei einer Verstauchung hilft es, das Gelenk zu kühlen und hochzulegen.",
+     "ex_en": "With a sprain it helps to cool the joint and put it up.",
+     "plural": "die Verstauchungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Prellung",
+     "en": "bruising injury from a blow (no broken bone)",
+     "pos": "noun",
+     "ex": "Der Radfahrer kam mit ein paar Prellungen davon.",
+     "ex_en": "The cyclist got away with a few bruises.",
+     "plural": "die Prellungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Gehirnerschütterung",
+     "en": "concussion",
+     "pos": "noun",
+     "ex": "Nach einer Gehirnerschütterung ist vor allem Ruhe wichtig.",
+     "ex_en": "After a concussion rest is what matters most.",
+     "plural": "die Gehirnerschütterungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Narbe",
+     "en": "scar",
+     "pos": "noun",
+     "ex": "Von der Operation blieb nur eine kleine Narbe zurück.",
+     "ex_en": "Only a small scar remained from the operation.",
+     "plural": "die Narben",
+     "use": "produce"
+    },
+    {
+     "de": "die Schwellung",
+     "en": "swelling",
+     "pos": "noun",
+     "ex": "Die Schwellung am Knöchel ging erst nach einer Woche zurück.",
+     "ex_en": "The swelling on the ankle only went down after a week.",
+     "plural": "die Schwellungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Ausschlag",
+     "en": "skin rash; also the swing of a needle or scale, hence the deciding factor",
+     "pos": "noun",
+     "ex": "Nach der Einnahme des Medikaments bekam sie einen juckenden Ausschlag.",
+     "ex_en": "After taking the medicine she got an itchy rash.",
+     "plural": "die Ausschläge",
+     "use": "produce"
+    },
+    {
+     "de": "der Juckreiz",
+     "en": "itching",
+     "pos": "noun",
+     "ex": "Die Salbe lindert den Juckreiz nach Mückenstichen.",
+     "ex_en": "The ointment relieves the itching after mosquito bites.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Schüttelfrost",
+     "en": "shivering fit with chills",
+     "pos": "noun",
+     "ex": "Hohes Fieber geht oft mit Schüttelfrost einher.",
+     "ex_en": "High fever is often accompanied by chills.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Übelkeit",
+     "en": "nausea",
+     "pos": "noun",
+     "ex": "Übelkeit gehört zu den häufigsten Nebenwirkungen der Therapie.",
+     "ex_en": "Nausea is among the most common side effects of the treatment.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Schwindel",
+     "en": "dizziness; also a swindle",
+     "pos": "noun",
+     "ex": "Bei plötzlichem Aufstehen kann Schwindel auftreten.",
+     "ex_en": "Dizziness can occur when getting up suddenly.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Ohnmacht",
+     "en": "loss of consciousness, faint; also powerlessness",
+     "pos": "noun",
+     "ex": "Sie fiel vor Schreck in Ohnmacht.",
+     "ex_en": "She fainted from shock.",
+     "plural": "die Ohnmachten",
+     "use": "recognise"
+    },
+    {
+     "de": "die Atemnot",
+     "en": "breathlessness, shortness of breath",
+     "pos": "noun",
+     "ex": "Bei plötzlicher Atemnot sollte man sofort den Notruf wählen.",
+     "ex_en": "If you are suddenly short of breath you should call the emergency number immediately.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Durchfall",
+     "en": "diarrhoea",
+     "pos": "noun",
+     "ex": "Bei starkem Durchfall verliert der Körper viel Flüssigkeit.",
+     "ex_en": "With severe diarrhoea the body loses a lot of fluid.",
+     "plural": "die Durchfälle",
+     "use": "produce"
+    },
+    {
+     "de": "die Verstopfung",
+     "en": "constipation; also a blockage",
+     "pos": "noun",
+     "ex": "Ballaststoffe und viel Wasser helfen gegen Verstopfung.",
+     "ex_en": "Dietary fibre and plenty of water help against constipation.",
+     "plural": "die Verstopfungen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Sodbrennen",
+     "en": "heartburn",
+     "pos": "noun",
+     "ex": "Scharfes Essen verursacht bei vielen Menschen Sodbrennen.",
+     "ex_en": "Spicy food causes heartburn in many people.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Lebensmittelvergiftung",
+     "en": "food poisoning",
+     "pos": "noun",
+     "ex": "Mehrere Gäste erlitten nach der Feier eine Lebensmittelvergiftung.",
+     "ex_en": "Several guests suffered food poisoning after the party.",
+     "plural": "die Lebensmittelvergiftungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Fettleibigkeit",
+     "en": "obesity",
+     "pos": "noun",
+     "ex": "Fettleibigkeit nimmt schon bei Kindern besorgniserregend zu.",
+     "ex_en": "Obesity is increasing worryingly even among children.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Essstörung",
+     "en": "eating disorder",
+     "pos": "noun",
+     "ex": "Soziale Medien können Essstörungen bei Jugendlichen begünstigen.",
+     "ex_en": "Social media can encourage eating disorders among young people.",
+     "plural": "die Essstörungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Magersucht",
+     "en": "anorexia",
+     "pos": "noun",
+     "ex": "Magersucht betrifft vor allem junge Frauen, zunehmend aber auch Männer.",
+     "ex_en": "Anorexia mainly affects young women, but increasingly men too.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Blutarmut",
+     "en": "anaemia",
+     "pos": "noun",
+     "ex": "Eisenmangel ist die häufigste Ursache für Blutarmut.",
+     "ex_en": "Iron deficiency is the most common cause of anaemia.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Mangelerscheinung",
+     "en": "symptom of a deficiency (of a vitamin, say)",
+     "pos": "noun",
+     "ex": "Bei einseitiger Ernährung drohen Mangelerscheinungen.",
+     "ex_en": "With an unbalanced diet, symptoms of deficiency threaten.",
+     "plural": "die Mangelerscheinungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Schwächeanfall",
+     "en": "sudden attack of weakness, near-collapse",
+     "pos": "noun",
+     "ex": "Der Redner erlitt bei der Hitze einen Schwächeanfall.",
+     "ex_en": "The speaker suffered a sudden attack of weakness in the heat.",
+     "plural": "die Schwächeanfälle",
+     "use": "recognise"
+    },
+    {
+     "de": "der Hexenschuss",
+     "en": "lumbago, sudden stabbing pain in the lower back",
+     "pos": "noun",
+     "ex": "Beim Heben der Kiste bekam er einen Hexenschuss.",
+     "ex_en": "Lifting the crate, he got lumbago.",
+     "plural": "die Hexenschüsse",
+     "use": "recognise"
+    },
+    {
+     "de": "der Krampf",
+     "en": "cramp, spasm",
+     "pos": "noun",
+     "ex": "Der Läufer musste wegen eines Krampfes im Bein aufgeben.",
+     "ex_en": "The runner had to give up because of a cramp in his leg.",
+     "plural": "die Krämpfe",
+     "use": "produce"
+    },
+    {
+     "de": "die Blutvergiftung",
+     "en": "sepsis, blood poisoning",
+     "pos": "noun",
+     "ex": "Eine unbehandelte Wunde kann zu einer Blutvergiftung führen.",
+     "ex_en": "An untreated wound can lead to blood poisoning.",
+     "plural": "die Blutvergiftungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Sonnenstich",
+     "en": "sunstroke",
+     "pos": "noun",
+     "ex": "Ohne Kopfbedeckung kann man sich schnell einen Sonnenstich holen.",
+     "ex_en": "Without head covering you can quickly get sunstroke.",
+     "plural": "die Sonnenstiche",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-4-behandlung",
+   "title": "Diagnose und Behandlung",
+   "title_en": "Diagnosis and treatment",
+   "words": [
+    {
+     "de": "die Anamnese",
+     "en": "the doctor's taking of a patient's medical history",
+     "pos": "noun",
+     "ex": "Am Anfang steht die Anamnese: Seit wann bestehen die Beschwerden, und was hat sie ausgelöst?",
+     "ex_en": "First comes the case history: how long have the symptoms existed and what triggered them?",
+     "plural": "die Anamnesen",
+     "use": "recognise"
+    },
+    {
+     "de": "diagnostizieren",
+     "en": "to diagnose",
+     "pos": "verb",
+     "ex": "Bei ihm wurde vor zwei Jahren eine seltene Autoimmunerkrankung diagnostiziert.",
+     "ex_en": "A rare autoimmune disease was diagnosed in him two years ago.",
+     "forms": "diagnostiziert, diagnostizierte, hat diagnostiziert",
+     "use": "produce"
+    },
+    {
+     "de": "der Krankheitsverlauf",
+     "en": "course of an illness",
+     "pos": "noun",
+     "ex": "Die Impfung verhindert vor allem schwere Krankheitsverläufe.",
+     "ex_en": "The vaccination above all prevents severe courses of the illness.",
+     "plural": "die Krankheitsverläufe",
+     "use": "produce"
+    },
+    {
+     "de": "die Früherkennung",
+     "en": "early detection",
+     "pos": "noun",
+     "ex": "Zur Früherkennung von Brustkrebs wird Frauen ab 50 regelmäßig ein Screening angeboten.",
+     "ex_en": "For the early detection of breast cancer, women over 50 are regularly offered screening.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Vorbeugung",
+     "en": "prevention (everyday word)",
+     "pos": "noun",
+     "ex": "Zur Vorbeugung gegen Grippe empfiehlt die Ärztin eine jährliche Impfung.",
+     "ex_en": "To prevent flu, the doctor recommends an annual vaccination.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Prävention",
+     "en": "prevention (formal, in policy and medicine)",
+     "pos": "noun",
+     "ex": "Der Staat gibt immer noch viel zu wenig für die Prävention von Krankheiten aus.",
+     "ex_en": "The state still spends far too little on preventing illness.",
+     "plural": "die Präventionen",
+     "use": "produce"
+    },
+    {
+     "de": "die Blutabnahme",
+     "en": "taking a blood sample",
+     "pos": "noun",
+     "ex": "Zur Blutabnahme sollte man morgens nüchtern erscheinen.",
+     "ex_en": "For the blood test you should come in the morning without having eaten.",
+     "plural": "die Blutabnahmen",
+     "use": "produce"
+    },
+    {
+     "de": "das Blutbild",
+     "en": "blood count, results of a blood test",
+     "pos": "noun",
+     "ex": "Das Blutbild zeigte einen auffälligen Mangel an Eisen.",
+     "ex_en": "The blood count showed a striking lack of iron.",
+     "plural": "die Blutbilder",
+     "use": "recognise"
+    },
+    {
+     "de": "das Röntgenbild",
+     "en": "X-ray image",
+     "pos": "noun",
+     "ex": "Auf dem Röntgenbild war der Bruch deutlich zu erkennen.",
+     "ex_en": "The fracture was clearly visible on the X-ray.",
+     "plural": "die Röntgenbilder",
+     "use": "produce"
+    },
+    {
+     "de": "röntgen",
+     "en": "to take an X-ray of",
+     "pos": "verb",
+     "ex": "Der Arm wurde geröntgt, um einen Bruch auszuschließen.",
+     "ex_en": "The arm was X-rayed to rule out a fracture.",
+     "forms": "röntgt, röntgte, hat geröntgt",
+     "use": "produce"
+    },
+    {
+     "de": "der Ultraschall",
+     "en": "ultrasound",
+     "pos": "noun",
+     "ex": "Beim Ultraschall konnten die Eltern das Herz des Babys schlagen sehen.",
+     "ex_en": "On the ultrasound the parents could see the baby's heart beating.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Biopsie",
+     "en": "biopsy",
+     "pos": "noun",
+     "ex": "Erst die Biopsie kann klären, ob der Knoten gefährlich ist.",
+     "ex_en": "Only a biopsy can clarify whether the lump is dangerous.",
+     "plural": "die Biopsien",
+     "use": "recognise"
+    },
+    {
+     "de": "betäuben",
+     "en": "to anaesthetise, numb; also to stun",
+     "pos": "verb",
+     "ex": "Vor dem Eingriff wurde die Stelle örtlich betäubt.",
+     "ex_en": "Before the procedure the area was given a local anaesthetic.",
+     "forms": "betäubt, betäubte, hat betäubt",
+     "use": "recognise"
+    },
+    {
+     "de": "die Betäubung",
+     "en": "anaesthesia, numbing",
+     "pos": "noun",
+     "ex": "Die Betäubung ließ erst nach einigen Stunden nach.",
+     "ex_en": "The numbing only wore off after several hours.",
+     "plural": "die Betäubungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Transplantation",
+     "en": "transplant",
+     "pos": "noun",
+     "ex": "Nach der Transplantation muss die Patientin lebenslang Medikamente einnehmen.",
+     "ex_en": "After the transplant the patient has to take medicines for life.",
+     "plural": "die Transplantationen",
+     "use": "produce"
+    },
+    {
+     "de": "die Organspende",
+     "en": "organ donation",
+     "pos": "noun",
+     "ex": "Über die Organspende sollten Angehörige nicht erst im Ernstfall sprechen.",
+     "ex_en": "Relatives should not wait until an emergency to talk about organ donation.",
+     "plural": "die Organspenden",
+     "use": "produce"
+    },
+    {
+     "de": "die Chemotherapie",
+     "en": "chemotherapy",
+     "pos": "noun",
+     "ex": "Während der Chemotherapie verlor sie alle Haare.",
+     "ex_en": "During chemotherapy she lost all her hair.",
+     "plural": "die Chemotherapien",
+     "use": "produce"
+    },
+    {
+     "de": "die Bestrahlung",
+     "en": "radiotherapy",
+     "pos": "noun",
+     "ex": "Nach der Operation folgten sechs Wochen Bestrahlung.",
+     "ex_en": "The operation was followed by six weeks of radiotherapy.",
+     "plural": "die Bestrahlungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Dialyse",
+     "en": "dialysis",
+     "pos": "noun",
+     "ex": "Dreimal pro Woche muss der Patient zur Dialyse.",
+     "ex_en": "Three times a week the patient has to go for dialysis.",
+     "plural": "die Dialysen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Infusion",
+     "en": "infusion, drip",
+     "pos": "noun",
+     "ex": "Im Krankenhaus bekam sie eine Infusion mit Kochsalzlösung.",
+     "ex_en": "In hospital she was given a drip with saline solution.",
+     "plural": "die Infusionen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Verband",
+     "en": "dressing, bandage; also an association",
+     "pos": "noun",
+     "ex": "Der Verband muss täglich gewechselt werden.",
+     "ex_en": "The dressing has to be changed every day.",
+     "plural": "die Verbände",
+     "use": "produce"
+    },
+    {
+     "de": "die Prothese",
+     "en": "prosthesis; also a denture",
+     "pos": "noun",
+     "ex": "Dank moderner Prothesen können manche Athleten wieder Spitzensport treiben.",
+     "ex_en": "Thanks to modern prostheses, some athletes can do top-level sport again.",
+     "plural": "die Prothesen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Implantat",
+     "en": "implant",
+     "pos": "noun",
+     "ex": "Das Implantat ersetzt den fehlenden Zahn und hält oft jahrzehntelang.",
+     "ex_en": "The implant replaces the missing tooth and often lasts for decades.",
+     "plural": "die Implantate",
+     "use": "recognise"
+    },
+    {
+     "de": "der Herzschrittmacher",
+     "en": "pacemaker",
+     "pos": "noun",
+     "ex": "Seit er einen Herzschrittmacher trägt, ist er wieder deutlich belastbarer.",
+     "ex_en": "Since he has had a pacemaker, he can cope with much more exertion again.",
+     "plural": "die Herzschrittmacher",
+     "use": "recognise"
+    },
+    {
+     "de": "die Rehabilitation",
+     "en": "rehabilitation",
+     "pos": "noun",
+     "ex": "Nach dem Herzinfarkt verbrachte er vier Wochen in der Rehabilitation.",
+     "ex_en": "After the heart attack he spent four weeks in rehab.",
+     "plural": "die Rehabilitationen",
+     "use": "produce"
+    },
+    {
+     "de": "die Physiotherapie",
+     "en": "physiotherapy",
+     "pos": "noun",
+     "ex": "Durch regelmäßige Physiotherapie konnte er das Knie wieder voll belasten.",
+     "ex_en": "Thanks to regular physiotherapy he could put full weight on his knee again.",
+     "plural": "die Physiotherapien",
+     "use": "produce"
+    },
+    {
+     "de": "die Kur",
+     "en": "prescribed stay at a health resort; also a course of treatment",
+     "pos": "noun",
+     "ex": "Die Krankenkasse hat ihr eine dreiwöchige Kur an der Ostsee bewilligt.",
+     "ex_en": "The health insurer approved a three-week stay at a Baltic health resort for her.",
+     "plural": "die Kuren",
+     "use": "produce"
+    },
+    {
+     "de": "genesen",
+     "en": "to recover from an illness (formal)",
+     "pos": "verb",
+     "ex": "Die Patientin ist nach wochenlanger Behandlung vollständig genesen.",
+     "ex_en": "After weeks of treatment the patient has made a complete recovery.",
+     "forms": "genest, genas, ist genesen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Heilungsprozess",
+     "en": "healing process",
+     "pos": "noun",
+     "ex": "Rauchen verlangsamt den Heilungsprozess nach Operationen.",
+     "ex_en": "Smoking slows down the healing process after operations.",
+     "plural": "die Heilungsprozesse",
+     "use": "recognise"
+    },
+    {
+     "de": "lindern",
+     "en": "to ease, relieve (pain, suffering, need)",
+     "pos": "verb",
+     "ex": "Die Tabletten lindern zwar die Schmerzen, beseitigen aber nicht deren Ursache.",
+     "ex_en": "The tablets ease the pain, it's true, but do not remove its cause.",
+     "forms": "lindert, linderte, hat gelindert",
+     "use": "produce"
+    },
+    {
+     "de": "die Linderung",
+     "en": "relief, easing",
+     "pos": "noun",
+     "ex": "Das warme Bad brachte ihr etwas Linderung.",
+     "ex_en": "The warm bath brought her some relief.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "verheilen",
+     "en": "to heal up (of a wound or bone)",
+     "pos": "verb",
+     "ex": "Der Bruch ist gut verheilt, sodass der Gips abgenommen werden kann.",
+     "ex_en": "The fracture has healed up well, so the plaster cast can be taken off.",
+     "forms": "verheilt, verheilte, ist verheilt",
+     "use": "recognise"
+    },
+    {
+     "de": "auskurieren",
+     "en": "to recover fully from an illness by resting; separable",
+     "pos": "verb",
+     "ex": "Eine Grippe sollte man zu Hause auskurieren, statt sie im Büro zu verbreiten.",
+     "ex_en": "You should get over flu properly at home rather than spreading it around the office.",
+     "forms": "kuriert aus, kurierte aus, hat auskuriert",
+     "use": "recognise"
+    },
+    {
+     "de": "anschwellen",
+     "en": "to swell up; separable",
+     "pos": "verb",
+     "ex": "Nach dem Insektenstich schwoll ihre Hand stark an.",
+     "ex_en": "After the insect sting her hand swelled up badly.",
+     "forms": "schwillt an, schwoll an, ist angeschwollen",
+     "use": "recognise"
+    },
+    {
+     "de": "sich infizieren mit + Dat.",
+     "en": "to become infected with",
+     "pos": "verb",
+     "ex": "Im Krankenhaus hat er sich mit einem gefährlichen Keim infiziert.",
+     "ex_en": "In hospital he became infected with a dangerous germ.",
+     "forms": "infiziert sich, infizierte sich, hat sich infiziert",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-4-arzneien",
+   "title": "Arzneien und Gesundheitswesen",
+   "title_en": "Medicines and the health system",
+   "words": [
+    {
+     "de": "das Arzneimittel",
+     "en": "medicine, medicinal product (formal and legal term)",
+     "pos": "noun",
+     "ex": "Das Arzneimittel ist erst seit wenigen Monaten auf dem Markt.",
+     "ex_en": "The medicine has only been on the market for a few months.",
+     "plural": "die Arzneimittel",
+     "use": "produce"
+    },
+    {
+     "de": "rezeptpflichtig",
+     "en": "available only with a doctor's prescription",
+     "pos": "adj",
+     "ex": "Starke Schmerzmittel sind in Deutschland rezeptpflichtig.",
+     "ex_en": "Strong painkillers are prescription-only in Germany.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Antibiotikum",
+     "en": "antibiotic",
+     "pos": "noun",
+     "ex": "Gegen Viren hilft ein Antibiotikum überhaupt nicht.",
+     "ex_en": "An antibiotic is no help whatsoever against viruses.",
+     "plural": "die Antibiotika",
+     "use": "produce"
+    },
+    {
+     "de": "dosieren",
+     "en": "to dose",
+     "pos": "verb",
+     "ex": "Bei Kindern muss das Medikament nach Körpergewicht dosiert werden.",
+     "ex_en": "In children the medicine must be dosed according to body weight.",
+     "forms": "dosiert, dosierte, hat dosiert",
+     "use": "recognise"
+    },
+    {
+     "de": "die Dosierung",
+     "en": "dosage",
+     "pos": "noun",
+     "ex": "Die Ärztin hat die Dosierung nach zwei Wochen verringert.",
+     "ex_en": "The doctor reduced the dosage after two weeks.",
+     "plural": "die Dosierungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Beipackzettel",
+     "en": "information leaflet in medicine packaging",
+     "pos": "noun",
+     "ex": "Wer den Beipackzettel liest, erschrickt oft über die möglichen Nebenwirkungen.",
+     "ex_en": "Anyone who reads the information leaflet is often alarmed by the possible side effects.",
+     "plural": "die Beipackzettel",
+     "use": "recognise"
+    },
+    {
+     "de": "das Schmerzmittel",
+     "en": "painkiller",
+     "pos": "noun",
+     "ex": "Häufige Einnahme von Schmerzmitteln kann selbst Kopfschmerzen auslösen.",
+     "ex_en": "Frequent use of painkillers can itself trigger headaches.",
+     "plural": "die Schmerzmittel",
+     "use": "produce"
+    },
+    {
+     "de": "verabreichen",
+     "en": "to administer (a medicine; formal)",
+     "pos": "verb",
+     "ex": "Das Mittel wird dem Patienten über die Vene verabreicht.",
+     "ex_en": "The drug is administered to the patient through a vein.",
+     "forms": "verabreicht, verabreichte, hat verabreicht",
+     "use": "recognise"
+    },
+    {
+     "de": "wirksam",
+     "en": "effective (of a medicine or measure)",
+     "pos": "adj",
+     "ex": "Die Studie konnte nicht belegen, dass das Mittel wirksam ist.",
+     "ex_en": "The study could not prove that the remedy is effective.",
+     "use": "produce"
+    },
+    {
+     "de": "der Behandlungsfehler",
+     "en": "medical malpractice, treatment error",
+     "pos": "noun",
+     "ex": "Die Klage stützt sich auf einen mutmaßlichen Behandlungsfehler des Chirurgen.",
+     "ex_en": "The lawsuit is based on an alleged treatment error by the surgeon.",
+     "plural": "die Behandlungsfehler",
+     "use": "recognise"
+    },
+    {
+     "de": "die Alternativmedizin",
+     "en": "alternative medicine",
+     "pos": "noun",
+     "ex": "Die Wirksamkeit vieler Verfahren der Alternativmedizin ist nicht belegt.",
+     "ex_en": "The effectiveness of many alternative medicine methods is not proven.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Naturheilkunde",
+     "en": "healing with herbs and natural methods",
+     "pos": "noun",
+     "ex": "Immer mehr Ärzte ergänzen ihre Praxis um Angebote aus der Naturheilkunde.",
+     "ex_en": "More and more doctors are adding offers from natural healing to their practice.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Akupunktur",
+     "en": "acupuncture",
+     "pos": "noun",
+     "ex": "Bei chronischen Rückenschmerzen bezahlen die Kassen auch Akupunktur.",
+     "ex_en": "For chronic back pain the insurers also pay for acupuncture.",
+     "plural": "die Akupunkturen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Hebamme",
+     "en": "midwife",
+     "pos": "noun",
+     "ex": "Auf dem Land finden werdende Mütter oft keine Hebamme mehr.",
+     "ex_en": "In the country expectant mothers often can no longer find a midwife.",
+     "plural": "die Hebammen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Chirurg",
+     "en": "surgeon",
+     "pos": "noun",
+     "ex": "Die Chirurgen operierten mehr als acht Stunden lang.",
+     "ex_en": "The surgeons operated for more than eight hours.",
+     "plural": "die Chirurgen",
+     "use": "produce"
+    },
+    {
+     "de": "der Kardiologe",
+     "en": "cardiologist",
+     "pos": "noun",
+     "ex": "Der Kardiologe riet dem Patienten dringend, mit dem Rauchen aufzuhören.",
+     "ex_en": "The cardiologist strongly advised the patient to stop smoking.",
+     "plural": "die Kardiologen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Neurologe",
+     "en": "neurologist",
+     "pos": "noun",
+     "ex": "Wegen der Taubheit in den Fingern wurde sie zum Neurologen überwiesen.",
+     "ex_en": "Because of the numbness in her fingers she was referred to a neurologist.",
+     "plural": "die Neurologen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Orthopäde",
+     "en": "orthopaedist",
+     "pos": "noun",
+     "ex": "Der Orthopäde verschrieb ihm Einlagen für die Schuhe.",
+     "ex_en": "The orthopaedist prescribed him insoles for his shoes.",
+     "plural": "die Orthopäden",
+     "use": "recognise"
+    },
+    {
+     "de": "der Notarzt",
+     "en": "emergency doctor sent to the scene",
+     "pos": "noun",
+     "ex": "Der Notarzt traf wenige Minuten nach dem Unfall ein.",
+     "ex_en": "The emergency doctor arrived a few minutes after the accident.",
+     "plural": "die Notärzte",
+     "use": "produce"
+    },
+    {
+     "de": "die Intensivstation",
+     "en": "intensive care unit",
+     "pos": "noun",
+     "ex": "Auf der Intensivstation fehlt es derzeit an Pflegekräften.",
+     "ex_en": "There is currently a shortage of nursing staff in the intensive care unit.",
+     "plural": "die Intensivstationen",
+     "use": "produce"
+    },
+    {
+     "de": "das Attest",
+     "en": "medical certificate (usually for an institution)",
+     "pos": "noun",
+     "ex": "Für die Befreiung vom Sport verlangt die Schule ein ärztliches Attest.",
+     "ex_en": "The school requires a doctor's certificate for exemption from sport.",
+     "plural": "die Atteste",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sterbehilfe",
+     "en": "assisted dying, euthanasia",
+     "pos": "noun",
+     "ex": "Die Debatte über die Sterbehilfe berührt grundlegende ethische Fragen.",
+     "ex_en": "The debate on assisted dying touches on fundamental ethical questions.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Patientenverfügung",
+     "en": "living will, advance medical directive",
+     "pos": "noun",
+     "ex": "In einer Patientenverfügung legt man fest, welche Behandlungen man im Ernstfall ablehnt.",
+     "ex_en": "In a living will you state which treatments you refuse in a serious situation.",
+     "plural": "die Patientenverfügungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Pflegedienst",
+     "en": "home care service",
+     "pos": "noun",
+     "ex": "Zweimal täglich kommt der Pflegedienst zu dem alten Mann nach Hause.",
+     "ex_en": "Twice a day the home care service visits the old man at home.",
+     "plural": "die Pflegedienste",
+     "use": "produce"
+    },
+    {
+     "de": "die Sterblichkeit",
+     "en": "death rate, mortality",
+     "pos": "noun",
+     "ex": "Die Sterblichkeit von Säuglingen ist im letzten Jahrhundert drastisch gesunken.",
+     "ex_en": "Infant mortality has fallen drastically in the last century.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-4-lebensweise",
+   "title": "Ernährung, Schlaf und Körperfunktionen",
+   "title_en": "Nutrition, sleep and bodily functions",
+   "words": [
+    {
+     "de": "der Alkoholismus",
+     "en": "alcoholism",
+     "pos": "noun",
+     "ex": "Alkoholismus ist in Deutschland seit 1968 als Krankheit anerkannt.",
+     "ex_en": "Alcoholism has been recognised as an illness in Germany since 1968.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Nährstoff",
+     "en": "nutrient",
+     "pos": "noun",
+     "ex": "Beim Kochen geht ein Teil der Nährstoffe verloren.",
+     "ex_en": "Some of the nutrients are lost during cooking.",
+     "plural": "die Nährstoffe",
+     "use": "produce"
+    },
+    {
+     "de": "der Ballaststoff",
+     "en": "dietary fibre",
+     "pos": "noun",
+     "ex": "Vollkornprodukte enthalten viele Ballaststoffe, die lange satt machen.",
+     "ex_en": "Wholemeal products contain a lot of dietary fibre, which keeps you full for a long time.",
+     "plural": "die Ballaststoffe",
+     "use": "recognise"
+    },
+    {
+     "de": "das Spurenelement",
+     "en": "trace element",
+     "pos": "noun",
+     "ex": "Zink und Selen zählen zu den wichtigen Spurenelementen.",
+     "ex_en": "Zinc and selenium are among the important trace elements.",
+     "plural": "die Spurenelemente",
+     "use": "recognise"
+    },
+    {
+     "de": "das Cholesterin",
+     "en": "cholesterol",
+     "pos": "noun",
+     "ex": "Zu viel Cholesterin im Blut erhöht das Risiko für Gefäßerkrankungen.",
+     "ex_en": "Too much cholesterol in the blood increases the risk of vascular diseases.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Blutzucker",
+     "en": "blood sugar",
+     "pos": "noun",
+     "ex": "Weißbrot lässt den Blutzucker schnell ansteigen.",
+     "ex_en": "White bread makes blood sugar rise rapidly.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Tiefschlaf",
+     "en": "deep sleep",
+     "pos": "noun",
+     "ex": "Im Tiefschlaf regeneriert sich der Körper besonders gut.",
+     "ex_en": "In deep sleep the body regenerates especially well.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Schlafstörung",
+     "en": "sleep disorder",
+     "pos": "noun",
+     "ex": "Schlafstörungen gehören zu den häufigsten Folgen von Dauerstress.",
+     "ex_en": "Sleep disorders are among the most common effects of constant stress.",
+     "plural": "die Schlafstörungen",
+     "use": "produce"
+    },
+    {
+     "de": "schnarchen",
+     "en": "to snore",
+     "pos": "verb",
+     "ex": "Wer laut schnarcht, schläft oft schlecht und ist tagsüber müde.",
+     "ex_en": "People who snore loudly often sleep badly and are tired during the day.",
+     "forms": "schnarcht, schnarchte, hat geschnarcht",
+     "use": "produce"
+    },
+    {
+     "de": "der Schichtdienst",
+     "en": "shift work",
+     "pos": "noun",
+     "ex": "Langjähriger Schichtdienst bringt den Biorhythmus durcheinander.",
+     "ex_en": "Years of shift work upset the body's rhythm.",
+     "plural": "die Schichtdienste",
+     "use": "produce"
+    },
+    {
+     "de": "die Wechseljahre (Pl.)",
+     "en": "menopause",
+     "pos": "noun",
+     "ex": "In den Wechseljahren leiden viele Frauen unter Hitzewallungen.",
+     "ex_en": "During the menopause many women suffer from hot flushes.",
+     "plural": "–",
+     "use": "recognise"
+    },
+    {
+     "de": "die Pubertät",
+     "en": "puberty",
+     "pos": "noun",
+     "ex": "In der Pubertät verändert sich der Schlafrhythmus von Jugendlichen.",
+     "ex_en": "During puberty the sleep rhythm of adolescents changes.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Entzug",
+     "en": "withdrawal from an addictive drug; deprivation",
+     "pos": "noun",
+     "ex": "Der kalte Entzug von Alkohol kann lebensgefährlich sein.",
+     "ex_en": "Cold-turkey withdrawal from alcohol can be life-threatening.",
+     "plural": "die Entzüge",
+     "use": "recognise"
+    },
+    {
+     "de": "das Nikotin",
+     "en": "nicotine",
+     "pos": "noun",
+     "ex": "Nikotin macht schneller abhängig als viele andere Drogen.",
+     "ex_en": "Nicotine causes addiction more quickly than many other drugs.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Verdauung",
+     "en": "digestion",
+     "pos": "noun",
+     "ex": "Bewegung nach dem Essen fördert die Verdauung.",
+     "ex_en": "Exercise after eating aids digestion.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kalorie",
+     "en": "calorie",
+     "pos": "noun",
+     "ex": "Softdrinks liefern viele Kalorien, machen aber kaum satt.",
+     "ex_en": "Soft drinks provide a lot of calories but hardly fill you up.",
+     "plural": "die Kalorien",
+     "use": "produce"
+    },
+    {
+     "de": "das Fasten",
+     "en": "fasting",
+     "pos": "noun",
+     "ex": "Das zeitweise Fasten gilt derzeit als Trend unter Gesundheitsbewussten.",
+     "ex_en": "Intermittent fasting is currently a trend among the health-conscious.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Mineralstoff",
+     "en": "dietary mineral (calcium, magnesium)",
+     "pos": "noun",
+     "ex": "Beim Schwitzen verliert der Körper Wasser und Mineralstoffe.",
+     "ex_en": "When sweating the body loses water and minerals.",
+     "plural": "die Mineralstoffe",
+     "use": "recognise"
+    },
+    {
+     "de": "die innere Uhr",
+     "en": "the body's natural clock",
+     "pos": "phrase",
+     "ex": "Die Zeitumstellung bringt die innere Uhr vieler Menschen durcheinander.",
+     "ex_en": "The clock change throws many people's body clocks out of sync.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Nickerchen",
+     "en": "short nap",
+     "pos": "noun",
+     "ex": "Ein kurzes Nickerchen nach dem Mittagessen steigert die Konzentration.",
+     "ex_en": "A short nap after lunch increases concentration.",
+     "plural": "die Nickerchen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Atmung",
+     "en": "breathing, respiration",
+     "pos": "noun",
+     "ex": "Beim Yoga wird die Bewegung mit der Atmung verbunden.",
+     "ex_en": "In yoga movement is linked to breathing.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "schlucken",
+     "en": "to swallow",
+     "pos": "verb",
+     "ex": "Mit der Halsentzündung konnte der Junge kaum schlucken.",
+     "ex_en": "With the sore throat the boy could hardly swallow.",
+     "forms": "schluckt, schluckte, hat geschluckt",
+     "use": "produce"
+    },
+    {
+     "de": "niesen",
+     "en": "to sneeze",
+     "pos": "verb",
+     "ex": "Wer niest, sollte sich die Armbeuge vor den Mund halten.",
+     "ex_en": "Anyone who sneezes should hold the crook of their arm in front of their mouth.",
+     "forms": "niest, nieste, hat geniest",
+     "use": "produce"
+    },
+    {
+     "de": "bluten",
+     "en": "to bleed",
+     "pos": "verb",
+     "ex": "Die Wunde blutete so stark, dass sie genäht werden musste.",
+     "ex_en": "The wound was bleeding so heavily that it had to be stitched.",
+     "forms": "blutet, blutete, hat geblutet",
+     "use": "produce"
+    },
+    {
+     "de": "die Blutgruppe",
+     "en": "blood group",
+     "pos": "noun",
+     "ex": "Menschen mit der Blutgruppe 0 negativ gelten als Universalspender.",
+     "ex_en": "People with the blood group 0 negative are considered universal donors.",
+     "plural": "die Blutgruppen",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-4-gefuehle",
+   "title": "Gefühle benennen",
+   "title_en": "Naming emotions",
+   "words": [
+    {
+     "de": "der Kummer",
+     "en": "quiet, lasting sorrow or worry",
+     "pos": "noun",
+     "ex": "Vor lauter Kummer konnte die Witwe nächtelang nicht schlafen.",
+     "ex_en": "Out of sheer sorrow the widow couldn't sleep for nights on end.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Schuldgefühl",
+     "en": "feeling of guilt",
+     "pos": "noun",
+     "ex": "Nach dem Streit plagten ihn heftige Schuldgefühle.",
+     "ex_en": "After the argument he was tormented by intense feelings of guilt.",
+     "plural": "die Schuldgefühle",
+     "use": "produce"
+    },
+    {
+     "de": "die Reue",
+     "en": "remorse, regret for one's own wrong",
+     "pos": "noun",
+     "ex": "Vor Gericht zeigte der Angeklagte keinerlei Reue.",
+     "ex_en": "In court the defendant showed no remorse at all.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Mitgefühl",
+     "en": "sympathy, compassion",
+     "pos": "noun",
+     "ex": "Der Präsident sprach den Opfern sein tiefes Mitgefühl aus.",
+     "ex_en": "The president expressed his deep sympathy to the victims.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Verachtung",
+     "en": "contempt",
+     "pos": "noun",
+     "ex": "Mit unverhohlener Verachtung blickte er auf seine Kollegen herab.",
+     "ex_en": "He looked down on his colleagues with undisguised contempt.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Zorn",
+     "en": "wrath (stronger and more literary than everyday anger)",
+     "pos": "noun",
+     "ex": "Die Entscheidung der Regierung erregte den Zorn der Bevölkerung.",
+     "ex_en": "The government's decision aroused the wrath of the population.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Geborgenheit",
+     "en": "feeling of being safe and sheltered",
+     "pos": "noun",
+     "ex": "Kinder brauchen vor allem Liebe und Geborgenheit.",
+     "ex_en": "Children need above all love and a sense of security.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Ehrfurcht",
+     "en": "awe, deep respect",
+     "pos": "noun",
+     "ex": "Vor der alten Kathedrale blieben die Besucher voller Ehrfurcht stehen.",
+     "ex_en": "The visitors stopped in awe in front of the old cathedral.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Verlegenheit",
+     "en": "embarrassment; also an awkward position",
+     "pos": "noun",
+     "ex": "Vor Verlegenheit wurde der junge Mann rot.",
+     "ex_en": "The young man went red with embarrassment.",
+     "plural": "die Verlegenheiten",
+     "use": "produce"
+    },
+    {
+     "de": "das Urvertrauen",
+     "en": "basic trust formed in early childhood",
+     "pos": "noun",
+     "ex": "Das Urvertrauen entsteht in den ersten Lebensjahren.",
+     "ex_en": "Basic trust develops in the first years of life.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Anspannung",
+     "en": "tension, strain",
+     "pos": "noun",
+     "ex": "Vor dem Finale war die Anspannung den Spielern anzusehen.",
+     "ex_en": "The tension was visible on the players before the final.",
+     "plural": "die Anspannungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Stimmungsschwankung",
+     "en": "mood swing",
+     "pos": "noun",
+     "ex": "Schlafmangel kann zu starken Stimmungsschwankungen führen.",
+     "ex_en": "Lack of sleep can lead to severe mood swings.",
+     "plural": "die Stimmungsschwankungen",
+     "use": "produce"
+    },
+    {
+     "de": "das Gemüt",
+     "en": "temperament, mind and heart (one's inner emotional nature)",
+     "pos": "noun",
+     "ex": "Die Debatte über das Tempolimit erhitzt seit Jahren die Gemüter.",
+     "ex_en": "The debate on the speed limit has been stirring up emotions for years.",
+     "plural": "die Gemüter",
+     "use": "recognise"
+    },
+    {
+     "de": "die Niedergeschlagenheit",
+     "en": "low spirits, dejection",
+     "pos": "noun",
+     "ex": "Nach der Kündigung überkam ihn eine tiefe Niedergeschlagenheit.",
+     "ex_en": "After the dismissal he was overcome by deep dejection.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Schwermut",
+     "en": "deep, lasting sadness, melancholy (literary)",
+     "pos": "noun",
+     "ex": "Die Gedichte aus seinen letzten Jahren sind von Schwermut geprägt.",
+     "ex_en": "The poems from his last years are marked by deep melancholy.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Missgunst",
+     "en": "begrudging envy, resentment of others' success",
+     "pos": "noun",
+     "ex": "In der kleinen Abteilung herrschten Neid und Missgunst.",
+     "ex_en": "Envy and resentment prevailed in the small department.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Schadenfreude",
+     "en": "schadenfreude",
+     "pos": "noun",
+     "ex": "Mit kaum verhohlener Schadenfreude kommentierte die Opposition den Rücktritt.",
+     "ex_en": "With barely concealed schadenfreude the opposition commented on the resignation.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kränkung",
+     "en": "emotional hurt from an insult, slight",
+     "pos": "noun",
+     "ex": "Die Nichteinladung empfand sie als persönliche Kränkung.",
+     "ex_en": "She felt not being invited to be a personal slight.",
+     "plural": "die Kränkungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Verletzlichkeit",
+     "en": "vulnerability",
+     "pos": "noun",
+     "ex": "Die Pandemie hat vielen ihre eigene Verletzlichkeit vor Augen geführt.",
+     "ex_en": "The pandemic brought home to many people their own vulnerability.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Bestürzung",
+     "en": "dismay, consternation",
+     "pos": "noun",
+     "ex": "Die Nachricht vom Tod der Politikerin löste große Bestürzung aus.",
+     "ex_en": "The news of the politician's death caused great dismay.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Entsetzen",
+     "en": "horror",
+     "pos": "noun",
+     "ex": "Mit Entsetzen verfolgte die Welt die Bilder der Katastrophe.",
+     "ex_en": "The world followed the images of the disaster with horror.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Beklemmung",
+     "en": "oppressive anxiety, tightness in the chest",
+     "pos": "noun",
+     "ex": "In engen Räumen überkommt ihn ein Gefühl der Beklemmung.",
+     "ex_en": "In confined rooms he is overcome by a feeling of oppressive anxiety.",
+     "plural": "die Beklemmungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Verbitterung",
+     "en": "bitterness from long disappointment",
+     "pos": "noun",
+     "ex": "Aus seinen Worten sprach die Verbitterung über die verpassten Chancen.",
+     "ex_en": "His words expressed his bitterness about the missed opportunities.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Genugtuung",
+     "en": "satisfaction at being proved right or at justice being done",
+     "pos": "noun",
+     "ex": "Mit Genugtuung nahm die Klägerin das Urteil zur Kenntnis.",
+     "ex_en": "The plaintiff noted the verdict with satisfaction.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Gleichgültigkeit",
+     "en": "indifference",
+     "pos": "noun",
+     "ex": "Das Leid der Flüchtlinge stößt vielerorts auf Gleichgültigkeit.",
+     "ex_en": "The suffering of the refugees meets with indifference in many places.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Antriebslosigkeit",
+     "en": "lack of drive, listlessness",
+     "pos": "noun",
+     "ex": "Antriebslosigkeit gehört zu den typischen Anzeichen einer Depression.",
+     "ex_en": "Listlessness is one of the typical signs of depression.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Euphorie",
+     "en": "euphoria",
+     "pos": "noun",
+     "ex": "Nach dem Sieg herrschte in der ganzen Stadt Euphorie.",
+     "ex_en": "After the victory there was euphoria throughout the city.",
+     "plural": "die Euphorien",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ausgeglichenheit",
+     "en": "inner balance, even temper",
+     "pos": "noun",
+     "ex": "Seine Ausgeglichenheit wirkt auch auf das Team beruhigend.",
+     "ex_en": "His even temper also has a calming effect on the team.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-4-stimmungen",
+   "title": "Stimmungen und Reaktionen",
+   "title_en": "Moods and reactions",
+   "words": [
+    {
+     "de": "ergriffen",
+     "en": "deeply moved (in a solemn way, stronger than touched)",
+     "pos": "adj",
+     "ex": "Ergriffen lauschten die Gäste der Trauerrede.",
+     "ex_en": "Deeply moved, the guests listened to the funeral speech.",
+     "use": "recognise"
+    },
+    {
+     "de": "gerührt",
+     "en": "touched (by something kind or sweet)",
+     "pos": "adj",
+     "ex": "Die alte Dame war über den Besuch der Kinder sichtlich gerührt.",
+     "ex_en": "The old lady was visibly touched by the children's visit.",
+     "use": "produce"
+    },
+    {
+     "de": "bedrückt",
+     "en": "weighed down by worry, troubled",
+     "pos": "adj",
+     "ex": "Seit der Diagnose wirkt die sonst so fröhliche Frau bedrückt.",
+     "ex_en": "Since the diagnosis the otherwise so cheerful woman has seemed troubled.",
+     "use": "recognise"
+    },
+    {
+     "de": "niedergeschlagen",
+     "en": "dejected, downcast",
+     "pos": "adj",
+     "ex": "Niedergeschlagen verließ der Trainer nach der Niederlage das Stadion.",
+     "ex_en": "Dejected, the coach left the stadium after the defeat.",
+     "use": "recognise"
+    },
+    {
+     "de": "schwermütig",
+     "en": "melancholic, heavy-hearted",
+     "pos": "adj",
+     "ex": "Der schwermütige Klang des Cellos passt gut zu diesem Film.",
+     "ex_en": "The melancholic sound of the cello suits this film well.",
+     "use": "recognise"
+    },
+    {
+     "de": "gereizt",
+     "en": "irritable, on edge (a passing state)",
+     "pos": "adj",
+     "ex": "Wegen der Hitze und des Staus waren alle im Bus gereizt.",
+     "ex_en": "Because of the heat and the traffic jam everyone on the bus was on edge.",
+     "use": "produce"
+    },
+    {
+     "de": "beschämt",
+     "en": "ashamed, abashed",
+     "pos": "adj",
+     "ex": "Beschämt musste der Minister seinen Fehler eingestehen.",
+     "ex_en": "Abashed, the minister had to admit his mistake.",
+     "use": "recognise"
+    },
+    {
+     "de": "schuldbewusst",
+     "en": "guilty-looking, aware of having done wrong",
+     "pos": "adj",
+     "ex": "Der Hund sah schuldbewusst unter dem Tisch hervor.",
+     "ex_en": "The dog looked guiltily out from under the table.",
+     "use": "recognise"
+    },
+    {
+     "de": "missgünstig",
+     "en": "begrudging, resentful of others' good fortune",
+     "pos": "adj",
+     "ex": "Missgünstige Nachbarn verbreiteten Gerüchte über die neue Familie.",
+     "ex_en": "Resentful neighbours spread rumours about the new family.",
+     "use": "recognise"
+    },
+    {
+     "de": "schadenfroh",
+     "en": "gloating over someone's misfortune",
+     "pos": "adj",
+     "ex": "Schadenfroh grinste der Kollege, als dem Chef der Kaffee über die Hose lief.",
+     "ex_en": "The colleague grinned gloatingly when the coffee spilled over the boss's trousers.",
+     "use": "recognise"
+    },
+    {
+     "de": "gekränkt",
+     "en": "hurt, offended (one's feelings or pride)",
+     "pos": "adj",
+     "ex": "Gekränkt zog sich die Autorin nach der schlechten Kritik zurück.",
+     "ex_en": "Hurt, the author withdrew after the bad review.",
+     "use": "produce"
+    },
+    {
+     "de": "kränken",
+     "en": "to hurt someone's feelings or pride",
+     "pos": "verb",
+     "ex": "Die abfällige Bemerkung hat die Kollegin zutiefst gekränkt.",
+     "ex_en": "The disparaging remark deeply hurt the colleague's feelings.",
+     "forms": "kränkt, kränkte, hat gekränkt",
+     "use": "produce"
+    },
+    {
+     "de": "verletzlich",
+     "en": "vulnerable, easily hurt",
+     "pos": "adj",
+     "ex": "Hinter seiner harten Schale ist er sehr verletzlich.",
+     "ex_en": "Behind his tough exterior he is very vulnerable.",
+     "use": "produce"
+    },
+    {
+     "de": "fassungslos",
+     "en": "stunned, unable to comprehend",
+     "pos": "adj",
+     "ex": "Fassungslos standen die Anwohner vor den Trümmern ihrer Häuser.",
+     "ex_en": "The residents stood stunned before the ruins of their houses.",
+     "use": "produce"
+    },
+    {
+     "de": "bestürzt",
+     "en": "dismayed, shaken (by bad news)",
+     "pos": "adj",
+     "ex": "Der Bürgermeister zeigte sich bestürzt über den Anschlag.",
+     "ex_en": "The mayor said he was shaken by the attack.",
+     "use": "recognise"
+    },
+    {
+     "de": "verblüfft",
+     "en": "astonished, taken aback (by something surprising, not bad)",
+     "pos": "adj",
+     "ex": "Das Publikum war über den Trick des Zauberers völlig verblüfft.",
+     "ex_en": "The audience were completely astonished by the magician's trick.",
+     "use": "recognise"
+    },
+    {
+     "de": "verunsichern",
+     "en": "to make someone feel unsure or uneasy",
+     "pos": "verb",
+     "ex": "Die widersprüchlichen Meldungen verunsichern viele Patienten.",
+     "ex_en": "The contradictory reports make many patients uneasy.",
+     "forms": "verunsichert, verunsicherte, hat verunsichert",
+     "use": "produce"
+    },
+    {
+     "de": "beklommen",
+     "en": "uneasy, anxious (with a tight feeling)",
+     "pos": "adj",
+     "ex": "Mit beklommenem Gefühl betrat er das Büro der Direktorin.",
+     "ex_en": "With an uneasy feeling he entered the headmistress's office.",
+     "use": "recognise"
+    },
+    {
+     "de": "verbittert",
+     "en": "embittered",
+     "pos": "adj",
+     "ex": "Der einst gefeierte Künstler starb einsam und verbittert.",
+     "ex_en": "The once celebrated artist died lonely and embittered.",
+     "use": "recognise"
+    },
+    {
+     "de": "nachtragend",
+     "en": "unforgiving, bearing a grudge",
+     "pos": "adj",
+     "ex": "Sie ist zum Glück nicht nachtragend und hat den Streit schnell vergessen.",
+     "ex_en": "Fortunately she doesn't bear grudges and quickly forgot the argument.",
+     "use": "recognise"
+    },
+    {
+     "de": "antriebslos",
+     "en": "listless, without motivation",
+     "pos": "adj",
+     "ex": "Im Winter fühlen sich viele Menschen müde und antriebslos.",
+     "ex_en": "In winter many people feel tired and listless.",
+     "use": "recognise"
+    },
+    {
+     "de": "sich ekeln vor + Dat.",
+     "en": "to be disgusted by, physically revolted",
+     "pos": "verb",
+     "ex": "Viele Menschen ekeln sich vor Spinnen und Schlangen.",
+     "ex_en": "Many people are revolted by spiders and snakes.",
+     "forms": "ekelt sich, ekelte sich, hat sich geekelt",
+     "use": "produce"
+    },
+    {
+     "de": "sich sehnen nach + Dat.",
+     "en": "to long for, yearn for",
+     "pos": "verb",
+     "ex": "Nach Jahren im Ausland sehnte sie sich nach ihrer Heimat.",
+     "ex_en": "After years abroad she longed for her home country.",
+     "forms": "sehnt sich, sehnte sich, hat sich gesehnt",
+     "use": "produce"
+    },
+    {
+     "de": "verachten",
+     "en": "to despise, feel contempt for",
+     "pos": "verb",
+     "ex": "Er verachtet Menschen, die sich bei den Mächtigen einschmeicheln.",
+     "ex_en": "He despises people who curry favour with the powerful.",
+     "forms": "verachtet, verachtete, hat verachtet",
+     "use": "produce"
+    },
+    {
+     "de": "verabscheuen",
+     "en": "to loathe, abhor (morally, stronger than disliking)",
+     "pos": "verb",
+     "ex": "Sie verabscheut jede Form von Gewalt.",
+     "ex_en": "She abhors any form of violence.",
+     "forms": "verabscheut, verabscheute, hat verabscheut",
+     "use": "recognise"
+    },
+    {
+     "de": "trauern um + Akk.",
+     "en": "to mourn, grieve for",
+     "pos": "verb",
+     "ex": "Das ganze Dorf trauert um den verstorbenen Pfarrer.",
+     "ex_en": "The whole village is mourning the late priest.",
+     "forms": "trauert, trauerte, hat getrauert",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-4-psyche",
+   "title": "Psyche, Stress und Therapie",
+   "title_en": "The mind, stress and therapy",
+   "words": [
+    {
+     "de": "der Psychiater",
+     "en": "psychiatrist",
+     "pos": "noun",
+     "ex": "Der Psychiater verschrieb ihr ein Antidepressivum.",
+     "ex_en": "The psychiatrist prescribed her an antidepressant.",
+     "plural": "die Psychiater",
+     "use": "produce"
+    },
+    {
+     "de": "der Psychotherapeut",
+     "en": "psychotherapist",
+     "pos": "noun",
+     "ex": "Auf einen Termin beim Psychotherapeuten wartet man oft monatelang.",
+     "ex_en": "You often wait months for an appointment with a psychotherapist.",
+     "plural": "die Psychotherapeuten",
+     "use": "produce"
+    },
+    {
+     "de": "die Verhaltenstherapie",
+     "en": "behaviour therapy",
+     "pos": "noun",
+     "ex": "Gegen Ängste hilft häufig eine Verhaltenstherapie.",
+     "ex_en": "A behavioural therapy often helps against anxieties.",
+     "plural": "die Verhaltenstherapien",
+     "use": "recognise"
+    },
+    {
+     "de": "die Psychoanalyse",
+     "en": "psychoanalysis",
+     "pos": "noun",
+     "ex": "Sigmund Freud gilt als Begründer der Psychoanalyse.",
+     "ex_en": "Sigmund Freud is considered the founder of psychoanalysis.",
+     "plural": "die Psychoanalysen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Trauma",
+     "en": "trauma",
+     "pos": "noun",
+     "ex": "Viele Soldaten kehren mit einem schweren Trauma aus dem Krieg zurück.",
+     "ex_en": "Many soldiers return from war with severe trauma.",
+     "plural": "die Traumata",
+     "use": "produce"
+    },
+    {
+     "de": "traumatisch",
+     "en": "traumatic",
+     "pos": "adj",
+     "ex": "Das traumatische Erlebnis verfolgte ihn noch Jahre später.",
+     "ex_en": "The traumatic experience still haunted him years later.",
+     "use": "produce"
+    },
+    {
+     "de": "depressiv",
+     "en": "depressed",
+     "pos": "adj",
+     "ex": "Depressive Patienten fühlen sich oft innerlich leer.",
+     "ex_en": "Patients with depression often feel empty inside.",
+     "use": "produce"
+    },
+    {
+     "de": "die Panikattacke",
+     "en": "panic attack",
+     "pos": "noun",
+     "ex": "Im Aufzug erlitt er plötzlich eine Panikattacke.",
+     "ex_en": "In the lift he suddenly had a panic attack.",
+     "plural": "die Panikattacken",
+     "use": "produce"
+    },
+    {
+     "de": "die Phobie",
+     "en": "phobia",
+     "pos": "noun",
+     "ex": "Eine Phobie vor Spritzen hält manche Menschen vom Arztbesuch ab.",
+     "ex_en": "A phobia of injections stops some people from going to the doctor.",
+     "plural": "die Phobien",
+     "use": "produce"
+    },
+    {
+     "de": "die Zwangsstörung",
+     "en": "obsessive-compulsive disorder",
+     "pos": "noun",
+     "ex": "Wer an einer Zwangsstörung leidet, wäscht sich mitunter Dutzende Male am Tag die Hände.",
+     "ex_en": "People suffering from obsessive-compulsive disorder sometimes wash their hands dozens of times a day.",
+     "plural": "die Zwangsstörungen",
+     "use": "recognise"
+    },
+    {
+     "de": "zwanghaft",
+     "en": "compulsive, obsessive",
+     "pos": "adj",
+     "ex": "Er kontrolliert zwanghaft, ob die Tür wirklich abgeschlossen ist.",
+     "ex_en": "He compulsively checks whether the door is really locked.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Schizophrenie",
+     "en": "schizophrenia",
+     "pos": "noun",
+     "ex": "Die Schizophrenie hat nichts mit einer gespaltenen Persönlichkeit zu tun.",
+     "ex_en": "Schizophrenia has nothing to do with a split personality.",
+     "plural": "die Schizophrenien",
+     "use": "recognise"
+    },
+    {
+     "de": "die Wahnvorstellung",
+     "en": "delusion",
+     "pos": "noun",
+     "ex": "Der Patient litt unter der Wahnvorstellung, verfolgt zu werden.",
+     "ex_en": "The patient suffered from the delusion of being followed.",
+     "plural": "die Wahnvorstellungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Halluzination",
+     "en": "hallucination",
+     "pos": "noun",
+     "ex": "Extremer Schlafentzug kann Halluzinationen hervorrufen.",
+     "ex_en": "Extreme sleep deprivation can cause hallucinations.",
+     "plural": "die Halluzinationen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Suizid",
+     "en": "suicide",
+     "pos": "noun",
+     "ex": "Die Telefonseelsorge bietet Menschen, die an Suizid denken, rund um die Uhr Hilfe an.",
+     "ex_en": "The helpline offers help around the clock to people thinking about suicide.",
+     "plural": "die Suizide",
+     "use": "produce"
+    },
+    {
+     "de": "die Selbsthilfegruppe",
+     "en": "self-help group",
+     "pos": "noun",
+     "ex": "In der Selbsthilfegruppe tauschen sich die Betroffenen über ihren Alltag aus.",
+     "ex_en": "In the self-help group those affected talk about their everyday lives.",
+     "plural": "die Selbsthilfegruppen",
+     "use": "produce"
+    },
+    {
+     "de": "der Nervenzusammenbruch",
+     "en": "nervous breakdown",
+     "pos": "noun",
+     "ex": "Nach monatelanger Überlastung erlitt sie einen Nervenzusammenbruch.",
+     "ex_en": "After months of overwork she had a nervous breakdown.",
+     "plural": "die Nervenzusammenbrüche",
+     "use": "produce"
+    },
+    {
+     "de": "die Verdrängung",
+     "en": "pushing painful memories out of awareness; also displacement (of competitors, species)",
+     "pos": "noun",
+     "ex": "Die Verdrängung schmerzhafter Erlebnisse führt oft später zu Beschwerden.",
+     "ex_en": "Repressing painful experiences often leads to problems later.",
+     "plural": "die Verdrängungen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Unterbewusstsein",
+     "en": "the part of the mind below awareness",
+     "pos": "noun",
+     "ex": "Werbung versucht, unser Unterbewusstsein zu beeinflussen.",
+     "ex_en": "Advertising tries to influence our subconscious.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Abwehrmechanismus",
+     "en": "defence mechanism",
+     "pos": "noun",
+     "ex": "Humor kann auch ein Abwehrmechanismus sein.",
+     "ex_en": "Humour can also be a defence mechanism.",
+     "plural": "die Abwehrmechanismen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Reizüberflutung",
+     "en": "sensory overload",
+     "pos": "noun",
+     "ex": "Die ständige Reizüberflutung durch Smartphones erschwert das Abschalten.",
+     "ex_en": "The constant sensory overload from smartphones makes it harder to switch off.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "sich überfordert fühlen",
+     "en": "to feel unable to cope, out of one's depth",
+     "pos": "phrase",
+     "ex": "Viele Berufsanfänger fühlen sich in den ersten Monaten überfordert.",
+     "ex_en": "Many people starting work feel out of their depth in the first few months.",
+     "use": "produce"
+    },
+    {
+     "de": "die Stressbewältigung",
+     "en": "coping with pressure, stress management",
+     "pos": "noun",
+     "ex": "Die Firma bietet ihren Beschäftigten Kurse zur Stressbewältigung an.",
+     "ex_en": "The company offers its employees courses in stress management.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Cortisol",
+     "en": "cortisol",
+     "pos": "noun",
+     "ex": "Bei chronischem Stress bleibt der Spiegel von Cortisol dauerhaft erhöht.",
+     "ex_en": "With chronic stress the level of cortisol remains permanently raised.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Adrenalin",
+     "en": "adrenaline",
+     "pos": "noun",
+     "ex": "In der Gefahr schüttet der Körper Adrenalin aus.",
+     "ex_en": "In danger the body releases adrenaline.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Dopamin",
+     "en": "dopamine",
+     "pos": "noun",
+     "ex": "Likes in sozialen Medien lösen im Gehirn die Ausschüttung von Dopamin aus.",
+     "ex_en": "Likes on social media trigger the release of dopamine in the brain.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Serotonin",
+     "en": "serotonin",
+     "pos": "noun",
+     "ex": "Bestimmte Medikamente erhöhen den Serotonin-Spiegel im Gehirn.",
+     "ex_en": "Certain medicines raise the serotonin level in the brain.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "achtsam",
+     "en": "mindful, attentive to the present moment",
+     "pos": "adj",
+     "ex": "Wer achtsam isst, bemerkt früher, wann er satt ist.",
+     "ex_en": "Those who eat mindfully notice sooner when they are full.",
+     "use": "produce"
+    },
+    {
+     "de": "meditieren",
+     "en": "to meditate",
+     "pos": "verb",
+     "ex": "Der Manager meditiert jeden Morgen eine halbe Stunde vor der Arbeit.",
+     "ex_en": "The manager meditates for half an hour every morning before work.",
+     "forms": "meditiert, meditierte, hat meditiert",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-4-persoenlichkeit",
+   "title": "Persönlichkeit und Selbstbild",
+   "title_en": "Personality and self-image",
+   "words": [
+    {
+     "de": "das Selbstwertgefühl",
+     "en": "sense of self-worth, self-esteem",
+     "pos": "noun",
+     "ex": "Dauernde Kritik kann das Selbstwertgefühl von Kindern nachhaltig beschädigen.",
+     "ex_en": "Constant criticism can permanently damage children's self-esteem.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Selbstvertrauen",
+     "en": "confidence in one's own abilities",
+     "pos": "noun",
+     "ex": "Der erste große Sieg gab der jungen Tennisspielerin viel Selbstvertrauen.",
+     "ex_en": "The first big win gave the young tennis player a lot of confidence.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Selbstbild",
+     "en": "image one has of oneself",
+     "pos": "noun",
+     "ex": "Soziale Medien können das Selbstbild von Jugendlichen verzerren.",
+     "ex_en": "Social media can distort young people's self-image.",
+     "plural": "die Selbstbilder",
+     "use": "produce"
+    },
+    {
+     "de": "das Selbstmitleid",
+     "en": "self-pity",
+     "pos": "noun",
+     "ex": "Statt in Selbstmitleid zu versinken, suchte er sich neue Aufgaben.",
+     "ex_en": "Instead of sinking into self-pity he looked for new tasks.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Selbstbeherrschung",
+     "en": "self-control (of one's temper)",
+     "pos": "noun",
+     "ex": "In dieser Situation verlor der sonst so ruhige Richter seine Selbstbeherrschung.",
+     "ex_en": "In this situation the normally so calm judge lost his self-control.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Selbstzweifel",
+     "en": "self-doubt",
+     "pos": "noun",
+     "ex": "Trotz ihres Erfolges wird die Autorin immer wieder von Selbstzweifeln geplagt.",
+     "ex_en": "Despite her success the author is plagued again and again by self-doubt.",
+     "plural": "die Selbstzweifel",
+     "use": "produce"
+    },
+    {
+     "de": "das Ego",
+     "en": "ego",
+     "pos": "noun",
+     "ex": "Sein Ego ließ es nicht zu, die Niederlage einzugestehen.",
+     "ex_en": "His ego wouldn't allow him to admit the defeat.",
+     "plural": "die Egos",
+     "use": "recognise"
+    },
+    {
+     "de": "der Narzissmus",
+     "en": "narcissism",
+     "pos": "noun",
+     "ex": "Dem Politiker wird immer wieder ein ausgeprägter Narzissmus nachgesagt.",
+     "ex_en": "The politician is repeatedly said to have a pronounced narcissism.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Perfektionismus",
+     "en": "perfectionism",
+     "pos": "noun",
+     "ex": "Übertriebener Perfektionismus kann zu Burnout führen.",
+     "ex_en": "Excessive perfectionism can lead to burnout.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Prägung",
+     "en": "lasting influence in early life, formative imprint",
+     "pos": "noun",
+     "ex": "Frühkindliche Prägungen wirken oft bis ins hohe Alter nach.",
+     "ex_en": "Early childhood influences often continue to have an effect into old age.",
+     "plural": "die Prägungen",
+     "use": "recognise"
+    },
+    {
+     "de": "veranlagt",
+     "en": "having a natural disposition",
+     "pos": "adj",
+     "ex": "Musikalisch veranlagte Kinder lernen Instrumente oft besonders schnell.",
+     "ex_en": "Children with a natural gift for music often learn instruments especially fast.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Charakterzug",
+     "en": "character trait",
+     "pos": "noun",
+     "ex": "Ungeduld ist sein auffälligster Charakterzug.",
+     "ex_en": "Impatience is his most striking trait.",
+     "plural": "die Charakterzüge",
+     "use": "produce"
+    },
+    {
+     "de": "das Temperament",
+     "en": "temperament",
+     "pos": "noun",
+     "ex": "Mit ihrem lebhaften Temperament brachte sie Schwung ins Büro.",
+     "ex_en": "With her lively temperament she brought energy to the office.",
+     "plural": "die Temperamente",
+     "use": "produce"
+    },
+    {
+     "de": "extrovertiert",
+     "en": "extroverted",
+     "pos": "adj",
+     "ex": "Extrovertierte Menschen knüpfen meist schnell neue Kontakte.",
+     "ex_en": "Extroverted people usually make new contacts quickly.",
+     "use": "produce"
+    },
+    {
+     "de": "introvertiert",
+     "en": "introverted",
+     "pos": "adj",
+     "ex": "Introvertierte Mitarbeiter blühen oft eher in kleinen Teams auf.",
+     "ex_en": "Introverted staff often flourish more in small teams.",
+     "use": "produce"
+    },
+    {
+     "de": "die Hemmung",
+     "en": "inhibition, scruple",
+     "pos": "noun",
+     "ex": "Im Internet verlieren viele Menschen ihre Hemmungen.",
+     "ex_en": "On the internet many people lose their inhibitions.",
+     "plural": "die Hemmungen",
+     "use": "recognise"
+    },
+    {
+     "de": "gehemmt",
+     "en": "inhibited, self-conscious",
+     "pos": "adj",
+     "ex": "In großen Gruppen wirkt der junge Mann gehemmt und spricht kaum.",
+     "ex_en": "In big groups the young man seems inhibited and hardly speaks.",
+     "use": "recognise"
+    },
+    {
+     "de": "impulsiv",
+     "en": "impulsive",
+     "pos": "adj",
+     "ex": "Er reagiert oft impulsiv und bereut es später.",
+     "ex_en": "He often reacts on impulse and later regrets it.",
+     "use": "produce"
+    },
+    {
+     "de": "labil",
+     "en": "emotionally unstable, easily thrown off balance; also of delicate health",
+     "pos": "adj",
+     "ex": "Nach dem Tod ihres Mannes war sie psychisch sehr labil.",
+     "ex_en": "After her husband's death she was very fragile psychologically.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Willenskraft",
+     "en": "strength of mind, determination",
+     "pos": "noun",
+     "ex": "Mit reiner Willenskraft lässt sich eine Sucht selten überwinden.",
+     "ex_en": "An addiction can rarely be overcome by sheer willpower.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Trieb",
+     "en": "basic instinct, drive (e.g. sex, survival); also a new shoot",
+     "pos": "noun",
+     "ex": "Der Mensch ist nicht bloß seinen Trieben ausgeliefert.",
+     "ex_en": "Humans are not merely at the mercy of their instincts.",
+     "plural": "die Triebe",
+     "use": "recognise"
+    },
+    {
+     "de": "die Empathie",
+     "en": "empathy",
+     "pos": "noun",
+     "ex": "Ärzte brauchen neben Fachwissen auch ein hohes Maß an Empathie.",
+     "ex_en": "Besides specialist knowledge, doctors also need a high degree of empathy.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "einfühlsam",
+     "en": "sensitive to others' feelings, understanding",
+     "pos": "adj",
+     "ex": "Die Ärztin überbrachte die schlechte Nachricht sehr einfühlsam.",
+     "ex_en": "The doctor delivered the bad news very sensitively.",
+     "use": "produce"
+    },
+    {
+     "de": "das Einfühlungsvermögen",
+     "en": "ability to sense others' feelings (near-synonym of the Greek loanword)",
+     "pos": "noun",
+     "ex": "Für den Beruf in der Pflege braucht man viel Einfühlungsvermögen.",
+     "ex_en": "For a career in nursing you need a lot of sensitivity to others.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "hochsensibel",
+     "en": "highly sensitive",
+     "pos": "adj",
+     "ex": "Hochsensible Menschen nehmen Geräusche und Stimmungen besonders intensiv wahr.",
+     "ex_en": "Highly sensitive people perceive noises and moods especially intensely.",
+     "use": "recognise"
+    },
+    {
+     "de": "jähzornig",
+     "en": "prone to sudden fits of rage",
+     "pos": "adj",
+     "ex": "Sein jähzorniger Vater brüllte bei der kleinsten Kleinigkeit los.",
+     "ex_en": "His hot-tempered father would start shouting at the smallest thing.",
+     "use": "recognise"
+    },
+    {
+     "de": "besonnen",
+     "en": "level-headed, prudent",
+     "pos": "adj",
+     "ex": "Die Kanzlerin reagierte auf die Krise besonnen und ohne Hektik.",
+     "ex_en": "The chancellor reacted to the crisis in a level-headed way and without panic.",
+     "use": "recognise"
+    },
+    {
+     "de": "gefasst",
+     "en": "composed (in the face of bad news); also prepared for something bad",
+     "pos": "adj",
+     "ex": "Erstaunlich gefasst nahm die Witwe die Beileidsbekundungen entgegen.",
+     "ex_en": "Astonishingly composed, the widow received the expressions of condolence.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Bauchgefühl",
+     "en": "gut feeling",
+     "pos": "noun",
+     "ex": "Bei wichtigen Entscheidungen verlässt sie sich auch auf ihr Bauchgefühl.",
+     "ex_en": "With important decisions she also relies on her gut feeling.",
+     "plural": "die Bauchgefühle",
+     "use": "produce"
+    },
+    {
+     "de": "das Verhaltensmuster",
+     "en": "behaviour pattern",
+     "pos": "noun",
+     "ex": "Alte Verhaltensmuster lassen sich nur schwer ablegen.",
+     "ex_en": "Old patterns of behaviour are hard to shake off.",
+     "plural": "die Verhaltensmuster",
+     "use": "recognise"
+    },
+    {
+     "de": "die Bindungsangst",
+     "en": "fear of commitment in relationships",
+     "pos": "noun",
+     "ex": "Wegen ihrer Bindungsangst beendet sie Beziehungen, sobald es ernst wird.",
+     "ex_en": "Because of her fear of commitment she ends relationships as soon as it gets serious.",
+     "plural": "die Bindungsängste",
+     "use": "recognise"
+    },
+    {
+     "de": "die Versagensangst",
+     "en": "fear of failure",
+     "pos": "noun",
+     "ex": "Manche Studierende schieben ihre Abschlussarbeit aus Versagensangst immer weiter auf.",
+     "ex_en": "Some students keep putting off their dissertation out of fear of failure.",
+     "plural": "die Versagensängste",
+     "use": "produce"
+    },
+    {
+     "de": "das Lampenfieber",
+     "en": "stage fright",
+     "pos": "noun",
+     "ex": "Selbst erfahrene Schauspieler haben vor der Premiere Lampenfieber.",
+     "ex_en": "Even experienced actors get stage fright before the premiere.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Höhenangst",
+     "en": "fear of heights",
+     "pos": "noun",
+     "ex": "Wegen seiner Höhenangst wagt er sich nicht auf den Aussichtsturm.",
+     "ex_en": "Because of his fear of heights he doesn't dare go up the observation tower.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    }
+   ]
+  }
+ ]
+}

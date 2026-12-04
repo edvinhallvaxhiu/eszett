@@ -1,0 +1,1210 @@
+{
+ "id": "b1-07",
+ "level": "B1",
+ "title": "Reisen und Kulturen",
+ "title_en": "Travel and cultures",
+ "can_do": [
+  "Talk about travel experiences, accommodation and problems on a journey",
+  "Describe cultural differences and intercultural misunderstandings",
+  "Describe people, places and things precisely with adjective endings in all cases, including comparatives",
+  "Use present and past participles as adjectives (die wartenden Passagiere, das gebuchte Zimmer)",
+  "Plan a trip together, comparing options and agreeing on a plan",
+  "Write a personal e-mail about a trip abroad"
+ ],
+ "words": [
+  {
+   "de": "das Ausland",
+   "en": "abroad, foreign countries",
+   "pos": "noun",
+   "ex": "Sie hat zwei Jahre im Ausland gelebt.",
+   "ex_en": "She lived abroad for two years.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "fremd",
+   "en": "foreign, strange, unfamiliar",
+   "pos": "adj",
+   "ex": "Am Anfang war mir alles fremd.",
+   "ex_en": "At first everything was strange to me."
+  },
+  {
+   "de": "die Kultur",
+   "en": "culture",
+   "pos": "noun",
+   "ex": "Ich interessiere mich sehr für andere Kulturen.",
+   "ex_en": "I'm very interested in other cultures.",
+   "plural": "die Kulturen"
+  },
+  {
+   "de": "der Unterschied",
+   "en": "difference",
+   "pos": "noun",
+   "ex": "Es gibt große Unterschiede zwischen Nord- und Süddeutschland.",
+   "ex_en": "There are big differences between northern and southern Germany.",
+   "plural": "die Unterschiede"
+  },
+  {
+   "de": "das Fernweh",
+   "en": "longing to travel, wanderlust",
+   "pos": "noun",
+   "ex": "Jedes Jahr im Winter bekomme ich Fernweh.",
+   "ex_en": "Every year in winter I get itchy feet.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Brauch",
+   "en": "custom, tradition",
+   "pos": "noun",
+   "ex": "Zu Ostern gibt es in jeder Region andere Bräuche.",
+   "ex_en": "At Easter every region has different customs.",
+   "plural": "die Bräuche"
+  },
+  {
+   "de": "das Klischee",
+   "en": "cliché, stereotype",
+   "pos": "noun",
+   "ex": "Dass alle Deutschen pünktlich sind, ist ein Klischee.",
+   "ex_en": "That all Germans are punctual is a cliché.",
+   "plural": "die Klischees"
+  },
+  {
+   "de": "das Vorurteil",
+   "en": "prejudice",
+   "pos": "noun",
+   "ex": "Reisen hilft, Vorurteile abzubauen.",
+   "ex_en": "Travelling helps to break down prejudices.",
+   "plural": "die Vorurteile"
+  },
+  {
+   "de": "höflich / unhöflich",
+   "en": "polite / impolite",
+   "pos": "adj",
+   "ex": "In Japan ist es unhöflich, sich laut die Nase zu putzen.",
+   "ex_en": "In Japan it's impolite to blow your nose loudly."
+  },
+  {
+   "de": "direkt",
+   "en": "direct, straightforward",
+   "pos": "adj",
+   "ex": "Viele Deutsche sagen ihre Meinung sehr direkt.",
+   "ex_en": "Many Germans state their opinion very directly."
+  },
+  {
+   "de": "die Pünktlichkeit",
+   "en": "punctuality",
+   "pos": "noun",
+   "ex": "Pünktlichkeit ist hier bei der Arbeit sehr wichtig.",
+   "ex_en": "Punctuality is very important at work here.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Begrüßung",
+   "en": "greeting, welcome",
+   "pos": "noun",
+   "ex": "Zur Begrüßung gibt man sich in Deutschland oft die Hand.",
+   "ex_en": "In Germany people often shake hands when they greet each other.",
+   "plural": "die Begrüßungen"
+  },
+  {
+   "de": "jdm. die Hand geben",
+   "en": "to shake hands with someone",
+   "pos": "phrase",
+   "ex": "Beim Vorstellungsgespräch habe ich allen die Hand gegeben.",
+   "ex_en": "At the interview I shook hands with everyone."
+  },
+  {
+   "de": "das Trinkgeld",
+   "en": "tip (money)",
+   "pos": "noun",
+   "ex": "In Deutschland gibt man im Restaurant etwa zehn Prozent Trinkgeld.",
+   "ex_en": "In Germany you give about a ten per cent tip in restaurants.",
+   "plural": "die Trinkgelder"
+  },
+  {
+   "de": "der Gastgeber",
+   "en": "host",
+   "pos": "noun",
+   "ex": "Bring dem Gastgeber eine Kleinigkeit mit, zum Beispiel Blumen.",
+   "ex_en": "Bring the host something small, for example flowers.",
+   "plural": "die Gastgeber"
+  },
+  {
+   "de": "die Gastfreundschaft",
+   "en": "hospitality",
+   "pos": "noun",
+   "ex": "Die Gastfreundschaft in Georgien hat mich beeindruckt.",
+   "ex_en": "The hospitality in Georgia impressed me.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Einheimischen (Pl.)",
+   "en": "locals",
+   "pos": "noun",
+   "ex": "Frag am besten die Einheimischen nach einem guten Restaurant.",
+   "ex_en": "It's best to ask the locals for a good restaurant.",
+   "plural": "–"
+  },
+  {
+   "de": "sich anpassen an + Akk.",
+   "en": "to adapt to; separable",
+   "pos": "verb",
+   "ex": "Man muss sich ein bisschen an die neue Kultur anpassen.",
+   "ex_en": "You have to adapt a little to the new culture.",
+   "forms": "passt sich an, passte sich an, hat sich angepasst"
+  },
+  {
+   "de": "sich gewöhnen an + Akk.",
+   "en": "to get used to",
+   "pos": "verb",
+   "ex": "Ich habe mich schnell an das deutsche Brot gewöhnt.",
+   "ex_en": "I quickly got used to German bread.",
+   "forms": "gewöhnt sich, gewöhnte sich, hat sich gewöhnt"
+  },
+  {
+   "de": "etwas gewohnt sein",
+   "en": "to be used to something",
+   "pos": "phrase",
+   "ex": "Ich bin es nicht gewohnt, so früh zu Abend zu essen.",
+   "ex_en": "I'm not used to having dinner so early."
+  },
+  {
+   "de": "der Kulturschock",
+   "en": "culture shock",
+   "pos": "noun",
+   "ex": "In den ersten Wochen hatte ich einen richtigen Kulturschock.",
+   "ex_en": "In the first weeks I had real culture shock.",
+   "plural": "die Kulturschocks"
+  },
+  {
+   "de": "das Heimweh",
+   "en": "homesickness",
+   "pos": "noun",
+   "ex": "Im Winter habe ich oft Heimweh.",
+   "ex_en": "In winter I'm often homesick.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "ins Fettnäpfchen treten",
+   "en": "to put your foot in it (make a social blunder)",
+   "pos": "phrase",
+   "ex": "Mit meiner Frage nach seinem Gehalt bin ich ziemlich ins Fettnäpfchen getreten.",
+   "ex_en": "I really put my foot in it by asking about his salary."
+  },
+  {
+   "de": "sich verständigen",
+   "en": "to make oneself understood, to communicate",
+   "pos": "verb",
+   "ex": "Wir haben uns mit Händen und Füßen verständigt.",
+   "ex_en": "We communicated using our hands and feet.",
+   "forms": "verständigt sich, verständigte sich, hat sich verständigt"
+  },
+  {
+   "de": "übersetzen",
+   "en": "to translate",
+   "pos": "verb",
+   "ex": "Kannst du mir die Speisekarte übersetzen?",
+   "ex_en": "Can you translate the menu for me?",
+   "forms": "übersetzt, übersetzte, hat übersetzt"
+  },
+  {
+   "de": "der Reiseführer",
+   "en": "guidebook; tour guide",
+   "pos": "noun",
+   "ex": "Laut Reiseführer ist die Altstadt am schönsten.",
+   "ex_en": "According to the guidebook, the old town is the most beautiful part.",
+   "plural": "die Reiseführer"
+  },
+  {
+   "de": "die Unterkunft",
+   "en": "accommodation",
+   "pos": "noun",
+   "ex": "Wir suchen eine günstige Unterkunft in der Nähe vom Bahnhof.",
+   "ex_en": "We're looking for cheap accommodation near the station.",
+   "plural": "die Unterkünfte"
+  },
+  {
+   "de": "die Ferienwohnung",
+   "en": "holiday flat",
+   "pos": "noun",
+   "ex": "Die Ferienwohnung hat einen Balkon mit Blick aufs Meer.",
+   "ex_en": "The holiday flat has a balcony with a sea view.",
+   "plural": "die Ferienwohnungen"
+  },
+  {
+   "de": "die Jugendherberge",
+   "en": "youth hostel",
+   "pos": "noun",
+   "ex": "Als Studentin habe ich oft in Jugendherbergen übernachtet.",
+   "ex_en": "As a student I often stayed in youth hostels.",
+   "plural": "die Jugendherbergen"
+  },
+  {
+   "de": "übernachten",
+   "en": "to stay the night",
+   "pos": "verb",
+   "ex": "Wir übernachten in Salzburg in einer kleinen Pension.",
+   "ex_en": "We're staying the night in a small guesthouse in Salzburg.",
+   "forms": "übernachtet, übernachtete, hat übernachtet"
+  },
+  {
+   "de": "die Buchung",
+   "en": "booking",
+   "pos": "noun",
+   "ex": "Ich habe die Bestätigung für die Buchung per E-Mail bekommen.",
+   "ex_en": "I got the confirmation for the booking by e-mail.",
+   "plural": "die Buchungen"
+  },
+  {
+   "de": "stornieren",
+   "en": "to cancel (a booking)",
+   "pos": "verb",
+   "ex": "Bis zwei Tage vorher kann man kostenlos stornieren.",
+   "ex_en": "You can cancel free of charge up to two days before.",
+   "forms": "storniert, stornierte, hat storniert"
+  },
+  {
+   "de": "ausgebucht",
+   "en": "fully booked",
+   "pos": "adj",
+   "ex": "Leider sind alle Hotels in der Stadt ausgebucht.",
+   "ex_en": "Unfortunately all the hotels in town are fully booked."
+  },
+  {
+   "de": "der Aufenthalt",
+   "en": "stay",
+   "pos": "noun",
+   "ex": "Wir wünschen Ihnen einen schönen Aufenthalt!",
+   "ex_en": "We wish you a pleasant stay!",
+   "plural": "die Aufenthalte"
+  },
+  {
+   "de": "die Rundreise",
+   "en": "round trip, tour",
+   "pos": "noun",
+   "ex": "Im Sommer machen wir eine Rundreise durch Portugal.",
+   "ex_en": "In summer we're doing a tour of Portugal.",
+   "plural": "die Rundreisen"
+  },
+  {
+   "de": "die Sehenswürdigkeit",
+   "en": "sight, place of interest",
+   "pos": "noun",
+   "ex": "Die wichtigsten Sehenswürdigkeiten kann man zu Fuß erreichen.",
+   "ex_en": "You can reach the most important sights on foot.",
+   "plural": "die Sehenswürdigkeiten"
+  },
+  {
+   "de": "die Stadtführung",
+   "en": "guided city tour",
+   "pos": "noun",
+   "ex": "Die Stadtführung beginnt um 11 Uhr am Rathaus.",
+   "ex_en": "The guided tour starts at 11 at the town hall.",
+   "plural": "die Stadtführungen"
+  },
+  {
+   "de": "die Altstadt",
+   "en": "old town",
+   "pos": "noun",
+   "ex": "Die Altstadt hat viele kleine Gassen und Cafés.",
+   "ex_en": "The old town has lots of little lanes and cafés.",
+   "plural": "die Altstädte"
+  },
+  {
+   "de": "erkunden",
+   "en": "to explore",
+   "pos": "verb",
+   "ex": "Am ersten Tag haben wir die Gegend mit dem Fahrrad erkundet.",
+   "ex_en": "On the first day we explored the area by bike.",
+   "forms": "erkundet, erkundete, hat erkundet"
+  },
+  {
+   "de": "entdecken",
+   "en": "to discover",
+   "pos": "verb",
+   "ex": "Wir haben ein kleines Restaurant entdeckt, das nicht im Reiseführer steht.",
+   "ex_en": "We discovered a little restaurant that isn't in the guidebook.",
+   "forms": "entdeckt, entdeckte, hat entdeckt"
+  },
+  {
+   "de": "die Landschaft",
+   "en": "landscape, scenery",
+   "pos": "noun",
+   "ex": "Die Landschaft in Norwegen ist atemberaubend.",
+   "ex_en": "The scenery in Norway is breathtaking.",
+   "plural": "die Landschaften"
+  },
+  {
+   "de": "die Küste",
+   "en": "coast",
+   "pos": "noun",
+   "ex": "Wir sind mit dem Auto an der Küste entlanggefahren.",
+   "ex_en": "We drove along the coast.",
+   "plural": "die Küsten"
+  },
+  {
+   "de": "das Abenteuer",
+   "en": "adventure",
+   "pos": "noun",
+   "ex": "Die Reise durch Kanada war ein echtes Abenteuer.",
+   "ex_en": "The trip through Canada was a real adventure.",
+   "plural": "die Abenteuer"
+  },
+  {
+   "de": "der Reisepass",
+   "en": "passport",
+   "pos": "noun",
+   "ex": "Ist dein Reisepass noch gültig?",
+   "ex_en": "Is your passport still valid?",
+   "plural": "die Reisepässe"
+  },
+  {
+   "de": "das Visum",
+   "en": "visa",
+   "pos": "noun",
+   "ex": "Für China braucht man ein Visum.",
+   "ex_en": "You need a visa for China.",
+   "plural": "die Visa"
+  },
+  {
+   "de": "die Grenze",
+   "en": "border",
+   "pos": "noun",
+   "ex": "An der Grenze mussten wir unsere Pässe zeigen.",
+   "ex_en": "We had to show our passports at the border.",
+   "plural": "die Grenzen"
+  },
+  {
+   "de": "das Gepäck",
+   "en": "luggage",
+   "pos": "noun",
+   "ex": "Mein Gepäck ist leider in Paris geblieben.",
+   "ex_en": "My luggage unfortunately stayed in Paris.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Passagier",
+   "en": "passenger",
+   "pos": "noun",
+   "ex": "Alle Passagiere nach Rom werden zum Gate B12 gebeten.",
+   "ex_en": "All passengers to Rome are requested to go to gate B12.",
+   "plural": "die Passagiere"
+  },
+  {
+   "de": "Verspätung haben",
+   "en": "to be delayed / late",
+   "pos": "phrase",
+   "ex": "Der Flug hat zwei Stunden Verspätung.",
+   "ex_en": "The flight is two hours late."
+  },
+  {
+   "de": "verpassen",
+   "en": "to miss (a train, flight, chance)",
+   "pos": "verb",
+   "ex": "Wir standen im Stau und haben fast den Flug verpasst.",
+   "ex_en": "We were stuck in a traffic jam and almost missed our flight.",
+   "forms": "verpasst, verpasste, hat verpasst"
+  },
+  {
+   "de": "streichen",
+   "en": "to cancel (a flight, train); to cross out; to paint",
+   "pos": "verb",
+   "ex": "Gestern gab es einen Sturm, und viele Flüge wurden gestrichen.",
+   "ex_en": "There was a storm yesterday, and many flights were cancelled.",
+   "forms": "streicht, strich, hat gestrichen"
+  },
+  {
+   "de": "überfüllt",
+   "en": "overcrowded",
+   "pos": "adj",
+   "ex": "Im August sind die Strände völlig überfüllt.",
+   "ex_en": "In August the beaches are completely overcrowded."
+  },
+  {
+   "de": "beeindruckend",
+   "en": "impressive",
+   "pos": "adj",
+   "ex": "Der Blick vom Berg war beeindruckend.",
+   "ex_en": "The view from the mountain was impressive."
+  },
+  {
+   "de": "überraschend",
+   "en": "surprising",
+   "pos": "adj",
+   "ex": "Für mich war überraschend, wie still die Sonntage sind.",
+   "ex_en": "What surprised me was how quiet Sundays are."
+  },
+  {
+   "de": "anstrengend",
+   "en": "tiring, strenuous",
+   "pos": "adj",
+   "ex": "Die Wanderung war schön, aber sehr anstrengend.",
+   "ex_en": "The hike was beautiful but very strenuous."
+  },
+  {
+   "de": "erschöpft",
+   "en": "exhausted",
+   "pos": "adj",
+   "ex": "Nach dem langen Flug waren wir total erschöpft.",
+   "ex_en": "After the long flight we were totally exhausted."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "adjektivdeklination-komplett",
+   "title": "Adjektivdeklination: alle Formen, auch im Komparativ",
+   "explain": "Here is the **complete system** of adjective endings for nominative, accusative and dative (the genitive follows in unit b1-08). The rule of thumb: **the ending has to show the gender and case somewhere** – if the article already shows it, the adjective just takes **-e** or **-en**; if not, the adjective has to show it itself.\n\n**1. After der / die / das, dieser, jeder, welcher, alle** (the article shows everything):\n\n| | masc. | fem. | neut. | plural |\n|---|---|---|---|---|\n| Nom. | der neu**e** Koffer | die neu**e** Tasche | das neu**e** Hotel | die neu**en** Zimmer |\n| Akk. | den neu**en** Koffer | die neu**e** Tasche | das neu**e** Hotel | die neu**en** Zimmer |\n| Dat. | dem neu**en** Koffer | der neu**en** Tasche | dem neu**en** Hotel | den neu**en** Zimmern |\n\n**2. After ein / kein / mein / dein …** (three places where *ein* has no ending, so the adjective takes over: **-er, -es, -es**):\n\n| | masc. | fem. | neut. | plural |\n|---|---|---|---|---|\n| Nom. | ein klein**er** Ort | eine klein**e** Stadt | ein klein**es** Dorf | keine klein**en** Orte |\n| Akk. | einen klein**en** Ort | eine klein**e** Stadt | ein klein**es** Dorf | keine klein**en** Orte |\n| Dat. | einem klein**en** Ort | einer klein**en** Stadt | einem klein**en** Dorf | keinen klein**en** Orten |\n\n**3. No article** (the adjective takes the article's endings itself):\n\n| | masc. | fem. | neut. | plural |\n|---|---|---|---|---|\n| Nom. | gut**er** Wein | frisch**e** Luft | schön**es** Wetter | nett**e** Leute |\n| Akk. | gut**en** Wein | frisch**e** Luft | schön**es** Wetter | nett**e** Leute |\n| Dat. | (mit) gut**em** Wein | frisch**er** Luft | schön**em** Wetter | nett**en** Leuten |\n\n**Comparative and superlative** before a noun: first the comparative/superlative, **then the normal ending**:\n- Ich suche eine **günstiger**e Unterkunft. (*günstig → günstiger → günstigere*)\n- Das war unser **schönst**er Urlaub. / Wir haben das **beste** Hotel gebucht.\n\n**Step by step.** Find the noun's gender, number and case; find the article group; take the ending from the table. In a comparison, add *-er* / *-(e)st* first.\n\n**Pitfalls for English speakers:**\n- After a comparative you still need an ending: *ein ~~größer~~ **größeres** Zimmer*.\n- **Dative is almost always -en** (except with no article: *-em, -er*).\n- Some adjectives change: *teuer → ein **teures** Hotel*, *dunkel → die **dunkle** Nacht*, *hoch → ein **hohes** Haus*.\n- Adjectives **after** *sein / werden / finden* have **no** ending: *Das Hotel ist **teuer**.*\n\n**Adjectival nouns.** Some nouns are really adjectives with a capital letter, so they **decline like adjectives**, with the endings from the tables above. The ending changes with the article:\n\n| | with der/die | with ein/eine (plural: viele) |\n|---|---|---|\n| masc. Nom. | der Deutsch**e** | ein Deutsch**er** |\n| masc. Akk. | den Deutsch**en** | einen Deutsch**en** |\n| masc. Dat. | dem Deutsch**en** | einem Deutsch**en** |\n| fem. Nom./Akk. | die Deutsch**e** | eine Deutsch**e** |\n| fem. Dat. | der Deutsch**en** | einer Deutsch**en** |\n| plural Nom./Akk. | die Deutsch**en** | viele Deutsch**e** |\n\nThe same goes for *der/die Bekannte* (acquaintance), *der/die Angestellte* (employee), *der/die Verwandte* (relative) and *die Einheimischen* (locals).\n\n- ***Ein Bekannter** hat mir dieses Hotel empfohlen.* — An acquaintance recommended this hotel to me.\n\n**Pitfall:** in the masculine, *-er* appears only after *ein* or with no article: *Er ist **Deutscher**. Sie ist **Deutsche**.* But *der Deutsch**e***, never ~~der Deutscher~~.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Wir haben in einem ___ Hotel am Meer übernachtet. (klein)",
+     "answers": [
+      "kleinen"
+     ],
+     "en": "We stayed in a small hotel by the sea."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der ___ Reiseführer war sehr hilfreich. (neu)",
+     "answers": [
+      "neue"
+     ],
+     "en": "The new guidebook was very helpful."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich suche eine ___ Unterkunft. (günstig, Komparativ)",
+     "answers": [
+      "günstigere"
+     ],
+     "en": "I'm looking for cheaper accommodation."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mit dem ___ Zug sind wir in drei Stunden in Wien. (schnell, Komparativ)",
+     "answers": [
+      "schnelleren"
+     ],
+     "en": "With the faster train we'll be in Vienna in three hours."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das war unser ___ Urlaub bisher. (schön, Superlativ)",
+     "answers": [
+      "schönster"
+     ],
+     "en": "That was our best holiday so far."
+    },
+    {
+     "type": "gap",
+     "prompt": "Bei ___ Wetter bleiben wir im Hotel. (schlecht)",
+     "answers": [
+      "schlechtem"
+     ],
+     "en": "In bad weather we stay in the hotel."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe ein ___ Zimmer gebucht. (teuer)",
+     "answers": [
+      "teures"
+     ],
+     "en": "I booked an expensive room."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wir wohnen in einem ___ Ferienhaus.",
+     "options": [
+      "größeren",
+      "größer",
+      "größeres"
+     ],
+     "answer": 0,
+     "explain": "*in* + Dativ (wo?), neuter, after *einem* → **-en**. A comparative needs an ending too."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich brauche einen ___ Koffer.",
+     "options": [
+      "leichteren",
+      "leichterer",
+      "leichter"
+     ],
+     "answer": 0,
+     "explain": "Accusative masculine after *einen* → **-en**: *leichter + en*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Leute dort sind sehr ___.",
+     "options": [
+      "freundlich",
+      "freundliche",
+      "freundlichen"
+     ],
+     "answer": 0,
+     "explain": "After *sein* the adjective has **no** ending."
+    },
+    {
+     "type": "choice",
+     "prompt": "„Mit ___ Grüßen“ (at the end of a letter)",
+     "options": [
+      "freundlichen",
+      "freundliche",
+      "freundlichem"
+     ],
+     "answer": 0,
+     "explain": "*mit* + Dativ plural, no article → **-en**."
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit Komparativ: Ich möchte ein Zimmer. Es soll ruhiger sein. → Ich möchte ein …",
+     "answers": [
+      "Ich möchte ein ruhigeres Zimmer."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ergänzen Sie die Endungen: Wir haben bei ein___ nett___ Familie in ein___ klein___ Dorf gewohnt.",
+     "answers": [
+      "Wir haben bei einer netten Familie in einem kleinen Dorf gewohnt."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "eine",
+      "günstigere",
+      ".",
+      "Unterkunft",
+      "Wir",
+      "suchen"
+     ],
+     "answers": [
+      "Wir suchen eine günstigere Unterkunft."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We stayed in a cheaper hotel.",
+     "answers": [
+      "Wir haben in einem billigeren Hotel übernachtet.",
+      "Wir haben in einem günstigeren Hotel übernachtet.",
+      "Wir haben in einem billigeren Hotel gewohnt.",
+      "Wir haben in einem günstigeren Hotel gewohnt.",
+      "Wir übernachteten in einem billigeren Hotel.",
+      "Wir übernachteten in einem günstigeren Hotel.",
+      "Wir sind in einem billigeren Hotel geblieben.",
+      "Wir sind in einem günstigeren Hotel geblieben.",
+      "Wir wohnten in einem billigeren Hotel.",
+      "Wir wohnten in einem günstigeren Hotel."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The old town has many small streets.",
+     "answers": [
+      "Die Altstadt hat viele kleine Straßen.",
+      "Die Altstadt hat viele kleine Gassen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Mein Freund kommt aus Hamburg. Er ist ___. (deutsch)",
+     "answers": [
+      "Deutscher"
+     ],
+     "en": "My friend comes from Hamburg. He's German."
+    },
+    {
+     "type": "choice",
+     "prompt": "Im Hotel habe ich mit einem ___ gesprochen.",
+     "options": [
+      "Deutschen",
+      "Deutscher",
+      "Deutsche"
+     ],
+     "answer": 0,
+     "explain": "*mit* + Dativ, masculine, after *einem* → **-en**, like any adjective."
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit „ein“: Der Angestellte hilft uns. → Ein …",
+     "answers": [
+      "Ein Angestellter hilft uns."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "An acquaintance (a woman) showed me the old town.",
+     "answers": [
+      "Eine Bekannte hat mir die Altstadt gezeigt.",
+      "Eine Bekannte zeigte mir die Altstadt.",
+      "Die Altstadt hat mir eine Bekannte gezeigt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich lese nur eine ___ Zeitung.",
+     "answers": [
+      "seriöse"
+     ],
+     "en": "I only read a serious newspaper.",
+     "hint": "seriös"
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie nutzt ein ___ Passwort und einen ___ Streamingdienst.",
+     "answers": [
+      "sicheres | billigeren"
+     ],
+     "en": "She uses a secure password and a cheaper streaming service.",
+     "hint": "sicher, billiger"
+    },
+    {
+     "type": "choice",
+     "prompt": "Mit dieser ___ Suchmaschine findet man schnell alles.",
+     "options": [
+      "neuen",
+      "neue",
+      "neuer"
+     ],
+     "answer": 0,
+     "explain": "Dative after *dieser*: **-en**."
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Wir haben mit netten Leuten in einem kleinem Hotel gewohnt.",
+     "answers": [
+      "Wir haben mit netten Leuten in einem kleinen Hotel gewohnt.",
+      "Wir haben in einem kleinen Hotel mit netten Leuten gewohnt."
+     ],
+     "explain": "*einem* already shows the dative, so the adjective just takes **-en**: *in einem klein**en** Hotel*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Letzten Sommer waren wir in einer alt___ Stadt in Portugal. Wir wohnten in einem klein___ Hotel am Hafen. Von unserem Zimmer hatten wir einen wunderbar___ Blick auf das blau___ Meer. Nächstes Jahr suchen wir ein noch günstiger___ Hotel.",
+     "answers": [
+      "en | en | en | e | es"
+     ],
+     "en": "Last summer we were in an old town in Portugal. We stayed in a small hotel at the harbour. From our room we had a wonderful view of the blue sea. Next year we'll look for an even cheaper hotel."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences describing a place you travelled to and what you'd like to find next time.",
+     "criteria": "Must use at least three adjectives in front of nouns in different cases with correct endings, and at least one comparative in front of a noun (e.g. ein größeres Zimmer). No genitive needed.",
+     "model": "Wir haben in einem kleinen Dorf am Meer gewohnt. Dort gibt es freundliche Menschen und frischen Fisch. Nächstes Mal möchte ich aber ein größeres Zimmer mit einem besseren Blick."
+    }
+   ]
+  },
+  {
+   "id": "partizip-als-adjektiv",
+   "title": "Partizip I und II als Adjektiv",
+   "explain": "Participles can be used **like adjectives** in front of a noun – with exactly the same endings you just practised. This makes descriptions short and precise.\n\n**Partizip I** = infinitive + **d**: *lachen → lachen**d***, *schlafen → schlafen**d***, *kommen → kommen**d***.\nIt describes something that is **happening at the same time** – an active, ongoing action (English *-ing*):\n- das **lachende** Kind = das Kind, das lacht — the laughing child\n- in der **kommenden** Woche — in the coming week\n- die **steigenden** Preise — the rising prices\n\n**Partizip II** (*gebucht, verloren, ausgefüllt*) describes something that **has been done** to the noun (passive) or a **finished** process:\n- das **gebuchte** Zimmer = das Zimmer, das gebucht wurde — the booked room\n- mein **verlorener** Pass — my lost passport\n- der **angekommene** Zug = der Zug, der angekommen ist — the train that has arrived\n\n| | Partizip I | Partizip II |\n|---|---|---|\n| form | Infinitiv + d | ge…t / ge…en |\n| meaning | active, happening now | passive / completed |\n| example | die **wartenden** Passagiere | die **gestrichenen** Flüge |\n| relative clause | die Passagiere, die warten | die Flüge, die gestrichen wurden |\n\n**Endings:** exactly like adjectives: *ein schlafend**es** Kind, mit dem reserviert**en** Zimmer, viele gelangweilt**e** Touristen.*\n\n**Step by step** (relative clause → participle):\n1. *der Flug, **der gestrichen wurde*** → passive → Partizip II: *gestrichen*.\n2. Put it before the noun: *der gestrichen__ Flug*.\n3. Add the ending: ***der gestrichene Flug***.\n\n**-ing or -ed?** Many feelings come in pairs, like English *exciting / excited*:\n\n| what causes it (Partizip I) | how you feel (Partizip II) |\n|---|---|\n| spannend / aufregend (*exciting*) | gespannt / aufgeregt (*excited*) |\n| überraschend (*surprising*) | überrascht (*surprised*) |\n| beeindruckend (*impressive*) | beeindruckt (*impressed*) |\n| anstrengend (*tiring*) | erschöpft / müde (*tired*) |\n\n*Die Stadtführung war **beeindruckend**. Wir waren alle **beeindruckt**.*\n\n**Pitfalls for English speakers:**\n- Don't forget the **d**: *das ~~lachene~~ **lachende** Kind*.\n- After *sein*, only lexicalised participles work (*spannend, anstrengend, überraschend*). You can't say *~~Das Kind ist lachend~~* (*The child is laughing*) → *Das Kind **lacht**.*\n- *langweilig* (*boring*) is irregular: the feeling is *gelangweilt* (*bored*). *Ich bin ~~langweilig~~* means *I am boring*!\n\n**Other adjectives you can build.** Participles aren't the only way to make an adjective. These endings and the prefix *un-* turn up everywhere, and once you know them you can understand words you have never seen:\n\n| part | meaning | examples |\n|---|---|---|\n| **un-** | the opposite | wichtig → **un**wichtig, freundlich → **un**freundlich |\n| **-los** | without | die Kosten → kosten**los** (free), die Arbeit → arbeits**los** |\n| **-bar** | can be done | machen → mach**bar** (doable), trinken → trink**bar** |\n| **-wert** | worth doing | lesen → lesens**wert**, empfehlen → empfehlens**wert** |\n| **-lich** | like, every | der Freund → freund**lich**, der Tag → täg**lich** |\n| **-ig** | having, full of | die Sonne → sonn**ig**, die Lust → lust**ig** (funny) |\n\n- Der Eintritt ins Museum ist **kostenlos**. — *Entry to the museum is free.*\n- Die Altstadt ist wirklich **sehenswert**. — *The old town is really worth seeing.*\n\nThey take the normal endings before a noun: *ein **kostenloser** Stadtplan*. Watch for the vowel change in some of them: *der Tag → t**ä**glich*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Das ___ Kind heißt Mia. (lachen)",
+     "answers": [
+      "lachende"
+     ],
+     "en": "The laughing child is called Mia."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir haben das ___ Zimmer storniert. (buchen)",
+     "answers": [
+      "gebuchte"
+     ],
+     "en": "We cancelled the booked room."
+    },
+    {
+     "type": "gap",
+     "prompt": "Am Gate saßen viele ___ Passagiere. (warten)",
+     "answers": [
+      "wartende"
+     ],
+     "en": "Lots of waiting passengers were sitting at the gate."
+    },
+    {
+     "type": "gap",
+     "prompt": "In der ___ Woche fahren wir nach Italien. (kommen)",
+     "answers": [
+      "kommenden"
+     ],
+     "en": "In the coming week we're going to Italy."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe meinen ___ Pass wiedergefunden. (verlieren)",
+     "answers": [
+      "verlorenen"
+     ],
+     "en": "I've found my lost passport again."
+    },
+    {
+     "type": "gap",
+     "prompt": "Bitte geben Sie das ___ Formular an der Rezeption ab. (ausfüllen)",
+     "answers": [
+      "ausgefüllte"
+     ],
+     "en": "Please hand in the completed form at reception."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Stadtführung war wirklich ___.",
+     "options": [
+      "beeindruckend",
+      "beeindruckt",
+      "beeindruckende"
+     ],
+     "answer": 0,
+     "explain": "The tour *causes* the impression → **beeindruckend** (no ending after *sein*). *beeindruckt* is how a person feels."
+    },
+    {
+     "type": "choice",
+     "prompt": "Nach der langen Reise waren wir total ___.",
+     "options": [
+      "erschöpft",
+      "erschöpfend",
+      "erschöpfte"
+     ],
+     "answer": 0,
+     "explain": "How we feel → Partizip II **erschöpft**. *erschöpfend* would mean *exhausting*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Im Museum sah man viele ___ Touristen.",
+     "options": [
+      "gelangweilte",
+      "langweilende",
+      "gelangweilten"
+     ],
+     "answer": 0,
+     "explain": "The tourists feel bored → *gelangweilt*; after *viele* (no article, Akk. plural) the ending is **-e**."
+    },
+    {
+     "type": "choice",
+     "prompt": "The train that is arriving right now comes from Munich: Der gerade ___ Zug kommt aus München.",
+     "options": [
+      "ankommende",
+      "angekommene",
+      "ankommend"
+     ],
+     "answer": 0,
+     "explain": "Happening right now → Partizip I, with the ending *-e* after *der*: **ankommende**."
+    },
+    {
+     "type": "transform",
+     "prompt": "Partizip I: das Kind, das schläft → das …",
+     "answers": [
+      "das schlafende Kind"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Partizip II: die Koffer, die vergessen wurden → die …",
+     "answers": [
+      "die vergessenen Koffer"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Partizip II: der Flug, der gestrichen wurde → der …",
+     "answers": [
+      "der gestrichene Flug"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Partizip I: die Preise, die steigen → die …",
+     "answers": [
+      "die steigenden Preise"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "das",
+      "Zimmer",
+      "Wir",
+      "bekommen",
+      "haben",
+      "reservierte",
+      "nicht",
+      "."
+     ],
+     "answers": [
+      "Wir haben das reservierte Zimmer nicht bekommen.",
+      "Das reservierte Zimmer haben wir nicht bekommen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I'm looking for my lost suitcase.",
+     "answers": [
+      "Ich suche meinen verlorenen Koffer.",
+      "Ich suche nach meinem verlorenen Koffer."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Eintritt kostet nichts. Er ist ___.",
+     "answers": [
+      "kostenlos",
+      "gratis",
+      "umsonst"
+     ],
+     "en": "Entry costs nothing. It's free."
+    },
+    {
+     "type": "gap",
+     "prompt": "Dieses Buch sollte man lesen. Es ist wirklich ___.",
+     "answers": [
+      "lesenswert"
+     ],
+     "en": "You should read this book. It's really worth reading."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das Wasser hier kann man trinken. Es ist …",
+     "options": [
+      "trinkbar",
+      "trinklos",
+      "trinkig"
+     ],
+     "answer": 0,
+     "explain": "*-bar* means that something can be done: *trinkbar* = can be drunk."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Mann an der Rezeption war gar nicht nett. Er war sehr ___.",
+     "answers": [
+      "unfreundlich"
+     ],
+     "en": "The man at reception wasn't nice at all. He was very unfriendly."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mein ___ Konto funktioniert wieder.",
+     "answers": [
+      "blockiertes"
+     ],
+     "en": "My blocked account is working again.",
+     "hint": "blockiert"
+    },
+    {
+     "type": "gap",
+     "prompt": "Auch im Internet ist eine gut ___ Privatsphäre wichtig.",
+     "answers": [
+      "geschützte"
+     ],
+     "en": "Well-protected privacy matters online too.",
+     "hint": "schützen"
+    },
+    {
+     "type": "gap",
+     "prompt": "Die ___ Benachrichtigung war eine Werbung.",
+     "answers": [
+      "blinkende"
+     ],
+     "en": "The flashing notification was an advert.",
+     "hint": "blinken"
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Im Zug saß neben mir ein schlafenes Kind.",
+     "answers": [
+      "Im Zug saß neben mir ein schlafendes Kind.",
+      "Neben mir saß im Zug ein schlafendes Kind.",
+      "Im Zug saß ein schlafendes Kind neben mir."
+     ],
+     "explain": "Partizip I is the infinitive + **d**, then the adjective ending: *schlafen + d + es = schlafen**d**es*."
+    },
+    {
+     "type": "gap",
+     "prompt": "In Marrakesch ging ich am ersten Tag über den Markt. Überall sah ich ___ (lachen) Kinder und ___ (tanzen) Menschen. Ich kaufte ein frisch ___ (backen) Brot. Zum Schluss fand ich ein ___ (verlieren) Portemonnaie und gab es bei der Polizei ab.",
+     "answers": [
+      "lachende | tanzende | gebackenes | verlorenes"
+     ],
+     "en": "In Marrakesh I walked through the market on the first day. Everywhere I saw laughing children and dancing people. I bought a freshly baked loaf of bread. Finally I found a lost wallet and handed it in to the police."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences describing a scene you saw on a journey.",
+     "criteria": "Must use at least one Partizip I (infinitive + d, ongoing) and one Partizip II in front of a noun, with correct adjective endings.",
+     "model": "Am Bahnhof sah ich viele wartende Menschen. Dann fuhr ich zu einem renovierten Hotel am Meer. Am Abend aß ich frisch gekochten Fisch und hörte singende Kinder auf der Straße."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Kulturschock? Ein Jahr in Deutschland",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Ich heiße Camila. Vor einem Jahr bin ich aus dem warmen, lauten São Paulo in eine ruhige Kleinstadt in Süddeutschland gezogen, um hier Maschinenbau zu studieren.",
+    "en": "My name is Camila. A year ago I moved from warm, noisy São Paulo to a quiet small town in southern Germany to study mechanical engineering."
+   },
+   {
+    "de": "Ich hatte vorher viele Reiseführer gelesen, aber auf manche Situationen war ich trotzdem nicht vorbereitet. Natürlich hatte ich auch alles gegoogelt.",
+    "en": "I had read lots of guidebooks beforehand, but I still wasn't prepared for some situations. Of course I'd also googled everything."
+   },
+   {
+    "de": "Das erste Missverständnis passierte gleich in der ersten Woche.",
+    "en": "The first misunderstanding happened in the very first week."
+   },
+   {
+    "de": "Meine neue Mitbewohnerin Hannah fragte mich: „Wollen wir morgen um sieben zusammen kochen?“",
+    "en": "My new flatmate Hannah asked me: 'Shall we cook together tomorrow at seven?'"
+   },
+   {
+    "de": "Ich kam um halb acht – für eine Brasilianerin eine völlig normale Uhrzeit.",
+    "en": "I came at half past seven – a completely normal time for a Brazilian."
+   },
+   {
+    "de": "Hannah saß mit einem leicht genervten Gesicht vor dem fertig gekochten Essen.",
+    "en": "Hannah was sitting in front of the finished meal with a slightly annoyed face."
+   },
+   {
+    "de": "Inzwischen weiß ich: Wer hier „um sieben“ sagt, meint auch sieben.",
+    "en": "Now I know: anyone who says 'at seven' here means seven."
+   },
+   {
+    "de": "Überraschend fand ich auch, wie direkt viele Menschen hier sind.",
+    "en": "I also found it surprising how direct many people are here."
+   },
+   {
+    "de": "Als ich einer Kommilitonin stolz meine erste Hausarbeit zeigte, sagte sie nur: „Die Einleitung ist zu lang.“",
+    "en": "When I proudly showed a fellow student my first essay, she just said: 'The introduction is too long.'"
+   },
+   {
+    "de": "Ich war zuerst gekränkt, aber sie wollte mir nur helfen – und mit ihrem ehrlichen Feedback wurde die Arbeit wirklich besser.",
+    "en": "At first I was hurt, but she only wanted to help me – and with her honest feedback the essay really did get better."
+   },
+   {
+    "de": "Ganz anders als in Brasilien ist auch der Sonntag.",
+    "en": "Sunday is also completely different from Brazil."
+   },
+   {
+    "de": "Am ersten Sonntag wollte ich schnell ein paar Lebensmittel kaufen und stand vor geschlossenen Geschäften.",
+    "en": "On my first Sunday I wanted to quickly buy some groceries and found myself standing in front of closed shops."
+   },
+   {
+    "de": "Die Straßen waren leer, nur ein paar spazierende Familien waren unterwegs.",
+    "en": "The streets were empty; only a few families were out for a walk."
+   },
+   {
+    "de": "Heute finde ich diesen ruhigen Tag eigentlich ganz schön. Dann lasse ich das Handy aus und lese eine Zeitschrift.",
+    "en": "Today I actually find this quiet day quite nice. Then I leave my phone off and read a magazine."
+   },
+   {
+    "de": "Am schwierigsten war für mich aber der lange, dunkle Winter.",
+    "en": "But the hardest thing for me was the long, dark winter."
+   },
+   {
+    "de": "Wenn es um halb fünf dunkel wird, vermisse ich die Sonne und meine laute, fröhliche Familie. Dann schaue ich manche Sendung aus Brasilien im Internet, wenn das WLAN funktioniert.",
+    "en": "When it gets dark at half past four, I miss the sun and my loud, cheerful family. Then I watch some programmes from Brazil online, if the Wi-Fi is working."
+   },
+   {
+    "de": "Aber ich habe auch viel Positives erlebt: hilfsbereite Nachbarn, meistens pünktliche Züge und neue Freunde, die mich zu ihren Familienfesten einladen.",
+    "en": "But I've also had lots of positive experiences: helpful neighbours, mostly punctual trains and new friends who invite me to their family celebrations."
+   },
+   {
+    "de": "Mein Rat an alle, die neu nach Deutschland kommen: Nehmt die kleinen Missverständnisse mit Humor! Sie sind später die besten Geschichten.",
+    "en": "My advice to everyone who is new to Germany: take the little misunderstandings with humour! Later they become the best stories."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum ist Camila nach Deutschland gekommen?",
+    "options": [
+     "um zu arbeiten",
+     "um Maschinenbau zu studieren",
+     "um ihre Familie zu besuchen"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum war Hannah genervt?",
+    "options": [
+     "Camila hatte das Essen vergessen.",
+     "Camila kam eine halbe Stunde zu spät.",
+     "Camila wollte nicht kochen."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hat Camila über das direkte Feedback gelernt?",
+    "options": [
+     "Die Kommilitonin wollte ihr nur helfen.",
+     "Die Deutschen sind unfreundlich.",
+     "Sie muss keine Hausarbeiten mehr schreiben."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Am ersten Sonntag stand Camila vor ___ Geschäften.",
+    "answers": [
+     "geschlossenen"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Was war für Camila am schwierigsten?",
+    "options": [
+     "der ruhige Sonntag",
+     "der lange, dunkle Winter",
+     "die deutsche Pünktlichkeit"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "Sentence melody: questions and statements",
+  "explain": "The melody of a sentence shows whether you have finished and whether you are asking.\n\n**Falling: statements and W-questions.** The voice drops at the end of a statement and, in neutral speech, of a question with a W-word: *Ich komme aus Brasilien.* ↘ *Woher kommst du?* ↘\n\n**Rising: yes/no questions.** Questions starting with the verb normally rise at the end: *Kommst du aus Brasilien?* ↗ A sentence with statement word order can become a question through the melody alone: *Du kommst aus Brasilien?* ↗ It often sounds surprised or as if checking.\n\n**W-questions can rise too.** A rise makes a W-question sound friendlier and more interested, or shows you are asking someone to repeat something: *Wie heißt du?* ↗ *Wann kommt er?* ↗\n\n**Staying up: unfinished sentences.** Before a comma, or within a list, the voice stays level or rises a little, as a signal that more is coming. It falls only at the real end: *Wenn es dunkel wird,* → *vermisse ich die Sonne.* ↘ *Wir brauchen Brot,* → *Käse* → *und Eier.* ↘\n\n**The trap for English speakers:** a habit of rising at the end of statements makes them sound unsure, or like questions, so let the voice drop clearly. Don't let it drop too soon either: a fall at the comma makes the first half sound finished.\n\nListen to the arrows in the English column, then copy the melody.",
+  "items": [
+   {
+    "de": "Ich komme aus Brasilien.",
+    "en": "I come from Brazil. (falls ↘)"
+   },
+   {
+    "de": "Woher kommst du?",
+    "en": "Where do you come from? (falls ↘)"
+   },
+   {
+    "de": "Kommst du aus Brasilien?",
+    "en": "Do you come from Brazil? (rises ↗)"
+   },
+   {
+    "de": "Du kommst aus Brasilien?",
+    "en": "You come from Brazil? (rises ↗, checking)"
+   },
+   {
+    "de": "Wann fährt der Zug ab?",
+    "en": "When does the train leave? (falls ↘)"
+   },
+   {
+    "de": "Fährt der Zug pünktlich ab?",
+    "en": "Does the train leave on time? (rises ↗)"
+   },
+   {
+    "de": "Wie heißt du?",
+    "en": "What's your name? (a friendly rise ↗)"
+   },
+   {
+    "de": "Wenn es dunkel wird, vermisse ich die Sonne.",
+    "en": "When it gets dark, I miss the sun. (stays up → then falls ↘)"
+   },
+   {
+    "de": "Nachdem wir gegessen hatten, gingen wir spazieren.",
+    "en": "After we had eaten, we went for a walk. (→ then ↘)"
+   },
+   {
+    "de": "Wir brauchen Brot, Käse und Eier.",
+    "en": "We need bread, cheese and eggs. (→ → ↘)"
+   },
+   {
+    "de": "Hast du Hunger oder Durst?",
+    "en": "Are you hungry or thirsty? (a choice: rises on Hunger ↗, falls on Durst ↘)"
+   },
+   {
+    "de": "Das Hotel ist teuer, aber sehr schön.",
+    "en": "The hotel is expensive, but very nice. (→ then ↘)"
+   }
+  ]
+ },
+ "speak": {
+  "title": "Ein Wochenende für unsere Gäste",
+  "setting_en": "Two exchange students (from Brazil and Japan) are visiting your flatshare next month, and you and your flatmate Hannah want to plan a three-day trip for them. Together decide where to go, where to stay, how to travel and what to show them – and talk about what might surprise them culturally.",
+  "role": "Hannah, 24, the learner's German flatmate, organised and budget-conscious, likes nature and small towns. Uses 'du'. Speaks natural B1 German, makes and compares concrete suggestions with comparatives and adjective endings (die günstigere Jugendherberge, ein ruhigeres Hotel), and sometimes prefers the cheaper or more practical option.",
+  "goals": [
+   "Say where you'd rather go and why (Ich würde lieber …, weil …)",
+   "Compare two places to stay (eine günstigere Unterkunft)",
+   "Compare two ways to travel (mit dem schnelleren Zug)",
+   "Answer one of Hannah's suggestions with zwar … aber",
+   "Name a German habit that might surprise the guests",
+   "Say how to explain it to them (Wir sollten ihnen erklären, dass …)",
+   "Summarise the final plan (Dann machen wir es so: …)"
+  ],
+  "opener": "Also, Ana und Kenji kommen am Freitag in drei Wochen. Ich dachte an Bamberg oder an die Ostsee. Die Jugendherberge in Bamberg ist günstiger, aber an der Ostsee ist die Landschaft natürlich beeindruckender. Was meinst du?",
+  "useful": [
+   "Ich würde lieber … fahren, weil …",
+   "Die … ist zwar günstiger, aber …",
+   "Wie wäre es mit einem kleineren Hotel in der Altstadt?",
+   "Mit dem schnelleren Zug sind wir schon um … da.",
+   "Ich glaube, die geschlossenen Geschäfte am Sonntag werden sie überraschen.",
+   "Wir sollten ihnen erklären, dass …",
+   "Einverstanden. Dann machen wir es so: …"
+  ],
+  "lines": [
+   {
+    "de": "Ich würde lieber an die Ostsee fahren, weil die Landschaft beeindruckender ist.",
+    "en": "I'd rather go to the Baltic coast, because the scenery is more impressive.",
+    "frame": "Ich würde lieber … fahren, weil …"
+   },
+   {
+    "de": "Die Jugendherberge ist zwar günstiger, aber das Hotel liegt zentraler.",
+    "en": "The youth hostel is cheaper, it's true, but the hotel is more central.",
+    "frame": "Die … ist zwar günstiger, aber …"
+   },
+   {
+    "de": "Wie wäre es mit einem kleineren Hotel in der Altstadt?",
+    "en": "How about a smaller hotel in the old town?"
+   },
+   {
+    "de": "Mit dem schnelleren Zug sind wir schon um zehn Uhr da.",
+    "en": "With the faster train we'll be there by ten o'clock."
+   },
+   {
+    "de": "Ich glaube, die geschlossenen Geschäfte am Sonntag werden sie überraschen.",
+    "en": "I think the closed shops on Sunday will surprise them."
+   },
+   {
+    "de": "Wir sollten ihnen erklären, dass man hier sehr pünktlich ist.",
+    "en": "We should explain to them that people here are very punctual.",
+    "frame": "Wir sollten ihnen erklären, dass …"
+   },
+   {
+    "de": "Einverstanden, dann machen wir es so.",
+    "en": "Agreed, then let's do it that way."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You've just come back from a trip abroad. Write an e-mail to a friend about it.",
+  "task_de": "Sie sind gerade von einer Reise ins Ausland zurückgekommen. Schreiben Sie einer Freundin / einem Freund eine E-Mail. Schreiben Sie etwa 80 Wörter.",
+  "points": [
+   "Wo waren Sie und wie lange?",
+   "Was hat Ihnen besonders gut gefallen?",
+   "Beschreiben Sie ein Missverständnis oder eine Überraschung.",
+   "Machen Sie einen Vorschlag für ein Treffen (z. B. Fotos anschauen)."
+  ],
+  "min_words": 80
+ },
+ "real": [
+  {
+   "title": "Travel Preparations in Slow German | Super Easy German 251",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=Oq3wDWmt-7U",
+   "minutes": 15,
+   "task": "Watch with German subtitles; write down 6 adjective + noun phrases with their endings (der gepackte Koffer, eine günstige Unterkunft). Describe your next trip using 3 of them."
+  },
+  {
+   "title": "What's your dream holiday? | Easy German 336",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=ffQ0THOm6ek",
+   "minutes": 8,
+   "task": "Watch with German subtitles; note comparative adjectives (wärmer, ruhiger, schöner als). Describe your dream holiday and one travel problem you once had."
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b1-06",
+ "title": "Smartphone ab zehn Jahren?",
+ "setting_en": "At a parents' evening at your child's school, the topic is: 'Should children have their own smartphone from the age of ten?' You talk to Nina, another parent, who has a strong opinion. Discuss the question, give your opinion with reasons, react to her arguments and try to find a compromise.",
+ "role": "Nina, 38, mother of an 11-year-old, thinks children should have a smartphone early so they learn to use it and aren't excluded. Uses 'du' (parents at the same school). Speaks lively B1 German, gives arguments and examples, uses two-part connectors (nicht nur … sondern auch, entweder … oder) and zwar … aber, and challenges the learner's arguments politely.",
+ "opener": "Also ich sehe das ganz locker: Meine Tochter hat ihr Smartphone mit zehn bekommen, und das war die beste Entscheidung. Heute haben doch alle Kinder eins! Wie siehst du das?",
+ "beats": [
+  {
+   "partner": "Says her daughter got a smartphone at ten, calls it the best decision and asks what the learner thinks.",
+   "task": "Disagree politely and say that ten is too early.",
+   "guide": "I see that differently. I think having your own smartphone at ten is still too early.",
+   "model": "Da bin ich anderer Meinung. Ich finde, mit zehn ist ein eigenes Smartphone noch zu früh."
+  },
+  {
+   "partner": "Is surprised and asks why they think so.",
+   "task": "Give a reason for your opinion with weil.",
+   "guide": "Because many children get hooked very quickly. Then they look at the screen all the time, even at dinner.",
+   "model": "Weil viele Kinder sehr schnell süchtig werden. Dann schauen sie ständig auf den Bildschirm, sogar beim Essen."
+  },
+  {
+   "partner": "Says children without a phone are left out, because the whole class chats in a WhatsApp group.",
+   "task": "Accept her point with zwar … aber, then add a problem.",
+   "guide": "That may be true, but in these groups there's often stress and hateful comments too.",
+   "model": "Das stimmt zwar, aber in diesen Gruppen gibt es oft auch Stress und Hasskommentare."
+  },
+  {
+   "partner": "Asks, a bit provocatively, whether they only see disadvantages in smartphones.",
+   "task": "Name a good and a bad side: nicht nur … sondern auch.",
+   "guide": "No, a smartphone is not only practical but also dangerous: children often share photos and data with strangers.",
+   "model": "Nein, ein Smartphone ist nicht nur praktisch, sondern auch gefährlich: Kinder teilen oft Fotos und Daten mit Fremden."
+  },
+  {
+   "partner": "Says that's exactly why children should learn early how to use it, with their parents' help.",
+   "task": "Agree, and say what children need with sowohl … als auch.",
+   "guide": "You're right there. Children need both clear rules and trust from their parents.",
+   "model": "Da hast du recht. Kinder brauchen sowohl klare Regeln als auch Vertrauen von den Eltern."
+  },
+  {
+   "partner": "Says they made rules at home when her daughter got the phone.",
+   "task": "Ask Nina how it went with her daughter.",
+   "guide": "And how was it with your daughter? Did she stick to the rules?",
+   "model": "Und wie war das bei deiner Tochter? Hat sie sich an die Regeln gehalten?"
+  },
+  {
+   "partner": "Admits that at first her daughter was online for hours and they argued a lot, but it's better now.",
+   "task": "React, and state your own rule with entweder … oder.",
+   "guide": "You see, that's exactly what I mean. In our family it's like this: either there are firm rules, or there's no smartphone.",
+   "model": "Siehst du, genau das meine ich. Bei uns gilt: Entweder es gibt feste Regeln, oder es gibt kein Smartphone."
+  },
+  {
+   "partner": "Laughs, says that's quite strict, and asks what they would suggest then.",
+   "task": "Suggest a compromise with Was hältst du von …?",
+   "guide": "What do you think of a compromise: first a simple phone without internet, and then a smartphone at twelve?",
+   "model": "Was hältst du von einem Kompromiss: zuerst ein einfaches Handy ohne Internet, und mit zwölf dann ein Smartphone?"
+  }
+ ]
+}

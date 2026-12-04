@@ -1,0 +1,1170 @@
+{
+ "id": "b1-01",
+ "level": "B1",
+ "title": "Lebensstationen",
+ "title_en": "Stages of life",
+ "can_do": [
+  "Tell the story of your life or someone else's, putting events in order",
+  "Talk about turning points and important decisions and how they changed you",
+  "Use the Plusquamperfekt to show that one past event happened before another",
+  "Link events with nachdem, bevor, seitdem, während and bis",
+  "Understand a personal biography of about 300 words",
+  "Write a personal e-mail about a change in your life"
+ ],
+ "words": [
+  {
+   "de": "die Geburt",
+   "en": "birth",
+   "pos": "noun",
+   "ex": "Nach der Geburt von Tom hat sie ein Jahr nicht gearbeitet.",
+   "ex_en": "After Tom's birth she didn't work for a year.",
+   "plural": "die Geburten"
+  },
+  {
+   "de": "die Kindheit",
+   "en": "childhood",
+   "pos": "noun",
+   "ex": "Ich hatte eine glückliche Kindheit auf dem Land.",
+   "ex_en": "I had a happy childhood in the countryside.",
+   "plural": "–"
+  },
+  {
+   "de": "die Jugend",
+   "en": "youth, adolescence",
+   "pos": "noun",
+   "ex": "In meiner Jugend habe ich in einer Band gespielt.",
+   "ex_en": "In my youth I played in a band.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "aufwachsen",
+   "en": "to grow up; separable",
+   "pos": "verb",
+   "ex": "Sie ist in einem kleinen Dorf in Bayern aufgewachsen.",
+   "ex_en": "She grew up in a small village in Bavaria.",
+   "forms": "wächst auf, wuchs auf, ist aufgewachsen"
+  },
+  {
+   "de": "die Lebensphase",
+   "en": "stage of life",
+   "pos": "noun",
+   "ex": "Die Zeit an der Uni war eine wichtige Lebensphase für mich.",
+   "ex_en": "My time at university was an important stage of life for me.",
+   "plural": "die Lebensphasen"
+  },
+  {
+   "de": "der Schulabschluss",
+   "en": "school-leaving qualification",
+   "pos": "noun",
+   "ex": "Nachdem sie den Schulabschluss gemacht hatte, ging sie ins Ausland.",
+   "ex_en": "After she had finished school, she went abroad.",
+   "plural": "die Schulabschlüsse"
+  },
+  {
+   "de": "der Abschluss",
+   "en": "degree, qualification; conclusion",
+   "pos": "noun",
+   "ex": "Sie hat ihren Abschluss in Biologie gemacht.",
+   "ex_en": "She got her degree in biology.",
+   "plural": "die Abschlüsse"
+  },
+  {
+   "de": "die Lehre",
+   "en": "apprenticeship (traditional word for Ausbildung)",
+   "pos": "noun",
+   "ex": "Er hat eine Lehre als Elektriker gemacht.",
+   "ex_en": "He did an apprenticeship as an electrician.",
+   "plural": "die Lehren"
+  },
+  {
+   "de": "der Berufseinstieg",
+   "en": "start of one's working life",
+   "pos": "noun",
+   "ex": "Der Berufseinstieg war für mich nicht leicht.",
+   "ex_en": "Starting work wasn't easy for me.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "ausziehen",
+   "en": "to move out; separable",
+   "pos": "verb",
+   "ex": "Mit 19 bin ich bei meinen Eltern ausgezogen.",
+   "ex_en": "I moved out of my parents' place at 19.",
+   "forms": "zieht aus, zog aus, ist ausgezogen"
+  },
+  {
+   "de": "sich verlieben in + Akk.",
+   "en": "to fall in love with",
+   "pos": "verb",
+   "ex": "Im Urlaub hat sie sich in einen Italiener verliebt.",
+   "ex_en": "On holiday she fell in love with an Italian.",
+   "forms": "verliebt sich, verliebte sich, hat sich verliebt"
+  },
+  {
+   "de": "heiraten",
+   "en": "to marry, to get married",
+   "pos": "verb",
+   "ex": "Meine Eltern haben 1995 geheiratet.",
+   "ex_en": "My parents got married in 1995.",
+   "forms": "heiratet, heiratete, hat geheiratet"
+  },
+  {
+   "de": "die Hochzeit",
+   "en": "wedding",
+   "pos": "noun",
+   "ex": "Die Hochzeit fand in einem alten Schloss statt.",
+   "ex_en": "The wedding took place in an old castle.",
+   "plural": "die Hochzeiten"
+  },
+  {
+   "de": "sich trennen von + Dat.",
+   "en": "to separate from, to split up with",
+   "pos": "verb",
+   "ex": "Nach zehn Jahren hat sie sich von ihrem Mann getrennt.",
+   "ex_en": "After ten years she separated from her husband.",
+   "forms": "trennt sich, trennte sich, hat sich getrennt"
+  },
+  {
+   "de": "sich scheiden lassen",
+   "en": "to get divorced",
+   "pos": "phrase",
+   "ex": "Seine Eltern haben sich scheiden lassen, als er sechs war.",
+   "ex_en": "His parents got divorced when he was six."
+  },
+  {
+   "de": "ein Kind bekommen",
+   "en": "to have a baby",
+   "pos": "phrase",
+   "ex": "Wir haben im Mai unser zweites Kind bekommen.",
+   "ex_en": "We had our second child in May."
+  },
+  {
+   "de": "zur Welt kommen",
+   "en": "to be born (lit. to come into the world)",
+   "pos": "phrase",
+   "ex": "Unsere Tochter kam an einem Sonntagmorgen zur Welt.",
+   "ex_en": "Our daughter was born on a Sunday morning."
+  },
+  {
+   "de": "eine Familie gründen",
+   "en": "to start a family",
+   "pos": "phrase",
+   "ex": "Viele Paare gründen heute erst mit Mitte dreißig eine Familie.",
+   "ex_en": "Many couples today only start a family in their mid-thirties."
+  },
+  {
+   "de": "in Rente gehen",
+   "en": "to retire",
+   "pos": "phrase",
+   "ex": "Mein Vater geht nächstes Jahr in Rente.",
+   "ex_en": "My father is retiring next year."
+  },
+  {
+   "de": "die Rente",
+   "en": "pension; retirement",
+   "pos": "noun",
+   "ex": "Seitdem sie in Rente ist, reist sie viel.",
+   "ex_en": "Since she retired, she has been travelling a lot.",
+   "plural": "die Renten"
+  },
+  {
+   "de": "der Rentner",
+   "en": "pensioner, retiree (male)",
+   "pos": "noun",
+   "ex": "Der Rentner von nebenan hilft mir oft im Garten.",
+   "ex_en": "The retiree next door often helps me in the garden.",
+   "plural": "die Rentner"
+  },
+  {
+   "de": "die Schwangerschaft",
+   "en": "pregnancy",
+   "pos": "noun",
+   "ex": "In der Schwangerschaft hat sie weniger gearbeitet.",
+   "ex_en": "During her pregnancy she worked less.",
+   "plural": "die Schwangerschaften"
+  },
+  {
+   "de": "der Wendepunkt",
+   "en": "turning point",
+   "pos": "noun",
+   "ex": "Der Umzug nach Berlin war ein Wendepunkt in meinem Leben.",
+   "ex_en": "The move to Berlin was a turning point in my life.",
+   "plural": "die Wendepunkte"
+  },
+  {
+   "de": "eine Entscheidung treffen",
+   "en": "to make a decision",
+   "pos": "phrase",
+   "ex": "Ich musste eine schwierige Entscheidung treffen.",
+   "ex_en": "I had to make a difficult decision."
+  },
+  {
+   "de": "sich entscheiden für + Akk.",
+   "en": "to decide on, to choose",
+   "pos": "verb",
+   "ex": "Am Ende hat er sich für das Studium in Leipzig entschieden.",
+   "ex_en": "In the end he decided to study in Leipzig.",
+   "forms": "entscheidet sich, entschied sich, hat sich entschieden"
+  },
+  {
+   "de": "Erfahrungen sammeln",
+   "en": "to gain experience",
+   "pos": "phrase",
+   "ex": "Im Ausland habe ich viele Erfahrungen gesammelt.",
+   "ex_en": "I gained a lot of experience abroad."
+  },
+  {
+   "de": "erleben",
+   "en": "to experience, to go through",
+   "pos": "verb",
+   "ex": "Meine Oma hat in ihrem Leben viel erlebt.",
+   "ex_en": "My grandma has experienced a lot in her life.",
+   "forms": "erlebt, erlebte, hat erlebt"
+  },
+  {
+   "de": "das Erlebnis",
+   "en": "experience, event (something you lived through)",
+   "pos": "noun",
+   "ex": "Die Reise nach Island war ein tolles Erlebnis.",
+   "ex_en": "The trip to Iceland was a great experience.",
+   "plural": "die Erlebnisse"
+  },
+  {
+   "de": "das Ereignis",
+   "en": "event, occurrence",
+   "pos": "noun",
+   "ex": "Die Hochzeit war das schönste Ereignis in unserem Leben.",
+   "ex_en": "The wedding was the most beautiful event in our lives.",
+   "plural": "die Ereignisse"
+  },
+  {
+   "de": "sich erinnern an + Akk.",
+   "en": "to remember",
+   "pos": "verb",
+   "ex": "Ich erinnere mich gut an meinen ersten Schultag.",
+   "ex_en": "I remember my first day at school well.",
+   "forms": "erinnert sich, erinnerte sich, hat sich erinnert"
+  },
+  {
+   "de": "die Erinnerung",
+   "en": "memory",
+   "pos": "noun",
+   "ex": "Ich habe schöne Erinnerungen an meine Kindheit.",
+   "ex_en": "I have lovely memories of my childhood.",
+   "plural": "die Erinnerungen"
+  },
+  {
+   "de": "verbringen",
+   "en": "to spend (time)",
+   "pos": "verb",
+   "ex": "Wir haben die Ferien immer bei unseren Großeltern verbracht.",
+   "ex_en": "We always spent the holidays at our grandparents'.",
+   "forms": "verbringt, verbrachte, hat verbracht"
+  },
+  {
+   "de": "sich verändern",
+   "en": "to change (oneself)",
+   "pos": "verb",
+   "ex": "Seit sie ein Kind hat, hat sich ihr Leben völlig verändert.",
+   "ex_en": "Since she had a child, her life has changed completely.",
+   "forms": "verändert sich, veränderte sich, hat sich verändert"
+  },
+  {
+   "de": "die Veränderung",
+   "en": "change",
+   "pos": "noun",
+   "ex": "Eine neue Stelle ist immer eine große Veränderung.",
+   "ex_en": "A new job is always a big change.",
+   "plural": "die Veränderungen"
+  },
+  {
+   "de": "die Scheidung",
+   "en": "divorce",
+   "pos": "noun",
+   "ex": "Nach der Scheidung zog sie in eine andere Stadt.",
+   "ex_en": "After the divorce she moved to another town.",
+   "plural": "die Scheidungen"
+  },
+  {
+   "de": "zurückkehren",
+   "en": "to return, to go back; separable",
+   "pos": "verb",
+   "ex": "Nach fünf Jahren in Chile kehrte sie nach Deutschland zurück.",
+   "ex_en": "After five years in Chile she returned to Germany.",
+   "forms": "kehrt zurück, kehrte zurück, ist zurückgekehrt"
+  },
+  {
+   "de": "die Heimat",
+   "en": "home, homeland (where you feel you belong)",
+   "pos": "noun",
+   "ex": "Nach so vielen Jahren ist Hamburg meine zweite Heimat.",
+   "ex_en": "After so many years Hamburg is my second home.",
+   "plural": "–"
+  },
+  {
+   "de": "einen Schritt wagen",
+   "en": "to take a (bold) step",
+   "pos": "phrase",
+   "ex": "Mit 40 hat sie den Schritt gewagt und sich selbstständig gemacht.",
+   "ex_en": "At 40 she took the plunge and started her own business."
+  },
+  {
+   "de": "sich selbstständig machen",
+   "en": "to become self-employed, to start your own business",
+   "pos": "phrase",
+   "ex": "Nach der Ausbildung hat er sich als Friseur selbstständig gemacht.",
+   "ex_en": "After his training he started his own business as a hairdresser."
+  },
+  {
+   "de": "mutig",
+   "en": "brave, courageous",
+   "pos": "adj",
+   "ex": "Ich finde es mutig, dass du mit 50 noch einmal studierst.",
+   "ex_en": "I think it's brave that you're going back to university at 50."
+  },
+  {
+   "de": "volljährig",
+   "en": "of legal age, an adult (18+)",
+   "pos": "adj",
+   "ex": "Mit 18 ist man in Deutschland volljährig.",
+   "ex_en": "In Germany you come of age at 18."
+  },
+  {
+   "de": "sterben",
+   "en": "to die",
+   "pos": "verb",
+   "ex": "Mein Großvater ist letztes Jahr gestorben.",
+   "ex_en": "My grandfather died last year.",
+   "forms": "stirbt, starb, ist gestorben"
+  },
+  {
+   "de": "der Tod",
+   "en": "death",
+   "pos": "noun",
+   "ex": "Sein Tod kam für alle sehr überraschend.",
+   "ex_en": "His death came as a great surprise to everyone.",
+   "plural": "–"
+  },
+  {
+   "de": "der Unfall",
+   "en": "accident",
+   "pos": "noun",
+   "ex": "Nach dem Unfall konnte er ein halbes Jahr nicht arbeiten.",
+   "ex_en": "After the accident he couldn't work for half a year.",
+   "plural": "die Unfälle"
+  },
+  {
+   "de": "prägen",
+   "en": "to shape, to leave a mark on",
+   "pos": "verb",
+   "ex": "Die Jahre in Japan haben mich sehr geprägt.",
+   "ex_en": "The years in Japan really shaped me.",
+   "forms": "prägt, prägte, hat geprägt"
+  },
+  {
+   "de": "die Generation",
+   "en": "generation",
+   "pos": "noun",
+   "ex": "In unserem Haus wohnen drei Generationen zusammen.",
+   "ex_en": "Three generations live together in our house.",
+   "plural": "die Generationen"
+  },
+  {
+   "de": "der Enkel",
+   "en": "grandson; (pl.) grandchildren",
+   "pos": "noun",
+   "ex": "Am Wochenende kommen die Enkel zu Besuch.",
+   "ex_en": "The grandchildren are coming to visit at the weekend.",
+   "plural": "die Enkel"
+  },
+  {
+   "de": "das Jahrzehnt",
+   "en": "decade",
+   "pos": "noun",
+   "ex": "Er hat drei Jahrzehnte in derselben Firma gearbeitet.",
+   "ex_en": "He worked in the same company for three decades.",
+   "plural": "die Jahrzehnte"
+  },
+  {
+   "de": "damals",
+   "en": "back then, at that time",
+   "pos": "adv",
+   "ex": "Damals hatten wir noch kein Handy.",
+   "ex_en": "Back then we didn't have mobile phones yet."
+  },
+  {
+   "de": "inzwischen",
+   "en": "meanwhile; by now",
+   "pos": "adv",
+   "ex": "Inzwischen habe ich zwei Kinder und wohne in Köln.",
+   "ex_en": "By now I have two children and live in Cologne."
+  },
+  {
+   "de": "schließlich",
+   "en": "finally, in the end; after all",
+   "pos": "adv",
+   "ex": "Schließlich hat sie die Stelle doch angenommen.",
+   "ex_en": "In the end she did accept the job."
+  },
+  {
+   "de": "zunächst",
+   "en": "at first, first of all",
+   "pos": "adv",
+   "ex": "Zunächst wohnten sie bei seinen Eltern.",
+   "ex_en": "At first they lived with his parents."
+  },
+  {
+   "de": "nachdem",
+   "en": "after (+ subordinate clause)",
+   "pos": "conj",
+   "ex": "Nachdem ich die Prüfung bestanden hatte, habe ich gefeiert.",
+   "ex_en": "After I had passed the exam, I celebrated."
+  },
+  {
+   "de": "bevor",
+   "en": "before (+ subordinate clause)",
+   "pos": "conj",
+   "ex": "Bevor wir heirateten, wohnten wir schon drei Jahre zusammen.",
+   "ex_en": "Before we got married, we had already been living together for three years."
+  },
+  {
+   "de": "seitdem / seit",
+   "en": "since (+ subordinate clause)",
+   "pos": "conj",
+   "ex": "Seitdem ich in Wien wohne, gehe ich oft ins Theater.",
+   "ex_en": "Since I've been living in Vienna, I've often gone to the theatre."
+  },
+  {
+   "de": "während",
+   "en": "while (+ subordinate clause)",
+   "pos": "conj",
+   "ex": "Während ich studierte, arbeitete ich in einer Kneipe.",
+   "ex_en": "While I was studying, I worked in a pub."
+  },
+  {
+   "de": "bis",
+   "en": "until (+ subordinate clause)",
+   "pos": "conj",
+   "ex": "Ich bleibe bei meinen Eltern, bis ich eine Wohnung finde.",
+   "ex_en": "I'll stay with my parents until I find a flat."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "plusquamperfekt",
+   "title": "Das Plusquamperfekt",
+   "explain": "The **Plusquamperfekt** (*pluperfect*, English *had done*) is the \"past of the past\". You use it when you are already telling a story in the past and want to go one step further back: something that was **finished before** another past event.\n\n- Als ich ankam, **war** der Zug schon **abgefahren**. — When I arrived, the train *had* already *left*.\n- Sie **hatte** vorher nie im Ausland **gelebt**. — She *had* never *lived* abroad before.\n\n**How to build it.** It is the Perfekt with the auxiliary in the Präteritum: **hatte / war + Partizip II** (at the end).\n\n| | haben-verbs | sein-verbs |\n|---|---|---|\n| ich | hatte … gelernt | war … gefahren |\n| du | hattest … gelernt | warst … gefahren |\n| er / sie / es | hatte … gelernt | war … gefahren |\n| wir | hatten … gelernt | waren … gefahren |\n| ihr | hattet … gelernt | wart … gefahren |\n| sie / Sie | hatten … gelernt | waren … gefahren |\n\nStep by step:\n1. Take the Perfekt you already know: *Er **ist** nach Kanada **ausgewandert**.*\n2. Put the auxiliary into the Präteritum: *ist → war*, *hat → hatte*.\n3. Leave the Partizip II at the end: *Er **war** nach Kanada **ausgewandert**.*\n\nThe choice between *haben* and *sein* is exactly the same as in the Perfekt: movement and change of state (*fahren, umziehen, aufwachsen, sterben*) plus *sein, bleiben, passieren* take **sein**; everything else, including all reflexive verbs, takes **haben** (*Wir **hatten** uns schon **kennengelernt**.*).\n\nMore examples:\n- Nachdem sie das Abitur **gemacht hatte**, zog sie nach Köln. — After she had taken her Abitur, she moved to Cologne.\n- Ich war müde, weil ich schlecht **geschlafen hatte**. — I was tired because I had slept badly.\n- Wir **hatten** uns schon **getrennt**, als er die Stelle in München bekam. — We had already split up when he got the job in Munich.\n\n**When to use it.** Only when the order of two past events matters. A single past event is told in the Perfekt (speaking) or Präteritum (writing). The Plusquamperfekt is typical after **nachdem** (see the next section) and in written stories and biographies.\n\n**A longer sentence: Te-Ka-Mo-Lo.** Between *hatte/war* and the Partizip II, adverbials usually follow the order **time** (*wann?*), **reason** (*warum?*), **manner** (*wie?*), **place** (*wo? wohin?*): *Marta **war** 2015 aus Liebe mit dem Zug nach Köln **gefahren**.* — Marta had travelled to Cologne by train in 2015, for love. You rarely need all four: just keep the ones you have in this order, which is almost the reverse of English. Unit b1-14 covers this in full.\n\n**Pitfalls for English speakers:**\n- Don't overuse it: a single past event is told in the Perfekt or Präteritum. And *hatte* on its own is just the Präteritum of *haben*: *I had a great time* → *Ich hatte viel Spaß* (no Partizip II, so not Plusquamperfekt!).\n- Don't forget *sein*: *~~Er hatte gestorben~~* → Er **war** gestorben. Check the Perfekt first, then change the auxiliary.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Als ich am Bahnhof ankam, ___ der Zug schon ___. (abfahren)",
+     "answers": [
+      "war | abgefahren"
+     ],
+     "en": "When I arrived at the station, the train had already left."
+    },
+    {
+     "type": "gap",
+     "prompt": "Nachdem wir gegessen ___, gingen wir spazieren.",
+     "answers": [
+      "hatten"
+     ],
+     "en": "After we had eaten, we went for a walk."
+    },
+    {
+     "type": "gap",
+     "prompt": "Bevor sie nach Berlin zog, ___ sie zwei Jahre in Wien ___. (wohnen)",
+     "answers": [
+      "hatte | gewohnt"
+     ],
+     "en": "Before she moved to Berlin, she had lived in Vienna for two years."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er ___ vorher noch nie im Ausland ___. (sein)",
+     "answers": [
+      "war | gewesen"
+     ],
+     "en": "He had never been abroad before."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich konnte nicht ins Haus, weil ich meinen Schlüssel ___ ___. (vergessen)",
+     "answers": [
+      "vergessen | hatte"
+     ],
+     "en": "I couldn't get into the house because I had forgotten my key."
+    },
+    {
+     "type": "gap",
+     "prompt": "Meine Großeltern ___ sich schon in der Schule ___. (kennenlernen)",
+     "answers": [
+      "hatten | kennengelernt"
+     ],
+     "en": "My grandparents had already met at school."
+    },
+    {
+     "type": "choice",
+     "prompt": "Als ich nach Hause kam, ___ meine Mutter schon gekocht.",
+     "options": [
+      "hatte",
+      "war",
+      "habe"
+     ],
+     "answer": 0,
+     "explain": "*kochen* forms its Perfekt with *haben*, so the Plusquamperfekt uses *hatte*. *habe* would be Perfekt, not the earlier past."
+    },
+    {
+     "type": "choice",
+     "prompt": "Bevor er meine Oma kennenlernte, ___ mein Opa schon nach Kanada ausgewandert.",
+     "options": [
+      "hatte",
+      "war",
+      "ist"
+     ],
+     "answer": 1,
+     "explain": "*auswandern* is a movement verb with *sein* in the Perfekt (*ist ausgewandert*), so it's *war ausgewandert*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Nachdem sie umgezogen hatte, fand sie neue Freunde.",
+      "Nachdem sie umgezogen war, fand sie neue Freunde.",
+      "Nachdem sie umzog, war sie neue Freunde gefunden."
+     ],
+     "answer": 1,
+     "explain": "*umziehen* takes *sein* (*ist umgezogen*), so the Plusquamperfekt is *war umgezogen*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which tense shows that something happened **before** another past event?",
+     "options": [
+      "Präteritum: ich lernte",
+      "Perfekt: ich habe gelernt",
+      "Plusquamperfekt: ich hatte gelernt"
+     ],
+     "answer": 2,
+     "explain": "The Plusquamperfekt is the 'past of the past': it looks back from a point that is already in the past."
+    },
+    {
+     "type": "transform",
+     "prompt": "Ins Plusquamperfekt: Ich verlasse das Haus.",
+     "answers": [
+      "Ich hatte das Haus verlassen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ins Plusquamperfekt: Sie fährt nach Hamburg.",
+     "answers": [
+      "Sie war nach Hamburg gefahren."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ins Plusquamperfekt: Wir lernen uns im Urlaub kennen.",
+     "answers": [
+      "Wir hatten uns im Urlaub kennengelernt."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Fest",
+      "ankamen",
+      "schon",
+      "angefangen",
+      "wir",
+      "das",
+      ".",
+      "hatte",
+      "Als",
+      ","
+     ],
+     "answers": [
+      "Als wir ankamen, hatte das Fest schon angefangen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "When I arrived, the film had already started.",
+     "answers": [
+      "Als ich ankam, hatte der Film schon angefangen.",
+      "Als ich ankam, hatte der Film schon begonnen.",
+      "Als ich ankam, hatte der Film bereits angefangen.",
+      "Als ich ankam, hatte der Film bereits begonnen.",
+      "Als ich angekommen bin, hatte der Film schon angefangen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She had never seen the sea before.",
+     "answers": [
+      "Sie hatte vorher noch nie das Meer gesehen.",
+      "Sie hatte das Meer vorher noch nie gesehen.",
+      "Sie hatte vorher nie das Meer gesehen.",
+      "Sie hatte das Meer vorher nie gesehen.",
+      "Sie hatte noch nie das Meer gesehen.",
+      "Sie hatte das Meer noch nie gesehen."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Als meine Eltern nach Hamburg kamen, hatten sie schon zweimal umgezogen.",
+     "answers": [
+      "Als meine Eltern nach Hamburg kamen, waren sie schon zweimal umgezogen.",
+      "Meine Eltern waren schon zweimal umgezogen, als sie nach Hamburg kamen."
+     ],
+     "explain": "*umziehen* takes **sein** in the Perfekt (*sie sind umgezogen*), so the Plusquamperfekt uses *war/waren*: *sie **waren** umgezogen*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Als Marek 1995 nach Deutschland kam, war er schon 30 Jahre alt. Vorher ___ er in Polen als Lehrer gearbeitet. Seine Frau ___ schon ein Jahr früher nach Köln gezogen. Sie ___ dort eine Wohnung gefunden, und so musste er nicht lange suchen. Deutsch ___ er allerdings nie gelernt, deshalb war der Anfang schwer.",
+     "answers": [
+      "hatte | war | hatte | hatte"
+     ],
+     "en": "When Marek came to Germany in 1995, he was already 30. Before that he had worked as a teacher in Poland. His wife had moved to Cologne a year earlier. She had found a flat there, so he didn't have to look for long. However, he had never learned German, so the beginning was hard."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences about a turning point in your life or in someone else's: say what happened and what had already happened before it.",
+     "criteria": "Must use the Plusquamperfekt (hatte/war + Partizip II at the end, with the right auxiliary) at least once for the earlier event, and the Präteritum or Perfekt for the later one. Linking with als, weil or nachdem is welcome. Invented content is fine.",
+     "model": "Als ich 2018 nach Berlin zog, hatte ich gerade mein Studium beendet. Ich war vorher noch nie allein in einer großen Stadt gewesen. Am Anfang hatte ich ein bisschen Angst, aber ich fand schnell neue Freunde."
+    }
+   ]
+  },
+  {
+   "id": "temporale-nebensaetze-nachdem-bevor",
+   "title": "Temporale Nebensätze: nachdem, bevor, seitdem, während, bis",
+   "explain": "**Temporal clauses** say *when* something happens in relation to something else. Like *weil, dass, wenn* and *als*, these conjunctions send the **conjugated verb to the end** of their clause.\n\n| conjunction | meaning | relation |\n|---|---|---|\n| **nachdem** | after | first the *nachdem* event, then the main clause |\n| **bevor** | before | first the main clause, then the *bevor* event |\n| **während** | while | both at the same time |\n| **seitdem / seit** | since | started in the past, still going on |\n| **bis** | until | the main clause lasts up to that moment |\n\n**Tense rules.**\n- **nachdem** needs the *earlier* tense in its clause. Main clause in Präsens → *nachdem* clause in Perfekt; main clause in Präteritum/Perfekt → *nachdem* clause in Plusquamperfekt:\n  - Nachdem ich gegessen **habe**, **gehe** ich spazieren.\n  - Nachdem ich gegessen **hatte**, **ging** ich spazieren.\n- **seitdem / seit** usually takes the **present tense** for something still true now, where English uses *have been doing*: Seit ich in Berlin **wohne**, **bin** ich glücklicher. — *Since I've been living in Berlin, I've been happier.*\n- **bevor, während, bis** usually take the same tense as the main clause. With *bevor*, the main clause can also go one step back into the Plusquamperfekt: *Bevor sie nach Berlin zog, **hatte** sie in Wien **gewohnt**.*\n\nExamples:\n- **Bevor** wir heirateten, wohnten wir schon drei Jahre zusammen. — Before we got married, we had already lived together for three years.\n- Ich bleibe bei meinen Eltern, **bis** ich eine Wohnung finde. — I'll stay with my parents until I find a flat.\n\n**Word order, step by step.**\n1. Conjunction first, verb last: *nachdem er das Studium beendet **hatte***.\n2. If the temporal clause comes first, it fills position 1 of the sentence, so the main clause **starts with its verb**: *Nachdem er das Studium beendet hatte, **zog** er nach München.* (verb – comma – verb)\n3. If the main clause comes first, it is normal: *Er zog nach München, nachdem er das Studium beendet hatte.*\n\n**Pitfalls for English speakers:**\n- **Conjunction or preposition?** *nachdem, bevor* introduce a clause with a verb; before a noun you use the prepositions **nach, vor** (+ Dat.): *nach dem Essen, vor der Hochzeit*. And *danach* is an adverb: *Ich esse, danach gehe ich.* Never *~~nachdem dem Essen~~*.\n- **while ≠ während with -ing:** *While working, …* must become a full clause: *Während ich arbeite, …*\n\n**Two more: sobald and solange.** Both send the verb to the end, like the others.\n\n| conjunction | meaning | relation |\n|---|---|---|\n| **sobald** | as soon as | the main clause follows immediately |\n| **solange** | as long as | both last for the same time |\n\n- **Sobald** ich Zeit habe, rufe ich dich an. — As soon as I have time, I'll call you.\n- **Sobald** ich die Prüfung bestanden habe, suche ich eine Stelle. — As soon as I've passed the exam, I'll look for a job.\n- **Solange** ich studiere, wohne ich bei meinen Eltern. — As long as I'm studying, I'll live with my parents.\n\n**Tenses.** Use the Präsens for the future, as English does (*as soon as I have*). If the *sobald* event has to be finished first, you can use the Perfekt in its clause, as in the second example. *solange* usually has the same tense in both clauses.\n\n**Pitfall:** the conjunction *solange* is one word. *so lange* as two words means \"for so long\": *Warum dauert das **so lange**?*",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "___ ich in Deutschland wohne, spreche ich jeden Tag Deutsch.",
+     "options": [
+      "Nachdem",
+      "Seitdem",
+      "Bevor"
+     ],
+     "answer": 1,
+     "explain": "Something that started in the past and is still true: *seitdem / seit* + present tense."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wir warten hier, ___ der Regen aufhört.",
+     "options": [
+      "bevor",
+      "bis",
+      "seit"
+     ],
+     "answer": 1,
+     "explain": "*bis* = until: we wait up to the moment the rain stops."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ dem Essen machen wir einen Spaziergang.",
+     "options": [
+      "Nach",
+      "Nachdem",
+      "Danach"
+     ],
+     "answer": 0,
+     "explain": "Before a noun you need the preposition *nach* (+ Dat.). *nachdem* introduces a clause with a verb; *danach* is an adverb (*afterwards*)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Nachdem er die Ausbildung abgeschlossen ___, fand er sofort eine Stelle.",
+     "options": [
+      "hat",
+      "hatte",
+      "war"
+     ],
+     "answer": 1,
+     "explain": "Main clause in the Präteritum (*fand*) → the *nachdem* clause goes one step back: Plusquamperfekt. *abschließen* takes *haben*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Bevor ich gehe, ich rufe dich an.",
+      "Bevor ich gehe, rufe ich dich an.",
+      "Bevor gehe ich, rufe ich dich an."
+     ],
+     "answer": 1,
+     "explain": "The subordinate clause counts as position 1, so the main clause starts with the verb: *…, **rufe** ich …* (verb, comma, verb)."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ sie ins Ausland ging, verkaufte sie ihre Möbel.",
+     "answers": [
+      "Bevor"
+     ],
+     "en": "Before she went abroad, she sold her furniture."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ich koche, höre ich gern Musik.",
+     "answers": [
+      "Während"
+     ],
+     "en": "While I cook, I like listening to music."
+    },
+    {
+     "type": "gap",
+     "prompt": "Seitdem er in Rente ist, ___ er viel Zeit für seine Enkel. (haben)",
+     "answers": [
+      "hat"
+     ],
+     "en": "Since he retired, he has had a lot of time for his grandchildren."
+    },
+    {
+     "type": "gap",
+     "prompt": "Nachdem ich die Prüfung bestanden habe, ___ ich eine Party. (machen)",
+     "answers": [
+      "mache"
+     ],
+     "en": "After I've passed the exam, I'll have a party."
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit nachdem: Er beendete das Studium. Dann zog er nach München.",
+     "answers": [
+      "Nachdem er das Studium beendet hatte, zog er nach München.",
+      "Er zog nach München, nachdem er das Studium beendet hatte."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit bevor: Ich frühstücke. Dann gehe ich zur Arbeit.",
+     "answers": [
+      "Bevor ich zur Arbeit gehe, frühstücke ich.",
+      "Ich frühstücke, bevor ich zur Arbeit gehe."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit seitdem: Sie hat ein Kind. Seit dieser Zeit arbeitet sie nur noch halbtags.",
+     "answers": [
+      "Seitdem sie ein Kind hat, arbeitet sie nur noch halbtags.",
+      "Seit sie ein Kind hat, arbeitet sie nur noch halbtags.",
+      "Sie arbeitet nur noch halbtags, seitdem sie ein Kind hat.",
+      "Sie arbeitet nur noch halbtags, seit sie ein Kind hat."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit während: Mein Mann schläft. Ich lese die Zeitung.",
+     "answers": [
+      "Während mein Mann schläft, lese ich die Zeitung.",
+      "Ich lese die Zeitung, während mein Mann schläft."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "zogen",
+      "aufs",
+      ",",
+      "Nachdem",
+      "sie",
+      "geheiratet",
+      "Land",
+      "sie",
+      "hatten",
+      "."
+     ],
+     "answers": [
+      "Nachdem sie geheiratet hatten, zogen sie aufs Land."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Before I moved to Germany, I learned German for a year.",
+     "answers": [
+      "Bevor ich nach Deutschland gezogen bin, habe ich ein Jahr Deutsch gelernt.",
+      "Bevor ich nach Deutschland zog, lernte ich ein Jahr Deutsch.",
+      "Bevor ich nach Deutschland gezogen bin, habe ich ein Jahr lang Deutsch gelernt.",
+      "Bevor ich nach Deutschland zog, lernte ich ein Jahr lang Deutsch.",
+      "Bevor ich nach Deutschland kam, habe ich ein Jahr Deutsch gelernt.",
+      "Ich habe ein Jahr Deutsch gelernt, bevor ich nach Deutschland gezogen bin.",
+      "Bevor ich nach Deutschland zog, hatte ich ein Jahr Deutsch gelernt.",
+      "Ich lernte ein Jahr Deutsch, bevor ich nach Deutschland zog.",
+      "Ich habe ein Jahr lang Deutsch gelernt, bevor ich nach Deutschland gezogen bin."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Since he has been living in Berlin, he has been happier.",
+     "answers": [
+      "Seitdem er in Berlin wohnt, ist er glücklicher.",
+      "Seit er in Berlin wohnt, ist er glücklicher.",
+      "Seitdem er in Berlin lebt, ist er glücklicher.",
+      "Seit er in Berlin lebt, ist er glücklicher.",
+      "Er ist glücklicher, seitdem er in Berlin wohnt.",
+      "Er ist glücklicher, seit er in Berlin lebt.",
+      "Er ist glücklicher, seit er in Berlin wohnt.",
+      "Er ist glücklicher, seitdem er in Berlin lebt."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "___ ich die Ausbildung abgeschlossen habe, suche ich mir eine Stelle.",
+     "options": [
+      "Sobald",
+      "Solange",
+      "Während"
+     ],
+     "answer": 0,
+     "explain": "The job search starts right after the training is finished: *sobald* (as soon as). *solange* and *während* would need both things to happen at the same time."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ruf mich bitte an, ___ du zu Hause bist.",
+     "answers": [
+      "sobald",
+      "sowie"
+     ],
+     "en": "Please call me as soon as you're home."
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit sobald: Ich finde eine Wohnung. Dann ziehe ich aus.",
+     "answers": [
+      "Sobald ich eine Wohnung finde, ziehe ich aus.",
+      "Ich ziehe aus, sobald ich eine Wohnung finde.",
+      "Sobald ich eine Wohnung gefunden habe, ziehe ich aus.",
+      "Ich ziehe aus, sobald ich eine Wohnung gefunden habe."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "As long as the children are small, she only works part-time.",
+     "answers": [
+      "Solange die Kinder klein sind, arbeitet sie nur halbtags.",
+      "Sie arbeitet nur halbtags, solange die Kinder klein sind.",
+      "Solange die Kinder klein sind, arbeitet sie nur Teilzeit.",
+      "Sie arbeitet nur Teilzeit, solange die Kinder klein sind.",
+      "Solange die Kinder klein sind, arbeitet sie nur in Teilzeit.",
+      "Sie arbeitet nur in Teilzeit, solange die Kinder klein sind."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ das Gewitter vorbei war, gingen wir wieder nach draußen.",
+     "answers": [
+      "Nachdem",
+      "Als"
+     ],
+     "en": "After the storm was over, we went back outside."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with bevor: Er arbeitete bei einer Zeitung. Er wurde Schriftsteller.",
+     "answers": [
+      "Er arbeitete bei einer Zeitung, bevor er Schriftsteller wurde.",
+      "Bevor er Schriftsteller wurde, arbeitete er bei einer Zeitung."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ wir ein Haustier haben, gehen wir jeden Tag spazieren.",
+     "answers": [
+      "Seit",
+      "Seitdem"
+     ],
+     "en": "Since we've had a pet, we've gone for a walk every day."
+    },
+    {
+     "type": "translate",
+     "prompt": "While I was sorting the waste paper, the temperature dropped.",
+     "answers": [
+      "Während ich das Altpapier sortierte, fiel die Temperatur.",
+      "Während ich das Altpapier sortierte, sank die Temperatur."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Nachdem sie die Schule beendet hat, zog sie nach Hamburg.",
+     "answers": [
+      "Nachdem sie die Schule beendet hatte, zog sie nach Hamburg.",
+      "Sie zog nach Hamburg, nachdem sie die Schule beendet hatte."
+     ],
+     "explain": "*nachdem* needs the **earlier** tense. The main clause is in the Präteritum (*zog*), so the *nachdem* clause takes the Plusquamperfekt: *beendet **hatte***."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ich mein Studium beendet hatte, suchte ich sofort eine Stelle. ___ ich wartete, arbeitete ich in einem Café. ___ ich endlich etwas Passendes fand, vergingen sechs Monate. ___ ich in Frankfurt wohne, bin ich sehr zufrieden.",
+     "answers": [
+      "Nachdem | Während | Bis | Seit",
+      "Nachdem | Während | Bis | Seitdem",
+      "Nachdem | Während | Bevor | Seit",
+      "Nachdem | Während | Bevor | Seitdem",
+      "Nachdem | Solange | Bis | Seit",
+      "Nachdem | Solange | Bis | Seitdem",
+      "Nachdem | Solange | Bevor | Seit",
+      "Nachdem | Solange | Bevor | Seitdem",
+      "Sobald | Während | Bis | Seit",
+      "Sobald | Während | Bis | Seitdem",
+      "Sobald | Während | Bevor | Seit",
+      "Sobald | Während | Bevor | Seitdem",
+      "Sobald | Solange | Bis | Seit",
+      "Sobald | Solange | Bis | Seitdem",
+      "Sobald | Solange | Bevor | Seit",
+      "Sobald | Solange | Bevor | Seitdem",
+      "Als | Während | Bis | Seit",
+      "Als | Während | Bis | Seitdem",
+      "Als | Während | Bevor | Seit",
+      "Als | Während | Bevor | Seitdem",
+      "Als | Solange | Bis | Seit",
+      "Als | Solange | Bis | Seitdem",
+      "Als | Solange | Bevor | Seit",
+      "Als | Solange | Bevor | Seitdem"
+     ],
+     "en": "After I had finished my degree, I immediately looked for a job. While I was waiting, I worked in a café. Six months passed until I finally found something suitable. Since I've been living in Frankfurt, I've been very happy."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences about what someone did after leaving school or after moving to a new place.",
+     "criteria": "Must use at least two different temporal conjunctions (nachdem, bevor, während, seit/seitdem, bis, sobald, solange) with the verb at the end of the clause, and the main clause starting with its verb when the temporal clause comes first. After nachdem the tense must be one step earlier.",
+     "model": "Nachdem ich die Schule beendet hatte, machte ich eine Ausbildung. Während ich dort arbeitete, lernte ich meinen Mann kennen. Seit wir Kinder haben, wohnen wir auf dem Land."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Wendepunkte – Marta erzählt",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Ich heiße Marta, bin 68 Jahre alt und lebe seit fast vierzig Jahren in Köln.",
+    "en": "My name is Marta, I'm 68 years old and I've been living in Cologne for almost forty years."
+   },
+   {
+    "de": "Aufgewachsen bin ich in einem kleinen Dorf in der Nähe von Krakau, zusammen mit drei Geschwistern. Die Erinnerung an die Märchen, die meine Großmutter erzählte, ist bis heute lebendig.",
+    "en": "I grew up in a small village near Kraków, together with three siblings. The memory of the fairy tales my grandmother told is still alive today."
+   },
+   {
+    "de": "Nachdem ich das Abitur gemacht hatte, wollte ich unbedingt Medizin studieren.",
+    "en": "After I had taken my school-leaving exams, I really wanted to study medicine."
+   },
+   {
+    "de": "Aber meine Eltern hatten nicht genug Geld, deshalb machte ich zunächst eine Ausbildung als Krankenschwester.",
+    "en": "But my parents didn't have enough money, so I first trained as a nurse."
+   },
+   {
+    "de": "Der erste große Wendepunkt kam 1985: Auf einer Hochzeit lernte ich Thomas kennen, einen Ingenieur aus Köln.",
+    "en": "The first big turning point came in 1985: at a wedding I met Thomas, an engineer from Cologne."
+   },
+   {
+    "de": "Er war mit einem Freund nach Polen gereist, und wir verliebten uns sofort ineinander.",
+    "en": "He had travelled to Poland with a friend, and we fell in love with each other immediately."
+   },
+   {
+    "de": "Zwei Jahre lang schrieben wir uns Briefe, bevor ich den Schritt wagte und zu ihm nach Deutschland zog. Für mich war das ein großes Abenteuer.",
+    "en": "For two years we wrote each other letters before I took the plunge and moved to Germany to be with him. For me that was a big adventure."
+   },
+   {
+    "de": "Das war nicht leicht. Ich hatte in der Schule nur ein bisschen Deutsch gelernt und verstand am Anfang fast nichts.",
+    "en": "That wasn't easy. I had only learned a little German at school and at first understood almost nothing."
+   },
+   {
+    "de": "Während Thomas arbeitete, saß ich oft allein in der Wohnung und vermisste meine Familie. Nur mit dem Hausmeister sprach ich manchmal ein paar Worte.",
+    "en": "While Thomas was at work, I often sat alone in the flat and missed my family. Only with the caretaker did I sometimes exchange a few words."
+   },
+   {
+    "de": "Doch nachdem ich einen Sprachkurs besucht hatte, wurde alles besser.",
+    "en": "But after I had taken a language course, everything got better."
+   },
+   {
+    "de": "Ich fand eine Stelle in einem Krankenhaus, und 1991 kam unsere Tochter Ania zur Welt.",
+    "en": "I found a job in a hospital, and in 1991 our daughter Ania was born."
+   },
+   {
+    "de": "Seit sie da war, hatte ich kaum noch Zeit für Heimweh.",
+    "en": "Once she was there, I hardly had any time left for homesickness."
+   },
+   {
+    "de": "Der zweite Wendepunkt war leider ein trauriger: 2010 starb Thomas nach einer schweren Krankheit.",
+    "en": "The second turning point was, sadly, a sad one: in 2010 Thomas died after a serious illness."
+   },
+   {
+    "de": "Wir hatten so viele Pläne für die Rente gemacht.",
+    "en": "We had made so many plans for our retirement."
+   },
+   {
+    "de": "Lange wusste ich nicht, wie es weitergehen sollte.",
+    "en": "For a long time I didn't know how to go on."
+   },
+   {
+    "de": "Bis ich in Rente ging, arbeitete ich weiter im Krankenhaus – die Arbeit gab mir Halt.",
+    "en": "Until I retired, I kept working at the hospital – the work gave me something to hold on to."
+   },
+   {
+    "de": "Heute engagiere ich mich in einem Verein und helfe Frauen, die neu in Deutschland sind.",
+    "en": "Today I volunteer with an association and help women who are new in Germany."
+   },
+   {
+    "de": "Meine zwei Enkel fragen mich oft, wie das Leben damals war, und ich erzähle ihnen gern von früher. Dann kommt auch der Krieg vor, den meine Großeltern erlebt hatten.",
+    "en": "My two grandchildren often ask me what life was like back then, and I like telling them about the old days. The war that my grandparents had lived through comes up too."
+   },
+   {
+    "de": "Wenn ich auf mein Leben zurückblicke, bereue ich nichts.",
+    "en": "When I look back on my life, I don't regret anything."
+   },
+   {
+    "de": "Jede Station hat mich geprägt – auch die schweren.",
+    "en": "Every stage has shaped me – the hard ones too."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum machte Marta zuerst eine Ausbildung?",
+    "options": [
+     "Sie wollte nicht studieren.",
+     "Ihre Eltern hatten nicht genug Geld.",
+     "Sie hatte kein Abitur."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wo hat Marta Thomas kennengelernt?",
+    "options": [
+     "auf einer Hochzeit",
+     "in einem Krankenhaus in Köln",
+     "in einem Sprachkurs"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie ging es Marta am Anfang in Deutschland?",
+    "options": [
+     "Sie fand sofort viele Freunde.",
+     "Sie war oft allein und vermisste ihre Familie.",
+     "Sie arbeitete sofort im Krankenhaus."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Nachdem Marta einen ___ besucht hatte, wurde alles besser.",
+    "answers": [
+     "Sprachkurs"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Was macht Marta heute?",
+    "options": [
+     "Sie arbeitet noch im Krankenhaus.",
+     "Sie hilft in einem Verein Frauen, die neu in Deutschland sind.",
+     "Sie lebt wieder in Polen."
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Wendepunkte im Leben",
+  "setting_en": "You're having coffee with Sabine, a colleague from your German course. She has been looking at old photos and starts talking about turning points in life. Share one of yours, ask about hers, and discuss whether it's better to make big life changes when you're young or later.",
+  "role": "Sabine, 45, from Freiburg, warm and curious, a good listener. She moved to Spain for five years in her twenties and came back. Uses 'du'. Speaks natural B1 German in full sentences, uses Präteritum, Perfekt and Plusquamperfekt and temporal clauses (nachdem, bevor, seitdem), asks follow-up questions and gives her own opinion.",
+  "goals": [
+   "Name a turning point in your life (Ein wichtiger Wendepunkt war, als …)",
+   "Say what had happened before it (Nachdem ich … hatte, …)",
+   "Say how your life has been since (Seitdem …)",
+   "Say how it changed you (Das hat mich … geprägt)",
+   "Ask Sabine about her time in Spain",
+   "React to what she tells you (Das kann ich gut verstehen)",
+   "Say whether big changes are better young or later (weil …)"
+  ],
+  "opener": "Du, ich habe gestern alte Fotos angeschaut und musste an meine Zeit in Spanien denken. Damals hat sich bei mir alles verändert. Gab es in deinem Leben auch so einen Wendepunkt?",
+  "useful": [
+   "Ein wichtiger Wendepunkt war, als …",
+   "Nachdem ich … hatte, habe ich beschlossen, …",
+   "Bevor ich nach … gezogen bin, …",
+   "Seitdem ich … wohne, …",
+   "Das hat mich sehr geprägt.",
+   "Wie war das für dich, als du …?",
+   "Ich finde, man sollte große Entscheidungen …, weil …",
+   "Das kann ich gut verstehen. / Da bin ich nicht ganz sicher."
+  ],
+  "lines": [
+   {
+    "de": "Ein wichtiger Wendepunkt war, als ich nach Deutschland gezogen bin.",
+    "en": "An important turning point was when I moved to Germany.",
+    "frame": "Ein wichtiger Wendepunkt war, als …"
+   },
+   {
+    "de": "Nachdem ich die Schule beendet hatte, habe ich beschlossen, ins Ausland zu gehen.",
+    "en": "After I had finished school, I decided to go abroad.",
+    "frame": "Nachdem ich … hatte, habe ich beschlossen, …"
+   },
+   {
+    "de": "Bevor ich nach Berlin gezogen bin, hatte ich immer bei meinen Eltern gewohnt.",
+    "en": "Before I moved to Berlin, I had always lived with my parents."
+   },
+   {
+    "de": "Seitdem ich hier wohne, bin ich viel selbstständiger.",
+    "en": "Since I've been living here, I've been much more independent.",
+    "frame": "Seitdem ich … wohne, …"
+   },
+   {
+    "de": "Das hat mich sehr geprägt.",
+    "en": "That shaped me a great deal."
+   },
+   {
+    "de": "Wie war das für dich, als du nach Spanien gezogen bist?",
+    "en": "What was it like for you when you moved to Spain?",
+    "frame": "Wie war das für dich, als du …?"
+   },
+   {
+    "de": "Ich finde, man sollte große Entscheidungen früh treffen, weil man dann mutiger ist.",
+    "en": "I think you should make big decisions early, because you're braver then."
+   },
+   {
+    "de": "Das kann ich gut verstehen.",
+    "en": "I can well understand that."
+   },
+   {
+    "de": "Da bin ich nicht ganz sicher.",
+    "en": "I'm not quite sure about that."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Something important has changed in your life (a move, a new job, a wedding, a baby …). Write an e-mail to a friend who doesn't know about it yet.",
+  "task_de": "In Ihrem Leben hat sich etwas Wichtiges verändert (Umzug, neue Stelle, Hochzeit, Baby …). Schreiben Sie einer Freundin / einem Freund eine E-Mail. Schreiben Sie etwa 80 Wörter.",
+  "points": [
+   "Beschreiben Sie: Was ist passiert?",
+   "Wie war die Situation vorher?",
+   "Was hat sich seitdem verändert?",
+   "Schlagen Sie ein Treffen vor."
+  ],
+  "min_words": 80
+ },
+ "real": [
+  {
+   "title": "Lebenswege",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/lebenswege/l-38515178",
+   "minutes": 20,
+   "task": "Watch the lesson video, noting every sentence with bevor/nachdem that orders two events in someone's life. Do all the exercises, then write 4 sentences about your own life using bevor, nachdem and seitdem."
+  },
+  {
+   "title": "What's the Story of Your Life? | Easy German 583",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=20cw8FH6me0",
+   "minutes": 16,
+   "task": "Watch with German subtitles; write down 3 life stations people mention and the time words they use (als, nachdem, seitdem). Retell one person's story in the Plusquamperfekt + Präteritum."
+  }
+ ]
+}

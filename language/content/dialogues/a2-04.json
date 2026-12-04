@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a2-04",
+ "title": "Reklamation im Elektrogeschäft",
+ "setting_en": "Last week you bought headphones in an electronics shop. Now the left side doesn't work. You take them back to the shop and talk to the shop assistant.",
+ "role": "Frau Lehmann, mid-40s, shop assistant in an electronics shop. Polite and professional but follows the rules: she asks for the receipt and what exactly is wrong. Uses 'Sie'. Speaks clear A2 German with comparatives (billiger, besser, am besten) and adjectives after the definite article (der schwarze, den teuren). Offers an exchange, money back, or two other models to compare.",
+ "opener": "Guten Tag! Kann ich Ihnen helfen?",
+ "beats": [
+  {
+   "partner": "Greets the learner and asks how she can help.",
+   "task": "Say what's wrong with your headphones.",
+   "guide": "Hello. I have a problem with the headphones. The left side doesn't work.",
+   "model": "Guten Tag. Ich habe ein Problem mit dem Kopfhörer. Die linke Seite funktioniert nicht."
+  },
+  {
+   "partner": "Says she's sorry and asks when they bought them.",
+   "task": "Say when you bought them here.",
+   "guide": "I bought them here on …",
+   "model": "Ich habe ihn am … hier gekauft."
+  },
+  {
+   "partner": "Asks whether they still have the receipt.",
+   "task": "Give Frau Lehmann the receipt.",
+   "guide": "Yes, here is the receipt.",
+   "model": "Ja, hier ist der Kassenbon."
+  },
+  {
+   "partner": "Thanks them and asks whether they want an exchange or their money back.",
+   "task": "Say you'd like to exchange the headphones.",
+   "guide": "I'd like to exchange them.",
+   "model": "Ich möchte ihn umtauschen."
+  },
+  {
+   "partner": "Says this model is sold out and shows two others, a black one and a white one.",
+   "task": "Ask which of the two is better.",
+   "guide": "Which one is better, the black one or the white one?",
+   "model": "Welcher ist besser, der schwarze oder der weiße?"
+  },
+  {
+   "partner": "Says the black one costs 89 euros and has better sound; the white one costs 59 euros and is lighter.",
+   "task": "Compare the two models in your own words.",
+   "guide": "So the black one is more expensive, but better. The white one is cheaper and lighter.",
+   "model": "Der schwarze ist also teurer, aber besser. Der weiße ist günstiger und leichter."
+  },
+  {
+   "partner": "Agrees and asks which one they would like.",
+   "task": "Choose a model and give a reason.",
+   "guide": "Then I'll take the black one. Quality is more important to me.",
+   "model": "Dann nehme ich den schwarzen. Die Qualität ist mir wichtiger."
+  },
+  {
+   "partner": "Says they only have to pay the difference of 30 euros.",
+   "task": "Ask whether you can pay by card.",
+   "guide": "OK. Can I pay by card?",
+   "model": "Okay. Kann ich mit Karte zahlen?"
+  },
+  {
+   "partner": "Says yes, takes the payment and hands over the new receipt.",
+   "task": "Thank Frau Lehmann and say goodbye.",
+   "guide": "Thank you very much! Goodbye!",
+   "model": "Vielen Dank! Auf Wiedersehen!"
+  }
+ ]
+}

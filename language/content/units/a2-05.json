@@ -1,0 +1,1199 @@
+{
+ "id": "a2-05",
+ "level": "A2",
+ "title": "Reisen und Verkehr",
+ "title_en": "Travel and transport",
+ "can_do": [
+  "Buy a train ticket and ask about connections, platforms and times",
+  "Understand simple station announcements about delays",
+  "Say where you are going, where you are and where you come from (nach, in, zu, bei, aus, von)",
+  "Describe hotels, trips and things with adjectives after ein/kein/mein",
+  "Plan a trip with a friend",
+  "Write an e-mail from your holiday"
+ ],
+ "words": [
+  {
+   "de": "die Reise",
+   "en": "journey, trip",
+   "pos": "noun",
+   "ex": "Die Reise nach Rom war toll.",
+   "ex_en": "The trip to Rome was great.",
+   "plural": "die Reisen"
+  },
+  {
+   "de": "reisen",
+   "en": "to travel",
+   "pos": "verb",
+   "ex": "Ich reise gern mit dem Zug.",
+   "ex_en": "I like travelling by train.",
+   "forms": "reist, reiste, ist gereist"
+  },
+  {
+   "de": "der Urlaub",
+   "en": "holiday, vacation (from work)",
+   "pos": "noun",
+   "ex": "Wir machen im August Urlaub.",
+   "ex_en": "We're going on holiday in August.",
+   "plural": "die Urlaube"
+  },
+  {
+   "de": "Gute Reise!",
+   "en": "Have a good trip!",
+   "pos": "phrase",
+   "ex": "Tschüss und gute Reise!",
+   "ex_en": "Bye and have a good trip!"
+  },
+  {
+   "de": "buchen",
+   "en": "to book",
+   "pos": "verb",
+   "ex": "Ich habe ein Hotel in Wien gebucht.",
+   "ex_en": "I've booked a hotel in Vienna.",
+   "forms": "bucht, buchte, hat gebucht"
+  },
+  {
+   "de": "die Buchung",
+   "en": "booking",
+   "pos": "noun",
+   "ex": "Ich habe eine Frage zu meiner Buchung.",
+   "ex_en": "I have a question about my booking.",
+   "plural": "die Buchungen"
+  },
+  {
+   "de": "reservieren",
+   "en": "to reserve",
+   "pos": "verb",
+   "ex": "Ich möchte einen Sitzplatz reservieren.",
+   "ex_en": "I'd like to reserve a seat.",
+   "forms": "reserviert, reservierte, hat reserviert"
+  },
+  {
+   "de": "der Sitzplatz",
+   "en": "seat",
+   "pos": "noun",
+   "ex": "Ist dieser Sitzplatz noch frei?",
+   "ex_en": "Is this seat free?",
+   "plural": "die Sitzplätze"
+  },
+  {
+   "de": "die Fahrkarte",
+   "en": "ticket (bus, train)",
+   "pos": "noun",
+   "ex": "Ich kaufe die Fahrkarte am Automaten.",
+   "ex_en": "I buy the ticket from the machine.",
+   "plural": "die Fahrkarten"
+  },
+  {
+   "de": "hin und zurück",
+   "en": "return (ticket), there and back",
+   "pos": "phrase",
+   "ex": "Einmal Köln, hin und zurück, bitte.",
+   "ex_en": "A return to Cologne, please."
+  },
+  {
+   "de": "einfach",
+   "en": "single, one-way (ticket); simple",
+   "pos": "adj",
+   "ex": "Einmal München, einfach, bitte.",
+   "ex_en": "A single to Munich, please."
+  },
+  {
+   "de": "das Gleis",
+   "en": "platform, track",
+   "pos": "noun",
+   "ex": "Der Zug fährt von Gleis 7 ab.",
+   "ex_en": "The train leaves from platform 7.",
+   "plural": "die Gleise"
+  },
+  {
+   "de": "abfahren",
+   "en": "to leave, to depart; separable",
+   "pos": "verb",
+   "ex": "Wann fährt der Bus ab?",
+   "ex_en": "When does the bus leave?",
+   "forms": "fährt ab, fuhr ab, ist abgefahren"
+  },
+  {
+   "de": "ankommen",
+   "en": "to arrive; separable",
+   "pos": "verb",
+   "ex": "Wir sind um zehn Uhr in Wien angekommen.",
+   "ex_en": "We arrived in Vienna at ten o'clock.",
+   "forms": "kommt an, kam an, ist angekommen"
+  },
+  {
+   "de": "die Abfahrt",
+   "en": "departure",
+   "pos": "noun",
+   "ex": "Die Abfahrt ist um 8:10 Uhr.",
+   "ex_en": "Departure is at 8:10.",
+   "plural": "die Abfahrten"
+  },
+  {
+   "de": "die Ankunft",
+   "en": "arrival",
+   "pos": "noun",
+   "ex": "Die Ankunft in Zürich ist um 13 Uhr.",
+   "ex_en": "Arrival in Zurich is at 1 pm.",
+   "plural": "die Ankünfte"
+  },
+  {
+   "de": "einsteigen",
+   "en": "to get on/in; separable",
+   "pos": "verb",
+   "ex": "Bitte schnell einsteigen!",
+   "ex_en": "Please get on quickly!",
+   "forms": "steigt ein, stieg ein, ist eingestiegen"
+  },
+  {
+   "de": "aussteigen",
+   "en": "to get off/out; separable",
+   "pos": "verb",
+   "ex": "Wo muss ich aussteigen?",
+   "ex_en": "Where do I have to get off?",
+   "forms": "steigt aus, stieg aus, ist ausgestiegen"
+  },
+  {
+   "de": "die Fähre",
+   "en": "ferry",
+   "pos": "noun",
+   "ex": "Wir fahren mit der Fähre nach Schweden.",
+   "ex_en": "We're going to Sweden by ferry.",
+   "plural": "die Fähren"
+  },
+  {
+   "de": "die Verbindung",
+   "en": "connection (route)",
+   "pos": "noun",
+   "ex": "Gibt es eine direkte Verbindung nach Wien?",
+   "ex_en": "Is there a direct connection to Vienna?",
+   "plural": "die Verbindungen"
+  },
+  {
+   "de": "der Anschluss",
+   "en": "connection (connecting train)",
+   "pos": "noun",
+   "ex": "Ich habe den Anschluss in Basel bekommen.",
+   "ex_en": "I made my connection in Basel.",
+   "plural": "die Anschlüsse"
+  },
+  {
+   "de": "die Verspätung",
+   "en": "delay",
+   "pos": "noun",
+   "ex": "Der Zug hat 20 Minuten Verspätung.",
+   "ex_en": "The train is 20 minutes late.",
+   "plural": "die Verspätungen"
+  },
+  {
+   "de": "pünktlich",
+   "en": "on time, punctual",
+   "pos": "adj",
+   "ex": "Der Bus ist heute pünktlich.",
+   "ex_en": "The bus is on time today."
+  },
+  {
+   "de": "verpassen",
+   "en": "to miss (a train, a chance)",
+   "pos": "verb",
+   "ex": "Wir haben den Zug verpasst!",
+   "ex_en": "We've missed the train!",
+   "forms": "verpasst, verpasste, hat verpasst"
+  },
+  {
+   "de": "die Durchsage",
+   "en": "announcement (station, plane)",
+   "pos": "noun",
+   "ex": "Hast du die Durchsage verstanden?",
+   "ex_en": "Did you understand the announcement?",
+   "plural": "die Durchsagen"
+  },
+  {
+   "de": "der Flughafen",
+   "en": "airport",
+   "pos": "noun",
+   "ex": "Wie komme ich zum Flughafen?",
+   "ex_en": "How do I get to the airport?",
+   "plural": "die Flughäfen"
+  },
+  {
+   "de": "der Flug",
+   "en": "flight",
+   "pos": "noun",
+   "ex": "Der Flug nach Lissabon dauert drei Stunden.",
+   "ex_en": "The flight to Lisbon takes three hours.",
+   "plural": "die Flüge"
+  },
+  {
+   "de": "fliegen",
+   "en": "to fly",
+   "pos": "verb",
+   "ex": "Wir sind nach Mallorca geflogen.",
+   "ex_en": "We flew to Majorca.",
+   "forms": "fliegt, flog, ist geflogen"
+  },
+  {
+   "de": "das Flugzeug",
+   "en": "plane",
+   "pos": "noun",
+   "ex": "Das Flugzeug landet um 16 Uhr.",
+   "ex_en": "The plane lands at 4 pm.",
+   "plural": "die Flugzeuge"
+  },
+  {
+   "de": "der Koffer",
+   "en": "suitcase",
+   "pos": "noun",
+   "ex": "Mein Koffer ist zu schwer.",
+   "ex_en": "My suitcase is too heavy.",
+   "plural": "die Koffer"
+  },
+  {
+   "de": "packen",
+   "en": "to pack",
+   "pos": "verb",
+   "ex": "Hast du schon den Koffer gepackt?",
+   "ex_en": "Have you packed the suitcase yet?",
+   "forms": "packt, packte, hat gepackt"
+  },
+  {
+   "de": "das Gepäck",
+   "en": "luggage",
+   "pos": "noun",
+   "ex": "Wo kann ich mein Gepäck lassen?",
+   "ex_en": "Where can I leave my luggage?",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Unterkunft",
+   "en": "accommodation",
+   "pos": "noun",
+   "ex": "Wir suchen eine günstige Unterkunft.",
+   "ex_en": "We're looking for cheap accommodation.",
+   "plural": "die Unterkünfte"
+  },
+  {
+   "de": "die Ferienwohnung",
+   "en": "holiday flat",
+   "pos": "noun",
+   "ex": "Wir haben eine Ferienwohnung am See gemietet.",
+   "ex_en": "We've rented a holiday flat by the lake.",
+   "plural": "die Ferienwohnungen"
+  },
+  {
+   "de": "die Jugendherberge",
+   "en": "youth hostel",
+   "pos": "noun",
+   "ex": "Die Jugendherberge ist billig und gemütlich.",
+   "ex_en": "The youth hostel is cheap and cosy.",
+   "plural": "die Jugendherbergen"
+  },
+  {
+   "de": "das Zelt",
+   "en": "tent",
+   "pos": "noun",
+   "ex": "Wir schlafen im Zelt.",
+   "ex_en": "We sleep in a tent.",
+   "plural": "die Zelte"
+  },
+  {
+   "de": "zelten",
+   "en": "to camp, to go camping",
+   "pos": "verb",
+   "ex": "Im Sommer zelten wir an der Ostsee.",
+   "ex_en": "In summer we go camping on the Baltic coast.",
+   "forms": "zeltet, zeltete, hat gezeltet"
+  },
+  {
+   "de": "das Meer",
+   "en": "sea",
+   "pos": "noun",
+   "ex": "Wir fahren ans Meer.",
+   "ex_en": "We're going to the seaside.",
+   "plural": "die Meere"
+  },
+  {
+   "de": "der Strand",
+   "en": "beach",
+   "pos": "noun",
+   "ex": "Wir liegen den ganzen Tag am Strand.",
+   "ex_en": "We lie on the beach all day.",
+   "plural": "die Strände"
+  },
+  {
+   "de": "der See",
+   "en": "lake (die See = the sea)",
+   "pos": "noun",
+   "ex": "Am Nachmittag schwimmen wir im See.",
+   "ex_en": "In the afternoon we swim in the lake.",
+   "plural": "die Seen"
+  },
+  {
+   "de": "der Berg",
+   "en": "mountain",
+   "pos": "noun",
+   "ex": "Im Winter fahren wir in die Berge.",
+   "ex_en": "In winter we go to the mountains.",
+   "plural": "die Berge"
+  },
+  {
+   "de": "die Insel",
+   "en": "island",
+   "pos": "noun",
+   "ex": "Wir machen Urlaub auf einer Insel.",
+   "ex_en": "We're spending our holiday on an island.",
+   "plural": "die Inseln"
+  },
+  {
+   "de": "das Ausland",
+   "en": "abroad, foreign countries",
+   "pos": "noun",
+   "ex": "Ich möchte ein Jahr im Ausland leben.",
+   "ex_en": "I'd like to live abroad for a year.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Sehenswürdigkeit",
+   "en": "sight, place of interest",
+   "pos": "noun",
+   "ex": "Der Kölner Dom ist eine berühmte Sehenswürdigkeit.",
+   "ex_en": "Cologne Cathedral is a famous sight.",
+   "plural": "die Sehenswürdigkeiten"
+  },
+  {
+   "de": "der Stadtplan",
+   "en": "street map, city map",
+   "pos": "noun",
+   "ex": "Hast du einen Stadtplan von Wien?",
+   "ex_en": "Have you got a map of Vienna?",
+   "plural": "die Stadtpläne"
+  },
+  {
+   "de": "die Autobahn",
+   "en": "motorway",
+   "pos": "noun",
+   "ex": "Auf der Autobahn fahren viele Lkws.",
+   "ex_en": "Lots of lorries drive on the motorway.",
+   "plural": "die Autobahnen"
+  },
+  {
+   "de": "der Stau",
+   "en": "traffic jam",
+   "pos": "noun",
+   "ex": "Wir haben zwei Stunden im Stau gestanden.",
+   "ex_en": "We were stuck in a traffic jam for two hours.",
+   "plural": "die Staus"
+  },
+  {
+   "de": "nach",
+   "en": "to (cities, countries without article); + Dat.",
+   "pos": "prep",
+   "ex": "Ich fliege nach Spanien.",
+   "ex_en": "I'm flying to Spain."
+  },
+  {
+   "de": "die Ermäßigung",
+   "en": "reduction, discount (on a ticket)",
+   "pos": "noun",
+   "ex": "Studenten bekommen 20 Prozent Ermäßigung.",
+   "ex_en": "Students get a 20 per cent reduction.",
+   "plural": "die Ermäßigungen"
+  },
+  {
+   "de": "bei",
+   "en": "at (someone's place, a company); + Dat.",
+   "pos": "prep",
+   "ex": "Ich übernachte bei meiner Tante.",
+   "ex_en": "I'm staying the night at my aunt's."
+  },
+  {
+   "de": "von",
+   "en": "from (people, places you went 'zu'); + Dat.",
+   "pos": "prep",
+   "ex": "Ich komme gerade vom Arzt.",
+   "ex_en": "I've just come from the doctor's."
+  },
+  {
+   "de": "aus",
+   "en": "from, out of (countries, cities, buildings); + Dat.",
+   "pos": "prep",
+   "ex": "Der Zug kommt aus Hamburg.",
+   "ex_en": "The train is coming from Hamburg."
+  },
+  {
+   "de": "in die Schweiz / in die Türkei / in die USA",
+   "en": "to Switzerland / Turkey / the USA (countries with an article)",
+   "pos": "phrase",
+   "ex": "Wir fahren in die Schweiz.",
+   "ex_en": "We're going to Switzerland."
+  },
+  {
+   "de": "nach Hause / zu Hause",
+   "en": "(to) home / at home",
+   "pos": "phrase",
+   "ex": "Ich fahre jetzt nach Hause. Um sechs bin ich zu Hause.",
+   "ex_en": "I'm going home now. I'll be home at six."
+  },
+  {
+   "de": "die Bahn",
+   "en": "railway, train",
+   "pos": "noun",
+   "plural": "die Bahnen",
+   "ex": "Wir fahren mit der Bahn nach Zürich.",
+   "ex_en": "We're going to Zurich by train."
+  },
+  {
+   "de": "der Verkehr",
+   "en": "traffic",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Am Freitag ist auf der Autobahn viel Verkehr.",
+   "ex_en": "There's a lot of traffic on the motorway on Friday."
+  },
+  {
+   "de": "übernachten",
+   "en": "to stay the night",
+   "pos": "verb",
+   "forms": "übernachtet, übernachtete, hat übernachtet",
+   "ex": "Wir haben in einem kleinen Hotel übernachtet.",
+   "ex_en": "We stayed the night in a small hotel."
+  },
+  {
+   "de": "gegenüber + Dat.",
+   "en": "opposite",
+   "pos": "prep",
+   "ex": "Das Hotel ist gegenüber vom Bahnhof.",
+   "ex_en": "The hotel is opposite the station."
+  },
+  {
+   "de": "die Nummer",
+   "en": "number",
+   "pos": "noun",
+   "plural": "die Nummern",
+   "ex": "Unter welcher Nummer kann ich Sie erreichen?",
+   "ex_en": "What number can I reach you on?"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "lokale-praepositionen-nach-in-zu",
+   "title": "Lokale Präpositionen: nach/in/zu, aus/von",
+   "explain": "English says *to* and *from* for almost everything. German chooses the preposition by the **kind of place** and by the question: **Wohin?** (where to?), **Wo?** (where?), **Woher?** (where from?).\n\n| kind of place | Wohin? | Wo? | Woher? |\n|---|---|---|---|\n| cities, most countries (no article) | **nach** Berlin, **nach** Spanien | **in** Berlin | **aus** Berlin |\n| countries with an article | **in die** Schweiz, **in die** USA | **in der** Schweiz | **aus der** Schweiz |\n| buildings, rooms (inside), mountains | **ins** Kino, **in die** Berge | **im** Kino, **in den** Bergen | **aus dem** Kino |\n| water: sea, lake, river, beach | **ans** Meer, **an den** See | **am** Meer, **am** See | **vom** Meer |\n| islands | **auf** eine Insel | **auf** einer Insel | **von** einer Insel |\n| people, shops/doctor | **zu** Oma, **zum** Arzt | **bei** Oma, **beim** Arzt | **von** Oma, **vom** Arzt |\n| places you go to (not inside) | **zum** Bahnhof, **zur** Post | **am** Bahnhof | **vom** Bahnhof |\n| home | **nach** Hause | **zu** Hause | **von** zu Hause |\n\n**nach, zu, bei, aus, von** always take the **Dativ**: *zu **dem** → **zum**, zu **der** → **zur**, bei **dem** → **beim**, von **dem** → **vom***. **in, an, auf** are Wechselpräpositionen (Unit A2-01): Akkusativ for *Wohin?*, Dativ for *Wo?*.\n\n- Im Sommer fliegen wir **nach** Portugal. – In summer we're flying to Portugal.\n- Morgen fahre ich **in die** Schweiz. Meine Schwester wohnt **in der** Schweiz. – Tomorrow I'm going to Switzerland. My sister lives in Switzerland.\n- Ich gehe **zum** Arzt. – Später komme ich **vom** Arzt. – I'm going to the doctor's. – Later I'm coming back from the doctor's.\n- Wir fahren **ans** Meer und schlafen **bei** Freunden. – We're going to the seaside and staying with friends.\n- Er kommt **aus** Österreich, aber er wohnt **in** Köln. – He's from Austria, but he lives in Cologne.\n\n**Step by step:** 1. Ask *Wohin? Wo? Woher?* 2. What kind of place is it (city, country with article, building, water, person)? 3. Pick the preposition from the table and use the right case.\n\n**Pitfalls:** 1. ~~*zu Berlin*~~ → **nach** Berlin; but ~~*nach dem Bahnhof*~~ → **zum** Bahnhof. 2. *I'm at home* is **zu** Hause, *I'm going home* is **nach** Hause. 3. *aus* or *von*? Come out of a country, city or building → *aus*; come back from a person or a place you went *zu* → *von*: *Ich komme **aus** dem Supermarkt* (I'm coming out of it) but *Ich komme **von** meiner Oma*.\n\n**A few more place words.**\n\n- **von … nach**: a journey with a start and an end: *Der Zug fährt **von** Hamburg **nach** Bremen.*\n- **gegenüber** (+ Dativ) = opposite: *Das Hotel ist **gegenüber vom** Bahnhof.* On its own or with a pronoun it comes last: *die Bäckerei **gegenüber*** (the bakery opposite), *Sie sitzt **mir gegenüber**.*\n- **aus** also says what something is made of, with no article: *ein Tisch **aus** Holz, eine Tüte **aus** Plastik*.\n- **unter** with a phone number: *Sie erreichen mich **unter** der Nummer 0171 234 567.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Im Sommer fliegen wir ___ Spanien.",
+     "answers": [
+      "nach"
+     ],
+     "en": "In summer we're flying to Spain."
+    },
+    {
+     "type": "gap",
+     "prompt": "Morgen fahre ich ___ die Schweiz.",
+     "answers": [
+      "in"
+     ],
+     "en": "Tomorrow I'm going to Switzerland."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich gehe heute ___ Arzt.",
+     "answers": [
+      "zum"
+     ],
+     "en": "I'm going to the doctor's today.",
+     "hint": "zu + article, contracted"
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir fahren am Wochenende ___ Meer.",
+     "answers": [
+      "ans"
+     ],
+     "en": "We're going to the seaside at the weekend.",
+     "hint": "an + article, contracted"
+    },
+    {
+     "type": "gap",
+     "prompt": "Um sechs Uhr fahre ich ___ Hause.",
+     "answers": [
+      "nach"
+     ],
+     "en": "At six o'clock I'm going home."
+    },
+    {
+     "type": "gap",
+     "prompt": "Am Sonntag bin ich den ganzen Tag ___ Hause.",
+     "answers": [
+      "zu"
+     ],
+     "en": "On Sunday I'm at home all day."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mein Kollege kommt ___ Österreich.",
+     "answers": [
+      "aus"
+     ],
+     "en": "My colleague comes from Austria."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir übernachten ___ meiner Tante.",
+     "answers": [
+      "bei"
+     ],
+     "en": "We're staying the night at my aunt's."
+    },
+    {
+     "type": "choice",
+     "prompt": "Woher kommst du gerade? – ___ meiner Oma.",
+     "options": [
+      "Aus",
+      "Von",
+      "Bei"
+     ],
+     "answer": 1,
+     "explain": "Coming back from a person → *von*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wir machen Urlaub ___ Türkei.",
+     "options": [
+      "nach der",
+      "in der",
+      "in die"
+     ],
+     "answer": 1,
+     "explain": "*Urlaub machen* is a position (*Wo?*), and *die Türkei* has an article → *in der Türkei*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Fliegst du ___ USA?",
+     "options": [
+      "nach",
+      "in die",
+      "zu den"
+     ],
+     "answer": 1,
+     "explain": "*die USA* is a plural country with an article → *in die USA*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wie komme ich ___ Bahnhof?",
+     "options": [
+      "zum",
+      "nach",
+      "in den"
+     ],
+     "answer": 0,
+     "explain": "You go to a station (not into it) → *zu dem = zum*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Answer the question with 'meine Eltern': Wohin fährst du am Wochenende?",
+     "answers": [
+      "Ich fahre zu meinen Eltern.",
+      "Am Wochenende fahre ich zu meinen Eltern.",
+      "Zu meinen Eltern."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Change from Wo? to Wohin?: Ich bin in Italien. → Ich fahre …",
+     "answers": [
+      "Ich fahre nach Italien."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "fahren",
+      "Berge",
+      ".",
+      "Im",
+      "die",
+      "wir",
+      "in",
+      "Sommer"
+     ],
+     "answers": [
+      "Im Sommer fahren wir in die Berge."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We're going to the seaside. (fahren)",
+     "answers": [
+      "Wir fahren ans Meer.",
+      "Wir fahren an das Meer."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Zug fährt ___ Hamburg ___ Bremen.",
+     "answers": [
+      "von | nach"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Hotel ist direkt gegenüber ___ Bahnhof.",
+     "answers": [
+      "vom",
+      "dem"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Tisch ist ___ Holz.",
+     "answers": [
+      "aus"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie erreichen mich ___ der Nummer 0171 234 567.",
+     "answers": [
+      "unter"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The bakery is opposite the station.",
+     "answers": [
+      "Die Bäckerei ist gegenüber vom Bahnhof.",
+      "Die Bäckerei ist gegenüber dem Bahnhof.",
+      "Die Bäckerei liegt gegenüber vom Bahnhof.",
+      "Die Bäckerei liegt gegenüber dem Bahnhof.",
+      "Gegenüber vom Bahnhof ist die Bäckerei."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Einmal",
+      "zurück",
+      "nach",
+      ",",
+      "Berlin",
+      ",",
+      "hin",
+      "und",
+      "bitte",
+      "."
+     ],
+     "answers": [
+      "Einmal nach Berlin, hin und zurück, bitte."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir fahren ___ unseren Verwandten nach Österreich.",
+     "answers": [
+      "zu"
+     ],
+     "en": "We're going to our relatives in Austria."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich gehe ___ Kaufhaus und dort ___ Kasse.",
+     "answers": [
+      "ins | zur",
+      "in das | zur",
+      "ins | zu der",
+      "in das | zu der"
+     ],
+     "en": "I go into the department store and there to the till."
+    },
+    {
+     "type": "translate",
+     "prompt": "I live with my cousin (m) in Basel.",
+     "answers": [
+      "Ich wohne bei meinem Cousin in Basel.",
+      "In Basel wohne ich bei meinem Cousin."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adjektiv-unbestimmter-artikel",
+   "title": "Adjektivdeklination nach dem unbestimmten Artikel",
+   "explain": "In Unit A2-04 you learnt the adjective endings after *der/die/das*. After **ein, kein** and the **possessives** (*mein, dein, sein, ihr, unser …*) the endings are almost the same, with three exceptions.\n\n| | masculine | feminine | neuter | plural (kein/mein) |\n|---|---|---|---|---|\n| Nominativ | ein groß**er** Koffer | eine klein**e** Tasche | ein billig**es** Ticket | keine teur**en** Hotels |\n| Akkusativ | einen groß**en** Koffer | eine klein**e** Tasche | ein billig**es** Ticket | keine teur**en** Hotels |\n| Dativ | einem groß**en** Koffer | einer klein**en** Tasche | einem billig**en** Ticket | keinen teur**en** Hotels |\n\n**Why -er and -es?** Compare *der Koffer* and *ein Koffer*. The article *der* shows that the noun is masculine; *ein* shows nothing. So the adjective takes over the job and gets the ending of *der*: ein groß**er** Koffer. The same in the neuter: *das* → ein billig**es** Ticket. These are the three boxes where *ein* has no ending: masculine Nominativ, neuter Nominativ and neuter Akkusativ. Everywhere else, the endings are the same as after *der/die/das*: **-e** or **-en**.\n\n- Wir suchen **eine günstige** Unterkunft. – We're looking for cheap accommodation.\n- Ich habe **einen schweren** Koffer. – I have a heavy suitcase.\n- Das ist **ein schönes** Hotel. – That's a lovely hotel.\n- Wir haben in **einem kleinen** Dorf übernachtet. – We stayed in a small village.\n- Ich fahre mit **meinem alten** Auto. – I'm going in my old car.\n- Es gibt **keine billigen** Flüge mehr. – There are no cheap flights left.\n\n**Step by step:** 1. Gender and case of the noun? 2. Does the article have no ending (*ein, kein, mein* alone)? → **-er** (masculine) or **-es** (neuter). 3. Otherwise as after *der*: singular Nominativ and *die/das* Akkusativ → **-e**; everything else → **-en**.\n\n**Pitfalls:** 1. ~~*ein großes Koffer*~~: *-es* is only for neuter nouns, so check the gender. 2. The plural of *ein* is *keine/meine* (+ *-en*), not *eine*. 3. *teuer, dunkel* lose their *e* again: *ein teu**res** Hotel, eine dunk**le** Jacke*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich habe einen ___ Koffer. (groß)",
+     "answers": [
+      "großen"
+     ],
+     "en": "I have a big suitcase."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist ein ___ Hotel. (schön)",
+     "answers": [
+      "schönes"
+     ],
+     "en": "That's a lovely hotel."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir suchen eine ___ Unterkunft. (günstig)",
+     "answers": [
+      "günstige"
+     ],
+     "en": "We're looking for cheap accommodation."
+    },
+    {
+     "type": "gap",
+     "prompt": "Hier ist noch ein ___ Platz. (frei)",
+     "answers": [
+      "freier"
+     ],
+     "en": "There's still a free seat here."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir haben in einem ___ Hotel übernachtet. (klein)",
+     "answers": [
+      "kleinen"
+     ],
+     "en": "We stayed in a small hotel."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich fahre mit meinem ___ Auto. (alt)",
+     "answers": [
+      "alten"
+     ],
+     "en": "I'm going in my old car."
+    },
+    {
+     "type": "gap",
+     "prompt": "Es gibt keine ___ Flüge mehr. (billig)",
+     "answers": [
+      "billigen"
+     ],
+     "en": "There are no cheap flights left."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das ist ein ___ Zug.",
+     "options": [
+      "schnelle",
+      "schneller",
+      "schnellen"
+     ],
+     "answer": 1,
+     "explain": "Masculine Nominativ after *ein*: the adjective shows the gender → *-er*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wir haben ein ___ Zimmer gebucht.",
+     "options": [
+      "ruhiges",
+      "ruhige",
+      "ruhigen"
+     ],
+     "answer": 0,
+     "explain": "Neuter Akkusativ after *ein*: → *-es*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich habe eine ___ Reise gemacht.",
+     "options": [
+      "langen",
+      "lange",
+      "langer"
+     ],
+     "answer": 1,
+     "explain": "Feminine Akkusativ: *eine* … *-e*, like *die lange Reise*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Bus kommt in einer ___ Stunde.",
+     "options": [
+      "halbe",
+      "halben",
+      "halber"
+     ],
+     "answer": 1,
+     "explain": "*in* + Dativ, feminine: *einer halben Stunde*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Make one sentence: Ich habe einen Koffer. Er ist schwer. → Ich habe einen …",
+     "answers": [
+      "Ich habe einen schweren Koffer."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'ein' instead of 'das': Ich suche das günstige Hotel.",
+     "answers": [
+      "Ich suche ein günstiges Hotel."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'eine' instead of 'die': Wir wohnen in der modernen Ferienwohnung.",
+     "answers": [
+      "Wir wohnen in einer modernen Ferienwohnung."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "am",
+      "haben",
+      "schönes",
+      "ein",
+      "Hotel",
+      "Meer",
+      ".",
+      "Wir",
+      "gebucht"
+     ],
+     "answers": [
+      "Wir haben ein schönes Hotel am Meer gebucht."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I'm looking for a cheap flight to Rome.",
+     "answers": [
+      "Ich suche einen billigen Flug nach Rom.",
+      "Ich suche einen günstigen Flug nach Rom."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich suche einen ___ Kopfhörer.",
+     "answers": [
+      "billigen"
+     ],
+     "en": "I'm looking for cheap headphones.",
+     "hint": "billig"
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist ein ___ Staubsauger mit einer ___ Garantie.",
+     "answers": [
+      "leiser | langen"
+     ],
+     "en": "This is a quiet vacuum cleaner with a long guarantee.",
+     "hint": "leise, lang"
+    },
+    {
+     "type": "transform",
+     "prompt": "Add the adjective neu: Hier ist ein Kassenbon.",
+     "answers": [
+      "Hier ist ein neuer Kassenbon."
+     ]
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Im Reisezentrum",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Herr Vogel",
+    "de": "Guten Tag, was kann ich für Sie tun?",
+    "en": "Hello, what can I do for you?"
+   },
+   {
+    "who": "Sofia",
+    "de": "Guten Tag. Ich möchte am Freitag nach Zürich fahren. Gibt es eine direkte Verbindung?",
+    "en": "Hello. I'd like to go to Zurich on Friday. Is there a direct connection?"
+   },
+   {
+    "who": "Herr Vogel",
+    "de": "Moment … Nein, leider nicht. Sie müssen in Basel umsteigen.",
+    "en": "One moment … No, unfortunately not. You have to change in Basel."
+   },
+   {
+    "who": "Sofia",
+    "de": "Okay. Und wann fährt der Zug ab?",
+    "en": "OK. And when does the train leave?"
+   },
+   {
+    "who": "Herr Vogel",
+    "de": "Es gibt einen schnellen ICE um 8:10 Uhr. Dann sind Sie um 13:05 Uhr in Zürich.",
+    "en": "There's a fast ICE at 8:10. Then you're in Zurich at 13:05."
+   },
+   {
+    "who": "Sofia",
+    "de": "Das ist gut. Was kostet die Fahrkarte?",
+    "en": "That's good. How much is the ticket?"
+   },
+   {
+    "who": "Herr Vogel",
+    "de": "Einfach oder hin und zurück?",
+    "en": "Single or return?"
+   },
+   {
+    "who": "Sofia",
+    "de": "Hin und zurück, bitte. Ich komme am Sonntag zurück.",
+    "en": "Return, please. I'm coming back on Sunday."
+   },
+   {
+    "who": "Herr Vogel",
+    "de": "Dann kostet die Fahrkarte 139 Euro. Möchten Sie einen Sitzplatz reservieren?",
+    "en": "Then the ticket costs 139 euros. Would you like to reserve a seat?"
+   },
+   {
+    "who": "Sofia",
+    "de": "Ja, gern. Einen ruhigen Platz am Fenster, bitte. Und ich habe einen großen Koffer.",
+    "en": "Yes, please. A quiet seat by the window, please. And I've got a big suitcase."
+   },
+   {
+    "who": "Herr Vogel",
+    "de": "Kein Problem. Fahren Sie in die Schweiz in Urlaub?",
+    "en": "No problem. Are you going to Switzerland on holiday?"
+   },
+   {
+    "who": "Sofia",
+    "de": "Nein, ich besuche meine Schwester. Sie wohnt jetzt in Zürich und arbeitet bei einer großen Bank.",
+    "en": "No, I'm visiting my sister. She lives in Zurich now and works for a big bank."
+   },
+   {
+    "who": "Sofia",
+    "de": "Am Samstag fahren wir zusammen an den Zürichsee. Danach gehen wir auf einen Flohmarkt, denn meine Schwester liebt Schnäppchen.",
+    "en": "On Saturday we're going to Lake Zurich together. Then we'll go to a flea market, because my sister loves a bargain."
+   },
+   {
+    "who": "Herr Vogel",
+    "de": "Schön! Hier ist Ihre Fahrkarte. Der Zug fährt von Gleis 4 ab.",
+    "en": "Lovely! Here's your ticket. The train leaves from platform 4."
+   },
+   {
+    "who": "Sofia",
+    "de": "Vielen Dank! Und wie komme ich in Zürich vom Bahnhof zu meiner Schwester?",
+    "en": "Thank you very much! And how do I get from the station to my sister's in Zurich?"
+   },
+   {
+    "who": "Herr Vogel",
+    "de": "Das weiß ich leider nicht. Aber am Bahnhof in Zürich gibt es eine Information. Gute Reise!",
+    "en": "I'm afraid I don't know. But there's an information desk at Zurich station. Have a good trip!"
+   },
+   {
+    "who": "Durchsage",
+    "de": "Achtung am Gleis 4: Der ICE nach Basel hat heute circa zehn Minuten Verspätung.",
+    "en": "(Friday, at the station) Attention on platform 4: The ICE to Basel is running about ten minutes late today."
+   },
+   {
+    "who": "Sofia",
+    "de": "Oh nein, Verspätung! Hoffentlich bekomme ich in Basel meinen Anschluss.",
+    "en": "Oh no, a delay! I hope I make my connection in Basel."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wohin fährt Sofia?",
+    "options": [
+     "nach Basel",
+     "nach Zürich",
+     "nach Köln"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wo muss sie umsteigen?",
+    "options": [
+     "in Basel",
+     "in Zürich",
+     "in Frankfurt"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was für eine Fahrkarte kauft sie?",
+    "options": [
+     "einfach",
+     "hin und zurück",
+     "eine Monatskarte"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Sofia möchte einen ___ Platz am Fenster. (ruhig)",
+    "answers": [
+     "ruhigen"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum fährt Sofia in die Schweiz?",
+    "options": [
+     "Sie macht Urlaub am Meer.",
+     "Sie besucht ihre Schwester.",
+     "Sie arbeitet bei einer Bank."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ist am Freitag das Problem?",
+    "options": [
+     "Der Zug hat Verspätung.",
+     "Der Zug fährt von Gleis 7 ab.",
+     "Sofia hat die Fahrkarte vergessen."
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "Sentence stress and rhythm",
+  "explain": "German has a strong, bouncy rhythm: some syllables are loud and long, the others are short and quick. Getting this right makes you much easier to understand, even with a few grammar mistakes.\n\n**Word stress.** Most German words are stressed on the **first syllable**: *FAHR-kar-te, BAHN-hof, FLUG-ha-fen*. In **compounds** the first part carries the stress (*FAHR-karte, STADT-plan*). **Separable prefixes** are stressed (*AN-kommen, UM-steigen, AB-fahren*); unstressed prefixes like *be-, ver-, er-* are not (*ver-SPÄ-tung, be-SU-chen*). Words in **-ieren** stress *-ie-* (*re-ser-VIE-ren*).\n\n**Sentence stress.** Each phrase has one main stress, on the **most important new information**, usually near the end: *Ich fahre nach BERLIN. Der Zug hat ZWANZIG Minuten Verspätung.* Small words (articles, pronouns, prepositions, *haben, sein*) stay weak and quick. Contrast moves the stress: *Nicht nach BERLIN, nach HAMBURG!*\n\n**The English-speaker trap.** English speakers often stress every word equally when they speak slowly in a foreign language, or put stress on the pronoun (*I'm going…*). Another trap is pronouncing every *-e* and *-en* at full length: in normal German, *fahren* sounds closer to *fahr'n* and *haben* to *hab'm*. Practise by tapping the table on each stressed syllable and squeezing the rest in between.",
+  "items": [
+   {
+    "de": "Fahrkarte",
+    "en": "ticket (FAHR-kar-te)"
+   },
+   {
+    "de": "Flughafen",
+    "en": "airport (FLUG-ha-fen)"
+   },
+   {
+    "de": "ankommen",
+    "en": "to arrive (AN-kom-men)"
+   },
+   {
+    "de": "umsteigen",
+    "en": "to change trains (UM-stei-gen)"
+   },
+   {
+    "de": "Verspätung",
+    "en": "delay (ver-SPÄ-tung)"
+   },
+   {
+    "de": "reservieren",
+    "en": "to reserve (re-ser-VIE-ren)"
+   },
+   {
+    "de": "Ich fahre nach Berlin.",
+    "en": "I'm going to Berlin. (stress: Berlin)"
+   },
+   {
+    "de": "Der Zug hat zwanzig Minuten Verspätung.",
+    "en": "The train is twenty minutes late. (stress: zwanzig)"
+   },
+   {
+    "de": "Wir müssen in Basel umsteigen.",
+    "en": "We have to change in Basel. (stress: Basel)"
+   },
+   {
+    "de": "Ich möchte einen Platz am Fenster.",
+    "en": "I'd like a seat by the window. (stress: Fenster)"
+   },
+   {
+    "de": "Einmal Hamburg, hin und zurück, bitte.",
+    "en": "A return to Hamburg, please. (EIN-mal HAM-burg, HIN und zu-RÜCK)"
+   },
+   {
+    "de": "Nicht nach Berlin, nach Hamburg!",
+    "en": "Not to Berlin, to Hamburg! (contrast: Berlin, Hamburg)"
+   },
+   {
+    "de": "Ich fahre, nicht du!",
+    "en": "I'm driving, not you! (contrast: ich, du)"
+   }
+  ]
+ },
+ "speak": {
+  "title": "Wir planen ein Wochenende",
+  "setting_en": "You and your German friend Mia want to go away together for a long weekend in June. Plan the trip: where to go, how to travel and where to stay.",
+  "role": "Mia, 26, a student from Leipzig, enthusiastic and spontaneous but on a small budget. Uses 'du'. Speaks clear A2 German, with nach/in/an/zu for places, comparatives (billiger, schneller) and adjectives after ein (eine günstige Unterkunft, ein kleines Hotel). Has her own preferences (she loves the sea, hates long car journeys) and asks the learner to give reasons.",
+  "goals": [
+   "Suggest a destination (Wir können nach … fahren)",
+   "Say why you want to go there (weil …)",
+   "Compare two ways to travel (schneller, billiger als …)",
+   "Say how you want to travel (Zug, Auto, Bus)",
+   "Describe where you want to stay (eine günstige Ferienwohnung …)",
+   "Say what you want to do there",
+   "Say who books what (Ich buche …, du kaufst …)"
+  ],
+  "opener": "Juhu, endlich ein langes Wochenende im Juni! Wohin fahren wir? Hast du eine Idee?",
+  "useful": [
+   "Wir können nach … fahren.",
+   "Ich möchte lieber ans Meer / in die Berge.",
+   "Der Zug ist schneller als der Bus, aber teurer.",
+   "Ich suche eine günstige Unterkunft.",
+   "Es gibt dort ein kleines Hotel am See.",
+   "Ich buche das Hotel und du kaufst die Fahrkarten.",
+   "Super, das machen wir!"
+  ],
+  "lines": [
+   {
+    "de": "Wir können nach Hamburg fahren.",
+    "en": "We could go to Hamburg.",
+    "frame": "Wir können nach … fahren."
+   },
+   {
+    "de": "Ich möchte lieber ans Meer.",
+    "en": "I'd rather go to the sea.",
+    "frame": "Ich möchte lieber …"
+   },
+   {
+    "de": "Der Zug ist schneller als der Bus, aber teurer.",
+    "en": "The train is faster than the bus, but it costs more."
+   },
+   {
+    "de": "Ich suche eine günstige Unterkunft.",
+    "en": "I'm looking for a cheap place to stay.",
+    "frame": "Ich suche eine günstige …"
+   },
+   {
+    "de": "Es gibt dort ein kleines Hotel am See.",
+    "en": "There's a small hotel by the lake there."
+   },
+   {
+    "de": "Ich buche das Hotel und du kaufst die Fahrkarten.",
+    "en": "I'll book the hotel and you buy the tickets."
+   },
+   {
+    "de": "Super, das machen wir!",
+    "en": "Great, let's do that."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You are on holiday. Write an e-mail to a friend: where you are, how the journey was, what your accommodation is like, what you have done, and when you are coming back.",
+  "task_de": "Sie sind im Urlaub. Schreiben Sie eine E-Mail an eine Freundin oder einen Freund.",
+  "points": [
+   "Wo sind Sie?",
+   "Wie war die Reise?",
+   "Wie ist die Unterkunft?",
+   "Was haben Sie schon gemacht?",
+   "Wann kommen Sie zurück?"
+  ],
+  "min_words": 60
+ },
+ "real": [
+  {
+   "title": "Bahnreisen",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/bahnreisen/l-40562923",
+   "minutes": 20,
+   "task": "Watch Inge book her train trip, then do the exercises. Write down the questions used to ask about connections, platforms (Gleis) and times, plus the nach/in/zu destinations."
+  },
+  {
+   "title": "How to Book a Train Ticket in Germany | Super Easy German 294",
+   "source": "Super Easy German (Easy German)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=wnVpyqtIQOE",
+   "minutes": 16,
+   "task": "Watch with German subtitles and note the ticket vocabulary (Hinfahrt, Rückfahrt, umsteigen, Verspätung). Then role-play buying a ticket from your city to Berlin out loud, using an adjective after ein/eine (eine einfache Fahrt)."
+  }
+ ]
+}

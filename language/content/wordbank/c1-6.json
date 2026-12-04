@@ -1,0 +1,4307 @@
+{
+ "level": "C1",
+ "packs": [
+  {
+   "id": "c1-6-wb-denken-urteilen",
+   "title": "Denken und Einschätzen",
+   "title_en": "Thinking and judging",
+   "words": [
+    {
+     "de": "erwägen",
+     "en": "to consider seriously as a possibility, to weigh up doing",
+     "pos": "verb",
+     "ex": "Die Firma erwägt, ihren Standort ins Ausland zu verlegen.",
+     "ex_en": "The firm is considering moving its site abroad.",
+     "forms": "erwägt, erwog, hat erwogen",
+     "use": "produce"
+    },
+    {
+     "de": "verkennen",
+     "en": "to misjudge, to fail to recognise the true nature of",
+     "pos": "verb",
+     "ex": "Die Regierung hat den Ernst der Lage lange verkannt.",
+     "ex_en": "The government failed for a long time to recognise how serious the situation was.",
+     "forms": "verkennt, verkannte, hat verkannt",
+     "use": "recognise"
+    },
+    {
+     "de": "begreifen",
+     "en": "to grasp, to come to understand",
+     "pos": "verb",
+     "ex": "Erst nach Jahren begriff er, welchen Fehler er gemacht hatte.",
+     "ex_en": "Only years later did he grasp what mistake he had made.",
+     "forms": "begreift, begriff, hat begriffen",
+     "use": "produce"
+    },
+    {
+     "de": "sich erschließen + Dat.",
+     "en": "to become clear to someone (of a meaning or point; formal)",
+     "pos": "verb",
+     "ex": "Der Sinn dieser Regel erschließt sich vielen Mitarbeitern nicht.",
+     "ex_en": "The point of this rule is not clear to many employees.",
+     "forms": "erschließt sich, erschloss sich, hat sich erschlossen",
+     "use": "recognise"
+    },
+    {
+     "de": "folgern",
+     "en": "to conclude, to infer from evidence",
+     "pos": "verb",
+     "ex": "Aus den Zahlen folgert die Autorin, dass die Reform gescheitert ist.",
+     "ex_en": "From the figures the author concludes that the reform has failed.",
+     "forms": "folgert, folgerte, hat gefolgert",
+     "use": "produce"
+    },
+    {
+     "de": "ahnen",
+     "en": "to have a suspicion or presentiment of, without knowing",
+     "pos": "verb",
+     "ex": "Damals ahnte noch niemand, wie die Sache ausgehen würde.",
+     "ex_en": "At the time no one had any inkling how the matter would turn out.",
+     "forms": "ahnt, ahnte, hat geahnt",
+     "use": "produce"
+    },
+    {
+     "de": "wähnen",
+     "en": "to believe wrongly, to imagine (literary)",
+     "pos": "verb",
+     "ex": "Die Täter wähnten sich längst in Sicherheit.",
+     "ex_en": "The culprits wrongly believed they had long been safe.",
+     "forms": "wähnt, wähnte, hat gewähnt",
+     "use": "recognise"
+    },
+    {
+     "de": "beanspruchen",
+     "en": "to claim as one's due; to take up (time, space)",
+     "pos": "verb",
+     "ex": "Das Projekt beansprucht deutlich mehr Zeit als geplant.",
+     "ex_en": "The project is taking up considerably more time than planned.",
+     "forms": "beansprucht, beanspruchte, hat beansprucht",
+     "use": "produce"
+    },
+    {
+     "de": "beharren auf + Dat.",
+     "en": "to insist stubbornly on, to refuse to give up",
+     "pos": "verb",
+     "ex": "Trotz aller Einwände beharrte der Vorstand auf seinem Plan.",
+     "ex_en": "Despite all objections the board insisted on its plan.",
+     "forms": "beharrt, beharrte, hat beharrt",
+     "use": "recognise"
+    },
+    {
+     "de": "pochen auf + Akk.",
+     "en": "to insist on a right or a promise, to demand it be honoured",
+     "pos": "verb",
+     "ex": "Die Mieter pochen auf die vereinbarte Renovierung.",
+     "ex_en": "The tenants are insisting on the agreed renovation.",
+     "forms": "pocht, pochte, hat gepocht",
+     "use": "recognise"
+    },
+    {
+     "de": "anknüpfen an + Akk.",
+     "en": "to pick up from, to build on something earlier (separable)",
+     "pos": "verb",
+     "ex": "Der neue Roman knüpft an den Erfolg des ersten Buches an.",
+     "ex_en": "The new novel builds on the success of the first book.",
+     "forms": "knüpft an, knüpfte an, hat angeknüpft",
+     "use": "produce"
+    },
+    {
+     "de": "überspitzen",
+     "en": "to overstate a point deliberately, to exaggerate for effect",
+     "pos": "verb",
+     "ex": "Überspitzt formuliert ist das Gesetz nur für Reiche gemacht.",
+     "ex_en": "To put it in exaggerated terms, the law is made only for the rich.",
+     "forms": "überspitzt, überspitzte, hat überspitzt",
+     "use": "recognise"
+    },
+    {
+     "de": "beschönigen",
+     "en": "to gloss over, to make something bad sound better than it is",
+     "pos": "verb",
+     "ex": "Der Bericht beschönigt die Lage in den Krankenhäusern.",
+     "ex_en": "The report glosses over the situation in the hospitals.",
+     "forms": "beschönigt, beschönigte, hat beschönigt",
+     "use": "recognise"
+    },
+    {
+     "de": "dramatisieren",
+     "en": "to dramatise",
+     "pos": "verb",
+     "ex": "Man sollte den kleinen Rückgang nicht unnötig dramatisieren.",
+     "ex_en": "One shouldn't needlessly dramatise the small decline.",
+     "forms": "dramatisiert, dramatisierte, hat dramatisiert",
+     "use": "produce"
+    },
+    {
+     "de": "herunterspielen",
+     "en": "to play down, to minimise in talk (separable)",
+     "pos": "verb",
+     "ex": "Der Minister versuchte, den Vorfall herunterzuspielen.",
+     "ex_en": "The minister tried to play down the incident.",
+     "forms": "spielt herunter, spielte herunter, hat heruntergespielt",
+     "use": "produce"
+    },
+    {
+     "de": "umreißen",
+     "en": "to outline briefly, to sketch the main points of (inseparable)",
+     "pos": "verb",
+     "ex": "Die Leiterin umriss kurz die wichtigsten Ziele des Projekts.",
+     "ex_en": "The manager briefly outlined the main goals of the project.",
+     "forms": "umreißt, umriss, hat umrissen",
+     "use": "recognise"
+    },
+    {
+     "de": "anspielen auf + Akk.",
+     "en": "to allude to, to hint at without naming (separable)",
+     "pos": "verb",
+     "ex": "Mit dieser Bemerkung spielte er auf den Streit im Vorstand an.",
+     "ex_en": "With this remark he was alluding to the dispute on the board.",
+     "forms": "spielt an, spielte an, hat angespielt",
+     "use": "produce"
+    },
+    {
+     "de": "vorbringen",
+     "en": "to put forward an argument or objection (separable)",
+     "pos": "verb",
+     "ex": "Gegen den Plan wurden zahlreiche Einwände vorgebracht.",
+     "ex_en": "Numerous objections were put forward against the plan.",
+     "forms": "bringt vor, brachte vor, hat vorgebracht",
+     "use": "produce"
+    },
+    {
+     "de": "klarstellen",
+     "en": "to make clear, to set the record straight (separable)",
+     "pos": "verb",
+     "ex": "Die Sprecherin stellte klar, dass es keine Entlassungen geben werde.",
+     "ex_en": "The spokeswoman made it clear that there would be no redundancies.",
+     "forms": "stellt klar, stellte klar, hat klargestellt",
+     "use": "produce"
+    },
+    {
+     "de": "eingestehen",
+     "en": "to admit, to own up to something awkward (separable)",
+     "pos": "verb",
+     "ex": "Es fiel ihm schwer, sich seinen Irrtum einzugestehen.",
+     "ex_en": "He found it hard to admit his mistake to himself.",
+     "forms": "gesteht ein, gestand ein, hat eingestanden",
+     "use": "produce"
+    },
+    {
+     "de": "einsehen",
+     "en": "to come to accept that something is right (separable)",
+     "pos": "verb",
+     "ex": "Nach langer Diskussion sah sie ein, dass der Vorschlag vernünftig war.",
+     "ex_en": "After a long discussion she came to accept that the suggestion was sensible.",
+     "forms": "sieht ein, sah ein, hat eingesehen",
+     "use": "produce"
+    },
+    {
+     "de": "billigen",
+     "en": "to approve of, to sanction",
+     "pos": "verb",
+     "ex": "Das Kabinett billigte den Entwurf ohne Änderungen.",
+     "ex_en": "The cabinet approved the draft without changes.",
+     "forms": "billigt, billigte, hat gebilligt",
+     "use": "recognise"
+    },
+    {
+     "de": "missbilligen",
+     "en": "to disapprove of",
+     "pos": "verb",
+     "ex": "Viele Kollegen missbilligten sein Verhalten, sagten aber nichts.",
+     "ex_en": "Many colleagues disapproved of his behaviour but said nothing.",
+     "forms": "missbilligt, missbilligte, hat missbilligt",
+     "use": "recognise"
+    },
+    {
+     "de": "missdeuten",
+     "en": "to misinterpret, to read the wrong meaning into",
+     "pos": "verb",
+     "ex": "Ihr Schweigen wurde von vielen als Zustimmung missdeutet.",
+     "ex_en": "Her silence was misinterpreted by many as agreement.",
+     "forms": "missdeutet, missdeutete, hat missdeutet",
+     "use": "recognise"
+    },
+    {
+     "de": "vorwegnehmen",
+     "en": "to anticipate, to give away in advance (separable)",
+     "pos": "verb",
+     "ex": "Um das Ergebnis vorwegzunehmen: Die Studie bestätigt die These nicht.",
+     "ex_en": "To give away the result in advance: the study does not confirm the thesis.",
+     "forms": "nimmt vorweg, nahm vorweg, hat vorweggenommen",
+     "use": "produce"
+    },
+    {
+     "de": "erhärten",
+     "en": "to firm up, to strengthen a suspicion or claim",
+     "pos": "verb",
+     "ex": "Die neuen Dokumente erhärten den Verdacht gegen den Direktor.",
+     "ex_en": "The new documents strengthen the suspicion against the director.",
+     "forms": "erhärtet, erhärtete, hat erhärtet",
+     "use": "recognise"
+    },
+    {
+     "de": "ausloten",
+     "en": "to sound out, to explore how far something can go (separable)",
+     "pos": "verb",
+     "ex": "Beide Seiten loten derzeit aus, ob ein Kompromiss möglich ist.",
+     "ex_en": "Both sides are currently sounding out whether a compromise is possible.",
+     "forms": "lotet aus, lotete aus, hat ausgelotet",
+     "use": "recognise"
+    },
+    {
+     "de": "verhehlen",
+     "en": "to conceal a feeling or opinion (formal; mostly negated)",
+     "pos": "verb",
+     "ex": "Sie verhehlte ihre Enttäuschung über das Urteil nicht.",
+     "ex_en": "She did not conceal her disappointment at the verdict.",
+     "forms": "verhehlt, verhehlte, hat verhehlt",
+     "use": "recognise"
+    },
+    {
+     "de": "beklagen",
+     "en": "to lament, to complain publicly about",
+     "pos": "verb",
+     "ex": "Die Verbände beklagen den wachsenden Mangel an Fachkräften.",
+     "ex_en": "The associations lament the growing shortage of skilled workers.",
+     "forms": "beklagt, beklagte, hat beklagt",
+     "use": "produce"
+    },
+    {
+     "de": "sich vergegenwärtigen + Akk.",
+     "en": "to call to mind, to make oneself fully aware of",
+     "pos": "verb",
+     "ex": "Man muss sich vergegenwärtigen, wie jung die Demokratie damals war.",
+     "ex_en": "One has to make oneself fully aware of how young democracy was at the time.",
+     "forms": "vergegenwärtigt sich, vergegenwärtigte sich, hat sich vergegenwärtigt",
+     "use": "recognise"
+    },
+    {
+     "de": "verfechten",
+     "en": "to champion, to argue firmly for a view",
+     "pos": "verb",
+     "ex": "Er verficht seit Jahren die These, dass Bildung wichtiger sei als Herkunft.",
+     "ex_en": "For years he has argued firmly for the thesis that education matters more than background.",
+     "forms": "verficht, verfocht, hat verfochten",
+     "use": "recognise"
+    },
+    {
+     "de": "sich äußern zu + Dat.",
+     "en": "to comment on, to express a view on",
+     "pos": "verb",
+     "ex": "Zu den Vorwürfen wollte sich der Trainer nicht äußern.",
+     "ex_en": "The coach did not want to comment on the accusations.",
+     "forms": "äußert sich, äußerte sich, hat sich geäußert",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-ursache-wirkung",
+   "title": "Ursache und Wirkung",
+   "title_en": "Cause and effect",
+   "words": [
+    {
+     "de": "einbüßen",
+     "en": "to lose something valuable, to forfeit (separable)",
+     "pos": "verb",
+     "ex": "Die Partei hat stark an Glaubwürdigkeit eingebüßt.",
+     "ex_en": "The party has lost a great deal of credibility.",
+     "forms": "büßt ein, büßte ein, hat eingebüßt",
+     "use": "recognise"
+    },
+    {
+     "de": "herbeiführen",
+     "en": "to bring about deliberately or as a result (separable)",
+     "pos": "verb",
+     "ex": "Erst der Skandal führte einen Wechsel an der Spitze herbei.",
+     "ex_en": "Only the scandal brought about a change at the top.",
+     "forms": "führt herbei, führte herbei, hat herbeigeführt",
+     "use": "produce"
+    },
+    {
+     "de": "hervorbringen",
+     "en": "to produce, to give rise to talent or ideas (separable)",
+     "pos": "verb",
+     "ex": "Die kleine Stadt hat mehrere berühmte Musiker hervorgebracht.",
+     "ex_en": "The small town has produced several famous musicians.",
+     "forms": "bringt hervor, brachte hervor, hat hervorgebracht",
+     "use": "recognise"
+    },
+    {
+     "de": "auslösen",
+     "en": "to trigger, to set off (separable)",
+     "pos": "verb",
+     "ex": "Die Äußerung löste im Netz eine heftige Debatte aus.",
+     "ex_en": "The remark set off a fierce debate online.",
+     "forms": "löst aus, löste aus, hat ausgelöst",
+     "use": "produce"
+    },
+    {
+     "de": "hemmen",
+     "en": "to inhibit, to slow the development of",
+     "pos": "verb",
+     "ex": "Die übermäßige Bürokratie hemmt die Gründung neuer Firmen.",
+     "ex_en": "The excessive bureaucracy inhibits the founding of new firms.",
+     "forms": "hemmt, hemmte, hat gehemmt",
+     "use": "recognise"
+    },
+    {
+     "de": "vereiteln",
+     "en": "to thwart, to foil",
+     "pos": "verb",
+     "ex": "Die Polizei konnte den Überfall in letzter Minute vereiteln.",
+     "ex_en": "The police were able to foil the robbery at the last minute.",
+     "forms": "vereitelt, vereitelte, hat vereitelt",
+     "use": "recognise"
+    },
+    {
+     "de": "verzögern",
+     "en": "to delay, to hold up",
+     "pos": "verb",
+     "ex": "Der Streik hat die Auslieferung um mehrere Wochen verzögert.",
+     "ex_en": "The strike has delayed the delivery by several weeks.",
+     "forms": "verzögert, verzögerte, hat verzögert",
+     "use": "produce"
+    },
+    {
+     "de": "beschleunigen",
+     "en": "to speed up, to make faster",
+     "pos": "verb",
+     "ex": "Die Digitalisierung soll die Verfahren in den Ämtern beschleunigen.",
+     "ex_en": "Digitalisation is supposed to speed up procedures in the public offices.",
+     "forms": "beschleunigt, beschleunigte, hat beschleunigt",
+     "use": "produce"
+    },
+    {
+     "de": "ausweiten",
+     "en": "to extend, to broaden the scope of (separable)",
+     "pos": "verb",
+     "ex": "Das Unternehmen will sein Angebot auf ganz Europa ausweiten.",
+     "ex_en": "The company wants to extend its range to all of Europe.",
+     "forms": "weitet aus, weitete aus, hat ausgeweitet",
+     "use": "produce"
+    },
+    {
+     "de": "ausdehnen",
+     "en": "to stretch out in time or space, to expand (separable)",
+     "pos": "verb",
+     "ex": "Die Stadt dehnte sich im 19. Jahrhundert rasch nach Norden aus.",
+     "ex_en": "In the 19th century the city rapidly expanded northwards.",
+     "forms": "dehnt aus, dehnte aus, hat ausgedehnt",
+     "use": "produce"
+    },
+    {
+     "de": "entschärfen",
+     "en": "to defuse a conflict or a bomb",
+     "pos": "verb",
+     "ex": "Ein offenes Gespräch könnte den Konflikt entschärfen.",
+     "ex_en": "An open conversation could defuse the conflict.",
+     "forms": "entschärft, entschärfte, hat entschärft",
+     "use": "recognise"
+    },
+    {
+     "de": "abmildern",
+     "en": "to soften, to cushion the effect of (separable)",
+     "pos": "verb",
+     "ex": "Die Hilfen sollen die Folgen der Krise abmildern.",
+     "ex_en": "The aid is meant to cushion the consequences of the crisis.",
+     "forms": "mildert ab, milderte ab, hat abgemildert",
+     "use": "recognise"
+    },
+    {
+     "de": "abschwächen",
+     "en": "to weaken, to reduce the force of (separable)",
+     "pos": "verb",
+     "ex": "Das Wachstum hat sich im letzten Quartal deutlich abgeschwächt.",
+     "ex_en": "Growth weakened markedly in the last quarter.",
+     "forms": "schwächt ab, schwächte ab, hat abgeschwächt",
+     "use": "produce"
+    },
+    {
+     "de": "verstärken",
+     "en": "to intensify, to reinforce",
+     "pos": "verb",
+     "ex": "Die sozialen Medien verstärken den Eindruck, alle seien erfolgreich.",
+     "ex_en": "Social media reinforce the impression that everyone is successful.",
+     "forms": "verstärkt, verstärkte, hat verstärkt",
+     "use": "produce"
+    },
+    {
+     "de": "sich vollziehen",
+     "en": "to take place, to happen as a gradual process (formal)",
+     "pos": "verb",
+     "ex": "Der Wandel vollzog sich fast unbemerkt.",
+     "ex_en": "The change took place almost unnoticed.",
+     "forms": "vollzieht sich, vollzog sich, hat sich vollzogen",
+     "use": "recognise"
+    },
+    {
+     "de": "sich anbahnen",
+     "en": "to be in the offing, to start to develop (separable)",
+     "pos": "verb",
+     "ex": "Zwischen den beiden Firmen bahnt sich eine Zusammenarbeit an.",
+     "ex_en": "A partnership is starting to develop between the two firms.",
+     "forms": "bahnt sich an, bahnte sich an, hat sich angebahnt",
+     "use": "recognise"
+    },
+    {
+     "de": "sich häufen",
+     "en": "to become more frequent, to pile up",
+     "pos": "verb",
+     "ex": "In letzter Zeit häufen sich die Beschwerden über den Kundendienst.",
+     "ex_en": "Complaints about customer service have become more frequent lately.",
+     "forms": "häuft sich, häufte sich, hat sich gehäuft",
+     "use": "produce"
+    },
+    {
+     "de": "resultieren aus + Dat.",
+     "en": "to result from",
+     "pos": "verb",
+     "ex": "Viele Konflikte resultieren aus mangelnder Kommunikation.",
+     "ex_en": "Many conflicts result from a lack of communication.",
+     "forms": "resultiert, resultierte, hat resultiert",
+     "use": "produce"
+    },
+    {
+     "de": "herrühren von + Dat.",
+     "en": "to stem from, to originate in (separable)",
+     "pos": "verb",
+     "ex": "Die Schäden am Dach rühren von dem Sturm im Frühjahr her.",
+     "ex_en": "The damage to the roof stems from the storm in spring.",
+     "forms": "rührt her, rührte her, hat hergerührt",
+     "use": "recognise"
+    },
+    {
+     "de": "entspringen + Dat.",
+     "en": "to spring from an attitude or need; (of a river) to rise",
+     "pos": "verb",
+     "ex": "Sein Engagement entspringt einem tiefen Gerechtigkeitssinn.",
+     "ex_en": "His commitment springs from a deep sense of justice.",
+     "forms": "entspringt, entsprang, ist entsprungen",
+     "use": "recognise"
+    },
+    {
+     "de": "einhergehen mit + Dat.",
+     "en": "to go along with, to be accompanied by (separable)",
+     "pos": "verb",
+     "ex": "Der technische Fortschritt geht oft mit neuen Risiken einher.",
+     "ex_en": "Technical progress often goes along with new risks.",
+     "forms": "geht einher, ging einher, ist einhergegangen",
+     "use": "produce"
+    },
+    {
+     "de": "gleichkommen + Dat.",
+     "en": "to amount to, to be tantamount to (separable)",
+     "pos": "verb",
+     "ex": "Diese Kürzung kommt einer Abschaffung des Programms gleich.",
+     "ex_en": "This cut amounts to abolishing the programme.",
+     "forms": "kommt gleich, kam gleich, ist gleichgekommen",
+     "use": "recognise"
+    },
+    {
+     "de": "aufrechterhalten",
+     "en": "to keep up, to maintain over time (separable)",
+     "pos": "verb",
+     "ex": "Trotz des Streiks konnte die Bahn einen Notbetrieb aufrechterhalten.",
+     "ex_en": "Despite the strike the railway was able to maintain an emergency service.",
+     "forms": "erhält aufrecht, erhielt aufrecht, hat aufrechterhalten",
+     "use": "produce"
+    },
+    {
+     "de": "sicherstellen",
+     "en": "to make sure, to guarantee an outcome (separable)",
+     "pos": "verb",
+     "ex": "Die neue Software stellt sicher, dass keine Daten verloren gehen.",
+     "ex_en": "The new software makes sure that no data is lost.",
+     "forms": "stellt sicher, stellte sicher, hat sichergestellt",
+     "use": "produce"
+    },
+    {
+     "de": "wahren",
+     "en": "to preserve, to safeguard (face, interests, distance)",
+     "pos": "verb",
+     "ex": "Trotz der Kritik versuchte sie, die Ruhe zu wahren.",
+     "ex_en": "Despite the criticism she tried to keep her composure.",
+     "forms": "wahrt, wahrte, hat gewahrt",
+     "use": "produce"
+    },
+    {
+     "de": "beibehalten",
+     "en": "to retain, to keep unchanged (separable)",
+     "pos": "verb",
+     "ex": "Die Schule will das bewährte System vorerst beibehalten.",
+     "ex_en": "The school wants to retain the tried-and-tested system for now.",
+     "forms": "behält bei, behielt bei, hat beibehalten",
+     "use": "produce"
+    },
+    {
+     "de": "preisgeben",
+     "en": "to reveal a secret; to abandon (separable)",
+     "pos": "verb",
+     "ex": "Der Journalist wollte seine Quelle nicht preisgeben.",
+     "ex_en": "The journalist did not want to reveal his source.",
+     "forms": "gibt preis, gab preis, hat preisgegeben",
+     "use": "recognise"
+    },
+    {
+     "de": "ablösen",
+     "en": "to replace, to take over from (separable)",
+     "pos": "verb",
+     "ex": "In vielen Büros haben Laptops die alten Rechner abgelöst.",
+     "ex_en": "In many offices laptops have replaced the old computers.",
+     "forms": "löst ab, löste ab, hat abgelöst",
+     "use": "produce"
+    },
+    {
+     "de": "sich verflüchtigen",
+     "en": "to evaporate, to vanish gradually",
+     "pos": "verb",
+     "ex": "Die anfängliche Begeisterung hat sich rasch verflüchtigt.",
+     "ex_en": "The initial enthusiasm quickly evaporated.",
+     "forms": "verflüchtigt sich, verflüchtigte sich, hat sich verflüchtigt",
+     "use": "recognise"
+    },
+    {
+     "de": "sich erweisen als + Nom.",
+     "en": "to prove to be, to turn out to be",
+     "pos": "verb",
+     "ex": "Die Entscheidung erwies sich als großer Fehler.",
+     "ex_en": "The decision proved to be a big mistake.",
+     "forms": "erweist sich, erwies sich, hat sich erwiesen",
+     "use": "produce"
+    },
+    {
+     "de": "sich entpuppen als + Nom.",
+     "en": "to turn out to be, unexpectedly (often negative)",
+     "pos": "verb",
+     "ex": "Das günstige Angebot entpuppte sich als teure Falle.",
+     "ex_en": "The cheap offer turned out to be an expensive trap.",
+     "forms": "entpuppt sich, entpuppte sich, hat sich entpuppt",
+     "use": "recognise"
+    },
+    {
+     "de": "sich bewähren",
+     "en": "to prove its worth in practice",
+     "pos": "verb",
+     "ex": "Das neue Verfahren hat sich in der Praxis bewährt.",
+     "ex_en": "The new procedure has proved its worth in practice.",
+     "forms": "bewährt sich, bewährte sich, hat sich bewährt",
+     "use": "produce"
+    },
+    {
+     "de": "sich etablieren",
+     "en": "to establish oneself, to become established",
+     "pos": "verb",
+     "ex": "Homeoffice hat sich in vielen Branchen dauerhaft etabliert.",
+     "ex_en": "Working from home has become permanently established in many sectors.",
+     "forms": "etabliert sich, etablierte sich, hat sich etabliert",
+     "use": "produce"
+    },
+    {
+     "de": "sich zusammensetzen aus + Dat.",
+     "en": "to be made up of, to comprise (separable)",
+     "pos": "verb",
+     "ex": "Die Jury setzt sich aus fünf Fachleuten zusammen.",
+     "ex_en": "The jury is made up of five experts.",
+     "forms": "setzt sich zusammen, setzte sich zusammen, hat sich zusammengesetzt",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-verben-ab-an",
+   "title": "Verben mit ab- und an-",
+   "title_en": "Verbs with ab- and an-",
+   "words": [
+    {
+     "de": "abdecken",
+     "en": "to cover a range or need; to cover over (separable)",
+     "pos": "verb",
+     "ex": "Das Seminar deckt alle wichtigen Bereiche des Themas ab.",
+     "ex_en": "The seminar covers all the important areas of the topic.",
+     "forms": "deckt ab, deckte ab, hat abgedeckt",
+     "use": "produce"
+    },
+    {
+     "de": "sich abfinden mit + Dat.",
+     "en": "to resign oneself to, to come to terms with (separable)",
+     "pos": "verb",
+     "ex": "Mit der Niederlage wollte sich die Mannschaft nicht abfinden.",
+     "ex_en": "The team refused to resign itself to the defeat.",
+     "forms": "findet sich ab, fand sich ab, hat sich abgefunden",
+     "use": "produce"
+    },
+    {
+     "de": "abhalten von + Dat.",
+     "en": "to keep someone from doing something (separable)",
+     "pos": "verb",
+     "ex": "Auch der Regen hielt die Besucher nicht vom Kommen ab.",
+     "ex_en": "Even the rain did not keep the visitors from coming.",
+     "forms": "hält ab, hielt ab, hat abgehalten",
+     "use": "produce"
+    },
+    {
+     "de": "abkommen von + Dat.",
+     "en": "to stray from a path or plan, to drop an idea (separable)",
+     "pos": "verb",
+     "ex": "Die Regierung ist von ihrem ursprünglichen Plan abgekommen.",
+     "ex_en": "The government has dropped its original plan.",
+     "forms": "kommt ab, kam ab, ist abgekommen",
+     "use": "recognise"
+    },
+    {
+     "de": "abraten von + Dat.",
+     "en": "to advise against (separable)",
+     "pos": "verb",
+     "ex": "Experten raten von solchen Geldanlagen dringend ab.",
+     "ex_en": "Experts strongly advise against investments of this kind.",
+     "forms": "rät ab, riet ab, hat abgeraten",
+     "use": "produce"
+    },
+    {
+     "de": "abrunden",
+     "en": "to round off, to complete nicely (separable)",
+     "pos": "verb",
+     "ex": "Ein kurzer Spaziergang rundete den gelungenen Abend ab.",
+     "ex_en": "A short walk rounded off the successful evening.",
+     "forms": "rundet ab, rundete ab, hat abgerundet",
+     "use": "recognise"
+    },
+    {
+     "de": "absehen von + Dat.",
+     "en": "to refrain from; to leave aside (separable)",
+     "pos": "verb",
+     "ex": "Das Gericht sah von einer Strafe ab.",
+     "ex_en": "The court refrained from imposing a penalty.",
+     "forms": "sieht ab, sah ab, hat abgesehen",
+     "use": "produce"
+    },
+    {
+     "de": "sich absetzen von + Dat.",
+     "en": "to distance oneself, to stand out from others (separable)",
+     "pos": "verb",
+     "ex": "Die Firma will sich durch Qualität von der Konkurrenz absetzen.",
+     "ex_en": "The company wants to stand out from the competition through quality.",
+     "forms": "setzt sich ab, setzte sich ab, hat sich abgesetzt",
+     "use": "recognise"
+    },
+    {
+     "de": "absichern",
+     "en": "to safeguard, to protect against risk (separable)",
+     "pos": "verb",
+     "ex": "Viele Selbstständige sind für das Alter kaum abgesichert.",
+     "ex_en": "Many self-employed people have hardly any protection for old age.",
+     "forms": "sichert ab, sicherte ab, hat abgesichert",
+     "use": "produce"
+    },
+    {
+     "de": "sich abspielen",
+     "en": "to take place, to unfold (of a scene) (separable)",
+     "pos": "verb",
+     "ex": "Vor dem Rathaus spielten sich chaotische Szenen ab.",
+     "ex_en": "Chaotic scenes unfolded in front of the town hall.",
+     "forms": "spielt sich ab, spielte sich ab, hat sich abgespielt",
+     "use": "produce"
+    },
+    {
+     "de": "absprechen + Dat.",
+     "en": "to deny that someone has a quality; to agree on with someone (separable)",
+     "pos": "verb",
+     "ex": "Niemand kann ihr die Kompetenz absprechen.",
+     "ex_en": "No one can deny that she is competent.",
+     "forms": "spricht ab, sprach ab, hat abgesprochen",
+     "use": "recognise"
+    },
+    {
+     "de": "abverlangen + Dat.",
+     "en": "to demand a lot of someone (separable)",
+     "pos": "verb",
+     "ex": "Die Pflege der Eltern verlangt der Familie viel Kraft ab.",
+     "ex_en": "Caring for the parents demands a lot of strength from the family.",
+     "forms": "verlangt ab, verlangte ab, hat abverlangt",
+     "use": "recognise"
+    },
+    {
+     "de": "abwehren",
+     "en": "to fend off, to ward off (separable)",
+     "pos": "verb",
+     "ex": "Der Konzern konnte die Übernahme gerade noch abwehren.",
+     "ex_en": "The group only just managed to fend off the takeover.",
+     "forms": "wehrt ab, wehrte ab, hat abgewehrt",
+     "use": "recognise"
+    },
+    {
+     "de": "abweichen von + Dat.",
+     "en": "to deviate from, to differ from (separable)",
+     "pos": "verb",
+     "ex": "Das Ergebnis weicht deutlich von den Erwartungen ab.",
+     "ex_en": "The result differs clearly from expectations.",
+     "forms": "weicht ab, wich ab, ist abgewichen",
+     "use": "produce"
+    },
+    {
+     "de": "abwickeln",
+     "en": "to handle, to process from start to finish (separable)",
+     "pos": "verb",
+     "ex": "Heute wird der Großteil der Bestellungen online abgewickelt.",
+     "ex_en": "Today the majority of orders are processed online.",
+     "forms": "wickelt ab, wickelte ab, hat abgewickelt",
+     "use": "recognise"
+    },
+    {
+     "de": "andauern",
+     "en": "to go on, to persist (separable)",
+     "pos": "verb",
+     "ex": "Die Verhandlungen dauern noch an.",
+     "ex_en": "The negotiations are still going on.",
+     "forms": "dauert an, dauerte an, hat angedauert",
+     "use": "produce"
+    },
+    {
+     "de": "sich aneignen + Akk.",
+     "en": "to acquire knowledge or a skill by effort; to appropriate (separable)",
+     "pos": "verb",
+     "ex": "Sie hat sich das nötige Wissen selbst angeeignet.",
+     "ex_en": "She acquired the necessary knowledge by herself.",
+     "forms": "eignet sich an, eignete sich an, hat sich angeeignet",
+     "use": "produce"
+    },
+    {
+     "de": "angehen",
+     "en": "to tackle a problem; to concern (separable)",
+     "pos": "verb",
+     "ex": "Die Stadt will das Verkehrsproblem endlich angehen.",
+     "ex_en": "The city finally wants to tackle the traffic problem.",
+     "forms": "geht an, ging an, hat angegangen",
+     "use": "produce"
+    },
+    {
+     "de": "angleichen an + Akk.",
+     "en": "to bring into line with, to harmonise (separable)",
+     "pos": "verb",
+     "ex": "Die Löhne im Osten wurden schrittweise an das Westniveau angeglichen.",
+     "ex_en": "Wages in the East were gradually brought into line with the level in the West.",
+     "forms": "gleicht an, glich an, hat angeglichen",
+     "use": "recognise"
+    },
+    {
+     "de": "anhalten",
+     "en": "to continue, to last (of a trend); to stop (separable)",
+     "pos": "verb",
+     "ex": "Der Trend zum Onlinehandel hält unvermindert an.",
+     "ex_en": "The trend towards online retail continues undiminished.",
+     "forms": "hält an, hielt an, hat angehalten",
+     "use": "produce"
+    },
+    {
+     "de": "sich anmaßen + Akk.",
+     "en": "to presume, to claim wrongly the right to (separable)",
+     "pos": "verb",
+     "ex": "Niemand sollte sich anmaßen, über andere zu urteilen.",
+     "ex_en": "No one should presume to judge others.",
+     "forms": "maßt sich an, maßte sich an, hat sich angemaßt",
+     "use": "recognise"
+    },
+    {
+     "de": "anpacken",
+     "en": "to get to grips with; to lend a hand (separable)",
+     "pos": "verb",
+     "ex": "Das Problem muss jetzt endlich jemand anpacken.",
+     "ex_en": "Someone finally has to get to grips with the problem now.",
+     "forms": "packt an, packte an, hat angepackt",
+     "use": "recognise"
+    },
+    {
+     "de": "anrichten",
+     "en": "to cause damage or a mess (separable)",
+     "pos": "verb",
+     "ex": "Das Unwetter hat große Schäden angerichtet.",
+     "ex_en": "The storm caused great damage.",
+     "forms": "richtet an, richtete an, hat angerichtet",
+     "use": "recognise"
+    },
+    {
+     "de": "ansetzen",
+     "en": "to schedule; to estimate costs; to start at a point (separable)",
+     "pos": "verb",
+     "ex": "Für die Sanierung wurden zwei Jahre angesetzt.",
+     "ex_en": "Two years were scheduled for the renovation.",
+     "forms": "setzt an, setzte an, hat angesetzt",
+     "use": "produce"
+    },
+    {
+     "de": "antreiben",
+     "en": "to drive, to spur on (separable)",
+     "pos": "verb",
+     "ex": "Vor allem die Neugier treibt die junge Forscherin an.",
+     "ex_en": "It is curiosity above all that drives the young researcher.",
+     "forms": "treibt an, trieb an, hat angetrieben",
+     "use": "produce"
+    },
+    {
+     "de": "antreten",
+     "en": "to take up a job or office; to start a journey (separable)",
+     "pos": "verb",
+     "ex": "Die neue Direktorin tritt ihr Amt im Januar an.",
+     "ex_en": "The new director takes up her post in January.",
+     "forms": "tritt an, trat an, hat angetreten",
+     "use": "produce"
+    },
+    {
+     "de": "anvertrauen + Dat.",
+     "en": "to confide; to entrust (separable)",
+     "pos": "verb",
+     "ex": "Das Mädchen vertraute sich schließlich einer Lehrerin an.",
+     "ex_en": "The girl finally confided in a teacher.",
+     "forms": "vertraut an, vertraute an, hat anvertraut",
+     "use": "produce"
+    },
+    {
+     "de": "anregen",
+     "en": "to stimulate; to suggest, to prompt (separable)",
+     "pos": "verb",
+     "ex": "Der Film regt zum Nachdenken an.",
+     "ex_en": "The film makes people think.",
+     "forms": "regt an, regte an, hat angeregt",
+     "use": "produce"
+    },
+    {
+     "de": "anbringen",
+     "en": "to fix to a surface; to put forward a remark (separable)",
+     "pos": "verb",
+     "ex": "An der Wand wurde eine Gedenktafel angebracht.",
+     "ex_en": "A commemorative plaque was fixed to the wall.",
+     "forms": "bringt an, brachte an, hat angebracht",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-verben-auf-aus",
+   "title": "Verben mit auf- und aus-",
+   "title_en": "Verbs with auf- and aus-",
+   "words": [
+    {
+     "de": "aufbringen",
+     "en": "to raise money; to summon up courage (separable)",
+     "pos": "verb",
+     "ex": "Der Verein konnte das Geld für die Renovierung nicht aufbringen.",
+     "ex_en": "The club could not raise the money for the renovation.",
+     "forms": "bringt auf, brachte auf, hat aufgebracht",
+     "use": "produce"
+    },
+    {
+     "de": "sich aufdrängen",
+     "en": "to force itself on one's mind; to impose oneself (separable)",
+     "pos": "verb",
+     "ex": "Bei diesen Zahlen drängt sich der Verdacht auf, dass etwas nicht stimmt.",
+     "ex_en": "With these figures the suspicion forces itself on one that something isn't right.",
+     "forms": "drängt sich auf, drängte sich auf, hat sich aufgedrängt",
+     "use": "recognise"
+    },
+    {
+     "de": "auferlegen + Dat.",
+     "en": "to impose a duty or restriction on (formal) (separable)",
+     "pos": "verb",
+     "ex": "Das Gericht erlegte dem Unternehmen strenge Auflagen auf.",
+     "ex_en": "The court imposed strict conditions on the company.",
+     "forms": "erlegt auf, erlegte auf, hat auferlegt",
+     "use": "recognise"
+    },
+    {
+     "de": "auffangen",
+     "en": "to catch; to absorb a shock or loss (separable)",
+     "pos": "verb",
+     "ex": "Die Rücklagen sollen die Verluste des Jahres auffangen.",
+     "ex_en": "The reserves are meant to absorb the year's losses.",
+     "forms": "fängt auf, fing auf, hat aufgefangen",
+     "use": "recognise"
+    },
+    {
+     "de": "auffassen",
+     "en": "to interpret, to take in a certain way (separable)",
+     "pos": "verb",
+     "ex": "Er hat ihre Bemerkung als Kritik aufgefasst.",
+     "ex_en": "He took her remark as criticism.",
+     "forms": "fasst auf, fasste auf, hat aufgefasst",
+     "use": "produce"
+    },
+    {
+     "de": "aufgehen",
+     "en": "to work out (of a plan); to rise (of the sun); to be absorbed in (separable)",
+     "pos": "verb",
+     "ex": "Die Strategie des Trainers ist am Ende aufgegangen.",
+     "ex_en": "The coach's strategy worked out in the end.",
+     "forms": "geht auf, ging auf, ist aufgegangen",
+     "use": "produce"
+    },
+    {
+     "de": "aufholen",
+     "en": "to catch up, to make up lost ground (separable)",
+     "pos": "verb",
+     "ex": "In der zweiten Hälfte des Jahres hat die Branche wieder aufgeholt.",
+     "ex_en": "In the second half of the year the sector caught up again.",
+     "forms": "holt auf, holte auf, hat aufgeholt",
+     "use": "produce"
+    },
+    {
+     "de": "auflockern",
+     "en": "to make less tense or stiff, to liven up (separable)",
+     "pos": "verb",
+     "ex": "Ein paar Witze lockerten die Stimmung im Saal auf.",
+     "ex_en": "A few jokes lightened the mood in the hall.",
+     "forms": "lockert auf, lockerte auf, hat aufgelockert",
+     "use": "recognise"
+    },
+    {
+     "de": "aufschieben",
+     "en": "to put off, to postpone (separable)",
+     "pos": "verb",
+     "ex": "Unangenehme Aufgaben schieben viele Menschen gerne auf.",
+     "ex_en": "Many people like to put off unpleasant tasks.",
+     "forms": "schiebt auf, schob auf, hat aufgeschoben",
+     "use": "produce"
+    },
+    {
+     "de": "aufspüren",
+     "en": "to track down (separable)",
+     "pos": "verb",
+     "ex": "Die Software spürt Fehler im Code automatisch auf.",
+     "ex_en": "The software tracks down errors in the code automatically.",
+     "forms": "spürt auf, spürte auf, hat aufgespürt",
+     "use": "recognise"
+    },
+    {
+     "de": "aufwenden",
+     "en": "to expend time, money or effort (separable)",
+     "pos": "verb",
+     "ex": "Für die Vorbereitung wurde viel Zeit aufgewendet.",
+     "ex_en": "A lot of time was spent on the preparation.",
+     "forms": "wendet auf, wandte/wendete auf, hat aufgewandt/aufgewendet",
+     "use": "recognise"
+    },
+    {
+     "de": "aufwerten",
+     "en": "to raise the status or value of (separable)",
+     "pos": "verb",
+     "ex": "Der neue Park hat das ganze Viertel aufgewertet.",
+     "ex_en": "The new park has raised the status of the whole district.",
+     "forms": "wertet auf, wertete auf, hat aufgewertet",
+     "use": "recognise"
+    },
+    {
+     "de": "ausbleiben",
+     "en": "to fail to happen, to fail to materialise (separable)",
+     "pos": "verb",
+     "ex": "Der erhoffte Erfolg blieb leider aus.",
+     "ex_en": "Unfortunately the hoped-for success failed to materialise.",
+     "forms": "bleibt aus, blieb aus, ist ausgeblieben",
+     "use": "produce"
+    },
+    {
+     "de": "ausblenden",
+     "en": "to shut out of one's mind, to fade out (separable)",
+     "pos": "verb",
+     "ex": "Die Debatte blendet die sozialen Folgen völlig aus.",
+     "ex_en": "The debate completely shuts out the social consequences.",
+     "forms": "blendet aus, blendete aus, hat ausgeblendet",
+     "use": "recognise"
+    },
+    {
+     "de": "ausgleichen",
+     "en": "to balance out, to make up for (separable)",
+     "pos": "verb",
+     "ex": "Mehr Sport kann langes Sitzen teilweise ausgleichen.",
+     "ex_en": "More exercise can partly make up for long periods of sitting.",
+     "forms": "gleicht aus, glich aus, hat ausgeglichen",
+     "use": "produce"
+    },
+    {
+     "de": "aushöhlen",
+     "en": "to undermine gradually, to hollow out (separable)",
+     "pos": "verb",
+     "ex": "Die vielen Ausnahmen höhlen das Gesetz aus.",
+     "ex_en": "The many exceptions hollow out the law.",
+     "forms": "höhlt aus, höhlte aus, hat ausgehöhlt",
+     "use": "recognise"
+    },
+    {
+     "de": "auskommen mit + Dat.",
+     "en": "to manage on; to get along with (separable)",
+     "pos": "verb",
+     "ex": "Viele Rentner müssen mit sehr wenig Geld auskommen.",
+     "ex_en": "Many pensioners have to manage on very little money.",
+     "forms": "kommt aus, kam aus, ist ausgekommen",
+     "use": "produce"
+    },
+    {
+     "de": "ausnutzen",
+     "en": "to take advantage of, to exploit (separable)",
+     "pos": "verb",
+     "ex": "Der Betrüger nutzte das Vertrauen der alten Leute aus.",
+     "ex_en": "The fraudster took advantage of the old people's trust.",
+     "forms": "nutzt aus, nutzte aus, hat ausgenutzt",
+     "use": "produce"
+    },
+    {
+     "de": "ausräumen",
+     "en": "to remove doubts or obstacles; to clear out (separable)",
+     "pos": "verb",
+     "ex": "Im Gespräch ließen sich alle Missverständnisse ausräumen.",
+     "ex_en": "All the misunderstandings could be cleared up in the conversation.",
+     "forms": "räumt aus, räumte aus, hat ausgeräumt",
+     "use": "recognise"
+    },
+    {
+     "de": "ausscheiden",
+     "en": "to leave a post or drop out of a contest; to be ruled out (separable)",
+     "pos": "verb",
+     "ex": "Der Gründer scheidet Ende des Jahres aus der Firma aus.",
+     "ex_en": "The founder is leaving the company at the end of the year.",
+     "forms": "scheidet aus, schied aus, ist ausgeschieden",
+     "use": "recognise"
+    },
+    {
+     "de": "aussetzen + Dat.",
+     "en": "to expose to; to suspend (separable)",
+     "pos": "verb",
+     "ex": "Die Arbeiter waren jahrelang giftigen Stoffen ausgesetzt.",
+     "ex_en": "The workers were exposed to toxic substances for years.",
+     "forms": "setzt aus, setzte aus, hat ausgesetzt",
+     "use": "produce"
+    },
+    {
+     "de": "ausstatten mit + Dat.",
+     "en": "to equip with (separable)",
+     "pos": "verb",
+     "ex": "Alle Klassenzimmer werden mit Tablets ausgestattet.",
+     "ex_en": "All classrooms are being equipped with tablets.",
+     "forms": "stattet aus, stattete aus, hat ausgestattet",
+     "use": "produce"
+    },
+    {
+     "de": "aufklären",
+     "en": "to clear up a mystery; to inform someone fully (separable)",
+     "pos": "verb",
+     "ex": "Der Fall konnte nach zwei Jahren endlich aufgeklärt werden.",
+     "ex_en": "The case could finally be cleared up after two years.",
+     "forms": "klärt auf, klärte auf, hat aufgeklärt",
+     "use": "produce"
+    },
+    {
+     "de": "aushalten",
+     "en": "to bear, to endure (separable)",
+     "pos": "verb",
+     "ex": "Diesen Druck halten nur wenige Menschen lange aus.",
+     "ex_en": "Only a few people can bear this pressure for long.",
+     "forms": "hält aus, hielt aus, hat ausgehalten",
+     "use": "produce"
+    },
+    {
+     "de": "ausführen",
+     "en": "to explain in detail, to elaborate on in speech or writing (separable)",
+     "pos": "verb",
+     "ex": "Die Rednerin führte ihre Gedanken im zweiten Teil genauer aus.",
+     "ex_en": "The speaker elaborated on her ideas in more detail in the second part.",
+     "forms": "führt aus, führte aus, hat ausgeführt",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-verben-ein-hin",
+   "title": "Verben mit ein-, durch-, her-, hin- und anderen Vorsilben",
+   "title_en": "Verbs with ein-, durch-, her-, hin- and other prefixes",
+   "words": [
+    {
+     "de": "beisteuern",
+     "en": "to contribute something to a shared effort (separable)",
+     "pos": "verb",
+     "ex": "Jeder Teilnehmer steuerte eine eigene Idee bei.",
+     "ex_en": "Each participant contributed an idea of their own.",
+     "forms": "steuert bei, steuerte bei, hat beigesteuert",
+     "use": "recognise"
+    },
+    {
+     "de": "durchlaufen",
+     "en": "to pass through stages, to go through (inseparable)",
+     "pos": "verb",
+     "ex": "Jeder Antrag durchläuft mehrere Prüfungen.",
+     "ex_en": "Every application goes through several checks.",
+     "forms": "durchläuft, durchlief, hat durchlaufen",
+     "use": "produce"
+    },
+    {
+     "de": "durchziehen",
+     "en": "to carry through to the end, despite difficulty (colloquial; separable)",
+     "pos": "verb",
+     "ex": "Trotz aller Kritik zog die Ministerin die Reform durch.",
+     "ex_en": "Despite all the criticism the minister carried the reform through.",
+     "forms": "zieht durch, zog durch, hat durchgezogen",
+     "use": "recognise"
+    },
+    {
+     "de": "durchbrechen",
+     "en": "to break through a barrier or pattern (inseparable)",
+     "pos": "verb",
+     "ex": "Das Programm soll den Kreislauf aus Armut und Bildungsmangel durchbrechen.",
+     "ex_en": "The programme is meant to break the cycle of poverty and lack of education.",
+     "forms": "durchbricht, durchbrach, hat durchbrochen",
+     "use": "recognise"
+    },
+    {
+     "de": "durchkreuzen",
+     "en": "to thwart plans, to cut across (inseparable)",
+     "pos": "verb",
+     "ex": "Das schlechte Wetter durchkreuzte die Pläne der Veranstalter.",
+     "ex_en": "The bad weather thwarted the organisers' plans.",
+     "forms": "durchkreuzt, durchkreuzte, hat durchkreuzt",
+     "use": "recognise"
+    },
+    {
+     "de": "sich einbringen",
+     "en": "to get actively involved, to contribute oneself (separable)",
+     "pos": "verb",
+     "ex": "Viele Eltern bringen sich aktiv in die Schule ein.",
+     "ex_en": "Many parents get actively involved in the school.",
+     "forms": "bringt sich ein, brachte sich ein, hat sich eingebracht",
+     "use": "produce"
+    },
+    {
+     "de": "einfordern",
+     "en": "to demand what one is owed (separable)",
+     "pos": "verb",
+     "ex": "Die Bürger fordern mehr Transparenz von der Stadt ein.",
+     "ex_en": "The citizens are demanding more transparency from the city.",
+     "forms": "fordert ein, forderte ein, hat eingefordert",
+     "use": "recognise"
+    },
+    {
+     "de": "eingreifen",
+     "en": "to step in, to intervene (separable)",
+     "pos": "verb",
+     "ex": "Der Staat sollte hier nicht zu früh eingreifen.",
+     "ex_en": "The state should not step in too early here.",
+     "forms": "greift ein, griff ein, hat eingegriffen",
+     "use": "produce"
+    },
+    {
+     "de": "einholen",
+     "en": "to catch up with; to obtain advice or permission (separable)",
+     "pos": "verb",
+     "ex": "Vor dem Kauf sollte man mehrere Angebote einholen.",
+     "ex_en": "Before buying one should obtain several quotes.",
+     "forms": "holt ein, holte ein, hat eingeholt",
+     "use": "produce"
+    },
+    {
+     "de": "einknicken",
+     "en": "to cave in under pressure; to buckle (colloquial; separable)",
+     "pos": "verb",
+     "ex": "Nach den Protesten knickte die Regierung schließlich ein.",
+     "ex_en": "After the protests the government finally caved in.",
+     "forms": "knickt ein, knickte ein, ist eingeknickt",
+     "use": "recognise"
+    },
+    {
+     "de": "einleiten",
+     "en": "to initiate a process; to introduce (separable)",
+     "pos": "verb",
+     "ex": "Die Firma hat erste Schritte zur Sanierung eingeleitet.",
+     "ex_en": "The company has initiated the first steps towards restructuring.",
+     "forms": "leitet ein, leitete ein, hat eingeleitet",
+     "use": "produce"
+    },
+    {
+     "de": "einlösen",
+     "en": "to keep a promise; to redeem a voucher (separable)",
+     "pos": "verb",
+     "ex": "Die Partei hat ihre Wahlversprechen nicht eingelöst.",
+     "ex_en": "The party has not kept its election promises.",
+     "forms": "löst ein, löste ein, hat eingelöst",
+     "use": "recognise"
+    },
+    {
+     "de": "einspringen",
+     "en": "to step in as a replacement (separable)",
+     "pos": "verb",
+     "ex": "Als der Sänger krank wurde, sprang ein junger Kollege ein.",
+     "ex_en": "When the singer fell ill, a young colleague stepped in.",
+     "forms": "springt ein, sprang ein, ist eingesprungen",
+     "use": "produce"
+    },
+    {
+     "de": "einwirken auf + Akk.",
+     "en": "to have an effect on, to influence (separable)",
+     "pos": "verb",
+     "ex": "Mehrere Faktoren wirken auf die Entwicklung eines Kindes ein.",
+     "ex_en": "Several factors influence a child's development.",
+     "forms": "wirkt ein, wirkte ein, hat eingewirkt",
+     "use": "recognise"
+    },
+    {
+     "de": "entgegentreten + Dat.",
+     "en": "to oppose openly, to confront (separable)",
+     "pos": "verb",
+     "ex": "Man muss solchen Vorurteilen entschieden entgegentreten.",
+     "ex_en": "Such prejudices must be firmly opposed.",
+     "forms": "tritt entgegen, trat entgegen, ist entgegengetreten",
+     "use": "recognise"
+    },
+    {
+     "de": "entgegenwirken + Dat.",
+     "en": "to counteract (separable)",
+     "pos": "verb",
+     "ex": "Das Programm soll dem Ärztemangel auf dem Land entgegenwirken.",
+     "ex_en": "The programme is meant to counteract the shortage of doctors in the countryside.",
+     "forms": "wirkt entgegen, wirkte entgegen, hat entgegengewirkt",
+     "use": "produce"
+    },
+    {
+     "de": "entgegensetzen + Dat.",
+     "en": "to set against, to offer in opposition (separable)",
+     "pos": "verb",
+     "ex": "Den Argumenten der Gegner hatte er wenig entgegenzusetzen.",
+     "ex_en": "He had little to set against his opponents' arguments.",
+     "forms": "setzt entgegen, setzte entgegen, hat entgegengesetzt",
+     "use": "recognise"
+    },
+    {
+     "de": "fortschreiten",
+     "en": "to progress, to advance steadily (separable)",
+     "pos": "verb",
+     "ex": "Die Digitalisierung schreitet in allen Bereichen fort.",
+     "ex_en": "Digitalisation is advancing in all areas.",
+     "forms": "schreitet fort, schritt fort, ist fortgeschritten",
+     "use": "produce"
+    },
+    {
+     "de": "gegenüberstehen + Dat.",
+     "en": "to face; to have a certain attitude towards (separable)",
+     "pos": "verb",
+     "ex": "Viele Bürger stehen dem Projekt skeptisch gegenüber.",
+     "ex_en": "Many citizens are sceptical towards the project.",
+     "forms": "steht gegenüber, stand gegenüber, hat gegenübergestanden",
+     "use": "produce"
+    },
+    {
+     "de": "herausfordern",
+     "en": "to challenge, to provoke (separable)",
+     "pos": "verb",
+     "ex": "Die junge Kandidatin fordert den langjährigen Bürgermeister heraus.",
+     "ex_en": "The young candidate is challenging the long-serving mayor.",
+     "forms": "fordert heraus, forderte heraus, hat herausgefordert",
+     "use": "produce"
+    },
+    {
+     "de": "sich herauskristallisieren",
+     "en": "to emerge clearly, to take shape (separable)",
+     "pos": "verb",
+     "ex": "Allmählich kristallisiert sich eine Lösung heraus.",
+     "ex_en": "A solution is gradually taking shape.",
+     "forms": "kristallisiert sich heraus, kristallisierte sich heraus, hat sich herauskristallisiert",
+     "use": "recognise"
+    },
+    {
+     "de": "herangehen an + Akk.",
+     "en": "to approach a task in a certain way (separable)",
+     "pos": "verb",
+     "ex": "An dieses Thema sollte man vorsichtig herangehen.",
+     "ex_en": "This topic should be approached with care.",
+     "forms": "geht heran, ging heran, ist herangegangen",
+     "use": "recognise"
+    },
+    {
+     "de": "heranziehen",
+     "en": "to draw on, to call in as a source or reference (separable)",
+     "pos": "verb",
+     "ex": "Für die Studie wurden Daten aus zehn Ländern herangezogen.",
+     "ex_en": "Data from ten countries were drawn on for the study.",
+     "forms": "zieht heran, zog heran, hat herangezogen",
+     "use": "produce"
+    },
+    {
+     "de": "hervorgehen aus + Dat.",
+     "en": "to emerge from; to be evident from (separable)",
+     "pos": "verb",
+     "ex": "Aus dem Bericht geht hervor, dass die Kosten gestiegen sind.",
+     "ex_en": "It is evident from the report that the costs have risen.",
+     "forms": "geht hervor, ging hervor, ist hervorgegangen",
+     "use": "produce"
+    },
+    {
+     "de": "sich hineinversetzen in + Akk.",
+     "en": "to put oneself in someone's position (separable)",
+     "pos": "verb",
+     "ex": "Ein guter Arzt kann sich in seine Patienten hineinversetzen.",
+     "ex_en": "A good doctor can put himself in his patients' position.",
+     "forms": "versetzt sich hinein, versetzte sich hinein, hat sich hineinversetzt",
+     "use": "produce"
+    },
+    {
+     "de": "hinauslaufen auf + Akk.",
+     "en": "to amount to, to end up as (separable)",
+     "pos": "verb",
+     "ex": "Der Plan läuft auf eine Erhöhung der Steuern hinaus.",
+     "ex_en": "The plan amounts to a tax increase.",
+     "forms": "läuft hinaus, lief hinaus, ist hinausgelaufen",
+     "use": "recognise"
+    },
+    {
+     "de": "hinausgehen über + Akk.",
+     "en": "to go beyond, to exceed (separable)",
+     "pos": "verb",
+     "ex": "Diese Aufgabe geht weit über seine Kompetenzen hinaus.",
+     "ex_en": "This task goes far beyond his competences.",
+     "forms": "geht hinaus, ging hinaus, ist hinausgegangen",
+     "use": "produce"
+    },
+    {
+     "de": "hinnehmen",
+     "en": "to accept without protest, to put up with (separable)",
+     "pos": "verb",
+     "ex": "Die Beschäftigten wollen die Kürzungen nicht länger hinnehmen.",
+     "ex_en": "The employees no longer want to put up with the cuts.",
+     "forms": "nimmt hin, nahm hin, hat hingenommen",
+     "use": "produce"
+    },
+    {
+     "de": "hinwirken auf + Akk.",
+     "en": "to work towards a goal, to press for (separable)",
+     "pos": "verb",
+     "ex": "Der Verband wirkt auf eine bessere Bezahlung hin.",
+     "ex_en": "The association is pressing for better pay.",
+     "forms": "wirkt hin, wirkte hin, hat hingewirkt",
+     "use": "recognise"
+    },
+    {
+     "de": "hinzuziehen",
+     "en": "to call in an expert or an adviser (separable)",
+     "pos": "verb",
+     "ex": "Bei Zweifeln sollte man einen Fachmann hinzuziehen.",
+     "ex_en": "In case of doubt one should call in an expert.",
+     "forms": "zieht hinzu, zog hinzu, hat hinzugezogen",
+     "use": "recognise"
+    },
+    {
+     "de": "beilegen",
+     "en": "to settle a dispute; to enclose (separable)",
+     "pos": "verb",
+     "ex": "Die beiden Seiten haben ihren Streit endlich beigelegt.",
+     "ex_en": "The two sides have finally settled their dispute.",
+     "forms": "legt bei, legte bei, hat beigelegt",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-verben-nach-zu",
+   "title": "Verben mit nach-, um-, unter-, vor-, zu- und anderen Vorsilben",
+   "title_en": "Verbs with nach-, um-, unter-, vor-, zu- and other prefixes",
+   "words": [
+    {
+     "de": "nachgehen + Dat.",
+     "en": "to look into; to pursue an activity (separable)",
+     "pos": "verb",
+     "ex": "Die Polizei geht allen Hinweisen nach.",
+     "ex_en": "The police are looking into all leads.",
+     "forms": "geht nach, ging nach, ist nachgegangen",
+     "use": "produce"
+    },
+    {
+     "de": "nachgeben",
+     "en": "to give way, to yield (separable)",
+     "pos": "verb",
+     "ex": "Am Ende gab die Geschäftsführung dem Druck nach.",
+     "ex_en": "In the end the management gave way to the pressure.",
+     "forms": "gibt nach, gab nach, hat nachgegeben",
+     "use": "produce"
+    },
+    {
+     "de": "nachkommen + Dat.",
+     "en": "to comply with, to fulfil an obligation (separable)",
+     "pos": "verb",
+     "ex": "Der Vermieter ist seinen Pflichten nicht nachgekommen.",
+     "ex_en": "The landlord has not fulfilled his obligations.",
+     "forms": "kommt nach, kam nach, ist nachgekommen",
+     "use": "recognise"
+    },
+    {
+     "de": "nachlassen",
+     "en": "to diminish, to ease off (separable)",
+     "pos": "verb",
+     "ex": "Mit dem Alter lässt die Sehkraft oft nach.",
+     "ex_en": "Eyesight often weakens with age.",
+     "forms": "lässt nach, ließ nach, hat nachgelassen",
+     "use": "produce"
+    },
+    {
+     "de": "nachziehen",
+     "en": "to follow suit (separable)",
+     "pos": "verb",
+     "ex": "Erst senkte ein Anbieter die Preise, dann zogen die anderen nach.",
+     "ex_en": "First one provider lowered its prices, then the others followed suit.",
+     "forms": "zieht nach, zog nach, hat nachgezogen",
+     "use": "recognise"
+    },
+    {
+     "de": "umstellen auf + Akk.",
+     "en": "to switch over, to convert to something new (separable)",
+     "pos": "verb",
+     "ex": "Der Betrieb stellt seine Produktion auf Elektroautos um.",
+     "ex_en": "The plant is switching its production over to electric cars.",
+     "forms": "stellt um, stellte um, hat umgestellt",
+     "use": "produce"
+    },
+    {
+     "de": "umstoßen",
+     "en": "to overturn, to reverse a plan or view (separable)",
+     "pos": "verb",
+     "ex": "Die neue Studie stößt viele alte Annahmen um.",
+     "ex_en": "The new study overturns many old assumptions.",
+     "forms": "stößt um, stieß um, hat umgestoßen",
+     "use": "recognise"
+    },
+    {
+     "de": "unterbinden",
+     "en": "to put a stop to, to prevent by force or rule (inseparable)",
+     "pos": "verb",
+     "ex": "Die Schule will das Mobbing im Netz konsequent unterbinden.",
+     "ex_en": "The school wants to consistently put a stop to online bullying.",
+     "forms": "unterbindet, unterband, hat unterbunden",
+     "use": "recognise"
+    },
+    {
+     "de": "unterbreiten + Dat.",
+     "en": "to submit, to present a proposal formally (inseparable)",
+     "pos": "verb",
+     "ex": "Der Gewerkschaft wurde ein neues Angebot unterbreitet.",
+     "ex_en": "A new offer was presented to the union.",
+     "forms": "unterbreitet, unterbreitete, hat unterbreitet",
+     "use": "recognise"
+    },
+    {
+     "de": "unterliegen + Dat.",
+     "en": "to be subject to; to lose against (inseparable)",
+     "pos": "verb",
+     "ex": "Auch die Sprache unterliegt einem ständigen Wandel.",
+     "ex_en": "Language too is subject to constant change.",
+     "forms": "unterliegt, unterlag, hat/ist unterlegen",
+     "use": "produce"
+    },
+    {
+     "de": "sich unterziehen + Dat.",
+     "en": "to undergo an examination or an operation (inseparable)",
+     "pos": "verb",
+     "ex": "Der Sportler musste sich einer Operation unterziehen.",
+     "ex_en": "The athlete had to undergo an operation.",
+     "forms": "unterzieht sich, unterzog sich, hat sich unterzogen",
+     "use": "recognise"
+    },
+    {
+     "de": "vorenthalten + Dat.",
+     "en": "to withhold something from someone (separable)",
+     "pos": "verb",
+     "ex": "Der Patientin wurden wichtige Informationen vorenthalten.",
+     "ex_en": "Important information was withheld from the patient.",
+     "forms": "enthält vor, enthielt vor, hat vorenthalten",
+     "use": "recognise"
+    },
+    {
+     "de": "vorgehen gegen + Akk.",
+     "en": "to take action against (separable)",
+     "pos": "verb",
+     "ex": "Die Behörden gehen hart gegen illegale Müllentsorgung vor.",
+     "ex_en": "The authorities are taking tough action against illegal waste disposal.",
+     "forms": "geht vor, ging vor, ist vorgegangen",
+     "use": "produce"
+    },
+    {
+     "de": "vorgeben",
+     "en": "to pretend; to set a target or framework (separable)",
+     "pos": "verb",
+     "ex": "Der Mann gab vor, von der Stadtverwaltung zu kommen.",
+     "ex_en": "The man pretended to be from the city administration.",
+     "forms": "gibt vor, gab vor, hat vorgegeben",
+     "use": "produce"
+    },
+    {
+     "de": "vorherrschen",
+     "en": "to prevail, to be dominant (separable)",
+     "pos": "verb",
+     "ex": "In der Branche herrscht noch immer ein rauer Ton vor.",
+     "ex_en": "A rough tone still prevails in the sector.",
+     "forms": "herrscht vor, herrschte vor, hat vorgeherrscht",
+     "use": "recognise"
+    },
+    {
+     "de": "vorlegen",
+     "en": "to present, to submit a document (separable)",
+     "pos": "verb",
+     "ex": "Die Kommission hat ihren Abschlussbericht vorgelegt.",
+     "ex_en": "The commission has presented its final report.",
+     "forms": "legt vor, legte vor, hat vorgelegt",
+     "use": "produce"
+    },
+    {
+     "de": "sich vornehmen + Akk.",
+     "en": "to resolve to do, to make a plan for oneself (separable)",
+     "pos": "verb",
+     "ex": "Viele Menschen nehmen sich zum Jahresanfang mehr Sport vor.",
+     "ex_en": "Many people resolve at the start of the year to do more sport.",
+     "forms": "nimmt sich vor, nahm sich vor, hat sich vorgenommen",
+     "use": "produce"
+    },
+    {
+     "de": "vorschieben",
+     "en": "to use as a pretext (separable)",
+     "pos": "verb",
+     "ex": "Er schob gesundheitliche Gründe vor, um den Termin abzusagen.",
+     "ex_en": "He used health reasons as a pretext to cancel the appointment.",
+     "forms": "schiebt vor, schob vor, hat vorgeschoben",
+     "use": "recognise"
+    },
+    {
+     "de": "wegfallen",
+     "en": "to cease to apply, to be dropped (separable)",
+     "pos": "verb",
+     "ex": "Durch die Reform fallen viele Formulare weg.",
+     "ex_en": "As a result of the reform many forms are being dropped.",
+     "forms": "fällt weg, fiel weg, ist weggefallen",
+     "use": "produce"
+    },
+    {
+     "de": "sich widersetzen + Dat.",
+     "en": "to resist, to defy (inseparable)",
+     "pos": "verb",
+     "ex": "Die Abgeordnete widersetzte sich der Anweisung ihrer Partei.",
+     "ex_en": "The member of parliament defied her party's instruction.",
+     "forms": "widersetzt sich, widersetzte sich, hat sich widersetzt",
+     "use": "recognise"
+    },
+    {
+     "de": "widerspiegeln",
+     "en": "to reflect, to mirror (separable)",
+     "pos": "verb",
+     "ex": "Die Umfrage spiegelt die Stimmung im Land gut wider.",
+     "ex_en": "The survey reflects the mood in the country well.",
+     "forms": "spiegelt wider, spiegelte wider, hat widergespiegelt",
+     "use": "produce"
+    },
+    {
+     "de": "widerstehen + Dat.",
+     "en": "to resist temptation or pressure (inseparable)",
+     "pos": "verb",
+     "ex": "Der Versuchung, sofort zu antworten, sollte man widerstehen.",
+     "ex_en": "One should resist the temptation to answer at once.",
+     "forms": "widersteht, widerstand, hat widerstanden",
+     "use": "produce"
+    },
+    {
+     "de": "zumuten + Dat.",
+     "en": "to expect something unreasonable of someone (separable)",
+     "pos": "verb",
+     "ex": "So lange Wege kann man kleinen Kindern nicht zumuten.",
+     "ex_en": "You cannot expect small children to walk such long distances.",
+     "forms": "mutet zu, mutete zu, hat zugemutet",
+     "use": "produce"
+    },
+    {
+     "de": "zurückgreifen auf + Akk.",
+     "en": "to fall back on, to resort to (separable)",
+     "pos": "verb",
+     "ex": "In der Not griff die Firma auf ihre Rücklagen zurück.",
+     "ex_en": "In an emergency the firm fell back on its reserves.",
+     "forms": "greift zurück, griff zurück, hat zurückgegriffen",
+     "use": "produce"
+    },
+    {
+     "de": "sich zurückhalten",
+     "en": "to hold back, to show restraint (separable)",
+     "pos": "verb",
+     "ex": "In der Diskussion hielt sich die Ministerin auffallend zurück.",
+     "ex_en": "In the discussion the minister held back noticeably.",
+     "forms": "hält sich zurück, hielt sich zurück, hat sich zurückgehalten",
+     "use": "produce"
+    },
+    {
+     "de": "zusetzen + Dat.",
+     "en": "to affect badly, to weigh on; to pester (separable)",
+     "pos": "verb",
+     "ex": "Die Hitze setzt vor allem älteren Menschen zu.",
+     "ex_en": "The heat affects older people in particular.",
+     "forms": "setzt zu, setzte zu, hat zugesetzt",
+     "use": "recognise"
+    },
+    {
+     "de": "zutreffen",
+     "en": "to be correct, to apply (separable)",
+     "pos": "verb",
+     "ex": "Diese Beschreibung trifft auf die meisten Betriebe zu.",
+     "ex_en": "This description applies to most businesses.",
+     "forms": "trifft zu, traf zu, hat zugetroffen",
+     "use": "produce"
+    },
+    {
+     "de": "zutrauen + Dat.",
+     "en": "to believe someone capable of (separable)",
+     "pos": "verb",
+     "ex": "Einen solchen Erfolg hätte ihm niemand zugetraut.",
+     "ex_en": "No one would have believed him capable of such a success.",
+     "forms": "traut zu, traute zu, hat zugetraut",
+     "use": "produce"
+    },
+    {
+     "de": "zuwiderlaufen + Dat.",
+     "en": "to run counter to, to go against (separable)",
+     "pos": "verb",
+     "ex": "Das Vorgehen läuft den Zielen des Vereins zuwider.",
+     "ex_en": "This approach runs counter to the club's aims.",
+     "forms": "läuft zuwider, lief zuwider, ist zuwidergelaufen",
+     "use": "recognise"
+    },
+    {
+     "de": "zukommen auf + Akk.",
+     "en": "to lie ahead for someone, to approach (separable)",
+     "pos": "verb",
+     "ex": "Auf die Kommunen kommen hohe Kosten zu.",
+     "ex_en": "High costs lie ahead for the municipalities.",
+     "forms": "kommt zu, kam zu, ist zugekommen",
+     "use": "produce"
+    },
+    {
+     "de": "zulassen",
+     "en": "to allow, to permit, to license (separable)",
+     "pos": "verb",
+     "ex": "Die Daten lassen keine eindeutigen Schlüsse zu.",
+     "ex_en": "The data do not allow any clear conclusions.",
+     "forms": "lässt zu, ließ zu, hat zugelassen",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-verben-be-er-ent",
+   "title": "Verben mit be-, er-, ent-, zer- und miss-",
+   "title_en": "Verbs with be-, er-, ent-, zer- and miss-",
+   "words": [
+    {
+     "de": "sich befassen mit + Dat.",
+     "en": "to deal with, to occupy oneself with a topic",
+     "pos": "verb",
+     "ex": "Das Gericht befasst sich morgen mit dem Fall.",
+     "ex_en": "The court will deal with the case tomorrow.",
+     "forms": "befasst sich, befasste sich, hat sich befasst",
+     "use": "produce"
+    },
+    {
+     "de": "befolgen",
+     "en": "to follow, to obey advice or rules",
+     "pos": "verb",
+     "ex": "Wer die Anweisungen befolgt, hat nichts zu befürchten.",
+     "ex_en": "Anyone who follows the instructions has nothing to fear.",
+     "forms": "befolgt, befolgte, hat befolgt",
+     "use": "produce"
+    },
+    {
+     "de": "beheben",
+     "en": "to remedy, to fix a fault",
+     "pos": "verb",
+     "ex": "Der Fehler im System konnte schnell behoben werden.",
+     "ex_en": "The fault in the system could be fixed quickly.",
+     "forms": "behebt, behob, hat behoben",
+     "use": "produce"
+    },
+    {
+     "de": "bemessen",
+     "en": "to calculate, to set an amount according to something",
+     "pos": "verb",
+     "ex": "Die Höhe der Strafe bemisst sich nach dem Einkommen.",
+     "ex_en": "The amount of the fine is calculated according to income.",
+     "forms": "bemisst, bemaß, hat bemessen",
+     "use": "recognise"
+    },
+    {
+     "de": "beschwichtigen",
+     "en": "to appease, to calm someone down",
+     "pos": "verb",
+     "ex": "Der Sprecher versuchte, die aufgebrachten Kunden zu beschwichtigen.",
+     "ex_en": "The spokesman tried to calm the angry customers.",
+     "forms": "beschwichtigt, beschwichtigte, hat beschwichtigt",
+     "use": "recognise"
+    },
+    {
+     "de": "beseitigen",
+     "en": "to eliminate, to get rid of",
+     "pos": "verb",
+     "ex": "Die letzten Zweifel wurden durch das Gutachten beseitigt.",
+     "ex_en": "The last doubts were eliminated by the expert report.",
+     "forms": "beseitigt, beseitigte, hat beseitigt",
+     "use": "produce"
+    },
+    {
+     "de": "betreiben",
+     "en": "to operate a business; to pursue an activity",
+     "pos": "verb",
+     "ex": "Die Familie betreibt seit vierzig Jahren ein kleines Hotel.",
+     "ex_en": "The family has been running a small hotel for forty years.",
+     "forms": "betreibt, betrieb, hat betrieben",
+     "use": "produce"
+    },
+    {
+     "de": "bewerkstelligen",
+     "en": "to manage to do, to bring off",
+     "pos": "verb",
+     "ex": "Wie das Team das so schnell bewerkstelligt hat, ist erstaunlich.",
+     "ex_en": "It is amazing how the team managed that so quickly.",
+     "forms": "bewerkstelligt, bewerkstelligte, hat bewerkstelligt",
+     "use": "recognise"
+    },
+    {
+     "de": "bezwecken",
+     "en": "to aim to achieve, to intend by doing something",
+     "pos": "verb",
+     "ex": "Was bezweckt die Partei mit diesem Vorschlag?",
+     "ex_en": "What does the party aim to achieve with this proposal?",
+     "forms": "bezweckt, bezweckte, hat bezweckt",
+     "use": "recognise"
+    },
+    {
+     "de": "erlangen",
+     "en": "to attain, to obtain (formal)",
+     "pos": "verb",
+     "ex": "Durch seine Bücher erlangte der Autor weltweite Bekanntheit.",
+     "ex_en": "Through his books the author attained worldwide fame.",
+     "forms": "erlangt, erlangte, hat erlangt",
+     "use": "recognise"
+    },
+    {
+     "de": "erlahmen",
+     "en": "to flag, to lose energy (of interest or effort)",
+     "pos": "verb",
+     "ex": "Nach den ersten Wochen erlahmte das Interesse der Öffentlichkeit.",
+     "ex_en": "After the first few weeks public interest flagged.",
+     "forms": "erlahmt, erlahmte, ist erlahmt",
+     "use": "recognise"
+    },
+    {
+     "de": "ermuntern",
+     "en": "to encourage in a friendly way",
+     "pos": "verb",
+     "ex": "Die Lehrerin ermunterte die Kinder, Fragen zu stellen.",
+     "ex_en": "The teacher encouraged the children to ask questions.",
+     "forms": "ermuntert, ermunterte, hat ermuntert",
+     "use": "recognise"
+    },
+    {
+     "de": "erproben",
+     "en": "to test out in practice, to trial",
+     "pos": "verb",
+     "ex": "Das neue Medikament wird derzeit an Freiwilligen erprobt.",
+     "ex_en": "The new medicine is currently being trialled on volunteers.",
+     "forms": "erprobt, erprobte, hat erprobt",
+     "use": "recognise"
+    },
+    {
+     "de": "erschweren",
+     "en": "to make more difficult",
+     "pos": "verb",
+     "ex": "Der dichte Nebel erschwerte die Suche nach den Vermissten.",
+     "ex_en": "The thick fog made the search for the missing people more difficult.",
+     "forms": "erschwert, erschwerte, hat erschwert",
+     "use": "produce"
+    },
+    {
+     "de": "ersparen + Dat.",
+     "en": "to spare someone trouble",
+     "pos": "verb",
+     "ex": "Eine gute Vorbereitung erspart einem später viel Ärger.",
+     "ex_en": "Good preparation spares you a lot of trouble later on.",
+     "forms": "erspart, ersparte, hat erspart",
+     "use": "produce"
+    },
+    {
+     "de": "sich erübrigen",
+     "en": "to become unnecessary",
+     "pos": "verb",
+     "ex": "Nach dieser Antwort erübrigt sich jede weitere Frage.",
+     "ex_en": "After this answer any further question becomes unnecessary.",
+     "forms": "erübrigt sich, erübrigte sich, hat sich erübrigt",
+     "use": "recognise"
+    },
+    {
+     "de": "erzielen",
+     "en": "to achieve a result, to score",
+     "pos": "verb",
+     "ex": "Die Firma erzielte im letzten Jahr einen Rekordgewinn.",
+     "ex_en": "The company achieved a record profit last year.",
+     "forms": "erzielt, erzielte, hat erzielt",
+     "use": "produce"
+    },
+    {
+     "de": "entbehren",
+     "en": "to do without; to lack (formal, + Gen.)",
+     "pos": "verb",
+     "ex": "Diese Vorwürfe entbehren jeder Grundlage.",
+     "ex_en": "These accusations lack any foundation.",
+     "forms": "entbehrt, entbehrte, hat entbehrt",
+     "use": "recognise"
+    },
+    {
+     "de": "entgehen + Dat.",
+     "en": "to escape, to go unnoticed by; to avoid",
+     "pos": "verb",
+     "ex": "Dem Journalisten entging kein einziges Detail.",
+     "ex_en": "Not a single detail escaped the journalist.",
+     "forms": "entgeht, entging, ist entgangen",
+     "use": "produce"
+    },
+    {
+     "de": "entnehmen + Dat.",
+     "en": "to gather, to infer from a text; to take from",
+     "pos": "verb",
+     "ex": "Dem Schreiben ist zu entnehmen, dass der Termin verschoben wird.",
+     "ex_en": "It can be gathered from the letter that the appointment is being postponed.",
+     "forms": "entnimmt, entnahm, hat entnommen",
+     "use": "produce"
+    },
+    {
+     "de": "zerstreuen",
+     "en": "to dispel doubts; to scatter",
+     "pos": "verb",
+     "ex": "Die Ärztin konnte die Bedenken der Eltern zerstreuen.",
+     "ex_en": "The doctor was able to dispel the parents' concerns.",
+     "forms": "zerstreut, zerstreute, hat zerstreut",
+     "use": "recognise"
+    },
+    {
+     "de": "sich zerschlagen",
+     "en": "to come to nothing, to fall through (of hopes or plans)",
+     "pos": "verb",
+     "ex": "Die Hoffnung auf eine schnelle Einigung hat sich zerschlagen.",
+     "ex_en": "The hope of a quick agreement has come to nothing.",
+     "forms": "zerschlägt sich, zerschlug sich, hat sich zerschlagen",
+     "use": "recognise"
+    },
+    {
+     "de": "missachten",
+     "en": "to disregard, to ignore a rule",
+     "pos": "verb",
+     "ex": "Der Fahrer hatte die rote Ampel missachtet.",
+     "ex_en": "The driver had disregarded the red light.",
+     "forms": "missachtet, missachtete, hat missachtet",
+     "use": "produce"
+    },
+    {
+     "de": "misslingen",
+     "en": "to fail, to go wrong (of an attempt; the attempt is the subject)",
+     "pos": "verb",
+     "ex": "Der Versuch, den Streit zu schlichten, ist misslungen.",
+     "ex_en": "The attempt to settle the dispute failed.",
+     "forms": "misslingt, misslang, ist misslungen",
+     "use": "produce"
+    },
+    {
+     "de": "begünstigen",
+     "en": "to favour, to make more likely",
+     "pos": "verb",
+     "ex": "Feuchte Wände begünstigen die Bildung von Schimmel.",
+     "ex_en": "Damp walls make the growth of mould more likely.",
+     "forms": "begünstigt, begünstigte, hat begünstigt",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-verben-ver",
+   "title": "Verben mit ver-",
+   "title_en": "Verbs with ver-",
+   "words": [
+    {
+     "de": "verankern",
+     "en": "to anchor, to embed firmly in law or in society",
+     "pos": "verb",
+     "ex": "Das Recht auf Bildung ist in der Verfassung verankert.",
+     "ex_en": "The right to education is embedded in the constitution.",
+     "forms": "verankert, verankerte, hat verankert",
+     "use": "produce"
+    },
+    {
+     "de": "verblassen",
+     "en": "to fade (of colours, memories, fame)",
+     "pos": "verb",
+     "ex": "Mit den Jahren verblassen auch die schönsten Erinnerungen.",
+     "ex_en": "Even the most beautiful memories fade over the years.",
+     "forms": "verblasst, verblasste, ist verblasst",
+     "use": "recognise"
+    },
+    {
+     "de": "verdrehen",
+     "en": "to twist the facts or a limb",
+     "pos": "verb",
+     "ex": "Der Politiker warf der Presse vor, seine Worte zu verdrehen.",
+     "ex_en": "The politician accused the press of twisting his words.",
+     "forms": "verdreht, verdrehte, hat verdreht",
+     "use": "produce"
+    },
+    {
+     "de": "vereinen",
+     "en": "to unite, to combine in one",
+     "pos": "verb",
+     "ex": "Der Roman vereint Spannung und historische Genauigkeit.",
+     "ex_en": "The novel combines suspense and historical accuracy.",
+     "forms": "vereint, vereinte, hat vereint",
+     "use": "produce"
+    },
+    {
+     "de": "verfälschen",
+     "en": "to distort, to falsify",
+     "pos": "verb",
+     "ex": "Fehlende Daten können das Ergebnis der Studie verfälschen.",
+     "ex_en": "Missing data can distort the result of the study.",
+     "forms": "verfälscht, verfälschte, hat verfälscht",
+     "use": "produce"
+    },
+    {
+     "de": "sich verfestigen",
+     "en": "to become entrenched, to harden",
+     "pos": "verb",
+     "ex": "In vielen Köpfen hat sich dieses Vorurteil längst verfestigt.",
+     "ex_en": "In many minds this prejudice became entrenched long ago.",
+     "forms": "verfestigt sich, verfestigte sich, hat sich verfestigt",
+     "use": "recognise"
+    },
+    {
+     "de": "verinnerlichen",
+     "en": "to internalise, to take fully on board",
+     "pos": "verb",
+     "ex": "Die Spieler haben das neue System noch nicht verinnerlicht.",
+     "ex_en": "The players have not yet taken the new system fully on board.",
+     "forms": "verinnerlicht, verinnerlichte, hat verinnerlicht",
+     "use": "produce"
+    },
+    {
+     "de": "verkraften",
+     "en": "to cope with something hard emotionally or financially",
+     "pos": "verb",
+     "ex": "Das Kind hat die Trennung der Eltern nur schwer verkraftet.",
+     "ex_en": "The child found it very hard to cope with the parents' separation.",
+     "forms": "verkraftet, verkraftete, hat verkraftet",
+     "use": "produce"
+    },
+    {
+     "de": "verleihen + Dat.",
+     "en": "to award; to lend a quality to",
+     "pos": "verb",
+     "ex": "Die Universität verlieh der Forscherin einen Ehrendoktor.",
+     "ex_en": "The university awarded the researcher an honorary doctorate.",
+     "forms": "verleiht, verlieh, hat verliehen",
+     "use": "produce"
+    },
+    {
+     "de": "verschweigen",
+     "en": "to keep quiet about, to withhold deliberately",
+     "pos": "verb",
+     "ex": "Der Verkäufer hatte den Unfallschaden verschwiegen.",
+     "ex_en": "The seller had kept quiet about the accident damage.",
+     "forms": "verschweigt, verschwieg, hat verschwiegen",
+     "use": "produce"
+    },
+    {
+     "de": "versiegen",
+     "en": "to dry up (of a spring, money or conversation)",
+     "pos": "verb",
+     "ex": "Plötzlich versiegten die Einnahmen aus dem Tourismus.",
+     "ex_en": "Suddenly the income from tourism dried up.",
+     "forms": "versiegt, versiegte, ist versiegt",
+     "use": "recognise"
+    },
+    {
+     "de": "verkümmern",
+     "en": "to waste away, to wither from lack of use",
+     "pos": "verb",
+     "ex": "Ohne Übung verkümmern solche Fähigkeiten rasch.",
+     "ex_en": "Without practice such abilities quickly waste away.",
+     "forms": "verkümmert, verkümmerte, ist verkümmert",
+     "use": "recognise"
+    },
+    {
+     "de": "verwässern",
+     "en": "to water down a law or plan",
+     "pos": "verb",
+     "ex": "Die Lobby hat den Gesetzentwurf stark verwässert.",
+     "ex_en": "The lobby has greatly watered down the bill.",
+     "forms": "verwässert, verwässerte, hat verwässert",
+     "use": "recognise"
+    },
+    {
+     "de": "verharren",
+     "en": "to remain, to persist in a position (formal)",
+     "pos": "verb",
+     "ex": "Die Inflation verharrt seit Monaten auf hohem Niveau.",
+     "ex_en": "Inflation has remained at a high level for months.",
+     "forms": "verharrt, verharrte, hat verharrt",
+     "use": "recognise"
+    },
+    {
+     "de": "verwehren + Dat.",
+     "en": "to deny access or a right to",
+     "pos": "verb",
+     "ex": "Den Journalisten wurde der Zutritt zum Gelände verwehrt.",
+     "ex_en": "The journalists were denied access to the site.",
+     "forms": "verwehrt, verwehrte, hat verwehrt",
+     "use": "recognise"
+    },
+    {
+     "de": "verleugnen",
+     "en": "to deny, to refuse to acknowledge (one's origins, a person)",
+     "pos": "verb",
+     "ex": "Sie hat ihre Herkunft nie verleugnet.",
+     "ex_en": "She has never denied her origins.",
+     "forms": "verleugnet, verleugnete, hat verleugnet",
+     "use": "recognise"
+    },
+    {
+     "de": "verspielen",
+     "en": "to throw away a chance or trust; to gamble away",
+     "pos": "verb",
+     "ex": "Mit dieser Lüge hat er das letzte Vertrauen verspielt.",
+     "ex_en": "With this lie he has thrown away the last of the trust.",
+     "forms": "verspielt, verspielte, hat verspielt",
+     "use": "recognise"
+    },
+    {
+     "de": "verzeichnen",
+     "en": "to record, to register a rise or a loss",
+     "pos": "verb",
+     "ex": "Die Stadt verzeichnet einen Anstieg der Übernachtungen.",
+     "ex_en": "The city is recording a rise in overnight stays.",
+     "forms": "verzeichnet, verzeichnete, hat verzeichnet",
+     "use": "produce"
+    },
+    {
+     "de": "verflechten",
+     "en": "to intertwine, to interweave",
+     "pos": "verb",
+     "ex": "Die beiden Handlungsstränge sind eng miteinander verflochten.",
+     "ex_en": "The two plot lines are closely intertwined.",
+     "forms": "verflicht, verflocht, hat verflochten",
+     "use": "recognise"
+    },
+    {
+     "de": "verebben",
+     "en": "to ebb away, to subside gradually",
+     "pos": "verb",
+     "ex": "Nach einigen Wochen verebbte die Protestwelle.",
+     "ex_en": "After a few weeks the wave of protest subsided.",
+     "forms": "verebbt, verebbte, ist verebbt",
+     "use": "recognise"
+    },
+    {
+     "de": "verdichten",
+     "en": "to condense; to increase in density (of evidence)",
+     "pos": "verb",
+     "ex": "Die Hinweise auf einen Betrug haben sich verdichtet.",
+     "ex_en": "The indications of fraud have increased.",
+     "forms": "verdichtet, verdichtete, hat verdichtet",
+     "use": "recognise"
+    },
+    {
+     "de": "vergeuden",
+     "en": "to squander, to waste time or money",
+     "pos": "verb",
+     "ex": "Mit solchen Sitzungen vergeudet man nur wertvolle Zeit.",
+     "ex_en": "With meetings like that you only squander valuable time.",
+     "forms": "vergeudet, vergeudete, hat vergeudet",
+     "use": "recognise"
+    },
+    {
+     "de": "verschmelzen",
+     "en": "to merge, to fuse",
+     "pos": "verb",
+     "ex": "In seiner Musik verschmelzen Jazz und Volkslied.",
+     "ex_en": "In his music jazz and folk song merge.",
+     "forms": "verschmilzt, verschmolz, ist verschmolzen",
+     "use": "recognise"
+    },
+    {
+     "de": "vereinfachen",
+     "en": "to make less complicated",
+     "pos": "verb",
+     "ex": "Die neue App vereinfacht die Anmeldung erheblich.",
+     "ex_en": "The new app makes registration considerably less complicated.",
+     "forms": "vereinfacht, vereinfachte, hat vereinfacht",
+     "use": "produce"
+    },
+    {
+     "de": "sich verstricken in + Akk.",
+     "en": "to get entangled in",
+     "pos": "verb",
+     "ex": "Der Zeuge verstrickte sich immer mehr in Widersprüche.",
+     "ex_en": "The witness got more and more entangled in contradictions.",
+     "forms": "verstrickt sich, verstrickte sich, hat sich verstrickt",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-verben-diverse",
+   "title": "Weitere Verben und Fremdwörter",
+   "title_en": "More verbs and loanword verbs",
+   "words": [
+    {
+     "de": "überbrücken",
+     "en": "to bridge a gap, to tide over (inseparable)",
+     "pos": "verb",
+     "ex": "Mit einem Kredit will die Firma die schwierigen Monate überbrücken.",
+     "ex_en": "The firm wants to tide itself over the difficult months with a loan.",
+     "forms": "überbrückt, überbrückte, hat überbrückt",
+     "use": "produce"
+    },
+    {
+     "de": "überblicken",
+     "en": "to have an overview of, to survey (inseparable)",
+     "pos": "verb",
+     "ex": "Die Folgen des Beschlusses lassen sich noch nicht überblicken.",
+     "ex_en": "The consequences of the decision cannot yet be fully seen.",
+     "forms": "überblickt, überblickte, hat überblickt",
+     "use": "produce"
+    },
+    {
+     "de": "überdenken",
+     "en": "to think over again, to reconsider (inseparable)",
+     "pos": "verb",
+     "ex": "Angesichts der neuen Zahlen sollte man den Plan überdenken.",
+     "ex_en": "In view of the new figures the plan should be reconsidered.",
+     "forms": "überdenkt, überdachte, hat überdacht",
+     "use": "produce"
+    },
+    {
+     "de": "überwiegen",
+     "en": "to predominate, to outweigh (inseparable)",
+     "pos": "verb",
+     "ex": "Am Ende überwiegen die Vorteile des neuen Modells.",
+     "ex_en": "In the end the advantages of the new model outweigh the rest.",
+     "forms": "überwiegt, überwog, hat überwogen",
+     "use": "produce"
+    },
+    {
+     "de": "überlassen + Dat.",
+     "en": "to leave something to someone, to let them decide (inseparable)",
+     "pos": "verb",
+     "ex": "Die Wahl des Themas überlässt der Professor den Studierenden.",
+     "ex_en": "The professor leaves the choice of topic to the students.",
+     "forms": "überlässt, überließ, hat überlassen",
+     "use": "produce"
+    },
+    {
+     "de": "überschreiten",
+     "en": "to exceed, to cross a limit (inseparable)",
+     "pos": "verb",
+     "ex": "Die Kosten haben das Budget deutlich überschritten.",
+     "ex_en": "The costs have clearly exceeded the budget.",
+     "forms": "überschreitet, überschritt, hat überschritten",
+     "use": "produce"
+    },
+    {
+     "de": "übergehen",
+     "en": "to ignore someone, to pass over (inseparable)",
+     "pos": "verb",
+     "ex": "Bei der Beförderung wurde die erfahrene Kollegin übergangen.",
+     "ex_en": "The experienced colleague was passed over for promotion.",
+     "forms": "übergeht, überging, hat übergangen",
+     "use": "produce"
+    },
+    {
+     "de": "zuvorkommen + Dat.",
+     "en": "to beat someone to it, to pre-empt (separable)",
+     "pos": "verb",
+     "ex": "Die Konkurrenz ist dem Unternehmen mit ihrem Produkt zuvorgekommen.",
+     "ex_en": "The competition beat the company to it with its product.",
+     "forms": "kommt zuvor, kam zuvor, ist zuvorgekommen",
+     "use": "recognise"
+    },
+    {
+     "de": "zunichtemachen",
+     "en": "to wreck, to destroy hopes or work (separable)",
+     "pos": "verb",
+     "ex": "Der Brand machte die Arbeit vieler Jahre zunichte.",
+     "ex_en": "The fire destroyed the work of many years.",
+     "forms": "macht zunichte, machte zunichte, hat zunichtegemacht",
+     "use": "recognise"
+    },
+    {
+     "de": "wettmachen",
+     "en": "to make up for (separable)",
+     "pos": "verb",
+     "ex": "Was ihm an Erfahrung fehlt, macht er durch Fleiß wett.",
+     "ex_en": "What he lacks in experience he makes up for with hard work.",
+     "forms": "macht wett, machte wett, hat wettgemacht",
+     "use": "recognise"
+    },
+    {
+     "de": "bloßstellen",
+     "en": "to show up, to humiliate publicly (separable)",
+     "pos": "verb",
+     "ex": "Der Lehrer stellte den Schüler vor der ganzen Klasse bloß.",
+     "ex_en": "The teacher humiliated the pupil in front of the whole class.",
+     "forms": "stellt bloß, stellte bloß, hat bloßgestellt",
+     "use": "recognise"
+    },
+    {
+     "de": "gutheißen",
+     "en": "to approve of, to condone (separable)",
+     "pos": "verb",
+     "ex": "Solche Methoden kann man nicht gutheißen.",
+     "ex_en": "Such methods cannot be condoned.",
+     "forms": "heißt gut, hieß gut, hat gutgeheißen",
+     "use": "recognise"
+    },
+    {
+     "de": "schönreden",
+     "en": "to talk up, to make something sound better than it is (separable)",
+     "pos": "verb",
+     "ex": "Es bringt nichts, die Zahlen schönzureden.",
+     "ex_en": "There's no point in making the figures sound better than they are.",
+     "forms": "redet schön, redete schön, hat schöngeredet",
+     "use": "recognise"
+    },
+    {
+     "de": "totschweigen",
+     "en": "to hush up, to refuse to talk about at all (separable)",
+     "pos": "verb",
+     "ex": "Das Thema wurde in der Familie jahrzehntelang totgeschwiegen.",
+     "ex_en": "The subject was hushed up in the family for decades.",
+     "forms": "schweigt tot, schwieg tot, hat totgeschwiegen",
+     "use": "recognise"
+    },
+    {
+     "de": "fehlschlagen",
+     "en": "to fail, to go wrong (of an attempt) (separable)",
+     "pos": "verb",
+     "ex": "Alle Versuche, das Gerät zu reparieren, schlugen fehl.",
+     "ex_en": "All attempts to repair the device failed.",
+     "forms": "schlägt fehl, schlug fehl, ist fehlgeschlagen",
+     "use": "produce"
+    },
+    {
+     "de": "zurückschrecken vor + Dat.",
+     "en": "to shy away from, to recoil from (separable)",
+     "pos": "verb",
+     "ex": "Die Bande schreckte auch vor Gewalt nicht zurück.",
+     "ex_en": "The gang did not shy away from violence either.",
+     "forms": "schreckt zurück, schreckte zurück, ist zurückgeschreckt",
+     "use": "produce"
+    },
+    {
+     "de": "kaschieren",
+     "en": "to conceal a flaw, to disguise",
+     "pos": "verb",
+     "ex": "Mit vielen Fachwörtern kaschiert er seine Unsicherheit.",
+     "ex_en": "He conceals his uncertainty with lots of technical terms.",
+     "forms": "kaschiert, kaschierte, hat kaschiert",
+     "use": "recognise"
+    },
+    {
+     "de": "tangieren",
+     "en": "to affect, to touch on (formal)",
+     "pos": "verb",
+     "ex": "Die neue Regelung tangiert kleine Betriebe kaum.",
+     "ex_en": "The new regulation hardly affects small businesses.",
+     "forms": "tangiert, tangierte, hat tangiert",
+     "use": "recognise"
+    },
+    {
+     "de": "implizieren",
+     "en": "to imply, to entail",
+     "pos": "verb",
+     "ex": "Diese Formulierung impliziert, dass er von dem Plan wusste.",
+     "ex_en": "This wording implies that he knew about the plan.",
+     "forms": "impliziert, implizierte, hat impliziert",
+     "use": "produce"
+    },
+    {
+     "de": "konstatieren",
+     "en": "to state, to note as a fact (formal)",
+     "pos": "verb",
+     "ex": "Die Autoren konstatieren einen deutlichen Wandel im Leseverhalten.",
+     "ex_en": "The authors note a clear change in reading habits.",
+     "forms": "konstatiert, konstatierte, hat konstatiert",
+     "use": "recognise"
+    },
+    {
+     "de": "sensibilisieren",
+     "en": "to sensitise, to raise awareness in",
+     "pos": "verb",
+     "ex": "Die Kampagne soll Jugendliche für die Gefahren im Netz sensibilisieren.",
+     "ex_en": "The campaign is meant to sensitise young people to the dangers online.",
+     "forms": "sensibilisiert, sensibilisierte, hat sensibilisiert",
+     "use": "produce"
+    },
+    {
+     "de": "tabuisieren",
+     "en": "to make taboo",
+     "pos": "verb",
+     "ex": "Lange Zeit wurden psychische Erkrankungen tabuisiert.",
+     "ex_en": "For a long time mental illness was treated as taboo.",
+     "forms": "tabuisiert, tabuisierte, hat tabuisiert",
+     "use": "recognise"
+    },
+    {
+     "de": "überspringen",
+     "en": "to skip, to leave out (inseparable)",
+     "pos": "verb",
+     "ex": "Das erste Kapitel kann man ruhig überspringen.",
+     "ex_en": "You can safely skip the first chapter.",
+     "forms": "überspringt, übersprang, hat übersprungen",
+     "use": "produce"
+    },
+    {
+     "de": "zurückstecken",
+     "en": "to scale back one's demands, to settle for less (separable)",
+     "pos": "verb",
+     "ex": "Für die Familie musste sie beruflich oft zurückstecken.",
+     "ex_en": "For the sake of the family she often had to scale back her career ambitions.",
+     "forms": "steckt zurück, steckte zurück, hat zurückgesteckt",
+     "use": "recognise"
+    },
+    {
+     "de": "appellieren an + Akk.",
+     "en": "to appeal to, to call on",
+     "pos": "verb",
+     "ex": "Der Präsident appellierte an die Vernunft der Bevölkerung.",
+     "ex_en": "The president appealed to the population's good sense.",
+     "forms": "appelliert, appellierte, hat appelliert",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-adj-bewertung",
+   "title": "Adjektive: Bedeutung und Bewertung",
+   "title_en": "Adjectives: importance and evaluation",
+   "words": [
+    {
+     "de": "bedeutsam",
+     "en": "significant, full of meaning",
+     "pos": "adj",
+     "ex": "Die Entdeckung ist für die Medizin äußerst bedeutsam.",
+     "ex_en": "The discovery is extremely significant for medicine.",
+     "use": "produce"
+    },
+    {
+     "de": "belanglos",
+     "en": "trivial, of no consequence",
+     "pos": "adj",
+     "ex": "Das Gespräch drehte sich nur um belanglose Dinge.",
+     "ex_en": "The conversation revolved only around trivial things.",
+     "use": "recognise"
+    },
+    {
+     "de": "unerheblich",
+     "en": "insignificant, not relevant to the matter",
+     "pos": "adj",
+     "ex": "Die Abweichung ist für das Ergebnis unerheblich.",
+     "ex_en": "The deviation is insignificant for the result.",
+     "use": "recognise"
+    },
+    {
+     "de": "nebensächlich",
+     "en": "secondary, of minor importance",
+     "pos": "adj",
+     "ex": "Der Preis ist in diesem Fall nebensächlich.",
+     "ex_en": "The price is of minor importance in this case.",
+     "use": "produce"
+    },
+    {
+     "de": "unumgänglich",
+     "en": "unavoidable, which cannot be got round",
+     "pos": "adj",
+     "ex": "Eine Erhöhung der Gebühren ist wohl unumgänglich.",
+     "ex_en": "An increase in fees is probably unavoidable.",
+     "use": "recognise"
+    },
+    {
+     "de": "unabdingbar",
+     "en": "indispensable, not open to negotiation",
+     "pos": "adj",
+     "ex": "Für diese Stelle sind Englischkenntnisse unabdingbar.",
+     "ex_en": "Knowledge of English is indispensable for this post.",
+     "use": "recognise"
+    },
+    {
+     "de": "unerlässlich",
+     "en": "essential, absolutely necessary",
+     "pos": "adj",
+     "ex": "Regelmäßige Kontrollen sind hier unerlässlich.",
+     "ex_en": "Regular checks are essential here.",
+     "use": "produce"
+    },
+    {
+     "de": "zwingend",
+     "en": "compelling; mandatory",
+     "pos": "adj",
+     "ex": "Das ist nicht zwingend notwendig, aber sinnvoll.",
+     "ex_en": "That isn't strictly necessary, but it makes sense.",
+     "use": "produce"
+    },
+    {
+     "de": "naheliegend",
+     "en": "obvious, the first thing one would think of",
+     "pos": "adj",
+     "ex": "Die naheliegende Lösung ist nicht immer die beste.",
+     "ex_en": "The obvious solution is not always the best one.",
+     "use": "produce"
+    },
+    {
+     "de": "einleuchtend",
+     "en": "clear and convincing, making immediate sense",
+     "pos": "adj",
+     "ex": "Ihre Erklärung klingt durchaus einleuchtend.",
+     "ex_en": "Her explanation sounds quite convincing.",
+     "use": "recognise"
+    },
+    {
+     "de": "haltlos",
+     "en": "unfounded, without any basis (of claims)",
+     "pos": "adj",
+     "ex": "Die Anschuldigungen erwiesen sich als völlig haltlos.",
+     "ex_en": "The accusations proved to be completely unfounded.",
+     "use": "recognise"
+    },
+    {
+     "de": "strittig",
+     "en": "in dispute, contested",
+     "pos": "adj",
+     "ex": "Strittig ist vor allem die Frage der Finanzierung.",
+     "ex_en": "What is in dispute above all is the question of funding.",
+     "use": "recognise"
+    },
+    {
+     "de": "heikel",
+     "en": "delicate, awkward to deal with",
+     "pos": "adj",
+     "ex": "Das ist ein heikles Thema, über das niemand gern spricht.",
+     "ex_en": "That is a delicate topic that nobody likes talking about.",
+     "use": "produce"
+    },
+    {
+     "de": "brisant",
+     "en": "explosive, politically highly sensitive",
+     "pos": "adj",
+     "ex": "Der Bericht enthält brisante Informationen über den Konzern.",
+     "ex_en": "The report contains explosive information about the corporation.",
+     "use": "recognise"
+    },
+    {
+     "de": "oberflächlich",
+     "en": "superficial, shallow",
+     "pos": "adj",
+     "ex": "Der Artikel behandelt das Problem nur oberflächlich.",
+     "ex_en": "The article deals with the problem only superficially.",
+     "use": "produce"
+    },
+    {
+     "de": "weitreichend",
+     "en": "far-reaching in scope, with broad consequences",
+     "pos": "adj",
+     "ex": "Die Entscheidung hat weitreichende Folgen.",
+     "ex_en": "The decision has far-reaching consequences.",
+     "use": "produce"
+    },
+    {
+     "de": "umfassend",
+     "en": "comprehensive, covering everything",
+     "pos": "adj",
+     "ex": "Die Kommission legte einen umfassenden Bericht vor.",
+     "ex_en": "The commission presented a comprehensive report.",
+     "use": "produce"
+    },
+    {
+     "de": "aufschlussreich",
+     "en": "revealing, informative",
+     "pos": "adj",
+     "ex": "Das Interview mit der Autorin war sehr aufschlussreich.",
+     "ex_en": "The interview with the author was very revealing.",
+     "use": "produce"
+    },
+    {
+     "de": "richtungsweisend",
+     "en": "setting the direction, pioneering (of a decision or ruling)",
+     "pos": "adj",
+     "ex": "Das Urteil gilt als richtungsweisend für ähnliche Fälle.",
+     "ex_en": "The ruling is regarded as setting the direction for similar cases.",
+     "use": "recognise"
+    },
+    {
+     "de": "herkömmlich",
+     "en": "conventional, traditional",
+     "pos": "adj",
+     "ex": "Der neue Motor verbraucht weniger als herkömmliche Modelle.",
+     "ex_en": "The new engine uses less than conventional models.",
+     "use": "produce"
+    },
+    {
+     "de": "althergebracht",
+     "en": "time-honoured, handed down long ago",
+     "pos": "adj",
+     "ex": "In dem Dorf hält man an althergebrachten Bräuchen fest.",
+     "ex_en": "In the village people cling to time-honoured customs.",
+     "use": "recognise"
+    },
+    {
+     "de": "kontrovers",
+     "en": "controversial",
+     "pos": "adj",
+     "ex": "Das Buch wurde in den Medien kontrovers diskutiert.",
+     "ex_en": "The book was the subject of controversial debate in the media.",
+     "use": "produce"
+    },
+    {
+     "de": "voreilig",
+     "en": "hasty, rash, too soon",
+     "pos": "adj",
+     "ex": "Man sollte keine voreiligen Schlüsse ziehen.",
+     "ex_en": "One shouldn't jump to hasty conclusions.",
+     "use": "produce"
+    },
+    {
+     "de": "leichtfertig",
+     "en": "reckless, thoughtless about consequences",
+     "pos": "adj",
+     "ex": "Mit persönlichen Daten darf man nicht leichtfertig umgehen.",
+     "ex_en": "One must not be careless with personal data.",
+     "use": "recognise"
+    },
+    {
+     "de": "tückisch",
+     "en": "treacherous, hiding danger",
+     "pos": "adj",
+     "ex": "Die Krankheit ist tückisch, weil sie lange keine Beschwerden macht.",
+     "ex_en": "The disease is treacherous because it causes no symptoms for a long time.",
+     "use": "recognise"
+    },
+    {
+     "de": "befremdlich",
+     "en": "odd and off-putting, disconcerting",
+     "pos": "adj",
+     "ex": "Viele fanden seinen Auftritt ziemlich befremdlich.",
+     "ex_en": "Many found his appearance rather disconcerting.",
+     "use": "recognise"
+    },
+    {
+     "de": "bedenklich",
+     "en": "worrying, giving cause for doubt",
+     "pos": "adj",
+     "ex": "Die Entwicklung der Preise ist äußerst bedenklich.",
+     "ex_en": "The development of prices is extremely worrying.",
+     "use": "produce"
+    },
+    {
+     "de": "ernüchternd",
+     "en": "sobering, disillusioning",
+     "pos": "adj",
+     "ex": "Die Bilanz des ersten Jahres ist ernüchternd.",
+     "ex_en": "The results of the first year are sobering.",
+     "use": "recognise"
+    },
+    {
+     "de": "bemerkenswert",
+     "en": "remarkable, worthy of note",
+     "pos": "adj",
+     "ex": "Sie hat eine bemerkenswerte Karriere gemacht.",
+     "ex_en": "She has had a remarkable career.",
+     "use": "produce"
+    },
+    {
+     "de": "beachtlich",
+     "en": "considerable, impressive in size or quality",
+     "pos": "adj",
+     "ex": "Das Team erreichte in kurzer Zeit beachtliche Erfolge.",
+     "ex_en": "The team achieved considerable success in a short time.",
+     "use": "produce"
+    },
+    {
+     "de": "verblüffend",
+     "en": "astonishing, baffling",
+     "pos": "adj",
+     "ex": "Die Ähnlichkeit der beiden Fälle ist verblüffend.",
+     "ex_en": "The similarity of the two cases is astonishing.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-adj-mass",
+   "title": "Adjektive: Art und Ausmaß",
+   "title_en": "Adjectives: kind and extent",
+   "words": [
+    {
+     "de": "unüberschaubar",
+     "en": "impossible to take in, too vast to keep track of",
+     "pos": "adj",
+     "ex": "Die Zahl der Angebote ist inzwischen unüberschaubar.",
+     "ex_en": "The number of offers has by now grown too vast to keep track of.",
+     "use": "recognise"
+    },
+    {
+     "de": "überschaubar",
+     "en": "manageable, small enough to keep track of",
+     "pos": "adj",
+     "ex": "Das Risiko ist für die Anleger überschaubar.",
+     "ex_en": "The risk is manageable for the investors.",
+     "use": "produce"
+    },
+    {
+     "de": "undurchschaubar",
+     "en": "impenetrable, impossible to see through",
+     "pos": "adj",
+     "ex": "Das Tarifsystem ist für Kunden undurchschaubar.",
+     "ex_en": "The tariff system is impenetrable for customers.",
+     "use": "recognise"
+    },
+    {
+     "de": "unmissverständlich",
+     "en": "unequivocal, leaving no room for doubt",
+     "pos": "adj",
+     "ex": "Die Chefin machte ihre Haltung unmissverständlich klar.",
+     "ex_en": "The boss made her position unequivocally clear.",
+     "use": "recognise"
+    },
+    {
+     "de": "ausdrücklich",
+     "en": "explicit, express",
+     "pos": "adj",
+     "ex": "Die Patientin hat ihre ausdrückliche Zustimmung gegeben.",
+     "ex_en": "The patient gave her explicit consent.",
+     "use": "produce"
+    },
+    {
+     "de": "nüchtern",
+     "en": "sober; matter-of-fact, unemotional",
+     "pos": "adj",
+     "ex": "Die Reporterin schildert die Ereignisse ganz nüchtern.",
+     "ex_en": "The reporter describes the events in a completely matter-of-fact way.",
+     "use": "produce"
+    },
+    {
+     "de": "flüchtig",
+     "en": "fleeting, cursory; on the run",
+     "pos": "adj",
+     "ex": "Beim flüchtigen Lesen fällt der Fehler nicht auf.",
+     "ex_en": "With a cursory reading the error goes unnoticed.",
+     "use": "recognise"
+    },
+    {
+     "de": "beständig",
+     "en": "constant, steady over time; resistant",
+     "pos": "adj",
+     "ex": "Das Wetter bleibt in den nächsten Tagen beständig.",
+     "ex_en": "The weather will remain settled in the next few days.",
+     "use": "produce"
+    },
+    {
+     "de": "anhaltend",
+     "en": "continuing, persistent",
+     "pos": "adj",
+     "ex": "Wegen der anhaltenden Dürre sind die Preise gestiegen.",
+     "ex_en": "Because of the continuing drought prices have risen.",
+     "use": "produce"
+    },
+    {
+     "de": "schleichend",
+     "en": "gradual and hardly noticed, creeping",
+     "pos": "adj",
+     "ex": "Es handelt sich um einen schleichenden Prozess.",
+     "ex_en": "It is a creeping process.",
+     "use": "recognise"
+    },
+    {
+     "de": "abrupt",
+     "en": "abrupt",
+     "pos": "adj",
+     "ex": "Das Gespräch endete ziemlich abrupt.",
+     "ex_en": "The conversation ended rather abruptly.",
+     "use": "produce"
+    },
+    {
+     "de": "schlagartig",
+     "en": "all of a sudden, at a stroke",
+     "pos": "adj",
+     "ex": "Mit dem Video änderte sich sein Leben schlagartig.",
+     "ex_en": "With the video his life changed all of a sudden.",
+     "use": "recognise"
+    },
+    {
+     "de": "planmäßig",
+     "en": "as scheduled, according to plan",
+     "pos": "adj",
+     "ex": "Der Bau verläuft bisher planmäßig.",
+     "ex_en": "Construction is so far going according to plan.",
+     "use": "produce"
+    },
+    {
+     "de": "willkürlich",
+     "en": "arbitrary, without rule or reason",
+     "pos": "adj",
+     "ex": "Die Auswahl der Kandidaten wirkt völlig willkürlich.",
+     "ex_en": "The selection of the candidates seems completely arbitrary.",
+     "use": "produce"
+    },
+    {
+     "de": "beliebig",
+     "en": "any at all, whichever one likes",
+     "pos": "adj",
+     "ex": "Das Muster lässt sich beliebig oft wiederholen.",
+     "ex_en": "The pattern can be repeated as often as one likes.",
+     "use": "produce"
+    },
+    {
+     "de": "beiläufig",
+     "en": "casual, in passing",
+     "pos": "adj",
+     "ex": "Sie erwähnte die Kündigung nur beiläufig.",
+     "ex_en": "She mentioned the resignation only in passing.",
+     "use": "recognise"
+    },
+    {
+     "de": "vordergründig",
+     "en": "on the surface, superficially apparent",
+     "pos": "adj",
+     "ex": "Vordergründig geht es um Geld, in Wahrheit um Macht.",
+     "ex_en": "On the surface it is about money, but in truth it is about power.",
+     "use": "recognise"
+    },
+    {
+     "de": "hintergründig",
+     "en": "subtle, with a hidden deeper meaning",
+     "pos": "adj",
+     "ex": "Der Autor ist bekannt für seinen hintergründigen Humor.",
+     "ex_en": "The author is known for his subtle humour.",
+     "use": "recognise"
+    },
+    {
+     "de": "offenkundig",
+     "en": "manifest, plain for all to see",
+     "pos": "adj",
+     "ex": "Der Widerspruch zwischen beiden Aussagen ist offenkundig.",
+     "ex_en": "The contradiction between the two statements is plain for all to see.",
+     "use": "recognise"
+    },
+    {
+     "de": "augenscheinlich",
+     "en": "apparent, evident at first sight",
+     "pos": "adj",
+     "ex": "Der Fahrer hatte augenscheinlich die Kontrolle verloren.",
+     "ex_en": "The driver had evidently lost control.",
+     "use": "recognise"
+    },
+    {
+     "de": "faktisch",
+     "en": "in actual fact, de facto",
+     "pos": "adj",
+     "ex": "Das Gesetz ist faktisch nicht mehr in Kraft.",
+     "ex_en": "The law is in actual fact no longer in force.",
+     "use": "recognise"
+    },
+    {
+     "de": "immens",
+     "en": "immense",
+     "pos": "adj",
+     "ex": "Der Schaden ist immens.",
+     "ex_en": "The damage is immense.",
+     "use": "produce"
+    },
+    {
+     "de": "nennenswert",
+     "en": "worth mentioning, appreciable (mostly negated)",
+     "pos": "adj",
+     "ex": "Bisher gab es keine nennenswerten Probleme.",
+     "ex_en": "So far there have been no problems worth mentioning.",
+     "use": "produce"
+    },
+    {
+     "de": "marginal",
+     "en": "marginal",
+     "pos": "adj",
+     "ex": "Die Unterschiede zwischen den Modellen sind nur marginal.",
+     "ex_en": "The differences between the models are only marginal.",
+     "use": "recognise"
+    },
+    {
+     "de": "spärlich",
+     "en": "sparse, scanty",
+     "pos": "adj",
+     "ex": "Über sein Leben sind nur spärliche Informationen erhalten.",
+     "ex_en": "Only sparse information about his life has survived.",
+     "use": "recognise"
+    },
+    {
+     "de": "dürftig",
+     "en": "meagre, poor in quality or amount",
+     "pos": "adj",
+     "ex": "Die Beweislage ist ausgesprochen dürftig.",
+     "ex_en": "The evidence is extremely meagre.",
+     "use": "recognise"
+    },
+    {
+     "de": "üppig",
+     "en": "lush, abundant, lavish",
+     "pos": "adj",
+     "ex": "Nach dem Regen wuchs die Vegetation üppig.",
+     "ex_en": "After the rain the vegetation grew lushly.",
+     "use": "recognise"
+    },
+    {
+     "de": "ergiebig",
+     "en": "productive, yielding a lot",
+     "pos": "adj",
+     "ex": "Die Suche im Archiv war nicht besonders ergiebig.",
+     "ex_en": "The search in the archive was not especially productive.",
+     "use": "recognise"
+    },
+    {
+     "de": "mühselig",
+     "en": "laborious, tiring and slow",
+     "pos": "adj",
+     "ex": "Die Suche nach einer Wohnung ist oft mühselig.",
+     "ex_en": "Looking for a flat is often laborious.",
+     "use": "recognise"
+    },
+    {
+     "de": "langwierig",
+     "en": "long and drawn-out, protracted",
+     "pos": "adj",
+     "ex": "Das Verfahren ist kompliziert und langwierig.",
+     "ex_en": "The procedure is complicated and protracted.",
+     "use": "recognise"
+    },
+    {
+     "de": "zeitraubend",
+     "en": "time-consuming",
+     "pos": "adj",
+     "ex": "Das manuelle Prüfen der Daten ist sehr zeitraubend.",
+     "ex_en": "Checking the data manually is very time-consuming.",
+     "use": "produce"
+    },
+    {
+     "de": "prägnant",
+     "en": "concise and striking, pithy",
+     "pos": "adj",
+     "ex": "Fassen Sie den Inhalt in zwei prägnanten Sätzen zusammen.",
+     "ex_en": "Sum up the content in two concise sentences.",
+     "use": "recognise"
+    },
+    {
+     "de": "plakativ",
+     "en": "simplistic and eye-catching, like a slogan",
+     "pos": "adj",
+     "ex": "Die Kampagne arbeitet mit plakativen Parolen.",
+     "ex_en": "The campaign works with simplistic, eye-catching slogans.",
+     "use": "recognise"
+    },
+    {
+     "de": "obsolet",
+     "en": "obsolete",
+     "pos": "adj",
+     "ex": "Durch die neue Technik wird das Verfahren obsolet.",
+     "ex_en": "The new technology makes the procedure obsolete.",
+     "use": "recognise"
+    },
+    {
+     "de": "latent",
+     "en": "latent",
+     "pos": "adj",
+     "ex": "In der Gruppe gab es eine latente Spannung.",
+     "ex_en": "There was a latent tension in the group.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-adj-haltung",
+   "title": "Adjektive: Charakter und Haltung",
+   "title_en": "Adjectives: character and attitude",
+   "words": [
+    {
+     "de": "umsichtig",
+     "en": "prudent, careful of all circumstances",
+     "pos": "adj",
+     "ex": "Durch sein umsichtiges Handeln konnte der Fahrer einen Unfall verhindern.",
+     "ex_en": "Through his prudent action the driver was able to prevent an accident.",
+     "use": "recognise"
+    },
+    {
+     "de": "reserviert",
+     "en": "reserved; booked",
+     "pos": "adj",
+     "ex": "Die Fachwelt reagierte eher reserviert auf die neue Theorie.",
+     "ex_en": "The experts' reaction to the new theory was rather reserved.",
+     "use": "produce"
+    },
+    {
+     "de": "aufgeschlossen",
+     "en": "open-minded, receptive to new things",
+     "pos": "adj",
+     "ex": "Die ältere Generation ist der Technik gegenüber oft aufgeschlossener, als man denkt.",
+     "ex_en": "The older generation is often more open-minded towards technology than you might think.",
+     "use": "produce"
+    },
+    {
+     "de": "engstirnig",
+     "en": "narrow-minded",
+     "pos": "adj",
+     "ex": "Solche engstirnigen Ansichten passen nicht mehr in unsere Zeit.",
+     "ex_en": "Such narrow-minded views no longer fit our times.",
+     "use": "produce"
+    },
+    {
+     "de": "stur",
+     "en": "pig-headed, obstinate",
+     "pos": "adj",
+     "ex": "Der alte Mann blieb stur und verkaufte sein Haus nicht.",
+     "ex_en": "The old man remained pig-headed and did not sell his house.",
+     "use": "produce"
+    },
+    {
+     "de": "beharrlich",
+     "en": "persistent, patiently refusing to give up (positive)",
+     "pos": "adj",
+     "ex": "Durch beharrliche Arbeit erreichte sie schließlich ihr Ziel.",
+     "ex_en": "Through persistent work she finally reached her goal.",
+     "use": "produce"
+    },
+    {
+     "de": "hartnäckig",
+     "en": "stubbornly persistent, hard to get rid of",
+     "pos": "adj",
+     "ex": "Hartnäckig hält sich das Gerücht, dass die Firma verkauft wird.",
+     "ex_en": "The rumour that the firm is being sold stubbornly persists.",
+     "use": "produce"
+    },
+    {
+     "de": "eigenwillig",
+     "en": "self-willed, unusual in one's own way",
+     "pos": "adj",
+     "ex": "Die Regisseurin ist für ihren eigenwilligen Stil bekannt.",
+     "ex_en": "The director is known for her highly individual style.",
+     "use": "recognise"
+    },
+    {
+     "de": "taktlos",
+     "en": "tactless, lacking delicacy",
+     "pos": "adj",
+     "ex": "Das war eine ziemlich taktlose Frage an die Witwe.",
+     "ex_en": "That was a rather tactless question to ask the widow.",
+     "use": "produce"
+    },
+    {
+     "de": "unverschämt",
+     "en": "outrageous, shameless, impudent",
+     "pos": "adj",
+     "ex": "Die Forderungen des Vermieters sind wirklich unverschämt.",
+     "ex_en": "The landlord's demands are really outrageous.",
+     "use": "produce"
+    },
+    {
+     "de": "dreist",
+     "en": "brazen, audacious in a bad way",
+     "pos": "adj",
+     "ex": "Die Diebe gingen besonders dreist vor.",
+     "ex_en": "The thieves acted particularly brazenly.",
+     "use": "recognise"
+    },
+    {
+     "de": "schlagfertig",
+     "en": "quick-witted, quick with a reply",
+     "pos": "adj",
+     "ex": "Auf die Frage des Journalisten antwortete sie schlagfertig.",
+     "ex_en": "She gave a quick-witted reply to the journalist's question.",
+     "use": "produce"
+    },
+    {
+     "de": "wortkarg",
+     "en": "taciturn, using few words",
+     "pos": "adj",
+     "ex": "Der sonst so wortkarge Trainer sprach diesmal lange.",
+     "ex_en": "The usually taciturn coach spoke at length this time.",
+     "use": "recognise"
+    },
+    {
+     "de": "scharfsinnig",
+     "en": "astute, sharp in analysis",
+     "pos": "adj",
+     "ex": "Der Essay enthält eine scharfsinnige Analyse der Gesellschaft.",
+     "ex_en": "The essay contains an astute analysis of society.",
+     "use": "recognise"
+    },
+    {
+     "de": "einfallsreich",
+     "en": "inventive, full of ideas",
+     "pos": "adj",
+     "ex": "Die Kinder waren beim Bauen erstaunlich einfallsreich.",
+     "ex_en": "The children were amazingly inventive at building things.",
+     "use": "produce"
+    },
+    {
+     "de": "weitsichtig",
+     "en": "far-sighted, thinking of the long term",
+     "pos": "adj",
+     "ex": "Die weitsichtige Entscheidung zahlt sich heute aus.",
+     "ex_en": "The far-sighted decision is paying off today.",
+     "use": "recognise"
+    },
+    {
+     "de": "gutgläubig",
+     "en": "too trusting, easily deceived",
+     "pos": "adj",
+     "ex": "Gutgläubige Kunden fallen immer wieder auf solche Tricks herein.",
+     "ex_en": "Overly trusting customers keep falling for such tricks.",
+     "use": "recognise"
+    },
+    {
+     "de": "argwöhnisch",
+     "en": "suspicious, distrustful (formal)",
+     "pos": "adj",
+     "ex": "Die Nachbarn beobachteten den Fremden argwöhnisch.",
+     "ex_en": "The neighbours watched the stranger with suspicion.",
+     "use": "recognise"
+    },
+    {
+     "de": "voreingenommen",
+     "en": "biased, prejudiced",
+     "pos": "adj",
+     "ex": "Der Richter galt in diesem Fall als voreingenommen.",
+     "ex_en": "The judge was regarded as biased in this case.",
+     "use": "produce"
+    },
+    {
+     "de": "unbefangen",
+     "en": "uninhibited, natural; impartial",
+     "pos": "adj",
+     "ex": "Kinder gehen meist unbefangen auf Fremde zu.",
+     "ex_en": "Children usually approach strangers in an uninhibited way.",
+     "use": "recognise"
+    },
+    {
+     "de": "überheblich",
+     "en": "arrogantly superior, conceited",
+     "pos": "adj",
+     "ex": "Sein überhebliches Auftreten kommt bei den Kollegen schlecht an.",
+     "ex_en": "His conceited manner goes down badly with his colleagues.",
+     "use": "produce"
+    },
+    {
+     "de": "herablassend",
+     "en": "condescending, patronising",
+     "pos": "adj",
+     "ex": "Der Professor sprach in einem herablassenden Ton mit den Studierenden.",
+     "ex_en": "The professor spoke to the students in a condescending tone.",
+     "use": "produce"
+    },
+    {
+     "de": "kleinlich",
+     "en": "petty, overly fussy about small matters",
+     "pos": "adj",
+     "ex": "Es wäre kleinlich, wegen zwei Euro zu streiten.",
+     "ex_en": "It would be petty to argue over two euros.",
+     "use": "recognise"
+    },
+    {
+     "de": "scheinheilig",
+     "en": "hypocritical, falsely innocent",
+     "pos": "adj",
+     "ex": "Mit scheinheiligen Fragen versuchte er, sie auszuhorchen.",
+     "ex_en": "With falsely innocent questions he tried to sound her out.",
+     "use": "recognise"
+    },
+    {
+     "de": "unbeirrt",
+     "en": "undeterred, unswerving",
+     "pos": "adj",
+     "ex": "Die Forscherin verfolgte unbeirrt ihr Ziel.",
+     "ex_en": "The researcher pursued her goal undeterred.",
+     "use": "recognise"
+    },
+    {
+     "de": "zaghaft",
+     "en": "timid, hesitant",
+     "pos": "adj",
+     "ex": "Die Wirtschaft zeigt erste zaghafte Anzeichen einer Erholung.",
+     "ex_en": "The economy is showing the first hesitant signs of recovery.",
+     "use": "recognise"
+    },
+    {
+     "de": "wankelmütig",
+     "en": "fickle, constantly changing one's mind",
+     "pos": "adj",
+     "ex": "Die wankelmütige Haltung der Regierung verunsichert die Wähler.",
+     "ex_en": "The government's fickle attitude unsettles the voters.",
+     "use": "recognise"
+    },
+    {
+     "de": "resigniert",
+     "en": "resigned",
+     "pos": "adj",
+     "ex": "„Es ändert sich ja doch nichts“, sagte die Frau resigniert.",
+     "ex_en": "\"Nothing is going to change anyway\", the woman said resignedly.",
+     "use": "recognise"
+    },
+    {
+     "de": "teilnahmslos",
+     "en": "apathetic, showing no interest",
+     "pos": "adj",
+     "ex": "Der Angeklagte verfolgte den Prozess teilnahmslos.",
+     "ex_en": "The defendant followed the trial without showing any interest.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-adverbien",
+   "title": "Adverbien: Grad, Zeit und Gewissheit",
+   "title_en": "Adverbs: degree, time and certainty",
+   "words": [
+    {
+     "de": "schier",
+     "en": "well-nigh, almost (intensifying)",
+     "pos": "adv",
+     "ex": "Die Aufgabe schien schier unlösbar.",
+     "ex_en": "The task seemed almost impossible to solve.",
+     "use": "recognise"
+    },
+    {
+     "de": "geradezu",
+     "en": "downright, virtually",
+     "pos": "adv",
+     "ex": "Das Angebot ist geradezu lächerlich niedrig.",
+     "ex_en": "The offer is downright ridiculously low.",
+     "use": "produce"
+    },
+    {
+     "de": "regelrecht",
+     "en": "really, positively (intensifying, often of something surprising)",
+     "pos": "adv",
+     "ex": "Die Leute waren regelrecht begeistert.",
+     "ex_en": "People were positively thrilled.",
+     "use": "produce"
+    },
+    {
+     "de": "nahezu",
+     "en": "almost, nearly (formal)",
+     "pos": "adv",
+     "ex": "Das Gerät funktioniert nahezu lautlos.",
+     "ex_en": "The device works almost silently.",
+     "use": "produce"
+    },
+    {
+     "de": "weitestgehend",
+     "en": "to the greatest possible extent",
+     "pos": "adv",
+     "ex": "Die Arbeiten sind weitestgehend abgeschlossen.",
+     "ex_en": "The work is completed to the greatest possible extent.",
+     "use": "recognise"
+    },
+    {
+     "de": "größtenteils",
+     "en": "for the most part, mostly",
+     "pos": "adv",
+     "ex": "Die Teilnehmer waren größtenteils Studierende.",
+     "ex_en": "The participants were for the most part students.",
+     "use": "produce"
+    },
+    {
+     "de": "vornehmlich",
+     "en": "primarily, chiefly (formal)",
+     "pos": "adv",
+     "ex": "Die Stiftung unterstützt vornehmlich junge Künstler.",
+     "ex_en": "The foundation chiefly supports young artists.",
+     "use": "recognise"
+    },
+    {
+     "de": "namentlich",
+     "en": "especially, specifically (formal); by name",
+     "pos": "adv",
+     "ex": "Viele Länder, namentlich in Asien, investieren stark in die Forschung.",
+     "ex_en": "Many countries, especially in Asia, are investing heavily in research.",
+     "use": "recognise"
+    },
+    {
+     "de": "lediglich",
+     "en": "merely, only (formal)",
+     "pos": "adv",
+     "ex": "Es handelt sich lediglich um einen kleinen Fehler.",
+     "ex_en": "It is merely a small error.",
+     "use": "produce"
+    },
+    {
+     "de": "ansatzweise",
+     "en": "to some small degree, in rudimentary form",
+     "pos": "adv",
+     "ex": "Das Problem wurde nicht einmal ansatzweise gelöst.",
+     "ex_en": "The problem was not solved even to the smallest degree.",
+     "use": "recognise"
+    },
+    {
+     "de": "stellenweise",
+     "en": "in places",
+     "pos": "adv",
+     "ex": "Der Text ist stellenweise schwer zu verstehen.",
+     "ex_en": "In places the text is hard to understand.",
+     "use": "produce"
+    },
+    {
+     "de": "vergleichsweise",
+     "en": "by comparison, comparatively",
+     "pos": "adv",
+     "ex": "Die Mieten sind hier vergleichsweise niedrig.",
+     "ex_en": "Rents here are comparatively low.",
+     "use": "produce"
+    },
+    {
+     "de": "überaus",
+     "en": "exceedingly, extremely (formal)",
+     "pos": "adv",
+     "ex": "Die Zusammenarbeit war überaus erfolgreich.",
+     "ex_en": "The collaboration was exceedingly successful.",
+     "use": "recognise"
+    },
+    {
+     "de": "zutiefst",
+     "en": "deeply, profoundly (of feelings)",
+     "pos": "adv",
+     "ex": "Die Familie war zutiefst erschüttert.",
+     "ex_en": "The family was deeply shaken.",
+     "use": "produce"
+    },
+    {
+     "de": "gewissermaßen",
+     "en": "so to speak, to a certain extent",
+     "pos": "adv",
+     "ex": "Die Stadt ist gewissermaßen ein offenes Museum.",
+     "ex_en": "The city is, so to speak, an open museum.",
+     "use": "produce"
+    },
+    {
+     "de": "gleichsam",
+     "en": "as it were, as if (literary)",
+     "pos": "adv",
+     "ex": "Die Häuser scheinen gleichsam am Felsen zu kleben.",
+     "ex_en": "The houses seem, as it were, to be stuck to the rock.",
+     "use": "recognise"
+    },
+    {
+     "de": "schätzungsweise",
+     "en": "approximately, at a rough guess",
+     "pos": "adv",
+     "ex": "An der Demonstration nahmen schätzungsweise 5000 Menschen teil.",
+     "ex_en": "Approximately 5,000 people took part in the demonstration.",
+     "use": "produce"
+    },
+    {
+     "de": "bislang",
+     "en": "up to now (more formal than the everyday word)",
+     "pos": "adv",
+     "ex": "Bislang liegen keine weiteren Informationen vor.",
+     "ex_en": "Up to now no further information is available.",
+     "use": "produce"
+    },
+    {
+     "de": "nunmehr",
+     "en": "now, from this point on (formal)",
+     "pos": "adv",
+     "ex": "Die Regelung gilt nunmehr auch für kleine Betriebe.",
+     "ex_en": "The rule now also applies to small businesses.",
+     "use": "recognise"
+    },
+    {
+     "de": "vorerst",
+     "en": "for the time being",
+     "pos": "adv",
+     "ex": "Der Plan wird vorerst nicht umgesetzt.",
+     "ex_en": "The plan will not be implemented for the time being.",
+     "use": "produce"
+    },
+    {
+     "de": "zweifelsohne",
+     "en": "without a doubt (formal)",
+     "pos": "adv",
+     "ex": "Das ist zweifelsohne ihr bestes Buch.",
+     "ex_en": "This is without a doubt her best book.",
+     "use": "recognise"
+    },
+    {
+     "de": "fraglos",
+     "en": "unquestionably",
+     "pos": "adv",
+     "ex": "Die Reform war fraglos notwendig.",
+     "ex_en": "The reform was unquestionably necessary.",
+     "use": "recognise"
+    },
+    {
+     "de": "unbestritten",
+     "en": "indisputably, beyond question",
+     "pos": "adv",
+     "ex": "Sie ist unbestritten die beste Spielerin der Liga.",
+     "ex_en": "She is indisputably the best player in the league.",
+     "use": "produce"
+    },
+    {
+     "de": "womöglich",
+     "en": "possibly, perhaps even (often of something unwelcome)",
+     "pos": "adv",
+     "ex": "Die Kosten sind womöglich noch höher als befürchtet.",
+     "ex_en": "The costs are possibly even higher than feared.",
+     "use": "produce"
+    },
+    {
+     "de": "kurzerhand",
+     "en": "without further ado",
+     "pos": "adv",
+     "ex": "Als der Saal zu klein war, zog man kurzerhand ins Freie um.",
+     "ex_en": "When the hall was too small, they moved outdoors without further ado.",
+     "use": "recognise"
+    },
+    {
+     "de": "unversehens",
+     "en": "all of a sudden, before one knows it",
+     "pos": "adv",
+     "ex": "Unversehens stand das Land am Rand einer Krise.",
+     "ex_en": "All of a sudden the country stood on the brink of a crisis.",
+     "use": "recognise"
+    },
+    {
+     "de": "unweigerlich",
+     "en": "inevitably, inescapably",
+     "pos": "adv",
+     "ex": "Das führt unweigerlich zu neuen Konflikten.",
+     "ex_en": "That inevitably leads to new conflicts.",
+     "use": "recognise"
+    },
+    {
+     "de": "unwillkürlich",
+     "en": "involuntarily, without meaning to",
+     "pos": "adv",
+     "ex": "Beim Anblick des Fotos musste sie unwillkürlich lächeln.",
+     "ex_en": "At the sight of the photo she couldn't help smiling.",
+     "use": "recognise"
+    },
+    {
+     "de": "notfalls",
+     "en": "if need be, as a last resort",
+     "pos": "adv",
+     "ex": "Die Gewerkschaft will notfalls auch streiken.",
+     "ex_en": "The union is also prepared to strike if need be.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-konnektoren",
+   "title": "Konnektoren und formelle Präpositionen",
+   "title_en": "Connectors and formal prepositions",
+   "words": [
+    {
+     "de": "insoweit",
+     "en": "to that extent, as far as that goes (formal)",
+     "pos": "adv",
+     "ex": "Insoweit ist der Einwand berechtigt.",
+     "ex_en": "To that extent the objection is justified.",
+     "use": "recognise"
+    },
+    {
+     "de": "desgleichen",
+     "en": "likewise (formal)",
+     "pos": "adv",
+     "ex": "Der Vorstand trat zurück, desgleichen der Aufsichtsrat.",
+     "ex_en": "The board stepped down, likewise the supervisory board.",
+     "use": "recognise"
+    },
+    {
+     "de": "obendrein",
+     "en": "on top of that, what's more",
+     "pos": "adv",
+     "ex": "Das Essen war schlecht und obendrein teuer.",
+     "ex_en": "The food was bad and expensive on top of that.",
+     "use": "recognise"
+    },
+    {
+     "de": "ohnedies",
+     "en": "in any case, anyway (formal)",
+     "pos": "adv",
+     "ex": "Der Termin wäre ohnedies zu spät gewesen.",
+     "ex_en": "The date would have been too late in any case.",
+     "use": "recognise"
+    },
+    {
+     "de": "freilich",
+     "en": "admittedly, to be sure",
+     "pos": "adv",
+     "ex": "Das ist freilich nur die halbe Wahrheit.",
+     "ex_en": "That is, admittedly, only half the truth.",
+     "use": "recognise"
+    },
+    {
+     "de": "wiederum",
+     "en": "in turn; on the other hand",
+     "pos": "adv",
+     "ex": "Der Erfolg zog Investoren an, die wiederum neue Stellen schufen.",
+     "ex_en": "The success attracted investors, who in turn created new jobs.",
+     "use": "produce"
+    },
+    {
+     "de": "obschon",
+     "en": "although (literary, rare in speech)",
+     "pos": "conj",
+     "ex": "Obschon es spät war, blieben die Gäste noch.",
+     "ex_en": "Although it was late, the guests stayed on.",
+     "use": "recognise"
+    },
+    {
+     "de": "keinesfalls",
+     "en": "under no circumstances, by no means",
+     "pos": "adv",
+     "ex": "Das darf keinesfalls noch einmal passieren.",
+     "ex_en": "That must under no circumstances happen again.",
+     "use": "produce"
+    },
+    {
+     "de": "geschweige denn",
+     "en": "let alone, much less",
+     "pos": "conj",
+     "ex": "Sie spricht kaum Englisch, geschweige denn Chinesisch.",
+     "ex_en": "She hardly speaks English, let alone Chinese.",
+     "use": "produce"
+    },
+    {
+     "de": "sei es … sei es",
+     "en": "whether … or (naming alternatives)",
+     "pos": "conj",
+     "ex": "Sei es aus Angst, sei es aus Bequemlichkeit: Niemand widersprach.",
+     "ex_en": "Whether out of fear or out of convenience: no one objected.",
+     "use": "recognise"
+    },
+    {
+     "de": "je nachdem",
+     "en": "depending (on circumstances)",
+     "pos": "conj",
+     "ex": "Die Fahrt dauert zwei bis drei Stunden, je nachdem, wie viel Verkehr ist.",
+     "ex_en": "The journey takes two to three hours, depending on how much traffic there is.",
+     "use": "produce"
+    },
+    {
+     "de": "ansonsten",
+     "en": "apart from that; otherwise",
+     "pos": "adv",
+     "ex": "Der Fehler ist ärgerlich, ansonsten ist das Buch sehr gut.",
+     "ex_en": "The error is annoying; apart from that the book is very good.",
+     "use": "produce"
+    },
+    {
+     "de": "gegebenenfalls",
+     "en": "if applicable, if necessary (official style)",
+     "pos": "adv",
+     "ex": "Die Daten werden geprüft und gegebenenfalls korrigiert.",
+     "ex_en": "The data are checked and corrected if necessary.",
+     "use": "produce"
+    },
+    {
+     "de": "soweit",
+     "en": "as far as, insofar as",
+     "pos": "conj",
+     "ex": "Soweit bekannt ist, wurde niemand verletzt.",
+     "ex_en": "As far as is known, nobody was injured.",
+     "use": "produce"
+    },
+    {
+     "de": "seitens + Gen.",
+     "en": "on the part of (formal)",
+     "pos": "prep",
+     "ex": "Seitens der Behörden gab es keine Reaktion.",
+     "ex_en": "There was no reaction on the part of the authorities.",
+     "use": "recognise"
+    },
+    {
+     "de": "betreffs + Gen.",
+     "en": "concerning, re (official letters)",
+     "pos": "prep",
+     "ex": "Betreffs Ihrer Anfrage müssen wir noch einige Punkte klären.",
+     "ex_en": "Concerning your inquiry we still have to clarify a few points.",
+     "use": "recognise"
+    },
+    {
+     "de": "gemäß + Dat.",
+     "en": "in accordance with (formal)",
+     "pos": "prep",
+     "ex": "Die Waren werden gemäß den geltenden Vorschriften gelagert.",
+     "ex_en": "The goods are stored in accordance with the applicable regulations.",
+     "use": "produce"
+    },
+    {
+     "de": "entgegen + Dat.",
+     "en": "contrary to",
+     "pos": "prep",
+     "ex": "Entgegen allen Erwartungen gewann der Außenseiter.",
+     "ex_en": "Contrary to all expectations the outsider won.",
+     "use": "produce"
+    },
+    {
+     "de": "unbeschadet + Gen.",
+     "en": "notwithstanding, without prejudice to (legal)",
+     "pos": "prep",
+     "ex": "Unbeschadet dieser Regelung bleibt das Recht auf Kündigung bestehen.",
+     "ex_en": "Without prejudice to this provision the right to terminate remains in place.",
+     "use": "recognise"
+    },
+    {
+     "de": "kraft + Gen.",
+     "en": "by virtue of (formal)",
+     "pos": "prep",
+     "ex": "Kraft ihres Amtes darf die Präsidentin diese Entscheidung treffen.",
+     "ex_en": "By virtue of her office the president may make this decision.",
+     "use": "recognise"
+    },
+    {
+     "de": "anlässlich + Gen.",
+     "en": "on the occasion of",
+     "pos": "prep",
+     "ex": "Anlässlich des Jubiläums fand ein großes Konzert statt.",
+     "ex_en": "On the occasion of the anniversary a big concert took place.",
+     "use": "produce"
+    },
+    {
+     "de": "zwecks + Gen.",
+     "en": "for the purpose of (official style)",
+     "pos": "prep",
+     "ex": "Der Patient wurde zwecks weiterer Untersuchungen überwiesen.",
+     "ex_en": "The patient was referred for the purpose of further tests.",
+     "use": "recognise"
+    },
+    {
+     "de": "um … willen + Gen.",
+     "en": "for the sake of",
+     "pos": "prep",
+     "ex": "Um des lieben Friedens willen gab er nach.",
+     "ex_en": "For the sake of peace and quiet he gave way.",
+     "use": "recognise"
+    },
+    {
+     "de": "unterdessen",
+     "en": "meanwhile",
+     "pos": "adv",
+     "ex": "Die Politiker stritten, unterdessen stiegen die Preise weiter.",
+     "ex_en": "The politicians argued; meanwhile prices continued to rise.",
+     "use": "recognise"
+    },
+    {
+     "de": "seither",
+     "en": "since then",
+     "pos": "adv",
+     "ex": "Er zog 2010 nach Wien und lebt seither dort.",
+     "ex_en": "He moved to Vienna in 2010 and has lived there since then.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-nomen-probleme",
+   "title": "Abstrakte Nomen: Motive, Hürden, Maßstäbe",
+   "title_en": "Abstract nouns: motives, hurdles, yardsticks",
+   "words": [
+    {
+     "de": "der Sachzwang",
+     "en": "constraint imposed by circumstances, which seems to leave no choice",
+     "pos": "noun",
+     "ex": "Die Politik beruft sich gern auf angebliche Sachzwänge.",
+     "ex_en": "Politicians like to invoke supposed practical constraints.",
+     "plural": "die Sachzwänge",
+     "use": "recognise"
+    },
+    {
+     "de": "der Ausgleich",
+     "en": "balance, compensation",
+     "pos": "noun",
+     "ex": "Als Ausgleich zur Arbeit im Büro treibt sie viel Sport.",
+     "ex_en": "To balance out her office work she does a lot of sport.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Auseinandersetzung",
+     "en": "argument, dispute; critical engagement with a topic",
+     "pos": "noun",
+     "ex": "Nach dem Spiel kam es zu gewaltsamen Auseinandersetzungen.",
+     "ex_en": "After the match there were violent clashes.",
+     "plural": "die Auseinandersetzungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Bewältigung",
+     "en": "coping with, mastering of a difficulty",
+     "pos": "noun",
+     "ex": "Zur Bewältigung der Krise braucht es mehr Personal.",
+     "ex_en": "More staff are needed to deal with the crisis.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Umgang",
+     "en": "way of dealing with someone or something",
+     "pos": "noun",
+     "ex": "Der Umgang mit Kritik fällt vielen Menschen schwer.",
+     "ex_en": "Many people find it hard to deal with criticism.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Zumutung",
+     "en": "unreasonable demand, an imposition",
+     "pos": "noun",
+     "ex": "Diese langen Wartezeiten sind eine Zumutung für die Patienten.",
+     "ex_en": "These long waiting times are an imposition on the patients.",
+     "plural": "die Zumutungen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Bestreben",
+     "en": "endeavour, striving (formal)",
+     "pos": "noun",
+     "ex": "In ihrem Bestreben, Kosten zu sparen, kürzte die Firma die Löhne.",
+     "ex_en": "In its endeavour to save costs the company cut wages.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Hindernis",
+     "en": "obstacle in the way",
+     "pos": "noun",
+     "ex": "Die Sprache ist oft das größte Hindernis bei der Integration.",
+     "ex_en": "Language is often the greatest obstacle to integration.",
+     "plural": "die Hindernisse",
+     "use": "produce"
+    },
+    {
+     "de": "das Merkmal",
+     "en": "distinguishing feature, characteristic",
+     "pos": "noun",
+     "ex": "Ein typisches Merkmal der Krankheit ist hohes Fieber.",
+     "ex_en": "A typical feature of the illness is a high temperature.",
+     "plural": "die Merkmale",
+     "use": "produce"
+    },
+    {
+     "de": "das Unterfangen",
+     "en": "venture, difficult undertaking",
+     "pos": "noun",
+     "ex": "Das Dorf zu retten war ein schwieriges Unterfangen.",
+     "ex_en": "Saving the village was a difficult undertaking.",
+     "plural": "die Unterfangen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Hürde",
+     "en": "hurdle, barrier to clear",
+     "pos": "noun",
+     "ex": "Für junge Gründer ist die Finanzierung die höchste Hürde.",
+     "ex_en": "For young founders funding is the highest hurdle.",
+     "plural": "die Hürden",
+     "use": "produce"
+    },
+    {
+     "de": "der Auslöser",
+     "en": "trigger, what sets something off",
+     "pos": "noun",
+     "ex": "Der Auslöser des Streits war eine harmlose Bemerkung.",
+     "ex_en": "The trigger of the argument was a harmless remark.",
+     "plural": "die Auslöser",
+     "use": "produce"
+    },
+    {
+     "de": "der Beweggrund",
+     "en": "motive, reason for acting",
+     "pos": "noun",
+     "ex": "Die Beweggründe des Täters sind noch unklar.",
+     "ex_en": "The culprit's motives are still unclear.",
+     "plural": "die Beweggründe",
+     "use": "recognise"
+    },
+    {
+     "de": "die Triebfeder",
+     "en": "driving force, mainspring",
+     "pos": "noun",
+     "ex": "Neugier ist die wichtigste Triebfeder der Wissenschaft.",
+     "ex_en": "Curiosity is the most important driving force of science.",
+     "plural": "die Triebfedern",
+     "use": "recognise"
+    },
+    {
+     "de": "der Gegensatz",
+     "en": "opposite, contrast",
+     "pos": "noun",
+     "ex": "Die beiden Brüder sind völlige Gegensätze.",
+     "ex_en": "The two brothers are complete opposites.",
+     "plural": "die Gegensätze",
+     "use": "produce"
+    },
+    {
+     "de": "die Diskrepanz",
+     "en": "discrepancy",
+     "pos": "noun",
+     "ex": "Zwischen Anspruch und Wirklichkeit besteht eine große Diskrepanz.",
+     "ex_en": "There is a big discrepancy between aspiration and reality.",
+     "plural": "die Diskrepanzen",
+     "use": "produce"
+    },
+    {
+     "de": "das Gefälle",
+     "en": "gradient, difference in level (e.g. of wealth between regions)",
+     "pos": "noun",
+     "ex": "Zwischen Stadt und Land gibt es ein deutliches soziales Gefälle.",
+     "ex_en": "There is a clear social divide between town and country.",
+     "plural": "die Gefälle",
+     "use": "recognise"
+    },
+    {
+     "de": "der Spielraum",
+     "en": "room for manoeuvre, scope",
+     "pos": "noun",
+     "ex": "Der finanzielle Spielraum der Gemeinde ist gering.",
+     "ex_en": "The municipality's financial room for manoeuvre is small.",
+     "plural": "die Spielräume",
+     "use": "produce"
+    },
+    {
+     "de": "der Stellenwert",
+     "en": "status, relative importance",
+     "pos": "noun",
+     "ex": "Bildung hat in dieser Gesellschaft einen hohen Stellenwert.",
+     "ex_en": "Education has a high status in this society.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Gewichtung",
+     "en": "weighting, the relative importance given to items",
+     "pos": "noun",
+     "ex": "Die Gewichtung der Kriterien ist umstritten.",
+     "ex_en": "The weighting of the criteria is disputed.",
+     "plural": "die Gewichtungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Faustregel",
+     "en": "rule of thumb",
+     "pos": "noun",
+     "ex": "Als Faustregel gilt: Zehn Prozent des Einkommens sollte man sparen.",
+     "ex_en": "As a rule of thumb, you should save ten per cent of your income.",
+     "plural": "die Faustregeln",
+     "use": "produce"
+    },
+    {
+     "de": "das Versäumnis",
+     "en": "failure to do something that should have been done, omission",
+     "pos": "noun",
+     "ex": "Die Probleme sind die Folge jahrelanger Versäumnisse.",
+     "ex_en": "The problems are the result of years of omissions.",
+     "plural": "die Versäumnisse",
+     "use": "recognise"
+    },
+    {
+     "de": "der Teufelskreis",
+     "en": "vicious circle",
+     "pos": "noun",
+     "ex": "Viele Verschuldete geraten in einen Teufelskreis.",
+     "ex_en": "Many people in debt get caught up in a vicious circle.",
+     "plural": "die Teufelskreise",
+     "use": "produce"
+    },
+    {
+     "de": "der Spagat",
+     "en": "balancing act between conflicting demands; the splits",
+     "pos": "noun",
+     "ex": "Der Spagat zwischen Beruf und Familie gelingt nicht immer.",
+     "ex_en": "The balancing act between job and family doesn't always work out.",
+     "plural": "die Spagate",
+     "use": "recognise"
+    },
+    {
+     "de": "der Fallstrick",
+     "en": "hidden trap, pitfall",
+     "pos": "noun",
+     "ex": "Das Vertragsrecht steckt voller Fallstricke.",
+     "ex_en": "Contract law is full of pitfalls.",
+     "plural": "die Fallstricke",
+     "use": "recognise"
+    },
+    {
+     "de": "der Inbegriff",
+     "en": "epitome, very essence",
+     "pos": "noun",
+     "ex": "Für viele ist Paris der Inbegriff der Romantik.",
+     "ex_en": "For many Paris is the epitome of romance.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Eigendynamik",
+     "en": "momentum of its own",
+     "pos": "noun",
+     "ex": "Die Diskussion im Netz entwickelte schnell eine Eigendynamik.",
+     "ex_en": "The online discussion quickly developed a momentum of its own.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Gepflogenheit",
+     "en": "custom, established practice (formal)",
+     "pos": "noun",
+     "ex": "Neue Mitarbeiter müssen sich erst an die Gepflogenheiten im Haus gewöhnen.",
+     "ex_en": "New employees first have to get used to the customs of the company.",
+     "plural": "die Gepflogenheiten",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-nomen-haltung",
+   "title": "Abstrakte Nomen: Haltungen und Zustände",
+   "title_en": "Abstract nouns: attitudes and states",
+   "words": [
+    {
+     "de": "die Nachsicht",
+     "en": "leniency, forbearance",
+     "pos": "noun",
+     "ex": "Mit Anfängern sollte man Nachsicht haben.",
+     "ex_en": "One should show leniency towards beginners.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Zurückhaltung",
+     "en": "restraint, reserve",
+     "pos": "noun",
+     "ex": "Die Anleger üben derzeit große Zurückhaltung.",
+     "ex_en": "Investors are currently exercising great restraint.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Hingabe",
+     "en": "devotion, dedication",
+     "pos": "noun",
+     "ex": "Mit großer Hingabe pflegte sie ihren kranken Mann.",
+     "ex_en": "She cared for her sick husband with great devotion.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ernüchterung",
+     "en": "disillusion, coming down to earth after enthusiasm",
+     "pos": "noun",
+     "ex": "Nach dem ersten Jubel folgte die Ernüchterung.",
+     "ex_en": "After the first rejoicing came disillusion.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ratlosigkeit",
+     "en": "perplexity, not knowing what to do",
+     "pos": "noun",
+     "ex": "In der Partei herrscht nach der Wahl Ratlosigkeit.",
+     "ex_en": "After the election the party doesn't know what to do.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Verunsicherung",
+     "en": "uncertainty, loss of confidence caused by events",
+     "pos": "noun",
+     "ex": "Die widersprüchlichen Meldungen sorgen für Verunsicherung.",
+     "ex_en": "The contradictory reports are causing uncertainty.",
+     "plural": "die Verunsicherungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Besorgnis",
+     "en": "concern, serious worry (formal)",
+     "pos": "noun",
+     "ex": "Die Zahlen geben Anlass zu großer Besorgnis.",
+     "ex_en": "The figures give cause for great concern.",
+     "plural": "die Besorgnisse",
+     "use": "produce"
+    },
+    {
+     "de": "die Bequemlichkeit",
+     "en": "laziness; comfort, convenience",
+     "pos": "noun",
+     "ex": "Viele fahren aus reiner Bequemlichkeit mit dem Auto.",
+     "ex_en": "Many people go by car out of sheer laziness.",
+     "plural": "die Bequemlichkeiten",
+     "use": "produce"
+    },
+    {
+     "de": "die Sorgfalt",
+     "en": "care, meticulous attention",
+     "pos": "noun",
+     "ex": "Der Text wurde mit großer Sorgfalt übersetzt.",
+     "ex_en": "The text was translated with great care.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Aufrichtigkeit",
+     "en": "sincerity, honesty of feeling",
+     "pos": "noun",
+     "ex": "An der Aufrichtigkeit seiner Entschuldigung gibt es Zweifel.",
+     "ex_en": "There are doubts about the sincerity of his apology.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Würdigung",
+     "en": "appreciation, tribute",
+     "pos": "noun",
+     "ex": "Die Rede war eine späte Würdigung ihres Lebenswerks.",
+     "ex_en": "The speech was a late tribute to her life's work.",
+     "plural": "die Würdigungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Drang",
+     "en": "urge, strong inner impulse",
+     "pos": "noun",
+     "ex": "Viele junge Menschen verspüren einen Drang nach Freiheit.",
+     "ex_en": "Many young people feel an urge for freedom.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Rücksichtnahme",
+     "en": "consideration for others",
+     "pos": "noun",
+     "ex": "Im Straßenverkehr ist gegenseitige Rücksichtnahme wichtig.",
+     "ex_en": "Mutual consideration is important in road traffic.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Überschneidung",
+     "en": "overlap",
+     "pos": "noun",
+     "ex": "Zwischen den beiden Kursen gibt es viele Überschneidungen.",
+     "ex_en": "There are many overlaps between the two courses.",
+     "plural": "die Überschneidungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Zuspitzung",
+     "en": "escalation, coming to a head",
+     "pos": "noun",
+     "ex": "Die Zuspitzung der Lage überraschte die Beobachter.",
+     "ex_en": "The escalation of the situation surprised the observers.",
+     "plural": "die Zuspitzungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Stillstand",
+     "en": "standstill",
+     "pos": "noun",
+     "ex": "Der Streik brachte den Verkehr zum Stillstand.",
+     "ex_en": "The strike brought the traffic to a standstill.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Täuschung",
+     "en": "deception, illusion",
+     "pos": "noun",
+     "ex": "Der Plan beruhte auf einer bewussten Täuschung der Kunden.",
+     "ex_en": "The plan was based on deliberately deceiving the customers.",
+     "plural": "die Täuschungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Skepsis",
+     "en": "scepticism",
+     "pos": "noun",
+     "ex": "Der neuen Studie begegnen viele Fachleute mit Skepsis.",
+     "ex_en": "Many experts meet the new study with scepticism.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Selbstverständlichkeit",
+     "en": "something taken for granted, matter of course",
+     "pos": "noun",
+     "ex": "Sauberes Trinkwasser ist längst nicht überall eine Selbstverständlichkeit.",
+     "ex_en": "Clean drinking water is far from being taken for granted everywhere.",
+     "plural": "die Selbstverständlichkeiten",
+     "use": "produce"
+    },
+    {
+     "de": "die Dringlichkeit",
+     "en": "urgency",
+     "pos": "noun",
+     "ex": "Die Ärzte wiesen auf die Dringlichkeit des Problems hin.",
+     "ex_en": "The doctors pointed out the urgency of the problem.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Machbarkeit",
+     "en": "feasibility",
+     "pos": "noun",
+     "ex": "Eine Studie soll nun die Machbarkeit des Tunnels prüfen.",
+     "ex_en": "A study is now to examine the feasibility of the tunnel.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Beeinträchtigung",
+     "en": "impairment, adverse effect",
+     "pos": "noun",
+     "ex": "Der Lärm führt zu einer deutlichen Beeinträchtigung der Lebensqualität.",
+     "ex_en": "The noise leads to a clear impairment of the quality of life.",
+     "plural": "die Beeinträchtigungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Eigenständigkeit",
+     "en": "independence, being able to stand on one's own",
+     "pos": "noun",
+     "ex": "Die Region möchte ihre kulturelle Eigenständigkeit bewahren.",
+     "ex_en": "The region wants to preserve its cultural independence.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Abgrenzung",
+     "en": "demarcation, marking off from something else",
+     "pos": "noun",
+     "ex": "Die Abgrenzung zwischen Beruf und Freizeit fällt immer schwerer.",
+     "ex_en": "Drawing a line between work and free time is getting harder and harder.",
+     "plural": "die Abgrenzungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Kontinuität",
+     "en": "continuity",
+     "pos": "noun",
+     "ex": "Der Verein setzt auch nach dem Trainerwechsel auf Kontinuität.",
+     "ex_en": "Even after the change of coach the club is relying on continuity.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-6-wb-wendungen",
+   "title": "Wendungen und feste Verbindungen",
+   "title_en": "Idioms and fixed verb phrases",
+   "words": [
+    {
+     "de": "aus dem Ruder laufen",
+     "en": "to get out of control (of a situation)",
+     "pos": "phrase",
+     "ex": "Die Kosten des Bauprojekts sind völlig aus dem Ruder gelaufen.",
+     "ex_en": "The costs of the building project have got completely out of control.",
+     "use": "recognise"
+    },
+    {
+     "de": "in die Wege leiten",
+     "en": "to set in motion, to initiate",
+     "pos": "phrase",
+     "ex": "Die Stadt hat die nötigen Schritte in die Wege geleitet.",
+     "ex_en": "The city has set the necessary steps in motion.",
+     "use": "produce"
+    },
+    {
+     "de": "zu Lasten gehen + Gen.",
+     "en": "to be at the expense of",
+     "pos": "phrase",
+     "ex": "Die Einsparungen gehen zu Lasten der Beschäftigten.",
+     "ex_en": "The savings are at the expense of the employees.",
+     "use": "recognise"
+    },
+    {
+     "de": "etwas auf die lange Bank schieben",
+     "en": "to keep putting off, to kick into the long grass",
+     "pos": "phrase",
+     "ex": "Die Reform wurde jahrelang auf die lange Bank geschoben.",
+     "ex_en": "The reform was put off for years.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Handtuch werfen",
+     "en": "to throw in the towel, to give up",
+     "pos": "phrase",
+     "ex": "Nach drei Jahren warf der Trainer das Handtuch.",
+     "ex_en": "After three years the coach gave up.",
+     "use": "recognise"
+    },
+    {
+     "de": "mit offenen Karten spielen",
+     "en": "to be open about one's intentions, to put one's cards on the table",
+     "pos": "phrase",
+     "ex": "In den Verhandlungen spielten beide Seiten nicht mit offenen Karten.",
+     "ex_en": "In the negotiations neither side was open about its intentions.",
+     "use": "recognise"
+    },
+    {
+     "de": "sich im Klaren sein über + Akk.",
+     "en": "to be fully aware of",
+     "pos": "phrase",
+     "ex": "Die Gründer waren sich über die Risiken im Klaren.",
+     "ex_en": "The founders were fully aware of the risks.",
+     "use": "produce"
+    },
+    {
+     "de": "zum Tragen kommen",
+     "en": "to come into effect, to make itself felt",
+     "pos": "phrase",
+     "ex": "Hier kommt die Erfahrung der älteren Kollegen zum Tragen.",
+     "ex_en": "This is where the experience of older colleagues makes itself felt.",
+     "use": "produce"
+    },
+    {
+     "de": "Abstand nehmen von + Dat.",
+     "en": "to drop, to decide against (formal)",
+     "pos": "phrase",
+     "ex": "Die Firma hat von dem Kauf Abstand genommen.",
+     "ex_en": "The company has decided against the purchase.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Oberhand gewinnen",
+     "en": "to gain the upper hand",
+     "pos": "phrase",
+     "ex": "Am Ende gewann die Vernunft die Oberhand.",
+     "ex_en": "In the end reason gained the upper hand.",
+     "use": "recognise"
+    },
+    {
+     "de": "den Rahmen sprengen",
+     "en": "to go beyond the scope",
+     "pos": "phrase",
+     "ex": "Eine genaue Erklärung würde den Rahmen dieses Artikels sprengen.",
+     "ex_en": "A precise explanation would go beyond the scope of this article.",
+     "use": "recognise"
+    },
+    {
+     "de": "ein Dorn im Auge sein",
+     "en": "to be a thorn in someone's side",
+     "pos": "phrase",
+     "ex": "Die neue Radspur ist vielen Autofahrern ein Dorn im Auge.",
+     "ex_en": "The new cycle lane is a thorn in the side of many drivers.",
+     "use": "recognise"
+    },
+    {
+     "de": "ins Leere laufen",
+     "en": "to come to nothing, to have no effect",
+     "pos": "phrase",
+     "ex": "Alle Appelle an die Regierung liefen ins Leere.",
+     "ex_en": "All appeals to the government came to nothing.",
+     "use": "recognise"
+    },
+    {
+     "de": "unter die Lupe nehmen",
+     "en": "to examine closely, to scrutinise",
+     "pos": "phrase",
+     "ex": "Die Prüfer nahmen die Finanzen des Vereins unter die Lupe.",
+     "ex_en": "The auditors scrutinised the club's finances.",
+     "use": "produce"
+    },
+    {
+     "de": "vor Augen führen",
+     "en": "to make someone clearly aware of",
+     "pos": "phrase",
+     "ex": "Die Katastrophe führt uns vor Augen, wie verwundbar die Städte sind.",
+     "ex_en": "The disaster makes us clearly aware of how vulnerable cities are.",
+     "use": "produce"
+    },
+    {
+     "de": "zu denken geben",
+     "en": "to give pause, to make someone wonder",
+     "pos": "phrase",
+     "ex": "Das schlechte Ergebnis sollte der Partei zu denken geben.",
+     "ex_en": "The bad result should give the party pause.",
+     "use": "produce"
+    },
+    {
+     "de": "zur Debatte stehen",
+     "en": "to be under discussion, to be at issue",
+     "pos": "phrase",
+     "ex": "Die Zukunft des Standorts steht nicht zur Debatte.",
+     "ex_en": "The future of the site is not under discussion.",
+     "use": "produce"
+    },
+    {
+     "de": "zur Rechenschaft ziehen",
+     "en": "to hold to account",
+     "pos": "phrase",
+     "ex": "Die Verantwortlichen müssen zur Rechenschaft gezogen werden.",
+     "ex_en": "Those responsible must be held to account.",
+     "use": "produce"
+    },
+    {
+     "de": "gang und gäbe",
+     "en": "commonplace, quite normal",
+     "pos": "phrase",
+     "ex": "Solche Praktiken waren damals gang und gäbe.",
+     "ex_en": "Such practices were commonplace back then.",
+     "use": "recognise"
+    },
+    {
+     "de": "Schritt halten mit + Dat.",
+     "en": "to keep pace with",
+     "pos": "phrase",
+     "ex": "Die Löhne halten mit den Preisen nicht Schritt.",
+     "ex_en": "Wages are not keeping pace with prices.",
+     "use": "produce"
+    },
+    {
+     "de": "aus der Luft gegriffen",
+     "en": "made up, completely unfounded",
+     "pos": "phrase",
+     "ex": "Die Zahlen in dem Artikel sind aus der Luft gegriffen.",
+     "ex_en": "The figures in the article are made up.",
+     "use": "recognise"
+    },
+    {
+     "de": "außer Acht lassen",
+     "en": "to leave out of consideration, to disregard",
+     "pos": "phrase",
+     "ex": "Diesen Aspekt sollte man nicht außer Acht lassen.",
+     "ex_en": "This aspect should not be disregarded.",
+     "use": "produce"
+    },
+    {
+     "de": "von vornherein",
+     "en": "from the outset",
+     "pos": "phrase",
+     "ex": "Das Projekt war von vornherein zum Scheitern verurteilt.",
+     "ex_en": "The project was doomed to failure from the outset.",
+     "use": "produce"
+    },
+    {
+     "de": "gerecht werden + Dat.",
+     "en": "to do justice to, to meet a demand",
+     "pos": "verb",
+     "ex": "Der kurze Artikel wird dem komplexen Thema nicht gerecht.",
+     "ex_en": "The short article does not do justice to the complex topic.",
+     "forms": "wird gerecht, wurde gerecht, ist gerecht geworden",
+     "use": "produce"
+    },
+    {
+     "de": "an den Tag legen",
+     "en": "to display a quality or behaviour, to show",
+     "pos": "phrase",
+     "ex": "Das Team legte bei der Suche nach einer Lösung große Geduld an den Tag.",
+     "ex_en": "The team displayed great patience in looking for a solution.",
+     "use": "recognise"
+    }
+   ]
+  }
+ ]
+}

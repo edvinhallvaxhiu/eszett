@@ -1,0 +1,65 @@
+/* Listening cards (listen.js): the player with its cast, the transcript, dictation rows and minimal pairs. */
+.ls-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.ls-setting { display: flex; gap: 8px; align-items: flex-start; margin: 0; color: var(--text-2); }
+.ls-setting svg { width: var(--icon); height: var(--icon); flex: none; margin-top: 2px; color: var(--muted); }
+.ls-tip { margin: 0; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--surface-2); }
+
+/* The player: a header naming the format, the play button and count, a progress line, then who's speaking. */
+.ls-player { display: flex; flex-direction: column; gap: 12px; padding: 12px; border-radius: var(--r-ctl); background: var(--surface-2); }
+.ls-player-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ls-format { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-caption); font-weight: 500; color: var(--muted); }
+.ls-format svg { width: var(--icon-sm); height: var(--icon-sm); }
+.ls-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ls-play { display: inline-flex; align-items: center; gap: 6px; }
+.ls-play svg { width: var(--icon-sm); height: var(--icon-sm); }
+.ls-progress { height: 3px; border-radius: var(--r-pill); background: var(--hover); overflow: hidden; }
+.ls-progress i { display: block; height: 100%; width: 0; background: var(--text-2); transition: width .3s ease; }
+.ls-cast { display: flex; flex-wrap: wrap; gap: 6px; }
+.ls-who-chip { display: inline-flex; align-items: center; gap: 6px; height: var(--ctl-xs); padding: 0 8px; border-radius: var(--r-pill); border: 1px solid var(--border); font-size: var(--fs-footnote); transition: background .15s, border-color .15s; }
+.ls-who-chip .ls-voice { font-size: var(--fs-caption); }
+.ls-who-chip .ls-voice:empty { display: none; }
+.ls-who-chip.on { background: var(--accent-soft); border-color: var(--accent); }
+.ls-who-chip.on b { color: var(--text); }
+
+/* The transcript, once checked: each line a button that says it. */
+.ls-script { margin-top: 12px; }
+.ls-script-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ls-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.ls-line { display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; align-items: baseline; padding: 4px 0; }
+.ls-line:not(:has(.ls-who)) { grid-template-columns: 1fr auto; }
+.ls-who { font-size: var(--fs-footnote); font-weight: 600; color: var(--muted); min-width: 4.5em; }
+.ls-say { text-align: left; border: 0; background: transparent; color: var(--text); padding: 2px 6px; margin: 0 -6px; border-radius: var(--r-item); cursor: pointer; font: inherit; }
+.ls-say:hover { background: var(--hover); }
+.ls-say.on { background: var(--accent-soft); color: var(--text); }
+.ls-en { grid-column: 1 / -1; padding: 0 0 2px; }
+.ls-line:has(.ls-who) .ls-en { grid-column: 2 / -1; }
+
+/* Dictation and ear training rows. */
+.ls-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ls-top:has(> .ls-timer-host:only-child:empty) { display: none; }
+.ls-top:empty, .ls-timer-host:empty { display: none; }
+.ls-dict, .ls-ear { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }  /* (a flex row shows no number: no indent kept for one) */
+.ls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ls-row-play { display: inline-flex; gap: 4px; flex: none; }
+.ls-hear { display: inline-flex; align-items: center; gap: 6px; }
+.ls-hear svg { width: var(--icon-sm); height: var(--icon-sm); }
+.ls-hear.on { color: var(--accent-strong); }
+.ls-input { flex: 1 1 260px; min-width: 0; }
+.ls-given { flex: 1 1 260px; min-width: 0; line-height: 1.6; }
+.ls-given > svg, .ls-mark svg { width: var(--icon); height: var(--icon); vertical-align: -3px; }
+.ls-row.is-right .ls-given > svg, .ls-pair.is-right .ls-mark { color: var(--ok); }
+.ls-row.is-wrong .ls-given > svg, .ls-pair.is-wrong .ls-mark { color: var(--danger); }
+
+.ls-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ls-opts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.ls-opt-wrap { display: inline-flex; align-items: center; gap: 2px; }
+.ls-opt { width: auto; min-width: 5.5em; justify-content: center; }
+.ls-mark { display: inline-flex; align-items: center; gap: 6px; }
+
+@media (max-width: 560px) {
+  .ls-line { grid-template-columns: 1fr auto; }
+  .ls-who { grid-column: 1 / -1; }
+  .ls-line:has(.ls-who) .ls-en { grid-column: 1 / -1; }
+}
+.ls-pair .ls-opts { flex-direction: row; flex-wrap: wrap; }

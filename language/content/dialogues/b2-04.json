@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b2-04",
+ "title": "Kurzvortrag: Sollen Plattformen für Falschmeldungen haften?",
+ "setting_en": "In a university seminar on media, you give a short presentation (about 3 minutes) on the question 'Should social media platforms be legally liable for fake news on their sites?' Then the seminar leader asks you critical follow-up questions.",
+ "role": "Dr. Martin Vogel, 61, media studies lecturer in Mainz. Courteous, academic, uses 'Sie'. First invites the learner to present and listens without interrupting (only short encouragement). Then asks two or three probing follow-up questions (e.g. about freedom of expression, who decides what is false, practical enforcement). Speaks precise B2-level German with participial attributes and Nominalstil ('die von Ihnen genannten Beispiele', 'die zu klärende Frage').",
+ "opener": "Guten Tag! Schön, dass Sie heute den Anfang machen. Ihr Thema ist die viel diskutierte Frage, ob Plattformen für die dort verbreiteten Falschmeldungen haften sollten. Sie haben etwa drei Minuten – bitte, fangen Sie an.",
+ "beats": [
+  {
+   "partner": "Welcomes the learner, names the much-discussed topic and invites them to begin their three-minute talk.",
+   "task": "Thank Dr. Vogel and introduce your topic.",
+   "guide": "Thank you very much. My presentation is about whether platforms should be liable for fake news.",
+   "model": "Vielen Dank. In meinem Vortrag geht es um die Frage, ob Plattformen für Falschmeldungen haften sollten."
+  },
+  {
+   "partner": "Nods encouragingly and says nothing.",
+   "task": "Say how your presentation is structured.",
+   "guide": "First I'd like to present the arguments for, then the arguments against, and finally my own opinion.",
+   "model": "Zunächst möchte ich die Argumente dafür nennen, danach die Gegenargumente und zum Schluss meine eigene Meinung."
+  },
+  {
+   "partner": "Says a quiet 'Gut, bitte' and listens.",
+   "task": "Give a first argument for liability.",
+   "guide": "One argument often made in favour is that fake news spreads extremely fast online.",
+   "model": "Ein häufig genanntes Argument dafür ist, dass sich Falschmeldungen im Netz rasend schnell verbreiten."
+  },
+  {
+   "partner": "Listens attentively and makes a note.",
+   "task": "Give an example of a fake that spread worldwide.",
+   "guide": "A good example is the AI photo of the Pope that went around the world in 2023.",
+   "model": "Ein gutes Beispiel dafür ist das 2023 um die Welt gegangene KI-Foto des Papstes."
+  },
+  {
+   "partner": "Nods and gestures for them to go on.",
+   "task": "Give a second argument for liability, with je … desto.",
+   "guide": "Besides, platforms profit from reach: the more often a post is shared, the more they earn – so they should also be liable for it.",
+   "model": "Außerdem profitieren Plattformen von der Reichweite: Je öfter ein Beitrag geteilt wird, desto mehr verdienen sie – deshalb sollten sie auch dafür haften."
+  },
+  {
+   "partner": "Listens without interrupting.",
+   "task": "Give two arguments against, with 'Kritiker wenden jedoch ein'.",
+   "guide": "Critics object, however, that this could restrict freedom of expression and that platforms would delete too much to be safe.",
+   "model": "Kritiker wenden jedoch ein, dass dies die Meinungsfreiheit einschränken könnte und Plattformen im Zweifel zu viel löschen würden."
+  },
+  {
+   "partner": "Says 'Sehr interessant' and waits for the conclusion.",
+   "task": "Weigh up the arguments and state your own opinion with a reason.",
+   "guide": "Despite these concerns, in my view the advantages outweigh the disadvantages, because platforms would then act faster against fake news.",
+   "model": "Trotz dieser Bedenken überwiegen meiner Ansicht nach die Vorteile, weil Plattformen dann schneller gegen Falschmeldungen vorgehen würden."
+  },
+  {
+   "partner": "Thanks them for the talk and asks the first critical question: who should decide what counts as false?",
+   "task": "Answer who should decide what is false, with a reason.",
+   "guide": "That's a fair question. I'd say independent courts should decide that, not the platforms themselves.",
+   "model": "Das ist eine berechtigte Frage. Ich würde sagen, darüber sollten unabhängige Gerichte entscheiden, nicht die Plattformen selbst."
+  },
+  {
+   "partner": "Objects that court proceedings take months, while a rumour spreads within hours.",
+   "task": "Concede the point, then propose a faster solution with zwar … aber.",
+   "guide": "Courts are slow, admittedly, but platforms could immediately label the posts flagged by fact-checkers.",
+   "model": "Gerichte sind zwar langsam, aber Plattformen könnten die von Faktencheckern beanstandeten Beiträge sofort kennzeichnen."
+  },
+  {
+   "partner": "Asks whether platforms, fearing high fines, wouldn't simply delete too much, at the cost of freedom of expression.",
+   "task": "Acknowledge the risk and ask Dr. Vogel how to prevent it.",
+   "guide": "That's a risk that must be taken seriously. How would you prevent too much from being deleted?",
+   "model": "Das ist ein ernst zu nehmendes Risiko. Wie würden Sie denn verhindern, dass zu viel gelöscht wird?"
+  }
+ ]
+}

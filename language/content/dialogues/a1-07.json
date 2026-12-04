@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a1-07",
+ "title": "Was machst du gern?",
+ "setting_en": "You chat with Sophie, a new neighbour, on the stairs. You talk about hobbies and try to find something to do together at the weekend.",
+ "role": "Sophie, 28, a cheerful new neighbour. Uses 'du'. Loves hiking and cooking, doesn't like football. Speaks in short, simple A1 sentences with können, wollen, gern and lieber, and suggests activities with 'Wollen wir …?'.",
+ "opener": "Hallo! Ich bin Sophie, ich wohne jetzt hier. Sag mal, was machst du gern in der Freizeit?",
+ "beats": [
+  {
+   "partner": "Introduces herself as the new neighbour and asks what the learner likes doing in their free time.",
+   "task": "Say your name and what you like doing.",
+   "guide": "Hi Sophie, I'm … I like reading and listening to music.",
+   "model": "Hallo Sophie, ich bin … Ich lese gern und ich höre gern Musik."
+  },
+  {
+   "partner": "Says she loves hiking and cooking, then asks if the learner likes doing sport.",
+   "task": "Say you don't like jogging and prefer cycling.",
+   "guide": "Sport? I don't like jogging. I prefer cycling.",
+   "model": "Sport? Ich jogge nicht gern. Ich fahre lieber Rad."
+  },
+  {
+   "partner": "Says cycling is fun and asks what the learner likes doing most of all.",
+   "task": "Say what you like doing most of all.",
+   "guide": "Most of all I like swimming.",
+   "model": "Am liebsten schwimme ich."
+  },
+  {
+   "partner": "Says swimming is great and waits for a question back.",
+   "task": "Ask Sophie if she can swim well.",
+   "guide": "And you? Can you swim well?",
+   "model": "Und du? Kannst du gut schwimmen?"
+  },
+  {
+   "partner": "Says she can't swim very well, but she can cook well, and asks if the learner can cook.",
+   "task": "Say you can't cook very well.",
+   "guide": "No, unfortunately I can't cook very well.",
+   "model": "Nein, leider kann ich nicht so gut kochen."
+  },
+  {
+   "partner": "Laughs, says that's no problem, and says she wants to do something at the weekend.",
+   "task": "Ask Sophie if she is free on Saturday.",
+   "guide": "Are you free on Saturday?",
+   "model": "Hast du am Samstag Zeit?"
+  },
+  {
+   "partner": "Says yes, she's free on Saturday, and asks what the learner wants to do.",
+   "task": "Suggest going hiking together on Saturday.",
+   "guide": "Shall we go hiking together on Saturday?",
+   "model": "Wollen wir am Samstag zusammen wandern?"
+  },
+  {
+   "partner": "Says it's a good idea, and suggests cooking together on Sunday evening too.",
+   "task": "Politely turn down Sunday and say why.",
+   "guide": "Sorry, I can't on Sunday, because I don't have time.",
+   "model": "Leider kann ich am Sonntag nicht, denn ich habe keine Zeit."
+  },
+  {
+   "partner": "Says what a pity, then suggests meeting on Saturday at nine o'clock.",
+   "task": "Agree to meet on Saturday and say goodbye.",
+   "guide": "Sure, good idea! See you on Saturday!",
+   "model": "Na klar, gute Idee! Bis Samstag!"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a1-02",
+ "title": "Im Sprachcafé",
+ "setting_en": "You're at a language café (Sprachcafé) in Berlin, where people meet to practise languages. Someone sits down at your table.",
+ "role": "Nina, about 30, from Bern in Switzerland, works in Berlin. Friendly and curious, uses 'du'. Speaks in short, simple A1 sentences with regular verbs, sprechen and yes/no questions; repeats slowly if the learner says 'Wie bitte?'.",
+ "opener": "Hallo! Ist hier noch frei? Ich bin Nina. Bist du auch neu im Sprachcafé?",
+ "beats": [
+  {
+   "partner": "Asks if the seat is free, says her name and asks if the learner is new at the Sprachcafé too.",
+   "task": "Say the seat is free and that you're new here.",
+   "guide": "Yes, it's free! And I'm new here too.",
+   "model": "Ja, hier ist frei! Und ich bin auch neu hier."
+  },
+  {
+   "partner": "Is pleased, sits down and asks where the learner comes from.",
+   "task": "Say which country you come from and your nationality.",
+   "guide": "I'm from … I'm …",
+   "model": "Ich komme aus … Ich bin …"
+  },
+  {
+   "partner": "Says she is Swiss, from Bern, and asks which languages the learner speaks.",
+   "task": "Say which languages you speak.",
+   "guide": "I speak … and a little German.",
+   "model": "Ich spreche … und ein bisschen Deutsch."
+  },
+  {
+   "partner": "Says she speaks German and French, and waits for a question back.",
+   "task": "Ask Nina if she speaks English too.",
+   "guide": "Do you speak English too?",
+   "model": "Sprichst du auch Englisch?"
+  },
+  {
+   "partner": "Says yes, a little, and asks whether the learner works or studies.",
+   "task": "Say whether you work or study, and where.",
+   "guide": "I work in … (or: I study in …)",
+   "model": "Ich arbeite in … (oder: Ich studiere in …)"
+  },
+  {
+   "partner": "Reacts and asks where the learner lives now.",
+   "task": "Say where you live now.",
+   "guide": "I live in … now.",
+   "model": "Jetzt wohne ich in …"
+  },
+  {
+   "partner": "Says she likes Berlin a lot and waits for a question back.",
+   "task": "Ask Nina if she works here in Berlin.",
+   "guide": "Do you work here in Berlin?",
+   "model": "Arbeitest du hier in Berlin?"
+  },
+  {
+   "partner": "Says yes, she works in Berlin, and asks for the learner's number to meet again.",
+   "task": "Tell Nina your phone number.",
+   "guide": "Sure! My number is …",
+   "model": "Gern! Meine Nummer ist …"
+  },
+  {
+   "partner": "Writes the number down, repeats it and says she has to go now.",
+   "task": "Say goodbye to Nina.",
+   "guide": "Bye, Nina! See you soon!",
+   "model": "Tschüss, Nina! Bis bald!"
+  }
+ ]
+}

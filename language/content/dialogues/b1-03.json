@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b1-03",
+ "title": "Ein Streit unter Freunden",
+ "setting_en": "Your old friend Tim has cancelled your plans at the last minute for the third time – this time your birthday dinner. You've agreed to talk on the phone. Tell him how you feel, listen to his side, and find a way to make up.",
+ "role": "Tim, 30, the learner's friend since university. Stressed because of a new job, a bit defensive at first ('Du übertreibst!'), then more open and apologetic once the learner explains calmly. Uses 'du'. Speaks natural, emotional B1 German, uses relative clauses (Das ist etwas, was …; die Leute, mit denen ich arbeite …) and expressions of feeling.",
+ "opener": "Hey … du wolltest reden? Ich weiß schon, es geht um Samstag, oder? Ehrlich, es tut mir leid, aber du weißt doch, wie stressig mein neuer Job ist.",
+ "beats": [
+  {
+   "partner": "Says he knows it's about Saturday, apologises quickly, but points to his stressful new job.",
+   "task": "Say what Tim did and how that makes you feel.",
+   "guide": "Yes, it's about Saturday. You cancelled at the last minute yet again, which really annoys me.",
+   "model": "Ja, es geht um Samstag. Du hast schon wieder in letzter Minute abgesagt, was mich wirklich ärgert."
+  },
+  {
+   "partner": "Gets defensive: it was only a dinner, and the learner is exaggerating ('Du übertreibst!').",
+   "task": "Object, and say how you felt and why, with weil.",
+   "guide": "I'm not exaggerating. I was really disappointed, because it was my birthday and everyone was waiting for you.",
+   "model": "Ich übertreibe nicht. Ich war echt enttäuscht, weil es mein Geburtstag war und alle auf dich gewartet haben."
+  },
+  {
+   "partner": "Goes quiet, then asks why one evening bothers them so much.",
+   "task": "Describe Tim with a relative clause: auf den …",
+   "guide": "Because you're a friend I could always rely on. That's why it hurts so much.",
+   "model": "Weil du ein Freund bist, auf den ich mich immer verlassen konnte. Deshalb tut es so weh."
+  },
+  {
+   "partner": "Sighs and says he has simply had far too much on his plate lately.",
+   "task": "Ask Tim what exactly is so stressful about his new job.",
+   "guide": "What's actually so stressful about your new job? Is it the colleagues you work with?",
+   "model": "Was ist denn eigentlich so stressig an deinem neuen Job? Sind es die Kollegen, mit denen du arbeitest?"
+  },
+  {
+   "partner": "Explains that his new boss expects overtime and he is exhausted every evening.",
+   "task": "Show you understand his stress, but stand your ground.",
+   "guide": "I can understand that you're stressed, but it was already the third time.",
+   "model": "Ich kann verstehen, dass du gestresst bist, aber es war schon das dritte Mal."
+  },
+  {
+   "partner": "Admits he didn't think about how it felt for the learner, and asks what they want from him.",
+   "task": "Say what you wish for, with Alles, was …",
+   "guide": "All I wish for is a bit more time with you.",
+   "model": "Alles, was ich mir wünsche, ist ein bisschen mehr Zeit mit dir."
+  },
+  {
+   "partner": "Apologises properly this time and promises to try, though his job won't get easier soon.",
+   "task": "Accept the apology and ask how to do better in future.",
+   "guide": "Okay, apology accepted. How can we do this better in future?",
+   "model": "Okay, Entschuldigung angenommen. Wie können wir das in Zukunft besser machen?"
+  },
+  {
+   "partner": "Suggests they stop making fixed plans and just meet spontaneously when he has time.",
+   "task": "Disagree and suggest something better, with Es wäre besser, wenn …",
+   "guide": "I don't think that's a good idea. It would be better if you let me know at least a day before if you can't make it.",
+   "model": "Das finde ich keine gute Idee. Es wäre besser, wenn du mir mindestens einen Tag vorher Bescheid sagen würdest, falls du nicht kannst."
+  },
+  {
+   "partner": "Agrees that's fair, and asks a little nervously if they are still angry with him.",
+   "task": "Say you're not angry any more and suggest something to do together.",
+   "guide": "No, not any more. Anyone who works that much needs a nice evening. Let's go out for dinner together next week!",
+   "model": "Nein, nicht mehr. Wer so viel arbeitet, braucht mal einen schönen Abend. Lass uns nächste Woche zusammen essen gehen!"
+  }
+ ]
+}

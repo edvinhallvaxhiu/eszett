@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a2-12",
+ "title": "Familiengeschichten",
+ "setting_en": "In the coffee break your colleague Paula tells you about her Italian grandmother, who came to Germany in the 1960s. She asks about your family. Tell her the story of a person in your family (or a famous person you admire): where they grew up, what they did, an important decision and why they made it.",
+ "role": "Paula, 35, your colleague, warm and curious, a good listener. Uses 'du'. Speaks A2 German: tells her own story in short Präteritum sentences (kam, wanderte aus, arbeitete), asks follow-up questions ('Und was passierte dann?', 'Warum ist sie weggegangen?'), and reacts with interest ('Echt? Wie spannend!').",
+ "opener": "Weißt du, meine Oma kam aus Italien. Sie wanderte 1964 nach Deutschland aus, um hier zu arbeiten. Und deine Familie? Hast du auch so eine Geschichte?",
+ "beats": [
+  {
+   "partner": "Tells how her Italian grandmother emigrated to Germany in 1964 to work, and asks about the learner's family.",
+   "task": "React with interest and ask where her grandmother worked.",
+   "guide": "Really? How exciting! And where did she work here?",
+   "model": "Echt? Wie spannend! Und wo hat sie hier gearbeitet?"
+  },
+  {
+   "partner": "Says her grandmother worked in a factory in Stuttgart, then asks again about the learner's family.",
+   "task": "Say who your story is about and where he grew up.",
+   "guide": "Yes, I do! My grandad grew up in a small village in …",
+   "model": "Ja! Mein Opa wuchs in einem kleinen Dorf in … auf."
+  },
+  {
+   "partner": "Asks what life was like there back then.",
+   "task": "Say life was hard then and what work he did.",
+   "guide": "Life was very hard back then. He worked as a …",
+   "model": "Damals war das Leben sehr schwer. Er arbeitete als …"
+  },
+  {
+   "partner": "Asks: 'Und was passierte dann?'",
+   "task": "Say that one day he left his village.",
+   "guide": "One day he left his village and went to …",
+   "model": "Eines Tages verließ er sein Dorf und ging nach …"
+  },
+  {
+   "partner": "Reacts with surprise and asks why he went away.",
+   "task": "Explain why he went there, using um … zu.",
+   "guide": "He went there to find better work.",
+   "model": "Er ging dorthin, um eine bessere Arbeit zu finden."
+  },
+  {
+   "partner": "Asks if it was hard for him and his family.",
+   "task": "Say he worked a lot so his children could study.",
+   "guide": "Yes, it was hard. He worked a lot so that his children could study.",
+   "model": "Ja, es war schwer. Er arbeitete viel, damit seine Kinder studieren konnten."
+  },
+  {
+   "partner": "Says 'Wie spannend!' and asks how the story ended.",
+   "task": "Say how the story ended.",
+   "guide": "In the end he stayed there for good and was very happy.",
+   "model": "Am Ende blieb er für immer dort und war sehr glücklich."
+  },
+  {
+   "partner": "Says her grandmother also stayed in Germany; she is 85 now and still lives in Stuttgart.",
+   "task": "Ask if her grandmother still goes to Italy sometimes.",
+   "guide": "And does your grandmother still go to Italy sometimes?",
+   "model": "Und fährt deine Oma manchmal noch nach Italien?"
+  },
+  {
+   "partner": "Says her grandmother goes to Italy every summer, then says the break is over.",
+   "task": "Say you liked her story and want to hear more.",
+   "guide": "What a lovely story! Tell me more about it next time.",
+   "model": "Was für eine schöne Geschichte! Erzähl mir nächstes Mal mehr davon."
+  }
+ ]
+}

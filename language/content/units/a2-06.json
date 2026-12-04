@@ -1,0 +1,1263 @@
+{
+ "id": "a2-06",
+ "level": "A2",
+ "title": "Arbeit und Bewerbung",
+ "title_en": "Work and applying for jobs",
+ "can_do": [
+  "Understand the main points of simple job adverts",
+  "Use reflexive verbs to introduce yourself, apply and arrange meetings",
+  "Talk about your experience with als and about conditions and habits with wenn",
+  "Make and take simple phone calls at work",
+  "Answer simple questions in a job interview",
+  "Write a short application e-mail"
+ ],
+ "words": [
+  {
+   "de": "die Stelle",
+   "en": "job, position, post",
+   "pos": "noun",
+   "ex": "Ich suche eine neue Stelle.",
+   "ex_en": "I'm looking for a new job.",
+   "plural": "die Stellen"
+  },
+  {
+   "de": "die Stellenanzeige",
+   "en": "job advert",
+   "pos": "noun",
+   "ex": "Ich lese jeden Tag die Stellenanzeigen.",
+   "ex_en": "I read the job adverts every day.",
+   "plural": "die Stellenanzeigen"
+  },
+  {
+   "de": "der Job",
+   "en": "job (informal; also: part-time job)",
+   "pos": "noun",
+   "ex": "Ich habe einen Job in einem Café.",
+   "ex_en": "I've got a job in a café.",
+   "plural": "die Jobs"
+  },
+  {
+   "de": "die Bewerbung",
+   "en": "application (for a job)",
+   "pos": "noun",
+   "ex": "Ich habe schon zehn Bewerbungen geschrieben.",
+   "ex_en": "I've already written ten applications.",
+   "plural": "die Bewerbungen"
+  },
+  {
+   "de": "sich bewerben (bei + Dat. / als)",
+   "en": "to apply (for a job)",
+   "pos": "verb",
+   "ex": "Ich bewerbe mich als Krankenpfleger.",
+   "ex_en": "I'm applying for a job as a nurse.",
+   "forms": "bewirbt sich, bewarb sich, hat sich beworben"
+  },
+  {
+   "de": "der Bewerber",
+   "en": "applicant (male)",
+   "pos": "noun",
+   "ex": "Wir haben 30 Bewerber für die Stelle.",
+   "ex_en": "We have 30 applicants for the job.",
+   "plural": "die Bewerber"
+  },
+  {
+   "de": "die Bewerberin",
+   "en": "applicant (female)",
+   "pos": "noun",
+   "ex": "Die Bewerberin hat viel Erfahrung.",
+   "ex_en": "The applicant has a lot of experience.",
+   "plural": "die Bewerberinnen"
+  },
+  {
+   "de": "der Lebenslauf",
+   "en": "CV, résumé",
+   "pos": "noun",
+   "ex": "Schicken Sie uns bitte Ihren Lebenslauf.",
+   "ex_en": "Please send us your CV.",
+   "plural": "die Lebensläufe"
+  },
+  {
+   "de": "das Anschreiben",
+   "en": "cover letter",
+   "pos": "noun",
+   "ex": "Das Anschreiben ist eine Seite lang.",
+   "ex_en": "The cover letter is one page long.",
+   "plural": "die Anschreiben"
+  },
+  {
+   "de": "das Vorstellungsgespräch",
+   "en": "job interview",
+   "pos": "noun",
+   "ex": "Morgen habe ich ein Vorstellungsgespräch.",
+   "ex_en": "I've got a job interview tomorrow.",
+   "plural": "die Vorstellungsgespräche"
+  },
+  {
+   "de": "sich vorstellen",
+   "en": "to introduce oneself; separable",
+   "pos": "verb",
+   "ex": "Darf ich mich kurz vorstellen?",
+   "ex_en": "May I briefly introduce myself?",
+   "forms": "stellt sich vor, stellte sich vor, hat sich vorgestellt"
+  },
+  {
+   "de": "die Erfahrung",
+   "en": "experience",
+   "pos": "noun",
+   "ex": "Haben Sie Erfahrung im Verkauf?",
+   "ex_en": "Do you have experience in sales?",
+   "plural": "die Erfahrungen"
+  },
+  {
+   "de": "die Berufserfahrung",
+   "en": "work experience",
+   "pos": "noun",
+   "ex": "Für die Stelle brauchen Sie zwei Jahre Berufserfahrung.",
+   "ex_en": "For the job you need two years' work experience.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Kenntnisse (Pl.)",
+   "en": "knowledge, skills",
+   "pos": "noun",
+   "ex": "Sie brauchen Kenntnisse in Excel.",
+   "ex_en": "You need Excel skills.",
+   "plural": "–"
+  },
+  {
+   "de": "das Praktikum",
+   "en": "internship, work placement",
+   "pos": "noun",
+   "ex": "Ich habe ein Praktikum bei einer Bank gemacht.",
+   "ex_en": "I did an internship at a bank.",
+   "plural": "die Praktika"
+  },
+  {
+   "de": "die Firma",
+   "en": "company, firm",
+   "pos": "noun",
+   "ex": "Die Firma hat 200 Mitarbeiter.",
+   "ex_en": "The company has 200 employees.",
+   "plural": "die Firmen"
+  },
+  {
+   "de": "der Mitarbeiter",
+   "en": "employee, member of staff (male)",
+   "pos": "noun",
+   "ex": "Wir suchen einen Mitarbeiter für den Kundenservice.",
+   "ex_en": "We're looking for an employee for customer service.",
+   "plural": "die Mitarbeiter"
+  },
+  {
+   "de": "die Mitarbeiterin",
+   "en": "employee, member of staff (female)",
+   "pos": "noun",
+   "ex": "Frau Berger ist eine neue Mitarbeiterin.",
+   "ex_en": "Ms Berger is a new member of staff.",
+   "plural": "die Mitarbeiterinnen"
+  },
+  {
+   "de": "der Arbeitgeber",
+   "en": "employer",
+   "pos": "noun",
+   "ex": "Mein Arbeitgeber bezahlt das Deutschlandticket.",
+   "ex_en": "My employer pays for the Deutschlandticket.",
+   "plural": "die Arbeitgeber"
+  },
+  {
+   "de": "die Abteilung",
+   "en": "department",
+   "pos": "noun",
+   "ex": "In welcher Abteilung arbeiten Sie?",
+   "ex_en": "Which department do you work in?",
+   "plural": "die Abteilungen"
+  },
+  {
+   "de": "das Team",
+   "en": "team",
+   "pos": "noun",
+   "ex": "Unser Team ist klein, aber sehr nett.",
+   "ex_en": "Our team is small but very nice.",
+   "plural": "die Teams"
+  },
+  {
+   "de": "die Aufgabe",
+   "en": "task, duty",
+   "pos": "noun",
+   "ex": "Was sind meine Aufgaben?",
+   "ex_en": "What are my duties?",
+   "plural": "die Aufgaben"
+  },
+  {
+   "de": "die Arbeitszeit",
+   "en": "working hours",
+   "pos": "noun",
+   "ex": "Die Arbeitszeiten sind flexibel.",
+   "ex_en": "The working hours are flexible.",
+   "plural": "die Arbeitszeiten"
+  },
+  {
+   "de": "in Vollzeit / in Teilzeit",
+   "en": "full-time / part-time",
+   "pos": "phrase",
+   "ex": "Ich arbeite in Teilzeit, 20 Stunden pro Woche.",
+   "ex_en": "I work part-time, 20 hours a week."
+  },
+  {
+   "de": "die Überstunde",
+   "en": "overtime (hour)",
+   "pos": "noun",
+   "ex": "Diese Woche habe ich viele Überstunden gemacht.",
+   "ex_en": "I've done a lot of overtime this week.",
+   "plural": "die Überstunden"
+  },
+  {
+   "de": "das Gehalt",
+   "en": "salary",
+   "pos": "noun",
+   "ex": "Das Gehalt ist gut.",
+   "ex_en": "The salary is good.",
+   "plural": "die Gehälter"
+  },
+  {
+   "de": "der Lohn",
+   "en": "wage, pay",
+   "pos": "noun",
+   "ex": "Mein Lohn ist nicht sehr hoch.",
+   "ex_en": "My pay isn't very high.",
+   "plural": "die Löhne"
+  },
+  {
+   "de": "der Vertrag",
+   "en": "contract",
+   "pos": "noun",
+   "ex": "Ich habe gestern den Vertrag unterschrieben.",
+   "ex_en": "I signed the contract yesterday.",
+   "plural": "die Verträge"
+  },
+  {
+   "de": "einstellen",
+   "en": "to hire, to take on; separable",
+   "pos": "verb",
+   "ex": "Die Firma stellt zehn Leute ein.",
+   "ex_en": "The company is hiring ten people.",
+   "forms": "stellt ein, stellte ein, hat eingestellt"
+  },
+  {
+   "de": "kündigen",
+   "en": "to hand in one's notice; to dismiss",
+   "pos": "verb",
+   "ex": "Er hat seine Stelle gekündigt.",
+   "ex_en": "He has quit his job.",
+   "forms": "kündigt, kündigte, hat gekündigt"
+  },
+  {
+   "de": "zuverlässig",
+   "en": "reliable",
+   "pos": "adj",
+   "ex": "Ich bin pünktlich und zuverlässig.",
+   "ex_en": "I'm punctual and reliable."
+  },
+  {
+   "de": "flexibel",
+   "en": "flexible",
+   "pos": "adj",
+   "ex": "Ich bin zeitlich flexibel.",
+   "ex_en": "I'm flexible about working hours."
+  },
+  {
+   "de": "selbstständig",
+   "en": "independent(ly); self-employed",
+   "pos": "adj",
+   "ex": "Ich kann gut selbstständig arbeiten.",
+   "ex_en": "I'm good at working independently."
+  },
+  {
+   "de": "teamfähig",
+   "en": "able to work in a team",
+   "pos": "adj",
+   "ex": "Für die Stelle müssen Sie teamfähig sein.",
+   "ex_en": "For this job you need to be a good team player."
+  },
+  {
+   "de": "sich freuen",
+   "en": "to be pleased, to be glad",
+   "pos": "verb",
+   "ex": "Ich freue mich sehr!",
+   "ex_en": "I'm very pleased!",
+   "forms": "freut sich, freute sich, hat sich gefreut"
+  },
+  {
+   "de": "sich melden",
+   "en": "to get in touch; to report",
+   "pos": "verb",
+   "ex": "Ich melde mich morgen bei Ihnen.",
+   "ex_en": "I'll get in touch with you tomorrow.",
+   "forms": "meldet sich, meldete sich, hat sich gemeldet"
+  },
+  {
+   "de": "sich beeilen",
+   "en": "to hurry",
+   "pos": "verb",
+   "ex": "Beeil dich, wir sind spät dran!",
+   "ex_en": "Hurry up, we're late!",
+   "forms": "beeilt sich, beeilte sich, hat sich beeilt"
+  },
+  {
+   "de": "sich entschuldigen",
+   "en": "to apologise",
+   "pos": "verb",
+   "ex": "Ich entschuldige mich für den Fehler.",
+   "ex_en": "I apologise for the mistake.",
+   "forms": "entschuldigt sich, entschuldigte sich, hat sich entschuldigt"
+  },
+  {
+   "de": "sich treffen",
+   "en": "to meet (each other)",
+   "pos": "verb",
+   "ex": "Wir treffen uns um zehn im Büro.",
+   "ex_en": "We're meeting at ten in the office.",
+   "forms": "trifft sich, traf sich, hat sich getroffen"
+  },
+  {
+   "de": "sich ausruhen",
+   "en": "to rest, to have a rest; separable",
+   "pos": "verb",
+   "ex": "Am Wochenende ruhe ich mich aus.",
+   "ex_en": "At the weekend I have a rest.",
+   "forms": "ruht sich aus, ruhte sich aus, hat sich ausgeruht"
+  },
+  {
+   "de": "sich fühlen",
+   "en": "to feel",
+   "pos": "verb",
+   "ex": "Ich fühle mich im Team sehr wohl.",
+   "ex_en": "I feel very at home in the team.",
+   "forms": "fühlt sich, fühlte sich, hat sich gefühlt"
+  },
+  {
+   "de": "sich anziehen",
+   "en": "to get dressed; separable",
+   "pos": "verb",
+   "ex": "Ich ziehe mich schnell an.",
+   "ex_en": "I'm getting dressed quickly.",
+   "forms": "zieht sich an, zog sich an, hat sich angezogen"
+  },
+  {
+   "de": "sich konzentrieren",
+   "en": "to concentrate",
+   "pos": "verb",
+   "ex": "Im Großraumbüro kann ich mich nicht konzentrieren.",
+   "ex_en": "I can't concentrate in the open-plan office.",
+   "forms": "konzentriert sich, konzentrierte sich, hat sich konzentriert"
+  },
+  {
+   "de": "zurückrufen",
+   "en": "to call back; separable",
+   "pos": "verb",
+   "ex": "Kann ich Sie später zurückrufen?",
+   "ex_en": "Can I call you back later?",
+   "forms": "ruft zurück, rief zurück, hat zurückgerufen"
+  },
+  {
+   "de": "verbinden",
+   "en": "to connect, to put through (on the phone)",
+   "pos": "verb",
+   "ex": "Einen Moment, ich verbinde Sie.",
+   "ex_en": "One moment, I'll put you through.",
+   "forms": "verbindet, verband, hat verbunden"
+  },
+  {
+   "de": "am Apparat",
+   "en": "speaking (on the phone)",
+   "pos": "phrase",
+   "ex": "Berger am Apparat. Guten Tag!",
+   "ex_en": "Berger speaking. Hello!"
+  },
+  {
+   "de": "Auf Wiederhören!",
+   "en": "Goodbye! (on the phone)",
+   "pos": "phrase",
+   "ex": "Vielen Dank, auf Wiederhören!",
+   "ex_en": "Thank you very much, goodbye!"
+  },
+  {
+   "de": "die Nachricht",
+   "en": "message; (Pl.) the news",
+   "pos": "noun",
+   "ex": "Kann ich eine Nachricht für Frau Berger hinterlassen?",
+   "ex_en": "Can I leave a message for Ms Berger?",
+   "plural": "die Nachrichten"
+  },
+  {
+   "de": "Sehr geehrte Damen und Herren,",
+   "en": "Dear Sir or Madam, (formal letter)",
+   "pos": "phrase",
+   "ex": "Sehr geehrte Damen und Herren, ich bewerbe mich als Koch.",
+   "ex_en": "Dear Sir or Madam, I am applying for the position of chef."
+  },
+  {
+   "de": "Mit freundlichen Grüßen",
+   "en": "Yours sincerely / Kind regards (formal letter)",
+   "pos": "phrase",
+   "ex": "Am Ende schreibe ich „Mit freundlichen Grüßen“ und meinen Namen.",
+   "ex_en": "At the end I write 'Kind regards' and my name."
+  },
+  {
+   "de": "wenn",
+   "en": "if; when(ever) (verb goes to the end)",
+   "pos": "conj",
+   "ex": "Wenn ich Zeit habe, lese ich.",
+   "ex_en": "When I have time, I read."
+  },
+  {
+   "de": "als",
+   "en": "when (one time in the past; verb goes to the end)",
+   "pos": "conj",
+   "ex": "Als ich 20 war, bin ich nach Berlin gezogen.",
+   "ex_en": "When I was 20, I moved to Berlin."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "reflexive-verben",
+   "title": "Reflexive Verben: sich bewerben, sich freuen",
+   "explain": "A **reflexive verb** has an object that refers back to the subject: *I wash **myself***. English rarely uses *myself* with such verbs (*I hurry, I apply, I'm pleased*), but in German many common verbs always need a **reflexive pronoun**: **sich beeilen, sich freuen, sich bewerben, sich vorstellen, sich melden, sich treffen, sich ausruhen, sich entschuldigen, sich konzentrieren**.\n\n| | reflexive pronoun | example |\n|---|---|---|\n| ich | **mich** | Ich bewerbe **mich** als Koch. |\n| du | **dich** | Beeil **dich**! |\n| er / sie / es | **sich** | Sie freut **sich**. |\n| wir | **uns** | Wir treffen **uns** um zehn. |\n| ihr | **euch** | Stellt **euch** bitte vor! |\n| sie / Sie | **sich** | Bewerben Sie **sich** online! |\n\nThe pronouns are the Akkusativ pronouns, except for **sich** in the 3rd person and with *Sie* (always a small *s*).\n\n**Position:** the reflexive pronoun comes straight **after the conjugated verb**, or after the subject when the subject comes after the verb:\n- Ich **melde mich** morgen. → Morgen **melde ich mich**.\n- **Hast** du **dich** schon **beworben**? – Have you applied yet?\n- …, weil ich **mich** sehr **freue**. (subordinate clause: verb at the end)\n\n**Perfekt:** reflexive verbs take **haben**: *Ich **habe mich** gestern **beworben**.*\n\n**Some verbs can be both:** *Ich stelle **meinen Kollegen** vor* (I introduce my colleague) – *Ich stelle **mich** vor* (I introduce myself). *Ich ziehe **das Kind** an* – *Ich ziehe **mich** an*.\n\n**One more form:** when there is another Akkusativ object, the reflexive pronoun goes into the **Dativ**. Only *ich* and *du* look different: *Ich wasche **mir** die Hände. Zieh **dir** eine Jacke an!*\n\n**Step by step:** 1. Learn the verb with *sich* (*sich freuen*). 2. Replace *sich* with the pronoun that matches the subject. 3. Put it right after the conjugated verb (or the subject after an inversion).\n\n**Pitfalls:** 1. Forgetting the pronoun: ~~*Ich freue*~~ → **Ich freue mich**. 2. Using *sich* for every person: ~~*Wir treffen sich*~~ → **Wir treffen uns**. 3. Capitalising *sich* with *Sie*: it's *Melden Sie **sich***, never ~~*Sich*~~.\n\n**uns, euch, sich can also mean \"each other\".** In the plural, the same pronouns can show that people do something to one another:\n\n- *Wir **sehen uns** morgen.* – We'll see each other tomorrow.\n- *Wo **trefft ihr euch**?* – Where are you meeting?\n- *Anna und Tom **kennen sich** gut.* – Anna and Tom know each other well.\n\n**Building words.** Job adverts are full of long words, but many are built from parts you know:\n\n| pattern | meaning | examples |\n|---|---|---|\n| verb stem + **-er** | a person who does it (*der*) | arbeiten → der Arbeit**er**, bewerben → der Bewerb**er** |\n| + **-in** | a woman (*die*, plural *-innen*) | die Bewerber**in**, die Kolleg**in**, die Ärzt**in** |\n| verb stem + **-ung** | the action or result (always *die*) | bewerben → die Bewerb**ung**, wohnen → die Wohn**ung** |\n| noun + noun | the **last** noun gives the gender and the main meaning | die Arbeit + der Platz → **der** Arbeit**s**platz |\n| **un-** + adjective | the opposite | freundlich → **un**freundlich, glücklich → **un**glücklich |\n| noun + **-los** | without | die Arbeit → arbeits**los**, die Kosten → kosten**los** |",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich freue ___ sehr!",
+     "answers": [
+      "mich"
+     ],
+     "en": "I'm very pleased!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Beeil ___! Der Bus kommt.",
+     "answers": [
+      "dich"
+     ],
+     "en": "Hurry up! The bus is coming."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir treffen ___ um neun im Büro.",
+     "answers": [
+      "uns"
+     ],
+     "en": "We're meeting at nine in the office."
+    },
+    {
+     "type": "gap",
+     "prompt": "Herr Klein bewirbt ___ bei einer Bank.",
+     "answers": [
+      "sich"
+     ],
+     "en": "Mr Klein is applying to a bank."
+    },
+    {
+     "type": "gap",
+     "prompt": "Können Sie ___ bitte kurz vorstellen?",
+     "answers": [
+      "sich"
+     ],
+     "en": "Could you briefly introduce yourself, please?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe ___ für den Fehler entschuldigt.",
+     "answers": [
+      "mich"
+     ],
+     "en": "I apologised for the mistake."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich ___ mich als Verkäuferin.",
+     "options": [
+      "bewerbe",
+      "bewirbt",
+      "bewerben"
+     ],
+     "answer": 0,
+     "explain": "*ich* → *bewerbe*. The vowel change *e → i* is only for *du* and *er/sie/es*: *du bewirbst, sie bewirbt*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which word order is correct?",
+     "options": [
+      "Morgen ich melde mich.",
+      "Morgen melde ich mich.",
+      "Morgen melde mich ich."
+     ],
+     "answer": 1,
+     "explain": "Verb in position 2, then the subject, then the reflexive pronoun."
+    },
+    {
+     "type": "choice",
+     "prompt": "Frau Klein ___ sich gestern beworben.",
+     "options": [
+      "ist",
+      "hat",
+      "haben"
+     ],
+     "answer": 1,
+     "explain": "Reflexive verbs form the Perfekt with *haben*; *Frau Klein* (= *sie*, she) → *hat*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Ich wasche mich die Hände.",
+      "Ich wasche mir die Hände.",
+      "Ich wasche mich meine Hände."
+     ],
+     "answer": 1,
+     "explain": "There's already an Akkusativ object (*die Hände*), so the reflexive pronoun is Dativ: *mir*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Change the subject to 'wir': Ich ruhe mich am Wochenende aus.",
+     "answers": [
+      "Wir ruhen uns am Wochenende aus."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the Perfekt: Er meldet sich nicht.",
+     "answers": [
+      "Er hat sich nicht gemeldet."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Start with 'Heute': Ich bewerbe mich bei Siemens.",
+     "answers": [
+      "Heute bewerbe ich mich bei Siemens."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "morgen",
+      "um",
+      ".",
+      "Uhr",
+      "Wir",
+      "zehn",
+      "uns",
+      "treffen"
+     ],
+     "answers": [
+      "Wir treffen uns morgen um zehn Uhr.",
+      "Morgen treffen wir uns um zehn Uhr."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Hurry up! (du)",
+     "answers": [
+      "Beeil dich!",
+      "Beeile dich!"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I can't concentrate.",
+     "answers": [
+      "Ich kann mich nicht konzentrieren."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir sehen ___ morgen im Büro.",
+     "answers": [
+      "uns"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Anna und Tom kennen ___ schon lange.",
+     "answers": [
+      "sich"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We're meeting on Friday.",
+     "answers": [
+      "Wir treffen uns am Freitag.",
+      "Am Freitag treffen wir uns."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe gestern meine ___ geschickt.",
+     "answers": [
+      "Bewerbung"
+     ],
+     "hint": "sich bewerben"
+    },
+    {
+     "type": "gap",
+     "prompt": "Frau Kaya arbeitet mit mir zusammen. Sie ist meine ___.",
+     "answers": [
+      "Kollegin"
+     ],
+     "hint": "der Kollege"
+    },
+    {
+     "type": "choice",
+     "prompt": "Welcher Artikel passt? ___ Arbeitsplatz (die Arbeit + der Platz)",
+     "options": [
+      "der",
+      "die",
+      "das"
+     ],
+     "answer": 0,
+     "explain": "In a compound, the last noun gives the gender: *der Platz* → *der Arbeitsplatz*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er hat im Moment keine Arbeit. Er ist ___.",
+     "answers": [
+      "arbeitslos"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Kellner ist nicht freundlich. Er ist ___.",
+     "answers": [
+      "unfreundlich"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Frau Berger ist heute nicht da. Sie ___ sich morgen bei Ihnen.",
+     "answers": [
+      "meldet"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Zug fährt gleich von Gleis 4 ab. Wir müssen ___ beeilen!",
+     "answers": [
+      "uns"
+     ],
+     "en": "The train is about to leave from platform 4. We must hurry!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich ärgere ___ über die Durchsage.",
+     "answers": [
+      "mich"
+     ],
+     "en": "The announcement annoys me."
+    }
+   ]
+  },
+  {
+   "id": "nebensatz-wenn-als",
+   "title": "Nebensätze mit wenn und als",
+   "explain": "English *when* has two German translations, and *if* often becomes **wenn** too. Both **wenn** and **als** start a subordinate clause, so the conjugated verb goes to the **end**, like after *weil* and *dass*.\n\n| | use | example |\n|---|---|---|\n| **als** | **one** event or **one** period in the **past** | **Als** ich zehn **war**, sind wir nach Berlin gezogen. |\n| **wenn** | the present or future: *if / when* | **Wenn** ich Zeit **habe**, rufe ich dich an. |\n| **wenn** (often *immer wenn*) | something that happened **again and again** in the past | **Immer wenn** ich krank **war**, hat Oma Suppe gekocht. |\n\n**New word order: the subordinate clause first.** You can put the *wenn*/*als* clause at the start. Then it counts as **position 1**, and the verb of the main clause comes **right after the comma**: **verb, verb**.\n\n- **Wenn** ich müde **bin**, **trinke** ich einen Kaffee. – When I'm tired, I drink a coffee.\n- Ich **trinke** einen Kaffee, **wenn** ich müde **bin**. – the same, main clause first.\n- **Als** ich die Stelle **bekommen habe**, **habe** ich **mich** sehr **gefreut**. – When I got the job, I was really pleased.\n- **Wenn** Sie Fragen **haben**, **melden** Sie sich bitte. – If you have any questions, please get in touch.\n- **Als** ich in Lissabon **gewohnt habe**, **habe** ich in einem Callcenter gearbeitet. – When I lived in Lisbon, I worked in a call centre.\n\n(This works for *weil* and *dass* too: ***Weil** ich krank **bin**, **bleibe** ich zu Hause.*)\n\n**Step by step:** 1. Past, and only once (or one period)? → **als**. Otherwise → **wenn**. 2. Verb at the end of that clause. 3. If the clause comes first: comma, then the main verb immediately, then the subject.\n\n**Pitfalls:** 1. Using *wenn* for a single past event: ~~*Wenn ich nach Deutschland gekommen bin, …*~~ → **Als** ich nach Deutschland gekommen bin, … 2. Keeping English order after the clause: ~~*Wenn ich Zeit habe, ich lerne*~~ → *Wenn ich Zeit habe, **lerne ich***. 3. Don't confuse **wenn** (when/if, conjunction) with **wann** (when?, question word): ***Wann** beginnt das Gespräch?*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "___ ich zehn war, sind wir nach Berlin gezogen.",
+     "answers": [
+      "Als"
+     ],
+     "en": "When I was ten, we moved to Berlin."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ich morgen Zeit habe, rufe ich dich an.",
+     "answers": [
+      "Wenn"
+     ],
+     "en": "If I have time tomorrow, I'll call you."
+    },
+    {
+     "type": "gap",
+     "prompt": "Immer ___ ich nach Hause gekommen bin, hat meine Mutter gekocht.",
+     "answers": [
+      "wenn"
+     ],
+     "en": "Whenever I came home, my mother cooked."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ du Fragen hast, melde dich!",
+     "answers": [
+      "Wenn"
+     ],
+     "en": "If you have any questions, get in touch!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Wenn das Wetter gut ist, ___ wir ins Schwimmbad. (gehen)",
+     "answers": [
+      "gehen"
+     ],
+     "en": "When the weather's good, we go to the swimming pool."
+    },
+    {
+     "type": "gap",
+     "prompt": "Als ich die Stelle bekommen habe, ___ ich mich sehr gefreut.",
+     "answers": [
+      "habe"
+     ],
+     "en": "When I got the job, I was very pleased."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ ich 2019 nach Deutschland gekommen bin, habe ich kaum etwas verstanden.",
+     "options": [
+      "Wenn",
+      "Als",
+      "Wann"
+     ],
+     "answer": 1,
+     "explain": "One event in the past → *als*."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ beginnt das Vorstellungsgespräch? – Um zehn.",
+     "options": [
+      "Wenn",
+      "Als",
+      "Wann"
+     ],
+     "answer": 2,
+     "explain": "This is a question: the question word is *wann*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wenn ich müde bin, …",
+     "options": [
+      "ich trinke einen Kaffee.",
+      "trinke ich einen Kaffee.",
+      "einen Kaffee ich trinke."
+     ],
+     "answer": 1,
+     "explain": "The *wenn*-clause is position 1, so the main verb comes straight after the comma."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich bin immer nervös, wenn ich …",
+     "options": [
+      "muss auf Deutsch telefonieren.",
+      "auf Deutsch telefonieren muss.",
+      "auf Deutsch muss telefonieren."
+     ],
+     "answer": 1,
+     "explain": "In the *wenn*-clause the conjugated verb (*muss*) goes to the very end."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with 'wenn' (start with wenn): Ich habe Zeit. Ich lerne Deutsch.",
+     "answers": [
+      "Wenn ich Zeit habe, lerne ich Deutsch."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with 'als' (start with als): Ich war 18. Ich habe ein Praktikum gemacht.",
+     "answers": [
+      "Als ich 18 war, habe ich ein Praktikum gemacht."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with 'wenn' (start with wenn): Die Chefin ist nicht da. Ich gehe früher nach Hause.",
+     "answers": [
+      "Wenn die Chefin nicht da ist, gehe ich früher nach Hause."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "habe",
+      "viel",
+      "gesprochen",
+      "Als",
+      "habe",
+      ".",
+      "Wien",
+      "in",
+      "gewohnt",
+      "ich",
+      "ich",
+      "Deutsch",
+      ","
+     ],
+     "answers": [
+      "Als ich in Wien gewohnt habe, habe ich viel Deutsch gesprochen.",
+      "Ich habe viel Deutsch gesprochen, als ich in Wien gewohnt habe."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "If I get the job, I'll celebrate.",
+     "answers": [
+      "Wenn ich die Stelle bekomme, feiere ich.",
+      "Ich feiere, wenn ich die Stelle bekomme.",
+      "Wenn ich die Stelle bekomme, dann feiere ich.",
+      "Wenn ich den Job bekomme, feiere ich.",
+      "Ich feiere, wenn ich den Job bekomme.",
+      "Wenn ich den Job bekomme, dann feiere ich.",
+      "Wenn ich die Stelle bekomme, werde ich feiern.",
+      "Wenn ich den Job bekomme, werde ich feiern."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "When I was a child, I lived in Hamburg.",
+     "answers": [
+      "Als ich ein Kind war, habe ich in Hamburg gewohnt.",
+      "Ich habe in Hamburg gewohnt, als ich ein Kind war.",
+      "Als ich ein Kind war, wohnte ich in Hamburg.",
+      "Als ich Kind war, habe ich in Hamburg gewohnt.",
+      "Ich habe in Hamburg gewohnt, als ich Kind war.",
+      "Als ich Kind war, wohnte ich in Hamburg.",
+      "Als ich klein war, habe ich in Hamburg gewohnt.",
+      "Ich habe in Hamburg gewohnt, als ich klein war.",
+      "Als ich klein war, wohnte ich in Hamburg.",
+      "Ich wohnte in Hamburg, als ich ein Kind war.",
+      "Als ich ein Kind war, habe ich in Hamburg gelebt.",
+      "Als ich ein Kind war, lebte ich in Hamburg.",
+      "Ich habe in Hamburg gelebt, als ich ein Kind war.",
+      "Ich lebte in Hamburg, als ich ein Kind war.",
+      "Ich wohnte in Hamburg, als ich Kind war.",
+      "Als ich Kind war, habe ich in Hamburg gelebt.",
+      "Als ich Kind war, lebte ich in Hamburg.",
+      "Ich habe in Hamburg gelebt, als ich Kind war.",
+      "Ich lebte in Hamburg, als ich Kind war.",
+      "Ich wohnte in Hamburg, als ich klein war.",
+      "Als ich klein war, habe ich in Hamburg gelebt.",
+      "Als ich klein war, lebte ich in Hamburg.",
+      "Ich habe in Hamburg gelebt, als ich klein war.",
+      "Ich lebte in Hamburg, als ich klein war."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Am Telefon: Sie möchten mit Frau Berger sprechen. Was sagen Sie?",
+     "options": [
+      "Kann ich bitte Frau Berger sprechen?",
+      "Ich spreche Frau Berger.",
+      "Frau Berger am Apparat."
+     ],
+     "answer": 0,
+     "explain": "*… am Apparat* is what Frau Berger herself says when she answers the phone."
+    },
+    {
+     "type": "translate",
+     "prompt": "When I get home, I'll call you back.",
+     "answers": [
+      "Wenn ich nach Hause komme, rufe ich dich zurück.",
+      "Wenn ich nach Hause komme, rufe ich Sie zurück.",
+      "Ich rufe dich zurück, wenn ich nach Hause komme.",
+      "Ich rufe Sie zurück, wenn ich nach Hause komme.",
+      "Wenn ich zu Hause bin, rufe ich dich zurück.",
+      "Wenn ich zu Hause bin, rufe ich Sie zurück.",
+      "Ich rufe dich zurück, wenn ich zu Hause bin.",
+      "Ich rufe Sie zurück, wenn ich zu Hause bin."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ wir letztes Jahr auf der Insel waren, haben wir viele Sehenswürdigkeiten gesehen.",
+     "answers": [
+      "Als"
+     ],
+     "en": "When we were on the island last year, we saw a lot of sights."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ich verreise, packe ich mein Gepäck immer am Abend vorher.",
+     "answers": [
+      "Wenn"
+     ],
+     "en": "Whenever I travel, I always pack my luggage the evening before."
+    },
+    {
+     "type": "translate",
+     "prompt": "If you have a student card, you get a reduction on the ticket.",
+     "answers": [
+      "Wenn du einen Studentenausweis hast, bekommst du eine Ermäßigung auf die Fahrkarte."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reflexiv-dativ",
+   "title": "Reflexivpronomen im Dativ: mir die Hände waschen",
+   "explain": "You know *Ich wasche **mich***: I wash myself, so *mich* is the Akkusativ object. But what if you wash only your hands? Then *die Hände* is the Akkusativ object, and the reflexive pronoun moves into the **Dativ**. It says who the action is for or on: *Ich wasche **mir** die Hände.*\n\n| | Akkusativ: whole person | Dativ: + another object |\n|---|---|---|\n| ich | Ich wasche **mich**. | Ich wasche **mir** die Hände. |\n| du | Du wäschst **dich**. | Du wäschst **dir** die Hände. |\n| er / sie / es | Er wäscht **sich**. | Er wäscht **sich** die Hände. |\n| wir | Wir waschen **uns**. | Wir waschen **uns** die Hände. |\n| ihr | Ihr wascht **euch**. | Ihr wascht **euch** die Hände. |\n| sie / Sie | Sie waschen **sich**. | Sie waschen **sich** die Hände. |\n\nOnly **mir** and **dir** look different. All the others stay the same.\n\n- *Ich putze **mir** die Zähne.* — I'm brushing my teeth.\n- *Zieh **dir** die Schuhe aus!* — Take your shoes off!\n- *Anna kauft **sich** ein Fahrrad.* — Anna is buying herself a bike.\n- *Ich habe **mir** die Haare gewaschen.* — I've washed my hair.\n\n**Where you'll use it:** body parts (*die Hände waschen, die Zähne putzen*), clothes (*die Jacke anziehen, die Schuhe ausziehen*), and things you do for yourself (*sich etwas kaufen*).\n\n**Step by step:** (1) Is there another Akkusativ object? Then use the Dativ pronoun. (2) Put the pronoun straight after the conjugated verb, or after the subject if the subject follows the verb. (3) Use the article, not *my*: *die Hände*.\n\n**Pitfall 1:** English says *my hands*, German says *mir die Hände*. ~~Ich wasche mich die Hände~~ is wrong, and *Ich wasche meine Hände* is correct but sounds less natural.\n\n**Pitfall 2:** *sich* and *ihm / ihr* are different people. *Er wäscht **sich** die Hände* means his own hands. *Er wäscht **ihm** die Hände* means someone else's.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich wasche ___ die Hände.",
+     "answers": [
+      "mir"
+     ],
+     "en": "I'm washing my hands."
+    },
+    {
+     "type": "gap",
+     "prompt": "Putz ___ bitte die Zähne!",
+     "answers": [
+      "dir"
+     ],
+     "en": "Please brush your teeth!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Er wäscht ___ die Haare.",
+     "answers": [
+      "sich"
+     ],
+     "en": "He's washing his hair."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir ziehen ___ die Schuhe aus.",
+     "answers": [
+      "uns"
+     ],
+     "en": "We're taking our shoes off."
+    },
+    {
+     "type": "gap",
+     "prompt": "Zieht ___ eine Jacke an!",
+     "answers": [
+      "euch"
+     ],
+     "en": "Put a jacket on! (to several people)"
+    },
+    {
+     "type": "choice",
+     "prompt": "Morgens wasche ich ___ und dann putze ich ___ die Zähne.",
+     "options": [
+      "mich … mir",
+      "mir … mich",
+      "mich … mich"
+     ],
+     "answer": 0,
+     "explain": "*Ich wasche mich* has no other object, so Akkusativ. *die Zähne* is the Akkusativ object in the second part, so the pronoun is Dativ: *mir*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wasch ___ die Hände!",
+     "options": [
+      "dich",
+      "dir",
+      "deine"
+     ],
+     "answer": 1,
+     "explain": "*die Hände* is the Akkusativ object, so the pronoun is Dativ: *dir*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Anna kauft ___ ein Fahrrad. (for herself)",
+     "options": [
+      "sich",
+      "ihr",
+      "sie"
+     ],
+     "answer": 0,
+     "explain": "It's for the subject, so *sich*. *ihr* would mean it's for another woman."
+    },
+    {
+     "type": "order",
+     "words": [
+      "dir",
+      "Hände",
+      "Hast",
+      "gewaschen",
+      "die",
+      "du",
+      "?"
+     ],
+     "answers": [
+      "Hast du dir die Hände gewaschen?"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "neue",
+      "gekauft",
+      "habe",
+      "Jacke",
+      "Gestern",
+      "mir",
+      "eine",
+      "ich",
+      "."
+     ],
+     "answers": [
+      "Gestern habe ich mir eine neue Jacke gekauft.",
+      "Ich habe mir gestern eine neue Jacke gekauft."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the Perfekt: Ich ziehe mir die Schuhe an.",
+     "answers": [
+      "Ich habe mir die Schuhe angezogen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I'm buying myself a new jacket.",
+     "answers": [
+      "Ich kaufe mir eine neue Jacke."
+     ]
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Ein Anruf bei Grünwerk",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Empfang",
+    "de": "Firma Grünwerk, guten Tag, Sie sprechen mit Lisa Brandt.",
+    "en": "Grünwerk, good morning, Lisa Brandt speaking."
+   },
+   {
+    "who": "Daniel",
+    "de": "Guten Tag, mein Name ist Daniel Costa. Ich habe Ihre Stellenanzeige im Internet gelesen: Sie suchen einen Mitarbeiter für den Kundenservice.",
+    "en": "Hello, my name is Daniel Costa. I read your job advert online: you're looking for someone for customer service."
+   },
+   {
+    "who": "Empfang",
+    "de": "Ja, richtig. Einen Moment, bitte, ich verbinde Sie mit Frau Berger.",
+    "en": "Yes, that's right. One moment, please, I'll put you through to Ms Berger."
+   },
+   {
+    "who": "Frau Berger",
+    "de": "Berger am Apparat. Guten Tag, Herr Costa!",
+    "en": "Berger speaking. Hello, Mr Costa!"
+   },
+   {
+    "who": "Daniel",
+    "de": "Guten Tag, Frau Berger. Ich möchte mich gern bei Ihnen bewerben. Ist die Stelle noch frei?",
+    "en": "Hello, Ms Berger. I'd like to apply for a job with you. Is the position still open?"
+   },
+   {
+    "who": "Frau Berger",
+    "de": "Ja, sie ist noch frei. Haben Sie schon Erfahrung im Kundenservice?",
+    "en": "Yes, it's still open. Do you have any experience in customer service?"
+   },
+   {
+    "who": "Daniel",
+    "de": "Ja. Als ich in Lissabon gewohnt habe, habe ich drei Jahre in einem Callcenter gearbeitet. Als Student habe ich außerdem in einer Jugendherberge am Strand gearbeitet.",
+    "en": "Yes. When I lived in Lisbon, I worked in a call centre for three years. As a student I also worked in a youth hostel on the beach."
+   },
+   {
+    "who": "Frau Berger",
+    "de": "Sehr gut. Und wie sind Ihre Deutschkenntnisse? Am Telefon ist Deutsch natürlich sehr wichtig.",
+    "en": "Very good. And how is your German? On the phone, German is very important of course."
+   },
+   {
+    "who": "Daniel",
+    "de": "Ich spreche Deutsch auf B1-Niveau und lerne jeden Abend. Wenn ich nervös bin, mache ich manchmal Fehler, aber die Kunden verstehen mich gut.",
+    "en": "My German is at B1 level and I study every evening. When I'm nervous I sometimes make mistakes, but customers understand me well."
+   },
+   {
+    "who": "Frau Berger",
+    "de": "Das klingt gut. Möchten Sie in Vollzeit oder in Teilzeit arbeiten?",
+    "en": "That sounds good. Would you like to work full-time or part-time?"
+   },
+   {
+    "who": "Daniel",
+    "de": "In Vollzeit. Ich bin auch flexibel und kann am Samstag arbeiten.",
+    "en": "Full-time. I'm also flexible and can work on Saturdays."
+   },
+   {
+    "who": "Frau Berger",
+    "de": "Prima. Schicken Sie mir bitte Ihren Lebenslauf und ein kurzes Anschreiben per E-Mail.",
+    "en": "Great. Please send me your CV and a short cover letter by e-mail."
+   },
+   {
+    "who": "Daniel",
+    "de": "Ja, gern. Das mache ich heute noch.",
+    "en": "Yes, of course. I'll do that today."
+   },
+   {
+    "who": "Frau Berger",
+    "de": "Wenn alles passt, laden wir Sie zu einem Vorstellungsgespräch ein. Ich melde mich dann in ein paar Tagen bei Ihnen.",
+    "en": "If everything fits, we'll invite you for an interview. I'll get in touch with you in a few days."
+   },
+   {
+    "who": "Daniel",
+    "de": "Vielen Dank, ich freue mich! Darf ich noch etwas fragen? Wie groß ist das Team?",
+    "en": "Thank you very much, I'm pleased! May I ask one more thing? How big is the team?"
+   },
+   {
+    "who": "Frau Berger",
+    "de": "Wir sind acht Leute. Das Team ist jung und sehr nett. Also, Herr Costa, bis bald! Unser Büro liegt direkt an der Autobahn, nicht weit vom Flughafen.",
+    "en": "There are eight of us. The team is young and very nice. Well, Mr Costa, speak soon! Our office is right by the motorway, not far from the airport."
+   },
+   {
+    "who": "Daniel",
+    "de": "Auf Wiederhören, Frau Berger!",
+    "en": "Goodbye, Ms Berger!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum ruft Daniel bei Grünwerk an?",
+    "options": [
+     "Er möchte sich bewerben.",
+     "Er hat ein Problem mit einem Produkt.",
+     "Er möchte Frau Brandt sprechen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Wo hat Daniel schon im Kundenservice gearbeitet?",
+    "options": [
+     "in Berlin",
+     "in einem Callcenter in Lissabon",
+     "bei Grünwerk"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was passiert, wenn Daniel nervös ist?",
+    "options": [
+     "Er spricht Portugiesisch.",
+     "Er macht manchmal Fehler.",
+     "Er kann nicht telefonieren."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was soll Daniel schicken?",
+    "options": [
+     "seinen Lebenslauf und ein Anschreiben",
+     "ein Foto",
+     "sein Zeugnis"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Frau Berger meldet ___ in ein paar Tagen bei Daniel.",
+    "answers": [
+     "sich"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie viele Leute arbeiten im Team?",
+    "options": [
+     "fünf",
+     "acht",
+     "zehn"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Das Vorstellungsgespräch",
+  "setting_en": "You have applied for a part-time job at the reception of a hotel in Munich. Today is your job interview with the hotel manager.",
+  "role": "Herr Wagner, about 50, manager of a mid-sized hotel. Friendly but formal; uses 'Sie'. Speaks clear, slow A2 German: short questions, Perfekt, reflexive verbs (sich vorstellen, sich bewerben) and wenn/als clauses. Asks about experience, strengths, languages and when the learner can work, and answers the learner's questions about the job.",
+  "goals": [
+   "Introduce yourself (Darf ich mich kurz vorstellen? …)",
+   "Talk about your experience with an als-clause (Als ich in … gewohnt habe, …)",
+   "Name two of your strengths (zuverlässig, teamfähig, flexibel …)",
+   "Say which languages you speak",
+   "Say when you can work, with a wenn-clause",
+   "Ask a question about the job (Arbeitszeiten, Aufgaben, Gehalt)"
+  ],
+  "opener": "Guten Tag! Schön, dass Sie da sind. Bitte nehmen Sie Platz. Stellen Sie sich doch bitte kurz vor.",
+  "useful": [
+   "Darf ich mich kurz vorstellen? Ich heiße …",
+   "Als ich in … gewohnt habe, habe ich als … gearbeitet.",
+   "Ich bin zuverlässig und teamfähig.",
+   "Ich spreche … und ein bisschen Deutsch.",
+   "Wenn es nötig ist, kann ich auch am Wochenende arbeiten.",
+   "Wie sind die Arbeitszeiten?",
+   "Was sind meine Aufgaben?",
+   "Vielen Dank für das Gespräch!"
+  ],
+  "lines": [
+   {
+    "de": "Darf ich mich kurz vorstellen?",
+    "en": "May I briefly introduce myself?"
+   },
+   {
+    "de": "Als ich in Spanien gewohnt habe, habe ich als Kellner gearbeitet.",
+    "en": "When I lived in Spain, I worked as a waiter.",
+    "frame": "Als ich in … gewohnt habe, habe ich als … gearbeitet."
+   },
+   {
+    "de": "Ich bin zuverlässig und teamfähig.",
+    "en": "I'm reliable and a good team player."
+   },
+   {
+    "de": "Ich spreche Englisch und ein bisschen Deutsch.",
+    "en": "I speak English and a little German.",
+    "frame": "Ich spreche … und ein bisschen Deutsch."
+   },
+   {
+    "de": "Wenn es nötig ist, kann ich auch am Wochenende arbeiten.",
+    "en": "If necessary, I can also work at the weekend.",
+    "frame": "Wenn es nötig ist, kann ich auch … arbeiten."
+   },
+   {
+    "de": "Wie sind die Arbeitszeiten?",
+    "en": "What are the working hours?"
+   },
+   {
+    "de": "Was sind meine Aufgaben?",
+    "en": "What are my tasks?"
+   },
+   {
+    "de": "Vielen Dank für das Gespräch!",
+    "en": "Thank you very much for the interview."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You have read a job advert: a café is looking for a part-time employee. Write a short application e-mail: introduce yourself, describe your experience, say why you want the job, say when you can work, and ask for an interview.",
+  "task_de": "Das Café Lindner sucht eine Aushilfe in Teilzeit. Schreiben Sie eine kurze Bewerbung per E-Mail.",
+  "points": [
+   "Wer sind Sie? (sich vorstellen)",
+   "Welche Erfahrung haben Sie? (Als ich …, …)",
+   "Warum möchten Sie die Stelle? (weil …)",
+   "Wann können Sie arbeiten? (Wenn …, …)",
+   "Bitte um ein Vorstellungsgespräch"
+  ],
+  "min_words": 60
+ },
+ "real": [
+  {
+   "title": "Bewerbung",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/bewerbung/l-40584841",
+   "minutes": 20,
+   "task": "Watch, then do the exercises on job adverts and a simple CV. Pick out the main points of the adverts (Stelle, Voraussetzungen, Arbeitszeit) and write 2 sentences with sich bewerben um / sich freuen auf."
+  },
+  {
+   "title": "12 Questions You Can Hear in a Job Interview in Germany | Super Easy German (163)",
+   "source": "Super Easy German (Easy German)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=I1y460_dViU",
+   "minutes": 10,
+   "task": "Watch with German subtitles. Answer each of the 12 questions aloud, using at least one wenn-clause and one als-clause (Als ich 20 war, habe ich ... gearbeitet)."
+  }
+ ]
+}

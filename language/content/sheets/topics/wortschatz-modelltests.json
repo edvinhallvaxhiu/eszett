@@ -1,0 +1,112 @@
+{
+  "id": "wortschatz-modelltests",
+  "title": "Wortschatz B1: Bewegung, Stimme, Natur",
+  "subtitle": "B1 words by topic: exercise, the voice, nature and travel, useful verbs, small words",
+  "level": "B1",
+  "pages": 1,
+  "blocks": [
+    {
+      "id": "bewegung",
+      "type": "table",
+      "title": "Sport und Bewegung",
+      "subtitle": "Exercise and the body",
+      "head": ["Wort", "meaning"],
+      "rowhead": true,
+      "rows": [
+        ["die Bewegung", "movement, exercise"],
+        ["das Gehen", "walking"],
+        ["zügig", "brisk, quick"],
+        ["das Trainingspensum", "amount of training, training load"],
+        ["die Kraft", "strength, power"],
+        ["belasten", "to strain, to put stress on"],
+        ["das Gelenk", "joint"],
+        ["das Band (die Bänder)", "ligament"],
+        ["abrupt", "sudden, abrupt"],
+        ["empfehlenswert", "advisable, worth recommending"],
+        ["animieren", "to encourage, to motivate"]
+      ],
+      "note": "das Band (Bänder) is a ligament or a ribbon; der Band (Bände) is a volume, a book: der Bildband."
+    },
+    {
+      "id": "stimme",
+      "type": "table",
+      "title": "Stimme und Alter",
+      "subtitle": "The voice, and how it changes",
+      "head": ["Wort", "meaning"],
+      "rowhead": true,
+      "rows": [
+        ["die Stimme", "voice (also: a vote)"],
+        ["der Stimmapparat", "vocal apparatus"],
+        ["ausbilden", "to train, to educate"],
+        ["rau", "rough, hoarse"],
+        ["sich rau anhören", "to sound hoarse"],
+        ["altersbedingt", "age-related"],
+        ["die Umbildung", "change, transformation"],
+        ["verändert", "changed"],
+        ["ungewohnt", "unfamiliar, unusual"],
+        ["der / die Betroffene", "the person affected"],
+        ["mit etwas ist zu rechnen", "something is to be expected"]
+      ]
+    },
+    {
+      "id": "natur",
+      "type": "table",
+      "title": "Natur und Reisen",
+      "subtitle": "Landscapes, walks, faraway places",
+      "head": ["Wort", "meaning"],
+      "rowhead": true,
+      "rows": [
+        ["die Landschaft", "landscape, scenery"],
+        ["die Landnutzung", "land use"],
+        ["im Einklang mit", "in harmony with"],
+        ["die Ferne", "distance, faraway places"],
+        ["schweifen", "to roam, to wander"],
+        ["der Streifzug", "ramble, foray, exploration"],
+        ["der Bildband", "illustrated book, photo book"],
+        ["die Seele", "soul"],
+        ["belebend", "invigorating"],
+        ["die Heilkräfte (Pl.)", "healing powers"],
+        ["einmalig / einzigartig", "unique"],
+        ["trocken", "dry"]
+      ]
+    },
+    {
+      "id": "verben",
+      "type": "table",
+      "title": "Nützliche Verben",
+      "subtitle": "Verbs worth knowing for reading",
+      "head": ["Wort", "meaning"],
+      "rowhead": true,
+      "rows": [
+        ["nutzen", "to use, to make use of"],
+        ["erhalten", "to receive; to keep, to preserve"],
+        ["verlieren", "to lose"],
+        ["gelten (als)", "to be valid; to be considered (as)"],
+        ["verzichten auf + A", "to do without, to give up"],
+        ["schaffen (schuf, hat geschaffen)", "to create"],
+        ["sich etwas zu eigen machen", "to adopt something, make it your own"]
+      ],
+      "note": "schaffen has a second, regular verb: schaffte, hat geschafft = to manage, to get done (Ich habe die Prüfung geschafft)."
+    },
+    {
+      "id": "kleine-woerter",
+      "type": "table",
+      "title": "Kleine Wörter",
+      "subtitle": "Adverbs and adjectives that change a sentence",
+      "head": ["Wort", "meaning"],
+      "rowhead": true,
+      "rows": [
+        ["wohl", "probably; well"],
+        ["hingegen", "whereas, on the other hand"],
+        ["vornehmlich", "mainly, above all"],
+        ["gleichermaßen", "equally, alike"],
+        ["behutsam", "careful(ly), gentle"],
+        ["solide", "solid, sound, reliable"],
+        ["folgendes", "the following"],
+        ["einsam", "lonely"],
+        ["der Aufwind", "boost, upswing (literally: an updraught)"],
+        ["die Wahl", "choice; election"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1250 @@
+{
+ "level": "B2",
+ "packs": [
+  {
+   "id": "b2-core-haeufige-verben",
+   "title": "Häufige Verben",
+   "title_en": "Common verbs",
+   "words": [
+    {
+     "de": "verpflichten",
+     "en": "to oblige, to commit",
+     "pos": "verb",
+     "ex": "Der Vertrag verpflichtet die Firma zur Lieferung innerhalb einer Woche.",
+     "ex_en": "The contract obliges the company to deliver within a week.",
+     "forms": "verpflichtet, verpflichtete, hat verpflichtet"
+    },
+    {
+     "de": "bedenken",
+     "en": "to consider, to bear in mind",
+     "pos": "verb",
+     "ex": "Man muss bedenken, dass die Kosten weiter steigen könnten.",
+     "ex_en": "You have to bear in mind that the costs could rise further.",
+     "forms": "bedenkt, bedachte, hat bedacht"
+    },
+    {
+     "de": "empfangen",
+     "en": "to receive, to welcome",
+     "pos": "verb",
+     "ex": "Die Delegation wurde vom Bürgermeister persönlich empfangen.",
+     "ex_en": "The delegation was received personally by the mayor.",
+     "forms": "empfängt, empfing, hat empfangen"
+    },
+    {
+     "de": "umgeben",
+     "en": "to surround",
+     "pos": "verb",
+     "ex": "Das Schloss ist von einem großen Park umgeben.",
+     "ex_en": "The castle is surrounded by a large park.",
+     "forms": "umgibt, umgab, hat umgeben"
+    },
+    {
+     "de": "untergehen",
+     "en": "to sink; to set (the sun); separable",
+     "pos": "verb",
+     "ex": "Das Schiff ging innerhalb weniger Minuten unter.",
+     "ex_en": "The ship sank within a few minutes.",
+     "forms": "geht unter, ging unter, ist untergegangen"
+    },
+    {
+     "de": "befestigen",
+     "en": "to fasten, to attach",
+     "pos": "verb",
+     "ex": "Das Schild wurde mit vier Schrauben an der Wand befestigt.",
+     "ex_en": "The sign was fastened to the wall with four screws.",
+     "forms": "befestigt, befestigte, hat befestigt"
+    },
+    {
+     "de": "begrenzen",
+     "en": "to limit",
+     "pos": "verb",
+     "ex": "Die Stadt will die Zahl der Touristen begrenzen.",
+     "ex_en": "The city wants to limit the number of tourists.",
+     "forms": "begrenzt, begrenzte, hat begrenzt"
+    },
+    {
+     "de": "beinhalten",
+     "en": "to contain, to include",
+     "pos": "verb",
+     "ex": "Das Angebot beinhaltet auch die Wartung der Geräte.",
+     "ex_en": "The offer also includes maintenance of the equipment.",
+     "forms": "beinhaltet, beinhaltete, hat beinhaltet"
+    },
+    {
+     "de": "besiegen",
+     "en": "to defeat",
+     "pos": "verb",
+     "ex": "Im Finale besiegte die Mannschaft den Titelverteidiger.",
+     "ex_en": "In the final the team defeated the title holders.",
+     "forms": "besiegt, besiegte, hat besiegt"
+    },
+    {
+     "de": "bewohnen",
+     "en": "to inhabit, to live in",
+     "pos": "verb",
+     "ex": "Das Gebäude wird heute von Studierenden bewohnt.",
+     "ex_en": "The building is now occupied by students.",
+     "forms": "bewohnt, bewohnte, hat bewohnt"
+    },
+    {
+     "de": "sich ereignen",
+     "en": "to occur, to happen",
+     "pos": "verb",
+     "ex": "Der Unfall ereignete sich kurz nach Mitternacht.",
+     "ex_en": "The accident occurred shortly after midnight.",
+     "forms": "ereignet sich, ereignete sich, hat sich ereignet"
+    },
+    {
+     "de": "erarbeiten",
+     "en": "to work out, to develop",
+     "pos": "verb",
+     "ex": "Das Team hat gemeinsam ein neues Konzept erarbeitet.",
+     "ex_en": "The team worked out a new concept together.",
+     "forms": "erarbeitet, erarbeitete, hat erarbeitet"
+    },
+    {
+     "de": "erleiden",
+     "en": "to suffer",
+     "pos": "verb",
+     "ex": "Der Fahrer erlitt bei dem Unfall schwere Verletzungen.",
+     "ex_en": "The driver suffered serious injuries in the accident.",
+     "forms": "erleidet, erlitt, hat erlitten"
+    },
+    {
+     "de": "entwerfen",
+     "en": "to design, to draft",
+     "pos": "verb",
+     "ex": "Die Architektin hat das gesamte Viertel neu entworfen.",
+     "ex_en": "The architect redesigned the entire district.",
+     "forms": "entwirft, entwarf, hat entworfen"
+    },
+    {
+     "de": "entführen",
+     "en": "to kidnap, to hijack",
+     "pos": "verb",
+     "ex": "Der Sohn des Unternehmers wurde vor drei Jahren entführt.",
+     "ex_en": "The businessman's son was kidnapped three years ago.",
+     "forms": "entführt, entführte, hat entführt"
+    },
+    {
+     "de": "ersticken",
+     "en": "to suffocate",
+     "pos": "verb",
+     "ex": "Die Bewohner wären im Rauch beinahe erstickt.",
+     "ex_en": "The residents almost suffocated in the smoke.",
+     "forms": "erstickt, erstickte, ist erstickt"
+    },
+    {
+     "de": "ertrinken",
+     "en": "to drown",
+     "pos": "verb",
+     "ex": "Jedes Jahr ertrinken Menschen in unbewachten Seen.",
+     "ex_en": "Every year people drown in unsupervised lakes.",
+     "forms": "ertrinkt, ertrank, ist ertrunken"
+    },
+    {
+     "de": "erwischen",
+     "en": "to catch (someone, a train)",
+     "pos": "verb",
+     "ex": "Die Polizei erwischte ihn beim Einbruch.",
+     "ex_en": "The police caught him breaking in.",
+     "forms": "erwischt, erwischte, hat erwischt"
+    },
+    {
+     "de": "lenken",
+     "en": "to steer; to direct",
+     "pos": "verb",
+     "ex": "Der Artikel lenkt die Aufmerksamkeit auf ein unterschätztes Problem.",
+     "ex_en": "The article draws attention to an underestimated problem.",
+     "forms": "lenkt, lenkte, hat gelenkt"
+    },
+    {
+     "de": "lagern",
+     "en": "to store",
+     "pos": "verb",
+     "ex": "Die Medikamente müssen kühl gelagert werden.",
+     "ex_en": "The medicines must be stored in a cool place.",
+     "forms": "lagert, lagerte, hat gelagert"
+    },
+    {
+     "de": "kürzen",
+     "en": "to shorten, to cut",
+     "pos": "verb",
+     "ex": "Die Regierung will die Mittel für Kultur kürzen.",
+     "ex_en": "The government wants to cut funding for culture.",
+     "forms": "kürzt, kürzte, hat gekürzt"
+    },
+    {
+     "de": "sich orientieren an + Dat.",
+     "en": "to take as a guide; to find one's bearings",
+     "pos": "verb",
+     "ex": "Die Löhne orientieren sich am Tarifvertrag.",
+     "ex_en": "Wages are based on the collective agreement.",
+     "forms": "orientiert sich, orientierte sich, hat sich orientiert"
+    },
+    {
+     "de": "provozieren",
+     "en": "to provoke",
+     "pos": "verb",
+     "ex": "Mit dieser Aussage wollte der Politiker bewusst provozieren.",
+     "ex_en": "The politician deliberately meant to provoke with this statement.",
+     "forms": "provoziert, provozierte, hat provoziert"
+    },
+    {
+     "de": "quälen",
+     "en": "to torment",
+     "pos": "verb",
+     "ex": "Seit Wochen quälen ihn starke Kopfschmerzen.",
+     "ex_en": "He has been tormented by severe headaches for weeks.",
+     "forms": "quält, quälte, hat gequält"
+    },
+    {
+     "de": "schildern",
+     "en": "to describe, to portray",
+     "pos": "verb",
+     "ex": "Die Zeugin schilderte den Vorfall sehr genau.",
+     "ex_en": "The witness described the incident very precisely.",
+     "forms": "schildert, schilderte, hat geschildert"
+    },
+    {
+     "de": "stärken",
+     "en": "to strengthen",
+     "pos": "verb",
+     "ex": "Regelmäßige Bewegung stärkt das Immunsystem.",
+     "ex_en": "Regular exercise strengthens the immune system.",
+     "forms": "stärkt, stärkte, hat gestärkt"
+    },
+    {
+     "de": "streben nach + Dat.",
+     "en": "to strive for",
+     "pos": "verb",
+     "ex": "Viele streben nach einem Leben in finanzieller Sicherheit.",
+     "ex_en": "Many people strive for a life of financial security.",
+     "forms": "strebt, strebte, hat gestrebt"
+    },
+    {
+     "de": "strahlen",
+     "en": "to shine; to beam",
+     "pos": "verb",
+     "ex": "Als sie die Nachricht hörte, strahlte sie vor Freude.",
+     "ex_en": "When she heard the news, she beamed with joy.",
+     "forms": "strahlt, strahlte, hat gestrahlt"
+    },
+    {
+     "de": "übersehen",
+     "en": "to overlook, to miss",
+     "pos": "verb",
+     "ex": "Bei der Prüfung des Vertrags wurde ein wichtiger Punkt übersehen.",
+     "ex_en": "An important point was overlooked when the contract was checked.",
+     "forms": "übersieht, übersah, hat übersehen"
+    },
+    {
+     "de": "überstehen",
+     "en": "to get through, to survive",
+     "pos": "verb",
+     "ex": "Das Unternehmen hat die Krise gut überstanden.",
+     "ex_en": "The company got through the crisis well.",
+     "forms": "übersteht, überstand, hat überstanden"
+    },
+    {
+     "de": "unterbringen",
+     "en": "to accommodate, to house; separable",
+     "pos": "verb",
+     "ex": "Die Gäste wurden in einem Hotel in der Nähe untergebracht.",
+     "ex_en": "The guests were put up in a hotel nearby.",
+     "forms": "bringt unter, brachte unter, hat untergebracht"
+    },
+    {
+     "de": "urteilen",
+     "en": "to judge",
+     "pos": "verb",
+     "ex": "Man sollte nicht vorschnell über andere urteilen.",
+     "ex_en": "You shouldn't judge others too hastily.",
+     "forms": "urteilt, urteilte, hat geurteilt"
+    },
+    {
+     "de": "verbergen",
+     "en": "to hide, to conceal",
+     "pos": "verb",
+     "ex": "Sie konnte ihre Enttäuschung kaum verbergen.",
+     "ex_en": "She could hardly hide her disappointment.",
+     "forms": "verbirgt, verbarg, hat verborgen"
+    },
+    {
+     "de": "verdoppeln",
+     "en": "to double",
+     "pos": "verb",
+     "ex": "Die Zahl der Anträge hat sich innerhalb eines Jahres verdoppelt.",
+     "ex_en": "The number of applications has doubled within a year.",
+     "forms": "verdoppelt, verdoppelte, hat verdoppelt"
+    },
+    {
+     "de": "verschlechtern",
+     "en": "to make worse; sich verschlechtern: to worsen",
+     "pos": "verb",
+     "ex": "Die Lage auf dem Arbeitsmarkt hat sich deutlich verschlechtert.",
+     "ex_en": "The situation on the labour market has clearly worsened.",
+     "forms": "verschlechtert, verschlechterte, hat verschlechtert"
+    }
+   ]
+  },
+  {
+   "id": "b2-core-trennbare-verben",
+   "title": "Trennbare Verben",
+   "title_en": "Separable verbs",
+   "words": [
+    {
+     "de": "aufstellen",
+     "en": "to put up, to draw up; separable",
+     "pos": "verb",
+     "ex": "Die Partei hat eine junge Kandidatin aufgestellt.",
+     "ex_en": "The party has put forward a young candidate.",
+     "forms": "stellt auf, stellte auf, hat aufgestellt"
+    },
+    {
+     "de": "sich ausbreiten",
+     "en": "to spread; separable",
+     "pos": "verb",
+     "ex": "Das Feuer breitete sich schnell auf die Nachbarhäuser aus.",
+     "ex_en": "The fire spread quickly to the neighbouring houses.",
+     "forms": "breitet sich aus, breitete sich aus, hat sich ausgebreitet"
+    },
+    {
+     "de": "vorziehen",
+     "en": "to prefer; to bring forward; separable",
+     "pos": "verb",
+     "ex": "Viele Beschäftigte ziehen flexible Arbeitszeiten einem höheren Gehalt vor.",
+     "ex_en": "Many employees prefer flexible hours to a higher salary.",
+     "forms": "zieht vor, zog vor, hat vorgezogen"
+    },
+    {
+     "de": "aufteilen",
+     "en": "to divide up; separable",
+     "pos": "verb",
+     "ex": "Die Kosten werden gleichmäßig auf alle Mieter aufgeteilt.",
+     "ex_en": "The costs are divided equally among all tenants.",
+     "forms": "teilt auf, teilte auf, hat aufgeteilt"
+    },
+    {
+     "de": "nachholen",
+     "en": "to catch up on, to make up for; separable",
+     "pos": "verb",
+     "ex": "Sie hat ihren Schulabschluss an der Abendschule nachgeholt.",
+     "ex_en": "She made up her school qualification at evening school.",
+     "forms": "holt nach, holte nach, hat nachgeholt"
+    },
+    {
+     "de": "ausüben",
+     "en": "to practise, to exert; separable",
+     "pos": "verb",
+     "ex": "Die Lobby übt großen Einfluss auf die Politik aus.",
+     "ex_en": "The lobby exerts great influence on politics.",
+     "forms": "übt aus, übte aus, hat ausgeübt"
+    },
+    {
+     "de": "auszeichnen",
+     "en": "to award, to distinguish; separable",
+     "pos": "verb",
+     "ex": "Der Roman wurde mit einem wichtigen Preis ausgezeichnet.",
+     "ex_en": "The novel was awarded a major prize.",
+     "forms": "zeichnet aus, zeichnete aus, hat ausgezeichnet"
+    },
+    {
+     "de": "einbauen",
+     "en": "to install, to fit; separable",
+     "pos": "verb",
+     "ex": "In allen Wohnungen wurden neue Fenster eingebaut.",
+     "ex_en": "New windows were fitted in all the flats.",
+     "forms": "baut ein, baute ein, hat eingebaut"
+    },
+    {
+     "de": "einlegen",
+     "en": "to put in; to lodge (an appeal); separable",
+     "pos": "verb",
+     "ex": "Die Firma hat gegen das Urteil Berufung eingelegt.",
+     "ex_en": "The company has lodged an appeal against the verdict.",
+     "forms": "legt ein, legte ein, hat eingelegt"
+    },
+    {
+     "de": "einstecken",
+     "en": "to put in one's pocket; to plug in; separable",
+     "pos": "verb",
+     "ex": "Hast du den Schlüssel eingesteckt?",
+     "ex_en": "Have you got the key with you?",
+     "forms": "steckt ein, steckte ein, hat eingesteckt"
+    },
+    {
+     "de": "bereitstellen",
+     "en": "to provide, to make available; separable",
+     "pos": "verb",
+     "ex": "Das Land stellt zusätzliche Mittel für Kitas bereit.",
+     "ex_en": "The state is providing additional funds for day-care centres.",
+     "forms": "stellt bereit, stellte bereit, hat bereitgestellt"
+    },
+    {
+     "de": "abziehen",
+     "en": "to deduct; to withdraw; separable",
+     "pos": "verb",
+     "ex": "Die Steuern werden direkt vom Gehalt abgezogen.",
+     "ex_en": "Tax is deducted directly from your salary.",
+     "forms": "zieht ab, zog ab, hat abgezogen"
+    },
+    {
+     "de": "anfordern",
+     "en": "to request, to order; separable",
+     "pos": "verb",
+     "ex": "Weitere Informationen können Sie per E-Mail anfordern.",
+     "ex_en": "You can request further information by email.",
+     "forms": "fordert an, forderte an, hat angefordert"
+    },
+    {
+     "de": "aufbewahren",
+     "en": "to keep, to store; separable",
+     "pos": "verb",
+     "ex": "Rechnungen sollte man mindestens zwei Jahre aufbewahren.",
+     "ex_en": "You should keep invoices for at least two years.",
+     "forms": "bewahrt auf, bewahrte auf, hat aufbewahrt"
+    },
+    {
+     "de": "aufbrechen",
+     "en": "to set off (ist); to break open (hat); separable",
+     "pos": "verb",
+     "ex": "Die Gruppe brach noch vor Sonnenaufgang auf.",
+     "ex_en": "The group set off before sunrise.",
+     "forms": "bricht auf, brach auf, ist/hat aufgebrochen"
+    },
+    {
+     "de": "auftragen",
+     "en": "to apply (cream, paint); separable",
+     "pos": "verb",
+     "ex": "Die Salbe wird zweimal täglich auf die Haut aufgetragen.",
+     "ex_en": "The ointment is applied to the skin twice a day.",
+     "forms": "trägt auf, trug auf, hat aufgetragen"
+    },
+    {
+     "de": "ausweisen",
+     "en": "to deport; to show, to state; separable",
+     "pos": "verb",
+     "ex": "Der Bericht weist für das letzte Jahr einen Gewinn aus.",
+     "ex_en": "The report shows a profit for last year.",
+     "forms": "weist aus, wies aus, hat ausgewiesen"
+    },
+    {
+     "de": "einatmen",
+     "en": "to breathe in; separable",
+     "pos": "verb",
+     "ex": "Die Arbeiter hatten jahrelang giftige Dämpfe eingeatmet.",
+     "ex_en": "The workers had breathed in toxic fumes for years.",
+     "forms": "atmet ein, atmete ein, hat eingeatmet"
+    },
+    {
+     "de": "eindringen",
+     "en": "to penetrate, to break in; separable",
+     "pos": "verb",
+     "ex": "Die Täter sind durch ein Fenster in das Haus eingedrungen.",
+     "ex_en": "The perpetrators broke into the house through a window.",
+     "forms": "dringt ein, drang ein, ist eingedrungen"
+    },
+    {
+     "de": "freilassen",
+     "en": "to release, to set free; separable",
+     "pos": "verb",
+     "ex": "Der Journalist wurde nach zwei Jahren freigelassen.",
+     "ex_en": "The journalist was released after two years.",
+     "forms": "lässt frei, ließ frei, hat freigelassen"
+    },
+    {
+     "de": "mitwirken",
+     "en": "to take part, to contribute; separable",
+     "pos": "verb",
+     "ex": "An dem Projekt haben Fachleute aus sechs Ländern mitgewirkt.",
+     "ex_en": "Experts from six countries contributed to the project.",
+     "forms": "wirkt mit, wirkte mit, hat mitgewirkt"
+    },
+    {
+     "de": "anstehen",
+     "en": "to be due; to queue; separable",
+     "pos": "verb",
+     "ex": "In den nächsten Monaten stehen wichtige Entscheidungen an.",
+     "ex_en": "Important decisions are due in the coming months.",
+     "forms": "steht an, stand an, hat angestanden"
+    },
+    {
+     "de": "vorführen",
+     "en": "to demonstrate, to show; separable",
+     "pos": "verb",
+     "ex": "Der Verkäufer führte uns das Gerät vor.",
+     "ex_en": "The salesperson demonstrated the device for us.",
+     "forms": "führt vor, führte vor, hat vorgeführt"
+    },
+    {
+     "de": "zurücklegen",
+     "en": "to cover (a distance); to put back; separable",
+     "pos": "verb",
+     "ex": "Viele Pendler legen täglich über fünfzig Kilometer zurück.",
+     "ex_en": "Many commuters cover more than fifty kilometres a day.",
+     "forms": "legt zurück, legte zurück, hat zurückgelegt"
+    },
+    {
+     "de": "sich zusammenschließen",
+     "en": "to join forces, to merge; separable",
+     "pos": "verb",
+     "ex": "Die Bürger haben sich zu einer Initiative zusammengeschlossen.",
+     "ex_en": "The citizens have joined together in an action group.",
+     "forms": "schließt sich zusammen, schloss sich zusammen, hat sich zusammengeschlossen"
+    }
+   ]
+  },
+  {
+   "id": "b2-core-nomen-institutionen",
+   "title": "Nomen: Lage und Institutionen",
+   "title_en": "Nouns: situations and institutions",
+   "words": [
+    {
+     "de": "das Maß",
+     "en": "measure, degree",
+     "pos": "noun",
+     "ex": "In hohem Maß hängt der Erfolg von der Vorbereitung ab.",
+     "ex_en": "To a large degree, success depends on preparation.",
+     "plural": "die Maße"
+    },
+    {
+     "de": "die Stellung",
+     "en": "position; stance",
+     "pos": "noun",
+     "ex": "Die Stellung der Frau hat sich in den letzten Jahrzehnten verändert.",
+     "ex_en": "The position of women has changed in recent decades.",
+     "plural": "die Stellungen"
+    },
+    {
+     "de": "der Dienst",
+     "en": "service; duty",
+     "pos": "noun",
+     "ex": "Sie hat diese Woche Dienst im Krankenhaus.",
+     "ex_en": "She's on duty at the hospital this week.",
+     "plural": "die Dienste"
+    },
+    {
+     "de": "der Abstand",
+     "en": "distance, gap",
+     "pos": "noun",
+     "ex": "Halten Sie bitte genügend Abstand zum vorderen Fahrzeug.",
+     "ex_en": "Please keep enough distance from the vehicle in front.",
+     "plural": "die Abstände"
+    },
+    {
+     "de": "die Spitze",
+     "en": "top, tip; head",
+     "pos": "noun",
+     "ex": "Seit März steht sie an der Spitze des Unternehmens.",
+     "ex_en": "She has been at the head of the company since March.",
+     "plural": "die Spitzen"
+    },
+    {
+     "de": "der Zeitraum",
+     "en": "period of time",
+     "pos": "noun",
+     "ex": "Die Studie umfasst einen Zeitraum von zehn Jahren.",
+     "ex_en": "The study covers a period of ten years.",
+     "plural": "die Zeiträume"
+    },
+    {
+     "de": "der Zeitpunkt",
+     "en": "point in time, moment",
+     "pos": "noun",
+     "ex": "Zu diesem Zeitpunkt war die Entscheidung bereits gefallen.",
+     "ex_en": "At that point the decision had already been made.",
+     "plural": "die Zeitpunkte"
+    },
+    {
+     "de": "die Phase",
+     "en": "phase",
+     "pos": "noun",
+     "ex": "Das Projekt befindet sich in einer entscheidenden Phase.",
+     "ex_en": "The project is at a decisive phase.",
+     "plural": "die Phasen"
+    },
+    {
+     "de": "die Ebene",
+     "en": "level; plain",
+     "pos": "noun",
+     "ex": "Auf europäischer Ebene wird das Thema schon lange diskutiert.",
+     "ex_en": "The issue has long been discussed at European level.",
+     "plural": "die Ebenen"
+    },
+    {
+     "de": "die Analyse",
+     "en": "analysis",
+     "pos": "noun",
+     "ex": "Eine genaue Analyse der Daten steht noch aus.",
+     "ex_en": "A detailed analysis of the data is still pending.",
+     "plural": "die Analysen"
+    },
+    {
+     "de": "die Basis",
+     "en": "basis, base",
+     "pos": "noun",
+     "ex": "Vertrauen ist die Basis jeder guten Zusammenarbeit.",
+     "ex_en": "Trust is the basis of all good cooperation.",
+     "plural": "die Basen"
+    },
+    {
+     "de": "das Konzept",
+     "en": "concept, plan",
+     "pos": "noun",
+     "ex": "Für die Innenstadt fehlt bisher ein überzeugendes Konzept.",
+     "ex_en": "So far there is no convincing plan for the city centre.",
+     "plural": "die Konzepte"
+    },
+    {
+     "de": "das Muster",
+     "en": "pattern; sample",
+     "pos": "noun",
+     "ex": "In den Daten lässt sich ein klares Muster erkennen.",
+     "ex_en": "A clear pattern can be seen in the data.",
+     "plural": "die Muster"
+    },
+    {
+     "de": "der Vorfall",
+     "en": "incident",
+     "pos": "noun",
+     "ex": "Die Schule hat sich zu dem Vorfall bisher nicht geäußert.",
+     "ex_en": "The school hasn't commented on the incident so far.",
+     "plural": "die Vorfälle"
+    },
+    {
+     "de": "die Angelegenheit",
+     "en": "matter, affair",
+     "pos": "noun",
+     "ex": "Das ist eine rein private Angelegenheit.",
+     "ex_en": "That is a purely private matter.",
+     "plural": "die Angelegenheiten"
+    },
+    {
+     "de": "die Äußerung",
+     "en": "statement, remark",
+     "pos": "noun",
+     "ex": "Seine Äußerungen lösten heftige Kritik aus.",
+     "ex_en": "His remarks provoked fierce criticism.",
+     "plural": "die Äußerungen"
+    },
+    {
+     "de": "die Revolution",
+     "en": "revolution",
+     "pos": "noun",
+     "ex": "Die digitale Revolution verändert den Arbeitsmarkt.",
+     "ex_en": "The digital revolution is changing the labour market.",
+     "plural": "die Revolutionen"
+    },
+    {
+     "de": "die Verfügung",
+     "en": "disposal; order",
+     "pos": "noun",
+     "ex": "Der Firmenwagen steht Ihnen jederzeit zur Verfügung.",
+     "ex_en": "The company car is at your disposal at any time.",
+     "plural": "die Verfügungen"
+    },
+    {
+     "de": "die Regelung",
+     "en": "regulation, arrangement",
+     "pos": "noun",
+     "ex": "Die neue Regelung gilt ab dem ersten Januar.",
+     "ex_en": "The new regulation applies from the first of January.",
+     "plural": "die Regelungen"
+    },
+    {
+     "de": "der Hersteller",
+     "en": "manufacturer",
+     "pos": "noun",
+     "ex": "Der Hersteller hat das Produkt zurückgerufen.",
+     "ex_en": "The manufacturer has recalled the product.",
+     "plural": "die Hersteller"
+    },
+    {
+     "de": "das Ministerium",
+     "en": "ministry",
+     "pos": "noun",
+     "ex": "Das Ministerium hat die Zahlen gestern veröffentlicht.",
+     "ex_en": "The ministry published the figures yesterday.",
+     "plural": "die Ministerien"
+    },
+    {
+     "de": "die Kommission",
+     "en": "commission",
+     "pos": "noun",
+     "ex": "Eine unabhängige Kommission soll den Fall untersuchen.",
+     "ex_en": "An independent commission is to investigate the case.",
+     "plural": "die Kommissionen"
+    },
+    {
+     "de": "die Stiftung",
+     "en": "foundation",
+     "pos": "noun",
+     "ex": "Das Projekt wird von einer privaten Stiftung gefördert.",
+     "ex_en": "The project is funded by a private foundation.",
+     "plural": "die Stiftungen"
+    },
+    {
+     "de": "die Kampagne",
+     "en": "campaign",
+     "pos": "noun",
+     "ex": "Die Kampagne richtet sich vor allem an junge Wähler.",
+     "ex_en": "The campaign is aimed above all at young voters.",
+     "plural": "die Kampagnen"
+    },
+    {
+     "de": "die Affäre",
+     "en": "affair; scandal",
+     "pos": "noun",
+     "ex": "Wegen der Affäre musste der Minister zurücktreten.",
+     "ex_en": "The minister had to resign because of the affair.",
+     "plural": "die Affären"
+    },
+    {
+     "de": "der Sturz",
+     "en": "fall; overthrow",
+     "pos": "noun",
+     "ex": "Nach einem schweren Sturz konnte sie monatelang nicht laufen.",
+     "ex_en": "After a bad fall she couldn't walk for months.",
+     "plural": "die Stürze"
+    },
+    {
+     "de": "der Aufbau",
+     "en": "structure; building up",
+     "pos": "noun",
+     "ex": "Der Aufbau des Textes ist klar und logisch.",
+     "ex_en": "The structure of the text is clear and logical.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "der Großteil",
+     "en": "large part, majority",
+     "pos": "noun",
+     "ex": "Der Großteil der Befragten war mit dem Angebot zufrieden.",
+     "ex_en": "The majority of respondents were satisfied with the offer.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "der Effekt",
+     "en": "effect",
+     "pos": "noun",
+     "ex": "Die Maßnahme hatte kaum einen messbaren Effekt.",
+     "ex_en": "The measure had hardly any measurable effect.",
+     "plural": "die Effekte"
+    },
+    {
+     "de": "die Verteidigung",
+     "en": "defence",
+     "pos": "noun",
+     "ex": "Die Ausgaben für die Verteidigung wurden erhöht.",
+     "ex_en": "Defence spending has been increased.",
+     "plural": "die Verteidigungen"
+    },
+    {
+     "de": "der Gegner / die Gegnerin",
+     "en": "opponent",
+     "pos": "noun",
+     "ex": "Die Gegner des Projekts sammeln Unterschriften.",
+     "ex_en": "Opponents of the project are collecting signatures.",
+     "plural": "die Gegner / die Gegnerinnen"
+    },
+    {
+     "de": "die Begegnung",
+     "en": "encounter, meeting",
+     "pos": "noun",
+     "ex": "Diese Begegnung hat ihr Leben verändert.",
+     "ex_en": "This encounter changed her life.",
+     "plural": "die Begegnungen"
+    },
+    {
+     "de": "die Anzahl",
+     "en": "number, quantity",
+     "pos": "noun",
+     "ex": "Die Anzahl der Plätze ist begrenzt.",
+     "ex_en": "The number of places is limited.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Beobachtung",
+     "en": "observation",
+     "pos": "noun",
+     "ex": "Diese Beobachtung deckt sich mit den Ergebnissen der Studie.",
+     "ex_en": "This observation matches the results of the study.",
+     "plural": "die Beobachtungen"
+    },
+    {
+     "de": "die Bereitschaft",
+     "en": "willingness",
+     "pos": "noun",
+     "ex": "Von den Bewerbern wird die Bereitschaft zu Dienstreisen erwartet.",
+     "ex_en": "Applicants are expected to be willing to travel for work.",
+     "plural": "nur Sg."
+    }
+   ]
+  },
+  {
+   "id": "b2-core-nomen-abstrakt",
+   "title": "Abstrakte Nomen",
+   "title_en": "Abstract nouns",
+   "words": [
+    {
+     "de": "der Bestandteil",
+     "en": "component, part",
+     "pos": "noun",
+     "ex": "Sport ist ein fester Bestandteil ihres Alltags.",
+     "ex_en": "Sport is a regular part of her daily life.",
+     "plural": "die Bestandteile"
+    },
+    {
+     "de": "die Bindung",
+     "en": "bond, tie",
+     "pos": "noun",
+     "ex": "Zwischen Mutter und Kind besteht eine enge Bindung.",
+     "ex_en": "There is a close bond between mother and child.",
+     "plural": "die Bindungen"
+    },
+    {
+     "de": "das Chaos",
+     "en": "chaos",
+     "pos": "noun",
+     "ex": "Der Schnee sorgte für ein Chaos auf den Straßen.",
+     "ex_en": "The snow caused chaos on the roads.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Einigung",
+     "en": "agreement",
+     "pos": "noun",
+     "ex": "Nach langen Verhandlungen kam es endlich zu einer Einigung.",
+     "ex_en": "After long negotiations an agreement was finally reached.",
+     "plural": "die Einigungen"
+    },
+    {
+     "de": "der Gebrauch",
+     "en": "use",
+     "pos": "noun",
+     "ex": "Vor dem Gebrauch bitte die Anleitung lesen.",
+     "ex_en": "Please read the instructions before use.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "das Gleichgewicht",
+     "en": "balance",
+     "pos": "noun",
+     "ex": "Viele suchen ein Gleichgewicht zwischen Beruf und Familie.",
+     "ex_en": "Many people are looking for a balance between work and family.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Hauptsache",
+     "en": "main thing",
+     "pos": "noun",
+     "ex": "Hauptsache, wir sind rechtzeitig fertig.",
+     "ex_en": "The main thing is that we finish on time.",
+     "plural": "die Hauptsachen"
+    },
+    {
+     "de": "der Höhepunkt",
+     "en": "high point, climax",
+     "pos": "noun",
+     "ex": "Das Konzert war der Höhepunkt des Festivals.",
+     "ex_en": "The concert was the high point of the festival.",
+     "plural": "die Höhepunkte"
+    },
+    {
+     "de": "der Kern",
+     "en": "core; pip",
+     "pos": "noun",
+     "ex": "Damit kommen wir zum Kern des Problems.",
+     "ex_en": "That brings us to the core of the problem.",
+     "plural": "die Kerne"
+    },
+    {
+     "de": "das Lob",
+     "en": "praise",
+     "pos": "noun",
+     "ex": "Für ihre Arbeit bekam sie viel Lob von den Kollegen.",
+     "ex_en": "She received a lot of praise for her work from her colleagues.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Lücke",
+     "en": "gap",
+     "pos": "noun",
+     "ex": "Im Lebenslauf sollten keine großen Lücken sein.",
+     "ex_en": "There shouldn't be any big gaps in a CV.",
+     "plural": "die Lücken"
+    },
+    {
+     "de": "die Mischung",
+     "en": "mixture",
+     "pos": "noun",
+     "ex": "Der Film ist eine gelungene Mischung aus Humor und Spannung.",
+     "ex_en": "The film is a successful mixture of humour and suspense.",
+     "plural": "die Mischungen"
+    },
+    {
+     "de": "der Mittelpunkt",
+     "en": "centre, focus",
+     "pos": "noun",
+     "ex": "Der Kunde steht bei uns im Mittelpunkt.",
+     "ex_en": "The customer is the focus of what we do.",
+     "plural": "die Mittelpunkte"
+    },
+    {
+     "de": "die Niederlage",
+     "en": "defeat",
+     "pos": "noun",
+     "ex": "Die Partei erlitt bei der Wahl eine schwere Niederlage.",
+     "ex_en": "The party suffered a heavy defeat in the election.",
+     "plural": "die Niederlagen"
+    },
+    {
+     "de": "die Option",
+     "en": "option",
+     "pos": "noun",
+     "ex": "Eine Kündigung ist für mich im Moment keine Option.",
+     "ex_en": "Resigning isn't an option for me at the moment.",
+     "plural": "die Optionen"
+    },
+    {
+     "de": "die Position",
+     "en": "position",
+     "pos": "noun",
+     "ex": "Die beiden Parteien vertreten völlig unterschiedliche Positionen.",
+     "ex_en": "The two parties hold completely different positions.",
+     "plural": "die Positionen"
+    },
+    {
+     "de": "der Schock",
+     "en": "shock",
+     "pos": "noun",
+     "ex": "Die Nachricht war für alle ein Schock.",
+     "ex_en": "The news was a shock to everyone.",
+     "plural": "die Schocks"
+    },
+    {
+     "de": "der Schwerpunkt",
+     "en": "main focus",
+     "pos": "noun",
+     "ex": "Der Schwerpunkt des Studiums liegt auf der Praxis.",
+     "ex_en": "The main focus of the degree is on practice.",
+     "plural": "die Schwerpunkte"
+    },
+    {
+     "de": "das Signal",
+     "en": "signal",
+     "pos": "noun",
+     "ex": "Die Entscheidung ist ein wichtiges Signal an die Wirtschaft.",
+     "ex_en": "The decision is an important signal to business.",
+     "plural": "die Signale"
+    },
+    {
+     "de": "der Standard",
+     "en": "standard",
+     "pos": "noun",
+     "ex": "Das Hotel entspricht nicht mehr den heutigen Standards.",
+     "ex_en": "The hotel no longer meets today's standards.",
+     "plural": "die Standards"
+    },
+    {
+     "de": "die Strategie",
+     "en": "strategy",
+     "pos": "noun",
+     "ex": "Das Unternehmen braucht eine neue Strategie.",
+     "ex_en": "The company needs a new strategy.",
+     "plural": "die Strategien"
+    },
+    {
+     "de": "der Trend",
+     "en": "trend",
+     "pos": "noun",
+     "ex": "Der Trend geht zu kleineren Wohnungen in der Stadt.",
+     "ex_en": "The trend is towards smaller flats in the city.",
+     "plural": "die Trends"
+    },
+    {
+     "de": "der Übergang",
+     "en": "transition; crossing",
+     "pos": "noun",
+     "ex": "Der Übergang von der Schule in den Beruf fällt vielen schwer.",
+     "ex_en": "Many people find the transition from school to work difficult.",
+     "plural": "die Übergänge"
+    },
+    {
+     "de": "die Überlegung",
+     "en": "consideration, thought",
+     "pos": "noun",
+     "ex": "Nach langer Überlegung hat sie das Angebot abgelehnt.",
+     "ex_en": "After much thought she turned down the offer.",
+     "plural": "die Überlegungen"
+    },
+    {
+     "de": "die Verbesserung",
+     "en": "improvement",
+     "pos": "noun",
+     "ex": "Die Patienten zeigen eine deutliche Verbesserung.",
+     "ex_en": "The patients are showing a clear improvement.",
+     "plural": "die Verbesserungen"
+    },
+    {
+     "de": "der Verlauf",
+     "en": "course (of events)",
+     "pos": "noun",
+     "ex": "Im Verlauf der Diskussion wurde der Ton schärfer.",
+     "ex_en": "In the course of the discussion the tone grew sharper.",
+     "plural": "die Verläufe"
+    },
+    {
+     "de": "die Vermutung",
+     "en": "assumption, suspicion",
+     "pos": "noun",
+     "ex": "Diese Vermutung hat sich später als falsch erwiesen.",
+     "ex_en": "This assumption later turned out to be wrong.",
+     "plural": "die Vermutungen"
+    },
+    {
+     "de": "die Veröffentlichung",
+     "en": "publication",
+     "pos": "noun",
+     "ex": "Seit der Veröffentlichung der Studie wird heftig gestritten.",
+     "ex_en": "There has been fierce debate since the study was published.",
+     "plural": "die Veröffentlichungen"
+    },
+    {
+     "de": "die Versorgung",
+     "en": "supply, care",
+     "pos": "noun",
+     "ex": "Auf dem Land ist die medizinische Versorgung oft schlechter.",
+     "ex_en": "Medical care is often worse in the countryside.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Verteilung",
+     "en": "distribution",
+     "pos": "noun",
+     "ex": "Über die Verteilung der Gelder wird noch verhandelt.",
+     "ex_en": "The distribution of the funds is still being negotiated.",
+     "plural": "die Verteilungen"
+    }
+   ]
+  },
+  {
+   "id": "b2-core-adverbien-adjektive",
+   "title": "Adverbien und Adjektive",
+   "title_en": "Adverbs and adjectives",
+   "words": [
+    {
+     "de": "außergewöhnlich",
+     "en": "extraordinary, unusual",
+     "pos": "adj",
+     "ex": "Sie zeigte ein außergewöhnliches Talent für Sprachen.",
+     "ex_en": "She showed an extraordinary talent for languages."
+    },
+    {
+     "de": "besorgt",
+     "en": "worried, concerned",
+     "pos": "adj",
+     "ex": "Experten zeigen sich besorgt über die steigenden Preise.",
+     "ex_en": "Experts are concerned about rising prices."
+    },
+    {
+     "de": "entspannt",
+     "en": "relaxed",
+     "pos": "adj",
+     "ex": "Nach dem Urlaub kam sie entspannt ins Büro zurück.",
+     "ex_en": "She came back to the office relaxed after her holiday."
+    },
+    {
+     "de": "gewohnt",
+     "en": "used to; usual",
+     "pos": "adj",
+     "ex": "Ich bin es gewohnt, früh aufzustehen.",
+     "ex_en": "I'm used to getting up early."
+    },
+    {
+     "de": "großartig",
+     "en": "great, magnificent",
+     "pos": "adj",
+     "ex": "Das Orchester hat großartig gespielt.",
+     "ex_en": "The orchestra played magnificently."
+    },
+    {
+     "de": "kräftig",
+     "en": "strong, powerful",
+     "pos": "adj",
+     "ex": "Nach einem kräftigen Regen stieg der Wasserstand.",
+     "ex_en": "After heavy rain the water level rose."
+    },
+    {
+     "de": "professionell",
+     "en": "professional",
+     "pos": "adj",
+     "ex": "Die Website wirkt sehr professionell.",
+     "ex_en": "The website looks very professional."
+    },
+    {
+     "de": "spontan",
+     "en": "spontaneous",
+     "pos": "adj",
+     "ex": "Wir haben uns ganz spontan für die Reise entschieden.",
+     "ex_en": "We decided on the trip quite spontaneously."
+    },
+    {
+     "de": "stabil",
+     "en": "stable",
+     "pos": "adj",
+     "ex": "Die Preise sind seit Monaten stabil.",
+     "ex_en": "Prices have been stable for months."
+    },
+    {
+     "de": "traditionell",
+     "en": "traditional",
+     "pos": "adj",
+     "ex": "Viele Familien feiern das Fest noch traditionell.",
+     "ex_en": "Many families still celebrate the festival in the traditional way."
+    },
+    {
+     "de": "unmittelbar",
+     "en": "immediate, direct",
+     "pos": "adj",
+     "ex": "Das Hotel liegt in unmittelbarer Nähe des Bahnhofs.",
+     "ex_en": "The hotel is in the immediate vicinity of the station."
+    },
+    {
+     "de": "unerwartet",
+     "en": "unexpected",
+     "pos": "adj",
+     "ex": "Das Ergebnis der Wahl kam für alle unerwartet.",
+     "ex_en": "The election result was unexpected for everyone."
+    },
+    {
+     "de": "unnötig",
+     "en": "unnecessary",
+     "pos": "adj",
+     "ex": "Solche Ausgaben sind völlig unnötig.",
+     "ex_en": "Such expenditure is completely unnecessary."
+    },
+    {
+     "de": "unklar",
+     "en": "unclear",
+     "pos": "adj",
+     "ex": "Bislang ist unklar, wie es zu dem Unfall kam.",
+     "ex_en": "It's still unclear how the accident happened."
+    },
+    {
+     "de": "attraktiv",
+     "en": "attractive",
+     "pos": "adj",
+     "ex": "Die Stadt ist für junge Familien besonders attraktiv.",
+     "ex_en": "The city is particularly attractive to young families."
+    },
+    {
+     "de": "auffällig",
+     "en": "striking, conspicuous",
+     "pos": "adj",
+     "ex": "Auffällig ist, dass vor allem Jüngere betroffen sind.",
+     "ex_en": "What is striking is that mainly younger people are affected."
+    },
+    {
+     "de": "global",
+     "en": "global",
+     "pos": "adj",
+     "ex": "Der Klimawandel ist ein globales Problem.",
+     "ex_en": "Climate change is a global problem."
+    },
+    {
+     "de": "generell",
+     "en": "general; in general",
+     "pos": "adj",
+     "ex": "Generell gilt: Vorbeugen ist besser als heilen.",
+     "ex_en": "In general: prevention is better than cure."
+    },
+    {
+     "de": "komplex",
+     "en": "complex",
+     "pos": "adj",
+     "ex": "Die Zusammenhänge sind komplexer, als viele glauben.",
+     "ex_en": "The connections are more complex than many people think."
+    },
+    {
+     "de": "konservativ",
+     "en": "conservative",
+     "pos": "adj",
+     "ex": "Die Partei vertritt eher konservative Werte.",
+     "ex_en": "The party represents rather conservative values."
+    },
+    {
+     "de": "kulturell",
+     "en": "cultural",
+     "pos": "adj",
+     "ex": "Die Stadt bietet ein breites kulturelles Angebot.",
+     "ex_en": "The city offers a wide range of cultural activities."
+    },
+    {
+     "de": "staatlich",
+     "en": "state, governmental",
+     "pos": "adj",
+     "ex": "Das Museum erhält keine staatliche Förderung.",
+     "ex_en": "The museum receives no state funding."
+    },
+    {
+     "de": "medizinisch",
+     "en": "medical",
+     "pos": "adj",
+     "ex": "Der Verletzte wurde sofort medizinisch versorgt.",
+     "ex_en": "The injured man received medical care immediately."
+    },
+    {
+     "de": "neutral",
+     "en": "neutral",
+     "pos": "adj",
+     "ex": "Der Bericht ist neutral geschrieben.",
+     "ex_en": "The report is written in a neutral way."
+    },
+    {
+     "de": "relevant",
+     "en": "relevant",
+     "pos": "adj",
+     "ex": "Für die Entscheidung sind diese Zahlen nicht relevant.",
+     "ex_en": "These figures aren't relevant to the decision."
+    },
+    {
+     "de": "zugleich",
+     "en": "at the same time",
+     "pos": "adv",
+     "ex": "Er ist Arzt und zugleich Autor mehrerer Romane.",
+     "ex_en": "He is a doctor and at the same time the author of several novels."
+    },
+    {
+     "de": "erstmals",
+     "en": "for the first time",
+     "pos": "adv",
+     "ex": "Erstmals arbeiten dort mehr Frauen als Männer.",
+     "ex_en": "For the first time more women than men work there."
+    },
+    {
+     "de": "anscheinend",
+     "en": "apparently",
+     "pos": "adv",
+     "ex": "Anscheinend hat niemand die E-Mail gelesen.",
+     "ex_en": "Apparently nobody read the email."
+    },
+    {
+     "de": "äußerst",
+     "en": "extremely",
+     "pos": "adv",
+     "ex": "Die Verhandlungen waren äußerst schwierig.",
+     "ex_en": "The negotiations were extremely difficult."
+    },
+    {
+     "de": "sicherlich",
+     "en": "surely, certainly",
+     "pos": "adv",
+     "ex": "Das wird sicherlich noch einige Zeit dauern.",
+     "ex_en": "That will certainly take some time yet."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1115 @@
+{
+ "id": "b1-05",
+ "level": "B1",
+ "title": "Gesundheit und Ernährung",
+ "title_en": "Health and nutrition",
+ "can_do": [
+  "Talk about eating habits, healthy living and stress",
+  "Use the key words of the German health system: GP, specialist, health insurance, sick notes",
+  "Report what was done in the past using the passive (wurde … / ist … worden)",
+  "Explain rules and instructions with modal verbs in the passive (muss … werden)",
+  "Plan an event together with a colleague and agree on details",
+  "Write an e-mail about a hospital stay"
+ ],
+ "words": [
+  {
+   "de": "die Ernährung",
+   "en": "diet, nutrition",
+   "pos": "noun",
+   "ex": "Eine ausgewogene Ernährung ist wichtig für die Gesundheit.",
+   "ex_en": "A balanced diet is important for your health.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "sich ernähren",
+   "en": "to eat, to feed oneself",
+   "pos": "verb",
+   "ex": "Seit einem Jahr ernähre ich mich vegetarisch.",
+   "ex_en": "I've been eating a vegetarian diet for a year.",
+   "forms": "ernährt sich, ernährte sich, hat sich ernährt"
+  },
+  {
+   "de": "ausgewogen",
+   "en": "balanced",
+   "pos": "adj",
+   "ex": "Zu einer ausgewogenen Mahlzeit gehört auch Gemüse.",
+   "ex_en": "Vegetables are part of a balanced meal."
+  },
+  {
+   "de": "die Mahlzeit",
+   "en": "meal",
+   "pos": "noun",
+   "ex": "Ich esse drei Mahlzeiten am Tag.",
+   "ex_en": "I eat three meals a day.",
+   "plural": "die Mahlzeiten"
+  },
+  {
+   "de": "das Lebensmittel",
+   "en": "food item; (pl.) groceries",
+   "pos": "noun",
+   "ex": "Frische Lebensmittel kaufe ich auf dem Markt.",
+   "ex_en": "I buy fresh food at the market.",
+   "plural": "die Lebensmittel"
+  },
+  {
+   "de": "das Vollkornbrot",
+   "en": "wholemeal bread",
+   "pos": "noun",
+   "ex": "Zum Frühstück esse ich Vollkornbrot mit Käse.",
+   "ex_en": "For breakfast I have wholemeal bread with cheese.",
+   "plural": "die Vollkornbrote"
+  },
+  {
+   "de": "das Vitamin",
+   "en": "vitamin",
+   "pos": "noun",
+   "ex": "Paprika hat viel Vitamin C.",
+   "ex_en": "Peppers contain a lot of vitamin C.",
+   "plural": "die Vitamine"
+  },
+  {
+   "de": "der Zucker",
+   "en": "sugar",
+   "pos": "noun",
+   "ex": "In vielen Getränken ist zu viel Zucker.",
+   "ex_en": "There's too much sugar in many drinks.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Fett",
+   "en": "fat",
+   "pos": "noun",
+   "ex": "Pommes enthalten viel Fett.",
+   "ex_en": "Chips contain a lot of fat.",
+   "plural": "die Fette"
+  },
+  {
+   "de": "vegetarisch / vegan",
+   "en": "vegetarian / vegan",
+   "pos": "adj",
+   "ex": "Die Kantine bietet jeden Tag ein veganes Gericht an.",
+   "ex_en": "The canteen offers a vegan dish every day."
+  },
+  {
+   "de": "roh",
+   "en": "raw",
+   "pos": "adj",
+   "ex": "Karotten esse ich am liebsten roh.",
+   "ex_en": "I like carrots best raw."
+  },
+  {
+   "de": "abnehmen",
+   "en": "to lose weight; to take (blood); separable",
+   "pos": "verb",
+   "ex": "Er hat in drei Monaten fünf Kilo abgenommen.",
+   "ex_en": "He lost five kilos in three months.",
+   "forms": "nimmt ab, nahm ab, hat abgenommen"
+  },
+  {
+   "de": "zunehmen",
+   "en": "to put on weight; separable",
+   "pos": "verb",
+   "ex": "Im Urlaub habe ich zwei Kilo zugenommen.",
+   "ex_en": "I put on two kilos on holiday.",
+   "forms": "nimmt zu, nahm zu, hat zugenommen"
+  },
+  {
+   "de": "das Übergewicht",
+   "en": "excess weight, being overweight",
+   "pos": "noun",
+   "ex": "Übergewicht kann zu Herzproblemen führen.",
+   "ex_en": "Being overweight can lead to heart problems.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "eine Diät machen",
+   "en": "to go on a diet",
+   "pos": "phrase",
+   "ex": "Ich mache keine Diät, ich esse einfach weniger Süßes.",
+   "ex_en": "I'm not on a diet, I just eat fewer sweet things."
+  },
+  {
+   "de": "verzichten auf + Akk.",
+   "en": "to do without, to give up",
+   "pos": "verb",
+   "ex": "Im Februar verzichte ich auf Alkohol.",
+   "ex_en": "In February I'm giving up alcohol.",
+   "forms": "verzichtet, verzichtete, hat verzichtet"
+  },
+  {
+   "de": "achten auf + Akk.",
+   "en": "to pay attention to, to watch",
+   "pos": "verb",
+   "ex": "Ich achte darauf, genug Wasser zu trinken.",
+   "ex_en": "I make sure I drink enough water.",
+   "forms": "achtet, achtete, hat geachtet"
+  },
+  {
+   "de": "die Allergie",
+   "en": "allergy",
+   "pos": "noun",
+   "ex": "Sie hat eine Allergie gegen Nüsse.",
+   "ex_en": "She's allergic to nuts.",
+   "plural": "die Allergien"
+  },
+  {
+   "de": "der Stress",
+   "en": "stress",
+   "pos": "noun",
+   "ex": "Im Moment habe ich bei der Arbeit viel Stress.",
+   "ex_en": "At the moment I'm very stressed at work.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "gestresst",
+   "en": "stressed",
+   "pos": "adj",
+   "ex": "Du siehst gestresst aus. Was ist los?",
+   "ex_en": "You look stressed. What's wrong?"
+  },
+  {
+   "de": "die Belastung",
+   "en": "strain, burden, pressure",
+   "pos": "noun",
+   "ex": "Der Umzug war eine große Belastung für die ganze Familie.",
+   "ex_en": "The move was a great strain on the whole family.",
+   "plural": "die Belastungen"
+  },
+  {
+   "de": "sich erholen",
+   "en": "to recover, to relax",
+   "pos": "verb",
+   "ex": "Im Urlaub habe ich mich gut erholt.",
+   "ex_en": "I had a good rest on holiday.",
+   "forms": "erholt sich, erholte sich, hat sich erholt"
+  },
+  {
+   "de": "die Erholung",
+   "en": "rest, recovery",
+   "pos": "noun",
+   "ex": "Nach der Operation braucht er viel Erholung.",
+   "ex_en": "After the operation he needs a lot of rest.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "sich entspannen",
+   "en": "to relax",
+   "pos": "verb",
+   "ex": "Beim Yoga kann ich mich gut entspannen.",
+   "ex_en": "I can relax well doing yoga.",
+   "forms": "entspannt sich, entspannte sich, hat sich entspannt"
+  },
+  {
+   "de": "der Schlaf",
+   "en": "sleep",
+   "pos": "noun",
+   "ex": "Ausreichend Schlaf ist genauso wichtig wie Sport.",
+   "ex_en": "Enough sleep is just as important as sport.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Krankenkasse",
+   "en": "health insurance fund",
+   "pos": "noun",
+   "ex": "Bei welcher Krankenkasse sind Sie versichert?",
+   "ex_en": "Which health insurance fund are you insured with?",
+   "plural": "die Krankenkassen"
+  },
+  {
+   "de": "die Versichertenkarte",
+   "en": "health insurance card (official name: elektronische Gesundheitskarte)",
+   "pos": "noun",
+   "ex": "Bringen Sie bitte Ihre Versichertenkarte mit.",
+   "ex_en": "Please bring your health insurance card.",
+   "plural": "die Versichertenkarten"
+  },
+  {
+   "de": "versichert",
+   "en": "insured",
+   "pos": "adj",
+   "ex": "In Deutschland muss jeder krankenversichert sein.",
+   "ex_en": "In Germany everyone has to have health insurance."
+  },
+  {
+   "de": "die Krankenversicherung",
+   "en": "health insurance",
+   "pos": "noun",
+   "ex": "In Deutschland muss jeder eine Krankenversicherung haben.",
+   "ex_en": "In Germany everyone has to have health insurance.",
+   "plural": "die Krankenversicherungen"
+  },
+  {
+   "de": "der Hausarzt",
+   "en": "family doctor, GP (male)",
+   "pos": "noun",
+   "ex": "Zuerst sollten Sie zu Ihrem Hausarzt gehen.",
+   "ex_en": "You should go to your GP first.",
+   "plural": "die Hausärzte"
+  },
+  {
+   "de": "die Hausärztin",
+   "en": "family doctor, GP (female)",
+   "pos": "noun",
+   "ex": "Meine Hausärztin hat mich zum Facharzt überwiesen.",
+   "ex_en": "My GP referred me to a specialist.",
+   "plural": "die Hausärztinnen"
+  },
+  {
+   "de": "der Facharzt",
+   "en": "specialist (doctor)",
+   "pos": "noun",
+   "ex": "Auf einen Termin beim Facharzt wartet man oft Wochen.",
+   "ex_en": "You often wait weeks for an appointment with a specialist.",
+   "plural": "die Fachärzte"
+  },
+  {
+   "de": "die Wartezeit",
+   "en": "waiting time",
+   "pos": "noun",
+   "ex": "Die Wartezeiten beim Facharzt sind oft lang.",
+   "ex_en": "Waiting times for a specialist are often long.",
+   "plural": "die Wartezeiten"
+  },
+  {
+   "de": "einen Termin vereinbaren",
+   "en": "to make an appointment",
+   "pos": "phrase",
+   "ex": "Ich möchte gern einen Termin vereinbaren.",
+   "ex_en": "I'd like to make an appointment."
+  },
+  {
+   "de": "untersuchen",
+   "en": "to examine",
+   "pos": "verb",
+   "ex": "Die Ärztin hat mein Knie genau untersucht.",
+   "ex_en": "The doctor examined my knee carefully.",
+   "forms": "untersucht, untersuchte, hat untersucht"
+  },
+  {
+   "de": "die Untersuchung",
+   "en": "examination, check-up",
+   "pos": "noun",
+   "ex": "Die Untersuchung hat nur zehn Minuten gedauert.",
+   "ex_en": "The examination only took ten minutes.",
+   "plural": "die Untersuchungen"
+  },
+  {
+   "de": "die Vorsorgeuntersuchung",
+   "en": "preventive check-up, screening",
+   "pos": "noun",
+   "ex": "Ab 35 zahlt die Krankenkasse alle drei Jahre eine Vorsorgeuntersuchung.",
+   "ex_en": "From 35 the health insurance pays for a check-up every three years.",
+   "plural": "die Vorsorgeuntersuchungen"
+  },
+  {
+   "de": "behandeln",
+   "en": "to treat",
+   "pos": "verb",
+   "ex": "Welcher Arzt hat Sie behandelt?",
+   "ex_en": "Which doctor treated you?",
+   "forms": "behandelt, behandelte, hat behandelt"
+  },
+  {
+   "de": "die Behandlung",
+   "en": "treatment",
+   "pos": "noun",
+   "ex": "Die Behandlung hat sehr gut geholfen.",
+   "ex_en": "The treatment helped a lot.",
+   "plural": "die Behandlungen"
+  },
+  {
+   "de": "verschreiben",
+   "en": "to prescribe",
+   "pos": "verb",
+   "ex": "Der Arzt hat mir Tabletten gegen die Schmerzen verschrieben.",
+   "ex_en": "The doctor prescribed me tablets for the pain.",
+   "forms": "verschreibt, verschrieb, hat verschrieben"
+  },
+  {
+   "de": "das Rezept",
+   "en": "prescription; recipe",
+   "pos": "noun",
+   "ex": "Mit diesem Rezept bekommen Sie das Medikament in jeder Apotheke.",
+   "ex_en": "With this prescription you can get the medicine in any pharmacy.",
+   "plural": "die Rezepte"
+  },
+  {
+   "de": "das Medikament",
+   "en": "medicine, medication",
+   "pos": "noun",
+   "ex": "Nehmen Sie das Medikament zweimal täglich.",
+   "ex_en": "Take the medication twice a day.",
+   "plural": "die Medikamente"
+  },
+  {
+   "de": "impfen",
+   "en": "to vaccinate",
+   "pos": "verb",
+   "ex": "Die Kinder werden in der Praxis geimpft.",
+   "ex_en": "The children are vaccinated at the practice.",
+   "forms": "impft, impfte, hat geimpft"
+  },
+  {
+   "de": "die Impfung",
+   "en": "vaccination",
+   "pos": "noun",
+   "ex": "Für die Reise nach Thailand brauche ich noch eine Impfung.",
+   "ex_en": "I still need a vaccination for the trip to Thailand.",
+   "plural": "die Impfungen"
+  },
+  {
+   "de": "operieren",
+   "en": "to operate (on)",
+   "pos": "verb",
+   "ex": "Sie muss am Knie operiert werden.",
+   "ex_en": "She has to have an operation on her knee.",
+   "forms": "operiert, operierte, hat operiert"
+  },
+  {
+   "de": "die Notaufnahme",
+   "en": "accident and emergency, ER",
+   "pos": "noun",
+   "ex": "In der Notaufnahme mussten wir drei Stunden warten.",
+   "ex_en": "We had to wait three hours in A&E.",
+   "plural": "die Notaufnahmen"
+  },
+  {
+   "de": "der Rettungswagen",
+   "en": "ambulance",
+   "pos": "noun",
+   "ex": "Der Rettungswagen war nach acht Minuten da.",
+   "ex_en": "The ambulance arrived after eight minutes.",
+   "plural": "die Rettungswagen"
+  },
+  {
+   "de": "einliefern",
+   "en": "to admit, to take in (to hospital); separable",
+   "pos": "verb",
+   "ex": "Er wurde mit Bauchschmerzen ins Krankenhaus eingeliefert.",
+   "ex_en": "He was taken to hospital with stomach pains.",
+   "forms": "liefert ein, lieferte ein, hat eingeliefert"
+  },
+  {
+   "de": "entlassen",
+   "en": "to discharge (from hospital); to dismiss",
+   "pos": "verb",
+   "ex": "Nach drei Tagen wurde sie aus dem Krankenhaus entlassen.",
+   "ex_en": "She was discharged from hospital after three days.",
+   "forms": "entlässt, entließ, hat entlassen"
+  },
+  {
+   "de": "krankschreiben",
+   "en": "to sign off sick; separable",
+   "pos": "verb",
+   "ex": "Die Ärztin hat mich eine Woche krankgeschrieben.",
+   "ex_en": "The doctor signed me off sick for a week.",
+   "forms": "schreibt krank, schrieb krank, hat krankgeschrieben"
+  },
+  {
+   "de": "die Krankmeldung",
+   "en": "sick note, notification of illness",
+   "pos": "noun",
+   "ex": "Mein Arbeitgeber bekommt die Krankmeldung heute elektronisch von der Krankenkasse.",
+   "ex_en": "My employer gets the sick note electronically from the health insurer today.",
+   "plural": "die Krankmeldungen"
+  },
+  {
+   "de": "die Beschwerden (Pl.)",
+   "en": "symptoms, complaints, trouble",
+   "pos": "noun",
+   "ex": "Seit wann haben Sie diese Beschwerden?",
+   "ex_en": "How long have you had these symptoms?",
+   "plural": "–"
+  },
+  {
+   "de": "der Blutdruck",
+   "en": "blood pressure",
+   "pos": "noun",
+   "ex": "Der Blutdruck wird bei jeder Untersuchung gemessen.",
+   "ex_en": "Blood pressure is measured at every check-up.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "Blut abnehmen",
+   "en": "to take blood",
+   "pos": "phrase",
+   "ex": "Für den Test muss Ihnen Blut abgenommen werden.",
+   "ex_en": "Blood has to be taken from you for the test."
+  },
+  {
+   "de": "die Verletzung",
+   "en": "injury",
+   "pos": "noun",
+   "ex": "Die Verletzung war zum Glück nicht schwer.",
+   "ex_en": "Fortunately the injury wasn't serious.",
+   "plural": "die Verletzungen"
+  },
+  {
+   "de": "sich bewegen",
+   "en": "to move; to get exercise",
+   "pos": "verb",
+   "ex": "Wer viel sitzt, sollte sich in den Pausen bewegen.",
+   "ex_en": "Anyone who sits a lot should move around during breaks.",
+   "forms": "bewegt sich, bewegte sich, hat sich bewegt"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "passiv-praeteritum-perfekt",
+   "title": "Passiv Präteritum und Perfekt",
+   "explain": "You know the **Passiv Präsens** from A2: *Das Paket **wird** gebracht.* The passive puts the focus on **what happens**, not on who does it. That's why it's so common in hospital, health and news language: *Der Patient **wurde** operiert.* (Who did it isn't important – a surgeon, of course.)\n\nFor the past, German has two passive forms:\n\n| | Präteritum | Perfekt |\n|---|---|---|\n| ich | **wurde** untersucht | **bin** untersucht **worden** |\n| du | **wurdest** untersucht | **bist** untersucht **worden** |\n| er / sie / es | **wurde** untersucht | **ist** untersucht **worden** |\n| wir | **wurden** untersucht | **sind** untersucht **worden** |\n| ihr | **wurdet** untersucht | **seid** untersucht **worden** |\n| sie / Sie | **wurden** untersucht | **sind** untersucht **worden** |\n\n**Präteritum:** *wurde* (Präteritum of *werden*) + Partizip II at the end. This is the normal form in written reports and stories.\n**Perfekt:** *sein* + Partizip II + **worden** at the end. This is more common in speech.\n\nExamples:\n- Ich **wurde** mit dem Rettungswagen ins Krankenhaus **gebracht**. — I was taken to hospital by ambulance.\n- Der Blutdruck **wurde** mehrmals **gemessen**. — Blood pressure was measured several times.\n- Mein Opa **ist** letzte Woche **operiert worden**. — My grandpa had an operation last week.\n- Die Kosten **sind** von der Krankenkasse **übernommen worden**. — The costs were covered by the health insurance.\n\n**Active → passive, step by step.**\n1. Active: *Die Ärztin **untersuchte** das Kind.*\n2. The accusative object becomes the subject (nominative): *das Kind*.\n3. Add *wurde* (Präteritum) or *ist … worden* (Perfekt), with the Partizip II: *Das Kind **wurde** … **untersucht**.*\n4. If you want to say who did it, use **von + Dativ**: *Das Kind wurde **von der Ärztin** untersucht.*\n5. *man* in the active disappears: *Man hat die Operation verschoben.* → *Die Operation **ist verschoben worden**.*\n\n**Pitfalls for English speakers:**\n- In the passive Perfekt it's **worden**, not *geworden*: *~~Ich bin geimpft geworden~~* → *Ich bin geimpft **worden***. *Geworden* is only used when *werden* means *become*: *Er ist Arzt geworden.*\n- The Perfekt passive always uses **sein**, never *haben*: *Das Essen **ist** verbessert worden.*\n- English *was* + participle can also describe a state (*The shop was closed*). Only use the *wurde*-passive for an action: *Der Patient **wurde** operiert* (someone operated).",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Der Patient ___ sofort operiert.",
+     "answers": [
+      "wurde"
+     ],
+     "en": "The patient was operated on immediately."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich bin gestern am Knie ___ ___.",
+     "answers": [
+      "untersucht | worden",
+      "operiert | worden",
+      "behandelt | worden"
+     ],
+     "en": "I was examined on my knee yesterday."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Medikamente ___ von der Ärztin verschrieben. (Präteritum)",
+     "answers": [
+      "wurden"
+     ],
+     "en": "The medicines were prescribed by the doctor."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Rezept ist schon ___ ___. (ausstellen)",
+     "answers": [
+      "ausgestellt | worden"
+     ],
+     "en": "The prescription has already been issued."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wann ___ du gegen Grippe geimpft worden?",
+     "answers": [
+      "bist"
+     ],
+     "en": "When were you vaccinated against flu?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Kinder ___ im Krankenhaus gut behandelt. (Präteritum)",
+     "answers": [
+      "wurden"
+     ],
+     "en": "The children were treated well in hospital."
+    },
+    {
+     "type": "choice",
+     "prompt": "Mein Opa ist letzte Woche ins Krankenhaus eingeliefert ___.",
+     "options": [
+      "worden",
+      "geworden",
+      "wurde"
+     ],
+     "answer": 0,
+     "explain": "Passive Perfekt: *ist* + Partizip II + **worden**. *geworden* means *become*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Blutdruck ___ gestern zweimal gemessen.",
+     "options": [
+      "wurde",
+      "wird",
+      "würde"
+     ],
+     "answer": 0,
+     "explain": "*gestern* → past → Präteritum **wurde**. *würde* (with Umlaut) is Konjunktiv II."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das Essen in der Kantine ___ verbessert worden.",
+     "options": [
+      "ist",
+      "hat",
+      "wird"
+     ],
+     "answer": 0,
+     "explain": "The passive Perfekt is always formed with **sein**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich wurde ___ einem Notarzt behandelt.",
+     "options": [
+      "von",
+      "mit",
+      "bei"
+     ],
+     "answer": 0,
+     "explain": "The person who does the action in a passive sentence: **von** + Dativ."
+    },
+    {
+     "type": "transform",
+     "prompt": "Ins Passiv Präteritum: Die Ärztin untersuchte das Kind.",
+     "answers": [
+      "Das Kind wurde von der Ärztin untersucht.",
+      "Das Kind wurde untersucht."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ins Passiv Perfekt: Man hat die Operation verschoben.",
+     "answers": [
+      "Die Operation ist verschoben worden."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ins Passiv Präteritum: Man brachte meinen Vater ins Krankenhaus.",
+     "answers": [
+      "Mein Vater wurde ins Krankenhaus gebracht."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ins Passiv Perfekt: Die Krankenkasse hat die Kosten übernommen.",
+     "answers": [
+      "Die Kosten sind von der Krankenkasse übernommen worden."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      ".",
+      "gestern",
+      "Patientin",
+      "Die",
+      "entlassen",
+      "ist",
+      "worden"
+     ],
+     "answers": [
+      "Die Patientin ist gestern entlassen worden."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I was vaccinated last year.",
+     "answers": [
+      "Ich wurde letztes Jahr geimpft.",
+      "Ich bin letztes Jahr geimpft worden.",
+      "Ich wurde im letzten Jahr geimpft.",
+      "Ich bin im letzten Jahr geimpft worden.",
+      "Letztes Jahr wurde ich geimpft.",
+      "Letztes Jahr bin ich geimpft worden."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Überweisung ___ gestern gemacht.",
+     "answers": [
+      "wurde"
+     ],
+     "en": "The transfer was made yesterday."
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the Passiv Perfekt: Wir haben die Schulden bezahlt.",
+     "answers": [
+      "Die Schulden sind bezahlt worden."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Den Kunden ___ ein Rabatt gegeben.",
+     "answers": [
+      "wurde"
+     ],
+     "en": "The customers were given a discount."
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Der Patient ist gestern operiert geworden.",
+     "answers": [
+      "Der Patient ist gestern operiert worden.",
+      "Gestern ist der Patient operiert worden.",
+      "Der Patient wurde gestern operiert.",
+      "Gestern wurde der Patient operiert."
+     ],
+     "explain": "In the passive Perfekt the participle of *werden* loses its *ge-*: *ist operiert **worden***. *geworden* is only for *become*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Letzte Woche ___ mein Vater ins Krankenhaus gebracht. Dort ___ er sofort untersucht. Am nächsten Tag ist er operiert ___. Zum Glück ist alles gut gegangen, und er ist schon am Freitag nach Hause geschickt ___.",
+     "answers": [
+      "wurde | wurde | worden | worden"
+     ],
+     "en": "Last week my father was taken to hospital. There he was examined immediately. The next day he was operated on. Luckily everything went well, and he was sent home as early as Friday."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences about a visit to a doctor or hospital (yours or someone else's), focusing on what was done, not who did it.",
+     "criteria": "Must use the passive in the past at least twice: wurde + Partizip II and/or ist + Partizip II + worden, not geworden. The person who did it may be left out.",
+     "model": "Letztes Jahr wurde meine Mutter am Knie operiert. Vorher wurde sie lange untersucht. Nach der Operation ist ihr ein neues Medikament verschrieben worden."
+    }
+   ]
+  },
+  {
+   "id": "passiv-mit-modalverben",
+   "title": "Passiv mit Modalverben",
+   "explain": "In rules, instructions and recommendations you often need to say what **must, can, may or should be done** – without saying who does it: *The tablets must be taken after meals.* German builds this with a **modal verb + Partizip II + werden**.\n\n| | active | passive |\n|---|---|---|\n| Präsens | Man **muss** das Medikament **nehmen**. | Das Medikament **muss genommen werden**. |\n| Präteritum | Man **musste** ihn **operieren**. | Er **musste operiert werden**. |\n\nSo the structure is: **modal verb (position 2) … Partizip II + werden (end)**. Only the modal verb changes; *werden* stays in the infinitive.\n\n| modal | passive example |\n|---|---|\n| müssen | Die Wunde **muss genäht werden**. — The wound has to be stitched. |\n| können | Der Termin **kann** leider nicht **verschoben werden**. — The appointment can't be moved, unfortunately. |\n| dürfen | Hier **darf** nicht **geraucht werden**. — Smoking is not allowed here. |\n| sollen | Obst und Gemüse **sollten** frisch **gegessen werden**. — Fruit and vegetables should be eaten fresh. |\n\nMore examples:\n- Die Tabletten **müssen** nach dem Essen **genommen werden**. — The tablets must be taken after meals.\n- Das Formular **kann** online **ausgefüllt werden**. — The form can be filled in online.\n- Gestern **musste** der Patient sofort **operiert werden**. — Yesterday the patient had to be operated on immediately.\n\n**In a subordinate clause** the modal verb goes to the very end, after *werden*: *Ich weiß, dass das Rezept heute **abgeholt werden muss**.*\n\n**Step by step.**\n1. Active: *Man **muss** das Gemüse **waschen**.*\n2. Object → subject: *das Gemüse*.\n3. Keep the modal verb in position 2 (agreeing with the new subject): *Das Gemüse **muss** …*\n4. Infinitive → Partizip II + **werden** at the end: *Das Gemüse muss **gewaschen werden**.*\n5. Plural subject → plural modal: *Die Tabletten **müssen** …*\n\n**Pitfalls for English speakers:**\n- English says *be done*; German says **werden**, not *sein*: *~~Das muss gemacht sein~~* → *Das muss gemacht **werden***.\n- Don't use **worden** here – that's only for the Perfekt passive: *~~muss genommen worden~~* → *muss genommen **werden***.\n- The order at the end is **Partizip II + werden**, never the other way round: *~~muss werden genommen~~*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Das Medikament muss dreimal täglich ___ ___. (nehmen)",
+     "answers": [
+      "genommen | werden"
+     ],
+     "en": "The medicine must be taken three times a day."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Operation ___ leider nicht verschoben werden.",
+     "answers": [
+      "kann",
+      "konnte"
+     ],
+     "en": "Unfortunately the operation can't be postponed."
+    },
+    {
+     "type": "gap",
+     "prompt": "Im Krankenhaus darf nicht ___ ___. (rauchen)",
+     "answers": [
+      "geraucht | werden"
+     ],
+     "en": "Smoking is not allowed in the hospital."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Formular musste noch ___ werden. (unterschreiben)",
+     "answers": [
+      "unterschrieben"
+     ],
+     "en": "The form still had to be signed."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Rechnung ___ bis Freitag bezahlt werden.",
+     "answers": [
+      "muss",
+      "soll",
+      "musste",
+      "sollte"
+     ],
+     "en": "The bill must be paid by Friday."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Termin kann leider nicht ___.",
+     "options": [
+      "verschoben werden",
+      "verschoben worden",
+      "werden verschoben"
+     ],
+     "answer": 0,
+     "explain": "Modal + passive: Partizip II + **werden** (infinitive) at the end."
+    },
+    {
+     "type": "choice",
+     "prompt": "Gestern ___ der Patient sofort operiert werden.",
+     "options": [
+      "musste",
+      "muss",
+      "müsste"
+     ],
+     "answer": 0,
+     "explain": "*Gestern* → past: Präteritum of the modal verb, **musste**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich weiß, dass das Rezept heute ___.",
+     "options": [
+      "abgeholt werden muss",
+      "muss abgeholt werden",
+      "abgeholt muss werden"
+     ],
+     "answer": 0,
+     "explain": "In a *dass*-clause the conjugated modal verb goes to the very end: *abgeholt werden **muss***."
+    },
+    {
+     "type": "choice",
+     "prompt": "Tomaten und Karotten ___ möglichst frisch gegessen werden.",
+     "options": [
+      "sollten",
+      "sollte",
+      "sollen worden"
+     ],
+     "answer": 0,
+     "explain": "The subject is plural (*Tomaten und Karotten*), so the modal verb is plural: *sollten*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Ins Passiv: Man muss das Gemüse waschen.",
+     "answers": [
+      "Das Gemüse muss gewaschen werden."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ins Passiv: Man darf das Medikament nicht mit Alkohol nehmen.",
+     "answers": [
+      "Das Medikament darf nicht mit Alkohol genommen werden."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ins Passiv: Man konnte die Ursache nicht finden.",
+     "answers": [
+      "Die Ursache konnte nicht gefunden werden."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ins Passiv: Man sollte Obst und Gemüse frisch essen.",
+     "answers": [
+      "Obst und Gemüse sollten frisch gegessen werden.",
+      "Obst und Gemüse sollte frisch gegessen werden."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "darf",
+      "werden",
+      "Hier",
+      "geraucht",
+      "nicht",
+      "."
+     ],
+     "answers": [
+      "Hier darf nicht geraucht werden."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The tablets must be taken after meals.",
+     "answers": [
+      "Die Tabletten müssen nach dem Essen genommen werden.",
+      "Die Tabletten müssen nach dem Essen eingenommen werden.",
+      "Die Tabletten müssen nach den Mahlzeiten genommen werden.",
+      "Die Tabletten müssen nach den Mahlzeiten eingenommen werden."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "This form can be filled in online.",
+     "answers": [
+      "Dieses Formular kann online ausgefüllt werden.",
+      "Das Formular kann online ausgefüllt werden."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Zuerst muss man oft vom ___ untersucht werden, dann kann man zum Facharzt gehen.",
+     "answers": [
+      "Hausarzt"
+     ],
+     "en": "Often you first have to be examined by your GP, then you can go to the specialist."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wer länger krank ist, muss von einem Arzt ___ werden.",
+     "answers": [
+      "krankgeschrieben"
+     ],
+     "en": "Anyone who is ill for longer has to be signed off sick by a doctor."
+    },
+    {
+     "type": "translate",
+     "prompt": "This examination is paid for by the health insurance.",
+     "answers": [
+      "Diese Untersuchung wird von der Krankenkasse bezahlt.",
+      "Die Untersuchung wird von der Krankenkasse bezahlt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Am Geldautomaten kann heute kein Bargeld abgehoben ___.",
+     "answers": [
+      "werden"
+     ],
+     "en": "No cash can be withdrawn at the cash machine today."
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite in the passive: Er muss den Kredit zurückzahlen.",
+     "answers": [
+      "Der Kredit muss zurückgezahlt werden."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Die Tabletten müssen nach dem Essen werden genommen.",
+     "answers": [
+      "Die Tabletten müssen nach dem Essen genommen werden.",
+      "Nach dem Essen müssen die Tabletten genommen werden."
+     ],
+     "explain": "The order at the end is the reverse of English *must be taken*: **Partizip II + werden**: *genommen werden*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Im Krankenhaus gibt es klare Regeln. Vor jedem Besuch müssen die Hände gewaschen ___. Handys ___ in den Zimmern nicht benutzt werden. Die Medikamente müssen genau nach Plan ___ werden. Außerdem ___ das Essen nicht von zu Hause mitgebracht werden.",
+     "answers": [
+      "werden | dürfen | genommen | darf",
+      "werden | dürfen | genommen | soll",
+      "werden | dürfen | genommen | sollte",
+      "werden | dürfen | eingenommen | darf",
+      "werden | dürfen | eingenommen | soll",
+      "werden | dürfen | eingenommen | sollte",
+      "werden | dürfen | gegeben | darf",
+      "werden | dürfen | gegeben | soll",
+      "werden | dürfen | gegeben | sollte",
+      "werden | sollen | genommen | darf",
+      "werden | sollen | genommen | soll",
+      "werden | sollen | genommen | sollte",
+      "werden | sollen | eingenommen | darf",
+      "werden | sollen | eingenommen | soll",
+      "werden | sollen | eingenommen | sollte",
+      "werden | sollen | gegeben | darf",
+      "werden | sollen | gegeben | soll",
+      "werden | sollen | gegeben | sollte"
+     ],
+     "en": "There are clear rules in the hospital. Hands must be washed before every visit. Mobile phones may not be used in the rooms. Medicines must be taken exactly according to plan. In addition, food may not be brought from home."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 rules for a doctor's practice or for a healthy diet.",
+     "criteria": "Must use the modal passive at least twice, with different modal verbs: müssen/können/dürfen/sollen + Partizip II + werden at the end. No man-sentences as a replacement.",
+     "model": "In der Praxis dürfen keine Handys benutzt werden. Das Formular muss am Anfang ausgefüllt werden. Termine sollten rechtzeitig abgesagt werden."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Mit 38 in der Notaufnahme",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Es war ein ganz normaler Dienstag im November, als ich im Büro plötzlich zusammenbrach.",
+    "en": "It was a completely normal Tuesday in November when I suddenly collapsed in the office."
+   },
+   {
+    "de": "Ich war 38, arbeitete als Projektleiter in einer IT-Firma und hielt mich eigentlich für gesund.",
+    "en": "I was 38, worked as a project manager in an IT company and actually considered myself healthy."
+   },
+   {
+    "de": "Meine Kollegin rief sofort den Notarzt, und ich wurde mit dem Rettungswagen ins Krankenhaus gebracht.",
+    "en": "My colleague called the emergency doctor straight away, and I was taken to hospital by ambulance."
+   },
+   {
+    "de": "Dort wurde ich gründlich untersucht: Mir wurde Blut abgenommen, mein Herz wurde kontrolliert, und der Blutdruck wurde mehrmals gemessen.",
+    "en": "There I was examined thoroughly: blood was taken, my heart was checked and my blood pressure was measured several times."
+   },
+   {
+    "de": "Zum Glück war es kein Herzinfarkt.",
+    "en": "Luckily it wasn't a heart attack."
+   },
+   {
+    "de": "Aber die Ärztin sagte ganz klar: „Ihr Körper hat Ihnen ein Warnsignal geschickt. Sie müssen etwas ändern.“",
+    "en": "But the doctor said very clearly: 'Your body has sent you a warning signal. You have to change something.'"
+   },
+   {
+    "de": "Ich wurde für drei Wochen krankgeschrieben, und zum ersten Mal seit Jahren hatte ich Zeit, über mein Leben nachzudenken.",
+    "en": "I was signed off sick for three weeks, and for the first time in years I had time to think about my life."
+   },
+   {
+    "de": "Ehrlich gesagt hatte ich mich jahrelang schlecht ernährt.",
+    "en": "To be honest, I had been eating badly for years."
+   },
+   {
+    "de": "Morgens gab es nur Kaffee, mittags Fast Food am Schreibtisch und abends Pizza vor dem Fernseher. Gezahlt habe ich immer mit Kreditkarte, ohne nachzudenken.",
+    "en": "In the morning there was only coffee, at lunchtime fast food at my desk and in the evening pizza in front of the TV. I always paid by credit card without thinking."
+   },
+   {
+    "de": "Sport hatte ich schon lange aufgegeben, und ich schlief selten mehr als fünf Stunden.",
+    "en": "I had given up sport long ago, and I rarely slept more than five hours."
+   },
+   {
+    "de": "Zusammen mit einer Ernährungsberaterin, die übrigens zum Teil von meiner Krankenkasse bezahlt wurde, habe ich meine Gewohnheiten Schritt für Schritt verändert. Die Quittung habe ich einfach an die Krankenkasse geschickt.",
+    "en": "Together with a nutritionist – who, by the way, was partly paid for by my health insurance – I changed my habits step by step. I simply sent the receipt to the health insurance."
+   },
+   {
+    "de": "Zuerst wurde ein einfacher Plan gemacht: drei Mahlzeiten am Tag, viel Gemüse, weniger Zucker und kein Essen mehr am Computer.",
+    "en": "First a simple plan was made: three meals a day, lots of vegetables, less sugar and no more eating at the computer."
+   },
+   {
+    "de": "Ich habe gelernt, dass gesunde Ernährung nicht kompliziert sein muss.",
+    "en": "I've learned that healthy eating doesn't have to be complicated."
+   },
+   {
+    "de": "Viele Gerichte können in zwanzig Minuten gekocht werden, und Vollkornbrot schmeckt mir inzwischen sogar besser als Toast.",
+    "en": "Many dishes can be cooked in twenty minutes, and these days I even like wholemeal bread better than toast."
+   },
+   {
+    "de": "Außerdem gehe ich jetzt dreimal pro Woche schwimmen und mache keine Überstunden mehr. Das monatliche Abo fürs Schwimmbad ist diese Ausgabe wert.",
+    "en": "I also go swimming three times a week now and don't do overtime any more. The monthly pass for the pool is worth the expense."
+   },
+   {
+    "de": "Auch in meiner Firma hat sich etwas verändert: In der Kantine wurde ein neues, gesundes Angebot eingeführt, und es wurden feste Pausenzeiten vereinbart.",
+    "en": "Something has changed at my company too: a new, healthy menu was introduced in the canteen, and fixed break times were agreed."
+   },
+   {
+    "de": "Heute, ein Jahr später, habe ich zehn Kilo abgenommen und fühle mich so fit wie lange nicht.",
+    "en": "Today, a year later, I've lost ten kilos and feel fitter than I have in a long time."
+   },
+   {
+    "de": "Mein Tipp: Wartet nicht, bis euer Körper die Notbremse zieht!",
+    "en": "My tip: don't wait until your body pulls the emergency brake!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wie kam der Autor ins Krankenhaus?",
+    "options": [
+     "Er ist selbst gefahren.",
+     "Er wurde mit dem Rettungswagen gebracht.",
+     "Seine Kollegin hat ihn mit dem Auto gebracht."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hat die Untersuchung gezeigt?",
+    "options": [
+     "Er hatte einen Herzinfarkt.",
+     "Es war kein Herzinfarkt, aber ein klares Warnsignal.",
+     "Er hatte eine Allergie."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wer hat einen Teil der Kosten für die Ernährungsberaterin bezahlt?",
+    "options": [
+     "er selbst",
+     "seine Firma",
+     "seine Krankenkasse"
+    ],
+    "answer": 2
+   },
+   {
+    "type": "gap",
+    "prompt": "In der Firma wurden feste ___ vereinbart.",
+    "answers": [
+     "Pausenzeiten"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie viel hat er in einem Jahr abgenommen?",
+    "options": [
+     "fünf Kilo",
+     "zehn Kilo",
+     "zwanzig Kilo"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Wir planen einen Gesundheitstag",
+  "setting_en": "Your company wants to organise a health day for all employees next month, and you and your colleague Claudia have been asked to plan it. Together, decide on the programme: activities, food, information about stress, time and budget.",
+  "role": "Claudia, 41, a colleague from HR, practical and well organised, likes concrete plans. Uses 'du'. Speaks natural B1 German, makes her own suggestions, sometimes disagrees politely, and uses the passive with modal verbs (Das müsste vorher geklärt werden; Das Essen kann von der Kantine geliefert werden).",
+  "goals": [
+   "Suggest an activity for the programme (Ich schlage vor, dass wir …)",
+   "Suggest healthy food for the day (Wie wäre es mit …?)",
+   "Give your view on one of Claudia's ideas (…, aber …)",
+   "Say what must be done beforehand (Das muss … werden)",
+   "Say what could be done by someone else (Das könnte von … werden)",
+   "Ask who takes care of a task (Wer kümmert sich um …?)",
+   "Summarise the plan (Also, zusammengefasst: …)"
+  ],
+  "opener": "So, der Chef möchte bis Freitag ein Programm für den Gesundheitstag sehen. Ich dachte, wir machen auf jeden Fall etwas zum Thema Stress. Was meinst du, was sollte noch angeboten werden?",
+  "useful": [
+   "Ich schlage vor, dass wir …",
+   "Wie wäre es mit …?",
+   "Das ist eine gute Idee, aber …",
+   "Das muss vorher mit dem Chef geklärt werden.",
+   "Das Essen könnte von der Kantine vorbereitet werden.",
+   "Wer kümmert sich um …?",
+   "Also, zusammengefasst: …"
+  ],
+  "lines": [
+   {
+    "de": "Ich schlage vor, dass wir einen Yogakurs anbieten.",
+    "en": "I suggest we offer a yoga class.",
+    "frame": "Ich schlage vor, dass wir …"
+   },
+   {
+    "de": "Wie wäre es mit einem gesunden Mittagessen?",
+    "en": "How about a healthy lunch?",
+    "frame": "Wie wäre es mit …?"
+   },
+   {
+    "de": "Das ist eine gute Idee, aber das wird wahrscheinlich zu teuer.",
+    "en": "That's a good idea, but it will probably be too expensive."
+   },
+   {
+    "de": "Das muss vorher mit dem Chef geklärt werden.",
+    "en": "That has to be cleared with the boss beforehand."
+   },
+   {
+    "de": "Das Essen könnte von der Kantine vorbereitet werden.",
+    "en": "The food could be prepared by the canteen."
+   },
+   {
+    "de": "Wer kümmert sich um die Einladungen?",
+    "en": "Who's taking care of the invitations?",
+    "frame": "Wer kümmert sich um …?"
+   },
+   {
+    "de": "Also, zusammengefasst: Wir machen vormittags den Vortrag und mittags das Essen.",
+    "en": "So, to sum up: we'll have the talk in the morning and the meal at lunchtime."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You were in hospital last week. Write an e-mail to a friend.",
+  "task_de": "Sie waren letzte Woche im Krankenhaus. Schreiben Sie einer Freundin / einem Freund eine E-Mail. Schreiben Sie etwa 80 Wörter.",
+  "points": [
+   "Was ist passiert?",
+   "Wie wurden Sie im Krankenhaus behandelt?",
+   "Wie geht es Ihnen jetzt und was müssen Sie beachten?",
+   "Bitten Sie um Hilfe (z. B. beim Einkaufen)."
+  ],
+  "min_words": 80
+ },
+ "real": [
+  {
+   "title": "Proteinprodukte: ein gefährlicher Trend?",
+   "source": "DW Top-Thema",
+   "kind": "audio + text",
+   "url": "https://learngerman.dw.com/de/proteinprodukte-ein-gefährlicher-trend/l-79773669",
+   "minutes": 15,
+   "task": "Listen to the audio while reading the text, then do the exercises. Underline every passive form (wird empfohlen, wurde untersucht, kann ... werden) and turn 2 of them into active sentences."
+  },
+  {
+   "title": "What Do Germans Eat Everyday? | Easy German 635",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=VNPOLfs-iv0",
+   "minutes": 13,
+   "task": "Watch with German subtitles; note what 3 people ate and whether they think it is healthy. Describe your own eating habits in 4 sentences, one in the passive (Bei uns wird viel ... gegessen)."
+  }
+ ]
+}

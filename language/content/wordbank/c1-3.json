@@ -1,0 +1,4364 @@
+{
+ "level": "C1",
+ "packs": [
+  {
+   "id": "c1-3-wb-konjunktur",
+   "title": "Konjunktur und Gesamtwirtschaft",
+   "title_en": "The economy as a whole",
+   "words": [
+    {
+     "de": "der Abschwung",
+     "en": "economic downturn, phase of slowing activity (milder than a recession)",
+     "pos": "noun",
+     "ex": "Der Abschwung traf zuerst die exportorientierten Betriebe.",
+     "ex_en": "The downturn hit export-oriented firms first.",
+     "plural": "die Abschwünge",
+     "use": "recognise"
+    },
+    {
+     "de": "das Bruttoinlandsprodukt",
+     "en": "gross domestic product (GDP)",
+     "pos": "noun",
+     "ex": "Das Bruttoinlandsprodukt ist im letzten Quartal leicht gesunken.",
+     "ex_en": "Gross domestic product fell slightly in the last quarter.",
+     "plural": "die Bruttoinlandsprodukte",
+     "use": "produce"
+    },
+    {
+     "de": "das Wirtschaftswachstum",
+     "en": "economic growth",
+     "pos": "noun",
+     "ex": "Ohne Investitionen dürfte das Wirtschaftswachstum auch im nächsten Jahr gering bleiben.",
+     "ex_en": "Without investment, economic growth is likely to stay low next year as well.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Wirtschaftsstandort",
+     "en": "business location, a country or region seen as a base for companies",
+     "pos": "noun",
+     "ex": "Hohe Energiepreise schwächen den Wirtschaftsstandort Deutschland.",
+     "ex_en": "High energy prices are weakening Germany as a business location.",
+     "plural": "die Wirtschaftsstandorte",
+     "use": "produce"
+    },
+    {
+     "de": "der Wirtschaftszweig",
+     "en": "branch of the economy, sector",
+     "pos": "noun",
+     "ex": "Der Tourismus ist in vielen Küstenregionen der wichtigste Wirtschaftszweig.",
+     "ex_en": "Tourism is the most important sector in many coastal regions.",
+     "plural": "die Wirtschaftszweige",
+     "use": "recognise"
+    },
+    {
+     "de": "die Binnennachfrage",
+     "en": "domestic demand, demand from within a country",
+     "pos": "noun",
+     "ex": "Da die Exporte einbrachen, hoffte die Regierung auf eine stärkere Binnennachfrage.",
+     "ex_en": "Since exports slumped, the government hoped for stronger domestic demand.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Lebensstandard",
+     "en": "standard of living",
+     "pos": "noun",
+     "ex": "Trotz höherer Löhne ist der Lebensstandard vieler Familien kaum gestiegen.",
+     "ex_en": "Despite higher wages, the standard of living of many families has barely risen.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Vollbeschäftigung",
+     "en": "full employment",
+     "pos": "noun",
+     "ex": "Von Vollbeschäftigung spricht man, wenn fast alle Arbeitswilligen eine Stelle finden.",
+     "ex_en": "We speak of full employment when almost everyone willing to work can find a job.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Marktwirtschaft",
+     "en": "market economy",
+     "pos": "noun",
+     "ex": "In einer sozialen Marktwirtschaft greift der Staat ein, wenn der Wettbewerb versagt.",
+     "ex_en": "In a social market economy the state steps in when competition fails.",
+     "plural": "die Marktwirtschaften",
+     "use": "produce"
+    },
+    {
+     "de": "die Volkswirtschaft",
+     "en": "national economy; economics as a field",
+     "pos": "noun",
+     "ex": "Kleine Volkswirtschaften reagieren besonders empfindlich auf Schwankungen im Welthandel.",
+     "ex_en": "Small national economies react particularly sensitively to fluctuations in world trade.",
+     "plural": "die Volkswirtschaften",
+     "use": "produce"
+    },
+    {
+     "de": "die Betriebswirtschaft",
+     "en": "business administration, the study of how firms are run",
+     "pos": "noun",
+     "ex": "Sie studierte Betriebswirtschaft, bevor sie das Familienunternehmen übernahm.",
+     "ex_en": "She studied business administration before taking over the family firm.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Stagnation",
+     "en": "stagnation",
+     "pos": "noun",
+     "ex": "Nach Jahren der Stagnation legen die Löhne nun wieder zu.",
+     "ex_en": "After years of stagnation, wages are now rising again.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Überschuss",
+     "en": "surplus; more income than spending",
+     "pos": "noun",
+     "ex": "Trotz der Krise erzielte die Stadt im vergangenen Jahr einen kleinen Überschuss.",
+     "ex_en": "Despite the crisis, the city achieved a small surplus last year.",
+     "plural": "die Überschüsse",
+     "use": "produce"
+    },
+    {
+     "de": "das Defizit",
+     "en": "deficit",
+     "pos": "noun",
+     "ex": "Um das Defizit zu verringern, wurden mehrere Förderprogramme gestrichen.",
+     "ex_en": "To reduce the deficit, several funding programmes were cut.",
+     "plural": "die Defizite",
+     "use": "produce"
+    },
+    {
+     "de": "der Einbruch",
+     "en": "sharp slump (in sales, prices); also: burglary",
+     "pos": "noun",
+     "ex": "Der Einbruch bei den Auftragszahlen kam für die Branche überraschend.",
+     "ex_en": "The slump in orders came as a surprise to the industry.",
+     "plural": "die Einbrüche",
+     "use": "produce"
+    },
+    {
+     "de": "die Talsohle",
+     "en": "lowest point of a downturn (literally: floor of a valley)",
+     "pos": "noun",
+     "ex": "Experten glauben, dass die Talsohle inzwischen durchschritten ist.",
+     "ex_en": "Experts believe that the lowest point has now been passed.",
+     "plural": "die Talsohlen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Konsumverhalten",
+     "en": "consumer behaviour, how people spend",
+     "pos": "noun",
+     "ex": "Die hohe Inflation hat das Konsumverhalten der Haushalte verändert.",
+     "ex_en": "High inflation has changed households' consumer behaviour.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Sozialabgaben (Pl.)",
+     "en": "social security contributions deducted from wages",
+     "pos": "noun",
+     "ex": "Steigende Sozialabgaben machen Arbeit in Deutschland teurer.",
+     "ex_en": "Rising social security contributions make labour in Germany more expensive.",
+     "plural": "–",
+     "use": "recognise"
+    },
+    {
+     "de": "konjunkturell",
+     "en": "relating to the economic cycle, cyclical (as opposed to structural)",
+     "pos": "adj",
+     "ex": "Die Probleme sind nicht nur konjunkturell, sondern auch strukturell bedingt.",
+     "ex_en": "The problems are not only cyclical but also structural in origin.",
+     "use": "recognise"
+    },
+    {
+     "de": "rückläufig",
+     "en": "declining, on a downward trend (formal)",
+     "pos": "adj",
+     "ex": "Die Geburtenzahlen sind seit Jahren rückläufig.",
+     "ex_en": "Birth figures have been in decline for years.",
+     "use": "produce"
+    },
+    {
+     "de": "die Wachstumsrate",
+     "en": "growth rate",
+     "pos": "noun",
+     "ex": "Die Wachstumsrate der Weltwirtschaft dürfte in diesem Jahr unter drei Prozent liegen.",
+     "ex_en": "The growth rate of the world economy is likely to be below three percent this year.",
+     "plural": "die Wachstumsraten",
+     "use": "produce"
+    },
+    {
+     "de": "der Abwärtstrend",
+     "en": "downward trend",
+     "pos": "noun",
+     "ex": "Auch im Herbst setzte sich der Abwärtstrend am Immobilienmarkt fort.",
+     "ex_en": "The downward trend on the property market continued in the autumn too.",
+     "plural": "die Abwärtstrends",
+     "use": "produce"
+    },
+    {
+     "de": "die Wirtschaftsleistung",
+     "en": "economic output of a country",
+     "pos": "noun",
+     "ex": "Die Wirtschaftsleistung des Landes liegt noch immer unter dem Niveau von 2019.",
+     "ex_en": "The country's economic output is still below the level of 2019.",
+     "plural": "die Wirtschaftsleistungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Wirtschaftskrise",
+     "en": "economic crisis, severe slump",
+     "pos": "noun",
+     "ex": "In der Wirtschaftskrise der Dreißigerjahre verloren Millionen ihre Arbeit.",
+     "ex_en": "In the economic crisis of the thirties, millions lost their jobs.",
+     "plural": "die Wirtschaftskrisen",
+     "use": "produce"
+    },
+    {
+     "de": "der Verbraucherpreis",
+     "en": "consumer price, what households pay for goods",
+     "pos": "noun",
+     "ex": "Die Verbraucherpreise stiegen im Oktober langsamer als erwartet.",
+     "ex_en": "Consumer prices rose more slowly than expected in October.",
+     "plural": "die Verbraucherpreise",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-geld",
+   "title": "Geldpolitik, Banken und Schulden",
+   "title_en": "Monetary policy, banks and debt",
+   "words": [
+    {
+     "de": "die Deflation",
+     "en": "deflation",
+     "pos": "noun",
+     "ex": "Eine Deflation klingt angenehm, kann aber Investitionen lähmen.",
+     "ex_en": "Deflation sounds pleasant but can paralyse investment.",
+     "plural": "die Deflationen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Teuerung",
+     "en": "rising prices (everyday and press word, near-synonym of the economists' term)",
+     "pos": "noun",
+     "ex": "Die Teuerung trifft vor allem Haushalte mit geringem Einkommen.",
+     "ex_en": "Rising prices hit low-income households above all.",
+     "plural": "die Teuerungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Leitzins",
+     "en": "central bank's base rate, key interest rate",
+     "pos": "noun",
+     "ex": "Die Europäische Zentralbank hat den Leitzins erneut gesenkt.",
+     "ex_en": "The European Central Bank has lowered the key interest rate again.",
+     "plural": "die Leitzinsen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Zentralbank",
+     "en": "central bank",
+     "pos": "noun",
+     "ex": "Eine unabhängige Zentralbank soll die Preisstabilität sichern.",
+     "ex_en": "An independent central bank is meant to safeguard price stability.",
+     "plural": "die Zentralbanken",
+     "use": "produce"
+    },
+    {
+     "de": "die Geldpolitik",
+     "en": "monetary policy",
+     "pos": "noun",
+     "ex": "Die Geldpolitik wirkt oft erst mit großer Verzögerung auf die Preise.",
+     "ex_en": "Monetary policy often affects prices only after a long delay.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Wechselkurs",
+     "en": "exchange rate",
+     "pos": "noun",
+     "ex": "Ein ungünstiger Wechselkurs kann Exporte erheblich verteuern.",
+     "ex_en": "An unfavourable exchange rate can make exports considerably more expensive.",
+     "plural": "die Wechselkurse",
+     "use": "produce"
+    },
+    {
+     "de": "das Darlehen",
+     "en": "loan, usually long-term and with fixed terms (more formal than a bank's everyday credit)",
+     "pos": "noun",
+     "ex": "Für den Neubau nahm die Genossenschaft ein zinsgünstiges Darlehen auf.",
+     "ex_en": "The cooperative took out a low-interest loan for the new building.",
+     "plural": "die Darlehen",
+     "use": "produce"
+    },
+    {
+     "de": "die Tilgung",
+     "en": "repayment of the principal of a debt (not the interest)",
+     "pos": "noun",
+     "ex": "Bei niedrigen Zinsen fließt ein größerer Teil der Rate in die Tilgung.",
+     "ex_en": "With low interest rates, a larger part of the instalment goes towards repaying the principal.",
+     "plural": "die Tilgungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Zinssatz",
+     "en": "interest rate on a particular loan or account",
+     "pos": "noun",
+     "ex": "Der Zinssatz ist für die ersten zehn Jahre festgeschrieben.",
+     "ex_en": "The interest rate is fixed for the first ten years.",
+     "plural": "die Zinssätze",
+     "use": "produce"
+    },
+    {
+     "de": "die Hypothek",
+     "en": "mortgage",
+     "pos": "noun",
+     "ex": "Das Ehepaar belastete sein Haus mit einer Hypothek, um den Umbau zu bezahlen.",
+     "ex_en": "The couple took a mortgage on their house to pay for the conversion.",
+     "plural": "die Hypotheken",
+     "use": "produce"
+    },
+    {
+     "de": "die Bonität",
+     "en": "creditworthiness, credit rating",
+     "pos": "noun",
+     "ex": "Vor der Kreditvergabe prüft die Bank die Bonität der Antragsteller.",
+     "ex_en": "Before granting a loan, the bank checks the applicants' credit rating.",
+     "plural": "die Bonitäten",
+     "use": "recognise"
+    },
+    {
+     "de": "das Girokonto",
+     "en": "current account, everyday bank account",
+     "pos": "noun",
+     "ex": "Das Gehalt wird am Monatsende auf das Girokonto überwiesen.",
+     "ex_en": "The salary is transferred to the current account at the end of the month.",
+     "plural": "die Girokonten",
+     "use": "produce"
+    },
+    {
+     "de": "der Dauerauftrag",
+     "en": "standing order, a regular payment the customer sets up",
+     "pos": "noun",
+     "ex": "Die Miete läuft bei vielen Mietern über einen Dauerauftrag.",
+     "ex_en": "For many tenants, the rent is paid by standing order.",
+     "plural": "die Daueraufträge",
+     "use": "produce"
+    },
+    {
+     "de": "die Lastschrift",
+     "en": "direct debit, money collected by the payee",
+     "pos": "noun",
+     "ex": "Der Mitgliedsbeitrag wird einmal im Jahr per Lastschrift eingezogen.",
+     "ex_en": "The membership fee is collected once a year by direct debit.",
+     "plural": "die Lastschriften",
+     "use": "produce"
+    },
+    {
+     "de": "der Kontoauszug",
+     "en": "bank statement",
+     "pos": "noun",
+     "ex": "Auf dem Kontoauszug stand eine Abbuchung, die niemand erklären konnte.",
+     "ex_en": "The bank statement showed a debit that nobody could explain.",
+     "plural": "die Kontoauszüge",
+     "use": "produce"
+    },
+    {
+     "de": "die Rücklage",
+     "en": "financial reserve set aside for later, savings",
+     "pos": "noun",
+     "ex": "Viele Haushalte konnten nach der Krise keine Rücklagen mehr bilden.",
+     "ex_en": "After the crisis, many households could no longer build up reserves.",
+     "plural": "die Rücklagen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Verschuldung",
+     "en": "level of debt, indebtedness",
+     "pos": "noun",
+     "ex": "Die Verschuldung junger Erwachsener hat durch Ratenkäufe zugenommen.",
+     "ex_en": "Debt among young adults has grown because of buying on instalments.",
+     "plural": "die Verschuldungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Überschuldung",
+     "en": "state of owing more than one can ever repay",
+     "pos": "noun",
+     "ex": "Eine Trennung oder Krankheit führt nicht selten zur Überschuldung.",
+     "ex_en": "A separation or illness not infrequently leads to unmanageable debt.",
+     "plural": "die Überschuldungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Privatinsolvenz",
+     "en": "personal bankruptcy",
+     "pos": "noun",
+     "ex": "Nach drei Jahren Privatinsolvenz können Schuldner oft neu anfangen.",
+     "ex_en": "After three years of personal bankruptcy, debtors can often start afresh.",
+     "plural": "die Privatinsolvenzen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Altersvorsorge",
+     "en": "provision for old age, pension planning",
+     "pos": "noun",
+     "ex": "Wer nur auf die gesetzliche Rente setzt, vernachlässigt die private Altersvorsorge.",
+     "ex_en": "Anyone relying solely on the state pension is neglecting private pension planning.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Finanzkrise",
+     "en": "financial crisis",
+     "pos": "noun",
+     "ex": "Die Finanzkrise von 2008 begann auf dem amerikanischen Immobilienmarkt.",
+     "ex_en": "The financial crisis of 2008 began on the American property market.",
+     "plural": "die Finanzkrisen",
+     "use": "produce"
+    },
+    {
+     "de": "die Finanzierung",
+     "en": "funding, the way something is paid for",
+     "pos": "noun",
+     "ex": "Die Finanzierung des Projekts steht noch nicht.",
+     "ex_en": "The funding for the project is not yet in place.",
+     "plural": "die Finanzierungen",
+     "use": "produce"
+    },
+    {
+     "de": "abwerten",
+     "en": "to devalue (a currency); also to belittle; separable",
+     "pos": "verb",
+     "ex": "Das Land wertete seine Währung ab, um Exporte billiger zu machen.",
+     "ex_en": "The country devalued its currency to make exports cheaper.",
+     "forms": "wertet ab, wertete ab, hat abgewertet",
+     "use": "recognise"
+    },
+    {
+     "de": "tilgen",
+     "en": "to pay off, to repay (a debt)",
+     "pos": "verb",
+     "ex": "Die Gemeinde will ihre Schulden innerhalb von zehn Jahren tilgen.",
+     "ex_en": "The municipality wants to pay off its debts within ten years.",
+     "forms": "tilgt, tilgte, hat getilgt",
+     "use": "recognise"
+    },
+    {
+     "de": "bürgen für + Akk.",
+     "en": "to act as guarantor for someone; to vouch for",
+     "pos": "verb",
+     "ex": "Sein Onkel bürgte für den Kredit, obwohl er das Risiko kannte.",
+     "ex_en": "His uncle acted as guarantor for the loan, although he knew the risk.",
+     "forms": "bürgt, bürgte, hat gebürgt",
+     "use": "recognise"
+    },
+    {
+     "de": "überziehen",
+     "en": "to overdraw (an account); also to overrun (time); inseparable",
+     "pos": "verb",
+     "ex": "Wer sein Konto überzieht, zahlt meist hohe Zinsen.",
+     "ex_en": "Anyone who overdraws their account usually pays high interest.",
+     "forms": "überzieht, überzog, hat überzogen",
+     "use": "produce"
+    },
+    {
+     "de": "kreditwürdig",
+     "en": "considered safe to lend money to",
+     "pos": "adj",
+     "ex": "Ohne festes Einkommen gilt man bei den meisten Banken nicht als kreditwürdig.",
+     "ex_en": "Without a steady income, most banks do not consider a person safe to lend to.",
+     "use": "recognise"
+    },
+    {
+     "de": "zahlungsunfähig",
+     "en": "unable to pay one's debts, insolvent (formal)",
+     "pos": "adj",
+     "ex": "Das Reiseunternehmen war plötzlich zahlungsunfähig, und Tausende Urlauber saßen fest.",
+     "ex_en": "The travel company was suddenly unable to pay, and thousands of holidaymakers were stranded.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-boerse",
+   "title": "Börse und Geldanlage",
+   "title_en": "The stock market and investing",
+   "words": [
+    {
+     "de": "der Aktienkurs",
+     "en": "share price",
+     "pos": "noun",
+     "ex": "Der Aktienkurs reagierte kaum auf die Nachricht vom Rücktritt.",
+     "ex_en": "The share price barely reacted to the news of the resignation.",
+     "plural": "die Aktienkurse",
+     "use": "produce"
+    },
+    {
+     "de": "der Börsengang",
+     "en": "flotation, a company's initial public offering (IPO)",
+     "pos": "noun",
+     "ex": "Der Börsengang soll dem jungen Unternehmen frisches Kapital bringen.",
+     "ex_en": "The flotation is meant to bring the young company fresh capital.",
+     "plural": "die Börsengänge",
+     "use": "recognise"
+    },
+    {
+     "de": "die Anleihe",
+     "en": "bond, loan security issued by a state or company",
+     "pos": "noun",
+     "ex": "Staatliche Anleihen gelten als sicher, bringen aber oft wenig ein.",
+     "ex_en": "Government bonds are regarded as safe but often yield little.",
+     "plural": "die Anleihen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Dividende",
+     "en": "dividend",
+     "pos": "noun",
+     "ex": "Trotz des Gewinnrückgangs will der Konzern eine Dividende ausschütten.",
+     "ex_en": "Despite the fall in profits, the group intends to pay a dividend.",
+     "plural": "die Dividenden",
+     "use": "recognise"
+    },
+    {
+     "de": "der Fonds",
+     "en": "investment fund (pronounced without the final s in the singular)",
+     "pos": "noun",
+     "ex": "Ein breit gestreuter Fonds senkt das Risiko für kleine Anleger.",
+     "ex_en": "A broadly diversified investment fund lowers the risk for small investors.",
+     "plural": "die Fonds",
+     "use": "recognise"
+    },
+    {
+     "de": "der Anleger",
+     "en": "investor, usually a private person putting money into securities",
+     "pos": "noun",
+     "ex": "Viele Anleger zogen ihr Geld in Panik ab.",
+     "ex_en": "Many investors withdrew their money in panic.",
+     "plural": "die Anleger",
+     "use": "produce"
+    },
+    {
+     "de": "die Geldanlage",
+     "en": "investment of money; a place to put savings",
+     "pos": "noun",
+     "ex": "Gold gilt in unsicheren Zeiten als beliebte Geldanlage.",
+     "ex_en": "Gold is regarded as a popular investment in uncertain times.",
+     "plural": "die Geldanlagen",
+     "use": "produce"
+    },
+    {
+     "de": "das Kapital",
+     "en": "capital",
+     "pos": "noun",
+     "ex": "Der Gründerin fehlte das Kapital, um weiterzuwachsen.",
+     "ex_en": "The founder lacked the capital to keep growing.",
+     "plural": "die Kapitalien",
+     "use": "produce"
+    },
+    {
+     "de": "der Kapitalmarkt",
+     "en": "capital market",
+     "pos": "noun",
+     "ex": "Über den Kapitalmarkt beschaffen sich große Unternehmen langfristige Mittel.",
+     "ex_en": "Large companies raise long-term funds through the capital market.",
+     "plural": "die Kapitalmärkte",
+     "use": "recognise"
+    },
+    {
+     "de": "das Portfolio",
+     "en": "portfolio",
+     "pos": "noun",
+     "ex": "Die Bank empfahl, das Portfolio stärker auf Anleihen auszurichten.",
+     "ex_en": "The bank recommended weighting the portfolio more towards bonds.",
+     "plural": "die Portfolios",
+     "use": "recognise"
+    },
+    {
+     "de": "die Spekulation",
+     "en": "speculation",
+     "pos": "noun",
+     "ex": "Die Spekulation mit Lebensmitteln ist ethisch umstritten.",
+     "ex_en": "Speculating on food is ethically controversial.",
+     "plural": "die Spekulationen",
+     "use": "produce"
+    },
+    {
+     "de": "die Spekulationsblase",
+     "en": "speculative bubble",
+     "pos": "noun",
+     "ex": "Als die Spekulationsblase platzte, verloren Millionen Menschen ihre Ersparnisse.",
+     "ex_en": "When the speculative bubble burst, millions of people lost their savings.",
+     "plural": "die Spekulationsblasen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Kurseinbruch",
+     "en": "sudden sharp fall in share prices",
+     "pos": "noun",
+     "ex": "Der Kurseinbruch vernichtete innerhalb weniger Stunden Milliarden an Börsenwert.",
+     "ex_en": "The sudden fall in prices wiped out billions in market value within a few hours.",
+     "plural": "die Kurseinbrüche",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kryptowährung",
+     "en": "cryptocurrency",
+     "pos": "noun",
+     "ex": "Der Kurs einer Kryptowährung kann innerhalb weniger Tage stark schwanken.",
+     "ex_en": "The price of a cryptocurrency can fluctuate sharply within a few days.",
+     "plural": "die Kryptowährungen",
+     "use": "produce"
+    },
+    {
+     "de": "das Wertpapier",
+     "en": "security, a tradable financial document such as a share or bond",
+     "pos": "noun",
+     "ex": "Aktien und Anleihen gehören zu den bekanntesten Wertpapieren.",
+     "ex_en": "Shares and bonds are among the best-known securities.",
+     "plural": "die Wertpapiere",
+     "use": "recognise"
+    },
+    {
+     "de": "das Risikokapital",
+     "en": "venture capital",
+     "pos": "noun",
+     "ex": "Ohne Risikokapital wäre das Biotech-Unternehmen nie entstanden.",
+     "ex_en": "Without venture capital, the biotech company would never have come into being.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Depot",
+     "en": "securities account; also: depot",
+     "pos": "noun",
+     "ex": "Für das Depot verlangt die Bank eine jährliche Gebühr.",
+     "ex_en": "The bank charges an annual fee for the securities account.",
+     "plural": "die Depots",
+     "use": "recognise"
+    },
+    {
+     "de": "die Risikobereitschaft",
+     "en": "willingness to take risks",
+     "pos": "noun",
+     "ex": "Mit steigenden Kursen wächst oft auch die Risikobereitschaft der Anleger.",
+     "ex_en": "Investors' willingness to take risks often grows with rising prices.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Marktwert",
+     "en": "market value, what something would fetch on the market",
+     "pos": "noun",
+     "ex": "Der Marktwert des Unternehmens hat sich binnen eines Jahres verdoppelt.",
+     "ex_en": "The company's market value doubled within a year.",
+     "plural": "die Marktwerte",
+     "use": "produce"
+    },
+    {
+     "de": "spekulieren auf + Akk.",
+     "en": "to speculate, to bet on a price movement",
+     "pos": "verb",
+     "ex": "Einige Fonds spekulierten auf fallende Kurse und verdienten an der Krise.",
+     "ex_en": "Some funds speculated on falling prices and profited from the crisis.",
+     "forms": "spekuliert, spekulierte, hat spekuliert",
+     "use": "produce"
+    },
+    {
+     "de": "anlegen",
+     "en": "to invest (money, for the long term); separable",
+     "pos": "verb",
+     "ex": "Wer sein Geld langfristig anlegt, kann kurzfristige Verluste eher verkraften.",
+     "ex_en": "Anyone investing their money for the long term can cope better with short-term losses.",
+     "forms": "legt an, legte an, hat angelegt",
+     "use": "produce"
+    },
+    {
+     "de": "abstoßen",
+     "en": "to sell off, to get rid of (shares, parts of a firm); separable",
+     "pos": "verb",
+     "ex": "Der Konzern stößt seine verlustreiche Sparte ab.",
+     "ex_en": "The group is selling off its loss-making division.",
+     "forms": "stößt ab, stieß ab, hat abgestoßen",
+     "use": "recognise"
+    },
+    {
+     "de": "renditestark",
+     "en": "giving a high return on investment",
+     "pos": "adj",
+     "ex": "Renditestarke Anlagen sind fast immer auch riskanter.",
+     "ex_en": "Investments with high returns are almost always riskier too.",
+     "use": "recognise"
+    },
+    {
+     "de": "börsennotiert",
+     "en": "listed on the stock exchange",
+     "pos": "adj",
+     "ex": "Börsennotierte Unternehmen müssen ihre Zahlen regelmäßig veröffentlichen.",
+     "ex_en": "Listed companies must publish their figures regularly.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Gewinnwarnung",
+     "en": "company's public warning that profits will be lower than expected",
+     "pos": "noun",
+     "ex": "Nach der Gewinnwarnung verkauften viele Anleger ihre Papiere.",
+     "ex_en": "After the warning about lower earnings, many investors sold their securities.",
+     "plural": "die Gewinnwarnungen",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-staatsfinanzen",
+   "title": "Staatsfinanzen und Steuern",
+   "title_en": "Public finances and taxes",
+   "words": [
+    {
+     "de": "die Staatsverschuldung",
+     "en": "national debt, government debt",
+     "pos": "noun",
+     "ex": "Die Staatsverschuldung stieg während der Pandemie auf einen neuen Höchststand.",
+     "ex_en": "Government debt rose to a new high during the pandemic.",
+     "plural": "die Staatsverschuldungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Staatshaushalt",
+     "en": "national budget",
+     "pos": "noun",
+     "ex": "Im Staatshaushalt klafft eine Lücke von mehreren Milliarden Euro.",
+     "ex_en": "There is a gap of several billion euros in the national budget.",
+     "plural": "die Staatshaushalte",
+     "use": "produce"
+    },
+    {
+     "de": "die Staatsausgaben (Pl.)",
+     "en": "government spending",
+     "pos": "noun",
+     "ex": "Um die Konjunktur zu stützen, wurden die Staatsausgaben erhöht.",
+     "ex_en": "Government spending was increased to support the economy.",
+     "plural": "–",
+     "use": "produce"
+    },
+    {
+     "de": "die Schuldenbremse",
+     "en": "constitutional limit on government borrowing in Germany",
+     "pos": "noun",
+     "ex": "Über die Schuldenbremse streiten die Parteien seit Jahren.",
+     "ex_en": "The parties have been arguing about the constitutional borrowing limit for years.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Sparpaket",
+     "en": "austerity package, set of spending cuts",
+     "pos": "noun",
+     "ex": "Das Sparpaket der Regierung stieß bei den Gewerkschaften auf heftigen Widerstand.",
+     "ex_en": "The government's package of cuts met with fierce opposition from the unions.",
+     "plural": "die Sparpakete",
+     "use": "recognise"
+    },
+    {
+     "de": "der Steuersatz",
+     "en": "tax rate",
+     "pos": "noun",
+     "ex": "Für Lebensmittel gilt in Deutschland ein ermäßigter Steuersatz.",
+     "ex_en": "A reduced tax rate applies to food in Germany.",
+     "plural": "die Steuersätze",
+     "use": "produce"
+    },
+    {
+     "de": "der Steuerzahler",
+     "en": "taxpayer",
+     "pos": "noun",
+     "ex": "Am Ende müssen die Steuerzahler für die Bankenrettung aufkommen.",
+     "ex_en": "In the end, taxpayers have to foot the bill for the bank bailout.",
+     "plural": "die Steuerzahler",
+     "use": "produce"
+    },
+    {
+     "de": "die Steueroase",
+     "en": "tax haven",
+     "pos": "noun",
+     "ex": "Viele Konzerne verlagern ihre Gewinne in Steueroasen.",
+     "ex_en": "Many corporations shift their profits to tax havens.",
+     "plural": "die Steueroasen",
+     "use": "produce"
+    },
+    {
+     "de": "die Einkommensteuer",
+     "en": "income tax",
+     "pos": "noun",
+     "ex": "Die Einkommensteuer steigt in Deutschland mit der Höhe des Verdienstes.",
+     "ex_en": "Income tax in Germany rises with the level of earnings.",
+     "plural": "die Einkommensteuern",
+     "use": "produce"
+    },
+    {
+     "de": "die Erbschaftsteuer",
+     "en": "inheritance tax",
+     "pos": "noun",
+     "ex": "Ob die Erbschaftsteuer gerecht ist, wird heftig diskutiert.",
+     "ex_en": "Whether inheritance tax is fair is the subject of heated debate.",
+     "plural": "die Erbschaftsteuern",
+     "use": "recognise"
+    },
+    {
+     "de": "der Freibetrag",
+     "en": "tax-free allowance",
+     "pos": "noun",
+     "ex": "Unterhalb des Freibetrags fallen keine Steuern auf Kapitalerträge an.",
+     "ex_en": "Below the allowance, no tax is due on investment income.",
+     "plural": "die Freibeträge",
+     "use": "recognise"
+    },
+    {
+     "de": "das Finanzamt",
+     "en": "tax office",
+     "pos": "noun",
+     "ex": "Das Finanzamt verlangte eine Nachzahlung von mehreren Tausend Euro.",
+     "ex_en": "The tax office demanded a back payment of several thousand euros.",
+     "plural": "die Finanzämter",
+     "use": "produce"
+    },
+    {
+     "de": "das Haushaltsdefizit",
+     "en": "budget deficit",
+     "pos": "noun",
+     "ex": "Die EU rügte Italien wegen des hohen Haushaltsdefizits.",
+     "ex_en": "The EU reprimanded Italy for its high budget deficit.",
+     "plural": "die Haushaltsdefizite",
+     "use": "recognise"
+    },
+    {
+     "de": "das Sondervermögen",
+     "en": "special fund kept outside the regular state budget",
+     "pos": "noun",
+     "ex": "Für die Sanierung der Brücken richtete der Bund ein Sondervermögen ein.",
+     "ex_en": "The federal government set up a special fund for repairing bridges.",
+     "plural": "die Sondervermögen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Konjunkturpaket",
+     "en": "economic stimulus package",
+     "pos": "noun",
+     "ex": "Mit einem Konjunkturpaket wollte die Regierung die Kauflust wieder anregen.",
+     "ex_en": "The government wanted to revive people's desire to buy with an economic stimulus package.",
+     "plural": "die Konjunkturpakete",
+     "use": "recognise"
+    },
+    {
+     "de": "der Rettungsschirm",
+     "en": "bailout fund (literally: rescue umbrella)",
+     "pos": "noun",
+     "ex": "Griechenland musste in der Eurokrise unter den Rettungsschirm schlüpfen.",
+     "ex_en": "Greece had to take shelter under the bailout fund in the euro crisis.",
+     "plural": "die Rettungsschirme",
+     "use": "recognise"
+    },
+    {
+     "de": "die Abgabe",
+     "en": "levy, charge paid to the state; also: handing in",
+     "pos": "noun",
+     "ex": "Auf Plastikverpackungen soll künftig eine zusätzliche Abgabe erhoben werden.",
+     "ex_en": "An additional levy is to be charged on plastic packaging in future.",
+     "plural": "die Abgaben",
+     "use": "recognise"
+    },
+    {
+     "de": "die Besteuerung",
+     "en": "taxation",
+     "pos": "noun",
+     "ex": "Die Besteuerung großer Vermögen ist ein Dauerthema im Wahlkampf.",
+     "ex_en": "The taxation of large fortunes is a perennial issue in election campaigns.",
+     "plural": "die Besteuerungen",
+     "use": "produce"
+    },
+    {
+     "de": "besteuern",
+     "en": "to tax; to charge tax on something",
+     "pos": "verb",
+     "ex": "Soll man Gewinne aus Aktien genauso besteuern wie Arbeitslöhne?",
+     "ex_en": "Should profits from shares be taxed in the same way as wages?",
+     "forms": "besteuert, besteuerte, hat besteuert",
+     "use": "produce"
+    },
+    {
+     "de": "hinterziehen",
+     "en": "to evade (taxes); inseparable",
+     "pos": "verb",
+     "ex": "Der Geschäftsmann hatte über Jahre Steuern in Millionenhöhe hinterzogen.",
+     "ex_en": "The businessman had evaded millions in taxes over the years.",
+     "forms": "hinterzieht, hinterzog, hat hinterzogen",
+     "use": "recognise"
+    },
+    {
+     "de": "steuerfrei",
+     "en": "not subject to tax",
+     "pos": "adj",
+     "ex": "Zuschläge für Nachtarbeit bleiben bis zu einer gewissen Grenze steuerfrei.",
+     "ex_en": "Night-work supplements remain exempt from tax up to a certain limit.",
+     "use": "produce"
+    },
+    {
+     "de": "steuerpflichtig",
+     "en": "liable to pay tax; subject to tax",
+     "pos": "adj",
+     "ex": "Auch Einnahmen aus der Vermietung einer Ferienwohnung sind steuerpflichtig.",
+     "ex_en": "Income from letting a holiday flat is also subject to tax.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Staatseinnahmen (Pl.)",
+     "en": "government revenue",
+     "pos": "noun",
+     "ex": "Wegen der schwachen Konjunktur sanken auch die Staatseinnahmen.",
+     "ex_en": "Because of the weak economy, government revenue fell as well.",
+     "plural": "–",
+     "use": "recognise"
+    },
+    {
+     "de": "die Steuerentlastung",
+     "en": "tax relief, reduction of the tax burden",
+     "pos": "noun",
+     "ex": "Die Partei verspricht eine Steuerentlastung für mittlere Einkommen.",
+     "ex_en": "The party is promising tax relief for middle incomes.",
+     "plural": "die Steuerentlastungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Steuerflucht",
+     "en": "moving money or residence abroad to avoid tax",
+     "pos": "noun",
+     "ex": "Die Staaten wollen gemeinsam gegen die Steuerflucht großer Vermögen vorgehen.",
+     "ex_en": "The states want to take joint action against large fortunes being moved abroad to avoid tax.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-welthandel",
+   "title": "Märkte und Welthandel",
+   "title_en": "Markets and world trade",
+   "words": [
+    {
+     "de": "der Freihandel",
+     "en": "trade between countries without tariffs",
+     "pos": "noun",
+     "ex": "Befürworter des Freihandels versprechen günstigere Produkte für alle.",
+     "ex_en": "Supporters of tariff-free trade promise cheaper products for everyone.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Freihandelsabkommen",
+     "en": "treaty removing tariffs between countries",
+     "pos": "noun",
+     "ex": "Das Freihandelsabkommen mit Kanada löste viele Proteste aus.",
+     "ex_en": "The tariff-free trade treaty with Canada sparked many protests.",
+     "plural": "die Freihandelsabkommen",
+     "use": "produce"
+    },
+    {
+     "de": "die Handelsbilanz",
+     "en": "balance of trade",
+     "pos": "noun",
+     "ex": "Die Handelsbilanz weist seit Monaten ein deutliches Plus auf.",
+     "ex_en": "The balance of trade has shown a clear surplus for months.",
+     "plural": "die Handelsbilanzen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Handelskrieg",
+     "en": "trade war",
+     "pos": "noun",
+     "ex": "Im Handelskrieg zwischen den beiden Großmächten leiden vor allem die Zulieferer.",
+     "ex_en": "In the trade war between the two great powers, suppliers in particular are suffering.",
+     "plural": "die Handelskriege",
+     "use": "produce"
+    },
+    {
+     "de": "das Oligopol",
+     "en": "oligopoly",
+     "pos": "noun",
+     "ex": "Der Mobilfunkmarkt ist ein typisches Oligopol mit nur wenigen Anbietern.",
+     "ex_en": "The mobile phone market is a typical oligopoly with just a few providers.",
+     "plural": "die Oligopole",
+     "use": "recognise"
+    },
+    {
+     "de": "das Kartell",
+     "en": "cartel",
+     "pos": "noun",
+     "ex": "Die Brauereien hatten ein Kartell gebildet und die Preise abgesprochen.",
+     "ex_en": "The breweries had formed a cartel and agreed on prices.",
+     "plural": "die Kartelle",
+     "use": "recognise"
+    },
+    {
+     "de": "die Wettbewerbsfähigkeit",
+     "en": "competitiveness",
+     "pos": "noun",
+     "ex": "Hohe Energiekosten gefährden die Wettbewerbsfähigkeit der Industrie.",
+     "ex_en": "High energy costs threaten the competitiveness of industry.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Marktführer",
+     "en": "market leader",
+     "pos": "noun",
+     "ex": "Das schwäbische Unternehmen ist weltweit Marktführer bei Spezialschrauben.",
+     "ex_en": "The Swabian company is the global market leader in special screws.",
+     "plural": "die Marktführer",
+     "use": "produce"
+    },
+    {
+     "de": "der Marktanteil",
+     "en": "market share",
+     "pos": "noun",
+     "ex": "Durch die Preissenkung konnte die Marke ihren Marktanteil ausbauen.",
+     "ex_en": "The price cut allowed the brand to expand its market share.",
+     "plural": "die Marktanteile",
+     "use": "produce"
+    },
+    {
+     "de": "die Marktlücke",
+     "en": "gap in the market",
+     "pos": "noun",
+     "ex": "Mit ihrer App für Pflegedienste entdeckten die Gründer eine Marktlücke.",
+     "ex_en": "With their app for care services, the founders discovered a gap in the market.",
+     "plural": "die Marktlücken",
+     "use": "produce"
+    },
+    {
+     "de": "die Marktsättigung",
+     "en": "market saturation, when nearly everyone already owns a product",
+     "pos": "noun",
+     "ex": "Bei Smartphones ist in Europa längst eine Marktsättigung erreicht.",
+     "ex_en": "Saturation has long since been reached for smartphones in Europe.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Preisdruck",
+     "en": "pressure on prices from competition",
+     "pos": "noun",
+     "ex": "Der Preisdruck durch Billiganbieter zwingt viele Händler zum Aufgeben.",
+     "ex_en": "Price pressure from low-cost providers is forcing many retailers to give up.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Preisabsprache",
+     "en": "price-fixing, illegal agreement on prices",
+     "pos": "noun",
+     "ex": "Wegen illegaler Preisabsprachen verhängte die Behörde hohe Bußgelder.",
+     "ex_en": "The authority imposed heavy fines for illegal price-fixing.",
+     "plural": "die Preisabsprachen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Dumping",
+     "en": "dumping",
+     "pos": "noun",
+     "ex": "Die EU wirft dem Hersteller Dumping bei Solarmodulen vor.",
+     "ex_en": "The EU accuses the manufacturer of dumping solar panels.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Niedriglohnland",
+     "en": "country with low wages, low-wage country",
+     "pos": "noun",
+     "ex": "Die Textilproduktion ist längst in Niedriglohnländer abgewandert.",
+     "ex_en": "Textile production has long since moved away to low-wage countries.",
+     "plural": "die Niedriglohnländer",
+     "use": "recognise"
+    },
+    {
+     "de": "das Kartellamt",
+     "en": "German competition authority",
+     "pos": "noun",
+     "ex": "Das Kartellamt prüft die geplante Übernahme genau.",
+     "ex_en": "The competition authority is examining the planned takeover closely.",
+     "plural": "die Kartellämter",
+     "use": "recognise"
+    },
+    {
+     "de": "der Handelspartner",
+     "en": "trading partner (country or firm)",
+     "pos": "noun",
+     "ex": "China ist seit Jahren einer der wichtigsten Handelspartner der Bundesrepublik.",
+     "ex_en": "For years, China has been one of Germany's most important trading partners.",
+     "plural": "die Handelspartner",
+     "use": "produce"
+    },
+    {
+     "de": "das Schwellenland",
+     "en": "emerging economy, newly industrialising country",
+     "pos": "noun",
+     "ex": "Schwellenländer wie Indien gewinnen auf dem Weltmarkt an Gewicht.",
+     "ex_en": "Emerging economies such as India are gaining weight on the world market.",
+     "plural": "die Schwellenländer",
+     "use": "recognise"
+    },
+    {
+     "de": "die Standortverlagerung",
+     "en": "moving a firm's site, relocation of production",
+     "pos": "noun",
+     "ex": "Die Gewerkschaft fürchtet eine Standortverlagerung nach Osteuropa.",
+     "ex_en": "The union fears a relocation of production to Eastern Europe.",
+     "plural": "die Standortverlagerungen",
+     "use": "recognise"
+    },
+    {
+     "de": "exportieren",
+     "en": "to export",
+     "pos": "verb",
+     "ex": "Der Betrieb exportiert inzwischen mehr als die Hälfte seiner Produkte.",
+     "ex_en": "The firm now exports more than half of its products.",
+     "forms": "exportiert, exportierte, hat exportiert",
+     "use": "produce"
+    },
+    {
+     "de": "importieren",
+     "en": "to import",
+     "pos": "verb",
+     "ex": "Europa importiert einen großen Teil seiner Rohstoffe.",
+     "ex_en": "Europe imports a large part of its raw materials.",
+     "forms": "importiert, importierte, hat importiert",
+     "use": "produce"
+    },
+    {
+     "de": "konkurrenzfähig",
+     "en": "able to compete, competitive (of a firm or product)",
+     "pos": "adj",
+     "ex": "Mit diesen Lohnkosten ist das Werk kaum noch konkurrenzfähig.",
+     "ex_en": "With these wage costs, the plant is hardly able to compete any more.",
+     "use": "produce"
+    },
+    {
+     "de": "protektionistisch",
+     "en": "protectionist",
+     "pos": "adj",
+     "ex": "Protektionistische Maßnahmen verteuern am Ende oft die eigenen Produkte.",
+     "ex_en": "Protectionist measures often end up making one's own products more expensive.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Exportüberschuss",
+     "en": "export surplus, trade surplus",
+     "pos": "noun",
+     "ex": "Der hohe Exportüberschuss der Bundesrepublik wird international immer wieder kritisiert.",
+     "ex_en": "Germany's large export surplus is repeatedly criticised internationally.",
+     "plural": "die Exportüberschüsse",
+     "use": "recognise"
+    },
+    {
+     "de": "der Absatzmarkt",
+     "en": "sales market, a place where goods can be sold",
+     "pos": "noun",
+     "ex": "China ist für deutsche Autobauer der wichtigste Absatzmarkt.",
+     "ex_en": "China is the most important sales market for German carmakers.",
+     "plural": "die Absatzmärkte",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-bilanz",
+   "title": "Bilanz und Unternehmenszahlen",
+   "title_en": "Accounts and company figures",
+   "words": [
+    {
+     "de": "die Buchhaltung",
+     "en": "accounts department; bookkeeping as a daily job",
+     "pos": "noun",
+     "ex": "Die Rechnung liegt seit Wochen in der Buchhaltung.",
+     "ex_en": "The invoice has been sitting in the accounts department for weeks.",
+     "plural": "die Buchhaltungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Gewinnspanne",
+     "en": "profit margin",
+     "pos": "noun",
+     "ex": "Im Lebensmittelhandel ist die Gewinnspanne traditionell gering.",
+     "ex_en": "In food retail the profit margin is traditionally small.",
+     "plural": "die Gewinnspannen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Jahresabschluss",
+     "en": "annual accounts",
+     "pos": "noun",
+     "ex": "Der Jahresabschluss muss von einem unabhängigen Prüfer bestätigt werden.",
+     "ex_en": "The annual accounts must be confirmed by an independent auditor.",
+     "plural": "die Jahresabschlüsse",
+     "use": "recognise"
+    },
+    {
+     "de": "der Geschäftsbericht",
+     "en": "annual report of a company",
+     "pos": "noun",
+     "ex": "Laut Geschäftsbericht investierte der Konzern vor allem in neue Technologien.",
+     "ex_en": "According to the annual report, the group invested mainly in new technologies.",
+     "plural": "die Geschäftsberichte",
+     "use": "produce"
+    },
+    {
+     "de": "das Geschäftsjahr",
+     "en": "financial year, business year",
+     "pos": "noun",
+     "ex": "Im laufenden Geschäftsjahr rechnet das Unternehmen mit einem Verlust.",
+     "ex_en": "In the current financial year the company expects a loss.",
+     "plural": "die Geschäftsjahre",
+     "use": "produce"
+    },
+    {
+     "de": "das Quartal",
+     "en": "quarter",
+     "pos": "noun",
+     "ex": "Im dritten Quartal zog die Nachfrage wieder an.",
+     "ex_en": "Demand picked up again in the third quarter.",
+     "plural": "die Quartale",
+     "use": "produce"
+    },
+    {
+     "de": "das Eigenkapital",
+     "en": "equity, a firm's own funds",
+     "pos": "noun",
+     "ex": "Wer ein Haus finanzieren will, braucht meist einen gewissen Anteil an Eigenkapital.",
+     "ex_en": "Anyone wanting to finance a house usually needs a certain share of their own funds.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Fremdkapital",
+     "en": "borrowed capital, debt financing",
+     "pos": "noun",
+     "ex": "Der hohe Anteil an Fremdkapital machte die Firma krisenanfällig.",
+     "ex_en": "The high share of borrowed capital made the firm vulnerable to crises.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Liquidität",
+     "en": "liquidity",
+     "pos": "noun",
+     "ex": "Trotz guter Auftragslage geriet die Firma wegen mangelnder Liquidität in Not.",
+     "ex_en": "Despite a good order situation, the firm got into trouble for lack of liquidity.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Rückstellung",
+     "en": "provision, money set aside in the accounts for expected costs",
+     "pos": "noun",
+     "ex": "Für drohende Klagen bildete der Konzern Rückstellungen in Milliardenhöhe.",
+     "ex_en": "The group set aside provisions of billions for threatened lawsuits.",
+     "plural": "die Rückstellungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Abschreibung",
+     "en": "depreciation, a write-off in the accounts",
+     "pos": "noun",
+     "ex": "Durch die hohe Abschreibung auf die Tochterfirma rutschte das Ergebnis ins Minus.",
+     "ex_en": "The large write-off on the subsidiary pushed the result into the red.",
+     "plural": "die Abschreibungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Betriebskosten (Pl.)",
+     "en": "running costs of a firm; also: service charges on a flat",
+     "pos": "noun",
+     "ex": "Die gestiegenen Betriebskosten zehren einen Großteil des Gewinns auf.",
+     "ex_en": "The increased running costs are eating up most of the profit.",
+     "plural": "–",
+     "use": "produce"
+    },
+    {
+     "de": "die Fixkosten (Pl.)",
+     "en": "fixed costs, costs that stay the same regardless of output",
+     "pos": "noun",
+     "ex": "Miete und Gehälter zählen zu den Fixkosten.",
+     "ex_en": "Rent and salaries count as fixed costs.",
+     "plural": "–",
+     "use": "produce"
+    },
+    {
+     "de": "die Personalkosten (Pl.)",
+     "en": "staff costs, payroll costs",
+     "pos": "noun",
+     "ex": "Im Pflegebereich machen die Personalkosten den größten Posten aus.",
+     "ex_en": "In the care sector, staff costs are the biggest item.",
+     "plural": "–",
+     "use": "produce"
+    },
+    {
+     "de": "die Kostensenkung",
+     "en": "cost reduction, cost-cutting",
+     "pos": "noun",
+     "ex": "Die neue Geschäftsführung setzt vor allem auf Kostensenkung.",
+     "ex_en": "The new management is focusing above all on cutting expenses.",
+     "plural": "die Kostensenkungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Rentabilität",
+     "en": "profitability; how well an investment pays off",
+     "pos": "noun",
+     "ex": "Die Rentabilität der Filialen wird jedes Quartal überprüft.",
+     "ex_en": "The profitability of the branches is checked each quarter.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Budget",
+     "en": "budget",
+     "pos": "noun",
+     "ex": "Das Budget für die Kampagne wurde um ein Drittel gekürzt.",
+     "ex_en": "The budget for the campaign was cut by a third.",
+     "plural": "die Budgets",
+     "use": "produce"
+    },
+    {
+     "de": "die Kalkulation",
+     "en": "calculation, costing",
+     "pos": "noun",
+     "ex": "Die Kalkulation ging nicht auf, weil die Materialpreise stark stiegen.",
+     "ex_en": "The costing did not work out because material prices rose sharply.",
+     "plural": "die Kalkulationen",
+     "use": "produce"
+    },
+    {
+     "de": "der Wirtschaftsprüfer",
+     "en": "chartered accountant, external auditor",
+     "pos": "noun",
+     "ex": "Erst die Wirtschaftsprüfer entdeckten die Lücke in der Bilanz.",
+     "ex_en": "It was only the auditors who discovered the gap in the balance sheet.",
+     "plural": "die Wirtschaftsprüfer",
+     "use": "recognise"
+    },
+    {
+     "de": "das Controlling",
+     "en": "controlling, management accounting",
+     "pos": "noun",
+     "ex": "Das Controlling warnte früh vor den steigenden Projektkosten.",
+     "ex_en": "The management accounting team warned early about the rising project costs.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Einsparung",
+     "en": "saving, reduction in spending",
+     "pos": "noun",
+     "ex": "Die Einsparungen gingen vor allem zulasten der Forschung.",
+     "ex_en": "The savings came mainly at the expense of research.",
+     "plural": "die Einsparungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Bilanzfälschung",
+     "en": "falsification of a company's accounts",
+     "pos": "noun",
+     "ex": "Der Wirecard-Skandal gilt als einer der größten Fälle von Bilanzfälschung in Deutschland.",
+     "ex_en": "The Wirecard scandal is regarded as one of the biggest cases of falsified accounts in Germany.",
+     "plural": "die Bilanzfälschungen",
+     "use": "recognise"
+    },
+    {
+     "de": "schwarze Zahlen schreiben",
+     "en": "to be profitable, to be in the black",
+     "pos": "phrase",
+     "ex": "Nach drei Verlustjahren schreibt die Fluggesellschaft wieder schwarze Zahlen.",
+     "ex_en": "After three loss-making years, the airline is profitable again.",
+     "use": "produce"
+    },
+    {
+     "de": "rote Zahlen schreiben",
+     "en": "to make a loss, to be in the red",
+     "pos": "phrase",
+     "ex": "Viele Kliniken schreiben seit Jahren rote Zahlen.",
+     "ex_en": "Many hospitals have been making a loss for years.",
+     "use": "produce"
+    },
+    {
+     "de": "kostendeckend",
+     "en": "covering its costs, breaking even",
+     "pos": "adj",
+     "ex": "Das Schwimmbad arbeitet schon lange nicht mehr kostendeckend.",
+     "ex_en": "The swimming pool has long since stopped breaking even.",
+     "use": "recognise"
+    },
+    {
+     "de": "gewinnbringend",
+     "en": "profitable, bringing in money (of a deal or use)",
+     "pos": "adj",
+     "ex": "Die Stiftung will ihr Vermögen gewinnbringend und zugleich nachhaltig anlegen.",
+     "ex_en": "The foundation wants to invest its assets profitably and sustainably at once.",
+     "use": "produce"
+    },
+    {
+     "de": "verlustreich",
+     "en": "making heavy losses; costly",
+     "pos": "adj",
+     "ex": "Das verlustreiche Geschäft mit Elektrofahrrädern wurde eingestellt.",
+     "ex_en": "The loss-making electric bicycle business was discontinued.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kennzahl",
+     "en": "key figure, metric used to judge performance",
+     "pos": "noun",
+     "ex": "Der Umsatz allein ist keine aussagekräftige Kennzahl.",
+     "ex_en": "Turnover alone is not a meaningful metric.",
+     "plural": "die Kennzahlen",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-fuehrung",
+   "title": "Unternehmen und Führung",
+   "title_en": "Companies and leadership",
+   "words": [
+    {
+     "de": "die Unternehmensführung",
+     "en": "corporate management; running a company",
+     "pos": "noun",
+     "ex": "Die Unternehmensführung räumte Fehler bei der Einführung des Produkts ein.",
+     "ex_en": "The company's management admitted mistakes in launching the product.",
+     "plural": "die Unternehmensführungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Unternehmenskultur",
+     "en": "corporate culture",
+     "pos": "noun",
+     "ex": "Eine offene Unternehmenskultur lässt sich nicht einfach per Rundschreiben verordnen.",
+     "ex_en": "An open corporate culture cannot simply be decreed by circular.",
+     "plural": "die Unternehmenskulturen",
+     "use": "produce"
+    },
+    {
+     "de": "das Unternehmertum",
+     "en": "entrepreneurship, enterprise as an activity",
+     "pos": "noun",
+     "ex": "Der Minister will das Unternehmertum schon in der Schule fördern.",
+     "ex_en": "The minister wants to promote entrepreneurship from school age on.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Unternehmer",
+     "en": "entrepreneur, business owner",
+     "pos": "noun",
+     "ex": "Als junger Unternehmer musste er gleich mehrere Rückschläge einstecken.",
+     "ex_en": "As a young business owner, he had to take several setbacks straight away.",
+     "plural": "die Unternehmer",
+     "use": "produce"
+    },
+    {
+     "de": "der Führungsstil",
+     "en": "leadership style",
+     "pos": "noun",
+     "ex": "Ihr kooperativer Führungsstil kommt bei den Mitarbeitenden gut an.",
+     "ex_en": "Her cooperative leadership style goes down well with staff.",
+     "plural": "die Führungsstile",
+     "use": "produce"
+    },
+    {
+     "de": "der Vorstandsvorsitzende",
+     "en": "chief executive, chair of the executive board (CEO)",
+     "pos": "noun",
+     "ex": "Der Vorstandsvorsitzende kündigte einen radikalen Umbau des Konzerns an.",
+     "ex_en": "The chief executive announced a radical restructuring of the group.",
+     "plural": "die Vorstandsvorsitzenden",
+     "use": "recognise"
+    },
+    {
+     "de": "der Aufsichtsrat",
+     "en": "supervisory board, which oversees the executive board",
+     "pos": "noun",
+     "ex": "In deutschen Großunternehmen sitzen auch Arbeitnehmer im Aufsichtsrat.",
+     "ex_en": "In large German companies, employees also sit on the supervisory board.",
+     "plural": "die Aufsichtsräte",
+     "use": "recognise"
+    },
+    {
+     "de": "der Gesellschafter",
+     "en": "partner or shareholder in a private company",
+     "pos": "noun",
+     "ex": "Die drei Gesellschafter konnten sich nicht über die Nachfolge einigen.",
+     "ex_en": "The three partners could not agree on the succession.",
+     "plural": "die Gesellschafter",
+     "use": "recognise"
+    },
+    {
+     "de": "die Tochtergesellschaft",
+     "en": "subsidiary company",
+     "pos": "noun",
+     "ex": "Die Tochtergesellschaft in Polen fertigt inzwischen fast alle Bauteile.",
+     "ex_en": "The subsidiary in Poland now makes almost all the components.",
+     "plural": "die Tochtergesellschaften",
+     "use": "produce"
+    },
+    {
+     "de": "der Mittelstand",
+     "en": "small and medium-sized businesses as a group",
+     "pos": "noun",
+     "ex": "Der deutsche Mittelstand leidet besonders unter dem Personalmangel.",
+     "ex_en": "Germany's small and medium-sized businesses suffer particularly from the staff shortage.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Familienunternehmen",
+     "en": "family-owned business",
+     "pos": "noun",
+     "ex": "Das Familienunternehmen wird inzwischen in vierter Generation geführt.",
+     "ex_en": "The family-owned firm is now being run by the fourth generation.",
+     "plural": "die Familienunternehmen",
+     "use": "produce"
+    },
+    {
+     "de": "die Existenzgründung",
+     "en": "setting up one's own business",
+     "pos": "noun",
+     "ex": "Die Bundesagentur für Arbeit unterstützt Existenzgründungen unter bestimmten Bedingungen.",
+     "ex_en": "The Federal Employment Agency supports people setting up a business under certain conditions.",
+     "plural": "die Existenzgründungen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Kerngeschäft",
+     "en": "core business",
+     "pos": "noun",
+     "ex": "Der Konzern will sich wieder auf sein Kerngeschäft konzentrieren.",
+     "ex_en": "The group wants to concentrate on its core business again.",
+     "plural": "die Kerngeschäfte",
+     "use": "recognise"
+    },
+    {
+     "de": "das Leitbild",
+     "en": "mission statement, guiding vision of an organisation",
+     "pos": "noun",
+     "ex": "Im Leitbild der Firma steht viel von Respekt, im Alltag spürt man davon wenig.",
+     "ex_en": "The firm's mission statement says much about respect, but little of it is felt in everyday life.",
+     "plural": "die Leitbilder",
+     "use": "recognise"
+    },
+    {
+     "de": "die Zielvorgabe",
+     "en": "target set by management",
+     "pos": "noun",
+     "ex": "Die Zielvorgaben für das Vertriebsteam gelten als kaum erreichbar.",
+     "ex_en": "The targets for the sales team are regarded as hardly achievable.",
+     "plural": "die Zielvorgaben",
+     "use": "recognise"
+    },
+    {
+     "de": "die Compliance",
+     "en": "compliance",
+     "pos": "noun",
+     "ex": "Nach dem Korruptionsskandal wurde die Abteilung für Compliance deutlich ausgebaut.",
+     "ex_en": "After the corruption scandal, the compliance department was considerably expanded.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Filiale",
+     "en": "branch of a shop or bank",
+     "pos": "noun",
+     "ex": "Die Bank schließt in diesem Jahr zwanzig Filialen auf dem Land.",
+     "ex_en": "The bank is closing twenty rural branches this year.",
+     "plural": "die Filialen",
+     "use": "produce"
+    },
+    {
+     "de": "die Gewinnbeteiligung",
+     "en": "profit-sharing for employees",
+     "pos": "noun",
+     "ex": "Dank der Gewinnbeteiligung erhielten die Beschäftigten eine ansehnliche Prämie.",
+     "ex_en": "Thanks to profit-sharing, employees received a considerable bonus.",
+     "plural": "die Gewinnbeteiligungen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Alleinstellungsmerkmal",
+     "en": "unique selling point",
+     "pos": "noun",
+     "ex": "Das Alleinstellungsmerkmal des Herstellers ist seine lange Garantie.",
+     "ex_en": "The manufacturer's unique selling point is its long guarantee.",
+     "plural": "die Alleinstellungsmerkmale",
+     "use": "recognise"
+    },
+    {
+     "de": "die Unternehmensberatung",
+     "en": "management consultancy",
+     "pos": "noun",
+     "ex": "Eine Unternehmensberatung empfahl, zwei Standorte zusammenzulegen.",
+     "ex_en": "A management consultancy recommended merging two sites.",
+     "plural": "die Unternehmensberatungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Expansion",
+     "en": "expansion",
+     "pos": "noun",
+     "ex": "Die rasche Expansion nach Asien überforderte das kleine Team.",
+     "ex_en": "The rapid expansion into Asia overwhelmed the small team.",
+     "plural": "die Expansionen",
+     "use": "produce"
+    },
+    {
+     "de": "expandieren",
+     "en": "to expand",
+     "pos": "verb",
+     "ex": "Die Kaffeekette expandiert derzeit vor allem in Nordeuropa.",
+     "ex_en": "The coffee chain is currently expanding mainly in northern Europe.",
+     "forms": "expandiert, expandierte, hat expandiert",
+     "use": "produce"
+    },
+    {
+     "de": "unternehmerisch",
+     "en": "entrepreneurial",
+     "pos": "adj",
+     "ex": "Unternehmerisches Denken wird heute auch von Angestellten erwartet.",
+     "ex_en": "Entrepreneurial thinking is now expected of employees too.",
+     "use": "produce"
+    },
+    {
+     "de": "strategisch",
+     "en": "strategic",
+     "pos": "adj",
+     "ex": "Die Beteiligung ist vor allem aus strategischen Gründen interessant.",
+     "ex_en": "The stake is interesting mainly for strategic reasons.",
+     "use": "produce"
+    },
+    {
+     "de": "flache Hierarchien",
+     "en": "few levels of management in an organisation",
+     "pos": "phrase",
+     "ex": "Das Start-up wirbt mit flachen Hierarchien und kurzen Entscheidungswegen.",
+     "ex_en": "The start-up advertises few management levels and short decision-making paths.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-unternehmenskrise",
+   "title": "Fusionen, Krisen und Insolvenz",
+   "title_en": "Mergers, crises and insolvency",
+   "words": [
+    {
+     "de": "die Fusion",
+     "en": "merger of two companies",
+     "pos": "noun",
+     "ex": "Die Fusion der beiden Banken scheiterte am Widerstand der Aufsichtsbehörden.",
+     "ex_en": "The merger of the two banks failed because of opposition from the regulators.",
+     "plural": "die Fusionen",
+     "use": "produce"
+    },
+    {
+     "de": "die Übernahme",
+     "en": "takeover, acquisition; also: assuming responsibility",
+     "pos": "noun",
+     "ex": "Durch die Übernahme des Wettbewerbers wird der Konzern zum Weltmarktführer.",
+     "ex_en": "The takeover of its rival makes the group the global market leader.",
+     "plural": "die Übernahmen",
+     "use": "produce"
+    },
+    {
+     "de": "die feindliche Übernahme",
+     "en": "hostile takeover",
+     "pos": "phrase",
+     "ex": "Mit Aktienkäufen im großen Stil bereitete der Investor eine feindliche Übernahme vor.",
+     "ex_en": "By buying shares on a large scale, the investor prepared a hostile takeover.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Konkurs",
+     "en": "bankruptcy (older word, still common in everyday use, Austria and Switzerland)",
+     "pos": "noun",
+     "ex": "Das traditionsreiche Warenhaus ging in den Neunzigerjahren in Konkurs.",
+     "ex_en": "The long-established department store went bankrupt in the nineties.",
+     "plural": "die Konkurse",
+     "use": "recognise"
+    },
+    {
+     "de": "die Massenentlassung",
+     "en": "mass redundancy, laying off many staff at once",
+     "pos": "noun",
+     "ex": "Der Konzern kündigte Massenentlassungen an seinem Stammsitz an.",
+     "ex_en": "The group announced mass lay-offs at its headquarters.",
+     "plural": "die Massenentlassungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Umstrukturierung",
+     "en": "reorganisation of a firm's structure",
+     "pos": "noun",
+     "ex": "Im Zuge der Umstrukturierung werden mehrere Abteilungen zusammengelegt.",
+     "ex_en": "In the course of the reorganisation, several departments are being merged.",
+     "plural": "die Umstrukturierungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Werkschließung",
+     "en": "closure of a factory",
+     "pos": "noun",
+     "ex": "Die Werkschließung trifft die ganze Region hart.",
+     "ex_en": "The closure of the factory is hitting the entire region hard.",
+     "plural": "die Werkschließungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Sozialplan",
+     "en": "agreed package of compensation for workers who lose their jobs in a closure",
+     "pos": "noun",
+     "ex": "Betriebsrat und Geschäftsleitung einigten sich nach zähen Verhandlungen auf einen Sozialplan.",
+     "ex_en": "The works council and management agreed on a compensation package after tough negotiations.",
+     "plural": "die Sozialpläne",
+     "use": "recognise"
+    },
+    {
+     "de": "der Insolvenzverwalter",
+     "en": "insolvency administrator appointed by a court",
+     "pos": "noun",
+     "ex": "Der Insolvenzverwalter sucht nun nach einem Käufer für den Betrieb.",
+     "ex_en": "The insolvency administrator is now seeking a buyer for the firm.",
+     "plural": "die Insolvenzverwalter",
+     "use": "recognise"
+    },
+    {
+     "de": "der Gläubiger",
+     "en": "creditor, one who is owed money",
+     "pos": "noun",
+     "ex": "Die Gläubiger mussten auf einen Großteil ihrer Forderungen verzichten.",
+     "ex_en": "The creditors had to forgo most of their claims.",
+     "plural": "die Gläubiger",
+     "use": "recognise"
+    },
+    {
+     "de": "der Schuldner",
+     "en": "debtor, one who owes money",
+     "pos": "noun",
+     "ex": "Der Schuldner legte der Beratungsstelle alle Unterlagen vor.",
+     "ex_en": "The debtor presented all the documents to the advice centre.",
+     "plural": "die Schuldner",
+     "use": "recognise"
+    },
+    {
+     "de": "die Zerschlagung",
+     "en": "breaking up of a large group into separate firms",
+     "pos": "noun",
+     "ex": "Die Behörde prüft sogar die Zerschlagung des Technologiekonzerns.",
+     "ex_en": "The authority is even considering breaking up the technology giant.",
+     "plural": "die Zerschlagungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ausgliederung",
+     "en": "hiving off a department or activity into a separate firm",
+     "pos": "noun",
+     "ex": "Die Ausgliederung der IT-Abteilung sollte Kosten sparen.",
+     "ex_en": "Hiving off the IT department was meant to save costs.",
+     "plural": "die Ausgliederungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Sparkurs",
+     "en": "programme of cost-cutting, austerity course",
+     "pos": "noun",
+     "ex": "Der harte Sparkurs kostet Hunderte Stellen.",
+     "ex_en": "The tough cost-cutting programme is costing hundreds of jobs.",
+     "plural": "die Sparkurse",
+     "use": "produce"
+    },
+    {
+     "de": "das Krisenmanagement",
+     "en": "crisis management",
+     "pos": "noun",
+     "ex": "Das Krisenmanagement der Firma wurde von den Medien scharf kritisiert.",
+     "ex_en": "The firm's crisis management was sharply criticised by the media.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Abwicklung",
+     "en": "winding up of a firm; also: processing of an order",
+     "pos": "noun",
+     "ex": "Nach der Abwicklung der Firma blieben kaum Mittel für die Gläubiger übrig.",
+     "ex_en": "After the firm was wound up, hardly any funds remained for the creditors.",
+     "plural": "die Abwicklungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Schieflage",
+     "en": "difficult financial position (literally: tilted position)",
+     "pos": "noun",
+     "ex": "Die Bank geriet durch riskante Kredite in eine Schieflage.",
+     "ex_en": "The bank got into financial difficulties through risky loans.",
+     "plural": "die Schieflagen",
+     "use": "recognise"
+    },
+    {
+     "de": "fusionieren",
+     "en": "to merge (of companies)",
+     "pos": "verb",
+     "ex": "Die beiden Krankenkassen fusionieren zum Jahresbeginn.",
+     "ex_en": "The two health insurers are merging at the start of the year.",
+     "forms": "fusioniert, fusionierte, hat fusioniert",
+     "use": "produce"
+    },
+    {
+     "de": "ausgliedern",
+     "en": "to hive off, to move a department into a separate firm; separable",
+     "pos": "verb",
+     "ex": "Der Konzern will seine Logistiksparte ausgliedern.",
+     "ex_en": "The group wants to hive off its logistics division.",
+     "forms": "gliedert aus, gliederte aus, hat ausgegliedert",
+     "use": "recognise"
+    },
+    {
+     "de": "abbauen",
+     "en": "to cut (jobs, debts), to reduce gradually; separable",
+     "pos": "verb",
+     "ex": "Der Stahlkonzern baut in den nächsten Jahren rund 5000 Stellen ab.",
+     "ex_en": "The steel group is cutting around 5000 jobs over the next few years.",
+     "forms": "baut ab, baute ab, hat abgebaut",
+     "use": "produce"
+    },
+    {
+     "de": "stilllegen",
+     "en": "to shut down (a plant or line) permanently; separable",
+     "pos": "verb",
+     "ex": "Das Kraftwerk wurde schon vor Jahren stillgelegt.",
+     "ex_en": "The power station was shut down years ago.",
+     "forms": "legt still, legte still, hat stillgelegt",
+     "use": "produce"
+    },
+    {
+     "de": "insolvent",
+     "en": "insolvent",
+     "pos": "adj",
+     "ex": "Weil der Bauträger insolvent ist, stehen die Käufer vor einer halbfertigen Wohnanlage.",
+     "ex_en": "Because the developer is insolvent, the buyers face a half-finished housing complex.",
+     "use": "produce"
+    },
+    {
+     "de": "outsourcen",
+     "en": "to outsource",
+     "pos": "verb",
+     "ex": "Viele Betriebe outsourcen ihre Buchhaltung ins Ausland.",
+     "ex_en": "Many firms outsource their bookkeeping abroad.",
+     "forms": "outsourct, outsourcte, hat outgesourct",
+     "use": "produce"
+    },
+    {
+     "de": "das Insolvenzverfahren",
+     "en": "insolvency proceedings",
+     "pos": "noun",
+     "ex": "Das Gericht eröffnete das Insolvenzverfahren über das Vermögen der Baufirma.",
+     "ex_en": "The court opened insolvency proceedings on the construction firm's assets.",
+     "plural": "die Insolvenzverfahren",
+     "use": "produce"
+    },
+    {
+     "de": "die Zahlungsunfähigkeit",
+     "en": "inability to pay one's debts",
+     "pos": "noun",
+     "ex": "Vor der drohenden Zahlungsunfähigkeit rettete die Firma nur ein neuer Investor.",
+     "ex_en": "Only a new investor saved the firm from the threat of being unable to pay.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Rettungsplan",
+     "en": "rescue plan for a firm or bank",
+     "pos": "noun",
+     "ex": "Die Gläubiger stimmten dem Rettungsplan nach langem Zögern zu.",
+     "ex_en": "After long hesitation, the creditors agreed to the rescue plan.",
+     "plural": "die Rettungspläne",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-personal",
+   "title": "Personal und Bewerbung",
+   "title_en": "Human resources and hiring",
+   "words": [
+    {
+     "de": "das Personalwesen",
+     "en": "human resources as a field",
+     "pos": "noun",
+     "ex": "Nach dem Studium arbeitete sie zunächst im Personalwesen eines Klinikums.",
+     "ex_en": "After her studies she first worked in human resources at a hospital.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Personalleiter",
+     "en": "head of human resources",
+     "pos": "noun",
+     "ex": "Der Personalleiter führte die Vorstellungsgespräche persönlich.",
+     "ex_en": "The head of human resources conducted the job interviews in person.",
+     "plural": "die Personalleiter",
+     "use": "produce"
+    },
+    {
+     "de": "die Stellenausschreibung",
+     "en": "official job advertisement, public announcement of a vacancy",
+     "pos": "noun",
+     "ex": "Die Stellenausschreibung verlangt fünf Jahre Berufserfahrung.",
+     "ex_en": "The job advertisement calls for five years' professional experience.",
+     "plural": "die Stellenausschreibungen",
+     "use": "produce"
+    },
+    {
+     "de": "das Mitarbeitergespräch",
+     "en": "formal talk between manager and employee about performance and goals",
+     "pos": "noun",
+     "ex": "Im jährlichen Mitarbeitergespräch werden Ziele und Entwicklungsmöglichkeiten besprochen.",
+     "ex_en": "In the annual staff appraisal talk, goals and development opportunities are discussed.",
+     "plural": "die Mitarbeitergespräche",
+     "use": "produce"
+    },
+    {
+     "de": "die Leistungsbeurteilung",
+     "en": "performance appraisal",
+     "pos": "noun",
+     "ex": "Die Leistungsbeurteilung wirkt sich direkt auf die Prämie aus.",
+     "ex_en": "The performance appraisal has a direct effect on the bonus.",
+     "plural": "die Leistungsbeurteilungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Gehaltsverhandlung",
+     "en": "salary negotiation",
+     "pos": "noun",
+     "ex": "Vor einer Gehaltsverhandlung sollte man den branchenüblichen Verdienst kennen.",
+     "ex_en": "Before a salary negotiation, one should know the usual pay in the industry.",
+     "plural": "die Gehaltsverhandlungen",
+     "use": "produce"
+    },
+    {
+     "de": "das Einstiegsgehalt",
+     "en": "starting salary",
+     "pos": "noun",
+     "ex": "Das Einstiegsgehalt liegt in der Chemiebranche deutlich über dem Durchschnitt.",
+     "ex_en": "The starting salary in the chemical sector is well above average.",
+     "plural": "die Einstiegsgehälter",
+     "use": "produce"
+    },
+    {
+     "de": "die Zusatzleistung",
+     "en": "fringe benefit, extra an employer offers beyond pay",
+     "pos": "noun",
+     "ex": "Als Zusatzleistung bietet die Firma ein Jobticket und einen Zuschuss zur Rente.",
+     "ex_en": "As a fringe benefit, the firm offers a travel pass and a pension supplement.",
+     "plural": "die Zusatzleistungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Headhunter",
+     "en": "headhunter",
+     "pos": "noun",
+     "ex": "Ein Headhunter vermittelte ihr die Stelle bei dem Münchner Konzern.",
+     "ex_en": "A headhunter got her the position with the Munich group.",
+     "plural": "die Headhunter",
+     "use": "recognise"
+    },
+    {
+     "de": "die Abwerbung",
+     "en": "poaching of staff from another employer",
+     "pos": "noun",
+     "ex": "Die Abwerbung erfahrener Fachkräfte durch die Konkurrenz wird zum Problem.",
+     "ex_en": "Competitors poaching experienced specialists is becoming a problem.",
+     "plural": "die Abwerbungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Nachwuchskraft",
+     "en": "junior employee being trained up for the future",
+     "pos": "noun",
+     "ex": "Der Betrieb sucht händeringend nach Nachwuchskräften.",
+     "ex_en": "The firm is desperately looking for young talent.",
+     "plural": "die Nachwuchskräfte",
+     "use": "recognise"
+    },
+    {
+     "de": "der Trainee",
+     "en": "trainee",
+     "pos": "noun",
+     "ex": "Als Trainee durchläuft man in zwei Jahren mehrere Abteilungen.",
+     "ex_en": "As a trainee you pass through several departments in two years.",
+     "plural": "die Trainees",
+     "use": "produce"
+    },
+    {
+     "de": "die Teamfähigkeit",
+     "en": "ability to work well with others",
+     "pos": "noun",
+     "ex": "Neben Fachwissen wird in fast jeder Anzeige Teamfähigkeit verlangt.",
+     "ex_en": "Besides specialist knowledge, the ability to work with others is demanded in almost every advert.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Belastbarkeit",
+     "en": "ability to cope with pressure and heavy workloads; also: capacity to bear load",
+     "pos": "noun",
+     "ex": "Belastbarkeit ist eines jener Schlagworte, die in kaum einer Anzeige fehlen.",
+     "ex_en": "Resilience under pressure is one of those buzzwords missing from hardly any advert.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fluktuation",
+     "en": "staff turnover, fluctuation",
+     "pos": "noun",
+     "ex": "Eine hohe Fluktuation deutet oft auf Probleme im Betriebsklima hin.",
+     "ex_en": "High staff turnover often points to problems in the working atmosphere.",
+     "plural": "die Fluktuationen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Anforderungsprofil",
+     "en": "list of skills required for a post",
+     "pos": "noun",
+     "ex": "Kaum ein Bewerber erfüllt das Anforderungsprofil vollständig.",
+     "ex_en": "Hardly any applicant meets the required list of skills completely.",
+     "plural": "die Anforderungsprofile",
+     "use": "recognise"
+    },
+    {
+     "de": "der Personalbedarf",
+     "en": "staffing needs",
+     "pos": "noun",
+     "ex": "Der Personalbedarf in der Altenpflege wird in den nächsten Jahren stark steigen.",
+     "ex_en": "Staffing needs in elderly care will rise sharply over the next few years.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "befördern",
+     "en": "to promote (to a higher post); also: to transport",
+     "pos": "verb",
+     "ex": "Nach nur zwei Jahren wurde die Juristin zur Abteilungsleiterin befördert.",
+     "ex_en": "After just two years, the lawyer was promoted to head of department.",
+     "forms": "befördert, beförderte, hat befördert",
+     "use": "produce"
+    },
+    {
+     "de": "anwerben",
+     "en": "to recruit actively, often from abroad; separable",
+     "pos": "verb",
+     "ex": "In den Sechzigerjahren warb die Bundesrepublik Arbeitskräfte aus Italien und der Türkei an.",
+     "ex_en": "In the sixties, West Germany recruited workers from Italy and Turkey.",
+     "forms": "wirbt an, warb an, hat angeworben",
+     "use": "recognise"
+    },
+    {
+     "de": "abwerben",
+     "en": "to poach (staff or customers) from another firm; separable",
+     "pos": "verb",
+     "ex": "Die Konkurrenz versucht, ihre besten Entwickler abzuwerben.",
+     "ex_en": "The competition is trying to poach their best developers.",
+     "forms": "wirbt ab, warb ab, hat abgeworben",
+     "use": "recognise"
+    },
+    {
+     "de": "qualifiziert",
+     "en": "qualified",
+     "pos": "adj",
+     "ex": "Es fehlt nicht an Bewerbern, sondern an qualifizierten Bewerbern.",
+     "ex_en": "There is no lack of applicants, but of qualified applicants.",
+     "use": "produce"
+    },
+    {
+     "de": "überqualifiziert",
+     "en": "overqualified",
+     "pos": "adj",
+     "ex": "Sie bekam die Stelle nicht, weil sie als überqualifiziert galt.",
+     "ex_en": "She did not get the post because she was considered overqualified.",
+     "use": "produce"
+    },
+    {
+     "de": "kompetent",
+     "en": "competent",
+     "pos": "adj",
+     "ex": "Die Beraterin wirkte sehr kompetent und beantwortete alle Fragen sofort.",
+     "ex_en": "The adviser seemed very competent and answered all the questions immediately.",
+     "use": "produce"
+    },
+    {
+     "de": "das Jahresgehalt",
+     "en": "annual salary",
+     "pos": "noun",
+     "ex": "Ihr Jahresgehalt stieg mit dem Wechsel in die Führungsebene deutlich.",
+     "ex_en": "Her annual salary rose considerably with the move to management level.",
+     "plural": "die Jahresgehälter",
+     "use": "produce"
+    },
+    {
+     "de": "der Personalabbau",
+     "en": "staff cuts, reducing the workforce",
+     "pos": "noun",
+     "ex": "Der Personalabbau soll möglichst ohne Kündigungen erfolgen.",
+     "ex_en": "The staff cuts are to take place without dismissals if possible.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-arbeitsrecht",
+   "title": "Arbeitsrecht und Tarife",
+   "title_en": "Employment law and wage bargaining",
+   "words": [
+    {
+     "de": "das Arbeitsrecht",
+     "en": "employment law",
+     "pos": "noun",
+     "ex": "Eine Fachanwältin für Arbeitsrecht prüfte die Kündigung.",
+     "ex_en": "A specialist lawyer in employment law examined the dismissal.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Arbeitgeberverband",
+     "en": "employers' association",
+     "pos": "noun",
+     "ex": "Der Arbeitgeberverband lehnte die Forderung der Gewerkschaft als überzogen ab.",
+     "ex_en": "The employers' association rejected the union's demand as excessive.",
+     "plural": "die Arbeitgeberverbände",
+     "use": "recognise"
+    },
+    {
+     "de": "der Kündigungsschutz",
+     "en": "legal protection against dismissal",
+     "pos": "noun",
+     "ex": "In Kleinstbetrieben gilt der allgemeine Kündigungsschutz nicht.",
+     "ex_en": "In very small firms, general protection against dismissal does not apply.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Mutterschutz",
+     "en": "statutory protection and leave for pregnant women and new mothers",
+     "pos": "noun",
+     "ex": "Während des Mutterschutzes darf die Arbeitnehmerin nicht beschäftigt werden.",
+     "ex_en": "During statutory maternity protection, the employee may not be employed.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Teilzeit",
+     "en": "part-time work",
+     "pos": "noun",
+     "ex": "Immer mehr Beschäftigte möchten in Teilzeit arbeiten.",
+     "ex_en": "More and more employees want to work part-time.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Vollzeit",
+     "en": "full-time work",
+     "pos": "noun",
+     "ex": "Nach der Elternzeit kehrte die Ärztin in Vollzeit in die Klinik zurück.",
+     "ex_en": "After parental leave, the doctor returned to the hospital full-time.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Überstunden (Pl.)",
+     "en": "extra hours worked beyond the contract",
+     "pos": "noun",
+     "ex": "Im Dezember sammelten die Beschäftigten unzählige Überstunden an.",
+     "ex_en": "In December the employees built up countless extra hours.",
+     "plural": "–",
+     "use": "produce"
+    },
+    {
+     "de": "der Urlaubsanspruch",
+     "en": "statutory or contractual leave entitlement",
+     "pos": "noun",
+     "ex": "Der Urlaubsanspruch beträgt gesetzlich mindestens vier Wochen im Jahr.",
+     "ex_en": "The legal leave entitlement is at least four weeks a year.",
+     "plural": "die Urlaubsansprüche",
+     "use": "produce"
+    },
+    {
+     "de": "die Krankschreibung",
+     "en": "doctor's sick note, certificate of unfitness for work",
+     "pos": "noun",
+     "ex": "Die Krankschreibung wird heute elektronisch an die Krankenkasse übermittelt.",
+     "ex_en": "Doctors' sick notes are now sent electronically to the health insurer.",
+     "plural": "die Krankschreibungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Zeitarbeit",
+     "en": "temporary agency work (the neutral word, used by the industry itself)",
+     "pos": "noun",
+     "ex": "Viele Berufseinsteiger finden über Zeitarbeit den Weg in ein festes Arbeitsverhältnis.",
+     "ex_en": "Many career starters find their way into a permanent job through agency work.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Minijob",
+     "en": "mini-job (low-paid, with an earnings cap)",
+     "pos": "noun",
+     "ex": "Neben dem Studium hatte er einen Minijob an einer Tankstelle.",
+     "ex_en": "Alongside his studies he had a mini-job at a petrol station.",
+     "plural": "die Minijobs",
+     "use": "produce"
+    },
+    {
+     "de": "die Scheinselbstständigkeit",
+     "en": "false self-employment, when a freelancer is really an employee",
+     "pos": "noun",
+     "ex": "Der Zoll ermittelt wegen des Verdachts auf Scheinselbstständigkeit bei Paketboten.",
+     "ex_en": "Customs is investigating suspected false self-employment among parcel couriers.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Arbeitsschutz",
+     "en": "workplace health and safety",
+     "pos": "noun",
+     "ex": "Der Arbeitsschutz wird auf vielen Baustellen zu wenig beachtet.",
+     "ex_en": "Workplace safety receives too little attention on many building sites.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Arbeitsunfall",
+     "en": "accident at work",
+     "pos": "noun",
+     "ex": "Nach dem Arbeitsunfall übernahm die Berufsgenossenschaft die Kosten.",
+     "ex_en": "After the workplace accident, the employers' liability insurance covered the costs.",
+     "plural": "die Arbeitsunfälle",
+     "use": "produce"
+    },
+    {
+     "de": "die Sozialversicherung",
+     "en": "social security system; statutory social insurance",
+     "pos": "noun",
+     "ex": "Wer angestellt ist, zahlt automatisch in die Sozialversicherung ein.",
+     "ex_en": "Employees automatically pay into the social security system.",
+     "plural": "die Sozialversicherungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Nebentätigkeit",
+     "en": "sideline, second job alongside the main one",
+     "pos": "noun",
+     "ex": "Beamte müssen eine Nebentätigkeit in der Regel genehmigen lassen.",
+     "ex_en": "Civil servants generally have to get permission for a second job.",
+     "plural": "die Nebentätigkeiten",
+     "use": "recognise"
+    },
+    {
+     "de": "die Schweigepflicht",
+     "en": "duty of confidentiality",
+     "pos": "noun",
+     "ex": "Ärzte unterliegen auch gegenüber Arbeitgebern der Schweigepflicht.",
+     "ex_en": "Doctors are bound by a duty of confidentiality towards employers too.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "abmahnen",
+     "en": "to give someone a formal written warning; separable",
+     "pos": "verb",
+     "ex": "Der Arbeitgeber mahnte den Fahrer wegen wiederholter Verspätung ab.",
+     "ex_en": "The employer gave the driver a formal warning for repeated lateness.",
+     "forms": "mahnt ab, mahnte ab, hat abgemahnt",
+     "use": "recognise"
+    },
+    {
+     "de": "tariflich",
+     "en": "according to the collective wage agreement",
+     "pos": "adj",
+     "ex": "Das tarifliche Weihnachtsgeld wird im November ausgezahlt.",
+     "ex_en": "The Christmas bonus under the collective agreement is paid in November.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Aussperrung",
+     "en": "lockout, employer barring workers during a dispute",
+     "pos": "noun",
+     "ex": "Die Arbeitgeber reagierten auf den Streik mit einer Aussperrung.",
+     "ex_en": "The employers responded to the walkout with a lockout.",
+     "plural": "die Aussperrungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Lohnfortzahlung",
+     "en": "continued payment of wages during illness",
+     "pos": "noun",
+     "ex": "Die Lohnfortzahlung im Krankheitsfall gilt für die ersten sechs Wochen.",
+     "ex_en": "Continued payment of wages in case of illness applies for the first six weeks.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Arbeitsunfähigkeit",
+     "en": "temporary unfitness for work (medical)",
+     "pos": "noun",
+     "ex": "Bei längerer Arbeitsunfähigkeit zahlt die Krankenkasse Krankengeld.",
+     "ex_en": "In the case of longer unfitness for work, the health insurer pays sickness benefit.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Leiharbeit",
+     "en": "temporary agency work, being hired out by an agency (more critical word than the neutral official term)",
+     "pos": "noun",
+     "ex": "Die Gewerkschaft fordert gleichen Lohn für Beschäftigte in der Leiharbeit.",
+     "ex_en": "The union is demanding equal pay for agency workers.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Betriebsvereinbarung",
+     "en": "agreement between works council and employer",
+     "pos": "noun",
+     "ex": "Die mobile Arbeit ist in einer Betriebsvereinbarung geregelt.",
+     "ex_en": "Mobile working is regulated in an agreement between works council and employer.",
+     "plural": "die Betriebsvereinbarungen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Wettbewerbsverbot",
+     "en": "non-compete clause",
+     "pos": "noun",
+     "ex": "Das Wettbewerbsverbot gilt auch noch ein Jahr nach dem Ausscheiden.",
+     "ex_en": "The non-compete clause also applies for a year after leaving.",
+     "plural": "die Wettbewerbsverbote",
+     "use": "recognise"
+    },
+    {
+     "de": "weisungsgebunden",
+     "en": "bound to follow an employer's instructions",
+     "pos": "adj",
+     "ex": "Wer weisungsgebunden arbeitet, gilt rechtlich meist als Angestellter.",
+     "ex_en": "Anyone bound to follow instructions at work is legally usually regarded as an employee.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-arbeitsalltag",
+   "title": "Abläufe im Berufsalltag",
+   "title_en": "Getting work done day to day",
+   "words": [
+    {
+     "de": "der Termindruck",
+     "en": "pressure of deadlines",
+     "pos": "noun",
+     "ex": "Unter ständigem Termindruck leidet oft die Qualität der Arbeit.",
+     "ex_en": "Under constant deadline pressure, the quality of work often suffers.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Arbeitsaufwand",
+     "en": "amount of work something takes",
+     "pos": "noun",
+     "ex": "Der Arbeitsaufwand für die Umstellung wurde deutlich unterschätzt.",
+     "ex_en": "The amount of work involved in the changeover was clearly underestimated.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Arbeitsbelastung",
+     "en": "workload, burden of work on a person",
+     "pos": "noun",
+     "ex": "Wegen der hohen Arbeitsbelastung meldeten sich viele Pflegekräfte krank.",
+     "ex_en": "Because of the heavy workload, many nurses called in sick.",
+     "plural": "die Arbeitsbelastungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Ablauf",
+     "en": "sequence, how a process runs; also: expiry",
+     "pos": "noun",
+     "ex": "Der Ablauf der Bestellung wurde neu geordnet und deutlich vereinfacht.",
+     "ex_en": "The ordering process was reorganised and considerably simplified.",
+     "plural": "die Abläufe",
+     "use": "produce"
+    },
+    {
+     "de": "die Absprache",
+     "en": "agreement reached informally between colleagues or firms",
+     "pos": "noun",
+     "ex": "Laut Absprache übernimmt die Münchner Filiale den Versand.",
+     "ex_en": "According to what was agreed, the Munich branch will handle shipping.",
+     "plural": "die Absprachen",
+     "use": "produce"
+    },
+    {
+     "de": "die Rücksprache",
+     "en": "consultation with someone before deciding",
+     "pos": "noun",
+     "ex": "Nach Rücksprache mit der Geschäftsleitung wurde der Termin verlegt.",
+     "ex_en": "After consulting the management, the date was moved.",
+     "plural": "die Rücksprachen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Auftraggeber",
+     "en": "client who commissions work",
+     "pos": "noun",
+     "ex": "Der Auftraggeber verlangte kurzfristig mehrere Änderungen am Entwurf.",
+     "ex_en": "The client demanded several changes to the design at short notice.",
+     "plural": "die Auftraggeber",
+     "use": "produce"
+    },
+    {
+     "de": "der Auftragnehmer",
+     "en": "contractor who carries out commissioned work",
+     "pos": "noun",
+     "ex": "Der Auftragnehmer haftet für Mängel an der Leistung.",
+     "ex_en": "The contractor is liable for defects in the work.",
+     "plural": "die Auftragnehmer",
+     "use": "recognise"
+    },
+    {
+     "de": "die Spesen (Pl.)",
+     "en": "business expenses reimbursed by the employer",
+     "pos": "noun",
+     "ex": "Die Spesen für die Reise werden nur gegen Beleg erstattet.",
+     "ex_en": "The trip's expenses are only reimbursed against a receipt.",
+     "plural": "–",
+     "use": "recognise"
+    },
+    {
+     "de": "der Dienstweg",
+     "en": "official channels, proper chain of command",
+     "pos": "noun",
+     "ex": "Beschwerden sollen zunächst auf dem Dienstweg eingereicht werden.",
+     "ex_en": "Complaints should first be submitted through official channels.",
+     "plural": "die Dienstwege",
+     "use": "recognise"
+    },
+    {
+     "de": "der Projektleiter",
+     "en": "project manager",
+     "pos": "noun",
+     "ex": "Der Projektleiter musste dem Vorstand die Verzögerung erklären.",
+     "ex_en": "The project manager had to explain the delay to the board.",
+     "plural": "die Projektleiter",
+     "use": "produce"
+    },
+    {
+     "de": "der Meilenstein",
+     "en": "milestone, an important stage",
+     "pos": "noun",
+     "ex": "Die Zulassung des Medikaments war ein Meilenstein für das junge Unternehmen.",
+     "ex_en": "The approval of the drug was an important stage for the young company.",
+     "plural": "die Meilensteine",
+     "use": "produce"
+    },
+    {
+     "de": "der Zwischenstand",
+     "en": "progress so far, interim state of affairs",
+     "pos": "noun",
+     "ex": "In der Besprechung am Montag wird der Zwischenstand vorgestellt.",
+     "ex_en": "The state of progress will be presented at Monday's meeting.",
+     "plural": "die Zwischenstände",
+     "use": "produce"
+    },
+    {
+     "de": "die Machbarkeitsstudie",
+     "en": "feasibility study",
+     "pos": "noun",
+     "ex": "Die Machbarkeitsstudie zeigte, dass die Strecke nicht rentabel wäre.",
+     "ex_en": "The feasibility study showed that the route would not be profitable.",
+     "plural": "die Machbarkeitsstudien",
+     "use": "recognise"
+    },
+    {
+     "de": "das Feedback",
+     "en": "feedback",
+     "pos": "noun",
+     "ex": "Konstruktives Feedback hilft mehr als allgemeines Lob.",
+     "ex_en": "Constructive feedback helps more than general praise.",
+     "plural": "die Feedbacks",
+     "use": "produce"
+    },
+    {
+     "de": "die Verhandlung",
+     "en": "negotiation; also: court hearing",
+     "pos": "noun",
+     "ex": "Die Verhandlungen mit dem Zulieferer gestalteten sich schwierig.",
+     "ex_en": "The negotiations with the supplier proved difficult.",
+     "plural": "die Verhandlungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Vertretung",
+     "en": "stand-in, substitute during absence; also: representation",
+     "pos": "noun",
+     "ex": "Während der Elternzeit übernimmt eine Kollegin die Vertretung.",
+     "ex_en": "During parental leave, a colleague acts as a stand-in.",
+     "plural": "die Vertretungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Mehraufwand",
+     "en": "extra work or cost beyond what was planned",
+     "pos": "noun",
+     "ex": "Der Mehraufwand durch die neuen Vorschriften wird nicht vergütet.",
+     "ex_en": "The extra work caused by the new regulations is not paid for.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Mobbing",
+     "en": "workplace bullying",
+     "pos": "noun",
+     "ex": "Wer unter Mobbing leidet, kann sich an den Betriebsrat wenden.",
+     "ex_en": "Anyone suffering from workplace bullying can turn to the works council.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Betriebsklima",
+     "en": "working atmosphere in a firm",
+     "pos": "noun",
+     "ex": "Seit dem Führungswechsel hat sich das Betriebsklima spürbar verbessert.",
+     "ex_en": "Since the change of leadership, the working atmosphere has noticeably improved.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Vertraulichkeit",
+     "en": "confidentiality, keeping information secret",
+     "pos": "noun",
+     "ex": "Die Beraterin sicherte den Beschäftigten absolute Vertraulichkeit zu.",
+     "ex_en": "The adviser assured the employees of absolute secrecy.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "priorisieren",
+     "en": "to prioritise",
+     "pos": "verb",
+     "ex": "In der Krise musste das Team seine Aufgaben neu priorisieren.",
+     "ex_en": "In the crisis, the team had to prioritise its tasks anew.",
+     "forms": "priorisiert, priorisierte, hat priorisiert",
+     "use": "produce"
+    },
+    {
+     "de": "koordinieren",
+     "en": "to coordinate",
+     "pos": "verb",
+     "ex": "Eine Assistentin koordiniert die Termine der gesamten Abteilung.",
+     "ex_en": "An assistant coordinates the appointments of the entire department.",
+     "forms": "koordiniert, koordinierte, hat koordiniert",
+     "use": "produce"
+    },
+    {
+     "de": "abarbeiten",
+     "en": "to work through (a list, a backlog); separable",
+     "pos": "verb",
+     "ex": "Bis zum Urlaub will er die offenen Vorgänge abarbeiten.",
+     "ex_en": "By his holiday he wants to work through the open cases.",
+     "forms": "arbeitet ab, arbeitete ab, hat abgearbeitet",
+     "use": "produce"
+    },
+    {
+     "de": "ausarbeiten",
+     "en": "to work out in detail, to draw up (a plan, a draft); separable",
+     "pos": "verb",
+     "ex": "Die Arbeitsgruppe soll bis Juni einen Vorschlag ausarbeiten.",
+     "ex_en": "The working group is to draw up a proposal by June.",
+     "forms": "arbeitet aus, arbeitete aus, hat ausgearbeitet",
+     "use": "produce"
+    },
+    {
+     "de": "zeitnah",
+     "en": "promptly, without much delay (office language)",
+     "pos": "adv",
+     "ex": "Wir werden Ihre Anfrage zeitnah beantworten.",
+     "ex_en": "We will reply to your inquiry promptly.",
+     "use": "produce"
+    },
+    {
+     "de": "termingerecht",
+     "en": "on schedule, by the agreed date",
+     "pos": "adj",
+     "ex": "Trotz aller Probleme wurde das Gebäude termingerecht fertiggestellt.",
+     "ex_en": "Despite all the problems, the building was completed by the agreed date.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-marketing",
+   "title": "Marketing und Vertrieb",
+   "title_en": "Marketing and sales",
+   "words": [
+    {
+     "de": "das Marketing",
+     "en": "marketing",
+     "pos": "noun",
+     "ex": "Das Marketing richtet sich inzwischen fast ausschließlich an jüngere Käufer.",
+     "ex_en": "The marketing is now aimed almost exclusively at younger buyers.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Vertrieb",
+     "en": "sales and distribution (department or activity)",
+     "pos": "noun",
+     "ex": "Nach dem Studium fing er im Vertrieb eines Softwarehauses an.",
+     "ex_en": "After his studies he started in sales at a software company.",
+     "plural": "die Vertriebe",
+     "use": "produce"
+    },
+    {
+     "de": "der Absatz",
+     "en": "volume of goods sold; also: paragraph, heel",
+     "pos": "noun",
+     "ex": "Der Absatz von Elektroautos blieb hinter den Erwartungen zurück.",
+     "ex_en": "Sales of electric cars fell short of expectations.",
+     "plural": "die Absätze",
+     "use": "recognise"
+    },
+    {
+     "de": "die Marktforschung",
+     "en": "market research",
+     "pos": "noun",
+     "ex": "Laut Marktforschung achten Käufer vor allem auf den Preis.",
+     "ex_en": "According to market research, buyers pay attention above all to price.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Kundenstamm",
+     "en": "firm's established body of customers",
+     "pos": "noun",
+     "ex": "Der Handwerksbetrieb verfügt über einen treuen Kundenstamm in der Region.",
+     "ex_en": "The craft business has a loyal customer base in the region.",
+     "plural": "die Kundenstämme",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kundenbindung",
+     "en": "customer loyalty and measures to retain buyers",
+     "pos": "noun",
+     "ex": "Mit Bonusprogrammen wollen Händler die Kundenbindung stärken.",
+     "ex_en": "Retailers want to strengthen customer loyalty with reward programmes.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kundenzufriedenheit",
+     "en": "customer satisfaction",
+     "pos": "noun",
+     "ex": "Die Kundenzufriedenheit wird regelmäßig durch Umfragen gemessen.",
+     "ex_en": "Customer satisfaction is measured regularly through surveys.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Werbekampagne",
+     "en": "advertising campaign",
+     "pos": "noun",
+     "ex": "Die teure Werbekampagne brachte kaum neue Käufer.",
+     "ex_en": "The expensive advertising campaign brought hardly any new buyers.",
+     "plural": "die Werbekampagnen",
+     "use": "produce"
+    },
+    {
+     "de": "das Image",
+     "en": "image, public reputation",
+     "pos": "noun",
+     "ex": "Der Skandal hat dem Image des Autobauers nachhaltig geschadet.",
+     "ex_en": "The scandal has done lasting damage to the carmaker's image.",
+     "plural": "die Images",
+     "use": "produce"
+    },
+    {
+     "de": "der Imageschaden",
+     "en": "damage to one's image",
+     "pos": "noun",
+     "ex": "Der Rückruf bedeutete für die Marke einen erheblichen Imageschaden.",
+     "ex_en": "The recall meant considerable damage to the brand's image.",
+     "plural": "die Imageschäden",
+     "use": "produce"
+    },
+    {
+     "de": "die Preisgestaltung",
+     "en": "pricing, how prices are set",
+     "pos": "noun",
+     "ex": "Die undurchsichtige Preisgestaltung der Anbieter verärgert viele Verbraucher.",
+     "ex_en": "The providers' opaque pricing annoys many consumers.",
+     "plural": "die Preisgestaltungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Mehrwert",
+     "en": "added value; extra benefit for the customer",
+     "pos": "noun",
+     "ex": "Ein teureres Produkt muss dem Käufer einen erkennbaren Mehrwert bieten.",
+     "ex_en": "A more expensive product must offer the buyer a recognisable extra benefit.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Sortiment",
+     "en": "range of goods a shop or firm offers",
+     "pos": "noun",
+     "ex": "Der Supermarkt hat sein Sortiment um regionale Produkte erweitert.",
+     "ex_en": "The supermarket has extended its range to include regional products.",
+     "plural": "die Sortimente",
+     "use": "recognise"
+    },
+    {
+     "de": "der Stammkunde",
+     "en": "regular customer",
+     "pos": "noun",
+     "ex": "Der Bäcker kennt seine Stammkunden beim Namen.",
+     "ex_en": "The baker knows his regular customers by name.",
+     "plural": "die Stammkunden",
+     "use": "produce"
+    },
+    {
+     "de": "der Neukunde",
+     "en": "new customer, one buying for the first time",
+     "pos": "noun",
+     "ex": "Mit Rabatten lockt der Stromanbieter vor allem Neukunden an.",
+     "ex_en": "The electricity provider attracts first-time customers above all with discounts.",
+     "plural": "die Neukunden",
+     "use": "produce"
+    },
+    {
+     "de": "die Produkteinführung",
+     "en": "product launch",
+     "pos": "noun",
+     "ex": "Die Produkteinführung musste wegen technischer Mängel verschoben werden.",
+     "ex_en": "The launch had to be postponed because of technical defects.",
+     "plural": "die Produkteinführungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Akquise",
+     "en": "acquisition (of customers or contracts)",
+     "pos": "noun",
+     "ex": "Für die Akquise neuer Aufträge bleibt im Alltag kaum Zeit.",
+     "ex_en": "There is hardly any time left in day-to-day work for the acquisition of new contracts.",
+     "plural": "die Akquisen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Außendienst",
+     "en": "field sales or service work outside the office",
+     "pos": "noun",
+     "ex": "Sie arbeitet im Außendienst und ist ständig bei Kunden unterwegs.",
+     "ex_en": "She works in field sales and is constantly out visiting customers.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Lizenz",
+     "en": "licence",
+     "pos": "noun",
+     "ex": "Der Hersteller vergibt eine Lizenz für den Bau seiner Geräte im Ausland.",
+     "ex_en": "The manufacturer grants a licence to build its devices abroad.",
+     "plural": "die Lizenzen",
+     "use": "produce"
+    },
+    {
+     "de": "das Sponsoring",
+     "en": "sponsorship",
+     "pos": "noun",
+     "ex": "Durch das Sponsoring des Fußballvereins wurde die Marke landesweit bekannt.",
+     "ex_en": "Through the sponsorship of the football club, the brand became known nationwide.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "vermarkten",
+     "en": "to market, to bring a product to customers",
+     "pos": "verb",
+     "ex": "Die Winzer vermarkten ihren Wein inzwischen direkt über das Internet.",
+     "ex_en": "The winemakers now market their wine directly via the internet.",
+     "forms": "vermarktet, vermarktete, hat vermarktet",
+     "use": "produce"
+    },
+    {
+     "de": "bewerben",
+     "en": "to advertise, to promote a product (non-reflexive; not \"to apply for\")",
+     "pos": "verb",
+     "ex": "Der Konzern bewirbt sein neues Modell vor allem in den sozialen Medien.",
+     "ex_en": "The group is promoting its new model mainly on social media.",
+     "forms": "bewirbt, bewarb, hat beworben",
+     "use": "produce"
+    },
+    {
+     "de": "positionieren",
+     "en": "to position, to place a product or brand in the market",
+     "pos": "verb",
+     "ex": "Die Marke positioniert sich bewusst im oberen Preissegment.",
+     "ex_en": "The brand deliberately positions itself in the upper price segment.",
+     "forms": "positioniert, positionierte, hat positioniert",
+     "use": "recognise"
+    },
+    {
+     "de": "akquirieren",
+     "en": "to acquire (customers, contracts, funding)",
+     "pos": "verb",
+     "ex": "Die Forscherin akquirierte Drittmittel in beachtlicher Höhe.",
+     "ex_en": "The researcher acquired external funding in a considerable amount.",
+     "forms": "akquiriert, akquirierte, hat akquiriert",
+     "use": "recognise"
+    },
+    {
+     "de": "kundenorientiert",
+     "en": "geared to customers' needs",
+     "pos": "adj",
+     "ex": "Ein kundenorientierter Service ist oft wichtiger als der niedrigste Preis.",
+     "ex_en": "Service geared to buyers' needs is often more important than the lowest price.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-produktion",
+   "title": "Produktion, Lieferkette und Handel",
+   "title_en": "Production, supply and distribution",
+   "words": [
+    {
+     "de": "der Lieferengpass",
+     "en": "supply bottleneck",
+     "pos": "noun",
+     "ex": "Wegen Lieferengpässen bei Chips standen die Bänder wochenlang still.",
+     "ex_en": "Because of supply bottlenecks for chips, the assembly lines stood still for weeks.",
+     "plural": "die Lieferengpässe",
+     "use": "recognise"
+    },
+    {
+     "de": "die Beschaffung",
+     "en": "procurement, obtaining materials or goods",
+     "pos": "noun",
+     "ex": "Die Beschaffung von Ersatzteilen dauert inzwischen Monate.",
+     "ex_en": "Procuring spare parts now takes months.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Logistik",
+     "en": "logistics",
+     "pos": "noun",
+     "ex": "Die Logistik gilt als heimlicher Erfolgsfaktor im Onlinehandel.",
+     "ex_en": "Logistics is regarded as the secret success factor in online retail.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Lagerbestand",
+     "en": "stock held in a warehouse, inventory",
+     "pos": "noun",
+     "ex": "Um Kosten zu sparen, hielt die Firma ihren Lagerbestand sehr niedrig.",
+     "ex_en": "To save costs, the firm kept its inventory very low.",
+     "plural": "die Lagerbestände",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fertigung",
+     "en": "manufacturing (the process, especially in a plant)",
+     "pos": "noun",
+     "ex": "Die Fertigung wurde in den letzten Jahren weitgehend automatisiert.",
+     "ex_en": "Manufacturing has been largely automated in recent years.",
+     "plural": "die Fertigungen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Fließband",
+     "en": "assembly line, conveyor belt",
+     "pos": "noun",
+     "ex": "Die Arbeit am Fließband ist monoton und körperlich anstrengend.",
+     "ex_en": "Work on the assembly line is monotonous and physically tiring.",
+     "plural": "die Fließbänder",
+     "use": "produce"
+    },
+    {
+     "de": "die Massenproduktion",
+     "en": "mass production",
+     "pos": "noun",
+     "ex": "Erst die Massenproduktion machte das Auto für breite Schichten erschwinglich.",
+     "ex_en": "Only mass production made the car affordable for broad sections of society.",
+     "plural": "die Massenproduktionen",
+     "use": "produce"
+    },
+    {
+     "de": "die Stückzahl",
+     "en": "number of units produced or sold",
+     "pos": "noun",
+     "ex": "Bei geringen Stückzahlen lohnt sich die Herstellung kaum.",
+     "ex_en": "With low unit numbers, manufacturing is hardly worthwhile.",
+     "plural": "die Stückzahlen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Qualitätssicherung",
+     "en": "quality assurance",
+     "pos": "noun",
+     "ex": "Die Qualitätssicherung entdeckte den Fehler erst kurz vor der Auslieferung.",
+     "ex_en": "Quality assurance found the fault only shortly before delivery.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Rückrufaktion",
+     "en": "product recall",
+     "pos": "noun",
+     "ex": "Die Rückrufaktion kostete den Autobauer mehrere Hundert Millionen Euro.",
+     "ex_en": "The recall cost the carmaker several hundred million euros.",
+     "plural": "die Rückrufaktionen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Produktionsstätte",
+     "en": "production site, plant (formal)",
+     "pos": "noun",
+     "ex": "Der Hersteller eröffnete eine neue Produktionsstätte in Ungarn.",
+     "ex_en": "The manufacturer opened a new production site in Hungary.",
+     "plural": "die Produktionsstätten",
+     "use": "recognise"
+    },
+    {
+     "de": "der Maschinenbau",
+     "en": "mechanical engineering",
+     "pos": "noun",
+     "ex": "Der Maschinenbau zählt zu den wichtigsten Branchen der deutschen Industrie.",
+     "ex_en": "Mechanical engineering is one of the most important sectors of German industry.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Schwerindustrie",
+     "en": "heavy industry such as steel and mining",
+     "pos": "noun",
+     "ex": "Die Schwerindustrie prägte das Ruhrgebiet über hundert Jahre lang.",
+     "ex_en": "Heavy industry shaped the Ruhr region for over a hundred years.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Großhandel",
+     "en": "wholesale trade",
+     "pos": "noun",
+     "ex": "Die Restaurants beziehen ihre Lebensmittel meist vom Großhandel.",
+     "ex_en": "Restaurants usually obtain their food from the wholesale trade.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Einzelhandel",
+     "en": "retail trade",
+     "pos": "noun",
+     "ex": "Der Einzelhandel leidet unter der wachsenden Konkurrenz aus dem Internet.",
+     "ex_en": "The retail trade is suffering from growing competition from the internet.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Spedition",
+     "en": "haulage company, freight forwarder",
+     "pos": "noun",
+     "ex": "Die Spedition findet kaum noch Fahrer für ihre Lastwagen.",
+     "ex_en": "The haulage company can hardly find drivers for its trucks any more.",
+     "plural": "die Speditionen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Materialknappheit",
+     "en": "material shortage",
+     "pos": "noun",
+     "ex": "Die Materialknappheit verzögert zahlreiche Bauprojekte.",
+     "ex_en": "The shortage of materials is delaying numerous building projects.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Dienstleistung",
+     "en": "service (as an economic activity, as opposed to goods)",
+     "pos": "noun",
+     "ex": "Immer mehr Beschäftigte arbeiten heute im Bereich der Dienstleistungen.",
+     "ex_en": "More and more people today work in the service sector.",
+     "plural": "die Dienstleistungen",
+     "use": "produce"
+    },
+    {
+     "de": "der Dienstleister",
+     "en": "service provider (firm)",
+     "pos": "noun",
+     "ex": "Die Kantine wird von einem externen Dienstleister betrieben.",
+     "ex_en": "The canteen is run by an external service provider.",
+     "plural": "die Dienstleister",
+     "use": "produce"
+    },
+    {
+     "de": "die Zertifizierung",
+     "en": "certification",
+     "pos": "noun",
+     "ex": "Ohne die entsprechende Zertifizierung darf das Bauteil nicht geliefert werden.",
+     "ex_en": "Without the relevant certification, the component may not be supplied.",
+     "plural": "die Zertifizierungen",
+     "use": "recognise"
+    },
+    {
+     "de": "fertigen",
+     "en": "to manufacture, to produce (technical and formal)",
+     "pos": "verb",
+     "ex": "Die Turbinen werden in Handarbeit gefertigt.",
+     "ex_en": "The turbines are manufactured by hand.",
+     "forms": "fertigt, fertigte, hat gefertigt",
+     "use": "recognise"
+    },
+    {
+     "de": "beschaffen",
+     "en": "to obtain, to procure (often with difficulty)",
+     "pos": "verb",
+     "ex": "Die Behörde konnte nicht rechtzeitig genügend Impfstoff beschaffen.",
+     "ex_en": "The authority could not obtain enough vaccine in time.",
+     "forms": "beschafft, beschaffte, hat beschafft",
+     "use": "recognise"
+    },
+    {
+     "de": "drosseln",
+     "en": "to throttle back, to reduce (output, speed)",
+     "pos": "verb",
+     "ex": "Wegen der schwachen Nachfrage drosselt das Werk seine Produktion.",
+     "ex_en": "Because of weak demand, the plant is cutting back its output.",
+     "forms": "drosselt, drosselte, hat gedrosselt",
+     "use": "recognise"
+    },
+    {
+     "de": "serienmäßig",
+     "en": "as standard (on a production model); series-produced",
+     "pos": "adj",
+     "ex": "Der Einparkassistent ist in diesem Modell serienmäßig eingebaut.",
+     "ex_en": "Parking assistance is fitted as standard in this model.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Lieferzeit",
+     "en": "delivery time",
+     "pos": "noun",
+     "ex": "Die Lieferzeit für neue Küchen beträgt derzeit mehrere Monate.",
+     "ex_en": "The delivery time for new kitchens is currently several months.",
+     "plural": "die Lieferzeiten",
+     "use": "produce"
+    },
+    {
+     "de": "die Lagerhaltung",
+     "en": "warehousing, keeping goods in stock",
+     "pos": "noun",
+     "ex": "Eine aufwendige Lagerhaltung bindet viel Kapital.",
+     "ex_en": "Costly warehousing ties up a lot of capital.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-arbeitswelt",
+   "title": "Arbeitswelt im Wandel",
+   "title_en": "The changing world of work",
+   "words": [
+    {
+     "de": "die Telearbeit",
+     "en": "telework",
+     "pos": "noun",
+     "ex": "Der Tarifvertrag regelt auch die Telearbeit im öffentlichen Dienst.",
+     "ex_en": "The collective agreement also covers telework in the public sector.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Freiberufler",
+     "en": "freelancer in a profession such as law, medicine or design",
+     "pos": "noun",
+     "ex": "Als Freiberufler muss man sich selbst um die Krankenversicherung kümmern.",
+     "ex_en": "As a freelancer, you have to arrange your own health insurance.",
+     "plural": "die Freiberufler",
+     "use": "produce"
+    },
+    {
+     "de": "die Plattformarbeit",
+     "en": "platform work, gig work",
+     "pos": "noun",
+     "ex": "Die EU will die Rechte von Beschäftigten in der Plattformarbeit stärken.",
+     "ex_en": "The EU wants to strengthen the rights of people doing app-based gig work.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Karriere",
+     "en": "career, professional rise",
+     "pos": "noun",
+     "ex": "Für ihre Karriere zog die Ärztin mehrmals in eine andere Stadt.",
+     "ex_en": "For her professional advancement, the doctor moved to another city several times.",
+     "plural": "die Karrieren",
+     "use": "produce"
+    },
+    {
+     "de": "die Karriereleiter",
+     "en": "career ladder",
+     "pos": "noun",
+     "ex": "Frauen stoßen auf der Karriereleiter noch immer häufig an Grenzen.",
+     "ex_en": "Women still often come up against limits on the way up the career ladder.",
+     "plural": "die Karriereleitern",
+     "use": "produce"
+    },
+    {
+     "de": "die Berufsunfähigkeit",
+     "en": "inability to continue in one's occupation due to illness or injury",
+     "pos": "noun",
+     "ex": "Eine Versicherung gegen Berufsunfähigkeit lohnt sich vor allem in körperlich anstrengenden Berufen.",
+     "ex_en": "Insurance against being unable to continue in one's occupation is worthwhile mainly in physically demanding jobs.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Vorruhestand",
+     "en": "early retirement",
+     "pos": "noun",
+     "ex": "Der Konzern schickt ältere Beschäftigte in den Vorruhestand, um Kosten zu sparen.",
+     "ex_en": "The group is sending older employees into early retirement to save costs.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die ständige Erreichbarkeit",
+     "en": "being permanently contactable outside working hours",
+     "pos": "phrase",
+     "ex": "Die ständige Erreichbarkeit per Handy belastet viele Führungskräfte.",
+     "ex_en": "Being contactable by mobile at all times is a strain on many managers.",
+     "use": "produce"
+    },
+    {
+     "de": "das Arbeitslosengeld",
+     "en": "unemployment benefit",
+     "pos": "noun",
+     "ex": "Das Arbeitslosengeld wird in der Regel höchstens zwölf Monate lang gezahlt.",
+     "ex_en": "Unemployment benefit is usually paid for a maximum of twelve months.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Arbeitszeitmodell",
+     "en": "working-time arrangement, e.g. flexitime or job sharing",
+     "pos": "noun",
+     "ex": "Immer mehr Firmen testen neue Arbeitszeitmodelle wie die Vier-Tage-Woche.",
+     "ex_en": "More and more firms are testing new working-time arrangements such as the four-day week.",
+     "plural": "die Arbeitszeitmodelle",
+     "use": "recognise"
+    },
+    {
+     "de": "das Jobsharing",
+     "en": "job sharing",
+     "pos": "noun",
+     "ex": "Beim Jobsharing teilen sich zwei Beschäftigte eine Führungsposition.",
+     "ex_en": "In job sharing, two employees share a management position.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Jobwechsel",
+     "en": "job change",
+     "pos": "noun",
+     "ex": "Ein Jobwechsel bringt oft mehr Gehalt als jahrelange Treue zur Firma.",
+     "ex_en": "A job change often brings a higher salary than years of loyalty to a firm.",
+     "plural": "die Jobwechsel",
+     "use": "produce"
+    },
+    {
+     "de": "der Stellenmarkt",
+     "en": "job market, listings of vacancies",
+     "pos": "noun",
+     "ex": "Auf dem Stellenmarkt für Ingenieure herrscht derzeit große Nachfrage.",
+     "ex_en": "There is currently great demand on the job market for engineers.",
+     "plural": "die Stellenmärkte",
+     "use": "produce"
+    },
+    {
+     "de": "der Seiteneinsteiger",
+     "en": "someone joining a profession from outside (formal or press word, especially for teachers)",
+     "pos": "noun",
+     "ex": "Viele Schulen sind inzwischen auf Seiteneinsteiger angewiesen.",
+     "ex_en": "Many schools now depend on people coming in from other professions.",
+     "plural": "die Seiteneinsteiger",
+     "use": "recognise"
+    },
+    {
+     "de": "die Erwerbstätigkeit",
+     "en": "gainful employment (official word for having paid work)",
+     "pos": "noun",
+     "ex": "Die Erwerbstätigkeit von Müttern hat in den letzten Jahrzehnten stark zugenommen.",
+     "ex_en": "Paid employment among mothers has increased strongly in recent decades.",
+     "plural": "die Erwerbstätigkeiten",
+     "use": "recognise"
+    },
+    {
+     "de": "die Altersteilzeit",
+     "en": "phased retirement, reduced hours before retiring",
+     "pos": "noun",
+     "ex": "Über die Altersteilzeit können Beschäftigte langsam aus dem Beruf aussteigen.",
+     "ex_en": "Through phased retirement, employees can gradually leave their occupation.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Geringverdiener",
+     "en": "low earner",
+     "pos": "noun",
+     "ex": "Geringverdiener geben einen großen Teil ihres Einkommens für die Miete aus.",
+     "ex_en": "Low earners spend a large part of their income on rent.",
+     "plural": "die Geringverdiener",
+     "use": "recognise"
+    },
+    {
+     "de": "freiberuflich",
+     "en": "working as a freelancer in a profession",
+     "pos": "adj",
+     "ex": "Die Übersetzerin ist seit zehn Jahren freiberuflich tätig.",
+     "ex_en": "The translator has been working on her own account for ten years.",
+     "use": "produce"
+    },
+    {
+     "de": "nebenberuflich",
+     "en": "as a sideline, in addition to one's main job",
+     "pos": "adj",
+     "ex": "Der Lehrer betreibt nebenberuflich einen kleinen Weinhandel.",
+     "ex_en": "The teacher runs a small wine business as a sideline.",
+     "use": "produce"
+    },
+    {
+     "de": "hauptberuflich",
+     "en": "as one's main occupation, full-time profession",
+     "pos": "adj",
+     "ex": "Nur wenige Autoren können hauptberuflich vom Schreiben leben.",
+     "ex_en": "Only a few authors can live from writing as their main occupation.",
+     "use": "produce"
+    },
+    {
+     "de": "umschulen",
+     "en": "to retrain (for a different occupation); separable",
+     "pos": "verb",
+     "ex": "Nach dem Bandscheibenvorfall ließ er sich zum Bürokaufmann umschulen.",
+     "ex_en": "After the slipped disc, he retrained as an office administrator.",
+     "forms": "schult um, schulte um, hat umgeschult",
+     "use": "recognise"
+    },
+    {
+     "de": "ausgebrannt",
+     "en": "burnt out, exhausted by long-term stress",
+     "pos": "adj",
+     "ex": "Nach Jahren in der Notaufnahme fühlte sich der Arzt völlig ausgebrannt.",
+     "ex_en": "After years in the emergency department, the doctor felt completely exhausted.",
+     "use": "produce"
+    },
+    {
+     "de": "die Jobsuche",
+     "en": "job search",
+     "pos": "noun",
+     "ex": "Bei der Jobsuche spielen persönliche Kontakte oft eine größere Rolle als Anzeigen.",
+     "ex_en": "In a job search, personal contacts often play a bigger part than adverts.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Generationenwechsel",
+     "en": "generational change",
+     "pos": "noun",
+     "ex": "Der Generationenwechsel in den Chefetagen verläuft nicht immer reibungslos.",
+     "ex_en": "The generational change in executive suites does not always run smoothly.",
+     "plural": "die Generationenwechsel",
+     "use": "recognise"
+    },
+    {
+     "de": "die Frühverrentung",
+     "en": "going into retirement ahead of the normal age, often pushed by the employer",
+     "pos": "noun",
+     "ex": "Lange Zeit galt die Frühverrentung als bequeme Lösung für den Stellenabbau.",
+     "ex_en": "For a long time, retiring staff ahead of time was regarded as a convenient way to cut jobs.",
+     "plural": "die Frühverrentungen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Erwerbsquote",
+     "en": "labour force participation rate",
+     "pos": "noun",
+     "ex": "Die Erwerbsquote von Frauen ist in den letzten Jahren weiter gestiegen.",
+     "ex_en": "The labour force participation rate of women has risen further in recent years.",
+     "plural": "die Erwerbsquoten",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-software",
+   "title": "Software und IT-Systeme",
+   "title_en": "Software and IT systems",
+   "words": [
+    {
+     "de": "die Software",
+     "en": "software",
+     "pos": "noun",
+     "ex": "Die neue Software soll die Bearbeitung der Anträge beschleunigen.",
+     "ex_en": "The new software is meant to speed up the processing of applications.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Hardware",
+     "en": "hardware",
+     "pos": "noun",
+     "ex": "Die veraltete Hardware kann das Programm kaum noch ausführen.",
+     "ex_en": "The outdated hardware can barely run the program any more.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Betriebssystem",
+     "en": "operating system",
+     "pos": "noun",
+     "ex": "Für ältere Handys gibt es oft kein aktuelles Betriebssystem mehr.",
+     "ex_en": "There is often no longer an up-to-date operating system for older phones.",
+     "plural": "die Betriebssysteme",
+     "use": "produce"
+    },
+    {
+     "de": "die Programmiersprache",
+     "en": "programming language",
+     "pos": "noun",
+     "ex": "Python ist eine der beliebtesten Programmiersprachen für Einsteiger.",
+     "ex_en": "Python is one of the most popular programming languages for beginners.",
+     "plural": "die Programmiersprachen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Quellcode",
+     "en": "source code",
+     "pos": "noun",
+     "ex": "Der Hersteller hält den Quellcode seiner Anwendung geheim.",
+     "ex_en": "The manufacturer keeps the source code of its application secret.",
+     "plural": "die Quellcodes",
+     "use": "recognise"
+    },
+    {
+     "de": "die Benutzeroberfläche",
+     "en": "user interface",
+     "pos": "noun",
+     "ex": "Die Benutzeroberfläche der Banking-App wurde vollständig überarbeitet.",
+     "ex_en": "The user interface of the banking app was completely revised.",
+     "plural": "die Benutzeroberflächen",
+     "use": "recognise"
+    },
+    {
+     "de": "die Softwareentwicklung",
+     "en": "software engineering, developing computer programs",
+     "pos": "noun",
+     "ex": "In der Softwareentwicklung arbeitet man heute meist in kleinen, selbst organisierten Teams.",
+     "ex_en": "In software engineering, people today mostly work in small, self-organised teams.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Programmierer",
+     "en": "programmer",
+     "pos": "noun",
+     "ex": "Weil dem Betrieb Programmierer fehlen, bleiben viele Aufträge liegen.",
+     "ex_en": "Because the firm lacks programmers, many orders are left undone.",
+     "plural": "die Programmierer",
+     "use": "produce"
+    },
+    {
+     "de": "die Fehlerbehebung",
+     "en": "fixing of faults, troubleshooting",
+     "pos": "noun",
+     "ex": "Die Fehlerbehebung dauerte länger als die eigentliche Entwicklung.",
+     "ex_en": "Fixing the faults took longer than the actual development.",
+     "plural": "die Fehlerbehebungen",
+     "use": "recognise"
+    },
+    {
+     "de": "das Update",
+     "en": "update",
+     "pos": "noun",
+     "ex": "Nach dem Update ließ sich die App nicht mehr öffnen.",
+     "ex_en": "After the update, the app could no longer be opened.",
+     "plural": "die Updates",
+     "use": "produce"
+    },
+    {
+     "de": "der Arbeitsspeicher",
+     "en": "memory of a computer (RAM)",
+     "pos": "noun",
+     "ex": "Für aufwendige Programme reicht der Arbeitsspeicher des Geräts nicht aus.",
+     "ex_en": "The device's memory is not sufficient for complex programs.",
+     "plural": "die Arbeitsspeicher",
+     "use": "recognise"
+    },
+    {
+     "de": "der Server",
+     "en": "server",
+     "pos": "noun",
+     "ex": "Weil der Server ausfiel, war die Website stundenlang nicht erreichbar.",
+     "ex_en": "Because the server failed, the website could not be reached for hours.",
+     "plural": "die Server",
+     "use": "produce"
+    },
+    {
+     "de": "die Cloud",
+     "en": "the cloud",
+     "pos": "noun",
+     "ex": "Die Fotos werden automatisch in der Cloud gespeichert.",
+     "ex_en": "The photos are automatically saved in the cloud.",
+     "plural": "die Clouds",
+     "use": "produce"
+    },
+    {
+     "de": "die Testphase",
+     "en": "test phase, trial period",
+     "pos": "noun",
+     "ex": "Die Testphase förderte zahlreiche Sicherheitsprobleme zutage.",
+     "ex_en": "The test phase brought numerous security problems to light.",
+     "plural": "die Testphasen",
+     "use": "produce"
+    },
+    {
+     "de": "die Benutzerfreundlichkeit",
+     "en": "ease of use",
+     "pos": "noun",
+     "ex": "Bei der Benutzerfreundlichkeit hat die Behörden-App noch deutlich Nachholbedarf.",
+     "ex_en": "The authority's app still has a lot of catching up to do on ease of use.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Absturz",
+     "en": "crash (of a computer or plane); sharp fall",
+     "pos": "noun",
+     "ex": "Ein Absturz des Systems legte den gesamten Flugbetrieb lahm.",
+     "ex_en": "A system crash paralysed all flight operations.",
+     "plural": "die Abstürze",
+     "use": "produce"
+    },
+    {
+     "de": "der Systemausfall",
+     "en": "system failure",
+     "pos": "noun",
+     "ex": "Der Systemausfall kostete die Bank mehrere Millionen.",
+     "ex_en": "The failure of its computer system cost the bank several million.",
+     "plural": "die Systemausfälle",
+     "use": "recognise"
+    },
+    {
+     "de": "der Programmfehler",
+     "en": "bug, error in a computer program",
+     "pos": "noun",
+     "ex": "Ein Programmfehler führte dazu, dass falsche Rechnungen verschickt wurden.",
+     "ex_en": "A bug led to incorrect invoices being sent out.",
+     "plural": "die Programmfehler",
+     "use": "recognise"
+    },
+    {
+     "de": "das Rechenzentrum",
+     "en": "data centre",
+     "pos": "noun",
+     "ex": "Rechenzentren verbrauchen weltweit immer mehr Strom und Wasser.",
+     "ex_en": "Data centres are consuming more and more electricity and water worldwide.",
+     "plural": "die Rechenzentren",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sicherungskopie",
+     "en": "backup copy",
+     "pos": "noun",
+     "ex": "Dank einer Sicherungskopie gingen die Daten nicht verloren.",
+     "ex_en": "Thanks to a backup copy, the data were not lost.",
+     "plural": "die Sicherungskopien",
+     "use": "produce"
+    },
+    {
+     "de": "der Prozessor",
+     "en": "processor (CPU)",
+     "pos": "noun",
+     "ex": "Der neue Prozessor rechnet schneller und verbraucht weniger Strom.",
+     "ex_en": "The new processor calculates faster and uses less electricity.",
+     "plural": "die Prozessoren",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fehlermeldung",
+     "en": "error message",
+     "pos": "noun",
+     "ex": "Beim Start erscheint immer dieselbe Fehlermeldung.",
+     "ex_en": "The same error message always appears at startup.",
+     "plural": "die Fehlermeldungen",
+     "use": "produce"
+    },
+    {
+     "de": "die Zugangsdaten (Pl.)",
+     "en": "login details",
+     "pos": "noun",
+     "ex": "Die Zugangsdaten sollten niemals per E-Mail verschickt werden.",
+     "ex_en": "Login details should never be sent by email.",
+     "plural": "–",
+     "use": "produce"
+    },
+    {
+     "de": "der Speicherplatz",
+     "en": "storage space on a device",
+     "pos": "noun",
+     "ex": "Die Videos benötigen sehr viel Speicherplatz.",
+     "ex_en": "The videos take up a great deal of storage space.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Wartung",
+     "en": "maintenance, servicing (of machines or systems)",
+     "pos": "noun",
+     "ex": "Wegen Wartung ist das Portal am Sonntag nicht erreichbar.",
+     "ex_en": "The portal cannot be reached on Sunday because of maintenance.",
+     "plural": "die Wartungen",
+     "use": "produce"
+    },
+    {
+     "de": "programmieren",
+     "en": "to program",
+     "pos": "verb",
+     "ex": "Schon in der Grundschule lernen manche Kinder, einfache Spiele zu programmieren.",
+     "ex_en": "Some children learn to program simple games as early as primary school.",
+     "forms": "programmiert, programmierte, hat programmiert",
+     "use": "produce"
+    },
+    {
+     "de": "deinstallieren",
+     "en": "to uninstall",
+     "pos": "verb",
+     "ex": "Die verdächtige App sollte man umgehend deinstallieren.",
+     "ex_en": "The suspicious app should be uninstalled immediately.",
+     "forms": "deinstalliert, deinstallierte, hat deinstalliert",
+     "use": "recognise"
+    },
+    {
+     "de": "aktualisieren",
+     "en": "to update, to bring up to date",
+     "pos": "verb",
+     "ex": "Die Liste der Ansprechpartner muss dringend aktualisiert werden.",
+     "ex_en": "The list of contacts urgently needs to be brought up to date.",
+     "forms": "aktualisiert, aktualisierte, hat aktualisiert",
+     "use": "produce"
+    },
+    {
+     "de": "abstürzen",
+     "en": "to crash (computer, plane); separable",
+     "pos": "verb",
+     "ex": "Das Programm stürzt jedes Mal ab, wenn man die Datei öffnet.",
+     "ex_en": "The program crashes every time the file is opened.",
+     "forms": "stürzt ab, stürzte ab, ist abgestürzt",
+     "use": "produce"
+    },
+    {
+     "de": "implementieren",
+     "en": "to implement",
+     "pos": "verb",
+     "ex": "Die Bank will das neue Prüfverfahren bis Jahresende implementieren.",
+     "ex_en": "The bank wants to implement the new checking procedure by the end of the year.",
+     "forms": "implementiert, implementierte, hat implementiert",
+     "use": "recognise"
+    },
+    {
+     "de": "benutzerfreundlich",
+     "en": "easy to use",
+     "pos": "adj",
+     "ex": "Die Software ist leistungsfähig, aber alles andere als benutzerfreundlich.",
+     "ex_en": "The software is powerful but anything but easy to use.",
+     "use": "produce"
+    },
+    {
+     "de": "kompatibel mit + Dat.",
+     "en": "compatible with",
+     "pos": "adj",
+     "ex": "Das neue Ladegerät ist nicht mit älteren Modellen kompatibel.",
+     "ex_en": "The new charger is not compatible with older models.",
+     "use": "recognise"
+    },
+    {
+     "de": "quelloffen",
+     "en": "open-source, with code that is publicly available",
+     "pos": "adj",
+     "ex": "Viele Behörden setzen inzwischen auf quelloffene Programme.",
+     "ex_en": "Many authorities now rely on open-source programs.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-ki",
+   "title": "Künstliche Intelligenz und Daten",
+   "title_en": "Artificial intelligence and data",
+   "words": [
+    {
+     "de": "die Künstliche Intelligenz",
+     "en": "artificial intelligence (AI)",
+     "pos": "noun",
+     "ex": "Die Künstliche Intelligenz verändert auch Berufe, die lange als sicher galten.",
+     "ex_en": "Artificial intelligence is also changing professions that were long considered safe.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das maschinelle Lernen",
+     "en": "machine learning",
+     "pos": "phrase",
+     "ex": "Durch das maschinelle Lernen erkennt die Software Betrugsversuche immer zuverlässiger.",
+     "ex_en": "Thanks to machine learning, the software detects attempted fraud ever more reliably.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Trainingsdaten (Pl.)",
+     "en": "training data",
+     "pos": "noun",
+     "ex": "Wenn die Trainingsdaten verzerrt sind, sind es meist auch die Ergebnisse.",
+     "ex_en": "If the training data are skewed, the results usually are too.",
+     "plural": "–",
+     "use": "recognise"
+    },
+    {
+     "de": "der Chatbot",
+     "en": "chatbot",
+     "pos": "noun",
+     "ex": "Einfache Fragen beantwortet bei der Versicherung inzwischen ein Chatbot.",
+     "ex_en": "At the insurance company, simple questions are now answered by a chatbot.",
+     "plural": "die Chatbots",
+     "use": "produce"
+    },
+    {
+     "de": "der Sprachassistent",
+     "en": "voice assistant",
+     "pos": "noun",
+     "ex": "Der Sprachassistent schaltet auf Zuruf das Licht ein und aus.",
+     "ex_en": "The voice assistant turns the light on and off on command.",
+     "plural": "die Sprachassistenten",
+     "use": "recognise"
+    },
+    {
+     "de": "die Robotik",
+     "en": "robotics",
+     "pos": "noun",
+     "ex": "Die Robotik hat die Montage in der Autoindustrie grundlegend verändert.",
+     "ex_en": "Robot engineering has fundamentally changed assembly in the car industry.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Datenmenge",
+     "en": "amount of data",
+     "pos": "noun",
+     "ex": "Die riesigen Datenmengen lassen sich nur noch automatisch auswerten.",
+     "ex_en": "The huge amounts of data can now only be evaluated automatically.",
+     "plural": "die Datenmengen",
+     "use": "produce"
+    },
+    {
+     "de": "die Datenanalyse",
+     "en": "data analysis",
+     "pos": "noun",
+     "ex": "Durch gezielte Datenanalyse kann der Händler seinen Einkauf besser planen.",
+     "ex_en": "Through targeted data analysis, the retailer can plan its purchasing better.",
+     "plural": "die Datenanalysen",
+     "use": "produce"
+    },
+    {
+     "de": "die Datenqualität",
+     "en": "data quality",
+     "pos": "noun",
+     "ex": "Schlechte Datenqualität führt zu fehlerhaften Prognosen.",
+     "ex_en": "Poor data quality leads to faulty forecasts.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das neuronale Netz",
+     "en": "neural network",
+     "pos": "phrase",
+     "ex": "Ein neuronales Netz lernt anhand vieler Beispiele, Muster zu erkennen.",
+     "ex_en": "A neural network learns to recognise patterns from many examples.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Spracherkennung",
+     "en": "speech recognition",
+     "pos": "noun",
+     "ex": "Die Spracherkennung versteht inzwischen sogar starke Dialekte.",
+     "ex_en": "Speech recognition now even understands strong dialects.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Bilderkennung",
+     "en": "image recognition",
+     "pos": "noun",
+     "ex": "Mithilfe der Bilderkennung sortiert die Anlage beschädigte Teile aus.",
+     "ex_en": "With the help of image recognition, the machine sorts out damaged parts.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Deepfake",
+     "en": "deepfake",
+     "pos": "noun",
+     "ex": "Der Deepfake zeigte den Politiker bei einer Rede, die er nie gehalten hatte.",
+     "ex_en": "The deepfake showed the politician giving a speech he had never made.",
+     "plural": "die Deepfakes",
+     "use": "recognise"
+    },
+    {
+     "de": "die Mustererkennung",
+     "en": "detection of regular patterns in data",
+     "pos": "noun",
+     "ex": "Bei der Mustererkennung in Röntgenbildern sind Algorithmen oft sehr genau.",
+     "ex_en": "When detecting patterns in X-ray images, algorithms are often very accurate.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Entscheidungsfindung",
+     "en": "decision-making process",
+     "pos": "noun",
+     "ex": "Algorithmen fließen zunehmend in die Entscheidungsfindung von Banken ein.",
+     "ex_en": "Algorithms increasingly feed into banks' decision-making.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das autonome Fahren",
+     "en": "self-driving, cars operating without a driver",
+     "pos": "phrase",
+     "ex": "Das autonome Fahren wirft schwierige rechtliche Fragen auf.",
+     "ex_en": "Self-driving raises difficult legal questions.",
+     "use": "produce"
+    },
+    {
+     "de": "die Schlüsseltechnologie",
+     "en": "key technology",
+     "pos": "noun",
+     "ex": "Die EU betrachtet die Chipherstellung als Schlüsseltechnologie.",
+     "ex_en": "The EU regards chip manufacturing as a key technology.",
+     "plural": "die Schlüsseltechnologien",
+     "use": "recognise"
+    },
+    {
+     "de": "der Quantencomputer",
+     "en": "quantum computer",
+     "pos": "noun",
+     "ex": "Quantencomputer könnten eines Tages heutige Verschlüsselungen knacken.",
+     "ex_en": "Computers based on quantum physics could one day crack today's encryption.",
+     "plural": "die Quantencomputer",
+     "use": "recognise"
+    },
+    {
+     "de": "die Simulation",
+     "en": "simulation",
+     "pos": "noun",
+     "ex": "In der Simulation hielt die Brücke auch extremen Belastungen stand.",
+     "ex_en": "In the simulation, the bridge also withstood extreme loads.",
+     "plural": "die Simulationen",
+     "use": "produce"
+    },
+    {
+     "de": "die Datengrundlage",
+     "en": "data basis",
+     "pos": "noun",
+     "ex": "Für eine verlässliche Aussage ist die Datengrundlage noch zu dünn.",
+     "ex_en": "The data basis is still too thin for a reliable statement.",
+     "plural": "die Datengrundlagen",
+     "use": "recognise"
+    },
+    {
+     "de": "automatisieren",
+     "en": "to automate",
+     "pos": "verb",
+     "ex": "Einfache Bürotätigkeiten lassen sich inzwischen leicht automatisieren.",
+     "ex_en": "Simple office tasks can now easily be automated.",
+     "forms": "automatisiert, automatisierte, hat automatisiert",
+     "use": "produce"
+    },
+    {
+     "de": "simulieren",
+     "en": "to simulate",
+     "pos": "verb",
+     "ex": "Am Computer lässt sich der Verkehrsfluss einer ganzen Stadt simulieren.",
+     "ex_en": "A whole city's traffic flow can be simulated on the computer.",
+     "forms": "simuliert, simulierte, hat simuliert",
+     "use": "produce"
+    },
+    {
+     "de": "generieren",
+     "en": "to generate",
+     "pos": "verb",
+     "ex": "Das Programm generiert in Sekunden täuschend echte Bilder.",
+     "ex_en": "The program generates deceptively real images in seconds.",
+     "forms": "generiert, generierte, hat generiert",
+     "use": "produce"
+    },
+    {
+     "de": "autonom",
+     "en": "autonomous",
+     "pos": "adj",
+     "ex": "Die Drohne fliegt autonom und ohne menschliche Steuerung.",
+     "ex_en": "The drone flies autonomously and without human control.",
+     "use": "produce"
+    },
+    {
+     "de": "lernfähig",
+     "en": "able to learn",
+     "pos": "adj",
+     "ex": "Das System ist lernfähig und verbessert sich mit jeder Eingabe.",
+     "ex_en": "The system can learn and improves with every input.",
+     "use": "recognise"
+    },
+    {
+     "de": "datenbasiert",
+     "en": "data-based",
+     "pos": "adj",
+     "ex": "Das Management trifft seine Entscheidungen zunehmend datenbasiert.",
+     "ex_en": "Management increasingly makes its decisions on the basis of data.",
+     "use": "recognise"
+    },
+    {
+     "de": "algorithmisch",
+     "en": "algorithmic",
+     "pos": "adj",
+     "ex": "Die algorithmische Auswahl von Bewerbern kann bestehende Vorurteile verstärken.",
+     "ex_en": "The algorithmic selection of applicants can reinforce existing prejudices.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-cybersicherheit",
+   "title": "Cybersicherheit und Datenschutz",
+   "title_en": "Cybersecurity and data protection",
+   "words": [
+    {
+     "de": "die Datenschutz-Grundverordnung",
+     "en": "EU's General Data Protection Regulation (GDPR)",
+     "pos": "noun",
+     "ex": "Seit 2018 regelt die Datenschutz-Grundverordnung den Umgang mit personenbezogenen Daten in der EU.",
+     "ex_en": "Since 2018 the GDPR has governed the handling of personal data in the EU.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Datenleck",
+     "en": "data breach, leak of private information",
+     "pos": "noun",
+     "ex": "Durch ein Datenleck gelangten die Adressen von Tausenden Kunden ins Netz.",
+     "ex_en": "Through a data breach, the addresses of thousands of customers got onto the internet.",
+     "plural": "die Datenlecks",
+     "use": "produce"
+    },
+    {
+     "de": "der Datenmissbrauch",
+     "en": "data misuse",
+     "pos": "noun",
+     "ex": "Viele Nutzer fürchten den Datenmissbrauch durch große Plattformen.",
+     "ex_en": "Many users fear data misuse by big platforms.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Datenspeicherung",
+     "en": "data storage",
+     "pos": "noun",
+     "ex": "Das Gericht erklärte die anlasslose Datenspeicherung für unzulässig.",
+     "ex_en": "The court declared data storage without cause inadmissible.",
+     "plural": "die Datenspeicherungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Hacker",
+     "en": "hacker",
+     "pos": "noun",
+     "ex": "Die Hacker verlangten ein hohes Lösegeld für die gestohlenen Patientendaten.",
+     "ex_en": "The hackers demanded a high ransom for the stolen patient data.",
+     "plural": "die Hacker",
+     "use": "produce"
+    },
+    {
+     "de": "der Cyberangriff",
+     "en": "cyberattack",
+     "pos": "noun",
+     "ex": "Nach einem Cyberangriff musste das Krankenhaus Patienten abweisen.",
+     "ex_en": "After a cyberattack, the hospital had to turn patients away.",
+     "plural": "die Cyberangriffe",
+     "use": "produce"
+    },
+    {
+     "de": "die Cyberkriminalität",
+     "en": "cybercrime",
+     "pos": "noun",
+     "ex": "Die Polizei richtet Sondereinheiten gegen die wachsende Cyberkriminalität ein.",
+     "ex_en": "The police are setting up special units against growing cybercrime.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Cybersicherheit",
+     "en": "cybersecurity",
+     "pos": "noun",
+     "ex": "Mittelständische Betriebe investieren oft zu wenig in Cybersicherheit.",
+     "ex_en": "Medium-sized firms often invest too little in cybersecurity.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Schadsoftware",
+     "en": "malware",
+     "pos": "noun",
+     "ex": "Die Schadsoftware war in einem harmlos wirkenden E-Mail-Anhang versteckt.",
+     "ex_en": "The malware was hidden in a harmless-looking email attachment.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Trojaner",
+     "en": "Trojan (malicious program)",
+     "pos": "noun",
+     "ex": "Ein Trojaner hatte unbemerkt Bankdaten an die Täter übermittelt.",
+     "ex_en": "A Trojan had passed bank details to the culprits unnoticed.",
+     "plural": "die Trojaner",
+     "use": "recognise"
+    },
+    {
+     "de": "die Erpressersoftware",
+     "en": "ransomware",
+     "pos": "noun",
+     "ex": "Die Erpressersoftware verschlüsselte sämtliche Daten der Stadtverwaltung.",
+     "ex_en": "The ransomware encrypted all the data of the city administration.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Phishing",
+     "en": "phishing",
+     "pos": "noun",
+     "ex": "Beim Phishing geben sich Betrüger oft als Hausbank aus.",
+     "ex_en": "In phishing, fraudsters often pose as the victim's own bank.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Firewall",
+     "en": "firewall",
+     "pos": "noun",
+     "ex": "Eine richtig konfigurierte Firewall wehrt viele Angriffe ab.",
+     "ex_en": "A properly configured firewall fends off many attacks.",
+     "plural": "die Firewalls",
+     "use": "recognise"
+    },
+    {
+     "de": "die Zwei-Faktor-Authentifizierung",
+     "en": "two-factor authentication",
+     "pos": "noun",
+     "ex": "Die Zwei-Faktor-Authentifizierung schützt auch dann, wenn das Passwort gestohlen wurde.",
+     "ex_en": "Two-factor authentication protects even if the password has been stolen.",
+     "plural": "die Zwei-Faktor-Authentifizierungen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Identitätsdiebstahl",
+     "en": "identity theft",
+     "pos": "noun",
+     "ex": "Nach dem Identitätsdiebstahl erhielt das Opfer Rechnungen für Waren, die es nie bestellt hatte.",
+     "ex_en": "After the identity theft, the victim received invoices for goods she had never ordered.",
+     "plural": "die Identitätsdiebstähle",
+     "use": "recognise"
+    },
+    {
+     "de": "das Zugriffsrecht",
+     "en": "permission to open or change certain data",
+     "pos": "noun",
+     "ex": "Nur wenige Mitarbeitende haben Zugriffsrechte auf die Gehaltsdaten.",
+     "ex_en": "Only a few staff have permission to view the salary data.",
+     "plural": "die Zugriffsrechte",
+     "use": "recognise"
+    },
+    {
+     "de": "der Spam",
+     "en": "spam",
+     "pos": "noun",
+     "ex": "Mehr als die Hälfte aller E-Mails ist Spam.",
+     "ex_en": "More than half of all emails are spam.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "das Tracking",
+     "en": "tracking",
+     "pos": "noun",
+     "ex": "Durch das Tracking entsteht ein genaues Profil der Nutzer.",
+     "ex_en": "Tracking creates a precise profile of users.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Cookie",
+     "en": "cookie",
+     "pos": "noun",
+     "ex": "Viele Websites verlangen eine Zustimmung, bevor sie ein Cookie setzen.",
+     "ex_en": "Many websites ask for consent before they set a cookie.",
+     "plural": "die Cookies",
+     "use": "produce"
+    },
+    {
+     "de": "das Sicherheitsupdate",
+     "en": "security update",
+     "pos": "noun",
+     "ex": "Für das alte Modell gibt es seit Jahren kein Sicherheitsupdate mehr.",
+     "ex_en": "There has been no security update for the old model for years.",
+     "plural": "die Sicherheitsupdates",
+     "use": "produce"
+    },
+    {
+     "de": "entschlüsseln",
+     "en": "to decode, to decrypt",
+     "pos": "verb",
+     "ex": "Ohne den passenden Schlüssel lassen sich die Daten nicht entschlüsseln.",
+     "ex_en": "Without the right key, the data cannot be decoded.",
+     "forms": "entschlüsselt, entschlüsselte, hat entschlüsselt",
+     "use": "recognise"
+    },
+    {
+     "de": "hacken",
+     "en": "to hack; also: to chop",
+     "pos": "verb",
+     "ex": "Unbekannte hackten das Konto der Ministerin.",
+     "ex_en": "Unknown persons hacked the minister's account.",
+     "forms": "hackt, hackte, hat gehackt",
+     "use": "produce"
+    },
+    {
+     "de": "überwachen",
+     "en": "to monitor, to keep under surveillance; inseparable",
+     "pos": "verb",
+     "ex": "Der Arbeitgeber darf seine Beschäftigten nicht heimlich überwachen.",
+     "ex_en": "The employer may not secretly monitor its employees.",
+     "forms": "überwacht, überwachte, hat überwacht",
+     "use": "produce"
+    },
+    {
+     "de": "ausspähen",
+     "en": "to spy out, to obtain secretly (data, secrets); separable",
+     "pos": "verb",
+     "ex": "Über eine gefälschte App wurden die Passwörter der Nutzer ausgespäht.",
+     "ex_en": "Users' passwords were spied out via a fake app.",
+     "forms": "späht aus, spähte aus, hat ausgespäht",
+     "use": "recognise"
+    },
+    {
+     "de": "datensparsam",
+     "en": "collecting as little personal information as possible",
+     "pos": "adj",
+     "ex": "Datensparsame Dienste sind oft weniger bequem, aber sicherer.",
+     "ex_en": "Services collecting little personal information are often less convenient but safer.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-3-wb-digitalisierung",
+   "title": "Digitalisierung und Netze",
+   "title_en": "Digitalisation and networks",
+   "words": [
+    {
+     "de": "die digitale Transformation",
+     "en": "digital transformation",
+     "pos": "phrase",
+     "ex": "Die digitale Transformation verlangt nicht nur neue Technik, sondern auch neues Denken.",
+     "ex_en": "The digital transformation calls not only for new technology but also for new thinking.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Geschäftsprozess",
+     "en": "business process, regular sequence of tasks in a firm",
+     "pos": "noun",
+     "ex": "Viele Geschäftsprozesse lassen sich durch digitale Lösungen verschlanken.",
+     "ex_en": "Many business processes can be streamlined with digital solutions.",
+     "plural": "die Geschäftsprozesse",
+     "use": "recognise"
+    },
+    {
+     "de": "der Onlinehandel",
+     "en": "e-commerce, selling goods over the internet",
+     "pos": "noun",
+     "ex": "Der Onlinehandel verdrängt zunehmend kleine Läden aus den Innenstädten.",
+     "ex_en": "Internet retail is increasingly pushing small shops out of city centres.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "der Versandhandel",
+     "en": "mail-order trade, selling goods sent to the home",
+     "pos": "noun",
+     "ex": "Medikamente werden immer häufiger über den Versandhandel bezogen.",
+     "ex_en": "Medicines are obtained more and more often by mail order.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Streaming",
+     "en": "streaming",
+     "pos": "noun",
+     "ex": "Das Streaming hat das Geschäft mit Filmen und Musik grundlegend verändert.",
+     "ex_en": "Streaming has fundamentally changed the film and music business.",
+     "plural": "nur Sg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Netzneutralität",
+     "en": "net neutrality",
+     "pos": "noun",
+     "ex": "Die Netzneutralität soll verhindern, dass große Anbieter bevorzugt werden.",
+     "ex_en": "Net neutrality is meant to prevent big providers being favoured.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Breitbandausbau",
+     "en": "expansion of fast internet infrastructure",
+     "pos": "noun",
+     "ex": "Der Breitbandausbau kommt auf dem Land nur schleppend voran.",
+     "ex_en": "The expansion of fast internet is making only sluggish progress in the countryside.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Glasfaser",
+     "en": "optical fibre",
+     "pos": "noun",
+     "ex": "Die Glasfaser ermöglicht wesentlich höhere Geschwindigkeiten als Kupferkabel.",
+     "ex_en": "Optical fibre allows much higher speeds than copper cables.",
+     "plural": "die Glasfasern",
+     "use": "recognise"
+    },
+    {
+     "de": "das Mobilfunknetz",
+     "en": "mobile phone network",
+     "pos": "noun",
+     "ex": "In den Bergen ist das Mobilfunknetz oft lückenhaft.",
+     "ex_en": "In the mountains the mobile phone network is often patchy.",
+     "plural": "die Mobilfunknetze",
+     "use": "recognise"
+    },
+    {
+     "de": "das Funkloch",
+     "en": "area without mobile reception, dead zone",
+     "pos": "noun",
+     "ex": "Auf dieser Strecke reißt das Gespräch im Funkloch immer wieder ab.",
+     "ex_en": "On this route the call keeps cutting out in areas with no signal.",
+     "plural": "die Funklöcher",
+     "use": "recognise"
+    },
+    {
+     "de": "das Internet der Dinge",
+     "en": "the Internet of Things (IoT)",
+     "pos": "noun",
+     "ex": "Im Internet der Dinge kommunizieren Geräte ohne menschliches Zutun miteinander.",
+     "ex_en": "In the Internet of Things, devices communicate with each other without human input.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Smart Home",
+     "en": "smart home",
+     "pos": "noun",
+     "ex": "Im Smart Home lassen sich Heizung und Licht per App steuern.",
+     "ex_en": "In a smart home, heating and light can be controlled by app.",
+     "plural": "die Smart Homes",
+     "use": "produce"
+    },
+    {
+     "de": "die Elektromobilität",
+     "en": "electric mobility",
+     "pos": "noun",
+     "ex": "Die Elektromobilität setzt ein dichtes Netz an Ladesäulen voraus.",
+     "ex_en": "Electric mobility requires a dense network of charging points.",
+     "plural": "nur Sg.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Bandbreite",
+     "en": "data transfer capacity; also: range (of options)",
+     "pos": "noun",
+     "ex": "Für Videokonferenzen reicht die Bandbreite in manchen Dörfern nicht aus.",
+     "ex_en": "The data capacity in some villages is not enough for video conferences.",
+     "plural": "die Bandbreiten",
+     "use": "recognise"
+    },
+    {
+     "de": "die Nutzerdaten (Pl.)",
+     "en": "user data",
+     "pos": "noun",
+     "ex": "Der Konzern verdient sein Geld vor allem mit dem Verkauf von Nutzerdaten.",
+     "ex_en": "The group earns its money mainly by selling user data.",
+     "plural": "–",
+     "use": "recognise"
+    },
+    {
+     "de": "das Bewertungsportal",
+     "en": "website where people review businesses",
+     "pos": "noun",
+     "ex": "Eine schlechte Note auf einem Bewertungsportal kann Restaurants schwer schaden.",
+     "ex_en": "A bad score on a review website can seriously harm restaurants.",
+     "plural": "die Bewertungsportale",
+     "use": "recognise"
+    },
+    {
+     "de": "die Digitalkompetenz",
+     "en": "digital competence",
+     "pos": "noun",
+     "ex": "Die Schulen sollen die Digitalkompetenz der Jugendlichen gezielt fördern.",
+     "ex_en": "Schools are meant to promote young people's digital competence in a targeted way.",
+     "plural": "die Digitalkompetenzen",
+     "use": "recognise"
+    },
+    {
+     "de": "der Sensor",
+     "en": "sensor",
+     "pos": "noun",
+     "ex": "Ein Sensor meldet sofort, wenn die Temperatur zu hoch wird.",
+     "ex_en": "A sensor reports immediately when the temperature gets too high.",
+     "plural": "die Sensoren",
+     "use": "recognise"
+    },
+    {
+     "de": "die Drohne",
+     "en": "drone",
+     "pos": "noun",
+     "ex": "Die Drohne überwacht den Zustand der Felder aus der Luft.",
+     "ex_en": "The drone monitors the condition of the fields from the air.",
+     "plural": "die Drohnen",
+     "use": "produce"
+    },
+    {
+     "de": "der Mikrochip",
+     "en": "microchip",
+     "pos": "noun",
+     "ex": "Ein Mangel an Mikrochips brachte die Autoproduktion ins Stocken.",
+     "ex_en": "A shortage of microchips caused car production to falter.",
+     "plural": "die Mikrochips",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ladestation",
+     "en": "charging point for electric vehicles or devices",
+     "pos": "noun",
+     "ex": "An der Autobahn entstehen immer mehr Ladestationen für Elektroautos.",
+     "ex_en": "More and more charging points for electric cars are being built along the motorway.",
+     "plural": "die Ladestationen",
+     "use": "produce"
+    },
+    {
+     "de": "vernetzen",
+     "en": "to connect, to link in a network",
+     "pos": "verb",
+     "ex": "Die Kliniken sollen ihre Patientendaten untereinander vernetzen.",
+     "ex_en": "The hospitals are to link their patient data with each other.",
+     "forms": "vernetzt, vernetzte, hat vernetzt",
+     "use": "produce"
+    },
+    {
+     "de": "digitalisieren",
+     "en": "to digitise",
+     "pos": "verb",
+     "ex": "Das Archiv digitalisiert derzeit seine gesamten Bestände.",
+     "ex_en": "The archive is currently digitising its entire holdings.",
+     "forms": "digitalisiert, digitalisierte, hat digitalisiert",
+     "use": "produce"
+    },
+    {
+     "de": "verknüpfen mit + Dat.",
+     "en": "to link, to combine (data, ideas)",
+     "pos": "verb",
+     "ex": "Die App verknüpft Wetterdaten mit dem Stromverbrauch.",
+     "ex_en": "The app links weather data with electricity consumption.",
+     "forms": "verknüpft, verknüpfte, hat verknüpft",
+     "use": "produce"
+    },
+    {
+     "de": "technikaffin",
+     "en": "keen on technology and comfortable using it",
+     "pos": "adj",
+     "ex": "Auch ältere Menschen sind heute oft technikaffin.",
+     "ex_en": "Older people, too, are now often comfortable with technology.",
+     "use": "recognise"
+    },
+    {
+     "de": "papierlos",
+     "en": "done without printed documents",
+     "pos": "adj",
+     "ex": "Die Verwaltung soll bis 2030 weitgehend papierlos arbeiten.",
+     "ex_en": "The administration is to work largely without printed documents by 2030.",
+     "use": "recognise"
+    },
+    {
+     "de": "cloudbasiert",
+     "en": "cloud-based",
+     "pos": "adj",
+     "ex": "Die cloudbasierte Lösung lässt sich von jedem Ort aus nutzen.",
+     "ex_en": "The cloud-based solution can be used from any location.",
+     "use": "recognise"
+    },
+    {
+     "de": "innovativ",
+     "en": "innovative",
+     "pos": "adj",
+     "ex": "Das junge Team überzeugte die Jury mit einem innovativen Konzept.",
+     "ex_en": "The young team won over the jury with an innovative concept.",
+     "use": "produce"
+    },
+    {
+     "de": "disruptiv",
+     "en": "disruptive",
+     "pos": "adj",
+     "ex": "Disruptive Technologien können ganze Branchen innerhalb weniger Jahre umkrempeln.",
+     "ex_en": "Disruptive technologies can turn whole industries upside down within a few years.",
+     "use": "recognise"
+    }
+   ]
+  }
+ ]
+}

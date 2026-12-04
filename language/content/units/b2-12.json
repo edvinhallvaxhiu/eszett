@@ -1,0 +1,1143 @@
+{
+ "id": "b2-12",
+ "level": "B2",
+ "title": "Stadt und Mobilität",
+ "title_en": "Cities and mobility",
+ "can_do": [
+  "Understand articles and reports about urban planning, the transport transition and the housing market",
+  "Work out the meaning and gender of unknown words from prefixes, suffixes and compounds",
+  "Use formal verbs with fixed prepositions, including da(r)- and wo(r)- forms, in speech and writing",
+  "Argue for or against a local planning measure at a public meeting and negotiate a compromise",
+  "Write a formal statement to a city authority about a planned change"
+ ],
+ "words": [
+  {
+   "de": "die Stadtplanung",
+   "en": "urban planning",
+   "pos": "noun",
+   "ex": "In der Stadtplanung spielt der Klimaschutz eine immer größere Rolle.",
+   "ex_en": "Climate protection plays an ever greater role in urban planning.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Mobilität",
+   "en": "mobility",
+   "pos": "noun",
+   "ex": "Mobilität darf kein Luxus sein.",
+   "ex_en": "Mobility must not be a luxury.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Verkehrswende",
+   "en": "transport transition (shift away from cars)",
+   "pos": "noun",
+   "ex": "Ohne bessere Busse und Bahnen gibt es keine Verkehrswende.",
+   "ex_en": "Without better buses and trains there will be no transport transition.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Nahverkehr",
+   "en": "local (public) transport",
+   "pos": "noun",
+   "ex": "Der öffentliche Nahverkehr soll bis 2030 ausgebaut werden.",
+   "ex_en": "Local public transport is to be expanded by 2030.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Verkehrsmittel",
+   "en": "means of transport",
+   "pos": "noun",
+   "ex": "Das Fahrrad ist in Münster das beliebteste Verkehrsmittel.",
+   "ex_en": "The bicycle is the most popular means of transport in Münster.",
+   "plural": "die Verkehrsmittel"
+  },
+  {
+   "de": "der Pendler",
+   "en": "commuter (f: die Pendlerin)",
+   "pos": "noun",
+   "ex": "Jeden Morgen fahren Tausende Pendler in die Stadt.",
+   "ex_en": "Every morning thousands of commuters travel into the city.",
+   "plural": "die Pendler"
+  },
+  {
+   "de": "der Stau",
+   "en": "traffic jam",
+   "pos": "noun",
+   "ex": "Auf der A8 gibt es jeden Freitag Stau.",
+   "ex_en": "There's a traffic jam on the A8 every Friday.",
+   "plural": "die Staus"
+  },
+  {
+   "de": "der Radweg",
+   "en": "cycle path",
+   "pos": "noun",
+   "ex": "Die Stadt baut zehn Kilometer neue Radwege.",
+   "ex_en": "The city is building ten kilometres of new cycle paths.",
+   "plural": "die Radwege"
+  },
+  {
+   "de": "das Lastenrad",
+   "en": "cargo bike",
+   "pos": "noun",
+   "ex": "Mit dem Lastenrad bringt sie die Kinder zur Kita.",
+   "ex_en": "She takes the children to nursery on the cargo bike.",
+   "plural": "die Lastenräder"
+  },
+  {
+   "de": "der E-Scooter",
+   "en": "e-scooter",
+   "pos": "noun",
+   "ex": "Überall auf den Gehwegen liegen E-Scooter herum.",
+   "ex_en": "There are e-scooters lying around on all the pavements.",
+   "plural": "die E-Scooter"
+  },
+  {
+   "de": "die Ladesäule",
+   "en": "charging station (for electric cars)",
+   "pos": "noun",
+   "ex": "In unserer Straße gibt es noch keine Ladesäule.",
+   "ex_en": "There's no charging station in our street yet.",
+   "plural": "die Ladesäulen"
+  },
+  {
+   "de": "die Fußgängerzone",
+   "en": "pedestrian zone",
+   "pos": "noun",
+   "ex": "In der Fußgängerzone sind samstags viele Menschen unterwegs.",
+   "ex_en": "There are lots of people out in the pedestrian zone on Saturdays.",
+   "plural": "die Fußgängerzonen"
+  },
+  {
+   "de": "die Innenstadt",
+   "en": "city centre, town centre",
+   "pos": "noun",
+   "ex": "Viele Innenstädte leiden unter leeren Geschäften.",
+   "ex_en": "Many town centres suffer from empty shops.",
+   "plural": "die Innenstädte"
+  },
+  {
+   "de": "der Stadtrand",
+   "en": "outskirts, edge of town",
+   "pos": "noun",
+   "ex": "Am Stadtrand sind die Mieten noch etwas günstiger.",
+   "ex_en": "On the outskirts the rents are still a bit cheaper.",
+   "plural": "die Stadtränder"
+  },
+  {
+   "de": "das Stadtviertel",
+   "en": "district, neighbourhood",
+   "pos": "noun",
+   "ex": "Das Stadtviertel hat sich in zehn Jahren völlig verändert.",
+   "ex_en": "The neighbourhood has changed completely in ten years.",
+   "plural": "die Stadtviertel"
+  },
+  {
+   "de": "die Gentrifizierung",
+   "en": "gentrification",
+   "pos": "noun",
+   "ex": "Die Gentrifizierung verdrängt alteingesessene Bewohner.",
+   "ex_en": "Gentrification is pushing out long-established residents.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Wohnungsmarkt",
+   "en": "housing market",
+   "pos": "noun",
+   "ex": "Der Wohnungsmarkt in München ist extrem angespannt.",
+   "ex_en": "The housing market in Munich is extremely tight.",
+   "plural": "die Wohnungsmärkte"
+  },
+  {
+   "de": "der Wohnraum",
+   "en": "living space, housing",
+   "pos": "noun",
+   "ex": "In den Großstädten fehlt bezahlbarer Wohnraum.",
+   "ex_en": "Affordable housing is lacking in the big cities.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Sozialwohnung",
+   "en": "social housing flat (subsidised)",
+   "pos": "noun",
+   "ex": "Jedes Jahr fallen Tausende Sozialwohnungen aus der Bindung.",
+   "ex_en": "Every year thousands of social housing flats lose their rent-controlled status.",
+   "plural": "die Sozialwohnungen"
+  },
+  {
+   "de": "der Neubau",
+   "en": "new building",
+   "pos": "noun",
+   "ex": "Die Wohnungen im Neubau sind hell, aber teuer.",
+   "ex_en": "The flats in the new building are bright but expensive.",
+   "plural": "die Neubauten"
+  },
+  {
+   "de": "die Mietpreisbremse",
+   "en": "rent cap (legal limit on rent increases)",
+   "pos": "noun",
+   "ex": "Kritiker halten die Mietpreisbremse für zu schwach.",
+   "ex_en": "Critics consider the rent cap too weak.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Grünfläche",
+   "en": "green space",
+   "pos": "noun",
+   "ex": "Mehr Grünflächen kühlen die Stadt im Sommer.",
+   "ex_en": "More green spaces cool the city in summer.",
+   "plural": "die Grünflächen"
+  },
+  {
+   "de": "die Lebensqualität",
+   "en": "quality of life",
+   "pos": "noun",
+   "ex": "Weniger Autos bedeuten mehr Lebensqualität.",
+   "ex_en": "Fewer cars mean a better quality of life.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Luftverschmutzung",
+   "en": "air pollution",
+   "pos": "noun",
+   "ex": "Die Luftverschmutzung ist an großen Kreuzungen am höchsten.",
+   "ex_en": "Air pollution is highest at big junctions.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Infrastruktur",
+   "en": "infrastructure",
+   "pos": "noun",
+   "ex": "Die Infrastruktur auf dem Land muss dringend verbessert werden.",
+   "ex_en": "Rural infrastructure urgently needs improving.",
+   "plural": "die Infrastrukturen"
+  },
+  {
+   "de": "die Anbindung",
+   "en": "connection, link (to transport)",
+   "pos": "noun",
+   "ex": "Das Viertel hat eine gute Anbindung an die S-Bahn.",
+   "ex_en": "The district has a good connection to the S-Bahn.",
+   "plural": "die Anbindungen"
+  },
+  {
+   "de": "die Umgestaltung",
+   "en": "redesign, transformation",
+   "pos": "noun",
+   "ex": "Die Umgestaltung des Marktplatzes dauert zwei Jahre.",
+   "ex_en": "The redesign of the market square will take two years.",
+   "plural": "die Umgestaltungen"
+  },
+  {
+   "de": "die Bürgerbeteiligung",
+   "en": "public participation, citizen involvement",
+   "pos": "noun",
+   "ex": "Vor dem Umbau gibt es eine Bürgerbeteiligung.",
+   "ex_en": "There will be public consultation before the redevelopment.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "pendeln",
+   "en": "to commute",
+   "pos": "verb",
+   "ex": "Er pendelt täglich von Mainz nach Frankfurt.",
+   "ex_en": "He commutes every day from Mainz to Frankfurt.",
+   "forms": "pendelt, pendelte, ist gependelt"
+  },
+  {
+   "de": "der Radschnellweg",
+   "en": "cycle superhighway",
+   "pos": "noun",
+   "ex": "Der neue Radschnellweg verbindet die Innenstadt mit den Vororten.",
+   "ex_en": "The new cycle superhighway connects the city centre with the suburbs.",
+   "plural": "die Radschnellwege"
+  },
+  {
+   "de": "ausbauen",
+   "en": "to expand, extend; separable",
+   "pos": "verb",
+   "ex": "Das Straßenbahnnetz soll ausgebaut werden.",
+   "ex_en": "The tram network is to be expanded.",
+   "forms": "baut aus, baute aus, hat ausgebaut"
+  },
+  {
+   "de": "sanieren",
+   "en": "to renovate, refurbish",
+   "pos": "verb",
+   "ex": "Nach der Sanierung ist die Miete um 30 Prozent gestiegen.",
+   "ex_en": "After the refurbishment the rent went up by 30 percent.",
+   "forms": "saniert, sanierte, hat saniert"
+  },
+  {
+   "de": "verdrängen",
+   "en": "to push out, displace",
+   "pos": "verb",
+   "ex": "Teure Cafés verdrängen die kleinen Läden.",
+   "ex_en": "Expensive cafés are pushing out the small shops.",
+   "forms": "verdrängt, verdrängte, hat verdrängt"
+  },
+  {
+   "de": "entlasten",
+   "en": "to relieve (pressure), ease",
+   "pos": "verb",
+   "ex": "Die Umgehungsstraße soll das Zentrum entlasten.",
+   "ex_en": "The bypass is meant to ease traffic in the centre.",
+   "forms": "entlastet, entlastete, hat entlastet"
+  },
+  {
+   "de": "sperren",
+   "en": "to close (off), block",
+   "pos": "verb",
+   "ex": "Die Brücke ist wegen Bauarbeiten gesperrt.",
+   "ex_en": "The bridge is closed because of construction work.",
+   "forms": "sperrt, sperrte, hat gesperrt"
+  },
+  {
+   "de": "umwandeln in + Akk.",
+   "en": "to convert into; separable",
+   "pos": "verb",
+   "ex": "Der Parkplatz wurde in einen Park umgewandelt.",
+   "ex_en": "The car park was converted into a park.",
+   "forms": "wandelt um, wandelte um, hat umgewandelt"
+  },
+  {
+   "de": "sich auswirken auf + Akk.",
+   "en": "to affect, have an effect on; separable",
+   "pos": "verb",
+   "ex": "Lärm wirkt sich negativ auf die Gesundheit aus.",
+   "ex_en": "Noise has a negative effect on health.",
+   "forms": "wirkt sich aus, wirkte sich aus, hat sich ausgewirkt"
+  },
+  {
+   "de": "beitragen zu + Dat.",
+   "en": "to contribute to; separable",
+   "pos": "verb",
+   "ex": "Jeder kann zu saubererer Luft beitragen.",
+   "ex_en": "Everyone can contribute to cleaner air.",
+   "forms": "trägt bei, trug bei, hat beigetragen"
+  },
+  {
+   "de": "der Wohnungsbau",
+   "en": "house-building, housing construction",
+   "pos": "noun",
+   "ex": "Die Stadt will den sozialen Wohnungsbau fördern.",
+   "ex_en": "The city wants to promote social housing construction.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "verfügen über + Akk.",
+   "en": "to have (at one's disposal) (formal)",
+   "pos": "verb",
+   "ex": "Die Stadt verfügt über ein dichtes Busnetz.",
+   "ex_en": "The city has a dense bus network.",
+   "forms": "verfügt, verfügte, hat verfügt"
+  },
+  {
+   "de": "leiden unter + Dat.",
+   "en": "to suffer from (a situation)",
+   "pos": "verb",
+   "ex": "Die Anwohner leiden unter dem Verkehrslärm.",
+   "ex_en": "The residents suffer from traffic noise.",
+   "forms": "leidet, litt, hat gelitten"
+  },
+  {
+   "de": "abzielen auf + Akk.",
+   "en": "to aim at; separable",
+   "pos": "verb",
+   "ex": "Die Maßnahme zielt darauf ab, den Autoverkehr zu halbieren.",
+   "ex_en": "The measure aims to halve car traffic.",
+   "forms": "zielt ab, zielte ab, hat abgezielt"
+  },
+  {
+   "de": "hinweisen auf + Akk.",
+   "en": "to point out, draw attention to; separable",
+   "pos": "verb",
+   "ex": "Die Polizei weist auf die Baustelle hin.",
+   "ex_en": "The police are drawing attention to the roadworks.",
+   "forms": "weist hin, wies hin, hat hingewiesen"
+  },
+  {
+   "de": "sich wehren gegen + Akk.",
+   "en": "to resist, fight against",
+   "pos": "verb",
+   "ex": "Die Mieter wehren sich gegen die Kündigung.",
+   "ex_en": "The tenants are fighting the notice to quit.",
+   "forms": "wehrt sich, wehrte sich, hat sich gewehrt"
+  },
+  {
+   "de": "warnen vor + Dat.",
+   "en": "to warn of/against",
+   "pos": "verb",
+   "ex": "Experten warnen vor einem Verkehrskollaps.",
+   "ex_en": "Experts warn of a traffic collapse.",
+   "forms": "warnt, warnte, hat gewarnt"
+  },
+  {
+   "de": "zählen zu + Dat.",
+   "en": "to be one of, count among",
+   "pos": "verb",
+   "ex": "Wien zählt zu den lebenswertesten Städten der Welt.",
+   "ex_en": "Vienna is one of the most liveable cities in the world.",
+   "forms": "zählt, zählte, hat gezählt"
+  },
+  {
+   "de": "sich richten nach + Dat.",
+   "en": "to depend on, be guided by",
+   "pos": "verb",
+   "ex": "Der Preis richtet sich nach der Entfernung.",
+   "ex_en": "The price depends on the distance.",
+   "forms": "richtet sich, richtete sich, hat sich gerichtet"
+  },
+  {
+   "de": "bezahlbar",
+   "en": "affordable",
+   "pos": "adj",
+   "ex": "Wir suchen eine bezahlbare Wohnung in der Nähe der Uni.",
+   "ex_en": "We're looking for an affordable flat near the university."
+  },
+  {
+   "de": "autofrei",
+   "en": "car-free",
+   "pos": "adj",
+   "ex": "Die Altstadt ist seit letztem Jahr autofrei.",
+   "ex_en": "The old town has been car-free since last year."
+  },
+  {
+   "de": "verkehrsberuhigt",
+   "en": "traffic-calmed",
+   "pos": "adj",
+   "ex": "In verkehrsberuhigten Straßen dürfen Kinder auf der Straße spielen.",
+   "ex_en": "In traffic-calmed streets children are allowed to play in the road."
+  },
+  {
+   "de": "barrierefrei",
+   "en": "accessible, step-free",
+   "pos": "adj",
+   "ex": "Alle neuen Bahnhöfe müssen barrierefrei sein.",
+   "ex_en": "All new stations must be step-free."
+  },
+  {
+   "de": "lebenswert",
+   "en": "liveable, worth living in",
+   "pos": "adj",
+   "ex": "Was macht eine Stadt lebenswert?",
+   "ex_en": "What makes a city liveable?"
+  },
+  {
+   "de": "umstritten",
+   "en": "controversial, disputed",
+   "pos": "adj",
+   "ex": "Die neue Umgehungsstraße ist sehr umstritten.",
+   "ex_en": "The new bypass is very controversial."
+  },
+  {
+   "de": "im Stau stehen",
+   "en": "to be stuck in a traffic jam",
+   "pos": "phrase",
+   "ex": "Ich stand heute Morgen eine Stunde im Stau.",
+   "ex_en": "I was stuck in traffic for an hour this morning."
+  },
+  {
+   "de": "Abhilfe schaffen",
+   "en": "to remedy the situation, to provide a remedy",
+   "pos": "phrase",
+   "ex": "Neue Buslinien sollen in den Außenbezirken Abhilfe schaffen.",
+   "ex_en": "New bus routes are meant to remedy the situation in the outer districts."
+  },
+  {
+   "de": "zur Verfügung stehen",
+   "en": "to be available",
+   "pos": "phrase",
+   "ex": "Für das Projekt stehen fünf Millionen Euro zur Verfügung.",
+   "ex_en": "Five million euros are available for the project."
+  },
+  {
+   "de": "Vorrang haben vor + Dat.",
+   "en": "to have priority over",
+   "pos": "phrase",
+   "ex": "In der Fahrradstraße haben Radfahrer Vorrang vor Autos.",
+   "ex_en": "In the cycle street cyclists have priority over cars."
+  },
+  {
+   "de": "eine Strecke zurücklegen",
+   "en": "to cover a distance",
+   "pos": "phrase",
+   "ex": "Viele Pendler legen täglich über 50 Kilometer zurück.",
+   "ex_en": "Many commuters cover more than 50 kilometres a day."
+  },
+  {
+   "de": "auf der Strecke bleiben",
+   "en": "to fall by the wayside, lose out",
+   "pos": "phrase",
+   "ex": "Bei der Planung dürfen ältere Menschen nicht auf der Strecke bleiben.",
+   "ex_en": "Older people must not lose out in the planning."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "wortbildung-praefixe-suffixe-komposita",
+   "title": "Wortbildung: Präfixe, Suffixe, Komposita",
+   "explain": "German builds new words like Lego. If you know the building blocks, you can understand (and guess the gender of) thousands of words you've never seen — a key skill for the B2 reading paper.\n\n**1. Komposita (compound nouns).** The **last** part (*Grundwort*) carries the meaning and the **gender**; the parts before it describe it.\n- *die Straße + **die Bahn*** → ***die** Straßenbahn* (tram)\n- *das Fahrrad + **die Straße*** → ***die** Fahrradstraße* (cycle street)\n- *die Wohnung + **der Markt*** → ***der** Wohnungsmarkt*\n\nOften a **linking element** (*Fugenelement*) joins the parts: ***-s-*** (always after *-ung, -heit, -keit, -schaft, -ion, -tät*: *Wohnung**s**markt, Mobilität**s**konzept*), ***-n-/-en-*** (*Straße**n**bahn*), ***-es-*** (*Bund**es**land*), or nothing (*Radweg*).\n\n**2. Suffixe** decide the word class — and for nouns, the gender:\n\n| suffix | gender / class | example |\n|---|---|---|\n| -ung, -heit, -keit, -schaft, -ität, -ion | **die** | die Umgestaltung, die Sicherheit, die Mobilität |\n| -er (person/device), -ling, -ismus | **der** | der Pendler, der Tourismus |\n| -chen, -lein, -ment, -um, -tum | **das** | das Zentrum, das Eigentum |\n| -bar (= can be …ed) | adj | bezahlbar, lösbar, erreichbar |\n| -los (= without) / -frei (= free of) | adj | arbeitslos / autofrei, barrierefrei |\n| -arm / -reich (= little / a lot of) | adj | verkehrsarm / kinderreich |\n| -lich, -ig, -isch | adj | städtisch, ruhig, ländlich |\n\nThese are strong tendencies, not laws: *-tum* and *-ment* have masculine exceptions (*der Reichtum, der Irrtum, der Moment*). Nouns in *-nis* are mostly neuter (*das Ergebnis*), a few feminine (*die Erlaubnis*).\n\n**3. Präfixe** change the meaning:\n- **un-** negates adjectives and nouns: *unzuverlässig, die Unzufriedenheit*\n- **miss-** = wrongly: *das Missverständnis, missbrauchen*\n- verb prefixes: **ent-** (removal: *entlasten* = take the load off), **ver-** (change, often negative: *verbauen, verdrängen*), **be-** (makes a verb transitive: *bewohnen, befahren*), **zer-** (to pieces: *zerstören*), **um-** (change: *umbauen, umgestalten*)\n\n**Examples**\n- *Die Mieten sind kaum noch **bezahl·bar**.* — *Rents are hardly affordable any more.*\n- *Die **Umgestalt·ung** des Platzes dauert zwei Jahre.* — *The redesign of the square takes two years.*\n- *Die Stadt plant eine **auto·frei·e** Innenstadt.* — *The city is planning a car-free centre.*\n\n**How to decode a long word:** split it from the end: *Verkehrs|beruhigungs|maßnahme* → *Maßnahme* (die) for *Beruhigung* (calming) of *Verkehr* → *traffic-calming measure*.\n\n**Pitfalls**\n1. Taking the gender from the first part: ~~das Fahrradstraße~~ → ***die** Fahrradstraße*.\n2. Forgetting the *-s-* after *-ung*: ~~Wohnungmarkt~~ → *Wohnung**s**markt*.\n3. *-los* ≠ *un-*: *arbeitslos* = without work; *-los* attaches to nouns, *un-* to adjectives.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "die Straße + die Bahn = die ___",
+     "answers": [
+      "Straßenbahn"
+     ],
+     "en": "the tram"
+    },
+    {
+     "type": "gap",
+     "prompt": "der Verkehr + das Mittel = das ___",
+     "answers": [
+      "Verkehrsmittel"
+     ],
+     "en": "means of transport"
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Mieten in der Innenstadt sind kaum noch ___. (bezahlen → Adjektiv)",
+     "answers": [
+      "bezahlbar"
+     ],
+     "en": "Rents in the centre are hardly affordable any more."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Stadt plant eine ___ Innenstadt. (ohne Autos → Adjektiv auf -frei)",
+     "answers": [
+      "autofreie"
+     ],
+     "en": "The city is planning a car-free centre."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die ___ mit dem Nahverkehr ist groß. (unzufrieden → Nomen)",
+     "answers": [
+      "Unzufriedenheit"
+     ],
+     "en": "Dissatisfaction with local transport is high."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die neue Umgehungsstraße soll die Innenstadt ___. (Last wegnehmen: ent- + Last)",
+     "answers": [
+      "entlasten"
+     ],
+     "en": "The new bypass is meant to relieve the city centre."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die ___ des Marktplatzes dauert zwei Jahre. (umgestalten → Nomen)",
+     "answers": [
+      "Umgestaltung"
+     ],
+     "en": "The redesign of the market square takes two years."
+    },
+    {
+     "type": "choice",
+     "prompt": "What is the gender of *Fahrradstraße*?",
+     "options": [
+      "der",
+      "die",
+      "das"
+     ],
+     "answer": 1,
+     "explain": "The last part decides: *die Straße* → *die Fahrradstraße*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which noun is correct?",
+     "options": [
+      "die Mobilheit",
+      "die Mobilität",
+      "die Mobilung"
+     ],
+     "answer": 1,
+     "explain": "Adjectives in *-il/-al/-ar* often form nouns in *-ität* (always feminine): *mobil → die Mobilität*."
+    },
+    {
+     "type": "choice",
+     "prompt": "*barrierefrei* means …",
+     "options": [
+      "full of barriers",
+      "free of barriers, accessible",
+      "with few barriers"
+     ],
+     "answer": 1,
+     "explain": "*-frei* = without, free of."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which compound is spelled correctly?",
+     "options": [
+      "Wohnungmarkt",
+      "Wohnungsmarkt",
+      "Wohnungenmarkt"
+     ],
+     "answer": 1,
+     "explain": "After *-ung* a compound always takes the linking *-s-*."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Das Ergebnis* — what's the gender rule for *-nis*?",
+     "options": [
+      "always masculine",
+      "mostly neuter, sometimes feminine",
+      "always feminine"
+     ],
+     "answer": 1,
+     "explain": "*-nis* nouns are mostly neuter (*das Ergebnis, das Verständnis*), a few are feminine (*die Erlaubnis*)."
+    },
+    {
+     "type": "transform",
+     "prompt": "Bilden Sie ein Kompositum mit Artikel: ein Weg für Fahrräder",
+     "answers": [
+      "der Fahrradweg",
+      "der Radweg"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Ersetzen Sie den Relativsatz durch ein Adjektiv auf -bar: Das ist ein Problem, das man lösen kann.",
+     "answers": [
+      "Das ist ein lösbares Problem."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verwenden Sie ein Adjektiv auf -los: Er hat seit einem Jahr keine Arbeit.",
+     "answers": [
+      "Er ist seit einem Jahr arbeitslos."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Local public transport is unreliable.",
+     "answers": [
+      "Der Nahverkehr ist unzuverlässig.",
+      "Der öffentliche Nahverkehr ist unzuverlässig.",
+      "Die öffentlichen Verkehrsmittel sind unzuverlässig.",
+      "Der ÖPNV ist unzuverlässig."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ein anderes Wort für Dialekt ist die ___ (der Mund + die Art).",
+     "answers": [
+      "Mundart"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Wer viel aushalten kann, ist ___ (belasten, mit -bar).",
+     "answers": [
+      "belastbar"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Bilden Sie ein Kompositum: eine Anlage für Solarstrom",
+     "answers": [
+      "die Solaranlage",
+      "Solaranlage"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Bilden Sie ein Kompositum: eine Kette von Lieferungen",
+     "answers": [
+      "die Lieferkette",
+      "Lieferkette"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Der Wohnungmarkt in Berlin ist sehr angespannt.",
+     "answers": [
+      "Der Wohnungsmarkt in Berlin ist sehr angespannt."
+     ],
+     "explain": "After *-ung* a compound always takes the linking ***-s-***: *Wohnung**s**markt*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Unsere Stadt plant eine ___ (frei von Autos) Innenstadt. Die ___ (umgestalten) des Zentrums dauert zwei Jahre und soll den Verkehr ___ (die Last wegnehmen, mit ent-). Viele Anwohner fürchten aber, dass die Mieten dann kaum noch ___ (man kann sie bezahlen) sind.",
+     "answers": [
+      "autofreie | Umgestaltung | entlasten | bezahlbar"
+     ],
+     "en": "Our city is planning a car-free centre. The redesign of the centre will take two years and is meant to relieve traffic. But many residents fear that rents will then hardly be affordable any more."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-4 sentences proposing how to improve your neighbourhood.",
+     "criteria": "Uses at least three words built with this point's patterns: a compound with the right gender and linking element, an adjective in -bar, -frei or -arm, a noun in -ung, or a verb with ent- or um-. Endings and genders must be correct. 2-4 sentences.",
+     "model": "In unserem Stadtviertel fehlt bezahlbarer Wohnraum. Die Umgestaltung der Hauptstraße könnte den Verkehr entlasten. Eine autofreie Zone und mehr Grünflächen würden die Lebensqualität deutlich verbessern."
+    }
+   ]
+  },
+  {
+   "id": "verben-feste-praepositionen-b2",
+   "title": "Verben mit festen Präpositionen (B2)",
+   "explain": "You already know everyday verbs with prepositions (*warten auf, sich freuen über, denken an*). B2 texts — reports, studies, articles about cities and politics — use a more formal set. As always, learn **verb + preposition + case** as one unit.\n\n| Verb | Präp. + Kasus | English |\n|---|---|---|\n| sich auswirken | auf + A | to affect |\n| abzielen / hinweisen | auf + A | to aim at / point out |\n| sich beziehen | auf + A | to refer to |\n| sich beschränken | auf + A | to be limited to |\n| bestehen | auf + D | to insist on |\n| bestehen | aus + D | to consist of |\n| bestehen | in + D | to lie in, consist in |\n| beitragen / führen | zu + D | to contribute to / lead to |\n| zählen | zu + D | to be one of |\n| leiden | unter + D | to suffer from (a situation) |\n| warnen | vor + D | to warn of |\n| sich richten | nach + D | to depend on, follow |\n| sich einsetzen | für + A | to campaign for |\n| sich wehren | gegen + A | to resist |\n| verfügen | über + A | to have (at one's disposal) |\n| sich bemühen | um + A | to make an effort to get |\n\n**Examples**\n- *Lärm **wirkt sich** negativ **auf** die Gesundheit **aus**.* — *Noise has a negative effect on health.*\n- *Mehr Radwege **tragen zu** besserer Luft **bei**.* — *More cycle paths contribute to better air.*\n- *Die Anwohner **leiden unter** dem Verkehrslärm.* — *The residents suffer from the traffic noise.*\n\n**With a clause: da(r)- + preposition.** When the object is a whole *dass*- or *zu*-clause, a *da(r)*-word stands in the main clause:\n- *Experten **warnen davor**, dass die Mieten weiter steigen.*\n- *Die Maßnahme **zielt darauf ab**, den Autoverkehr zu halbieren.*\n- *Hohe Mieten **führen dazu**, dass Familien wegziehen.*\nWith *führen zu, beitragen zu, abzielen auf, hinweisen auf* the *da*-word is (almost) obligatory.\n\n**Questions: wo(r)- for things, preposition + wer for people.** ***Worauf** bezieht sich die Studie?* — ***Wofür** setzt sich die Initiative ein?* — but ***Vor wem** warnt die Polizei?*\n\n**How to use them:** 1. Find the verb's preposition and case. 2. Object = noun → put it after the preposition. 3. Object = clause → *da(r)* + preposition, comma, then the clause.\n\n**Pitfalls**\n1. One verb, several prepositions: *bestehen **aus*** (consist of) ≠ *bestehen **auf*** (insist on) ≠ *bestehen **in*** (lie in).\n2. English interference: ~~leiden von~~ (*suffer from*) → *leiden **unter*** (a situation) / *an* (an illness); ~~führen in~~ → *führen **zu***.\n3. In separable verbs the prefix goes to the end, after the object: *Das **trägt** zur Lösung **bei**.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Der Lärm wirkt sich negativ ___ die Gesundheit aus.",
+     "answers": [
+      "auf"
+     ],
+     "en": "The noise has a negative effect on health."
+    },
+    {
+     "type": "gap",
+     "prompt": "Viele Anwohner leiden ___ dem Verkehrslärm.",
+     "answers": [
+      "unter"
+     ],
+     "en": "Many residents suffer from the traffic noise."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mehr Radwege tragen ___ einer besseren Luftqualität bei.",
+     "answers": [
+      "zu"
+     ],
+     "en": "More cycle paths contribute to better air quality."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Bürgerinitiative setzt sich ___ eine autofreie Innenstadt ein.",
+     "answers": [
+      "für"
+     ],
+     "en": "The citizens' group is campaigning for a car-free centre."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Stadt verfügt ___ ein gut ausgebautes Straßenbahnnetz.",
+     "answers": [
+      "über"
+     ],
+     "en": "The city has a well-developed tram network."
+    },
+    {
+     "type": "gap",
+     "prompt": "Experten warnen ___, dass die Mieten weiter steigen werden.",
+     "answers": [
+      "davor"
+     ],
+     "en": "Experts warn that rents will continue to rise."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ besteht das Problem genau? (bestehen in)",
+     "answers": [
+      "Worin"
+     ],
+     "en": "What exactly is the problem?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Anwohner wehren sich ___ den Bau der neuen Straße.",
+     "answers": [
+      "gegen"
+     ],
+     "en": "The residents are fighting the construction of the new road."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Kommission besteht ___ zwölf Mitgliedern.",
+     "options": [
+      "auf",
+      "aus",
+      "in"
+     ],
+     "answer": 1,
+     "explain": "*bestehen aus* + Dat. = to consist of."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Vermieter besteht ___ einer pünktlichen Zahlung.",
+     "options": [
+      "auf",
+      "aus",
+      "in"
+     ],
+     "answer": 0,
+     "explain": "*bestehen auf* + Dat. = to insist on."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Maßnahmen zielen ___ ab, den Verkehr zu reduzieren.",
+     "options": [
+      "darauf",
+      "dafür",
+      "daran"
+     ],
+     "answer": 0,
+     "explain": "*abzielen auf* → with a *zu*-clause: *darauf abzielen, … zu …*"
+    },
+    {
+     "type": "choice",
+     "prompt": "Leipzig zählt ___ den am schnellsten wachsenden Städten Deutschlands.",
+     "options": [
+      "zu",
+      "von",
+      "unter"
+     ],
+     "answer": 0,
+     "explain": "*zählen zu* + Dat. = to be one of."
+    },
+    {
+     "type": "transform",
+     "prompt": "Fragen Sie nach dem Präpositionalobjekt: Die Studie bezieht sich auf Daten aus 50 Städten.",
+     "answers": [
+      "Worauf bezieht sich die Studie?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit „darauf …, dass“: Die Expertin weist hin. Der Nahverkehr ist überlastet.",
+     "answers": [
+      "Die Expertin weist darauf hin, dass der Nahverkehr überlastet ist."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "richten",
+      "sich",
+      ".",
+      "Fahrpläne",
+      "Arbeitszeiten",
+      "nach",
+      "den",
+      "Pendler",
+      "Die",
+      "der"
+     ],
+     "answers": [
+      "Die Fahrpläne richten sich nach den Arbeitszeiten der Pendler.",
+      "Nach den Arbeitszeiten der Pendler richten sich die Fahrpläne."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The high rents lead to many families moving away.",
+     "answers": [
+      "Die hohen Mieten führen dazu, dass viele Familien wegziehen.",
+      "Die hohen Mieten führen dazu, dass viele Familien die Stadt verlassen.",
+      "Die hohen Mieten führen dazu, dass viele Familien fortziehen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Koalition einigt sich ___ einen Gesetzentwurf zum Klimawandel.",
+     "answers": [
+      "auf"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit „darauf …, dass“: Die Forscher weisen hin. Der Meeresspiegel steigt.",
+     "answers": [
+      "Die Forscher weisen darauf hin, dass der Meeresspiegel steigt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Energiewende hängt auch ___ der Windkraft ab.",
+     "answers": [
+      "von"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Viele Landwirte leiden ___ der Dürre.",
+     "answers": [
+      "unter"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Die Anwohner leiden von dem Verkehrslärm.",
+     "answers": [
+      "Die Anwohner leiden unter dem Verkehrslärm."
+     ],
+     "explain": "\"To suffer from\" a situation is *leiden **unter** + Dativ*. Don't translate *from* as *von*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Viele Anwohner leiden ___ dem Verkehrslärm. Experten warnen ___, dass die Mieten weiter steigen. Eine Initiative setzt sich ___ mehr Radwege ein. Die neue Maßnahme zielt ___ ab, den Autoverkehr zu halbieren. Das trägt auch ___ besserer Luft bei.",
+     "answers": [
+      "unter | davor | für | darauf | zu"
+     ],
+     "en": "Many residents suffer from the traffic noise. Experts warn that rents will keep rising. An initiative is campaigning for more cycle paths. The new measure aims to halve car traffic. That also contributes to better air."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-4 sentences on how a new tram line or traffic plan is affecting your city.",
+     "criteria": "Uses at least three verbs with fixed prepositions from this point, with the right preposition and case, at least one of them with da(r)- + a dass- or zu-clause. Separable prefixes go to the end. 2-4 sentences.",
+     "model": "Die neue Straßenbahn wirkt sich positiv auf die Luft in der Innenstadt aus. Sie trägt auch dazu bei, dass weniger Pendler mit dem Auto fahren. Viele Anwohner wehren sich aber gegen den Lärm der Baustelle."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Die Stadt von morgen: weniger Autos, mehr Leben?",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Morgens um acht in einer deutschen Großstadt: Busse stecken im Stau, Radfahrer schlängeln sich zwischen parkenden Autos hindurch, und an den Haltestellen drängen sich die Pendler.",
+    "en": "Eight in the morning in a German city: buses are stuck in traffic, cyclists weave between parked cars, and commuters crowd the stops."
+   },
+   {
+    "de": "Millionen Beschäftigte fahren jeden Tag in die Städte, viele von ihnen mit dem eigenen Auto.",
+    "en": "Millions of employees travel into the cities every day, many of them in their own car."
+   },
+   {
+    "de": "Die Frage, wie wir uns in Zukunft fortbewegen, zählt deshalb zu den wichtigsten Aufgaben der Stadtplanung.",
+    "en": "The question of how we will get around in future is therefore one of the most important tasks of urban planning."
+   },
+   {
+    "de": "Ein Konzept, das zurzeit viel diskutiert wird, ist die sogenannte 15-Minuten-Stadt.",
+    "en": "One concept that is much discussed at the moment is the so-called 15-minute city."
+   },
+   {
+    "de": "Die Idee: Alles, was man im Alltag braucht – Arbeit, Schule, Supermarkt, Arztpraxis, Park –, soll innerhalb einer Viertelstunde zu Fuß oder mit dem Rad erreichbar sein.",
+    "en": "The idea: everything you need in everyday life – work, school, supermarket, doctor's surgery, park – should be reachable within a quarter of an hour on foot or by bike."
+   },
+   {
+    "de": "Wer nicht täglich weite Strecken zurücklegen muss, braucht kein Auto, so die Überlegung.",
+    "en": "Anyone who doesn't have to cover long distances every day doesn't need a car – that's the thinking."
+   },
+   {
+    "de": "Das entlastet die Straßen und trägt zu besserer Luft bei.",
+    "en": "That relieves the roads and contributes to better air."
+   },
+   {
+    "de": "Weniger Autoverkehr bedeutet außerdem weniger Emissionen: ein Beitrag zur Klimapolitik, den viele Kommunen bisher unterschätzen.",
+    "en": "Less car traffic also means fewer emissions: a contribution to climate policy that many municipalities have underestimated so far."
+   },
+   {
+    "de": "Gleichzeitig wird öffentlicher Raum frei, der heute von parkenden Autos belegt ist.",
+    "en": "At the same time, public space that is currently taken up by parked cars is freed up."
+   },
+   {
+    "de": "Einige Städte wagen bereits mutige Schritte.",
+    "en": "Some cities are already taking bold steps."
+   },
+   {
+    "de": "In Barcelona wurden ganze Häuserblocks für den Durchgangsverkehr gesperrt; auf ehemaligen Kreuzungen stehen heute Bänke, Bäume und Spielgeräte.",
+    "en": "In Barcelona whole blocks have been closed to through traffic; on former junctions there are now benches, trees and play equipment."
+   },
+   {
+    "de": "Auch in Berlin, Hamburg und Leipzig setzen sich Bürgerinitiativen für verkehrsberuhigte Viertel und mehr Grünflächen ein.",
+    "en": "In Berlin, Hamburg and Leipzig, too, citizens' groups are campaigning for traffic-calmed neighbourhoods and more green spaces."
+   },
+   {
+    "de": "Gegen Hitze und Hochwasser helfen solche Flächen ebenfalls, ein Thema, das mit der Erderwärmung immer wichtiger wird.",
+    "en": "Such areas also help against heat and flooding, a subject that is becoming ever more important with global warming."
+   },
+   {
+    "de": "Doch der Umbau ist umstritten.",
+    "en": "But the redevelopment is controversial."
+   },
+   {
+    "de": "Geschäftsleute befürchten, dass ihre Kundschaft ausbleibt, wenn Parkplätze verschwinden.",
+    "en": "Business owners fear that their customers will stay away if parking spaces disappear."
+   },
+   {
+    "de": "Menschen, die am Stadtrand wohnen oder körperlich eingeschränkt sind, wehren sich gegen eine Politik, die ihrer Meinung nach nur auf junge, gesunde Radfahrer abzielt.",
+    "en": "People who live on the outskirts or have physical disabilities resist a policy that, in their view, is aimed only at young, healthy cyclists."
+   },
+   {
+    "de": "Und Verkehrsforscher weisen darauf hin, dass sich eine Verkehrswende ohne einen massiven Ausbau von Bus und Bahn kaum umsetzen lässt.",
+    "en": "And transport researchers point out that a transport transition can hardly be achieved without a massive expansion of buses and trains."
+   },
+   {
+    "de": "Hinzu kommt ein Problem, das auf den ersten Blick wenig mit Verkehr zu tun hat: der Wohnungsmarkt.",
+    "en": "On top of that there's a problem that at first glance has little to do with traffic: the housing market."
+   },
+   {
+    "de": "Wenn ein Viertel durch neue Radwege, Cafés und Parks attraktiver wird, steigen oft auch die Mieten.",
+    "en": "When a neighbourhood becomes more attractive thanks to new cycle paths, cafés and parks, rents often go up too."
+   },
+   {
+    "de": "Langjährige Bewohner werden verdrängt, weil sie sich ihre Wohnung nicht mehr leisten können – ein Prozess, den man Gentrifizierung nennt.",
+    "en": "Long-standing residents are pushed out because they can no longer afford their flat – a process known as gentrification."
+   },
+   {
+    "de": "„Lebenswerte Städte dürfen kein Luxus für Besserverdienende werden“, warnt die Stadtplanerin Anja Weiß.",
+    "en": "\"Liveable cities must not become a luxury for high earners,\" warns urban planner Anja Weiß."
+   },
+   {
+    "de": "Sie plädiert dafür, Verkehr und Wohnen gemeinsam zu planen: mehr Sozialwohnungen, eine wirksame Mietpreisbremse und eine gute Anbindung auch der Randbezirke an den Nahverkehr.",
+    "en": "She argues for planning transport and housing together: more social housing, an effective rent cap and good public transport links for the outer districts too."
+   },
+   {
+    "de": "Ob die Stadt der Zukunft autofrei sein wird, ist offen.",
+    "en": "Whether the city of the future will be car-free is an open question."
+   },
+   {
+    "de": "Sicher ist nur: Sie wird sich daran messen lassen müssen, ob alle Menschen in ihr gut leben können – nicht nur diejenigen, die es sich leisten können.",
+    "en": "Only one thing is certain: it will have to be judged by whether everyone can live well in it – not just those who can afford it."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was ist die Grundidee der 15-Minuten-Stadt?",
+    "options": [
+     "Jeder soll in 15 Minuten mit dem Auto zur Arbeit kommen.",
+     "Alles Wichtige soll zu Fuß oder mit dem Rad in 15 Minuten erreichbar sein.",
+     "Busse sollen alle 15 Minuten fahren."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hat Barcelona gemacht?",
+    "options": [
+     "Häuserblocks für den Durchgangsverkehr gesperrt",
+     "neue Schnellstraßen gebaut",
+     "die Parkgebühren abgeschafft"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Wovor haben Geschäftsleute Angst?",
+    "options": [
+     "vor zu vielen Radfahrern vor ihrem Laden",
+     "dass Kunden wegbleiben, wenn Parkplätze verschwinden",
+     "vor höheren Steuern"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Worauf weisen Verkehrsforscher hin?",
+    "options": [
+     "Ohne mehr Busse und Bahnen ist die Verkehrswende kaum möglich.",
+     "Radwege sind zu teuer.",
+     "Autos werden bald überflüssig."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Wenn langjährige Bewohner wegen steigender Mieten verdrängt werden, nennt man das ___.",
+    "answers": [
+     "Gentrifizierung"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Wofür plädiert Anja Weiß?",
+    "options": [
+     "Verkehr und Wohnen gemeinsam zu planen",
+     "alle Autos sofort zu verbieten",
+     "vor allem Luxuswohnungen zu bauen"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "speak": {
+  "title": "Bürgerversammlung: Autofreie Hauptstraße?",
+  "setting_en": "The city council plans to turn the main shopping street in your neighbourhood into a car-free zone for a one-year trial. At a public meeting you speak as a resident in favour of the plan. Claude plays a shop owner who is against it. Present your view, respond to his objections and try to agree on a compromise you could both propose to the council.",
+  "role": "Ralf Meier, 49, owns a bakery on the main street that his family has run for three generations. Uses formal 'Sie'. Worried and emotional at first (he fears losing customers who come by car and problems with deliveries), but reasonable if he feels taken seriously. Speaks natural B2 German with formal verb-preposition structures (sich auswirken auf, führen zu, leiden unter) and some colloquial touches.",
+  "goals": [
+   "Give two arguments for the car-free street",
+   "Show understanding for Herr Meier's worries (Ich kann Ihre Sorgen verstehen …)",
+   "Answer his worry about customers with a concrete suggestion",
+   "Answer his worry about deliveries with a concrete suggestion",
+   "Use two verbs with fixed prepositions (beitragen zu, hinweisen auf, achten auf)",
+   "Propose a compromise (e.g. a test phase, short-stay parking)",
+   "Summarise what you will propose to the council"
+  ],
+  "opener": "Also, ich sag's ganz offen: Wenn die Hauptstraße für Autos gesperrt wird, kann ich meine Bäckerei zumachen. Die Hälfte meiner Kundschaft kommt mit dem Auto, und wie soll morgens um fünf der Lieferwagen zu mir kommen? Wie stellen Sie sich das denn vor?",
+  "useful": [
+   "Ich kann Ihre Sorgen gut verstehen, aber …",
+   "Studien weisen darauf hin, dass …",
+   "Eine autofreie Straße würde dazu beitragen, dass …",
+   "Wie wäre es, wenn Lieferungen bis 10 Uhr erlaubt wären?",
+   "Man könnte doch zunächst eine Testphase vereinbaren.",
+   "Darauf sollten wir bei der Planung besonders achten.",
+   "Können wir uns darauf einigen, dass …?",
+   "Wir schlagen dem Stadtrat also vor, …"
+  ],
+  "lines": [
+   {
+    "de": "Ich kann Ihre Sorgen gut verstehen, aber eine autofreie Straße zieht auch neue Kundschaft an.",
+    "en": "I can well understand your worries, but a car-free street also brings in new customers."
+   },
+   {
+    "de": "Studien weisen darauf hin, dass der Umsatz in Fußgängerzonen eher steigt.",
+    "en": "Studies indicate that takings in pedestrian zones tend to go up.",
+    "frame": "Studien weisen darauf hin, dass …"
+   },
+   {
+    "de": "Eine autofreie Straße würde dazu beitragen, dass die Lebensqualität im Viertel steigt.",
+    "en": "A car-free street would help improve the quality of life in the neighbourhood.",
+    "frame": "Eine autofreie Straße würde dazu beitragen, dass …"
+   },
+   {
+    "de": "Wie wäre es, wenn Lieferungen bis 10 Uhr erlaubt wären?",
+    "en": "How about allowing deliveries until 10 o'clock?"
+   },
+   {
+    "de": "Man könnte doch zunächst eine Testphase vereinbaren.",
+    "en": "We could agree on a trial phase first."
+   },
+   {
+    "de": "Darauf sollten wir bei der Planung besonders achten.",
+    "en": "We should pay particular attention to that in the planning."
+   },
+   {
+    "de": "Können wir uns darauf einigen, dass Kurzzeitparkplätze in den Seitenstraßen entstehen?",
+    "en": "Can we agree that short-stay parking spaces will be created in the side streets?",
+    "frame": "Können wir uns darauf einigen, dass …?"
+   },
+   {
+    "de": "Wir schlagen dem Stadtrat also vor, die Straße zunächst für ein Jahr zu sperren.",
+    "en": "So we propose to the council that the street be closed for one year to begin with.",
+    "frame": "Wir schlagen dem Stadtrat also vor, …"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Your city plans to make the centre largely car-free and invites residents to submit written statements. Write a formal e-mail to the city's planning office. Write about 150 words.",
+  "task_de": "Ihre Stadt plant, die Innenstadt weitgehend autofrei zu machen, und bittet die Bürgerinnen und Bürger um Stellungnahmen. Schreiben Sie eine formelle E-Mail an das Stadtplanungsamt (circa 150 Wörter).",
+  "points": [
+   "Nennen Sie den Grund Ihres Schreibens.",
+   "Äußern Sie Ihre Meinung zu dem Plan und begründen Sie sie.",
+   "Beschreiben Sie, wie sich die Änderung auf Sie persönlich auswirken würde.",
+   "Machen Sie konkrete Vorschläge für die Umsetzung."
+  ],
+  "min_words": 150
+ },
+ "real": [
+  {
+   "title": "Bezahlbarer Wohnraum für alle – aber wie?",
+   "source": "DW Top-Thema mit Vokabeln",
+   "kind": "article",
+   "url": "https://learngerman.dw.com/de/bezahlbarer-wohnraum-für-alle-aber-wie/l-79474016",
+   "minutes": 20,
+   "task": "Read and listen to the article on the housing shortage in European cities. Collect 5 compound nouns (Wohnraum, Mietwucher ...) and split them into their parts. Do the exercises, including 'Wie lauten die Präpositionaladverbien?', which practises verbs with fixed prepositions."
+  },
+  {
+   "title": "Wohnen im ehemaligen Gefängnis",
+   "source": "DW Video-Thema",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/wohnen-im-ehemaligen-gefängnis/l-78510779",
+   "minutes": 18,
+   "task": "Watch the report on student rooms in a former prison in Essen. Do 'Prüf dein Textverständnis 1/2' and 'Übe den Wortschatz'. Note words built with prefixes or suffixes (ehemalig, bezahlbar, Umbau)."
+  }
+ ]
+}

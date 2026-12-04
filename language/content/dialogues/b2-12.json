@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b2-12",
+ "title": "Bürgerversammlung: Autofreie Hauptstraße?",
+ "setting_en": "The city council plans to turn the main shopping street in your neighbourhood into a car-free zone for a one-year trial. At a public meeting you speak as a resident in favour of the plan. Claude plays a shop owner who is against it. Present your view, respond to his objections and try to agree on a compromise you could both propose to the council.",
+ "role": "Ralf Meier, 49, owns a bakery on the main street that his family has run for three generations. Uses formal 'Sie'. Worried and emotional at first (he fears losing customers who come by car and problems with deliveries), but reasonable if he feels taken seriously. Speaks natural B2 German with formal verb-preposition structures (sich auswirken auf, führen zu, leiden unter) and some colloquial touches.",
+ "opener": "Also, ich sag's ganz offen: Wenn die Hauptstraße für Autos gesperrt wird, kann ich meine Bäckerei zumachen. Die Hälfte meiner Kundschaft kommt mit dem Auto, und wie soll morgens um fünf der Lieferwagen zu mir kommen? Wie stellen Sie sich das denn vor?",
+ "beats": [
+  {
+   "partner": "Says openly he'd have to close his bakery: half his customers come by car, and how would the 5 a.m. delivery van get there?",
+   "task": "Show understanding for his worries, then state your position.",
+   "guide": "I can understand your worries well, Mr Meier, but I'm still in favour of the plan.",
+   "model": "Ich kann Ihre Sorgen gut verstehen, Herr Meier, aber trotzdem bin ich für den Plan."
+  },
+  {
+   "partner": "Asks sceptically what on earth speaks in favour of it.",
+   "task": "Give two arguments for the car-free street.",
+   "guide": "Firstly, there would be less noise, and secondly, a car-free street would help improve the quality of life in the neighbourhood.",
+   "model": "Erstens gäbe es weniger Lärm, und zweitens würde eine autofreie Straße dazu beitragen, dass die Lebensqualität im Viertel steigt."
+  },
+  {
+   "partner": "Says quality of life won't pay his rent: his customers would simply drive to the supermarket on the outskirts.",
+   "task": "Counter his argument with a study, using darauf hinweisen.",
+   "guide": "That may be true for some, but studies indicate that takings in pedestrian zones tend to go up.",
+   "model": "Das mag zwar für einige gelten, aber Studien weisen darauf hin, dass der Umsatz in Fußgängerzonen eher steigt."
+  },
+  {
+   "partner": "Objects that this is true in big cities, not here, and that his older customers can't walk far.",
+   "task": "Concede the point and suggest short-stay parking nearby.",
+   "guide": "You're right, older customers mustn't lose out. How about short-stay parking spaces in the side streets?",
+   "model": "Da haben Sie recht, ältere Kunden dürfen nicht auf der Strecke bleiben. Wie wäre es mit Kurzzeitparkplätzen in den Seitenstraßen?"
+  },
+  {
+   "partner": "Admits that might help, but asks again how his supplier is supposed to get to him early in the morning.",
+   "task": "Suggest a time window for deliveries, with Wie wäre es, wenn …?",
+   "guide": "How about deliveries being allowed until 10 a.m.? Then your supplier could still get to you without any problem.",
+   "model": "Wie wäre es, wenn Lieferungen bis 10 Uhr erlaubt wären? Dann könnte Ihr Lieferant weiterhin problemlos zu Ihnen kommen."
+  },
+  {
+   "partner": "Warns that a pretty car-free street will only drive up rents and push out small shops like his.",
+   "task": "Admit the risk, but say how the planning should handle it.",
+   "guide": "That danger does exist, but we should pay particular attention to it in the planning, for example with affordable commercial rents.",
+   "model": "Diese Gefahr besteht zwar, aber darauf sollten wir bei der Planung besonders achten, zum Beispiel mit bezahlbaren Gewerbemieten."
+  },
+  {
+   "partner": "Calms down a little, but complains that nobody ever asks shopkeepers like him what they need.",
+   "task": "Ask Herr Meier what matters most to him in the implementation.",
+   "guide": "That's exactly why we're here. What matters most to you in putting the plan into practice?",
+   "model": "Genau deshalb sind wir ja hier. Worauf kommt es Ihnen bei der Umsetzung am meisten an?"
+  },
+  {
+   "partner": "Says the shops' takings must be watched closely, and if they drop, the cars have to come back.",
+   "task": "Propose regular checks on the shops during the trial.",
+   "guide": "Agreed. We could agree that during the trial the city regularly checks how the closure is affecting the shops.",
+   "model": "Einverstanden. Man könnte vereinbaren, dass die Stadt während der Testphase regelmäßig prüft, wie sich die Sperrung auf die Geschäfte auswirkt."
+  },
+  {
+   "partner": "Says he could live with that, as long as the shopkeepers have a say in the result.",
+   "task": "Secure agreement on a joint review, with darauf einigen.",
+   "guide": "Can we agree that the results are evaluated together with the shop owners after the year?",
+   "model": "Können wir uns darauf einigen, dass die Ergebnisse nach dem Jahr gemeinsam mit den Geschäftsleuten ausgewertet werden?"
+  },
+  {
+   "partner": "Agrees, offers his hand and asks what exactly they will now tell the council.",
+   "task": "Summarise the compromise you will propose to the council.",
+   "guide": "So we'll propose to the council a one-year trial, with short-stay parking, deliveries until 10 a.m. and a joint evaluation with the shop owners.",
+   "model": "Wir schlagen dem Stadtrat also eine einjährige Testphase vor, mit Kurzzeitparkplätzen, Lieferungen bis 10 Uhr und einer gemeinsamen Auswertung mit den Geschäftsleuten."
+  }
+ ]
+}

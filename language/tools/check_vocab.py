@@ -1,0 +1,517 @@
+"""Check the Vocabulary page's logic (language/app/vocab.py and its routes in deutsch.py) against a throwaway progress
+folder: reading articles and plurals from every word of the course, grading part by part, strength and its classes,
+choosing an exercise's words, and that practising changes no card and nothing of state.json.
+
+  python3 language/tools/check_vocab.py
+
+Nothing outside the temporary folder is written. Prints each failed check and exits 1 if there were any.
+"""
+
+import collections
+import hashlib
+import json
+import os
+import random
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+os.environ["DEUTSCH_MIND_WORKER"] = "0"  # no background thread
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent / "content"
+sys.path.insert(0, str(HERE.parent / "app"))
+
+import vocab as V  # noqa: E402
+from deutsch import DeutschAPI, norm_key  # noqa: E402
+
+FAILED = []
+DAY = 86400
+NOW = 1_800_000_000
+
+
+def check(ok, what):
+    print(("ok    " if ok else "FAIL  ") + what)
+    if not ok:
+        FAILED.append(what)
+
+
+class Hub:
+    def publish(self, event, data):
+        pass
+
+
+class NoSTT:
+    def status(self):
+        return {"state": "off"}
+
+    def start(self):
+        pass
+
+    def shutdown(self):
+        pass
+
+
+def every_entry():
+    for f in sorted((ROOT / "units").glob("*.json")):
+        yield from json.loads(f.read_text(encoding="utf-8")).get("words") or []
+    for f in sorted((ROOT / "wordbank").glob("*.json")):
+        for p in json.loads(f.read_text(encoding="utf-8"))["packs"]:
+            yield from p["words"]
+
+
+def check_parsing():
+    print("-- parsing every word")
+    words = list(every_entry())
+    bad, no_article, shapes, unprompted = [], [], collections.Counter(), []
+    for w in words:
+        try:
+            p = V.parse_entry(w)
+        except ValueError as e:
+            bad.append(str(e))
+            continue
+        shapes[p["shape"]] += 1
+        if p["kind"] == "noun" and p["article"] not in ("der", "die", "das"):
+            no_article.append(w["de"])
+        if p["shape"] != "word" and any(not f["noun"] for f in p["sg"] + p["pl"]):
+            bad.append(f"empty form in {w['de']!r}")
+        if not V.prompt_of(w, p):
+            unprompted.append(w["de"])
+    for b in bad:
+        print("      unparsable:", b)
+    check(not bad, f"all {len(words)} entries parse ({dict(shapes)})")
+    check(not no_article, "every noun gives an article")
+    check(not unprompted, "every word has an English prompt")
+    plural_only = [w for w in words if "(Pl.)" in w["de"] and w.get("pos") == "noun"]
+    check(plural_only and all(V.parse_entry(w)["shape"] == "pl" for w in plural_only), f"{len(plural_only)} plural-only nouns ask only the plural")
+    none = [w for w in words if w.get("pos") == "noun" and w.get("plural") in ("nur Sg.", "–") and "(Pl.)" not in w["de"]]
+    check(none and all(V.parse_entry(w)["shape"] == "sg" for w in none), f"{len(none)} nouns without a plural ask only the singular")
+    t = V.parse_entry({"de": "der Tisch", "plural": "die Tische", "pos": "noun"})
+    check(V.display({"de": "der Tisch", "plural": "die Tische", "pos": "noun"}, t) == ("der Tisch", "die Tische"), "der Tisch · die Tische")
+    check(V.display({"de": "die Lust auf + Akk.", "plural": "nur Sg.", "pos": "noun"})[1] == "no plural", "nur Sg. shows as no plural")
+    check(V.display({"de": "der Stock", "plural": "–", "pos": "noun"})[1] == "no plural", "– shows as no plural")
+    check(V.display({"de": "die Eltern (Pl.)", "plural": "–", "pos": "noun"}) == ("die Eltern", "plural only"), "die Eltern shows as plural only")
+    lab = V.parse_entry({"de": "das Labor", "plural": "die Labore (auch: die Labors)", "pos": "noun"})
+    check(lab["plural"] == ["die Labore", "die Labors"], "a plural's (auch: …) is a second accepted plural")
+    fem = V.parse_entry({"de": "der Richter / die Richterin", "plural": "die Richter", "pos": "noun"})
+    check("die Richterinnen" in fem["plural"], "a feminine plural that isn't listed is still right")
+    check(V.parse_entry({"de": "gehen", "pos": "verb"})["shape"] == "word", "a verb is one box")
+    check(V.parse_entry({"de": "die rhetorische Frage", "pos": "phrase", "plural": "die rhetorischen Fragen"})["shape"] == "both", "a noun phrase with a plural is asked as a noun")
+    swiss = {"de": "die Schweiz", "en": "Switzerland (always with the article: in der Schweiz)", "plural": "–", "pos": "noun"}
+    check(V.prompt_of(swiss) == "Switzerland", "a card's prompt drops a note that gives the German away")
+    check(V.prompt_of({"de": "der Mensch", "en": "person, human being; die Menschen = people", "plural": "die Menschen", "pos": "noun"}) == "person, human being", "…or a later part")
+    check(V.prompt_of({"de": "leihen", "en": "to lend; sich etw. leihen: to borrow", "pos": "verb"}) == "to lend", "…of any kind of word")
+    check(V.prompt_of({"de": "die Demonstration", "en": "demonstration, protest (short: die Demo)", "plural": "die Demonstrationen", "pos": "noun"}) == "demonstration, protest", "…or names a German form")
+    check(V.prompt_of({"de": "das Programm", "en": "programme, schedule; TV channel", "plural": "die Programme", "pos": "noun"}) == "programme, schedule; TV channel", "a cognate and other meanings stay")
+    leaks = [w["de"] for w in words if re.search(r"(;|\s[–—]\s).*\b(der|die|das|den|dem|des)\b", V.prompt_of(w))]
+    check(not leaks, f"no prompt shows a German article after its first part {leaks[:5]}")
+    merged = V.merge_duplicates({"de": "das Abitur", "en": "a", "plural": "–", "pos": "noun"}, [{"de": "das Abitur", "en": "b", "plural": "die Abiture", "pos": "noun"}])
+    check(merged["plural"] == "die Abiture" and merged["also"] == ["b"], "duplicates: a plural listed anywhere wins, other glosses are kept")
+
+
+def check_grading():
+    print("-- grading")
+    tisch = {"de": "der Tisch", "plural": "die Tische", "pos": "noun"}
+    apfel = {"de": "der Apfel", "plural": "die Äpfel", "pos": "noun"}
+    r = V.grade(tisch, "der Tisch", "die Tische")
+    check(r["ok"] and r["parts"] == {"word": True, "article": True, "plural": True} and not r["wrong"], "all right")
+    r = V.grade(tisch, "die Tisch", "die Tische")
+    check(not r["ok"] and r["parts"]["word"] and r["parts"]["article"] is False and r["wrong"] == ["sg"], "a wrong article alone")
+    check(any("wrong article: der Tisch" in m for m in r["messages"]), "…says right word, wrong article: der Tisch")
+    r = V.grade(tisch, "Tisch", "die Tische")
+    check(r["parts"]["article"] is False and any("no article" in m for m in r["messages"]), "a missing article")
+    r = V.grade(tisch, "der Tisch", "die Tisch")
+    check(not r["ok"] and r["parts"]["plural"] is False and r["parts"]["word"] and any(m == "Plural: die Tische" for m in r["messages"]) and r["wrong"] == ["pl"], "a wrong plural says plural: die Tische")
+    r = V.grade(tisch, "der Tisch", "Tische")
+    check(r["parts"]["plural"] is False and any("article die" in m for m in r["messages"]), "a plural without die is wrong")
+    r = V.grade(tisch, "der Tisch", "der Tische")
+    check(r["parts"]["plural"] is False, "a plural with the wrong article is wrong")
+    r = V.grade(tisch, "der Stuhl", "die Stühle")
+    check(r["parts"]["word"] is False and r["parts"]["article"] is None and r["parts"]["plural"] is False, "a wrong word: the article says nothing either way")
+    r = V.grade(apfel, "der Apfel", "die Apfel")
+    check(r["parts"]["plural"] is False and any("umlauts" in m for m in r["messages"]), "a missing umlaut in a plural is wrong, and says so")
+    r = V.grade(apfel, "der Apfel", "die Aepfel")
+    check(r["ok"] and r["notes"], "ae for ä is the umlaut, typed another way: right, with a note")
+    r = V.grade(apfel, "der apfel", "die äpfel")
+    check(r["ok"] and any("capital" in n for n in r["notes"]), "only the first letter's capital: forgiven, with a note")
+    r = V.grade(apfel, "der APFEL", "die Äpfel")
+    check(r["parts"]["word"] is False, "capitals elsewhere aren't forgiven")
+    r = V.grade(apfel, "Der Apfel", "Die Äpfel")
+    check(r["ok"] and not r["notes"], "a capital article is fine")
+    r = V.grade(tisch, "", "")
+    check(not r["ok"] and r["parts"]["word"] is False and set(r["wrong"]) == {"sg", "pl"}, "both boxes blank is wrong")
+    eltern = {"de": "die Eltern (Pl.)", "plural": "–", "pos": "noun"}
+    check(V.grade(eltern, "", "die Eltern")["ok"], "plural-only: the plural box")
+    r = V.grade(eltern, "", "der Eltern")
+    check(r["parts"]["article"] is False and r["parts"]["plural"] is None, "plural-only: the article counts, there's no separate plural")
+    stock = {"de": "der Stock", "plural": "–", "pos": "noun"}
+    r = V.grade(stock, "der Stock")
+    check(r["ok"] and r["parts"]["plural"] is None, "no plural: only the singular is asked")
+    lehrer = {"de": "der Lehrer / die Lehrerin", "plural": "die Lehrer / die Lehrerinnen", "pos": "noun"}
+    check(V.grade(lehrer, "die Lehrerin", "die Lehrerinnen")["ok"], "either half of a pair")
+    check(V.grade(lehrer, "der Lehrer / die Lehrerin", "die Lehrer")["ok"], "both halves typed")
+    r = V.grade(lehrer, "das Lehrer", "die Lehrer")
+    check(r["parts"]["article"] is False, "a pair: a wrong article")
+    check(V.grade({"de": "der Balkon", "plural": "die Balkons / die Balkone", "pos": "noun"}, "der Balkon", "die Balkone")["ok"], "either of two plurals")
+    angst = {"de": "die Angst vor + Dat.", "plural": "die Ängste", "pos": "noun"}
+    check(V.grade(angst, "die Angst", "die Ängste")["ok"] and V.grade(angst, "die Angst vor", "die Ängste")["ok"], "a fixed preposition is optional")
+    check(V.grade({"de": "die Universität (kurz: Uni)", "plural": "die Universitäten", "pos": "noun"}, "die Uni", "die Universitäten")["ok"], "a short form in a note is right")
+    gehen = {"de": "fahren", "pos": "verb", "forms": "fährt, fuhr, ist gefahren"}
+    check(V.grade(gehen, "fahren")["ok"] and V.grade(gehen, "Fahren")["ok"], "a verb, its first capital free")
+    r = V.grade({"de": "müde", "pos": "adj"}, "mude")
+    check(not r["ok"] and r["parts"]["word"] is False and r["parts"]["article"] is None, "other words: a missing umlaut is wrong")
+    check(V.grade({"de": "müde", "pos": "adj"}, "muede")["ok"], "other words: ue for ü")
+    check(V.grade({"de": "sich freuen auf + Akk.", "pos": "verb"}, "sich freuen auf")["ok"], "other words: + Akk. is optional")
+    check(V.grade({"de": "zum/zur Arzt", "pos": "phrase"}, "zur Arzt")["ok"], "other words: either of a/b")
+    for de, right, wrong in (("Bescheid geben / sagen", ["Bescheid geben", "Bescheid sagen"], ["sagen", "geben"]),
+                             ("Teilzeit / Vollzeit arbeiten", ["Teilzeit arbeiten", "Vollzeit arbeiten"], ["Teilzeit", "arbeiten"]),
+                             ("leiden an / unter + Dat.", ["leiden an", "leiden unter"], ["unter", "leiden"]),
+                             ("sich entschuldigen bei + Dat. / für + Akk.", ["sich entschuldigen bei", "sich entschuldigen für"], ["für", "bei"]),
+                             ("sich bewerben (bei + Dat. / als)", ["sich bewerben"], ["als", "bei"]),
+                             ("laut + Dat. / Gen.", ["laut"], ["Gen", "Dat"]),
+                             ("auf Kosten + Gen. / von + Dat.", ["auf Kosten", "auf Kosten von"], ["von"]),
+                             ("sodass / so dass", ["sodass", "so dass"], ["dass"]),
+                             ("an deiner / Ihrer Stelle", ["an deiner Stelle", "an Ihrer Stelle"], ["Stelle"]),
+                             ("den Höchststand / einen Tiefpunkt erreichen", ["den Höchststand erreichen", "einen Tiefpunkt erreichen"], ["erreichen"]),
+                             ("Dafür / Dagegen spricht, dass …", ["Dafür spricht, dass", "Dagegen spricht, dass …"], ["Dafür", "Dagegen"]),
+                             ("höflich / unhöflich", ["höflich", "unhöflich"], ["freundlich"]),
+                             ("jdm. Glauben schenken", ["Glauben schenken", "jdm Glauben schenken"], ["schenken"]),
+                             ("etwas in Kauf nehmen", ["in Kauf nehmen", "etwas in Kauf nehmen"], ["nehmen"]),
+                             ("sich (Dat.) etwas leisten", ["sich etwas leisten", "sich leisten"], ["leisten"]),
+                             ("mit jdm. Schluss machen", ["Schluss machen", "mit jdm. Schluss machen"], ["machen"]),
+                             ("etwas anderes", ["etwas anderes"], ["anderes"]),
+                             ("zulasten + Gen. (auch: zu Lasten)", ["zulasten", "zu Lasten"], ["Lasten"])):
+        check(all(V.grade({"de": de, "pos": "phrase"}, x)["ok"] for x in right), f"{de}: {', '.join(right)}")
+        check(not any(V.grade({"de": de, "pos": "phrase"}, x)["ok"] for x in wrong), f"{de}: not {', '.join(wrong)}")
+    verstoss = {"de": "der Verstoß (gegen + Akk.)", "plural": "die Verstöße", "pos": "noun"}
+    check(all(V.grade(verstoss, x, "die Verstöße")["ok"] for x in ("der Verstoß", "der Verstoß gegen", "der Verstoß (gegen + Akk.)")), "a preposition in a note may be typed, or the card's whole line copied")
+    r = V.grade(tisch, "ein Tisch", "die Tische")
+    check(r["parts"]["word"] and r["parts"]["article"] is False and any("no article" in m for m in r["messages"]), "ein Tisch: the right word, not the article asked for")
+    r = V.grade({"de": "die rhetorische Frage", "pos": "phrase", "plural": "die rhetorischen Fragen"}, "die Rhetorische Frage", "die rhetorischen Fragen")
+    check(r["ok"] and not any("Nouns" in n for n in r["notes"]), "a lower-case adjective typed with a capital: forgiven, and the note doesn't call it a noun")
+    for w in every_entry():  # what the page shows as right must be right, for every word
+        p = V.parse_entry(w)
+        head, plural = V.display(w, p)
+        if p["shape"] == "word":
+            bad = [a for a in V.answers_for(w["de"]) if not V.grade(w, a)["ok"]]
+        elif p["shape"] == "pl":
+            bad = [a for a in p["plural"] if not V.grade(w, "", a)["ok"]]
+        elif p["shape"] == "sg":
+            bad = [head] if not V.grade(w, head)["ok"] else []
+        else:
+            bad = [head] if not V.grade(w, head, plural)["ok"] else []
+            bad += [a for a in p["plural"] if not V.grade(w, p["singular"][0], a)["ok"]]
+            bad += [a for a in p["plural"] if V.grade(w, p["singular"][0], a.split(" ", 1)[1])["parts"]["plural"]]  # without die
+        if bad:
+            FAILED.append(f"{w['de']}: {bad}")
+            print("FAIL ", w["de"], bad)
+    check(not any(": [" in f for f in FAILED), "every word: what the page shows as right is graded right")
+    a = V.attempt_from(V.grade(tisch, "die Tisch", "die Tische"), 4.26, NOW)
+    check(a == {"t": NOW, "s": 4.3, "word": 1, "article": 0, "plural": 1} and not V.attempt_ok(a), "an attempt keeps each part")
+    # What a miss is worth: not every mistake says the same about a word.
+    meet = {"de": "die Besprechung", "plural": "die Besprechungen", "pos": "noun"}
+    cr = lambda w, sg, pl="", lv="A1": V.grade(w, sg, pl, level=lv)["credit"]
+    r = V.grade(meet, "die Besprechung", "die Bechprechungen")
+    check(not r["ok"] and r["parts"]["plural"] is False and r["wrong"] == ["pl"] and r["credit"] == {"word": 1, "article": 1, "plural": 0.75}
+          and "spelling" in r["messages"][0], "a plural misspelled in its stem: wrong, but worth most of a right one")
+    check(cr(meet, "die Besprechung", "die Bechprechungen", "B2")["plural"] == 0.5 and cr(meet, "die Besprechung", "die Bechprechungen", "C2")["plural"] == 0.3,
+          "…less so the higher the learner's level")
+    check(cr(meet, "die Besprechung", "die Besprechunge")["plural"] == 0 and cr(meet, "die Besprechung", "die Besprechung")["plural"] == 0
+          and cr(tisch, "der Tisch", "die Tischen")["plural"] == 0 and cr(apfel, "der Apfel", "die Apfel")["plural"] == 0 and cr(meet, "die Besprechung", "der Bechprechungen")["plural"] == 0,
+          "a wrong ending, a missing umlaut or another article: the plural isn't known")
+    check(cr(meet, "die Besprechung", "Besprechungen")["plural"] == V.PLURAL_ARTICLE_CREDIT, "a right plural without die: nearly there")
+    check(cr(meet, "Besprechung", "die Besprechungen") == {"word": 1, "article": V.NO_ARTICLE_CREDIT, "plural": 1}, "no article: a little better than a wrong one")
+    check(cr(meet, "der Besprechung", "die Besprechungen")["article"] == 0, "…which is a mistake in full")
+    check(cr(tisch, "der Tish", "die Tische") == {"word": 0.75, "article": 1, "plural": 1} and cr(tisch, "die Tish", "die Tische")["article"] == 0,
+          "the word misspelled: its article still judged")
+    real = lambda x: x.lower() in ("fisch", "schon", "tische")
+    check(V.grade(tisch, "der Fisch", "die Tische", real=real)["credit"]["word"] == 0 and cr(tisch, "", "die Tische")["word"] == 0
+          and V.grade({"de": "schön", "pos": "adj"}, "schon", real=real)["credit"]["word"] == 0, "another word, or none: not known")
+    check(cr({"de": "die Tür", "plural": "die Türen", "pos": "noun"}, "die Tur", "die Türen")["word"] == 0.75 and cr({"de": "müde", "pos": "adj"}, "mude")["word"] == 0.75,
+          "an umlaut left off the word itself: its spelling")
+    check(cr({"de": "die Hand", "plural": "die Hände", "pos": "noun"}, "die Hund", "die Hände")["word"] == 0, "a short word a letter off is another word")
+    check(cr({"de": "einkaufen", "pos": "verb"}, "einkafen")["word"] == 0.75 and cr({"de": "einkaufen", "pos": "verb"}, "kaufen")["word"] == 0, "other words: a slip, or not the word")
+    check(V.misspelt("Bechprechungen", "Besprechungen") and V.misspelt("Tish", "Tisch") and not V.misspelt("Tisch", "Tisch") and not V.misspelt("Apfel", "Äpfel")
+          and not V.misspelt("Hund", "Hand") and not V.misspelt("Bexxxechungen", "Besprechungen"), "misspelled: a letter off, two in a long word")
+    lehrer2 = {"de": "der Lehrer", "plural": "die Lehrer", "pos": "noun"}
+    check(cr(lehrer2, "der Lehrer", "die Lehrern")["plural"] == 0 and cr(tisch, "der Tisch", "die Tischee")["plural"] == 0, "letters added after the stem: another ending, no slip")
+    check(cr({"de": "die Adresse", "plural": "die Adressen", "pos": "noun"}, "die Adresse", "die Addressen")["plural"] == 0.75, "a slip in a stem with ss")
+    maed = {"de": "das Mädchen", "plural": "die Mädchen", "pos": "noun"}
+    check(cr(maed, "das Mädchen", "die Madchen")["plural"] == 0.75 and cr({"de": "die Mutter", "plural": "die Mütter", "pos": "noun"}, "die Mutter", "die Mutter")["plural"] == 0,
+          "an umlaut off the plural: spelling when the singular has it too, the plural not known when it's what the plural adds")
+    r = V.grade(lehrer, "die Lehreri", "die Lehrer")
+    check(r["parts"]["article"] is True and r["credit"]["word"] == 0.75, "a pair's half misspelled: judged with its own article")
+    r = V.grade({"de": "die Reise", "plural": "die Reisen", "pos": "noun"}, "der Reis", "die Reisen", real=lambda x: x == "Reis")
+    check(r["parts"]["article"] is None and r["credit"]["word"] == 0 and r["wrong"] == ["sg"], "another word's article says nothing of this one")
+    r = V.grade(meet, "der Besprechnug", "die Besprechungen")
+    check(r["credit"]["word"] == 0.75 and r["credit"]["article"] == 0 and "wrong article" in r["messages"][0], "misspelled under a wrong article: both said")
+    a = V.attempt_from(V.grade(meet, "Besprechung", "die Bechprechungen"), 4, NOW)
+    check(a == {"t": NOW, "s": 4.0, "word": 1, "article": 0.25, "plural": 0.75} and not V.attempt_ok(a), "an attempt keeps what each miss was worth")
+    a = V.attempt_from(V.grade(meet, "die Besprechung", "die Besprechungen"), 4, NOW, {"word", "article"})
+    check(a == {"t": NOW, "s": 4.0, "plural": 1}, "parts filled in for them aren't kept again")
+    acc = V.accepted(tisch)
+    check(acc == {"sg": ["der Tisch"], "pl": ["die Tische"]}, "what retyping must match")
+
+
+def try_(word=1, article=1, plural=1, days=0, s=4):
+    return {"t": NOW - days * DAY, "s": s, "word": word, "article": article, "plural": plural}
+
+
+def check_strength():
+    print("-- strength")
+    val = lambda tries, card=None: V.strength(tries, card, NOW)["value"]
+    cls = lambda tries, card=None: V.classify(tries, card, val(tries, card))
+    check(val([]) is None and cls([]) == "new", "no attempts, no card: new")
+    check(cls([], {"state": "new"}) == "new", "a card still new isn't a card yet")
+    check(abs(val([try_()]) - 2 / 3) < 1e-3 and cls([try_()]) == "shaky", "one right: 2/3, shaky")
+    check(cls([try_(), try_()]) == "shaky", "two right: shaky")
+    three = [try_(), try_(), try_()]
+    check(abs(val(three) - 0.8) < 1e-3 and cls(three) == "strong", "three right: 0.8, strong")
+    check(cls([try_(plural=0)]) == "weak" and cls([try_(article=0)]) == "weak", "one wrong part makes it weak")
+    check(val([try_(plural=0)]) < val([try_()]), "a wrong plural lowers it")
+    check(cls([try_(), try_(), try_(), try_(), try_(), try_(), try_(word=0)]) != "strong", "the last answer wrong: not strong")
+    slow = [try_(s=20), try_(s=20), try_(s=20)]
+    check(val(slow) < val(three) and cls(slow) == "shaky", "slow right answers count 3/4")
+    check(abs(V.part_evidence([try_(days=21)], "word", NOW)[0] - 0.5) < 1e-6, "an attempt's weight halves in 21 days")
+    check(abs(V.part_evidence([try_(word=0, days=42)], "word", NOW)[1] - 0.25) < 1e-6, "…and again in 42")
+    check(val([try_(plural=0, days=120)]) > val([try_(plural=0)]), "an old mistake weighs less than a fresh one")
+    check(cls([try_(days=150), try_(days=150), try_(days=150)]) == "shaky", "right answers fade, but only a mistake makes a word weak")
+    check(cls([try_(days=40)]) == "shaky" and val([try_(days=400)]) == V.WEAK_BELOW, "…even one right answer long ago stays at the bottom of shaky")
+    check(cls([try_(plural=0, days=400)]) == "weak", "a mistake never put right stays weak, however old")
+    order = [val([try_(word=0)]), val([try_(article=0)]), val([try_(plural=0)]), val([try_(article=V.NO_ARTICLE_CREDIT)]), val([try_(word=0.75)]), val([try_()])]
+    check(order == sorted(order) and len(set(order)) == 6, "one miss, from worst: the word, its article, its plural, no article, a spelling slip")
+    check(cls([try_(word=0.75)]) == "shaky" and cls([try_(word=0.5)]) == "weak", "a spelling slip: shaky for a beginner, weak from B2")
+    check(cls([try_(plural=0.75)] * 6) == "shaky" and cls([try_(plural=0.3)] * 6) == "weak", "a word always misspelled never gets strong")
+    check(cls([try_(word=0.75), try_(), try_(), try_()]) == "strong" and cls([try_(word=0), try_(), try_(), try_()]) == "shaky", "a slip is put right sooner than a word not known")
+    check(cls([{"t": NOW, "s": 4, "word": 0.75}]) == "shaky" and cls([try_(word=0.75, days=60)]) == "shaky" and cls([{"t": NOW, "s": 4, "word": 0.5}]) == "weak",
+          "a slip a beginner may make never makes a word weak, alone or with time")
+    rep = lambda first, again, n: [x for _ in range(n) for x in (first, again)]
+    check(cls(rep(try_(plural=0.75), {"t": NOW, "s": 4, "plural": 1}, 4)) == "shaky" and cls(rep(try_(word=0.75), {"t": NOW, "s": 4, "word": 1, "article": 1}, 4)) == "shaky",
+          "right only on the repeat, with the rest filled in: never strong")
+    check(cls(rep(try_(plural=0), {"t": NOW, "s": 4, "plural": 1}, 5)) == "weak", "a plural never known the first time stays weak")
+    many = [try_(days=10)] * 8 + [try_(plural=0, days=10)]
+    one_slip = val(many)
+    check(cls(many) != "weak" and one_slip < val([try_(days=10)] * 9), "one slip among many: not weak, a little lower")
+    noart = {"t": NOW, "s": 3, "word": 1}  # a non-noun: only the word part is asked
+    check(set(V.strength([noart], None, NOW)["parts"]) == {"word"}, "parts not asked don't count")
+    clean = {"state": "review", "reps": 5, "lapses": 0, "last": NOW - DAY}
+    check(cls([], clean) == "shaky", "a card that never lapsed: shaky, not weak, not new")
+    check(cls([], {"state": "learning", "reps": 1, "lapses": 0, "last": NOW}) == "shaky", "…even with one review")
+    forgot = {"state": "review", "reps": 8, "lapses": 4, "last": NOW - DAY}
+    check(cls([], forgot) == "weak", "a card keeps lapsing: weak before any practice here")
+    check(val([], forgot) < val([], clean), "lapses lower it")
+    check(cls([try_()] * 20, clean) == "strong", "practice can make a word in Review strong")
+    check(val([], {"state": "review", "reps": 1000, "lapses": 0, "last": NOW}) < V.STRONG_FROM, "Review alone can't make a word strong")
+    check(val([], {"state": "review", "reps": 4, "lapses": 1, "last": NOW - 400 * DAY}) > V.WEAK_BELOW, "a lapse long ago fades")
+
+
+def rows():
+    out = []
+    def add(n, cls, value, **kw):
+        for i in range(n):
+            out.append({"key": f"{cls}{i}", "cls": cls, "value": value + i / 1000 if value is not None else None,
+                        "attempts": 0 if cls == "new" else 3, "in_review": False, "right_at": None, **kw})
+    add(100, "weak", 0.3)
+    add(100, "shaky", 0.7)
+    add(100, "new", None)
+    add(100, "strong", 0.9)
+    return out
+
+
+def check_choosing():
+    print("-- choosing words")
+    rng = random.Random(1)
+    r = rows()
+    weak = V.choose(r, "weak", 10, NOW, rng)
+    check(len(weak) == 10 and set(weak) == {f"weak{i}" for i in range(10)}, "Weak takes the lowest strength")
+    check(weak != sorted(weak, key=lambda k: int(k[4:])), "…in random order")
+    r2 = rows()
+    for x in r2[:5]:
+        x["right_at"] = NOW - 3600
+    picked = set(V.choose(r2, "weak", 10, NOW, rng))
+    check(not picked & {f"weak{i}" for i in range(5)}, "Weak skips what was right within the day")
+    check(len(V.choose(r2[:8], "weak", 8, NOW, rng)) == 8, "…unless there aren't enough")
+    r3 = rows()
+    for x in r3[:5]:
+        x["right_at"] = NOW - 2 * DAY
+    check({f"weak{i}" for i in range(5)} <= set(V.choose(r3, "weak", 10, NOW, rng)), "…a right answer two days ago isn't skipped")
+    shaky = V.choose(rows(), "shaky", 10, NOW, rng)
+    check(set(shaky) == {f"shaky{i}" for i in range(10)}, "Shaky takes only shaky words, the lowest strength first")
+    check(len(V.matching(rows(), "shaky")) == 100, "…and matches every shaky word")
+    mixed = V.choose(rows(), "mixed", 20, NOW, rng)
+    c = collections.Counter(k.rstrip("0123456789") for k in mixed)
+    check(c["weak"] + c["shaky"] == 12 and c["new"] == 6 and c["strong"] == 2, f"Mixed draws 60/30/10 ({dict(c)})")
+    few = [x for x in rows() if x["cls"] != "new"]
+    check(len(V.choose(few, "mixed", 20, NOW, rng)) == 20, "Mixed: a shortfall is filled from the rest")
+    small = rows()[:3]
+    check(len(V.choose(small, "weak", 50, NOW, rng)) == 3, "fewer than asked: what there is")
+    review = rows()
+    review[250]["in_review"] = True
+    check(V.choose(review, "review", 5, NOW, rng) == ["new50"], "Already in Review")
+    check(all(k.startswith("new") for k in V.choose(rows(), "new", 30, NOW, rng)), "Not practised yet")
+    check(len(set(V.choose(rows(), "all", 400, NOW, rng))) == 400, "All, without repeats")
+
+
+def snapshot(prog):
+    st = json.loads((prog / "state.json").read_text(encoding="utf-8"))
+    return (hashlib.sha256((prog / "cards.json").read_bytes()).hexdigest(), hashlib.sha256((prog / "state.json").read_bytes()).hexdigest(),
+            json.dumps(st.get("mistakes"), sort_keys=True), json.dumps(st.get("evidence"), sort_keys=True))
+
+
+def check_routes():
+    print("-- the routes, and practice staying apart from Review")
+    tmp = Path(tempfile.mkdtemp(prefix="check-vocab-"))
+    try:
+        prog = tmp / "progress"
+        prog.mkdir()
+        cards = {"w:der tisch": {"id": "w:der tisch", "kind": "word", "de": "der Tisch", "en": "table", "state": "review", "s": 3, "d": 5,
+                                 "due": NOW, "last": time.time() - DAY, "reps": 9, "lapses": 4}}
+        (prog / "cards.json").write_text(json.dumps(cards), encoding="utf-8")
+        (prog / "state.json").write_text(json.dumps({"mistakes": {"x": {"n": 1}}, "evidence": [{"skill": "wortschatz", "band": 1.5}]}), encoding="utf-8")
+        de = DeutschAPI(ROOT, Hub(), prog=prog, stt=NoSTT(), profile={"id": "t", "name": "T"})
+        t0 = time.time()
+        status, d = de.get("vocab", {})
+        took = time.time() - t0
+        keys = [w["k"] for w in d["words"]]
+        check(status == 200 and len(keys) == len(set(keys)) == len({norm_key(w["de"]) for w in every_entry()}), f"one entry per word ({len(keys)}, built in {took:.2f}s)")
+        tisch = next(w for w in d["words"] if w["k"] == "der tisch")
+        check(tisch["h"] == "der Tisch" and tisch["p"] == "die Tische" and tisch["sh"] == "both", "the list has der Tisch · die Tische")
+        check(d["stats"]["der tisch"]["cls"] == "weak", "a word Review keeps losing shows as weak")
+        check(de.get("vocab", {"since": d["stamp"]})[1].get("words") is None, "the words aren't sent again when the page has them")
+        levels = {w["k"]: w["lv"] for w in d["words"]}
+        found = collections.defaultdict(set)
+        for f in sorted((ROOT / "units").glob("*.json")):
+            u = json.loads(f.read_text(encoding="utf-8"))
+            for w in u.get("words") or []:
+                found[norm_key(w["de"])].add(u["level"])
+        for f in sorted((ROOT / "wordbank").glob("*.json")):
+            b = json.loads(f.read_text(encoding="utf-8"))
+            for p in b["packs"]:
+                for w in p["words"]:
+                    found[norm_key(w["de"])].add(b["level"])
+        check(all(levels[k] == min(v, key=("A1", "A2", "B1", "B2", "C1").index) for k, v in found.items()), "each at the lowest level that lists it")
+        before = snapshot(prog)
+        log_before = (prog / "log.jsonl").read_bytes() if (prog / "log.jsonl").exists() else b""
+        # The Learner Mind's own files, by content (its Markdown pages are rendered from them on a 2 s timer, whenever
+        # that fires: their mtimes would make this depend on how long the steps above took)
+        mind_store = lambda: {n: (prog / "mind" / n).read_bytes() if (prog / "mind" / n).exists() else None
+                              for n in ("mind.json", "queue.json", "inbox.jsonl", "history.jsonl")}
+        mind_before = mind_store()
+        s, r = de.post("vocab/answer", {"key": "der tisch", "singular": "die Tisch", "plural": "die Tische", "seconds": 3})
+        check(s == 200 and r["parts"]["article"] is False and r["cls"] == "weak", "an answer is graded and kept")
+        for _ in range(25):
+            de.post("vocab/answer", {"key": "gehen", "singular": "gehen", "seconds": 3})
+        stored = json.loads((prog / "vocab.json").read_text(encoding="utf-8"))["words"]
+        check(stored["der tisch"][0]["article"] == 0 and stored["der tisch"][0]["word"] == 1, "vocab.json keeps the parts")
+        check(len(stored["gehen"]) == V.MAX_ATTEMPTS, "the last 20 attempts")
+        n = len(stored["der tisch"])
+        s, r = de.post("vocab/answer", {"key": "der tisch", "singular": "der Tisch", "plural": "die Tische", "seconds": 3, "given": ["pl"]})
+        last = json.loads((prog / "vocab.json").read_text(encoding="utf-8"))["words"]["der tisch"]
+        check(r["ok"] and len(last) == n + 1 and "plural" not in last[-1] and last[-1]["word"] == 1, "a box filled in from the last round isn't counted again")
+        s, r = de.post("vocab/answer", {"key": "der tisch", "singular": "der Tisch", "plural": "die Tisch", "seconds": 3, "given": ["pl", "sg"]})
+        last = json.loads((prog / "vocab.json").read_text(encoding="utf-8"))["words"]["der tisch"]
+        check(len(last) == n + 2 and last[-1].get("plural") == 0 and "word" not in last[-1], "…unless it's wrong after all")
+        s, r = de.post("vocab/answer", {"key": "der tisch", "singular": "der Tisch", "plural": "die Tische", "seconds": 3, "given": ["pl", "sg"]})
+        check(r["ok"] and len(json.loads((prog / "vocab.json").read_text(encoding="utf-8"))["words"]["der tisch"]) == n + 2, "…and nothing is kept when nothing was asked")
+        n = len(json.loads((prog / "vocab.json").read_text(encoding="utf-8"))["words"]["gehen"])
+        s, r = de.post("vocab/answer", {"key": "gehen", "singular": "laufen", "seconds": 3, "given": ["pl", ["x"]]})
+        last = json.loads((prog / "vocab.json").read_text(encoding="utf-8"))["words"]["gehen"]
+        check(not r["ok"] and last[-1]["word"] == 0, "a box the card doesn't have can't hide a mistake")
+        s, r = de.post("vocab/answer", {"key": "der pass", "singular": "der Reisepass", "plural": "die Pässe", "seconds": 3, "given": ["sg"]})
+        check("also" not in r, "a box filled in for them isn't taken for another word typed")
+        s, r = de.post("vocab/answer", {"key": "der tisch", "singular": "der Tish", "plural": "die Tische", "seconds": 3})
+        check(r["credit"]["word"] == V.SPELLING_CREDIT[de.learner_level(de.state())[0]], "a spelling slip costs by the learner's level")
+        after = snapshot(prog)
+        check(before[0] == after[0], "cards.json: unchanged")
+        check(before[1] == after[1], "state.json: unchanged")
+        check(before[2] == after[2] and before[3] == after[3], "mistakes and evidence: unchanged")
+        log_after = (prog / "log.jsonl").read_bytes() if (prog / "log.jsonl").exists() else b""
+        check(log_before == log_after, "no activity logged")
+        mind_after = mind_store()
+        check(mind_before == mind_after, "the Learner Mind: untouched")
+        kept = (prog / "vocab.json").read_bytes()
+        s, r = de.post("vocab/answer", {"key": "der pass", "singular": "der Reisepass", "plural": "die Reisepässe", "seconds": 3})
+        check(s == 200 and r.get("also") == "der Reisepass" and "parts" not in r, "another word for the same English: asked again, not marked wrong")
+        check((prog / "vocab.json").read_bytes() == kept, "…and nothing kept")
+        check(r.get("starts") == "P", "…with the letter this card's word starts with")
+        s, r = de.post("vocab/answer", {"key": "der pass", "singular": "", "plural": "die Reisepässe", "seconds": 3})
+        check(s == 200 and r.get("also") == "der Reisepass", "…the plural alone counts too")
+        s, r = de.post("vocab/answer", {"key": "der pass", "singular": "der Reisepas", "plural": "", "seconds": 3})
+        check(s == 200 and r.get("also") == "der Reisepass", "…and a one-letter slip on it")
+        check((prog / "vocab.json").read_bytes() == kept, "…still nothing kept")
+        check(V.near("die Berüfe", {"de": "der Beruf", "en": "job", "plural": "die Berufe"}) and not V.near("Haus", {"de": "das Maus", "en": "x", "plural": "die Mäuse"}),
+              "a slip: one letter off, and only for words of 5 letters or more")
+        s, r = de.post("vocab/answer", {"key": "der pass", "singular": "der Tisch", "plural": "die Tische", "seconds": 3})
+        check(s == 200 and r["ok"] is False and "also" not in r, "a word that means something else is simply wrong")
+        s, ex = de.get("vocab/exercise", {"levels": "A1", "amount": "10", "which": "mixed", "kind": "noun"})
+        check(s == 200 and len(ex["keys"]) == 10, "an exercise of 10")
+        kinds = {w["k"]: w for w in d["words"]}
+        check(all(kinds[k]["lv"] == "A1" and kinds[k]["kd"] == "noun" for k in ex["keys"]), "…of the levels and kind asked")
+        listed = {f.stem: {norm_key(w["de"]) for w in json.loads(f.read_text(encoding="utf-8")).get("words") or []} for f in (ROOT / "units").glob("*.json")}
+        check(all(set(w["un"]) == {u for u, ws in listed.items() if w["k"] in ws} for w in d["words"]), "each word knows every unit that lists it")
+        s, ex = de.get("vocab/exercise", {"units": "b1-01", "amount": "500", "which": "all"})
+        check(set(ex["keys"]) == listed["b1-01"], f"a unit's exercise is its whole list ({len(ex['keys'])} words), those met earlier too")
+        s, ex = de.get("vocab/exercise", {"units": "a1-01,c1-01", "levels": "B2", "amount": "500", "which": "all"})
+        check(set(ex["keys"]) == listed["a1-01"] | listed["c1-01"], "several units together, and units win over levels")
+        s, ex = de.get("vocab/exercise", {"units": "kein-solches", "amount": "10"})
+        check(ex["keys"] == [], "a unit that doesn't exist gives nothing, not everything")
+        s, weak = de.get("vocab/exercise", {"levels": "A1,A2,B1,B2,C1", "amount": "20", "which": "weak"})
+        check("der tisch" in weak["keys"] and weak["matched"] == len(weak["keys"]) < 20, "Practise my weak words finds it, and takes what there is")
+        try:
+            de.post("vocab/answer", {"key": "kein solches wort", "singular": "x"})
+            check(False, "an unknown word is refused")
+        except LookupError:
+            check(True, "an unknown word is refused")
+        check(before[0] == snapshot(prog)[0], "cards.json: still unchanged")
+        de.shutdown(stt=False)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+SLIPS = [  # (given, key, passes, warns)
+    ("Ich glaube dass er kommt", "Ich glaube, dass er kommt.", True, "punctuation"),
+    ("ich glaube dass er in berlin wohnt", "Ich glaube, dass er in Berlin wohnt.", True, "capitals and punctuation"),
+    ("Wie geht es dir", "Wie geht es dir?", True, "punctuation"),
+    ("Er wohnt in berlin.", "Er wohnt in Berlin.", True, "capitals"),
+    ("ich wohne hier.", "Ich wohne hier.", True, "Mind the capitals"),
+    ("Die Arbeit", "die Arbeit", True, ""),
+    ("tisch", "Tisch", True, "Mind the capitals"),
+    ("Ich wohne hier.", "Ich wohne hier.", True, ""),
+    ("die strasse ist lang", "Die Straße ist lang.", True, "Spelled with umlauts/ß · mind the capitals and punctuation"),
+    ("Ich wohne dort", "Ich wohne hier.", False, ""),
+]
+
+
+def check_slips():
+    """Capitals and punctuation pass with a warning, in vocab.py and in common.js alike; a different word still fails."""
+    for given, key, passes, warns in SLIPS:
+        r = V.check_answer(given, [key])
+        check(r["ok"] == passes and (warns in r["note"] if warns else not r["note"]), f"vocab.py: {given!r} for {key!r} ({r})")
+        if warns and "umlauts" not in warns:
+            check(r.get("slip") is True, f"vocab.py: {given!r} is only a slip")
+    node = shutil.which("node")
+    if not node:
+        print("skip  common.js's check needs node")
+        return
+    js = (HERE.parent / "static" / "js" / "common.js").read_text(encoding="utf-8")
+    code = "const esc = (s) => String(s);\n" + js[js.index("const QUOTES ="):js.index("/** A word-by-word comparison")].replace("export function", "function")
+    test = code + f"\nconsole.log(JSON.stringify({json.dumps([[g, k] for g, k, *_ in SLIPS])}.map(([g, k]) => check(g, [k]))));"
+    done = subprocess.run([node, "-e", test], capture_output=True, text=True)
+    rows = json.loads(done.stdout) if done.returncode == 0 else []
+    check(len(rows) == len(SLIPS), f"common.js's check runs ({done.stderr.strip()[:200]})")
+    for (given, key, passes, warns), r in zip(SLIPS, rows):
+        check(r["ok"] == passes and (warns in (r.get("note") or "") if warns else not r.get("note")), f"common.js: {given!r} for {key!r} ({r})")
+
+
+if __name__ == "__main__":
+    check_parsing()
+    check_grading()
+    check_slips()
+    check_strength()
+    check_choosing()
+    check_routes()
+    print(f"\n{len(FAILED)} failed" + (":\n  " + "\n  ".join(FAILED) if FAILED else ""))
+    sys.exit(1 if FAILED else 0)

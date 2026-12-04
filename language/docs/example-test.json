@@ -1,0 +1,101 @@
+{
+  "format": "language-hub/test@1",
+  "id": "example-b1-mini",
+  "title": "Example: a mini B1 test",
+  "exam": "telc Deutsch B1",
+  "level": "B1",
+  "source": "Written for this format's documentation.",
+  "note": "A short example of every kind of part. Copy it to start your own test file.",
+  "parts": [
+    {
+      "id": "lesen",
+      "part": "lesen",
+      "title": "Leseverstehen",
+      "minutes": 10,
+      "tasks": [
+        {
+          "title": "Teil 1",
+          "instructions": "Lesen Sie die Überschriften a–d und die Texte 1–2. Finden Sie für jeden Text die passende Überschrift. Sie können jede Überschrift nur einmal benutzen.",
+          "pool": [
+            {"key": "a", "text": "Neue Radwege in der Innenstadt"},
+            {"key": "b", "text": "Bibliothek öffnet auch am Sonntag"},
+            {"key": "c", "text": "Weniger Busse in den Ferien"},
+            {"key": "d", "text": "Kochkurs für Anfänger"}
+          ],
+          "pool_once": true,
+          "questions": [
+            {
+              "n": 1,
+              "prompt": "Text 1",
+              "text": "Ab dem ersten März können Leserinnen und Leser die Stadtbibliothek auch am Sonntag zwischen 11 und 17 Uhr besuchen. Die Ausleihe funktioniert dann nur am Automaten.",
+              "answer": "b",
+              "explain": "The library opens on Sundays from 11 to 17 o'clock.",
+              "key_source": "official"
+            },
+            {
+              "n": 2,
+              "prompt": "Text 2",
+              "text": "Während der Sommerferien fahren die Linien 4 und 7 nur noch alle zwanzig Minuten. Ab September gilt wieder der normale Fahrplan.",
+              "answer": "c",
+              "explain": "Lines 4 and 7 run less often during the summer holidays.",
+              "key_source": "official"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sprachbausteine",
+      "part": "sprachbausteine",
+      "title": "Sprachbausteine",
+      "minutes": 5,
+      "tasks": [
+        {
+          "title": "Teil 1",
+          "instructions": "Lesen Sie den Text und entscheiden Sie, welches Wort in die Lücken 21–22 passt.",
+          "text": "Liebe Anna,\n\nvielen Dank für deine Einladung. Ich komme gern, **(21)** ich am Samstag erst um 18 Uhr Zeit habe. Soll ich **(22)** mitbringen?\n\nViele Grüße\nTom",
+          "questions": [
+            {"n": 21, "prompt": "Lücke 21", "options": ["obwohl", "aber", "denn"], "answer": "a", "explain": "A clause with the verb at the end (*habe*) and a contrast: *obwohl*.", "key_source": "official"},
+            {"n": 22, "prompt": "Lücke 22", "options": ["etwas", "jemand", "nichts"], "answer": "a", "explain": "He offers to bring something: *etwas mitbringen*.", "key_source": "official"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schreiben",
+      "part": "schreiben",
+      "title": "Schriftlicher Ausdruck",
+      "minutes": 30,
+      "tasks": [
+        {
+          "title": "Schriftlicher Ausdruck",
+          "instructions": "Ihre Nachbarin, Frau Lenz, hat Ihnen geschrieben. Sie fährt zwei Wochen in den Urlaub.",
+          "text": "Liebe Nachbarin, lieber Nachbar,\n\nich bin vom 3. bis 17. Juli verreist. Könnten Sie in dieser Zeit meine Blumen gießen?\n\nViele Grüße\nGabi Lenz",
+          "points": ["Ob Sie helfen können", "Wann Sie den Schlüssel abholen", "Wie oft Sie gießen", "Eine Frage zur Wohnung"],
+          "after": "Überlegen Sie sich eine passende Reihenfolge der Punkte, eine passende Anrede und einen passenden Schluss.",
+          "task_en": "Reply to your neighbour, who asks you to water her plants while she is away, covering the four points."
+        }
+      ]
+    },
+    {
+      "id": "sprechen",
+      "part": "sprechen",
+      "title": "Mündlicher Ausdruck",
+      "minutes": 15,
+      "prep_minutes": 20,
+      "tasks": [
+        {
+          "title": "Teil 1: Kontaktaufnahme",
+          "instructions": "Unterhalten Sie sich mit Ihrer Partnerin/Ihrem Partner: Name, Herkunft, Wohnort, Familie, Beruf, Sprachen, Hobbys.",
+          "minutes": 3
+        },
+        {
+          "title": "Teil 3: Gemeinsam etwas planen",
+          "instructions": "Sie möchten zusammen ein Picknick für Ihren Deutschkurs organisieren. Planen Sie, was zu tun ist und wer welche Aufgabe übernimmt.",
+          "sheet": "**Picknick**\n- Wann?\n- Wo?\n- Essen und Getränke?\n- Wer bringt was mit?",
+          "minutes": 6
+        }
+      ]
+    }
+  ]
+}

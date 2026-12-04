@@ -1,0 +1,216 @@
+{
+  "id": "telc-b1-schreiben",
+  "title": "telc B1: Schriftlicher Ausdruck",
+  "subtitle": "Letters and e-mails: openings, phrases and closings for ten kinds of task",
+  "level": "B1",
+  "pages": 2,
+  "part": "schreiben",
+  "blocks": [
+    {
+      "id": "anrede-gruss",
+      "type": "contrast",
+      "title": "Anrede und Gruß",
+      "subtitle": "Formal or informal: they must match",
+      "sides": [
+        {
+          "label": "formell (Sie)",
+          "rule": "Sie, Ihnen, Ihr always with a capital",
+          "examples": ["**Sehr geehrte** Frau Weber, / **Sehr geehrter** Herr Roth,", "**Sehr geehrte Damen und Herren**, (no name known)", "**Guten Tag**, Frau Roth, (less formal)", "**Mit freundlichen Grüßen** / **Freundliche Grüße**"]
+        },
+        {
+          "label": "informell (du, ihr)",
+          "rule": "friends, family, colleagues you say du to",
+          "examples": ["**Liebe** Anna, / **Lieber** Peter,", "**Hallo** Tom, / **Liebe Freunde**, / **Hallo zusammen**,", "**Viele Grüße** / **Liebe Grüße** / **Herzliche Grüße**", "**Bis bald!**"]
+        }
+      ],
+      "note": "After the comma of the Anrede the letter goes on in lower case: Liebe Anna, **vielen** Dank für …"
+    },
+    {
+      "id": "aufbau",
+      "type": "rules",
+      "title": "Aufbau und Tipps",
+      "subtitle": "What the examiners look for",
+      "items": [
+        "Anrede → why you write → every point of the task, a short paragraph each → a closing sentence → Gruß → name.",
+        "Length: about 70–80 words, so every point gets one or two sentences.",
+        "Write something on **all** the points the task gives, even one or two sentences each.",
+        "Use two or three Nebensätze (weil, wenn, dass, obwohl) and a connector or two (deshalb, trotzdem).",
+        "Don't start every sentence with Ich: **Leider** …, **Am Wochenende** …, **Deshalb** …",
+        "A letter has place and date at the top: [Ort], [Datum]. An e-mail has none.",
+        "Ask indirectly, it's more polite: Ich würde gern wissen, **wann** Sie **kommen**."
+      ]
+    },
+    {
+      "id": "hoeflich-fragen",
+      "type": "patterns",
+      "title": "Höflich fragen",
+      "subtitle": "Indirect questions and polite requests",
+      "units": ["a2-08"],
+      "points": ["a2-08/indirekte-fragen", "a2-08/konjunktiv2-hoefliche-bitten"],
+      "rows": [
+        {"pattern": "Ich würde gern wissen, **ob / wann / wie** … + **Verb**.", "example": "Ich würde gern wissen, **wann** der Kurs **beginnt**.", "en": "I'd like to know when the course starts."},
+        {"pattern": "Können Sie mir sagen, **ob** … + **Verb**?", "example": "Können Sie mir sagen, **ob** Sie morgen Zeit **haben**?", "en": "Can you tell me whether you have time tomorrow?"},
+        {"pattern": "Könnten Sie mir bitte mitteilen, **wie viel** … + **Verb**?", "example": "Könnten Sie mir bitte mitteilen, **wie viel** ein Zimmer **kostet**?", "en": "Could you please let me know how much a room costs?"},
+        {"pattern": "**Wäre es möglich**, … **zu** + Infinitiv?", "example": "**Wäre es möglich**, den Termin **zu verschieben**?", "en": "Would it be possible to move the appointment?"}
+      ],
+      "note": "In an indirect question the verb goes to the end. After a statement (Ich würde gern wissen, …) it ends with a full stop, not a question mark."
+    },
+    {
+      "id": "einstieg-schluss",
+      "type": "phrases",
+      "title": "Einstieg und Schluss",
+      "subtitle": "Lines that fit almost every letter",
+      "rows": [
+        {"de": "**Vielen Dank für** deine / Ihre E-Mail.", "en": "Many thanks for your e-mail."},
+        {"de": "**Ich freue mich, dass** du mir geschrieben hast.", "en": "I'm glad you wrote to me."},
+        {"de": "**Ich schreibe Ihnen, weil** …", "en": "I'm writing to you because …"},
+        {"de": "**Am besten erreichen Sie mich unter** [Telefonnummer].", "en": "The best way to reach me is on …"},
+        {"de": "**Ich freue mich auf** deine / Ihre **Antwort**.", "en": "I look forward to your reply."},
+        {"de": "**Schreib mir bald!**", "en": "Write soon!"}
+      ]
+    },
+    {
+      "id": "einladung",
+      "type": "phrases",
+      "title": "1 · Auf eine Einladung antworten",
+      "subtitle": "Replying to an invitation",
+      "rows": [
+        {"de": "**Vielen Dank für** deine / Ihre **Einladung** zu [Anlass].", "en": "Many thanks for your invitation to …"},
+        {"de": "Ich habe mich sehr **über** deine Einladung **gefreut**.", "en": "I was very pleased about your invitation."},
+        {"de": "**Ich komme gern** zu deiner / Ihrer Feier.", "en": "I'd be glad to come to your party."},
+        {"de": "**Leider muss ich** dir / Ihnen **mitteilen, dass** ich nicht kommen kann, weil …", "en": "Unfortunately I have to tell you that I can't come, because …"},
+        {"de": "**Soll ich** etwas **mitbringen**?", "en": "Shall I bring anything?"},
+        {"de": "**Ich freue mich auf** die Feier!", "en": "I'm looking forward to the party!"}
+      ]
+    },
+    {
+      "id": "absagen",
+      "type": "phrases",
+      "title": "2 · Einen Termin absagen",
+      "subtitle": "Cancelling an appointment",
+      "rows": [
+        {"de": "**Leider muss ich** unseren Termin am [Datum] **absagen**.", "en": "Unfortunately I have to cancel our appointment on …"},
+        {"de": "**Es tut mir sehr leid, aber** ich kann nicht kommen, weil …", "en": "I'm very sorry, but I can't come, because …"},
+        {"de": "**Aus gesundheitlichen Gründen** muss ich leider absagen.", "en": "I'm afraid I have to cancel for health reasons."},
+        {"de": "**Können wir einen neuen Termin vereinbaren?**", "en": "Can we arrange a new appointment?"},
+        {"de": "**Entschuldige / Entschuldigen Sie bitte** die kurzfristige Absage.", "en": "Sorry for cancelling at such short notice."},
+        {"de": "**Vielen Dank für** dein / Ihr **Verständnis**.", "en": "Thank you for your understanding."}
+      ]
+    },
+    {
+      "id": "buchen",
+      "type": "phrases",
+      "title": "3 · Eine Unterkunft buchen",
+      "subtitle": "Booking accommodation",
+      "rows": [
+        {"de": "**Ich schreibe Ihnen wegen** einer Reservierung.", "en": "I'm writing to you about a booking."},
+        {"de": "**Ich möchte gern** ein Einzelzimmer / Doppelzimmer vom [Datum] bis zum [Datum] **buchen**.", "en": "I'd like to book a single / double room from … to …"},
+        {"de": "**Haben Sie** in diesem Zeitraum **noch ein Zimmer frei**?", "en": "Do you still have a room free at that time?"},
+        {"de": "**Was kostet eine Übernachtung?**", "en": "How much is one night?"},
+        {"de": "**Ist das Frühstück im Preis inbegriffen?**", "en": "Is breakfast included in the price?"},
+        {"de": "**Vielen Dank im Voraus.**", "en": "Thank you in advance."}
+      ]
+    },
+    {
+      "id": "anmelden",
+      "type": "phrases",
+      "title": "4 · Sich für einen Kurs oder ein Praktikum anmelden",
+      "subtitle": "Applying for a course or an internship",
+      "rows": [
+        {"de": "**Ich interessiere mich für** Ihren Deutschkurs / den Praktikumsplatz.", "en": "I'm interested in your German course / the internship."},
+        {"de": "**Hiermit möchte ich mich für** den Kurs / das Praktikum **anmelden**.", "en": "I would hereby like to sign up for the course / the internship."},
+        {"de": "**Zurzeit lerne ich** Deutsch **auf dem Niveau B1**.", "en": "I'm currently learning German at B1 level."},
+        {"de": "**Könnten Sie mir bitte Informationen zu** den Kursgebühren und Kurszeiten **geben**?", "en": "Could you please give me information on the fees and times?"},
+        {"de": "**Für weitere Fragen stehe ich gern zur Verfügung.**", "en": "I'm happy to answer any further questions."},
+        {"de": "**Ich freue mich auf Ihre Rückmeldung.**", "en": "I look forward to hearing from you."}
+      ]
+    },
+    {
+      "id": "beschwerde",
+      "type": "phrases",
+      "title": "5 · Sich beschweren",
+      "subtitle": "Complaining about a product or a service",
+      "rows": [
+        {"de": "**Leider muss ich mich über** [Produkt / Service] **beschweren**.", "en": "Unfortunately I have to complain about …"},
+        {"de": "**Am** [Datum] **habe ich bei Ihnen** [Produkt] **bestellt**.", "en": "On … I ordered … from you."},
+        {"de": "**Das Problem besteht darin, dass** …", "en": "The problem is that …"},
+        {"de": "**Das Problem besteht schon seit** [drei Wochen].", "en": "The problem has existed for three weeks."},
+        {"de": "**Ich möchte Sie bitten**, das Gerät **zu ersetzen** / mir den Kaufpreis **zu erstatten**.", "en": "I'd ask you to replace the device / refund the price."},
+        {"de": "**Ich hoffe auf eine schnelle Lösung.**", "en": "I hope for a quick solution."},
+        {"de": "**Ich erwarte Ihre Antwort bis zum** [Datum].", "en": "I expect your reply by …"}
+      ]
+    },
+    {
+      "id": "danken",
+      "type": "phrases",
+      "title": "6 · Sich bedanken",
+      "subtitle": "Saying thank you",
+      "rows": [
+        {"de": "**Vielen herzlichen Dank für** [deine Hilfe / eure Gastfreundschaft].", "en": "Thank you so much for …"},
+        {"de": "**Ich möchte mich** bei dir / Ihnen **für** die Hilfe **bedanken**.", "en": "I'd like to thank you for your help."},
+        {"de": "**Es hat mir sehr gut gefallen, dass** …", "en": "I really liked it that …"},
+        {"de": "**Die Zeit bei** dir / euch **war wunderschön.**", "en": "The time at your place was wonderful."},
+        {"de": "**Nochmals vielen Dank!**", "en": "Thanks again!"},
+        {"de": "**Ich hoffe, wir sehen uns bald wieder.**", "en": "I hope we see each other again soon."}
+      ]
+    },
+    {
+      "id": "informationen",
+      "type": "phrases",
+      "title": "7 · Um Informationen bitten",
+      "subtitle": "Asking for information",
+      "rows": [
+        {"de": "**Ich hätte gern mehr Informationen zu** [Thema].", "en": "I'd like more information about …"},
+        {"de": "**Ich interessiere mich für** [Angebot].", "en": "I'm interested in …"},
+        {"de": "**Könnten Sie mir bitte mitteilen, ob / wann / wo** …?", "en": "Could you please let me know whether / when / where …?"},
+        {"de": "**Wie viel kostet** …? / **Wie sind die Öffnungszeiten?**", "en": "How much does … cost? / What are the opening hours?"},
+        {"de": "**Gibt es** auch **ermäßigte Preise** für Studierende?", "en": "Are there reduced prices for students too?"},
+        {"de": "**Vielen Dank im Voraus für die Informationen.**", "en": "Thank you in advance for the information."}
+      ]
+    },
+    {
+      "id": "empfehlen",
+      "type": "phrases",
+      "title": "8 · Etwas empfehlen",
+      "subtitle": "Recommending something",
+      "rows": [
+        {"de": "**Du hast mich nach Tipps für** [Thema] **gefragt**.", "en": "You asked me for tips on …"},
+        {"de": "**Ich kann dir** [Ort / Aktivität] **empfehlen**.", "en": "I can recommend … to you."},
+        {"de": "**Meiner Meinung nach ist** [Ort] **besonders schön**.", "en": "In my opinion … is especially nice."},
+        {"de": "**Du solltest unbedingt** [Ort] **besuchen**.", "en": "You should definitely visit …"},
+        {"de": "**Ich hoffe, meine Tipps helfen dir weiter.**", "en": "I hope my tips help you."},
+        {"de": "**Wenn du Fragen hast, melde dich einfach!** / **Viel Spaß!**", "en": "If you have any questions, just get in touch! / Have fun!"}
+      ]
+    },
+    {
+      "id": "organisieren",
+      "type": "phrases",
+      "title": "9 · Ein Treffen organisieren",
+      "subtitle": "Organising a meeting or an outing",
+      "rows": [
+        {"de": "**Ich möchte gern** [einen Ausflug] **organisieren**.", "en": "I'd like to organise …"},
+        {"de": "**Was haltet ihr davon, wenn** wir uns am [Tag] treffen?", "en": "What do you think about meeting on …?"},
+        {"de": "**Als Treffpunkt schlage ich** [Ort] **vor**.", "en": "As a meeting point I suggest …"},
+        {"de": "**Passt** euch / dir **dieser Termin**?", "en": "Does this date suit you?"},
+        {"de": "**Bitte gebt mir bis** [Tag] **Bescheid, ob** ihr Zeit habt.", "en": "Please let me know by … whether you have time."},
+        {"de": "**Ich freue mich auf eure Antwort. Bis bald!**", "en": "I look forward to your reply. See you soon!"}
+      ]
+    },
+    {
+      "id": "reagieren",
+      "type": "phrases",
+      "title": "10 · Auf eine Nachricht reagieren",
+      "subtitle": "Good news, bad news, a change of plan",
+      "rows": [
+        {"de": "**Herzlichen Glückwunsch zu** [deinem neuen Job]!", "en": "Congratulations on your new job!"},
+        {"de": "**Das freut mich sehr für dich!**", "en": "I'm really happy for you!"},
+        {"de": "**Es tut mir sehr leid zu hören, dass** …", "en": "I'm very sorry to hear that …"},
+        {"de": "**Wenn ich irgendwie helfen kann, melde dich bitte.**", "en": "If I can help in any way, please get in touch."},
+        {"de": "**Danke für die Information über** die Änderungen.", "en": "Thanks for letting me know about the changes."},
+        {"de": "**Die neuen Pläne passen mir gut / leider nicht so gut.**", "en": "The new plans suit me well / not so well, I'm afraid."},
+        {"de": "**Wäre es möglich, stattdessen** …?", "en": "Would it be possible instead to …?"},
+        {"de": "**Ich wünsche dir viel Glück / Erfolg!** / **Alles Gute!**", "en": "I wish you lots of luck / success! / All the best!"}
+      ]
+    }
+  ]
+}

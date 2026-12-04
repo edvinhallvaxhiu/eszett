@@ -1,0 +1,278 @@
+{
+  "level": "A1",
+  "title": "A1 auf einen Blick",
+  "subtitle": "The A1 grammar of this course on one page",
+  "pages": 1,
+  "blocks": [
+    {
+      "id": "artikel",
+      "type": "table",
+      "title": "Artikel",
+      "subtitle": "the, a, not a, my",
+      "units": ["a1-03", "a1-04"],
+      "points": ["a1-04/genus-artikel", "a1-04/negation-kein-nicht-plural", "a1-03/possessivartikel-nominativ"],
+      "head": ["", "maskulin", "feminin", "neutral", "Plural"],
+      "rowhead": true,
+      "rows": [
+        ["bestimmt", "**der** Löffel", "**die** Gabel", "**das** Messer", "**die** Teller"],
+        ["unbestimmt", "**ein** Löffel", "**eine** Gabel", "**ein** Messer", "– Teller"],
+        ["negativ", "**kein** Löffel", "**keine** Gabel", "**kein** Messer", "**keine** Teller"],
+        ["possessiv", "**mein** Löffel", "**meine** Gabel", "**mein** Messer", "**meine** Teller"]
+      ],
+      "note": "mein (ich), dein (du), sein (er, es), ihr (sie), unser (wir), euer (ihr), ihr / Ihr (sie / Sie) take the endings of kein. Learn every noun with its article. Usually die: -ung, -heit, -keit and most words in -e; always das: -chen."
+    },
+    {
+      "id": "kasus",
+      "type": "table",
+      "title": "Nominativ, Akkusativ, Dativ",
+      "subtitle": "The three cases you meet at A1",
+      "units": ["a1-05", "a1-08"],
+      "points": ["a1-05/akkusativ-artikel", "a1-08/dativ-praepositionen"],
+      "head": ["", "maskulin", "feminin", "neutral", "Plural"],
+      "rowhead": true,
+      "rows": [
+        ["Nominativ (wer? was?)", "der / ein", "die / eine", "das / ein", "die / –"],
+        ["Akkusativ (wen? was?)", "**den / einen**", "die / eine", "das / ein", "die / –"],
+        ["Dativ (wem?)", "**dem / einem**", "**der / einer**", "**dem / einem**", "**den** … + **n**"]
+      ],
+      "note": "Akkusativ after haben, nehmen, kaufen, möchten, es gibt: only the masculine changes (kein-, mein- like ein: keinen, meinen). Dativ after mit, bei, von, zu (and in, an for Wo?): zu dem → zum, zu der → zur, bei dem → beim, von dem → vom, in dem → im, an dem → am."
+    },
+    {
+      "id": "pronomen",
+      "type": "table",
+      "title": "Personalpronomen",
+      "subtitle": "Personal pronouns in three cases",
+      "units": ["a1-01", "a1-09", "a1-10"],
+      "points": ["a1-01/sein-pronomen-w-fragen", "a1-09/personalpronomen-akkusativ", "a1-10/personalpronomen-dativ"],
+      "head": ["Nominativ", "Akkusativ", "Dativ"],
+      "rowhead": true,
+      "rows": [
+        ["ich", "mich", "mir"],
+        ["du", "dich", "dir"],
+        ["er", "**ihn**", "**ihm**"],
+        ["sie", "sie", "**ihr**"],
+        ["es", "es", "**ihm**"],
+        ["wir", "uns", "uns"],
+        ["ihr", "euch", "euch"],
+        ["sie / Sie", "sie / Sie", "**ihnen / Ihnen**"]
+      ],
+      "note": "Ich besuche **ihn** am Sonntag. Wie geht es **dir**? **Mir** tut der Rücken weh."
+    },
+    {
+      "id": "praesens",
+      "type": "conjugation",
+      "title": "Präsens",
+      "subtitle": "Present tense of the key verbs",
+      "units": ["a1-01", "a1-02", "a1-03", "a1-05"],
+      "points": ["a1-01/sein-pronomen-w-fragen", "a1-03/haben-praesens", "a1-02/praesens-regelmaessig", "a1-05/akkusativ-artikel"],
+      "persons": ["ich", "du", "er / sie / es", "wir", "ihr", "sie / Sie"],
+      "verbs": [
+        {"inf": "sein", "en": "to be", "forms": ["bin", "bist", "ist", "sind", "seid", "sind"]},
+        {"inf": "haben", "en": "to have", "forms": ["habe", "**hast**", "**hat**", "haben", "habt", "haben"]},
+        {"inf": "wohnen", "en": "to live", "forms": ["wohn**e**", "wohn**st**", "wohn**t**", "wohn**en**", "wohn**t**", "wohn**en**"]},
+        {"inf": "arbeiten", "en": "to work", "forms": ["arbeite", "arbeit**est**", "arbeit**et**", "arbeiten", "arbeit**et**", "arbeiten"]},
+        {"inf": "nehmen", "en": "to take", "forms": ["nehme", "**nimmst**", "**nimmt**", "nehmen", "nehmt", "nehmen"]},
+        {"inf": "fahren", "en": "to drive, go", "forms": ["fahre", "**fährst**", "**fährt**", "fahren", "fahrt", "fahren"]}
+      ],
+      "note": "Endings: -e, -st, -t, -en, -t, -en. Stems in -t/-d add -e- (du arbeitest); stems in -s/-ß/-z take only -t for du (du heißt). Vowel changes (e → i, e → ie, a → ä: du siehst) only for du and er/sie/es."
+    },
+    {
+      "id": "modalverben",
+      "type": "conjugation",
+      "title": "Modalverben",
+      "subtitle": "Modal verbs in the present",
+      "units": ["a1-05", "a1-07", "a1-09", "a1-10"],
+      "points": ["a1-07/modalverben-koennen-wollen", "a1-09/modalverben-muessen-duerfen", "a1-10/imperativ-ihr-sollen", "a1-05/moechten-mengenangaben"],
+      "persons": ["ich", "du", "er / sie / es", "wir", "ihr", "sie / Sie"],
+      "verbs": [
+        {"inf": "können", "en": "can", "forms": ["**kann**", "kannst", "**kann**", "können", "könnt", "können"]},
+        {"inf": "wollen", "en": "want to", "forms": ["**will**", "willst", "**will**", "wollen", "wollt", "wollen"]},
+        {"inf": "müssen", "en": "must, have to", "forms": ["**muss**", "musst", "**muss**", "müssen", "müsst", "müssen"]},
+        {"inf": "dürfen", "en": "may, be allowed to", "forms": ["**darf**", "darfst", "**darf**", "dürfen", "dürft", "dürfen"]},
+        {"inf": "sollen", "en": "should, be supposed to", "forms": ["**soll**", "sollst", "**soll**", "sollen", "sollt", "sollen"]},
+        {"inf": "möchten", "en": "would like to", "forms": ["**möchte**", "möchtest", "**möchte**", "möchten", "möchtet", "möchten"]}
+      ],
+      "note": "ich and er/sie/es are the same: no ending (kann, will, muss, darf, soll), but möchte ends in -e. The modal goes in position 2, the infinitive to the end: Ich **muss** heute lange **arbeiten**."
+    },
+    {
+      "id": "wortstellung",
+      "type": "positions",
+      "title": "Wortstellung",
+      "subtitle": "Where the verb goes",
+      "units": ["a1-02", "a1-06", "a1-07", "a1-08", "a1-12"],
+      "points": ["a1-02/verbposition-v2-v1", "a1-06/trennbare-verben-satzklammer", "a1-07/modalverben-koennen-wollen", "a1-12/perfekt-haben-sein", "a1-08/konnektor-aber-denn"],
+      "head": ["Position 1", "Position 2", "Mittelfeld", "Ende"],
+      "rows": [
+        {"label": "Aussage", "cells": ["Ich", "**lerne**", "jeden Abend Deutsch.", "–"]},
+        {"label": "Zeit vorn", "cells": ["Am Montag", "**fängt**", "der Kurs um neun", "**an**."]},
+        {"label": "W-Frage", "cells": ["Wann", "**stehst**", "du morgen", "**auf**?"]},
+        {"label": "Ja/Nein-Frage", "cells": ["**Kannst**", "du", "heute Abend", "**kommen**?"]},
+        {"label": "Perfekt", "cells": ["Gestern", "**haben**", "wir lange", "**gefrühstückt**."]}
+      ],
+      "note": "Statements and W-questions: verb second (V2). Yes/no questions: verb first (V1). und, aber, oder, denn and ja/nein stand outside the count: Ich bleibe zu Hause, **denn** ich **bin** müde."
+    },
+    {
+      "id": "w-fragen",
+      "type": "table",
+      "title": "W-Fragen",
+      "subtitle": "Question words",
+      "units": ["a1-01", "a1-06", "a1-11"],
+      "points": ["a1-01/sein-pronomen-w-fragen", "a1-11/welch-dies-demonstrativ"],
+      "head": ["W-Wort", "asks for", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["Wer?", "who", "**Wer** ist die Frau dort?"],
+        ["Was?", "what", "**Was** kochst du heute?"],
+        ["Wo?", "where", "**Wo** ist die Apotheke?"],
+        ["Woher?", "where from", "**Woher** kommt ihr?"],
+        ["Wann?", "when", "**Wann** beginnt der Film?"],
+        ["Wie?", "how", "**Wie** heißt deine Lehrerin?"],
+        ["Wie viel?", "how much", "**Wie viel** kostet das Brot?"],
+        ["Welch-?", "which", "**Welche** Jacke nimmst du?"]
+      ],
+      "note": "Names go with wie: **Wie** heißen Sie? / **Wie** ist Ihr Name? (rather than Was ist Ihr Name?). welch- and dies- take the endings of der, die, das: **dieser** Rock, **diese** Jacke, **dieses** Hemd (Akk. **diesen** Rock). After sein, adjectives take no ending: Die Jacke ist warm."
+    },
+    {
+      "id": "negation",
+      "type": "contrast",
+      "title": "kein oder nicht?",
+      "subtitle": "Two ways to say no",
+      "units": ["a1-04"],
+      "points": ["a1-04/negation-kein-nicht-plural"],
+      "sides": [
+        {
+          "label": "kein / keine",
+          "rule": "instead of ein/eine, or before a noun with no article",
+          "examples": ["Wir haben **kein** Auto.", "Ich trinke **keinen** Kaffee.", "Heute habe ich **keine** Zeit."]
+        },
+        {
+          "label": "nicht",
+          "rule": "everything else: verbs, adjectives, names, der/die/das, mein …",
+          "examples": ["Das Zimmer ist **nicht** groß.", "Paula kommt heute **nicht**.", "Das ist **nicht** dein Platz."]
+        }
+      ],
+      "note": "Test: could ein (or nothing) stand before the noun? Then kein."
+    },
+    {
+      "id": "plural",
+      "type": "table",
+      "title": "Plural",
+      "subtitle": "Plural endings",
+      "units": ["a1-04"],
+      "points": ["a1-04/negation-kein-nicht-plural"],
+      "head": ["Endung", "Singular", "Plural"],
+      "rowhead": true,
+      "rows": [
+        ["-e (oft mit Umlaut)", "der Tag, die Hand", "die Tag**e**, die H**ä**nd**e**"],
+        ["-(e)n", "die Blume, die Uhr", "die Blume**n**, die Uhr**en**"],
+        ["-er (Umlaut wenn möglich)", "das Kind, das Haus", "die Kind**er**, die H**ä**us**er**"],
+        ["– (manchmal mit Umlaut)", "der Lehrer, die Mutter", "die Lehrer, die M**ü**tter"],
+        ["-s", "das Auto, das Foto", "die Auto**s**, die Foto**s**"],
+        ["-nen", "die Ärztin", "die Ärztin**nen**"]
+      ],
+      "note": "In the Nominativ and Akkusativ the plural article is always die (Dativ: den). Learn the plural with the noun."
+    },
+    {
+      "id": "zeitangaben",
+      "type": "table",
+      "title": "Zeitangaben",
+      "subtitle": "Saying when: um, am, von … bis",
+      "units": ["a1-06"],
+      "points": ["a1-06/temporale-angaben-am-um-von-bis"],
+      "head": ["Wort", "used for", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["um", "clock times", "Wir essen **um** halb eins."],
+        ["am", "days, parts of the day, the weekend", "**Am** Dienstag habe ich frei."],
+        ["in der / im", "the night (other parts of the day: am); months, seasons", "**In der** Nacht ist es still. **Im** Juli ist es heiß."],
+        ["von … bis", "from … to", "Ich arbeite **von** acht **bis** vier."],
+        ["-s", "every …", "**Montags** gehe ich schwimmen."]
+      ],
+      "note": "halb neun = 8:30 (half way to nine). Viertel nach / Viertel vor = quarter past / quarter to."
+    },
+    {
+      "id": "wie-oft",
+      "type": "scale",
+      "title": "Wie oft?",
+      "subtitle": "From always to never",
+      "units": ["a1-06", "a1-07"],
+      "points": ["a1-06/temporale-angaben-am-um-von-bis", "a1-07/gern-lieber-am-liebsten"],
+      "top": "100 %",
+      "bottom": "0 %",
+      "steps": [
+        {"word": "immer", "en": "always", "example": "Ich trinke **immer** Tee zum Frühstück."},
+        {"word": "oft", "en": "often", "example": "Wir gehen **oft** ins Kino."},
+        {"word": "manchmal", "en": "sometimes", "example": "**Manchmal** koche ich für Freunde."},
+        {"word": "selten", "en": "rarely", "example": "Mein Bruder ruft **selten** an."},
+        {"word": "nie", "en": "never", "example": "Sie fährt **nie** mit dem Auto."}
+      ],
+      "note": "Liking climbs the same way: Ich spiele **gern** Karten, **lieber** Schach und **am liebsten** Tischtennis."
+    },
+    {
+      "id": "perfekt",
+      "type": "patterns",
+      "title": "Perfekt",
+      "subtitle": "Talking about the past",
+      "units": ["a1-12"],
+      "points": ["a1-12/perfekt-haben-sein"],
+      "rows": [
+        {
+          "label": "Aussage",
+          "pattern": "… **haben / sein** (Position 2) … **Partizip II** (Ende)",
+          "example": "Am Samstag **habe** ich Freunde **besucht**.",
+          "en": "On Saturday I visited friends."
+        },
+        {
+          "label": "Ja/Nein-Frage",
+          "pattern": "**haben / sein** + Subjekt … **Partizip II**?",
+          "example": "**Habt** ihr den Film schon **gesehen**?",
+          "en": "Have you already seen the film?"
+        },
+        {
+          "label": "W-Frage",
+          "pattern": "W-Wort + **haben / sein** + Subjekt … **Partizip II**?",
+          "example": "Wie lange **seid** ihr in Wien **geblieben**?",
+          "en": "How long did you stay in Vienna?"
+        }
+      ],
+      "note": "Partizip II: ge-…-t (gemacht), irregular ge-…-en (getrunken); no ge- with -ieren, be-, er-, ver- (telefoniert, besucht). separable verbs: ge- in the middle (eingekauft, aufgestanden). sein for movement from A to B, a change of state (aufstehen), bleiben, passieren."
+    },
+    {
+      "id": "zeiten",
+      "type": "timeline",
+      "title": "Vergangenheit, Gegenwart, Zukunft",
+      "subtitle": "Past, present and future at A1",
+      "units": ["a1-02", "a1-12"],
+      "points": ["a1-12/perfekt-haben-sein", "a1-12/praeteritum-sein-haben", "a1-02/praesens-regelmaessig"],
+      "steps": [
+        {
+          "label": "Vergangenheit",
+          "form": "Perfekt: **habe … gelesen**; sein und haben meist Präteritum: **war**, **hatte**",
+          "example": "Gestern **war** ich krank und **habe** den ganzen Tag **geschlafen**.",
+          "en": "Yesterday I was ill and slept all day."
+        },
+        {"label": "Gegenwart", "form": "Präsens: **lese**", "example": "Jetzt **lese** ich die Zeitung.", "en": "I'm reading the paper now."},
+        {"label": "Zukunft", "form": "Präsens + Zeitangabe", "example": "Morgen **lese** ich das Buch zu Ende.", "en": "Tomorrow I'll finish reading the book."}
+      ],
+      "note": "war: ich war, du warst, er war, wir waren, ihr wart, sie waren. hatte: hatte, hattest, hatte, hatten, hattet, hatten."
+    },
+    {
+      "id": "imperativ",
+      "type": "table",
+      "title": "Imperativ",
+      "subtitle": "Telling people what to do",
+      "units": ["a1-08", "a1-10"],
+      "points": ["a1-08/imperativ-sie-du", "a1-10/imperativ-ihr-sollen"],
+      "head": ["Infinitiv", "Sie", "du", "ihr"],
+      "rowhead": true,
+      "rows": [
+        ["kommen", "Kommen Sie!", "**Komm**!", "**Kommt**!"],
+        ["warten", "Warten Sie!", "**Warte**!", "**Wartet**!"],
+        ["nehmen", "Nehmen Sie!", "**Nimm**!", "**Nehmt**!"],
+        ["anrufen", "Rufen Sie **an**!", "**Ruf** **an**!", "**Ruft** **an**!"],
+        ["sein", "**Seien** Sie pünktlich!", "**Sei** pünktlich!", "**Seid** pünktlich!"]
+      ],
+      "note": "du: take the du form, drop -st and the pronoun (du nimmst → Nimm!). a → ä verbs lose the umlaut: du fährst → Fahr! bitte makes it friendly: Komm bitte mit!"
+    }
+  ]
+}

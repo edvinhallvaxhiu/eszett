@@ -1,0 +1,51 @@
+<!--card {"id": "kein-or-nicht", "title": "kein or nicht?", "level": "A1", "summary": "kein negates a noun with ein or eine, or a plain noun with no article. Names, fixed phrases and everything else take nicht.", "points": ["a1-04/negation-kein-nicht-plural"]} -->
+<style>
+  .kn-box { display: flex; flex-direction: column; gap: 8px; }
+  .kn-head { display: flex; flex-direction: column; }
+  .kn-word { font-size: 19px; font-weight: 650; color: var(--accent); line-height: 1.25; }
+  .kn-neg { color: var(--accent); font-weight: 650; }
+</style>
+<p class="ex-idea">A noun with <span class="de">ein</span> or <span class="de">eine</span>, or a plain noun with no article, takes <b class="de">kein</b>. Names and everything else take <b class="de">nicht</b>.</p>
+<div class="ex-rule kn-box">
+  <div class="kn-head"><span class="de kn-word">kein</span><span class="en">a noun with ein or eine, or a plain noun with no article (Kinder, Zeit). It has the same endings as ein: eine becomes keine, and plurals take keine.</span></div>
+  <div class="ex-list">
+    <div class="ex-ex"><span class="de" data-say="Das ist eine Lampe.">Das ist <b>eine</b> Lampe.</span><span class="de" data-say="Das ist keine Lampe.">Das ist <span class="kn-neg">keine</span> Lampe.</span><span class="en">That's a lamp. That's not a lamp.</span></div>
+    <div class="ex-ex"><span class="de" data-say="Ich habe Kinder.">Ich habe <b>Kinder</b>.</span><span class="de" data-say="Ich habe keine Kinder.">Ich habe <span class="kn-neg">keine</span> Kinder.</span><span class="en">I have children. I have no children.</span></div>
+  </div>
+</div>
+<div class="ex-rule kn-box">
+  <div class="kn-head"><span class="de kn-word">nicht</span><span class="en">a name; a noun with der, die, das or mein; an adjective; a verb. Also fixed phrases: nicht zu Hause (not at home), nicht Rad fahren (not cycle).</span></div>
+  <div class="ex-list">
+    <div class="ex-ex"><span class="de" data-say="Das ist die Toilette.">Das ist <b>die</b> Toilette.</span><span class="de" data-say="Das ist nicht die Toilette.">Das ist <span class="kn-neg">nicht</span> die Toilette.</span><span class="en">That's the toilet. That's not the toilet.</span></div>
+    <div class="ex-ex"><span class="de" data-say="Ich verstehe das.">Ich <b>verstehe</b> das.</span><span class="de" data-say="Ich verstehe das nicht.">Ich verstehe das <span class="kn-neg">nicht</span>.</span><span class="en">I understand that. I don't understand that.</span></div>
+  </div>
+</div>
+<p class="ex-pitfall">English says "not a", so <s class="de">nicht ein</s> feels right. In German, use <span class="de">kein</span>.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">That's not a sofa.</span><span class="ex-a de">Das ist kein Sofa.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">The sofa isn't comfortable.</span><span class="ex-a de">Das Sofa ist nicht bequem.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">That's not Anna.</span><span class="ex-a de">Das ist nicht Anna.</span></button>
+</div>
+<!--exercises [
+  {"type": "gap", "prompt": "Das ist ___ Spiegel. Das ist ein Bild.", "answers": ["kein"], "en": "That's not a mirror. That's a picture."},
+  {"type": "gap", "prompt": "Das ist ___ Uhr. Das ist ein Foto.", "answers": ["keine"], "en": "That's not a clock. That's a photo.", "explain": "*die Uhr* would be *eine Uhr*, so the negative is *keine*."},
+  {"type": "gap", "prompt": "Der Flur ist ___ hell.", "answers": ["nicht"], "en": "The hall isn't bright.", "explain": "*hell* is an adjective, so it takes *nicht*."},
+  {"type": "gap", "prompt": "Das ist ___ Peter.", "answers": ["nicht"], "en": "That's not Peter.", "explain": "Names take *nicht*."},
+  {"type": "gap", "prompt": "Anna hat ___ Geschwister.", "answers": ["keine"], "en": "Anna has no brothers or sisters.", "explain": "A plural noun with no article takes *keine*."},
+  {"type": "choice", "prompt": "Wir haben ___ Möbel.", "options": ["kein", "keine", "nicht"], "answer": 1, "explain": "*Möbel* is plural and has no article, so it takes *keine*."},
+  {"type": "choice", "prompt": "How do you say \"That's not a shower\"?", "options": ["Das ist nicht eine Dusche.", "Das ist keine Dusche.", "Das ist kein Dusche."], "answer": 1, "explain": "*nicht eine* is wrong in German. *eine Dusche* becomes *keine Dusche*."},
+  {"type": "choice", "prompt": "Das ist ___ meine Tasche.", "options": ["nicht", "kein", "keine"], "answer": 0, "explain": "A noun with *mein* or *meine* takes *nicht*."},
+  {"type": "gap", "prompt": "Meine Eltern sind ___ zu Hause.", "answers": ["nicht"], "en": "My parents aren't at home.", "explain": "*zu Hause* is a fixed phrase, so it takes *nicht*."},
+  {"type": "order", "words": ["keine", "Das", "Bilder", "sind", "."], "answers": ["Das sind keine Bilder."]},
+  {"type": "order", "words": ["die", "Küche", "ist", "Das", "nicht", "."], "answers": ["Das ist nicht die Küche."], "explain": "*die Küche* has *die*, so it takes *nicht*, and *nicht* comes before it."},
+  {"type": "transform", "prompt": "Negate: Das ist ein Teppich.", "answers": ["Das ist kein Teppich."]},
+  {"type": "transform", "prompt": "Negate: Das ist der Herd.", "answers": ["Das ist nicht der Herd."], "explain": "A noun with *der* keeps its article and takes *nicht*."},
+  {"type": "transform", "prompt": "Negate: Das sind Fotos.", "answers": ["Das sind keine Fotos."]},
+  {"type": "transform", "prompt": "Negate: Mein Opa hat ein Handy.", "answers": ["Mein Opa hat kein Handy."]},
+  {"type": "gap", "prompt": "Das ist ___ Regal. Der Schrank ist ___ neu.", "answers": ["kein | nicht"], "en": "That's not a shelf. The wardrobe isn't new.", "explain": "*ein Regal* becomes *kein Regal*. *neu* is an adjective, so it takes *nicht*."},
+  {"type": "order", "words": ["versteht", "nicht", "Er", "die", "Frage", "."], "answers": ["Er versteht die Frage nicht."], "explain": "The verb is negated, so *nicht* goes at the end, after *die Frage*."},
+  {"type": "translate", "prompt": "We have no chairs.", "answers": ["Wir haben keine Stühle."]},
+  {"type": "translate", "prompt": "That's not my phone.", "answers": ["Das ist nicht mein Handy.", "Das ist nicht mein Telefon.", "Das ist nicht mein Smartphone."], "explain": "A noun with *mein* takes *nicht*."},
+  {"type": "translate", "prompt": "The chair isn't comfortable and we have no bed.", "answers": ["Der Stuhl ist nicht bequem und wir haben kein Bett.", "Der Stuhl ist nicht bequem, und wir haben kein Bett."], "explain": "*bequem* is an adjective, so it takes *nicht*. *ein Bett* becomes *kein Bett*."}
+] -->

@@ -1,0 +1,1542 @@
+{
+ "title": "Coffee Break German",
+ "url": "https://coffeebreaklanguages.com/coffeebreakgerman/",
+ "seasons": [
+  {
+   "n": 1,
+   "level": "A1",
+   "lessons": [
+    {
+     "id": "s1-01",
+     "season": 1,
+     "n": 1,
+     "title": "Saying how you are feeling",
+     "url": "https://coffeebreaklanguages.com/2013/01/lesson-01-coffee-break-german/",
+     "minutes": 21,
+     "units": [
+      "a1-01"
+     ]
+    },
+    {
+     "id": "s1-02",
+     "season": 1,
+     "n": 2,
+     "title": "Saying your name",
+     "url": "https://coffeebreaklanguages.com/2013/01/lesson-02-coffee-break-german/",
+     "minutes": 22,
+     "units": [
+      "a1-01"
+     ]
+    },
+    {
+     "id": "s1-03",
+     "season": 1,
+     "n": 3,
+     "title": "Saying where you are from",
+     "url": "https://coffeebreaklanguages.com/2013/02/lesson-03-coffee-break-german/",
+     "minutes": 24,
+     "units": [
+      "a1-01",
+      "a1-02"
+     ]
+    },
+    {
+     "id": "s1-04",
+     "season": 1,
+     "n": 4,
+     "title": "Saying where you live",
+     "url": "https://coffeebreaklanguages.com/2013/02/lesson-04-coffee-break-german/",
+     "minutes": 21,
+     "units": [
+      "a1-01"
+     ]
+    },
+    {
+     "id": "s1-05",
+     "season": 1,
+     "n": 5,
+     "title": "Introducing family members",
+     "url": "https://coffeebreaklanguages.com/2013/02/lesson-05-coffee-break-german/",
+     "minutes": 21,
+     "units": [
+      "a1-03"
+     ]
+    },
+    {
+     "id": "s1-06",
+     "season": 1,
+     "n": 6,
+     "title": "Introduction to numbers",
+     "url": "https://coffeebreaklanguages.com/2013/03/lesson-06-coffee-break-german/",
+     "minutes": 26,
+     "units": [
+      "a1-01"
+     ]
+    },
+    {
+     "id": "s1-07",
+     "season": 1,
+     "n": 7,
+     "title": "Asking for directions",
+     "url": "https://coffeebreaklanguages.com/2013/03/lesson-07-coffee-break-german/",
+     "minutes": 23,
+     "units": [
+      "a1-08"
+     ]
+    },
+    {
+     "id": "s1-08",
+     "season": 1,
+     "n": 8,
+     "title": "More directions",
+     "url": "https://coffeebreaklanguages.com/2013/03/lesson-08-coffee-break-german/",
+     "minutes": 27,
+     "units": [
+      "a1-08"
+     ]
+    },
+    {
+     "id": "s1-09",
+     "season": 1,
+     "n": 9,
+     "title": "Saying that you are learning German",
+     "url": "https://coffeebreaklanguages.com/2013/03/lesson-09-coffee-break-german/",
+     "minutes": 25,
+     "units": [
+      "a1-02"
+     ]
+    },
+    {
+     "id": "s1-10",
+     "season": 1,
+     "n": 10,
+     "title": "End-of-unit review",
+     "topic": "Review of lessons 1-9 (intros, town, languages)",
+     "url": "https://coffeebreaklanguages.com/2013/04/lesson-10-coffee-break-german/",
+     "minutes": 28,
+     "units": [
+      "a1-01",
+      "a1-02",
+      "a1-08"
+     ]
+    },
+    {
+     "id": "s1-11",
+     "season": 1,
+     "n": 11,
+     "title": "Ordering drinks in a café",
+     "url": "https://coffeebreaklanguages.com/2013/04/lesson-11-coffee-break-german/",
+     "minutes": 29,
+     "units": [
+      "a1-05"
+     ]
+    },
+    {
+     "id": "s1-12",
+     "season": 1,
+     "n": 12,
+     "title": "Ordering snacks in a café",
+     "url": "https://coffeebreaklanguages.com/2013/05/lesson-12-coffee-break-german/",
+     "minutes": 23,
+     "units": [
+      "a1-05"
+     ]
+    },
+    {
+     "id": "s1-13",
+     "season": 1,
+     "n": 13,
+     "title": "More on ordering and paying",
+     "url": "https://coffeebreaklanguages.com/2013/05/lesson-13-coffee-break-german/",
+     "minutes": 24,
+     "units": [
+      "a1-05"
+     ]
+    },
+    {
+     "id": "s1-14",
+     "season": 1,
+     "n": 14,
+     "title": "Checking into a hotel",
+     "url": "https://coffeebreaklanguages.com/2013/05/lesson-14-coffee-break-german/",
+     "minutes": 24,
+     "units": [
+      "a2-05"
+     ]
+    },
+    {
+     "id": "s1-15",
+     "season": 1,
+     "n": 15,
+     "title": "More numbers",
+     "url": "https://coffeebreaklanguages.com/2013/05/lesson-15-coffee-break-german/",
+     "minutes": 26,
+     "units": [
+      "a1-02",
+      "a1-04"
+     ]
+    },
+    {
+     "id": "s1-16",
+     "season": 1,
+     "n": 16,
+     "title": "Buying souvenirs",
+     "url": "https://coffeebreaklanguages.com/2013/06/lesson-16-coffee-break-german/",
+     "minutes": 27,
+     "units": [
+      "a1-07",
+      "a1-05"
+     ]
+    },
+    {
+     "id": "s1-17",
+     "season": 1,
+     "n": 17,
+     "title": "Places in town and prepositions",
+     "url": "https://coffeebreaklanguages.com/2013/06/lesson-17-coffee-break-german/",
+     "minutes": 24,
+     "units": [
+      "a1-08",
+      "a2-01",
+      "a1-05"
+     ]
+    },
+    {
+     "id": "s1-18",
+     "season": 1,
+     "n": 18,
+     "title": "Getting about town",
+     "url": "https://coffeebreaklanguages.com/2013/07/lesson-18-coffee-break-german/",
+     "minutes": 24,
+     "units": [
+      "a1-08",
+      "a2-05"
+     ]
+    },
+    {
+     "id": "s1-19",
+     "season": 1,
+     "n": 19,
+     "title": "Travelling by public transport",
+     "url": "https://coffeebreaklanguages.com/2013/07/lesson-19-coffee-break-german/",
+     "minutes": 25,
+     "units": [
+      "a1-08",
+      "a2-05",
+      "a2-06"
+     ]
+    },
+    {
+     "id": "s1-20",
+     "season": 1,
+     "n": 20,
+     "title": "End-of-unit review",
+     "topic": "Review of travel phrases (transport, food, directions)",
+     "url": "https://coffeebreaklanguages.com/2013/08/lesson-20-coffee-break-german/",
+     "minutes": 33,
+     "units": [
+      "a1-08",
+      "a1-05",
+      "a2-05"
+     ]
+    },
+    {
+     "id": "s1-21",
+     "season": 1,
+     "n": 21,
+     "title": "Talking about the weather",
+     "url": "https://coffeebreaklanguages.com/2013/08/lesson-21-coffee-break-german/",
+     "minutes": 22,
+     "units": [
+      "a1-06",
+      "a1-11"
+     ]
+    },
+    {
+     "id": "s1-22",
+     "season": 1,
+     "n": 22,
+     "title": "Aches and pains",
+     "url": "https://coffeebreaklanguages.com/2013/08/lesson-22-coffee-break-german/",
+     "minutes": 21,
+     "units": [
+      "a1-10"
+     ]
+    },
+    {
+     "id": "s1-23",
+     "season": 1,
+     "n": 23,
+     "title": "At the pharmacy",
+     "url": "https://coffeebreaklanguages.com/2013/09/lesson-23-coffee-break-german-2/",
+     "minutes": 26,
+     "units": [
+      "a1-10"
+     ]
+    },
+    {
+     "id": "s1-24",
+     "season": 1,
+     "n": 24,
+     "title": "Using the phone in German",
+     "url": "https://coffeebreaklanguages.com/2013/09/lesson-24-coffee-break-german/",
+     "minutes": 26,
+     "units": [
+      "a2-06"
+     ]
+    },
+    {
+     "id": "s1-25",
+     "season": 1,
+     "n": 25,
+     "title": "Dealing with emergencies",
+     "url": "https://coffeebreaklanguages.com/2013/09/lesson-25-coffee-break-german/",
+     "minutes": 31,
+     "units": [
+      "a1-10",
+      "a1-12",
+      "a1-11"
+     ]
+    },
+    {
+     "id": "s1-26",
+     "season": 1,
+     "n": 26,
+     "title": "Talking more about yourself",
+     "url": "https://coffeebreaklanguages.com/2013/10/lesson-26-coffee-break-german/",
+     "minutes": 23,
+     "units": [
+      "a1-01",
+      "a1-03"
+     ]
+    },
+    {
+     "id": "s1-27",
+     "season": 1,
+     "n": 27,
+     "title": "Talking about your work",
+     "url": "https://coffeebreaklanguages.com/2013/10/lesson-27-coffee-break-german/",
+     "minutes": 30,
+     "units": [
+      "a1-09"
+     ]
+    },
+    {
+     "id": "s1-28",
+     "season": 1,
+     "n": 28,
+     "title": "Saying what you like to do",
+     "url": "https://coffeebreaklanguages.com/2013/11/lesson-28-coffee-break-german/",
+     "minutes": 24,
+     "units": [
+      "a2-03",
+      "a1-07"
+     ]
+    },
+    {
+     "id": "s1-29",
+     "season": 1,
+     "n": 29,
+     "title": "A review quiz",
+     "topic": "Word order review: verb position, separable verbs",
+     "url": "https://coffeebreaklanguages.com/2013/12/lesson-29-coffee-break-german-win-an-ipad-mini/",
+     "minutes": 28,
+     "units": [
+      "a1-02",
+      "a1-06"
+     ]
+    },
+    {
+     "id": "s1-30",
+     "season": 1,
+     "n": 30,
+     "title": "Translation challenge",
+     "topic": "Review: emergencies, family and weather phrases",
+     "url": "https://coffeebreaklanguages.com/2013/12/lesson-30-coffee-break-german/",
+     "minutes": 28,
+     "units": [
+      "a1-03",
+      "a1-11",
+      "a1-10"
+     ]
+    },
+    {
+     "id": "s1-31",
+     "season": 1,
+     "n": 31,
+     "title": "Willkommen in Innsbruck!",
+     "topic": "Airport vocabulary and phrases",
+     "url": "https://coffeebreaklanguages.com/2014/02/lesson-31-coffee-break-german/",
+     "minutes": 19,
+     "units": [
+      "a2-05"
+     ]
+    },
+    {
+     "id": "s1-32",
+     "season": 1,
+     "n": 32,
+     "title": "Gibt es einen Bus dorthin?",
+     "topic": "Getting around a city by public transport",
+     "url": "https://coffeebreaklanguages.com/2014/03/lesson-32-coffee-break-german/",
+     "minutes": 24,
+     "units": [
+      "a1-08",
+      "a2-05"
+     ]
+    },
+    {
+     "id": "s1-33",
+     "season": 1,
+     "n": 33,
+     "title": "Welch ein Zufall!",
+     "topic": "Review: hotel check-in phrases",
+     "url": "https://coffeebreaklanguages.com/2014/05/lesson-33-coffee-break-german/",
+     "minutes": 17,
+     "units": [
+      "a2-05"
+     ]
+    },
+    {
+     "id": "s1-34",
+     "season": 1,
+     "n": 34,
+     "title": "Ich lade dich auf dein Frühstück ein!",
+     "topic": "Small talk with hotel staff and guests",
+     "url": "https://coffeebreaklanguages.com/2014/06/lesson-34-coffee-break-german/",
+     "minutes": 20,
+     "units": [
+      "a1-01",
+      "a2-05"
+     ]
+    },
+    {
+     "id": "s1-35",
+     "season": 1,
+     "n": 35,
+     "title": "Ich kann Ihnen zeigen, was es hier zu sehen gibt",
+     "topic": "Finding your way with a map",
+     "url": "https://coffeebreaklanguages.com/2014/07/lesson-35-coffee-break-german/",
+     "minutes": 18,
+     "units": [
+      "a1-08",
+      "a2-05"
+     ]
+    },
+    {
+     "id": "s1-36",
+     "season": 1,
+     "n": 36,
+     "title": "Kann ich hier Briefmarken kaufen?",
+     "topic": "Key phrases for shopping (trying on, sizes)",
+     "url": "https://coffeebreaklanguages.com/2014/07/lesson-36-coffee-break-german/",
+     "minutes": 22,
+     "units": [
+      "a1-11",
+      "a1-05"
+     ]
+    },
+    {
+     "id": "s1-37",
+     "season": 1,
+     "n": 37,
+     "title": "Gibt es einen Supermarkt, der am Sonntag geöffnet ist?",
+     "topic": "Relative pronouns and relative clauses",
+     "url": "https://coffeebreaklanguages.com/2014/08/lesson-37-coffee-break-german/",
+     "minutes": 17,
+     "units": [
+      "a2-10"
+     ]
+    },
+    {
+     "id": "s1-38",
+     "season": 1,
+     "n": 38,
+     "title": "Haben Sie etwas ungewöhnliches gegessen?",
+     "topic": "Pharmacy conversations (health language review)",
+     "url": "https://coffeebreaklanguages.com/2014/10/lesson-38-coffee-break-german/",
+     "minutes": 19,
+     "units": [
+      "a1-10"
+     ]
+    },
+    {
+     "id": "s1-39",
+     "season": 1,
+     "n": 39,
+     "title": "Wir haben Mark zur Party eingeladen!",
+     "topic": "Birthday wishes, asking age, party invitations",
+     "url": "https://coffeebreaklanguages.com/2014/12/lesson-39-coffee-break-german/",
+     "minutes": 22,
+     "units": [
+      "a1-12",
+      "a2-09",
+      "a1-03"
+     ]
+    },
+    {
+     "id": "s1-40",
+     "season": 1,
+     "n": 40,
+     "title": "Mein Deutsch hat sich sehr verbessert!",
+     "topic": "Introduction to the past tense (Perfekt)",
+     "url": "https://coffeebreaklanguages.com/2014/12/lesson-40-coffee-break-german/",
+     "minutes": 18,
+     "units": [
+      "a1-12",
+      "a2-02"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "level": "A2",
+   "lessons": [
+    {
+     "id": "s2-01",
+     "season": 2,
+     "n": 1,
+     "title": "Ich bin Deutscher, sie ist Deutsche und wir sprechen Deutsch!",
+     "topic": "Nationalities vs. language names",
+     "url": "https://coffeebreaklanguages.com/2017/02/cbg-2-01-ich-bin-deutscher-sie-ist-deutsche-und-wir-sprechen-deutsch/",
+     "minutes": 26,
+     "units": [
+      "a1-02"
+     ]
+    },
+    {
+     "id": "s2-02",
+     "season": 2,
+     "n": 2,
+     "title": "Ich möchte gern den Braten mit Kartoffeln",
+     "topic": "Accusative articles when ordering food",
+     "url": "https://coffeebreaklanguages.com/2017/02/cbg-2-02-ich-mochte-gern-den-braten-mit-kartoffeln/",
+     "minutes": 23,
+     "units": [
+      "a1-05"
+     ]
+    },
+    {
+     "id": "s2-03",
+     "season": 2,
+     "n": 3,
+     "title": "Das ist ein schönes Zimmer!",
+     "topic": "Adjective endings after ein (nominative), hotel check-in",
+     "url": "https://coffeebreaklanguages.com/2017/03/cbg-2-03-das-ist-ein-schones-zimmer/",
+     "minutes": 26,
+     "units": [
+      "a2-05"
+     ]
+    },
+    {
+     "id": "s2-04",
+     "season": 2,
+     "n": 4,
+     "title": "Ich hātte gern den heissen Kaffee",
+     "topic": "Adjective endings in the accusative",
+     "url": "https://coffeebreaklanguages.com/2017/03/cbg-2-04-ich-hatte-gern-den-heissen-kaffee/",
+     "minutes": 27,
+     "units": [
+      "a2-04",
+      "a2-05"
+     ]
+    },
+    {
+     "id": "s2-05",
+     "season": 2,
+     "n": 5,
+     "title": "Spielst du gern Klavier?",
+     "topic": "Hobbies; adverbs inside the verb bracket",
+     "url": "https://coffeebreaklanguages.com/2017/04/cbg-2-05-spielst-du-gern-klavier/",
+     "minutes": 27,
+     "units": [
+      "a1-07",
+      "a1-06"
+     ]
+    },
+    {
+     "id": "s2-06",
+     "season": 2,
+     "n": 6,
+     "title": "Was hast du gestern gemacht?",
+     "topic": "Perfekt with haben",
+     "url": "https://coffeebreaklanguages.com/2017/04/cbg-2-06-was-hast-du-gestern-gemacht/",
+     "minutes": 28,
+     "units": [
+      "a1-12",
+      "a2-02"
+     ]
+    },
+    {
+     "id": "s2-07",
+     "season": 2,
+     "n": 7,
+     "title": "Wir sind nach Berlin geflogen",
+     "topic": "Perfekt with sein",
+     "url": "https://coffeebreaklanguages.com/2017/05/cbg-2-07-wir-sind-nach-berlin-geflogen/",
+     "minutes": 21,
+     "units": [
+      "a1-12"
+     ]
+    },
+    {
+     "id": "s2-08",
+     "season": 2,
+     "n": 8,
+     "title": "Ich habe großen Hunger, denn ich habe heute noch nichts gegessen",
+     "topic": "Giving reasons with denn",
+     "url": "https://coffeebreaklanguages.com/2017/05/cbg-2-08-ich-habe-grosen-hunger-denn-ich-habe-heute-noch-nichts-gegessen/",
+     "minutes": 28,
+     "units": [
+      "a1-08"
+     ]
+    },
+    {
+     "id": "s2-09",
+     "season": 2,
+     "n": 9,
+     "title": "Ich lerne Deutsch, weil ich Deutsch eine schöne Sprache finde",
+     "topic": "Giving reasons with weil (verb-final)",
+     "url": "https://coffeebreaklanguages.com/2017/06/cbg-2-09-ich-lerne-deutsch-weil-ich-deutsch-eine-schone-sprache-finde/",
+     "minutes": 24,
+     "units": [
+      "a2-02"
+     ]
+    },
+    {
+     "id": "s2-10",
+     "season": 2,
+     "n": 10,
+     "title": "Review episode",
+     "topic": "Review: Perfekt, adjective endings, denn/weil",
+     "url": "https://coffeebreaklanguages.com/2017/06/cbg-2-10-review-episode/",
+     "minutes": 32,
+     "units": [
+      "a1-12",
+      "a2-04",
+      "a2-02"
+     ]
+    },
+    {
+     "id": "s2-11",
+     "season": 2,
+     "n": 11,
+     "title": "Ich möchte, dass du das Fenster öffnest",
+     "topic": "dass clauses: saying what you want others to do",
+     "url": "https://coffeebreaklanguages.com/2017/07/cbg-2-11-ich-mochte-dass-du-das-fenster-offnest/",
+     "minutes": 30,
+     "units": [
+      "a2-02"
+     ]
+    },
+    {
+     "id": "s2-12",
+     "season": 2,
+     "n": 12,
+     "title": "Ich denke, dass Deutsch eine wunderbare Sprache ist",
+     "topic": "dass clauses after verbs of thinking and opinion",
+     "url": "https://coffeebreaklanguages.com/2017/07/cbg-2-12-ich-denke-dass-deutsch-eine-wunderbare-sprache-ist/",
+     "minutes": 25,
+     "units": [
+      "a2-02",
+      "b1-14"
+     ]
+    },
+    {
+     "id": "s2-13",
+     "season": 2,
+     "n": 13,
+     "title": "Wie viel Schokolade isst du jede Woche?",
+     "topic": "Quantity words: viel, wenig, etwas, manche",
+     "url": "https://coffeebreaklanguages.com/2017/08/cbg-2-13-wie-viel-schokolade-isst-du-jede-woche/",
+     "minutes": 27,
+     "units": [
+      "b1-13",
+      "a1-05"
+     ]
+    },
+    {
+     "id": "s2-14",
+     "season": 2,
+     "n": 14,
+     "title": "Mark hat bemerkt, dass diese Lektion schwierig ist",
+     "topic": "Reporting what someone said with dass",
+     "url": "https://coffeebreaklanguages.com/2017/08/cbg-2-14-mark-hat-bemerkt-dass-diese-lektion-schwierig-ist/",
+     "minutes": 25,
+     "units": [
+      "a2-02"
+     ]
+    },
+    {
+     "id": "s2-15",
+     "season": 2,
+     "n": 15,
+     "title": "Mark fragt, ob Heidelberg schön ist",
+     "topic": "W-questions and indirect questions with ob",
+     "url": "https://coffeebreaklanguages.com/2017/09/cbg-2-15-mark-fragt-ob-heidelberg-schon-ist/",
+     "minutes": 25,
+     "units": [
+      "a2-08",
+      "a1-01"
+     ]
+    },
+    {
+     "id": "s2-16",
+     "season": 2,
+     "n": 16,
+     "title": "Schokolade schmeckt vielen Leuten",
+     "topic": "Verbs taking the dative; dative pronouns",
+     "url": "https://coffeebreaklanguages.com/2017/09/cbg-2-16-schokolade-schmeckt-vielen-leuten/",
+     "minutes": 30,
+     "units": [
+      "a2-03",
+      "a1-10"
+     ]
+    },
+    {
+     "id": "s2-17",
+     "season": 2,
+     "n": 17,
+     "title": "Ich habe die Hausaufgaben nicht gemacht, weil der Hund sie gefressen hat",
+     "topic": "weil clauses in the Perfekt (making excuses)",
+     "url": "https://coffeebreaklanguages.com/2017/10/cbg-2-17-ich-habe-die-hausaufgaben-nicht-gemacht-weil-der-hund-sie-gefressen-hat/",
+     "minutes": 26,
+     "units": [
+      "a2-02",
+      "a1-12"
+     ]
+    },
+    {
+     "id": "s2-18",
+     "season": 2,
+     "n": 18,
+     "title": "Wie alt warst du, als du ein Handy gekauft hast?",
+     "topic": "Präteritum of sein and haben, with als clauses",
+     "url": "https://coffeebreaklanguages.com/2017/10/cbg-2-18-wie-alt-warst-du-als-du-eine-handy-gekauft-hast/",
+     "minutes": 36,
+     "units": [
+      "a1-12",
+      "a2-06"
+     ]
+    },
+    {
+     "id": "s2-19",
+     "season": 2,
+     "n": 19,
+     "title": "Wie alt warst du, als du Deutsch lernen wolltest?",
+     "topic": "Präteritum of modals: wollte, konnte",
+     "url": "https://coffeebreaklanguages.com/2017/10/cbg-2-19-wie-alt-warst-du-als-du-deutsch-lernen-wolltest/",
+     "minutes": 25,
+     "units": [
+      "a2-12",
+      "a1-07"
+     ]
+    },
+    {
+     "id": "s2-20",
+     "season": 2,
+     "n": 20,
+     "title": "Als ich 10 war, wollte ich Astronautin werden",
+     "topic": "Review: dass, indirect questions, dative, Präteritum",
+     "url": "https://coffeebreaklanguages.com/2017/11/cbg-2-20-als-ich-20-war-wollte-ich-astronautin-werden/",
+     "minutes": 33,
+     "units": [
+      "a2-02",
+      "a2-08",
+      "a2-03"
+     ]
+    },
+    {
+     "id": "s2-21",
+     "season": 2,
+     "n": 21,
+     "title": "Als ich ein Kind war, durfte ich nicht so viel fernsehen",
+     "topic": "Präteritum of dürfen and müssen (childhood rules)",
+     "url": "https://coffeebreaklanguages.com/2018/01/cbg-221/",
+     "minutes": 28,
+     "units": [
+      "a2-12",
+      "a1-09"
+     ]
+    },
+    {
+     "id": "s2-22",
+     "season": 2,
+     "n": 22,
+     "title": "Mein Vater wohnte lange in einem kleinen Dorf",
+     "topic": "Präteritum of regular and irregular verbs",
+     "url": "https://coffeebreaklanguages.com/2018/01/cbg-2-22-mein-vater-wohnte-lange-in-einem-kleinen-dorf/",
+     "minutes": 30,
+     "units": [
+      "a2-12"
+     ]
+    },
+    {
+     "id": "s2-23",
+     "season": 2,
+     "n": 23,
+     "title": "Hilfst du deinen Kindern bei ihren Hausaufgaben?",
+     "topic": "Possessives in nominative, accusative, dative",
+     "url": "https://coffeebreaklanguages.com/2018/02/cbg-2-23-hilfst-du-deinen-kindern-bei-ihren-hausaufgaben/",
+     "minutes": 34,
+     "units": [
+      "a1-03",
+      "a2-03",
+      "a1-05"
+     ]
+    },
+    {
+     "id": "s2-24",
+     "season": 2,
+     "n": 24,
+     "title": "Wovor fürchtest du dich?",
+     "topic": "Reflexive verbs in the present",
+     "url": "https://coffeebreaklanguages.com/2018/02/cbg-2-24-wovor-furchtest-du-dich/",
+     "minutes": 28,
+     "units": [
+      "a2-06",
+      "a2-07"
+     ]
+    },
+    {
+     "id": "s2-25",
+     "season": 2,
+     "n": 25,
+     "title": "Ich habe mich sehr gut entspannt",
+     "topic": "Reflexive verbs in the Perfekt",
+     "url": "https://coffeebreaklanguages.com/2018/03/cbg-2-25-ich-habe-mich-sehr-gut-entspannt/",
+     "minutes": 28,
+     "units": [
+      "a2-06"
+     ]
+    },
+    {
+     "id": "s2-26",
+     "season": 2,
+     "n": 26,
+     "title": "Kommst du jeden Dienstag mit dem Fahrrad zur Deutschklassen?",
+     "topic": "Word order of adverbials (TeKaMoLo)",
+     "url": "https://coffeebreaklanguages.com/2018/03/cbg-2-26-kommst-du-jeden-dienstag-mit-dem-fahrrad-zur-deutschklassen/",
+     "minutes": 29,
+     "units": [
+      "b1-14",
+      "a1-06"
+     ]
+    },
+    {
+     "id": "s2-27",
+     "season": 2,
+     "n": 27,
+     "title": "Wir sollten wirklich nach Zürich fahren",
+     "topic": "sollen: present, past and sollte for advice",
+     "url": "https://coffeebreaklanguages.com/2018/04/cbg-2-27-wir-sollten-wirklich-nach-zurich-fahren/",
+     "minutes": 26,
+     "units": [
+      "a1-10",
+      "b1-04",
+      "a2-12"
+     ]
+    },
+    {
+     "id": "s2-28",
+     "season": 2,
+     "n": 28,
+     "title": "Deutschschüler sind Leute, die Deutsch lernen",
+     "topic": "Relative clauses and relative pronouns",
+     "url": "https://coffeebreaklanguages.com/2018/04/cbg-2-28-deutschschuler-sind-leute-die-deutsch-lernen/",
+     "minutes": 36,
+     "units": [
+      "a2-10",
+      "b1-03"
+     ]
+    },
+    {
+     "id": "s2-29",
+     "season": 2,
+     "n": 29,
+     "title": "Fährst du in die Schweiz, oder fährst du in der Schweiz?",
+     "topic": "Two-way prepositions: accusative vs. dative",
+     "url": "https://coffeebreaklanguages.com/2018/05/cbg-2-29-fahrst-du-in-die-schweiz-oder-fahrst-du-in-der-schweiz/",
+     "minutes": 37,
+     "units": [
+      "a2-01"
+     ]
+    },
+    {
+     "id": "s2-30",
+     "season": 2,
+     "n": 30,
+     "title": "Review Lesson",
+     "topic": "Review: two-way prepositions, relatives, past modals",
+     "url": "https://coffeebreaklanguages.com/2018/05/cbg-2-30-review-lesson/",
+     "minutes": 42,
+     "units": [
+      "a2-01",
+      "a2-10",
+      "a2-12"
+     ]
+    },
+    {
+     "id": "s2-31",
+     "season": 2,
+     "n": 31,
+     "title": "Ich miete in der Wohnung ein Zimmer",
+     "topic": "Story: renting a room in a shared flat",
+     "url": "https://coffeebreaklanguages.com/2018/09/cbg-2-31-ich-miete-in-der-wohnung-ein-zimmer-radio-play/",
+     "minutes": 25,
+     "units": [
+      "a2-10",
+      "a2-01"
+     ]
+    },
+    {
+     "id": "s2-32",
+     "season": 2,
+     "n": 32,
+     "title": "Ich suche einen Job als Kellner",
+     "topic": "Story: looking for a part-time job as a waiter",
+     "url": "https://coffeebreaklanguages.com/2018/09/cbg-2-32-ich-suche-einen-job-als-kellner-radio-play/",
+     "minutes": 22,
+     "units": [
+      "a2-06",
+      "a1-09"
+     ]
+    },
+    {
+     "id": "s2-33",
+     "season": 2,
+     "n": 33,
+     "title": "Lasst uns ein bisschen feiern",
+     "topic": "Story: making a new friend, suggesting a celebration",
+     "url": "https://coffeebreaklanguages.com/2018/10/cbg-2-33-lasst-uns-ein-bisschen-feiern-radio-play/",
+     "minutes": 25,
+     "units": [
+      "a2-03",
+      "a2-09"
+     ]
+    },
+    {
+     "id": "s2-34",
+     "season": 2,
+     "n": 34,
+     "title": "Wir haben einen Brief bekommen",
+     "topic": "Story: understanding a formal letter",
+     "url": "https://coffeebreaklanguages.com/2018/10/cbg-2-34-wir-haben-einen-brief-bekommen/",
+     "minutes": 27,
+     "units": [
+      "b1-12",
+      "a2-10"
+     ]
+    },
+    {
+     "id": "s2-35",
+     "season": 2,
+     "n": 35,
+     "title": "Ohne Kuchen konnte ich nie richtig Geburtstag feiern",
+     "topic": "Story: planning a birthday party",
+     "url": "https://coffeebreaklanguages.com/2018/10/cbg-2-35-ohne-kuchen-konnte-ich-nie-richtig-geburtstag-feiern/",
+     "minutes": 27,
+     "units": [
+      "a2-09",
+      "a2-03"
+     ]
+    },
+    {
+     "id": "s2-36",
+     "season": 2,
+     "n": 36,
+     "title": "Ich würde das gleich kaufen",
+     "topic": "Story: shopping trip; würde, adjectives as nouns",
+     "url": "https://coffeebreaklanguages.com/2018/11/cbg-2-36-ich-wurde-das-gleich-kaufen/",
+     "minutes": 30,
+     "units": [
+      "a2-04",
+      "a2-08"
+     ]
+    },
+    {
+     "id": "s2-37",
+     "season": 2,
+     "n": 37,
+     "title": "Philip sitzt ja dort wie ein Häufchen Elend!",
+     "topic": "Story: feelings and rivalry at a party",
+     "url": "https://coffeebreaklanguages.com/2018/11/cbg-2-37-philip-sitzt-ja-dort-wie-ein-haufchen-elend/",
+     "minutes": 22,
+     "units": [
+      "a2-03",
+      "b1-03"
+     ]
+    },
+    {
+     "id": "s2-38",
+     "season": 2,
+     "n": 38,
+     "title": "Was ist denn passiert? Hier ist überall Polizei!",
+     "topic": "Story: police interview; the uses of werden",
+     "url": "https://coffeebreaklanguages.com/2018/12/cbg-2-38-was-ist-denn-passiert-hier-ist-uberall-polizei/",
+     "minutes": 30,
+     "units": [
+      "a2-11",
+      "b1-05"
+     ]
+    },
+    {
+     "id": "s2-39",
+     "season": 2,
+     "n": 39,
+     "title": "Wie viele Punkte muss man haben, um zu bestehen?",
+     "topic": "Story: exam stress; purpose with um ... zu",
+     "url": "https://coffeebreaklanguages.com/2019/01/cbg-2-39-wie-viele-punkte-muss-man-haben-um-zu-bestehen/",
+     "minutes": 26,
+     "units": [
+      "a2-12",
+      "b1-09"
+     ]
+    },
+    {
+     "id": "s2-40",
+     "season": 2,
+     "n": 40,
+     "title": "Wie wäre es mit Donnerstagabend?",
+     "topic": "Story finale: suggesting a date and making plans",
+     "url": "https://coffeebreaklanguages.com/2019/01/cbg-2-40-wie-ware-es-mit-donnerstagabend/",
+     "minutes": 28,
+     "units": [
+      "a2-08",
+      "b1-14"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "level": "B1",
+   "lessons": [
+    {
+     "id": "s3-01",
+     "season": 3,
+     "n": 1,
+     "title": "A Review of the Perfect Tense | Wir haben uns schon lange nicht mehr gesehen",
+     "topic": "Perfekt review incl. irregular participles",
+     "url": "https://coffeebreaklanguages.com/2021/10/cbg-3-01-a-review-of-the-perfect-tense-wir-haben-uns-schon-lange-nicht-mehr-gesehen/",
+     "minutes": 27,
+     "units": [
+      "a2-02",
+      "a1-12"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-02",
+     "season": 3,
+     "n": 2,
+     "title": "The Gender of German nouns | Was für eine Gelegenheit!",
+     "url": "https://coffeebreaklanguages.com/2021/11/cbg-3-02-the-gender-of-german-nouns-was-fur-eine-gelegenheit/",
+     "minutes": 27,
+     "units": [
+      "a1-04"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-03",
+     "season": 3,
+     "n": 3,
+     "title": "Using the pronouns welche and diese | Mit welchem Schiff fahren wir?",
+     "url": "https://coffeebreaklanguages.com/2021/11/cbg-3-03-using-the-pronouns-welche-and-diese-mit-welchem-schiff-fahren-wir/",
+     "minutes": 21,
+     "units": [
+      "a1-11"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-04",
+     "season": 3,
+     "n": 4,
+     "title": "The imperfect tense | Wir arbeiteten pausenlos",
+     "url": "https://coffeebreaklanguages.com/2021/12/cbg-3-04-the-imperfect-tense-wir-arbeiteten-pausenlos/",
+     "minutes": 23,
+     "units": [
+      "a2-12"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-05",
+     "season": 3,
+     "n": 5,
+     "title": "Irregular verbs in the imperfect tense | Ich aß täglich ein Eis",
+     "url": "https://coffeebreaklanguages.com/2021/12/cbg-3-05-irregular-verbs-in-the-imperfect-tense-ich-as-taglich-ein-eis/",
+     "minutes": 25,
+     "units": [
+      "a2-12"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-06",
+     "season": 3,
+     "n": 6,
+     "title": "The genitive case | Wessen Socken sind das?",
+     "url": "https://coffeebreaklanguages.com/2022/01/cbg-3-06-the-genitive-case-wessen-socken-sind-das/",
+     "minutes": 23,
+     "units": [
+      "b1-08"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-07",
+     "season": 3,
+     "n": 7,
+     "title": "The infinitive with zu | Ich habe gehofft, früher hier zu sein",
+     "url": "https://coffeebreaklanguages.com/2022/01/cbg-3-07-the-infinitive-with-zu-ich-habe-gehofft-fruher-hier-zu-sein/",
+     "minutes": 21,
+     "units": [
+      "b1-02"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-08",
+     "season": 3,
+     "n": 8,
+     "title": "Connectors | Ohne zu meckern",
+     "url": "https://coffeebreaklanguages.com/2022/02/cbg-3-08-connectors-ohne-zu-meckern/",
+     "minutes": 24,
+     "units": [
+      "b1-02",
+      "b1-11"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-09",
+     "season": 3,
+     "n": 9,
+     "title": "The Infinitive with um zu | Was soll ich tun, um durchs Land zu reisen?",
+     "url": "https://coffeebreaklanguages.com/2022/02/cbg-3-09-the-infinitive-with-um-zu-was-soll-ich-tun-um-durchs-land-zu-reisen/",
+     "minutes": 22,
+     "units": [
+      "a2-12",
+      "b1-02"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-10",
+     "season": 3,
+     "n": 10,
+     "title": "Review episode",
+     "topic": "Review: past tenses, genitive, zu-infinitives",
+     "url": "https://coffeebreaklanguages.com/2022/03/cbg-3-10-review-episode/",
+     "minutes": 41,
+     "units": [
+      "a2-12",
+      "b1-08",
+      "b1-02"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-11",
+     "season": 3,
+     "n": 11,
+     "title": "The genitive with prepositions | Laut Aussagen es Fanclubs, wird Mark P. Pianist",
+     "url": "https://coffeebreaklanguages.com/2022/03/cbg-3-11-the-genitive-with-prepositions-laut-aussagen-es-fanclubs-wird-mark-p-pianist/",
+     "minutes": 23,
+     "units": [
+      "b1-08",
+      "b2-05",
+      "c1-08"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-12",
+     "season": 3,
+     "n": 12,
+     "title": "Adjectival endings in the genitive | Früchte des italienischen Sommers",
+     "url": "https://coffeebreaklanguages.com/2022/04/cbg-3-12-adjectival-endings-in-the-genitive-fruchte-des-italienischen-sommers/",
+     "minutes": 23,
+     "units": [
+      "b1-08",
+      "b1-07"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-13",
+     "season": 3,
+     "n": 13,
+     "title": "The future tense | Er wird dir schon zuhören",
+     "url": "https://coffeebreaklanguages.com/2022/05/3-13-the-future-tense-er-wird-dir-schon-zuhoren/",
+     "minutes": 24,
+     "units": [
+      "a2-11",
+      "b1-12"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-14",
+     "season": 3,
+     "n": 14,
+     "title": "Temporal connectors | Solange die Kinder noch gern zelten…",
+     "url": "https://coffeebreaklanguages.com/2022/05/cbg-3-14-temporal-connectors-solange-die-kinder-noch-gern-zelten/",
+     "minutes": 23,
+     "units": [
+      "b1-01"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-15",
+     "season": 3,
+     "n": 15,
+     "title": "Relative Pronouns in the Genitive | Das Mädchen, dessen Haare bis zum Boden reichen",
+     "url": "https://coffeebreaklanguages.com/2022/06/cbg-3-15-relative-pronouns-in-the-genitive-das-madchen-dessen-haare-bis-zum-boden-reichen/",
+     "minutes": 27,
+     "units": [
+      "b2-10",
+      "a2-10"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-16",
+     "season": 3,
+     "n": 16,
+     "title": "Temporal Prepositions | Sie arbeitet seit zwei Jahren in München",
+     "url": "https://coffeebreaklanguages.com/2022/06/cbg-3-16-temporal-prepositions-sie-arbeitet-seit-zwei-jahren-in-munchen/",
+     "minutes": 28,
+     "units": [
+      "a2-09",
+      "a1-06"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-17",
+     "season": 3,
+     "n": 17,
+     "title": "Qualifiers | Ich finde ihn ganz nett",
+     "url": "https://coffeebreaklanguages.com/2022/07/cbg-3-17-qualifiers-ich-finde-ihn-ganz-nett/",
+     "minutes": 23,
+     "units": [
+      "b1-14",
+      "a1-11"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-18",
+     "season": 3,
+     "n": 18,
+     "title": "Reflexive verbs with the Dative | Das werde ich mir merken",
+     "url": "https://coffeebreaklanguages.com/2022/07/cbg-3-18-reflexive-verbs-with-the-dative-das-werde-ich-mir-merken/",
+     "minutes": 25,
+     "units": [
+      "a2-06"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-19",
+     "season": 3,
+     "n": 19,
+     "title": "Causative Adverbs | Also los nach dem Pieps",
+     "url": "https://coffeebreaklanguages.com/2022/07/cbg-3-19-causative-adverbs-also-los-nach-dem-pieps/",
+     "minutes": 29,
+     "units": [
+      "a2-11",
+      "b2-05"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-20",
+     "season": 3,
+     "n": 20,
+     "title": "Review episode 3.11 to 3.19",
+     "topic": "Review: genitive, future, dative reflexives",
+     "url": "https://coffeebreaklanguages.com/2022/08/3-20-review-episode-3-11-to-3-19/",
+     "minutes": 38,
+     "units": [
+      "b1-08",
+      "a2-11",
+      "a2-06"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-21",
+     "season": 3,
+     "n": 21,
+     "title": "The Passive | So wird der Whisky gebrannt",
+     "url": "https://coffeebreaklanguages.com/2022/09/cbg-3-21-the-passive-so-wird-der-whisky-gebrannt/",
+     "minutes": 27,
+     "units": [
+      "a2-11"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-22",
+     "season": 3,
+     "n": 22,
+     "title": "Separable Verbs | Wann kommt der nächste bus vorbei?",
+     "url": "https://coffeebreaklanguages.com/2022/10/cbg-3-22-separable-verbs-wann-kommt-der-nachste-bus-vorbei/",
+     "minutes": 24,
+     "units": [
+      "a1-06",
+      "a1-08"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-23",
+     "season": 3,
+     "n": 23,
+     "title": "Ordinal Numbers | Die erste Destination ist Atlanta",
+     "url": "https://coffeebreaklanguages.com/2022/10/cbg-323-ordinal-numbers-die-erste-destination-ist-vancouver/",
+     "minutes": 30,
+     "units": [
+      "a2-09",
+      "a2-04"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-24",
+     "season": 3,
+     "n": 24,
+     "title": "The Past Participle as an Adjective | Nehmen Sie den gekühlten Teig aus dem Kühlschrank",
+     "url": "https://coffeebreaklanguages.com/2022/11/cbg-3-24-the-past-participle-as-an-adjective-nehmen-sie-den-gekuhlten-teig-aus-dem-kuhlschrank/",
+     "minutes": 20,
+     "units": [
+      "b1-07"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-25",
+     "season": 3,
+     "n": 25,
+     "title": "The Gerund as an Adjective | Ob sengende Hitze oder klirrende Kälte",
+     "url": "https://coffeebreaklanguages.com/2022/11/cbg-3-25-the-gerund-as-an-adjective-ob-sengende-hitze-oder-klirrende-kalte/",
+     "minutes": 20,
+     "units": [
+      "b1-07"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-26",
+     "season": 3,
+     "n": 26,
+     "title": "Connectors | Entweder das Eine oder das Andere",
+     "url": "https://coffeebreaklanguages.com/2022/12/cbg-3-26-connectors-entweder-das-eine-oder-das-andere/",
+     "minutes": 20,
+     "units": [
+      "b1-06"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-27",
+     "season": 3,
+     "n": 27,
+     "title": "The Subjunctive – wishes and dreams | Könnte ich doch besser tanzen",
+     "url": "https://coffeebreaklanguages.com/2022/12/cbg-3-27-the-subjunctive-wishes-and-dreams-konnte-ich-doch-besser-tanzen/",
+     "minutes": 27,
+     "units": [
+      "b1-04"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-28",
+     "season": 3,
+     "n": 28,
+     "title": "The subjunctive – giving advice | Ich sollte mich nicht so aufregen",
+     "url": "https://coffeebreaklanguages.com/2023/01/cbg-3-28-the-subjunctive-giving-advice-ich-sollte-mich-nicht-so-aufregen/",
+     "minutes": 23,
+     "units": [
+      "b1-04"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-29",
+     "season": 3,
+     "n": 29,
+     "title": "Subjunctive 2 – hypothesis | Das wäre super!",
+     "url": "https://coffeebreaklanguages.com/2023/02/cbg-3-29-subjunctive-2-hypothesis-das-ware-super/",
+     "minutes": 23,
+     "units": [
+      "b1-04",
+      "b1-10"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-30",
+     "season": 3,
+     "n": 30,
+     "title": "Review episode 3.21 – 3.30",
+     "topic": "Review: passive, participles, Konjunktiv II",
+     "url": "https://coffeebreaklanguages.com/2023/02/cbg-3-30-review-episode-3-21-3-30/",
+     "minutes": 33,
+     "units": [
+      "a2-11",
+      "b1-07",
+      "b1-04"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-31",
+     "season": 3,
+     "n": 31,
+     "title": "Ein Zwilling studiert selten allein | Endlich geschafft!",
+     "topic": "Story 1: twins celebrate school-leaving results",
+     "url": "https://coffeebreaklanguages.com/2023/03/cbg-3-31-ein-zwilling-studiert-selten-allein-endlich-geschafft/",
+     "minutes": 13,
+     "units": [
+      "b1-09"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-32",
+     "season": 3,
+     "n": 32,
+     "title": "Ein Zwilling studiert selten allein | Zweifel und Zeugnisvergabe",
+     "topic": "Story 2: graduation speech and self-doubt",
+     "url": "https://coffeebreaklanguages.com/2023/03/cbg-3-32-ein-zwilling-studiert-selten-allein-zweifel-und-zeugnisvergabe/",
+     "minutes": 9,
+     "units": [
+      "b1-09",
+      "b1-03"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-33",
+     "season": 3,
+     "n": 33,
+     "title": "Ein Zwilling studiert selten allein | Vorfreude und Vorbereitungen",
+     "topic": "Story 3: preparing to study abroad",
+     "url": "https://coffeebreaklanguages.com/2023/04/cbg-3-33-ein-zwilling-studiert-selten-allein-vorfreude-und-vorbereitungen/",
+     "minutes": 8,
+     "units": [
+      "b1-09"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-34",
+     "season": 3,
+     "n": 34,
+     "title": "Ein Zwilling studiert selten allein | Der Abiball",
+     "topic": "Story 4: the school-leavers' ball",
+     "url": "https://coffeebreaklanguages.com/2023/04/cbg-3-34-ein-zwilling-studiert-selten-allein-der-abiball/",
+     "minutes": 11,
+     "units": [
+      "b1-09",
+      "a2-09"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-35",
+     "season": 3,
+     "n": 35,
+     "title": "Ein Zwilling studiert selten allein | Emails aus Kalifornien",
+     "topic": "Story 5: e-mail from the university arrives",
+     "url": "https://coffeebreaklanguages.com/2023/05/cbg-3-35-ein-zwilling-studiert-selten-allein-emails-aus-kalifornien/",
+     "minutes": 9,
+     "units": [
+      "b1-09"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-36",
+     "season": 3,
+     "n": 36,
+     "title": "Ein Zwilling studiert selten allein | Ein Wechselbad der Gefühle",
+     "topic": "Story 6: mixed feelings about admission news",
+     "url": "https://coffeebreaklanguages.com/2023/05/cbg-3-36-ein-zwilling-studiert-selten-allein-ein-wechselbad-der-gefuhle/",
+     "minutes": 9,
+     "units": [
+      "b1-03",
+      "b1-09"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-37",
+     "season": 3,
+     "n": 37,
+     "title": "Ein Zwilling studiert selten allein | Väterlicher Rat",
+     "topic": "Story 7: a father gives his son advice",
+     "url": "https://coffeebreaklanguages.com/2023/06/cbg-3-37-ein-zwilling-studiert-selten-allein-vaterlicher-rat/",
+     "minutes": 11,
+     "units": [
+      "b1-04",
+      "b1-03"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-38",
+     "season": 3,
+     "n": 38,
+     "title": "Ein Zwilling studiert selten allein | Künftige Mitbewohner:innen",
+     "topic": "Story 8: meeting future roommates online",
+     "url": "https://coffeebreaklanguages.com/2023/06/cbg-3-38-ein-zwilling-studiert-selten-allein-kunftige-mitbewohnerinnen/",
+     "minutes": 8,
+     "units": [
+      "b1-09",
+      "a2-10"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-39",
+     "season": 3,
+     "n": 39,
+     "title": "Ein Zwilling studiert selten allein | Bangen und stille Freude",
+     "topic": "Story 9: anxious wait; emphasising adjectives",
+     "url": "https://coffeebreaklanguages.com/2023/07/cbg-3-39-ein-zwilling-studiert-selten-allein-bangen-und-stille-freude/",
+     "minutes": 9,
+     "units": [
+      "b1-09",
+      "b1-03"
+     ],
+     "show": "Coffee Break German Advanced"
+    },
+    {
+     "id": "s3-40",
+     "season": 3,
+     "n": 40,
+     "title": "Ein Zwilling studiert selten allein | Ende gut, alles gut",
+     "topic": "Story 10: happy ending and grammar round-up",
+     "url": "https://coffeebreaklanguages.com/2023/07/cbg-3-40-ein-zwilling-studiert-selten-allein-ende-gut-alles-gut/",
+     "minutes": 12,
+     "units": [
+      "b1-09",
+      "b1-04",
+      "b1-07"
+     ],
+     "show": "Coffee Break German Advanced"
+    }
+   ],
+   "show": "Coffee Break German Advanced"
+  }
+ ]
+}

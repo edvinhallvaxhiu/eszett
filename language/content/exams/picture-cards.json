@@ -1,0 +1,27 @@
+{
+ "_about": "Picture cards for the Goethe A1 Sprechen Teil 3 simulation (Bitten formulieren und darauf reagieren): everyday things a polite request is easy to make about. Each exam draws four: two for the learner (shown on their screen, picture only) and two for the examiner (never shown). 'de' is the noun with its article; 'pic' is the picture.",
+ "A1": [
+  {"de": "das Fenster", "pic": "🪟"},
+  {"de": "die Tür", "pic": "🚪"},
+  {"de": "der Kugelschreiber", "pic": "🖊️"},
+  {"de": "die Milch", "pic": "🥛"},
+  {"de": "das Handy", "pic": "📱"},
+  {"de": "das Buch", "pic": "📖"},
+  {"de": "das Licht", "pic": "💡"},
+  {"de": "der Regenschirm", "pic": "☂️"},
+  {"de": "der Schlüssel", "pic": "🔑"},
+  {"de": "der Kaffee", "pic": "☕"},
+  {"de": "die Tasche", "pic": "👜"},
+  {"de": "die Zeitung", "pic": "📰"},
+  {"de": "der Stuhl", "pic": "🪑"},
+  {"de": "das Salz", "pic": "🧂"},
+  {"de": "das Brot", "pic": "🍞"},
+  {"de": "die Uhr", "pic": "⏰"},
+  {"de": "die Brille", "pic": "👓"},
+  {"de": "das Radio", "pic": "📻"},
+  {"de": "der Computer", "pic": "💻"},
+  {"de": "die Fahrkarte", "pic": "🎫"},
+  {"de": "der Apfel", "pic": "🍎"},
+  {"de": "das Fahrrad", "pic": "🚲"}
+ ]
+}

@@ -1,0 +1,287 @@
+/* Components for the course pages. Same tokens as app.css: Claude's neutrals, sans titles, one petrol accent. */
+:root {
+  --ring-track: var(--lh-a10);
+  --warn: var(--lh-warn-text);
+  --warn-soft: var(--lh-warn-bg, color-mix(in srgb, var(--lh-warn-text) 12%, transparent));
+  --ok-soft: var(--lh-ok-bg);
+}
+
+[hidden] { display: none !important; }
+a { text-decoration-color: var(--act-edge); text-underline-offset: 2px; }
+a:hover { text-decoration-color: var(--act); }
+a { color: inherit; }
+.muted { color: var(--muted); }
+:where(p).muted { color: var(--text-2); }  /* (a whole sentence, a paragraph, reads at the secondary colour; muted stays for counts, dates, labels and decorative icons. As weak as .muted: a component's own colour still wins) */
+.small { font-size: var(--fs-footnote); }
+.serif { font-family: var(--serif); font-weight: 400; }
+.ic { display: inline-flex; align-items: center; justify-content: center; }
+.ic svg { width: var(--icon); height: var(--icon); }
+.row-gap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wrap { flex-wrap: wrap; }
+.kbd { /* (a key, drawn as a keycap: one per key, so ⌘↵ is two; 20px like a chip; no margin of its own: a button's gap or the sentence's space sets it apart) */
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 4px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); border-radius: var(--r-mark); background: color-mix(in srgb, currentColor 7%, transparent);
+  font: 500 var(--fs-micro)/1 var(--sans); letter-spacing: 0; white-space: nowrap; vertical-align: middle;
+}
+.kbd + .kbd { margin-left: 3px; }
+.ok-text { color: var(--ok); }
+
+/* ---------- pages ---------- */
+.page { flex: 1; min-height: 0; overflow-y: auto; }
+/* One column on every page (--page-w), one head: the title at the left on a 32px row, the section's tabs or the page's
+   actions at the right of that same row, the subtitle under the title. A page's body may ask for the wide column. */
+.page-inner { --pad-top: 30px; max-width: calc(var(--page-w) + 2 * var(--page-gutter)); margin: 0 auto; padding: var(--pad-top) var(--page-gutter) 90px; display: flex; flex-direction: column; gap: 16px; container: page / inline-size; }
+.page-inner > div:empty { display: none; }  /* (a host not filled yet takes no gap) */
+.page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px 20px; margin: 0; }
+.page-head > :first-child { flex: 1; min-width: 0; }
+.page-head > :not(:first-child) { flex: none; }
+@container page (max-width: 560px) { .page-head { flex-wrap: wrap; } }
+/* A scrolling page's header stays put and the page passes behind it, fading out under its lower edge (so the edge fade
+   at the very top isn't needed). Not in a window too short to spare the room. */
+@media (min-height: 560px) {
+  .page.scroll > .page-inner > .page-head {
+    position: sticky; top: 0; z-index: 6; background: var(--bg);
+    margin-inline: -8px; padding: 14px 8px 8px; margin-top: -14px;
+  }
+  /* First on the page, it starts where it pins: the page's top padding is its own, so it never moves. */
+  .page.scroll > .page-inner > .page-head:first-child {
+    margin-top: calc(-1 * var(--pad-top)); padding-top: var(--pad-top);
+  }
+  .page.scroll > .page-inner > .page-head::after {
+    content: ""; position: absolute; inset: 100% 0 auto; height: 18px; pointer-events: none; background: linear-gradient(var(--bg), transparent);
+  }
+  .fade-top.scrolled:has(> .page-inner > .page-head) { -webkit-mask-image: none; mask-image: none; }
+}
+.page-head h1 { font: 600 var(--fs-page-title)/32px var(--sans); letter-spacing: -0.01em; margin: 0; }
+.page-head .sub { color: var(--text-2); margin: 4px 0 0; text-wrap: pretty; }  /* (beside the tabs it may wrap: never one word alone on the last line) */
+.page-head .sub a { color: var(--text); }
+.eyebrow { font-size: var(--fs-caption); color: var(--muted); font-weight: 500; }
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; font-size: var(--fs-footnote); margin-bottom: 4px; }
+.back:hover { color: var(--text); }
+.back svg { width: var(--icon-sm); height: var(--icon-sm); }
+.page-loading { flex: 1; display: grid; place-items: center; }
+.spin svg, .spark.spin svg { width: var(--icon-xl); height: var(--icon-xl); animation: spin 2.4s linear infinite; }
+.empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 48px 20px; }
+.empty-state h2 { font-weight: 600; margin: 6px 0 0; font-size: var(--fs-heading); }
+.empty-state .ic svg { width: var(--icon-xl); height: var(--icon-xl); color: var(--muted); }
+.empty-state.compact { padding: 18px; }
+
+/* ---------- cards ---------- */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 16px; }
+.card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.card-head h3 { margin: 0; font-size: var(--fs-heading); font-weight: 600; display: flex; align-items: center; gap: 8px; flex: 1; }
+.card-head h3 .ic svg { color: var(--muted); }
+.card-head h3 a { text-decoration: none; }
+.card-head > a { color: var(--text); }  /* (a link at the head's side looks like one: the text colour, underlined; the meta text in that slot stays muted) */
+.card p { margin: 6px 0; }
+/* The card's 16px inset is all there is over its first line and under its last. (:where keeps these as weak as
+   `.card p`: a component's own margin still wins.) */
+.card > :is(p, ul, ol):where(:first-child) { margin-top: 0; }
+.card > :is(p, ul, ol):where(:last-child), .fold-body > p:where(:last-child) { margin-bottom: 0; }
+.empty-state > p { margin: 0; }  /* (after `.card p`: in a card too, the empty state's 8px gap is its whole spacing) */
+.grid { display: grid; gap: 16px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* ---------- buttons, chips, fields ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: var(--ctl); padding: 0 12px; white-space: nowrap;
+  border: 1px solid transparent; border-radius: var(--r-ctl); background: var(--lh-btn); color: var(--text); font-size: var(--fs-footnote); text-decoration: none;
+}
+.btn:hover:where(:not(:disabled)) { background: var(--lh-btn-hover); }
+/* Two actions side by side are the same width; on a very narrow page they stack. */
+.row-gap:has(> .btn:first-child + .btn:last-child) { display: inline-grid; grid-template-columns: 1fr 1fr; width: fit-content; }
+@container (max-width: 440px) { .row-gap:has(> .btn:first-child + .btn:last-child) { display: flex; } }
+.row-gap > .btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }  /* (a long label is cut at its card's edge, never past it) */
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn svg { width: var(--icon-sm); height: var(--icon-sm); }
+.btn.primary { background: var(--act); border-color: var(--act); color: var(--on-act); }
+.btn.primary:hover:where(:not(:disabled)) { background: var(--act-hover); border-color: var(--act-hover); }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--text-2); }
+.btn.ghost:hover:where(:not(:disabled)) { background: var(--hover); }
+.btn.danger { color: var(--danger); }
+.btn.primary.danger { background: var(--lh-danger-fill); border-color: var(--lh-danger-fill); color: var(--lh-on-danger); }
+.btn.primary.danger:hover:where(:not(:disabled)) { background: var(--lh-danger-fill-hover); border-color: var(--lh-danger-fill-hover); }
+/* A primary button that cannot be pressed: the secondary fill with dimmed text, in both themes (half of the dark theme's light fill read as enabled). */
+.btn.primary:disabled { opacity: 1; background: var(--lh-btn); border-color: transparent; color: var(--lh-text-disabled); }
+.chip { display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; height: 20px; font-size: var(--fs-caption); padding: 0 8px; border-radius: var(--r-pill); background: var(--hover); color: var(--text-2); white-space: nowrap; }  /* (20px, filled or outlined) */
+a.chip { text-decoration: none; }
+.chip .ic svg { width: var(--icon-sm); height: var(--icon-sm); }
+.chip svg { width: var(--icon-sm); height: var(--icon-sm); }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--danger-soft); color: var(--danger); }
+.chip.co-chip { background: transparent; border: 1px solid var(--border); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fchip {
+  display: inline-flex; align-items: center; gap: 6px; height: var(--ctl); padding: 0 12px; border-radius: var(--r-ctl); font-size: var(--fs-footnote);
+  border: 1px solid var(--border); background: transparent; color: var(--text-2); text-decoration: none;
+}
+.fchip:hover { border-color: var(--border-strong); color: var(--text); }
+.fchip.on { border-color: var(--act-edge); background: var(--act-soft); color: var(--text); }  /* (picked, as an option is) */
+.fchip b { font-weight: 600; color: var(--text); }
+.fchip.on b { color: inherit; }
+.field { display: flex; flex-direction: column; gap: 5px; margin: 10px 0; font-size: var(--fs-footnote); color: var(--text-2); }
+.field input, .field textarea, input[type="date"], .search input {
+  border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--field); padding: 8px 12px; outline: none; resize: vertical;
+}
+.field input, input[type="date"], .search input { height: var(--ctl); padding-block: 0; }
+.field input:focus, .field textarea:focus { border-color: var(--focus); }
+.search input:focus, input[type="date"]:focus { border-color: var(--focus); }
+/* Equal segments, whatever their labels. */
+.seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: var(--ctl); border-radius: var(--r-ctl); overflow: hidden; width: fit-content; }
+.seg button { height: 100%; border: 0; background: transparent; padding: 0 14px; color: var(--text-2); white-space: nowrap; }
+.seg button.on { background: var(--lh-seg-thumb); color: var(--text); }
+
+/* ---------- ring and bar ---------- */
+.ring { position: relative; display: inline-grid; place-items: center; flex: none; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ring circle { transition: stroke-dashoffset 0.5s ease; }
+.ring-label { position: relative; font-size: var(--fs-footnote); line-height: 1; text-align: center; }
+.ring-label b { font-weight: 600; }
+.ring-label small { color: var(--muted); font-size: var(--fs-micro); }
+.bar { display: inline-block; flex: 1; height: 6px; border-radius: var(--r-pill); background: var(--ring-track); overflow: hidden; min-width: 40px; }
+.bar > span { display: block; height: 100%; background: var(--accent); border-radius: var(--r-pill); transition: width 0.4s ease; }
+.bar.good > span { background: var(--ok); }
+.bar.weak > span { background: var(--warn); }
+
+/* ---------- modal ---------- */
+.modal-back { position: fixed; inset: 0; background: var(--lh-scrim); display: grid; place-items: center; z-index: 60; }
+.modal { width: min(480px, calc(100vw - 32px)); max-height: calc(100vh - 64px); display: flex; flex-direction: column; background: var(--lh-popover); border: 1px solid var(--border); border-radius: var(--r-panel); box-shadow: var(--lh-shadow-pop); }
+.modal.wide { width: min(calc(var(--page-w) + 2 * var(--page-gutter)), calc(100vw - 32px)); }
+/* One 24px inset: the title, the body, the buttons, and the glyph of the close button (the X fills 10 of its 28px, so 9px of the button hangs out). */
+.modal-head { display: flex; align-items: center; gap: 8px; padding: 16px 24px 4px; }
+.modal-head .icon-btn { margin-right: -9px; }
+.modal-head h3 { margin: 0; flex: 1; font-weight: 600; font-size: var(--fs-heading); }
+.modal-body { padding: 4px 24px; overflow-y: auto; }
+.confirm-text { margin: 4px 0 2px; color: var(--text-2); line-height: 1.5; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 24px 24px; }
+.modal-foot:empty { display: none; }  /* (a dialog without buttons, "Who's learning?": no 40px of empty foot) */
+.modal-body:has(+ .modal-foot:empty) { padding-bottom: 24px; }
+
+/* ---------- stat tiles, activity ---------- */
+.stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.stat-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.stat-label { display: flex; align-items: flex-start; gap: 6px; font-size: var(--fs-footnote); line-height: 1.35; color: var(--muted); align-self: stretch; min-width: 0; }
+.stat-label > span { min-width: 0; }  /* a long label wraps inside the tile */
+.stat-tile b { font-size: var(--fs-page-title); line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat-tile b small { font-size: var(--fs-footnote); color: var(--muted); font-weight: 400; letter-spacing: 0; margin-left: 1px; }
+.activity { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 10px; padding: 6px 0; font-size: var(--fs-body); }
+.act-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); opacity: 0.7; }
+
+/* ---------- the question player (exams, review) ---------- */
+.player-progress { flex: 1; display: flex; }
+.player-progress .bar { flex: 1; }
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option {
+  display: flex; align-items: flex-start; gap: 12px; text-align: left; width: 100%; padding: 8px 12px; border-radius: var(--r-ctl);
+  border: 1px solid var(--border); background: var(--surface); transition: border-color 0.12s, background 0.12s;
+  min-height: var(--ctl-lg);
+}
+.option:hover:where(:not(:disabled)) { border-color: var(--border-strong); }  /* (weighs less than .picked: hovering a picked option keeps its edge) */
+.option:disabled { cursor: default; }
+.option.picked { border-color: var(--act-edge); background: var(--act-soft); }
+.option.right { border-color: var(--ok); background: var(--ok-soft); }
+.option.wrong { border-color: var(--danger); background: var(--danger-soft); }
+.option.dim { opacity: 0.6; }
+.opt-key { width: var(--icon-lg); height: var(--icon-lg); flex: none; border-radius: var(--r-item); border: 1px solid var(--border-strong); display: grid; place-items: center; font-size: var(--fs-caption); color: var(--muted); margin-top: 1px; }
+.options.single .opt-key { border-radius: 50%; }
+.option.picked .opt-key { border-color: var(--act); background: var(--act); color: var(--on-act); }
+.opt-text { flex: 1; min-width: 0; }
+.opt-text p { margin: 0; }
+.opt-text pre { margin: 0; }
+.verdict { display: flex; align-items: center; gap: 8px; font-weight: 600; margin: 18px 0 8px; font-size: var(--fs-heading); flex-wrap: wrap; }
+.verdict.ok { color: var(--ok); }
+.verdict.bad { color: var(--danger); }
+.verdict .muted { font-weight: 400; }
+
+/* ---------- search, dropdowns, history rows ---------- */
+.search { display: flex; align-items: center; flex: 1; min-width: 200px; position: relative; }  /* (no gap: the icon is laid over the box, and its holder takes no room) */
+.search svg { width: var(--icon); height: var(--icon); position: absolute; left: 10px; color: var(--muted); }
+.search input { width: 100%; padding-left: 32px; }
+/* Every dropdown gets our own chevron, inset like the text (the native arrow hugs the border). A mid grey reads in
+   both themes. (The :not()s outrank a page's own `select` rules, whose background shorthand would drop the chevron.) */
+select:not([multiple]):not([size]) {
+  appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23878787' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 11px center; background-size: 14px;
+}
+.reported { color: var(--accent-strong); }
+.hist-row { display: grid; grid-template-columns: 80px 100px 120px 1fr; gap: 10px; align-items: center; padding: 6px 0; font-size: var(--fs-footnote); }
+
+/* ---------- unit tiles, tabs, exercise list ---------- */
+.week-top { display: flex; align-items: center; justify-content: space-between; }
+.week-n { font-size: var(--fs-caption); font-weight: 500; color: var(--muted); }
+.week-title { font-weight: 600; font-size: var(--fs-heading); line-height: 1.35; }
+.week-parts { display: flex; gap: 4px; flex-wrap: wrap; }
+.week-parts span { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; font-size: var(--fs-micro); border-radius: var(--r-pill); background: var(--hover); color: var(--text-2); }  /* (as tall as a chip and the level badge) */
+.week-parts span.some { background: var(--accent-soft); color: var(--accent-strong); }
+.week-parts span.full { background: var(--ok-soft); color: var(--ok); }
+.tabs { display: flex; gap: 2px; margin-bottom: 4px; overflow-x: auto; overflow-y: hidden; }
+/* Scrolls sideways when narrow, with a hairline scrollbar (the standard properties would override this size in Chrome). */
+.tabs { scrollbar-width: auto; scrollbar-color: auto; }
+.tabs::-webkit-scrollbar { height: 3px; }
+.tabs::-webkit-scrollbar-thumb { border: 0; border-radius: 3px; background: var(--scroll-thumb); }
+@supports (-moz-appearance: none) { .tabs { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; } }
+.tab { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.tab:hover { color: var(--text); }
+.tab.on { color: var(--text); font-weight: 500; }
+.tab-check svg { width: 12px; height: 12px; color: var(--ok); }
+.ex-list { padding: 12px 8px; position: sticky; top: 0; }
+.ex-list .card-head { padding: 0 8px; }
+.ex-foot { display: flex; justify-content: space-between; margin-top: 8px; padding: 0 2px; }
+
+/* ---------- assistant additions ---------- */
+#assistant-fab {
+  width: var(--ctl); height: var(--ctl); border-radius: var(--r-ctl); border: 0;
+  background: transparent; display: inline-flex; align-items: center; justify-content: center; color: var(--agent);
+  transition: background 0.12s;
+}
+#assistant-fab:hover { background: var(--hover); }
+#assistant-fab svg { width: var(--icon-lg); height: var(--icon-lg); }
+.mode-chip { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 2px 4px 2px 8px; border-radius: var(--r-pill); background: var(--hover); color: var(--text-2); font-size: var(--fs-caption); max-width: 60%; }
+.mode-chip > svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
+.mode-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mode-chip button { border: 0; background: var(--surface); color: var(--text); border-radius: var(--r-pill); font-size: var(--fs-caption); padding: 1px 8px; white-space: nowrap; }
+.mode-chip button.x { background: transparent; padding: 0 2px; display: inline-flex; }
+.mode-chip button.x svg { width: var(--icon-sm); height: var(--icon-sm); }
+.interview-badge { font-size: var(--fs-caption); color: var(--muted); white-space: nowrap; }  /* ("Help limited: exam in progress": a label like the context's, not an alarm) */
+.msg.user.in-roleplay .bubble { border: 1px solid var(--border-strong); }
+
+/* Layout follows the page column's own width, which the assistant panel narrows as much as the window does. */
+@container page (max-width: 820px) {
+  .grid.two { grid-template-columns: minmax(0, 1fr); }
+}
+@container page (max-width: 560px) {
+  .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+  .grid.two { grid-template-columns: minmax(0, 1fr); }
+  .ex-list { position: static; }
+}
+@media (max-width: 900px) {
+  .page-inner { --pad-top: 20px; padding: var(--pad-top) 16px 80px; }
+}
+
+/* ---------- a unit's page: fixed header and tabs, the tab fills the rest ---------- */
+.week-page { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.week-header { flex: none; padding: 0 28px; }
+.week-header-inner, .week-body-inner { max-width: 1400px; margin: 0 auto; }
+.week-bar { display: flex; align-items: center; gap: 12px; height: 46px; min-width: 0; }  /* (the title-bar row's height: its buttons and this row share one centre line) */
+.week-bar .eyebrow { flex: none; }
+.week-bar h1 { font-weight: 600; font-size: var(--fs-title); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.week-steps { display: inline-flex; gap: 4px; flex: none; padding-left: 12px; margin-left: 4px; }
+.week-header .tabs { margin-bottom: 0; }
+.week-body { flex: 1; min-height: 0; padding: 0 28px; }
+.week-body.scroll { overflow-y: auto; }
+.week-body-inner { padding: 16px 0 80px; display: flex; flex-direction: column; gap: 16px; }
+.week-body.fill .week-body-inner { height: 100%; padding: 14px 0 16px; }
+/* A filling tab (the reader): its side columns scroll on their own. */
+.week-body.fill .ex-list { overflow-y: auto; min-height: 0; position: static; }
+
+/* The assistant writing in the Playground */
+.codeblock.to-playground .cb-head > span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); font-weight: 600; }
+.pg-note { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--surface-2); color: var(--text); text-decoration: none; font-size: var(--fs-footnote); }
+.pg-note > svg { width: var(--icon-sm); height: var(--icon-sm); color: var(--text-2); flex: none; }
+.pg-note span:first-of-type { flex: 1; }
+.pg-open { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 600; }
+.pg-open svg { width: var(--icon-sm); height: var(--icon-sm); }

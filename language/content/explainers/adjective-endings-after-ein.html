@@ -1,0 +1,60 @@
+<!--card {"id": "adjective-endings-after-ein", "title": "After ein: the adjective shows the gender", "level": "A2", "summary": "Ein has no ending, so it can't show the gender. The adjective takes the -r of der or the -s of das: ein guter Mann, ein gutes Kind.", "points": ["a2-05/adjektiv-unbestimmter-artikel"]} -->
+<style>
+  .ex-sentence.ae-line { gap: 0; align-items: baseline; font-family: var(--serif); font-size: 26px; line-height: 1.3; }
+  .ae-slot { display: inline-grid; align-items: baseline; }
+  .ae-slot > span { grid-area: 1 / 1; transition: opacity .25s; }
+  .ae-art > span { justify-self: end; }
+  .ae-word { margin-left: .28em; }
+  .ae-end { color: var(--accent); font-weight: 700; }
+  .ae-end.on { border-radius: 3px; background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+</style>
+<p class="ex-idea"><span class="de">Ein</span> has no ending, so it can't show the gender. The adjective shows it instead: <span class="de">ein gut<b>er</b> Mann, ein gut<b>es</b> Kind</span>.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <div class="ex-sentence ae-line">
+      <span class="ae-slot ae-art" data-t="art"><span data-t="de">de</span><span data-t="da">da</span><span data-t="ein">ein</span></span>
+      <span class="ae-slot ae-end" data-t="end"><span data-t="r">r</span><span data-t="s">s</span></span>
+      <span class="ae-word" data-t="gute">gute</span>
+      <span class="ae-slot ae-word" data-t="noun"><span data-t="mann">Mann</span><span data-t="kind">Kind</span></span>
+    </div>
+  </div>
+  <div class="ex-step" data-order="art end gute noun" data-on="end"><span class="de">Der</span> ends in -r, and here that shows the noun is masculine. <span class="de" data-say="der gute Mann">der gute Mann</span> <span class="en">the good man</span></div>
+  <div class="ex-step" data-order="art gute end noun" data-show="ein" data-hide="de" data-on="end"><span class="de">Ein</span> has no ending, so the -r moves to the adjective. <span class="de" data-say="ein guter Mann">ein guter Mann</span> <span class="en">a good man</span></div>
+  <div class="ex-step" data-order="art end gute noun" data-show="da s kind" data-hide="ein r mann" data-on="end"><span class="de">Das</span> ends in -s, and that shows the noun is neuter. <span class="de" data-say="das gute Kind">das gute Kind</span> <span class="en">the good child</span></div>
+  <div class="ex-step" data-order="art gute end noun" data-show="ein" data-hide="da" data-on="end">Again <span class="de">ein</span> has no ending, so the -s moves across. <span class="de" data-say="ein gutes Kind">ein gutes Kind</span> <span class="en">a good child</span></div>
+</div>
+<div class="ex-list">
+  <span class="ex-label">Kein and mein work the same way</span>
+  <div class="ex-ex"><span class="de" data-say="Das ist kein neuer Tisch.">Das ist kein neu<b>er</b> Tisch.</span><span class="en">This isn't a new table.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Wir haben kein altes Auto.">Wir haben kein alt<b>es</b> Auto.</span><span class="en">We don't have an old car.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Das ist mein kleiner Bruder.">Das ist mein klein<b>er</b> Bruder.</span><span class="en">This is my little brother.</span></div>
+</div>
+<p class="ex-pitfall">The ending only moves when <span class="de">ein</span> has no ending. <span class="de">Einen</span> shows the gender itself, so the adjective takes -en: <span class="de" data-say="Ich suche einen guten Arzt.">Ich suche einen guten Arzt.</span> <span class="en">I'm looking for a good doctor.</span></p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">That's a good film. (der Film)</span><span class="ex-a de">Das ist ein guter Film.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">That's a big house. (das Haus)</span><span class="ex-a de">Das ist ein großes Haus.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">I'm drinking a hot coffee. (der Kaffee)</span><span class="ex-a de">Ich trinke einen heißen Kaffee.</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Das ist ein ___ Hund. (klein)", "answers": ["kleiner"], "en": "That's a small dog."},
+{"type": "gap", "prompt": "Das ist ein ___ Buch. (neu)", "answers": ["neues"], "en": "That's a new book."},
+{"type": "gap", "prompt": "Das ist unser ___ Zimmer. (hell)", "answers": ["helles"], "en": "This is our bright room.", "explain": "Unser has no ending here and Zimmer is neuter, so the adjective takes the -s of das."},
+{"type": "gap", "prompt": "Mein ___ Sohn geht noch nicht zur Schule. (klein)", "answers": ["kleiner"], "en": "My little son doesn't go to school yet.", "explain": "Mein has no ending and Sohn is masculine, so the adjective takes the -r of der."},
+{"type": "choice", "prompt": "Das ist ein ___ Garten.", "options": ["schönen", "schöner", "schönes"], "answer": 1, "explain": "Der Garten is masculine and ein has no ending, so the adjective takes -er."},
+{"type": "choice", "prompt": "Das ist ein ___ Kleid.", "options": ["rotes", "roter", "roten"], "answer": 0, "explain": "Das Kleid is neuter and ein has no ending, so the adjective takes -es."},
+{"type": "choice", "prompt": "Das ist kein ___ Problem.", "options": ["großer", "großen", "großes"], "answer": 2, "explain": "Das Problem is neuter and kein works like ein, with no ending, so the adjective takes -es."},
+{"type": "choice", "prompt": "Ich kaufe ein ___ Brot.", "options": ["frischen", "frisches", "frischer"], "answer": 1, "explain": "Das Brot is neuter. In the accusative ein still has no ending, so the adjective keeps -es."},
+{"type": "choice", "prompt": "Ich kaufe einen ___ Mantel.", "options": ["warmer", "warmes", "warmen"], "answer": 2, "explain": "Einen already shows the gender with its own ending, so the adjective takes -en."},
+{"type": "transform", "prompt": "Use 'ein' instead of 'der': Der junge Arzt kommt aus Wien.", "answers": ["Ein junger Arzt kommt aus Wien."], "explain": "Der loses its -r when it becomes ein, so the -r moves to the adjective."},
+{"type": "transform", "prompt": "Use 'ein' instead of 'das': Das kleine Mädchen spielt im Garten.", "answers": ["Ein kleines Mädchen spielt im Garten."], "explain": "Das Mädchen is neuter, so the -s moves to the adjective."},
+{"type": "transform", "prompt": "Use 'kein' instead of 'ein': Hier gibt es ein billiges Zimmer.", "answers": ["Hier gibt es kein billiges Zimmer.", "Es gibt hier kein billiges Zimmer."], "explain": "Kein works like ein, so the adjective keeps -es."},
+{"type": "transform", "prompt": "Make one sentence: Das ist ein Bett. Es ist teuer. Start with: Das ist ein ...", "answers": ["Das ist ein teures Bett."], "explain": "Das Bett is neuter, so the adjective takes -es, and teuer loses its second e: teures."},
+{"type": "order", "words": ["ist", "Geschenk", "schönes", "Das", "ein", "."], "answers": ["Das ist ein schönes Geschenk."]},
+{"type": "order", "words": ["kommt", "Kollege", "neuer", "Morgen", "mein", "."], "answers": ["Morgen kommt mein neuer Kollege."]},
+{"type": "gap", "prompt": "Das ist ein ___ Pullover und das ist ein ___ Hemd. (warm, weiß)", "answers": ["warmer | weißes"], "en": "That's a warm jumper and that's a white shirt.", "explain": "Der Pullover is masculine, so -er. Das Hemd is neuter, so -es."},
+{"type": "gap", "prompt": "Wir haben einen ___ Hund und ein ___ Haus. (groß, klein)", "answers": ["großen | kleines"], "en": "We have a big dog and a small house.", "explain": "Einen shows the gender itself, so -en. Ein has no ending and Haus is neuter, so -es."},
+{"type": "translate", "prompt": "My new bike is red.", "answers": ["Mein neues Fahrrad ist rot.", "Mein neues Rad ist rot."]},
+{"type": "translate", "prompt": "A new (male) teacher is coming tomorrow.", "answers": ["Ein neuer Lehrer kommt morgen.", "Morgen kommt ein neuer Lehrer."]},
+{"type": "translate", "prompt": "We have a big table and a small bed.", "answers": ["Wir haben einen großen Tisch und ein kleines Bett."], "explain": "Einen shows the gender itself, so the adjective takes -en. Ein has no ending and Bett is neuter, so the adjective takes -es."}
+] -->

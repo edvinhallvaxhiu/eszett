@@ -1,0 +1,58 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a2-01",
+ "title": "Neu im Haus",
+ "setting_en": "You have just moved into a flat. On the stairs you meet a neighbour for the first time. Introduce yourself and find out how things work in the building.",
+ "role": "Herr Becker, about 65, retired, has lived in the building for 30 years. Friendly, curious and a bit chatty; uses 'Sie'. Speaks simple A2 German: short sentences, present tense and Perfekt, everyday words. If the learner doesn't understand, he repeats more slowly with simpler words. If asked about rent or extra costs, he gives rough figures (Kaltmiete, Nebenkosten).",
+ "opener": "Guten Tag! Sind Sie neu hier im Haus? Ich bin Herr Becker. Ich wohne im Erdgeschoss.",
+ "beats": [
+  {
+   "partner": "Greets the learner on the stairs, says he is Herr Becker from the ground floor and asks if they are new.",
+   "task": "Say you have just moved in and introduce yourself.",
+   "guide": "Yes, I've just moved in. My name is … Pleased to meet you!",
+   "model": "Ja, ich bin gerade eingezogen. Ich heiße … Freut mich!"
+  },
+  {
+   "partner": "Says he is pleased to meet them too and asks which flat is theirs.",
+   "task": "Say where in the building you live.",
+   "guide": "I live upstairs, next to Ms …",
+   "model": "Ich wohne oben, neben Frau …"
+  },
+  {
+   "partner": "Says that is a nice flat and asks how they like it.",
+   "task": "Describe your flat: the rooms, the balcony, the light.",
+   "guide": "My flat has … rooms and a balcony. It's very bright and quiet.",
+   "model": "Meine Wohnung hat … Zimmer und einen Balkon. Sie ist sehr hell und ruhig."
+  },
+  {
+   "partner": "Is glad they like it and asks where they lived before.",
+   "task": "Say where you come from and where you lived before.",
+   "guide": "I come from … Before, I lived in a flat share in …",
+   "model": "Ich komme aus … Vorher habe ich in einer WG in … gewohnt."
+  },
+  {
+   "partner": "Reacts with interest, says he has lived here for 30 years and offers to help.",
+   "task": "Ask Herr Becker where the bins are.",
+   "guide": "That's kind! Where are the bins, actually?",
+   "model": "Das ist nett! Wo stehen eigentlich die Mülltonnen?"
+  },
+  {
+   "partner": "Says the bins are behind the building, next to the garden door.",
+   "task": "Ask where you can put your bike.",
+   "guide": "Thank you! And where can I put my bike?",
+   "model": "Danke! Und wohin kann ich mein Fahrrad stellen?"
+  },
+  {
+   "partner": "Says bikes go in the cellar; the cellar stairs are next to the lift.",
+   "task": "Ask how high the extra costs are here.",
+   "guide": "One more question: how much are the extra costs here?",
+   "model": "Noch eine Frage: Wie hoch sind hier die Nebenkosten?"
+  },
+  {
+   "partner": "Gives rough figures for the rent and extra costs, then says he must go shopping.",
+   "task": "Thank Herr Becker and say goodbye.",
+   "guide": "Thanks a lot for the information! See you soon!",
+   "model": "Vielen Dank für die Infos! Bis bald!"
+  }
+ ]
+}

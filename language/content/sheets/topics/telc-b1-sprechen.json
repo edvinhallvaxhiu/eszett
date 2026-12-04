@@ -1,0 +1,205 @@
+{
+  "id": "telc-b1-sprechen",
+  "title": "telc B1: Mündlicher Ausdruck",
+  "subtitle": "Phrases for the three parts of the speaking exam",
+  "level": "B1",
+  "pages": 1,
+  "part": "sprechen",
+  "blocks": [
+    {
+      "id": "du-oder-sie",
+      "type": "phrases",
+      "title": "Teil 1: du oder Sie?",
+      "subtitle": "Getting started politely",
+      "rows": [
+        {"de": "**Wollen wir** uns duzen?", "en": "Shall we use du?"},
+        {"de": "**Von mir aus** gern.", "en": "Fine by me."},
+        {"de": "**Freut mich**, dich / Sie kennenzulernen.", "en": "Nice to meet you."},
+        {"de": "**Und du?** / **Und wie ist das bei dir?**", "en": "And you? / What about you?"}
+      ]
+    },
+    {
+      "id": "fragen",
+      "type": "phrases",
+      "title": "Teil 1: Fragen stellen",
+      "subtitle": "Getting to know your partner",
+      "units": ["a1-01"],
+      "points": ["a1-01/sein-pronomen-w-fragen"],
+      "rows": [
+        {"de": "**Woher** kommst du, und **wo** wohnst du jetzt?", "en": "Where are you from, and where do you live now?"},
+        {"de": "**Wie gefällt** es dir dort?", "en": "How do you like it there?"},
+        {"de": "**Mit wem** wohnst du zusammen? Hast du Familie?", "en": "Who do you live with? Do you have a family?"},
+        {"de": "**Was machst du beruflich**, oder studierst du noch?", "en": "What do you do for a living, or are you still studying?"},
+        {"de": "**Welche Sprachen** sprichst du?", "en": "Which languages do you speak?"},
+        {"de": "**Wie lange** lernst du schon Deutsch, und **wo** hast du es gelernt?", "en": "How long have you been learning German, and where did you learn it?"},
+        {"de": "**Was machst du gern** in deiner Freizeit / am Wochenende?", "en": "What do you like doing in your free time / at the weekend?"}
+      ]
+    },
+    {
+      "id": "sich-vorstellen",
+      "type": "phrases",
+      "title": "Teil 1: von sich erzählen",
+      "subtitle": "A frame to fill in with your own details",
+      "rows": [
+        {"de": "Ich heiße [Name] und komme aus [Land].", "en": "My name is … and I'm from …"},
+        {"de": "Ich lebe **seit** [Zahl] Jahren in [Stadt].", "en": "I've been living in … for … years."},
+        {"de": "Ich wohne in [einer Wohnung / einem Haus]. Das gefällt mir, **weil** …", "en": "I live in … I like it because …"},
+        {"de": "Ich bin [verheiratet / ledig] und habe [keine / zwei] Kinder.", "en": "I'm married / single and have no / two children."},
+        {"de": "Ich arbeite **als** [Beruf] **bei** [Firma]. / Ich studiere [Fach].", "en": "I work as … at … / I study …"},
+        {"de": "Ich spreche [Sprachen]. [Sprache] habe ich in der Schule gelernt.", "en": "I speak … I learnt … at school."},
+        {"de": "Deutsch lerne ich [im Kurs / online]. Es ist nicht leicht, **aber** …", "en": "I'm learning German … It isn't easy, but …"},
+        {"de": "Am Wochenende [treffe ich Freunde]. **Außerdem** [fahre ich gern Rad].", "en": "At the weekend I … I also like …"}
+      ],
+      "note": "Answer in whole sentences and add a reason (weil, deshalb), then ask back: a bare 'Ja.' or 'Berlin.' gives the examiners nothing to score."
+    },
+    {
+      "id": "berichten",
+      "type": "phrases",
+      "title": "Teil 2: berichten",
+      "subtitle": "Saying what the person in your text thinks",
+      "units": ["a2-02"],
+      "points": ["a2-02/nebensatz-weil-dass"],
+      "rows": [
+        {"de": "**In meinem Text geht es um** [Thema].", "en": "My text is about …"},
+        {"de": "Ich habe **die Meinung von** [Name] **gelesen**.", "en": "I read …'s opinion."},
+        {"de": "[Name] ist [Alter] Jahre alt und arbeitet als [Beruf].", "en": "… is … years old and works as …"},
+        {"de": "**Er / Sie schreibt**, **dass** …", "en": "He / she writes that …"},
+        {"de": "**Er / Sie findet es gut / nicht gut**, **dass** …", "en": "He / she thinks it's good / not good that …"},
+        {"de": "**Er / Sie berichtet über** seine / ihre Erfahrungen mit …", "en": "He / she reports on his / her experiences with …"}
+      ]
+    },
+    {
+      "id": "meinung",
+      "type": "phrases",
+      "title": "Teil 2: die eigene Meinung",
+      "subtitle": "Giving your opinion and your experience",
+      "units": ["b1-14"],
+      "points": ["b1-14/redemittel-meinung"],
+      "rows": [
+        {"de": "**Ich bin der Meinung**, dass …", "en": "I'm of the opinion that …"},
+        {"de": "**Meiner Meinung nach ist** das …", "en": "In my opinion that is …"},
+        {"de": "**Ich finde / denke / glaube**, dass …", "en": "I find / think / believe that …"},
+        {"de": "**Aus meiner Sicht** …", "en": "From my point of view …"},
+        {"de": "**Ich finde es besser, wenn** …", "en": "I think it's better if …"},
+        {"de": "**Ich habe** damit **gute / schlechte Erfahrungen gemacht**.", "en": "I've had good / bad experiences with that."},
+        {"de": "**In meinem Heimatland** ist das anders: …", "en": "In my home country it's different: …"}
+      ],
+      "note": "After Meiner Meinung nach the verb comes next: Meiner Meinung nach **ist** …, not ~~Meiner Meinung nach das ist~~."
+    },
+    {
+      "id": "zustimmen-widersprechen",
+      "type": "phrases",
+      "title": "Teil 2: zustimmen, widersprechen",
+      "subtitle": "Agreeing and disagreeing",
+      "units": ["b1-14"],
+      "points": ["b1-14/redemittel-meinung"],
+      "rows": [
+        {"de": "**Da hast du recht.** / **Das stimmt.**", "en": "You're right. / That's true."},
+        {"de": "**Ich bin derselben Meinung wie** [Name].", "en": "I agree with …"},
+        {"de": "**Ich sehe das genauso.**", "en": "I see it the same way."},
+        {"de": "**Das stimmt, aber** …", "en": "That's true, but …"},
+        {"de": "**Ich sehe das anders.**", "en": "I see that differently."},
+        {"de": "**Da bin ich nicht ganz sicher.**", "en": "I'm not quite sure about that."}
+      ]
+    },
+    {
+      "id": "nachfragen",
+      "type": "phrases",
+      "title": "Teil 2: nachfragen",
+      "subtitle": "Asking your partner",
+      "rows": [
+        {"de": "**Was meinst du damit?**", "en": "What do you mean by that?"},
+        {"de": "**Was denkst du darüber?**", "en": "What do you think about it?"},
+        {"de": "**Kannst du mir mehr darüber erzählen?**", "en": "Can you tell me more about it?"},
+        {"de": "**Hast du** damit **Erfahrungen gemacht?**", "en": "Have you had any experience with that?"},
+        {"de": "**Kannst du das bitte noch einmal sagen?**", "en": "Could you say that again, please?"}
+      ]
+    },
+    {
+      "id": "bild",
+      "type": "phrases",
+      "title": "Ein Bild beschreiben",
+      "subtitle": "What you see, and what you think",
+      "units": ["a2-01"],
+      "points": ["a2-01/wechselpraepositionen-wo-wohin"],
+      "rows": [
+        {"de": "**Auf dem Bild sieht man** …", "en": "In the picture you can see …"},
+        {"de": "**Im Vordergrund / Im Hintergrund** sieht man …", "en": "In the foreground / background you can see …"},
+        {"de": "**Links / Rechts / In der Mitte** sitzt …", "en": "On the left / on the right / in the middle … is sitting"},
+        {"de": "**Ich glaube**, die Leute sind gerade …", "en": "I think the people are just …"},
+        {"de": "**Vielleicht** … / **Wahrscheinlich** …", "en": "Maybe … / Probably …"},
+        {"de": "**Das erinnert mich an** …", "en": "That reminds me of …"}
+      ]
+    },
+    {
+      "id": "vorschlagen",
+      "type": "phrases",
+      "title": "Teil 3: Vorschläge machen",
+      "subtitle": "Planning something together",
+      "units": ["a2-08", "b1-04"],
+      "points": ["b1-04/konjunktiv-2-ratschlaege", "a2-08/konjunktiv2-hoefliche-bitten"],
+      "rows": [
+        {"de": "**Wir könnten** … / **Wir sollten** …", "en": "We could … / We should …"},
+        {"de": "**Wie wäre es, wenn** wir …?", "en": "How about if we …?"},
+        {"de": "**Wie wäre es mit** [einem Picknick]?", "en": "How about a picnic?"},
+        {"de": "**Lass uns doch** …", "en": "Let's …"},
+        {"de": "**Sollen wir** …?", "en": "Shall we …?"},
+        {"de": "**Hast du Lust**, … zu …?", "en": "Do you feel like …?"},
+        {"de": "**Ich schlage vor, dass** wir …", "en": "I suggest that we …"},
+        {"de": "**Was hältst du davon, wenn** …?", "en": "What do you think about …?"}
+      ]
+    },
+    {
+      "id": "zustimmung",
+      "type": "phrases",
+      "title": "Teil 3: zustimmen",
+      "subtitle": "Saying yes to a suggestion",
+      "rows": [
+        {"de": "**Das ist eine tolle Idee!**", "en": "That's a great idea!"},
+        {"de": "**Ja, das wäre super.**", "en": "Yes, that would be great."},
+        {"de": "**Ja, warum nicht?**", "en": "Yes, why not?"},
+        {"de": "**Einverstanden.** / **Das klingt gut.**", "en": "Agreed. / That sounds good."}
+      ]
+    },
+    {
+      "id": "ablehnung",
+      "type": "phrases",
+      "title": "Teil 3: ablehnen",
+      "subtitle": "Saying no, politely, with a reason",
+      "rows": [
+        {"de": "**Das gefällt mir nicht so gut.**", "en": "I don't like that so much."},
+        {"de": "**Ich denke, das ist keine gute Idee**, weil …", "en": "I don't think that's a good idea, because …"},
+        {"de": "**Das finde ich nicht so gut.**", "en": "I don't think that's so good."},
+        {"de": "**Das geht leider nicht**, da habe ich keine Zeit.", "en": "That doesn't work, I'm afraid: I've no time then."}
+      ]
+    },
+    {
+      "id": "gegenvorschlag",
+      "type": "phrases",
+      "title": "Teil 3: Gegenvorschlag",
+      "subtitle": "Suggesting something else",
+      "units": ["b1-04"],
+      "points": ["b1-04/konjunktiv-2-ratschlaege"],
+      "rows": [
+        {"de": "**Ich denke, es wäre besser, wenn** wir …", "en": "I think it would be better if we …"},
+        {"de": "**Wollen wir nicht lieber** …?", "en": "Shouldn't we rather …?"},
+        {"de": "**Wir könnten aber auch** …", "en": "But we could also …"},
+        {"de": "**Vielleicht wäre es besser, wenn** …", "en": "Perhaps it would be better if …"}
+      ]
+    },
+    {
+      "id": "aufgaben",
+      "type": "phrases",
+      "title": "Teil 3: Aufgaben verteilen",
+      "subtitle": "Who does what, and a summary at the end",
+      "rows": [
+        {"de": "**Wer macht was?**", "en": "Who does what?"},
+        {"de": "**Ich kann** [die Getränke] **übernehmen**.", "en": "I can take care of the drinks."},
+        {"de": "**Könntest du** [den Kuchen] **mitbringen**?", "en": "Could you bring the cake?"},
+        {"de": "**Vergiss nicht**, [Teller] **zu** kaufen.", "en": "Don't forget to buy plates."},
+        {"de": "**Also**: Wir treffen uns am [Tag] um [Uhrzeit].", "en": "So: we're meeting on … at …"},
+        {"de": "**Gut, dann machen wir es so.**", "en": "Good, let's do it that way."}
+      ]
+    }
+  ]
+}

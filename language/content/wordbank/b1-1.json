@@ -1,0 +1,3473 @@
+{
+ "level": "B1",
+ "packs": [
+  {
+   "id": "b1-1-wb-technik",
+   "title": "Technik und Geräte",
+   "title_en": "Technology and devices",
+   "words": [
+    {
+     "de": "die Abbildung",
+     "en": "illustration, figure (in a book or manual)",
+     "pos": "noun",
+     "ex": "Auf der Abbildung sieht man, wo das Kabel hingehört.",
+     "ex_en": "The illustration shows where the cable goes.",
+     "plural": "die Abbildungen"
+    },
+    {
+     "de": "das Abonnement",
+     "en": "subscription",
+     "pos": "noun",
+     "ex": "Das Abonnement verlängert sich automatisch um ein Jahr, wenn man nicht kündigt.",
+     "ex_en": "The subscription renews automatically for a year if you don't cancel.",
+     "plural": "die Abonnements"
+    },
+    {
+     "de": "abonnieren",
+     "en": "to subscribe to (a newsletter, channel, magazine)",
+     "pos": "verb",
+     "ex": "Viele Leute abonnieren heute keine Zeitung mehr, sondern lesen die Nachrichten online.",
+     "ex_en": "Many people no longer subscribe to a newspaper today but read the news online.",
+     "forms": "abonniert, abonnierte, hat abonniert"
+    },
+    {
+     "de": "der Alarm",
+     "en": "alarm",
+     "pos": "noun",
+     "ex": "Nachts ging plötzlich der Alarm los, und alle mussten das Haus verlassen.",
+     "ex_en": "At night the alarm suddenly went off and everyone had to leave the building.",
+     "plural": "die Alarme"
+    },
+    {
+     "de": "die Anlage",
+     "en": "installation, system (e.g. stereo, solar); attachment to an email",
+     "pos": "noun",
+     "ex": "In der Anlage finden Sie das Formular und die Rechnung.",
+     "ex_en": "You will find the form and the invoice in the attachment.",
+     "plural": "die Anlagen"
+    },
+    {
+     "de": "die Anleitung",
+     "en": "instructions, how-to guide",
+     "pos": "noun",
+     "ex": "Ohne Anleitung konnte Tom das Regal nicht aufbauen.",
+     "ex_en": "Tom couldn't assemble the shelf without instructions.",
+     "plural": "die Anleitungen"
+    },
+    {
+     "de": "anschließen",
+     "en": "to connect, plug in (a device); separable",
+     "pos": "verb",
+     "ex": "Der Techniker schließt die neue Waschmaschine morgen an.",
+     "ex_en": "The technician will connect the new washing machine tomorrow.",
+     "forms": "schließt an, schloss an, hat angeschlossen"
+    },
+    {
+     "de": "anstellen",
+     "en": "to turn on (informal: radio, heating); separable",
+     "pos": "verb",
+     "ex": "Es ist kalt hier, kannst du bitte die Heizung anstellen?",
+     "ex_en": "It's cold in here, can you please turn on the heating?",
+     "forms": "stellt an, stellte an, hat angestellt"
+    },
+    {
+     "de": "die Batterie",
+     "en": "battery",
+     "pos": "noun",
+     "ex": "Die Batterie im Rauchmelder muss einmal im Jahr gewechselt werden.",
+     "ex_en": "The battery in the smoke detector has to be changed once a year.",
+     "plural": "die Batterien"
+    },
+    {
+     "de": "bedienen",
+     "en": "to operate (a machine); to serve (a customer)",
+     "pos": "verb",
+     "ex": "Das Gerät ist so einfach, dass auch Kinder es bedienen können.",
+     "ex_en": "The device is so simple that even children can operate it.",
+     "forms": "bedient, bediente, hat bedient"
+    },
+    {
+     "de": "die Bedienungsanleitung",
+     "en": "user manual",
+     "pos": "noun",
+     "ex": "Die Bedienungsanleitung gibt es auch als PDF auf der Website.",
+     "ex_en": "The user manual is also available as a PDF on the website.",
+     "plural": "die Bedienungsanleitungen"
+    },
+    {
+     "de": "der Chat",
+     "en": "chat",
+     "pos": "noun",
+     "ex": "Der Kundendienst antwortet im Chat meistens sofort.",
+     "ex_en": "Customer service usually replies straight away in the chat.",
+     "plural": "die Chats"
+    },
+    {
+     "de": "das Dokument",
+     "en": "document",
+     "pos": "noun",
+     "ex": "Bitte schicken Sie alle Dokumente bis Freitag an diese Adresse.",
+     "ex_en": "Please send all documents to this address by Friday.",
+     "plural": "die Dokumente"
+    },
+    {
+     "de": "einfügen",
+     "en": "to paste, insert (text, an image); separable",
+     "pos": "verb",
+     "ex": "Man kopiert den Text und fügt ihn dann in die E-Mail ein.",
+     "ex_en": "You copy the text and then paste it into the email.",
+     "forms": "fügt ein, fügte ein, hat eingefügt"
+    },
+    {
+     "de": "einschalten",
+     "en": "to switch on (a device or light; the standard word); separable",
+     "pos": "verb",
+     "ex": "Wenn es dunkel wird, schaltet der Fahrer das Licht ein.",
+     "ex_en": "When it gets dark, the driver switches on the light.",
+     "forms": "schaltet ein, schaltete ein, hat eingeschaltet"
+    },
+    {
+     "de": "elektrisch",
+     "en": "electric, powered by electricity",
+     "pos": "adj",
+     "ex": "Immer mehr Busse in der Stadt fahren elektrisch.",
+     "ex_en": "More and more buses in the city run on electricity."
+    },
+    {
+     "de": "elektronisch",
+     "en": "electronic",
+     "pos": "adj",
+     "ex": "Die Rechnung kommt elektronisch, nicht mehr per Post.",
+     "ex_en": "The invoice comes electronically, no longer by post."
+    },
+    {
+     "de": "erstellen",
+     "en": "to create, produce (a document, a plan)",
+     "pos": "verb",
+     "ex": "Die Assistentin erstellt jeden Monat eine Liste der Termine.",
+     "ex_en": "The assistant produces a list of appointments every month.",
+     "forms": "erstellt, erstellte, hat erstellt"
+    },
+    {
+     "de": "die Fernbedienung",
+     "en": "remote control",
+     "pos": "noun",
+     "ex": "Die Fernbedienung lag die ganze Zeit unter dem Sofa.",
+     "ex_en": "The remote control was under the sofa the whole time.",
+     "plural": "die Fernbedienungen"
+    },
+    {
+     "de": "die Festplatte",
+     "en": "hard drive",
+     "pos": "noun",
+     "ex": "Sie speichert ihre Fotos auf einer externen Festplatte.",
+     "ex_en": "She saves her photos on an external hard drive.",
+     "plural": "die Festplatten"
+    },
+    {
+     "de": "das Forum",
+     "en": "forum",
+     "pos": "noun",
+     "ex": "In dem Forum geben Nutzer sich gegenseitig Tipps zu ihren Handys.",
+     "ex_en": "In the forum users give each other tips about their phones.",
+     "plural": "die Foren"
+    },
+    {
+     "de": "das Gas",
+     "en": "gas",
+     "pos": "noun",
+     "ex": "In der alten Wohnung kochte man noch mit Gas.",
+     "ex_en": "In the old flat people still cooked with gas.",
+     "plural": "die Gase"
+    },
+    {
+     "de": "die Grafik",
+     "en": "graphic, chart",
+     "pos": "noun",
+     "ex": "Die Grafik zeigt, wie die Preise gestiegen sind.",
+     "ex_en": "The chart shows how prices have risen.",
+     "plural": "die Grafiken"
+    },
+    {
+     "de": "heizen",
+     "en": "to heat (a room, a home)",
+     "pos": "verb",
+     "ex": "Im Winter heizen viele Familien nur das Wohnzimmer.",
+     "ex_en": "In winter many families only heat the living room.",
+     "forms": "heizt, heizte, hat geheizt"
+    },
+    {
+     "de": "das Hilfsmittel",
+     "en": "aid, helpful tool",
+     "pos": "noun",
+     "ex": "Im Test sind keine Hilfsmittel wie Wörterbücher erlaubt.",
+     "ex_en": "No aids such as dictionaries are allowed in the test.",
+     "plural": "die Hilfsmittel"
+    },
+    {
+     "de": "installieren",
+     "en": "to install",
+     "pos": "verb",
+     "ex": "Zuerst muss man die App installieren und sich dann anmelden.",
+     "ex_en": "First you have to install the app and then log in.",
+     "forms": "installiert, installierte, hat installiert"
+    },
+    {
+     "de": "das Kabel",
+     "en": "cable, lead",
+     "pos": "noun",
+     "ex": "Das Kabel ist zu kurz, wir brauchen eine Verlängerung.",
+     "ex_en": "The cable is too short, we need an extension.",
+     "plural": "die Kabel"
+    },
+    {
+     "de": "der Klick",
+     "en": "a click (of the mouse)",
+     "pos": "noun",
+     "ex": "Mit einem Klick kann man den Newsletter wieder abbestellen.",
+     "ex_en": "With one click you can unsubscribe from the newsletter again.",
+     "plural": "die Klicks"
+    },
+    {
+     "de": "klicken",
+     "en": "to click (with a mouse)",
+     "pos": "verb",
+     "ex": "Klicken Sie unten rechts auf den blauen Button.",
+     "ex_en": "Click on the blue button at the bottom right.",
+     "forms": "klickt, klickte, hat geklickt"
+    },
+    {
+     "de": "die Klimaanlage",
+     "en": "air conditioning",
+     "pos": "noun",
+     "ex": "Im Sommer läuft im Büro den ganzen Tag die Klimaanlage.",
+     "ex_en": "In summer the air conditioning runs all day in the office.",
+     "plural": "die Klimaanlagen"
+    },
+    {
+     "de": "der Knopf",
+     "en": "button (on a device or a shirt)",
+     "pos": "noun",
+     "ex": "Man muss den Knopf drei Sekunden lang drücken.",
+     "ex_en": "You have to press the button for three seconds.",
+     "plural": "die Knöpfe"
+    },
+    {
+     "de": "die Kopie",
+     "en": "a copy, photocopy",
+     "pos": "noun",
+     "ex": "Für den Antrag braucht das Amt eine Kopie des Passes.",
+     "ex_en": "For the application the office needs a copy of the passport.",
+     "plural": "die Kopien"
+    },
+    {
+     "de": "kopieren",
+     "en": "to copy, duplicate",
+     "pos": "verb",
+     "ex": "Der Lehrer kopiert den Text für die ganze Klasse.",
+     "ex_en": "The teacher copies the text for the whole class.",
+     "forms": "kopiert, kopierte, hat kopiert"
+    },
+    {
+     "de": "der Kunststoff",
+     "en": "plastic, synthetic material",
+     "pos": "noun",
+     "ex": "Die Flasche ist nicht aus Glas, sondern aus Kunststoff.",
+     "ex_en": "The bottle isn't made of glass but of plastic.",
+     "plural": "die Kunststoffe"
+    }
+   ]
+  },
+  {
+   "id": "b1-1-wb-unterwegs",
+   "title": "Unterwegs: Verkehr und Reisen",
+   "title_en": "On the road: traffic and travel",
+   "words": [
+    {
+     "de": "abwärts",
+     "en": "downwards, downhill",
+     "pos": "adv",
+     "ex": "Ab der Hütte geht der Weg nur noch abwärts.",
+     "ex_en": "From the hut on, the path only goes downhill."
+    },
+    {
+     "de": "sich anschnallen",
+     "en": "to put on one's seat belt; separable",
+     "pos": "verb",
+     "ex": "Im Auto muss sich jeder anschnallen, auch hinten.",
+     "ex_en": "Everyone in a car has to put on their seat belt, also in the back.",
+     "forms": "schnallt sich an, schnallte sich an, hat sich angeschnallt"
+    },
+    {
+     "de": "aufwärts",
+     "en": "upwards, uphill",
+     "pos": "adv",
+     "ex": "Der Weg führt zwei Stunden lang steil aufwärts.",
+     "ex_en": "The path leads steeply uphill for two hours."
+    },
+    {
+     "de": "die Ausfahrt",
+     "en": "exit (from a motorway or garage)",
+     "pos": "noun",
+     "ex": "Du musst die nächste Ausfahrt nehmen.",
+     "ex_en": "You have to take the next exit.",
+     "plural": "die Ausfahrten"
+    },
+    {
+     "de": "die Aussicht",
+     "en": "view; prospect (for the future)",
+     "pos": "noun",
+     "ex": "Vom Turm hat man eine wunderbare Aussicht auf die Altstadt.",
+     "ex_en": "From the tower you have a wonderful view of the old town.",
+     "plural": "die Aussichten"
+    },
+    {
+     "de": "behindern",
+     "en": "to hinder, obstruct",
+     "pos": "verb",
+     "ex": "Der falsch geparkte Lkw behindert den Verkehr.",
+     "ex_en": "The wrongly parked lorry is obstructing the traffic.",
+     "forms": "behindert, behinderte, hat behindert"
+    },
+    {
+     "de": "das Benzin",
+     "en": "petrol",
+     "pos": "noun",
+     "ex": "Das Benzin ist an der Autobahn meistens teurer.",
+     "ex_en": "Petrol is usually more expensive on the motorway.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "das Boot",
+     "en": "boat",
+     "pos": "noun",
+     "ex": "Am Sonntag kann man auf dem See ein Boot mieten.",
+     "ex_en": "On Sundays you can rent a boat on the lake.",
+     "plural": "die Boote"
+    },
+    {
+     "de": "die Bremse",
+     "en": "brake",
+     "pos": "noun",
+     "ex": "Vor der Fahrt sollte man die Bremsen am Fahrrad prüfen.",
+     "ex_en": "Before the ride you should check the brakes on the bicycle.",
+     "plural": "die Bremsen"
+    },
+    {
+     "de": "bremsen",
+     "en": "to brake",
+     "pos": "verb",
+     "ex": "Der Fahrer konnte gerade noch rechtzeitig bremsen.",
+     "ex_en": "The driver was just able to brake in time.",
+     "forms": "bremst, bremste, hat gebremst"
+    },
+    {
+     "de": "die Broschüre",
+     "en": "brochure, leaflet",
+     "pos": "noun",
+     "ex": "In der Touristeninformation gibt es kostenlose Broschüren über die Region.",
+     "ex_en": "At the tourist information there are free brochures about the region.",
+     "plural": "die Broschüren"
+    },
+    {
+     "de": "die Burg",
+     "en": "castle (medieval fortress)",
+     "pos": "noun",
+     "ex": "Oben auf dem Berg steht eine alte Burg aus dem 12. Jahrhundert.",
+     "ex_en": "At the top of the mountain stands an old castle from the 12th century.",
+     "plural": "die Burgen"
+    },
+    {
+     "de": "das Denkmal",
+     "en": "monument, memorial",
+     "pos": "noun",
+     "ex": "Das Denkmal in der Stadtmitte erinnert an den Krieg.",
+     "ex_en": "The monument in the city centre commemorates the war.",
+     "plural": "die Denkmäler"
+    },
+    {
+     "de": "die Distanz",
+     "en": "distance (more formal; also emotional)",
+     "pos": "noun",
+     "ex": "Aus dieser Distanz kann man das Schild nicht lesen.",
+     "ex_en": "You can't read the sign from this distance.",
+     "plural": "die Distanzen"
+    },
+    {
+     "de": "die Einbahnstraße",
+     "en": "one-way street",
+     "pos": "noun",
+     "ex": "Hier darfst du nicht wenden, das ist eine Einbahnstraße.",
+     "ex_en": "You can't turn here, it's a one-way street.",
+     "plural": "die Einbahnstraßen"
+    },
+    {
+     "de": "die Eisenbahn",
+     "en": "railway",
+     "pos": "noun",
+     "ex": "Früher brachte die Eisenbahn die Waren in die Stadt.",
+     "ex_en": "In the past the railway brought goods to the city.",
+     "plural": "die Eisenbahnen"
+    },
+    {
+     "de": "die Entfernung",
+     "en": "distance (how far apart); removal",
+     "pos": "noun",
+     "ex": "Die Entfernung zwischen den beiden Städten beträgt 200 Kilometer.",
+     "ex_en": "The distance between the two cities is 200 kilometres.",
+     "plural": "die Entfernungen"
+    },
+    {
+     "de": "die Fahrbahn",
+     "en": "carriageway, road surface",
+     "pos": "noun",
+     "ex": "Ein Baum lag quer auf der Fahrbahn.",
+     "ex_en": "A tree was lying across the carriageway.",
+     "plural": "die Fahrbahnen"
+    },
+    {
+     "de": "das Fahrzeug",
+     "en": "vehicle (general word)",
+     "pos": "noun",
+     "ex": "Auf dem Parkplatz stehen nur Fahrzeuge der Firma.",
+     "ex_en": "Only company vehicles are parked in the car park.",
+     "plural": "die Fahrzeuge"
+    },
+    {
+     "de": "das Fundbüro",
+     "en": "lost property office",
+     "pos": "noun",
+     "ex": "Der Schirm ist im Fundbüro am Bahnhof abgegeben worden.",
+     "ex_en": "The umbrella has been handed in at the lost property office at the station.",
+     "plural": "die Fundbüros"
+    },
+    {
+     "de": "die Geschwindigkeit",
+     "en": "speed",
+     "pos": "noun",
+     "ex": "In der Stadt darf man meistens nur mit einer Geschwindigkeit von 50 km/h fahren.",
+     "ex_en": "In town you may usually only drive at a speed of 50 km/h.",
+     "plural": "die Geschwindigkeiten"
+    },
+    {
+     "de": "der Hafen",
+     "en": "harbour, port",
+     "pos": "noun",
+     "ex": "Am Hafen von Hamburg kann man große Schiffe sehen.",
+     "ex_en": "At the port of Hamburg you can see big ships.",
+     "plural": "die Häfen"
+    },
+    {
+     "de": "hupen",
+     "en": "to honk, sound the horn",
+     "pos": "verb",
+     "ex": "Der Taxifahrer hupte, weil die Ampel schon grün war.",
+     "ex_en": "The taxi driver honked because the lights were already green.",
+     "forms": "hupt, hupte, hat gehupt"
+    },
+    {
+     "de": "die Kabine",
+     "en": "cabin (on a ship); changing room, booth",
+     "pos": "noun",
+     "ex": "Die Kabine auf dem Schiff war klein, aber sauber.",
+     "ex_en": "The cabin on the ship was small but clean.",
+     "plural": "die Kabinen"
+    },
+    {
+     "de": "der Kanal",
+     "en": "canal; (TV) channel",
+     "pos": "noun",
+     "ex": "Früher fuhren auf diesem Kanal Schiffe mit Kohle.",
+     "ex_en": "In the past ships carrying coal travelled on this canal.",
+     "plural": "die Kanäle"
+    },
+    {
+     "de": "der Katalog",
+     "en": "catalogue",
+     "pos": "noun",
+     "ex": "Das Reisebüro hat uns einen Katalog mit Hotels gegeben.",
+     "ex_en": "The travel agency gave us a catalogue of hotels.",
+     "plural": "die Kataloge"
+    },
+    {
+     "de": "das Kennzeichen",
+     "en": "number plate; distinguishing feature",
+     "pos": "noun",
+     "ex": "Die Polizei hat sich das Kennzeichen des Wagens notiert.",
+     "ex_en": "The police noted down the car's number plate.",
+     "plural": "die Kennzeichen"
+    },
+    {
+     "de": "das Kraftfahrzeug",
+     "en": "motor vehicle (official term, short form Kfz)",
+     "pos": "noun",
+     "ex": "Für jedes Kraftfahrzeug braucht man eine Versicherung.",
+     "ex_en": "You need insurance for every motor vehicle.",
+     "plural": "die Kraftfahrzeuge"
+    },
+    {
+     "de": "die Kurve",
+     "en": "bend, curve (in a road)",
+     "pos": "noun",
+     "ex": "Vor der Kurve muss man langsamer fahren.",
+     "ex_en": "You have to slow down before the bend.",
+     "plural": "die Kurven"
+    }
+   ]
+  },
+  {
+   "id": "b1-1-wb-essen",
+   "title": "Essen und Trinken",
+   "title_en": "Food and drink",
+   "words": [
+    {
+     "de": "abwaschen",
+     "en": "to wash up, do the dishes; separable",
+     "pos": "verb",
+     "ex": "Nach dem Essen wäscht immer einer ab, der andere trocknet ab.",
+     "ex_en": "After the meal one person always washes up and the other dries.",
+     "forms": "wäscht ab, wusch ab, hat abgewaschen"
+    },
+    {
+     "de": "der Alkohol",
+     "en": "alcohol",
+     "pos": "noun",
+     "ex": "Wer Auto fährt, sollte keinen Alkohol trinken.",
+     "ex_en": "Anyone driving shouldn't drink alcohol.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Aprikose",
+     "en": "apricot",
+     "pos": "noun",
+     "ex": "Im Juli sind die Aprikosen besonders süß.",
+     "ex_en": "In July apricots are particularly sweet.",
+     "plural": "die Aprikosen"
+    },
+    {
+     "de": "betrunken",
+     "en": "drunk",
+     "pos": "adj",
+     "ex": "Der Mann war so betrunken, dass er nicht mehr laufen konnte.",
+     "ex_en": "The man was so drunk that he couldn't walk anymore."
+    },
+    {
+     "de": "biologisch",
+     "en": "organic (food, farming); biological",
+     "pos": "adj",
+     "ex": "Der Bauer verkauft nur biologisch angebautes Gemüse.",
+     "ex_en": "The farmer only sells organically grown vegetables."
+    },
+    {
+     "de": "das Buffet",
+     "en": "buffet",
+     "pos": "noun",
+     "ex": "Im Hotel gibt es morgens ein großes Buffet.",
+     "ex_en": "In the hotel there is a big buffet in the morning.",
+     "plural": "die Buffets"
+    },
+    {
+     "de": "die Cola",
+     "en": "cola",
+     "pos": "noun",
+     "ex": "Für die Kinder bestellte sie zwei Cola und einen Apfelsaft.",
+     "ex_en": "She ordered two colas and an apple juice for the children.",
+     "plural": "die Colas"
+    },
+    {
+     "de": "das Dessert",
+     "en": "dessert",
+     "pos": "noun",
+     "ex": "Als Dessert empfiehlt der Kellner das Eis mit heißen Himbeeren.",
+     "ex_en": "For dessert the waiter recommends ice cream with hot raspberries.",
+     "plural": "die Desserts"
+    },
+    {
+     "de": "die Dose",
+     "en": "can, tin; small box",
+     "pos": "noun",
+     "ex": "Im Schrank stehen noch zwei Dosen Tomaten.",
+     "ex_en": "There are still two cans of tomatoes in the cupboard.",
+     "plural": "die Dosen"
+    },
+    {
+     "de": "durstig",
+     "en": "thirsty",
+     "pos": "adj",
+     "ex": "Nach der langen Wanderung waren alle sehr durstig.",
+     "ex_en": "After the long hike everyone was very thirsty."
+    },
+    {
+     "de": "die Ernte",
+     "en": "harvest, crop",
+     "pos": "noun",
+     "ex": "Wegen des trockenen Sommers war die Ernte dieses Jahr schlecht.",
+     "ex_en": "Because of the dry summer the harvest was poor this year.",
+     "plural": "die Ernten"
+    },
+    {
+     "de": "der Essig",
+     "en": "vinegar",
+     "pos": "noun",
+     "ex": "Für den Salat braucht man nur Öl, Essig und etwas Salz.",
+     "ex_en": "For the salad you only need oil, vinegar and some salt.",
+     "plural": "die Essige"
+    },
+    {
+     "de": "die Flüssigkeit",
+     "en": "liquid, fluid",
+     "pos": "noun",
+     "ex": "Bei Fieber sollte man viel Flüssigkeit zu sich nehmen.",
+     "ex_en": "With a fever you should take in a lot of fluid.",
+     "plural": "die Flüssigkeiten"
+    },
+    {
+     "de": "die Frucht",
+     "en": "a fruit (one piece or kind; rather formal)",
+     "pos": "noun",
+     "ex": "Diese tropische Frucht wächst nur in warmen Ländern.",
+     "ex_en": "This tropical fruit only grows in warm countries.",
+     "plural": "die Früchte"
+    },
+    {
+     "de": "das Gebäck",
+     "en": "biscuits and small pastries",
+     "pos": "noun",
+     "ex": "Zum Kaffee gab es selbst gemachtes Gebäck.",
+     "ex_en": "There were homemade biscuits with the coffee.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "das Gewürz",
+     "en": "spice, seasoning",
+     "pos": "noun",
+     "ex": "Ohne Gewürze schmeckt die Suppe nach nichts.",
+     "ex_en": "Without spices the soup tastes of nothing.",
+     "plural": "die Gewürze"
+    },
+    {
+     "de": "das Hackfleisch",
+     "en": "minced meat",
+     "pos": "noun",
+     "ex": "Für die Soße brauchst du 500 Gramm Hackfleisch.",
+     "ex_en": "You need 500 grams of minced meat for the sauce.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "haltbar",
+     "en": "long-lasting; keeps (of food)",
+     "pos": "adj",
+     "ex": "Die Milch ist noch bis nächste Woche haltbar.",
+     "ex_en": "The milk keeps until next week."
+    },
+    {
+     "de": "der Honig",
+     "en": "honey",
+     "pos": "noun",
+     "ex": "Bei Husten hilft heißer Tee mit Honig.",
+     "ex_en": "Hot tea with honey helps with a cough.",
+     "plural": "die Honige"
+    },
+    {
+     "de": "hungrig",
+     "en": "hungry",
+     "pos": "adj",
+     "ex": "Die Gäste kamen müde und hungrig im Hotel an.",
+     "ex_en": "The guests arrived at the hotel tired and hungry."
+    },
+    {
+     "de": "der Imbiss",
+     "en": "snack bar, takeaway stand",
+     "pos": "noun",
+     "ex": "Am Bahnhof gibt es einen Imbiss, der bis Mitternacht offen hat.",
+     "ex_en": "At the station there is a snack bar that is open until midnight.",
+     "plural": "die Imbisse"
+    },
+    {
+     "de": "der Kakao",
+     "en": "cocoa, hot chocolate",
+     "pos": "noun",
+     "ex": "Die Kinder trinken zum Frühstück gern Kakao.",
+     "ex_en": "The children like to drink hot chocolate at breakfast.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Kanne",
+     "en": "pot, jug (for coffee or tea)",
+     "pos": "noun",
+     "ex": "Kann ich bitte noch eine Kanne Tee haben?",
+     "ex_en": "Can I please have another pot of tea?",
+     "plural": "die Kannen"
+    },
+    {
+     "de": "die Kantine",
+     "en": "canteen (at work)",
+     "pos": "noun",
+     "ex": "Mittags essen die meisten Kollegen in der Kantine.",
+     "ex_en": "At midday most colleagues eat in the canteen.",
+     "plural": "die Kantinen"
+    },
+    {
+     "de": "die Karotte",
+     "en": "carrot",
+     "pos": "noun",
+     "ex": "Die Karotten werden erst geschält und dann gekocht.",
+     "ex_en": "The carrots are first peeled and then boiled.",
+     "plural": "die Karotten"
+    },
+    {
+     "de": "das Ketchup",
+     "en": "ketchup",
+     "pos": "noun",
+     "ex": "Möchtest du Ketchup oder Mayonnaise zu den Pommes?",
+     "ex_en": "Would you like ketchup or mayonnaise with the chips?",
+     "plural": "die Ketchups"
+    },
+    {
+     "de": "die Kneipe",
+     "en": "pub, bar (simple, local)",
+     "pos": "noun",
+     "ex": "Nach dem Spiel treffen sich die Freunde in ihrer Kneipe.",
+     "ex_en": "After the match the friends meet up in their local pub.",
+     "plural": "die Kneipen"
+    }
+   ]
+  },
+  {
+   "id": "b1-1-wb-wohnen",
+   "title": "Wohnen und Alltag",
+   "title_en": "Home and everyday life",
+   "words": [
+    {
+     "de": "der Alltag",
+     "en": "everyday life, daily routine",
+     "pos": "noun",
+     "ex": "Im Alltag braucht man nicht so viele Fremdwörter.",
+     "ex_en": "In everyday life you don't need so many foreign words.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "alltäglich",
+     "en": "ordinary, commonplace",
+     "pos": "adj",
+     "ex": "Staus sind in dieser Stadt etwas ganz Alltägliches.",
+     "ex_en": "Traffic jams are something quite commonplace in this city."
+    },
+    {
+     "de": "anhaben",
+     "en": "to be wearing (clothes); separable",
+     "pos": "verb",
+     "ex": "Der Mann hatte eine rote Jacke an.",
+     "ex_en": "The man was wearing a red jacket.",
+     "forms": "hat an, hatte an, hat angehabt"
+    },
+    {
+     "de": "anschaffen",
+     "en": "to buy, acquire (something lasting); separable",
+     "pos": "verb",
+     "ex": "Die Familie will sich ein neues Auto anschaffen.",
+     "ex_en": "The family wants to buy a new car.",
+     "forms": "schafft an, schaffte an, hat angeschafft"
+    },
+    {
+     "de": "außen",
+     "en": "outside, on the outside",
+     "pos": "adv",
+     "ex": "Die Tür geht nach außen auf.",
+     "ex_en": "The door opens outwards."
+    },
+    {
+     "de": "äußerlich",
+     "en": "external, outward; for external use",
+     "pos": "adj",
+     "ex": "Äußerlich sieht das Haus noch gut aus.",
+     "ex_en": "Outwardly the house still looks good."
+    },
+    {
+     "de": "die Badewanne",
+     "en": "bathtub",
+     "pos": "noun",
+     "ex": "Die neue Wohnung hat leider keine Badewanne, nur eine Dusche.",
+     "ex_en": "Unfortunately the new flat has no bathtub, only a shower.",
+     "plural": "die Badewannen"
+    },
+    {
+     "de": "der Bewohner",
+     "en": "resident, occupant (of a building or area)",
+     "pos": "noun",
+     "ex": "Alle Bewohner des Hauses mussten nachts auf die Straße.",
+     "ex_en": "All residents of the building had to go out onto the street at night.",
+     "plural": "die Bewohner"
+    },
+    {
+     "de": "die Brieftasche",
+     "en": "wallet",
+     "pos": "noun",
+     "ex": "Im Zug wurde ihm die Brieftasche gestohlen.",
+     "ex_en": "His wallet was stolen on the train.",
+     "plural": "die Brieftaschen"
+    },
+    {
+     "de": "der Briefträger",
+     "en": "postman",
+     "pos": "noun",
+     "ex": "Der Briefträger kommt hier meistens gegen zehn.",
+     "ex_en": "The postman usually comes here around ten.",
+     "plural": "die Briefträger"
+    },
+    {
+     "de": "der Briefumschlag",
+     "en": "envelope",
+     "pos": "noun",
+     "ex": "Die Adresse schreibt man vorne auf den Briefumschlag.",
+     "ex_en": "You write the address on the front of the envelope.",
+     "plural": "die Briefumschläge"
+    },
+    {
+     "de": "die Bürste",
+     "en": "brush",
+     "pos": "noun",
+     "ex": "Mit dieser Bürste bekommt man die Schuhe wieder sauber.",
+     "ex_en": "With this brush you can get the shoes clean again.",
+     "plural": "die Bürsten"
+    },
+    {
+     "de": "die Couch",
+     "en": "couch, sofa",
+     "pos": "noun",
+     "ex": "Am Abend liegt sie gern mit einem Buch auf der Couch.",
+     "ex_en": "In the evening she likes lying on the couch with a book.",
+     "plural": "die Couchs"
+    },
+    {
+     "de": "das Dach",
+     "en": "roof",
+     "pos": "noun",
+     "ex": "Nach dem Sturm musste das Dach repariert werden.",
+     "ex_en": "After the storm the roof had to be repaired.",
+     "plural": "die Dächer"
+    },
+    {
+     "de": "dekorieren",
+     "en": "to decorate (with ornaments)",
+     "pos": "verb",
+     "ex": "Vor dem Fest dekorieren die Schüler den Saal mit Blumen.",
+     "ex_en": "Before the party the pupils decorate the hall with flowers.",
+     "forms": "dekoriert, dekorierte, hat dekoriert"
+    },
+    {
+     "de": "der Dreck",
+     "en": "dirt, filth",
+     "pos": "noun",
+     "ex": "Die Kinder kamen voller Dreck aus dem Garten.",
+     "ex_en": "The children came in from the garden covered in dirt.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Drogerie",
+     "en": "drugstore (toiletries and household goods)",
+     "pos": "noun",
+     "ex": "Shampoo und Zahnpasta kauft man am besten in der Drogerie.",
+     "ex_en": "It is best to buy shampoo and toothpaste at the drugstore.",
+     "plural": "die Drogerien"
+    },
+    {
+     "de": "einrichten",
+     "en": "to furnish (a room); to set up; separable",
+     "pos": "verb",
+     "ex": "Sie haben ihre Wohnung sehr gemütlich eingerichtet.",
+     "ex_en": "They have furnished their flat very cosily.",
+     "forms": "richtet ein, richtete ein, hat eingerichtet"
+    },
+    {
+     "de": "die Einrichtung",
+     "en": "furnishings; institution",
+     "pos": "noun",
+     "ex": "Die Einrichtung des Cafés ist modern und hell.",
+     "ex_en": "The furnishings of the café are modern and bright.",
+     "plural": "die Einrichtungen"
+    },
+    {
+     "de": "der Einwohner",
+     "en": "inhabitant (of a town or country)",
+     "pos": "noun",
+     "ex": "Die Stadt hat etwa 300 000 Einwohner.",
+     "ex_en": "The city has about 300,000 inhabitants.",
+     "plural": "die Einwohner"
+    },
+    {
+     "de": "die Etage",
+     "en": "floor, storey",
+     "pos": "noun",
+     "ex": "Die Arztpraxis ist in der dritten Etage.",
+     "ex_en": "The doctor's practice is on the third floor.",
+     "plural": "die Etagen"
+    },
+    {
+     "de": "der Fleck",
+     "en": "stain, spot",
+     "pos": "noun",
+     "ex": "Auf dem weißen Hemd ist ein großer Fleck von der Soße.",
+     "ex_en": "There is a big sauce stain on the white shirt.",
+     "plural": "die Flecken"
+    },
+    {
+     "de": "die Frisur",
+     "en": "hairstyle",
+     "pos": "noun",
+     "ex": "Mit der neuen Frisur sieht sie ganz anders aus.",
+     "ex_en": "With the new hairstyle she looks quite different.",
+     "plural": "die Frisuren"
+    },
+    {
+     "de": "die Garderobe",
+     "en": "cloakroom; coat rack",
+     "pos": "noun",
+     "ex": "Im Theater gibt man seinen Mantel an der Garderobe ab.",
+     "ex_en": "At the theatre you leave your coat in the cloakroom.",
+     "plural": "die Garderoben"
+    },
+    {
+     "de": "das Gebäude",
+     "en": "building",
+     "pos": "noun",
+     "ex": "Das Gebäude wurde vor hundert Jahren gebaut.",
+     "ex_en": "The building was built a hundred years ago.",
+     "plural": "die Gebäude"
+    },
+    {
+     "de": "die Gegend",
+     "en": "area, part of a town or country (loosely bounded)",
+     "pos": "noun",
+     "ex": "In dieser Gegend gibt es viele kleine Läden.",
+     "ex_en": "There are a lot of small shops in this area.",
+     "plural": "die Gegenden"
+    },
+    {
+     "de": "der Gegenstand",
+     "en": "object, thing",
+     "pos": "noun",
+     "ex": "Im Flugzeug sind scharfe Gegenstände im Handgepäck verboten.",
+     "ex_en": "Sharp objects are forbidden in hand luggage on the plane.",
+     "plural": "die Gegenstände"
+    },
+    {
+     "de": "das Grundstück",
+     "en": "plot of land, property",
+     "pos": "noun",
+     "ex": "Das Grundstück ist groß genug für ein Haus mit Garten.",
+     "ex_en": "The plot is big enough for a house with a garden.",
+     "plural": "die Grundstücke"
+    },
+    {
+     "de": "das Hallenbad",
+     "en": "indoor swimming pool",
+     "pos": "noun",
+     "ex": "Wenn es regnet, gehen die Kinder ins Hallenbad.",
+     "ex_en": "When it rains, the children go to the indoor pool.",
+     "plural": "die Hallenbäder"
+    },
+    {
+     "de": "das Holz",
+     "en": "wood (the material)",
+     "pos": "noun",
+     "ex": "Der Tisch ist aus hellem Holz.",
+     "ex_en": "The table is made of light wood.",
+     "plural": "die Hölzer"
+    },
+    {
+     "de": "der Hut",
+     "en": "hat (with a brim)",
+     "pos": "noun",
+     "ex": "Bei der starken Sonne trägt der Großvater immer einen Hut.",
+     "ex_en": "In the strong sun grandfather always wears a hat.",
+     "plural": "die Hüte"
+    },
+    {
+     "de": "die Hütte",
+     "en": "hut, cabin",
+     "pos": "noun",
+     "ex": "In den Bergen übernachten Wanderer oft in einer Hütte.",
+     "ex_en": "In the mountains hikers often stay overnight in a hut.",
+     "plural": "die Hütten"
+    },
+    {
+     "de": "innen",
+     "en": "inside, on the inside",
+     "pos": "adv",
+     "ex": "Von außen ist das Haus alt, aber innen ganz modern.",
+     "ex_en": "The house is old on the outside but completely modern inside."
+    },
+    {
+     "de": "der Kasten",
+     "en": "box or case (e.g. a crate of drinks, a letterbox)",
+     "pos": "noun",
+     "ex": "Er holt einen Kasten Wasser aus dem Keller.",
+     "ex_en": "He fetches a crate of water from the cellar.",
+     "plural": "die Kästen"
+    },
+    {
+     "de": "das Kissen",
+     "en": "cushion, pillow",
+     "pos": "noun",
+     "ex": "Auf dem Sofa liegen drei bunte Kissen.",
+     "ex_en": "There are three colourful cushions on the sofa.",
+     "plural": "die Kissen"
+    },
+    {
+     "de": "die Kiste",
+     "en": "large box, crate (wood or cardboard)",
+     "pos": "noun",
+     "ex": "Beim Umzug standen überall Kisten mit Büchern.",
+     "ex_en": "During the move there were crates of books everywhere.",
+     "plural": "die Kisten"
+    },
+    {
+     "de": "der Korridor",
+     "en": "corridor, hallway",
+     "pos": "noun",
+     "ex": "Die Toilette ist am Ende des Korridors links.",
+     "ex_en": "The toilet is at the end of the corridor on the left.",
+     "plural": "die Korridore"
+    }
+   ]
+  },
+  {
+   "id": "b1-1-wb-natur",
+   "title": "Natur und Wetter",
+   "title_en": "Nature and weather",
+   "words": [
+    {
+     "de": "beißen",
+     "en": "to bite",
+     "pos": "verb",
+     "ex": "Keine Angst, der Hund beißt nicht.",
+     "ex_en": "Don't worry, the dog doesn't bite.",
+     "forms": "beißt, biss, hat gebissen"
+    },
+    {
+     "de": "bewölkt",
+     "en": "cloudy, overcast",
+     "pos": "adj",
+     "ex": "Morgen bleibt es bewölkt, aber es regnet nicht.",
+     "ex_en": "Tomorrow it will stay cloudy, but it won't rain."
+    },
+    {
+     "de": "der Blitz",
+     "en": "lightning; flash",
+     "pos": "noun",
+     "ex": "Der Blitz hat in einen alten Baum eingeschlagen.",
+     "ex_en": "The lightning struck an old tree.",
+     "plural": "die Blitze"
+    },
+    {
+     "de": "blitzen",
+     "en": "to flash with lightning (es ...)",
+     "pos": "verb",
+     "ex": "Es blitzte und donnerte die ganze Nacht.",
+     "ex_en": "There was lightning and thunder all night.",
+     "forms": "es blitzt, es blitzte, es hat geblitzt"
+    },
+    {
+     "de": "blühen",
+     "en": "to bloom, flower",
+     "pos": "verb",
+     "ex": "Im April blühen die Apfelbäume.",
+     "ex_en": "In April the apple trees are in bloom.",
+     "forms": "blüht, blühte, hat geblüht"
+    },
+    {
+     "de": "brennen",
+     "en": "to burn, be on fire",
+     "pos": "verb",
+     "ex": "Im Wald hat es letzte Woche gebrannt.",
+     "ex_en": "There was a fire in the forest last week.",
+     "forms": "brennt, brannte, hat gebrannt"
+    },
+    {
+     "de": "dicht",
+     "en": "dense, thick; watertight",
+     "pos": "adj",
+     "ex": "Wegen des dichten Nebels fuhren alle sehr langsam.",
+     "ex_en": "Because of the thick fog everyone drove very slowly."
+    },
+    {
+     "de": "der Donner",
+     "en": "thunder",
+     "pos": "noun",
+     "ex": "Nach dem Blitz hört man den Donner erst ein paar Sekunden später.",
+     "ex_en": "After the lightning you only hear the thunder a few seconds later.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "donnern",
+     "en": "to thunder (es ...)",
+     "pos": "verb",
+     "ex": "Es donnerte so laut, dass die Kinder aufwachten.",
+     "ex_en": "It thundered so loudly that the children woke up.",
+     "forms": "es donnert, es donnerte, es hat gedonnert"
+    },
+    {
+     "de": "die Erde",
+     "en": "earth, soil; the planet",
+     "pos": "noun",
+     "ex": "Die Erde dreht sich in einem Jahr einmal um die Sonne.",
+     "ex_en": "The earth goes round the sun once a year.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "fangen",
+     "en": "to catch",
+     "pos": "verb",
+     "ex": "Der Junge hat im See einen großen Fisch gefangen.",
+     "ex_en": "The boy caught a big fish in the lake.",
+     "forms": "fängt, fing, hat gefangen"
+    },
+    {
+     "de": "das Feld",
+     "en": "field",
+     "pos": "noun",
+     "ex": "Auf den Feldern hinter dem Dorf wächst Mais.",
+     "ex_en": "Corn grows in the fields behind the village.",
+     "plural": "die Felder"
+    },
+    {
+     "de": "feucht",
+     "en": "damp, moist",
+     "pos": "adj",
+     "ex": "Das Handtuch ist noch feucht.",
+     "ex_en": "The towel is still damp."
+    },
+    {
+     "de": "flach",
+     "en": "flat; shallow",
+     "pos": "adj",
+     "ex": "Norddeutschland ist sehr flach, deshalb fahren dort viele Leute Rad.",
+     "ex_en": "Northern Germany is very flat, which is why many people cycle there."
+    },
+    {
+     "de": "die Fläche",
+     "en": "surface, area",
+     "pos": "noun",
+     "ex": "Der Wald bedeckt eine Fläche von zehn Quadratkilometern.",
+     "ex_en": "The forest covers an area of ten square kilometres.",
+     "plural": "die Flächen"
+    },
+    {
+     "de": "fließen",
+     "en": "to flow",
+     "pos": "verb",
+     "ex": "Die Donau fließt durch mehrere Länder.",
+     "ex_en": "The Danube flows through several countries.",
+     "forms": "fließt, floss, ist geflossen"
+    },
+    {
+     "de": "fressen",
+     "en": "to eat (of animals)",
+     "pos": "verb",
+     "ex": "Die Katze frisst am liebsten Fisch.",
+     "ex_en": "The cat likes eating fish best.",
+     "forms": "frisst, fraß, hat gefressen"
+    },
+    {
+     "de": "frieren",
+     "en": "to feel cold; to turn to ice (then with ist gefroren)",
+     "pos": "verb",
+     "ex": "Ohne Jacke friert das Kind schnell.",
+     "ex_en": "Without a jacket the child quickly gets cold.",
+     "forms": "friert, fror, hat gefroren"
+    },
+    {
+     "de": "füttern",
+     "en": "to feed (an animal or a baby)",
+     "pos": "verb",
+     "ex": "Im Park darf man die Enten nicht füttern.",
+     "ex_en": "You mustn't feed the ducks in the park.",
+     "forms": "füttert, fütterte, hat gefüttert"
+    },
+    {
+     "de": "das Gebiet",
+     "en": "area, region (often defined or official)",
+     "pos": "noun",
+     "ex": "Dieses Gebiet steht unter Naturschutz.",
+     "ex_en": "This area is a nature reserve.",
+     "plural": "die Gebiete"
+    },
+    {
+     "de": "das Gebirge",
+     "en": "mountain range, the mountains",
+     "pos": "noun",
+     "ex": "Im Gebirge kann sich das Wetter sehr schnell ändern.",
+     "ex_en": "In the mountains the weather can change very quickly.",
+     "plural": "die Gebirge"
+    },
+    {
+     "de": "das Gift",
+     "en": "poison (not a present!)",
+     "pos": "noun",
+     "ex": "Diese Pflanze enthält ein starkes Gift.",
+     "ex_en": "This plant contains a strong poison.",
+     "plural": "die Gifte"
+    },
+    {
+     "de": "giftig",
+     "en": "poisonous, toxic",
+     "pos": "adj",
+     "ex": "Manche Pilze sind sehr giftig.",
+     "ex_en": "Some mushrooms are very poisonous."
+    },
+    {
+     "de": "glatt",
+     "en": "smooth; slippery (of a road)",
+     "pos": "adj",
+     "ex": "Bei Eis sind die Straßen sehr glatt.",
+     "ex_en": "When there is ice the roads are very slippery."
+    },
+    {
+     "de": "das Gold",
+     "en": "gold",
+     "pos": "noun",
+     "ex": "Der Ring ist aus echtem Gold.",
+     "ex_en": "The ring is made of real gold.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "das Gras",
+     "en": "grass",
+     "pos": "noun",
+     "ex": "Die Kühe stehen auf der Wiese und fressen Gras.",
+     "ex_en": "The cows are standing in the meadow eating grass.",
+     "plural": "die Gräser"
+    },
+    {
+     "de": "hageln",
+     "en": "to hail (es ...)",
+     "pos": "verb",
+     "ex": "Gestern hat es zehn Minuten lang stark gehagelt.",
+     "ex_en": "Yesterday it hailed heavily for ten minutes.",
+     "forms": "es hagelt, es hagelte, es hat gehagelt"
+    },
+    {
+     "de": "der Hügel",
+     "en": "hill",
+     "pos": "noun",
+     "ex": "Das Dorf liegt hinter einem kleinen Hügel.",
+     "ex_en": "The village lies behind a small hill.",
+     "plural": "die Hügel"
+    },
+    {
+     "de": "die Katastrophe",
+     "en": "disaster, catastrophe",
+     "pos": "noun",
+     "ex": "Das Erdbeben war eine Katastrophe für die ganze Region.",
+     "ex_en": "The earthquake was a catastrophe for the whole region.",
+     "plural": "die Katastrophen"
+    },
+    {
+     "de": "das Klima",
+     "en": "climate",
+     "pos": "noun",
+     "ex": "In Südeuropa ist das Klima wärmer und trockener.",
+     "ex_en": "The climate is warmer and drier in southern Europe.",
+     "plural": "die Klimas"
+    },
+    {
+     "de": "künstlich",
+     "en": "artificial, man-made",
+     "pos": "adj",
+     "ex": "Der See ist nicht natürlich, sondern künstlich angelegt.",
+     "ex_en": "The lake isn't natural but was created artificially."
+    }
+   ]
+  },
+  {
+   "id": "b1-1-wb-koerper",
+   "title": "Körper und Gesundheit",
+   "title_en": "Body and health",
+   "words": [
+    {
+     "de": "der Angehörige",
+     "en": "relative, family member (male; adjectival noun)",
+     "pos": "noun",
+     "ex": "Nur Angehörige dürfen den Patienten auf der Station besuchen.",
+     "ex_en": "Only relatives may visit the patient on the ward.",
+     "plural": "die Angehörigen"
+    },
+    {
+     "de": "der Atem",
+     "en": "breath",
+     "pos": "noun",
+     "ex": "Nach dem Rennen war er ganz außer Atem.",
+     "ex_en": "After the race he was completely out of breath.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "atmen",
+     "en": "to breathe",
+     "pos": "verb",
+     "ex": "Atmen Sie bitte ruhig und tief.",
+     "ex_en": "Please breathe calmly and deeply.",
+     "forms": "atmet, atmete, hat geatmet"
+    },
+    {
+     "de": "aufwachen",
+     "en": "to wake up (by oneself); separable",
+     "pos": "verb",
+     "ex": "Das Baby wacht jede Nacht um drei Uhr auf.",
+     "ex_en": "The baby wakes up at three o'clock every night.",
+     "forms": "wacht auf, wachte auf, ist aufgewacht"
+    },
+    {
+     "de": "der Bart",
+     "en": "beard",
+     "pos": "noun",
+     "ex": "Seit dem Urlaub trägt Peter einen Bart.",
+     "ex_en": "Peter has had a beard since the holiday.",
+     "plural": "die Bärte"
+    },
+    {
+     "de": "behindert",
+     "en": "disabled (of a person)",
+     "pos": "adj",
+     "ex": "Der Eingang ist auch für behinderte Menschen geeignet.",
+     "ex_en": "The entrance is also suitable for disabled people."
+    },
+    {
+     "de": "beruhigen",
+     "en": "to calm (someone) down",
+     "pos": "verb",
+     "ex": "Die Mutter versucht, das weinende Kind zu beruhigen.",
+     "ex_en": "The mother tries to calm the crying child.",
+     "forms": "beruhigt, beruhigte, hat beruhigt"
+    },
+    {
+     "de": "blass",
+     "en": "pale",
+     "pos": "adj",
+     "ex": "Du siehst so blass aus, geht es dir nicht gut?",
+     "ex_en": "You look so pale, aren't you feeling well?"
+    },
+    {
+     "de": "blind",
+     "en": "blind",
+     "pos": "adj",
+     "ex": "Seine Großmutter ist seit Jahren blind.",
+     "ex_en": "His grandmother has been blind for years."
+    },
+    {
+     "de": "brechen",
+     "en": "to break (a bone, a promise); to vomit",
+     "pos": "verb",
+     "ex": "Er hat sich beim Skifahren das Bein gebrochen.",
+     "ex_en": "He broke his leg while skiing.",
+     "forms": "bricht, brach, hat gebrochen"
+    },
+    {
+     "de": "die Brust",
+     "en": "chest, breast",
+     "pos": "noun",
+     "ex": "Der Patient hat beim Atmen Schmerzen in der Brust.",
+     "ex_en": "The patient has pain in his chest when he breathes.",
+     "plural": "die Brüste"
+    },
+    {
+     "de": "die Droge",
+     "en": "illegal drug (not medicine)",
+     "pos": "noun",
+     "ex": "Die Polizei fand im Auto Drogen.",
+     "ex_en": "The police found drugs in the car.",
+     "plural": "die Drogen"
+    },
+    {
+     "de": "einnehmen",
+     "en": "to take (medicine, formal); to earn (money); separable",
+     "pos": "verb",
+     "ex": "Die Tabletten muss man nach dem Essen einnehmen.",
+     "ex_en": "You have to take the tablets after eating.",
+     "forms": "nimmt ein, nahm ein, hat eingenommen"
+    },
+    {
+     "de": "entspannend",
+     "en": "relaxing",
+     "pos": "adj",
+     "ex": "Ein heißes Bad am Abend ist sehr entspannend.",
+     "ex_en": "A hot bath in the evening is very relaxing."
+    },
+    {
+     "de": "erschrecken",
+     "en": "to get a fright, be startled",
+     "pos": "verb",
+     "ex": "Sie erschrak, als plötzlich das Licht ausging.",
+     "ex_en": "She got a fright when the light suddenly went out.",
+     "forms": "erschrickt, erschrak, ist erschrocken"
+    },
+    {
+     "de": "die Geduld",
+     "en": "patience",
+     "pos": "noun",
+     "ex": "Beim Sprachenlernen braucht man viel Geduld.",
+     "ex_en": "You need a lot of patience when learning languages.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Gymnastik",
+     "en": "keep-fit exercises",
+     "pos": "noun",
+     "ex": "Morgens macht Frau Weber zehn Minuten Gymnastik.",
+     "ex_en": "In the morning Mrs Weber does ten minutes of keep-fit exercises.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Haut",
+     "en": "skin",
+     "pos": "noun",
+     "ex": "Bei starker Sonne muss man die Haut schützen.",
+     "ex_en": "In strong sun you have to protect your skin.",
+     "plural": "die Häute"
+    },
+    {
+     "de": "heben",
+     "en": "to lift, raise",
+     "pos": "verb",
+     "ex": "Nach der Operation darf er nichts Schweres heben.",
+     "ex_en": "After the operation he isn't allowed to lift anything heavy.",
+     "forms": "hebt, hob, hat gehoben"
+    },
+    {
+     "de": "die Hoffnung",
+     "en": "hope",
+     "pos": "noun",
+     "ex": "Die Ärzte machen der Familie wieder Hoffnung.",
+     "ex_en": "The doctors are giving the family hope again.",
+     "plural": "die Hoffnungen"
+    },
+    {
+     "de": "hübsch",
+     "en": "pretty, nice-looking",
+     "pos": "adj",
+     "ex": "Das Kleid ist wirklich hübsch.",
+     "ex_en": "The dress is really pretty."
+    },
+    {
+     "de": "die Infektion",
+     "en": "infection",
+     "pos": "noun",
+     "ex": "Wegen der Infektion muss sie Antibiotika nehmen.",
+     "ex_en": "Because of the infection she has to take antibiotics.",
+     "plural": "die Infektionen"
+    },
+    {
+     "de": "die Klinik",
+     "en": "hospital (often specialised), clinic",
+     "pos": "noun",
+     "ex": "Er wurde in eine Klinik in München gebracht.",
+     "ex_en": "He was taken to a hospital in Munich.",
+     "plural": "die Kliniken"
+    },
+    {
+     "de": "der Knochen",
+     "en": "bone",
+     "pos": "noun",
+     "ex": "Beim Unfall hat sie sich mehrere Knochen gebrochen.",
+     "ex_en": "She broke several bones in the accident.",
+     "plural": "die Knochen"
+    },
+    {
+     "de": "der Kuss",
+     "en": "kiss",
+     "pos": "noun",
+     "ex": "Zum Abschied gab sie ihm einen Kuss.",
+     "ex_en": "She gave him a kiss goodbye.",
+     "plural": "die Küsse"
+    }
+   ]
+  },
+  {
+   "id": "b1-1-wb-staat",
+   "title": "Staat, Recht und Gesellschaft",
+   "title_en": "State, law and society",
+   "words": [
+    {
+     "de": "das Amt",
+     "en": "public office, government department",
+     "pos": "noun",
+     "ex": "Für den neuen Ausweis muss man aufs Amt gehen.",
+     "ex_en": "You have to go to the public office for the new ID card.",
+     "plural": "die Ämter"
+    },
+    {
+     "de": "der Anwalt",
+     "en": "lawyer (male)",
+     "pos": "noun",
+     "ex": "Der Anwalt hat ihm geraten, den Vertrag nicht zu unterschreiben.",
+     "ex_en": "The lawyer advised him not to sign the contract.",
+     "plural": "die Anwälte"
+    },
+    {
+     "de": "die Anwältin",
+     "en": "lawyer (female)",
+     "pos": "noun",
+     "ex": "Die Anwältin vertritt die Firma vor Gericht.",
+     "ex_en": "The lawyer represents the company in court.",
+     "plural": "die Anwältinnen"
+    },
+    {
+     "de": "das Asyl",
+     "en": "asylum",
+     "pos": "noun",
+     "ex": "Die Familie hat in Deutschland Asyl beantragt.",
+     "ex_en": "The family applied for asylum in Germany.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "auffordern",
+     "en": "to call on, ask formally (someone to do something); separable",
+     "pos": "verb",
+     "ex": "Der Polizist forderte die Leute auf, weiterzugehen.",
+     "ex_en": "The policeman called on the people to move on.",
+     "forms": "fordert auf, forderte auf, hat aufgefordert"
+    },
+    {
+     "de": "die Aufforderung",
+     "en": "request, demand (formal)",
+     "pos": "noun",
+     "ex": "Sie hat eine Aufforderung bekommen, die Rechnung zu bezahlen.",
+     "ex_en": "She received a demand to pay the invoice.",
+     "plural": "die Aufforderungen"
+    },
+    {
+     "de": "beantragen",
+     "en": "to apply for (something official)",
+     "pos": "verb",
+     "ex": "Ein neues Visum sollte man rechtzeitig beantragen.",
+     "ex_en": "You should apply for a new visa in good time.",
+     "forms": "beantragt, beantragte, hat beantragt"
+    },
+    {
+     "de": "die Behörde",
+     "en": "public authority",
+     "pos": "noun",
+     "ex": "Die zuständige Behörde hat den Antrag abgelehnt.",
+     "ex_en": "The responsible authority rejected the application.",
+     "plural": "die Behörden"
+    },
+    {
+     "de": "bestrafen",
+     "en": "to punish",
+     "pos": "verb",
+     "ex": "Wer ohne Führerschein fährt, wird hart bestraft.",
+     "ex_en": "Anyone who drives without a licence is severely punished.",
+     "forms": "bestraft, bestrafte, hat bestraft"
+    },
+    {
+     "de": "betrügen",
+     "en": "to cheat, deceive, defraud",
+     "pos": "verb",
+     "ex": "Der Händler hat viele Kunden betrogen.",
+     "ex_en": "The dealer cheated many customers.",
+     "forms": "betrügt, betrog, hat betrogen"
+    },
+    {
+     "de": "die Bevölkerung",
+     "en": "population, the people of a country",
+     "pos": "noun",
+     "ex": "Ein großer Teil der Bevölkerung lebt in den Städten.",
+     "ex_en": "A large part of the population lives in the cities.",
+     "plural": "die Bevölkerungen"
+    },
+    {
+     "de": "der Beweis",
+     "en": "proof, evidence",
+     "pos": "noun",
+     "ex": "Die Polizei hat keine Beweise gegen den Mann.",
+     "ex_en": "The police have no evidence against the man.",
+     "plural": "die Beweise"
+    },
+    {
+     "de": "beweisen",
+     "en": "to prove",
+     "pos": "verb",
+     "ex": "Können Sie beweisen, dass Sie den Brief geschickt haben?",
+     "ex_en": "Can you prove that you sent the letter?",
+     "forms": "beweist, bewies, hat bewiesen"
+    },
+    {
+     "de": "die Botschaft",
+     "en": "embassy; message",
+     "pos": "noun",
+     "ex": "Bei Problemen im Ausland kann man sich an die Botschaft wenden.",
+     "ex_en": "If you have problems abroad you can contact the embassy.",
+     "plural": "die Botschaften"
+    },
+    {
+     "de": "der Bund",
+     "en": "federal government, federation (with the 16 states)",
+     "pos": "noun",
+     "ex": "Der Bund und die Länder streiten über die Kosten.",
+     "ex_en": "The federal government and the states are arguing about the costs.",
+     "plural": "die Bünde"
+    },
+    {
+     "de": "der Bundeskanzler",
+     "en": "federal chancellor (male)",
+     "pos": "noun",
+     "ex": "Der Bundeskanzler hat heute im Fernsehen gesprochen.",
+     "ex_en": "The federal chancellor spoke on television today.",
+     "plural": "die Bundeskanzler"
+    },
+    {
+     "de": "der Dieb",
+     "en": "thief",
+     "pos": "noun",
+     "ex": "Der Dieb ist mit der Tasche über die Straße gerannt.",
+     "ex_en": "The thief ran across the street with the bag.",
+     "plural": "die Diebe"
+    },
+    {
+     "de": "festnehmen",
+     "en": "to arrest; separable",
+     "pos": "verb",
+     "ex": "Die Polizei hat gestern zwei Männer festgenommen.",
+     "ex_en": "The police arrested two men yesterday.",
+     "forms": "nimmt fest, nahm fest, hat festgenommen"
+    },
+    {
+     "de": "fliehen",
+     "en": "to flee, escape",
+     "pos": "verb",
+     "ex": "Viele Menschen sind vor dem Krieg ins Nachbarland geflohen.",
+     "ex_en": "Many people fled from the war to the neighbouring country.",
+     "forms": "flieht, floh, ist geflohen"
+    },
+    {
+     "de": "die Flucht",
+     "en": "escape, flight (from danger)",
+     "pos": "noun",
+     "ex": "Auf der Flucht hat die Familie alles verloren.",
+     "ex_en": "During their escape the family lost everything.",
+     "plural": "die Fluchten"
+    },
+    {
+     "de": "die Gefahr",
+     "en": "danger",
+     "pos": "noun",
+     "ex": "Bei Gewitter besteht in den Bergen große Gefahr.",
+     "ex_en": "In a thunderstorm there is great danger in the mountains.",
+     "plural": "die Gefahren"
+    },
+    {
+     "de": "das Gefängnis",
+     "en": "prison",
+     "pos": "noun",
+     "ex": "Für den Überfall muss er drei Jahre ins Gefängnis.",
+     "ex_en": "For the robbery he has to go to prison for three years.",
+     "plural": "die Gefängnisse"
+    },
+    {
+     "de": "die Gemeinschaft",
+     "en": "community",
+     "pos": "noun",
+     "ex": "In dem Dorf ist die Gemeinschaft sehr stark.",
+     "ex_en": "The community is very strong in the village.",
+     "plural": "die Gemeinschaften"
+    },
+    {
+     "de": "das Geschlecht",
+     "en": "sex, gender; grammatical gender",
+     "pos": "noun",
+     "ex": "Im Formular muss man auch das Geschlecht angeben.",
+     "ex_en": "On the form you also have to state your gender.",
+     "plural": "die Geschlechter"
+    },
+    {
+     "de": "das Gewissen",
+     "en": "conscience",
+     "pos": "noun",
+     "ex": "Weil sie gelogen hatte, hatte sie ein schlechtes Gewissen.",
+     "ex_en": "Because she had lied, she had a bad conscience.",
+     "plural": "die Gewissen"
+    },
+    {
+     "de": "der Gott",
+     "en": "god",
+     "pos": "noun",
+     "ex": "In vielen Religionen glauben die Menschen an einen Gott.",
+     "ex_en": "In many religions people believe in one god.",
+     "plural": "die Götter"
+    },
+    {
+     "de": "der Held",
+     "en": "hero",
+     "pos": "noun",
+     "ex": "Der Feuerwehrmann wurde in der Stadt als Held gefeiert.",
+     "ex_en": "The firefighter was celebrated as a hero in the town.",
+     "plural": "die Helden"
+    },
+    {
+     "de": "illegal",
+     "en": "illegal",
+     "pos": "adj",
+     "ex": "Es ist illegal, ohne Erlaubnis Musik herunterzuladen.",
+     "ex_en": "It is illegal to download music without permission."
+    },
+    {
+     "de": "der Kampf",
+     "en": "fight, struggle",
+     "pos": "noun",
+     "ex": "Der Kampf gegen die Armut wird noch lange dauern.",
+     "ex_en": "The fight against poverty will still take a long time.",
+     "plural": "die Kämpfe"
+    },
+    {
+     "de": "kämpfen",
+     "en": "to fight",
+     "pos": "verb",
+     "ex": "Die Arbeiter kämpfen für höhere Löhne.",
+     "ex_en": "The workers are fighting for higher wages.",
+     "forms": "kämpft, kämpfte, hat gekämpft"
+    },
+    {
+     "de": "klagen",
+     "en": "to complain, moan; to sue",
+     "pos": "verb",
+     "ex": "Viele Patienten klagen über die langen Wartezeiten.",
+     "ex_en": "Many patients complain about the long waiting times.",
+     "forms": "klagt, klagte, hat geklagt"
+    },
+    {
+     "de": "das Konsulat",
+     "en": "consulate",
+     "pos": "noun",
+     "ex": "Das Visum bekommt man beim Konsulat in Frankfurt.",
+     "ex_en": "You get the visa at the consulate in Frankfurt.",
+     "plural": "die Konsulate"
+    },
+    {
+     "de": "die Kontrolle",
+     "en": "check, inspection; control",
+     "pos": "noun",
+     "ex": "Im Zug gab es heute eine Kontrolle der Fahrkarten.",
+     "ex_en": "There was a ticket inspection on the train today.",
+     "plural": "die Kontrollen"
+    },
+    {
+     "de": "die Kriminalpolizei",
+     "en": "criminal investigation police (short form Kripo)",
+     "pos": "noun",
+     "ex": "Die Kriminalpolizei sucht noch Zeugen für den Einbruch.",
+     "ex_en": "The criminal investigation police are still looking for witnesses to the burglary.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Krise",
+     "en": "crisis",
+     "pos": "noun",
+     "ex": "In der Krise haben viele Menschen ihre Arbeit verloren.",
+     "ex_en": "Many people lost their jobs in the crisis.",
+     "plural": "die Krisen"
+    }
+   ]
+  },
+  {
+   "id": "b1-1-wb-arbeit",
+   "title": "Arbeit und Geld",
+   "title_en": "Work and money",
+   "words": [
+    {
+     "de": "die Aktion",
+     "en": "campaign; special offer",
+     "pos": "noun",
+     "ex": "Diese Woche gibt es im Supermarkt eine Aktion: zwei Pizzas für fünf Euro.",
+     "ex_en": "This week the supermarket has a special offer: two pizzas for five euros.",
+     "plural": "die Aktionen"
+    },
+    {
+     "de": "der Architekt",
+     "en": "architect (male)",
+     "pos": "noun",
+     "ex": "Der Architekt hat das Haus für eine Familie mit vier Kindern geplant.",
+     "ex_en": "The architect planned the house for a family with four children.",
+     "plural": "die Architekten"
+    },
+    {
+     "de": "die Aushilfe",
+     "en": "temp, casual helper",
+     "pos": "noun",
+     "ex": "Im Dezember sucht das Geschäft eine Aushilfe.",
+     "ex_en": "In December the shop is looking for a casual helper.",
+     "plural": "die Aushilfen"
+    },
+    {
+     "de": "der Bauer",
+     "en": "farmer (male)",
+     "pos": "noun",
+     "ex": "Der Bauer verkauft seine Eier direkt auf dem Hof.",
+     "ex_en": "The farmer sells his eggs directly at the farm.",
+     "plural": "die Bauern"
+    },
+    {
+     "de": "der Bedarf",
+     "en": "need, demand",
+     "pos": "noun",
+     "ex": "In der Pflege ist der Bedarf an Personal sehr groß.",
+     "ex_en": "The need for staff in care is very great.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "benötigen",
+     "en": "to require, need (formal)",
+     "pos": "verb",
+     "ex": "Für die Stelle benötigen Sie einen Führerschein.",
+     "ex_en": "You require a driving licence for the position.",
+     "forms": "benötigt, benötigte, hat benötigt"
+    },
+    {
+     "de": "die Beratung",
+     "en": "advice, consultation",
+     "pos": "noun",
+     "ex": "Die Beratung bei der Bank ist kostenlos.",
+     "ex_en": "The consultation at the bank is free.",
+     "plural": "die Beratungen"
+    },
+    {
+     "de": "berechnen",
+     "en": "to calculate; to charge (a fee)",
+     "pos": "verb",
+     "ex": "Die App berechnet, wie lange die Fahrt dauert.",
+     "ex_en": "The app calculates how long the trip will take.",
+     "forms": "berechnet, berechnete, hat berechnet"
+    },
+    {
+     "de": "der Bereich",
+     "en": "area, field (of work or knowledge)",
+     "pos": "noun",
+     "ex": "Im Bereich Technik werden viele neue Stellen angeboten.",
+     "ex_en": "Many new positions are being offered in the area of technology.",
+     "plural": "die Bereiche"
+    },
+    {
+     "de": "beschäftigen",
+     "en": "to employ; to keep busy",
+     "pos": "verb",
+     "ex": "Die Firma beschäftigt mehr als 200 Mitarbeiter.",
+     "ex_en": "The company employs more than 200 staff.",
+     "forms": "beschäftigt, beschäftigte, hat beschäftigt"
+    },
+    {
+     "de": "die Beschäftigung",
+     "en": "employment; activity",
+     "pos": "noun",
+     "ex": "Sie sucht eine Beschäftigung im Pflegebereich.",
+     "ex_en": "She is looking for employment in the care sector.",
+     "plural": "die Beschäftigungen"
+    },
+    {
+     "de": "das Diplom",
+     "en": "diploma",
+     "pos": "noun",
+     "ex": "Nach dem Studium hat sie ihr Diplom in Biologie bekommen.",
+     "ex_en": "After her studies she got her diploma in biology.",
+     "plural": "die Diplome"
+    },
+    {
+     "de": "die EC-Karte",
+     "en": "bank debit card (now usually called Girocard)",
+     "pos": "noun",
+     "ex": "Kann man hier mit EC-Karte bezahlen?",
+     "ex_en": "Can you pay by debit card here?",
+     "plural": "die EC-Karten"
+    },
+    {
+     "de": "das Einkommen",
+     "en": "income",
+     "pos": "noun",
+     "ex": "Die Miete hängt nicht vom Einkommen ab.",
+     "ex_en": "The rent doesn't depend on your income.",
+     "plural": "die Einkommen"
+    },
+    {
+     "de": "einzahlen",
+     "en": "to pay in (money to an account); separable",
+     "pos": "verb",
+     "ex": "Am Automaten kann man auch Geld einzahlen.",
+     "ex_en": "You can also pay money in at the machine.",
+     "forms": "zahlt ein, zahlte ein, hat eingezahlt"
+    },
+    {
+     "de": "die Einzahlung",
+     "en": "deposit (of money into an account)",
+     "pos": "noun",
+     "ex": "Die Einzahlung erscheint morgen auf dem Konto.",
+     "ex_en": "The deposit will show up on the account tomorrow.",
+     "plural": "die Einzahlungen"
+    },
+    {
+     "de": "erhöhen",
+     "en": "to raise, increase (prices, wages)",
+     "pos": "verb",
+     "ex": "Der Vermieter will die Miete um 50 Euro erhöhen.",
+     "ex_en": "The landlord wants to raise the rent by 50 euros.",
+     "forms": "erhöht, erhöhte, hat erhöht"
+    },
+    {
+     "de": "die Erhöhung",
+     "en": "increase, rise (of prices, wages)",
+     "pos": "noun",
+     "ex": "Die Gewerkschaft fordert eine Erhöhung der Löhne.",
+     "ex_en": "The union is demanding an increase in wages.",
+     "plural": "die Erhöhungen"
+    },
+    {
+     "de": "der Export",
+     "en": "export",
+     "pos": "noun",
+     "ex": "Der Export von Autos ist für Deutschland sehr wichtig.",
+     "ex_en": "The export of cars is very important for Germany.",
+     "plural": "die Exporte"
+    },
+    {
+     "de": "die Fabrik",
+     "en": "factory",
+     "pos": "noun",
+     "ex": "In dieser Fabrik werden Waschmaschinen hergestellt.",
+     "ex_en": "Washing machines are made in this factory.",
+     "plural": "die Fabriken"
+    },
+    {
+     "de": "der Faktor",
+     "en": "factor",
+     "pos": "noun",
+     "ex": "Der Preis ist für viele Kunden der wichtigste Faktor.",
+     "ex_en": "Price is the most important factor for many customers.",
+     "plural": "die Faktoren"
+    },
+    {
+     "de": "fällig",
+     "en": "due (of a payment or event)",
+     "pos": "adj",
+     "ex": "Die Miete ist am Monatsanfang fällig.",
+     "ex_en": "The rent is due at the beginning of the month."
+    },
+    {
+     "de": "finanziell",
+     "en": "financial",
+     "pos": "adj",
+     "ex": "Das Unternehmen hat zurzeit finanzielle Probleme.",
+     "ex_en": "The company has financial problems at the moment."
+    },
+    {
+     "de": "finanzieren",
+     "en": "to finance, pay for",
+     "pos": "verb",
+     "ex": "Viele Studenten finanzieren ihr Studium mit einem Nebenjob.",
+     "ex_en": "Many students finance their studies with a side job.",
+     "forms": "finanziert, finanzierte, hat finanziert"
+    },
+    {
+     "de": "garantieren",
+     "en": "to guarantee",
+     "pos": "verb",
+     "ex": "Die Firma garantiert die Lieferung innerhalb von zwei Tagen.",
+     "ex_en": "The company guarantees delivery within two days.",
+     "forms": "garantiert, garantierte, hat garantiert"
+    },
+    {
+     "de": "gratis",
+     "en": "free of charge",
+     "pos": "adv",
+     "ex": "Der Eintritt ist für Kinder gratis.",
+     "ex_en": "Entry is free of charge for children."
+    },
+    {
+     "de": "der Import",
+     "en": "import",
+     "pos": "noun",
+     "ex": "Der Import von Obst aus Südamerika ist teuer.",
+     "ex_en": "The import of fruit from South America is expensive.",
+     "plural": "die Importe"
+    },
+    {
+     "de": "die Industrie",
+     "en": "industry",
+     "pos": "noun",
+     "ex": "Die Stadt lebt vor allem von der Industrie.",
+     "ex_en": "The city lives mainly from industry.",
+     "plural": "die Industrien"
+    },
+    {
+     "de": "inklusive + Gen.",
+     "en": "including, included (in the price)",
+     "pos": "prep",
+     "ex": "Das Zimmer kostet 80 Euro inklusive Frühstück.",
+     "ex_en": "The room costs 80 euros including breakfast."
+    },
+    {
+     "de": "insgesamt",
+     "en": "in total, altogether",
+     "pos": "adv",
+     "ex": "Die Reparatur kostet insgesamt 250 Euro.",
+     "ex_en": "The repair costs 250 euros in total."
+    },
+    {
+     "de": "das Institut",
+     "en": "institute",
+     "pos": "noun",
+     "ex": "Sie arbeitet an einem Institut für Meeresforschung.",
+     "ex_en": "She works at an institute for marine research.",
+     "plural": "die Institute"
+    },
+    {
+     "de": "der Käufer",
+     "en": "buyer",
+     "pos": "noun",
+     "ex": "Für das alte Auto hat sich schnell ein Käufer gefunden.",
+     "ex_en": "A buyer was quickly found for the old car.",
+     "plural": "die Käufer"
+    },
+    {
+     "de": "die Konferenz",
+     "en": "conference, formal meeting",
+     "pos": "noun",
+     "ex": "Die Chefin ist bis Mittwoch auf einer Konferenz in Wien.",
+     "ex_en": "The boss is at a conference in Vienna until Wednesday.",
+     "plural": "die Konferenzen"
+    },
+    {
+     "de": "konsumieren",
+     "en": "to consume",
+     "pos": "verb",
+     "ex": "In Deutschland konsumieren die Menschen viel Kaffee.",
+     "ex_en": "People consume a lot of coffee in Germany.",
+     "forms": "konsumiert, konsumierte, hat konsumiert"
+    }
+   ]
+  },
+  {
+   "id": "b1-1-wb-kultur",
+   "title": "Kultur, Medien und Lernen",
+   "title_en": "Culture, media and learning",
+   "words": [
+    {
+     "de": "der Abschnitt",
+     "en": "section, paragraph",
+     "pos": "noun",
+     "ex": "Lesen Sie bitte den ersten Abschnitt noch einmal.",
+     "ex_en": "Please read the first section again.",
+     "plural": "die Abschnitte"
+    },
+    {
+     "de": "die Aktivität",
+     "en": "activity",
+     "pos": "noun",
+     "ex": "Das Hotel bietet viele Aktivitäten für Kinder an.",
+     "ex_en": "The hotel offers a lot of activities for children.",
+     "plural": "die Aktivitäten"
+    },
+    {
+     "de": "das Alphabet",
+     "en": "alphabet",
+     "pos": "noun",
+     "ex": "Das deutsche Alphabet hat 26 Buchstaben, dazu kommen ä, ö, ü und ß.",
+     "ex_en": "The German alphabet has 26 letters, plus ä, ö, ü and ß.",
+     "plural": "die Alphabete"
+    },
+    {
+     "de": "sich amüsieren",
+     "en": "to have fun, enjoy oneself",
+     "pos": "verb",
+     "ex": "Auf der Party haben sich alle gut amüsiert.",
+     "ex_en": "Everyone had a good time at the party.",
+     "forms": "amüsiert sich, amüsierte sich, hat sich amüsiert"
+    },
+    {
+     "de": "analysieren",
+     "en": "to analyse",
+     "pos": "verb",
+     "ex": "Im Seminar analysieren die Studenten einen kurzen Zeitungsartikel.",
+     "ex_en": "In the seminar the students analyse a short newspaper article.",
+     "forms": "analysiert, analysierte, hat analysiert"
+    },
+    {
+     "de": "ausgezeichnet",
+     "en": "excellent",
+     "pos": "adj",
+     "ex": "Das Essen in dem kleinen Restaurant war ausgezeichnet.",
+     "ex_en": "The food in the small restaurant was excellent."
+    },
+    {
+     "de": "das Ballett",
+     "en": "ballet",
+     "pos": "noun",
+     "ex": "Das Staatstheater zeigt im Dezember ein klassisches Ballett.",
+     "ex_en": "The state theatre is showing a classical ballet in December.",
+     "plural": "die Ballette"
+    },
+    {
+     "de": "befriedigend",
+     "en": "satisfactory (also the school mark 3)",
+     "pos": "adj",
+     "ex": "Das Ergebnis der Prüfung war nur befriedigend.",
+     "ex_en": "The exam result was only satisfactory."
+    },
+    {
+     "de": "die Beschreibung",
+     "en": "description",
+     "pos": "noun",
+     "ex": "Die Beschreibung der Wohnung im Internet klang sehr gut.",
+     "ex_en": "The description of the flat on the internet sounded very good.",
+     "plural": "die Beschreibungen"
+    },
+    {
+     "de": "die Castingshow",
+     "en": "casting show, TV talent contest",
+     "pos": "noun",
+     "ex": "Durch die Castingshow wurde die junge Sängerin bekannt.",
+     "ex_en": "The young singer became famous through the TV talent contest.",
+     "plural": "die Castingshows"
+    },
+    {
+     "de": "der Comic",
+     "en": "comic",
+     "pos": "noun",
+     "ex": "Die Jugendlichen lesen in der Pause gern Comics.",
+     "ex_en": "The teenagers like reading comics during the break.",
+     "plural": "die Comics"
+    },
+    {
+     "de": "darstellen",
+     "en": "to depict, represent; separable",
+     "pos": "verb",
+     "ex": "Das Bild stellt eine Szene aus dem Mittelalter dar.",
+     "ex_en": "The picture depicts a scene from the Middle Ages.",
+     "forms": "stellt dar, stellte dar, hat dargestellt"
+    },
+    {
+     "de": "die Darstellung",
+     "en": "depiction, representation (e.g. in a chart)",
+     "pos": "noun",
+     "ex": "Die Darstellung im Film ist nicht ganz richtig.",
+     "ex_en": "The depiction in the film is not quite accurate.",
+     "plural": "die Darstellungen"
+    },
+    {
+     "de": "das Detail",
+     "en": "detail",
+     "pos": "noun",
+     "ex": "Über die Details sprechen wir beim nächsten Treffen.",
+     "ex_en": "We'll talk about the details at the next meeting.",
+     "plural": "die Details"
+    },
+    {
+     "de": "der Dialog",
+     "en": "dialogue",
+     "pos": "noun",
+     "ex": "Hören Sie den Dialog und beantworten Sie die Fragen.",
+     "ex_en": "Listen to the dialogue and answer the questions.",
+     "plural": "die Dialoge"
+    },
+    {
+     "de": "ergänzen",
+     "en": "to add to, complete",
+     "pos": "verb",
+     "ex": "Ergänzen Sie die fehlenden Wörter im Text.",
+     "ex_en": "Complete the text with the missing words.",
+     "forms": "ergänzt, ergänzte, hat ergänzt"
+    },
+    {
+     "de": "die Fantasie",
+     "en": "imagination",
+     "pos": "noun",
+     "ex": "Kinder haben oft sehr viel Fantasie.",
+     "ex_en": "Children often have a great deal of imagination.",
+     "plural": "die Fantasien"
+    },
+    {
+     "de": "faulenzen",
+     "en": "to laze about",
+     "pos": "verb",
+     "ex": "Am Sonntag will Lena nur faulenzen.",
+     "ex_en": "On Sunday Lena just wants to laze about.",
+     "forms": "faulenzt, faulenzte, hat gefaulenzt"
+    },
+    {
+     "de": "die Flöte",
+     "en": "flute, recorder",
+     "pos": "noun",
+     "ex": "Viele Kinder lernen in der Grundschule Flöte spielen.",
+     "ex_en": "Many children learn to play the recorder in primary school.",
+     "plural": "die Flöten"
+    },
+    {
+     "de": "fortsetzen",
+     "en": "to continue (after a pause); separable",
+     "pos": "verb",
+     "ex": "Nach der Pause setzen wir die Diskussion fort.",
+     "ex_en": "After the break we will continue the discussion.",
+     "forms": "setzt fort, setzte fort, hat fortgesetzt"
+    },
+    {
+     "de": "die Fortsetzung",
+     "en": "continuation, sequel",
+     "pos": "noun",
+     "ex": "Die Fortsetzung des Films kommt nächstes Jahr ins Kino.",
+     "ex_en": "The sequel to the film comes out in cinemas next year.",
+     "plural": "die Fortsetzungen"
+    },
+    {
+     "de": "die Galerie",
+     "en": "art gallery",
+     "pos": "noun",
+     "ex": "Die Galerie zeigt Bilder junger Künstler aus der Stadt.",
+     "ex_en": "The gallery shows pictures by young artists from the city.",
+     "plural": "die Galerien"
+    },
+    {
+     "de": "das Gedicht",
+     "en": "poem",
+     "pos": "noun",
+     "ex": "Früher mussten Schüler viele Gedichte auswendig lernen.",
+     "ex_en": "In the past pupils had to learn a lot of poems by heart.",
+     "plural": "die Gedichte"
+    },
+    {
+     "de": "die Gratulation",
+     "en": "congratulations",
+     "pos": "noun",
+     "ex": "Herzliche Gratulation zur bestandenen Prüfung!",
+     "ex_en": "Warm congratulations on passing the exam!",
+     "plural": "die Gratulationen"
+    },
+    {
+     "de": "gucken",
+     "en": "to look, watch (colloquial)",
+     "pos": "verb",
+     "ex": "Guck mal, da drüben ist ein Reh!",
+     "ex_en": "Look, there's a deer over there!",
+     "forms": "guckt, guckte, hat geguckt"
+    },
+    {
+     "de": "historisch",
+     "en": "historic, historical",
+     "pos": "adj",
+     "ex": "Die historische Altstadt zieht viele Touristen an.",
+     "ex_en": "The historic old town attracts many tourists."
+    },
+    {
+     "de": "der Humor",
+     "en": "humour",
+     "pos": "noun",
+     "ex": "Die neue Lehrerin hat viel Humor.",
+     "ex_en": "The new teacher has a great sense of humour.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "der Inhalt",
+     "en": "contents, content",
+     "pos": "noun",
+     "ex": "Fassen Sie den Inhalt des Textes in drei Sätzen zusammen.",
+     "ex_en": "Summarise the content of the text in three sentences.",
+     "plural": "die Inhalte"
+    },
+    {
+     "de": "die Intelligenz",
+     "en": "intelligence",
+     "pos": "noun",
+     "ex": "Intelligenz allein reicht für den Erfolg nicht.",
+     "ex_en": "Intelligence alone isn't enough for success.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "der Intensivkurs",
+     "en": "crash course",
+     "pos": "noun",
+     "ex": "Im Sommer bietet die Schule einen Intensivkurs an.",
+     "ex_en": "In the summer the school offers a crash course.",
+     "plural": "die Intensivkurse"
+    },
+    {
+     "de": "interkulturell",
+     "en": "between cultures, intercultural",
+     "pos": "adj",
+     "ex": "Der Kurs vermittelt interkulturelle Kompetenzen.",
+     "ex_en": "The course teaches intercultural skills."
+    },
+    {
+     "de": "die Kommunikation",
+     "en": "communication",
+     "pos": "noun",
+     "ex": "In einem Team ist gute Kommunikation sehr wichtig.",
+     "ex_en": "Good communication is very important in a team.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "korrekt",
+     "en": "correct, proper",
+     "pos": "adj",
+     "ex": "Ist dieser Satz grammatisch korrekt?",
+     "ex_en": "Is this sentence grammatically correct?"
+    },
+    {
+     "de": "korrigieren",
+     "en": "to correct",
+     "pos": "verb",
+     "ex": "Die Lehrerin korrigiert die Tests am Wochenende.",
+     "ex_en": "The teacher corrects the tests at the weekend.",
+     "forms": "korrigiert, korrigierte, hat korrigiert"
+    },
+    {
+     "de": "kreativ",
+     "en": "creative",
+     "pos": "adj",
+     "ex": "Die Kinder sind beim Malen sehr kreativ.",
+     "ex_en": "The children are very creative when painting."
+    }
+   ]
+  },
+  {
+   "id": "b1-1-wb-zeit-menge",
+   "title": "Zeit, Menge und Zusammenhang",
+   "title_en": "Time, quantity and connection",
+   "words": [
+    {
+     "de": "ab + Dat.",
+     "en": "from (a time or place) on",
+     "pos": "prep",
+     "ex": "Ab Montag gilt der neue Fahrplan.",
+     "ex_en": "The new timetable applies from Monday."
+    },
+    {
+     "de": "absolut",
+     "en": "absolutely, completely",
+     "pos": "adv",
+     "ex": "Das ist absolut unmöglich.",
+     "ex_en": "That is absolutely impossible."
+    },
+    {
+     "de": "der Augenblick",
+     "en": "moment, instant",
+     "pos": "noun",
+     "ex": "Warten Sie bitte einen Augenblick, ich komme sofort.",
+     "ex_en": "Please wait a moment, I'm coming straight away.",
+     "plural": "die Augenblicke"
+    },
+    {
+     "de": "ausschließlich",
+     "en": "exclusively, solely",
+     "pos": "adv",
+     "ex": "Der Parkplatz ist ausschließlich für Kunden.",
+     "ex_en": "The car park is exclusively for customers."
+    },
+    {
+     "de": "beinahe",
+     "en": "nearly, almost (something nearly happened)",
+     "pos": "adv",
+     "ex": "Er hat beinahe den Zug verpasst.",
+     "ex_en": "He almost missed the train."
+    },
+    {
+     "de": "bereits",
+     "en": "already (more formal)",
+     "pos": "adv",
+     "ex": "Der Zug war bereits abgefahren, als sie ankamen.",
+     "ex_en": "The train had already left when they arrived."
+    },
+    {
+     "de": "bisher",
+     "en": "so far, until now",
+     "pos": "adv",
+     "ex": "Bisher hat sich niemand gemeldet.",
+     "ex_en": "So far no one has been in touch."
+    },
+    {
+     "de": "bloß",
+     "en": "only, merely; just (in warnings)",
+     "pos": "adv",
+     "ex": "Das war bloß ein Witz.",
+     "ex_en": "That was only a joke."
+    },
+    {
+     "de": "dabei",
+     "en": "at the same time; with one, present",
+     "pos": "adv",
+     "ex": "Er aß sein Brot und las dabei die Zeitung.",
+     "ex_en": "He ate his bread and read the paper at the same time."
+    },
+    {
+     "de": "dahin",
+     "en": "(to) there; until then",
+     "pos": "adv",
+     "ex": "Der Bus fährt direkt dahin.",
+     "ex_en": "The bus goes directly there."
+    },
+    {
+     "de": "dauernd",
+     "en": "constantly, all the time (often annoying)",
+     "pos": "adv",
+     "ex": "Das Telefon klingelt dauernd.",
+     "ex_en": "The phone keeps ringing all the time."
+    },
+    {
+     "de": "doppelt",
+     "en": "double, twice",
+     "pos": "adj",
+     "ex": "In der Stadt ist die Miete doppelt so hoch wie auf dem Land.",
+     "ex_en": "Rent is twice as high in town as in the country."
+    },
+    {
+     "de": "drin",
+     "en": "inside (colloquial short form)",
+     "pos": "adv",
+     "ex": "Die Tasche ist leer, es ist nichts mehr drin.",
+     "ex_en": "The bag is empty, there's nothing left inside."
+    },
+    {
+     "de": "durcheinander",
+     "en": "in a mess, muddled; confused",
+     "pos": "adv",
+     "ex": "Nach dem Umzug war noch alles durcheinander.",
+     "ex_en": "After the move everything was still in a mess."
+    },
+    {
+     "de": "ebenfalls",
+     "en": "likewise, also (formal)",
+     "pos": "adv",
+     "ex": "Seine Frau arbeitet ebenfalls bei der Bank.",
+     "ex_en": "His wife likewise works at the bank."
+    },
+    {
+     "de": "ebenso",
+     "en": "just as, equally",
+     "pos": "adv",
+     "ex": "Der neue Film ist ebenso gut wie der alte.",
+     "ex_en": "The new film is just as good as the old one."
+    },
+    {
+     "de": "eher",
+     "en": "rather; sooner, earlier",
+     "pos": "adv",
+     "ex": "Er ist eher ruhig und spricht nicht viel.",
+     "ex_en": "He is rather quiet and doesn't talk much."
+    },
+    {
+     "de": "einschließlich + Gen.",
+     "en": "including",
+     "pos": "prep",
+     "ex": "Die Reise kostet 500 Euro einschließlich aller Fahrten.",
+     "ex_en": "The trip costs 500 euros including all journeys."
+    },
+    {
+     "de": "etwa",
+     "en": "about, roughly",
+     "pos": "adv",
+     "ex": "Die Fahrt dauert etwa zwei Stunden.",
+     "ex_en": "The trip takes about two hours."
+    },
+    {
+     "de": "eventuell",
+     "en": "possibly, perhaps (never 'in the end')",
+     "pos": "adv",
+     "ex": "Eventuell kommt er später noch vorbei.",
+     "ex_en": "He may possibly drop by later."
+    },
+    {
+     "de": "extra",
+     "en": "extra, separately; on purpose",
+     "pos": "adv",
+     "ex": "Das Frühstück kostet extra.",
+     "ex_en": "Breakfast costs extra."
+    },
+    {
+     "de": "gar",
+     "en": "at all (with nicht or kein)",
+     "pos": "adv",
+     "ex": "Das Buch hat ihr gar nicht gefallen.",
+     "ex_en": "She didn't like the book at all."
+    },
+    {
+     "de": "die Gelegenheit",
+     "en": "opportunity, chance",
+     "pos": "noun",
+     "ex": "Bei dem Treffen hatte sie die Gelegenheit, mit dem Chef zu sprechen.",
+     "ex_en": "At the meeting she had the opportunity to speak to the boss.",
+     "plural": "die Gelegenheiten"
+    },
+    {
+     "de": "genauso",
+     "en": "exactly the same way, just as",
+     "pos": "adv",
+     "ex": "Das Kind sieht genauso aus wie sein Vater.",
+     "ex_en": "The child looks exactly like his father."
+    },
+    {
+     "de": "gleichfalls",
+     "en": "the same to you (polite reply)",
+     "pos": "adv",
+     "ex": "Schönes Wochenende! – Danke, gleichfalls!",
+     "ex_en": "Have a nice weekend! – Thanks, the same to you!"
+    },
+    {
+     "de": "gleichzeitig",
+     "en": "at the same time, simultaneously",
+     "pos": "adv",
+     "ex": "Man kann nicht gleichzeitig telefonieren und Auto fahren.",
+     "ex_en": "You can't phone and drive at the same time."
+    },
+    {
+     "de": "die Hälfte",
+     "en": "half",
+     "pos": "noun",
+     "ex": "Die Hälfte der Teilnehmer kam aus dem Ausland.",
+     "ex_en": "Half of the participants came from abroad.",
+     "plural": "die Hälften"
+    },
+    {
+     "de": "häufig",
+     "en": "frequent(ly), often",
+     "pos": "adv",
+     "ex": "Dieser Fehler kommt sehr häufig vor.",
+     "ex_en": "This mistake occurs very frequently."
+    },
+    {
+     "de": "heim",
+     "en": "home(wards)",
+     "pos": "adv",
+     "ex": "Nach der Arbeit fährt Klaus sofort heim.",
+     "ex_en": "After work Klaus goes straight home."
+    },
+    {
+     "de": "hierher",
+     "en": "here (movement towards the speaker)",
+     "pos": "adv",
+     "ex": "Wann seid ihr hierher gezogen?",
+     "ex_en": "When did you move here?"
+    },
+    {
+     "de": "hinterher",
+     "en": "afterwards; behind",
+     "pos": "adv",
+     "ex": "Erst haben sie gegessen, hinterher sind sie spazieren gegangen.",
+     "ex_en": "First they ate, afterwards they went for a walk."
+    },
+    {
+     "de": "höchstens",
+     "en": "at most",
+     "pos": "adv",
+     "ex": "Das Zimmer kostet höchstens 60 Euro.",
+     "ex_en": "The room costs 60 euros at most."
+    },
+    {
+     "de": "die Höhe",
+     "en": "height; level (of a price)",
+     "pos": "noun",
+     "ex": "Die Höhe des Turms beträgt 80 Meter.",
+     "ex_en": "The height of the tower is 80 metres.",
+     "plural": "die Höhen"
+    },
+    {
+     "de": "jemals",
+     "en": "ever (at any time)",
+     "pos": "adv",
+     "ex": "Hast du jemals so einen schönen Sonnenuntergang gesehen?",
+     "ex_en": "Have you ever seen such a beautiful sunset?"
+    },
+    {
+     "de": "jeweils",
+     "en": "each, in each case",
+     "pos": "adv",
+     "ex": "Die Kinder bekommen jeweils zwei Äpfel.",
+     "ex_en": "The children get two apples each."
+    },
+    {
+     "de": "kaum",
+     "en": "hardly, scarcely",
+     "pos": "adv",
+     "ex": "Es war so laut, dass man kaum etwas hören konnte.",
+     "ex_en": "It was so loud that you could hardly hear anything."
+    },
+    {
+     "de": "kürzlich",
+     "en": "recently, the other day",
+     "pos": "adv",
+     "ex": "Kürzlich hat in der Nähe ein neues Café aufgemacht.",
+     "ex_en": "A new café recently opened nearby."
+    }
+   ]
+  },
+  {
+   "id": "b1-1-wb-eigenschaften",
+   "title": "Eigenschaften und Urteile",
+   "title_en": "Qualities and judgements",
+   "words": [
+    {
+     "de": "abwesend",
+     "en": "absent, away",
+     "pos": "adj",
+     "ex": "Der Direktor ist diese Woche abwesend.",
+     "ex_en": "The director is away this week."
+    },
+    {
+     "de": "ähnlich + Dat.",
+     "en": "similar (to)",
+     "pos": "adj",
+     "ex": "Das Wort ist dem englischen Wort sehr ähnlich.",
+     "ex_en": "The word is very similar to the English word."
+    },
+    {
+     "de": "allgemein",
+     "en": "general, common",
+     "pos": "adj",
+     "ex": "Im Allgemeinen ist der Service hier gut.",
+     "ex_en": "In general the service here is good."
+    },
+    {
+     "de": "alternativ",
+     "en": "alternative",
+     "pos": "adj",
+     "ex": "Immer mehr Häuser nutzen alternative Energie.",
+     "ex_en": "More and more homes use alternative energy."
+    },
+    {
+     "de": "die Alternative",
+     "en": "alternative",
+     "pos": "noun",
+     "ex": "Wenn der Zug ausfällt, ist der Bus eine gute Alternative.",
+     "ex_en": "If the train is cancelled, the bus is a good alternative.",
+     "plural": "die Alternativen"
+    },
+    {
+     "de": "angenehm",
+     "en": "pleasant, comfortable",
+     "pos": "adj",
+     "ex": "Heute ist es draußen angenehm warm.",
+     "ex_en": "It is pleasantly warm outside today."
+    },
+    {
+     "de": "anwesend",
+     "en": "present (at a meeting, in class)",
+     "pos": "adj",
+     "ex": "Bei der Besprechung waren alle Kollegen anwesend.",
+     "ex_en": "All colleagues were present at the meeting."
+    },
+    {
+     "de": "die Art",
+     "en": "kind, type; manner",
+     "pos": "noun",
+     "ex": "In diesem Wald leben viele Arten von Vögeln.",
+     "ex_en": "Many kinds of birds live in this forest.",
+     "plural": "die Arten"
+    },
+    {
+     "de": "aufmerksam",
+     "en": "attentive, alert",
+     "pos": "adj",
+     "ex": "Die Schüler hörten dem Gast aufmerksam zu.",
+     "ex_en": "The pupils listened attentively to the guest."
+    },
+    {
+     "de": "ausreichend",
+     "en": "sufficient, adequate (also the school mark 4)",
+     "pos": "adj",
+     "ex": "Für alle Gäste ist ausreichend Platz vorhanden.",
+     "ex_en": "There is sufficient room for all the guests."
+    },
+    {
+     "de": "begrenzt",
+     "en": "limited",
+     "pos": "adj",
+     "ex": "Die Zahl der Plätze ist begrenzt.",
+     "ex_en": "The number of places is limited."
+    },
+    {
+     "de": "bestimmt",
+     "en": "certainly, surely; certain, particular",
+     "pos": "adv",
+     "ex": "Er kommt bestimmt gleich.",
+     "ex_en": "He will surely be here in a moment."
+    },
+    {
+     "de": "der Durchschnitt",
+     "en": "average",
+     "pos": "noun",
+     "ex": "Im Durchschnitt regnet es hier an zwölf Tagen im Monat.",
+     "ex_en": "On average it rains here on twelve days a month.",
+     "plural": "die Durchschnitte"
+    },
+    {
+     "de": "durchschnittlich",
+     "en": "on average; average",
+     "pos": "adj",
+     "ex": "Eine Person isst durchschnittlich 50 Kilo Fleisch im Jahr.",
+     "ex_en": "A person eats an average of 50 kilos of meat per year."
+    },
+    {
+     "de": "eindeutig",
+     "en": "clear, unambiguous",
+     "pos": "adj",
+     "ex": "Das Ergebnis ist eindeutig: Die Mehrheit ist dagegen.",
+     "ex_en": "The result is clear: the majority is against it."
+    },
+    {
+     "de": "einheitlich",
+     "en": "uniform, standardised",
+     "pos": "adj",
+     "ex": "Die Mitarbeiter tragen einheitliche Kleidung.",
+     "ex_en": "The employees wear uniform clothing."
+    },
+    {
+     "de": "die Einzelheit",
+     "en": "detail, particular",
+     "pos": "noun",
+     "ex": "An die Einzelheiten des Unfalls kann er sich nicht erinnern.",
+     "ex_en": "He can't remember the details of the accident.",
+     "plural": "die Einzelheiten"
+    },
+    {
+     "de": "elegant",
+     "en": "elegant",
+     "pos": "adj",
+     "ex": "Zur Hochzeit trug sie ein elegantes schwarzes Kleid.",
+     "ex_en": "She wore an elegant black dress to the wedding."
+    },
+    {
+     "de": "entschlossen",
+     "en": "determined, resolute",
+     "pos": "adj",
+     "ex": "Sie ist fest entschlossen, die Prüfung zu bestehen.",
+     "ex_en": "She is firmly determined to pass the exam."
+    },
+    {
+     "de": "erforderlich",
+     "en": "required, necessary (formal)",
+     "pos": "adj",
+     "ex": "Für diese Stelle sind gute Englischkenntnisse erforderlich.",
+     "ex_en": "Good knowledge of English is required for this position."
+    },
+    {
+     "de": "ernst",
+     "en": "serious (in tone or situation)",
+     "pos": "adj",
+     "ex": "Die Lage ist ernst, aber nicht hoffnungslos.",
+     "ex_en": "The situation is serious, but not hopeless."
+    },
+    {
+     "de": "ernsthaft",
+     "en": "serious, in earnest (e.g. illness, offer)",
+     "pos": "adj",
+     "ex": "Er hat ernsthafte Probleme mit dem Herzen.",
+     "ex_en": "He has serious problems with his heart."
+    },
+    {
+     "de": "erwachsen",
+     "en": "grown-up, adult",
+     "pos": "adj",
+     "ex": "Ihre Kinder sind längst erwachsen.",
+     "ex_en": "Her children have long since grown up."
+    },
+    {
+     "de": "ewig",
+     "en": "eternal; forever (colloquial: for ages)",
+     "pos": "adj",
+     "ex": "Wir warten schon ewig auf den Bus.",
+     "ex_en": "We've been waiting for the bus for ages."
+    },
+    {
+     "de": "extrem",
+     "en": "extreme, extremely",
+     "pos": "adj",
+     "ex": "In diesem Sommer war es extrem heiß.",
+     "ex_en": "It was extremely hot this summer."
+    },
+    {
+     "de": "fair",
+     "en": "fair",
+     "pos": "adj",
+     "ex": "Die Spieler fanden die Entscheidung nicht fair.",
+     "ex_en": "The players didn't think the decision was fair."
+    },
+    {
+     "de": "die Form",
+     "en": "form, shape",
+     "pos": "noun",
+     "ex": "Die Gläser haben eine ungewöhnliche Form.",
+     "ex_en": "The glasses have an unusual shape.",
+     "plural": "die Formen"
+    },
+    {
+     "de": "frech",
+     "en": "cheeky, impudent",
+     "pos": "adj",
+     "ex": "Der Junge war zur Lehrerin sehr frech.",
+     "ex_en": "The boy was very cheeky to the teacher."
+    },
+    {
+     "de": "geheim",
+     "en": "secret (adjective)",
+     "pos": "adj",
+     "ex": "Die Pläne der Firma sind noch geheim.",
+     "ex_en": "The company's plans are still secret."
+    },
+    {
+     "de": "das Geheimnis",
+     "en": "a secret; mystery",
+     "pos": "noun",
+     "ex": "Kannst du ein Geheimnis für dich behalten?",
+     "ex_en": "Can you keep a secret?",
+     "plural": "die Geheimnisse"
+    },
+    {
+     "de": "gering",
+     "en": "low, small, slight (amount)",
+     "pos": "adj",
+     "ex": "Das Risiko ist sehr gering.",
+     "ex_en": "The risk is very slight."
+    },
+    {
+     "de": "gründlich",
+     "en": "thorough",
+     "pos": "adj",
+     "ex": "Vor dem Essen sollte man sich gründlich die Hände waschen.",
+     "ex_en": "You should wash your hands thoroughly before eating."
+    },
+    {
+     "de": "heimlich",
+     "en": "secretly, in secret (so that no one notices)",
+     "pos": "adv",
+     "ex": "Das Mädchen hat heimlich geraucht.",
+     "ex_en": "The girl smoked in secret."
+    },
+    {
+     "de": "ideal",
+     "en": "ideal",
+     "pos": "adj",
+     "ex": "Der Park ist ideal für einen Ausflug mit Kindern.",
+     "ex_en": "The park is ideal for an outing with children."
+    },
+    {
+     "de": "individuell",
+     "en": "individual, tailored to one person",
+     "pos": "adj",
+     "ex": "Die Lehrerin geht individuell auf die Schüler ein.",
+     "ex_en": "The teacher responds to the pupils individually."
+    },
+    {
+     "de": "intensiv",
+     "en": "intensive",
+     "pos": "adj",
+     "ex": "Die beiden haben intensiv über das Thema diskutiert.",
+     "ex_en": "The two of them discussed the topic intensively."
+    },
+    {
+     "de": "komplett",
+     "en": "complete, entire",
+     "pos": "adj",
+     "ex": "Die Wohnung wurde komplett renoviert.",
+     "ex_en": "The flat has been completely renovated."
+    },
+    {
+     "de": "kompliziert",
+     "en": "complicated",
+     "pos": "adj",
+     "ex": "Das Formular ist leider sehr kompliziert.",
+     "ex_en": "Unfortunately the form is very complicated."
+    },
+    {
+     "de": "der Kreis",
+     "en": "circle; district",
+     "pos": "noun",
+     "ex": "Die Kinder sitzen im Kreis auf dem Boden.",
+     "ex_en": "The children are sitting in a circle on the floor.",
+     "plural": "die Kreise"
+    },
+    {
+     "de": "kritisch",
+     "en": "critical",
+     "pos": "adj",
+     "ex": "Die Zeitung hat sehr kritisch über den Plan berichtet.",
+     "ex_en": "The newspaper reported very critically on the plan."
+    }
+   ]
+  },
+  {
+   "id": "b1-1-wb-entscheiden",
+   "title": "Entscheiden und handeln",
+   "title_en": "Deciding and acting",
+   "words": [
+    {
+     "de": "abhängen von + Dat.",
+     "en": "to depend on; separable",
+     "pos": "verb",
+     "ex": "Ob wir fahren, hängt vom Wetter ab.",
+     "ex_en": "Whether we go depends on the weather.",
+     "forms": "hängt ab, hing ab, hat abgehangen"
+    },
+    {
+     "de": "ablehnen",
+     "en": "to reject, decline; separable",
+     "pos": "verb",
+     "ex": "Der Chef hat den Vorschlag abgelehnt.",
+     "ex_en": "The boss rejected the suggestion.",
+     "forms": "lehnt ab, lehnte ab, hat abgelehnt"
+    },
+    {
+     "de": "abmachen",
+     "en": "to agree on, arrange; to remove; separable",
+     "pos": "verb",
+     "ex": "Wir haben abgemacht, dass jeder etwas zum Essen mitbringt.",
+     "ex_en": "We agreed that everyone will bring something to eat.",
+     "forms": "macht ab, machte ab, hat abgemacht"
+    },
+    {
+     "de": "akzeptieren",
+     "en": "to accept (a fact, a decision, a form of payment)",
+     "pos": "verb",
+     "ex": "Die Firma akzeptiert nur Zahlungen per Karte.",
+     "ex_en": "The company only accepts payments by card.",
+     "forms": "akzeptiert, akzeptierte, hat akzeptiert"
+    },
+    {
+     "de": "die Änderung",
+     "en": "change, alteration",
+     "pos": "noun",
+     "ex": "Änderungen am Fahrplan stehen auf der Website.",
+     "ex_en": "Changes to the timetable are on the website.",
+     "plural": "die Änderungen"
+    },
+    {
+     "de": "angeben",
+     "en": "to state, give (information); to show off; separable",
+     "pos": "verb",
+     "ex": "Bitte geben Sie im Formular Ihre Adresse an.",
+     "ex_en": "Please state your address on the form.",
+     "forms": "gibt an, gab an, hat angegeben"
+    },
+    {
+     "de": "ankündigen",
+     "en": "to announce (something coming up); separable",
+     "pos": "verb",
+     "ex": "Die Bahn hat für Montag einen Streik angekündigt.",
+     "ex_en": "The railway has announced a strike for Monday.",
+     "forms": "kündigt an, kündigte an, hat angekündigt"
+    },
+    {
+     "de": "sich anstrengen",
+     "en": "to make an effort, try hard; separable",
+     "pos": "verb",
+     "ex": "Wenn du dich anstrengst, schaffst du die Prüfung.",
+     "ex_en": "If you make an effort you will pass the exam.",
+     "forms": "strengt sich an, strengte sich an, hat sich angestrengt"
+    },
+    {
+     "de": "aufgeben",
+     "en": "to give up; to post (a parcel); separable",
+     "pos": "verb",
+     "ex": "Nach dem dritten Versuch hat er aufgegeben.",
+     "ex_en": "After the third attempt he gave up.",
+     "forms": "gibt auf, gab auf, hat aufgegeben"
+    },
+    {
+     "de": "aufhalten",
+     "en": "to hold up, delay; to hold open; separable",
+     "pos": "verb",
+     "ex": "Der Unfall hat den ganzen Verkehr aufgehalten.",
+     "ex_en": "The accident held up all the traffic.",
+     "forms": "hält auf, hielt auf, hat aufgehalten"
+    },
+    {
+     "de": "aufheben",
+     "en": "to pick up (from the floor); to keep; separable",
+     "pos": "verb",
+     "ex": "Sie hat den Schlüssel vom Boden aufgehoben.",
+     "ex_en": "She picked up the key from the floor.",
+     "forms": "hebt auf, hob auf, hat aufgehoben"
+    },
+    {
+     "de": "auflösen",
+     "en": "to dissolve; to disband; separable",
+     "pos": "verb",
+     "ex": "Die Tablette löst sich im Wasser schnell auf.",
+     "ex_en": "The tablet dissolves quickly in water.",
+     "forms": "löst auf, löste auf, hat aufgelöst"
+    },
+    {
+     "de": "die Ausnahme",
+     "en": "exception",
+     "pos": "noun",
+     "ex": "Heute machen wir eine Ausnahme und essen im Wohnzimmer.",
+     "ex_en": "Today we are making an exception and eating in the living room.",
+     "plural": "die Ausnahmen"
+    },
+    {
+     "de": "ausreichen",
+     "en": "to be enough; separable",
+     "pos": "verb",
+     "ex": "Das Geld reicht für eine Woche Urlaub aus.",
+     "ex_en": "The money is enough for a week's holiday.",
+     "forms": "reicht aus, reichte aus, hat ausgereicht"
+    },
+    {
+     "de": "ausschließen",
+     "en": "to rule out, exclude; separable",
+     "pos": "verb",
+     "ex": "Der Arzt kann eine Infektion nicht ausschließen.",
+     "ex_en": "The doctor can't rule out an infection.",
+     "forms": "schließt aus, schloss aus, hat ausgeschlossen"
+    },
+    {
+     "de": "die Auswahl",
+     "en": "selection, choice",
+     "pos": "noun",
+     "ex": "Das Restaurant hat eine große Auswahl an Weinen.",
+     "ex_en": "The restaurant has a large selection of wines.",
+     "plural": "die Auswahlen"
+    },
+    {
+     "de": "auswählen",
+     "en": "to select, choose (from several); separable",
+     "pos": "verb",
+     "ex": "Im Menü wählt man zuerst die Sprache aus.",
+     "ex_en": "In the menu you first select the language.",
+     "forms": "wählt aus, wählte aus, hat ausgewählt"
+    },
+    {
+     "de": "beachten",
+     "en": "to observe, pay attention to (rules)",
+     "pos": "verb",
+     "ex": "Bitte beachten Sie die Hinweise auf der Packung.",
+     "ex_en": "Please observe the instructions on the packet.",
+     "forms": "beachtet, beachtete, hat beachtet"
+    },
+    {
+     "de": "sich befinden",
+     "en": "to be located",
+     "pos": "verb",
+     "ex": "Das Büro befindet sich im zweiten Stock.",
+     "ex_en": "The office is located on the second floor.",
+     "forms": "befindet sich, befand sich, hat sich befunden"
+    },
+    {
+     "de": "begegnen + Dat.",
+     "en": "to meet (by chance), run into",
+     "pos": "verb",
+     "ex": "Gestern ist sie auf der Straße einem alten Freund begegnet.",
+     "ex_en": "Yesterday she ran into an old friend in the street.",
+     "forms": "begegnet, begegnete, ist begegnet"
+    },
+    {
+     "de": "begleiten",
+     "en": "to accompany",
+     "pos": "verb",
+     "ex": "Die Eltern begleiten ihre Kinder am ersten Tag in die Schule.",
+     "ex_en": "The parents accompany their children to school on the first day.",
+     "forms": "begleitet, begleitete, hat begleitet"
+    },
+    {
+     "de": "bekannt geben",
+     "en": "to announce, make public; separable",
+     "pos": "verb",
+     "ex": "Die Firma hat heute den neuen Chef bekannt gegeben.",
+     "ex_en": "The company announced the new boss today.",
+     "forms": "gibt bekannt, gab bekannt, hat bekannt gegeben"
+    },
+    {
+     "de": "bemerken",
+     "en": "to notice; to remark",
+     "pos": "verb",
+     "ex": "Er hat den Fehler erst zu Hause bemerkt.",
+     "ex_en": "He only noticed the mistake at home.",
+     "forms": "bemerkt, bemerkte, hat bemerkt"
+    },
+    {
+     "de": "sich bemühen um + Akk.",
+     "en": "to try hard, make efforts (for)",
+     "pos": "verb",
+     "ex": "Die Stadt bemüht sich um mehr Wohnungen für Familien.",
+     "ex_en": "The city is making efforts to get more flats for families.",
+     "forms": "bemüht sich, bemühte sich, hat sich bemüht"
+    },
+    {
+     "de": "beobachten",
+     "en": "to watch, observe (closely)",
+     "pos": "verb",
+     "ex": "Die Polizei beobachtet das Haus schon seit Wochen.",
+     "ex_en": "The police have been watching the house for weeks.",
+     "forms": "beobachtet, beobachtete, hat beobachtet"
+    },
+    {
+     "de": "beschädigen",
+     "en": "to damage",
+     "pos": "verb",
+     "ex": "Beim Transport wurde der Schrank beschädigt.",
+     "ex_en": "The wardrobe was damaged during transport.",
+     "forms": "beschädigt, beschädigte, hat beschädigt"
+    },
+    {
+     "de": "beschränken",
+     "en": "to limit, restrict",
+     "pos": "verb",
+     "ex": "Der Zugang zum Gebäude ist auf Mitarbeiter beschränkt.",
+     "ex_en": "Access to the building is restricted to employees.",
+     "forms": "beschränkt, beschränkte, hat beschränkt"
+    },
+    {
+     "de": "besetzen",
+     "en": "to occupy (a seat, a building)",
+     "pos": "verb",
+     "ex": "Alle Plätze im Bus waren besetzt.",
+     "ex_en": "All the seats on the bus were taken.",
+     "forms": "besetzt, besetzte, hat besetzt"
+    },
+    {
+     "de": "besitzen",
+     "en": "to own, possess",
+     "pos": "verb",
+     "ex": "Seine Familie besitzt ein kleines Haus am See.",
+     "ex_en": "His family owns a small house by the lake.",
+     "forms": "besitzt, besaß, hat besessen"
+    },
+    {
+     "de": "besorgen",
+     "en": "to get, obtain (for someone)",
+     "pos": "verb",
+     "ex": "Kannst du auf dem Weg noch Brot besorgen?",
+     "ex_en": "Can you get some bread on the way?",
+     "forms": "besorgt, besorgte, hat besorgt"
+    },
+    {
+     "de": "bieten",
+     "en": "to offer, provide (a chance, a view)",
+     "pos": "verb",
+     "ex": "Die Stadt bietet Touristen sehr viel.",
+     "ex_en": "The city offers a great deal to tourists.",
+     "forms": "bietet, bot, hat geboten"
+    }
+   ]
+  },
+  {
+   "id": "b1-1-wb-bewirken",
+   "title": "Erleben und bewirken",
+   "title_en": "Experiencing and making things happen",
+   "words": [
+    {
+     "de": "dienen",
+     "en": "to serve, be used for",
+     "pos": "verb",
+     "ex": "Dieser Raum dient als Lager.",
+     "ex_en": "This room serves as a storeroom.",
+     "forms": "dient, diente, hat gedient"
+    },
+    {
+     "de": "drehen",
+     "en": "to turn, rotate; to shoot (a film)",
+     "pos": "verb",
+     "ex": "Drehen Sie den Schlüssel zweimal nach rechts.",
+     "ex_en": "Turn the key twice to the right.",
+     "forms": "dreht, drehte, hat gedreht"
+    },
+    {
+     "de": "sich eignen für + Akk.",
+     "en": "to be suitable for",
+     "pos": "verb",
+     "ex": "Dieser Film eignet sich nicht für Kinder.",
+     "ex_en": "This film is not suitable for children.",
+     "forms": "eignet sich, eignete sich, hat sich geeignet"
+    },
+    {
+     "de": "die Eile",
+     "en": "hurry, rush",
+     "pos": "noun",
+     "ex": "In der Eile hat sie ihr Handy zu Hause vergessen.",
+     "ex_en": "In the rush she forgot her phone at home.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "eilen",
+     "en": "to hurry (rather formal)",
+     "pos": "verb",
+     "ex": "Der Arzt eilte sofort zu dem Verletzten.",
+     "ex_en": "The doctor hurried straight to the injured man.",
+     "forms": "eilt, eilte, ist geeilt"
+    },
+    {
+     "de": "der Einfall",
+     "en": "sudden idea",
+     "pos": "noun",
+     "ex": "Das war ein guter Einfall von dir!",
+     "ex_en": "That was a good idea of yours!",
+     "plural": "die Einfälle"
+    },
+    {
+     "de": "einfallen + Dat.",
+     "en": "to occur to, come to mind; separable",
+     "pos": "verb",
+     "ex": "Mir fällt der Name des Hotels nicht ein.",
+     "ex_en": "The name of the hotel doesn't come to mind.",
+     "forms": "fällt ein, fiel ein, ist eingefallen"
+    },
+    {
+     "de": "eintreten",
+     "en": "to enter; to occur; separable",
+     "pos": "verb",
+     "ex": "Bitte klopfen Sie an und treten Sie ein.",
+     "ex_en": "Please knock and come in.",
+     "forms": "tritt ein, trat ein, ist eingetreten"
+    },
+    {
+     "de": "entfernen",
+     "en": "to remove",
+     "pos": "verb",
+     "ex": "Der Fleck lässt sich mit Wasser leicht entfernen.",
+     "ex_en": "The stain can easily be removed with water.",
+     "forms": "entfernt, entfernte, hat entfernt"
+    },
+    {
+     "de": "entgegenkommen + Dat.",
+     "en": "to come towards; to accommodate (someone); separable",
+     "pos": "verb",
+     "ex": "Auf der schmalen Straße kam uns ein Lkw entgegen.",
+     "ex_en": "On the narrow road a lorry came towards us.",
+     "forms": "kommt entgegen, kam entgegen, ist entgegengekommen"
+    },
+    {
+     "de": "enthalten",
+     "en": "to contain",
+     "pos": "verb",
+     "ex": "Diese Limonade enthält sehr viel Zucker.",
+     "ex_en": "This lemonade contains a lot of sugar.",
+     "forms": "enthält, enthielt, hat enthalten"
+    },
+    {
+     "de": "sich entschließen zu + Dat.",
+     "en": "to make up one's mind, decide firmly",
+     "pos": "verb",
+     "ex": "Nach langem Überlegen hat er sich zu einem Umzug entschlossen.",
+     "ex_en": "After long consideration he decided to move.",
+     "forms": "entschließt sich, entschloss sich, hat sich entschlossen"
+    },
+    {
+     "de": "entsorgen",
+     "en": "to dispose of (waste)",
+     "pos": "verb",
+     "ex": "Alte Batterien muss man richtig entsorgen.",
+     "ex_en": "You must dispose of old batteries properly.",
+     "forms": "entsorgt, entsorgte, hat entsorgt"
+    },
+    {
+     "de": "entstehen",
+     "en": "to arise, come into being",
+     "pos": "verb",
+     "ex": "Durch den Fehler sind hohe Kosten entstanden.",
+     "ex_en": "The mistake gave rise to high costs.",
+     "forms": "entsteht, entstand, ist entstanden"
+    },
+    {
+     "de": "entwickeln",
+     "en": "to develop",
+     "pos": "verb",
+     "ex": "Die Firma entwickelt eine neue App für Patienten.",
+     "ex_en": "The company is developing a new app for patients.",
+     "forms": "entwickelt, entwickelte, hat entwickelt"
+    },
+    {
+     "de": "die Entwicklung",
+     "en": "development",
+     "pos": "noun",
+     "ex": "Die Entwicklung der Stadt ging in den letzten Jahren sehr schnell.",
+     "ex_en": "The city's development has been very fast in recent years.",
+     "plural": "die Entwicklungen"
+    },
+    {
+     "de": "erfordern",
+     "en": "to require, call for",
+     "pos": "verb",
+     "ex": "Dieser Beruf erfordert viel Geduld.",
+     "ex_en": "This profession requires a lot of patience.",
+     "forms": "erfordert, erforderte, hat erfordert"
+    },
+    {
+     "de": "erfüllen",
+     "en": "to fulfil (a wish, a duty)",
+     "pos": "verb",
+     "ex": "Mit der Reise hat sie sich einen großen Wunsch erfüllt.",
+     "ex_en": "With the trip she fulfilled a big wish of hers.",
+     "forms": "erfüllt, erfüllte, hat erfüllt"
+    },
+    {
+     "de": "erhalten",
+     "en": "to receive (formal)",
+     "pos": "verb",
+     "ex": "Sie erhalten die Unterlagen in den nächsten Tagen per Post.",
+     "ex_en": "You will receive the documents by post in the next few days.",
+     "forms": "erhält, erhielt, hat erhalten"
+    },
+    {
+     "de": "erkennen",
+     "en": "to recognise",
+     "pos": "verb",
+     "ex": "Nach zehn Jahren hat sie ihren Mitschüler sofort erkannt.",
+     "ex_en": "After ten years she immediately recognised her classmate.",
+     "forms": "erkennt, erkannte, hat erkannt"
+    },
+    {
+     "de": "sich erkundigen nach + Dat.",
+     "en": "to inquire about",
+     "pos": "verb",
+     "ex": "Er hat sich am Schalter nach dem nächsten Zug erkundigt.",
+     "ex_en": "He inquired at the counter about the next train.",
+     "forms": "erkundigt sich, erkundigte sich, hat sich erkundigt"
+    },
+    {
+     "de": "erleichtern",
+     "en": "to make easier",
+     "pos": "verb",
+     "ex": "Die neue App erleichtert die Arbeit der Pfleger.",
+     "ex_en": "The new app makes the carers' work easier.",
+     "forms": "erleichtert, erleichterte, hat erleichtert"
+    },
+    {
+     "de": "erwarten",
+     "en": "to expect",
+     "pos": "verb",
+     "ex": "Die Lehrer erwarten, dass alle pünktlich kommen.",
+     "ex_en": "The teachers expect everyone to come on time.",
+     "forms": "erwartet, erwartete, hat erwartet"
+    },
+    {
+     "de": "erziehen",
+     "en": "to bring up, raise (a child)",
+     "pos": "verb",
+     "ex": "Sie hat ihre drei Kinder allein erzogen.",
+     "ex_en": "She brought up her three children on her own.",
+     "forms": "erzieht, erzog, hat erzogen"
+    },
+    {
+     "de": "die Erziehung",
+     "en": "upbringing, education (at home)",
+     "pos": "noun",
+     "ex": "Die Erziehung der Kinder ist nicht immer einfach.",
+     "ex_en": "Bringing up children isn't always easy.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "festhalten",
+     "en": "to hold on to; to record in writing; separable",
+     "pos": "verb",
+     "ex": "Bitte halten Sie sich im Bus gut fest.",
+     "ex_en": "Please hold on tight on the bus.",
+     "forms": "hält fest, hielt fest, hat festgehalten"
+    },
+    {
+     "de": "festlegen",
+     "en": "to set, determine (a date, a rule); separable",
+     "pos": "verb",
+     "ex": "Der Termin für die Prüfung ist noch nicht festgelegt.",
+     "ex_en": "The date of the exam has not been set yet.",
+     "forms": "legt fest, legte fest, hat festgelegt"
+    },
+    {
+     "de": "festsetzen",
+     "en": "to fix officially (a price, a date); separable",
+     "pos": "verb",
+     "ex": "Die Stadt hat die Gebühren neu festgesetzt.",
+     "ex_en": "The city has newly fixed the fees.",
+     "forms": "setzt fest, setzte fest, hat festgesetzt"
+    },
+    {
+     "de": "feststehen",
+     "en": "to be certain, be settled; separable",
+     "pos": "verb",
+     "ex": "Es steht noch nicht fest, wann der Kurs beginnt.",
+     "ex_en": "It isn't certain yet when the course begins.",
+     "forms": "steht fest, stand fest, hat festgestanden"
+    },
+    {
+     "de": "feststellen",
+     "en": "to find out, establish; separable",
+     "pos": "verb",
+     "ex": "Der Arzt hat eine Infektion festgestellt.",
+     "ex_en": "The doctor established that there was an infection.",
+     "forms": "stellt fest, stellte fest, hat festgestellt"
+    },
+    {
+     "de": "sich fürchten vor + Dat.",
+     "en": "to be afraid of",
+     "pos": "verb",
+     "ex": "Das Kind fürchtet sich vor dem großen Hund.",
+     "ex_en": "The child is afraid of the big dog.",
+     "forms": "fürchtet sich, fürchtete sich, hat sich gefürchtet"
+    },
+    {
+     "de": "genügen",
+     "en": "to be enough, suffice",
+     "pos": "verb",
+     "ex": "Für den Antrag genügt eine Kopie des Ausweises.",
+     "ex_en": "A copy of the ID card is sufficient for the application.",
+     "forms": "genügt, genügte, hat genügt"
+    },
+    {
+     "de": "greifen",
+     "en": "to grab, reach for",
+     "pos": "verb",
+     "ex": "Er griff nach seinem Glas.",
+     "ex_en": "He reached for his glass.",
+     "forms": "greift, griff, hat gegriffen"
+    },
+    {
+     "de": "hassen",
+     "en": "to hate",
+     "pos": "verb",
+     "ex": "Lukas hasst es, früh aufzustehen.",
+     "ex_en": "Lukas hates getting up early.",
+     "forms": "hasst, hasste, hat gehasst"
+    },
+    {
+     "de": "sich irren",
+     "en": "to be mistaken",
+     "pos": "verb",
+     "ex": "Da irren Sie sich, der Zug fährt erst um acht.",
+     "ex_en": "You're mistaken there, the train doesn't leave until eight.",
+     "forms": "irrt sich, irrte sich, hat sich geirrt"
+    },
+    {
+     "de": "klären",
+     "en": "to clear up, sort out (a question)",
+     "pos": "verb",
+     "ex": "Diese Frage müssen wir noch mit dem Chef klären.",
+     "ex_en": "We still have to sort out this question with the boss.",
+     "forms": "klärt, klärte, hat geklärt"
+    },
+    {
+     "de": "kleben",
+     "en": "to stick, glue",
+     "pos": "verb",
+     "ex": "Sie klebt eine Briefmarke auf den Umschlag.",
+     "ex_en": "She sticks a stamp on the envelope.",
+     "forms": "klebt, klebte, hat geklebt"
+    },
+    {
+     "de": "klingen",
+     "en": "to sound (give an impression when heard)",
+     "pos": "verb",
+     "ex": "Das klingt nach einem guten Plan.",
+     "ex_en": "That sounds like a good plan.",
+     "forms": "klingt, klang, hat geklungen"
+    },
+    {
+     "de": "klopfen",
+     "en": "to knock",
+     "pos": "verb",
+     "ex": "Es hat an der Tür geklopft.",
+     "ex_en": "There was a knock at the door.",
+     "forms": "klopft, klopfte, hat geklopft"
+    },
+    {
+     "de": "kritisieren",
+     "en": "to criticise",
+     "pos": "verb",
+     "ex": "Viele Bürger kritisieren den Bau der neuen Straße.",
+     "ex_en": "Many citizens criticise the construction of the new road.",
+     "forms": "kritisiert, kritisierte, hat kritisiert"
+    }
+   ]
+  }
+ ]
+}

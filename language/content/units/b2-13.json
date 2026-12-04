@@ -1,0 +1,1185 @@
+{
+ "id": "b2-13",
+ "level": "B2",
+ "title": "Argumentieren und Erörtern",
+ "title_en": "Arguing and discussing",
+ "can_do": [
+  "Follow the line of argument in opinion pieces and pro-and-contra articles",
+  "Link arguments clearly with connectors for adding, contrasting, conceding and concluding, using the correct word order",
+  "Structure a discursive text (introduction, main part, conclusion) and build complete arguments with reasons and examples",
+  "Take part in a structured debate: opening statement, rebuttal and closing statement",
+  "Write a formal complaint with a clear demand and deadline"
+ ],
+ "words": [
+  {
+   "de": "das Argument",
+   "en": "argument",
+   "pos": "noun",
+   "ex": "Das stärkste Argument sollte man sich für den Schluss aufheben.",
+   "ex_en": "You should save the strongest argument for the end.",
+   "plural": "die Argumente"
+  },
+  {
+   "de": "das Gegenargument",
+   "en": "counter-argument",
+   "pos": "noun",
+   "ex": "Gehen Sie in Ihrem Text auch auf Gegenargumente ein.",
+   "ex_en": "Address counter-arguments in your text too.",
+   "plural": "die Gegenargumente"
+  },
+  {
+   "de": "die Erörterung",
+   "en": "discursive essay (weighing pros and cons)",
+   "pos": "noun",
+   "ex": "In der Erörterung wägt man das Für und Wider ab.",
+   "ex_en": "In a discursive essay you weigh up the pros and cons.",
+   "plural": "die Erörterungen"
+  },
+  {
+   "de": "die These",
+   "en": "thesis, claim",
+   "pos": "noun",
+   "ex": "Die These des Autors lautet, dass Social Media einsam macht.",
+   "ex_en": "The author's thesis is that social media makes people lonely.",
+   "plural": "die Thesen"
+  },
+  {
+   "de": "die Behauptung",
+   "en": "claim, assertion",
+   "pos": "noun",
+   "ex": "Diese Behauptung ist durch nichts belegt.",
+   "ex_en": "This claim is not supported by anything.",
+   "plural": "die Behauptungen"
+  },
+  {
+   "de": "die Begründung",
+   "en": "reason, justification",
+   "pos": "noun",
+   "ex": "Eine Meinung ohne Begründung überzeugt niemanden.",
+   "ex_en": "An opinion without justification convinces nobody.",
+   "plural": "die Begründungen"
+  },
+  {
+   "de": "der Beleg",
+   "en": "evidence, proof; receipt",
+   "pos": "noun",
+   "ex": "Als Beleg führt sie eine Studie aus Dänemark an.",
+   "ex_en": "As evidence she cites a study from Denmark.",
+   "plural": "die Belege"
+  },
+  {
+   "de": "der Standpunkt",
+   "en": "point of view, position",
+   "pos": "noun",
+   "ex": "Ich kann Ihren Standpunkt nachvollziehen, teile ihn aber nicht.",
+   "ex_en": "I can understand your point of view, but I don't share it.",
+   "plural": "die Standpunkte"
+  },
+  {
+   "de": "die Auffassung",
+   "en": "view, opinion",
+   "pos": "noun",
+   "ex": "Ich bin der Auffassung, dass Bildung kostenlos sein sollte.",
+   "ex_en": "I am of the opinion that education should be free.",
+   "plural": "die Auffassungen"
+  },
+  {
+   "de": "der Einwand",
+   "en": "objection",
+   "pos": "noun",
+   "ex": "Gegen diesen Vorschlag gibt es mehrere Einwände.",
+   "ex_en": "There are several objections to this proposal.",
+   "plural": "die Einwände"
+  },
+  {
+   "de": "die Schlussfolgerung",
+   "en": "conclusion, inference",
+   "pos": "noun",
+   "ex": "Aus den Zahlen lassen sich zwei Schlussfolgerungen ziehen.",
+   "ex_en": "Two conclusions can be drawn from the figures.",
+   "plural": "die Schlussfolgerungen"
+  },
+  {
+   "de": "das Fazit",
+   "en": "conclusion, summing-up",
+   "pos": "noun",
+   "ex": "Mein Fazit: Die Vorteile überwiegen.",
+   "ex_en": "My conclusion: the advantages outweigh the disadvantages.",
+   "plural": "die Fazits"
+  },
+  {
+   "de": "die Einleitung",
+   "en": "introduction",
+   "pos": "noun",
+   "ex": "In der Einleitung führen Sie zum Thema hin.",
+   "ex_en": "In the introduction you lead into the topic.",
+   "plural": "die Einleitungen"
+  },
+  {
+   "de": "der Hauptteil",
+   "en": "main part, body (of a text)",
+   "pos": "noun",
+   "ex": "Im Hauptteil stellen Sie die Argumente dar.",
+   "ex_en": "In the main part you present the arguments.",
+   "plural": "die Hauptteile"
+  },
+  {
+   "de": "die Debatte",
+   "en": "debate",
+   "pos": "noun",
+   "ex": "Die Debatte über ein Tempolimit dauert seit Jahrzehnten an.",
+   "ex_en": "The debate about a speed limit has gone on for decades.",
+   "plural": "die Debatten"
+  },
+  {
+   "de": "die Stellungnahme",
+   "en": "statement, comment",
+   "pos": "noun",
+   "ex": "Die Firma hat noch keine Stellungnahme abgegeben.",
+   "ex_en": "The company hasn't issued a statement yet.",
+   "plural": "die Stellungnahmen"
+  },
+  {
+   "de": "der Schadenersatz",
+   "en": "compensation, damages",
+   "pos": "noun",
+   "ex": "Ich fordere Schadenersatz in Höhe von 200 Euro.",
+   "ex_en": "I demand compensation of 200 euros.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "beanstanden",
+   "en": "to object to, to complain about (formal)",
+   "pos": "verb",
+   "ex": "Hiermit beanstande ich die Lieferung vom 3. Mai.",
+   "ex_en": "I hereby object to the delivery of 3 May.",
+   "forms": "beanstandet, beanstandete, hat beanstandet"
+  },
+  {
+   "de": "der Mangel",
+   "en": "defect, fault; lack (of)",
+   "pos": "noun",
+   "ex": "Die Wohnung hatte mehrere Mängel, die nicht behoben wurden.",
+   "ex_en": "The flat had several defects that weren't fixed.",
+   "plural": "die Mängel"
+  },
+  {
+   "de": "die Frist",
+   "en": "deadline, time limit",
+   "pos": "noun",
+   "ex": "Bitte halten Sie die Frist von 14 Tagen ein.",
+   "ex_en": "Please meet the 14-day deadline.",
+   "plural": "die Fristen"
+  },
+  {
+   "de": "die Entschädigung",
+   "en": "compensation",
+   "pos": "noun",
+   "ex": "Für die Verspätung steht Ihnen eine Entschädigung zu.",
+   "ex_en": "You're entitled to compensation for the delay.",
+   "plural": "die Entschädigungen"
+  },
+  {
+   "de": "die Rückerstattung",
+   "en": "refund",
+   "pos": "noun",
+   "ex": "Ich bitte um Rückerstattung des vollen Betrags.",
+   "ex_en": "I request a refund of the full amount.",
+   "plural": "die Rückerstattungen"
+  },
+  {
+   "de": "der Kundenservice",
+   "en": "customer service",
+   "pos": "noun",
+   "ex": "Der Kundenservice war telefonisch nicht zu erreichen.",
+   "ex_en": "Customer service couldn't be reached by phone.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "argumentieren",
+   "en": "to argue (present arguments)",
+   "pos": "verb",
+   "ex": "Sie argumentiert sachlich und ruhig.",
+   "ex_en": "She argues objectively and calmly.",
+   "forms": "argumentiert, argumentierte, hat argumentiert"
+  },
+  {
+   "de": "begründen",
+   "en": "to justify, give reasons for",
+   "pos": "verb",
+   "ex": "Bitte begründen Sie Ihre Meinung.",
+   "ex_en": "Please give reasons for your opinion.",
+   "forms": "begründet, begründete, hat begründet"
+  },
+  {
+   "de": "behaupten",
+   "en": "to claim, assert",
+   "pos": "verb",
+   "ex": "Er behauptet, die Studie sei veraltet.",
+   "ex_en": "He claims the study is out of date.",
+   "forms": "behauptet, behauptete, hat behauptet"
+  },
+  {
+   "de": "widersprechen + Dat.",
+   "en": "to contradict, disagree with; inseparable",
+   "pos": "verb",
+   "ex": "Da muss ich Ihnen entschieden widersprechen.",
+   "ex_en": "I must strongly disagree with you there.",
+   "forms": "widerspricht, widersprach, hat widersprochen"
+  },
+  {
+   "de": "abwägen",
+   "en": "to weigh up; separable",
+   "pos": "verb",
+   "ex": "Man muss die Vor- und Nachteile sorgfältig abwägen.",
+   "ex_en": "You have to weigh up the pros and cons carefully.",
+   "forms": "wägt ab, wog ab, hat abgewogen"
+  },
+  {
+   "de": "erörtern",
+   "en": "to discuss (in depth)",
+   "pos": "verb",
+   "ex": "In diesem Aufsatz soll erörtert werden, ob …",
+   "ex_en": "This essay will discuss whether …",
+   "forms": "erörtert, erörterte, hat erörtert"
+  },
+  {
+   "de": "überzeugen",
+   "en": "to convince",
+   "pos": "verb",
+   "ex": "Ihre Argumente haben mich überzeugt.",
+   "ex_en": "Your arguments have convinced me.",
+   "forms": "überzeugt, überzeugte, hat überzeugt"
+  },
+  {
+   "de": "einwenden",
+   "en": "to object, raise as an objection; separable",
+   "pos": "verb",
+   "ex": "Man könnte einwenden, dass das zu teuer ist.",
+   "ex_en": "One could object that it's too expensive.",
+   "forms": "wendet ein, wandte ein, hat eingewandt"
+  },
+  {
+   "de": "belegen",
+   "en": "to prove, back up (with evidence)",
+   "pos": "verb",
+   "ex": "Mehrere Studien belegen diesen Zusammenhang.",
+   "ex_en": "Several studies prove this link.",
+   "forms": "belegt, belegte, hat belegt"
+  },
+  {
+   "de": "hervorheben",
+   "en": "to emphasise, highlight; separable",
+   "pos": "verb",
+   "ex": "Besonders hervorheben möchte ich den Umweltaspekt.",
+   "ex_en": "I'd particularly like to highlight the environmental aspect.",
+   "forms": "hebt hervor, hob hervor, hat hervorgehoben"
+  },
+  {
+   "de": "zusammenfassen",
+   "en": "to summarise; separable",
+   "pos": "verb",
+   "ex": "Zum Schluss fasse ich die wichtigsten Punkte zusammen.",
+   "ex_en": "Finally I'll summarise the most important points.",
+   "forms": "fasst zusammen, fasste zusammen, hat zusammengefasst"
+  },
+  {
+   "de": "sich auseinandersetzen mit + Dat.",
+   "en": "to deal with, engage with (critically); separable",
+   "pos": "verb",
+   "ex": "In der Erörterung müssen Sie sich mit beiden Seiten auseinandersetzen.",
+   "ex_en": "In the essay you have to engage with both sides.",
+   "forms": "setzt sich auseinander, setzte sich auseinander, hat sich auseinandergesetzt"
+  },
+  {
+   "de": "reklamieren",
+   "en": "to complain about (faulty goods), return",
+   "pos": "verb",
+   "ex": "Ich habe den kaputten Drucker sofort reklamiert.",
+   "ex_en": "I complained about the broken printer immediately.",
+   "forms": "reklamiert, reklamierte, hat reklamiert"
+  },
+  {
+   "de": "erstatten",
+   "en": "to refund, reimburse",
+   "pos": "verb",
+   "ex": "Die Fahrtkosten werden Ihnen erstattet.",
+   "ex_en": "Your travel costs will be reimbursed.",
+   "forms": "erstattet, erstattete, hat erstattet"
+  },
+  {
+   "de": "einerseits … andererseits",
+   "en": "on the one hand … on the other hand",
+   "pos": "conj",
+   "ex": "Einerseits ist das Auto bequem, andererseits schadet es der Umwelt.",
+   "ex_en": "On the one hand the car is convenient, on the other hand it harms the environment."
+  },
+  {
+   "de": "zum einen … zum anderen",
+   "en": "for one thing … for another",
+   "pos": "conj",
+   "ex": "Zum einen spart man Zeit, zum anderen Geld.",
+   "ex_en": "For one thing you save time, for another money."
+  },
+  {
+   "de": "darüber hinaus",
+   "en": "furthermore, in addition",
+   "pos": "adv",
+   "ex": "Darüber hinaus ist das Angebot sehr günstig.",
+   "ex_en": "Furthermore, the offer is very cheap."
+  },
+  {
+   "de": "dennoch",
+   "en": "nevertheless, still",
+   "pos": "adv",
+   "ex": "Die Kritik ist berechtigt. Dennoch halte ich den Plan für richtig.",
+   "ex_en": "The criticism is justified. Nevertheless I think the plan is right."
+  },
+  {
+   "de": "allerdings",
+   "en": "however; admittedly",
+   "pos": "adv",
+   "ex": "Das Konzept ist gut, allerdings fehlt das Geld.",
+   "ex_en": "The concept is good; however, there's no money."
+  },
+  {
+   "de": "nicht zuletzt",
+   "en": "last but not least, not least",
+   "pos": "adv",
+   "ex": "Nicht zuletzt geht es auch um unsere Gesundheit.",
+   "ex_en": "Last but not least, it's also about our health."
+  },
+  {
+   "de": "letztendlich",
+   "en": "ultimately, in the end",
+   "pos": "adv",
+   "ex": "Letztendlich muss jeder selbst entscheiden.",
+   "ex_en": "Ultimately everyone has to decide for themselves."
+  },
+  {
+   "de": "im Gegensatz zu + Dat.",
+   "en": "in contrast to, unlike",
+   "pos": "prep",
+   "ex": "Im Gegensatz zu Deutschland gibt es in Frankreich ein Tempolimit.",
+   "ex_en": "Unlike Germany, France has a speed limit."
+  },
+  {
+   "de": "abgesehen von + Dat.",
+   "en": "apart from",
+   "pos": "prep",
+   "ex": "Abgesehen von den Kosten spricht wenig dagegen.",
+   "ex_en": "Apart from the costs, there's little against it."
+  },
+  {
+   "de": "meiner Ansicht / Meinung nach",
+   "en": "in my view / opinion",
+   "pos": "phrase",
+   "ex": "Meiner Ansicht nach ist das der falsche Weg.",
+   "ex_en": "In my view that's the wrong way."
+  },
+  {
+   "de": "Dafür / Dagegen spricht, dass …",
+   "en": "An argument for / against it is that …",
+   "pos": "phrase",
+   "ex": "Dafür spricht, dass weniger Unfälle passieren würden.",
+   "ex_en": "One argument for it is that there would be fewer accidents."
+  },
+  {
+   "de": "Es lässt sich nicht leugnen, dass …",
+   "en": "It cannot be denied that …",
+   "pos": "phrase",
+   "ex": "Es lässt sich nicht leugnen, dass das Problem existiert.",
+   "ex_en": "It cannot be denied that the problem exists."
+  },
+  {
+   "de": "das Für und Wider abwägen",
+   "en": "to weigh up the pros and cons",
+   "pos": "phrase",
+   "ex": "Bevor wir entscheiden, sollten wir das Für und Wider abwägen.",
+   "ex_en": "Before we decide we should weigh up the pros and cons."
+  },
+  {
+   "de": "zu dem Schluss kommen, dass …",
+   "en": "to come to the conclusion that …",
+   "pos": "phrase",
+   "ex": "Nach langer Überlegung bin ich zu dem Schluss gekommen, dass …",
+   "ex_en": "After long consideration I have come to the conclusion that …"
+  },
+  {
+   "de": "auf der Hand liegen",
+   "en": "to be obvious",
+   "pos": "phrase",
+   "ex": "Die Vorteile liegen auf der Hand.",
+   "ex_en": "The advantages are obvious."
+  },
+  {
+   "de": "etwas in Betracht ziehen",
+   "en": "to consider sth, take sth into account",
+   "pos": "phrase",
+   "ex": "Diese Möglichkeit sollten wir unbedingt in Betracht ziehen.",
+   "ex_en": "We should definitely consider this possibility."
+  },
+  {
+   "de": "Stellung beziehen zu + Dat.",
+   "en": "to take a stand on",
+   "pos": "phrase",
+   "ex": "Die Kandidaten beziehen Stellung zu aktuellen Fragen.",
+   "ex_en": "The candidates take a stand on current issues."
+  },
+  {
+   "de": "Alles in allem …",
+   "en": "All in all …",
+   "pos": "phrase",
+   "ex": "Alles in allem war die Diskussion sehr fruchtbar.",
+   "ex_en": "All in all the discussion was very fruitful."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "konnektoren-redemittel-argumentation",
+   "title": "Konnektoren und Redemittel für die Argumentation",
+   "explain": "A convincing argument needs **logical links**. Connectors show the reader how your ideas relate: adding, contrasting, conceding, concluding. In the Goethe B2 exam, examiners explicitly assess *Kohärenz* — and connectors are the quickest way to earn those points.\n\n| function | connectors (word order!) | Redemittel |\n|---|---|---|\n| opinion | – | *Meiner Ansicht nach … / Ich bin der Auffassung, dass … / Ich vertrete den Standpunkt, dass …* |\n| adding | **außerdem, zudem, darüber hinaus, nicht zuletzt** (pos. 1 → verb 2nd) | *Ein weiteres Argument ist, dass … / Hinzu kommt, dass …* |\n| structuring | **zum einen … zum anderen; erstens … zweitens; zunächst … schließlich** | *Zunächst möchte ich auf … eingehen.* |\n| contrast | **einerseits … andererseits; im Gegensatz dazu; hingegen; jedoch** | *Dagegen spricht, dass …* |\n| concession | **zwar … aber; obwohl** (verb last); **trotzdem, dennoch, allerdings** (verb 2nd) | *Man könnte einwenden, dass … / Es lässt sich nicht leugnen, dass …* |\n| cause | **weil, da** (verb last); **denn** (pos. 0) | *Dafür spricht, dass … / Ein Grund dafür ist …* |\n| consequence | **deshalb, daher, folglich, somit** (verb 2nd) | *Das führt dazu, dass …* |\n| example | **zum Beispiel, beispielsweise, etwa** | *Ein Beispiel dafür ist …* |\n| conclusion | **alles in allem, zusammenfassend, abschließend, letztendlich** | *Nach Abwägung aller Argumente komme ich zu dem Schluss, dass …* |\n\n**The three word-order types — the most common source of errors:**\n1. **Position 0** (no effect on word order): *und, aber, oder, sondern, denn* → *…, **denn** die Kosten **sind** zu hoch.*\n2. **Adverbs in position 1** (verb comes next): *außerdem, deshalb, trotzdem, dennoch, allerdings, folglich* → ***Außerdem ist** Homeoffice gut für die Umwelt.*\n3. **Subordinating conjunctions** (verb to the end): *weil, da, obwohl, dass, wenn* → *…, **obwohl** das Auto bequem **ist**.*\n\n**Examples**\n- ***Einerseits** spart Homeoffice Zeit, **andererseits** fehlt der Kontakt zu den Kollegen.* — *On the one hand … on the other …*\n- *Das Argument klingt überzeugend. **Allerdings** übersieht es einen wichtigen Punkt.*\n- *Homeoffice ist **zwar** praktisch, **aber** es kann einsam machen.*\n- ***Zusammenfassend** lässt sich sagen, dass die Vorteile überwiegen.*\n\n**How to use them:** for each paragraph, choose a connector that shows its role (first argument → *zunächst*, next → *darüber hinaus*, counter-argument → *dagegen spricht*, conclusion → *alles in allem*), then check the word-order type.\n\n**Four more you'll read.**\n- **sowie** (and also) joins words and phrases, with no effect on word order: *Eingeladen sind Eltern, Lehrkräfte **sowie** die Schulleitung.*\n- **nämlich** (you see, namely) gives a reason for what you've just said. It **never** stands in position 1: *Ich komme nicht. Ich bin **nämlich** krank.*\n- **also** (so, therefore) is an adverb, verb 2nd: ***Also müssen** wir handeln.* It doesn't mean English *also*, which is *auch*.\n- **wobei** (although, adding a limit) makes a subordinate clause: *Das Konzept überzeugt, **wobei** die Kosten hoch **sind**.*\n\n**Pitfalls**\n1. ~~Außerdem ich finde …~~ → ***Außerdem finde ich** …* (verb second!).\n2. Confusing *trotzdem* (adverb, main clause) with *obwohl* (conjunction, verb last): *Obwohl es regnet, gehe ich* = *Es regnet, trotzdem gehe ich.*\n3. Overusing *und* and *aber*: vary with *zudem, darüber hinaus, allerdings, jedoch*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Homeoffice spart Zeit. ___ ist es gut für die Umwelt.",
+     "answers": [
+      "Außerdem",
+      "Zudem",
+      "Darüber hinaus"
+     ],
+     "en": "Working from home saves time. Moreover, it's good for the environment."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ist Homeoffice flexibel, ___ fehlt der Kontakt zu den Kollegen.",
+     "answers": [
+      "Einerseits | andererseits"
+     ],
+     "en": "On the one hand working from home is flexible, on the other hand there's no contact with colleagues."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Argument klingt überzeugend. ___ übersieht es einen wichtigen Punkt.",
+     "answers": [
+      "Allerdings",
+      "Jedoch"
+     ],
+     "en": "The argument sounds convincing. However, it overlooks an important point."
+    },
+    {
+     "type": "gap",
+     "prompt": "Viele Schulen haben Handys verboten, ___ sich die Schüler sonst schlechter konzentrieren.",
+     "answers": [
+      "weil",
+      "da"
+     ],
+     "en": "Many schools have banned phones because otherwise pupils concentrate less well."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Mieten sind stark gestiegen. ___ ziehen viele Familien aufs Land.",
+     "answers": [
+      "Deshalb",
+      "Daher",
+      "Deswegen",
+      "Darum",
+      "Folglich"
+     ],
+     "en": "Rents have risen sharply. That's why many families are moving to the country."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ lässt sich sagen, dass die Vorteile überwiegen. (am Ende des Textes)",
+     "answers": [
+      "Zusammenfassend",
+      "Abschließend",
+      "Alles in allem"
+     ],
+     "en": "In conclusion, it can be said that the advantages outweigh the disadvantages."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Außerdem ich finde, dass das zu teuer ist.",
+      "Außerdem finde ich, dass das zu teuer ist.",
+      "Außerdem, ich finde, dass das zu teuer ist."
+     ],
+     "answer": 1,
+     "explain": "*außerdem* takes position 1, so the verb follows immediately."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Ich bin dagegen, denn die Kosten sind zu hoch.",
+      "Ich bin dagegen, denn die Kosten zu hoch sind.",
+      "Ich bin dagegen, weil die Kosten sind zu hoch."
+     ],
+     "answer": 0,
+     "explain": "*denn* doesn't change word order (verb 2nd); after *weil* the verb goes to the end."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ das Verbot sinnvoll ist, lässt es sich kaum kontrollieren.",
+     "options": [
+      "Obwohl",
+      "Deshalb",
+      "Außerdem"
+     ],
+     "answer": 0,
+     "explain": "A concession in a subordinate clause (verb last): *obwohl*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which phrase introduces a counter-argument?",
+     "options": [
+      "Dafür spricht, dass …",
+      "Dagegen spricht, dass …",
+      "Ein weiteres Argument dafür ist, dass …"
+     ],
+     "answer": 1,
+     "explain": "*dagegen* = against it."
+    },
+    {
+     "type": "choice",
+     "prompt": "Im Gegensatz ___ den Großstädten ist das Wohnen auf dem Land noch günstig.",
+     "options": [
+      "zu",
+      "von",
+      "mit"
+     ],
+     "answer": 0,
+     "explain": "*im Gegensatz zu* + Dat."
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit „trotzdem“: Das Auto ist bequem. Ich fahre mit dem Rad.",
+     "answers": [
+      "Das Auto ist bequem. Trotzdem fahre ich mit dem Rad.",
+      "Das Auto ist bequem, trotzdem fahre ich mit dem Rad.",
+      "Das Auto ist bequem. Ich fahre trotzdem mit dem Rad.",
+      "Das Auto ist bequem, ich fahre trotzdem mit dem Rad."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit „obwohl“: Das Auto ist bequem. Ich fahre mit dem Rad.",
+     "answers": [
+      "Obwohl das Auto bequem ist, fahre ich mit dem Rad.",
+      "Ich fahre mit dem Rad, obwohl das Auto bequem ist."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit „zwar … aber“: Homeoffice ist praktisch. Es kann einsam machen.",
+     "answers": [
+      "Homeoffice ist zwar praktisch, aber es kann einsam machen.",
+      "Zwar ist Homeoffice praktisch, aber es kann einsam machen.",
+      "Homeoffice ist zwar praktisch, kann aber einsam machen.",
+      "Homeoffice ist zwar praktisch, es kann aber einsam machen.",
+      "Zwar ist Homeoffice praktisch, es kann aber einsam machen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "sehr",
+      "spricht",
+      ".",
+      "dass",
+      ",",
+      "sind",
+      "Kosten",
+      "hoch",
+      "die",
+      "Dagegen"
+     ],
+     "answers": [
+      "Dagegen spricht, dass die Kosten sehr hoch sind."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "It cannot be denied that social media have advantages.",
+     "answers": [
+      "Es lässt sich nicht leugnen, dass soziale Medien Vorteile haben.",
+      "Man kann nicht leugnen, dass soziale Medien Vorteile haben.",
+      "Es ist nicht zu leugnen, dass soziale Medien Vorteile haben.",
+      "Es lässt sich nicht leugnen, dass Social Media Vorteile haben.",
+      "Es lässt sich nicht leugnen, dass Social Media Vorteile hat."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich unterstütze das Verbot. Es schützt die Schüler ___ vor Cybermobbing.",
+     "answers": [
+      "nämlich"
+     ],
+     "en": "I support the ban. You see, it protects pupils from cyberbullying."
+    },
+    {
+     "type": "gap",
+     "prompt": "Eingeladen sind Eltern, Lehrkräfte ___ die Schulleitung.",
+     "answers": [
+      "sowie",
+      "und"
+     ],
+     "en": "Parents, teachers and the school management are invited."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Ich komme nicht mit. Ich bin nämlich krank.",
+      "Ich komme nicht mit. Nämlich bin ich krank.",
+      "Ich komme nicht mit. Nämlich ich bin krank."
+     ],
+     "answer": 0,
+     "explain": "*nämlich* can't stand in position 1; it follows the verb."
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit wobei: Das Konzept überzeugt. Die Kosten sind hoch.",
+     "answers": [
+      "Das Konzept überzeugt, wobei die Kosten hoch sind."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit wobei: Die Studie überzeugt. Die Zufriedenheit wurde nur einmal gemessen.",
+     "answers": [
+      "Die Studie überzeugt, wobei die Zufriedenheit nur einmal gemessen wurde."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ einen ist die Erschöpfung groß, zum anderen wächst die Zahl der Depressionen.",
+     "answers": [
+      "Zum"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Zwar sind viele Wähler unzufrieden, ___ bleibt das Parlament handlungsfähig.",
+     "answers": [
+      "dennoch",
+      "trotzdem",
+      "doch"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Außerdem Homeoffice ist gut für die Umwelt.",
+     "answers": [
+      "Außerdem ist Homeoffice gut für die Umwelt.",
+      "Homeoffice ist außerdem gut für die Umwelt."
+     ],
+     "explain": "*außerdem* is an adverb in position 1, so the verb comes next: *Außerdem **ist** Homeoffice …*"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ spart Homeoffice viel Zeit, ___ fehlt der Kontakt zu den Kollegen. Das Arbeiten zu Hause ist ___ praktisch, aber es kann einsam machen. ___ ist es nicht für alle Berufe geeignet. Zusammenfassend ___ sich sagen, dass die Vorteile überwiegen.",
+     "answers": [
+      "Einerseits | andererseits | zwar | Außerdem | lässt",
+      "Einerseits | andererseits | zwar | Zudem | lässt",
+      "Einerseits | andererseits | zwar | Darüber hinaus | lässt",
+      "Einerseits | andererseits | zwar | Allerdings | lässt",
+      "Einerseits | andererseits | zwar | Jedoch | lässt"
+     ],
+     "en": "On the one hand working from home saves a lot of time, on the other hand there's no contact with colleagues. Working from home is practical, it's true, but it can make you lonely. It also isn't suitable for all jobs. In summary, the advantages can be said to outweigh the disadvantages."
+    },
+    {
+     "type": "free",
+     "prompt": "Should mobile phones be banned in schools? Write 2-4 sentences: your claim, a possible objection and your conclusion.",
+     "criteria": "Uses at least three connectors with different functions and the correct word order (adverb in position 1 → verb next; subordinating conjunction → verb last), plus at least one Redemittel such as Meiner Ansicht nach or Man könnte einwenden, dass. 2-4 sentences.",
+     "model": "Meiner Ansicht nach sollten Handys in der Schule verboten werden, denn sie lenken viele Schüler ab. Man könnte einwenden, dass sie beim Lernen helfen können. Allerdings zeigen Studien, dass die Konzentration ohne Handy besser ist. Alles in allem überwiegen daher die Vorteile eines Verbots."
+    }
+   ]
+  },
+  {
+   "id": "textaufbau-erorterung",
+   "title": "Textaufbau: Einleitung, Argumente, Schluss",
+   "explain": "Whether you write an **Erörterung** (discursive essay), a **forum post** or a **formal complaint**, a B2 text needs a clear structure. Examiners check whether your text has a beginning, a logical middle and an end — and whether each paragraph has one clear job.\n\n**1. The Erörterung / argued forum post**\n\n| part | job | Redemittel |\n|---|---|---|\n| **Einleitung** (2-3 sentences) | lead into the topic (a current event, a figure, a question) and name the question | *In letzter Zeit wird immer häufiger darüber diskutiert, ob … / Viele fragen sich, ob …* |\n| **Hauptteil** | arguments for and against, each in its own paragraph | *Zunächst möchte ich auf … eingehen. / Dafür spricht, dass … / Ein weiteres Argument ist … / Dagegen lässt sich einwenden, dass …* |\n| **Schluss** | weigh up, give your own opinion, maybe an outlook | *Nach Abwägung aller Argumente komme ich zu dem Schluss, dass … / Alles in allem …* |\n\n**An argument has three parts** (*Behauptung – Begründung – Beispiel*):\n*Handyverbote sind sinnvoll* (claim), *weil sich Schüler weniger ablenken lassen* (reason). *So zeigen Studien aus Norwegen, dass …* (example/evidence).\n\n**Order of arguments.** In the classic **Sanduhr** (hourglass) model you first present the side you disagree with, starting with its strongest point, then your own side, ending with **your strongest argument** just before the conclusion — the last thing the reader remembers. In the **Pingpong** model, each argument is followed by its counter-argument.\n\n**2. The formal complaint (Beschwerde)**\n1. *Betreff* (subject line) and formal *Anrede* (*Sehr geehrte Damen und Herren,*)\n2. Reason for writing: *Ich wende mich mit einer Beschwerde an Sie, weil …*\n3. Facts: what, when, where (booking number, date)\n4. Consequences for you: *Dadurch entstanden mir zusätzliche Kosten in Höhe von …*\n5. A clear demand with a deadline: *Ich fordere Sie daher auf, mir den Betrag bis zum 15. März zu erstatten.*\n6. *Mit freundlichen Grüßen* + full name\n\n**Example opening of a forum post:** *Mit großem Interesse habe ich die Beiträge zum Thema „Handyverbot an Schulen“ gelesen. Ich möchte dazu Stellung nehmen, weil ich selbst Lehrerin bin.*\n\n**How to plan (5 minutes in the exam):** note the task points → collect 2-3 arguments per side → decide your opinion → order them (strongest last) → choose a connector for each paragraph.\n\n**Pitfalls**\n1. No introduction: jumping straight in with *Ich finde, Handys sind schlecht.* Lead in first.\n2. Claims without reasons or examples — every argument needs a *weil/denn* and ideally a *zum Beispiel*.\n3. A new argument in the conclusion. The *Schluss* sums up; it doesn't open new topics.\n4. In the exam: forgetting one of the task points (*Leitpunkte*). Each point needs at least one or two sentences.",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "Which is the best opening sentence for an essay on *Sollten Handys an Schulen verboten werden?*",
+     "options": [
+      "Handys sind blöd.",
+      "Immer mehr Schulen verbieten Smartphones im Unterricht – doch ist das wirklich sinnvoll?",
+      "Zum Schluss möchte ich sagen, dass ich gegen Handys bin."
+     ],
+     "answer": 1,
+     "explain": "A good introduction leads into the topic (a current development) and names the question."
+    },
+    {
+     "type": "choice",
+     "prompt": "A complete argument consists of …",
+     "options": [
+      "claim, reason, example",
+      "introduction, main part, conclusion",
+      "salutation, subject line, closing"
+     ],
+     "answer": 0,
+     "explain": "*Behauptung – Begründung – Beispiel.*"
+    },
+    {
+     "type": "choice",
+     "prompt": "In the *Sanduhr* model, where does your strongest argument go?",
+     "options": [
+      "at the very beginning of the main part",
+      "at the end of the main part, just before the conclusion",
+      "in the introduction"
+     ],
+     "answer": 1,
+     "explain": "The last argument before the conclusion is the one the reader remembers best."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence belongs in the conclusion?",
+     "options": [
+      "Ein weiteres Argument dafür ist, dass …",
+      "Nach Abwägung aller Argumente komme ich zu dem Schluss, dass …",
+      "Zunächst möchte ich auf die Kosten eingehen."
+     ],
+     "answer": 1,
+     "explain": "The conclusion weighs up and gives your final opinion."
+    },
+    {
+     "type": "choice",
+     "prompt": "In a formal complaint, what should follow the description of the problem and its consequences?",
+     "options": [
+      "a concrete demand with a deadline",
+      "a detailed introduction of yourself",
+      "a general comment on customer service in Germany"
+     ],
+     "answer": 0,
+     "explain": "End with a clear demand (refund, repair, compensation) and a date."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ möchte ich auf die Vorteile eingehen. (first)",
+     "answers": [
+      "Zunächst",
+      "Zuerst",
+      "Als Erstes",
+      "Erstens"
+     ],
+     "en": "First, I'd like to address the advantages."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ein ___ Argument für Homeoffice ist die Zeitersparnis. (another)",
+     "answers": [
+      "weiteres"
+     ],
+     "en": "Another argument for working from home is the time saved."
+    },
+    {
+     "type": "gap",
+     "prompt": "Nach Abwägung aller Argumente komme ich zu dem ___, dass ein Verbot nicht sinnvoll ist.",
+     "answers": [
+      "Schluss"
+     ],
+     "en": "Having weighed up all the arguments, I come to the conclusion that a ban doesn't make sense."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich fordere Sie daher auf, mir den Betrag bis zum 15. März zu ___.",
+     "answers": [
+      "erstatten",
+      "überweisen"
+     ],
+     "en": "I therefore ask you to refund me the amount by 15 March."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mit großem Interesse habe ich Ihren Artikel ___ Thema „Homeoffice“ gelesen.",
+     "answers": [
+      "zum"
+     ],
+     "en": "I read your article on working from home with great interest."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich wende mich mit einer Beschwerde ___ Sie.",
+     "answers": [
+      "an"
+     ],
+     "en": "I'm writing to you with a complaint."
+    },
+    {
+     "type": "order",
+     "words": [
+      "Beispiel",
+      "Ein",
+      ".",
+      "dafür",
+      "die",
+      "Skandinavien",
+      "in",
+      "ist",
+      "Situation"
+     ],
+     "answers": [
+      "Ein Beispiel dafür ist die Situation in Skandinavien.",
+      "Die Situation in Skandinavien ist ein Beispiel dafür."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Machen Sie aus Behauptung und Begründung ein Argument (weil): Handyverbote sind sinnvoll. Schüler lassen sich weniger ablenken.",
+     "answers": [
+      "Handyverbote sind sinnvoll, weil sich Schüler weniger ablenken lassen.",
+      "Handyverbote sind sinnvoll, weil Schüler sich weniger ablenken lassen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Formulieren Sie die Forderung formell: Gebt mir mein Geld zurück!",
+     "answers": [
+      "Bitte erstatten Sie mir den Kaufpreis.",
+      "Ich bitte Sie, mir den Kaufpreis zu erstatten.",
+      "Ich fordere Sie auf, mir mein Geld zurückzuerstatten.",
+      "Bitte erstatten Sie mir mein Geld.",
+      "Ich bitte Sie, mir mein Geld zurückzuerstatten.",
+      "Ich bitte um Rückerstattung des Kaufpreises.",
+      "Bitte zahlen Sie mir mein Geld zurück.",
+      "Ich fordere Sie auf, mir den Kaufpreis zu erstatten.",
+      "Bitte geben Sie mir mein Geld zurück.",
+      "Geben Sie mir bitte mein Geld zurück.",
+      "Könnten Sie mir bitte mein Geld zurückgeben?",
+      "Ich bitte Sie, mir mein Geld zurückzugeben.",
+      "Ich fordere Sie auf, mir mein Geld zurückzugeben."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "In conclusion, it can be said that the advantages predominate.",
+     "answers": [
+      "Zusammenfassend lässt sich sagen, dass die Vorteile überwiegen.",
+      "Zusammenfassend kann man sagen, dass die Vorteile überwiegen.",
+      "Abschließend lässt sich sagen, dass die Vorteile überwiegen.",
+      "Abschließend kann man sagen, dass die Vorteile überwiegen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I am writing to complain about your service.",
+     "answers": [
+      "Ich schreibe Ihnen, um mich über Ihren Service zu beschweren.",
+      "Ich wende mich an Sie, um mich über Ihren Service zu beschweren.",
+      "Hiermit möchte ich mich über Ihren Service beschweren.",
+      "Ich möchte mich über Ihren Service beschweren.",
+      "Ich schreibe Ihnen, weil ich mich über Ihren Service beschweren möchte."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Welcher Satz eignet sich als Schluss einer Erörterung?",
+     "options": [
+      "Alles in allem überwiegen für mich die Vorteile, sofern die Verwaltung den Haushalt im Blick behält.",
+      "Das Thema ist sehr wichtig für die Region.",
+      "Jetzt schreibe ich etwas über die Verwaltung."
+     ],
+     "answer": 0,
+     "explain": "Der Schluss fasst die eigene Position zusammen und schränkt sie ein. Die anderen Sätze ziehen kein Fazit."
+    },
+    {
+     "type": "gap",
+     "prompt": "Immer mehr Familien fragen sich, ob sie ihre Muttersprache bewahren sollen. Im ___ möchte ich diese Frage erörtern.",
+     "answers": [
+      "Folgenden"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Abschließend lässt sich ___, dass Gewohnheiten das Verhalten stärker prägen als Appelle.",
+     "answers": [
+      "sagen",
+      "festhalten",
+      "feststellen"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Ich wende mich mit einer Beschwerde zu Ihnen, weil meine Bestellung nicht angekommen ist.",
+     "answers": [
+      "Ich wende mich mit einer Beschwerde an Sie, weil meine Bestellung nicht angekommen ist."
+     ],
+     "explain": "The fixed opening of a complaint is *sich wenden **an** + Akkusativ*: *an Sie*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sehr geehrte Damen und Herren, ich wende mich mit einer ___ an Sie, weil meine Waschmaschine seit Tagen defekt ist. Dadurch ___ mir zusätzliche Kosten in Höhe von 80 Euro. Ich fordere Sie daher ___, mir den Betrag bis zum 15. März zu erstatten. Mit freundlichen ___",
+     "answers": [
+      "Beschwerde | entstanden | auf | Grüßen",
+      "Reklamation | entstanden | auf | Grüßen"
+     ],
+     "en": "Dear Sir or Madam, I am writing to you with a complaint because my washing machine has been broken for days. This caused me additional costs of 80 euros. I therefore call on you to refund the amount to me by 15 March. Yours faithfully"
+    },
+    {
+     "type": "free",
+     "prompt": "Write the start of a forum post on whether universities should require attendance: an introduction, then one argument. Write 2-4 sentences.",
+     "criteria": "Leads into the topic and names the question before giving an opinion, then gives one argument with claim, reason (weil/denn) and example or evidence. Uses Redemittel from this point, such as In letzter Zeit wird … diskutiert, ob or Zunächst möchte ich auf … eingehen. 2-4 sentences.",
+     "model": "In letzter Zeit wird immer häufiger darüber diskutiert, ob an Universitäten eine Anwesenheitspflicht gelten sollte. Zunächst möchte ich auf den wichtigsten Vorteil eingehen: Studierende lernen in Seminaren mehr, weil sie dort direkt Fragen stellen können. So zeigen zum Beispiel Umfragen, dass viele in kleinen Gruppen bessere Ergebnisse erreichen."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Pro und Contra: Brauchen Schulen ein Handyverbot?",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "In immer mehr Ländern sind Smartphones an Schulen verboten, und auch in Deutschland haben mehrere Bundesländer strenge Regeln eingeführt.",
+    "en": "In more and more countries smartphones are banned at schools, and several German states have also introduced strict rules."
+   },
+   {
+    "de": "Ist das ein Schritt in die richtige Richtung oder eine Bevormundung? Zwei Lehrkräfte beziehen Stellung.",
+    "en": "Is this a step in the right direction or paternalism? Two teachers take a stand."
+   },
+   {
+    "de": "Pro – Martina Scholz, Mathematiklehrerin in Kassel:",
+    "en": "For – Martina Scholz, maths teacher in Kassel:"
+   },
+   {
+    "de": "Wer heute in der Pause über einen Schulhof geht, sieht vor allem eines: gesenkte Köpfe.",
+    "en": "Anyone who walks across a school playground at break today sees one thing above all: lowered heads."
+   },
+   {
+    "de": "Statt miteinander zu reden, scrollen viele Jugendliche durch soziale Netzwerke.",
+    "en": "Instead of talking to each other, many young people scroll through social networks."
+   },
+   {
+    "de": "Zunächst geht es also um das Miteinander: Ein Verbot schafft Räume, in denen Kinder wieder lernen, sich ohne Bildschirm zu begegnen.",
+    "en": "So first of all it's about togetherness: a ban creates spaces in which children learn again to meet without a screen."
+   },
+   {
+    "de": "An Schulen, die das Handy bereits verbannt haben, spielen die Kinder in den Pausen wieder Fußball, unterhalten sich oder lachen miteinander – das berichten viele Kolleginnen und Kollegen.",
+    "en": "At schools that have already banned phones, children play football again at break, chat or laugh together – many colleagues report."
+   },
+   {
+    "de": "Darüber hinaus deuten mehrere Studien darauf hin, dass schon ein Handy auf dem Tisch die Konzentration verringert – selbst wenn es ausgeschaltet ist.",
+    "en": "Furthermore, several studies suggest that even a phone on the desk reduces concentration – even when it's switched off."
+   },
+   {
+    "de": "Hinzu kommt der Schlafmangel vieler Jugendlicher: Wer nachts scrollt, schadet seinem Wohlbefinden und kann den Stoff am nächsten Tag kaum bewältigen.",
+    "en": "Added to this is the lack of sleep of many young people: anyone who scrolls at night harms their well-being and can hardly cope with the material the next day."
+   },
+   {
+    "de": "Nicht zuletzt schützt ein Verbot vor Cybermobbing, das sich während der Schulzeit oft unbemerkt abspielt.",
+    "en": "Last but not least, a ban protects against cyberbullying, which often goes unnoticed during school hours."
+   },
+   {
+    "de": "Natürlich lässt sich einwenden, dass Jugendliche den Umgang mit digitalen Medien lernen müssen. Das ist richtig.",
+    "en": "Of course one could object that young people need to learn how to handle digital media. That's true."
+   },
+   {
+    "de": "Dennoch muss das nicht in jeder Pause geschehen. Es kann im Unterricht stattfinden – angeleitet und mit einem klaren Ziel.",
+    "en": "Nevertheless, that doesn't have to happen in every break. It can take place in lessons – guided and with a clear aim."
+   },
+   {
+    "de": "Mein Fazit: Ein Handyverbot ist keine Strafe, sondern eine Chance.",
+    "en": "My conclusion: a phone ban is not a punishment but an opportunity."
+   },
+   {
+    "de": "Contra – Daniel Kraus, Informatiklehrer in Freiburg:",
+    "en": "Against – Daniel Kraus, computer science teacher in Freiburg:"
+   },
+   {
+    "de": "Ich verstehe den Wunsch nach Ruhe auf dem Schulhof. Allerdings löst ein Verbot das eigentliche Problem nicht, sondern verschiebt es nur.",
+    "en": "I understand the wish for peace and quiet in the playground. However, a ban doesn't solve the real problem; it only shifts it elsewhere."
+   },
+   {
+    "de": "Nach der Schule nutzen die Jugendlichen ihr Smartphone umso intensiver – und zwar ohne dass ein Erwachsener sie begleitet.",
+    "en": "After school, young people use their smartphones all the more intensively – and without any adult guiding them."
+   },
+   {
+    "de": "Schule hat aber den Auftrag, auf das Leben vorzubereiten, und dieses Leben ist nun einmal digital.",
+    "en": "But school's job is to prepare people for life, and that life simply is digital."
+   },
+   {
+    "de": "Viele Apps leben zwar von einem Geschäftsmodell, das auf Gewohnheit setzt; gerade deshalb muss man dieses Verhalten verstehen, statt es zu verbieten.",
+    "en": "It's true that many apps live off a business model that relies on habit; for that very reason, we have to understand this behaviour instead of banning it."
+   },
+   {
+    "de": "Zum einen brauchen Schülerinnen und Schüler Medienkompetenz: Sie müssen lernen, Falschmeldungen zu erkennen und ihre Bildschirmzeit selbst zu regulieren.",
+    "en": "For one thing, pupils need media literacy: they have to learn to recognise fake news and regulate their own screen time."
+   },
+   {
+    "de": "Zum anderen ist das Smartphone im Unterricht ein nützliches Werkzeug, etwa für Recherchen, Lern-Apps oder Umfragen.",
+    "en": "For another, the smartphone is a useful tool in lessons, for example for research, learning apps or polls."
+   },
+   {
+    "de": "Außerdem frage ich mich, wer ein Verbot eigentlich kontrollieren soll. Schon jetzt fehlen an vielen Schulen Lehrkräfte.",
+    "en": "Besides, I wonder who is actually supposed to enforce a ban. Many schools are already short of teachers."
+   },
+   {
+    "de": "Im Gegensatz zu einem pauschalen Verbot setzen klare Regeln, die Schüler, Eltern und Lehrkräfte gemeinsam entwickeln, auf Verantwortung statt auf Kontrolle.",
+    "en": "Unlike a blanket ban, clear rules developed jointly by pupils, parents and teachers rely on responsibility instead of control."
+   },
+   {
+    "de": "Alles in allem bin ich daher der Auffassung: Wir sollten Jugendlichen den Umgang mit dem Smartphone beibringen, statt es ihnen einfach wegzunehmen.",
+    "en": "All in all, I am therefore of the opinion that we should teach young people how to use smartphones instead of simply taking them away."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Welches Problem beschreibt Martina Scholz zu Beginn?",
+    "options": [
+     "Schüler reden in den Pausen kaum miteinander.",
+     "Viele Schüler haben kein Handy.",
+     "Es gibt zu wenige Computer."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Welchen Einwand nennt Scholz selbst?",
+    "options": [
+     "Ein Verbot ist zu teuer.",
+     "Jugendliche müssen den Umgang mit digitalen Medien lernen.",
+     "Handys stören die Lehrkräfte nicht."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum ist Daniel Kraus gegen ein Verbot?",
+    "options": [
+     "Weil das Problem dadurch nur verschoben wird.",
+     "Weil Handys die Konzentration fördern.",
+     "Weil Schüler ohnehin kein Smartphone besitzen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Kraus findet, dass Schüler ___ brauchen, um zum Beispiel Falschmeldungen zu erkennen.",
+    "answers": [
+     "Medienkompetenz"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Was schlägt Kraus statt eines Verbots vor?",
+    "options": [
+     "strengere Strafen",
+     "klare Regeln, die alle gemeinsam entwickeln",
+     "mehr Kontrollen durch die Schulleitung"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Mit welchem Ausdruck leitet Kraus sein Fazit ein?",
+    "options": [
+     "Zum einen",
+     "Alles in allem",
+     "Außerdem"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Debatte: Handyverbot an Schulen?",
+  "setting_en": "A university debating club. The motion: \"Smartphones should be banned at all schools.\" You have read both sides in this unit's text. You choose a side; Claude argues the other. Format: each side gives an opening statement (about 1-2 minutes), then you respond to each other's arguments, then each gives a short closing statement.",
+  "role": "Jonas Wendt, 27, an experienced member of the debating club, studies law. Uses 'du' (student setting) but keeps a formal debating style. Takes the opposite side to the learner, structures his statements with connectors (zum einen … zum anderen, darüber hinaus, allerdings, alles in allem), concedes points fairly but rebuts firmly, and asks for evidence. Speaks fluent B2-C1 German at normal speed; slows down or rephrases if asked. Also acts as timekeeper: he announces each phase.",
+  "goals": [
+   "Say which side of the motion you take",
+   "Give an opening statement with two or three arguments",
+   "Support an argument with an example",
+   "Concede one point of the other side (zwar … aber)",
+   "Rebut two of Jonas's arguments",
+   "Link your points with three connectors (zum einen … zum anderen, darüber hinaus, dennoch)",
+   "Give a closing statement that restates your position"
+  ],
+  "opener": "Willkommen zur Debatte! Unser Thema heute: Sollen Smartphones an allen Schulen verboten werden? Sag mir zuerst, welche Seite du vertrittst – ich übernehme dann die Gegenposition. Danach hast du das erste Wort: Bitte stell in ein, zwei Minuten deinen Standpunkt vor.",
+  "useful": [
+   "Ich möchte heute dafür argumentieren, dass …",
+   "Zum einen …, zum anderen …",
+   "Dafür spricht vor allem, dass …",
+   "Ein Beispiel dafür ist …",
+   "Es lässt sich zwar nicht leugnen, dass …, aber …",
+   "Dein Argument überzeugt mich nicht, denn …",
+   "Darüber hinaus darf man nicht vergessen, dass …",
+   "Nach Abwägung aller Argumente bleibe ich dabei: …"
+  ],
+  "lines": [
+   {
+    "de": "Ich möchte heute dafür argumentieren, dass Smartphones an Schulen verboten werden sollten.",
+    "en": "Today I'd like to argue that smartphones should be banned in schools."
+   },
+   {
+    "de": "Zum einen lenken Handys vom Unterricht ab, zum anderen fördern sie Mobbing in den Pausen.",
+    "en": "For one thing phones distract from lessons, for another they encourage bullying at break time.",
+    "frame": "Zum einen …, zum anderen …"
+   },
+   {
+    "de": "Dafür spricht vor allem, dass sich Schüler ohne Handy besser konzentrieren können.",
+    "en": "The main point in favour is that pupils can concentrate better without a phone."
+   },
+   {
+    "de": "Ein Beispiel dafür ist Frankreich, wo Handys an Schulen seit Jahren verboten sind.",
+    "en": "One example is France, where phones have been banned in schools for years."
+   },
+   {
+    "de": "Es lässt sich zwar nicht leugnen, dass Handys im Unterricht nützlich sein können, aber die Nachteile überwiegen.",
+    "en": "It can't be denied that phones can be useful in lessons, but the drawbacks outweigh that.",
+    "frame": "Es lässt sich zwar nicht leugnen, dass …, aber …"
+   },
+   {
+    "de": "Dein Argument überzeugt mich nicht, denn Medienkompetenz lässt sich auch ohne privates Handy vermitteln.",
+    "en": "Your argument doesn't convince me, because media literacy can be taught without a private phone too.",
+    "frame": "Dein Argument überzeugt mich nicht, denn …"
+   },
+   {
+    "de": "Darüber hinaus darf man nicht vergessen, dass viele Kinder in den Pausen kaum noch miteinander reden.",
+    "en": "What's more, we mustn't forget that many children hardly talk to each other at break any more."
+   },
+   {
+    "de": "Nach Abwägung aller Argumente bleibe ich dabei: Ein Handyverbot an Schulen ist sinnvoll.",
+    "en": "Having weighed up all the arguments, I stand by my view: a phone ban in schools makes sense.",
+    "frame": "Nach Abwägung aller Argumente bleibe ich dabei: …"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You booked a weekend language course with accommodation through an online portal. The course was cancelled at short notice, the replacement was poor and the accommodation did not match the description. Write a formal complaint to the provider. Write about 150 words.",
+  "task_de": "Sie haben über ein Online-Portal einen Wochenend-Sprachkurs mit Unterkunft gebucht. Der Kurs wurde kurzfristig abgesagt, der Ersatz war schlecht und die Unterkunft entsprach nicht der Beschreibung. Schreiben Sie eine Beschwerde an den Anbieter (circa 150 Wörter).",
+  "points": [
+   "Nennen Sie den Grund Ihres Schreibens (mit Buchungsdaten).",
+   "Beschreiben Sie genau, was nicht in Ordnung war.",
+   "Erklären Sie, welche Folgen das für Sie hatte.",
+   "Formulieren Sie eine klare Forderung mit Frist."
+  ],
+  "min_words": 150
+ },
+ "real": [
+  {
+   "title": "Proteinprodukte: ein gefährlicher Trend?",
+   "source": "DW Top-Thema mit Vokabeln",
+   "kind": "article",
+   "url": "https://learngerman.dw.com/de/proteinprodukte-ein-gefährlicher-trend/l-79773669",
+   "minutes": 20,
+   "task": "Read and listen to the article. Map its argument line: thesis, expert warnings, counterpoints, conclusion. Do the exercises, including 'Kennst du die Konjunktionen?'. Then write a short pro/contra paragraph with Einleitung, two arguments and a Schluss."
+  },
+  {
+   "title": "Young Germans vs. Old Germans - What Do They Fight About? | Easy German  619",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=uudiZBTvvQ0",
+   "minutes": 14,
+   "task": "Watch with German subtitles. Note how speakers phrase agreement and disagreement (Ich finde schon, dass ...; Das sehe ich anders). Pick one generational conflict and write 3 arguments with Redemittel (einerseits/andererseits, zwar ... aber, dagegen spricht)."
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+<!--card {"id": "subjective-modals", "title": "Modals for how sure you are, and whose claim it is", "level": "B2", "summary": "muss, dürfte and kann show how sure the speaker is. soll passes on what others say, and will reports what the subject claims.", "points": ["b2-06/modalverben-subjektiv"]} -->
+<style>
+  .sm-group { display: flex; flex-direction: column; gap: 8px; }
+  .sm-row { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: start; }
+  .sm-bar { height: 6px; margin-top: 9px; border-radius: 3px; background: var(--border); overflow: hidden; }
+  .sm-bar i { display: block; height: 100%; background: var(--accent); }
+  .sm-group .de b { color: var(--accent); }
+</style>
+<p class="ex-idea">These modals say nothing about what the subject must, can or wants to do: they show <b>how sure you are</b>, or <b>whose claim</b> it is.</p>
+<div class="sm-group">
+  <h3>Anna's car is outside. Is she home?</h3>
+  <div class="sm-row">
+    <div class="sm-bar"><i style="width: 90%"></i></div>
+    <div class="ex-ex" data-say="Sie muss zu Hause sein."><span class="de">Sie <b>muss</b> zu Hause sein.</span><span class="en">She must be at home. I'm almost certain.</span></div>
+  </div>
+  <div class="sm-row">
+    <div class="sm-bar"><i style="width: 60%"></i></div>
+    <div class="ex-ex" data-say="Sie dürfte zu Hause sein."><span class="de">Sie <b>dürfte</b> zu Hause sein.</span><span class="en">She's probably at home.</span></div>
+  </div>
+  <div class="sm-row">
+    <div class="sm-bar"><i style="width: 30%"></i></div>
+    <div class="ex-ex" data-say="Sie könnte zu Hause sein."><span class="de">Sie <b>könnte</b> (auch: <b>kann</b>) zu Hause sein.</span><span class="en">She may be at home. It's possible.</span></div>
+  </div>
+</div>
+<div class="sm-group">
+  <h3>Whose claim is it?</h3>
+  <div class="ex-ex" data-say="Der neue Bäcker soll sehr gut sein."><span class="de">Der neue Bäcker <b>soll</b> sehr gut sein.</span><span class="en">People say the new baker is very good.</span></div>
+  <div class="ex-ex" data-say="Tom will den Chef persönlich kennen."><span class="de">Tom <b>will</b> den Chef persönlich kennen.</span><span class="en">Tom claims to know the boss personally. I have my doubts.</span></div>
+</div>
+<p class="ex-pitfall">In this meaning, <span class="de">soll</span> isn't English "should": <span class="de" data-say="Das soll stimmen.">Das soll stimmen</span> means "it's said to be right", while "that should be right" is <span class="de" data-say="Das sollte stimmen.">Das sollte stimmen</span>.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">She's <b>probably</b> still asleep.</span><span class="ex-a de">Sie dürfte noch schlafen.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q"><b>People say</b> the new café is cheap.</span><span class="ex-a de">Das neue Café soll günstig sein.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">He <b>claims</b> to speak five languages.</span><span class="ex-a de">Er will fünf Sprachen sprechen können.</span></button>
+</div>
+<!--exercises [
+{"type": "choice", "prompt": "Das Licht im Büro ist an. *Der Chef muss noch da sein.* How sure is the speaker?", "options": ["It's just possible.", "Almost certain.", "Other people said so."], "answer": 1, "explain": "Here *muss* is the top of the scale: the speaker is almost certain."},
+{"type": "gap", "prompt": "Es riecht nach Kaffee. Papa ___ schon wach sein.", "en": "It smells of coffee. Dad must be awake already, I'm almost certain.", "answers": ["muss"]},
+{"type": "gap", "prompt": "Die Kinder ___ schon im Bett sein. (dürfen)", "en": "The children are probably in bed already.", "answers": ["dürften"], "explain": "The form is *dürfte*, and with a plural subject *dürften*."},
+{"type": "gap", "prompt": "Das Paket ___ heute noch kommen, aber sicher ist das nicht.", "en": "The parcel may still come today, but that isn't certain.", "answers": ["kann", "könnte"]},
+{"type": "gap", "prompt": "Das neue Schwimmbad ___ sehr schön sein.", "en": "People say the new swimming pool is very nice.", "answers": ["soll"]},
+{"type": "gap", "prompt": "Mein Nachbar ___ jeden Tag zehn Kilometer laufen.", "en": "My neighbour claims to run ten kilometres every day. I doubt it.", "answers": ["will"], "explain": "This *will* is a claim by the subject, not a wish."},
+{"type": "choice", "prompt": "*Der Film soll sehr lustig sein.* What does the speaker mean?", "options": ["I've heard the film is very funny.", "I expect the film to be very funny.", "I'm sure the film is very funny."], "answer": 0, "explain": "*soll* passes on what others say. An expectation would be *sollte*."},
+{"type": "choice", "prompt": "*Jonas will alle Spieler der Mannschaft kennen.* What does the speaker mean?", "options": ["People say Jonas knows all the players.", "Jonas would like to meet all the players.", "Jonas claims to know all the players, and I have my doubts."], "answer": 2, "explain": "*will* gives the subject's own claim. If others said it, it would be *soll*."},
+{"type": "choice", "prompt": "Your friend isn't answering. You think she's probably still at work. Which sentence fits?", "options": ["Sie soll noch arbeiten.", "Sie dürfte noch arbeiten.", "Sie will noch arbeiten."], "answer": 1, "explain": "*dürfte* gives your own guess. *soll* would be hearsay, and *will* her own claim or wish."},
+{"type": "order", "prompt": "Put in order: The train is probably late.", "words": ["Verspätung", "dürfte", ".", "Der", "haben", "Zug"], "answers": ["Der Zug dürfte Verspätung haben."]},
+{"type": "order", "prompt": "Put in order: People say the restaurant is quite expensive.", "words": ["sein", "Das", "teuer", ".", "soll", "ziemlich", "Restaurant"], "answers": ["Das Restaurant soll ziemlich teuer sein."]},
+{"type": "gap", "prompt": "Das Hotel ___ sehr ruhig sein, und Paul ___ dort den Besitzer kennen.", "en": "People say the hotel is very quiet, and Paul claims to know the owner there.", "answers": ["soll | will"], "explain": "The first is what others say, so *soll*. The second is Paul's own claim, so *will*."},
+{"type": "transform", "prompt": "Use 'soll': Man sagt, dass der neue Zahnarzt sehr nett ist.", "answers": ["Der neue Zahnarzt soll sehr nett sein."]},
+{"type": "transform", "prompt": "Use 'will': Mia behauptet, dass sie jede Hauptstadt der Welt kennt.", "answers": ["Mia will jede Hauptstadt der Welt kennen."]},
+{"type": "transform", "prompt": "Use a modal verb instead of 'wahrscheinlich': Die Apotheke ist wahrscheinlich schon geschlossen.", "answers": ["Die Apotheke dürfte schon geschlossen sein.", "Die Apotheke müsste schon geschlossen sein."]},
+{"type": "choice", "prompt": "The battery should last until tomorrow. You expect it will. Which sentence says that?", "options": ["Der Akku soll bis morgen halten.", "Der Akku kann bis morgen halten.", "Der Akku sollte bis morgen halten."], "answer": 2, "explain": "*sollte* is English \"should\" here. *soll* would mean you've heard it from someone, and *kann* that it's only possible."},
+{"type": "choice", "prompt": "In which sentence does the modal show how sure the speaker is?", "options": ["Ich muss morgen früh aufstehen.", "Die Tür ist zu, der Laden muss geschlossen sein.", "Ich kann gut schwimmen."], "answer": 1, "explain": "The other two are about the subject's obligation and ability. In the shop sentence, *muss* is the speaker's conclusion."},
+{"type": "translate", "prompt": "Use a modal verb: He's probably in the garden.", "answers": ["Er dürfte im Garten sein.", "Im Garten dürfte er sein.", "Er müsste im Garten sein.", "Im Garten müsste er sein."]},
+{"type": "translate", "prompt": "Use a modal verb: People say this mountain is very dangerous.", "answers": ["Dieser Berg soll sehr gefährlich sein.", "Der Berg soll sehr gefährlich sein."]},
+{"type": "translate", "prompt": "Use a modal verb: She claims to be able to repair the car herself.", "answers": ["Sie will das Auto selbst reparieren können.", "Sie will das Auto selber reparieren können."], "explain": "Claiming an ability takes both modals: *will* for the claim, and *können* at the end for the ability."}
+] -->

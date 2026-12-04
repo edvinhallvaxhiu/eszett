@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "c1-09",
+ "title": "Verhandlung im Kulturausschuss: Geld für die freie Szene",
+ "setting_en": "You represent a network of independent artists (theatre, dance, visual arts) in a mid-sized German city. The city plans to cut its culture budget by 8 %, and the proposal is to take the cut mainly from project funding for the independent scene, while the municipal theatre is spared. You have 20 minutes with the city's head of culture before the committee meeting. Present your case briefly (2-3 minutes), respond to her figures and objections, and negotiate a concrete compromise you can both take to the committee.",
+ "role": "Dr. Henrike Vollmer, 56, Kulturdezernentin (head of the city's culture department). Formal 'Sie', highly articulate, diplomatic but tough; speaks at full native complexity and speed, with Nominalstil, Konjunktiv, idioms (den Rotstift ansetzen, Prioritäten setzen, auf der Kippe stehen) and occasional irony. Argues that the Stadttheater has fixed costs and long-term contracts, that the independent scene reaches fewer people, and that she has to justify every euro to the city council. She interrupts vague claims, asks for numbers and evidence, and only moves if the learner offers something in return (e.g. audience development, shared venues, a transparent evaluation). Concedes partially to well-structured arguments.",
+ "opener": "Guten Tag, schön, dass Sie es so kurzfristig einrichten konnten. Ich will offen sein: Die Lage ist ernst. Wir müssen im kommenden Haushalt rund 1,2 Millionen Euro einsparen, und so sehr ich die Arbeit der freien Szene schätze – beim Stadttheater sind uns durch Tarifverträge weitgehend die Hände gebunden. Überzeugen Sie mich, warum wir den Rotstift nicht bei der Projektförderung ansetzen sollten.",
+ "beats": [
+  {
+   "partner": "Welcomes the learner, says 1.2 million euros must be saved, the theatre's contracts tie her hands, and asks why not cut project funding.",
+   "task": "Thank her, announce three points, and state your main position.",
+   "guide": "Thank you for your time. I'd like to set out my position in three points: cutting project funding would be the wrong approach.",
+   "model": "Vielen Dank für Ihre Zeit. Ich möchte meine Position in drei Punkten darlegen: Eine Kürzung der Projektförderung wäre der falsche Weg."
+  },
+  {
+   "partner": "Interrupts and asks for figures: how much would the independent scene actually lose under the plan?",
+   "task": "Say a 40 % cut would be fatal, using 'so … auch'.",
+   "guide": "However understandable your need to make savings may be, a 40 per cent cut would mean the end for many groups.",
+   "model": "So nachvollziehbar Ihre Sparzwänge auch sind, eine Kürzung um 40 Prozent käme für viele Gruppen einem Aus gleich."
+  },
+  {
+   "partner": "Says the Stadttheater reaches far more people, while the independent scene plays to a small niche.",
+   "task": "Argue that visitor numbers alone are the wrong measure.",
+   "guide": "First of all, it would be too simplistic to judge culture by visitor numbers alone. We reach young people who would never go to the theatre.",
+   "model": "Zunächst wäre es zu kurz gegriffen, Kultur nur nach Besucherzahlen zu bewerten. Wir erreichen junge Leute, die nie ins Stadttheater gehen würden."
+  },
+  {
+   "partner": "Remarks with some irony that experimental projects are a nice extra, but hardly essential in a budget crisis.",
+   "task": "Reject the 'luxury' view with an 'als wäre' comparison.",
+   "guide": "Furthermore, people often act as if the independent scene were a luxury. Yet that is exactly where new things emerge.",
+   "model": "Darüber hinaus tut man oft so, als wäre die freie Szene ein Luxus. Dabei entsteht gerade dort das Neue."
+  },
+  {
+   "partner": "Insists that the theatre has fixed costs and long-term contracts, so a cut there is simply not possible.",
+   "task": "Grant her point, then counter it with 'allerdings'.",
+   "guide": "You're right there – but you're overlooking the fact that many of our artists already live precariously and have hardly any reserves.",
+   "model": "Da gebe ich Ihnen recht – allerdings übersehen Sie dabei, dass viele unserer Kunstschaffenden ohnehin prekär leben und kaum Rücklagen haben."
+  },
+  {
+   "partner": "Says sympathy won't convince the council: she must justify every euro, so what would the scene offer?",
+   "task": "Offer something in return, using 'im Gegenzug'.",
+   "guide": "In return, we would be prepared to have our projects evaluated transparently and to share rehearsal spaces with other groups.",
+   "model": "Im Gegenzug wären wir bereit, unsere Projekte transparent evaluieren zu lassen und Proberäume mit anderen Gruppen zu teilen."
+  },
+  {
+   "partner": "Welcomes the offer but says an evaluation alone won't save 1.2 million euros.",
+   "task": "Ask what share of the savings the theatre will bear.",
+   "guide": "May I ask what share of the savings the Stadttheater is actually supposed to bear? One could object that the burden is unevenly distributed.",
+   "model": "Darf ich fragen, welchen Anteil der Einsparungen das Stadttheater eigentlich tragen soll? Es ließe sich nämlich einwenden, dass die Lasten ungleich verteilt sind."
+  },
+  {
+   "partner": "Admits the theatre only contributes about two per cent and asks what the learner proposes concretely.",
+   "task": "Propose a concrete compromise with 'Was halten Sie davon, wenn …'.",
+   "guide": "What would you say to agreeing on the following solution: a cut of ten per cent at most, and in return sharing venues with the Stadttheater?",
+   "model": "Was halten Sie davon, wenn wir uns auf folgende Lösung verständigen: höchstens zehn Prozent Kürzung, dafür eine gemeinsame Nutzung von Spielstätten mit dem Stadttheater?"
+  },
+  {
+   "partner": "Counters with a 15 per cent cut, but offers to guarantee the remaining funding for three years.",
+   "task": "Accept with reservations, using 'zu …, als dass'.",
+   "guide": "Actually, a 15 per cent cut is too much for all groups to come through it unscathed – but with a three-year funding commitment, we could agree to it.",
+   "model": "Fünfzehn Prozent Kürzung sind eigentlich zu viel, als dass alle Gruppen unbeschadet davonkämen – mit einer dreijährigen Förderzusage könnten wir uns aber darauf einlassen."
+  },
+  {
+   "partner": "Agrees in principle and asks the learner to sum up the result for the committee.",
+   "task": "Sum up what you have agreed.",
+   "guide": "So, to sum up: a 15 per cent cut with funding guaranteed for three years; in return, we share venues with the Stadttheater and have our projects evaluated transparently.",
+   "model": "Halten wir also fest: fünfzehn Prozent Kürzung bei dreijähriger Förderzusage; im Gegenzug teilen wir Spielstätten mit dem Stadttheater und lassen unsere Projekte transparent evaluieren."
+  }
+ ]
+}

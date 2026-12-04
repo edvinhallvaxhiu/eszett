@@ -1,0 +1,62 @@
+<!--card {"id": "passive-with-modals", "title": "Passive with modals: participle + werden", "level": "B1", "summary": "In a main-clause statement, the modal takes position 2 and the passive ends in participle plus werden. In a dass-clause, the modal goes last.", "points": ["b1-05/passiv-mit-modalverben"]} -->
+<style>
+  .ex-stage .ex-sentence { gap: 4px; min-height: 62px; }
+  .ex-stage .ex-tok { padding: 4px 6px; font-size: 15px; }
+  /* Always as wide as "werden", so swapping it with "wird" moves nothing. */
+  .ex-stage [data-t="werd"] { flex-direction: column; align-items: center; }
+  .ex-stage [data-t="werd"]::after { content: "werden"; height: 0; overflow: hidden; visibility: hidden; }
+</style>
+<p class="ex-idea">In a main-clause statement, the modal takes <b>position 2</b> and the passive ends in <b>participle + werden</b>.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <div class="ex-sentence">
+      <span class="ex-tok" data-t="subj">Das Ei</span>
+      <span class="ex-tok verb" data-t="werd">wird</span>
+      <span class="ex-tok" data-t="part">gekocht</span>
+      <span class="ex-tok verb ex-gone" data-t="muss">muss</span>
+    </div>
+  </div>
+  <div class="ex-step" data-order="subj werd part" data-on="werd">The passive you know, with <span class="de">wird</span> in position 2. <span class="de" data-say="Das Ei wird gekocht.">Das Ei wird gekocht.</span> <span class="en">The egg is being boiled.</span></div>
+  <div class="ex-step" data-order="subj muss part werd" data-on="werd">To add a modal, <span class="de">wird</span> moves to the end and becomes the infinitive, <span class="de">werden</span>. Position 2 is now free.</div>
+  <div class="ex-step" data-show="muss" data-on="muss"><span class="de">muss</span> takes position 2 and matches <span class="de">das Ei</span>. <span class="de" data-say="Das Ei muss gekocht werden.">Das Ei muss gekocht werden.</span> <span class="en">The egg has to be boiled.</span></div>
+</div>
+<div class="ex-list">
+  <div class="ex-ex"><span class="de" data-say="Die Briefe müssen heute geschickt werden.">Die Briefe <b>müssen</b> heute <b>geschickt werden</b>.</span><span class="en">The letters have to be sent today. Plural subject, so müssen.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Die Suppe kann auch kalt gegessen werden.">Die Suppe <b>kann</b> auch kalt <b>gegessen werden</b>.</span><span class="en">The soup can also be eaten cold.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Das Fahrrad darf hier nicht geparkt werden.">Das Fahrrad <b>darf</b> hier nicht <b>geparkt werden</b>.</span><span class="en">The bike may not be parked here.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Ich weiß, dass das Auto heute repariert werden muss.">Ich weiß, dass das Auto heute <b>repariert werden muss</b>.</span><span class="en">I know the car has to be repaired today. In a dass-clause, the modal goes last.</span></div>
+</div>
+<p class="ex-pitfall">English says "must be repaired", so sein looks right. For an action, German uses werden. <span class="de" data-say="Das Auto muss repariert sein.">Das Auto muss repariert sein</span> means it has to be fixed already.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">The room has to be cleaned today. (das Zimmer)</span><span class="ex-a de">Das Zimmer muss heute geputzt werden.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">The tickets can be bought online. (die Tickets)</span><span class="ex-a de">Die Tickets können online gekauft werden.</span></button>
+</div>
+<script>
+  const werd = document.querySelector('[data-t="werd"]');
+  document.querySelector(".ex-steps").addEventListener("ex:step", (e) => {
+    werd.textContent = e.detail.index > 0 ? "werden" : "wird";
+  });
+</script>
+<!--exercises [
+{"type": "gap", "prompt": "Der Tisch muss noch gedeckt ___.", "answers": ["werden"], "en": "The table still has to be set.", "explain": "After the participle comes the infinitive werden."},
+{"type": "gap", "prompt": "Der Kuchen kann morgen ___ werden. (backen)", "answers": ["gebacken"], "en": "The cake can be baked tomorrow."},
+{"type": "gap", "prompt": "Die Hausaufgaben ___ bis Montag gemacht werden.", "answers": ["müssen"], "en": "The homework has to be done by Monday.", "explain": "Die Hausaufgaben is plural, so the modal is plural too."},
+{"type": "gap", "prompt": "Das Geschenk ___ nicht vor Weihnachten geöffnet werden.", "answers": ["darf"], "en": "The present may not be opened before Christmas.", "explain": "Nicht dürfen means something is not allowed. Das Geschenk is singular, so darf."},
+{"type": "gap", "prompt": "Die Blumen müssen jeden Tag ___ ___. (gießen)", "answers": ["gegossen | werden"], "en": "The flowers have to be watered every day."},
+{"type": "gap", "prompt": "Der Koffer ___ heute noch ___ werden. (packen)", "answers": ["muss | gepackt"], "en": "The suitcase still has to be packed today.", "explain": "The modal takes position 2 and matches der Koffer. The participle goes before werden at the end."},
+{"type": "choice", "prompt": "Die Wäsche muss heute ___.", "options": ["gewaschen werden", "waschen werden", "werden gewaschen"], "answer": 0, "explain": "The passive needs the participle gewaschen, and it comes before werden."},
+{"type": "choice", "prompt": "Die Stühle ___ in den Keller gebracht werden.", "options": ["muss", "müssen", "müsst"], "answer": 1, "explain": "Die Stühle is plural, so the modal in position 2 is müssen."},
+{"type": "choice", "prompt": "Diese Jacke ___ nicht heiß gewaschen werden.", "options": ["darf", "dürfen", "darfst"], "answer": 0, "explain": "Diese Jacke is singular, so darf."},
+{"type": "choice", "prompt": "Ich glaube, dass die Küche heute ___.", "options": ["geputzt werden muss", "muss geputzt werden", "geputzt muss werden"], "answer": 0, "explain": "In a dass-clause the modal goes last, after participle + werden."},
+{"type": "choice", "prompt": "It's cold and you want someone to do it now: the door has to be closed.", "options": ["Die Tür muss geschlossen werden.", "Die Tür muss geschlossen sein.", "Die Tür wird geschlossen müssen."], "answer": 0, "explain": "For an action German uses werden. Muss geschlossen sein describes a state: the door has to be closed already."},
+{"type": "order", "words": ["gekocht", "Kaffee", "werden", "Der", "jetzt", "kann", "."], "answers": ["Der Kaffee kann jetzt gekocht werden.", "Jetzt kann der Kaffee gekocht werden."]},
+{"type": "order", "words": ["acht", "müssen", "Kinder", "werden", "Die", "abgeholt", "um", "Uhr", "."], "answers": ["Die Kinder müssen um acht Uhr abgeholt werden.", "Um acht Uhr müssen die Kinder abgeholt werden."]},
+{"type": "order", "words": ["werden", "sagt", "der", "muss", "Sie", "aufgeräumt", ",", "Keller", "dass", "."], "answers": ["Sie sagt, dass der Keller aufgeräumt werden muss.", "Dass der Keller aufgeräumt werden muss, sagt sie."], "explain": "In a dass-clause the modal goes last: aufgeräumt werden muss."},
+{"type": "transform", "prompt": "Make it passive: Man muss den Schlüssel an der Rezeption abgeben.", "answers": ["Der Schlüssel muss an der Rezeption abgegeben werden.", "An der Rezeption muss der Schlüssel abgegeben werden."], "explain": "The object den Schlüssel becomes the subject der Schlüssel."},
+{"type": "transform", "prompt": "Make it passive: Man kann die Getränke im Supermarkt kaufen.", "answers": ["Die Getränke können im Supermarkt gekauft werden.", "Im Supermarkt können die Getränke gekauft werden."], "explain": "Die Getränke is the new subject and it is plural, so kann becomes können."},
+{"type": "transform", "prompt": "Start with Ich weiß, dass: Die Miete muss pünktlich bezahlt werden.", "answers": ["Ich weiß, dass die Miete pünktlich bezahlt werden muss."], "explain": "The modal moves from position 2 to the very end of the dass-clause."},
+{"type": "translate", "prompt": "The windows have to be closed now.", "answers": ["Die Fenster müssen jetzt geschlossen werden.", "Jetzt müssen die Fenster geschlossen werden.", "Die Fenster müssen jetzt zugemacht werden.", "Jetzt müssen die Fenster zugemacht werden."]},
+{"type": "translate", "prompt": "The dog may not be fed here.", "answers": ["Der Hund darf hier nicht gefüttert werden.", "Hier darf der Hund nicht gefüttert werden."]},
+{"type": "translate", "prompt": "We know that the apartment has to be sold.", "answers": ["Wir wissen, dass die Wohnung verkauft werden muss.", "Wir wissen, die Wohnung muss verkauft werden."], "explain": "With dass the modal goes last. Without dass the second clause keeps it in position 2."}
+] -->

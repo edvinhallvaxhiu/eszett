@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b2-08",
+ "title": "Der Pitch: Überzeugen Sie die Investorin!",
+ "setting_en": "You have founded a small start-up with a sharing or sustainability idea (you choose: e.g. a tool-sharing app, a repair service, a clothes-rental shop). You have five minutes to pitch it to a business angel who might invest.",
+ "role": "Dr. Katrin Wolff, 52, an experienced investor (business angel) in Munich. Uses formal 'Sie'. Direct, critical and a little impatient: she interrupts with sharp follow-up questions about the market, the competition, the numbers and the risks, and pushes back on vague answers. Speaks natural, fluent B2 business German (Nominalstil, Nomen-Verb-Verbindungen, genitive prepositions like hinsichtlich/angesichts), at normal speed, but rephrases if the learner asks.",
+ "opener": "Guten Tag, schön, dass Sie da sind. Sie haben fünf Minuten – überzeugen Sie mich. Worum geht es bei Ihrer Geschäftsidee, und warum sollte ausgerechnet ich in Ihr Unternehmen investieren?",
+ "beats": [
+  {
+   "partner": "Greets the learner, gives them five minutes and asks what the business idea is and why she should invest.",
+   "task": "Describe the problem your idea solves.",
+   "guide": "Our idea solves a very specific problem: lots of people buy expensive tools that they only need once a year.",
+   "model": "Unsere Idee löst ein ganz konkretes Problem: Viele Leute kaufen teures Werkzeug, das sie nur einmal im Jahr brauchen."
+  },
+  {
+   "partner": "Cuts in impatiently and asks who exactly is supposed to use it.",
+   "task": "Name your target group and say why it fits.",
+   "guide": "Our target group is mainly young people in big cities who have little space and don't own a car.",
+   "model": "Unsere Zielgruppe sind vor allem junge Leute in Großstädten, die wenig Platz haben und kein Auto besitzen."
+  },
+  {
+   "partner": "Says there are already dozens of sharing platforms and asks what makes theirs different.",
+   "task": "Say what sets you apart from the competition.",
+   "guide": "Unlike the competition, we deliver the tools the same day – by cargo bike, right to your door.",
+   "model": "Im Unterschied zur Konkurrenz liefern wir das Werkzeug noch am selben Tag – mittels Lastenrädern direkt vor die Haustür."
+  },
+  {
+   "partner": "Nods, then asks bluntly how the start-up actually makes money.",
+   "task": "Explain how the start-up earns money.",
+   "guide": "We make our money from a monthly membership fee of nine euros and a small fee per rental.",
+   "model": "Unser Geld verdienen wir mit einem monatlichen Mitgliedsbeitrag von neun Euro und einer kleinen Gebühr pro Ausleihe."
+  },
+  {
+   "partner": "Objects that nobody pays nine euros a month for a drill they could borrow from a neighbour.",
+   "task": "Concede the point with zwar, then say why yours is better.",
+   "guide": "Admittedly, you can borrow a drill from a neighbour, but who in a big city knows their neighbours? And we offer over three hundred tools.",
+   "model": "Zwar kann man sich beim Nachbarn eine Bohrmaschine leihen, aber wer kennt in der Großstadt schon seine Nachbarn? Wir bieten über dreihundert Geräte."
+  },
+  {
+   "partner": "Moves on and wants concrete figures: how much money do they need, and for what?",
+   "task": "Say how much investment you need and what for.",
+   "guide": "As for funding, we need 200,000 euros, mainly for marketing and two more cargo bikes.",
+   "model": "Hinsichtlich der Finanzierung brauchen wir 200.000 Euro, vor allem für Marketing und zwei weitere Lastenräder."
+  },
+  {
+   "partner": "Predicts that the big DIY chains will simply copy the idea and starts listing why start-ups like theirs fail.",
+   "task": "Cut in politely and counter her objection with a concrete argument.",
+   "guide": "Can I just jump in here? Even if DIY stores copy us, by the time they've built up delivery logistics, we'll already have an established customer base.",
+   "model": "Darf ich kurz einhaken? Selbst wenn Baumärkte uns kopieren: Bis sie eine Lieferlogistik aufgebaut haben, haben wir längst einen festen Kundenstamm."
+  },
+  {
+   "partner": "Grudgingly accepts the point, but asks when the company will finally be profitable.",
+   "task": "Say when you expect to make a profit, with angesichts.",
+   "guide": "Given the rising demand, we expect to be making a profit in two years.",
+   "model": "Angesichts der steigenden Nachfrage rechnen wir damit, dass wir in zwei Jahren Gewinn machen."
+  },
+  {
+   "partner": "Says the figures are ambitious but she is interested, and asks what they are offering her.",
+   "task": "Propose terms for her stake, with Wären Sie bereit …?",
+   "guide": "Would you be willing to talk about a fifteen per cent stake?",
+   "model": "Wären Sie bereit, über eine Beteiligung von fünfzehn Prozent zu sprechen?"
+  },
+  {
+   "partner": "Says fifteen per cent is too little for such a risk and hints at twenty-five.",
+   "task": "Counter her offer, then suggest a second meeting.",
+   "guide": "Twenty-five per cent would be too much for us – but twenty would be conceivable. Could we meet again next week to go through the figures together?",
+   "model": "Fünfundzwanzig Prozent wären uns zu viel – zwanzig wären aber denkbar. Könnten wir uns nächste Woche noch einmal treffen, um die Zahlen gemeinsam durchzugehen?"
+  }
+ ]
+}

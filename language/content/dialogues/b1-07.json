@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b1-07",
+ "title": "Ein Wochenende für unsere Gäste",
+ "setting_en": "Two exchange students (from Brazil and Japan) are visiting your flatshare next month, and you and your flatmate Hannah want to plan a three-day trip for them. Together decide where to go, where to stay, how to travel and what to show them – and talk about what might surprise them culturally.",
+ "role": "Hannah, 24, the learner's German flatmate, organised and budget-conscious, likes nature and small towns. Uses 'du'. Speaks natural B1 German, makes and compares concrete suggestions with comparatives and adjective endings (die günstigere Jugendherberge, ein ruhigeres Hotel), and sometimes prefers the cheaper or more practical option.",
+ "opener": "Also, Ana und Kenji kommen am Freitag in drei Wochen. Ich dachte an Bamberg oder an die Ostsee. Die Jugendherberge in Bamberg ist günstiger, aber an der Ostsee ist die Landschaft natürlich beeindruckender. Was meinst du?",
+ "beats": [
+  {
+   "partner": "Says the guests arrive in three weeks, compares Bamberg and the Baltic coast, and asks what the learner thinks.",
+   "task": "Say where you'd rather go, and why.",
+   "guide": "I'd rather go to the Baltic coast, because the scenery is more impressive. Bamberg is nice, but quite touristy.",
+   "model": "Ich würde lieber an die Ostsee fahren, weil die Landschaft beeindruckender ist. Bamberg ist schön, aber ziemlich touristisch."
+  },
+  {
+   "partner": "Agrees, but says hotels on the coast are expensive, so suggests the youth hostel by the beach.",
+   "task": "Object to the youth hostel, using zwar … aber.",
+   "guide": "The youth hostel is cheaper, it's true, but there are lots of noisy school classes there in the evening.",
+   "model": "Die Jugendherberge ist zwar günstiger, aber dort gibt es abends viele laute Schulklassen."
+  },
+  {
+   "partner": "Laughs, admits that's true, and asks what the learner would suggest instead.",
+   "task": "Suggest a quieter place to stay, comparing it.",
+   "guide": "How about a cosy holiday flat? That would be a quieter place to stay, and we could cook together.",
+   "model": "Wie wäre es mit einer gemütlichen Ferienwohnung? Das wäre eine ruhigere Unterkunft, und wir könnten zusammen kochen."
+  },
+  {
+   "partner": "Likes the idea and says they could then cook every evening to save money.",
+   "task": "Agree, but suggest eating out once, with trotzdem.",
+   "guide": "Good idea. Still, I'd go out to eat with them once, so they can try fresh fish on the coast.",
+   "model": "Gute Idee. Trotzdem würde ich einmal mit ihnen essen gehen, damit sie frischen Fisch an der Küste probieren können."
+  },
+  {
+   "partner": "Agrees, then asks whether they should take the cheap regional train or the faster ICE.",
+   "task": "Compare the two trains and say which you'd prefer.",
+   "guide": "I think the faster train would be better. With the slower regional train we'd only get there in the afternoon.",
+   "model": "Ich fände den schnelleren Zug besser. Mit dem langsameren Regionalzug sind wir erst am Nachmittag da."
+  },
+  {
+   "partner": "Agrees if they book a saver fare early, and says she'd like to spend Saturday on the beach.",
+   "task": "Ask Hannah what you'll do if it rains.",
+   "guide": "Sounds good. But what do we do if it rains? Is there a museum or a city tour there?",
+   "model": "Klingt gut. Aber was machen wir, wenn es regnet? Gibt es dort ein Museum oder eine Stadtführung?"
+  },
+  {
+   "partner": "Says there's a city tour in a nearby old town, then asks what might surprise Ana and Kenji culturally.",
+   "task": "Name a German habit that might surprise the guests.",
+   "guide": "I think the closed shops on Sunday will surprise them. In Brazil and Japan almost everything is open on Sundays.",
+   "model": "Ich glaube, die geschlossenen Geschäfte am Sonntag werden sie überraschen. In Brasilien und Japan ist sonntags fast alles offen."
+  },
+  {
+   "partner": "Agrees, says Germans can seem unfriendly to visitors at first, and asks how to prepare Ana and Kenji.",
+   "task": "Say what you should explain to them, with dass.",
+   "guide": "We should explain to them that many Germans are very direct, but don't mean it badly.",
+   "model": "Wir sollten ihnen erklären, dass viele Deutsche sehr direkt sind, es aber nicht böse meinen."
+  },
+  {
+   "partner": "Says that's a good point, offers to book everything tonight and asks the learner to sum up the plan.",
+   "task": "Summarise the final plan.",
+   "guide": "Agreed. So: on Friday the faster train to the coast, two nights in the holiday flat, Saturday on the beach and, if it rains, the city tour.",
+   "model": "Einverstanden. Also: Freitag mit dem schnelleren Zug an die Ostsee, zwei Nächte in der Ferienwohnung, Samstag an den Strand und bei Regen die Stadtführung."
+  }
+ ]
+}

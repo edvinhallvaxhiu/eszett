@@ -1,0 +1,1243 @@
+{
+ "id": "b2-05",
+ "level": "B2",
+ "title": "Umwelt und Klima",
+ "title_en": "Environment and climate",
+ "can_do": [
+  "Understand commentaries and reports on climate policy, consumption and activism",
+  "Link arguments precisely with folglich, demzufolge, hingegen, während, zumal and sofern",
+  "Express causes and concessions formally with aufgrund, infolge and ungeachtet",
+  "Defend a position on a climate measure in a debate and react to counter-arguments",
+  "Write a reasoned forum post on individual vs. political responsibility for the climate"
+ ],
+ "words": [
+  {
+   "de": "der Klimawandel",
+   "en": "climate change",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Der Klimawandel ist in Deutschland längst spürbar.",
+   "ex_en": "Climate change has long been noticeable in Germany."
+  },
+  {
+   "de": "die Klimapolitik",
+   "en": "climate policy",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Die Klimapolitik der Regierung stößt auf Kritik.",
+   "ex_en": "The government's climate policy is meeting with criticism."
+  },
+  {
+   "de": "die Erderwärmung",
+   "en": "global warming",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Die Erderwärmung soll auf 1,5 Grad begrenzt werden.",
+   "ex_en": "Global warming is to be limited to 1.5 degrees."
+  },
+  {
+   "de": "das Treibhausgas",
+   "en": "greenhouse gas",
+   "pos": "noun",
+   "plural": "die Treibhausgase",
+   "ex": "Methan ist ein besonders starkes Treibhausgas.",
+   "ex_en": "Methane is a particularly potent greenhouse gas."
+  },
+  {
+   "de": "der Ausstoß",
+   "en": "emission(s), output",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Der CO₂-Ausstoß im Verkehr ist kaum gesunken.",
+   "ex_en": "CO₂ emissions in transport have hardly fallen."
+  },
+  {
+   "de": "die Emission",
+   "en": "emission",
+   "pos": "noun",
+   "plural": "die Emissionen",
+   "ex": "Bis 2045 will Deutschland seine Emissionen auf netto null senken.",
+   "ex_en": "Germany wants to cut its emissions to net zero by 2045."
+  },
+  {
+   "de": "die Energiewende",
+   "en": "energy transition (to renewables)",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Die Energiewende braucht mehr Stromleitungen.",
+   "ex_en": "The energy transition needs more power lines."
+  },
+  {
+   "de": "der Emissionshandel",
+   "en": "emissions trading",
+   "pos": "noun",
+   "ex": "Im Emissionshandel müssen Unternehmen für ihren CO₂-Ausstoß bezahlen.",
+   "ex_en": "In emissions trading, companies have to pay for their CO₂ output.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Windkraft",
+   "en": "wind power",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Im Norden wird viel Strom aus Windkraft erzeugt.",
+   "ex_en": "In the north a lot of electricity is generated from wind power."
+  },
+  {
+   "de": "die Solaranlage",
+   "en": "solar panel system",
+   "pos": "noun",
+   "plural": "die Solaranlagen",
+   "ex": "Wir haben eine Solaranlage auf dem Dach installiert.",
+   "ex_en": "We've installed a solar panel system on the roof."
+  },
+  {
+   "de": "der Kohleausstieg",
+   "en": "coal phase-out",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Über den Zeitpunkt des Kohleausstiegs wird heftig gestritten.",
+   "ex_en": "The timing of the coal phase-out is hotly disputed."
+  },
+  {
+   "de": "der CO₂-Preis",
+   "en": "carbon price",
+   "pos": "noun",
+   "plural": "die CO₂-Preise",
+   "ex": "Der CO₂-Preis macht Heizöl und Benzin teurer.",
+   "ex_en": "The carbon price makes heating oil and petrol more expensive."
+  },
+  {
+   "de": "die Dürre",
+   "en": "drought",
+   "pos": "noun",
+   "plural": "die Dürren",
+   "ex": "Nach zwei Dürren in Folge sind viele Bäume abgestorben.",
+   "ex_en": "After two droughts in a row many trees have died."
+  },
+  {
+   "de": "das Hochwasser",
+   "en": "flood",
+   "pos": "noun",
+   "plural": "die Hochwasser",
+   "ex": "Das Hochwasser hat ganze Dörfer zerstört.",
+   "ex_en": "The flood destroyed entire villages."
+  },
+  {
+   "de": "das Extremwetterereignis",
+   "en": "extreme weather event",
+   "pos": "noun",
+   "plural": "die Extremwetterereignisse",
+   "ex": "Extremwetterereignisse werden häufiger und heftiger.",
+   "ex_en": "Extreme weather events are becoming more frequent and more severe."
+  },
+  {
+   "de": "der Meeresspiegel",
+   "en": "sea level",
+   "pos": "noun",
+   "plural": "–",
+   "ex": "Der Meeresspiegel steigt jedes Jahr um einige Millimeter.",
+   "ex_en": "The sea level rises by a few millimetres every year."
+  },
+  {
+   "de": "die Nachhaltigkeit",
+   "en": "sustainability",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Beim Einkaufen achte ich auf Nachhaltigkeit.",
+   "ex_en": "I pay attention to sustainability when shopping."
+  },
+  {
+   "de": "die Wegwerfgesellschaft",
+   "en": "throwaway society",
+   "pos": "noun",
+   "ex": "In der Wegwerfgesellschaft landet vieles im Müll, obwohl es noch funktioniert.",
+   "ex_en": "In a throwaway society, many things end up in the bin although they still work.",
+   "plural": "die Wegwerfgesellschaften"
+  },
+  {
+   "de": "der Verzicht",
+   "en": "doing without, giving up",
+   "pos": "noun",
+   "plural": "–",
+   "ex": "Klimaschutz bedeutet nicht nur Verzicht.",
+   "ex_en": "Climate protection doesn't just mean doing without."
+  },
+  {
+   "de": "der Fußabdruck",
+   "en": "footprint",
+   "pos": "noun",
+   "plural": "die Fußabdrücke",
+   "ex": "Mit einem Online-Rechner kann man seinen ökologischen Fußabdruck berechnen.",
+   "ex_en": "You can calculate your ecological footprint with an online calculator."
+  },
+  {
+   "de": "die Ressource",
+   "en": "resource",
+   "pos": "noun",
+   "plural": "die Ressourcen",
+   "ex": "Wir verbrauchen mehr Ressourcen, als die Erde regenerieren kann.",
+   "ex_en": "We use more resources than the earth can regenerate."
+  },
+  {
+   "de": "der Aktivist / die Aktivistin",
+   "en": "activist (n-Deklination: den/dem/des Aktivisten)",
+   "pos": "noun",
+   "plural": "die Aktivisten / die Aktivistinnen",
+   "ex": "Die Aktivistinnen blockierten eine Kreuzung in der Innenstadt.",
+   "ex_en": "The activists blocked a junction in the city centre."
+  },
+  {
+   "de": "der Protest",
+   "en": "protest",
+   "pos": "noun",
+   "plural": "die Proteste",
+   "ex": "Die Proteste richten sich gegen den Ausbau der Autobahn.",
+   "ex_en": "The protests are directed against the expansion of the motorway."
+  },
+  {
+   "de": "die Klimabewegung",
+   "en": "climate movement",
+   "pos": "noun",
+   "plural": "die Klimabewegungen",
+   "ex": "Die Klimabewegung hat viele junge Menschen politisiert.",
+   "ex_en": "The climate movement has politicised many young people."
+  },
+  {
+   "de": "das Klimaziel",
+   "en": "climate target",
+   "pos": "noun",
+   "plural": "die Klimaziele",
+   "ex": "Kritiker meinen, ohne Tempolimit seien die Klimaziele im Verkehr kaum zu erreichen.",
+   "ex_en": "Critics say that without a speed limit the climate targets in transport can hardly be met."
+  },
+  {
+   "de": "die Klimaneutralität",
+   "en": "climate neutrality",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Die Stadt strebt bis 2035 Klimaneutralität an.",
+   "ex_en": "The city is aiming for climate neutrality by 2035."
+  },
+  {
+   "de": "das Tempolimit",
+   "en": "speed limit",
+   "pos": "noun",
+   "plural": "die Tempolimits",
+   "ex": "Ein Tempolimit von 130 km/h würde Emissionen einsparen.",
+   "ex_en": "A speed limit of 130 km/h would save emissions."
+  },
+  {
+   "de": "die Verkehrswende",
+   "en": "transport transition (away from cars)",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Für die Verkehrswende braucht es bessere Busse und Bahnen.",
+   "ex_en": "The transport transition needs better buses and trains."
+  },
+  {
+   "de": "der Nahverkehr",
+   "en": "local public transport",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Auf dem Land ist der Nahverkehr oft schlecht ausgebaut.",
+   "ex_en": "Local public transport in rural areas is often poor."
+  },
+  {
+   "de": "die Rahmenbedingungen (Pl.)",
+   "en": "framework conditions, general conditions",
+   "pos": "noun",
+   "plural": "–",
+   "ex": "Die Politik muss die richtigen Rahmenbedingungen schaffen.",
+   "ex_en": "Politicians must create the right framework conditions."
+  },
+  {
+   "de": "verringern",
+   "en": "to reduce",
+   "pos": "verb",
+   "forms": "verringert, verringerte, hat verringert",
+   "ex": "Durch Dämmung lässt sich der Energieverbrauch deutlich verringern.",
+   "ex_en": "Insulation can reduce energy consumption considerably."
+  },
+  {
+   "de": "ausstoßen",
+   "en": "to emit; separable",
+   "pos": "verb",
+   "forms": "stößt aus, stieß aus, hat ausgestoßen",
+   "ex": "Ein Inlandsflug stößt pro Person um ein Vielfaches mehr CO₂ aus als eine Bahnfahrt.",
+   "ex_en": "A domestic flight emits many times more CO₂ per person than a train journey."
+  },
+  {
+   "de": "verursachen",
+   "en": "to cause",
+   "pos": "verb",
+   "forms": "verursacht, verursachte, hat verursacht",
+   "ex": "Der Verkehr verursacht etwa ein Fünftel der Emissionen.",
+   "ex_en": "Transport causes about a fifth of emissions."
+  },
+  {
+   "de": "bekämpfen",
+   "en": "to fight, combat",
+   "pos": "verb",
+   "forms": "bekämpft, bekämpfte, hat bekämpft",
+   "ex": "Den Klimawandel kann kein Land allein bekämpfen.",
+   "ex_en": "No country can fight climate change alone."
+  },
+  {
+   "de": "sich einsetzen für + Akk.",
+   "en": "to campaign for, stand up for; separable",
+   "pos": "verb",
+   "forms": "setzt sich ein, setzte sich ein, hat sich eingesetzt",
+   "ex": "Sie setzt sich seit Jahren für mehr Radwege ein.",
+   "ex_en": "She has been campaigning for more cycle lanes for years."
+  },
+  {
+   "de": "ausbauen",
+   "en": "to expand, develop; separable",
+   "pos": "verb",
+   "forms": "baut aus, baute aus, hat ausgebaut",
+   "ex": "Das Bahnnetz muss dringend ausgebaut werden.",
+   "ex_en": "The rail network urgently needs to be expanded."
+  },
+  {
+   "de": "einsparen",
+   "en": "to save (resources, costs); separable",
+   "pos": "verb",
+   "forms": "spart ein, sparte ein, hat eingespart",
+   "ex": "Mit der Wärmepumpe sparen wir viel Energie ein.",
+   "ex_en": "We save a lot of energy with the heat pump."
+  },
+  {
+   "de": "subventionieren",
+   "en": "to subsidise",
+   "pos": "verb",
+   "forms": "subventioniert, subventionierte, hat subventioniert",
+   "ex": "Der Staat subventioniert den Kauf von Wärmepumpen.",
+   "ex_en": "The state subsidises the purchase of heat pumps."
+  },
+  {
+   "de": "belasten",
+   "en": "to burden, put a strain on; to pollute",
+   "pos": "verb",
+   "forms": "belastet, belastete, hat belastet",
+   "ex": "Höhere Energiepreise belasten vor allem Familien mit wenig Geld.",
+   "ex_en": "Higher energy prices are a particular burden on families with little money."
+  },
+  {
+   "de": "der Klimagipfel",
+   "en": "climate summit",
+   "pos": "noun",
+   "ex": "Auf dem Klimagipfel einigten sich die Staaten nur auf einen Kompromiss.",
+   "ex_en": "At the climate summit the countries only agreed on a compromise.",
+   "plural": "die Klimagipfel"
+  },
+  {
+   "de": "klimaneutral",
+   "en": "climate-neutral, carbon-neutral",
+   "pos": "adj",
+   "ex": "Bis 2045 soll Deutschland klimaneutral sein.",
+   "ex_en": "Germany is to be climate-neutral by 2045."
+  },
+  {
+   "de": "klimafreundlich",
+   "en": "climate-friendly",
+   "pos": "adj",
+   "ex": "Züge sind weitaus klimafreundlicher als Flugzeuge.",
+   "ex_en": "Trains are far more climate-friendly than planes."
+  },
+  {
+   "de": "klimaschädlich",
+   "en": "harmful to the climate",
+   "pos": "adj",
+   "ex": "Klimaschädliche Subventionen sollten abgeschafft werden.",
+   "ex_en": "Subsidies that harm the climate should be abolished."
+  },
+  {
+   "de": "erneuerbar",
+   "en": "renewable",
+   "pos": "adj",
+   "ex": "Unser Strom kommt zu 100 Prozent aus erneuerbaren Quellen.",
+   "ex_en": "Our electricity comes 100 per cent from renewable sources."
+  },
+  {
+   "de": "angewiesen sein auf + Akk.",
+   "en": "to depend on, rely on",
+   "pos": "phrase",
+   "ex": "Auf dem Land sind viele auf das Auto angewiesen.",
+   "ex_en": "In the countryside many people depend on the car."
+  },
+  {
+   "de": "folglich",
+   "en": "consequently, therefore",
+   "pos": "adv",
+   "ex": "Die Preise stiegen, folglich kauften die Leute weniger.",
+   "ex_en": "Prices rose; consequently people bought less."
+  },
+  {
+   "de": "demzufolge",
+   "en": "consequently, accordingly (formal)",
+   "pos": "adv",
+   "ex": "Es regnete kaum; demzufolge war die Ernte schlecht.",
+   "ex_en": "It hardly rained; consequently the harvest was poor."
+  },
+  {
+   "de": "hingegen",
+   "en": "on the other hand, however (contrast)",
+   "pos": "adv",
+   "ex": "Im Norden weht viel Wind, im Süden hingegen scheint mehr Sonne.",
+   "ex_en": "In the north there's a lot of wind; in the south, on the other hand, there's more sun."
+  },
+  {
+   "de": "zumal",
+   "en": "especially since",
+   "pos": "conj",
+   "ex": "Nimm doch das Rad, zumal es heute nicht regnet.",
+   "ex_en": "Why not take the bike, especially since it isn't raining today."
+  },
+  {
+   "de": "sofern",
+   "en": "provided that, as long as",
+   "pos": "conj",
+   "ex": "Sofern das Wetter mitspielt, fahren wir mit dem Rad.",
+   "ex_en": "Provided the weather plays along, we'll go by bike."
+  },
+  {
+   "de": "aufgrund + Gen.",
+   "en": "because of, due to",
+   "pos": "prep",
+   "ex": "Aufgrund der Hitze wurde das Konzert abgesagt.",
+   "ex_en": "The concert was cancelled due to the heat."
+  },
+  {
+   "de": "infolge + Gen.",
+   "en": "as a result of",
+   "pos": "prep",
+   "ex": "Infolge des Sturms fiel der Strom aus.",
+   "ex_en": "The power went out as a result of the storm."
+  },
+  {
+   "de": "ungeachtet + Gen.",
+   "en": "despite, regardless of (formal)",
+   "pos": "prep",
+   "ex": "Ungeachtet aller Proteste wurde der Wald gerodet.",
+   "ex_en": "Despite all the protests the forest was cleared."
+  },
+  {
+   "de": "auf die Straße gehen",
+   "en": "to take to the streets, demonstrate",
+   "pos": "phrase",
+   "ex": "Jeden Freitag gingen Tausende Schüler auf die Straße.",
+   "ex_en": "Every Friday thousands of pupils took to the streets."
+  },
+  {
+   "de": "ein Zeichen setzen",
+   "en": "to send a signal, set an example",
+   "pos": "phrase",
+   "ex": "Mit dem Verzicht aufs Fliegen will sie ein Zeichen setzen.",
+   "ex_en": "By giving up flying she wants to send a signal."
+  },
+  {
+   "de": "Druck ausüben auf + Akk.",
+   "en": "to put pressure on",
+   "pos": "phrase",
+   "ex": "Die Bewegung übt Druck auf die Regierung aus.",
+   "ex_en": "The movement is putting pressure on the government."
+  },
+  {
+   "de": "in die Pflicht nehmen",
+   "en": "to hold responsible, make (someone) accountable",
+   "pos": "phrase",
+   "ex": "Man muss vor allem die großen Konzerne in die Pflicht nehmen.",
+   "ex_en": "Above all, the big corporations must be held accountable."
+  },
+  {
+   "de": "mit gutem Beispiel vorangehen",
+   "en": "to lead by example",
+   "pos": "phrase",
+   "ex": "Die Stadt geht mit gutem Beispiel voran und stellt ihre Busse auf Strom um.",
+   "ex_en": "The city is leading by example and switching its buses to electric."
+  },
+  {
+   "de": "Emissionen senken",
+   "en": "to cut emissions",
+   "pos": "phrase",
+   "ex": "Die Industrie muss ihre Emissionen deutlich senken.",
+   "ex_en": "Industry must cut its emissions significantly."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "konnektoren-folglich-zumal-sofern",
+   "title": "Konnektoren: folglich, demzufolge, hingegen, während, zumal, sofern",
+   "explain": "Good B2 texts don't just list arguments — they **link** them. Besides *weil, obwohl, deshalb* and *trotzdem*, you need a set of more precise, more formal connectors. The key to using them is knowing **which word order** each one triggers.\n\n| connector | meaning | type | word order |\n|---|---|---|---|\n| **folglich** | consequently | adverb | verb 2nd: *…, **folglich müssen** wir handeln.* |\n| **demzufolge** | consequently, accordingly | adverb (formal) | verb 2nd: ***Demzufolge ist** die Ernte schlecht.* |\n| **hingegen** | on the other hand, whereas | adverb | flexible, often after the subject: *Jugendliche **hingegen** nutzen den Bus.* |\n| **während** | whereas | subordinating | verb last: ***Während** Dänemark auf Wind **setzt**, …* |\n| **zumal** | especially since | subordinating | verb last: *…, **zumal** der Bus vor der Tür **hält**.* |\n| **sofern** | provided that | subordinating | verb last: ***Sofern** das Wetter **mitspielt**, …* |\n\n**What each one adds**\n- *folglich / demzufolge* draw a **logical conclusion** — more formal than *deshalb* or *also*.\n- *hingegen* and adversative *während* set up a **contrast** between two facts. *hingegen* links two main clauses; *während* makes one of them a subordinate clause.\n- *zumal* adds an **extra, clinching reason** to something already said — \"and all the more so because\".\n- *sofern* states a **condition** — like *wenn* or *falls*, but it stresses \"only if this is the case\".\n\n**Examples**\n- ***Während** Großstädter leicht auf das Auto verzichten können, sind viele Menschen auf dem Land darauf angewiesen.* — Whereas city dwellers can easily do without a car, many people in the countryside depend on it.\n- ***Sofern** die Einnahmen zurückgezahlt werden, profitieren ärmere Haushalte.* — Provided the revenue is paid back, poorer households benefit.\n\n**Step by step (adverb vs. conjunction)**\n1. Decide: does the connector make a subordinate clause (*während, zumal, sofern*)? Then the verb goes **last**.\n2. Is it an adverb (*folglich, demzufolge, hingegen*)? Then it occupies a normal sentence position and the verb stays **second**: *Folglich **müssen** wir …*, never *~~Folglich wir müssen~~*.\n\n**Conditions, exceptions and \"even if\".** Exam texts also use these, and they're easy to confuse:\n\n| connector | meaning | word order |\n|---|---|---|\n| **es sei denn** | unless | comma, then a main clause: *Wir fahren mit dem Zug, **es sei denn**, er fällt aus.* |\n| **außer wenn** | except when | verb last: *Ich fahre immer Rad, **außer wenn** es stark regnet.* |\n| **vorausgesetzt** | provided that | main clause, or *dass* + verb last: ***Vorausgesetzt**, die Politik handelt, ist das Ziel erreichbar.* |\n| **sonst / andernfalls** | otherwise | adverb, verb 2nd: *Wir müssen sparen, **sonst wird** es teuer.* *andernfalls* is the formal one. |\n| **auch wenn / selbst wenn** | even if | verb last: ***Auch wenn** der Flug billiger **ist**, nehme ich den Zug.* |\n| **je nachdem** + *ob / wie / wann* | depending on | verb last: ***Je nachdem**, wie der Preis **steigt**, ändert sich das Verhalten.* |\n\n*auch wenn* and *selbst wenn* say the result stays the same whatever happens. *selbst wenn* is the stronger of the two.\n\n**Pitfalls**\n- English \"Consequently, we must…\" keeps subject–verb order; German inverts: ***Folglich müssen wir** …*\n- *während* has three jobs: temporal conjunction (*while*), adversative conjunction (*whereas*), and genitive preposition (*während des Sommers*). Context decides.\n- *zumal* never starts a text — it always adds to a reason that has just been mentioned.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Die Strompreise sind gestiegen, ___ sparen viele Haushalte Energie.",
+     "answers": [
+      "folglich",
+      "demzufolge",
+      "deshalb",
+      "daher",
+      "deswegen"
+     ],
+     "en": "Electricity prices have risen; consequently many households are saving energy."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ im Norden viel Wind weht, scheint im Süden mehr Sonne.",
+     "answers": [
+      "Während"
+     ],
+     "en": "Whereas there's a lot of wind in the north, there's more sun in the south."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich fahre lieber mit dem Rad, ___ es in der Stadt ohnehin schneller ist.",
+     "answers": [
+      "zumal"
+     ],
+     "en": "I prefer to cycle, especially since it's quicker in town anyway."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ das Wetter mitspielt, findet die Demo im Park statt.",
+     "answers": [
+      "Sofern",
+      "Falls",
+      "Wenn"
+     ],
+     "en": "Provided the weather plays along, the demo will take place in the park."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mein Bruder isst kein Fleisch mehr. Meine Schwester ___ isst fast täglich Wurst.",
+     "answers": [
+      "hingegen",
+      "dagegen",
+      "jedoch",
+      "aber"
+     ],
+     "en": "My brother doesn't eat meat any more. My sister, on the other hand, eats sausage almost every day."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Emissionen sind wieder gestiegen. Folglich …",
+     "options": [
+      "… muss die Regierung handeln.",
+      "… die Regierung muss handeln.",
+      "… die Regierung handeln muss."
+     ],
+     "answer": 0,
+     "explain": "*folglich* is an adverb in position 1, so the verb follows immediately (inversion)."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Wir sollten das Auto stehen lassen, zumal der Bus direkt vor der Tür hält.* – *zumal* means:",
+     "options": [
+      "especially since",
+      "at least",
+      "although"
+     ],
+     "answer": 0,
+     "explain": "*zumal* adds a further, decisive reason."
+    },
+    {
+     "type": "choice",
+     "prompt": "In which sentence does *während* mean 'whereas'?",
+     "options": [
+      "Während Dänemark viel Windstrom erzeugt, setzt Polen noch stark auf Kohle.",
+      "Während der Demo hat es geregnet.",
+      "Während wir demonstrierten, fing es an zu regnen."
+     ],
+     "answer": 0,
+     "explain": "Two facts are contrasted, not two simultaneous events. In the second sentence *während* is a preposition."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wir unterstützen den Plan nur, ___ er sozial gerecht umgesetzt wird.",
+     "options": [
+      "sofern",
+      "zumal",
+      "hingegen"
+     ],
+     "answer": 0,
+     "explain": "A condition: *nur, sofern* = 'only provided that'. *zumal* adds a reason, which doesn't fit with *nur*; *hingegen* can't introduce a subordinate clause."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Sommer war extrem trocken; ___ fiel die Ernte schlecht aus.",
+     "options": [
+      "demzufolge",
+      "hingegen",
+      "zumal"
+     ],
+     "answer": 0,
+     "explain": "The poor harvest is the consequence of the drought → *demzufolge*. Note the inversion: *fiel die Ernte*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with 'zumal': Ich kaufe kaum neue Kleidung. Ich habe sowieso genug.",
+     "answers": [
+      "Ich kaufe kaum neue Kleidung, zumal ich sowieso genug habe."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'sofern': Wenn die Stadt mehr Radwege baut, steigen mehr Menschen aufs Rad um.",
+     "answers": [
+      "Sofern die Stadt mehr Radwege baut, steigen mehr Menschen aufs Rad um.",
+      "Mehr Menschen steigen aufs Rad um, sofern die Stadt mehr Radwege baut."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'folglich' at the start of the second clause: Der CO₂-Preis steigt. Benzin wird teurer.",
+     "answers": [
+      "Der CO₂-Preis steigt. Folglich wird Benzin teurer.",
+      "Der CO₂-Preis steigt, folglich wird Benzin teurer.",
+      "Der CO₂-Preis steigt; folglich wird Benzin teurer."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'hingegen' after the subject of the second sentence: Ältere Menschen fahren oft Auto. Jugendliche nutzen eher den Bus.",
+     "answers": [
+      "Ältere Menschen fahren oft Auto. Jugendliche hingegen nutzen eher den Bus.",
+      "Ältere Menschen fahren oft Auto, Jugendliche hingegen nutzen eher den Bus.",
+      "Ältere Menschen fahren oft Auto; Jugendliche hingegen nutzen eher den Bus."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "fehlen",
+      ",",
+      "Busse",
+      "Während",
+      ".",
+      "Land",
+      "Radwege",
+      "Städte",
+      "auf",
+      "dem",
+      "die",
+      "ausbauen"
+     ],
+     "answers": [
+      "Während die Städte Radwege ausbauen, fehlen auf dem Land Busse.",
+      "Während die Städte Radwege ausbauen, fehlen Busse auf dem Land.",
+      "Auf dem Land fehlen Busse, während die Städte Radwege ausbauen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We should act quickly, especially since time is running out.",
+     "answers": [
+      "Wir sollten schnell handeln, zumal die Zeit knapp wird.",
+      "Wir sollten schnell handeln, zumal die Zeit davonläuft.",
+      "Wir sollten schnell handeln, zumal die Zeit drängt.",
+      "Wir sollten schnell handeln, zumal die Zeit abläuft."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir schaffen die Klimaziele nicht, es sei ___, die Politik handelt schneller.",
+     "answers": [
+      "denn"
+     ],
+     "en": "We won't meet the climate targets unless politicians act faster."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ wenn alle weniger fliegen würden, wäre das Problem nicht gelöst.",
+     "answers": [
+      "Auch",
+      "Selbst"
+     ],
+     "en": "Even if everyone flew less, the problem wouldn't be solved."
+    },
+    {
+     "type": "gap",
+     "prompt": "Je ___, wie stark der Preis steigt, ändern die Leute ihr Verhalten.",
+     "answers": [
+      "nachdem"
+     ],
+     "en": "Depending on how much the price rises, people change their behaviour."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich fahre immer mit dem Rad, ___ es stark regnet.",
+     "options": [
+      "außer wenn",
+      "sonst",
+      "trotzdem"
+     ],
+     "answer": 0,
+     "explain": "The verb is last, so a subordinating connector is needed: *außer wenn* = except when. *sonst* and *trotzdem* are adverbs and would take verb second."
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit sonst: Wir müssen jetzt handeln. Die Kosten steigen weiter.",
+     "answers": [
+      "Wir müssen jetzt handeln, sonst steigen die Kosten weiter.",
+      "Wir müssen jetzt handeln. Sonst steigen die Kosten weiter."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Provided that the government acts now, the goal is achievable.",
+     "answers": [
+      "Vorausgesetzt, die Regierung handelt jetzt, ist das Ziel erreichbar.",
+      "Vorausgesetzt, dass die Regierung jetzt handelt, ist das Ziel erreichbar.",
+      "Das Ziel ist erreichbar, vorausgesetzt, die Regierung handelt jetzt.",
+      "Das Ziel ist erreichbar, vorausgesetzt, dass die Regierung jetzt handelt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Firma meldete hohe Verluste, ___ kam es zum Stellenabbau.",
+     "answers": [
+      "folglich",
+      "demzufolge"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit zumal: Viele Führungskräfte sind erschöpft. Der Leistungsdruck wächst.",
+     "answers": [
+      "Viele Führungskräfte sind erschöpft, zumal der Leistungsdruck wächst."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit sofern: Die Chancengleichheit verbessert sich. Alle Kinder haben Zugang zu guten Schulen.",
+     "answers": [
+      "Die Chancengleichheit verbessert sich, sofern alle Kinder Zugang zu guten Schulen haben.",
+      "Sofern alle Kinder Zugang zu guten Schulen haben, verbessert sich die Chancengleichheit."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Der CO₂-Preis steigt, folglich Benzin wird teurer.",
+     "answers": [
+      "Der CO₂-Preis steigt, folglich wird Benzin teurer.",
+      "Der CO₂-Preis steigt, Benzin wird folglich teurer.",
+      "Der CO₂-Preis steigt. Folglich wird Benzin teurer."
+     ],
+     "explain": "*folglich* is an adverb and fills position 1 of its clause, so the verb comes straight after it: *folglich **wird** Benzin teurer*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der CO₂-Preis steigt, ___ (consequently) müssen viele Haushalte sparen. Ältere Menschen fahren oft Auto, Jugendliche ___ (on the other hand) nutzen eher den Bus. Ich nehme das Rad, ___ (especially since) es in der Stadt ohnehin schneller ist. ___ (provided that) die Politik die Einnahmen zurückzahlt, profitieren auch ärmere Familien.",
+     "answers": [
+      "folglich | hingegen | zumal | Sofern",
+      "demzufolge | hingegen | zumal | Sofern",
+      "somit | hingegen | zumal | Sofern",
+      "folglich | dagegen | zumal | Sofern",
+      "demzufolge | dagegen | zumal | Sofern",
+      "somit | dagegen | zumal | Sofern"
+     ],
+     "en": "The carbon price is rising, so many households have to save. Older people often drive, whereas young people are more likely to take the bus. I take the bike, especially since it's quicker in town anyway. Provided politicians pay the revenue back, poorer families benefit too."
+    },
+    {
+     "type": "free",
+     "prompt": "Should cars be banned from city centres? Write 2-4 sentences giving your view.",
+     "criteria": "Uses at least three connectors from this point (folglich, demzufolge, hingegen, während, zumal, sofern, es sei denn, auch wenn …) with the correct word order: verb second after adverbs, verb last after subordinating conjunctions. 2-4 sentences.",
+     "model": "Autos sollten in der Innenstadt verboten werden, zumal der Nahverkehr dort gut ausgebaut ist. Während Großstädter leicht auf das Auto verzichten können, sind viele Menschen auf dem Land darauf angewiesen. Sofern Busse und Bahnen billiger werden, steigen bestimmt viele um; folglich sinkt der Ausstoß von Treibhausgasen."
+    }
+   ]
+  },
+  {
+   "id": "praepositionen-aufgrund-infolge-ungeachtet",
+   "title": "Kausale und konzessive Präpositionen: aufgrund, infolge, ungeachtet",
+   "explain": "Formal texts about politics, the economy and the environment express causes and concessions with **prepositions** rather than whole clauses (Nominalstil). You know *wegen* and *trotz*; at B2 add three more, all with the **genitive**:\n\n| preposition | meaning | equivalent clause | example |\n|---|---|---|---|\n| **aufgrund** + Gen. | because of, due to | *weil …* | *aufgrund **der** Hitze* |\n| **infolge** + Gen. | as a result of (an event) | *weil … / als Folge von …* | *infolge **des** Sturms* |\n| **ungeachtet** + Gen. | despite, regardless of | *obwohl …* | *ungeachtet **der** Proteste* |\n\n**Nuances**\n- *aufgrund* is the neutral, formal \"because of\" — the written counterpart of *wegen*. It's also spelled *auf Grund*.\n- *infolge* stresses that something is the **consequence of an event**: *Infolge des Hochwassers mussten Hunderte ihre Häuser verlassen.* It sounds odd with a permanent state or a person's reason: say *aufgrund* (not *infolge*) *seiner Erfahrung*.\n- *ungeachtet* is a formal, slightly literary \"despite\" — stronger than *trotz*, often with *aller*: *ungeachtet aller Warnungen*. It can also follow the noun: *aller Kritik **ungeachtet***.\n\n**When the genitive isn't visible.** If a plural noun has no article or adjective, the genitive can't be seen. Then use **von + Dativ**: *aufgrund **von** Stürmen*, *infolge **von** Hitzewellen* (not *~~aufgrund Stürmen~~*). With an adjective the genitive is visible again: *aufgrund heftig**er** Stürme*.\n\n**Examples**\n- ***Aufgrund** der anhaltenden Dürre fällt die Ernte schlecht aus.* — Due to the continuing drought, the harvest is poor.\n- ***Infolge** des starken Regens traten viele Flüsse über die Ufer.* — As a result of the heavy rain, many rivers burst their banks.\n- ***Ungeachtet** aller Proteste wurde das Kraftwerk gebaut.* — Despite all the protests, the power station was built.\n\n**Step by step: clause → preposition**\n1. *Weil die Energiepreise gestiegen sind, heizen viele weniger.*\n2. Choose the preposition: reason → *aufgrund*.\n3. Nominalise: *die Energiepreise sind gestiegen* → *die gestiegenen Energiepreise* (or *der Anstieg der Energiepreise*).\n4. Put it in the genitive and invert the main clause: ***Aufgrund der gestiegenen Energiepreise heizen** viele weniger.*\n\n**Causes with vor, aus and dank.** Three everyday prepositions also express a cause. *vor* and *aus* usually take a bare noun with **no article**:\n\n| preposition | what it expresses | example |\n|---|---|---|\n| **vor** + Dat. | a reaction you can't control | *Sie zitterte **vor** Kälte.* *Er konnte **vor** Kopfschmerzen nicht schlafen.* |\n| **aus** + Dat. | a motive, a conscious reason | *Sie isst **aus** Überzeugung kein Fleisch.* *Er schwieg **aus** Angst.* |\n| **dank** + Gen./Dat. | a positive cause | ***Dank** der neuen Regeln sank der Verbrauch.* |\n\nCompare *Er weinte **vor** Angst* (he couldn't help it) with *Er schwieg **aus** Angst* (fear was his reason for staying silent).\n\n**Pitfalls**\n- Don't confuse ***infolge*** (as a result of) with ***zufolge*** (according to): *dem Bericht zufolge* ≠ *infolge des Berichts*.\n- In speech many people use the dative after *wegen* or *trotz* — but with *aufgrund, infolge* and *ungeachtet* the dative sounds wrong: *aufgrund **des** Klimawandels*, not *~~aufgrund dem Klimawandel~~*.\n- After the prepositional phrase in position 1, the verb comes next: *Aufgrund der Hitze **wurde** das Konzert abgesagt.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Aufgrund ___ anhaltenden Dürre fällt die Ernte schlecht aus. (die Dürre)",
+     "answers": [
+      "der"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Infolge ___ starken Regens traten viele Flüsse über die Ufer. (der Regen)",
+     "answers": [
+      "des"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ungeachtet ___ Proteste wurde das Kohlekraftwerk gebaut. (die Proteste)",
+     "answers": [
+      "der",
+      "aller"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Aufgrund ___ Klimawandels gibt es immer mehr Hitzetage. (der Klimawandel)",
+     "answers": [
+      "des"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Aufgrund ___ Hitzewellen wird das Wasser knapp. (Hitzewellen, no article)",
+     "answers": [
+      "von"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ zahlreicher Warnungen der Wissenschaft wurde zu wenig getan.",
+     "answers": [
+      "Ungeachtet",
+      "Trotz"
+     ],
+     "en": "Despite numerous warnings from science, too little was done."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ der Überschwemmung ist die Bahnstrecke seit Tagen gesperrt.",
+     "options": [
+      "Infolge",
+      "Zufolge",
+      "Ungeachtet"
+     ],
+     "answer": 0,
+     "explain": "The closure is a consequence of the flood → *infolge*. *zufolge* means 'according to' and follows its noun."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Ungeachtet der Kritik* means:",
+     "options": [
+      "despite the criticism",
+      "because of the criticism",
+      "according to the criticism"
+     ],
+     "answer": 0,
+     "explain": "*ungeachtet* is concessive, like *trotz*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which is correct?",
+     "options": [
+      "aufgrund des Klimawandels",
+      "aufgrund dem Klimawandel",
+      "aufgrund den Klimawandel"
+     ],
+     "answer": 0,
+     "explain": "*aufgrund* takes the genitive: *des Klimawandels*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which is correct?",
+     "options": [
+      "aufgrund von Stürmen",
+      "aufgrund Stürmen",
+      "aufgrund der Stürmen"
+     ],
+     "answer": 0,
+     "explain": "A plural noun without article or adjective shows no genitive, so use *von* + Dativ."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'aufgrund': Weil die Energiepreise gestiegen sind, heizen viele weniger.",
+     "answers": [
+      "Aufgrund der gestiegenen Energiepreise heizen viele weniger.",
+      "Aufgrund des Anstiegs der Energiepreise heizen viele weniger.",
+      "Aufgrund gestiegener Energiepreise heizen viele weniger."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'ungeachtet': Obwohl die Anwohner protestierten, wurde der Wald gerodet.",
+     "answers": [
+      "Ungeachtet der Proteste der Anwohner wurde der Wald gerodet.",
+      "Ungeachtet des Protests der Anwohner wurde der Wald gerodet.",
+      "Ungeachtet der Proteste der Anwohnerinnen und Anwohner wurde der Wald gerodet."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'infolge': Weil es heftig gestürmt hatte, fiel in der ganzen Region der Strom aus.",
+     "answers": [
+      "Infolge des heftigen Sturms fiel in der ganzen Region der Strom aus.",
+      "Infolge des heftigen Sturmes fiel in der ganzen Region der Strom aus.",
+      "Infolge heftiger Stürme fiel in der ganzen Region der Strom aus."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use a 'weil' clause: Aufgrund des hohen CO₂-Ausstoßes muss die Fabrik eine Strafe zahlen.",
+     "answers": [
+      "Weil die Fabrik viel CO₂ ausstößt, muss sie eine Strafe zahlen.",
+      "Weil der CO₂-Ausstoß hoch ist, muss die Fabrik eine Strafe zahlen.",
+      "Weil der CO₂-Ausstoß der Fabrik hoch ist, muss sie eine Strafe zahlen.",
+      "Die Fabrik muss eine Strafe zahlen, weil sie viel CO₂ ausstößt."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Infolge",
+      "Dürre",
+      "Lebensmittelpreise",
+      "gestiegen",
+      "stark",
+      "sind",
+      ".",
+      "der",
+      "die"
+     ],
+     "answers": [
+      "Infolge der Dürre sind die Lebensmittelpreise stark gestiegen.",
+      "Die Lebensmittelpreise sind infolge der Dürre stark gestiegen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Despite all warnings, the forest was cut down.",
+     "answers": [
+      "Ungeachtet aller Warnungen wurde der Wald gerodet.",
+      "Ungeachtet aller Warnungen wurde der Wald abgeholzt.",
+      "Trotz aller Warnungen wurde der Wald gerodet.",
+      "Trotz aller Warnungen wurde der Wald abgeholzt.",
+      "Aller Warnungen ungeachtet wurde der Wald gerodet.",
+      "Aller Warnungen ungeachtet wurde der Wald abgeholzt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Kinder zitterten ___ Kälte.",
+     "answers": [
+      "vor"
+     ],
+     "en": "The children were shivering with cold."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie isst ___ Überzeugung kein Fleisch.",
+     "answers": [
+      "aus"
+     ],
+     "en": "She doesn't eat meat out of conviction."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ der neuen Regeln sank der Verbrauch deutlich.",
+     "options": [
+      "Dank",
+      "Aus",
+      "Vor"
+     ],
+     "answer": 0,
+     "explain": "A positive cause: *dank*. *aus* and *vor* take a bare noun (*aus Sorge, vor Freude*)."
+    },
+    {
+     "type": "translate",
+     "prompt": "She was crying with joy.",
+     "answers": [
+      "Sie weinte vor Freude.",
+      "Sie hat vor Freude geweint."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ zahlreicher Hasskommentare schloss die Zeitung ihr Forum.",
+     "answers": [
+      "Aufgrund",
+      "Infolge",
+      "Wegen"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use ungeachtet: Obwohl es Drohungen gab, verteidigte sie die Pressefreiheit.",
+     "answers": [
+      "Ungeachtet der Drohungen verteidigte sie die Pressefreiheit."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Teilhabe älterer Menschen sinkt ___ der Schließung vieler Treffpunkte.",
+     "answers": [
+      "infolge",
+      "aufgrund",
+      "wegen"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Aufgrund dem Klimawandel gibt es immer mehr Dürren.",
+     "answers": [
+      "Aufgrund des Klimawandels gibt es immer mehr Dürren.",
+      "Auf Grund des Klimawandels gibt es immer mehr Dürren.",
+      "Es gibt aufgrund des Klimawandels immer mehr Dürren."
+     ],
+     "explain": "*aufgrund* takes the **genitive**, and the masculine noun adds *-s*: *des Klimawandels*. The dative sounds wrong here, even in speech."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ (as a result of) des Hochwassers mussten im Mai Hunderte Menschen ihre Häuser verlassen. Aufgrund ___ anhaltenden Regens waren viele Straßen gesperrt. ___ (despite) aller Warnungen hatte die Gemeinde dort neue Häuser gebaut. Viele Aktivisten engagieren sich jetzt ___ Überzeugung für mehr Klimaschutz.",
+     "answers": [
+      "Infolge | des | Ungeachtet | aus",
+      "Infolge | des | Trotz | aus"
+     ],
+     "en": "As a result of the flood, hundreds of people had to leave their homes in May. Because of the continuing rain many roads were closed. Despite all the warnings, the local council had built new houses there. Many activists are now campaigning out of conviction for more climate protection."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-4 sentences of a short formal report on an extreme-weather event in a region and how people reacted.",
+     "criteria": "Uses at least two of aufgrund, infolge and ungeachtet with the genitive (or von + Dativ with a bare plural), with infolge for the consequence of an event. The verb comes straight after such a phrase in position 1. 2-4 sentences.",
+     "model": "Infolge des starken Hochwassers mussten viele Menschen ihre Häuser verlassen. Aufgrund von Schäden an den Straßen fahren noch immer keine Busse. Ungeachtet aller Warnungen wollen einige Anwohner schon nächste Woche zurückkehren."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Verzicht oder Politik? Warum der persönliche Fußabdruck nur die halbe Wahrheit ist",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Seit Jahren wird darüber gestritten, wer beim Klimaschutz in der Pflicht ist: jeder Einzelne oder die Politik.",
+    "en": "For years people have argued about who is responsible for climate protection: each individual or politics."
+   },
+   {
+    "de": "Die Antwort ist unbequemer, als viele glauben: beide.",
+    "en": "The answer is more uncomfortable than many people think: both."
+   },
+   {
+    "de": "Fangen wir mit den Zahlen an. Ein Mensch in Deutschland verursacht im Durchschnitt rund zehn Tonnen Treibhausgase pro Jahr.",
+    "en": "Let's start with the figures. On average, a person in Germany causes around ten tonnes of greenhouse gases a year."
+   },
+   {
+    "de": "Klimaverträglich wäre langfristig weniger als eine Tonne. Folglich müsste unser Ausstoß um rund neunzig Prozent sinken.",
+    "en": "In the long run, less than one tonne would be compatible with the climate. Consequently our emissions would have to fall by around ninety per cent."
+   },
+   {
+    "de": "Wer auf Flugreisen verzichtet, sich überwiegend pflanzlich ernährt und Ökostrom bezieht, kann seinen persönlichen Fußabdruck deutlich verringern.",
+    "en": "Anyone who gives up flying, eats a mainly plant-based diet and buys green electricity can considerably reduce their personal footprint."
+   },
+   {
+    "de": "Allein ein Flug von Frankfurt nach New York und zurück verursacht pro Person mehrere Tonnen CO₂ – ein erheblicher Teil des durchschnittlichen Jahresausstoßes.",
+    "en": "A single return flight from Frankfurt to New York alone causes several tonnes of CO₂ per passenger – a considerable share of average annual emissions."
+   },
+   {
+    "de": "Ein großer Teil der Emissionen entsteht jedoch durch Strukturen, auf die Einzelne kaum Einfluss haben: die Heizung im Mietshaus, die Stahlproduktion oder das Busnetz auf dem Land.",
+    "en": "However, a large share of emissions comes from structures over which individuals have hardly any influence: the heating in a rented block of flats, steel production or the bus network in the countryside."
+   },
+   {
+    "de": "Während Großstädter ihr Auto relativ leicht abschaffen können, sind viele Menschen auf dem Land weiterhin darauf angewiesen.",
+    "en": "Whereas city dwellers can get rid of their car relatively easily, many people in the countryside still depend on it."
+   },
+   {
+    "de": "Eine Pflegerin im Schichtdienst kann nicht um drei Uhr morgens auf einen Bus warten, der nur alle zwei Stunden fährt.",
+    "en": "A carer working shifts can't wait at three in the morning for a bus that only runs every two hours."
+   },
+   {
+    "de": "Für sie wäre ein besserer Nahverkehr wichtiger als jeder Appell an ihr Gewissen.",
+    "en": "For her, better public transport would matter more than any appeal to her conscience."
+   },
+   {
+    "de": "Aufgrund der Größe der Aufgabe reiche individueller Verzicht nicht aus, sagt die Umweltökonomin Katrin Seidel.",
+    "en": "Given the size of the task, individual sacrifice isn't enough, says environmental economist Katrin Seidel."
+   },
+   {
+    "de": "Der Einzelne könne zwar Vorbild sein, entscheidend seien aber die politischen Rahmenbedingungen: ein wirksamer CO₂-Preis, der schnellere Ausbau der erneuerbaren Energien und ein attraktiver Nahverkehr.",
+    "en": "The individual can set an example, she says, but what is decisive are the political conditions: an effective carbon price, faster expansion of renewable energy and attractive public transport."
+   },
+   {
+    "de": "Ein steigender CO₂-Preis macht klimaschädliche Produkte teurer; demzufolge lohnen sich klimafreundliche Alternativen eher.",
+    "en": "A rising carbon price makes products that harm the climate more expensive; climate-friendly alternatives therefore become more worthwhile."
+   },
+   {
+    "de": "Die Sorge, dass dabei vor allem Menschen mit geringem Einkommen belastet werden, ist berechtigt, zumal sie einen größeren Teil ihres Geldes für Heizung und Mobilität ausgeben.",
+    "en": "The concern that people on low incomes in particular will be burdened is justified, especially since they spend a larger share of their money on heating and transport."
+   },
+   {
+    "de": "Sofern die Einnahmen jedoch als Klimageld an die Bürgerinnen und Bürger zurückgezahlt werden, profitieren gerade Haushalte mit kleinem Einkommen davon.",
+    "en": "Provided, however, that the revenue is paid back to citizens as a climate dividend, it is precisely low-income households that benefit."
+   },
+   {
+    "de": "Manche warnen zudem vor Stellenabbau in der Industrie, während andere gerade dort neue Patente und Arbeitsplätze erwarten.",
+    "en": "Some also warn of job cuts in industry, whereas others expect new patents and jobs in exactly that sector."
+   },
+   {
+    "de": "Und die Aktivistinnen und Aktivisten, die regelmäßig auf die Straße gehen?",
+    "en": "And the activists who regularly take to the streets?"
+   },
+   {
+    "de": "Ungeachtet aller Kritik an manchen Protestformen haben sie eines erreicht: Das Thema ist aus der öffentlichen Debatte nicht mehr wegzudenken.",
+    "en": "Whatever the criticism of some forms of protest, they have achieved one thing: the topic has become a permanent part of public debate."
+   },
+   {
+    "de": "Glaubwürdig bleibt dieser Protest allerdings nur, sofern er friedlich ist und Maßnahmen fordert, die auch machbar sind.",
+    "en": "This protest remains credible, however, only as long as it is peaceful and demands measures that are actually feasible."
+   },
+   {
+    "de": "Infolge der Hitzesommer und Überschwemmungen der letzten Jahre ist der Klimawandel zudem für viele keine abstrakte Bedrohung mehr, sondern spürbare Realität.",
+    "en": "What's more, as a result of the hot summers and floods of recent years, climate change is no longer an abstract threat for many people but a tangible reality."
+   },
+   {
+    "de": "Wer sein Verhalten ändert, sendet also ein wichtiges Signal. Die großen Hebel hingegen liegen in der Politik.",
+    "en": "So anyone who changes their behaviour sends an important signal. The big levers, on the other hand, lie with politics."
+   },
+   {
+    "de": "Vielleicht ist der wichtigste Beitrag des Einzelnen deshalb gar nicht der Verzicht auf das Steak, sondern die Stimme bei der nächsten Wahl.",
+    "en": "So perhaps the individual's most important contribution isn't giving up steak at all, but their vote at the next election."
+   }
+  ],
+  "questions": [
+   {
+    "type": "gap",
+    "prompt": "Ein Mensch in Deutschland verursacht im Durchschnitt rund ___ Tonnen Treibhausgase pro Jahr.",
+    "answers": [
+     "zehn",
+     "10"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum sind viele Menschen auf dem Land auf das Auto angewiesen?",
+    "options": [
+     "weil Busse dort selten fahren",
+     "weil Autos dort billiger sind",
+     "weil es dort keine Radwege gibt"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ist laut Katrin Seidel entscheidend?",
+    "options": [
+     "individueller Verzicht",
+     "politische Rahmenbedingungen",
+     "neue technische Erfindungen"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Unter welcher Bedingung profitieren Haushalte mit kleinem Einkommen vom CO₂-Preis?",
+    "options": [
+     "wenn die Einnahmen als Klimageld zurückgezahlt werden",
+     "wenn sie weniger heizen",
+     "wenn sie auf ihr Auto verzichten"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was haben die Aktivistinnen und Aktivisten laut Text erreicht?",
+    "options": [
+     "Alle Protestformen werden heute akzeptiert.",
+     "Das Klima ist ein fester Teil der öffentlichen Debatte.",
+     "Der CO₂-Preis wurde eingeführt."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Welche These vertritt der Text?",
+    "options": [
+     "Nur der Einzelne kann das Klima retten.",
+     "Persönlicher Verzicht ist sinnlos.",
+     "Individuelles Verhalten ist wichtig, die größeren Hebel liegen aber in der Politik."
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ "speak": {
+  "title": "Tempolimit auf der Autobahn – ja oder nein?",
+  "setting_en": "In a TV debate format you discuss whether Germany should finally introduce a general speed limit of 130 km/h on motorways. You are for it; your opponent is against. Make your case, respond to his points and try to win over the audience.",
+  "role": "Frank Hübner, 56, runs a car dealership near Stuttgart and is a passionate driver. Jovial but combative, uses 'Sie'. Argues that a speed limit saves little CO₂, restricts freedom, is a symbolic measure, and that many motorway sections already have limits. Speaks fluent, colloquial-to-formal B2 German and uses connectors like 'folglich', 'zumal' and 'aufgrund'. Challenges vague claims, but concedes if the learner brings good arguments (safety, emissions, cost-free measure).",
+  "goals": [
+   "Say clearly that you are for the speed limit",
+   "Give three arguments (e.g. emissions, safety, cost)",
+   "Use three connectors (folglich, hingegen, während, zumal, sofern, aufgrund, infolge)",
+   "Refute one of Herr Hübner's arguments directly",
+   "Concede a valid point before contradicting it (Sie haben insofern recht, als …)",
+   "Finish with a short closing statement"
+  ],
+  "opener": "Also, ich sage es mal ganz offen: Ein Tempolimit ist reine Symbolpolitik. Auf vielen Autobahnabschnitten gibt es ohnehin schon Beschränkungen, folglich bringt eine allgemeine Grenze kaum etwas fürs Klima. Warum sollen wir den Leuten also auch noch diese Freiheit nehmen?",
+  "useful": [
+   "Da muss ich Ihnen widersprechen: …",
+   "Ein Tempolimit kostet nichts und wirkt sofort, zumal …",
+   "Aufgrund der geringeren Geschwindigkeit gäbe es weniger schwere Unfälle.",
+   "Während fast alle anderen Länder ein Tempolimit haben, …",
+   "Sie haben insofern recht, als …, aber …",
+   "Sofern wir unsere Klimaziele ernst nehmen, …",
+   "Zum Schluss möchte ich noch einmal betonen, dass …"
+  ],
+  "lines": [
+   {
+    "de": "Da muss ich Ihnen widersprechen: Ein Tempolimit ist weit mehr als Symbolpolitik.",
+    "en": "I have to disagree with you there: a speed limit is far more than a token gesture."
+   },
+   {
+    "de": "Ein Tempolimit kostet nichts und wirkt sofort, zumal dafür keine neue Technik nötig ist.",
+    "en": "A speed limit costs nothing and works at once, especially as it needs no new technology.",
+    "frame": "Ein Tempolimit kostet nichts und wirkt sofort, zumal …"
+   },
+   {
+    "de": "Aufgrund der geringeren Geschwindigkeit gäbe es weniger schwere Unfälle.",
+    "en": "Because of the lower speed there would be fewer serious accidents."
+   },
+   {
+    "de": "Während fast alle anderen Länder ein Tempolimit haben, darf man bei uns immer noch unbegrenzt schnell fahren.",
+    "en": "While almost every other country has a speed limit, here you can still drive as fast as you like."
+   },
+   {
+    "de": "Sie haben insofern recht, als viele Abschnitte schon begrenzt sind, aber gerade deshalb wäre der Schritt klein.",
+    "en": "You're right in that many stretches already have limits, but that is exactly why it would be a small step.",
+    "frame": "Sie haben insofern recht, als …, aber …"
+   },
+   {
+    "de": "Sofern wir unsere Klimaziele ernst nehmen, müssen wir auch im Verkehr Emissionen senken.",
+    "en": "If we take our climate targets seriously, we have to cut emissions in transport too.",
+    "frame": "Sofern wir unsere Klimaziele ernst nehmen, …"
+   },
+   {
+    "de": "Zum Schluss möchte ich noch einmal betonen, dass ein Tempolimit Leben rettet und nichts kostet.",
+    "en": "To finish, I'd like to stress once more that a speed limit saves lives and costs nothing."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "An online forum is discussing the statement: 'It's not my lifestyle that saves the climate, it's politics.' Write a forum post (about 150 words) giving your opinion.",
+  "task_de": "In einem Online-Forum wird folgende Aussage diskutiert: „Nicht mein Lebensstil rettet das Klima, sondern die Politik.“ Schreiben Sie einen Forumsbeitrag (circa 150 Wörter).",
+  "points": [
+   "Äußern Sie Ihre Meinung zu der Aussage.",
+   "Beschreiben Sie, was Sie persönlich für den Klimaschutz tun oder nicht tun.",
+   "Nennen Sie Maßnahmen, die die Politik ergreifen sollte.",
+   "Verknüpfen Sie Ihre Argumente mit mindestens drei Konnektoren oder Präpositionen aus dieser Einheit."
+  ],
+  "min_words": 150
+ },
+ "real": [
+  {
+   "title": "Fast-Tech und das Problem mit dem Müll",
+   "source": "DW Top-Thema mit Vokabeln",
+   "kind": "article",
+   "url": "https://learngerman.dw.com/de/fast-tech-und-das-problem-mit-dem-müll/l-79711839",
+   "minutes": 20,
+   "task": "Read and listen to the article on cheap electronics and e-waste. Mark the cause and consequence links in the text. Rewrite 3 of them with folglich, aufgrund/infolge or hingegen, then do the exercises."
+  },
+  {
+   "title": "The Global Climate Strike in Berlin | Easy German 315",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=QVn4JNiMkDU",
+   "minutes": 12,
+   "task": "Watch with German subtitles and note the protesters' demands and arguments. Then write 4 sentences with the unit's connectors (zumal, sofern, während, demzufolge) commenting on climate activism."
+  }
+ ]
+}

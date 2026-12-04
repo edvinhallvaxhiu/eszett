@@ -1,0 +1,1310 @@
+{
+ "id": "c1-08",
+ "level": "C1",
+ "title": "Recht und Gerechtigkeit",
+ "title_en": "Law and justice",
+ "can_do": [
+  "Understand interviews and texts on the rule of law, justice and everyday legal questions, including legal terminology",
+  "Read and use formal prepositions such as gemäß, kraft, mangels, seitens, zwecks and ungeachtet with the right case",
+  "Recognise and use Funktionsverbgefüge (in Kraft treten, zur Anwendung kommen, infrage stellen) and their active/passive nuances",
+  "Take part in an academic discussion on security and civil liberties, weighing up principles such as proportionality",
+  "Write a formal letter asserting your data protection rights with clear demands and deadlines"
+ ],
+ "words": [
+  {
+   "de": "der Rechtsstaat",
+   "en": "constitutional state, state under the rule of law",
+   "pos": "noun",
+   "ex": "Im Rechtsstaat ist auch die Regierung an Recht und Gesetz gebunden.",
+   "ex_en": "In a state under the rule of law the government too is bound by law.",
+   "plural": "die Rechtsstaaten"
+  },
+  {
+   "de": "die Gewaltenteilung",
+   "en": "separation of powers",
+   "pos": "noun",
+   "ex": "Die Gewaltenteilung soll verhindern, dass sich Macht an einer Stelle konzentriert.",
+   "ex_en": "The separation of powers is meant to prevent power from concentrating in one place.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Rechtsprechung",
+   "en": "case law; administration of justice",
+   "pos": "noun",
+   "ex": "Nach ständiger Rechtsprechung des Bundesgerichtshofs ist eine solche Klausel unwirksam.",
+   "ex_en": "According to established case law of the Federal Court of Justice, such a clause is invalid.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Justiz",
+   "en": "the judiciary, the justice system",
+   "pos": "noun",
+   "ex": "Die Justiz ist chronisch überlastet.",
+   "ex_en": "The justice system is chronically overloaded.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Kläger / die Klägerin",
+   "en": "plaintiff, claimant (civil case)",
+   "pos": "noun",
+   "ex": "Die Klägerin verlangt Schadensersatz.",
+   "ex_en": "The claimant is demanding damages.",
+   "plural": "die Kläger / die Klägerinnen"
+  },
+  {
+   "de": "der Beklagte / die Beklagte",
+   "en": "defendant (civil case) – declined like an adjective: ein Beklagter",
+   "pos": "noun",
+   "ex": "Der Beklagte bestreitet, den Vertrag verletzt zu haben.",
+   "ex_en": "The defendant denies having breached the contract.",
+   "plural": "die Beklagten"
+  },
+  {
+   "de": "der Angeklagte / die Angeklagte",
+   "en": "defendant, accused (criminal case) – contrast der Beklagte in civil cases",
+   "pos": "noun",
+   "ex": "Die Angeklagte hat ein umfassendes Geständnis abgelegt.",
+   "ex_en": "The accused made a full confession.",
+   "plural": "die Angeklagten"
+  },
+  {
+   "de": "die Berufung",
+   "en": "appeal (Berufung einlegen = to lodge an appeal)",
+   "pos": "noun",
+   "ex": "Der Verurteilte hat Berufung gegen das Urteil eingelegt.",
+   "ex_en": "The convicted man has appealed against the judgment.",
+   "plural": "die Berufungen"
+  },
+  {
+   "de": "die Instanz",
+   "en": "instance, level of court",
+   "pos": "noun",
+   "ex": "In zweiter Instanz wurde das Urteil aufgehoben.",
+   "ex_en": "At second instance the judgment was overturned.",
+   "plural": "die Instanzen"
+  },
+  {
+   "de": "der Rechtsweg",
+   "en": "legal recourse (der Rechtsweg ist ausgeschlossen = no legal recourse)",
+   "pos": "noun",
+   "ex": "Erst wenn der Rechtsweg ausgeschöpft ist, kann man Verfassungsbeschwerde erheben.",
+   "ex_en": "Only when all legal remedies have been exhausted can you lodge a constitutional complaint.",
+   "plural": "die Rechtswege"
+  },
+  {
+   "de": "die Verjährung",
+   "en": "statute of limitations, limitation",
+   "pos": "noun",
+   "ex": "Mord unterliegt in Deutschland keiner Verjährung.",
+   "ex_en": "In Germany murder is not subject to any statute of limitations.",
+   "plural": "die Verjährungen"
+  },
+  {
+   "de": "die Unschuldsvermutung",
+   "en": "presumption of innocence",
+   "pos": "noun",
+   "ex": "Die Unschuldsvermutung gilt auch für Prominente.",
+   "ex_en": "The presumption of innocence applies to celebrities too.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Rechtsanspruch (auf + Akk.)",
+   "en": "legal entitlement (to)",
+   "pos": "noun",
+   "ex": "Eltern haben einen Rechtsanspruch auf einen Kitaplatz.",
+   "ex_en": "Parents have a legal entitlement to a nursery place.",
+   "plural": "die Rechtsansprüche"
+  },
+  {
+   "de": "die Einwilligung",
+   "en": "consent (formal, esp. in data protection)",
+   "pos": "noun",
+   "ex": "Ohne Ihre ausdrückliche Einwilligung dürfen wir Ihre Daten nicht weitergeben.",
+   "ex_en": "We may not pass on your data without your express consent.",
+   "plural": "die Einwilligungen"
+  },
+  {
+   "de": "Widerspruch einlegen (gegen + Akk.)",
+   "en": "to lodge an objection (against an official decision)",
+   "pos": "phrase",
+   "ex": "Gegen diesen Bescheid können Sie innerhalb eines Monats Widerspruch einlegen.",
+   "ex_en": "You can lodge an objection to this decision within one month."
+  },
+  {
+   "de": "der Bescheid",
+   "en": "official notice, decision (from an authority)",
+   "pos": "noun",
+   "ex": "Der Bescheid des Finanzamts kam erst nach drei Monaten.",
+   "ex_en": "The tax office's notice only came after three months.",
+   "plural": "die Bescheide"
+  },
+  {
+   "de": "das Auskunftsrecht",
+   "en": "right of access (to information)",
+   "pos": "noun",
+   "ex": "Nach der DSGVO haben Sie ein Auskunftsrecht gegenüber jedem Unternehmen.",
+   "ex_en": "Under the GDPR you have a right of access with respect to every company.",
+   "plural": "die Auskunftsrechte"
+  },
+  {
+   "de": "die Vorratsdatenspeicherung",
+   "en": "data retention (blanket storage of telecom data)",
+   "pos": "noun",
+   "ex": "Die Vorratsdatenspeicherung wurde von den Gerichten mehrfach gestoppt.",
+   "ex_en": "Data retention has been stopped by the courts several times.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Befugnis",
+   "en": "authority, power (to do something)",
+   "pos": "noun",
+   "ex": "Die Polizei hat ihre Befugnisse eindeutig überschritten.",
+   "ex_en": "The police clearly exceeded their powers.",
+   "plural": "die Befugnisse"
+  },
+  {
+   "de": "der Verstoß (gegen + Akk.)",
+   "en": "violation, breach (of)",
+   "pos": "noun",
+   "ex": "Bei Verstößen gegen die Hausordnung droht die Kündigung.",
+   "ex_en": "Violations of the house rules may lead to termination of the lease.",
+   "plural": "die Verstöße"
+  },
+  {
+   "de": "die Ordnungswidrigkeit",
+   "en": "administrative offence (less serious than a Straftat)",
+   "pos": "noun",
+   "ex": "Falschparken ist keine Straftat, sondern eine Ordnungswidrigkeit.",
+   "ex_en": "Parking illegally isn't a criminal offence but an administrative offence.",
+   "plural": "die Ordnungswidrigkeiten"
+  },
+  {
+   "de": "das Bußgeld",
+   "en": "fine (for an administrative offence; Geldstrafe = fine in criminal law)",
+   "pos": "noun",
+   "ex": "Wegen Datenschutzverstößen musste der Konzern ein Bußgeld in Millionenhöhe zahlen.",
+   "ex_en": "Because of data protection violations, the corporation had to pay a fine of millions.",
+   "plural": "die Bußgelder"
+  },
+  {
+   "de": "die Haftung",
+   "en": "liability",
+   "pos": "noun",
+   "ex": "Für Garderobe wird keine Haftung übernommen.",
+   "ex_en": "No liability is accepted for items left in the cloakroom.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Rechtsschutzversicherung",
+   "en": "legal expenses insurance",
+   "pos": "noun",
+   "ex": "Ohne Rechtsschutzversicherung hätte ich den Prozess nie geführt.",
+   "ex_en": "Without legal expenses insurance I would never have gone to court.",
+   "plural": "die Rechtsschutzversicherungen"
+  },
+  {
+   "de": "das Kleingedruckte",
+   "en": "the small print",
+   "pos": "noun",
+   "ex": "Der Haken steckt wie so oft im Kleingedruckten.",
+   "ex_en": "As so often, the catch is in the small print.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Willkür",
+   "en": "arbitrariness, arbitrary use of power",
+   "pos": "noun",
+   "ex": "Gerichte sollen die Bürger vor staatlicher Willkür schützen.",
+   "ex_en": "Courts are meant to protect citizens from arbitrary state power.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Verhältnismäßigkeit",
+   "en": "proportionality",
+   "pos": "noun",
+   "ex": "Jede Grundrechtseinschränkung muss den Grundsatz der Verhältnismäßigkeit wahren.",
+   "ex_en": "Every restriction of fundamental rights must respect the principle of proportionality.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Selbstjustiz",
+   "en": "vigilante justice, taking the law into one's own hands",
+   "pos": "noun",
+   "ex": "Wer Selbstjustiz übt, macht sich selbst strafbar.",
+   "ex_en": "Anyone who takes the law into their own hands commits an offence themselves.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "einklagen",
+   "en": "to sue for, to claim in court; separable",
+   "pos": "verb",
+   "ex": "Die Mieterin hat die Rückzahlung der Kaution eingeklagt.",
+   "ex_en": "The tenant sued for repayment of the deposit.",
+   "forms": "klagt ein, klagte ein, hat eingeklagt"
+  },
+  {
+   "de": "anfechten",
+   "en": "to contest, to challenge (a decision, a will); separable",
+   "pos": "verb",
+   "ex": "Die Partei will das Wahlergebnis anfechten.",
+   "ex_en": "The party wants to contest the election result.",
+   "forms": "ficht an, focht an, hat angefochten"
+  },
+  {
+   "de": "verjähren",
+   "en": "to become statute-barred, to lapse",
+   "pos": "verb",
+   "ex": "Der Anspruch ist leider schon verjährt.",
+   "ex_en": "Unfortunately the claim is already statute-barred.",
+   "forms": "verjährt, verjährte, ist verjährt"
+  },
+  {
+   "de": "haften (für + Akk.)",
+   "en": "to be liable (for)",
+   "pos": "verb",
+   "ex": "Eltern haften für ihre Kinder.",
+   "ex_en": "Parents are liable for their children.",
+   "forms": "haftet, haftete, hat gehaftet"
+  },
+  {
+   "de": "ahnden",
+   "en": "to punish, to penalise (formal)",
+   "pos": "verb",
+   "ex": "Verstöße werden mit einem Bußgeld geahndet.",
+   "ex_en": "Violations are penalised with a fine.",
+   "forms": "ahndet, ahndete, hat geahndet"
+  },
+  {
+   "de": "belangen",
+   "en": "to prosecute, to hold legally responsible",
+   "pos": "verb",
+   "ex": "Für solche Äußerungen kann man strafrechtlich belangt werden.",
+   "ex_en": "You can be prosecuted for such statements.",
+   "forms": "belangt, belangte, hat belangt"
+  },
+  {
+   "de": "freisprechen",
+   "en": "to acquit; separable",
+   "pos": "verb",
+   "ex": "Der Angeklagte wurde mangels Beweisen freigesprochen.",
+   "ex_en": "The accused was acquitted for lack of evidence.",
+   "forms": "spricht frei, sprach frei, hat freigesprochen"
+  },
+  {
+   "de": "gewährleisten",
+   "en": "to guarantee, to ensure",
+   "pos": "verb",
+   "ex": "Der Staat muss ein faires Verfahren gewährleisten.",
+   "ex_en": "The state must guarantee a fair trial.",
+   "forms": "gewährleistet, gewährleistete, hat gewährleistet"
+  },
+  {
+   "de": "zuwiderhandeln (+ Dat.)",
+   "en": "to contravene, to act against; separable (legal register)",
+   "pos": "verb",
+   "ex": "Wer dieser Anordnung zuwiderhandelt, muss mit einem Bußgeld rechnen.",
+   "ex_en": "Anyone who contravenes this order must expect a fine.",
+   "forms": "handelt zuwider, handelte zuwider, hat zuwidergehandelt"
+  },
+  {
+   "de": "vorladen",
+   "en": "to summon (to court, to the police); separable",
+   "pos": "verb",
+   "ex": "Die Zeugin wurde für nächsten Dienstag vorgeladen.",
+   "ex_en": "The witness has been summoned for next Tuesday.",
+   "forms": "lädt vor, lud vor, hat vorgeladen"
+  },
+  {
+   "de": "rechtskräftig",
+   "en": "final, legally binding (no further appeal possible)",
+   "pos": "adj",
+   "ex": "Das Urteil ist inzwischen rechtskräftig.",
+   "ex_en": "The judgment is now final."
+  },
+  {
+   "de": "rechtswidrig",
+   "en": "unlawful",
+   "pos": "adj",
+   "ex": "Das Gericht erklärte die Durchsuchung für rechtswidrig.",
+   "ex_en": "The court declared the search unlawful."
+  },
+  {
+   "de": "unanfechtbar",
+   "en": "incontestable, not open to appeal",
+   "pos": "adj",
+   "ex": "Der Beschluss ist unanfechtbar.",
+   "ex_en": "The decision is not open to appeal."
+  },
+  {
+   "de": "verhältnismäßig",
+   "en": "proportionate",
+   "pos": "adj",
+   "ex": "Ist eine flächendeckende Videoüberwachung verhältnismäßig?",
+   "ex_en": "Is blanket video surveillance proportionate?"
+  },
+  {
+   "de": "unbefugt",
+   "en": "unauthorised",
+   "pos": "adj",
+   "ex": "Unbefugten ist der Zutritt verboten.",
+   "ex_en": "No entry for unauthorised persons."
+  },
+  {
+   "de": "befangen",
+   "en": "biased (of a judge); self-conscious",
+   "pos": "adj",
+   "ex": "Der Anwalt lehnte die Richterin als befangen ab.",
+   "ex_en": "The lawyer challenged the judge for bias."
+  },
+  {
+   "de": "berechtigt",
+   "en": "entitled (zu + Dat.); justified, legitimate (berechtigte Kritik)",
+   "pos": "adj",
+   "ex": "Sie sind berechtigt, den Vertrag fristlos zu kündigen.",
+   "ex_en": "You are entitled to terminate the contract without notice."
+  },
+  {
+   "de": "gerechtfertigt",
+   "en": "justified (by reasons) – near-synonym of berechtigt, but not 'entitled'",
+   "pos": "adj",
+   "ex": "Die hohe Strafe ist durch die Schwere der Tat gerechtfertigt.",
+   "ex_en": "The heavy sentence is justified by the seriousness of the offence."
+  },
+  {
+   "de": "vor Gericht ziehen",
+   "en": "to take legal action, to go to court",
+   "pos": "phrase",
+   "ex": "Die Nachbarn sind wegen einer Hecke vor Gericht gezogen.",
+   "ex_en": "The neighbours went to court over a hedge."
+  },
+  {
+   "de": "Recht bekommen",
+   "en": "to win one's case, to be proved right",
+   "pos": "phrase",
+   "ex": "In zweiter Instanz bekam der Mieter Recht.",
+   "ex_en": "The tenant won his case at second instance."
+  },
+  {
+   "de": "im Recht sein",
+   "en": "to be in the right",
+   "pos": "phrase",
+   "ex": "Auch wenn Sie im Recht sind, sollten Sie die Kosten eines Prozesses bedenken.",
+   "ex_en": "Even if you are in the right, you should consider the costs of a lawsuit."
+  },
+  {
+   "de": "Anzeige erstatten (gegen + Akk.)",
+   "en": "to report (someone) to the police, to press charges",
+   "pos": "phrase",
+   "ex": "Die Betroffene hat Anzeige gegen Unbekannt erstattet.",
+   "ex_en": "The person affected has filed a complaint against persons unknown."
+  },
+  {
+   "de": "außer Kraft setzen",
+   "en": "to repeal, to suspend (a law, a rule)",
+   "pos": "phrase",
+   "ex": "Im Notfall können bestimmte Regeln vorübergehend außer Kraft gesetzt werden.",
+   "ex_en": "In an emergency certain rules can be temporarily suspended."
+  },
+  {
+   "de": "jemanden zur Verantwortung ziehen",
+   "en": "to hold someone accountable",
+   "pos": "phrase",
+   "ex": "Die Verantwortlichen müssen zur Verantwortung gezogen werden.",
+   "ex_en": "Those responsible must be held accountable."
+  },
+  {
+   "de": "Gnade vor Recht ergehen lassen",
+   "en": "to temper justice with mercy, to let someone off",
+   "pos": "phrase",
+   "ex": "Weil es sein erster Verstoß war, ließ der Richter Gnade vor Recht ergehen.",
+   "ex_en": "Because it was his first offence, the judge let him off."
+  },
+  {
+   "de": "mit zweierlei Maß messen",
+   "en": "to apply double standards",
+   "pos": "phrase",
+   "ex": "Der Justiz wird vorgeworfen, bei Reichen und Armen mit zweierlei Maß zu messen.",
+   "ex_en": "The justice system is accused of applying double standards to rich and poor."
+  },
+  {
+   "de": "durch die Maschen (des Gesetzes) schlüpfen",
+   "en": "to slip through the loopholes (of the law)",
+   "pos": "phrase",
+   "ex": "Große Steuersünder schlüpfen oft durch die Maschen des Gesetzes.",
+   "ex_en": "Big tax evaders often slip through the loopholes of the law."
+  },
+  {
+   "de": "Wo kein Kläger, da kein Richter.",
+   "en": "No plaintiff, no judge (= if nobody complains, nothing happens)",
+   "pos": "phrase",
+   "ex": "Viele Verstöße bleiben folgenlos – wo kein Kläger, da kein Richter.",
+   "ex_en": "Many violations have no consequences – if nobody complains, nothing happens."
+  },
+  {
+   "de": "Im Zweifel für den Angeklagten.",
+   "en": "In case of doubt, for the accused (in dubio pro reo)",
+   "pos": "phrase",
+   "ex": "Das Gericht entschied nach dem Grundsatz: im Zweifel für den Angeklagten.",
+   "ex_en": "The court decided according to the principle: in case of doubt, for the accused."
+  },
+  {
+   "de": "jemandem das Handwerk legen",
+   "en": "to put a stop to someone's activities, to put someone out of business",
+   "pos": "phrase",
+   "ex": "Der Polizei gelang es, den Betrügern das Handwerk zu legen.",
+   "ex_en": "The police managed to put a stop to the fraudsters."
+  },
+  {
+   "de": "von etwas Gebrauch machen",
+   "en": "to make use of something (a right, an offer)",
+   "pos": "phrase",
+   "ex": "Nur wenige Kunden machen von ihrem Widerrufsrecht Gebrauch.",
+   "ex_en": "Only a few customers make use of their right of withdrawal."
+  },
+  {
+   "de": "etwas außergerichtlich beilegen",
+   "en": "to settle something out of court",
+   "pos": "phrase",
+   "ex": "Der Streit wurde schließlich außergerichtlich beigelegt.",
+   "ex_en": "The dispute was finally settled out of court."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "genitiv-praepositionen-c1",
+   "title": "Formelle Präpositionen (C1): gemäß, kraft, mangels, seitens, zwecks, ungeachtet",
+   "explain": "Formal German – laws, contracts, official notices, court rulings, quality journalism – uses a set of prepositions you'll rarely hear in conversation but meet constantly in writing. Most of them take the **genitive**, and each one compresses a whole clause into a phrase: *mangels Beweisen* = because there was no evidence.\n\n| preposition | meaning | example | everyday equivalent |\n|---|---|---|---|\n| *gemäß* (+ **Dativ**) | in accordance with | *gemäß dem Vertrag / dem Vertrag gemäß*; *gemäß § 15* | *laut, nach* |\n| *kraft* | by virtue of | *kraft seines Amtes, kraft Gesetzes* | *weil er … ist* |\n| *mangels* | for lack of | *mangels Beweisen, mangels eines Nachweises* | *weil … fehlt* |\n| *seitens* | on the part of | *seitens der Behörde* | *von* |\n| *zwecks* | for the purpose of | *zwecks Prüfung der Unterlagen* | *um … zu, zur* |\n| *ungeachtet* | notwithstanding | *ungeachtet der Kritik / der Kritik ungeachtet* | *trotz* |\n\nRelated genitive prepositions you should also recognise: *aufgrund, infolge, anlässlich, hinsichtlich, bezüglich, zugunsten, zulasten, unbeschadet*. And *zufolge* takes the dative and follows its noun: *dem Urteil zufolge*.\n\n**Case details that B2 learners get wrong**\n- **gemäß takes the dative** in standard German, before or after the noun: *gemäß der Verordnung* (dative feminine), *der Verordnung gemäß*. *gemäß des Vertrags* is common but counts as a mistake.\n- **No article, plural**: if the genitive isn't visible, switch to the dative – *mangels Beweisen*, *mangels Alternativen*. With an adjective or article the genitive shows: *mangels eindeutiger Beweise*.\n- **zwecks** and **mangels** often stand with a bare noun: *zwecks Prüfung*, *mangels Interesse*. They can't take a verb: *zwecks prüfen* is impossible.\n- **ungeachtet** can follow its noun; *ungeachtet dessen* means \"nevertheless\".\n\n**Examples**\n- ***Gemäß** Artikel 15 DSGVO haben Sie ein Recht auf Auskunft.* – Under Article 15 GDPR you have a right of access.\n- ***Zwecks** Klärung des Sachverhalts bitten wir um Rückruf.* – In order to clarify the matter, please call us back.\n- ***Ungeachtet** der Proteste trat das Gesetz in Kraft.* – Notwithstanding the protests, the law came into force.\n\n**Register.** These prepositions are the voice of authority: notices, contracts, rulings. In a formal letter (a complaint, an objection) one or two lend weight. *kraft* is almost exclusively legal. In educated speech, *mangels Alternativen* and *ungeachtet dessen* are fine; the rest sounds stiff.\n\n**Pitfalls**\n- English *according to* is usually *laut* or *nach* (source); *gemäß* means \"in compliance with\" (a rule).\n\n**Purpose in Nominalstil.** *um … zu* and *damit* compress into **zu** + noun in neutral writing and **zwecks** in official style: *Um den Sachverhalt zu klären, …* → ***Zur** Klärung des Sachverhalts …* / ***Zwecks** Klärung des Sachverhalts …*\n\n**Verbs and adjectives with a genitive object**\nLegal and formal German also keeps a small set of verbs and adjectives that take a genitive object. Learn them as chunks.\n\n| pattern | examples |\n|---|---|\n| verb + Gen. | *Der Vertrag **bedarf der** Schriftform. Sie **enthielt sich der** Stimme. Er **bediente sich eines** Tricks. Wir **gedenken der** Opfer.* |\n| jdn. (Akk.) + Gen. | *jdn. **eines** Diebstahls **beschuldigen / verdächtigen / überführen**; jdn. **des** Amtes **entheben**.* |\n| adjective + Gen. | *sich **des** Risikos **bewusst** sein; **des** Betrugs **schuldig** sein; **einer** Sache **sicher** sein.* |\n\n**Register.** Everyday speech replaces most of these: *brauchen* for *bedürfen*, *jdm. etwas vorwerfen* for *beschuldigen*. But *sich einer Sache bewusst sein* is common in any educated register.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "___ der massiven Kritik wurde das Gesetz verabschiedet.",
+     "answers": [
+      "Ungeachtet",
+      "Trotz"
+     ],
+     "en": "Notwithstanding the massive criticism, the law was passed."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Verfahren wurde ___ Beweisen eingestellt.",
+     "answers": [
+      "mangels"
+     ],
+     "en": "The proceedings were dropped for lack of evidence."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ der Behörde gab es bislang keine Stellungnahme.",
+     "answers": [
+      "Seitens"
+     ],
+     "en": "So far there has been no statement on the part of the authority."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ihre Daten werden ausschließlich ___ Abrechnung gespeichert.",
+     "answers": [
+      "zwecks",
+      "zur"
+     ],
+     "en": "Your data are stored solely for billing purposes."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Bundespräsident handelte ___ seines Amtes.",
+     "answers": [
+      "kraft"
+     ],
+     "en": "The Federal President acted by virtue of his office."
+    },
+    {
+     "type": "gap",
+     "prompt": "Gemäß ___ Vertrag müssen Sie drei Monate im Voraus kündigen.",
+     "answers": [
+      "dem"
+     ],
+     "en": "In accordance with the contract you must give three months' notice."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which is standard German?",
+     "options": [
+      "gemäß des Vertrags",
+      "gemäß dem Vertrag",
+      "gemäß den Vertrag"
+     ],
+     "answer": 1,
+     "explain": "Despite being taught with the genitive prepositions, *gemäß* takes the **dative** in standard German. *gemäß des …* is widespread but counts as an error."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which is correct?",
+     "options": [
+      "mangels Beweise",
+      "mangels Beweisen",
+      "mangels der Beweisen"
+     ],
+     "answer": 1,
+     "explain": "In the plural without article the genitive isn't visible, so you switch to the dative: *mangels Beweisen*. With an article: *mangels eindeutiger Beweise*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence fits an official letter?",
+     "options": [
+      "Zwecks Klärung des Sachverhalts bitten wir Sie um Rückruf.",
+      "Zwecks klären bitten wir Sie um Rückruf.",
+      "Damit wir das klären können, ruf mal zurück."
+     ],
+     "answer": 0,
+     "explain": "*zwecks* needs a noun (*Klärung*), not a verb. The third sentence is informal and uses *du*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'mangels': Weil es keine Beweise gab, wurde der Angeklagte freigesprochen.",
+     "answers": [
+      "Mangels Beweisen wurde der Angeklagte freigesprochen.",
+      "Der Angeklagte wurde mangels Beweisen freigesprochen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'ungeachtet': Obwohl die Datenschützer Bedenken hatten, wurde die App eingeführt.",
+     "answers": [
+      "Ungeachtet der Bedenken der Datenschützer wurde die App eingeführt.",
+      "Die App wurde ungeachtet der Bedenken der Datenschützer eingeführt.",
+      "Der Bedenken der Datenschützer ungeachtet wurde die App eingeführt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'zwecks': Um Ihre Identität zu prüfen, müssen Sie Ihren Ausweis vorlegen.",
+     "answers": [
+      "Zwecks Prüfung Ihrer Identität müssen Sie Ihren Ausweis vorlegen.",
+      "Zwecks Identitätsprüfung müssen Sie Ihren Ausweis vorlegen.",
+      "Sie müssen zwecks Prüfung Ihrer Identität Ihren Ausweis vorlegen.",
+      "Sie müssen zwecks Identitätsprüfung Ihren Ausweis vorlegen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'seitens' (passive): Die Verwaltung hat keine Fehler eingeräumt.",
+     "answers": [
+      "Seitens der Verwaltung wurden keine Fehler eingeräumt."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Gemäß",
+      "Artikel",
+      "15",
+      "DSGVO",
+      "haben",
+      "Sie",
+      "ein",
+      "Recht",
+      "auf",
+      "Auskunft",
+      "."
+     ],
+     "answers": [
+      "Gemäß Artikel 15 DSGVO haben Sie ein Recht auf Auskunft.",
+      "Sie haben gemäß Artikel 15 DSGVO ein Recht auf Auskunft."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "In accordance with the law, the data were deleted.",
+     "answers": [
+      "Gemäß dem Gesetz wurden die Daten gelöscht.",
+      "Dem Gesetz gemäß wurden die Daten gelöscht.",
+      "Die Daten wurden gemäß dem Gesetz gelöscht.",
+      "Die Daten wurden dem Gesetz gemäß gelöscht.",
+      "Gemäß den gesetzlichen Vorgaben wurden die Daten gelöscht.",
+      "Die Daten wurden gemäß den gesetzlichen Vorgaben gelöscht."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "For lack of alternatives, the tenants accepted the rent increase.",
+     "answers": [
+      "Mangels Alternativen akzeptierten die Mieter die Mieterhöhung.",
+      "Mangels Alternativen haben die Mieter die Mieterhöhung akzeptiert.",
+      "Die Mieter akzeptierten mangels Alternativen die Mieterhöhung.",
+      "Die Mieter haben mangels Alternativen die Mieterhöhung akzeptiert.",
+      "Mangels Alternativen stimmten die Mieter der Mieterhöhung zu.",
+      "Mangels Alternativen nahmen die Mieter die Mieterhöhung hin."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalstil (zur): Um den Sachverhalt zu klären, bitten wir um Rückruf.",
+     "answers": [
+      "Zur Klärung des Sachverhalts bitten wir um Rückruf.",
+      "Wir bitten zur Klärung des Sachverhalts um Rückruf."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Vertrag bedarf ___ Schriftform.",
+     "answers": [
+      "der"
+     ],
+     "en": "The contract must be in writing."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Angeklagte wurde ___ Diebstahls überführt.",
+     "answers": [
+      "des",
+      "eines"
+     ],
+     "en": "The defendant was convicted of theft."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er ist sich ___ durchaus bewusst.",
+     "options": [
+      "das Risiko",
+      "dem Risiko",
+      "des Risikos"
+     ],
+     "answer": 2,
+     "explain": "*sich einer Sache bewusst sein* takes the genitive."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use beschuldigen + genitive: Man wirft ihm Betrug vor.",
+     "answers": [
+      "Man beschuldigt ihn des Betrugs.",
+      "Man beschuldigt ihn des Betruges."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use mangels: Weil valide Daten fehlen, lässt sich der Schaden nicht quantifizieren.",
+     "answers": [
+      "Mangels valider Daten lässt sich der Schaden nicht quantifizieren."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ der Geschäftsführung wird die Vergütung nicht geändert.",
+     "answers": [
+      "Seitens"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use ungeachtet: Obwohl es Proteste gab, wurde die Windkraftanlage gebaut.",
+     "answers": [
+      "Ungeachtet der Proteste wurde die Windkraftanlage gebaut."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use zwecks: Um die Leistungsfähigkeit zu prüfen, wird ein Test durchgeführt.",
+     "answers": [
+      "Zwecks Prüfung der Leistungsfähigkeit wird ein Test durchgeführt."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Gemäß des Vertrags ist die Kündigung schriftlich einzureichen und vom Vermieter zu bestätigen.",
+     "answers": [
+      "Gemäß dem Vertrag ist die Kündigung schriftlich einzureichen und vom Vermieter zu bestätigen.",
+      "Dem Vertrag gemäß ist die Kündigung schriftlich einzureichen und vom Vermieter zu bestätigen.",
+      "Gemäß Vertrag ist die Kündigung schriftlich einzureichen und vom Vermieter zu bestätigen."
+     ],
+     "explain": "*gemäß* looks like the genitive prepositions around it, but it takes the **dative**: *gemäß dem Vertrag*. It can also follow its noun."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ (by virtue of) ihres Amtes ordnete die Richterin eine weitere Zeugenanhörung an. ___ (for lack of) Beweisen wurde das Verfahren gegen den Beklagten jedoch eingestellt. ___ (on the part of) der Staatsanwaltschaft wurden keine weiteren Schritte eingeleitet. ___ (for the purpose of) Klärung offener Fragen beantragte der Kläger Akteneinsicht. ___ (regardless of) dieses Ergebnisses hält er an seiner Darstellung fest. ___ (in accordance with) dem Urteil trägt die Staatskasse die Kosten.",
+     "answers": [
+      "Kraft | Mangels | Seitens | Zwecks | Ungeachtet | Gemäß",
+      "Kraft | Mangels | Vonseiten | Zwecks | Ungeachtet | Gemäß",
+      "Kraft | Mangels | Von Seiten | Zwecks | Ungeachtet | Gemäß",
+      "Kraft | Mangels | Seitens | Zwecks | Ungeachtet | Entsprechend",
+      "Kraft | Mangels | Vonseiten | Zwecks | Ungeachtet | Entsprechend",
+      "Kraft | Mangels | Von Seiten | Zwecks | Ungeachtet | Entsprechend"
+     ],
+     "en": "By virtue of her office, the judge ordered a further witness hearing. For lack of evidence, however, the proceedings against the defendant were dropped. On the part of the public prosecutor's office, no further steps were taken. In order to clarify open questions, the plaintiff applied to inspect the files. Regardless of this outcome, he stands by his account. In accordance with the judgment, the state treasury bears the costs."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of formal official German, write a notice from a public authority informing citizens about a data protection incident.",
+     "criteria": "Official, impersonal register. At least three prepositions from gemäß, kraft, mangels, seitens, zwecks, ungeachtet, with correct cases: gemäß with dative, the others with genitive, and dative plural where the genitive wouldn't show (mangels Beweisen). They must be used for the right meaning, not gemäß for 'according to a source'. 3-5 sentences.",
+     "model": "Gemäß der Datenschutz-Grundverordnung informieren wir Sie über einen Vorfall in unserem Meldesystem. Seitens der Behörde wurden unverzüglich alle erforderlichen Maßnahmen eingeleitet. Zwecks Klärung des Sachverhalts wurde ein externes Prüfunternehmen beauftragt. Ungeachtet dessen bitten wir Sie, Ihre Zugangsdaten umgehend zu ändern."
+    }
+   ]
+  },
+  {
+   "id": "funktionsverbgefuege-c1",
+   "title": "Funktionsverbgefüge (C1): in Kraft treten, zur Anwendung kommen, in Frage stellen",
+   "explain": "A **Funktionsverbgefüge** (FVG) combines a noun that carries the meaning with a \"light\" verb that has lost most of its own meaning: *in Kraft treten* (to come into force), *zur Anwendung kommen* (to be applied), *infrage stellen* (to call into question). FVGs are typical of formal, legal and administrative German. They're not just padding: they often express nuances a simple verb can't – a passive meaning, the start of a state, or causing something.\n\n| Funktionsverbgefüge | simple verb | nuance |\n|---|---|---|\n| *in Kraft treten* | (gültig werden) | start of a state |\n| *in Kraft / außer Kraft setzen* | – | someone causes it |\n| *zur Anwendung kommen* | angewendet werden | passive |\n| *zur Anwendung bringen* | anwenden | active |\n| *infrage / in Frage stellen* | bezweifeln | |\n| *infrage kommen* | möglich, geeignet sein | |\n| *zur Sprache bringen / kommen* | ansprechen / angesprochen werden | active / passive |\n| *Berücksichtigung finden* | berücksichtigt werden | passive |\n| *zum Abschluss bringen* | abschließen | |\n| *Anklage erheben (gegen)* | anklagen | |\n| *eine Entscheidung treffen / fällen* | entscheiden | |\n| *Kritik üben (an + Dat.)* | kritisieren | |\n| *in Anspruch nehmen* | nutzen, beanspruchen | |\n| *zur Verfügung stehen / stellen* | verfügbar sein / bereitstellen | state / active |\n\n**The system behind the verbs**\n- *kommen, finden, erfahren, gelangen* → **passive** meaning: *Die Regel kommt zur Anwendung* = *wird angewendet*.\n- *bringen, setzen, stellen* → **active, causative**: someone makes it happen.\n- *treten, geraten, kommen* + *in* → **beginning** of a state: *in Kraft treten, in Verruf geraten, in Gang kommen*.\n- *stehen, sein, bleiben* → **state**: *zur Verfügung stehen, in Kraft sein*.\n\n**Step by step**\n1. Learn the noun with its verb and preposition as one chunk: *zur Anwendung kommen*.\n2. Conjugate the verb; the prepositional part behaves like a separable prefix and goes to the end: *Das Gesetz **tritt** am 1. Januar **in Kraft**.* In a subordinate clause: *…, dass das Gesetz am 1. Januar in Kraft **tritt**.*\n3. Negate with *nicht* before the prepositional phrase (*Die Regel kommt **nicht** zur Anwendung*), but with *kein* when the noun has no preposition (*Er hat **keine** Entscheidung getroffen*).\n\n**Examples**\n- *Das Gesetz **ist** bereits 2018 **in Kraft getreten**.* – The law came into force back in 2018.\n- *In diesem Fall **kommt** das Jugendstrafrecht **zur Anwendung**.* – In this case juvenile criminal law applies.\n- *Die Anwältin **stellte** die Glaubwürdigkeit des Zeugen **infrage**.* – The lawyer called the witness's credibility into question.\n- *Ihre Einwände **werden** selbstverständlich **Berücksichtigung finden**.* – Your objections will of course be taken into account.\n\n**Spelling.** *infrage* (Duden's recommendation) and *in Frage* are both correct, as are *zugrunde / zu Grunde*.\n\n**Register.** FVGs are a hallmark of the *Nominalstil* in legal and official texts, and you need them to read those texts. In your own writing, use them where they add precision (*in Kraft treten* has no good simple equivalent), but avoid officialese chains like *Die Durchführung der Prüfung erfolgt durch die Behörde* – write *Die Behörde prüft*.\n\n**Pitfalls**\n- Don't translate English collocations: *make a decision* = *eine Entscheidung **treffen*** (not *machen*); *take into account* = *berücksichtigen* / *in Betracht ziehen*; *raise charges* = *Anklage **erheben***.\n- Active vs passive verb: *Das Thema **kam** zur Sprache* but *Sie **brachte** das Thema zur Sprache*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Die neue Verordnung ___ am 1. Januar in Kraft.",
+     "answers": [
+      "tritt"
+     ],
+     "en": "The new regulation comes into force on 1 January."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Regierung hat das Gesetz vorübergehend außer Kraft ___.",
+     "answers": [
+      "gesetzt"
+     ],
+     "en": "The government has temporarily suspended the law."
+    },
+    {
+     "type": "gap",
+     "prompt": "In diesem Fall ___ das Jugendstrafrecht zur Anwendung.",
+     "answers": [
+      "kommt"
+     ],
+     "en": "In this case juvenile criminal law is applied."
+    },
+    {
+     "type": "gap",
+     "prompt": "Niemand ___ die Unabhängigkeit der Richter ernsthaft infrage.",
+     "answers": [
+      "stellt"
+     ],
+     "en": "Nobody seriously questions the independence of the judges."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Staatsanwaltschaft hat Anklage wegen Betrugs ___.",
+     "answers": [
+      "erhoben"
+     ],
+     "en": "The public prosecutor's office has brought charges of fraud."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Gericht muss bis Ende Mai eine Entscheidung ___.",
+     "answers": [
+      "treffen",
+      "fällen"
+     ],
+     "en": "The court must reach a decision by the end of May."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ihre Einwände werden bei der Prüfung selbstverständlich Berücksichtigung ___.",
+     "answers": [
+      "finden"
+     ],
+     "en": "Your objections will of course be taken into account in the review."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Bürgerinitiative übte scharfe Kritik ___ dem Urteil.",
+     "options": [
+      "an",
+      "über",
+      "gegen"
+     ],
+     "answer": 0,
+     "explain": "*Kritik üben an + Dat.* is a fixed collocation (as in *kritisieren*: *Kritik an etwas*)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das Thema wurde in der Sitzung leider nicht zur Sprache ___.",
+     "options": [
+      "gebracht",
+      "gekommen",
+      "genommen"
+     ],
+     "answer": 0,
+     "explain": "*etwas zur Sprache bringen* (active) → passive *wurde zur Sprache gebracht*. The alternative without a passive is *Das Thema kam nicht zur Sprache*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Für diese Stelle ___ nur Volljuristinnen und Volljuristen infrage.",
+     "options": [
+      "kommen",
+      "stellen",
+      "stehen"
+     ],
+     "answer": 0,
+     "explain": "*infrage kommen* = to be eligible, to be an option. *infrage stellen* = to call into question."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'zur Anwendung kommen': Das neue Verfahren wird erst ab 2027 angewendet.",
+     "answers": [
+      "Das neue Verfahren kommt erst ab 2027 zur Anwendung.",
+      "Erst ab 2027 kommt das neue Verfahren zur Anwendung."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'infrage stellen': Die Anwältin bezweifelt die Glaubwürdigkeit des Zeugen.",
+     "answers": [
+      "Die Anwältin stellt die Glaubwürdigkeit des Zeugen infrage.",
+      "Die Anwältin stellt die Glaubwürdigkeit des Zeugen in Frage."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace the Funktionsverbgefüge with a simple verb: Die Kommission hat die Prüfung zum Abschluss gebracht.",
+     "answers": [
+      "Die Kommission hat die Prüfung abgeschlossen.",
+      "Die Kommission hat die Prüfung beendet."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Die",
+      "Verordnung",
+      "ist",
+      "gestern",
+      "außer",
+      "Kraft",
+      "gesetzt",
+      "worden",
+      "."
+     ],
+     "answers": [
+      "Die Verordnung ist gestern außer Kraft gesetzt worden.",
+      "Gestern ist die Verordnung außer Kraft gesetzt worden."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The new data protection rules will come into force next year.",
+     "answers": [
+      "Die neuen Datenschutzregeln treten nächstes Jahr in Kraft.",
+      "Die neuen Datenschutzregeln treten im nächsten Jahr in Kraft.",
+      "Die neuen Datenschutzregeln treten kommendes Jahr in Kraft.",
+      "Die neuen Datenschutzregeln treten im kommenden Jahr in Kraft.",
+      "Die neuen Datenschutzbestimmungen treten nächstes Jahr in Kraft.",
+      "Die neuen Datenschutzbestimmungen treten im nächsten Jahr in Kraft.",
+      "Die neuen Datenschutzbestimmungen treten kommendes Jahr in Kraft.",
+      "Die neuen Datenschutzbestimmungen treten im kommenden Jahr in Kraft.",
+      "Die neuen Datenschutzvorschriften treten nächstes Jahr in Kraft.",
+      "Die neuen Datenschutzvorschriften treten im nächsten Jahr in Kraft.",
+      "Die neuen Datenschutzvorschriften treten kommendes Jahr in Kraft.",
+      "Die neuen Datenschutzvorschriften treten im kommenden Jahr in Kraft.",
+      "Die neuen Datenschutzregelungen treten nächstes Jahr in Kraft.",
+      "Die neuen Datenschutzregelungen treten im nächsten Jahr in Kraft.",
+      "Die neuen Datenschutzregelungen treten kommendes Jahr in Kraft.",
+      "Die neuen Datenschutzregelungen treten im kommenden Jahr in Kraft.",
+      "Nächstes Jahr treten die neuen Datenschutzregeln in Kraft.",
+      "Im nächsten Jahr treten die neuen Datenschutzregeln in Kraft.",
+      "Kommendes Jahr treten die neuen Datenschutzregeln in Kraft.",
+      "Im kommenden Jahr treten die neuen Datenschutzregeln in Kraft.",
+      "Nächstes Jahr treten die neuen Datenschutzbestimmungen in Kraft.",
+      "Im nächsten Jahr treten die neuen Datenschutzbestimmungen in Kraft.",
+      "Kommendes Jahr treten die neuen Datenschutzbestimmungen in Kraft.",
+      "Im kommenden Jahr treten die neuen Datenschutzbestimmungen in Kraft.",
+      "Nächstes Jahr treten die neuen Datenschutzvorschriften in Kraft.",
+      "Im nächsten Jahr treten die neuen Datenschutzvorschriften in Kraft.",
+      "Kommendes Jahr treten die neuen Datenschutzvorschriften in Kraft.",
+      "Im kommenden Jahr treten die neuen Datenschutzvorschriften in Kraft.",
+      "Nächstes Jahr treten die neuen Datenschutzregelungen in Kraft.",
+      "Im nächsten Jahr treten die neuen Datenschutzregelungen in Kraft.",
+      "Kommendes Jahr treten die neuen Datenschutzregelungen in Kraft.",
+      "Im kommenden Jahr treten die neuen Datenschutzregelungen in Kraft.",
+      "Die neuen Datenschutzregeln werden nächstes Jahr in Kraft treten.",
+      "Die neuen Datenschutzregeln werden im nächsten Jahr in Kraft treten.",
+      "Die neuen Datenschutzregeln werden kommendes Jahr in Kraft treten.",
+      "Die neuen Datenschutzregeln werden im kommenden Jahr in Kraft treten.",
+      "Die neuen Datenschutzbestimmungen werden nächstes Jahr in Kraft treten.",
+      "Die neuen Datenschutzbestimmungen werden im nächsten Jahr in Kraft treten.",
+      "Die neuen Datenschutzbestimmungen werden kommendes Jahr in Kraft treten.",
+      "Die neuen Datenschutzbestimmungen werden im kommenden Jahr in Kraft treten.",
+      "Die neuen Datenschutzvorschriften werden nächstes Jahr in Kraft treten.",
+      "Die neuen Datenschutzvorschriften werden im nächsten Jahr in Kraft treten.",
+      "Die neuen Datenschutzvorschriften werden kommendes Jahr in Kraft treten.",
+      "Die neuen Datenschutzvorschriften werden im kommenden Jahr in Kraft treten.",
+      "Die neuen Datenschutzregelungen werden nächstes Jahr in Kraft treten.",
+      "Die neuen Datenschutzregelungen werden im nächsten Jahr in Kraft treten.",
+      "Die neuen Datenschutzregelungen werden kommendes Jahr in Kraft treten.",
+      "Die neuen Datenschutzregelungen werden im kommenden Jahr in Kraft treten."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The lawyer called the judge's impartiality into question.",
+     "answers": [
+      "Der Anwalt stellte die Unparteilichkeit des Richters infrage.",
+      "Der Anwalt stellte die Unparteilichkeit des Richters in Frage.",
+      "Der Anwalt stellte die Unparteilichkeit der Richterin infrage.",
+      "Der Anwalt stellte die Unparteilichkeit der Richterin in Frage.",
+      "Die Anwältin stellte die Unparteilichkeit des Richters infrage.",
+      "Die Anwältin stellte die Unparteilichkeit des Richters in Frage.",
+      "Die Anwältin stellte die Unparteilichkeit der Richterin infrage.",
+      "Die Anwältin stellte die Unparteilichkeit der Richterin in Frage.",
+      "Der Anwalt hat die Unparteilichkeit des Richters infrage gestellt.",
+      "Der Anwalt hat die Unparteilichkeit des Richters in Frage gestellt.",
+      "Der Anwalt hat die Unparteilichkeit der Richterin infrage gestellt.",
+      "Der Anwalt hat die Unparteilichkeit der Richterin in Frage gestellt.",
+      "Die Anwältin hat die Unparteilichkeit des Richters infrage gestellt.",
+      "Die Anwältin hat die Unparteilichkeit des Richters in Frage gestellt.",
+      "Die Anwältin hat die Unparteilichkeit der Richterin infrage gestellt.",
+      "Die Anwältin hat die Unparteilichkeit der Richterin in Frage gestellt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Gesetz zum Schutz der Artenvielfalt tritt im Mai in ___.",
+     "answers": [
+      "Kraft"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Anerkennung des Abschlusses wird noch in ___ gestellt.",
+     "answers": [
+      "Frage"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace the Funktionsverbgefüge with a simple verb: Die Richterin hat das Erbe der Familie zur Sprache gebracht.",
+     "answers": [
+      "Die Richterin hat das Erbe der Familie angesprochen."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Das Gericht hat gestern eine Entscheidung gemacht, die zum 1. Januar in Kraft treten wird.",
+     "answers": [
+      "Das Gericht hat gestern eine Entscheidung getroffen, die zum 1. Januar in Kraft treten wird."
+     ],
+     "explain": "English *make a decision* tempts learners, but the fixed pairing is *eine Entscheidung **treffen***. In a Funktionsverbgefüge you learn the noun and the verb together."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das neue Gesetz ___ am 1. Juli in Kraft. Zuvor hatte die Opposition seine Verfassungsmäßigkeit infrage ___. Das Thema ___ auch im Bundestag mehrfach zur Sprache. Die Regelung ___ künftig bei allen Neuverträgen zur Anwendung. Wer dagegen verstößt, wird zur Verantwortung ___.",
+     "answers": [
+      "tritt | gestellt | kam | kommt | gezogen",
+      "trat | gestellt | kam | kommt | gezogen"
+     ],
+     "en": "The new law comes into force on 1 July. Before that, the opposition had questioned its constitutionality. The subject was also raised several times in the Bundestag. In future the rule will apply to all new contracts. Anyone who violates it will be held accountable."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of formal German, write a ministry's press release about a new consumer protection law.",
+     "criteria": "Formal press-release register. At least three correct Funktionsverbgefüge such as in Kraft treten, zur Anwendung kommen, infrage stellen, Stellung nehmen, eine Entscheidung treffen, zur Verfügung stehen, in Betracht ziehen, with the right light verb and preposition. No machen with these nouns, and not so many that the text becomes unreadable. 3-5 sentences.",
+     "model": "Das neue Verbraucherschutzgesetz tritt am 1. März in Kraft. Es kommt bei allen ab diesem Datum geschlossenen Verträgen zur Anwendung. Die Ministerin nahm heute in Berlin dazu Stellung und wies die Kritik der Branchenverbände zurück. Für Rückfragen steht Ihnen unsere Pressestelle jederzeit zur Verfügung."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "„Recht haben und Recht bekommen sind zweierlei“",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Interviewer",
+    "de": "Frau Dr. Weiß, Sie sind seit fast zwanzig Jahren Richterin am Amtsgericht. Viele Menschen sagen, Recht haben und Recht bekommen seien zweierlei. Stimmt das?",
+    "en": "Dr Weiß, you've been a judge at the local court for almost twenty years. Many people say that being right and winning your case are two different things. Is that true?"
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Leider ist da etwas dran. Ein Gericht kann nur über das entscheiden, was sich beweisen lässt.",
+    "en": "Unfortunately there's something to it. A court can only decide on what can be proved."
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Wer zwar im Recht ist, aber mangels Belegen nichts nachweisen kann, verliert unter Umständen den Prozess. Das empfinden die Betroffenen verständlicherweise als ungerecht.",
+    "en": "Someone who is in the right but can't prove anything for lack of evidence may lose the case. Understandably, the people affected feel this is unjust."
+   },
+   {
+    "who": "Interviewer",
+    "de": "Steht das nicht im Widerspruch zum Anspruch des Rechtsstaats?",
+    "en": "Doesn't that contradict what the rule of law claims to be?"
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Im Gegenteil, es ist gerade eines seiner Merkmale. Ein Gericht, das nach Gefühl urteilt, öffnet der Willkür Tür und Tor.",
+    "en": "On the contrary, it's precisely one of its features. A court that judges by gut feeling opens the door wide to arbitrariness."
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Denken Sie an die Unschuldsvermutung: Im Zweifel für den Angeklagten. Lieber lässt man einen Schuldigen laufen, als einen Unschuldigen zu verurteilen. Dieser Grundsatz steht nicht zur Disposition, ungeachtet aller Empörung in den sozialen Medien.",
+    "en": "Think of the presumption of innocence: in case of doubt, for the accused. Better to let a guilty person go than convict an innocent one. That principle is not up for negotiation, regardless of all the outrage on social media."
+   },
+   {
+    "who": "Interviewer",
+    "de": "Gerade dort wird Gerichten oft vorgeworfen, zu milde zu urteilen.",
+    "en": "It's there in particular that courts are often accused of being too lenient."
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Das höre ich häufig. Meist wird aber nur die Schlagzeile zur Kenntnis genommen, nicht die Begründung.",
+    "en": "I hear that a lot. But usually only the headline is taken note of, not the reasoning."
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Bei der Strafzumessung finden viele Faktoren Berücksichtigung: Vorstrafen, ein Geständnis, die Lebensumstände des Täters. Wer das pauschal als Kuscheljustiz abtut, stellt im Grunde das Prinzip der Verhältnismäßigkeit infrage.",
+    "en": "Many factors are taken into account in sentencing: previous convictions, a confession, the offender's circumstances. Anyone who dismisses that wholesale as soft justice is basically calling the principle of proportionality into question."
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Viele Urteile, die seinerzeit als vertretbar galten, würde man heute anders begründen.",
+    "en": "Many judgements that were considered defensible at the time would be reasoned differently today."
+   },
+   {
+    "who": "Interviewer",
+    "de": "Im Alltag haben die meisten Menschen weniger mit Strafrecht zu tun als mit Mietrecht, Arbeitsrecht oder Datenschutz. Was raten Sie ihnen?",
+    "en": "In everyday life most people have less to do with criminal law than with tenancy law, employment law or data protection. What do you advise them?"
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Erstens: Fristen ernst nehmen. Gegen einen Bescheid kann man meist nur innerhalb eines Monats Widerspruch einlegen; danach wird er bestandskräftig.",
+    "en": "First: take deadlines seriously. You can usually only object to an official decision within one month; after that it becomes final."
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Zweitens: alles schriftlich festhalten. Und drittens: Rechte, die man hat, auch in Anspruch nehmen.",
+    "en": "Second: put everything in writing. And third: actually make use of the rights you have."
+   },
+   {
+    "who": "Interviewer",
+    "de": "Zum Beispiel?",
+    "en": "For example?"
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Nehmen Sie den Datenschutz. Gemäß der Datenschutz-Grundverordnung kann jeder von einem Unternehmen Auskunft darüber verlangen, welche Daten es über ihn gespeichert hat – kostenlos und in der Regel innerhalb eines Monats.",
+    "en": "Take data protection. Under the General Data Protection Regulation anyone can demand that a company tell them what data it has stored about them – free of charge and usually within a month."
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Erstaunlich wenige Menschen machen davon Gebrauch.",
+    "en": "Surprisingly few people make use of that."
+   },
+   {
+    "who": "Interviewer",
+    "de": "Woran liegt das?",
+    "en": "Why is that?"
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Viele scheuen den Aufwand oder fürchten die Kosten eines Rechtsstreits. Das ist nachvollziehbar, aber oft unbegründet.",
+    "en": "Many shy away from the effort or fear the costs of a legal dispute. That's understandable, but often unfounded."
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Wer sich keinen Anwalt leisten kann, hat unter bestimmten Voraussetzungen Anspruch auf Beratungs- oder Prozesskostenhilfe. Und viele Streitigkeiten lassen sich außergerichtlich beilegen, etwa vor einer Schlichtungsstelle.",
+    "en": "Anyone who can't afford a lawyer is, under certain conditions, entitled to legal advice or legal aid. And many disputes can be settled out of court, for example before an arbitration board."
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Die Hoffnung, ein Gericht werde das schon richten, ist allerdings trügerisch. Wer seine Ansprüche nicht belegen kann, verfehlt oft sein Ziel.",
+    "en": "The hope that a court will sort things out is deceptive, though. Anyone who can't substantiate their claims often misses their goal."
+   },
+   {
+    "who": "Interviewer",
+    "de": "Apropos Datenschutz: Manche halten die Regeln inzwischen für überzogen. Zu Recht?",
+    "en": "Speaking of data protection: some people now consider the rules excessive. Are they right?"
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Manche Vorschriften sind tatsächlich kompliziert formuliert, und nicht jede Auslegung ist glücklich. Man sollte aber nicht vergessen, wozu sie dienen: Wer über die Daten eines Menschen verfügt, hat Macht über ihn.",
+    "en": "Some provisions are indeed complicated, and not every interpretation is a happy one. But we shouldn't forget what they're for: whoever controls a person's data has power over them."
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Dass diese Macht kontrolliert wird, ist kein bürokratischer Selbstzweck, sondern Ausdruck desselben Gedankens, der auch der Gewaltenteilung zugrunde liegt.",
+    "en": "The fact that this power is controlled is not bureaucracy for its own sake but an expression of the same idea that underlies the separation of powers."
+   },
+   {
+    "who": "Interviewer",
+    "de": "Sie klingen, als wünschten Sie sich mehr Menschen vor Gericht.",
+    "en": "You sound as if you'd like to see more people in court."
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Nicht unbedingt vor Gericht. Aber ich wünsche mir, dass Menschen ihre Rechte kennen. Es gibt den alten Satz: Wo kein Kläger, da kein Richter.",
+    "en": "Not necessarily in court. But I'd like people to know their rights. There's the old saying: no plaintiff, no judge."
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Ein Rechtsstaat lebt davon, dass Menschen ihn in Anspruch nehmen. Sonst schlüpfen ausgerechnet diejenigen durch die Maschen, die am meisten Macht haben.",
+    "en": "A state under the rule of law depends on people using it. Otherwise it's precisely those with the most power who slip through the net."
+   },
+   {
+    "who": "Interviewer",
+    "de": "Zum Schluss: Was ist für Sie Gerechtigkeit?",
+    "en": "Finally: what is justice for you?"
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Eine Frage, an der sich Philosophen seit über zweitausend Jahren abarbeiten! Ich bin bescheidener.",
+    "en": "A question philosophers have been wrestling with for over two thousand years! I'm more modest."
+   },
+   {
+    "who": "Johanna Weiß",
+    "de": "Gerecht ist ein Verfahren für mich dann, wenn jemand den Saal verlässt und sagt: Ich habe zwar verloren, aber man hat mir zugehört, und ich verstehe, warum. Das gelingt nicht immer. Aber das ist der Maßstab, an dem ich mich messen lasse.",
+    "en": "For me a trial is fair when someone leaves the courtroom and says: I lost, admittedly, but I was listened to and I understand why. That doesn't always work. But it's the standard by which I let myself be measured."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum kann man laut Johanna Weiß im Recht sein und trotzdem verlieren?",
+    "options": [
+     "weil Richter oft befangen sind",
+     "weil man seine Ansprüche nicht beweisen kann",
+     "weil Prozesse zu teuer sind"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie bewertet sie den Grundsatz „Im Zweifel für den Angeklagten“?",
+    "options": [
+     "als unverzichtbares Merkmal des Rechtsstaats",
+     "als veraltet und reformbedürftig",
+     "als Ursache für zu milde Urteile"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was kritisiert sie an der Empörung über angeblich milde Urteile?",
+    "options": [
+     "Die Medien berichten zu selten über Prozesse.",
+     "Die Kritiker kennen meist nur die Schlagzeile, nicht die Begründung.",
+     "Die Richter erklären ihre Urteile zu kompliziert."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Gegen einen Bescheid kann man meist nur innerhalb eines ___ Widerspruch einlegen.",
+    "answers": [
+     "Monats"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Was sagt sie über das Auskunftsrecht nach der DSGVO?",
+    "options": [
+     "Es kostet eine Bearbeitungsgebühr.",
+     "Es gilt nur gegenüber Behörden.",
+     "Es wird erstaunlich selten genutzt."
+    ],
+    "answer": 2
+   },
+   {
+    "type": "choice",
+    "prompt": "Wann ist ein Verfahren für Johanna Weiß gerecht?",
+    "options": [
+     "wenn der Schwächere gewinnt",
+     "wenn sich die Beteiligten gehört fühlen und das Urteil nachvollziehen können",
+     "wenn es schnell und ohne Anwalt abläuft"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Seminardiskussion: Gesichtserkennung im öffentlichen Raum",
+  "setting_en": "A law seminar at a German university. The question for discussion: 'Should the police be allowed to use automated facial recognition at train stations and other public places?' Claude, the seminar leader, argues for a limited use under strict conditions; you take a critical position from the perspective of civil liberties and data protection. Discuss for about 10 minutes, refer to legal principles (proportionality, the right to informational self-determination, the presumption of innocence) and try to agree on criteria.",
+  "role": "Dr. Lena Hartwig, 39, assistant professor (Juniorprofessorin) of public law. Brilliant, quick, enjoys debate; uses 'Sie' with students. Speaks at full native academic complexity: Funktionsverbgefüge, genitive prepositions, Konjunktiv, legal terms (Verhältnismäßigkeit, Grundrechtseingriff, informationelle Selbstbestimmung). Deliberately argues the security side: serious crimes, missing children, the Berlin Südkreuz pilot project; mentions that the EU AI Act largely prohibits real-time biometric identification in public spaces but allows narrow exceptions. Presses the learner to distinguish between principled and practical objections, to define criteria and to respond to concrete cases. Concedes strong points graciously. Does not simplify her German unless explicitly asked.",
+  "goals": [
+   "State your position on facial recognition in public places",
+   "Justify it with a legal principle (Verhältnismäßigkeit, informationelle Selbstbestimmung)",
+   "Respond to one of her concrete cases (Fahndung, vermisste Kinder)",
+   "Separate an objection of principle from a practical one",
+   "Concede a point within limits (allerdings nur insofern, als …)",
+   "Ask under what conditions she would allow it (Unter welchen Voraussetzungen …?)",
+   "Name a condition you could accept (allenfalls …, sofern …)",
+   "Sum up what stays disputed (strittig)"
+  ],
+  "opener": "Schön, fangen wir an. Ich mache es Ihnen heute bewusst nicht leicht und vertrete die These, dass eine automatisierte Gesichtserkennung an Bahnhöfen unter strengen Voraussetzungen nicht nur zulässig, sondern geboten sein kann – etwa zwecks Fahndung nach Terrorverdächtigen oder vermissten Kindern. Wer das pauschal ablehnt, muss sich die Frage gefallen lassen, wie er den Angehörigen der Opfer erklärt, dass man eine verfügbare Technik bewusst nicht zur Anwendung gebracht hat. Sie sehen das, wie ich vermute, anders?",
+  "useful": [
+   "Ich stelle nicht infrage, dass …, halte aber den Eingriff für unverhältnismäßig.",
+   "Hier ist zu unterscheiden zwischen einem grundsätzlichen und einem praktischen Einwand.",
+   "Ungeachtet der technischen Fortschritte bleibt das Problem, dass …",
+   "Das Recht auf informationelle Selbstbestimmung gewährleistet, dass …",
+   "Da muss ich Ihnen recht geben, allerdings nur insofern, als …",
+   "Unter welchen Voraussetzungen käme eine solche Maßnahme für Sie infrage?",
+   "Ich könnte mir allenfalls vorstellen, dass …, sofern …",
+   "Halten wir fest: Einig sind wir uns darin, dass …; strittig bleibt …"
+  ],
+  "lines": [
+   {
+    "de": "Ich stelle nicht infrage, dass Sicherheit wichtig ist, halte aber den Eingriff für unverhältnismäßig.",
+    "en": "I don't dispute that security matters, but I consider the interference disproportionate.",
+    "frame": "Ich stelle nicht infrage, dass …, halte aber den Eingriff für unverhältnismäßig."
+   },
+   {
+    "de": "Hier ist zu unterscheiden zwischen einem grundsätzlichen und einem praktischen Einwand.",
+    "en": "Here we have to distinguish between an objection of principle and a practical one."
+   },
+   {
+    "de": "Ungeachtet der technischen Fortschritte bleibt das Problem, dass Unschuldige fälschlich erkannt werden.",
+    "en": "Regardless of technical progress, the problem remains that innocent people are wrongly identified.",
+    "frame": "Ungeachtet der technischen Fortschritte bleibt das Problem, dass …"
+   },
+   {
+    "de": "Das Recht auf informationelle Selbstbestimmung gewährleistet, dass jeder selbst über seine Daten entscheidet.",
+    "en": "The right to informational self-determination guarantees that everyone decides about their own data."
+   },
+   {
+    "de": "Da muss ich Ihnen recht geben, allerdings nur insofern, als es um schwerste Straftaten geht.",
+    "en": "I have to grant you that, but only insofar as the most serious crimes are concerned.",
+    "frame": "Da muss ich Ihnen recht geben, allerdings nur insofern, als …"
+   },
+   {
+    "de": "Unter welchen Voraussetzungen käme eine solche Maßnahme für Sie infrage?",
+    "en": "Under what conditions would you consider such a measure?"
+   },
+   {
+    "de": "Ich könnte mir allenfalls vorstellen, dass die Technik eingesetzt wird, sofern ein Richter zugestimmt hat.",
+    "en": "At most, I could imagine the technology being used provided a judge has approved it.",
+    "frame": "Ich könnte mir allenfalls vorstellen, dass …, sofern …"
+   },
+   {
+    "de": "Halten wir fest: Einig sind wir uns darin, dass es klare Grenzen braucht; strittig bleibt der Einsatz in Echtzeit.",
+    "en": "Let's record this: we agree that clear limits are needed; what remains disputed is real-time use."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You once ordered something from an online shop. Since then you've been receiving advertising calls from another company that says it got your data from the shop. You never consented to this. Write a formal letter (e-mail) to the shop's data protection officer.",
+  "task_de": "Sie haben vor einiger Zeit einmal bei einem Onlineshop bestellt. Seitdem erhalten Sie Werbeanrufe einer anderen Firma, die angibt, Ihre Daten von diesem Shop erhalten zu haben. Eingewilligt haben Sie in eine Weitergabe nie. Schreiben Sie eine formelle E-Mail an die Datenschutzbeauftragte bzw. den Datenschutzbeauftragten des Shops (mindestens 220 Wörter).",
+  "points": [
+   "Schildern Sie den Sachverhalt sachlich und mit den nötigen Angaben (Kundennummer, Zeitraum).",
+   "Verlangen Sie Auskunft darüber, welche Daten gespeichert und an wen sie weitergegeben wurden.",
+   "Fordern Sie die Löschung Ihrer Daten und widersprechen Sie jeder weiteren Nutzung zu Werbezwecken.",
+   "Setzen Sie eine angemessene Frist.",
+   "Kündigen Sie an, welche Schritte Sie andernfalls einleiten werden."
+  ],
+  "min_words": 220
+ },
+ "real": [
+  {
+   "title": "Das Recht auf informationelle Selbstbestimmung",
+   "source": "bpb, Persönlichkeitsrechte",
+   "kind": "article",
+   "url": "https://www.bpb.de/themen/recht-justiz/persoenlichkeitsrechte/244837/das-recht-auf-informationelle-selbstbestimmung/",
+   "minutes": 8,
+   "task": "Read how the Constitutional Court developed this right in 1983. Note every Funktionsverbgefüge and formal preposition you find, and use the term in this unit's seminar discussion."
+  },
+  {
+   "title": "Vor 30 Jahren: Protest gegen Volkszählung",
+   "source": "bpb, Hintergrund aktuell",
+   "kind": "article",
+   "url": "https://www.bpb.de/kurz-knapp/hintergrund-aktuell/248750/vor-30-jahren-protest-gegen-volkszaehlung/",
+   "minutes": 10,
+   "task": "Read about the protest behind the census ruling, and summarise it in four sentences with at least two formal prepositions (aufgrund, seitens, ungeachtet, infolge) and one Funktionsverbgefüge (in Kraft treten, infrage stellen)."
+  }
+ ]
+}

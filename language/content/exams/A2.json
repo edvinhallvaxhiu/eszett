@@ -1,0 +1,624 @@
+{
+  "level": "A2",
+  "guide": "## Goethe-Zertifikat A2\n\nThe exam has four parts, roughly two hours in all. These details are from memory, so check Goethe's current handbook for exact timings.\n\n- **Lesen (about 30 min):** a newspaper article, a notice board, an email, adverts. Read the questions first, then scan for the matching details, and watch for words like *nicht* and *erst* that flip a meaning.\n- **Hören (about 30 min):** announcements, conversations, phone messages. Before each recording, predict the kind of answer you need; if you miss one, move on at once.\n- **Schreiben (about 30 min):** a short text message and a more formal email. Tick off each required point, and use *weil* and *dann* to link your sentences.\n- **Sprechen (about 15 min, in pairs):** questions about yourself, a short talk about your life, and planning something together. Practise suggesting and reacting: *Wie wäre es um drei? Das passt mir gut.*\n\nHere, the Prüfung page has five parts. **Written** is 40 typed questions from the whole level (75% passes). **Lesen** and **Hören** are timed sets in the exam's formats (60% passes), with two plays per Hören task. **Sprechen** puts Claude in the examiner's and partner's seats. **Schreiben** scores you on the exam's criteria.\n\nStart with Written to find your gaps, then take the timed sets. Do Sprechen out loud, in full sentences, and don't read from notes.",
+  "sets": [
+    {
+      "id": "a2-lesen-1",
+      "part": "lesen",
+      "title": "Lesen 1",
+      "minutes": 30,
+      "tasks": [
+        {
+          "title": "Teil 1: Zeitungsartikel",
+          "instructions": "Lesen Sie den Artikel aus der Zeitung. Welche Antwort ist richtig? Wählen Sie a, b oder c.",
+          "text": "## Kaffee, Kuchen und Hausaufgaben\n\nSeit einem Jahr gibt es in der Bahnhofstraße in Kassel ein besonderes Café. Im „Café Miteinander“ arbeiten 25 Menschen aus dem Stadtteil, die meisten sind über 60 Jahre alt. Sie bekommen für ihre Arbeit kein Geld. Die Idee hatte Renate Hartmann, 67. Sie war früher Lehrerin. „Als ich in Rente gegangen bin, war mir oft langweilig“, erzählt sie. „Ich wollte etwas Nützliches machen und neue Leute kennenlernen.“\n\nAm Nachmittag kommen auch viele Schulkinder ins Café. Die Senioren helfen ihnen dann bei den Hausaufgaben, besonders in Mathe und Deutsch. Die Hilfe kostet nichts, nur den Kakao müssen die Kinder bezahlen. Dafür erklären die Kinder den Älteren manchmal, wie ihr Smartphone funktioniert.\n\nDas Café ist von Dienstag bis Samstag geöffnet. Im Herbst möchte Frau Hartmann dort auch einen Kochkurs anbieten. Wer mitmachen möchte, kann einfach im Café fragen.",
+          "questions": [
+            {
+              "prompt": "Die Mitarbeiter im Café ...",
+              "options": ["arbeiten ohne Bezahlung.", "waren alle früher Lehrer.", "kommen aus ganz Deutschland."],
+              "answer": 0,
+              "explain": "The article says \"Sie bekommen für ihre Arbeit kein Geld.\" Only Frau Hartmann is named as a former teacher, and the staff come from the local area."
+            },
+            {
+              "prompt": "Frau Hartmann hatte die Idee für das Café, weil sie ...",
+              "options": ["Geld verdienen musste.", "in der Rente etwas Nützliches machen wollte.", "als Lehrerin keine neue Arbeit mehr gefunden hat."],
+              "answer": 1,
+              "explain": "She was often bored after retiring: \"Ich wollte etwas Nützliches machen und neue Leute kennenlernen.\""
+            },
+            {
+              "prompt": "Die Schulkinder ...",
+              "options": ["bezahlen jeden Tag für die Hilfe bei den Hausaufgaben.", "bekommen den Kakao kostenlos.", "bekommen kostenlos Hilfe bei den Hausaufgaben."],
+              "answer": 2,
+              "explain": "\"Die Hilfe kostet nichts, nur den Kakao müssen die Kinder bezahlen.\""
+            },
+            {
+              "prompt": "Was soll es im Herbst geben?",
+              "options": ["Ein zweites Café", "Einen Kochkurs", "Neue Öffnungszeiten"],
+              "answer": 1,
+              "explain": "\"Im Herbst möchte Frau Hartmann dort auch einen Kochkurs anbieten.\""
+            }
+          ]
+        },
+        {
+          "title": "Teil 2: Im Kaufhaus",
+          "instructions": "Lesen Sie den Wegweiser. In welchen Stock gehen Sie? Wählen Sie a, b oder c.",
+          "text": "**Kaufhaus Lindner: Wegweiser**\n\n| Stock | Abteilungen |\n|---|---|\n| 4. Stock | Restaurant, Reisebüro, Kundenservice |\n| 3. Stock | Möbel, Betten, Lampen, Teppiche |\n| 2. Stock | Handys und Zubehör, Computer, Fernseher, Bücher |\n| 1. Stock | Damenmode, Herrenmode, Kindermode, Schuhe |\n| Erdgeschoss | Kosmetik und Parfüm, Schmuck, Taschen, Information |\n| Untergeschoss | Lebensmittel, Getränke, Haushaltswaren (Töpfe, Geschirr) |",
+          "questions": [
+            {
+              "prompt": "Sie möchten für Ihre Freundin ein Parfüm kaufen.",
+              "options": ["Erdgeschoss", "1. Stock", "4. Stock"],
+              "answer": 0,
+              "explain": "\"Kosmetik und Parfüm\" are listed on the Erdgeschoss."
+            },
+            {
+              "prompt": "Sie brauchen neue Kopfhörer für Ihr Handy.",
+              "options": ["Untergeschoss", "2. Stock", "3. Stock"],
+              "answer": 1,
+              "explain": "Headphones are phone accessories, and \"Handys und Zubehör\" are on the 2nd floor."
+            },
+            {
+              "prompt": "Ihr Sohn braucht ein neues Bett.",
+              "options": ["1. Stock", "2. Stock", "3. Stock"],
+              "answer": 2,
+              "explain": "\"Möbel, Betten\" are on the 3rd floor. The 1st floor has clothes for children but no furniture."
+            },
+            {
+              "prompt": "Sie möchten eine Reise nach Italien buchen.",
+              "options": ["4. Stock", "3. Stock", "Erdgeschoss"],
+              "answer": 0,
+              "explain": "The \"Reisebüro\" is on the 4th floor."
+            },
+            {
+              "prompt": "Ihr alter Kochtopf ist kaputt. Sie möchten einen neuen kaufen.",
+              "options": ["Erdgeschoss", "Untergeschoss", "4. Stock"],
+              "answer": 1,
+              "explain": "The Untergeschoss has \"Haushaltswaren (Töpfe, Geschirr)\"."
+            }
+          ]
+        },
+        {
+          "title": "Teil 3: Eine E-Mail",
+          "instructions": "Lesen Sie die E-Mail. Welche Antwort ist richtig? Wählen Sie a, b oder c.",
+          "text": "Liebe Katja,\n\nentschuldige, dass ich so lange nicht geschrieben habe. Seit sechs Wochen wohne ich jetzt in Leipzig, weil ich hier eine Stelle in einem Krankenhaus gefunden habe. Die Arbeit gefällt mir gut und die Kollegen sind nett, aber die Nachtdienste sind sehr anstrengend.\n\nMeine Wohnung ist leider noch ziemlich leer. Das Sofa kommt erst nächste Woche, und die Küche ist noch nicht fertig. Deshalb esse ich meistens in der Kantine.\n\nHast du im Mai Zeit? Am 15. Mai mache ich ein kleines Fest für meine neuen Freunde. Du kannst gern ein paar Tage bei mir bleiben, denn ich habe ein Gästezimmer. Der Bahnhof ist nur zehn Minuten von meiner Wohnung entfernt, und ich hole dich natürlich ab. Bitte schreib mir bis Ende April, ob du kommen kannst.\n\nViele Grüße  \nElena",
+          "questions": [
+            {
+              "prompt": "Warum ist Elena nach Leipzig gezogen?",
+              "options": ["Sie möchte dort studieren.", "Ihre Familie wohnt dort.", "Sie hat dort eine Arbeit gefunden."],
+              "answer": 2,
+              "explain": "She moved \"weil ich hier eine Stelle in einem Krankenhaus gefunden habe\"."
+            },
+            {
+              "prompt": "Was findet Elena an ihrer Arbeit nicht so gut?",
+              "options": ["Die Nachtdienste", "Die Kollegen", "Das Krankenhaus"],
+              "answer": 0,
+              "explain": "She likes the work and her colleagues, \"aber die Nachtdienste sind sehr anstrengend\"."
+            },
+            {
+              "prompt": "Warum isst Elena meistens in der Kantine?",
+              "options": ["Das Essen dort ist sehr gut.", "Ihre Küche ist noch nicht fertig.", "Sie hat kein Sofa."],
+              "answer": 1,
+              "explain": "She says the kitchen is not finished: \"Deshalb esse ich meistens in der Kantine.\""
+            },
+            {
+              "prompt": "Was soll Katja machen?",
+              "options": ["Bis Ende April antworten", "Ein Hotel in Leipzig suchen", "Elena am Bahnhof abholen"],
+              "answer": 0,
+              "explain": "\"Bitte schreib mir bis Ende April, ob du kommen kannst.\" Katja can stay with Elena, who will also pick her up from the station."
+            }
+          ]
+        },
+        {
+          "title": "Teil 4: Anzeigen",
+          "instructions": "Lesen Sie die Anzeigen A bis E. Welche Anzeige passt zu der Person? Wählen Sie a, b oder c.",
+          "text": "**A: Nachhilfe in Englisch**  \nStudentin hilft Schülern der Klassen 5 bis 10. 15 Euro pro Stunde, auch online.\n\n**B: Babysitter gesucht**  \nWir suchen jemanden für unsere Zwillinge (3 Jahre), montags und mittwochs von 14 bis 18 Uhr. 12 Euro pro Stunde.\n\n**C: Spanisch im Tandem**  \nIch komme aus Spanien und möchte Deutsch üben. Dafür helfe ich Ihnen gern mit Spanisch. Einmal pro Woche, das kostet natürlich nichts.\n\n**D: Fahrrad-Kurs**  \nSamstags in der Werkstatt Rad & Tat: Lernen Sie, Ihr Fahrrad selbst zu reparieren. 20 Euro.\n\n**E: Hilfe beim Umzug**  \nZwei starke Studenten helfen Ihnen beim Umzug. Wir haben einen großen Transporter. 25 Euro pro Stunde.",
+          "questions": [
+            {
+              "prompt": "Frau Yilmaz möchte Spanisch lernen, aber sie möchte kein Geld ausgeben.",
+              "options": ["Anzeige A", "Anzeige C", "Anzeige E"],
+              "answer": 1,
+              "explain": "Ad C offers a language exchange with Spanish, and \"das kostet natürlich nichts\"."
+            },
+            {
+              "prompt": "Familie Roth zieht nächsten Monat um und hat nur ein kleines Auto.",
+              "options": ["Anzeige B", "Anzeige D", "Anzeige E"],
+              "answer": 2,
+              "explain": "Ad E offers help with moving and has \"einen großen Transporter\"."
+            },
+            {
+              "prompt": "Der Sohn von Herrn Kaya ist in der 7. Klasse und hat schlechte Noten in Englisch.",
+              "options": ["Anzeige A", "Anzeige B", "Anzeige C"],
+              "answer": 0,
+              "explain": "Ad A offers English tutoring for pupils in years 5 to 10, which includes year 7."
+            },
+            {
+              "prompt": "Tim ist Student und sucht einen Nebenjob für den Nachmittag.",
+              "options": ["Anzeige B", "Anzeige D", "Anzeige E"],
+              "answer": 0,
+              "explain": "Ad B is looking for someone to work 14 to 18 Uhr at 12 Euro an hour. Ads D and E offer a course and a service, not a job."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2-lesen-2",
+      "part": "lesen",
+      "title": "Lesen 2",
+      "minutes": 30,
+      "tasks": [
+        {
+          "title": "Teil 1: Zeitungsartikel",
+          "instructions": "Lesen Sie den Artikel aus der Zeitung. Welche Antwort ist richtig? Wählen Sie a, b oder c.",
+          "text": "## Reparieren statt wegwerfen\n\nAn jedem ersten Samstag im Monat ist das Gemeindehaus in Lüneburg voll. Hier treffen sich Menschen mit kaputten Lampen, Kaffeemaschinen und Hosen. Im „Reparatur-Treff“ helfen ihnen Freiwillige, viele von ihnen waren früher Elektriker oder Schneider. Die Hilfe ist kostenlos, nur neue Teile muss man selbst bezahlen.\n\nJonas Albrecht, 34, hat den Treff vor drei Jahren gegründet. „Mein Toaster war nach zwei Jahren kaputt. Im Geschäft haben sie mir gesagt: Kaufen Sie doch einen neuen! Das hat mich geärgert“, erzählt der Ingenieur. Er hat den Toaster dann zu Hause selbst repariert. Das hat nur eine halbe Stunde gedauert.\n\nNicht alles kann man retten, aber etwa sieben von zehn Sachen funktionieren danach wieder. Weil immer mehr Besucher kommen, sucht der Verein jetzt einen größeren Raum. Außerdem braucht er neue Helfer, vor allem für Fahrräder.",
+          "questions": [
+            {
+              "prompt": "Was müssen die Besucher im Reparatur-Treff bezahlen?",
+              "options": ["Nur neue Teile", "Die Hilfe und die neuen Teile", "Eine Stunde Arbeit"],
+              "answer": 0,
+              "explain": "\"Die Hilfe ist kostenlos, nur neue Teile muss man selbst bezahlen.\""
+            },
+            {
+              "prompt": "Warum hat Jonas Albrecht den Treff gegründet?",
+              "options": ["Er hat im Geschäft keine Arbeit gefunden.", "Er wollte als Elektriker viel mehr Geld verdienen.", "Er hat sich über den Rat im Geschäft geärgert."],
+              "answer": 2,
+              "explain": "The shop told him to buy a new toaster: \"Das hat mich geärgert.\" He is an engineer, not an electrician."
+            },
+            {
+              "prompt": "Wie viele Sachen funktionieren nach der Reparatur wieder?",
+              "options": ["Alle Sachen", "Ungefähr 70 Prozent", "Nur wenige Sachen"],
+              "answer": 1,
+              "explain": "\"Etwa sieben von zehn Sachen funktionieren danach wieder\", which is about 70 percent."
+            },
+            {
+              "prompt": "Was sucht der Verein jetzt?",
+              "options": ["Mehr Besucher", "Neue Lampen", "Einen größeren Raum"],
+              "answer": 2,
+              "explain": "\"Weil immer mehr Besucher kommen, sucht der Verein jetzt einen größeren Raum.\" It also needs new helpers, but it already has more and more visitors."
+            }
+          ]
+        },
+        {
+          "title": "Teil 2: Im Rathaus",
+          "instructions": "Lesen Sie den Wegweiser. In welchen Stock gehen Sie? Wählen Sie a, b oder c.",
+          "text": "**Rathaus Neustadt: Wegweiser**\n\n| Stock | Ämter |\n|---|---|\n| 4. Stock | Bauamt, Stadtarchiv |\n| 3. Stock | Kindergärten und Schulen, Familienberatung |\n| 2. Stock | Ausländerbehörde (Visum, Aufenthaltserlaubnis) |\n| 1. Stock | Standesamt (Heirat, Geburt), Stadtkasse |\n| Erdgeschoss | Bürgerbüro (Anmeldung, Personalausweis), Fundbüro, Information |",
+          "questions": [
+            {
+              "prompt": "Sie sind umgezogen und möchten Ihre neue Adresse anmelden.",
+              "options": ["1. Stock", "Erdgeschoss", "4. Stock"],
+              "answer": 1,
+              "explain": "The \"Bürgerbüro (Anmeldung, Personalausweis)\" on the Erdgeschoss handles registering an address."
+            },
+            {
+              "prompt": "Sie möchten im Juni heiraten.",
+              "options": ["1. Stock", "2. Stock", "3. Stock"],
+              "answer": 0,
+              "explain": "The \"Standesamt (Heirat, Geburt)\" is on the 1st floor."
+            },
+            {
+              "prompt": "Ihre Tochter ist drei Jahre alt und braucht einen Kindergartenplatz.",
+              "options": ["Erdgeschoss", "1. Stock", "3. Stock"],
+              "answer": 2,
+              "explain": "\"Kindergärten und Schulen\" are on the 3rd floor."
+            },
+            {
+              "prompt": "Sie haben im Bus Ihre Schlüssel gefunden und möchten sie abgeben.",
+              "options": ["Erdgeschoss", "2. Stock", "4. Stock"],
+              "answer": 0,
+              "explain": "Found items go to the \"Fundbüro\", which is on the Erdgeschoss."
+            },
+            {
+              "prompt": "Sie möchten Ihre Aufenthaltserlaubnis verlängern.",
+              "options": ["1. Stock", "2. Stock", "Erdgeschoss"],
+              "answer": 1,
+              "explain": "The \"Ausländerbehörde (Visum, Aufenthaltserlaubnis)\" is on the 2nd floor."
+            }
+          ]
+        },
+        {
+          "title": "Teil 3: Eine E-Mail",
+          "instructions": "Lesen Sie die E-Mail. Welche Antwort ist richtig? Wählen Sie a, b oder c.",
+          "text": "Sehr geehrte Frau Petrova,\n\nvielen Dank für Ihre Nachricht vom Montag. Es tut uns leid, dass die Heizung in Ihrer Wohnung nicht funktioniert.\n\nUnser Techniker kann am Donnerstag zwischen 8 und 10 Uhr kommen. Können Sie an diesem Tag zu Hause sein? Wenn nicht, geben Sie Ihren Schlüssel bitte bei Herrn Wolf im Erdgeschoss ab.\n\nBis zur Reparatur können Sie in unserem Büro ein elektrisches Heizgerät abholen. Das kostet nichts. Das Büro ist von Montag bis Freitag von 9 bis 13 Uhr geöffnet.\n\nBitte rufen Sie uns bis Mittwochmittag an und sagen Sie uns, ob der Termin passt.\n\nMit freundlichen Grüßen  \nRalf Neumann  \nHausverwaltung Neumann",
+          "questions": [
+            {
+              "prompt": "Welches Problem hat Frau Petrova?",
+              "options": ["Ihre Heizung ist kaputt.", "Sie hat ihren Schlüssel verloren.", "Sie möchte umziehen."],
+              "answer": 0,
+              "explain": "Herr Neumann writes that \"die Heizung in Ihrer Wohnung nicht funktioniert\"."
+            },
+            {
+              "prompt": "Was soll Frau Petrova machen, wenn sie am Donnerstag nicht zu Hause ist?",
+              "options": ["Den Techniker selbst anrufen", "Ihren Schlüssel bei Herrn Wolf abgeben", "Ihren Schlüssel ins Büro bringen"],
+              "answer": 1,
+              "explain": "\"Wenn nicht, geben Sie Ihren Schlüssel bitte bei Herrn Wolf im Erdgeschoss ab.\""
+            },
+            {
+              "prompt": "Das Heizgerät ...",
+              "options": ["kommt am Donnerstag mit dem Techniker.", "muss Frau Petrova selbst kaufen.", "kann Frau Petrova kostenlos im Büro abholen."],
+              "answer": 2,
+              "explain": "She can collect it from the office before the repair: \"Das kostet nichts.\""
+            },
+            {
+              "prompt": "Was soll Frau Petrova bis Mittwochmittag machen?",
+              "options": ["Eine E-Mail an Herrn Wolf schreiben", "Bei der Hausverwaltung anrufen", "Das Heizgerät zurückbringen"],
+              "answer": 1,
+              "explain": "\"Bitte rufen Sie uns bis Mittwochmittag an\" to say whether the appointment suits her."
+            }
+          ]
+        },
+        {
+          "title": "Teil 4: Anzeigen",
+          "instructions": "Lesen Sie die Anzeigen A bis E. Welche Anzeige passt zu der Person? Wählen Sie a, b oder c.",
+          "text": "**A: Yoga im Park**  \nJeden Sonntag um 10 Uhr im Stadtpark. Für Anfänger, Teilnahme kostenlos. Bei Regen fällt die Stunde aus.\n\n**B: Kinderräder**  \nVerkaufe zwei gebrauchte Kinderräder für Kinder von 6 bis 9 Jahren, je 40 Euro.\n\n**C: Ihr Hund ist nicht gern allein?**  \nIch gehe mit ihm spazieren, wenn Sie arbeiten müssen. Montag bis Freitag, 10 Euro pro Stunde.\n\n**D: Chor sucht neue Stimmen**  \nProbe jeden Donnerstag um 19:30 Uhr im Gemeindehaus. Sie müssen keine Noten lesen können.\n\n**E: Möbel zu verschenken**  \nWir ziehen ins Ausland. Schrank und Esstisch kostenlos, bitte selbst abholen.",
+          "questions": [
+            {
+              "prompt": "Herr Lang singt sehr gern und sucht eine Gruppe für den Abend.",
+              "options": ["Anzeige A", "Anzeige D", "Anzeige E"],
+              "answer": 1,
+              "explain": "Ad D is a choir that rehearses on Thursdays at 19:30."
+            },
+            {
+              "prompt": "Frau Öztürk arbeitet den ganzen Tag, und ihr Hund ist dann allein.",
+              "options": ["Anzeige C", "Anzeige B", "Anzeige D"],
+              "answer": 0,
+              "explain": "Ad C offers dog walking \"wenn Sie arbeiten müssen\"."
+            },
+            {
+              "prompt": "Paul hat eine neue Wohnung und wenig Geld. Er braucht einen Tisch.",
+              "options": ["Anzeige A", "Anzeige B", "Anzeige E"],
+              "answer": 2,
+              "explain": "Ad E is giving away a dining table (Esstisch) for free, as long as he collects it himself."
+            },
+            {
+              "prompt": "Maria möchte am Wochenende draußen Sport machen, ohne etwas zu bezahlen.",
+              "options": ["Anzeige A", "Anzeige C", "Anzeige D"],
+              "answer": 0,
+              "explain": "Ad A is free yoga on Sundays in the Stadtpark."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2-hoeren-1",
+      "part": "hoeren",
+      "title": "Hören 1",
+      "minutes": 30,
+      "tasks": [
+        {
+          "title": "Teil 1: Ansagen und Nachrichten",
+          "instructions": "Sie hören vier kurze Texte aus dem Radio, am Bahnhof und am Telefon. Welche Antwort ist richtig? Wählen Sie a, b oder c.",
+          "lines": [
+            { "de": "Text eins." },
+            { "de": "Und nun das Wetter für morgen. Im Norden bleibt es wolkig, und am Nachmittag regnet es. Im Süden scheint den ganzen Tag die Sonne, bei bis zu vierundzwanzig Grad. Am Wochenende wird es dann überall kälter." },
+            { "de": "Text zwei." },
+            { "de": "Sehr geehrte Fahrgäste, der ICE nach München fährt heute nicht von Gleis acht, sondern von Gleis elf. Die Abfahrt verspätet sich um etwa fünfzehn Minuten. Reisende nach Augsburg steigen bitte in Nürnberg um." },
+            { "de": "Text drei." },
+            { "de": "Hier ist der Anrufbeantworter der Zahnarztpraxis Doktor Kühn. Unsere Praxis ist bis zum zwanzigsten Juli wegen Urlaub geschlossen. Bei starken Schmerzen rufen Sie bitte Doktor Frank an, Telefon sechsundsechzig, vierunddreißig, zwölf. Ab dem einundzwanzigsten Juli sind wir wieder für Sie da." },
+            { "de": "Text vier." },
+            { "de": "Am Wochenende ist in der Altstadt wieder Stadtfest. Am Samstag spielen ab achtzehn Uhr verschiedene Bands auf dem Marktplatz, und am Sonntagvormittag gibt es ein Puppentheater für Kinder. Der Eintritt ist frei. Die Altstadt ist für Autos gesperrt. Kommen Sie am besten mit der Straßenbahn!" }
+          ],
+          "questions": [
+            {
+              "prompt": "Text 1: Wie wird das Wetter morgen im Süden?",
+              "options": ["Es wird sonnig.", "Es regnet am Nachmittag.", "Es wird sehr kalt."],
+              "answer": 0,
+              "explain": "\"Im Süden scheint den ganzen Tag die Sonne.\" The rain is in the north, and it gets colder only at the weekend."
+            },
+            {
+              "prompt": "Text 2: Was müssen die Fahrgäste nach München machen?",
+              "options": ["In Nürnberg umsteigen", "Zu Gleis elf gehen", "Einen späteren Zug nehmen"],
+              "answer": 1,
+              "explain": "The train leaves today \"nicht von Gleis acht, sondern von Gleis elf\". Changing in Nürnberg is only for passengers to Augsburg."
+            },
+            {
+              "prompt": "Text 3: Was sollen Patienten mit starken Schmerzen machen?",
+              "options": ["Bis zum 21. Juli warten", "Eine Nachricht auf dem Anrufbeantworter hinterlassen", "Doktor Frank anrufen"],
+              "answer": 2,
+              "explain": "\"Bei starken Schmerzen rufen Sie bitte Doktor Frank an.\""
+            },
+            {
+              "prompt": "Text 4: Wie soll man zum Stadtfest kommen?",
+              "options": ["Mit dem Auto", "Mit der Straßenbahn", "Mit dem Fahrrad"],
+              "answer": 1,
+              "explain": "The old town is closed to cars: \"Kommen Sie am besten mit der Straßenbahn!\""
+            }
+          ]
+        },
+        {
+          "title": "Teil 2: Ein Gespräch",
+          "instructions": "Sie hören ein Gespräch. Anna und Max sprechen über ihre Woche. Welche Antwort ist richtig? Wählen Sie a, b oder c.",
+          "lines": [
+            { "who": "Anna", "de": "Max, wir wollten doch diese Woche Oma besuchen. Hast du am Montag Zeit?" },
+            { "who": "Max", "de": "Am Montag nicht, da habe ich Fußballtraining." },
+            { "who": "Anna", "de": "Und am Dienstag?" },
+            { "who": "Max", "de": "Am Dienstag muss ich länger arbeiten, wir haben eine wichtige Besprechung. Und am Mittwoch gehe ich zum Zahnarzt." },
+            { "who": "Anna", "de": "Mittwoch geht bei mir auch nicht, da gehe ich mit Julia ins Konzert. Was ist mit Donnerstag?" },
+            { "who": "Max", "de": "Am Donnerstag habe ich normalerweise meinen Englischkurs, aber der fällt diese Woche aus. Also kann ich." },
+            { "who": "Anna", "de": "Super, dann besuchen wir Oma am Donnerstag. Ich rufe sie gleich an." }
+          ],
+          "questions": [
+            {
+              "prompt": "Was macht Max am Montag?",
+              "options": ["Er spielt Fußball.", "Er geht zum Zahnarzt.", "Er arbeitet länger."],
+              "answer": 0,
+              "explain": "\"Am Montag nicht, da habe ich Fußballtraining.\""
+            },
+            {
+              "prompt": "Was macht Max am Dienstag?",
+              "options": ["Er geht ins Konzert.", "Er arbeitet länger.", "Er hat Englischkurs."],
+              "answer": 1,
+              "explain": "\"Am Dienstag muss ich länger arbeiten\", because of an important meeting."
+            },
+            {
+              "prompt": "Was macht Max am Mittwoch?",
+              "options": ["Er geht ins Konzert.", "Er besucht Oma.", "Er geht zum Zahnarzt."],
+              "answer": 2,
+              "explain": "\"Am Mittwoch gehe ich zum Zahnarzt.\" The concert is Anna's plan with Julia."
+            },
+            {
+              "prompt": "Warum hat Max am Donnerstag Zeit?",
+              "options": ["Er muss nicht arbeiten.", "Sein Englischkurs fällt aus.", "Das Training ist früher zu Ende."],
+              "answer": 1,
+              "explain": "He normally has English on Thursdays, \"aber der fällt diese Woche aus\"."
+            }
+          ]
+        },
+        {
+          "title": "Teil 3: Kurze Gespräche",
+          "instructions": "Sie hören drei kurze Gespräche. Welche Antwort ist richtig? Wählen Sie a, b oder c.",
+          "lines": [
+            { "de": "Gespräch eins." },
+            { "who": "Ärztin", "de": "Wie lange haben Sie schon Rückenschmerzen?" },
+            { "who": "Patient", "de": "Seit ungefähr zwei Wochen. Ich sitze den ganzen Tag im Büro." },
+            { "who": "Ärztin", "de": "Das habe ich mir gedacht. Sie müssen sich mehr bewegen. Gehen Sie am besten jeden Tag eine halbe Stunde spazieren." },
+            { "de": "Gespräch zwei." },
+            { "who": "Kundin", "de": "Guten Tag, ich möchte diese Hose umtauschen. Sie ist mir zu klein." },
+            { "who": "Verkäufer", "de": "Haben Sie den Kassenbon dabei?" },
+            { "who": "Kundin", "de": "Ja, hier, bitte." },
+            { "who": "Verkäufer", "de": "Die Hose haben wir leider nicht mehr in Ihrer Größe. Möchten Sie das Geld zurück?" },
+            { "who": "Kundin", "de": "Ja, dann nehme ich das Geld, danke." },
+            { "de": "Gespräch drei." },
+            { "who": "Mann", "de": "Wir gehen um zwölf in die Kantine. Kommst du mit?" },
+            { "who": "Frau", "de": "Heute leider nicht. Ich habe um halb eins einen Termin mit einem Kunden. Ich hole mir schnell ein Brötchen." }
+          ],
+          "questions": [
+            {
+              "prompt": "Gespräch 1: Was soll der Patient machen?",
+              "options": ["Im Bett bleiben", "Weniger im Büro arbeiten", "Jeden Tag spazieren gehen"],
+              "answer": 2,
+              "explain": "The doctor says: \"Gehen Sie am besten jeden Tag eine halbe Stunde spazieren.\""
+            },
+            {
+              "prompt": "Gespräch 2: Was bekommt die Kundin?",
+              "options": ["Eine größere Hose", "Ihr Geld zurück", "Einen neuen Kassenbon"],
+              "answer": 1,
+              "explain": "Her size is out of stock, so she says \"Ja, dann nehme ich das Geld\"."
+            },
+            {
+              "prompt": "Gespräch 3: Warum kommt die Frau nicht mit in die Kantine?",
+              "options": ["Sie hat einen Termin.", "Sie hat keinen Hunger.", "Sie mag das Essen dort nicht."],
+              "answer": 0,
+              "explain": "\"Ich habe um halb eins einen Termin mit einem Kunden.\" She is still getting a bread roll, so she is hungry."
+            }
+          ]
+        },
+        {
+          "title": "Teil 4: Ein Interview",
+          "instructions": "Sie hören ein Interview im Radio. Sind die Sätze richtig oder falsch?",
+          "lines": [
+            { "who": "Moderator", "de": "Herzlich willkommen bei „Mein Beruf“. Heute ist Sara Demir bei uns im Studio. Frau Demir, Sie sind Bäckerin. Müssen Sie wirklich so früh aufstehen?" },
+            { "who": "Sara Demir", "de": "Ja, das stimmt. Ich stehe jeden Tag um zwei Uhr auf, und um drei fange ich an. Am Anfang war das schwer, aber jetzt habe ich mich daran gewöhnt." },
+            { "who": "Moderator", "de": "Wollten Sie schon immer Bäckerin werden?" },
+            { "who": "Sara Demir", "de": "Nein, gar nicht. Zuerst habe ich in einem Büro gearbeitet, aber das war mir zu langweilig. Mein Onkel hat eine Bäckerei, und dort habe ich dann ein Praktikum gemacht. Danach habe ich eine Ausbildung angefangen." },
+            { "who": "Moderator", "de": "Was gefällt Ihnen an Ihrer Arbeit am besten?" },
+            { "who": "Sara Demir", "de": "Der Geruch von frischem Brot, natürlich! Und mittags bin ich fertig, dann habe ich den ganzen Nachmittag frei." },
+            { "who": "Moderator", "de": "Und haben Sie einen Traum für die Zukunft?" },
+            { "who": "Sara Demir", "de": "Ja, in zwei Jahren möchte ich meine eigene kleine Bäckerei eröffnen." }
+          ],
+          "questions": [
+            {
+              "prompt": "Sara fängt um drei Uhr mit der Arbeit an.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "\"Ich stehe jeden Tag um zwei Uhr auf, und um drei fange ich an.\""
+            },
+            {
+              "prompt": "Sara wollte schon immer Bäckerin werden.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "She answers \"Nein, gar nicht\" and says she worked in an office first."
+            },
+            {
+              "prompt": "Sara hat ein Praktikum bei ihrem Onkel gemacht.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "\"Mein Onkel hat eine Bäckerei, und dort habe ich dann ein Praktikum gemacht.\""
+            },
+            {
+              "prompt": "Sara muss nachmittags noch arbeiten.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "She finishes at midday: \"dann habe ich den ganzen Nachmittag frei\"."
+            },
+            {
+              "prompt": "Sara hat heute schon eine eigene Bäckerei.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "That is her dream for the future: \"in zwei Jahren möchte ich meine eigene kleine Bäckerei eröffnen\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2-hoeren-2",
+      "part": "hoeren",
+      "title": "Hören 2",
+      "minutes": 30,
+      "tasks": [
+        {
+          "title": "Teil 1: Ansagen und Nachrichten",
+          "instructions": "Sie hören vier kurze Texte aus dem Radio, im Kaufhaus und am Telefon. Welche Antwort ist richtig? Wählen Sie a, b oder c.",
+          "lines": [
+            { "de": "Text eins." },
+            { "de": "Liebe Kundinnen und Kunden, nur heute in unserer Sportabteilung im zweiten Stock: alle Laufschuhe dreißig Prozent günstiger! Ab Montag gibt es dann auch Sportjacken im Angebot." },
+            { "de": "Text zwei." },
+            { "de": "Und nun der Verkehr: Auf der A sieben Richtung Hamburg gibt es nach einem Unfall acht Kilometer Stau. Bitte fahren Sie vorsichtig und nehmen Sie, wenn möglich, die A eins." },
+            { "de": "Text drei." },
+            { "de": "Guten Tag, Frau Weiß, hier ist das Bürgerbüro. Ihr neuer Personalausweis ist fertig. Sie können ihn bei uns abholen. Bitte bringen Sie Ihren alten Ausweis mit. Wir sind von Montag bis Freitag von acht bis sechzehn Uhr für Sie da." },
+            { "de": "Text vier." },
+            { "de": "Hier ist das Hallenbad Mitte. Wegen Reparaturen sind wir vom dritten bis zum zehnten Mai geschlossen. Die Schwimmkurse finden in dieser Zeit im Hallenbad Nord statt. Ab dem elften Mai ist unser Bad wieder geöffnet." }
+          ],
+          "questions": [
+            {
+              "prompt": "Text 1: Was ist heute billiger?",
+              "options": ["Laufschuhe", "Sportjacken", "Fahrräder"],
+              "answer": 0,
+              "explain": "\"Nur heute ... alle Laufschuhe dreißig Prozent günstiger.\" The sports jackets go on offer only from Monday."
+            },
+            {
+              "prompt": "Text 2: Warum gibt es Stau auf der A7?",
+              "options": ["Wegen Bauarbeiten", "Wegen eines Unfalls", "Wegen Schnee"],
+              "answer": 1,
+              "explain": "The report says there is a traffic jam \"nach einem Unfall\"."
+            },
+            {
+              "prompt": "Text 3: Was soll Frau Weiß mitbringen?",
+              "options": ["Ein neues Foto", "Ihre Anmeldung", "Ihren alten Ausweis"],
+              "answer": 2,
+              "explain": "\"Bitte bringen Sie Ihren alten Ausweis mit.\""
+            },
+            {
+              "prompt": "Text 4: Wo sind die Schwimmkurse am 5. Mai?",
+              "options": ["Im Hallenbad Nord", "Im Hallenbad Mitte", "Es gibt keine Kurse."],
+              "answer": 0,
+              "explain": "5 May falls in the closure, and the courses then take place \"im Hallenbad Nord\"."
+            }
+          ]
+        },
+        {
+          "title": "Teil 2: Ein Gespräch",
+          "instructions": "Sie hören ein Gespräch. Nina und Tom planen ein Grillfest. Welche Antwort ist richtig? Wählen Sie a, b oder c.",
+          "lines": [
+            { "who": "Nina", "de": "Tom, für das Grillfest am Samstag müssen wir noch alles organisieren. Wer bringt was mit?" },
+            { "who": "Tom", "de": "Also, Karim hat gesagt, er macht einen Kartoffelsalat." },
+            { "who": "Nina", "de": "Gut. Und Sabine wollte doch einen Kuchen backen, oder?" },
+            { "who": "Tom", "de": "Ja, aber sie hat diese Woche keine Zeit. Sie kauft dafür die Getränke." },
+            { "who": "Nina", "de": "Okay, dann backe ich den Kuchen. Und Jan?" },
+            { "who": "Tom", "de": "Jan bringt seinen Grill mit, unserer ist ja kaputt." },
+            { "who": "Nina", "de": "Stimmt. Und wer kauft das Fleisch?" },
+            { "who": "Tom", "de": "Das mache ich am Freitag." }
+          ],
+          "questions": [
+            {
+              "prompt": "Was bringt Karim mit?",
+              "options": ["Getränke", "Kuchen", "Kartoffelsalat"],
+              "answer": 2,
+              "explain": "\"Karim hat gesagt, er macht einen Kartoffelsalat.\""
+            },
+            {
+              "prompt": "Was bringt Sabine mit?",
+              "options": ["Einen Kuchen", "Getränke", "Fleisch"],
+              "answer": 1,
+              "explain": "She has no time to bake this week: \"Sie kauft dafür die Getränke.\""
+            },
+            {
+              "prompt": "Wer backt den Kuchen?",
+              "options": ["Nina", "Sabine", "Tom"],
+              "answer": 0,
+              "explain": "Nina says \"dann backe ich den Kuchen\" after hearing that Sabine has no time."
+            },
+            {
+              "prompt": "Was bringt Jan mit?",
+              "options": ["Fleisch", "Einen Grill", "Kartoffelsalat"],
+              "answer": 1,
+              "explain": "\"Jan bringt seinen Grill mit, unserer ist ja kaputt.\" Tom buys the meat himself."
+            }
+          ]
+        },
+        {
+          "title": "Teil 3: Kurze Gespräche",
+          "instructions": "Sie hören drei kurze Gespräche. Welche Antwort ist richtig? Wählen Sie a, b oder c.",
+          "lines": [
+            { "de": "Gespräch eins." },
+            { "who": "Frau", "de": "Und, wie ist deine neue Wohnung?" },
+            { "who": "Mann", "de": "Schön hell und viel größer als die alte. Aber die Miete ist auch höher, und zur Arbeit brauche ich jetzt fast eine Stunde." },
+            { "de": "Gespräch zwei." },
+            { "who": "Kundin", "de": "Ich möchte dieses Paket nach Italien schicken. Wie lange dauert das?" },
+            { "who": "Mitarbeiter", "de": "Normal etwa fünf Tage. Mit Express sind es zwei Tage, aber das kostet dreißig Euro mehr." },
+            { "who": "Kundin", "de": "Oh, das ist mir zu teuer. Es ist nicht so eilig, dann bitte normal." },
+            { "de": "Gespräch drei." },
+            { "who": "Hotelchef", "de": "Sie haben also schon drei Jahre in einem Hotel in Wien gearbeitet. Können Sie auch am Wochenende arbeiten?" },
+            { "who": "Bewerberin", "de": "Ja, das ist kein Problem. Nur donnerstagnachmittags kann ich nicht, da habe ich meinen Deutschkurs." }
+          ],
+          "questions": [
+            {
+              "prompt": "Gespräch 1: Was sagt der Mann über seine neue Wohnung?",
+              "options": ["Sie ist billiger als die alte.", "Sie ist größer als die alte.", "Sie ist nah an seiner Arbeit."],
+              "answer": 1,
+              "explain": "He calls it \"viel größer als die alte\". The rent is higher, and the journey to work takes almost an hour."
+            },
+            {
+              "prompt": "Gespräch 2: Wie schickt die Frau das Paket?",
+              "options": ["Normal, das dauert etwa fünf Tage.", "Mit Express, das dauert zwei Tage.", "Sie schickt es heute nicht."],
+              "answer": 0,
+              "explain": "Express is too expensive for her, so she says \"dann bitte normal\", which takes about five days."
+            },
+            {
+              "prompt": "Gespräch 3: Wann kann die Bewerberin nicht arbeiten?",
+              "options": ["Am Wochenende", "Am Montagvormittag", "Am Donnerstagnachmittag"],
+              "answer": 2,
+              "explain": "\"Nur donnerstagnachmittags kann ich nicht\", because of her German course. The weekend is no problem."
+            }
+          ]
+        },
+        {
+          "title": "Teil 4: Ein Interview",
+          "instructions": "Sie hören ein Interview im Radio. Sind die Sätze richtig oder falsch?",
+          "lines": [
+            { "who": "Moderatorin", "de": "Herr Krüger, Sie haben lange in Berlin gelebt und wohnen jetzt in einem kleinen Dorf in Brandenburg. Warum?" },
+            { "who": "Herr Krüger", "de": "Vor vier Jahren sind wir umgezogen. Meine Frau und ich wollten, dass unsere Kinder mehr draußen spielen können. In Berlin war unsere Wohnung klein, und wir hatten keinen Garten." },
+            { "who": "Moderatorin", "de": "War der Umzug schwierig für die Kinder?" },
+            { "who": "Herr Krüger", "de": "Am Anfang ja. Unsere Tochter hat ihre Freundinnen sehr vermisst. Aber nach ein paar Monaten hat sie hier neue Freunde gefunden. Heute möchte sie gar nicht mehr zurück." },
+            { "who": "Moderatorin", "de": "Und wie ist es mit Ihrer Arbeit?" },
+            { "who": "Herr Krüger", "de": "Ich bin weiter Programmierer, aber ich arbeite von zu Hause. Nur einmal im Monat fahre ich nach Berlin ins Büro. Meine Frau verkauft Eier und Gemüse in unserem kleinen Hofladen." },
+            { "who": "Moderatorin", "de": "Gibt es auch Nachteile?" },
+            { "who": "Herr Krüger", "de": "Ja, natürlich. Der nächste Supermarkt ist zwölf Kilometer weit weg, und der Bus fährt nur dreimal am Tag. Ohne Auto geht hier fast nichts." }
+          ],
+          "questions": [
+            {
+              "prompt": "Die Familie ist wegen der Kinder umgezogen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "\"Meine Frau und ich wollten, dass unsere Kinder mehr draußen spielen können.\""
+            },
+            {
+              "prompt": "Die Tochter möchte heute wieder in Berlin wohnen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "She missed her friends at first, but \"heute möchte sie gar nicht mehr zurück\"."
+            },
+            {
+              "prompt": "Herr Krüger fährt jeden Tag nach Berlin ins Büro.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "He works from home and goes only \"einmal im Monat\"."
+            },
+            {
+              "prompt": "Frau Krüger verkauft Eier und Gemüse.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "\"Meine Frau verkauft Eier und Gemüse in unserem kleinen Hofladen.\""
+            },
+            {
+              "prompt": "Im Dorf braucht man fast immer ein Auto.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "The supermarket is 12 km away and buses are rare: \"Ohne Auto geht hier fast nichts.\""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

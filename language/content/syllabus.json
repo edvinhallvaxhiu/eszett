@@ -1,0 +1,940 @@
+{
+ "levels": [
+  {
+   "id": "A1",
+   "hours": 150,
+   "words_target": 650,
+   "units": [
+    "a1-01",
+    "a1-02",
+    "a1-03",
+    "a1-04",
+    "a1-05",
+    "a1-06",
+    "a1-07",
+    "a1-08",
+    "a1-09",
+    "a1-10",
+    "a1-11",
+    "a1-12"
+   ]
+  },
+  {
+   "id": "A2",
+   "hours": 200,
+   "words_target": 1300,
+   "units": [
+    "a2-01",
+    "a2-02",
+    "a2-03",
+    "a2-04",
+    "a2-05",
+    "a2-06",
+    "a2-07",
+    "a2-08",
+    "a2-09",
+    "a2-10",
+    "a2-11",
+    "a2-12"
+   ]
+  },
+  {
+   "id": "B1",
+   "hours": 300,
+   "words_target": 2400,
+   "units": [
+    "b1-01",
+    "b1-02",
+    "b1-03",
+    "b1-04",
+    "b1-05",
+    "b1-06",
+    "b1-07",
+    "b1-08",
+    "b1-09",
+    "b1-10",
+    "b1-11",
+    "b1-12",
+    "b1-13",
+    "b1-14"
+   ]
+  },
+  {
+   "id": "B2",
+   "hours": 350,
+   "words_target": 4000,
+   "units": [
+    "b2-01",
+    "b2-02",
+    "b2-03",
+    "b2-04",
+    "b2-05",
+    "b2-06",
+    "b2-07",
+    "b2-08",
+    "b2-09",
+    "b2-10",
+    "b2-11",
+    "b2-12",
+    "b2-13",
+    "b2-14"
+   ]
+  },
+  {
+   "id": "C1",
+   "hours": 500,
+   "words_target": 8000,
+   "units": [
+    "c1-01",
+    "c1-02",
+    "c1-03",
+    "c1-04",
+    "c1-05",
+    "c1-06",
+    "c1-07",
+    "c1-08",
+    "c1-09",
+    "c1-10",
+    "c1-11",
+    "c1-12"
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "a1-01",
+   "level": "A1",
+   "n": 1,
+   "title": "Hallo!",
+   "title_en": "Hello! Introducing yourself",
+   "theme": "greetings, introducing yourself, the alphabet, numbers 0-20",
+   "grammar": [
+    "W-Fragen; sein; Personalpronomen",
+    "Präsens: heißen, kommen, wohnen"
+   ],
+   "sounds": "Vowels, Umlaut basics and the alphabet"
+  },
+  {
+   "id": "a1-02",
+   "level": "A1",
+   "n": 2,
+   "title": "Menschen und Länder",
+   "title_en": "People and countries",
+   "theme": "countries, languages, nationalities, numbers to 100",
+   "grammar": [
+    "Präsens regelmäßiger Verben",
+    "Verbposition: Aussage (V2) und Ja/Nein-Frage (V1)"
+   ],
+   "sounds": "Word stress"
+  },
+  {
+   "id": "a1-03",
+   "level": "A1",
+   "n": 3,
+   "title": "Familie und Freunde",
+   "title_en": "Family and friends",
+   "theme": "family members, age, marital status, describing people",
+   "grammar": [
+    "haben",
+    "Possessivartikel mein/dein/sein/ihr/unser (Nominativ)"
+   ],
+   "sounds": "ch: ich-Laut and ach-Laut"
+  },
+  {
+   "id": "a1-04",
+   "level": "A1",
+   "n": 4,
+   "title": "Wohnen und Dinge",
+   "title_en": "Home and things",
+   "theme": "rooms, furniture, everyday objects, describing them",
+   "grammar": [
+    "Genus und Artikel der/die/das, ein/eine",
+    "Negation kein/nicht; Plural der Nomen"
+   ],
+   "sounds": "ü and u, ö and o"
+  },
+  {
+   "id": "a1-05",
+   "level": "A1",
+   "n": 5,
+   "title": "Essen und Trinken",
+   "title_en": "Food and drink",
+   "theme": "food, drinks, shopping, prices, ordering in a café",
+   "grammar": [
+    "Akkusativ: den/einen/keinen",
+    "möchte(n); Mengenangaben"
+   ],
+   "sounds": "Long and short vowels"
+  },
+  {
+   "id": "a1-06",
+   "level": "A1",
+   "n": 6,
+   "title": "Mein Tag",
+   "title_en": "My day",
+   "theme": "telling the time, daily routine, days of the week",
+   "grammar": [
+    "Trennbare Verben und die Satzklammer",
+    "Temporale Angaben: am, um, von … bis"
+   ],
+   "sounds": "z, s, sch, st, sp"
+  },
+  {
+   "id": "a1-07",
+   "level": "A1",
+   "n": 7,
+   "title": "Freizeit und Hobbys",
+   "title_en": "Free time and hobbies",
+   "theme": "hobbies, sports, making plans, invitations",
+   "grammar": [
+    "Modalverben können und wollen",
+    "gern, lieber, am liebsten"
+   ],
+   "sounds": "r: the German r"
+  },
+  {
+   "id": "a1-08",
+   "level": "A1",
+   "n": 8,
+   "title": "In der Stadt",
+   "title_en": "In town",
+   "theme": "places in town, transport, asking the way",
+   "grammar": [
+    "Präpositionen mit Dativ: in, an, zu, mit, bei, von",
+    "Imperativ (Sie, du)",
+    "aber, und, oder, denn: Hauptsatz + Hauptsatz"
+   ],
+   "sounds": "ei, ie, eu, äu"
+  },
+  {
+   "id": "a1-09",
+   "level": "A1",
+   "n": 9,
+   "title": "Arbeit und Beruf",
+   "title_en": "Work and jobs",
+   "theme": "jobs, the workplace, schedules, obligations",
+   "grammar": [
+    "Modalverben müssen und dürfen",
+    "Personalpronomen im Akkusativ"
+   ],
+   "sounds": "Final devoicing: Tag, Hund, ab"
+  },
+  {
+   "id": "a1-10",
+   "level": "A1",
+   "n": 10,
+   "title": "Körper und Gesundheit",
+   "title_en": "Body and health",
+   "theme": "body parts, at the doctor's, how you feel",
+   "grammar": [
+    "Imperativ (ihr) und sollen",
+    "Personalpronomen im Dativ: mir tut … weh"
+   ],
+   "sounds": "h and the glottal stop"
+  },
+  {
+   "id": "a1-11",
+   "level": "A1",
+   "n": 11,
+   "title": "Kleidung und Wetter",
+   "title_en": "Clothes and weather",
+   "theme": "clothes, colours, weather, seasons, shopping for clothes",
+   "grammar": [
+    "Adjektive prädikativ; welch-/dies-",
+    "Fragen mit welch-; Demonstrativartikel"
+   ],
+   "sounds": "Sentence melody: questions and statements"
+  },
+  {
+   "id": "a1-12",
+   "level": "A1",
+   "n": 12,
+   "title": "Was ist passiert?",
+   "title_en": "What happened?",
+   "theme": "talking about the past, weekends, celebrations",
+   "grammar": [
+    "Perfekt mit haben und sein",
+    "Präteritum von sein und haben"
+   ],
+   "sounds": "Consolidation: shadowing whole sentences"
+  },
+  {
+   "id": "a2-01",
+   "level": "A2",
+   "n": 1,
+   "title": "Umzug und neue Wohnung",
+   "title_en": "Moving house",
+   "theme": "flat hunting, furnishing, neighbours",
+   "grammar": [
+    "Wechselpräpositionen: Wo? (Dativ) Wohin? (Akkusativ)",
+    "stellen/stehen, legen/liegen, hängen"
+   ],
+   "sounds": "Consonant clusters: pf, kn, ps"
+  },
+  {
+   "id": "a2-02",
+   "level": "A2",
+   "n": 2,
+   "title": "Schule und Lernen",
+   "title_en": "School and learning",
+   "theme": "school memories, learning languages, courses",
+   "grammar": [
+    "Perfekt: unregelmäßige und trennbare Verben",
+    "Nebensätze mit weil und dass"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "a2-03",
+   "level": "A2",
+   "n": 3,
+   "title": "Familie und Beziehungen",
+   "title_en": "Family and relationships",
+   "theme": "relationships, family celebrations, giving presents",
+   "grammar": [
+    "Verben mit Dativ: gefallen, helfen, gehören, schmecken",
+    "Verben mit Dativ und Akkusativ: geben, schenken"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "a2-04",
+   "level": "A2",
+   "n": 4,
+   "title": "Einkaufen und Konsum",
+   "title_en": "Shopping and consumption",
+   "theme": "shopping, comparing products, complaints",
+   "grammar": [
+    "Komparativ und Superlativ",
+    "Adjektivdeklination nach dem bestimmten Artikel"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "a2-05",
+   "level": "A2",
+   "n": 5,
+   "title": "Reisen und Verkehr",
+   "title_en": "Travel and transport",
+   "theme": "booking, the station, holidays, directions",
+   "grammar": [
+    "Lokale Präpositionen: nach/in/zu, aus/von",
+    "Adjektivdeklination nach dem unbestimmten Artikel"
+   ],
+   "sounds": "Sentence stress and rhythm"
+  },
+  {
+   "id": "a2-06",
+   "level": "A2",
+   "n": 6,
+   "title": "Arbeit und Bewerbung",
+   "title_en": "Work and applying for jobs",
+   "theme": "job ads, CVs, phone calls at work",
+   "grammar": [
+    "Reflexive Verben: sich bewerben, sich freuen",
+    "Nebensätze mit wenn und als",
+    "Reflexivpronomen im Dativ: mir die Hände waschen"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "a2-07",
+   "level": "A2",
+   "n": 7,
+   "title": "Gesundheit und Sport",
+   "title_en": "Health and sport",
+   "theme": "healthy living, sport, appointments",
+   "grammar": [
+    "Verben mit Präpositionen: warten auf, sich interessieren für",
+    "Pronominaladverbien: worauf/darauf, wofür/dafür"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "a2-08",
+   "level": "A2",
+   "n": 8,
+   "title": "Medien und Kommunikation",
+   "title_en": "Media and communication",
+   "theme": "phones, the internet, messages, opinions about media",
+   "grammar": [
+    "Konjunktiv II: höfliche Bitten (würde, könnte, hätte)",
+    "Indirekte Fragen mit ob und W-Wörtern"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "a2-09",
+   "level": "A2",
+   "n": 9,
+   "title": "Feste und Traditionen",
+   "title_en": "Festivals and traditions",
+   "theme": "holidays, dates, invitations, customs",
+   "grammar": [
+    "Ordinalzahlen und Datum",
+    "Temporale Präpositionen: seit, vor, nach, während, bis"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "a2-10",
+   "level": "A2",
+   "n": 10,
+   "title": "Zusammenleben",
+   "title_en": "Living together",
+   "theme": "house rules, neighbours, conflicts, agreements",
+   "grammar": [
+    "Relativsätze im Nominativ und Akkusativ",
+    "Adjektivdeklination ohne Artikel"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "a2-11",
+   "level": "A2",
+   "n": 11,
+   "title": "Natur und Umwelt",
+   "title_en": "Nature and the environment",
+   "theme": "nature, recycling, weather events, the future",
+   "grammar": [
+    "Passiv Präsens: werden + Partizip II",
+    "Futur I: werden + Infinitiv",
+    "Konnektoren: deshalb, trotzdem, dann"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "a2-12",
+   "level": "A2",
+   "n": 12,
+   "title": "Geschichten erzählen",
+   "title_en": "Telling stories",
+   "theme": "telling what happened, biographies, fairy tales",
+   "grammar": [
+    "Präteritum regelmäßiger und häufiger unregelmäßiger Verben",
+    "Finale Sätze: um … zu und damit"
+   ],
+   "sounds": "Fluency: linking words in connected speech"
+  },
+  {
+   "id": "b1-01",
+   "level": "B1",
+   "n": 1,
+   "title": "Lebensstationen",
+   "title_en": "Stages of life",
+   "theme": "life events, biographies, turning points",
+   "grammar": [
+    "Plusquamperfekt",
+    "Temporale Nebensätze: nachdem, bevor, seitdem, während, bis"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b1-02",
+   "level": "B1",
+   "n": 2,
+   "title": "Arbeitswelt",
+   "title_en": "The world of work",
+   "theme": "workplaces, careers, applying, meetings",
+   "grammar": [
+    "Infinitiv mit zu",
+    "ohne … zu, statt … zu, um … zu im Vergleich"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b1-03",
+   "level": "B1",
+   "n": 3,
+   "title": "Beziehungen und Gefühle",
+   "title_en": "Relationships and feelings",
+   "theme": "friendship, love, emotions, conflicts",
+   "grammar": [
+    "Relativsätze mit Präpositionen und im Dativ",
+    "Relativpronomen wer, was, wo"
+   ],
+   "sounds": "Word stress in compounds and loanwords"
+  },
+  {
+   "id": "b1-04",
+   "level": "B1",
+   "n": 4,
+   "title": "Konsum und Geld",
+   "title_en": "Consumption and money",
+   "theme": "banking, saving, shopping habits, advertising",
+   "grammar": [
+    "Konjunktiv II Gegenwart: Wünsche und irreale Bedingungen",
+    "Ratschläge mit sollte und würde"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b1-05",
+   "level": "B1",
+   "n": 5,
+   "title": "Gesundheit und Ernährung",
+   "title_en": "Health and nutrition",
+   "theme": "diet, healthcare system, stress",
+   "grammar": [
+    "Passiv Präteritum und Perfekt",
+    "Passiv mit Modalverben"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b1-06",
+   "level": "B1",
+   "n": 6,
+   "title": "Medien und Internet",
+   "title_en": "Media and the internet",
+   "theme": "social media, news, digital life",
+   "grammar": [
+    "Zweiteilige Konnektoren: sowohl … als auch, weder … noch, entweder … oder, nicht nur … sondern auch",
+    "zwar … aber"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b1-07",
+   "level": "B1",
+   "n": 7,
+   "title": "Reisen und Kulturen",
+   "title_en": "Travel and cultures",
+   "theme": "travel experiences, intercultural misunderstandings",
+   "grammar": [
+    "Adjektivdeklination: alle Formen, auch im Komparativ",
+    "Partizip I und II als Adjektiv"
+   ],
+   "sounds": "Sentence melody: questions and statements"
+  },
+  {
+   "id": "b1-08",
+   "level": "B1",
+   "n": 8,
+   "title": "Umwelt und Nachhaltigkeit",
+   "title_en": "Environment and sustainability",
+   "theme": "climate, energy, mobility, sustainable consumption",
+   "grammar": [
+    "Genitiv",
+    "Präpositionen mit Genitiv: wegen, trotz, während, statt, innerhalb, außerhalb"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b1-09",
+   "level": "B1",
+   "n": 9,
+   "title": "Bildung und Ausbildung",
+   "title_en": "Education and training",
+   "theme": "school systems, vocational training, university",
+   "grammar": [
+    "n-Deklination",
+    "Nomen und Adjektive mit Präpositionen"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b1-10",
+   "level": "B1",
+   "n": 10,
+   "title": "Wohnen und Stadtleben",
+   "title_en": "Housing and city life",
+   "theme": "city vs. country, housing market, neighbourhoods",
+   "grammar": [
+    "Konjunktiv II Vergangenheit: hätte … gemacht, wäre … gegangen",
+    "Irreale Vergleichssätze mit als ob"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b1-11",
+   "level": "B1",
+   "n": 11,
+   "title": "Gesellschaft und Politik",
+   "title_en": "Society and politics",
+   "theme": "elections, volunteering, social issues",
+   "grammar": [
+    "Konzessive und konsekutive Sätze: obwohl/trotzdem, sodass/so … dass",
+    "Konditionale und modale Sätze: falls, indem"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b1-12",
+   "level": "B1",
+   "n": 12,
+   "title": "Kommunikation im Beruf",
+   "title_en": "Communication at work",
+   "theme": "formal e-mails, phone calls, complaints, small talk",
+   "grammar": [
+    "Futur I zur Vermutung",
+    "lassen; nicht/nur brauchen … zu"
+   ],
+   "sounds": "Contrastive stress and rhythm"
+  },
+  {
+   "id": "b1-13",
+   "level": "B1",
+   "n": 13,
+   "title": "Kunst und Kultur",
+   "title_en": "Art and culture",
+   "theme": "films, books, music, museums, reviews",
+   "grammar": [
+    "je … desto/umso",
+    "Indefinitpronomen: man, jemand, niemand, etwas, nichts, einige"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b1-14",
+   "level": "B1",
+   "n": 14,
+   "title": "Meinungen und Diskussion",
+   "title_en": "Opinions and discussion",
+   "theme": "giving and justifying opinions, planning together, the B1 exam",
+   "grammar": [
+    "Redemittel: Meinung, Zustimmung, Widerspruch",
+    "Satzbau im Mittelfeld: TeKaMoLo"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b2-01",
+   "level": "B2",
+   "n": 1,
+   "title": "Arbeitswelt im Wandel",
+   "title_en": "The changing world of work",
+   "theme": "remote work, automation, work-life balance",
+   "grammar": [
+    "Nominalisierung: Verbalstil und Nominalstil",
+    "Nomen-Verb-Verbindungen I"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b2-02",
+   "level": "B2",
+   "n": 2,
+   "title": "Wissenschaft und Technik",
+   "title_en": "Science and technology",
+   "theme": "research, inventions, AI, ethics of technology",
+   "grammar": [
+    "Zustandspassiv",
+    "Passiversatzformen: sich lassen, -bar, sein + zu"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b2-03",
+   "level": "B2",
+   "n": 3,
+   "title": "Gesellschaft und Zusammenleben",
+   "title_en": "Society and living together",
+   "theme": "migration, generations, diversity, social cohesion",
+   "grammar": [
+    "Konjunktiv I: indirekte Rede",
+    "Redewiedergabe: laut, zufolge, sollen"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b2-04",
+   "level": "B2",
+   "n": 4,
+   "title": "Medien und Meinungsbildung",
+   "title_en": "Media and opinion-forming",
+   "theme": "journalism, fake news, public opinion",
+   "grammar": [
+    "Erweiterte Partizipialattribute",
+    "Partizipialattribute in Relativsätze umformen"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b2-05",
+   "level": "B2",
+   "n": 5,
+   "title": "Umwelt und Klima",
+   "title_en": "Environment and climate",
+   "theme": "climate policy, consumption, activism",
+   "grammar": [
+    "Konnektoren: folglich, demzufolge, hingegen, während (adversativ), zumal, sofern",
+    "Kausale und konzessive Präpositionen: aufgrund, infolge, ungeachtet"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b2-06",
+   "level": "B2",
+   "n": 6,
+   "title": "Gesundheit und Psychologie",
+   "title_en": "Health and psychology",
+   "theme": "mental health, habits, happiness research",
+   "grammar": [
+    "Modalverben in subjektiver Bedeutung: soll, will, muss, dürfte, kann",
+    "Vermutungen: wohl, vermutlich, Futur II"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b2-07",
+   "level": "B2",
+   "n": 7,
+   "title": "Bildung und Karriere",
+   "title_en": "Education and career",
+   "theme": "lifelong learning, career changes, job interviews",
+   "grammar": [
+    "Funktionsverbgefüge",
+    "Nomen-Verb-Verbindungen II"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b2-08",
+   "level": "B2",
+   "n": 8,
+   "title": "Wirtschaft und Konsum",
+   "title_en": "Economy and consumption",
+   "theme": "globalisation, sharing economy, start-ups",
+   "grammar": [
+    "Präpositionen mit Genitiv: angesichts, hinsichtlich, mittels, zugunsten",
+    "Adjektive mit Präpositionen"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b2-09",
+   "level": "B2",
+   "n": 9,
+   "title": "Politik und Engagement",
+   "title_en": "Politics and engagement",
+   "theme": "democracy, the EU, civic engagement",
+   "grammar": [
+    "Konjunktiv II der Vergangenheit mit Modalverben: hätte … machen sollen",
+    "Futur II: Vollendung in der Zukunft"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b2-10",
+   "level": "B2",
+   "n": 10,
+   "title": "Kultur und Identität",
+   "title_en": "Culture and identity",
+   "theme": "regional identity, language and identity, Heimat",
+   "grammar": [
+    "Relativsätze: dessen/deren, was/wo(r)-",
+    "Das Korrelat es und es als Platzhalter"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b2-11",
+   "level": "B2",
+   "n": 11,
+   "title": "Sprache und Kommunikation",
+   "title_en": "Language and communication",
+   "theme": "dialects, register, politeness, misunderstandings",
+   "grammar": [
+    "Modalpartikeln: doch, ja, mal, eben, halt, eigentlich, wohl",
+    "Register: formell und informell"
+   ],
+   "sounds": "Intonation and modal particles"
+  },
+  {
+   "id": "b2-12",
+   "level": "B2",
+   "n": 12,
+   "title": "Stadt und Mobilität",
+   "title_en": "Cities and mobility",
+   "theme": "urban planning, mobility, housing policy",
+   "grammar": [
+    "Wortbildung: Präfixe, Suffixe, Komposita",
+    "Verben mit festen Präpositionen (B2)"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b2-13",
+   "level": "B2",
+   "n": 13,
+   "title": "Argumentieren und Erörtern",
+   "title_en": "Arguing and discussing",
+   "theme": "debates, the Erörterung, forum posts, formal complaints",
+   "grammar": [
+    "Konnektoren und Redemittel für die Argumentation",
+    "Textaufbau: Einleitung, Argumente, Schluss"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "b2-14",
+   "level": "B2",
+   "n": 14,
+   "title": "Prüfungstraining B2",
+   "title_en": "B2 exam training",
+   "theme": "Goethe/telc B2: strategies for Lesen, Hören, Schreiben, Sprechen",
+   "grammar": [
+    "Wiederholung: die häufigsten Fehler auf B2",
+    "Prüfungsstrategien"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "c1-01",
+   "level": "C1",
+   "n": 1,
+   "title": "Lebenswege und Wendepunkte",
+   "title_en": "Life paths and turning points",
+   "theme": "biographies, turning points, decisions, looking back",
+   "grammar": [
+    "Temporale Nominalisierung: bei, nach, vor, seit, während ↔ als, nachdem, bevor, seit(dem)",
+    "Erzähltempora: Präteritum, Plusquamperfekt und Zeitenfolge"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "c1-02",
+   "level": "C1",
+   "n": 2,
+   "title": "Arbeit neu denken",
+   "title_en": "Rethinking work",
+   "theme": "meaning of work, New Work, burnout, the four-day week, career without a ladder",
+   "grammar": [
+    "Kausal, konzessiv, konditional: Verbalstil ↔ Nominalstil (wegen, trotz, bei, im Falle)",
+    "Konnektoren: nichtsdestotrotz, indessen, demnach, folglich, insofern"
+   ],
+   "sounds": "Emphasis and focus particles in argument"
+  },
+  {
+   "id": "c1-03",
+   "level": "C1",
+   "n": 3,
+   "title": "Wissen und Forschung",
+   "title_en": "Knowledge and research",
+   "theme": "how science works, studies and evidence, peer review, science communication",
+   "grammar": [
+    "Passiv mit Modalverben in allen Zeitformen",
+    "Passiversatz: es gilt zu, bleiben + zu, -lich/-bar, sich lassen"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "c1-04",
+   "level": "C1",
+   "n": 4,
+   "title": "Medien, Macht und Manipulation",
+   "title_en": "Media, power and manipulation",
+   "theme": "algorithms, propaganda, framing, press freedom, media literacy",
+   "grammar": [
+    "Indirekte Rede komplett: Konjunktiv I und Ersatzformen, Vergangenheit, Fragen und Aufforderungen",
+    "Redeeinleitende Verben: behaupten, einräumen, bestreiten, betonen"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "c1-05",
+   "level": "C1",
+   "n": 5,
+   "title": "Natur und Verantwortung",
+   "title_en": "Nature and responsibility",
+   "theme": "biodiversity, energy transition, ethics of consumption, future generations",
+   "grammar": [
+    "Partizipialattribute (C1): das Modalpartizip (die zu lösenden Probleme)",
+    "Partizipialsätze: Von der Arbeit erschöpft, …"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "c1-06",
+   "level": "C1",
+   "n": 6,
+   "title": "Körper und Geist",
+   "title_en": "Body and mind",
+   "theme": "medicine and self-optimisation, sleep, stress research, alternative medicine",
+   "grammar": [
+    "Subjektive Modalverben in der Vergangenheit: soll gewesen sein, will gesehen haben, dürfte vergessen haben",
+    "Ausdrücke der Vermutung und Distanz: angeblich, offenbar, anscheinend, scheinen zu"
+   ],
+   "sounds": "Intonation signalling irony or hedging"
+  },
+  {
+   "id": "c1-07",
+   "level": "C1",
+   "n": 7,
+   "title": "Wirtschaft und Globalisierung",
+   "title_en": "Economy and globalisation",
+   "theme": "supply chains, inequality, sustainability in business, the economy of attention",
+   "grammar": [
+    "Zweiteilige Konnektoren im formellen Text: zum einen … zum anderen, nicht so sehr … als vielmehr, insofern … als",
+    "Textkohärenz: Verweiswörter (dieser/jener, Ersterer/Letzterer, derselbe, deren)"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "c1-08",
+   "level": "C1",
+   "n": 8,
+   "title": "Recht und Gerechtigkeit",
+   "title_en": "Law and justice",
+   "theme": "the rule of law, justice and fairness, data protection, everyday law",
+   "grammar": [
+    "Formelle Präpositionen (C1): gemäß, kraft, mangels, seitens, zwecks, ungeachtet",
+    "Funktionsverbgefüge (C1): in Kraft treten, zur Anwendung kommen, in Frage stellen"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "c1-09",
+   "level": "C1",
+   "n": 9,
+   "title": "Kunst und Kreativität",
+   "title_en": "Art and creativity",
+   "theme": "literature, art and the market, creativity, culture funding",
+   "grammar": [
+    "Irreale Vergleichssätze: als ob, als wenn, als + Verb",
+    "Konzessive und irreale Konsekutivsätze: so … auch, wie … auch, zu …, als dass"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "c1-10",
+   "level": "C1",
+   "n": 10,
+   "title": "Sprache und Denken",
+   "title_en": "Language and thought",
+   "theme": "multilingualism, language change, Anglicisms, gender-fair language, language and thought",
+   "grammar": [
+    "Wortbildung (C1): Ableitung mit -heit/-keit/-ung/-tum, -mäßig/-haft/-los/-bar",
+    "Untrennbare und trennbare Präfixverben: über-, unter-, um-, durch-, wieder-"
+   ],
+   "sounds": null
+  },
+  {
+   "id": "c1-11",
+   "level": "C1",
+   "n": 11,
+   "title": "Wissenschaftlich arbeiten",
+   "title_en": "Academic German",
+   "theme": "lectures, presentations, describing graphs, academic writing, studying in Germany",
+   "grammar": [
+    "Modalsätze: indem, dadurch dass, ohne dass, (an)statt dass, ohne … zu",
+    "Wissenschaftlicher Stil: Nominalstil, unpersönliche Formen, Hecken"
+   ],
+   "sounds": "Register-appropriate rhythm in presentations"
+  },
+  {
+   "id": "c1-12",
+   "level": "C1",
+   "n": 12,
+   "title": "Prüfungstraining C1",
+   "title_en": "C1 exam training",
+   "theme": "Goethe-Zertifikat C1 / telc C1: strategies for Lesen, Hören, Schreiben, Sprechen",
+   "grammar": [
+    "Wiederholung: die häufigsten Fehler auf C1",
+    "Prüfungsstrategien C1"
+   ],
+   "sounds": null
+  }
+ ]
+}

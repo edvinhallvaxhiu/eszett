@@ -1,0 +1,1291 @@
+{
+ "id": "c1-12",
+ "level": "C1",
+ "title": "Prüfungstraining C1",
+ "title_en": "C1 exam training",
+ "can_do": [
+  "Use a clear strategy for demanding reading, listening, writing and speaking tasks (for the exam's format, see the Prüfung page)",
+  "Find and correct the most frequent C1 errors in your own texts, using a personal error log",
+  "Recognise paraphrases, distractors and changes of opinion in demanding reading and listening texts",
+  "Give a structured presentation of about five minutes and take part in an exam discussion, reacting to your partner and working towards a conclusion",
+  "Write a forum post of about 230 words and a formal e-mail of about 120 words, covering all content points coherently and in the right register"
+ ],
+ "words": [
+  {
+   "de": "die Prüfungsordnung",
+   "en": "examination regulations",
+   "pos": "noun",
+   "ex": "Laut Prüfungsordnung dürfen keine Wörterbücher benutzt werden.",
+   "ex_en": "According to the examination regulations, no dictionaries may be used.",
+   "plural": "die Prüfungsordnungen"
+  },
+  {
+   "de": "der Prüfungsteil",
+   "en": "part/section of an exam (≈ das Modul for the four skills)",
+   "pos": "noun",
+   "ex": "Der Prüfungsteil Hören dauert etwa 40 Minuten.",
+   "ex_en": "The listening section takes about 40 minutes.",
+   "plural": "die Prüfungsteile"
+  },
+  {
+   "de": "die Bearbeitungszeit",
+   "en": "time allowed (to complete a task)",
+   "pos": "noun",
+   "ex": "Die Bearbeitungszeit ist knapp bemessen – teilen Sie sie sich gut ein.",
+   "ex_en": "The time allowed is tight – plan it carefully.",
+   "plural": "die Bearbeitungszeiten"
+  },
+  {
+   "de": "der Antwortbogen",
+   "en": "answer sheet",
+   "pos": "noun",
+   "ex": "Vergessen Sie nicht, Ihre Lösungen auf den Antwortbogen zu übertragen.",
+   "ex_en": "Don't forget to transfer your answers to the answer sheet.",
+   "plural": "die Antwortbögen"
+  },
+  {
+   "de": "übertragen (auf + Akk.)",
+   "en": "to transfer (to), to copy across; inseparable",
+   "pos": "verb",
+   "ex": "Planen Sie fünf Minuten ein, um die Antworten zu übertragen.",
+   "ex_en": "Allow five minutes to transfer your answers.",
+   "forms": "überträgt, übertrug, hat übertragen"
+  },
+  {
+   "de": "die Bestehensgrenze",
+   "en": "pass mark",
+   "pos": "noun",
+   "ex": "Die Bestehensgrenze liegt bei 60 Prozent pro Modul.",
+   "ex_en": "The pass mark is 60 per cent per module.",
+   "plural": "die Bestehensgrenzen"
+  },
+  {
+   "de": "mit Bravour bestehen",
+   "en": "to pass with flying colours",
+   "pos": "phrase",
+   "ex": "Sie hat die mündliche Prüfung mit Bravour bestanden.",
+   "ex_en": "She passed the oral exam with flying colours."
+  },
+  {
+   "de": "die Aufgabenerfüllung",
+   "en": "task completion (an assessment criterion)",
+   "pos": "noun",
+   "ex": "Bei der Aufgabenerfüllung zählt, ob alle Punkte angemessen behandelt wurden.",
+   "ex_en": "For task completion, what counts is whether all points were dealt with appropriately.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Kohärenz",
+   "en": "coherence (logical connection within a text)",
+   "pos": "noun",
+   "ex": "Konnektoren tragen wesentlich zur Kohärenz eines Textes bei.",
+   "ex_en": "Connectors contribute significantly to the coherence of a text.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Adressatenbezug",
+   "en": "audience awareness, addressing the reader appropriately",
+   "pos": "noun",
+   "ex": "In der formellen E-Mail wird auch der Adressatenbezug bewertet.",
+   "ex_en": "In the formal e-mail, awareness of the addressee is also assessed.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Textsorte",
+   "en": "text type, genre (Bericht, Kommentar, Beschwerde …)",
+   "pos": "noun",
+   "ex": "Jede Textsorte hat ihre eigenen Konventionen.",
+   "ex_en": "Every text type has its own conventions.",
+   "plural": "die Textsorten"
+  },
+  {
+   "de": "die Redemittel (Pl.)",
+   "en": "useful phrases, set expressions for a communicative purpose",
+   "pos": "noun",
+   "ex": "Auswendig gelernte Redemittel klingen nur dann natürlich, wenn sie zum Gesagten passen.",
+   "ex_en": "Memorised phrases only sound natural if they fit what's being said.",
+   "plural": "–"
+  },
+  {
+   "de": "der Konnektor",
+   "en": "connector, linking word",
+   "pos": "noun",
+   "ex": "Wer nur „und“ und „aber“ verwendet, verschenkt Punkte – variieren Sie die Konnektoren.",
+   "ex_en": "If you only use 'und' and 'aber', you throw away points – vary your connectors.",
+   "plural": "die Konnektoren"
+  },
+  {
+   "de": "die Kernaussage",
+   "en": "key statement, core message",
+   "pos": "noun",
+   "ex": "Fassen Sie die Kernaussage des Textes in einem Satz zusammen.",
+   "ex_en": "Sum up the core message of the text in one sentence.",
+   "plural": "die Kernaussagen"
+  },
+  {
+   "de": "sinngemäß",
+   "en": "in essence, roughly (reproducing the meaning, not the words); ≠ wörtlich",
+   "pos": "adj",
+   "ex": "Sie sagte sinngemäß, die Prüfung sei fair gewesen.",
+   "ex_en": "She said, in essence, that the exam had been fair."
+  },
+  {
+   "de": "wörtlich",
+   "en": "literal, word for word",
+   "pos": "adj",
+   "ex": "Im Lesetext steht die Antwort fast nie wörtlich.",
+   "ex_en": "In the reading text the answer is almost never there word for word."
+  },
+  {
+   "de": "der Distraktor",
+   "en": "distractor (a wrong option designed to seem right)",
+   "pos": "noun",
+   "ex": "Distraktoren greifen oft Wörter aus dem Text auf, verdrehen aber deren Sinn.",
+   "ex_en": "Distractors often pick up words from the text but twist their meaning.",
+   "plural": "die Distraktoren"
+  },
+  {
+   "de": "jdn. auf eine falsche Fährte locken",
+   "en": "to put someone on the wrong track (idiom)",
+   "pos": "phrase",
+   "ex": "Die Sprecherin nennt zuerst einen anderen Termin, um Sie auf eine falsche Fährte zu locken.",
+   "ex_en": "The speaker mentions a different date first in order to put you on the wrong track."
+  },
+  {
+   "de": "Mut zur Lücke",
+   "en": "the courage to leave gaps (i.e. not to learn or answer everything; idiom)",
+   "pos": "phrase",
+   "ex": "Bei den Detailfragen hilft nur Mut zur Lücke.",
+   "ex_en": "With the detail questions, only the courage to skip things will help."
+  },
+  {
+   "de": "auf Nummer sicher gehen",
+   "en": "to play it safe",
+   "pos": "phrase",
+   "ex": "Gehen Sie auf Nummer sicher und behandeln Sie jeden Leitpunkt in einem eigenen Absatz.",
+   "ex_en": "Play it safe and deal with each content point in a separate paragraph."
+  },
+  {
+   "de": "das Zeitmanagement",
+   "en": "time management",
+   "pos": "noun",
+   "ex": "Viele scheitern nicht an der Sprache, sondern am Zeitmanagement.",
+   "ex_en": "Many fail not because of the language but because of time management.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Stichpunkt",
+   "en": "note, bullet point (in Stichpunkten = in note form)",
+   "pos": "noun",
+   "ex": "Notieren Sie sich beim Hören nur Stichpunkte, keine ganzen Sätze.",
+   "ex_en": "When listening, only jot down notes, not whole sentences.",
+   "plural": "die Stichpunkte"
+  },
+  {
+   "de": "der Entwurf",
+   "en": "draft",
+   "pos": "noun",
+   "ex": "Schreiben Sie keinen vollständigen Entwurf – dafür reicht die Zeit nicht.",
+   "ex_en": "Don't write a complete draft – there isn't enough time for that.",
+   "plural": "die Entwürfe"
+  },
+  {
+   "de": "Korrektur lesen",
+   "en": "to proofread",
+   "pos": "phrase",
+   "ex": "Lesen Sie Ihren Text am Ende gezielt Korrektur.",
+   "ex_en": "Proofread your text in a targeted way at the end."
+  },
+  {
+   "de": "der Flüchtigkeitsfehler",
+   "en": "careless mistake, slip",
+   "pos": "noun",
+   "ex": "Die meisten Punkte gehen durch Flüchtigkeitsfehler verloren.",
+   "ex_en": "Most points are lost through careless mistakes.",
+   "plural": "die Flüchtigkeitsfehler"
+  },
+  {
+   "de": "unterlaufen + Dat.",
+   "en": "to slip in (of a mistake: jdm. unterläuft ein Fehler); inseparable",
+   "pos": "verb",
+   "ex": "Mir ist ein peinlicher Fehler unterlaufen.",
+   "ex_en": "I made an embarrassing slip.",
+   "forms": "unterläuft, unterlief, ist unterlaufen"
+  },
+  {
+   "de": "der Gesichtspunkt",
+   "en": "aspect, point of view",
+   "pos": "noun",
+   "ex": "Unter diesem Gesichtspunkt habe ich das Problem noch nie betrachtet.",
+   "ex_en": "I've never looked at the problem from that point of view.",
+   "plural": "die Gesichtspunkte"
+  },
+  {
+   "de": "der Sachverhalt",
+   "en": "the facts (of a matter), state of affairs",
+   "pos": "noun",
+   "ex": "Stellen Sie zunächst den Sachverhalt neutral dar.",
+   "ex_en": "First present the facts neutrally.",
+   "plural": "die Sachverhalte"
+  },
+  {
+   "de": "darlegen",
+   "en": "to set out, to explain (in detail, formally); separable",
+   "pos": "verb",
+   "ex": "Legen Sie Ihre Position klar und nachvollziehbar dar.",
+   "ex_en": "Set out your position clearly and comprehensibly.",
+   "forms": "legt dar, legte dar, hat dargelegt"
+  },
+  {
+   "de": "erläutern",
+   "en": "to explain, to elucidate (with details or examples)",
+   "pos": "verb",
+   "ex": "Erläutern Sie Ihre These an einem Beispiel.",
+   "ex_en": "Explain your thesis using an example.",
+   "forms": "erläutert, erläuterte, hat erläutert"
+  },
+  {
+   "de": "veranschaulichen",
+   "en": "to illustrate",
+   "pos": "verb",
+   "ex": "Ein persönliches Beispiel veranschaulicht Ihr Argument.",
+   "ex_en": "A personal example illustrates your argument.",
+   "forms": "veranschaulicht, veranschaulichte, hat veranschaulicht"
+  },
+  {
+   "de": "untermauern",
+   "en": "to back up, to support (an argument with evidence)",
+   "pos": "verb",
+   "ex": "Untermauern Sie Ihre Meinung mit Fakten oder Erfahrungen.",
+   "ex_en": "Back up your opinion with facts or experience.",
+   "forms": "untermauert, untermauerte, hat untermauert"
+  },
+  {
+   "de": "ein Argument anführen",
+   "en": "to put forward an argument",
+   "pos": "phrase",
+   "ex": "Für diese Position lassen sich mehrere Argumente anführen.",
+   "ex_en": "Several arguments can be put forward for this position."
+  },
+  {
+   "de": "einen Einwand entkräften",
+   "en": "to refute an objection, to take the force out of it",
+   "pos": "phrase",
+   "ex": "Versuchen Sie, den Einwand Ihres Partners mit einem Gegenbeispiel zu entkräften.",
+   "ex_en": "Try to refute your partner's objection with a counterexample."
+  },
+  {
+   "de": "stichhaltig",
+   "en": "sound, valid (of an argument)",
+   "pos": "adj",
+   "ex": "Das Argument klingt gut, ist aber nicht stichhaltig.",
+   "ex_en": "The argument sounds good but isn't sound."
+  },
+  {
+   "de": "ausschlaggebend",
+   "en": "decisive",
+   "pos": "adj",
+   "ex": "Ausschlaggebend für die Note ist nicht die Länge, sondern die Qualität.",
+   "ex_en": "What decides the mark is not the length but the quality."
+  },
+  {
+   "de": "nicht von der Hand zu weisen sein",
+   "en": "to be undeniable, not to be dismissed out of hand",
+   "pos": "phrase",
+   "ex": "Ihr Einwand ist nicht von der Hand zu weisen.",
+   "ex_en": "Your objection can't be dismissed."
+  },
+  {
+   "de": "relativieren",
+   "en": "to qualify, to put into perspective",
+   "pos": "verb",
+   "ex": "Er relativierte seine Aussage sofort wieder.",
+   "ex_en": "He immediately qualified his statement again.",
+   "forms": "relativiert, relativierte, hat relativiert"
+  },
+  {
+   "de": "zuspitzen",
+   "en": "to sharpen, to put more pointedly; separable (sich zuspitzen = to come to a head)",
+   "pos": "verb",
+   "ex": "Etwas zugespitzt formuliert: Ohne Planung kein Bestehen.",
+   "ex_en": "To put it more pointedly: no planning, no pass.",
+   "forms": "spitzt zu, spitzte zu, hat zugespitzt"
+  },
+  {
+   "de": "beipflichten + Dat.",
+   "en": "to agree with (formal); separable",
+   "pos": "verb",
+   "ex": "Da kann ich Ihnen nur beipflichten.",
+   "ex_en": "I can only agree with you there.",
+   "forms": "pflichtet bei, pflichtete bei, hat beigepflichtet"
+  },
+  {
+   "de": "entgegnen",
+   "en": "to reply, to retort (≈ erwidern)",
+   "pos": "verb",
+   "ex": "Darauf ließe sich entgegnen, dass die Kosten zu hoch wären.",
+   "ex_en": "One might reply to that that the costs would be too high.",
+   "forms": "entgegnet, entgegnete, hat entgegnet"
+  },
+  {
+   "de": "einlenken",
+   "en": "to give way, to come round (in an argument); separable",
+   "pos": "verb",
+   "ex": "Nach einer Weile lenkte mein Gesprächspartner ein.",
+   "ex_en": "After a while my partner came round.",
+   "forms": "lenkt ein, lenkte ein, hat eingelenkt"
+  },
+  {
+   "de": "nachhaken",
+   "en": "to probe, to follow up with a question; separable",
+   "pos": "verb",
+   "ex": "Die Prüferin hakte nach, als ich zu allgemein blieb.",
+   "ex_en": "The examiner probed further when I stayed too general.",
+   "forms": "hakt nach, hakte nach, hat nachgehakt"
+  },
+  {
+   "de": "auf einen gemeinsamen Nenner kommen",
+   "en": "to find common ground (idiom)",
+   "pos": "phrase",
+   "ex": "Am Ende der Diskussion sollten Sie versuchen, auf einen gemeinsamen Nenner zu kommen.",
+   "ex_en": "At the end of the discussion you should try to find common ground."
+  },
+  {
+   "de": "jdm. den Wind aus den Segeln nehmen",
+   "en": "to take the wind out of someone's sails (idiom)",
+   "pos": "phrase",
+   "ex": "Wenn Sie das Gegenargument selbst nennen, nehmen Sie Ihrem Partner den Wind aus den Segeln.",
+   "ex_en": "If you mention the counterargument yourself, you take the wind out of your partner's sails."
+  },
+  {
+   "de": "der rote Faden",
+   "en": "the common thread, the logical thread",
+   "pos": "phrase",
+   "ex": "Ein klarer roter Faden ist im Vortrag wichtiger als ausgefallene Wörter.",
+   "ex_en": "A clear common thread is more important in the presentation than fancy words."
+  },
+  {
+   "de": "abschweifen",
+   "en": "to digress; separable",
+   "pos": "verb",
+   "ex": "Ich schweife ab – zurück zu meinem zweiten Punkt.",
+   "ex_en": "I'm digressing – back to my second point.",
+   "forms": "schweift ab, schweifte ab, ist abgeschweift"
+  },
+  {
+   "de": "ins Stocken geraten",
+   "en": "to falter, to come to a halt",
+   "pos": "phrase",
+   "ex": "Wenn Sie ins Stocken geraten, umschreiben Sie das fehlende Wort.",
+   "ex_en": "If you falter, paraphrase the missing word."
+  },
+  {
+   "de": "sich verhaspeln",
+   "en": "to get tongue-tied, to stumble over one's words (colloquial)",
+   "pos": "verb",
+   "ex": "Vor Aufregung habe ich mich ständig verhaspelt.",
+   "ex_en": "I kept stumbling over my words out of nervousness.",
+   "forms": "verhaspelt sich, verhaspelte sich, hat sich verhaspelt"
+  },
+  {
+   "de": "Lampenfieber haben",
+   "en": "to have stage fright",
+   "pos": "phrase",
+   "ex": "Fast alle Kandidaten haben vor der mündlichen Prüfung Lampenfieber.",
+   "ex_en": "Almost all candidates have stage fright before the oral exam."
+  },
+  {
+   "de": "die Nerven behalten",
+   "en": "to keep one's nerve",
+   "pos": "phrase",
+   "ex": "Behalten Sie die Nerven, auch wenn ein Teil schlecht läuft.",
+   "ex_en": "Keep your nerve, even if one part goes badly."
+  },
+  {
+   "de": "sich nicht aus der Ruhe bringen lassen",
+   "en": "not to get flustered",
+   "pos": "phrase",
+   "ex": "Lassen Sie sich von schnellen Sprechern nicht aus der Ruhe bringen.",
+   "ex_en": "Don't get flustered by fast speakers."
+  },
+  {
+   "de": "souverän",
+   "en": "assured, confident and in control",
+   "pos": "adj",
+   "ex": "Sie hat die Fragen der Prüfer souverän beantwortet.",
+   "ex_en": "She answered the examiners' questions with assurance."
+  },
+  {
+   "de": "stockend",
+   "en": "halting (of speech)",
+   "pos": "adj",
+   "ex": "Sein Vortrag war inhaltlich gut, aber sehr stockend.",
+   "ex_en": "His presentation was good in content but very halting."
+  },
+  {
+   "de": "die Worthülse",
+   "en": "empty phrase, buzzword",
+   "pos": "noun",
+   "ex": "Prüfer erkennen auswendig gelernte Worthülsen sofort.",
+   "ex_en": "Examiners recognise memorised empty phrases immediately.",
+   "plural": "die Worthülsen"
+  },
+  {
+   "de": "die Wendung",
+   "en": "expression, turn of phrase (feste Wendung = set phrase)",
+   "pos": "noun",
+   "ex": "Eine idiomatische Wendung an der richtigen Stelle wirkt sehr natürlich.",
+   "ex_en": "An idiomatic expression in the right place sounds very natural.",
+   "plural": "die Wendungen"
+  },
+  {
+   "de": "abwechslungsreich",
+   "en": "varied",
+   "pos": "adj",
+   "ex": "Achten Sie auf einen abwechslungsreichen Satzbau.",
+   "ex_en": "Make sure your sentence structure is varied."
+  },
+  {
+   "de": "die Eselsbrücke",
+   "en": "mnemonic (lit. donkey bridge)",
+   "pos": "noun",
+   "ex": "Für die Präpositionen mit Dativ habe ich mir eine Eselsbrücke gebaut.",
+   "ex_en": "I made myself a mnemonic for the prepositions that take the dative.",
+   "plural": "die Eselsbrücken"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "wiederholung-haeufigste-fehler-c1",
+   "title": "Wiederholung: die häufigsten Fehler auf C1",
+   "explain": "At C1, readers expect **accuracy across a wide range of structures**. Errors in basic grammar (verb position, cases) cost more than at B2, and some typically \"advanced\" errors appear precisely because you now use more complex language. These are the twelve most frequent ones in C1 writing.\n\n| | ✗ typical error | ✓ correct | rule |\n|---|---|---|---|\n| 1 | eine Entscheidung **machen**, Kritik **machen** | eine Entscheidung **treffen**, Kritik **üben** | Nomen-Verb-Verbindungen: learn noun **and** verb |\n| 2 | Ich warte **auf, dass** … / Ich freue mich **auf das**, dass … | Ich warte **darauf, dass** … | prepositional verb + clause → **da(r)- + prep.** |\n| 3 | Alles, **das** er sagt … / das Beste, **das** … | Alles, **was** … / das Beste, **was** … / etwas, **worüber** … | **was** after *alles, nichts, etwas, vieles*, superlatives and whole clauses |\n| 4 | Trotzdem **sie wird** zitiert. / Obwohl **wird** sie … | Trotzdem **wird sie** … / Obwohl sie … zitiert **wird** | adverb connectors → inversion; subordinators → verb last |\n| 5 | Er sagt, die Studie **zeigt** … (in a report) | Er sagt, die Studie **zeige** … | Konjunktiv I in reported speech |\n| 6 | Sie sagten, sie **haben** … | Sie sagten, sie **hätten** … | Konj. I = indicative → use Konj. II |\n| 7 | …, dass es gelöst werden **müssen hätte** | …, dass es **hätte gelöst werden müssen** | double infinitive: *hätte* **first** |\n| 8 | mit dem Expert**e**, des Gedanke**s** | mit dem Expert**en**, des Gedanke**ns** | n-Deklination (*-ns* for *Gedanke, Name, Wille, Glaube*) |\n| 9 | viele neu**en** Ideen / alle neu**e** Ideen | viele neu**e** Ideen / alle neu**en** Ideen | *viele, einige, mehrere* + strong; *alle, beide, keine* + weak |\n| 10 | **scheinbar** (meaning *apparently*) | **anscheinend** | *scheinbar* = only seemingly (but not really) |\n| 11 | **eventuell** (meaning *eventually*) | **schließlich / letztendlich** | *eventuell* = possibly |\n| 12 | die Reform, die **beschlossen von der Regierung** … | die **von der Regierung beschlossene** Reform | Partizipialattribut: everything **before** the participle |\n\n**Examples**\n- *Das ist **etwas, worüber** ich lange **nachgedacht habe**.*\n- *Die Ministerin erklärte, man **habe** die Risiken unterschätzt; die Experten **hätten** frühzeitig gewarnt.*\n\n**Fine distinctions B2 learners still get wrong**\n- ***derselbe*** vs ***der gleiche***: *derselbe* = the identical one (*Wir wohnen im **selben** Haus*); *der gleiche* = of the same kind (*Sie trugen **das gleiche** Kleid* – two dresses). In everyday speech the two are often mixed; in careful writing keep them apart.\n- ***seit*** vs ***seid***: *seit* = since; *seid* = you (pl.) are. A classic in fast writing.\n- **Comma with infinitive clauses**: set a comma when the infinitive is introduced by *um, ohne, statt, als* or depends on a noun (*die Möglichkeit, …*) – the safe habit at C1 is to set it whenever the infinitive has its own object.\n\n- **Apposition**: a noun in apposition takes the case of the noun it explains: *mit Herrn Bauer, **dem** Leiter der Abteilung*; *die Rede von Frau Kurz, **der** neuen Ministerin*. And *als* takes the same case as well: *Ihm **als** erfahren**em** Arzt glaubt man.*\n\n**Register**: errors 5, 6 and 12 matter mainly in **writing**; in speech, the indicative in reported speech is normal.\n\n**How to use this list.** Keep a personal log: after every corrected text, note your errors by number. Review **your** top three and check for them in the last minutes of any writing task.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Die Kommission hat Kritik an dem Vorschlag ___ und schließlich eine Entscheidung ___.",
+     "answers": [
+      "geübt | getroffen",
+      "geübt | gefällt"
+     ],
+     "en": "The commission criticised the proposal and finally made a decision."
+    },
+    {
+     "type": "gap",
+     "prompt": "Alles, ___ die Referentin sagte, war gut belegt.",
+     "answers": [
+      "was"
+     ],
+     "en": "Everything the speaker said was well supported."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist das Spannendste, ___ ich in diesem Semester gelesen habe.",
+     "answers": [
+      "was"
+     ],
+     "en": "That's the most exciting thing I've read this semester."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich hatte nicht ___ gerechnet, dass so viele Leute kommen würden.",
+     "answers": [
+      "damit"
+     ],
+     "en": "I hadn't expected so many people to come."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Die Studie ist alt. Trotzdem sie wird oft zitiert.",
+      "Die Studie ist alt. Trotzdem wird sie oft zitiert.",
+      "Die Studie ist alt. Obwohl wird sie oft zitiert."
+     ],
+     "answer": 1,
+     "explain": "*trotzdem* is an adverb in position 1 → verb in position 2, subject after it. *obwohl* would need verb last: *Obwohl die Studie alt ist, wird sie oft zitiert.*"
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Autor behauptet, die Studie ___ eindeutig, dass der Effekt real ist. (zeigen)",
+     "answers": [
+      "zeige"
+     ],
+     "en": "The author claims the study clearly shows the effect is real."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Forscher erklärten, sie ___ keine methodischen Fehler gemacht.",
+     "options": [
+      "haben",
+      "hätten",
+      "habe"
+     ],
+     "answer": 1,
+     "explain": "Konjunktiv I *sie haben* looks like the indicative, so formal reported speech switches to Konjunktiv II: *sie hätten*. *habe* is singular."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich finde, dass das Problem viel früher …",
+     "options": [
+      "hätte gelöst werden müssen.",
+      "gelöst werden müssen hätte.",
+      "hätte müssen gelöst werden."
+     ],
+     "answer": 0,
+     "explain": "Double infinitive in a subordinate clause: the finite *hätte* comes **before** the whole verb group: *hätte gelöst werden müssen*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Bedeutung dieses ___ ist umstritten. (der Gedanke)",
+     "answers": [
+      "Gedankens"
+     ],
+     "en": "The significance of this idea is disputed."
+    },
+    {
+     "type": "gap",
+     "prompt": "Es gab viele ___ Vorschläge, aber alle ___ Vorschläge waren zu teuer. (neu | neu)",
+     "answers": [
+      "neue | neuen"
+     ],
+     "en": "There were many new proposals, but all the new proposals were too expensive."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er ist ___ krank – jedenfalls ist er heute nicht zur Arbeit gekommen.",
+     "options": [
+      "scheinbar",
+      "anscheinend",
+      "eventuell"
+     ],
+     "answer": 1,
+     "explain": "*anscheinend* = apparently, it seems so (and probably is). *scheinbar* = it only looks that way, but it isn't true: *Er ist nur scheinbar ruhig.*"
+    },
+    {
+     "type": "choice",
+     "prompt": "*Eventuell verschieben wir die Prüfung.* This means …",
+     "options": [
+      "We'll eventually postpone the exam.",
+      "We may possibly postpone the exam.",
+      "We have definitely postponed the exam."
+     ],
+     "answer": 1,
+     "explain": "False friend: *eventuell* = possibly. *Eventually* = *schließlich, letztendlich, irgendwann*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Correct the error: Ich warte auf, dass du mir endlich antwortest.",
+     "answers": [
+      "Ich warte darauf, dass du mir endlich antwortest."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use a Partizipialattribut: Die Reform, die von der Regierung beschlossen wurde, ist umstritten.",
+     "answers": [
+      "Die von der Regierung beschlossene Reform ist umstritten."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Es",
+      "ist",
+      "unklar",
+      ",",
+      "ob",
+      "die",
+      "Daten",
+      "hätten",
+      "veröffentlicht",
+      "werden",
+      "dürfen",
+      "."
+     ],
+     "answers": [
+      "Es ist unklar, ob die Daten hätten veröffentlicht werden dürfen.",
+      "Es ist unklar, ob die Daten hätten veröffentlicht werden dürfen"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "That is something I have often thought about.",
+     "answers": [
+      "Das ist etwas, worüber ich oft nachgedacht habe.",
+      "Das ist etwas, worüber ich schon oft nachgedacht habe.",
+      "Das ist etwas, worüber ich häufig nachgedacht habe.",
+      "Das ist etwas, über das ich oft nachgedacht habe."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe mit Herrn Bauer gesprochen, ___ Leiter der Abteilung.",
+     "answers": [
+      "dem"
+     ],
+     "en": "I spoke to Mr Bauer, the head of the department."
+    },
+    {
+     "type": "transform",
+     "prompt": "Korrigieren Sie den Fehler (gemeint ist „apparently“): Das Framing ist scheinbar bewusst gewählt.",
+     "answers": [
+      "Das Framing ist anscheinend bewusst gewählt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Alles, ___ die eigene Echokammer bestätigt, wird geteilt.",
+     "answers": [
+      "was"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Korrigieren Sie den Fehler (in einem Bericht): Er sagte, das Narrativ zeigt die Lage falsch.",
+     "answers": [
+      "Er sagte, das Narrativ zeige die Lage falsch."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Korrigieren Sie den Fehler: Sie bestreitet, dass der Fehler vertuscht werden dürfen hätte.",
+     "answers": [
+      "Sie bestreitet, dass der Fehler hätte vertuscht werden dürfen."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Alles, das die Expertin in ihrem Vortrag gesagt hat, wurde später in der Presse aufgegriffen.",
+     "answers": [
+      "Alles, was die Expertin in ihrem Vortrag gesagt hat, wurde später in der Presse aufgegriffen."
+     ],
+     "explain": "After *alles, nichts, etwas, vieles*, superlatives and whole clauses, the relative pronoun is ***was***, not *das*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Kommission hat im Mai eine wichtige Entscheidung ___ (treffen). Alle ___ (neu) Vorschläge wurden zuvor mit einem externen ___ (der Experte) erörtert. Die Ministerin erklärte, die Fachleute ___ (haben) frühzeitig gewarnt. Trotzdem ___ (werden) der Bericht erst im Herbst veröffentlicht. Alles, ___ darin steht, muss nun geprüft werden.",
+     "answers": [
+      "getroffen | neuen | Experten | hätten | wird | was",
+      "getroffen | neuen | Experten | hätten | wurde | was"
+     ],
+     "en": "The commission took an important decision in May. All the new proposals had previously been discussed with an outside expert. The minister stated that the experts had warned early on. Nevertheless the report will only be published in the autumn. Everything in it must now be checked."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of neutral German (a forum post), give your view on whether exam preparation courses are worth the money, reporting one thing that a teacher told you.",
+     "criteria": "Neutral forum register. Must contain: a prepositional verb with da(r)- + clause (e.g. darauf hinweisen, dass), a was relative clause after alles, etwas or a superlative, reported speech in Konjunktiv I or II, and a correct Nomen-Verb-Verbindung (no eine Entscheidung machen). Basic word order, cases and adjective endings must be accurate. 3-5 sentences.",
+     "model": "Ich halte Vorbereitungskurse nur bedingt für sinnvoll. Das Beste, was ein Kurs bieten kann, ist regelmäßiges Feedback auf die eigenen Texte. Meine Lehrerin sagte, viele Teilnehmende hätten vor allem Probleme mit dem Zeitmanagement. Wer sich darauf einstellt, dass die Prüfung vor allem Routine verlangt, kann die Entscheidung für oder gegen einen Kurs leichter treffen."
+    }
+   ]
+  },
+  {
+   "id": "pruefungsstrategien-c1",
+   "title": "Prüfungsstrategien C1",
+   "explain": "For the exam's format, timings and marking, see the Prüfung page.\n\nThis point is about the habits that help with any demanding C1 task: reading for meaning, listening for attitude, writing to a plan and arguing with a partner.\n\n**Reading.** At C1, the answer is rarely in the same words. If an option repeats an exact phrase from the text, be suspicious – it's often a **distractor**. Look for the *meaning*: *Die Autorin hält die Reform für überfällig* = *Sie fragt sich, warum man so lange gewartet hat*. Watch for words that change everything: *kaum, nicht unbedingt, keineswegs, zumindest, allenfalls*. Don't read every word – first the task, then skim, then read the relevant passage closely. Mut zur Lücke: if you're stuck, mark it and move on. In a gap text, think about fixed combinations (*beruhen auf*); when you put a sentence back into a text, check how it links to the sentences on either side.\n\n**Listening.** Beforehand, read the items, underline key words and **predict** the answer type (a reason? an attitude?). Speakers often **correct themselves**: *Zunächst dachte ich …, aber inzwischen …* – the second statement counts. Attitude depends on tone and modal particles (*ja, eigentlich, durchaus*). Note in Stichpunkten, not sentences.\n\n**Writing.** Spend a few minutes planning (one line per point), write, and keep a few minutes at the end of each text for checking your **personal top three errors**. Treat all the points: each asks for a language function (*Erklären Sie …, Nennen Sie …, Machen Sie einen Vorschlag*). Link them with varied connectors (*zumal, wohingegen, insofern als, folglich*) and give an argued text an introduction and a conclusion. Open with the actual question, not an empty phrase. When you write to someone you don't know well, switch register precisely: *Sehr geehrte …*, *Sie*, Konjunktiv II for polite requests (*Könnten Sie mir bitte … zusenden?*), no colloquialisms. Quality beats length: going far over a word limit rarely helps and creates more errors.\n\n**Speaking.** In a talk: announce your structure, cover every point, finish with a clear opinion, and **watch the time**. Speak freely from your notes; don't read. While your partner gives a talk, listen closely, because a question afterwards is the natural next step. In a discussion: don't give a second monologue. Start the discussion yourself rather than waiting. React (*Da muss ich dir widersprechen …*), ask questions, concede before contradicting (*Ich verstehe deinen Standpunkt, sehe das aber etwas anders*), and cut in politely if your partner talks too long (*Darf ich da kurz einhaken?*). You don't have to reach a consensus, but do sum up your positions: *Unter dem Strich überwiegen für mich die Vorteile.* If a word is missing, **paraphrase** with a relative clause (*Ich meine das System, bei dem …*) – fluency counts more than one perfect word.\n\n**Pitfalls**\n1. **Memorised blocks.** Learned paragraphs and empty phrases (*In der heutigen Zeit …*) are easy to recognise. Use Redemittel, but fill them with real content.\n2. **Overcomplexity.** C1 is not \"as many Nominalstil constructions as possible\". A clear, correct sentence beats a convoluted, wrong one.\n3. **Ignoring the partner.** Long monologues don't work in a discussion, even when they're grammatically perfect.",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "Lesen: An answer option repeats an exact phrase from the text. What should you do?",
+     "options": [
+      "Choose it – identical words prove it's right.",
+      "Check carefully: exact repetition is often a distractor; look for the same meaning.",
+      "Skip the whole task."
+     ],
+     "answer": 1,
+     "explain": "C1 items test meaning. Distractors often reuse words from the text in a different sense."
+    },
+    {
+     "type": "choice",
+     "prompt": "Text: *Die Reform kommt nach Ansicht der Autorin keineswegs zu früh.* Statement: *Die Autorin hält die Reform für verfrüht.*",
+     "options": [
+      "richtig",
+      "falsch",
+      "Text sagt dazu nichts"
+     ],
+     "answer": 1,
+     "explain": "*keineswegs zu früh* = not at all too early – the opposite of *verfrüht*. Small words like *keineswegs, kaum, allenfalls* decide the answer."
+    },
+    {
+     "type": "choice",
+     "prompt": "Text: *Zunächst hielt ich das Projekt für Geldverschwendung, inzwischen sehe ich das anders.* What is the speaker's current attitude?",
+     "options": [
+      "negative",
+      "more positive than before",
+      "indifferent"
+     ],
+     "answer": 1,
+     "explain": "In Hören and Lesen the **final** position counts; *zunächst … inzwischen* signals a change of mind."
+    },
+    {
+     "type": "choice",
+     "prompt": "Hören: How should you use the reading time before a recording?",
+     "options": [
+      "Relax and close your eyes.",
+      "Read the items, underline key words and predict what kind of answer you need.",
+      "Translate every item into your language."
+     ],
+     "answer": 1,
+     "explain": "Prediction lets you recognise the relevant passage when it comes."
+    },
+    {
+     "type": "choice",
+     "prompt": "Schreiben Teil 1: You have 75 minutes for both parts. Which plan is most sensible?",
+     "options": [
+      "Write Teil 1 straight away without planning, then Teil 2.",
+      "Plan briefly, write, and keep a few minutes at the end of each part to check your typical errors.",
+      "Write a full draft of both texts and then copy them out."
+     ],
+     "answer": 1,
+     "explain": "There's no time for full drafts. Short planning plus targeted checking is the most efficient."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which opening is best for a C1 argumentative text?",
+     "options": [
+      "In der heutigen Zeit ist das ein sehr wichtiges Thema.",
+      "Ob Hochschulen KI-Werkzeuge verbieten sollten, wird derzeit kontrovers diskutiert – nicht zuletzt, weil kaum klare Regeln existieren.",
+      "Ich möchte jetzt über KI schreiben."
+     ],
+     "answer": 1,
+     "explain": "A good introduction names the specific question and why it matters. Option 1 is an empty phrase; option 3 is too simple for C1."
+    },
+    {
+     "type": "gap",
+     "prompt": "Konnektor (= *besonders weil*): Das Angebot ist sinnvoll, ___ es kaum Alternativen gibt.",
+     "answers": [
+      "zumal"
+     ],
+     "en": "The offer makes sense, especially as there are hardly any alternatives."
+    },
+    {
+     "type": "gap",
+     "prompt": "Konnektor (= *während dagegen*): Die einen fordern ein Verbot, ___ die anderen auf Eigenverantwortung setzen.",
+     "answers": [
+      "wohingegen",
+      "während"
+     ],
+     "en": "Some demand a ban, whereas others rely on personal responsibility."
+    },
+    {
+     "type": "transform",
+     "prompt": "Schreiben Teil 2: Make this sentence suitable for a formal e-mail: Schickt mir mal bitte die Unterlagen!",
+     "answers": [
+      "Könnten Sie mir bitte die Unterlagen schicken?",
+      "Könnten Sie mir bitte die Unterlagen zusenden?",
+      "Ich wäre Ihnen dankbar, wenn Sie mir die Unterlagen schicken könnten.",
+      "Ich wäre Ihnen dankbar, wenn Sie mir die Unterlagen zusenden könnten.",
+      "Würden Sie mir bitte die Unterlagen schicken?",
+      "Würden Sie mir bitte die Unterlagen zusenden?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Sprechen: Paraphrase the missing word *Mülltrennung*: Ich meine … (complete the sentence with a relative clause)",
+     "answers": [
+      "Ich meine das System, bei dem man den Müll in verschiedene Tonnen sortiert.",
+      "Ich meine das System, bei dem man den Abfall in verschiedene Tonnen sortiert.",
+      "Ich meine das System, bei dem man den Müll nach Material trennt.",
+      "Ich meine das, was man macht, wenn man den Müll in verschiedene Tonnen sortiert."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Sprechen Teil 2: Your partner has been talking for over a minute. What do you do?",
+     "options": [
+      "Wait silently until the examiner stops him.",
+      "Cut in politely: *Darf ich da kurz einhaken?* and react to his point.",
+      "Start your own prepared monologue."
+     ],
+     "answer": 1,
+     "explain": "Interaction is assessed. Polite interruption plus a reaction shows C1-level discourse skills."
+    },
+    {
+     "type": "order",
+     "words": [
+      "Darf",
+      "ich",
+      "da",
+      "kurz",
+      "einhaken",
+      "?"
+     ],
+     "answers": [
+      "Darf ich da kurz einhaken?",
+      "Darf ich da kurz einhaken"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Unter",
+      "dem",
+      "Strich",
+      "überwiegen",
+      "für",
+      "mich",
+      "die",
+      "Vorteile",
+      "."
+     ],
+     "answers": [
+      "Unter dem Strich überwiegen für mich die Vorteile.",
+      "Für mich überwiegen unter dem Strich die Vorteile.",
+      "Unter dem Strich überwiegen die Vorteile für mich."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I understand your point, but I see it somewhat differently.",
+     "answers": [
+      "Ich verstehe Ihren Standpunkt, sehe das aber etwas anders.",
+      "Ich verstehe Ihren Standpunkt, aber ich sehe das etwas anders.",
+      "Ich verstehe deinen Standpunkt, sehe das aber etwas anders.",
+      "Ich verstehe deinen Standpunkt, aber ich sehe das etwas anders.",
+      "Ich verstehe Ihr Argument, sehe das aber etwas anders.",
+      "Ich verstehe Ihren Punkt, sehe das aber etwas anders.",
+      "Ich kann Ihren Standpunkt nachvollziehen, sehe das aber etwas anders.",
+      "Ich verstehe Ihren Standpunkt, sehe es aber etwas anders."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Konnektor: Die Studie stützt sich auf nur 50 Befragte, ___ lassen sich die Ergebnisse kaum verallgemeinern.",
+     "options": [
+      "zumal",
+      "folglich",
+      "wohingegen"
+     ],
+     "answer": 1,
+     "explain": "*folglich* (= as a result) is an adverb connector, so the verb follows it directly: *folglich lassen sich …*. *zumal* and *wohingegen* are subordinators and would need the verb last."
+    },
+    {
+     "type": "choice",
+     "prompt": "Konnektor: Der Vorschlag ist nur ___ sinnvoll, als er die Kosten tatsächlich senkt.",
+     "options": [
+      "zumal",
+      "folglich",
+      "insofern"
+     ],
+     "answer": 2,
+     "explain": "*insofern … als* limits a claim: it holds only to the extent that the condition is met. The *als* later in the sentence is the signal."
+    },
+    {
+     "type": "choice",
+     "prompt": "Lesen Teil 1 style: Das Ergebnis ___ auf einer Befragung von 2000 Personen.",
+     "options": [
+      "bezieht",
+      "handelt",
+      "beruht",
+      "liegt"
+     ],
+     "answer": 2,
+     "explain": "*auf etwas beruhen* = to be based on. *sich beziehen auf* would need *sich*, and *handeln von* and *liegen an* take other prepositions. This part tests such collocations."
+    },
+    {
+     "type": "choice",
+     "prompt": "Lesen Teil 3 style. Which sentence fills the gap? *Viele Städte setzen auf autofreie Zentren. ___ Der Einzelhandel befürchtet dagegen Umsatzeinbußen.*",
+     "options": [
+      "Deshalb hat der Einzelhandel nichts mehr zu befürchten.",
+      "Die Anwohner begrüßen vor allem die bessere Luft.",
+      "In vielen Städten gibt es allerdings gar kein Zentrum."
+     ],
+     "answer": 1,
+     "explain": "*dagegen* needs a contrasting group before it. Check what the sentence after the gap refers back to: here, a positive view from another group."
+    },
+    {
+     "type": "choice",
+     "prompt": "Schreiben Teil 2: which opening suits a complaint to your manager, Herr Lorenz?",
+     "options": [
+      "Hallo Herr Lorenz, die neue Regelung ist echt unmöglich!",
+      "Lieber Chef, ich schreibe Ihnen, weil ich mich beschweren muss.",
+      "Sehr geehrter Herr Lorenz, ich verstehe durchaus, dass die neue Regelung notwendig ist, möchte Sie aber auf einige Schwierigkeiten hinweisen."
+     ],
+     "answer": 2,
+     "explain": "Formal salutation, polite understanding first, then the problem, in the *Sie* form. Politeness conventions are part of the assessment in Teil 2."
+    },
+    {
+     "type": "choice",
+     "prompt": "Sprechen Teil 1: your partner has finished the Vortrag. What do you do?",
+     "options": [
+      "Ask a question about the talk.",
+      "Give your own talk straight away.",
+      "Tell the examiner your opinion of its grammar."
+     ],
+     "answer": 0,
+     "explain": "Each talk is followed by about two minutes of questions from the partner and examiners, and your question shows you were listening."
+    },
+    {
+     "type": "choice",
+     "prompt": "Text: *Die Wirksamkeit des Mittels wird keineswegs bestritten.* Statement: *Die Wirksamkeit ist umstritten.*",
+     "options": [
+      "richtig",
+      "falsch",
+      "Text sagt dazu nichts"
+     ],
+     "answer": 1,
+     "explain": "*keineswegs bestritten* means nobody disputes it, so the statement is wrong."
+    },
+    {
+     "type": "choice",
+     "prompt": "Text: *Der Zielkonflikt lässt sich kaum auflösen.* Which option says the same thing?",
+     "options": [
+      "Der Konflikt zwischen den Zielen ist fast unlösbar.",
+      "Der Zielkonflikt lässt sich leicht auflösen.",
+      "Es gibt keinen Zielkonflikt."
+     ],
+     "answer": 0,
+     "explain": "Look for the meaning, not the same words: *kaum* = almost not."
+    },
+    {
+     "type": "gap",
+     "prompt": "Darf ich da kurz einhaken? Ihr Argument überzeugt mich nur ___, denn die Folgen sind ja nicht unumkehrbar (only to a limited extent).",
+     "answers": [
+      "bedingt"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Hallo Frau Weber, ich wollte mal fragen, ob ich die Prüfung verschieben kann.",
+     "answers": [
+      "Sehr geehrte Frau Weber, ich möchte Sie fragen, ob ich die Prüfung verschieben kann.",
+      "Sehr geehrte Frau Weber, hiermit möchte ich Sie fragen, ob ich die Prüfung verschieben kann.",
+      "Sehr geehrte Frau Weber, ich möchte fragen, ob ich die Prüfung verschieben kann.",
+      "Sehr geehrte Frau Weber, ich möchte Sie fragen, ob es möglich ist, die Prüfung zu verschieben.",
+      "Sehr geehrte Frau Weber, ich möchte anfragen, ob ich die Prüfung verschieben kann.",
+      "Sehr geehrte Frau Weber, ich möchte Sie fragen, ob ich die Prüfung verschieben könnte.",
+      "Sehr geehrte Frau Weber, ich würde gern wissen, ob ich die Prüfung verschieben kann.",
+      "Sehr geehrte Frau Weber, ich würde Sie gern fragen, ob ich die Prüfung verschieben kann.",
+      "Sehr geehrte Frau Weber, ich möchte Sie fragen, ob ich die Prüfung verschieben darf."
+     ],
+     "explain": "Register costs marks in Schreiben Teil 2: a (semi-)formal e-mail opens with *Sehr geehrte Frau …*, and *ich wollte mal fragen* is spoken. Say *ich möchte Sie fragen*, or *ob es möglich ist*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Frage, ob Sprachprüfungen noch zeitgemäß sind, wird derzeit viel ___. Meiner ___ nach sind sie trotz aller Schwächen unverzichtbar. Dafür ___ vor allem, dass sie Leistungen vergleichbar machen. Dagegen ___ sich einwenden, dass sie die Sprachpraxis nur begrenzt abbilden. ___ lässt sich festhalten, dass gute Prüfungen den Unterricht sinnvoll ergänzen.",
+     "answers": [
+      "diskutiert | Meinung | spricht | lässt | Abschließend",
+      "diskutiert | Meinung | spricht | lässt | Zusammenfassend",
+      "diskutiert | Ansicht | spricht | lässt | Abschließend",
+      "diskutiert | Ansicht | spricht | lässt | Zusammenfassend",
+      "diskutiert | Auffassung | spricht | lässt | Abschließend",
+      "diskutiert | Auffassung | spricht | lässt | Zusammenfassend",
+      "debattiert | Meinung | spricht | lässt | Abschließend",
+      "debattiert | Meinung | spricht | lässt | Zusammenfassend",
+      "debattiert | Ansicht | spricht | lässt | Abschließend",
+      "debattiert | Ansicht | spricht | lässt | Zusammenfassend",
+      "debattiert | Auffassung | spricht | lässt | Abschließend",
+      "debattiert | Auffassung | spricht | lässt | Zusammenfassend"
+     ],
+     "en": "The question of whether language exams are still in keeping with the times is much discussed at present. In my opinion they are indispensable, for all their weaknesses. The main argument for them is that they make achievements comparable. Against this it can be objected that they reflect language practice only to a limited extent. In conclusion, good exams can be said to complement teaching in a useful way."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of neutral German, write the opening of a Goethe C1 Schreiben Teil 1 forum post on the question 'Are language certificates still useful in the age of AI translation?'",
+     "criteria": "Neutral forum register (no slang, no Sehr geehrte). Must introduce the topic in the writer's own words rather than copying the question, state a clear position, and signal how the post will proceed (e.g. Im Folgenden möchte ich …). At least one formal connector and one complex sentence. Must read as the start of a text, without a conclusion. 3-5 sentences.",
+     "model": "Seit Übersetzungsprogramme immer bessere Ergebnisse liefern, stellen sich viele die Frage, wozu man noch Sprachzertifikate brauche. Ich bin der Auffassung, dass solche Nachweise keineswegs überflüssig geworden sind. Zwar lassen sich Texte heute in Sekunden übertragen, doch ein Gespräch kann keine Software ersetzen. Im Folgenden möchte ich zunächst auf den Arbeitsmarkt eingehen und anschließend einige Nachteile der Prüfungen beleuchten."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "„Wir suchen nicht nach Fehlern“ – Interview mit einer Prüferin",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Redaktion",
+    "de": "Frau Dr. Lenz, Sie nehmen seit fünfzehn Jahren mündliche C1-Prüfungen ab. Woran erkennen Sie in den ersten Minuten, ob jemand bestehen wird?",
+    "en": "Dr Lenz, you've been conducting oral C1 exams for fifteen years. How do you tell in the first few minutes whether someone will pass?"
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Ehrlich gesagt: gar nicht. Ich habe Kandidaten erlebt, die anfangs so nervös waren, dass sie sich bei jedem zweiten Satz verhaspelt haben, und die am Ende souverän diskutiert haben.",
+    "en": "To be honest, I can't. I've seen candidates who were so nervous at first that they stumbled over every second sentence and who ended up discussing with complete assurance."
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Umgekehrt gibt es Leute, die mit einer perfekt einstudierten Einleitung beginnen – und nach drei Minuten merkt man, dass dahinter nicht viel kommt.",
+    "en": "Conversely, there are people who start with a perfectly rehearsed introduction – and after three minutes you notice there isn't much behind it."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Auswendiglernen ist also keine gute Strategie?",
+    "en": "So learning things by heart isn't a good strategy?"
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Redemittel auswendig zu lernen, ist durchaus sinnvoll. Problematisch wird es, wenn ganze Absätze abgespult werden, die zu jedem Thema passen sollen.",
+    "en": "Learning useful phrases by heart is certainly sensible. It becomes a problem when whole paragraphs are reeled off that are meant to fit any topic."
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Wir Prüfer hören diese Worthülsen jeden Tag. Wenn jemand sagt „In der heutigen globalisierten Welt gewinnt dieses Thema zunehmend an Bedeutung“, dann weiß ich noch nichts über seine Sprachkompetenz – nur über sein Gedächtnis.",
+    "en": "We examiners hear these empty phrases every day. When someone says 'In today's globalised world this topic is becoming increasingly important', I still know nothing about their language ability – only about their memory."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Was bewerten Sie stattdessen?",
+    "en": "What do you assess instead?"
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Vor allem, ob jemand auf das eingeht, was gerade passiert. Im Vortrag heißt das: Hat er einen roten Faden, kann er seine Meinung begründen und an einem Beispiel veranschaulichen?",
+    "en": "Above all, whether someone responds to what is actually happening. In the presentation that means: does he have a common thread, can he justify his opinion and illustrate it with an example?"
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "In der Diskussion ist es noch deutlicher. Da gibt es Paare, die zwei Monologe hintereinander halten, als säßen sie in getrennten Räumen.",
+    "en": "In the discussion it's even clearer. There are pairs who give two monologues one after the other, as if they were sitting in separate rooms."
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Eine gute Diskussion erkennt man daran, dass die beiden aufeinander reagieren, nachhaken, einlenken, auch mal widersprechen – und am Ende vielleicht auf einen gemeinsamen Nenner kommen.",
+    "en": "You can recognise a good discussion by the fact that the two react to each other, probe, give way, sometimes contradict – and perhaps find common ground at the end."
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Zuspitzen darf man durchaus; nur sollte man die Gegenseite nicht verzerren oder das Problem verharmlosen.",
+    "en": "You're certainly allowed to put things sharply; you just shouldn't distort the other side or play the problem down."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Viele Kandidaten haben Angst vor Fehlern. Wie streng sind Sie da?",
+    "en": "Many candidates are afraid of making mistakes. How strict are you about that?"
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Auf C1-Niveau erwartet niemand Fehlerfreiheit. Ein falscher Artikel hier und da fällt kaum ins Gewicht.",
+    "en": "At C1 level nobody expects freedom from errors. A wrong article here and there hardly matters."
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Was eher Punkte kostet, ist Vermeidung: Wer aus Angst nur noch einfache Hauptsätze bildet, zeigt nicht, was er kann.",
+    "en": "What tends to cost points is avoidance: anyone who only forms simple main clauses out of fear doesn't show what they can do."
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Und wer ins Stocken gerät, weil ihm ein Wort fehlt, sollte es einfach umschreiben. Das ist keine Schwäche, sondern genau die Kompetenz, die wir sehen wollen.",
+    "en": "And anyone who falters because a word escapes them should simply paraphrase it. That's not a weakness but exactly the skill we want to see."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Und im schriftlichen Teil?",
+    "en": "And in the written part?"
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Da scheitern erstaunlich viele nicht an der Sprache, sondern am Zeitmanagement. Sie schreiben einen langen, schönen ersten Teil und haben für die formelle E-Mail nur noch zehn Minuten.",
+    "en": "There, an astonishing number of people fail not because of the language but because of time management. They write a long, beautiful first part and only have ten minutes left for the formal e-mail."
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Oder sie vergessen einen Leitpunkt. Bei der Aufgabenerfüllung ist das fatal, so elegant der Rest auch formuliert sein mag.",
+    "en": "Or they forget one of the content points. For task completion that's fatal, however elegantly the rest may be phrased."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Und beim Lesen und Hören? Da kann man ja nicht viel falsch machen, außer etwas nicht zu verstehen.",
+    "en": "And in reading and listening? You can't do much wrong there, except not understand something."
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Doch, durchaus. Viele suchen im Text nach genau den Wörtern, die in der Aufgabe stehen. Wenn eine Antwort aber fast wörtlich aus dem Text übernommen ist, sollte man misstrauisch werden – oft ist genau das der Distraktor.",
+    "en": "Oh yes, you can. Many people look in the text for exactly the words in the task. But if an answer is taken almost word for word from the text, you should be suspicious – that's often precisely the distractor."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Haben Sie einen Tipp für die letzten Wochen vor der Prüfung?",
+    "en": "Do you have a tip for the last few weeks before the exam?"
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Machen Sie mindestens einen Modellsatz unter echten Bedingungen, mit Uhr und ohne Wörterbuch. Dann wissen Sie, wo Ihre Zeit bleibt.",
+    "en": "Do at least one practice paper under real conditions, with a clock and without a dictionary. Then you'll know where your time goes."
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Und führen Sie ein Fehlerprotokoll: Die meisten Menschen machen nicht hundert verschiedene Fehler, sondern immer wieder dieselben fünf.",
+    "en": "And keep an error log: most people don't make a hundred different mistakes, but the same five again and again."
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Wer die kennt, kann am Ende gezielt Korrektur lesen, statt den ganzen Text noch einmal flüchtig zu überfliegen.",
+    "en": "If you know them, you can proofread specifically at the end instead of skimming the whole text again hastily."
+   },
+   {
+    "who": "Redaktion",
+    "de": "Und gegen Lampenfieber?",
+    "en": "And for stage fright?"
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Da hilft nur eins: sich klarmachen, dass wir nicht gegen die Kandidaten arbeiten. Wir suchen nicht nach Fehlern, sondern nach Belegen dafür, was jemand kann. Das klingt banal, nimmt aber vielen den Druck.",
+    "en": "Only one thing helps there: realising that we're not working against the candidates. We're not looking for mistakes but for evidence of what someone can do. That sounds trivial, but it takes the pressure off many people."
+   },
+   {
+    "who": "Claudia Lenz",
+    "de": "Gegen Schlaflosigkeit vor der Prüfung gibt es allerdings kein Wundermittel; Bewegung und ein früher Feierabend helfen mehr als ein letzter Modellsatz.",
+    "en": "There's no miracle cure for sleeplessness before the exam, though; exercise and finishing early help more than one last practice paper."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was sagt Frau Lenz über den ersten Eindruck in der mündlichen Prüfung?",
+    "options": [
+     "Er ist meist zuverlässig.",
+     "Er sagt wenig darüber aus, ob jemand besteht.",
+     "Nervöse Kandidaten bestehen grundsätzlich nicht."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie beurteilt sie das Auswendiglernen?",
+    "options": [
+     "Redemittel zu lernen ist sinnvoll, auswendig gelernte Absätze für jedes Thema dagegen nicht.",
+     "Sie rät grundsätzlich davon ab, etwas auswendig zu lernen.",
+     "Je mehr man auswendig lernt, desto besser ist die Note."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Woran erkennt man laut Frau Lenz eine gute Diskussion?",
+    "options": [
+     "Beide Kandidaten sprechen gleich lang.",
+     "Die Kandidaten reagieren aufeinander und suchen eventuell einen Konsens.",
+     "Ein Kandidat überzeugt den anderen vollständig."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was kostet nach ihrer Erfahrung eher Punkte als einzelne Fehler?",
+    "options": [
+     "Komplexe Sätze.",
+     "Umschreibungen.",
+     "Das Vermeiden schwieriger Strukturen aus Angst."
+    ],
+    "answer": 2
+   },
+   {
+    "type": "choice",
+    "prompt": "Welches Problem nennt sie im schriftlichen Teil?",
+    "options": [
+     "Viele schreiben zu kurz.",
+     "Viele teilen ihre Zeit schlecht ein oder vergessen einen Leitpunkt.",
+     "Viele verwenden zu viele Konnektoren."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Frau Lenz empfiehlt, ein ___ zu führen, weil die meisten Menschen immer wieder dieselben Fehler machen.",
+    "answers": [
+     "Fehlerprotokoll"
+    ]
+   }
+  ]
+ },
+ "speak": {
+  "title": "Simulation: Goethe-Zertifikat C1, Sprechen",
+  "setting_en": "A simulation of the Goethe-Zertifikat C1 Sprechen module (about 20 minutes, after 20 minutes of preparation without aids; you may use your notes but should speak freely). Warm-up: a few short personal questions. Teil 1, Vortrag: choose one of two topics and speak for about five minutes, then answer about two minutes of questions. Your partner then gives her own talk, and you ask her a question. Topic A, 'Lebenslanges Lernen – Pflicht oder Privatsache?': Geben Sie ein Beispiel. Argumentieren Sie für oder gegen eine Pflicht zur Weiterbildung. Äußern Sie sich: Wer sollte die Kosten tragen? Machen Sie einen Vorschlag, wie Weiterbildung für alle erreichbar wird. Topic B, 'Sollte der Eintritt in Museen kostenlos sein?': Geben Sie ein Beispiel aus Ihrem Heimatland oder einem anderen Land. Argumentieren Sie dafür oder dagegen. Äußern Sie sich: Wie sollten Museen sonst finanziert werden? Machen Sie einen Vorschlag, wie sie mehr Publikum erreichen könnten. Teil 2, Diskussion: about five minutes with your partner. Read this input: 'Immer mehr Schulen schränken die private Nutzung von Smartphones ein. Befürworter hoffen auf mehr Konzentration und weniger Mobbing, Kritiker halten Verbote für wirkungslos und fordern mehr Medienbildung.' You're colleagues discussing whether your local school should ban phones. Kommentieren Sie: Was halten Sie von einem Verbot? Begründen Sie Ihre Haltung. Gehen Sie auf die Situation in Ihrem Heimatland oder einem anderen Land ein. Einigen Sie sich auf eine Empfehlung für die Schule. At the end, the examiner gives you feedback on the C1 criteria (task completion, coherence or interaction, vocabulary, structures, pronunciation).",
+  "role": "Claude plays two people and makes clear who is speaking. (1) Dr. Andreas Wagner, the examiner: formal 'Sie', neutral and professional, keeps time strictly, begins with one or two warm-up questions, announces each part and gives the instructions as in the real exam, doesn't assign the first word in Teil 2, intervenes only if needed (e.g. if the learner goes far over time or the discussion stalls), and at the end gives honest, specific feedback with two strengths and two points to improve, with examples of what the learner said. (2) Lucía Fernández, 34, the exam partner, an architect from Argentina at strong C1 level: gives her own presentation of about five minutes on the other topic when it is her turn and invites a question, asks the learner a pointed question after the learner's talk, and in Teil 2 (informal, friendly 'du' as a colleague) argues the opposite side with conviction, sometimes talks too long or overgeneralises so the learner has to cut in and qualify. Both speak at full native complexity and normal speed.",
+  "goals": [
+   "Outline your talk (Mein Vortrag gliedert sich in …)",
+   "Cover all four task points in your talk",
+   "Answer a follow-up question on your talk",
+   "Ask Lucía a question about her talk",
+   "Give your view on the phone ban with a reason",
+   "Concede a point before contradicting it (Zwar …, allerdings …)",
+   "Cut in on a sweeping claim (Darf ich da kurz einhaken?)",
+   "Propose a recommendation you can both accept (Können wir uns darauf einigen, dass …?)"
+  ],
+  "opener": "Guten Tag und herzlich willkommen zur mündlichen Prüfung des Goethe-Zertifikats C1. Mein Name ist Wagner, und das ist Ihre Gesprächspartnerin, Frau Fernández. Bevor wir beginnen, erzählen Sie uns bitte kurz, wie Sie heißen und seit wann Sie Deutsch lernen. Danach kommen wir zu Teil 1, dem Vortrag: Sie haben sich in der Vorbereitungszeit für Thema A, „Lebenslanges Lernen – Pflicht oder Privatsache?“, oder für Thema B, „Sollte der Eintritt in Museen kostenlos sein?“, entschieden. Nennen Sie dann bitte Ihr Thema und erläutern Sie die Gliederung Ihres Vortrags. Sie haben etwa fünf Minuten.",
+  "useful": [
+   "Ich habe mich für das Thema … entschieden, weil es mich persönlich betrifft.",
+   "Mein Vortrag gliedert sich in drei Teile: Zunächst …, anschließend …, und abschließend …",
+   "Vergleicht man die Situation in Deutschland mit der in meinem Heimatland, fällt auf, dass …",
+   "Zwar ist nicht von der Hand zu weisen, dass …, allerdings …",
+   "Unter dem Strich überwiegen für mich die Vorteile, zumal …",
+   "Darf ich da kurz einhaken? Das würde ich so pauschal nicht sagen.",
+   "Wenn ich dich richtig verstehe, meinst du, dass … Habe ich das richtig zusammengefasst?",
+   "Können wir uns vielleicht darauf einigen, dass …?"
+  ],
+  "lines": [
+   {
+    "de": "Ich habe mich für das Thema „Lebenslanges Lernen“ entschieden, weil es mich persönlich betrifft.",
+    "en": "I chose the topic 'lifelong learning' because it affects me personally.",
+    "frame": "Ich habe mich für das Thema … entschieden, weil es mich persönlich betrifft."
+   },
+   {
+    "de": "Mein Vortrag gliedert sich in drei Teile: Zunächst ein Beispiel, anschließend meine Argumente, und abschließend ein Vorschlag.",
+    "en": "My talk has three parts: first an example, then my arguments, and finally a proposal."
+   },
+   {
+    "de": "Vergleicht man die Situation in Deutschland mit der in meinem Heimatland, fällt auf, dass Weiterbildung dort Privatsache ist.",
+    "en": "If you compare the situation in Germany with that in my home country, what stands out is that further training there is a private matter."
+   },
+   {
+    "de": "Zwar ist nicht von der Hand zu weisen, dass Handys ablenken, allerdings löst ein Verbot das Problem nicht.",
+    "en": "Admittedly there's no denying that phones are a distraction, but a ban doesn't solve the problem.",
+    "frame": "Zwar ist nicht von der Hand zu weisen, dass …, allerdings …"
+   },
+   {
+    "de": "Unter dem Strich überwiegen für mich die Vorteile, zumal alle davon profitieren.",
+    "en": "On balance the advantages win out for me, especially as everyone benefits."
+   },
+   {
+    "de": "Darf ich da kurz einhaken? Das würde ich so pauschal nicht sagen.",
+    "en": "May I come in there for a moment? I wouldn't put it in such sweeping terms."
+   },
+   {
+    "de": "Wenn ich dich richtig verstehe, meinst du, dass Verbote nichts bringen. Habe ich das richtig zusammengefasst?",
+    "en": "If I understand you correctly, you mean that bans achieve nothing. Have I summed that up correctly?",
+    "frame": "Wenn ich dich richtig verstehe, meinst du, dass … Habe ich das richtig zusammengefasst?"
+   },
+   {
+    "de": "Können wir uns vielleicht darauf einigen, dass Handys nur im Unterricht verboten werden?",
+    "en": "Can we perhaps agree that phones are only banned during lessons?",
+    "frame": "Können wir uns vielleicht darauf einigen, dass …?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Goethe-Zertifikat C1, Schreiben simulation (75 minutes, no aids; both texts together at least 350 words). Teil 1 (about 50 minutes, about 230 words): for the online forum of a news magazine, write a contribution to the discussion 'Arbeitszeit verkürzen – 30 Stunden für alle?', dealing with its four points in a neutral register. Teil 2 (about 25 minutes, about 120 words): your department is to be available on Saturdays from next month. Write a formal e-mail to your manager, Herr Lorenz, dealing with its four points. Then check both texts for your personal top three errors.",
+  "task_de": "Teil 1 (circa 230 Wörter): Für das Onlineforum eines Nachrichtenmagazins verfassen Sie einen Diskussionsbeitrag zum Thema „Arbeitszeit verkürzen – 30 Stunden für alle?“. Teil 2 (circa 120 Wörter): Ihre Abteilung soll ab dem nächsten Monat auch samstags erreichbar sein. Schreiben Sie eine E-Mail an Ihren Vorgesetzten, Herrn Lorenz. Bearbeiten Sie in beiden Teilen alle Punkte. Bei der Bewertung wird darauf geachtet, wie genau die Punkte bearbeitet sind, wie korrekt der Text ist und wie gut Sätze und Abschnitte miteinander verknüpft sind.",
+  "points": [
+   "Teil 1: Erklären Sie, warum sich viele Menschen kürzere Arbeitszeiten wünschen.",
+   "Teil 1: Argumentieren Sie anhand eines Beispiels für oder gegen die 30-Stunden-Woche.",
+   "Teil 1: Nennen Sie mögliche Folgen für Unternehmen.",
+   "Teil 1: Erläutern Sie eine Alternative zu einer allgemeinen Arbeitszeitverkürzung.",
+   "Teil 2: Zeigen Sie zu Beginn höflich Verständnis für die Gründe der Entscheidung.",
+   "Teil 2: Schildern Sie, welche Schwierigkeiten die Regelung für Sie mit sich bringt.",
+   "Teil 2: Nennen Sie Bedingungen, unter denen Sie zustimmen könnten.",
+   "Teil 2: Schlagen Sie einen Kompromiss vor."
+  ],
+  "min_words": 350
+ },
+ "real": [
+  {
+   "title": "Goethe-Zertifikat C1 Modellsatz",
+   "source": "Goethe-Institut",
+   "kind": "model test (PDF)",
+   "url": "https://www.goethe.de/pro/relaunch/prf/materialien/C1_modular/c1-modular_modellsatz.pdf",
+   "minutes": 200,
+   "task": "The official model test of the current format, with answers and sample answers. Do at least one module under real conditions, with a clock and no dictionary, and log your errors by type. Over your last weeks, do them all. Beware of the older Modellsatz at other goethe.de addresses: its format ended in 2023."
+  },
+  {
+   "title": "Goethe-Zertifikat C1, Modellsatz: barrierefrei online üben",
+   "source": "Goethe-Institut",
+   "kind": "online practice",
+   "url": "https://bfu.goethe.de/c1mod/",
+   "minutes": 105,
+   "task": "The model test online, with audio for Hören. Do Lesen and Hören here, since the answers are checked automatically. Note which part costs you the most points, and use the strategies from this unit on that part next time. Schreiben needs a teacher's correction, and Sprechen can't be practised here: use this unit's tasks for those."
+  }
+ ]
+}

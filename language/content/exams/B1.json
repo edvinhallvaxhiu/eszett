@@ -1,0 +1,971 @@
+{
+  "level": "B1",
+  "guide": "## Goethe-Zertifikat B1\n\nThe exam has four modules, and you can sit and pass them separately. These details are from memory, so check Goethe's current handbook for exact timings.\n\n- **Lesen (about 65 min):** a blog, articles, adverts, opinions, rules. Spend your time by the points on offer, and on matching tasks, cross out each option you use.\n- **Hören (about 40 min):** announcements, a radio talk, a discussion. Some recordings are played only once, so answer as you listen and don't dwell on a missed item.\n- **Schreiben (about 60 min):** a personal email, an opinion post and a polite message. Plan for two minutes first, then cover every point in the task.\n- **Sprechen (about 15 min, in pairs):** plan something together, give a short presentation, respond to questions. Prepare a clear outline: topic, your experience, the situation at home, pros and cons, conclusion.\n\nHere, the Prüfung page has five parts. **Written** is 40 typed questions from the whole level (75% passes). **Lesen** and **Hören** are timed sets in the exam's formats (60% passes), with two plays per Hören task. **Sprechen** puts Claude in the examiner's and partner's seats. **Schreiben** scores you on the exam's criteria.\n\nTake Lesen and Hören under time and review the wrong answers with Claude. The **Sprachbausteine** set is for the telc B1 exam, not Goethe. Goethe doesn't have that part, but it's good grammar practice either way.",
+  "sets": [
+    {
+      "id": "b1-lesen-1",
+      "part": "lesen",
+      "title": "Lesen: Alltag und Stadt",
+      "minutes": 50,
+      "tasks": [
+        {
+          "title": "Teil 1: Blogeintrag",
+          "instructions": "Lesen Sie den Text. Sind die Aussagen richtig oder falsch?",
+          "text": "## Ein Jahr ohne Auto\n\nHallo zusammen! Heute vor einem Jahr habe ich mein altes Auto verkauft. Eigentlich wollte ich das gar nicht. Aber nach dem Umzug von Kassel nach Leipzig habe ich in der Nähe meiner Wohnung keinen Parkplatz gefunden, und die Reparaturen wurden immer teurer. Also habe ich mir gesagt: Ich probiere es einfach zwölf Monate lang ohne Auto aus.\n\nAm Anfang war es ziemlich anstrengend. Zu meiner Arbeit in der Klinik fahre ich 25 Minuten mit dem Fahrrad, und im letzten Winter bin ich oft nass und müde angekommen. Inzwischen nehme ich bei schlechtem Wetter die Straßenbahn. Das dauert zwar zehn Minuten länger, aber ich kann unterwegs lesen.\n\nSchwierig wird es nur, wenn ich meine Eltern besuche. Sie wohnen auf dem Land, und der letzte Bus fährt dort schon um 18 Uhr. Deshalb leihe ich mir etwa einmal im Monat ein Auto bei einer Carsharing-Firma.\n\nGespart habe ich übrigens weniger, als ich gedacht hatte: Die Monatskarte, das Carsharing und ein neues Fahrrad kosten auch Geld. Trotzdem bleibt am Monatsende etwas mehr übrig als früher. Am meisten freue ich mich aber darüber, dass ich nie mehr einen Parkplatz suchen muss und fitter bin als vorher. Ein neues Auto kaufe ich vorerst nicht, auch wenn meine Schwester sagt, dass ich das spätestens mit Kindern tun werde. Mal sehen!\n\n*Lena*",
+          "questions": [
+            {
+              "prompt": "Lena hat ihr Auto verkauft, weil sie etwas für die Umwelt tun wollte.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "The reasons she gives are practical: she found no parking space near her flat and the repairs were getting more expensive. The environment is not mentioned."
+            },
+            {
+              "prompt": "Mit der Straßenbahn ist Lena schneller bei der Arbeit als mit dem Fahrrad.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "She says of the tram: \"Das dauert zwar zehn Minuten länger\", so the bike is faster."
+            },
+            {
+              "prompt": "Am Abend ist es schwierig, mit dem Bus zu Lenas Eltern zu kommen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "Her parents live in the country and \"der letzte Bus fährt dort schon um 18 Uhr\"."
+            },
+            {
+              "prompt": "Lena benutzt ungefähr einmal im Monat ein Carsharing-Auto.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "She writes that she borrows a car \"etwa einmal im Monat\" from a car-sharing company."
+            },
+            {
+              "prompt": "Ohne Auto hat Lena am Ende des Monats etwas mehr Geld als früher.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "She saved less than expected, but \"trotzdem bleibt am Monatsende etwas mehr übrig als früher\"."
+            },
+            {
+              "prompt": "Lena hat entschieden, nie wieder ein Auto zu kaufen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "She only says she won't buy one \"vorerst\" (for now) and ends with \"Mal sehen!\", so nothing is decided for good."
+            }
+          ]
+        },
+        {
+          "title": "Teil 2: Zeitungsartikel",
+          "instructions": "Lesen Sie den Text und die Aufgaben. Wählen Sie die richtige Lösung: a, b oder c.",
+          "text": "## Bohrmaschine statt Roman: Stadtbibliothek verleiht jetzt auch Geräte\n\nWer in Wiesenburg nur einmal ein Regal an die Wand hängen möchte, muss dafür keine Bohrmaschine mehr kaufen. Seit März kann man sie in der Stadtbibliothek ausleihen, genauso wie eine Nähmaschine, ein Zelt oder einen Beamer. Insgesamt stehen rund 120 Gegenstände zur Auswahl.\n\nDie Idee stammt nicht von der Bibliotheksleitung, sondern von zwei Schülerinnen. Für ein Schulprojekt zum Thema Nachhaltigkeit haben Mira Aydın und Jule Bauer ihre Nachbarn gefragt, welche Geräte sie besitzen und wie oft sie diese benutzen. Das Ergebnis: Viele Dinge liegen fast das ganze Jahr im Keller. Mit diesen Zahlen sind die beiden zur Bibliothek gegangen und haben dort sofort Unterstützung gefunden.\n\nDie Geräte sind zum größten Teil Spenden von Bürgerinnen und Bürgern. Bevor etwas ausgeliehen wird, prüft ein pensionierter Elektriker ehrenamtlich, ob es sicher ist. Wer einen gültigen Bibliotheksausweis hat, kann die Dinge zwei Wochen lang kostenlos mitnehmen. Nur wer sie zu spät zurückbringt, muss wie bei Büchern eine kleine Gebühr bezahlen.\n\nBisher läuft das Angebot besser als erwartet. Besonders beliebt sind die Campingausrüstung und, kurz vor den Schulferien, die Koffer. Probleme gibt es vor allem mit dem Platz: Der Raum im Erdgeschoss ist schon jetzt zu klein. Die Bibliothek sucht deshalb nach einem größeren Raum. Neue Spenden kann sie im Moment leider nicht annehmen.",
+          "questions": [
+            {
+              "prompt": "In diesem Text geht es vor allem darum, dass ...",
+              "options": ["die Bibliothek viele neue Romane gekauft hat.", "man in der Bibliothek auch Gegenstände ausleihen kann.", "Schülerinnen alte Geräte im Internet verkaufen."],
+              "answer": 1,
+              "explain": "The article is about the library lending things like drills, sewing machines and tents: \"Seit März kann man sie in der Stadtbibliothek ausleihen\"."
+            },
+            {
+              "prompt": "Die Idee für das Angebot hatten ...",
+              "options": ["die Leiterinnen der Bibliothek.", "ein pensionierter Elektriker und seine Freunde.", "zwei Schülerinnen."],
+              "answer": 2,
+              "explain": "\"Die Idee stammt nicht von der Bibliotheksleitung, sondern von zwei Schülerinnen.\" The electrician only checks the devices."
+            },
+            {
+              "prompt": "Wer ein Gerät ausleihen möchte, ...",
+              "options": ["braucht einen gültigen Bibliotheksausweis.", "bezahlt für zwei Wochen eine kleine Gebühr.", "muss selbst prüfen, ob es sicher ist."],
+              "answer": 0,
+              "explain": "Borrowing is for anyone who \"einen gültigen Bibliotheksausweis hat\". It is free for two weeks, and a volunteer does the safety check."
+            },
+            {
+              "prompt": "Das größte Problem der Bibliothek ist zurzeit, dass ...",
+              "options": ["nur sehr wenige Leute das neue Angebot nutzen.", "viele Geräte kaputt zurückkommen.", "sie zu wenig Platz für die Geräte hat."],
+              "answer": 2,
+              "explain": "\"Probleme gibt es vor allem mit dem Platz\": the room is too small, so the library is looking for a bigger one and can't accept donations."
+            }
+          ]
+        },
+        {
+          "title": "Teil 3: Anzeigen",
+          "instructions": "Lesen Sie die Anzeigen A bis F. Welche Anzeige passt zu welcher Person? Manchmal passt keine Anzeige.",
+          "text": "**A – Sprachcafé Deutsch**\nDeutsch sprechen und nette Leute kennenlernen: jeden Dienstag um 19 Uhr im Stadtteilzentrum Nord. Ab Niveau A2, kostenlos und ohne Anmeldung.\n\n**B – Fit im Büro**\nRückengymnastik in der Mittagspause: Montag bis Freitag, 12.15–12.45 Uhr, direkt am Marktplatz. Acht Wochen für 64 Euro.\n\n**C – Kochen für Kinder**\nKinder von 8 bis 12 Jahren kochen gemeinsam kleine Gerichte. Samstags von 10 bis 12 Uhr, 10 Euro pro Termin. Eltern sind nicht dabei.\n\n**D – Handy und Tablet ab 60**\nFotos schicken, Nachrichten schreiben, im Internet suchen: In kleinen Gruppen lernen Seniorinnen und Senioren den Umgang mit ihren Geräten. Freitags um 10 Uhr, 5 Euro. Telefonische Anmeldung.\n\n**E – Bewerbungstraining**\nLebenslauf schreiben und Vorstellungsgespräche üben: Workshop am Samstag von 10 bis 16 Uhr, 45 Euro. Anmeldung online.\n\n**F – Gemeinsam wandern**\nDer Wanderverein Grünau lädt ein: jeden zweiten Sonntag um 9 Uhr am Bahnhof. Gäste, Kinder und Hunde sind willkommen. Die Teilnahme ist kostenlos.",
+          "questions": [
+            {
+              "prompt": "Herr Yilmaz arbeitet im Büro und hat oft Rückenschmerzen. Unter der Woche hat er nur in der Mittagspause Zeit.",
+              "options": ["Anzeige A", "Anzeige B", "Keine passende Anzeige"],
+              "answer": 1,
+              "explain": "Ad B offers back exercises on weekdays from 12.15 to 12.45, exactly in the lunch break."
+            },
+            {
+              "prompt": "Frau Novak ist 72 und möchte lernen, ihren Enkelkindern Fotos mit dem Tablet zu schicken.",
+              "options": ["Anzeige D", "Anzeige E", "Keine passende Anzeige"],
+              "answer": 0,
+              "explain": "Ad D teaches seniors to use their devices, and \"Fotos schicken\" is named as a topic."
+            },
+            {
+              "prompt": "Familie Berger möchte am Sonntag etwas in der Natur machen, wenig Geld ausgeben und auch die Kinder und den Hund mitnehmen.",
+              "options": ["Anzeige C", "Keine passende Anzeige", "Anzeige F"],
+              "answer": 2,
+              "explain": "Ad F is a free Sunday hike where \"Gäste, Kinder und Hunde\" are welcome."
+            },
+            {
+              "prompt": "Sofia möchte abends einen Spanischkurs besuchen.",
+              "options": ["Anzeige A", "Anzeige E", "Keine passende Anzeige"],
+              "answer": 2,
+              "explain": "No ad offers Spanish. Ad A is an evening event, but only for practising German."
+            },
+            {
+              "prompt": "Tarek hat bald ein Vorstellungsgespräch und möchte vorher üben. Am Wochenende hat er frei.",
+              "options": ["Anzeige E", "Anzeige A", "Keine passende Anzeige"],
+              "answer": 0,
+              "explain": "Ad E is a Saturday workshop where you practise \"Vorstellungsgespräche\"."
+            }
+          ]
+        },
+        {
+          "title": "Teil 4: Meinungen",
+          "instructions": "Lesen Sie die Leserbriefe zum Thema „Sollen Handys an Schulen verboten werden?“. Sind die Aussagen richtig oder falsch?",
+          "text": "**Katrin, 44, Hannover**\nMein Sohn schreibt in der Pause nur noch Nachrichten, obwohl seine Freunde direkt neben ihm stehen. An der Schule meiner Nichte werden die Geräte morgens eingesammelt, und dort spielen die Kinder wieder Fußball auf dem Hof. So sollte es überall sein.\n\n**Jonas, 17, Graz**\nWir lernen nur dann, mit dem Handy verantwortungsvoll umzugehen, wenn wir es benutzen dürfen, und nicht, wenn man es uns wegnimmt. Außerdem suchen wir im Unterricht oft Informationen damit. Ein Verbot wäre ein Schritt zurück.\n\n**Vesna Petrović, 58, Lehrerin, Köln**\nIch habe in fast jeder Stunde dasselbe Problem: Sobald ein Handy vibriert, ist die Konzentration weg. Ich habe lange gezögert, aber inzwischen bin ich überzeugt: Während der Schulzeit haben diese Geräte in der Schule nichts zu suchen.\n\n**Markus, 39, Basel**\nIch verstehe die Sorgen der Lehrer. Aber meine Tochter hat Diabetes und kontrolliert ihre Werte mit einer App. Außerdem müssen Eltern ihre Kinder nach dem Unterricht erreichen können. Klare Regeln für die Unterrichtsstunden reichen völlig, mehr muss man nicht verbieten.\n\n**Ayla, 15, Bremen**\nIch gebe zu: Ohne Handy wäre es in den Pausen vielleicht langweiliger. Aber letztes Jahr wurde eine Mitschülerin im Internet gemobbt, und das ging sogar während der Schulzeit weiter. Deshalb muss mit den Handys in der Schule endlich Schluss sein.",
+          "questions": [
+            {
+              "prompt": "Katrin ist für ein Handyverbot an Schulen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "She describes a school that collects phones in the morning and concludes: \"So sollte es überall sein.\""
+            },
+            {
+              "prompt": "Jonas ist gegen ein Handyverbot an Schulen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "He says: \"Ein Verbot wäre ein Schritt zurück.\""
+            },
+            {
+              "prompt": "Frau Petrović ist gegen ein Handyverbot an Schulen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "She hesitated but is now convinced that phones \"in der Schule nichts zu suchen\" haben, so she is in favour of a ban."
+            },
+            {
+              "prompt": "Markus ist für ein Handyverbot an Schulen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "He understands the teachers, but says rules for lessons are enough: \"mehr muss man nicht verbieten\"."
+            },
+            {
+              "prompt": "Ayla ist für ein Handyverbot an Schulen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "Although breaks might be more boring, she says \"muss mit den Handys in der Schule endlich Schluss sein\"."
+            }
+          ]
+        },
+        {
+          "title": "Teil 5: Hausordnung",
+          "instructions": "Lesen Sie die Hausordnung der Jugendherberge und die Aufgaben. Wählen Sie die richtige Lösung: a, b oder c.",
+          "text": "## Jugendherberge Seeblick: Hausordnung\n\n**Anreise und Abreise**\nIhr Zimmer können Sie ab 15 Uhr beziehen. Am Abreisetag muss es bis 10 Uhr frei sein. Geben Sie bitte Ihre Schlüsselkarte an der Rezeption zurück. Für verlorene Karten berechnen wir 20 Euro.\n\n**Bettwäsche und Handtücher**\nBettwäsche ist im Preis enthalten. Handtücher bringen Sie bitte selbst mit oder mieten sie für 2 Euro an der Rezeption.\n\n**Mahlzeiten**\nDas Frühstück (7.30–9.30 Uhr) ist im Preis enthalten. Mittag- und Abendessen müssen Sie bis 10 Uhr am selben Tag an der Rezeption bestellen.\n\n**Abends und nachts**\nVon 22 bis 7 Uhr herrscht Nachtruhe. Die Haustür wird um 23 Uhr abgeschlossen; danach öffnen Sie sie mit Ihrer Schlüsselkarte.\n\n**Sonstiges**\nEigene Speisen dürfen nur im Aufenthaltsraum gegessen werden, nicht in den Zimmern. Rauchen ist nur auf der Terrasse erlaubt. Haustiere können wir leider nicht aufnehmen.",
+          "questions": [
+            {
+              "prompt": "Handtücher ...",
+              "options": ["sind im Preis enthalten.", "kann man an der Rezeption mieten.", "bekommt man bei der Anreise im Zimmer."],
+              "answer": 1,
+              "explain": "You bring them yourself or \"mieten sie für 2 Euro an der Rezeption\". Only bed linen is included."
+            },
+            {
+              "prompt": "Wer in der Jugendherberge zu Abend essen möchte, ...",
+              "options": ["muss sein Essen bis 10 Uhr am selben Tag bestellen.", "bezahlt nichts, weil das Essen im Preis enthalten ist.", "kann ohne Bestellung bis 22 Uhr kommen."],
+              "answer": 0,
+              "explain": "\"Mittag- und Abendessen müssen Sie bis 10 Uhr am selben Tag an der Rezeption bestellen.\" Only breakfast is included."
+            },
+            {
+              "prompt": "Wenn Sie um Mitternacht zurückkommen, ...",
+              "options": ["können Sie nicht mehr ins Haus.", "müssen Sie an der Rezeption klingeln.", "öffnen Sie die Tür mit Ihrer Schlüsselkarte."],
+              "answer": 2,
+              "explain": "The door is locked at 23.00, and after that \"öffnen Sie sie mit Ihrer Schlüsselkarte\"."
+            },
+            {
+              "prompt": "Mitgebrachtes Essen darf man ...",
+              "options": ["im eigenen Zimmer essen.", "im Aufenthaltsraum essen.", "in der Jugendherberge gar nicht essen."],
+              "answer": 1,
+              "explain": "\"Eigene Speisen dürfen nur im Aufenthaltsraum gegessen werden, nicht in den Zimmern.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1-lesen-2",
+      "part": "lesen",
+      "title": "Lesen: Arbeit und Wohnen",
+      "minutes": 50,
+      "tasks": [
+        {
+          "title": "Teil 1: Blogeintrag",
+          "instructions": "Lesen Sie den Text. Sind die Aussagen richtig oder falsch?",
+          "text": "## Vom Schreibtisch in den Kuhstall\n\nLiebe Leserinnen und Leser, seit acht Wochen schreibe ich hier nur selten, und dafür gibt es einen guten Grund: Ich mache gerade ein Praktikum auf einem Bio-Bauernhof in Tirol. Eigentlich studiere ich Informatik in Köln, und bis vor Kurzem hatte ich noch nie eine Kuh aus der Nähe gesehen. Auf die Idee gebracht hat mich meine Mitbewohnerin, die vor zwei Jahren selbst hier gearbeitet hat.\n\nMein Tag beginnt um sechs Uhr im Stall. Danach frühstücken alle zusammen, und am Vormittag arbeite ich im Gemüsegarten. Nachmittags habe ich meistens frei, außer wenn das Heu eingeholt werden muss. Geld bekomme ich fast keins, dafür sind mein Zimmer und das Essen kostenlos.\n\nAm Anfang hatte ich Probleme mit der Sprache, denn den Tiroler Dialekt habe ich kaum verstanden. Die Familie spricht jetzt langsamer mit mir, und inzwischen verstehe ich fast alles. Nur beim Opa muss ich noch oft nachfragen.\n\nMein Rücken tut manchmal weh, aber so zufrieden war ich lange nicht mehr. Trotzdem bleibe ich bei der Informatik: Im Oktober geht mein Studium weiter. Der Familie habe ich aber schon versprochen, ihre alte Website neu zu machen, damit sie ihren Käse auch online verkaufen kann.\n\n*Tim*",
+          "questions": [
+            {
+              "prompt": "Tim hat schon als Kind viel Zeit auf einem Bauernhof verbracht.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "\"Bis vor Kurzem hatte ich noch nie eine Kuh aus der Nähe gesehen\" shows he had no farm experience."
+            },
+            {
+              "prompt": "Tims Mitbewohnerin kennt den Bauernhof aus eigener Erfahrung.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "She gave him the idea and \"vor zwei Jahren selbst hier gearbeitet hat\"."
+            },
+            {
+              "prompt": "Tim muss normalerweise den ganzen Tag arbeiten.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "\"Nachmittags habe ich meistens frei\", except when the hay has to be brought in."
+            },
+            {
+              "prompt": "Für sein Zimmer und das Essen muss Tim nichts bezahlen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "He writes: \"dafür sind mein Zimmer und das Essen kostenlos\"."
+            },
+            {
+              "prompt": "Tim versteht inzwischen alle Familienmitglieder ohne Probleme.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "He understands almost everything, but \"beim Opa muss ich noch oft nachfragen\"."
+            },
+            {
+              "prompt": "Nach dem Praktikum möchte Tim weiter Informatik studieren.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "\"Trotzdem bleibe ich bei der Informatik: Im Oktober geht mein Studium weiter.\""
+            }
+          ]
+        },
+        {
+          "title": "Teil 2: Zeitungsartikel",
+          "instructions": "Lesen Sie den Text und die Aufgaben. Wählen Sie die richtige Lösung: a, b oder c.",
+          "text": "## Drei Tage frei: Eine Bäckerei probiert die Vier-Tage-Woche aus\n\nDer Beruf des Bäckers ist anstrengend: Man arbeitet in der Nacht und oft auch am Wochenende. Viele Betriebe finden deshalb kaum noch Auszubildende. Auch Bäckermeister Stefan Krämer aus Bad Lindau hat vor zwei Jahren keine einzige Bewerbung für seine Ausbildungsplätze bekommen. Darum hat er etwas Neues versucht: Seit Januar arbeiten seine 14 Mitarbeiterinnen und Mitarbeiter nur noch vier Tage pro Woche, und das bei gleichem Lohn.\n\nMöglich ist das, weil jeder Arbeitstag nun eine Stunde länger dauert und die Bäckerei montags geschlossen bleibt. „Natürlich hatten wir Angst, dass die Kunden wegbleiben“, sagt Krämer. Das ist aber nicht passiert. Der Umsatz ist sogar leicht gestiegen.\n\nWeniger begeistert waren zuerst einige ältere Kollegen, denen die längeren Schichten Probleme gemacht haben. Für sie hat Krämer eine Lösung gefunden: Wer möchte, kann bei fünf kürzeren Arbeitstagen bleiben. Zwei Kollegen haben sich dafür entschieden.\n\nInzwischen kommen Bewerbungen sogar aus den Nachbarstädten, und in diesem Herbst beginnen drei neue Auszubildende. Die Handwerkskammer beobachtet den Versuch mit Interesse, warnt aber auch: Für sehr kleine Betriebe mit zwei oder drei Angestellten sei das Modell schwer umzusetzen.",
+          "questions": [
+            {
+              "prompt": "Warum hat Herr Krämer die Vier-Tage-Woche eingeführt?",
+              "options": ["Seine Angestellten haben das von ihm verlangt.", "Er hat keine Auszubildenden gefunden.", "Er wollte Kosten für Strom sparen."],
+              "answer": 1,
+              "explain": "He had received \"keine einzige Bewerbung\" for his training places. \"Darum hat er etwas Neues versucht\" gives this as the reason."
+            },
+            {
+              "prompt": "Was ist mit dem Umsatz der Bäckerei passiert?",
+              "options": ["Er ist leicht gestiegen.", "Er ist stark gesunken.", "Er ist genau gleich geblieben."],
+              "answer": 0,
+              "explain": "The article states: \"Der Umsatz ist sogar leicht gestiegen.\""
+            },
+            {
+              "prompt": "Ältere Kollegen, denen die längeren Schichten zu anstrengend sind, ...",
+              "options": ["haben die Bäckerei verlassen.", "arbeiten nur noch montags.", "können weiter an fünf kürzeren Tagen arbeiten."],
+              "answer": 2,
+              "explain": "\"Wer möchte, kann bei fünf kürzeren Arbeitstagen bleiben\", and two colleagues chose this."
+            },
+            {
+              "prompt": "Die Handwerkskammer meint, dass ...",
+              "options": ["alle Bäckereien das Modell sofort übernehmen sollten.", "das Modell für sehr kleine Betriebe schwierig ist.", "der Versuch beendet werden muss."],
+              "answer": 1,
+              "explain": "It warns that for very small businesses with two or three employees the model is \"schwer umzusetzen\"."
+            }
+          ]
+        },
+        {
+          "title": "Teil 3: Anzeigen",
+          "instructions": "Lesen Sie die Stellenanzeigen A bis F. Welche Anzeige passt zu welcher Person? Manchmal passt keine Anzeige.",
+          "text": "**A – Café Mohn**\nWir suchen eine Aushilfe für Samstag und Sonntag, 8–14 Uhr. Erfahrung ist nicht nötig, aber Sie sollten gut Deutsch sprechen.\n\n**B – Zeitungen austragen**\nMontag bis Samstag von 5 bis 7 Uhr morgens. Sie brauchen ein eigenes Fahrrad. Ideal als Nebenjob.\n\n**C – Lernhilfe Plus**\nUnser Institut sucht Studierende, die Schülern Nachhilfe in Mathematik geben. Unterricht ab 15 Uhr, 18 Euro pro Stunde.\n\n**D – Hund sucht Begleitung**\nFamilie sucht zuverlässige Person, die wochentags mittags eine Stunde mit unserem Hund spazieren geht. 12 Euro pro Spaziergang.\n\n**E – Stadtmuseum**\nFür die Kasse suchen wir eine Aushilfe, sonntags von 10 bis 17 Uhr. Da viele Touristen zu uns kommen, sind gute Deutsch- und Englischkenntnisse wichtig.\n\n**F – Umzüge Becker**\nWir suchen kräftige Helfer für einzelne Tage. Ein Führerschein ist von Vorteil, aber keine Bedingung.",
+          "questions": [
+            {
+              "prompt": "Clara studiert Mathematik und hat vormittags Vorlesungen. Nachmittags möchte sie Schülern beim Lernen helfen.",
+              "options": ["Anzeige A", "Anzeige C", "Keine passende Anzeige"],
+              "answer": 1,
+              "explain": "Ad C is looking for students to tutor maths, starting from 15.00, which fits her free afternoons."
+            },
+            {
+              "prompt": "Ben hat tagsüber Vorlesungen und möchte ganz früh am Morgen etwas Geld verdienen. Ein Fahrrad hat er schon.",
+              "options": ["Anzeige B", "Anzeige F", "Keine passende Anzeige"],
+              "answer": 0,
+              "explain": "Ad B is a job delivering newspapers from 5 to 7 in the morning and requires your own bike."
+            },
+            {
+              "prompt": "Frau Lang ist Rentnerin, liebt Tiere und möchte sich mittags etwas dazuverdienen.",
+              "options": ["Anzeige A", "Anzeige D", "Keine passende Anzeige"],
+              "answer": 1,
+              "explain": "Ad D pays someone to walk a dog at midday on weekdays."
+            },
+            {
+              "prompt": "Ahmed spricht sehr gut Deutsch und Englisch. Er möchte sonntags arbeiten und dabei Besucher aus dem Ausland treffen.",
+              "options": ["Anzeige C", "Anzeige F", "Anzeige E"],
+              "answer": 2,
+              "explain": "Ad E is a Sunday job at the museum till, needs German and English, and mentions many tourists."
+            },
+            {
+              "prompt": "Nina sucht eine Arbeit für die Nacht an der Rezeption eines Hotels.",
+              "options": ["Anzeige E", "Keine passende Anzeige", "Anzeige F"],
+              "answer": 1,
+              "explain": "None of the ads is for a hotel or for night work. Ad E is a daytime job at a museum till."
+            }
+          ]
+        },
+        {
+          "title": "Teil 4: Meinungen",
+          "instructions": "Lesen Sie die Meinungen zum Thema „Soll die Innenstadt autofrei werden?“. Sind die Aussagen richtig oder falsch?",
+          "text": "**Herr Wagner, 52, Ladenbesitzer**\nMein Schuhgeschäft lebt auch von Kunden aus den Dörfern, und die kommen nun mal mit dem Auto. Wenn sie nicht mehr in die Nähe fahren können, kaufen sie eben im Internet. Dann stehen bald noch mehr Läden leer. So etwas dürfen wir nicht zulassen.\n\n**Emma, 23, Studentin**\nIch fahre jeden Tag mit dem Rad durch die Innenstadt. Es ist gefährlich, und die Luft ist schlecht. In anderen Städten sitzen die Menschen dort in Cafés, wo früher Parkplätze waren. Warum nicht auch bei uns?\n\n**Frau Demir, 67, Rentnerin**\nOhne Autos wäre es natürlich schöner. Aber seit meiner Operation kann ich nicht mehr weit laufen, und zum Arzt in der Altstadt komme ich nur, weil mich mein Mann direkt vor die Tür fährt. Solange dieses Problem nicht gelöst ist, darf man die Autos nicht aussperren.\n\n**Paul, 35, Vater von zwei Kindern**\nAm Wochenende gehen wir gern in die Stadt, aber ich habe ständig Angst, dass die Kinder auf die Straße laufen. Busse und Lieferwagen können ja weiter fahren, aber private Autos haben dort nichts verloren.\n\n**Sabine, 44, Taxifahrerin**\nEigentlich sollte ich als Taxifahrerin dagegen sein. Aber die meisten Autofahrten in die Stadtmitte sind sehr kurz und gar nicht nötig. Wer nicht gut laufen kann, kann weiter das Taxi nehmen. Probieren wir es also endlich aus!",
+          "questions": [
+            {
+              "prompt": "Herr Wagner ist gegen eine autofreie Innenstadt.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "He fears customers will shop online and shops will stand empty: \"So etwas dürfen wir nicht zulassen.\""
+            },
+            {
+              "prompt": "Emma ist für eine autofreie Innenstadt.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "She points to cafés where parking spaces used to be and asks: \"Warum nicht auch bei uns?\""
+            },
+            {
+              "prompt": "Frau Demir ist für eine autofreie Innenstadt.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "It would be nicer without cars, but she depends on being driven: \"darf man die Autos nicht aussperren\"."
+            },
+            {
+              "prompt": "Paul ist gegen eine autofreie Innenstadt.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "He is in favour: private cars \"haben dort nichts verloren\", and only buses and delivery vans should still drive there."
+            },
+            {
+              "prompt": "Sabine ist für eine autofreie Innenstadt.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "Even as a taxi driver she concludes: \"Probieren wir es also endlich aus!\""
+            }
+          ]
+        },
+        {
+          "title": "Teil 5: Hausordnung",
+          "instructions": "Lesen Sie die Hausordnung und die Aufgaben. Wählen Sie die richtige Lösung: a, b oder c.",
+          "text": "## Hausordnung für die Mieterinnen und Mieter\n\n**Ruhezeiten**\nMontag bis Samstag gilt Ruhe von 13 bis 15 Uhr und von 22 bis 6 Uhr, an Sonn- und Feiertagen den ganzen Tag. In dieser Zeit sind laute Arbeiten wie Bohren oder Hämmern nicht erlaubt.\n\n**Waschküche**\nTragen Sie sich bitte in den Kalender an der Tür ein. Die Maschinen dürfen werktags von 7 bis 20 Uhr benutzt werden.\n\n**Müll**\nTrennen Sie den Müll bitte nach den Hinweisen an den Tonnen. Alte Möbel dürfen nicht im Hof stehen. Für die Abholung rufen Sie bitte das Stadtreinigungsamt an und vereinbaren einen Termin.\n\n**Treppenhaus und Keller**\nFahrräder gehören in den Fahrradkeller, nicht ins Treppenhaus. Nur Kinderwagen dürfen im Erdgeschoss unter der Treppe stehen.\n\n**Grillen**\nAuf den Balkonen ist Grillen verboten. Im Hof ist es erlaubt, wenn Sie die Nachbarn vorher informieren.",
+          "questions": [
+            {
+              "prompt": "Wann dürfen Sie ein Loch für ein Regal in die Wand bohren?",
+              "options": ["am Sonntagmorgen um 11 Uhr", "am Montag um 14 Uhr", "am Samstag um 10 Uhr"],
+              "answer": 2,
+              "explain": "Saturday 10.00 is outside the quiet hours. Sundays are quiet all day, and Monday 14.00 falls within 13.00 to 15.00."
+            },
+            {
+              "prompt": "Was müssen Sie mit einem alten Sofa machen?",
+              "options": ["Es in den Hof stellen.", "Beim Stadtreinigungsamt einen Abholtermin vereinbaren.", "Es in den Keller bringen."],
+              "answer": 1,
+              "explain": "Old furniture may not stand in the yard: \"rufen Sie bitte das Stadtreinigungsamt an und vereinbaren einen Termin\"."
+            },
+            {
+              "prompt": "Was darf im Treppenhaus stehen?",
+              "options": ["ein Kinderwagen", "ein Fahrrad", "eine Mülltonne"],
+              "answer": 0,
+              "explain": "\"Nur Kinderwagen dürfen im Erdgeschoss unter der Treppe stehen.\" Bikes belong in the bike cellar."
+            },
+            {
+              "prompt": "Wo dürfen Sie grillen?",
+              "options": ["auf dem eigenen Balkon", "im Hof, wenn die Nachbarn vorher Bescheid wissen", "nirgends im Haus und auch nicht auf dem ganzen Grundstück"],
+              "answer": 1,
+              "explain": "It is banned on balconies, but in the yard \"ist es erlaubt, wenn Sie die Nachbarn vorher informieren\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1-hoeren-1",
+      "part": "hoeren",
+      "title": "Hören: Unterwegs und im Beruf",
+      "minutes": 35,
+      "tasks": [
+        {
+          "title": "Teil 1: Kurze Ansagen",
+          "instructions": "Sie hören fünf kurze Texte. Sie hören die Texte zweimal. Zu jedem Text lösen Sie zwei Aufgaben.",
+          "lines": [
+            { "who": "Text 1", "de": "Achtung an Gleis sieben. Der Regionalexpress nach Hamburg, planmäßige Abfahrt vierzehn Uhr zweiunddreißig, fährt heute ungefähr fünfzehn Minuten später. Grund dafür ist eine Störung auf der Strecke. Reisende nach Lüneburg steigen bitte in die Regionalbahn an Gleis drei um. Sie fährt in vier Minuten ab." },
+            { "who": "Text 2", "de": "Guten Tag, hier ist die Zahnarztpraxis Brandt mit einer Nachricht für Frau Keller. Leider ist Frau Doktor Brandt krank, deshalb müssen wir Ihren Termin morgen um neun Uhr absagen. Wir können Ihnen Donnerstag um elf oder Freitag um acht einen neuen Termin geben. Bitte rufen Sie uns bis heute Abend um achtzehn Uhr zurück." },
+            { "who": "Text 3", "de": "Und nun das Wetter für morgen. Im Norden bleibt es den ganzen Tag bewölkt, aber trocken, bei höchstens sechzehn Grad. Im Süden scheint am Vormittag noch die Sonne, am Nachmittag gibt es dort dann kräftige Gewitter. Erst am Sonntag wird es überall wieder freundlicher." },
+            { "who": "Text 4", "de": "Liebe Kundinnen und Kunden, nur heute bis Ladenschluss: In unserer Sportabteilung im dritten Stock bekommen Sie alle Laufschuhe zwanzig Prozent billiger. Und wer für mehr als fünfzig Euro einkauft, bekommt an der Kasse eine Trinkflasche gratis dazu." },
+            { "who": "Text 5", "de": "Hi Sara, Malik hier. Du, wegen heute Abend: Das Kino hat die Vorstellung um acht gestrichen, wir gehen jetzt in die um halb zehn. Können wir uns trotzdem um acht treffen? Dann essen wir vorher noch eine Pizza bei Luigi. Schreib mir einfach kurz, ob das für dich passt. Bis später!" }
+          ],
+          "questions": [
+            {
+              "prompt": "Text 1: Der Zug nach Hamburg fällt heute aus.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "It is only delayed: it \"fährt heute ungefähr fünfzehn Minuten später\"."
+            },
+            {
+              "prompt": "Text 1: Was sollen Reisende nach Lüneburg tun?",
+              "options": ["Fünfzehn Minuten an Gleis sieben warten.", "Zur Regionalbahn an Gleis drei gehen.", "Einen Bus zum Hauptbahnhof nehmen."],
+              "answer": 1,
+              "explain": "\"Reisende nach Lüneburg steigen bitte in die Regionalbahn an Gleis drei um.\""
+            },
+            {
+              "prompt": "Text 2: Die Praxis sagt Frau Kellers Termin ab.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "The dentist is ill, so \"müssen wir Ihren Termin morgen um neun Uhr absagen\"."
+            },
+            {
+              "prompt": "Text 2: Was soll Frau Keller tun?",
+              "options": ["Am Donnerstag um elf Uhr kommen.", "Am Freitag um acht Uhr kommen.", "Bis achtzehn Uhr in der Praxis anrufen."],
+              "answer": 2,
+              "explain": "Thursday and Friday are only offers. What she is asked to do is: \"Bitte rufen Sie uns bis heute Abend um achtzehn Uhr zurück.\""
+            },
+            {
+              "prompt": "Text 3: Im Norden regnet es morgen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "In the north it stays cloudy \"aber trocken\"."
+            },
+            {
+              "prompt": "Text 3: Wie wird das Wetter morgen im Süden?",
+              "options": ["Am Nachmittag gibt es Gewitter.", "Am Vormittag gibt es Gewitter.", "Die Sonne scheint den ganzen Tag."],
+              "answer": 0,
+              "explain": "Sun in the morning, then \"am Nachmittag gibt es dort dann kräftige Gewitter\"."
+            },
+            {
+              "prompt": "Text 4: Das Angebot gilt die ganze Woche.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "The offer runs \"nur heute bis Ladenschluss\"."
+            },
+            {
+              "prompt": "Text 4: Wer bekommt eine Trinkflasche?",
+              "options": ["Alle, die in die Sportabteilung kommen.", "Alle, die Laufschuhe kaufen.", "Alle, die für mehr als fünfzig Euro einkaufen."],
+              "answer": 2,
+              "explain": "\"Wer für mehr als fünfzig Euro einkauft, bekommt an der Kasse eine Trinkflasche gratis dazu.\""
+            },
+            {
+              "prompt": "Text 5: Malik schlägt vor, vor dem Kino zusammen zu essen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "He suggests meeting at eight: \"Dann essen wir vorher noch eine Pizza bei Luigi.\""
+            },
+            {
+              "prompt": "Text 5: Wann beginnt die Vorstellung, in die sie jetzt gehen wollen?",
+              "options": ["um 21.30 Uhr", "um 20.00 Uhr", "um 20.30 Uhr"],
+              "answer": 0,
+              "explain": "The eight o'clock showing was cancelled, and they are going to the one \"um halb zehn\", which is 21.30."
+            }
+          ]
+        },
+        {
+          "title": "Teil 2: Führung",
+          "instructions": "Sie hören eine Museumsführung. Sie hören den Text einmal. Wählen Sie die richtige Lösung: a, b oder c.",
+          "lines": [
+            { "de": "Guten Tag und herzlich willkommen im Uhrenmuseum Furtwald! Ich bin Greta Haller, und ich begleite Sie in der nächsten Stunde durch unser Haus." },
+            { "de": "Bevor wir anfangen, noch kurz etwas Praktisches: Ihre Taschen können Sie in den Schließfächern neben der Kasse lassen. Fotografieren ist überall erlaubt, nur bitte ohne Blitz." },
+            { "de": "Wir beginnen hier im Erdgeschoss. Viele Besucher denken, dass dieses Gebäude früher eine Fabrik war. Das stimmt aber nicht, es war eine Schule. Erst in den Siebzigerjahren wurde daraus ein Museum." },
+            { "de": "Im ersten Stock sehen Sie gleich unsere berühmte Kuckucksuhr aus dem Jahr siebzehnhundertachtzig. Sie ist die älteste Uhr im Haus und läuft bis heute." },
+            { "de": "Danach gehen wir in die Werkstatt im Keller. Dort zeigt Ihnen unser Uhrmacher, Herr Vogt, wie man eine Uhr repariert. Kinder dürfen dort auch selbst eine kleine Uhr aus Holz bauen. Das dauert etwa zwanzig Minuten und kostet drei Euro." },
+            { "de": "Am Ende der Führung kommen wir wieder hierher zurück. Das Museumscafé ist heute leider geschlossen, aber direkt gegenüber gibt es eine sehr gute Bäckerei. Mit Ihrer Eintrittskarte bekommen Sie dort zehn Prozent Rabatt." }
+          ],
+          "questions": [
+            {
+              "prompt": "Was können die Besucher mit ihren Taschen machen?",
+              "options": ["Sie in ein Schließfach legen.", "Sie bei Frau Haller an der Kasse abgeben.", "Sie im Café lassen."],
+              "answer": 0,
+              "explain": "\"Ihre Taschen können Sie in den Schließfächern neben der Kasse lassen.\""
+            },
+            {
+              "prompt": "Was war das Gebäude früher?",
+              "options": ["eine Fabrik", "eine Schule", "ein Wohnhaus"],
+              "answer": 1,
+              "explain": "The guide corrects the common idea of a factory: \"Das stimmt aber nicht, es war eine Schule.\""
+            },
+            {
+              "prompt": "Was ist das Besondere an der Kuckucksuhr?",
+              "options": ["Sie läuft nicht mehr.", "Sie stammt aus den Siebzigerjahren.", "Sie ist die älteste Uhr im Museum."],
+              "answer": 2,
+              "explain": "\"Sie ist die älteste Uhr im Haus und läuft bis heute.\" The 1970s refers to when the museum opened."
+            },
+            {
+              "prompt": "Was können Kinder in der Werkstatt machen?",
+              "options": ["Eine kleine Uhr aus Holz bauen.", "Kostenlos eine Uhr reparieren lassen.", "Eine alte Uhr mit nach Hause nehmen."],
+              "answer": 0,
+              "explain": "\"Kinder dürfen dort auch selbst eine kleine Uhr aus Holz bauen.\""
+            },
+            {
+              "prompt": "Wofür bekommt man mit der Eintrittskarte Rabatt?",
+              "options": ["für das Museumscafé", "für die Bäckerei gegenüber", "für die Arbeit in der Werkstatt"],
+              "answer": 1,
+              "explain": "The café is closed, but at the bakery opposite: \"Mit Ihrer Eintrittskarte bekommen Sie dort zehn Prozent Rabatt.\""
+            }
+          ]
+        },
+        {
+          "title": "Teil 3: Gespräch unter Freunden",
+          "instructions": "Sie hören ein Gespräch zwischen Lea und Daniel. Sie hören das Gespräch einmal. Sind die Aussagen richtig oder falsch?",
+          "lines": [
+            { "who": "Lea", "de": "Daniel! Das gibt's doch nicht. Dich habe ich ja ewig nicht gesehen!" },
+            { "who": "Daniel", "de": "Hallo Lea! Stimmt, bestimmt seit einem halben Jahr nicht. Ich habe im Frühling die Stelle gewechselt und hatte ziemlich viel zu tun." },
+            { "who": "Lea", "de": "Echt? Warst du nicht bei dieser Versicherung?" },
+            { "who": "Daniel", "de": "Ja, zehn Jahre lang. Jetzt arbeite ich bei einer kleinen Firma, die Fahrräder baut. Ich kümmere mich dort um die Kunden. Ich verdiene etwas weniger, aber es gefällt mir viel besser." },
+            { "who": "Lea", "de": "Und musst du weit fahren?" },
+            { "who": "Daniel", "de": "Nein, nur zwanzig Minuten mit der Straßenbahn. Früher musste ich jeden Tag über eine Stunde nach Frankfurt." },
+            { "who": "Lea", "de": "Das ist ja super. Bei uns gibt es auch Neuigkeiten. Wir ziehen im September um. Seit Noah da ist, ist die Wohnung einfach zu klein." },
+            { "who": "Daniel", "de": "Ihr habt ein Baby? Herzlichen Glückwunsch, das wusste ich gar nicht! Wohin zieht ihr denn?" },
+            { "who": "Lea", "de": "Raus aus der Stadt, nach Bergheim. Da wohnen meine Eltern, und die können dann auf den Kleinen aufpassen, wenn ich wieder arbeite." },
+            { "who": "Daniel", "de": "Und deine Stelle im Krankenhaus?" },
+            { "who": "Lea", "de": "Die behalte ich, aber ab Januar erst mal nur drei Tage die Woche." },
+            { "who": "Daniel", "de": "Braucht ihr Hilfe beim Umzug? Ich kann mir von der Firma einen Transporter leihen." },
+            { "who": "Lea", "de": "Das ist echt lieb, aber für den Umzug haben wir schon eine Firma bestellt. Beim Aufräumen vom Keller könnten wir aber Hilfe gebrauchen, am Wochenende davor." },
+            { "who": "Daniel", "de": "Klar, schreib mir einfach. Oh, das ist meine Bahn. Ich muss los!" }
+          ],
+          "questions": [
+            {
+              "prompt": "Lea und Daniel haben sich erst vor Kurzem gesehen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "Daniel says they haven't seen each other \"bestimmt seit einem halben Jahr\"."
+            },
+            {
+              "prompt": "Daniel verdient bei seiner neuen Firma mehr als früher.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "\"Ich verdiene etwas weniger, aber es gefällt mir viel besser.\""
+            },
+            {
+              "prompt": "Daniels Weg zur Arbeit ist jetzt kürzer.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "Now it takes twenty minutes by tram. Before, he travelled over an hour to Frankfurt."
+            },
+            {
+              "prompt": "Lea und ihre Familie ziehen um, weil die Wohnung zu klein ist.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "\"Seit Noah da ist, ist die Wohnung einfach zu klein.\""
+            },
+            {
+              "prompt": "Leas Eltern sollen später auf das Baby aufpassen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "Her parents live in Bergheim \"und die können dann auf den Kleinen aufpassen, wenn ich wieder arbeite\"."
+            },
+            {
+              "prompt": "Lea will ihre Stelle im Krankenhaus aufgeben.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "\"Die behalte ich\", though she will work only three days a week from January."
+            },
+            {
+              "prompt": "Daniel soll den Umzug mit dem Transporter machen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "They have already booked a removal company. She would only like help tidying the cellar the weekend before."
+            }
+          ]
+        },
+        {
+          "title": "Teil 4: Radiodiskussion",
+          "instructions": "Sie hören eine Radiodiskussion zum Thema „Arbeiten von zu Hause“. Sie hören den Text einmal. Wer sagt das?",
+          "lines": [
+            { "who": "Moderator", "de": "Guten Abend! Seit einigen Jahren arbeiten viele Menschen regelmäßig von zu Hause. Manche Firmen holen ihre Leute nun aber wieder ins Büro zurück. Bei mir im Studio sind die Psychologin Sabine Reuter und Thomas Bergmann, der Chef einer Softwarefirma. Ich selbst frage mich ja manchmal, ob man zu Hause wirklich so viel schafft. Frau Reuter, was sagt die Forschung?" },
+            { "who": "Frau Reuter", "de": "Die Ergebnisse sind gar nicht so schlecht. Viele Menschen können zu Hause konzentrierter arbeiten, weil sie nicht ständig gestört werden. Ein Problem sehe ich aber schon: Wer zu Hause arbeitet, macht oft keine richtigen Pausen und hört abends nicht rechtzeitig auf." },
+            { "who": "Moderator", "de": "Herr Bergmann, in Ihrer Firma müssen die Mitarbeitenden seit diesem Jahr wieder drei Tage pro Woche ins Büro. Warum?" },
+            { "who": "Herr Bergmann", "de": "Weil uns der Austausch gefehlt hat. Neue Kollegen haben monatelang niemanden richtig kennengelernt. Und gute Ideen entstehen oft ganz nebenbei, beim Kaffee in der Küche, und nicht in einer Videokonferenz." },
+            { "who": "Frau Reuter", "de": "Für neue Kollegen ist das sicher schwierig. Aber muss man deshalb alle ins Büro holen? Eine feste Regel für alle finde ich falsch. Die Teams sollten selbst entscheiden, wann sie sich treffen." },
+            { "who": "Moderator", "de": "Von Kollegen hier beim Sender höre ich oft: Ohne Homeoffice könnten wir Familie und Beruf kaum verbinden." },
+            { "who": "Herr Bergmann", "de": "Das verstehe ich, ich habe selbst zwei Kinder. Deshalb bleiben bei uns ja zwei Tage zu Hause möglich." },
+            { "who": "Frau Reuter", "de": "Man darf aber auch nicht vergessen, dass nicht jeder zu Hause einen ruhigen Arbeitsplatz hat. Gerade junge Leute in kleinen Wohnungen sitzen am Küchentisch. Für sie ist das Büro oft sogar besser." },
+            { "who": "Moderator", "de": "Das ist ein guter Punkt. Vielen Dank Ihnen beiden für das Gespräch!" }
+          ],
+          "questions": [
+            {
+              "prompt": "Zu Hause kann man oft konzentrierter arbeiten.",
+              "options": ["Moderator", "Frau Reuter", "Herr Bergmann"],
+              "answer": 1,
+              "explain": "Frau Reuter: \"Viele Menschen können zu Hause konzentrierter arbeiten.\""
+            },
+            {
+              "prompt": "Ich bin nicht sicher, ob man zu Hause wirklich so viel schafft.",
+              "options": ["Moderator", "Frau Reuter", "Herr Bergmann"],
+              "answer": 0,
+              "explain": "The presenter says in his introduction: \"Ich selbst frage mich ja manchmal, ob man zu Hause wirklich so viel schafft.\""
+            },
+            {
+              "prompt": "Gute Ideen entstehen oft in zufälligen Gesprächen im Büro.",
+              "options": ["Moderator", "Frau Reuter", "Herr Bergmann"],
+              "answer": 2,
+              "explain": "Herr Bergmann: good ideas come about \"ganz nebenbei, beim Kaffee in der Küche\"."
+            },
+            {
+              "prompt": "Die Teams sollten selbst bestimmen, wann sie sich treffen.",
+              "options": ["Moderator", "Frau Reuter", "Herr Bergmann"],
+              "answer": 1,
+              "explain": "Frau Reuter rejects a fixed rule: \"Die Teams sollten selbst entscheiden, wann sie sich treffen.\""
+            },
+            {
+              "prompt": "Ich habe selbst Kinder.",
+              "options": ["Moderator", "Frau Reuter", "Herr Bergmann"],
+              "answer": 2,
+              "explain": "Herr Bergmann: \"ich habe selbst zwei Kinder\"."
+            },
+            {
+              "prompt": "Kollegen erzählen mir, dass sie Familie und Beruf nur mit Homeoffice verbinden können.",
+              "options": ["Moderator", "Frau Reuter", "Herr Bergmann"],
+              "answer": 0,
+              "explain": "The presenter: \"Von Kollegen hier beim Sender höre ich oft\" that this is hardly possible without working from home."
+            },
+            {
+              "prompt": "Für manche jungen Leute ist die Arbeit im Büro besser.",
+              "options": ["Moderator", "Frau Reuter", "Herr Bergmann"],
+              "answer": 1,
+              "explain": "Frau Reuter on young people in small flats: \"Für sie ist das Büro oft sogar besser.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1-hoeren-2",
+      "part": "hoeren",
+      "title": "Hören: Stadt und Geld",
+      "minutes": 35,
+      "tasks": [
+        {
+          "title": "Teil 1: Kurze Ansagen",
+          "instructions": "Sie hören fünf kurze Texte. Sie hören die Texte zweimal. Zu jedem Text lösen Sie zwei Aufgaben.",
+          "lines": [
+            { "who": "Text 1", "de": "Dies ist der letzte Aufruf für alle Passagiere des Fluges nach Wien. Bitte beachten Sie: Der Abflug ist nicht mehr von Ausgang B sechs, sondern von Ausgang C zwölf. Bitte gehen Sie sofort dorthin. Das Boarding endet in zehn Minuten." },
+            { "who": "Text 2", "de": "Guten Tag, Herr Lindner, hier ist die Autowerkstatt Schulz. Wir haben Ihren Wagen überprüft. Die Bremsen sind in Ordnung, aber die Batterie müssen wir wechseln. Das kostet rund hundertzwanzig Euro. Wenn Sie einverstanden sind, können Sie das Auto morgen ab sechzehn Uhr abholen. Bitte geben Sie uns heute noch kurz Bescheid." },
+            { "who": "Text 3", "de": "Und jetzt der Verkehr. Auf der Autobahn Richtung Basel gibt es zwischen Offenburg und Lahr nach einem Unfall acht Kilometer Stau. In der Gegenrichtung läuft der Verkehr normal. Wegen des Stadtlaufs ist außerdem die Innenstadt von Offenburg bis fünfzehn Uhr für Autos gesperrt." },
+            { "who": "Text 4", "de": "Hier ist die Stadtbücherei. Wir haben von Montag bis Freitag von zehn bis achtzehn Uhr und samstags von zehn bis dreizehn Uhr für Sie geöffnet. Wegen Renovierungsarbeiten bleibt die Kinderabteilung bis Ende Mai geschlossen. Ihre Bücher können Sie auch jederzeit online verlängern." },
+            { "who": "Text 5", "de": "Hallo Papa, ich bin's, Jana. Ich sitze im Zug, und mein Akku ist gleich leer. Der Zug steht schon seit einer Stunde, deshalb komme ich nicht um sieben, sondern erst um neun an. Du musst mich nicht vom Bahnhof abholen, ich nehme ein Taxi. Aber könntest du mir etwas vom Abendessen aufheben? Bis später!" }
+          ],
+          "questions": [
+            {
+              "prompt": "Text 1: Der Flug nach Wien startet von einem anderen Ausgang als geplant.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "The gate has changed: \"nicht mehr von Ausgang B sechs, sondern von Ausgang C zwölf\"."
+            },
+            {
+              "prompt": "Text 1: Was sollen die Passagiere tun?",
+              "options": ["Sofort zu Ausgang C12 gehen.", "Auf eine neue Durchsage warten.", "Sich in zehn Minuten am Informationsschalter melden."],
+              "answer": 0,
+              "explain": "\"Bitte gehen Sie sofort dorthin\", meaning to gate C12, because boarding ends in ten minutes."
+            },
+            {
+              "prompt": "Text 2: Die Bremsen an Herrn Lindners Auto sind kaputt.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "\"Die Bremsen sind in Ordnung.\" It is the battery that needs changing."
+            },
+            {
+              "prompt": "Text 2: Was soll Herr Lindner tun?",
+              "options": ["Das Auto heute abholen.", "Der Werkstatt heute Bescheid geben.", "Sofort hundertzwanzig Euro überweisen."],
+              "answer": 1,
+              "explain": "\"Bitte geben Sie uns heute noch kurz Bescheid.\" He can collect the car tomorrow."
+            },
+            {
+              "prompt": "Text 3: Der Stau auf der Autobahn ist nach einem Unfall entstanden.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "The report says there is \"nach einem Unfall acht Kilometer Stau\"."
+            },
+            {
+              "prompt": "Text 3: Die Innenstadt von Offenburg ist ...",
+              "options": ["wegen eines Unfalls gesperrt.", "erst ab fünfzehn Uhr gesperrt.", "wegen eines Laufs bis fünfzehn Uhr gesperrt."],
+              "answer": 2,
+              "explain": "\"Wegen des Stadtlaufs ist außerdem die Innenstadt von Offenburg bis fünfzehn Uhr für Autos gesperrt.\""
+            },
+            {
+              "prompt": "Text 4: Am Samstag ist die Stadtbücherei geschlossen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "It is open \"samstags von zehn bis dreizehn Uhr\"."
+            },
+            {
+              "prompt": "Text 4: Wie kann man Bücher verlängern?",
+              "options": ["online", "nur in der Kinderabteilung", "nur am Samstag"],
+              "answer": 0,
+              "explain": "\"Ihre Bücher können Sie auch jederzeit online verlängern.\""
+            },
+            {
+              "prompt": "Text 5: Jana kommt später an als geplant.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "\"Ich komme nicht um sieben, sondern erst um neun an.\""
+            },
+            {
+              "prompt": "Text 5: Worum bittet Jana ihren Vater?",
+              "options": ["Sie vom Bahnhof abzuholen.", "Ein Taxi für sie zu bestellen.", "Ihr etwas vom Abendessen aufzuheben."],
+              "answer": 2,
+              "explain": "She takes a taxi herself and asks: \"könntest du mir etwas vom Abendessen aufheben?\""
+            }
+          ]
+        },
+        {
+          "title": "Teil 2: Stadtführung",
+          "instructions": "Sie hören eine Stadtführung. Sie hören den Text einmal. Wählen Sie die richtige Lösung: a, b oder c.",
+          "lines": [
+            { "de": "Schön, dass Sie heute dabei sind! Mein Name ist Paul Winter, und unser Rundgang durch die Altstadt dauert etwa anderthalb Stunden. Wenn Sie zwischendurch eine Frage haben, rufen Sie einfach." },
+            { "de": "Wir stehen hier auf dem Marktplatz. Die meisten Häuser sehen sehr alt aus, aber das täuscht: Nach einem großen Brand im Jahr achtzehnhundertzweiundvierzig mussten sie fast alle neu gebaut werden. Nur das Rathaus dort drüben ist damals nicht zerstört worden." },
+            { "de": "Jetzt gehen wir durch diese enge Gasse zum Fluss. Bitte passen Sie auf, die Steine sind nach dem Regen ziemlich rutschig." },
+            { "de": "Hier an der alten Brücke haben früher Händler ihre Waren auf die Schiffe geladen, vor allem Salz. Der Salzhandel hat die Stadt reich gemacht. Heute fahren hier nur noch Ausflugsboote. Wenn Sie möchten, können Sie nachher für zwölf Euro eine Rundfahrt machen. Die letzte Fahrt ist um siebzehn Uhr." },
+            { "de": "Zum Schluss kommen wir zum Stadtturm. Leider können wir heute wegen Bauarbeiten nicht hinauf. Ab nächstem Monat ist er wieder geöffnet. Als kleinen Ersatz zeige ich Ihnen gleich im Stadtmuseum ein Modell der Altstadt. Mit Ihrer Karte für die Führung zahlen Sie dort keinen Eintritt." }
+          ],
+          "questions": [
+            {
+              "prompt": "Wie lange dauert der Rundgang?",
+              "options": ["ungefähr neunzig Minuten", "genau eine Stunde", "etwas mehr als zwei Stunden"],
+              "answer": 0,
+              "explain": "The tour takes \"etwa anderthalb Stunden\", which is about ninety minutes."
+            },
+            {
+              "prompt": "Was sagt der Stadtführer über das Rathaus?",
+              "options": ["Es wurde nach dem Brand neu gebaut.", "Der Brand hat es nicht zerstört.", "Es steht direkt am Fluss."],
+              "answer": 1,
+              "explain": "\"Nur das Rathaus dort drüben ist damals nicht zerstört worden.\""
+            },
+            {
+              "prompt": "Wodurch ist die Stadt reich geworden?",
+              "options": ["durch den Bau von Schiffen", "durch die Ausflugsboote", "durch den Handel mit Salz"],
+              "answer": 2,
+              "explain": "\"Der Salzhandel hat die Stadt reich gemacht.\""
+            },
+            {
+              "prompt": "Was erfährt man über die Bootsfahrt?",
+              "options": ["Sie ist im Preis der Führung enthalten.", "Sie kostet zwölf Euro.", "Sie findet nur am Vormittag statt."],
+              "answer": 1,
+              "explain": "The guide says you can take a round trip afterwards \"für zwölf Euro\", so it is an optional extra."
+            },
+            {
+              "prompt": "Was ist heute mit dem Stadtturm?",
+              "options": ["Man kann wegen Bauarbeiten nicht hinauf.", "Man kann ihn nur im Stadtmuseum besichtigen.", "Er wurde im letzten Monat abgerissen."],
+              "answer": 0,
+              "explain": "\"Leider können wir heute wegen Bauarbeiten nicht hinauf.\" The museum only has a model of the old town."
+            }
+          ]
+        },
+        {
+          "title": "Teil 3: Gespräch unter Freunden",
+          "instructions": "Sie hören ein Gespräch zwischen Mara und Felix. Sie hören das Gespräch einmal. Sind die Aussagen richtig oder falsch?",
+          "lines": [
+            { "who": "Mara", "de": "Felix, gut, dass du Zeit hast. Wir müssen endlich über die Feier für Jonas sprechen. Er wird in drei Wochen dreißig." },
+            { "who": "Felix", "de": "Ich weiß. Ich habe schon mit seiner Freundin Anna gesprochen. Er soll auf keinen Fall etwas merken. Sie sagt ihm einfach, dass sie an dem Abend mit ihm essen geht." },
+            { "who": "Mara", "de": "Schön. Und wo feiern wir? Bei dir geht es nicht, oder?" },
+            { "who": "Felix", "de": "Nein, meine Wohnung ist zu klein, und mein Vermieter ist bei Lärm sehr streng. Ich habe an den Raum vom Tennisverein gedacht. Der kostet nur fünfzig Euro." },
+            { "who": "Mara", "de": "Gut. Müssen wir dann kochen?" },
+            { "who": "Felix", "de": "Nein, jeder bringt etwas zum Essen mit, das ist am einfachsten." },
+            { "who": "Mara", "de": "Dann backe ich einen Kuchen. Und was machen wir mit der Musik?" },
+            { "who": "Felix", "de": "Eigentlich wollte ich einen DJ, aber das sind dreihundert Euro. Viel zu teuer. Wir machen einfach eine Playlist, und meine Box ist laut genug." },
+            { "who": "Mara", "de": "Und das Geschenk? Ich dachte an eine Reise. Er spricht doch seit Jahren von Island." },
+            { "who": "Felix", "de": "Eine ganze Reise schaffen wir nie. Aber wenn jeder fünfzehn Euro gibt, reicht es für einen Gutschein von einem Reisebüro. Könntest du das Geld einsammeln? Du kannst so etwas besser als ich." },
+            { "who": "Mara", "de": "Ja, okay, mache ich. Ich schicke morgen eine Nachricht an alle." },
+            { "who": "Felix", "de": "Perfekt. Aber bitte nicht in die große Gruppe. Da ist Jonas ja auch drin!" },
+            { "who": "Mara", "de": "Oh, stimmt, gut, dass du das sagst! Dann schreibe ich allen einzeln." }
+          ],
+          "questions": [
+            {
+              "prompt": "Jonas soll vorher nichts von der Feier wissen.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "\"Er soll auf keinen Fall etwas merken.\" Anna will tell him they are just going out for a meal."
+            },
+            {
+              "prompt": "Die Feier soll in Felix' Wohnung stattfinden.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "His flat is too small and his landlord is strict about noise, so he suggests the tennis club's room."
+            },
+            {
+              "prompt": "Der Raum vom Tennisverein kostet fünfzig Euro.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "\"Der kostet nur fünfzig Euro.\""
+            },
+            {
+              "prompt": "Die Gäste bringen das Essen selbst mit.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "\"Jeder bringt etwas zum Essen mit, das ist am einfachsten.\""
+            },
+            {
+              "prompt": "Bei der Feier legt ein DJ Musik auf.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "A DJ would cost 300 euros, which is too expensive, so they will use a playlist."
+            },
+            {
+              "prompt": "Mara sammelt das Geld für das Geschenk ein.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 0,
+              "explain": "Felix asks her to, and she answers: \"Ja, okay, mache ich.\""
+            },
+            {
+              "prompt": "Mara schreibt die Nachricht in die große Gruppe.",
+              "options": ["Richtig", "Falsch"],
+              "answer": 1,
+              "explain": "Jonas is in that group, so she says: \"Dann schreibe ich allen einzeln.\""
+            }
+          ]
+        },
+        {
+          "title": "Teil 4: Radiodiskussion",
+          "instructions": "Sie hören eine Radiodiskussion zum Thema „Bargeld oder Karte?“. Sie hören den Text einmal. Wer sagt das?",
+          "lines": [
+            { "who": "Moderatorin", "de": "Guten Tag, liebe Hörerinnen und Hörer. Immer mehr Menschen bezahlen mit Karte oder Handy, und in manchen Cafés geht es gar nicht mehr anders. Brauchen wir also noch Bargeld? Ich muss zugeben: Ich selbst habe fast nie Münzen dabei. Frau Yıldız, Sie haben ein Café in Mannheim. Wie machen Sie das?" },
+            { "who": "Frau Yıldız", "de": "Bei uns kann man seit letztem Sommer nur noch mit Karte bezahlen. Das Zählen der Kasse am Abend hat uns jeden Tag fast eine Stunde gekostet. Das ist jetzt vorbei. Am Anfang haben sich einige Gäste beschwert, aber inzwischen akzeptieren das die meisten." },
+            { "who": "Moderatorin", "de": "Herr Albrecht, Sie arbeiten bei der Verbraucherzentrale. Was sagen Sie dazu?" },
+            { "who": "Herr Albrecht", "de": "Ich finde das problematisch. Viele ältere Menschen möchten lieber bar bezahlen. Außerdem hinterlässt man mit jeder Kartenzahlung Daten: wo, wann und wie viel man bezahlt hat." },
+            { "who": "Frau Yıldız", "de": "Das verstehe ich schon. Aber ein kleines Café hat eben wenig Personal. Und meine Gäste sind vor allem Studierende, die haben sowieso kein Bargeld dabei." },
+            { "who": "Moderatorin", "de": "Eine Hörerin hat uns geschrieben, dass sie mit Bargeld besser sparen kann, weil sie sieht, wie das Geld im Portemonnaie weniger wird." },
+            { "who": "Herr Albrecht", "de": "Das glaube ich ihr sofort. Gerade Kinder sollten deshalb zuerst lernen, mit echtem Geld umzugehen." },
+            { "who": "Frau Yıldız", "de": "Mein Sohn lernt das allerdings mit einer App, in der er alle Ausgaben sieht, und ich glaube nicht, dass das schlechter ist." },
+            { "who": "Moderatorin", "de": "Zum Schluss noch die Frage: Wird es in zwanzig Jahren noch Bargeld geben?" },
+            { "who": "Herr Albrecht", "de": "Das hoffe ich sehr. Die Menschen müssen die Freiheit haben, selbst zu wählen." },
+            { "who": "Frau Yıldız", "de": "Ich denke, ja, aber man wird es viel seltener benutzen als heute." },
+            { "who": "Moderatorin", "de": "Vielen Dank für das Gespräch!" }
+          ],
+          "questions": [
+            {
+              "prompt": "Ich habe selbst fast nie Münzen dabei.",
+              "options": ["Moderatorin", "Frau Yıldız", "Herr Albrecht"],
+              "answer": 0,
+              "explain": "The presenter: \"Ich selbst habe fast nie Münzen dabei.\""
+            },
+            {
+              "prompt": "Das Zählen des Geldes hat früher viel Zeit gekostet.",
+              "options": ["Moderatorin", "Frau Yıldız", "Herr Albrecht"],
+              "answer": 1,
+              "explain": "Frau Yıldız: counting the till \"hat uns jeden Tag fast eine Stunde gekostet\"."
+            },
+            {
+              "prompt": "Wer mit Karte bezahlt, hinterlässt Daten.",
+              "options": ["Moderatorin", "Frau Yıldız", "Herr Albrecht"],
+              "answer": 2,
+              "explain": "Herr Albrecht: \"Außerdem hinterlässt man mit jeder Kartenzahlung Daten.\""
+            },
+            {
+              "prompt": "Meine Gäste haben meistens kein Bargeld dabei.",
+              "options": ["Moderatorin", "Frau Yıldız", "Herr Albrecht"],
+              "answer": 1,
+              "explain": "Frau Yıldız says her guests are mainly students, who \"sowieso kein Bargeld dabei\" haben."
+            },
+            {
+              "prompt": "Eine Hörerin hat geschrieben, dass sie mit Bargeld besser sparen kann.",
+              "options": ["Moderatorin", "Frau Yıldız", "Herr Albrecht"],
+              "answer": 0,
+              "explain": "The presenter reports this: \"Eine Hörerin hat uns geschrieben, dass sie mit Bargeld besser sparen kann.\""
+            },
+            {
+              "prompt": "Kinder sollten zuerst den Umgang mit echtem Geld lernen.",
+              "options": ["Moderatorin", "Frau Yıldız", "Herr Albrecht"],
+              "answer": 2,
+              "explain": "Herr Albrecht: \"Gerade Kinder sollten deshalb zuerst lernen, mit echtem Geld umzugehen.\""
+            },
+            {
+              "prompt": "In zwanzig Jahren wird man Bargeld viel seltener benutzen.",
+              "options": ["Moderatorin", "Frau Yıldız", "Herr Albrecht"],
+              "answer": 1,
+              "explain": "Frau Yıldız: \"Ich denke, ja, aber man wird es viel seltener benutzen als heute.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1-sprachbausteine-1",
+      "part": "sprachbausteine",
+      "title": "Sprachbausteine (telc): Wohnen und Kontakte",
+      "minutes": 25,
+      "tasks": [
+        {
+          "title": "Teil 1: Eine E-Mail an die Hausverwaltung",
+          "instructions": "Lesen Sie den Text. Welches Wort passt in die Lücke? Wählen Sie a, b oder c.",
+          "text": "Sehr geehrte Frau Brandt,\n\nich wohne seit zwei Jahren in der Lindenstraße 8 und schreibe Ihnen heute (1) der Heizung in meiner Wohnung. Seit Montag wird es in der Küche und im Bad nicht mehr warm, (2) ich die Heizung ganz aufdrehe. Ein Nachbar hat mir erzählt, (3) er das gleiche Problem hat.\n\nKönnten Sie bitte einen Techniker schicken? Am besten passt es mir am Vormittag, weil ich erst um 14 Uhr zur Arbeit gehen (4). Falls das nicht möglich ist, kann der Techniker auch meine Nachbarin anrufen. Sie hat einen Schlüssel und hilft mir gern, (5) ich nicht zu Hause bin.\n\nBitte melden Sie sich möglichst schnell bei mir, denn meine kleine Tochter ist gerade krank, und ich mache mir große Sorgen (6) sie.\n\nMit freundlichen Grüßen  \nDaniel Weber",
+          "questions": [
+            {
+              "prompt": "Lücke (1)",
+              "options": ["wegen", "trotz", "statt"],
+              "answer": 0,
+              "explain": "*Wegen der Heizung* gives the reason for writing. *Wegen* takes the genitive here."
+            },
+            {
+              "prompt": "Lücke (2)",
+              "options": ["weil", "obwohl", "damit"],
+              "answer": 1,
+              "explain": "It stays cold despite the heating being turned up, a contrast, so *obwohl*."
+            },
+            {
+              "prompt": "Lücke (3)",
+              "options": ["dass", "ob", "was"],
+              "answer": 0,
+              "explain": "*Erzählen, dass …* reports a fact. *Ob* would need a yes/no question."
+            },
+            {
+              "prompt": "Lücke (4)",
+              "options": ["muss", "müssen", "musst"],
+              "answer": 0,
+              "explain": "The subject is *ich*, so *muss*, at the end of the *weil* clause."
+            },
+            {
+              "prompt": "Lücke (5)",
+              "options": ["als", "wenn", "ob"],
+              "answer": 1,
+              "explain": "A repeated or present situation takes *wenn*. *Als* is for one event in the past."
+            },
+            {
+              "prompt": "Lücke (6)",
+              "options": ["für", "über", "um"],
+              "answer": 2,
+              "explain": "The fixed phrase is *sich Sorgen machen um* + accusative."
+            }
+          ]
+        },
+        {
+          "title": "Teil 2: Ein Artikel aus der Stadtteilzeitung",
+          "instructions": "Lesen Sie den Text. Welches Wort passt in die Lücke? Wählen Sie a, b oder c.",
+          "text": "## Sprachcafé im Stadtteilzentrum\n\nJeden Donnerstag treffen sich im Stadtteilzentrum Menschen, (7) Deutsch lernen oder einfach gern neue Leute kennenlernen möchten. Das Angebot ist kostenlos, und man muss sich nicht (8). Man kommt einfach vorbei. An jedem Tisch sitzt ein Freiwilliger, der das Gespräch leitet und bei Fragen (9). Die Themen sind ganz unterschiedlich: Mal geht es um Reisen, mal um die Arbeit oder um das Leben in der Stadt.\n\n„Am Anfang hatte ich Angst, Fehler zu machen“, sagt Amira, 34. „(10) habe ich gemerkt, dass hier niemand über mich lacht.“ Inzwischen kommt sie jede Woche. Sie hat sogar eine neue Stelle gefunden, (11) sie im Sprachcafé von der Firma gehört hatte. Wer selbst mithelfen möchte, kann sich (12) Frau Köhler im Büro des Zentrums wenden.",
+          "questions": [
+            {
+              "prompt": "Lücke (7)",
+              "options": ["die", "denen", "deren"],
+              "answer": 0,
+              "explain": "*Menschen* are the subject of the relative clause, so nominative plural *die*."
+            },
+            {
+              "prompt": "Lücke (8)",
+              "options": ["anmelden", "abmelden", "anziehen"],
+              "answer": 0,
+              "explain": "You just drop in, so you don't need to register: *sich anmelden*."
+            },
+            {
+              "prompt": "Lücke (9)",
+              "options": ["fragt", "hilft", "bleibt"],
+              "answer": 1,
+              "explain": "The volunteer helps with questions: *bei Fragen helfen*."
+            },
+            {
+              "prompt": "Lücke (10)",
+              "options": ["Später", "Deshalb", "Sonst"],
+              "answer": 0,
+              "explain": "The sentence moves on in time from *am Anfang*, so *Später*."
+            },
+            {
+              "prompt": "Lücke (11)",
+              "options": ["bevor", "damit", "nachdem"],
+              "answer": 2,
+              "explain": "*Hatte gehört* (past perfect) came first and she found the job after, so *nachdem*."
+            },
+            {
+              "prompt": "Lücke (12)",
+              "options": ["auf", "an", "bei"],
+              "answer": 1,
+              "explain": "The verb is *sich an jemanden wenden* (to turn to someone)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

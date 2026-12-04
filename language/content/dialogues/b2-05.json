@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b2-05",
+ "title": "Tempolimit auf der Autobahn – ja oder nein?",
+ "setting_en": "In a TV debate format you discuss whether Germany should finally introduce a general speed limit of 130 km/h on motorways. You are for it; your opponent is against. Make your case, respond to his points and try to win over the audience.",
+ "role": "Frank Hübner, 56, runs a car dealership near Stuttgart and is a passionate driver. Jovial but combative, uses 'Sie'. Argues that a speed limit saves little CO₂, restricts freedom, is a symbolic measure, and that many motorway sections already have limits. Speaks fluent, colloquial-to-formal B2 German and uses connectors like 'folglich', 'zumal' and 'aufgrund'. Challenges vague claims, but concedes if the learner brings good arguments (safety, emissions, cost-free measure).",
+ "opener": "Also, ich sage es mal ganz offen: Ein Tempolimit ist reine Symbolpolitik. Auf vielen Autobahnabschnitten gibt es ohnehin schon Beschränkungen, folglich bringt eine allgemeine Grenze kaum etwas fürs Klima. Warum sollen wir den Leuten also auch noch diese Freiheit nehmen?",
+ "beats": [
+  {
+   "partner": "Calls a speed limit pure symbolism: many stretches are already limited, so it does little for the climate, and asks why take away this freedom.",
+   "task": "Disagree and say clearly that you're for the speed limit.",
+   "guide": "I have to disagree with you there: I'm clearly in favour of a speed limit, because it's far more than symbolism.",
+   "model": "Da muss ich Ihnen widersprechen: Ich bin klar für ein Tempolimit, denn es ist weit mehr als Symbolpolitik."
+  },
+  {
+   "partner": "Laughs and challenges the learner to say concretely what a speed limit would actually achieve.",
+   "task": "Give your first argument, about emissions, with sofern.",
+   "guide": "If we take our climate targets seriously, we have to cut emissions in transport too, and a speed limit saves CO₂ immediately.",
+   "model": "Sofern wir unsere Klimaziele ernst nehmen, müssen wir auch im Verkehr Emissionen senken, und ein Tempolimit spart sofort CO₂ ein."
+  },
+  {
+   "partner": "Says the saving is a drop in the ocean compared with industry, so it's hardly worth the fuss.",
+   "task": "Concede with 'insofern … als', then add that it costs nothing.",
+   "guide": "You're right in that the saving alone won't save the climate. But every tonne counts, especially as a speed limit costs nothing.",
+   "model": "Sie haben insofern recht, als die Einsparung allein das Klima nicht rettet. Aber jede Tonne zählt, zumal ein Tempolimit nichts kostet."
+  },
+  {
+   "partner": "Insists the German Autobahn is among the safest roads in Europe and drivers are responsible enough.",
+   "task": "Grant his point, then give a safety argument with ungeachtet and aufgrund.",
+   "guide": "That may be. Regardless of that, because of the lower speed there would be fewer serious accidents and therefore fewer deaths and serious injuries.",
+   "model": "Das mag sein. Ungeachtet dessen gäbe es aufgrund der geringeren Geschwindigkeit weniger schwere Unfälle und damit weniger Tote und Schwerverletzte."
+  },
+  {
+   "partner": "Gets going on freedom: the state shouldn't dictate how fast responsible adults drive.",
+   "task": "Cut in politely and compare Germany with its neighbours, using während.",
+   "guide": "May I come in briefly? While all our neighbouring countries have a speed limit, here you can drive as fast as you like. Are they all unfree?",
+   "model": "Darf ich kurz einhaken? Während alle unsere Nachbarländer ein Tempolimit haben, darf man bei uns unbegrenzt schnell fahren. Sind die etwa alle unfrei?"
+  },
+  {
+   "partner": "Comes back to his first point: so many stretches are limited or jammed anyway that a general limit changes nothing.",
+   "task": "Turn his argument around: that's exactly why the step is small.",
+   "guide": "Precisely because many stretches are already limited, the step would be small, whereas the effect on safety would be big.",
+   "model": "Gerade weil viele Abschnitte schon begrenzt sind, wäre der Schritt klein, die Wirkung auf die Sicherheit hingegen groß."
+  },
+  {
+   "partner": "Accuses the learner of wanting to ban everything and says people are fed up with being lectured.",
+   "task": "Ask Herr Hübner what he would propose instead.",
+   "guide": "May I turn the question around: what would you propose instead to reduce emissions in transport?",
+   "model": "Darf ich zurückfragen: Was würden Sie denn stattdessen vorschlagen, um den Ausstoß im Verkehr zu verringern?"
+  },
+  {
+   "partner": "Says technology, not bans, is the answer: electric cars and e-fuels will solve the problem.",
+   "task": "Agree in part, but say the speed limit works immediately.",
+   "guide": "Electric cars are important, true, but it will take decades until everyone has switched. A speed limit, on the other hand, works immediately.",
+   "model": "E-Autos sind zwar wichtig, aber bis alle umgestiegen sind, dauert es Jahrzehnte. Ein Tempolimit hingegen wirkt sofort."
+  },
+  {
+   "partner": "Grudgingly admits the safety point has something to it, gives his own closing words and hands over for the learner's.",
+   "task": "Give a short closing statement to win over the audience.",
+   "guide": "Finally, I'd like to stress once more: a speed limit saves lives, cuts emissions and costs nothing. So we should introduce it.",
+   "model": "Zum Schluss möchte ich noch einmal betonen: Ein Tempolimit rettet Leben, senkt Emissionen und kostet nichts. Folglich sollten wir es einführen."
+  }
+ ]
+}

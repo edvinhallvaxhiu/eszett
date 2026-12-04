@@ -1,0 +1,1130 @@
+{
+ "id": "b2-07",
+ "level": "B2",
+ "title": "Bildung und Karriere",
+ "title_en": "Education and career",
+ "can_do": [
+  "Understand portraits and reports about career changes, further training and lifelong learning",
+  "Use Funktionsverbgefüge and tell their active and passive versions apart (zur Sprache bringen / kommen)",
+  "Talk and write about qualifications and career plans with the right Nomen-Verb-Verbindungen",
+  "Hold your own in a job interview: present your background, explain a career change and negotiate",
+  "Write a formal cover letter for a job"
+ ],
+ "words": [
+  {
+   "de": "die Bildung",
+   "en": "education",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Bildung ist in Deutschland Ländersache.",
+   "ex_en": "In Germany education is the responsibility of the federal states."
+  },
+  {
+   "de": "die Weiterbildung",
+   "en": "further training, continuing education",
+   "pos": "noun",
+   "plural": "die Weiterbildungen",
+   "ex": "Mein Arbeitgeber bezahlt mir eine Weiterbildung zur Projektmanagerin.",
+   "ex_en": "My employer is paying for me to train as a project manager."
+  },
+  {
+   "de": "die Fortbildung",
+   "en": "in-service training, professional development",
+   "pos": "noun",
+   "plural": "die Fortbildungen",
+   "ex": "Lehrkräfte müssen regelmäßig an Fortbildungen teilnehmen.",
+   "ex_en": "Teachers have to attend professional development courses regularly."
+  },
+  {
+   "de": "die Zusatzqualifikation",
+   "en": "additional qualification",
+   "pos": "noun",
+   "ex": "Eine Zusatzqualifikation kann die Chancen auf dem Arbeitsmarkt erhöhen.",
+   "ex_en": "An additional qualification can improve your chances on the job market.",
+   "plural": "die Zusatzqualifikationen"
+  },
+  {
+   "de": "das Arbeitszeugnis",
+   "en": "written reference (from an employer)",
+   "pos": "noun",
+   "ex": "In Deutschland hat man Anspruch auf ein Arbeitszeugnis.",
+   "ex_en": "In Germany you're entitled to a written reference from your employer.",
+   "plural": "die Arbeitszeugnisse"
+  },
+  {
+   "de": "die Qualifikation",
+   "en": "qualification",
+   "pos": "noun",
+   "plural": "die Qualifikationen",
+   "ex": "Für die Stelle fehlt ihm eine wichtige Qualifikation.",
+   "ex_en": "He lacks an important qualification for the job."
+  },
+  {
+   "de": "die Kompetenz",
+   "en": "competence, skill",
+   "pos": "noun",
+   "plural": "die Kompetenzen",
+   "ex": "Digitale Kompetenzen werden in fast jedem Beruf verlangt.",
+   "ex_en": "Digital skills are required in almost every job."
+  },
+  {
+   "de": "die Kenntnis",
+   "en": "knowledge; (Pl.) skills, knowledge of",
+   "pos": "noun",
+   "plural": "die Kenntnisse",
+   "ex": "Sehr gute Englischkenntnisse sind Voraussetzung.",
+   "ex_en": "Very good English is a requirement."
+  },
+  {
+   "de": "der Quereinsteiger / die Quereinsteigerin",
+   "en": "career changer (entering a field from another one)",
+   "pos": "noun",
+   "plural": "die Quereinsteiger / die Quereinsteigerinnen",
+   "ex": "Viele Schulen stellen inzwischen Quereinsteiger ein.",
+   "ex_en": "Many schools now hire career changers."
+  },
+  {
+   "de": "der Berufswechsel",
+   "en": "change of career",
+   "pos": "noun",
+   "plural": "die Berufswechsel",
+   "ex": "Ein Berufswechsel mit 45 ist heute nichts Ungewöhnliches mehr.",
+   "ex_en": "A change of career at 45 is nothing unusual today."
+  },
+  {
+   "de": "die Umschulung",
+   "en": "retraining",
+   "pos": "noun",
+   "plural": "die Umschulungen",
+   "ex": "Die Agentur für Arbeit hat ihm eine Umschulung finanziert.",
+   "ex_en": "The employment agency financed his retraining."
+  },
+  {
+   "de": "der Werdegang",
+   "en": "career path, background",
+   "pos": "noun",
+   "plural": "die Werdegänge",
+   "ex": "Erzählen Sie uns bitte kurz etwas über Ihren beruflichen Werdegang.",
+   "ex_en": "Please tell us briefly about your career to date."
+  },
+  {
+   "de": "der Lebenslauf",
+   "en": "CV, résumé",
+   "pos": "noun",
+   "plural": "die Lebensläufe",
+   "ex": "Lücken im Lebenslauf sollte man erklären können.",
+   "ex_en": "You should be able to explain gaps in your CV."
+  },
+  {
+   "de": "das Vorstellungsgespräch",
+   "en": "job interview",
+   "pos": "noun",
+   "plural": "die Vorstellungsgespräche",
+   "ex": "Nächste Woche habe ich ein Vorstellungsgespräch bei einer Versicherung.",
+   "ex_en": "Next week I have a job interview at an insurance company."
+  },
+  {
+   "de": "die Stärke",
+   "en": "strength",
+   "pos": "noun",
+   "plural": "die Stärken",
+   "ex": "Zu meinen Stärken gehört, dass ich auch unter Druck ruhig bleibe.",
+   "ex_en": "One of my strengths is that I stay calm under pressure."
+  },
+  {
+   "de": "die Schwäche",
+   "en": "weakness",
+   "pos": "noun",
+   "plural": "die Schwächen",
+   "ex": "Die Frage nach den Schwächen kommt in fast jedem Vorstellungsgespräch.",
+   "ex_en": "The question about weaknesses comes up in almost every interview."
+  },
+  {
+   "de": "die Gehaltsvorstellung",
+   "en": "salary expectation",
+   "pos": "noun",
+   "plural": "die Gehaltsvorstellungen",
+   "ex": "Bitte nennen Sie uns Ihre Gehaltsvorstellung.",
+   "ex_en": "Please tell us your salary expectations."
+  },
+  {
+   "de": "die Probezeit",
+   "en": "probationary period",
+   "pos": "noun",
+   "plural": "die Probezeiten",
+   "ex": "In der Probezeit kann man mit zwei Wochen Frist kündigen.",
+   "ex_en": "During the probationary period you can resign with two weeks' notice."
+  },
+  {
+   "de": "die Aufstiegsmöglichkeit",
+   "en": "opportunity for promotion",
+   "pos": "noun",
+   "plural": "die Aufstiegsmöglichkeiten",
+   "ex": "Die Firma bietet gute Aufstiegsmöglichkeiten.",
+   "ex_en": "The company offers good opportunities for promotion."
+  },
+  {
+   "de": "der Bildungsurlaub",
+   "en": "educational leave (paid leave for training)",
+   "pos": "noun",
+   "plural": "die Bildungsurlaube",
+   "ex": "In vielen Bundesländern hat man Anspruch auf fünf Tage Bildungsurlaub im Jahr.",
+   "ex_en": "In many federal states you're entitled to five days' educational leave a year."
+  },
+  {
+   "de": "der Studiengang",
+   "en": "degree programme, course of study",
+   "pos": "noun",
+   "plural": "die Studiengänge",
+   "ex": "Der Studiengang kann auch berufsbegleitend studiert werden.",
+   "ex_en": "The degree programme can also be studied alongside work."
+  },
+  {
+   "de": "das Stipendium",
+   "en": "scholarship, grant",
+   "pos": "noun",
+   "plural": "die Stipendien",
+   "ex": "Dank eines Stipendiums konnte sie im Ausland studieren.",
+   "ex_en": "Thanks to a scholarship she was able to study abroad."
+  },
+  {
+   "de": "die Personalabteilung",
+   "en": "HR department",
+   "pos": "noun",
+   "plural": "die Personalabteilungen",
+   "ex": "Ihre Bewerbung wird von der Personalabteilung geprüft.",
+   "ex_en": "Your application is being reviewed by the HR department."
+  },
+  {
+   "de": "die Eigeninitiative",
+   "en": "initiative, self-motivation",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Wir erwarten Eigeninitiative und Teamfähigkeit.",
+   "ex_en": "We expect initiative and the ability to work in a team."
+  },
+  {
+   "de": "die Herausforderung",
+   "en": "challenge",
+   "pos": "noun",
+   "plural": "die Herausforderungen",
+   "ex": "Die neue Stelle ist eine echte Herausforderung.",
+   "ex_en": "The new job is a real challenge."
+  },
+  {
+   "de": "der Lehrermangel",
+   "en": "teacher shortage",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Wegen des Lehrermangels fällt viel Unterricht aus.",
+   "ex_en": "Lots of lessons are cancelled because of the teacher shortage."
+  },
+  {
+   "de": "sich weiterbilden",
+   "en": "to continue one's education, train further; separable",
+   "pos": "verb",
+   "forms": "bildet sich weiter, bildete sich weiter, hat sich weitergebildet",
+   "ex": "Wer sich nicht weiterbildet, bleibt schnell stehen.",
+   "ex_en": "If you don't keep learning, you soon stand still."
+  },
+  {
+   "de": "absolvieren",
+   "en": "to complete (a course, training)",
+   "pos": "verb",
+   "forms": "absolviert, absolvierte, hat absolviert",
+   "ex": "Sie hat ein Praktikum bei einer Zeitung absolviert.",
+   "ex_en": "She completed an internship at a newspaper."
+  },
+  {
+   "de": "die Einarbeitung",
+   "en": "induction, on-the-job training",
+   "pos": "noun",
+   "ex": "Die Einarbeitung neuer Mitarbeiter dauert bei uns drei Monate.",
+   "ex_en": "Training new staff takes three months with us.",
+   "plural": "die Einarbeitungen"
+  },
+  {
+   "de": "aufsteigen",
+   "en": "to be promoted, rise; separable",
+   "pos": "verb",
+   "forms": "steigt auf, stieg auf, ist aufgestiegen",
+   "ex": "Innerhalb von fünf Jahren ist sie zur Teamleiterin aufgestiegen.",
+   "ex_en": "Within five years she rose to team leader."
+  },
+  {
+   "de": "sich spezialisieren auf + Akk.",
+   "en": "to specialise in",
+   "pos": "verb",
+   "forms": "spezialisiert sich, spezialisierte sich, hat sich spezialisiert",
+   "ex": "Er hat sich auf Arbeitsrecht spezialisiert.",
+   "ex_en": "He specialised in employment law."
+  },
+  {
+   "de": "erwerben",
+   "en": "to acquire, gain",
+   "pos": "verb",
+   "forms": "erwirbt, erwarb, hat erworben",
+   "ex": "Im Ausland hat sie wertvolle interkulturelle Kompetenzen erworben.",
+   "ex_en": "Abroad she acquired valuable intercultural skills."
+  },
+  {
+   "de": "anerkennen",
+   "en": "to recognise (officially); separable",
+   "pos": "verb",
+   "forms": "erkennt an, erkannte an, hat anerkannt",
+   "ex": "Ihr ausländischer Abschluss wurde in Deutschland anerkannt.",
+   "ex_en": "Her foreign degree was recognised in Germany."
+  },
+  {
+   "de": "verhandeln über + Akk.",
+   "en": "to negotiate (about)",
+   "pos": "verb",
+   "forms": "verhandelt, verhandelte, hat verhandelt",
+   "ex": "Über das Gehalt lässt sich noch verhandeln.",
+   "ex_en": "The salary is still open to negotiation."
+  },
+  {
+   "de": "die Sozialkompetenz",
+   "en": "social skills",
+   "pos": "noun",
+   "ex": "Neben Fachwissen wird heute auch Sozialkompetenz erwartet.",
+   "ex_en": "Besides specialist knowledge, social skills are expected nowadays.",
+   "plural": "die Sozialkompetenzen"
+  },
+  {
+   "de": "berufsbegleitend",
+   "en": "alongside one's job, part-time (study)",
+   "pos": "adj",
+   "ex": "Er macht einen berufsbegleitenden Master.",
+   "ex_en": "He's doing a master's alongside his job."
+  },
+  {
+   "de": "anspruchsvoll",
+   "en": "demanding, challenging",
+   "pos": "adj",
+   "ex": "Die Prüfung ist anspruchsvoll, aber machbar.",
+   "ex_en": "The exam is demanding but doable."
+  },
+  {
+   "de": "lebenslanges Lernen",
+   "en": "lifelong learning",
+   "pos": "phrase",
+   "ex": "Lebenslanges Lernen ist heute in fast allen Berufen nötig.",
+   "ex_en": "Lifelong learning is now necessary in almost every profession."
+  },
+  {
+   "de": "etwas zum Ausdruck bringen",
+   "en": "to express something",
+   "pos": "phrase",
+   "ex": "Im Anschreiben sollten Sie Ihre Motivation klar zum Ausdruck bringen.",
+   "ex_en": "In the cover letter you should express your motivation clearly."
+  },
+  {
+   "de": "zur Diskussion stehen",
+   "en": "to be under discussion, be up for debate",
+   "pos": "phrase",
+   "ex": "Die Verlängerung des Vertrags steht nicht zur Diskussion.",
+   "ex_en": "Extending the contract is not up for discussion."
+  },
+  {
+   "de": "etwas in Betracht ziehen",
+   "en": "to consider something",
+   "pos": "phrase",
+   "ex": "Haben Sie schon eine Umschulung in Betracht gezogen?",
+   "ex_en": "Have you considered retraining?"
+  },
+  {
+   "de": "in Betracht kommen",
+   "en": "to be an option, come into question",
+   "pos": "phrase",
+   "ex": "Ein Umzug kommt für mich nicht in Betracht.",
+   "ex_en": "Moving isn't an option for me."
+  },
+  {
+   "de": "etwas zur Sprache bringen",
+   "en": "to raise, bring up (a topic)",
+   "pos": "phrase",
+   "ex": "Im Mitarbeitergespräch hat sie das Thema Gehalt zur Sprache gebracht.",
+   "ex_en": "In her performance review she brought up the subject of salary."
+  },
+  {
+   "de": "Anerkennung finden",
+   "en": "to gain recognition, be recognised",
+   "pos": "phrase",
+   "ex": "Seine Arbeit hat endlich Anerkennung gefunden.",
+   "ex_en": "His work has finally been recognised."
+  },
+  {
+   "de": "etwas zum Abschluss bringen",
+   "en": "to complete something",
+   "pos": "phrase",
+   "ex": "Bis Juni wollen wir das Projekt zum Abschluss bringen.",
+   "ex_en": "We want to complete the project by June."
+  },
+  {
+   "de": "jemanden unter Druck setzen",
+   "en": "to put someone under pressure",
+   "pos": "phrase",
+   "ex": "Lass dich von deinen Eltern nicht unter Druck setzen.",
+   "ex_en": "Don't let your parents put you under pressure."
+  },
+  {
+   "de": "einen Abschluss machen",
+   "en": "to get a qualification / degree",
+   "pos": "phrase",
+   "ex": "Mit 40 hat sie noch ihren Bachelorabschluss gemacht.",
+   "ex_en": "At 40 she still got her bachelor's degree."
+  },
+  {
+   "de": "eine Prüfung ablegen",
+   "en": "to take / sit an exam (formal)",
+   "pos": "phrase",
+   "ex": "Am Ende des Kurses legt man eine Prüfung ab.",
+   "ex_en": "At the end of the course you sit an exam."
+  },
+  {
+   "de": "Erfahrungen sammeln",
+   "en": "to gain experience",
+   "pos": "phrase",
+   "ex": "Im Praktikum konnte ich wertvolle Erfahrungen sammeln.",
+   "ex_en": "During the internship I was able to gain valuable experience."
+  },
+  {
+   "de": "eine Stelle antreten",
+   "en": "to take up a post, start a job",
+   "pos": "phrase",
+   "ex": "Am 1. März trete ich meine neue Stelle an.",
+   "ex_en": "I start my new job on 1 March."
+  },
+  {
+   "de": "Wert legen auf + Akk.",
+   "en": "to attach importance to, value",
+   "pos": "phrase",
+   "ex": "Wir legen großen Wert auf Zuverlässigkeit.",
+   "ex_en": "We attach great importance to reliability."
+  },
+  {
+   "de": "einen guten Eindruck machen / hinterlassen",
+   "en": "to make / leave a good impression",
+   "pos": "phrase",
+   "ex": "Im Vorstellungsgespräch hat er einen sehr guten Eindruck hinterlassen.",
+   "ex_en": "He left a very good impression in the interview."
+  },
+  {
+   "de": "Kontakte knüpfen",
+   "en": "to make contacts, network",
+   "pos": "phrase",
+   "ex": "Auf Fachmessen kann man gut Kontakte knüpfen.",
+   "ex_en": "Trade fairs are a good place to make contacts."
+  },
+  {
+   "de": "Karriere machen",
+   "en": "to have a successful career, get ahead",
+   "pos": "phrase",
+   "ex": "Er hat in der Autoindustrie Karriere gemacht.",
+   "ex_en": "He had a successful career in the car industry."
+  },
+  {
+   "de": "sich selbstständig machen",
+   "en": "to become self-employed, start one's own business",
+   "pos": "phrase",
+   "ex": "Nach zehn Jahren als Angestellte hat sie sich selbstständig gemacht.",
+   "ex_en": "After ten years as an employee she started her own business."
+  },
+  {
+   "de": "Bilanz ziehen",
+   "en": "to take stock",
+   "pos": "phrase",
+   "ex": "Nach einem Jahr im neuen Job zieht er eine positive Bilanz.",
+   "ex_en": "After a year in the new job his assessment is positive."
+  },
+  {
+   "de": "ein Ziel verfolgen",
+   "en": "to pursue a goal",
+   "pos": "phrase",
+   "ex": "Mit der Weiterbildung verfolge ich das Ziel, Teamleiterin zu werden.",
+   "ex_en": "With the training I'm pursuing the goal of becoming a team leader."
+  },
+  {
+   "de": "sich Mühe geben",
+   "en": "to make an effort, try hard",
+   "pos": "phrase",
+   "ex": "Er hat sich bei der Bewerbung große Mühe gegeben.",
+   "ex_en": "He made a great effort with the application."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "funktionsverbgefuege",
+   "title": "Funktionsverbgefüge",
+   "explain": "A **Funktionsverbgefüge** (FVG) is a special kind of Nomen-Verb-Verbindung: a **preposition + verbal noun** combined with a verb that has lost most of its own meaning — *bringen, kommen, stellen, stehen, setzen, ziehen, finden*. The noun carries the content; the \"function verb\" adds grammar: **who acts** (active or passive) and **which phase** (starting, being in a state, finishing).\n\n| active: someone causes it | passive / state: it happens | simple verb |\n|---|---|---|\n| etwas **zur Diskussion stellen** | **zur Diskussion stehen** | diskutieren |\n| etwas **zum Ausdruck bringen** | **zum Ausdruck kommen** | ausdrücken |\n| etwas **zur Sprache bringen** | **zur Sprache kommen** | ansprechen |\n| etwas **zum Abschluss bringen** | **zum Abschluss kommen** | abschließen |\n| etwas **in Gang bringen / setzen** | **in Gang kommen** | starten, beginnen |\n| jemanden **unter Druck setzen** | **unter Druck stehen** | drängen |\n| etwas **zur Anwendung bringen** | **zur Anwendung kommen** / **Anwendung finden** | anwenden |\n| etwas **in Betracht ziehen** | **in Betracht kommen** | erwägen |\n\n**The system**\n- ***bringen, stellen, setzen, ziehen*** → **active**: a person makes something happen. *Die Chefin **stellt** das Thema **zur Diskussion**.*\n- ***kommen*** → something **gets into** a state (passive meaning, beginning): *Das Thema **kommt** endlich **zur Sprache**.*\n- ***stehen*** → something **is in** a state: *Das Thema **steht** zur Diskussion.*\n- ***finden*** → **passive**: *Anerkennung / Zustimmung / Beachtung finden* = *anerkannt / zugestimmt / beachtet werden*.\n\n**Why use them?** They are typical of formal, written German (reports, official letters, the news), and they offer a neat alternative to the passive: *Das neue Verfahren **kommt** ab Januar **zur Anwendung*** sounds smoother than *wird ab Januar angewendet*.\n\n**Examples**\n- *In Ihrem Anschreiben sollten Sie Ihre Motivation **zum Ausdruck bringen**.* — In your cover letter you should express your motivation.\n- *In ihrem Lebenslauf **kommt** ihre Auslandserfahrung gut **zum Ausdruck**.* — Her experience abroad comes across well in her CV.\n- *Für die Stelle **kommen** nur Bewerber mit Abschluss **in Betracht**.* — Only applicants with a degree will be considered for the post.\n- *Seine Arbeit hat endlich **Anerkennung gefunden**.* — His work has finally been recognised.\n\n**Step by step**\n1. Find the simple verb you want to replace: *Wir schließen das Projekt ab.*\n2. Take the matching noun with its fixed preposition: *zum Abschluss*.\n3. Choose the function verb by meaning: we do it → *bringen*: *Wir **bringen** das Projekt **zum Abschluss**.*\n\n**Pitfalls**\n- The preposition and article are fixed, often contracted: *zu**m** Ausdruck, zu**r** Sprache, **in** Betracht* (no article). Don't change them.\n- Don't mix up the pairs: *Ein Umzug kommt nicht in Betracht* (it's not an option) vs. *Ich ziehe einen Umzug in Betracht* (I'm considering it). And *zur Diskussion **stehen*** (be under discussion) ≠ *zur Diskussion **stellen*** (put up for discussion).",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Das Thema Homeoffice ___ in der nächsten Sitzung zur Diskussion. (is up for discussion)",
+     "answers": [
+      "steht"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Chefin ___ das Thema in der nächsten Sitzung zur Diskussion. (puts it up for discussion)",
+     "answers": [
+      "stellt"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "In seinem Anschreiben ___ er seine Motivation klar zum Ausdruck.",
+     "answers": [
+      "bringt"
+     ],
+     "en": "In his cover letter he expresses his motivation clearly."
+    },
+    {
+     "type": "gap",
+     "prompt": "In ihrem Lebenslauf ___ ihre Erfahrung im Ausland gut zum Ausdruck.",
+     "answers": [
+      "kommt"
+     ],
+     "en": "Her experience abroad comes across well in her CV."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ihre Arbeit hat endlich Anerkennung ___.",
+     "answers": [
+      "gefunden"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Für die Stelle ___ nur Bewerberinnen und Bewerber mit Abschluss in Betracht.",
+     "answers": [
+      "kommen"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Haben Sie schon eine Umschulung in Betracht ___?",
+     "answers": [
+      "gezogen"
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "*Das neue Verfahren kommt ab Januar zur Anwendung.* means:",
+     "options": [
+      "Das neue Verfahren wird ab Januar angewendet.",
+      "Das neue Verfahren wendet ab Januar etwas an.",
+      "Das neue Verfahren kommt im Januar an."
+     ],
+     "answer": 0,
+     "explain": "*zur Anwendung kommen* has a passive meaning = *angewendet werden*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Betriebsrat ___ das Problem in der Versammlung zur Sprache.",
+     "options": [
+      "bringt",
+      "kommt",
+      "steht"
+     ],
+     "answer": 0,
+     "explain": "A person actively raises the topic → *bringen*. *kommen* would need the topic as subject: *Das Problem kommt zur Sprache*."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Wir stehen unter Zeitdruck.* means:",
+     "options": [
+      "We're under time pressure.",
+      "We're putting others under time pressure.",
+      "We're waiting in a queue."
+     ],
+     "answer": 0,
+     "explain": "*stehen* = being in a state. Putting someone under pressure would be *jemanden unter Druck setzen*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Vorschlag hat bei der Belegschaft breite Zustimmung ___.",
+     "options": [
+      "gefunden",
+      "gebracht",
+      "gestellt"
+     ],
+     "answer": 0,
+     "explain": "*Zustimmung finden* = to meet with approval (passive meaning)."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use a Funktionsverbgefüge with 'Abschluss': Wir schließen das Projekt bis Ende März ab.",
+     "answers": [
+      "Wir bringen das Projekt bis Ende März zum Abschluss.",
+      "Bis Ende März bringen wir das Projekt zum Abschluss."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'zur Sprache kommen': Das Thema Gehalt wurde im Gespräch nicht angesprochen.",
+     "answers": [
+      "Das Thema Gehalt kam im Gespräch nicht zur Sprache.",
+      "Das Thema Gehalt ist im Gespräch nicht zur Sprache gekommen.",
+      "Im Gespräch kam das Thema Gehalt nicht zur Sprache."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'unter Druck setzen': Seine Eltern drängen ihn, Medizin zu studieren.",
+     "answers": [
+      "Seine Eltern setzen ihn unter Druck, Medizin zu studieren."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Diese",
+      ".",
+      "nicht",
+      "für",
+      "Möglichkeit",
+      "Betracht",
+      "kommt",
+      "mich",
+      "in"
+     ],
+     "answers": [
+      "Diese Möglichkeit kommt für mich nicht in Betracht.",
+      "Für mich kommt diese Möglichkeit nicht in Betracht."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Her criticism was clearly expressed in the meeting.",
+     "answers": [
+      "Ihre Kritik kam in der Besprechung deutlich zum Ausdruck.",
+      "Ihre Kritik kam in der Sitzung deutlich zum Ausdruck.",
+      "In der Besprechung kam ihre Kritik deutlich zum Ausdruck.",
+      "In der Sitzung kam ihre Kritik deutlich zum Ausdruck.",
+      "Ihre Kritik ist in der Besprechung deutlich zum Ausdruck gekommen.",
+      "Ihre Kritik ist in der Sitzung deutlich zum Ausdruck gekommen.",
+      "Ihre Kritik kam in der Besprechung klar zum Ausdruck.",
+      "Ihre Kritik kam in der Sitzung klar zum Ausdruck.",
+      "Ihre Kritik kam im Meeting deutlich zum Ausdruck.",
+      "Ihre Kritik kam im Meeting klar zum Ausdruck."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die neue Überwachung am Arbeitsplatz steht stark in der ___.",
+     "answers": [
+      "Kritik"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Experiment wurde erfolgreich zum ___ gebracht.",
+     "answers": [
+      "Abschluss"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'zur Diskussion stellen': Die Regierung lässt über das Tempolimit diskutieren.",
+     "answers": [
+      "Die Regierung stellt das Tempolimit zur Diskussion."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Das neue Verfahren bringt ab Januar zur Anwendung.",
+     "answers": [
+      "Das neue Verfahren kommt ab Januar zur Anwendung.",
+      "Ab Januar kommt das neue Verfahren zur Anwendung.",
+      "Das neue Verfahren wird ab Januar zur Anwendung gebracht.",
+      "Ab Januar wird das neue Verfahren zur Anwendung gebracht."
+     ],
+     "explain": "The procedure doesn't apply anything itself: it **is applied**. That passive meaning takes *kommen*. *bringen* needs a person as subject: *Wir bringen das Verfahren zur Anwendung*."
+    },
+    {
+     "type": "gap",
+     "prompt": "In der Besprechung stellte die Chefin das Thema Weiterbildung zur ___. Endlich ___ auch die Umschulungen zur Sprache. Für neue Kurse ___ aber nur Mitarbeiter mit Abschluss in Betracht. Die Personalabteilung setzte uns außerdem unter ___, denn das Projekt sollte bis März zum ___ kommen.",
+     "answers": [
+      "Diskussion | kamen | kommen | Druck | Abschluss",
+      "Diskussion | kamen | kamen | Druck | Abschluss",
+      "Debatte | kamen | kommen | Druck | Abschluss",
+      "Debatte | kamen | kamen | Druck | Abschluss",
+      "Diskussion | kamen | kommen | Zeitdruck | Abschluss",
+      "Diskussion | kamen | kamen | Zeitdruck | Abschluss",
+      "Debatte | kamen | kommen | Zeitdruck | Abschluss",
+      "Debatte | kamen | kamen | Zeitdruck | Abschluss"
+     ],
+     "en": "In the meeting the manager put the subject of further training up for discussion. Retraining finally came up too. But only staff with a qualification are considered for new courses. The HR department also put us under pressure, because the project was supposed to be finished by March."
+    },
+    {
+     "type": "free",
+     "prompt": "You've had a talk with your manager about your career plans. Write 2-4 sentences for a short formal note about it.",
+     "criteria": "Uses at least three Funktionsverbgefüge from this point (e.g. zur Sprache bringen/kommen, zum Ausdruck bringen/kommen, in Betracht ziehen/kommen, unter Druck setzen/stehen), with an active function verb when a person acts and kommen/stehen/finden when it simply happens. 2-4 sentences.",
+     "model": "Im Gespräch brachte ich meinen Wunsch nach einer Weiterbildung zur Sprache. Dabei kam auch meine Motivation gut zum Ausdruck. Meine Chefin zieht nun eine Umschulung in Betracht."
+    }
+   ]
+  },
+  {
+   "id": "nomen-verb-verbindungen-2",
+   "title": "Nomen-Verb-Verbindungen II",
+   "explain": "In Unit b2-01 you learned general Nomen-Verb-Verbindungen (*eine Entscheidung treffen, in Kauf nehmen*). This unit adds the ones you need to talk and write about **education and careers** — in a CV, a cover letter, a job interview or a Goethe B2 text. As before, the verb is fixed and often differs from English.\n\n| Nomen-Verb-Verbindung | meaning | not … |\n|---|---|---|\n| einen Abschluss **machen** | to get a qualification / degree | *~~einen Abschluss bekommen~~* (possible, but less idiomatic) |\n| eine Prüfung **ablegen / machen** · **bestehen** | to take · to pass an exam | *~~eine Prüfung nehmen / passieren~~* |\n| Erfahrungen **sammeln** | to gain experience | *Erfahrungen gewinnen* (possible, but less idiomatic) |\n| Kenntnisse **erwerben** | to acquire knowledge / skills | |\n| eine Stelle **antreten** | to take up a post | |\n| Wert **legen** auf + Akk. | to attach importance to | *~~Wert geben~~* |\n| einen guten Eindruck **machen / hinterlassen** | to make / leave a good impression | |\n| Kontakte **knüpfen** | to make contacts, network | |\n| Karriere **machen** | to get ahead in one's career | |\n| sich selbstständig **machen** | to start one's own business | |\n| Bilanz **ziehen** | to take stock | |\n| ein Ziel **verfolgen** | to pursue a goal | |\n| sich Mühe **geben** | to make an effort | |\n\n**Examples**\n- *Im Praktikum konnte ich wertvolle **Erfahrungen sammeln**.* — During my internship I was able to gain valuable experience.\n- *Wir **legen** großen **Wert auf** Teamfähigkeit.* — We attach great importance to teamwork.\n- *Am 1. Oktober **tritt** er seine neue Stelle in München **an**.* — He takes up his new post in Munich on 1 October.\n- *Nach zehn Jahren im Beruf **zieht** sie **Bilanz**.* — After ten years in the job she takes stock.\n\n**How to use them**\n1. Learn each one with its article (or none) and any preposition: *Wert legen **auf + Akk.***, *Kenntnisse **in + Dat.** erwerben*.\n2. *antreten* is separable: *Er **tritt** die Stelle im Mai **an**. / Er hat die Stelle im Mai **angetreten**.*\n3. You can add adjectives to the noun to make your writing richer: *wertvolle Erfahrungen sammeln*, *großen Wert legen*, *einen bleibenden Eindruck hinterlassen*.\n\n**Pitfalls**\n- \"Take an exam\" is *eine Prüfung **machen** / **ablegen*** — and \"pass\" is ***bestehen***, never *passieren* (which means \"happen\").\n- *Erfahrungen machen* also exists, but it means \"to experience something\" (*Ich habe gute Erfahrungen mit dem Kurs gemacht*). For building up professional experience, use ***sammeln***.\n- *Karriere machen* is correct German — but don't overgeneralise: it's *eine Entscheidung **treffen*** and *einen Fehler **machen***.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Bevor ich mich selbstständig mache, möchte ich noch Erfahrungen ___.",
+     "answers": [
+      "sammeln"
+     ],
+     "en": "Before I start my own business, I'd like to gain more experience."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie hat die Prüfung beim ersten Versuch ___.",
+     "answers": [
+      "bestanden"
+     ],
+     "en": "She passed the exam at the first attempt."
+    },
+    {
+     "type": "gap",
+     "prompt": "Unser Unternehmen legt großen ___ auf Teamfähigkeit.",
+     "answers": [
+      "Wert"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Am 1. Oktober ___ er seine neue Stelle in München an.",
+     "answers": [
+      "tritt"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Auf Fachmessen kann man gut Kontakte ___.",
+     "answers": [
+      "knüpfen"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Nach zehn Jahren im Beruf ___ sie Bilanz: Was hat sie erreicht?",
+     "answers": [
+      "zieht"
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "'to take an exam' (formal)",
+     "options": [
+      "eine Prüfung ablegen",
+      "eine Prüfung nehmen",
+      "eine Prüfung passieren"
+     ],
+     "answer": 0,
+     "explain": "*ablegen* (formal) or *machen*. *nehmen* is a translation from English; *passieren* means 'to happen'."
+    },
+    {
+     "type": "choice",
+     "prompt": "Im Vorstellungsgespräch hat sie einen sehr guten Eindruck ___.",
+     "options": [
+      "gemacht",
+      "gegeben",
+      "getan"
+     ],
+     "answer": 0,
+     "explain": "*einen Eindruck machen* (or *hinterlassen*)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er möchte sich ___ machen und ein eigenes Café eröffnen.",
+     "options": [
+      "selbstständig",
+      "selbst",
+      "Selbstständigkeit"
+     ],
+     "answer": 0,
+     "explain": "*sich selbstständig machen* = to start one's own business."
+    },
+    {
+     "type": "choice",
+     "prompt": "Mit der Weiterbildung ___ ich das Ziel, Abteilungsleiterin zu werden.",
+     "options": [
+      "verfolge",
+      "folge",
+      "mache"
+     ],
+     "answer": 0,
+     "explain": "*ein Ziel verfolgen* = to pursue a goal. *folgen* takes the dative and means 'to follow'."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'Wert legen auf': Für mich ist eine gute Work-Life-Balance sehr wichtig.",
+     "answers": [
+      "Ich lege großen Wert auf eine gute Work-Life-Balance.",
+      "Ich lege viel Wert auf eine gute Work-Life-Balance.",
+      "Ich lege sehr großen Wert auf eine gute Work-Life-Balance.",
+      "Ich lege sehr viel Wert auf eine gute Work-Life-Balance."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'Kenntnisse erwerben' (Perfekt): Im Kurs habe ich viel über Buchhaltung gelernt.",
+     "answers": [
+      "Im Kurs habe ich Kenntnisse in Buchhaltung erworben.",
+      "Im Kurs habe ich Kenntnisse in der Buchhaltung erworben.",
+      "Im Kurs habe ich gute Kenntnisse in Buchhaltung erworben.",
+      "Im Kurs habe ich gute Kenntnisse in der Buchhaltung erworben.",
+      "Im Kurs habe ich viele Kenntnisse in Buchhaltung erworben.",
+      "Im Kurs habe ich viele Kenntnisse in der Buchhaltung erworben.",
+      "Ich habe im Kurs Kenntnisse in Buchhaltung erworben.",
+      "Ich habe im Kurs Kenntnisse in der Buchhaltung erworben.",
+      "Ich habe im Kurs gute Kenntnisse in Buchhaltung erworben.",
+      "Ich habe im Kurs gute Kenntnisse in der Buchhaltung erworben.",
+      "Ich habe im Kurs viele Kenntnisse in Buchhaltung erworben.",
+      "Ich habe im Kurs viele Kenntnisse in der Buchhaltung erworben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Perfekt: Sie macht ihren Abschluss an der Fernuni.",
+     "answers": [
+      "Sie hat ihren Abschluss an der Fernuni gemacht."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'eine Stelle antreten' (Perfekt): Er hat im Mai angefangen, bei einer Bank zu arbeiten.",
+     "answers": [
+      "Er hat im Mai eine Stelle bei einer Bank angetreten.",
+      "Er hat im Mai seine Stelle bei einer Bank angetreten.",
+      "Im Mai hat er eine Stelle bei einer Bank angetreten."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "wertvolle",
+      "ich",
+      "Erfahrungen",
+      "konnte",
+      "sammeln",
+      "Praktikum",
+      ".",
+      "Im"
+     ],
+     "answers": [
+      "Im Praktikum konnte ich wertvolle Erfahrungen sammeln.",
+      "Ich konnte im Praktikum wertvolle Erfahrungen sammeln."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "During my studies I made a lot of contacts.",
+     "answers": [
+      "Während meines Studiums habe ich viele Kontakte geknüpft.",
+      "Im Studium habe ich viele Kontakte geknüpft.",
+      "Ich habe während meines Studiums viele Kontakte geknüpft.",
+      "Ich habe im Studium viele Kontakte geknüpft.",
+      "Während des Studiums habe ich viele Kontakte geknüpft.",
+      "Ich habe während des Studiums viele Kontakte geknüpft."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Zensur hat großen Schaden ___ und die Spaltung der Gesellschaft vertieft.",
+     "answers": [
+      "angerichtet"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'einen Beitrag leisten' (Perfekt): Die Integration hat zur Produktivität beigetragen.",
+     "answers": [
+      "Die Integration hat einen Beitrag zur Produktivität geleistet."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Ich habe letztes Jahr die B2-Prüfung passiert.",
+     "answers": [
+      "Ich habe letztes Jahr die B2-Prüfung bestanden.",
+      "Letztes Jahr habe ich die B2-Prüfung bestanden.",
+      "Ich habe die B2-Prüfung letztes Jahr bestanden."
+     ],
+     "explain": "\"To pass an exam\" is *eine Prüfung **bestehen***. *passieren* means \"to happen\"."
+    },
+    {
+     "type": "gap",
+     "prompt": "Im Praktikum konnte ich wertvolle Erfahrungen ___ und viele Kontakte ___. Diese Firma legt großen ___ auf Teamfähigkeit. Im Vorstellungsgespräch habe ich offenbar einen guten ___ gemacht. Am 1. Mai ___ ich dort meine neue Stelle an.",
+     "answers": [
+      "sammeln | knüpfen | Wert | Eindruck | trete",
+      "machen | knüpfen | Wert | Eindruck | trete",
+      "gewinnen | knüpfen | Wert | Eindruck | trete",
+      "sammeln | aufbauen | Wert | Eindruck | trete",
+      "machen | aufbauen | Wert | Eindruck | trete",
+      "gewinnen | aufbauen | Wert | Eindruck | trete"
+     ],
+     "en": "During my internship I was able to gain valuable experience and make lots of contacts. This company attaches great importance to teamwork. I evidently made a good impression in the interview. I take up my new post there on 1 May."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-4 sentences for a cover letter summing up your training and what you offer the employer.",
+     "criteria": "Uses at least three Nomen-Verb-Verbindungen from this point with the right verb (e.g. Erfahrungen sammeln, Kenntnisse erwerben, Wert legen auf, eine Stelle antreten, ein Ziel verfolgen). Formal register, and antreten separates correctly. 2-4 sentences.",
+     "model": "Während meines Studiums habe ich im Ausland wertvolle Erfahrungen gesammelt und gute Kenntnisse im Marketing erworben. Bei meiner Arbeit lege ich großen Wert auf Teamfähigkeit. Die Stelle könnte ich ab dem 1. Mai antreten."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Mit 42 noch einmal von vorn: Vom Banker zum Grundschullehrer",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Zwanzig Jahre lang hat Michael Kraus in einer Frankfurter Bank Karriere gemacht – zuletzt als Abteilungsleiter mit Dienstwagen und sechsstelligem Gehalt.",
+    "en": "For twenty years Michael Kraus built a career at a Frankfurt bank – most recently as head of department with a company car and a six-figure salary."
+   },
+   {
+    "de": "Heute steht der 46-Jährige vor einer dritten Klasse in Offenbach und erklärt, wie man schriftlich addiert.",
+    "en": "Today the 46-year-old stands in front of a third-year class in Offenbach, explaining how to do written addition."
+   },
+   {
+    "de": "„Ich verdiene jetzt deutlich weniger“, sagt er und lacht. „Aber ich gehe zum ersten Mal seit Jahren gern zur Arbeit.“",
+    "en": "'I earn a lot less now,' he says, laughing. 'But for the first time in years I enjoy going to work.'"
+   },
+   {
+    "de": "Kraus ist einer von Tausenden Quereinsteigern, die wegen des Lehrermangels inzwischen an deutschen Schulen unterrichten.",
+    "en": "Kraus is one of thousands of career changers now teaching in German schools because of the teacher shortage."
+   },
+   {
+    "de": "Der Entschluss reifte langsam. Nach einem Burn-out zog er vor fünf Jahren Bilanz: „Ich hatte alles erreicht, was ich mir als junger Mann vorgenommen hatte, und war trotzdem unzufrieden.“",
+    "en": "The decision matured slowly. After burnout five years ago he took stock: 'I had achieved everything I'd set out to do as a young man and was still dissatisfied.'"
+   },
+   {
+    "de": "Ein Wechsel in den Schuldienst kam für ihn zunächst nicht in Betracht – zu unsicher, zu wenig Geld, und einen pädagogischen Abschluss hatte er auch nicht.",
+    "en": "At first a move into teaching wasn't an option for him – too uncertain, too little money, and he didn't have a teaching qualification either."
+   },
+   {
+    "de": "Erst als seine Frau, selbst Lehrerin, das Thema eines Abends beim Essen zur Sprache brachte, begann er ernsthaft darüber nachzudenken.",
+    "en": "Only when his wife, a teacher herself, brought the subject up one evening over dinner did he begin to think about it seriously."
+   },
+   {
+    "de": "Der Weg war alles andere als leicht. Neben einem Teilzeitjob absolvierte Kraus zwei Jahre lang eine berufsbegleitende Qualifizierung.",
+    "en": "The road was anything but easy. Alongside a part-time job, Kraus completed two years of training while working."
+   },
+   {
+    "de": "Er erwarb pädagogische Grundkenntnisse, sammelte erste Erfahrungen im Unterricht und musste am Ende eine anspruchsvolle Prüfung ablegen.",
+    "en": "He acquired basic teaching skills, gained his first classroom experience and finally had to sit a demanding exam."
+   },
+   {
+    "de": "„Mit Mitte vierzig wieder auf der Schulbank zu sitzen, war eine echte Herausforderung“, erinnert er sich. „Ich musste mir richtig Mühe geben.“",
+    "en": "'Being back at a school desk in my mid-forties was a real challenge,' he remembers. 'I really had to make an effort.'"
+   },
+   {
+    "de": "Seine Erfahrungen aus der Bank kommen ihm heute trotzdem zugute: Er kann gut organisieren, Konflikte moderieren und bleibt auch unter Druck ruhig.",
+    "en": "His experience from the bank still benefits him today: he's good at organising, mediating conflicts and stays calm under pressure."
+   },
+   {
+    "de": "Zudem hat er gelernt, auch in hitzigen Elterngesprächen sachlich zu bleiben und Vertrauen aufzubauen.",
+    "en": "He has also learnt to remain objective even in heated talks with parents and to build trust."
+   },
+   {
+    "de": "Und noch etwas hat er aus seinem alten Leben mitgenommen: Er weiß, wie wichtig es ist, Kinder für Zahlen zu begeistern – schließlich hat er sein Leben lang mit Zahlen gearbeitet.",
+    "en": "And he has brought something else with him from his old life: he knows how important it is to get children excited about numbers – after all, he worked with numbers all his life."
+   },
+   {
+    "de": "Bei Eltern und im Kollegium hat er schnell Anerkennung gefunden.",
+    "en": "He quickly gained recognition among parents and colleagues."
+   },
+   {
+    "de": "Ganz ohne Kritik bleibt das Modell allerdings nicht.",
+    "en": "However, the model isn't without its critics."
+   },
+   {
+    "de": "Lehrerverbände bemängeln, dass manche Quereinsteiger zu schnell und mit zu wenig Vorbereitung in die Klassen geschickt werden.",
+    "en": "Teachers' associations complain that some career changers are sent into classrooms too quickly and with too little preparation."
+   },
+   {
+    "de": "Die Qualität des Unterrichts dürfe nicht unter dem Personalmangel leiden, heißt es.",
+    "en": "The quality of teaching must not suffer because of staff shortages, they say."
+   },
+   {
+    "de": "Zweifellos sei die Integration der neuen Kräfte in die Kollegien oft schwierig; die Ursache liege aber weniger bei ihnen als im System.",
+    "en": "Undoubtedly, integrating the new teachers into staff teams is often difficult, but the cause lies less with them than with the system."
+   },
+   {
+    "de": "Bildungsforscher sehen in Lebensläufen wie dem von Kraus dennoch ein Modell für die Zukunft.",
+    "en": "Education researchers nevertheless see CVs like Kraus's as a model for the future."
+   },
+   {
+    "de": "In einer Arbeitswelt, die sich ständig wandelt, wird lebenslanges Lernen zur Selbstverständlichkeit.",
+    "en": "In a world of work that is constantly changing, lifelong learning is becoming a matter of course."
+   },
+   {
+    "de": "Dass jemand ein ganzes Berufsleben lang denselben Job macht, dürfte künftig eher die Ausnahme sein.",
+    "en": "Someone doing the same job for their whole working life is likely to be the exception in future."
+   },
+   {
+    "de": "Und Michael Kraus? Nächstes Jahr will er seine Ausbildung mit dem zweiten Staatsexamen zum Abschluss bringen.",
+    "en": "And Michael Kraus? Next year he wants to complete his training with the second state examination."
+   },
+   {
+    "de": "„Und dann“, sagt er, „bleibe ich hoffentlich bis zur Rente.“",
+    "en": "'And then,' he says, 'I'll hopefully stay until I retire.'"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was war Michael Kraus früher von Beruf?",
+    "options": [
+     "Lehrer",
+     "Abteilungsleiter in einer Bank",
+     "Unternehmensberater"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum hat er den Beruf gewechselt?",
+    "options": [
+     "Er hatte alles erreicht, war aber trotzdem unzufrieden.",
+     "Die Bank hatte ihm gekündigt.",
+     "Er wollte mehr Geld verdienen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was bedeutet: „Ein Wechsel in den Schuldienst kam für ihn zunächst nicht in Betracht“?",
+    "options": [
+     "Es war für ihn zuerst keine Option.",
+     "Er hatte es nicht bemerkt.",
+     "Es wurde in der Familie nicht diskutiert."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Wer hat das Thema zuerst angesprochen?",
+    "options": [
+     "sein Chef",
+     "seine Frau",
+     "ein Freund aus der Bank"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Am Ende der Qualifizierung musste er eine anspruchsvolle ___ ablegen.",
+    "answers": [
+     "Prüfung"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Was kritisieren Lehrerverbände?",
+    "options": [
+     "Quereinsteiger verdienen zu viel.",
+     "Manche Quereinsteiger kommen zu schnell und schlecht vorbereitet in die Klassen.",
+     "Es gibt inzwischen zu viele Lehrkräfte."
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Das Vorstellungsgespräch",
+  "setting_en": "You've applied for a job as a project coordinator at a medium-sized company that organises trade fairs. You are switching from a different field (choose your previous job). This is the job interview with the head of HR.",
+  "role": "Claudia Wiegand, 49, head of HR at a trade-fair organiser in Düsseldorf. Professional, friendly but probing; uses 'Sie'. Follows a typical German interview structure: small talk, 'Erzählen Sie etwas über sich', reasons for the career change, strengths and weaknesses, a situational question (a conflict under time pressure), salary expectations and the learner's questions. Speaks clear, formal B2 German with Nomen-Verb-Verbindungen and Funktionsverbgefüge ('Welche Erfahrungen konnten Sie sammeln?', 'Was kommt für Sie in Betracht?'). Asks follow-up questions if answers are vague.",
+  "goals": [
+   "Present your career path briefly",
+   "Explain why you want to change field",
+   "Name two strengths, each with an example",
+   "Say how you work on a weakness",
+   "Describe how you handled a conflict under time pressure",
+   "State your salary expectations with a reason",
+   "Ask two questions of your own (e.g. training, team, probation)"
+  ],
+  "opener": "Guten Tag, schön, dass Sie da sind! Haben Sie gut zu uns gefunden? Nehmen Sie doch Platz. Ihr Lebenslauf hat uns neugierig gemacht – Sie kommen ja aus einer ganz anderen Branche. Erzählen Sie doch zuerst einmal etwas über Ihren beruflichen Werdegang.",
+  "useful": [
+   "Nach meinem Abschluss habe ich zunächst … Jahre als … gearbeitet.",
+   "Dort konnte ich wertvolle Erfahrungen im Bereich … sammeln.",
+   "Ich habe mich für einen Wechsel entschieden, weil …",
+   "Zu meinen Stärken gehört, dass …",
+   "Eine meiner Schwächen ist …, aber ich arbeite daran, indem …",
+   "Meine Gehaltsvorstellung liegt bei … Euro brutto im Jahr.",
+   "Welche Weiterbildungsmöglichkeiten bieten Sie an?"
+  ],
+  "lines": [
+   {
+    "de": "Nach meinem Abschluss habe ich zunächst fünf Jahre als Lehrkraft gearbeitet.",
+    "en": "After graduating I first worked as a teacher for five years.",
+    "frame": "Nach meinem Abschluss habe ich zunächst … Jahre als … gearbeitet."
+   },
+   {
+    "de": "Dort konnte ich wertvolle Erfahrungen im Bereich Projektplanung sammeln.",
+    "en": "There I was able to gain valuable experience in project planning.",
+    "frame": "Dort konnte ich wertvolle Erfahrungen im Bereich … sammeln."
+   },
+   {
+    "de": "Ich habe mich für einen Wechsel entschieden, weil ich nach einer neuen Herausforderung suche.",
+    "en": "I decided to make a change because I'm looking for a new challenge."
+   },
+   {
+    "de": "Zu meinen Stärken gehört, dass ich auch unter Zeitdruck den Überblick behalte.",
+    "en": "One of my strengths is that I keep track of things even under time pressure."
+   },
+   {
+    "de": "Eine meiner Schwächen ist meine Ungeduld, aber ich arbeite daran, indem ich Aufgaben bewusst abgebe.",
+    "en": "One of my weaknesses is impatience, but I'm working on it by deliberately handing tasks over.",
+    "frame": "Eine meiner Schwächen ist …, aber ich arbeite daran, indem …"
+   },
+   {
+    "de": "Meine Gehaltsvorstellung liegt bei 50.000 Euro brutto im Jahr.",
+    "en": "I'm looking for a salary of 50,000 euros a year before tax.",
+    "frame": "Meine Gehaltsvorstellung liegt bei … Euro brutto im Jahr."
+   },
+   {
+    "de": "Welche Weiterbildungsmöglichkeiten bieten Sie an?",
+    "en": "What opportunities for further training do you offer?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You have seen a job advert for a 'Projektkoordinator/in (m/w/d) – Quereinsteiger willkommen' at a trade-fair company. Write a formal cover letter (about 150 words).",
+  "task_de": "Sie haben die Stellenanzeige „Projektkoordinator/in (m/w/d) – Quereinsteiger willkommen“ einer Messegesellschaft gelesen. Schreiben Sie ein Bewerbungsschreiben (circa 150 Wörter).",
+  "points": [
+   "Nennen Sie den Grund für Ihr Schreiben und beziehen Sie sich auf die Anzeige.",
+   "Beschreiben Sie Ihren beruflichen Werdegang und Ihre Qualifikationen.",
+   "Erklären Sie, warum Sie in eine neue Branche wechseln möchten.",
+   "Nennen Sie Ihren möglichen Eintrittstermin und bitten Sie um ein persönliches Gespräch."
+  ],
+  "min_words": 150
+ },
+ "real": [
+  {
+   "title": "Arbeiten im Alter? Ein Wiener Café zeigt wie",
+   "source": "DW Video-Thema",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/arbeiten-im-alter-ein-wiener-café-zeigt-wie/l-79389429",
+   "minutes": 20,
+   "task": "Watch the report about retirees working in the Viennese café Vollpension. Collect Funktionsverbgefüge you hear (e.g. eine Rolle spielen, in Rente gehen). Then do the exercises 'Prüf dein Textverständnis 1/2' and 'Kennst du die Wörter?'."
+  },
+  {
+   "title": "Germans Describe Their Profession | Easy German 556",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=xvqPIUXCUQo",
+   "minutes": 14,
+   "task": "Watch with German subtitles and note how people describe their training and career path. Then describe your own career in 5 sentences, using at least 3 Nomen-Verb-Verbindungen (eine Ausbildung machen, eine Entscheidung treffen, in Frage kommen)."
+  }
+ ]
+}

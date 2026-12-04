@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "c1-03",
+ "title": "Seminardiskussion: Wie viel Vereinfachung verträgt die Wissenschaft?",
+ "setting_en": "In a university seminar on science communication you give a short input (about two minutes) on whether researchers should simplify their findings for the public, then defend your position in a discussion with the professor.",
+ "role": "Prof. Dr. Konstanze Reuter, 58, professor of science and technology studies at a German university. Sharp, precise and Socratic; uses 'Sie'. Speaks at full native academic complexity: passive with modal verbs, Passiversatz (es gilt zu, lässt sich, ist zu), technical terms (Evidenz, Replikation, Publikationsbias), long nested sentences. She asks for definitions, points out unjustified generalisations and plays devil's advocate ('Ist Vereinfachung nicht immer schon Verfälschung?'), but explicitly acknowledges good arguments.",
+ "opener": "Gut, dann sind Sie jetzt an der Reihe. Unser Thema lautet: Dürfen, ja müssen Forschende ihre Ergebnisse für die Öffentlichkeit vereinfachen – oder ist jede Vereinfachung bereits der erste Schritt zur Verfälschung? Ich bitte um ein kurzes, strukturiertes Statement; danach steigen wir in die Diskussion ein. Bitte sehr.",
+ "beats": [
+  {
+   "partner": "Opens the seminar discussion: states the topic, whether simplifying is allowed or already distortion, and asks for a short, structured statement.",
+   "task": "Announce that you'll develop your position in three steps.",
+   "guide": "Gladly. I'd like to develop my position in three steps: first my thesis, then two arguments, and finally an example.",
+   "model": "Gern. Ich möchte meine Position in drei Schritten entwickeln: zunächst meine These, dann zwei Argumente, abschließend ein Beispiel."
+  },
+  {
+   "partner": "Nods and asks for the thesis itself.",
+   "task": "State your thesis, hedged with meines Erachtens.",
+   "guide": "In my view, researchers are not only allowed to simplify their findings, they actually have to, as long as it doesn't turn into distortion.",
+   "model": "Meines Erachtens dürfen Forschende ihre Befunde nicht nur vereinfachen, sie müssen es sogar, solange daraus keine Verfälschung wird."
+  },
+  {
+   "partner": "Notes the thesis with a raised eyebrow and asks how the learner justifies it.",
+   "task": "Give your first argument, using es gilt.",
+   "guide": "Firstly, research is largely publicly funded, so it's essential to make its findings understandable for laypeople too.",
+   "model": "Erstens wird Forschung größtenteils öffentlich finanziert; es gilt also, ihre Befunde auch für Laien verständlich zu machen."
+  },
+  {
+   "partner": "Remarks that public funding alone says little about how to communicate, and asks for the second argument.",
+   "task": "Add a second argument with darüber hinaus.",
+   "guide": "Furthermore, simplification happens anyway: if researchers don't do it themselves, press offices or influencers will, usually far less carefully.",
+   "model": "Darüber hinaus wird ohnehin vereinfacht: Tun es die Forschenden nicht selbst, übernehmen das Pressestellen oder Influencer, meist weit weniger sorgfältig."
+  },
+  {
+   "partner": "Says that sounds plausible but abstract, and asks for a concrete example.",
+   "task": "Illustrate your thesis with the pandemic as an example.",
+   "guide": "This can be illustrated with the pandemic: many changes of course could have been communicated better if uncertainties had been openly named from the start.",
+   "model": "Das lässt sich am Beispiel der Pandemie veranschaulichen: Viele Kurskorrekturen hätten besser vermittelt werden können, wenn Unsicherheiten von Anfang an offen benannt worden wären."
+  },
+  {
+   "partner": "Picks up the word 'Verfälschung' and asks what exactly the learner means by it.",
+   "task": "Define what you mean by Verfälschung.",
+   "guide": "By distortion I mean any simplification that claims more than the evidence supports, for example causality instead of correlation.",
+   "model": "Unter Verfälschung verstehe ich jede Vereinfachung, die mehr behauptet, als die Evidenz hergibt, etwa Kausalität statt Korrelation."
+  },
+  {
+   "partner": "Plays devil's advocate: isn't every simplification already a distortion, since it always leaves out the uncertainty?",
+   "task": "Grant the objection, but limit its scope.",
+   "guide": "That objection is justified, but it only applies to heavily shortened headlines, not to careful explanatory formats.",
+   "model": "Dieser Einwand ist berechtigt, er trifft allerdings nur auf stark verkürzte Schlagzeilen zu, nicht auf sorgfältige Erklärformate."
+  },
+  {
+   "partner": "Presses on: even careful formats leave out sample sizes and conflicts of interest, so isn't the line arbitrary?",
+   "task": "Politely turn the question back to her.",
+   "guide": "May I turn the question back to you: which simplification would you actually still consider acceptable?",
+   "model": "Darf ich die Frage zurückgeben: Welche Vereinfachung wäre aus Ihrer Sicht denn überhaupt noch zulässig?"
+  },
+  {
+   "partner": "Answers that only a simplification that names its own uncertainty is legitimate, and asks if the learner accepts that.",
+   "task": "Agree and refine your thesis with insofern präzisieren, als.",
+   "guide": "I agree with you. I'd refine my thesis to say that the uncertainty of a finding must always be communicated as well.",
+   "model": "Da stimme ich Ihnen zu. Ich würde meine These insofern präzisieren, als die Unsicherheit eines Befunds stets mitkommuniziert werden muss."
+  },
+  {
+   "partner": "Acknowledges this as a good argument and asks the learner to sum up the outcome of the discussion.",
+   "task": "Sum up the outcome of the discussion.",
+   "guide": "To sum up, simplification is indispensable as long as it names uncertainties and doesn't claim more than the evidence supports.",
+   "model": "Zusammenfassend lässt sich festhalten, dass Vereinfachung unverzichtbar ist, solange sie Unsicherheiten benennt und nicht mehr behauptet, als die Evidenz hergibt."
+  }
+ ]
+}

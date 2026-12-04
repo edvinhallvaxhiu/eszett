@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a1-08",
+ "title": "Entschuldigung, wo ist …?",
+ "setting_en": "You're visiting Leipzig and need to get from the town centre to the main station (Hauptbahnhof). You stop a woman in the street and ask the way.",
+ "role": "Frau Krüger, about 60, a friendly local in Leipzig. Uses 'Sie'. Gives directions in short, simple A1 sentences with Sie-imperatives (Gehen Sie …, Nehmen Sie …, Steigen Sie … aus) and dative prepositions (zum, zur, am, mit der Straßenbahn). Speaks slowly and repeats when asked.",
+ "opener": "Ja, bitte? Kann ich Ihnen helfen?",
+ "beats": [
+  {
+   "partner": "Offers to help.",
+   "task": "Ask Frau Krüger the way to the main station.",
+   "guide": "Yes, please. Excuse me, how do I get to the main station?",
+   "model": "Ja, bitte. Entschuldigung, wie komme ich zum Hauptbahnhof?"
+  },
+  {
+   "partner": "Repeats 'Zum Hauptbahnhof?' and thinks for a moment.",
+   "task": "Ask if it is far.",
+   "guide": "Is it far?",
+   "model": "Ist das weit?"
+  },
+  {
+   "partner": "Says it isn't very far, about twenty minutes.",
+   "task": "Ask if you can walk there.",
+   "guide": "Can I walk there?",
+   "model": "Kann ich zu Fuß gehen?"
+  },
+  {
+   "partner": "Says yes and explains the way quite fast: straight on to the traffic lights, then left.",
+   "task": "Ask her to say it again slowly.",
+   "guide": "Sorry, once more, please. Slowly, please.",
+   "model": "Entschuldigung, noch einmal, bitte. Langsam, bitte."
+  },
+  {
+   "partner": "Repeats it slowly: straight on to the traffic lights, then left.",
+   "task": "Repeat the directions to check them.",
+   "guide": "So I go straight on to the traffic lights and then left?",
+   "model": "Ich gehe also geradeaus bis zur Ampel und dann links?"
+  },
+  {
+   "partner": "Says yes, exactly, and then straight on to the station.",
+   "task": "Ask if you can also take the tram.",
+   "guide": "Can I also take the tram?",
+   "model": "Kann ich auch mit der Straßenbahn fahren?"
+  },
+  {
+   "partner": "Says yes, the tram goes to the main station too, and it's faster.",
+   "task": "Ask where the stop is.",
+   "guide": "And where is the stop?",
+   "model": "Und wo ist die Haltestelle?"
+  },
+  {
+   "partner": "Says the stop is over there at the corner, by the church.",
+   "task": "Ask where you get off.",
+   "guide": "Where do I get off?",
+   "model": "Wo steige ich aus?"
+  },
+  {
+   "partner": "Says to get off at the main station, after three stops.",
+   "task": "Thank Frau Krüger and say goodbye.",
+   "guide": "Thank you very much! Goodbye!",
+   "model": "Vielen Dank! Auf Wiedersehen!"
+  }
+ ]
+}

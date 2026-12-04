@@ -1,0 +1,1089 @@
+{
+ "id": "a1-03",
+ "level": "A1",
+ "title": "Familie und Freunde",
+ "title_en": "Family and friends",
+ "can_do": [
+  "Talk about your family: siblings, parents, children",
+  "Say how old someone is and whether they are married or single",
+  "Describe people with simple adjectives",
+  "Ask others about their family and friends",
+  "Talk about a family photo"
+ ],
+ "words": [
+  {
+   "de": "die Familie",
+   "en": "family",
+   "pos": "noun",
+   "ex": "Meine Familie wohnt in Hamburg.",
+   "ex_en": "My family lives in Hamburg.",
+   "plural": "die Familien"
+  },
+  {
+   "de": "die Eltern (Pl.)",
+   "en": "parents",
+   "pos": "noun",
+   "ex": "Meine Eltern sind sehr nett.",
+   "ex_en": "My parents are very nice.",
+   "plural": "–"
+  },
+  {
+   "de": "die Mutter",
+   "en": "mother",
+   "pos": "noun",
+   "ex": "Meine Mutter heißt Ute.",
+   "ex_en": "My mother's name is Ute.",
+   "plural": "die Mütter"
+  },
+  {
+   "de": "der Vater",
+   "en": "father",
+   "pos": "noun",
+   "ex": "Mein Vater ist 60 Jahre alt.",
+   "ex_en": "My father is 60 years old.",
+   "plural": "die Väter"
+  },
+  {
+   "de": "die Geschwister (Pl.)",
+   "en": "siblings, brothers and sisters",
+   "pos": "noun",
+   "ex": "Hast du Geschwister?",
+   "ex_en": "Do you have any brothers or sisters?",
+   "plural": "–"
+  },
+  {
+   "de": "der Bruder",
+   "en": "brother",
+   "pos": "noun",
+   "ex": "Mein Bruder wohnt in Wien.",
+   "ex_en": "My brother lives in Vienna.",
+   "plural": "die Brüder"
+  },
+  {
+   "de": "die Schwester",
+   "en": "sister",
+   "pos": "noun",
+   "ex": "Ich habe zwei Schwestern.",
+   "ex_en": "I have two sisters.",
+   "plural": "die Schwestern"
+  },
+  {
+   "de": "das Kind",
+   "en": "child",
+   "pos": "noun",
+   "ex": "Wir haben drei Kinder.",
+   "ex_en": "We have three children.",
+   "plural": "die Kinder"
+  },
+  {
+   "de": "der Sohn",
+   "en": "son",
+   "pos": "noun",
+   "ex": "Ihr Sohn ist zehn Jahre alt.",
+   "ex_en": "Her son is ten years old.",
+   "plural": "die Söhne"
+  },
+  {
+   "de": "die Tochter",
+   "en": "daughter",
+   "pos": "noun",
+   "ex": "Unsere Tochter studiert in Köln.",
+   "ex_en": "Our daughter studies in Cologne.",
+   "plural": "die Töchter"
+  },
+  {
+   "de": "die Großeltern (Pl.)",
+   "en": "grandparents",
+   "pos": "noun",
+   "ex": "Meine Großeltern leben in Italien.",
+   "ex_en": "My grandparents live in Italy.",
+   "plural": "–"
+  },
+  {
+   "de": "die Großmutter",
+   "en": "grandmother",
+   "pos": "noun",
+   "ex": "Meine Großmutter ist 85.",
+   "ex_en": "My grandmother is 85.",
+   "plural": "die Großmütter"
+  },
+  {
+   "de": "der Großvater",
+   "en": "grandfather",
+   "pos": "noun",
+   "ex": "Mein Großvater kommt aus Polen.",
+   "ex_en": "My grandfather comes from Poland.",
+   "plural": "die Großväter"
+  },
+  {
+   "de": "die Oma",
+   "en": "grandma (informal)",
+   "pos": "noun",
+   "ex": "Meine Oma ist sehr lustig.",
+   "ex_en": "My grandma is very funny.",
+   "plural": "die Omas"
+  },
+  {
+   "de": "der Opa",
+   "en": "grandpa (informal)",
+   "pos": "noun",
+   "ex": "Mein Opa wohnt allein.",
+   "ex_en": "My grandpa lives alone.",
+   "plural": "die Opas"
+  },
+  {
+   "de": "der Onkel",
+   "en": "uncle",
+   "pos": "noun",
+   "ex": "Mein Onkel arbeitet in der Schweiz.",
+   "ex_en": "My uncle works in Switzerland.",
+   "plural": "die Onkel"
+  },
+  {
+   "de": "die Tante",
+   "en": "aunt",
+   "pos": "noun",
+   "ex": "Meine Tante hat zwei Kinder.",
+   "ex_en": "My aunt has two children.",
+   "plural": "die Tanten"
+  },
+  {
+   "de": "der Cousin",
+   "en": "cousin (male)",
+   "pos": "noun",
+   "ex": "Mein Cousin heißt Leon.",
+   "ex_en": "My cousin's name is Leon.",
+   "plural": "die Cousins"
+  },
+  {
+   "de": "die Cousine",
+   "en": "cousin (female)",
+   "pos": "noun",
+   "ex": "Meine Cousine ist 20 Jahre alt.",
+   "ex_en": "My cousin is 20 years old.",
+   "plural": "die Cousinen"
+  },
+  {
+   "de": "das Enkelkind",
+   "en": "grandchild",
+   "pos": "noun",
+   "ex": "Frau Berg hat fünf Enkelkinder.",
+   "ex_en": "Ms Berg has five grandchildren.",
+   "plural": "die Enkelkinder"
+  },
+  {
+   "de": "der Mann",
+   "en": "man; husband",
+   "pos": "noun",
+   "ex": "Das ist mein Mann Stefan.",
+   "ex_en": "This is my husband Stefan.",
+   "plural": "die Männer"
+  },
+  {
+   "de": "der Partner / die Partnerin",
+   "en": "partner (man / woman)",
+   "pos": "noun",
+   "ex": "Meine Partnerin kommt aus Spanien.",
+   "ex_en": "My partner comes from Spain.",
+   "plural": "die Partner / die Partnerinnen"
+  },
+  {
+   "de": "der Freund / die Freundin",
+   "en": "friend; boyfriend / girlfriend",
+   "pos": "noun",
+   "ex": "Das ist meine Freundin Lea.",
+   "ex_en": "This is my friend (or girlfriend) Lea.",
+   "plural": "die Freunde / die Freundinnen"
+  },
+  {
+   "de": "das Baby",
+   "en": "baby",
+   "pos": "noun",
+   "ex": "Das Baby heißt Emil.",
+   "ex_en": "The baby's name is Emil.",
+   "plural": "die Babys"
+  },
+  {
+   "de": "der Hund",
+   "en": "dog",
+   "pos": "noun",
+   "ex": "Unser Hund ist schon alt.",
+   "ex_en": "Our dog is already old.",
+   "plural": "die Hunde"
+  },
+  {
+   "de": "die Katze",
+   "en": "cat",
+   "pos": "noun",
+   "ex": "Habt ihr eine Katze?",
+   "ex_en": "Do you have a cat?",
+   "plural": "die Katzen"
+  },
+  {
+   "de": "das Foto",
+   "en": "photo",
+   "pos": "noun",
+   "ex": "Das Foto ist sehr schön.",
+   "ex_en": "The photo is very nice.",
+   "plural": "die Fotos"
+  },
+  {
+   "de": "das Jahr",
+   "en": "year",
+   "pos": "noun",
+   "ex": "Paul ist 25 Jahre alt.",
+   "ex_en": "Paul is 25 years old.",
+   "plural": "die Jahre"
+  },
+  {
+   "de": "das Alter",
+   "en": "age",
+   "pos": "noun",
+   "ex": "Name, Alter, Wohnort?",
+   "ex_en": "Name, age, place of residence?",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "haben",
+   "en": "to have (du hast, er hat)",
+   "pos": "verb",
+   "ex": "Ich habe eine Schwester.",
+   "ex_en": "I have a sister.",
+   "forms": "hat, hatte, hat gehabt"
+  },
+  {
+   "de": "heiraten",
+   "en": "to marry, to get married",
+   "pos": "verb",
+   "ex": "Meine Cousine heiratet im Mai.",
+   "ex_en": "My cousin is getting married in May.",
+   "forms": "heiratet, heiratete, hat geheiratet"
+  },
+  {
+   "de": "Wie alt bist du?",
+   "en": "How old are you? (formal: Wie alt sind Sie?)",
+   "pos": "phrase",
+   "ex": "Wie alt bist du? — Ich bin 32.",
+   "ex_en": "How old are you? — I'm 32."
+  },
+  {
+   "de": "… Jahre alt",
+   "en": "… years old",
+   "pos": "phrase",
+   "ex": "Meine Tochter ist sechs Jahre alt.",
+   "ex_en": "My daughter is six years old."
+  },
+  {
+   "de": "verheiratet",
+   "en": "married",
+   "pos": "adj",
+   "ex": "Sind Sie verheiratet?",
+   "ex_en": "Are you married?"
+  },
+  {
+   "de": "ledig",
+   "en": "single, unmarried (on forms)",
+   "pos": "adj",
+   "ex": "Ich bin ledig.",
+   "ex_en": "I'm single."
+  },
+  {
+   "de": "geschieden",
+   "en": "divorced",
+   "pos": "adj",
+   "ex": "Meine Eltern sind geschieden.",
+   "ex_en": "My parents are divorced."
+  },
+  {
+   "de": "alt",
+   "en": "old",
+   "pos": "adj",
+   "ex": "Wie alt ist dein Opa?",
+   "ex_en": "How old is your grandpa?"
+  },
+  {
+   "de": "jung",
+   "en": "young",
+   "pos": "adj",
+   "ex": "Meine Tante ist noch jung.",
+   "ex_en": "My aunt is still young."
+  },
+  {
+   "de": "groß",
+   "en": "big; tall",
+   "pos": "adj",
+   "ex": "Mein Bruder ist sehr groß.",
+   "ex_en": "My brother is very tall."
+  },
+  {
+   "de": "klein",
+   "en": "small; short (people)",
+   "pos": "adj",
+   "ex": "Unsere Wohnung ist klein.",
+   "ex_en": "Our flat is small."
+  },
+  {
+   "de": "nett",
+   "en": "nice, kind",
+   "pos": "adj",
+   "ex": "Deine Schwester ist nett.",
+   "ex_en": "Your sister is nice."
+  },
+  {
+   "de": "lustig",
+   "en": "funny, fun",
+   "pos": "adj",
+   "ex": "Mein Onkel ist sehr lustig.",
+   "ex_en": "My uncle is very funny."
+  },
+  {
+   "de": "sympathisch",
+   "en": "likeable, nice (not 'sympathetic')",
+   "pos": "adj",
+   "ex": "Dein Freund ist sympathisch.",
+   "ex_en": "Your friend is likeable."
+  },
+  {
+   "de": "ruhig",
+   "en": "quiet, calm",
+   "pos": "adj",
+   "ex": "Unser Sohn ist sehr ruhig.",
+   "ex_en": "Our son is very quiet."
+  },
+  {
+   "de": "zusammen",
+   "en": "together",
+   "pos": "adv",
+   "ex": "Wir wohnen zusammen.",
+   "ex_en": "We live together."
+  },
+  {
+   "de": "allein",
+   "en": "alone",
+   "pos": "adv",
+   "ex": "Lebst du allein?",
+   "ex_en": "Do you live alone?"
+  },
+  {
+   "de": "ziemlich",
+   "en": "quite, fairly",
+   "pos": "adv",
+   "ex": "Mein Vater ist ziemlich groß.",
+   "ex_en": "My father is quite tall."
+  },
+  {
+   "de": "schon",
+   "en": "already",
+   "pos": "adv",
+   "ex": "Meine Tochter ist schon zehn Jahre alt.",
+   "ex_en": "My daughter is already ten years old."
+  },
+  {
+   "de": "nur",
+   "en": "only, just",
+   "pos": "adv",
+   "ex": "Ich habe nur ein Kind.",
+   "ex_en": "I only have one child."
+  },
+  {
+   "de": "noch",
+   "en": "still; not yet (with nicht)",
+   "pos": "adv",
+   "ex": "Mein Großvater arbeitet noch.",
+   "ex_en": "My grandfather is still working."
+  },
+  {
+   "de": "alle",
+   "en": "all; everyone",
+   "pos": "pron",
+   "ex": "Meine Freunde sind alle nett.",
+   "ex_en": "My friends are all nice."
+  },
+  {
+   "de": "die Leute (Pl.)",
+   "en": "people",
+   "pos": "noun",
+   "ex": "Die Leute hier sind sehr nett.",
+   "ex_en": "The people here are very nice.",
+   "plural": "–"
+  },
+  {
+   "de": "die Schule",
+   "en": "school",
+   "pos": "noun",
+   "ex": "Die Schule ist klein.",
+   "ex_en": "The school is small.",
+   "plural": "die Schulen"
+  },
+  {
+   "de": "geboren",
+   "en": "born",
+   "pos": "adj",
+   "ex": "Ich bin in Graz geboren.",
+   "ex_en": "I was born in Graz."
+  },
+  {
+   "de": "der Junge",
+   "en": "boy",
+   "pos": "noun",
+   "ex": "Der Junge ist zehn Jahre alt.",
+   "ex_en": "The boy is ten years old.",
+   "plural": "die Jungen"
+  },
+  {
+   "de": "das Mädchen",
+   "en": "girl (neuter, because of -chen)",
+   "pos": "noun",
+   "ex": "Das Mädchen heißt Lena. Sie ist sechs.",
+   "ex_en": "The girl's name is Lena. She is six.",
+   "plural": "die Mädchen"
+  },
+  {
+   "de": "das Haar",
+   "en": "hair (German often uses the plural)",
+   "pos": "noun",
+   "ex": "Meine Haare sind kurz.",
+   "ex_en": "My hair is short.",
+   "plural": "die Haare"
+  },
+  {
+   "de": "der Mensch",
+   "en": "person, human being; die Menschen = people",
+   "pos": "noun",
+   "ex": "Hier leben viele Menschen.",
+   "ex_en": "Many people live here.",
+   "plural": "die Menschen"
+  },
+  {
+   "de": "der Erwachsene / die Erwachsene",
+   "en": "adult",
+   "pos": "noun",
+   "ex": "Zwei Erwachsene und ein Kind, bitte.",
+   "ex_en": "Two adults and one child, please.",
+   "plural": "die Erwachsenen"
+  },
+  {
+   "de": "beide",
+   "en": "both",
+   "pos": "pron",
+   "ex": "Meine Eltern sind beide nett.",
+   "ex_en": "My parents are both nice."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "haben-praesens",
+   "title": "Das Verb haben",
+   "explain": "**haben** (*to have*) is the second most important German verb after *sein*. It's slightly irregular: the *b* disappears in *du hast* and *er hat*.\n\n| | haben |\n|---|---|\n| ich | **habe** |\n| du | **hast** |\n| er / sie / es | **hat** |\n| wir | **haben** |\n| ihr | **habt** |\n| sie / Sie | **haben** |\n\n**What you use it for:**\n\n- family and pets: *Ich **habe** zwei Kinder.* — I have two children.\n- questions about family: ***Hast** du Geschwister?* — Do you have brothers or sisters?\n- things you've got: *Wir **haben** eine Katze.* — We have a cat.\n- some fixed phrases: *Ich **habe** Zeit.* — I've got time. *Ich **habe** Hunger.* — I'm hungry.\n\nMore examples:\n\n- Paula **hat** ein Baby. — Paula has a baby.\n- **Habt** ihr Kinder? — Ja, wir **haben** eine Tochter. — Do you have children? — Yes, we have a daughter.\n- Frau Berg, **haben** Sie Enkelkinder? — Ms Berg, do you have grandchildren?\n\n**Word order** works as in unit 2: verb second in statements (*Wir **haben** zwei Söhne*), verb first in yes/no questions (***Hast** du Geschwister?*).\n\n**Age uses sein, not haben.** German and English agree here: *Ich **bin** 30 (Jahre alt).* — *I am 30.* Ask with ***Wie alt bist du?*** / ***Wie alt sind Sie?*** If you also speak Spanish, French or Italian, watch out: ~~Ich habe 30 Jahre~~ is wrong in German.\n\n**A note for later:** after *haben*, a masculine noun changes its article (*Ich habe **einen** Bruder*). You'll learn why in unit 5 (the accusative). Feminine, neuter and plural nouns don't change: *eine Schwester, ein Kind, zwei Brüder*.\n\n**Pitfalls:** mixing up *hast* (du) and *hat* (er/sie/es), and saying ~~ich hab~~ in writing: in speech the *-e* often disappears (*Ich hab' Zeit*), but write ***ich habe***.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich ___ zwei Kinder.",
+     "answers": [
+      "habe"
+     ],
+     "en": "I have two children."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ du Geschwister?",
+     "answers": [
+      "Hast"
+     ],
+     "en": "Do you have any siblings?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Paul ___ eine Schwester.",
+     "answers": [
+      "hat"
+     ],
+     "en": "Paul has a sister."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir ___ ein Baby.",
+     "answers": [
+      "haben"
+     ],
+     "en": "We have a baby."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ihr eine Katze?",
+     "answers": [
+      "Habt"
+     ],
+     "en": "Do you (all) have a cat?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Frau Klein, ___ Sie Kinder?",
+     "answers": [
+      "haben"
+     ],
+     "en": "Ms Klein, do you have children?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Meine Großeltern ___ drei Enkelkinder.",
+     "answers": [
+      "haben"
+     ],
+     "en": "My grandparents have three grandchildren."
+    },
+    {
+     "type": "choice",
+     "prompt": "How do you ask a friend's age?",
+     "options": [
+      "Wie alt hast du?",
+      "Wie alt bist du?",
+      "Wie viele Jahre hast du?"
+     ],
+     "answer": 1,
+     "explain": "Age is expressed with *sein*: *Wie alt **bist** du? — Ich **bin** 25.*"
+    },
+    {
+     "type": "choice",
+     "prompt": "Lisa und Tom ___ zwei Töchter.",
+     "options": [
+      "hat",
+      "haben",
+      "habt"
+     ],
+     "answer": 1,
+     "explain": "*Lisa und Tom* = *sie* (they) → *haben*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich ___ 25 Jahre alt.",
+     "options": [
+      "habe",
+      "bin",
+      "hat"
+     ],
+     "answer": 1,
+     "explain": "Age uses *sein*: *Ich bin 25 Jahre alt.*"
+    },
+    {
+     "type": "choice",
+     "prompt": "Er ___ eine Tante in Wien.",
+     "options": [
+      "hast",
+      "hat",
+      "habt"
+     ],
+     "answer": 1,
+     "explain": "*er/sie/es* → *hat*. *hast* is for *du*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Change the subject to 'er': Ich habe eine Tochter.",
+     "answers": [
+      "Er hat eine Tochter."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make a yes/no question: Du hast Geschwister.",
+     "answers": [
+      "Hast du Geschwister?"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Anna",
+      "Hat",
+      "Geschwister",
+      "?"
+     ],
+     "answers": [
+      "Hat Anna Geschwister?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We have three children.",
+     "answers": [
+      "Wir haben drei Kinder."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I'm 30 years old.",
+     "answers": [
+      "Ich bin 30 Jahre alt.",
+      "Ich bin dreißig Jahre alt.",
+      "Ich bin 30.",
+      "Ich bin dreißig."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "possessivartikel-nominativ",
+   "title": "Possessivartikel im Nominativ",
+   "explain": "**Possessive articles** (*Possessivartikel*) say whose something is: *my, your, his, her, our, their*. They stand in the place of *ein/eine*, and take the same endings.\n\n| person | possessive | masc. / neuter (der / das) | fem. / plural (die) |\n|---|---|---|---|\n| ich | my | **mein** Vater / Kind | **meine** Mutter / Eltern |\n| du | your | **dein** Bruder | **deine** Schwester |\n| er / es | his / its | **sein** Sohn | **seine** Tochter |\n| sie | her | **ihr** Mann | **ihre** Familie |\n| wir | our | **unser** Hund | **unsere** Katze |\n| ihr | your (pl.) | **euer** Opa | **eure** Oma ⚠ |\n| sie | their | **ihr** Haus | **ihre** Kinder |\n| Sie | your (formal) | **Ihr** Sohn | **Ihre** Tochter |\n\n**Two questions, two decisions:**\n\n1. **Who owns it?** That picks the word: Tom → *sein*, Anna → *ihr*, we → *unser*.\n2. **What is owned?** That picks the ending: a *die*-word or a plural → add **-e**; a *der*- or *das*-word → no ending.\n\nSo: *Tom und **seine** Schwester* (Tom's sister: Tom → *sein*, Schwester is *die* → *-e*). *Anna und **ihr** Bruder* (Anna → *ihr*, Bruder is *der* → no ending).\n\n- Das ist **mein** Vater, und das sind **meine** Großeltern. — This is my father, and these are my grandparents.\n- Wie heißt **deine** Schwester? — What's your sister's name?\n- Lena und **ihr** Freund wohnen zusammen. — Lena and her boyfriend live together.\n- Frau Berg, ist das **Ihre** Tochter? — Ms Berg, is that your daughter?\n\n**Pitfalls:**\n\n- English *his/her* depends on the owner only; German also needs the ending for the thing owned. *Max und **seine** Mutter*: not ~~sein Mutter~~, and not ~~ihre Mutter~~ because Max is male.\n- ***ihr*** has three jobs: *her*, *their*, and (as a pronoun) *you all*. ***Ihr*** with a capital is formal *your*. Context and capitals tell them apart.\n- ***euer*** loses its second *e* when it gets an ending: ***eure*** Kinder, not ~~euere~~ in normal writing.\n\n### Whose is it? Annas Bruder, der Bruder von Anna\n\nTo say *Anna's brother*, add **-s** to the name, **without an apostrophe**: ***Annas** Bruder*, ***Toms** Schwester*. In everyday speech Germans often say the same thing with **von**: *der Bruder **von** Anna*, *die Schwester **von** Tom*. Both are correct. With names that already end in *-s*, simply use *von*: *der Bruder von Thomas*.\n\n- Das ist **Annas** Mutter. — That's Anna's mother.\n- **Karls** Freunde kommen heute. — Karl's friends are coming today.\n- Das ist die Tochter **von** Frau Berg. — That's Ms Berg's daughter.\n\n**Pitfall:** don't copy the English apostrophe: ~~Anna's Bruder~~ → ***Annas** Bruder*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Das ist ___ Mutter. (my)",
+     "answers": [
+      "meine"
+     ],
+     "en": "This is my mother."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist ___ Vater. (my)",
+     "answers": [
+      "mein"
+     ],
+     "en": "This is my father."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wie heißt ___ Bruder? (your, informal)",
+     "answers": [
+      "dein"
+     ],
+     "en": "What's your brother's name?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Tom und ___ Schwester wohnen in Köln. (his)",
+     "answers": [
+      "seine"
+     ],
+     "en": "Tom and his sister live in Cologne."
+    },
+    {
+     "type": "gap",
+     "prompt": "Anna und ___ Mann wohnen in Bonn. (her)",
+     "answers": [
+      "ihr"
+     ],
+     "en": "Anna and her husband live in Bonn."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Kind ist zwei Jahre alt. (our)",
+     "answers": [
+      "Unser"
+     ],
+     "en": "Our child is two years old."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wo wohnen ___ Großeltern? (your, ihr-form)",
+     "answers": [
+      "eure"
+     ],
+     "en": "Where do your grandparents live?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Frau Schmidt, wie heißt ___ Tochter? (your, formal)",
+     "answers": [
+      "Ihre"
+     ],
+     "en": "Ms Schmidt, what's your daughter's name?"
+    },
+    {
+     "type": "choice",
+     "prompt": "Das ist Lena. Und das ist ___ Bruder.",
+     "options": [
+      "sein",
+      "ihr",
+      "ihre"
+     ],
+     "answer": 1,
+     "explain": "The owner is Lena (female) → *ihr*. *Bruder* is a *der*-word → no ending."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das ist Max. Und das ist ___ Schwester.",
+     "options": [
+      "seine",
+      "ihre",
+      "sein"
+     ],
+     "answer": 0,
+     "explain": "The owner is Max (male) → *sein*. *Schwester* is a *die*-word → *-e*: *seine*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Kinder, wo ist ___ Hund?",
+     "options": [
+      "eure",
+      "euer",
+      "ihr"
+     ],
+     "answer": 1,
+     "explain": "Talking to several children (*ihr*) → *euer*. *Hund* is a *der*-word, so no ending."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use a possessive article: Das ist Pauls Mutter.",
+     "answers": [
+      "Das ist seine Mutter."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use a possessive article: Das sind Annas Kinder.",
+     "answers": [
+      "Das sind ihre Kinder."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "ist",
+      "meine",
+      ".",
+      "Das",
+      "Familie"
+     ],
+     "answers": [
+      "Das ist meine Familie."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Our parents live in Hamburg.",
+     "answers": [
+      "Unsere Eltern wohnen in Hamburg.",
+      "Unsere Eltern leben in Hamburg."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Is that your son? (informal)",
+     "answers": [
+      "Ist das dein Sohn?",
+      "Ist das euer Sohn?"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist ___ Bruder. (Anna)",
+     "answers": [
+      "Annas"
+     ],
+     "en": "That's Anna's brother."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which one is correct?",
+     "options": [
+      "Tom's Schwester",
+      "Tom Schwester",
+      "Toms Schwester"
+     ],
+     "answer": 2,
+     "explain": "A name takes **-s** with no apostrophe: *Toms Schwester*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Say it with von: Lisas Vater",
+     "answers": [
+      "der Vater von Lisa"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Karl's friends are nice.",
+     "answers": [
+      "Karls Freunde sind nett.",
+      "Die Freunde von Karl sind nett."
+     ]
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Familienfotos",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Murat",
+    "de": "Ist das deine Familie, Jana?",
+    "en": "Is that your family, Jana?"
+   },
+   {
+    "who": "Jana",
+    "de": "Ja, das Foto ist aus Leipzig. Das sind meine Eltern.",
+    "en": "Yes, the photo is from Leipzig. These are my parents."
+   },
+   {
+    "who": "Murat",
+    "de": "Und wer ist das? Ist das deine Oma?",
+    "en": "And who is that? Is that your grandma?"
+   },
+   {
+    "who": "Jana",
+    "de": "Nein, das ist meine Tante Ute. Sie ist ziemlich jung!",
+    "en": "No, that's my aunt Ute. She's quite young!"
+   },
+   {
+    "who": "Murat",
+    "de": "Und der Mann hier? Ist das dein Vater?",
+    "en": "And the man here? Is that your father?"
+   },
+   {
+    "who": "Jana",
+    "de": "Ja, das ist mein Vater. Er ist 58 Jahre alt und sehr lustig.",
+    "en": "Yes, that's my father. He's 58 and very funny."
+   },
+   {
+    "who": "Murat",
+    "de": "Hast du Geschwister?",
+    "en": "Do you have brothers or sisters?"
+   },
+   {
+    "who": "Jana",
+    "de": "Ja, ich habe zwei Schwestern, Lisa und Paula.",
+    "en": "Yes, I have two sisters, Lisa and Paula."
+   },
+   {
+    "who": "Murat",
+    "de": "Wie alt sind sie?",
+    "en": "How old are they?"
+   },
+   {
+    "who": "Jana",
+    "de": "Lisa ist 19 und Paula ist 27. Paula ist verheiratet und hat ein Baby.",
+    "en": "Lisa is 19 and Paula is 27. Paula is married and has a baby."
+   },
+   {
+    "who": "Murat",
+    "de": "Oh, du bist Tante! Wie heißt das Baby?",
+    "en": "Oh, you're an aunt! What's the baby's name?"
+   },
+   {
+    "who": "Jana",
+    "de": "Emil. Er ist ein Jahr alt.",
+    "en": "Emil. He's one year old."
+   },
+   {
+    "who": "Murat",
+    "de": "Und die Katze? Ist das eure Katze?",
+    "en": "And the cat? Is that your cat?"
+   },
+   {
+    "who": "Jana",
+    "de": "Ja, das ist unsere Katze Mimi. Sie ist schon fünfzehn!",
+    "en": "Yes, that's our cat Mimi. She's already fifteen!"
+   },
+   {
+    "who": "Murat",
+    "de": "Deine Familie ist sehr sympathisch!",
+    "en": "Your family is really nice!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wer ist Ute?",
+    "options": [
+     "Janas Oma",
+     "Janas Tante",
+     "Janas Schwester"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie viele Schwestern hat Jana?",
+    "options": [
+     "eine",
+     "zwei",
+     "drei"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wer ist verheiratet?",
+    "options": [
+     "Lisa",
+     "Paula",
+     "Jana"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Das Baby heißt ___.",
+    "answers": [
+     "Emil"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Mimi ist …",
+    "options": [
+     "Janas Schwester",
+     "das Baby",
+     "die Katze"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "ch: ich-Laut and ach-Laut",
+  "explain": "German **ch** has two sounds, and which one you use depends on the vowel right before it. Neither exists in standard English, and neither is *k* or *sh*.\n\n**The ach-Laut** [x] comes **after a, o, u, au**: *ach, acht, Tochter, Buch, auch*. It's made at the back of the mouth, where you say *k*: raise the back of your tongue towards the soft palate but don't close the gap; push air through so it rasps a little, like Scottish *loch*.\n\n**The ich-Laut** [ç] comes **everywhere else**: after **e, i, ä, ö, ü, ei, eu**, after consonants (**l, n, r**: *Milch, München, durch*), and in the ending **-chen** (*Mädchen*). Make it at the front: say the *h* in English *huge* or *human*, and stretch it out. The middle of your tongue is close to the hard palate, the tip behind your lower teeth. Whisper *hue-hue-hue*, then drop the *oo*: that's *ich*.\n\n**-ig at the end of a word** is pronounced like *-ich* in standard German: *zwanzig* → *zwanzich*, *lustig* → *lustich*.\n\n**Umlauts switch the sound:** *Tochter* (ach) → *Töchter* (ich), *Buch* → *Bücher*, *Nacht* → *Nächte*. Practising these pairs trains your ear quickly.\n\n**The English-speaker trap:** saying *ish* (too far forward, lips rounded) or *ick* (closing the gap completely). Keep the air flowing and the lips relaxed. If *ich* sounds like *isch*, move your tongue tip down behind your lower teeth.",
+  "items": [
+   {
+    "de": "ich",
+    "en": "I"
+   },
+   {
+    "de": "nicht",
+    "en": "not"
+   },
+   {
+    "de": "Milch",
+    "en": "milk"
+   },
+   {
+    "de": "Mädchen",
+    "en": "girl"
+   },
+   {
+    "de": "München",
+    "en": "Munich"
+   },
+   {
+    "de": "sprechen",
+    "en": "to speak"
+   },
+   {
+    "de": "lustig",
+    "en": "funny"
+   },
+   {
+    "de": "zwanzig",
+    "en": "twenty"
+   },
+   {
+    "de": "acht",
+    "en": "eight"
+   },
+   {
+    "de": "Buch",
+    "en": "book"
+   },
+   {
+    "de": "auch",
+    "en": "also"
+   },
+   {
+    "de": "Tochter – Töchter",
+    "en": "daughter – daughters"
+   },
+   {
+    "de": "Nacht – Nächte",
+    "en": "night – nights"
+   },
+   {
+    "de": "Ich habe auch acht Bücher.",
+    "en": "I also have eight books."
+   },
+   {
+    "de": "Meine Tochter spricht nicht viel.",
+    "en": "My daughter doesn't speak much."
+   }
+  ]
+ },
+ "speak": {
+  "title": "Das ist meine Familie",
+  "setting_en": "A colleague shows you photos of his family in the lunch break, then asks about yours.",
+  "role": "Lukas, 28, a friendly colleague from Leipzig, uses 'du'. Shows photos of his parents, his brother Felix and Felix's little daughter (he says 'die Tochter von Felix'). Speaks in short A1 sentences with haben, sein and mein/dein/sein/ihr; asks one question at a time and reacts warmly ('Oh, schön!', 'Wie nett!').",
+  "goals": [
+   "Say whether you have siblings (Ich habe …)",
+   "Give a family member's name and age",
+   "Say something about your parents (Meine Eltern …)",
+   "Say whether you are married or single",
+   "Describe a family member with an adjective (nett, lustig, groß …)",
+   "Ask how old someone in Lukas's family is",
+   "Ask Lukas who someone in his photo is (Ist das dein …?)"
+  ],
+  "opener": "Hier, das ist meine Familie. Das sind meine Eltern und das ist mein Bruder Felix. Und du? Hast du Geschwister?",
+  "useful": [
+   "Ich habe eine Schwester / zwei Brüder.",
+   "Sie heißt … und ist … Jahre alt.",
+   "Meine Eltern wohnen in …",
+   "Ich bin verheiratet / ledig.",
+   "Mein Vater ist sehr lustig.",
+   "Wie alt ist dein Bruder?",
+   "Ist das deine Mutter?"
+  ],
+  "lines": [
+   {
+    "de": "Ich habe eine Schwester.",
+    "en": "I have one sister.",
+    "frame": "Ich habe …"
+   },
+   {
+    "de": "Sie heißt Lena und ist 24 Jahre alt.",
+    "en": "Her name is Lena and she's 24.",
+    "frame": "Sie heißt … und ist … Jahre alt."
+   },
+   {
+    "de": "Meine Eltern wohnen in Spanien.",
+    "en": "My parents live in Spain.",
+    "frame": "Meine Eltern wohnen in …"
+   },
+   {
+    "de": "Ich bin ledig.",
+    "en": "I'm single."
+   },
+   {
+    "de": "Mein Vater ist sehr lustig.",
+    "en": "My father is very funny."
+   },
+   {
+    "de": "Wie alt ist dein Bruder?",
+    "en": "How old is your brother?"
+   },
+   {
+    "de": "Ist das deine Mutter?",
+    "en": "Is that your mother?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Write a short message to your new tandem partner about your family: who is in your family, names and ages, where they live, and one thing about each person.",
+  "task_de": "Schreiben Sie Ihrer Tandempartnerin / Ihrem Tandempartner eine Nachricht über Ihre Familie.",
+  "points": [
+   "Wie groß ist Ihre Familie?",
+   "Geschwister: Name und Alter",
+   "Eltern: Wo wohnen sie?",
+   "Sind Sie verheiratet? Haben Sie Kinder?",
+   "Wie sind die Personen? (nett, lustig …)"
+  ],
+  "min_words": 30
+ },
+ "real": [
+  {
+   "title": "Meine Familie",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/meine-familie/l-37661741",
+   "minutes": 20,
+   "task": "Watch with German subtitles and draw the family tree that is described, labelling each person (Bruder, Schwester, Eltern …); do the lesson's vocabulary exercises. The lesson's grammar pages (adjective endings, two-way prepositions) come later in this course, so skip them for now."
+  },
+  {
+   "title": "Hast du Kinder/Geschwister? Talking about family in German - Coffee Break German To Go Episode 6",
+   "source": "Coffee Break German (Coffee Break Languages)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=WDjCGxCN0eU",
+   "minutes": 5,
+   "task": "Watch the street-style answers to 'Hast du Geschwister?' and 'Hast du Kinder?'; note each answer using haben (Ich habe einen Bruder …), then answer both questions aloud about your own family."
+  }
+ ]
+}

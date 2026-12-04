@@ -1,0 +1,57 @@
+<!--card {"id": "perfekt-bracket", "title": "Perfekt: haben or sein, and the participle at the end", "level": "A1", "summary": "In a statement, the Perfekt puts haben in position 2 and the participle at the end. Movement from A to B takes sein instead of haben.", "points": ["a1-12/perfekt-haben-sein"]} -->
+<style>.ex-stage .ex-sentence { gap: 4px; min-height: 36px; } .ex-stage .ex-tok { padding: 4px 7px; font-size: 15px; }</style>
+<p class="ex-idea">In a statement, the Perfekt puts <b>haben</b> in position 2 and the <b>participle</b> at the end. Movement from A to B takes <b>sein</b> instead of haben.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <div class="ex-sentence">
+      <span class="ex-tok" data-t="ich">Ich</span>
+      <span class="ex-tok verb" data-t="kaufe">kaufe</span>
+      <span class="ex-tok" data-t="brot">Brot</span>
+      <span class="ex-tok verb" data-t="habe">habe</span>
+      <span class="ex-tok verb" data-t="gekauft">gekauft</span>
+    </div>
+    <div class="ex-sentence" id="sein-example">
+      <span class="ex-tok" data-t="wir">Wir</span>
+      <span class="ex-tok verb" data-t="fliegen">fliegen</span>
+      <span class="ex-tok" data-t="wien">nach Wien</span>
+      <span class="ex-tok verb" data-t="sind">sind</span>
+      <span class="ex-tok verb" data-t="geflogen">geflogen</span>
+    </div>
+  </div>
+  <div class="ex-step" data-order="ich kaufe brot habe gekauft" data-on="kaufe">Now: <span class="de" data-say="Ich kaufe Brot.">Ich kaufe Brot.</span> <span class="en">I buy bread.</span> The verb is in position 2.</div>
+  <div class="ex-step" data-order="ich habe brot gekauft kaufe" data-show="habe gekauft" data-hide="kaufe" data-on="habe gekauft">Past: <b>habe</b> takes position 2. The verb goes to the end as a participle. <span class="de" data-say="Ich habe Brot gekauft.">Ich habe Brot gekauft.</span> <span class="en">I bought bread.</span></div>
+  <div class="ex-step" data-target="#sein-example" data-order="wir fliegen wien sind geflogen" data-show="wir fliegen wien" data-on="fliegen">Now: <span class="de" data-say="Wir fliegen nach Wien.">Wir fliegen nach Wien.</span> <span class="en">We fly to Vienna.</span> This verb is movement from A to B.</div>
+  <div class="ex-step" data-target="#sein-example" data-order="wir sind wien geflogen fliegen" data-show="sind geflogen" data-hide="fliegen" data-on="sind geflogen">Past: most verbs take <b>haben</b>. Movement from A to B takes <b>sein</b>, in the same two places. <span class="de" data-say="Wir sind nach Wien geflogen.">Wir sind nach Wien geflogen.</span> <span class="en">We flew to Vienna.</span></div>
+</div>
+<div class="ex-list">
+  <div class="ex-ex"><span class="de" data-say="Sie hat eine Pizza gegessen.">Sie <b>hat</b> eine Pizza <b>gegessen</b>.</span><span class="en">She ate a pizza.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Er ist in Berlin geblieben.">Er <b>ist</b> in Berlin <b>geblieben</b>.</span><span class="en">He stayed in Berlin. bleiben and passieren also take sein.</span></div>
+</div>
+<p class="ex-pitfall">English uses "have" with every verb, as in "I have gone". German verbs of movement from A to B take sein: <span class="de" data-say="Ich bin nach Hause gegangen.">Ich bin nach Hause gegangen.</span> <span class="en">I went home.</span></p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">I drank tea.</span><span class="ex-a de">Ich habe Tee getrunken.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">She went to the cinema.</span><span class="ex-a de">Sie ist ins Kino gegangen.</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Ich ___ einen Kaffee getrunken.", "answers": ["habe"], "en": "I drank a coffee."},
+{"type": "gap", "prompt": "Anna ___ nach München gefahren.", "answers": ["ist"], "en": "Anna went to Munich.", "explain": "*fahren* is movement from A to B, so it takes *sein*."},
+{"type": "gap", "prompt": "Ich ___ mit dem Bus gekommen.", "answers": ["bin"], "en": "I came by bus.", "explain": "*kommen* is movement from A to B, so it takes *sein*."},
+{"type": "gap", "prompt": "Was ___ du gestern gegessen?", "answers": ["hast"], "en": "What did you eat yesterday?", "explain": "*essen* takes *haben*, and the *du* form is *hast*. It stands in position 2, after *was*."},
+{"type": "choice", "prompt": "Meine Eltern ___ ein Auto gekauft.", "options": ["haben", "sind"], "answer": 0, "explain": "*kaufen* is not movement from A to B, so it takes *haben*."},
+{"type": "choice", "prompt": "Ben ___ zum Bahnhof gelaufen.", "options": ["hat", "ist"], "answer": 1, "explain": "He moves from one place to another, so *laufen* takes *sein*."},
+{"type": "choice", "prompt": "Which verb takes sein in the Perfekt?", "options": ["kaufen", "kommen", "lernen", "trinken"], "answer": 1, "explain": "*kommen* is movement from A to B. The others take *haben*."},
+{"type": "choice", "prompt": "Where do the two verb parts go? Pick the right sentence.", "options": ["Er hat gehört Musik.", "Er hat Musik gehört.", "Er Musik gehört hat."], "answer": 1, "explain": "*hat* stands in position 2 and the participle goes to the very end."},
+{"type": "gap", "prompt": "Mein Bruder ___ eine Jacke ___. (kaufen)", "answers": ["hat | gekauft"], "en": "My brother bought a jacket."},
+{"type": "gap", "prompt": "Wir ___ in die Schule ___. (gehen)", "answers": ["sind | gegangen"], "en": "We went to school.", "explain": "*gehen* is movement from A to B, so it takes *sein*."},
+{"type": "gap", "prompt": "Lisa ___ am Montag in Köln ___. (bleiben)", "answers": ["ist | geblieben"], "en": "Lisa stayed in Cologne on Monday.", "explain": "*bleiben* is not movement, but it still takes *sein*."},
+{"type": "order", "words": ["gekocht", "Ich", "Suppe", "habe", "."], "answers": ["Ich habe Suppe gekocht.", "Suppe habe ich gekocht."]},
+{"type": "order", "words": ["heute", "hast", "Was", "du", "gelesen", "?"], "answers": ["Was hast du heute gelesen?"]},
+{"type": "order", "words": ["nach", "Sie", "gestern", "sind", "Italien", "gefahren", "."], "answers": ["Sie sind gestern nach Italien gefahren.", "Gestern sind sie nach Italien gefahren.", "Nach Italien sind sie gestern gefahren."]},
+{"type": "transform", "prompt": "Put it into the Perfekt: Ich lerne Englisch.", "answers": ["Ich habe Englisch gelernt."]},
+{"type": "transform", "prompt": "Put it into the Perfekt: Wir gehen in den Park.", "answers": ["Wir sind in den Park gegangen."], "explain": "*gehen* is movement from A to B, so it takes *sein*."},
+{"type": "transform", "prompt": "Put it into the Perfekt: Er schläft lange.", "answers": ["Er hat lange geschlafen."], "explain": "*schlafen* takes *haben*, and its participle is *geschlafen*."},
+{"type": "translate", "prompt": "They came to Germany.", "answers": ["Sie sind nach Deutschland gekommen.", "Nach Deutschland sind sie gekommen."]},
+{"type": "translate", "prompt": "I saw a film yesterday.", "answers": ["Ich habe gestern einen Film gesehen.", "Gestern habe ich einen Film gesehen.", "Einen Film habe ich gestern gesehen."]},
+{"type": "translate", "prompt": "Did you stay at home? (informal, to one person)", "answers": ["Bist du zu Hause geblieben?", "Bist du zuhause geblieben?"], "explain": "*bleiben* takes *sein*. In a yes/no question the *sein* form comes first and the participle still goes last."}
+] -->

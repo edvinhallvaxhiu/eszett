@@ -1,0 +1,312 @@
+{
+  "level": "C1",
+  "title": "C1 auf einen Blick",
+  "subtitle": "The C1 grammar of this course on two pages",
+  "pages": 2,
+  "blocks": [
+    {
+      "id": "nominalstil",
+      "type": "table",
+      "title": "Verbalstil ↔ Nominalstil",
+      "subtitle": "Time, cause, concession and condition as noun phrases",
+      "units": ["c1-01", "c1-02"],
+      "points": ["c1-01/temporale-nominalisierung-c1", "c1-02/kausal-konzessiv-konditional-nominalstil-c1"],
+      "head": ["", "Nominalstil", "Verbalstil"],
+      "rowhead": true,
+      "rows": [
+        ["bei ↔ als / wenn", "**Bei der Ankunft** des Zuges …", "**Als** der Zug **ankam**, …"],
+        ["nach ↔ nachdem", "**Nach Abschluss** des Studiums …", "**Nachdem** sie das Studium **abgeschlossen hatte**, …"],
+        ["vor ↔ bevor", "**Vor Beginn** der Sitzung …", "**Bevor** die Sitzung **beginnt**, …"],
+        ["seit ↔ seit(dem)", "**Seit seinem Umzug** …", "**Seitdem** er **umgezogen ist**, …"],
+        ["während ↔ während", "**Während der Verhandlungen** …", "**Während** verhandelt **wurde**, …"],
+        ["wegen ↔ weil", "**Wegen** der **Verspätung** des Fluges …", "**Weil** der Flug **verspätet war**, …"],
+        ["trotz ↔ obwohl", "**Trotz** intensiver **Bemühungen** …", "**Obwohl** man sich intensiv **bemühte**, …"],
+        ["im Falle ↔ falls", "**Im Falle** einer **Absage** des Konzerts …", "**Falls** das Konzert abgesagt **wird**, …"]
+      ],
+      "note": "Nominalstil for reports and academic texts; Verbalstil is clearer in speech. Don't stack more than two genitives."
+    },
+    {
+      "id": "erzaehltempora",
+      "type": "timeline",
+      "title": "Erzähltempora",
+      "subtitle": "Narrative tenses and their sequence",
+      "units": ["c1-01"],
+      "points": ["c1-01/erzaehltempora-c1"],
+      "steps": [
+        {
+          "label": "Vorvergangenheit",
+          "form": "Plusquamperfekt: **hatte / war** + Partizip II",
+          "example": "Sie **hatte** den Brief nie **beantwortet**.",
+          "en": "She had never answered the letter."
+        },
+        {"label": "Haupterzähltempus", "form": "Präteritum", "example": "Jahre später **fand** sie ihn in einer Schublade.", "en": "Years later she found it in a drawer."},
+        {
+          "label": "Bezug zur Gegenwart",
+          "form": "Perfekt (Gespräch, Kommentar)",
+          "example": "Seitdem **hat** sie ihn oft **gelesen**.",
+          "en": "Since then she has often read it."
+        },
+        {
+          "label": "Erzählergegenwart",
+          "form": "Präsens (historisches Präsens möglich)",
+          "example": "Heute **steht** er gerahmt auf ihrem Schreibtisch.",
+          "en": "Today it stands framed on her desk."
+        }
+      ],
+      "note": "Sequence: nachdem + Plusquamperfekt → main clause Präteritum. Keep the story itself in Präteritum; use Perfekt only for comments that link to the present."
+    },
+    {
+      "id": "konnektoren",
+      "type": "table",
+      "title": "Konnektoren (C1)",
+      "subtitle": "Formal connectors, one-part and two-part",
+      "units": ["c1-02", "c1-07"],
+      "points": ["c1-02/konnektoren-c1", "c1-07/zweiteilige-konnektoren-c1"],
+      "head": ["Konnektor", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["nichtsdestotrotz (formeller: nichtsdestoweniger)", "nevertheless", "Die Kosten sind hoch. **Nichtsdestotrotz** hält der Rat am Plan fest."],
+        ["indessen", "meanwhile; however", "Die Regierung verhandelt, die Opposition protestiert **indessen**."],
+        ["demnach", "according to this", "Die Zahlen sind gestiegen. **Demnach** wirkt die Maßnahme."],
+        ["folglich", "consequently", "Die Frist ist abgelaufen. **Folglich** ist der Antrag ungültig."],
+        ["insofern … als", "to the extent that", "Das Urteil ist **insofern** wichtig, **als** es Klarheit schafft."],
+        ["zum einen … zum anderen", "on the one hand … on the other", "**Zum einen** fehlt Personal, **zum anderen** fehlt Geld."],
+        ["nicht so sehr … als vielmehr", "not so much … as rather", "Es geht **nicht so sehr** um Geld **als vielmehr** um Vertrauen."]
+      ],
+      "note": "One-word connectors in position 1 take the verb straight after them; insofern … als and the two-part pairs set the clause structure."
+    },
+    {
+      "id": "passiv",
+      "type": "table",
+      "title": "Passiv mit Modalverben und Passiversatz",
+      "subtitle": "All tenses, and the alternatives",
+      "units": ["c1-03"],
+      "points": ["c1-03/passiv-modalverben-c1", "c1-03/passiversatz-c1"],
+      "head": ["Form", "Hauptsatz", "Nebensatz (…, dass …)"],
+      "rowhead": true,
+      "rows": [
+        ["Präsens", "Die Daten **müssen** geprüft werden.", "… die Daten geprüft werden **müssen**."],
+        ["Präteritum", "Die Daten **mussten** geprüft werden.", "… die Daten geprüft werden **mussten**."],
+        ["Perfekt", "Die Daten **haben** geprüft werden **müssen**.", "… die Daten **haben** geprüft werden müssen."],
+        ["Konj. II Vergangenheit", "Die Daten **hätten** geprüft werden **müssen**.", "… die Daten **hätten** geprüft werden müssen."],
+        ["es gilt + zu", "**Es gilt**, die Daten **zu** prüfen.", "= man muss"],
+        ["bleiben + zu", "Es **bleibt** ab**zu**warten, ob …", "= muss noch"],
+        ["-bar / -lich", "Die Daten sind nicht **überprüfbar**.", "= können nicht … werden"],
+        ["sich lassen", "Das Problem **lässt sich** lösen.", "= kann gelöst werden"]
+      ],
+      "note": "Ersatzinfinitiv: müssen, not ~~gemusst~~. When a subordinate clause ends in that double infinitive, the finite verb (haben, hätten) goes in front of the verb cluster: …, dass die Daten **hätten** geprüft werden müssen. In Präsens and Präteritum the modal stays last."
+    },
+    {
+      "id": "indirekte-rede",
+      "type": "table",
+      "title": "Indirekte Rede komplett",
+      "subtitle": "Konjunktiv I for every kind of sentence",
+      "units": ["c1-04"],
+      "points": ["c1-04/indirekte-rede-c1", "c1-04/redeeinleitende-verben-c1"],
+      "head": ["Typ", "direkt", "indirekt"],
+      "rowhead": true,
+      "rows": [
+        ["Gegenwart", "„Ich kenne den Mann nicht.“", "Sie gibt an, sie **kenne** den Mann nicht."],
+        ["Vergangenheit", "„Ich war nicht dort.“", "Er sagt, er **sei** nicht dort **gewesen**."],
+        ["Zukunft", "„Wir werden klagen.“", "Die Firma kündigt an, sie **werde** klagen."],
+        ["Passiv", "„Die Akte wurde gelöscht.“", "Es heißt, die Akte **sei** gelöscht **worden**."],
+        ["Frage", "„Wer hat das unterschrieben?“", "Die Richterin fragt, **wer** das unterschrieben **habe**."],
+        ["Aufforderung", "„Legen Sie die Belege vor!“", "Er verlangt, man **solle** die Belege vorlegen."]
+      ],
+      "note": "Konj. I = indicative → Konj. II (sie hätten). Verbs that frame the speaker: behaupten (claim), einräumen (concede), bestreiten (deny), betonen (stress), bezweifeln (doubt)."
+    },
+    {
+      "id": "partizipien",
+      "type": "patterns",
+      "title": "Modalpartizip und Partizipialsätze",
+      "subtitle": "Participles that compress whole clauses",
+      "units": ["c1-05"],
+      "points": ["c1-05/modalpartizip-c1", "c1-05/partizipialsaetze-c1"],
+      "rows": [
+        {"label": "Modalpartizip", "pattern": "**zu** + Partizip I + Endung", "example": "die **zu prüfenden** Anträge", "en": "the applications that must be checked"},
+        {
+          "label": "mit Negation",
+          "pattern": "nicht **zu** + Partizip I = darf / kann nicht … werden",
+          "example": "ein **nicht zu unterschätzender** Gegner, ein **nicht zu übersehender** Fehler",
+          "en": "an opponent not to be underestimated, a mistake you can't miss"
+        },
+        {
+          "label": "Partizipialsatz (II)",
+          "pattern": "**Partizip II**, Hauptsatz",
+          "example": "**Vom Lärm geweckt**, stand er auf.",
+          "en": "Woken by the noise, he got up."
+        },
+        {
+          "label": "Partizipialsatz (I)",
+          "pattern": "**Partizip I**, Hauptsatz",
+          "example": "**Leise summend** räumte sie die Küche auf.",
+          "en": "Humming quietly, she tidied the kitchen."
+        }
+      ],
+      "note": "The subject of the participle clause must be the subject of the main clause."
+    },
+    {
+      "id": "vermutung-distanz",
+      "type": "table",
+      "title": "Vermutung und Distanz",
+      "subtitle": "Subjective modals in the past, and words that keep distance",
+      "units": ["c1-06"],
+      "points": ["c1-06/subjektive-modalverben-vergangenheit-c1", "c1-06/vermutung-distanz-c1"],
+      "head": ["Form", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["soll … gewesen sein", "people say", "Der Bürgermeister **soll** bestechlich **gewesen sein**."],
+        ["will … haben", "he claims", "Der Fahrer **will** das Signal nicht **gesehen haben**."],
+        ["muss … haben", "almost certain", "Hier **muss** es geregnet **haben**."],
+        ["dürfte … haben", "probably", "Die Nachricht **dürfte** ihn überrascht **haben**."],
+        ["angeblich", "allegedly (doubt)", "Das Gemälde ist **angeblich** echt."],
+        ["offenbar / anscheinend", "evidently / apparently", "**Offenbar** hat niemand die Mail gelesen."],
+        ["scheinen zu", "seem to", "Die Lage **scheint** sich **zu** beruhigen."]
+      ],
+      "note": "scheinbar = only seemingly (but not really); anscheinend = apparently (probably true)."
+    },
+    {
+      "id": "verweiswoerter",
+      "type": "table",
+      "title": "Verweiswörter",
+      "subtitle": "Referring back to keep a text together",
+      "units": ["c1-07"],
+      "points": ["c1-07/verweiswoerter-c1"],
+      "head": ["Wort", "function", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["dieser / jener", "the latter / the former", "Rom oder Paris? **Diese** Stadt ist teurer, **jene** älter."],
+        ["Ersterer / Letzterer", "the first / the last named", "Es sprachen eine Ärztin und ein Jurist. **Letzterer** blieb vage."],
+        ["derselbe / dieselbe", "the very same", "Beide nannten **dieselbe** Ursache."],
+        ["deren / dessen", "his, her, their: the person last named", "Die Ministerin traf die Bürgermeisterin und **deren** Team."],
+        ["dies, damit, davon", "a whole previous sentence", "Die Mieten steigen. **Dies** trifft vor allem Studierende."]
+      ]
+    },
+    {
+      "id": "formelle-praepositionen",
+      "type": "table",
+      "title": "Formelle Präpositionen",
+      "subtitle": "Prepositions of official and legal texts",
+      "units": ["c1-08"],
+      "points": ["c1-08/genitiv-praepositionen-c1"],
+      "head": ["Präposition", "Kasus · meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["gemäß", "Dativ · in accordance with", "**gemäß** der Vereinbarung / der Vereinbarung **gemäß**"],
+        ["kraft", "Genitiv · by virtue of", "**kraft** ihres Amtes"],
+        ["mangels", "Genitiv · for lack of", "**mangels** Beweisen eingestellt"],
+        ["seitens", "Genitiv · on the part of", "**seitens** der Behörde"],
+        ["zwecks", "Genitiv · for the purpose of", "**zwecks** Klärung des Sachverhalts"],
+        ["ungeachtet", "Genitiv · regardless of", "**ungeachtet** der Proteste"]
+      ],
+      "note": "With a bare plural noun the genitive is invisible, so the dative steps in: mangels Beweis**en**."
+    },
+    {
+      "id": "funktionsverbgefuege",
+      "type": "table",
+      "title": "Funktionsverbgefüge (C1)",
+      "subtitle": "Formal noun + verb phrases",
+      "units": ["c1-08"],
+      "points": ["c1-08/funktionsverbgefuege-c1"],
+      "head": ["Gefüge", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["in Kraft treten", "come into force", "Das Gesetz **tritt** im Januar **in Kraft**."],
+        ["zur Anwendung kommen", "be applied", "Die Regel **kommt** nur selten **zur Anwendung**."],
+        ["infrage stellen (auch: in Frage)", "call into question", "Die Studie **stellt** frühere Ergebnisse **infrage**."],
+        ["in Betracht ziehen", "consider", "Wir **ziehen** einen Umzug **in Betracht**."],
+        ["zur Sprache bringen", "raise (a topic)", "Sie **brachte** das Problem in der Sitzung **zur Sprache**."]
+      ],
+      "note": "Passive meaning built in: zur Anwendung kommen = angewendet werden."
+    },
+    {
+      "id": "irreal-konzessiv",
+      "type": "patterns",
+      "title": "Irreale Vergleiche und Konzessivsätze",
+      "subtitle": "as if, however much, too … to",
+      "units": ["c1-09"],
+      "points": ["c1-09/irreale-vergleichssaetze-c1", "c1-09/konzessive-irreale-konsekutivsaetze-c1"],
+      "rows": [
+        {
+          "label": "als ob / als wenn",
+          "pattern": "…, **als ob / als wenn** … **Konj. II** (Ende)",
+          "example": "Sie lächelte, **als ob** nichts geschehen **wäre**.",
+          "en": "She smiled as if nothing had happened."
+        },
+        {
+          "label": "als + Verb",
+          "pattern": "…, **als** + **Konj. II** + Subjekt …",
+          "example": "Er tat, **als hätte** er uns nicht gesehen.",
+          "en": "He acted as though he hadn't seen us."
+        },
+        {
+          "label": "so / wie … auch",
+          "pattern": "**So** + Adjektiv / **Wie** sehr … **auch** (Verb Ende), Hauptsatz",
+          "example": "**So** spät es **auch** war, wir diskutierten weiter. **Wie** sehr er sich **auch** bemühte, es gelang ihm nicht.",
+          "en": "However late it was, we kept on talking. However hard he tried, he didn't manage."
+        },
+        {
+          "label": "zu …, als dass",
+          "pattern": "**zu** + Adjektiv, **als dass** … **Konj. II**",
+          "example": "Der Vorschlag ist **zu** vage, **als dass** man ihn umsetzen **könnte**.",
+          "en": "The proposal is too vague to be put into practice."
+        }
+      ]
+    },
+    {
+      "id": "praefixverben",
+      "type": "contrast",
+      "title": "Trennbar oder untrennbar?",
+      "subtitle": "Prefix verbs with über-, unter-, um-, durch-, wieder-",
+      "units": ["c1-10"],
+      "points": ["c1-10/praefixverben-trennbar-untrennbar-c1", "c1-10/wortbildung-ableitung-c1"],
+      "sides": [
+        {
+          "label": "trennbar (Präfix betont)",
+          "rule": "often literal, spatial meaning; Partizip with -ge-",
+          "examples": ["Die Fähre **setzt** uns ans andere Ufer **über**.", "Der Wind hat den Baum **umgeworfen**.", "Wann **kommst** du **wieder**?"]
+        },
+        {
+          "label": "untrennbar (Stamm betont)",
+          "rule": "often abstract or figurative meaning, or around / through something as a direct object (umfahren, durchqueren); Partizip without ge-",
+          "examples": ["Sie **übersetzt** den Roman ins Englische.", "Der Bus **umfährt** die Baustelle.", "Er **wiederholt** die Frage."]
+        }
+      ],
+      "note": "Stress is the sure sign, meaning only a tendency: Er **fährt** das Schild **um** (knocks it down) / Er **umfährt** das Schild (drives around it). Derivation: -heit/-keit/-ung/-tum make nouns (Klarheit, Eigentum); -mäßig, -haft, -los, -bar make adjectives (planmäßig, fehlerhaft, ziellos, machbar)."
+    },
+    {
+      "id": "modalsaetze-stil",
+      "type": "table",
+      "title": "Modalsätze und wissenschaftlicher Stil",
+      "subtitle": "How something is done, and writing it academically",
+      "units": ["c1-11"],
+      "points": ["c1-11/modalsaetze-indem-ohne-dass-c1", "c1-11/wissenschaftlicher-stil-c1"],
+      "head": ["Form", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["indem / dadurch, dass", "by (doing)", "Man senkt Kosten, **indem** man Abläufe vereinfacht."],
+        ["ohne dass", "without (other subject)", "Er reiste ab, **ohne dass** es jemand **bemerkte**."],
+        ["(an)statt dass", "instead of (other subject)", "**Statt dass** die Firma investiert, kürzt sie Stellen."],
+        ["unpersönlich", "no ich / man", "Die Proben **wurden** zweimal **analysiert**."],
+        ["Hecken", "cautious claims", "Die Daten **deuten darauf hin**, dass … / **vermutlich**, **weitgehend**"]
+      ],
+      "note": "Same subject in both clauses: ohne … zu / statt … zu (Er reiste ab, ohne sich zu verabschieden)."
+    },
+    {
+      "id": "fehler",
+      "type": "rules",
+      "title": "Typische Fehler (C1)",
+      "subtitle": "What still trips up advanced writers",
+      "units": ["c1-12"],
+      "points": ["c1-12/wiederholung-haeufigste-fehler-c1", "c1-12/pruefungsstrategien-c1"],
+      "items": [
+        "Verb + preposition before a clause needs da(r)-: ~~Ich bestehe auf, dass~~ → Ich bestehe **darauf**, dass …",
+        "Nomen-Verb-Verbindungen: ~~eine Frage machen~~ → eine Frage **stellen**; ~~einen Beitrag machen~~ → einen Beitrag **leisten**.",
+        "was after alles, nichts, etwas and superlatives: ~~alles, das~~ → alles, **was** …",
+        "Double infinitive in a subordinate clause: ~~…, dass man es prüfen müssen hätte~~ → …, dass man es **hätte** prüfen müssen.",
+        "n-Deklination with -ns: des Gedanke**ns**, des Name**ns**, des Wille**ns**.",
+        "Strong ending after viele, einige, mehrere: viele neu**e** Ideen; weak after alle, beide: alle neu**en** Ideen."
+      ]
+    }
+  ]
+}

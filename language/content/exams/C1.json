@@ -1,0 +1,1147 @@
+{
+ "level": "C1",
+ "guide": "## Goethe-Zertifikat C1\n\nThe exam has four modules, about three and a half hours in all, and they can be taken separately. These details are from memory, so check Goethe's current handbook for exact timings.\n\n- **Lesen (about 70 min):** demanding articles and academic texts, including gaps for words and sentences. Work out the author's stance, and pay attention to words like *allenfalls* and *keineswegs*, which often decide the answer.\n- **Hören (about 40 min):** interviews, talks and discussions, with some recordings played only once. Take brief notes on who thinks what, because many wrong options quote the speaker's actual words.\n- **Schreiben (about 80 min):** an argued essay based on a graph or topic, and a formal message. Plan your structure first, and vary your connectors and nominal style. Don't memorise phrases you can't adapt.\n- **Sprechen (about 15-20 min, in pairs):** a presentation and a discussion. Rehearse a tight two-minute structure, then practise disagreeing politely and with precision.\n\nHere, the Prüfung page has five parts. **Written** is 40 typed questions from the whole level (75% passes). **Lesen** and **Hören** are timed sets in the exam's formats (60% passes), with two plays per Hören task. **Sprechen** puts Claude in the examiner's and partner's seats. **Schreiben** scores you on the exam's criteria.\n\nDo the timed sets, then read the transcript of each Hören set for any phrasing you missed. The **Sprachbausteine** set is for telc C1, which has this part and Goethe doesn't; it's good collocation practice.",
+ "sets": [
+  {
+   "id": "c1-lesen-1",
+   "part": "lesen",
+   "title": "Lesen 1: Wissen und Gesellschaft",
+   "minutes": 65,
+   "tasks": [
+    {
+     "title": "Teil 1: Wissenschaftlicher Text",
+     "instructions": "Lesen Sie den Text und die Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "text": "## Die produktive Seite des Vergessens\n\nLange galt das Vergessen in der Gedächtnisforschung als bloßer Defekt: Informationen, die nicht ausreichend gefestigt worden seien, gingen eben verloren, ähnlich wie Schrift auf einem verblassenden Blatt Papier. Diese Sichtweise gerät seit einigen Jahren ins Wanken. Immer mehr Neurowissenschaftlerinnen und Neurowissenschaftler gehen davon aus, dass das Gehirn Erinnerungen nicht nur passiv einbüßt, sondern sie aktiv abbaut, und zwar mithilfe molekularer Prozesse, die eigens dafür vorgesehen zu sein scheinen. Hinweise darauf stammen vor allem aus Tierversuchen. Werden bei Fruchtfliegen bestimmte Botenstoffe blockiert, behalten die Tiere antrainierte Gerüche zwar länger, reagieren aber weniger flexibel, sobald sich die Umweltbedingungen ändern.\n\nWarum aber sollte sich ein so aufwendiger Mechanismus im Lauf der Evolution durchgesetzt haben? Die gängigste Erklärung setzt nicht bei der Speicherkapazität an, die beim Menschen ohnehin nicht ausgeschöpft werde, sondern beim Abruf. Wer sich an jede Einzelheit erinnert, muss bei jeder Entscheidung aus einer Vielzahl konkurrierender Erinnerungen die passende auswählen, was Zeit kostet und Fehler begünstigt. Vergessen schaffe also nicht in erster Linie Platz, sondern erleichtere die Orientierung. Hinzu kommt: Wer Details verliert, behält eher das Allgemeine. Erst wenn die Besonderheiten einzelner Erlebnisse verblassen, lässt sich aus ihnen eine Regel ableiten. Ein Kind, das sich an jeden einzelnen Hund bis ins letzte Haar erinnerte, täte sich schwer damit, den Begriff „Hund“ zu bilden.\n\nUnumstritten ist diese Deutung allerdings nicht. Kritiker geben zu bedenken, dass sich Befunde aus Tierversuchen nur bedingt auf den Menschen übertragen lassen, dessen Gedächtnis überdies sprachlich und sozial geprägt sei. Zudem dürfe man einen nützlichen Nebeneffekt nicht vorschnell zum eigentlichen Zweck erklären: Dass Vergessen heute Vorteile habe, beweise noch nicht, dass es sich ihretwegen entwickelt habe. Klinikerinnen warnen außerdem davor, krankhafte Gedächtnisverluste durch die neue Begeisterung zu verharmlosen. Eine Demenz sei keine gesteigerte Form gesunden Vergessens, sondern beruhe auf der Zerstörung von Nervengewebe.\n\nFür den Alltag lässt sich aus der Forschung dennoch etwas ableiten. Studien zum Lernen deuten darauf hin, dass Inhalte, die zwischenzeitlich teilweise vergessen wurden, nach erneuter Beschäftigung dauerhafter haften bleiben als solche, die man pausenlos wiederholt hat. Das mühsame Wiederabrufen scheint die Erinnerung zu festigen. Wer vor einer Prüfung also feststellt, dass vermeintlich Gelerntes nach einer Woche verschwunden ist, hat nicht zwangsläufig Zeit vergeudet. Die Lücke wäre vielmehr der Ausgangspunkt für eine zweite, wirksamere Lernrunde.",
+     "questions": [
+      {
+       "prompt": "Wie wurde das Vergessen früher überwiegend verstanden?",
+       "options": [
+        "als aktiver Abbauprozess im Gehirn",
+        "als Folge mangelnder Festigung von Informationen",
+        "als Schutz des Gehirns vor einer Überlastung durch zu viele Eindrücke"
+       ],
+       "answer": 1,
+       "explain": "The opening calls forgetting a mere defect: information not sufficiently consolidated (\"nicht ausreichend gefestigt\") is simply lost. Active breakdown is the newer view."
+      },
+      {
+       "prompt": "Was zeigen die Versuche mit Fruchtfliegen?",
+       "options": [
+        "Tiere mit blockierten Botenstoffen passen sich schlechter an veränderte Bedingungen an.",
+        "Tiere mit blockierten Botenstoffen lernen neue Gerüche deutlich langsamer.",
+        "Tiere vergessen Gerüche schneller, wenn sich ihre Umgebung verändert."
+       ],
+       "answer": 0,
+       "explain": "The flies keep trained smells longer but react \"weniger flexibel\" when conditions change. Learning speed is not mentioned."
+      },
+      {
+       "prompt": "Der gängigsten Erklärung zufolge nützt das Vergessen vor allem, weil es …",
+       "options": [
+        "die begrenzte Speicherkapazität des menschlichen Gehirns entlastet.",
+        "Entscheidungen von störenden Gefühlen befreit.",
+        "die Auswahl der jeweils passenden Erinnerung erleichtert."
+       ],
+       "answer": 2,
+       "explain": "The explanation starts from retrieval, not storage: choosing among competing memories costs time and invites errors. Capacity is explicitly said not to be exhausted."
+      },
+      {
+       "prompt": "Das Beispiel des Kindes soll verdeutlichen, dass …",
+       "options": [
+        "Kinder Einzelheiten schneller vergessen als Erwachsene.",
+        "der Verlust von Einzelheiten Verallgemeinerungen ermöglicht.",
+        "Begriffe vor allem durch sprachliche Erklärungen gelernt werden."
+       ],
+       "answer": 1,
+       "explain": "The child illustrates the preceding claim: only when particulars fade can a rule be derived (\"lässt sich aus ihnen eine Regel ableiten\")."
+      },
+      {
+       "prompt": "Welchen Einwand bringen Kritiker vor?",
+       "options": [
+        "Das Vergessen habe in Wahrheit gar keinen Nutzen.",
+        "Beim Menschen gebe es keine molekularen Prozesse des Vergessens.",
+        "Ein heutiger Vorteil erkläre noch nicht die Entstehung des Mechanismus."
+       ],
+       "answer": 2,
+       "explain": "Critics say a useful side effect should not be declared the purpose: present advantages do not prove it evolved because of them. They do not deny the usefulness itself."
+      },
+      {
+       "prompt": "Was folgt aus der Forschung für das Lernen?",
+       "options": [
+        "Pausen mit teilweisem Vergessen können das spätere Behalten verbessern.",
+        "Vor einer Prüfung sollte man den gesamten Stoff möglichst pausenlos wiederholen.",
+        "Vergessenes ist schwerer wieder zu erlernen als ganz neuer Stoff."
+       ],
+       "answer": 0,
+       "explain": "Material partly forgotten in between sticks more durably after renewed study than material repeated without pause (\"dauerhafter haften\")."
+      }
+     ]
+    },
+    {
+     "title": "Teil 2: Text mit Lücken",
+     "instructions": "Im Text fehlen fünf Sätze. Lesen Sie den Text und wählen Sie für jede Lücke den passenden Satz.",
+     "text": "## Der schwere Stand des Stadtbaums\n\nWer an einem heißen Julitag von einer baumlosen Hauptstraße in eine Allee abbiegt, spürt den Unterschied sofort. **[1]** Bäume spenden nicht nur Schatten, sondern kühlen ihre Umgebung auch, indem sie über ihre Blätter Wasser verdunsten. In Zeiten zunehmender Hitzewellen gelten sie deshalb vielen Kommunen als wichtigstes Mittel der Klimaanpassung.\n\nDoch gerade die Bäume selbst leiden unter den Verhältnissen, die sie abmildern sollen. **[2]** Ihre Wurzeln stoßen auf Leitungen, Kabel und verdichteten Boden, und das Regenwasser fließt über versiegelte Flächen in die Kanalisation ab, statt im Erdreich zu versickern. Hinzu kommen Streusalz im Winter und Hundeurin das ganze Jahr über. Mancherorts erreicht ein frisch gepflanzter Baum deshalb nicht einmal das Alter von zwanzig Jahren.\n\nDie Stadtgärtnereien reagieren darauf mit zwei Strategien. Zum einen experimentieren sie mit sogenannten Zukunftsbäumen, also Arten aus Südosteuropa oder Nordamerika, die längere Trockenphasen besser verkraften. **[3]** Naturschützer wenden ein, dass heimische Insekten mit den fremden Gewächsen oft wenig anfangen können, und auch die Gärtner selbst können nicht sicher sagen, wie die Neulinge mit Spätfrösten zurechtkommen werden.\n\nZum anderen wird am Boden gearbeitet. Nach dem Vorbild skandinavischer Städte legen einige Kommunen unter Straßen und Parkplätzen Schichten aus grobem Schotter und Pflanzenkohle an. **[4]** Das dort gespeicherte Regenwasser steht dem Baum auch in trockenen Wochen zur Verfügung und entlastet bei Starkregen zugleich die Kanalisation.\n\nSolche Lösungen haben freilich ihren Preis. Ein einziger Standort kann ein Vielfaches dessen kosten, was früher für eine Pflanzung ausgegeben wurde, und das in Haushalten, die ohnehin knapp bemessen sind. **[5]** Ein ausgewachsener Baum leistet nämlich weit mehr als ein junger, und wenn er gefällt wird, dauert es Jahrzehnte, bis ein Nachfolger die Lücke schließt.",
+     "questions": [
+      {
+       "prompt": "Welcher Satz passt in Lücke [1]?",
+       "options": [
+        "Unumstritten ist dieses Vorgehen allerdings nicht.",
+        "Bisher haben sich die neuen Arten in allen Städten ohne Einschränkung bewährt.",
+        "Viele Fachleute halten es daher für klüger, zunächst den vorhandenen Bestand zu schützen.",
+        "Die gefühlte Temperatur kann dort um mehrere Grad niedriger liegen."
+       ],
+       "answer": 3,
+       "explain": "\"Dort\" points back to the avenue and names the difference you feel. No method or new species has been introduced yet for the other sentences to refer to."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke [2]?",
+       "options": [
+        "Aus diesem Grund verzichten die meisten Städte inzwischen ganz auf Bäume.",
+        "Diese Hohlräume lassen den Wurzeln Platz und nehmen zugleich große Mengen Wasser auf.",
+        "Die gefühlte Temperatur kann dort um mehrere Grad niedriger liegen.",
+        "Auf engstem Raum müssen sie mit einem Bruchteil des Platzes auskommen, den sie im Wald hätten."
+       ],
+       "answer": 3,
+       "explain": "The gap opens the list of hardships and leads into roots hitting pipes and compacted soil. \"Diese Hohlräume\" has no referent here, and the text never says cities give up on trees."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke [3]?",
+       "options": [
+        "Unumstritten ist dieses Vorgehen allerdings nicht.",
+        "Bisher haben sich die neuen Arten in allen Städten ohne Einschränkung bewährt.",
+        "Diese Hohlräume lassen den Wurzeln Platz und nehmen zugleich große Mengen Wasser auf.",
+        "Viele Fachleute halten es daher für klüger, zunächst den vorhandenen Bestand zu schützen."
+       ],
+       "answer": 0,
+       "explain": "The next sentence lists objections from conservationists and uncertainty among gardeners, so the gap must announce controversy. A claim of unlimited success would be contradicted."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke [4]?",
+       "options": [
+        "Aus diesem Grund verzichten die meisten Städte inzwischen ganz auf Bäume.",
+        "Unumstritten ist dieses Vorgehen allerdings nicht.",
+        "Diese Hohlräume lassen den Wurzeln Platz und nehmen zugleich große Mengen Wasser auf.",
+        "Auf engstem Raum müssen sie mit einem Bruchteil des Platzes auskommen, den sie im Wald hätten."
+       ],
+       "answer": 2,
+       "explain": "The coarse gravel layers create the \"Hohlräume\", and \"das dort gespeicherte Regenwasser\" in the next sentence needs the water storage to have been mentioned."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke [5]?",
+       "options": [
+        "Viele Fachleute halten es daher für klüger, zunächst den vorhandenen Bestand zu schützen.",
+        "Bisher haben sich die neuen Arten in allen Städten ohne Einschränkung bewährt.",
+        "Aus diesem Grund verzichten die meisten Städte inzwischen ganz auf Bäume.",
+        "Die gefühlte Temperatur kann dort um mehrere Grad niedriger liegen."
+       ],
+       "answer": 0,
+       "explain": "\"Nämlich\" in the next sentence justifies a preference for existing trees: a grown tree does far more than a young one. That supports protecting the current stock."
+      }
+     ]
+    },
+    {
+     "title": "Teil 3: Meinungen zuordnen",
+     "instructions": "Vier Personen äußern sich zur Vier-Tage-Woche. Welche Person vertritt welche Ansicht? Eine Person kann mehrmals gewählt werden.",
+     "text": "## Vier Tage arbeiten, drei Tage frei?\n\n**Frau Albrecht, Personalleiterin eines Maschinenbauers:** Wir haben die Vier-Tage-Woche vor zwei Jahren in der Verwaltung erprobt, und ich gebe zu, dass ich skeptisch war. Tatsächlich sind die Krankmeldungen zurückgegangen, und auf unsere Stellenanzeigen melden sich heute mehr Menschen. In der Fertigung jedoch laufen die Maschinen im Schichtbetrieb. Dort lässt sich ein freier Tag nur durch zusätzliches Personal auffangen, das wir schlicht nicht finden. Wer ein Modell für alle fordert, hat vermutlich noch nie einen Dienstplan geschrieben.\n\n**Herr Yilmaz, Gewerkschaftssekretär:** Seit Jahrzehnten steigt die Produktivität, und die Beschäftigten sollten daran beteiligt werden, nicht nur über den Lohn, sondern auch über Zeit. Entscheidend ist, dass das volle Gehalt bleibt und die Arbeit nicht einfach in vier längere Tage gepresst wird. Eine Vier-Tage-Woche mit Zehn-Stunden-Tagen ist keine Errungenschaft, sondern Etikettenschwindel. Und das Ganze gehört in den Tarifvertrag, nicht in das Belieben des einzelnen Chefs.\n\n**Frau Novak, Arbeitsmarktforscherin:** Die vielzitierten Pilotprojekte sollte man nicht überbewerten. An ihnen nehmen überwiegend Unternehmen teil, die ohnehin von der Idee überzeugt sind, und die Beteiligten wissen, dass sie beobachtet werden. Aussagen über die gesamte Volkswirtschaft lassen sich daraus kaum ableiten. Angesichts der alternden Gesellschaft wäre außerdem zu klären, woher die fehlenden Arbeitsstunden kommen sollen. Ich bin nicht grundsätzlich dagegen, aber für weitreichende Beschlüsse reicht die Datenlage derzeit nicht aus.\n\n**Herr Brandt, Inhaber einer Bäckerei mit zwölf Angestellten:** Bei mir stehen die Kunden auch am Freitag vor der Tür. Große Konzerne können sich solche Experimente leisten, ein kleiner Betrieb nicht. Trotzdem haben wir eine eigene Lösung gefunden: Wer möchte, arbeitet im Wechsel drei oder fünf Tage. Das haben die Mitarbeitenden untereinander ausgehandelt. Vom Gesetzgeber erwarte ich da gar nichts, am liebsten soll er sich heraushalten.",
+     "questions": [
+      {
+       "prompt": "Wer bezweifelt, dass sich die Ergebnisse bisheriger Modellversuche verallgemeinern lassen?",
+       "options": ["Frau Albrecht", "Herr Yilmaz", "Frau Novak", "Herr Brandt"],
+       "answer": 2,
+       "explain": "Frau Novak says participants are mostly already convinced firms, so conclusions about the whole economy can hardly be drawn."
+      },
+      {
+       "prompt": "Wer hält es für entscheidend, dass die kürzere Woche nicht zu längeren Arbeitstagen führt?",
+       "options": ["Frau Novak", "Herr Yilmaz", "Herr Brandt", "Frau Albrecht"],
+       "answer": 1,
+       "explain": "Herr Yilmaz calls a four-day week with ten-hour days \"Etikettenschwindel\" and insists work must not be squeezed into four longer days."
+      },
+      {
+       "prompt": "Wer setzt auf Absprachen im Betrieb und lehnt staatliche Vorgaben ab?",
+       "options": ["Herr Brandt", "Frau Albrecht", "Herr Yilmaz", "Frau Novak"],
+       "answer": 0,
+       "explain": "Herr Brandt's staff negotiated their own arrangement, and he wants the legislator to stay out (\"am liebsten soll er sich heraushalten\")."
+      },
+      {
+       "prompt": "Wer meint, die Eignung des Modells hänge vom Arbeitsbereich innerhalb eines Unternehmens ab?",
+       "options": ["Herr Yilmaz", "Frau Novak", "Herr Brandt", "Frau Albrecht"],
+       "answer": 3,
+       "explain": "Frau Albrecht contrasts administration, where it worked, with shift-based production, where it would need staff she cannot find."
+      },
+      {
+       "prompt": "Wer weist auf die demografische Entwicklung als mögliches Problem hin?",
+       "options": ["Frau Albrecht", "Frau Novak", "Herr Yilmaz", "Herr Brandt"],
+       "answer": 1,
+       "explain": "Frau Novak asks where the missing hours should come from \"angesichts der alternden Gesellschaft\"."
+      },
+      {
+       "prompt": "Wer fordert eine kollektive Regelung statt individueller Entscheidungen der Arbeitgeber?",
+       "options": ["Herr Brandt", "Frau Novak", "Herr Yilmaz", "Frau Albrecht"],
+       "answer": 2,
+       "explain": "Herr Yilmaz says it belongs in the collective agreement (\"Tarifvertrag\"), not in the discretion of the individual boss."
+      }
+     ]
+    },
+    {
+     "title": "Teil 4: Kommentar",
+     "instructions": "Lesen Sie den Kommentar. Entscheiden Sie, ob die Aussagen dem Text nach richtig oder falsch sind. Achten Sie auch auf das, was zwischen den Zeilen steht.",
+     "text": "## Lob des Schraubenziehers\n\nEs ist ein schöner Fortschritt, den die Politik uns da beschert: Das neue Reparaturgesetz verpflichtet die Hersteller, Ersatzteile über Jahre bereitzuhalten. Wer künftig einen defekten Staubsauger besitzt, darf sich also darauf freuen, für den Austausch des Akkus nur wenig mehr zu bezahlen als für ein neues Gerät. Das ist, so hört man, ein Sieg für die Umwelt.\n\nMan will nicht undankbar sein. Dass Hersteller nicht mehr ungestraft Gehäuse verkleben dürfen, ist tatsächlich überfällig, und wer je versucht hat, ein Smartphone ohne Spezialwerkzeug zu öffnen, wird der alten Praxis nicht nachtrauern. Nur löst die Verfügbarkeit einer Schraube noch nicht das eigentliche Problem. Das liegt weniger im Gerät als in der Rechnung: Eine Arbeitsstunde im Handwerk ist in den vergangenen Jahrzehnten stetig teurer geworden, während die Massenware immer billiger wurde. Solange sich dieses Verhältnis nicht ändert, bleibt die Reparatur das, was sie für viele längst ist: eine Haltung, die man sich leisten können muss.\n\nHinzu kommt, was kein Gesetz verordnen kann. Die Generation meiner Großmutter stopfte Socken nicht aus ökologischer Überzeugung, sondern weil sie keine neuen hatte. Wer heute dagegen im Repair-Café gemeinsam mit Gleichgesinnten einen Toaster zerlegt, tut etwas anderes: Er pflegt ein Hobby, und zwar ein durchaus sympathisches. Ich habe dort selbst schon einen Nachmittag verbracht und ging mit funktionierendem Toaster und bestem Gewissen nach Hause. Am folgenden Wochenende bestellte ich online drei Paar Schuhe, die ich nicht brauchte.\n\nWenn es der Politik also ernst ist, müsste sie dort ansetzen, wo es wehtut: bei den Abgaben auf Arbeit, die das Reparieren verteuern, und bei Preisen für Neuwaren, die ihre ökologischen Kosten nicht abbilden. Das allerdings wäre unpopulär. Bis dahin dürfen wir uns an den Ersatzteillisten erfreuen.",
+     "questions": [
+      {
+       "prompt": "Der Autor glaubt, dass sich Reparaturen durch das Gesetz für die meisten Verbraucher künftig lohnen.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "The opening is ironic: replacing the battery will cost only slightly more than a new device. He also says repair remains a stance you must be able to afford."
+      },
+      {
+       "prompt": "Das Verbot verklebter Gehäuse hält der Autor für sinnvoll.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "Here he speaks without irony: stopping manufacturers from gluing casings is \"tatsächlich überfällig\"."
+      },
+      {
+       "prompt": "Das Hauptproblem sieht der Autor im Preisverhältnis zwischen Arbeit und neuer Ware.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "He places the problem \"in der Rechnung\": labour has grown steadily dearer while mass-produced goods have grown cheaper."
+      },
+      {
+       "prompt": "Die Großmutter des Autors reparierte aus Umweltbewusstsein.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "Her generation darned socks \"nicht aus ökologischer Überzeugung, sondern weil sie keine neuen hatte\": out of necessity."
+      },
+      {
+       "prompt": "Mit dem Schuhkauf deutet der Autor an, dass Reparieren das eigene Konsumverhalten nicht unbedingt verändert.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "Right after the good-conscience afternoon at the repair café he orders three pairs of shoes he does not need, undercutting the idea of a changed attitude."
+      },
+      {
+       "prompt": "Der Autor rechnet damit, dass die Politik die nötigen Schritte bald beschließen wird.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "He calls those measures unpopular, and his sarcastic close (\"Bis dahin dürfen wir uns an den Ersatzteillisten erfreuen\") suggests he expects no quick change."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1-lesen-2",
+   "part": "lesen",
+   "title": "Lesen 2: Sprache und Öffentlichkeit",
+   "minutes": 65,
+   "tasks": [
+    {
+     "title": "Teil 1: Journalistischer Text",
+     "instructions": "Lesen Sie den Text und die Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "text": "## Wer übersetzt hier eigentlich?\n\nAls Katharina Lenz vor zwanzig Jahren ihren ersten Roman aus dem Portugiesischen übertrug, galt maschinelle Übersetzung in ihrem Berufsstand als Witz. Man reichte die misslungensten Sätze auf Kongressen herum. Heute lacht niemand mehr. Programme liefern innerhalb von Sekunden Fassungen, die flüssig klingen und bei Gebrauchstexten oft kaum noch von menschlicher Arbeit zu unterscheiden sind. Für Lenz hat das handfeste Folgen: Seit zwei Jahren bietet ihr ein Verlag für Ratgeberliteratur nur noch sogenannte Post-Editing-Aufträge an. Sie soll also einen maschinell erzeugten Text durchsehen und korrigieren, zu einem Honorar, das etwa die Hälfte des früheren beträgt.\n\nDie Verlage begründen das mit dem geringeren Aufwand. Genau das bestreiten viele Betroffene. Wer eine Rohfassung überarbeite, sei nicht schneller, sagt Lenz, sondern müsse gegen einen Text ankämpfen, der so plausibel klinge, dass sich die Fehler gut versteckten. Eine verfälschte Nuance falle beim Korrigieren weit seltener auf als ein holpriger Satz. Hinzu kommt ein Effekt, den auch Sprachwissenschaftler beschreiben: Wer die maschinelle Vorlage erst einmal gelesen hat, bleibt an ihrer Satzstruktur hängen und findet nur schwer zu eigenen Lösungen. Das Ergebnis ist korrekt, aber merkwürdig gleichförmig.\n\nGleichwohl wäre es verfehlt, die neue Technik einfach als Bedrohung abzutun. Gerade für kleinere Sprachen eröffnet sie Möglichkeiten, die es bisher nicht gab. Ein Krankenhaus kann Aufklärungsbögen nun in Sprachen bereithalten, für die sich früher kein Übersetzer fand, und Forschende können Aufsätze zumindest grob erfassen, die ihnen sonst verschlossen geblieben wären. Allerdings warnt die Medizinethikerin Anja Seidel vor falscher Sicherheit: Wo von einem Wort eine Behandlung abhänge, dürfe niemand auf menschliche Kontrolle verzichten, und die könne ausgerechnet bei seltenen Sprachen kaum jemand leisten.\n\nUnd die Literatur? Ein Experiment an einer Universität, bei dem Leserinnen und Leser maschinell und menschlich übersetzte Erzählungen bewerten sollten, ergab kein eindeutiges Bild. Einzelne Absätze der Maschine schnitten gut ab. Über die gesamte Länge jedoch empfanden die Teilnehmenden die Texte als eintöniger und legten sie früher aus der Hand. Lenz überrascht das nicht. Ein Roman bestehe eben nicht aus Sätzen, sondern aus den Beziehungen zwischen ihnen: aus einem Motiv auf Seite zehn, das auf Seite dreihundert wiederkehrt. Ob das auf Dauer so bleibt, mag sie allerdings nicht vorhersagen. Sorgen macht ihr ohnehin weniger die Qualität der Programme als die Frage, ob Verlage künftig noch bereit sein werden, für den Unterschied zu bezahlen.",
+     "questions": [
+      {
+       "prompt": "Was hat sich für Katharina Lenz konkret verändert?",
+       "options": [
+        "Sie übersetzt keine Romane mehr, weil Verlage nur noch Ratgeber veröffentlichen.",
+        "Sie muss ihre eigenen Übersetzungen von Programmen prüfen lassen.",
+        "Ein Verlag beauftragt sie nur noch mit dem Überarbeiten maschineller Texte, für deutlich weniger Geld."
+       ],
+       "answer": 2,
+       "explain": "A publisher of advice books now offers her only post-editing work at about half her former fee. The text never says she stopped translating novels."
+      },
+      {
+       "prompt": "Warum spart die Überarbeitung nach Ansicht von Lenz keine Zeit?",
+       "options": [
+        "Weil plausibel klingende Fehler schwer zu entdecken sind.",
+        "Weil die Programme besonders viele holprige Sätze erzeugen.",
+        "Weil die Verlage mehrere Korrekturdurchgänge verlangen."
+       ],
+       "answer": 0,
+       "explain": "The draft sounds so plausible that errors hide well, and a distorted nuance is noticed far less often than a clumsy sentence."
+      },
+      {
+       "prompt": "Welchen Effekt beschreiben auch Sprachwissenschaftler?",
+       "options": [
+        "Übersetzer verlieren mit der Zeit ihre Kenntnisse der Ausgangssprache.",
+        "Die maschinelle Vorlage beeinflusst die Formulierungen der Übersetzenden.",
+        "Maschinelle Texte werden bei häufiger Korrektur zunehmend abwechslungsreicher."
+       ],
+       "answer": 1,
+       "explain": "Those who read the draft stay stuck to its sentence structure (\"bleibt an ihrer Satzstruktur hängen\"), which makes results uniform."
+      },
+      {
+       "prompt": "Worauf weist Anja Seidel hin?",
+       "options": [
+        "Maschinelle Übersetzung sei bei medizinischen Texten grundsätzlich zuverlässiger als bei anderen.",
+        "Krankenhäuser sollten Aufklärungsbögen nur auf Deutsch ausgeben.",
+        "Bei seltenen Sprachen fehlen oft gerade die Personen, die das Ergebnis prüfen könnten."
+       ],
+       "answer": 2,
+       "explain": "She insists on human checks where treatment depends on a word, and notes that for rare languages hardly anyone can provide them."
+      },
+      {
+       "prompt": "Was ergab das Experiment an der Universität?",
+       "options": [
+        "Über längere Strecken wirkten die maschinellen Übersetzungen weniger fesselnd.",
+        "Die Teilnehmenden erkannten die maschinellen Übersetzungen sofort.",
+        "Die maschinellen Übersetzungen wurden insgesamt besser bewertet."
+       ],
+       "answer": 0,
+       "explain": "Single paragraphs did well, but over the full length readers found them more monotonous and put them down earlier."
+      },
+      {
+       "prompt": "Was beunruhigt Lenz am meisten?",
+       "options": [
+        "dass Programme bald ganze Romane fehlerfrei übersetzen könnten",
+        "dass Verlage einen Qualitätsunterschied künftig nicht mehr bezahlen könnten",
+        "dass Leser literarische Motive immer seltener wahrnehmen"
+       ],
+       "answer": 1,
+       "explain": "The last sentence says her worry is less the programs' quality than whether publishers will still pay for the difference."
+      }
+     ]
+    },
+    {
+     "title": "Teil 2: Text mit Lücken",
+     "instructions": "Im Text fehlen fünf Sätze. Lesen Sie den Text und wählen Sie für jede Lücke den passenden Satz.",
+     "text": "## Die Bibliothek als dritter Ort\n\nNoch vor zwanzig Jahren sagten manche Fachleute den öffentlichen Bibliotheken ein baldiges Ende voraus. **[1]** Schließlich, so die Logik, ließen sich bald jedes Buch und jede Auskunft über das Internet beziehen. Eingetreten ist das Gegenteil: In vielen Städten zählen die Häuser so viele Besuche wie nie, auch wenn die Ausleihzahlen vielerorts stagnieren oder sinken.\n\n**[2]** Die Menschen kommen nicht mehr in erster Linie, um sich ein Buch zu holen, sondern um zu lernen, zu arbeiten, Zeitung zu lesen oder sich einfach aufzuhalten. Die Stadtsoziologie spricht von einem „dritten Ort“: einem Raum neben dem Zuhause und dem Arbeitsplatz, an dem man ungezwungen Zeit verbringen kann. **[3]** Anders als im Café muss hier niemand etwas bestellen, um bleiben zu dürfen, und die Stipendiatin sitzt mit dem Rentner am selben Tisch.\n\nDie Bibliotheken haben sich auf diese Nachfrage eingestellt. Regalflächen wurden verkleinert, an ihre Stelle traten Gruppenräume, Werkstätten mit 3D-Druckern und Sofaecken. In einigen Häusern kann man sogar Bohrmaschinen ausleihen. **[4]** Manche Stammnutzer beklagen, dass es lauter geworden sei und ruhige Arbeitsplätze fehlten. Auch in den Kollegien wird gestritten, ob man nicht die eigentliche Aufgabe, die Förderung des Lesens, aus den Augen verliere.\n\nHinzu kommt eine neue Belastung. Weil es sonst kaum noch kostenfreie Aufenthaltsorte gibt, suchen auch Wohnungslose und Menschen in akuten Notlagen die Häuser auf. **[5]** Einige Städte haben darauf reagiert und beschäftigen in ihren Bibliotheken inzwischen Sozialarbeiterinnen. Anderswo bleibt die Aufgabe am Personal an der Theke hängen, ohne zusätzliche Mittel und oft ohne Schulung.",
+     "questions": [
+      {
+       "prompt": "Welcher Satz passt in Lücke [1]?",
+       "options": [
+        "Hinter diesem scheinbaren Widerspruch steht ein Wandel der Nutzung.",
+        "Nicht alle sehen diese Entwicklung mit Begeisterung.",
+        "Das Angebot wird von allen Seiten einhellig begrüßt.",
+        "Die Digitalisierung werde sie überflüssig machen, hieß es damals."
+       ],
+       "answer": 3,
+       "explain": "It gives the content of the prediction, in reported speech, and \"Schließlich\" then supplies the logic: everything would be available online."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke [2]?",
+       "options": [
+        "Hinter diesem scheinbaren Widerspruch steht ein Wandel der Nutzung.",
+        "Er steht allen offen, unabhängig von Einkommen oder Herkunft.",
+        "Für diese Art von Hilfe sind Bibliothekarinnen und Bibliothekare jedoch nicht ausgebildet.",
+        "Nach der Schließung vieler Häuser ist dieser Trend allerdings beendet."
+       ],
+       "answer": 0,
+       "explain": "The apparent contradiction is more visits but fewer loans, and the next sentence explains the changed use. \"Er\" has no referent yet."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke [3]?",
+       "options": [
+        "Das Angebot wird von allen Seiten einhellig begrüßt.",
+        "Die Digitalisierung werde sie überflüssig machen, hieß es damals.",
+        "Nicht alle sehen diese Entwicklung mit Begeisterung.",
+        "Er steht allen offen, unabhängig von Einkommen oder Herkunft."
+       ],
+       "answer": 3,
+       "explain": "\"Er\" refers to the \"Raum\" just defined. The following examples, no obligation to order and people of different means at one table, illustrate this openness."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke [4]?",
+       "options": [
+        "Für diese Art von Hilfe sind Bibliothekarinnen und Bibliothekare jedoch nicht ausgebildet.",
+        "Nicht alle sehen diese Entwicklung mit Begeisterung.",
+        "Das Angebot wird von allen Seiten einhellig begrüßt.",
+        "Hinter diesem scheinbaren Widerspruch steht ein Wandel der Nutzung."
+       ],
+       "answer": 1,
+       "explain": "Complaints from regular users and arguments among staff follow, so the sentence must announce criticism. \"Einhellig begrüßt\" would be contradicted."
+      },
+      {
+       "prompt": "Welcher Satz passt in Lücke [5]?",
+       "options": [
+        "Er steht allen offen, unabhängig von Einkommen oder Herkunft.",
+        "Nach der Schließung vieler Häuser ist dieser Trend allerdings beendet.",
+        "Für diese Art von Hilfe sind Bibliothekarinnen und Bibliothekare jedoch nicht ausgebildet.",
+        "Die Digitalisierung werde sie überflüssig machen, hieß es damals."
+       ],
+       "answer": 2,
+       "explain": "People in acute need require help librarians are not trained for. Hiring social workers and the closing \"ohne Schulung\" respond to exactly that."
+      }
+     ]
+    },
+    {
+     "title": "Teil 3: Meinungen zuordnen",
+     "instructions": "Vier Personen äußern sich zu ausgelosten Bürgerräten. Welche Person vertritt welche Ansicht? Eine Person kann mehrmals gewählt werden.",
+     "text": "## Bürgerräte: Mehr Demokratie durch das Los?\n\n**Hanna Lorenz, Politikwissenschaftlerin:** Ausgeloste Bürgerräte bringen Menschen zusammen, die sich sonst nie begegnen würden. Aus unseren Begleitstudien weiß ich, dass Teilnehmende am Ende häufig anders urteilen als zu Beginn, weil sie Zeit haben, sich zu informieren und einander zuzuhören. Das leistet keine Talkshow und auch keine Umfrage. Allerdings steht und fällt das Verfahren mit der Moderation und der Auswahl der Sachverständigen: Wer die bestimmt, lenkt leicht auch das Ergebnis.\n\n**Markus Feld, Landtagsabgeordneter:** Ich höre mir Empfehlungen gerne an, doch entscheiden müssen am Ende die Gewählten. Wer im Parlament abstimmt, muss sich vor seinen Wählern verantworten und kann abgewählt werden. Ein ausgelostes Gremium haftet für nichts. Und wenn man solche Räte aufwertet, besteht die Gefahr, dass meine Kolleginnen und Kollegen unangenehme Entscheidungen einfach nach außen verlagern.\n\n**Selin Aydın, Teilnehmerin eines Bürgerrats zur Ernährung:** Ich bekam den Brief und hätte ihn fast weggeworfen. Politik war für mich immer etwas für andere. Nach sechs Wochenenden sehe ich das anders: Ich verstehe jetzt, warum Kompromisse so zäh sind. Enttäuscht hat mich nur, was danach passiert ist. Unsere Vorschläge wurden höflich entgegengenommen, und seither habe ich nichts mehr davon gehört. So verspielt man Vertrauen, statt es aufzubauen.\n\n**Georg Reiter, Verfassungsrechtler:** Solange Bürgerräte nur beraten, habe ich keine Einwände. Mehr dürfen sie aber nicht sein, denn das Grundgesetz kennt Wahlen und Abstimmungen, jedoch kein Losverfahren. Hinzu kommt ein praktisches Problem: Weil die Teilnahme freiwillig ist, sagen gerade Menschen mit wenig Zeit oder geringem politischem Selbstvertrauen oft ab. Das Los allein garantiert also noch keinen Querschnitt der Bevölkerung.",
+     "questions": [
+      {
+       "prompt": "Wer schildert, wie sich die eigene Einstellung zur Politik gewandelt hat?",
+       "options": ["Hanna Lorenz", "Selin Aydın", "Georg Reiter", "Markus Feld"],
+       "answer": 1,
+       "explain": "Selin Aydın says politics was always something for others, and after six weekends she sees it differently."
+      },
+      {
+       "prompt": "Wer befürchtet, dass Politiker sich mithilfe solcher Gremien vor schwierigen Entscheidungen drücken?",
+       "options": ["Georg Reiter", "Hanna Lorenz", "Markus Feld", "Selin Aydın"],
+       "answer": 2,
+       "explain": "Markus Feld warns that colleagues could simply shift unpleasant decisions outward (\"nach außen verlagern\")."
+      },
+      {
+       "prompt": "Wer bezweifelt, dass Auslosung allein zu einer repräsentativen Zusammensetzung führt?",
+       "options": ["Georg Reiter", "Markus Feld", "Selin Aydın", "Hanna Lorenz"],
+       "answer": 0,
+       "explain": "Georg Reiter notes that people with little time or confidence often decline, so the lot alone does not guarantee a cross-section."
+      },
+      {
+       "prompt": "Wer sieht die Gefahr, dass die Gestaltung des Verfahrens das Ergebnis beeinflusst?",
+       "options": ["Selin Aydın", "Georg Reiter", "Markus Feld", "Hanna Lorenz"],
+       "answer": 3,
+       "explain": "Hanna Lorenz says whoever chooses moderation and experts easily steers the outcome."
+      },
+      {
+       "prompt": "Wer beklagt, dass die Ergebnisse eines Bürgerrats anschließend folgenlos geblieben sind?",
+       "options": ["Markus Feld", "Selin Aydın", "Hanna Lorenz", "Georg Reiter"],
+       "answer": 1,
+       "explain": "Selin Aydın's proposals were politely received and she has heard nothing since, which she says squanders trust."
+      },
+      {
+       "prompt": "Wer sagt, dass sich Urteile durch gründliche Information und gemeinsamen Austausch verändern können?",
+       "options": ["Hanna Lorenz", "Georg Reiter", "Markus Feld", "Selin Aydın"],
+       "answer": 0,
+       "explain": "Hanna Lorenz cites accompanying studies: participants often judge differently at the end, because they have time to inform themselves and listen."
+      }
+     ]
+    },
+    {
+     "title": "Teil 4: Essay",
+     "instructions": "Lesen Sie den Essay. Entscheiden Sie, ob die Aussagen dem Text nach richtig oder falsch sind. Achten Sie auch auf das, was zwischen den Zeilen steht.",
+     "text": "## Vom Verschwinden des Wartens\n\nFrüher gehörte das Warten zu den Dingen, die man weder planen noch abkürzen konnte. Man wartete auf den Bus, auf einen Brief, auf die entwickelten Urlaubsfotos. Dabei tat man nichts Bestimmtes. Man sah aus dem Fenster, ärgerte sich ein wenig und hing Gedanken nach, die niemand bestellt hatte.\n\nHeute ist solche Zeit selten geworden, nicht weil wir weniger warten, sondern weil wir es nicht mehr bemerken. Die Straßenbahn ist um keine Minute pünktlicher geworden, doch die sieben Minuten bis zur nächsten Bahn sind mit Nachrichten, Kurzvideos und Spielen gefüllt, ehe sie überhaupt als Leerlauf empfunden werden können. Der Zeitgewinn, den die Geräte versprechen, ist also vor allem ein Gewinn an Beschäftigung.\n\nEs wäre bequem, daraus eine Klage über die Jugend zu machen. Wer sich an der Haltestelle umsieht, stellt allerdings fest, dass die Sechzigjährigen mindestens ebenso eifrig wischen wie die Sechzehnjährigen. Auch verklären sollte man die vergangenen Zustände nicht. Wer stundenlang in einem Amtsflur saß oder wochenlang auf den Befund eines Arztes hoffte, empfand das kaum als Quelle der Kreativität. Warten war immer auch ein Ausdruck von Macht: Warten muss stets der, der etwas will, auf jemanden, der darüber verfügt.\n\nWas also ginge verloren? Psychologische Untersuchungen legen nahe, dass das Gehirn in Phasen ohne äußeren Reiz keineswegs untätig ist. Es sortiert dann Erlebtes, stellt Verbindungen her, entwirft Pläne. Der Einfall unter der Dusche ist kein Zufall. Daraus freilich ein Programm zu machen, wäre seinerseits typisch für unsere Zeit: Schon werben Ratgeber für „produktive Langeweile“, als müsse auch das Nichtstun noch einen Ertrag abwerfen. Genau das aber hebt auf, worum es ginge. Wer aus dem Fenster schaut, um danach bessere Ideen zu haben, schaut nicht mehr aus dem Fenster.",
+     "questions": [
+      {
+       "prompt": "Dem Text zufolge warten Menschen heute tatsächlich weniger als früher.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "The text says the opposite: such time is rare \"nicht weil wir weniger warten, sondern weil wir es nicht mehr bemerken\"."
+      },
+      {
+       "prompt": "Das beschriebene Verhalten an der Haltestelle betrifft vor allem Jugendliche.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "Sixty-year-olds swipe at least as eagerly as sixteen-year-olds, so blaming youth is rejected as too convenient."
+      },
+      {
+       "prompt": "Das Warten von früher wird im Text nicht nur positiv dargestellt.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "The text warns against romanticising the past: hours in an office corridor or weeks awaiting a diagnosis were hardly a source of creativity."
+      },
+      {
+       "prompt": "Der Text deutet an, dass Warten mit ungleich verteilter Macht zusammenhängt.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "Waiting is called an expression of power: the one who wants something waits for the one who controls it."
+      },
+      {
+       "prompt": "Laut den erwähnten Untersuchungen arbeitet das Gehirn auch in reizarmen Phasen.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "The brain is \"keineswegs untätig\" without external stimuli: it sorts experiences, makes connections and drafts plans."
+      },
+      {
+       "prompt": "Der Text empfiehlt, Nichtstun gezielt zur Steigerung der Kreativität einzusetzen.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "The final lines reject this: looking out of the window in order to have better ideas is no longer looking out of the window."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1-hoeren-1",
+   "part": "hoeren",
+   "title": "Hören 1: Forschung und Alltag",
+   "minutes": 40,
+   "tasks": [
+    {
+     "title": "Teil 1: Radiointerview",
+     "instructions": "Sie hören ein Radiointerview mit einer Restauratorin. Entscheiden Sie, ob die Aussagen richtig oder falsch sind. Lesen Sie zuerst die Aussagen.",
+     "lines": [
+      {"who": "Moderatorin", "de": "Frau Hartmann, Sie leiten die Restaurierungswerkstatt eines Stadtarchivs. Viele stellen sich darunter Menschen vor, die mit feinem Pinsel alten Urkunden zu neuem Glanz verhelfen. Stimmt dieses Bild?"},
+      {"who": "Frau Hartmann", "de": "Ehrlich gesagt nur zum kleinen Teil. Glanz ist gar nicht unser Ziel. Wir wollen, dass ein Dokument erhalten bleibt und benutzt werden kann, und zwar mit allen Spuren seiner Geschichte. Wenn jemand im siebzehnten Jahrhundert einen Fleck hinterlassen hat, dann gehört der dazu. Den entferne ich nicht, außer er schadet dem Papier."},
+      {"who": "Moderatorin", "de": "Und wo liegt heute die größte Gefahr für Ihre Bestände? Man denkt ja zuerst an Feuer oder Hochwasser."},
+      {"who": "Frau Hartmann", "de": "Die gibt es natürlich, aber der große Schaden kommt schleichend. Ausgerechnet das Papier aus der Zeit von etwa 1850 bis 1980 macht uns am meisten Sorgen. Damals begann man, Papier industriell aus Holzschliff und mit säurehaltigen Stoffen herzustellen. Das zerfällt gewissermaßen von innen. Eine mittelalterliche Urkunde auf Pergament ist dagegen oft in erstaunlich gutem Zustand."},
+      {"who": "Moderatorin", "de": "Das heißt, die jüngeren Akten sind gefährdeter als die ältesten?"},
+      {"who": "Frau Hartmann", "de": "Genau so ist es. Deshalb behandeln wir ganze Aktenbestände in einem Massenverfahren, bei dem die Säure neutralisiert wird. Das ist nicht spektakulär, rettet aber Hunderttausende Blätter."},
+      {"who": "Moderatorin", "de": "Nun könnte man sagen: Warum der Aufwand? Man scannt einfach alles, und das Original kann weg."},
+      {"who": "Frau Hartmann", "de": "Das höre ich oft, gerade von Menschen, die die Kosten im Blick haben. Wir digitalisieren ja auch, das schont die Originale, weil sie seltener in die Hand genommen werden. Aber es ersetzt sie nicht. Ein Scan zeigt mir nicht, welches Papier verwendet wurde oder ob ein Blatt nachträglich eingefügt wurde. Außerdem sind digitale Daten keineswegs so dauerhaft, wie man meint. Dateiformate veralten, Speichermedien auch, und das ständige Umkopieren kostet auf Dauer viel Geld."},
+      {"who": "Moderatorin", "de": "Und wie steht es um den Nachwuchs in Ihrem Beruf?"},
+      {"who": "Frau Hartmann", "de": "Interesse gibt es, die Studienplätze sind begehrt. Danach wird es aber schwierig. Viele Stellen sind befristet, und die Archive haben wenig Geld. Das ist schade, denn das Fach verlangt eine seltene Verbindung aus chemischem Wissen, Geschichtskenntnissen und ruhigen Händen."}
+     ],
+     "questions": [
+      {
+       "prompt": "Flecken auf alten Dokumenten werden in Frau Hartmanns Werkstatt in der Regel entfernt.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "A stain from the seventeenth century \"gehört dazu\": she removes it only if it damages the paper."
+      },
+      {
+       "prompt": "Langsame, kaum sichtbare Schäden sind für Frau Hartmann das größere Problem als Katastrophen.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "Asked about fire and flood, she says those exist, \"aber der große Schaden kommt schleichend\"."
+      },
+      {
+       "prompt": "Mittelalterliche Urkunden sind stärker gefährdet als Akten aus dem zwanzigsten Jahrhundert.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "Paper from about 1850 to 1980 worries her most, while medieval parchment is often in surprisingly good condition. She confirms younger files are more at risk."
+      },
+      {
+       "prompt": "Die Digitalisierung trägt dazu bei, die Originale zu schützen.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "She says digitising spares the originals (\"das schont die Originale\") because they are handled less often."
+      },
+      {
+       "prompt": "Frau Hartmann hält digitale Speicherung auf lange Sicht für die günstigere Lösung.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "She says formats and storage media age, and constant recopying costs a lot of money in the long run."
+      },
+      {
+       "prompt": "Trotz des großen Interesses am Studium sind die Berufsaussichten unsicher.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "Study places are in demand, but many jobs are fixed-term and archives have little money."
+      }
+     ]
+    },
+    {
+     "title": "Teil 2: Expertendiskussion",
+     "instructions": "Sie hören eine Diskussion über autofreie Innenstädte. Wählen Sie bei jeder Aufgabe die richtige Lösung. Lesen Sie zuerst die Aufgaben.",
+     "lines": [
+      {"who": "Moderator", "de": "Herzlich willkommen zu unserer Diskussionsrunde. Immer mehr Städte sperren ihre Zentren ganz oder teilweise für Autos. Bei uns sind die Verkehrsplanerin Ines Krüger und Thomas Sander vom Handelsverband. Frau Krüger, was spricht aus Ihrer Sicht für solche Maßnahmen?"},
+      {"who": "Frau Krüger", "de": "Zunächst die schlichte Rechnung: Ein parkendes Auto belegt rund zwölf Quadratmeter und steht im Durchschnitt fast den ganzen Tag still. In einer engen Innenstadt ist das eine enorme Verschwendung. Werden diese Flächen frei, gewinnt man Platz für Bäume, für Außengastronomie, für Kinder. Und was oft vergessen wird: Der Verkehr wandert nicht einfach komplett in die Nachbarstraßen ab. Zum Teil löst er sich auf, weil Menschen andere Wege und Verkehrsmittel wählen."},
+      {"who": "Moderator", "de": "Herr Sander, Ihre Mitglieder sehen das vermutlich anders."},
+      {"who": "Herr Sander", "de": "Nicht so pauschal, wie Sie vielleicht erwarten. Ich kenne kaum einen Händler, der sein Geschäft nicht gern in einer schönen Straße hätte. Was uns stört, ist die Reihenfolge. Häufig wird zuerst gesperrt und erst danach überlegt, wie die Kundschaft aus dem Umland überhaupt noch kommen soll. Wer auf dem Land wohnt und abends keinen Bus hat, fährt dann eben zum Einkaufszentrum auf der grünen Wiese, oder er bestellt im Internet."},
+      {"who": "Frau Krüger", "de": "Das Argument kenne ich, aber es hält der Wirklichkeit oft nicht stand. Befragungen zeigen regelmäßig, dass Geschäftsleute den Anteil der Autofahrer unter ihrer Kundschaft deutlich überschätzen. Wer zu Fuß kommt, kauft vielleicht weniger auf einmal, kommt dafür aber öfter."},
+      {"who": "Herr Sander", "de": "Das mag für Bäckereien und Buchhandlungen stimmen. Dem Möbelhändler hilft der Durchschnitt wenig. Und wie kommt die Ware eigentlich in den Laden? Auch in einer autofreien Zone muss ja jemand liefern."},
+      {"who": "Frau Krüger", "de": "Da gebe ich Herrn Sander recht, das ist bisher vielerorts schlecht gelöst. Lastenräder und feste Lieferzeiten am Morgen sind gute Ansätze, aber sie funktionieren nur, wenn die Kommune sie von Anfang an mitplant und dafür auch Geld in die Hand nimmt."},
+      {"who": "Moderator", "de": "Gibt es denn ein Vorgehen, mit dem sich beide Seiten anfreunden könnten?"},
+      {"who": "Herr Sander", "de": "Ich könnte mit befristeten Versuchen gut leben, wenn vorher festgelegt wird, was gemessen wird, also auch die Umsätze, und wenn am Ende wirklich offen entschieden wird."},
+      {"who": "Frau Krüger", "de": "Einverstanden, mit einer Einschränkung: Ein Versuch von drei Monaten sagt gar nichts. Menschen brauchen Zeit, um ihre Gewohnheiten umzustellen. Unter einem Jahr würde ich nichts beurteilen wollen."}
+     ],
+     "questions": [
+      {
+       "prompt": "Womit begründet Frau Krüger die Sperrungen zuerst?",
+       "options": [
+        "Es gibt in den Innenstädten zu wenige Parkplätze.",
+        "Abgestellte Autos belegen knappe Flächen die meiste Zeit ungenutzt.",
+        "Fahrende Autos stoßen in den engen Straßen besonders viele Schadstoffe aus."
+       ],
+       "answer": 1,
+       "explain": "Her \"schlichte Rechnung\" is about space: a parked car takes twelve square metres and stands idle almost all day. Pollution is not mentioned."
+      },
+      {
+       "prompt": "Was geschieht laut Frau Krüger mit dem Verkehr nach einer Sperrung?",
+       "options": [
+        "Ein Teil verschwindet, weil Menschen ihr Verhalten ändern.",
+        "Er verlagert sich nach kurzer Zeit vollständig in die Nachbarstraßen.",
+        "Er nimmt zunächst zu und geht erst später zurück."
+       ],
+       "answer": 0,
+       "explain": "She says it does not simply move next door: partly it dissolves because people choose other routes and modes."
+      },
+      {
+       "prompt": "Was stört Herrn Sander vor allem?",
+       "options": [
+        "Fußgängerzonen schaden dem Handel grundsätzlich.",
+        "Händler müssen sich an den Kosten der Umgestaltung beteiligen.",
+        "Die Erreichbarkeit wird oft erst nach der Sperrung bedacht."
+       ],
+       "answer": 2,
+       "explain": "He objects to the order: first closing, then asking how customers from the surrounding area can still come. He says traders would like a nice street."
+      },
+      {
+       "prompt": "Was sagt Frau Krüger über die Einschätzung der Geschäftsleute?",
+       "options": [
+        "Sie machen bei Befragungen absichtlich falsche Angaben über ihre Umsätze.",
+        "Sie halten den Anteil der Autokunden für größer, als er ist.",
+        "Sie kennen ihre Kundschaft besser als die Verkehrsplaner."
+       ],
+       "answer": 1,
+       "explain": "Surveys show business owners clearly overestimate the share of drivers among their customers. There is no suggestion of deliberate lying."
+      },
+      {
+       "prompt": "In welchem Punkt stimmt Frau Krüger Herrn Sander zu?",
+       "options": [
+        "Möbelhäuser brauchen in der Innenstadt besondere Ausnahmen.",
+        "Kommunen geben für den Umbau bereits zu viel Geld aus.",
+        "Der Lieferverkehr ist vielerorts unzureichend geregelt."
+       ],
+       "answer": 2,
+       "explain": "\"Da gebe ich Herrn Sander recht, das ist bisher vielerorts schlecht gelöst\" refers to his question about deliveries."
+      },
+      {
+       "prompt": "Unter welcher Voraussetzung würde Herr Sander einen Versuch akzeptieren?",
+       "options": [
+        "Kriterien stehen vorher fest, und das Ergebnis bleibt offen.",
+        "Der Versuch dauert höchstens drei Monate.",
+        "Die Händler entscheiden am Ende ganz allein über die Fortsetzung."
+       ],
+       "answer": 0,
+       "explain": "He wants it fixed beforehand what is measured, including sales, and an open final decision. The three months come from Frau Krüger, who rejects them."
+      },
+      {
+       "prompt": "Welche Einschränkung macht Frau Krüger?",
+       "options": [
+        "Umsätze sollten bei der Bewertung keine Rolle spielen.",
+        "Ein Versuch muss lange genug laufen, damit sich Gewohnheiten ändern können.",
+        "Versuche sollten nur in kleinen Städten stattfinden."
+       ],
+       "answer": 1,
+       "explain": "Three months say nothing because people need time to change habits, so she would judge nothing under a year."
+      }
+     ]
+    },
+    {
+     "title": "Teil 3: Vortrag",
+     "instructions": "Sie hören einen Vortrag über den Placeboeffekt. Wählen Sie bei jeder Aufgabe die richtige Lösung. Lesen Sie zuerst die Aufgaben.",
+     "lines": [
+      {"de": "Guten Tag, meine Damen und Herren. Ich möchte heute über etwas sprechen, das die Medizin lange als lästige Störung behandelt hat: den Placeboeffekt. Wenn ein Patient eine Tablette ohne Wirkstoff einnimmt und es ihm danach besser geht, hieß es früher meist, das sei reine Einbildung. Diese Deutung lässt sich heute so nicht mehr halten."},
+      {"de": "Zunächst aber eine Klarstellung. Nicht alles, was sich nach der Einnahme eines Scheinmedikaments bessert, geht auf das Placebo zurück. Viele Beschwerden schwanken ohnehin oder klingen von allein ab. Wer auf dem Höhepunkt seiner Rückenschmerzen zum Arzt geht, wird sich einige Tage später vermutlich auch ohne jede Behandlung besser fühlen. Ein Teil dessen, was man früher dem Placebo zuschrieb, ist also einfach der natürliche Verlauf."},
+      {"de": "Trotzdem bleibt ein echter Effekt. Bei Schmerzpatienten sieht man in bildgebenden Verfahren, dass nach der Gabe eines Placebos Hirnregionen aktiv werden, die an der Schmerzhemmung beteiligt sind. Wichtig ist allerdings, wo der Effekt auftritt: vor allem bei subjektiv erlebten Beschwerden wie Schmerz, Übelkeit oder Erschöpfung. Einen Tumor lässt ein Placebo nicht schrumpfen, und ein gebrochener Knochen heilt dadurch nicht schneller. Das zu betonen ist mir wichtig."},
+      {"de": "Wovon hängt die Stärke des Effekts ab? Man unterscheidet vor allem zwei Mechanismen. Zum einen die Erwartung: Wer überzeugt ist, dass ihm etwas hilft, spürt eher eine Besserung. Zum anderen die Konditionierung: Wer mehrfach ein wirksames Schmerzmittel bekommen hat, dessen Körper reagiert womöglich auch auf eine äußerlich gleiche Tablette ohne Wirkstoff. Auch die Umstände spielen eine Rolle. Ein höherer Preis und vor allem ein Arzt, der sich Zeit nimmt, verstärken die Wirkung. Es gibt übrigens auch die Kehrseite, den Noceboeffekt: Wer auf dem Beipackzettel eine lange Liste von Nebenwirkungen liest, entwickelt manche davon eher."},
+      {"de": "Das führt zur ethischen Frage: Darf ein Arzt täuschen? Die meisten Fachleute sagen nein, denn das Vertrauen ist zu wertvoll. Interessant sind deshalb Versuche mit sogenannten offenen Placebos. Den Patienten wird ehrlich gesagt, dass die Kapsel keinen Wirkstoff enthält, und erstaunlicherweise berichten manche trotzdem von einer Besserung. Die Ergebnisse stammen bislang aus kleinen Studien, man sollte sie also nicht überbewerten. Für mich folgt daraus jedoch schon jetzt eines: Das Gespräch ist kein Beiwerk zur Therapie, sondern selbst ein Teil von ihr."}
+     ],
+     "questions": [
+      {
+       "prompt": "Warum darf man nicht jede Besserung dem Placebo zuschreiben?",
+       "options": [
+        "Weil Ärzte Besserungen häufig falsch dokumentieren.",
+        "Weil Patienten die Tabletten oft gar nicht einnehmen.",
+        "Weil Beschwerden auch von selbst nachlassen können."
+       ],
+       "answer": 2,
+       "explain": "Many complaints fluctuate or fade on their own, and part of what was credited to the placebo is simply the natural course."
+      },
+      {
+       "prompt": "Welche Grenze des Effekts wird im Vortrag betont?",
+       "options": [
+        "Krankheitsprozesse wie Tumorwachstum werden nicht beeinflusst.",
+        "Der Effekt tritt nur bei Menschen auf, die der Medizin vertrauen.",
+        "Der Effekt lässt schon nach wenigen Tagen wieder nach."
+       ],
+       "answer": 0,
+       "explain": "A placebo does not shrink a tumour or speed up bone healing, and the speaker stresses this explicitly. It works mainly on subjective complaints."
+      },
+      {
+       "prompt": "Was ist hier mit Konditionierung gemeint?",
+       "options": [
+        "Patienten erwarten eine Besserung, weil der Arzt sie ihnen verspricht.",
+        "Der Körper reagiert auf eine Tablette ohne Wirkstoff, weil sie einem früher wirksamen Mittel gleicht.",
+        "Durch regelmäßige Einnahme wird ein Medikament mit der Zeit stärker."
+       ],
+       "answer": 1,
+       "explain": "After repeated real painkillers the body may also react to an identical-looking tablet without an active ingredient. Promised improvement would be expectation, the other mechanism."
+      },
+      {
+       "prompt": "Was kann die Wirkung eines Placebos verstärken?",
+       "options": [
+        "ein ausführlicher Beipackzettel",
+        "ein möglichst niedriger Preis",
+        "ein Arzt, der sich Zeit nimmt"
+       ],
+       "answer": 2,
+       "explain": "A higher price and above all a doctor who takes time strengthen the effect. A long leaflet is linked to the opposite, the nocebo effect."
+      },
+      {
+       "prompt": "Was gilt laut Vortrag für offene Placebos?",
+       "options": [
+        "Manche Patienten berichten von Besserung, doch die Datenlage ist noch schmal.",
+        "Große Studien zeigen, dass sie genauso wirken wie eine Täuschung.",
+        "Sie sind ethisch umstritten, weil die Patienten nicht aufgeklärt werden."
+       ],
+       "answer": 0,
+       "explain": "Some patients report improvement despite being told the truth, but the results come from small studies and should not be overrated."
+      }
+     ]
+    },
+    {
+     "title": "Teil 4: Kurze Stellungnahmen",
+     "instructions": "Sie hören fünf Personen zur Frage, ob es nach der Schule ein verpflichtendes Dienstjahr geben sollte. Wählen Sie für jede Person die Aussage, die ihrer Meinung entspricht.",
+     "lines": [
+      {"who": "Person 1", "de": "Ich bin siebzehn, und ehrlich gesagt ärgert mich, dass darüber immer nur Leute diskutieren, die es selbst nicht mehr betrifft. Es heißt dann, wir Jungen sollten etwas für die Gesellschaft tun. Als hätten wir das in der Pandemie nicht längst getan, als wir monatelang zu Hause saßen, um die Älteren zu schützen. Wenn schon Pflicht, dann bitte auch für Rentner."},
+      {"who": "Person 2", "de": "Ich leite ein Pflegeheim. Wir nehmen seit Jahren Freiwillige, und die meisten sind ein Gewinn. Aber stellen Sie sich mal jemanden vor, der gar nicht hier sein will und nur seine Zeit absitzt. Den muss eine Fachkraft, die ohnehin keine Minute übrig hat, auch noch anleiten und im Auge behalten. Das entlastet uns nicht, im Gegenteil."},
+      {"who": "Person 3", "de": "Mein Zivildienst war eine der wichtigsten Erfahrungen meines Lebens. Ich, aus gutbürgerlichem Haus, plötzlich im Fahrdienst für Menschen mit Behinderung. Freiwillig wäre ich da nie hingegangen, das gebe ich offen zu. Und genau deshalb bin ich für die Pflicht. Man lernt Menschen kennen, um die man sonst einen Bogen gemacht hätte."},
+      {"who": "Person 4", "de": "Wer das fordert, sollte erst einmal ins Grundgesetz schauen. Arbeitszwang ist dort nur in sehr engen Grenzen erlaubt. Für so einen Dienst bräuchte man also eine Verfassungsänderung mit Zweidrittelmehrheit, und die sehe ich beim besten Willen nicht. Das Ganze ist deshalb in gewisser Weise eine Scheindebatte."},
+      {"who": "Person 5", "de": "Mir fehlt in der Diskussion die Rechnung. Ein ganzer Jahrgang, das sind rund siebenhunderttausend Menschen, die ein Jahr später ins Studium oder in den Beruf starten und ein Jahr später Steuern zahlen. Dazu kommen Unterkunft, Betreuung, Verwaltung. Ich sage nicht, dass die Idee falsch ist. Aber wer sie vertritt, sollte offen sagen, was sie kostet."}
+     ],
+     "questions": [
+      {
+       "prompt": "Person 1 meint:",
+       "options": [
+        "Ältere Menschen kümmern sich zu wenig um die Pflege ihrer Angehörigen.",
+        "Eine Pflicht würde einseitig die junge Generation treffen.",
+        "Junge Menschen sollten wie in der Pandemie zu Hause bleiben."
+       ],
+       "answer": 1,
+       "explain": "The speaker resents that young people are told to serve, recalls their sacrifice in the pandemic and demands: \"dann bitte auch für Rentner\"."
+      },
+      {
+       "prompt": "Person 2 meint:",
+       "options": [
+        "Unmotivierte Dienstleistende würden das Fachpersonal zusätzlich belasten.",
+        "Freiwillige haben sich in ihrer Einrichtung nicht bewährt.",
+        "Ein Pflichtdienst könnte den Mangel an Fachkräften beheben."
+       ],
+       "answer": 0,
+       "explain": "Someone just sitting out the time would need guidance from staff with no spare minute. Volunteers are described as mostly a gain."
+      },
+      {
+       "prompt": "Person 3 meint:",
+       "options": [
+        "Der frühere Zivildienst war für junge Leute eine zu große Belastung.",
+        "Nur wer sich freiwillig meldet, macht wertvolle Erfahrungen.",
+        "Ein Pflichtdienst bringt Menschen mit Lebenswelten in Kontakt, die sie sonst meiden würden."
+       ],
+       "answer": 2,
+       "explain": "The speaker would never have gone voluntarily, which is the reason for backing the duty: you meet people you would otherwise have avoided."
+      },
+      {
+       "prompt": "Person 4 meint:",
+       "options": [
+        "Die Verfassung ließe sich für einen solchen Dienst leicht ändern.",
+        "Die Politik sollte endlich ernsthaft über das Thema debattieren.",
+        "Die Einführung dürfte an den hohen rechtlichen Hürden scheitern."
+       ],
+       "answer": 2,
+       "explain": "A two-thirds constitutional amendment would be needed and the speaker does not see it, hence a \"Scheindebatte\"."
+      },
+      {
+       "prompt": "Person 5 meint:",
+       "options": [
+        "Die Kosten eines Pflichtjahres werden in der Debatte zu wenig benannt.",
+        "Ein Pflichtjahr wäre wirtschaftlich von Vorteil.",
+        "Die Idee ist falsch und sollte aufgegeben werden."
+       ],
+       "answer": 0,
+       "explain": "The speaker misses the calculation, lists delayed taxes and running costs, and does not call the idea wrong, but wants its cost stated openly."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1-hoeren-2",
+   "part": "hoeren",
+   "title": "Hören 2: Technik und Teilhabe",
+   "minutes": 40,
+   "tasks": [
+    {
+     "title": "Teil 1: Radiointerview",
+     "instructions": "Sie hören ein Radiointerview mit einer Gebärdensprachdolmetscherin. Entscheiden Sie, ob die Aussagen richtig oder falsch sind. Lesen Sie zuerst die Aussagen.",
+     "lines": [
+      {"who": "Moderator", "de": "Frau Wagner, Sie dolmetschen zwischen Deutsch und Deutscher Gebärdensprache. Wer Sie bei einer Pressekonferenz sieht, denkt vielleicht: Da werden einfach Wörter in Gesten übertragen. Was ist daran falsch?"},
+      {"who": "Frau Wagner", "de": "Fast alles. Die Gebärdensprache ist eine eigene Sprache mit eigener Grammatik, keine Darstellung des Deutschen mit den Händen. Die Reihenfolge ist oft eine ganz andere, und vieles, was im Deutschen ein eigenes Wort braucht, steckt bei uns im Gesicht oder in der Bewegungsrichtung. Eine hochgezogene Augenbraue kann zum Beispiel aus einer Aussage eine Frage machen. Es gibt übrigens auch keine weltweit einheitliche Gebärdensprache, was viele überrascht."},
+      {"who": "Moderator", "de": "Wie wird man denn Dolmetscherin? Sie selbst sind ja hörend."},
+      {"who": "Frau Wagner", "de": "Ja, aber ich bin mit gehörlosen Eltern aufgewachsen, Gebärden waren meine erste Sprache. Das ist allerdings eher die Ausnahme. Die meisten meiner Kolleginnen und Kollegen lernen die Sprache als Erwachsene im Studium. Und auch mir hat meine Herkunft allein nicht genügt. Eine Sprache zu können und dolmetschen zu können, das sind zwei völlig verschiedene Dinge."},
+      {"who": "Moderator", "de": "Was war Ihr schwierigster Einsatz?"},
+      {"who": "Frau Wagner", "de": "Viele erwarten jetzt die Fernsehsendung mit Millionen Zuschauern, aber vor der Kamera ist man gut vorbereitet. Am härtesten sind für mich Arzttermine. Einmal musste ich einer gehörlosen Frau eine schwere Diagnose übermitteln. Der Arzt sprach schnell und in Fachsprache und sah dabei nur mich an, nicht sie. Ich darf in dem Moment nichts beschönigen und nichts hinzufügen. Das fällt manchmal schwer."},
+      {"who": "Moderator", "de": "Seit 2002 ist die Deutsche Gebärdensprache gesetzlich anerkannt. Hat sich die Lage dadurch verbessert?"},
+      {"who": "Frau Wagner", "de": "Durchaus. Bei Behörden und im Gesundheitswesen gibt es heute einen Anspruch auf Dolmetschleistungen, das war ein großer Schritt. Aber auf dem Papier sieht es besser aus als im Alltag. Es gibt zu wenige von uns, oft muss man Wochen im Voraus buchen. Und bei einem Elternabend oder einer Betriebsversammlung ist häufig gar nichts organisiert."},
+      {"who": "Moderator", "de": "Können automatische Systeme, Avatare zum Beispiel, diese Lücke schließen?"},
+      {"who": "Frau Wagner", "de": "Für feste Durchsagen am Bahnhof vielleicht, dagegen habe ich nichts. Aber die Technik hat noch große Mühe mit der Mimik, und die trägt, wie gesagt, einen großen Teil der Grammatik. Außerdem ist die Skepsis in der Gemeinschaft groß, weil viele gehörlose Menschen finden, dass über ihre Köpfe hinweg entschieden wird. Das nehme ich ernst."}
+     ],
+     "questions": [
+      {
+       "prompt": "Beim Gebärden wird der deutsche Satz in der Regel Wort für Wort übertragen.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "She says it is a separate language with its own grammar, and the order is often quite different."
+      },
+      {
+       "prompt": "Der Gesichtsausdruck kann in der Gebärdensprache eine grammatische Funktion haben.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "A raised eyebrow can turn a statement into a question, and later she says facial expression carries much of the grammar."
+      },
+      {
+       "prompt": "Die meisten Dolmetschenden sind wie Frau Wagner mit der Sprache aufgewachsen.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "Her upbringing is \"eher die Ausnahme\": most colleagues learn the language as adults at university."
+      },
+      {
+       "prompt": "Fernsehauftritte sind für Frau Wagner die schwierigsten Einsätze.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 1,
+       "explain": "She rejects this expectation: on camera one is well prepared, and doctor's appointments are the hardest."
+      },
+      {
+       "prompt": "Trotz des Rechtsanspruchs steht im Alltag nicht immer eine Dolmetscherin oder ein Dolmetscher zur Verfügung.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "It looks better on paper than in daily life: there are too few interpreters and bookings are often needed weeks ahead."
+      },
+      {
+       "prompt": "Für eng begrenzte Zwecke hält Frau Wagner automatische Systeme für denkbar.",
+       "options": ["Richtig", "Falsch"],
+       "answer": 0,
+       "explain": "For fixed station announcements \"vielleicht, dagegen habe ich nichts\", though she sees limits with facial expression."
+      }
+     ]
+    },
+    {
+     "title": "Teil 2: Expertendiskussion",
+     "instructions": "Sie hören eine Diskussion über Smartphones in der Schule. Wählen Sie bei jeder Aufgabe die richtige Lösung. Lesen Sie zuerst die Aufgaben.",
+     "lines": [
+      {"who": "Moderatorin", "de": "Immer mehr Schulen verbannen Smartphones aus dem Schulalltag. Herr Nowak, Sie leiten ein Gymnasium, an dem seit einem Jahr ein Verbot gilt. Wie ist Ihre Bilanz?"},
+      {"who": "Herr Nowak", "de": "Überwiegend gut, aber anders, als ich erwartet hatte. Ich dachte, der größte Gewinn liege im Unterricht. Tatsächlich hat sich vor allem die Pause verändert. Auf dem Schulhof wird wieder geredet, Fußball gespielt, auch gestritten. Zu den Noten kann ich dagegen noch nichts sagen. Das wäre nach einem Jahr auch unseriös."},
+      {"who": "Moderatorin", "de": "Frau Ebert, Sie sind Schulpsychologin. Was sagt die Forschung?"},
+      {"who": "Frau Ebert", "de": "Die ist deutlich weniger eindeutig, als die öffentliche Debatte vermuten lässt. Manche Studien finden bessere Leistungen, vor allem bei ohnehin schwächeren Schülerinnen und Schülern, andere finden gar keinen Effekt. Das Problem: Die meisten sind keine Experimente. Die Schulen haben sich selbst für ein Verbot entschieden, und das geht oft mit weiteren Veränderungen einher. Gut belegt finde ich etwas anderes: Schon die bloße Anwesenheit des Geräts lenkt ab. Das Handy muss gar nicht klingeln."},
+      {"who": "Moderatorin", "de": "Lina Kaya, Sie sind Schülersprecherin. Fühlen Sie sich bevormundet?"},
+      {"who": "Lina Kaya", "de": "Ehrlich? Am Anfang ja. Inzwischen finde ich die Pausen auch besser, das muss ich zugeben. Was mich stört, ist, wie das Verbot zustande kam. Wir wurden nicht gefragt. Und wer in der Schule nie mit dem Handy umgehen darf, lernt dort auch nicht, wie man Falschmeldungen erkennt oder sich gegen Mobbing im Netz wehrt. Das findet dann einfach nach Schulschluss statt, und zwar ohne Erwachsene."},
+      {"who": "Herr Nowak", "de": "Das ist ein berechtigter Punkt, den ich nicht wegwischen will. Nur: Medienbildung geht auch an Schulgeräten, die die Lehrkraft gezielt einsetzt, und das machen wir ab der fünften Klasse. Dafür braucht es nicht das private Gerät auf jedem Tisch."},
+      {"who": "Frau Ebert", "de": "Ich würde ergänzen: Die Schule allein kann das Problem nicht lösen. Viele Jugendliche, die mir in der Beratung begegnen, sind nachts online. Wenn sie morgens übermüdet zur Schule kommen, nützt es wenig, dass das Gerät im Schließfach liegt. Da sind die Eltern gefragt."},
+      {"who": "Moderatorin", "de": "Würden Sie also ein einheitliches Verbot für alle Schulen empfehlen?"},
+      {"who": "Frau Ebert", "de": "Nein. Ich halte mehr davon, wenn jede Schule eine Regel gemeinsam mit Eltern und Schülerschaft erarbeitet. Regeln, die man mitbestimmt hat, werden eher eingehalten. Auch die Altersstufen muss man unterscheiden: Für eine Zehnjährige gilt anderes als für einen Abiturienten."},
+      {"who": "Lina Kaya", "de": "Genau das wünsche ich mir. Unsere Oberstufe hat jetzt immerhin erreicht, dass Handys in den Freistunden erlaubt sind."}
+     ],
+     "questions": [
+      {
+       "prompt": "Was hat Herrn Nowak an den Folgen des Verbots überrascht?",
+       "options": [
+        "Die Noten sind schon nach einem Jahr gestiegen.",
+        "Die Veränderung zeigt sich vor allem in den Pausen.",
+        "Die Schüler streiten sich auf dem Schulhof nicht mehr."
+       ],
+       "answer": 1,
+       "explain": "He expected the main gain in lessons, but above all the break changed. On grades he refuses to comment, and he says students argue again."
+      },
+      {
+       "prompt": "Wie beurteilt Frau Ebert die Studienlage?",
+       "options": [
+        "Die Ergebnisse sind widersprüchlich und methodisch begrenzt.",
+        "Verbote verbessern nachweislich die Leistungen aller Schüler.",
+        "Zu diesem Thema gibt es bislang noch keine Untersuchungen."
+       ],
+       "answer": 0,
+       "explain": "Some studies find gains, others none, and most are not experiments, so the picture is less clear than the public debate suggests."
+      },
+      {
+       "prompt": "Was hält Frau Ebert für gut belegt?",
+       "options": [
+        "Vor allem Klingeltöne stören die Konzentration.",
+        "Schwächere Schülerinnen und Schüler leiden unter Verboten am meisten.",
+        "Schon das bloße Vorhandensein des Geräts wirkt ablenkend."
+       ],
+       "answer": 2,
+       "explain": "\"Schon die bloße Anwesenheit des Geräts lenkt ab. Das Handy muss gar nicht klingeln.\""
+      },
+      {
+       "prompt": "Was kritisiert Lina Kaya am Verbot?",
+       "options": [
+        "Die Pausen sind dadurch langweiliger geworden.",
+        "Die Schülerschaft wurde bei der Einführung nicht einbezogen.",
+        "Die Lehrkräfte halten sich im Schulalltag selbst nicht an die neue Regel."
+       ],
+       "answer": 1,
+       "explain": "\"Wir wurden nicht gefragt.\" She admits the breaks have actually improved, and teachers' behaviour never comes up."
+      },
+      {
+       "prompt": "Wie reagiert Herr Nowak auf Lina Kayas Einwand zur Medienbildung?",
+       "options": [
+        "Er weist ihn als unberechtigt zurück.",
+        "Er schlägt vor, die Medienbildung ganz den Eltern zu überlassen.",
+        "Er erkennt ihn an, hält aber Schulgeräte für ausreichend."
+       ],
+       "answer": 2,
+       "explain": "He calls it \"ein berechtigter Punkt\", then says media education works on school devices used by the teacher."
+      },
+      {
+       "prompt": "Warum sieht Frau Ebert auch die Eltern in der Verantwortung?",
+       "options": [
+        "Weil die nächtliche Handynutzung außerhalb der Schule stattfindet.",
+        "Weil Eltern die Schließfächer bezahlen müssen.",
+        "Weil Eltern das Verbot an den Schulen beschlossen haben."
+       ],
+       "answer": 0,
+       "explain": "Teenagers online at night arrive overtired, so a phone in a locker helps little: \"Da sind die Eltern gefragt.\""
+      },
+      {
+       "prompt": "Was empfiehlt Frau Ebert?",
+       "options": [
+        "ein bundesweit einheitliches Verbot",
+        "Regeln, die jede Schule gemeinsam mit den Betroffenen entwickelt",
+        "den völligen Verzicht auf Regeln ab der Oberstufe"
+       ],
+       "answer": 1,
+       "explain": "She says no to a uniform ban and prefers each school working out a rule with parents and students, as co-decided rules are followed more."
+      }
+     ]
+    },
+    {
+     "title": "Teil 3: Vortrag",
+     "instructions": "Sie hören einen Vortrag über die Geschichte der Uhrzeit. Wählen Sie bei jeder Aufgabe die richtige Lösung. Lesen Sie zuerst die Aufgaben.",
+     "lines": [
+      {"de": "Meine Damen und Herren, wenn Sie heute auf Ihr Telefon schauen, sehen Sie dieselbe Uhrzeit wie Ihre Bekannten in Hamburg oder München. Das erscheint uns selbstverständlich. Historisch gesehen ist es das nicht. Bis weit ins neunzehnte Jahrhundert hatte jede Stadt ihre eigene Zeit, und kaum jemand empfand das als Problem."},
+      {"de": "Die Zeit richtete sich damals nach dem Stand der Sonne. Zwölf Uhr war, wenn die Sonne am höchsten stand, und das geschieht im Westen eben später als im Osten. Zwischen den äußersten Enden des Deutschen Reiches betrug der Unterschied rund eine Stunde. Für einen Bauern oder Handwerker, der seinen Ort selten verließ, war das völlig belanglos. Selbst mit der Postkutsche fiel es kaum auf, denn man reiste so langsam, dass sich die Abweichung über viele Tage verteilte."},
+      {"de": "Das änderte sich mit der Eisenbahn. Plötzlich mussten Fahrpläne auf wenige Minuten genau abgestimmt werden. Die Bahngesellschaften führten dafür zunächst ihre eigene Zeit ein, meist die Ortszeit ihres Hauptsitzes. In größeren Bahnhöfen hingen deshalb mehrere Uhren nebeneinander, und Reisende mussten ausrechnen, wann ihr Anschlusszug wirklich abfuhr."},
+      {"de": "In Deutschland drängte vor allem das Militär auf eine Vereinheitlichung. Feldmarschall Moltke, dem es um den schnellen Transport von Truppen ging, setzte sich 1891 im Reichstag dafür ein. Zwei Jahre später wurde dann per Gesetz die mitteleuropäische Zeit eingeführt. Es wäre aber falsch zu glauben, dass damit alle zufrieden waren. Manche misstrauten der neuen Zeit als einer fremden Zeit, die den Bahnen und der Hauptstadt diente, nicht den Menschen vor Ort. Die Sonne, so sagten sie, lasse sich nicht per Gesetz vorschreiben."},
+      {"de": "Was lehrt uns das? Erstens, dass eine scheinbar natürliche Größe wie die Uhrzeit auf einer gesellschaftlichen Vereinbarung beruht. Zweitens, dass solche Standards selten entstehen, weil alle sie wollen. Sie entstehen, weil eine Technik oder eine mächtige Institution sie braucht. Und drittens: Erst wo die Minuten überall gleich sind, kann man überall zu spät kommen. Wer heute über mangelnde Pünktlichkeit klagt, klagt also über etwas, das in dieser Form eine vergleichsweise junge Erfindung ist."}
+     ],
+     "questions": [
+      {
+       "prompt": "Warum waren die unterschiedlichen Ortszeiten lange kein Problem?",
+       "options": [
+        "Weil die Unterschiede zwischen den einzelnen Orten nur wenige Sekunden betrugen.",
+        "Weil die meisten Menschen selten verreisten und Reisen sehr langsam waren.",
+        "Weil Uhren damals ohnehin ungenau gingen."
+       ],
+       "answer": 1,
+       "explain": "Farmers and craftsmen seldom left their town, and stagecoach travel was so slow that the gap spread over many days. The gap itself reached about an hour."
+      },
+      {
+       "prompt": "Welche Folge hatten die eigenen Zeiten der Bahngesellschaften?",
+       "options": [
+        "Reisende mussten umrechnen, um ihre Anschlusszüge zu erreichen.",
+        "Die meisten Bahnhöfe verzichteten zunächst ganz auf öffentliche Uhren.",
+        "Züge fuhren nur noch zu bestimmten Tageszeiten."
+       ],
+       "answer": 0,
+       "explain": "Several clocks hung side by side in larger stations, and travellers had to work out when their connection really left."
+      },
+      {
+       "prompt": "Wer setzte sich in Deutschland besonders für die einheitliche Zeit ein?",
+       "options": [
+        "die Handwerkerverbände",
+        "die Kirchen",
+        "das Militär"
+       ],
+       "answer": 2,
+       "explain": "\"Vor allem das Militär\" pushed for it. Moltke spoke up in the Reichstag in 1891 with fast troop transport in mind."
+      },
+      {
+       "prompt": "Warum lehnten manche Menschen die neue Zeit ab?",
+       "options": [
+        "Sie fürchteten höhere Fahrpreise bei der Bahn.",
+        "Sie empfanden sie als eine von außen auferlegte Zeit.",
+        "Sie hielten die neue Zeit für technisch zu ungenau und unzuverlässig."
+       ],
+       "answer": 1,
+       "explain": "They distrusted it as a foreign time serving the railways and the capital rather than locals, saying the sun cannot be prescribed by law."
+      },
+      {
+       "prompt": "Welche Schlussfolgerung zieht der Vortrag?",
+       "options": [
+        "Standards setzen sich durch, weil die Mehrheit sie sich wünscht.",
+        "Früher legten die Menschen mehr Wert auf Pünktlichkeit als heute.",
+        "Die Uhrzeit beruht auf einer gesellschaftlichen Vereinbarung."
+       ],
+       "answer": 2,
+       "explain": "The first lesson is that clock time rests on \"einer gesellschaftlichen Vereinbarung\". The second contradicts the majority option, and punctuality is called a young invention."
+      }
+     ]
+    },
+    {
+     "title": "Teil 4: Kurze Stellungnahmen",
+     "instructions": "Sie hören fünf Personen zur Frage, ob das Bargeld abgeschafft werden sollte. Wählen Sie für jede Person die Aussage, die ihrer Meinung entspricht.",
+     "lines": [
+      {"who": "Person 1", "de": "An meinem Gemüsestand zahle ich für jede Kartenzahlung eine Gebühr. Wenn es nur um ein Bund Radieschen für einen Euro fünfzig geht, bleibt da kaum etwas übrig. Deswegen steht bei mir: Karte erst ab zehn Euro. Bargeld ist zwar auch nicht gratis, es muss ja gezählt und zur Bank gebracht werden, aber das habe ich im Griff."},
+      {"who": "Person 2", "de": "Mich stört gar nicht die Karte als solche. Aber jede Kartenzahlung hinterlässt eine Spur. Was ich wann und wo gekauft habe, ist für sich genommen harmlos, zusammen ergibt es jedoch ein erstaunlich genaues Bild von meinem Leben. Bargeld ist die letzte Zahlungsform, die niemandem Rechenschaft schuldet, und die sollten wir nicht leichtfertig aufgeben."},
+      {"who": "Person 3", "de": "Viele meiner Klientinnen und Klienten in der Sozialberatung teilen ihr Geld in Umschläge ein. Das hier ist für die Miete, das für Lebensmittel. Wer wenig hat, muss sehen, wie der Stapel kleiner wird. Am Bildschirm verliert man diesen Überblick viel schneller, und manche haben nicht einmal ein Konto. Für diese Menschen wäre eine Abschaffung eine Katastrophe."},
+      {"who": "Person 4", "de": "Ich habe seit zwei Jahren kein Bargeld mehr dabei und vermisse nichts. Trotzdem wäre ich dagegen, es abzuschaffen. Letztes Jahr hatten wir im Viertel einen Stromausfall, da ging einen halben Tag gar nichts mehr, keine Kasse, kein Automat. Wer da nicht ein paar Scheine in der Schublade hatte, konnte nichts kaufen."},
+      {"who": "Person 5", "de": "Die Befürworter der Abschaffung führen gern den Kampf gegen Geldwäsche und organisierte Kriminalität an. Das klingt überzeugend. Nur werden große kriminelle Summen längst über Scheinfirmen und digitale Wege bewegt. Treffen würde ein Bargeldverbot eher den Handwerker, der am Wochenende ohne Rechnung tapeziert. Den Nutzen würde ich also nicht überschätzen."}
+     ],
+     "questions": [
+      {
+       "prompt": "Person 1 meint:",
+       "options": [
+        "Bargeld verursacht bei ihr keinerlei Aufwand.",
+        "Sie möchte Kartenzahlung ganz abschaffen.",
+        "Bei kleinen Beträgen lohnt sich die Kartenzahlung für sie kaum."
+       ],
+       "answer": 2,
+       "explain": "The fee leaves hardly anything on a 1.50 euro sale, so cards start at ten euros. Cash is \"auch nicht gratis\", and she still accepts cards."
+      },
+      {
+       "prompt": "Person 2 meint:",
+       "options": [
+        "Kartenzahlungen sind besonders leicht zu fälschen.",
+        "Die Summe der Zahlungsdaten gefährdet die Privatsphäre.",
+        "Schon ein einzelner Einkauf verrät sehr viel über einen Menschen."
+       ],
+       "answer": 1,
+       "explain": "A single purchase is \"für sich genommen harmlos\", but together they give a remarkably precise picture of a person's life."
+      },
+      {
+       "prompt": "Person 3 meint:",
+       "options": [
+        "Bargeld hilft Menschen mit wenig Geld, den Überblick zu behalten.",
+        "Ihre Klienten sollten lernen, ihr Geld digital zu verwalten.",
+        "Geld in Umschlägen aufzubewahren ist zu unsicher."
+       ],
+       "answer": 0,
+       "explain": "People with little money must see the pile shrink, and on a screen this overview is lost much faster."
+      },
+      {
+       "prompt": "Person 4 meint:",
+       "options": [
+        "Wer Karten nutzt, sollte trotzdem überwiegend bar zahlen.",
+        "Bargeld ist überflüssig, weil sie es selbst nicht mehr benötigt.",
+        "Auch wer selbst nur mit Karte zahlt, braucht Bargeld als Reserve bei Störungen."
+       ],
+       "answer": 2,
+       "explain": "The speaker carries no cash yet opposes abolition: during a blackout tills and cash machines failed, and only those with notes at home could buy anything."
+      },
+      {
+       "prompt": "Person 5 meint:",
+       "options": [
+        "Der Nutzen eines Bargeldverbots gegen schwere Kriminalität wird überschätzt.",
+        "Ein Bargeldverbot würde die Geldwäsche weitgehend beenden.",
+        "Schwarzarbeit ist ein größeres Problem als Geldwäsche."
+       ],
+       "answer": 0,
+       "explain": "Large criminal sums already move through shell firms and digital routes, so a ban would mainly hit small undeclared work, and its use should not be overrated."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1-sprachbausteine-1",
+   "part": "sprachbausteine",
+   "title": "Sprachbausteine (telc): Stadt und Wissenschaft",
+   "minutes": 35,
+   "tasks": [
+    {
+     "title": "Teil 1: Ein Sachtext",
+     "instructions": "Lesen Sie den Text. Welches Wort passt in die Lücke? Wählen Sie a, b oder c.",
+     "text": "## Wenn Städte Hitze speichern\n\nDass Städte im Sommer deutlich wärmer sind als ihr Umland, ist seit Langem bekannt. Neu ist hingegen das Ausmaß, (1) sich dieser Effekt in den vergangenen Jahrzehnten verstärkt hat. Einer aktuellen Untersuchung (2) liegen die nächtlichen Temperaturen in dicht bebauten Vierteln mittlerweile bis zu acht Grad über denen der ländlichen Umgebung. Als Hauptursache gilt die Versiegelung der Böden: Asphalt und Beton nehmen tagsüber Wärme auf und geben sie nachts nur langsam wieder ab. (3) Grünflächen fehlen, entfällt zudem die kühlende Wirkung der Verdunstung.\n\nDie Folgen sind keineswegs nur unangenehm, sondern mitunter lebensbedrohlich. Insbesondere ältere Menschen sind Hitzewellen oft schutzlos (4), wenn ihre Wohnungen sich kaum abkühlen. Stadtplaner fordern daher ein Umdenken: Anstatt weiter Flächen zu versiegeln, gelte es, vorhandene Freiräume zu erhalten und Dächer wie Fassaden zu begrünen. Solche Maßnahmen sind allerdings nicht zum Nulltarif zu haben, (5) sie sich langfristig auszahlen dürften. Hinzu kommt, dass sie nur dann Wirkung entfalten, wenn sie nicht isoliert, (6) im Rahmen eines gesamtstädtischen Konzepts umgesetzt werden.",
+     "questions": [
+      {
+       "prompt": "Lücke (1)",
+       "options": [
+        "in dem",
+        "mit dem",
+        "um das"
+       ],
+       "answer": 0,
+       "explain": "*Das Ausmaß, in dem* is the standard phrase for *the extent to which*."
+      },
+      {
+       "prompt": "Lücke (2)",
+       "options": [
+        "zuliebe",
+        "zufolge",
+        "halber"
+       ],
+       "answer": 1,
+       "explain": "*Einer Untersuchung zufolge* (according to a study) takes the dative, placed after the noun. *Zuliebe* means *for the sake of* a person; *halber* takes the genitive."
+      },
+      {
+       "prompt": "Lücke (3)",
+       "options": [
+        "Wohin",
+        "Woher",
+        "Wo"
+       ],
+       "answer": 2,
+       "explain": "A place where green spaces are missing: *Wo*, with no movement involved."
+      },
+      {
+       "prompt": "Lücke (4)",
+       "options": [
+        "ausgeliefert",
+        "abgeliefert",
+        "überliefert"
+       ],
+       "answer": 0,
+       "explain": "*Etwas schutzlos ausgeliefert sein* means *to be at the mercy of something*, with the dative."
+      },
+      {
+       "prompt": "Lücke (5)",
+       "options": [
+        "sofern",
+        "zumal",
+        "auch wenn"
+       ],
+       "answer": 2,
+       "explain": "Costly now, yet paying off later: a concession, so *auch wenn*. *Zumal* would add a further reason."
+      },
+      {
+       "prompt": "Lücke (6)",
+       "options": [
+        "sowie",
+        "sondern",
+        "als"
+       ],
+       "answer": 1,
+       "explain": "*Nicht …, sondern …* corrects the negated word: not in isolation but within a plan."
+      }
+     ]
+    },
+    {
+     "title": "Teil 2: Ein Kommentar",
+     "instructions": "Lesen Sie den Text. Welches Wort passt in die Lücke? Wählen Sie a, b oder c.",
+     "text": "## Vertrauen ist keine Selbstverständlichkeit\n\nSelten stand die Wissenschaft so sehr im Mittelpunkt öffentlicher Debatten wie in den vergangenen Jahren. Das hat ihr nicht nur Aufmerksamkeit eingebracht, sondern sie auch heftiger Kritik (7). Wer Forschungsergebnisse vermitteln will, darf die damit verbundenen Unsicherheiten nicht unter den Tisch (8) lassen. Zugleich steht außer (9), dass Zweifel nicht mit Beliebigkeit verwechselt werden dürfen.\n\nGerade in Krisen neigen viele dazu, vorläufige Befunde (10) endgültige Wahrheiten zu betrachten. Forschende sollten daher offen darlegen, worauf sich ihre Aussagen stützen. Ihre Glaubwürdigkeit (11) nämlich nicht dadurch, dass sie Irrtümer einräumen, sondern dadurch, dass sie Fehler vertuschen. Nur so kann die Wissenschaft dem Anspruch (12) werden, der zu Recht an sie gestellt wird.",
+     "questions": [
+      {
+       "prompt": "Lücke (7)",
+       "options": [
+        "aufgesetzt",
+        "ausgesetzt",
+        "ausgestellt"
+       ],
+       "answer": 1,
+       "explain": "*Einer Sache ausgesetzt sein* or *jemanden einer Sache aussetzen* means *to expose to*, with the dative: *heftiger Kritik*."
+      },
+      {
+       "prompt": "Lücke (8)",
+       "options": [
+        "legen",
+        "kehren",
+        "fallen"
+       ],
+       "answer": 2,
+       "explain": "The idiom is *unter den Tisch fallen lassen*, to quietly leave out. *Kehren* belongs to *unter den Teppich kehren*."
+      },
+      {
+       "prompt": "Lücke (9)",
+       "options": [
+        "Frage",
+        "Debatte",
+        "Rede"
+       ],
+       "answer": 0,
+       "explain": "The fixed phrase is *außer Frage stehen*, to be beyond doubt."
+      },
+      {
+       "prompt": "Lücke (10)",
+       "options": [
+        "für",
+        "als",
+        "wie"
+       ],
+       "answer": 1,
+       "explain": "*Betrachten als* (to regard as). *Für* goes with *halten für*."
+      },
+      {
+       "prompt": "Lücke (11)",
+       "options": [
+        "mangelt",
+        "schadet",
+        "leidet"
+       ],
+       "answer": 2,
+       "explain": "Credibility suffers: *Die Glaubwürdigkeit leidet*. *Schaden* would need a dative object and *mangeln* an *an* phrase."
+      },
+      {
+       "prompt": "Lücke (12)",
+       "options": [
+        "gerecht",
+        "gewachsen",
+        "genügend"
+       ],
+       "answer": 0,
+       "explain": "The fixed phrase is *einem Anspruch gerecht werden*. *Gewachsen* goes with *sein*, not *werden*."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1151 @@
+{
+ "id": "b1-02",
+ "level": "B1",
+ "title": "Arbeitswelt",
+ "title_en": "The world of work",
+ "can_do": [
+  "Describe your workplace, your tasks and working conditions",
+  "Understand a simple team meeting: its agenda, its decisions and who does what",
+  "Talk about plans, intentions and obligations at work with zu-infinitives",
+  "Explain purpose, alternatives and omissions with um … zu, statt … zu and ohne … zu",
+  "Ask your manager for something and negotiate a solution",
+  "Write a personal e-mail about a new job"
+ ],
+ "words": [
+  {
+   "de": "der Arbeitsplatz",
+   "en": "workplace; job",
+   "pos": "noun",
+   "ex": "Mein Arbeitsplatz ist direkt am Fenster.",
+   "ex_en": "My workstation is right by the window.",
+   "plural": "die Arbeitsplätze"
+  },
+  {
+   "de": "der Arbeitsvertrag",
+   "en": "employment contract",
+   "pos": "noun",
+   "ex": "Ich habe heute meinen Arbeitsvertrag unterschrieben.",
+   "ex_en": "I signed my employment contract today.",
+   "plural": "die Arbeitsverträge"
+  },
+  {
+   "de": "die Stellenanzeige",
+   "en": "job advertisement",
+   "pos": "noun",
+   "ex": "Ich habe die Stellenanzeige im Internet gesehen.",
+   "ex_en": "I saw the job ad online.",
+   "plural": "die Stellenanzeigen"
+  },
+  {
+   "de": "das Unternehmen",
+   "en": "company, business",
+   "pos": "noun",
+   "ex": "Das Unternehmen hat 500 Mitarbeiter.",
+   "ex_en": "The company has 500 employees.",
+   "plural": "die Unternehmen"
+  },
+  {
+   "de": "der Betrieb",
+   "en": "company, firm; plant",
+   "pos": "noun",
+   "ex": "Er arbeitet in einem kleinen Betrieb in der Nähe von Stuttgart.",
+   "ex_en": "He works for a small firm near Stuttgart.",
+   "plural": "die Betriebe"
+  },
+  {
+   "de": "die Abteilung",
+   "en": "department",
+   "pos": "noun",
+   "ex": "In welcher Abteilung arbeiten Sie?",
+   "ex_en": "Which department do you work in?",
+   "plural": "die Abteilungen"
+  },
+  {
+   "de": "der Arbeitgeber",
+   "en": "employer",
+   "pos": "noun",
+   "ex": "Mein Arbeitgeber bezahlt mir das Deutschlandticket.",
+   "ex_en": "My employer pays for my Deutschlandticket.",
+   "plural": "die Arbeitgeber"
+  },
+  {
+   "de": "der Arbeitnehmer",
+   "en": "employee (male; as a legal/economic term)",
+   "pos": "noun",
+   "ex": "Alle Arbeitnehmer haben ein Recht auf Urlaub.",
+   "ex_en": "All employees have a right to holidays.",
+   "plural": "die Arbeitnehmer"
+  },
+  {
+   "de": "der Mitarbeiter",
+   "en": "employee, member of staff (male)",
+   "pos": "noun",
+   "ex": "Die Firma sucht neue Mitarbeiter.",
+   "ex_en": "The company is looking for new staff.",
+   "plural": "die Mitarbeiter"
+  },
+  {
+   "de": "die Mitarbeiterin",
+   "en": "employee, member of staff (female)",
+   "pos": "noun",
+   "ex": "Unsere neue Mitarbeiterin kommt aus Portugal.",
+   "ex_en": "Our new (female) colleague comes from Portugal.",
+   "plural": "die Mitarbeiterinnen"
+  },
+  {
+   "de": "die Führungskraft",
+   "en": "manager, executive",
+   "pos": "noun",
+   "ex": "Gute Führungskräfte hören ihrem Team zu.",
+   "ex_en": "Good managers listen to their team.",
+   "plural": "die Führungskräfte"
+  },
+  {
+   "de": "die Leitung",
+   "en": "management, leadership; (phone) line",
+   "pos": "noun",
+   "ex": "Sie hat die Leitung für das neue Projekt übernommen.",
+   "ex_en": "She has taken charge of the new project.",
+   "plural": "die Leitungen"
+  },
+  {
+   "de": "leiten",
+   "en": "to lead, to manage, to run",
+   "pos": "verb",
+   "ex": "Frau Keller leitet die Marketingabteilung.",
+   "ex_en": "Ms Keller runs the marketing department.",
+   "forms": "leitet, leitete, hat geleitet"
+  },
+  {
+   "de": "die Besprechung",
+   "en": "meeting",
+   "pos": "noun",
+   "ex": "Die Besprechung beginnt um zehn Uhr.",
+   "ex_en": "The meeting starts at ten o'clock.",
+   "plural": "die Besprechungen"
+  },
+  {
+   "de": "die Tagesordnung",
+   "en": "agenda",
+   "pos": "noun",
+   "ex": "Was steht heute auf der Tagesordnung?",
+   "ex_en": "What's on the agenda today?",
+   "plural": "die Tagesordnungen"
+  },
+  {
+   "de": "Protokoll führen",
+   "en": "to take the minutes",
+   "pos": "phrase",
+   "ex": "Wer führt heute Protokoll?",
+   "ex_en": "Who's taking the minutes today?"
+  },
+  {
+   "de": "teilnehmen an + Dat.",
+   "en": "to take part in, to attend; separable",
+   "pos": "verb",
+   "ex": "Ich kann leider nicht an der Besprechung teilnehmen.",
+   "ex_en": "Unfortunately I can't attend the meeting.",
+   "forms": "nimmt teil, nahm teil, hat teilgenommen"
+  },
+  {
+   "de": "eine Präsentation halten",
+   "en": "to give a presentation",
+   "pos": "phrase",
+   "ex": "Morgen muss ich eine Präsentation vor dem ganzen Team halten.",
+   "ex_en": "Tomorrow I have to give a presentation to the whole team."
+  },
+  {
+   "de": "die Schicht",
+   "en": "shift (at work)",
+   "pos": "noun",
+   "ex": "Meine Schicht beginnt um sechs Uhr.",
+   "ex_en": "My shift starts at six o'clock.",
+   "plural": "die Schichten"
+  },
+  {
+   "de": "einen Vorschlag machen",
+   "en": "to make a suggestion",
+   "pos": "phrase",
+   "ex": "Darf ich einen Vorschlag machen?",
+   "ex_en": "May I make a suggestion?"
+  },
+  {
+   "de": "vorschlagen",
+   "en": "to suggest, to propose; separable",
+   "pos": "verb",
+   "ex": "Ich schlage vor, das Meeting zu verschieben.",
+   "ex_en": "I suggest postponing the meeting.",
+   "forms": "schlägt vor, schlug vor, hat vorgeschlagen"
+  },
+  {
+   "de": "beschließen",
+   "en": "to decide, to resolve",
+   "pos": "verb",
+   "ex": "Wir haben beschlossen, ein neues Büro zu eröffnen.",
+   "ex_en": "We have decided to open a new office.",
+   "forms": "beschließt, beschloss, hat beschlossen"
+  },
+  {
+   "de": "vorhaben",
+   "en": "to plan, to intend; separable",
+   "pos": "verb",
+   "ex": "Was hast du nach der Arbeit vor?",
+   "ex_en": "What are you planning to do after work?",
+   "forms": "hat vor, hatte vor, hat vorgehabt"
+  },
+  {
+   "de": "versuchen",
+   "en": "to try",
+   "pos": "verb",
+   "ex": "Ich versuche, pünktlich zu sein.",
+   "ex_en": "I try to be on time.",
+   "forms": "versucht, versuchte, hat versucht"
+  },
+  {
+   "de": "die Tätigkeit",
+   "en": "activity, job, occupation",
+   "pos": "noun",
+   "ex": "Diese Tätigkeit macht mir viel Spaß.",
+   "ex_en": "I really enjoy this work.",
+   "plural": "die Tätigkeiten"
+  },
+  {
+   "de": "zuständig für + Akk.",
+   "en": "responsible for, in charge of",
+   "pos": "adj",
+   "ex": "Herr Yilmaz ist für die Rechnungen zuständig.",
+   "ex_en": "Mr Yilmaz is in charge of the invoices."
+  },
+  {
+   "de": "Verantwortung übernehmen",
+   "en": "to take on / take responsibility",
+   "pos": "phrase",
+   "ex": "In meiner neuen Position muss ich mehr Verantwortung übernehmen.",
+   "ex_en": "In my new position I have to take on more responsibility."
+  },
+  {
+   "de": "erledigen",
+   "en": "to deal with, to get done",
+   "pos": "verb",
+   "ex": "Ich muss heute noch drei E-Mails erledigen.",
+   "ex_en": "I still have to deal with three e-mails today.",
+   "forms": "erledigt, erledigte, hat erledigt"
+  },
+  {
+   "de": "die Dienstreise",
+   "en": "business trip",
+   "pos": "noun",
+   "ex": "Mein Chef ist diese Woche auf Dienstreise.",
+   "ex_en": "My boss is on a business trip this week.",
+   "plural": "die Dienstreisen"
+  },
+  {
+   "de": "Karriere machen",
+   "en": "to make a career, to get ahead",
+   "pos": "phrase",
+   "ex": "Sie will in einer großen Firma Karriere machen.",
+   "ex_en": "She wants to build a career in a big company."
+  },
+  {
+   "de": "das Gehalt",
+   "en": "salary",
+   "pos": "noun",
+   "ex": "Das Gehalt wird am Monatsende überwiesen.",
+   "ex_en": "The salary is transferred at the end of the month.",
+   "plural": "die Gehälter"
+  },
+  {
+   "de": "die Gehaltserhöhung",
+   "en": "pay rise",
+   "pos": "noun",
+   "ex": "Ich möchte nach einer Gehaltserhöhung fragen.",
+   "ex_en": "I'd like to ask for a pay rise.",
+   "plural": "die Gehaltserhöhungen"
+  },
+  {
+   "de": "verdienen",
+   "en": "to earn; to deserve",
+   "pos": "verb",
+   "ex": "In diesem Job verdient man gut.",
+   "ex_en": "You earn well in this job.",
+   "forms": "verdient, verdiente, hat verdient"
+  },
+  {
+   "de": "der Vertrag",
+   "en": "contract",
+   "pos": "noun",
+   "ex": "Ich habe den Vertrag gestern unterschrieben.",
+   "ex_en": "I signed the contract yesterday.",
+   "plural": "die Verträge"
+  },
+  {
+   "de": "befristet",
+   "en": "fixed-term, temporary",
+   "pos": "adj",
+   "ex": "Mein Vertrag ist auf ein Jahr befristet.",
+   "ex_en": "My contract is limited to one year."
+  },
+  {
+   "de": "unbefristet",
+   "en": "permanent, open-ended",
+   "pos": "adj",
+   "ex": "Endlich habe ich einen unbefristeten Vertrag!",
+   "ex_en": "Finally I've got a permanent contract!"
+  },
+  {
+   "de": "die Probezeit",
+   "en": "probationary period",
+   "pos": "noun",
+   "ex": "Die Probezeit dauert sechs Monate.",
+   "ex_en": "The probationary period lasts six months.",
+   "plural": "die Probezeiten"
+  },
+  {
+   "de": "die Beförderung",
+   "en": "promotion",
+   "pos": "noun",
+   "ex": "Sie hofft auf eine Beförderung.",
+   "ex_en": "She's hoping for a promotion.",
+   "plural": "die Beförderungen"
+  },
+  {
+   "de": "die Kündigung",
+   "en": "notice, resignation; dismissal",
+   "pos": "noun",
+   "ex": "Sie hat ihre Kündigung per E-Mail geschickt.",
+   "ex_en": "She sent her resignation by e-mail.",
+   "plural": "die Kündigungen"
+  },
+  {
+   "de": "einstellen",
+   "en": "to hire, to take on (staff); separable",
+   "pos": "verb",
+   "ex": "Wir stellen dieses Jahr fünf neue Leute ein.",
+   "ex_en": "We're hiring five new people this year.",
+   "forms": "stellt ein, stellte ein, hat eingestellt"
+  },
+  {
+   "de": "sich einarbeiten",
+   "en": "to get into a new job, to learn the ropes; separable",
+   "pos": "verb",
+   "ex": "In den ersten Wochen musste ich mich erst einarbeiten.",
+   "ex_en": "In the first weeks I had to learn the ropes.",
+   "forms": "arbeitet sich ein, arbeitete sich ein, hat sich eingearbeitet"
+  },
+  {
+   "de": "in Teilzeit arbeiten",
+   "en": "to work part-time",
+   "pos": "phrase",
+   "ex": "Seit sie eine Tochter hat, arbeitet sie in Teilzeit.",
+   "ex_en": "She has worked part-time since she had her daughter."
+  },
+  {
+   "de": "in Vollzeit arbeiten",
+   "en": "to work full-time",
+   "pos": "phrase",
+   "ex": "Mein Mann arbeitet in Vollzeit, ich in Teilzeit.",
+   "ex_en": "My husband works full-time, I work part-time."
+  },
+  {
+   "de": "das Homeoffice",
+   "en": "working from home, home office",
+   "pos": "noun",
+   "ex": "Montags und freitags bin ich im Homeoffice.",
+   "ex_en": "On Mondays and Fridays I work from home.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Gleitzeit",
+   "en": "flexitime",
+   "pos": "noun",
+   "ex": "Wir haben Gleitzeit, ich kann also zwischen sieben und zehn anfangen.",
+   "ex_en": "We have flexitime, so I can start between seven and ten.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "Überstunden machen",
+   "en": "to work overtime",
+   "pos": "phrase",
+   "ex": "Diese Woche habe ich zehn Überstunden gemacht.",
+   "ex_en": "I've done ten hours of overtime this week."
+  },
+  {
+   "de": "Feierabend machen",
+   "en": "to finish work for the day",
+   "pos": "phrase",
+   "ex": "Ich mache heute früher Feierabend.",
+   "ex_en": "I'm finishing work early today."
+  },
+  {
+   "de": "die Weiterbildung",
+   "en": "further training, professional development",
+   "pos": "noun",
+   "ex": "Die Firma bezahlt mir eine Weiterbildung im Projektmanagement.",
+   "ex_en": "The company is paying for training in project management for me.",
+   "plural": "die Weiterbildungen"
+  },
+  {
+   "de": "die Fähigkeit",
+   "en": "ability, skill",
+   "pos": "noun",
+   "ex": "Teamarbeit ist eine wichtige Fähigkeit.",
+   "ex_en": "Teamwork is an important skill.",
+   "plural": "die Fähigkeiten"
+  },
+  {
+   "de": "die Kenntnisse (Pl.)",
+   "en": "knowledge, skills (e.g. language or computer skills)",
+   "pos": "noun",
+   "ex": "Gute Englischkenntnisse sind für diese Stelle wichtig.",
+   "ex_en": "Good English skills are important for this job.",
+   "plural": "–"
+  },
+  {
+   "de": "zuverlässig",
+   "en": "reliable",
+   "pos": "adj",
+   "ex": "Wir suchen eine zuverlässige Kollegin.",
+   "ex_en": "We're looking for a reliable colleague."
+  },
+  {
+   "de": "belastbar",
+   "en": "able to work under pressure, resilient",
+   "pos": "adj",
+   "ex": "In der Stellenanzeige steht: „Sie sind flexibel und belastbar.“",
+   "ex_en": "The job ad says: 'You are flexible and can work under pressure.'"
+  },
+  {
+   "de": "krankgeschrieben",
+   "en": "signed off sick (by a doctor)",
+   "pos": "adj",
+   "ex": "Ich bin diese Woche krankgeschrieben.",
+   "ex_en": "I'm signed off sick this week."
+  },
+  {
+   "de": "es ist wichtig, … zu …",
+   "en": "it is important to …",
+   "pos": "phrase",
+   "ex": "Es ist wichtig, die Termine einzuhalten.",
+   "ex_en": "It's important to meet the deadlines."
+  },
+  {
+   "de": "die Elternzeit",
+   "en": "parental leave",
+   "pos": "noun",
+   "ex": "Meine Kollegin ist gerade in Elternzeit.",
+   "ex_en": "My colleague is on parental leave at the moment.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "ohne … zu",
+   "en": "without (doing)",
+   "pos": "conj",
+   "ex": "Er ist gegangen, ohne sich zu verabschieden.",
+   "ex_en": "He left without saying goodbye."
+  },
+  {
+   "de": "statt … zu / anstatt … zu",
+   "en": "instead of (doing)",
+   "pos": "conj",
+   "ex": "Statt zu telefonieren, schreibt sie lieber E-Mails.",
+   "ex_en": "Instead of phoning, she prefers writing e-mails."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "infinitiv-mit-zu",
+   "title": "Infinitiv mit zu",
+   "explain": "In English, many verbs are followed by *to* + infinitive: *I'm trying **to find** a job.* German does the same with **zu + infinitive**, and the infinitive goes to the **end** of the sentence:\n\n- Ich versuche, eine neue Stelle **zu finden**. — I'm trying to find a new job.\n\n**Where you need it.** After three kinds of words:\n\n| after … | examples |\n|---|---|\n| **verbs** | versuchen, vergessen, anfangen, aufhören, vorhaben, beschließen, planen, hoffen, sich freuen, bitten, empfehlen, erlauben, vorschlagen |\n| **noun + verb** | Lust haben, Zeit haben, die Möglichkeit haben, Angst haben, es macht (keinen) Spaß |\n| **es ist + adjective** | es ist wichtig / schwer / leicht / nötig / verboten / schön |\n\n**Forms of the infinitive:**\n\n| verb type | zu-infinitive |\n|---|---|\n| normal | **zu** arbeiten, **zu** schreiben |\n| separable | an**zu**rufen, vor**zu**bereiten, ab**zu**schließen (one word!) |\n| reflexive | sich **zu** bewerben |\n| with a modal / Perfekt | arbeiten **zu** können, gearbeitet **zu** haben |\n\nExamples:\n- Ich habe **vor**, mich bei Siemens **zu bewerben**. — I'm planning to apply to Siemens.\n- **Vergiss** nicht, den Chef **anzurufen**! — Don't forget to call the boss!\n- **Es ist wichtig**, den Vertrag genau **zu lesen**. — It's important to read the contract carefully.\n- Hast du **Lust**, nach der Arbeit etwas trinken **zu gehen**? — Do you fancy going for a drink after work?\n\n**Step by step.**\n1. Start the main clause: *Ich habe beschlossen …*\n2. Put everything else (objects, time, place) after it: *…, morgen meinen Chef …*\n3. End with **zu + infinitive**: *Ich habe beschlossen, morgen meinen Chef **zu fragen**.*\n\nAfter a plain verb the comma before the infinitive group is optional (*Ich versuche(,) pünktlich zu sein*), but after a noun (*Lust, Zeit*) or *es* (*Es ist wichtig, …*) it is required. So get used to always writing it.\n\n**Same subject only.** The *zu*-infinitive has no subject of its own; it means the subject of the main clause (after *bitten, empfehlen, erlauben* it means the person asked, advised or allowed: *Ich bitte **euch**, pünktlich **zu kommen***; after *es ist wichtig*: everybody). If the subjects differ, use a **dass**-clause: *Ich hoffe, **dass du** die Stelle **bekommst**.*\n\n**Pitfalls for English speakers:**\n- **No *zu* after modal verbs**, *werden*, *lassen* and verbs of perception: *Ich möchte ~~zu~~ arbeiten.* → *Ich möchte arbeiten.*\n- Don't put *zu* in the middle of the sentence the way English puts *to* right after the verb: *~~Ich versuche zu heute den Bericht schreiben~~* → *Ich versuche, heute den Bericht **zu schreiben**.*\n- Separable verbs: *~~zu anrufen~~* → **anzurufen**.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich habe keine Lust, heute Überstunden ___.",
+     "answers": [
+      "zu machen"
+     ],
+     "en": "I don't feel like doing overtime today."
+    },
+    {
+     "type": "gap",
+     "prompt": "Vergiss nicht, den Chef ___! (anrufen)",
+     "answers": [
+      "anzurufen"
+     ],
+     "en": "Don't forget to call the boss!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Es ist wichtig, pünktlich zur Besprechung ___. (kommen)",
+     "answers": [
+      "zu kommen"
+     ],
+     "en": "It's important to come to the meeting on time."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie hat vor, sich bei einer anderen Firma ___. (bewerben)",
+     "answers": [
+      "zu bewerben"
+     ],
+     "en": "She's planning to apply to another company."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir haben beschlossen, das Projekt früher ___. (abschließen)",
+     "answers": [
+      "abzuschließen"
+     ],
+     "en": "We've decided to finish the project earlier."
+    },
+    {
+     "type": "gap",
+     "prompt": "Hast du Zeit, mir kurz ___? (helfen)",
+     "answers": [
+      "zu helfen"
+     ],
+     "en": "Have you got time to help me for a moment?"
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich muss heute länger ___.",
+     "options": [
+      "arbeiten",
+      "zu arbeiten",
+      "arbeiten zu"
+     ],
+     "answer": 0,
+     "explain": "After modal verbs (*müssen, können, wollen, dürfen, sollen, möchten*) there is **no** *zu*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich habe angefangen, die Präsentation ___.",
+     "options": [
+      "vorzubereiten",
+      "zu vorbereiten",
+      "vorbereiten zu"
+     ],
+     "answer": 0,
+     "explain": "With separable verbs, *zu* goes **between** prefix and verb, written as one word: *vor**zu**bereiten*."
+    },
+    {
+     "type": "choice",
+     "prompt": "You hope that your friend gets the job. Which sentence is correct?",
+     "options": [
+      "Ich hoffe, du die Stelle zu bekommen.",
+      "Ich hoffe, dass du die Stelle bekommst.",
+      "Ich hoffe, die Stelle zu bekommen."
+     ],
+     "answer": 1,
+     "explain": "A *zu*-infinitive only works when the subject is the same person. Here *I* hope and *you* get the job → *dass*-clause. (*Ich hoffe, die Stelle zu bekommen* = I hope that **I** get the job.)"
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Es macht mir Spaß, mit Kunden sprechen.",
+      "Es macht mir Spaß, mit Kunden zu sprechen.",
+      "Es macht mir Spaß, zu mit Kunden sprechen."
+     ],
+     "answer": 1,
+     "explain": "*Es macht mir Spaß* needs a *zu*-infinitive, and *zu* + infinitive stand together at the **end**."
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit zu-Infinitiv: Ich rufe morgen die Personalabteilung an. (Ich habe vor, …)",
+     "answers": [
+      "Ich habe vor, morgen die Personalabteilung anzurufen.",
+      "Ich habe vor, die Personalabteilung morgen anzurufen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit zu-Infinitiv: Ich mache Überstunden. (Es macht mir keinen Spaß, …)",
+     "answers": [
+      "Es macht mir keinen Spaß, Überstunden zu machen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit zu-Infinitiv: Ich arbeite im Homeoffice. (Ich habe die Möglichkeit, …)",
+     "answers": [
+      "Ich habe die Möglichkeit, im Homeoffice zu arbeiten."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "zu",
+      ",",
+      "Protokoll",
+      "nicht",
+      "das",
+      "Sie",
+      "Vergessen",
+      "schreiben",
+      "."
+     ],
+     "answers": [
+      "Vergessen Sie nicht, das Protokoll zu schreiben."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "zu",
+      "gute",
+      "ist",
+      "finden",
+      "nicht",
+      "Es",
+      ",",
+      "eine",
+      ".",
+      "Stelle",
+      "leicht"
+     ],
+     "answers": [
+      "Es ist nicht leicht, eine gute Stelle zu finden."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She has decided to quit.",
+     "answers": [
+      "Sie hat beschlossen zu kündigen.",
+      "Sie hat beschlossen, zu kündigen.",
+      "Sie hat sich entschieden zu kündigen.",
+      "Sie hat sich entschieden, zu kündigen.",
+      "Sie hat sich entschlossen zu kündigen.",
+      "Sie hat sich entschlossen, zu kündigen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Nach einer Scheidung ist es nicht leicht, wieder neu ___.",
+     "answers": [
+      "anzufangen"
+     ],
+     "en": "After a divorce it isn't easy to start over.",
+     "hint": "anfangen"
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with vorhaben + zu: Ich besuche am Wochenende meine Enkel. Ich habe vor, …",
+     "answers": [
+      "Ich habe vor, am Wochenende meine Enkel zu besuchen.",
+      "Ich habe vor, meine Enkel am Wochenende zu besuchen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "In jeder Lebensphase ist es wichtig, Neues ___ lernen.",
+     "answers": [
+      "zu"
+     ],
+     "en": "In every stage of life it's important to learn new things."
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Ich versuche, meine Kollegin heute zu anrufen.",
+     "answers": [
+      "Ich versuche, meine Kollegin heute anzurufen.",
+      "Ich versuche, heute meine Kollegin anzurufen.",
+      "Heute versuche ich, meine Kollegin anzurufen.",
+      "Ich versuche heute, meine Kollegin anzurufen."
+     ],
+     "explain": "With a **separable** verb, *zu* goes between the prefix and the verb, written as one word: *an**zu**rufen*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Anna hat keine Lust mehr, jeden Tag zwei Stunden ins Büro ___ (fahren). Deshalb hat sie beschlossen, sich bei einer anderen Firma ___ (bewerben). Es ist nicht leicht, eine gute Stelle ___ (finden), aber ihre Freundin hat ihr angeboten, ihr beim Lebenslauf ___ (helfen). Morgen fängt sie an, die Unterlagen ___ (vorbereiten).",
+     "answers": [
+      "zu fahren | zu bewerben | zu finden | zu helfen | vorzubereiten"
+     ],
+     "en": "Anna no longer feels like driving to the office for two hours every day. So she has decided to apply to another company. It isn't easy to find a good job, but her friend has offered to help her with her CV. Tomorrow she'll start preparing the documents."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences about your plans or hopes for your working life.",
+     "criteria": "Must use a zu-infinitive after at least two different verbs or expressions (e.g. vorhaben, hoffen, versuchen, Lust haben, es ist wichtig), with zu + infinitive at the end and zu inside separable verbs. No zu after modal verbs.",
+     "model": "Ich habe vor, im nächsten Jahr eine neue Stelle zu suchen. Es ist mir wichtig, nette Kollegen zu haben. Außerdem hoffe ich, öfter im Homeoffice zu arbeiten."
+    }
+   ]
+  },
+  {
+   "id": "infinitiv-um-ohne-statt-zu",
+   "title": "um … zu, ohne … zu, statt … zu",
+   "explain": "Three conjunctions combine with a **zu-infinitive** to build compact clauses. You already know **um … zu** from A2; now compare it with **ohne … zu** and **(an)statt … zu**:\n\n| construction | meaning | question it answers |\n|---|---|---|\n| **um** … **zu** + Inf. | in order to | *Wozu? Warum?* (purpose) |\n| **ohne** … **zu** + Inf. | without (doing) | What did *not* happen? |\n| **(an)statt** … **zu** + Inf. | instead of (doing) | What happened *in place of* something else? |\n\nExamples:\n- Ich mache eine Weiterbildung, **um** Karriere **zu machen**. — I'm doing further training in order to get ahead.\n- Er hat unterschrieben, **ohne** den Vertrag **zu lesen**. — He signed without reading the contract.\n- **Statt** mit dem Chef **zu sprechen**, beschwert sie sich bei den Kollegen. — Instead of talking to the boss, she complains to her colleagues.\n- Sie ging, **ohne** sich **zu verabschieden**. — She left without saying goodbye.\n\n**Step by step.**\n1. Write the main clause: *Er ging nach Hause.*\n2. Add a comma (always required with *um, ohne, statt*).\n3. Start with the conjunction, then put objects and adverbs, and end with **zu + infinitive**: *…, **ohne** sich bei den Kollegen **zu verabschieden**.*\n4. You can also put the whole group first: then the main clause starts with its verb: ***Um** pünktlich **zu sein**, **nehme** ich den früheren Zug.*\n\nSeparable and reflexive verbs follow the same rules as before: *ohne **nachzudenken***, *statt **sich vorzubereiten***.\n\n**Different subjects?** The infinitive group always refers to the subject of the main clause. If the subjects differ, use a clause with a conjugated verb at the end:\n- **ohne dass**: *Sie ist gegangen, **ohne dass** ihr Chef es **gemerkt hat**.*\n- **(an)statt dass**: *Statt dass **er** hilft, macht **sie** alles allein.*\n- **damit** (purpose, from A2): *Ich erkläre es noch einmal, **damit** alle es **verstehen**.*\n\n**Pitfalls for English speakers:**\n- English uses *-ing* after *without* and *instead of*; German **never** does. *~~ohne sagend~~* → *ohne **zu sagen***.\n- Purpose is never *für … zu*: *~~Ich arbeite für Geld zu verdienen~~* → *Ich arbeite, **um** Geld **zu verdienen***. (*für* + noun is fine: *Ich arbeite **für** mehr Geld.*)\n- *ohne* + noun is a preposition with the accusative (*ohne meinen Laptop*); only with a verb do you need *zu*: *ohne **zu fragen***.",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "Er ging nach Hause, ___ sich zu verabschieden.",
+     "options": [
+      "ohne",
+      "statt",
+      "um"
+     ],
+     "answer": 0,
+     "explain": "He didn't say goodbye → *ohne … zu* (*without doing*)."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ eine E-Mail zu schreiben, rief sie direkt an.",
+     "options": [
+      "Damit",
+      "Statt",
+      "Um"
+     ],
+     "answer": 1,
+     "explain": "She did one thing *instead of* the other → *statt … zu*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich mache einen Kurs, ___ mein Englisch zu verbessern.",
+     "options": [
+      "ohne",
+      "statt",
+      "um"
+     ],
+     "answer": 2,
+     "explain": "A purpose or goal → *um … zu*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er hat den Vertrag unterschrieben, ___",
+     "options": [
+      "ohne ihn zu lesen.",
+      "ohne zu ihn lesen.",
+      "ohne ihn lesen."
+     ],
+     "answer": 0,
+     "explain": "*ohne* stays at the start, objects follow, and *zu* + infinitive come last."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Kollegin ist früher gegangen, ___ ihr Chef es gemerkt hat.",
+     "options": [
+      "ohne zu",
+      "ohne dass",
+      "statt"
+     ],
+     "answer": 1,
+     "explain": "Different subjects (*die Kollegin* / *ihr Chef*) → you can't use *ohne … zu*; use **ohne dass** + verb at the end."
+    },
+    {
+     "type": "gap",
+     "prompt": "Viele Leute arbeiten am Wochenende, ___ mehr Geld zu verdienen.",
+     "answers": [
+      "um"
+     ],
+     "en": "Many people work at weekends in order to earn more money."
+    },
+    {
+     "type": "gap",
+     "prompt": "Statt Feierabend zu machen, ___ er noch zwei Stunden. (arbeiten, Präsens)",
+     "answers": [
+      "arbeitet"
+     ],
+     "en": "Instead of finishing for the day, he works another two hours."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie hat die Stelle angenommen, ohne lange ___. (nachdenken)",
+     "answers": [
+      "nachzudenken"
+     ],
+     "en": "She accepted the job without thinking about it for long."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir treffen uns heute, ___ das neue Projekt zu besprechen.",
+     "answers": [
+      "um"
+     ],
+     "en": "We're meeting today to discuss the new project."
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit ohne … zu: Er geht in die Besprechung. Er bereitet sich nicht vor.",
+     "answers": [
+      "Er geht in die Besprechung, ohne sich vorzubereiten.",
+      "Ohne sich vorzubereiten, geht er in die Besprechung."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit statt … zu: Sie spricht nicht mit dem Chef. Sie beschwert sich bei den Kollegen.",
+     "answers": [
+      "Statt mit dem Chef zu sprechen, beschwert sie sich bei den Kollegen.",
+      "Anstatt mit dem Chef zu sprechen, beschwert sie sich bei den Kollegen.",
+      "Sie beschwert sich bei den Kollegen, statt mit dem Chef zu sprechen.",
+      "Sie beschwert sich bei den Kollegen, anstatt mit dem Chef zu sprechen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit um … zu: Ich mache eine Weiterbildung. Ich will Karriere machen.",
+     "answers": [
+      "Ich mache eine Weiterbildung, um Karriere zu machen.",
+      "Um Karriere zu machen, mache ich eine Weiterbildung."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "eine",
+      "zu",
+      "Stelle",
+      ".",
+      "hat",
+      "neue",
+      "ohne",
+      ",",
+      "gekündigt",
+      "Er",
+      "haben"
+     ],
+     "answers": [
+      "Er hat gekündigt, ohne eine neue Stelle zu haben.",
+      "Ohne eine neue Stelle zu haben, hat er gekündigt."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      ".",
+      "nehme",
+      "ich",
+      "früheren",
+      "Zug",
+      "pünktlich",
+      "sein",
+      "den",
+      "Um",
+      "zu",
+      ","
+     ],
+     "answers": [
+      "Um pünktlich zu sein, nehme ich den früheren Zug.",
+      "Ich nehme den früheren Zug, um pünktlich zu sein."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She left without saying goodbye.",
+     "answers": [
+      "Sie ist gegangen, ohne sich zu verabschieden.",
+      "Sie ging, ohne sich zu verabschieden.",
+      "Sie ist gegangen, ohne Tschüss zu sagen.",
+      "Sie ging, ohne Tschüss zu sagen.",
+      "Sie ist gegangen, ohne auf Wiedersehen zu sagen.",
+      "Sie ging, ohne auf Wiedersehen zu sagen.",
+      "Sie ist weggegangen, ohne sich zu verabschieden.",
+      "Sie ging weg, ohne sich zu verabschieden."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Instead of working, he is playing on his phone.",
+     "answers": [
+      "Statt zu arbeiten, spielt er mit seinem Handy.",
+      "Statt zu arbeiten, spielt er auf seinem Handy.",
+      "Statt zu arbeiten, spielt er am Handy.",
+      "Anstatt zu arbeiten, spielt er mit seinem Handy.",
+      "Anstatt zu arbeiten, spielt er auf seinem Handy.",
+      "Anstatt zu arbeiten, spielt er am Handy.",
+      "Er spielt mit seinem Handy, statt zu arbeiten.",
+      "Er spielt am Handy, statt zu arbeiten."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with um … zu: Man muss volljährig sein. Man darf hier arbeiten.",
+     "answers": [
+      "Man muss volljährig sein, um hier arbeiten zu dürfen."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich habe das Erlebnis aufgeschrieben, ___ es nicht zu vergessen.",
+     "options": [
+      "um",
+      "ohne",
+      "statt"
+     ],
+     "answer": 0,
+     "explain": "A purpose: *um … zu*."
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Ich mache einen Kurs, für meinen Lebenslauf zu verbessern.",
+     "answers": [
+      "Ich mache einen Kurs, um meinen Lebenslauf zu verbessern.",
+      "Um meinen Lebenslauf zu verbessern, mache ich einen Kurs.",
+      "Ich mache einen Kurs, damit ich meinen Lebenslauf verbessern kann."
+     ],
+     "explain": "English says *for* or *to*, but a purpose in German is **um … zu**. *für* is a preposition and can't introduce an infinitive."
+    },
+    {
+     "type": "gap",
+     "prompt": "Jonas ist neu im Büro. Am ersten Tag ging er in die Besprechung, ___ jemanden zu fragen. ___ zuzuhören, schrieb er die ganze Zeit Nachrichten. Am nächsten Tag sprach er mit seiner Chefin, ___ sich zu entschuldigen. Jetzt macht er in Besprechungen Notizen, ___ auf sein Handy zu schauen.",
+     "answers": [
+      "ohne | Statt | um | ohne",
+      "ohne | Statt | um | statt",
+      "ohne | Statt | um | anstatt",
+      "ohne | Anstatt | um | ohne",
+      "ohne | Anstatt | um | statt",
+      "ohne | Anstatt | um | anstatt"
+     ],
+     "en": "Jonas is new in the office. On his first day he went into the meeting without asking anyone. Instead of listening, he wrote messages the whole time. The next day he spoke to his boss to apologise. Now he takes notes in meetings without looking at his phone."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences about how someone behaves in a new job: what they do, and what they do without doing or instead of doing.",
+     "criteria": "Must use at least two of um … zu, ohne … zu, (an)statt … zu, with zu + infinitive at the end of that part. The subject of the infinitive must be the same as the main clause's. If the infinitive part comes first, the main clause starts with its verb.",
+     "model": "Um einen guten Eindruck zu machen, kommt Tom immer pünktlich. Er geht nie nach Hause, ohne sich zu verabschieden. Statt allein zu arbeiten, fragt er lieber sein Team."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Teambesprechung am Montag",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Frau Keller",
+    "de": "Guten Morgen zusammen! Schön, dass alle da sind. Wir haben heute drei Punkte auf der Tagesordnung. Leyla, kannst du bitte Protokoll führen?",
+    "en": "Good morning, everyone! Nice that you're all here. We have three items on the agenda today. Leyla, could you take the minutes, please?"
+   },
+   {
+    "who": "Leyla",
+    "de": "Klar, kein Problem.",
+    "en": "Sure, no problem."
+   },
+   {
+    "who": "Frau Keller",
+    "de": "Erster Punkt: Wie ihr wisst, haben wir einen großen neuen Auftrag bekommen. Ich habe vor, dafür ein kleines Projektteam zu bilden.",
+    "en": "First item: as you know, we've received a big new order. I'm planning to put together a small project team for it."
+   },
+   {
+    "who": "Jonas",
+    "de": "Ich hätte großes Interesse, in diesem Team mitzuarbeiten.",
+    "en": "I'd be very interested in working in this team."
+   },
+   {
+    "who": "Frau Keller",
+    "de": "Sehr gut. Aber vergiss nicht, dass du noch für das Projekt mit den Stadtwerken zuständig bist.",
+    "en": "Very good. But don't forget that you're still in charge of the project with the municipal utilities."
+   },
+   {
+    "who": "Jonas",
+    "de": "Stimmt. Aber statt alles allein zu machen, könnte ich einen Teil an unseren neuen Praktikanten abgeben. Für ihn ist das ein guter Berufseinstieg.",
+    "en": "True. But instead of doing everything myself, I could hand part of it over to our new intern. For him that's a good start to his career."
+   },
+   {
+    "who": "Herr Brandt",
+    "de": "Das ist eine gute Idee. Um den Termin einzuhalten, brauchen wir sowieso mehr Leute. Der Praktikant hat gerade erst seinen Schulabschluss gemacht, aber er lernt schnell.",
+    "en": "That's a good idea. To meet the deadline we need more people anyway. The intern has only just finished school, but he learns fast."
+   },
+   {
+    "who": "Frau Keller",
+    "de": "Einverstanden. Zweiter Punkt: das Homeoffice. Einige von euch haben mich gebeten, mehr Tage von zu Hause arbeiten zu dürfen.",
+    "en": "Agreed. Second item: working from home. Some of you have asked me to be allowed to work more days from home."
+   },
+   {
+    "who": "Leyla",
+    "de": "Ja, für mich ist das sehr wichtig. Ich brauche jeden Tag fast zwei Stunden, um ins Büro zu kommen. Seit meiner Schwangerschaft ist das wirklich anstrengend.",
+    "en": "Yes, that's very important for me. It takes me almost two hours every day to get to the office. Since my pregnancy that has been really tiring."
+   },
+   {
+    "who": "Herr Brandt",
+    "de": "Ich bin ehrlich gesagt skeptisch. Es ist manchmal schwierig, Kollegen im Homeoffice zu erreichen.",
+    "en": "To be honest, I'm sceptical. It's sometimes difficult to reach colleagues who are working from home."
+   },
+   {
+    "who": "Leyla",
+    "de": "Das verstehe ich. Aber wir könnten feste Zeiten vereinbaren. Von zehn bis drei sind dann alle online erreichbar.",
+    "en": "I understand that. But we could agree on fixed times. From ten to three everyone is then reachable online."
+   },
+   {
+    "who": "Frau Keller",
+    "de": "Gute Idee. Ich schlage vor, das drei Monate lang zu testen: zwei Tage Homeoffice pro Woche, mit einer Kernzeit von zehn bis fünfzehn Uhr.",
+    "en": "Good idea. I suggest testing it for three months: two days working from home per week, with core hours from ten to three."
+   },
+   {
+    "who": "Jonas",
+    "de": "Klingt fair.",
+    "en": "Sounds fair."
+   },
+   {
+    "who": "Frau Keller",
+    "de": "Letzter Punkt: Es gibt Beschwerden, weil manche Leute die Küche benutzen, ohne danach aufzuräumen.",
+    "en": "Last item: there have been complaints because some people use the kitchen without tidying up afterwards."
+   },
+   {
+    "who": "Herr Brandt",
+    "de": "Ich war es nicht!",
+    "en": "It wasn't me!"
+   },
+   {
+    "who": "Frau Keller",
+    "de": "Natürlich nicht. Ich bitte euch einfach, eure Tassen in die Spülmaschine zu stellen, statt sie ins Waschbecken zu stellen.",
+    "en": "Of course not. I'm simply asking you to put your cups in the dishwasher instead of putting them in the sink."
+   },
+   {
+    "who": "Leyla",
+    "de": "Soll ich das so ins Protokoll schreiben?",
+    "en": "Shall I put that in the minutes like that?"
+   },
+   {
+    "who": "Frau Keller",
+    "de": "Ja, bitte. Und schick es heute noch an alle. Danke, das war's für heute!",
+    "en": "Yes, please. And send it to everyone today. Thanks, that's it for today!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was macht Leyla in der Besprechung?",
+    "options": [
+     "Sie führt Protokoll.",
+     "Sie leitet die Besprechung.",
+     "Sie hält eine Präsentation."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum will Jonas einen Teil seiner Arbeit an den Praktikanten abgeben?",
+    "options": [
+     "Er hat keine Lust zu arbeiten.",
+     "Er möchte im neuen Projektteam mitarbeiten.",
+     "Er will kündigen."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was denkt Herr Brandt über das Homeoffice?",
+    "options": [
+     "Er findet es super.",
+     "Er ist skeptisch, weil man Kollegen manchmal schwer erreicht.",
+     "Er arbeitet selbst nur im Homeoffice."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Das Team testet drei Monate lang zwei Tage ___ pro Woche.",
+    "answers": [
+     "Homeoffice"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ist das Problem in der Küche?",
+    "options": [
+     "Die Spülmaschine ist kaputt.",
+     "Manche Leute räumen nach dem Benutzen nicht auf.",
+     "Es gibt keinen Kaffee mehr."
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Eine Weiterbildung beantragen",
+  "setting_en": "You'd like your company to pay for a three-month evening course (e.g. project management or a language course). You go to your team leader, Frau Keller, to ask for it. She is open but has concerns about cost and your workload. Convince her and agree on a solution.",
+  "role": "Frau Keller, 52, head of department, polite and professional but careful with the budget. Uses 'Sie'. Speaks clear B1 German at a normal pace, asks critical follow-up questions (What exactly? Why now? Who does your work? What does the company gain?) and uses zu-infinitives (Ich habe vor …, Es ist wichtig, … zu …). Agrees only if the learner gives good reasons and a practical proposal.",
+  "goals": [
+   "Say which course you want to do (Ich habe vor, … zu machen)",
+   "Say when the course takes place",
+   "Give a reason with um … zu",
+   "Say what the team or company gains from it",
+   "Propose how your work still gets done (statt … zu)",
+   "Ask the company to pay part of the costs",
+   "Propose the next step (Ich schlage vor, dass …)"
+  ],
+  "opener": "Guten Morgen! Kommen Sie rein, setzen Sie sich. Sie wollten mit mir über eine Weiterbildung sprechen?",
+  "useful": [
+   "Ich habe vor, einen Kurs in … zu machen.",
+   "Ich möchte das machen, um … zu …",
+   "Davon profitiert auch das Team, weil …",
+   "Statt Überstunden zu machen, könnte ich …",
+   "Ich verstehe, dass es wichtig ist, … zu …",
+   "Könnte die Firma vielleicht einen Teil der Kosten übernehmen?",
+   "Ich schlage vor, dass …",
+   "Vielen Dank, dass Sie sich Zeit genommen haben."
+  ],
+  "lines": [
+   {
+    "de": "Ich habe vor, einen Kurs in Projektmanagement zu machen.",
+    "en": "I'm planning to take a course in project management.",
+    "frame": "Ich habe vor, einen Kurs in … zu machen."
+   },
+   {
+    "de": "Ich möchte das machen, um unsere Projekte besser zu planen.",
+    "en": "I'd like to do it so that I can plan our projects better.",
+    "frame": "Ich möchte das machen, um … zu …"
+   },
+   {
+    "de": "Davon profitiert auch das Team, weil ich mein Wissen weitergeben kann.",
+    "en": "The team benefits too, because I can pass on what I learn."
+   },
+   {
+    "de": "Statt Überstunden zu machen, könnte ich morgens früher anfangen.",
+    "en": "Instead of working overtime, I could start earlier in the morning.",
+    "frame": "Statt Überstunden zu machen, könnte ich …"
+   },
+   {
+    "de": "Ich verstehe, dass es wichtig ist, die Kosten niedrig zu halten.",
+    "en": "I understand that it's important to keep costs down."
+   },
+   {
+    "de": "Könnte die Firma vielleicht einen Teil der Kosten übernehmen?",
+    "en": "Could the company perhaps cover part of the costs?"
+   },
+   {
+    "de": "Ich schlage vor, dass ich die Hälfte selbst bezahle.",
+    "en": "I suggest that I pay half myself.",
+    "frame": "Ich schlage vor, dass …"
+   },
+   {
+    "de": "Vielen Dank, dass Sie sich Zeit genommen haben.",
+    "en": "Thank you for taking the time."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You started a new job a month ago. Write an e-mail to a friend about it.",
+  "task_de": "Sie haben vor einem Monat eine neue Stelle angefangen. Schreiben Sie Ihrer Freundin / Ihrem Freund eine E-Mail. Schreiben Sie etwa 80 Wörter.",
+  "points": [
+   "Beschreiben Sie Ihre neuen Aufgaben.",
+   "Wie sind Ihre Kolleginnen und Kollegen?",
+   "Was gefällt Ihnen nicht so gut?",
+   "Schlagen Sie ein Treffen vor."
+  ],
+  "min_words": 80
+ },
+ "real": [
+  {
+   "title": "Bei der Arbeit",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/bei-der-arbeit/l-38463139",
+   "minutes": 20,
+   "task": "Watch the video and collect vocabulary for Arbeitsbedingungen and Arbeitsvertrag (Urlaub, Überstunden, Probezeit). Do the exercises, then describe your own working conditions in 5 sentences, including one um ... zu and one ohne ... zu."
+  },
+  {
+   "title": "Germans Describe Their Profession | Easy German 556",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=xvqPIUXCUQo",
+   "minutes": 15,
+   "task": "Watch with German subtitles; for 3 people note their job, one task and what they like or dislike. Say in German what each does, using Infinitiv mit zu (Es macht mir Spaß, ... zu ...)."
+  }
+ ]
+}

@@ -1,0 +1,1086 @@
+{
+ "id": "a1-02",
+ "level": "A1",
+ "title": "Menschen und Länder",
+ "title_en": "People and countries",
+ "can_do": [
+  "Say which country you come from, your nationality and the languages you speak",
+  "Ask others about their country, languages, work and studies",
+  "Make simple statements and ask yes/no questions",
+  "Understand and say numbers up to 100, e.g. phone and house numbers"
+ ],
+ "words": [
+  {
+   "de": "Österreich",
+   "en": "Austria",
+   "pos": "other",
+   "ex": "Salzburg liegt in Österreich.",
+   "ex_en": "Salzburg is in Austria."
+  },
+  {
+   "de": "die Schweiz",
+   "en": "Switzerland (always with the article: in der Schweiz, aus der Schweiz)",
+   "pos": "noun",
+   "ex": "Nina kommt aus der Schweiz.",
+   "ex_en": "Nina comes from Switzerland.",
+   "plural": "–"
+  },
+  {
+   "de": "die Türkei",
+   "en": "Turkey (always with the article)",
+   "pos": "noun",
+   "ex": "Emre kommt aus der Türkei.",
+   "ex_en": "Emre comes from Turkey.",
+   "plural": "–"
+  },
+  {
+   "de": "die USA (Pl.)",
+   "en": "the USA (plural: aus den USA, in den USA)",
+   "pos": "noun",
+   "ex": "Mein Kollege kommt aus den USA.",
+   "ex_en": "My colleague comes from the USA.",
+   "plural": "–"
+  },
+  {
+   "de": "Frankreich",
+   "en": "France",
+   "pos": "other",
+   "ex": "Paris liegt in Frankreich.",
+   "ex_en": "Paris is in France."
+  },
+  {
+   "de": "Italien",
+   "en": "Italy",
+   "pos": "other",
+   "ex": "Sofia kommt aus Italien.",
+   "ex_en": "Sofia comes from Italy."
+  },
+  {
+   "de": "Spanien",
+   "en": "Spain",
+   "pos": "other",
+   "ex": "Madrid ist die Hauptstadt von Spanien.",
+   "ex_en": "Madrid is the capital of Spain."
+  },
+  {
+   "de": "Europa",
+   "en": "Europe",
+   "pos": "other",
+   "ex": "Deutschland liegt in Europa.",
+   "ex_en": "Germany is in Europe."
+  },
+  {
+   "de": "der Deutsche / die Deutsche",
+   "en": "German (man / woman); after ein: ein Deutscher",
+   "pos": "noun",
+   "ex": "Ich bin Deutsche und wohne in Köln.",
+   "ex_en": "I'm German (female) and live in Cologne.",
+   "plural": "die Deutschen"
+  },
+  {
+   "de": "der Österreicher / die Österreicherin",
+   "en": "Austrian (man / woman)",
+   "pos": "noun",
+   "ex": "Tim ist Österreicher.",
+   "ex_en": "Tim is Austrian.",
+   "plural": "die Österreicher / die Österreicherinnen"
+  },
+  {
+   "de": "der Schweizer / die Schweizerin",
+   "en": "Swiss (man / woman)",
+   "pos": "noun",
+   "ex": "Frau Keller ist Schweizerin.",
+   "ex_en": "Ms Keller is Swiss.",
+   "plural": "die Schweizer / die Schweizerinnen"
+  },
+  {
+   "de": "der Engländer / die Engländerin",
+   "en": "Englishman / Englishwoman",
+   "pos": "noun",
+   "ex": "Ist Paul Engländer?",
+   "ex_en": "Is Paul English?",
+   "plural": "die Engländer / die Engländerinnen"
+  },
+  {
+   "de": "der Spanier / die Spanierin",
+   "en": "Spaniard (man / woman)",
+   "pos": "noun",
+   "ex": "Carlos ist Spanier.",
+   "ex_en": "Carlos is Spanish.",
+   "plural": "die Spanier / die Spanierinnen"
+  },
+  {
+   "de": "der Italiener / die Italienerin",
+   "en": "Italian (man / woman)",
+   "pos": "noun",
+   "ex": "Sofia ist Italienerin.",
+   "ex_en": "Sofia is Italian.",
+   "plural": "die Italiener / die Italienerinnen"
+  },
+  {
+   "de": "der Franzose / die Französin",
+   "en": "Frenchman / Frenchwoman",
+   "pos": "noun",
+   "ex": "Claire ist Französin und lebt in Lyon.",
+   "ex_en": "Claire is French and lives in Lyon.",
+   "plural": "die Franzosen / die Französinnen"
+  },
+  {
+   "de": "der Türke / die Türkin",
+   "en": "Turk (man / woman)",
+   "pos": "noun",
+   "ex": "Emre ist Türke.",
+   "ex_en": "Emre is Turkish.",
+   "plural": "die Türken / die Türkinnen"
+  },
+  {
+   "de": "Deutsch",
+   "en": "German (the language)",
+   "pos": "other",
+   "ex": "Ich lerne Deutsch.",
+   "ex_en": "I'm learning German."
+  },
+  {
+   "de": "Englisch",
+   "en": "English (the language)",
+   "pos": "other",
+   "ex": "Sprechen Sie Englisch?",
+   "ex_en": "Do you speak English?"
+  },
+  {
+   "de": "Französisch",
+   "en": "French (the language)",
+   "pos": "other",
+   "ex": "Claire spricht Französisch und Deutsch.",
+   "ex_en": "Claire speaks French and German."
+  },
+  {
+   "de": "Spanisch",
+   "en": "Spanish (the language)",
+   "pos": "other",
+   "ex": "Lernst du Spanisch?",
+   "ex_en": "Are you learning Spanish?"
+  },
+  {
+   "de": "Türkisch",
+   "en": "Turkish (the language)",
+   "pos": "other",
+   "ex": "Emre spricht Türkisch und Englisch.",
+   "ex_en": "Emre speaks Turkish and English."
+  },
+  {
+   "de": "die Sprache",
+   "en": "language",
+   "pos": "noun",
+   "ex": "Deutsch ist eine schöne Sprache.",
+   "ex_en": "German is a beautiful language.",
+   "plural": "die Sprachen"
+  },
+  {
+   "de": "die Muttersprache",
+   "en": "mother tongue, native language",
+   "pos": "noun",
+   "ex": "Meine Muttersprache ist Englisch.",
+   "ex_en": "My native language is English.",
+   "plural": "die Muttersprachen"
+  },
+  {
+   "de": "ein bisschen",
+   "en": "a bit, a little",
+   "pos": "phrase",
+   "ex": "Ich spreche ein bisschen Deutsch.",
+   "ex_en": "I speak a little German."
+  },
+  {
+   "de": "fließend",
+   "en": "fluent(ly)",
+   "pos": "adj",
+   "ex": "Anna spricht fließend Spanisch.",
+   "ex_en": "Anna speaks fluent Spanish."
+  },
+  {
+   "de": "sprechen",
+   "en": "to speak (e → i: du sprichst, er spricht)",
+   "pos": "verb",
+   "ex": "Sprichst du Englisch?",
+   "ex_en": "Do you speak English?",
+   "forms": "spricht, sprach, hat gesprochen"
+  },
+  {
+   "de": "lernen",
+   "en": "to learn, to study (for school/a course)",
+   "pos": "verb",
+   "ex": "Wir lernen jetzt Deutsch.",
+   "ex_en": "We're learning German now.",
+   "forms": "lernt, lernte, hat gelernt"
+  },
+  {
+   "de": "verstehen",
+   "en": "to understand",
+   "pos": "verb",
+   "ex": "Verstehen Sie Französisch?",
+   "ex_en": "Do you understand French?",
+   "forms": "versteht, verstand, hat verstanden"
+  },
+  {
+   "de": "arbeiten",
+   "en": "to work (du arbeitest, er arbeitet)",
+   "pos": "verb",
+   "ex": "Tim arbeitet in Berlin.",
+   "ex_en": "Tim works in Berlin.",
+   "forms": "arbeitet, arbeitete, hat gearbeitet"
+  },
+  {
+   "de": "studieren",
+   "en": "to study (at university)",
+   "pos": "verb",
+   "ex": "Sofia studiert in Bologna.",
+   "ex_en": "Sofia studies in Bologna.",
+   "forms": "studiert, studierte, hat studiert"
+  },
+  {
+   "de": "machen",
+   "en": "to do, to make",
+   "pos": "verb",
+   "ex": "Was machst du hier?",
+   "ex_en": "What are you doing here?",
+   "forms": "macht, machte, hat gemacht"
+  },
+  {
+   "de": "leben",
+   "en": "to live (be alive; live somewhere)",
+   "pos": "verb",
+   "ex": "Meine Familie lebt in Wien.",
+   "ex_en": "My family lives in Vienna.",
+   "forms": "lebt, lebte, hat gelebt"
+  },
+  {
+   "de": "reisen",
+   "en": "to travel (du reist)",
+   "pos": "verb",
+   "ex": "Wir reisen sehr viel.",
+   "ex_en": "We travel a lot.",
+   "forms": "reist, reiste, ist gereist"
+  },
+  {
+   "de": "liegen",
+   "en": "to lie, to be situated (of places)",
+   "pos": "verb",
+   "ex": "Graz liegt in Österreich.",
+   "ex_en": "Graz is (located) in Austria.",
+   "forms": "liegt, lag, hat gelegen"
+  },
+  {
+   "de": "der Kurs",
+   "en": "course, class",
+   "pos": "noun",
+   "ex": "Der Kurs ist sehr gut.",
+   "ex_en": "The course is very good.",
+   "plural": "die Kurse"
+  },
+  {
+   "de": "die Hauptstadt",
+   "en": "capital city",
+   "pos": "noun",
+   "ex": "Berlin ist die Hauptstadt von Deutschland.",
+   "ex_en": "Berlin is the capital of Germany.",
+   "plural": "die Hauptstädte"
+  },
+  {
+   "de": "der Norden",
+   "en": "the north (im Norden = in the north)",
+   "pos": "noun",
+   "ex": "Hamburg liegt im Norden.",
+   "ex_en": "Hamburg is in the north.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Süden",
+   "en": "the south (im Süden = in the south)",
+   "pos": "noun",
+   "ex": "München liegt im Süden.",
+   "ex_en": "Munich is in the south.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "jetzt",
+   "en": "now",
+   "pos": "adv",
+   "ex": "Jetzt wohne ich in Leipzig.",
+   "ex_en": "Now I live in Leipzig."
+  },
+  {
+   "de": "hier",
+   "en": "here",
+   "pos": "adv",
+   "ex": "Arbeiten Sie hier?",
+   "ex_en": "Do you work here?"
+  },
+  {
+   "de": "oder",
+   "en": "or; …, right? (at the end of a question)",
+   "pos": "conj",
+   "ex": "Du kommst aus Polen, oder?",
+   "ex_en": "You're from Poland, right?"
+  },
+  {
+   "de": "aber",
+   "en": "but",
+   "pos": "conj",
+   "ex": "Ich komme aus Spanien, aber ich lebe in Bonn.",
+   "ex_en": "I'm from Spain, but I live in Bonn."
+  },
+  {
+   "de": "einundzwanzig, zweiundzwanzig …",
+   "en": "twenty-one, twenty-two … (units first: 'one-and-twenty')",
+   "pos": "num",
+   "ex": "Ich wohne in Zimmer einundzwanzig.",
+   "ex_en": "I'm staying in room 21."
+  },
+  {
+   "de": "dreißig",
+   "en": "thirty (with ß, not z!)",
+   "pos": "num",
+   "ex": "Im Kurs sind dreißig Leute.",
+   "ex_en": "There are thirty people in the course."
+  },
+  {
+   "de": "vierzig, fünfzig",
+   "en": "forty, fifty",
+   "pos": "num",
+   "ex": "Meine Hausnummer ist vierzig.",
+   "ex_en": "My house number is forty."
+  },
+  {
+   "de": "sechzig, siebzig",
+   "en": "sixty, seventy (note: sech-zig, sieb-zig)",
+   "pos": "num",
+   "ex": "Das Zimmer ist Nummer siebzig.",
+   "ex_en": "The room is number seventy."
+  },
+  {
+   "de": "achtzig, neunzig",
+   "en": "eighty, ninety",
+   "pos": "num",
+   "ex": "Achtzig plus zehn ist neunzig.",
+   "ex_en": "Eighty plus ten is ninety."
+  },
+  {
+   "de": "hundert",
+   "en": "a hundred",
+   "pos": "num",
+   "ex": "Hundert Leute lernen hier Deutsch.",
+   "ex_en": "A hundred people learn German here."
+  },
+  {
+   "de": "die Zahl",
+   "en": "number (figure)",
+   "pos": "noun",
+   "ex": "Die Zahlen von eins bis hundert sind nicht schwer.",
+   "ex_en": "The numbers from one to a hundred aren't hard.",
+   "plural": "die Zahlen"
+  },
+  {
+   "de": "die Hausnummer",
+   "en": "house number",
+   "pos": "noun",
+   "ex": "Die Hausnummer ist dreiundvierzig.",
+   "ex_en": "The house number is forty-three.",
+   "plural": "die Hausnummern"
+  },
+  {
+   "de": "die Postleitzahl",
+   "en": "postcode, ZIP code",
+   "pos": "noun",
+   "ex": "Die Postleitzahl ist 10115.",
+   "ex_en": "The postcode is 10115.",
+   "plural": "die Postleitzahlen"
+  },
+  {
+   "de": "die Frage",
+   "en": "question",
+   "pos": "noun",
+   "ex": "Verstehst du die Frage?",
+   "ex_en": "Do you understand the question?",
+   "plural": "die Fragen"
+  },
+  {
+   "de": "die Antwort",
+   "en": "answer",
+   "pos": "noun",
+   "ex": "Was ist die Antwort?",
+   "ex_en": "What is the answer?",
+   "plural": "die Antworten"
+  },
+  {
+   "de": "dort",
+   "en": "there",
+   "pos": "adv",
+   "ex": "Anna lebt in Wien. Sie arbeitet auch dort.",
+   "ex_en": "Anna lives in Vienna. She works there too."
+  },
+  {
+   "de": "sagen",
+   "en": "to say",
+   "pos": "verb",
+   "ex": "Was sagst du?",
+   "ex_en": "What are you saying?",
+   "forms": "sagt, sagte, hat gesagt"
+  },
+  {
+   "de": "das Formular",
+   "en": "form (to fill in)",
+   "pos": "noun",
+   "ex": "Hier ist das Formular.",
+   "ex_en": "Here is the form.",
+   "plural": "die Formulare"
+  },
+  {
+   "de": "der Ausweis",
+   "en": "ID card",
+   "pos": "noun",
+   "ex": "Hier ist der Ausweis.",
+   "ex_en": "Here is the ID card.",
+   "plural": "die Ausweise"
+  },
+  {
+   "de": "der Pass",
+   "en": "passport",
+   "pos": "noun",
+   "ex": "Wo ist der Pass?",
+   "ex_en": "Where is the passport?",
+   "plural": "die Pässe"
+  },
+  {
+   "de": "der Geburtsort",
+   "en": "place of birth",
+   "pos": "noun",
+   "ex": "Der Geburtsort von Tim ist Graz.",
+   "ex_en": "Tim's place of birth is Graz.",
+   "plural": "die Geburtsorte"
+  },
+  {
+   "de": "der Ausländer / die Ausländerin",
+   "en": "foreigner",
+   "pos": "noun",
+   "ex": "Hier leben viele Ausländer.",
+   "ex_en": "Many foreigners live here.",
+   "plural": "die Ausländer / die Ausländerinnen"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "praesens-regelmaessig",
+   "title": "Präsens: regelmäßige Verben",
+   "explain": "Most German verbs are **regular** in the present tense (*Präsens*): you take the **stem** (infinitive minus *-en*: *lern-en* → **lern**) and add one ending per person. You already know the pattern from *kommen* and *wohnen*; now it works for hundreds of verbs: *lernen, machen, studieren, leben, reisen, arbeiten, verstehen*.\n\n| | lernen | arbeiten | reisen | studieren |\n|---|---|---|---|---|\n| ich | lern**e** | arbeit**e** | reis**e** | studier**e** |\n| du | lern**st** | arbeit**est** ⚠ | reis**t** ⚠ | studier**st** |\n| er / sie / es | lern**t** | arbeit**et** ⚠ | reis**t** | studier**t** |\n| wir | lern**en** | arbeit**en** | reis**en** | studier**en** |\n| ihr | lern**t** | arbeit**et** ⚠ | reis**t** | studier**t** |\n| sie / Sie | lern**en** | arbeit**en** | reis**en** | studier**en** |\n\n**Two spelling rules** keep the words pronounceable:\n\n1. Stem ends in **-t** or **-d** (*arbeit-, find-*): add an **e** before *-st* and *-t*: *du arbeit**est***, *er arbeit**et***, *ihr arbeit**et***. Without it, *arbeitt* would be unsayable.\n2. Stem ends in **-s, -ß, -z** (*reis-, heiß-, tanz-*): *du* adds only **-t**: *du reist*, *du heißt*, *du tanzt*.\n\n**One present tense for three English ones.** *Ich lerne Deutsch* means *I learn German*, *I'm learning German* and (with a time word) *I'm going to learn German*. There is no *-ing* form and no *do*: *Do you work here?* is simply *Arbeitest du hier?*\n\n- Ich **lerne** jetzt Deutsch. — I'm learning German now.\n- **Studierst** du in Wien? — Do you study in Vienna?\n- Tim **arbeitet** in Berlin. — Tim works in Berlin.\n- Wir **reisen** sehr viel. — We travel a lot.\n\n**One verb to watch: sprechen.** It has the regular endings, but the vowel changes **e → i** in the *du* and *er/sie/es* forms: *ich spreche, du **sprichst**, er **spricht**, wir sprechen, ihr sprecht, sie sprechen*. You'll meet more verbs like this later; for now just learn *sprechen* by heart, because you need it to talk about languages.\n\n**How to build it:** find the subject → take the stem → add the ending → check the two spelling rules.\n\n**Pitfalls:** *du arbeitst* (missing *e*) and *du reisst* (extra *s*) are the classic spelling slips. And don't translate *I am learning* word for word: ~~Ich bin lerne~~ is wrong; it's just ***Ich lerne***.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich ___ Deutsch. (lernen)",
+     "answers": [
+      "lerne"
+     ],
+     "en": "I'm learning German."
+    },
+    {
+     "type": "gap",
+     "prompt": "Was ___ ihr hier? (machen)",
+     "answers": [
+      "macht"
+     ],
+     "en": "What are you doing here?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Er ___ in Wien. (studieren)",
+     "answers": [
+      "studiert"
+     ],
+     "en": "He studies in Vienna."
+    },
+    {
+     "type": "gap",
+     "prompt": "Du ___ in Zürich, oder? (arbeiten)",
+     "answers": [
+      "arbeitest"
+     ],
+     "en": "You work in Zurich, right?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Du ___ sehr viel. (reisen)",
+     "answers": [
+      "reist"
+     ],
+     "en": "You travel a lot."
+    },
+    {
+     "type": "gap",
+     "prompt": "Frau Keller, ___ Sie hier? (arbeiten)",
+     "answers": [
+      "arbeiten"
+     ],
+     "en": "Ms Keller, do you work here?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Anna ___ Spanisch und ___ in Madrid. (lernen, leben)",
+     "answers": [
+      "lernt | lebt"
+     ],
+     "en": "Anna is learning Spanish and lives in Madrid."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which is correct?",
+     "options": [
+      "Du arbeitst in Bern.",
+      "Du arbeitest in Bern.",
+      "Du arbeitet in Bern."
+     ],
+     "answer": 1,
+     "explain": "The stem *arbeit-* ends in *-t*, so *du* needs an extra *e*: *arbeit**est***."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which is correct?",
+     "options": [
+      "Du reisst viel.",
+      "Du reisest viel.",
+      "Du reist viel."
+     ],
+     "answer": 2,
+     "explain": "The stem *reis-* ends in *-s*, so *du* only adds *-t*: *du reist*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Claire ___ sehr gut Englisch.",
+     "options": [
+      "sprecht",
+      "spricht",
+      "sprechet"
+     ],
+     "answer": 1,
+     "explain": "*sprechen* changes *e → i* with *du* and *er/sie/es*: *sie spricht*."
+    },
+    {
+     "type": "choice",
+     "prompt": "How do you say \"I'm working\"?",
+     "options": [
+      "Ich bin arbeite.",
+      "Ich arbeite.",
+      "Ich bin arbeiten."
+     ],
+     "answer": 1,
+     "explain": "German has no *-ing* form: the simple present *ich arbeite* covers *I work* and *I'm working*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Change the subject to 'du': Ich arbeite in Bern.",
+     "answers": [
+      "Du arbeitest in Bern."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Change the subject to 'sie' (they): Er studiert in Graz.",
+     "answers": [
+      "Sie studieren in Graz."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Change the subject to 'ihr': Wir verstehen Französisch.",
+     "answers": [
+      "Ihr versteht Französisch."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She is learning German.",
+     "answers": [
+      "Sie lernt Deutsch."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Do you understand English? (informal)",
+     "answers": [
+      "Verstehst du Englisch?",
+      "Versteht ihr Englisch?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "verbposition-v2-v1",
+   "title": "Verbposition: Aussage und Ja/Nein-Frage",
+   "explain": "German word order is strict about **one thing: where the conjugated verb goes**. Everything else is flexible.\n\n**1. Statements: the verb is in position 2 (V2).** Position 1 can be the subject, but it can also be a time word, a place or an object. Whatever stands first, the verb comes **second** and the subject moves **right behind it**:\n\n| Position 1 | Position 2 (verb) | rest |\n|---|---|---|\n| Ich | **wohne** | jetzt in Berlin. |\n| Jetzt | **wohne** | ich in Berlin. |\n| In Berlin | **wohne** | ich jetzt. |\n\nA position is a *unit of meaning*, not a single word: *In Berlin* is one position, so is *Frau Keller*.\n\n**2. Yes/no questions: the verb is in position 1 (V1).** Just put the verb first and the subject after it. There is no *do* in German.\n\n| Verb | subject | rest |\n|---|---|---|\n| **Sprichst** | du | Englisch? |\n| **Kommen** | Sie | aus Österreich? |\n| **Arbeitet** | Tim | hier? |\n\nAnswer with *Ja, …* or *Nein, …*. ***Ja* and *nein* stand outside the sentence**, so the verb is still in position 2 after them: *Ja, ich **spreche** Englisch.* *Nein, ich **komme** aus der Schweiz.*\n\n**3. W-questions** (from unit 1) are V2 as well: the W-word takes position 1. *Woher **kommst** du? Was **machen** Sie hier?*\n\n- Heute **arbeitet** Paul in Bern. — Paul is working in Bern today.\n- **Lernt** ihr Deutsch? — Ja, wir **lernen** Deutsch. — Are you learning German? — Yes, we are.\n- Hier **sprechen** wir nur Deutsch. — Here we only speak German.\n- Du kommst aus Polen, **oder**? — You're from Poland, right?\n\n**How to build it:** decide what goes first → put the verb second → if the subject isn't first, put it right after the verb. For a yes/no question, start with the verb.\n\n**Pitfalls:** English keeps the subject before the verb (*Now I live…*), so learners say ~~Jetzt ich wohne~~. In German the verb wins position 2: ***Jetzt wohne ich***. And *Do you…?* is never translated with *machen* or *tun*: ***Sprechen Sie Deutsch?***",
+   "exercises": [
+    {
+     "type": "order",
+     "words": [
+      "?",
+      "Englisch",
+      "du",
+      "Sprichst"
+     ],
+     "answers": [
+      "Sprichst du Englisch?"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Sie",
+      "Österreich",
+      "aus",
+      "Kommen",
+      "?"
+     ],
+     "answers": [
+      "Kommen Sie aus Österreich?"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "wohne",
+      "ich",
+      "Hamburg",
+      ".",
+      "in",
+      "Jetzt"
+     ],
+     "answers": [
+      "Jetzt wohne ich in Hamburg.",
+      "Ich wohne jetzt in Hamburg.",
+      "In Hamburg wohne ich jetzt."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "wir",
+      "Hier",
+      "lernen",
+      "Deutsch",
+      "."
+     ],
+     "answers": [
+      "Hier lernen wir Deutsch.",
+      "Wir lernen hier Deutsch.",
+      "Deutsch lernen wir hier."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Heute ich arbeite in Bern.",
+      "Heute arbeite ich in Bern.",
+      "Heute arbeiten ich in Bern."
+     ],
+     "answer": 1,
+     "explain": "*Heute* takes position 1, so the verb comes second and the subject *ich* follows it."
+    },
+    {
+     "type": "choice",
+     "prompt": "How do you ask \"Do you speak French?\" (formal)",
+     "options": [
+      "Machen Sie Französisch sprechen?",
+      "Sprechen Sie Französisch?",
+      "Französisch Sie sprechen?"
+     ],
+     "answer": 1,
+     "explain": "Yes/no questions put the verb first. German has no helper verb like *do*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Kommst du aus Polen? — ___",
+     "options": [
+      "Ja, ich komme aus Polen.",
+      "Ja, komme ich aus Polen.",
+      "Ja, aus Polen ich komme."
+     ],
+     "answer": 0,
+     "explain": "*Ja* stands outside the sentence and doesn't count as position 1, so the normal order follows: *ich komme…*"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ du Spanisch? — Ja, ein bisschen. (sprechen)",
+     "answers": [
+      "Sprichst"
+     ],
+     "en": "Do you speak Spanish? — Yes, a little."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ihr in München? — Nein, in Augsburg. (studieren)",
+     "answers": [
+      "Studiert"
+     ],
+     "en": "Do you study in Munich? — No, in Augsburg."
+    },
+    {
+     "type": "transform",
+     "prompt": "Make a yes/no question: Du kommst aus Italien.",
+     "answers": [
+      "Kommst du aus Italien?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make a yes/no question: Sie arbeiten hier.",
+     "answers": [
+      "Arbeiten Sie hier?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Start with 'Jetzt': Ich lerne Türkisch.",
+     "answers": [
+      "Jetzt lerne ich Türkisch."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Start with 'In Wien': Wir wohnen in Wien.",
+     "answers": [
+      "In Wien wohnen wir."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Are you from Switzerland? (formal)",
+     "answers": [
+      "Kommen Sie aus der Schweiz?",
+      "Sind Sie aus der Schweiz?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Now I live in Berlin. (start with 'now')",
+     "answers": [
+      "Jetzt wohne ich in Berlin.",
+      "Jetzt lebe ich in Berlin."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Does Tom work here?",
+     "answers": [
+      "Arbeitet Tom hier?"
+     ]
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Im Sprachcafé",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Tim",
+    "de": "Hallo! Bist du auch neu hier?",
+    "en": "Hi! Are you new here too?"
+   },
+   {
+    "who": "Sofia",
+    "de": "Ja, ich bin Sofia. Und du?",
+    "en": "Yes, I'm Sofia. And you?"
+   },
+   {
+    "who": "Tim",
+    "de": "Ich heiße Tim. Woher kommst du, Sofia?",
+    "en": "My name is Tim. Where are you from, Sofia?"
+   },
+   {
+    "who": "Sofia",
+    "de": "Ich komme aus Italien, aus Bologna. Bist du Deutscher?",
+    "en": "I'm from Italy, from Bologna. Are you German?"
+   },
+   {
+    "who": "Tim",
+    "de": "Nein, ich bin Österreicher. Ich komme aus Graz.",
+    "en": "No, I'm Austrian. I'm from Graz."
+   },
+   {
+    "who": "Sofia",
+    "de": "Graz? Wo liegt das?",
+    "en": "Graz? Where is that?"
+   },
+   {
+    "who": "Tim",
+    "de": "Graz liegt im Süden von Österreich.",
+    "en": "Graz is in the south of Austria."
+   },
+   {
+    "who": "Sofia",
+    "de": "Und was machst du hier in Berlin?",
+    "en": "And what are you doing here in Berlin?"
+   },
+   {
+    "who": "Tim",
+    "de": "Ich arbeite hier. Und du? Studierst du?",
+    "en": "I work here. And you? Are you a student?"
+   },
+   {
+    "who": "Sofia",
+    "de": "Ja, ich studiere Musik. Jetzt lerne ich auch Deutsch.",
+    "en": "Yes, I study music. Now I'm also learning German."
+   },
+   {
+    "who": "Tim",
+    "de": "Sprichst du Englisch?",
+    "en": "Do you speak English?"
+   },
+   {
+    "who": "Sofia",
+    "de": "Ja, fließend. Ich spreche Italienisch, Englisch und ein bisschen Deutsch.",
+    "en": "Yes, fluently. I speak Italian, English and a little German."
+   },
+   {
+    "who": "Tim",
+    "de": "Ein bisschen? Du sprichst sehr gut Deutsch!",
+    "en": "A little? You speak German very well!"
+   },
+   {
+    "who": "Sofia",
+    "de": "Danke! Wie ist deine Telefonnummer?",
+    "en": "Thanks! What's your phone number?"
+   },
+   {
+    "who": "Tim",
+    "de": "Null-eins-sieben-sechs, achtundvierzig, dreiundfünfzig, zweiundneunzig.",
+    "en": "0176 48 53 92."
+   },
+   {
+    "who": "Sofia",
+    "de": "Danke, Tim! Bis bald!",
+    "en": "Thanks, Tim! See you soon!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Woher kommt Sofia?",
+    "options": [
+     "aus Österreich",
+     "aus Italien",
+     "aus Berlin"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Ist Tim Deutscher?",
+    "options": [
+     "Ja, er kommt aus Berlin.",
+     "Nein, er ist Österreicher.",
+     "Nein, er ist Italiener."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was macht Tim in Berlin?",
+    "options": [
+     "Er studiert Musik.",
+     "Er lernt Deutsch.",
+     "Er arbeitet."
+    ],
+    "answer": 2
+   },
+   {
+    "type": "choice",
+    "prompt": "Sofia spricht …",
+    "options": [
+     "nur Italienisch",
+     "Italienisch, Englisch und ein bisschen Deutsch",
+     "Italienisch und Französisch"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Tims Telefonnummer: 0176 48 53 ___",
+    "answers": [
+     "92",
+     "zweiundneunzig"
+    ]
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "Word stress",
+  "explain": "Stress matters in German: put it on the wrong syllable and people may not recognise the word. The good news is that the rules are simple.\n\n**1. Most German words stress the first syllable:** ***SPRA**che*, ***AR**beiten*, ***LER**nen*, ***DEUTSCH**land*, ***Ö**sterreich*. Unstressed endings like *-e, -en, -er* are short and weak: the *-e* in *Sprache* is a quick *uh*, never a full *ay*.\n\n**2. Unstressed prefixes:** *be-, ver-, ge-, er-* are never stressed, so the stress moves to the stem: *ver**STE**hen*, *be**ZAH**len*.\n\n**3. Verbs in -ieren** stress the *ie*: *stu**DIE**ren*, *buchsta**BIE**ren*, *telefo**NIE**ren*.\n\n**4. Many loanwords stress the end:** *Mu**SIK***, *Universi**TÄT***, *Informa**TION***, *die Tür**KEI***.\n\n**5. Compound nouns stress the first part:** ***HAUPT**stadt*, ***MUT**tersprache*, ***POST**leitzahl*.\n\n**6. Numbers:** ***ZWAN**zig*, ***DREI**ßig*, but in the compounds the tens carry the main stress: *einund**ZWAN**zig*, *dreiund**VIER**zig*.\n\n**The English-speaker trap:** country names look familiar, so you carry over the English stress. English says *ITaly*, *jaPAN*, *TURkey*; German says *i**TA**lien*, ***JA**pan*, *die Tür**KEI***. Learn each country with its stress, and tap the stressed syllable on the table as you say it.",
+  "items": [
+   {
+    "de": "Sprache",
+    "en": "language"
+   },
+   {
+    "de": "arbeiten",
+    "en": "to work"
+   },
+   {
+    "de": "Deutschland",
+    "en": "Germany"
+   },
+   {
+    "de": "Österreich",
+    "en": "Austria"
+   },
+   {
+    "de": "Italien",
+    "en": "Italy"
+   },
+   {
+    "de": "Japan",
+    "en": "Japan"
+   },
+   {
+    "de": "Kanada",
+    "en": "Canada"
+   },
+   {
+    "de": "die Türkei",
+    "en": "Turkey"
+   },
+   {
+    "de": "verstehen",
+    "en": "to understand"
+   },
+   {
+    "de": "studieren",
+    "en": "to study"
+   },
+   {
+    "de": "Musik",
+    "en": "music"
+   },
+   {
+    "de": "Hauptstadt",
+    "en": "capital city"
+   },
+   {
+    "de": "Muttersprache",
+    "en": "native language"
+   },
+   {
+    "de": "einundzwanzig",
+    "en": "twenty-one"
+   },
+   {
+    "de": "Ich studiere in Österreich.",
+    "en": "I study in Austria."
+   },
+   {
+    "de": "Verstehen Sie Italienisch?",
+    "en": "Do you understand Italian?"
+   }
+  ]
+ },
+ "speak": {
+  "title": "Im Sprachcafé",
+  "setting_en": "You're at a language café (Sprachcafé) in Berlin, where people meet to practise languages. Someone sits down at your table.",
+  "role": "Nina, about 30, from Bern in Switzerland, works in Berlin. Friendly and curious, uses 'du'. Speaks in short, simple A1 sentences with regular verbs, sprechen and yes/no questions; repeats slowly if the learner says 'Wie bitte?'.",
+  "goals": [
+   "Say where you come from",
+   "Say your nationality (Ich bin …)",
+   "Say which languages you speak (Ich spreche … und ein bisschen …)",
+   "Say whether you work or study",
+   "Say where you live now (Jetzt wohne ich in …)",
+   "Ask Nina a yes/no question about languages (Sprichst du …?)",
+   "Ask Nina a yes/no question about her work (Arbeitest du …?)",
+   "Tell Nina your phone number (Meine Nummer ist …)"
+  ],
+  "opener": "Hallo! Ist hier noch frei? Ich bin Nina. Bist du auch neu im Sprachcafé?",
+  "useful": [
+   "Ich komme aus … Ich bin …",
+   "Ich spreche … und ein bisschen Deutsch.",
+   "Ich arbeite / studiere in …",
+   "Jetzt wohne ich in …",
+   "Sprichst du Englisch?",
+   "Arbeitest du hier in Berlin?",
+   "Meine Nummer ist …"
+  ],
+  "lines": [
+   {
+    "de": "Ich komme aus Spanien.",
+    "en": "I'm from Spain.",
+    "frame": "Ich komme aus …"
+   },
+   {
+    "de": "Ich bin Spanierin.",
+    "en": "I'm Spanish.",
+    "frame": "Ich bin …"
+   },
+   {
+    "de": "Ich spreche Spanisch und ein bisschen Deutsch.",
+    "en": "I speak Spanish and a little German.",
+    "frame": "Ich spreche … und ein bisschen Deutsch."
+   },
+   {
+    "de": "Ich arbeite in Potsdam.",
+    "en": "I work in Potsdam."
+   },
+   {
+    "de": "Jetzt wohne ich in Berlin.",
+    "en": "I live in Berlin now."
+   },
+   {
+    "de": "Sprichst du Englisch?",
+    "en": "Do you speak English?"
+   },
+   {
+    "de": "Arbeitest du hier in Berlin?",
+    "en": "Do you work here in Berlin?"
+   },
+   {
+    "de": "Meine Nummer ist 43 27 85.",
+    "en": "My number is 43 27 85.",
+    "frame": "Meine Nummer ist …"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Write a short profile for a language-exchange (Tandem) website: who you are, where you come from, where you live now, what you do, which languages you speak, and which language you're learning.",
+  "task_de": "Schreiben Sie ein kurzes Profil für eine Tandem-Webseite: Name, Herkunft, Wohnort, Arbeit oder Studium, Sprachen.",
+  "points": [
+   "Name",
+   "Land und Nationalität",
+   "Wohnort",
+   "Arbeit oder Studium",
+   "Sprachen: Was sprechen Sie? Was lernen Sie?"
+  ],
+  "min_words": 30
+ },
+ "real": [
+  {
+   "title": "Woher kommst du?",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/woher-kommst-du/l-37263828",
+   "minutes": 15,
+   "task": "Watch with German subtitles; listen for how they ask 'Woher kommst du?' and answer 'Ich komme aus …', and note the verb endings (ich komme, du kommst, er kommt); then do the lesson's exercises on present-tense conjugation."
+  },
+  {
+   "title": "Andere Länder",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/andere-länder/l-37337244",
+   "minutes": 15,
+   "task": "Watch and write down every country and language mentioned; do the exercises on sprechen, then say aloud which languages you speak, using a yes/no question and a statement (Sprichst du Englisch? Ja, ich spreche …)."
+  },
+  {
+   "title": "Talking About Where You Come from and Where You Go to in German | Super Easy German 77",
+   "source": "Super Easy German (Easy German)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=fhvYNSgwOdE",
+   "minutes": 5,
+   "task": "Watch (about 3 min) and note the 'kommen aus' examples with countries; copy three example sentences and swap in your own country."
+  }
+ ]
+}

@@ -1,0 +1,2404 @@
+{
+ "level": "A2",
+ "packs": [
+  {
+   "id": "a2-1-wb-schule",
+   "title": "Schule und Lernen",
+   "title_en": "School and learning",
+   "words": [
+    {
+     "de": "beantworten",
+     "en": "to answer (a question, an e-mail); takes a direct object",
+     "pos": "verb",
+     "ex": "Die Lehrerin beantwortet alle Fragen.",
+     "ex_en": "The teacher answers all the questions.",
+     "forms": "beantwortet, beantwortete, hat beantwortet"
+    },
+    {
+     "de": "die Biologie",
+     "en": "biology (school subject and science)",
+     "pos": "noun",
+     "ex": "In Biologie lernen die Schüler viel über Tiere.",
+     "ex_en": "In biology the pupils learn a lot about animals.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Chemie",
+     "en": "chemistry",
+     "pos": "noun",
+     "ex": "Tom findet Chemie schwer.",
+     "ex_en": "Tom finds chemistry hard.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Geografie",
+     "en": "geography",
+     "pos": "noun",
+     "ex": "In Geografie sprechen wir heute über Flüsse.",
+     "ex_en": "In geography we're talking about rivers today.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Physik",
+     "en": "physics",
+     "pos": "noun",
+     "ex": "Die Physik ist Martas Lieblingsfach.",
+     "ex_en": "Physics is Marta's favourite subject.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "das Latein",
+     "en": "Latin (the language of ancient Rome)",
+     "pos": "noun",
+     "ex": "Jonas lernt seit zwei Jahren Latein.",
+     "ex_en": "Jonas has been learning Latin for two years.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Religion",
+     "en": "religion; RE (school subject)",
+     "pos": "noun",
+     "ex": "In der Klasse gibt es Kinder mit verschiedenen Religionen.",
+     "ex_en": "There are children of different religions in the class.",
+     "plural": "die Religionen"
+    },
+    {
+     "de": "das Heft",
+     "en": "exercise book, thin notebook for school",
+     "pos": "noun",
+     "ex": "Schreibt die neuen Wörter in euer Heft!",
+     "ex_en": "Write the new words in your exercise books!",
+     "plural": "die Hefte"
+    },
+    {
+     "de": "der Stift",
+     "en": "pen, pencil (any writing stick)",
+     "pos": "noun",
+     "ex": "Hast du einen Stift für mich?",
+     "ex_en": "Do you have a pen for me?",
+     "plural": "die Stifte"
+    },
+    {
+     "de": "das Blatt",
+     "en": "sheet (of paper); leaf (of a tree)",
+     "pos": "noun",
+     "ex": "Nehmt bitte ein Blatt Papier.",
+     "ex_en": "Please take a sheet of paper.",
+     "plural": "die Blätter"
+    },
+    {
+     "de": "die Schere",
+     "en": "scissors (one singular noun in German)",
+     "pos": "noun",
+     "ex": "Die Schere liegt auf dem Tisch.",
+     "ex_en": "The scissors are on the table.",
+     "plural": "die Scheren"
+    },
+    {
+     "de": "der Direktor",
+     "en": "director, head (of a school or company)",
+     "pos": "noun",
+     "ex": "Der Direktor begrüßt die neuen Schüler.",
+     "ex_en": "The head welcomes the new pupils.",
+     "plural": "die Direktoren"
+    },
+    {
+     "de": "das Sekretariat",
+     "en": "administrative office (of a school or company)",
+     "pos": "noun",
+     "ex": "Die Formulare bekommen Sie im Sekretariat.",
+     "ex_en": "You can get the forms in the office.",
+     "plural": "die Sekretariate"
+    },
+    {
+     "de": "die Cafeteria",
+     "en": "cafeteria",
+     "pos": "noun",
+     "ex": "Nach dem Unterricht treffen sich die Studenten in der Cafeteria.",
+     "ex_en": "After class the students meet in the cafeteria.",
+     "plural": "die Cafeterias"
+    },
+    {
+     "de": "der Auszubildende",
+     "en": "trainee, apprentice (male; declined like an adjective: ein …r)",
+     "pos": "noun",
+     "ex": "Der neue Auszubildende lernt heute die Maschine kennen.",
+     "ex_en": "The new trainee is getting to know the machine today.",
+     "plural": "die Auszubildenden"
+    },
+    {
+     "de": "notieren",
+     "en": "to jot down, make a note of",
+     "pos": "verb",
+     "ex": "Der Arzt notiert den Termin im Kalender.",
+     "ex_en": "The doctor makes a note of the appointment in the calendar.",
+     "forms": "notiert, notierte, hat notiert"
+    },
+    {
+     "de": "rechnen",
+     "en": "to calculate, do sums",
+     "pos": "verb",
+     "ex": "In der Schule rechnen die Kinder mit großen Zahlen.",
+     "ex_en": "At school the children do sums with big numbers.",
+     "forms": "rechnet, rechnete, hat gerechnet"
+    },
+    {
+     "de": "zeichnen",
+     "en": "to draw (with a pencil or pen)",
+     "pos": "verb",
+     "ex": "Lisa zeichnet gern Tiere.",
+     "ex_en": "Lisa likes drawing animals.",
+     "forms": "zeichnet, zeichnete, hat gezeichnet"
+    },
+    {
+     "de": "beschreiben",
+     "en": "to describe",
+     "pos": "verb",
+     "ex": "Kannst du den Weg zum Bahnhof beschreiben?",
+     "ex_en": "Can you describe the way to the station?",
+     "forms": "beschreibt, beschrieb, hat beschrieben"
+    },
+    {
+     "de": "aussprechen",
+     "en": "to pronounce; separable",
+     "pos": "verb",
+     "ex": "Wie spricht man dieses Wort aus?",
+     "ex_en": "How do you pronounce this word?",
+     "forms": "spricht aus, sprach aus, hat ausgesprochen"
+    },
+    {
+     "de": "nennen",
+     "en": "to call (give as a name); to state",
+     "pos": "verb",
+     "ex": "Alle nennen ihn Tom.",
+     "ex_en": "Everybody calls him Tom.",
+     "forms": "nennt, nannte, hat genannt"
+    },
+    {
+     "de": "raten",
+     "en": "to guess; jdm. … = to advise sb",
+     "pos": "verb",
+     "ex": "Rate mal, wie alt die Lehrerin ist!",
+     "ex_en": "Guess how old the teacher is!",
+     "forms": "rät, riet, hat geraten"
+    },
+    {
+     "de": "prüfen",
+     "en": "to test, examine, check closely",
+     "pos": "verb",
+     "ex": "Am Freitag prüft der Lehrer die Schüler.",
+     "ex_en": "On Friday the teacher is testing the pupils.",
+     "forms": "prüft, prüfte, hat geprüft"
+    },
+    {
+     "de": "das Gegenteil",
+     "en": "opposite",
+     "pos": "noun",
+     "ex": "Das Gegenteil von „heiß“ ist „kalt“.",
+     "ex_en": "The opposite of \"hot\" is \"cold\".",
+     "plural": "die Gegenteile"
+    },
+    {
+     "de": "die Erlaubnis",
+     "en": "permission",
+     "pos": "noun",
+     "ex": "Für die Reise brauchen die Schüler eine Erlaubnis von den Eltern.",
+     "ex_en": "For the trip the pupils need permission from their parents.",
+     "plural": "die Erlaubnisse"
+    },
+    {
+     "de": "das Taschengeld",
+     "en": "pocket money",
+     "pos": "noun",
+     "ex": "Der Junge bekommt zehn Euro Taschengeld pro Woche.",
+     "ex_en": "The boy gets ten euros' pocket money a week.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "das Rätsel",
+     "en": "riddle, puzzle",
+     "pos": "noun",
+     "ex": "In der Zeitung steht jeden Tag ein Rätsel.",
+     "ex_en": "There's a puzzle in the newspaper every day.",
+     "plural": "die Rätsel"
+    },
+    {
+     "de": "das Quiz",
+     "en": "quiz",
+     "pos": "noun",
+     "ex": "Am Ende der Stunde machen die Schüler ein Quiz zur Grammatik.",
+     "ex_en": "At the end of the lesson the pupils do a grammar quiz.",
+     "plural": "die Quiz"
+    },
+    {
+     "de": "der Titel",
+     "en": "title (of a book or film)",
+     "pos": "noun",
+     "ex": "Der Titel von diesem Buch ist sehr lang.",
+     "ex_en": "The title of this book is very long.",
+     "plural": "die Titel"
+    },
+    {
+     "de": "die Seite",
+     "en": "page; side",
+     "pos": "noun",
+     "ex": "Öffnet das Buch auf Seite zwanzig.",
+     "ex_en": "Open the book at page twenty.",
+     "plural": "die Seiten"
+    },
+    {
+     "de": "der Artikel",
+     "en": "article (in a newspaper; also der, die, das)",
+     "pos": "noun",
+     "ex": "Der Artikel in der Zeitung war sehr interessant.",
+     "ex_en": "The article in the newspaper was very interesting.",
+     "plural": "die Artikel"
+    },
+    {
+     "de": "abschließen",
+     "en": "to lock; to complete (a course); separable",
+     "pos": "verb",
+     "ex": "Sara schließt im Sommer ihre Ausbildung ab.",
+     "ex_en": "Sara completes her training in the summer.",
+     "forms": "schließt ab, schloss ab, hat abgeschlossen"
+    }
+   ]
+  },
+  {
+   "id": "a2-1-wb-arbeit",
+   "title": "Berufe und Arbeitsleben",
+   "title_en": "Jobs and working life",
+   "words": [
+    {
+     "de": "der Angestellte",
+     "en": "employee, salaried worker (male; declined like an adjective: ein …r)",
+     "pos": "noun",
+     "ex": "Ein Angestellter bekommt jeden Monat sein Gehalt.",
+     "ex_en": "An employee gets a salary every month.",
+     "plural": "die Angestellten"
+    },
+    {
+     "de": "der Arbeitstag",
+     "en": "day at work, a person's working day (its hours and events)",
+     "pos": "noun",
+     "ex": "Nach einem langen Arbeitstag ist Frau Weber müde.",
+     "ex_en": "After a long day at work Ms Weber is tired.",
+     "plural": "die Arbeitstage"
+    },
+    {
+     "de": "der Bäcker",
+     "en": "baker",
+     "pos": "noun",
+     "ex": "Der Bäcker fängt schon um vier Uhr an.",
+     "ex_en": "The baker starts at four o'clock.",
+     "plural": "die Bäcker"
+    },
+    {
+     "de": "der Friseur",
+     "en": "hairdresser, barber",
+     "pos": "noun",
+     "ex": "Beim Friseur muss man oft lange warten.",
+     "ex_en": "You often have to wait a long time at the hairdresser's.",
+     "plural": "die Friseure"
+    },
+    {
+     "de": "die Kauffrau",
+     "en": "businesswoman, trained commercial employee (female)",
+     "pos": "noun",
+     "ex": "Frau Lang ist Kauffrau bei einer großen Firma.",
+     "ex_en": "Ms Lang is a commercial employee at a big company.",
+     "plural": "die Kauffrauen"
+    },
+    {
+     "de": "der Kaufmann",
+     "en": "businessman, trained commercial employee (male)",
+     "pos": "noun",
+     "ex": "Der Kaufmann verkauft Maschinen nach China.",
+     "ex_en": "The businessman sells machines to China.",
+     "plural": "die Kaufleute"
+    },
+    {
+     "de": "die Krankenschwester",
+     "en": "nurse (female)",
+     "pos": "noun",
+     "ex": "Die Krankenschwester bringt dem Patienten das Essen.",
+     "ex_en": "The nurse brings the patient his meal.",
+     "plural": "die Krankenschwestern"
+    },
+    {
+     "de": "der Polizist",
+     "en": "policeman, police officer (male)",
+     "pos": "noun",
+     "ex": "Der Polizist hilft dem Kind über die Straße.",
+     "ex_en": "The policeman helps the child across the road.",
+     "plural": "die Polizisten"
+    },
+    {
+     "de": "der Werktag",
+     "en": "weekday, working day on the calendar (Monday to Saturday)",
+     "pos": "noun",
+     "ex": "Der Bus fährt nur an Werktagen.",
+     "ex_en": "The bus only runs on weekdays.",
+     "plural": "die Werktage"
+    },
+    {
+     "de": "die Baustelle",
+     "en": "building site; roadworks",
+     "pos": "noun",
+     "ex": "Hier ist eine Baustelle, deshalb ist die Straße gesperrt.",
+     "ex_en": "There are roadworks here, so the road is closed.",
+     "plural": "die Baustellen"
+    },
+    {
+     "de": "der Service",
+     "en": "service",
+     "pos": "noun",
+     "ex": "Der Service in diesem Restaurant ist sehr gut.",
+     "ex_en": "The service in this restaurant is very good.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "das Projekt",
+     "en": "project",
+     "pos": "noun",
+     "ex": "Die Klasse arbeitet an einem Projekt über Wasser.",
+     "ex_en": "The class is working on a project about water.",
+     "plural": "die Projekte"
+    },
+    {
+     "de": "der Workshop",
+     "en": "workshop",
+     "pos": "noun",
+     "ex": "Am Samstag gibt es einen Workshop für junge Fotografen.",
+     "ex_en": "On Saturday there's a workshop for young photographers.",
+     "plural": "die Workshops"
+    },
+    {
+     "de": "die Messe",
+     "en": "trade fair; (church) mass",
+     "pos": "noun",
+     "ex": "Die Firma zeigt ihre neuen Produkte auf einer Messe.",
+     "ex_en": "The company is showing its new products at a trade fair.",
+     "plural": "die Messen"
+    },
+    {
+     "de": "beraten",
+     "en": "to advise, give professional advice to",
+     "pos": "verb",
+     "ex": "Die Verkäuferin berät die Kunden.",
+     "ex_en": "The shop assistant advises the customers.",
+     "forms": "berät, beriet, hat beraten"
+    },
+    {
+     "de": "planen",
+     "en": "to plan",
+     "pos": "verb",
+     "ex": "Das Team plant ein neues Projekt.",
+     "ex_en": "The team is planning a new project.",
+     "forms": "plant, plante, hat geplant"
+    },
+    {
+     "de": "organisieren",
+     "en": "to organise, arrange",
+     "pos": "verb",
+     "ex": "Wer organisiert die Party?",
+     "ex_en": "Who's organising the party?",
+     "forms": "organisiert, organisierte, hat organisiert"
+    },
+    {
+     "de": "beenden",
+     "en": "to end, bring to a close",
+     "pos": "verb",
+     "ex": "Der Chef beendet die Besprechung um zwölf.",
+     "ex_en": "The boss ends the meeting at twelve.",
+     "forms": "beendet, beendete, hat beendet"
+    },
+    {
+     "de": "schaffen",
+     "en": "to manage, get done",
+     "pos": "verb",
+     "ex": "Hast du die Prüfung geschafft?",
+     "ex_en": "Did you pass (manage) the exam?",
+     "forms": "schafft, schaffte, hat geschafft"
+    },
+    {
+     "de": "bauen",
+     "en": "to build",
+     "pos": "verb",
+     "ex": "Die Stadt baut eine neue Schule.",
+     "ex_en": "The town is building a new school.",
+     "forms": "baut, baute, hat gebaut"
+    },
+    {
+     "de": "die Veranstaltung",
+     "en": "event (organised, public)",
+     "pos": "noun",
+     "ex": "Die Veranstaltung beginnt um 19 Uhr.",
+     "ex_en": "The event starts at 7 p.m.",
+     "plural": "die Veranstaltungen"
+    },
+    {
+     "de": "der Kalender",
+     "en": "calendar, diary for appointments",
+     "pos": "noun",
+     "ex": "Der Termin steht im Kalender.",
+     "ex_en": "The appointment is in the calendar.",
+     "plural": "die Kalender"
+    },
+    {
+     "de": "der Schluss",
+     "en": "end, close; … machen = to finish",
+     "pos": "noun",
+     "ex": "Um fünf Uhr ist Schluss für heute.",
+     "ex_en": "At five o'clock we finish for today.",
+     "plural": "die Schlüsse"
+    },
+    {
+     "de": "die Situation",
+     "en": "situation",
+     "pos": "noun",
+     "ex": "Die Situation in der Firma ist schwierig.",
+     "ex_en": "The situation in the company is difficult.",
+     "plural": "die Situationen"
+    },
+    {
+     "de": "notwendig",
+     "en": "necessary, needed",
+     "pos": "adj",
+     "ex": "Ist diese Besprechung wirklich notwendig?",
+     "ex_en": "Is this meeting really necessary?"
+    },
+    {
+     "de": "der Tipp",
+     "en": "tip, piece of advice",
+     "pos": "noun",
+     "ex": "Die Kollegin gibt dem neuen Mitarbeiter einen Tipp.",
+     "ex_en": "The colleague gives the new employee a tip.",
+     "plural": "die Tipps"
+    }
+   ]
+  },
+  {
+   "id": "a2-1-wb-essen",
+   "title": "Essen, Küche und Tisch",
+   "title_en": "Food, cooking and the table",
+   "words": [
+    {
+     "de": "das Frühstück",
+     "en": "breakfast",
+     "pos": "noun",
+     "ex": "Das Frühstück im Hotel ist von sieben bis zehn.",
+     "ex_en": "Breakfast at the hotel is from seven to ten.",
+     "plural": "die Frühstücke"
+    },
+    {
+     "de": "das Mittagessen",
+     "en": "lunch, midday meal",
+     "pos": "noun",
+     "ex": "Zum Mittagessen gibt es heute Suppe.",
+     "ex_en": "There's soup for lunch today.",
+     "plural": "die Mittagessen"
+    },
+    {
+     "de": "das Gericht",
+     "en": "dish (prepared food); court of law",
+     "pos": "noun",
+     "ex": "Das Gericht schmeckt sehr gut.",
+     "ex_en": "The dish tastes very good.",
+     "plural": "die Gerichte"
+    },
+    {
+     "de": "die Portion",
+     "en": "portion, serving",
+     "pos": "noun",
+     "ex": "Eine Portion Reis kostet drei Euro.",
+     "ex_en": "A portion of rice costs three euros.",
+     "plural": "die Portionen"
+    },
+    {
+     "de": "die Gabel",
+     "en": "fork",
+     "pos": "noun",
+     "ex": "Die Gabel liegt links neben dem Teller.",
+     "ex_en": "The fork is on the left, next to the plate.",
+     "plural": "die Gabeln"
+    },
+    {
+     "de": "der Löffel",
+     "en": "spoon",
+     "pos": "noun",
+     "ex": "Für die Suppe brauchst du einen Löffel.",
+     "ex_en": "You need a spoon for the soup.",
+     "plural": "die Löffel"
+    },
+    {
+     "de": "das Messer",
+     "en": "knife",
+     "pos": "noun",
+     "ex": "Das Messer ist sehr scharf.",
+     "ex_en": "The knife is very sharp.",
+     "plural": "die Messer"
+    },
+    {
+     "de": "der Teller",
+     "en": "plate",
+     "pos": "noun",
+     "ex": "Auf dem Teller liegt noch ein Stück Kuchen.",
+     "ex_en": "There's still a piece of cake on the plate.",
+     "plural": "die Teller"
+    },
+    {
+     "de": "der Topf",
+     "en": "pot, saucepan",
+     "pos": "noun",
+     "ex": "Die Kartoffeln kochen im Topf.",
+     "ex_en": "The potatoes are boiling in the pot.",
+     "plural": "die Töpfe"
+    },
+    {
+     "de": "das Geschirr",
+     "en": "crockery, dishes",
+     "pos": "noun",
+     "ex": "Nach dem Essen spült Paul das Geschirr.",
+     "ex_en": "After the meal Paul washes the dishes.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "braten",
+     "en": "to fry, roast",
+     "pos": "verb",
+     "ex": "Der Koch brät das Fleisch in der Pfanne.",
+     "ex_en": "The cook fries the meat in the pan.",
+     "forms": "brät, briet, hat gebraten"
+    },
+    {
+     "de": "scharf",
+     "en": "hot, spicy; sharp",
+     "pos": "adj",
+     "ex": "Die Soße ist mir zu scharf.",
+     "ex_en": "The sauce is too spicy for me."
+    },
+    {
+     "de": "sauer",
+     "en": "sour; cross, annoyed (informal)",
+     "pos": "adj",
+     "ex": "Die Zitrone ist sehr sauer.",
+     "ex_en": "The lemon is very sour."
+    },
+    {
+     "de": "süß",
+     "en": "sweet; cute",
+     "pos": "adj",
+     "ex": "Der Kuchen ist sehr süß.",
+     "ex_en": "The cake is very sweet."
+    },
+    {
+     "de": "die Süßigkeiten (Pl.)",
+     "en": "sweets, candy",
+     "pos": "noun",
+     "ex": "Kinder essen gern Süßigkeiten.",
+     "ex_en": "Children like eating sweets.",
+     "plural": "–"
+    },
+    {
+     "de": "die Schokolade",
+     "en": "chocolate",
+     "pos": "noun",
+     "ex": "Zum Geburtstag bekommt Oma eine Tafel Schokolade.",
+     "ex_en": "Grandma gets a bar of chocolate for her birthday.",
+     "plural": "die Schokoladen"
+    },
+    {
+     "de": "das Eis",
+     "en": "ice; ice cream",
+     "pos": "noun",
+     "ex": "Im Sommer essen die Kinder gern Eis.",
+     "ex_en": "In summer the children like eating ice cream.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Bohne",
+     "en": "bean",
+     "pos": "noun",
+     "ex": "Zum Fleisch gibt es grüne Bohnen.",
+     "ex_en": "There are green beans with the meat.",
+     "plural": "die Bohnen"
+    },
+    {
+     "de": "das Rind",
+     "en": "cow or bull, head of cattle",
+     "pos": "noun",
+     "ex": "Auf der Wiese stehen viele Rinder.",
+     "ex_en": "There are many cattle in the meadow.",
+     "plural": "die Rinder"
+    },
+    {
+     "de": "das Schwein",
+     "en": "pig",
+     "pos": "noun",
+     "ex": "Auf dem Bauernhof gibt es Schweine und Hühner.",
+     "ex_en": "There are pigs and chickens on the farm.",
+     "plural": "die Schweine"
+    },
+    {
+     "de": "die Orange",
+     "en": "orange",
+     "pos": "noun",
+     "ex": "Zum Frühstück isst Eva eine Orange.",
+     "ex_en": "Eva eats an orange for breakfast.",
+     "plural": "die Orangen"
+    },
+    {
+     "de": "die Zitrone",
+     "en": "lemon",
+     "pos": "noun",
+     "ex": "Möchten Sie Ihren Tee mit Zitrone?",
+     "ex_en": "Would you like your tea with lemon?",
+     "plural": "die Zitronen"
+    },
+    {
+     "de": "die Pizza",
+     "en": "pizza",
+     "pos": "noun",
+     "ex": "Am Freitag bestellen die Freunde eine Pizza.",
+     "ex_en": "On Friday the friends order a pizza.",
+     "plural": "die Pizzen"
+    },
+    {
+     "de": "der Hamburger",
+     "en": "hamburger; (also) a man from Hamburg",
+     "pos": "noun",
+     "ex": "Der Junge isst einen Hamburger mit Käse.",
+     "ex_en": "The boy is eating a hamburger with cheese.",
+     "plural": "die Hamburger"
+    },
+    {
+     "de": "das Mineralwasser",
+     "en": "mineral water",
+     "pos": "noun",
+     "ex": "Ein Mineralwasser, bitte!",
+     "ex_en": "A mineral water, please!",
+     "plural": "die Mineralwässer"
+    },
+    {
+     "de": "probieren",
+     "en": "to taste, try",
+     "pos": "verb",
+     "ex": "Möchtest du die Suppe probieren?",
+     "ex_en": "Would you like to taste the soup?",
+     "forms": "probiert, probierte, hat probiert"
+    },
+    {
+     "de": "schneiden",
+     "en": "to cut (sich … = to cut oneself)",
+     "pos": "verb",
+     "ex": "Der Koch schneidet das Brot.",
+     "ex_en": "The cook cuts the bread.",
+     "forms": "schneidet, schnitt, hat geschnitten"
+    }
+   ]
+  },
+  {
+   "id": "a2-1-wb-freizeit",
+   "title": "Freizeit, Sport und Tiere",
+   "title_en": "Free time, sport and animals",
+   "words": [
+    {
+     "de": "der Ball",
+     "en": "ball",
+     "pos": "noun",
+     "ex": "Die Kinder spielen im Garten mit dem Ball.",
+     "ex_en": "The children are playing with the ball in the garden.",
+     "plural": "die Bälle"
+    },
+    {
+     "de": "die Band",
+     "en": "band",
+     "pos": "noun",
+     "ex": "Die Band spielt heute Abend in der Stadthalle.",
+     "ex_en": "The band is playing in the town hall tonight.",
+     "plural": "die Bands"
+    },
+    {
+     "de": "der Basketball",
+     "en": "basketball",
+     "pos": "noun",
+     "ex": "Die Schüler spielen am Nachmittag Basketball.",
+     "ex_en": "The pupils play basketball in the afternoon.",
+     "plural": "die Basketbälle"
+    },
+    {
+     "de": "der Volleyball",
+     "en": "volleyball",
+     "pos": "noun",
+     "ex": "Im Sommer spielen die Jugendlichen am Strand Volleyball.",
+     "ex_en": "In summer the teenagers play volleyball on the beach.",
+     "plural": "die Volleybälle"
+    },
+    {
+     "de": "basteln",
+     "en": "to make things by hand, do crafts",
+     "pos": "verb",
+     "ex": "Die Kinder basteln Sterne aus Papier.",
+     "ex_en": "The children are making stars out of paper.",
+     "forms": "bastelt, bastelte, hat gebastelt"
+    },
+    {
+     "de": "der Club",
+     "en": "club",
+     "pos": "noun",
+     "ex": "Am Wochenende gehen die Studenten in einen Club.",
+     "ex_en": "At the weekend the students go to a club.",
+     "plural": "die Clubs"
+    },
+    {
+     "de": "der Fan",
+     "en": "fan",
+     "pos": "noun",
+     "ex": "Die Fans singen im Stadion.",
+     "ex_en": "The fans sing in the stadium.",
+     "plural": "die Fans"
+    },
+    {
+     "de": "der Krimi",
+     "en": "crime novel or film, whodunnit",
+     "pos": "noun",
+     "ex": "Am Sonntag sieht die Familie einen Krimi im Fernsehen.",
+     "ex_en": "On Sunday the family watches a crime film on TV.",
+     "plural": "die Krimis"
+    },
+    {
+     "de": "der Ski",
+     "en": "ski; … fahren = to ski",
+     "pos": "noun",
+     "ex": "Im Winter fahren viele Österreicher Ski.",
+     "ex_en": "In winter many Austrians go skiing.",
+     "plural": "die Skier"
+    },
+    {
+     "de": "der Sportplatz",
+     "en": "sports ground, playing field",
+     "pos": "noun",
+     "ex": "Hinter der Schule ist ein großer Sportplatz.",
+     "ex_en": "Behind the school is a large sports ground.",
+     "plural": "die Sportplätze"
+    },
+    {
+     "de": "der Star",
+     "en": "star",
+     "pos": "noun",
+     "ex": "Der Sänger ist ein großer Star in Österreich.",
+     "ex_en": "The singer is a big star in Austria.",
+     "plural": "die Stars"
+    },
+    {
+     "de": "der Zirkus",
+     "en": "circus",
+     "pos": "noun",
+     "ex": "Der Zirkus kommt nächste Woche in die Stadt.",
+     "ex_en": "The circus is coming to town next week.",
+     "plural": "die Zirkusse"
+    },
+    {
+     "de": "der Zoo",
+     "en": "zoo",
+     "pos": "noun",
+     "ex": "Im Zoo sehen die Kinder Löwen und Affen.",
+     "ex_en": "At the zoo the children see lions and monkeys.",
+     "plural": "die Zoos"
+    },
+    {
+     "de": "reiten",
+     "en": "to ride (a horse)",
+     "pos": "verb",
+     "ex": "Mia reitet jeden Samstag.",
+     "ex_en": "Mia goes riding every Saturday.",
+     "forms": "reitet, ritt, ist geritten"
+    },
+    {
+     "de": "das Pferd",
+     "en": "horse",
+     "pos": "noun",
+     "ex": "Das Pferd steht auf der Wiese.",
+     "ex_en": "The horse is standing in the meadow.",
+     "plural": "die Pferde"
+    },
+    {
+     "de": "das Tier",
+     "en": "animal",
+     "pos": "noun",
+     "ex": "Welches Tier gefällt dir am besten?",
+     "ex_en": "Which animal do you like best?",
+     "plural": "die Tiere"
+    },
+    {
+     "de": "der Vogel",
+     "en": "bird",
+     "pos": "noun",
+     "ex": "Am Morgen singen die Vögel im Garten.",
+     "ex_en": "In the morning the birds sing in the garden.",
+     "plural": "die Vögel"
+    },
+    {
+     "de": "ausgehen",
+     "en": "to go out (for the evening); separable",
+     "pos": "verb",
+     "ex": "Am Freitag gehen Anna und Ben oft aus.",
+     "ex_en": "Anna and Ben often go out on Fridays.",
+     "forms": "geht aus, ging aus, ist ausgegangen"
+    },
+    {
+     "de": "das Plakat",
+     "en": "poster",
+     "pos": "noun",
+     "ex": "An der Wand hängt ein Plakat vom Konzert.",
+     "ex_en": "There's a poster of the concert on the wall.",
+     "plural": "die Plakate"
+    },
+    {
+     "de": "der Witz",
+     "en": "joke",
+     "pos": "noun",
+     "ex": "Opa erzählt immer die gleichen Witze.",
+     "ex_en": "Grandpa always tells the same jokes.",
+     "plural": "die Witze"
+    },
+    {
+     "de": "witzig",
+     "en": "funny, witty",
+     "pos": "adj",
+     "ex": "Der Film war wirklich witzig.",
+     "ex_en": "The film was really funny."
+    },
+    {
+     "de": "aufregend",
+     "en": "exciting",
+     "pos": "adj",
+     "ex": "Die Reise nach Afrika war sehr aufregend.",
+     "ex_en": "The trip to Africa was very exciting."
+    },
+    {
+     "de": "beliebt",
+     "en": "popular, well liked",
+     "pos": "adj",
+     "ex": "Fußball ist in Deutschland sehr beliebt.",
+     "ex_en": "Football is very popular in Germany."
+    },
+    {
+     "de": "der Babysitter",
+     "en": "babysitter (male)",
+     "pos": "noun",
+     "ex": "Am Samstag kommt der Babysitter um sieben Uhr.",
+     "ex_en": "On Saturday the babysitter comes at seven o'clock.",
+     "plural": "die Babysitter"
+    },
+    {
+     "de": "fantastisch",
+     "en": "fantastic, wonderful",
+     "pos": "adj",
+     "ex": "Das Konzert war fantastisch!",
+     "ex_en": "The concert was fantastic!"
+    },
+    {
+     "de": "super",
+     "en": "great, brilliant (informal)",
+     "pos": "adj",
+     "ex": "Das Wetter ist heute super.",
+     "ex_en": "The weather is great today."
+    }
+   ]
+  },
+  {
+   "id": "a2-1-wb-reisen",
+   "title": "Reisen und Verkehr",
+   "title_en": "Travel and getting around",
+   "words": [
+    {
+     "de": "der Fahrplan",
+     "en": "timetable (buses, trains)",
+     "pos": "noun",
+     "ex": "Der Fahrplan hängt an der Haltestelle.",
+     "ex_en": "The timetable is on display at the stop.",
+     "plural": "die Fahrpläne"
+    },
+    {
+     "de": "der Führerschein",
+     "en": "driving licence",
+     "pos": "noun",
+     "ex": "Mit achtzehn macht Lukas den Führerschein.",
+     "ex_en": "At eighteen Lukas gets his driving licence.",
+     "plural": "die Führerscheine"
+    },
+    {
+     "de": "die Garage",
+     "en": "garage",
+     "pos": "noun",
+     "ex": "Das Auto steht in der Garage.",
+     "ex_en": "The car is in the garage.",
+     "plural": "die Garagen"
+    },
+    {
+     "de": "der ICE",
+     "en": "ICE (high-speed train)",
+     "pos": "noun",
+     "ex": "Der ICE nach München fährt um neun Uhr.",
+     "ex_en": "The ICE to Munich leaves at nine.",
+     "plural": "die ICEs"
+    },
+    {
+     "de": "parken",
+     "en": "to park",
+     "pos": "verb",
+     "ex": "Hier darf man nicht parken.",
+     "ex_en": "You're not allowed to park here.",
+     "forms": "parkt, parkte, hat geparkt"
+    },
+    {
+     "de": "das Schiff",
+     "en": "ship, large boat",
+     "pos": "noun",
+     "ex": "Das Schiff fährt von Hamburg nach Norwegen.",
+     "ex_en": "The ship sails from Hamburg to Norway.",
+     "plural": "die Schiffe"
+    },
+    {
+     "de": "der Wagen",
+     "en": "car; carriage (of a train)",
+     "pos": "noun",
+     "ex": "Der Wagen steht vor dem Haus.",
+     "ex_en": "The car is in front of the house.",
+     "plural": "die Wagen"
+    },
+    {
+     "de": "die Postkarte",
+     "en": "postcard",
+     "pos": "noun",
+     "ex": "Aus dem Urlaub schickt Oma eine Postkarte.",
+     "ex_en": "Grandma sends a postcard from her holiday.",
+     "plural": "die Postkarten"
+    },
+    {
+     "de": "verreisen",
+     "en": "to go away on a trip",
+     "pos": "verb",
+     "ex": "Im August verreist Familie Meyer.",
+     "ex_en": "In August the Meyer family goes away.",
+     "forms": "verreist, verreiste, ist verreist"
+    },
+    {
+     "de": "der Kilometer",
+     "en": "kilometre",
+     "pos": "noun",
+     "ex": "Bis Hamburg sind es noch hundert Kilometer.",
+     "ex_en": "It's still a hundred kilometres to Hamburg.",
+     "plural": "die Kilometer"
+    },
+    {
+     "de": "der Tourist",
+     "en": "tourist (male)",
+     "pos": "noun",
+     "ex": "Ein Tourist fragt nach dem Weg zum Dom.",
+     "ex_en": "A tourist asks the way to the cathedral.",
+     "plural": "die Touristen"
+    },
+    {
+     "de": "die Touristin",
+     "en": "tourist (female)",
+     "pos": "noun",
+     "ex": "Die Touristin macht ein Foto von der Brücke.",
+     "ex_en": "The tourist takes a photo of the bridge.",
+     "plural": "die Touristinnen"
+    },
+    {
+     "de": "die Fundsachen (Pl.)",
+     "en": "lost property",
+     "pos": "noun",
+     "ex": "Die Fundsachen sind im Büro am Bahnhof.",
+     "ex_en": "The lost property is in the office at the station.",
+     "plural": "–"
+    },
+    {
+     "de": "das WC",
+     "en": "toilet (on signs)",
+     "pos": "noun",
+     "ex": "Das WC ist im ersten Stock.",
+     "ex_en": "The toilet is on the first floor.",
+     "plural": "die WCs"
+    },
+    {
+     "de": "der Europäer",
+     "en": "a European (male)",
+     "pos": "noun",
+     "ex": "Viele Europäer verreisen im Sommer ans Meer.",
+     "ex_en": "Many Europeans go to the sea in summer.",
+     "plural": "die Europäer"
+    },
+    {
+     "de": "europäisch",
+     "en": "European",
+     "pos": "adj",
+     "ex": "Berlin und Paris sind europäische Hauptstädte.",
+     "ex_en": "Berlin and Paris are European capitals."
+    },
+    {
+     "de": "österreichisch",
+     "en": "Austrian",
+     "pos": "adj",
+     "ex": "Das österreichische Essen schmeckt den Gästen gut.",
+     "ex_en": "The guests like the Austrian food."
+    },
+    {
+     "de": "Luxemburg",
+     "en": "Luxembourg (country and its capital)",
+     "pos": "other",
+     "ex": "Luxemburg liegt zwischen Deutschland, Frankreich und Belgien.",
+     "ex_en": "Luxembourg lies between Germany, France and Belgium."
+    },
+    {
+     "de": "der Franken",
+     "en": "franc (Swiss currency)",
+     "pos": "noun",
+     "ex": "In der Schweiz bezahlt man mit Franken.",
+     "ex_en": "In Switzerland you pay in francs.",
+     "plural": "die Franken"
+    },
+    {
+     "de": "der Cent",
+     "en": "cent",
+     "pos": "noun",
+     "ex": "Das Brötchen kostet fünfzig Cent.",
+     "ex_en": "The bread roll costs fifty cents.",
+     "plural": "die Cents"
+    },
+    {
+     "de": "der Osten",
+     "en": "east",
+     "pos": "noun",
+     "ex": "Im Osten von Deutschland liegt Dresden.",
+     "ex_en": "Dresden is in the east of Germany.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "der Westen",
+     "en": "west",
+     "pos": "noun",
+     "ex": "Köln liegt im Westen von Deutschland.",
+     "ex_en": "Cologne is in the west of Germany.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "der Rundgang",
+     "en": "guided walk, walk around a place",
+     "pos": "noun",
+     "ex": "Nach dem Rundgang durch das Schloss trinken die Gäste Kaffee.",
+     "ex_en": "After the walk round the castle the guests have coffee.",
+     "plural": "die Rundgänge"
+    },
+    {
+     "de": "die Tour",
+     "en": "tour",
+     "pos": "noun",
+     "ex": "Am Sonntag machen die Freunde eine Tour mit dem Fahrrad.",
+     "ex_en": "On Sunday the friends go on a bike tour.",
+     "plural": "die Touren"
+    },
+    {
+     "de": "willkommen",
+     "en": "welcome",
+     "pos": "adj",
+     "ex": "Herzlich willkommen in Wien!",
+     "ex_en": "Welcome to Vienna!"
+    }
+   ]
+  },
+  {
+   "id": "a2-1-wb-aussehen",
+   "title": "Kleidung, Pflege und Einkaufen",
+   "title_en": "Clothes, personal care and shopping",
+   "words": [
+    {
+     "de": "der Anzug",
+     "en": "(man's) suit",
+     "pos": "noun",
+     "ex": "Zur Hochzeit trägt Felix einen dunklen Anzug.",
+     "ex_en": "Felix wears a dark suit to the wedding.",
+     "plural": "die Anzüge"
+    },
+    {
+     "de": "der Stiefel",
+     "en": "boot",
+     "pos": "noun",
+     "ex": "Im Winter braucht man warme Stiefel.",
+     "ex_en": "In winter you need warm boots.",
+     "plural": "die Stiefel"
+    },
+    {
+     "de": "die Kette",
+     "en": "necklace; chain",
+     "pos": "noun",
+     "ex": "Die Kette aus Gold war ein Geschenk.",
+     "ex_en": "The gold necklace was a present.",
+     "plural": "die Ketten"
+    },
+    {
+     "de": "der Ring",
+     "en": "ring",
+     "pos": "noun",
+     "ex": "Sie trägt einen Ring an der linken Hand.",
+     "ex_en": "She wears a ring on her left hand.",
+     "plural": "die Ringe"
+    },
+    {
+     "de": "die Mode",
+     "en": "fashion",
+     "pos": "noun",
+     "ex": "Junge Leute interessieren sich oft für Mode.",
+     "ex_en": "Young people are often interested in fashion.",
+     "plural": "die Moden"
+    },
+    {
+     "de": "das Model",
+     "en": "model",
+     "pos": "noun",
+     "ex": "Das Model zeigt ein langes rotes Kleid.",
+     "ex_en": "The model is showing a long red dress.",
+     "plural": "die Models"
+    },
+    {
+     "de": "die Kosmetik",
+     "en": "cosmetics, beauty care",
+     "pos": "noun",
+     "ex": "In dieser Abteilung gibt es Kosmetik.",
+     "ex_en": "Cosmetics are in this department.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Creme",
+     "en": "cream, lotion (for the skin)",
+     "pos": "noun",
+     "ex": "Im Winter braucht die Haut eine gute Creme.",
+     "ex_en": "In winter skin needs a good cream.",
+     "plural": "die Cremes"
+    },
+    {
+     "de": "das Parfüm",
+     "en": "perfume",
+     "pos": "noun",
+     "ex": "Das Parfüm riecht nach Rosen.",
+     "ex_en": "The perfume smells of roses.",
+     "plural": "die Parfüms"
+    },
+    {
+     "de": "die Seife",
+     "en": "soap",
+     "pos": "noun",
+     "ex": "Die Kinder waschen sich die Hände mit Seife.",
+     "ex_en": "The children wash their hands with soap.",
+     "plural": "die Seifen"
+    },
+    {
+     "de": "das Handtuch",
+     "en": "towel",
+     "pos": "noun",
+     "ex": "Im Hotel liegen frische Handtücher im Bad.",
+     "ex_en": "In the hotel there are fresh towels in the bathroom.",
+     "plural": "die Handtücher"
+    },
+    {
+     "de": "die Wäsche",
+     "en": "laundry, washing; underwear",
+     "pos": "noun",
+     "ex": "Die Wäsche hängt im Garten.",
+     "ex_en": "The laundry is hanging in the garden.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "der Schirm",
+     "en": "umbrella",
+     "pos": "noun",
+     "ex": "Nimm einen Schirm mit, es regnet!",
+     "ex_en": "Take an umbrella, it's raining!",
+     "plural": "die Schirme"
+    },
+    {
+     "de": "blond",
+     "en": "blond, fair-haired",
+     "pos": "adj",
+     "ex": "Das Mädchen hat lange blonde Haare.",
+     "ex_en": "The girl has long blond hair."
+    },
+    {
+     "de": "dick",
+     "en": "fat; thick",
+     "pos": "adj",
+     "ex": "Das Buch ist sehr dick.",
+     "ex_en": "The book is very thick."
+    },
+    {
+     "de": "dünn",
+     "en": "thin, slim",
+     "pos": "adj",
+     "ex": "Der Hund ist zu dünn.",
+     "ex_en": "The dog is too thin."
+    },
+    {
+     "de": "grau",
+     "en": "grey",
+     "pos": "adj",
+     "ex": "Der alte Mann hat graue Haare.",
+     "ex_en": "The old man has grey hair."
+    },
+    {
+     "de": "lila",
+     "en": "purple, mauve (never takes endings)",
+     "pos": "adj",
+     "ex": "Sie trägt heute ein lila Kleid.",
+     "ex_en": "She's wearing a purple dress today."
+    },
+    {
+     "de": "rosa",
+     "en": "pink (never takes endings)",
+     "pos": "adj",
+     "ex": "Das Baby hat eine rosa Mütze.",
+     "ex_en": "The baby has a pink hat."
+    },
+    {
+     "de": "bunt",
+     "en": "colourful, multicoloured",
+     "pos": "adj",
+     "ex": "Im Herbst sind die Blätter bunt.",
+     "ex_en": "In autumn the leaves are colourful."
+    },
+    {
+     "de": "preiswert",
+     "en": "good value, inexpensive",
+     "pos": "adj",
+     "ex": "Das Gemüse auf dem Markt ist preiswert.",
+     "ex_en": "The vegetables at the market are good value."
+    },
+    {
+     "de": "das Einkaufszentrum",
+     "en": "shopping centre, mall",
+     "pos": "noun",
+     "ex": "Am Samstag ist das Einkaufszentrum sehr voll.",
+     "ex_en": "On Saturdays the shopping centre is very full.",
+     "plural": "die Einkaufszentren"
+    },
+    {
+     "de": "die Reinigung",
+     "en": "dry cleaner's; cleaning",
+     "pos": "noun",
+     "ex": "Der Anzug ist noch in der Reinigung.",
+     "ex_en": "The suit is still at the dry cleaner's.",
+     "plural": "die Reinigungen"
+    },
+    {
+     "de": "die Geldbörse",
+     "en": "purse, wallet",
+     "pos": "noun",
+     "ex": "Die Geldbörse liegt in der Tasche.",
+     "ex_en": "The purse is in the bag.",
+     "plural": "die Geldbörsen"
+    },
+    {
+     "de": "der Rucksack",
+     "en": "backpack",
+     "pos": "noun",
+     "ex": "Die Schüler tragen ihre Bücher im Rucksack.",
+     "ex_en": "The pupils carry their books in a backpack.",
+     "plural": "die Rucksäcke"
+    }
+   ]
+  },
+  {
+   "id": "a2-1-wb-menschen",
+   "title": "Menschen, Gesundheit und Gefühle",
+   "title_en": "People, health and feelings",
+   "words": [
+    {
+     "de": "der Ehepartner",
+     "en": "husband or wife, spouse",
+     "pos": "noun",
+     "ex": "Gäste dürfen ihre Ehepartner mitbringen.",
+     "ex_en": "Guests may bring their spouses.",
+     "plural": "die Ehepartner"
+    },
+    {
+     "de": "die Person",
+     "en": "person",
+     "pos": "noun",
+     "ex": "Der Tisch ist für vier Personen.",
+     "ex_en": "The table is for four people.",
+     "plural": "die Personen"
+    },
+    {
+     "de": "schwanger",
+     "en": "pregnant",
+     "pos": "adj",
+     "ex": "Frau Roth ist im sechsten Monat schwanger.",
+     "ex_en": "Ms Roth is six months pregnant."
+    },
+    {
+     "de": "die Grippe",
+     "en": "flu",
+     "pos": "noun",
+     "ex": "Mit Grippe bleibt man besser im Bett.",
+     "ex_en": "With flu it's better to stay in bed.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "der Magen",
+     "en": "stomach",
+     "pos": "noun",
+     "ex": "Nach dem Essen tut dem Kind der Magen weh.",
+     "ex_en": "After the meal the child's stomach hurts.",
+     "plural": "die Mägen"
+    },
+    {
+     "de": "das Mittel",
+     "en": "remedy, medicine; means",
+     "pos": "noun",
+     "ex": "Die Ärztin gibt ihm ein Mittel gegen Husten.",
+     "ex_en": "The doctor gives him a remedy for his cough.",
+     "plural": "die Mittel"
+    },
+    {
+     "de": "wach",
+     "en": "awake",
+     "pos": "adj",
+     "ex": "Um sechs Uhr ist das Baby schon wach.",
+     "ex_en": "At six o'clock the baby is already awake."
+    },
+    {
+     "de": "nervös",
+     "en": "nervous, on edge",
+     "pos": "adj",
+     "ex": "Vor der Prüfung ist Nina sehr nervös.",
+     "ex_en": "Nina is very nervous before the exam."
+    },
+    {
+     "de": "froh",
+     "en": "glad, relieved",
+     "pos": "adj",
+     "ex": "Alle sind froh, dass die Prüfung vorbei ist.",
+     "ex_en": "Everyone's glad that the exam is over."
+    },
+    {
+     "de": "traurig",
+     "en": "sad",
+     "pos": "adj",
+     "ex": "Das Kind ist traurig, weil die Katze weg ist.",
+     "ex_en": "The child is sad because the cat has gone."
+    },
+    {
+     "de": "freundlich",
+     "en": "friendly, polite",
+     "pos": "adj",
+     "ex": "Die Nachbarn sind sehr freundlich.",
+     "ex_en": "The neighbours are very friendly."
+    },
+    {
+     "de": "herzlich",
+     "en": "warm, cordial",
+     "pos": "adj",
+     "ex": "Die Familie begrüßt die Gäste herzlich.",
+     "ex_en": "The family greets the guests warmly."
+    },
+    {
+     "de": "lieb",
+     "en": "kind, sweet, dear (of a person)",
+     "pos": "adj",
+     "ex": "Das ist aber lieb von dir!",
+     "ex_en": "That's really kind of you!"
+    },
+    {
+     "de": "klug",
+     "en": "wise, sensible, clever (good judgement)",
+     "pos": "adj",
+     "ex": "Das war eine kluge Entscheidung.",
+     "ex_en": "That was a wise decision."
+    },
+    {
+     "de": "intelligent",
+     "en": "intelligent",
+     "pos": "adj",
+     "ex": "Die Schülerin ist sehr intelligent.",
+     "ex_en": "The pupil is very intelligent."
+    },
+    {
+     "de": "dumm",
+     "en": "stupid, foolish",
+     "pos": "adj",
+     "ex": "Das war wirklich eine dumme Idee.",
+     "ex_en": "That really was a stupid idea."
+    },
+    {
+     "de": "blöd",
+     "en": "silly; annoying (informal)",
+     "pos": "adj",
+     "ex": "So ein blöder Regen!",
+     "ex_en": "What annoying rain!"
+    },
+    {
+     "de": "komisch",
+     "en": "funny, odd, strange",
+     "pos": "adj",
+     "ex": "Der Kuchen schmeckt komisch.",
+     "ex_en": "The cake tastes odd."
+    },
+    {
+     "de": "furchtbar",
+     "en": "terrible, awful",
+     "pos": "adj",
+     "ex": "Das Wetter war furchtbar.",
+     "ex_en": "The weather was awful."
+    },
+    {
+     "de": "schlimm",
+     "en": "bad, serious (of something unwelcome)",
+     "pos": "adj",
+     "ex": "Die Erkältung ist nicht schlimm.",
+     "ex_en": "The cold isn't serious."
+    },
+    {
+     "de": "romantisch",
+     "en": "romantic",
+     "pos": "adj",
+     "ex": "Das Abendessen am See war sehr romantisch.",
+     "ex_en": "The dinner by the lake was very romantic."
+    },
+    {
+     "de": "aktiv",
+     "en": "active",
+     "pos": "adj",
+     "ex": "Viele Rentner sind noch sehr aktiv.",
+     "ex_en": "Many pensioners are still very active."
+    },
+    {
+     "de": "interessant",
+     "en": "interesting",
+     "pos": "adj",
+     "ex": "Die Ausstellung ist sehr interessant.",
+     "ex_en": "The exhibition is very interesting."
+    },
+    {
+     "de": "schimpfen",
+     "en": "to scold, grumble (mit + Dat. = tell off)",
+     "pos": "verb",
+     "ex": "Der Vater schimpft mit dem Kind.",
+     "ex_en": "The father is telling off the child.",
+     "forms": "schimpft, schimpfte, hat geschimpft"
+    },
+    {
+     "de": "lügen",
+     "en": "to lie, to tell a lie",
+     "pos": "verb",
+     "ex": "Das stimmt nicht, du lügst!",
+     "ex_en": "That's not right, you're lying!",
+     "forms": "lügt, log, hat gelogen"
+    },
+    {
+     "de": "die Lüge",
+     "en": "a lie, untruth",
+     "pos": "noun",
+     "ex": "Das ist eine Lüge!",
+     "ex_en": "That's a lie!",
+     "plural": "die Lügen"
+    },
+    {
+     "de": "hoffen",
+     "en": "to hope (auf + Akk. = for)",
+     "pos": "verb",
+     "ex": "Alle hoffen auf gutes Wetter.",
+     "ex_en": "Everyone's hoping for good weather.",
+     "forms": "hofft, hoffte, hat gehofft"
+    },
+    {
+     "de": "hoffentlich",
+     "en": "hopefully, let's hope",
+     "pos": "adv",
+     "ex": "Hoffentlich kommt der Bus bald.",
+     "ex_en": "Hopefully the bus will come soon."
+    },
+    {
+     "de": "leidtun + Dat.",
+     "en": "to feel sorry (es tut mir leid = I'm sorry); separable",
+     "pos": "verb",
+     "ex": "Das tut mir wirklich leid.",
+     "ex_en": "I'm really sorry about that.",
+     "forms": "tut leid, tat leid, hat leidgetan"
+    },
+    {
+     "de": "die Ahnung",
+     "en": "idea, clue; keine … haben = to have no idea",
+     "pos": "noun",
+     "ex": "Keine Ahnung, wo der Schlüssel ist!",
+     "ex_en": "No idea where the key is!",
+     "plural": "die Ahnungen"
+    },
+    {
+     "de": "egal",
+     "en": "all the same; das ist mir … = I don't care",
+     "pos": "adj",
+     "ex": "Das ist mir egal.",
+     "ex_en": "I don't mind. / It's all the same to me."
+    },
+    {
+     "de": "tschüs",
+     "en": "bye (informal)",
+     "pos": "phrase",
+     "ex": "Tschüs, bis morgen!",
+     "ex_en": "Bye, see you tomorrow!"
+    },
+    {
+     "de": "stark",
+     "en": "strong",
+     "pos": "adj",
+     "ex": "Der Kaffee ist heute sehr stark.",
+     "ex_en": "The coffee is very strong today."
+    },
+    {
+     "de": "schwach",
+     "en": "weak",
+     "pos": "adj",
+     "ex": "Nach der Grippe ist Oma noch schwach.",
+     "ex_en": "After the flu grandma is still weak."
+    }
+   ]
+  },
+  {
+   "id": "a2-1-wb-medien",
+   "title": "Medien und Technik",
+   "title_en": "Media and technology",
+   "words": [
+    {
+     "de": "das E-Book",
+     "en": "e-book",
+     "pos": "noun",
+     "ex": "Im Urlaub liest Clara lieber ein E-Book.",
+     "ex_en": "On holiday Clara prefers reading an e-book.",
+     "plural": "die E-Books"
+    },
+    {
+     "de": "der Fotoapparat",
+     "en": "stills camera (the older word)",
+     "pos": "noun",
+     "ex": "Opa hat noch einen alten Fotoapparat.",
+     "ex_en": "Grandpa still has an old stills camera.",
+     "plural": "die Fotoapparate"
+    },
+    {
+     "de": "die Kamera",
+     "en": "camera (for photos or film)",
+     "pos": "noun",
+     "ex": "Die neue Kamera macht sehr gute Fotos.",
+     "ex_en": "The new camera takes very good photos.",
+     "plural": "die Kameras"
+    },
+    {
+     "de": "die Homepage",
+     "en": "homepage",
+     "pos": "noun",
+     "ex": "Die Öffnungszeiten stehen auf der Homepage.",
+     "ex_en": "The opening hours are on the home page.",
+     "plural": "die Homepages"
+    },
+    {
+     "de": "der Link",
+     "en": "link",
+     "pos": "noun",
+     "ex": "Die Lehrerin schickt den Link per E-Mail.",
+     "ex_en": "The teacher sends the link by e-mail.",
+     "plural": "die Links"
+    },
+    {
+     "de": "das Mobiltelefon",
+     "en": "mobile phone (more formal than Handy)",
+     "pos": "noun",
+     "ex": "Mobiltelefone sind im Unterricht verboten.",
+     "ex_en": "Mobile phones are banned in class.",
+     "plural": "die Mobiltelefone"
+    },
+    {
+     "de": "der PC",
+     "en": "PC, desktop computer",
+     "pos": "noun",
+     "ex": "Der alte PC ist sehr langsam.",
+     "ex_en": "The old PC is very slow.",
+     "plural": "die PCs"
+    },
+    {
+     "de": "die SMS",
+     "en": "text message",
+     "pos": "noun",
+     "ex": "Tim schreibt seiner Mutter eine SMS.",
+     "ex_en": "Tim sends his mother a text.",
+     "plural": "die SMS"
+    },
+    {
+     "de": "das Tablet",
+     "en": "tablet",
+     "pos": "noun",
+     "ex": "Das Kind liest auf dem Tablet.",
+     "ex_en": "The child is reading on the tablet.",
+     "plural": "die Tablets"
+    },
+    {
+     "de": "die Webseite",
+     "en": "web page, website",
+     "pos": "noun",
+     "ex": "Die Webseite von der Stadt ist sehr gut.",
+     "ex_en": "The town's website is very good.",
+     "plural": "die Webseiten"
+    },
+    {
+     "de": "das Radio",
+     "en": "radio",
+     "pos": "noun",
+     "ex": "Beim Frühstück hört Frau Kern Radio.",
+     "ex_en": "Ms Kern listens to the radio at breakfast.",
+     "plural": "die Radios"
+    },
+    {
+     "de": "das Interview",
+     "en": "interview",
+     "pos": "noun",
+     "ex": "Die Journalistin macht ein Interview mit dem Trainer.",
+     "ex_en": "The journalist does an interview with the coach.",
+     "plural": "die Interviews"
+    },
+    {
+     "de": "das Programm",
+     "en": "programme, schedule; TV channel; (software) program",
+     "pos": "noun",
+     "ex": "Was gibt es heute im Programm?",
+     "ex_en": "What's on the programme today?",
+     "plural": "die Programme"
+    },
+    {
+     "de": "der Techniker",
+     "en": "technician",
+     "pos": "noun",
+     "ex": "Ein Techniker repariert das Internet.",
+     "ex_en": "A technician is fixing the internet.",
+     "plural": "die Techniker"
+    },
+    {
+     "de": "der Mechaniker",
+     "en": "mechanic",
+     "pos": "noun",
+     "ex": "Der Mechaniker repariert das Auto.",
+     "ex_en": "The mechanic is repairing the car.",
+     "plural": "die Mechaniker"
+    },
+    {
+     "de": "der Motor",
+     "en": "engine",
+     "pos": "noun",
+     "ex": "Der Motor vom Auto ist kaputt.",
+     "ex_en": "The car's engine is broken.",
+     "plural": "die Motoren"
+    },
+    {
+     "de": "der Motorroller",
+     "en": "motor scooter",
+     "pos": "noun",
+     "ex": "Mit dem Motorroller ist Leo schnell im Büro.",
+     "ex_en": "On his scooter Leo gets to the office quickly.",
+     "plural": "die Motorroller"
+    },
+    {
+     "de": "der Reifen",
+     "en": "tyre",
+     "pos": "noun",
+     "ex": "Der Reifen vom Fahrrad ist kaputt.",
+     "ex_en": "The bicycle tyre is damaged.",
+     "plural": "die Reifen"
+    },
+    {
+     "de": "die Werkstatt",
+     "en": "car repair shop; a craftsman's workroom",
+     "pos": "noun",
+     "ex": "Das Auto ist seit gestern in der Werkstatt.",
+     "ex_en": "The car has been at the repair shop since yesterday.",
+     "plural": "die Werkstätten"
+    },
+    {
+     "de": "die Heizung",
+     "en": "heating; radiator",
+     "pos": "noun",
+     "ex": "Im Winter ist die Heizung an.",
+     "ex_en": "In winter the heating is on.",
+     "plural": "die Heizungen"
+    },
+    {
+     "de": "aktuell",
+     "en": "current, up to date (not \"actual\")",
+     "pos": "adj",
+     "ex": "Die aktuellen Nachrichten stehen im Internet.",
+     "ex_en": "The latest news is on the internet."
+    },
+    {
+     "de": "nützlich",
+     "en": "useful",
+     "pos": "adj",
+     "ex": "Diese App ist sehr nützlich.",
+     "ex_en": "This app is very useful."
+    },
+    {
+     "de": "klappen",
+     "en": "to work out, go well (informal)",
+     "pos": "verb",
+     "ex": "Hat mit dem Termin alles geklappt?",
+     "ex_en": "Did everything work out with the appointment?",
+     "forms": "klappt, klappte, hat geklappt"
+    },
+    {
+     "de": "sich eintragen in + Akk.",
+     "en": "to sign up, enter one's name (in a list); separable",
+     "pos": "verb",
+     "ex": "Bitte tragen Sie sich in die Liste ein.",
+     "ex_en": "Please put your name on the list.",
+     "forms": "trägt sich ein, trug sich ein, hat sich eingetragen"
+    },
+    {
+     "de": "kontrollieren",
+     "en": "to check, inspect",
+     "pos": "verb",
+     "ex": "Im Zug kontrolliert ein Mann die Fahrkarten.",
+     "ex_en": "On the train a man checks the tickets.",
+     "forms": "kontrolliert, kontrollierte, hat kontrolliert"
+    }
+   ]
+  },
+  {
+   "id": "a2-1-wb-zeit",
+   "title": "Zeit und Ort",
+   "title_en": "Time and place",
+   "words": [
+    {
+     "de": "die Sekunde",
+     "en": "a second (of time)",
+     "pos": "noun",
+     "ex": "Warte bitte eine Sekunde!",
+     "ex_en": "Please wait a second!",
+     "plural": "die Sekunden"
+    },
+    {
+     "de": "das Frühjahr",
+     "en": "springtime (a little more formal than Frühling)",
+     "pos": "noun",
+     "ex": "Im Frühjahr kommen die Vögel zurück.",
+     "ex_en": "In spring the birds come back.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "das Neujahr",
+     "en": "New Year's Day (1 January)",
+     "pos": "noun",
+     "ex": "An Neujahr sind die Geschäfte geschlossen.",
+     "ex_en": "The shops are closed on New Year's Day.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "montags",
+     "en": "on Mondays (every week)",
+     "pos": "adv",
+     "ex": "Montags ist das Museum geschlossen.",
+     "ex_en": "The museum is closed on Mondays."
+    },
+    {
+     "de": "mittags",
+     "en": "at midday (regularly)",
+     "pos": "adv",
+     "ex": "Mittags essen die Kinder in der Schule.",
+     "ex_en": "At midday the children eat at school."
+    },
+    {
+     "de": "nachmittags",
+     "en": "in the afternoon(s)",
+     "pos": "adv",
+     "ex": "Nachmittags spielt Sven Fußball.",
+     "ex_en": "Sven plays football in the afternoons."
+    },
+    {
+     "de": "nachts",
+     "en": "at night",
+     "pos": "adv",
+     "ex": "Nachts ist es hier sehr ruhig.",
+     "ex_en": "It's very quiet here at night."
+    },
+    {
+     "de": "vormittags",
+     "en": "in the morning(s), before noon",
+     "pos": "adv",
+     "ex": "Die Praxis ist nur vormittags geöffnet.",
+     "ex_en": "The surgery is only open in the mornings."
+    },
+    {
+     "de": "tagsüber",
+     "en": "during the day",
+     "pos": "adv",
+     "ex": "Tagsüber ist Herr Klein im Büro.",
+     "ex_en": "During the day Mr Klein is in the office."
+    },
+    {
+     "de": "übermorgen",
+     "en": "the day after tomorrow",
+     "pos": "adv",
+     "ex": "Übermorgen fliegt Julia nach Rom.",
+     "ex_en": "Julia flies to Rome the day after tomorrow."
+    },
+    {
+     "de": "vorher",
+     "en": "beforehand, earlier",
+     "pos": "adv",
+     "ex": "Ruf bitte vorher an!",
+     "ex_en": "Please phone beforehand!"
+    },
+    {
+     "de": "endlich",
+     "en": "at last, finally",
+     "pos": "adv",
+     "ex": "Endlich ist Wochenende!",
+     "ex_en": "At last it's the weekend!"
+    },
+    {
+     "de": "erst",
+     "en": "only, not until (later or less than expected)",
+     "pos": "adv",
+     "ex": "Der Zug kommt erst um acht Uhr.",
+     "ex_en": "The train doesn't come until eight o'clock."
+    },
+    {
+     "de": "meistens",
+     "en": "usually, most of the time",
+     "pos": "adv",
+     "ex": "Abends kocht Peter meistens selbst.",
+     "ex_en": "In the evening Peter usually does the cooking himself."
+    },
+    {
+     "de": "erstens",
+     "en": "firstly",
+     "pos": "adv",
+     "ex": "Erstens ist das Hotel zu teuer.",
+     "ex_en": "Firstly, the hotel is too expensive."
+    },
+    {
+     "de": "zweitens",
+     "en": "secondly",
+     "pos": "adv",
+     "ex": "Zweitens ist der Strand sehr weit weg.",
+     "ex_en": "Secondly, the beach is very far away."
+    },
+    {
+     "de": "letzte",
+     "en": "last, most recent (always with an ending)",
+     "pos": "adj",
+     "ex": "Im letzten Jahr war Familie Bauer in Italien.",
+     "ex_en": "Last year the Bauer family was in Italy."
+    },
+    {
+     "de": "vorbei",
+     "en": "over, finished; past",
+     "pos": "adv",
+     "ex": "Der Sommer ist vorbei.",
+     "ex_en": "The summer is over."
+    },
+    {
+     "de": "drinnen",
+     "en": "inside, indoors",
+     "pos": "adv",
+     "ex": "Bei Regen spielen die Kinder drinnen.",
+     "ex_en": "When it rains, the children play indoors."
+    },
+    {
+     "de": "drüben",
+     "en": "over there, on the other side",
+     "pos": "adv",
+     "ex": "Die Apotheke ist da drüben.",
+     "ex_en": "The pharmacy is over there."
+    },
+    {
+     "de": "nebenan",
+     "en": "next door",
+     "pos": "adv",
+     "ex": "Die Leute von nebenan haben einen Hund.",
+     "ex_en": "The people next door have a dog."
+    },
+    {
+     "de": "überall",
+     "en": "everywhere",
+     "pos": "adv",
+     "ex": "Die Mutter sucht überall nach dem Schlüssel.",
+     "ex_en": "The mother is looking everywhere for the key."
+    },
+    {
+     "de": "her",
+     "en": "towards the speaker, this way",
+     "pos": "adv",
+     "ex": "Komm mal her!",
+     "ex_en": "Come over here!"
+    },
+    {
+     "de": "heraus",
+     "en": "out (towards the speaker)",
+     "pos": "adv",
+     "ex": "Der Hund kommt aus dem Haus heraus.",
+     "ex_en": "The dog comes out of the house."
+    },
+    {
+     "de": "herein",
+     "en": "in (towards the speaker)",
+     "pos": "adv",
+     "ex": "Kommen Sie doch herein!",
+     "ex_en": "Do come in!"
+    },
+    {
+     "de": "vorwärts",
+     "en": "forwards",
+     "pos": "adv",
+     "ex": "Das Auto fährt langsam vorwärts.",
+     "ex_en": "The car moves slowly forwards."
+    }
+   ]
+  },
+  {
+   "id": "a2-1-wb-mengen",
+   "title": "Mengen und kleine Wörter",
+   "title_en": "Amounts and useful little words",
+   "words": [
+    {
+     "de": "einige",
+     "en": "some, a few",
+     "pos": "pron",
+     "ex": "Einige Gäste sind schon da.",
+     "ex_en": "Some guests are already here."
+    },
+    {
+     "de": "manche",
+     "en": "some (but not others), certain ones",
+     "pos": "pron",
+     "ex": "Manche Leute trinken keinen Kaffee.",
+     "ex_en": "Some people don't drink coffee."
+    },
+    {
+     "de": "die meisten",
+     "en": "most (of them), the majority",
+     "pos": "pron",
+     "ex": "Die meisten Schüler kommen mit dem Bus.",
+     "ex_en": "Most pupils come by bus."
+    },
+    {
+     "de": "die Menge",
+     "en": "amount; crowd; eine … = a lot",
+     "pos": "noun",
+     "ex": "Der Junge isst eine große Menge Nudeln.",
+     "ex_en": "The boy eats a large amount of pasta.",
+     "plural": "die Mengen"
+    },
+    {
+     "de": "genug",
+     "en": "enough",
+     "pos": "adv",
+     "ex": "Haben wir genug Brot für alle?",
+     "ex_en": "Do we have enough bread for everyone?"
+    },
+    {
+     "de": "mindestens",
+     "en": "at least (no fewer than a number)",
+     "pos": "adv",
+     "ex": "Der Kurs dauert mindestens drei Monate.",
+     "ex_en": "The course lasts at least three months."
+    },
+    {
+     "de": "wenigstens",
+     "en": "at least (that's something, at any rate)",
+     "pos": "adv",
+     "ex": "Es regnet, aber wenigstens ist es warm.",
+     "ex_en": "It's raining, but at least it's warm."
+    },
+    {
+     "de": "einzeln",
+     "en": "individually, one by one",
+     "pos": "adj",
+     "ex": "Die Schüler kommen einzeln zur Prüfung.",
+     "ex_en": "The pupils come to the exam one by one."
+    },
+    {
+     "de": "sogar",
+     "en": "even (and that is surprising)",
+     "pos": "adv",
+     "ex": "Herr Neumann arbeitet sogar am Sonntag.",
+     "ex_en": "Mr Neumann even works on Sundays."
+    },
+    {
+     "de": "besonders",
+     "en": "especially, particularly",
+     "pos": "adv",
+     "ex": "Der Kuchen schmeckt besonders gut.",
+     "ex_en": "The cake tastes especially good."
+    },
+    {
+     "de": "genau",
+     "en": "exactly, precisely",
+     "pos": "adv",
+     "ex": "Es ist genau zwölf Uhr.",
+     "ex_en": "It's exactly twelve o'clock."
+    },
+    {
+     "de": "deutlich",
+     "en": "clear(ly), distinct(ly)",
+     "pos": "adj",
+     "ex": "Bitte sprechen Sie deutlich!",
+     "ex_en": "Please speak clearly!"
+    },
+    {
+     "de": "echt",
+     "en": "genuine; really (informal)",
+     "pos": "adj",
+     "ex": "Der Ring ist aus echtem Gold.",
+     "ex_en": "The ring is made of real gold."
+    },
+    {
+     "de": "eigen",
+     "en": "own (belonging to oneself)",
+     "pos": "adj",
+     "ex": "Das Kind hat ein eigenes Zimmer.",
+     "ex_en": "The child has its own room."
+    },
+    {
+     "de": "selbst",
+     "en": "-self, personally, without help",
+     "pos": "adv",
+     "ex": "Den Kuchen hat Oma selbst gebacken.",
+     "ex_en": "Grandma baked the cake herself."
+    },
+    {
+     "de": "total",
+     "en": "totally, completely (informal)",
+     "pos": "adv",
+     "ex": "Der Film war total langweilig.",
+     "ex_en": "The film was totally boring."
+    },
+    {
+     "de": "typisch",
+     "en": "typical",
+     "pos": "adj",
+     "ex": "Regen ist typisch für Hamburg.",
+     "ex_en": "Rain is typical of Hamburg."
+    },
+    {
+     "de": "verschieden",
+     "en": "various; differing from each other",
+     "pos": "adj",
+     "ex": "Im Laden gibt es verschiedene Sorten Käse.",
+     "ex_en": "The shop has various kinds of cheese."
+    },
+    {
+     "de": "privat",
+     "en": "private, personal",
+     "pos": "adj",
+     "ex": "Das ist ein privates Gespräch.",
+     "ex_en": "That's a private conversation."
+    },
+    {
+     "de": "offen",
+     "en": "open",
+     "pos": "adj",
+     "ex": "Das Fenster ist offen.",
+     "ex_en": "The window is open."
+    },
+    {
+     "de": "voll",
+     "en": "full",
+     "pos": "adj",
+     "ex": "Der Zug ist heute sehr voll.",
+     "ex_en": "The train is very full today."
+    },
+    {
+     "de": "der Meter",
+     "en": "metre",
+     "pos": "noun",
+     "ex": "Der Baum ist zehn Meter hoch.",
+     "ex_en": "The tree is ten metres tall.",
+     "plural": "die Meter"
+    },
+    {
+     "de": "das Kilogramm",
+     "en": "kilogram (formal; everyday: das Kilo)",
+     "pos": "noun",
+     "ex": "Das Paket wiegt drei Kilogramm.",
+     "ex_en": "The parcel weighs three kilograms.",
+     "plural": "die Kilogramme"
+    },
+    {
+     "de": "der Rest",
+     "en": "rest, remainder",
+     "pos": "noun",
+     "ex": "Den Rest essen wir morgen.",
+     "ex_en": "We'll eat the rest tomorrow.",
+     "plural": "die Reste"
+    },
+    {
+     "de": "das Ding",
+     "en": "thing, object, gadget",
+     "pos": "noun",
+     "ex": "Was ist denn das für ein Ding?",
+     "ex_en": "What kind of thing is that?",
+     "plural": "die Dinge"
+    },
+    {
+     "de": "die Sache",
+     "en": "matter, affair; thing (plural = belongings)",
+     "pos": "noun",
+     "ex": "Pack bitte deine Sachen ein!",
+     "ex_en": "Please pack your things!",
+     "plural": "die Sachen"
+    },
+    {
+     "de": "außer + Dat.",
+     "en": "except (for), apart from",
+     "pos": "prep",
+     "ex": "Außer dem Direktor waren alle da.",
+     "ex_en": "Everyone was there except the head."
+    },
+    {
+     "de": "anders",
+     "en": "different(ly), in another way",
+     "pos": "adv",
+     "ex": "Heute sieht die Stadt ganz anders aus.",
+     "ex_en": "The town looks completely different today."
+    },
+    {
+     "de": "die Reihe",
+     "en": "row; series; turn",
+     "pos": "noun",
+     "ex": "Die Gäste sitzen in der ersten Reihe.",
+     "ex_en": "The guests are sitting in the first row.",
+     "plural": "die Reihen"
+    }
+   ]
+  },
+  {
+   "id": "a2-1-wb-alltag",
+   "title": "Wetter und Alltag",
+   "title_en": "Weather and everyday actions",
+   "words": [
+    {
+     "de": "neblig",
+     "en": "foggy",
+     "pos": "adj",
+     "ex": "Am Morgen ist es oft neblig.",
+     "ex_en": "It's often foggy in the morning."
+    },
+    {
+     "de": "der Himmel",
+     "en": "sky; heaven",
+     "pos": "noun",
+     "ex": "Heute ist der Himmel blau.",
+     "ex_en": "The sky is blue today.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Wolke",
+     "en": "cloud",
+     "pos": "noun",
+     "ex": "Am Himmel sind keine Wolken.",
+     "ex_en": "There are no clouds in the sky.",
+     "plural": "die Wolken"
+    },
+    {
+     "de": "nass",
+     "en": "wet",
+     "pos": "adj",
+     "ex": "Nach dem Regen ist die Straße nass.",
+     "ex_en": "After the rain the road is wet."
+    },
+    {
+     "de": "kühl",
+     "en": "cool, chilly",
+     "pos": "adj",
+     "ex": "Am Abend wird es kühl.",
+     "ex_en": "It gets chilly in the evening."
+    },
+    {
+     "de": "hart",
+     "en": "hard",
+     "pos": "adj",
+     "ex": "Das Brot ist hart.",
+     "ex_en": "The bread is hard."
+    },
+    {
+     "de": "weich",
+     "en": "soft",
+     "pos": "adj",
+     "ex": "Das Bett ist sehr weich.",
+     "ex_en": "The bed is very soft."
+    },
+    {
+     "de": "tief",
+     "en": "deep; low",
+     "pos": "adj",
+     "ex": "Der See ist hier sehr tief.",
+     "ex_en": "The lake is very deep here."
+    },
+    {
+     "de": "rund",
+     "en": "round; about, approximately",
+     "pos": "adj",
+     "ex": "Der Tisch ist rund.",
+     "ex_en": "The table is round."
+    },
+    {
+     "de": "schmutzig",
+     "en": "dirty",
+     "pos": "adj",
+     "ex": "Nach dem Spiel sind die Schuhe schmutzig.",
+     "ex_en": "After the game the shoes are dirty."
+    },
+    {
+     "de": "gefährlich",
+     "en": "dangerous",
+     "pos": "adj",
+     "ex": "Der Weg in den Bergen ist gefährlich.",
+     "ex_en": "The path in the mountains is dangerous."
+    },
+    {
+     "de": "vorsichtig",
+     "en": "careful, cautious",
+     "pos": "adj",
+     "ex": "Fahr bitte vorsichtig!",
+     "ex_en": "Please drive carefully!"
+    },
+    {
+     "de": "fallen",
+     "en": "to fall, drop",
+     "pos": "verb",
+     "ex": "Im Herbst fallen die Blätter von den Bäumen.",
+     "ex_en": "In autumn the leaves fall from the trees.",
+     "forms": "fällt, fiel, ist gefallen"
+    },
+    {
+     "de": "aufmachen",
+     "en": "to open; separable",
+     "pos": "verb",
+     "ex": "Kannst du bitte das Fenster aufmachen?",
+     "ex_en": "Can you open the window, please?",
+     "forms": "macht auf, machte auf, hat aufgemacht"
+    },
+    {
+     "de": "zumachen",
+     "en": "to close, shut; separable",
+     "pos": "verb",
+     "ex": "Mach bitte die Tür zu!",
+     "ex_en": "Please close the door!",
+     "forms": "macht zu, machte zu, hat zugemacht"
+    },
+    {
+     "de": "ansehen",
+     "en": "to look at, watch (sich etw. …); separable",
+     "pos": "verb",
+     "ex": "Am Abend sehen sich die Eltern einen Film an.",
+     "ex_en": "In the evening the parents watch a film.",
+     "forms": "sieht an, sah an, hat angesehen"
+    },
+    {
+     "de": "merken",
+     "en": "to notice; sich etw. … = to memorise",
+     "pos": "verb",
+     "ex": "Kai hat den Fehler nicht gemerkt.",
+     "ex_en": "Kai didn't notice the mistake.",
+     "forms": "merkt, merkte, hat gemerkt"
+    },
+    {
+     "de": "rufen",
+     "en": "to call, shout",
+     "pos": "verb",
+     "ex": "Die Mutter ruft die Kinder zum Essen.",
+     "ex_en": "The mother calls the children to dinner.",
+     "forms": "ruft, rief, hat gerufen"
+    },
+    {
+     "de": "wecken",
+     "en": "to wake (someone else)",
+     "pos": "verb",
+     "ex": "Der Vater weckt die Kinder um sieben Uhr.",
+     "ex_en": "The father wakes the children at seven o'clock.",
+     "forms": "weckt, weckte, hat geweckt"
+    },
+    {
+     "de": "wechseln",
+     "en": "to change (money, trains, a job); to swap",
+     "pos": "verb",
+     "ex": "Vor der Reise wechselt Herr Ott Geld.",
+     "ex_en": "Before the trip Mr Ott changes money.",
+     "forms": "wechselt, wechselte, hat gewechselt"
+    },
+    {
+     "de": "ändern",
+     "en": "to change, alter (make different)",
+     "pos": "verb",
+     "ex": "Die Firma ändert ihre Öffnungszeiten.",
+     "ex_en": "The company is changing its opening hours.",
+     "forms": "ändert, änderte, hat geändert"
+    },
+    {
+     "de": "verlieren",
+     "en": "to lose",
+     "pos": "verb",
+     "ex": "Das Kind hat seinen Schlüssel verloren.",
+     "ex_en": "The child has lost its key.",
+     "forms": "verliert, verlor, hat verloren"
+    },
+    {
+     "de": "sich setzen",
+     "en": "to sit down (the movement)",
+     "pos": "verb",
+     "ex": "Setzen Sie sich bitte!",
+     "ex_en": "Please sit down!",
+     "forms": "setzt sich, setzte sich, hat sich gesetzt"
+    },
+    {
+     "de": "reden",
+     "en": "to talk (often informal)",
+     "pos": "verb",
+     "ex": "Die Freundinnen reden viel über die Arbeit.",
+     "ex_en": "The friends talk a lot about work.",
+     "forms": "redet, redete, hat geredet"
+    },
+    {
+     "de": "sich unterhalten mit + Dat.",
+     "en": "to chat, have a conversation",
+     "pos": "verb",
+     "ex": "Tina unterhält sich lange mit ihrer Nachbarin.",
+     "ex_en": "Tina has a long chat with her neighbour.",
+     "forms": "unterhält sich, unterhielt sich, hat sich unterhalten"
+    },
+    {
+     "de": "die Ruhe",
+     "en": "quiet, peace, calm",
+     "pos": "noun",
+     "ex": "Nach der Arbeit braucht Frau Lenz ihre Ruhe.",
+     "ex_en": "After work Ms Lenz needs her peace and quiet.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "wahr",
+     "en": "true",
+     "pos": "adj",
+     "ex": "Das ist nicht wahr!",
+     "ex_en": "That isn't true!"
+    },
+    {
+     "de": "die Rose",
+     "en": "rose",
+     "pos": "noun",
+     "ex": "Er schenkt seiner Frau rote Rosen.",
+     "ex_en": "He gives his wife red roses.",
+     "plural": "die Rosen"
+    }
+   ]
+  }
+ ]
+}

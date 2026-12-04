@@ -1,0 +1,53 @@
+<!--card {"id": "dative-and-accusative-order", "title": "Dative and accusative: which comes first", "level": "A2", "summary": "With two nouns the dative normally comes before the accusative. When the accusative becomes a pronoun, the pronoun comes first.", "points": ["a2-03/dativ-akkusativ-verben"]} -->
+<style>
+  .ex-stage .ex-tok.bg-dat { background: var(--dat-soft); }
+  .ex-stage .ex-tok.bg-akk { background: var(--akk-soft); }
+  .ex-stage .ex-tok.on { box-shadow: 0 0 0 2px var(--accent); }
+  .ex-tok.swap { display: inline-grid; justify-items: center; }
+  .swap > span { grid-area: 1 / 1; transition: opacity .25s; }
+</style>
+<p class="ex-idea">With two nouns, the <b class="c-dat">dative</b> normally comes before the <b class="c-akk">accusative</b>. If the accusative becomes a pronoun, the pronoun comes first.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <div class="ex-sentence">
+      <span class="ex-tok" data-t="ich">Ich</span>
+      <span class="ex-tok verb" data-t="gebe">gebe</span>
+      <span class="ex-tok bg-dat c-dat" data-t="dat">dem Kind</span>
+      <span class="ex-tok swap bg-akk c-akk" data-t="akk"><span data-t="ball">den Ball</span><span data-t="ihn">ihn</span></span>
+    </div>
+  </div>
+  <div class="ex-step" data-order="ich gebe dat akk" data-on="dat akk">Two nouns: first who gets it (dative), then what is given (accusative). <span class="de" data-say="Ich gebe dem Kind den Ball.">Ich gebe dem Kind den Ball.</span> <span class="en">I give the child the ball.</span></div>
+  <div class="ex-step" data-order="ich gebe akk dat" data-hide="ball" data-show="ihn" data-on="akk">Now we know which ball, so masculine <span class="de">den Ball</span> becomes <span class="de">ihn</span>. A pronoun goes before a noun, so <span class="de">ihn</span> moves in front of <span class="de">dem Kind</span>. <span class="de" data-say="Ich gebe ihn dem Kind.">Ich gebe ihn dem Kind.</span> <span class="en">I give it to the child.</span></div>
+</div>
+<div class="ex-list">
+  <div class="ex-ex"><span class="de" data-say="Tom leiht seinem Bruder die Jacke.">Tom leiht <b class="c-dat">seinem Bruder</b> <b class="c-akk">die Jacke</b>.</span><span class="en">Tom lends his brother the jacket.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Tom leiht sie seinem Bruder.">Tom leiht <b class="c-akk">sie</b> <b class="c-dat">seinem Bruder</b>.</span><span class="en">Tom lends it to his brother.</span></div>
+</div>
+<p class="ex-pitfall">English says <i>give it to my brother</i>. German has no word for <i>to</i> here, because the dative does that job: <span class="de" data-say="Ich gebe es meinem Bruder.">Ich gebe es meinem Bruder.</span></p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">I'm bringing my father the coffee.</span><span class="ex-a de">Ich bringe meinem Vater den Kaffee.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">I'm sending it (das Foto) to my grandma.</span><span class="ex-a de">Ich schicke es meiner Oma.</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Ich kaufe ___ Sohn ein Eis. (mein)", "answers": ["meinem"], "en": "I'm buying my son an ice cream.", "explain": "The son gets the ice cream, so he is dative and comes first."},
+{"type": "gap", "prompt": "Anna schickt ___ Tante einen Brief. (ihr)", "answers": ["ihrer"], "en": "Anna is sending her aunt a letter.", "explain": "The aunt gets the letter, so she is dative: feminine ihrer."},
+{"type": "gap", "prompt": "Der Kellner bringt dem Gast ___ Suppe.", "answers": ["die"], "en": "The waiter brings the guest the soup.", "explain": "The soup is what is brought, so it is accusative: feminine die."},
+{"type": "gap", "prompt": "Der Pullover? Ich schenke ___ meinem Onkel.", "answers": ["ihn"], "en": "The jumper? I'm giving it to my uncle.", "explain": "der Pullover is masculine, so the accusative pronoun is ihn. It comes before the noun."},
+{"type": "gap", "prompt": "Die Tasche? Ich leihe ___ meiner Kollegin.", "answers": ["sie"], "en": "The bag? I'm lending it to my colleague.", "explain": "die Tasche is feminine, so the accusative pronoun is sie. It comes before the noun."},
+{"type": "gap", "prompt": "Das Geschenk? Wir geben ___ unserer Lehrerin.", "answers": ["es"], "en": "The present? We're giving it to our teacher.", "explain": "das Geschenk is neuter, so the accusative pronoun is es. It comes before the noun."},
+{"type": "choice", "prompt": "Which sentence has the normal word order?", "options": ["Lena zeigt das Zimmer ihrem Freund.", "Lena zeigt ihrem Freund das Zimmer.", "Lena zeigt zu ihrem Freund das Zimmer."], "answer": 1, "explain": "With two nouns, the dative (ihrem Freund) normally comes before the accusative (das Zimmer). German needs no zu here."},
+{"type": "choice", "prompt": "Der Kuchen? Ich gebe ___.", "options": ["meiner Mutter ihn", "ihn meiner Mutter", "ihn zu meiner Mutter"], "answer": 1, "explain": "The pronoun ihn goes before the noun, and the dative needs no zu."},
+{"type": "choice", "prompt": "Das Handy? Er gibt ___ seiner Tochter.", "options": ["ihn", "sie", "es"], "answer": 2, "explain": "das Handy is neuter, so the accusative pronoun is es."},
+{"type": "choice", "prompt": "Which sentence is wrong?", "options": ["Ich schicke meinem Chef die E-Mail.", "Ich schicke sie meinem Chef.", "Ich schicke meinem Chef sie."], "answer": 2, "explain": "A pronoun goes before a noun, so sie must come before meinem Chef."},
+{"type": "order", "words": ["Karte", ".", "ihrem", "kauft", "eine", "Sarah", "Bruder"], "answers": ["Sarah kauft ihrem Bruder eine Karte.", "Ihrem Bruder kauft Sarah eine Karte.", "Eine Karte kauft Sarah ihrem Bruder."]},
+{"type": "order", "words": ["den", "es", "Lehrer", ".", "erklärt", "Kindern", "Der"], "answers": ["Der Lehrer erklärt es den Kindern.", "Den Kindern erklärt es der Lehrer.", "Den Kindern erklärt der Lehrer es."], "explain": "The pronoun es comes before the noun den Kindern."},
+{"type": "order", "words": ["gezeigt", "unseren", "Wir", "sie", ".", "haben", "Nachbarn"], "answers": ["Wir haben sie unseren Nachbarn gezeigt.", "Unseren Nachbarn haben wir sie gezeigt.", "Sie haben wir unseren Nachbarn gezeigt."], "explain": "The pronoun sie comes before the noun unseren Nachbarn, and the participle goes to the end."},
+{"type": "transform", "prompt": "Replace the accusative noun with a pronoun: Ich leihe meinem Freund das Auto.", "answers": ["Ich leihe es meinem Freund."], "explain": "das Auto becomes es and moves in front of the dative noun."},
+{"type": "transform", "prompt": "Replace the accusative noun with a pronoun: Die Mutter gibt dem Baby die Milch.", "answers": ["Die Mutter gibt sie dem Baby."], "explain": "die Milch becomes sie and moves in front of the dative noun."},
+{"type": "transform", "prompt": "Replace the accusative noun with a pronoun: Der Vater kauft seinen Töchtern die Schuhe.", "answers": ["Der Vater kauft sie seinen Töchtern."], "explain": "The plural die Schuhe becomes sie and moves in front of the dative noun."},
+{"type": "transform", "prompt": "Replace the pronoun with the noun das Bild and use the normal word order: Ich zeige es meiner Mutter.", "answers": ["Ich zeige meiner Mutter das Bild."], "explain": "With two nouns, the dative comes first again."},
+{"type": "translate", "prompt": "We're giving the teacher (female) the flowers. (schenken)", "answers": ["Wir schenken der Lehrerin die Blumen.", "Der Lehrerin schenken wir die Blumen.", "Die Blumen schenken wir der Lehrerin."]},
+{"type": "translate", "prompt": "I'm lending it (der Schirm) to my uncle. (leihen)", "answers": ["Ich leihe ihn meinem Onkel.", "Meinem Onkel leihe ich ihn."], "explain": "der Schirm becomes ihn and comes before the noun. The dative replaces English to."},
+{"type": "translate", "prompt": "She gave it (das Buch) to her brother. (geben)", "answers": ["Sie hat es ihrem Bruder gegeben.", "Ihrem Bruder hat sie es gegeben.", "Sie gab es ihrem Bruder.", "Ihrem Bruder gab sie es."], "explain": "das Buch becomes es and comes before the noun. German uses no zu here."}
+] -->

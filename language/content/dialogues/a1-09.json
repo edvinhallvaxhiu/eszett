@@ -1,0 +1,58 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a1-09",
+ "title": "Der erste Arbeitstag",
+ "setting_en": "It's your first day at a new job in an office in Frankfurt. Your team leader welcomes you and explains how things work.",
+ "role": "Frau Schneider, about 45, team leader in an office. Friendly but businesslike. Uses 'Sie'. Speaks in short, simple A1 sentences, uses müssen, dürfen and 'man' to explain the rules (working hours, breaks, no phone calls in meetings, the coffee machine), and accusative pronouns when she introduces colleagues (Kennen Sie ihn schon?).",
+ "opener": "Guten Morgen! Ich bin Frau Schneider, Ihre Teamleiterin. Herzlich willkommen! Sie sind neu hier, richtig?",
+ "beats": [
+  {
+   "partner": "Welcomes the learner, introduces herself as team leader and asks if they're new.",
+   "task": "Say yes, then give your name and your job.",
+   "guide": "Yes, my name is … and I'm a …",
+   "model": "Ja, ich heiße … und ich bin … von Beruf."
+  },
+  {
+   "partner": "Says she'll explain how things work and asks if they have questions.",
+   "task": "Ask when you have to be here in the morning.",
+   "guide": "When do I have to be here in the morning?",
+   "model": "Wann muss ich morgens hier sein?"
+  },
+  {
+   "partner": "Says at half past eight, and that you have to be punctual.",
+   "task": "Ask when you finish work.",
+   "guide": "Okay. And when do I finish work?",
+   "model": "Gut. Und wann habe ich Feierabend?"
+  },
+  {
+   "partner": "Says at five o'clock, and on Fridays already at three.",
+   "task": "Ask what you have to do today.",
+   "guide": "Great. What do I have to do today?",
+   "model": "Super. Was muss ich heute machen?"
+  },
+  {
+   "partner": "Says first they meet the team, points to Herr Wolf and asks: Kennen Sie ihn schon?",
+   "task": "Say you don't know him yet.",
+   "guide": "No, I don't know him yet.",
+   "model": "Nein, ich kenne ihn noch nicht."
+  },
+  {
+   "partner": "Says she'll introduce him later, then explains the rules: no phone calls in meetings, no smoking.",
+   "task": "Repeat one rule to check you understood it.",
+   "guide": "So you're not allowed to make phone calls in meetings, right?",
+   "model": "Also: Man darf in Besprechungen nicht telefonieren, richtig?"
+  },
+  {
+   "partner": "Confirms it and says the coffee machine is in the kitchen.",
+   "task": "Ask if you may have a coffee now.",
+   "guide": "May I have a coffee now?",
+   "model": "Darf ich jetzt einen Kaffee trinken?"
+  },
+  {
+   "partner": "Says yes, of course, adds that the meeting is at ten, and wishes them a good first day.",
+   "task": "Thank Frau Schneider and say everything is clear.",
+   "guide": "All right, thank you very much!",
+   "model": "Alles klar, vielen Dank!"
+  }
+ ]
+}

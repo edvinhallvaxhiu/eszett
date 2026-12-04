@@ -1,0 +1,58 @@
+<!--card {"id": "subordinate-clause-first", "title": "Subordinate clause first: verb, comma, verb", "level": "B1", "summary": "A subordinate clause at the front counts as position 1, so the main clause starts with its verb: verb, comma, verb.", "points": ["b1-01/temporale-nebensaetze-nachdem-bevor"]} -->
+<style>
+  .sf-mark { margin-left: -3px; font-family: var(--serif); font-size: 17px; }
+  .sf-cap { display: inline-grid; justify-items: center; }
+  .sf-cap > span { grid-area: 1 / 1; transition: opacity .25s; }
+</style>
+<p class="ex-idea">A subordinate clause at the front counts as <b>position 1</b>, so the main clause starts with its verb: <b>verb, comma, verb</b>.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <div class="ex-sentence">
+      <span class="ex-tok" data-t="ich1"><span class="sf-cap"><span data-t="big-i">I</span><span data-t="small-i">i</span></span>ch</span>
+      <span class="ex-tok verb" data-t="trinke">trinke</span>
+      <span class="ex-tok" data-t="kaffee">einen Kaffee</span>
+      <span class="sf-mark" data-t="comma">,</span>
+      <span class="ex-tok" data-t="bevor"><span class="sf-cap"><span data-t="small-b">b</span><span data-t="big-b">B</span></span>evor</span>
+      <span class="ex-tok" data-t="ich2">ich</span>
+      <span class="ex-tok" data-t="arbeit">zur Arbeit</span>
+      <span class="ex-tok verb" data-t="fahre">fahre</span>
+      <span class="sf-mark" data-t="stop">.</span>
+    </div>
+  </div>
+  <div class="ex-step" data-order="ich1 trinke kaffee comma bevor ich2 arbeit fahre stop" data-on="trinke fahre">Main clause first: the verb is in position 2, and <span class="de">fahre</span> ends the <span class="de">bevor</span> clause.</div>
+  <div class="ex-step" data-order="bevor ich2 arbeit fahre comma ich1 trinke kaffee stop" data-show="big-b small-i" data-hide="small-b big-i" data-on="bevor">Move the <span class="de">bevor</span> clause to the front. It's now one long position 1. The main clause isn't right yet.</div>
+  <div class="ex-step" data-order="bevor ich2 arbeit fahre comma trinke ich1 kaffee stop" data-on="fahre trinke">The verb must be in position 2, so <span class="de">trinke</span> jumps before <span class="de">ich</span>. <span class="de" data-say="Bevor ich zur Arbeit fahre, trinke ich einen Kaffee.">Bevor ich zur Arbeit fahre, trinke ich einen Kaffee.</span> <span class="en">Before I go to work, I have a coffee.</span></div>
+</div>
+<div class="ex-list">
+  <div class="ex-ex"><span class="de" data-say="Während das Baby schläft, lese ich.">Während das Baby <b>schläft</b>, <b>lese</b> ich.</span><span class="en">While the baby is sleeping, I read.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Seit ich hier wohne, fahre ich Rad.">Seit ich hier <b>wohne</b>, <b>fahre</b> ich Rad.</span><span class="en">Since I've been living here, I've been cycling.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Nachdem wir gegessen hatten, gingen wir spazieren.">Nachdem wir gegessen <b>hatten</b>, <b>gingen</b> wir spazieren.</span><span class="en">After we had eaten, we went for a walk.</span></div>
+</div>
+<p class="ex-pitfall">English keeps the subject first: <em>before I go, I have a coffee</em>. In German, <span class="de">Bevor ich gehe, ich trinke einen Kaffee</span> is wrong. The verb comes right after the comma.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">While you're sleeping, I'll clean the kitchen.</span><span class="ex-a de">Während du schläfst, putze ich die Küche.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">Since I've been working here, I've been getting up early.</span><span class="ex-a de">Seit ich hier arbeite, stehe ich früh auf.</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Bevor ich ins Bett gehe, ___ ich noch ein Kapitel. (lesen)", "answers": ["lese"], "en": "Before I go to bed, I read another chapter."},
+{"type": "gap", "prompt": "Nachdem wir die Wohnung geputzt hatten, ___ wir eine Pause. (machen, Präteritum)", "answers": ["machten"], "en": "After we had cleaned the flat, we took a break."},
+{"type": "gap", "prompt": "Während die Kinder in der Schule sind, ___ er zu Hause. (arbeiten)", "answers": ["arbeitet"], "en": "While the children are at school, he works at home."},
+{"type": "gap", "prompt": "Seit sie in München lebt, ___ sie viel mit dem Rad. (fahren)", "answers": ["fährt"], "en": "Since she's been living in Munich, she's been cycling a lot."},
+{"type": "gap", "prompt": "Bis der Arzt kommt, ___ wir im Wartezimmer. (bleiben)", "answers": ["bleiben"], "en": "We'll stay in the waiting room until the doctor comes."},
+{"type": "gap", "prompt": "Als ich klein ___, ___ ich Angst vor Hunden. (sein, haben; Präteritum)", "answers": ["war | hatte"], "en": "When I was little, I was afraid of dogs."},
+{"type": "gap", "prompt": "Nachdem Tom die E-Mail gelesen ___, antwortet er sofort.", "answers": ["hat"], "en": "After Tom has read the e-mail, he replies straight away."},
+{"type": "choice", "prompt": "Nachdem der Film zu Ende war, …", "options": ["wir gingen nach Hause.", "gingen wir nach Hause.", "nach Hause wir gingen."], "answer": 1},
+{"type": "choice", "prompt": "Bevor er einkauft, …", "options": ["schreibt er eine Liste.", "er schreibt eine Liste.", "er eine Liste schreibt."], "answer": 0},
+{"type": "choice", "prompt": "Which sentence is right?", "options": ["Seit ich Sport mache, ich schlafe besser.", "Seit ich mache Sport, schlafe ich besser.", "Seit ich Sport mache, schlafe ich besser."], "answer": 2, "explain": "The verb goes last in the *seit* clause, then the main clause starts with its verb."},
+{"type": "choice", "prompt": "Which one follows verb, comma, verb?", "options": ["Während ich warte, ich lese eine Zeitschrift.", "Während ich warte, lese ich eine Zeitschrift.", "Während warte ich, lese ich eine Zeitschrift."], "answer": 1},
+{"type": "order", "words": ["Bevor", "wir", "losfahren", ",", "tanken", "wir", "."], "answers": ["Bevor wir losfahren, tanken wir."], "en": "Before we set off, we'll get petrol."},
+{"type": "order", "words": ["Nachdem", "sie", "umgezogen", "war", ",", "fand", "sie", "eine", "neue", "Stelle", "."], "answers": ["Nachdem sie umgezogen war, fand sie eine neue Stelle."], "en": "After she had moved, she found a new job."},
+{"type": "order", "words": ["Während", "es", "regnet", ",", "bleibe", "ich", "zu", "Hause", "."], "answers": ["Während es regnet, bleibe ich zu Hause."], "en": "While it's raining, I'm staying at home."},
+{"type": "transform", "prompt": "Start with the bevor clause: Ich rufe dich an, bevor ich losfahre.", "answers": ["Bevor ich losfahre, rufe ich dich an."]},
+{"type": "transform", "prompt": "Start with the nachdem clause: Wir gehen spazieren, nachdem wir gefrühstückt haben.", "answers": ["Nachdem wir gefrühstückt haben, gehen wir spazieren."]},
+{"type": "transform", "prompt": "Start with the seit clause: Meine Tante ist entspannter, seit sie weniger arbeitet.", "answers": ["Seit sie weniger arbeitet, ist meine Tante entspannter."]},
+{"type": "transform", "prompt": "Start with the bis clause: Ich warte hier, bis du fertig bist.", "answers": ["Bis du fertig bist, warte ich hier."]},
+{"type": "translate", "prompt": "While she's cooking, he sets the table.", "answers": ["Während sie kocht, deckt er den Tisch."]},
+{"type": "translate", "prompt": "Before we leave, I'll call Anna.", "answers": ["Bevor wir gehen, rufe ich Anna an.", "Bevor wir losgehen, rufe ich Anna an.", "Bevor wir losfahren, rufe ich Anna an.", "Bevor wir fahren, rufe ich Anna an.", "Bevor wir abfahren, rufe ich Anna an.", "Bevor wir gehen, werde ich Anna anrufen.", "Bevor wir losgehen, werde ich Anna anrufen.", "Bevor wir losfahren, werde ich Anna anrufen.", "Bevor wir fahren, werde ich Anna anrufen."]}
+] -->

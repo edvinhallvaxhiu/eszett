@@ -1,0 +1,104 @@
+{
+ "about": "One entry per level, for the speaking partner, its goal planner and its debrief (deutsch.level_brief), for graded stories and dialogues (deutsch.reader_brief), and for the Playground teacher to read when it wants. global (the CEFR global scale, Table 1), listening, reading, interaction and production (the rows of the CEFR self-assessment grid, kept in the first person, 'I' being the learner), exam_parts and exam_criteria (the speaking part of that level's Goethe exam: its parts, timings and what is assessed) are this course's own summaries, in its own words, not the official text; the facts (number of parts, timings, marking bands) follow the sources named on each level, which have the official wording. partner is this course's own practical guidance.",
+ "levels": {
+  "A1": {
+   "sources": [
+    "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale",
+    "https://europass.europa.eu/system/files/2020-05/CEFR%20self-assessment%20grid%20EN.pdf",
+    "https://www.goethe.de/pro/relaunch/prf/en/Pruefungsziele_Testbeschreibung_A1_SD1.pdf",
+    "https://www.goethe.de/pro/relaunch/prf/materialien/A1_sd1/sd_1_modellsatz.pdf"
+   ],
+   "global": "Handles everyday words and short set phrases for concrete, immediate needs. Can say who they are, present someone else, and ask or answer basic personal questions: where they live, who they know, what they have. A simple exchange works if the other speaker goes slowly, speaks clearly and is willing to help out.",
+   "listening": "When someone talks slowly and clearly, I follow common words and very short phrases about me, my family and the things right around me.",
+   "reading": "I recognise familiar names, words and very short sentences, for instance on signs, posters or in product lists.",
+   "interaction": "I can manage a simple exchange if my partner is willing to slow down, say things again in other words and help me put my thoughts into words. I can ask and answer short questions about urgent needs or very familiar subjects.",
+   "production": "With short phrases and simple sentences I can say where I live and talk about people I know.",
+   "exam": "Goethe-Zertifikat A1: Start Deutsch 1",
+   "exam_parts": [
+    "Part 1: Introduce yourself, spell a word and give a number.",
+    "Part 2: Ask your partner questions from word cards and answer theirs.",
+    "Part 3: Make requests from picture cards and respond to your partner's."
+   ],
+   "exam_criteria": "Each task is marked on whether it gets done and how well the language carries it. Full marks: done completely and easy to understand. Half marks: only partly done, because of gaps in the language or the content. No marks: not done, or not understandable.",
+   "partner": "Speak VERY simply: 3-8 word sentences, present tense, main clauses joined by und or aber, the most common words, 1-3 sentences a turn, one question at a time, slowly and clearly. This is a real conversation, not a drill: react to what they said, say something about yourself, ask a real follow-up. Never tell them what to say or ask them to repeat when they answered, even imperfectly. Only if they are clearly stuck (they ask for help, say they don't know how, or answer in English) give them the German words once, then go on."
+  },
+  "A2": {
+   "sources": [
+    "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale",
+    "https://europass.europa.eu/system/files/2020-05/CEFR%20self-assessment%20grid%20EN.pdf",
+    "https://www.goethe.de/pro/relaunch/prf/materialien/A2/A2_Modellsatz_Erwachsene.pdf"
+   ],
+   "global": "Follows sentences and everyday expressions about the parts of life that matter most day to day: personal and family details, shopping, the neighbourhood, work. Manages simple, everyday exchanges where a little information about familiar things goes back and forth. Can talk in plain terms about their background, their surroundings and what they need right now.",
+   "listening": "I follow the most common words and phrases on subjects close to me, such as my family, shopping, where I live and my job. I get the gist of short, clear, simple messages and announcements.",
+   "reading": "I can read very short, simple texts and pick out expected details from everyday material such as adverts, brochures, menus and timetables. I can follow short, simple personal letters.",
+   "interaction": "When a task is simple and everyday, I can trade the information it needs about familiar topics and activities. Short social chats work too, but I rarely understand enough to keep a conversation going without help.",
+   "production": "I can string phrases and sentences together to talk in simple terms about my family and other people, how I live, my schooling and my current or last job.",
+   "exam": "Goethe-Zertifikat A2",
+   "exam_parts": [
+    "Part 1: Ask your partner personal questions from word cards and answer theirs.",
+    "Part 2: Talk about yourself and your life, then answer a question or two.",
+    "Part 3: Plan something together with your partner and agree on a time."
+   ],
+   "exam_criteria": "The task: does the learner do what it asks, respond to the partner and choose a register that suits the situation and the person. Language: how wide and how accurate the vocabulary and grammar are; an occasional slip is fine if it doesn't get in the way of understanding. Pronunciation: intonation, word stress and single sounds; a few deviations are fine if they don't hinder understanding.",
+   "partner": "Speak simply: short sentences, present and Perfekt, main clauses plus weil or dass now and then, everyday words, 1-3 sentences a turn, one question at a time, a little slower than normal. If the learner is stuck, offer two options to choose from or the start of a sentence."
+  },
+  "B1": {
+   "sources": [
+    "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale",
+    "https://europass.europa.eu/system/files/2020-05/CEFR%20self-assessment%20grid%20EN.pdf",
+    "https://www.goethe.de/pro/relaunch/prf/materialien/B1/b1_modellsatz_erwachsene.pdf"
+   ],
+   "global": "Follows the main points of clear, standard language on familiar subjects met regularly at work, in education or in free time. Gets by in most travel situations in a country that uses the language. Can speak or write simply but connectedly about familiar topics or personal interests. Can recount experiences and events, say what they hope for and aim at, and briefly explain or justify opinions and plans.",
+   "listening": "I get the main points when people speak clear standard language about familiar things from work, school or free time. When the delivery is fairly slow and clear, I follow the gist of many radio or TV programmes on current events or on subjects that interest me personally or for work.",
+   "reading": "I understand texts written mostly in common everyday or work language, and I can follow what people write about events, feelings and wishes in personal letters.",
+   "interaction": "Travelling in a country where the language is used, I can manage most of what comes up. Without preparing, I can join a conversation on familiar subjects, things that interest me or everyday matters such as family, hobbies, work, travel and the news.",
+   "production": "In simple linked sentences I can talk about things I have experienced, events, and my hopes and goals. I can say briefly why I think or plan something, retell a story or what happens in a book or film, and say how it struck me.",
+   "exam": "Goethe-Zertifikat B1",
+   "exam_parts": [
+    "Part 1: Plan something together with your partner (about 3 minutes).",
+    "Part 2: Give a short presentation on a topic (about 3 minutes).",
+    "Part 3: Talk about your presentation and your partner's, with feedback and questions (about 2 minutes)."
+   ],
+   "exam_criteria": "Task completion; interaction (opening, keeping up and closing the conversation, responding to the partner, a fitting register); vocabulary and grammar (range and accuracy); coherence (how sentences and ideas connect, a line of thought that is easy to follow); pronunciation (intonation, word stress, single sounds).",
+   "partner": "Speak naturally but clearly, at a moderate speed: normal sentences with some subordinate clauses, Perfekt, Präteritum of common verbs and some Konjunktiv II for polite forms, everyday and some abstract topics, up to 4 sentences a turn. Ask for reasons and opinions (Warum? Was meinst du?). Help only when they're really stuck."
+  },
+  "B2": {
+   "sources": [
+    "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale",
+    "https://europass.europa.eu/system/files/2020-05/CEFR%20self-assessment%20grid%20EN.pdf",
+    "https://www.goethe.de/pro/relaunch/prf/materialien/B2/b2_modellsatz_erwachsene.pdf"
+   ],
+   "global": "Grasps the main ideas of complex texts on concrete and abstract subjects, including specialist discussions in their own field. Keeps up regular conversations with native speakers easily and naturally, with no strain on either side. Writes and speaks clearly and in detail on many subjects, and can take a side on a topical question, comparing what speaks for and against each option.",
+   "listening": "I can follow longer talks and lectures, and even involved reasoning, as long as the topic is fairly familiar. I understand most TV news and current-affairs programmes and most films in the standard language.",
+   "reading": "I can read articles and reports on current problems in which the writer takes a clear stance, and I can understand modern fiction.",
+   "interaction": "Talking with native speakers regularly comes easily: I react on the spot and keep things flowing. In discussions on familiar subjects I join in actively, explaining and defending what I think.",
+   "production": "On the many subjects I care about I can describe things clearly and in detail, and on a topical question I can take a side and compare what speaks for and against each option.",
+   "exam": "Goethe-Zertifikat B2",
+   "exam_parts": [
+    "Part 1: Give a talk on a topic, then take questions on it and ask your partner about theirs (about 4 minutes).",
+    "Part 2: Discuss a question with your partner, weighing arguments for and against and exchanging points of view (about 5 minutes)."
+   ],
+   "exam_criteria": "Task completion: content, length and how well the language functions are carried out, such as describing alternatives, naming pros and cons, trading and answering arguments, summing up a position. The talk: coherence, fluency, handling questions. The discussion: interaction and register. Throughout: range and accuracy of vocabulary and grammar, and pronunciation.",
+   "partner": "Speak like a native speaker in a calm conversation: natural speed and idiom, all tenses, passive and Konjunktiv as they come, abstract topics, up to 5 sentences a turn. Push back on their arguments and ask follow-up questions that need justification and nuance. No simplifying; if they are lost, rephrase once."
+  },
+  "C1": {
+   "sources": [
+    "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale",
+    "https://europass.europa.eu/system/files/2020-05/CEFR%20self-assessment%20grid%20EN.pdf",
+    "https://www.goethe.de/pro/relaunch/prf/materialien/C1_modular/c1-modular_modellsatz.pdf"
+   ],
+   "global": "Reads and listens to long, demanding material of many kinds and catches what is implied as well as what is stated. Talks freely and naturally, with words coming readily. Adapts the language with ease to social life, study and work. On complex subjects, writes and speaks clearly and in detail, with a well-built structure and confident use of the words that link ideas together.",
+   "listening": "I can follow long stretches of speech even when they are loosely organised and the links between ideas are left unsaid. I can follow TV programmes and films without much effort.",
+   "reading": "Long, complex texts, factual or literary, are within my reach, and I notice how their styles differ. Specialist articles and lengthy technical instructions are fine too, even outside my own field.",
+   "interaction": "Words come readily, so I talk freely and naturally, and I adjust how I speak with ease to social and work situations. I put ideas and opinions precisely and build skilfully on what others have just said.",
+   "production": "On a complex subject I can describe things clearly and in detail: drawing its separate threads together, going deeper into the points that matter and closing in a way that fits.",
+   "exam": "Goethe-Zertifikat C1",
+   "exam_parts": [
+    "Part 1: Give a talk (about 5 minutes), then discuss it (about 2 minutes).",
+    "Part 2: Hold a discussion with your partner (about 5 minutes)."
+   ],
+   "exam_criteria": "Task completion: content, length and carrying out the language functions (for example arguing a case, reaching agreement). The talk: coherence (structure, how sentences and ideas connect), fluency, handling questions. The discussion: interaction (starting, sustaining and closing the conversation, responding to the partner). Register and social and cultural appropriateness. Range and accuracy of vocabulary and grammar, and pronunciation.",
+   "partner": "Speak as with an educated native peer: full speed, rich idiom, irony and understatement, shifts of register (colloquial to formal), complex clauses, up to 5 sentences a turn. Take positions, play devil's advocate, ask them to qualify, weigh and mediate between views. Expect precise, well-structured answers and challenge vague ones. No simplifying; help only by rephrasing a question."
+  }
+ }
+}

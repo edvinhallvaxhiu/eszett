@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b1-10",
+ "title": "Stadt oder Vorort?",
+ "setting_en": "You and your partner are looking for a new flat and have two offers. Flat A: 55 m², old building in a lively central neighbourhood, 1,150 euros, 10 minutes to work. Flat B: 85 m² with a small garden in a quiet suburb, 1,050 euros, 45 minutes to work by train. Discuss both and decide together.",
+ "role": "Daniel, 34, your partner. Calm, practical, likes the idea of a garden and quiet, but you can convince him. He regrets that last time you rushed into a flat ('Wenn wir damals länger gesucht hätten, …'). Speaks natural everyday B1 German in medium-length sentences, gives reasons, sometimes exaggerates with 'als ob' ('Du tust so, als ob 45 Minuten eine Weltreise wären!').",
+ "opener": "So, wir müssen uns bis Freitag entscheiden. Ehrlich gesagt gefällt mir die Wohnung im Vorort mit dem Garten richtig gut. Und dir? Welche findest du besser?",
+ "beats": [
+  {
+   "partner": "Says they must decide by Friday, that he loves the suburb flat with the garden, and asks which the learner prefers.",
+   "task": "Say which flat you prefer and what you like about it.",
+   "guide": "Honestly, I prefer the old building. What I like about flat A is that it's so central and the neighbourhood is lively.",
+   "model": "Ehrlich gesagt finde ich den Altbau besser. Mir gefällt an Wohnung A, dass sie so zentral liegt und das Viertel lebendig ist."
+  },
+  {
+   "partner": "Points out that flat B is much bigger and has a garden, and asks if flat A isn't too small.",
+   "task": "Compare the two flats with 'Im Vergleich zu …'.",
+   "guide": "Sure, compared with flat B, flat A is smaller and more expensive. But we'd be at work in ten minutes.",
+   "model": "Klar, im Vergleich zu Wohnung B ist Wohnung A kleiner und teurer. Aber wir wären in zehn Minuten bei der Arbeit."
+  },
+  {
+   "partner": "Says the suburb is quieter and greener, and asks what could possibly be wrong with flat B.",
+   "task": "Name a disadvantage of flat B.",
+   "guide": "One drawback, though, is the long way to work: we'd have to commute 45 minutes by train every day.",
+   "model": "Ein Nachteil ist aber der lange Arbeitsweg: Wir müssten jeden Tag 45 Minuten mit dem Zug pendeln."
+  },
+  {
+   "partner": "Says that in the centre they would never sleep because of the noise, and nobody knows their neighbours there.",
+   "task": "Tell Daniel he's exaggerating, with als ob.",
+   "guide": "Come on, you're acting as if we lived right next to the motorway! The neighbourhood is lively, not loud.",
+   "model": "Ach komm, du tust so, als ob wir direkt an der Autobahn wohnen würden! Das Viertel ist lebendig, nicht laut."
+  },
+  {
+   "partner": "Laughs, then argues that flat A costs 100 euros more for much less space.",
+   "task": "Counter his argument with 'Das stimmt zwar, aber …'.",
+   "guide": "That's true, but for flat B we'd also need monthly train tickets. In the end it costs about the same.",
+   "model": "Das stimmt zwar, aber für Wohnung B bräuchten wir auch Monatskarten für den Zug. Am Ende kostet das ungefähr gleich viel."
+  },
+  {
+   "partner": "Reminds them that they rushed into their current flat ('Wenn wir damals länger gesucht hätten, …') and asks if they regret it too.",
+   "task": "Say what you would have done differently last time.",
+   "guide": "You're right. If we had read the lease more carefully back then, we would have noticed the high additional costs straight away.",
+   "model": "Du hast recht. Wenn wir damals den Mietvertrag genauer gelesen hätten, hätten wir die hohen Nebenkosten sofort bemerkt."
+  },
+  {
+   "partner": "Says that's why he doesn't want to rush this time and wants to think about what really matters.",
+   "task": "Ask Daniel what matters most to him in a flat.",
+   "guide": "And what's actually most important to you? The garden or the space?",
+   "model": "Und was ist dir eigentlich am wichtigsten? Der Garten oder der Platz?"
+  },
+  {
+   "partner": "Says the garden and the quiet matter most, but admits the long commute is a real problem.",
+   "task": "Propose a compromise with 'Was hältst du davon, wenn …?'.",
+   "guide": "What do you think about viewing flat B again tomorrow and trying out the train journey ourselves?",
+   "model": "Was hältst du davon, wenn wir Wohnung B morgen noch einmal besichtigen und die Zugfahrt selbst ausprobieren?"
+  },
+  {
+   "partner": "Likes the idea and asks what they do if the journey turns out fine.",
+   "task": "Agree on a decision with 'Okay, dann nehmen wir …'.",
+   "guide": "Okay, if the journey isn't too stressful, then we'll take the flat in the suburb. Otherwise we'll take flat A.",
+   "model": "Okay, wenn die Fahrt nicht zu stressig ist, dann nehmen wir die Wohnung im Vorort. Sonst nehmen wir Wohnung A."
+  }
+ ]
+}

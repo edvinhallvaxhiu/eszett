@@ -1,0 +1,236 @@
+{
+ "levels": {
+  "A1": [
+   {
+    "title": "Nicos Weg (DW)",
+    "kind": "video course",
+    "url": "https://learngerman.dw.com/en/nicos-weg/c-36519789",
+    "note": "A free video series that follows Nico arriving in Germany. A1, A2 and B1 episodes, each with exercises. The best companion to this course."
+   },
+   {
+    "title": "Easy German (YouTube)",
+    "kind": "video",
+    "url": "https://www.youtube.com/@EasyGerman",
+    "note": "Street interviews with German and English subtitles. Start with the 'Super Easy German' playlist."
+   },
+   {
+    "title": "Coffee Break German",
+    "kind": "podcast",
+    "url": "https://coffeebreaklanguages.com/coffeebreakgerman/",
+    "note": "A structured podcast course for absolute beginners, explained in English."
+   },
+   {
+    "title": "Learn German (DW)",
+    "kind": "courses",
+    "url": "https://learngerman.dw.com/en/learn-german/s-9528",
+    "note": "Deutsche Welle's free courses and placement test, from A1 to C1."
+   }
+  ],
+  "A2": [
+   {
+    "title": "Nicos Weg A2 (DW)",
+    "kind": "video course",
+    "url": "https://learngerman.dw.com/en/nicos-weg/c-36519789",
+    "note": "Go on with the A2 episodes."
+   },
+   {
+    "title": "Super Easy German",
+    "kind": "video",
+    "url": "https://www.youtube.com/@EasyGerman",
+    "note": "Slow, simple videos about everyday life and German culture."
+   },
+   {
+    "title": "nachrichtenleicht",
+    "kind": "news",
+    "url": "https://www.nachrichtenleicht.de/",
+    "note": "The week's news in simple German (Deutschlandfunk), with audio. Read and listen."
+   },
+   {
+    "title": "Slow German",
+    "kind": "podcast",
+    "url": "https://slowgerman.com/",
+    "note": "Annik Rubens talks slowly about life in Germany. Transcripts are on the site."
+   }
+  ],
+  "B1": [
+   {
+    "title": "Easy German Podcast",
+    "kind": "podcast",
+    "url": "https://www.easygerman.org/podcast",
+    "note": "Natural conversations between Cari and Manuel about German life. Listen for an hour a week."
+   },
+   {
+    "title": "Langsam gesprochene Nachrichten (DW)",
+    "kind": "news",
+    "url": "https://learngerman.dw.com/en/learn-german/s-9528",
+    "note": "Daily news read slowly, with the text: on DW Learn German, open 'Langsam gesprochene Nachrichten' (also in any podcast app). Ideal from B1."
+   },
+   {
+    "title": "logo! (ZDF)",
+    "kind": "news video",
+    "url": "https://www.logo.de/",
+    "note": "Children's news that explains everything clearly. Good for B1 listening."
+   },
+   {
+    "title": "Easy German (YouTube)",
+    "kind": "video",
+    "url": "https://www.youtube.com/@EasyGerman",
+    "note": "Turn the English subtitles off and keep the German ones."
+   }
+  ],
+  "B2": [
+   {
+    "title": "Easy German Podcast",
+    "kind": "learner podcast",
+    "url": "https://www.easygerman.org/podcast",
+    "note": "Unscripted talk about life in Germany, all in German, with words explained as they come up. Two new episodes a week of about 30 minutes and 700 behind them (some 400 hours). Transcripts are for members."
+   },
+   {
+    "title": "Expertly German",
+    "kind": "learner podcast",
+    "url": "https://expertlygerman.com/",
+    "note": "One teacher speaking slowly and clearly about idioms, verbs and everyday topics, 15 to 25 minutes, weekly. Episodes are tagged B1 to C1 in the title: pick the B2 ones first. About 280 episodes; transcripts are paid."
+   },
+   {
+    "title": "Deutsches Geplapper",
+    "kind": "learner podcast",
+    "url": "https://naturalfluentgerman.com/podcastfolgen/",
+    "note": "Made for B2 to C1: two siblings chat at normal speed in everyday, colloquial German about society, traditions and life in Germany. Weekly, about 30 minutes, some 200 episodes. Transcripts are paid."
+   },
+   {
+    "title": "Auf den Punkt (Süddeutsche Zeitung)",
+    "kind": "news podcast",
+    "url": "https://www.sueddeutsche.de/thema/Auf_den_Punkt",
+    "note": "The easiest way into real news: one topic explained in about 12 minutes every weekday evening, plus a short morning round-up. Recent episodes carry a free machine transcript in podcast apps. Over 2,000 episodes."
+   },
+   {
+    "title": "15 Minuten (tagesschau)",
+    "kind": "news podcast",
+    "url": "https://www.tagesschau.de/multimedia/podcast/15-minuten",
+    "note": "The morning's three or four main stories in a fixed 15 minutes, in clear broadcaster German. A good daily habit; about 500 episodes so far. No transcript."
+   },
+   {
+    "title": "Was jetzt? (DIE ZEIT)",
+    "kind": "news podcast",
+    "url": "https://podcasts.apple.com/de/podcast/was-jetzt/id1279335230",
+    "note": "Twice a day, about 12 minutes: one main topic with a guest, then short news. A little faster and chattier than Auf den Punkt. Around 2,000 episodes in the feed. No transcript."
+   },
+   {
+    "title": "Tagesschau in 100 Sekunden",
+    "kind": "news video",
+    "url": "https://www.tagesschau.de/multimedia/sendung/tagesschau_in_100_sekunden",
+    "note": "Real TV news in two to three minutes, renewed through the day. Watch daily, twice: once without and once with subtitles. Too short to fill hours: a warm-up."
+   },
+   {
+    "title": "Radiowissen (Bayern 2)",
+    "kind": "knowledge podcast",
+    "url": "https://www.br.de/radio/bayern2/sendungen/radiowissen/index.html",
+    "note": "History, nature, philosophy and psychology in 23-minute scripted features, read clearly: the gentlest native knowledge show. Two a day and over 2,000 in the feed (800 hours). Recent episodes have a free manuscript to read along."
+   },
+   {
+    "title": "Quarks Daily (WDR)",
+    "kind": "knowledge podcast",
+    "url": "https://www1.wdr.de/mediathek/audio/daily-quarks/index.html",
+    "note": "Everyday science questions in relaxed conversation, about 20 minutes each weekday: the step from scripted to spontaneous speech. Close to 1,000 episodes. No transcript."
+   },
+   {
+    "title": "Geschichten aus der Geschichte",
+    "kind": "history podcast",
+    "url": "https://www.geschichte.fm",
+    "note": "Two historians tell each other one story from history a week, about 50 minutes. The story carries you when words are missing. Around 600 episodes (500 hours); only some have a transcript."
+   },
+   {
+    "title": "11KM (tagesschau)",
+    "kind": "news podcast",
+    "url": "https://www.ndr.de/podcast/11km-der-tagesschau-podcast,podcast5654.html",
+    "note": "One story a day, told in a half-hour conversation with the reporter who researched it. Near native speed: for a solid B2, and still good at C1. About 500 episodes. No transcript."
+   },
+   {
+    "title": "Deutschlandfunk Nova",
+    "kind": "podcasts",
+    "url": "https://www.deutschlandfunknova.de/podcasts",
+    "note": "Young public radio at native speed. Start with Eine Stunde History (one event in 45 minutes, in short segments); Wissensnachrichten gives science news in five."
+   },
+   {
+    "title": "ARD Mediathek",
+    "kind": "TV",
+    "url": "https://www.ardmediathek.de/",
+    "note": "German TV for free: documentaries, Tatort, series. How hard it is depends on the programme; use German subtitles. For radio and podcasts, the sister site is ARD Sounds."
+   },
+   {
+    "title": "ZEIT ONLINE",
+    "kind": "reading",
+    "url": "https://www.zeit.de/",
+    "note": "Quality journalism. Read one article a day and click unknown words in a reader here."
+   },
+   {
+    "title": "Goethe-Zertifikat B2",
+    "kind": "exam",
+    "url": "https://www.goethe.de/ins/de/en/prf/gzb2/ue9.html",
+    "note": "The official practice page: a free model set (Übungssatz) of all four parts, with the 38-minute listening audio."
+   }
+  ],
+  "C1": [
+   {
+    "title": "Auf Deutsch gesagt!",
+    "kind": "learner podcast",
+    "url": "https://aufdeutschgesagt.de",
+    "note": "For advanced learners: a 45-minute interview with a different guest every two weeks, at native speed, closed by a look at the words and idioms that came up. About 180 episodes (150 hours). Transcripts are paid."
+   },
+   {
+    "title": "Alltagsdeutsch (DW)",
+    "kind": "learner podcast",
+    "url": "https://learngerman.dw.com/de/alltagsdeutsch/s-56744441",
+    "note": "Deutsche Welle's C1 format: eight-minute radio features on culture and society with real interview voices, each with a free manuscript, glossary and exercises. Weekly; about 190 lessons online."
+   },
+   {
+    "title": "Deutschlandfunk – Der Tag",
+    "kind": "news podcast",
+    "url": "https://www.deutschlandfunk.de/podcast-104.html",
+    "note": "The day's two or three main stories analysed by journalists in about 30 minutes, every weekday at 17:00. Note how they weigh positions and qualify claims. The feed keeps the last four months."
+   },
+   {
+    "title": "Deutschlandfunk – Hintergrund",
+    "kind": "news podcast",
+    "url": "https://www.deutschlandfunk.de/hintergrund-100.html",
+    "note": "One topic in a 19-minute scripted report, Sunday to Friday: very clear speech, formal vocabulary. The easiest way into C1 news. The feed keeps the last four months."
+   },
+   {
+    "title": "Lage der Nation",
+    "kind": "news podcast",
+    "url": "https://lagedernation.org",
+    "note": "Two hosts work through the week's politics and law in detail, fast, for about two hours. The biggest supply of all: over 500 episodes (750 hours), and those since 2024 come with a free transcript in podcast apps."
+   },
+   {
+    "title": "Das Wissen (SWR Kultur)",
+    "kind": "knowledge podcast",
+    "url": "https://www.swr.de/swrkultur/programm/podcast-swr-das-wissen-102.html",
+    "note": "The former SWR2 Wissen. Half-hour features on science, society and history, daily, most with a free manuscript (PDF) to read along: ideal for academic listening. 1,300 episodes (over 600 hours)."
+   },
+   {
+    "title": "Hörsaal (Deutschlandfunk Nova)",
+    "kind": "lectures",
+    "url": "https://www.deutschlandfunknova.de/podcasts/download/hoersaal-der-podcast",
+    "note": "Real university and public lectures, about 45 minutes, twice a week: following a long talk by one speaker is exactly what C1 asks for. The feed holds the latest 100."
+   },
+   {
+    "title": "Deutschlandfunk – Essay und Diskurs",
+    "kind": "radio essays",
+    "url": "https://www.deutschlandfunk.de/essay-und-diskurs-100.html",
+    "note": "A half-hour essay on philosophy, society or politics each Sunday: the dense, abstract German of C1 reading and lectures. The episode page often carries the text."
+   },
+   {
+    "title": "Betreutes Fühlen",
+    "kind": "talk podcast",
+    "url": "https://betreutesfuehlen.podigee.io/",
+    "note": "Everyday psychology in fast, colloquial banter between a psychologist and a comedian, 80 minutes a week. Hard: jokes, slang, speed. About 370 episodes (500 hours); recent ones have a machine transcript."
+   },
+   {
+    "title": "Goethe-Zertifikat C1",
+    "kind": "exam",
+    "url": "https://www.goethe.de/ins/de/en/prf/gzc1/u24.html",
+    "note": "The official practice page: a free model set of all four modules, with the 39-minute listening audio."
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "eszett-desktop",
+  "productName": "Eszett",
+  "version": "1.0.0",
+  "description": "Eszett as a Mac app: a window on the local server in this folder.",
+  "main": "main.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "./build.sh"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "electron": "45.0.0"
+  }
+}

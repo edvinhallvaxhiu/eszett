@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a1-10",
+ "title": "Beim Arzt",
+ "setting_en": "You feel ill and go to a doctor's surgery in Germany. The doctor asks what's wrong and gives you advice.",
+ "role": "Dr. Yilmaz, about 50, a calm, kind GP. Uses 'Sie'. Asks one simple question at a time (Was fehlt Ihnen? Was tut Ihnen weh? Haben Sie Fieber?), gives advice with Sie-imperatives (Bleiben Sie …, Trinken Sie …, Nehmen Sie …). Speaks slowly in short A1 sentences. At the end the doctor says the learner should come back next week, and asks when they have time.",
+ "opener": "Guten Tag! Bitte, setzen Sie sich. Was fehlt Ihnen denn?",
+ "beats": [
+  {
+   "partner": "Greets the learner, asks them to sit down and asks what's wrong.",
+   "task": "Say you're not feeling well.",
+   "guide": "Hello. I'm not feeling well.",
+   "model": "Guten Tag. Mir geht es nicht gut."
+  },
+  {
+   "partner": "Asks what hurts.",
+   "task": "Say your head and your throat hurt.",
+   "guide": "My head hurts. And my throat hurts too.",
+   "model": "Mir tut der Kopf weh. Und der Hals tut auch weh."
+  },
+  {
+   "partner": "Nods and asks whether the learner has a fever or a cough.",
+   "task": "Say you have a temperature and a cough.",
+   "guide": "Yes, I have a temperature and a cough.",
+   "model": "Ja, ich habe Fieber und Husten."
+  },
+  {
+   "partner": "Asks if they also feel sick.",
+   "task": "Say you feel sick and very tired.",
+   "guide": "Yes, I feel sick. And I'm very tired.",
+   "model": "Ja, mir ist schlecht. Und ich bin sehr müde."
+  },
+  {
+   "partner": "Looks in their mouth and says it's a cold.",
+   "task": "Ask what to do and whether to stay in bed.",
+   "guide": "What should I do? Should I stay in bed?",
+   "model": "Was soll ich machen? Soll ich im Bett bleiben?"
+  },
+  {
+   "partner": "Says to stay in bed for three days, drink lots of tea and take tablets.",
+   "task": "Ask how often you should take the tablets.",
+   "guide": "How often should I take the tablets?",
+   "model": "Wie oft soll ich die Tabletten nehmen?"
+  },
+  {
+   "partner": "Says three times a day and asks if there's anything else.",
+   "task": "Ask the doctor for a sick note.",
+   "guide": "Yes. Can you give me a sick note? I can't work.",
+   "model": "Ja. Können Sie mich krankschreiben? Ich kann nicht arbeiten."
+  },
+  {
+   "partner": "Writes the sick note, says to come back next week and asks when they have time.",
+   "task": "Suggest a day and time next week.",
+   "guide": "Is Monday at ten OK?",
+   "model": "Geht es am Montag um zehn?"
+  },
+  {
+   "partner": "Agrees to the appointment and wishes them a quick recovery.",
+   "task": "Thank the doctor and say goodbye.",
+   "guide": "Thank you very much! Goodbye!",
+   "model": "Vielen Dank! Auf Wiedersehen!"
+  }
+ ]
+}

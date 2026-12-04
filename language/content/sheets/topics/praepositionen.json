@@ -1,0 +1,134 @@
+{
+  "id": "praepositionen",
+  "title": "Präpositionen",
+  "subtitle": "Prepositions by case: Dativ, Akkusativ, both, Genitiv",
+  "level": "B1",
+  "pages": 1,
+  "blocks": [
+    {
+      "id": "dativ",
+      "type": "table",
+      "title": "Immer Dativ",
+      "subtitle": "aus, bei, mit, nach, seit, von, zu …",
+      "units": ["a1-08", "a2-05", "a2-09"],
+      "points": ["a1-08/dativ-praepositionen", "a2-05/lokale-praepositionen-nach-in-zu", "a2-09/temporale-praepositionen"],
+      "head": ["Präposition", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["aus", "from, out of", "Sie kommt **aus der** Türkei."],
+        ["bei", "at (someone's), near, at (a firm)", "Ich wohne noch **bei meinen** Eltern."],
+        ["mit", "with, by (transport)", "Wir fahren **mit dem** Zug."],
+        ["nach", "to (towns, countries; home), after", "**Nach dem** Essen fahren wir **nach** Hause."],
+        ["seit", "since, for (still going on)", "Ich lerne **seit einem** Jahr Deutsch."],
+        ["von", "from, of, by", "Das Paket ist **von meiner** Tante."],
+        ["zu", "to (people; a shop, the doctor's: places you go to, not into; see Wohin?)", "Morgen gehe ich **zum** Zahnarzt."],
+        ["gegenüber", "opposite", "Die Apotheke ist **gegenüber dem** Bahnhof."],
+        ["außer", "except", "**Außer meinem** Bruder kommen alle."],
+        ["ab", "from (a time on)", "**Ab nächster** Woche arbeite ich Vollzeit."]
+      ],
+      "note": "Contracted: zu dem → **zum**, zu der → **zur**, bei dem → **beim**, von dem → **vom**."
+    },
+    {
+      "id": "akkusativ",
+      "type": "table",
+      "title": "Immer Akkusativ",
+      "subtitle": "durch, für, gegen, ohne, um, bis",
+      "units": ["a1-09"],
+      "points": ["a1-09/personalpronomen-akkusativ"],
+      "head": ["Präposition", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["durch", "through", "Wir laufen **durch den** Wald."],
+        ["für", "for", "Die Blumen sind **für dich**."],
+        ["gegen", "against; around (a time)", "Ich bin **gegen den** Plan. Wir kommen **gegen** acht."],
+        ["ohne", "without", "Sie geht nie **ohne ihren** Schirm aus dem Haus."],
+        ["um", "around; at (clock time)", "Der Kurs beginnt **um** neun. Die Schule ist **um die** Ecke."],
+        ["bis", "until, by, as far as", "Ich bin **bis** Freitag im Urlaub."]
+      ],
+      "note": "Memory hook: DOGFU (durch, ohne, gegen, für, um), plus bis. bis mostly goes without an article, or with a second preposition: **bis zum** Bahnhof."
+    },
+    {
+      "id": "wechsel",
+      "type": "table",
+      "title": "Wechselpräpositionen",
+      "subtitle": "Wohin? + Akkusativ (movement) · Wo? + Dativ (position)",
+      "units": ["a2-01"],
+      "points": ["a2-01/wechselpraepositionen-wo-wohin", "a2-01/positionsverben-stellen-stehen"],
+      "head": ["", "meaning", "Wohin? + Akk.", "Wo? + Dat."],
+      "rowhead": true,
+      "rows": [
+        ["an", "at, on (a side)", "**an die** Wand hängen", "**an der** Wand hängen"],
+        ["auf", "on (top of)", "**auf den** Tisch legen", "**auf dem** Tisch liegen"],
+        ["in", "in, into", "**ins** Kino gehen", "**im** Kino sein"],
+        ["über", "over, above", "**über das** Sofa hängen", "**über dem** Sofa hängen"],
+        ["unter", "under", "**unter das** Bett legen", "**unter dem** Bett liegen"],
+        ["vor", "in front of", "**vor das** Haus stellen", "**vor dem** Haus stehen"],
+        ["hinter", "behind", "**hinter die** Tür stellen", "**hinter der** Tür stehen"],
+        ["neben", "next to", "sich **neben mich** setzen", "**neben mir** sitzen"],
+        ["zwischen", "between", "**zwischen die** Stühle stellen", "**zwischen den** Stühlen stehen"]
+      ],
+      "note": "Movement to a new place (stellen, legen, hängen, setzen, gehen): Akkusativ. A position (stehen, liegen, hängen, sitzen, sein): Dativ."
+    },
+    {
+      "id": "orte",
+      "type": "table",
+      "title": "Wohin? Wo? Woher?",
+      "subtitle": "Places: the preposition depends on the kind of place",
+      "units": ["a2-05"],
+      "points": ["a2-05/lokale-praepositionen-nach-in-zu"],
+      "head": ["", "Wohin?", "Wo?", "Woher?"],
+      "rowhead": true,
+      "rows": [
+        ["Stadt, Land ohne Artikel", "**nach** Berlin", "**in** Berlin", "**aus** Berlin"],
+        ["Land mit Artikel", "**in die** Schweiz", "**in der** Schweiz", "**aus der** Schweiz"],
+        ["Gebäude, Raum", "**in die** Schule", "**in der** Schule", "**aus der** Schule"],
+        ["Person, Praxis", "**zum** Arzt", "**beim** Arzt", "**vom** Arzt"],
+        ["Wasser, Rand", "**an den** See", "**am** See", "**vom** See"],
+        ["Fest, Insel, Platz", "**auf die** Party", "**auf der** Party", "**von der** Party"],
+        ["zu Hause", "**nach** Hause", "**zu** Hause", "**von** zu Hause"]
+      ],
+      "note": "To a person it's zu, never in: **zum** Arzt, not ~~in den Arzt~~."
+    },
+    {
+      "id": "zeit",
+      "type": "table",
+      "title": "Zeit",
+      "subtitle": "When? Since when? How long?",
+      "units": ["a1-06", "a2-09"],
+      "points": ["a1-06/temporale-angaben-am-um-von-bis", "a2-09/temporale-praepositionen"],
+      "head": ["Präposition", "use", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["am", "days, parts of the day, dates", "**am** Montag, **am** Abend, **am** 3. Mai"],
+        ["um", "clock times", "**um** halb acht"],
+        ["im", "months, seasons", "**im** Juli, **im** Winter"],
+        ["vor + D", "ago; before", "**vor** zwei Wochen, **vor dem** Essen"],
+        ["nach + D", "after", "**nach der** Arbeit"],
+        ["seit + D", "since, for (still going on)", "**seit** drei Jahren"],
+        ["ab + D", "from … on", "**ab** Montag"],
+        ["von … bis", "from … to", "**von** 9 **bis** 17 Uhr"]
+      ]
+    },
+    {
+      "id": "genitiv",
+      "type": "table",
+      "title": "Genitiv",
+      "subtitle": "Typical of written German (B1)",
+      "units": ["b1-08"],
+      "points": ["b1-08/genitiv-praepositionen", "b1-08/genitiv"],
+      "head": ["Präposition", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["wegen", "because of", "**Wegen des** Streiks fällt der Zug aus."],
+        ["trotz", "despite", "**Trotz des** Regens gehen wir wandern."],
+        ["während", "during", "**Während des** Films schläft er ein."],
+        ["(an)statt", "instead of", "**Statt eines** Kuchens backe ich Kekse."],
+        ["innerhalb", "within", "Sie antworten **innerhalb einer** Woche."],
+        ["außerhalb", "outside", "**Außerhalb der** Stadt ist es ruhiger."],
+        ["laut", "according to", "**Laut** Wetterbericht regnet es morgen."],
+        ["dank", "thanks to", "**Dank ihrer** Hilfe habe ich bestanden."]
+      ],
+      "note": "The article: **des** (m, n, with -s on the noun), **der** (f, Pl): wegen **des** Regens, not ~~wegen das Regens~~. In speech wegen and trotz often take the Dativ; in letters and the exam, write the Genitiv."
+    }
+  ]
+}

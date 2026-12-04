@@ -1,0 +1,58 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b1-05",
+ "title": "Wir planen einen Gesundheitstag",
+ "setting_en": "Your company wants to organise a health day for all employees next month, and you and your colleague Claudia have been asked to plan it. Together, decide on the programme: activities, food, information about stress, time and budget.",
+ "role": "Claudia, 41, a colleague from HR, practical and well organised, likes concrete plans. Uses 'du'. Speaks natural B1 German, makes her own suggestions, sometimes disagrees politely, and uses the passive with modal verbs (Das müsste vorher geklärt werden; Das Essen kann von der Kantine geliefert werden).",
+ "opener": "So, der Chef möchte bis Freitag ein Programm für den Gesundheitstag sehen. Ich dachte, wir machen auf jeden Fall etwas zum Thema Stress. Was meinst du, was sollte noch angeboten werden?",
+ "beats": [
+  {
+   "partner": "Says the boss wants a programme by Friday, wants something on stress, and asks what else should be offered.",
+   "task": "Suggest an activity for the programme, with a reason.",
+   "guide": "Good idea. I suggest that we also offer a yoga class, because many colleagues sit at their desks all day.",
+   "model": "Gute Idee. Ich schlage vor, dass wir auch einen Yogakurs anbieten, weil viele Kollegen den ganzen Tag am Schreibtisch sitzen."
+  },
+  {
+   "partner": "Likes the yoga idea and asks what they should do about food.",
+   "task": "Suggest healthy food for the day.",
+   "guide": "How about a healthy lunch with salads, wholemeal bread and lots of vegetables?",
+   "model": "Wie wäre es mit einem gesunden Mittagessen mit Salaten, Vollkornbrot und viel Gemüse?"
+  },
+  {
+   "partner": "Agrees and suggests ordering the lunch from an organic caterer in town.",
+   "task": "Give your view on Claudia's idea, with aber.",
+   "guide": "That's a good idea, but it will probably be too expensive. Our budget is quite small.",
+   "model": "Das ist eine gute Idee, aber das wird wahrscheinlich zu teuer. Unser Budget ist ja ziemlich klein."
+  },
+  {
+   "partner": "Admits the budget is tight and asks what the alternative would be.",
+   "task": "Suggest the canteen prepares the food, using the passive.",
+   "guide": "The food could be prepared by our canteen. That would be much cheaper.",
+   "model": "Das Essen könnte doch von unserer Kantine vorbereitet werden. Das wäre viel günstiger."
+  },
+  {
+   "partner": "Likes that and suggests the day runs until six, ending with a run together.",
+   "task": "Object politely and suggest finishing earlier.",
+   "guide": "I'm not sure. Lots of colleagues have children. I think it would be better if we finished at four.",
+   "model": "Ich weiß nicht. Viele Kollegen haben Kinder. Ich fände es besser, wenn wir schon um 16 Uhr aufhören würden."
+  },
+  {
+   "partner": "Agrees to four o'clock and wants someone from the health insurance to give a talk on stress.",
+   "task": "Say what must be cleared beforehand, using the passive.",
+   "guide": "Sounds good. But that has to be cleared with the boss beforehand, because we need the big meeting room for it.",
+   "model": "Klingt gut. Aber das muss vorher mit dem Chef geklärt werden, weil wir dafür den großen Besprechungsraum brauchen."
+  },
+  {
+   "partner": "Says she'll ask the boss tomorrow and that the colleagues should be invited soon.",
+   "task": "Ask Claudia who takes care of the invitations.",
+   "guide": "Fine. And who's taking care of the invitations? Are you doing that, or shall I?",
+   "model": "Gut. Und wer kümmert sich um die Einladungen? Machst du das, oder soll ich das übernehmen?"
+  },
+  {
+   "partner": "Offers to send the invitations and asks the learner to sum up the plan for the boss.",
+   "task": "Summarise the plan for Claudia.",
+   "guide": "So, to sum up: yoga in the morning, then the talk on stress, a healthy meal from the canteen at lunchtime, and we finish at four.",
+   "model": "Also, zusammengefasst: Vormittags gibt es Yoga, danach den Vortrag über Stress, mittags ein gesundes Essen aus der Kantine, und um 16 Uhr ist Schluss."
+  }
+ ]
+}

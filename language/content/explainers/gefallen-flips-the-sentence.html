@@ -1,0 +1,68 @@
+<!--card {"id": "gefallen-flips-the-sentence", "title": "gefallen: the sentence flips", "level": "A2", "summary": "With gefallen and schmecken the thing you like is the subject and the person is in the dative, the reverse of English like.", "points": ["a2-03/dativ-verben"]} -->
+<style>
+  .who { flex-direction: column; align-items: center; }
+  .who small { font: 600 11px/1.3 var(--sans); }
+  .ex-stage .ex-tok.bg-nom { background: var(--nom-soft); }
+  .ex-stage .ex-tok.bg-akk { background: var(--akk-soft); }
+  .ex-stage .ex-tok.bg-dat { background: var(--dat-soft); }
+  .ex-stage .ex-tok.on { box-shadow: 0 0 0 2px var(--accent); }
+  .row { display: flex; flex-direction: column; gap: 4px; }
+</style>
+<p class="ex-idea">With <span class="de">gefallen</span>, and <span class="de">schmecken</span> for food, the thing you like is the subject. The person goes in the dative.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <div class="row">
+      <div class="ex-label">English</div>
+      <div class="ex-sentence" id="en">
+        <span class="ex-tok who bg-nom c-nom" data-t="en-i">I<small>subject</small></span>
+        <span class="ex-tok who" data-t="en-like">like<small>verb</small></span>
+        <span class="ex-tok who bg-akk c-akk" data-t="en-film">the film<small>object</small></span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="ex-label">German</div>
+      <div class="ex-sentence" id="de">
+        <span class="ex-tok who bg-nom c-nom" data-t="de-film">Der Film<small>subject</small></span>
+        <span class="ex-tok who verb" data-t="de-verb">gefällt<small>verb</small></span>
+        <span class="ex-tok who bg-dat c-dat" data-t="de-mir">mir<small>dative</small></span>
+      </div>
+    </div>
+  </div>
+  <div class="ex-step" data-on="en-i">In English, the person is the subject: <b>I</b> do the liking. The film is the object.</div>
+  <div class="ex-step" data-show="de-film" data-on="en-film de-film">With <span class="de">gefallen</span>, the film is the subject. So it's nominative: <span class="de">der Film</span>.</div>
+  <div class="ex-step" data-show="de-verb" data-on="de-film de-verb">The verb agrees with the film, so it's <span class="de">gefällt</span>.</div>
+  <div class="ex-step" data-show="de-mir" data-on="en-i de-mir">The person goes in the dative: <span class="de">mir</span>. <span class="de" data-say="Der Film gefällt mir.">Der Film gefällt mir</span> means "the film pleases me".</div>
+</div>
+<div class="ex-list">
+  <div class="ex-ex"><span class="de" data-say="Die Suppe schmeckt mir."><b class="c-nom">Die Suppe</b> schmeckt <b class="c-dat">mir</b>.</span><span class="en">I like the soup.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Die Bilder gefallen uns."><b class="c-nom">Die Bilder</b> gefallen <b class="c-dat">uns</b>.</span><span class="en">We like the pictures. Plural thing, plural verb.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Der Park gefällt meiner Mutter."><b class="c-nom">Der Park</b> gefällt <b class="c-dat">meiner Mutter</b>.</span><span class="en">My mother likes the park.</span></div>
+</div>
+<p class="ex-pitfall">With <span class="de">gefallen</span>, don't start with <span class="de">ich</span> out of habit. <span class="de" data-say="Ich gefalle dir.">Ich gefalle dir</span> means "you like me".</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">I like the jacket. (die Jacke, gefallen)</span><span class="ex-a de">Die Jacke gefällt mir.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">My father likes the fish. (der Fisch, schmecken)</span><span class="ex-a de">Der Fisch schmeckt meinem Vater.</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Der Pullover gefällt ___. (ich)", "answers": ["mir"], "en": "I like the sweater."},
+{"type": "gap", "prompt": "Der Salat schmeckt ___ nicht. (wir)", "answers": ["uns"], "en": "We don't like the salad."},
+{"type": "gap", "prompt": "Die Stadt gefällt ___ sehr. (sie)", "answers": ["ihr"], "en": "She really likes the city.", "explain": "The person goes in the dative, and the dative of *sie* (she) is *ihr*."},
+{"type": "gap", "prompt": "Die Kartoffeln schmecken ___ nicht. (das Kind)", "answers": ["dem Kind"], "en": "The child doesn't like the potatoes.", "explain": "The child is the person, so it's dative: *dem Kind*. The potatoes are the subject."},
+{"type": "gap", "prompt": "Das Hotel ___ meinen Eltern gut. (gefallen)", "answers": ["gefällt"], "en": "My parents like the hotel.", "explain": "The verb agrees with the subject, *das Hotel*, which is singular. *Meinen Eltern* is the dative."},
+{"type": "choice", "prompt": "Which sentence means 'We like the room'?", "options": ["Wir gefallen das Zimmer.", "Das Zimmer gefällt uns.", "Das Zimmer gefällt wir."], "answer": 1, "explain": "The room is the subject and the people are in the dative: *uns*."},
+{"type": "choice", "prompt": "Die Äpfel ___ meinem Bruder.", "options": ["schmeckt", "schmecken", "schmeckst"], "answer": 1, "explain": "The subject is *die Äpfel* (plural), so the verb is plural too. *Meinem Bruder* is the dative."},
+{"type": "choice", "prompt": "Die Musik gefällt ___ Freunden.", "options": ["meine", "meinen", "meinem"], "answer": 1, "explain": "The friends are the people who like it, so they are in the dative plural: *meinen Freunden*."},
+{"type": "choice", "prompt": "What does 'Du gefällst mir.' mean?", "options": ["You like me.", "I like you.", "You help me."], "answer": 1, "explain": "*Du* is the subject, the one being liked. *Mir* is the person who does the liking, so it means 'I like you'."},
+{"type": "order", "words": ["gefällt", "Die", "mir", "Lampe", "."], "answers": ["Die Lampe gefällt mir."]},
+{"type": "order", "words": ["Eltern", "Die", "gefallen", "Fotos", "meinen", "."], "answers": ["Die Fotos gefallen meinen Eltern."], "explain": "*Die Fotos* is the plural subject, so the verb is *gefallen*. *Meinen Eltern* is the dative."},
+{"type": "order", "words": ["dir", "Wie", "Berlin", "gefällt", "?"], "answers": ["Wie gefällt dir Berlin?", "Wie gefällt Berlin dir?"], "explain": "Berlin is the subject, so the verb is *gefällt*, and the person asked is in the dative: *dir*."},
+{"type": "transform", "prompt": "Make the thing plural: Der Stuhl gefällt mir.", "answers": ["Die Stühle gefallen mir.", "Mir gefallen die Stühle."], "explain": "The verb follows the thing, so it becomes plural too. *Mir* stays the same."},
+{"type": "transform", "prompt": "Use a pronoun for the person: Die Tasche gefällt meiner Freundin.", "answers": ["Die Tasche gefällt ihr.", "Ihr gefällt die Tasche."]},
+{"type": "transform", "prompt": "Correct this so it means 'I like the trousers': Ich gefalle die Hose.", "answers": ["Die Hose gefällt mir.", "Mir gefällt die Hose.", "Die Hose gefällt mir gut.", "Mir gefällt die Hose gut."], "explain": "*Die Hose* must be the subject, so the verb is *gefällt*, and *ich* becomes the dative *mir*."},
+{"type": "translate", "prompt": "My sister likes the coffee. (schmecken)", "answers": ["Der Kaffee schmeckt meiner Schwester.", "Meiner Schwester schmeckt der Kaffee.", "Der Kaffee schmeckt meiner Schwester gut.", "Meiner Schwester schmeckt der Kaffee gut."]},
+{"type": "translate", "prompt": "The children like the game. (gefallen)", "answers": ["Das Spiel gefällt den Kindern.", "Den Kindern gefällt das Spiel.", "Das Spiel gefällt den Kindern gut.", "Den Kindern gefällt das Spiel gut."], "explain": "The game is singular, so the verb is *gefällt*. Dative plural nouns add *-n*: *den Kindern*."},
+{"type": "translate", "prompt": "Do you like the garden? (formal Sie, gefallen)", "answers": ["Gefällt Ihnen der Garten?", "Gefällt der Garten Ihnen?", "Gefällt Ihnen der Garten gut?", "Gefällt der Garten Ihnen gut?"], "explain": "*Der Garten* is the subject and stays nominative. The dative of formal *Sie* is *Ihnen*."},
+{"type": "translate", "prompt": "He didn't like the concert. (gefallen)", "answers": ["Das Konzert hat ihm nicht gefallen.", "Ihm hat das Konzert nicht gefallen.", "Das Konzert hat ihm nicht gut gefallen.", "Ihm hat das Konzert nicht gut gefallen.", "Das Konzert gefiel ihm nicht.", "Ihm gefiel das Konzert nicht."], "explain": "In the perfect, *gefallen* takes *haben* and its participle is also *gefallen*. The concert is still the subject."},
+{"type": "translate", "prompt": "They like us. (gefallen)", "answers": ["Wir gefallen ihnen.", "Ihnen gefallen wir."], "explain": "We are the ones being liked, so *wir* is the subject and the verb is *gefallen*. The people who like us go in the dative: *ihnen*."}
+] -->

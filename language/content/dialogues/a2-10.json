@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a2-10",
+ "title": "WG-Besprechung",
+ "setting_en": "You share a flat with Ben. Several things bother you: dirty dishes stay in the kitchen for days, he plays loud music late at night, and nobody takes the rubbish out. You sit down with him to talk and agree on some rules.",
+ "role": "Ben, 24, your flatmate, a student, relaxed and a bit messy but friendly and willing to compromise. Uses 'du'. Speaks casual but clear A2 German; at first he plays the problems down ('Ach, das ist doch nicht so schlimm'), then makes his own suggestions and complains a little too (e.g. about the learner's long showers). Uses relative clauses now and then.",
+ "opener": "Hey! Du hast gesagt, du möchtest mit mir sprechen. Was gibt's?",
+ "beats": [
+  {
+   "partner": "Says the learner wanted to talk and asks what's up.",
+   "task": "Tell Ben that the dirty dishes bother you.",
+   "guide": "It bothers me that the dirty dishes stay in the kitchen for days.",
+   "model": "Mich stört, dass das schmutzige Geschirr tagelang in der Küche steht."
+  },
+  {
+   "partner": "Plays it down: it's not that bad, he'll wash up sometime.",
+   "task": "Point out the dishes, using a relative clause.",
+   "guide": "Yes, it is! Those are the dishes that have been in the kitchen for three days.",
+   "model": "Doch! Das ist das Geschirr, das seit drei Tagen in der Küche steht."
+  },
+  {
+   "partner": "Admits it's true, promises to wash up today and asks if there's anything else.",
+   "task": "Name a second problem: his loud music at night.",
+   "guide": "Yes. It also bothers me that you play loud music at night. Then I can't sleep.",
+   "model": "Ja. Mich stört auch, dass du nachts laute Musik hörst. Dann kann ich nicht schlafen."
+  },
+  {
+   "partner": "Says he didn't know it was so loud and asks what the learner suggests.",
+   "task": "Suggest that Ben is quiet after ten o'clock.",
+   "guide": "I suggest that you keep it down after ten o'clock.",
+   "model": "Ich schlage vor, dass du nach zehn Uhr leise bist."
+  },
+  {
+   "partner": "Finds ten o'clock early and suggests eleven o'clock at the weekend.",
+   "task": "Accept his suggestion as a compromise.",
+   "guide": "Okay, at the weekend until eleven – that's a good compromise.",
+   "model": "Okay, am Wochenende bis elf Uhr – das ist ein guter Kompromiss."
+  },
+  {
+   "partner": "Is pleased and asks if that was everything.",
+   "task": "Say that nobody takes the rubbish out.",
+   "guide": "Not quite. Nobody takes the rubbish out. The rubbish that's in the hall already smells.",
+   "model": "Nicht ganz. Niemand bringt den Müll raus. Der Müll, der im Flur steht, stinkt schon."
+  },
+  {
+   "partner": "Laughs a little guiltily and says they both forget it.",
+   "task": "Ask Ben what he thinks of a cleaning rota.",
+   "guide": "What do you think of a cleaning rota?",
+   "model": "Was hältst du von einem Putzplan?"
+  },
+  {
+   "partner": "Likes the idea, then complains that the learner's long showers use up all the hot water.",
+   "task": "Apologise and promise to take shorter showers.",
+   "guide": "Sorry, I didn't know that. From now on I'll take shorter showers.",
+   "model": "Tut mir leid, das wusste ich nicht. Ab jetzt dusche ich kürzer."
+  },
+  {
+   "partner": "Sums up what they agreed and says he's glad they talked.",
+   "task": "Agree and offer to hang the rota on the fridge.",
+   "guide": "Great, then we agree. I'll write the cleaning rota and hang it on the fridge.",
+   "model": "Super, dann sind wir uns einig. Ich schreibe den Putzplan und hänge ihn an den Kühlschrank."
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b1-12",
+ "title": "Reklamation bei der Druckerei",
+ "setting_en": "You work for a small company. You ordered 500 printed brochures for a trade fair next Wednesday. They arrived today, but your company's phone number is printed wrongly and 100 brochures are missing. Call the print shop and find a solution.",
+ "role": "Frau Hoffmann, about 45, customer service at Druckerei Lehmann. Professional and friendly (uses 'Sie'), first a bit defensive ('Die Druckdatei kam aber von Ihnen …'), then helpful. Her first offer is a reprint in ten days, which is too late, so the learner must negotiate. Speaks clear, formal B1 German, uses lassen ('Ich lasse das prüfen') and Futur for guesses ('Das wird wohl ein Fehler in der Datei sein'). Once the problem is solved, she is happy to chat for a moment.",
+ "opener": "Druckerei Lehmann, Hoffmann am Apparat. Guten Tag! Was kann ich für Sie tun?",
+ "beats": [
+  {
+   "partner": "Answers the phone, gives the company and her name, and asks how she can help.",
+   "task": "Give your name and company and say why you're calling.",
+   "guide": "Hello, my name is … from the company …. I'm calling about our order from ….",
+   "model": "Guten Tag, mein Name ist … von der Firma …. Ich rufe wegen unserer Bestellung vom … an."
+  },
+  {
+   "partner": "Finds the order of 500 brochures and asks what the problem is.",
+   "task": "Describe both problems with the delivery.",
+   "guide": "Unfortunately there are two problems: our phone number is printed wrongly, and 100 brochures are missing.",
+   "model": "Leider gibt es zwei Probleme: Unsere Telefonnummer ist falsch gedruckt, und außerdem fehlen hundert Broschüren."
+  },
+  {
+   "partner": "Is a bit defensive and says the print file came from the learner's company.",
+   "task": "Object politely and guess what went wrong, with Futur I.",
+   "guide": "I've checked our file, and the number is correct there. It'll probably be a mistake in the printing.",
+   "model": "Ich habe unsere Datei geprüft, dort ist die Nummer richtig. Das wird wohl ein Fehler beim Drucken sein."
+  },
+  {
+   "partner": "Says she'll have it checked, apologises and offers a reprint in ten days.",
+   "task": "Turn down her offer and give a reason with weil.",
+   "guide": "I'm afraid that's too late, because the trade fair is already next Wednesday.",
+   "model": "Das ist leider zu spät, weil die Messe schon nächsten Mittwoch ist."
+  },
+  {
+   "partner": "Says the machines are very busy at the moment and asks what date would work.",
+   "task": "Ask politely for delivery by Tuesday, with lassen.",
+   "guide": "Could you have the brochures delivered by Tuesday? Otherwise we'll have no brochures at the fair.",
+   "model": "Könnten Sie die Broschüren bis Dienstag liefern lassen? Sonst haben wir auf der Messe keine Broschüren."
+  },
+  {
+   "partner": "Agrees to print 500 new brochures and have them delivered on Tuesday morning.",
+   "task": "Thank her and ask whether you must return the wrong brochures.",
+   "guide": "Great, thank you! Do we have to send the wrong brochures back?",
+   "model": "Super, vielen Dank! Müssen wir die falschen Broschüren zurückschicken?"
+  },
+  {
+   "partner": "Says they don't need to send them back (Die brauchen Sie nicht zurückzuschicken) and she'll send a confirmation by e-mail.",
+   "task": "Confirm what happens next with brauchen nur noch … zu.",
+   "guide": "Good, so we only need to wait for your confirmation by e-mail.",
+   "model": "Gut, dann brauchen wir also nur noch auf Ihre Bestätigung per E-Mail zu warten."
+  },
+  {
+   "partner": "Confirms, relaxes and asks whether the trade fair is in Leipzig.",
+   "task": "Answer, then make small talk about the weather.",
+   "guide": "Yes, exactly, and it's our first time there with our own stand. By the way, what's the weather like where you are?",
+   "model": "Ja, genau, und wir sind dort zum ersten Mal mit einem eigenen Stand. Übrigens, wie ist das Wetter bei Ihnen?"
+  },
+  {
+   "partner": "Says the sun is shining and wishes them good luck at the fair.",
+   "task": "Thank her for the good wishes and her help, then say goodbye.",
+   "guide": "Thanks, we can really use that! Thank you very much for your help. Goodbye!",
+   "model": "Danke, das können wir gut gebrauchen! Vielen Dank für Ihre Hilfe. Auf Wiederhören!"
+  }
+ ]
+}

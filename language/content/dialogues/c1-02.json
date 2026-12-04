@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "c1-02",
+ "title": "Fachlaufbahn statt Führung – ein Verhandlungsgespräch",
+ "setting_en": "You have led a team of eight for four years and feel close to burnout. You want to give up the management role, move into an expert role (Fachlaufbahn) and reduce your hours to 32 a week, ideally without a big drop in pay. You meet the HR director to negotiate.",
+ "role": "Thomas Wendt, 56, HR director of a medium-sized engineering company in Stuttgart. Courteous and experienced, a tough but fair negotiator; uses 'Sie'. Speaks at full native complexity: formal register, Nominalstil, Konjunktiv II for hypothetical offers, connectors such as nichtsdestotrotz, insofern, demnach. He values the learner but worries about setting a precedent and about the team; he makes counter-offers (e.g. 35 hours, a six-month trial, a smaller pay cut) and only gives way when he hears solid arguments.",
+ "opener": "Schön, dass wir uns die Zeit nehmen. Ihre Mail hat mich, offen gestanden, etwas überrascht: Sie gehören zu unseren Leistungsträgern, Ihr Team läuft hervorragend, und nun möchten Sie die Leitung abgeben und obendrein Stunden reduzieren. Bevor wir über Einzelheiten sprechen – erklären Sie mir doch bitte, was Sie zu diesem Schritt bewogen hat.",
+ "beats": [
+  {
+   "partner": "Says he is surprised, since the learner is a top performer with a successful team, and asks what led to this step.",
+   "task": "Explain what brought you to this step.",
+   "guide": "First of all: my work still means a lot to me. But because of the double load of management and specialist work, I'm reaching my limits.",
+   "model": "Vorab: Meine Arbeit bedeutet mir nach wie vor viel. Aufgrund der Doppelbelastung aus Führung und Fachaufgaben komme ich jedoch an meine Grenzen."
+  },
+  {
+   "partner": "Says he appreciates their openness and asks what exactly they have in mind.",
+   "task": "Ask to move from team leadership into the expert track.",
+   "guide": "I would therefore like to hand over the team leadership and move into the expert track, so I can concentrate fully on my specialist work.",
+   "model": "Ich möchte daher die Teamleitung abgeben und in die Fachlaufbahn wechseln, um mich ganz auf meine Fachaufgaben konzentrieren zu können."
+  },
+  {
+   "partner": "Says a move into the expert track is conceivable in principle, and checks that they also want to reduce their hours.",
+   "task": "Ask to reduce your hours to 32 a week.",
+   "guide": "Exactly. In addition, I'd like to reduce my working hours to 32 a week, ideally without any major loss of pay.",
+   "model": "Genau. Darüber hinaus würde ich meine Arbeitszeit gern auf 32 Stunden pro Woche reduzieren, idealerweise ohne größere Einbußen bei der Vergütung."
+  },
+  {
+   "partner": "Says frankly that losing a top performer from management while paying for fewer hours is hard to justify, and asks what the company would gain.",
+   "task": "Explain how the company would benefit, with insofern … als.",
+   "guide": "The company would benefit from my experience in that I could pass on my expertise to younger colleagues in a targeted way.",
+   "model": "Von meiner Erfahrung würde das Unternehmen insofern profitieren, als ich mein Fachwissen gezielt an jüngere Kolleginnen und Kollegen weitergeben könnte."
+  },
+  {
+   "partner": "Objects that he would be setting a precedent other managers would invoke, and that the team needs continuity.",
+   "task": "Grant his objection but stand by your request.",
+   "guide": "I can understand your objection. Nevertheless, I stand by my request: a burnt-out team leader is of no use to anyone, least of all the team.",
+   "model": "Ihren Einwand kann ich nachvollziehen. Nichtsdestotrotz halte ich an meinem Wunsch fest: Eine ausgebrannte Teamleitung nützt niemandem, am wenigsten dem Team."
+  },
+  {
+   "partner": "Concedes the point about burnout and mentions that the expert track has its own pay scale.",
+   "task": "Ask how he envisages pay in the expert track.",
+   "guide": "May I ask how exactly you envisage the pay in the expert track?",
+   "model": "Darf ich fragen, wie Sie sich die Vergütung in der Fachlaufbahn konkret vorstellen?"
+  },
+  {
+   "partner": "Offers a counter-proposal: the expert track at 35 hours instead of 32, with only a small pay cut.",
+   "task": "Turn down the 35 hours, giving a reason in Nominalstil.",
+   "guide": "With 35 hours, frankly, the relief would be too small. Given how exhausted I am, I really need one day off a week.",
+   "model": "Bei 35 Stunden wäre die Entlastung, offen gestanden, zu gering. Angesichts meiner Erschöpfung brauche ich wirklich einen freien Tag pro Woche."
+  },
+  {
+   "partner": "Says 32 hours at almost full pay is out of the question, and asks what the learner could offer in return.",
+   "task": "Offer a concession on pay, with sofern.",
+   "guide": "On pay I'd be willing to accept some cuts, provided the hours stay at 32.",
+   "model": "Beim Gehalt wäre ich bereit, gewisse Abstriche zu machen, sofern die Arbeitszeit bei 32 Stunden bleibt."
+  },
+  {
+   "partner": "Says that could be a basis, but worries whether the team would cope with such an abrupt change.",
+   "task": "Propose a six-month trial period with a gradual handover.",
+   "guide": "How about agreeing on a six-month trial period to start with? During that time I could hand over the team leadership step by step.",
+   "model": "Wie wäre es, wenn wir zunächst eine Probephase von sechs Monaten vereinbaren würden? Währenddessen könnte ich die Teamleitung schrittweise übergeben."
+  },
+  {
+   "partner": "Agrees in principle, subject to management's approval, and suggests they sum up where they stand.",
+   "task": "Sum up what you have agreed.",
+   "guide": "May I put on record what we've agreed? Expert track, 32 hours, a six-month trial and a moderate pay adjustment, subject to management's approval.",
+   "model": "Darf ich festhalten, worauf wir uns geeinigt haben? Fachlaufbahn, 32 Stunden, eine sechsmonatige Probephase und eine moderate Gehaltsanpassung, vorbehaltlich der Zustimmung der Geschäftsführung."
+  }
+ ]
+}

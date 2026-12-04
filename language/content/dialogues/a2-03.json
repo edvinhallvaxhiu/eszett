@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a2-03",
+ "title": "Ein Geschenk für die Hochzeit",
+ "setting_en": "Your German friends Lisa and Ben are getting married and you are invited. You talk to your friend Jonas, who is also invited, about what to give them.",
+ "role": "Jonas, 30, an old friend of Ben's, relaxed and a bit indecisive. Uses 'du'. Speaks clear A2 German with simple sentences, Perfekt, weil/dass, and lots of dative verbs (gefallen, schenken, helfen). Suggests ideas, likes some of the learner's ideas and politely rejects others with a reason.",
+ "opener": "Hey! Du kommst auch zur Hochzeit von Lisa und Ben, oder? Hast du schon ein Geschenk?",
+ "beats": [
+  {
+   "partner": "Asks if the learner is coming to the wedding and has a present yet.",
+   "task": "Say you're coming, but you don't have a present yet.",
+   "guide": "Yes, I'm coming! But I don't have a present yet.",
+   "model": "Ja, ich komme! Aber ich habe noch kein Geschenk."
+  },
+  {
+   "partner": "Says he hasn't got one either and asks how the learner knows Lisa and Ben.",
+   "task": "Say when you met Lisa and that you're good friends.",
+   "guide": "I met Lisa … years ago. We're good friends.",
+   "model": "Ich habe Lisa vor … Jahren kennengelernt. Wir sind gut befreundet."
+  },
+  {
+   "partner": "Says he knows Ben from school, then says they still need a present for them.",
+   "task": "Ask Jonas what you could give them.",
+   "guide": "So what shall we give them? Do you have an idea?",
+   "model": "Und was schenken wir ihnen? Hast du eine Idee?"
+  },
+  {
+   "partner": "Says he doesn't really know and asks what the learner would suggest.",
+   "task": "Suggest giving them a restaurant voucher.",
+   "guide": "We could give them a voucher for a restaurant.",
+   "model": "Wir können ihnen einen Gutschein für ein Restaurant schenken."
+  },
+  {
+   "partner": "Politely says a voucher is a bit boring and asks for another idea.",
+   "task": "Suggest a second present and give a reason.",
+   "guide": "Or we could give them a nice picture for the flat, because they've just moved in together.",
+   "model": "Oder wir können ihnen ein schönes Bild für die Wohnung schenken, weil sie gerade zusammengezogen sind."
+  },
+  {
+   "partner": "Finds that okay and suggests a photo album with photos from all their friends.",
+   "task": "Say you like Jonas's idea and why.",
+   "guide": "I like that, because it's very personal.",
+   "model": "Das gefällt mir, weil es sehr persönlich ist."
+  },
+  {
+   "partner": "Says both ideas are good and asks which one they should take.",
+   "task": "Agree on one present.",
+   "guide": "Let's take the photo album. I think it's a really nice idea.",
+   "model": "Nehmen wir das Fotoalbum. Ich finde, dass das eine sehr schöne Idee ist."
+  },
+  {
+   "partner": "Agrees happily and asks who will buy the album.",
+   "task": "Say you'll buy it and Jonas will write a card.",
+   "guide": "I'll buy it, and you write them a card.",
+   "model": "Ich kaufe es, und du schreibst ihnen eine Karte."
+  },
+  {
+   "partner": "Agrees and offers to wrap the present nicely too.",
+   "task": "Thank Jonas, agree and say goodbye.",
+   "guide": "Great, thanks! Let's do it that way. See you at the wedding!",
+   "model": "Super, danke! So machen wir es. Bis zur Hochzeit!"
+  }
+ ]
+}

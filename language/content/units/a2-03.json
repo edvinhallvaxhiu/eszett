@@ -1,0 +1,1082 @@
+{
+ "id": "a2-03",
+ "level": "A2",
+ "title": "Familie und Beziehungen",
+ "title_en": "Family and relationships",
+ "can_do": [
+  "Talk about your relatives and relationships",
+  "Say what you like and what belongs to whom with gefallen, schmecken, gehören",
+  "Congratulate, thank and help people (gratulieren, danken, helfen)",
+  "Talk about presents: who gives what to whom",
+  "Choose a present for a family celebration together",
+  "Write a thank-you message for a present"
+ ],
+ "words": [
+  {
+   "de": "die Beziehung",
+   "en": "relationship",
+   "pos": "noun",
+   "ex": "Wie ist die Beziehung zu deinen Eltern? – Sehr gut.",
+   "ex_en": "What's your relationship with your parents like? – Very good.",
+   "plural": "die Beziehungen"
+  },
+  {
+   "de": "die Schwiegertochter",
+   "en": "daughter-in-law",
+   "pos": "noun",
+   "ex": "Ihre Schwiegertochter hilft ihr im Garten.",
+   "ex_en": "Her daughter-in-law helps her in the garden.",
+   "plural": "die Schwiegertöchter"
+  },
+  {
+   "de": "die Partnerin",
+   "en": "partner (female)",
+   "pos": "noun",
+   "ex": "Meine Partnerin kommt aus Spanien.",
+   "ex_en": "My partner is from Spain.",
+   "plural": "die Partnerinnen"
+  },
+  {
+   "de": "das Paar",
+   "en": "couple, pair",
+   "pos": "noun",
+   "ex": "Tom und Lea sind ein Paar.",
+   "ex_en": "Tom and Lea are a couple.",
+   "plural": "die Paare"
+  },
+  {
+   "de": "der Ehemann",
+   "en": "husband",
+   "pos": "noun",
+   "ex": "Ihr Ehemann heißt Jan.",
+   "ex_en": "Her husband is called Jan.",
+   "plural": "die Ehemänner"
+  },
+  {
+   "de": "die Ehefrau",
+   "en": "wife",
+   "pos": "noun",
+   "ex": "Das ist Maria, meine Ehefrau.",
+   "ex_en": "This is Maria, my wife.",
+   "plural": "die Ehefrauen"
+  },
+  {
+   "de": "verliebt",
+   "en": "in love (verliebt sein in + Akk.)",
+   "pos": "adj",
+   "ex": "Tom ist total verliebt.",
+   "ex_en": "Tom is totally in love."
+  },
+  {
+   "de": "kennenlernen",
+   "en": "to get to know, to meet (for the first time); separable",
+   "pos": "verb",
+   "ex": "Ich habe meinen Mann im Urlaub kennengelernt.",
+   "ex_en": "I met my husband on holiday.",
+   "forms": "lernt kennen, lernte kennen, hat kennengelernt"
+  },
+  {
+   "de": "lieben",
+   "en": "to love",
+   "pos": "verb",
+   "ex": "Ich liebe dich.",
+   "ex_en": "I love you.",
+   "forms": "liebt, liebte, hat geliebt"
+  },
+  {
+   "de": "die Verlobung",
+   "en": "engagement (to be married)",
+   "pos": "noun",
+   "ex": "Wir feiern die Verlobung im Mai.",
+   "ex_en": "We're celebrating the engagement in May.",
+   "plural": "die Verlobungen"
+  },
+  {
+   "de": "streiten",
+   "en": "to argue, to quarrel (often: sich streiten)",
+   "pos": "verb",
+   "ex": "Meine Geschwister streiten oft.",
+   "ex_en": "My brothers and sisters often argue.",
+   "forms": "streitet, stritt, hat gestritten"
+  },
+  {
+   "de": "getrennt",
+   "en": "separated",
+   "pos": "adj",
+   "ex": "Meine Eltern leben getrennt.",
+   "ex_en": "My parents live apart."
+  },
+  {
+   "de": "das Ehepaar",
+   "en": "married couple",
+   "pos": "noun",
+   "ex": "Das Ehepaar hat drei Kinder.",
+   "ex_en": "The married couple has three children.",
+   "plural": "die Ehepaare"
+  },
+  {
+   "de": "der Hochzeitstag",
+   "en": "wedding anniversary; wedding day",
+   "pos": "noun",
+   "ex": "Meine Eltern feiern heute ihren Hochzeitstag.",
+   "ex_en": "My parents are celebrating their wedding anniversary today.",
+   "plural": "die Hochzeitstage"
+  },
+  {
+   "de": "die Verwandten (Pl.)",
+   "en": "relatives, relations",
+   "pos": "noun",
+   "ex": "Zu Weihnachten kommen alle Verwandten.",
+   "ex_en": "All the relatives come at Christmas.",
+   "plural": "–"
+  },
+  {
+   "de": "der Onkel",
+   "en": "uncle",
+   "pos": "noun",
+   "ex": "Mein Onkel wohnt in Graz.",
+   "ex_en": "My uncle lives in Graz.",
+   "plural": "die Onkel"
+  },
+  {
+   "de": "die Tante",
+   "en": "aunt",
+   "pos": "noun",
+   "ex": "Meine Tante hat drei Kinder.",
+   "ex_en": "My aunt has three children.",
+   "plural": "die Tanten"
+  },
+  {
+   "de": "der Cousin",
+   "en": "cousin (male)",
+   "pos": "noun",
+   "ex": "Mein Cousin studiert in Kanada.",
+   "ex_en": "My cousin is studying in Canada.",
+   "plural": "die Cousins"
+  },
+  {
+   "de": "die Cousine",
+   "en": "cousin (female)",
+   "pos": "noun",
+   "ex": "Meine Cousine wohnt in Hamburg.",
+   "ex_en": "My cousin lives in Hamburg.",
+   "plural": "die Cousinen"
+  },
+  {
+   "de": "der Neffe",
+   "en": "nephew",
+   "pos": "noun",
+   "ex": "Mein Neffe ist fünf Jahre alt.",
+   "ex_en": "My nephew is five years old.",
+   "plural": "die Neffen"
+  },
+  {
+   "de": "die Nichte",
+   "en": "niece",
+   "pos": "noun",
+   "ex": "Ich spiele oft mit meiner Nichte.",
+   "ex_en": "I often play with my niece.",
+   "plural": "die Nichten"
+  },
+  {
+   "de": "der Enkel",
+   "en": "grandson; grandchild",
+   "pos": "noun",
+   "ex": "Oma hat vier Enkel.",
+   "ex_en": "Grandma has four grandchildren.",
+   "plural": "die Enkel"
+  },
+  {
+   "de": "die Enkelin",
+   "en": "granddaughter",
+   "pos": "noun",
+   "ex": "Die Enkelin hilft ihrer Oma im Garten.",
+   "ex_en": "The granddaughter helps her grandma in the garden.",
+   "plural": "die Enkelinnen"
+  },
+  {
+   "de": "die Schwiegermutter",
+   "en": "mother-in-law",
+   "pos": "noun",
+   "ex": "Meine Schwiegermutter kocht sehr gut.",
+   "ex_en": "My mother-in-law cooks very well.",
+   "plural": "die Schwiegermütter"
+  },
+  {
+   "de": "die Schwiegereltern (Pl.)",
+   "en": "parents-in-law",
+   "pos": "noun",
+   "ex": "Am Sonntag besuchen wir meine Schwiegereltern.",
+   "ex_en": "On Sunday we're visiting my in-laws.",
+   "plural": "–"
+  },
+  {
+   "de": "die Feier",
+   "en": "party, celebration",
+   "pos": "noun",
+   "ex": "Die Feier beginnt um sieben Uhr.",
+   "ex_en": "The party starts at seven o'clock.",
+   "plural": "die Feiern"
+  },
+  {
+   "de": "einpacken",
+   "en": "to wrap (up), to pack; separable",
+   "pos": "verb",
+   "ex": "Ich packe das Geschenk schön ein.",
+   "ex_en": "I'm wrapping the present nicely.",
+   "forms": "packt ein, packte ein, hat eingepackt"
+  },
+  {
+   "de": "der Jahrestag",
+   "en": "anniversary",
+   "pos": "noun",
+   "ex": "Zum Jahrestag schenkt er ihr Blumen.",
+   "ex_en": "For their anniversary he gives her flowers.",
+   "plural": "die Jahrestage"
+  },
+  {
+   "de": "auspacken",
+   "en": "to unwrap, to unpack; separable",
+   "pos": "verb",
+   "ex": "Die Kinder packen die Geschenke aus.",
+   "ex_en": "The children unwrap the presents.",
+   "forms": "packt aus, packte aus, hat ausgepackt"
+  },
+  {
+   "de": "die Taufe",
+   "en": "christening, baptism",
+   "pos": "noun",
+   "ex": "Die Taufe ist am Sonntag in der Kirche.",
+   "ex_en": "The christening is on Sunday in the church.",
+   "plural": "die Taufen"
+  },
+  {
+   "de": "das Geschenk",
+   "en": "present, gift",
+   "pos": "noun",
+   "ex": "Das Geschenk ist für dich.",
+   "ex_en": "The present is for you.",
+   "plural": "die Geschenke"
+  },
+  {
+   "de": "schenken",
+   "en": "to give (as a present); + Dat. + Akk.",
+   "pos": "verb",
+   "ex": "Was schenkst du deiner Mutter?",
+   "ex_en": "What are you giving your mother?",
+   "forms": "schenkt, schenkte, hat geschenkt"
+  },
+  {
+   "de": "der Gutschein",
+   "en": "voucher, gift card",
+   "pos": "noun",
+   "ex": "Ich schenke ihm einen Gutschein.",
+   "ex_en": "I'm giving him a voucher.",
+   "plural": "die Gutscheine"
+  },
+  {
+   "de": "der Blumenstrauß",
+   "en": "bunch of flowers, bouquet",
+   "pos": "noun",
+   "ex": "Er bringt ihr einen Blumenstrauß.",
+   "ex_en": "He's bringing her a bunch of flowers.",
+   "plural": "die Blumensträuße"
+  },
+  {
+   "de": "zusammenziehen",
+   "en": "to move in together; separable",
+   "pos": "verb",
+   "ex": "Anna und Tom sind letztes Jahr zusammengezogen.",
+   "ex_en": "Anna and Tom moved in together last year.",
+   "forms": "zieht zusammen, zog zusammen, ist zusammengezogen"
+  },
+  {
+   "de": "die Torte",
+   "en": "gateau, (layer) cake",
+   "pos": "noun",
+   "ex": "Oma hat eine Torte gebacken.",
+   "ex_en": "Grandma has baked a cake.",
+   "plural": "die Torten"
+  },
+  {
+   "de": "das Geschenkpapier",
+   "en": "wrapping paper",
+   "pos": "noun",
+   "ex": "Hast du noch Geschenkpapier?",
+   "ex_en": "Have you got any wrapping paper left?",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Glückwunschkarte",
+   "en": "greetings card, congratulations card",
+   "pos": "noun",
+   "ex": "Wir schreiben Opa eine Glückwunschkarte.",
+   "ex_en": "We're writing Grandpa a card.",
+   "plural": "die Glückwunschkarten"
+  },
+  {
+   "de": "der Schwager",
+   "en": "brother-in-law",
+   "pos": "noun",
+   "ex": "Mein Schwager hilft mir oft.",
+   "ex_en": "My brother-in-law often helps me.",
+   "plural": "die Schwäger"
+  },
+  {
+   "de": "die Schwägerin",
+   "en": "sister-in-law",
+   "pos": "noun",
+   "ex": "Meine Schwägerin hat mir ein Buch geschenkt.",
+   "ex_en": "My sister-in-law gave me a book.",
+   "plural": "die Schwägerinnen"
+  },
+  {
+   "de": "Alles Liebe!",
+   "en": "Lots of love! (in cards and messages)",
+   "pos": "phrase",
+   "ex": "Alles Liebe, deine Oma",
+   "ex_en": "Lots of love, your Grandma"
+  },
+  {
+   "de": "verwandt mit + Dat.",
+   "en": "related to (by family)",
+   "pos": "adj",
+   "ex": "Bist du mit Anna verwandt?",
+   "ex_en": "Are you related to Anna?"
+  },
+  {
+   "de": "gefallen (+ Dat.)",
+   "en": "to please; jemandem gefällt etwas = someone likes something",
+   "pos": "verb",
+   "ex": "Das Geschenk gefällt mir sehr.",
+   "ex_en": "I really like the present.",
+   "forms": "gefällt, gefiel, hat gefallen"
+  },
+  {
+   "de": "helfen (+ Dat.)",
+   "en": "to help",
+   "pos": "verb",
+   "ex": "Kannst du mir bitte helfen?",
+   "ex_en": "Can you help me, please?",
+   "forms": "hilft, half, hat geholfen"
+  },
+  {
+   "de": "gehören (+ Dat.)",
+   "en": "to belong to",
+   "pos": "verb",
+   "ex": "Wem gehört die Tasche?",
+   "ex_en": "Whose bag is this? (lit. To whom does the bag belong?)",
+   "forms": "gehört, gehörte, hat gehört"
+  },
+  {
+   "de": "schmecken (+ Dat.)",
+   "en": "to taste (good); jemandem schmeckt etwas = someone likes the taste",
+   "pos": "verb",
+   "ex": "Die Torte schmeckt mir super.",
+   "ex_en": "The cake tastes great (to me).",
+   "forms": "schmeckt, schmeckte, hat geschmeckt"
+  },
+  {
+   "de": "passen (+ Dat.)",
+   "en": "to fit; to suit, be convenient",
+   "pos": "verb",
+   "ex": "Der Pullover passt mir nicht.",
+   "ex_en": "The jumper doesn't fit me.",
+   "forms": "passt, passte, hat gepasst"
+  },
+  {
+   "de": "danken (+ Dat.)",
+   "en": "to thank",
+   "pos": "verb",
+   "ex": "Ich danke dir für das Geschenk.",
+   "ex_en": "Thank you for the present.",
+   "forms": "dankt, dankte, hat gedankt"
+  },
+  {
+   "de": "antworten (+ Dat.)",
+   "en": "to answer, to reply",
+   "pos": "verb",
+   "ex": "Warum antwortest du mir nicht?",
+   "ex_en": "Why aren't you answering me?",
+   "forms": "antwortet, antwortete, hat geantwortet"
+  },
+  {
+   "de": "zeigen",
+   "en": "to show; + Dat. + Akk.",
+   "pos": "verb",
+   "ex": "Ich zeige dir die Fotos von der Hochzeit.",
+   "ex_en": "I'll show you the photos from the wedding.",
+   "forms": "zeigt, zeigte, hat gezeigt"
+  },
+  {
+   "de": "leihen",
+   "en": "to lend; + Dat. + Akk.",
+   "pos": "verb",
+   "ex": "Kannst du mir dein Auto leihen?",
+   "ex_en": "Can you lend me your car?",
+   "forms": "leiht, lieh, hat geliehen"
+  },
+  {
+   "de": "schicken",
+   "en": "to send; + Dat. + Akk.",
+   "pos": "verb",
+   "ex": "Ich schicke dir eine Karte aus Rom.",
+   "ex_en": "I'll send you a card from Rome.",
+   "forms": "schickt, schickte, hat geschickt"
+  },
+  {
+   "de": "wünschen",
+   "en": "to wish; + Dat. + Akk.",
+   "pos": "verb",
+   "ex": "Wir wünschen euch alles Gute!",
+   "ex_en": "We wish you all the best!",
+   "forms": "wünscht, wünschte, hat gewünscht"
+  },
+  {
+   "de": "wem",
+   "en": "(to) whom (Dativ of wer)",
+   "pos": "pron",
+   "ex": "Wem hast du geholfen?",
+   "ex_en": "Who did you help?"
+  },
+  {
+   "de": "zusammen",
+   "en": "together",
+   "pos": "adv",
+   "ex": "Wir feiern zusammen.",
+   "ex_en": "We're celebrating together."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "dativ-verben",
+   "title": "Verben mit Dativ: gefallen, helfen, gehören, schmecken",
+   "explain": "Most verbs with an object take the **Akkusativ** (*Ich sehe **den** Mann*). But a small group of very common verbs take the **Dativ**. You simply have to learn them:\n\n**helfen, danken, gratulieren, antworten, gehören, gefallen, schmecken, passen**\n\nThe Dativ forms you need:\n\n| | der | die | das | die (Pl.) | pronoun |\n|---|---|---|---|---|---|\n| Dativ | **dem** Vater | **der** Mutter | **dem** Kind | **den** Kinder**n** | **mir, dir, ihm, ihr, ihm, uns, euch, ihnen, Ihnen** |\n| with mein | meine**m** | meine**r** | meine**m** | meine**n** …**n** | |\n\nThe question word is **wem?** (*to whom?*).\n\n**Group 1 – the person does something for someone:** *helfen, danken, gratulieren, antworten*.\n- Ich **helfe meiner Oma** im Garten. – I help my grandma in the garden.\n- Wir **gratulieren dir** zum Geburtstag! – Happy birthday!\n\n**Group 2 – the thing is the subject, the person is in the Dativ:** *gefallen, schmecken, passen, gehören*. The verb agrees with the **thing**, not with the person:\n- Das Kleid **gefällt mir**. – I like the dress. (lit. *The dress pleases me.*)\n- Die Schuhe **gefallen mir**. – I like the shoes.\n- **Schmeckt dir** die Torte? – Do you like the cake?\n- Das Auto **gehört meinem Vater**. – The car belongs to my father.\n\n**Step by step:** 1. Is it one of these verbs? 2. Who is the person? Put them in the Dativ. 3. For group 2, make the thing the subject and conjugate the verb for the thing.\n\n**gefallen or mögen?** Both mean *like*. *gefallen* is mostly about how something looks or seems (clothes, a flat, a film, a city); for food you say *schmecken*; *mögen* is for general, lasting likes (*Ich mag Schokolade. Ich mag meine Nachbarn.*).\n\n**Pitfalls:** 1. English *I help him* → **Ich helfe ihm**, never ~~*ihn*~~. 2. *I like the shoes* is not ~~*Ich gefalle die Schuhe*~~ (that would mean *I please the shoes*!) but **Die Schuhe gefallen mir**. 3. Dativ plural nouns add **-n**: *mit den Kinder**n***, but not after *-s* or *-n* (*den Cousins, den Tanten*).\n\n**Whose is it? Names with -s, or von.** To say whose something is, add **-s** to a person's name, with **no apostrophe**: ***Annas** Bruder* – Anna's brother, ***Karls** Eltern* – Karl's parents. In everyday German **von + Dativ** is just as common, and you need it for anything that isn't a plain name:\n\n- *Das ist **Annas** Auto.* = *Das ist das Auto **von Anna**.* – That's Anna's car.\n- *das Auto **von meinem Vater*** – my father's car\n- *die Kinder **von unseren Nachbarn*** – our neighbours' children\n\nNames that already end in *-s* are easiest with *von*: *das Auto von Hans*. You will also read the genitive in forms and official texts (*die Nummer **des** Wagens* – the number of the car). Understanding it is enough for now; you'll learn to use it at B1.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Kannst du ___ helfen? (ich)",
+     "answers": [
+      "mir"
+     ],
+     "en": "Can you help me?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Geschenk gefällt ___ sehr. (er)",
+     "answers": [
+      "ihm"
+     ],
+     "en": "He really likes the present."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wem gehört das Handy? – Es gehört ___ Lehrerin.",
+     "answers": [
+      "der"
+     ],
+     "en": "Whose mobile is this? – It belongs to the teacher."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich danke ___ Freund für die Blumen. (mein)",
+     "answers": [
+      "meinem"
+     ],
+     "en": "I thank my boyfriend for the flowers."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir gratulieren ___ zur Hochzeit! (ihr)",
+     "answers": [
+      "euch"
+     ],
+     "en": "Congratulations on your wedding (you all)!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Torte schmeckt ___ Kindern super.",
+     "answers": [
+      "den"
+     ],
+     "en": "The children love the cake."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Schuhe ___ mir nicht. (passen)",
+     "answers": [
+      "passen"
+     ],
+     "en": "The shoes don't fit me."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence means 'I like the dress'?",
+     "options": [
+      "Ich gefalle das Kleid.",
+      "Das Kleid gefällt mir.",
+      "Das Kleid gefällt mich."
+     ],
+     "answer": 1,
+     "explain": "With *gefallen* the thing is the subject and the person is in the Dativ: *mir*."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ hast du geholfen? – Meiner Oma.",
+     "options": [
+      "Wen",
+      "Wem",
+      "Wer"
+     ],
+     "answer": 1,
+     "explain": "*helfen* takes the Dativ, so the question word is *wem*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Blumen ___ meiner Mutter sehr.",
+     "options": [
+      "gefällt",
+      "gefallen",
+      "gefallt"
+     ],
+     "answer": 1,
+     "explain": "The subject is *die Blumen* (plural), so the verb is plural: *gefallen*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Warum antwortest du ___ nicht?",
+     "options": [
+      "mich",
+      "mir",
+      "ich"
+     ],
+     "answer": 1,
+     "explain": "*antworten* takes the Dativ: *mir*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace the person with a pronoun: Das Auto gehört meinem Vater.",
+     "answers": [
+      "Das Auto gehört ihm."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace the person with a pronoun: Ich helfe meiner Schwester.",
+     "answers": [
+      "Ich helfe ihr."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Say it with 'gefallen': Ich finde die Wohnung schön. → Die Wohnung …",
+     "answers": [
+      "Die Wohnung gefällt mir.",
+      "Die Wohnung gefällt mir gut.",
+      "Die Wohnung gefällt mir sehr.",
+      "Die Wohnung gefällt mir sehr gut."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "der",
+      "Wem",
+      "Schlüssel",
+      "?",
+      "gehört"
+     ],
+     "answers": [
+      "Wem gehört der Schlüssel?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Did you like the food? (du)",
+     "answers": [
+      "Hat dir das Essen geschmeckt?",
+      "Hat das Essen dir geschmeckt?",
+      "Hat es dir geschmeckt?",
+      "Hat dir das Essen gut geschmeckt?",
+      "Hat es dir gut geschmeckt?"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist das Auto von Anna. = Das ist ___ Auto.",
+     "answers": [
+      "Annas"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Schreiben Sie mit *von*: Karls Eltern kommen heute.",
+     "answers": [
+      "Die Eltern von Karl kommen heute.",
+      "Heute kommen die Eltern von Karl."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Was ist richtig?",
+     "options": [
+      "Das ist Annas Bruder.",
+      "Das ist Anna's Bruder.",
+      "Das ist der Bruder von Annas."
+     ],
+     "answer": 0,
+     "explain": "Names take *-s* with no apostrophe. With *von* the name has no *-s*: *der Bruder von Anna*."
+    },
+    {
+     "type": "translate",
+     "prompt": "That is my father's car.",
+     "answers": [
+      "Das ist das Auto von meinem Vater.",
+      "Das ist das Auto meines Vaters."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Nachhilfe hilft ___ sehr.",
+     "answers": [
+      "mir"
+     ],
+     "en": "The extra tuition is helping me a lot.",
+     "hint": "ich"
+    },
+    {
+     "type": "gap",
+     "prompt": "Mathe gefällt ___ nicht, aber Fremdsprachen gefallen ___.",
+     "answers": [
+      "ihm | ihr"
+     ],
+     "en": "He doesn't like maths, but she likes foreign languages.",
+     "hint": "er, sie"
+    },
+    {
+     "type": "gap",
+     "prompt": "Mein Lieblingsfach gefällt ___ immer noch.",
+     "answers": [
+      "mir"
+     ],
+     "en": "I still like my favourite subject.",
+     "hint": "ich"
+    }
+   ]
+  },
+  {
+   "id": "dativ-akkusativ-verben",
+   "title": "Verben mit Dativ und Akkusativ: geben, schenken",
+   "explain": "Verbs of **giving and communicating** often have two objects: a **person** who receives something (**Dativ**) and a **thing** (**Akkusativ**). English does the same: *I give **my mum** **a present***.\n\n**geben, schenken, zeigen, bringen, schicken, leihen, erklären, kaufen, sagen, wünschen**\n\n| subject | verb | Dativ (person) | Akkusativ (thing) |\n|---|---|---|---|\n| Ich | schenke | **meiner Mutter** | **einen Blumenstrauß**. |\n| Er | gibt | **dem Kind** | **einen Apfel**. |\n| Wir | zeigen | **den Gästen** | **die Wohnung**. |\n| Kannst du | | **mir** | **dein Fahrrad** leihen? |\n\n**Word order – three rules:**\n1. Two nouns: **Dativ before Akkusativ**. *Ich schenke **meiner Mutter einen Schal**.*\n2. One pronoun and one noun: **the pronoun comes first**. *Ich schenke **ihr** einen Schal.* / *Ich schenke **ihn** meiner Mutter.*\n3. Two pronouns: **Akkusativ before Dativ**. *Ich schenke **ihn ihr**.*\n\nShort and light words (pronouns) come before longer, heavier ones (nouns).\n\n- Zeig **mir** bitte **die Fotos**! – Please show me the photos!\n- Die Fotos? Ich zeige **sie dir** morgen. – The photos? I'll show them to you tomorrow.\n- Opa hat **den Kindern** **ein Buch** geschenkt. – Grandpa gave the children a book.\n- Wir wünschen **euch** **alles Gute**! – We wish you all the best!\n\n**Step by step:** 1. Who gets it? → Dativ. 2. What is given? → Akkusativ. 3. Replace with pronouns if the thing or person is already known. 4. Order: pronouns first; noun + noun = Dat + Akk; pronoun + pronoun = Akk + Dat.\n\n**Pitfalls:** 1. English *give it **to** him* – German has no *zu* here: ~~*Ich gebe es zu ihm*~~ → **Ich gebe es ihm**. 2. Choose the Akkusativ pronoun by the gender of the thing: *der Schal → **ihn***, *die Uhr → **sie***, *das Buch → **es***.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich schenke ___ Mutter einen Blumenstrauß. (meine)",
+     "answers": [
+      "meiner"
+     ],
+     "en": "I'm giving my mother a bunch of flowers."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er gibt ___ Kind einen Apfel.",
+     "answers": [
+      "dem"
+     ],
+     "en": "He gives the child an apple."
+    },
+    {
+     "type": "gap",
+     "prompt": "Zeig ___ bitte die Fotos! (ich)",
+     "answers": [
+      "mir"
+     ],
+     "en": "Please show me the photos!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir schicken ___ eine Karte. (sie, Pl.)",
+     "answers": [
+      "ihnen"
+     ],
+     "en": "We're sending them a card."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Buch? Ich leihe ___ ___ gern. (es, du)",
+     "answers": [
+      "es | dir"
+     ],
+     "en": "The book? I'm happy to lend it to you."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Ich gebe dem Nachbarn den Schlüssel.",
+      "Ich gebe den Nachbarn dem Schlüssel.",
+      "Ich gebe zu dem Nachbarn den Schlüssel."
+     ],
+     "answer": 0,
+     "explain": "The person (*dem Nachbarn*) is Dativ, the thing (*den Schlüssel*) Akkusativ. No *zu*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Uhr? Ich schenke ___ meinem Bruder.",
+     "options": [
+      "ihn",
+      "sie",
+      "ihr"
+     ],
+     "answer": 1,
+     "explain": "*die Uhr* is feminine; Akkusativ pronoun: *sie*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das Foto? Ich zeige ___.",
+     "options": [
+      "ihm es",
+      "es ihm",
+      "ihn es"
+     ],
+     "answer": 1,
+     "explain": "Two pronouns: Akkusativ (*es*) before Dativ (*ihm*)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Was schenkst du ___ Eltern?",
+     "options": [
+      "deinen",
+      "deine",
+      "deiner"
+     ],
+     "answer": 0,
+     "explain": "The parents receive the present → Dativ plural: *deinen Eltern*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace the thing with a pronoun: Ich schenke meiner Oma den Schal.",
+     "answers": [
+      "Ich schenke ihn meiner Oma."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace both objects with pronouns: Ich gebe dem Kind den Ball.",
+     "answers": [
+      "Ich gebe ihn ihm."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace the person with a pronoun: Wir zeigen den Gästen die Wohnung.",
+     "answers": [
+      "Wir zeigen ihnen die Wohnung."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Fahrrad",
+      "leihen",
+      "Kannst",
+      "dein",
+      "mir",
+      "?",
+      "du"
+     ],
+     "answers": [
+      "Kannst du mir dein Fahrrad leihen?"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      ".",
+      "Ich",
+      "einen",
+      "Gutschein",
+      "ihr",
+      "habe",
+      "geschenkt"
+     ],
+     "answers": [
+      "Ich habe ihr einen Gutschein geschenkt.",
+      "Einen Gutschein habe ich ihr geschenkt.",
+      "Ihr habe ich einen Gutschein geschenkt."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I'm giving my father a book. (schenken)",
+     "answers": [
+      "Ich schenke meinem Vater ein Buch.",
+      "Meinem Vater schenke ich ein Buch."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Can you explain it to me? (du)",
+     "answers": [
+      "Kannst du es mir erklären?",
+      "Kannst du mir das erklären?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace the dative with a pronoun: Die Lehrerin gibt dem Schüler den Stundenplan.",
+     "answers": [
+      "Die Lehrerin gibt ihm den Stundenplan."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Teppich gehört ___.",
+     "options": [
+      "meine Schwester",
+      "meiner Schwester",
+      "meinen Schwester"
+     ],
+     "answer": 1,
+     "explain": "*gehören* takes the dative: feminine *meiner*."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Ein Geschenk für Mama und Papa",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Nina",
+    "de": "Felix, du weißt, dass Mama und Papa im Mai 30 Jahre verheiratet sind, oder?",
+    "en": "Felix, you know that Mum and Dad will have been married for 30 years in May, right?"
+   },
+   {
+    "who": "Felix",
+    "de": "Echt? Schon 30 Jahre! Dann müssen wir ihnen etwas schenken.",
+    "en": "Really? 30 years already! Then we have to give them something."
+   },
+   {
+    "who": "Nina",
+    "de": "Genau. Aber was? Zum Geburtstag haben wir Papa einen Gutschein fürs Restaurant geschenkt.",
+    "en": "Exactly. But what? For his birthday we gave Dad a restaurant voucher."
+   },
+   {
+    "who": "Felix",
+    "de": "Ja, und das Essen hat ihm sehr gut geschmeckt.",
+    "en": "Yes, and he really enjoyed the food."
+   },
+   {
+    "who": "Nina",
+    "de": "Stimmt, aber dieses Mal möchte ich etwas mit der Familie machen.",
+    "en": "True, but this time I'd like to do something with the family."
+   },
+   {
+    "who": "Felix",
+    "de": "Und eine Feier? Wir laden alle Verwandten ein: Onkel Paul, Tante Rosi, die Cousins …",
+    "en": "And a party? We invite all the relatives: Uncle Paul, Aunt Rosi, the cousins …"
+   },
+   {
+    "who": "Nina",
+    "de": "Hm, ich weiß nicht. Mama mag Partys nicht so gern.",
+    "en": "Hmm, I don't know. Mum isn't so keen on parties."
+   },
+   {
+    "who": "Felix",
+    "de": "Dann nur die Familie, bei Oma im Garten. Oma hilft uns bestimmt gern. Sie ist ja immer so fleißig.",
+    "en": "Then just the family, in Grandma's garden. Grandma will be happy to help us. She's always so hard-working."
+   },
+   {
+    "who": "Nina",
+    "de": "Ja, das gefällt mir! Und Oma backt ihnen eine Torte.",
+    "en": "Yes, I like that! And Grandma bakes them a cake."
+   },
+   {
+    "who": "Felix",
+    "de": "Und wir zeigen ihnen Fotos von früher. Ich habe bei Oma eine Kiste mit Fotos gefunden. Da sind sogar Fotos von Mamas Grundschule und von Papas Klassenfahrt!",
+    "en": "And we show them photos from the old days. I found a box of photos at Grandma's. There are even photos of Mum's primary school and Dad's school trip!"
+   },
+   {
+    "who": "Nina",
+    "de": "Toll! Wem gehört die Kiste? Oma?",
+    "en": "Great! Whose box is it? Grandma's?"
+   },
+   {
+    "who": "Felix",
+    "de": "Nein, sie gehört Onkel Paul. Ich rufe ihn heute an. Sie steht nur bei Oma im Regal.",
+    "en": "No, it belongs to Uncle Paul. I'll call him today. It's just standing on Grandma's shelf."
+   },
+   {
+    "who": "Nina",
+    "de": "Und was schenken wir ihnen noch? Einen Blumenstrauß und … eine Reise nach Wien!",
+    "en": "And what else shall we give them? A bunch of flowers and … a trip to Vienna!"
+   },
+   {
+    "who": "Felix",
+    "de": "Wien! Da haben sie geheiratet. Das ist perfekt!",
+    "en": "Vienna! That's where they got married. That's perfect!"
+   },
+   {
+    "who": "Nina",
+    "de": "Ich kaufe ihnen die Zugtickets und du schreibst ihnen eine Karte, okay?",
+    "en": "I'll buy them the train tickets and you write them a card, OK?"
+   },
+   {
+    "who": "Felix",
+    "de": "Okay. Aber Mama darf nichts wissen. Es ist eine Überraschung!",
+    "en": "OK. But Mum mustn't know anything. It's a surprise!"
+   },
+   {
+    "who": "Nina",
+    "de": "Keine Sorge. Ich sage es ihr bestimmt nicht.",
+    "en": "Don't worry. I definitely won't tell her."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum feiert die Familie?",
+    "options": [
+     "Die Mutter hat Geburtstag.",
+     "Die Eltern sind 30 Jahre verheiratet.",
+     "Die Eltern ziehen um."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was haben Nina und Felix dem Vater zum Geburtstag geschenkt?",
+    "options": [
+     "einen Gutschein fürs Restaurant",
+     "eine Torte",
+     "eine Reise"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Wo ist die Feier?",
+    "options": [
+     "im Restaurant",
+     "bei Oma im Garten",
+     "in Wien"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wem gehört die Kiste mit den Fotos?",
+    "options": [
+     "Oma",
+     "Onkel Paul",
+     "Felix"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was schenken die Kinder den Eltern?",
+    "options": [
+     "Blumen und eine Reise nach Wien",
+     "einen Gutschein",
+     "eine Kiste mit Fotos"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Nina sagt es der Mutter nicht, weil es eine ___ ist.",
+    "answers": [
+     "Überraschung"
+    ]
+   }
+  ]
+ },
+ "speak": {
+  "title": "Ein Geschenk für die Hochzeit",
+  "setting_en": "Your German friends Lisa and Ben are getting married and you are invited. You talk to your friend Jonas, who is also invited, about what to give them.",
+  "role": "Jonas, 30, an old friend of Ben's, relaxed and a bit indecisive. Uses 'du'. Speaks clear A2 German with simple sentences, Perfekt, weil/dass, and lots of dative verbs (gefallen, schenken, helfen). Suggests ideas, likes some of the learner's ideas and politely rejects others with a reason.",
+  "goals": [
+   "Say how you know Lisa and Ben",
+   "Ask what you could give them (Was schenken wir ihnen?)",
+   "Suggest a present (Wir können ihnen … schenken)",
+   "Suggest a second present with a reason (weil …)",
+   "Say what you think of one of Jonas's ideas (Das gefällt mir …)",
+   "Agree on one present",
+   "Say who buys it (Ich kaufe es …)"
+  ],
+  "opener": "Hey! Du kommst auch zur Hochzeit von Lisa und Ben, oder? Hast du schon ein Geschenk?",
+  "useful": [
+   "Was schenken wir ihnen?",
+   "Wir können ihnen … schenken.",
+   "Ich finde, dass … eine gute Idee ist.",
+   "Das gefällt mir, weil …",
+   "Das finde ich nicht so gut, weil …",
+   "Ich kaufe es, und du schreibst ihnen eine Karte.",
+   "Okay, so machen wir es!"
+  ],
+  "lines": [
+   {
+    "de": "Was schenken wir ihnen?",
+    "en": "What shall we give them?"
+   },
+   {
+    "de": "Wir können ihnen einen Gutschein schenken.",
+    "en": "We could give them a voucher.",
+    "frame": "Wir können ihnen … schenken."
+   },
+   {
+    "de": "Ich finde, dass ein Gutschein eine gute Idee ist.",
+    "en": "I think a voucher is a good idea."
+   },
+   {
+    "de": "Das gefällt mir, weil es praktisch ist.",
+    "en": "I like that because it's practical.",
+    "frame": "Das gefällt mir, weil …"
+   },
+   {
+    "de": "Das finde ich nicht so gut, weil es zu teuer ist.",
+    "en": "I don't think that's so good because it's too expensive.",
+    "frame": "Das finde ich nicht so gut, weil …"
+   },
+   {
+    "de": "Ich kaufe es, und du schreibst ihnen eine Karte.",
+    "en": "I'll buy it and you write them a card."
+   },
+   {
+    "de": "Okay, so machen wir es!",
+    "en": "Okay, let's do it that way."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Your aunt has sent you a present for your birthday. Write her a message: thank her, say whether you like the present and why, tell her how you celebrated, and invite her to visit.",
+  "task_de": "Ihre Tante hat Ihnen zum Geburtstag ein Geschenk geschickt. Schreiben Sie ihr eine Nachricht.",
+  "points": [
+   "Danke sagen",
+   "Wie gefällt Ihnen das Geschenk? Warum?",
+   "Wie haben Sie Geburtstag gefeiert?",
+   "Einladung zu einem Besuch"
+  ],
+  "min_words": 50
+ },
+ "real": [
+  {
+   "title": "Familiengeschichten",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/familiengeschichten/l-40558004",
+   "minutes": 20,
+   "task": "Watch the episode about family conflicts and do the exercises on possessive articles in the Dativ (meinem Vater, meiner Schwester). Then write 3 sentences about your relatives using helfen, gehören or gefallen."
+  },
+  {
+   "title": "Passende Geschenke",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/passende-geschenke/l-40597066",
+   "minutes": 20,
+   "task": "Watch, then do the exercises on verbs with Dativ and Akkusativ. Note the word order in sentences with geben/schenken (Ich schenke meiner Mutter einen Schal / Ich schenke ihn ihr) and write 3 of your own about family gifts."
+  }
+ ]
+}

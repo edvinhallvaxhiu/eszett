@@ -1,0 +1,1158 @@
+{
+ "id": "a1-10",
+ "level": "A1",
+ "title": "Körper und Gesundheit",
+ "title_en": "Body and health",
+ "can_do": [
+  "Name the main parts of the body",
+  "Say how you feel and what hurts",
+  "Make an appointment and talk to a doctor in simple sentences",
+  "Understand advice and pass it on (sollen) and give instructions to several people (ihr)",
+  "Write a short message to say you're ill"
+ ],
+ "words": [
+  {
+   "de": "der Körper",
+   "en": "body",
+   "pos": "noun",
+   "ex": "Sport ist gut für den Körper.",
+   "ex_en": "Sport is good for the body.",
+   "plural": "die Körper"
+  },
+  {
+   "de": "der Kopf",
+   "en": "head",
+   "pos": "noun",
+   "ex": "Mir tut der Kopf weh.",
+   "ex_en": "My head hurts.",
+   "plural": "die Köpfe"
+  },
+  {
+   "de": "das Gesicht",
+   "en": "face",
+   "pos": "noun",
+   "ex": "Sein Gesicht ist ganz rot.",
+   "ex_en": "His face is all red.",
+   "plural": "die Gesichter"
+  },
+  {
+   "de": "das Auge",
+   "en": "eye",
+   "pos": "noun",
+   "ex": "Ihre Augen sind blau.",
+   "ex_en": "Her eyes are blue.",
+   "plural": "die Augen"
+  },
+  {
+   "de": "das Ohr",
+   "en": "ear",
+   "pos": "noun",
+   "ex": "Mir tun die Ohren weh.",
+   "ex_en": "My ears hurt.",
+   "plural": "die Ohren"
+  },
+  {
+   "de": "die Nase",
+   "en": "nose",
+   "pos": "noun",
+   "ex": "Meine Nase läuft.",
+   "ex_en": "My nose is running.",
+   "plural": "die Nasen"
+  },
+  {
+   "de": "der Mund",
+   "en": "mouth",
+   "pos": "noun",
+   "ex": "Machen Sie bitte den Mund auf.",
+   "ex_en": "Please open your mouth.",
+   "plural": "die Münder"
+  },
+  {
+   "de": "der Zahn",
+   "en": "tooth",
+   "pos": "noun",
+   "ex": "Mir tut ein Zahn weh.",
+   "ex_en": "I've got toothache.",
+   "plural": "die Zähne"
+  },
+  {
+   "de": "der Hals",
+   "en": "neck; throat",
+   "pos": "noun",
+   "ex": "Der Hals tut mir weh.",
+   "ex_en": "My throat hurts.",
+   "plural": "die Hälse"
+  },
+  {
+   "de": "der Rücken",
+   "en": "back",
+   "pos": "noun",
+   "ex": "Er hat oft Probleme mit dem Rücken.",
+   "ex_en": "He often has problems with his back.",
+   "plural": "die Rücken"
+  },
+  {
+   "de": "der Bauch",
+   "en": "stomach, belly",
+   "pos": "noun",
+   "ex": "Mama, mir tut der Bauch weh!",
+   "ex_en": "Mum, my tummy hurts!",
+   "plural": "die Bäuche"
+  },
+  {
+   "de": "der Arm",
+   "en": "arm",
+   "pos": "noun",
+   "ex": "Mein Arm ist gebrochen.",
+   "ex_en": "My arm is broken.",
+   "plural": "die Arme"
+  },
+  {
+   "de": "die Hand",
+   "en": "hand",
+   "pos": "noun",
+   "ex": "Meine Hände sind kalt.",
+   "ex_en": "My hands are cold.",
+   "plural": "die Hände"
+  },
+  {
+   "de": "der Finger",
+   "en": "finger",
+   "pos": "noun",
+   "ex": "Die Hand hat fünf Finger.",
+   "ex_en": "The hand has five fingers.",
+   "plural": "die Finger"
+  },
+  {
+   "de": "das Bein",
+   "en": "leg",
+   "pos": "noun",
+   "ex": "Nach dem Sport tun mir die Beine weh.",
+   "ex_en": "After sport my legs hurt.",
+   "plural": "die Beine"
+  },
+  {
+   "de": "das Knie",
+   "en": "knee",
+   "pos": "noun",
+   "ex": "Mein Knie tut beim Joggen weh.",
+   "ex_en": "My knee hurts when I jog.",
+   "plural": "die Knie"
+  },
+  {
+   "de": "der Fuß",
+   "en": "foot",
+   "pos": "noun",
+   "ex": "Ich gehe zu Fuß, das ist gut für die Füße.",
+   "ex_en": "I'm walking, that's good for my feet.",
+   "plural": "die Füße"
+  },
+  {
+   "de": "der Arzt",
+   "en": "doctor (male)",
+   "pos": "noun",
+   "ex": "Du bist krank. Geh zum Arzt!",
+   "ex_en": "You're ill. Go to the doctor!",
+   "plural": "die Ärzte"
+  },
+  {
+   "de": "die Ärztin",
+   "en": "doctor (female)",
+   "pos": "noun",
+   "ex": "Die Ärztin untersucht das Kind.",
+   "ex_en": "The doctor examines the child.",
+   "plural": "die Ärztinnen"
+  },
+  {
+   "de": "die Praxis",
+   "en": "(doctor's) practice, surgery",
+   "pos": "noun",
+   "ex": "Die Praxis ist am Montag geschlossen.",
+   "ex_en": "The surgery is closed on Monday.",
+   "plural": "die Praxen"
+  },
+  {
+   "de": "das Wartezimmer",
+   "en": "waiting room",
+   "pos": "noun",
+   "ex": "Bitte warten Sie im Wartezimmer.",
+   "ex_en": "Please wait in the waiting room.",
+   "plural": "die Wartezimmer"
+  },
+  {
+   "de": "die Versichertenkarte",
+   "en": "health insurance card (the official name today is die (elektronische) Gesundheitskarte)",
+   "pos": "noun",
+   "ex": "Haben Sie Ihre Versichertenkarte dabei?",
+   "ex_en": "Do you have your health insurance card with you?",
+   "plural": "die Versichertenkarten"
+  },
+  {
+   "de": "die Apotheke",
+   "en": "pharmacy, chemist's",
+   "pos": "noun",
+   "ex": "Die Tabletten bekommen Sie in der Apotheke.",
+   "ex_en": "You can get the tablets at the pharmacy.",
+   "plural": "die Apotheken"
+  },
+  {
+   "de": "das Fieber",
+   "en": "fever, temperature",
+   "pos": "noun",
+   "ex": "Das Kind hat Fieber.",
+   "ex_en": "The child has a temperature.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Husten",
+   "en": "cough",
+   "pos": "noun",
+   "ex": "Ich habe Husten und Schnupfen.",
+   "ex_en": "I have a cough and a cold.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Schnupfen",
+   "en": "head cold, runny nose",
+   "pos": "noun",
+   "ex": "Bei Schnupfen hilft Tee.",
+   "ex_en": "Tea helps with a cold.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Erkältung",
+   "en": "cold (illness)",
+   "pos": "noun",
+   "ex": "Ich habe eine Erkältung.",
+   "ex_en": "I have a cold.",
+   "plural": "die Erkältungen"
+  },
+  {
+   "de": "der Schmerz",
+   "en": "pain, ache",
+   "pos": "noun",
+   "ex": "Haben Sie Schmerzen?",
+   "ex_en": "Are you in pain?",
+   "plural": "die Schmerzen"
+  },
+  {
+   "de": "die Kopfschmerzen (Pl.)",
+   "en": "headache",
+   "pos": "noun",
+   "ex": "Ich habe Kopfschmerzen.",
+   "ex_en": "I have a headache.",
+   "plural": "–"
+  },
+  {
+   "de": "die Tablette",
+   "en": "tablet, pill",
+   "pos": "noun",
+   "ex": "Nehmen Sie eine Tablette nach dem Essen.",
+   "ex_en": "Take one tablet after meals.",
+   "plural": "die Tabletten"
+  },
+  {
+   "de": "das Medikament",
+   "en": "medicine, medication",
+   "pos": "noun",
+   "ex": "Brauche ich ein Medikament?",
+   "ex_en": "Do I need any medicine?",
+   "plural": "die Medikamente"
+  },
+  {
+   "de": "das Rezept",
+   "en": "prescription; recipe",
+   "pos": "noun",
+   "ex": "Hier ist Ihr Rezept.",
+   "ex_en": "Here's your prescription.",
+   "plural": "die Rezepte"
+  },
+  {
+   "de": "wehtun",
+   "en": "to hurt; separable",
+   "pos": "verb",
+   "ex": "Was tut Ihnen weh?",
+   "ex_en": "What hurts?",
+   "forms": "tut weh, tat weh, hat wehgetan"
+  },
+  {
+   "de": "sollen",
+   "en": "to be supposed to, should (someone else's advice or order)",
+   "pos": "verb",
+   "ex": "Der Arzt sagt, ich soll im Bett bleiben.",
+   "ex_en": "The doctor says I should stay in bed.",
+   "forms": "soll, sollte, hat gesollt"
+  },
+  {
+   "de": "helfen + Dat.",
+   "en": "to help",
+   "pos": "verb",
+   "ex": "Kannst du mir helfen?",
+   "ex_en": "Can you help me?",
+   "forms": "hilft, half, hat geholfen"
+  },
+  {
+   "de": "die Gesundheit",
+   "en": "health",
+   "pos": "noun",
+   "ex": "Rauchen ist schlecht für die Gesundheit.",
+   "ex_en": "Smoking is bad for your health.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "bleiben",
+   "en": "to stay",
+   "pos": "verb",
+   "ex": "Bleib heute zu Hause!",
+   "ex_en": "Stay at home today!",
+   "forms": "bleibt, blieb, ist geblieben"
+  },
+  {
+   "de": "husten",
+   "en": "to cough",
+   "pos": "verb",
+   "ex": "Das Kind hustet sehr viel.",
+   "ex_en": "The child is coughing a lot.",
+   "forms": "hustet, hustete, hat gehustet"
+  },
+  {
+   "de": "untersuchen",
+   "en": "to examine",
+   "pos": "verb",
+   "ex": "Die Ärztin untersucht den Patienten.",
+   "ex_en": "The doctor examines the patient.",
+   "forms": "untersucht, untersuchte, hat untersucht"
+  },
+  {
+   "de": "krankschreiben",
+   "en": "to give (sb.) a sick note; separable",
+   "pos": "verb",
+   "ex": "Ich schreibe Sie drei Tage krank.",
+   "ex_en": "I'll sign you off sick for three days.",
+   "forms": "schreibt krank, schrieb krank, hat krankgeschrieben"
+  },
+  {
+   "de": "krank",
+   "en": "ill, sick",
+   "pos": "adj",
+   "ex": "Ich bin krank und kann nicht arbeiten.",
+   "ex_en": "I'm ill and can't work."
+  },
+  {
+   "de": "gesund",
+   "en": "healthy",
+   "pos": "adj",
+   "ex": "Obst ist gesund.",
+   "ex_en": "Fruit is healthy."
+  },
+  {
+   "de": "leise",
+   "en": "quiet(ly)",
+   "pos": "adj",
+   "ex": "Seid bitte leise, das Baby schläft!",
+   "ex_en": "Please be quiet, the baby is asleep!"
+  },
+  {
+   "de": "Mir ist schlecht.",
+   "en": "I feel sick.",
+   "pos": "phrase",
+   "ex": "Mir ist schlecht, ich muss nach Hause.",
+   "ex_en": "I feel sick, I have to go home."
+  },
+  {
+   "de": "Was fehlt Ihnen?",
+   "en": "What's wrong (with you)? (doctor's question)",
+   "pos": "phrase",
+   "ex": "Guten Tag! Was fehlt Ihnen denn?",
+   "ex_en": "Hello! So what seems to be the problem?"
+  },
+  {
+   "de": "einen Termin machen",
+   "en": "to make an appointment",
+   "pos": "phrase",
+   "ex": "Ich möchte einen Termin machen.",
+   "ex_en": "I'd like to make an appointment."
+  },
+  {
+   "de": "dreimal täglich",
+   "en": "three times a day",
+   "pos": "phrase",
+   "ex": "Nehmen Sie die Tabletten dreimal täglich.",
+   "ex_en": "Take the tablets three times a day."
+  },
+  {
+   "de": "Gute Besserung!",
+   "en": "Get well soon!",
+   "pos": "phrase",
+   "ex": "Du bist krank? Gute Besserung!",
+   "ex_en": "You're ill? Get well soon!"
+  },
+  {
+   "de": "müde",
+   "en": "tired",
+   "pos": "adj",
+   "ex": "Ich bin heute sehr müde.",
+   "ex_en": "I am very tired today."
+  },
+  {
+   "de": "gehören (+ Dat.)",
+   "en": "to belong to",
+   "pos": "verb",
+   "ex": "Das Rezept gehört mir.",
+   "ex_en": "The prescription is mine.",
+   "forms": "gehört, gehörte, hat gehört"
+  },
+  {
+   "de": "danken (+ Dat.)",
+   "en": "to thank",
+   "pos": "verb",
+   "ex": "Ich danke Ihnen!",
+   "ex_en": "Thank you!",
+   "forms": "dankt, dankte, hat gedankt"
+  },
+  {
+   "de": "sitzen",
+   "en": "to sit",
+   "pos": "verb",
+   "ex": "Ich sitze im Wartezimmer.",
+   "ex_en": "I'm sitting in the waiting room.",
+   "forms": "sitzt, saß, hat gesessen"
+  },
+  {
+   "de": "sich waschen",
+   "en": "to wash (yourself)",
+   "pos": "verb",
+   "ex": "Ich wasche mich.",
+   "ex_en": "I'm washing.",
+   "forms": "wäscht sich, wusch sich, hat sich gewaschen"
+  },
+  {
+   "de": "der Doktor",
+   "en": "doctor (the title, or informally for Arzt)",
+   "pos": "noun",
+   "ex": "Frau Doktor, ich habe Fieber.",
+   "ex_en": "Doctor, I have a temperature.",
+   "plural": "die Doktoren"
+  },
+  {
+   "de": "die Zigarette",
+   "en": "cigarette",
+   "pos": "noun",
+   "ex": "Er raucht zehn Zigaretten am Tag.",
+   "ex_en": "He smokes ten cigarettes a day.",
+   "plural": "die Zigaretten"
+  },
+  {
+   "de": "glücklich",
+   "en": "happy",
+   "pos": "adj",
+   "ex": "Ich bin wieder gesund und sehr glücklich.",
+   "ex_en": "I'm healthy again and very happy."
+  },
+  {
+   "de": "normal",
+   "en": "normal",
+   "pos": "adj",
+   "ex": "Das ist normal.",
+   "ex_en": "That's normal."
+  },
+  {
+   "de": "möglich",
+   "en": "possible",
+   "pos": "adj",
+   "ex": "Ist ein Termin am Montag möglich?",
+   "ex_en": "Is an appointment on Monday possible?"
+  },
+  {
+   "de": "tun",
+   "en": "to do; Das tut mir leid. = I'm sorry.",
+   "pos": "verb",
+   "ex": "Das tut mir leid.",
+   "ex_en": "I'm sorry.",
+   "forms": "tut, tat, hat getan"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "imperativ-ihr-sollen",
+   "title": "Imperativ mit ihr und das Modalverb sollen",
+   "explain": "**1. The ihr-imperative.** You know the imperative for *Sie* and *du* (unit 8). When you talk to **several people you say *du* to** (children, friends), use the *ihr*-form. It's the easiest: take the normal *ihr* form and just **drop *ihr***.\n\n| | ihr … | Imperativ (ihr) |\n|---|---|---|\n| trinken | ihr trinkt | **Trinkt** viel Wasser! |\n| nehmen | ihr nehmt | **Nehmt** die Tabletten! |\n| schlafen | ihr schlaft | **Schlaft** gut! |\n| anrufen | ihr ruft an | **Ruft** den Arzt **an**! |\n| sein | ihr seid | **Seid** bitte leise! |\n\nNo stem change here: *ihr nehmt* → *Nehmt!* (compare *du*: *Nimm!*).\n\nAll three side by side: *Bleib im Bett!* (du) – *Bleibt im Bett!* (ihr) – *Bleiben Sie im Bett!* (Sie)\n\n**2. sollen.** When someone *else* tells you to do something – a doctor, your boss – you report it with **sollen** (*to be supposed to, should*):\n\n| | sollen |\n|---|---|\n| ich | **soll** |\n| du | **sollst** |\n| er / sie / es | **soll** |\n| wir | **sollen** |\n| ihr | **sollt** |\n| sie / Sie | **sollen** |\n\nIt's a modal verb like *müssen*: position 2, infinitive at the end.\n\nThe doctor says: ***Bleiben Sie** drei Tage im Bett!* → You tell your friend: *Ich **soll** drei Tage im Bett **bleiben**.*\n\n- *Die Ärztin sagt, ich **soll** viel Tee **trinken**.* — The doctor says I should drink lots of tea.\n- *Paul **soll** heute nicht **arbeiten**.* — Paul isn't supposed to work today.\n- ***Soll** ich einen Termin **machen**?* — Shall I make an appointment?\n\n*Soll ich …?* is also the normal way to offer help: *Soll ich das Fenster aufmachen?* (Shall I open the window?)\n\n**Pitfalls:**\n- *ich soll* / *er soll* have no ending (like *muss, kann*).\n- *sollen* reports **another person's** advice or instruction. For your own strong obligation use *müssen*; for \"should\" as your own opinion German uses *sollte* (B1).\n\n**Making an appointment.** At the doctor's, you'll need these phrases, on the phone or at reception:\n\n- *Ich **möchte** einen Termin **machen**.* — I'd like to make an appointment.\n- *Haben Sie am Montag Zeit?* — Do you have time on Monday?\n- *Geht es am Montag um zehn?* — Is Monday at ten possible?\n- *Wann **soll** ich kommen?* — When should I come?",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Kinder, ___ viel Wasser! (trinken)",
+     "answers": [
+      "trinkt"
+     ],
+     "en": "Children, drink lots of water!"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ bitte leise! Papa schläft. (sein, ihr)",
+     "answers": [
+      "Seid"
+     ],
+     "en": "Please be quiet! Dad is asleep."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ heute im Bett! (bleiben, ihr)",
+     "answers": [
+      "Bleibt"
+     ],
+     "en": "Stay in bed today!"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ den Arzt ___! (anrufen, ihr)",
+     "answers": [
+      "Ruft | an"
+     ],
+     "en": "Call the doctor!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Arzt sagt, ich ___ viel schlafen.",
+     "answers": [
+      "soll"
+     ],
+     "en": "The doctor says I should sleep a lot."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ich das Fenster aufmachen? (sollen)",
+     "answers": [
+      "Soll"
+     ],
+     "en": "Shall I open the window?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ihr ___ nicht so viel Kaffee trinken. (sollen)",
+     "answers": [
+      "sollt"
+     ],
+     "en": "You're not supposed to drink so much coffee."
+    },
+    {
+     "type": "choice",
+     "prompt": "Tell two children: 'Take the tablets!'",
+     "options": [
+      "Nimmt die Tabletten!",
+      "Nehmt die Tabletten!",
+      "Nimm die Tabletten!"
+     ],
+     "answer": 1,
+     "explain": "*ihr nehmt* → drop *ihr* → *Nehmt!* (*Nimm!* is for one person: du.)"
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Ärztin sagt: „Trinken Sie viel Tee!“ → Ich ___ viel Tee trinken.",
+     "options": [
+      "will",
+      "soll",
+      "darf"
+     ],
+     "answer": 1,
+     "explain": "Reporting another person's instruction: *sollen*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er ___ zwei Tabletten nehmen.",
+     "options": [
+      "sollt",
+      "soll",
+      "sollen"
+     ],
+     "answer": 1,
+     "explain": "*er* → *soll*, with no ending."
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it an ihr-imperative: Nimm die Medikamente!",
+     "answers": [
+      "Nehmt die Medikamente!",
+      "Nehmt die Medikamente."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Report it with 'sollen': Die Ärztin sagt zu Paul: „Bleib zu Hause!“",
+     "answers": [
+      "Paul soll zu Hause bleiben.",
+      "Er soll zu Hause bleiben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Report it with 'sollen': Der Arzt sagt zu mir: „Schlafen Sie viel!“",
+     "answers": [
+      "Ich soll viel schlafen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "machen",
+      "ich",
+      "einen",
+      "Soll",
+      "?",
+      "Termin"
+     ],
+     "answers": [
+      "Soll ich einen Termin machen?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Children, please be quiet!",
+     "answers": [
+      "Kinder, seid bitte leise!",
+      "Kinder, bitte seid leise!",
+      "Seid bitte leise, Kinder!",
+      "Kinder, seid bitte leise.",
+      "Kinder, bitte seid leise.",
+      "Seid bitte leise, Kinder."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I'm supposed to take a tablet.",
+     "answers": [
+      "Ich soll eine Tablette nehmen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "einen",
+      "möchte",
+      "Ich",
+      "Termin",
+      "machen",
+      "."
+     ],
+     "answers": [
+      "Ich möchte einen Termin machen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Can I come on Monday at ten?",
+     "answers": [
+      "Kann ich am Montag um zehn kommen?",
+      "Kann ich am Montag um zehn Uhr kommen?",
+      "Kann ich um zehn am Montag kommen?",
+      "Kann ich am Montag um 10 kommen?",
+      "Kann ich am Montag um 10 Uhr kommen?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "personalpronomen-dativ",
+   "title": "Personalpronomen im Dativ: Mir tut … weh",
+   "explain": "You've already been using a dative pronoun since unit 1: *Wie geht es **Ihnen**? – Danke, gut. Und **dir**?* Here is the whole set, next to the forms you know:\n\n| Nominativ | Akkusativ | **Dativ** | English |\n|---|---|---|---|\n| ich | mich | **mir** | (to) me |\n| du | dich | **dir** | (to) you |\n| er | ihn | **ihm** | (to) him |\n| sie | sie | **ihr** | (to) her |\n| es | es | **ihm** | (to) it |\n| wir | uns | **uns** | (to) us |\n| ihr | euch | **euch** | (to) you |\n| sie | sie | **ihnen** | (to) them |\n| Sie | Sie | **Ihnen** | (to) you |\n\n**Where you need them:**\n- **Saying what hurts:** *Mir tut der Kopf weh.* (literally: *To me the head hurts.*)\n- **How someone feels:** *Wie geht es **dir**? **Mir** ist kalt / schlecht.*\n- **After dative verbs** such as *helfen*: *Kannst du **mir** helfen?*\n- **After the dative prepositions** from unit 8: *mit **mir**, bei **ihr**, zu **ihm**, von **euch***.\n\n**How to build \"… hurts\":** the **body part is the subject**, so *wehtun* agrees with it: one thing → **tut** … weh, several → **tun** … weh. The person goes into the dative:\n\n- ***Mir tut** der Rücken **weh**.* — My back hurts.\n- ***Ihm tun** die Füße **weh**.* — His feet hurt.\n- *Was **tut Ihnen weh**?* — What hurts? (doctor)\n- *Der Hals **tut mir weh**.* — My throat hurts. (also correct)\n\n**Pitfalls:**\n- ~~Ich tue weh~~ / ~~Mein Kopf tut mich weh~~: when you say what hurts, the body part is the subject of *wehtun*, not the person, and the pronoun is dative (*mir*), not accusative (*mich*).\n- Feeling cold is **Mir ist kalt**. ~~Ich bin kalt~~ means *I am a cold (unfriendly) person*!\n- Don't mix up **ihm** (him, dative) and **ihn** (him, accusative): *Ich helfe **ihm**,* but *Ich frage **ihn**.*\n\n### Verbs with the dative: helfen, danken, gehören, geben\n\nA few common verbs take a **person in the dative**. To ask about that person, use ***Wem?*** (*to whom*):\n\n| verb | example |\n|---|---|\n| **helfen** | Kann ich **dir** helfen? — Can I help you? |\n| **danken** | Ich danke **Ihnen** sehr. — Thank you very much. |\n| **gehören** | **Wem** gehört die Jacke? – Sie gehört **mir**. — Whose jacket is it? – It's mine. |\n| **geben** | Gib **mir** bitte mal das Buch. — Please give me the book. |\n\n| asks about | word | example |\n|---|---|---|\n| the subject | **Wer?** | Wer ist da? |\n| the accusative person | **Wen?** | Wen fragst du? |\n| the dative person | **Wem?** | Wem hilfst du? |\n\n**Pitfall:** ~~Ich helfe dich~~ and ~~Ich danke dich~~ are wrong. These verbs take the dative: *Ich helfe **dir**. Ich danke **dir**.* You'll practise more of these verbs at A2.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "___ tut der Kopf weh. (ich)",
+     "answers": [
+      "Mir"
+     ],
+     "en": "My head hurts."
+    },
+    {
+     "type": "gap",
+     "prompt": "Tut ___ der Bauch weh? (du)",
+     "answers": [
+      "dir"
+     ],
+     "en": "Does your stomach hurt?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Mir ___ die Füße weh.",
+     "answers": [
+      "tun"
+     ],
+     "en": "My feet hurt."
+    },
+    {
+     "type": "gap",
+     "prompt": "Paul ist krank. Es geht ___ nicht gut.",
+     "answers": [
+      "ihm"
+     ],
+     "en": "Paul is ill. He isn't well."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wie geht es ___, Frau Berg?",
+     "answers": [
+      "Ihnen"
+     ],
+     "en": "How are you, Ms Berg?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Lisa hat Fieber. Ich helfe ___.",
+     "answers": [
+      "ihr"
+     ],
+     "en": "Lisa has a temperature. I'm helping her."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Kinder haben Husten. Der Tee hilft ___.",
+     "answers": [
+      "ihnen"
+     ],
+     "en": "The children have a cough. The tea helps them."
+    },
+    {
+     "type": "gap",
+     "prompt": "Kannst du ___ helfen? (wir)",
+     "answers": [
+      "uns"
+     ],
+     "en": "Can you help us?"
+    },
+    {
+     "type": "choice",
+     "prompt": "How do you say 'I'm cold'?",
+     "options": [
+      "Ich bin kalt.",
+      "Mir ist kalt.",
+      "Mich ist kalt."
+     ],
+     "answer": 1,
+     "explain": "Feelings like cold, hot or sick use the dative: *Mir ist kalt.*"
+    },
+    {
+     "type": "choice",
+     "prompt": "Mir ___ der Rücken weh.",
+     "options": [
+      "tue",
+      "tut",
+      "tun"
+     ],
+     "answer": 1,
+     "explain": "The subject is *der Rücken* (one thing) → *tut*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Kommst du mit ___? (ich)",
+     "options": [
+      "mich",
+      "mir",
+      "ich"
+     ],
+     "answer": 1,
+     "explain": "*mit* always takes the dative: *mit mir*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Say it about 'er': Mir tut der Hals weh.",
+     "answers": [
+      "Ihm tut der Hals weh.",
+      "Der Hals tut ihm weh."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make the body part plural: Mir tut das Bein weh. (die Beine)",
+     "answers": [
+      "Mir tun die Beine weh.",
+      "Die Beine tun mir weh."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Mir",
+      "weh",
+      "Rücken",
+      ".",
+      "der",
+      "tut"
+     ],
+     "answers": [
+      "Mir tut der Rücken weh.",
+      "Der Rücken tut mir weh."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "My head hurts.",
+     "answers": [
+      "Mir tut der Kopf weh.",
+      "Der Kopf tut mir weh.",
+      "Ich habe Kopfschmerzen.",
+      "Mein Kopf tut weh.",
+      "Mein Kopf tut mir weh."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "How are you, children?",
+     "answers": [
+      "Wie geht es euch, Kinder?",
+      "Kinder, wie geht es euch?",
+      "Wie geht's euch, Kinder?",
+      "Kinder, wie geht's euch?"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich danke ___ sehr. (Sie)",
+     "answers": [
+      "Ihnen"
+     ],
+     "en": "Thank you very much."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ gehört die Jacke? – Sie gehört Anna.",
+     "answers": [
+      "Wem"
+     ],
+     "en": "Whose jacket is it? – It's Anna's."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das Buch gehört ___.",
+     "options": [
+      "mich",
+      "ich",
+      "mir"
+     ],
+     "answer": 2,
+     "explain": "*gehören* takes the dative: *Das Buch gehört* **mir**."
+    },
+    {
+     "type": "translate",
+     "prompt": "Give me the book, please.",
+     "answers": [
+      "Gib mir bitte das Buch.",
+      "Geben Sie mir bitte das Buch.",
+      "Gib mir das Buch, bitte.",
+      "Geben Sie mir das Buch, bitte.",
+      "Gib mir bitte mal das Buch.",
+      "Bitte gib mir das Buch.",
+      "Bitte geben Sie mir das Buch.",
+      "Gebt mir bitte das Buch."
+     ]
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "In der Arztpraxis",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Frau Kraus",
+    "de": "Guten Morgen! Haben Sie einen Termin?",
+    "en": "Good morning! Do you have an appointment?"
+   },
+   {
+    "who": "Herr Novak",
+    "de": "Nein, leider nicht. Aber mir geht es gar nicht gut.",
+    "en": "No, unfortunately not. But I'm not well at all."
+   },
+   {
+    "who": "Frau Kraus",
+    "de": "Haben Sie Ihre Versichertenkarte dabei?",
+    "en": "Do you have your health insurance card with you?"
+   },
+   {
+    "who": "Herr Novak",
+    "de": "Ja, hier, bitte.",
+    "en": "Yes, here you are."
+   },
+   {
+    "who": "Frau Kraus",
+    "de": "Danke. Nehmen Sie bitte im Wartezimmer Platz.",
+    "en": "Thank you. Please take a seat in the waiting room."
+   },
+   {
+    "who": "Dr. Lange",
+    "de": "Herr Novak, bitte! Guten Morgen. Was fehlt Ihnen denn?",
+    "en": "Mr Novak, please! Good morning. So what seems to be the problem?"
+   },
+   {
+    "who": "Herr Novak",
+    "de": "Mir tut der Hals weh und ich habe Kopfschmerzen.",
+    "en": "My throat hurts and I have a headache."
+   },
+   {
+    "who": "Dr. Lange",
+    "de": "Haben Sie auch Fieber?",
+    "en": "Do you have a temperature too?"
+   },
+   {
+    "who": "Herr Novak",
+    "de": "Ja, ein bisschen. 38 Grad.",
+    "en": "Yes, a little. 38 degrees."
+   },
+   {
+    "who": "Dr. Lange",
+    "de": "Machen Sie bitte den Mund auf. Hm, der Hals ist sehr rot. Das ist eine Erkältung.",
+    "en": "Please open your mouth. Hm, your throat is very red. That's a cold."
+   },
+   {
+    "who": "Herr Novak",
+    "de": "Was soll ich machen?",
+    "en": "What should I do?"
+   },
+   {
+    "who": "Dr. Lange",
+    "de": "Bleiben Sie drei Tage im Bett und trinken Sie viel Tee. Ich schreibe Sie krank.",
+    "en": "Stay in bed for three days and drink lots of tea. I'll give you a sick note."
+   },
+   {
+    "who": "Herr Novak",
+    "de": "Brauche ich auch Medikamente?",
+    "en": "Do I need any medicine too?"
+   },
+   {
+    "who": "Dr. Lange",
+    "de": "Ja, hier ist ein Rezept. Nehmen Sie die Tabletten dreimal täglich.",
+    "en": "Yes, here's a prescription. Take the tablets three times a day."
+   },
+   {
+    "who": "Herr Novak",
+    "de": "Vielen Dank, Frau Doktor.",
+    "en": "Thank you very much, doctor."
+   },
+   {
+    "who": "Dr. Lange",
+    "de": "Gute Besserung, Herr Novak!",
+    "en": "Get well soon, Mr Novak!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Hat Herr Novak einen Termin?",
+    "options": [
+     "Ja.",
+     "Nein.",
+     "Das sagt der Text nicht."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was tut Herrn Novak weh?",
+    "options": [
+     "der Bauch",
+     "der Hals",
+     "der Rücken"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hat Herr Novak?",
+    "options": [
+     "eine Erkältung",
+     "Probleme mit dem Rücken",
+     "nichts"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was soll er machen?",
+    "options": [
+     "im Bett bleiben und viel Tee trinken",
+     "arbeiten gehen",
+     "viel Sport machen"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Er soll die Tabletten ___ täglich nehmen.",
+    "answers": [
+     "dreimal",
+     "3-mal",
+     "3 mal"
+    ]
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "h and the glottal stop",
+  "explain": "**1. The h.** At the **beginning of a word or word part**, German *h* is always pronounced, as a clear breath like English *h* in *house*: ***H**als, **H**and, **H**usten, **h**elfen, wo**h**er*. Never drop it: *Hand* and *and* are different words.\n\nBut an *h* **after a vowel in the same word part** is **silent**: it just tells you the vowel is long. *Za**h**n* = \"tsahn\", *O**h**r* = \"ohr\", *ge**h**en* = \"gay-en\", *fe**h**len*, *U**h**r*. So: *h* at the start of a word or word part → say it (*Hals, wo|her*); *h* after a vowel inside a word part → don't (*Zahn, gehen*).\n\n**2. The glottal stop** (*Knacklaut*). In German, every word or stressed syllable that **starts with a vowel** begins with a tiny \"click\" in the throat: the vocal cords close for a moment and then open. You do this in English in *uh-oh*. German does it all the time:\n\n- *ein | Auge* — not \"einauge\"\n- *am | Arm* — not \"amarm\"\n- *Ich | esse | ein | Ei.*\n- even inside words: *be|enden*, *Ver|ein* (but not in unstressed syllables: *Museum* has no click before *-um*)\n\n**The English-speaker trap:** English links words smoothly — \"an apple\" sounds like \"a napple\". If you do that in German (*mit einem Arzt* → \"mitteinemarzt\"), you sound foreign and can be hard to understand. Let each vowel-initial word start fresh with its little click. It makes German sound \"choppy\" to English ears — that's exactly right.\n\n**Practise:** say *uh-oh* a few times and feel the click. Then: *ein | Ohr, am | Abend, im | Auge*. Then mix both sounds: *Haben Sie | Husten? Hier | ist | Ihr | Rezept.*",
+  "items": [
+   {
+    "de": "Hals",
+    "en": "neck, throat"
+   },
+   {
+    "de": "Hand",
+    "en": "hand"
+   },
+   {
+    "de": "Husten",
+    "en": "cough"
+   },
+   {
+    "de": "helfen",
+    "en": "to help"
+   },
+   {
+    "de": "Zahn",
+    "en": "tooth"
+   },
+   {
+    "de": "Ohr",
+    "en": "ear"
+   },
+   {
+    "de": "fehlen",
+    "en": "to be missing"
+   },
+   {
+    "de": "ein Auge",
+    "en": "an eye"
+   },
+   {
+    "de": "am Arm",
+    "en": "on the arm"
+   },
+   {
+    "de": "Ich esse ein Ei.",
+    "en": "I'm eating an egg."
+   },
+   {
+    "de": "Haben Sie Husten?",
+    "en": "Do you have a cough?"
+   },
+   {
+    "de": "Hier ist Ihr Rezept.",
+    "en": "Here's your prescription."
+   },
+   {
+    "de": "Mir tut der Hals weh.",
+    "en": "My throat hurts."
+   },
+   {
+    "de": "Am Abend habe ich Fieber.",
+    "en": "In the evening I have a temperature."
+   }
+  ]
+ },
+ "speak": {
+  "title": "Beim Arzt",
+  "setting_en": "You feel ill and go to a doctor's surgery in Germany. The doctor asks what's wrong and gives you advice.",
+  "role": "Dr. Yilmaz, about 50, a calm, kind GP. Uses 'Sie'. Asks one simple question at a time (Was fehlt Ihnen? Was tut Ihnen weh? Haben Sie Fieber?), gives advice with Sie-imperatives (Bleiben Sie …, Trinken Sie …, Nehmen Sie …). Speaks slowly in short A1 sentences. At the end the doctor says the learner should come back next week, and asks when they have time.",
+  "goals": [
+   "Say what hurts (Mir tut … weh)",
+   "Say how you feel (Mir geht es nicht gut, Mir ist schlecht)",
+   "Say whether you have a fever or a cough",
+   "Ask what you should do (Soll ich …?)",
+   "Ask for medicine or a sick note",
+   "Suggest a day and time for next week's appointment"
+  ],
+  "opener": "Guten Tag! Bitte, setzen Sie sich. Was fehlt Ihnen denn?",
+  "useful": [
+   "Mir geht es nicht gut.",
+   "Mir tut … weh. / Mir tun … weh.",
+   "Ich habe Fieber / Husten / Schnupfen.",
+   "Mir ist schlecht. Ich bin sehr müde.",
+   "Soll ich im Bett bleiben?",
+   "Wie oft soll ich die Tabletten nehmen?",
+   "Können Sie mich krankschreiben?",
+   "Ich möchte einen Termin machen. Geht es am Montag um zehn?",
+   "Vielen Dank! Auf Wiedersehen!"
+  ],
+  "lines": [
+   {
+    "de": "Mir geht es nicht gut.",
+    "en": "I'm not feeling well."
+   },
+   {
+    "de": "Mir tut der Kopf weh.",
+    "en": "My head hurts.",
+    "frame": "Mir tut … weh."
+   },
+   {
+    "de": "Mir tun die Ohren weh.",
+    "en": "My ears hurt.",
+    "frame": "Mir tun … weh."
+   },
+   {
+    "de": "Ich habe Fieber.",
+    "en": "I have a temperature.",
+    "frame": "Ich habe …"
+   },
+   {
+    "de": "Mir ist schlecht.",
+    "en": "I feel sick."
+   },
+   {
+    "de": "Soll ich im Bett bleiben?",
+    "en": "Should I stay in bed?"
+   },
+   {
+    "de": "Wie oft soll ich die Tabletten nehmen?",
+    "en": "How often should I take the tablets?"
+   },
+   {
+    "de": "Können Sie mich krankschreiben?",
+    "en": "Can you give me a sick note?"
+   },
+   {
+    "de": "Ich möchte einen Termin machen.",
+    "en": "I'd like to make an appointment."
+   },
+   {
+    "de": "Geht es am Montag um zehn?",
+    "en": "Is Monday at ten possible?",
+    "frame": "Geht es am … um …?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You're ill and can't go to your German course tomorrow. Write a message to your teacher, Frau Roth: say that you're ill, what hurts, what the doctor says you should do, and when you'll come again.",
+  "task_de": "Sie sind krank und können morgen nicht in den Deutschkurs kommen. Schreiben Sie Ihrer Lehrerin, Frau Roth, eine Nachricht: Was tut weh? Was sagt der Arzt? Wann kommen Sie wieder?",
+  "points": [
+   "Sie sind krank",
+   "Was tut weh?",
+   "Was sagt der Arzt? (Ich soll …)",
+   "Wann kommen Sie wieder?"
+  ],
+  "min_words": 30
+ },
+ "real": [
+  {
+   "title": "Geht es dir gut?",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/geht-es-dir-gut/l-37778457",
+   "minutes": 15,
+   "task": "Watch and note how people describe symptoms (Mir tut … weh, Ich habe Kopfschmerzen); do the exercises on müssen vs. sollen."
+  },
+  {
+   "title": "Beim Arzt",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/beim-arzt/l-37778169",
+   "minutes": 15,
+   "task": "Watch the doctor's-office check-in and note body parts and the doctor's advice; do the lesson's exercises."
+  },
+  {
+   "title": "Making a Doctor's Appointment | Super Easy German (53)",
+   "source": "Super Easy German (Easy German)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=Zc22StJ86Bc",
+   "minutes": 5,
+   "task": "Watch (about 3 min) and write the phone dialogue phrases for booking an appointment; act out the call aloud, describing one symptom with 'Mir tut … weh'."
+  }
+ ]
+}

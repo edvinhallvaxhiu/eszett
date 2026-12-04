@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b1-04",
+ "title": "Ein teurer Wunsch",
+ "setting_en": "Your flatmate Ben wants to take out a loan to buy the newest smartphone and a gaming laptop. He's already short of money every month. Discuss it with him, give him advice and together find a better plan.",
+ "role": "Ben, 24, the learner's flatmate, a student with a part-time job, spontaneous and a bit careless with money, enthusiastic about technology. Uses 'du'. Speaks casual B1 German, uses Konjunktiv II for wishes (Wenn ich den Laptop hätte, könnte ich …) and argues back at first, but accepts good arguments.",
+ "opener": "Schau mal, das neue Handy! Und dieser Laptop! Ich nehme einfach einen kleinen Kredit auf, dann kann ich beides sofort kaufen. Gute Idee, oder?",
+ "beats": [
+  {
+   "partner": "Shows the new phone and laptop, says he'll just take out a small loan, and asks if that's a good idea.",
+   "task": "Ask Ben how much money he has left.",
+   "guide": "Hang on. How much is actually left in your account?",
+   "model": "Moment mal. Wie viel ist denn noch auf deinem Konto?"
+  },
+  {
+   "partner": "Admits there are only about 80 euros left and he's always short at the end of the month, but says the loan would solve that.",
+   "task": "Say why the loan is a bad idea, with weil.",
+   "guide": "To be honest, I don't think that's a good idea, because a loan is expensive and you'd have to pay interest.",
+   "model": "Ehrlich gesagt finde ich das keine gute Idee, weil ein Kredit teuer ist und du Zinsen zahlen müsstest."
+  },
+  {
+   "partner": "Argues back: if he had the laptop, he could study much better. Asks what the learner would do.",
+   "task": "Give advice with An deiner Stelle würde ich.",
+   "guide": "If I were you, I'd save up first and not get into debt.",
+   "model": "An deiner Stelle würde ich zuerst sparen und keine Schulden machen."
+  },
+  {
+   "partner": "Sighs that saving takes forever and he wants it now.",
+   "task": "Say what he could do if he saved every month.",
+   "guide": "If you saved 50 euros every month, you could buy the laptop in a year without a loan.",
+   "model": "Wenn du jeden Monat 50 Euro sparen würdest, könntest du den Laptop in einem Jahr ohne Kredit kaufen."
+  },
+  {
+   "partner": "Says a year is too long; the new phone is in every advert and everyone has one.",
+   "task": "Say his wish comes from advertising, and question it.",
+   "guide": "But that's just advertising! Your phone still works fine. Do you really need a new one?",
+   "model": "Aber das ist doch nur Werbung! Dein Handy funktioniert noch gut. Brauchst du wirklich ein neues?"
+  },
+  {
+   "partner": "Admits the phone is fine, but says his laptop is too slow for his studies.",
+   "task": "Suggest a cheaper alternative with Wie wäre es mit.",
+   "guide": "Then how about a second-hand laptop? They're much cheaper and often still have a guarantee.",
+   "model": "Wie wäre es dann mit einem gebrauchten Laptop? Die sind viel günstiger und haben oft noch Garantie."
+  },
+  {
+   "partner": "Likes the idea, but says even so he never has any money left at the end of the month.",
+   "task": "Give him advice with Du solltest.",
+   "guide": "Then you should write down your spending and cancel the subscriptions you don't need.",
+   "model": "Dann solltest du deine Ausgaben aufschreiben und die Abos kündigen, die du nicht brauchst."
+  },
+  {
+   "partner": "Agrees a little reluctantly and says he never knows where his money goes.",
+   "task": "Suggest making a budget together, with Was hältst du davon, wenn.",
+   "guide": "What do you think about us making a budget together this evening? Then you'll see where your money goes.",
+   "model": "Was hältst du davon, wenn wir heute Abend zusammen einen Haushaltsplan machen? Dann siehst du, wohin dein Geld geht."
+  },
+  {
+   "partner": "Accepts: no loan, a used laptop and 50 euros saved every month. Asks if that's a deal.",
+   "task": "Agree to the plan and say why it's good.",
+   "guide": "Okay, let's do it that way then. I think it's a good plan, because you won't have any debts.",
+   "model": "Okay, dann machen wir es so. Ich finde den Plan gut, weil du dann keine Schulden hast."
+  }
+ ]
+}

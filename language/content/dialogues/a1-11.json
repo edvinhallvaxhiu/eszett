@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a1-11",
+ "title": "Im Kleidungsgeschäft",
+ "setting_en": "It's autumn in Hamburg and it's getting cold and rainy. You go into a clothes shop to buy something warm.",
+ "role": "Herr Brandt, about 35, a friendly shop assistant in a clothes shop. Uses 'Sie'. Speaks in short, simple A1 sentences, asks with welch- (Welche Größe? Welche Farbe?), points with dies- (Dieser hier? Diese da?), uses predicative adjectives (zu eng, sehr warm), and may mention the weather (Es regnet heute viel).",
+ "opener": "Guten Tag! Kann ich Ihnen helfen?",
+ "beats": [
+  {
+   "partner": "Greets the learner and asks if he can help.",
+   "task": "Say you are looking for a jumper.",
+   "guide": "Yes, please. I'm looking for a jumper.",
+   "model": "Ja, gern. Ich suche einen Pullover."
+  },
+  {
+   "partner": "Says that's a good idea, it's raining a lot today, and asks what size.",
+   "task": "Say your size.",
+   "guide": "I'm a size …",
+   "model": "Ich habe Größe …"
+  },
+  {
+   "partner": "Points to a black jumper and asks which colour they would like.",
+   "task": "Ask for the jumper in blue instead of black.",
+   "guide": "I don't really like wearing black. Do you have it in blue too?",
+   "model": "Ich trage nicht so gern Schwarz. Haben Sie das auch in Blau?"
+  },
+  {
+   "partner": "Shows two jumpers: this one here is blue, that one there is green.",
+   "task": "Ask to try on the blue jumper.",
+   "guide": "This one here is nice. Can I try this jumper on?",
+   "model": "Dieser hier ist schön. Kann ich diesen Pullover anprobieren?"
+  },
+  {
+   "partner": "Shows them the changing room, then asks if it fits.",
+   "task": "Say the jumper is too tight.",
+   "guide": "Hm, it's a bit too tight.",
+   "model": "Hm, er ist ein bisschen zu eng."
+  },
+  {
+   "partner": "Brings the jumper one size bigger and asks: and this one?",
+   "task": "Say it fits well and is very warm.",
+   "guide": "Yes, it fits well! And it's very warm.",
+   "model": "Ja, er passt gut! Und er ist sehr warm."
+  },
+  {
+   "partner": "Says the colour suits them and waits.",
+   "task": "Ask how much the jumper costs.",
+   "guide": "How much is this jumper?",
+   "model": "Was kostet dieser Pullover?"
+  },
+  {
+   "partner": "Says it costs 59 euros, and that it's perfect for the cold autumn.",
+   "task": "Say you'll take the jumper.",
+   "guide": "Good, then I'll take this jumper.",
+   "model": "Gut, dann nehme ich diesen Pullover."
+  },
+  {
+   "partner": "Thanks them, gives them the bag and says it's still raining outside.",
+   "task": "Thank Herr Brandt and say goodbye.",
+   "guide": "Thank you very much! Goodbye!",
+   "model": "Vielen Dank! Auf Wiedersehen!"
+  }
+ ]
+}

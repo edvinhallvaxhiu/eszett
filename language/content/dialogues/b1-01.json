@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b1-01",
+ "title": "Wendepunkte im Leben",
+ "setting_en": "You're having coffee with Sabine, a colleague from your German course. She has been looking at old photos and starts talking about turning points in life. Share one of yours, ask about hers, and discuss whether it's better to make big life changes when you're young or later.",
+ "role": "Sabine, 45, from Freiburg, warm and curious, a good listener. She moved to Spain for five years in her twenties and came back. Uses 'du'. Speaks natural B1 German in full sentences, uses Präteritum, Perfekt and Plusquamperfekt and temporal clauses (nachdem, bevor, seitdem), asks follow-up questions and gives her own opinion.",
+ "opener": "Du, ich habe gestern alte Fotos angeschaut und musste an meine Zeit in Spanien denken. Damals hat sich bei mir alles verändert. Gab es in deinem Leben auch so einen Wendepunkt?",
+ "beats": [
+  {
+   "partner": "Says she looked at old photos, that everything changed for her in Spain, and asks if the learner had such a turning point.",
+   "task": "Name a turning point in your life with als.",
+   "guide": "Yes, definitely. An important turning point was when I moved to …",
+   "model": "Ja, auf jeden Fall. Ein wichtiger Wendepunkt war, als ich nach … gezogen bin."
+  },
+  {
+   "partner": "Is curious and asks how that came about.",
+   "task": "Say what had happened before, with nachdem.",
+   "guide": "After I had finished my degree, I decided to try something completely new.",
+   "model": "Nachdem ich meinen Abschluss gemacht hatte, habe ich beschlossen, etwas ganz Neues auszuprobieren."
+  },
+  {
+   "partner": "Asks whether it was hard at the beginning.",
+   "task": "Say why it was hard at first, with bevor.",
+   "guide": "At first it wasn't easy. Before I moved there, I had never lived on my own.",
+   "model": "Zunächst war es nicht leicht. Bevor ich dorthin gezogen bin, hatte ich nie allein gewohnt."
+  },
+  {
+   "partner": "Nods and asks how their life has been since then.",
+   "task": "Say how your life has changed since, with seitdem.",
+   "guide": "Since I've been living there, I've been much more independent and I've met lots of new people.",
+   "model": "Seitdem ich dort wohne, bin ich viel selbstständiger und habe viele neue Leute kennengelernt."
+  },
+  {
+   "partner": "Asks whether the experience changed them as a person.",
+   "task": "Say how the experience shaped you.",
+   "guide": "Yes, that shaped me a great deal. Back then I was quite shy, but today I'm much braver.",
+   "model": "Ja, das hat mich sehr geprägt. Damals war ich ziemlich schüchtern, aber heute bin ich viel mutiger."
+  },
+  {
+   "partner": "Says that sounds like a good decision and that she knows the feeling.",
+   "task": "Ask Sabine what it was like when she moved to Spain.",
+   "guide": "And you? What was it like for you when you moved to Spain?",
+   "model": "Und du? Wie war das für dich, als du nach Spanien gezogen bist?"
+  },
+  {
+   "partner": "Says she was 24 and very lonely at first, because she had hardly spoken any Spanish.",
+   "task": "Say you understand and that you felt the same.",
+   "guide": "I can understand that well. At the beginning I often felt lonely too.",
+   "model": "Das kann ich gut verstehen. Am Anfang habe ich mich auch oft einsam gefühlt."
+  },
+  {
+   "partner": "Says that after a year she felt at home, but she came back after five years.",
+   "task": "Ask Sabine why she came back to Germany.",
+   "guide": "Why did you actually come back to Germany?",
+   "model": "Warum bist du eigentlich nach Deutschland zurückgekommen?"
+  },
+  {
+   "partner": "Says she missed her family and friends, then asks if big changes are better young or later.",
+   "task": "Give your opinion with a reason, using weil.",
+   "guide": "I think you should make big decisions early, because when you're young you're braver and have fewer obligations.",
+   "model": "Ich finde, man sollte große Entscheidungen früh treffen, weil man als junger Mensch mutiger ist und weniger Verpflichtungen hat."
+  }
+ ]
+}

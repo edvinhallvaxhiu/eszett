@@ -1,0 +1,287 @@
+{
+  "level": "B1",
+  "title": "B1 auf einen Blick",
+  "subtitle": "The B1 grammar of this course on one page",
+  "pages": 1,
+  "blocks": [
+    {
+      "id": "zeiten",
+      "type": "timeline",
+      "title": "Die Zeiten",
+      "subtitle": "From before the past to the future",
+      "units": ["b1-01", "b1-12"],
+      "points": ["b1-01/plusquamperfekt", "b1-12/futur-vermutung"],
+      "steps": [
+        {
+          "label": "Plusquamperfekt (noch früher)",
+          "form": "**hatte / war** + Partizip II",
+          "example": "Der Film **hatte** schon **angefangen**, als wir ins Kino kamen.",
+          "en": "The film had already started when we got to the cinema."
+        },
+        {"label": "Präteritum / Perfekt", "form": "**kam** / **ist gekommen**", "example": "Wir **kamen** zehn Minuten zu spät.", "en": "We arrived ten minutes late."},
+        {"label": "Präsens", "form": "**kommt**", "example": "Der Bus **kommt** gleich.", "en": "The bus is coming in a moment."},
+        {
+          "label": "Futur I",
+          "form": "**werden** + Infinitiv; auch Vermutung",
+          "example": "Sie **wird** wohl noch im Büro **sein**.",
+          "en": "She's probably still at the office."
+        }
+      ],
+      "note": "Plusquamperfekt uses the same haben/sein choice as the Perfekt: Er **war** schon **gegangen**."
+    },
+    {
+      "id": "temporale-nebensaetze",
+      "type": "table",
+      "title": "Temporale Nebensätze",
+      "subtitle": "Saying when, in a clause",
+      "units": ["b1-01"],
+      "points": ["b1-01/temporale-nebensaetze-nachdem-bevor"],
+      "head": ["Konnektor", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["nachdem", "after", "**Nachdem** sie gefrühstückt **hatte**, ging sie los."],
+        ["bevor", "before", "**Bevor** du gehst, mach bitte das Licht aus."],
+        ["seit(dem)", "since", "**Seitdem** er joggt, schläft er besser."],
+        ["während", "while", "**Während** ich koche, deckst du den Tisch."],
+        ["bis", "until", "Warte hier, **bis** ich zurück **bin**."]
+      ],
+      "note": "nachdem shifts one tense back: Plusquamperfekt + Präteritum, or Perfekt + Präsens."
+    },
+    {
+      "id": "infinitiv-zu",
+      "type": "patterns",
+      "title": "Infinitiv mit zu",
+      "subtitle": "zu + infinitive, um/ohne/statt … zu",
+      "units": ["b1-02"],
+      "points": ["b1-02/infinitiv-mit-zu", "b1-02/infinitiv-um-ohne-statt-zu"],
+      "rows": [
+        {
+          "label": "nach Verb / Nomen / Adjektiv",
+          "pattern": "Verb / Nomen / Adjektiv, … **zu** + Infinitiv",
+          "example": "Ich versuche, pünktlich **zu** sein. Ich habe keine Lust, heute **zu** kochen.",
+          "en": "I try to be on time. I don't feel like cooking today."
+        },
+        {"label": "trennbare Verben", "pattern": "Präfix + **zu** + Verb", "example": "Es ist wichtig, früh **anzufangen**.", "en": "It's important to start early."},
+        {
+          "label": "um … zu (Ziel)",
+          "pattern": "…, **um** … **zu** + Infinitiv",
+          "example": "Sie lernt abends, **um** die Prüfung **zu** bestehen.",
+          "en": "She studies in the evenings to pass the exam."
+        },
+        {
+          "label": "ohne … zu",
+          "pattern": "…, **ohne** … **zu** + Infinitiv",
+          "example": "Sie hat unterschrieben, **ohne** den Vertrag **zu** lesen.",
+          "en": "She signed without reading the contract."
+        },
+        {
+          "label": "statt … zu",
+          "pattern": "…, **statt** … **zu** + Infinitiv",
+          "example": "**Statt** zu lernen, hat sie ferngesehen.",
+          "en": "Instead of studying she watched TV."
+        }
+      ],
+      "note": "No zu after modal verbs and after lassen, gehen, bleiben, hören, sehen: Ich **kann** heute nicht **kommen**."
+    },
+    {
+      "id": "relativpronomen",
+      "type": "table",
+      "title": "Relativpronomen",
+      "subtitle": "Relative pronouns in all cases",
+      "units": ["a2-10", "b1-03"],
+      "points": ["b1-03/relativsatz-dativ-praeposition", "b1-03/relativpronomen-wer-was-wo", "a2-10/relativsaetze-nom-akk"],
+      "head": ["", "maskulin", "feminin", "neutral", "Plural"],
+      "rowhead": true,
+      "rows": [
+        ["Nominativ", "der", "die", "das", "die"],
+        ["Akkusativ", "**den**", "die", "das", "die"],
+        ["Dativ", "**dem**", "**der**", "**dem**", "**denen**"]
+      ],
+      "note": "Gender from the noun, case from the clause: der Freund, **dem** ich helfe; die Stadt, **in der** ich wohne. After alles, nichts, etwas, das Beste: **was**. After places also **wo**: die Stadt, **wo** (= in der) ich wohne. Wer …, (der) …: **Wer** viel liest, schreibt besser."
+    },
+    {
+      "id": "konjunktiv-2",
+      "type": "patterns",
+      "title": "Konjunktiv II",
+      "subtitle": "Wishes, unreal conditions, advice, as if",
+      "units": ["b1-04", "b1-10"],
+      "points": ["b1-04/konjunktiv-2-gegenwart", "b1-04/konjunktiv-2-ratschlaege", "b1-10/konjunktiv-ii-vergangenheit", "b1-10/als-ob-vergleichssaetze"],
+      "rows": [
+        {"label": "Wunsch", "pattern": "Wenn … doch + **Konj. II** (Ende)!", "example": "Wenn ich doch besser schlafen **könnte**!", "en": "If only I could sleep better!"},
+        {
+          "label": "irreale Bedingung",
+          "pattern": "Wenn … **Konj. II**, **würde** … Infinitiv",
+          "example": "Wenn das Wetter besser **wäre**, **würden** wir grillen.",
+          "en": "If the weather were better, we'd have a barbecue."
+        },
+        {
+          "label": "Ratschlag",
+          "pattern": "Du **solltest** … / An deiner Stelle **würde** ich …",
+          "example": "Du **solltest** mal mit deinem Chef reden.",
+          "en": "You should talk to your boss."
+        },
+        {
+          "label": "Vergangenheit",
+          "pattern": "**hätte / wäre** + Partizip II",
+          "example": "Wenn du angerufen **hättest**, **wäre** ich **gekommen**.",
+          "en": "If you had called, I would have come."
+        },
+        {
+          "label": "als ob",
+          "pattern": "…, **als ob** … **Konj. II**",
+          "example": "Er redet, **als ob** er der Chef **wäre**.",
+          "en": "He talks as if he were the boss."
+        }
+      ],
+      "note": "Own forms: wäre, hätte, könnte, müsste, dürfte, sollte, wüsste, käme. Most other verbs: würde + infinitive."
+    },
+    {
+      "id": "passiv",
+      "type": "table",
+      "title": "Passiv",
+      "subtitle": "The passive in four forms",
+      "units": ["a2-11", "b1-05"],
+      "points": ["b1-05/passiv-praeteritum-perfekt", "b1-05/passiv-mit-modalverben", "a2-11/passiv-praesens"],
+      "head": ["Zeitform", "Bildung", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["Präsens", "**wird** + Partizip II", "Die Brücke **wird** gerade **repariert**."],
+        ["Präteritum", "**wurde** + Partizip II", "Die Brücke **wurde** 1910 **gebaut**."],
+        ["Perfekt", "**ist** + Partizip II + **worden**", "Die Brücke **ist** letztes Jahr **gestrichen worden**."],
+        ["mit Modalverb", "Modalverb + Partizip II + **werden**", "Die Brücke **muss** bald **erneuert werden**."]
+      ],
+      "note": "The doer, if needed, with von + Dativ: … **von** einer Firma aus Kiel gebaut. In the Perfekt it's worden, not ~~geworden~~."
+    },
+    {
+      "id": "zweiteilige-konnektoren",
+      "type": "table",
+      "title": "Zweiteilige Konnektoren",
+      "subtitle": "Two-part connectors",
+      "units": ["b1-06"],
+      "points": ["b1-06/zweiteilige-konnektoren", "b1-06/konnektor-zwar-aber"],
+      "head": ["Konnektor", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["sowohl … als auch", "both … and", "Er spricht **sowohl** Polnisch **als auch** Russisch."],
+        ["nicht nur … sondern auch", "not only … but also", "Die App ist **nicht nur** schnell, **sondern auch** gratis."],
+        ["entweder … oder", "either … or", "**Entweder** wir telefonieren **oder** ich schreibe dir."],
+        ["weder … noch", "neither … nor", "Er hat **weder** Fernseher **noch** Radio."],
+        ["zwar … aber", "admittedly … but", "Das Handy ist **zwar** alt, **aber** es funktioniert."]
+      ]
+    },
+    {
+      "id": "adjektivendungen",
+      "type": "table",
+      "title": "Adjektivendungen komplett",
+      "subtitle": "Endings after der-words · ein-words · no article",
+      "units": ["b1-07"],
+      "points": ["b1-07/adjektivdeklination-komplett", "b1-07/partizip-als-adjektiv"],
+      "head": ["", "maskulin", "feminin", "neutral", "Plural"],
+      "rowhead": true,
+      "rows": [
+        ["Nominativ", "-e · **-er** · **-er**", "-e · -e · -e", "-e · **-es** · **-es**", "-en · -en · -e"],
+        ["Akkusativ", "-en · -en · -en", "-e · -e · -e", "-e · **-es** · **-es**", "-en · -en · -e"],
+        ["Dativ", "-en · -en · **-em**", "-en · -en · **-er**", "-en · -en · **-em**", "-en · -en · -en"],
+        ["Genitiv", "-en · -en · -en", "-en · -en · **-er**", "-en · -en · -en", "-en · -en · **-er**"]
+      ],
+      "note": "Comparatives and participles take the same endings: ein schneller**er** Weg, die lachend**en** Kinder, das gekocht**e** Ei."
+    },
+    {
+      "id": "genitiv",
+      "type": "table",
+      "title": "Genitiv",
+      "subtitle": "Whose? and prepositions with the genitive",
+      "units": ["b1-08"],
+      "points": ["b1-08/genitiv", "b1-08/genitiv-praepositionen"],
+      "head": ["", "maskulin", "feminin", "neutral", "Plural"],
+      "rowhead": true,
+      "rows": [
+        ["bestimmt", "**des** Bus**ses**", "**der** Stadt", "**des** Dorf**es**", "**der** Straßen"],
+        ["unbestimmt", "**eines** Zug**es**", "**einer** Stadt", "**eines** Autos", "– Straßen"]
+      ],
+      "note": "Masculine and neuter add -s (often -es after one syllable, always after -s, -ß, -z), except n-Deklination nouns: des Kunden, des Kollegen. Prepositions: **wegen** des Regens, **trotz** der Kälte, **während** des Urlaubs, **statt** eines Briefes, **innerhalb** einer Woche, **außerhalb** der Stadt."
+    },
+    {
+      "id": "n-deklination",
+      "type": "table",
+      "title": "n-Deklination",
+      "subtitle": "Masculine nouns that add -n",
+      "units": ["b1-09"],
+      "points": ["b1-09/n-deklination"],
+      "head": ["", "Singular", "Plural"],
+      "rowhead": true,
+      "rows": [
+        ["Nominativ", "der Kunde", "die Kunde**n**"],
+        ["Akkusativ", "den Kunde**n**", "die Kunde**n**"],
+        ["Dativ", "dem Kunde**n**", "den Kunde**n**"],
+        ["Genitiv", "des Kunde**n**", "der Kunde**n**"]
+      ],
+      "note": "Masculine people and animals in -e (der Junge, der Kollege, der Löwe), in -ist, -ent, -ant (der Student, der Praktikant), plus der Mensch, der Nachbar, der Herr (dem Herr**n**)."
+    },
+    {
+      "id": "nomen-adjektive-praep",
+      "type": "table",
+      "title": "Nomen und Adjektive mit Präpositionen",
+      "subtitle": "Fixed prepositions after nouns and adjectives",
+      "units": ["b1-09"],
+      "points": ["b1-09/praepositionen-nomen-adjektive"],
+      "head": ["Ausdruck", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["stolz auf + Akk.", "Die Eltern sind **stolz auf** ihren Sohn."],
+        ["zufrieden mit + Dat.", "Bist du **zufrieden mit** dem neuen Kurs?"],
+        ["Interesse an + Dat.", "Er hat großes **Interesse an** Geschichte."],
+        ["Angst vor + Dat.", "Viele haben **Angst vor** Prüfungen."],
+        ["abhängig von + Dat.", "Der Preis ist **abhängig von** der Größe."]
+      ]
+    },
+    {
+      "id": "konnektoren",
+      "type": "table",
+      "title": "Gründe, Folgen, Bedingungen",
+      "subtitle": "obwohl, sodass, falls, indem, je … desto",
+      "units": ["b1-11", "b1-13"],
+      "points": ["b1-11/konzessiv-konsekutiv", "b1-11/konditional-modal-falls-indem", "b1-13/je-desto"],
+      "head": ["Konnektor", "meaning", "Beispiel"],
+      "rowhead": true,
+      "rows": [
+        ["obwohl (Nebensatz)", "although", "**Obwohl** es spät war, blieben alle noch."],
+        ["trotzdem (Position 1 oder Mittelfeld)", "nevertheless", "Es war spät. **Trotzdem** blieben alle noch. / Alle blieben **trotzdem** noch."],
+        ["sodass / so … dass", "so that (result)", "Es war **so** laut, **dass** ich nichts hörte."],
+        ["falls", "in case, if", "**Falls** es regnet, essen wir drinnen."],
+        ["indem", "by (doing)", "Man spart Strom, **indem** man das Licht ausmacht."],
+        ["je … desto / umso", "the … the", "**Je** öfter du übst, **desto** sicherer wirst du."]
+      ],
+      "note": "je-clause: verb at the end; desto + comparative, then the verb: … desto sicherer **wirst** du."
+    },
+    {
+      "id": "tekamolo",
+      "type": "positions",
+      "title": "Mittelfeld: TeKaMoLo",
+      "subtitle": "The usual order in the middle of the sentence",
+      "units": ["b1-14"],
+      "points": ["b1-14/satzbau-tekamolo"],
+      "head": ["temporal (wann?)", "kausal (warum?)", "modal (wie?)", "lokal (wo? wohin?)"],
+      "rows": [
+        {"label": "Ich fahre", "cells": ["morgen", "wegen des Streiks", "mit dem Rad", "zur Arbeit."]},
+        {"label": "Sie ist", "cells": ["gestern", "aus Neugier", "allein", "ins Museum gegangen."]}
+      ],
+      "note": "A tendency, not a law: any one part can move to position 1 for emphasis. Pronouns come before all of it: Ich gebe **es dir** morgen."
+    },
+    {
+      "id": "kurz-notiert",
+      "type": "rules",
+      "title": "Kurz notiert",
+      "subtitle": "Small things that come up all the time",
+      "units": ["b1-12", "b1-13", "b1-14"],
+      "points": ["b1-12/lassen-brauchen-zu", "b1-13/indefinitpronomen", "b1-14/redemittel-meinung"],
+      "items": [
+        "**lassen** + Infinitiv = have something done: Ich **lasse** mein Fahrrad **reparieren**.",
+        "**nicht / nur brauchen zu** = not have to / only have to: Du **brauchst** heute **nicht** **zu** kommen. Du **brauchst** **nur** **zu** klingeln.",
+        "**man, jemand, niemand, etwas, nichts, einige**: **Jemand** hat für dich angerufen. Hier kann **man** gut essen. **Einige** sind schon gegangen. jemand / niemand decline: Ich habe **niemanden** gesehen.",
+        "Meinung: **Meiner Meinung nach** … / **Ich finde, dass** … / **Ich bin der Ansicht, dass** …",
+        "Zustimmen und widersprechen: **Da hast du recht.** / **Das sehe ich anders.**"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1171 @@
+{
+ "id": "c1-05",
+ "level": "C1",
+ "title": "Natur und Verantwortung",
+ "title_en": "Nature and responsibility",
+ "can_do": [
+  "Understand demanding commentaries on environmental policy, including implicit criticism and irony",
+  "Read and write compact formal noun phrases with the Modalpartizip (die zu lösenden Probleme)",
+  "Use participial constructions (Von der Arbeit erschöpft, …) in writing and fixed phrases like streng genommen in speech",
+  "Mediate a public conflict, paraphrasing opposing positions neutrally and negotiating a compromise",
+  "Write an argued forum post weighing individual freedom against responsibility for future generations"
+ ],
+ "words": [
+  {
+   "de": "die Artenvielfalt",
+   "en": "biodiversity (everyday word; die Biodiversität is the technical term)",
+   "pos": "noun",
+   "ex": "Die Artenvielfalt in Mitteleuropa ist in den letzten Jahrzehnten dramatisch zurückgegangen.",
+   "ex_en": "Biodiversity in Central Europe has declined dramatically in recent decades.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Artensterben",
+   "en": "extinction of species",
+   "pos": "noun",
+   "ex": "Das Artensterben verläuft leiser als der Klimawandel, ist aber kaum weniger bedrohlich.",
+   "ex_en": "The extinction of species is quieter than climate change but hardly less threatening.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Lebensraum",
+   "en": "habitat",
+   "pos": "noun",
+   "ex": "Mit jedem trockengelegten Moor verschwindet ein einzigartiger Lebensraum.",
+   "ex_en": "With every drained bog a unique habitat disappears.",
+   "plural": "die Lebensräume"
+  },
+  {
+   "de": "das Ökosystem",
+   "en": "ecosystem",
+   "pos": "noun",
+   "ex": "Ein intaktes Ökosystem kann Hochwasser besser abpuffern.",
+   "ex_en": "An intact ecosystem can buffer floods better.",
+   "plural": "die Ökosysteme"
+  },
+  {
+   "de": "der Kipppunkt",
+   "en": "tipping point",
+   "pos": "noun",
+   "ex": "Forscher warnen, dass einige Kipppunkte bereits überschritten sein könnten.",
+   "ex_en": "Researchers warn that some tipping points may already have been passed.",
+   "plural": "die Kipppunkte"
+  },
+  {
+   "de": "die Generationengerechtigkeit",
+   "en": "intergenerational justice",
+   "pos": "noun",
+   "ex": "Wer heute Schulden macht, muss sich die Frage nach der Generationengerechtigkeit gefallen lassen.",
+   "ex_en": "Anyone who runs up debts today has to put up with the question of intergenerational justice.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Nachwelt",
+   "en": "posterity, future generations (elevated)",
+   "pos": "noun",
+   "ex": "Wir sollten der Nachwelt keine verwüstete Landschaft hinterlassen.",
+   "ex_en": "We should not leave posterity a devastated landscape.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Erbe",
+   "en": "legacy, heritage (das Erbe = what is passed on; der Erbe = the heir)",
+   "pos": "noun",
+   "ex": "Das ökologische Erbe unserer Generation wird kein rühmliches sein.",
+   "ex_en": "Our generation's ecological legacy will not be a glorious one.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Raubbau (an + Dat.)",
+   "en": "overexploitation, ruthless exploitation (of)",
+   "pos": "noun",
+   "ex": "Jahrzehntelang wurde Raubbau an den Fischbeständen getrieben.",
+   "ex_en": "For decades fish stocks were ruthlessly overexploited.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Flächenverbrauch",
+   "en": "land consumption (land built over for housing, roads, industry)",
+   "pos": "noun",
+   "ex": "Der Flächenverbrauch soll bis 2030 deutlich sinken.",
+   "ex_en": "Land consumption is supposed to fall significantly by 2030.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Versiegelung",
+   "en": "soil sealing (covering ground with concrete or asphalt)",
+   "pos": "noun",
+   "ex": "Die Versiegelung von Böden verschärft die Hochwassergefahr.",
+   "ex_en": "Soil sealing increases the risk of flooding.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Renaturierung",
+   "en": "restoration of a natural state, rewilding",
+   "pos": "noun",
+   "ex": "Die Renaturierung der Isar gilt als Vorzeigeprojekt.",
+   "ex_en": "The restoration of the Isar river is considered a showcase project.",
+   "plural": "die Renaturierungen"
+  },
+  {
+   "de": "das Insektensterben",
+   "en": "insect decline",
+   "pos": "noun",
+   "ex": "Das Insektensterben bedroht auch die Bestäubung vieler Nutzpflanzen.",
+   "ex_en": "Insect decline also threatens the pollination of many crops.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Bestäubung",
+   "en": "pollination",
+   "pos": "noun",
+   "ex": "Ohne Bestäubung durch Bienen gäbe es kaum Obst.",
+   "ex_en": "Without pollination by bees there would hardly be any fruit.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Monokultur",
+   "en": "monoculture",
+   "pos": "noun",
+   "ex": "Riesige Monokulturen laugen den Boden aus.",
+   "ex_en": "Huge monocultures deplete the soil.",
+   "plural": "die Monokulturen"
+  },
+  {
+   "de": "die Folgekosten (Pl.)",
+   "en": "follow-on costs, long-term costs",
+   "pos": "noun",
+   "ex": "Die Folgekosten des Klimawandels werden systematisch unterschätzt.",
+   "ex_en": "The long-term costs of climate change are systematically underestimated.",
+   "plural": "–"
+  },
+  {
+   "de": "die Suffizienz",
+   "en": "sufficiency (consuming less, as opposed to efficiency: consuming better)",
+   "pos": "noun",
+   "ex": "Effizienz allein reicht nicht; wir brauchen auch Suffizienz.",
+   "ex_en": "Efficiency alone isn't enough; we also need sufficiency.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Rebound-Effekt",
+   "en": "rebound effect (savings eaten up by extra consumption)",
+   "pos": "noun",
+   "ex": "Durch den Rebound-Effekt verpufft ein Teil der Einsparungen.",
+   "ex_en": "Part of the savings fizzles out because of the rebound effect.",
+   "plural": "die Rebound-Effekte"
+  },
+  {
+   "de": "das Gemeingut",
+   "en": "common good, commons (air, water, the climate)",
+   "pos": "noun",
+   "ex": "Saubere Luft ist ein Gemeingut, für das niemand einzeln bezahlt.",
+   "ex_en": "Clean air is a common good that nobody pays for individually.",
+   "plural": "die Gemeingüter"
+  },
+  {
+   "de": "der Zielkonflikt",
+   "en": "conflict of objectives, trade-off",
+   "pos": "noun",
+   "ex": "Zwischen Naturschutz und Windkraft besteht ein echter Zielkonflikt.",
+   "ex_en": "There is a genuine trade-off between nature conservation and wind power.",
+   "plural": "die Zielkonflikte"
+  },
+  {
+   "de": "die Akzeptanz",
+   "en": "(public) acceptance",
+   "pos": "noun",
+   "ex": "Ohne Akzeptanz in der Bevölkerung scheitert jede Reform.",
+   "ex_en": "Without public acceptance every reform fails.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Ausbau",
+   "en": "expansion, extension (der Ausbau erneuerbarer Energien)",
+   "pos": "noun",
+   "ex": "Der Ausbau der Stromnetze hinkt hinterher.",
+   "ex_en": "The expansion of the power grids is lagging behind.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Windkraftanlage",
+   "en": "wind turbine (formal; colloquially das Windrad)",
+   "pos": "noun",
+   "ex": "Gegen jede neue Windkraftanlage wird inzwischen geklagt.",
+   "ex_en": "These days there is a lawsuit against every new wind turbine.",
+   "plural": "die Windkraftanlagen"
+  },
+  {
+   "de": "die Doppelmoral",
+   "en": "double standards",
+   "pos": "noun",
+   "ex": "Wer anderen Flugscham predigt und selbst dreimal im Jahr fliegt, zeigt eine gewisse Doppelmoral.",
+   "ex_en": "Anyone who preaches flight shame to others and flies three times a year themselves shows certain double standards.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Umdenken",
+   "en": "rethink, change of mindset",
+   "pos": "noun",
+   "ex": "In der Landwirtschaft hat ein Umdenken eingesetzt.",
+   "ex_en": "A rethink has begun in agriculture.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Bürde",
+   "en": "burden (elevated; neutral: die Last)",
+   "pos": "noun",
+   "ex": "Wir bürden unseren Kindern eine schwere Bürde auf.",
+   "ex_en": "We are imposing a heavy burden on our children.",
+   "plural": "die Bürden"
+  },
+  {
+   "de": "der Verursacher",
+   "en": "polluter, party responsible (das Verursacherprinzip = polluter pays principle)",
+   "pos": "noun",
+   "ex": "Nach dem Verursacherprinzip muss der Verursacher für den Schaden aufkommen.",
+   "ex_en": "Under the polluter pays principle, the party responsible must pay for the damage.",
+   "plural": "die Verursacher"
+  },
+  {
+   "de": "eindämmen",
+   "en": "to curb, to contain; separable",
+   "pos": "verb",
+   "ex": "Der Flächenverbrauch muss dringend eingedämmt werden.",
+   "ex_en": "Land consumption urgently needs to be curbed.",
+   "forms": "dämmt ein, dämmte ein, hat eingedämmt"
+  },
+  {
+   "de": "beeinträchtigen",
+   "en": "to impair, to have an adverse effect on",
+   "pos": "verb",
+   "ex": "Der Lärm beeinträchtigt das Brutverhalten vieler Vögel.",
+   "ex_en": "The noise impairs the breeding behaviour of many birds.",
+   "forms": "beeinträchtigt, beeinträchtigte, hat beeinträchtigt"
+  },
+  {
+   "de": "ausbeuten",
+   "en": "to exploit; separable",
+   "pos": "verb",
+   "ex": "Die Kolonialmächte haben die Bodenschätze dieser Länder rücksichtslos ausgebeutet.",
+   "ex_en": "The colonial powers ruthlessly exploited these countries' mineral resources.",
+   "forms": "beutet aus, beutete aus, hat ausgebeutet"
+  },
+  {
+   "de": "abwälzen (auf + Akk.)",
+   "en": "to shift (costs, responsibility) onto someone; separable",
+   "pos": "verb",
+   "ex": "Die Industrie darf die Kosten nicht einfach auf die Verbraucher abwälzen.",
+   "ex_en": "Industry must not simply pass the costs on to consumers.",
+   "forms": "wälzt ab, wälzte ab, hat abgewälzt"
+  },
+  {
+   "de": "vorantreiben",
+   "en": "to drive forward, to push ahead with; separable",
+   "pos": "verb",
+   "ex": "Die Regierung will den Netzausbau mit aller Kraft vorantreiben.",
+   "ex_en": "The government wants to push ahead with grid expansion with all its might.",
+   "forms": "treibt voran, trieb voran, hat vorangetrieben"
+  },
+  {
+   "de": "verfehlen",
+   "en": "to miss (a target)",
+   "pos": "verb",
+   "ex": "Deutschland droht seine Klimaziele im Verkehrssektor zu verfehlen.",
+   "ex_en": "Germany is in danger of missing its climate targets in the transport sector.",
+   "forms": "verfehlt, verfehlte, hat verfehlt"
+  },
+  {
+   "de": "kompensieren",
+   "en": "to compensate, to offset",
+   "pos": "verb",
+   "ex": "Lassen sich Flugreisen durch Baumpflanzungen wirklich kompensieren?",
+   "ex_en": "Can flights really be offset by planting trees?",
+   "forms": "kompensiert, kompensierte, hat kompensiert"
+  },
+  {
+   "de": "sich niederschlagen (in + Dat.)",
+   "en": "to be reflected in, to show in; separable",
+   "pos": "verb",
+   "ex": "Das gestiegene Umweltbewusstsein schlägt sich kaum im Kaufverhalten nieder.",
+   "ex_en": "The increased environmental awareness is hardly reflected in buying behaviour.",
+   "forms": "schlägt sich nieder, schlug sich nieder, hat sich niedergeschlagen"
+  },
+  {
+   "de": "aufzehren",
+   "en": "to eat up, to use up (savings, reserves); separable",
+   "pos": "verb",
+   "ex": "Die Einsparungen werden durch den Mehrverbrauch wieder aufgezehrt.",
+   "ex_en": "The savings are eaten up again by increased consumption.",
+   "forms": "zehrt auf, zehrte auf, hat aufgezehrt"
+  },
+  {
+   "de": "hinterlassen",
+   "en": "to leave behind (inseparable)",
+   "pos": "verb",
+   "ex": "Welche Welt wollen wir unseren Enkeln hinterlassen?",
+   "ex_en": "What kind of world do we want to leave our grandchildren?",
+   "forms": "hinterlässt, hinterließ, hat hinterlassen"
+  },
+  {
+   "de": "unwiederbringlich",
+   "en": "irretrievable, lost for ever",
+   "pos": "adj",
+   "ex": "Mit jeder ausgestorbenen Art geht unwiederbringlich Wissen verloren.",
+   "ex_en": "With every extinct species, knowledge is irretrievably lost."
+  },
+  {
+   "de": "unumkehrbar",
+   "en": "irreversible (German word; irreversibel is the more technical near-synonym)",
+   "pos": "adj",
+   "ex": "Manche Schäden an Ökosystemen sind unumkehrbar.",
+   "ex_en": "Some damage to ecosystems is irreversible."
+  },
+  {
+   "de": "folgenschwer",
+   "en": "momentous, with grave consequences",
+   "pos": "adj",
+   "ex": "Das war eine folgenschwere Fehlentscheidung.",
+   "ex_en": "That was a wrong decision with grave consequences."
+  },
+  {
+   "de": "ressourcenschonend",
+   "en": "resource-saving, conserving resources",
+   "pos": "adj",
+   "ex": "Reparieren ist ressourcenschonender als Neukaufen.",
+   "ex_en": "Repairing uses fewer resources than buying new."
+  },
+  {
+   "de": "vertretbar",
+   "en": "justifiable, defensible",
+   "pos": "adj",
+   "ex": "Ist es ethisch vertretbar, für ein Wochenende nach Mallorca zu fliegen?",
+   "ex_en": "Is it ethically justifiable to fly to Mallorca for a weekend?"
+  },
+  {
+   "de": "zwangsläufig",
+   "en": "inevitable, inevitably (follows logically; unvermeidlich = cannot be avoided)",
+   "pos": "adj",
+   "ex": "Mehr Wohlstand führt nicht zwangsläufig zu mehr Verbrauch.",
+   "ex_en": "More prosperity doesn't necessarily lead to more consumption."
+  },
+  {
+   "de": "maßgeblich",
+   "en": "decisive, significant (maßgeblich beteiligt sein = to play a key role)",
+   "pos": "adj",
+   "ex": "Die Landwirtschaft ist maßgeblich am Rückgang der Insekten beteiligt.",
+   "ex_en": "Agriculture plays a key role in the decline of insects."
+  },
+  {
+   "de": "halbherzig",
+   "en": "half-hearted",
+   "pos": "adj",
+   "ex": "Die Reform wurde nur halbherzig umgesetzt.",
+   "ex_en": "The reform was only implemented half-heartedly."
+  },
+  {
+   "de": "ungerührt",
+   "en": "unmoved, unperturbed",
+   "pos": "adj",
+   "ex": "Trotz aller Warnungen machten viele ungerührt weiter wie bisher.",
+   "ex_en": "Despite all the warnings many carried on unmoved as before."
+  },
+  {
+   "de": "mitnichten",
+   "en": "by no means, not at all (formal, emphatic)",
+   "pos": "adv",
+   "ex": "Das Problem ist mitnichten gelöst.",
+   "ex_en": "The problem is by no means solved."
+  },
+  {
+   "de": "Verantwortung tragen (für + Akk.)",
+   "en": "to bear responsibility (for)",
+   "pos": "phrase",
+   "ex": "Wir tragen Verantwortung für die Folgen unseres Handelns.",
+   "ex_en": "We bear responsibility for the consequences of our actions."
+  },
+  {
+   "de": "einer Sache Rechnung tragen",
+   "en": "to take something into account, to allow for",
+   "pos": "phrase",
+   "ex": "Das Gesetz trägt den Interessen künftiger Generationen kaum Rechnung.",
+   "ex_en": "The law hardly takes the interests of future generations into account."
+  },
+  {
+   "de": "auf Kosten + Gen. / von + Dat.",
+   "en": "at the expense of",
+   "pos": "phrase",
+   "ex": "Unser Lebensstil geht auf Kosten der Länder des globalen Südens.",
+   "ex_en": "Our lifestyle comes at the expense of the countries of the Global South."
+  },
+  {
+   "de": "etwas aufs Spiel setzen",
+   "en": "to put something at risk, to jeopardise",
+   "pos": "phrase",
+   "ex": "Mit diesem Projekt setzt die Stadt ihre Glaubwürdigkeit aufs Spiel.",
+   "ex_en": "With this project the town is putting its credibility at risk."
+  },
+  {
+   "de": "über seine Verhältnisse leben",
+   "en": "to live beyond one's means",
+   "pos": "phrase",
+   "ex": "Ökologisch betrachtet leben wir seit Langem über unsere Verhältnisse.",
+   "ex_en": "In ecological terms we have long been living beyond our means."
+  },
+  {
+   "de": "Nach uns die Sintflut.",
+   "en": "After us, the deluge. (= we don't care what happens later)",
+   "pos": "phrase",
+   "ex": "Lange galt in der Industrie das Motto: Nach uns die Sintflut.",
+   "ex_en": "For a long time the motto in industry was: after us, the deluge."
+  },
+  {
+   "de": "den Gürtel enger schnallen",
+   "en": "to tighten one's belt",
+   "pos": "phrase",
+   "ex": "Niemand will den Gürtel enger schnallen, solange die anderen es nicht tun.",
+   "ex_en": "Nobody wants to tighten their belt as long as the others don't."
+  },
+  {
+   "de": "das Kind mit dem Bade ausschütten",
+   "en": "to throw the baby out with the bathwater",
+   "pos": "phrase",
+   "ex": "Wer wegen ein paar Fehlern die gesamte Energiewende ablehnt, schüttet das Kind mit dem Bade aus.",
+   "ex_en": "Anyone who rejects the whole energy transition because of a few mistakes is throwing the baby out with the bathwater."
+  },
+  {
+   "de": "das Moor",
+   "en": "bog, moor (wiedervernässen = to rewet)",
+   "pos": "noun",
+   "ex": "Trockengelegte Moore setzen große Mengen CO₂ frei.",
+   "ex_en": "Drained bogs release large amounts of CO₂.",
+   "plural": "die Moore"
+  },
+  {
+   "de": "die Wiedervernässung",
+   "en": "rewetting (of drained bogs)",
+   "pos": "noun",
+   "ex": "Die Wiedervernässung von Mooren gilt als günstiger Klimaschutz.",
+   "ex_en": "Rewetting bogs is considered cheap climate protection.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Heuchler / die Heuchlerin",
+   "en": "hypocrite",
+   "pos": "noun",
+   "ex": "Man muss kein Heiliger sein, um nicht als Heuchler zu gelten.",
+   "ex_en": "You don't have to be a saint not to be considered a hypocrite.",
+   "plural": "die Heuchler / die Heuchlerinnen"
+  },
+  {
+   "de": "der Verfassungsauftrag",
+   "en": "constitutional mandate",
+   "pos": "noun",
+   "ex": "Der Schutz der natürlichen Lebensgrundlagen ist ein Verfassungsauftrag.",
+   "ex_en": "Protecting the natural foundations of life is a constitutional mandate.",
+   "plural": "die Verfassungsaufträge"
+  },
+  {
+   "de": "der Ortsrand",
+   "en": "edge of town/village",
+   "pos": "noun",
+   "ex": "Am Ortsrand soll ein neues Gewerbegebiet entstehen.",
+   "ex_en": "A new industrial estate is to be built on the edge of the village.",
+   "plural": "die Ortsränder"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "modalpartizip-c1",
+   "title": "Partizipialattribute (C1): das Modalpartizip (die zu lösenden Probleme)",
+   "explain": "The **Modalpartizip** (also called *Gerundivum*) is *zu* + Partizip I + adjective ending, placed in front of a noun: ***die zu lösenden Probleme*** – \"the problems that have to be (or can be) solved\". It's a compressed relative clause with a **passive** and a **modal** meaning, and it's everywhere in formal written German: reports, legal texts, academic papers, quality newspapers. In speech you'll hardly hear it outside fixed phrases like *eine nicht zu unterschätzende Gefahr*.\n\n| Relativsatz | Modalpartizip |\n|---|---|\n| *die Probleme, **die gelöst werden müssen*** | *die **zu lösenden** Probleme* |\n| *eine Aufgabe, **die kaum bewältigt werden kann*** | *eine kaum **zu bewältigende** Aufgabe* |\n| *die Kosten, **die zu erwarten sind*** | *die **zu erwartenden** Kosten* |\n| *Flächen, **die renaturiert werden sollen*** | ***zu renaturierende** Flächen* |\n| *ein Risiko, **das sich nicht vertreten lässt*** | *ein nicht **zu vertretendes** Risiko* |\n\n**Meaning.** Always passive (the noun is what *gets* solved), plus either necessity (*müssen, sollen*) or possibility (*können*). Context decides: *die zu erwartenden Folgen* = the consequences that can be expected; *die einzuhaltenden Fristen* = the deadlines that must be met. With a negation it usually means impossibility or prohibition: *ein nicht zu übersehendes Problem* – a problem that cannot be overlooked. Its source is *sein + zu + Infinitiv* (*Das Problem ist zu lösen.*); turn that predicate into an attribute and you get the Modalpartizip.\n\n**Step by step** (*die Emissionen, die bis 2030 eingespart werden müssen*):\n1. Take the verb: *einsparen*.\n2. Make Partizip I: infinitive + *-d* → *einsparend*.\n3. Insert *zu* – with separable verbs **between prefix and stem**, exactly as in *um … zu*: *einzusparend*.\n4. Add the normal adjective ending: *die einzusparend**en** Emissionen*.\n5. Everything else from the relative clause goes **between the article and the participle**: *die **bis 2030** einzusparenden Emissionen*.\n\n**Examples**\n- *Die **zu erwartenden** Schäden übersteigen jede Versicherungssumme.* – The damage to be expected exceeds any insured sum.\n- *Das ist eine **ernst zu nehmende** Warnung.* – That's a warning to be taken seriously.\n- *Die **bis 2045 zu erreichende** Klimaneutralität erfordert massive Investitionen.* – Climate neutrality, which is to be reached by 2045, requires massive investment.\n- *Es gibt eine Reihe **noch zu klärender** Fragen.* – There are a number of questions still to be clarified.\n\n**Register.** The Modalpartizip belongs to written, formal style (*Nominalstil*). In conversation you'd use a relative clause, a modal + passive, or a *-bar* adjective: *ein nicht vertretbares Risiko*, *eine lösbare Aufgabe*. Good C1 writing uses it sparingly – one per paragraph is elegant, three in one sentence is officialese. Reading is where you need it most: long attributes like *die von der Kommission bis Ende des Jahres vorzulegenden Vorschläge* must be unpacked from the participle backwards.\n\n**Pitfalls**\n- **Partizip I, not the infinitive**: *die zu lösen**den** Probleme*, never *die zu lösen Probleme*.\n- **zu inside separable verbs**: *die abzubauenden Subventionen*, not *die zu abbauenden*. Inseparable verbs and verbs in *-ieren* take *zu* in front: *die zu vermeidenden Fehler*, *die zu finanzierenden Projekte*.\n- Don't mix it up with Partizip I alone: *die steigenden Preise* (prices that are rising – active) vs *die zu steigernden Umsätze* (sales that are to be increased – passive).\n- Without an article, the endings are strong: *eine Reihe noch zu klärend**er** Fragen* (genitive plural).\n\n**Back-reference:** you met this form for recognition in b2-04 (*die zu prüfenden Quellen*); this point is where you learn to build and use it.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Die ___ Probleme sind gewaltig. (lösen)",
+     "answers": [
+      "zu lösenden"
+     ],
+     "en": "The problems that need to be solved are enormous."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist eine kaum ___ Aufgabe. (bewältigen)",
+     "answers": [
+      "zu bewältigende"
+     ],
+     "en": "That is a task that can hardly be managed."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die bis 2030 ___ Emissionen müssen genau beziffert werden. (einsparen)",
+     "answers": [
+      "einzusparenden"
+     ],
+     "en": "The emissions to be saved by 2030 must be precisely quantified.",
+     "hint": "separable verb: where does zu go?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Der ___ Schaden ist noch nicht absehbar. (erwarten)",
+     "answers": [
+      "zu erwartende"
+     ],
+     "en": "The damage to be expected cannot yet be foreseen."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir stehen vor einem kaum ___ Zielkonflikt. (auflösen)",
+     "answers": [
+      "aufzulösenden"
+     ],
+     "en": "We are facing a trade-off that can hardly be resolved."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mit den von den Bürgern ___ Folgekosten hat niemand gerechnet. (tragen)",
+     "answers": [
+      "zu tragenden"
+     ],
+     "en": "Nobody reckoned with the follow-on costs to be borne by the citizens."
+    },
+    {
+     "type": "gap",
+     "prompt": "Es gibt eine Reihe noch ___ Fragen. (klären)",
+     "answers": [
+      "zu klärender"
+     ],
+     "en": "There are a number of questions still to be clarified.",
+     "hint": "genitive plural without article"
+    },
+    {
+     "type": "choice",
+     "prompt": "Which noun phrase is correct?",
+     "options": [
+      "die zu abbauenden Subventionen",
+      "die abzubauenden Subventionen",
+      "die abzubauende Subventionen"
+     ],
+     "answer": 1,
+     "explain": "With separable verbs *zu* goes between prefix and stem (*abzubauen*), as in *um … zu*. After *die* in the plural the ending is *-en*."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Das ist eine nicht zu unterschätzende Gefahr.* What does it mean?",
+     "options": [
+      "It's a danger that must not be underestimated.",
+      "It's a danger that nobody has underestimated.",
+      "It's a danger that is too small to estimate."
+     ],
+     "answer": 0,
+     "explain": "The Modalpartizip is passive + modal: *eine Gefahr, die nicht unterschätzt werden darf / kann*."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Die zu erwartenden Proteste* – which relative clause matches best?",
+     "options": [
+      "die Proteste, die erwartet werden müssen",
+      "die Proteste, die zu erwarten sind",
+      "die Proteste, die erwarten"
+     ],
+     "answer": 1,
+     "explain": "*sein + zu + Infinitiv* is the source of the Modalpartizip. Here the meaning is possibility/likelihood (*die man erwarten kann*), not obligation, so *die zu erwarten sind* fits best. *die erwarten* would be active: the protests expect something."
+    },
+    {
+     "type": "transform",
+     "prompt": "Modalpartizip: Die Flächen, die renaturiert werden müssen, liegen meist an Flüssen.",
+     "answers": [
+      "Die zu renaturierenden Flächen liegen meist an Flüssen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Modalpartizip: Das ist ein Risiko, das sich nicht vertreten lässt.",
+     "answers": [
+      "Das ist ein nicht zu vertretendes Risiko."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Relativsatz with 'sein + zu': Die einzuhaltenden Grenzwerte werden jedes Jahr strenger.",
+     "answers": [
+      "Die Grenzwerte, die einzuhalten sind, werden jedes Jahr strenger."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Die",
+      "bis",
+      "2045",
+      "zu",
+      "erreichende",
+      "Klimaneutralität",
+      "erfordert",
+      "massive",
+      "Investitionen",
+      "."
+     ],
+     "answers": [
+      "Die bis 2045 zu erreichende Klimaneutralität erfordert massive Investitionen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The measures to be taken are controversial.",
+     "answers": [
+      "Die zu ergreifenden Maßnahmen sind umstritten.",
+      "Die zu treffenden Maßnahmen sind umstritten.",
+      "Die zu ergreifenden Maßnahmen sind kontrovers.",
+      "Die zu treffenden Maßnahmen sind kontrovers.",
+      "Die zu ergreifenden Maßnahmen sind strittig.",
+      "Die zu treffenden Maßnahmen sind strittig."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "This is a development that cannot be stopped. (use a Modalpartizip)",
+     "answers": [
+      "Das ist eine nicht aufzuhaltende Entwicklung.",
+      "Das ist eine nicht zu stoppende Entwicklung.",
+      "Dies ist eine nicht aufzuhaltende Entwicklung.",
+      "Dies ist eine nicht zu stoppende Entwicklung.",
+      "Das ist eine nicht zu bremsende Entwicklung."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use a Modalpartizip: die Luftverschmutzung, die bekämpft werden muss",
+     "answers": [
+      "die zu bekämpfende Luftverschmutzung"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use a Modalpartizip: die Abstriche, die hingenommen werden müssen",
+     "answers": [
+      "die hinzunehmenden Abstriche"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die noch zu ___ (erbringen) Nachweise fehlen weiterhin.",
+     "answers": [
+      "erbringenden"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Die zu abbauenden Subventionen belasten den Haushalt und schaden zugleich der Artenvielfalt.",
+     "answers": [
+      "Die abzubauenden Subventionen belasten den Haushalt und schaden zugleich der Artenvielfalt."
+     ],
+     "explain": "In a separable verb, *zu* goes **inside**: *ab**zu**bauen → die ab**zu**bauenden Subventionen*. *zu* stands in front only with inseparable verbs and verbs in *-ieren*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Bericht nennt eine Reihe dringend ___ (lösen) Probleme. Zu den ___ (schützen) Lebensräumen gehören vor allem Moore und Auwälder. Die ___ (renaturieren) Flächen sollen bis 2030 festgelegt werden. Die dafür ___ (bereitstellen) Mittel sind im Haushalt noch nicht eingeplant. Auch die ___ (erwarten) Folgekosten werden im Bericht ausführlich dargestellt.",
+     "answers": [
+      "zu lösender | zu schützenden | zu renaturierenden | bereitzustellenden | zu erwartenden",
+      "zu lösende | zu schützenden | zu renaturierenden | bereitzustellenden | zu erwartenden"
+     ],
+     "en": "The report names a number of problems that urgently need solving. The habitats to be protected include above all moors and floodplain forests. The areas to be renaturalised are to be determined by 2030. The funds to be provided for this have not yet been budgeted. The follow-up costs to be expected are also set out in detail in the report."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of formal German, write part of a position paper on what your town must do for nature conservation. Pack the obligations into noun phrases.",
+     "criteria": "Formal written register. At least three Modalpartizip attributes (zu + Partizip I + ending) with correct adjective endings, at least one from a separable verb (abzubauend-, einzuhaltend-, umzusetzend-). No relative clauses with müssen or können for those obligations. Not every sentence needs one, and the text must stay readable. 3-5 sentences.",
+     "model": "Die Stadt steht vor einer Reihe schwer zu lösender Aufgaben. Zu den vordringlich umzusetzenden Maßnahmen gehört die Entsiegelung innerstädtischer Flächen. Die dafür aufzuwendenden Mittel sollten im nächsten Haushalt eingeplant werden. Auch die zu schützenden Grünflächen müssen verbindlich festgelegt werden."
+    }
+   ]
+  },
+  {
+   "id": "partizipialsaetze-c1",
+   "title": "Partizipialsätze: Von der Arbeit erschöpft, …",
+   "explain": "A **Partizipialsatz** (participial construction) is a clause without a subject and without a finite verb, built around a participle: ***Von der Arbeit erschöpft**, schlief er sofort ein.* – Exhausted from work, he fell asleep at once. It replaces a full subordinate clause (*Weil er von der Arbeit erschöpft war, …*) and gives a text a compact, journalistic or literary feel.\n\n| type | meaning | example | full clause |\n|---|---|---|---|\n| **Partizip II** | passive, or completed before the main action | ***Von den Zahlen alarmiert**, forderten die Forscher Maßnahmen.* | *Weil sie von den Zahlen alarmiert waren, …* |\n| **Partizip I** | active, at the same time as the main action | ***Lautstark protestierend**, verließ sie den Saal.* | *Während sie lautstark protestierte, …* |\n| with a conjunction | makes the relation explicit | ***Obwohl scharf kritisiert**, trat das Gesetz in Kraft.* | *Obwohl es scharf kritisiert wurde, …* |\n| fixed phrases | comment on the statement | ***Streng genommen** ist das kein Verbot.* | *Wenn man es streng nimmt, …* |\n\nThe logical link (cause, time, condition, concession, manner) is usually not marked – the reader infers it. *Einmal zerstört, lassen sich Moore kaum wiederherstellen* is conditional (\"once they've been destroyed\"). With verbs that form the Perfekt with *sein*, Partizip II means completion, not passive: ***In Berlin angekommen**, rief sie sofort an.* – Having arrived in Berlin, she phoned straight away.\n\n**Step by step** (*Weil die Forscher von den Ergebnissen alarmiert waren, forderten sie …*):\n1. Check that both clauses have the **same subject** (*die Forscher*). If not, you can't use a Partizipialsatz.\n2. Delete the conjunction, the subject and the finite verb (*weil … sie … waren*).\n3. Keep the participle at the **end** of its group: *von den Ergebnissen alarmiert*.\n4. Put the group first; it counts as position 1, so the main verb follows straight after: *Von den Ergebnissen alarmiert, **forderten** die Forscher …*\nFor Partizip I, the verb of the original clause becomes *-end*: *während sie protestierte → protestierend*.\n\n**Fixed phrases** are used constantly, even in speech, and are an easy C1 marker: *genau genommen, streng genommen, im Grunde genommen, offen gesagt, kurz gesagt, abgesehen davon, verglichen mit, ausgehend von, gesetzt den Fall, (dass) …*\n\n**Comma.** You may set off a participial group with a comma, and you must when it's inserted in the middle or picked up by a word (*So, von allen verlassen, saß er da.*). Fixed phrases like *genau genommen* normally stand without one. A comma after a longer introductory group is always safe.\n\n**Register.** Outside the fixed phrases this is written style: news, reportage, novels, academic prose. In conversation you'd say *Ich war total kaputt von der Arbeit und bin gleich ins Bett.*\n\n**Pitfalls**\n- **The dangling participle**: the participle's implied subject must be the main clause's subject. *Vom Regen durchnässt, war die Hütte ein Segen* means the hut was soaked.\n- English uses *-ing* clauses far more often than German uses Partizip I. *Walking home, I met Anna* is *Auf dem Heimweg traf ich Anna* or *Als ich nach Hause ging, …* – *Nach Hause gehend, traf ich Anna* sounds stilted.\n- Don't add *seiend* or *habend*: *Müde ging er nach Hause* – or better a normal clause.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Von den Protesten ___, kündigte die Regierung neue Gespräche an. (überraschen)",
+     "answers": [
+      "überrascht"
+     ],
+     "en": "Surprised by the protests, the government announced new talks."
+    },
+    {
+     "type": "gap",
+     "prompt": "Laut ___ zogen die Demonstrierenden durch die Innenstadt. (singen)",
+     "answers": [
+      "singend"
+     ],
+     "en": "Singing loudly, the demonstrators marched through the city centre."
+    },
+    {
+     "type": "gap",
+     "prompt": "Streng ___ ist auch Strom aus Biogas nicht klimaneutral. (nehmen)",
+     "answers": [
+      "genommen"
+     ],
+     "en": "Strictly speaking, electricity from biogas isn't climate-neutral either."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ mit dem Vorjahr ist der Verbrauch leicht gesunken. (vergleichen)",
+     "answers": [
+      "Verglichen"
+     ],
+     "en": "Compared with the previous year, consumption has fallen slightly."
+    },
+    {
+     "type": "gap",
+     "prompt": "Auf die Folgekosten ___, wich der Minister aus. (ansprechen)",
+     "answers": [
+      "angesprochen"
+     ],
+     "en": "Asked about the long-term costs, the minister was evasive."
+    },
+    {
+     "type": "gap",
+     "prompt": "Im Dorf ___, gingen die Aktivisten direkt zum Rathaus. (ankommen)",
+     "answers": [
+      "angekommen"
+     ],
+     "en": "Having arrived in the village, the activists went straight to the town hall."
+    },
+    {
+     "type": "choice",
+     "prompt": "Auf eine bessere Zukunft ___, pflanzten die Schüler 500 Bäume.",
+     "options": [
+      "hoffend",
+      "gehofft",
+      "zu hoffen"
+     ],
+     "answer": 0,
+     "explain": "The pupils hope (active) while they plant (at the same time): Partizip I. *gehofft* would be passive/completed."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Vom Regen durchnässt, war die Hütte ein Segen für die Wanderer.",
+      "Vom Regen durchnässt, erreichten die Wanderer die Hütte.",
+      "Vom Regen durchnässt, die Wanderer erreichten die Hütte."
+     ],
+     "answer": 1,
+     "explain": "The participle's implied subject must be the subject of the main clause: the walkers were soaked, not the hut. The participial group occupies position 1, so the finite verb comes next."
+    },
+    {
+     "type": "choice",
+     "prompt": "You're chatting with a friend. What do you say?",
+     "options": [
+      "Von der Arbeit völlig erschöpft, ging ich sofort ins Bett.",
+      "Ich war total kaputt von der Arbeit und bin sofort ins Bett.",
+      "Von der Arbeit erschöpft seiend, ging ich ins Bett."
+     ],
+     "answer": 1,
+     "explain": "Partizipialsätze are written style. In conversation a main clause (and Perfekt) is natural. *seiend* is practically never used."
+    },
+    {
+     "type": "transform",
+     "prompt": "Partizipialsatz: Weil sie von den Ergebnissen alarmiert waren, forderten die Forscher sofortige Maßnahmen.",
+     "answers": [
+      "Von den Ergebnissen alarmiert, forderten die Forscher sofortige Maßnahmen.",
+      "Von den Ergebnissen alarmiert forderten die Forscher sofortige Maßnahmen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Partizipialsatz with Partizip I: Die Aktivistin verließ den Saal und protestierte dabei lautstark.",
+     "answers": [
+      "Lautstark protestierend, verließ die Aktivistin den Saal.",
+      "Lautstark protestierend verließ die Aktivistin den Saal.",
+      "Die Aktivistin verließ, lautstark protestierend, den Saal.",
+      "Die Aktivistin verließ lautstark protestierend den Saal.",
+      "Die Aktivistin verließ den Saal, lautstark protestierend."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Partizipialsatz with 'obwohl': Obwohl das Gesetz scharf kritisiert wurde, trat es Anfang des Jahres in Kraft.",
+     "answers": [
+      "Obwohl scharf kritisiert, trat das Gesetz Anfang des Jahres in Kraft.",
+      "Obgleich scharf kritisiert, trat das Gesetz Anfang des Jahres in Kraft."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Nebensatz with 'wenn': Einmal zerstört, lassen sich Moore kaum wiederherstellen.",
+     "answers": [
+      "Wenn Moore einmal zerstört sind, lassen sie sich kaum wiederherstellen.",
+      "Wenn Moore einmal zerstört worden sind, lassen sie sich kaum wiederherstellen.",
+      "Wenn Moore einmal zerstört wurden, lassen sie sich kaum wiederherstellen.",
+      "Moore lassen sich kaum wiederherstellen, wenn sie einmal zerstört sind.",
+      "Moore lassen sich kaum wiederherstellen, wenn sie einmal zerstört worden sind."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Vom",
+      "Ausmaß",
+      "der",
+      "Dürre",
+      "schockiert",
+      ",",
+      "rief",
+      "die",
+      "Gemeinde",
+      "den",
+      "Notstand",
+      "aus",
+      "."
+     ],
+     "answers": [
+      "Vom Ausmaß der Dürre schockiert, rief die Gemeinde den Notstand aus.",
+      "Vom Ausmaß der Dürre schockiert rief die Gemeinde den Notstand aus."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Strictly speaking, that is not a ban.",
+     "answers": [
+      "Streng genommen ist das kein Verbot.",
+      "Genau genommen ist das kein Verbot.",
+      "Streng genommen, ist das kein Verbot.",
+      "Genau genommen, ist das kein Verbot.",
+      "Streng genommen handelt es sich nicht um ein Verbot.",
+      "Genau genommen handelt es sich nicht um ein Verbot."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Exhausted by the long negotiations, the delegates agreed on a compromise.",
+     "answers": [
+      "Von den langen Verhandlungen erschöpft, einigten sich die Delegierten auf einen Kompromiss.",
+      "Erschöpft von den langen Verhandlungen, einigten sich die Delegierten auf einen Kompromiss.",
+      "Von den langen Verhandlungen erschöpft einigten sich die Delegierten auf einen Kompromiss.",
+      "Erschöpft von den langen Verhandlungen einigten sich die Delegierten auf einen Kompromiss."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Partizipialsatz: Weil sie von der zermürbenden Debatte erschöpft war, gab sie auf.",
+     "answers": [
+      "Von der zermürbenden Debatte erschöpft, gab sie auf."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Partizipialsatz: Wenn man es genau betrachtet, ist das Argument kaum fundiert.",
+     "answers": [
+      "Genau betrachtet, ist das Argument kaum fundiert.",
+      "Genau betrachtet ist das Argument kaum fundiert."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Nebensatz with 'weil': Von der Kritik aufgeschreckt, bekräftigte die Ministerin ihr Ziel.",
+     "answers": [
+      "Weil sie von der Kritik aufgeschreckt war, bekräftigte die Ministerin ihr Ziel."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Vom Regen durchnässt, war die Schutzhütte für die Wandergruppe ein Segen.",
+     "answers": [
+      "Vom Regen durchnässt, empfand die Wandergruppe die Schutzhütte als Segen.",
+      "Vom Regen durchnässt, erreichte die Wandergruppe die Schutzhütte.",
+      "Für die vom Regen durchnässte Wandergruppe war die Schutzhütte ein Segen.",
+      "Die vom Regen durchnässte Wandergruppe empfand die Schutzhütte als Segen."
+     ],
+     "explain": "A **dangling participle**: the implied subject must be the main clause's subject, so as written the hut is soaked. Make *die Wandergruppe* the subject, or use an attribute."
+    },
+    {
+     "type": "gap",
+     "prompt": "Von der langen Expedition ___ (erschöpfen), kehrten die Forschenden ins Basislager zurück. Vom Ausmaß des Artensterbens ___ (erschüttern), werteten sie ihre Daten in den folgenden Wochen aus. Auf diese Daten ___ (stützen), fordert das Team nun strengere Schutzgebiete. Von diesen Befunden ___ (ausgehen), warnt es vor einem baldigen Kipppunkt. Streng ___ (nehmen) ist es dafür womöglich schon zu spät.",
+     "answers": [
+      "erschöpft | erschüttert | gestützt | ausgehend | genommen"
+     ],
+     "en": "Exhausted by the long expedition, the researchers returned to base camp. Shaken by the extent of species loss, they analysed their data over the following weeks. Basing itself on these data, the team is now calling for stricter protected areas. Starting from these findings, it warns of an imminent tipping point. Strictly speaking, it may already be too late."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of formal written German, as in a nature feature, describe a group of volunteers after a day of clearing up a polluted river.",
+     "criteria": "Formal, written, slightly literary register. At least two participial constructions (mostly Partizip II), set off by a comma where needed, each with an implied subject matching the main clause's subject. No seiend or habend, and no English-style -ing clauses (Nach Hause gehend). 3-5 sentences.",
+     "model": "Von Kopf bis Fuß mit Schlamm bedeckt und von der Arbeit erschöpft, kehrten die Freiwilligen am Abend ins Dorf zurück. Über zwei Tonnen Müll hatten sie aus dem Fluss geholt. Vom Ergebnis ermutigt, planten sie noch am selben Abend den nächsten Einsatz."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Die Rechnung zahlen andere",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Es gehört zu den unbequemen Wahrheiten unserer Zeit: Die Kosten unseres Wohlstands tragen meist andere.",
+    "en": "It is one of the uncomfortable truths of our time: the costs of our prosperity are mostly borne by others."
+   },
+   {
+    "de": "Menschen in fernen Ländern, unzählige Tier- und Pflanzenarten, vor allem aber jene, die noch gar nicht geboren sind.",
+    "en": "People in distant countries, countless animal and plant species, but above all those who have not even been born yet."
+   },
+   {
+    "de": "Jahrzehntelang haben die Industrienationen über ihre Verhältnisse gelebt und Raubbau an Böden, Wäldern und Meeren getrieben.",
+    "en": "For decades the industrialised nations lived beyond their means and ruthlessly exploited soils, forests and seas."
+   },
+   {
+    "de": "Die Folgekosten wurden stillschweigend auf die Nachwelt abgewälzt, ganz nach dem Motto: Nach uns die Sintflut.",
+    "en": "The long-term costs were silently shifted onto posterity, entirely in the spirit of: after us, the deluge."
+   },
+   {
+    "de": "Inzwischen ist die Rechnung nicht mehr zu übersehen. Laut Weltbiodiversitätsrat ist rund eine Million Arten vom Aussterben bedroht.",
+    "en": "Meanwhile the bill can no longer be overlooked. According to the global biodiversity council, around a million species are threatened with extinction."
+   },
+   {
+    "de": "Mit jedem verschwundenen Lebensraum geht etwas unwiederbringlich verloren, und manche Ökosysteme nähern sich Kipppunkten, nach deren Überschreiten die Schäden unumkehrbar wären.",
+    "en": "With every habitat that disappears something is irretrievably lost, and some ecosystems are approaching tipping points beyond which the damage would be irreversible."
+   },
+   {
+    "de": "Von dieser Entwicklung aufgeschreckt, hat die Politik in den vergangenen Jahren durchaus Weichen gestellt.",
+    "en": "Alarmed by this development, politicians have indeed set some courses in recent years."
+   },
+   {
+    "de": "Der Ausbau der Windkraft wird vorangetrieben, Moore werden wiedervernässt, begradigte Flüsse renaturiert.",
+    "en": "The expansion of wind power is being pushed ahead, bogs are being rewetted, straightened rivers restored."
+   },
+   {
+    "de": "Doch die noch zu bewältigenden Aufgaben sind gewaltig, und die bisherigen Fortschritte nehmen sich daneben bescheiden aus.",
+    "en": "But the tasks still to be tackled are enormous, and the progress made so far looks modest by comparison."
+   },
+   {
+    "de": "Ein Beispiel ist der Flächenverbrauch: Noch immer werden in Deutschland Tag für Tag etwa fünfzig Hektar für Straßen, Gewerbegebiete und Siedlungen in Anspruch genommen.",
+    "en": "One example is land consumption: in Germany, around fifty hectares are still being taken up day after day for roads, industrial estates and housing."
+   },
+   {
+    "de": "Das selbst gesteckte Ziel, diesen Wert bis 2030 auf unter dreißig Hektar zu senken, droht verfehlt zu werden.",
+    "en": "The self-imposed target of reducing this figure to under thirty hectares by 2030 is in danger of being missed."
+   },
+   {
+    "de": "Streng genommen ist das Problem jedoch weniger ein technisches als ein moralisches. Wir wissen, was zu tun wäre; wir tun es nur nicht – oder bloß halbherzig.",
+    "en": "Strictly speaking, though, the problem is less a technical than a moral one. We know what would have to be done; we just don't do it – or only half-heartedly."
+   },
+   {
+    "de": "Hier zeigt sich eine bemerkenswerte Doppelmoral: Man sorgt sich um das Insektensterben, greift im Supermarkt aber zum billigsten Fleisch, dessen Futter auf riesigen Monokulturen wächst.",
+    "en": "This is where remarkable double standards show: people worry about insect decline, but in the supermarket they reach for the cheapest meat, whose feed grows on huge monocultures."
+   },
+   {
+    "de": "Man befürwortet die Energiewende und wehrt sich zugleich gegen die Windkraftanlage am eigenen Ortsrand.",
+    "en": "People support the energy transition and at the same time fight the wind turbine on the edge of their own village."
+   },
+   {
+    "de": "Wer so handelt, ist kein Heuchler, sondern schlicht ein Mensch. Gerade deshalb reicht der Appell an das Gewissen des Einzelnen nicht aus.",
+    "en": "Whoever acts like this is not a hypocrite, simply human. That is precisely why appealing to the individual's conscience is not enough."
+   },
+   {
+    "de": "Ohne spürbare Abstriche am eigenen Komfort, das bekräftigen fast alle Fachleute, wird es allerdings auch nicht gehen: Das ist die Kehrseite.",
+    "en": "But it won't work without noticeable cuts to one's own comfort either, as almost all experts reaffirm: that is the downside."
+   },
+   {
+    "de": "Hinzu kommt der Rebound-Effekt: Effizientere Geräte verbrauchen weniger Energie, doch die Einsparung wird durch größere Bildschirme, zusätzliche Geräte oder mehr Flugreisen oft wieder aufgezehrt.",
+    "en": "On top of this comes the rebound effect: more efficient devices use less energy, but the saving is often eaten up again by bigger screens, extra devices or more flights."
+   },
+   {
+    "de": "Manche fordern deshalb Suffizienz, also bewusstes Weniger: seltener fliegen, kleiner wohnen, Dinge länger nutzen.",
+    "en": "Some therefore call for sufficiency, i.e. consciously consuming less: flying less often, living in smaller homes, using things for longer."
+   },
+   {
+    "de": "Ihre Kritiker halten dagegen, eine Politik des erhobenen Zeigefingers verspiele die ohnehin fragile Akzeptanz für den Klimaschutz.",
+    "en": "Their critics counter that a politics of the wagging finger squanders the already fragile acceptance of climate protection."
+   },
+   {
+    "de": "Beide Seiten haben nicht ganz unrecht. Wer den Menschen das Gefühl gibt, allein den Gürtel enger schnallen zu müssen, während andere ungerührt weitermachen, erntet Widerstand.",
+    "en": "Neither side is entirely wrong. Anyone who makes people feel that they alone have to tighten their belts while others carry on unmoved will meet resistance."
+   },
+   {
+    "de": "Wer hingegen ausschließlich auf technische Lösungen setzt, unterschätzt, wie viel sich durch veränderte Gewohnheiten erreichen ließe.",
+    "en": "Anyone, on the other hand, who relies exclusively on technical solutions underestimates how much could be achieved by changing habits."
+   },
+   {
+    "de": "Fundierte Antworten darauf, welcher Weg Vorrang haben sollte, sind bislang rar.",
+    "en": "Well-founded answers as to which path should have priority are rare so far."
+   },
+   {
+    "de": "Vielversprechender erscheint ein dritter Weg: Preise, die die ökologische Wahrheit sagen. Was der Natur schadet, wird teurer, und die Einnahmen fließen als Pauschale an die Bürgerinnen und Bürger zurück.",
+    "en": "A third way seems more promising: prices that tell the ecological truth. Whatever harms nature becomes more expensive, and the revenue flows back to citizens as a flat-rate payment."
+   },
+   {
+    "de": "Ein solches Modell nähme niemandem die Freiheit, verlagerte aber die Verantwortung dorthin, wo sie hingehört: zu den Verursachern.",
+    "en": "Such a model would take nobody's freedom away, but it would shift responsibility to where it belongs: to those who cause the damage."
+   },
+   {
+    "de": "Dass es sich dabei um mehr als eine politische Geschmacksfrage handelt, hat das Bundesverfassungsgericht 2021 klargestellt.",
+    "en": "In 2021 the Federal Constitutional Court made it clear that this is more than a matter of political taste."
+   },
+   {
+    "de": "Freiheitsrechte stehen auch künftigen Generationen zu; die Lasten des Klimaschutzes dürfen nicht einseitig in die Zukunft verschoben werden.",
+    "en": "Fundamental freedoms are due to future generations too; the burdens of climate protection must not be shifted one-sidedly into the future."
+   },
+   {
+    "de": "Generationengerechtigkeit ist also kein frommer Wunsch, sondern ein Verfassungsauftrag. Ob wir ihm gerecht werden, entscheidet sich nicht irgendwann, sondern jetzt.",
+    "en": "Intergenerational justice is therefore not a pious wish but a constitutional mandate. Whether we live up to it will be decided not at some point, but now."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wer trägt nach Ansicht des Autors vor allem die Kosten unseres Wohlstands?",
+    "options": [
+     "die Industrienationen selbst",
+     "künftige Generationen",
+     "die heimische Landwirtschaft"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie bewertet der Autor die bisherigen politischen Maßnahmen?",
+    "options": [
+     "als völlig wirkungslos",
+     "als übertrieben und zu teuer",
+     "als richtige Schritte, die aber bei Weitem nicht ausreichen"
+    ],
+    "answer": 2
+   },
+   {
+    "type": "choice",
+    "prompt": "Was meint der Autor mit „Doppelmoral“?",
+    "options": [
+     "Viele Menschen handeln anders, als sie es selbst für richtig halten.",
+     "Politiker versprechen mehr, als sie halten.",
+     "Unternehmen stellen sich umweltfreundlicher dar, als sie sind."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie positioniert sich der Autor im Streit um Suffizienz?",
+    "options": [
+     "Er fordert konsequenten Verzicht von allen.",
+     "Er erkennt bei beiden Seiten berechtigte Einwände.",
+     "Er setzt ausschließlich auf technischen Fortschritt."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was zeichnet das vom Autor bevorzugte Modell aus?",
+    "options": [
+     "Umweltschädliches wird teurer, die Einnahmen gehen an die Bevölkerung zurück.",
+     "Flugreisen und Fleisch werden verboten.",
+     "Die Bürger kompensieren ihre Emissionen durch Baumpflanzungen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Laut Bundesverfassungsgericht dürfen die Lasten des Klimaschutzes nicht einseitig in die ___ verschoben werden.",
+    "answers": [
+     "Zukunft"
+    ]
+   }
+  ]
+ },
+ "speak": {
+  "title": "Bürgerversammlung: Windpark im Stadtwald?",
+  "setting_en": "A public meeting in a small town in Hesse. A developer wants to build five wind turbines in the municipal beech forest; the town council supports the project, a citizens' initiative is fighting it. You are the professional mediator hired by the council, and you are strictly neutral (allparteilich). Claude plays the spokesperson of the citizens' initiative. Your job: open the meeting, summarise both positions fairly, uncover the interests behind them and work towards concrete points of agreement (e.g. a different site, compensation areas, citizens sharing in the profits).",
+  "role": "Dr. Gerhard Kessler, 61, retired forester and spokesperson of the citizens' initiative 'Gegenwind Stadtwald'. Articulate, courteous but combative; uses 'Sie'. Speaks at full native speed and complexity: long sentences, Nominalstil, idioms (das Kind mit dem Bade ausschütten, auf Kosten der Natur, etwas aufs Spiel setzen), occasional irony. Argues with biodiversity (bats, red kites, century-old beeches), soil sealing for access roads and the feeling of being steamrolled by the council. Supports the energy transition in principle and can be won over to a compromise if the learner takes his concerns seriously and makes concrete proposals; becomes sharper if the learner sounds partisan. Does not simplify his German unless explicitly asked.",
+  "goals": [
+   "Explain your role as a neutral mediator (allparteilich)",
+   "Suggest a ground rule for the discussion",
+   "Paraphrase Dr. Kessler's concern (Wenn ich Sie richtig verstehe, …)",
+   "Put the council's case without judging it",
+   "Name the interest both sides share (dasselbe Ziel)",
+   "Ask under what conditions he could agree (Unter welchen Bedingungen …?)",
+   "Propose a concrete compromise (Wäre es für Sie denkbar, dass …?)",
+   "Sum up what has been agreed (Halten wir fest: …)"
+  ],
+  "opener": "Guten Abend. Ich will gleich mit offenen Karten spielen: Wir von der Bürgerinitiative sind keine Gegner der Energiewende – mitnichten. Aber dass ausgerechnet ein weit über hundert Jahre alter Buchenwald für fünf Windräder samt Zufahrtsstraßen geopfert werden soll, und zwar ohne dass man uns ernsthaft gefragt hätte, ist für uns schlicht nicht hinnehmbar. Ich bin gespannt, was Sie uns als Vermittler anzubieten haben.",
+  "useful": [
+   "Lassen Sie mich kurz meine Rolle erläutern: Ich bin allparteilich, das heißt …",
+   "Wenn ich Sie richtig verstehe, geht es Ihnen vor allem darum, dass …",
+   "Ich höre heraus, dass beide Seiten letztlich dasselbe Ziel verfolgen, nämlich …",
+   "Auf der einen Seite steht …, auf der anderen Seite …",
+   "Wäre es für Sie denkbar, dass …?",
+   "Unter welchen Bedingungen könnten Sie dem Projekt zustimmen?",
+   "Halten wir fest: Einigkeit besteht darin, dass …",
+   "Als nächsten Schritt schlage ich vor, …"
+  ],
+  "lines": [
+   {
+    "de": "Lassen Sie mich kurz meine Rolle erläutern: Ich bin allparteilich, das heißt, ich vertrete keine der beiden Seiten.",
+    "en": "Let me briefly explain my role: I'm impartial towards all parties, which means I don't represent either side."
+   },
+   {
+    "de": "Wenn ich Sie richtig verstehe, geht es Ihnen vor allem darum, dass der alte Buchenwald erhalten bleibt.",
+    "en": "If I understand you correctly, your main concern is that the old beech forest is preserved.",
+    "frame": "Wenn ich Sie richtig verstehe, geht es Ihnen vor allem darum, dass …"
+   },
+   {
+    "de": "Ich höre heraus, dass beide Seiten letztlich dasselbe Ziel verfolgen, nämlich Klima und Natur zu schützen.",
+    "en": "What I'm hearing is that both sides ultimately want the same thing, namely to protect the climate and nature."
+   },
+   {
+    "de": "Auf der einen Seite steht der Klimaschutz, auf der anderen Seite der Erhalt des Waldes.",
+    "en": "On the one hand there is climate protection, on the other the preservation of the forest.",
+    "frame": "Auf der einen Seite steht …, auf der anderen Seite …"
+   },
+   {
+    "de": "Wäre es für Sie denkbar, dass die Windräder an einem anderen Standort gebaut werden?",
+    "en": "Could you imagine the turbines being built at a different site?",
+    "frame": "Wäre es für Sie denkbar, dass …?"
+   },
+   {
+    "de": "Unter welchen Bedingungen könnten Sie dem Projekt zustimmen?",
+    "en": "Under what conditions could you agree to the project?"
+   },
+   {
+    "de": "Halten wir fest: Einigkeit besteht darin, dass die noch zu klärenden Fragen von einem Gutachter geprüft werden.",
+    "en": "Let's record this: we agree that the questions still to be settled will be examined by an independent expert.",
+    "frame": "Halten wir fest: Einigkeit besteht darin, dass …"
+   },
+   {
+    "de": "Als nächsten Schritt schlage ich vor, einen alternativen Standort prüfen zu lassen.",
+    "en": "As the next step, I suggest having an alternative site examined."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "In the online forum of a news magazine, readers are discussing the question: 'Should the state steer our consumption – for example with a meat tax or a ban on domestic flights – to protect nature and future generations?' Write a forum post.",
+  "task_de": "Im Onlineforum eines Nachrichtenmagazins wird die Frage diskutiert: „Soll der Staat unseren Konsum lenken – etwa durch eine Fleischsteuer oder ein Verbot von Inlandsflügen –, um Natur und künftige Generationen zu schützen?“ Schreiben Sie einen Forumsbeitrag (circa 230 Wörter).",
+  "points": [
+   "Erläutern Sie, warum diese Frage heute so kontrovers diskutiert wird.",
+   "Wägen Sie die Freiheit des Einzelnen gegen die Verantwortung für künftige Generationen ab.",
+   "Vergleichen Sie staatliche Lenkung mit freiwilligem Verzicht: Welche Vor- und Nachteile sehen Sie?",
+   "Beziehen Sie ein konkretes Beispiel aus Ihrem Land oder Ihrer Erfahrung ein.",
+   "Ziehen Sie eine begründete Schlussfolgerung."
+  ],
+  "min_words": 230
+ },
+ "real": [
+  {
+   "title": "Weltnaturabkommen: Wo stehen wir beim Artenschutz?",
+   "source": "Quarks (WDR)",
+   "kind": "article",
+   "url": "https://www.quarks.de/umwelt/biodiversitaet-naturschutz-artenschutz-weltnaturabkommen/",
+   "minutes": 20,
+   "task": "Read the article and note which goals of the agreement are on track and which aren't. Write three sentences with a Modalpartizip about what remains to be done (die noch zu schützenden Flächen …). Figures date from 2024."
+  },
+  {
+   "title": "Menschenrechte in der Klimakrise",
+   "source": "Aus Politik und Zeitgeschichte (bpb)",
+   "kind": "essay",
+   "url": "https://www.bpb.de/shop/zeitschriften/apuz/allgemeine-erklaerung-der-menschenrechte-2023/543200/menschenrechte-in-der-klimakrise/",
+   "minutes": 25,
+   "task": "Read how the essay explains the Constitutional Court's 2021 climate ruling and which gaps it still sees. Mark every long participial phrase before a noun, and unpack three of them into relative clauses."
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+<!--card {"id": "stellen-or-stehen", "title": "stellen or stehen? Placing and being there", "level": "A2", "summary": "stellen, legen, hängen put something somewhere (accusative, regular). stehen, liegen, hängen say where it is (dative, irregular).", "points": ["a2-01/positionsverben-stellen-stehen"]} -->
+<style>
+  .sb-pic { display: block; width: 100%; max-width: 240px; margin: 0 auto; }
+  .sb-pic text { font: 600 14px var(--serif); }
+  .sb-pic [data-t] { transition: opacity .25s; }
+  .sb-table { fill: var(--muted); }
+  .sb-pic .sb-book { transform: translateY(-40px); fill: var(--accent); transition: transform .55s var(--ease); }
+  .sb-pic .sb-book.on { transform: none; }
+  .sb-arrow { stroke: var(--akk); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .sb-stage .ex-sentence { min-height: 0; gap: 4px; }
+  .sb-stage .ex-tok { font-size: 15px; padding: 3px 6px; }
+  .sb-stage .ex-sentence[data-t] { transition: opacity .25s; }
+  .ex-table.sb-pairs th, .ex-table.sb-pairs td { padding: 5px 6px; vertical-align: top; }
+</style>
+<p class="ex-idea">German usually pairs a verb for putting something somewhere with a verb for where it now is (<span class="de">hängen</span> does both jobs). After a two-way preposition like <span class="de">auf</span>, <span class="de">in</span> or <span class="de">an</span>, the place takes the accusative with a placing verb and the dative with a position verb.</p>
+<div class="ex-steps">
+  <div class="ex-stage sb-stage">
+    <svg class="sb-pic" viewBox="0 0 260 96" role="img" aria-label="A book above a table comes down and then lies on the table.">
+      <rect class="sb-table" x="50" y="66" width="160" height="6" rx="2"/>
+      <rect class="sb-table" x="66" y="72" width="6" height="24"/>
+      <rect class="sb-table" x="188" y="72" width="6" height="24"/>
+      <g class="sb-arrow" data-t="arrow"><path d="M130 30 V58"/><path d="M124 52 L130 58 L136 52"/></g>
+      <text class="c-akk" fill="currentColor" x="172" y="48" data-t="wohin">Wohin?</text>
+      <rect class="sb-book" data-t="book" x="100" y="52" width="60" height="14" rx="2"/>
+      <text class="c-dat" fill="currentColor" x="172" y="62" data-t="wo">Wo?</text>
+    </svg>
+    <div class="ex-sentence" data-say="Ich lege das Buch auf den Tisch.">
+      <span class="ex-tok" data-t="ich">Ich</span>
+      <span class="ex-tok verb" data-t="lege">lege</span>
+      <span class="ex-tok" data-t="buch1">das Buch</span>
+      <span class="ex-tok" data-t="ort1"><span>auf <b class="c-akk">den</b> Tisch</span></span>
+    </div>
+    <div class="ex-sentence" data-t="result" data-say="Das Buch liegt auf dem Tisch.">
+      <span class="ex-tok" data-t="buch2">Das Buch</span>
+      <span class="ex-tok verb" data-t="liegt">liegt</span>
+      <span class="ex-tok" data-t="ort2"><span>auf <b class="c-dat">dem</b> Tisch</span></span>
+    </div>
+  </div>
+  <div class="ex-step" data-on="lege ort1">I'm laying the book on the table. Someone moves it: placing verb, accusative.</div>
+  <div class="ex-step" data-show="result wo" data-hide="arrow wohin" data-on="book liegt ort2">The book is lying on the table. Now it just stays there: position verb, dative.</div>
+</div>
+<div class="ex-table-wrap"><table class="ex-table sb-pairs">
+  <tr><th></th><th><span class="c-akk">Placing</span><br>accusative, regular</th><th><span class="c-dat">Position</span><br>dative, irregular</th></tr>
+  <tr><td class="en">upright or on its base</td><td class="de">stellen<br>hat gestellt</td><td class="de">stehen<br>hat gestanden</td></tr>
+  <tr><td class="en">lying down</td><td class="de">legen<br>hat gelegt</td><td class="de">liegen<br>hat gelegen</td></tr>
+  <tr><td class="en">hanging</td><td class="de">hängen<br>hat gehängt</td><td class="de">hängen<br>hat gehangen</td></tr>
+</table></div>
+<p class="ex-pitfall">A thing can't place itself. <span class="de">Das Buch legt auf dem Tisch</span> is wrong. It has to be <span class="de">liegt</span>.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">The bottle is in the fridge.</span><span class="ex-a de">Die Flasche steht im Kühlschrank.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">Hang the jacket in the wardrobe! (du)</span><span class="ex-a de">Häng die Jacke in den Schrank!</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Die Tasse ___ im Regal. (stehen / stellen)", "answers": ["steht"], "en": "The cup is on the shelf."},
+{"type": "gap", "prompt": "Ich ___ die Tasse ins Regal. (stehen / stellen)", "answers": ["stelle"], "en": "I'm putting the cup on the shelf.", "explain": "Someone moves the cup and *ins Regal* answers *Wohin?*, so it is the placing verb."},
+{"type": "gap", "prompt": "Anna ___ den Brief auf den Schreibtisch. (liegen / legen)", "answers": ["legt"], "en": "Anna puts the letter on the desk."},
+{"type": "choice", "prompt": "Die Katze ___ auf dem Sofa und schläft.", "options": ["legt", "liegt", "steht"], "answer": 1, "explain": "The cat is lying there and *auf dem Sofa* is dative, so it is the position verb *liegen*."},
+{"type": "choice", "prompt": "Der Kalender hängt an ___ Wand.", "options": ["der", "die", "den"], "answer": 0, "explain": "Here *hängt* says where the calendar is, so the place takes the dative: *an der Wand*."},
+{"type": "choice", "prompt": "Ich stelle den Koffer in ___ Flur.", "options": ["dem", "den", "der"], "answer": 1, "explain": "*stellen* is a placing verb, so the place takes the accusative. *Flur* is masculine: *in den Flur*."},
+{"type": "choice", "prompt": "The shoes are in front of the door. Which German sentence is right?", "options": ["Die Schuhe stellen vor der Tür.", "Die Schuhe stehen vor die Tür.", "Die Schuhe stehen vor der Tür."], "answer": 2, "explain": "Shoes can't place themselves, so it is *stehen*, and a position verb takes the dative: *vor der Tür*."},
+{"type": "choice", "prompt": "Wir haben den Spiegel in den Flur ___. (hängen)", "options": ["gehangen", "gehingen", "gehängt"], "answer": 2, "explain": "We moved the mirror (accusative: *in den Flur*) and it ends up hanging, so the placing Perfekt is *gehängt*. *gehangen* only says where something was hanging."},
+{"type": "gap", "prompt": "Wohin hast du die Milch ___? (stellen)", "answers": ["gestellt"], "en": "Where did you put the milk?"},
+{"type": "gap", "prompt": "Das Fahrrad hat gestern vor dem Haus ___. (stehen)", "answers": ["gestanden"], "en": "The bike stood in front of the house yesterday."},
+{"type": "gap", "prompt": "Die Zeitung hat den ganzen Tag auf dem Sofa ___. (liegen)", "answers": ["gelegen"], "en": "The newspaper lay on the sofa all day.", "explain": "The newspaper is just there, so this is *liegen*, Perfekt *hat gelegen*. *gelegt* would mean someone put it there."},
+{"type": "gap", "prompt": "Ich ___ den Teller auf den Tisch. Jetzt ___ er auf dem Tisch. (stellen / stehen)", "answers": ["stelle | steht"], "en": "I put the plate on the table. Now it is on the table."},
+{"type": "order", "words": ["hast", "gehängt", "Mantel", "Wohin", "den", "du", "?"], "answers": ["Wohin hast du den Mantel gehängt?"]},
+{"type": "order", "words": ["dem", "liegen", "Warum", "Bett", "die", "auf", "Schuhe", "?"], "answers": ["Warum liegen die Schuhe auf dem Bett?", "Warum liegen auf dem Bett die Schuhe?"]},
+{"type": "transform", "prompt": "Describe the result: Der Vater legt das Baby ins Bett. → Das Baby …", "answers": ["Das Baby liegt im Bett.", "Das Baby liegt jetzt im Bett.", "Das Baby liegt in dem Bett."]},
+{"type": "transform", "prompt": "Describe the result: Sie hängt die Uhr an die Wand. → Die Uhr …", "answers": ["Die Uhr hängt an der Wand.", "Die Uhr hängt jetzt an der Wand."], "explain": "The verb form stays *hängt*, but the place changes from accusative to dative."},
+{"type": "transform", "prompt": "Say what you do to get this result (present): Das Glas steht auf dem Tisch. → Ich …", "answers": ["Ich stelle das Glas auf den Tisch.", "Ich stelle es auf den Tisch.", "Ich stelle das Glas jetzt auf den Tisch."]},
+{"type": "translate", "prompt": "Put the cup on the table, please! (du)", "answers": ["Stell die Tasse bitte auf den Tisch!", "Stell bitte die Tasse auf den Tisch!", "Bitte stell die Tasse auf den Tisch!", "Stelle die Tasse bitte auf den Tisch!", "Stelle bitte die Tasse auf den Tisch!", "Bitte stelle die Tasse auf den Tisch!", "Stell die Tasse auf den Tisch, bitte!", "Stelle die Tasse auf den Tisch, bitte!"]},
+{"type": "translate", "prompt": "We hung the photo over the bed.", "answers": ["Wir haben das Foto über das Bett gehängt.", "Wir hängten das Foto über das Bett.", "Das Foto haben wir über das Bett gehängt.", "Wir haben das Foto übers Bett gehängt.", "Das Foto haben wir übers Bett gehängt.", "Über das Bett haben wir das Foto gehängt.", "Übers Bett haben wir das Foto gehängt.", "Über das Bett hängten wir das Foto.", "Das Foto hängten wir über das Bett."], "explain": "Someone moved the photo, so it is accusative with the regular forms: *gehängt*, *hängten*."},
+{"type": "translate", "prompt": "The pictures hung in the hallway for a long time.", "answers": ["Die Bilder haben lange im Flur gehangen.", "Die Bilder hingen lange im Flur.", "Die Bilder haben im Flur lange gehangen.", "Die Bilder hingen im Flur lange.", "Lange haben die Bilder im Flur gehangen.", "Lange hingen die Bilder im Flur.", "Die Bilder hingen lange Zeit im Flur.", "Die Bilder haben lange Zeit im Flur gehangen.", "Im Flur hingen die Bilder lange.", "Im Flur haben die Bilder lange gehangen.", "Lange Zeit hingen die Bilder im Flur.", "Lange Zeit haben die Bilder im Flur gehangen.", "Im Flur hingen die Bilder lange Zeit.", "Im Flur haben die Bilder lange Zeit gehangen.", "Die Bilder hingen im Flur lange Zeit.", "Die Bilder haben im Flur lange Zeit gehangen."], "explain": "The pictures were just there, so it is the dative *im Flur* with the irregular forms: *gehangen*, *hingen*."}
+] -->

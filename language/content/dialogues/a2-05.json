@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a2-05",
+ "title": "Wir planen ein Wochenende",
+ "setting_en": "You and your German friend Mia want to go away together for a long weekend in June. Plan the trip: where to go, how to travel and where to stay.",
+ "role": "Mia, 26, a student from Leipzig, enthusiastic and spontaneous but on a small budget. Uses 'du'. Speaks clear A2 German, with nach/in/an/zu for places, comparatives (billiger, schneller) and adjectives after ein (eine günstige Unterkunft, ein kleines Hotel). Has her own preferences (she loves the sea, hates long car journeys) and asks the learner to give reasons.",
+ "opener": "Juhu, endlich ein langes Wochenende im Juni! Wohin fahren wir? Hast du eine Idee?",
+ "beats": [
+  {
+   "partner": "Is excited about the long weekend in June and asks where they should go.",
+   "task": "Suggest a city by the sea for the weekend.",
+   "guide": "We could go to … It's by the sea.",
+   "model": "Wir können nach … fahren. Die Stadt liegt am Meer."
+  },
+  {
+   "partner": "Asks why the learner wants to go there of all places.",
+   "task": "Say why you want to go there.",
+   "guide": "Because I like going to the sea and the city is very beautiful.",
+   "model": "Weil ich gern ans Meer fahre und die Stadt sehr schön ist."
+  },
+  {
+   "partner": "Likes the idea because the city is by the sea, but says she doesn't want to go by car: long car journeys are too boring.",
+   "task": "Ask Mia whether you should take the train or the bus.",
+   "guide": "OK, no car. Shall we take the train or the bus?",
+   "model": "Okay, kein Auto. Fahren wir mit dem Zug oder mit dem Bus?"
+  },
+  {
+   "partner": "Says the bus is cheaper and asks what the learner thinks.",
+   "task": "Compare the train and the bus.",
+   "guide": "The train is faster than the bus, but more expensive.",
+   "model": "Der Zug ist schneller als der Bus, aber teurer."
+  },
+  {
+   "partner": "Says she doesn't have much money and asks which one the learner would take.",
+   "task": "Say how you want to travel and why.",
+   "guide": "I'd rather take the train, because it's more comfortable.",
+   "model": "Ich möchte lieber mit dem Zug fahren, weil er bequemer ist."
+  },
+  {
+   "partner": "Agrees to the train if they find cheap tickets, then asks where they should stay.",
+   "task": "Say what kind of accommodation you're looking for.",
+   "guide": "I'm looking for a cheap holiday flat or a small hotel by the sea.",
+   "model": "Ich suche eine günstige Ferienwohnung oder ein kleines Hotel am Meer."
+  },
+  {
+   "partner": "Says there's a cheap youth hostel near the beach and asks what the learner wants to do there.",
+   "task": "Say what you want to do there.",
+   "guide": "I want to lie on the beach and see the old town.",
+   "model": "Ich möchte am Strand liegen und mir die Altstadt ansehen."
+  },
+  {
+   "partner": "Says she wants to swim in the sea every day and is happy about the hostel.",
+   "task": "Ask Mia how much the youth hostel costs per night.",
+   "guide": "Great! How much does the youth hostel cost per night?",
+   "model": "Super! Was kostet die Jugendherberge pro Nacht?"
+  },
+  {
+   "partner": "Says it costs 25 euros a night but often fills up quickly, so they must book soon; asks who does what.",
+   "task": "Say who books the hostel and who buys the tickets.",
+   "guide": "I'll book the youth hostel and you buy the train tickets. OK?",
+   "model": "Ich buche die Jugendherberge und du kaufst die Fahrkarten. Okay?"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b2-11",
+ "title": "Missverständnis im Team",
+ "setting_en": "You started a new job three weeks ago. Yesterday you sent your team leader a short, direct e-mail using 'du' (everyone in your old company did), asking her to approve your holiday. She replied coolly. Now she has asked you for a short conversation in her office. Clear up the misunderstanding, apologise appropriately, explain your request politely and find out how people address each other in this company.",
+ "role": "Petra Lindner, 56, team leader in a traditional engineering firm in Stuttgart. Uses 'Sie'. Correct, a little reserved and slightly offended at first, but fair; she warms up if the learner apologises tactfully and phrases things politely. Speaks natural B2 German with Konjunktiv II politeness and some modal particles (ja, doch, eigentlich). Towards the end she may offer the 'du' – or explain that the company prefers 'Sie' – depending on how the conversation goes.",
+ "opener": "Ah, guten Morgen. Setzen Sie sich doch. Ich wollte kurz mit Ihnen über Ihre E-Mail von gestern sprechen. Ehrlich gesagt war ich etwas überrascht – wir kennen uns ja eigentlich noch kaum.",
+ "beats": [
+  {
+   "partner": "Invites the learner to sit down, says she wants to talk about yesterday's e-mail, and admits she was surprised since they barely know each other.",
+   "task": "Thank her for her time and apologise for your e-mail's tone.",
+   "guide": "Thank you for taking the time. I'm really sorry about the tone of my e-mail yesterday.",
+   "model": "Vielen Dank, dass Sie sich Zeit für mich nehmen. Der Ton meiner E-Mail von gestern tut mir wirklich leid."
+  },
+  {
+   "partner": "Says the e-mail came across as rather blunt, especially the 'du', and asks how that happened.",
+   "task": "Explain how the misunderstanding came about.",
+   "guide": "That was a misunderstanding. At my old company everyone just said du, even to the boss.",
+   "model": "Das war ein Missverständnis. In meiner alten Firma hat man sich halt auch mit dem Chef geduzt."
+  },
+  {
+   "partner": "Says she understands, but here people are more formal, and the request read almost like an order.",
+   "task": "Concede the point and say you didn't mean to offend.",
+   "guide": "You're right, I expressed myself too directly. But I certainly didn't mean to offend you.",
+   "model": "Da haben Sie recht, ich habe mich zu direkt ausgedrückt. Ich wollte Sie aber auf keinen Fall vor den Kopf stoßen."
+  },
+  {
+   "partner": "Accepts the apology warmly enough and asks what exactly the holiday request was about.",
+   "task": "Repeat your holiday request politely with Konjunktiv II.",
+   "guide": "Would you perhaps be able to approve a week's holiday at the beginning of August? I'd be very grateful.",
+   "model": "Hätten Sie vielleicht die Möglichkeit, eine Woche Urlaub Anfang August zu genehmigen? Ich wäre Ihnen sehr dankbar."
+  },
+  {
+   "partner": "Objects that August is difficult: the project deadline is at the end of the month and half the team is away.",
+   "task": "Acknowledge her concern, then justify your dates with zwar … aber.",
+   "guide": "August is tricky, I do understand that. But the trip was already booked before I started here.",
+   "model": "August ist zwar schwierig, das verstehe ich. Die Reise war aber schon gebucht, bevor ich hier angefangen habe."
+  },
+  {
+   "partner": "Sighs that this makes things hard for the team and asks how the learner imagines it working.",
+   "task": "Propose a compromise to keep the project on track.",
+   "guide": "What if I finished my part of the project before my holiday and handed everything over properly to my colleagues?",
+   "model": "Wie wäre es, wenn ich meinen Teil des Projekts noch vor dem Urlaub abschließen und alles sauber an die Kollegen übergeben würde?"
+  },
+  {
+   "partner": "Agrees to approve the holiday if the handover is done, and says a short note through the HR system is enough next time.",
+   "task": "Thank her, then ask how colleagues here address each other.",
+   "guide": "Thank you very much! How does it work here in the company, by the way: do people say du or Sie?",
+   "model": "Vielen Dank! Wie ist das eigentlich hier in der Firma – duzt man sich oder siezt man sich?"
+  },
+  {
+   "partner": "Explains that the team mostly says du, management Sie, and the older person offers the du – then offers it herself: 'Ich bin Petra.'",
+   "task": "Accept her offer of du and give your first name.",
+   "guide": "With pleasure, my name is … And thanks again, Petra, for being so understanding.",
+   "model": "Sehr gern, ich heiße … Und danke noch mal, Petra, dass du so verständnisvoll warst."
+  },
+  {
+   "partner": "Smiles and says that if anything is unclear in future, the learner should simply ask her first.",
+   "task": "Promise to ask her first next time, using mal.",
+   "guide": "Will do. Next time I'm unsure, I'll just check with you first.",
+   "model": "Mache ich. Wenn ich mir das nächste Mal unsicher bin, frage ich einfach vorher mal bei dir nach."
+  }
+ ]
+}

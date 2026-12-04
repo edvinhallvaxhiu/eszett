@@ -1,0 +1,1171 @@
+{
+ "id": "a2-01",
+ "level": "A2",
+ "title": "Umzug und neue Wohnung",
+ "title_en": "Moving house",
+ "can_do": [
+  "Understand flat adverts and ask about rent, size and extra costs",
+  "Say where things are in a room (Wo? + Dativ)",
+  "Say where you are putting things when you move in (Wohin? + Akkusativ)",
+  "Use stehen/stellen, liegen/legen and hängen correctly",
+  "Introduce yourself to new neighbours and ask how things work in the building",
+  "Write an e-mail to a friend about your new flat"
+ ],
+ "words": [
+  {
+   "de": "der Umzug",
+   "en": "move (house), removal",
+   "pos": "noun",
+   "ex": "Unser Umzug ist am Samstag.",
+   "ex_en": "Our move is on Saturday.",
+   "plural": "die Umzüge"
+  },
+  {
+   "de": "umziehen",
+   "en": "to move (house); separable",
+   "pos": "verb",
+   "ex": "Wir ziehen im Mai um.",
+   "ex_en": "We're moving in May.",
+   "forms": "zieht um, zog um, ist umgezogen"
+  },
+  {
+   "de": "einziehen",
+   "en": "to move in; separable",
+   "pos": "verb",
+   "ex": "Wann ziehst du in die Wohnung ein?",
+   "ex_en": "When are you moving into the flat?",
+   "forms": "zieht ein, zog ein, ist eingezogen"
+  },
+  {
+   "de": "ausziehen",
+   "en": "to move out; separable (also: to take off clothes, with hat)",
+   "pos": "verb",
+   "ex": "Tom zieht aus der WG aus.",
+   "ex_en": "Tom is moving out of the flat share.",
+   "forms": "zieht aus, zog aus, ist ausgezogen"
+  },
+  {
+   "de": "die WG (Wohngemeinschaft)",
+   "en": "flat share, shared flat",
+   "pos": "noun",
+   "ex": "Ich wohne mit drei Leuten in einer WG.",
+   "ex_en": "I live in a flat share with three people.",
+   "plural": "die WGs"
+  },
+  {
+   "de": "die Anzeige",
+   "en": "advert, ad",
+   "pos": "noun",
+   "ex": "Ich lese jeden Tag die Anzeigen im Internet.",
+   "ex_en": "I read the ads on the internet every day.",
+   "plural": "die Anzeigen"
+  },
+  {
+   "de": "die Miete",
+   "en": "rent",
+   "pos": "noun",
+   "ex": "Wie hoch ist die Miete? – 750 Euro im Monat.",
+   "ex_en": "How high is the rent? – 750 euros a month.",
+   "plural": "die Mieten"
+  },
+  {
+   "de": "die Nebenkosten (Pl.)",
+   "en": "additional costs (heating, water, rubbish …)",
+   "pos": "noun",
+   "ex": "Die Nebenkosten sind 150 Euro im Monat.",
+   "ex_en": "The additional costs are 150 euros a month.",
+   "plural": "–"
+  },
+  {
+   "de": "die Kaution",
+   "en": "deposit",
+   "pos": "noun",
+   "ex": "Ich muss 1.500 Euro Kaution bezahlen.",
+   "ex_en": "I have to pay a deposit of 1,500 euros.",
+   "plural": "die Kautionen"
+  },
+  {
+   "de": "der Vermieter",
+   "en": "landlord",
+   "pos": "noun",
+   "ex": "Der Vermieter wohnt im Erdgeschoss.",
+   "ex_en": "The landlord lives on the ground floor.",
+   "plural": "die Vermieter"
+  },
+  {
+   "de": "die Vermieterin",
+   "en": "landlady",
+   "pos": "noun",
+   "ex": "Die Vermieterin zeigt uns die Wohnung.",
+   "ex_en": "The landlady shows us the flat.",
+   "plural": "die Vermieterinnen"
+  },
+  {
+   "de": "der Mieter",
+   "en": "tenant",
+   "pos": "noun",
+   "ex": "Im Haus wohnen zwölf Mieter.",
+   "ex_en": "Twelve tenants live in the building.",
+   "plural": "die Mieter"
+  },
+  {
+   "de": "mieten",
+   "en": "to rent",
+   "pos": "verb",
+   "ex": "Wir haben eine Wohnung in Leipzig gemietet.",
+   "ex_en": "We've rented a flat in Leipzig.",
+   "forms": "mietet, mietete, hat gemietet"
+  },
+  {
+   "de": "die Besichtigung",
+   "en": "viewing (of a flat)",
+   "pos": "noun",
+   "ex": "Die Besichtigung ist am Montag um 18 Uhr.",
+   "ex_en": "The viewing is on Monday at 6 pm.",
+   "plural": "die Besichtigungen"
+  },
+  {
+   "de": "besichtigen",
+   "en": "to view, to look round (a flat, a sight)",
+   "pos": "verb",
+   "ex": "Morgen besichtigen wir zwei Wohnungen.",
+   "ex_en": "Tomorrow we're viewing two flats.",
+   "forms": "besichtigt, besichtigte, hat besichtigt"
+  },
+  {
+   "de": "der Quadratmeter",
+   "en": "square metre (m²)",
+   "pos": "noun",
+   "ex": "Die Wohnung hat 65 Quadratmeter.",
+   "ex_en": "The flat is 65 square metres.",
+   "plural": "die Quadratmeter"
+  },
+  {
+   "de": "das Erdgeschoss",
+   "en": "ground floor",
+   "pos": "noun",
+   "ex": "Die Wohnung ist im Erdgeschoss.",
+   "ex_en": "The flat is on the ground floor.",
+   "plural": "die Erdgeschosse"
+  },
+  {
+   "de": "der Keller",
+   "en": "cellar, basement",
+   "pos": "noun",
+   "ex": "Die Fahrräder stehen im Keller.",
+   "ex_en": "The bikes are in the basement.",
+   "plural": "die Keller"
+  },
+  {
+   "de": "der Aufzug",
+   "en": "lift, elevator",
+   "pos": "noun",
+   "ex": "Das Haus hat leider keinen Aufzug.",
+   "ex_en": "Unfortunately the building has no lift.",
+   "plural": "die Aufzüge"
+  },
+  {
+   "de": "die Treppe",
+   "en": "stairs, staircase",
+   "pos": "noun",
+   "ex": "Der Karton steht auf der Treppe.",
+   "ex_en": "The box is on the stairs.",
+   "plural": "die Treppen"
+  },
+  {
+   "de": "der Flur",
+   "en": "hall, hallway",
+   "pos": "noun",
+   "ex": "Die Schuhe stehen im Flur.",
+   "ex_en": "The shoes are in the hall.",
+   "plural": "die Flure"
+  },
+  {
+   "de": "der Balkon",
+   "en": "balcony",
+   "pos": "noun",
+   "ex": "Wir frühstücken gern auf dem Balkon.",
+   "ex_en": "We like having breakfast on the balcony.",
+   "plural": "die Balkone / die Balkons"
+  },
+  {
+   "de": "der Nachbar",
+   "en": "neighbour (male)",
+   "pos": "noun",
+   "ex": "Unser Nachbar heißt Herr Kaya.",
+   "ex_en": "Our neighbour is called Mr Kaya.",
+   "plural": "die Nachbarn"
+  },
+  {
+   "de": "die Nachbarin",
+   "en": "neighbour (female)",
+   "pos": "noun",
+   "ex": "Meine Nachbarin hat mir den Schlüssel gegeben.",
+   "ex_en": "My neighbour gave me the key.",
+   "plural": "die Nachbarinnen"
+  },
+  {
+   "de": "der Hausmeister",
+   "en": "caretaker, janitor",
+   "pos": "noun",
+   "ex": "Der Hausmeister repariert die Heizung.",
+   "ex_en": "The caretaker is repairing the heating.",
+   "plural": "die Hausmeister"
+  },
+  {
+   "de": "der Schlüssel",
+   "en": "key",
+   "pos": "noun",
+   "ex": "Wo ist mein Schlüssel?",
+   "ex_en": "Where is my key?",
+   "plural": "die Schlüssel"
+  },
+  {
+   "de": "der Briefkasten",
+   "en": "letterbox, mailbox",
+   "pos": "noun",
+   "ex": "Ist Post im Briefkasten?",
+   "ex_en": "Is there any post in the letterbox?",
+   "plural": "die Briefkästen"
+  },
+  {
+   "de": "klingeln",
+   "en": "to ring (the doorbell)",
+   "pos": "verb",
+   "ex": "Es klingelt! Ist das der Nachbar?",
+   "ex_en": "The doorbell's ringing! Is that the neighbour?",
+   "forms": "klingelt, klingelte, hat geklingelt"
+  },
+  {
+   "de": "der Karton",
+   "en": "cardboard box",
+   "pos": "noun",
+   "ex": "Wohin stelle ich den Karton?",
+   "ex_en": "Where shall I put the box?",
+   "plural": "die Kartons"
+  },
+  {
+   "de": "tragen",
+   "en": "to carry; to wear",
+   "pos": "verb",
+   "ex": "Kannst du den Karton in die Küche tragen?",
+   "ex_en": "Can you carry the box into the kitchen?",
+   "forms": "trägt, trug, hat getragen"
+  },
+  {
+   "de": "das Regal",
+   "en": "shelf, bookcase",
+   "pos": "noun",
+   "ex": "Die Bücher stehen im Regal.",
+   "ex_en": "The books are on the bookshelf.",
+   "plural": "die Regale"
+  },
+  {
+   "de": "der Schrank",
+   "en": "cupboard, wardrobe",
+   "pos": "noun",
+   "ex": "Die Teller stehen im Schrank.",
+   "ex_en": "The plates are in the cupboard.",
+   "plural": "die Schränke"
+  },
+  {
+   "de": "der Teppich",
+   "en": "carpet, rug",
+   "pos": "noun",
+   "ex": "Der Teppich liegt im Wohnzimmer.",
+   "ex_en": "The rug is in the living room.",
+   "plural": "die Teppiche"
+  },
+  {
+   "de": "der Spiegel",
+   "en": "mirror",
+   "pos": "noun",
+   "ex": "Der Spiegel hängt im Bad.",
+   "ex_en": "The mirror is (hanging) in the bathroom.",
+   "plural": "die Spiegel"
+  },
+  {
+   "de": "das Bild",
+   "en": "picture",
+   "pos": "noun",
+   "ex": "Ich hänge das Bild an die Wand.",
+   "ex_en": "I'm hanging the picture on the wall.",
+   "plural": "die Bilder"
+  },
+  {
+   "de": "die Wand",
+   "en": "wall (inside)",
+   "pos": "noun",
+   "ex": "An der Wand hängt ein Foto.",
+   "ex_en": "There's a photo (hanging) on the wall.",
+   "plural": "die Wände"
+  },
+  {
+   "de": "die Ecke",
+   "en": "corner",
+   "pos": "noun",
+   "ex": "Die Lampe steht in der Ecke.",
+   "ex_en": "The lamp is in the corner.",
+   "plural": "die Ecken"
+  },
+  {
+   "de": "der Boden",
+   "en": "floor; ground",
+   "pos": "noun",
+   "ex": "Die Kartons stehen auf dem Boden.",
+   "ex_en": "The boxes are on the floor.",
+   "plural": "die Böden"
+  },
+  {
+   "de": "die Decke",
+   "en": "ceiling; blanket",
+   "pos": "noun",
+   "ex": "Die Lampe hängt an der Decke.",
+   "ex_en": "The lamp hangs from the ceiling.",
+   "plural": "die Decken"
+  },
+  {
+   "de": "der Vorhang",
+   "en": "curtain",
+   "pos": "noun",
+   "ex": "Die Vorhänge hängen vor dem Fenster.",
+   "ex_en": "The curtains hang in front of the window.",
+   "plural": "die Vorhänge"
+  },
+  {
+   "de": "die Pflanze",
+   "en": "plant",
+   "pos": "noun",
+   "ex": "Die Pflanze steht auf dem Balkon.",
+   "ex_en": "The plant is on the balcony.",
+   "plural": "die Pflanzen"
+  },
+  {
+   "de": "stellen",
+   "en": "to put, to stand (something upright); Wohin? + Akk.",
+   "pos": "verb",
+   "ex": "Ich stelle die Lampe neben das Sofa.",
+   "ex_en": "I'm putting the lamp next to the sofa.",
+   "forms": "stellt, stellte, hat gestellt"
+  },
+  {
+   "de": "stehen",
+   "en": "to stand, to be (upright); Wo? + Dat.",
+   "pos": "verb",
+   "ex": "Die Lampe steht neben dem Sofa.",
+   "ex_en": "The lamp is next to the sofa.",
+   "forms": "steht, stand, hat gestanden"
+  },
+  {
+   "de": "legen",
+   "en": "to lay, to put (something flat); Wohin? + Akk.",
+   "pos": "verb",
+   "ex": "Ich lege den Teppich vor das Sofa.",
+   "ex_en": "I'm putting the rug in front of the sofa.",
+   "forms": "legt, legte, hat gelegt"
+  },
+  {
+   "de": "liegen",
+   "en": "to lie, to be (lying flat); Wo? + Dat.",
+   "pos": "verb",
+   "ex": "Der Teppich liegt vor dem Sofa.",
+   "ex_en": "The rug is in front of the sofa.",
+   "forms": "liegt, lag, hat gelegen"
+  },
+  {
+   "de": "hängen (Wohin?)",
+   "en": "to hang (something) up; + Akk.",
+   "pos": "verb",
+   "ex": "Wir hängen den Spiegel an die Wand.",
+   "ex_en": "We're hanging the mirror on the wall.",
+   "forms": "hängt, hängte, hat gehängt"
+  },
+  {
+   "de": "hängen (Wo?)",
+   "en": "to hang, to be hanging; + Dat.",
+   "pos": "verb",
+   "ex": "Der Spiegel hängt an der Wand.",
+   "ex_en": "The mirror is hanging on the wall.",
+   "forms": "hängt, hing, hat gehangen"
+  },
+  {
+   "de": "wohin",
+   "en": "where (to)",
+   "pos": "adv",
+   "ex": "Wohin stellen wir das Sofa?",
+   "ex_en": "Where shall we put the sofa?"
+  },
+  {
+   "de": "auf",
+   "en": "on (top of); Wo? + Dat., Wohin? + Akk.",
+   "pos": "prep",
+   "ex": "Das Handy liegt auf dem Tisch.",
+   "ex_en": "The mobile is on the table."
+  },
+  {
+   "de": "an",
+   "en": "on (a vertical surface), at; Wo? + Dat., Wohin? + Akk.",
+   "pos": "prep",
+   "ex": "Das Bild hängt an der Wand.",
+   "ex_en": "The picture is hanging on the wall."
+  },
+  {
+   "de": "neben",
+   "en": "next to, beside; Wo? + Dat., Wohin? + Akk.",
+   "pos": "prep",
+   "ex": "Der Stuhl steht neben dem Fenster.",
+   "ex_en": "The chair is next to the window."
+  },
+  {
+   "de": "zwischen",
+   "en": "between; Wo? + Dat., Wohin? + Akk.",
+   "pos": "prep",
+   "ex": "Der Tisch steht zwischen dem Sofa und dem Regal.",
+   "ex_en": "The table is between the sofa and the shelf."
+  },
+  {
+   "de": "hinter",
+   "en": "behind; Wo? + Dat., Wohin? + Akk.",
+   "pos": "prep",
+   "ex": "Die Katze schläft hinter dem Sofa.",
+   "ex_en": "The cat is sleeping behind the sofa."
+  },
+  {
+   "de": "vor",
+   "en": "in front of; Wo? + Dat., Wohin? + Akk.",
+   "pos": "prep",
+   "ex": "Vor dem Haus steht ein Fahrrad.",
+   "ex_en": "There's a bike in front of the house."
+  },
+  {
+   "de": "über",
+   "en": "above, over; Wo? + Dat., Wohin? + Akk.",
+   "pos": "prep",
+   "ex": "Die Lampe hängt über dem Tisch.",
+   "ex_en": "The lamp hangs above the table."
+  },
+  {
+   "de": "unter",
+   "en": "under, below; Wo? + Dat., Wohin? + Akk.",
+   "pos": "prep",
+   "ex": "Die Schuhe stehen unter dem Bett.",
+   "ex_en": "The shoes are under the bed."
+  },
+  {
+   "de": "hell",
+   "en": "bright, light",
+   "pos": "adj",
+   "ex": "Die Wohnung ist sehr hell.",
+   "ex_en": "The flat is very bright."
+  },
+  {
+   "de": "ruhig",
+   "en": "quiet, calm",
+   "pos": "adj",
+   "ex": "Die Straße ist ruhig.",
+   "ex_en": "The street is quiet."
+  },
+  {
+   "de": "gemütlich",
+   "en": "cosy, comfortable",
+   "pos": "adj",
+   "ex": "Das Wohnzimmer ist klein, aber gemütlich.",
+   "ex_en": "The living room is small but cosy."
+  },
+  {
+   "de": "möbliert",
+   "en": "furnished",
+   "pos": "adj",
+   "ex": "Das Zimmer ist möbliert.",
+   "ex_en": "The room is furnished."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "wechselpraepositionen-wo-wohin",
+   "title": "Wechselpräpositionen: Wo? (Dativ) – Wohin? (Akkusativ)",
+   "explain": "Nine prepositions can take **two cases**: **in, an, auf, über, unter, vor, hinter, neben, zwischen**. They are called *Wechselpräpositionen* (\"two-way prepositions\"). Which case you use depends on the question the sentence answers:\n\n- **Wo?** (*where?*) – a position, nothing moves to a new place → **Dativ**\n- **Wohin?** (*where to?*) – movement towards a destination → **Akkusativ**\n\n| | Wo? (Dativ) | Wohin? (Akkusativ) |\n|---|---|---|\n| der Tisch | auf **dem** Tisch | auf **den** Tisch |\n| die Wand | an **der** Wand | an **die** Wand |\n| das Sofa | neben **dem** Sofa | neben **das** Sofa |\n| die Kartons (Pl.) | zwischen **den** Karton**s** | zwischen **die** Kartons |\n\nThe same pattern works for *ein/kein/mein*: *auf **einem** Stuhl* (Wo?) – *auf **einen** Stuhl* (Wohin?), *in **meiner** Tasche* – *in **meine** Tasche*. In the Dativ plural, the noun adds **-n** if it can: *in den Zimmer**n***, but *in den Kartons*.\n\n**Contractions** (always used in normal speech): *in dem* → **im**, *in das* → **ins**, *an dem* → **am**, *an das* → **ans**.\n\n- Die Kinder spielen **im** Garten. – The children are playing in the garden. (Wo?)\n- Die Kinder laufen **in den** Garten. – The children run into the garden. (Wohin?)\n- Das Foto hängt **an der** Wand. – The photo is on the wall. (Wo?)\n- Ich gehe jetzt **ins** Bett. – I'm going to bed now. (Wohin?)\n- Der Hund liegt **unter dem** Tisch. – The dog is lying under the table. (Wo?)\n\n**Step by step:**\n1. Ask: is something moving to a new place (*Wohin?*) or is it just somewhere (*Wo?*)?\n2. Find the gender of the noun.\n3. Pick the article from the table, and contract *im / ins / am / ans* where you can.\n\n**auf or an?** *auf* is for horizontal surfaces (*auf dem Tisch, auf dem Boden*), *an* for vertical ones and edges (*an der Wand, am Fenster, an der Tür*).\n\n**Pitfall:** movement *inside* one place is still **Wo?**. *Ich laufe **im** Park* means you run around in the park (Dativ); *Ich laufe **in den** Park* means you run into it from outside (Akkusativ). And these nine prepositions are the only ones that switch: *mit, bei, zu, von, aus* are always Dativ.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Die Katze liegt unter ___ Tisch.",
+     "answers": [
+      "dem"
+     ],
+     "en": "The cat is lying under the table."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich lege das Buch auf ___ Tisch.",
+     "answers": [
+      "den"
+     ],
+     "en": "I'm putting the book on the table."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Bild hängt an ___ Wand.",
+     "answers": [
+      "der"
+     ],
+     "en": "The picture is hanging on the wall."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Kinder spielen ___ Garten.",
+     "answers": [
+      "im"
+     ],
+     "en": "The children are playing in the garden.",
+     "hint": "in + article, contracted"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich gehe jetzt ___ Bad.",
+     "answers": [
+      "ins"
+     ],
+     "en": "I'm going into the bathroom now.",
+     "hint": "in + article, contracted"
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Sofa steht zwischen ___ Fenster und ___ Tür.",
+     "answers": [
+      "dem | der"
+     ],
+     "en": "The sofa is between the window and the door."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wo ist mein Handy? – Es liegt ___ Sofa.",
+     "options": [
+      "auf das",
+      "auf dem",
+      "auf den"
+     ],
+     "answer": 1,
+     "explain": "*Wo?* asks for a position → Dativ. *das Sofa* → *auf dem Sofa*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wohin stellst du die Lampe? – ___ Ecke.",
+     "options": [
+      "In die",
+      "In der",
+      "Im"
+     ],
+     "answer": 0,
+     "explain": "*Wohin?* → Akkusativ. *die Ecke* stays *die*: *in die Ecke*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which question asks about movement to a place?",
+     "options": [
+      "Wo ist der Schlüssel?",
+      "Wohin legst du den Schlüssel?",
+      "Wo liegt der Schlüssel?"
+     ],
+     "answer": 1,
+     "explain": "*Wohin?* asks for the destination of a movement; *wo?* asks where something is."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Kinder fahren ___ Hof Fahrrad. (They're riding their bikes around in the courtyard.)",
+     "options": [
+      "in den",
+      "im",
+      "ins"
+     ],
+     "answer": 1,
+     "explain": "They move, but only *inside* the courtyard: they don't go to a new place, so it's *Wo?* → Dativ (*im Hof*)."
+    },
+    {
+     "type": "order",
+     "words": [
+      "Sofa",
+      "Ich",
+      "das",
+      "stelle",
+      ".",
+      "die",
+      "Lampe",
+      "neben"
+     ],
+     "answers": [
+      "Ich stelle die Lampe neben das Sofa.",
+      "Die Lampe stelle ich neben das Sofa.",
+      "Neben das Sofa stelle ich die Lampe."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Flur",
+      ".",
+      "Die",
+      "im",
+      "stehen",
+      "schon",
+      "Kartons"
+     ],
+     "answers": [
+      "Die Kartons stehen schon im Flur.",
+      "Im Flur stehen schon die Kartons.",
+      "Im Flur stehen die Kartons schon."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Answer the question with 'unter / das Bett': Wohin legst du die Tasche?",
+     "answers": [
+      "Ich lege die Tasche unter das Bett.",
+      "Ich lege sie unter das Bett.",
+      "Unter das Bett."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Change from Wohin? to Wo?: Ich gehe in die Küche. → Ich bin …",
+     "answers": [
+      "Ich bin in der Küche."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The cat is sleeping behind the sofa.",
+     "answers": [
+      "Die Katze schläft hinter dem Sofa."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Are the keys on the table?",
+     "answers": [
+      "Liegen die Schlüssel auf dem Tisch?",
+      "Sind die Schlüssel auf dem Tisch?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "positionsverben-stellen-stehen",
+   "title": "stellen/stehen, legen/liegen, hängen",
+   "explain": "English uses *put* and *be* for everything. German is more precise: it says **how** something is placed – standing, lying or hanging – and it has a pair of verbs for each.\n\n| position: **Wo?** + Dativ | placing: **Wohin?** + Akkusativ |\n|---|---|\n| **stehen** – steht, stand, hat gestanden | **stellen** – stellt, stellte, hat gestellt |\n| **liegen** – liegt, lag, hat gelegen | **legen** – legt, legte, hat gelegt |\n| **hängen** – hängt, hing, hat gehangen | **hängen** – hängt, hängte, hat gehängt |\n\nThe **position verbs** (*stehen, liegen, hängen*) have no object: the thing itself is the subject. They are irregular. The **placing verbs** (*stellen, legen, hängen*) need a person who does it and an object in the Akkusativ. They are regular. Notice the pairs: placing creates the position. *Ich **stelle** die Lampe in **die** Ecke.* → *Die Lampe **steht** in **der** Ecke.*\n\n**stehen / stellen**: things that stand upright or on their base: furniture, lamps, bottles, plants, plates in a cupboard, books in a bookcase.\n**liegen / legen**: flat things, or things lying down: a carpet, a phone, keys, a book on the table, a person in bed.\n**hängen**: pictures, mirrors, clothes in the wardrobe, curtains, a lamp on the ceiling.\n\n- **Stell** die Pflanze bitte auf **den** Balkon! – Please put the plant on the balcony!\n- Die Pflanze **steht** auf **dem** Balkon. – The plant is on the balcony.\n- Wohin hast du meinen Schlüssel **gelegt**? – Where have you put my key?\n- Der Schlüssel **liegt** neben **dem** Telefon. – The key is next to the phone.\n- Wir **haben** das Bild an die Wand **gehängt**. Jetzt **hängt** es an der Wand. – We hung the picture on the wall. Now it's hanging on the wall.\n\n**Step by step:**\n1. Is someone moving the thing (placing verb, Akkusativ) or is it just there (position verb, Dativ)?\n2. Will it end up standing, lying or hanging? Pick the verb pair.\n3. Conjugate, and choose the article with the Wechselpräposition rule.\n\n**Pitfalls:** 1. *Ich stelle die Lampe in **der** Ecke* is wrong: *stellen* always goes with Akkusativ. 2. *hängen* is one infinitive with two Perfekt forms: *Ich **habe** das Bild an die Wand **gehängt*** (I hung it) but *Das Bild **hat** lange dort **gehangen*** (it was hanging there). 3. Don't say ~~*Das Buch stellt auf dem Tisch*~~ – a thing can't *stellen* itself.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Die Lampe ___ neben dem Sofa. (stehen / stellen)",
+     "answers": [
+      "steht"
+     ],
+     "en": "The lamp is next to the sofa."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich ___ die Lampe neben das Sofa. (stehen / stellen)",
+     "answers": [
+      "stelle"
+     ],
+     "en": "I'm putting the lamp next to the sofa."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Handy ___ auf dem Tisch. (liegen / legen)",
+     "answers": [
+      "liegt"
+     ],
+     "en": "The mobile is on the table."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ du bitte die Zeitung auf den Tisch? (liegen / legen)",
+     "answers": [
+      "Legst"
+     ],
+     "en": "Will you put the newspaper on the table, please?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe das Bild an die Wand ___. (hängen)",
+     "answers": [
+      "gehängt"
+     ],
+     "en": "I've hung the picture on the wall."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Bild hat lange an der Wand ___. (hängen)",
+     "answers": [
+      "gehangen"
+     ],
+     "en": "The picture hung on the wall for a long time."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Lampe ___ in der Ecke.",
+     "options": [
+      "stellt",
+      "steht",
+      "liegt"
+     ],
+     "answer": 1,
+     "explain": "A lamp stands upright, and *in der Ecke* (Dativ) is a position: *stehen*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Teppich ___ vor dem Sofa.",
+     "options": [
+      "liegt",
+      "legt",
+      "steht"
+     ],
+     "answer": 0,
+     "explain": "A rug lies flat, and *vor dem Sofa* is a position: *liegen*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wohin hast du meine Brille ___?",
+     "options": [
+      "gelegen",
+      "gelegt",
+      "gestellt"
+     ],
+     "answer": 1,
+     "explain": "*Wohin?* + someone placing it flat → *legen*, Perfekt *hat gelegt*. (*gelegen* is the Perfekt of *liegen*.)"
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Ich stelle den Stuhl an dem Fenster.",
+      "Ich stelle den Stuhl ans Fenster.",
+      "Der Stuhl stellt am Fenster."
+     ],
+     "answer": 1,
+     "explain": "*stellen* is a placing verb → Akkusativ: *an das Fenster = ans Fenster*. A chair can't *stellen* itself; it *steht*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Describe the result: Ich lege das Buch auf den Tisch. → Das Buch …",
+     "answers": [
+      "Das Buch liegt auf dem Tisch."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Describe the result: Er stellt die Pflanze auf den Balkon. → Die Pflanze …",
+     "answers": [
+      "Die Pflanze steht auf dem Balkon."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the Perfekt: Wir hängen die Vorhänge vor das Fenster.",
+     "answers": [
+      "Wir haben die Vorhänge vor das Fenster gehängt."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "den",
+      "Wohin",
+      "Schrank",
+      "?",
+      "wir",
+      "stellen"
+     ],
+     "answers": [
+      "Wohin stellen wir den Schrank?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The keys are on the table.",
+     "answers": [
+      "Die Schlüssel liegen auf dem Tisch.",
+      "Die Schlüssel sind auf dem Tisch."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Put the plant on the balcony! (du)",
+     "answers": [
+      "Stell die Pflanze auf den Balkon!",
+      "Stelle die Pflanze auf den Balkon!",
+      "Stell die Pflanze bitte auf den Balkon!"
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Anzeige: *Helle 2-Zimmer-Wohnung, 55 qm, Miete 650 Euro + 120 Euro Nebenkosten, frei ab Mai.* Wie viel kostet die Wohnung im Monat zusammen?",
+     "options": [
+      "650 Euro",
+      "770 Euro",
+      "120 Euro"
+     ],
+     "answer": 1,
+     "explain": "Miete + Nebenkosten: 650 + 120 = 770 Euro. In ads *qm* = Quadratmeter, *Nebenkosten* = extra costs such as heating and water."
+    },
+    {
+     "type": "gap",
+     "prompt": "Anzeige: *Schöne Wohnung, 2. Stock, Balkon.* → Die Wohnung ___ im zweiten Stock.",
+     "answers": [
+      "liegt",
+      "ist"
+     ],
+     "hint": "Wo? a flat lies somewhere"
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Mütze ___ auf dem Schrank, und die Bluse ___ im Schrank.",
+     "answers": [
+      "liegt | hängt"
+     ],
+     "en": "The hat is (lying) on the cupboard, and the blouse is hanging in the cupboard."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Karton steht am Eingang. Ich ___ ihn jetzt neben den Ausgang.",
+     "answers": [
+      "stelle"
+     ],
+     "en": "The box is standing at the entrance. I'm putting it next to the exit now."
+    },
+    {
+     "type": "translate",
+     "prompt": "The stamps are lying on the table.",
+     "answers": [
+      "Die Briefmarken liegen auf dem Tisch.",
+      "Auf dem Tisch liegen die Briefmarken."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Wir treffen uns am Hauptbahnhof. Das Café ist ___ Hauptbahnhof.",
+     "options": [
+      "neben dem",
+      "neben den",
+      "neben der"
+     ],
+     "answer": 0,
+     "explain": "*Wo?* takes the dative, and *der Hauptbahnhof* is masculine: *neben dem*."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Der Umzug",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Malte",
+    "de": "Jana, wohin stellen wir das Sofa?",
+    "en": "Jana, where shall we put the sofa?"
+   },
+   {
+    "who": "Jana",
+    "de": "Ins Wohnzimmer, zwischen das Fenster und die Tür.",
+    "en": "In the living room, between the window and the door."
+   },
+   {
+    "who": "Malte",
+    "de": "Okay. Und der Teppich? Wohin kommt der?",
+    "en": "OK. And the rug? Where does that go?"
+   },
+   {
+    "who": "Jana",
+    "de": "Leg ihn bitte vor das Sofa.",
+    "en": "Please put it in front of the sofa."
+   },
+   {
+    "who": "Malte",
+    "de": "Und wo ist die Lampe? Ich finde sie nicht.",
+    "en": "And where's the lamp? I can't find it."
+   },
+   {
+    "who": "Jana",
+    "de": "Sie steht noch im Flur, neben den Kartons. Deine Gitarre liegt auch da, unter den Jeans und Socken.",
+    "en": "It's still in the hall, next to the boxes. Your guitar is there too, under the jeans and socks."
+   },
+   {
+    "who": "Malte",
+    "de": "Gut, ich stelle sie in die Ecke. Und den Spiegel hänge ich ins Bad, ja?",
+    "en": "Fine, I'll put it in the corner. And I'll hang the mirror in the bathroom, OK?"
+   },
+   {
+    "who": "Jana",
+    "de": "Super! Der Hammer liegt in der Küche auf dem Tisch. Und die Kerze stellst du bitte auf den Schrank.",
+    "en": "Great! The hammer is on the table in the kitchen. And please put the candle on the cupboard."
+   },
+   {
+    "who": "Malte",
+    "de": "Oh, es klingelt!",
+    "en": "Oh, the doorbell's ringing!"
+   },
+   {
+    "who": "Frau Kaya",
+    "de": "Guten Tag! Ich bin Ayşe Kaya, Ihre Nachbarin von oben. Herzlich willkommen im Haus!",
+    "en": "Hello! I'm Ayşe Kaya, your neighbour from upstairs. Welcome to the building!"
+   },
+   {
+    "who": "Jana",
+    "de": "Oh, vielen Dank! Ich bin Jana Schulz. Kommen Sie doch rein!",
+    "en": "Oh, thank you very much! I'm Jana Schulz. Do come in!"
+   },
+   {
+    "who": "Frau Kaya",
+    "de": "Nein, danke, ich habe leider keine Zeit. Aber hier, das ist für Sie: Brot und Salz. Das ist bei uns Tradition.",
+    "en": "No, thanks, I'm afraid I don't have time. But here, this is for you: bread and salt. That's a tradition here."
+   },
+   {
+    "who": "Jana",
+    "de": "Wie nett! Das stelle ich gleich in die Küche.",
+    "en": "How kind! I'll put it in the kitchen right away."
+   },
+   {
+    "who": "Frau Kaya",
+    "de": "Noch eine Info: Die Mülltonnen stehen hinter dem Haus, und Ihr Briefkasten hängt neben der Haustür. Und die Apotheke ist gleich an der Ampel.",
+    "en": "One more thing: the bins are behind the building, and your letterbox is next to the front door. And the chemist's is right by the traffic lights."
+   },
+   {
+    "who": "Jana",
+    "de": "Danke! Und wohin stelle ich mein Fahrrad?",
+    "en": "Thanks! And where do I put my bike?"
+   },
+   {
+    "who": "Frau Kaya",
+    "de": "In den Keller. Die Treppe ist links neben dem Aufzug. Also, viel Spaß in der Wohnung!",
+    "en": "In the basement. The stairs are on the left next to the lift. Well, enjoy the flat!"
+   },
+   {
+    "who": "Malte",
+    "de": "Jana, der Spiegel hängt! Wohin legen wir jetzt die Bücher?",
+    "en": "Jana, the mirror's up! Where shall we lay the books now?"
+   },
+   {
+    "who": "Jana",
+    "de": "Bücher legt man nicht, Malte. Bücher stellt man ins Regal!",
+    "en": "You don't lay books down, Malte. You stand books in the bookcase!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wohin stellen Malte und Jana das Sofa?",
+    "options": [
+     "in den Flur",
+     "ins Wohnzimmer",
+     "in die Küche"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wo liegt der Hammer?",
+    "options": [
+     "im Bad",
+     "auf dem Tisch in der Küche",
+     "neben den Kartons"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wer ist Frau Kaya?",
+    "options": [
+     "die Vermieterin",
+     "die Nachbarin",
+     "Janas Freundin"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was bringt Frau Kaya?",
+    "options": [
+     "Blumen",
+     "Brot und Salz",
+     "einen Spiegel"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wo stehen die Mülltonnen?",
+    "options": [
+     "vor dem Haus",
+     "hinter dem Haus",
+     "im Keller"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Jana stellt ihr Fahrrad in ___ Keller.",
+    "answers": [
+     "den"
+    ]
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "Consonant clusters: pf, kn, ps",
+  "explain": "German pronounces **every consonant** you see, even at the start of a word where English would drop one.\n\n**pf** (*Pflanze, Apfel, Kopf*): close your lips for a **p**, then open them straight into an **f**, with your lower lip touching your top teeth. It is one quick sound, not *p* + vowel + *f*. English speakers usually drop the *p* and say \"Flanze\" or \"Ferd\" for *Pferd* (horse), or they push in a little vowel: \"Puh-flanze\". Practise slowly: *p-f, p-f, pf*, then *Pf-lanze*. At the end of a word it's the same: *Kopf, Topf*.\n\n**kn** (*Knie, Knopf, Kneipe*): English writes *knee, knife, know* but doesn't say the *k*. German does. Say a short **k** and go straight on into the **n**, with no vowel between them: *K-nie*, not \"nee\" and not \"kuh-nie\".\n\n**ps** (*Psychologie, Psst!*): in English *psychology* begins with an *s*. In German you hear both: **p** + **s**, *Ps-ychologie*.\n\nThese clusters often meet other consonants (*Kopfschmerzen, Apfelsaft*), so practise them inside whole phrases too: keep the rhythm going and don't stop between the consonants.",
+  "items": [
+   {
+    "de": "Pflanze",
+    "en": "plant"
+   },
+   {
+    "de": "Apfel",
+    "en": "apple"
+   },
+   {
+    "de": "Kopf",
+    "en": "head"
+   },
+   {
+    "de": "Pferd",
+    "en": "horse"
+   },
+   {
+    "de": "Pfeffer",
+    "en": "pepper"
+   },
+   {
+    "de": "Knie",
+    "en": "knee"
+   },
+   {
+    "de": "Knopf",
+    "en": "button"
+   },
+   {
+    "de": "Kneipe",
+    "en": "pub"
+   },
+   {
+    "de": "Knoblauch",
+    "en": "garlic"
+   },
+   {
+    "de": "Psychologie",
+    "en": "psychology"
+   },
+   {
+    "de": "Psst!",
+    "en": "Shh!"
+   },
+   {
+    "de": "Die Pflanze steht auf dem Balkon.",
+    "en": "The plant is on the balcony."
+   },
+   {
+    "de": "Der Pfeffer steht neben dem Salz.",
+    "en": "The pepper is next to the salt."
+   },
+   {
+    "de": "Der Knopf liegt unter dem Schrank.",
+    "en": "The button is under the cupboard."
+   },
+   {
+    "de": "Ich habe Kopfschmerzen und mein Knie tut weh.",
+    "en": "I have a headache and my knee hurts."
+   }
+  ]
+ },
+ "speak": {
+  "title": "Neu im Haus",
+  "setting_en": "You have just moved into a flat. On the stairs you meet a neighbour for the first time. Introduce yourself and find out how things work in the building.",
+  "role": "Herr Becker, about 65, retired, has lived in the building for 30 years. Friendly, curious and a bit chatty; uses 'Sie'. Speaks simple A2 German: short sentences, present tense and Perfekt, everyday words. If the learner doesn't understand, he repeats more slowly with simpler words. If asked about rent or extra costs, he gives rough figures (Kaltmiete, Nebenkosten).",
+  "goals": [
+   "Introduce yourself to Herr Becker",
+   "Say where in the building you live",
+   "Describe your flat (rooms, balcony, light …)",
+   "Ask where something is in the building (Wo stehen …?)",
+   "Ask where you can put something (Wohin kann ich …?)",
+   "Ask about the rent or the extra costs here (Miete, Nebenkosten)",
+   "Say where you come from or lived before"
+  ],
+  "opener": "Guten Tag! Sind Sie neu hier im Haus? Ich bin Herr Becker. Ich wohne im Erdgeschoss.",
+  "useful": [
+   "Ich heiße … und ich wohne jetzt hier.",
+   "Ich wohne oben, neben Frau …",
+   "Meine Wohnung hat zwei Zimmer und einen Balkon.",
+   "Wo stehen die Mülltonnen?",
+   "Wohin kann ich mein Fahrrad stellen?",
+   "Freut mich!",
+   "Vielen Dank! Bis bald!",
+   "Wie hoch sind hier die Nebenkosten?"
+  ],
+  "lines": [
+   {
+    "de": "Ich heiße Alex und ich wohne jetzt hier.",
+    "en": "My name is Alex and I live here now.",
+    "frame": "Ich heiße … und ich wohne jetzt hier."
+   },
+   {
+    "de": "Ich wohne oben, neben Frau Schmidt.",
+    "en": "I live upstairs, next to Ms Schmidt.",
+    "frame": "Ich wohne oben, neben Frau …"
+   },
+   {
+    "de": "Meine Wohnung hat zwei Zimmer und einen Balkon.",
+    "en": "My flat has two rooms and a balcony.",
+    "frame": "Meine Wohnung hat …"
+   },
+   {
+    "de": "Wo stehen die Mülltonnen?",
+    "en": "Where are the bins?"
+   },
+   {
+    "de": "Wohin kann ich mein Fahrrad stellen?",
+    "en": "Where can I put my bike?",
+    "frame": "Wohin kann ich … stellen?"
+   },
+   {
+    "de": "Freut mich!",
+    "en": "Pleased to meet you."
+   },
+   {
+    "de": "Vielen Dank und bis bald!",
+    "en": "Thanks a lot, and see you soon."
+   },
+   {
+    "de": "Wie hoch sind hier die Nebenkosten?",
+    "en": "How much are the extra costs here?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You have moved into a new flat. Write an e-mail to a friend: describe the flat, say where you have put your furniture, tell them about your neighbours and invite them to visit.",
+  "task_de": "Sie sind umgezogen. Schreiben Sie eine E-Mail an eine Freundin oder einen Freund.",
+  "points": [
+   "Wo ist die Wohnung? Wie ist sie?",
+   "Zimmer und Möbel: Was steht, liegt oder hängt wo?",
+   "Die Nachbarn",
+   "Einladung: Wann kann sie oder er Sie besuchen?"
+  ],
+  "min_words": 50
+ },
+ "real": [
+  {
+   "title": "Auf Wohnungssuche",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/auf-wohnungssuche/l-40584799",
+   "minutes": 20,
+   "task": "Watch the episode, then do the lesson exercises on flat adverts. Note the abbreviations and words for rent, size and extra costs (Kaltmiete, Nebenkosten, qm, Zimmer), and the questions Nico asks about the flat."
+  },
+  {
+   "title": "Der Umzug",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/der-umzug/l-40581904",
+   "minutes": 20,
+   "task": "Watch the move, then do all exercises. For each piece of furniture, write one Wohin? sentence with stellen/legen/hängen + Akkusativ and one Wo? sentence with stehen/liegen/hängen + Dativ."
+  }
+ ]
+}

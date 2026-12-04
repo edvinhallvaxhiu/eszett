@@ -1,0 +1,1208 @@
+{
+ "id": "b1-06",
+ "level": "B1",
+ "title": "Medien und Internet",
+ "title_en": "Media and the internet",
+ "can_do": [
+  "Talk about how you use social media, the news and the internet",
+  "Discuss the advantages and disadvantages of digital life",
+  "Link ideas with sowohl … als auch, weder … noch, entweder … oder and nicht nur … sondern auch",
+  "Accept a point and contrast it with zwar … aber",
+  "Follow a family discussion about rules for screen time",
+  "Write a short opinion post about social media"
+ ],
+ "words": [
+  {
+   "de": "das Medium",
+   "en": "medium; (pl.) the media",
+   "pos": "noun",
+   "ex": "Das Radio ist ein altes Medium, aber es ist immer noch beliebt.",
+   "ex_en": "Radio is an old medium, but it's still popular.",
+   "plural": "die Medien"
+  },
+  {
+   "de": "die sozialen Medien (Pl.)",
+   "en": "social media",
+   "pos": "phrase",
+   "ex": "Viele Jugendliche informieren sich nur über die sozialen Medien.",
+   "ex_en": "Many young people only get their information from social media."
+  },
+  {
+   "de": "das Netzwerk",
+   "en": "network",
+   "pos": "noun",
+   "ex": "Auf welchen sozialen Netzwerken bist du aktiv?",
+   "ex_en": "Which social networks are you active on?",
+   "plural": "die Netzwerke"
+  },
+  {
+   "de": "der Beitrag",
+   "en": "post; contribution; article",
+   "pos": "noun",
+   "ex": "Ihr Beitrag über die Reise hat viele Kommentare bekommen.",
+   "ex_en": "Her post about the trip got a lot of comments.",
+   "plural": "die Beiträge"
+  },
+  {
+   "de": "posten",
+   "en": "to post (online)",
+   "pos": "verb",
+   "ex": "Er postet jeden Tag ein Foto von seinem Essen.",
+   "ex_en": "He posts a photo of his food every day.",
+   "forms": "postet, postete, hat gepostet"
+  },
+  {
+   "de": "teilen",
+   "en": "to share",
+   "pos": "verb",
+   "ex": "Kannst du den Link in der Gruppe teilen?",
+   "ex_en": "Can you share the link in the group?",
+   "forms": "teilt, teilte, hat geteilt"
+  },
+  {
+   "de": "der Kommentar",
+   "en": "comment",
+   "pos": "noun",
+   "ex": "Ich lese die Kommentare unter den Artikeln nicht mehr.",
+   "ex_en": "I don't read the comments under the articles any more.",
+   "plural": "die Kommentare"
+  },
+  {
+   "de": "kommentieren",
+   "en": "to comment (on)",
+   "pos": "verb",
+   "ex": "Meine Tante kommentiert jedes Foto, das ich poste.",
+   "ex_en": "My aunt comments on every photo I post.",
+   "forms": "kommentiert, kommentierte, hat kommentiert"
+  },
+  {
+   "de": "der Follower",
+   "en": "follower",
+   "pos": "noun",
+   "ex": "Die Influencerin hat über eine Million Follower.",
+   "ex_en": "The influencer has over a million followers.",
+   "plural": "die Follower"
+  },
+  {
+   "de": "die Influencerin",
+   "en": "influencer (female)",
+   "pos": "noun",
+   "ex": "Viele Influencerinnen werben für Kosmetik.",
+   "ex_en": "Many influencers advertise cosmetics.",
+   "plural": "die Influencerinnen"
+  },
+  {
+   "de": "die Nachrichten (Pl.)",
+   "en": "the news",
+   "pos": "noun",
+   "ex": "Ich höre morgens im Auto die Nachrichten.",
+   "ex_en": "I listen to the news in the car in the mornings.",
+   "plural": "–"
+  },
+  {
+   "de": "die Schlagzeile",
+   "en": "headline",
+   "pos": "noun",
+   "ex": "Viele Leute lesen nur die Schlagzeilen.",
+   "ex_en": "Many people only read the headlines.",
+   "plural": "die Schlagzeilen"
+  },
+  {
+   "de": "die Zeitschrift",
+   "en": "magazine",
+   "pos": "noun",
+   "ex": "Im Wartezimmer liegen alte Zeitschriften.",
+   "ex_en": "There are old magazines in the waiting room.",
+   "plural": "die Zeitschriften"
+  },
+  {
+   "de": "die Sendung",
+   "en": "programme, broadcast",
+   "pos": "noun",
+   "ex": "Die Sendung läuft jeden Sonntag um 20 Uhr.",
+   "ex_en": "The programme is on every Sunday at 8 pm.",
+   "plural": "die Sendungen"
+  },
+  {
+   "de": "der Sender",
+   "en": "(TV/radio) channel, station",
+   "pos": "noun",
+   "ex": "Auf welchem Sender kommt das Spiel?",
+   "ex_en": "Which channel is the match on?",
+   "plural": "die Sender"
+  },
+  {
+   "de": "der Podcast",
+   "en": "podcast",
+   "pos": "noun",
+   "ex": "Auf dem Weg zur Arbeit höre ich gern Podcasts.",
+   "ex_en": "I like listening to podcasts on my way to work.",
+   "plural": "die Podcasts"
+  },
+  {
+   "de": "streamen",
+   "en": "to stream",
+   "pos": "verb",
+   "ex": "Wir streamen fast alle Filme, ins Kino gehen wir selten.",
+   "ex_en": "We stream almost all films; we rarely go to the cinema.",
+   "forms": "streamt, streamte, hat gestreamt"
+  },
+  {
+   "de": "der Streamingdienst",
+   "en": "streaming service",
+   "pos": "noun",
+   "ex": "Wie viele Streamingdienste hast du abonniert?",
+   "ex_en": "How many streaming services have you subscribed to?",
+   "plural": "die Streamingdienste"
+  },
+  {
+   "de": "herunterladen",
+   "en": "to download; separable",
+   "pos": "verb",
+   "ex": "Du musst zuerst die App herunterladen.",
+   "ex_en": "You have to download the app first.",
+   "forms": "lädt herunter, lud herunter, hat heruntergeladen"
+  },
+  {
+   "de": "hochladen",
+   "en": "to upload; separable",
+   "pos": "verb",
+   "ex": "Ich lade die Fotos heute Abend hoch.",
+   "ex_en": "I'll upload the photos this evening.",
+   "forms": "lädt hoch, lud hoch, hat hochgeladen"
+  },
+  {
+   "de": "die App",
+   "en": "app",
+   "pos": "noun",
+   "ex": "Mit dieser App kann man Bustickets kaufen.",
+   "ex_en": "You can buy bus tickets with this app.",
+   "plural": "die Apps"
+  },
+  {
+   "de": "das Passwort",
+   "en": "password",
+   "pos": "noun",
+   "ex": "Benutze nie für alle Konten dasselbe Passwort!",
+   "ex_en": "Never use the same password for all accounts!",
+   "plural": "die Passwörter"
+  },
+  {
+   "de": "die Daten (Pl.)",
+   "en": "data",
+   "pos": "noun",
+   "ex": "Viele Apps sammeln unsere Daten.",
+   "ex_en": "Many apps collect our data.",
+   "plural": "–"
+  },
+  {
+   "de": "der Datenschutz",
+   "en": "data protection, privacy",
+   "pos": "noun",
+   "ex": "Beim Datenschutz ist Deutschland sehr streng.",
+   "ex_en": "Germany is very strict about data protection.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Privatsphäre",
+   "en": "privacy",
+   "pos": "noun",
+   "ex": "Kinder haben auch ein Recht auf Privatsphäre.",
+   "ex_en": "Children have a right to privacy too.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Falschmeldung",
+   "en": "false report, fake news",
+   "pos": "noun",
+   "ex": "Diese Falschmeldung wurde tausendmal geteilt.",
+   "ex_en": "This false report was shared a thousand times.",
+   "plural": "die Falschmeldungen"
+  },
+  {
+   "de": "die Quelle",
+   "en": "source",
+   "pos": "noun",
+   "ex": "Bevor ich etwas teile, prüfe ich die Quelle.",
+   "ex_en": "Before I share something, I check the source.",
+   "plural": "die Quellen"
+  },
+  {
+   "de": "seriös",
+   "en": "reputable, serious, trustworthy",
+   "pos": "adj",
+   "ex": "Ist diese Webseite seriös?",
+   "ex_en": "Is this website trustworthy?"
+  },
+  {
+   "de": "sich informieren über + Akk.",
+   "en": "to find out about, to inform oneself",
+   "pos": "verb",
+   "ex": "Ich informiere mich im Internet über das Wetter.",
+   "ex_en": "I check the weather online.",
+   "forms": "informiert sich, informierte sich, hat sich informiert"
+  },
+  {
+   "de": "die Suchmaschine",
+   "en": "search engine",
+   "pos": "noun",
+   "ex": "Welche Suchmaschine benutzt du?",
+   "ex_en": "Which search engine do you use?",
+   "plural": "die Suchmaschinen"
+  },
+  {
+   "de": "googeln",
+   "en": "to google",
+   "pos": "verb",
+   "ex": "Das Wort kenne ich nicht, ich google es schnell.",
+   "ex_en": "I don't know that word, I'll quickly google it.",
+   "forms": "googelt, googelte, hat gegoogelt"
+  },
+  {
+   "de": "der Algorithmus",
+   "en": "algorithm",
+   "pos": "noun",
+   "ex": "Der Algorithmus zeigt mir nur Videos, die mir gefallen.",
+   "ex_en": "The algorithm only shows me videos I like.",
+   "plural": "die Algorithmen"
+  },
+  {
+   "de": "die Bildschirmzeit",
+   "en": "screen time",
+   "pos": "noun",
+   "ex": "Meine Bildschirmzeit lag letzte Woche bei fünf Stunden pro Tag.",
+   "ex_en": "My screen time last week was five hours a day.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Bildschirm",
+   "en": "screen",
+   "pos": "noun",
+   "ex": "Abends sollte man nicht zu lange auf den Bildschirm schauen.",
+   "ex_en": "In the evening you shouldn't look at a screen for too long.",
+   "plural": "die Bildschirme"
+  },
+  {
+   "de": "süchtig nach + Dat.",
+   "en": "addicted to",
+   "pos": "adj",
+   "ex": "Manche Jugendliche sind süchtig nach ihrem Handy.",
+   "ex_en": "Some young people are addicted to their phones."
+  },
+  {
+   "de": "der Nutzer",
+   "en": "user (f: die Nutzerin)",
+   "pos": "noun",
+   "ex": "Die App hat mehr als zehn Millionen Nutzer.",
+   "ex_en": "The app has more than ten million users.",
+   "plural": "die Nutzer"
+  },
+  {
+   "de": "ständig",
+   "en": "constantly, all the time",
+   "pos": "adv",
+   "ex": "Er schaut ständig auf sein Handy.",
+   "ex_en": "He's constantly looking at his phone."
+  },
+  {
+   "de": "erreichbar",
+   "en": "reachable, available",
+   "pos": "adj",
+   "ex": "Im Urlaub bin ich nicht erreichbar.",
+   "ex_en": "I'm not reachable on holiday."
+  },
+  {
+   "de": "die Benachrichtigung",
+   "en": "notification",
+   "pos": "noun",
+   "ex": "Ich habe alle Benachrichtigungen ausgeschaltet.",
+   "ex_en": "I've turned off all notifications.",
+   "plural": "die Benachrichtigungen"
+  },
+  {
+   "de": "der Akku",
+   "en": "(rechargeable) battery",
+   "pos": "noun",
+   "ex": "Mein Akku ist fast leer.",
+   "ex_en": "My battery is almost dead.",
+   "plural": "die Akkus"
+  },
+  {
+   "de": "aufladen",
+   "en": "to charge; separable",
+   "pos": "verb",
+   "ex": "Kann ich hier mein Handy aufladen?",
+   "ex_en": "Can I charge my phone here?",
+   "forms": "lädt auf, lud auf, hat aufgeladen"
+  },
+  {
+   "de": "das WLAN",
+   "en": "Wi-Fi",
+   "pos": "noun",
+   "ex": "Wie ist das WLAN-Passwort?",
+   "ex_en": "What's the Wi-Fi password?",
+   "plural": "die WLANs"
+  },
+  {
+   "de": "löschen",
+   "en": "to delete",
+   "pos": "verb",
+   "ex": "Ich habe das peinliche Foto sofort gelöscht.",
+   "ex_en": "I deleted the embarrassing photo immediately.",
+   "forms": "löscht, löschte, hat gelöscht"
+  },
+  {
+   "de": "blockieren",
+   "en": "to block",
+   "pos": "verb",
+   "ex": "Wenn mich jemand beleidigt, blockiere ich ihn.",
+   "ex_en": "If someone insults me, I block them.",
+   "forms": "blockiert, blockierte, hat blockiert"
+  },
+  {
+   "de": "beleidigen",
+   "en": "to insult",
+   "pos": "verb",
+   "ex": "In den Kommentaren wurde die Politikerin beleidigt.",
+   "ex_en": "The politician was insulted in the comments.",
+   "forms": "beleidigt, beleidigte, hat beleidigt"
+  },
+  {
+   "de": "melden",
+   "en": "to report",
+   "pos": "verb",
+   "ex": "Ich habe den Hasskommentar gemeldet.",
+   "ex_en": "I reported the hate comment.",
+   "forms": "meldet, meldete, hat gemeldet"
+  },
+  {
+   "de": "der Hasskommentar",
+   "en": "hate comment",
+   "pos": "noun",
+   "ex": "Gegen Hasskommentare kann man sich wehren.",
+   "ex_en": "You can defend yourself against hate comments.",
+   "plural": "die Hasskommentare"
+  },
+  {
+   "de": "seine Meinung äußern",
+   "en": "to express one's opinion",
+   "pos": "phrase",
+   "ex": "Im Internet kann jeder seine Meinung äußern.",
+   "ex_en": "On the internet anyone can express their opinion."
+  },
+  {
+   "de": "digital",
+   "en": "digital",
+   "pos": "adj",
+   "ex": "Unsere Schule arbeitet inzwischen fast nur noch digital.",
+   "ex_en": "Our school now works almost entirely digitally."
+  },
+  {
+   "de": "der Influencer",
+   "en": "influencer (f: die Influencerin)",
+   "pos": "noun",
+   "ex": "Viele Influencer machen Werbung für Kleidung.",
+   "ex_en": "Many influencers advertise clothes.",
+   "plural": "die Influencer"
+  },
+  {
+   "de": "die Hassrede",
+   "en": "hate speech",
+   "pos": "noun",
+   "ex": "Gegen Hassrede im Netz muss man etwas tun.",
+   "ex_en": "Something has to be done about hate speech online.",
+   "plural": "die Hassreden"
+  },
+  {
+   "de": "sowohl … als auch",
+   "en": "both … and",
+   "pos": "conj",
+   "ex": "Ich nutze sowohl Instagram als auch TikTok.",
+   "ex_en": "I use both Instagram and TikTok."
+  },
+  {
+   "de": "weder … noch",
+   "en": "neither … nor",
+   "pos": "conj",
+   "ex": "Mein Opa hat weder ein Handy noch einen Computer.",
+   "ex_en": "My grandpa has neither a mobile nor a computer."
+  },
+  {
+   "de": "entweder … oder",
+   "en": "either … or",
+   "pos": "conj",
+   "ex": "Entweder rufst du mich an, oder du schreibst mir.",
+   "ex_en": "Either you call me or you write to me."
+  },
+  {
+   "de": "nicht nur … sondern auch",
+   "en": "not only … but also",
+   "pos": "conj",
+   "ex": "Das Video war nicht nur lustig, sondern auch informativ.",
+   "ex_en": "The video was not only funny but also informative."
+  },
+  {
+   "de": "zwar … aber",
+   "en": "admittedly … but; it's true that … but",
+   "pos": "conj",
+   "ex": "Das Handy ist zwar teuer, aber sehr gut.",
+   "ex_en": "The phone is expensive, it's true, but very good."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "zweiteilige-konnektoren",
+   "title": "Zweiteilige Konnektoren: sowohl … als auch, weder … noch, entweder … oder, nicht nur … sondern auch",
+   "explain": "Two-part connectors (*zweiteilige Konnektoren*) link two words, phrases or clauses and say **how** they relate: both, neither, one of the two, or more than expected.\n\n| connector | meaning | example |\n|---|---|---|\n| **sowohl … als auch** | both … and | Ich lese **sowohl** Zeitung **als auch** Blogs. |\n| **weder … noch** | neither … nor | Er hat **weder** Zeit **noch** Lust. |\n| **entweder … oder** | either … or | **Entweder** wir streamen einen Film, **oder** wir gehen aus. |\n| **nicht nur … sondern auch** | not only … but also | Der Podcast ist **nicht nur** spannend, **sondern auch** lehrreich. |\n\n**Linking words or phrases** is the easiest use: put the first part directly before the first element and the second part before the second:\n- Ich nutze **sowohl** WhatsApp **als auch** Signal. — I use both WhatsApp and Signal.\n- Mein Opa hat **weder** ein Handy **noch** einen Computer. — My grandpa has neither a mobile nor a computer.\n\n**Linking whole clauses** – watch the word order:\n- **entweder** can stand at position 0 (normal order) or position 1 (verb follows): ***Entweder du kommst** mit, oder …* / ***Entweder kommst du** mit, oder …*. *oder* is at position 0: *…, **oder du bleibst** zu Hause.*\n- **nicht nur** stands in the middle of clause 1; **sondern** is at position 0 in clause 2, and **auch** in the middle: *Sie liest **nicht nur** Zeitung, **sondern** hört **auch** Podcasts.*\n- **weder … noch** with clauses: *Er ruft **weder** an, **noch** schreibt er.* (verb comes right after *noch*)\n\nMore examples:\n- **Sowohl** meine Schwester **als auch** mein Bruder **sind** Influencer. — Both my sister and my brother are influencers. (plural verb!)\n- **Entweder** du löschst das Foto, **oder** ich melde es. — Either you delete the photo or I'll report it.\n\n**Step by step.**\n1. Find the two things you want to connect: *WhatsApp / Signal*.\n2. Decide the relation: both → *sowohl … als auch*.\n3. Put the first part before the first thing and the second part before the second: *Ich nutze **sowohl** WhatsApp **als auch** Signal.*\n4. Comma: always before *sondern*; not before *als auch* or *noch* when only words are linked; before *oder* between two full clauses it's optional.\n\n**Pitfalls for English speakers:**\n- **weder … noch** is already negative. Don't add *nicht* or *kein*: *~~Ich habe weder keinen Fernseher noch kein Radio~~* → *Ich habe **weder einen** Fernseher **noch ein** Radio.*\n- *sowohl … als auch* with two subjects takes a **plural** verb: *Sowohl Tim als auch Ana **sind** online.*\n- After *nicht nur* it's **sondern**, not *aber*: *nicht nur …, ~~aber~~ **sondern** auch …*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich lese die Nachrichten sowohl in der Zeitung ___ ___ im Internet.",
+     "answers": [
+      "als | auch"
+     ],
+     "en": "I read the news both in the paper and online."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er hat ___ Instagram noch TikTok.",
+     "answers": [
+      "weder"
+     ],
+     "en": "He has neither Instagram nor TikTok."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ wir schauen einen Film, oder wir gehen spazieren.",
+     "answers": [
+      "Entweder"
+     ],
+     "en": "Either we watch a film or we go for a walk."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Video war nicht nur lustig, ___ auch informativ.",
+     "answers": [
+      "sondern"
+     ],
+     "en": "The video was not only funny but also informative."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe weder Zeit ___ Lust, den Artikel zu lesen.",
+     "answers": [
+      "noch"
+     ],
+     "en": "I have neither the time nor the inclination to read the article."
+    },
+    {
+     "type": "choice",
+     "prompt": "Mein Opa hat weder ein Smartphone ___ einen Computer.",
+     "options": [
+      "noch",
+      "oder",
+      "und"
+     ],
+     "answer": 0,
+     "explain": "*weder* is always followed by **noch**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Sowohl meine Schwester als auch mein Bruder ___ Influencer.",
+     "options": [
+      "ist",
+      "sind",
+      "seid"
+     ],
+     "answer": 1,
+     "explain": "Two subjects joined with *sowohl … als auch* = plural verb: **sind**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Ich habe weder einen Fernseher noch ein Radio.",
+      "Ich habe weder keinen Fernseher noch kein Radio.",
+      "Ich habe nicht weder einen Fernseher noch ein Radio."
+     ],
+     "answer": 0,
+     "explain": "*weder … noch* is already negative – no extra *kein* or *nicht*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Entweder du löschst das Foto, ___ ich melde es.",
+     "options": [
+      "oder",
+      "aber",
+      "noch"
+     ],
+     "answer": 0,
+     "explain": "*entweder* goes with **oder**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Podcast ist nicht nur spannend, ___ lehrreich.",
+     "options": [
+      "sondern auch",
+      "aber auch",
+      "als auch"
+     ],
+     "answer": 0,
+     "explain": "*nicht nur* is completed by **sondern auch**."
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit sowohl … als auch: Ich nutze WhatsApp. Ich nutze auch Signal.",
+     "answers": [
+      "Ich nutze sowohl WhatsApp als auch Signal.",
+      "Ich benutze sowohl WhatsApp als auch Signal."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit weder … noch: Sie hat keinen Fernseher. Sie hat auch kein Radio.",
+     "answers": [
+      "Sie hat weder einen Fernseher noch ein Radio."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit entweder … oder: Du machst jetzt das Handy aus. Oder du gehst in dein Zimmer.",
+     "answers": [
+      "Entweder du machst jetzt das Handy aus, oder du gehst in dein Zimmer.",
+      "Entweder machst du jetzt das Handy aus, oder du gehst in dein Zimmer.",
+      "Entweder du machst jetzt das Handy aus oder du gehst in dein Zimmer.",
+      "Entweder machst du jetzt das Handy aus oder du gehst in dein Zimmer."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Ich",
+      "Zeit",
+      "Lust",
+      "weder",
+      ".",
+      "noch",
+      "habe"
+     ],
+     "answers": [
+      "Ich habe weder Zeit noch Lust.",
+      "Ich habe weder Lust noch Zeit."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Zeitung",
+      "auch",
+      "Podcasts",
+      "liest",
+      "hört",
+      ",",
+      "sondern",
+      "Sie",
+      "nicht",
+      "nur",
+      "."
+     ],
+     "answers": [
+      "Sie liest nicht nur Zeitung, sondern hört auch Podcasts.",
+      "Sie hört nicht nur Podcasts, sondern liest auch Zeitung."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Either we stream a film or we watch TV.",
+     "answers": [
+      "Entweder streamen wir einen Film, oder wir sehen fern.",
+      "Entweder wir streamen einen Film, oder wir sehen fern.",
+      "Entweder streamen wir einen Film oder wir sehen fern.",
+      "Entweder wir streamen einen Film oder wir sehen fern.",
+      "Entweder streamen wir einen Film, oder wir schauen fern.",
+      "Entweder wir streamen einen Film, oder wir schauen fern.",
+      "Entweder streamen wir einen Film oder wir schauen fern.",
+      "Entweder wir streamen einen Film oder wir schauen fern."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich esse ___ Fleisch ___ Fisch, denn ich bin vegetarisch.",
+     "answers": [
+      "weder | noch"
+     ],
+     "en": "I eat neither meat nor fish because I'm vegetarian."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with nicht nur … sondern auch: Der Arzt hat mir eine Salbe verschrieben. Er hat mir Vitamine verschrieben.",
+     "answers": [
+      "Der Arzt hat mir nicht nur eine Salbe, sondern auch Vitamine verschrieben."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ hilft die Behandlung, ___ ich muss operiert werden.",
+     "answers": [
+      "Entweder | oder"
+     ],
+     "en": "Either the treatment helps or I'll have to have an operation."
+    },
+    {
+     "type": "gap",
+     "prompt": "Zu jeder Mahlzeit trinkt er ___ Wasser ___ Tee.",
+     "answers": [
+      "sowohl | als auch"
+     ],
+     "en": "With every meal he drinks both water and tea."
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Ich nutze weder Facebook noch nicht Instagram.",
+     "answers": [
+      "Ich nutze weder Facebook noch Instagram."
+     ],
+     "explain": "*weder … noch* is already negative (*neither … nor*), so don't add *nicht* or *kein*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mein Bruder ist sowohl auf Instagram ___ auf TikTok aktiv. Er schaut nicht nur abends auf sein Handy, ___ auch in der Schule. Zeitung liest er nie: Er hat dafür ___ Zeit noch Lust. Jetzt gibt es eine Regel zu Hause: ___ legt er das Handy beim Essen weg, oder er bekommt kein neues.",
+     "answers": [
+      "als auch | sondern | weder | Entweder"
+     ],
+     "en": "My brother is active on both Instagram and TikTok. He looks at his phone not only in the evenings but also at school. He never reads a newspaper: he has neither the time nor the desire. Now there's a rule at home: either he puts his phone away during meals, or he won't get a new one."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences comparing the media you and your family use.",
+     "criteria": "Must use at least two different two-part connectors (sowohl … als auch, weder … noch, entweder … oder, nicht nur … sondern auch) with both parts present and correct word order. No nicht or kein with weder … noch.",
+     "model": "Ich lese Nachrichten sowohl auf dem Handy als auch in der Zeitung. Meine Eltern nutzen weder Instagram noch TikTok. Soziale Medien sind nicht nur praktisch, sondern auch gefährlich, weil es dort viele Falschmeldungen gibt."
+    }
+   ]
+  },
+  {
+   "id": "konnektor-zwar-aber",
+   "title": "zwar … aber",
+   "explain": "**zwar … aber** is how you **admit** one point and then **contrast** it with another: *Yes, X is true – but Y.* It's perfect for discussing pros and cons, e.g. of social media.\n\n- Das Internet ist **zwar** praktisch, **aber** es gibt viele Falschmeldungen. — The internet is practical, it's true, but there's a lot of fake news.\n\n**Word order.**\n\n| clause 1 (the point you admit) | clause 2 (the contrast) |\n|---|---|\n| Das Handy ist **zwar** teuer, | **aber** es hat eine tolle Kamera. |\n| **Zwar** ist das Handy teuer, | **aber** es hat eine tolle Kamera. |\n| Ich bin **zwar** oft online, | poste **aber** selten etwas. |\n\n- **zwar** usually stands in the middle of clause 1, after the verb (and after a pronoun subject): *Ich habe **zwar** viele Follower, …* It can also go to position 1; then the verb follows: ***Zwar habe** ich viele Follower, …*\n- **aber** is at position 0 in clause 2 (normal order: *aber **es hat***) or in the middle (*es hat **aber** …*). If clause 2 has the same subject, you can leave it out: *Ich bin zwar oft online, **aber** poste selten etwas.*\n- There is always a comma between the two parts.\n\nExamples:\n- Ich habe **zwar** ein Smartphone, **aber** ich benutze es selten. — I do have a smartphone, but I rarely use it.\n- **Zwar** sind soziale Medien praktisch, **aber** sie kosten viel Zeit. — Social media are practical, admittedly, but they take up a lot of time.\n- Die App ist **zwar** kostenlos, **aber** sie sammelt viele Daten. — The app is free, but it collects a lot of data.\n- Die Sendung ist **zwar** kurz, **aber** informativ. — The programme is short but informative.\n\n**Step by step.**\n1. Write the point you agree with: *Streamingdienste sind bequem.*\n2. Put *zwar* after the verb: *Streamingdienste sind **zwar** bequem,*\n3. Add *aber* + the contrast: *… **aber** sie kosten jeden Monat Geld.*\n\n**Why use it?** Plain *aber* simply contrasts. *zwar … aber* signals early that a \"but\" is coming and that you accept the first point – it makes your argument sound balanced and is very useful in discussions and in the Goethe exam.\n\n**Pitfalls for English speakers:**\n- Don't put *zwar* before the verb in the middle of a sentence: *~~Ich zwar habe~~* → *Ich **habe zwar** …*\n- *zwar* never works alone; the second part must contain **aber** (or *doch*).\n- After *aber* at position 0, use normal word order (subject – verb): *aber **es gibt***, not *~~aber gibt es~~*.\n\n**Other ways to say \"but\": allerdings, jedoch, dagegen**\n\n| word | type | example |\n|---|---|---|\n| **allerdings** (however) | adverb: position 1, so the verb follows, or in the middle | Das Handy ist schnell. **Allerdings ist** es teuer. / Es ist **allerdings** teuer. |\n| **jedoch** (however) | the same, but more typical of written German | Das Angebot ist gut, **jedoch fehlt** mir die Zeit. |\n| **dagegen** (by contrast) | compares two people or things; usually in the middle | Ich lese Zeitung. Mein Sohn **dagegen** hört Podcasts. |\n\n- Das Video ist lustig. **Allerdings ist** es sehr lang. — *The video is funny. However, it's very long.*\n- *aber* doesn't move the verb, but *allerdings* and *jedoch* in position 1 do: ~~Allerdings es ist teuer~~ → ***Allerdings ist** es teuer.*\n- Don't confuse this *dagegen* with *Ich bin **dagegen*** (I'm against it), which you'll meet in b1-14.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Das Handy ist ___ teuer, aber es hat eine sehr gute Kamera.",
+     "answers": [
+      "zwar"
+     ],
+     "en": "The phone is expensive, but it has a very good camera."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe zwar viele Follower, ___ nur wenige echte Freunde.",
+     "answers": [
+      "aber"
+     ],
+     "en": "I have a lot of followers, but only a few real friends."
+    },
+    {
+     "type": "gap",
+     "prompt": "Zwar ___ ich jeden Tag die Nachrichten, aber ich glaube nicht alles. (lesen)",
+     "answers": [
+      "lese"
+     ],
+     "en": "I do read the news every day, but I don't believe everything."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die App ist zwar kostenlos, aber sie ___ viele Daten. (sammeln)",
+     "answers": [
+      "sammelt"
+     ],
+     "en": "The app is free, but it collects a lot of data."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Ich habe zwar wenig Zeit, aber ich lese gern.",
+      "Ich zwar habe wenig Zeit, aber ich lese gern.",
+      "Zwar ich habe wenig Zeit, aber ich lese gern."
+     ],
+     "answer": 0,
+     "explain": "*zwar* goes after the verb in the middle, or in position 1 followed directly by the verb (*Zwar habe ich …*)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Zwar ___ soziale Medien praktisch, aber sie kosten viel Zeit.",
+     "options": [
+      "sind",
+      "es sind",
+      "sie sind"
+     ],
+     "answer": 0,
+     "explain": "*Zwar* in position 1 → the verb comes next: *Zwar **sind** soziale Medien praktisch*."
+    },
+    {
+     "type": "choice",
+     "prompt": "„Der Artikel ist zwar lang, aber interessant.“ means:",
+     "options": [
+      "The article is long, but (still) interesting.",
+      "The article is long and therefore interesting.",
+      "The article is neither long nor interesting."
+     ],
+     "answer": 0,
+     "explain": "*zwar … aber* admits a point (*long*) and contrasts it (*interesting*)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich bin zwar oft online, ___",
+     "options": [
+      "aber ich poste selten etwas.",
+      "aber poste ich selten etwas.",
+      "sondern ich poste selten etwas."
+     ],
+     "answer": 0,
+     "explain": "*aber* at position 0 → normal word order: *aber **ich poste***. *sondern* only follows a negation."
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit zwar … aber: Das Internet ist praktisch. Es gibt viele Falschmeldungen.",
+     "answers": [
+      "Das Internet ist zwar praktisch, aber es gibt viele Falschmeldungen.",
+      "Zwar ist das Internet praktisch, aber es gibt viele Falschmeldungen.",
+      "Das Internet ist zwar praktisch, es gibt aber viele Falschmeldungen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit zwar … aber: Ich bin oft online. Ich poste selten etwas.",
+     "answers": [
+      "Ich bin zwar oft online, aber ich poste selten etwas.",
+      "Ich bin zwar oft online, aber poste selten etwas.",
+      "Zwar bin ich oft online, aber ich poste selten etwas.",
+      "Ich bin zwar oft online, poste aber selten etwas."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit zwar … aber: Streamingdienste sind bequem. Sie kosten jeden Monat Geld.",
+     "answers": [
+      "Streamingdienste sind zwar bequem, aber sie kosten jeden Monat Geld.",
+      "Zwar sind Streamingdienste bequem, aber sie kosten jeden Monat Geld.",
+      "Streamingdienste sind zwar bequem, kosten aber jeden Monat Geld.",
+      "Streamingdienste sind zwar bequem, aber kosten jeden Monat Geld."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Die",
+      "kostenlos",
+      ",",
+      "ist",
+      "viele",
+      "zwar",
+      "sie",
+      "sammelt",
+      "App",
+      "Daten",
+      ".",
+      "aber"
+     ],
+     "answers": [
+      "Die App ist zwar kostenlos, aber sie sammelt viele Daten.",
+      "Die App ist zwar kostenlos, sie sammelt aber viele Daten.",
+      "Zwar ist die App kostenlos, aber sie sammelt viele Daten."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      ",",
+      "Ich",
+      "aber",
+      "zwar",
+      "lese",
+      "Handy",
+      ".",
+      "auf",
+      "Nachrichten",
+      "gern",
+      "nicht",
+      "dem"
+     ],
+     "answers": [
+      "Ich lese zwar gern Nachrichten, aber nicht auf dem Handy.",
+      "Ich lese Nachrichten zwar gern, aber nicht auf dem Handy.",
+      "Zwar lese ich gern Nachrichten, aber nicht auf dem Handy."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I do have a smartphone, but I rarely use it.",
+     "answers": [
+      "Ich habe zwar ein Smartphone, aber ich benutze es selten.",
+      "Ich habe zwar ein Smartphone, aber ich nutze es selten.",
+      "Zwar habe ich ein Smartphone, aber ich benutze es selten.",
+      "Zwar habe ich ein Smartphone, aber ich nutze es selten.",
+      "Ich habe zwar ein Smartphone, benutze es aber selten.",
+      "Ich habe zwar ein Smartphone, nutze es aber selten.",
+      "Ich habe zwar ein Handy, aber ich benutze es selten."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The programme is short, but informative. (with zwar … aber)",
+     "answers": [
+      "Die Sendung ist zwar kurz, aber informativ.",
+      "Zwar ist die Sendung kurz, aber sie ist informativ.",
+      "Die Sendung ist zwar kurz, aber sie ist informativ.",
+      "Zwar ist die Sendung kurz, aber informativ."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Social media are practical, but they cost a lot of time. (with zwar … aber)",
+     "answers": [
+      "Soziale Medien sind zwar praktisch, aber sie kosten viel Zeit.",
+      "Zwar sind soziale Medien praktisch, aber sie kosten viel Zeit.",
+      "Die sozialen Medien sind zwar praktisch, aber sie kosten viel Zeit.",
+      "Soziale Medien sind zwar praktisch, kosten aber viel Zeit."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit allerdings am Anfang des zweiten Satzes: Das Programm ist gut, aber es kostet viel.",
+     "answers": [
+      "Das Programm ist gut. Allerdings kostet es viel."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Die App ist praktisch. Jedoch sie ist nicht kostenlos.",
+      "Die App ist praktisch. Jedoch ist sie nicht kostenlos.",
+      "Die App ist praktisch. Jedoch nicht sie ist kostenlos."
+     ],
+     "answer": 1,
+     "explain": "*jedoch* in position 1 is followed directly by the verb: *Jedoch **ist** sie …*"
+    },
+    {
+     "type": "gap",
+     "prompt": "Meine Mutter schaut viel fern. Mein Vater ___ hört lieber Radio.",
+     "answers": [
+      "dagegen",
+      "jedoch",
+      "allerdings",
+      "aber",
+      "hingegen"
+     ],
+     "en": "My mother watches a lot of TV. My father, by contrast, prefers to listen to the radio."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Rezept ist ___ kompliziert, ___ es schmeckt sehr gut.",
+     "answers": [
+      "zwar | aber"
+     ],
+     "en": "The recipe is complicated, it's true, but it tastes very good."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with zwar … aber: Ich habe eine Allergie. Ich esse trotzdem Nüsse.",
+     "answers": [
+      "Ich habe zwar eine Allergie, aber ich esse trotzdem Nüsse.",
+      "Ich habe zwar eine Allergie, aber trotzdem esse ich Nüsse."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The vaccination does hurt, but it's important.",
+     "answers": [
+      "Die Impfung tut zwar weh, aber sie ist wichtig.",
+      "Zwar tut die Impfung weh, aber sie ist wichtig."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Zwar das Internet ist praktisch, aber es gibt viele Falschmeldungen.",
+     "answers": [
+      "Zwar ist das Internet praktisch, aber es gibt viele Falschmeldungen.",
+      "Das Internet ist zwar praktisch, aber es gibt viele Falschmeldungen."
+     ],
+     "explain": "*Zwar* in position 1 counts as a sentence part, so the verb comes next: ***Zwar ist** das Internet …*. Or leave it after the verb: *Das Internet ist **zwar** …*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Smartphone ist ___ sehr praktisch, ___ es kostet auch viel Zeit. ___ kann man damit schnell Informationen finden, aber viele davon sind falsch. Mein Sohn hat zwar viele Kontakte online, ___ er trifft seine Freunde selten. ___ weiß er, dass das nicht gut ist, aber er ändert nichts.",
+     "answers": [
+      "zwar | aber | Zwar | aber | Zwar",
+      "zwar | aber | Zwar | doch | Zwar",
+      "zwar | doch | Zwar | aber | Zwar",
+      "zwar | doch | Zwar | doch | Zwar"
+     ],
+     "en": "The smartphone is very practical, it's true, but it also costs a lot of time. You can find information quickly with it, but a lot of it is wrong. My son does have many contacts online, but he rarely meets his friends. He knows that this isn't good, but he doesn't change anything."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences giving your view on social media: admit one advantage, then contrast it.",
+     "criteria": "Must use zwar … aber at least once, with zwar in the correct place (after the conjugated verb, or in position 1 followed directly by the verb) and aber starting the contrast. The contrast must be real.",
+     "model": "Soziale Medien sind zwar praktisch, aber sie kosten viel Zeit. Zwar bleibt man mit Freunden in Kontakt, aber man sieht sie seltener persönlich. Deshalb benutze ich sie nur eine Stunde am Tag."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Handy am Esstisch",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Sandra",
+    "de": "Luca, leg bitte das Handy weg. Wir essen gerade!",
+    "en": "Luca, please put your phone away. We're eating!"
+   },
+   {
+    "who": "Luca",
+    "de": "Moment, ich muss nur noch schnell auf eine Nachricht antworten.",
+    "en": "Just a moment, I just have to answer a message quickly."
+   },
+   {
+    "who": "Tobias",
+    "de": "Das sagst du jeden Abend. Weißt du eigentlich, wie lange du gestern online warst? Fast sechs Stunden!",
+    "en": "You say that every evening. Do you actually know how long you were online yesterday? Almost six hours!"
+   },
+   {
+    "who": "Luca",
+    "de": "Ja, aber nicht nur zum Spaß! Ich nutze das Handy sowohl für die Schule als auch für meine Freunde.",
+    "en": "Yes, but not just for fun! I use my phone both for school and for my friends."
+   },
+   {
+    "who": "Sandra",
+    "de": "Das stimmt zwar, aber sechs Stunden sind trotzdem zu viel. Der Hausarzt hat doch gesagt, dass du dich mehr bewegen sollst.",
+    "en": "That's true, but six hours is still too much. The GP did say you should move more."
+   },
+   {
+    "who": "Luca",
+    "de": "Ihr seid doch auch ständig online! Papa liest beim Frühstück die Nachrichten auf dem Tablet, und du, Mama, schaust dauernd auf Instagram.",
+    "en": "You two are online all the time as well! Dad reads the news on his tablet at breakfast, and you, Mum, are constantly looking at Instagram."
+   },
+   {
+    "who": "Tobias",
+    "de": "Hm. Da hat er nicht ganz unrecht.",
+    "en": "Hm. He's not entirely wrong there."
+   },
+   {
+    "who": "Sandra",
+    "de": "Okay, okay. Vielleicht brauchen wir nicht nur Regeln für Luca, sondern auch für uns.",
+    "en": "Okay, okay. Maybe we need rules not only for Luca but for us too."
+   },
+   {
+    "who": "Luca",
+    "de": "Und was für Regeln?",
+    "en": "And what kind of rules?"
+   },
+   {
+    "who": "Tobias",
+    "de": "Mein Vorschlag: Beim Essen gibt es weder Handys noch Tablets – für alle.",
+    "en": "My suggestion: no phones and no tablets at meals – for everyone."
+   },
+   {
+    "who": "Sandra",
+    "de": "Und abends ab zehn bleiben die Geräte in der Küche. Entweder wir lesen dann ein Buch, oder wir reden miteinander.",
+    "en": "And from ten in the evening the devices stay in the kitchen. Then we either read a book or talk to each other."
+   },
+   {
+    "who": "Luca",
+    "de": "Ab zehn? Das ist viel zu früh! Meine Freunde schreiben oft erst spät am Abend.",
+    "en": "From ten? That's far too early! My friends often don't write until late in the evening."
+   },
+   {
+    "who": "Tobias",
+    "de": "Dann eben ab halb elf. Aber das Handy schläft nicht in deinem Zimmer. Du bist sowieso schon gestresst genug.",
+    "en": "Then from half past ten. But your phone doesn't sleep in your room. You're stressed enough as it is."
+   },
+   {
+    "who": "Luca",
+    "de": "Na gut. Aber dafür darf ich am Wochenende länger spielen.",
+    "en": "All right. But in return I'm allowed to play longer at the weekend."
+   },
+   {
+    "who": "Sandra",
+    "de": "Darüber können wir reden. Und noch etwas: Du hast doch neulich das Video von der Party gepostet, auf dem man deine Freundin Emma sieht.",
+    "en": "We can talk about that. And one more thing: you recently posted that video from the party that shows your friend Emma."
+   },
+   {
+    "who": "Luca",
+    "de": "Ja, und? Es hat schon über tausend Klicks!",
+    "en": "Yes, so? It's already got over a thousand clicks!"
+   },
+   {
+    "who": "Sandra",
+    "de": "Hat Emma das erlaubt? Fotos und Videos von anderen solltest du nur mit ihrer Erlaubnis teilen.",
+    "en": "Did Emma allow that? You should only share photos and videos of other people with their permission."
+   },
+   {
+    "who": "Luca",
+    "de": "Gefragt habe ich sie zwar nicht, aber sie hat sich auch nicht beschwert.",
+    "en": "I didn't ask her, it's true, but she hasn't complained either."
+   },
+   {
+    "who": "Tobias",
+    "de": "Frag sie lieber. Was einmal im Netz ist, bleibt dort oft für immer.",
+    "en": "You'd better ask her. Whatever is on the internet often stays there forever."
+   },
+   {
+    "who": "Luca",
+    "de": "Okay, ich schreibe ihr gleich … nach dem Essen natürlich!",
+    "en": "Okay, I'll write to her right away … after dinner, of course!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wie lange war Luca gestern online?",
+    "options": [
+     "zwei Stunden",
+     "fast sechs Stunden",
+     "zehn Stunden"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wofür nutzt Luca sein Handy?",
+    "options": [
+     "nur zum Spielen",
+     "sowohl für die Schule als auch für seine Freunde",
+     "weder für die Schule noch für seine Freunde"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Welche Regel schlägt der Vater vor?",
+    "options": [
+     "Beim Essen gibt es keine Handys und keine Tablets – für alle.",
+     "Luca bekommt kein Handy mehr.",
+     "Nur Luca darf beim Essen kein Handy benutzen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Abends bleiben die Geräte in der ___.",
+    "answers": [
+     "Küche"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum soll Luca Emma schreiben?",
+    "options": [
+     "Er hat ein Video von ihr ohne ihre Erlaubnis gepostet.",
+     "Sie hat sein Video gelöscht.",
+     "Sie hat ihn blockiert."
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "speak": {
+  "title": "Smartphone ab zehn Jahren?",
+  "setting_en": "At a parents' evening at your child's school, the topic is: 'Should children have their own smartphone from the age of ten?' You talk to Nina, another parent, who has a strong opinion. Discuss the question, give your opinion with reasons, react to her arguments and try to find a compromise.",
+  "role": "Nina, 38, mother of an 11-year-old, thinks children should have a smartphone early so they learn to use it and aren't excluded. Uses 'du' (parents at the same school). Speaks lively B1 German, gives arguments and examples, uses two-part connectors (nicht nur … sondern auch, entweder … oder) and zwar … aber, and challenges the learner's arguments politely.",
+  "goals": [
+   "Say what you think about smartphones at ten",
+   "Give a reason for your opinion (weil …)",
+   "Accept one of Nina's points with zwar … aber",
+   "Name a good and a bad side (nicht nur …, sondern auch …)",
+   "Say what children need (sowohl … als auch …)",
+   "Ask Nina how it went with her daughter",
+   "Suggest a compromise (Was hältst du von …?)"
+  ],
+  "opener": "Also ich sehe das ganz locker: Meine Tochter hat ihr Smartphone mit zehn bekommen, und das war die beste Entscheidung. Heute haben doch alle Kinder eins! Wie siehst du das?",
+  "useful": [
+   "Meiner Meinung nach …, weil …",
+   "Das stimmt zwar, aber …",
+   "Ein Smartphone hat nicht nur Vorteile, sondern auch Nachteile.",
+   "Kinder brauchen sowohl … als auch …",
+   "Entweder …, oder …",
+   "Wie war das bei deiner Tochter?",
+   "Was hältst du von einem Kompromiss: …?",
+   "Da hast du recht. / Da bin ich anderer Meinung."
+  ],
+  "lines": [
+   {
+    "de": "Meiner Meinung nach ist das zu früh, weil Kinder schnell süchtig werden.",
+    "en": "In my opinion that's too early, because children get hooked quickly."
+   },
+   {
+    "de": "Das stimmt zwar, aber nicht alle Kinder brauchen ein Smartphone.",
+    "en": "That may be true, but not all children need a smartphone.",
+    "frame": "Das stimmt zwar, aber …"
+   },
+   {
+    "de": "Ein Smartphone hat nicht nur Vorteile, sondern auch Nachteile.",
+    "en": "A smartphone has not only advantages but also disadvantages."
+   },
+   {
+    "de": "Kinder brauchen sowohl klare Regeln als auch Vertrauen.",
+    "en": "Children need both clear rules and trust.",
+    "frame": "Kinder brauchen sowohl … als auch …"
+   },
+   {
+    "de": "Entweder gibt es feste Regeln, oder das Kind bekommt kein Smartphone.",
+    "en": "Either there are firm rules, or the child doesn't get a smartphone.",
+    "frame": "Entweder …, oder …"
+   },
+   {
+    "de": "Wie war das bei deiner Tochter?",
+    "en": "How was it with your daughter?"
+   },
+   {
+    "de": "Was hältst du von einem Kompromiss: zuerst ein einfaches Handy ohne Internet?",
+    "en": "What do you think of a compromise: a simple phone without internet first?",
+    "frame": "Was hältst du von einem Kompromiss: …?"
+   },
+   {
+    "de": "Da hast du recht.",
+    "en": "You're right there."
+   },
+   {
+    "de": "Da bin ich anderer Meinung.",
+    "en": "I see that differently."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "On a radio station's website, listeners are discussing the topic 'Social media – a blessing or a curse?'. Write your opinion.",
+  "task_de": "Im Gästebuch einer Radiosendung diskutieren Hörer über das Thema „Soziale Medien – Fluch oder Segen?“. Schreiben Sie Ihre Meinung (etwa 80 Wörter).",
+  "points": [
+   "Welche sozialen Medien nutzen Sie und wofür?",
+   "Vorteile",
+   "Nachteile",
+   "Ihre Meinung (benutzen Sie zwar … aber oder nicht nur … sondern auch)"
+  ],
+  "min_words": 80
+ },
+ "real": [
+  {
+   "title": "How Germans Get Their News | Easy German 405",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=zrPEYs-NOkU",
+   "minutes": 12,
+   "task": "Watch with German subtitles; note which sources people use (App, Zeitung, Radio, Social Media). Say how you get your news, using zwar ... aber once."
+  },
+  {
+   "title": "Analog oder digital?",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/analog-oder-digital/l-38509295",
+   "minutes": 20,
+   "task": "Watch the video and note the words for different media. Do the exercises, then write 3 sentences about the media you use, with sowohl ... als auch, nicht nur ... sondern auch and zwar ... aber."
+  }
+ ]
+}

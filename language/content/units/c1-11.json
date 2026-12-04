@@ -1,0 +1,1312 @@
+{
+ "id": "c1-11",
+ "level": "C1",
+ "title": "Wissenschaftlich arbeiten",
+ "title_en": "Academic German",
+ "can_do": [
+  "Follow a lecture that presents survey data and charts, and distinguish findings from the speaker's interpretation",
+  "Describe and interpret graphs precisely (rise, fall, proportion, percentage points, correlation)",
+  "Express means and manner with indem, dadurch dass, ohne dass, (an)statt dass and ohne … zu",
+  "Recognise and use academic style: Nominalstil, impersonal forms and hedging",
+  "Give a seminar presentation on a study and defend its methodology in discussion"
+ ],
+ "words": [
+  {
+   "de": "die Fragestellung",
+   "en": "research question, the question a piece of work addresses",
+   "pos": "noun",
+   "ex": "Die Fragestellung Ihrer Hausarbeit ist noch zu weit gefasst.",
+   "ex_en": "The research question of your term paper is still too broad.",
+   "plural": "die Fragestellungen"
+  },
+  {
+   "de": "der Forschungsstand",
+   "en": "state of research, current research",
+   "pos": "noun",
+   "ex": "Im zweiten Kapitel wird der aktuelle Forschungsstand skizziert.",
+   "ex_en": "The second chapter outlines the current state of research.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Forschungslücke",
+   "en": "gap in the research",
+   "pos": "noun",
+   "ex": "Die Arbeit schließt eine Forschungslücke in der Migrationssoziologie.",
+   "ex_en": "The thesis fills a gap in research in the sociology of migration.",
+   "plural": "die Forschungslücken"
+  },
+  {
+   "de": "der Ansatz",
+   "en": "approach (theoretical or methodological)",
+   "pos": "noun",
+   "ex": "Wir verfolgen einen interdisziplinären Ansatz.",
+   "ex_en": "We are pursuing an interdisciplinary approach.",
+   "plural": "die Ansätze"
+  },
+  {
+   "de": "die Methodik",
+   "en": "methodology",
+   "pos": "noun",
+   "ex": "Die Methodik der Studie wurde von mehreren Seiten kritisiert.",
+   "ex_en": "The study's methodology was criticised from several sides.",
+   "plural": "die Methodiken"
+  },
+  {
+   "de": "empirisch",
+   "en": "empirical",
+   "pos": "adj",
+   "ex": "Die Hypothese lässt sich empirisch kaum überprüfen.",
+   "ex_en": "The hypothesis can hardly be tested empirically."
+  },
+  {
+   "de": "qualitativ / quantitativ",
+   "en": "qualitative / quantitative",
+   "pos": "adj",
+   "ex": "Wir kombinieren eine quantitative Befragung mit qualitativen Interviews.",
+   "ex_en": "We combine a quantitative survey with qualitative interviews."
+  },
+  {
+   "de": "die Erhebung",
+   "en": "survey, data collection (formal; ≈ die Umfrage)",
+   "pos": "noun",
+   "ex": "Die Erhebung wurde im Wintersemester durchgeführt.",
+   "ex_en": "The survey was carried out in the winter semester.",
+   "plural": "die Erhebungen"
+  },
+  {
+   "de": "die Stichprobe",
+   "en": "sample",
+   "pos": "noun",
+   "ex": "Die Stichprobe umfasst 1200 Studierende aller Fachrichtungen.",
+   "ex_en": "The sample comprises 1,200 students from all subjects.",
+   "plural": "die Stichproben"
+  },
+  {
+   "de": "repräsentativ",
+   "en": "representative",
+   "pos": "adj",
+   "ex": "Mit 80 Befragten ist die Studie nicht repräsentativ.",
+   "ex_en": "With 80 respondents the study is not representative."
+  },
+  {
+   "de": "signifikant",
+   "en": "significant (in the statistical sense; in everyday use ≈ deutlich)",
+   "pos": "adj",
+   "ex": "Zwischen den beiden Gruppen besteht ein signifikanter Unterschied.",
+   "ex_en": "There is a significant difference between the two groups."
+  },
+  {
+   "de": "der Zusammenhang",
+   "en": "connection, correlation (≈ die Korrelation)",
+   "pos": "noun",
+   "ex": "Ein Zusammenhang ist noch kein Kausalzusammenhang.",
+   "ex_en": "A correlation is not yet a causal relationship.",
+   "plural": "die Zusammenhänge"
+  },
+  {
+   "de": "auswerten",
+   "en": "to analyse, to evaluate (data); separable",
+   "pos": "verb",
+   "ex": "Die Fragebögen werden derzeit ausgewertet.",
+   "ex_en": "The questionnaires are currently being analysed.",
+   "forms": "wertet aus, wertete aus, hat ausgewertet"
+  },
+  {
+   "de": "der Befund",
+   "en": "finding (of a study)",
+   "pos": "noun",
+   "ex": "Dieser Befund deckt sich mit früheren Untersuchungen.",
+   "ex_en": "This finding is consistent with earlier studies.",
+   "plural": "die Befunde"
+  },
+  {
+   "de": "sich decken mit + Dat.",
+   "en": "to coincide with, to be consistent with",
+   "pos": "phrase",
+   "ex": "Unsere Ergebnisse decken sich weitgehend mit denen aus Österreich.",
+   "ex_en": "Our results largely coincide with those from Austria."
+  },
+  {
+   "de": "Rückschlüsse ziehen auf + Akk.",
+   "en": "to draw conclusions about",
+   "pos": "phrase",
+   "ex": "Aus den Daten lassen sich nur begrenzt Rückschlüsse auf das Verhalten ziehen.",
+   "ex_en": "Only limited conclusions about behaviour can be drawn from the data."
+  },
+  {
+   "de": "sich stützen auf + Akk.",
+   "en": "to be based on, to rely on",
+   "pos": "verb",
+   "ex": "Die Argumentation stützt sich auf drei Studien.",
+   "ex_en": "The argument is based on three studies.",
+   "forms": "stützt sich, stützte sich, hat sich gestützt"
+  },
+  {
+   "de": "einordnen",
+   "en": "to classify, to place in context; separable",
+   "pos": "verb",
+   "ex": "Wie lassen sich diese Ergebnisse theoretisch einordnen?",
+   "ex_en": "How can these results be placed in a theoretical context?",
+   "forms": "ordnet ein, ordnete ein, hat eingeordnet"
+  },
+  {
+   "de": "in den Blick nehmen",
+   "en": "to focus on, to examine",
+   "pos": "phrase",
+   "ex": "Im Folgenden nehmen wir die Situation internationaler Studierender in den Blick.",
+   "ex_en": "In what follows we focus on the situation of international students."
+  },
+  {
+   "de": "einen Überblick geben über + Akk.",
+   "en": "to give an overview of",
+   "pos": "phrase",
+   "ex": "Zunächst gebe ich einen kurzen Überblick über die Literatur.",
+   "ex_en": "First I'll give a brief overview of the literature."
+  },
+  {
+   "de": "die Prämisse",
+   "en": "premise",
+   "pos": "noun",
+   "ex": "Wenn die Prämisse falsch ist, ist auch die Schlussfolgerung fragwürdig.",
+   "ex_en": "If the premise is false, the conclusion is questionable too.",
+   "plural": "die Prämissen"
+  },
+  {
+   "de": "differenzieren",
+   "en": "to differentiate, to make distinctions",
+   "pos": "verb",
+   "ex": "Hier muss man zwischen Bachelor- und Masterstudierenden differenzieren.",
+   "ex_en": "Here one has to distinguish between bachelor's and master's students.",
+   "forms": "differenziert, differenzierte, hat differenziert"
+  },
+  {
+   "de": "die Erkenntnis",
+   "en": "insight, finding (die Erkenntnisse = findings)",
+   "pos": "noun",
+   "ex": "Neue Erkenntnisse der Hirnforschung stellen alte Annahmen infrage.",
+   "ex_en": "New findings in brain research call old assumptions into question.",
+   "plural": "die Erkenntnisse"
+  },
+  {
+   "de": "die Sekundärliteratur",
+   "en": "secondary literature",
+   "pos": "noun",
+   "ex": "Lesen Sie zuerst den Roman und dann erst die Sekundärliteratur.",
+   "ex_en": "Read the novel first and only then the secondary literature.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Fußnote",
+   "en": "footnote",
+   "pos": "noun",
+   "ex": "Belege gehören in die Fußnote, nicht in den Fließtext.",
+   "ex_en": "References belong in the footnote, not in the main text.",
+   "plural": "die Fußnoten"
+  },
+  {
+   "de": "das Literaturverzeichnis",
+   "en": "bibliography, list of references",
+   "pos": "noun",
+   "ex": "Jede zitierte Quelle muss im Literaturverzeichnis auftauchen.",
+   "ex_en": "Every source cited must appear in the bibliography.",
+   "plural": "die Literaturverzeichnisse"
+  },
+  {
+   "de": "paraphrasieren",
+   "en": "to paraphrase (in academic writing: to reproduce a source in your own words)",
+   "pos": "verb",
+   "ex": "Auch wer paraphrasiert, muss die Quelle angeben.",
+   "ex_en": "Even if you paraphrase, you have to give the source.",
+   "forms": "paraphrasiert, paraphrasierte, hat paraphrasiert"
+  },
+  {
+   "de": "die Eigenständigkeitserklärung",
+   "en": "declaration of independent work (signed with a thesis)",
+   "pos": "noun",
+   "ex": "Ohne unterschriebene Eigenständigkeitserklärung wird die Arbeit nicht angenommen.",
+   "ex_en": "Without a signed declaration of independent work, the thesis will not be accepted.",
+   "plural": "die Eigenständigkeitserklärungen"
+  },
+  {
+   "de": "die Hausarbeit",
+   "en": "term paper, seminar paper",
+   "pos": "noun",
+   "ex": "Die Hausarbeit soll etwa 15 Seiten umfassen.",
+   "ex_en": "The term paper should be about 15 pages long.",
+   "plural": "die Hausarbeiten"
+  },
+  {
+   "de": "die Abschlussarbeit",
+   "en": "dissertation, final thesis (Bachelor/Master)",
+   "pos": "noun",
+   "ex": "Für die Abschlussarbeit haben Sie sechs Monate Zeit.",
+   "ex_en": "You have six months for your final thesis.",
+   "plural": "die Abschlussarbeiten"
+  },
+  {
+   "de": "das Exposé",
+   "en": "research proposal, outline",
+   "pos": "noun",
+   "ex": "Bevor Sie anfangen, schicken Sie mir bitte ein Exposé.",
+   "ex_en": "Before you start, please send me an outline.",
+   "plural": "die Exposés"
+  },
+  {
+   "de": "der Betreuer / die Betreuerin",
+   "en": "supervisor (of a thesis)",
+   "pos": "noun",
+   "ex": "Meine Betreuerin antwortet meist innerhalb von zwei Tagen.",
+   "ex_en": "My supervisor usually replies within two days.",
+   "plural": "die Betreuer / die Betreuerinnen"
+  },
+  {
+   "de": "die Sprechstunde",
+   "en": "office hours",
+   "pos": "noun",
+   "ex": "Kommen Sie doch mit Ihrer Gliederung in meine Sprechstunde.",
+   "ex_en": "Do come to my office hours with your outline.",
+   "plural": "die Sprechstunden"
+  },
+  {
+   "de": "die Abgabefrist",
+   "en": "submission deadline",
+   "pos": "noun",
+   "ex": "Eine Verlängerung der Abgabefrist ist nur mit Attest möglich.",
+   "ex_en": "An extension of the deadline is only possible with a medical certificate.",
+   "plural": "die Abgabefristen"
+  },
+  {
+   "de": "das Referat",
+   "en": "(student) presentation in a seminar",
+   "pos": "noun",
+   "ex": "Wer übernimmt nächste Woche das Referat zur Methodik?",
+   "ex_en": "Who is giving the presentation on methodology next week?",
+   "plural": "die Referate"
+  },
+  {
+   "de": "der Leistungsnachweis",
+   "en": "proof of academic achievement, credit",
+   "pos": "noun",
+   "ex": "Für den Leistungsnachweis reicht eine Klausur.",
+   "ex_en": "A written exam is enough to get the credit.",
+   "plural": "die Leistungsnachweise"
+  },
+  {
+   "de": "sich einschreiben",
+   "en": "to enrol (≈ sich immatrikulieren); separable",
+   "pos": "verb",
+   "ex": "Bis zum 15. Oktober müssen Sie sich eingeschrieben haben.",
+   "ex_en": "You must have enrolled by 15 October.",
+   "forms": "schreibt sich ein, schrieb sich ein, hat sich eingeschrieben"
+  },
+  {
+   "de": "die Regelstudienzeit",
+   "en": "standard period of study",
+   "pos": "noun",
+   "ex": "Nur ein Teil der Studierenden schließt in der Regelstudienzeit ab.",
+   "ex_en": "Only some students graduate within the standard period of study.",
+   "plural": "die Regelstudienzeiten"
+  },
+  {
+   "de": "das Studienkolleg",
+   "en": "preparatory college for international students",
+   "pos": "noun",
+   "ex": "Nach einem Jahr am Studienkolleg begann sie ihr Ingenieurstudium.",
+   "ex_en": "After a year at the preparatory college she began her engineering degree.",
+   "plural": "die Studienkollegs"
+  },
+  {
+   "de": "der Lehrstuhl",
+   "en": "chair, professorship (and the department attached to it)",
+   "pos": "noun",
+   "ex": "Sie arbeitet als wissenschaftliche Mitarbeiterin an einem Lehrstuhl für Soziologie.",
+   "ex_en": "She works as a research assistant at a chair of sociology.",
+   "plural": "die Lehrstühle"
+  },
+  {
+   "de": "promovieren",
+   "en": "to do a doctorate; to receive a doctorate",
+   "pos": "verb",
+   "ex": "Er promoviert über die Geschichte der Hanse.",
+   "ex_en": "He is doing his doctorate on the history of the Hanseatic League.",
+   "forms": "promoviert, promovierte, hat promoviert"
+  },
+  {
+   "de": "die Fachzeitschrift",
+   "en": "academic journal, specialist journal",
+   "pos": "noun",
+   "ex": "Der Aufsatz erscheint in einer renommierten Fachzeitschrift.",
+   "ex_en": "The article is appearing in a renowned journal.",
+   "plural": "die Fachzeitschriften"
+  },
+  {
+   "de": "das Schaubild",
+   "en": "chart, diagram (≈ die Grafik)",
+   "pos": "noun",
+   "ex": "Das Schaubild zeigt die Entwicklung der Studierendenzahlen seit 2010.",
+   "ex_en": "The chart shows the development of student numbers since 2010.",
+   "plural": "die Schaubilder"
+  },
+  {
+   "de": "das Balkendiagramm / das Kreisdiagramm",
+   "en": "bar chart / pie chart",
+   "pos": "noun",
+   "ex": "Für Anteile eignet sich ein Kreisdiagramm besser als ein Balkendiagramm.",
+   "ex_en": "A pie chart is better suited than a bar chart for showing proportions.",
+   "plural": "die Balkendiagramme / die Kreisdiagramme"
+  },
+  {
+   "de": "der Anteil",
+   "en": "share, proportion",
+   "pos": "noun",
+   "ex": "Der Anteil internationaler Studierender ist deutlich gestiegen.",
+   "ex_en": "The proportion of international students has risen significantly.",
+   "plural": "die Anteile"
+  },
+  {
+   "de": "der Prozentpunkt",
+   "en": "percentage point (≠ das Prozent)",
+   "pos": "noun",
+   "ex": "Die Quote stieg von 20 auf 25 Prozent, also um fünf Prozentpunkte.",
+   "ex_en": "The rate rose from 20 to 25 per cent, i.e. by five percentage points.",
+   "plural": "die Prozentpunkte"
+  },
+  {
+   "de": "sich belaufen auf + Akk.",
+   "en": "to amount to (formal)",
+   "pos": "verb",
+   "ex": "Die Kosten belaufen sich auf rund 4000 Euro pro Semester.",
+   "ex_en": "The costs amount to around 4,000 euros per semester.",
+   "forms": "beläuft sich, belief sich, hat sich belaufen"
+  },
+  {
+   "de": "stagnieren",
+   "en": "to stagnate",
+   "pos": "verb",
+   "ex": "Seit 2019 stagnieren die Zahlen auf hohem Niveau.",
+   "ex_en": "Since 2019 the figures have been stagnating at a high level.",
+   "forms": "stagniert, stagnierte, hat stagniert"
+  },
+  {
+   "de": "zurückgehen",
+   "en": "to decline, to fall (≈ sinken, abnehmen); separable",
+   "pos": "verb",
+   "ex": "Die Zahl der Abbrüche ist leicht zurückgegangen.",
+   "ex_en": "The number of drop-outs has fallen slightly.",
+   "forms": "geht zurück, ging zurück, ist zurückgegangen"
+  },
+  {
+   "de": "den Höchststand / einen Tiefpunkt erreichen",
+   "en": "to reach a peak / a low point",
+   "pos": "phrase",
+   "ex": "2021 erreichte die Zahl der Bewerbungen ihren Höchststand.",
+   "ex_en": "In 2021 the number of applications reached its peak."
+  },
+  {
+   "de": "sprunghaft",
+   "en": "sudden, by leaps (sprunghaft ansteigen = to soar)",
+   "pos": "adj",
+   "ex": "Nach der Reform stieg die Nachfrage sprunghaft an.",
+   "ex_en": "After the reform, demand soared."
+  },
+  {
+   "de": "stetig",
+   "en": "steady, continuous",
+   "pos": "adj",
+   "ex": "Die Zahl der Online-Kurse wächst stetig.",
+   "ex_en": "The number of online courses is growing steadily."
+  },
+  {
+   "de": "geringfügig",
+   "en": "slight, marginal",
+   "pos": "adj",
+   "ex": "Die Werte haben sich nur geringfügig verändert.",
+   "ex_en": "The values have changed only slightly."
+  },
+  {
+   "de": "im Vergleich zu + Dat.",
+   "en": "compared with",
+   "pos": "phrase",
+   "ex": "Im Vergleich zum Vorjahr hat sich die Zahl fast verdoppelt.",
+   "ex_en": "Compared with the previous year, the number has almost doubled."
+  },
+  {
+   "de": "tendenziell",
+   "en": "tending to, on the whole (a typical hedge)",
+   "pos": "adj",
+   "ex": "Ältere Studierende brechen tendenziell seltener ab.",
+   "ex_en": "Older students tend to drop out less often."
+  },
+  {
+   "de": "weitgehend",
+   "en": "largely, to a large extent",
+   "pos": "adv",
+   "ex": "Die Ergebnisse sind weitgehend unabhängig vom Studienfach.",
+   "ex_en": "The results are largely independent of the subject studied."
+  },
+  {
+   "de": "bedingt",
+   "en": "to a limited extent, conditionally (nur bedingt = only partly)",
+   "pos": "adv",
+   "ex": "Die Ergebnisse sind nur bedingt übertragbar.",
+   "ex_en": "The results can only partly be transferred."
+  },
+  {
+   "de": "unter Vorbehalt",
+   "en": "with reservations, provisionally",
+   "pos": "phrase",
+   "ex": "Diese Zahlen sind nur unter Vorbehalt zu interpretieren.",
+   "ex_en": "These figures can only be interpreted with reservations."
+  },
+  {
+   "de": "Es ist davon auszugehen, dass …",
+   "en": "It can be assumed that … (formal, impersonal)",
+   "pos": "phrase",
+   "ex": "Es ist davon auszugehen, dass die tatsächliche Zahl höher liegt.",
+   "ex_en": "It can be assumed that the actual number is higher."
+  },
+  {
+   "de": "Hieraus ergibt sich …",
+   "en": "From this it follows … / This gives rise to …",
+   "pos": "phrase",
+   "ex": "Hieraus ergibt sich die Frage, welche Rolle die Finanzierung spielt.",
+   "ex_en": "This raises the question of what role funding plays."
+  },
+  {
+   "de": "etwas zur Diskussion stellen",
+   "en": "to put something up for discussion",
+   "pos": "phrase",
+   "ex": "Abschließend möchte ich drei Thesen zur Diskussion stellen.",
+   "ex_en": "Finally, I'd like to put three theses up for discussion."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "modalsaetze-indem-ohne-dass-c1",
+   "title": "Modalsätze: indem, dadurch dass, ohne dass, (an)statt dass, ohne … zu",
+   "explain": "**Modalsätze** answer *wie?* / *auf welche Weise?* – how is something done, by what means, or what does (not) accompany it? In academic German they are everywhere: *Die Daten wurden erhoben, **indem** …*\n\n| conjunction | meaning | example |\n|---|---|---|\n| **indem** | *by (doing)* – the means | *Man verbessert sein Deutsch, **indem** man viel liest.* |\n| **dadurch, dass** | *by the fact that / by (doing)* – emphasises the means; *dadurch* stands in the main clause | *Die Studie überzeugt **dadurch, dass** sie mehrere Methoden kombiniert.* |\n| **ohne dass** | *without* + different subject, or passive meaning | *Er reichte die Arbeit ein, **ohne dass** seine Betreuerin sie gelesen hatte.* |\n| **ohne … zu** | *without (doing)* – same subject | *Sie zitierte die Stelle, **ohne** die Quelle **anzugeben**.* |\n| **(an)statt dass** | *instead of* + different subject | ***Statt dass** die Uni investiert, werden Stellen gestrichen.* |\n| **(an)statt … zu** | *instead of (doing)* – same subject | ***Anstatt** zu lesen, hat er nur die Zusammenfassung überflogen.* |\n\n**Nominal equivalents** (→ Nominalstil): *indem/dadurch dass* → **durch** + Akk. / **mittels** + Gen.; *ohne dass/ohne … zu* → **ohne** + Akk.; *statt dass/statt … zu* → **(an)statt** + Gen.\n*Indem man die Daten genau auswertet, …* → ***Durch** die genaue Auswertung der Daten …*\n\n**Examples**\n- *Die Forscherin prüfte die Hypothese, **indem** sie zwei Gruppen verglich.* – The researcher tested the hypothesis by comparing two groups.\n- *Die Abbruchquote ließ sich **dadurch** senken, **dass** Tutorien angeboten wurden.* – The drop-out rate could be reduced by offering tutorials.\n- *Die Reform wurde beschlossen, **ohne dass** die Studierenden gefragt **worden wären**.* – The reform was passed without the students having been asked.\n- ***Anstatt** neue Daten **zu erheben**, stützt sich die Arbeit auf eine alte Umfrage.* – Instead of collecting new data, the paper relies on an old survey.\n\n**Building it step by step**\n1. Means? → *indem* (neutral) or *dadurch, dass* (to stress it). Both: verb last.\n2. Same subject in both clauses? → *ohne … zu* / *anstatt … zu* + infinitive. Different subjects (or passive)? → *ohne dass* / *anstatt dass* + full clause.\n3. *dadurch* can also be **separated** from *dass*: *Die Studie **unterscheidet sich dadurch** von früheren Arbeiten, **dass** …* – a very typical academic pattern (*sich dadurch auszeichnen/unterscheiden, dass*).\n\n**Register and fine distinctions**\n1. ***indem* ≠ *in dem*** ≠ ***während***. *indem* = by doing; *in dem Raum* = in the room / *das Buch, in dem …* = relative clause; *während* = while. English *by -ing* is **never** *durch* + *zu*-infinitive (~~durch zu lesen~~); with *durch* you need a noun: *durch regelmäßiges Lesen*.\n2. **ohne dass + Konjunktiv II.** When something expected **did not** happen, formal German often uses Konjunktiv II: *…, ohne dass jemand es **bemerkt hätte***. The indicative (*bemerkt hatte*) is also correct and more neutral.\n3. **No negation after *ohne*.** *ohne* already means *not*: *Er ging, ohne sich zu verabschieden* (not ~~ohne sich nicht~~).\n4. ***statt dass*** sounds clumsy to many writers; in elegant prose the nominal form is often preferred (*statt einer Investition*), while speech uses *statt … zu* or simply *und nicht*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Man verbessert seinen Wortschatz, ___ man regelmäßig Fachartikel liest.",
+     "answers": [
+      "indem",
+      "dadurch dass"
+     ],
+     "en": "You improve your vocabulary by reading specialist articles regularly."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Studie überzeugt ___, ___ sie mehrere Methoden kombiniert.",
+     "answers": [
+      "dadurch | dass"
+     ],
+     "en": "The study is convincing because it combines several methods."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie zitierte die Stelle, ohne die Quelle ___. (angeben)",
+     "answers": [
+      "anzugeben"
+     ],
+     "en": "She quoted the passage without giving the source."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er hat die Arbeit eingereicht, ___ ___ seine Betreuerin sie gelesen hatte.",
+     "answers": [
+      "ohne | dass"
+     ],
+     "en": "He submitted the paper without his supervisor having read it."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Sie lernt Fachvokabular, in dem sie Karteikarten schreibt.",
+      "Sie lernt Fachvokabular, indem sie Karteikarten schreibt.",
+      "Sie lernt Fachvokabular, durch Karteikarten zu schreiben."
+     ],
+     "answer": 1,
+     "explain": "*by doing* = *indem* (one word) + verb last. *in dem* is a preposition + article/relative pronoun; *durch … zu* doesn't exist."
+    },
+    {
+     "type": "choice",
+     "prompt": "Anstatt ___, hat er nur das Abstract gelesen.",
+     "options": [
+      "dass er die Studie liest",
+      "die ganze Studie zu lesen",
+      "die ganze Studie lesen"
+     ],
+     "answer": 1,
+     "explain": "Same subject (*er*) → *anstatt … zu* + infinitive."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Reform wurde beschlossen, ohne dass …",
+     "options": [
+      "die Studierenden zu fragen.",
+      "man die Studierenden nicht gefragt hätte.",
+      "man die Studierenden gefragt hätte."
+     ],
+     "answer": 2,
+     "explain": "Different subject → *ohne dass* + clause. No *nicht*: *ohne* already negates. Konjunktiv II (*gefragt hätte*) stresses that the expected consultation didn't happen."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Die Arbeit zeichnet sich ___ aus, dass sie bisher unbekannte Quellen nutzt.*",
+     "options": [
+      "dadurch",
+      "indem",
+      "damit"
+     ],
+     "answer": 0,
+     "explain": "*sich dadurch auszeichnen/unterscheiden, dass* – *dadurch* stays in the main clause, *dass* introduces the explanation."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with *indem*: Die Forscherin prüfte die Hypothese. Sie verglich zwei Gruppen.",
+     "answers": [
+      "Die Forscherin prüfte die Hypothese, indem sie zwei Gruppen verglich.",
+      "Indem sie zwei Gruppen verglich, prüfte die Forscherin die Hypothese."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with *ohne … zu*: Viele Studierende schreiben ab. Sie denken nicht über die Folgen nach.",
+     "answers": [
+      "Viele Studierende schreiben ab, ohne über die Folgen nachzudenken.",
+      "Ohne über die Folgen nachzudenken, schreiben viele Studierende ab."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with *(an)statt dass*: Die Universität investiert nicht in Tutorien. Stattdessen werden Stellen gestrichen.",
+     "answers": [
+      "Statt dass die Universität in Tutorien investiert, werden Stellen gestrichen.",
+      "Anstatt dass die Universität in Tutorien investiert, werden Stellen gestrichen.",
+      "Stellen werden gestrichen, statt dass die Universität in Tutorien investiert.",
+      "Stellen werden gestrichen, anstatt dass die Universität in Tutorien investiert."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalise: Indem man die Daten genau auswertet, kann man Fehler vermeiden.",
+     "answers": [
+      "Durch die genaue Auswertung der Daten kann man Fehler vermeiden.",
+      "Durch eine genaue Auswertung der Daten kann man Fehler vermeiden.",
+      "Durch die genaue Auswertung der Daten lassen sich Fehler vermeiden.",
+      "Durch eine genaue Auswertung der Daten lassen sich Fehler vermeiden.",
+      "Mittels einer genauen Auswertung der Daten kann man Fehler vermeiden."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Die",
+      "Abbruchquote",
+      "sank",
+      "dadurch",
+      ",",
+      "dass",
+      "Tutorien",
+      "angeboten",
+      "wurden",
+      "."
+     ],
+     "answers": [
+      "Die Abbruchquote sank dadurch, dass Tutorien angeboten wurden.",
+      "Die Abbruchquote sank dadurch, dass Tutorien angeboten wurden"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "He left the lecture hall without anyone noticing.",
+     "answers": [
+      "Er verließ den Hörsaal, ohne dass es jemand bemerkte.",
+      "Er verließ den Hörsaal, ohne dass jemand es bemerkte.",
+      "Er verließ den Hörsaal, ohne dass es jemand bemerkt hätte.",
+      "Er verließ den Hörsaal, ohne dass jemand es bemerkt hätte.",
+      "Er hat den Hörsaal verlassen, ohne dass es jemand bemerkt hat.",
+      "Er hat den Hörsaal verlassen, ohne dass jemand es bemerkt hat.",
+      "Er verließ den Hörsaal, ohne dass es jemand merkte.",
+      "Er hat den Hörsaal verlassen, ohne dass es jemand gemerkt hat."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Instead of collecting new data, the author relies on an old survey.",
+     "answers": [
+      "Anstatt neue Daten zu erheben, stützt sich der Autor auf eine alte Umfrage.",
+      "Statt neue Daten zu erheben, stützt sich der Autor auf eine alte Umfrage.",
+      "Anstatt neue Daten zu erheben, stützt sich die Autorin auf eine alte Umfrage.",
+      "Statt neue Daten zu erheben, stützt sich die Autorin auf eine alte Umfrage.",
+      "Anstatt neue Daten zu erheben, stützt sich der Autor auf eine alte Erhebung.",
+      "Statt neue Daten zu erheben, stützt sich der Autor auf eine alte Erhebung.",
+      "Anstatt neue Daten zu sammeln, stützt sich der Autor auf eine alte Umfrage."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with indem: Die Autorin untermauert ihre These. Sie wertet weitere Studien aus.",
+     "answers": [
+      "Die Autorin untermauert ihre These, indem sie weitere Studien auswertet."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Studie erschien in der Fachzeitschrift, ___ dass jemand die Fehlerquelle bemerkt hätte.",
+     "answers": [
+      "ohne"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use (an)statt … zu: Der Forscher prüft die Kausalität nicht, sondern beschreibt nur eine Korrelation.",
+     "answers": [
+      "Anstatt die Kausalität zu prüfen, beschreibt der Forscher nur eine Korrelation.",
+      "Statt die Kausalität zu prüfen, beschreibt der Forscher nur eine Korrelation.",
+      "Der Forscher beschreibt nur eine Korrelation, anstatt die Kausalität zu prüfen.",
+      "Der Forscher beschreibt nur eine Korrelation, statt die Kausalität zu prüfen."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Die Daten wurden erhoben, ohne dass die Teilnehmenden nicht darüber informiert worden wären.",
+     "answers": [
+      "Die Daten wurden erhoben, ohne dass die Teilnehmenden darüber informiert worden wären.",
+      "Die Daten wurden erhoben, ohne dass die Teilnehmenden darüber informiert worden waren.",
+      "Die Daten wurden erhoben, ohne dass die Teilnehmenden darüber informiert wurden."
+     ],
+     "explain": "*ohne dass* already means *not*: the participants were not informed. A further *nicht* cancels it out."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Forschenden erhoben ihre Daten, ___ sie Studierende online befragten. Die Aussagekraft der Studie erhöhte sich ___, dass eine Kontrollgruppe einbezogen wurde. Viele Befragte antworteten jedoch, ___ die Fragen vollständig zu lesen. Die Erhebung wurde beendet, ___ dass jemand Einwände erhob. ___ neue Daten zu erheben, hatte eine frühere Studie auf vorhandene Statistiken zurückgegriffen.",
+     "answers": [
+      "indem | dadurch | ohne | ohne | Anstatt",
+      "indem | dadurch | ohne | ohne | Statt",
+      "dadurch, dass | dadurch | ohne | ohne | Anstatt",
+      "dadurch, dass | dadurch | ohne | ohne | Statt"
+     ],
+     "en": "The researchers collected their data by surveying students online. The study's validity was increased by including a control group. Many respondents, however, answered without reading the questions in full. The survey was ended without anyone raising objections. Instead of collecting new data, an earlier study had drawn on existing statistics."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of academic German, describe how a study on students' reading habits was carried out and what the researchers deliberately did not do.",
+     "criteria": "Academic, impersonal register. At least one means clause with indem or dadurch, dass, one with ohne … zu or ohne dass, and one with (an)statt … zu or (an)statt dass. ohne … zu and statt … zu only where the subject is the same. No nicht after ohne. Verb last in the dass and indem clauses. 3-5 sentences.",
+     "model": "Die Lesegewohnheiten wurden erfasst, indem die Teilnehmenden zwei Wochen lang ein Tagebuch führten. Die Zuverlässigkeit der Angaben ließ sich dadurch erhöhen, dass zusätzlich Nutzungsdaten ausgewertet wurden. Statt nur Fragebögen zu verwenden, führte das Team auch Einzelinterviews. Die Daten wurden ausgewertet, ohne dass die Auswertenden die Gruppenzugehörigkeit kannten."
+    }
+   ]
+  },
+  {
+   "id": "wissenschaftlicher-stil-c1",
+   "title": "Wissenschaftlicher Stil: Nominalstil, unpersönliche Formen, Hecken",
+   "explain": "Academic German has a recognisable style. You need to **read** it fluently (C1 Lesen and Hören are full of it) and **write** a moderate version of it in reports and essays. Three features matter most.\n\n**1. Nominalstil** – the content sits in nouns; verbs become weak (*erfolgen, stattfinden, vornehmen*) or vanish into Nomen-Verb-Verbindungen.\n\n| Verbalstil (spoken, neutral) | Nominalstil (academic) |\n|---|---|\n| *Wenn man die Daten auswertet, sieht man, dass …* | ***Bei der Auswertung der Daten** zeigt sich, dass …* |\n| *Weil die Mieten gestiegen sind, …* | ***Aufgrund des Anstiegs der Mieten** …* |\n| *Man hat die Teilnehmer befragt.* | ***Die Befragung der Teilnehmenden erfolgte** …* |\n| *die Studierenden, die wir befragt haben* | *die **von uns befragten** Studierenden* |\n\n**2. Unpersönliche Formen** – the researcher steps back. Instead of *ich* or *man*:\n\n| form | example |\n|---|---|\n| Passiv | *Die Daten **wurden** im Mai **erhoben**.* |\n| *sich lassen* + Inf. | *Dieser Effekt **lässt sich** nicht **erklären**.* (= kann nicht erklärt werden) |\n| *sein* + *zu* + Inf. | *Die Ergebnisse **sind** vorsichtig **zu interpretieren**.* (= müssen) |\n| *-bar* adjective | *Die Werte sind nicht **vergleichbar**.* |\n| *es* + Passiv / reflexive verb | ***Es wird davon ausgegangen**, dass … / **Es zeigt sich**, dass …* |\n| object as subject | ***Die Studie zeigt**, dass … / **Kapitel 3 widmet sich** …* |\n\n**3. Hecken (hedging)** – academic claims are qualified. Overstating (*Das beweist, dass …*) is a typical B2 mistake.\n\n| strength | examples |\n|---|---|\n| probability | *vermutlich, wahrscheinlich, möglicherweise; es ist anzunehmen, dass …* |\n| modal verbs | *Das **dürfte** an … liegen* (probable); *Das **könnte** … erklären* (possible) |\n| appearance | *Es **scheint**, dass … / Dies **scheint** … **zu** bestätigen* |\n| scope | ***weitgehend**, **tendenziell**, **in gewissem Maße**, **nur bedingt**, im Wesentlichen* |\n| distance from sources | Konjunktiv I: *Laut Müller **sei** der Effekt gering.* |\n\n**Examples**\n- ***Die Ergebnisse lassen** darauf **schließen**, dass finanzielle Gründe **eine nicht unerhebliche Rolle** spielen **dürften**.*\n\n**Building it step by step**\n3. Check every claim: how sure am I? → add a hedge where needed, but don't hedge everything (*möglicherweise könnte vielleicht* ✗).\n\n**Pitfalls and register**\n1. **Overdoing it.** Five genitives in a row (*die Analyse der Ursachen der Zunahme der Abbrüche der Studierenden*) is unreadable. Good academic German mixes nominal phrases with clear verbs.\n2. ***sein + zu*** can mean *must* **or** *can*: *Die Frist ist einzuhalten* (must) vs *Das Problem ist leicht zu lösen* (can). Context decides.\n3. **Spoken academic German** (lectures, presentations) is less nominal: *Ich möchte Ihnen heute zeigen, wie …* is fine in a talk, but in a paper write *Im Folgenden wird gezeigt, wie …* or *Die vorliegende Arbeit untersucht …*.\n\n**Describing a chart.** The preposition decides the meaning: **um** gives the size of the change, **auf** the new value, **von … auf** both: *Der Anteil stieg **um** fünf Prozentpunkte, **von** 20 **auf** 25 Prozent.* A rise from 20 to 25 % is five **Prozentpunkte** but 25 **Prozent** relative to the old value, so keep the two apart. For a value at one moment, use *liegt bei* or *beläuft sich auf*.\n\n**Noun + preposition.** Nominalstil needs the noun's own preposition, and it often differs from the verb's construction: *kritisieren → die Kritik **an** + Dat.; beeinflussen → der Einfluss **auf** + Akk.; sich interessieren für → das Interesse **an** + Dat.; fordern → die Forderung **nach**; abhängen von → die Abhängigkeit **von**; zusammenhängen → der Zusammenhang **zwischen***.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Bei der ___ der Daten zeigte sich ein überraschendes Ergebnis. (auswerten)",
+     "answers": [
+      "Auswertung"
+     ],
+     "en": "When the data were analysed, a surprising result emerged."
+    },
+    {
+     "type": "gap",
+     "prompt": "Dieser Effekt ___ sich mit den vorhandenen Daten nicht erklären.",
+     "answers": [
+      "lässt"
+     ],
+     "en": "This effect cannot be explained with the available data."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Ergebnisse sind mit Vorsicht ___ ___. (interpretieren)",
+     "answers": [
+      "zu | interpretieren"
+     ],
+     "en": "The results must be interpreted with caution."
+    },
+    {
+     "type": "gap",
+     "prompt": "Es ist davon ___, dass die tatsächliche Zahl höher liegt.",
+     "answers": [
+      "auszugehen"
+     ],
+     "en": "It can be assumed that the actual number is higher."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is the best example of academic hedging?",
+     "options": [
+      "Die Daten beweisen eindeutig, dass Geld der einzige Grund ist.",
+      "Die Daten deuten darauf hin, dass finanzielle Gründe eine wichtige Rolle spielen dürften.",
+      "Vielleicht könnte es möglicherweise sein, dass Geld eventuell wichtig ist."
+     ],
+     "answer": 1,
+     "explain": "A good hedge qualifies the claim once and precisely (*deuten darauf hin*, *dürften*). Option 1 overclaims, option 3 piles up hedges."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Die Frist ist unbedingt einzuhalten.* What does *ist … einzuhalten* mean here?",
+     "options": [
+      "can be met",
+      "must be met",
+      "was met"
+     ],
+     "answer": 1,
+     "explain": "*sein + zu + Inf.* is a passive with modal meaning; with *unbedingt*, the meaning is *must*."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Das dürfte an der hohen Arbeitsbelastung liegen.* The author is …",
+     "options": [
+      "certain",
+      "fairly sure, but not certain",
+      "expressing a wish"
+     ],
+     "answer": 1,
+     "explain": "*dürfte* (Konjunktiv II of *dürfen*) expresses a well-founded assumption – a classic academic hedge."
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalstil: Weil die Mieten gestiegen sind, arbeiten mehr Studierende neben dem Studium.",
+     "answers": [
+      "Aufgrund des Anstiegs der Mieten arbeiten mehr Studierende neben dem Studium.",
+      "Aufgrund der gestiegenen Mieten arbeiten mehr Studierende neben dem Studium.",
+      "Wegen des Anstiegs der Mieten arbeiten mehr Studierende neben dem Studium.",
+      "Wegen der gestiegenen Mieten arbeiten mehr Studierende neben dem Studium.",
+      "Infolge des Anstiegs der Mieten arbeiten mehr Studierende neben dem Studium.",
+      "Infolge der gestiegenen Mieten arbeiten mehr Studierende neben dem Studium."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make impersonal (passive): Wir haben die Teilnehmenden im Mai online befragt.",
+     "answers": [
+      "Die Teilnehmenden wurden im Mai online befragt.",
+      "Die Befragung der Teilnehmenden erfolgte im Mai online.",
+      "Im Mai wurden die Teilnehmenden online befragt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use a Partizipialattribut: Die Studierenden, die wir befragt haben, kamen aus 40 Ländern.",
+     "answers": [
+      "Die von uns befragten Studierenden kamen aus 40 Ländern.",
+      "Die befragten Studierenden kamen aus 40 Ländern."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbalstil (for a talk): Nach Auswertung der Interviews ist eine Zunahme der Belastung festzustellen.",
+     "answers": [
+      "Wenn man die Interviews auswertet, stellt man fest, dass die Belastung zunimmt.",
+      "Nachdem wir die Interviews ausgewertet haben, können wir feststellen, dass die Belastung zunimmt.",
+      "Wenn man die Interviews auswertet, sieht man, dass die Belastung zunimmt.",
+      "Nachdem man die Interviews ausgewertet hat, stellt man fest, dass die Belastung zunimmt.",
+      "Nachdem wir die Interviews ausgewertet hatten, stellten wir fest, dass die Belastung zunimmt.",
+      "Wenn wir die Interviews auswerten, stellen wir fest, dass die Belastung zunimmt."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Die",
+      "Ergebnisse",
+      "scheinen",
+      "die",
+      "Hypothese",
+      "zu",
+      "bestätigen",
+      "."
+     ],
+     "answers": [
+      "Die Ergebnisse scheinen die Hypothese zu bestätigen.",
+      "Die Ergebnisse scheinen die Hypothese zu bestätigen"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Im",
+      "Folgenden",
+      "wird",
+      "der",
+      "Forschungsstand",
+      "kurz",
+      "dargestellt",
+      "."
+     ],
+     "answers": [
+      "Im Folgenden wird der Forschungsstand kurz dargestellt.",
+      "Der Forschungsstand wird im Folgenden kurz dargestellt."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "These results can only partly be generalised.",
+     "answers": [
+      "Diese Ergebnisse lassen sich nur bedingt verallgemeinern.",
+      "Diese Ergebnisse sind nur bedingt verallgemeinerbar.",
+      "Diese Ergebnisse können nur bedingt verallgemeinert werden.",
+      "Diese Ergebnisse sind nur bedingt zu verallgemeinern.",
+      "Diese Ergebnisse lassen sich nur teilweise verallgemeinern.",
+      "Diese Ergebnisse können nur teilweise verallgemeinert werden."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "According to Müller, the effect is small. (distance: Konjunktiv I)",
+     "answers": [
+      "Laut Müller sei der Effekt gering.",
+      "Müller zufolge sei der Effekt gering.",
+      "Nach Müller sei der Effekt gering.",
+      "Laut Müller sei der Effekt klein.",
+      "Müller zufolge sei der Effekt klein."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Anteil stieg ___ 20 ___ 25 Prozent.",
+     "answers": [
+      "von | auf"
+     ],
+     "en": "The share rose from 20 to 25 per cent."
+    },
+    {
+     "type": "choice",
+     "prompt": "A share rises from 20 % to 25 %. Which is correct?",
+     "options": [
+      "Er stieg um fünf Prozent.",
+      "Er stieg um fünf Prozentpunkte.",
+      "Er stieg auf fünf Prozent."
+     ],
+     "answer": 1,
+     "explain": "The difference between two percentages is measured in *Prozentpunkte*. *um fünf Prozent* would mean from 20 to 21 %."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Kritik ___ der Methode ist durchaus berechtigt.",
+     "answers": [
+      "an"
+     ],
+     "en": "The criticism of the method is quite justified."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Interesse ___ dem Thema wächst.",
+     "answers": [
+      "an"
+     ],
+     "en": "Interest in the topic is growing."
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalise the verb phrase: Man kritisiert die Methode.",
+     "answers": [
+      "die Kritik an der Methode",
+      "Die Kritik an der Methode",
+      "Kritik an der Methode"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Nach welchen ___ wurden die Teilnehmenden ausgewählt? (das Kriterium)",
+     "answers": [
+      "Kriterien"
+     ],
+     "en": "By what criteria were the participants selected?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Im Studium sind mehrere ___ vorgeschrieben. (das Praktikum)",
+     "answers": [
+      "Praktika"
+     ],
+     "en": "Several internships are compulsory in the course."
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalstil (use bei): Wenn man die Methodik prüft, zeigt sich eine Fehlerquelle.",
+     "answers": [
+      "Bei der Prüfung der Methodik zeigt sich eine Fehlerquelle."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Hedge with 'dürfte': Der Konsens beruht auf wenigen Studien.",
+     "answers": [
+      "Der Konsens dürfte auf wenigen Studien beruhen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Für Laien ist die evidenzbasierte Argumentation nur ___ verständlich (only to a limited extent).",
+     "answers": [
+      "bedingt"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "In dieser Arbeit will ich mal zeigen, wie sich digitale Medien auf das Lernverhalten von Studierenden auswirken.",
+     "answers": [
+      "In der vorliegenden Arbeit wird gezeigt, wie sich digitale Medien auf das Lernverhalten von Studierenden auswirken.",
+      "Die vorliegende Arbeit zeigt, wie sich digitale Medien auf das Lernverhalten von Studierenden auswirken.",
+      "Die vorliegende Arbeit untersucht, wie sich digitale Medien auf das Lernverhalten von Studierenden auswirken.",
+      "In der vorliegenden Arbeit wird untersucht, wie sich digitale Medien auf das Lernverhalten von Studierenden auswirken.",
+      "Im Folgenden wird gezeigt, wie sich digitale Medien auf das Lernverhalten von Studierenden auswirken.",
+      "In dieser Arbeit möchte ich zeigen, wie sich digitale Medien auf das Lernverhalten von Studierenden auswirken.",
+      "In dieser Arbeit wird gezeigt, wie sich digitale Medien auf das Lernverhalten von Studierenden auswirken.",
+      "In dieser Arbeit soll gezeigt werden, wie sich digitale Medien auf das Lernverhalten von Studierenden auswirken.",
+      "Die vorliegende Arbeit soll zeigen, wie sich digitale Medien auf das Lernverhalten von Studierenden auswirken."
+     ],
+     "explain": "Register: the particle *mal* and *ich will* are spoken. Papers use impersonal forms such as *die vorliegende Arbeit* or *im Folgenden wird gezeigt*. A modest *ich möchte* is accepted in some disciplines."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die ___ Arbeit untersucht den Zusammenhang zwischen Mediennutzung und Studienerfolg. Im ___ wird zunächst der Forschungsstand dargestellt. Die Datenerhebung ___ mittels eines Online-Fragebogens. Die Befunde ___ darauf hin, dass eine intensive Nutzung mit geringerem Studienerfolg einhergeht. Aufgrund der kleinen Stichprobe lassen sich die Ergebnisse ___ nur bedingt verallgemeinern.",
+     "answers": [
+      "vorliegende | Folgenden | erfolgte | deuten | jedoch",
+      "vorliegende | Folgenden | erfolgte | deuten | allerdings",
+      "vorliegende | Folgenden | erfolgte | deuten | indes",
+      "vorliegende | Folgenden | erfolgte | weisen | jedoch",
+      "vorliegende | Folgenden | erfolgte | weisen | allerdings",
+      "vorliegende | Folgenden | erfolgte | weisen | indes"
+     ],
+     "en": "This paper examines the connection between media use and academic success. In what follows, the state of research is presented first. The data were collected by means of an online questionnaire. The findings suggest that intensive use goes hand in hand with lower academic success. Because of the small sample, however, the results can be generalised only to a limited extent."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of academic German, write a short abstract of a study on how social media use affects sleep among young adults.",
+     "criteria": "Academic register: Nominalstil in moderation, impersonal forms (no ich or wir, no spoken particles), and at least one hedge on the findings (dürfte, legt nahe, tendenziell, deutet darauf hin). Must state the aim, the method and a finding. No genitive chains of three or more, and no absolute claims such as beweist eindeutig. 3-5 sentences.",
+     "model": "Die vorliegende Studie untersucht den Zusammenhang zwischen der Nutzung sozialer Medien und der Schlafqualität junger Erwachsener. Die Datenerhebung erfolgte mittels einer Online-Befragung von 400 Personen. Die Ergebnisse legen nahe, dass eine abendliche Nutzung tendenziell mit kürzeren Schlafphasen einhergeht. Ein ursächlicher Zusammenhang lässt sich auf dieser Grundlage allerdings nicht belegen."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Warum brechen Studierende ab? (Ausschnitt aus einer Vorlesung)",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Ja, guten Tag allerseits, ich glaube, wir können anfangen.",
+    "en": "Right, hello everyone, I think we can start."
+   },
+   {
+    "de": "In der letzten Sitzung haben wir uns mit den Methoden der empirischen Bildungsforschung beschäftigt; heute möchte ich Ihnen zeigen, was dabei herauskommt, wenn man sie auf eine ganz konkrete Frage anwendet: Warum brechen Studierende ihr Studium ab?",
+    "en": "In the last session we looked at the methods of empirical educational research; today I'd like to show you what happens when you apply them to a very concrete question: why do students drop out of their studies?"
+   },
+   {
+    "de": "Ich stütze mich dabei auf eine Befragung, die wir hier an der Hochschule im vergangenen Wintersemester durchgeführt haben.",
+    "en": "I'm drawing on a survey that we carried out here at the university last winter semester."
+   },
+   {
+    "de": "Die Stichprobe umfasst gut 2400 Studierende im ersten bis vierten Semester; repräsentativ im strengen Sinne ist sie nicht, da die Teilnahme freiwillig war – darauf komme ich gleich noch zurück.",
+    "en": "The sample comprises just over 2,400 students in their first to fourth semesters; it isn't representative in the strict sense, as participation was voluntary – I'll come back to that in a moment."
+   },
+   {
+    "de": "Schauen Sie sich bitte zunächst das erste Schaubild an.",
+    "en": "Please look at the first chart first."
+   },
+   {
+    "de": "Auf der x-Achse sehen Sie die Semester, auf der y-Achse den Anteil derjenigen, die angeben, ernsthaft über einen Abbruch nachzudenken.",
+    "en": "On the x-axis you can see the semesters, on the y-axis the proportion of those who say they are seriously thinking about dropping out."
+   },
+   {
+    "de": "Im ersten Semester liegt dieser Wert bei rund 18 Prozent, steigt dann sprunghaft auf knapp 31 Prozent im zweiten Semester an und geht danach wieder geringfügig zurück.",
+    "en": "In the first semester this figure is around 18 per cent, then soars to almost 31 per cent in the second semester and then falls slightly again."
+   },
+   {
+    "de": "Das zweite Semester ist also, salopp gesagt, die kritische Phase – und zwar weitgehend unabhängig vom Studienfach.",
+    "en": "So the second semester is, to put it casually, the critical phase – and largely independently of the subject studied."
+   },
+   {
+    "de": "Das allein ist noch nicht besonders überraschend; es deckt sich mit dem, was wir aus bundesweiten Studien kennen.",
+    "en": "That alone isn't particularly surprising; it's consistent with what we know from nationwide studies."
+   },
+   {
+    "de": "Interessanter wird es, wenn wir nach den Gründen fragen.",
+    "en": "It gets more interesting when we ask about the reasons."
+   },
+   {
+    "de": "Auf dem zweiten Schaubild, dem Balkendiagramm, sehen Sie die am häufigsten genannten Gründe; Mehrfachnennungen waren möglich.",
+    "en": "On the second chart, the bar chart, you can see the most frequently given reasons; multiple answers were possible."
+   },
+   {
+    "de": "An erster Stelle stehen Leistungsprobleme, also etwa nicht bestandene Prüfungen, mit 47 Prozent, gefolgt von fehlender Motivation mit 41 und finanziellen Schwierigkeiten mit 36 Prozent.",
+    "en": "In first place are problems with performance, such as failed exams, at 47 per cent, followed by lack of motivation at 41 and financial difficulties at 36 per cent."
+   },
+   {
+    "de": "Nun könnte man vorschnell schließen: Wer abbricht, ist eben nicht leistungsfähig genug.",
+    "en": "Now one might conclude hastily: those who drop out simply aren't capable enough."
+   },
+   {
+    "de": "Diese Lesart greift aber zu kurz, und zwar aus zwei Gründen.",
+    "en": "But this reading falls short, and for two reasons."
+   },
+   {
+    "de": "Erstens zeigen unsere Daten einen deutlichen Zusammenhang zwischen Leistungsproblemen und der Zahl der Stunden, die jemand neben dem Studium arbeitet.",
+    "en": "Firstly, our data show a clear correlation between performance problems and the number of hours someone works alongside their studies."
+   },
+   {
+    "de": "Wer mehr als 15 Stunden pro Woche jobbt, berichtet fast doppelt so häufig von nicht bestandenen Prüfungen.",
+    "en": "Those who work more than 15 hours a week report failed exams almost twice as often."
+   },
+   {
+    "de": "Ein Zusammenhang ist natürlich noch kein Kausalzusammenhang – aber es liegt doch nahe, dass hinter manchem „Leistungsproblem“ eigentlich ein Zeitproblem steckt, und hinter dem Zeitproblem ein Geldproblem.",
+    "en": "A correlation is of course not yet a causal relationship – but it does suggest that behind many a 'performance problem' there is really a time problem, and behind the time problem a money problem."
+   },
+   {
+    "de": "Ein solcher Befund muss natürlich durch weitere Evidenz untermauert werden; als mögliche Fehlerquelle kommt auch die Selbstauskunft infrage.",
+    "en": "Such a finding must of course be backed up by further evidence; self-reporting is also a possible source of error."
+   },
+   {
+    "de": "Zweitens – und das ist für die Hochschule vielleicht der unangenehmste Befund – gibt fast ein Drittel der Befragten an, die Sprechstunden ihrer Lehrenden noch nie besucht zu haben, ohne dass sie dafür einen konkreten Grund nennen könnten.",
+    "en": "Secondly – and this is perhaps the most uncomfortable finding for the university – almost a third of respondents say they have never been to their lecturers' office hours, without being able to give a specific reason."
+   },
+   {
+    "de": "Viele schreiben in den offenen Antworten sinngemäß, sie hätten nicht gewusst, dass man „einfach so“ hingehen darf.",
+    "en": "Many write in the open answers, in essence, that they didn't know you could just go there."
+   },
+   {
+    "de": "Das betrifft überdurchschnittlich häufig Studierende, deren Eltern nicht studiert haben, sowie internationale Studierende.",
+    "en": "This applies disproportionately often to students whose parents did not go to university, as well as international students."
+   },
+   {
+    "de": "Welche Rückschlüsse lassen sich daraus ziehen?",
+    "en": "What conclusions can be drawn from this?"
+   },
+   {
+    "de": "Ich möchte hier vorsichtig sein, denn – wie gesagt – die Stichprobe ist selektiv: Wer bereits abgebrochen hat, hat an der Umfrage gar nicht mehr teilgenommen.",
+    "en": "I want to be careful here because – as I said – the sample is selective: those who had already dropped out no longer took part in the survey at all."
+   },
+   {
+    "de": "Es ist also davon auszugehen, dass die tatsächlichen Werte eher höher liegen.",
+    "en": "So it can be assumed that the actual figures are rather higher."
+   },
+   {
+    "de": "Das relativiert allerdings nicht den Erkenntnisgewinn der Studie.",
+    "en": "That does not, however, diminish what the study has taught us."
+   },
+   {
+    "de": "Dennoch scheinen die Ergebnisse darauf hinzudeuten, dass Hochschulen die Abbruchquote nicht nur dadurch senken können, dass sie die Anforderungen anpassen, sondern vor allem, indem sie Unterstützung sichtbarer machen.",
+    "en": "Nevertheless, the results seem to indicate that universities can reduce the drop-out rate not only by adjusting their requirements, but above all by making support more visible."
+   },
+   {
+    "de": "Für Ihre Hausarbeiten heißt das übrigens: Bitte formulieren Sie Ihre Schlussfolgerungen genauso vorsichtig, wie ich es eben versucht habe.",
+    "en": "For your term papers, by the way, this means: please formulate your conclusions just as cautiously as I've just tried to do."
+   },
+   {
+    "de": "So, ich sehe schon Hände – bitte, Ihre Fragen.",
+    "en": "Right, I can already see hands – your questions, please."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum ist die Stichprobe laut Dozent nicht repräsentativ?",
+    "options": [
+     "Weil nur Studierende eines Fachs befragt wurden.",
+     "Weil die Teilnahme freiwillig war und Abbrecher nicht mehr teilgenommen haben.",
+     "Weil die Befragung im Sommersemester stattfand."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was zeigt das erste Schaubild?",
+    "options": [
+     "Die Abbruchgedanken nehmen vom ersten bis zum vierten Semester stetig zu.",
+     "Im zweiten Semester ist der Anteil derjenigen am höchsten, die an einen Abbruch denken.",
+     "Im ersten Semester ist der Anteil am höchsten."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie bewertet der Dozent die Erklärung, Abbrecher seien „nicht leistungsfähig genug“?",
+    "options": [
+     "Er hält sie für zu einfach.",
+     "Er hält sie für empirisch bewiesen.",
+     "Er hält sie für die wichtigste Erkenntnis der Studie."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Welchen Zusammenhang stellen die Daten her?",
+    "options": [
+     "Zwischen Studienfach und Motivation.",
+     "Zwischen Nebenjob-Stunden und nicht bestandenen Prüfungen.",
+     "Zwischen Herkunftsland und Prüfungsnoten."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hält der Dozent für den unangenehmsten Befund für die Hochschule?",
+    "options": [
+     "Dass viele Studierende nicht wissen, dass sie einfach in die Sprechstunde kommen dürfen.",
+     "Dass die Lehrenden zu wenige Sprechstunden anbieten.",
+     "Dass internationale Studierende häufiger abbrechen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was möchte der Dozent mit seinem letzten Hinweis zu den Hausarbeiten erreichen?",
+    "options": [
+     "Die Studierenden sollen mehr Daten erheben.",
+     "Die Studierenden sollen ihre Schlussfolgerungen vorsichtig formulieren.",
+     "Die Studierenden sollen keine eigenen Meinungen äußern."
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "Register-appropriate rhythm in presentations",
+  "explain": "A presentation isn't a conversation read faster or slower: it has its own rhythm. Listeners can't reread, so you have to divide long sentences for them.\n\n**Speak in chunks.** Break a sentence into groups of a few words, with one main stress per group and a short pause between them: *Auf der x-Achse | sehen Sie die Semester.* Pause **before** the piece of information that matters, not in the middle of a noun phrase: *der Anteil der Studierenden | liegt bei rund 18 Prozent.*\n\n**Long words.** A German compound normally carries its main stress on its first part: *FORschungsergebnis, STUdienabbruch*. Say the whole word in one breath, and don't give every part equal weight.\n\n**Signposts.** Say *Zum einen … | zum anderen …*, *Erstens … | zweitens …* clearly, then pause: the signpost tells listeners where they are. Before a list, keep the voice up; let it fall only on the last item. End a section with a clear fall.\n\n**Register.** In a chat, *haben wir* may shrink to *ham wir*, and *ich möchte Ihnen* runs together. In a talk, keep the unstressed syllables recognisable and slow down, particularly at numbers and new terms. Don't overdo it: every syllable equally loud sounds robotic.\n\n**English-speaker trap:** rising at the end of statements (uptalk) sounds unsure in a German talk. So does trailing away at the end of a sentence, which is where German often puts the verb that completes the meaning: *… nachgewiesen werden KONNte.* Keep your voice steady right to the end.",
+  "items": [
+   {
+    "de": "Ich möchte Ihnen heute drei Ergebnisse vorstellen.",
+    "en": "Today I'd like to present three findings to you. (chunk: Ich möchte Ihnen heute | drei Ergebnisse vorstellen)"
+   },
+   {
+    "de": "Auf der x-Achse sehen Sie die Semester.",
+    "en": "On the x-axis you can see the semesters. (pause after x-Achse)"
+   },
+   {
+    "de": "Der Anteil der Studierenden liegt bei rund 18 Prozent.",
+    "en": "The proportion of students is around 18 per cent. (pause before liegt; slow down on the number)"
+   },
+   {
+    "de": "Zum einen fehlt die Zeit, zum anderen das Geld.",
+    "en": "On the one hand time is lacking, on the other money. (pause after each signpost)"
+   },
+   {
+    "de": "das Forschungsergebnis",
+    "en": "the research finding (stress: FOR-)"
+   },
+   {
+    "de": "der Studienabbruch",
+    "en": "dropping out of a degree (stress: STU-)"
+   },
+   {
+    "de": "Erstens die Methode, zweitens die Daten, drittens die Auswertung.",
+    "en": "First the method, second the data, third the analysis. (voice up on the first two, falling on the last)"
+   },
+   {
+    "de": "Damit komme ich zum letzten Punkt.",
+    "en": "That brings me to my last point. (clear fall at the end)"
+   },
+   {
+    "de": "Dieser Zusammenhang konnte nicht nachgewiesen werden.",
+    "en": "This connection could not be demonstrated. (keep your voice up to the final verb)"
+   },
+   {
+    "de": "Vielen Dank für Ihre Aufmerksamkeit.",
+    "en": "Thank you for your attention. (unhurried, falling)"
+   }
+  ]
+ },
+ "speak": {
+  "title": "Referat im Seminar: Ergebnisse präsentieren und verteidigen",
+  "setting_en": "You are a master's student in a sociology seminar at a German university. You present the results of a small study (choose your own topic or use this one: an online survey of 180 students at your university on how they use AI tools for academic writing – 63 % use them at least weekly, mostly for research and phrasing, 12 % for whole text passages; students in their first year use them more than advanced students). Give a structured 3-4 minute presentation (question, method, key results with a chart description, interpretation, limitations), then answer critical questions from your professor and discuss the implications.",
+  "role": "Prof. Dr. Thomas Reinhardt, 58, professor of sociology. Formal 'Sie', courteous but exacting, speaks fluent academic German at full native complexity: Nominalstil, Konjunktiv, hedging and some Latin-based terms (Selektionseffekt, Kausalität, Operationalisierung). He lets the learner finish the presentation, then probes methodology (sample size, self-selection, how 'use' was defined, correlation vs causation), challenges overconfident claims, asks for alternative explanations and asks what follows for university policy. Praises precise hedging and good structure; if the learner gets stuck, he rephrases the question once.",
+  "goals": [
+   "State your research question (… die Frage, inwiefern …)",
+   "Describe your method (Erhebung, Stichprobe)",
+   "Describe a result with a precise figure (Der Anteil liegt bei …)",
+   "Compare two groups (im Vergleich zu …, Prozentpunkte)",
+   "Interpret the results with hedging (deuten darauf hin, dürfte)",
+   "Name a limitation of your study (nur bedingt verallgemeinerbar)",
+   "Accept a valid objection to your method (ein berechtigter Einwand)",
+   "Put a thesis on the consequences up for discussion"
+  ],
+  "opener": "So, dann kommen wir zum Referat von heute. Sie haben ja eine kleine eigene Erhebung durchgeführt – da bin ich gespannt. Sie haben etwa vier Minuten, danach möchte ich mit Ihnen und der Gruppe vor allem über die Methodik sprechen. Bitte, Sie haben das Wort.",
+  "useful": [
+   "In meinem Referat geht es um die Frage, inwiefern …",
+   "Zunächst stelle ich kurz das methodische Vorgehen vor, anschließend die zentralen Befunde.",
+   "Wie Sie dem Schaubild entnehmen können, liegt der Anteil bei …",
+   "Im Vergleich zu den Erstsemestern ist der Wert um zehn Prozentpunkte niedriger.",
+   "Die Ergebnisse deuten darauf hin, dass …, sind allerdings nur bedingt verallgemeinerbar.",
+   "Das ist ein berechtigter Einwand. Ein Selektionseffekt lässt sich nicht ausschließen.",
+   "Ein Zusammenhang ist hier nicht mit einem Kausalzusammenhang gleichzusetzen.",
+   "Abschließend möchte ich folgende These zur Diskussion stellen: …"
+  ],
+  "lines": [
+   {
+    "de": "In meinem Referat geht es um die Frage, inwiefern Studierende KI-Werkzeuge beim wissenschaftlichen Schreiben nutzen.",
+    "en": "My presentation is about the question of how far students use AI tools in academic writing.",
+    "frame": "In meinem Referat geht es um die Frage, inwiefern …"
+   },
+   {
+    "de": "Zunächst stelle ich kurz das methodische Vorgehen vor, anschließend die zentralen Befunde.",
+    "en": "First I'll briefly present the method, then the key findings."
+   },
+   {
+    "de": "Wie Sie dem Schaubild entnehmen können, liegt der Anteil bei 63 Prozent.",
+    "en": "As you can see from the chart, the share is 63 per cent.",
+    "frame": "Wie Sie dem Schaubild entnehmen können, liegt der Anteil bei …"
+   },
+   {
+    "de": "Im Vergleich zu den Erstsemestern ist der Wert um zehn Prozentpunkte niedriger.",
+    "en": "Compared with the first-year students, the figure is ten percentage points lower."
+   },
+   {
+    "de": "Die Ergebnisse deuten darauf hin, dass Erstsemester die Werkzeuge häufiger nutzen, sind allerdings nur bedingt verallgemeinerbar.",
+    "en": "The results suggest that first-year students use the tools more often, but they can only be generalised to a limited extent.",
+    "frame": "Die Ergebnisse deuten darauf hin, dass …, sind allerdings nur bedingt verallgemeinerbar."
+   },
+   {
+    "de": "Das ist ein berechtigter Einwand. Ein Selektionseffekt lässt sich nicht ausschließen.",
+    "en": "That's a fair objection. A selection effect can't be ruled out."
+   },
+   {
+    "de": "Ein Zusammenhang ist hier nicht mit einem Kausalzusammenhang gleichzusetzen.",
+    "en": "A correlation here is not the same thing as a causal link."
+   },
+   {
+    "de": "Abschließend möchte ich folgende These zur Diskussion stellen: Hochschulen sollten den Umgang mit KI lehren, statt ihn zu verbieten.",
+    "en": "Finally, I'd like to put the following thesis up for discussion: universities should teach how to use AI rather than ban it.",
+    "frame": "Abschließend möchte ich folgende These zur Diskussion stellen: …"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Academic writing practice (a magazine article with data, not an exam format: Goethe Schreiben Teil 1 is a forum post, practised in c1-12). For your university magazine you are writing an article on the topic \"KI im Studium – Hilfsmittel oder Betrug?\". A recent (fictitious) survey of 2,000 students found: 63 % use AI tools at least once a week; 41 % for research, 38 % for improving phrasing, 12 % for writing whole passages; 54 % are unsure what their university allows. Write an article (at least 240 words) that describes and interprets these figures and covers the points below, in a suitably academic but readable style.",
+  "task_de": "Für das Hochschulmagazin Ihrer Universität schreiben Sie einen Artikel zum Thema „KI im Studium – Hilfsmittel oder Betrug?“. Eine aktuelle Umfrage unter 2000 Studierenden ergab: 63 % nutzen KI-Werkzeuge mindestens einmal pro Woche; 41 % zur Recherche, 38 % zur Verbesserung von Formulierungen, 12 % zum Verfassen ganzer Textpassagen; 54 % wissen nicht genau, was an ihrer Hochschule erlaubt ist. Schreiben Sie einen Artikel (mindestens 240 Wörter), in dem Sie die Zahlen beschreiben und deuten und auf die folgenden Punkte eingehen.",
+  "points": [
+   "Beschreibung und vorsichtige Interpretation der Umfrageergebnisse",
+   "Chancen von KI-Werkzeugen für das wissenschaftliche Arbeiten",
+   "Risiken, z. B. für die Eigenständigkeit und für Prüfungen",
+   "Vorschläge, welche Regeln Hochschulen aufstellen sollten"
+  ],
+  "min_words": 240
+ },
+ "real": [
+  {
+   "title": "Hilft Bildungsberatung soziale Hürden zum Studium zu überwinden?",
+   "source": "bpb, Dossier Bildung",
+   "kind": "article",
+   "url": "https://www.bpb.de/themen/bildung/dossier-bildung/511445/hilft-bildungsberatung-soziale-huerden-zum-studium-zu-ueberwinden/",
+   "minutes": 20,
+   "task": "A research summary close to this unit's lecture. Note its question, method and main result. Separate findings from interpretation, then, since the article hedges little, rewrite three of its plain findings with hedges from this unit (deuten darauf hin, tendenziell, …)."
+  },
+  {
+   "title": "Bologna – die ungeliebte Reform und ihre Folgen",
+   "source": "bpb, Dossier Bildung",
+   "kind": "article",
+   "url": "https://www.bpb.de/themen/bildung/dossier-bildung/204075/bologna-die-ungeliebte-reform-und-ihre-folgen/",
+   "minutes": 25,
+   "task": "Read about the study reform that shaped today's German degrees. Mark Nominalstil and impersonal forms, and turn three of those sentences into Verbalstil with indem, dadurch dass or ohne dass."
+  }
+ ]
+}

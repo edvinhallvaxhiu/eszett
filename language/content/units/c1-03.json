@@ -1,0 +1,1237 @@
+{
+ "id": "c1-03",
+ "level": "C1",
+ "title": "Wissen und Forschung",
+ "title_en": "Knowledge and research",
+ "can_do": [
+  "Follow a lecture or academic text on how research works and evaluate the speaker's argument",
+  "Use and understand the passive with modal verbs in all tenses, including perfect forms and subordinate clauses",
+  "Vary academic style with alternatives to the passive (sich lassen, sein/bleiben + zu, es gilt, -bar/-lich)",
+  "Discuss the quality of evidence precisely (sample, correlation vs. causality, replication, peer review)",
+  "Write an argued essay on science communication for an academic readership"
+ ],
+ "words": [
+  {
+   "de": "die Evidenz",
+   "en": "(scientific) evidence (academic; everyday: Belege, Beweise). Careful: the adjective 'evident' means 'obvious'",
+   "pos": "noun",
+   "ex": "Für die Wirksamkeit des Mittels gibt es kaum Evidenz.",
+   "ex_en": "There's hardly any evidence that the remedy works.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "evidenzbasiert",
+   "en": "evidence-based",
+   "pos": "adj",
+   "ex": "Politik sollte möglichst evidenzbasiert entscheiden.",
+   "ex_en": "Policy decisions should be as evidence-based as possible."
+  },
+  {
+   "de": "der Befund",
+   "en": "finding(s) (of a study or a medical examination)",
+   "pos": "noun",
+   "ex": "Der Befund ließ sich in einer zweiten Studie nicht bestätigen.",
+   "ex_en": "The finding couldn't be confirmed in a second study.",
+   "plural": "die Befunde"
+  },
+  {
+   "de": "der Erkenntnisgewinn",
+   "en": "gain in knowledge, new insight",
+   "pos": "noun",
+   "ex": "Der Erkenntnisgewinn der Studie ist überschaubar.",
+   "ex_en": "The study adds little to what we know.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Stand der Forschung",
+   "en": "the state of research, current knowledge",
+   "pos": "phrase",
+   "ex": "Nach dem aktuellen Stand der Forschung ist ein Zusammenhang wahrscheinlich.",
+   "ex_en": "According to the current state of research, a link is likely."
+  },
+  {
+   "de": "die Stichprobe",
+   "en": "sample (of people or data); spot check",
+   "pos": "noun",
+   "ex": "Mit einer Stichprobe von 40 Personen lassen sich keine allgemeinen Aussagen treffen.",
+   "ex_en": "With a sample of 40 people, no general statements can be made.",
+   "plural": "die Stichproben"
+  },
+  {
+   "de": "repräsentativ",
+   "en": "representative",
+   "pos": "adj",
+   "ex": "Die Umfrage ist repräsentativ für die Bevölkerung ab 18 Jahren.",
+   "ex_en": "The survey is representative of the population aged 18 and over."
+  },
+  {
+   "de": "der Proband / die Probandin",
+   "en": "test subject, participant (in a study)",
+   "pos": "noun",
+   "ex": "Die Probanden wussten nicht, ob sie das Medikament oder ein Placebo erhielten.",
+   "ex_en": "The participants didn't know whether they were receiving the drug or a placebo.",
+   "plural": "die Probanden / die Probandinnen"
+  },
+  {
+   "de": "die Kontrollgruppe",
+   "en": "control group",
+   "pos": "noun",
+   "ex": "Ohne Kontrollgruppe ist das Ergebnis kaum zu deuten.",
+   "ex_en": "Without a control group, the result can hardly be interpreted.",
+   "plural": "die Kontrollgruppen"
+  },
+  {
+   "de": "die Doppelblindstudie",
+   "en": "double-blind study",
+   "pos": "noun",
+   "ex": "Erst eine Doppelblindstudie kann die Wirkung zuverlässig belegen.",
+   "ex_en": "Only a double-blind study can reliably prove the effect.",
+   "plural": "die Doppelblindstudien"
+  },
+  {
+   "de": "die Metaanalyse",
+   "en": "meta-analysis",
+   "pos": "noun",
+   "ex": "Eine Metaanalyse fasst die Ergebnisse vieler Einzelstudien zusammen.",
+   "ex_en": "A meta-analysis combines the results of many individual studies.",
+   "plural": "die Metaanalysen"
+  },
+  {
+   "de": "die Korrelation",
+   "en": "correlation",
+   "pos": "noun",
+   "ex": "Eine Korrelation ist noch kein Beweis für einen ursächlichen Zusammenhang.",
+   "ex_en": "A correlation is not yet proof of a causal link.",
+   "plural": "die Korrelationen"
+  },
+  {
+   "de": "die Kausalität",
+   "en": "causality",
+   "pos": "noun",
+   "ex": "Ob hier Kausalität vorliegt, bleibt zu prüfen.",
+   "ex_en": "Whether there is causality here remains to be tested.",
+   "plural": "die Kausalitäten"
+  },
+  {
+   "de": "statistisch signifikant",
+   "en": "statistically significant",
+   "pos": "phrase",
+   "ex": "Der Unterschied zwischen den Gruppen war statistisch nicht signifikant.",
+   "ex_en": "The difference between the groups was not statistically significant."
+  },
+  {
+   "de": "die Verzerrung",
+   "en": "bias, distortion (also: der Bias)",
+   "pos": "noun",
+   "ex": "Wer nur Freiwillige befragt, riskiert eine systematische Verzerrung.",
+   "ex_en": "If you only survey volunteers, you risk a systematic bias.",
+   "plural": "die Verzerrungen"
+  },
+  {
+   "de": "die Replikation",
+   "en": "replication (repeating a study to test its result)",
+   "pos": "noun",
+   "ex": "Die Replikation des berühmten Experiments scheiterte.",
+   "ex_en": "The replication of the famous experiment failed.",
+   "plural": "die Replikationen"
+  },
+  {
+   "de": "replizieren",
+   "en": "to replicate",
+   "pos": "verb",
+   "ex": "Viele Befunde der Sozialpsychologie konnten nicht repliziert werden.",
+   "ex_en": "Many findings in social psychology could not be replicated.",
+   "forms": "repliziert, replizierte, hat repliziert"
+  },
+  {
+   "de": "das Begutachtungsverfahren",
+   "en": "peer-review process (also: das Peer-Review)",
+   "pos": "noun",
+   "ex": "Das Begutachtungsverfahren dauerte fast ein Jahr.",
+   "ex_en": "The peer-review process took almost a year.",
+   "plural": "die Begutachtungsverfahren"
+  },
+  {
+   "de": "der Gutachter / die Gutachterin",
+   "en": "reviewer, referee; expert assessor",
+   "pos": "noun",
+   "ex": "Zwei Gutachter verlangten zusätzliche Analysen.",
+   "ex_en": "Two reviewers asked for additional analyses.",
+   "plural": "die Gutachter / die Gutachterinnen"
+  },
+  {
+   "de": "begutachten",
+   "en": "to review, assess (as an expert)",
+   "pos": "verb",
+   "ex": "Der Artikel wurde von unabhängigen Fachleuten begutachtet.",
+   "ex_en": "The article was reviewed by independent experts.",
+   "forms": "begutachtet, begutachtete, hat begutachtet"
+  },
+  {
+   "de": "die Fachzeitschrift",
+   "en": "academic / specialist journal",
+   "pos": "noun",
+   "ex": "Die Ergebnisse erschienen in einer angesehenen Fachzeitschrift.",
+   "ex_en": "The results appeared in a respected journal.",
+   "plural": "die Fachzeitschriften"
+  },
+  {
+   "de": "der Preprint",
+   "en": "preprint (a paper published before peer review); das Preprint also occurs",
+   "pos": "noun",
+   "ex": "Während der Pandemie wurden viele Preprints zitiert, bevor sie begutachtet waren.",
+   "ex_en": "During the pandemic, many preprints were cited before they had been reviewed.",
+   "plural": "die Preprints"
+  },
+  {
+   "de": "der Interessenkonflikt",
+   "en": "conflict of interest",
+   "pos": "noun",
+   "ex": "Die Autorinnen müssen mögliche Interessenkonflikte offenlegen.",
+   "ex_en": "The authors must disclose possible conflicts of interest.",
+   "plural": "die Interessenkonflikte"
+  },
+  {
+   "de": "die Drittmittel (Pl.)",
+   "en": "third-party funding (research money from outside the university's own budget)",
+   "pos": "noun",
+   "ex": "Ein Großteil der Forschung wird inzwischen über Drittmittel finanziert.",
+   "ex_en": "Much research is now financed through third-party funding.",
+   "plural": "–"
+  },
+  {
+   "de": "die Methodik",
+   "en": "methodology",
+   "pos": "noun",
+   "ex": "An der Methodik der Studie gibt es berechtigte Zweifel.",
+   "ex_en": "There are justified doubts about the study's methodology.",
+   "plural": "die Methodiken"
+  },
+  {
+   "de": "die Fachwelt",
+   "en": "the experts, the scientific / professional community",
+   "pos": "noun",
+   "ex": "In der Fachwelt stieß die These auf Skepsis.",
+   "ex_en": "The thesis met with scepticism among experts.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Konsens",
+   "en": "consensus",
+   "pos": "noun",
+   "ex": "Über die Ursachen des Klimawandels herrscht wissenschaftlicher Konsens.",
+   "ex_en": "There's a scientific consensus on the causes of climate change.",
+   "plural": "die Konsense"
+  },
+  {
+   "de": "der Laie",
+   "en": "layperson, non-expert",
+   "pos": "noun",
+   "ex": "Für Laien ist der Fachartikel kaum verständlich.",
+   "ex_en": "The specialist article is hardly comprehensible to laypeople.",
+   "plural": "die Laien"
+  },
+  {
+   "de": "der Fachjargon",
+   "en": "jargon",
+   "pos": "noun",
+   "ex": "Sie erklärt komplizierte Zusammenhänge ohne Fachjargon.",
+   "ex_en": "She explains complex connections without jargon.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Wissenschaftskommunikation",
+   "en": "science communication",
+   "pos": "noun",
+   "ex": "Gute Wissenschaftskommunikation macht auch Unsicherheiten transparent.",
+   "ex_en": "Good science communication also makes uncertainties transparent.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Elfenbeinturm",
+   "en": "ivory tower",
+   "pos": "noun",
+   "ex": "Forschende sollten den Elfenbeinturm öfter verlassen.",
+   "ex_en": "Researchers should leave the ivory tower more often.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Fehlerquelle",
+   "en": "source of error",
+   "pos": "noun",
+   "ex": "Eine mögliche Fehlerquelle ist die ungenaue Messung.",
+   "ex_en": "One possible source of error is inaccurate measurement.",
+   "plural": "die Fehlerquellen"
+  },
+  {
+   "de": "widerlegen",
+   "en": "to refute, disprove; inseparable",
+   "pos": "verb",
+   "ex": "Die These wurde inzwischen mehrfach widerlegt.",
+   "ex_en": "The thesis has since been refuted several times.",
+   "forms": "widerlegt, widerlegte, hat widerlegt"
+  },
+  {
+   "de": "untermauern",
+   "en": "to underpin, back up (with evidence); inseparable",
+   "pos": "verb",
+   "ex": "Neue Daten untermauern die Vermutung.",
+   "ex_en": "New data back up the assumption.",
+   "forms": "untermauert, untermauerte, hat untermauert"
+  },
+  {
+   "de": "ableiten aus + Dat.",
+   "en": "to derive from, infer from; separable",
+   "pos": "verb",
+   "ex": "Aus einer einzigen Studie lassen sich keine Empfehlungen ableiten.",
+   "ex_en": "No recommendations can be derived from a single study.",
+   "forms": "leitet ab, leitete ab, hat abgeleitet"
+  },
+  {
+   "de": "verallgemeinern",
+   "en": "to generalise",
+   "pos": "verb",
+   "ex": "Man darf die Ergebnisse nicht vorschnell verallgemeinern.",
+   "ex_en": "You mustn't generalise the results too hastily.",
+   "forms": "verallgemeinert, verallgemeinerte, hat verallgemeinert"
+  },
+  {
+   "de": "quantifizieren",
+   "en": "to quantify",
+   "pos": "verb",
+   "ex": "Der Effekt lässt sich nur schwer quantifizieren.",
+   "ex_en": "The effect is hard to quantify.",
+   "forms": "quantifiziert, quantifizierte, hat quantifiziert"
+  },
+  {
+   "de": "publizieren",
+   "en": "to publish (academic; everyday: veröffentlichen)",
+   "pos": "verb",
+   "ex": "Negative Ergebnisse werden seltener publiziert.",
+   "ex_en": "Negative results are published less often.",
+   "forms": "publiziert, publizierte, hat publiziert"
+  },
+  {
+   "de": "offenlegen",
+   "en": "to disclose, make public; separable",
+   "pos": "verb",
+   "ex": "Die Forschenden haben ihre Rohdaten offengelegt.",
+   "ex_en": "The researchers have made their raw data public.",
+   "forms": "legt offen, legte offen, hat offengelegt"
+  },
+  {
+   "de": "falsifizieren",
+   "en": "to falsify (show to be false, in Popper's sense – not 'to fake', which is fälschen)",
+   "pos": "verb",
+   "ex": "Eine wissenschaftliche Theorie muss sich grundsätzlich falsifizieren lassen.",
+   "ex_en": "A scientific theory must in principle be falsifiable.",
+   "forms": "falsifiziert, falsifizierte, hat falsifiziert"
+  },
+  {
+   "de": "relativieren",
+   "en": "to qualify, put into perspective",
+   "pos": "verb",
+   "ex": "Spätere Studien relativierten den spektakulären Befund.",
+   "ex_en": "Later studies put the spectacular finding into perspective.",
+   "forms": "relativiert, relativierte, hat relativiert"
+  },
+  {
+   "de": "zurückziehen",
+   "en": "to withdraw, retract (a paper); separable",
+   "pos": "verb",
+   "ex": "Die Zeitschrift zog den Artikel wegen manipulierter Daten zurück.",
+   "ex_en": "The journal retracted the article because of manipulated data.",
+   "forms": "zieht zurück, zog zurück, hat zurückgezogen"
+  },
+  {
+   "de": "stichhaltig",
+   "en": "sound, valid (of an argument or evidence)",
+   "pos": "adj",
+   "ex": "Für diese Behauptung gibt es keine stichhaltigen Belege.",
+   "ex_en": "There's no sound evidence for this claim."
+  },
+  {
+   "de": "fundiert",
+   "en": "well-founded, solid",
+   "pos": "adj",
+   "ex": "Sie gab eine fundierte Einschätzung ab.",
+   "ex_en": "She gave a well-founded assessment."
+  },
+  {
+   "de": "aussagekräftig",
+   "en": "meaningful, conclusive (of data, results)",
+   "pos": "adj",
+   "ex": "Die Daten sind wenig aussagekräftig.",
+   "ex_en": "The data aren't very conclusive."
+  },
+  {
+   "de": "vorläufig",
+   "en": "provisional, preliminary",
+   "pos": "adj",
+   "ex": "Die vorläufigen Ergebnisse sind vielversprechend.",
+   "ex_en": "The preliminary results are promising."
+  },
+  {
+   "de": "empirisch",
+   "en": "empirical",
+   "pos": "adj",
+   "ex": "Die These ist empirisch gut belegt.",
+   "ex_en": "The thesis is empirically well supported."
+  },
+  {
+   "de": "valide",
+   "en": "valid (measuring what it claims to measure)",
+   "pos": "adj",
+   "ex": "Ist der Fragebogen überhaupt valide?",
+   "ex_en": "Is the questionnaire even valid?"
+  },
+  {
+   "de": "renommiert",
+   "en": "renowned",
+   "pos": "adj",
+   "ex": "Sie forscht an einem renommierten Institut in Heidelberg.",
+   "ex_en": "She does research at a renowned institute in Heidelberg."
+  },
+  {
+   "de": "unzulässig",
+   "en": "impermissible, unjustified",
+   "pos": "adj",
+   "ex": "Das ist eine unzulässige Verallgemeinerung.",
+   "ex_en": "That's an unjustified generalisation."
+  },
+  {
+   "de": "vorbehaltlich + Gen.",
+   "en": "subject to (formal)",
+   "pos": "prep",
+   "ex": "Vorbehaltlich der Begutachtung soll der Artikel im Herbst erscheinen.",
+   "ex_en": "Subject to peer review, the article is to appear in the autumn."
+  },
+  {
+   "de": "streng genommen",
+   "en": "strictly speaking",
+   "pos": "phrase",
+   "ex": "Streng genommen beweist die Studie gar nichts.",
+   "ex_en": "Strictly speaking, the study doesn't prove anything at all."
+  },
+  {
+   "de": "den Nachweis erbringen (für + Akk.)",
+   "en": "to provide proof (of)",
+   "pos": "phrase",
+   "ex": "Bisher konnte niemand den Nachweis erbringen, dass das Mittel wirkt.",
+   "ex_en": "So far nobody has been able to prove that the remedy works."
+  },
+  {
+   "de": "Rückschlüsse ziehen auf + Akk.",
+   "en": "to draw conclusions about",
+   "pos": "phrase",
+   "ex": "Aus Tierversuchen kann man nur bedingt Rückschlüsse auf den Menschen ziehen.",
+   "ex_en": "Animal experiments allow only limited conclusions about humans."
+  },
+  {
+   "de": "etw. in Zweifel ziehen",
+   "en": "to call something into question",
+   "pos": "phrase",
+   "ex": "Kritiker ziehen die Unabhängigkeit der Studie in Zweifel.",
+   "ex_en": "Critics call the study's independence into question."
+  },
+  {
+   "de": "etw. einer Prüfung unterziehen",
+   "en": "to subject something to scrutiny / a review",
+   "pos": "phrase",
+   "ex": "Alle Daten wurden einer erneuten Prüfung unterzogen.",
+   "ex_en": "All the data were subjected to a fresh review."
+  },
+  {
+   "de": "Fragen aufwerfen",
+   "en": "to raise questions",
+   "pos": "phrase",
+   "ex": "Die Ergebnisse werfen neue Fragen auf.",
+   "ex_en": "The results raise new questions."
+  },
+  {
+   "de": "auf wackligen Füßen stehen",
+   "en": "to be on shaky ground",
+   "pos": "phrase",
+   "ex": "Die Theorie steht auf wackligen Füßen.",
+   "ex_en": "The theory is on shaky ground."
+  },
+  {
+   "de": "mit Vorsicht zu genießen sein",
+   "en": "to be taken with a pinch of salt",
+   "pos": "phrase",
+   "ex": "Solche Online-Umfragen sind mit Vorsicht zu genießen.",
+   "ex_en": "Online polls like these should be taken with a pinch of salt."
+  },
+  {
+   "de": "Licht ins Dunkel bringen",
+   "en": "to shed light on (an unclear matter)",
+   "pos": "phrase",
+   "ex": "Eine neue Langzeitstudie soll Licht ins Dunkel bringen.",
+   "ex_en": "A new long-term study is meant to shed light on the matter."
+  },
+  {
+   "de": "jdn. zurate ziehen (auch: zu Rate ziehen)",
+   "en": "to consult someone",
+   "pos": "phrase",
+   "ex": "Für die Auswertung zog das Team eine Statistikerin zurate.",
+   "ex_en": "For the analysis the team consulted a statistician."
+  },
+  {
+   "de": "es gilt, … zu …",
+   "en": "it is necessary / the task is to … (formal)",
+   "pos": "phrase",
+   "ex": "Nun gilt es, die Befunde unabhängig zu überprüfen.",
+   "ex_en": "Now the task is to check the findings independently."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "passiv-modalverben-c1",
+   "title": "Passiv mit Modalverben in allen Zeitformen",
+   "explain": "Academic and technical German is full of passive sentences with modal verbs: what *must be checked*, *could not be replicated*, *should have been disclosed*. The forms are regular, but the perfect tenses and subordinate clauses are among the trickiest structures in German.\n\nThe core is the **passive infinitive** (past participle + *werden*) plus a conjugated modal verb: *geprüft werden **müssen***.\n\n| tense | main clause | subordinate clause (*…, dass …*) |\n|---|---|---|\n| Präsens | *Die Studie **muss** geprüft werden.* | *… die Studie geprüft werden **muss**.* |\n| Präteritum | *Die Studie **musste** geprüft werden.* | *… die Studie geprüft werden **musste**.* |\n| Perfekt | *Die Studie **hat** geprüft werden **müssen**.* | *… die Studie **hat** geprüft werden müssen.* |\n| Plusquamperfekt | *Die Studie **hatte** geprüft werden **müssen**.* | *… die Studie **hatte** geprüft werden müssen.* |\n| Futur I | *Die Studie **wird** geprüft werden **müssen**.* | *… die Studie **wird** geprüft werden müssen.* |\n| Konjunktiv II | *Die Studie **müsste** geprüft werden.* | *… die Studie geprüft werden **müsste**.* |\n| Konjunktiv II past | *Die Studie **hätte** geprüft werden **müssen**.* | *… die Studie **hätte** geprüft werden müssen.* |\n\n**Two rules make the compound tenses work**\n1. **Ersatzinfinitiv**: next to another infinitive, the modal's participle (*gemusst*) is replaced by its infinitive (*müssen*): *hat geprüft werden **müssen***, never ~~*gemusst*~~. The auxiliary is always **haben** (because of the modal), even though *werden* on its own takes *sein*.\n2. In subordinate clauses, the finite **hat / hatte / wird / hätte** goes **in front of** the three-verb cluster instead of at the very end: *…, weil die Studie **hat** abgebrochen werden müssen.*\n\n**Examples**\n- *Die Ergebnisse **haben** bislang nicht repliziert werden **können**.* – So far it hasn't been possible to replicate the results.\n- *Der Fehler **hätte** früher entdeckt werden **müssen**.* – The error ought to have been detected earlier.\n- *Die Hypothese **wird** erneut überprüft werden **müssen**.* – The hypothesis will have to be tested again.\n- *Die Autoren bedauern, dass die Studie **hat** abgebrochen werden **müssen**.* – The authors regret that the study had to be discontinued.\n\n**Objective vs. subjective (epistemic) use**\nCompare *Die Proben **mussten** vertauscht werden* (it was necessary to swap them) with *Die Proben **müssen** vertauscht **worden sein*** (they must have been swapped – the speaker's inference). The second uses the **perfect passive infinitive** (*vertauscht worden sein*) and expresses an assumption about the past. Likewise: *Die Daten **können** manipuliert worden sein* – the data may have been manipulated.\n\n**Register**\nThese structures are typical of academic, legal and technical writing. In speech, people avoid the heavy perfect forms and use the Präteritum (*Die Studie musste abgebrochen werden*) or an active sentence with *man* (*Man hat die Studie abbrechen müssen*). In your own writing the Präteritum is often the more elegant choice; the perfect forms matter above all for understanding, and for showing off a little in the exam.\n\n**Pitfalls**\n1. ~~*Die Studie ist abgebrochen worden müssen.*~~ → *Die Studie **hat** abgebrochen werden **müssen**.*\n2. ~~*…, weil die Studie abgebrochen werden müssen hat.*~~ → *…, weil die Studie **hat** abgebrochen werden müssen.*\n3. *hätte … sollen* (should have: a recommendation that was ignored) vs. *hätte … müssen* (it was necessary but didn't happen). Both are correct; *müssen* is stronger.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Die Daten ___ vor der Veröffentlichung geprüft ___. (Präsens, müssen)",
+     "answers": [
+      "müssen | werden"
+     ],
+     "en": "The data must be checked before publication."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Studie ___ wegen methodischer Mängel zurückgezogen ___. (Präteritum, müssen)",
+     "answers": [
+      "musste | werden"
+     ],
+     "en": "The study had to be retracted because of methodological flaws."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Ergebnisse haben bislang nicht repliziert ___ ___. (können)",
+     "answers": [
+      "werden | können"
+     ],
+     "en": "So far it has not been possible to replicate the results."
+    },
+    {
+     "type": "gap",
+     "prompt": "Es ist bekannt, dass der Artikel mehrfach ___ überarbeitet werden ___. (Perfekt, müssen)",
+     "answers": [
+      "hat | müssen"
+     ],
+     "en": "It is known that the article had to be revised several times."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Fehler ___ viel früher entdeckt werden ___.",
+     "answers": [
+      "hätte | müssen"
+     ],
+     "en": "The error should have been detected much earlier.",
+     "hint": "should have been (it was necessary, but didn't happen)"
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Hypothese wird erneut überprüft ___ ___. (Futur, müssen)",
+     "answers": [
+      "werden | müssen"
+     ],
+     "en": "The hypothesis will have to be tested again."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which Perfekt sentence is correct?",
+     "options": [
+      "Die Probanden haben nicht befragt werden können.",
+      "Die Probanden sind nicht befragt worden können.",
+      "Die Probanden haben nicht befragt werden gekonnt."
+     ],
+     "answer": 0,
+     "explain": "Modal verb → auxiliary *haben* and Ersatzinfinitiv *können* at the end."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which subordinate clause is correct?",
+     "options": [
+      "…, weil die Studie hat wiederholt werden müssen.",
+      "…, weil die Studie wiederholt werden müssen hat.",
+      "…, weil die Studie wiederholt werden gemusst hat."
+     ],
+     "answer": 0,
+     "explain": "With an Ersatzinfinitiv, the finite auxiliary goes in front of the verb cluster."
+    },
+    {
+     "type": "choice",
+     "prompt": "„Die Proben müssen vertauscht worden sein.“ What does this mean?",
+     "options": [
+      "The samples must have been mixed up (that's my conclusion).",
+      "The samples had to be swapped.",
+      "The samples must be swapped."
+     ],
+     "answer": 0,
+     "explain": "*müssen* + perfect passive infinitive = an inference about the past (epistemic use)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which version is most natural in spoken German?",
+     "options": [
+      "Man hat die Studie abbrechen müssen.",
+      "Die Studie hat abgebrochen werden müssen.",
+      "Die Studie hatte abgebrochen werden müssen gehabt."
+     ],
+     "answer": 0,
+     "explain": "In speech, people avoid the four-part passive and use *man* + active. The third version is ungrammatical."
+    },
+    {
+     "type": "transform",
+     "prompt": "Passiv: Man muss die Rohdaten offenlegen.",
+     "answers": [
+      "Die Rohdaten müssen offengelegt werden."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Passiv, Perfekt: Man konnte die Ergebnisse nicht reproduzieren.",
+     "answers": [
+      "Die Ergebnisse haben nicht reproduziert werden können."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Passiv: Man hätte die Probanden besser aufklären müssen.",
+     "answers": [
+      "Die Probanden hätten besser aufgeklärt werden müssen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make a dass-clause: Die Studie hat abgebrochen werden müssen. → Die Autoren bedauern, …",
+     "answers": [
+      "Die Autoren bedauern, dass die Studie hat abgebrochen werden müssen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The paper should have been reviewed more carefully.",
+     "answers": [
+      "Der Artikel hätte sorgfältiger begutachtet werden müssen.",
+      "Der Artikel hätte sorgfältiger begutachtet werden sollen.",
+      "Der Artikel hätte sorgfältiger geprüft werden müssen.",
+      "Der Artikel hätte sorgfältiger geprüft werden sollen.",
+      "Die Arbeit hätte sorgfältiger begutachtet werden müssen.",
+      "Die Arbeit hätte sorgfältiger geprüft werden müssen.",
+      "Der Aufsatz hätte sorgfältiger begutachtet werden müssen.",
+      "Der Aufsatz hätte sorgfältiger geprüft werden müssen.",
+      "Die Arbeit hätte sorgfältiger begutachtet werden sollen.",
+      "Die Arbeit hätte sorgfältiger geprüft werden sollen.",
+      "Der Aufsatz hätte sorgfältiger begutachtet werden sollen.",
+      "Der Aufsatz hätte sorgfältiger geprüft werden sollen.",
+      "Das Paper hätte sorgfältiger begutachtet werden müssen.",
+      "Das Paper hätte sorgfältiger begutachtet werden sollen.",
+      "Das Paper hätte sorgfältiger geprüft werden müssen.",
+      "Das Paper hätte sorgfältiger geprüft werden sollen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "bislang",
+      "Die",
+      "haben",
+      "können",
+      "Ergebnisse",
+      "werden",
+      "bestätigt",
+      ".",
+      "nicht"
+     ],
+     "answers": [
+      "Die Ergebnisse haben bislang nicht bestätigt werden können."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the Perfekt: Die Mietpreisbremse musste überprüft werden.",
+     "answers": [
+      "Die Mietpreisbremse hat überprüft werden müssen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Stadtviertel ___ barrierefrei umgebaut werden müssen, aber das Geld fehlte.",
+     "answers": [
+      "hätte"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make a dass-clause: Die Bürgerbeteiligung hätte früher eingeplant werden sollen. → Die Stadt räumt ein, …",
+     "answers": [
+      "Die Stadt räumt ein, dass die Bürgerbeteiligung früher hätte eingeplant werden sollen."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Die Ergebnisse der Studie sind nicht veröffentlicht worden dürfen, weil die Daten zuvor hätten anonymisiert werden müssen.",
+     "answers": [
+      "Die Ergebnisse der Studie haben nicht veröffentlicht werden dürfen, weil die Daten zuvor hätten anonymisiert werden müssen.",
+      "Die Ergebnisse der Studie durften nicht veröffentlicht werden, weil die Daten zuvor hätten anonymisiert werden müssen."
+     ],
+     "explain": "A modal in the Perfekt always takes ***haben*** and a double infinitive: *haben … veröffentlicht werden dürfen*. *worden* does not combine with a modal here. In practice the Präteritum *durften … veröffentlicht werden* is the more usual form."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Untersuchung musste im Frühjahr abgebrochen ___. Nach Ansicht der Ethikkommission hätten die Probanden früher informiert werden ___. Es ist fraglich, ob die Daten überhaupt hätten erhoben werden ___. Da die Stichprobe nicht ___ vergrößert werden können, bleiben die Befunde vorläufig. Künftig ___ alle Verfahren vorab geprüft werden.",
+     "answers": [
+      "werden | müssen | dürfen | hat | sollen",
+      "werden | müssen | dürfen | hat | müssen",
+      "werden | müssen | können | hat | sollen",
+      "werden | müssen | können | hat | müssen",
+      "werden | sollen | dürfen | hat | sollen",
+      "werden | sollen | dürfen | hat | müssen",
+      "werden | sollen | können | hat | sollen",
+      "werden | sollen | können | hat | müssen"
+     ],
+     "en": "The investigation had to be stopped in the spring. In the ethics committee's view, the test subjects should have been informed earlier. It is questionable whether the data should have been collected at all. Since the sample could not be enlarged, the findings remain provisional. In future all procedures are to be checked in advance."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of academic German, describe what went wrong in a research project and what should have been done differently.",
+     "criteria": "Impersonal academic register, with no ich or wir. At least one modal passive in a past tense (musste … werden, or hat … werden können), at least one Konjunktiv II past passive (hätte … werden müssen or sollen), and correct word order in any subordinate clause (hat/hätte before the verb cluster). 3-5 sentences.",
+     "model": "Die Erhebung konnte aufgrund fehlender Mittel nicht wie geplant abgeschlossen werden. Zudem musste die Stichprobe nachträglich verkleinert werden. Eine Kontrollgruppe hätte von Anfang an einbezogen werden müssen. Es ist bedauerlich, dass die Daten nicht früher haben überprüft werden können."
+    }
+   ]
+  },
+  {
+   "id": "passiversatz-c1",
+   "title": "Passiversatz: es gilt zu, bleiben + zu, -lich/-bar, sich lassen",
+   "explain": "Too many *werden*-passives make a text heavy. German has several **alternatives to the passive** (*Passiversatzformen*) that keep the passive meaning – the doer stays in the background – but sound more varied and often more elegant.\n\n| form | meaning | example | = passive with modal |\n|---|---|---|---|\n| **sein + zu** + inf. | can / must be done | *Das Ergebnis **ist** kaum **zu erklären**.* | *kann kaum erklärt werden* |\n| **sich lassen** + inf. | can be done | *Der Effekt **lässt sich** nicht **nachweisen**.* | *kann nicht nachgewiesen werden* |\n| **-bar / -lich** adjective | can be done | *Die Studie ist nicht **wiederholbar**.* | *kann nicht wiederholt werden* |\n| **bleiben + zu** + inf. | still has to be done | *Es **bleibt abzuwarten**, ob …* | *muss (noch) abgewartet werden* |\n| **es gilt, … zu** + inf. | it is necessary / the task is | *Nun **gilt es**, die Daten **zu prüfen**.* | *müssen … geprüft werden* |\n| **gehören** + participle | ought to be (colloquial) | *Das **gehört** verboten!* | *müsste verboten werden* |\n\n**Examples**\n- *Die Rohdaten **sind** bis Jahresende **zu veröffentlichen**.* – The raw data must be published by the end of the year.\n- *Jetzt **gilt es**, verlorenes Vertrauen zurückzugewinnen.* – The task now is to win back lost trust.\n\n**How to build them**\n2. **können** → *sich lassen*, *-bar*, or *sein + zu*. **müssen** → *sein + zu* (rules, instructions), *bleiben + zu* (what is still open), *es gilt zu* (a task, an appeal).\n3. The passive subject stays the subject: *Die Studie kann nicht wiederholt werden* → *Die Studie **lässt sich** nicht wiederholen / **ist** nicht **wiederholbar** / **ist** nicht **zu wiederholen**.*\n4. *es gilt* is impersonal: the object of the infinitive stays an object (*es gilt, die Daten zu schützen*), and *es* disappears when another element takes position 1 (*Jetzt gilt es, …*).\n\n**Fine distinctions**\n- **sein + zu is ambiguous**: *Die Formulare sind auszufüllen* (must) vs. *Der Fehler ist leicht zu übersehen* (can). Context decides; rules and official texts usually mean 'must'.\n- **-bar** is productive with transitive verbs (*machbar, messbar, nachweisbar, widerlegbar*). **-lich** is lexicalised, so you can't invent new ones: *verständlich, unvermeidlich, erhältlich, unbeschreiblich*. Some pairs differ in meaning: *löslich* (soluble, of a substance) vs. *lösbar* (solvable, of a problem).\n\n**Register**\n*sich lassen* and *-bar* are neutral and fine in speech. *sein + zu* sounds official (*Die Gebühr ist im Voraus zu entrichten*); *es gilt* and *bleiben + zu* are typical of essays, speeches and commentary.\n\n**Pitfalls**\n1. ~~*Es gilt mir, …*~~: *es gilt* takes no person. Say *Für mich gilt es, …* or *Ich muss …*.\n2. ~~*Die Studie lässt sich nicht wiederholt werden.*~~ → *lässt sich nicht **wiederholen*** (plain infinitive).\n\n**The *bekommen*-passive (Rezipientenpassiv)**\nGerman can't make the indirect object the subject of a *werden*-passive, so English *I was given a book* is **not** ~~*Ich wurde ein Buch gegeben*~~. There are two correct versions: the Dative stays (*Mir wurde ein Buch geschenkt*), or you use **bekommen / erhalten / kriegen + Partizip II**, which makes the receiver the subject.\n\n| active | *werden*-passive | *bekommen*-passive |\n|---|---|---|\n| *Man bewilligte der Forscherin die Mittel.* | *Der Forscherin wurden die Mittel bewilligt.* | *Die Forscherin **bekam** die Mittel **bewilligt**.* |\n\nIt works with verbs of giving and transfer that take Dative + Accusative: *schenken, schicken, erklären, erstatten, bewilligen, zeigen, entziehen*. **Register:** *bekommen* is neutral, *erhalten* formal, *kriegen* colloquial.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ob sich der Effekt auch in größeren Stichproben zeigt, ___ abzuwarten.",
+     "answers": [
+      "bleibt"
+     ],
+     "en": "Whether the effect also appears in larger samples remains to be seen."
+    },
+    {
+     "type": "gap",
+     "prompt": "Nun ___ es, die Befunde unabhängig zu überprüfen.",
+     "answers": [
+      "gilt"
+     ],
+     "en": "The task now is to check the findings independently."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Ergebnis ___ sich durch Zufall allein nicht erklären.",
+     "answers": [
+      "lässt"
+     ],
+     "en": "The result can't be explained by chance alone."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Fachartikel ist auch für Laien ___. (man kann ihn verstehen)",
+     "answers": [
+      "verständlich"
+     ],
+     "en": "The specialist article can be understood by laypeople too."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Rohdaten sind für alle Forschenden ___. (man kann sie einsehen)",
+     "answers": [
+      "einsehbar",
+      "zugänglich"
+     ],
+     "en": "The raw data can be viewed by all researchers."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die vorläufigen Ergebnisse sind mit Vorsicht ___ ___. (man muss sie vorsichtig deuten)",
+     "answers": [
+      "zu | interpretieren",
+      "zu | deuten",
+      "zu | genießen"
+     ],
+     "en": "The preliminary results are to be interpreted with caution."
+    },
+    {
+     "type": "choice",
+     "prompt": "„Der Fehler ist leicht zu übersehen.“ What does this mean?",
+     "options": [
+      "The error can easily be overlooked.",
+      "The error must be overlooked.",
+      "The error has been overlooked."
+     ],
+     "answer": 0,
+     "explain": "*sein + zu* can mean 'can' or 'must'; with *leicht* it clearly means 'can'."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Folgen sind noch ___. (man kann sie nicht absehen)",
+     "options": [
+      "unabsehbar",
+      "unabsehlich",
+      "unabsehend"
+     ],
+     "answer": 0,
+     "explain": "*-bar* is the productive suffix for 'can be done'; the other forms don't exist."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Es gilt, die Daten der Probanden zu schützen.",
+      "Es gilt mir, die Daten der Probanden zu schützen.",
+      "Es gilt, dass die Daten der Probanden geschützt."
+     ],
+     "answer": 0,
+     "explain": "*es gilt* is impersonal and is followed by a *zu*-infinitive."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use '-bar': Man kann die Studie nicht wiederholen.",
+     "answers": [
+      "Die Studie ist nicht wiederholbar."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'sein + zu': Die Rohdaten müssen veröffentlicht werden.",
+     "answers": [
+      "Die Rohdaten sind zu veröffentlichen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'sich lassen': Man kann den Zusammenhang nicht eindeutig nachweisen.",
+     "answers": [
+      "Der Zusammenhang lässt sich nicht eindeutig nachweisen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'bleiben + zu': Es muss noch geklärt werden, ob die Methode zuverlässig ist.",
+     "answers": [
+      "Es bleibt noch zu klären, ob die Methode zuverlässig ist.",
+      "Es bleibt zu klären, ob die Methode zuverlässig ist.",
+      "Zu klären bleibt noch, ob die Methode zuverlässig ist.",
+      "Zu klären bleibt, ob die Methode zuverlässig ist."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'es gilt' and start with 'Jetzt': Jetzt müssen wir verhindern, dass Vertrauen verloren geht.",
+     "answers": [
+      "Jetzt gilt es zu verhindern, dass Vertrauen verloren geht.",
+      "Jetzt gilt es, zu verhindern, dass Vertrauen verloren geht."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The results cannot be generalised.",
+     "answers": [
+      "Die Ergebnisse lassen sich nicht verallgemeinern.",
+      "Die Ergebnisse sind nicht verallgemeinerbar.",
+      "Die Ergebnisse sind nicht zu verallgemeinern.",
+      "Die Ergebnisse können nicht verallgemeinert werden."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "den",
+      ",",
+      "Es",
+      "akzeptiert",
+      ".",
+      "bleibt",
+      "abzuwarten",
+      "die",
+      "ob",
+      "Fachwelt",
+      "Befund"
+     ],
+     "answers": [
+      "Es bleibt abzuwarten, ob die Fachwelt den Befund akzeptiert."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Forscherin ___ die Fördermittel erst nach zwei Jahren bewilligt. (Präteritum)",
+     "answers": [
+      "bekam",
+      "erhielt",
+      "kriegte"
+     ],
+     "en": "The researcher wasn't granted the funding until two years later."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use bekommen: Den Teilnehmenden wurden die Kosten erstattet.",
+     "answers": [
+      "Die Teilnehmenden bekamen die Kosten erstattet.",
+      "Die Teilnehmenden haben die Kosten erstattet bekommen."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "How do you say *I was given a book*?",
+     "options": [
+      "Ich wurde ein Buch geschenkt.",
+      "Ich bin ein Buch geschenkt worden.",
+      "Mir wurde ein Buch geschenkt."
+     ],
+     "answer": 2,
+     "explain": "The Dative person can't become the subject of a *werden*-passive. Say *Mir wurde …*, or *Ich bekam ein Buch geschenkt*."
+    },
+    {
+     "type": "translate",
+     "prompt": "We were sent the data too late.",
+     "answers": [
+      "Wir bekamen die Daten zu spät zugeschickt.",
+      "Uns wurden die Daten zu spät zugeschickt.",
+      "Die Daten wurden uns zu spät zugeschickt.",
+      "Wir haben die Daten zu spät zugeschickt bekommen.",
+      "Uns sind die Daten zu spät zugeschickt worden.",
+      "Die Daten sind uns zu spät zugeschickt worden.",
+      "Wir erhielten die Daten zu spät zugeschickt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use a -lich adjective: Die Zusage kann nicht widerrufen werden.",
+     "answers": [
+      "Die Zusage ist unwiderruflich."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use sein + zu: Mündliche Absprachen müssen schriftlich bestätigt werden.",
+     "answers": [
+      "Mündliche Absprachen sind schriftlich zu bestätigen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use es gilt: Leere Floskeln müssen vermieden werden.",
+     "answers": [
+      "Es gilt, leere Floskeln zu vermeiden."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ob dahinter Absicht steckte, ___ noch zu klären.",
+     "answers": [
+      "bleibt"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Die Ergebnisse lassen sich nicht ohne Weiteres verallgemeinert werden, zumal die Stichprobe klein war.",
+     "answers": [
+      "Die Ergebnisse lassen sich nicht ohne Weiteres verallgemeinern, zumal die Stichprobe klein war.",
+      "Die Ergebnisse sind nicht ohne Weiteres verallgemeinerbar, zumal die Stichprobe klein war.",
+      "Die Ergebnisse sind nicht ohne Weiteres zu verallgemeinern, zumal die Stichprobe klein war.",
+      "Die Ergebnisse können nicht ohne Weiteres verallgemeinert werden, zumal die Stichprobe klein war."
+     ],
+     "explain": "*sich lassen* already has a passive meaning and takes a **plain infinitive**: *lassen sich … verallgemeinern*. A second passive with *werden* is wrong."
+    },
+    {
+     "type": "gap",
+     "prompt": "Forschende berichten über erste Erfolge mit einem neuen Wirkstoff. Es ___ nun, seine Wirksamkeit in größeren Studien zu belegen. Noch ___ zu klären, wie lange der Schutz anhält. Die bisherigen Ergebnisse sind zwar ___ (reproduzieren + -bar), doch ___ sich Nebenwirkungen nicht völlig ausschließen. Die Langzeitfolgen sind derzeit kaum ___ (absehen + -bar).",
+     "answers": [
+      "gilt | bleibt | reproduzierbar | lassen | absehbar",
+      "gilt | ist | reproduzierbar | lassen | absehbar"
+     ],
+     "en": "Researchers report initial success with a new active substance. The task now is to prove its effectiveness in larger studies. It remains to be clarified how long the protection lasts. The results so far are reproducible, but side effects cannot be ruled out entirely. The long-term consequences can hardly be foreseen at present."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of academic German, say what still has to be done before a new research finding can be applied in practice. Avoid the werden-passive.",
+     "criteria": "Academic, impersonal register. At least three different alternatives to the passive: es gilt zu, bleiben + zu, sein + zu, -bar or -lich adjectives, sich lassen. No werden-passive. sich lassen takes a plain infinitive, and es gilt takes no person. 3-5 sentences.",
+     "model": "Der Befund ist vielversprechend, lässt sich bislang aber nicht verallgemeinern. Es gilt zunächst, ihn an einer größeren Stichprobe zu überprüfen. Offen bleibt zudem, ob die beobachtete Wirkung auf andere Altersgruppen übertragbar ist. Erst danach ist über eine Anwendung in der Praxis zu entscheiden."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Warum eine Studie allein wenig beweist – aus einer Ringvorlesung",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Meine Damen und Herren, beginnen wir mit einer Schlagzeile, wie Sie sie vermutlich schon hundertfach gelesen haben: „Studie beweist: Dunkle Schokolade macht schlank.“",
+    "en": "Ladies and gentlemen, let's start with a headline of the kind you've probably read a hundred times: 'Study proves: dark chocolate makes you slim.'"
+   },
+   {
+    "de": "Ich möchte heute nicht über Schokolade sprechen, sondern darüber, was an diesem Satz alles falsch ist – und warum das weniger mit schlechtem Journalismus zu tun hat, als Sie vielleicht annehmen.",
+    "en": "Today I don't want to talk about chocolate, but about everything that's wrong with this sentence – and why that has less to do with bad journalism than you might assume."
+   },
+   {
+    "de": "Beginnen wir mit dem Verb. Eine einzelne Studie „beweist“ in den empirischen Wissenschaften so gut wie nie etwas.",
+    "en": "Let's begin with the verb. In the empirical sciences, a single study almost never 'proves' anything."
+   },
+   {
+    "de": "Sie liefert einen Befund, der unter bestimmten Bedingungen, mit einer bestimmten Stichprobe und einer bestimmten Methodik zustande gekommen ist.",
+    "en": "It delivers a finding that came about under particular conditions, with a particular sample and a particular methodology."
+   },
+   {
+    "de": "Ob er sich verallgemeinern lässt, bleibt zunächst offen.",
+    "en": "Whether it can be generalised remains open for the time being."
+   },
+   {
+    "de": "Erst wenn andere Forschungsgruppen unabhängig voneinander zu ähnlichen Ergebnissen gelangen, kann man von belastbarer Evidenz sprechen.",
+    "en": "Only when other research groups independently arrive at similar results can one speak of robust evidence."
+   },
+   {
+    "de": "Das ist keine Spitzfindigkeit. Vor gut zehn Jahren versuchte ein großes internationales Projekt, einhundert veröffentlichte Experimente aus der Psychologie zu wiederholen.",
+    "en": "That isn't hair-splitting. A little over ten years ago, a large international project tried to repeat one hundred published experiments from psychology."
+   },
+   {
+    "de": "Nur bei gut einem Drittel ließ sich der ursprüngliche Effekt erneut statistisch nachweisen, und im Durchschnitt fiel er deutlich schwächer aus.",
+    "en": "Only in just over a third could the original effect be statistically demonstrated again, and on average it turned out considerably weaker."
+   },
+   {
+    "de": "Seither spricht man von einer Replikationskrise, und sie ist keineswegs auf die Psychologie beschränkt.",
+    "en": "Since then people have spoken of a replication crisis, and it's by no means limited to psychology."
+   },
+   {
+    "de": "Wie konnte es dazu kommen? Zum einen, weil spektakuläre Ergebnisse leichter zu publizieren sind als unspektakuläre.",
+    "en": "How could this happen? Firstly, because spectacular results are easier to publish than unspectacular ones."
+   },
+   {
+    "de": "Eine Studie, die keinen Effekt findet, verschwindet häufig in der Schublade; Fachleute sprechen vom Publikationsbias.",
+    "en": "A study that finds no effect often disappears into a drawer; experts call this publication bias."
+   },
+   {
+    "de": "Zum anderen, weil die Begutachtung vor der Veröffentlichung zwar viele Fehler aufdeckt, aber längst nicht alle.",
+    "en": "Secondly, because peer review before publication uncovers many errors, but by no means all."
+   },
+   {
+    "de": "Die Gutachterinnen und Gutachter sehen in der Regel nur das Manuskript, nicht die Rohdaten; ob eine Analyse korrekt durchgeführt worden ist, kann von außen oft nicht überprüft werden.",
+    "en": "As a rule, the reviewers only see the manuscript, not the raw data; whether an analysis has been carried out correctly often can't be checked from outside."
+   },
+   {
+    "de": "Und schließlich, weil auch Forschende unter Druck stehen: Wer Drittmittel einwerben will, braucht Veröffentlichungen, und zwar möglichst viele.",
+    "en": "And finally, because researchers are under pressure too: anyone who wants to raise external funding needs publications – as many as possible."
+   },
+   {
+    "de": "Daraus nun zu folgern, man könne der Wissenschaft nicht trauen, wäre allerdings genau der falsche Schluss.",
+    "en": "To conclude from this that science can't be trusted, however, would be exactly the wrong conclusion."
+   },
+   {
+    "de": "Denn dass diese Probleme überhaupt erkannt werden konnten, verdanken wir ja gerade der Wissenschaft selbst.",
+    "en": "For the fact that these problems could be recognised at all is owed precisely to science itself."
+   },
+   {
+    "de": "Kaum ein anderes System der Wissensproduktion hat Verfahren entwickelt, mit denen es seine eigenen Irrtümer so systematisch aufspüren kann.",
+    "en": "Hardly any other system of producing knowledge has developed procedures that allow it to track down its own errors so systematically."
+   },
+   {
+    "de": "Inzwischen können in vielen Fachzeitschriften Hypothesen und Auswertungspläne vorab registriert werden, damit sie nachträglich nicht passend gemacht werden können.",
+    "en": "In many journals, hypotheses and analysis plans can now be registered in advance so that they can't be adjusted after the fact."
+   },
+   {
+    "de": "Rohdaten werden zunehmend offengelegt, Replikationsstudien gezielt gefördert.",
+    "en": "Raw data are increasingly made public, and replication studies are deliberately funded."
+   },
+   {
+    "de": "In der Karriere wird eine solche Offenheit bislang freilich kaum honoriert; ob das noch zeitgemäß ist, bleibt zu diskutieren.",
+    "en": "Such openness, admittedly, is hardly rewarded in a career so far; whether that is still in keeping with the times remains to be discussed."
+   },
+   {
+    "de": "Was heißt das für die Kommunikation von Forschung? Es gilt, nicht nur Ergebnisse zu vermitteln, sondern auch die Unsicherheit, mit der sie behaftet sind.",
+    "en": "What does this mean for communicating research? The task is to convey not only results, but also the uncertainty attached to them."
+   },
+   {
+    "de": "Das ist unbequem, denn Unsicherheit verkauft sich schlecht.",
+    "en": "That's uncomfortable, because uncertainty doesn't sell well."
+   },
+   {
+    "de": "Eine Schlagzeile wie „Kleine Studie liefert vorläufigen Hinweis, der noch bestätigt werden muss“ wird kaum jemand anklicken.",
+    "en": "Hardly anyone will click on a headline like 'Small study provides preliminary indication that still needs to be confirmed'."
+   },
+   {
+    "de": "Letztendlich geht das zulasten all jener, die sich gründlich informieren wollen.",
+    "en": "Ultimately, that comes at the expense of all those who want to inform themselves thoroughly."
+   },
+   {
+    "de": "Und doch hätte genau diese Ehrlichkeit während der Pandemie manches Missverständnis verhindern können: Wer gelernt hat, dass sich Empfehlungen mit neuer Evidenz ändern dürfen, ja müssen, hält eine Kurskorrektur nicht für einen Beweis von Inkompetenz.",
+    "en": "And yet precisely this honesty could have prevented many a misunderstanding during the pandemic: anyone who has learnt that recommendations may – indeed must – change with new evidence won't take a change of course as proof of incompetence."
+   },
+   {
+    "de": "Ich will damit nicht sagen, dass Journalistinnen und Journalisten allein verantwortlich sind.",
+    "en": "I don't mean to say that journalists alone are responsible."
+   },
+   {
+    "de": "Allzu oft sind es die Pressestellen der Universitäten, die aus einer vorsichtigen Korrelation eine kühne Kausalaussage machen.",
+    "en": "All too often it's the universities' press offices that turn a cautious correlation into a bold causal claim."
+   },
+   {
+    "de": "Die Verantwortung beginnt also bei uns. Nächste Woche schauen wir uns an, woran man eine seriöse Studie erkennt – und Ihre Schokolade dürfen Sie bis dahin ruhig weiteressen.",
+    "en": "So responsibility begins with us. Next week we'll look at how to recognise a sound study – and until then you're welcome to keep eating your chocolate."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Worauf will der Dozent mit dem Beispiel der Schokoladen-Schlagzeile hinaus?",
+    "options": [
+     "Die Behauptung, eine einzelne Studie beweise etwas, ist grundsätzlich problematisch.",
+     "Dunkle Schokolade ist ungesünder, als man glaubt.",
+     "Journalisten verstehen grundsätzlich nichts von Wissenschaft."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ergab das internationale Replikationsprojekt?",
+    "options": [
+     "Nur ein Teil der Effekte ließ sich erneut nachweisen, und meist fielen sie schwächer aus.",
+     "Fast alle Experimente ließen sich problemlos wiederholen.",
+     "Die meisten Experimente waren gefälscht."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Welche Ursache der Replikationskrise nennt der Dozent NICHT?",
+    "options": [
+     "die bewusste Fälschung von Daten durch die meisten Forschenden",
+     "die Bevorzugung spektakulärer Ergebnisse bei der Veröffentlichung",
+     "den Druck, möglichst viel zu publizieren"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie bewertet der Dozent die Replikationskrise insgesamt?",
+    "options": [
+     "als Beleg dafür, dass die Wissenschaft ihre eigenen Fehler erkennen und korrigieren kann",
+     "als Beweis dafür, dass man der Wissenschaft nicht trauen sollte",
+     "als ein Problem, das nur die Psychologie betrifft"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum hätte eine ehrlichere Kommunikation in der Pandemie laut Dozent geholfen?",
+    "options": [
+     "Die Menschen hätten Kurskorrekturen eher als normalen Teil der Forschung verstanden.",
+     "Es hätte weniger Studien gegeben.",
+     "Die Wissenschaftler hätten keine Fehler mehr gemacht."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Laut Dozent machen oft die ___ der Universitäten aus einer Korrelation eine Kausalaussage.",
+    "answers": [
+     "Pressestellen"
+    ]
+   }
+  ]
+ },
+ "speak": {
+  "title": "Seminardiskussion: Wie viel Vereinfachung verträgt die Wissenschaft?",
+  "setting_en": "In a university seminar on science communication you give a short input (about two minutes) on whether researchers should simplify their findings for the public, then defend your position in a discussion with the professor.",
+  "role": "Prof. Dr. Konstanze Reuter, 58, professor of science and technology studies at a German university. Sharp, precise and Socratic; uses 'Sie'. Speaks at full native academic complexity: passive with modal verbs, Passiversatz (es gilt zu, lässt sich, ist zu), technical terms (Evidenz, Replikation, Publikationsbias), long nested sentences. She asks for definitions, points out unjustified generalisations and plays devil's advocate ('Ist Vereinfachung nicht immer schon Verfälschung?'), but explicitly acknowledges good arguments.",
+  "goals": [
+   "Announce how your statement is structured (in drei Schritten)",
+   "State your thesis on simplifying research findings",
+   "Back your thesis with two arguments",
+   "Illustrate it with an example (Das lässt sich am Beispiel … veranschaulichen)",
+   "Define a key term when asked (Unter … verstehe ich …)",
+   "Grant an objection but limit its scope (trifft nur auf … zu)",
+   "Refine your thesis (insofern präzisieren, als …)",
+   "Sum up the outcome of the discussion (Zusammenfassend lässt sich festhalten, …)"
+  ],
+  "opener": "Gut, dann sind Sie jetzt an der Reihe. Unser Thema lautet: Dürfen, ja müssen Forschende ihre Ergebnisse für die Öffentlichkeit vereinfachen – oder ist jede Vereinfachung bereits der erste Schritt zur Verfälschung? Ich bitte um ein kurzes, strukturiertes Statement; danach steigen wir in die Diskussion ein. Bitte sehr.",
+  "useful": [
+   "Ich möchte meine Position in drei Schritten entwickeln.",
+   "Zunächst gilt es, zwischen Vereinfachung und Verfälschung zu unterscheiden.",
+   "Unter Evidenz verstehe ich in diesem Zusammenhang …",
+   "Das lässt sich am Beispiel der Pandemie gut veranschaulichen.",
+   "Dieser Einwand ist berechtigt, er trifft allerdings nur auf … zu.",
+   "Ich würde meine These insofern präzisieren, als …",
+   "Hier müsste zunächst geklärt werden, ob …",
+   "Zusammenfassend lässt sich festhalten, dass …"
+  ],
+  "lines": [
+   {
+    "de": "Ich möchte meine Position in drei Schritten entwickeln.",
+    "en": "I'd like to develop my position in three steps."
+   },
+   {
+    "de": "Zunächst gilt es, zwischen Vereinfachung und Verfälschung zu unterscheiden.",
+    "en": "First, we need to distinguish between simplification and distortion."
+   },
+   {
+    "de": "Unter Evidenz verstehe ich in diesem Zusammenhang überprüfbare Belege aus methodisch sauberen Studien.",
+    "en": "By evidence I mean, in this context, verifiable proof from methodologically sound studies.",
+    "frame": "Unter Evidenz verstehe ich in diesem Zusammenhang …"
+   },
+   {
+    "de": "Das lässt sich am Beispiel der Pandemie gut veranschaulichen.",
+    "en": "The pandemic is a good example to illustrate this."
+   },
+   {
+    "de": "Dieser Einwand ist berechtigt, er trifft allerdings nur auf stark verkürzte Schlagzeilen zu.",
+    "en": "That objection is justified, but it only applies to heavily shortened headlines.",
+    "frame": "Dieser Einwand ist berechtigt, er trifft allerdings nur auf … zu."
+   },
+   {
+    "de": "Ich würde meine These insofern präzisieren, als Vereinfachung nur dann zulässig ist, wenn die Kernaussage erhalten bleibt.",
+    "en": "I'd refine my thesis to say that simplification is only acceptable if the core message is preserved.",
+    "frame": "Ich würde meine These insofern präzisieren, als …"
+   },
+   {
+    "de": "Hier müsste zunächst geklärt werden, ob die Öffentlichkeit Unsicherheiten überhaupt richtig einordnen kann.",
+    "en": "First it would have to be clarified whether the public can make proper sense of uncertainties at all."
+   },
+   {
+    "de": "Zusammenfassend lässt sich festhalten, dass Vereinfachung notwendig ist, solange sie nichts Falsches behauptet.",
+    "en": "To sum up, simplification is necessary as long as it doesn't claim anything false.",
+    "frame": "Zusammenfassend lässt sich festhalten, dass …"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "For your university's online magazine, write an article (about 230 words) on the topic 'Science on social media – opportunity or risk?'",
+  "task_de": "Für das Online-Magazin Ihrer Hochschule schreiben Sie einen Beitrag (ca. 230 Wörter) zum Thema „Wissenschaft auf Social Media – Chance oder Risiko?“.",
+  "points": [
+   "Beschreiben Sie, warum Forschende zunehmend selbst über soziale Medien kommunizieren.",
+   "Erläutern Sie Chancen für die Wissenschaft und für die Öffentlichkeit.",
+   "Gehen Sie auf Risiken ein, etwa vorläufige Ergebnisse, Verkürzung und Anfeindungen.",
+   "Formulieren Sie Bedingungen für gute Wissenschaftskommunikation.",
+   "Nehmen Sie abschließend begründet Stellung."
+  ],
+  "min_words": 220
+ },
+ "real": [
+  {
+   "title": "Wie sich die Forschung irren kann",
+   "source": "Quarks (WDR)",
+   "kind": "article",
+   "url": "https://www.quarks.de/gesellschaft/wissenschaft/wie-sich-die-forschung-irren-kann/",
+   "minutes": 10,
+   "task": "Read the article and list the sources of error it names (such as confusing correlation and causation). Explain two of them in your own words, using sich lassen and sein + zu."
+  },
+  {
+   "title": "Peer Review: Wie Wissenschaft sich vor Dummfug schützt",
+   "source": "Quarks (WDR)",
+   "kind": "article",
+   "url": "https://www.quarks.de/gesellschaft/wissenschaft/peer-review-science-cops-academy/",
+   "minutes": 10,
+   "task": "Read how peer review works and where it reaches its limits. Write three sentences on what it can't do, using a modal passive such as kann nicht überprüft werden or hätte erkannt werden müssen."
+  }
+ ]
+}

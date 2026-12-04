@@ -1,0 +1,1152 @@
+{
+ "id": "a1-04",
+ "level": "A1",
+ "title": "Wohnen und Dinge",
+ "title_en": "Home and things",
+ "can_do": [
+  "Name rooms, furniture and everyday objects with the right article",
+  "Describe a flat or a room with simple adjectives",
+  "Say what something is and what it isn't (kein / nicht)",
+  "Use the plural of common nouns",
+  "Ask about and understand basic information on a flat (rooms, rent)"
+ ],
+ "words": [
+  {
+   "de": "die Wohnung",
+   "en": "flat, apartment",
+   "pos": "noun",
+   "ex": "Die Wohnung ist hell und groß.",
+   "ex_en": "The flat is bright and big.",
+   "plural": "die Wohnungen"
+  },
+  {
+   "de": "das Haus",
+   "en": "house",
+   "pos": "noun",
+   "ex": "Das Haus ist alt, aber schön.",
+   "ex_en": "The house is old but nice.",
+   "plural": "die Häuser"
+  },
+  {
+   "de": "das Zimmer",
+   "en": "room",
+   "pos": "noun",
+   "ex": "Die Wohnung hat drei Zimmer.",
+   "ex_en": "The flat has three rooms.",
+   "plural": "die Zimmer"
+  },
+  {
+   "de": "die Küche",
+   "en": "kitchen",
+   "pos": "noun",
+   "ex": "Die Küche ist klein, aber modern.",
+   "ex_en": "The kitchen is small but modern.",
+   "plural": "die Küchen"
+  },
+  {
+   "de": "das Bad",
+   "en": "bathroom",
+   "pos": "noun",
+   "ex": "Das Bad hat kein Fenster.",
+   "ex_en": "The bathroom has no window.",
+   "plural": "die Bäder"
+  },
+  {
+   "de": "das Schlafzimmer",
+   "en": "bedroom",
+   "pos": "noun",
+   "ex": "Das Schlafzimmer ist ruhig.",
+   "ex_en": "The bedroom is quiet.",
+   "plural": "die Schlafzimmer"
+  },
+  {
+   "de": "das Wohnzimmer",
+   "en": "living room",
+   "pos": "noun",
+   "ex": "Das Wohnzimmer ist sehr hell.",
+   "ex_en": "The living room is very bright.",
+   "plural": "die Wohnzimmer"
+  },
+  {
+   "de": "der Flur",
+   "en": "hall, corridor",
+   "pos": "noun",
+   "ex": "Der Flur ist dunkel.",
+   "ex_en": "The hall is dark.",
+   "plural": "die Flure"
+  },
+  {
+   "de": "der Balkon",
+   "en": "balcony",
+   "pos": "noun",
+   "ex": "Der Balkon ist klein, aber schön.",
+   "ex_en": "The balcony is small but nice.",
+   "plural": "die Balkons / die Balkone"
+  },
+  {
+   "de": "der Garten",
+   "en": "garden",
+   "pos": "noun",
+   "ex": "Der Garten ist sehr groß.",
+   "ex_en": "The garden is very big.",
+   "plural": "die Gärten"
+  },
+  {
+   "de": "die Miete",
+   "en": "rent",
+   "pos": "noun",
+   "ex": "Die Miete ist nicht teuer.",
+   "ex_en": "The rent isn't expensive.",
+   "plural": "die Mieten"
+  },
+  {
+   "de": "der Tisch",
+   "en": "table",
+   "pos": "noun",
+   "ex": "Der Tisch ist neu.",
+   "ex_en": "The table is new.",
+   "plural": "die Tische"
+  },
+  {
+   "de": "der Stuhl",
+   "en": "chair",
+   "pos": "noun",
+   "ex": "Hier sind vier Stühle.",
+   "ex_en": "Here are four chairs.",
+   "plural": "die Stühle"
+  },
+  {
+   "de": "das Sofa",
+   "en": "sofa",
+   "pos": "noun",
+   "ex": "Das Sofa ist sehr bequem.",
+   "ex_en": "The sofa is very comfortable.",
+   "plural": "die Sofas"
+  },
+  {
+   "de": "der Sessel",
+   "en": "armchair",
+   "pos": "noun",
+   "ex": "Ist das ein Sessel oder ein Stuhl?",
+   "ex_en": "Is that an armchair or a chair?",
+   "plural": "die Sessel"
+  },
+  {
+   "de": "der Schrank",
+   "en": "cupboard, wardrobe",
+   "pos": "noun",
+   "ex": "Der Schrank ist zu groß.",
+   "ex_en": "The wardrobe is too big.",
+   "plural": "die Schränke"
+  },
+  {
+   "de": "das Bett",
+   "en": "bed",
+   "pos": "noun",
+   "ex": "Das Bett ist neu und bequem.",
+   "ex_en": "The bed is new and comfortable.",
+   "plural": "die Betten"
+  },
+  {
+   "de": "das Regal",
+   "en": "shelf, bookcase",
+   "pos": "noun",
+   "ex": "Das Regal ist praktisch.",
+   "ex_en": "The shelf is practical.",
+   "plural": "die Regale"
+  },
+  {
+   "de": "die Lampe",
+   "en": "lamp",
+   "pos": "noun",
+   "ex": "Die Lampe ist kaputt.",
+   "ex_en": "The lamp is broken.",
+   "plural": "die Lampen"
+  },
+  {
+   "de": "der Teppich",
+   "en": "rug, carpet",
+   "pos": "noun",
+   "ex": "Der Teppich ist schön.",
+   "ex_en": "The rug is beautiful.",
+   "plural": "die Teppiche"
+  },
+  {
+   "de": "der Spiegel",
+   "en": "mirror",
+   "pos": "noun",
+   "ex": "Der Spiegel ist sehr groß.",
+   "ex_en": "The mirror is very big.",
+   "plural": "die Spiegel"
+  },
+  {
+   "de": "das Bild",
+   "en": "picture",
+   "pos": "noun",
+   "ex": "Die Bilder sind sehr schön.",
+   "ex_en": "The pictures are very beautiful.",
+   "plural": "die Bilder"
+  },
+  {
+   "de": "die Uhr",
+   "en": "clock, watch",
+   "pos": "noun",
+   "ex": "Die Uhr ist alt.",
+   "ex_en": "The clock is old.",
+   "plural": "die Uhren"
+  },
+  {
+   "de": "das Fenster",
+   "en": "window",
+   "pos": "noun",
+   "ex": "Die Fenster sind groß.",
+   "ex_en": "The windows are big.",
+   "plural": "die Fenster"
+  },
+  {
+   "de": "die Tür",
+   "en": "door",
+   "pos": "noun",
+   "ex": "Die Tür ist offen.",
+   "ex_en": "The door is open.",
+   "plural": "die Türen"
+  },
+  {
+   "de": "der Kühlschrank",
+   "en": "fridge",
+   "pos": "noun",
+   "ex": "Der Kühlschrank ist leer.",
+   "ex_en": "The fridge is empty.",
+   "plural": "die Kühlschränke"
+  },
+  {
+   "de": "der Herd",
+   "en": "cooker, stove",
+   "pos": "noun",
+   "ex": "Der Herd ist neu.",
+   "ex_en": "The cooker is new.",
+   "plural": "die Herde"
+  },
+  {
+   "de": "die Waschmaschine",
+   "en": "washing machine",
+   "pos": "noun",
+   "ex": "Wo ist die Waschmaschine?",
+   "ex_en": "Where is the washing machine?",
+   "plural": "die Waschmaschinen"
+  },
+  {
+   "de": "die Dusche",
+   "en": "shower",
+   "pos": "noun",
+   "ex": "Die Dusche ist modern.",
+   "ex_en": "The shower is modern.",
+   "plural": "die Duschen"
+  },
+  {
+   "de": "der Schlüssel",
+   "en": "key",
+   "pos": "noun",
+   "ex": "Wo ist mein Schlüssel?",
+   "ex_en": "Where's my key?",
+   "plural": "die Schlüssel"
+  },
+  {
+   "de": "das Handy",
+   "en": "mobile phone",
+   "pos": "noun",
+   "ex": "Ist das dein Handy?",
+   "ex_en": "Is that your phone?",
+   "plural": "die Handys"
+  },
+  {
+   "de": "der Computer",
+   "en": "computer",
+   "pos": "noun",
+   "ex": "Der Computer ist kaputt.",
+   "ex_en": "The computer is broken.",
+   "plural": "die Computer"
+  },
+  {
+   "de": "der Laptop",
+   "en": "laptop (also: das Laptop)",
+   "pos": "noun",
+   "ex": "Mein Laptop ist neu.",
+   "ex_en": "My laptop is new.",
+   "plural": "die Laptops"
+  },
+  {
+   "de": "das Buch",
+   "en": "book",
+   "pos": "noun",
+   "ex": "Das Buch ist sehr gut.",
+   "ex_en": "The book is very good.",
+   "plural": "die Bücher"
+  },
+  {
+   "de": "der Kugelschreiber",
+   "en": "ballpoint pen (informal: der Kuli)",
+   "pos": "noun",
+   "ex": "Ist das dein Kugelschreiber?",
+   "ex_en": "Is that your pen?",
+   "plural": "die Kugelschreiber"
+  },
+  {
+   "de": "die Tasche",
+   "en": "bag",
+   "pos": "noun",
+   "ex": "Die Tasche ist praktisch.",
+   "ex_en": "The bag is practical.",
+   "plural": "die Taschen"
+  },
+  {
+   "de": "die Brille",
+   "en": "(pair of) glasses (singular in German!)",
+   "pos": "noun",
+   "ex": "Wo ist meine Brille?",
+   "ex_en": "Where are my glasses?",
+   "plural": "die Brillen"
+  },
+  {
+   "de": "neu",
+   "en": "new",
+   "pos": "adj",
+   "ex": "Das Sofa ist ganz neu.",
+   "ex_en": "The sofa is brand new."
+  },
+  {
+   "de": "hell",
+   "en": "bright, light",
+   "pos": "adj",
+   "ex": "Das Zimmer ist schön hell.",
+   "ex_en": "The room is nice and bright."
+  },
+  {
+   "de": "dunkel",
+   "en": "dark",
+   "pos": "adj",
+   "ex": "Der Flur ist ziemlich dunkel.",
+   "ex_en": "The hall is quite dark."
+  },
+  {
+   "de": "schön",
+   "en": "beautiful, nice",
+   "pos": "adj",
+   "ex": "Die Wohnung ist wirklich schön.",
+   "ex_en": "The flat is really nice."
+  },
+  {
+   "de": "hässlich",
+   "en": "ugly",
+   "pos": "adj",
+   "ex": "Die Lampe ist hässlich!",
+   "ex_en": "The lamp is ugly!"
+  },
+  {
+   "de": "modern",
+   "en": "modern",
+   "pos": "adj",
+   "ex": "Die Küche ist sehr modern.",
+   "ex_en": "The kitchen is very modern."
+  },
+  {
+   "de": "bequem",
+   "en": "comfortable",
+   "pos": "adj",
+   "ex": "Der Sessel ist bequem.",
+   "ex_en": "The armchair is comfortable."
+  },
+  {
+   "de": "praktisch",
+   "en": "practical, handy",
+   "pos": "adj",
+   "ex": "Das Regal ist klein, aber praktisch.",
+   "ex_en": "The shelf is small but practical."
+  },
+  {
+   "de": "teuer",
+   "en": "expensive",
+   "pos": "adj",
+   "ex": "Die Wohnung ist zu teuer.",
+   "ex_en": "The flat is too expensive."
+  },
+  {
+   "de": "billig",
+   "en": "cheap",
+   "pos": "adj",
+   "ex": "Der Tisch ist billig.",
+   "ex_en": "The table is cheap."
+  },
+  {
+   "de": "gemütlich",
+   "en": "cosy, homely",
+   "pos": "adj",
+   "ex": "Das Wohnzimmer ist gemütlich.",
+   "ex_en": "The living room is cosy."
+  },
+  {
+   "de": "kaputt",
+   "en": "broken",
+   "pos": "adj",
+   "ex": "Die Waschmaschine ist kaputt.",
+   "ex_en": "The washing machine is broken."
+  },
+  {
+   "de": "kein / keine",
+   "en": "no, not a, not any (negative article)",
+   "pos": "other",
+   "ex": "Das ist kein Tisch, das ist ein Regal.",
+   "ex_en": "That's not a table, it's a shelf."
+  },
+  {
+   "de": "nicht",
+   "en": "not",
+   "pos": "adv",
+   "ex": "Die Wohnung ist nicht teuer.",
+   "ex_en": "The flat isn't expensive."
+  },
+  {
+   "de": "das Telefon",
+   "en": "telephone",
+   "pos": "noun",
+   "ex": "Das Telefon ist kaputt.",
+   "ex_en": "The telephone is broken.",
+   "plural": "die Telefone"
+  },
+  {
+   "de": "das Problem",
+   "en": "problem",
+   "pos": "noun",
+   "ex": "Die Dusche ist kaputt. Das ist ein Problem.",
+   "ex_en": "The shower is broken. That is a problem.",
+   "plural": "die Probleme"
+  },
+  {
+   "de": "da",
+   "en": "there (pointing at something; mostly spoken)",
+   "pos": "adv",
+   "ex": "Da ist der Schlüssel.",
+   "ex_en": "There is the key."
+  },
+  {
+   "de": "doch",
+   "en": "yes (contradicting a negative question or statement)",
+   "pos": "other",
+   "ex": "Ist das nicht dein Schlüssel? – Doch, das ist mein Schlüssel.",
+   "ex_en": "Isn't that your key? – Yes, it is my key."
+  },
+  {
+   "de": "ganz",
+   "en": "quite, completely",
+   "pos": "adv",
+   "ex": "Die Wohnung ist ganz neu.",
+   "ex_en": "The flat is completely new."
+  },
+  {
+   "de": "die Möbel (Pl.)",
+   "en": "furniture (always plural in German)",
+   "pos": "noun",
+   "ex": "Die Möbel sind neu.",
+   "ex_en": "The furniture is new.",
+   "plural": "–"
+  },
+  {
+   "de": "die Toilette",
+   "en": "toilet",
+   "pos": "noun",
+   "ex": "Wo ist die Toilette?",
+   "ex_en": "Where is the toilet?",
+   "plural": "die Toiletten"
+  },
+  {
+   "de": "oben",
+   "en": "up, upstairs, at the top",
+   "pos": "adv",
+   "ex": "Das Schlafzimmer ist oben.",
+   "ex_en": "The bedroom is upstairs."
+  },
+  {
+   "de": "unten",
+   "en": "down, downstairs, at the bottom",
+   "pos": "adv",
+   "ex": "Die Küche ist unten.",
+   "ex_en": "The kitchen is downstairs."
+  },
+  {
+   "de": "das Licht",
+   "en": "light",
+   "pos": "noun",
+   "ex": "Das Licht ist kaputt.",
+   "ex_en": "The light is broken.",
+   "plural": "die Lichter"
+  },
+  {
+   "de": "tausend",
+   "en": "a thousand",
+   "pos": "num",
+   "ex": "Das Sofa kostet tausend Euro.",
+   "ex_en": "The sofa costs a thousand euros."
+  },
+  {
+   "de": "hoch",
+   "en": "high, tall",
+   "pos": "adj",
+   "ex": "Wie hoch ist die Miete?",
+   "ex_en": "How high is the rent?"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "genus-artikel",
+   "title": "Genus und Artikel: der, die, das, ein, eine",
+   "explain": "Every German noun has a **grammatical gender** (*Genus*): masculine, feminine or neuter. You see it in the article:\n\n| | masculine | feminine | neuter | plural |\n|---|---|---|---|---|\n| definite (*the*) | **der** Tisch | **die** Lampe | **das** Bett | **die** Stühle |\n| indefinite (*a*) | **ein** Tisch | **eine** Lampe | **ein** Bett | – Stühle |\n\nGender is a property of the **word**, not of the thing: a table isn't \"male\". So there's no logic you can deduce from meaning, and the only safe strategy is to **learn every noun with its article**: not *Tisch* but ***der Tisch***.\n\n**When to use which article.** Like English *a* and *the*: *ein/eine* introduces something new, *der/die/das* refers to something known.\n\n- Das ist **ein** Sofa. **Das** Sofa ist neu. — That's a sofa. The sofa is new.\n- Hier ist **eine** Küche. **Die** Küche ist klein. — Here's a kitchen. The kitchen is small.\n- Das ist **ein** Schrank. **Der** Schrank ist sehr groß. — That's a wardrobe. The wardrobe is very big.\n\n**Pronouns follow the gender**, so a thing can be *er* or *sie*:\n\n| der Tisch → **er** | die Lampe → **sie** | das Bett → **es** |\n|---|---|---|\n\n*Wo ist der Schlüssel? — **Er** ist hier.* (not ~~es~~)\n\n**Some helpful patterns** (they're tendencies, not laws):\n\n- **die**: words ending in *-ung, -heit, -keit, -ion*, and most ending in **-e**: *die Wohnung, die Lampe, die Küche, die Tasche*.\n- **das**: words ending in *-chen* (little things): *das Brötchen, das Mädchen*.\n- **der**: days, months, seasons; many words ending in *-er* for tools and machines: *der Computer, der Kugelschreiber*.\n- **Compound nouns take the gender of the last part:** *das Zimmer → das Schlafzimmer, das Wohnzimmer*; *der Schrank → der Kühlschrank*.\n\n**How to learn it:** say the article every time you say the noun, and use colours on flashcards (e.g. blue = der, red = die, green = das).\n\n**Pitfalls:** English speakers call every object *it*, so they say ~~Der Tisch? Es ist neu~~. In German: *Der Tisch? **Er** ist neu.* And *die Brille* (glasses) is **singular**: *Die Brille **ist** neu.*\n\n### Word families: -er, -in, -ung and compounds\n\nMany words are built from others, so one word gives you several:\n\n| building block | what it does | examples |\n|---|---|---|\n| **-er** | a person who does something (*der*) | fahren → der Fahr**er**, arbeiten → der Arbeit**er**, spielen → der Spiel**er** |\n| **-in** | the female person (*die*) | der Lehrer → die Lehrer**in**, der Nachbar → die Nachbar**in** |\n| **-ung** | turns a verb into a noun (always *die*) | wohnen → die Wohn**ung**, lösen → die Lös**ung**, rechnen → die Rechn**ung** |\n| compound | the last word gives the gender, the first says what kind | die Haus**nummer**, der Frauen**arzt**, die Post**karte**, das Familien**foto** |\n\nYou may also see *der Reisende / die Reisende* (a traveller) on signs and in announcements: just recognise it for now.\n\n- Der **Fahrer** ist sehr nett. — The driver is very nice.\n- Die **Nachbarin** wohnt oben. — The (female) neighbour lives upstairs.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Das ist ___ Tisch. (a)",
+     "answers": [
+      "ein"
+     ],
+     "en": "That's a table."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist ___ Lampe. (a)",
+     "answers": [
+      "eine"
+     ],
+     "en": "That's a lamp."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist ___ Sofa. (a)",
+     "answers": [
+      "ein"
+     ],
+     "en": "That's a sofa."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Küche ist klein. (the)",
+     "answers": [
+      "Die"
+     ],
+     "en": "The kitchen is small."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Schrank ist neu. (the)",
+     "answers": [
+      "Der"
+     ],
+     "en": "The wardrobe is new."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Bett ist bequem. (the)",
+     "answers": [
+      "Das"
+     ],
+     "en": "The bed is comfortable."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist ein Stuhl. ___ Stuhl ist alt.",
+     "answers": [
+      "Der"
+     ],
+     "en": "That's a chair. The chair is old."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wo ist der Schlüssel? — ___ ist hier.",
+     "answers": [
+      "Er",
+      "Der"
+     ],
+     "en": "Where is the key? — It's here."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Brille ist neu. ___ ist sehr schön.",
+     "answers": [
+      "Sie",
+      "Die"
+     ],
+     "en": "The glasses are new. They're very nice."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ Kühlschrank",
+     "options": [
+      "der",
+      "die",
+      "das"
+     ],
+     "answer": 0,
+     "explain": "Compound nouns take the gender of the last part: *der Schrank* → *der Kühlschrank*."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ Wohnzimmer",
+     "options": [
+      "der",
+      "die",
+      "das"
+     ],
+     "answer": 2,
+     "explain": "*das Zimmer* → *das Wohnzimmer*: the last part decides."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ Wohnung",
+     "options": [
+      "der",
+      "die",
+      "das"
+     ],
+     "answer": 1,
+     "explain": "Nouns ending in *-ung* are always feminine."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das Handy ist neu. ___ ist super.",
+     "options": [
+      "Er",
+      "Sie",
+      "Es"
+     ],
+     "answer": 2,
+     "explain": "*das Handy* is neuter → *es*."
+    },
+    {
+     "type": "order",
+     "words": [
+      "ist",
+      "Zimmer",
+      "Das",
+      "hell",
+      ".",
+      "sehr"
+     ],
+     "answers": [
+      "Das Zimmer ist sehr hell."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The kitchen is small.",
+     "answers": [
+      "Die Küche ist klein."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "That is a mirror.",
+     "answers": [
+      "Das ist ein Spiegel."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "wohnen → die ___",
+     "answers": [
+      "Wohnung"
+     ],
+     "en": "to live → the flat"
+    },
+    {
+     "type": "gap",
+     "prompt": "der Freund → die ___",
+     "answers": [
+      "Freundin"
+     ],
+     "en": "the (male) friend → the (female) friend"
+    },
+    {
+     "type": "choice",
+     "prompt": "___ Hausnummer (das Haus + die Nummer)",
+     "options": [
+      "die",
+      "das",
+      "der"
+     ],
+     "answer": 0,
+     "explain": "A compound takes the gender of its **last** word: *die Nummer* → **die** Hausnummer."
+    },
+    {
+     "type": "transform",
+     "prompt": "Make the person who does it: fahren → der …",
+     "answers": [
+      "der Fahrer",
+      "Fahrer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "negation-kein-nicht-plural",
+   "title": "Negation mit kein und nicht; Plural der Nomen",
+   "explain": "This point has two parts: how to say **no / not**, and how to make **plurals**.\n\n### kein or nicht?\n\nGerman has two words for negation, and the choice depends on **what** you negate.\n\n**kein** negates a noun that would have **ein/eine** or **no article**. It's the \"negative article\" and takes the same endings as *ein*:\n\n| | masc. | fem. | neuter | plural |\n|---|---|---|---|---|\n| positive | ein Tisch | eine Lampe | ein Bett | Stühle |\n| negative | **kein** Tisch | **keine** Lampe | **kein** Bett | **keine** Stühle |\n\n**nicht** negates everything else: verbs, adjectives, adverbs, names, and nouns with *der/die/das* or *mein/dein…*:\n\n- Das ist **kein** Sessel. Das ist ein Stuhl. — That's not an armchair. That's a chair.\n- Das sind **keine** Bücher. — Those aren't books.\n- Die Wohnung ist **nicht** teuer. — The flat isn't expensive.\n- Das ist **nicht** mein Schlüssel. — That's not my key.\n\n**Quick test:** could you say *ein/eine* (or nothing) in front of the noun? Then use **kein**. Otherwise **nicht**. *Ich habe Zeit → Ich habe **keine** Zeit.*\n\n### Plurals\n\nThe plural article is always **die**, but the noun's ending varies. There are six main patterns:\n\n| pattern | singular | plural |\n|---|---|---|\n| **-e** (often with umlaut) | der Tisch, der Stuhl | die Tisch**e**, die St**ü**hl**e** |\n| **-(e)n** | die Lampe, die Tür | die Lampe**n**, die Tür**en** |\n| **-er** (with umlaut if possible) | das Bild, das Buch | die Bild**er**, die B**ü**ch**er** |\n| **no ending** (sometimes umlaut) | das Zimmer, der Garten | die Zimmer, die G**ä**rten |\n| **-s** (loanwords, words ending in a vowel other than -e) | das Sofa, das Handy | die Sofa**s**, die Handy**s** |\n| **-nen** (female people in *-in*) | die Freundin | die Freundin**nen** |\n\nTendencies: almost all *die*-words ending in *-e* add **-n**; *der/das*-words ending in *-er, -el, -en* add **nothing**. But the safest rule is the same as for gender: **learn every noun with its plural**: *der Stuhl, die Stühle*.\n\n**Pitfalls:** ~~nicht ein~~ is wrong: it's ***kein***. And don't add English *-s* everywhere: ~~die Tischs~~, ~~die Buchs~~.\n\n### Big numbers: rent, prices, years\n\nYou know the numbers up to 100. Above that, German keeps building, and writes it all as **one word**:\n\n| | |\n|---|---|\n| 100 | (ein)hundert |\n| 101 | hunderteins |\n| 125 | hundertfünfundzwanzig |\n| 200 | zweihundert |\n| 750 | siebenhundertfünfzig |\n| 1.000 | (ein)tausend |\n| 2.500 | zweitausendfünfhundert |\n| 1.000.000 | eine Million |\n| 1.000.000.000 | eine Milliarde |\n\nGerman uses a **point** for thousands and a **comma** for decimals, the opposite of English: *1.000* is a thousand, *16,80 Euro* is *sechzehn Euro achtzig*.\n\n**Years:** up to 1999, count in hundreds: *1999* = **neunzehnhundert**neunundneunzig. From 2000, count in thousands: *2014* = **zweitausend**vierzehn. Just say the year, with no *in*: *Ich bin 1995 geboren.* (I was born in 1995.)\n\n- Die Miete ist **siebenhundertfünfzig** Euro. — The rent is 750 euros.\n- Das Sofa kostet **tausend** Euro. — The sofa costs a thousand euros.\n\n**Pitfall:** the units still come before the tens: 125 is *hundert-**fünf**-und-**zwanzig***, not ~~hundertzwanzigfünf~~.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ist das ein Stuhl? — Nein, das ist ___ Stuhl. Das ist ein Sessel.",
+     "answers": [
+      "kein"
+     ],
+     "en": "Is that a chair? — No, that's not a chair. It's an armchair."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ist das eine Lampe? — Nein, das ist ___ Lampe.",
+     "answers": [
+      "keine"
+     ],
+     "en": "Is that a lamp? — No, that's not a lamp."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sind das Stühle? — Nein, das sind ___ Stühle.",
+     "answers": [
+      "keine"
+     ],
+     "en": "Are those chairs? — No, those aren't chairs."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Wohnung ist ___ teuer.",
+     "answers": [
+      "nicht"
+     ],
+     "en": "The flat isn't expensive."
+    },
+    {
+     "type": "gap",
+     "prompt": "ein Tisch, zwei ___",
+     "answers": [
+      "Tische"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "ein Buch, drei ___",
+     "answers": [
+      "Bücher"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "eine Tür, zwei ___",
+     "answers": [
+      "Türen"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "ein Zimmer, vier ___",
+     "answers": [
+      "Zimmer"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "ein Sofa, zwei ___",
+     "answers": [
+      "Sofas"
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "The plural of *der Stuhl* is…",
+     "options": [
+      "die Stuhle",
+      "die Stühle",
+      "die Stühlen"
+     ],
+     "answer": 1,
+     "explain": "*der Stuhl* → *die Stühle*: umlaut plus *-e*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das ist ___ mein Schlüssel.",
+     "options": [
+      "kein",
+      "nicht",
+      "keine"
+     ],
+     "answer": 1,
+     "explain": "With a possessive (*mein*) you negate with *nicht*. *kein* replaces *ein* or no article."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das ist ___ Bett, das ist ein Sofa.",
+     "options": [
+      "nicht ein",
+      "kein",
+      "nicht"
+     ],
+     "answer": 1,
+     "explain": "*ein* + negation = *kein*. ~~nicht ein~~ is wrong."
+    },
+    {
+     "type": "transform",
+     "prompt": "Negate: Das ist eine Küche.",
+     "answers": [
+      "Das ist keine Küche."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Negate: Das Bad ist modern.",
+     "answers": [
+      "Das Bad ist nicht modern."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it plural: Der Garten ist schön.",
+     "answers": [
+      "Die Gärten sind schön."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The flat has two balconies.",
+     "answers": [
+      "Die Wohnung hat zwei Balkons.",
+      "Die Wohnung hat zwei Balkone."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "300 = ___",
+     "answers": [
+      "dreihundert"
+     ],
+     "en": "Write the number as a word."
+    },
+    {
+     "type": "gap",
+     "prompt": "640 Euro = ___ Euro",
+     "answers": [
+      "sechshundertvierzig"
+     ],
+     "en": "Write the number as a word."
+    },
+    {
+     "type": "choice",
+     "prompt": "How do you say the year 1999?",
+     "options": [
+      "eintausendneunhundertneunundneunzig",
+      "neunzehn neunundneunzig",
+      "neunzehnhundertneunundneunzig"
+     ],
+     "answer": 2,
+     "explain": "Years up to 1999 are counted in hundreds: *neunzehnhundert* + *neunundneunzig*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Write the number in digits: zweitausendfünfhundert",
+     "answers": [
+      "2500",
+      "2.500"
+     ]
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Die neue Wohnung",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Herr Wolf",
+    "de": "Guten Tag, Frau Novak! Hier ist die Wohnung.",
+    "en": "Hello, Ms Novak! Here's the flat."
+   },
+   {
+    "who": "Frau Novak",
+    "de": "Guten Tag, Herr Wolf! Oh, die Wohnung ist schön hell.",
+    "en": "Hello, Mr Wolf! Oh, the flat is nice and bright."
+   },
+   {
+    "who": "Herr Wolf",
+    "de": "Ja, die Fenster sind groß. Das hier ist das Wohnzimmer.",
+    "en": "Yes, the windows are big. This here is the living room."
+   },
+   {
+    "who": "Frau Novak",
+    "de": "Ist das Sofa neu?",
+    "en": "Is the sofa new?"
+   },
+   {
+    "who": "Herr Wolf",
+    "de": "Nein, das Sofa ist nicht neu, aber es ist sehr bequem.",
+    "en": "No, the sofa isn't new, but it's very comfortable."
+   },
+   {
+    "who": "Frau Novak",
+    "de": "Und wo ist die Küche?",
+    "en": "And where's the kitchen?"
+   },
+   {
+    "who": "Herr Wolf",
+    "de": "Hier. Die Küche ist klein, aber modern. Der Herd und der Kühlschrank sind neu.",
+    "en": "Here. The kitchen is small but modern. The cooker and the fridge are new."
+   },
+   {
+    "who": "Frau Novak",
+    "de": "Und das hier? Ist das eine Waschmaschine?",
+    "en": "And this here? Is that a washing machine?"
+   },
+   {
+    "who": "Herr Wolf",
+    "de": "Nein, das ist keine Waschmaschine. Das ist eine Spülmaschine.",
+    "en": "No, that's not a washing machine. It's a dishwasher."
+   },
+   {
+    "who": "Frau Novak",
+    "de": "Und der Balkon? Ist er groß?",
+    "en": "And the balcony? Is it big?"
+   },
+   {
+    "who": "Herr Wolf",
+    "de": "Nicht sehr groß, aber hier sind ein Tisch und zwei Stühle.",
+    "en": "Not very big, but there's a table and two chairs here."
+   },
+   {
+    "who": "Frau Novak",
+    "de": "Wie viele Zimmer hat die Wohnung?",
+    "en": "How many rooms does the flat have?"
+   },
+   {
+    "who": "Herr Wolf",
+    "de": "Drei Zimmer, eine Küche und ein Bad. Das Schlafzimmer ist sehr ruhig.",
+    "en": "Three rooms, a kitchen and a bathroom. The bedroom is very quiet."
+   },
+   {
+    "who": "Frau Novak",
+    "de": "Und wie hoch ist die Miete?",
+    "en": "And how much is the rent?"
+   },
+   {
+    "who": "Herr Wolf",
+    "de": "Die Miete ist 750 Euro.",
+    "en": "The rent is 750 euros."
+   },
+   {
+    "who": "Frau Novak",
+    "de": "Das ist nicht teuer! Die Wohnung ist wirklich schön.",
+    "en": "That's not expensive! The flat is really nice."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wie ist die Wohnung?",
+    "options": [
+     "dunkel",
+     "hell",
+     "hässlich"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Ist das Sofa neu?",
+    "options": [
+     "Ja, es ist neu.",
+     "Nein, aber es ist bequem.",
+     "Nein, es ist kaputt."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ist neu?",
+    "options": [
+     "die Spülmaschine",
+     "der Herd und der Kühlschrank",
+     "der Tisch"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie viele Zimmer hat die Wohnung?",
+    "options": [
+     "zwei",
+     "drei",
+     "vier"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Die Miete ist ___ Euro.",
+    "answers": [
+     "750",
+     "siebenhundertfünfzig"
+    ]
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "ü and u, ö and o",
+  "explain": "The umlauts **ü** and **ö** change the meaning of words (*Buch* = book, *Bücher* = books), so they're worth getting right. Both are **front vowels with rounded lips**, a combination English doesn't have.\n\n**u vs ü.** For **u** (*Stuhl, Buch, gut*) the tongue is pulled back and the lips are rounded, like English *food*. For **ü** the lips stay exactly as rounded, but the tongue moves **forward**, to the position of *ee*. The trick: say a long ***ee*** (*see*), freeze your tongue, and slowly push your lips forward into a tight *oo* circle. That's **ü**: *Tür, für, Stühle, Bücher, Küche*.\n\n**o vs ö.** For **o** (*Sohn, schon, Tochter*) the tongue is back and the lips rounded. For **ö**, say ***eh*** (as in *say* without the glide), keep the tongue there, and round your lips as for *o*: *schön, Söhne, hören, Töchter*.\n\n**Long and short.** Both umlauts come long (*Tür, schön*) and short (*Schlüssel, Töchter*): the short ones are a bit more open and quick.\n\n**The English-speaker trap:** turning **ü** into *oo* (so *Tür* sounds like *tour*) or into *ee* (so *für* sounds like *fear*), and turning **ö** into *er* or *oh*. Use a mirror: for **ü** and **ö** your lips must be clearly rounded, and your tongue must stay forward. Practise the pairs below and feel the tongue slide forward while the lips don't move.",
+  "items": [
+   {
+    "de": "Stuhl – Stühle",
+    "en": "chair – chairs"
+   },
+   {
+    "de": "Buch – Bücher",
+    "en": "book – books"
+   },
+   {
+    "de": "Mutter – Mütter",
+    "en": "mother – mothers"
+   },
+   {
+    "de": "Tür",
+    "en": "door"
+   },
+   {
+    "de": "für",
+    "en": "for"
+   },
+   {
+    "de": "Küche",
+    "en": "kitchen"
+   },
+   {
+    "de": "Schlüssel",
+    "en": "key"
+   },
+   {
+    "de": "Sohn – Söhne",
+    "en": "son – sons"
+   },
+   {
+    "de": "Tochter – Töchter",
+    "en": "daughter – daughters"
+   },
+   {
+    "de": "schön",
+    "en": "beautiful"
+   },
+   {
+    "de": "hören",
+    "en": "to hear"
+   },
+   {
+    "de": "Die Bücher sind schön.",
+    "en": "The books are beautiful."
+   },
+   {
+    "de": "Die Küche hat fünf Stühle.",
+    "en": "The kitchen has five chairs."
+   },
+   {
+    "de": "Wo ist der Schlüssel für die Tür?",
+    "en": "Where's the key for the door?"
+   }
+  ]
+ },
+ "speak": {
+  "title": "Meine neue Wohnung",
+  "setting_en": "You've just moved into a new flat. A friend calls and wants to know all about it.",
+  "role": "Mia, 26, a cheerful friend, uses 'du'. Asks curious questions about the flat (rooms, kitchen, balcony, furniture, rent). Speaks in short A1 sentences using der/die/das, ein/kein, nicht and plurals; does not use the accusative case herself except in 'Hast du einen Balkon?'-type chunks.",
+  "goals": [
+   "Say how many rooms your flat has",
+   "Name the rooms in your flat",
+   "Describe a room with an adjective (hell, klein, gemütlich …)",
+   "Name some furniture in the flat (Da ist …)",
+   "Say what is not there yet (kein …)",
+   "Say what something is not (nicht teuer, nicht neu …)",
+   "Ask Mia about her flat"
+  ],
+  "opener": "Hallo! Na, wie ist die neue Wohnung? Ist sie groß?",
+  "useful": [
+   "Die Wohnung hat … Zimmer.",
+   "Das Wohnzimmer ist hell und gemütlich.",
+   "Die Küche ist klein, aber modern.",
+   "Das Bett ist neu.",
+   "Da ist kein Sofa / keine Lampe.",
+   "Die Miete ist nicht teuer.",
+   "Und deine Wohnung? Wie ist sie?"
+  ],
+  "lines": [
+   {
+    "de": "Die Wohnung hat drei Zimmer.",
+    "en": "The flat has three rooms.",
+    "frame": "Die Wohnung hat … Zimmer."
+   },
+   {
+    "de": "Das Wohnzimmer ist hell und gemütlich.",
+    "en": "The living room is bright and cosy.",
+    "frame": "Das Wohnzimmer ist … und …"
+   },
+   {
+    "de": "Die Küche ist klein, aber modern.",
+    "en": "The kitchen is small but modern."
+   },
+   {
+    "de": "Das Bett ist neu.",
+    "en": "The bed is new."
+   },
+   {
+    "de": "Da ist kein Sofa.",
+    "en": "There's no sofa.",
+    "frame": "Da ist kein …"
+   },
+   {
+    "de": "Die Miete ist nicht teuer.",
+    "en": "The rent isn't expensive."
+   },
+   {
+    "de": "Und wie ist deine Wohnung?",
+    "en": "And what's your flat like?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Write a message to a friend about your new flat or room: how many rooms, what they're like, what furniture there is, what's missing, and what you think of it.",
+  "task_de": "Schreiben Sie eine Nachricht an eine Freundin / einen Freund über Ihre neue Wohnung.",
+  "points": [
+   "Wie viele Zimmer?",
+   "Wie sind die Zimmer?",
+   "Möbel: Was ist da?",
+   "Was ist nicht da? (kein …)",
+   "Wie finden Sie die Wohnung?"
+  ],
+  "min_words": 30
+ },
+ "real": [
+  {
+   "title": "Was ist das?",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/was-ist-das/l-37368285",
+   "minutes": 15,
+   "task": "Watch and note each object together with its definite article (der/die/das); do the exercises on definite articles."
+  },
+  {
+   "title": "Meine Wohnung",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/meine-wohnung/l-37425763",
+   "minutes": 15,
+   "task": "Watch and list the rooms of the apartment with articles; do the exercises on negation with nicht, then describe your own home in 4 sentences using kein and nicht at least once each."
+  },
+  {
+   "title": "Tour Through Our Apartment in Slow German | Super Easy German 243",
+   "source": "Super Easy German (Easy German)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=jlZjNcgItlY",
+   "minutes": 15,
+   "task": "Watch the first 10 minutes with German subtitles; each time a piece of furniture or object is named, say its article and plural aloud (der Tisch, die Tische) before they continue."
+  }
+ ]
+}

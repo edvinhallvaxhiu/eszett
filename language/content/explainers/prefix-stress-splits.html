@@ -1,0 +1,71 @@
+<!--card {"id": "prefix-stress-splits", "title": "über-, um-, unter-, durch-: stress decides the split", "level": "C1", "summary": "These prefixes split off when they are stressed and stay on when the stem is stressed. Stressed prefixes are usually literal, stressed stems usually figurative.", "points": ["c1-10/praefixverben-trennbar-untrennbar-c1"]} -->
+<style>
+  /* "Er" starts with no width and the ending swaps with no gap, so only the prefix travels. */
+  .ps-s { gap: 6px 0; }
+  .ps-s .ex-tok { margin-right: 5px; padding: 5px 7px; max-width: 90px; overflow: hidden; white-space: nowrap; transition: background .25s, border-color .25s, opacity .25s, max-width .4s var(--ease), padding .4s var(--ease), margin .4s var(--ease); }
+  .ps-s .ex-tok.ex-hide { max-width: 0; padding-left: 0; padding-right: 0; margin-right: 0; border-width: 0; }
+  .ps-s .ex-end { color: inherit; font-weight: inherit; }
+  .ps-s .ex-end.ex-hide { display: none; }
+  /* Step 1: the prefix and the verb touch, because the dictionary form is one word. */
+  .ex-steps:has(.ps-one.now) [data-t="ueber"] { margin-right: 0; border-right: 0; border-radius: 9px 0 0 9px; }
+  .ex-steps:has(.ps-one.now) [data-t="setz"] { border-radius: 0 9px 9px 0; }
+</style>
+<p class="ex-idea"><span class="de">über-, um-, unter-</span> and <span class="de">durch-</span> split off when they are <b>stressed</b>. They stay on when the <b>stem is stressed</b>. Stressed prefixes are usually literal, stressed stems usually figurative.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <span class="ex-label">Prefix stressed</span>
+    <div class="ex-sentence ps-s">
+      <span class="ex-tok ex-hide" data-t="er">Er</span>
+      <span class="ex-tok verb" data-t="ueber">ÜBER</span>
+      <span class="ex-tok verb" data-t="setz">setz<span class="ex-end" data-t="en">en</span><span class="ex-end ex-hide" data-t="t">t</span></span>
+    </div>
+    <span class="ex-label" data-t="lab2">Stem stressed</span>
+    <div class="ex-sentence">
+      <span class="ex-tok" data-t="er2">Er</span>
+      <span class="ex-tok verb" data-t="verb2">überSETZT</span>
+      <span class="ex-tok" data-t="text">den Text</span>
+    </div>
+  </div>
+  <div class="ex-step ps-one" data-order="er ueber setz" data-on="ueber"><span class="de">ÜBERsetzen</span> means to ferry across. Capitals mark the stress. It falls on the prefix, and the meaning is literal.</div>
+  <div class="ex-step" data-order="er setz ueber" data-show="er t" data-hide="en" data-on="ueber">In a main clause, a stressed prefix splits off and goes to the end. <span class="de" data-say="Er setzt über.">Er setzt über.</span> <span class="en">He ferries across.</span></div>
+  <div class="ex-step" data-show="lab2 er2 verb2 text" data-on="verb2"><span class="de">überSETZen</span> means to translate. The stem is stressed, so the prefix stays on. <span class="de" data-say="Er übersetzt den Text.">Er übersetzt den Text.</span> <span class="en">He translates the text.</span></div>
+</div>
+<div class="ex-table-wrap"><table class="ex-table">
+  <tr><th>Prefix stressed</th><th>Stem stressed</th></tr>
+  <tr>
+    <td><span class="de" data-say="Der Sturm reißt den Zaun um.">Der Sturm reißt den Zaun UM.</span><br><span class="en">The storm knocks the fence over.</span></td>
+    <td><span class="de" data-say="Sie umreißt kurz den Plan.">Sie umREISST kurz den Plan.</span><br><span class="en">She briefly outlines the plan.</span></td>
+  </tr>
+  <tr>
+    <td><span class="de" data-say="Ich stelle das Rad im Keller unter.">Ich stelle das Rad im Keller UNTER.</span><br><span class="en">I store the bike in the cellar.</span></td>
+    <td><span class="de" data-say="Du unterstellst mir Faulheit.">Du unterSTELLST mir Faulheit.</span><br><span class="en">You're implying I'm lazy.</span></td>
+  </tr>
+</table></div>
+<p class="ex-pitfall">Literal and figurative is only a hint. <span class="de" data-say="Sie umfährt die Baustelle.">Sie umFÄHRT die Baustelle</span> <span class="en">(she drives around the roadworks)</span> is literal, yet the prefix stays on. <span class="de" data-say="Er geht gut mit Kritik um.">Er geht gut mit Kritik UM</span> <span class="en">(he handles criticism well)</span> is figurative, yet it splits. If unsure, look up the stress. It's reliable for pairs like these, but <span class="de">über-</span> or <span class="de">unter-</span> meaning too much or too little can be stressed and still not split: <span class="de" data-say="Du überreagierst.">Du ÜBERreagierst</span> <span class="en">(you're overreacting)</span>.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">The rain is getting through. (DURCHdringen)</span><span class="ex-a de">Der Regen dringt durch.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">That fear runs through the whole book. (durchDRINGen)</span><span class="ex-a de">Diese Angst durchdringt das ganze Buch.</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Im Winter ___ ich die Gartenmöbel in der Garage ___. (UNTERstellen)", "answers": ["stelle | unter"], "en": "In winter I store the garden furniture in the garage.", "explain": "The prefix is stressed, so it splits off and goes to the end."},
+{"type": "gap", "prompt": "Meine Schwester ___ mir Eifersucht. (unterSTELLen)", "answers": ["unterstellt"], "en": "My sister is implying I'm jealous.", "explain": "The stem is stressed, so the prefix stays on."},
+{"type": "choice", "prompt": "Wir setzen morgen früh mit der Fähre auf die Insel über. How is the verb stressed?", "options": ["ÜBERsetzen", "überSETZen"], "answer": 0, "explain": "The prefix has split off, so it must be the stressed one. ÜBERsetzen means to ferry across."},
+{"type": "choice", "prompt": "Sie übersetzt gerade die Speisekarte ins Englische. How is the verb stressed?", "options": ["ÜBERsetzen", "überSETZen"], "answer": 1, "explain": "The prefix stays on, so the stem is stressed. überSETZen means to translate."},
+{"type": "gap", "prompt": "Der Bus ___ den Radfahrer fast ___. (UMfahren)", "answers": ["fährt | um"], "en": "The bus almost knocks the cyclist over.", "explain": "Stressed prefix: it splits off. UMfahren means to knock over."},
+{"type": "gap", "prompt": "Wegen der Demo ___ der Bus die Innenstadt. (umFAHRen)", "answers": ["umfährt"], "en": "Because of the demo, the bus drives around the city centre.", "explain": "Stressed stem: the prefix stays on, even though the meaning is literal."},
+{"type": "choice", "prompt": "Die Polizei umstellt das Haus. What is happening?", "options": ["The police are moving the house.", "The police are surrounding the house."], "answer": 1, "explain": "The prefix stays on, so this is umSTELLen, to surround. UMstellen, to rearrange, would split: Sie stellt um."},
+{"type": "order", "words": ["Jacke", "dir", "eine", "über", "Zieh", "!"], "answers": ["Zieh dir eine Jacke über!"], "explain": "ÜBERziehen, to put on over your clothes, has a stressed prefix, so it splits in the imperative too."},
+{"type": "order", "words": ["Trick", "durchschaut", "schnell", "Das", "den", "Kind", "."], "answers": ["Das Kind durchschaut den Trick schnell.", "Das Kind durchschaut schnell den Trick."], "explain": "durchSCHAUen, to see through a trick, has a stressed stem, so nothing goes to the end."},
+{"type": "choice", "prompt": "Mein Bruder ___ bei jeder Kleinigkeit.", "options": ["reagiert über", "überreagiert"], "answer": 1, "explain": "über- meaning too much can be stressed and still not split."},
+{"type": "order", "words": ["um", "dem", "Die", "vorsichtig", "Hund", "gehen", "mit", "Kinder", "."], "answers": ["Die Kinder gehen vorsichtig mit dem Hund um.", "Die Kinder gehen mit dem Hund vorsichtig um."], "explain": "UMgehen mit, to handle or treat, is figurative but has a stressed prefix, so it splits."},
+{"type": "order", "words": ["Nachmittag", "die", "durchbricht", "Sonne", "am", "Wolken", "Die", "."], "answers": ["Die Sonne durchbricht am Nachmittag die Wolken.", "Die Sonne durchbricht die Wolken am Nachmittag.", "Die Wolken durchbricht am Nachmittag die Sonne.", "Die Wolken durchbricht die Sonne am Nachmittag."], "explain": "durchBRECHen, to break through, has a stressed stem, so the prefix stays on."},
+{"type": "transform", "prompt": "Write a sentence in the present: das Kind, den Keks, DURCHbrechen", "answers": ["Das Kind bricht den Keks durch.", "Den Keks bricht das Kind durch."], "explain": "DURCHbrechen, to break in two, has a stressed prefix, so durch goes to the end."},
+{"type": "gap", "prompt": "Wir haben vor, nächstes Jahr ___. (UMziehen)", "answers": ["umzuziehen"], "en": "We plan to move next year.", "explain": "With a stressed prefix, zu goes between the prefix and the verb."},
+{"type": "gap", "prompt": "Wir versuchen, das Stadtzentrum ___. (umFAHRen)", "answers": ["zu umfahren"], "en": "We're trying to drive around the city centre.", "explain": "With a stressed stem, the prefix stays on, so zu goes in front of the whole verb."},
+{"type": "transform", "prompt": "Put into the Perfekt: Ich stelle die Möbel im Wohnzimmer um.", "answers": ["Ich habe die Möbel im Wohnzimmer umgestellt."], "explain": "A stressed prefix splits here too: -ge- goes between the prefix and the verb."},
+{"type": "transform", "prompt": "Put into the Perfekt: Der Lehrer übergeht meine Frage.", "answers": ["Der Lehrer hat meine Frage übergangen."], "explain": "überGEHen, to ignore or pass over, has a stressed stem, so the prefix stays on and there is no ge-."},
+{"type": "translate", "prompt": "You're avoiding the problem. (umgehen)", "answers": ["Du umgehst das Problem.", "Ihr umgeht das Problem.", "Sie umgehen das Problem.", "Du umgehst gerade das Problem.", "Du umgehst das Problem gerade.", "Ihr umgeht gerade das Problem.", "Ihr umgeht das Problem gerade.", "Sie umgehen gerade das Problem.", "Sie umgehen das Problem gerade.", "Das Problem umgehst du.", "Das Problem umgeht ihr.", "Das Problem umgehen Sie."], "explain": "umGEHen, to avoid or circumvent, has a stressed stem, so the prefix stays on."},
+{"type": "translate", "prompt": "She always gets her way. (durchsetzen)", "answers": ["Sie setzt sich immer durch.", "Sie setzt immer ihren Willen durch.", "Sie setzt ihren Willen immer durch.", "Sie kann sich immer durchsetzen.", "Immer setzt sie sich durch.", "Sie setzt immer ihren Kopf durch.", "Sie setzt ihren Kopf immer durch.", "Sie setzt immer durch, was sie will.", "Immer setzt sie ihren Willen durch."], "explain": "DURCHsetzen is figurative here, yet the prefix is stressed and splits. Literal and figurative is only a hint."},
+{"type": "gap", "prompt": "Ich weiß, dass er mit Stress gut ___. (UMgehen)", "answers": ["umgeht"], "en": "I know that he handles stress well.", "explain": "A stressed prefix splits only when the verb isn't at the end of the clause. In a dass clause the verb goes to the end, so the prefix joins it again."}
+] -->

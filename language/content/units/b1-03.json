@@ -1,0 +1,1179 @@
+{
+ "id": "b1-03",
+ "level": "B1",
+ "title": "Beziehungen und Gefühle",
+ "title_en": "Relationships and feelings",
+ "can_do": [
+  "Talk about friendship, love and relationships in some detail",
+  "Name and describe feelings and say what causes them",
+  "Describe people precisely with relative clauses in the dative and with prepositions",
+  "Use wer, was and wo to make general statements and comment on situations",
+  "Discuss a conflict, explain your feelings and find a solution",
+  "Write a forum post giving your opinion and an example"
+ ],
+ "words": [
+  {
+   "de": "die Freundschaft",
+   "en": "friendship",
+   "pos": "noun",
+   "ex": "Unsere Freundschaft hat schon zwanzig Jahre gehalten.",
+   "ex_en": "Our friendship has already lasted twenty years.",
+   "plural": "die Freundschaften"
+  },
+  {
+   "de": "eine Freundschaft pflegen",
+   "en": "to keep up / look after a friendship",
+   "pos": "phrase",
+   "ex": "Wenn man eine Freundschaft pflegen will, muss man sich regelmäßig melden.",
+   "ex_en": "If you want to keep up a friendship, you have to get in touch regularly."
+  },
+  {
+   "de": "der Freundeskreis",
+   "en": "circle of friends",
+   "pos": "noun",
+   "ex": "In meinem Freundeskreis haben fast alle schon Kinder.",
+   "ex_en": "In my circle of friends almost everyone already has children.",
+   "plural": "die Freundeskreise"
+  },
+  {
+   "de": "die Beziehung",
+   "en": "relationship",
+   "pos": "noun",
+   "ex": "Sie sind seit drei Jahren in einer Beziehung.",
+   "ex_en": "They've been in a relationship for three years.",
+   "plural": "die Beziehungen"
+  },
+  {
+   "de": "der Partner",
+   "en": "partner (male)",
+   "pos": "noun",
+   "ex": "Mein Partner und ich teilen uns die Hausarbeit.",
+   "ex_en": "My partner and I share the housework.",
+   "plural": "die Partner"
+  },
+  {
+   "de": "die Partnerin",
+   "en": "partner (female)",
+   "pos": "noun",
+   "ex": "Er hat seine Partnerin bei der Arbeit kennengelernt.",
+   "ex_en": "He met his partner at work.",
+   "plural": "die Partnerinnen"
+  },
+  {
+   "de": "die Liebe",
+   "en": "love",
+   "pos": "noun",
+   "ex": "Für ihn war es Liebe auf den ersten Blick.",
+   "ex_en": "For him it was love at first sight.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "verliebt sein in + Akk.",
+   "en": "to be in love with",
+   "pos": "phrase",
+   "ex": "Ich glaube, Tim ist in seine Nachbarin verliebt.",
+   "ex_en": "I think Tim is in love with his neighbour."
+  },
+  {
+   "de": "mit jdm. zusammenkommen",
+   "en": "to get together with someone (start a relationship)",
+   "pos": "phrase",
+   "ex": "Wann seid ihr eigentlich zusammengekommen?",
+   "ex_en": "When did you two actually get together?"
+  },
+  {
+   "de": "mit jdm. Schluss machen",
+   "en": "to break up with someone",
+   "pos": "phrase",
+   "ex": "Sie hat per Nachricht mit ihm Schluss gemacht.",
+   "ex_en": "She broke up with him by text."
+  },
+  {
+   "de": "die Ehe",
+   "en": "marriage",
+   "pos": "noun",
+   "ex": "Ihre Ehe war nicht immer einfach.",
+   "ex_en": "Their marriage wasn't always easy.",
+   "plural": "die Ehen"
+  },
+  {
+   "de": "das Vertrauen",
+   "en": "trust",
+   "pos": "noun",
+   "ex": "Ohne Vertrauen funktioniert keine Beziehung.",
+   "ex_en": "No relationship works without trust.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "vertrauen + Dat.",
+   "en": "to trust",
+   "pos": "verb",
+   "ex": "Ich vertraue meiner Schwester hundertprozentig.",
+   "ex_en": "I trust my sister one hundred per cent.",
+   "forms": "vertraut, vertraute, hat vertraut"
+  },
+  {
+   "de": "sich verlassen auf + Akk.",
+   "en": "to rely on, to count on",
+   "pos": "verb",
+   "ex": "Auf Paul kann man sich immer verlassen.",
+   "ex_en": "You can always rely on Paul.",
+   "forms": "verlässt sich, verließ sich, hat sich verlassen"
+  },
+  {
+   "de": "sich verstehen mit + Dat.",
+   "en": "to get on with",
+   "pos": "verb",
+   "ex": "Ich verstehe mich sehr gut mit meiner Schwiegermutter.",
+   "ex_en": "I get on very well with my mother-in-law.",
+   "forms": "versteht sich, verstand sich, hat sich verstanden"
+  },
+  {
+   "de": "unterstützen",
+   "en": "to support",
+   "pos": "verb",
+   "ex": "Meine Eltern haben mich immer unterstützt.",
+   "ex_en": "My parents have always supported me.",
+   "forms": "unterstützt, unterstützte, hat unterstützt"
+  },
+  {
+   "de": "zuhören + Dat.",
+   "en": "to listen to; separable",
+   "pos": "verb",
+   "ex": "Sie kann wirklich gut zuhören.",
+   "ex_en": "She's really good at listening.",
+   "forms": "hört zu, hörte zu, hat zugehört"
+  },
+  {
+   "de": "die Fernbeziehung",
+   "en": "long-distance relationship",
+   "pos": "noun",
+   "ex": "Eine Fernbeziehung, in der man sich selten sieht, ist nicht leicht.",
+   "ex_en": "A long-distance relationship in which you rarely see each other isn't easy.",
+   "plural": "die Fernbeziehungen"
+  },
+  {
+   "de": "vermissen",
+   "en": "to miss (someone or something)",
+   "pos": "verb",
+   "ex": "Ich vermisse meine Freunde aus der Schulzeit.",
+   "ex_en": "I miss my friends from school.",
+   "forms": "vermisst, vermisste, hat vermisst"
+  },
+  {
+   "de": "trösten",
+   "en": "to comfort, to console",
+   "pos": "verb",
+   "ex": "Nach der Trennung hat mich meine beste Freundin getröstet.",
+   "ex_en": "After the break-up my best friend comforted me.",
+   "forms": "tröstet, tröstete, hat getröstet"
+  },
+  {
+   "de": "umarmen",
+   "en": "to hug",
+   "pos": "verb",
+   "ex": "Zur Begrüßung hat sie mich fest umarmt.",
+   "ex_en": "She hugged me tightly to say hello.",
+   "forms": "umarmt, umarmte, hat umarmt"
+  },
+  {
+   "de": "der Liebeskummer",
+   "en": "heartache, lovesickness",
+   "pos": "noun",
+   "ex": "Nach der Trennung hatte er lange Liebeskummer.",
+   "ex_en": "After the break-up he was heartbroken for a long time.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "Verständnis haben für + Akk.",
+   "en": "to be understanding about",
+   "pos": "phrase",
+   "ex": "Ich habe Verständnis für deine Situation.",
+   "ex_en": "I understand your situation."
+  },
+  {
+   "de": "das Gefühl",
+   "en": "feeling",
+   "pos": "noun",
+   "ex": "Er zeigt seine Gefühle nicht gern.",
+   "ex_en": "He doesn't like showing his feelings.",
+   "plural": "die Gefühle"
+  },
+  {
+   "de": "Gefühle zeigen",
+   "en": "to show your feelings",
+   "pos": "phrase",
+   "ex": "Es ist nicht schlimm, Gefühle zu zeigen.",
+   "ex_en": "There's nothing wrong with showing your feelings."
+  },
+  {
+   "de": "die Freude",
+   "en": "joy, pleasure",
+   "pos": "noun",
+   "ex": "Die Freude war groß, als wir uns wiedersahen.",
+   "ex_en": "We were overjoyed when we saw each other again.",
+   "plural": "die Freuden"
+  },
+  {
+   "de": "die Wut",
+   "en": "anger, rage",
+   "pos": "noun",
+   "ex": "Vor Wut konnte er nicht schlafen.",
+   "ex_en": "He couldn't sleep for anger.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "wütend auf + Akk.",
+   "en": "angry with",
+   "pos": "adj",
+   "ex": "Ich bin nicht wütend auf dich, nur enttäuscht.",
+   "ex_en": "I'm not angry with you, just disappointed."
+  },
+  {
+   "de": "enttäuscht von + Dat.",
+   "en": "disappointed in/by",
+   "pos": "adj",
+   "ex": "Sie war sehr enttäuscht von ihrem Freund.",
+   "ex_en": "She was very disappointed in her boyfriend."
+  },
+  {
+   "de": "die Enttäuschung",
+   "en": "disappointment",
+   "pos": "noun",
+   "ex": "Die Absage war eine große Enttäuschung für die Kinder.",
+   "ex_en": "The cancellation was a big disappointment for the children.",
+   "plural": "die Enttäuschungen"
+  },
+  {
+   "de": "eifersüchtig auf + Akk.",
+   "en": "jealous of",
+   "pos": "adj",
+   "ex": "Er ist eifersüchtig auf ihren neuen Chef.",
+   "ex_en": "He is jealous of her new boss."
+  },
+  {
+   "de": "die Eifersucht",
+   "en": "jealousy",
+   "pos": "noun",
+   "ex": "Eifersucht kann eine Beziehung zerstören.",
+   "ex_en": "Jealousy can destroy a relationship.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "stolz auf + Akk.",
+   "en": "proud of",
+   "pos": "adj",
+   "ex": "Wir sind sehr stolz auf unsere Tochter.",
+   "ex_en": "We're very proud of our daughter."
+  },
+  {
+   "de": "dankbar für + Akk.",
+   "en": "grateful for",
+   "pos": "adj",
+   "ex": "Ich bin dir dankbar für deine Hilfe.",
+   "ex_en": "I'm grateful to you for your help."
+  },
+  {
+   "de": "einsam",
+   "en": "lonely",
+   "pos": "adj",
+   "ex": "Nach dem Umzug fühlte er sich oft einsam.",
+   "ex_en": "After the move he often felt lonely."
+  },
+  {
+   "de": "die Sehnsucht",
+   "en": "longing, yearning",
+   "pos": "noun",
+   "ex": "Sie hat Sehnsucht nach ihrer Familie in Italien.",
+   "ex_en": "She longs for her family in Italy.",
+   "plural": "die Sehnsüchte"
+  },
+  {
+   "de": "Angst haben vor + Dat.",
+   "en": "to be afraid of",
+   "pos": "phrase",
+   "ex": "Viele Menschen haben Angst vor Konflikten.",
+   "ex_en": "Many people are afraid of conflict."
+  },
+  {
+   "de": "sich Sorgen machen um + Akk.",
+   "en": "to worry about",
+   "pos": "phrase",
+   "ex": "Ich mache mir Sorgen um meinen Bruder.",
+   "ex_en": "I'm worried about my brother."
+  },
+  {
+   "de": "sich ärgern über + Akk.",
+   "en": "to be annoyed about",
+   "pos": "verb",
+   "ex": "Ich ärgere mich über seine Unpünktlichkeit.",
+   "ex_en": "His lack of punctuality annoys me.",
+   "forms": "ärgert sich, ärgerte sich, hat sich geärgert"
+  },
+  {
+   "de": "sich aufregen über + Akk.",
+   "en": "to get worked up about; separable",
+   "pos": "verb",
+   "ex": "Reg dich doch nicht so auf!",
+   "ex_en": "Don't get so worked up!",
+   "forms": "regt sich auf, regte sich auf, hat sich aufgeregt"
+  },
+  {
+   "de": "der Streit",
+   "en": "argument, quarrel (plural: Streitigkeiten)",
+   "pos": "noun",
+   "ex": "Wir hatten gestern einen großen Streit.",
+   "ex_en": "We had a big argument yesterday.",
+   "plural": "–"
+  },
+  {
+   "de": "sich streiten mit + Dat. / über + Akk.",
+   "en": "to argue with / about",
+   "pos": "verb",
+   "ex": "Meine Geschwister streiten sich oft über Kleinigkeiten.",
+   "ex_en": "My siblings often argue about little things.",
+   "forms": "streitet sich, stritt sich, hat sich gestritten"
+  },
+  {
+   "de": "sich versöhnen mit + Dat.",
+   "en": "to make up with, to be reconciled with",
+   "pos": "verb",
+   "ex": "Nach einer Woche haben sie sich wieder versöhnt.",
+   "ex_en": "After a week they made up again.",
+   "forms": "versöhnt sich, versöhnte sich, hat sich versöhnt"
+  },
+  {
+   "de": "sich entschuldigen bei + Dat. / für + Akk.",
+   "en": "to apologise to / for",
+   "pos": "verb",
+   "ex": "Ich möchte mich bei dir für gestern entschuldigen.",
+   "ex_en": "I'd like to apologise to you for yesterday.",
+   "forms": "entschuldigt sich, entschuldigte sich, hat sich entschuldigt"
+  },
+  {
+   "de": "der Konflikt",
+   "en": "conflict",
+   "pos": "noun",
+   "ex": "Konflikte gibt es in jeder Familie.",
+   "ex_en": "There are conflicts in every family.",
+   "plural": "die Konflikte"
+  },
+  {
+   "de": "das Missverständnis",
+   "en": "misunderstanding",
+   "pos": "noun",
+   "ex": "Das war nur ein Missverständnis!",
+   "ex_en": "That was just a misunderstanding!",
+   "plural": "die Missverständnisse"
+  },
+  {
+   "de": "ehrlich",
+   "en": "honest",
+   "pos": "adj",
+   "ex": "Sei ehrlich: Gefällt dir mein Geschenk nicht?",
+   "ex_en": "Be honest: don't you like my present?"
+  },
+  {
+   "de": "treu",
+   "en": "faithful, loyal",
+   "pos": "adj",
+   "ex": "Unser Hund ist sehr treu.",
+   "ex_en": "Our dog is very loyal."
+  },
+  {
+   "de": "eng",
+   "en": "close (relationship); narrow, tight",
+   "pos": "adj",
+   "ex": "Sie ist eine enge Freundin von mir.",
+   "ex_en": "She's a close friend of mine."
+  },
+  {
+   "de": "die Gemeinsamkeit",
+   "en": "thing in common",
+   "pos": "noun",
+   "ex": "Wir haben viele Gemeinsamkeiten, zum Beispiel lieben wir beide Jazz.",
+   "ex_en": "We have a lot in common – for example, we both love jazz.",
+   "plural": "die Gemeinsamkeiten"
+  },
+  {
+   "de": "die Eigenschaft",
+   "en": "quality, characteristic",
+   "pos": "noun",
+   "ex": "Welche Eigenschaften sind dir bei einem Partner wichtig?",
+   "ex_en": "Which qualities are important to you in a partner?",
+   "plural": "die Eigenschaften"
+  },
+  {
+   "de": "der Respekt",
+   "en": "respect",
+   "pos": "noun",
+   "ex": "In unserer Familie behandeln wir uns mit Respekt.",
+   "ex_en": "In our family we treat each other with respect.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "wer",
+   "en": "whoever, he who (relative pronoun)",
+   "pos": "pron",
+   "ex": "Wer viel lacht, lebt länger.",
+   "ex_en": "Whoever laughs a lot lives longer."
+  },
+  {
+   "de": "alles, was …",
+   "en": "everything that …",
+   "pos": "phrase",
+   "ex": "Das ist alles, was ich weiß.",
+   "ex_en": "That's everything I know."
+  },
+  {
+   "de": "wo (relativ)",
+   "en": "where (in relative clauses)",
+   "pos": "adv",
+   "ex": "Das ist das Café, wo wir uns kennengelernt haben.",
+   "ex_en": "That's the café where we met."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "relativsatz-dativ-praeposition",
+   "title": "Relativsätze im Dativ und mit Präpositionen",
+   "explain": "You know relative clauses in the nominative and accusative from A2 (*der Mann, **der** dort steht / **den** ich kenne*). The relative pronoun takes its **gender and number** from the noun it refers to, and its **case** from its job **inside the relative clause**. Now we add the **dative** and relative pronouns **after prepositions**.\n\n| | masculine | feminine | neuter | plural |\n|---|---|---|---|---|\n| Nominativ | der | die | das | die |\n| Akkusativ | den | die | das | die |\n| **Dativ** | **dem** | **der** | **dem** | **denen** |\n\nThe forms are almost the same as the definite article, except the dative plural: **denen** (not *den*).\n\n**Dative relative clauses** are needed after verbs with the dative (*helfen, danken, vertrauen, gefallen, gehören, zuhören*) or for the indirect object:\n- Das ist die Freundin, **der** ich alles erzähle. — That's the friend I tell everything to.\n- Die Nachbarn, **denen** ich geholfen habe, waren sehr dankbar. — The neighbours I helped were very grateful.\n\n**Prepositions + relative pronoun.** If the verb or expression needs a preposition (*sprechen mit, sich verlassen auf, sich verlieben in, warten auf*), the preposition goes **in front of** the relative pronoun, and the preposition decides the case:\n- Der Kollege, **mit dem** ich arbeite, ist sehr nett. (*mit* + Dat.)\n- Paul ist ein Mensch, **auf den** man sich verlassen kann. (*sich verlassen auf* + Akk.)\n- Die Stadt, **in der** wir uns kennengelernt haben, ist Hamburg. (*in* + Dat., where?)\n- Das ist der Mann, **in den** sie sich verliebt hat. (*sich verlieben in* + Akk.)\n\n**Step by step.**\n1. Take the second sentence: *Ich gehe **mit ihm** oft ins Kino.*\n2. Find the word that refers to the noun: *mit ihm* → masculine, dative.\n3. Replace the pronoun with the relative pronoun, keep the preposition, and move them to the start: ***mit dem***.\n4. Send the verb to the end: *Das ist mein Freund, **mit dem** ich oft ins Kino **gehe**.*\n\n**Pitfalls for English speakers:**\n- English can leave the pronoun out (*the friend I trust*). German **never** can: *der Freund, **dem** ich vertraue*.\n- English puts the preposition at the end (*the man I'm waiting for*). German **must** put it in front: *der Mann, **auf den** ich warte*.\n- Dative plural is **denen**: *die Leute, ~~den~~ **denen** ich helfe*.\n\n**Side note: einander.** *each other* after a preposition is one word, preposition + *einander*: *Wir reden oft **miteinander**.* — We often talk to each other. / *Sie wohnen weit **voneinander** entfernt.* — They live far from each other. Without a preposition, use *uns, euch, sich*: *Sie lieben **sich**.* — They love each other.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Das ist die Freundin, ___ ich alles erzähle.",
+     "answers": [
+      "der"
+     ],
+     "en": "That's the friend I tell everything to."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Kollegen, mit ___ ich arbeite, sind sehr nett.",
+     "answers": [
+      "denen"
+     ],
+     "en": "The colleagues I work with are very nice."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Mann, ___ ich am meisten vertraue, ist mein Bruder.",
+     "answers": [
+      "dem"
+     ],
+     "en": "The man I trust most is my brother."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist das Kind, ___ ich bei den Hausaufgaben helfe.",
+     "answers": [
+      "dem"
+     ],
+     "en": "That's the child I help with homework."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ist das der Freund, auf ___ du so lange gewartet hast?",
+     "answers": [
+      "den"
+     ],
+     "en": "Is that the friend you waited for so long?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Stadt, in ___ wir uns kennengelernt haben, ist Hamburg.",
+     "answers": [
+      "der"
+     ],
+     "en": "The city where we met is Hamburg."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Leute, ___ ich geholfen habe, waren sehr dankbar.",
+     "options": [
+      "den",
+      "denen",
+      "die"
+     ],
+     "answer": 1,
+     "explain": "*helfen* takes the dative; the dative plural relative pronoun is **denen**, not *den*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Mein Bruder ist ein Mensch, ___ man sich immer verlassen kann.",
+     "options": [
+      "auf den",
+      "auf dem",
+      "dem"
+     ],
+     "answer": 0,
+     "explain": "*sich verlassen **auf** + Akk.* → masculine accusative: **auf den**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das ist die Frau, ___ ich mich verliebt habe.",
+     "options": [
+      "in die",
+      "in der",
+      "die"
+     ],
+     "answer": 0,
+     "explain": "*sich verlieben **in** + Akk.* → feminine accusative: **in die**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das ist ein Thema, ___ wir uns oft streiten.",
+     "options": [
+      "über das",
+      "über dem",
+      "das"
+     ],
+     "answer": 0,
+     "explain": "*sich streiten **über** + Akk.* → neuter accusative: **über das**. The preposition can't be left out."
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie: Das ist mein Freund. Ich gehe mit ihm oft ins Kino.",
+     "answers": [
+      "Das ist mein Freund, mit dem ich oft ins Kino gehe."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie: Ich habe eine Schwester. Ich telefoniere jeden Tag mit ihr.",
+     "answers": [
+      "Ich habe eine Schwester, mit der ich jeden Tag telefoniere."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie: Das sind die Nachbarn. Ich habe ihnen meinen Schlüssel gegeben.",
+     "answers": [
+      "Das sind die Nachbarn, denen ich meinen Schlüssel gegeben habe."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "die",
+      "der",
+      "ist",
+      "Sie",
+      ".",
+      "Person",
+      "ich",
+      "am",
+      "meisten",
+      ",",
+      "vertraue"
+     ],
+     "answers": [
+      "Sie ist die Person, der ich am meisten vertraue."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The friend I talk to every day lives in Munich.",
+     "answers": [
+      "Der Freund, mit dem ich jeden Tag spreche, wohnt in München.",
+      "Der Freund, mit dem ich jeden Tag rede, wohnt in München.",
+      "Der Freund, mit dem ich jeden Tag telefoniere, wohnt in München.",
+      "Der Freund, mit dem ich jeden Tag spreche, lebt in München.",
+      "Der Freund, mit dem ich jeden Tag rede, lebt in München.",
+      "Die Freundin, mit der ich jeden Tag spreche, wohnt in München.",
+      "Die Freundin, mit der ich jeden Tag rede, wohnt in München.",
+      "Die Freundin, mit der ich jeden Tag spreche, lebt in München.",
+      "Die Freundin, mit der ich jeden Tag rede, lebt in München.",
+      "Die Freundin, mit der ich jeden Tag telefoniere, wohnt in München.",
+      "Die Freundin, mit der ich jeden Tag telefoniere, lebt in München.",
+      "Der Freund, mit dem ich jeden Tag telefoniere, lebt in München."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "These are the people I'm grateful to.",
+     "answers": [
+      "Das sind die Menschen, denen ich dankbar bin.",
+      "Das sind die Leute, denen ich dankbar bin.",
+      "Das sind die Personen, denen ich dankbar bin."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Anna und Tom lieben ___ sehr.",
+     "answers": [
+      "sich",
+      "einander"
+     ],
+     "en": "Anna and Tom love each other very much."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir kennen ___ seit der Schule.",
+     "answers": [
+      "uns",
+      "einander"
+     ],
+     "en": "We've known each other since school."
+    },
+    {
+     "type": "choice",
+     "prompt": "\"We often talk to each other.\" Which is correct?",
+     "options": [
+      "Wir reden oft miteinander.",
+      "Wir reden oft mit einander uns.",
+      "Wir reden oft mit uns einander."
+     ],
+     "answer": 0,
+     "explain": "After a preposition, *each other* is one word: preposition + *einander*: *miteinander*."
+    },
+    {
+     "type": "translate",
+     "prompt": "They live far from each other.",
+     "answers": [
+      "Sie wohnen weit voneinander entfernt.",
+      "Sie leben weit voneinander entfernt.",
+      "Sie wohnen weit voneinander weg.",
+      "Sie leben weit voneinander weg.",
+      "Sie wohnen weit entfernt voneinander.",
+      "Sie leben weit entfernt voneinander."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist die Kollegin, mit ___ ich die Tagesordnung geschrieben habe.",
+     "answers": [
+      "der"
+     ],
+     "en": "This is the colleague with whom I wrote the agenda."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Firma, bei ___ ich eine Gehaltserhöhung bekommen habe, ist klein.",
+     "answers": [
+      "der"
+     ],
+     "en": "The company where I got a pay rise is small."
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with a relative clause: Die Tätigkeit ist spannend. Ich interessiere mich für die Tätigkeit.",
+     "answers": [
+      "Die Tätigkeit, für die ich mich interessiere, ist spannend."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Kollege, ___ die Leitung die Beförderung gegeben hat, freut sich.",
+     "options": [
+      "dem",
+      "den",
+      "der"
+     ],
+     "answer": 0,
+     "explain": "*geben* takes a dative of the person: *dem Kollegen → dem*."
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Das sind die Freunde, mit den ich über alles sprechen kann.",
+     "answers": [
+      "Das sind die Freunde, mit denen ich über alles sprechen kann."
+     ],
+     "explain": "The dative plural of the relative pronoun is **denen**, not the article form *den*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Lena hat eine Freundin, ___ sie alles erzählen kann. Das ist die Frau, mit ___ sie seit der Schule befreundet ist. Letztes Jahr lernte Lena einen Mann kennen, in ___ sie sich sofort verliebte. Die Leute, bei ___ sie damals wohnte, mochten ihn auch sehr.",
+     "answers": [
+      "der | der | den | denen"
+     ],
+     "en": "Lena has a friend she can tell everything to. That's the woman she has been friends with since school. Last year Lena met a man she immediately fell in love with. The people she was living with at the time liked him very much too."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences about people who are important to you.",
+     "criteria": "Must contain at least two relative clauses with a dative relative pronoun or a preposition + relative pronoun (dem, der, denen; mit dem, auf die …), with the right gender, number and case and the verb at the end.",
+     "model": "Meine Schwester ist die Person, der ich am meisten vertraue. Ich habe auch einen guten Freund, mit dem ich über alles sprechen kann. Die Menschen, bei denen ich mich wohlfühle, sind ehrlich und hören gut zu."
+    }
+   ]
+  },
+  {
+   "id": "relativpronomen-wer-was-wo",
+   "title": "Relativpronomen: wer, was, wo",
+   "explain": "Some relative clauses don't refer to a normal noun. Then German uses **wer**, **was** or **wo**.\n\n**1. wer = whoever / anyone who** (no noun before it). The *wer*-clause comes first, and the main clause often starts with a pointing word **der** (optional when both have the same case):\n- **Wer** ehrlich ist, (**der**) hat mehr Freunde. — Whoever is honest has more friends.\n- **Wer** zu spät kommt, muss warten. — Anyone who comes late has to wait.\n\n*wer* changes for case like a question word: **wen** (Akk.), **wem** (Dat.): *Wem das nicht gefällt, der kann gehen.* (Then you need *der*, because the cases differ.)\n\n**2. was = that / which** after words that aren't normal nouns:\n\n| after … | example |\n|---|---|\n| alles, nichts, etwas, vieles, das | Das ist **alles, was** ich weiß. |\n| a neuter superlative (*das Beste, das Schönste*) | Das ist **das Beste, was** mir passiert ist. |\n| a whole clause | Er hat sich nicht entschuldigt, **was** mich sehr geärgert hat. |\n\nIn the last case, *was* refers to the **whole** situation (English *which*): *He didn't apologise, which annoyed me.*\n\n**3. wo = where** after places (instead of *in dem / in der*):\n- Das ist das Café, **wo** wir uns kennengelernt haben. = …, **in dem** wir uns kennengelernt haben.\n- Mia ist nach Frankfurt gezogen, **wo** sie eine neue Stelle hat.\n\n**4. wo(r) + preposition after was-words.** If the verb needs a preposition, *was* becomes **wo(r)- + preposition**, just like in questions (*worüber? wofür?*):\n- Es gibt vieles, **wofür** ich dankbar bin. (*dankbar für*)\n- Das ist etwas, **worüber** wir nie sprechen. (*sprechen über*)\n\n**Step by step for *was*:** look at the word before the comma. Is it *alles / nichts / etwas / das*, a superlative, or a whole sentence? → **was**. Is it a normal noun? → *der / die / das*.\n\nExamples:\n- **Wer** einen guten Freund hat, ist nie allein. — Anyone who has a good friend is never alone.\n- Erzähl mir **alles, was** passiert ist! — Tell me everything that happened!\n- Sie hat ihren Job verloren, **was** sie sehr traurig gemacht hat. — She lost her job, which made her very sad.\n\n**Pitfalls for English speakers:**\n- *alles, das* is wrong: after *alles, nichts, etwas* it's always **was**: *alles, ~~das~~ **was** ich brauche*.\n- English *what* at the start (*What he said was wrong*) is also *was*: ***Was** er gesagt hat, war falsch.* But English *which* referring to a noun is *der/die/das*: *das Buch, **das** ich lese*, not *~~was~~*.",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "Das ist alles, ___ ich weiß.",
+     "options": [
+      "was",
+      "das",
+      "wo"
+     ],
+     "answer": 0,
+     "explain": "After *alles* the relative pronoun is always **was**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er hat mich zum Geburtstag angerufen, ___ mich sehr gefreut hat.",
+     "options": [
+      "was",
+      "das",
+      "der"
+     ],
+     "answer": 0,
+     "explain": "The relative clause refers to the **whole** situation (that he called), so it's **was**."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ ehrlich ist, hat mehr Freunde.",
+     "options": [
+      "Wer",
+      "Was",
+      "Der"
+     ],
+     "answer": 0,
+     "explain": "No noun before it, meaning *whoever / anyone who* → **Wer**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das Schönste, ___ ich je erlebt habe, war unsere Hochzeit.",
+     "options": [
+      "was",
+      "das",
+      "wo"
+     ],
+     "answer": 0,
+     "explain": "After a neuter superlative used as a noun (*das Schönste*) → **was**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das ist das Buch, ___ mir meine Freundin geschenkt hat.",
+     "options": [
+      "was",
+      "das",
+      "wo"
+     ],
+     "answer": 1,
+     "explain": "*das Buch* is a normal noun, so you use the normal relative pronoun **das** (not *was*)."
+    },
+    {
+     "type": "gap",
+     "prompt": "Es gibt nichts, ___ ich lieber mache.",
+     "answers": [
+      "was"
+     ],
+     "en": "There's nothing I'd rather do."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ zu spät kommt, muss warten.",
+     "answers": [
+      "Wer"
+     ],
+     "en": "Whoever comes late has to wait."
+    },
+    {
+     "type": "gap",
+     "prompt": "Erzähl mir alles, ___ passiert ist!",
+     "answers": [
+      "was"
+     ],
+     "en": "Tell me everything that happened!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie hat ihre Stelle verloren, ___ sie sehr traurig gemacht hat.",
+     "answers": [
+      "was"
+     ],
+     "en": "She lost her job, which made her very sad."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist das Restaurant, ___ wir uns zum ersten Mal getroffen haben.",
+     "answers": [
+      "wo",
+      "in dem"
+     ],
+     "en": "That's the restaurant where we met for the first time."
+    },
+    {
+     "type": "gap",
+     "prompt": "Es gibt vieles, ___ ich dankbar bin. (dankbar für)",
+     "answers": [
+      "wofür"
+     ],
+     "en": "There are many things I'm grateful for."
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit was: Er hat sich nicht entschuldigt. Das hat mich geärgert.",
+     "answers": [
+      "Er hat sich nicht entschuldigt, was mich geärgert hat."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Mit wer: Man hat einen guten Freund. Dann ist man nie allein.",
+     "answers": [
+      "Wer einen guten Freund hat, ist nie allein.",
+      "Wer einen guten Freund hat, der ist nie allein."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      ",",
+      "viel",
+      "lacht",
+      "Wer",
+      "lebt",
+      ".",
+      "länger"
+     ],
+     "answers": [
+      "Wer viel lacht, lebt länger."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "was",
+      ",",
+      ".",
+      "Das",
+      "das",
+      "Beste",
+      "mir",
+      "passiert",
+      "ist",
+      "ist"
+     ],
+     "answers": [
+      "Das ist das Beste, was mir passiert ist."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "That is everything I need.",
+     "answers": [
+      "Das ist alles, was ich brauche."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Das ist alles, das ich über ihn weiß.",
+     "answers": [
+      "Das ist alles, was ich über ihn weiß."
+     ],
+     "explain": "After *alles, etwas, nichts* and superlatives like *das Beste*, the relative pronoun is **was**, not *das*."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ einen echten Freund hat, hat großes Glück. Alles, ___ du ihm erzählst, bleibt unter euch. Das Schönste, ___ ich mit meiner besten Freundin erlebt habe, war ein Jahr in Wien. Das ist die Stadt, ___ wir uns kennengelernt haben.",
+     "answers": [
+      "Wer | was | was | wo",
+      "Wer | was | was | in der"
+     ],
+     "en": "Anyone who has a true friend is very lucky. Everything you tell them stays between you. The most beautiful thing I've experienced with my best friend was a year in Vienna. That's the city where we met."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences about what makes a good friendship.",
+     "criteria": "Must use at least two of: a wer-clause (whoever), was after alles/etwas/nichts/das Beste, or a wo-clause for a place. The verb goes at the end of each relative clause.",
+     "model": "Wer einem Freund nicht vertraut, hat keine echte Freundschaft. Das Wichtigste, was eine Freundschaft braucht, ist Ehrlichkeit. Ich treffe meine Freunde am liebsten dort, wo wir in Ruhe reden können."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Forum: Freundschaft in der Krise",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Hallo zusammen, ich brauche euren Rat, denn ich weiß wirklich nicht mehr weiter.",
+    "en": "Hi everyone, I need your advice, because I really don't know what to do any more."
+   },
+   {
+    "de": "Seit zwölf Jahren habe ich eine beste Freundin, Mia, mit der ich wirklich alles geteilt habe.",
+    "en": "For twelve years I've had a best friend, Mia, with whom I've shared absolutely everything."
+   },
+   {
+    "de": "Wir haben uns im Gymnasium kennengelernt, und sie war immer die Person, der ich als Erste von meinen Problemen erzählt habe.",
+    "en": "We met at secondary school, and she was always the first person I told about my problems."
+   },
+   {
+    "de": "Vor einem Jahr ist Mia nach Frankfurt gezogen, wo sie eine neue Stelle bekommen hat. Ihre alte Stelle war nur befristet, die neue ist unbefristet.",
+    "en": "A year ago Mia moved to Frankfurt, where she got a new job. Her old job was only temporary; the new one is permanent."
+   },
+   {
+    "de": "Am Anfang haben wir jeden Abend telefoniert, aber seit ein paar Monaten meldet sie sich kaum noch. Sie sagt, dass sie dauernd auf Dienstreise ist.",
+    "en": "At first we phoned every evening, but for a few months now she has hardly been in touch. She says she's constantly on business trips."
+   },
+   {
+    "de": "Wenn ich ihr schreibe, antwortet sie oft erst nach Tagen – und dann nur mit einem Emoji.",
+    "en": "When I write to her, she often only answers days later – and then just with an emoji."
+   },
+   {
+    "de": "Letzte Woche hatte ich Geburtstag, und sie hat ihn einfach vergessen, was mich wirklich verletzt hat.",
+    "en": "Last week it was my birthday, and she simply forgot it, which really hurt me."
+   },
+   {
+    "de": "Auf Instagram sehe ich Fotos von Leuten, mit denen sie jetzt jedes Wochenende unterwegs ist.",
+    "en": "On Instagram I see photos of people she now goes out with every weekend."
+   },
+   {
+    "de": "Ich gebe zu: Ich bin ein bisschen eifersüchtig auf ihre neuen Freunde.",
+    "en": "I admit it: I'm a bit jealous of her new friends."
+   },
+   {
+    "de": "Gleichzeitig ärgere ich mich über mich selbst, weil ich so empfindlich bin.",
+    "en": "At the same time I'm annoyed with myself for being so sensitive."
+   },
+   {
+    "de": "Alles, was ich mir wünsche, ist ein ehrliches Gespräch.",
+    "en": "All I want is an honest conversation."
+   },
+   {
+    "de": "Aber ich habe Angst, dass sie mich kindisch findet. Soll ich sie direkt ansprechen oder einfach abwarten? Lena, 27",
+    "en": "But I'm afraid she'll think I'm childish. Should I talk to her directly or just wait? Lena, 27"
+   },
+   {
+    "de": "Antwort von Jakob_K: Liebe Lena, ich kenne das Gefühl, das du beschreibst, sehr gut.",
+    "en": "Reply from Jakob_K: Dear Lena, I know the feeling you describe very well."
+   },
+   {
+    "de": "Mein bester Freund, auf den ich mich immer verlassen konnte, ist vor drei Jahren nach Kanada ausgewandert. Damals war ich gerade in Elternzeit und hatte selbst kaum Zeit.",
+    "en": "My best friend, whom I could always rely on, emigrated to Canada three years ago. At the time I was on parental leave and hardly had any time myself."
+   },
+   {
+    "de": "Auch bei uns gab es eine Phase, in der wir kaum Kontakt hatten. Das war traurig, denn wir kannten uns seit der Jugend.",
+    "en": "We also had a phase when we hardly had any contact. That was sad, because we had known each other since our youth."
+   },
+   {
+    "de": "Irgendwann habe ich ihn einfach angerufen und gesagt, dass ich ihn vermisse.",
+    "en": "At some point I simply called him and said that I missed him."
+   },
+   {
+    "de": "Er war total überrascht. Er hatte gedacht, dass ich keine Zeit mehr für ihn hatte!",
+    "en": "He was totally surprised. He had thought that I didn't have time for him any more!"
+   },
+   {
+    "de": "Es war ein Missverständnis, über das wir heute nur noch lachen.",
+    "en": "It was a misunderstanding that we just laugh about today."
+   },
+   {
+    "de": "Mein Tipp: Wer schweigt, bekommt keine Antwort. Ruf Mia an und sag ihr ehrlich, wie es dir geht!",
+    "en": "My tip: whoever stays silent gets no answer. Call Mia and tell her honestly how you feel!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wie lange sind Lena und Mia schon Freundinnen?",
+    "options": [
+     "seit einem Jahr",
+     "seit zwölf Jahren",
+     "seit drei Jahren"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum ist Mia nach Frankfurt gezogen?",
+    "options": [
+     "Sie hat dort eine neue Stelle bekommen.",
+     "Sie wollte weg von Lena.",
+     "Sie studiert dort."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hat Lena besonders verletzt?",
+    "options": [
+     "Mia hat ihren Geburtstag vergessen.",
+     "Mia hat ihr nur ein Emoji geschickt.",
+     "Mia hat sie nicht nach Frankfurt eingeladen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Lena ist ein bisschen ___ auf Mias neue Freunde.",
+    "answers": [
+     "eifersüchtig"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Was rät Jakob?",
+    "options": [
+     "Lena soll einfach abwarten.",
+     "Lena soll Mia anrufen und ehrlich mit ihr sprechen.",
+     "Lena soll sich neue Freunde suchen."
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "Word stress in compounds and loanwords",
+  "explain": "German words have one main stressed syllable, and at B1 long words start to depend on it.\n\n**Compounds: stress the first part.** In a compound the first noun normally carries the main stress and the last gets a lighter one: ***Kran**kenhaus*, ***Freun**deskreis*, ***Fern**beziehung*, ***Haus**tür*. The same goes for separable prefixes (***an**rufen*, ***auf**räumen*). Inseparable prefixes are never stressed: *ver**ste**hen*, *be**zah**len*. A few everyday words break the pattern, such as *Jahr**hun**dert*: learn them as you meet them.\n\n**Loanwords: stress often comes late.** Many international words are stressed near the end, and certain endings pull the stress to themselves: *-tion* (*Informa**tion***), *-tät* (*Universi**tät***), *-ie* (*Demokra**tie***), *-ent* (*Stu**dent***), *-ur* (*Kul**tur***). Words taken recently from English usually keep their English stress: ***Mee**ting*, *Com**pu**ter*.\n\n**The trap for English speakers:** the word looks familiar, so you use the English stress: *PHOtograph* but *Foto**graf***, *POlitics* but *Poli**tik***, *PROblem* but *Pro**blem***, *CONtact* but *Kon**takt***, *uniVERsity* but *Universi**tät***.\n\nSay each item slowly, leaning on the stressed syllable, then at normal speed. The stressed syllable in the English column is in capitals.",
+  "items": [
+   {
+    "de": "das Krankenhaus",
+    "en": "hospital (KRANkenhaus)"
+   },
+   {
+    "de": "der Freundeskreis",
+    "en": "circle of friends (FREUNdeskreis)"
+   },
+   {
+    "de": "die Fernbeziehung",
+    "en": "long-distance relationship (FERNbeziehung)"
+   },
+   {
+    "de": "anrufen, verstehen",
+    "en": "to call, to understand (ANrufen, verSTEhen)"
+   },
+   {
+    "de": "das Jahrhundert",
+    "en": "century (JahrHUNdert, an exception)"
+   },
+   {
+    "de": "die Information",
+    "en": "information (InformaTION)"
+   },
+   {
+    "de": "die Universität",
+    "en": "university (UniversiTÄT)"
+   },
+   {
+    "de": "die Demokratie",
+    "en": "democracy (DemokraTIE)"
+   },
+   {
+    "de": "die Kultur",
+    "en": "culture (KulTUR)"
+   },
+   {
+    "de": "der Fotograf",
+    "en": "photographer (FotoGRAF)"
+   },
+   {
+    "de": "die Politik",
+    "en": "politics (PoliTIK)"
+   },
+   {
+    "de": "das Problem",
+    "en": "problem (ProBLEM)"
+   },
+   {
+    "de": "der Kontakt",
+    "en": "contact (KonTAKT)"
+   },
+   {
+    "de": "Das Meeting am Computer war kurz.",
+    "en": "The meeting at the computer was short. (MEEting, ComPUter)"
+   }
+  ]
+ },
+ "speak": {
+  "title": "Ein Streit unter Freunden",
+  "setting_en": "Your old friend Tim has cancelled your plans at the last minute for the third time – this time your birthday dinner. You've agreed to talk on the phone. Tell him how you feel, listen to his side, and find a way to make up.",
+  "role": "Tim, 30, the learner's friend since university. Stressed because of a new job, a bit defensive at first ('Du übertreibst!'), then more open and apologetic once the learner explains calmly. Uses 'du'. Speaks natural, emotional B1 German, uses relative clauses (Das ist etwas, was …; die Leute, mit denen ich arbeite …) and expressions of feeling.",
+  "goals": [
+   "Say what Tim did that upset you",
+   "Say how it made you feel (enttäuscht, wütend, traurig)",
+   "Describe Tim with a relative clause (ein Freund, auf den …)",
+   "Show you understand his stress (Ich kann verstehen, dass …)",
+   "Say what you wish for (Alles, was ich mir wünsche, ist …)",
+   "Suggest how to do better in future",
+   "Suggest something to do together to make up (Lass uns …)"
+  ],
+  "opener": "Hey … du wolltest reden? Ich weiß schon, es geht um Samstag, oder? Ehrlich, es tut mir leid, aber du weißt doch, wie stressig mein neuer Job ist.",
+  "useful": [
+   "Ich war echt enttäuscht, weil …",
+   "Du bist ein Freund, auf den ich mich immer verlassen konnte.",
+   "Du hast schon wieder abgesagt, was mich wirklich ärgert.",
+   "Ich kann verstehen, dass du gestresst bist, aber …",
+   "Alles, was ich mir wünsche, ist …",
+   "Wie können wir das in Zukunft besser machen?",
+   "Okay, Entschuldigung angenommen.",
+   "Lass uns … zusammen …"
+  ],
+  "lines": [
+   {
+    "de": "Ich war echt enttäuscht, weil du nicht gekommen bist.",
+    "en": "I was really disappointed because you didn't come.",
+    "frame": "Ich war echt enttäuscht, weil …"
+   },
+   {
+    "de": "Du bist ein Freund, auf den ich mich immer verlassen konnte.",
+    "en": "You're a friend I could always rely on."
+   },
+   {
+    "de": "Du hast schon wieder abgesagt, was mich wirklich ärgert.",
+    "en": "You've cancelled yet again, which really annoys me."
+   },
+   {
+    "de": "Ich kann verstehen, dass du gestresst bist, aber es war mein Geburtstag.",
+    "en": "I can understand that you're stressed, but it was my birthday.",
+    "frame": "Ich kann verstehen, dass du gestresst bist, aber …"
+   },
+   {
+    "de": "Alles, was ich mir wünsche, ist ein bisschen mehr Zeit mit dir.",
+    "en": "All I wish for is a bit more time with you.",
+    "frame": "Alles, was ich mir wünsche, ist …"
+   },
+   {
+    "de": "Wie können wir das in Zukunft besser machen?",
+    "en": "How can we do better in future?"
+   },
+   {
+    "de": "Okay, Entschuldigung angenommen.",
+    "en": "Okay, apology accepted."
+   },
+   {
+    "de": "Lass uns nächste Woche zusammen essen gehen.",
+    "en": "Let's go out for a meal together next week.",
+    "frame": "Lass uns … zusammen …"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "In an online forum, a user asks: 'Can you stay close friends with someone who lives far away?' Write a reply.",
+  "task_de": "In einem Internetforum fragt jemand: „Kann man eine enge Freundschaft haben, wenn man weit voneinander entfernt wohnt?“ Schreiben Sie Ihre Meinung (etwa 80 Wörter).",
+  "points": [
+   "Ihre Meinung zum Thema",
+   "Ein Beispiel aus Ihrem Leben",
+   "Was ist in einer Fernfreundschaft wichtig?",
+   "Ein Tipp für die anderen im Forum"
+  ],
+  "min_words": 80
+ },
+ "real": [
+  {
+   "title": "Beziehungsprobleme",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/beziehungsprobleme/l-38482841",
+   "minutes": 20,
+   "task": "Watch the video and note how the characters talk about a relationship problem and how they say nice things to each other. Do the exercises, then write 3 relative clauses about people in your life (der Freund, mit dem ich ...; die Person, der ich ...)."
+  },
+  {
+   "title": "We Asked Couples in Berlin How They Met | Easy German 426",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=Q7UcjxyjFO8",
+   "minutes": 14,
+   "task": "Watch with German subtitles; note 2 love stories and the feelings words used. Retell one using a relative clause with a preposition (die Party, auf der sie sich kennengelernt haben)."
+  }
+ ]
+}

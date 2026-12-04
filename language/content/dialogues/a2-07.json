@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a2-07",
+ "title": "Einen Termin vereinbaren",
+ "setting_en": "You hurt your knee playing sport a few days ago and it still hurts. You phone your GP's practice to get an appointment as soon as possible. Your mornings are difficult because of work.",
+ "role": "Frau Schneider, the receptionist at Dr. Albrecht's practice, about 45, friendly but busy. Uses 'Sie'. Speaks clear, simple A2 German at a calm pace; offers concrete days and times, asks for the learner's name and health insurance, and asks them to repeat or spell if needed.",
+ "opener": "Praxis Dr. Albrecht, Schneider am Apparat. Guten Morgen, was kann ich für Sie tun?",
+ "beats": [
+  {
+   "partner": "Answers the phone with the practice name and her name and asks how she can help.",
+   "task": "Greet her and say you'd like an appointment.",
+   "guide": "Good morning! I'd like to make an appointment, please.",
+   "model": "Guten Morgen! Ich möchte gern einen Termin vereinbaren."
+  },
+  {
+   "partner": "Asks what the problem is.",
+   "task": "Say how and where you hurt yourself.",
+   "guide": "I hurt my knee doing sport a few days ago.",
+   "model": "Ich habe mich vor ein paar Tagen beim Sport am Knie verletzt."
+  },
+  {
+   "partner": "Says she's sorry to hear that and asks if it still hurts.",
+   "task": "Say that your knee still hurts.",
+   "guide": "Yes, my knee still hurts, especially when I walk.",
+   "model": "Ja, das Knie tut immer noch weh, vor allem beim Gehen."
+  },
+  {
+   "partner": "Offers an appointment tomorrow morning at nine.",
+   "task": "Say you can't come in the morning because of work.",
+   "guide": "That's difficult. Unfortunately I have to work in the morning.",
+   "model": "Das ist schwierig. Am Vormittag muss ich leider arbeiten."
+  },
+  {
+   "partner": "Says she's sorry, looks at the diary and asks when would suit them better.",
+   "task": "Ask if the afternoon would work too.",
+   "guide": "Would the afternoon work too?",
+   "model": "Geht es auch am Nachmittag?"
+  },
+  {
+   "partner": "Offers Thursday afternoon at half past four.",
+   "task": "Confirm the day and time.",
+   "guide": "Yes, Thursday at 4:30 is fine for me. Thank you!",
+   "model": "Ja, Donnerstag um 16:30 Uhr passt mir gut. Danke!"
+  },
+  {
+   "partner": "Writes down the appointment and asks for their name and health insurance.",
+   "task": "Give your name and say which health insurance you have.",
+   "guide": "My name is …, and I'm insured with …",
+   "model": "Mein Name ist …, und ich bin bei der … versichert."
+  },
+  {
+   "partner": "Thanks them, repeats the appointment and asks if there is anything else.",
+   "task": "Ask what you need to bring.",
+   "guide": "Yes, one more question: what do I need to bring?",
+   "model": "Ja, noch eine Frage: Was muss ich mitbringen?"
+  },
+  {
+   "partner": "Says to bring the insurance card and come ten minutes early.",
+   "task": "Say you'll remember and say goodbye.",
+   "guide": "OK, I'll remember. Thank you very much! Goodbye!",
+   "model": "Gut, ich denke daran. Vielen Dank! Auf Wiederhören!"
+  }
+ ]
+}

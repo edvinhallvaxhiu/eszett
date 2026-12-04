@@ -1,0 +1,1432 @@
+{
+ "id": "c1-07",
+ "level": "C1",
+ "title": "Wirtschaft und Globalisierung",
+ "title_en": "Economy and globalisation",
+ "can_do": [
+  "Follow complex essays and commentaries on the global economy, supply chains and the attention economy",
+  "Choose formal two-part connectors by logic and register (zum einen … zum anderen, nicht so sehr … als vielmehr, insofern … als) and use them to structure a text",
+  "Build cohesive texts with summarising nouns, reference words (dieser/jener, Ersterer/Letzterer, derselbe, dessen/deren, derer) and a deliberate Vorfeld",
+  "Negotiate in a business context: argue with figures, respond to objections and reach a binding agreement",
+  "Write an argued forum post on corporate responsibility in global supply chains"
+ ],
+ "words": [
+  {
+   "de": "das Lieferkettengesetz",
+   "en": "supply chain act (law on corporate due diligence in supply chains)",
+   "pos": "noun",
+   "ex": "Seit Inkrafttreten des Lieferkettengesetzes müssen große Unternehmen Risiken bei ihren Zulieferern prüfen.",
+   "ex_en": "Since the supply chain act came into force, large companies have had to check risks at their suppliers.",
+   "plural": "die Lieferkettengesetze"
+  },
+  {
+   "de": "die Sorgfaltspflicht",
+   "en": "duty of care, due diligence obligation",
+   "pos": "noun",
+   "ex": "Das Unternehmen hat seine Sorgfaltspflicht grob verletzt.",
+   "ex_en": "The company grossly breached its duty of care.",
+   "plural": "die Sorgfaltspflichten"
+  },
+  {
+   "de": "der Zulieferer",
+   "en": "supplier (of parts or components)",
+   "pos": "noun",
+   "ex": "Viele Autobauer sind von einigen wenigen Zulieferern abhängig.",
+   "ex_en": "Many carmakers depend on a handful of suppliers.",
+   "plural": "die Zulieferer"
+  },
+  {
+   "de": "der Engpass",
+   "en": "bottleneck, shortage",
+   "pos": "noun",
+   "ex": "Während der Pandemie kam es zu Engpässen bei Mikrochips.",
+   "ex_en": "During the pandemic there were shortages of microchips.",
+   "plural": "die Engpässe"
+  },
+  {
+   "de": "die Auslagerung",
+   "en": "outsourcing, relocation (of production)",
+   "pos": "noun",
+   "ex": "Die Auslagerung der Produktion nach Asien senkte die Kosten erheblich.",
+   "ex_en": "Outsourcing production to Asia lowered costs considerably.",
+   "plural": "die Auslagerungen"
+  },
+  {
+   "de": "die Wertschöpfung",
+   "en": "value creation, value added",
+   "pos": "noun",
+   "ex": "Ein Großteil der Wertschöpfung findet längst nicht mehr in Europa statt.",
+   "ex_en": "A large part of value creation has long since ceased to take place in Europe.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Standortvorteil",
+   "en": "locational advantage",
+   "pos": "noun",
+   "ex": "Gut ausgebildete Fachkräfte sind ein wichtiger Standortvorteil.",
+   "ex_en": "Well-trained skilled workers are an important locational advantage.",
+   "plural": "die Standortvorteile"
+  },
+  {
+   "de": "die Ungleichheit",
+   "en": "inequality",
+   "pos": "noun",
+   "ex": "Die Ungleichheit zwischen den Ländern ist gesunken, innerhalb vieler Länder aber gestiegen.",
+   "ex_en": "Inequality between countries has fallen, but within many countries it has risen.",
+   "plural": "die Ungleichheiten"
+  },
+  {
+   "de": "das Vermögen",
+   "en": "wealth, assets (Einkommen = income, Vermögen = what you own)",
+   "pos": "noun",
+   "ex": "Vermögen ist in Deutschland deutlich ungleicher verteilt als Einkommen.",
+   "ex_en": "In Germany wealth is distributed much more unequally than income.",
+   "plural": "die Vermögen"
+  },
+  {
+   "de": "die Umverteilung",
+   "en": "redistribution",
+   "pos": "noun",
+   "ex": "Über das Ausmaß der Umverteilung wird heftig gestritten.",
+   "ex_en": "There is fierce argument about the extent of redistribution.",
+   "plural": "die Umverteilungen"
+  },
+  {
+   "de": "die Kaufkraft",
+   "en": "purchasing power",
+   "pos": "noun",
+   "ex": "Die Inflation hat die Kaufkraft vieler Haushalte geschmälert.",
+   "ex_en": "Inflation has reduced the purchasing power of many households.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Rendite",
+   "en": "return (on investment), yield",
+   "pos": "noun",
+   "ex": "Nachhaltige Fonds müssen keine schlechtere Rendite bringen.",
+   "ex_en": "Sustainable funds need not deliver a worse return.",
+   "plural": "die Renditen"
+  },
+  {
+   "de": "der Aktionär / die Aktionärin",
+   "en": "shareholder",
+   "pos": "noun",
+   "ex": "Die Aktionäre verlangen eine höhere Dividende.",
+   "ex_en": "The shareholders are demanding a higher dividend.",
+   "plural": "die Aktionäre / die Aktionärinnen"
+  },
+  {
+   "de": "die Gewinnmaximierung",
+   "en": "profit maximisation",
+   "pos": "noun",
+   "ex": "Reine Gewinnmaximierung gilt heute vielen als kurzsichtig.",
+   "ex_en": "Pure profit maximisation is now seen by many as short-sighted.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Greenwashing",
+   "en": "greenwashing",
+   "pos": "noun",
+   "ex": "Der Verbraucherverband wirft dem Konzern Greenwashing vor.",
+   "ex_en": "The consumer association accuses the corporation of greenwashing.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Kreislaufwirtschaft",
+   "en": "circular economy",
+   "pos": "noun",
+   "ex": "In einer Kreislaufwirtschaft werden Rohstoffe immer wieder verwendet.",
+   "ex_en": "In a circular economy raw materials are used again and again.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Aufmerksamkeitsökonomie",
+   "en": "attention economy",
+   "pos": "noun",
+   "ex": "In der Aufmerksamkeitsökonomie ist unsere Zeit die eigentliche Ware.",
+   "ex_en": "In the attention economy our time is the real commodity.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Monetarisierung",
+   "en": "monetisation",
+   "pos": "noun",
+   "ex": "Die Monetarisierung von Nutzerdaten ist ein Milliardengeschäft.",
+   "ex_en": "The monetisation of user data is a billion-euro business.",
+   "plural": "die Monetarisierungen"
+  },
+  {
+   "de": "das Monopol",
+   "en": "monopoly",
+   "pos": "noun",
+   "ex": "Kartellbehörden sollen verhindern, dass Monopole entstehen.",
+   "ex_en": "Competition authorities are supposed to prevent monopolies from emerging.",
+   "plural": "die Monopole"
+  },
+  {
+   "de": "die Marktmacht",
+   "en": "market power",
+   "pos": "noun",
+   "ex": "Mit ihrer Marktmacht können Plattformen die Bedingungen diktieren.",
+   "ex_en": "With their market power, platforms can dictate the terms.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Protektionismus",
+   "en": "protectionism",
+   "pos": "noun",
+   "ex": "Zunehmender Protektionismus bedroht exportorientierte Volkswirtschaften.",
+   "ex_en": "Growing protectionism threatens export-oriented economies.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Strafzoll",
+   "en": "punitive tariff",
+   "pos": "noun",
+   "ex": "Die USA verhängten Strafzölle auf Stahl und Aluminium.",
+   "ex_en": "The USA imposed punitive tariffs on steel and aluminium.",
+   "plural": "die Strafzölle"
+  },
+  {
+   "de": "das Handelsabkommen",
+   "en": "trade agreement",
+   "pos": "noun",
+   "ex": "Das Handelsabkommen wurde nach jahrelangen Verhandlungen unterzeichnet.",
+   "ex_en": "The trade agreement was signed after years of negotiations.",
+   "plural": "die Handelsabkommen"
+  },
+  {
+   "de": "die Konjunktur",
+   "en": "economic situation, business cycle",
+   "pos": "noun",
+   "ex": "Die Konjunktur hat sich im dritten Quartal leicht erholt.",
+   "ex_en": "The economy recovered slightly in the third quarter.",
+   "plural": "die Konjunkturen"
+  },
+  {
+   "de": "die Rezession",
+   "en": "recession",
+   "pos": "noun",
+   "ex": "Ökonomen warnen vor einer Rezession im kommenden Jahr.",
+   "ex_en": "Economists are warning of a recession next year.",
+   "plural": "die Rezessionen"
+  },
+  {
+   "de": "der Niedriglohnsektor",
+   "en": "low-wage sector",
+   "pos": "noun",
+   "ex": "Rund jeder sechste Beschäftigte arbeitet im Niedriglohnsektor.",
+   "ex_en": "Around one in six employees works in the low-wage sector.",
+   "plural": "die Niedriglohnsektoren"
+  },
+  {
+   "de": "die Ausbeutung",
+   "en": "exploitation",
+   "pos": "noun",
+   "ex": "Billige Mode beruht oft auf der Ausbeutung von Näherinnen.",
+   "ex_en": "Cheap fashion often relies on the exploitation of seamstresses.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "auslagern",
+   "en": "to outsource, to relocate (production); separable",
+   "pos": "verb",
+   "ex": "Das Unternehmen hat seine Buchhaltung nach Polen ausgelagert.",
+   "ex_en": "The company has outsourced its accounting to Poland.",
+   "forms": "lagert aus, lagerte aus, hat ausgelagert"
+  },
+  {
+   "de": "sich verschärfen",
+   "en": "to intensify, to worsen",
+   "pos": "verb",
+   "ex": "Der Wettbewerb um Rohstoffe hat sich weiter verschärft.",
+   "ex_en": "Competition for raw materials has intensified further.",
+   "forms": "verschärft sich, verschärfte sich, hat sich verschärft"
+  },
+  {
+   "de": "ankurbeln",
+   "en": "to boost, to stimulate (the economy, demand); separable",
+   "pos": "verb",
+   "ex": "Mit Steuersenkungen will die Regierung die Konjunktur ankurbeln.",
+   "ex_en": "The government wants to boost the economy with tax cuts.",
+   "forms": "kurbelt an, kurbelte an, hat angekurbelt"
+  },
+  {
+   "de": "abfedern",
+   "en": "to cushion, to soften (the blow); separable",
+   "pos": "verb",
+   "ex": "Staatliche Hilfen sollen die sozialen Folgen der Krise abfedern.",
+   "ex_en": "State aid is meant to cushion the social consequences of the crisis.",
+   "forms": "federt ab, federte ab, hat abgefedert"
+  },
+  {
+   "de": "erwirtschaften",
+   "en": "to generate, to make (profit, revenue)",
+   "pos": "verb",
+   "ex": "Der Konzern erwirtschaftete im letzten Jahr einen Rekordgewinn.",
+   "ex_en": "The corporation made a record profit last year.",
+   "forms": "erwirtschaftet, erwirtschaftete, hat erwirtschaftet"
+  },
+  {
+   "de": "einbrechen",
+   "en": "to slump, to collapse (sales, demand); separable",
+   "pos": "verb",
+   "ex": "Nach dem Skandal sind die Umsätze massiv eingebrochen.",
+   "ex_en": "After the scandal, sales slumped massively.",
+   "forms": "bricht ein, brach ein, ist eingebrochen"
+  },
+  {
+   "de": "diversifizieren",
+   "en": "to diversify",
+   "pos": "verb",
+   "ex": "Wer seine Lieferanten diversifiziert, ist weniger erpressbar.",
+   "ex_en": "Anyone who diversifies their suppliers is less open to blackmail.",
+   "forms": "diversifiziert, diversifizierte, hat diversifiziert"
+  },
+  {
+   "de": "verschleiern",
+   "en": "to disguise, to cover up",
+   "pos": "verb",
+   "ex": "Mit Briefkastenfirmen werden die wahren Eigentümer verschleiert.",
+   "ex_en": "Shell companies are used to disguise the true owners.",
+   "forms": "verschleiert, verschleierte, hat verschleiert"
+  },
+  {
+   "de": "abschöpfen",
+   "en": "to skim off, to siphon off; separable",
+   "pos": "verb",
+   "ex": "Plattformen schöpfen einen Großteil der Werbeeinnahmen ab.",
+   "ex_en": "Platforms skim off a large part of the advertising revenue.",
+   "forms": "schöpft ab, schöpfte ab, hat abgeschöpft"
+  },
+  {
+   "de": "buhlen (um + Akk.)",
+   "en": "to vie (for), to court",
+   "pos": "verb",
+   "ex": "Unzählige Apps buhlen um unsere Aufmerksamkeit.",
+   "ex_en": "Countless apps are vying for our attention.",
+   "forms": "buhlt, buhlte, hat gebuhlt"
+  },
+  {
+   "de": "krisenfest",
+   "en": "crisis-proof, resilient",
+   "pos": "adj",
+   "ex": "Regionale Lieferketten gelten als krisenfester.",
+   "ex_en": "Regional supply chains are considered more crisis-proof."
+  },
+  {
+   "de": "wettbewerbsfähig",
+   "en": "competitive",
+   "pos": "adj",
+   "ex": "Ohne günstige Energie ist die Industrie nicht mehr wettbewerbsfähig.",
+   "ex_en": "Without affordable energy the industry is no longer competitive."
+  },
+  {
+   "de": "lukrativ",
+   "en": "lucrative",
+   "pos": "adj",
+   "ex": "Der Handel mit Daten ist äußerst lukrativ.",
+   "ex_en": "Trading in data is extremely lucrative."
+  },
+  {
+   "de": "marktbeherrschend",
+   "en": "dominant (in the market)",
+   "pos": "adj",
+   "ex": "Das Kartellamt prüft, ob der Konzern seine marktbeherrschende Stellung missbraucht.",
+   "ex_en": "The competition authority is examining whether the corporation is abusing its dominant position."
+  },
+  {
+   "de": "volkswirtschaftlich",
+   "en": "macroeconomic, for the economy as a whole (Volkswirtschaft = national economy)",
+   "pos": "adj",
+   "ex": "Volkswirtschaftlich betrachtet ist der Stellenabbau ein Verlust.",
+   "ex_en": "From a macroeconomic point of view the job cuts are a loss."
+  },
+  {
+   "de": "betriebswirtschaftlich",
+   "en": "from a business perspective (Betrieb = company) – contrast volkswirtschaftlich",
+   "pos": "adj",
+   "ex": "Betriebswirtschaftlich mag die Entscheidung sinnvoll sein, volkswirtschaftlich ist sie es nicht.",
+   "ex_en": "From a business perspective the decision may make sense; for the economy as a whole it doesn't."
+  },
+  {
+   "de": "kurzsichtig",
+   "en": "short-sighted",
+   "pos": "adj",
+   "ex": "Es wäre kurzsichtig, nur auf den Quartalsgewinn zu schauen.",
+   "ex_en": "It would be short-sighted to look only at the quarterly profit."
+  },
+  {
+   "de": "undurchsichtig",
+   "en": "opaque, non-transparent",
+   "pos": "adj",
+   "ex": "Die Preisgestaltung der Plattform ist völlig undurchsichtig.",
+   "ex_en": "The platform's pricing is completely opaque."
+  },
+  {
+   "de": "unter Druck geraten",
+   "en": "to come under pressure",
+   "pos": "phrase",
+   "ex": "Durch die Billigkonkurrenz geraten heimische Hersteller unter Druck.",
+   "ex_en": "Domestic manufacturers are coming under pressure from cheap competition."
+  },
+  {
+   "de": "in Verruf geraten",
+   "en": "to fall into disrepute",
+   "pos": "phrase",
+   "ex": "Die Marke geriet nach Berichten über Kinderarbeit in Verruf.",
+   "ex_en": "The brand fell into disrepute after reports of child labour."
+  },
+  {
+   "de": "Gewinne einfahren",
+   "en": "to rake in profits",
+   "pos": "phrase",
+   "ex": "Während der Krise fuhren einige Konzerne Rekordgewinne ein.",
+   "ex_en": "During the crisis some corporations raked in record profits."
+  },
+  {
+   "de": "an Bedeutung gewinnen / verlieren",
+   "en": "to gain / lose importance",
+   "pos": "phrase",
+   "ex": "Regionale Märkte gewinnen wieder an Bedeutung.",
+   "ex_en": "Regional markets are gaining importance again."
+  },
+  {
+   "de": "jemanden zur Kasse bitten",
+   "en": "to make someone pay (often unexpectedly)",
+   "pos": "phrase",
+   "ex": "Am Ende werden wieder die Verbraucher zur Kasse gebeten.",
+   "ex_en": "In the end it's the consumers who will be made to pay again."
+  },
+  {
+   "de": "den Kürzeren ziehen",
+   "en": "to come off worse, to lose out",
+   "pos": "phrase",
+   "ex": "Im Preiskampf ziehen meist die kleinen Händler den Kürzeren.",
+   "ex_en": "In a price war it's usually the small retailers who lose out."
+  },
+  {
+   "de": "das Nachsehen haben",
+   "en": "to be left empty-handed, to lose out",
+   "pos": "phrase",
+   "ex": "Wer zu spät investiert, hat das Nachsehen.",
+   "ex_en": "Anyone who invests too late ends up empty-handed."
+  },
+  {
+   "de": "unterm Strich",
+   "en": "all things considered, at the end of the day (lit. below the line)",
+   "pos": "phrase",
+   "ex": "Unterm Strich hat sich die Investition gelohnt.",
+   "ex_en": "All things considered, the investment paid off."
+  },
+  {
+   "de": "Kapital schlagen aus + Dat.",
+   "en": "to capitalise on, to cash in on",
+   "pos": "phrase",
+   "ex": "Einige Händler schlugen Kapital aus der Knappheit.",
+   "ex_en": "Some traders cashed in on the shortage."
+  },
+  {
+   "de": "die Rechnung ohne den Wirt machen",
+   "en": "to reckon without the person who matters, to overlook a crucial factor",
+   "pos": "phrase",
+   "ex": "Mit dieser Planung hat der Vorstand die Rechnung ohne den Wirt gemacht – die Belegschaft streikt.",
+   "ex_en": "With this plan the board overlooked a crucial factor – the workforce is on strike."
+  },
+  {
+   "de": "Die Schere zwischen Arm und Reich geht auseinander.",
+   "en": "The gap between rich and poor is widening.",
+   "pos": "phrase",
+   "ex": "Seit Jahren geht die Schere zwischen Arm und Reich weiter auseinander.",
+   "ex_en": "For years the gap between rich and poor has been widening."
+  },
+  {
+   "de": "alles auf eine Karte setzen",
+   "en": "to put all one's eggs in one basket",
+   "pos": "phrase",
+   "ex": "Wer nur einen Lieferanten hat, setzt alles auf eine Karte.",
+   "ex_en": "Anyone with only one supplier is putting all their eggs in one basket."
+  },
+  {
+   "de": "im Gegenzug",
+   "en": "in return",
+   "pos": "phrase",
+   "ex": "Die Gewerkschaft verzichtete auf Lohnerhöhungen; im Gegenzug wurden Arbeitsplätze garantiert.",
+   "ex_en": "The union waived pay rises; in return jobs were guaranteed."
+  },
+  {
+   "de": "das Geschäftsgeheimnis",
+   "en": "trade secret",
+   "pos": "noun",
+   "ex": "Die genaue Rezeptur ist ein streng gehütetes Geschäftsgeheimnis.",
+   "ex_en": "The exact recipe is a closely guarded trade secret.",
+   "plural": "die Geschäftsgeheimnisse"
+  },
+  {
+   "de": "die Einschaltquote",
+   "en": "(TV) ratings, audience share",
+   "pos": "noun",
+   "ex": "Sender jagen um jeden Preis nach hohen Einschaltquoten.",
+   "ex_en": "Broadcasters chase high ratings at any price.",
+   "plural": "die Einschaltquoten"
+  },
+  {
+   "de": "die Personalisierung",
+   "en": "personalisation",
+   "pos": "noun",
+   "ex": "Die Personalisierung von Werbung beruht auf dem Sammeln von Daten.",
+   "ex_en": "The personalisation of advertising is based on collecting data.",
+   "plural": "die Personalisierungen"
+  },
+  {
+   "de": "der Sog",
+   "en": "pull, suction, maelstrom (sich dem Sog entziehen = to resist the pull)",
+   "pos": "noun",
+   "ex": "Kaum jemand kann sich dem Sog der sozialen Medien ganz entziehen.",
+   "ex_en": "Hardly anyone can completely resist the pull of social media.",
+   "plural": "nur Sg."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "zweiteilige-konnektoren-c1",
+   "title": "Zweiteilige Konnektoren im formellen Text: zum einen … zum anderen, nicht so sehr … als vielmehr, insofern … als",
+   "explain": "At B1 you learned what *zwar … aber*, *weder … noch*, *nicht nur … sondern auch* and *je … desto* mean. At C1 the question changes: **which pair fits this logical relation, in this register, at this point in the text?** A two-part connector tells the reader what to expect from its very first word.\n\n**Choose by logic first, then by register**\n\n| logic | neutral | formal, written | what it promises |\n|---|---|---|---|\n| two points in the same direction | *nicht nur … sondern auch, sowohl … als auch* | ***zum einen … zum anderen*** | a list: two reasons, two effects |\n| two points in tension | *einerseits … andererseits* | *zwar …, jedoch / gleichwohl* | a contrast to weigh up |\n| correcting the focus | *nicht …, sondern* | ***nicht so sehr / weniger … als vielmehr*** | not mainly X, but rather Y |\n| limiting a claim | *in dem Punkt, weil* | ***insofern / insoweit … als*** | true only to the extent that … |\n| adding weight | *besonders, weil* | ***umso* + comparative …, *als*** | all the more … since … |\n| escalating a negative | *und schon gar nicht* | ***geschweige denn*** | not X, let alone Y |\n| a reduced concession | *aber nur* | ***wenn auch*** | true, though only partly |\n| proportion | *je … desto / umso* | ***in dem Maße, wie*** | two developments in parallel |\n| dependence | *je nachdem, ob / wie* | *je nach* + Dat. | it varies with … |\n\n**Examples**\n- *Die Verlagerung senkt **zum einen** die Lohnkosten, **zum anderen** verkürzt sie die Lieferzeiten.* – On the one hand it lowers wage costs; on the other it shortens delivery times. (Both are gains, so *einerseits* would mislead.)\n- *Die Regelung ist **insofern** sinnvoll, **als** sie gleiche Wettbewerbsbedingungen schafft.* – The rule makes sense insofar as it creates a level playing field.\n- *Die Firma hat ihre Zulieferer nie kontrolliert, **geschweige denn** deren Löhne erhöht.* – The firm never checked its suppliers, let alone raised their wages.\n\n**How the pairs build a text**\n2. **The second half carries the weight.** After *zwar* the reader waits for the *aber*, so put the concession first and your real claim second.\n\n**Word order, as a quick recap**\n- *zwar* in position 1 or the Mittelfeld; *aber* in position 0 or the Mittelfeld. It never stands alone.\n- *je*-clause: verb last. Then *desto / umso* + comparative as **one block** in position 1, followed by the verb: *Je mehr Daten ein Konzern sammelt, desto größer **wird** seine Macht.*\n- *weder … noch* already negates, so no *kein* or *nicht*. *Entweder* in position 0 or 1; *oder* always in position 0.\n- *sowohl … als auch* (slightly more elevated: *wie auch*) takes a plural verb with linked subjects. With *nicht nur …, sondern auch* the verb agrees with the nearer subject.\n- *insofern* usually sits in the main clause, and *als* opens a subordinate clause with the verb last.\n\n**Register**\n*Zum einen … zum anderen*, *nicht so sehr … als vielmehr* and *insofern … als* are written and formal; in speech they suit only a Vortrag or a formal discussion. *geschweige denn* is at home in both.\n\n**Pitfalls**\n- **Mixed pairs**: ~~*zum einen … andererseits*~~. Each opener has one partner.\n- ~~*nicht so sehr … sondern*~~: the partner of *so sehr* is *als*.\n- *geschweige denn* follows a negated statement only: *Er hat nicht angerufen, geschweige denn geschrieben.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Die Produktion in Asien ist ___ billiger, ___ die Lieferwege sind deutlich länger.",
+     "answers": [
+      "zwar | aber",
+      "zwar | doch"
+     ],
+     "en": "Production in Asia is cheaper, admittedly, but the delivery routes are much longer."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ länger die Lieferkette ist, ___ anfälliger ist sie für Störungen.",
+     "answers": [
+      "Je | desto",
+      "Je | umso"
+     ],
+     "en": "The longer the supply chain, the more vulnerable it is to disruptions."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Konzern hat ___ die Löhne erhöht ___ die Arbeitsbedingungen verbessert.",
+     "answers": [
+      "weder | noch"
+     ],
+     "en": "The corporation has neither raised wages nor improved working conditions."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Reform entlastet ___ ___ Geringverdiener, ___ auch den Mittelstand.",
+     "answers": [
+      "nicht | nur | sondern"
+     ],
+     "en": "The reform not only relieves low earners but also the middle class."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ der Vorstand ___ die Aktionäre sind mit dem Ergebnis zufrieden.",
+     "answers": [
+      "Sowohl | als auch",
+      "Sowohl | wie auch"
+     ],
+     "en": "Both the board and the shareholders are satisfied with the result."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Je mehr Daten ein Konzern sammelt, desto größer wird seine Macht.",
+      "Je mehr Daten sammelt ein Konzern, desto größer wird seine Macht.",
+      "Je mehr Daten ein Konzern sammelt, desto wird seine Macht größer."
+     ],
+     "answer": 0,
+     "explain": "*je*-clause: verb at the end. *desto* + comparative together take position 1, then the finite verb."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Er hat weder keine Zeit noch kein Geld.",
+      "Er hat weder Zeit noch Geld.",
+      "Er hat nicht Zeit noch Geld."
+     ],
+     "answer": 1,
+     "explain": "*weder … noch* already contains the negation – no extra *kein* or *nicht*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is WRONG?",
+     "options": [
+      "Entweder du kündigst, oder du arbeitest weiter.",
+      "Entweder kündigst du, oder du arbeitest weiter.",
+      "Entweder du kündigst, oder arbeitest du weiter."
+     ],
+     "answer": 2,
+     "explain": "*Entweder* can stand in position 0 or 1, so both of the first sentences are fine. *oder* is always in position 0 and never inverts the word order."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Das Ergebnis ist ___ erstaunlicher, als niemand damit gerechnet hatte.*",
+     "options": [
+      "umso",
+      "desto",
+      "je"
+     ],
+     "answer": 0,
+     "explain": "With *als* (since, because) the form is *umso + comparative …, als …* = all the more … since/because … *desto* normally needs a *je*-clause."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'je … desto': Die Preise steigen stärker. Die Kaufkraft sinkt stärker.",
+     "answers": [
+      "Je stärker die Preise steigen, desto stärker sinkt die Kaufkraft.",
+      "Je stärker die Preise steigen, umso stärker sinkt die Kaufkraft."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'zwar … aber': Die Globalisierung hat Millionen Menschen aus der Armut geholt. Sie hat die Ungleichheit innerhalb vieler Länder verschärft.",
+     "answers": [
+      "Die Globalisierung hat zwar Millionen Menschen aus der Armut geholt, aber sie hat die Ungleichheit innerhalb vieler Länder verschärft.",
+      "Die Globalisierung hat zwar Millionen Menschen aus der Armut geholt, aber die Ungleichheit innerhalb vieler Länder verschärft.",
+      "Die Globalisierung hat zwar Millionen Menschen aus der Armut geholt, sie hat aber die Ungleichheit innerhalb vieler Länder verschärft.",
+      "Zwar hat die Globalisierung Millionen Menschen aus der Armut geholt, aber sie hat die Ungleichheit innerhalb vieler Länder verschärft.",
+      "Zwar hat die Globalisierung Millionen Menschen aus der Armut geholt, sie hat aber die Ungleichheit innerhalb vieler Länder verschärft."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'weder … noch': Die Regierung hat das Problem nicht erkannt und auch nicht gelöst.",
+     "answers": [
+      "Die Regierung hat das Problem weder erkannt noch gelöst."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'nicht nur …, sondern auch': Die Plattform verkauft Werbung. Außerdem verkauft sie die Daten ihrer Nutzer.",
+     "answers": [
+      "Die Plattform verkauft nicht nur Werbung, sondern auch die Daten ihrer Nutzer.",
+      "Die Plattform verkauft nicht nur Werbung, sondern auch die Daten ihrer Nutzerinnen und Nutzer."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Je",
+      "billiger",
+      "ein",
+      "Produkt",
+      "ist",
+      ",",
+      "desto",
+      "genauer",
+      "sollte",
+      "man",
+      "hinschauen",
+      "."
+     ],
+     "answers": [
+      "Je billiger ein Produkt ist, desto genauer sollte man hinschauen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Neither the suppliers nor the customers were informed.",
+     "answers": [
+      "Weder die Zulieferer noch die Kunden wurden informiert.",
+      "Weder die Lieferanten noch die Kunden wurden informiert.",
+      "Weder die Zulieferer noch die Kunden sind informiert worden.",
+      "Weder die Lieferanten noch die Kunden sind informiert worden."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "On the one hand, outsourcing saves costs; on the other hand, it creates dependencies.",
+     "answers": [
+      "Einerseits spart die Auslagerung Kosten, andererseits schafft sie Abhängigkeiten.",
+      "Einerseits spart Auslagerung Kosten, andererseits schafft sie Abhängigkeiten.",
+      "Die Auslagerung spart einerseits Kosten, andererseits schafft sie Abhängigkeiten.",
+      "Auslagerung spart einerseits Kosten, andererseits schafft sie Abhängigkeiten.",
+      "Einerseits spart Outsourcing Kosten, andererseits schafft es Abhängigkeiten.",
+      "Outsourcing spart einerseits Kosten, andererseits schafft es Abhängigkeiten.",
+      "Einerseits spart die Auslagerung Kosten, andererseits entstehen dadurch Abhängigkeiten."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ___ Branche fallen die Kosten sehr unterschiedlich aus.",
+     "answers": [
+      "Je | nach"
+     ],
+     "en": "The costs vary a lot depending on the sector."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Produktion wird angepasst, je ___, wie sich die Nachfrage entwickelt.",
+     "answers": [
+      "nachdem"
+     ],
+     "en": "Production is adjusted depending on how demand develops."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use in dem Maße, wie: Die Löhne steigen, und im gleichen Verhältnis verlagern Firmen ihre Produktion.",
+     "answers": [
+      "In dem Maße, wie die Löhne steigen, verlagern Firmen ihre Produktion.",
+      "Firmen verlagern ihre Produktion in dem Maße, wie die Löhne steigen."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Both developments push costs up. Which sentence suits a formal report?",
+     "options": [
+      "Zum einen sind die Löhne gestiegen, zum anderen haben sich die Transportkosten verdoppelt.",
+      "Einerseits sind die Löhne gestiegen, andererseits haben sich die Transportkosten verdoppelt.",
+      "Zum einen sind die Löhne gestiegen, andererseits haben sich die Transportkosten verdoppelt."
+     ],
+     "answer": 0,
+     "explain": "Two points in the same direction make a list: *zum einen … zum anderen*. *einerseits … andererseits* promises a tension, and the pairs can't be mixed."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Kritik richtet sich ___ gegen das Gesetz selbst ___ gegen seine praktische Umsetzung.",
+     "answers": [
+      "nicht so sehr | als vielmehr",
+      "weniger | als vielmehr",
+      "nicht so sehr | als",
+      "weniger | als"
+     ],
+     "en": "The criticism is directed not so much at the law itself as at its practical implementation."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'insofern … als': Die Regelung ist sinnvoll, weil sie gleiche Wettbewerbsbedingungen schafft.",
+     "answers": [
+      "Die Regelung ist insofern sinnvoll, als sie gleiche Wettbewerbsbedingungen schafft.",
+      "Die Regelung ist insoweit sinnvoll, als sie gleiche Wettbewerbsbedingungen schafft."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Konzern hat seine Zulieferer nie kontrolliert, ___ ___ deren Arbeitsbedingungen verbessert.",
+     "answers": [
+      "geschweige | denn"
+     ],
+     "en": "The corporation never monitored its suppliers, let alone improved their working conditions."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'wenn auch': Die Gewinne des Unternehmens sind gestiegen, aber nur geringfügig.",
+     "answers": [
+      "Die Gewinne des Unternehmens sind gestiegen, wenn auch nur geringfügig.",
+      "Die Gewinne des Unternehmens sind, wenn auch nur geringfügig, gestiegen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Transparenz",
+      "liegt",
+      "als",
+      "Das",
+      "mangelnden",
+      "Problem",
+      "in",
+      "vielmehr",
+      "der",
+      "so",
+      "nicht",
+      "den",
+      "sehr",
+      "Kosten",
+      "in",
+      "."
+     ],
+     "answers": [
+      "Das Problem liegt nicht so sehr in den Kosten als vielmehr in der mangelnden Transparenz."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "This is all the more surprising since the company had warned of the risks.",
+     "answers": [
+      "Dies ist umso überraschender, als das Unternehmen vor den Risiken gewarnt hatte.",
+      "Das ist umso überraschender, als das Unternehmen vor den Risiken gewarnt hatte.",
+      "Dies ist umso erstaunlicher, als das Unternehmen vor den Risiken gewarnt hatte.",
+      "Das ist umso erstaunlicher, als das Unternehmen vor den Risiken gewarnt hatte.",
+      "Dies ist umso überraschender, als die Firma vor den Risiken gewarnt hatte.",
+      "Das ist umso überraschender, als die Firma vor den Risiken gewarnt hatte.",
+      "Dies ist umso erstaunlicher, als die Firma vor den Risiken gewarnt hatte.",
+      "Das ist umso erstaunlicher, als die Firma vor den Risiken gewarnt hatte."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'nicht so sehr … als vielmehr': Das Problem ist nicht der Ausbau, sondern die Wechselwirkung mit dem Markt.",
+     "answers": [
+      "Das Problem ist nicht so sehr der Ausbau als vielmehr die Wechselwirkung mit dem Markt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Stellungnahme ist ___ unbedenklich, ___ sie keine Daten nennt.",
+     "answers": [
+      "insofern | als"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Konzern hat keine Frist eingehalten, ___ ___ Schadenersatz gezahlt.",
+     "answers": [
+      "geschweige | denn"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Die Verlagerung der Produktion hat zum einen die Lohnkosten gesenkt, andererseits die Lieferzeiten verkürzt.",
+     "answers": [
+      "Die Verlagerung der Produktion hat zum einen die Lohnkosten gesenkt, zum anderen die Lieferzeiten verkürzt.",
+      "Die Verlagerung der Produktion hat zum einen die Lohnkosten gesenkt und zum anderen die Lieferzeiten verkürzt."
+     ],
+     "explain": "Pairs don't mix, and the logic has to match: these are two effects in the same direction, so ***zum einen … zum anderen***. *einerseits … andererseits* promises a tension, and there is none here."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Lieferkettengesetz stößt in der Wirtschaft auf Widerstand. Die Kritik richtet sich dabei ___ gegen das Ziel ___ gegen den Verwaltungsaufwand. ___ fehlen vielen Mittelständlern die nötigen Daten, ___ die Fachkräfte. ___ weiter verzweigt ein Zuliefernetz ist, ___ schwieriger wird seine Kontrolle. Für die Befürworter wiegt dieses Argument allerdings gering.",
+     "answers": [
+      "nicht so sehr | als vielmehr | Zum einen | zum anderen | Je | desto",
+      "nicht so sehr | als vielmehr | Zum einen | zum anderen | Je | umso",
+      "nicht so sehr | als | Zum einen | zum anderen | Je | desto",
+      "nicht so sehr | als | Zum einen | zum anderen | Je | umso",
+      "weniger | als vielmehr | Zum einen | zum anderen | Je | desto",
+      "weniger | als vielmehr | Zum einen | zum anderen | Je | umso",
+      "weniger | als | Zum einen | zum anderen | Je | desto",
+      "weniger | als | Zum einen | zum anderen | Je | umso",
+      "nicht so sehr | als vielmehr | Einerseits | andererseits | Je | desto",
+      "nicht so sehr | als vielmehr | Einerseits | andererseits | Je | umso",
+      "nicht so sehr | als | Einerseits | andererseits | Je | desto",
+      "nicht so sehr | als | Einerseits | andererseits | Je | umso",
+      "weniger | als vielmehr | Einerseits | andererseits | Je | desto",
+      "weniger | als vielmehr | Einerseits | andererseits | Je | umso",
+      "weniger | als | Einerseits | andererseits | Je | desto",
+      "weniger | als | Einerseits | andererseits | Je | umso"
+     ],
+     "en": "The supply chain act is meeting resistance in business. The criticism is directed not so much at the goal as at the administrative burden. On the one hand many medium-sized firms lack the necessary data, and on the other the skilled staff. The more branched a supplier network is, the harder it is to monitor. For its supporters, however, this argument carries little weight."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of formal German (a commentary in a business paper), say what really stands in the way of fair global supply chains.",
+     "criteria": "Formal written register. At least three different two-part connectors, of which at least two are not B1 pairs: zum einen … zum anderen, nicht so sehr … als vielmehr, insofern … als, umso + comparative … als, in dem Maße, wie, or geschweige denn. Each must fit the logic (list, correction, limitation, proportion), with correct word order in both halves. No einerseits … andererseits. 3-5 sentences.",
+     "model": "Das Problem liegt nicht so sehr im fehlenden Willen als vielmehr in der mangelnden Transparenz. Zum einen kennen viele Konzerne ihre Unterlieferanten kaum, zum anderen fehlen verlässliche Kontrollen vor Ort. Das ist umso bedenklicher, als die Lieferketten immer länger werden. In dem Maße, wie der Druck der Verbraucher wächst, dürfte sich dies jedoch ändern."
+    }
+   ]
+  },
+  {
+   "id": "verweiswoerter-c1",
+   "title": "Textkohärenz: Verweiswörter (dieser/jener, Ersterer/Letzterer, derselbe, deren)",
+   "explain": "A C1 text doesn't just avoid repeating nouns: each sentence picks up what the last one said and moves it forward. That thread is what examiners mean by *Kohärenz*. Formal German has three tools for it: **summarising nouns**, **reference words** and **deliberate word order**.\n\n**1. The summarising noun.** The most useful C1 move: wrap up a whole statement in *dies-* + a general noun, and put it in position 1.\n- *Der Konzern schloss drei Werke. **Diese Entscheidung** stieß auf scharfe Kritik.*\n\nUseful nouns: *Maßnahme, Schritt, Entwicklung, Entscheidung, Vorgehen, Ansatz, Umstand, Tendenz, Befund*. The noun also evaluates: *dieser Schritt* is neutral, *dieses Manöver* is hostile.\n\n**2. Reference words, by register**\n\n| word | use | register | example |\n|---|---|---|---|\n| *dies / das / was* | a whole statement | *dies* written; *das* neutral | *Die Löhne stagnieren. **Dies** führt zu …* / *…, **was** viele überraschte.* |\n| *dadurch, hierdurch, daraus, hierzu, diesbezüglich* | links with a preposition | *hier-* and *diesbezüglich* formal | ***Hierdurch** sinkt die Kaufkraft.* |\n| *dieser / jener* | the latter / the former | formal, written | *das amerikanische und das europäische Modell: **dieses** setzt auf Regulierung, **jenes** auf den Markt* |\n| *Ersterer / Letzterer* | former / latter, of exactly two | formal, written | *Preis und Qualität: **Letztere** war enttäuschend.* |\n| *der / die / das zuletzt genannte* | the last of three or more | formal | ***das zuletzt genannte** Land* |\n| *derselbe / dieselbe / dasselbe* | the very same (identity) | all | *Beide Firmen nutzen **dieselbe** Software.* |\n| *der / die / das gleiche* | the same kind | all | *Wir fahren **das gleiche** Auto.* |\n| *dessen / deren* | his, her, its, their: the **last-mentioned** noun | formal | *Sie traf ihre Kollegin und **deren** Mann.* |\n| *derer* | \"of those\", before a relative clause | formal | *die Zahl **derer**, die profitieren* |\n| *solch-, besagt-, oben genannt-* | such, the said, the above | *besagt-* official | ***ein solches** Vorgehen* |\n\n**Forms**\n- *Letzterer, Letztere, Letzteres* without an article, *der Letztere* with one.\n- *derselbe* is one word with both parts declined (*desselben, demselben, denselben*), but it splits after a contraction: *im selben Jahr, zum selben Ergebnis*.\n- *dessen* for masculine and neuter antecedents, *deren* for feminine and plural.\n\n**3. Word order: Vorfeld, Mittelfeld, Nachfeld**\n- **Vorfeld** (position 1): the link to what has just been said. *Die Firma verlagert ihre Produktion nach Vietnam. **Dort** sind die Löhne niedriger.* Starting every sentence with the subject is the clearest sign of a B2 text.\n- **Mittelfeld**: known before new. Pronouns come straight after the verb (*Der Konzern hat **es dem Zulieferer** gestern mitgeteilt*), and the newest or most important item stands last, just before the final verb.\n- **Nachfeld**: comparisons and heavy phrases can follow the final verb: *Der Umsatz ist stärker gestiegen **als im Vorjahr**.*\n\n**Register.** In speech people say *der eine … der andere*, repeat the noun or use *das*. *jener* for plain \"that\" (*in jener Nacht*) is literary. In a report, a formal letter or an essay, use the written forms, but always check that each one has one clear antecedent.\n\n**Pitfalls**\n- **derselbe vs der gleiche**: identity vs kind. Everyday speech mixes them; careful writing doesn't. Spell *dieselbe* as one word.\n- **deren vs derer**: *deren* is possessive and precedes a noun (*deren Algorithmen*); *derer* precedes a relative clause (*die Interessen derer, die …*).\n- **Ersterer / Letzterer** with three items: use *der zuletzt genannte*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Der Konzern verhandelte mit Zulieferern aus Vietnam und aus Bangladesch. ___ lieferten pünktlich, ___ nicht. (the former … the latter)",
+     "answers": [
+      "Erstere | Letztere",
+      "Die Ersteren | die Letzteren"
+     ],
+     "en": "The corporation negotiated with suppliers from Vietnam and from Bangladesh. The former delivered on time, the latter didn't."
+    },
+    {
+     "type": "gap",
+     "prompt": "Anna sprach mit ihrer Kollegin und ___ Chef. (the colleague's boss)",
+     "answers": [
+      "deren"
+     ],
+     "en": "Anna spoke to her colleague and her (the colleague's) boss."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Minister traf den Konzernchef und ___ Anwalt. (the CEO's lawyer)",
+     "answers": [
+      "dessen"
+     ],
+     "en": "The minister met the CEO and his (the CEO's) lawyer."
+    },
+    {
+     "type": "gap",
+     "prompt": "Beide Firmen nutzen ___ Software – sie teilen sich sogar einen Server.",
+     "answers": [
+      "dieselbe"
+     ],
+     "en": "Both companies use the very same software – they even share a server."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Zahl ___, die vom Freihandel profitieren, ist geringer als erwartet.",
+     "answers": [
+      "derer"
+     ],
+     "en": "The number of those who benefit from free trade is lower than expected."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir stehen heute vor ___ Problem wie vor zehn Jahren.",
+     "answers": [
+      "demselben",
+      "dem gleichen"
+     ],
+     "en": "Today we face the same problem as ten years ago."
+    },
+    {
+     "type": "choice",
+     "prompt": "Mein Kollege und ich fahren ___ Auto – wir haben uns beide einen Golf gekauft.",
+     "options": [
+      "das gleiche",
+      "dasselbe",
+      "dieselbe"
+     ],
+     "answer": 0,
+     "explain": "Two cars of the same kind = *das gleiche*. Strictly, *dasselbe* means one identical car (shared). In everyday speech the two are often mixed, but in careful writing keep them apart."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Die Ministerin traf ihre Amtskollegin und ihren Mann.* Which version makes clear that it's the colleague's husband?",
+     "options": [
+      "… und deren Mann.",
+      "… und ihren Mann.",
+      "… und dessen Mann."
+     ],
+     "answer": 0,
+     "explain": "*deren* (feminine/plural) points to the last-mentioned noun, *die Amtskollegin*, and removes the ambiguity of *ihr*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Löhne stagnieren, während die Mieten steigen. ___ führt zu wachsender Unzufriedenheit.",
+     "options": [
+      "Dies",
+      "Dieser",
+      "Diese"
+     ],
+     "answer": 0,
+     "explain": "To refer back to a whole statement, use neuter *dies* (or *das*)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Es gibt zwei Modelle, das amerikanische und das europäische. Dieses setzt auf Regulierung, jenes auf den freien Markt. Which model relies on regulation?",
+     "options": [
+      "the European one",
+      "the American one",
+      "both"
+     ],
+     "answer": 0,
+     "explain": "*dieser* refers to the nearer (last-mentioned) item, *jener* to the one further back – like *the latter / the former*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace the repeated noun with a form of 'Letzterer': Wir verglichen den Preis und die Qualität. Die Qualität war enttäuschend.",
+     "answers": [
+      "Wir verglichen den Preis und die Qualität. Letztere war enttäuschend.",
+      "Wir verglichen den Preis und die Qualität. Die Letztere war enttäuschend."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Relative clause with 'deren': Die Plattform wird kritisiert. Ihre Algorithmen fördern Empörung.",
+     "answers": [
+      "Die Plattform, deren Algorithmen Empörung fördern, wird kritisiert."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Relative clause with 'dessen': Der Zulieferer wurde gewechselt. Seine Fabrik hatte gegen Umweltauflagen verstoßen.",
+     "answers": [
+      "Der Zulieferer, dessen Fabrik gegen Umweltauflagen verstoßen hatte, wurde gewechselt."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Die",
+      "Interessen",
+      "derer",
+      ",",
+      "die",
+      "am",
+      "wenigsten",
+      "verdienen",
+      ",",
+      "werden",
+      "oft",
+      "übersehen",
+      "."
+     ],
+     "answers": [
+      "Die Interessen derer, die am wenigsten verdienen, werden oft übersehen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Both studies come to the same conclusion.",
+     "answers": [
+      "Beide Studien kommen zu demselben Ergebnis.",
+      "Beide Studien kommen zum selben Ergebnis.",
+      "Beide Studien kommen zu demselben Schluss.",
+      "Beide Studien kommen zum selben Schluss.",
+      "Beide Studien kommen zum gleichen Ergebnis.",
+      "Beide Studien kommen zu dem gleichen Ergebnis.",
+      "Beide Studien kommen zum gleichen Schluss.",
+      "Beide Studien kommen zu dem gleichen Schluss."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Prices rose, which surprised many experts.",
+     "answers": [
+      "Die Preise stiegen, was viele Experten überraschte.",
+      "Die Preise sind gestiegen, was viele Experten überrascht hat.",
+      "Die Preise stiegen, was viele Fachleute überraschte.",
+      "Die Preise sind gestiegen, was viele Fachleute überrascht hat.",
+      "Die Preise stiegen, was viele Expertinnen und Experten überraschte."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "*Die Firma verlagert ihre Produktion nach Vietnam.* Which continuation links best?",
+     "options": [
+      "Niedriger sind die Löhne.",
+      "Dort sind die Löhne niedriger.",
+      "Die Löhne sind niedriger dort."
+     ],
+     "answer": 1,
+     "explain": "*Dort* picks up *Vietnam* in position 1, and the new information (*niedriger*) comes after it."
+    },
+    {
+     "type": "order",
+     "words": [
+      "Der",
+      "Konzern",
+      "hat",
+      "es",
+      "dem",
+      "Zulieferer",
+      "gestern",
+      "mitgeteilt",
+      "."
+     ],
+     "answers": [
+      "Der Konzern hat es dem Zulieferer gestern mitgeteilt.",
+      "Der Konzern hat es gestern dem Zulieferer mitgeteilt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Move the comparison to the Nachfeld: Der Umsatz ist stärker als im Vorjahr gestiegen.",
+     "answers": [
+      "Der Umsatz ist stärker gestiegen als im Vorjahr."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put the link to the previous sentence in position 1: Die Aktionäre haben diese Entscheidung scharf kritisiert.",
+     "answers": [
+      "Diese Entscheidung haben die Aktionäre scharf kritisiert."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "*Der Konzern hat drei Werke geschlossen.* Which continuation is the most coherent in a formal report?",
+     "options": [
+      "Diese Entscheidung stieß bei den Gewerkschaften auf scharfe Kritik.",
+      "Die Gewerkschaften kritisierten scharf, dass der Konzern drei Werke geschlossen hat.",
+      "Der Konzern hat dafür von den Gewerkschaften scharfe Kritik gekriegt."
+     ],
+     "answer": 0,
+     "explain": "*Diese Entscheidung* sums up the whole statement in position 1, and the new information follows. The second option repeats it; the third is colloquial (*gekriegt*)."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Löhne stagnieren, während die Mieten steigen. ___ sinkt die Kaufkraft vieler Haushalte. (as a result of this: one word, formal)",
+     "answers": [
+      "Hierdurch",
+      "Dadurch"
+     ],
+     "en": "Wages are stagnating while rents rise. As a result, the purchasing power of many households is falling."
+    },
+    {
+     "type": "transform",
+     "prompt": "Replace the repeated clause with 'dies-' + a summarising noun: Die Regierung senkte die Unternehmenssteuer. Dass die Regierung die Unternehmenssteuer senkte, belebte die Investitionen.",
+     "answers": [
+      "Die Regierung senkte die Unternehmenssteuer. Diese Maßnahme belebte die Investitionen.",
+      "Die Regierung senkte die Unternehmenssteuer. Dieser Schritt belebte die Investitionen.",
+      "Die Regierung senkte die Unternehmenssteuer. Diese Entscheidung belebte die Investitionen.",
+      "Die Regierung senkte die Unternehmenssteuer. Diese Senkung belebte die Investitionen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "'Letztere' is wrong here, because there are three items. Correct it, keeping the point about tariffs: Der Bericht nennt Löhne, Energiepreise und Zölle. Letztere belasten den Export am stärksten.",
+     "answers": [
+      "Der Bericht nennt Löhne, Energiepreise und Zölle. Die zuletzt genannten belasten den Export am stärksten.",
+      "Der Bericht nennt Löhne, Energiepreise und Zölle. Die zuletzt Genannten belasten den Export am stärksten.",
+      "Der Bericht nennt Löhne, Energiepreise und Zölle. Die Zölle belasten den Export am stärksten.",
+      "Der Bericht nennt Löhne, Energiepreise und Zölle. Zölle belasten den Export am stärksten."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "*Viele Verbraucher achten inzwischen auf fair gehandelte Produkte.* Which continuation links best?",
+     "options": [
+      "Große Handelsketten zwingt zum Umdenken dieser Trend.",
+      "Dieser Trend zwingt auch große Handelsketten zum Umdenken.",
+      "Zum Umdenken werden große Handelsketten gezwungen von diesem Trend."
+     ],
+     "answer": 1,
+     "explain": "The known information (*dieser Trend*) goes in the Vorfeld and the new information at the end. The other two put the new information first and sound forced."
+    },
+    {
+     "type": "gap",
+     "prompt": "Zu den Arbeitsbedingungen in den Zulieferbetrieben wurden Daten angefordert. ___ liegen bislang jedoch keine belastbaren Zahlen vor. (on this matter: one word, official style)",
+     "answers": [
+      "Diesbezüglich",
+      "Hierzu",
+      "Dazu"
+     ],
+     "en": "Data on working conditions at the suppliers were requested. On this matter, however, no reliable figures are available so far."
+    },
+    {
+     "type": "translate",
+     "prompt": "The study mentioned above comes to a different conclusion.",
+     "answers": [
+      "Die oben genannte Studie kommt zu einem anderen Ergebnis.",
+      "Die oben genannte Studie kommt zu einem anderen Schluss.",
+      "Die oben erwähnte Studie kommt zu einem anderen Ergebnis.",
+      "Die oben erwähnte Studie kommt zu einem anderen Schluss.",
+      "Die genannte Studie kommt zu einem anderen Ergebnis.",
+      "Die erwähnte Studie kommt zu einem anderen Ergebnis.",
+      "Die genannte Studie kommt zu einem anderen Schluss.",
+      "Die erwähnte Studie kommt zu einem anderen Schluss.",
+      "Die besagte Studie kommt zu einem anderen Ergebnis.",
+      "Die oben genannte Studie gelangt zu einem anderen Ergebnis."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Konzern gab seinen Standpunkt auf. ___ Schritt überraschte die Fachwelt.",
+     "answers": [
+      "Dieser"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Gerichte und Verbände streiten über die Frist. ___ monieren sie als zu kurz (the latter).",
+     "answers": [
+      "Letztere"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie traf die Gutachterin und ___ mutmaßlichen Auftraggeber (the Gutachterin's).",
+     "answers": [
+      "deren"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Der Konzern prüfte drei Standorte: Vietnam, Bangladesch und Indien. Letzteres bot die niedrigsten Transportkosten.",
+     "answers": [
+      "Der Konzern prüfte drei Standorte: Vietnam, Bangladesch und Indien. Das zuletzt genannte Land bot die niedrigsten Transportkosten.",
+      "Der Konzern prüfte drei Standorte: Vietnam, Bangladesch und Indien. Der zuletzt genannte Standort bot die niedrigsten Transportkosten.",
+      "Der Konzern prüfte drei Standorte: Vietnam, Bangladesch und Indien. Indien bot die niedrigsten Transportkosten.",
+      "Der Konzern prüfte drei Standorte: Vietnam, Bangladesch und Indien. Das letztgenannte Land bot die niedrigsten Transportkosten.",
+      "Der Konzern prüfte drei Standorte: Vietnam, Bangladesch und Indien. Der letztgenannte Standort bot die niedrigsten Transportkosten."
+     ],
+     "explain": "*Ersterer / Letzterer* only work with exactly **two** items. With three or more, say *der/die/das zuletzt genannte …* or simply repeat the name."
+    },
+    {
+     "type": "gap",
+     "prompt": "Digitale Plattformen finanzieren sich über Werbung und über Nutzerdaten. ___ (the latter) sind inzwischen die wertvollere Einnahmequelle. Die Interessen ___ (of those), die diese Daten liefern, spielen dabei kaum eine Rolle. Eine Plattform, ___ Algorithmen Empörung fördern, bindet ihre Nutzer länger. ___ (this, the whole statement) erklärt, weshalb die Marktführer auf ___ Geschäftsmodell setzen. Ein ___ (such) Vorgehen ist mit verantwortungsvoller Unternehmensführung kaum vereinbar.",
+     "answers": [
+      "Letztere | derer | deren | Dies | dasselbe | solches",
+      "Letztere | derer | deren | Dies | das gleiche | solches",
+      "Letztere | derer | deren | Das | dasselbe | solches",
+      "Letztere | derer | deren | Das | das gleiche | solches",
+      "Die Letzteren | derer | deren | Dies | dasselbe | solches",
+      "Die Letzteren | derer | deren | Dies | das gleiche | solches",
+      "Die Letzteren | derer | deren | Das | dasselbe | solches",
+      "Die Letzteren | derer | deren | Das | das gleiche | solches"
+     ],
+     "en": "Digital platforms are financed by advertising and by user data. The latter are now the more valuable source of income. The interests of those who supply this data play hardly any role. A platform whose algorithms encourage outrage keeps its users longer. This explains why the market leaders rely on the same business model. Such conduct is hardly compatible with responsible corporate governance."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of formal German (an essay paragraph), compare two business strategies: cheap mass production and sustainable local production. Make the text hang together without repeating the nouns.",
+     "criteria": "Formal written register. Ersterer/Letzterer or dieser/jener for the two strategies, with correct endings. At least one summarising noun or dies that picks up a whole statement (Diese Entwicklung, Dieser Ansatz, Dies). The Vorfeld used at least once for the link to the previous sentence, so not every sentence starts with its subject. Every reference must be unambiguous. 3-5 sentences.",
+     "model": "Unternehmen setzen heute entweder auf billige Massenproduktion oder auf nachhaltige Fertigung vor Ort. Erstere sichert niedrige Preise, Letztere stärkt das Vertrauen der Kundschaft. Dieser Vorteil lässt sich allerdings nur schwer in Zahlen fassen. Hinzu kommt, dass viele Verbraucher zwar Nachhaltigkeit fordern, deren Preis aber nicht zahlen wollen. Dies erklärt, weshalb sich der zweite Ansatz bisher nur langsam durchsetzt."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Die knappste Ressource",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "In einer informationsreichen Welt, schrieb der Ökonom Herbert Simon bereits 1971, bedeute der Reichtum an Information einen Mangel an etwas anderem: an Aufmerksamkeit.",
+    "en": "In an information-rich world, the economist Herbert Simon wrote as early as 1971, the wealth of information means a dearth of something else: attention."
+   },
+   {
+    "de": "Was damals wie eine akademische Randbemerkung klang, ist heute das Geschäftsmodell einiger der wertvollsten Unternehmen der Welt.",
+    "en": "What sounded like an academic footnote back then is today the business model of some of the most valuable companies in the world."
+   },
+   {
+    "de": "Diese verkaufen weder Waren noch Dienstleistungen im herkömmlichen Sinne, sondern etwas, das wir ihnen scheinbar kostenlos überlassen: unsere Zeit.",
+    "en": "These sell neither goods nor services in the conventional sense, but something that we hand over to them seemingly free of charge: our time."
+   },
+   {
+    "de": "Das Prinzip ist ebenso einfach wie wirkungsvoll. Je länger Nutzerinnen und Nutzer auf einer Plattform verweilen, desto mehr Daten fallen an und desto mehr Werbung lässt sich ausspielen.",
+    "en": "The principle is as simple as it is effective. The longer users stay on a platform, the more data are generated and the more advertising can be shown."
+   },
+   {
+    "de": "Reichweite wird so zur eigentlichen Währung, und deren Monetarisierung folgt einer unerbittlichen Logik: Was fesselt, wird belohnt; was langweilt, verschwindet aus dem Blickfeld.",
+    "en": "Reach thus becomes the real currency, and its monetisation follows a relentless logic: whatever grips is rewarded; whatever bores disappears from view."
+   },
+   {
+    "de": "Dass Empörung dabei besser funktioniert als Nachdenklichkeit, ist mittlerweile gut belegt.",
+    "en": "That outrage works better than reflection is by now well documented."
+   },
+   {
+    "de": "Beiträge, die Wut oder Angst auslösen, werden häufiger geteilt und kommentiert als solche, die abwägen. Letztere haben im Wettbewerb um Klicks meist das Nachsehen.",
+    "en": "Posts that trigger anger or fear are shared and commented on more often than those that weigh things up. The latter usually lose out in the competition for clicks."
+   },
+   {
+    "de": "Zwar beteuern die Plattformen, sie zeigten lediglich, was ihre Nutzer interessiere. Doch die Algorithmen, die das bestimmen, sind undurchsichtig, und ihre Kriterien werden als Geschäftsgeheimnis gehütet.",
+    "en": "The platforms do insist that they merely show what interests their users. But the algorithms that decide this are opaque, and their criteria are guarded as trade secrets."
+   },
+   {
+    "de": "Man könnte einwenden, all das sei nicht neu. Schon die Boulevardpresse des 19. Jahrhunderts buhlte mit reißerischen Schlagzeilen um Leser, und auch das Privatfernsehen lebte stets von Einschaltquoten.",
+    "en": "One could object that none of this is new. The tabloid press of the 19th century already vied for readers with sensational headlines, and commercial television has always lived on ratings."
+   },
+   {
+    "de": "Neu ist jedoch zweierlei: zum einen die Präzision, mit der heute jede Regung gemessen wird, zum anderen die Marktmacht einiger weniger Konzerne.",
+    "en": "What is new, however, is two things: on the one hand the precision with which every reaction is measured today, on the other the market power of a few corporations."
+   },
+   {
+    "de": "Ersteres erlaubt eine Personalisierung, von der frühere Medienmacher nur träumen konnten; Letzteres führt dazu, dass sich kaum jemand dem Sog entziehen kann, ohne auf der Strecke zu bleiben.",
+    "en": "The former allows a degree of personalisation that earlier media makers could only dream of; the latter means that hardly anyone can escape the pull without falling by the wayside."
+   },
+   {
+    "de": "Wer als Unternehmen, als Partei oder als Künstlerin sichtbar sein will, muss sich nach denselben Regeln richten – und diese schreibt nicht der Markt, sondern eine Handvoll Firmen.",
+    "en": "Anyone who wants to be visible as a company, a party or an artist has to follow the same rules – and these are written not by the market but by a handful of firms."
+   },
+   {
+    "de": "Die volkswirtschaftlichen Kosten dieses Modells tauchen in keiner Bilanz auf.",
+    "en": "The costs of this model to the economy as a whole appear on no balance sheet."
+   },
+   {
+    "de": "Sie bestehen in zerstreuter Konzentration, in einer verrohten Debattenkultur und, wie manche Forscher vermuten, in wachsenden psychischen Belastungen vor allem junger Menschen.",
+    "en": "They consist in scattered concentration, a brutalised culture of debate and, as some researchers suspect, growing psychological strain, above all among young people."
+   },
+   {
+    "de": "Zwischen dem Leidensdruck Einzelner und den Renditeerwartungen der Konzerne entsteht so ein Spannungsfeld, das bislang kaum jemand auflöst.",
+    "en": "Between the distress of individuals and the profit expectations of corporations, this creates an area of tension that hardly anyone has resolved so far."
+   },
+   {
+    "de": "Unterm Strich werden die Gewinne privat eingefahren, während die Folgen von der Allgemeinheit getragen werden – ein Muster, das man aus der Umweltökonomie kennt.",
+    "en": "At the end of the day, profits are pocketed privately while the consequences are borne by the general public – a pattern familiar from environmental economics."
+   },
+   {
+    "de": "Nicht ohne Grund sprechen manche Ökonominnen deshalb von einer Verschmutzung des öffentlichen Raums, die man ähnlich regulieren müsse wie den Ausstoß von Schadstoffen.",
+    "en": "It is not without reason that some economists therefore speak of a pollution of public space that would have to be regulated much like the emission of pollutants."
+   },
+   {
+    "de": "Die Europäische Union hat mit dem Gesetz über digitale Dienste einen ersten Schritt in diese Richtung unternommen.",
+    "en": "With the Digital Services Act, the European Union has taken a first step in this direction."
+   },
+   {
+    "de": "Sehr große Plattformen müssen seither offenlegen, nach welchen Kriterien sie Inhalte empfehlen, und ihren Nutzern mindestens eine Option anbieten, die nicht auf Profiling beruht.",
+    "en": "Since then very large platforms have had to disclose the criteria by which they recommend content and offer their users at least one option that is not based on profiling."
+   },
+   {
+    "de": "Ob das ausreicht, ist umstritten. Einerseits wäre es naiv zu glauben, Transparenz allein verändere ein Geschäftsmodell, das Milliarden erwirtschaftet.",
+    "en": "Whether that is enough is disputed. On the one hand, it would be naive to believe that transparency alone changes a business model that generates billions."
+   },
+   {
+    "de": "Andererseits zeigt die Geschichte der Regulierung, dass Märkte sich durchaus anpassen, sobald sich die Spielregeln ändern.",
+    "en": "On the other hand, the history of regulation shows that markets do adapt as soon as the rules of the game change."
+   },
+   {
+    "de": "Ein Fazit wäre deshalb vorläufig; rückblickend dürfte sich erst in einigen Jahren zeigen, wie einschneidend die neuen Pflichten tatsächlich sind.",
+    "en": "Any conclusion would therefore be provisional; only in a few years' time, looking back, are we likely to see how drastic the new obligations really are."
+   },
+   {
+    "de": "Aufmerksamkeit ist weder unbegrenzt noch beliebig vermehrbar. Je bewusster wir mit ihr umgehen, desto weniger lässt sie sich abschöpfen.",
+    "en": "Attention is neither unlimited nor endlessly expandable. The more consciously we handle it, the less it can be skimmed off."
+   },
+   {
+    "de": "Das klingt nach einem Appell an die Selbstdisziplin des Einzelnen, und das ist es auch – allerdings nur zur Hälfte. Die andere Hälfte ist eine politische Aufgabe.",
+    "en": "That sounds like an appeal to individual self-discipline, and so it is – but only half of it. The other half is a political task."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Welche These vertrat Herbert Simon?",
+    "options": [
+     "Information wird immer teurer.",
+     "Ein Überfluss an Information führt zu einem Mangel an Aufmerksamkeit.",
+     "Werbung wird in Zukunft überflüssig."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum haben abwägende Beiträge auf Plattformen einen Nachteil?",
+    "options": [
+     "Sie lösen weniger Reaktionen aus als empörende Inhalte.",
+     "Sie werden von den Plattformen gelöscht.",
+     "Sie sind meist zu lang für mobile Geräte."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ermöglicht laut Text eine Personalisierung, von der frühere Medienmacher nur träumen konnten?",
+    "options": [
+     "die Marktmacht einiger weniger Konzerne",
+     "die reißerischen Schlagzeilen der Boulevardpresse",
+     "die präzise Messung jeder Reaktion"
+    ],
+    "answer": 2
+   },
+   {
+    "type": "choice",
+    "prompt": "Womit vergleicht der Text die gesellschaftlichen Kosten der Aufmerksamkeitsökonomie?",
+    "options": [
+     "mit Umweltverschmutzung",
+     "mit Steuerhinterziehung",
+     "mit einer Rezession"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Sehr große Plattformen müssen ihren Nutzern mindestens eine Option anbieten, die nicht auf ___ beruht.",
+    "answers": [
+     "Profiling"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Welche Schlussfolgerung zieht der Autor?",
+    "options": [
+     "Allein der Einzelne ist verantwortlich.",
+     "Regulierung ist zwecklos, weil Märkte sich nicht ändern.",
+     "Es braucht sowohl individuelles Umdenken als auch politisches Handeln."
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ "speak": {
+  "title": "Verhandlung: Lieferant halten oder wechseln?",
+  "setting_en": "You are head of sustainability at a mid-sized German outdoor clothing company. An NGO report has revealed that a subcontractor of your main supplier in Bangladesh has violated labour standards (unpaid overtime, locked emergency exits). Under the supply chain act you have to respond. The CFO wants to end the contract and switch to a cheaper supplier in another country. You think 'cut and run' is the wrong answer: you want to stay, fix the problems together with the supplier and share the costs. Negotiate with the CFO and reach a concrete agreement (budget, timeline, controls).",
+  "role": "Dr. Stefan Brückner, 52, CFO (Finanzvorstand) of the company. Numbers-driven, impatient, sharp but fair; uses 'Sie'. Speaks at full native business complexity: Nominalstil, figures, connectors (zwar … aber, je … desto, nicht nur … sondern auch), idioms (unterm Strich, alles auf eine Karte setzen, die Rechnung ohne den Wirt machen). Opens by proposing to end the contract within three months. Raises objections: costs (he estimates 400,000 euros for remediation), shareholder pressure, risk of further scandals. He can be persuaded by arguments on legal risk, reputation, the supplier's otherwise good quality, and a clear plan with milestones, but he insists on cost limits and an exit clause. Does not simplify his German unless explicitly asked.",
+  "goals": [
+   "Say what the supply chain act requires (nicht nur …, sondern auch …)",
+   "Argue why pulling out at once would be worse (zwar …, aber …)",
+   "Counter his cost objection with a figure",
+   "Propose a step-by-step plan with milestones (Stufenplan)",
+   "Say how the supplier will be monitored (Kontrollen)",
+   "Offer a concession (Wir könnten Ihnen insofern entgegenkommen, als …)",
+   "Ask for something in return (Im Gegenzug erwarte ich, dass …)",
+   "Sum up the agreement in binding terms (Halten wir verbindlich fest: …)"
+  ],
+  "opener": "Ich will es kurz machen, wir haben beide wenig Zeit. Den Bericht habe ich gelesen, und ehrlich gesagt sehe ich nur eine vernünftige Konsequenz: Wir kündigen den Vertrag mit Dhaka Textiles fristgerecht und verlagern die Bestellungen nach Vietnam. Das ist nicht nur sauberer, sondern unterm Strich auch günstiger. Sie sehen das, wie ich höre, anders – dann überzeugen Sie mich.",
+  "useful": [
+   "Ich verstehe Ihre Bedenken, möchte aber zu bedenken geben, dass …",
+   "Ein sofortiger Rückzug wäre zwar einfacher, aber …",
+   "Je schneller wir handeln, desto geringer ist das Risiko, dass …",
+   "Das Gesetz verlangt nicht nur …, sondern auch …",
+   "Ich schlage folgenden Stufenplan vor: Erstens …, zweitens …",
+   "Wir könnten Ihnen insofern entgegenkommen, als …",
+   "Im Gegenzug erwarte ich, dass …",
+   "Halten wir also verbindlich fest: …"
+  ],
+  "lines": [
+   {
+    "de": "Ich verstehe Ihre Bedenken, möchte aber zu bedenken geben, dass ein Lieferantenwechsel das Problem nicht löst.",
+    "en": "I understand your concerns, but I'd ask you to consider that changing suppliers doesn't solve the problem."
+   },
+   {
+    "de": "Ein sofortiger Rückzug wäre zwar einfacher, aber rechtlich und für unseren Ruf deutlich riskanter.",
+    "en": "Pulling out at once would be easier, but far riskier legally and for our reputation.",
+    "frame": "Ein sofortiger Rückzug wäre zwar einfacher, aber …"
+   },
+   {
+    "de": "Je schneller wir handeln, desto geringer ist das Risiko, dass uns weitere Verstöße angelastet werden.",
+    "en": "The faster we act, the lower the risk that we are blamed for further violations.",
+    "frame": "Je schneller wir handeln, desto geringer ist das Risiko, dass …"
+   },
+   {
+    "de": "Das Gesetz verlangt nicht nur eine Risikoanalyse, sondern auch wirksame Abhilfemaßnahmen.",
+    "en": "The law requires not only a risk analysis but also effective remedial measures.",
+    "frame": "Das Gesetz verlangt nicht nur …, sondern auch …"
+   },
+   {
+    "de": "Ich schlage folgenden Stufenplan vor: Erstens werden die Notausgänge geöffnet, zweitens die Überstunden nachgezahlt.",
+    "en": "I propose the following phased plan: first, the emergency exits are unlocked; second, the overtime is paid."
+   },
+   {
+    "de": "Wir könnten Ihnen insofern entgegenkommen, als wir eine Ausstiegsklausel in den Vertrag aufnehmen.",
+    "en": "We could meet you halfway by writing an exit clause into the contract.",
+    "frame": "Wir könnten Ihnen insofern entgegenkommen, als …"
+   },
+   {
+    "de": "Im Gegenzug erwarte ich, dass Sie das Budget für die Nachbesserungen freigeben.",
+    "en": "In return, I expect you to release the budget for the improvements."
+   },
+   {
+    "de": "Halten wir also verbindlich fest: Wir bleiben beim Lieferanten und überprüfen die Fortschritte nach sechs Monaten.",
+    "en": "So let's agree in binding terms: we stay with the supplier and review progress after six months."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "On an economics blog, readers are discussing the question: 'Should companies be liable for human rights violations at their suppliers abroad?' Write a forum post.",
+  "task_de": "In einem Wirtschaftsblog wird diskutiert: „Sollen Unternehmen für Menschenrechtsverletzungen bei ihren Zulieferern im Ausland haften?“ Schreiben Sie einen Forumsbeitrag (circa 230 Wörter).",
+  "points": [
+   "Erläutern Sie, warum globale Lieferketten heute so stark in der Kritik stehen.",
+   "Wägen Sie die Verantwortung von Unternehmen gegen den Aufwand und die Wettbewerbsnachteile ab.",
+   "Gehen Sie auf die Rolle der Verbraucherinnen und Verbraucher ein.",
+   "Nennen Sie ein konkretes Beispiel.",
+   "Formulieren Sie einen begründeten Standpunkt und einen Vorschlag."
+  ],
+  "min_words": 230
+ },
+ "real": [
+  {
+   "title": "Die Hoffnung auf Zivilisierung der globalen Wirtschaft",
+   "source": "bpb, Globaler Handel",
+   "kind": "article",
+   "url": "https://www.bpb.de/themen/wirtschaft/freihandel/geopolitik-und-welthandel/544780/die-hoffnung-auf-zivilisierung-der-globalen-wirtschaft/",
+   "minutes": 15,
+   "task": "Read how the German and European supply chain laws could work and what companies must do. Note the arguments you could use in this unit's negotiation, then link two of them with zwar … aber and nicht nur … sondern auch. Check the short item below for later changes to the law."
+  },
+  {
+   "title": "Lieferkettengesetz",
+   "source": "bpb, Deine tägliche Dosis Politik",
+   "kind": "short article",
+   "url": "https://www.bpb.de/kurz-knapp/taegliche-dosis-politik/570531/lieferkettengesetz/",
+   "minutes": 5,
+   "task": "Read this short update on the reform of the law. Rewrite it as a single cohesive paragraph, using at least three reference words (dieser, Letzteres, deren)."
+  }
+ ]
+}

@@ -1,0 +1,1187 @@
+{
+ "id": "a1-07",
+ "level": "A1",
+ "title": "Freizeit und Hobbys",
+ "title_en": "Free time and hobbies",
+ "can_do": [
+  "Talk about your hobbies and free-time activities",
+  "Say what you can do and what you want to do",
+  "Say what you like doing, prefer doing and like doing most",
+  "Invite someone, make plans together and accept or decline an invitation"
+ ],
+ "words": [
+  {
+   "de": "die Freizeit",
+   "en": "free time, leisure",
+   "pos": "noun",
+   "ex": "Was machst du in der Freizeit?",
+   "ex_en": "What do you do in your free time?",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Hobby",
+   "en": "hobby",
+   "pos": "noun",
+   "ex": "Meine Hobbys sind Lesen und Schwimmen.",
+   "ex_en": "My hobbies are reading and swimming.",
+   "plural": "die Hobbys"
+  },
+  {
+   "de": "der Sport",
+   "en": "sport, sports",
+   "pos": "noun",
+   "ex": "Machst du gern Sport?",
+   "ex_en": "Do you like doing sport?",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "spielen",
+   "en": "to play",
+   "pos": "verb",
+   "ex": "Wir spielen am Samstag Tennis.",
+   "ex_en": "We're playing tennis on Saturday.",
+   "forms": "spielt, spielte, hat gespielt"
+  },
+  {
+   "de": "der Fußball",
+   "en": "football, soccer; a football",
+   "pos": "noun",
+   "ex": "Spielst du gern Fußball?",
+   "ex_en": "Do you like playing football?",
+   "plural": "die Fußbälle"
+  },
+  {
+   "de": "das Tennis",
+   "en": "tennis",
+   "pos": "noun",
+   "ex": "Ich spiele zweimal pro Woche Tennis.",
+   "ex_en": "I play tennis twice a week.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "schwimmen",
+   "en": "to swim",
+   "pos": "verb",
+   "ex": "Kannst du schwimmen? – Ja, sehr gut.",
+   "ex_en": "Can you swim? – Yes, very well.",
+   "forms": "schwimmt, schwamm, ist geschwommen"
+  },
+  {
+   "de": "tanzen",
+   "en": "to dance",
+   "pos": "verb",
+   "ex": "Wir tanzen gern Salsa.",
+   "ex_en": "We like dancing salsa.",
+   "forms": "tanzt, tanzte, hat getanzt"
+  },
+  {
+   "de": "lesen",
+   "en": "to read",
+   "pos": "verb",
+   "ex": "Am Abend lese ich gern.",
+   "ex_en": "In the evening I like to read.",
+   "forms": "liest, las, hat gelesen"
+  },
+  {
+   "de": "fotografieren",
+   "en": "to take photos (of)",
+   "pos": "verb",
+   "ex": "Sie fotografiert gern Tiere.",
+   "ex_en": "She likes taking photos of animals.",
+   "forms": "fotografiert, fotografierte, hat fotografiert"
+  },
+  {
+   "de": "klettern",
+   "en": "to climb",
+   "pos": "verb",
+   "ex": "Mein Bruder klettert sehr gut.",
+   "ex_en": "My brother is very good at climbing.",
+   "forms": "klettert, kletterte, ist geklettert"
+  },
+  {
+   "de": "joggen",
+   "en": "to jog, to go jogging",
+   "pos": "verb",
+   "ex": "Er joggt jeden Morgen.",
+   "ex_en": "He goes jogging every morning.",
+   "forms": "joggt, joggte, ist gejoggt"
+  },
+  {
+   "de": "Rad fahren",
+   "en": "to cycle, to ride a bike (written as two words)",
+   "pos": "verb",
+   "ex": "Am Wochenende fahre ich gern Rad.",
+   "ex_en": "At the weekend I like cycling.",
+   "forms": "fährt Rad, fuhr Rad, ist Rad gefahren"
+  },
+  {
+   "de": "wandern",
+   "en": "to hike, to go walking",
+   "pos": "verb",
+   "ex": "Im Sommer wandern wir gern.",
+   "ex_en": "In summer we like hiking.",
+   "forms": "wandert, wanderte, ist gewandert"
+  },
+  {
+   "de": "singen",
+   "en": "to sing",
+   "pos": "verb",
+   "ex": "Lisa singt sehr schön.",
+   "ex_en": "Lisa sings beautifully.",
+   "forms": "singt, sang, hat gesungen"
+  },
+  {
+   "de": "malen",
+   "en": "to paint",
+   "pos": "verb",
+   "ex": "Mein Sohn malt gern.",
+   "ex_en": "My son likes painting.",
+   "forms": "malt, malte, hat gemalt"
+  },
+  {
+   "de": "Musik hören",
+   "en": "to listen to music",
+   "pos": "phrase",
+   "ex": "Ich höre jeden Abend Musik.",
+   "ex_en": "I listen to music every evening."
+  },
+  {
+   "de": "das Instrument",
+   "en": "(musical) instrument",
+   "pos": "noun",
+   "ex": "Spielst du ein Instrument?",
+   "ex_en": "Do you play an instrument?",
+   "plural": "die Instrumente"
+  },
+  {
+   "de": "die Gitarre",
+   "en": "guitar",
+   "pos": "noun",
+   "ex": "Er spielt Gitarre.",
+   "ex_en": "He plays the guitar.",
+   "plural": "die Gitarren"
+  },
+  {
+   "de": "das Klavier",
+   "en": "piano",
+   "pos": "noun",
+   "ex": "Ich kann ein bisschen Klavier spielen.",
+   "ex_en": "I can play the piano a little.",
+   "plural": "die Klaviere"
+  },
+  {
+   "de": "das Kino",
+   "en": "cinema",
+   "pos": "noun",
+   "ex": "Gehen wir heute ins Kino?",
+   "ex_en": "Shall we go to the cinema today?",
+   "plural": "die Kinos"
+  },
+  {
+   "de": "das Konzert",
+   "en": "concert",
+   "pos": "noun",
+   "ex": "Am Freitag gibt es ein Konzert.",
+   "ex_en": "There's a concert on Friday.",
+   "plural": "die Konzerte"
+  },
+  {
+   "de": "das Museum",
+   "en": "museum",
+   "pos": "noun",
+   "ex": "Das Museum ist am Montag geschlossen.",
+   "ex_en": "The museum is closed on Mondays.",
+   "plural": "die Museen"
+  },
+  {
+   "de": "das Schwimmbad",
+   "en": "swimming pool (building)",
+   "pos": "noun",
+   "ex": "Das Schwimmbad öffnet um sieben Uhr.",
+   "ex_en": "The swimming pool opens at seven o'clock.",
+   "plural": "die Schwimmbäder"
+  },
+  {
+   "de": "der Park",
+   "en": "park",
+   "pos": "noun",
+   "ex": "Der Park ist sehr schön.",
+   "ex_en": "The park is very beautiful.",
+   "plural": "die Parks"
+  },
+  {
+   "de": "der Verein",
+   "en": "club, society",
+   "pos": "noun",
+   "ex": "Mein Bruder spielt im Verein Fußball.",
+   "ex_en": "My brother plays football in a club.",
+   "plural": "die Vereine"
+  },
+  {
+   "de": "das Spiel",
+   "en": "game, match",
+   "pos": "noun",
+   "ex": "Das Spiel beginnt um acht.",
+   "ex_en": "The match starts at eight.",
+   "plural": "die Spiele"
+  },
+  {
+   "de": "die Karte",
+   "en": "ticket (for the cinema, a concert…); card",
+   "pos": "noun",
+   "ex": "Ich habe zwei Karten für das Konzert.",
+   "ex_en": "I've got two tickets for the concert.",
+   "plural": "die Karten"
+  },
+  {
+   "de": "die Einladung",
+   "en": "invitation",
+   "pos": "noun",
+   "ex": "Danke für die Einladung!",
+   "ex_en": "Thanks for the invitation!",
+   "plural": "die Einladungen"
+  },
+  {
+   "de": "treffen",
+   "en": "to meet",
+   "pos": "verb",
+   "ex": "Ich treffe am Samstag Freunde.",
+   "ex_en": "I'm meeting friends on Saturday.",
+   "forms": "trifft, traf, hat getroffen"
+  },
+  {
+   "de": "mitkommen",
+   "en": "to come along; separable",
+   "pos": "verb",
+   "ex": "Wir gehen ins Kino. Kommst du mit?",
+   "ex_en": "We're going to the cinema. Are you coming along?",
+   "forms": "kommt mit, kam mit, ist mitgekommen"
+  },
+  {
+   "de": "vorhaben",
+   "en": "to have planned, to be planning; separable",
+   "pos": "verb",
+   "ex": "Was hast du am Wochenende vor?",
+   "ex_en": "What are you doing at the weekend?",
+   "forms": "hat vor, hatte vor, hat vorgehabt"
+  },
+  {
+   "de": "können",
+   "en": "can, to be able to",
+   "pos": "verb",
+   "ex": "Kannst du Gitarre spielen?",
+   "ex_en": "Can you play the guitar?",
+   "forms": "kann, konnte, hat gekonnt"
+  },
+  {
+   "de": "wollen",
+   "en": "to want (to)",
+   "pos": "verb",
+   "ex": "Ich will Spanisch lernen.",
+   "ex_en": "I want to learn Spanish.",
+   "forms": "will, wollte, hat gewollt"
+  },
+  {
+   "de": "gern",
+   "en": "gladly; verb + gern = to like doing",
+   "pos": "adv",
+   "ex": "Ich tanze gern.",
+   "ex_en": "I like dancing."
+  },
+  {
+   "de": "lieber",
+   "en": "rather; verb + lieber = to prefer doing",
+   "pos": "adv",
+   "ex": "Ich spiele lieber Tennis.",
+   "ex_en": "I prefer playing tennis."
+  },
+  {
+   "de": "am liebsten",
+   "en": "most of all; verb + am liebsten = to like doing best",
+   "pos": "adv",
+   "ex": "Am liebsten lese ich.",
+   "ex_en": "Most of all I like reading."
+  },
+  {
+   "de": "das Theater",
+   "en": "theatre",
+   "pos": "noun",
+   "ex": "Am Freitag gehen wir ins Theater.",
+   "ex_en": "On Friday we're going to the theatre.",
+   "plural": "die Theater"
+  },
+  {
+   "de": "der Chor",
+   "en": "choir",
+   "pos": "noun",
+   "ex": "Lisa singt im Chor.",
+   "ex_en": "Lisa sings in a choir.",
+   "plural": "die Chöre"
+  },
+  {
+   "de": "selten",
+   "en": "rarely, seldom",
+   "pos": "adv",
+   "ex": "Ich tanze nur selten.",
+   "ex_en": "I only rarely dance."
+  },
+  {
+   "de": "nie",
+   "en": "never",
+   "pos": "adv",
+   "ex": "Paul macht nie Sport.",
+   "ex_en": "Paul never does any sport."
+  },
+  {
+   "de": "leider",
+   "en": "unfortunately",
+   "pos": "adv",
+   "ex": "Leider kann ich am Freitag nicht.",
+   "ex_en": "Unfortunately I can't on Friday."
+  },
+  {
+   "de": "Lust haben",
+   "en": "to feel like (doing sth.)",
+   "pos": "phrase",
+   "ex": "Hast du Lust? Wir gehen schwimmen.",
+   "ex_en": "Do you fancy it? We're going swimming."
+  },
+  {
+   "de": "Hast du Zeit?",
+   "en": "Are you free? / Do you have time?",
+   "pos": "phrase",
+   "ex": "Hast du am Sonntag Zeit?",
+   "ex_en": "Are you free on Sunday?"
+  },
+  {
+   "de": "Spaß machen",
+   "en": "to be fun",
+   "pos": "phrase",
+   "ex": "Tanzen macht Spaß!",
+   "ex_en": "Dancing is fun!"
+  },
+  {
+   "de": "Wollen wir …?",
+   "en": "Shall we …?",
+   "pos": "phrase",
+   "ex": "Wollen wir am Samstag wandern?",
+   "ex_en": "Shall we go hiking on Saturday?"
+  },
+  {
+   "de": "Gute Idee!",
+   "en": "Good idea!",
+   "pos": "phrase",
+   "ex": "Kino am Freitag? Gute Idee!",
+   "ex_en": "Cinema on Friday? Good idea!"
+  },
+  {
+   "de": "Schade!",
+   "en": "What a pity! / Too bad!",
+   "pos": "phrase",
+   "ex": "Du hast keine Zeit? Schade!",
+   "ex_en": "You don't have time? What a pity!"
+  },
+  {
+   "de": "toll",
+   "en": "great, fantastic",
+   "pos": "adj",
+   "ex": "Das Konzert ist toll!",
+   "ex_en": "The concert is great!"
+  },
+  {
+   "de": "langweilig",
+   "en": "boring",
+   "pos": "adj",
+   "ex": "Ich finde Golf langweilig.",
+   "ex_en": "I find golf boring."
+  },
+  {
+   "de": "der Film",
+   "en": "film, movie",
+   "pos": "noun",
+   "ex": "Der Film ist langweilig.",
+   "ex_en": "The film is boring.",
+   "plural": "die Filme"
+  },
+  {
+   "de": "sehen",
+   "en": "to see; to watch",
+   "pos": "verb",
+   "ex": "Wir sehen heute einen Film.",
+   "ex_en": "We're watching a film today.",
+   "forms": "sieht, sah, hat gesehen"
+  },
+  {
+   "de": "für (+ Akk.)",
+   "en": "for",
+   "pos": "prep",
+   "ex": "Ich habe heute keine Zeit für Sport.",
+   "ex_en": "I don't have time for sport today."
+  },
+  {
+   "de": "etwas",
+   "en": "something; a little",
+   "pos": "pron",
+   "ex": "Wollen wir etwas trinken?",
+   "ex_en": "Shall we have something to drink?"
+  },
+  {
+   "de": "nichts",
+   "en": "nothing",
+   "pos": "pron",
+   "ex": "Am Sonntag mache ich nichts.",
+   "ex_en": "On Sunday I do nothing."
+  },
+  {
+   "de": "vielleicht",
+   "en": "maybe, perhaps",
+   "pos": "adv",
+   "ex": "Vielleicht spielen wir morgen Tennis.",
+   "ex_en": "Maybe we'll play tennis tomorrow."
+  },
+  {
+   "de": "natürlich",
+   "en": "of course",
+   "pos": "adv",
+   "ex": "Natürlich komme ich mit.",
+   "ex_en": "Of course I'll come along."
+  },
+  {
+   "de": "klar",
+   "en": "clear; on its own: sure, of course",
+   "pos": "adj",
+   "ex": "Kommst du mit? – Klar!",
+   "ex_en": "Are you coming along? – Sure!"
+  },
+  {
+   "de": "mitbringen",
+   "en": "to bring along; separable",
+   "pos": "verb",
+   "ex": "Ich bringe den Kuchen mit.",
+   "ex_en": "I'll bring the cake.",
+   "forms": "bringt mit, brachte mit, hat mitgebracht"
+  },
+  {
+   "de": "das Lied",
+   "en": "song",
+   "pos": "noun",
+   "ex": "Das Lied ist sehr schön.",
+   "ex_en": "The song is very beautiful.",
+   "plural": "die Lieder"
+  },
+  {
+   "de": "draußen",
+   "en": "outside",
+   "pos": "adv",
+   "ex": "Heute können wir draußen spielen.",
+   "ex_en": "We can play outside today."
+  },
+  {
+   "de": "baden",
+   "en": "to bathe, to swim (in a lake or the sea)",
+   "pos": "verb",
+   "ex": "Im Sommer baden wir im See.",
+   "ex_en": "In summer we swim in the lake.",
+   "forms": "badet, badete, hat gebadet"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "modalverben-koennen-wollen",
+   "title": "Modalverben: können und wollen",
+   "explain": "**Modal verbs** add a meaning to another verb: *can*, *want to*, *must*… Two of the most useful are **können** (*can, to be able to*) and **wollen** (*to want to*). You already know a polite cousin, *ich möchte*.\n\n| | können | wollen |\n|---|---|---|\n| ich | **kann** | **will** |\n| du | **kannst** | **willst** |\n| er / sie / es | **kann** | **will** |\n| wir | **können** | **wollen** |\n| ihr | **könnt** | **wollt** |\n| sie / Sie | **können** | **wollen** |\n\nNotice: **ich** and **er/sie/es** are identical and have **no ending** (*ich kann, er kann*), and the vowel changes in the singular (*können → kann*, *wollen → will*).\n\n**The sentence bracket.** The modal verb is conjugated and stands in **position 2**; the second verb goes to the **very end** in the infinitive, just like the separable verbs you know (*Ich stehe um sieben Uhr auf*):\n\n| Position 1 | Verb (2) | … | End |\n|---|---|---|---|\n| Ich | **kann** | sehr gut | **schwimmen**. |\n| Am Samstag | **wollen** | wir | **wandern**. |\n| — | **Kannst** | du Gitarre | **spielen**? |\n\n- *Kannst du Klavier spielen?* — Can you play the piano?\n- *Wir wollen am Sonntag ins Kino gehen.* — We want to go to the cinema on Sunday.\n- *Leider kann ich heute nicht kommen.* — Unfortunately I can't come today.\n- *Wollen wir zusammen Tennis spielen?* — Shall we play tennis together?\n\n**How to build it:** 1) conjugate the modal for the subject, 2) put it in position 2 (position 1 in a yes/no question), 3) put the other verb, unchanged, at the end. Never add *zu*: ~~Ich kann zu schwimmen~~.\n\n*Wollen wir …?* is the normal way to suggest something to a friend (*Shall we …?*). *Ich will* is quite direct; when you ask for something in a shop or café, stay with *ich möchte*.\n\n**Pitfall:** *ich will* means **I want**, not *I will*! *Ich will Tennis spielen* = I want to play tennis. Second trap: the infinitive really goes to the end, after time and place: *Ich kann heute nicht kommen*, not ~~Ich kann kommen heute nicht~~.\n\n### Joining sentences: und, oder, aber, denn, dann\n\n| word | meaning | example |\n|---|---|---|\n| **und** | and | Ich kann singen **und** Paul kann tanzen. |\n| **oder** | or | Möchtest du Tee **oder** Kaffee? |\n| **aber** | but | Der Film ist schön, **aber** leider zu lang. |\n| **denn** | because | Ich kann nicht kommen, **denn** ich habe keine Zeit. |\n| **dann** | then | Am Samstag kaufe ich ein, **dann** koche ich. |\n\n***und, oder, aber, denn*** don't change the word order: after them comes a normal sentence with the verb second. Put a comma before *aber* and *denn*.\n\n***dann*** is different: it takes position 1 of its own clause, so the verb comes **straight after it**: ***dann koche** ich*, not ~~dann ich koche~~.\n\nYou may also read ***wenn*** (*if, when*) in invitations: *Ich freue mich, **wenn** Sie kommen.* (I'd be glad if you came.) At this level just understand it; you'll build these sentences at A2.\n\n**Pitfall:** after *denn* the verb stays second: ***denn ich habe** keine Zeit*, not ~~denn ich keine Zeit habe~~.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich ___ gut schwimmen. (können)",
+     "answers": [
+      "kann"
+     ],
+     "en": "I can swim well."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ du Gitarre spielen? (können)",
+     "answers": [
+      "Kannst"
+     ],
+     "en": "Can you play the guitar?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir ___ am Samstag wandern. (wollen)",
+     "answers": [
+      "wollen"
+     ],
+     "en": "We want to go hiking on Saturday."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er ___ ein Instrument lernen. (wollen)",
+     "answers": [
+      "will"
+     ],
+     "en": "He wants to learn an instrument."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ihr heute Abend ins Kino gehen? (wollen)",
+     "answers": [
+      "Wollt"
+     ],
+     "en": "Do you (all) want to go to the cinema tonight?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Lisa ___ sehr gut tanzen, aber heute ___ sie nicht. (können, wollen)",
+     "answers": [
+      "kann | will"
+     ],
+     "en": "Lisa can dance very well, but today she doesn't want to."
+    },
+    {
+     "type": "choice",
+     "prompt": "What does 'Ich will Tennis spielen' mean?",
+     "options": [
+      "I will play tennis.",
+      "I want to play tennis.",
+      "I can play tennis."
+     ],
+     "answer": 1,
+     "explain": "*wollen* = to want. *Ich will* is a false friend: it never means *I will*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Ich kann kochen gut.",
+      "Ich kann gut kochen.",
+      "Ich kann gut zu kochen."
+     ],
+     "answer": 1,
+     "explain": "The infinitive goes to the end, and modal verbs never take *zu*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Du ___ schön singen!",
+     "options": [
+      "kann",
+      "kannst",
+      "könnt"
+     ],
+     "answer": 1,
+     "explain": "*du* → *kannst* (with *-st*, like other verbs)."
+    },
+    {
+     "type": "order",
+     "words": [
+      "?",
+      "Kannst",
+      "du",
+      "spielen",
+      "Klavier"
+     ],
+     "answers": [
+      "Kannst du Klavier spielen?"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "will",
+      "spielen",
+      ".",
+      "Ich",
+      "Sonntag",
+      "Fußball",
+      "am"
+     ],
+     "answers": [
+      "Ich will am Sonntag Fußball spielen.",
+      "Am Sonntag will ich Fußball spielen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Add 'können': Ich spiele Gitarre.",
+     "answers": [
+      "Ich kann Gitarre spielen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Add 'wollen': Paul fährt am Wochenende Rad.",
+     "answers": [
+      "Paul will am Wochenende Rad fahren.",
+      "Am Wochenende will Paul Rad fahren."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make a question with 'können': Du tanzt Salsa.",
+     "answers": [
+      "Kannst du Salsa tanzen?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Can you swim? (informal)",
+     "answers": [
+      "Kannst du schwimmen?",
+      "Könnt ihr schwimmen?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She can't come today.",
+     "answers": [
+      "Sie kann heute nicht kommen.",
+      "Heute kann sie nicht kommen.",
+      "Sie kann heute nicht mitkommen.",
+      "Heute kann sie nicht mitkommen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich kann heute nicht kommen, ___ ich habe keine Zeit.",
+     "answers": [
+      "denn"
+     ],
+     "en": "I can't come today because I have no time."
+    },
+    {
+     "type": "choice",
+     "prompt": "Zuerst gehen wir ins Kino, dann ___.",
+     "options": [
+      "essen wir",
+      "wir essen",
+      "essen"
+     ],
+     "answer": 0,
+     "explain": "*dann* takes position 1 of its clause, so the verb comes next: *dann* **essen wir**."
+    },
+    {
+     "type": "order",
+     "words": [
+      "arbeite",
+      "Ich",
+      "denn",
+      "nicht",
+      "kann",
+      "kommen",
+      ",",
+      "ich",
+      "."
+     ],
+     "answers": [
+      "Ich kann nicht kommen, denn ich arbeite.",
+      "Ich kann kommen, denn ich arbeite nicht."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The film is good, but the cinema is expensive.",
+     "answers": [
+      "Der Film ist gut, aber das Kino ist teuer."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gern-lieber-am-liebsten",
+   "title": "gern, lieber, am liebsten",
+   "explain": "English says *I like swimming*. German has no simple verb for *to like doing*; instead you take the activity verb and add the adverb **gern**:\n\n- *Ich schwimme **gern**.* — I like swimming.\n- *Spielst du **gern** Fußball?* — Do you like playing football?\n- *Ich tanze **nicht gern**.* — I don't like dancing.\n\nTo compare, **gern** has its own (irregular) forms:\n\n| | | English |\n|---|---|---|\n| gern | Ich lese **gern**. | I like reading. |\n| lieber | Ich male **lieber**. | I prefer painting. |\n| am liebsten | Ich singe **am liebsten**. | I like singing best (of all). |\n\n**Where does it go?** Directly after the conjugated verb and its subject pronoun, before the object or the rest: *Ich spiele **gern** Tennis. Wir fahren **lieber** Rad.* If the sentence has a modal verb, *gern* comes in the middle field too: *Ich möchte **lieber** schwimmen.*\n\n**am liebsten** often goes to position 1 for emphasis. Then the verb stays in position 2 and the subject moves behind it:\n\n- ***Am liebsten** spiele ich Tennis.* — Most of all I like playing tennis.\n- *Was machst du **am liebsten**?* — What do you like doing most?\n\nIt works with things you eat or drink, too: *Ich trinke gern Tee, aber **lieber** Kaffee.*\n\n**How to build it:** 1) say the sentence about the activity (*Ich fahre Rad*), 2) put *gern / lieber / am liebsten* right after the verb (and pronoun): *Ich fahre lieber Rad*.\n\n**Pitfalls:**\n- *Ich mag schwimmen* is heard in casual speech, but *Ich schwimme gern* is the normal way to say it, and the one to learn.\n- There is no ~~gerner~~ or ~~am gernsten~~: the forms are **gern – lieber – am liebsten**.\n- Don't put *gern* before the verb: ~~Ich gern spiele~~ → *Ich spiele gern*.\n\n### Ich würde gern …: what you'd like to do\n\nTo say politely what you **would like to do**, use ***würde gern*** with an infinitive at the end. Learn it as a phrase for now; the full explanation comes at A2.\n\n| ich würde | du würdest | er / sie / es würde | wir würden | ihr würdet | sie / Sie würden |\n|---|---|---|---|---|---|\n\n- Ich **würde gern** ins Kino **gehen**. — I'd like to go to the cinema.\n- **Würdest** du **gern** Tennis **spielen**? — Would you like to play tennis?\n- Wir **würden gern kommen**, aber wir haben keine Zeit. — We'd like to come, but we have no time.\n\nFor **things**, you already have *Ich möchte* and *Ich hätte gern* (*Ich hätte gern einen Kaffee*).",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich tanze ___. (I like dancing.)",
+     "answers": [
+      "gern",
+      "gerne"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Tennis ist okay, aber ich spiele ___ Fußball. (I prefer …)",
+     "answers": [
+      "lieber"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich lese gern, ich male lieber, aber ___ singe ich. (most of all)",
+     "answers": [
+      "am liebsten",
+      "Am liebsten"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich schwimme nicht ___. Ich jogge lieber.",
+     "answers": [
+      "gern",
+      "gerne"
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "How do you say 'I like swimming'?",
+     "options": [
+      "Ich schwimme gern.",
+      "Ich gern schwimme.",
+      "Ich mag schwimmen gern."
+     ],
+     "answer": 0,
+     "explain": "German uses verb + *gern*, and *gern* comes after the verb."
+    },
+    {
+     "type": "choice",
+     "prompt": "Tee oder Kaffee? – Ich trinke ___ Tee.",
+     "options": [
+      "gerner",
+      "lieber",
+      "am liebsten"
+     ],
+     "answer": 1,
+     "explain": "Choosing between two things: *lieber*. *gerner* doesn't exist."
+    },
+    {
+     "type": "choice",
+     "prompt": "Was machst du in der Freizeit ___? – Ich reise!",
+     "options": [
+      "am liebsten",
+      "am gernsten",
+      "gerner"
+     ],
+     "answer": 0,
+     "explain": "The superlative of *gern* is *am liebsten*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which word order is correct?",
+     "options": [
+      "Am liebsten ich spiele Tennis.",
+      "Am liebsten spiele ich Tennis.",
+      "Am liebsten spiele Tennis ich."
+     ],
+     "answer": 1,
+     "explain": "*Am liebsten* is in position 1, so the verb comes second and the subject follows it."
+    },
+    {
+     "type": "order",
+     "words": [
+      "höre",
+      "Musik",
+      ".",
+      "gern",
+      "Ich"
+     ],
+     "answers": [
+      "Ich höre gern Musik."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Am",
+      "Tennis",
+      "spiele",
+      "ich",
+      ".",
+      "liebsten"
+     ],
+     "answers": [
+      "Am liebsten spiele ich Tennis.",
+      "Ich spiele am liebsten Tennis."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "du",
+      "Spielst",
+      "Tennis",
+      "?",
+      "Fußball",
+      "oder",
+      "lieber"
+     ],
+     "answers": [
+      "Spielst du lieber Fußball oder Tennis?",
+      "Spielst du lieber Tennis oder Fußball?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Say you prefer cycling: Ich wandere gern. (Rad fahren)",
+     "answers": [
+      "Ich fahre lieber Rad."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Start with 'Am liebsten': Ich lese am liebsten Bücher.",
+     "answers": [
+      "Am liebsten lese ich Bücher."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it negative: Ich tanze gern.",
+     "answers": [
+      "Ich tanze nicht gern.",
+      "Ich tanze nicht gerne."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I like playing football.",
+     "answers": [
+      "Ich spiele gern Fußball.",
+      "Ich spiele gerne Fußball."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "What do you like doing most? (informal)",
+     "answers": [
+      "Was machst du am liebsten?",
+      "Was macht ihr am liebsten?"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich ___ gern ins Kino gehen.",
+     "answers": [
+      "würde"
+     ],
+     "en": "I'd like to go to the cinema."
+    },
+    {
+     "type": "order",
+     "words": [
+      "gern",
+      "Ich",
+      "tanzen",
+      "würde",
+      "."
+     ],
+     "answers": [
+      "Ich würde gern tanzen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We'd like to go hiking on Saturday.",
+     "answers": [
+      "Wir würden am Samstag gern wandern.",
+      "Am Samstag würden wir gern wandern.",
+      "Wir würden gern am Samstag wandern.",
+      "Wir möchten am Samstag wandern.",
+      "Am Samstag möchten wir wandern.",
+      "Wir würden am Samstag gerne wandern.",
+      "Am Samstag würden wir gerne wandern.",
+      "Wir würden gerne am Samstag wandern.",
+      "Wir würden am Samstag gern wandern gehen.",
+      "Am Samstag würden wir gern wandern gehen.",
+      "Wir möchten am Samstag gern wandern.",
+      "Am Samstag möchten wir gern wandern."
+     ]
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Wollen wir zusammen schwimmen gehen?",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Mia",
+    "de": "Hallo Leon, hier ist Mia. Hast du am Samstag Zeit?",
+    "en": "Hi Leon, it's Mia. Are you free on Saturday?"
+   },
+   {
+    "who": "Leon",
+    "de": "Hallo Mia! Am Samstag? Ja, ich habe Zeit. Was willst du machen?",
+    "en": "Hi Mia! On Saturday? Yes, I'm free. What do you want to do?"
+   },
+   {
+    "who": "Mia",
+    "de": "Wollen wir zusammen schwimmen gehen?",
+    "en": "Shall we go swimming together?"
+   },
+   {
+    "who": "Leon",
+    "de": "Hm, ich schwimme nicht so gern. Ich fahre lieber Rad.",
+    "en": "Hm, I don't really like swimming. I prefer cycling."
+   },
+   {
+    "who": "Mia",
+    "de": "Rad fahren? Leider ist mein Fahrrad kaputt.",
+    "en": "Cycling? Unfortunately my bike is broken."
+   },
+   {
+    "who": "Leon",
+    "de": "Schade! Kannst du gut tanzen?",
+    "en": "What a pity! Can you dance well?"
+   },
+   {
+    "who": "Mia",
+    "de": "Tanzen? Ja, ich tanze sehr gern! Warum?",
+    "en": "Dancing? Yes, I love dancing! Why?"
+   },
+   {
+    "who": "Leon",
+    "de": "Am Samstag gibt es ein Konzert im Park. Dort kann man tanzen.",
+    "en": "On Saturday there's a concert in the park. You can dance there."
+   },
+   {
+    "who": "Mia",
+    "de": "Toll! Wann beginnt das Konzert?",
+    "en": "Great! When does the concert start?"
+   },
+   {
+    "who": "Leon",
+    "de": "Um acht Uhr. Paul und Sara kommen auch mit.",
+    "en": "At eight o'clock. Paul and Sara are coming along too."
+   },
+   {
+    "who": "Mia",
+    "de": "Super! Kann meine Schwester auch mitkommen?",
+    "en": "Super! Can my sister come along too?"
+   },
+   {
+    "who": "Leon",
+    "de": "Na klar! Sie kann gern mitkommen.",
+    "en": "Of course! She's welcome to come."
+   },
+   {
+    "who": "Mia",
+    "de": "Danke! Dann bis Samstag!",
+    "en": "Thanks! See you on Saturday, then!"
+   },
+   {
+    "who": "Leon",
+    "de": "Bis Samstag, Mia! Tschüss!",
+    "en": "See you Saturday, Mia! Bye!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was will Mia zuerst machen?",
+    "options": [
+     "schwimmen gehen",
+     "Rad fahren",
+     "tanzen"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was macht Leon lieber?",
+    "options": [
+     "schwimmen",
+     "Rad fahren",
+     "kochen"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum kann Mia nicht Rad fahren?",
+    "options": [
+     "Sie hat keine Zeit.",
+     "Ihr Fahrrad ist kaputt.",
+     "Sie fährt nicht gern Rad."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wo ist das Konzert?",
+    "options": [
+     "im Kino",
+     "im Park",
+     "im Museum"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Das Konzert beginnt um ___ Uhr.",
+    "answers": [
+     "acht",
+     "8"
+    ]
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "r: the German r",
+  "explain": "German has **two kinds of r**, and which one you use depends on where it is in the word.\n\n**1. The consonant r** — at the beginning of a word or syllable, after a consonant, and between vowels: ***R**ad, **r**ot, F**r**eizeit, G**r**uppe, hö**r**en, Gita**rr**e*. Standard German makes it at the **back of the mouth**: the back of the tongue comes close to the uvula (the little thing hanging at the back of your throat), and you let the air rub softly there. It is like a gentle gargle, or like the *ch* in *ach* with your voice switched on. (In Bavaria, Austria and Switzerland you'll also hear a rolled tongue-tip r; that's fine too.)\n\n**2. The vowel r** — after a vowel at the end of a syllable, and in the ending **-er**: *de**r**, Uh**r**, Spo**r**t, Konze**r**t, lieb**er**, Wass**er***. Here the r almost disappears and becomes a short, dark **\"uh\"** sound [ɐ]: *der* ≈ \"dair-uh\" said quickly, *lieber* ≈ \"lee-buh\".\n\n**The English-speaker trap:** the English r (tongue curled up, lips rounded, as in *red*) sounds very foreign in German. Keep the tip of your tongue **down** behind your lower front teeth for every German r. And don't pronounce the final *-er* as an English \"er\" with a curled tongue: *Lehrer* ends in a soft \"-uh\", not \"-rr\".\n\n**Practise:** say *ach* with a rough throat, then add voice: that is your r. Try *Rad – Rat – rot – Rom*, then words with both r's: *Lehrer*, *Fahrer*.",
+  "items": [
+   {
+    "de": "Rad",
+    "en": "bike"
+   },
+   {
+    "de": "rot",
+    "en": "red"
+   },
+   {
+    "de": "Freizeit",
+    "en": "free time"
+   },
+   {
+    "de": "Gitarre",
+    "en": "guitar"
+   },
+   {
+    "de": "hören",
+    "en": "to hear, to listen"
+   },
+   {
+    "de": "Fahrrad",
+    "en": "bicycle"
+   },
+   {
+    "de": "der",
+    "en": "the (masculine)"
+   },
+   {
+    "de": "Uhr",
+    "en": "clock; o'clock"
+   },
+   {
+    "de": "Sport",
+    "en": "sport"
+   },
+   {
+    "de": "lieber",
+    "en": "rather"
+   },
+   {
+    "de": "Konzert",
+    "en": "concert"
+   },
+   {
+    "de": "Radfahren ist super.",
+    "en": "Cycling is great."
+   },
+   {
+    "de": "Am liebsten höre ich Musik.",
+    "en": "Most of all I like listening to music."
+   },
+   {
+    "de": "Robert spielt gern Gitarre.",
+    "en": "Robert likes playing the guitar."
+   }
+  ]
+ },
+ "speak": {
+  "title": "Was machst du gern?",
+  "setting_en": "You chat with Sophie, a new neighbour, on the stairs. You talk about hobbies and try to find something to do together at the weekend.",
+  "role": "Sophie, 28, a cheerful new neighbour. Uses 'du'. Loves hiking and cooking, doesn't like football. Speaks in short, simple A1 sentences with können, wollen, gern and lieber, and suggests activities with 'Wollen wir …?'.",
+  "goals": [
+   "Say what you like doing (gern)",
+   "Say what you prefer doing (lieber)",
+   "Say what you like doing most (am liebsten)",
+   "Say what you can or can't do well (Ich kann …)",
+   "Suggest an activity (Wollen wir …?)",
+   "Ask if Sophie has time on a day (Hast du am … Zeit?)",
+   "Accept or politely turn down a suggestion (Gute Idee / Leider …)"
+  ],
+  "opener": "Hallo! Ich bin Sophie, ich wohne jetzt hier. Sag mal, was machst du gern in der Freizeit?",
+  "useful": [
+   "Ich … gern …",
+   "Ich … lieber …",
+   "Am liebsten … ich …",
+   "Ich kann gut … / Ich kann nicht so gut …",
+   "Wollen wir am Samstag … ?",
+   "Hast du am … Zeit?",
+   "Gute Idee! / Na klar!",
+   "Leider kann ich am … nicht.",
+   "Leider kann ich nicht, denn ich habe keine Zeit."
+  ],
+  "lines": [
+   {
+    "de": "Ich spiele gern Tennis.",
+    "en": "I like playing tennis.",
+    "frame": "Ich … gern …"
+   },
+   {
+    "de": "Ich fahre lieber Rad.",
+    "en": "I prefer cycling."
+   },
+   {
+    "de": "Am liebsten höre ich Musik.",
+    "en": "Most of all I like listening to music.",
+    "frame": "Am liebsten … ich …"
+   },
+   {
+    "de": "Ich kann gut schwimmen.",
+    "en": "I can swim well.",
+    "frame": "Ich kann gut …"
+   },
+   {
+    "de": "Wollen wir am Samstag zusammen kochen?",
+    "en": "Shall we cook together on Saturday?",
+    "frame": "Wollen wir am Samstag …?"
+   },
+   {
+    "de": "Hast du am Sonntag Zeit?",
+    "en": "Are you free on Sunday?"
+   },
+   {
+    "de": "Na klar, gute Idee!",
+    "en": "Sure, good idea!"
+   },
+   {
+    "de": "Leider kann ich am Samstag nicht.",
+    "en": "Sorry, I can't on Saturday."
+   },
+   {
+    "de": "Leider kann ich nicht, denn ich habe keine Zeit.",
+    "en": "Sorry, I can't, because I don't have time."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Your friend Jan invites you to the cinema on Saturday. Write him a message: thank him, say that you can't come on Saturday and why, and suggest another day and another activity.",
+  "task_de": "Ihr Freund Jan möchte am Samstag ins Kino gehen. Aber Sie haben keine Zeit. Schreiben Sie Jan eine Nachricht: Danke! Warum können Sie nicht? Was wollen Sie wann zusammen machen?",
+  "points": [
+   "Danke für die Einladung",
+   "Samstag: Sie können nicht – warum?",
+   "anderer Tag?",
+   "andere Aktivität?"
+  ],
+  "min_words": 30
+ },
+ "real": [
+  {
+   "title": "Was macht dir Spaß?",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/was-macht-dir-spaß/l-37630630",
+   "minutes": 15,
+   "task": "Watch and note the leisure activities and how people say what they enjoy; do the lesson's exercises."
+  },
+  {
+   "title": "Wann spielen wir?",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/wann-spielen-wir/l-37468614",
+   "minutes": 15,
+   "task": "Watch how they make arrangements and listen for können with the infinitive at the end; do the exercises on können, then write 3 sentences with können and wollen about your free time."
+  },
+  {
+   "title": "How Germans Spend Their Free Time | Easy German 517",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=nuGpXkhxx6o",
+   "minutes": 15,
+   "task": "Real street interviews, so use English subtitles if you need them; note 3 hobbies with gern, lieber or am liebsten, then say your own ranking aloud (Ich lese gern, ich koche lieber …)."
+  }
+ ]
+}

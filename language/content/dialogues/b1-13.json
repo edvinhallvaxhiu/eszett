@@ -1,0 +1,58 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b1-13",
+ "title": "Mein Kulturtipp",
+ "setting_en": "In your German course everyone presents a film, book, series or album they love. It's your turn: give a short presentation (about 3 minutes), then answer questions from a fellow course participant. It's practice for Teil 2 and 3 of the Goethe B1 oral exam, where you get a set topic and five slides (see b1-14).",
+ "role": "Sophie, 29, a fellow course participant from Lyon, curious and talkative, with quite different taste (she prefers comedies and pop music). After the learner's presentation she asks two or three follow-up questions ('Für wen ist der Film eher nichts?', 'Wie endet das Buch – ohne zu viel zu verraten?') and gives her own opinion. Speaks natural B1 German in medium-length sentences; if the learner doesn't start presenting, she prompts: 'Erzähl doch mal: Worum geht es?'",
+ "opener": "So, jetzt bist du dran! Ich bin schon gespannt. Was hast du uns mitgebracht – einen Film, ein Buch oder Musik?",
+ "beats": [
+  {
+   "partner": "Asks what the learner has brought: a film, a book or music.",
+   "task": "Say you brought a book and who wrote it.",
+   "guide": "I've brought a book! Today I'd like to present the novel … by … to you.",
+   "model": "Ich habe ein Buch mitgebracht! Ich möchte euch heute den Roman … von … vorstellen."
+  },
+  {
+   "partner": "Is curious and asks what the book is about.",
+   "task": "Say what the book is about.",
+   "guide": "It's about an old musician who goes back to his home town after many years.",
+   "model": "Es geht um einen alten Musiker, der nach vielen Jahren in seine Heimatstadt zurückkehrt."
+  },
+  {
+   "partner": "Asks what they liked most about it.",
+   "task": "Say what you liked most, and give a reason.",
+   "guide": "What I liked best was the language, because the author describes everything simply but very movingly.",
+   "model": "Besonders gut gefallen hat mir die Sprache, weil der Autor alles einfach, aber sehr bewegend beschreibt."
+  },
+  {
+   "partner": "Asks if there was anything they didn't like so much.",
+   "task": "Say what you liked less, then add a positive with trotzdem.",
+   "guide": "What I didn't like so much was that the ending is a bit cheesy. Still, the book impressed me.",
+   "model": "Nicht so gut fand ich, dass das Ende etwas kitschig ist. Trotzdem hat mich das Buch beeindruckt."
+  },
+  {
+   "partner": "Asks whether the book is easy to read or gets boring.",
+   "task": "Answer with a je … desto sentence.",
+   "guide": "Not much happens at the beginning, but the more you read, the more exciting it gets.",
+   "model": "Am Anfang passiert nicht so viel, aber je mehr man liest, desto spannender wird es."
+  },
+  {
+   "partner": "Says she rarely reads novels and asks if there's a film of it.",
+   "task": "Say it was made into a film, but the book is better.",
+   "guide": "Yes, the book was made into a film last year, but in my opinion the film isn't as good as the book.",
+   "model": "Ja, das Buch wurde letztes Jahr verfilmt, aber meiner Meinung nach ist die Verfilmung nicht so gut wie das Buch."
+  },
+  {
+   "partner": "Asks who the learner would recommend it to, and who it's not really for.",
+   "task": "Say who you'd recommend it to, and who not.",
+   "guide": "I can recommend it to anyone who likes quiet stories. For someone who only loves comedies, it's probably not their thing.",
+   "model": "Ich kann es jedem empfehlen, der ruhige Geschichten mag. Für jemanden, der nur Komödien liebt, ist es eher nichts."
+  },
+  {
+   "partner": "Laughs and says that's her: she prefers comedies and pop music.",
+   "task": "React to her taste and ask her for a recommendation.",
+   "guide": "Well, tastes differ. And you? Is there a comedy you could recommend to me?",
+   "model": "Na ja, Geschmäcker sind verschieden. Und du? Gibt es eine Komödie, die du mir empfehlen könntest?"
+  }
+ ]
+}

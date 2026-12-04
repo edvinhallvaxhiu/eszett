@@ -1,0 +1,1085 @@
+{
+ "id": "a2-08",
+ "level": "A2",
+ "title": "Medien und Kommunikation",
+ "title_en": "Media and communication",
+ "can_do": [
+  "Talk about how you use your phone, the internet and other media",
+  "Make polite requests with könnten, würden and hätten",
+  "Ask for information politely with indirect questions",
+  "Say what you don't know with ob and W-words",
+  "Give a simple opinion about the advantages and disadvantages of media"
+ ],
+ "words": [
+  {
+   "de": "das Smartphone",
+   "en": "smartphone",
+   "pos": "noun",
+   "ex": "Mein Smartphone ist schon fünf Jahre alt.",
+   "ex_en": "My smartphone is already five years old.",
+   "plural": "die Smartphones"
+  },
+  {
+   "de": "der Akku",
+   "en": "(rechargeable) battery",
+   "pos": "noun",
+   "ex": "Mein Akku ist fast leer.",
+   "ex_en": "My battery is almost dead.",
+   "plural": "die Akkus"
+  },
+  {
+   "de": "das Ladekabel",
+   "en": "charging cable, charger",
+   "pos": "noun",
+   "ex": "Hast du ein Ladekabel für mich?",
+   "ex_en": "Have you got a charger for me?",
+   "plural": "die Ladekabel"
+  },
+  {
+   "de": "die Nachricht",
+   "en": "message; (pl.) the news",
+   "pos": "noun",
+   "ex": "Ich schicke dir gleich eine Nachricht.",
+   "ex_en": "I'll send you a message in a minute.",
+   "plural": "die Nachrichten"
+  },
+  {
+   "de": "die Sprachnachricht",
+   "en": "voice message",
+   "pos": "noun",
+   "ex": "Meine Oma schickt mir jeden Tag eine Sprachnachricht.",
+   "ex_en": "My grandma sends me a voice message every day.",
+   "plural": "die Sprachnachrichten"
+  },
+  {
+   "de": "die App",
+   "en": "app",
+   "pos": "noun",
+   "ex": "Mit dieser App kann man Bahntickets kaufen.",
+   "ex_en": "You can buy train tickets with this app.",
+   "plural": "die Apps"
+  },
+  {
+   "de": "das Internet",
+   "en": "internet",
+   "pos": "noun",
+   "ex": "Ich suche die Informationen im Internet.",
+   "ex_en": "I'm looking for the information on the internet.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das WLAN",
+   "en": "Wi-Fi",
+   "pos": "noun",
+   "ex": "Gibt es hier kostenloses WLAN?",
+   "ex_en": "Is there free Wi-Fi here?",
+   "plural": "die WLANs"
+  },
+  {
+   "de": "das Passwort",
+   "en": "password",
+   "pos": "noun",
+   "ex": "Ich habe mein Passwort vergessen.",
+   "ex_en": "I've forgotten my password.",
+   "plural": "die Passwörter"
+  },
+  {
+   "de": "der Bildschirm",
+   "en": "screen",
+   "pos": "noun",
+   "ex": "Der Bildschirm von meinem Handy ist kaputt.",
+   "ex_en": "The screen of my phone is broken.",
+   "plural": "die Bildschirme"
+  },
+  {
+   "de": "der Laptop",
+   "en": "laptop",
+   "pos": "noun",
+   "ex": "Ich arbeite heute mit dem Laptop im Café.",
+   "ex_en": "I'm working on my laptop in the café today.",
+   "plural": "die Laptops"
+  },
+  {
+   "de": "die Zeitung",
+   "en": "newspaper",
+   "pos": "noun",
+   "ex": "Mein Vater liest jeden Morgen die Zeitung.",
+   "ex_en": "My father reads the newspaper every morning.",
+   "plural": "die Zeitungen"
+  },
+  {
+   "de": "die Zeitschrift",
+   "en": "magazine",
+   "pos": "noun",
+   "ex": "Im Wartezimmer liegen viele Zeitschriften.",
+   "ex_en": "There are lots of magazines in the waiting room.",
+   "plural": "die Zeitschriften"
+  },
+  {
+   "de": "die Sendung",
+   "en": "programme, show (TV/radio)",
+   "pos": "noun",
+   "ex": "Diese Sendung sehe ich jeden Sonntag.",
+   "ex_en": "I watch this programme every Sunday.",
+   "plural": "die Sendungen"
+  },
+  {
+   "de": "die Werbung",
+   "en": "advertising, adverts",
+   "pos": "noun",
+   "ex": "Im Fernsehen gibt es zu viel Werbung.",
+   "ex_en": "There's too much advertising on TV.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Meinung",
+   "en": "opinion",
+   "pos": "noun",
+   "ex": "Was ist deine Meinung dazu?",
+   "ex_en": "What's your opinion on that?",
+   "plural": "die Meinungen"
+  },
+  {
+   "de": "der Vorteil",
+   "en": "advantage",
+   "pos": "noun",
+   "ex": "Ein Vorteil von E-Mails: Sie sind schnell.",
+   "ex_en": "One advantage of e-mails: they're fast.",
+   "plural": "die Vorteile"
+  },
+  {
+   "de": "der Nachteil",
+   "en": "disadvantage",
+   "pos": "noun",
+   "ex": "Der Nachteil ist, dass man ständig erreichbar ist.",
+   "ex_en": "The disadvantage is that you're always reachable.",
+   "plural": "die Nachteile"
+  },
+  {
+   "de": "die Information",
+   "en": "(piece of) information",
+   "pos": "noun",
+   "ex": "Weitere Informationen finden Sie auf unserer Website.",
+   "ex_en": "You can find further information on our website.",
+   "plural": "die Informationen"
+  },
+  {
+   "de": "der Anruf",
+   "en": "(phone) call",
+   "pos": "noun",
+   "ex": "Danke für Ihren Anruf!",
+   "ex_en": "Thank you for your call!",
+   "plural": "die Anrufe"
+  },
+  {
+   "de": "die Mailbox",
+   "en": "voicemail",
+   "pos": "noun",
+   "ex": "Ich habe dir auf die Mailbox gesprochen.",
+   "ex_en": "I left you a voicemail.",
+   "plural": "die Mailboxen"
+  },
+  {
+   "de": "die Medien (Pl.)",
+   "en": "the media",
+   "pos": "noun",
+   "ex": "Die Medien berichten jeden Tag über das Wetter.",
+   "ex_en": "The media report on the weather every day.",
+   "plural": "–"
+  },
+  {
+   "de": "der Kontakt",
+   "en": "contact",
+   "pos": "noun",
+   "ex": "Über das Internet bleibe ich mit meinen Freunden in Kontakt.",
+   "ex_en": "I stay in contact with my friends via the internet.",
+   "plural": "die Kontakte"
+  },
+  {
+   "de": "das Gerät",
+   "en": "device, appliance",
+   "pos": "noun",
+   "ex": "Wie viele Geräte hast du zu Hause?",
+   "ex_en": "How many devices do you have at home?",
+   "plural": "die Geräte"
+  },
+  {
+   "de": "der Empfang",
+   "en": "(phone) reception, signal",
+   "pos": "noun",
+   "ex": "Im Keller habe ich keinen Empfang.",
+   "ex_en": "I've got no signal in the basement.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Datei",
+   "en": "(computer) file",
+   "pos": "noun",
+   "ex": "Ich kann die Datei nicht öffnen.",
+   "ex_en": "I can't open the file.",
+   "plural": "die Dateien"
+  },
+  {
+   "de": "der Anhang",
+   "en": "attachment",
+   "pos": "noun",
+   "ex": "Die Fotos sind im Anhang.",
+   "ex_en": "The photos are in the attachment.",
+   "plural": "die Anhänge"
+  },
+  {
+   "de": "ausdrucken",
+   "en": "to print (out); separable",
+   "pos": "verb",
+   "ex": "Könnten Sie mir das bitte ausdrucken?",
+   "ex_en": "Could you print that out for me, please?",
+   "forms": "druckt aus, druckte aus, hat ausgedruckt"
+  },
+  {
+   "de": "schicken",
+   "en": "to send",
+   "pos": "verb",
+   "ex": "Kannst du mir die Adresse schicken?",
+   "ex_en": "Can you send me the address?",
+   "forms": "schickt, schickte, hat geschickt"
+  },
+  {
+   "de": "herunterladen",
+   "en": "to download; separable",
+   "pos": "verb",
+   "ex": "Ich lade die App gleich herunter.",
+   "ex_en": "I'll download the app right away.",
+   "forms": "lädt herunter, lud herunter, hat heruntergeladen"
+  },
+  {
+   "de": "speichern",
+   "en": "to save (data)",
+   "pos": "verb",
+   "ex": "Hast du die Datei gespeichert?",
+   "ex_en": "Did you save the file?",
+   "forms": "speichert, speicherte, hat gespeichert"
+  },
+  {
+   "de": "löschen",
+   "en": "to delete",
+   "pos": "verb",
+   "ex": "Ich habe die alten Fotos gelöscht.",
+   "ex_en": "I've deleted the old photos.",
+   "forms": "löscht, löschte, hat gelöscht"
+  },
+  {
+   "de": "aufladen",
+   "en": "to charge (a battery); separable",
+   "pos": "verb",
+   "ex": "Ich muss mein Handy aufladen.",
+   "ex_en": "I need to charge my phone.",
+   "forms": "lädt auf, lud auf, hat aufgeladen"
+  },
+  {
+   "de": "surfen",
+   "en": "to surf (the internet)",
+   "pos": "verb",
+   "ex": "Abends surfe ich oft im Internet.",
+   "ex_en": "In the evenings I often surf the internet.",
+   "forms": "surft, surfte, hat gesurft"
+  },
+  {
+   "de": "posten",
+   "en": "to post (online)",
+   "pos": "verb",
+   "ex": "Sie postet jeden Tag Fotos von ihrem Essen.",
+   "ex_en": "She posts photos of her food every day.",
+   "forms": "postet, postete, hat gepostet"
+  },
+  {
+   "de": "chatten",
+   "en": "to chat (online)",
+   "pos": "verb",
+   "ex": "Wir chatten fast jeden Abend.",
+   "ex_en": "We chat almost every evening.",
+   "forms": "chattet, chattete, hat gechattet"
+  },
+  {
+   "de": "erreichen",
+   "en": "to reach, get hold of",
+   "pos": "verb",
+   "ex": "Ich kann dich nie erreichen!",
+   "ex_en": "I can never get hold of you!",
+   "forms": "erreicht, erreichte, hat erreicht"
+  },
+  {
+   "de": "ausschalten",
+   "en": "to switch off; separable",
+   "pos": "verb",
+   "ex": "Bitte schalten Sie Ihr Handy aus.",
+   "ex_en": "Please switch off your phone.",
+   "forms": "schaltet aus, schaltete aus, hat ausgeschaltet"
+  },
+  {
+   "de": "benutzen",
+   "en": "to use",
+   "pos": "verb",
+   "ex": "Darf ich dein Handy kurz benutzen?",
+   "ex_en": "May I use your phone for a moment?",
+   "forms": "benutzt, benutzte, hat benutzt"
+  },
+  {
+   "de": "sich informieren über + Akk.",
+   "en": "to find out about, inform oneself about",
+   "pos": "verb",
+   "ex": "Ich informiere mich im Internet über den Kurs.",
+   "ex_en": "I'm finding out about the course online.",
+   "forms": "informiert sich, informierte sich, hat sich informiert"
+  },
+  {
+   "de": "meinen",
+   "en": "to think, mean, be of the opinion",
+   "pos": "verb",
+   "ex": "Was meinst du: Ist das eine gute App?",
+   "ex_en": "What do you think: is this a good app?",
+   "forms": "meint, meinte, hat gemeint"
+  },
+  {
+   "de": "funktionieren",
+   "en": "to work, function",
+   "pos": "verb",
+   "ex": "Das WLAN funktioniert heute nicht.",
+   "ex_en": "The Wi-Fi isn't working today.",
+   "forms": "funktioniert, funktionierte, hat funktioniert"
+  },
+  {
+   "de": "erklären",
+   "en": "to explain",
+   "pos": "verb",
+   "ex": "Kannst du mir erklären, wie das geht?",
+   "ex_en": "Can you explain to me how that works?",
+   "forms": "erklärt, erklärte, hat erklärt"
+  },
+  {
+   "de": "Könnten Sie …?",
+   "en": "Could you …? (polite request)",
+   "pos": "phrase",
+   "ex": "Könnten Sie mir bitte helfen?",
+   "ex_en": "Could you help me, please?"
+  },
+  {
+   "de": "Würden Sie …?",
+   "en": "Would you …? (polite request)",
+   "pos": "phrase",
+   "ex": "Würden Sie bitte etwas langsamer sprechen?",
+   "ex_en": "Would you speak a bit more slowly, please?"
+  },
+  {
+   "de": "Hätten Sie …?",
+   "en": "Would you have …? / Do you have …? (polite)",
+   "pos": "phrase",
+   "ex": "Hätten Sie kurz Zeit?",
+   "ex_en": "Would you have a moment?"
+  },
+  {
+   "de": "Ich hätte gern …",
+   "en": "I'd like … (+ noun)",
+   "pos": "phrase",
+   "ex": "Ich hätte gern ein neues Ladekabel.",
+   "ex_en": "I'd like a new charger."
+  },
+  {
+   "de": "Ich weiß nicht, ob …",
+   "en": "I don't know if/whether …",
+   "pos": "phrase",
+   "ex": "Ich weiß nicht, ob er heute online ist.",
+   "ex_en": "I don't know if he's online today."
+  },
+  {
+   "de": "Können Sie mir sagen, …?",
+   "en": "Can you tell me …?",
+   "pos": "phrase",
+   "ex": "Können Sie mir sagen, wann der Laden aufmacht?",
+   "ex_en": "Can you tell me when the shop opens?"
+  },
+  {
+   "de": "in den sozialen Medien",
+   "en": "on social media",
+   "pos": "phrase",
+   "ex": "Sie ist in den sozialen Medien sehr aktiv.",
+   "ex_en": "She's very active on social media."
+  },
+  {
+   "de": "ob",
+   "en": "whether, if (in indirect questions)",
+   "pos": "conj",
+   "ex": "Weißt du, ob das Café WLAN hat?",
+   "ex_en": "Do you know if the café has Wi-Fi?"
+  },
+  {
+   "de": "online",
+   "en": "online",
+   "pos": "adv",
+   "ex": "Bist du gerade online?",
+   "ex_en": "Are you online right now?"
+  },
+  {
+   "de": "leer",
+   "en": "empty; dead (battery)",
+   "pos": "adj",
+   "ex": "Mein Akku ist leer.",
+   "ex_en": "My battery is dead."
+  },
+  {
+   "de": "das Ladegerät",
+   "en": "charger",
+   "pos": "noun",
+   "ex": "Könntest du mir dein Ladegerät leihen?",
+   "ex_en": "Could you lend me your charger?",
+   "plural": "die Ladegeräte"
+  },
+  {
+   "de": "abhängig von + Dat.",
+   "en": "dependent on, addicted to",
+   "pos": "adj",
+   "ex": "Viele Jugendliche sind von ihrem Handy abhängig.",
+   "ex_en": "Many young people are addicted to their phones."
+  },
+  {
+   "de": "unterwegs",
+   "en": "on the way, out and about",
+   "pos": "adv",
+   "ex": "Unterwegs höre ich gern Podcasts.",
+   "ex_en": "When I'm out and about I like listening to podcasts."
+  },
+  {
+   "de": "ständig",
+   "en": "constantly, all the time",
+   "pos": "adv",
+   "ex": "Er schaut ständig auf sein Handy.",
+   "ex_en": "He's constantly looking at his phone."
+  },
+  {
+   "de": "bitten um + Akk.",
+   "en": "to ask for",
+   "pos": "verb",
+   "forms": "bittet, bat, hat gebeten",
+   "ex": "Ich möchte dich um Hilfe bitten.",
+   "ex_en": "I'd like to ask you for help."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "konjunktiv2-hoefliche-bitten",
+   "title": "Konjunktiv II: höfliche Bitten (würde, könnte, hätte)",
+   "explain": "Compare *Geben Sie mir das Passwort!* with *Könnten Sie mir bitte das Passwort geben?* Both ask for the same thing, but only the second sounds polite. The softening comes from the **Konjunktiv II**, the German \"would / could\" form. At A2 you only need three verbs, and you can treat them as polite set phrases.\n\n| | werden → **würde** | können → **könnte** | haben → **hätte** |\n|---|---|---|---|\n| ich | würde | könnte | hätte |\n| du | würd**est** | könnt**est** | hätt**est** |\n| er / sie / es | würde | könnte | hätte |\n| wir | würd**en** | könnt**en** | hätt**en** |\n| ihr | würd**et** | könnt**et** | hätt**et** |\n| sie / Sie | würd**en** | könnt**en** | hätt**en** |\n\nNote that *ich* and *er/sie/es* have the same form, with no personal ending (*ich würde, er würde*).\n\n**What each one is for:**\n- **Könnten Sie / Könntest du … + infinitive?** — *Could you …?* The most common polite request.\n- **Würden Sie / Würdest du … + infinitive?** — *Would you …?*\n- **Hätten Sie / Hättest du …?** — *Would you have …?* (*Hätten Sie kurz Zeit?*)\n- **Ich hätte gern + noun** — *I'd like …* (in shops, cafés, on the phone)\n- **Ich würde gern + infinitive** — *I'd like to …*\n\nYou'll also hear **wäre** (from *sein*) in set phrases like *Das wäre nett.*\n\n- ***Könnten** Sie mich bitte **zurückrufen**?* — Could you call me back, please?\n- ***Würdest** du mir dein Ladekabel **geben**?* — Would you give me your charger?\n- *Ich **hätte** gern ein neues Passwort.* — I'd like a new password.\n- *Wir **würden** gern einen Laptop **kaufen**.* — We'd like to buy a laptop.\n\n**How to build a polite question:** (1) the Konjunktiv form goes first: *Könnten*; (2) then the subject: *Sie*; (3) then the rest, with *bitte* usually after the pronouns: *mir bitte die Datei*; (4) the **infinitive goes to the end**: *Könnten Sie mir bitte die Datei **schicken**?* It's the same frame as with modal verbs.\n\n**Pitfall 1:** the umlaut matters. *könnte* (could — polite) is not *konnte* (was able to — past). *Konnten Sie mir helfen?* means \"Were you able to help me?\"\n\n**Pitfall 2:** *Ich will …* sounds demanding in German. Say *Ich möchte …*, *Ich hätte gern …* or *Ich würde gern …*. And don't mix them up: *Ich **hätte** gern einen Kaffee* (+ noun), but *Ich **würde** gern einen Kaffee **trinken*** (+ verb).",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "___ Sie mir bitte helfen? (können)",
+     "answers": [
+      "Könnten"
+     ],
+     "en": "Could you help me, please?"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ du mir dein Ladekabel geben? (können)",
+     "answers": [
+      "Könntest"
+     ],
+     "en": "Could you give me your charger?"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Sie bitte etwas langsamer sprechen? (werden)",
+     "answers": [
+      "Würden"
+     ],
+     "en": "Would you speak a bit more slowly, please?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich ___ gern ein neues Passwort. (haben)",
+     "answers": [
+      "hätte"
+     ],
+     "en": "I'd like a new password."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ihr morgen kurz Zeit für mich? (haben)",
+     "answers": [
+      "Hättet"
+     ],
+     "en": "Would you have a bit of time for me tomorrow?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir ___ gern einen neuen Laptop kaufen. (werden)",
+     "answers": [
+      "würden"
+     ],
+     "en": "We'd like to buy a new laptop."
+    },
+    {
+     "type": "gap",
+     "prompt": "Könntest du mich heute Abend ___? (zurückrufen)",
+     "answers": [
+      "zurückrufen"
+     ],
+     "en": "Could you call me back this evening?"
+    },
+    {
+     "type": "choice",
+     "prompt": "At work, you want a colleague you don't know well to close the window. What do you say?",
+     "options": [
+      "Mach das Fenster zu!",
+      "Würden Sie bitte das Fenster schließen?",
+      "Sie schließen das Fenster."
+     ],
+     "answer": 1,
+     "explain": "With *Sie* and the Konjunktiv II (*würden*) the request is polite. The other two sound like orders."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ Sie mir sagen, wie spät es ist?",
+     "options": [
+      "Konnten",
+      "Könnten",
+      "Hätten"
+     ],
+     "answer": 1,
+     "explain": "*Könnten* (with umlaut) is the polite *could*. *Konnten* is the past: *were you able to*."
+    },
+    {
+     "type": "choice",
+     "prompt": "In a shop: Ich ___ gern eine Hülle für mein Handy.",
+     "options": [
+      "würde",
+      "hätte",
+      "könnte"
+     ],
+     "answer": 1,
+     "explain": "*Ich hätte gern* + noun. *Ich würde gern* needs an infinitive at the end (*… kaufen*)."
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it polite (Sie, könnten): Schicken Sie mir die Datei!",
+     "answers": [
+      "Könnten Sie mir die Datei schicken?",
+      "Könnten Sie mir bitte die Datei schicken?",
+      "Könnten Sie mir die Datei bitte schicken?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it polite (du, würdest): Mach den Fernseher leiser!",
+     "answers": [
+      "Würdest du den Fernseher leiser machen?",
+      "Würdest du bitte den Fernseher leiser machen?",
+      "Würdest du den Fernseher bitte leiser machen?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it polite (hätten): Haben Sie einen Moment Zeit?",
+     "answers": [
+      "Hätten Sie einen Moment Zeit?"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "?",
+      "mir",
+      "Passwort",
+      "das",
+      "Könnten",
+      "Sie",
+      "bitte",
+      "sagen"
+     ],
+     "answers": [
+      "Könnten Sie mir bitte das Passwort sagen?",
+      "Könnten Sie mir das Passwort bitte sagen?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Could you call me back, please? (formal)",
+     "answers": [
+      "Könnten Sie mich bitte zurückrufen?",
+      "Würden Sie mich bitte zurückrufen?",
+      "Könnten Sie mich zurückrufen, bitte?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I would like to download the app.",
+     "answers": [
+      "Ich würde gern die App herunterladen.",
+      "Ich würde die App gern herunterladen.",
+      "Ich würde gerne die App herunterladen.",
+      "Ich würde die App gerne herunterladen.",
+      "Ich möchte die App herunterladen.",
+      "Ich möchte gern die App herunterladen.",
+      "Ich möchte die App gern herunterladen.",
+      "Ich möchte gerne die App herunterladen.",
+      "Ich möchte die App gerne herunterladen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ du mir bitte die Salbe geben?",
+     "answers": [
+      "Könntest",
+      "Würdest"
+     ],
+     "en": "Could you pass me the ointment, please?"
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it polite with würden: Warten Sie bitte im Wartezimmer.",
+     "answers": [
+      "Würden Sie bitte im Wartezimmer warten?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "indirekte-fragen",
+   "title": "Indirekte Fragen mit ob und W-Wörtern",
+   "explain": "A direct question can sound abrupt: *Wo ist der Bahnhof?* Put it inside a polite frame — *Können Sie mir sagen, …?*, *Wissen Sie, …?*, *Ich weiß nicht, …* — and it becomes an **indirect question**. The question is now a subordinate clause, so, just as after *weil* and *dass*, the **conjugated verb goes to the end**.\n\n| direct question | indirect question |\n|---|---|\n| Wann **beginnt** der Kurs? | Können Sie mir sagen, **wann** der Kurs **beginnt**? |\n| Wo **ist** das Ladekabel? | Weißt du, **wo** das Ladekabel **ist**? |\n| **Hat** er heute Zeit? | Ich weiß nicht, **ob** er heute Zeit **hat**. |\n| **Kommst** du **mit**? | Sie fragt, **ob** du **mitkommst**. |\n\n**Two kinds:**\n- **W-questions** keep their question word: *wann, wo, wie, was, wer, warum, wie viele …*\n- **Yes/no questions** have no question word, so German adds **ob** (= *whether / if*).\n\n- *Weißt du, **ob** das Café WLAN **hat**?* — Do you know if the café has Wi-Fi?\n- *Können Sie mir sagen, **wie** ich das Passwort **ändere**?* — Can you tell me how I change the password?\n- *Ich weiß nicht, **warum** er nicht **antwortet**.* — I don't know why he isn't answering.\n- *Ich möchte wissen, **ob** ich hier das WLAN benutzen **darf**.* — I'd like to know if I'm allowed to use the Wi-Fi here.\n\n**How to build it:** (1) the frame and a comma: *Weißt du, …* (2) the W-word, or *ob* for a yes/no question; (3) the subject straight after it; (4) the rest; (5) the conjugated verb at the very end. Separable verbs join up again (*wann der Film **anfängt***), and a modal verb comes after the infinitive (*ob ich das Handy **benutzen darf***).\n\n**Punctuation:** the sentence ends with **?** only if the frame is a question (*Weißt du, …?*). After *Ich weiß nicht, …* or *Sie fragt, …* it ends with a full stop.\n\n**Combine it with the Konjunktiv II** and you have the politest way to ask for information: *Könnten Sie mir sagen, wo der Bahnhof ist?*\n\n**Pitfall 1:** English *if* is not always *wenn*. When *if* means *whether*, German uses **ob**: *Ich weiß nicht, ~~wenn~~ **ob** er kommt.*\n\n**Pitfall 2:** don't keep the question word order. ~~Weißt du, wo ist der Bahnhof?~~ → *Weißt du, wo der Bahnhof **ist**?*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich weiß nicht, ___ er heute Zeit hat.",
+     "answers": [
+      "ob"
+     ],
+     "en": "I don't know if he has time today."
+    },
+    {
+     "type": "gap",
+     "prompt": "Können Sie mir sagen, ___ der Kurs beginnt?",
+     "answers": [
+      "wann"
+     ],
+     "en": "Can you tell me when the course starts?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Weißt du, ___ mein Ladekabel ist?",
+     "answers": [
+      "wo"
+     ],
+     "en": "Do you know where my charger is?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie fragt, ___ ich morgen mitkomme.",
+     "answers": [
+      "ob"
+     ],
+     "en": "She's asking whether I'm coming along tomorrow."
+    },
+    {
+     "type": "gap",
+     "prompt": "Weißt du, wann der Film ___? (anfangen)",
+     "answers": [
+      "anfängt"
+     ],
+     "en": "Do you know when the film starts?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich möchte wissen, ob ich hier das WLAN benutzen ___. (dürfen)",
+     "answers": [
+      "darf"
+     ],
+     "en": "I'd like to know if I'm allowed to use the Wi-Fi here."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which is correct?",
+     "options": [
+      "Wissen Sie, wo das Büro ist?",
+      "Wissen Sie, wo ist das Büro?",
+      "Wissen Sie, ob wo das Büro ist?"
+     ],
+     "answer": 0,
+     "explain": "In an indirect question the verb goes to the end: *wo das Büro **ist***."
+    },
+    {
+     "type": "choice",
+     "prompt": "I don't know if he's coming.",
+     "options": [
+      "Ich weiß nicht, wenn er kommt.",
+      "Ich weiß nicht, ob er kommt.",
+      "Ich weiß nicht, ob kommt er."
+     ],
+     "answer": 1,
+     "explain": "*if* = *whether* → **ob**, and the verb goes to the end."
+    },
+    {
+     "type": "choice",
+     "prompt": "You want to know the reason: Kannst du mir sagen, ___ du so spät nach Hause gekommen bist?",
+     "options": [
+      "warum",
+      "ob",
+      "dass"
+     ],
+     "answer": 0,
+     "explain": "It's a W-question (*Warum bist du so spät nach Hause gekommen?*), so the W-word stays: *warum*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Start with 'Weißt du, …': Hat Lisa ein neues Handy?",
+     "answers": [
+      "Weißt du, ob Lisa ein neues Handy hat?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Start with 'Können Sie mir sagen, …': Wo ist die Toilette?",
+     "answers": [
+      "Können Sie mir sagen, wo die Toilette ist?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Start with 'Ich weiß nicht, …': Wann ruft er zurück?",
+     "answers": [
+      "Ich weiß nicht, wann er zurückruft."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Start with 'Ich möchte wissen, …': Wie viele Stunden pro Tag benutzt du dein Smartphone?",
+     "answers": [
+      "Ich möchte wissen, wie viele Stunden pro Tag du dein Smartphone benutzt.",
+      "Ich möchte wissen, wie viele Stunden du pro Tag dein Smartphone benutzt."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "ist",
+      "der",
+      "Akku",
+      "ob",
+      "?",
+      "du",
+      ",",
+      "voll",
+      "Weißt"
+     ],
+     "answers": [
+      "Weißt du, ob der Akku voll ist?"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "er",
+      "nicht",
+      "Ich",
+      "warum",
+      "mich",
+      "frage",
+      ",",
+      "antwortet",
+      "."
+     ],
+     "answers": [
+      "Ich frage mich, warum er nicht antwortet."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Could you tell me where the station is? (formal)",
+     "answers": [
+      "Könnten Sie mir sagen, wo der Bahnhof ist?",
+      "Könnten Sie mir bitte sagen, wo der Bahnhof ist?",
+      "Können Sie mir sagen, wo der Bahnhof ist?"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ein Vorteil vom Smartphone ist, ___ man immer online ist.",
+     "answers": [
+      "dass"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I think that the internet has advantages and disadvantages.",
+     "answers": [
+      "Ich finde, dass das Internet Vorteile und Nachteile hat.",
+      "Ich glaube, dass das Internet Vorteile und Nachteile hat.",
+      "Ich denke, dass das Internet Vorteile und Nachteile hat.",
+      "Ich finde, das Internet hat Vorteile und Nachteile.",
+      "Ich glaube, das Internet hat Vorteile und Nachteile.",
+      "Ich denke, das Internet hat Vorteile und Nachteile."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it indirect: Ist die Verletzung schlimm? Ich möchte wissen, …",
+     "answers": [
+      "Ich möchte wissen, ob die Verletzung schlimm ist."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Arzt fragt, ___ der Muskel wehtut.",
+     "answers": [
+      "wo"
+     ],
+     "en": "The doctor asks where the muscle hurts."
+    },
+    {
+     "type": "order",
+     "words": [
+      "sportlich",
+      "Sie",
+      "ob",
+      "fragt",
+      ",",
+      "er",
+      "ist",
+      "."
+     ],
+     "answers": [
+      "Sie fragt, ob er sportlich ist."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Do you know which sport she does?",
+     "answers": [
+      "Weißt du, welche Sportart sie macht?",
+      "Weißt du, welche Sportart sie treibt?"
+     ]
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Oma hat ein Smartphone",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Oma Helga",
+    "de": "Leon, hättest du kurz Zeit? Ich habe ein Problem mit meinem neuen Smartphone.",
+    "en": "Leon, would you have a moment? I've got a problem with my new smartphone."
+   },
+   {
+    "who": "Leon",
+    "de": "Klar, Oma. Was ist denn los?",
+    "en": "Sure, Grandma. What's up?"
+   },
+   {
+    "who": "Oma Helga",
+    "de": "Ich weiß nicht, wie ich eine Sprachnachricht schicke. Könntest du mir das erklären?",
+    "en": "I don't know how to send a voice message. Could you explain it to me?"
+   },
+   {
+    "who": "Leon",
+    "de": "Kein Problem. Du öffnest den Chat und drückst hier lange auf das Mikrofon.",
+    "en": "No problem. You open the chat and press and hold the microphone here."
+   },
+   {
+    "who": "Oma Helga",
+    "de": "Ah, so einfach! Und weißt du, ob ich auch Fotos schicken kann?",
+    "en": "Oh, that easy! And do you know if I can send photos too?"
+   },
+   {
+    "who": "Leon",
+    "de": "Ja, natürlich. Hier unten siehst du die Kamera.",
+    "en": "Yes, of course. Down here you can see the camera."
+   },
+   {
+    "who": "Oma Helga",
+    "de": "Wunderbar. Ich möchte nämlich deiner Tante die Fotos vom Geburtstag schicken.",
+    "en": "Wonderful. You see, I'd like to send your aunt the photos from the birthday."
+   },
+   {
+    "who": "Leon",
+    "de": "Gute Idee. Aber Oma, dein Akku ist fast leer. Du musst das Handy bald aufladen.",
+    "en": "Good idea. But Grandma, your battery's almost dead. You need to charge the phone soon."
+   },
+   {
+    "who": "Oma Helga",
+    "de": "Oh. Würdest du mir das Ladekabel geben? Es liegt auf dem Tisch. Ich habe nämlich Muskelkater, denn ich war gestern im Fitnessstudio.",
+    "en": "Oh. Would you pass me the charger? It's on the table. You see, my muscles ache because I was at the gym yesterday."
+   },
+   {
+    "who": "Leon",
+    "de": "Hier, bitte. Sag mal, warum hast du eigentlich jetzt ein Smartphone?",
+    "en": "Here you go. Tell me, why have you actually got a smartphone now?"
+   },
+   {
+    "who": "Oma Helga",
+    "de": "Na ja, alle meine Freundinnen chatten in einer Gruppe. Ich möchte wissen, worüber sie sprechen!",
+    "en": "Well, all my friends chat in a group. I want to know what they're talking about!"
+   },
+   {
+    "who": "Leon",
+    "de": "Haha, verstehe. Aber pass auf: Viele Leute sind ständig online und können nicht mehr ohne Handy leben.",
+    "en": "Haha, I see. But be careful: lots of people are online all the time and can't live without their phone any more."
+   },
+   {
+    "who": "Oma Helga",
+    "de": "Keine Sorge. Ich lese morgens weiter meine Zeitung, und abends schalte ich das Ding aus.",
+    "en": "Don't worry. I'll keep reading my newspaper in the mornings, and in the evenings I switch the thing off."
+   },
+   {
+    "who": "Leon",
+    "de": "Sehr gut. Ehrlich gesagt muss ich das auch mal machen. Beim Training mit meiner Mannschaft schaue ich auch ständig aufs Handy.",
+    "en": "Very good. To be honest, I need to do that too some time. At training with my team I'm also always looking at my phone."
+   },
+   {
+    "who": "Oma Helga",
+    "de": "Siehst du! Und jetzt: Könntest du mir noch zeigen, wie man ein Video macht?",
+    "en": "You see! And now: could you also show me how to make a video?"
+   },
+   {
+    "who": "Leon",
+    "de": "Na klar, Oma!",
+    "en": "Of course, Grandma!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was möchte Oma Helga zuerst lernen?",
+    "options": [
+     "wie sie eine Sprachnachricht schickt",
+     "wie sie ein Video macht",
+     "wie sie das Passwort ändert"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Wem möchte Helga die Fotos schicken?",
+    "options": [
+     "Leons Tante",
+     "ihren Freundinnen",
+     "Leon"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ist mit dem Akku?",
+    "options": [
+     "Er ist kaputt.",
+     "Er ist fast leer.",
+     "Er ist ganz voll."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum hat Helga jetzt ein Smartphone?",
+    "options": [
+     "Ihre Freundinnen chatten in einer Gruppe.",
+     "Leon hat es ihr geschenkt.",
+     "Sie liest keine Zeitung mehr."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Abends schaltet Helga ihr Handy ___.",
+    "answers": [
+     "aus"
+    ]
+   }
+  ]
+ },
+ "speak": {
+  "title": "Beim Kundenservice",
+  "setting_en": "Your home internet has stopped working. You call your internet provider's customer hotline. You want to find out what the problem is, whether a technician can come, when, and whether it costs anything.",
+  "role": "Thomas Brandt, a hotline employee, about 35, very polite and patient. Uses 'Sie'. Speaks clear A2 German with polite forms (Könnten Sie …? Würden Sie …?). Asks for the customer number or name and address, suggests restarting the router, then offers a technician appointment.",
+  "goals": [
+   "Say what the problem is (Mein Internet …)",
+   "Ask for help politely (Könnten Sie …?)",
+   "Ask when the technician can come (Können Sie mir sagen, wann …?)",
+   "Agree on a time for the technician",
+   "Ask whether it costs anything (… ob …)",
+   "Make a second polite request (Würden Sie …? Ich hätte gern …)"
+  ],
+  "opener": "Guten Tag, Kundenservice, Sie sprechen mit Thomas Brandt. Was kann ich für Sie tun?",
+  "useful": [
+   "Mein Internet funktioniert nicht.",
+   "Könnten Sie mir bitte helfen?",
+   "Ich weiß nicht, ob der Router kaputt ist.",
+   "Können Sie mir sagen, wann der Techniker kommt?",
+   "Ich möchte wissen, ob das etwas kostet.",
+   "Würden Sie das bitte wiederholen?",
+   "Ich hätte gern eine Bestätigung per E-Mail."
+  ],
+  "lines": [
+   {
+    "de": "Mein Internet funktioniert nicht.",
+    "en": "My internet isn't working."
+   },
+   {
+    "de": "Könnten Sie mir bitte helfen?",
+    "en": "Could you help me, please?"
+   },
+   {
+    "de": "Ich weiß nicht, ob der Router kaputt ist.",
+    "en": "I don't know whether the router is broken.",
+    "frame": "Ich weiß nicht, ob …"
+   },
+   {
+    "de": "Können Sie mir sagen, wann der Techniker kommt?",
+    "en": "Can you tell me when the technician is coming?",
+    "frame": "Können Sie mir sagen, wann …?"
+   },
+   {
+    "de": "Ich möchte wissen, ob das etwas kostet.",
+    "en": "I'd like to know whether that costs anything."
+   },
+   {
+    "de": "Würden Sie das bitte wiederholen?",
+    "en": "Would you repeat that, please?"
+   },
+   {
+    "de": "Ich hätte gern eine Bestätigung per E-Mail.",
+    "en": "I'd like a confirmation by e-mail.",
+    "frame": "Ich hätte gern …"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Your laptop isn't working any more. Your friend Sam knows a lot about computers. Write him an e-mail: describe the problem, say what is good and what is bad about being without a laptop, ask politely if he could help you, ask whether he has time at the weekend, and offer something in return.",
+  "task_de": "Ihr Laptop funktioniert nicht mehr. Schreiben Sie Ihrem Freund Sam eine E-Mail und bitten Sie ihn um Hilfe.",
+  "points": [
+   "Was ist das Problem?",
+   "Ohne Laptop: Was ist ein Vorteil, was ist ein Nachteil?",
+   "Höflich um Hilfe bitten",
+   "Fragen, ob er am Wochenende Zeit hat",
+   "Ein Angebot als Dankeschön"
+  ],
+  "min_words": 60
+ },
+ "real": [
+  {
+   "title": "Das Internet",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/das-internet/l-40616871",
+   "minutes": 20,
+   "task": "Watch, then do the exercises on indirect questions with ob and polite requests. Rewrite 3 direct questions as Können Sie mir sagen, ob/wann ...? and use würde/könnte in a request."
+  },
+  {
+   "title": "What's your favorite app? | Easy German 328",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=cn0SyqohmVw",
+   "minutes": 8,
+   "task": "Watch the street interviews with German subtitles and note how people describe what they use their phone for. Then say 4 sentences about your own phone and internet use."
+  }
+ ]
+}

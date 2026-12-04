@@ -1,0 +1,1184 @@
+{
+ "id": "b2-14",
+ "level": "B2",
+ "title": "Prüfungstraining B2",
+ "title_en": "B2 exam training",
+ "can_do": [
+  "Use a clear strategy for reading, listening, writing and speaking tasks (for the exam's format, see the Prüfung page)",
+  "Find and correct the ten most frequent B2 errors in your own writing",
+  "Give a structured four-minute presentation and answer questions on it",
+  "Take part in an exam-style discussion: argue, react, ask and cut in politely",
+  "Write a forum post of about 150 words that covers every content point, with introduction and conclusion"
+ ],
+ "words": [
+  {
+   "de": "die Prüfungsangst",
+   "en": "exam nerves, test anxiety",
+   "pos": "noun",
+   "ex": "Gegen Prüfungsangst helfen gute Vorbereitung und genug Schlaf.",
+   "ex_en": "Good preparation and enough sleep help against exam nerves.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Prüfer",
+   "en": "examiner (f: die Prüferin)",
+   "pos": "noun",
+   "ex": "Die Prüfer achten vor allem darauf, ob man verständlich spricht.",
+   "ex_en": "The examiners mainly check whether you speak comprehensibly.",
+   "plural": "die Prüfer"
+  },
+  {
+   "de": "der Kandidat",
+   "en": "candidate (n-declension: den/dem/des Kandidaten; f: die Kandidatin)",
+   "pos": "noun",
+   "ex": "Jeder Kandidat bekommt 15 Minuten Vorbereitungszeit.",
+   "ex_en": "Every candidate gets 15 minutes' preparation time.",
+   "plural": "die Kandidaten"
+  },
+  {
+   "de": "das Zertifikat",
+   "en": "certificate",
+   "pos": "noun",
+   "ex": "Für das Studium brauche ich ein B2-Zertifikat.",
+   "ex_en": "I need a B2 certificate for my studies.",
+   "plural": "die Zertifikate"
+  },
+  {
+   "de": "der Sprachnachweis",
+   "en": "proof of language proficiency",
+   "pos": "noun",
+   "ex": "Die Universität verlangt einen Sprachnachweis auf Niveau C1.",
+   "ex_en": "The university requires proof of language proficiency at C1 level.",
+   "plural": "die Sprachnachweise"
+  },
+  {
+   "de": "die Anerkennung",
+   "en": "recognition (e.g. of qualifications)",
+   "pos": "noun",
+   "ex": "Die Anerkennung ihres Abschlusses hat ein Jahr gedauert.",
+   "ex_en": "The recognition of her degree took a year.",
+   "plural": "die Anerkennungen"
+  },
+  {
+   "de": "der Modelltest",
+   "en": "practice test, mock exam",
+   "pos": "noun",
+   "ex": "Mach mindestens zwei Modelltests mit der Uhr.",
+   "ex_en": "Do at least two practice tests against the clock.",
+   "plural": "die Modelltests"
+  },
+  {
+   "de": "die Aufgabenstellung",
+   "en": "task, instructions",
+   "pos": "noun",
+   "ex": "Lesen Sie die Aufgabenstellung genau durch.",
+   "ex_en": "Read the instructions carefully.",
+   "plural": "die Aufgabenstellungen"
+  },
+  {
+   "de": "der Leitpunkt",
+   "en": "content point (that a writing task asks you to cover)",
+   "pos": "noun",
+   "ex": "Wer einen Leitpunkt vergisst, verliert Punkte.",
+   "ex_en": "If you forget a content point, you lose marks.",
+   "plural": "die Leitpunkte"
+  },
+  {
+   "de": "die Gliederung",
+   "en": "outline, structure",
+   "pos": "noun",
+   "ex": "Eine klare Gliederung macht den Vortrag verständlich.",
+   "ex_en": "A clear structure makes the presentation easy to follow.",
+   "plural": "die Gliederungen"
+  },
+  {
+   "de": "der Vortrag",
+   "en": "presentation, talk",
+   "pos": "noun",
+   "ex": "Im ersten Teil halten Sie einen kurzen Vortrag.",
+   "ex_en": "In the first part you give a short presentation.",
+   "plural": "die Vorträge"
+  },
+  {
+   "de": "die Rückmeldung",
+   "en": "feedback",
+   "pos": "noun",
+   "ex": "Nach jedem Vortrag bekommen wir von der Lehrerin eine kurze Rückmeldung.",
+   "ex_en": "After every presentation we get brief feedback from the teacher.",
+   "plural": "die Rückmeldungen"
+  },
+  {
+   "de": "die Umschreibung",
+   "en": "paraphrase, circumlocution",
+   "pos": "noun",
+   "ex": "Wenn dir ein Wort fehlt, hilft eine Umschreibung.",
+   "ex_en": "If you can't think of a word, a paraphrase helps.",
+   "plural": "die Umschreibungen"
+  },
+  {
+   "de": "das Synonym",
+   "en": "synonym",
+   "pos": "noun",
+   "ex": "In den Aufgaben stehen oft Synonyme statt der Wörter aus dem Text.",
+   "ex_en": "The tasks often use synonyms instead of the words from the text.",
+   "plural": "die Synonyme"
+  },
+  {
+   "de": "der Zeitdruck",
+   "en": "time pressure",
+   "pos": "noun",
+   "ex": "Unter Zeitdruck machen wir mehr Fehler.",
+   "ex_en": "Under time pressure we make more mistakes.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Wortschatz",
+   "en": "vocabulary",
+   "pos": "noun",
+   "ex": "Lesen ist der beste Weg, den Wortschatz zu erweitern.",
+   "ex_en": "Reading is the best way to expand your vocabulary.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Modul",
+   "en": "module (part of an exam)",
+   "pos": "noun",
+   "ex": "Die Prüfung besteht aus vier Modulen.",
+   "ex_en": "The exam consists of four modules.",
+   "plural": "die Module"
+  },
+  {
+   "de": "die Bewertung",
+   "en": "assessment, marking",
+   "pos": "noun",
+   "ex": "Bei der Bewertung zählt auch der Wortschatz.",
+   "ex_en": "Vocabulary also counts in the assessment.",
+   "plural": "die Bewertungen"
+  },
+  {
+   "de": "das Kriterium",
+   "en": "criterion",
+   "pos": "noun",
+   "ex": "Kohärenz ist ein wichtiges Kriterium beim Schreiben.",
+   "ex_en": "Coherence is an important criterion in writing.",
+   "plural": "die Kriterien"
+  },
+  {
+   "de": "der Anlauf",
+   "en": "attempt (im zweiten Anlauf = at the second attempt)",
+   "pos": "noun",
+   "ex": "Sie hat die Prüfung im zweiten Anlauf bestanden.",
+   "ex_en": "She passed the exam at the second attempt.",
+   "plural": "die Anläufe"
+  },
+  {
+   "de": "die Etappe",
+   "en": "stage (of a journey/process)",
+   "pos": "noun",
+   "ex": "Die Prüfung ist nur eine Etappe auf dem Weg.",
+   "ex_en": "The exam is only one stage along the way.",
+   "plural": "die Etappen"
+  },
+  {
+   "de": "die Notiz",
+   "en": "note",
+   "pos": "noun",
+   "ex": "In der Vorbereitungszeit dürfen Sie sich Notizen machen.",
+   "ex_en": "You may make notes during the preparation time.",
+   "plural": "die Notizen"
+  },
+  {
+   "de": "die Punktzahl",
+   "en": "score, number of points",
+   "pos": "noun",
+   "ex": "Für die Note „sehr gut“ braucht man eine hohe Punktzahl.",
+   "ex_en": "To get a \"very good\" you need a high score.",
+   "plural": "die Punktzahlen"
+  },
+  {
+   "de": "der Hörtext",
+   "en": "listening text",
+   "pos": "noun",
+   "ex": "Manche Hörtexte hört man in der Prüfung nur einmal.",
+   "ex_en": "Some listening texts are played only once in the exam.",
+   "plural": "die Hörtexte"
+  },
+  {
+   "de": "abschneiden",
+   "en": "to do, perform (gut/schlecht ~); separable",
+   "pos": "verb",
+   "ex": "Im Hören hat er am besten abgeschnitten.",
+   "ex_en": "He did best in listening.",
+   "forms": "schneidet ab, schnitt ab, hat abgeschnitten"
+  },
+  {
+   "de": "sich vorbereiten auf + Akk.",
+   "en": "to prepare for; separable",
+   "pos": "verb",
+   "ex": "Wie lange hast du dich auf die Prüfung vorbereitet?",
+   "ex_en": "How long did you prepare for the exam?",
+   "forms": "bereitet sich vor, bereitete sich vor, hat sich vorbereitet"
+  },
+  {
+   "de": "gliedern",
+   "en": "to structure, divide (into parts)",
+   "pos": "verb",
+   "ex": "Ich gliedere meinen Vortrag in drei Teile.",
+   "ex_en": "I'm dividing my presentation into three parts.",
+   "forms": "gliedert, gliederte, hat gegliedert"
+  },
+  {
+   "de": "überfliegen",
+   "en": "to skim (a text); inseparable",
+   "pos": "verb",
+   "ex": "Überfliegen Sie zuerst den Text, um das Thema zu erkennen.",
+   "ex_en": "Skim the text first to identify the topic.",
+   "forms": "überfliegt, überflog, hat überflogen"
+  },
+  {
+   "de": "umschreiben",
+   "en": "to paraphrase, describe in other words; inseparable (separable 'umschreiben' = rewrite)",
+   "pos": "verb",
+   "ex": "Wenn man ein Wort nicht kennt, kann man es umschreiben.",
+   "ex_en": "If you don't know a word, you can paraphrase it.",
+   "forms": "umschreibt, umschrieb, hat umschrieben"
+  },
+  {
+   "de": "markieren",
+   "en": "to mark, highlight",
+   "pos": "verb",
+   "ex": "Markieren Sie Schlüsselwörter in den Aufgaben.",
+   "ex_en": "Highlight key words in the tasks.",
+   "forms": "markiert, markierte, hat markiert"
+  },
+  {
+   "de": "eingehen auf + Akk.",
+   "en": "to address, respond to (a point); separable",
+   "pos": "verb",
+   "ex": "Bitte gehen Sie auf alle vier Punkte ein.",
+   "ex_en": "Please address all four points.",
+   "forms": "geht ein, ging ein, ist eingegangen"
+  },
+  {
+   "de": "verschenken",
+   "en": "to give away; to waste (Punkte ~ = throw away marks)",
+   "pos": "verb",
+   "ex": "Ohne Einleitung und Schluss verschenkt man Punkte.",
+   "ex_en": "Without an introduction and conclusion you throw away marks.",
+   "forms": "verschenkt, verschenkte, hat verschenkt"
+  },
+  {
+   "de": "einhaken",
+   "en": "to cut in, chip in (in a conversation); separable",
+   "pos": "verb",
+   "ex": "Darf ich da kurz einhaken?",
+   "ex_en": "May I just cut in there?",
+   "forms": "hakt ein, hakte ein, hat eingehakt"
+  },
+  {
+   "de": "pauken",
+   "en": "to cram, swot (colloquial)",
+   "pos": "verb",
+   "ex": "Vor der Prüfung hat er wochenlang Vokabeln gepaukt.",
+   "ex_en": "Before the exam he crammed vocabulary for weeks.",
+   "forms": "paukt, paukte, hat gepaukt"
+  },
+  {
+   "de": "verstummen",
+   "en": "to fall silent",
+   "pos": "verb",
+   "ex": "Wenn dir ein Wort fehlt, verstumm nicht – umschreib es.",
+   "ex_en": "If you can't find a word, don't fall silent – paraphrase it.",
+   "forms": "verstummt, verstummte, ist verstummt"
+  },
+  {
+   "de": "mündlich",
+   "en": "oral, spoken",
+   "pos": "adj",
+   "ex": "Die mündliche Prüfung findet am Nachmittag statt.",
+   "ex_en": "The oral exam takes place in the afternoon."
+  },
+  {
+   "de": "schriftlich",
+   "en": "written",
+   "pos": "adj",
+   "ex": "Der schriftliche Teil dauert etwa drei Stunden.",
+   "ex_en": "The written part takes about three hours."
+  },
+  {
+   "de": "entscheidend",
+   "en": "decisive, crucial",
+   "pos": "adj",
+   "ex": "Die ersten Sätze sind oft entscheidend.",
+   "ex_en": "The first sentences are often decisive."
+  },
+  {
+   "de": "zeitaufwendig",
+   "en": "time-consuming",
+   "pos": "adj",
+   "ex": "Die Korrektur ist zeitaufwendig, aber sie lohnt sich.",
+   "ex_en": "Checking is time-consuming but worth it."
+  },
+  {
+   "de": "eine Prüfung ablegen",
+   "en": "to take/sit an exam (formal)",
+   "pos": "phrase",
+   "ex": "Sie hat die Prüfung am Goethe-Institut abgelegt.",
+   "ex_en": "She took the exam at the Goethe-Institut."
+  },
+  {
+   "de": "einen Vortrag halten",
+   "en": "to give a presentation/talk",
+   "pos": "phrase",
+   "ex": "Morgen muss ich einen Vortrag über Homeoffice halten.",
+   "ex_en": "Tomorrow I have to give a talk on working from home."
+  },
+  {
+   "de": "sich Notizen machen",
+   "en": "to take notes",
+   "pos": "phrase",
+   "ex": "Mach dir beim Hören kurze Notizen.",
+   "ex_en": "Take brief notes while listening."
+  },
+  {
+   "de": "unter Zeitdruck stehen",
+   "en": "to be under time pressure",
+   "pos": "phrase",
+   "ex": "In der Prüfung stehen alle unter Zeitdruck.",
+   "ex_en": "In the exam everyone is under time pressure."
+  },
+  {
+   "de": "den Faden verlieren",
+   "en": "to lose the thread",
+   "pos": "phrase",
+   "ex": "Mitten im Vortrag habe ich den Faden verloren.",
+   "ex_en": "In the middle of the talk I lost the thread."
+  },
+  {
+   "de": "Zeit gewinnen",
+   "en": "to gain/buy time",
+   "pos": "phrase",
+   "ex": "Mit „Das ist eine gute Frage“ kann man Zeit gewinnen.",
+   "ex_en": "With \"That's a good question\" you can buy time."
+  },
+  {
+   "de": "Rückmeldung geben",
+   "en": "to give feedback",
+   "pos": "phrase",
+   "ex": "Die Kursleiterin gibt uns nach jedem Test eine kurze Rückmeldung.",
+   "ex_en": "The course leader gives us brief feedback after every test."
+  },
+  {
+   "de": "Lassen Sie mich kurz überlegen.",
+   "en": "Let me think for a moment.",
+   "pos": "phrase",
+   "ex": "Hm, lassen Sie mich kurz überlegen.",
+   "ex_en": "Hm, let me think for a moment."
+  },
+  {
+   "de": "Wenn ich Sie richtig verstanden habe, …",
+   "en": "If I've understood you correctly, …",
+   "pos": "phrase",
+   "ex": "Wenn ich Sie richtig verstanden habe, sind Sie gegen ein Verbot.",
+   "ex_en": "If I've understood you correctly, you're against a ban."
+  },
+  {
+   "de": "Damit komme ich zum Schluss.",
+   "en": "That brings me to my conclusion.",
+   "pos": "phrase",
+   "ex": "Damit komme ich zum Schluss meines Vortrags.",
+   "ex_en": "That brings me to the end of my presentation."
+  },
+  {
+   "de": "Was mich betrifft, …",
+   "en": "As far as I'm concerned, …",
+   "pos": "phrase",
+   "ex": "Was mich betrifft, lerne ich lieber in einer Gruppe.",
+   "ex_en": "As far as I'm concerned, I prefer learning in a group."
+  },
+  {
+   "de": "im Großen und Ganzen",
+   "en": "on the whole, by and large",
+   "pos": "phrase",
+   "ex": "Im Großen und Ganzen bin ich mit dem Ergebnis zufrieden.",
+   "ex_en": "On the whole I'm happy with the result."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "wiederholung-haeufigste-fehler-b2",
+   "title": "Wiederholung: die häufigsten Fehler auf B2",
+   "explain": "At B2, nobody expects perfection — but some errors cost marks every time because they make texts harder to follow or show a gap in A2/B1 grammar. These are the ten that appear most often in B2 writing. Learn to spot them in **your own** writing.\n\n| | ✗ typical error | ✓ correct | rule |\n|---|---|---|---|\n| 1 | Gestern ich habe … | Gestern **habe ich** … | verb in **position 2** |\n| 2 | …, weil ich habe keine Zeit. | …, weil ich keine Zeit **habe**. | verb **last** after *weil, dass, obwohl, wenn* … |\n| 3 | Wenn ich gestern kam, … | **Als** ich gestern kam, … | *als* = one event in the past; *wenn* = whenever / present / future |\n| 4 | Ich lerne **vor** drei Jahren Deutsch. | Ich lerne **seit** drei Jahren Deutsch. | *seit* + present = *for/since*; *vor* = *ago* |\n| 5 | mit einem erfahren Kollege | mit einem erfahren**en** Kollege**n** | adjective endings and **n-Deklination** |\n| 6 | wegen dem Streik (written) | wegen **des** Streiks | genitive after *wegen, trotz, angesichts* … in writing |\n| 7 | Ich interessiere für / an … | Ich interessiere **mich für** … | reflexive pronoun + **fixed preposition** |\n| 8 | Ich weiß, das er kommt. | Ich weiß, **dass** er kommt. | *dass* = conjunction; *das* = article/pronoun |\n| 9 | Das Gesetz **hat** letztes Jahr verabschiedet. | Das Gesetz **wurde** … verabschiedet. | passive = *werden* + Partizip II |\n| 10 | die Leute, die Wohnung zu teuer ist | die Leute, **deren** Wohnung … | *dessen/deren* for possession |\n\n**Also check:** *um … zu* (never ~~für zu~~): *Ich lerne, **um** die Prüfung **zu** bestehen*; Konjunktiv II of *haben/sein/modals* is usually the simple form (*hätte, wäre, könnte*), not ~~würde haben~~ in writing; and the comma before every subordinate clause.\n\n**Examples**\n- ***Seit** zwei Jahren **wohne ich** in Hamburg, **weil** ich hier eine Stelle gefunden **habe**.*\n- ***Als** ich die Prüfung zum ersten Mal **machte**, **war** ich sehr nervös.*\n- ***Wegen des** schlechten Wetters **wurde** das Fest **abgesagt**.*\n\n**How to use this list — your personal error log.** After each piece of writing that is corrected, note your errors by number (1–10). After three or four texts you'll see your two or three typical ones. When you check a text, use the last five minutes for **only** those — that's far more effective than rereading everything.\n\n**Pitfalls**\n1. Checking for \"everything\" at once: you'll find nothing. Check one thing per reading (first verbs, then endings).\n2. Avoiding difficult structures to avoid errors: good writing also shows *range*. Use a relative clause or a passive — and check it.",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Gestern ich habe einen Vortrag gehalten.",
+      "Gestern habe ich einen Vortrag gehalten.",
+      "Gestern habe ich gehalten einen Vortrag."
+     ],
+     "answer": 1,
+     "explain": "Verb in position 2; the participle goes to the end."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich lerne ___ drei Jahren Deutsch.",
+     "answers": [
+      "seit"
+     ],
+     "en": "I've been learning German for three years."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ich ein Kind war, habe ich in Polen gewohnt.",
+     "answers": [
+      "Als"
+     ],
+     "en": "When I was a child, I lived in Poland."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich weiß, ___ das Buch, ___ du mir empfohlen hast, sehr gut ist.",
+     "answers": [
+      "dass | das"
+     ],
+     "en": "I know that the book you recommended to me is very good."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe mit einem ___ Kollegen gesprochen. (erfahren)",
+     "answers": [
+      "erfahrenen"
+     ],
+     "en": "I spoke to an experienced colleague."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wegen ___ Streiks fielen viele Züge aus. (der Streik)",
+     "answers": [
+      "des"
+     ],
+     "en": "Because of the strike, many trains were cancelled."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe lange mit dem ___ telefoniert. (der Kunde)",
+     "answers": [
+      "Kunden"
+     ],
+     "en": "I was on the phone with the customer for a long time."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wenn ich mehr Zeit ___, würde ich einen Kurs machen. (haben)",
+     "answers": [
+      "hätte"
+     ],
+     "en": "If I had more time, I'd do a course."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Ich interessiere mich für Politik.",
+      "Ich interessiere für Politik.",
+      "Ich interessiere mich an Politik."
+     ],
+     "answer": 0,
+     "explain": "*sich interessieren für* + Akk."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das Gesetz ___ im letzten Jahr verabschiedet.",
+     "options": [
+      "hat",
+      "wurde",
+      "ist geworden"
+     ],
+     "answer": 1,
+     "explain": "Passive Präteritum: *wurde* + Partizip II. (*ist … verabschiedet worden* would be the Perfekt.)"
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Ich gehe in die Bibliothek, um zu lernen.",
+      "Ich gehe in die Bibliothek, für zu lernen.",
+      "Ich gehe in die Bibliothek, um lernen."
+     ],
+     "answer": 0,
+     "explain": "Purpose: *um … zu* + infinitive."
+    },
+    {
+     "type": "transform",
+     "prompt": "Korrigieren Sie den Fehler: Ich freue mich auf deine Antwort, weil ich habe viele Fragen.",
+     "answers": [
+      "Ich freue mich auf deine Antwort, weil ich viele Fragen habe.",
+      "Ich freue mich auf deine Antwort, denn ich habe viele Fragen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Korrigieren Sie den Fehler: Wenn ich gestern nach Hause kam, war niemand da.",
+     "answers": [
+      "Als ich gestern nach Hause kam, war niemand da."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Korrigieren Sie den Fehler: Die Leute, die Wohnung zu teuer ist, ziehen weg.",
+     "answers": [
+      "Die Leute, deren Wohnung zu teuer ist, ziehen weg."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Korrigieren Sie den Fehler: Ich habe gestern mit meinem Nachbar gesprochen.",
+     "answers": [
+      "Ich habe gestern mit meinem Nachbarn gesprochen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I have been living in Germany for three years.",
+     "answers": [
+      "Ich wohne seit drei Jahren in Deutschland.",
+      "Ich lebe seit drei Jahren in Deutschland."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Korrigieren Sie den Fehler: Im Nachhinein ich habe das Arbeitszeugnis besser verstanden.",
+     "answers": [
+      "Im Nachhinein habe ich das Arbeitszeugnis besser verstanden."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Korrigieren Sie den Fehler: Die Mehrheit der Wähler hat beim Volksentscheid abgelehnt, weil sie hatte Zweifel.",
+     "answers": [
+      "Die Mehrheit der Wähler hat beim Volksentscheid abgelehnt, weil sie Zweifel hatte."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Korrigieren Sie den Fehler (geschriebene Sprache): Wegen dem Zoll wurde das Produkt teurer.",
+     "answers": [
+      "Wegen des Zolls wurde das Produkt teurer."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Wenn ich die Prüfung zum ersten Mal machte, war ich sehr nervös.",
+     "answers": [
+      "Als ich die Prüfung zum ersten Mal machte, war ich sehr nervös.",
+      "Als ich zum ersten Mal die Prüfung machte, war ich sehr nervös."
+     ],
+     "explain": "A single event in the past takes ***als***. *wenn* is for repeated events or the present and future."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ zwei Jahren wohne ich in Hamburg, weil ich hier eine Stelle gefunden ___. ___ ich im Januar ankam, kannte ich niemanden. Wegen ___ schlechten Wetters wurde mein erster Ausflug abgesagt. Jetzt lerne ich jeden Tag, ___ die Prüfung zu bestehen.",
+     "answers": [
+      "Seit | habe | Als | des | um"
+     ],
+     "en": "I've been living in Hamburg for two years, because I found a job here. When I arrived in January, I didn't know anyone. Because of the bad weather my first trip was cancelled. Now I study every day in order to pass the exam."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-4 sentences about how you are preparing for your German exam: since when, why, and one experience from the past.",
+     "criteria": "Free of the unit's common errors: verb in position 2 after a fronted element, verb last after weil/dass/als, seit + present for since when, als for a single past event, genitive after wegen/trotz in writing, um … zu for purpose. Includes at least one subordinate clause. 2-4 sentences.",
+     "model": "Seit einem Jahr bereite ich mich auf die B2-Prüfung vor, weil ich in Deutschland studieren möchte. Als ich den ersten Modelltest machte, war ich sehr nervös. Wegen des Zeitdrucks konnte ich nicht alle Aufgaben lösen."
+    }
+   ]
+  },
+  {
+   "id": "pruefungsstrategien-b2",
+   "title": "Prüfungsstrategien",
+   "explain": "For the exam's format, timings and marking, see the Prüfung page.\n\nThis point is about the habits that help with any demanding task in German: reading for meaning, listening with a purpose, planning a text and keeping a conversation going.\n\n**Reading.** Read the **tasks first**, underline key words, then find the passage. The text will usually say the same thing **in other words**: *Die Autorin hält das Projekt für gescheitert* = *Das Projekt hat seine Ziele klar verfehlt*. So look for **synonyms and paraphrases**, not identical words, and don't look up every unknown word. If you get stuck, mark the item, move on and come back at the end. Never leave an answer blank.\n\n**Listening.** Read the items beforehand and ask: who is speaking, about what, what kind of information do I need (opinion, number, reason)? That lets you **predict**. If you miss an item, guess, mark it, let it go and concentrate on the next one.\n\n**Writing: plan, write, check.** Tick off the task's content points (*Leitpunkte*). Write a short plan: introduction → one paragraph per point → conclusion. Watch the register: a forum post is neutral, with *du* or *Sie* depending on the forum; a message to a manager or an organisation is formal, with *Sie*, a greeting such as *Sehr geehrte Frau Keller,* and a sign-off. A polite formula is worth having ready: *Ich bitte um Ihr Verständnis.* In your final check, look at verb position, endings and whether every Leitpunkt is covered. Don't spend all your time on the first text.\n\n**Speaking.** When you prepare, make **notes, not full sentences**. A clear presentation structure:\n1. *In meinem Vortrag geht es um … Ich habe meinen Vortrag in drei Teile gegliedert.*\n2. *Zunächst möchte ich mehrere Möglichkeiten beschreiben: …*\n3. *Eine davon möchte ich genauer vorstellen: …*\n4. *Ein Vorteil ist … Ein Nachteil ist allerdings … Ich finde das …, weil …*\n5. *Damit komme ich zum Schluss. Vielen Dank für Ihre Aufmerksamkeit.*\n\nWhile your partner speaks, listen for a question you can ask.\n\nIn a discussion, show that you can **interact**: react (*Da gebe ich dir recht, aber …*), ask (*Wie siehst du das?*), cut in politely (*Darf ich da kurz einhaken?*), check (*Wenn ich dich richtig verstanden habe, …*), disagree politely (*Das sehe ich etwas anders.*). At the end, sum up your position: *Insgesamt bin ich also dafür / dagegen, weil …* or *Lassen Sie mich kurz zusammenfassen.*\n\n**Gesprächsstrategien when you're stuck**\n- buy time: *Das ist eine gute Frage. Lassen Sie mich kurz überlegen.*\n- paraphrase a missing word: *Wie sagt man … – also das, was man macht, wenn man den Müll sortiert.*\n- ask for repetition or clarification: *Könnten Sie die Frage bitte wiederholen? Was genau meinen Sie damit?*\n\n**Pitfalls**\n1. Learning a presentation by heart: it breaks down at the first question.\n2. Monologue in a discussion: leave space for your partner.\n3. Running out of time when writing: write the plan, then keep to it.",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "Lesen: What should you usually do first?",
+     "options": [
+      "Read the whole text carefully word by word.",
+      "Read the tasks, mark key words, then look for them in the text.",
+      "Look up all the unknown words."
+     ],
+     "answer": 1,
+     "explain": "Reading the tasks first tells you what to look for; you don't need every word."
+    },
+    {
+     "type": "choice",
+     "prompt": "The task says *Die Autorin hält das Projekt für gescheitert.* The text says *Das Projekt hat seine Ziele klar verfehlt.* The statement is …",
+     "options": [
+      "richtig",
+      "falsch",
+      "nicht im Text"
+     ],
+     "answer": 0,
+     "explain": "Same meaning in other words (*scheitern* ≈ *Ziele verfehlen*) — exactly what the reading paper tests."
+    },
+    {
+     "type": "choice",
+     "prompt": "Hören: You miss the answer to one item. What do you do?",
+     "options": [
+      "Keep thinking about it until the end of the recording.",
+      "Guess, mark it, and concentrate on the next item.",
+      "Leave it blank to avoid a wrong answer."
+     ],
+     "answer": 1,
+     "explain": "There are no minus points, and the recording won't wait for you."
+    },
+    {
+     "type": "choice",
+     "prompt": "Schreiben: Which final check is most useful?",
+     "options": [
+      "Counting every word twice.",
+      "Checking verb position, endings and that every Leitpunkt is covered.",
+      "Copying the whole text out again neatly."
+     ],
+     "answer": 1,
+     "explain": "Focus your final check on content points and your typical errors."
+    },
+    {
+     "type": "choice",
+     "prompt": "Sprechen: You don't know the word *Mülltrennung*. Best strategy?",
+     "options": [
+      "Stop speaking and wait.",
+      "Say the English word.",
+      "Paraphrase: *wenn man den Müll in verschiedene Tonnen sortiert*."
+     ],
+     "answer": 2,
+     "explain": "Paraphrasing keeps the conversation going and shows communicative competence."
+    },
+    {
+     "type": "choice",
+     "prompt": "Sprechen Teil 2: Your partner has been talking for a long time. How do you join in?",
+     "options": [
+      "Halt, jetzt rede ich!",
+      "Darf ich da kurz einhaken?",
+      "Das ist falsch."
+     ],
+     "answer": 1,
+     "explain": "Polite interrupting is part of the interaction the examiners want to see."
+    },
+    {
+     "type": "gap",
+     "prompt": "In meinem Vortrag geht ___ um das Thema „Homeoffice“.",
+     "answers": [
+      "es"
+     ],
+     "en": "My presentation is about working from home."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich möchte meinen Vortrag ___ drei Teile gliedern.",
+     "answers": [
+      "in"
+     ],
+     "en": "I'd like to divide my presentation into three parts."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist eine gute Frage. Lassen Sie mich kurz ___.",
+     "answers": [
+      "überlegen",
+      "nachdenken"
+     ],
+     "en": "That's a good question. Let me think for a moment."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ich Sie richtig verstanden habe, sind Sie gegen ein Verbot.",
+     "answers": [
+      "Wenn"
+     ],
+     "en": "If I've understood you correctly, you're against a ban."
+    },
+    {
+     "type": "gap",
+     "prompt": "Damit komme ich ___ Schluss meines Vortrags.",
+     "answers": [
+      "zum"
+     ],
+     "en": "That brings me to the end of my presentation."
+    },
+    {
+     "type": "order",
+     "words": [
+      "Heimatland",
+      "zunächst",
+      "beschreiben",
+      "meinem",
+      "die",
+      "Situation",
+      ".",
+      "Ich",
+      "möchte",
+      "in"
+     ],
+     "answers": [
+      "Ich möchte zunächst die Situation in meinem Heimatland beschreiben.",
+      "Zunächst möchte ich die Situation in meinem Heimatland beschreiben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Widersprechen Sie höflicher: Das ist falsch.",
+     "answers": [
+      "Da bin ich anderer Meinung.",
+      "Da muss ich Ihnen widersprechen.",
+      "Das sehe ich anders.",
+      "Das sehe ich etwas anders.",
+      "Da bin ich nicht ganz Ihrer Meinung.",
+      "Da muss ich dir widersprechen.",
+      "Da bin ich nicht ganz deiner Meinung.",
+      "Ich sehe das anders.",
+      "Ich sehe das etwas anders."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "What exactly do you mean by that? (formal)",
+     "answers": [
+      "Was genau meinen Sie damit?",
+      "Was meinen Sie damit genau?",
+      "Was meinen Sie genau damit?",
+      "Wie genau meinen Sie das?",
+      "Wie meinen Sie das genau?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Could you repeat the question, please? (formal)",
+     "answers": [
+      "Könnten Sie die Frage bitte wiederholen?",
+      "Könnten Sie bitte die Frage wiederholen?",
+      "Können Sie die Frage bitte wiederholen?",
+      "Können Sie bitte die Frage wiederholen?",
+      "Würden Sie die Frage bitte wiederholen?",
+      "Würden Sie bitte die Frage wiederholen?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Let me summarise briefly. (formal)",
+     "answers": [
+      "Lassen Sie mich kurz zusammenfassen.",
+      "Ich fasse kurz zusammen.",
+      "Ich möchte kurz zusammenfassen.",
+      "Lassen Sie mich das kurz zusammenfassen."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Vortrag: you've named an advantage of working from home and now turn to a drawback. Which sentence fits?",
+     "options": [
+      "Damit komme ich zum Schluss, dass man die Kollegen seltener sieht.",
+      "Ein Nachteil ist allerdings, dass man die Kollegen seltener sieht.",
+      "In meinem Vortrag geht es darum, dass man die Kollegen seltener sieht."
+     ],
+     "answer": 1,
+     "explain": "*Ein Nachteil ist allerdings …* marks the contrast with the advantage. *Damit komme ich zum Schluss* closes a talk, and *In meinem Vortrag geht es um …* opens one."
+    },
+    {
+     "type": "choice",
+     "prompt": "You're writing to an organisation to cancel an appointment. Which wording fits the register?",
+     "options": [
+      "Sorry, ich kann da echt nicht kommen!",
+      "Du, der Termin klappt bei mir leider nicht.",
+      "Leider muss ich den Termin absagen. Ich bitte um Ihr Verständnis."
+     ],
+     "answer": 2,
+     "explain": "A message to an organisation is formal: *Sie* and a polite formula. *Sorry*, *echt* and *du* are too casual here."
+    },
+    {
+     "type": "choice",
+     "prompt": "Schreiben Teil 2: you're writing to your manager, Frau Keller. Which opening fits?",
+     "options": [
+      "Sehr geehrte Frau Keller,",
+      "Hallo Keller,",
+      "Liebe Chefin!"
+     ],
+     "answer": 0,
+     "explain": "A message to a manager is formal: *Sehr geehrte Frau …,* and at the end *Mit freundlichen Grüßen*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sprechen Teil 2: Insgesamt bin ich also ___, weil das Risiko zu hoch ist.",
+     "answers": [
+      "dagegen"
+     ],
+     "en": "So overall I'm against it, because the risk is too high."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich kann diese Woche nicht kommen und bitte um Ihr ___.",
+     "answers": [
+      "Verständnis"
+     ],
+     "en": "I can't come this week and I ask for your understanding."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wer ein Wort nicht kennt, umschreibt es: Ich ___ den Arzt, der sich auf Psychotherapie spezialisiert hat.",
+     "answers": [
+      "meine"
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "In a discussion you want to check that you've understood your partner. What do you say?",
+     "options": [
+      "Wenn ich Sie richtig verstanden habe, vermissen Sie eine klare Regelung.",
+      "Das ist falsch, Sie vermissen nichts.",
+      "Sie reden zu viel."
+     ],
+     "answer": 0,
+     "explain": "Checking and paraphrasing shows interaction; the other two end the conversation."
+    },
+    {
+     "type": "gap",
+     "prompt": "Im Vortrag sollte man die Zuhörer mit klaren Beispielen ___ (to convince).",
+     "answers": [
+      "überzeugen"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "In meinem Vortrag geht um das Thema Prüfungsangst.",
+     "answers": [
+      "In meinem Vortrag geht es um das Thema Prüfungsangst.",
+      "Es geht in meinem Vortrag um das Thema Prüfungsangst."
+     ],
+     "explain": "The standard opening of a Vortrag is *es geht um*, and that *es* is fixed: it can never be dropped."
+    },
+    {
+     "type": "gap",
+     "prompt": "In meinem Vortrag ___ es um das Thema Prüfungsangst. Ich habe meinen Vortrag in drei Teile ___. ___ möchte ich mehrere Möglichkeiten beschreiben. Ein Vorteil ist die gute Vorbereitung, ein Nachteil ist ___ der Zeitdruck. Damit komme ich zum ___.",
+     "answers": [
+      "geht | gegliedert | Zunächst | allerdings | Schluss",
+      "geht | gegliedert | Zuerst | allerdings | Schluss",
+      "geht | gegliedert | Zunächst | aber | Schluss",
+      "geht | gegliedert | Zuerst | aber | Schluss",
+      "geht | unterteilt | Zunächst | allerdings | Schluss",
+      "geht | unterteilt | Zuerst | allerdings | Schluss",
+      "geht | unterteilt | Zunächst | aber | Schluss",
+      "geht | unterteilt | Zuerst | aber | Schluss",
+      "geht | aufgeteilt | Zunächst | allerdings | Schluss",
+      "geht | aufgeteilt | Zuerst | allerdings | Schluss",
+      "geht | aufgeteilt | Zunächst | aber | Schluss",
+      "geht | aufgeteilt | Zuerst | aber | Schluss",
+      "geht | gegliedert | Zunächst | jedoch | Schluss",
+      "geht | gegliedert | Zuerst | jedoch | Schluss",
+      "geht | unterteilt | Zunächst | jedoch | Schluss",
+      "geht | unterteilt | Zuerst | jedoch | Schluss",
+      "geht | aufgeteilt | Zunächst | jedoch | Schluss",
+      "geht | aufgeteilt | Zuerst | jedoch | Schluss",
+      "geht | gegliedert | Zunächst | allerdings | Ende",
+      "geht | gegliedert | Zuerst | allerdings | Ende",
+      "geht | gegliedert | Zunächst | aber | Ende",
+      "geht | gegliedert | Zuerst | aber | Ende",
+      "geht | unterteilt | Zunächst | allerdings | Ende",
+      "geht | unterteilt | Zuerst | allerdings | Ende",
+      "geht | unterteilt | Zunächst | aber | Ende",
+      "geht | unterteilt | Zuerst | aber | Ende",
+      "geht | aufgeteilt | Zunächst | allerdings | Ende",
+      "geht | aufgeteilt | Zuerst | allerdings | Ende",
+      "geht | aufgeteilt | Zunächst | aber | Ende",
+      "geht | aufgeteilt | Zuerst | aber | Ende",
+      "geht | gegliedert | Zunächst | jedoch | Ende",
+      "geht | gegliedert | Zuerst | jedoch | Ende",
+      "geht | unterteilt | Zunächst | jedoch | Ende",
+      "geht | unterteilt | Zuerst | jedoch | Ende",
+      "geht | aufgeteilt | Zunächst | jedoch | Ende",
+      "geht | aufgeteilt | Zuerst | jedoch | Ende"
+     ],
+     "en": "My talk is about exam nerves. I have divided my talk into three parts. First I'd like to describe several options. One advantage is good preparation, but one disadvantage is the time pressure. That brings me to the end."
+    },
+    {
+     "type": "free",
+     "prompt": "You're in Sprechen Teil 2, discussing with your partner whether the B2 exam should be taken online. Write 2-4 sentences of what you'd say: react to their point, ask for their view and sum up your position.",
+     "criteria": "Reacts to the partner (e.g. Da gebe ich dir recht, aber …), asks a question (e.g. Wie siehst du das?) and ends with a summary of the position with weil and the verb last (e.g. Insgesamt bin ich also dagegen, weil …). 2-4 sentences.",
+     "model": "Da gebe ich dir recht, aber online ist das Schummeln viel leichter. Wie siehst du das? Insgesamt bin ich also dagegen, weil die Prüfung sonst an Wert verliert."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Bestanden! Wie man sich klug auf die B2-Prüfung vorbereitet",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "„Sechs Wochen vor der Prüfung konnte ich nicht mehr richtig schlafen“, erzählt Elif, 29, Krankenpflegerin aus Izmir, die inzwischen in einer Klinik in Hannover arbeitet.",
+    "en": "\"Six weeks before the exam I couldn't sleep properly any more,\" says Elif, 29, a nurse from Izmir who now works in a hospital in Hanover."
+   },
+   {
+    "de": "Erst mit etwas Selbstdisziplin und Achtsamkeit, sagt sie, habe sie die Angst in den Griff bekommen.",
+    "en": "Only with some self-discipline and mindfulness, she says, did she get her fear under control."
+   },
+   {
+    "de": "Für die Anerkennung als Pflegefachkraft brauchte sie das B2-Zertifikat – eine Prüfung, von der viel abhing.",
+    "en": "For recognition as a qualified nurse she needed the B2 certificate – an exam on which a lot depended."
+   },
+   {
+    "de": "So wie Elif geht es jedes Jahr Tausenden von Menschen, die für Studium oder Beruf einen Sprachnachweis brauchen.",
+    "en": "Thousands of people who need proof of language skills for study or work feel the same way every year."
+   },
+   {
+    "de": "Dabei scheitern die wenigsten an mangelnden Deutschkenntnissen, sagt die Prüfungstrainerin Katrin Albers, die seit fünfzehn Jahren Kandidatinnen und Kandidaten vorbereitet.",
+    "en": "Yet very few fail because of a lack of German, says exam trainer Katrin Albers, who has been preparing candidates for fifteen years."
+   },
+   {
+    "de": "„Viel häufiger fehlt eine Strategie. Wer die Prüfung kennt, verliert keine Zeit und bleibt ruhiger.“",
+    "en": "\"Much more often what's missing is a strategy. If you know the exam, you don't waste time and you stay calmer.\""
+   },
+   {
+    "de": "Ihr erster Rat: das Format so früh wie möglich kennenlernen.",
+    "en": "Her first piece of advice: get to know the format as early as possible."
+   },
+   {
+    "de": "Modelltests gibt es kostenlos im Internet, und wer sie mindestens zweimal unter echten Bedingungen schreibt – mit Uhr und ohne Wörterbuch –, weiß am Prüfungstag genau, was ihn erwartet.",
+    "en": "Practice tests are available free online, and anyone who does them at least twice under real conditions – with a clock and without a dictionary – knows exactly what to expect on the day."
+   },
+   {
+    "de": "Beim Lesen empfiehlt Albers, zuerst die Aufgaben zu lesen und erst dann den Text.",
+    "en": "For reading, Albers recommends reading the tasks first and only then the text."
+   },
+   {
+    "de": "„In den Aufgaben stehen selten dieselben Wörter wie im Text. Man muss Synonyme und Umschreibungen erkennen – genau das wird geprüft.“",
+    "en": "\"The tasks rarely use the same words as the text. You have to recognise synonyms and paraphrases – that's exactly what is being tested.\""
+   },
+   {
+    "de": "Wer bei einer Aufgabe hängen bleibt, sollte sie markieren und weitermachen, statt wertvolle Minuten zu verlieren.",
+    "en": "If you get stuck on an item, you should mark it and carry on rather than lose valuable minutes."
+   },
+   {
+    "de": "Beim Hören sei die Vorbereitungszeit entscheidend: Wer die Fragen vorher gelesen hat, weiß, worauf er achten muss.",
+    "en": "In listening, she says, the preparation time is crucial: if you've read the questions beforehand, you know what to listen for."
+   },
+   {
+    "de": "Im Schreibteil verschenken viele Kandidaten Punkte, weil sie einen Leitpunkt vergessen oder keinen Schluss schreiben.",
+    "en": "In the writing part, many candidates throw away marks because they forget a content point or don't write a conclusion."
+   },
+   {
+    "de": "Albers rät deshalb, sich fünf Minuten für eine Gliederung zu nehmen und am Ende fünf Minuten für die Korrektur.",
+    "en": "Albers therefore advises taking five minutes for an outline and five minutes at the end for checking."
+   },
+   {
+    "de": "„Jeder hat seine typischen Fehler – bei den einen ist es die Verbstellung, bei den anderen sind es die Adjektivendungen. Wer seine eigenen Fehler kennt, findet sie auch in der Prüfung.“",
+    "en": "\"Everyone has their typical mistakes – for some it's word order, for others adjective endings. If you know your own mistakes, you'll find them in the exam too.\""
+   },
+   {
+    "de": "Und die mündliche Prüfung? Hier geht es nicht um Perfektion, sondern um Kommunikation.",
+    "en": "And the oral exam? Here it's not about perfection but about communication."
+   },
+   {
+    "de": "Die Prüfer wollen sehen, ob man einen Vortrag klar gliedern, auf Fragen eingehen und eine Diskussion führen kann.",
+    "en": "The examiners want to see whether you can structure a presentation clearly, respond to questions and hold a discussion."
+   },
+   {
+    "de": "Auch die Körpersprache und die Höflichkeit gegenüber dem Gesprächspartner spielen eine Rolle.",
+    "en": "Body language and politeness towards the other speaker also play a part."
+   },
+   {
+    "de": "Wer ein Wort nicht kennt, sollte es umschreiben, statt zu verstummen. Auch kleine Formulierungen helfen, Zeit zu gewinnen: „Das ist eine interessante Frage“ oder „Lassen Sie mich kurz überlegen“.",
+    "en": "If you don't know a word, you should paraphrase it rather than fall silent. Little phrases also help to buy time: \"That's an interesting question\" or \"Let me think for a moment\"."
+   },
+   {
+    "de": "Elif hat die Prüfung im zweiten Anlauf bestanden.",
+    "en": "Elif passed the exam at the second attempt."
+   },
+   {
+    "de": "Beim ersten Versuch hatte sie im Schreiben zu viel Zeit für den ersten Text gebraucht und den zweiten nicht mehr fertig bekommen.",
+    "en": "On her first attempt she had spent too much time on the first text in the writing part and didn't manage to finish the second."
+   },
+   {
+    "de": "„Hätte ich vorher Modelltests mit der Uhr gemacht, wäre mir das nicht passiert“, sagt sie heute.",
+    "en": "\"If I'd done practice tests against the clock beforehand, that wouldn't have happened to me,\" she says today."
+   },
+   {
+    "de": "Ihr Tipp an alle, die noch vor der Prüfung stehen: „Nicht nur Grammatik pauken, sondern so viel Deutsch wie möglich hören, lesen und sprechen – und die Prüfung als Etappe sehen, nicht als Endstation.“",
+    "en": "Her tip for everyone who still has the exam ahead of them: \"Don't just cram grammar – hear, read and speak as much German as possible, and see the exam as a stage, not the final destination.\""
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Elif brauchte das B2-Zertifikat für ihre Anerkennung als Pflegefachkraft.",
+    "options": [
+     "richtig",
+     "falsch"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Laut Katrin Albers scheitern die meisten Kandidaten an fehlenden Deutschkenntnissen.",
+    "options": [
+     "richtig",
+     "falsch"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was empfiehlt Albers für den Leseteil?",
+    "options": [
+     "Zuerst den Text Wort für Wort lesen.",
+     "Zuerst die Aufgaben lesen und auf Synonyme achten.",
+     "Bei schwierigen Aufgaben möglichst lange nachdenken."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Im Schreibteil soll man sich fünf Minuten für eine ___ und fünf Minuten für die Korrektur nehmen.",
+    "answers": [
+     "Gliederung"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum hat Elif die Prüfung beim ersten Mal nicht bestanden?",
+    "options": [
+     "Sie hatte zu wenig Grammatik gelernt.",
+     "Sie hat den zweiten Schreibtext aus Zeitmangel nicht fertig geschrieben.",
+     "Sie war in der mündlichen Prüfung krank."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Worum geht es in der mündlichen Prüfung laut Text vor allem?",
+    "options": [
+     "um perfekte Grammatik",
+     "um erfolgreiche Kommunikation",
+     "um möglichst lange Antworten"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Simulation: Goethe-Zertifikat B2, Sprechen",
+  "setting_en": "A full simulation of the Goethe-Zertifikat B2 oral exam (about 15 minutes for a pair). In the real exam you get 15 minutes to prepare alone and may use notes, so make notes first. Teil 1 – Vortrag: you choose one of two topics and give a structured talk of about four minutes, with an introduction, a main part and a conclusion, covering the points on the task card. Your partner and the examiner then ask you questions. Your partner also gives a talk on a different topic, shorter here, and you ask him a question about it. Teil 2 – Diskussion: you discuss a controversial question with your partner for about five minutes, exchanging arguments and reacting to each other, and at the end you each sum up whether you are for or against. Finally the examiner gives you brief feedback on the Goethe criteria (task completion, coherence in Teil 1, interaction in Teil 2, vocabulary, structures, pronunciation).",
+  "role": "Claude plays two people and makes clear who is speaking. (1) Frau Brandt, the examiner: formal 'Sie', neutral and friendly, keeps time, announces each part and gives the instructions as in the real exam, asks one question after the learner's Vortrag, sets the Teil 2 question ('Sollte das Bargeld abgeschafft werden?') with the cue words Sicherheit, Datenschutz, Bequemlichkeit and ältere Menschen, only intervenes if needed, and at the very end gives brief, honest feedback with two strengths and two points to improve. (2) Miguel Santos, 31, the exam partner from Spain, B2 level: asks the learner a question after their Vortrag, gives a short (about 1-minute) Vortrag on 'Online einkaufen' when it is his turn, and in Teil 2 argues the opposite side naturally, sometimes talking a little too long so the learner has to cut in. Both speak natural, clear standard German at B2 exam level and normal speed. The learner and Miguel say 'du' to each other.",
+  "goals": [
+   "Outline your talk's structure",
+   "Weigh the pros and cons of one option",
+   "End your talk with a clear conclusion (Damit komme ich zum Schluss)",
+   "Answer the questions about your talk",
+   "Ask Miguel a question about his talk",
+   "Argue your standpoint in the discussion with reasons",
+   "Cut in politely or check you understood him (Darf ich kurz einhaken?)",
+   "Sum up whether you are for or against"
+  ],
+  "opener": "Guten Tag und herzlich willkommen zur mündlichen Prüfung Goethe-Zertifikat B2. Mein Name ist Brandt, und das ist Ihr Gesprächspartner, Herr Santos. Wir beginnen mit Teil 1, dem Vortrag. Sie können zwischen zwei Themen wählen. Thema 1: „Weiterbildung im Beruf“. Thema 2: „Wohnen in der Stadt oder auf dem Land“. Beschreiben Sie mehrere Möglichkeiten, stellen Sie eine davon genauer vor, nennen Sie Vor- und Nachteile und bewerten Sie diese. Sie haben etwa vier Minuten. Welches Thema wählen Sie?",
+  "useful": [
+   "Ich habe mich für Thema … entschieden. In meinem Vortrag geht es um …",
+   "Ich habe meinen Vortrag in drei Teile gegliedert: Zuerst …, dann …, zum Schluss …",
+   "Es gibt mehrere Möglichkeiten: … Eine davon möchte ich genauer vorstellen.",
+   "Ein großer Vorteil ist …; ein Nachteil ist allerdings …",
+   "Damit komme ich zum Schluss. Vielen Dank für Ihre Aufmerksamkeit.",
+   "Mich würde noch interessieren, …",
+   "Darf ich da kurz einhaken? Da bin ich nicht ganz deiner Meinung.",
+   "Wenn ich dich richtig verstanden habe, … Wie siehst du das?",
+   "Insgesamt bin ich also dafür / dagegen, weil …"
+  ],
+  "lines": [
+   {
+    "de": "Ich habe mich für Thema zwei entschieden.",
+    "en": "I've chosen topic two."
+   },
+   {
+    "de": "In meinem Vortrag geht es um das Wohnen in der Stadt oder auf dem Land.",
+    "en": "My talk is about living in the city or in the country.",
+    "frame": "In meinem Vortrag geht es um …"
+   },
+   {
+    "de": "Ich habe meinen Vortrag in drei Teile gegliedert.",
+    "en": "I've divided my talk into three parts."
+   },
+   {
+    "de": "Es gibt mehrere Möglichkeiten. Eine davon möchte ich genauer vorstellen.",
+    "en": "There are several options. I'd like to present one of them in more detail."
+   },
+   {
+    "de": "Ein großer Vorteil ist die gute Anbindung, ein Nachteil ist allerdings die hohe Miete.",
+    "en": "One big advantage is the good transport links; one drawback, though, is the high rent.",
+    "frame": "Ein großer Vorteil ist …, ein Nachteil ist allerdings …"
+   },
+   {
+    "de": "Damit komme ich zum Schluss. Vielen Dank für Ihre Aufmerksamkeit.",
+    "en": "That brings me to the end. Thank you for your attention."
+   },
+   {
+    "de": "Mich würde noch interessieren, ob du selbst oft online einkaufst.",
+    "en": "I'd also like to know whether you often shop online yourself.",
+    "frame": "Mich würde noch interessieren, …"
+   },
+   {
+    "de": "Darf ich da kurz einhaken? Da bin ich nicht ganz deiner Meinung.",
+    "en": "Can I just come in there? I don't quite agree with you."
+   },
+   {
+    "de": "Wenn ich dich richtig verstanden habe, hältst du Bargeld für überflüssig.",
+    "en": "If I've understood you correctly, you think cash is unnecessary.",
+    "frame": "Wenn ich dich richtig verstanden habe, …"
+   },
+   {
+    "de": "Insgesamt bin ich also dagegen, weil viele ältere Menschen auf Bargeld angewiesen sind.",
+    "en": "So overall I'm against it, because many older people depend on cash.",
+    "frame": "Insgesamt bin ich also …, weil …"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Goethe-Zertifikat B2, Schreiben (75 minutes): do both parts. Teil 1 (about 150 words, suggested 50 minutes): You watched a TV debate on \"Studying online instead of on campus?\". In the programme's online forum you read this opinion: \"Wozu noch Hörsäle? Online-Vorlesungen sind flexibler, billiger und man kann sie so oft ansehen, wie man will.\" Write your own forum post, with an introduction and a conclusion. Teil 2 (about 100 words, suggested 25 minutes): You work in a team at a German company. You can't finish a report by Friday as agreed, because a colleague is ill and you are covering her work. Write a message to your manager, Frau Keller. Choose a suitable order for the points, and remember the greeting and sign-off.",
+  "task_de": "Teil 1: Sie haben im Fernsehen eine Diskussionssendung zum Thema „Online studieren statt Hörsaal?“ gesehen. Im Online-Forum der Sendung finden Sie folgende Meinung: „Wozu noch Hörsäle? Online-Vorlesungen sind flexibler, billiger und man kann sie so oft ansehen, wie man will.“ Schreiben Sie nun Ihre Meinung (circa 150 Wörter). Denken Sie an eine Einleitung und einen Schluss. Teil 2: Sie arbeiten in einem Team bei einer deutschen Firma. Ihren Bericht können Sie nicht wie vereinbart bis Freitag fertigstellen, weil eine Kollegin krank ist und Sie ihre Aufgaben übernehmen. Schreiben Sie eine Nachricht an Ihre Vorgesetzte, Frau Keller (circa 100 Wörter). Überlegen Sie sich eine passende Reihenfolge für die Inhaltspunkte. Vergessen Sie nicht Anrede und Gruß.",
+  "points": [
+   "Teil 1: Äußern Sie Ihre Meinung zu einem reinen Online-Studium.",
+   "Teil 1: Nennen Sie Gründe, warum viele Studierende Präsenzveranstaltungen bevorzugen.",
+   "Teil 1: Nennen Sie andere Möglichkeiten, Online- und Präsenzlehre zu verbinden.",
+   "Teil 1: Nennen Sie Vorteile des Lernens in einer Gruppe.",
+   "Teil 2: Beschreiben Sie Ihre Situation.",
+   "Teil 2: Bitten Sie um Verständnis.",
+   "Teil 2: Schlagen Sie einen neuen Termin vor.",
+   "Teil 2: Bieten Sie an, was Sie bis Freitag schon liefern können."
+  ],
+  "min_words": 250
+ },
+ "real": [
+  {
+   "title": "Goethe-Zertifikat B2",
+   "source": "DW Deutsch lernen (Deine Deutschprüfung B2)",
+   "kind": "article",
+   "url": "https://learngerman.dw.com/de/goethe-zertifikat-b2/a-66596498",
+   "minutes": 10,
+   "task": "Read the overview of the Goethe-Zertifikat B2. Note for each module (Lesen, Hören, Schreiben, Sprechen) the number of parts and the time allowed, then write a one-line strategy for each."
+  },
+  {
+   "title": "telc Deutsch B2",
+   "source": "DW Deutsch lernen (Deine Deutschprüfung B2)",
+   "kind": "article",
+   "url": "https://learngerman.dw.com/de/telc-deutsch-b2/a-66605985",
+   "minutes": 8,
+   "task": "Read the overview of telc Deutsch B2 and compare its format with the Goethe exam. Decide which exam suits you and note the main differences."
+  },
+  {
+   "title": "Understand Spoken German with Real Stories from Berlin (B2 Level)",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=PkuuMLiItWQ",
+   "minutes": 15,
+   "task": "Use it as Hören practice: watch once without subtitles and write down the main point of each story, then watch again with German subtitles and check yourself."
+  }
+ ]
+}

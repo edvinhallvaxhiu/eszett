@@ -1,0 +1,1225 @@
+{
+ "id": "c1-10",
+ "level": "C1",
+ "title": "Sprache und Denken",
+ "title_en": "Language and thought",
+ "can_do": [
+  "Follow a lecture on linguistic relativity, language change and gender-fair language, including the speaker's implicit stance",
+  "Form and understand derived nouns and adjectives (-heit/-keit/-ung/-tum, -bar/-los/-haft/-mäßig) and use them in a formal register",
+  "Distinguish separable and inseparable prefix verbs with über-, unter-, um-, durch- and wieder- in meaning, stress and form",
+  "Moderate a panel discussion on a controversial language question, summarising and mediating between positions",
+  "Write an argued contribution on language policy that weighs evidence and opinions"
+ ],
+ "words": [
+  {
+   "de": "der Sprachwandel",
+   "en": "language change",
+   "pos": "noun",
+   "ex": "Sprachwandel ist kein Verfall, sondern der Normalfall.",
+   "ex_en": "Language change is not decay but the normal state of affairs.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Sprachverfall",
+   "en": "decline of language (a term used mainly by critics of change)",
+   "pos": "noun",
+   "ex": "Schon im 19. Jahrhundert klagte man über den angeblichen Sprachverfall.",
+   "ex_en": "Even in the 19th century people complained about the supposed decline of the language.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Sprachgebrauch",
+   "en": "(actual) usage, the way language is used",
+   "pos": "noun",
+   "ex": "Wörterbücher bilden den Sprachgebrauch ab, sie schreiben ihn nicht vor.",
+   "ex_en": "Dictionaries describe usage; they don't prescribe it.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Sprachgefühl",
+   "en": "feel for language, linguistic intuition",
+   "pos": "noun",
+   "ex": "Mein Sprachgefühl sagt mir, dass hier etwas nicht stimmt.",
+   "ex_en": "My feel for the language tells me that something is wrong here.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Anglizismus",
+   "en": "Anglicism, English loanword",
+   "pos": "noun",
+   "ex": "Viele Anglizismen werden nur in Deutschland verwendet, etwa „Handy“.",
+   "ex_en": "Many Anglicisms are only used in Germany, such as 'Handy' (mobile phone).",
+   "plural": "die Anglizismen"
+  },
+  {
+   "de": "das Lehnwort",
+   "en": "loanword that has been fully adapted (Fenster, Mauer)",
+   "pos": "noun",
+   "ex": "„Fenster“ ist ein Lehnwort aus dem Lateinischen, das niemand mehr als fremd empfindet.",
+   "ex_en": "'Fenster' is a loanword from Latin that nobody perceives as foreign any more.",
+   "plural": "die Lehnwörter"
+  },
+  {
+   "de": "das Fremdwort",
+   "en": "foreign word (still felt to be foreign in spelling or sound)",
+   "pos": "noun",
+   "ex": "Er streut gern Fremdwörter ein, um gebildet zu wirken.",
+   "ex_en": "He likes to sprinkle in foreign words to seem educated.",
+   "plural": "die Fremdwörter"
+  },
+  {
+   "de": "eindeutschen",
+   "en": "to Germanise (a word: adapt its spelling or replace it); separable",
+   "pos": "verb",
+   "ex": "„Photographie“ wurde längst zu „Fotografie“ eingedeutscht.",
+   "ex_en": "'Photographie' was long ago Germanised to 'Fotografie'.",
+   "forms": "deutscht ein, deutschte ein, hat eingedeutscht"
+  },
+  {
+   "de": "das Denglisch",
+   "en": "Denglish (German heavily mixed with English; pejorative)",
+   "pos": "noun",
+   "ex": "Das Marketing-Denglisch der Agentur versteht kaum noch jemand.",
+   "ex_en": "Hardly anyone understands the agency's marketing Denglish any more.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "durchsetzen (mit + Dat.)",
+   "en": "to permeate, to riddle with; inseparable (≠ durchsetzen = to push through)",
+   "pos": "verb",
+   "ex": "Der Bericht ist mit Fachjargon durchsetzt.",
+   "ex_en": "The report is riddled with jargon.",
+   "forms": "durchsetzt, durchsetzte, hat durchsetzt"
+  },
+  {
+   "de": "Eingang finden in + Akk.",
+   "en": "to find one's way into (formal)",
+   "pos": "phrase",
+   "ex": "Das Wort „Kita“ hat längst Eingang in den Duden gefunden.",
+   "ex_en": "The word 'Kita' found its way into the Duden long ago."
+  },
+  {
+   "de": "die Wortneuschöpfung",
+   "en": "neologism, newly coined word (≈ der Neologismus)",
+   "pos": "noun",
+   "ex": "Die Pandemie brachte zahlreiche Wortneuschöpfungen hervor.",
+   "ex_en": "The pandemic produced numerous new words.",
+   "plural": "die Wortneuschöpfungen"
+  },
+  {
+   "de": "der Bedeutungswandel",
+   "en": "semantic change",
+   "pos": "noun",
+   "ex": "„Geil“ ist ein Paradebeispiel für Bedeutungswandel.",
+   "ex_en": "'Geil' is a prime example of semantic change.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Konnotation",
+   "en": "connotation",
+   "pos": "noun",
+   "ex": "Das Wort „Heimat“ hat in Deutschland ganz eigene Konnotationen.",
+   "ex_en": "The word 'Heimat' has very particular connotations in Germany.",
+   "plural": "die Konnotationen"
+  },
+  {
+   "de": "abwertend",
+   "en": "pejorative, derogatory",
+   "pos": "adj",
+   "ex": "Der Begriff wird heute meist abwertend gebraucht.",
+   "ex_en": "The term is mostly used pejoratively today."
+  },
+  {
+   "de": "der Euphemismus",
+   "en": "euphemism",
+   "pos": "noun",
+   "ex": "„Freisetzung“ ist ein Euphemismus für Entlassungen.",
+   "ex_en": "'Release' is a euphemism for dismissals.",
+   "plural": "die Euphemismen"
+  },
+  {
+   "de": "beschönigend",
+   "en": "glossing over, euphemistic",
+   "pos": "adj",
+   "ex": "Die Pressemitteilung war auffallend beschönigend formuliert.",
+   "ex_en": "The press release was strikingly euphemistic."
+  },
+  {
+   "de": "das Unwort des Jahres",
+   "en": "'non-word' of the year (a term chosen by linguists as misleading or inhumane)",
+   "pos": "noun",
+   "ex": "Der Begriff wurde von einer Jury zum Unwort des Jahres gekürt.",
+   "ex_en": "The term was chosen by a jury as the 'non-word' of the year.",
+   "plural": "die Unwörter des Jahres"
+  },
+  {
+   "de": "geläufig",
+   "en": "common, familiar (of words, names, expressions)",
+   "pos": "adj",
+   "ex": "Dieser Ausdruck ist im Süden geläufiger als im Norden.",
+   "ex_en": "This expression is more common in the south than in the north."
+  },
+  {
+   "de": "veraltet",
+   "en": "obsolete, dated",
+   "pos": "adj",
+   "ex": "„Fräulein“ gilt heute als veraltet und wird kaum noch verwendet.",
+   "ex_en": "'Fräulein' is now regarded as dated and is hardly used any more."
+  },
+  {
+   "de": "geschlechtergerecht",
+   "en": "gender-fair, gender-inclusive",
+   "pos": "adj",
+   "ex": "Die Universität empfiehlt eine geschlechtergerechte Sprache in allen offiziellen Texten.",
+   "ex_en": "The university recommends gender-inclusive language in all official texts."
+  },
+  {
+   "de": "gendern",
+   "en": "to use gender-inclusive forms (colloquial)",
+   "pos": "verb",
+   "ex": "Ob man gendert oder nicht, ist für manche zur Gesinnungsfrage geworden.",
+   "ex_en": "Whether or not you use gender-inclusive forms has become a question of conviction for some.",
+   "forms": "gendert, genderte, hat gegendert"
+  },
+  {
+   "de": "das generische Maskulinum",
+   "en": "generic masculine (der Lehrer for all genders)",
+   "pos": "phrase",
+   "ex": "Kritiker bezweifeln, dass das generische Maskulinum wirklich alle mitmeint.",
+   "ex_en": "Critics doubt that the generic masculine really includes everyone."
+  },
+  {
+   "de": "mitmeinen",
+   "en": "to include implicitly (in what one says); separable",
+   "pos": "verb",
+   "ex": "Frauen seien selbstverständlich mitgemeint, heißt es oft.",
+   "ex_en": "Women are of course included, people often say.",
+   "forms": "meint mit, meinte mit, hat mitgemeint"
+  },
+  {
+   "de": "der Genderstern",
+   "en": "gender asterisk (Lehrer*innen)",
+   "pos": "noun",
+   "ex": "Der Rat für deutsche Rechtschreibung hat den Genderstern bislang nicht ins amtliche Regelwerk aufgenommen.",
+   "ex_en": "The Council for German Orthography has not yet included the gender asterisk in the official rules.",
+   "plural": "die Gendersterne"
+  },
+  {
+   "de": "die Doppelnennung",
+   "en": "naming both forms (Kolleginnen und Kollegen)",
+   "pos": "noun",
+   "ex": "In Reden ist die Doppelnennung inzwischen weit verbreitet.",
+   "ex_en": "In speeches, naming both forms is now widespread.",
+   "plural": "die Doppelnennungen"
+  },
+  {
+   "de": "vorschreiben",
+   "en": "to prescribe, to dictate (jdm. etwas); separable",
+   "pos": "verb",
+   "ex": "Niemand kann einem vorschreiben, wie man privat spricht.",
+   "ex_en": "Nobody can dictate how you speak in private.",
+   "forms": "schreibt vor, schrieb vor, hat vorgeschrieben"
+  },
+  {
+   "de": "die Bevormundung",
+   "en": "paternalism, being told what to do",
+   "pos": "noun",
+   "ex": "Viele empfinden Sprachregeln von oben als Bevormundung.",
+   "ex_en": "Many people feel that language rules imposed from above are patronising.",
+   "plural": "die Bevormundungen"
+  },
+  {
+   "de": "ein heißes Eisen",
+   "en": "a hot potato, a touchy subject (idiom)",
+   "pos": "phrase",
+   "ex": "Das Gendern ist ein heißes Eisen, das kaum ein Politiker gern anfasst.",
+   "ex_en": "Gender-inclusive language is a hot potato that hardly any politician likes to touch."
+  },
+  {
+   "de": "die Gemüter erhitzen",
+   "en": "to inflame passions, to cause heated debate",
+   "pos": "phrase",
+   "ex": "Kaum ein Thema erhitzt die Gemüter so sehr wie die Rechtschreibung.",
+   "ex_en": "Hardly any topic inflames passions as much as spelling."
+  },
+  {
+   "de": "die Haarspalterei",
+   "en": "hair-splitting",
+   "pos": "noun",
+   "ex": "Für die einen ist das Haarspalterei, für die anderen eine Frage der Gerechtigkeit.",
+   "ex_en": "For some it's hair-splitting, for others a question of fairness.",
+   "plural": "die Haarspaltereien"
+  },
+  {
+   "de": "jdn. beim Wort nehmen",
+   "en": "to take someone at their word",
+   "pos": "phrase",
+   "ex": "Sie haben versprochen zu helfen – ich nehme Sie beim Wort.",
+   "ex_en": "You promised to help – I'm taking you at your word."
+  },
+  {
+   "de": "nach Worten ringen",
+   "en": "to struggle for words",
+   "pos": "phrase",
+   "ex": "Nach der Nachricht rang sie sichtlich nach Worten.",
+   "ex_en": "After the news she was visibly struggling for words."
+  },
+  {
+   "de": "jdm. liegt etwas auf der Zunge",
+   "en": "something is on the tip of one's tongue",
+   "pos": "phrase",
+   "ex": "Der Name liegt mir auf der Zunge, aber er fällt mir nicht ein.",
+   "ex_en": "The name is on the tip of my tongue, but I can't think of it."
+  },
+  {
+   "de": "kein Blatt vor den Mund nehmen",
+   "en": "not to mince one's words",
+   "pos": "phrase",
+   "ex": "Die Linguistin nimmt in Interviews kein Blatt vor den Mund.",
+   "ex_en": "The linguist doesn't mince her words in interviews."
+  },
+  {
+   "de": "jdm. etw. in den Mund legen",
+   "en": "to put words into someone's mouth",
+   "pos": "phrase",
+   "ex": "Das habe ich nie gesagt – legen Sie mir nichts in den Mund!",
+   "ex_en": "I never said that – don't put words into my mouth!"
+  },
+  {
+   "de": "die Sprachwissenschaft",
+   "en": "linguistics (≈ die Linguistik)",
+   "pos": "noun",
+   "ex": "In der Sprachwissenschaft ist diese These seit Jahrzehnten umstritten.",
+   "ex_en": "In linguistics this thesis has been controversial for decades.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Weltsicht",
+   "en": "world view, way of seeing the world (≈ das Weltbild)",
+   "pos": "noun",
+   "ex": "Bestimmt unsere Muttersprache unsere Weltsicht?",
+   "ex_en": "Does our mother tongue determine our view of the world?",
+   "plural": "die Weltsichten"
+  },
+  {
+   "de": "die Kategorie",
+   "en": "category",
+   "pos": "noun",
+   "ex": "Sprachen teilen Farben in unterschiedlich viele Kategorien ein.",
+   "ex_en": "Languages divide colours into different numbers of categories.",
+   "plural": "die Kategorien"
+  },
+  {
+   "de": "einteilen in + Akk.",
+   "en": "to divide into, to classify; separable",
+   "pos": "verb",
+   "ex": "Nicht jede Sprache teilt die Zeit in Vergangenheit, Gegenwart und Zukunft ein.",
+   "ex_en": "Not every language divides time into past, present and future.",
+   "forms": "teilt ein, teilte ein, hat eingeteilt"
+  },
+  {
+   "de": "etwas auf den Begriff bringen",
+   "en": "to sum something up in a word or concept, to pin something down",
+   "pos": "phrase",
+   "ex": "Sie hat das Problem treffend auf den Begriff gebracht.",
+   "ex_en": "She aptly pinned down the problem."
+  },
+  {
+   "de": "die Begrifflichkeit",
+   "en": "terminology, set of concepts (formal)",
+   "pos": "noun",
+   "ex": "Wir sollten uns zunächst über die Begrifflichkeiten einigen.",
+   "ex_en": "We should first agree on the terminology.",
+   "plural": "die Begrifflichkeiten"
+  },
+  {
+   "de": "bedingen",
+   "en": "to cause, to determine (formal; ≈ verursachen, bewirken)",
+   "pos": "verb",
+   "ex": "Ob die Sprache das Denken bedingt oder umgekehrt, ist schwer zu klären.",
+   "ex_en": "Whether language determines thought or the other way round is hard to establish.",
+   "forms": "bedingt, bedingte, hat bedingt"
+  },
+  {
+   "de": "sich niederschlagen in + Dat.",
+   "en": "to be reflected in, to manifest itself in",
+   "pos": "verb",
+   "ex": "Gesellschaftliche Veränderungen schlagen sich immer auch in der Sprache nieder.",
+   "ex_en": "Social changes are always reflected in language too.",
+   "forms": "schlägt sich nieder, schlug sich nieder, hat sich niedergeschlagen"
+  },
+  {
+   "de": "die Verkehrssprache",
+   "en": "lingua franca",
+   "pos": "noun",
+   "ex": "Englisch ist heute die Verkehrssprache der Wissenschaft.",
+   "ex_en": "English is today the lingua franca of science.",
+   "plural": "die Verkehrssprachen"
+  },
+  {
+   "de": "die Amtssprache",
+   "en": "official language",
+   "pos": "noun",
+   "ex": "In der Schweiz ist auch Italienisch eine Amtssprache des Bundes.",
+   "ex_en": "In Switzerland, Italian is also an official language of the federal government.",
+   "plural": "die Amtssprachen"
+  },
+  {
+   "de": "die Herkunftssprache",
+   "en": "heritage language, language of origin",
+   "pos": "noun",
+   "ex": "Viele Schulen bieten inzwischen Unterricht in der Herkunftssprache an.",
+   "ex_en": "Many schools now offer lessons in pupils' heritage languages.",
+   "plural": "die Herkunftssprachen"
+  },
+  {
+   "de": "die Bildungssprache",
+   "en": "academic language (the language of school and education)",
+   "pos": "noun",
+   "ex": "Kinder brauchen nicht nur Alltagsdeutsch, sondern auch Bildungssprache.",
+   "ex_en": "Children need not only everyday German but also academic language.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Sprachbarriere",
+   "en": "language barrier",
+   "pos": "noun",
+   "ex": "Die Sprachbarriere war anfangs größer als gedacht.",
+   "ex_en": "The language barrier was bigger than expected at first.",
+   "plural": "die Sprachbarrieren"
+  },
+  {
+   "de": "die Verständigung",
+   "en": "communication, mutual understanding",
+   "pos": "noun",
+   "ex": "Ohne gemeinsame Sprache ist Verständigung mühsam, aber nicht unmöglich.",
+   "ex_en": "Without a common language, communication is laborious but not impossible.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "aussterben",
+   "en": "to die out; separable",
+   "pos": "verb",
+   "ex": "Schätzungen zufolge stirbt alle paar Wochen irgendwo auf der Welt eine Sprache aus.",
+   "ex_en": "By some estimates, a language dies out somewhere in the world every few weeks.",
+   "forms": "stirbt aus, starb aus, ist ausgestorben"
+  },
+  {
+   "de": "sich behaupten (gegen + Akk.)",
+   "en": "to hold one's own (against)",
+   "pos": "verb",
+   "ex": "Das Sorbische behauptet sich trotz allem in einigen Dörfern der Lausitz.",
+   "ex_en": "Sorbian is holding its own in spite of everything in some villages in Lusatia.",
+   "forms": "behauptet sich, behauptete sich, hat sich behauptet"
+  },
+  {
+   "de": "wortgewandt",
+   "en": "eloquent, articulate",
+   "pos": "adj",
+   "ex": "Die wortgewandte Moderatorin ließ niemanden ausweichen.",
+   "ex_en": "The articulate presenter let nobody dodge the question."
+  },
+  {
+   "de": "die Ausdrucksweise",
+   "en": "way of expressing oneself, phrasing",
+   "pos": "noun",
+   "ex": "Ihre Ausdrucksweise ist für einen Bewerbungsbrief zu salopp.",
+   "ex_en": "Her phrasing is too casual for a letter of application.",
+   "plural": "die Ausdrucksweisen"
+  },
+  {
+   "de": "salopp",
+   "en": "casual, slangy (of language or clothes)",
+   "pos": "adj",
+   "ex": "In der Werbung ist der saloppe Ton längst Standard.",
+   "ex_en": "In advertising the casual tone has long been standard."
+  },
+  {
+   "de": "die Wortwahl",
+   "en": "choice of words",
+   "pos": "noun",
+   "ex": "Mit seiner Wortwahl hat der Minister viele verärgert.",
+   "ex_en": "The minister annoyed many people with his choice of words.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "mehrdeutig / zweideutig",
+   "en": "ambiguous / ambiguous, often with a suggestive second meaning",
+   "pos": "adj",
+   "ex": "Der Werbespruch ist absichtlich zweideutig.",
+   "ex_en": "The advertising slogan is deliberately suggestive."
+  },
+  {
+   "de": "umschreiben",
+   "en": "to paraphrase, to describe in other words; inseparable (≠ úmschreiben = to rewrite)",
+   "pos": "verb",
+   "ex": "Wenn dir ein Wort fehlt, umschreib es einfach.",
+   "ex_en": "If you don't know a word, just paraphrase it.",
+   "forms": "umschreibt, umschrieb, hat umschrieben"
+  },
+  {
+   "de": "durchschauen",
+   "en": "to see through (a person, a trick); inseparable",
+   "pos": "verb",
+   "ex": "Die Manipulation durch Sprache ist oft schwer zu durchschauen.",
+   "ex_en": "Manipulation through language is often hard to see through.",
+   "forms": "durchschaut, durchschaute, hat durchschaut"
+  },
+  {
+   "de": "unterstellen + Dat.",
+   "en": "to insinuate, to impute (jdm. etwas); inseparable (≠ únterstellen = to store, to shelter)",
+   "pos": "verb",
+   "ex": "Man sollte der Gegenseite keine bösen Absichten unterstellen.",
+   "ex_en": "You shouldn't impute bad intentions to the other side.",
+   "forms": "unterstellt, unterstellte, hat unterstellt"
+  },
+  {
+   "de": "übertreiben",
+   "en": "to exaggerate; inseparable",
+   "pos": "verb",
+   "ex": "Wer behauptet, das Deutsche gehe unter, übertreibt maßlos.",
+   "ex_en": "Anyone who claims German is going under is wildly exaggerating.",
+   "forms": "übertreibt, übertrieb, hat übertrieben"
+  },
+  {
+   "de": "auf die Goldwaage legen",
+   "en": "to take literally, to weigh every word (idiom: jedes Wort auf die Goldwaage legen)",
+   "pos": "phrase",
+   "ex": "In der Kneipe muss man nicht jedes Wort auf die Goldwaage legen.",
+   "ex_en": "In the pub you don't have to weigh every word."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "wortbildung-ableitung-c1",
+   "title": "Wortbildung (C1): Ableitung mit -heit/-keit/-ung/-tum, -mäßig/-haft/-los/-bar",
+   "explain": "German builds an enormous vocabulary from a small number of stems. At C1 you're expected to **recognise** derived words instantly (in Lesen and Hören) and to **produce** the right noun or adjective (in Schreiben, where Nominalstil demands it).\n\n**Noun suffixes – all predictable in gender**\n\n| suffix | from | meaning | examples | gender |\n|---|---|---|---|---|\n| **-heit** | adjectives, some nouns | quality, state | *frei → die Frei**heit**, krank → die Krank**heit**, das Kind → die Kind**heit*** | **die** |\n| **-keit** | adjectives in *-bar, -ig, -lich, -sam, -el, -er* | quality | *möglich → die Möglich**keit**, einsam → die Einsam**keit**, übersetzbar → die Übersetzbar**keit*** | **die** |\n| **-igkeit** | some short adjectives | quality | *genau → die Genau**igkeit**, müde → die Müd**igkeit**, leicht → die Leicht**igkeit*** | **die** |\n| **-ung** | verb stems | action or its result | *bedeuten → die Bedeut**ung**, wahrnehmen → die Wahrnehm**ung*** | **die** |\n| **-tum** | nouns, adjectives, verbs | collective, state, domain | *das Eigen**tum**, das Wachs**tum**, das Brauch**tum** – but **der** Irr**tum**, **der** Reich**tum*** | **das** (2 exceptions) |\n\n**Adjective suffixes – each has a meaning**\n\n| suffix | meaning | examples |\n|---|---|---|\n| **-bar** | *can be done* (passive meaning, from transitive verbs) | *übersetz**bar**, mach**bar**, unvorstell**bar*** |\n| **-los** | *without* | *wort**los**, ratlos, mühe**los**, sprach**los*** |\n| **-haft** | *like, having the nature of*; often negative | *fehler**haft** (faulty), zweifel**haft**, lücken**haft**, meister**haft*** |\n| **-mäßig** | *according to / as regards* | *regel**mäßig**, plan**mäßig**, gefühls**mäßig**, verhältnis**mäßig*** |\n\n**Examples**\n- *Die **Wandelbarkeit** der Sprache wird oft unterschätzt.* – How changeable language is, is often underestimated. (*wandeln → wandel**bar** → Wandelbar**keit***: suffixes stack!)\n\n**Building it step by step**\n1. Noun from an adjective: does it end in *-bar, -ig, -lich, -sam*? → **-keit**. Otherwise usually **-heit** (*Klarheit, Sicherheit*), with a few *-igkeit* forms you must learn (*Genauigkeit, Neuigkeit, Schnelligkeit, Müdigkeit*).\n2. Noun from a verb: **-ung** for most transitive verbs (*erklären → Erklärung*).\n3. Adjective \"that can be X-ed\": verb stem + **-bar**; negate with **un-**: *unübersetzbar*.\n\n**Register and fine distinctions**\n1. **-los vs -frei.** *-los* = lacking something (often negative: *arbeitslos* = unemployed); *-frei* = free from something unwanted (*arbeitsfrei* = a day off, *fehlerfrei*, *alkoholfrei*). *fehlerlos* and *fehlerfrei* are close; *arbeitslos* ≠ *arbeitsfrei*.\n2. **-mäßig is overused in speech.** *Wettermäßig war's super, sprachmäßig bin ich fit* – fine in conversation, but sloppy in writing. Write *Was das Wetter betrifft / sprachlich / hinsichtlich der Sprache*. Established words like *regelmäßig, planmäßig, verhältnismäßig* are of course fine everywhere.\n4. **-bar only with transitive verbs**: *lesbar, essbar*, but not ~~schlafbar~~. The meaning is passive: *ein lesbarer Text* = a text that can be read.\n\n**More building blocks at C1**\nAt B2 (b2-12) you met the verb prefixes one by one. Here is what they do, which helps you guess new verbs in Lesen:\n\n| prefix | effect | examples |\n|---|---|---|\n| **be-** | makes a verb transitive | *antworten auf → **be**antworten; sprechen über → **be**sprechen* |\n| **ent-** | removes or reverses | *entlasten, entschlüsseln, entkräften* |\n| **er-** | reaches a result | *erarbeiten, erkämpfen, erreichen* |\n| **ver-** | changes state, or goes wrong | *verbessern, verschlechtern; sich **ver**sprechen* (to misspeak) |\n| **zer-** | breaks into pieces | *zerstören, zerreden* |\n\nFormal adjectives also use these second elements: **-wert** (*lesenswert*: worth reading), **-würdig** (*fragwürdig*: questionable), **-fähig** (*lernfähig*: able to learn), **-pflichtig** (*gebührenpflichtig*: subject to a fee), **-gerecht** (*geschlechtergerecht*: gender-fair).",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Die ___ der Übersetzung hat die Jury beeindruckt. (genau)",
+     "answers": [
+      "Genauigkeit"
+     ],
+     "en": "The accuracy of the translation impressed the jury."
+    },
+    {
+     "type": "gap",
+     "prompt": "Nach dem Umzug litt sie unter großer ___. (einsam)",
+     "answers": [
+      "Einsamkeit"
+     ],
+     "en": "After the move she suffered from great loneliness."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das war ein ___ – ich hatte die Zahlen verwechselt. (irren)",
+     "answers": [
+      "Irrtum"
+     ],
+     "en": "That was a mistake – I had mixed up the figures."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which article is correct? ___ Wachstum der Großstädte verändert auch die Sprache.",
+     "options": [
+      "Der",
+      "Die",
+      "Das"
+     ],
+     "answer": 2,
+     "explain": "Nouns in *-tum* are neuter (*das Wachstum, das Eigentum*), except *der Irrtum* and *der Reichtum*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Gedichte sind oft nur schwer ___. (übersetzen + -bar)",
+     "answers": [
+      "übersetzbar"
+     ],
+     "en": "Poems are often very hard to translate."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Übersetzung ist ___: Sie enthält zahlreiche Fehler. (Fehler + -haft)",
+     "answers": [
+      "fehlerhaft"
+     ],
+     "en": "The translation is faulty: it contains numerous errors."
+    },
+    {
+     "type": "choice",
+     "prompt": "Am 1. Mai ist in Deutschland Feiertag. Der Tag ist also für die meisten Beschäftigten ___.",
+     "options": [
+      "arbeitslos",
+      "arbeitsfrei",
+      "arbeitsmäßig"
+     ],
+     "answer": 1,
+     "explain": "*arbeitsfrei* = a day without work (positive); *arbeitslos* = unemployed."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence suits a formal report?",
+     "options": [
+      "Sprachmäßig sind die Teilnehmer sehr unterschiedlich.",
+      "Hinsichtlich ihrer Sprachkenntnisse unterscheiden sich die Teilnehmer stark.",
+      "Sprachkenntnismäßig gibt es große Unterschiede."
+     ],
+     "answer": 1,
+     "explain": "Ad hoc *-mäßig* formations are colloquial. In writing use *hinsichtlich + Gen.*, *was … betrifft* or an adjective such as *sprachlich*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Sie sah mich ___ an und verließ den Raum.",
+     "options": [
+      "wortlos",
+      "wortfrei",
+      "unwörtlich"
+     ],
+     "answer": 0,
+     "explain": "*-los* = without: *wortlos* = without a word."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use an adjective in *-bar*: Man kann den Unterschied kaum hören.",
+     "answers": [
+      "Der Unterschied ist kaum hörbar.",
+      "Der Unterschied ist kaum zu hören."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use *un-…-bar*: So eine Welt ohne Sprache kann man sich nicht vorstellen.",
+     "answers": [
+      "So eine Welt ohne Sprache ist unvorstellbar.",
+      "Eine solche Welt ohne Sprache ist unvorstellbar."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Nominalise the dass-clause: Dass sich die Sprache verändert, ist unvermeidlich.",
+     "answers": [
+      "Die Veränderung der Sprache ist unvermeidlich.",
+      "Der Wandel der Sprache ist unvermeidlich.",
+      "Die Veränderung der Sprache ist unvermeidbar.",
+      "Der Sprachwandel ist unvermeidlich."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Die",
+      "Mehrdeutigkeit",
+      "des",
+      "Begriffs",
+      "ist",
+      "kaum",
+      "vermeidbar",
+      "."
+     ],
+     "answers": [
+      "Die Mehrdeutigkeit des Begriffs ist kaum vermeidbar.",
+      "Die Mehrdeutigkeit des Begriffs ist kaum vermeidbar"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Studentin löste die Aufgabe ___ und mit großer ___. (Mühe + -los | leicht)",
+     "answers": [
+      "mühelos | Leichtigkeit"
+     ],
+     "en": "The student solved the task effortlessly and with great ease."
+    },
+    {
+     "type": "translate",
+     "prompt": "The changeability of language is often underestimated.",
+     "answers": [
+      "Die Wandelbarkeit der Sprache wird oft unterschätzt.",
+      "Die Veränderbarkeit der Sprache wird oft unterschätzt.",
+      "Die Wandelbarkeit von Sprache wird oft unterschätzt.",
+      "Die Veränderbarkeit von Sprache wird oft unterschätzt.",
+      "Die Wandelbarkeit der Sprache wird häufig unterschätzt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie ___ die Frage sofort. (be- + antworten, Präteritum)",
+     "answers": [
+      "beantwortete"
+     ],
+     "en": "She answered the question at once."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ein Buch, das es wert ist, gelesen zu werden, ist ___.",
+     "answers": [
+      "lesenswert"
+     ],
+     "en": "A book that deserves to be read is worth reading."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Forscher konnten die alte Inschrift endlich ___.",
+     "options": [
+      "verschlüsseln",
+      "zerschlüsseln",
+      "entschlüsseln"
+     ],
+     "answer": 2,
+     "explain": "*ent-* reverses: *entschlüsseln* = decode, while *verschlüsseln* = encrypt. *zerschlüsseln* doesn't exist."
+    },
+    {
+     "type": "choice",
+     "prompt": "Im Vortrag hat er *Studie* statt *Stelle* gesagt: Er hat sich ___.",
+     "options": [
+      "besprochen",
+      "versprochen",
+      "zersprochen"
+     ],
+     "answer": 1,
+     "explain": "*sich versprechen* = to misspeak: *ver-* here means something went wrong. *etwas besprechen* = to discuss something."
+    },
+    {
+     "type": "gap",
+     "prompt": "Viele zweifeln an der ___ (sinnhaft) ihrer Erwerbsarbeit.",
+     "answers": [
+      "Sinnhaftigkeit"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die ___ (wertschätzen) durch die Kollegen zählt oft mehr als das Gehalt.",
+     "answers": [
+      "Wertschätzung"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use an adjective with -bar: Diese Bürde kann man nicht tragen.",
+     "answers": [
+      "Diese Bürde ist untragbar."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Sprachmäßig sind die Teilnehmer des Kurses sehr unterschiedlich, was die Planung des Unterrichts erschwert.",
+     "answers": [
+      "Sprachlich sind die Teilnehmer des Kurses sehr unterschiedlich, was die Planung des Unterrichts erschwert.",
+      "Hinsichtlich ihrer Sprachkenntnisse sind die Teilnehmer des Kurses sehr unterschiedlich, was die Planung des Unterrichts erschwert.",
+      "Hinsichtlich ihrer Sprachkenntnisse unterscheiden sich die Teilnehmer des Kurses stark, was die Planung des Unterrichts erschwert.",
+      "Was ihre Sprachkenntnisse betrifft, sind die Teilnehmer des Kurses sehr unterschiedlich, was die Planung des Unterrichts erschwert.",
+      "In sprachlicher Hinsicht sind die Teilnehmer des Kurses sehr unterschiedlich, was die Planung des Unterrichts erschwert.",
+      "Die Sprachkenntnisse der Teilnehmer des Kurses sind sehr unterschiedlich, was die Planung des Unterrichts erschwert."
+     ],
+     "explain": "Ad-hoc *-mäßig* (*sprachmäßig, wettermäßig*) is fine in speech but sloppy in writing. Use *sprachlich* or *hinsichtlich + Gen.* Established words such as *regelmäßig* are fine."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die ___ (wandeln + -bar + -keit) der Sprache wird in der öffentlichen Debatte oft unterschätzt. Viele Anglizismen gelten als ___ (vermeiden + -bar), doch ihre ___ (übersetzen + -ung) ist nicht immer möglich. Ein Text ist nicht schon deshalb ___ (Fehler + -haft), weil er Fremdwörter enthält. Entscheidend ist vielmehr seine ___ (verständlich + -keit). Die Sprachwissenschaft beobachtet diese Entwicklung ___ (Regel + -mäßig).",
+     "answers": [
+      "Wandelbarkeit | vermeidbar | Übersetzung | fehlerhaft | Verständlichkeit | regelmäßig"
+     ],
+     "en": "How changeable language is, is often underestimated in public debate. Many anglicisms are considered avoidable, but translating them is not always possible. A text is not faulty just because it contains foreign words. What matters is rather its comprehensibility. Linguistics observes this development regularly."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of formal German, write a statement for a language association on whether anglicisms in official texts are a problem.",
+     "criteria": "Formal statement register. At least four derived words used correctly, from at least three of these groups: nouns in -heit/-keit/-ung/-tum, adjectives in -bar, -los, -haft, -mäßig (established words only). Correct genders. No ad-hoc -mäßig such as sprachmäßig, and no invented derivations. 3-5 sentences.",
+     "model": "Die Verwendung von Anglizismen ist in amtlichen Texten nicht grundsätzlich fehlerhaft. Problematisch wird sie jedoch dort, wo die Verständlichkeit leidet. Für viele englische Begriffe gibt es eine klare Übersetzung, sodass sie durchaus vermeidbar wären. Eine regelmäßige Überprüfung behördlicher Schreiben wäre daher sinnvoll."
+    }
+   ]
+  },
+  {
+   "id": "praefixverben-trennbar-untrennbar-c1",
+   "title": "Untrennbare und trennbare Präfixverben: über-, unter-, um-, durch-, wieder-",
+   "explain": "Verbs with **über-, unter-, um-, durch-** (and, rarely, **wieder-**) can be **separable** or **inseparable** – sometimes the *same* verb is both, with different meanings. This matters for meaning, for the Perfekt and for the *zu*-infinitive.\n\n| | separable | inseparable |\n|---|---|---|\n| stress | on the **prefix**: *ÚMfahren* | on the **verb**: *umFÁHren* |\n| meaning | usually **literal, spatial** | usually **figurative**, often transitive |\n| present | *Er **fährt** den Radfahrer **um**.* | *Er **umfährt** den Stau.* |\n| Partizip II | ***umgefahren*** (ge- in the middle) | ***umfahren*** (no ge-) |\n| zu-infinitive | ***umzufahren*** | ***zu umfahren*** |\n\n**Key pairs**\n\n| separable (stressed prefix) | inseparable (stressed verb) |\n|---|---|\n| *úmschreiben* – to rewrite: *Ich habe den Text **umgeschrieben**.* | *umschréiben* – to paraphrase: *Er hat das Wort **umschrieben**.* |\n| *dúrchsetzen* – to push through: *Sie hat die Reform **durchgesetzt**.* | *durchsétzen* – to permeate: *Der Text ist mit Anglizismen **durchsetzt**.* |\n| *dúrchschauen* – to look through (a window): *Schau mal durch!* | *durchscháuen* – to see through (a trick): *Ich habe ihn **durchschaut**.* |\n| *úmgehen mit* – to deal with: *Er **geht** gut mit Kritik **um**.* (sein) | *umgéhen* – to circumvent, avoid: *Sie **umging** die Frage.* (haben) |\n| *ǘbersetzen* – to ferry across: *Wir **setzten** ans Ufer **über**.* | *übersétzen* – to translate: *Sie **übersetzt** Romane.* |\n| *únterstellen* – to store: *Ich **stelle** das Rad im Hof **unter**.* | *unterstéllen* – to insinuate: *Sie **unterstellt** mir Absichten.* |\n| *wíederholen* – to fetch back: *Er **holte** das Buch **wieder**.* | *wiederhólen* – to repeat: *Sie **wiederholt** die Regel.* |\n\nAlways inseparable: *übertreiben, überzeugen, unterbrechen, unterscheiden, unterschätzen, überraschen*. Usually separable: *wiedersehen, wiedergeben, wiedererkennen, untergehen*. *unterhalten* (to entertain, to converse; *sich unterhalten*) is inseparable.\n\n**Examples**\n- *Wenn dir ein Begriff fehlt, **umschreib** ihn.* – If a word escapes you, paraphrase it.\n- *Der Autor hat das Kapitel dreimal **umgeschrieben**.* – The author rewrote the chapter three times.\n- *Es ist schwer, solche Manipulation **zu durchschauen**.* – It's hard to see through manipulation like that.\n- *Mit Kritik kann er nicht gut **umgehen**.* – He doesn't handle criticism well.\n\n**Building it step by step**\n1. Ask: literal/spatial (around, over, through, under physically)? → probably separable. Figurative/abstract? → probably inseparable.\n2. Separable: prefix to the end in main clauses, *-ge-* and *-zu-* in the middle (*umgeschrieben, umzuschreiben*).\n3. Inseparable: prefix stays, **no ge-**, *zu* before the verb (*umschrieben, zu umschreiben*). Perfekt with *haben* when transitive, even with motion verbs: *Er **hat** den Stau umfahren* (but *Er **ist** übergesetzt*).\n\n**Pitfalls**\n1. **Spoken stress gives it away.** In Hören, listen for the stress: *Er hat den Mann ÚMgefahren* (knocked down) vs *Er hat den Mann umFÁHren* (driven around him). In your own speech, wrong stress can make you say the opposite.\n2. **Don't add ge- to inseparable verbs**: ~~übergesetzt~~ for *translated* ✗ → *übersetzt*; ~~umgeschrieben~~ for *paraphrased* ✗ → *umschrieben*.\n3. **Register.** The inseparable, figurative verbs (*umgehen, unterstellen, durchsetzen = permeate*) are typical of written and formal German; in conversation people often choose simpler alternatives (*vermeiden, vorwerfen, voller …*).",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Sie hat den Roman aus dem Polnischen ___.",
+     "answers": [
+      "übersetzt"
+     ],
+     "en": "She translated the novel from Polish."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Fähre hat uns ans andere Ufer ___.",
+     "answers": [
+      "übergesetzt"
+     ],
+     "en": "The ferry took us across to the other bank."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Text war so schlecht, dass ich ihn komplett ___ habe. (umschreiben = rewrite)",
+     "answers": [
+      "umgeschrieben"
+     ],
+     "en": "The text was so bad that I rewrote it completely."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Bericht ist mit Anglizismen ___. (durchsetzen = permeate)",
+     "answers": [
+      "durchsetzt"
+     ],
+     "en": "The report is full of Anglicisms."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Ministerin hat das Gesetz gegen viele Widerstände ___. (durchsetzen = push through)",
+     "answers": [
+      "durchgesetzt"
+     ],
+     "en": "The minister pushed the law through against a lot of resistance."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Lkw hat beim Rückwärtsfahren ein Verkehrsschild ___.",
+     "options": [
+      "umfahren",
+      "umgefahren",
+      "umzufahren"
+     ],
+     "answer": 1,
+     "explain": "Knocking something over is literal and separable: *fährt … um → hat umgefahren*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wir haben den Stau über die Landstraße ___.",
+     "options": [
+      "umgefahren",
+      "umfahren",
+      "umgefahrt"
+     ],
+     "answer": 1,
+     "explain": "To drive around/avoid is inseparable: *umfährt → hat umfahren* (no ge-)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Politikerin versuchte, die unangenehme Frage ___.",
+     "options": [
+      "umzugehen",
+      "zu umgehen",
+      "umgehen zu"
+     ],
+     "answer": 1,
+     "explain": "*umgehen* = to avoid/circumvent is inseparable, so *zu* comes before it: *zu umgehen*. (*umzugehen* belongs to *umgehen mit* = to deal with.)"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe ihn sofort ___ – er wollte nur an mein Geld. (durchschauen)",
+     "answers": [
+      "durchschaut"
+     ],
+     "en": "I saw through him immediately – he was only after my money."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Sie hat das Gesetz übertreten.* Where is the stress?",
+     "options": [
+      "ÜBERtreten – separable",
+      "überTREten – inseparable",
+      "on both syllables equally"
+     ],
+     "answer": 1,
+     "explain": "*übertreten* (to break a law) is inseparable and figurative: stress on the verb, *übertreten* without ge-. *Er ist zu einer anderen Partei übergetreten* (switched sides) is the separable, stressed-prefix verb."
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the Perfekt: Er unterstellt mir böse Absichten.",
+     "answers": [
+      "Er hat mir böse Absichten unterstellt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the Perfekt: Ich stelle mein Fahrrad im Hof unter.",
+     "answers": [
+      "Ich habe mein Fahrrad im Hof untergestellt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the Präsens: Die Dozentin hat die Regel noch einmal wiederholt.",
+     "answers": [
+      "Die Dozentin wiederholt die Regel noch einmal."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Mit",
+      "Kritik",
+      "kann",
+      "er",
+      "nicht",
+      "gut",
+      "umgehen",
+      "."
+     ],
+     "answers": [
+      "Mit Kritik kann er nicht gut umgehen.",
+      "Er kann mit Kritik nicht gut umgehen.",
+      "Er kann nicht gut mit Kritik umgehen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We talked for hours about language and thought.",
+     "answers": [
+      "Wir haben uns stundenlang über Sprache und Denken unterhalten.",
+      "Wir unterhielten uns stundenlang über Sprache und Denken.",
+      "Wir haben uns stundenlang über die Sprache und das Denken unterhalten.",
+      "Wir unterhielten uns stundenlang über die Sprache und das Denken.",
+      "Wir haben uns stundenlang über Sprache und das Denken unterhalten."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She deliberately avoided the question.",
+     "answers": [
+      "Sie hat die Frage bewusst umgangen.",
+      "Sie umging die Frage bewusst.",
+      "Sie hat die Frage absichtlich umgangen.",
+      "Sie umging die Frage absichtlich.",
+      "Sie hat die Frage gezielt umgangen.",
+      "Sie umging die Frage gezielt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der neue Assistent ___ die Hierarchie im Institut (unterschätzen, Präteritum).",
+     "answers": [
+      "unterschätzte"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the Präsens: Sie hat ihre Laufbahn unterbrochen und eine Auszeit genommen.",
+     "answers": [
+      "Sie unterbricht ihre Laufbahn und nimmt eine Auszeit."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put into the Perfekt: Er übersetzt den Bericht über die Leistungsgesellschaft.",
+     "answers": [
+      "Er hat den Bericht über die Leistungsgesellschaft übersetzt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie hat die Regel ___ (umgehen, Partizip II). Das war unzulässig.",
+     "answers": [
+      "umgangen"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Der Roman wurde in über dreißig Sprachen übergesetzt, und auch die Verfilmung war ein großer Erfolg.",
+     "answers": [
+      "Der Roman wurde in über dreißig Sprachen übersetzt, und auch die Verfilmung war ein großer Erfolg."
+     ],
+     "explain": "To translate is the **inseparable** *übersetzen*, so there is no *ge-*: *übersetzt*. Separable *übergesetzt* means ferried across, by boat for example."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Autor hat sein Manuskript mehrfach ___ (umschreiben: to rewrite). Schwierige Fachbegriffe hat er dabei ___ (umschreiben: to paraphrase). Anglizismen versuchte er konsequent zu ___ (umgehen: to avoid). Manche Kritiker haben ihm deshalb ___ (unterstellen: to insinuate), er lehne Fremdwörter grundsätzlich ab. Sein Buch wurde dennoch in viele Sprachen ___ (übersetzen), und sein Stil hat sich ___ (durchsetzen: to prevail).",
+     "answers": [
+      "umgeschrieben | umschrieben | umgehen | unterstellt | übersetzt | durchgesetzt"
+     ],
+     "en": "The author rewrote his manuscript several times. He paraphrased difficult technical terms in the process. He tried consistently to avoid anglicisms. Some critics therefore insinuated that he rejected foreign words on principle. His book was nevertheless translated into many languages, and his style has prevailed."
+    },
+    {
+     "type": "free",
+     "prompt": "In 3-5 sentences of neutral to formal German, report how a publisher adapted a difficult text for a foreign audience.",
+     "criteria": "Neutral to formal written register. At least three verbs with über-, unter-, um- or durch-, at least one separable and one inseparable, with correct Partizip II (no ge- in inseparable verbs) and, in at least one case, a correct zu-infinitive (umzuschreiben vs zu umschreiben). The meaning must match the separable or inseparable reading. 3-5 sentences.",
+     "model": "Der Verlag ließ den Text von zwei Fachleuten übersetzen. Mehrere Kapitel wurden dabei vollständig umgeschrieben, weil sie ohne Vorwissen kaum verständlich gewesen wären. Fachbegriffe versuchte man nicht zu umgehen, sondern zu umschreiben. Am Ende setzte sich die Fassung durch, die dem Original am nächsten kam."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Denken wir, wie wir sprechen? (Vorlesungsmitschnitt)",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Guten Morgen, meine Damen und Herren. Ich möchte heute mit einer kleinen Übung beginnen: Zeigen Sie bitte, ohne lange nachzudenken, nach Norden.",
+    "en": "Good morning, ladies and gentlemen. I'd like to start today with a small exercise: please point north without thinking about it for long."
+   },
+   {
+    "de": "Ich sehe, die Meinungen gehen auseinander – und das ist keineswegs ein Vorwurf.",
+    "en": "I see that opinions differ – and that is by no means a reproach."
+   },
+   {
+    "de": "Sprecherinnen und Sprecher des Guugu Yimithirr, einer Sprache im Nordosten Australiens, hätten mit dieser Aufgabe keinerlei Mühe.",
+    "en": "Speakers of Guugu Yimithirr, a language in north-eastern Australia, would have no difficulty at all with this task."
+   },
+   {
+    "de": "Ihre Sprache kennt für die Beschreibung von Lagen im Raum kaum Wörter wie „links“ oder „rechts“; stattdessen sagt man sinngemäß: „Die Tasse steht westlich von deinem Teller.“",
+    "en": "Their language has hardly any words like 'left' or 'right' for describing positions in space; instead people say, roughly, 'The cup is west of your plate.'"
+   },
+   {
+    "de": "Wer so spricht, muss jederzeit wissen, wo die Himmelsrichtungen liegen – und tatsächlich orientieren sich diese Menschen mit einer Genauigkeit, die uns unvorstellbar erscheint.",
+    "en": "Anyone who speaks like this has to know at all times where the points of the compass are – and these people do indeed orient themselves with a precision that seems unimaginable to us."
+   },
+   {
+    "de": "Damit sind wir mitten in einer der ältesten Fragen der Sprachwissenschaft: Prägt die Sprache, die wir sprechen, die Art, wie wir denken?",
+    "en": "That takes us right into one of the oldest questions in linguistics: does the language we speak shape the way we think?"
+   },
+   {
+    "de": "In ihrer radikalen Form, die man meist mit Benjamin Lee Whorf verbindet, lautet die These: Die Sprache bestimmt unser Denken; was keine Sprache benennt, können ihre Sprecher gar nicht erfassen.",
+    "en": "In its radical form, usually associated with Benjamin Lee Whorf, the thesis runs: language determines our thought; what a language does not name, its speakers cannot grasp at all."
+   },
+   {
+    "de": "Diese starke Version gilt heute als widerlegt.",
+    "en": "This strong version is now considered refuted."
+   },
+   {
+    "de": "Menschen können durchaus Unterschiede wahrnehmen, für die ihre Sprache kein eigenes Wort hat – sonst gäbe es ja auch keine Wortneuschöpfungen.",
+    "en": "People are perfectly capable of perceiving differences for which their language has no word of its own – otherwise there would be no new words at all."
+   },
+   {
+    "de": "Interessanter ist die schwache Version: Sprache lenkt unsere Aufmerksamkeit.",
+    "en": "More interesting is the weak version: language directs our attention."
+   },
+   {
+    "de": "Wer im Russischen zwischen „goluboj“ und „sinij“ – hellblau und dunkelblau – unterscheiden muss, unterscheidet diese Farbtöne in Experimenten tatsächlich etwas schneller.",
+    "en": "Those who have to distinguish between 'goluboy' and 'siniy' – light blue and dark blue – in Russian do in fact tell these shades apart slightly faster in experiments."
+   },
+   {
+    "de": "Der Effekt ist messbar, aber klein; von einer anderen Weltsicht zu sprechen, wäre wohl übertrieben.",
+    "en": "The effect is measurable but small; to speak of a different world view would probably be an exaggeration."
+   },
+   {
+    "de": "Mithin wäre es unzulässig, aus solchen Unterschieden auf eine höhere oder niedrigere Intelligenz zu schließen.",
+    "en": "It would therefore be impermissible to infer higher or lower intelligence from such differences."
+   },
+   {
+    "de": "Vorsicht ist auch bei manchen populären Befunden geboten.",
+    "en": "Caution is also called for with some popular findings."
+   },
+   {
+    "de": "Sie haben vielleicht gehört, Deutsche beschrieben Brücken eher als „elegant“, weil das Wort feminin ist, Spanier dagegen als „stark“, weil „el puente“ maskulin ist.",
+    "en": "You may have heard that Germans describe bridges as 'elegant' because the word is feminine, whereas Spaniards describe them as 'strong' because 'el puente' is masculine."
+   },
+   {
+    "de": "Eine schöne Geschichte – nur ließ sich das Ergebnis in späteren Studien nicht zuverlässig wiederholen.",
+    "en": "A nice story – except that the result could not be reliably replicated in later studies."
+   },
+   {
+    "de": "Hier zeigt sich ein Grundproblem unseres Fachs: Je besser sich ein Befund erzählen lässt, desto kritischer sollten wir ihn prüfen.",
+    "en": "Here we see a basic problem in our field: the better a finding lends itself to a story, the more critically we should examine it."
+   },
+   {
+    "de": "Was bedeutet das nun für die Debatten, die hierzulande regelmäßig die Gemüter erhitzen?",
+    "en": "What does this mean for the debates that regularly inflame passions in this country?"
+   },
+   {
+    "de": "Nehmen wir das generische Maskulinum.",
+    "en": "Let's take the generic masculine."
+   },
+   {
+    "de": "Mehrere Experimente deuten darauf hin, dass Formulierungen wie „Nennen Sie drei bekannte Sportler“ bei vielen Befragten eher Bilder von Männern hervorrufen als Doppelnennungen wie „Sportlerinnen und Sportler“.",
+    "en": "Several experiments suggest that phrasings such as 'Name three well-known athletes' (generic masculine) call up images of men in many respondents more than double forms such as 'female and male athletes'."
+   },
+   {
+    "de": "Frauen seien mitgemeint, wird oft eingewandt – doch ob sie auch mitgedacht werden, ist eine empirische Frage, keine grammatische.",
+    "en": "Women are included, it is often objected – but whether they are also thought of is an empirical question, not a grammatical one."
+   },
+   {
+    "de": "Daraus folgt allerdings nicht automatisch, welche Form man wählen sollte; das ist eine Abwägung zwischen Verständlichkeit, Gewohnheit und Gerechtigkeit, die die Wissenschaft niemandem abnehmen kann.",
+    "en": "However, it does not automatically follow which form one should choose; that is a balancing act between comprehensibility, habit and fairness that science cannot take off anyone's hands."
+   },
+   {
+    "de": "Wer das Thema verharmlost, macht es sich ebenso leicht wie jene, die die Sprache für den maßgeblichen Hebel der Gleichstellung halten.",
+    "en": "Anyone who plays the subject down makes it as easy for themselves as those who consider language the decisive lever for equality."
+   },
+   {
+    "de": "Ähnlich nüchtern lässt sich über Anglizismen sprechen.",
+    "en": "Anglicisms can be discussed in a similarly sober way."
+   },
+   {
+    "de": "Das Deutsche hat im Laufe seiner Geschichte Tausende Wörter aus dem Lateinischen, Französischen und Englischen aufgenommen, und keines dieser Lehnwörter hat es zum Verschwinden gebracht.",
+    "en": "In the course of its history German has absorbed thousands of words from Latin, French and English, and none of these loanwords has made it disappear."
+   },
+   {
+    "de": "Ob ein Text mit Fremdwörtern durchsetzt ist, sagt eher etwas über seine Verfasser aus als über den Zustand der Sprache.",
+    "en": "Whether a text is riddled with foreign words says more about its authors than about the state of the language."
+   },
+   {
+    "de": "Sprachwandel, meine Damen und Herren, ist kein Verfall, sondern ein Zeichen von Lebendigkeit.",
+    "en": "Language change, ladies and gentlemen, is not decay but a sign of vitality."
+   },
+   {
+    "de": "Wirklich bedroht sind andere: Von den rund 7000 Sprachen der Welt dürfte bis zum Ende dieses Jahrhunderts ein erheblicher Teil ausgestorben sein – und mit jeder von ihnen verschwindet eine Art, die Welt einzuteilen.",
+    "en": "Others are genuinely endangered: of the roughly 7,000 languages in the world, a considerable proportion are likely to have died out by the end of this century – and with each of them a way of dividing up the world disappears."
+   },
+   {
+    "de": "Darüber sollten wir uns, so meine ich, mindestens ebenso viele Gedanken machen wie über einen Genderstern. Vielen Dank.",
+    "en": "We should, in my view, give at least as much thought to that as to a gender asterisk. Thank you."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum beginnt die Dozentin mit der Übung „Zeigen Sie nach Norden“?",
+    "options": [
+     "Um zu zeigen, dass ihre Studierenden schlecht vorbereitet sind.",
+     "Um einen Kontrast zu Sprechern einer Sprache herzustellen, die Himmelsrichtungen statt links und rechts verwendet.",
+     "Um die Studierenden nach der Pause aufzuwecken."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie bewertet die Dozentin die starke Version der These, Sprache bestimme das Denken?",
+    "options": [
+     "Sie hält sie für bewiesen.",
+     "Sie hält sie für widerlegt.",
+     "Sie hält sie für noch nicht untersucht."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was sagt sie über das Experiment mit den russischen Blautönen?",
+    "options": [
+     "Der Effekt existiert, ist aber zu klein, um von einer anderen Weltsicht zu sprechen.",
+     "Es beweist, dass Russen die Welt anders sehen.",
+     "Es konnte nie wiederholt werden."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Welche Lehre zieht sie aus der „Brücken“-Studie?",
+    "options": [
+     "Grammatisches Geschlecht beeinflusst das Denken stark.",
+     "Gut erzählbare Befunde sollte man besonders kritisch prüfen.",
+     "Spanier und Deutsche denken grundsätzlich verschieden."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Welche Position vertritt sie in der Debatte um geschlechtergerechte Sprache?",
+    "options": [
+     "Die Wissenschaft kann klar vorschreiben, wie man formulieren soll.",
+     "Studien liefern Hinweise, aber die Entscheidung bleibt eine Abwägung.",
+     "Das generische Maskulinum ist nachweislich neutral."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hält die Dozentin für das eigentlich dringende Problem?",
+    "options": [
+     "Die zunehmende Zahl der Anglizismen.",
+     "Das Aussterben vieler Sprachen weltweit.",
+     "Den Genderstern in offiziellen Texten."
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Podiumsdiskussion moderieren: Gendern in Behörden?",
+  "setting_en": "Your city council is considering a guideline that all official letters and the city's website should use gender-inclusive language (e.g. Doppelnennung or neutral forms like 'Mitarbeitende'). You moderate a public panel discussion at the adult education centre (Volkshochschule) with two guests who disagree strongly. Introduce the topic and the guests, give each a fair hearing, ask probing follow-up questions, keep them on topic and to time, summarise the positions neutrally and try to identify common ground before closing.",
+  "role": "Claude plays two panel guests and makes clear who is speaking. (1) Prof. Dr. Miriam Kessler, 49, sociolinguist: in favour of gender-fair language in official texts, cites studies, speaks in precise academic German with Nominalstil and hedging (es deutet einiges darauf hin, dass …), can be long-winded. (2) Jörg Albers, 61, journalist and columnist: against official guidelines, argues with comprehensibility, readability, Bevormundung and public opinion surveys, likes idioms and polemical irony (Sprachpolizei, über das Ziel hinausschießen), sometimes interrupts the professor. Both speak at full native complexity and speed. They test the moderator: they drift off topic, talk over each other, and occasionally try to win the moderator over to their side.",
+  "goals": [
+   "Open the discussion by introducing the topic",
+   "Introduce the two guests to the audience",
+   "Ask Frau Kessler a follow-up question that challenges her view",
+   "Ask Herr Albers what exactly he means (Was genau meinen Sie mit …?)",
+   "Stop an interruption politely but firmly (ausreden lassen)",
+   "Bring a guest back to the topic (vom Thema abkommen)",
+   "Paraphrase a guest's position neutrally (Wenn ich Sie richtig verstehe, …)",
+   "Name a point the two agree on (Halten wir fest: …)"
+  ],
+  "opener": "(Kessler:) Vielen Dank für die Einladung. Ich freue mich auf die Diskussion – auch wenn ich ahne, dass Herr Albers und ich nicht in allen Punkten übereinstimmen werden. (Albers:) In fast keinem, würde ich sagen. Aber fangen Sie ruhig an – Sie haben hier ja die Moderation.",
+  "useful": [
+   "Herzlich willkommen zu unserer Diskussion über eine Frage, die derzeit viele Gemüter erhitzt.",
+   "Frau Kessler, wenn ich Sie richtig verstehe, geht es Ihnen in erster Linie um …",
+   "Herr Albers, darf ich da kurz einhaken? Was genau meinen Sie mit „Bevormundung“?",
+   "Ich muss Sie leider unterbrechen – wir kommen sonst vom Thema ab.",
+   "Lassen Sie Frau Kessler bitte kurz ausreden, Sie kommen gleich wieder zu Wort.",
+   "Halten wir fest: Sie sind sich zumindest darin einig, dass …",
+   "Wäre eine Lösung denkbar, bei der …?",
+   "Damit kommen wir zum Schluss. Ich danke Ihnen beiden für die lebhafte Diskussion."
+  ],
+  "lines": [
+   {
+    "de": "Herzlich willkommen zu unserer Diskussion über eine Frage, die derzeit viele Gemüter erhitzt.",
+    "en": "Welcome to our discussion of a question that is stirring up strong feelings at the moment."
+   },
+   {
+    "de": "Frau Kessler, wenn ich Sie richtig verstehe, geht es Ihnen in erster Linie um die Sichtbarkeit aller Geschlechter.",
+    "en": "Ms Kessler, if I understand you correctly, your main concern is the visibility of all genders.",
+    "frame": "Frau Kessler, wenn ich Sie richtig verstehe, geht es Ihnen in erster Linie um …"
+   },
+   {
+    "de": "Herr Albers, darf ich da kurz einhaken? Was genau meinen Sie mit „Bevormundung“?",
+    "en": "Mr Albers, may I come in there for a moment? What exactly do you mean by 'paternalism'?",
+    "frame": "Herr Albers, darf ich da kurz einhaken? Was genau meinen Sie mit …?"
+   },
+   {
+    "de": "Ich muss Sie leider unterbrechen – wir kommen sonst vom Thema ab.",
+    "en": "I'm afraid I have to interrupt you – otherwise we'll drift off the topic."
+   },
+   {
+    "de": "Lassen Sie Frau Kessler bitte kurz ausreden, Sie kommen gleich wieder zu Wort.",
+    "en": "Please let Ms Kessler finish; you'll have the floor again in a moment."
+   },
+   {
+    "de": "Halten wir fest: Sie sind sich zumindest darin einig, dass Behördentexte verständlich sein müssen.",
+    "en": "Let's note this: you do at least agree that official texts have to be understandable.",
+    "frame": "Halten wir fest: Sie sind sich zumindest darin einig, dass …"
+   },
+   {
+    "de": "Wäre eine Lösung denkbar, bei der neutrale Formen empfohlen, aber nicht vorgeschrieben werden?",
+    "en": "Could there be a solution in which neutral forms are recommended but not required?",
+    "frame": "Wäre eine Lösung denkbar, bei der …?"
+   },
+   {
+    "de": "Damit kommen wir zum Schluss. Ich danke Ihnen beiden für die lebhafte Diskussion.",
+    "en": "That brings us to the end. Thank you both for the lively discussion."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Goethe-Zertifikat C1, Schreiben Teil 1 style. A politician has proposed a law to protect the German language: Anglicisms should be avoided in official texts and advertising, and German should be anchored in the Grundgesetz. An online newspaper invites readers to contribute to the debate. Write an argumentative text (about 230 words) that covers the points below, connects them logically and has an introduction and a conclusion.",
+  "task_de": "Ein Politiker hat ein Gesetz zum Schutz der deutschen Sprache vorgeschlagen: Anglizismen sollen in Behörden und in der Werbung vermieden und Deutsch soll im Grundgesetz verankert werden. Eine Online-Zeitung lädt ihre Leserinnen und Leser ein, sich an der Debatte zu beteiligen. Schreiben Sie einen Beitrag (circa 230 Wörter), in dem Sie die folgenden Punkte behandeln. Achten Sie auf eine Einleitung, einen Schluss und eine logische Verknüpfung Ihrer Argumente.",
+  "points": [
+   "Gründe für den Einfluss des Englischen auf das Deutsche",
+   "Ist Sprachwandel eine Bedrohung oder ein natürlicher Prozess?",
+   "Kann und soll der Staat den Sprachgebrauch regeln?",
+   "Situation in Ihrem Heimatland oder in einer anderen Sprache, die Sie kennen"
+  ],
+  "min_words": 230
+ },
+ "real": [
+  {
+   "title": "Sprache Macht Emotionen",
+   "source": "Aus Politik und Zeitgeschichte (bpb)",
+   "kind": "essay",
+   "url": "https://www.bpb.de/shop/zeitschriften/apuz/geschlechtergerechte-sprache-2022/346087/sprache-macht-emotionen/",
+   "minutes": 25,
+   "task": "A linguist's essay on language change and the emotions around it. Note who sets language norms according to the author, and list ten derived nouns and adjectives from the text, naming the suffix of each. Then compare its view of language change with the lecture in this unit."
+  },
+  {
+   "title": "Vom Gender-Kampfplatz zum Sprachspielraum",
+   "source": "Aus Politik und Zeitgeschichte (bpb)",
+   "kind": "essay",
+   "url": "https://www.bpb.de/shop/zeitschriften/apuz/geschlechtergerechte-sprache-2022/346074/vom-gender-kampfplatz-zum-sprachspielraum/",
+   "minutes": 10,
+   "task": "A personal, openly opinionated contribution to the debate. Note its position and its tone. Then prepare two probing moderator questions for this unit's panel discussion: one for the author's side and one against it."
+  }
+ ]
+}

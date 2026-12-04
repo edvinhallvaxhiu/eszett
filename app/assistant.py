@@ -1,0 +1,457 @@
+"""Bridge to a headless Claude Code process (stream-json in/out): the app's assistant.
+
+The system prompt and the per-turn context come from the thread's profile (language/app/profiles.py): each user
+turn starts with an <app-context> block describing the page the learner is on, split into named sections. Only
+sections that changed since the last turn are sent; an unchanged screen sends a one-line marker instead of the
+context again.
+
+Conversations are threads: "de" (the original learner's German teacher), "de:<profile>" (another learner's) and
+"pg:<profile>:<session>" (a Playground session's teacher), so going back to a page finds its own conversation; "main"
+is the server's starting thread, with no teacher of its own (server.py). One Claude process runs at a time, for the
+current thread; switching threads ends it and resumes the other thread's session (--resume).
+Each thread's session id and what it last saw are kept in a JSON file, so threads outlive restarts.
+
+A profile may want to know when a conversation pauses (left for another thread, idle IDLE_LEFT seconds after its last
+answer, or the app closing): it then defines chat_left(thread, session_id) (Eszett learns from the new turns).
+"""
+
+import json
+import re
+import os
+import tempfile
+import shutil
+import signal
+import subprocess
+import threading
+import time
+
+# A Claude Code session id, as the page hands one back: a UUID. Anything else (a "--settings=..." passed as one) is ignored.
+SESSION_ID = re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
+
+TOOLS = "Read,Grep,Glob,WebSearch,WebFetch"
+# Web pages it may open without asking: Claude's and the API's docs. Any other URL is refused
+# (a headless process has no one to ask), so web search results are read from their summaries.
+DOCS = ("code.claude.com", "docs.claude.com", "platform.claude.com", "docs.anthropic.com", "www.anthropic.com")
+WEB = ["WebSearch"] + [f"WebFetch(domain:{d})" for d in DOCS]
+# Read, Grep and Glob are allowed under the course content and the learner's progress only (the profile's
+# tutor.read_rules(): a Read rule covers Grep and Glob);
+# a bare "Read" would let dontAsk approve reading any file on the disk.
+
+
+IDLE_LEFT = 15 * 60  # a conversation with no new message this long after its last answer counts as paused
+
+# What a thread remembers between switches and restarts.
+THREAD_STATE = {"session_id": None, "hashes": {}, "prev_timed": False, "roleplay": None, "roleplay_count": 0}
+
+
+class Assistant:
+    def __init__(self, hub, base, state_path=None, profiles=None):
+        self.hub = hub
+        self.base = base  # the profile of a thread no hub claims ("main")
+        # Threads of another hub ("de", "de:…") have their own tutor: prompt, readable folder, context.
+        self.profiles = profiles or {}
+        self.proc = None
+        self.lock = threading.Lock()
+        self.model = None
+        self.busy = False
+        self.stderr_tail = []
+        self.streamed_messages = set()
+        self.prompt = None  # the system prompt the running process was started with
+        self.seen_init = False  # whether the running process has started its session
+        self.claude = shutil.which("claude")
+        self.state_path = state_path
+        self.threads = self._load()  # thread -> THREAD_STATE
+        self.thread = None
+        self.idle = None  # the timer that tells the profile a conversation paused (_left)
+        self.last_output = 0.0  # when the process last said anything (_watch)
+        self.turn = 0  # counts the turns, so a watch on an earlier one lets go
+        self._enter("main")
+
+    @property
+    def learn(self):
+        """The current thread's profile: "de" or "de:<learner>" is the German teacher for that learner, "pg:…" a
+        Playground session's teacher (language/app/profiles.py); any other thread gets the base."""
+        hub = self.profiles.get((self.thread or "").split(":")[0])
+        if hub is None:
+            return self.base
+        return hub.for_thread(self.thread) if hasattr(hub, "for_thread") else hub
+
+    # -- threads -----------------------------------------------------------
+
+    def _load(self):
+        try:
+            with open(self.state_path) as f:
+                data = json.load(f)
+            return data if isinstance(data, dict) else {}
+        except (TypeError, OSError, ValueError):
+            return {}
+
+    def _store(self):
+        """Save the current thread's state, then the whole file (atomically)."""
+        self.threads[self.thread] = {k: getattr(self, k) for k in THREAD_STATE}
+        if not self.state_path:
+            return
+        fd, tmp = tempfile.mkstemp(dir=os.path.dirname(self.state_path), prefix=".assistant-")
+        with os.fdopen(fd, "w") as f:
+            json.dump(self.threads, f)
+        os.replace(tmp, self.state_path)
+
+    def _enter(self, thread):
+        state = {**THREAD_STATE, **self.threads.get(thread, {})}
+        for k in THREAD_STATE:
+            setattr(self, k, state[k] if not isinstance(state[k], dict) else dict(state[k]))
+        self.thread = thread
+
+    def _switch(self, thread):
+        """Make `thread` current (lock held). Its process starts on the next send."""
+        thread = thread or "main"
+        if thread == self.thread:
+            return
+        if self.busy:
+            raise RuntimeError("The assistant is still answering in another conversation.")
+        self._left(self.thread, self.session_id)
+        self._store()
+        self._kill()
+        self.streamed_messages.clear()
+        self._enter(thread)
+
+    def drop_thread(self, thread):
+        """Forget a thread (its profile or Playground session was deleted); if it was current, go back to main."""
+        with self.lock:
+            stopped = self.thread == thread and self.busy
+            if self.thread == thread:
+                self._kill()
+                self.busy = False
+                self.streamed_messages.clear()
+                self._enter("main")
+            self.threads.pop(thread, None)
+            self._store()
+        if stopped:  # its reply was cut off: the page must stop waiting for it
+            self.hub.publish("assistant.done", {"stopped": True, "thread": thread})
+
+    def sessions(self):
+        with self.lock:
+            out = {k: v.get("session_id") for k, v in self.threads.items()}
+            out[self.thread] = self.session_id
+            return out
+
+    def _publish(self, kind, data):
+        self.hub.publish(kind, {**data, "thread": self.thread})
+
+    # -- process lifecycle -------------------------------------------------
+
+    def _spawn(self, resume=False):
+        if not self.claude:
+            raise RuntimeError("The `claude` CLI was not found on PATH. Install Claude Code and run `claude` once to log in.")
+        self.prompt = self.learn.system_prompt()
+        cmd = [
+            self.claude, "-p",
+            "--input-format", "stream-json",
+            "--output-format", "stream-json",
+            "--verbose",
+            "--include-partial-messages",
+            "--append-system-prompt", self.prompt,
+            # The prompt carries today's date and the learner's state (level, progress, the mind brief): render it
+            # afresh on every request and resume (Claude Code's default snapshot would replay a conversation's first prompt as-is).
+            "--system-prompt-snapshot", "off",
+            "--tools", TOOLS + getattr(self.learn.tutor, "EXTRA_TOOLS", ""),
+            "--allowedTools", ",".join(self.learn.tutor.read_rules() + WEB),
+            "--permission-mode", "dontAsk",  # refuse the rest, whatever the user's own default mode
+            "--strict-mcp-config",
+            *getattr(self.learn.tutor, "CLI_ARGS", ()),
+        ]
+        if self.model:
+            cmd += ["--model", self.model]
+        if resume and self.session_id:
+            cmd += ["--resume", self.session_id]
+        self.stderr_tail = []
+        self.seen_init = False
+        proc = subprocess.Popen(
+            cmd, cwd=getattr(self.learn, "cwd", None) or str(self.learn.root), env={**os.environ, **self.learn.tutor.ENV},
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            text=True, bufsize=1, start_new_session=True,
+        )
+        self.proc = proc
+        threading.Thread(target=self._read_stdout, args=(proc,), daemon=True).start()
+        threading.Thread(target=self._read_stderr, args=(proc,), daemon=True).start()
+
+    def _alive(self):
+        return self.proc is not None and self.proc.poll() is None
+
+    def _ready(self):
+        """Make sure a process runs, started with today's system prompt (lock held, not busy): a process left
+        running since yesterday, or since the learner's state changed the prompt, is restarted on the same session."""
+        if self._alive() and self.learn.system_prompt() != self.prompt:
+            self._kill()
+        if not self._alive():
+            self._spawn(resume=bool(self.session_id))
+
+    def _forget_lost_session(self, said):
+        """Claude Code no longer has the session it was asked to resume (it cleans old transcripts up): forget it,
+        so the next message starts a new conversation with the whole page (lock held). True if it was forgotten."""
+        if self.seen_init or not self.session_id or "No conversation found" not in said:
+            return False
+        self.session_id = None
+        self.hashes = {}
+        self._store()
+        return True
+
+    def _kill(self):
+        proc, self.proc = self.proc, None
+        if proc and proc.poll() is None:
+            try:
+                os.killpg(proc.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+
+    def reset(self, model=None, thread=None):
+        """Start a new conversation in `thread` (the current one by default)."""
+        with self.lock:
+            self._switch(thread or self.thread)
+            self._left(self.thread, self.session_id)  # the conversation it ends paused for good
+            self._kill()
+            self.model = model or None
+            self.busy = False
+            self.streamed_messages.clear()
+            for k, v in THREAD_STATE.items():
+                setattr(self, k, dict(v) if isinstance(v, dict) else v)
+            self._store()
+        self._publish("assistant.reset", {"model": self.model})
+
+    def stop(self):
+        """Abort the current turn. The conversation is kept via --resume."""
+        with self.lock:
+            if not self.busy:
+                return
+            self._kill()
+            self.busy = False
+        self._publish("assistant.done", {"stopped": True})
+
+    def shutdown(self):
+        self._kill()
+        if self.idle:
+            self.idle.cancel()
+        self._left(self.thread, self.session_id, wait=True)
+
+    def _left(self, thread, session, wait=False):
+        """Tell the thread's profile its conversation paused, if it wants to know. On a thread of its own (it may take the
+        profile's locks, and this runs with the assistant's lock held), unless the app is closing."""
+        hub = self.profiles.get((thread or "").split(":")[0])
+        if not session or not hasattr(hub, "chat_left"):
+            return
+
+        def run():
+            try:
+                hub.chat_left(thread, session)
+            except Exception as exc:  # never in the way of the conversation
+                print("[assistant] chat_left failed:", exc)
+        if wait:
+            run()
+        else:
+            threading.Thread(target=run, daemon=True).start()
+
+    # -- sending -----------------------------------------------------------
+
+    def send(self, text, page, model=None, thread=None, session=None, origin=None):
+        """page: {"context": {section: value}, "label": str, "timed": bool, "roleplay": mode or None,
+        "roleplayStart": bool}, from the page the learner is on. thread: whose conversation.
+        session: the session the browser last saw for it, resumed if this server has none on record.
+        origin: "app" for a message the app sends itself (a rejected card or block to fix)."""
+        page = page or {}
+        with self.lock:
+            if self.busy:
+                raise RuntimeError("The assistant is still answering.")
+            self._switch(thread)
+            if self.idle:  # a new message: the conversation isn't idle (its answer starts the clock again)
+                self.idle.cancel()
+            if session and not self.session_id and SESSION_ID.fullmatch(str(session)):  # (a session id, never a flag for the CLI)
+                self.session_id = session
+            if model is not None and (model or None) != self.model:
+                # Switching models keeps the conversation by resuming it.
+                self.model = model or None
+                self._kill()
+            self._ready()
+            before = (self.hashes, self.prev_timed, self.roleplay, self.roleplay_count)
+            block, kind, sent, gone = self._context(page)
+            # Text starting with "/" is the learner's, never a Claude Code command (tutor.as_text adds a space).
+            content = f"{block}\n\n{text}" if block else self.learn.tutor.as_text(text)
+            self.busy = True
+            self.turn += 1
+            self.last_output = time.monotonic()
+            limit = getattr(self.learn.tutor, "IDLE_LIMIT", 0)  # (a profile's choice: Eszett's tutor sets it)
+            if limit:
+                threading.Thread(target=self._watch, args=(self.proc, self.turn, limit), daemon=True).start()
+            line = json.dumps({"type": "user", "message": {"role": "user", "content": content}})
+            try:
+                self.proc.stdin.write(line + "\n")
+                self.proc.stdin.flush()
+            except (BrokenPipeError, OSError):
+                self.busy = False
+                # It never got this message: the next one must send what this one would have.
+                self.hashes, self.prev_timed, self.roleplay, self.roleplay_count = before
+                raise RuntimeError("Could not reach the Claude process. " + "".join(self.stderr_tail[-5:]))
+        self._publish("assistant.user", {"text": text, "origin": origin, "context": sent, "gone": gone, "kind": kind,
+                                            "contextBlock": block, "roleplay": self.roleplay})
+
+    def compact(self, thread=None, session=None):
+        """Summarise the conversation so far (Claude Code's /compact), freeing context; same session."""
+        with self.lock:
+            if self.busy:
+                raise RuntimeError("The assistant is still answering.")
+            self._switch(thread)
+            if session and not self.session_id and SESSION_ID.fullmatch(str(session)):  # (a session id, never a flag for the CLI)
+                self.session_id = session
+            if not self.session_id:
+                raise RuntimeError("There's nothing to compact yet.")
+            self._ready()
+            self.busy = True
+            self.turn += 1  # (a compaction may be silent for long: not watched)
+            self.hashes = {}  # the summary drops the page details: the next message sends them all again
+            try:
+                # The tutor's /compact, with its instructions: keep an open item's key, hints and fix out of the summary.
+                self.proc.stdin.write(json.dumps({"type": "user", "message": {"role": "user", "content": self.learn.tutor.COMPACT}}) + "\n")
+                self.proc.stdin.flush()
+            except (BrokenPipeError, OSError):
+                self.busy = False
+                raise RuntimeError("Could not reach the Claude process. " + "".join(self.stderr_tail[-5:]))
+        self._publish("assistant.compact_start", {})
+
+    def _watch(self, proc, turn, limit):
+        """A turn with no output for `limit` seconds is over: a hung process would otherwise say "Thinking…" for good."""
+        while True:
+            time.sleep(min(5, limit))
+            with self.lock:
+                if proc is not self.proc or turn != self.turn or not self.busy:
+                    return
+                if time.monotonic() - self.last_output < limit:
+                    continue
+                self._kill()
+                self.busy = False
+                self.hashes = {}  # whether it took the message is unknown: the next one sends the whole page again
+                self._store()
+            self._publish("assistant.error", {"message": f"No answer for {limit // 60} minutes, so this reply was stopped. Your conversation is safe."})
+            self._publish("assistant.done", {"stopped": True, "timedOut": True})
+            return
+
+    def _context(self, page):
+        timed = bool(page.get("timed"))
+        mode = "still" if timed and self.prev_timed else "on" if timed else "off" if self.prev_timed else ""
+        rp = page.get("roleplay") if page.get("roleplay") in self.learn.roleplays else None
+        start = bool(rp) and (bool(page.get("roleplayStart")) or rp != self.roleplay)
+        self.roleplay_count = 1 if start else self.roleplay_count + 1 if rp else 0
+        rp_line = self.learn.roleplay_line(rp, self.roleplay, self.roleplay_count, start)
+        block, kind, sent, gone, hashes = self.learn.context_block(
+            page.get("context"), page.get("label") or "", mode, self.hashes, rp_line)
+        if hashes is not None:
+            self.hashes = hashes
+        self.prev_timed = timed
+        self.roleplay = rp
+        return block, kind, sent, gone
+
+    # -- reading -----------------------------------------------------------
+
+    def _read_stderr(self, proc):
+        for line in proc.stderr:
+            if proc is self.proc:  # not a stopped process's last words in the next one's error
+                self.stderr_tail = (self.stderr_tail + [line])[-20:]
+
+    def _read_stdout(self, proc):
+        for line in proc.stdout:
+            try:
+                msg = json.loads(line)
+            except ValueError:
+                continue
+            if proc is not self.proc:
+                continue  # a process ended by a thread switch
+            self.last_output = time.monotonic()
+            try:
+                self._handle(msg)
+            except Exception as exc:  # never let one odd event kill the reader
+                print("[assistant] failed to handle event:", exc)
+        proc.wait()
+        with self.lock:
+            if proc is not self.proc:
+                return
+            # Exited on its own (crash, auth failure, a session it can't resume, ...).
+            was_busy = self.busy
+            self.busy = False
+            self.proc = None
+            detail = "".join(self.stderr_tail[-8:]).strip() or f"exit code {proc.returncode}"
+            lost = self._forget_lost_session(detail)
+            if was_busy and not lost:
+                self.hashes = {}  # whether it took the message is unknown: the next one sends the whole page again
+                self._store()
+        if lost:
+            self._publish("assistant.init", {"model": None, "session": None})
+        if was_busy:
+            self._publish("assistant.error", {"message": "Claude Code no longer has this conversation (old ones are cleaned up), "
+                                                          "so the next message starts a new one." if lost else
+                                                          "Claude exited unexpectedly: " + detail})
+            self._publish("assistant.done", {"stopped": True})
+
+    def _handle(self, msg):
+        kind = msg.get("type")
+        if kind == "system" and msg.get("subtype") == "compact_boundary":
+            meta = msg.get("compact_metadata") or {}
+            self.hashes = {}  # compacted (on its own, too): the summary drops the page, so the next message sends it all
+            self._publish("assistant.compacted", {"before": meta.get("pre_tokens"), "after": meta.get("post_tokens")})
+        elif kind == "system" and msg.get("subtype") == "init":
+            self.seen_init = True
+            self.session_id = msg.get("session_id") or self.session_id
+            with self.lock:
+                self._store()
+            self._publish("assistant.init", {"model": msg.get("model"), "session": self.session_id})
+        elif kind == "stream_event":
+            ev = msg.get("event", {})
+            etype = ev.get("type")
+            if etype == "message_start":
+                self.streamed_messages.add(ev.get("message", {}).get("id"))
+            elif etype == "content_block_start":
+                block = ev.get("content_block", {})
+                if block.get("type") == "text":
+                    self._publish("assistant.text_start", {})
+                elif block.get("type") == "thinking":
+                    self._publish("assistant.thinking", {})
+            elif etype == "content_block_delta":
+                delta = ev.get("delta", {})
+                if delta.get("type") == "text_delta":
+                    self._publish("assistant.text_delta", {"text": delta.get("text", "")})
+        elif kind == "assistant":
+            message = msg.get("message", {})
+            streamed = message.get("id") in self.streamed_messages
+            for block in message.get("content", []):
+                btype = block.get("type")
+                if btype == "tool_use":
+                    self._publish("assistant.tool", {"id": block.get("id"), "name": block.get("name"), "input": block.get("input")})
+                elif btype == "text" and not streamed:
+                    # No partial deltas (e.g. synthetic error messages): send whole text.
+                    self._publish("assistant.text_start", {})
+                    self._publish("assistant.text_delta", {"text": block.get("text", "")})
+        elif kind == "user":
+            for block in msg.get("message", {}).get("content", []) or []:
+                if isinstance(block, dict) and block.get("type") == "tool_result":
+                    self._publish("assistant.tool_result", {"id": block.get("tool_use_id"), "isError": bool(block.get("is_error"))})
+        elif kind == "result":
+            self.busy = False
+            self.streamed_messages.clear()
+            payload = {
+                "isError": bool(msg.get("is_error")),
+                "durationMs": msg.get("duration_ms"),
+                "cost": msg.get("total_cost_usd"),
+            }
+            if msg.get("is_error"):
+                payload["message"] = msg.get("result") or "; ".join(msg.get("errors") or []) or "Claude returned an error."
+            elif getattr(self.learn.tutor, "FULL_RESULT", False):
+                payload["text"] = msg.get("result")
+            with self.lock:
+                lost = self._forget_lost_session(payload.get("message") or "")
+                self._store()
+                if self.idle:
+                    self.idle.cancel()
+                self.idle = threading.Timer(IDLE_LEFT, self._left, (self.thread, self.session_id))
+                self.idle.daemon = True
+                self.idle.start()
+            if lost:
+                self._publish("assistant.init", {"model": None, "session": None})
+                payload["message"] = "Claude Code no longer has this conversation (old ones are cleaned up), so the next message starts a new one."
+            self._publish("assistant.done", payload)

@@ -1,0 +1,1387 @@
+"""Check the Learner Mind (language/app/mind.py) against a throwaway progress folder: the store and its locking,
+migration from playground/memory.json, the guardrails, confidence, the learner's actions, the routes, the OKF
+bundle it renders (checked against OKF SPEC.md v0.2), the Claude Code export, import, and the background maintainer (queue, backoff, lease, ingest of every kind of finished activity,
+replays, lint, decay, the startup backlog scan, the Playground's new() order) with Claude stubbed out; and that it needs
+nobody (no question can ever exist, jobs never end up failed) and holds nothing but what helps teach German.
+
+  python3 language/tools/check_mind.py                       # a fresh temporary folder
+  python3 language/tools/check_mind.py --copy <progress dir>  # also migrate a copy of a real folder (a dry run)
+
+Nothing outside the temporary folder is written (a folder given with --copy is only read). Prints each failed check
+and exits 1 if there were any.
+"""
+
+import datetime as dt
+import hashlib
+import json
+import multiprocessing as mp
+import os
+import re
+import shutil
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+os.environ["DEUTSCH_MIND_WORKER"] = "0"  # no background thread: the checks run the worker's steps themselves
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent / "content"
+sys.path.insert(0, str(HERE.parent / "app"))
+
+FAILED = []
+
+
+def check(ok, what):
+    print(("ok    " if ok else "FAIL  ") + what)
+    if not ok:
+        FAILED.append(what)
+
+
+class Hub:
+    def __init__(self):
+        self.events = []
+
+    def publish(self, event, data):
+        self.events.append((event, data))
+
+
+class NoSTT:
+    def status(self):
+        return {"state": "off"}
+
+    def start(self):
+        pass
+
+    def shutdown(self):
+        pass
+
+
+def api(prog, name="Tester"):
+    from deutsch import DeutschAPI
+    return DeutschAPI(ROOT, Hub(), prog=prog, stt=NoSTT(), profile={"id": "t", "name": name})
+
+
+def block(m, text, type="works"):
+    """On the blocked list without being an item first (what "forget and never relearn" leaves behind)."""
+    m._mutate(lambda d: m._block(d, {"text": text, "type": type}), "human:t", "t")
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _hammer(prog, who, n):
+    """One of two processes writing the same store at once."""
+    de = api(prog)
+    for i in range(n):
+        de.mind.add("works", f"process {who} method number {i} about {who}{i}xyz")
+
+
+def frontmatter(text):
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not m:
+        return None
+    try:
+        import yaml  # the app doesn't need it; the check parses with it when it's there
+        return yaml.safe_load(m.group(1))
+    except ImportError:  # (the app writes JSON scalars and one-level flow mappings: enough to read those back)
+        return {k: _scalar(v) for k, v in re.findall(r"^(\w+):(.*)$", m.group(1), re.M)}
+
+
+def _scalar(v):
+    """A front-matter value without PyYAML: a JSON scalar, a {k: v, …} flow mapping of them, or else the bare text."""
+    v = v.strip()
+    if v.startswith("{") and v.endswith("}"):
+        return {k: _scalar(x) for k, x in re.findall(r'(\w+):\s*("(?:[^"\\]|\\.)*"|[^,}]*)', v[1:-1])}
+    try:
+        return json.loads(v)
+    except ValueError:
+        return v.strip("'\"")
+
+
+ISO = re.compile(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)$")
+ACTOR = re.compile(r"(human|process):\S+$|[\w.-]+/[\w.@-]+$")
+
+
+def okf_problems(root):
+    """Problems with an OKF v0.2 bundle (SPEC.md §3-§12): front matter on every concept with a non-empty type; reserved
+    index.md / log.md shaped as §8 / §9 (only the root index carries front matter, okf_version "0.2"); the trust,
+    provenance and lifecycle families as specified (actors, offset timestamps, sources[].resource, footnotes keyed to
+    sources ids, status values, stale_after an instant); bundle-absolute links that resolve; no wikilinks."""
+    try:
+        import yaml  # noqa: F401  (the strict check needs a real YAML parser; the app itself never does)
+    except ImportError:
+        print("skip  OKF conformance needs PyYAML")
+        return []
+    root, bad = Path(root), []
+    files = {str(p.relative_to(root)) for p in root.rglob("*.md")}
+    if "index.md" not in files:
+        bad.append("no root index.md")
+    for rel in sorted(files):
+        text = (root / rel).read_text(encoding="utf-8")
+        name = rel.rsplit("/", 1)[-1]
+        if "[[" in text:
+            bad.append(f"{rel}: wikilink")
+        for target in re.findall(r"\]\((/[^)#\s]*)\)", text):
+            t = target.lstrip("/")
+            if not (t in files or (t.endswith("/") and t + "index.md" in files)):
+                bad.append(f"{rel}: broken link {target}")
+        if name == "index.md":
+            fm = frontmatter(text)
+            if rel == "index.md":
+                if not fm or str(fm.get("okf_version")) != "0.2" or set(fm) != {"okf_version"}:
+                    bad.append("index.md: root front matter must be just okf_version: \"0.2\"")
+            elif text.startswith("---"):
+                bad.append(f"{rel}: front matter in a non-root index")
+            body = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
+            for line in body.splitlines():
+                if line.strip() and not (re.match(r"# \S", line) or re.match(r"\* \[[^\]]+\]\([^)]+\)( - .*)?$", line)):
+                    bad.append(f"{rel}: not a heading or a '* [Title](url) - description' entry: {line[:60]}")
+            continue
+        if name == "log.md":
+            heads = [line for line in text.splitlines() if line.startswith("## ")]
+            if any(not re.fullmatch(r"## \d{4}-\d\d-\d\d", h) for h in heads):
+                bad.append(f"{rel}: a date heading isn't YYYY-MM-DD")
+            days = [h[3:] for h in heads]
+            if days != sorted(days, reverse=True):
+                bad.append(f"{rel}: not newest first")
+            continue
+        fm = frontmatter(text)
+        if not isinstance(fm, dict) or not str(fm.get("type") or "").strip():
+            bad.append(f"{rel}: no front matter with a type")
+            continue
+        g = fm.get("generated")
+        if g is not None and not (isinstance(g, dict) and ACTOR.match(str(g.get("by") or ""))):
+            bad.append(f"{rel}: generated.by isn't an actor")
+        ver = fm.get("verified")
+        ver = [ver] if isinstance(ver, dict) else ver or []
+        if any(not (isinstance(v, dict) and ACTOR.match(str(v.get("by") or "")) and v.get("at")) for v in ver):
+            bad.append(f"{rel}: a verified entry needs an actor and at")
+        stamps = [(g or {}).get("at")] + [v.get("at") for v in ver if isinstance(v, dict)] + \
+                 [e.get("last_modified") for e in fm.get("sources") or [] if isinstance(e, dict)]
+        if "stale_after" in fm:
+            stamps.append(fm["stale_after"] or "null")
+        for t in stamps:
+            if t is not None and not ISO.match(str(t)):
+                bad.append(f"{rel}: {t} isn't an ISO datetime with an offset")
+        if fm.get("status", "stable") not in ("draft", "stable", "deprecated"):
+            bad.append(f"{rel}: status {fm.get('status')}")
+        if not isinstance(fm.get("tags", []), list):
+            bad.append(f"{rel}: tags isn't a list")
+        ids = set()
+        for e in fm.get("sources") or []:
+            if not isinstance(e, dict) or not e.get("resource"):
+                bad.append(f"{rel}: a source without a resource")
+            else:
+                ids.add(str(e.get("id")))
+        for label in set(re.findall(r"\[\^([^\]]+)\]", text)):
+            if label not in ids:
+                bad.append(f"{rel}: footnote [^{label}] isn't a sources id")
+        for k in ("confidence", "evidence_count", "memory_id", "pinned"):
+            if k not in fm:
+                bad.append(f"{rel}: no {k}")
+    return bad
+
+
+def main(args):
+    tmp = Path(tempfile.mkdtemp(prefix="check-mind-"))
+    os.environ["DEUTSCH_PROGRESS"] = str(tmp / "unused")  # nothing may fall back to the real progress folder
+    try:
+        run(tmp, args)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    print(f"{len(FAILED)} failed check(s)")
+    return 1 if FAILED else 0
+
+
+def run(tmp, args):
+    import mind as M
+
+    # 1. Migration: same ids, goals pinned, personal facts left behind, memory.json untouched, a second run does nothing.
+    prog = tmp / "p1"
+    (prog / "playground").mkdir(parents=True)
+    old = {"items": [
+        {"id": "m00000001", "kind": "error", "text": "After 'wohnen in' uses accusative instead of dative (in einer Wohnung).", "created": 1793710461.7, "src": "s1"},
+        {"id": "m00000002", "kind": "error", "text": "Writes 'die' instead of 'der' for dative feminine.", "created": 1793710461.8, "src": "s1"},
+        {"id": "m00000003", "kind": "goal", "text": "Wants to pass Goethe B1 next spring.", "created": 1793710462.0, "src": "s2"},
+        {"id": "m00000004", "kind": "life", "text": "Married, expecting a baby soon.", "created": 1793710462.1, "src": "s2"},
+        {"id": "m00000005", "kind": "preference", "text": "Likes a short lesson before practice.", "created": 1793710462.2, "src": "s2", "odd": 1},
+        {"id": "m00000006", "kind": "strength", "text": "Verb position in statements is solid.", "created": 1793710462.3, "src": "s2"},
+    ]}
+    (prog / "playground" / "memory.json").write_text(json.dumps(old, indent=1), encoding="utf-8")
+    (prog / "state.json").write_text(json.dumps({"mistakes": {"Dativ": {"n": 4, "last": time.time(), "hits": [time.time()] * 4}}}), encoding="utf-8")
+    before = sha(prog / "playground" / "memory.json")
+    de = api(prog)
+    d = de.mind.data()
+    ids = [x["id"] for x in d["items"]]
+    check(ids == [m["id"] for m in old["items"] if m["kind"] != "life"], "migration keeps every id but the personal fact's, in order")
+    check(sha(prog / "playground" / "memory.json") == before, "migration leaves memory.json byte-identical")
+    by = {x["id"]: x for x in d["items"]}
+    check(by["m00000001"]["type"] == "gap" and by["m00000003"]["pinned"] and not by["m00000001"]["pinned"], "errors become gaps; goals pinned")
+    check("topic:Dativ" in by["m00000001"]["tags"], "gaps are tagged with the mistake topics they mention")
+    check(by["m00000005"]["extra"] == {"odd": 1}, "unknown keys survive migration in extra")
+    check(all(x["status"] == "stable" and x["confidence"] == 0.6 and x["evidence"][0]["key"] == "legacy:" + x["id"] for x in d["items"]),
+          "migrated items are stable, 0.6, with legacy evidence")
+    check(any(j["kind"] == "lint" for j in de.mind.jobs()), "migration queues a lint job")
+    rev = d["rev"]
+    check(de.mind.migrate() is None and api(prog).mind.rev() == rev, "a second migration does nothing")
+    check(sha(prog / "playground" / "memory.json") == before, "memory.json still untouched after a restart")
+
+    # Playground shims: the old shape, read from the mind; forgetting goes through the mind.
+    mem = de.playground.memories()["items"]
+    check(len(mem) == 5 and mem[0]["kind"] == "error" and mem[0]["src"] == "s1", "pg/memory shim keeps the old shape")
+    st, body = de.get("pg/memory", {})
+    check(st == 200 and len(body["items"]) == 5, "GET pg/memory answers from the mind")
+
+    # 2. Hostile model ops on goals and pinned items are skipped, and nothing is ever asked.
+    de.mind.pin("m00000006", True)
+    de.mind.pin("m00000002", True)
+    snap = {x["id"]: json.dumps(x, sort_keys=True) for x in de.mind.data()["items"]}
+    out = de.mind.apply_ops([
+        {"op": "merge", "ids": ["m00000001", "m00000002"], "into_text": "x", "why": "same"},
+        {"op": "deprecate", "id": "m00000003", "reason": "stale"},
+        {"op": "update", "id": "m00000006", "text": "Rewritten.", "why": "rewrite"},
+        {"op": "contradict", "id": "m00000006", "why": "no"},
+        {"op": "flip", "id": "m00000006", "to": "strength"},
+    ], de.mind.rev(), "process:ingest")
+    d = de.mind.data()
+    unchanged = all(json.dumps(x, sort_keys=True) == snap[x["id"]] for x in d["items"] if x["id"] in snap)
+    check(unchanged and out["skipped"] == 5, "ops on goals or pinned items are skipped")
+    check(any("a goal or pinned" in line for e in d["log"] for line in e["lines"]), "… with a line in the log")
+    check(not any(x["type"] == "question" for x in d["items"]), "… and no question")
+
+    # 3. The blocked list stops a re-add, exact and fuzzy.
+    de.mind.forget("m00000005", block=True)
+    r = de.mind.propose([{"type": "preference", "text": "Likes a short lesson before practice."},
+                         {"type": "preference", "text": "Likes a short lesson before the practice part."}], "pg:x", "ingest")
+    check(r == [], "what's forgotten for good is never relearnt (exact and fuzzy)")
+    r = de.mind.propose([{"type": "works", "text": "Short dictations help them hear endings."}], "pg:x", "ingest")
+    check(len(r) == 1 and de.mind.item(r[0])["status"] == "draft", "model adds are drafts")
+    r2 = de.mind.propose([{"type": "works", "text": "Short dictations help them hear the endings."}], "talk:y", "ingest")
+    check(r2 == r and de.mind.item(r[0])["evidence_count"] == 2, "a near-duplicate add becomes evidence on the item")
+
+    # A model retires a gap itself, on the evidence; a retired thing isn't re-added.
+    gap = de.mind.propose([{"type": "gap", "text": "Mixes up seit and vor with time spans."}], "pg:x", "ingest")[0]
+    out = de.mind.apply_ops([{"op": "deprecate", "id": gap, "reason": "resolved"}, {"op": "deprecate", "id": r[0], "reason": "stale"},
+                             {"op": "add", "type": "works", "text": "Short dictations help them hear endings."}], de.mind.rev(), "process:ingest")
+    check(de.mind.item(gap)["status"] == "deprecated", "a model retires a gap on the evidence")
+    check(de.mind.item(r[0])["status"] == "deprecated" and out["added"] == 0, "the same run can't re-add what it retired")
+
+    # 5. Replays: the same evidence key counts once.
+    n0 = de.mind.item("m00000001")["evidence_count"]
+    de.mind.evidence("m00000001", 1, "talk:z", "debrief", "in eine Wohnung", key="talk:z#1")
+    de.mind.evidence("m00000001", 1, "talk:z", "debrief", "in eine Wohnung", key="talk:z#1")
+    de.mind.evidence_by_tag("topic:Dativ", 1, "talk:z", "debrief", "in eine Wohnung", key="talk:z#1")
+    check(de.mind.item("m00000001")["evidence_count"] == n0 + 1, "a replayed observation adds no duplicate evidence")
+    check(de.mind.evidence("nope", 1, "x", "y") is False, "evidence on an unknown id is ignored")
+
+    # 8. A learner edit during a job wins over the job's ops.
+    seen = de.mind.rev()
+    de.mind.edit("m00000006", text="Verb position is solid in statements and questions.")
+    out = de.mind.apply_ops([{"op": "update", "id": "m00000006", "text": "Model text."}], seen, "process:ingest")
+    check(de.mind.item("m00000006")["text"].startswith("Verb position is solid") and out["skipped"] == 1, "a learner's edit beats a job based on an older rev")
+
+    # Learner actions: pin, private, add, set_exam, forget (redacted), undo.
+    de.mind.private("m00000006", True)
+    x = de.mind.item("m00000006")
+    check(x["pinned"] and x["private"] and any(v["by"] == "human:t" for v in x["verified"]), "pin and private stick; an edit verifies")
+    v = de.mind.add("preference", "Wants every correction drawn as a software diagram.")
+    check(de.mind.item(v["id"])["status"] == "stable" and de.mind.item(v["id"])["confidence"] >= 0.9, "a learner's own memory is stable and firm")
+    de.mind.set_exam("Goethe", "B1", "2027-03-15", ["Sprechen", "Schreiben"])
+    ex = de.mind.exam()
+    check(ex and ex["exam"] == "Goethe" and ex["level"] == "B1" and ex["parts"] == ["Schreiben", "Sprechen"], "set_exam / exam()")
+    de.mind.set_exam("telc", "B2", "2027-06-01")
+    check(sum(1 for x in de.mind.items(["goal"]) if "exam" in x["tags"]) == 1, "at most one exam goal")
+    hist_before = len(de.mind.history())
+    de.mind.forget(v["id"], block=True)
+    check(not any("software diagram" in json.dumps(x) for x in de.mind.data()["items"] + de.mind.data()["log"])
+          and "software diagram" not in (prog / "mind" / "history.jsonl").read_text(encoding="utf-8"),
+          "forget leaves no text in the items or history")
+    check(len(de.mind.history()) > hist_before, "forget is in the history (without its text)")
+    check(de.mind.propose([{"type": "preference", "text": "Wants every correction drawn as a software diagram."}], "pg:q", "ingest") == [], "forget and never relearn blocks it")
+    de.mind.edit("m00000001", text="Edited once.")
+    h = next(h for h in de.mind.history("m00000001") if h["op"] == "edit")
+    de.mind.undo(h["hid"])
+    check(de.mind.item("m00000001")["text"].startswith("After 'wohnen in'"), "undo restores the item")
+    try:
+        de.mind.undo(h["hid"])
+        check(False, "a change can't be undone twice")
+    except ValueError:
+        check(True, "a change can't be undone twice")
+
+    # 12. Confidence from the app's records: a fixed gap is resolved, also the learner's own; not a pinned one.
+    now = time.time()
+    st = json.loads((prog / "state.json").read_text(encoding="utf-8"))
+    st["mistakes"] = {"Perfekt": {"n": 1, "last": now - 80 * 86400, "hits": [now - 80 * 86400], "tries": [[int(now - i * 3600), 1] for i in range(6)]},
+                      "Genitiv": {"n": 1, "last": now - 80 * 86400, "hits": [now - 80 * 86400], "tries": [[int(now - i * 3600), 1] for i in range(10)]}}
+    (prog / "state.json").write_text(json.dumps(st), encoding="utf-8")
+    (prog / "cards.json").write_text(json.dumps({
+        "m:a": {"id": "m:a", "kind": "mistake", "topic": "Perfekt", "streak": 3, "retired": now, "lapses": 0},
+        "m:b": {"id": "m:b", "kind": "mistake", "topic": "Genitiv", "streak": 4, "lapses": 0}}), encoding="utf-8")
+    g1 = de.mind.propose([{"type": "gap", "text": "Uses haben instead of sein in the Perfekt of motion verbs.", "tags": ["topic:Perfekt"]}], "pg:a", "ingest")[0]
+    g2 = de.mind.add("gap", "Forgets the Genitiv after wegen.", tags=["topic:Genitiv"])["id"]
+    g3 = de.mind.add("gap", "Mixes up the Genitiv articles.", tags=["topic:Genitiv"])["id"]
+    de.mind.pin(g3, True)
+    res = de.mind.recompute()
+    check(g1 in res["resolved"] and de.mind.item(g1)["reason"] == "resolved" and de.mind.item(g1)["superseded_by"], "a fixed unprotected gap is resolved into a strength")
+    check(g2 in res["resolved"] and de.mind.item(g2)["reason"] == "resolved", "a fixed gap the learner told it about is resolved too")
+    check(g3 not in res["resolved"] and de.mind.item(g3)["status"] == "stable" and "asked" not in res, "a pinned one stays, and nothing is asked")
+    c = M.Mind._confidence({"type": "gap", "evidence": [{"ts": M._iso(), "w": 1, "sign": 1}] * 3, "objective": {}, "verified": []})
+    check(abs(c - 3.5 / 4.5) < 0.01, "confidence is (pos + 0.5) / (pos + neg + 1.5)")
+
+    # 4. No count eviction: 300 more items, every goal and pinned item still there; the index stays in budget.
+    keep = {x["id"] for x in de.mind.items(None, None) if x["type"] == "goal" or x["pinned"]}
+    de.mind.apply_ops([{"op": "add", "type": "strength", "text": f"Topic number {i} zq{i}"} for i in range(6)], None, "process:t")
+    def many(data):
+        for i in range(300):
+            de.mind._new(data, "works", f"Method {i} wq{i} helps", by="process:t", status="stable")
+    de.mind._mutate(many, "process:t", "bulk")
+    live = {x["id"] for x in de.mind.items(None, None)}
+    check(keep <= live and len(live) > 300, "300 more items evict nothing (goals and pinned all there)")
+    over = de.mind.apply_ops([{"op": "add", "type": "strength", "text": f"Another topic {i} kq{i}"} for i in range(7)] +
+                             [{"op": "deprecate", "id": next(x["id"] for x in de.mind.items(["works"]))}], None, "process:t")
+    check(over["added"] == 6 and over["dropped"] == 1 and over["deprecated"] == 1 and "review" not in over, "a run over a limit applies up to it, and the rest of the run")
+    check("over this run's limits, dropped: 1 add" in de.mind.data()["log"][-1]["lines"], "… and logs what it dropped")
+
+    # 10. OKF conformance and the index budget.
+    de.mind.render()
+    md = prog / "mind"
+    idx = (md / "index.md").read_text(encoding="utf-8")
+    check(idx.count("\n") <= 200 and len(idx.encode()) <= 25_000, "index.md is at most 200 lines and 25KB")
+    check(idx.splitlines()[3].startswith("Exam: telc B2"), "the index leads with the exam")
+    okf = md / "okf"
+    root_fm = frontmatter((okf / "index.md").read_text(encoding="utf-8"))
+    check(root_fm and str(root_fm.get("okf_version")).strip('"') == "0.2", "okf/index.md carries okf_version 0.2")
+    bad = okf_problems(okf)
+    check(not bad, "the okf/ bundle conforms to OKF v0.2 (SPEC.md §3-§12)" + (f" ({bad[:3]})" if bad else ""))
+    neg = tmp / "okf-bad"
+    (neg / "gap").mkdir(parents=True)
+    (neg / "index.md").write_text('---\nokf_version: "0.2"\n---\n# A\n* [x](/gap/x.md) - d\nstray\n', encoding="utf-8")
+    (neg / "gap" / "x.md").write_text('---\ntype: gap\ngenerated: {by: "x", at: "2026-11-03T10:00:00"}\n---\nT[^s9] [[w]]\n', encoding="utf-8")
+    (neg / "gap" / "y.md").write_text("---\ntitle: y\n---\n", encoding="utf-8")
+    nb = okf_problems(neg)
+    check(not nb or len(nb) >= 7, f"the conformance check itself catches a bad bundle ({len(nb)} problems)")
+    check((okf / "gap" / "index.md").exists() and not (okf / "gap" / "index.md").read_text(encoding="utf-8").startswith("---"),
+          "each type folder has its own index.md, without front matter")
+    log = (okf / "log.md").read_text(encoding="utf-8").splitlines()
+    heads = [line for line in log if line.startswith("## ")]
+    check(heads and all(re.fullmatch(r"## \d{4}-\d\d-\d\d", h) for h in heads), "okf/log.md date headings are YYYY-MM-DD")
+    check(all(re.match(r"## \[\d{4}-\d\d-\d\d\] \w", line) for line in (md / "log.md").read_text(encoding="utf-8").splitlines() if line.startswith("## ")),
+          "log.md headings parse as '## [date] op | …'")
+    check((md / "SCHEMA.md").exists(), "SCHEMA.md is written")
+    check(not list(okf.glob("question/*.md")), "questions aren't OKF concepts")
+    zb = de.mind.export_okf()
+    check(zb[:2] == b"PK", "the OKF export is a zip")
+    import io
+    import zipfile
+    unz = tmp / "okf-unzipped"
+    with zipfile.ZipFile(io.BytesIO(zb)) as z:
+        names = z.namelist()
+        z.extractall(unz)
+    check(all(n.startswith("okf/") for n in names) and sorted(n[4:] for n in names) == sorted(str(p.relative_to(okf)) for p in okf.rglob("*.md")),
+          f"the zip holds exactly the okf/ bundle ({len(names)} files)")
+    bad = okf_problems(unz / "okf")
+    check(not bad, "the unzipped export conforms to OKF v0.2" + (f" ({bad[:3]})" if bad else ""))
+    ids = {x["id"] for x in de.mind.data()["items"] if x["type"] in M.LEARNED}
+    mids = {str(frontmatter(p.read_text(encoding="utf-8")).get("memory_id")) for p in okf.rglob("*.md") if p.name not in ("index.md", "log.md")}
+    check(mids == ids, f"one concept per item, questions left out ({len(mids)} of {len(ids)})")
+    reserved = de.mind.add("works", "Index")  # a title that would slug to a reserved OKF file name
+    check(de.mind.item(reserved["id"])["slug"] not in ("index", "log"), "a slug never takes OKF's reserved names")
+    de.mind.forget(reserved["id"])
+
+    # The Claude Code export: flat <type>-<slug>.md files with name / description / metadata, and MEMORY.md.
+    out = de.mind.export_claude()
+    check((out / "MEMORY.md").exists() and str(out).startswith(str(prog)), "the Claude export stays in the progress folder")
+    mem = (out / "MEMORY.md").read_text(encoding="utf-8").splitlines()
+    files = sorted(p.name for p in out.glob("*.md") if p.name != "MEMORY.md")
+    bad = []
+    for name in files:
+        fm = frontmatter((out / name).read_text(encoding="utf-8")) or {}
+        meta = fm.get("metadata") if isinstance(fm.get("metadata"), dict) else {}
+        if fm.get("name") != name[:-3] or not fm.get("description") or meta.get("node_type") != "memory" \
+                or meta.get("type") not in ("user", "feedback", "project") or not meta.get("modified"):
+            bad.append(name)
+    check(files and not bad, f"every Claude-format file has name, description, metadata {{node_type, type, modified}} ({len(files)}, bad {bad[:2]})")
+    links = [re.match(r"- \[[^\]]+\]\(([^)]+)\) — \S", line) for line in mem[2:] if line.strip()]
+    check(len(mem) <= 200 and links and all(m_ and (out / m_.group(1)).exists() for m_ in links), "MEMORY.md: at most 200 '- [Title](file.md) — hook' lines that resolve")
+    kinds = {frontmatter((out / f).read_text(encoding="utf-8"))["metadata"]["type"]: f for f in files}
+    check(kinds.get("project", "").startswith("goal-") and kinds.get("feedback", "").startswith(("works-", "doesnt-")),
+          "type map: goal → project, works/doesnt → feedback, the rest → user")
+    import base64
+    n_before = len(de.mind.data()["items"])
+    blob = io.BytesIO()
+    with zipfile.ZipFile(blob, "w") as z:
+        for p in out.glob("*.md"):
+            z.write(p, "claude/" + p.name)
+    code, v = de.post("mind/import", {"zip_b64": base64.b64encode(blob.getvalue()).decode()})
+    check(code == 200 and len(de.mind.data()["items"]) == n_before, f"re-importing our Claude export adds nothing ({v.get('imported')} matched by slug)")
+
+    # Routes and the hub event.
+    st, body = de.get("mind", {})
+    check(st == 200 and body["rev"] == de.mind.rev() and "evidence_keys" not in body["items"][0], "GET mind")
+    st, body = de.post("mind/add", {"type": "works", "text": "Hiking vocabulary sticks when it comes with pictures."})
+    check(st == 200 and body["id"] in [x["id"] for x in body["items"]], "POST mind/add")
+    check(any(e == "de.mind" for e, _ in de.hub.events) and all(set(d) == {"profile", "rev"} for e, d in de.hub.events if e == "de.mind"),
+          "writes publish de.mind {profile, rev}, no pending counts")
+    st, body = de.get("mind/item", {"id": "m00000001"})
+    check(st == 200 and body["history"], "GET mind/item has the history")
+    st, _ = de.post("mind/tidy", {})
+    check(st == 200, "POST mind/tidy queues a lint")
+
+    # 6 (part). The queue: one job per kind and ref while it waits.
+    j1 = de.mind.enqueue("ingest", "pg:abc")
+    check(de.mind.enqueue("ingest", "pg:abc") is None and any(j["id"] == j1 for j in de.mind.jobs()), "a waiting job isn't queued twice")
+
+    # Captures: the inbox and the "not yet consolidated" lines.
+    de.mind.observe("debrief", "talk:1", "gap", "Said 'ich habe gegangen' twice.", tags=["topic:Perfekt"])
+    check("ich habe gegangen" in de.mind.pending_lines(), "observations show as not yet consolidated")
+
+    # A store that doesn't parse is an error, never an empty store.
+    p2 = tmp / "p2"
+    (p2 / "mind").mkdir(parents=True)
+    (p2 / "mind" / "mind.json").write_text("{broken", encoding="utf-8")
+    de2 = api(p2)
+    check(bool(de2.mind.error) and (p2 / "mind" / "mind.json").read_text() == "{broken", "a corrupt mind.json is reported and left alone")
+
+    # A folder without memory.json gets an empty store.
+    de3 = api(tmp / "p3")
+    check(de3.mind.data()["items"] == [] and (tmp / "p3" / "mind" / "mind.json").exists(), "no memory.json: an empty store")
+
+    # 7. Two processes writing at once: rev monotonic, nothing lost.
+    p4 = tmp / "p4"
+    api(p4)
+    r0 = api(p4).mind.rev()
+    ctx = mp.get_context("spawn")
+    procs = [ctx.Process(target=_hammer, args=(str(p4), w, 25)) for w in ("a", "b")]
+    for p in procs:
+        p.start()
+    for p in procs:
+        p.join(120)
+    d4 = api(p4).mind.data()
+    revs = [json.loads(line)["rev"] for line in (p4 / "mind" / "history.jsonl").read_text(encoding="utf-8").splitlines()]
+    check(len(d4["items"]) == 50 and d4["rev"] == r0 + 50, f"two processes: 50 items, rev {r0} → {d4['rev']}")
+    check(revs == sorted(revs) and len(set(revs)) == len(revs), "history revs are strictly increasing")
+
+    run_worker(tmp)
+    run_readers(tmp)
+    run_page(tmp)
+    run_autonomy(tmp)
+
+    # A dry run of the migration on a copy of a real progress folder (only read).
+    if args and args[0] == "--copy":
+        src = Path(args[1]).resolve()
+        dst = tmp / "copy"
+        shutil.copytree(src, dst, ignore=shutil.ignore_patterns("img", "*.mp3", "*.wav"))
+        had = json.loads((src / "playground" / "memory.json").read_text(encoding="utf-8")) if (src / "playground" / "memory.json").exists() else {"items": []}
+        before = sha(dst / "playground" / "memory.json") if had["items"] else None
+        dec = api(dst, "Copy")
+        d = dec.mind.data()
+        wanted = [m["id"] for m in had["items"] if m.get("kind") not in M.NOT_LEARNED]
+        check(not (dst / "mind").exists() or [x["id"] for x in d["items"]][:len(wanted)] == wanted, f"copy: all {len(wanted)} memories migrated with their ids")
+        if before:
+            check(sha(dst / "playground" / "memory.json") == before, "copy: memory.json untouched")
+        dec.mind.render()
+        print("\n" + (dst / "mind" / "index.md").read_text(encoding="utf-8"))
+
+
+# ----------------------------------------------------------------------------- the background maintainer
+
+class FakeClaude:
+    """claude_json.ask, stubbed: records each call and answers with what the check set (or raises it)."""
+
+    def __init__(self):
+        self.calls = []
+        self.answer = {"ops": []}
+        self.during = None  # called while "Claude" thinks (a learner edit in the meantime)
+
+    def __call__(self, prompt, schema, system, **kw):
+        self.calls.append({"prompt": prompt, "schema": schema, "system": system, **kw})
+        if self.during:
+            self.during()
+        if isinstance(self.answer, Exception):
+            raise self.answer
+        return self.answer(prompt) if callable(self.answer) else json.loads(json.dumps(self.answer))
+
+
+def due(de):
+    """Every waiting job due now (the checks don't wait out debounces)."""
+    def fn(q):
+        for j in q["jobs"]:
+            if j["state"] == "queued":
+                j["next_at"] = 0
+    de.mind._queue(fn)
+
+
+def pg_session(prog, sid, status="ended", memo=None, title=""):
+    cards = [{"n": 1, "spec": {"type": "plan", "title": "Plan", "level": "A2"}, "state": "done", "result": {"summary": "Plan read."}},
+             {"n": 2, "spec": {"type": "exercises", "title": "Dativ nach in", "level": "A2"}, "state": "done",
+              "result": {"summary": "4 of 6 right.", "score": 0.66, "errors": [{"wrong": "in eine Wohnung", "right": "in einer Wohnung", "topic": "Dativ"}]}},
+             {"n": 3, "spec": {"type": "email", "title": "Eine Mail an Anna", "level": "A2"}, "state": "done",
+              "result": {"summary": "Clear mail; word order after weil wrong twice.", "score": 0.7}}]
+    (prog / "playground").mkdir(parents=True, exist_ok=True)
+    (prog / "playground" / f"{sid}.json").write_text(json.dumps(
+        {"id": sid, "title": title, "focus": "", "minutes": 30, "created": time.time() - 3600, "status": status,
+         "cards": cards, "memo": memo, "dossier": ""}), encoding="utf-8")
+
+
+def run_worker(tmp):
+    import claude_json
+    import mind as M
+    fake = FakeClaude()
+    real_ask = claude_json.ask
+    claude_json.ask = fake
+    try:
+        _run_worker(tmp, fake, M)
+    finally:
+        claude_json.ask = real_ask
+
+
+def _run_worker(tmp, fake, M):
+    prog = tmp / "w1"
+    (prog / "sessions").mkdir(parents=True)
+    (prog / "writing").mkdir(parents=True)
+    pg_session(prog, "20261101-100000-aaaa")
+    pg_session(prog, "20261101-110000-bbbb", memo={"done": time.time()})  # learnt from already
+    (prog / "sessions" / "20261101-120000.json").write_text(json.dumps({
+        "id": "20261101-120000", "ts": time.time(), "title": "Beim Arzt", "mode": "mission", "level": "A2", "minutes": 6,
+        "stats": {"turns": 5, "words": 40}, "turns": [{"who": "partner", "text": "Was fehlt Ihnen?"}, {"who": "you", "text": "Ich habe Kopf weh."}],
+        "debrief": {"summary": "Good effort.", "errors": [{"you_said": "Ich habe Kopf weh", "better": "Ich habe Kopfweh", "why": "", "topic": "Komposita"}],
+                    "strengths": ["asks questions"], "band": 2.1, "band_why": "A2-", "next_focus": "Perfekt", "english_words": 0}}), encoding="utf-8")
+    (prog / "writing" / "20261101-130000.json").write_text(json.dumps({
+        "id": "20261101-130000", "title": "Mail an den Vermieter", "level": "A2", "text": "Ich wohne in eine Wohnung.",
+        "feedback": {"summary": "ok", "band": 2, "errors": [{"wrong": "in eine", "right": "in einer", "topic": "Dativ"}]}}), encoding="utf-8")
+    de = api(prog)
+    de.mind._mutate(lambda dd: dd.update(last_decay=M._iso()), "process:t", "t")  # (decay comes first otherwise)
+    gap = de.mind.add("gap", "Uses accusative after 'wohnen in' (in eine Wohnung).", tags=["topic:Dativ"])["id"]  # the learner's own
+    weak = de.mind.propose([{"type": "works", "text": "Short picture cards keep them talking."}], "pg:old", "ingest")[0]
+
+    # scan_backlog (at start): the ended session without a memo, the debrief and the writing; not the one learnt from.
+    refs = [j["ref"] for j in de.mind.jobs() if j["kind"] == "ingest"]
+    check(sorted(refs) == ["pg:20261101-100000-aaaa", "talk:20261101-120000", "write:20261101-130000"],
+          f"scan_backlog finds what finished unlearnt ({refs})")
+    check(de.mind.scan_backlog() == [], "scan_backlog doesn't queue twice")
+
+    # One ingest call for all three (coalesced), with the inbox; ops through the guardrails.
+    de.mind.observe("debrief", "talk:x", "gap", "Said 'ich habe gegangen' again.", tags=["topic:Perfekt"])
+    de.mind.observe("teacher", "pg:y", "works", "Picture cards: 95% done.")
+    fake.answer = {"ops": [
+        {"op": "add", "type": "gap", "title": "Verb last after weil", "text": "Puts the verb second after 'weil' (weil ich habe).", "tags": ["topic:Nebensatz"], "src": "pg:20261101-100000-aaaa"},
+        {"op": "evidence", "id": gap, "sign": 1, "note": "in eine Wohnung", "src": "write:20261101-130000"},
+        {"op": "update", "id": gap, "text": "Rewritten by the model.", "why": "sharper"},
+        {"op": "add", "type": "works", "text": "Doctor role-plays get them talking", "src": "obs0"}],
+        "titles": [{"ref": "pg:20261101-100000-aaaa", "title": "Dativ and a mail"}]}
+    due(de)
+    check(de.mind._step() and len(fake.calls) == 1, "the worker runs the due ingests in one Claude call")
+    call = fake.calls[-1]
+    check(all(r in call["prompt"] for r in ("[pg:20261101-100000-aaaa]", "[talk:20261101-120000]", "[write:20261101-130000]", "[obs0]", "[obs1]")),
+          "the prompt has every record and the observations")
+    check(call["tools"] == ("Read",) and call["allow"] and all(a.startswith("Read(//") and a.endswith("/**)") for a in call["allow"])
+          and call["model"] == "sonnet" and call["effort"] == "low", "ingest: sonnet, effort low, Read on the learner's folder only")
+    check(gap in call["prompt"] and "learner-confirmed" in call["prompt"], "the prompt has the model with ids and trust")
+    d = de.mind.data()
+    new = next((x for x in d["items"] if x["title"] == "Verb last after weil"), None)
+    check(new and new["status"] == "draft" and new["evidence"][0]["src"] == "pg:20261101-100000-aaaa", "an ingest add is a draft, sourced to its record")
+    x = de.mind.item(gap)
+    check(x["text"] == "Rewritten by the model." and not any(q["type"] == "question" for q in d["items"]),
+          "an ingest update of something the learner told it applies, with no question")
+    check(any(e["src"] == "write:20261101-130000" for e in x["evidence"]), "ingest evidence lands on the item, with its source")
+    talkobs = next((x for x in d["items"] if x["text"].startswith("Doctor role-plays")), None)
+    check(talkobs and talkobs["evidence"][0]["src"] == "talk:x", "an op from an observation is sourced to the observation's record")
+    check(de.mind.pending() == [] and d["inbox_offset"] == (prog / "mind" / "inbox.jsonl").stat().st_size, "the inbox is consumed in the same write")
+    check(set(d["ingested"]) >= {"pg:20261101-100000-aaaa@3", "talk:20261101-120000", "write:20261101-130000"}, "ingested records are marked")
+    s = json.loads((prog / "playground" / "20261101-100000-aaaa.json").read_text(encoding="utf-8"))
+    check((s.get("memo") or {}).get("done") and s["title"] == "Dativ and a mail" and s["distilled"] == 3, "the session's memo and title are set")
+    check(json.loads((prog / "sessions" / "20261101-120000.json").read_text(encoding="utf-8")).get("mind_ingested"), "the speaking session is marked ingested")
+    check(not [j for j in de.mind.jobs() if j["kind"] == "ingest"], "the jobs are gone from the queue")
+    check(any(e["op"] == "ingest" and "Playground: Dativ" not in e["summary"] and "Playground" in e["summary"] for e in d["log"])
+          and "] ingest | Playground: 20261101-100000-aaaa" in de.mind._log_md(d), "log.md: '## [date] ingest | Playground: …'")
+
+    # Replays: the same record again (a crash after the write, before the job was cleared) changes nothing, asks nothing.
+    rev, n = de.mind.rev(), len(fake.calls)
+    de.mind.enqueue("ingest", "write:20261101-130000")
+    due(de)
+    de.mind._step()
+    check(len(fake.calls) == n and de.mind.item(gap)["evidence_count"] == x["evidence_count"], "a replayed record isn't sent or applied again")
+    check(not de.mind.jobs() or all(j["state"] != "queued" for j in de.mind.jobs()), "… and its job is done")
+    # A crash after the write but before the job was cleared: run again, the record is applied once.
+    (prog / "writing" / "20261101-150000.json").write_text(json.dumps({
+        "id": "20261101-150000", "title": "Mail an Tom", "level": "A2", "text": "Ich wohne in eine Stadt.",
+        "feedback": {"summary": "ok", "band": 2, "errors": [{"wrong": "in eine", "right": "in einer", "topic": "Dativ"}]}}), encoding="utf-8")
+    de.mind.enqueue("ingest", "write:20261101-150000")
+    jobs = [j for j in de.mind.jobs() if j["state"] == "queued"]
+    fake.answer = {"ops": [{"op": "evidence", "id": gap, "sign": 1, "note": "in eine Stadt", "src": "write:20261101-150000"}]}
+    before = de.mind.item(gap)["evidence_count"]
+    de.mind._ingest(jobs)
+    de.mind._ingest(jobs)
+    check(de.mind.item(gap)["evidence_count"] == before + 1, "applied once though run twice (dedupe by record key)")
+    de.mind._jobs_set(jobs, state="done")
+
+    # A learner edit while Claude thinks wins over the job's op on that item.
+    w2 = de.mind.propose([{"type": "works", "text": "Dictation with replays helps them hear endings."}], "pg:z", "ingest")[0]
+    de.mind.enqueue("ingest", "talk:20261101-120000@again")  # (no such file: nothing to learn, but the inbox has a line)
+    de.mind.observe("teacher", "pg:z", "works", "Dictation went well again.")
+    fake.during = lambda: de.mind.edit(w2, text="Dictation with two replays helps them hear endings.")
+    fake.answer = {"ops": [{"op": "update", "id": w2, "text": "Model rewrite.", "why": "x", "src": "obs0"}]}
+    due(de)
+    de.mind._step()
+    fake.during = None
+    check(de.mind.item(w2)["text"].startswith("Dictation with two replays"), "a learner edit during an ingest beats its op (human_rev)")
+
+    # Blocked: an ingest add of something the learner refused is dropped.
+    block(de.mind, "Cooking videos hold their attention.")
+    de.mind.observe("teacher", "pg:z", "works", "Mentioned cooking.")
+    fake.answer = {"ops": [{"op": "add", "type": "works", "text": "Cooking videos hold their attention.", "src": "obs0"}]}
+    de.mind.enqueue("ingest", "inbox")
+    due(de)
+    de.mind._step()
+    check(not any("cooking" in x["text"].lower() for x in de.mind.items(None, None)), "a blocked add from an ingest is dropped")
+
+    # Backoff: a failing job waits 1 min, 5 min, 30 min, 2 h, 6 h, then 6 h for as long as it takes; the inbox is kept.
+    de.mind.observe("teacher", "pg:q", "works", "Keeps the inbox while failing.")
+    jid = de.mind.enqueue("ingest", "inbox")
+    fake.answer = RuntimeError("Claude took too long to answer. Try again.")
+    waits = []
+    for i in range(8):
+        due(de)
+        t0 = time.time()
+        de.mind._step()
+        j = next(j for j in de.mind.jobs() if j["id"] == jid)
+        waits.append(round(j["next_at"] - t0, -1) if j["state"] == "queued" else j["state"])
+    check(waits == [60, 300, 1800, 7200, 21600, 21600, 21600, 21600], f"backoff 1 min → 6 h, then 6 h for good, never failed ({waits})")
+    j = next(j for j in de.mind.jobs() if j["id"] == jid)
+    check(j["attempts"] == 8 and "too long" in j["last_error"] and de.mind.pending(), "a job that keeps failing keeps its last error and the inbox")
+    check("failed" not in de.mind.view() and not any("failed" in d for e, d in de.hub.events if e == "de.mind"), "nothing counts failures for the page")
+    fake.answer = {"ops": []}
+    due(de)
+    de.mind._step()
+    check(not any(j["id"] == jid for j in de.mind.jobs()) and not de.mind.pending(), "it gets through by itself once Claude answers; the inbox is consumed")
+
+    # The lease: one worker across processes (two Minds on one folder here), taken over once expired.
+    other = api(prog)
+    check(de.mind._lease() and not other.mind._lease(), "a second worker doesn't get the lease")
+    de.mind._queue(lambda q: q["jobs"].append({"id": "jrun", "kind": "ingest", "ref": "inbox", "state": "running", "attempts": 0,
+                                               "next_at": 0, "owner": de.mind._token, "created": M._iso()}))
+    lease = json.loads((prog / "mind" / ".lease").read_text())
+    lease["until"] = 0
+    (prog / "mind" / ".lease").write_text(json.dumps(lease))
+    check(other.mind._lease() and not de.mind._lease(), "an expired lease is taken over")
+    check(next(j for j in other.mind.jobs() if j["id"] == "jrun")["state"] == "queued", "jobs the old holder left running are queued again")
+    dead = {"pid": 999999, "token": "x", "until": time.time() + 999}
+    (prog / "mind" / ".lease").write_text(json.dumps(dead))
+    check(de.mind._lease(), "the lease of a process that's gone is taken over at once")
+    de.mind._queue(lambda q: q.update(jobs=[j for j in q["jobs"] if j["id"] != "jrun"]))
+
+    # Lint: findings in, ops through the guardrails, Read access, last_lint.
+    a = de.mind.propose([{"type": "works", "text": "Radio clips lift their listening.", "tags": ["topic:Hören"]}], "pg:l1", "ingest")[0]
+    b = de.mind.propose([{"type": "works", "text": "News podcasts get them hearing endings.", "tags": ["topic:Hören"]}], "talk:l2", "ingest")[0]
+    found = de.mind.findings()
+    check(any(k == "duplicate?" and set(ids) == {a, b} for k, ids, _ in found), "lint findings: duplicates by type and tags")
+    fake.answer = {"ops": [{"op": "merge", "ids": [a, b], "into_title": "Audio", "into_text": "Short audio (radio, podcasts) lifts their listening.", "why": "same"},
+                           {"op": "ask", "text": "Do you still listen to the radio?", "about": [a], "options": ["Yes", "No"], "why": "unclear"}]}
+    de.mind.enqueue("lint", "tidy")
+    due(de)
+    de.mind._step()
+    call = fake.calls[-1]
+    check(call["effort"] == "medium" and call["tools"] == ("Read",) and str(prog) in call["system"], "lint: effort medium, may Read the learner's files")
+    d = de.mind.data()
+    check(de.mind.item(b)["status"] == "deprecated" and de.mind.item(b)["superseded_by"] == a and de.mind.item(a)["text"].startswith("Short audio"),
+          "lint merges duplicates (the loser is retired, superseded)")
+    check(d["last_lint"] and d["ingests_since_lint"] == 0, "lint resets the ingest count")
+    check(not any(q["type"] == "question" for q in d["items"]), "an ask from a model is dropped: no question")
+    check("ask" not in call["schema"]["properties"]["ops"]["items"]["properties"]["op"]["enum"], "lint's schema has no ask")
+
+    # Decay: old weak drafts retired, old retired items dropped, a dated goal past its date retired; .bak; lint is scheduled after 5 ingests.
+    old = M._iso(time.time() - 40 * 86400)
+    ancient = M._iso(time.time() - 100 * 86400)
+    de.mind._mutate(lambda dd: [x.update(created=old, evidence=[], confidence=0.3) for x in dd["items"] if x["id"] == weak]
+                    + [x.update(updated=ancient) for x in dd["items"] if x["id"] == b], "process:t", "t")
+    dated = de.mind.add("goal", "Reach A2 by the summer.")["id"]
+    de.mind.edit(dated, stale_after=M._iso(time.time() - 86400))
+    later = de.mind.add("goal", "Reach B1 by next year.")["id"]
+    de.mind.edit(later, stale_after=M._iso(time.time() + 86400))
+    out = de.mind.decay()
+    d = de.mind.data()
+    check(de.mind.item(weak)["reason"] == "unsupported", "decay retires a month-old weak draft as unsupported")
+    check(not any(x["id"] == b for x in d["items"]), "decay drops items retired 90+ days ago")
+    check(de.mind.item(dated)["reason"] == "stale" and not any(q["type"] == "question" for q in d["items"]), "a dated goal past its date retires itself as stale")
+    check(de.mind.item(later)["status"] == "stable", "… one not past it stays")
+    check(d.get("last_decay") and (prog / "mind" / "mind.json.bak").exists(), "decay stamps last_decay and rotates mind.json.bak")
+    de.mind._mutate(lambda dd: dd.update(ingests_since_lint=5), "process:t", "t")
+    de.mind._schedule(de.mind.data(), False)
+    check(any(j["kind"] == "lint" for j in de.mind.jobs()), "5 ingests schedule a lint")
+    de.mind._queue(lambda q: q.update(jobs=[]))
+    de.mind._mutate(lambda dd: dd.update(last_decay=M._iso(time.time() - 2 * 86400)), "process:t", "t")
+    de.mind._schedule(de.mind.data(), False)
+    check(any(j["kind"] == "decay" for j in de.mind.jobs()), "a day after the last decay, another is scheduled")
+    de.mind._queue(lambda q: q.update(jobs=[]))
+    de.mind._mutate(lambda dd: dd.update(last_decay=M._iso(), ingests_since_lint=0, last_lint=M._iso()), "process:t", "t")
+
+    # Every finished activity queues its ingest.
+    uid = de.order[0]
+    unit = de.unit(uid)
+    de.post(f"unit/{uid}/step", {"step": "read"})  # (says nothing about the learner: no ingest)
+    de.post(f"unit/{uid}/step", {"step": "grammar"})
+    de.post(f"unit/{uid}/check", {"score": 0.6, "missed_topics": ["Dativ"]})
+    de.post("level/A1/test", {"score": 0.8, "missed_topics": ["Perfekt"]})
+    de.post("evidence", {"skill": "lesen", "band": 2, "src": "reader 20261101-140000"})
+    cards = {"w:haus": {"id": "w:haus", "kind": "word", "de": "das Haus", "en": "house", "state": "review", "due": 0, "s": 3, "d": 5, "reps": 2, "lapses": 0}}
+    (prog / "cards.json").write_text(json.dumps(cards), encoding="utf-8")
+    de.post("review", {"id": "w:haus", "grade": 1})
+    de.post("review", {"id": "w:haus", "grade": 3})
+    if unit and unit.get("real"):
+        de.post(f"unit/{uid}/real", {"url": unit["real"][0]["url"], "minutes": 10})
+    refs = {j["ref"]: j for j in de.mind.jobs() if j["kind"] == "ingest"}
+    check({f"unit:{uid}:grammar", f"unit:{uid}:check", "level:A1", "reader:20261101-140000"} <= set(refs) and f"unit:{uid}:read" not in refs,
+          f"grammar step, check, level test, reader queue ingests; a read step doesn't ({sorted(refs)})")
+    rv = refs.get("review:" + time.strftime("%Y-%m-%d"))
+    check(rv and len(rv["data"]["grades"]) == 2 and rv["next_at"] > time.time() + 500, "review grades gather in one sitting job, due 10 min after the last")
+    if unit and unit.get("real"):
+        check(not any("real German" in o["text"] for o in de.mind.pending()), "real German on their own isn't observed")
+    check(refs[f"unit:{uid}:check"]["data"]["missed_topics"] == ["Dativ"], "the check's missed topics travel with its job")
+    rec = de.mind._record(refs[f"unit:{uid}:check"])
+    check(rec and "60%" in rec["text"] and "Dativ" in rec["text"], "a unit check renders for the maintainer")
+    rec = de.mind._record(rv)
+    check(rec and "forgot: das Haus → house" in rec["text"], "a review sitting renders its lapses")
+    de.mind._queue(lambda q: q.update(jobs=[]))
+
+    # Tutor chat: the conversation's new turns since the last time (a watermark), app-context left out.
+    cfg = tmp / "claude-config"
+    os.environ["CLAUDE_CONFIG_DIR"] = str(cfg)
+    sess = "0b5c7a1e-1111-2222-3333-444455556666"
+    folder = cfg / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(de.cwd))
+    folder.mkdir(parents=True)
+    lines = [{"type": "user", "message": {"role": "user", "content": "<app-context>\nwhere: Today\n</app-context>\n\nWie sagt man 'I moved to Berlin'?"}},
+             {"type": "assistant", "message": {"content": [{"type": "text", "text": "Ich bin nach Berlin gezogen."}]}},
+             {"type": "user", "message": {"role": "user", "content": "Danke! Ich wohne jetzt in Berlin, ich arbeite als Ingenieur."}}]
+    (folder / f"{sess}.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines), encoding="utf-8")
+    de.chat_left("de", sess)
+    fake.answer = {"ops": [{"op": "add", "type": "life", "text": "Lives in Berlin and works as an engineer.", "src": "chat:de"}]}
+    d0 = len(de.mind.items(None, None))
+    due(de)
+    de.mind._step()
+    p = fake.calls[-1]["prompt"]
+    check("ich arbeite als Ingenieur" in p and "where: Today" not in p and "[chat:de]" in p, "a tutor chat is ingested without its app-context")
+    check(de.mind.data()["chat_marks"][f"de@{sess}"]["n"] == 2, "the chat's watermark is kept, per conversation")
+    check(len(de.mind.items(None, None)) == d0 and not any("Berlin" in x["text"] for x in de.mind.data()["items"]), "a model's add of a personal fact is dropped")
+    n = len(fake.calls)
+    de.chat_left("de", sess)
+    due(de)
+    de.mind._step()
+    check(len(fake.calls) == n, "no new turns: nothing to ingest")
+    lines.append({"type": "user", "message": {"role": "user", "content": "Und morgen habe ich einen Termin beim Arzt."}})
+    (folder / f"{sess}.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines), encoding="utf-8")
+    de.chat_left("de", sess)
+    due(de)
+    de.mind._step()
+    p = fake.calls[-1]["prompt"]
+    check("Termin beim Arzt" in p and "ich arbeite als Ingenieur" not in p, "only the turns since the watermark go in")
+    os.environ.pop("CLAUDE_CONFIG_DIR")
+
+    # The Playground: a wrap's memories are proposals to the maintainer, read with the session; the ingest is queued.
+    import playground as P
+    sid = de.playground.new({})["id"]
+    de.playground.add_card(sid, {"type": "plan", "title": "Plan", "level": "A2", "body": "One, then two."})
+    de.playground.submit(sid, 1, {"score": None, "summary": "ok"})
+    wrap = {"type": "wrap", "title": "Wrap", "level": "A2", "summary": "Good.", "well": [], "fix": [],
+            "memories": [{"kind": "life", "text": "Has three cats at home."}]}
+    try:
+        de.playground.add_card(sid, wrap)
+        check(False, "a wrap card can't propose a personal fact")
+    except P.CardError as e:
+        check("kind" in str(e), "a wrap card can't propose a personal fact (the teacher is told, to correct it)")
+    wrap["memories"] = [{"kind": "works", "text": "Chess-move dictations keep them listening."}]
+    de.playground.add_card(sid, wrap)
+    before_items = {x["id"] for x in de.mind.data()["items"]}
+    n = max(c["n"] for c in de.playground.session(sid)["cards"])
+    de.playground.submit(sid, n, {"score": None, "summary": "Session finished."})
+    check({x["id"] for x in de.mind.data()["items"]} == before_items, "a wrap's memories aren't applied directly")
+    check(any(j["ref"] == "pg:" + sid for j in de.mind.jobs()), "the wrap queues the session's ingest")
+    job = next(j for j in de.mind.jobs() if j["ref"] == "pg:" + sid)
+    rec = de.mind._record(job)
+    check(rec and "The teacher's proposed memories: [works] Chess-move" in rec["text"], "the session record has the teacher's proposals")
+    path = prog / "playground" / f"{sid}.json"
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    next(c for c in raw["cards"] if c["spec"]["type"] == "wrap")["spec"]["memories"].append({"kind": "life", "text": "Has three cats at home."})
+    path.write_text(json.dumps(raw), encoding="utf-8")
+    check("three cats" not in de.mind._record(job)["text"], "a personal fact on an older wrap card isn't shown to the maintainer")
+    de.mind._queue(lambda q: q.update(jobs=[]))
+
+    # 9. new(): a session left open is ended and noted before the new dossier is built.
+    p9 = tmp / "w9"
+    pg_session(p9, "20261102-090000-cccc", status="open", title="Wohnen")
+    de9 = api(p9)
+    s = de9.playground.new({})
+    full = de9.playground.session(s["id"])
+    old = json.loads((p9 / "playground" / "20261102-090000-cccc.json").read_text(encoding="utf-8"))
+    check(old["status"] == "ended" and any(j["ref"] == "pg:20261102-090000-cccc" for j in de9.mind.jobs()), "new() ends a leftover session and queues its ingest")
+    check("word order after weil" in full["dossier"] and "not yet consolidated" in full["dossier"], "the leftover's cards are in the new dossier")
+
+
+# ----------------------------------------------------------------------------- every role reads the mind; captures
+
+def run_readers(tmp):
+    import claude_json
+    fake = FakeClaude()
+    real_ask = claude_json.ask
+    claude_json.ask = fake
+    try:
+        _run_readers(tmp, fake)
+    finally:
+        claude_json.ask = real_ask
+
+
+def tokens(text):
+    return len(text) / 4
+
+
+def _run_readers(tmp, fake):
+    import deutsch
+    import mind as M
+    import playground as P
+    prog = tmp / "r1"
+    prog.mkdir()
+    de = api(prog, "Alex")
+    de.post("settings", {"auto_cards": False})  # (no card editor thread calling the stub meanwhile)
+    m = de.mind
+    m.set_exam("Goethe", "B1", "2027-03-15", ["Sprechen", "Schreiben"])
+    gap = m.add("gap", "Uses accusative after 'wohnen in' (in eine Wohnung) instead of dative.", tags=["topic:Dativ"])["id"]
+    perf = m.add("gap", "Forms Perfekt of movement verbs with haben (ich habe gegangen).", tags=["topic:Perfekt mit sein"])["id"]
+    secret = m.add("doesnt", "Examples about a divorce upset them.")["id"]
+    m.private(secret, True)
+    m.add("preference", "Wants grammar explained in English with a small table.")
+    m.add("doesnt", "Long listening texts without a task lose them.")
+    m.add("works", "Picture prompts get them talking.")
+    draft = m.propose([{"type": "works", "text": "Seems to learn from cooking shows on TV."}], "talk:x", "ingest")[0]
+    m.evidence(draft, 1, "talk:x", "ingest", "talked about cooking")  # a likely draft (shown to the drafts roles)
+    for i in range(80):  # plenty, so the budgets bite
+        m.add("strength", f"Strength number {i}: handles topic {i}x{i} with ease in longer sentences and questions.")
+
+    # 11. Budgets per role, private and drafts where they belong, the exam first.
+    for role, spec in M.ROLES.items():
+        b = m.brief(role)
+        check(tokens(b) <= spec["budget"], f"brief({role}) within {spec['budget']} tokens ({round(tokens(b))})")
+    talk = m.brief("talk")
+    check(talk.startswith("- Exam: Goethe B1 on 2027-03-15"), "the talk brief opens with the exam")
+    check(tokens(talk) <= 300 and "Picture prompts" in talk and "wohnen in" in talk, "the talk brief has what works and gaps in ~300 tokens")
+    for role in ("talk", "reader", "practice"):
+        check("divorce" not in m.brief(role, ["Dativ"]), f"a private item stays out of the {role} brief")
+    # (with room for everything: under the default budget the 80 newer strengths may outrank it by a second's recency)
+    check("divorce" in m.brief("teacher", budget=100000), "the teacher still sees a private item")
+    check("cooking" in m.brief("teacher") and "tentative" in m.brief("teacher"), "drafts reach the teacher, labelled tentative")
+    check("cooking" not in m.brief("talk") and "cooking" not in m.brief("reader"), "drafts stay out of the other roles")
+    check(f"[gap {gap}" in m.brief("debrief"), "the debrief brief carries gap ids (for memory_refs)")
+    j = m.brief("judge", ["Perfekt mit sein"])
+    check(perf in j and gap not in j, "the judge gets only the gaps on the exercise's topic")
+    check(m.brief("judge") == "", "no topic, nothing for the judge")
+    check("English with a small table" in m.brief("explain") and "Goethe" not in m.brief("explain"), "the word explanation gets the preference only")
+    focused = m.brief("assess", ["topic:Perfekt mit sein"])
+    check(perf in focused and gap not in focused, "the assess brief is the card's gaps")
+    check(m.brief("practice", ["Dativ"]).find(gap) >= 0, "the practice generator gets the gaps on the unit's grammar")
+    m.observe("teacher", "pg:x", "session", "Mixed up seit and vor in three answers.")
+    check("Not yet consolidated" in m.brief("teacher") and "seit and vor" in m.brief("teacher"), "the teacher gets the pending lines")
+    check("seit and vor" not in m.brief("talk"), "other roles don't")
+    m.edit(gap, text="Uses accusative after 'wohnen in' (in eine Wohnung) instead of dative; also after 'in der Nähe'.")
+    check("in der Nähe" in m.brief("debrief"), "a brief follows the store (cached per rev)")
+    with_fix = m.data()
+    m._mutate(lambda d: [x.update(status="deprecated", reason="resolved", updated=M._iso()) for x in d["items"] if x["id"] == perf], "process:t", "t")
+    check(f"[fixed gap {perf}]" in m.brief("debrief"), "the debrief sees gaps fixed lately")
+
+    # The roles' prompts carry their briefs.
+    fake.answer = {"correct": False, "better": "x", "explain": "x", "topic": "Dativ"}
+    de._do_judge({"type": "gap", "prompt": "Ich wohne in ___ Wohnung.", "answers": ["einer"], "answer": "eine", "topic": "Dativ"})
+    check(gap in fake.calls[-1]["prompt"], "judge: the gap on its topic is in the prompt")
+    fake.answer = {"de": "x", "en": "x", "pos": "noun", "ex": "x", "ex_en": "x"}
+    de._do_explain_word({"word": "Wohnung", "sentence": "Ich wohne in einer Wohnung."})
+    check("small table" in fake.calls[-1]["prompt"], "explain-word: the preference is in the prompt")
+    fake.answer = {"title": "x", "lines": [{"de": "x", "en": "x"}], "glossary": [], "questions": []}
+    de._do_reader({"level": "A2"})
+    check("How they learn" in fake.calls[-1]["prompt"] and "divorce" not in fake.calls[-1]["prompt"], "reader: what it's told, private out")
+    uid = de.order[0]
+    g = de.unit(uid)["grammar"][0]
+    fake.answer = {"exercises": []}
+    de._do_practice({"unit": uid, "grammar": g["id"]})
+    check("What the course knows" in fake.calls[-1]["prompt"], "practice: the brief is in the prompt")
+    system, _, _ = de.talk_prompt(de.state(), "free", None, {})
+    check("About the learner" in system and "Picture prompts" in system and "divorce" not in system, "the speaking partner gets an About the learner block")
+    tut = deutsch.tutor_system(de)
+    check("mind/index.md" in tut and "mind_rev" in tut and "```mind" in tut, "the tutor prompt points at index.md, mind_rev and ```mind blocks")
+    d = de.playground.dossier("Dativ")
+    check("To bring back" in d and f"[gap {gap}" in d and "What you remember about them" not in d, "the dossier has the teacher's brief (and To bring back)")
+    sid = de.playground.new({"focus": "Perfekt"})["id"]
+    teach = de.playground.teacher(sid).system_prompt()
+    check("```mind" in teach and "{mind_blocks}" not in teach, "the Playground teacher's prompt has the ```mind protocol")
+
+    # Debrief / writing / assess answers: memory_refs → evidence (unknown ids dropped), new_observations → inbox.
+    n0 = len(m.pending())
+    before = m.item(gap)["evidence_count"]
+    fake.answer = {"corrected": "x", "errors": [{"wrong": "in eine", "right": "in einer", "why": "", "topic": "Dativ"}],
+                   "scores": {"task": 3, "coherence": 3, "vocabulary": 3, "structures": 2}, "band": 2.4, "summary": "ok",
+                   "next_focus": "Dativ after in", "model_text": "x",
+                   "memory_refs": [{"id": gap, "sign": 1, "note": "in eine Wohnung"}, {"id": "mdeadbeef", "sign": 1, "note": "?"}],
+                   "new_observations": [{"type": "interest", "text": "Writes about their new flat in Munich.", "tags": []},
+                                        {"type": "works", "text": "A model text first helps their writing.", "tags": []}]}
+    de._do_write({"task": "Mail an den Vermieter", "text": "Ich wohne in eine Wohnung.", "level": "A2"})
+    p = fake.calls[-1]["prompt"]
+    check(f"[gap {gap}" in p and "Exam: Goethe B1" in p, "writing: the brief (gaps with ids, the exam) is in the prompt")
+    check("memory_refs" in fake.calls[-1]["schema"]["properties"] and "memory_refs" in fake.calls[-1]["system"], "writing: the schema and prompt ask for memory_refs")
+    x = m.item(gap)
+    check(x["evidence_count"] >= before + 2 and any(e["src"].startswith("write:") and e["note"] == "in eine Wohnung" for e in x["evidence"]),
+          "writing: the referenced gap gets evidence (from the ref and from the mistake)")
+    check(not any(it["id"] == "mdeadbeef" for it in m.items(None, None)), "an unknown id in memory_refs is dropped")
+    pend = m.pending()[n0:]
+    check(any(o["kind"] == "works" and "model text" in o["text"] for o in pend), "writing: new_observations go to the inbox")
+    check(not any("Munich" in o["text"] for o in pend), "… except a personal fact, dropped")
+    check(any(o["kind"] == "next_focus" for o in pend), "writing: the next focus is observed")
+
+    class FakeTalk:  # a speaking session that has just ended
+        turns = [{"who": "partner", "text": "Wo wohnst du?"}, {"who": "you", "text": "Ich wohne in eine kleine Wohnung in München."},
+                 {"who": "partner", "text": "Schön!"}, {"who": "you", "text": "Ja, und ich spiele gern Fußball am Wochenende."}]
+        started = time.time() - 300
+        meta = {"title": "Wohnen", "mode": "free", "unit": None, "level": "A2", "goals": []}
+
+        def close(self):
+            pass
+    de.talks["20261103-150000"] = FakeTalk()
+    fake.answer = {"summary": "ok", "errors": [], "upgrades": [], "strengths": ["keeps the conversation going"], "band": 2.2,
+                   "band_why": "x", "next_focus": "Dativ", "goals_met": [], "english_words": 6,
+                   "memory_refs": [{"id": gap, "sign": 1, "note": "in eine kleine Wohnung"}], "new_observations": []}
+    n0 = len(m.pending())
+    rec = de._do_debrief({"session": "20261103-150000"})
+    p = next(c for c in reversed(fake.calls) if c["schema"] is deutsch.DEBRIEF_SCHEMA)
+    check(f"[gap {gap}" in p["prompt"] and "memory_refs" in p["system"], "debrief: the brief with ids is in the prompt, memory_refs asked for")
+    check(any(e["src"] == "talk:20261103-150000" and e["note"] == "in eine kleine Wohnung" for e in m.item(gap)["evidence"]), "debrief: memory_refs become evidence")
+    pend = m.pending()[n0:]
+    check(any(o["kind"] == "strength" for o in pend) and any(o["kind"] == "doesnt" and "English 6 times" in o["text"] for o in pend),
+          "debrief: strengths and an English habit are observed")
+
+    fake.answer = {"score": 0.7, "band": 2.5, "summary": "ok", "errors": [], "strengths": [], "model": "x",
+                   "memory_refs": [{"id": gap, "sign": -1, "note": "in einer Wohnung, right"}], "new_observations": []}
+    de.playground.assess({"spec": {"type": "write", "title": "Meine Wohnung", "focus": ["Dativ"]}, "answer": "Ich wohne in einer Wohnung.", "sid": sid})
+    check(gap in fake.calls[-1]["prompt"] and "memory_refs" in fake.calls[-1]["schema"]["properties"], "assess: the card's gaps are in the prompt")
+    check(any(e["src"] == "pg:" + sid and e["sign"] == -1 for e in m.item(gap)["evidence"]), "assess: a -1 memory_ref is evidence against the gap")
+
+    # Sync hooks: a mistake on a topic is evidence on the gap; a right answer against it; a new recurring topic observed.
+    cnt = m.item(gap)["evidence_count"]
+    de.post(f"unit/{uid}/answer", {"key": "g1:1", "ok": False, "topic": "Dativ"})
+    de.post(f"unit/{uid}/answer", {"key": "g1:2", "ok": True, "topic": "Dativ"})
+    ev = m.item(gap)["evidence"]
+    check(m.item(gap)["evidence_count"] == cnt + 2 and ev[-2]["sign"] == 1 and ev[-1]["sign"] == -1 and ev[-1]["w"] == 0.4,
+          "a unit answer: wrong is evidence for the gap (0.6), right against it (0.4)")
+    for i in range(3):
+        de.post(f"unit/{uid}/answer", {"key": f"g2:{i}", "ok": False, "topic": "Genitiv nach wegen"})
+    check(any(o["kind"] == "gap" and "Genitiv nach wegen" in o["text"] for o in m.pending()), "a topic no gap is about, wrong 3 times: a gap to consider")
+    cards = {"m:in-eine-wohnung": {"id": "m:in-eine-wohnung", "kind": "mistake", "front": "in eine Wohnung", "back": "in einer Wohnung",
+                                   "topic": "Dativ", "state": "review", "due": 0, "s": 8, "d": 5, "reps": 4, "lapses": 0, "curated": True, "streak": 2}}
+    (prog / "cards.json").write_text(json.dumps(cards), encoding="utf-8")
+    cnt = m.item(gap)["evidence_count"]
+    de.post("review", {"id": "m:in-eine-wohnung", "grade": 1})
+    e = m.item(gap)["evidence"][-1]
+    check(m.item(gap)["evidence_count"] == cnt + 1 and e["w"] == 0.3 and e["sign"] == 1 and e["role"] == "review", "a review lapse on a mistake card: evidence 0.3 for the gap")
+    for _ in range(3):
+        de.post("review", {"id": "m:in-eine-wohnung", "grade": 3})
+    check(m.item(gap)["evidence"][-1]["sign"] == -1 and m.item(gap)["evidence"][-1]["role"] == "review", "a mistake card right 3 times: evidence against the gap")
+    card = {"id": "m:x", "kind": "mistake", "front": "dem Frau", "back": "der Frau", "topic": "Dativ", "curated": False, "state": "pending"}
+    de._apply_edit(card, {"action": "drop", "reason": "not a real mistake: recognition noise"}, {"m:x": card})
+    check(m.item(gap)["evidence"][-1]["role"] == "editor" and m.item(gap)["evidence"][-1]["sign"] == -1, "the card editor dropping 'not a real mistake' counts against the gap")
+    de.post("settings", {"explain_lang": "de"})
+    check(any(o["kind"] == "preference" and o["role"] == "settings" and o["w"] == 2 for o in m.pending()), "a settings change is a preference observation")
+    st = de.state()
+    for _ in range(5):
+        de._evidence(st, "sprechen", 4.0, "speaking s1")
+    n = sum(1 for o in m.pending() if o["kind"] == "strength" and "sprechen" in o["text"])
+    check(n == 1, f"skill evidence at the level target: one strength observation a week ({n})")
+
+    check(P._clean_result({"summary": "x", "answers": [{"ok": True}]})["answers"] == [{"ok": True}], "_clean_result leaves other answers alone")
+
+    # Routes: the head for <app-context>.
+    code, head = de.get("mind/head", {})
+    check(code == 200 and head["rev"] == m.rev() and head["exam"].startswith("Goethe B1 on 2027-03-15") and "review" not in head, "GET mind/head: rev and the exam line")
+    print("   talk brief:", round(tokens(talk)), "tokens")
+
+
+
+# ----------------------------------------------------------------------------- what the page needs (mind.js)
+
+def run_page(tmp):
+    import claude_json
+    fake = FakeClaude()
+    real_ask = claude_json.ask
+    claude_json.ask = fake
+    try:
+        _run_page(tmp, fake)
+    finally:
+        claude_json.ask = real_ask
+
+
+def _run_page(tmp, fake):
+    import base64
+    prog = tmp / "pg1"
+    (prog / "playground").mkdir(parents=True)
+    (prog / "playground" / "memory.json").write_text(json.dumps({"items": [
+        {"id": "ma0000001", "kind": "error", "text": "Mixes up der and die for Wohnung.", "created": time.time(), "src": "s1"}]}))
+    de = api(prog, "Page")
+    m = de.mind
+    code, v = de.get("mind", {})
+    check(code == 200 and "last_lint" in v and not {"review", "failed", "migrated"} & set(v), "GET mind: last_lint, and nothing that counts what waits for the learner")
+    st = de.overview(de.state())
+    check(st["mind"] == {"known": 1}, f"overview carries how much it knows ({st['mind']})")
+
+    # Recently retired → Bring back: a rejected draft comes back as a draft and off the blocked list.
+    ops = m.apply_ops([{"op": "add", "type": "works", "text": "Cycling podcasts along the Isar keep them listening."}], None, "process:t")
+    d = ops["ids"][0]
+
+    def rejected(data):  # (what an older version's "Not true" left)
+        x = m._find(data, d)
+        x.update(status="deprecated", reason="rejected")
+        m._block(data, x)
+    m._mutate(rejected, "human:t", "t")
+    check(m._blocked(m.data(), "Cycling podcasts along the Isar keep them listening."), "a rejected item is blocked")
+    code, v = de.post("mind/restore", {"id": d})
+    x = m.item(d)
+    check(code == 200 and x["status"] == "draft" and not x["reason"] and not m._blocked(m.data(), x["text"]), "restore: a rejected draft is back, unblocked")
+    m.edit(d, text="Cycling podcasts keep them listening.")
+    m._mutate(lambda data: m._find(data, d).update(status="deprecated", reason="stale"), "process:decay", "decay")
+    m.restore(d)
+    check(m.item(d)["status"] == "stable", "restore: a confirmed item comes back confirmed")
+    try:
+        m.restore(d)
+        check(False, "restore refuses an item that isn't retired")
+    except ValueError:
+        check(True, "restore refuses an item that isn't retired")
+
+    # Import: our own OKF bundle is evidence on the same ids (nothing new, retired stays retired); Claude-format files
+    # and pasted text arrive as drafts; unknown keys go into extra; blocked text stays out.
+    gone = m.apply_ops([{"op": "add", "type": "works", "text": "Dictations of short dialogues help a lot."}], None, "process:t")["ids"][0]
+    m._mutate(lambda data: m._find(data, gone).update(status="deprecated", reason="duplicate"), "process:t", "t")
+    before = {x["id"] for x in m.data()["items"]}
+    code, v = de.post("mind/import", {"zip_b64": base64.b64encode(m.export_okf()).decode()})
+    after = m.data()["items"]
+    check(code == 200 and {x["id"] for x in after} == before, "import of our own OKF zip adds nothing")
+    check(any(e["src"] == "import" for e in m.item("ma0000001")["evidence"]) and m.item(gone)["status"] == "deprecated",
+          "its concepts are evidence on their memory_id; a retired one stays retired")
+    block(m, "Cat videos with subtitles help.")
+    text = ("---\nname: gap-komma\ndescription: \"[gap] Forgets the comma before weil and dass.\"\nmetadata: {node_type: \"memory\", type: \"user\"}\n---\n"
+            "Forgets the comma before weil and dass.\n\n---\nname: captions\ndescription: Captions\nmetadata:\n  type: feedback\nmood: happy\n---\n"
+            "Captions on Bundesliga clips help them follow.\n\n---\nname: cat\ndescription: cat\nmetadata:\n  type: feedback\n---\nCat videos with subtitles help.\n"
+            "\n---\nname: me\ndescription: me\nmetadata:\n  type: user\n---\nMarried, with two children.\n")
+    calls = len(fake.calls)
+    code, v = de.post("mind/import", {"text": text})
+    new = {x["text"]: x for x in m.data()["items"] if x["id"] not in before}
+    gap = new.get("Forgets the comma before weil and dass.")
+    works = new.get("Captions on Bundesliga clips help them follow.")
+    check(code == 200 and v["imported"] == 2 and len(fake.calls) == calls, f"Claude-format Markdown is read without Claude ({v.get('imported')})")
+    check(gap and gap["type"] == "gap" and gap["status"] == "draft" and works and works["type"] == "works" and works["extra"] == {"mood": "happy"},
+          "imports are drafts of the right type; unknown keys kept in extra")
+    check("Cat videos with subtitles help." not in new, "an import never brings back what's blocked")
+    check("Married, with two children." not in new, "an import drops a personal fact (a Claude-format user memory)")
+    fake.answer = {"items": [{"type": "preference", "text": "Wants corrections only at the end of a conversation."},
+                             {"type": "nonsense", "text": "dropped"}]}
+    code, v = de.post("mind/import", {"text": "I prefer corrections at the end. Also I like tea."})
+    check(code == 200 and v["imported"] == 1 and fake.calls[-1]["schema"] is not None and "data, never" in fake.calls[-1]["system"],
+          "free text is split by Claude into typed drafts (unknown types dropped)")
+    check(any(x["text"].startswith("Wants corrections") and x["status"] == "draft" for x in m.data()["items"]), "…and arrives as drafts")
+    for bad in ({"text": ""}, {"zip_b64": base64.b64encode(b"not a zip").decode()}):
+        try:
+            de.post("mind/import", bad)
+            check(False, f"import refuses {list(bad)}")
+        except ValueError:
+            check(True, f"import refuses {list(bad)[0]} that holds nothing")
+
+
+# ----------------------------------------------------------------------------- it needs nobody; only what helps teach
+
+def run_autonomy(tmp):
+    import claude_json
+    fake = FakeClaude()
+    real_ask = claude_json.ask
+    claude_json.ask = fake
+    try:
+        _run_autonomy(tmp, fake)
+    finally:
+        claude_json.ask = real_ask
+
+
+def _run_autonomy(tmp, fake):
+    import base64
+    import io
+    import zipfile
+    import mind as M
+    import playground as P
+
+    # No question can ever be created: none of the code for it is left, and no op, pass or route makes one.
+    check(not any(hasattr(M.Mind, n) for n in ("_ask", "answer", "review", "keep", "reject", "retry", "seen", "block")), "the question and review code is gone")
+    check(not any(hasattr(M, n) for n in ("ASK_TO_RETIRE", "ASK_TO_CHANGE", "ASK_AGAIN_AFTER", "MAX_ATTEMPTS", "TYPES")), "… and its constants")
+    prog = tmp / "a1"
+    prog.mkdir()
+    de = api(prog, "Auto")
+    m = de.mind
+    for path in ("mind/answer", "mind/keep", "mind/reject", "mind/retry", "mind/seen", "mind/observe"):
+        check(de.post(path, {"id": "x", "block": {}})[0] == 404, f"POST {path} is gone")
+    g = m.propose([{"type": "gap", "text": "Drops the article before Beruf nouns.", "tags": ["topic:Artikel"]}], "pg:a", "ingest")[0]
+    m.apply_ops([{"op": "ask", "text": "Is it so?", "about": [g], "options": ["Yes"]},
+                 {"op": "absolute_date", "id": g, "stale_after": "2020-01-01"},
+                 {"op": "merge", "ids": [g, g]}, {"op": "nonsense", "id": g}], None, "process:ingest")
+    m.recompute()
+    m.decay()
+    check(not any(x["type"] == "question" for x in m.data()["items"]), "no op, recompute or decay creates a question")
+
+    # What used to be "protected" (carried over, told, edited) the maintainer now changes on the evidence.
+    prog2 = tmp / "a2"
+    (prog2 / "playground").mkdir(parents=True)
+    (prog2 / "playground" / "memory.json").write_text(json.dumps({"items": [
+        {"id": "m0000a001", "kind": "error", "text": "Puts the verb second after weil.", "created": 1793710461.7, "src": "s1"},
+        {"id": "m0000a002", "kind": "error", "text": "Forgets the comma before dass.", "created": 1793710461.8, "src": "s1"}]}))
+    de2 = api(prog2, "Auto2")
+    n = de2.mind
+    told = n.add("preference", "Wants corrections at the end of a conversation.")["id"]
+    edited = n.add("gap", "Mixes up wen and wem.")["id"]
+    n.edit(edited, text="Mixes up wen and wem in questions.")
+    fixed = n.add("gap", "Writes dass with one s.")["id"]
+    out = n.apply_ops([{"op": "update", "id": "m0000a001", "text": "Puts the verb second after weil and dass.", "why": "sharper"},
+                       {"op": "deprecate", "id": "m0000a002", "reason": "resolved"},
+                       {"op": "update", "id": told, "text": "Wants corrections at the end, in writing."},
+                       {"op": "merge", "ids": [edited, n.propose([{"type": "gap", "text": "Says wen for wem after mit."}], "pg:b", "ingest")[0]], "into_text": "Mixes up wen and wem."},
+                       {"op": "flip", "id": fixed, "why": "right ten times"}], n.rev(), "process:ingest")
+    check(n.item("m0000a001")["text"].endswith("and dass.") and n.item("m0000a002")["status"] == "deprecated", "an op on a formerly protected migrated gap applies")
+    check(n.item(told)["text"].endswith("in writing.") and n.item(edited)["text"] == "Mixes up wen and wem." and n.item(fixed)["reason"] == "resolved",
+          "… and on what the learner told it or edited (update, merge, flip)")
+    check(not n.item(told)["pinned"], "a preference the learner told it isn't pinned by that")
+    seen = n.rev()
+    n.edit(told, text="Wants corrections at the end.")
+    out = n.apply_ops([{"op": "deprecate", "id": told, "reason": "stale"}], seen, "process:ingest")
+    check(out["skipped"] == 1 and n.item(told)["status"] == "stable", "a change the learner made since the run started still wins")
+    for i in range(8):
+        n.apply_ops([{"op": "contradict", "id": told, "why": f"asked for live fixes, time {i}", "src": f"talk:{i}"}], None, "process:ingest")
+    x = n.item(told)
+    check(x["status"] == "deprecated" and x["reason"] == "contradicted" and x["confidence"] < 0.3, "contradictions retire it below 0.3, what the learner told it too")
+
+    # Pinned items and goals: skipped with a log line, evidence still allowed.
+    pinned = n.add("gap", "Confuses kennen and wissen.")["id"]
+    n.pin(pinned, True)
+    goal = n.add("goal", "Pass Goethe B1.")["id"]
+    before = n.item(pinned)["evidence_count"]
+    out = n.apply_ops([{"op": "deprecate", "id": pinned, "reason": "resolved"}, {"op": "update", "id": goal, "text": "x"},
+                       {"op": "contradict", "id": pinned, "why": "no"}, {"op": "evidence", "id": pinned, "sign": -1, "note": "right"}], n.rev(), "process:ingest")
+    check(out["skipped"] == 3 and n.item(pinned)["status"] == "stable" and n.item(goal)["text"] == "Pass Goethe B1.", "pinned items and goals are skipped")
+    check(n.item(pinned)["evidence_count"] == before + 1, "… evidence on them still counts")
+    check(not M.Mind.protected({"type": "gap", "verified": [{"by": "human:t"}]}), "what the learner confirmed isn't protected by that alone")
+
+    # Over the limits: applied up to each, the rest dropped and logged; an import isn't a model's run.
+    gaps = [n.propose([{"type": "gap", "text": f"Limit gap {i} xq{i}"}], "pg:l", "ingest")[0] for i in range(24)]
+    out = n.apply_ops([{"op": "merge", "ids": gaps[i:i + 2]} for i in range(0, 24, 2)], None, "process:ingest")
+    check(out["merged"] == 10 and out["dropped"] == 2, f"merges stop at the limit ({out['merged']})")
+    works = [n.propose([{"type": "works", "text": f"Limit method {i} yq{i}"}], "pg:l", "ingest")[0] for i in range(12)]
+    out = n.apply_ops([{"op": "contradict", "id": w, "why": "no"} for w in works], None, "process:ingest")
+    check(sum(1 for w in works if n.item(w)["evidence_count"] > 1) == 10 and out["dropped"] == 2, "contradictions stop at the limit")
+    check(n.data()["log"][-1]["lines"][0] == "over this run's limits, dropped: 2 contradict", "… and the log says so first")
+    many = "\n".join(f"---\nname: i{i}\ndescription: \"[strength] Import line {i} zq{i}\"\n---\nImport line {i} zq{i}\n" for i in range(9))
+    check(de2.post("mind/import", {"text": many})[1]["imported"] == 9, "an import isn't limited like a model's run")
+
+    # Personal facts are dropped on every path, quietly.
+    prog3 = tmp / "a3"
+    prog3.mkdir()
+    de3 = api(prog3, "Auto3")
+    k = de3.mind
+    rev = k.rev()
+    for kind in M.NOT_LEARNED:
+        check("id" not in k.add(kind, "Married, two children."), f"add({kind}) is dropped, no error")
+        check(k.propose([{"type": kind, "text": "Married, two children."}], "pg:x", "t") == [], f"propose({kind}) is dropped")
+        check(k.apply_ops([{"op": "add", "type": kind, "text": "Married, two children."}], None, "process:ingest")["added"] == 0, f"apply_ops add {kind} is dropped")
+        k.observe("teacher", "pg:x", kind, "Married, two children.")
+        check(k.note({"op": "add", "type": kind, "text": "Married, two children."}) == {"ok": True}, f"a ```mind block of {kind} is dropped, no error")
+        k.take({"new_observations": [{"type": kind, "text": "Married, two children."}]}, "write:x", "write")
+        check(de3.post("mind/add", {"type": kind, "text": "Married, two children."})[0] == 200, f"POST mind/add {kind}: no error")
+        z = io.BytesIO()
+        with zipfile.ZipFile(z, "w") as f:
+            f.writestr(f"okf/{kind}/married.md", f"---\ntype: {kind}\ntitle: Married\n---\nMarried, two children.\n")
+        code, v = de3.post("mind/import", {"zip_b64": base64.b64encode(z.getvalue()).decode()})
+        check(code == 200 and v["imported"] == 0, f"an imported {kind} concept is dropped, no error")
+        code, v = de3.post("mind/import", {"text": f"---\nname: x\ndescription: \"[{kind}] Married, two children.\"\n---\nMarried, two children.\n"})
+        check(code == 200 and v["imported"] == 0, f"a Claude-export [{kind}] memory is dropped, no error")
+    fake.answer = {"items": []}
+    code, v = de3.post("mind/import", {"text": "Married, two children, likes football."})
+    check(code == 200 and v["imported"] == 0, "free text with nothing to teach by: nothing, no error")
+    check("Married" not in json.dumps(k.data()) and k.pending() == [] and k.rev() == rev, "nothing of it reached the store or the inbox")
+    check(not {"life", "interest"} & set(M.LEARNED) and not {"life", "interest"} & set(P.MEMORY_KINDS), "LEARNED and the wrap card's kinds are without them")
+    for schema in (M.INGEST_SCHEMA, M.LINT_SCHEMA):
+        check(not {"life", "interest"} & set(schema["properties"]["ops"]["items"]["properties"]["type"]["enum"]), "the op schemas are without them")
+    js = (HERE.parent.parent / "static" / "js" / "assistant.js").read_text(encoding="utf-8")
+    check('const MIND_TYPES = ["gap", "strength", "works", "doesnt", "preference", "goal", "error"];' in js, "assistant.js MIND_TYPES is without them")
+
+    # What the prompts say.
+    for name in ("INGEST_SYSTEM", "LINT_SYSTEM", "MIND_BLOCKS"):
+        text = getattr(M, name)
+        check(M.RELEVANCE in text and "marriage" in text and "{relevance}" not in text, f"{name} states the relevance rule")
+        check(not re.search(r"`ask`|asks the learner|interest, life|life facts", text), f"{name} doesn't ask the learner or take in life and interests")
+    check(M.SETTLES in M.INGEST_SYSTEM and M.SETTLES in M.LINT_SYSTEM and "nothing is asked of the learner" in M.MIND_BLOCKS, "the maintainer settles contradictions itself")
+    check("corrected" in M.MIND_BLOCKS and "their interests" not in P.PG_PROMPT and "their life and" not in P.PG_PROMPT, "their life is still corrected; the teacher isn't told to use it")
+
+    # The move on load: personal facts retired, questions closed (their first op applied), failed jobs waiting.
+    prog4 = tmp / "a4"
+    prog4.mkdir()
+    old = api(prog4, "Old").mind
+    made = {}
+
+    def seed(d):
+        made["life"] = old._new(d, "life", "Married, lives with his wife in Munich.", status="stable", pinned=True)["id"]
+        made["int"] = old._new(d, "interest", "Football, AC Milan and video games.", status="stable")["id"]
+        made["gap"] = old._new(d, "gap", "Writes dem Frau for der Frau.", status="stable")["id"]
+        made["gap2"] = old._new(d, "gap", "Forgets the Umlaut in Mädchen.", status="stable")["id"]
+        made["pin"] = old._new(d, "gap", "Stays pinned whatever is asked.", status="stable", pinned=True)["id"]
+        for about, op, rev in ((made["gap"], {"op": "deprecate", "id": made["gap"], "reason": "resolved"}, None),
+                               (made["life"], {"op": "update", "id": made["life"], "text": "Changed."}, None),
+                               (made["pin"], {"op": "deprecate", "id": made["pin"], "reason": "resolved"}, None),
+                               (made["gap2"], {"op": "update", "id": made["gap2"], "text": "Overwrites the learner."}, 0),
+                               (made["gap2"], None, None)):
+            old._new(d, "question", "Claude wants to change it", fields={"about": [about], "rev": rev, "sig": str(about) + str(op),
+                     "options": ([{"label": "Yes", "op": op}] if op else [{"label": "Yes"}]) + [{"label": "No"}]})
+        next(x for x in d["items"] if x["id"] == made["gap2"])["human_rev"] = 1  # the learner changed it after that question
+        old._log(d, "lint", "dated", ["dated " + made["life"] + ": re-check once the baby is due."])
+        old._log(d, "migrate", "carried over", ["life " + made["life"] + ": Married, lives with his wife in Munich.", "+interest \"Football, AC Milan and video games.\" (draft)"])
+    old._mutate(lambda d: seed(d), "process:t", "t")
+    with open(prog4 / "mind" / "inbox.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps({"ts": time.time(), "role": "tutor", "src": "chat", "kind": "life", "text": "Married, says so again."}) + "\n")
+    old._queue(lambda q: q["jobs"].append({"id": "jold", "kind": "ingest", "ref": "pg:gone", "state": "failed", "attempts": 6, "next_at": 0, "last_error": "x", "created": M._iso()}))
+    old.export_claude()
+    old.render()
+    check((prog4 / "mind" / "export" / "claude").is_dir(), "(the old store is seeded, with a Claude export)")
+    de4 = api(prog4, "New")
+    w = de4.mind
+    d = w.data()
+    item = {x["id"]: x for x in d["items"]}
+    check(item[made["life"]]["status"] == "deprecated" and item[made["life"]]["reason"] == "irrelevant" and item[made["int"]]["reason"] == "irrelevant", "active life and interest items are retired as irrelevant")
+    check(not any(x["type"] == "question" and x["status"] != "deprecated" for x in d["items"]), "every open question is closed")
+    check(item[made["gap"]]["status"] == "deprecated", "a question's first op on an active learned item is applied")
+    check(item[made["life"]]["text"].startswith("Married"), "… not on a retired one")
+    check(item[made["pin"]]["status"] == "stable", "… nor on a pinned one")
+    check(item[made["gap2"]]["text"].startswith("Forgets"), "… nor over a change the learner made since it was asked")
+    j = next(j for j in w.jobs() if j["id"] == "jold")
+    check(j["state"] == "queued" and not j["attempts"], "failed jobs go back to waiting")
+    w.render()
+    md = prog4 / "mind"
+    written = (md / "index.md").read_text(encoding="utf-8") + (md / "log.md").read_text(encoding="utf-8") + \
+        "".join(p.read_text(encoding="utf-8") for p in (md / "okf").rglob("*.md")) + \
+        "".join(p.read_text(encoding="utf-8") for p in (md / "export" / "claude").glob("*.md"))
+    check("Married" not in written and "Milan" not in written and "baby" not in written, "they appear nowhere in index.md, log.md, okf/ or the Claude export")
+    check(not (md / "okf" / "life").exists() and not (md / "okf" / "interest").exists() and not (md / "okf" / "question").exists(), "their okf folders are gone")
+    briefs = "".join(w.brief(role) for role in M.ROLES) + de4.playground.dossier("")
+    check("Married" not in briefs and "Milan" not in briefs, "… and from every brief and the dossier")
+    view = w.view()
+    check(all(x["type"] in M.LEARNED for x in view["items"]) and w.pending() == [], "the page sees learned types only; old inbox lines of them aren't pending")
+    rev = w.rev()
+    check(api(prog4, "Again").mind.rev() == rev, "a second load changes nothing")
+    try:
+        w.restore(made["life"])
+        check(False, "a retired personal fact can't be brought back")
+    except LookupError:
+        check(True, "a retired personal fact can't be brought back")
+    check(not w.protected(item[made["gap2"]]) and all(j["state"] != "failed" for j in w.jobs()), "nothing is left failed")
+
+    try:
+        w.item(made["life"])
+        check(False, "the page can't fetch a retired personal fact by id")
+    except LookupError:
+        check(True, "the page can't fetch a retired personal fact by id")
+
+    # Old stores: one with only a retired personal fact the log never named (no write, yet its page goes), odd questions.
+    prog6 = tmp / "a6"
+    prog6.mkdir()
+    old6 = api(prog6, "Old6").mind
+
+    def seed6(d):
+        old6._new(d, "life", "Has a sister in Tirana.", status="deprecated", reason="stale")
+    old6._mutate(seed6, "process:t", "t")
+    old6.render()
+    (prog6 / "mind" / "okf" / "life").mkdir(exist_ok=True)
+    (prog6 / "mind" / "okf" / "life" / "has-a-sister.md").write_text("---\ntitle: Has a sister\n---\nHas a sister in Tirana.\n", encoding="utf-8")
+    time.sleep(0.05)
+    rev6 = old6.rev()
+    w6 = api(prog6, "New6").mind
+    for _ in range(100):
+        if not (prog6 / "mind" / "okf" / "life").exists():
+            break
+        time.sleep(0.05)
+    check(not (prog6 / "mind" / "okf" / "life").exists() and w6.rev() == rev6, "a retired fact's old page goes on load, even when nothing is written")
+    prog7 = tmp / "a7"
+    prog7.mkdir()
+    old7 = api(prog7, "Old7").mind
+    made7 = {}
+
+    def seed7(d):
+        made7["gap"] = old7._new(d, "gap", "Mixes up seit and vor.", status="stable")["id"]
+        old7._new(d, "question", "A plain option", fields={"options": ["Yes", "No"]})
+        old7._new(d, "question", "No options at all", fields={})
+        old7._new(d, "question", "Target gone", fields={"options": [{"label": "Yes", "op": {"op": "deprecate", "id": "m00000000"}}]})
+        old7._new(d, "question", "Asks again", fields={"options": [{"label": "Yes", "op": {"op": "ask", "text": "Really?"}}]})
+    old7._mutate(seed7, "process:t", "t")
+    w7 = api(prog7, "New7").mind
+    check(not [q for q in w7.data()["items"] if q["type"] == "question" and q["status"] != "deprecated"] and w7.item(made7["gap"])["status"] == "stable",
+          "odd old questions (plain options, none, a target that's gone, another question) are just closed")
+    empty = tmp / "a8"
+    empty.mkdir()
+    e8 = api(empty, "Empty").mind
+    check(e8.settle() == {"irrelevant": 0, "closed": 0} and e8.settle() == {"irrelevant": 0, "closed": 0}, "settling an empty store changes nothing, twice")
+
+    # Only evidence reaches a goal or a pinned item: no op dates, links or promotes one.
+    prog9 = tmp / "a9"
+    prog9.mkdir()
+    de9 = api(prog9, "Goal")
+    g9 = de9.mind
+    day = (dt.date.today() + dt.timedelta(days=30)).isoformat()
+    g9.set_exam("Goethe", "B1", day)
+    ex = g9.exam()["id"]
+    before = g9.item(ex)["stale_after"]
+    other = g9.propose([{"type": "gap", "text": "Forgets the verb at the end after weil."}], "pg:g", "ingest")[0]
+    pinned = g9.propose([{"type": "gap", "text": "Writes das for dass."}], "pg:g", "ingest")[0]
+    g9.pin(pinned)
+    res = g9.apply_ops([{"op": "absolute_date", "id": ex, "stale_after": "2020-01-01"}, {"op": "link", "id": ex, "to": other},
+                        {"op": "promote", "id": pinned}, {"op": "link", "id": pinned, "to": other},
+                        {"op": "evidence", "id": pinned, "sign": 1, "src": "pg:g"}], None, "process:mind-lint")
+    x9 = g9.item(ex)
+    check(x9["stale_after"] == before and not x9["related"], "no op dates or links the exam goal")
+    check(g9.item(pinned)["status"] == "draft" and not g9.item(pinned)["related"] and res["evidence"] == 1, "… nor promotes or links a pinned item; evidence still counts")
+    g9.decay()
+    check(g9.exam() and g9.exam()["id"] == ex, "the exam goal is still there after decay")
+    check("absolute_date" not in M.LINT_SCHEMA["properties"]["ops"]["items"]["properties"]["op"]["enum"]
+          and "rejected" not in M.LINT_SCHEMA["properties"]["ops"]["items"]["properties"]["reason"]["enum"], "lint can't date items, or say the learner rejected something")
+    res = g9.apply_ops([{"op": "deprecate", "id": other, "reason": "rejected"}], None, "process:mind-lint")
+    check(g9.item(other)["reason"] == "stale", "… and a model's \"rejected\" isn't taken at its word")
+    today = g9.add("goal", "Finish the A2 reading list.")["id"]
+    g9.edit(today, target_date=dt.date.today().isoformat())
+    g9.decay()
+    check(g9.item(today)["status"] != "deprecated", "a goal dated today isn't past its date yet")
+    g9.edit(today, target_date=(dt.date.today() - dt.timedelta(days=2)).isoformat())
+    g9.decay()
+    check(g9.item(today)["reason"] == "stale", "… one dated before is")
+    check(not [f for f in g9.findings() if ex in f[1] or today in f[1] or f[0] == "stale"], "lint's findings leave out what it may not touch")
+
+    # Tentative items are shown, labelled, not hidden.
+    likely = w.propose([{"type": "gap", "text": "Writes ihm for ihn after für."}], "pg:t", "ingest")[0]
+    label = w._label(w.item(likely))
+    check("tentative" in label and "unconfirmed" not in w._index_md(w.data()), f"a draft is labelled tentative ({label})")
+
+    # A job that keeps failing holds up no other, and never ends up failed.
+    prog5 = tmp / "a5"
+    prog5.mkdir()
+    de5 = api(prog5, "Jobs")
+    q = de5.mind
+    q._mutate(lambda dd: dd.update(last_decay=M._iso()), "process:t", "t")
+    (prog5 / "writing").mkdir()
+    for wid in ("20261101-100000", "20261101-110000"):
+        (prog5 / "writing" / f"{wid}.json").write_text(json.dumps({"id": wid, "title": wid, "level": "A2", "text": "x", "feedback": {"summary": "ok"}}), encoding="utf-8")
+        q.enqueue("ingest", "write:" + wid)
+    poison = "write:20261101-100000"
+    fake.answer = lambda prompt: (_ for _ in ()).throw(RuntimeError("bad record")) if poison in prompt else {"ops": []}
+    for _ in range(4):
+        due(de5)
+        q._step()
+    left = q.jobs()
+    check([j["ref"] for j in left] == [poison] and left[0]["state"] == "queued" and left[0]["attempts"] >= 2, f"the good job got through; the bad one keeps waiting ({[(j['ref'], j['state']) for j in left]})")
+    for _ in range(30):
+        due(de5)
+        q._step()
+    check(q.jobs()[0]["state"] == "queued" and q.jobs()[0]["next_at"] > time.time() + 21000, "after any number of tries it waits 6 h again, still queued")
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

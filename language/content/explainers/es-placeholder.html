@@ -1,0 +1,57 @@
+<!--card {"id": "es-placeholder", "title": "es only holds position 1: when it disappears", "level": "B2", "summary": "A placeholder es only fills position 1 and isn't the subject. Put something else first and it disappears, but the fixed es in es gibt stays.", "points": ["b2-10/es-korrelat-platzhalter"]} -->
+<style>
+  .ep-mark { margin-left: -3px; font-family: var(--serif); font-size: 17px; }
+  .ep-cap { display: inline-grid; justify-items: center; }
+  .ep-cap > span { grid-area: 1 / 1; transition: opacity .25s; }
+</style>
+<p class="ex-idea">A placeholder <span class="de">es</span> only fills <b>position 1</b>. Put something else first and it disappears.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <div class="ex-sentence">
+      <span class="ex-tok" data-t="es">Es</span>
+      <span class="ex-tok" data-t="gaeste"><span class="ep-cap"><span data-t="big-v">V</span><span data-t="small-v">v</span></span>iele Gäste</span>
+      <span class="ex-tok verb" data-t="kommen">kommen</span>
+      <span class="ex-tok" data-t="heute"><span class="ep-cap"><span data-t="small-h">h</span><span data-t="big-h">H</span></span>eute</span>
+      <span class="ep-mark" data-t="stop">.</span>
+    </div>
+  </div>
+  <div class="ex-step" data-order="gaeste kommen heute stop" data-on="gaeste">The usual order: the subject comes first. <span class="en">Many guests are coming today.</span></div>
+  <div class="ex-step" data-order="es kommen heute gaeste stop" data-show="small-v" data-hide="big-v" data-on="es gaeste">To save the guests for the end, <span class="de">es</span> holds position 1. The verb stays plural because the subject is still <span class="de">viele Gäste</span>.</div>
+  <div class="ex-step" data-order="heute kommen gaeste stop" data-show="big-h" data-hide="small-h" data-on="heute"><span class="de">heute</span> takes position 1, so <span class="de">es</span> has nothing to do and disappears.</div>
+</div>
+<div class="ex-table-wrap"><table class="ex-table">
+  <thead><tr><th>Type</th><th>With es first</th><th>With something else first</th></tr></thead>
+  <tbody>
+    <tr><td>Placeholder</td><td class="de">Es wurde viel gelacht.</td><td class="de">Gestern wurde viel gelacht. <span class="en">(gone)</span></td></tr>
+    <tr><td>Before a clause</td><td class="de">Es ist schade, dass du gehst.</td><td class="de">Dass du gehst, ist schade. <span class="en">(gone)</span></td></tr>
+    <tr><td>Fixed</td><td class="de">Es gibt hier kein Café.</td><td class="de">Hier gibt es kein Café. <span class="en">(stays)</span></td></tr>
+  </tbody>
+</table></div>
+<p class="ex-pitfall">Don't translate this as <em>it</em> or make the verb singular. <span class="de">Es kommt viele Gäste</span> is wrong. In <span class="de">es gibt</span>, <span class="de">es geht um</span> and weather verbs, <span class="de">es</span> is part of the expression and always stays.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">Start with „Im Park“: Es spielen im Park viele Kinder.</span><span class="ex-a de">Im Park spielen viele Kinder.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">Start with „Hier“: Es gibt hier viele Parks.</span><span class="ex-a de">Hier gibt es viele Parks.</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Es ___ heute viele Züge aus. (ausfallen, Präsens)", "answers": ["fallen"], "en": "Many trains are cancelled today.", "explain": "The subject is *viele Züge*, so the verb is plural."},
+{"type": "gap", "prompt": "Es ___ gestern zwei Unfälle auf der Autobahn. (passieren, Präteritum)", "answers": ["passierten"], "en": "There were two accidents on the motorway yesterday."},
+{"type": "gap", "prompt": "In dieser Sendung geht ___ um Klimapolitik.", "answers": ["es"], "en": "This programme is about climate policy.", "explain": "*es geht um* is fixed, so *es* stays."},
+{"type": "gap", "prompt": "Auf dem Markt gibt ___ frisches Gemüse.", "answers": ["es"], "en": "There are fresh vegetables at the market."},
+{"type": "gap", "prompt": "Mich ärgert ___, dass niemand antwortet.", "answers": ["es"], "en": "It annoys me that nobody replies."},
+{"type": "gap", "prompt": "Dass der Zug Verspätung hat, ___ alle. (ärgern)", "answers": ["ärgert"], "en": "The fact that the train is late annoys everyone.", "explain": "The *dass* clause comes first, so there's no *es*, and the clause is the singular subject."},
+{"type": "gap", "prompt": "___ wurde bis spät in die Nacht gefeiert.", "answers": ["Es"], "en": "People celebrated until late at night."},
+{"type": "gap", "prompt": "Bei diesem Streit geht ___ nur ums Geld.", "answers": ["es"], "en": "This argument is only about money."},
+{"type": "choice", "prompt": "Start with „Heute“: which is right?", "options": ["Heute es gibt keine Führung.", "Heute gibt es keine Führung.", "Heute gibt keine Führung."], "answer": 1, "explain": "*es gibt* is fixed. It simply moves after the verb."},
+{"type": "choice", "prompt": "Start with „Im Hof“: which is right?", "options": ["Im Hof spielen es viele Kinder.", "Im Hof spielen viele Kinder.", "Im Hof es spielen viele Kinder."], "answer": 1, "explain": "*Im Hof* fills position 1, so the placeholder disappears."},
+{"type": "choice", "prompt": "Start with „Gestern“: which is right?", "options": ["Gestern wurde es lange gearbeitet.", "Es gestern wurde lange gearbeitet.", "Gestern wurde lange gearbeitet."], "answer": 2},
+{"type": "choice", "prompt": "*Es meldeten sich viele Freiwillige.* What's the subject?", "options": ["es", "viele Freiwillige", "sich"], "answer": 1, "explain": "The plural verb *meldeten* agrees with *viele Freiwillige*."},
+{"type": "choice", "prompt": "In which sentence does es disappear when another word comes first?", "options": ["Es regnet seit Tagen.", "Es kamen viele Besucher.", "Es gibt noch Karten."], "answer": 1, "explain": "Weather verbs and *es gibt* keep *es*: *Seit Tagen regnet es.* But: *Gestern kamen viele Besucher.*"},
+{"type": "order", "words": [",", "Es", "wichtig", "dass", "ist", "alle", "mitmachen", "."], "answers": ["Es ist wichtig, dass alle mitmachen."], "en": "It's important that everyone takes part."},
+{"type": "order", "words": ["Heute", "geht", "es", "um", "die", "Miete", "."], "answers": ["Heute geht es um die Miete."], "en": "Today it's about the rent."},
+{"type": "transform", "prompt": "Start with „Am Wochenende“: Es finden am Wochenende zwei Konzerte statt.", "answers": ["Am Wochenende finden zwei Konzerte statt."]},
+{"type": "transform", "prompt": "Start with the dass clause: Es überrascht mich, dass er kündigt.", "answers": ["Dass er kündigt, überrascht mich."]},
+{"type": "transform", "prompt": "Start with „In der Küche“: Es wird in der Küche nicht geraucht.", "answers": ["In der Küche wird nicht geraucht."]},
+{"type": "translate", "prompt": "Many tourists are arriving today. (start with Es)", "answers": ["Es kommen heute viele Touristen an.", "Es kommen heute viele Touristen.", "Es reisen heute viele Touristen an."]},
+{"type": "translate", "prompt": "This meeting is about the budget.", "answers": ["In dieser Besprechung geht es um das Budget.", "Bei dieser Besprechung geht es um das Budget.", "In diesem Meeting geht es um das Budget.", "Bei diesem Meeting geht es um das Budget.", "In dieser Besprechung geht es ums Budget.", "Bei dieser Besprechung geht es ums Budget.", "In diesem Meeting geht es ums Budget.", "Bei diesem Meeting geht es ums Budget.", "Es geht in dieser Besprechung um das Budget.", "Es geht in dieser Besprechung ums Budget.", "Es geht bei dieser Besprechung um das Budget.", "Es geht bei dieser Besprechung ums Budget."]}
+] -->

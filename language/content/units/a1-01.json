@@ -1,0 +1,1034 @@
+{
+ "id": "a1-01",
+ "level": "A1",
+ "title": "Hallo!",
+ "title_en": "Hello! Introducing yourself",
+ "can_do": [
+  "Greet people and say goodbye, formally and informally",
+  "Say your name, where you come from and where you live",
+  "Ask others the same questions",
+  "Spell your name and say numbers up to 20"
+ ],
+ "words": [
+  {
+   "de": "Hallo!",
+   "en": "Hello! / Hi!",
+   "pos": "phrase",
+   "ex": "Hallo, ich bin Lena.",
+   "ex_en": "Hi, I'm Lena."
+  },
+  {
+   "de": "Guten Morgen!",
+   "en": "Good morning!",
+   "pos": "phrase",
+   "ex": "Guten Morgen, Frau Weber!",
+   "ex_en": "Good morning, Ms Weber!"
+  },
+  {
+   "de": "Guten Tag!",
+   "en": "Good day! / Hello! (formal)",
+   "pos": "phrase",
+   "ex": "Guten Tag, mein Name ist Peter Braun.",
+   "ex_en": "Hello, my name is Peter Braun."
+  },
+  {
+   "de": "Guten Abend!",
+   "en": "Good evening!",
+   "pos": "phrase",
+   "ex": "Guten Abend, Herr Koch!",
+   "ex_en": "Good evening, Mr Koch!"
+  },
+  {
+   "de": "Gute Nacht!",
+   "en": "Good night!",
+   "pos": "phrase",
+   "ex": "Gute Nacht, bis morgen!",
+   "ex_en": "Good night, see you tomorrow!"
+  },
+  {
+   "de": "Tschüss!",
+   "en": "Bye! (informal)",
+   "pos": "phrase",
+   "ex": "Tschüss, Anna!",
+   "ex_en": "Bye, Anna!"
+  },
+  {
+   "de": "Auf Wiedersehen!",
+   "en": "Goodbye! (formal)",
+   "pos": "phrase",
+   "ex": "Auf Wiedersehen, Frau Schulz!",
+   "ex_en": "Goodbye, Ms Schulz!"
+  },
+  {
+   "de": "Bis später!",
+   "en": "See you later!",
+   "pos": "phrase",
+   "ex": "Ich gehe jetzt. Bis später!",
+   "ex_en": "I'm going now. See you later!"
+  },
+  {
+   "de": "Wie geht's?",
+   "en": "How are you? (informal)",
+   "pos": "phrase",
+   "ex": "Hallo Tom, wie geht's?",
+   "ex_en": "Hi Tom, how are you?"
+  },
+  {
+   "de": "Wie geht es Ihnen?",
+   "en": "How are you? (formal)",
+   "pos": "phrase",
+   "ex": "Guten Tag, Herr Meier. Wie geht es Ihnen?",
+   "ex_en": "Hello, Mr Meier. How are you?"
+  },
+  {
+   "de": "gut",
+   "en": "good, well",
+   "pos": "adj",
+   "ex": "Danke, mir geht es gut.",
+   "ex_en": "Thanks, I'm well."
+  },
+  {
+   "de": "sehr gut",
+   "en": "very good, very well",
+   "pos": "phrase",
+   "ex": "Mir geht es sehr gut, danke!",
+   "ex_en": "I'm very well, thanks!"
+  },
+  {
+   "de": "nicht so gut",
+   "en": "not so good",
+   "pos": "phrase",
+   "ex": "Mir geht es heute nicht so gut.",
+   "ex_en": "I'm not doing so well today."
+  },
+  {
+   "de": "danke",
+   "en": "thanks, thank you",
+   "pos": "other",
+   "ex": "Danke, gut. Und dir?",
+   "ex_en": "Fine, thanks. And you?"
+  },
+  {
+   "de": "bitte",
+   "en": "please; you're welcome",
+   "pos": "other",
+   "ex": "Wie bitte?",
+   "ex_en": "Pardon?"
+  },
+  {
+   "de": "Und dir?",
+   "en": "And you? (informal)",
+   "pos": "phrase",
+   "ex": "Mir geht es gut. Und dir?",
+   "ex_en": "I'm fine. And you?"
+  },
+  {
+   "de": "Und Ihnen?",
+   "en": "And you? (formal)",
+   "pos": "phrase",
+   "ex": "Danke, gut. Und Ihnen?",
+   "ex_en": "Fine, thanks. And you?"
+  },
+  {
+   "de": "Entschuldigung!",
+   "en": "Excuse me! / Sorry!",
+   "pos": "phrase",
+   "ex": "Entschuldigung, wie heißen Sie?",
+   "ex_en": "Excuse me, what's your name?"
+  },
+  {
+   "de": "Wie bitte?",
+   "en": "Pardon? / Sorry, what?",
+   "pos": "phrase",
+   "ex": "Wie bitte? Noch einmal, bitte.",
+   "ex_en": "Pardon? Once more, please."
+  },
+  {
+   "de": "ja",
+   "en": "yes",
+   "pos": "other",
+   "ex": "Ja, ich bin Anna.",
+   "ex_en": "Yes, I'm Anna."
+  },
+  {
+   "de": "nein",
+   "en": "no",
+   "pos": "other",
+   "ex": "Nein, ich heiße nicht Tom.",
+   "ex_en": "No, my name isn't Tom."
+  },
+  {
+   "de": "heißen",
+   "en": "to be called",
+   "pos": "verb",
+   "ex": "Ich heiße Maria. Wie heißt du?",
+   "ex_en": "My name is Maria. What's your name?",
+   "forms": "heißt, hieß, hat geheißen"
+  },
+  {
+   "de": "sein",
+   "en": "to be",
+   "pos": "verb",
+   "ex": "Ich bin Student. Bist du auch Student?",
+   "ex_en": "I'm a student. Are you a student too?",
+   "forms": "ist, war, ist gewesen"
+  },
+  {
+   "de": "kommen",
+   "en": "to come",
+   "pos": "verb",
+   "ex": "Ich komme aus England.",
+   "ex_en": "I come from England.",
+   "forms": "kommt, kam, ist gekommen"
+  },
+  {
+   "de": "wohnen",
+   "en": "to live (reside)",
+   "pos": "verb",
+   "ex": "Wir wohnen in Berlin.",
+   "ex_en": "We live in Berlin.",
+   "forms": "wohnt, wohnte, hat gewohnt"
+  },
+  {
+   "de": "buchstabieren",
+   "en": "to spell",
+   "pos": "verb",
+   "ex": "Können Sie das bitte buchstabieren?",
+   "ex_en": "Can you spell that, please?",
+   "forms": "buchstabiert, buchstabierte, hat buchstabiert"
+  },
+  {
+   "de": "der Name",
+   "en": "name",
+   "pos": "noun",
+   "ex": "Mein Name ist Jonas Becker.",
+   "ex_en": "My name is Jonas Becker.",
+   "plural": "die Namen"
+  },
+  {
+   "de": "der Vorname",
+   "en": "first name",
+   "pos": "noun",
+   "ex": "Mein Vorname ist Jonas.",
+   "ex_en": "My first name is Jonas.",
+   "plural": "die Vornamen"
+  },
+  {
+   "de": "der Nachname",
+   "en": "surname, last name",
+   "pos": "noun",
+   "ex": "Wie ist Ihr Nachname?",
+   "ex_en": "What is your surname?",
+   "plural": "die Nachnamen"
+  },
+  {
+   "de": "die Frau",
+   "en": "woman; Mrs/Ms (before a name)",
+   "pos": "noun",
+   "ex": "Das ist Frau Müller.",
+   "ex_en": "This is Ms Müller.",
+   "plural": "die Frauen"
+  },
+  {
+   "de": "der Herr",
+   "en": "gentleman; Mr (before a name)",
+   "pos": "noun",
+   "ex": "Guten Tag, Herr Schmidt!",
+   "ex_en": "Hello, Mr Schmidt!",
+   "plural": "die Herren"
+  },
+  {
+   "de": "das Land",
+   "en": "country",
+   "pos": "noun",
+   "ex": "Aus welchem Land kommst du?",
+   "ex_en": "Which country do you come from?",
+   "plural": "die Länder"
+  },
+  {
+   "de": "die Stadt",
+   "en": "town, city",
+   "pos": "noun",
+   "ex": "Hamburg ist eine Stadt in Deutschland.",
+   "ex_en": "Hamburg is a city in Germany.",
+   "plural": "die Städte"
+  },
+  {
+   "de": "Deutschland",
+   "en": "Germany",
+   "pos": "other",
+   "ex": "Ich wohne in Deutschland.",
+   "ex_en": "I live in Germany."
+  },
+  {
+   "de": "die Telefonnummer",
+   "en": "phone number",
+   "pos": "noun",
+   "ex": "Wie ist deine Telefonnummer?",
+   "ex_en": "What's your phone number?",
+   "plural": "die Telefonnummern"
+  },
+  {
+   "de": "wer",
+   "en": "who",
+   "pos": "pron",
+   "ex": "Wer ist das?",
+   "ex_en": "Who is that?"
+  },
+  {
+   "de": "wie",
+   "en": "how; what (in 'wie heißt…')",
+   "pos": "adv",
+   "ex": "Wie heißen Sie?",
+   "ex_en": "What is your name?"
+  },
+  {
+   "de": "was",
+   "en": "what",
+   "pos": "pron",
+   "ex": "Was machst du hier?",
+   "ex_en": "What are you doing here?"
+  },
+  {
+   "de": "wo",
+   "en": "where",
+   "pos": "adv",
+   "ex": "Wo wohnst du?",
+   "ex_en": "Where do you live?"
+  },
+  {
+   "de": "woher",
+   "en": "where from",
+   "pos": "adv",
+   "ex": "Woher kommen Sie?",
+   "ex_en": "Where do you come from?"
+  },
+  {
+   "de": "aus",
+   "en": "from, out of",
+   "pos": "prep",
+   "ex": "Ich komme aus Italien.",
+   "ex_en": "I come from Italy."
+  },
+  {
+   "de": "in",
+   "en": "in",
+   "pos": "prep",
+   "ex": "Er wohnt in Wien.",
+   "ex_en": "He lives in Vienna."
+  },
+  {
+   "de": "und",
+   "en": "and",
+   "pos": "conj",
+   "ex": "Ich bin Tom und das ist Lisa.",
+   "ex_en": "I'm Tom and this is Lisa."
+  },
+  {
+   "de": "auch",
+   "en": "also, too",
+   "pos": "adv",
+   "ex": "Ich komme auch aus Spanien.",
+   "ex_en": "I also come from Spain."
+  },
+  {
+   "de": "das",
+   "en": "this, that (pointing)",
+   "pos": "pron",
+   "ex": "Das ist mein Freund Paul.",
+   "ex_en": "This is my friend Paul."
+  },
+  {
+   "de": "null",
+   "en": "zero",
+   "pos": "num",
+   "ex": "Meine Nummer ist null-eins-sieben…",
+   "ex_en": "My number is zero-one-seven…"
+  },
+  {
+   "de": "eins, zwei, drei",
+   "en": "one, two, three",
+   "pos": "num",
+   "ex": "Eins, zwei, drei – los!",
+   "ex_en": "One, two, three – go!"
+  },
+  {
+   "de": "vier, fünf, sechs, sieben",
+   "en": "four, five, six, seven",
+   "pos": "num",
+   "ex": "Ich wohne in Zimmer sieben.",
+   "ex_en": "I'm staying in room seven."
+  },
+  {
+   "de": "acht, neun, zehn",
+   "en": "eight, nine, ten",
+   "pos": "num",
+   "ex": "Im Kurs sind zehn Leute.",
+   "ex_en": "There are ten people in the course."
+  },
+  {
+   "de": "elf, zwölf",
+   "en": "eleven, twelve",
+   "pos": "num",
+   "ex": "Es ist zwölf Uhr.",
+   "ex_en": "It's twelve o'clock."
+  },
+  {
+   "de": "dreizehn … neunzehn",
+   "en": "thirteen … nineteen",
+   "pos": "num",
+   "ex": "Lena ist sechzehn.",
+   "ex_en": "Lena is sixteen."
+  },
+  {
+   "de": "zwanzig",
+   "en": "twenty",
+   "pos": "num",
+   "ex": "Wir sind zwanzig Leute im Kurs.",
+   "ex_en": "There are twenty of us in the course."
+  },
+  {
+   "de": "die Adresse",
+   "en": "address",
+   "pos": "noun",
+   "ex": "Wie ist Ihre Adresse?",
+   "ex_en": "What is your address?",
+   "plural": "die Adressen"
+  },
+  {
+   "de": "der Lehrer / die Lehrerin",
+   "en": "teacher",
+   "pos": "noun",
+   "ex": "Ich bin Lehrerin.",
+   "ex_en": "I am a teacher.",
+   "plural": "die Lehrer / die Lehrerinnen"
+  },
+  {
+   "de": "der Student / die Studentin",
+   "en": "(university) student",
+   "pos": "noun",
+   "ex": "Anna ist Studentin.",
+   "ex_en": "Anna is a student.",
+   "plural": "die Studenten / die Studentinnen"
+  },
+  {
+   "de": "der Buchstabe",
+   "en": "letter (of the alphabet)",
+   "pos": "noun",
+   "ex": "A ist ein Buchstabe.",
+   "ex_en": "A is a letter.",
+   "plural": "die Buchstaben"
+  },
+  {
+   "de": "der Familienname",
+   "en": "family name, surname (on forms; same as der Nachname)",
+   "pos": "noun",
+   "ex": "Wie ist Ihr Familienname?",
+   "ex_en": "What is your family name?",
+   "plural": "die Familiennamen"
+  },
+  {
+   "de": "Herzlich willkommen!",
+   "en": "Welcome!",
+   "pos": "phrase",
+   "ex": "Herzlich willkommen in Berlin!",
+   "ex_en": "Welcome to Berlin!"
+  },
+  {
+   "de": "falsch",
+   "en": "wrong, false",
+   "pos": "adj",
+   "ex": "Nein, das ist falsch.",
+   "ex_en": "No, that is wrong."
+  },
+  {
+   "de": "also",
+   "en": "so, well (to start or sum up)",
+   "pos": "adv",
+   "ex": "Also, ich heiße Tom und ich komme aus Graz.",
+   "ex_en": "So, my name is Tom and I come from Graz."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "sein-pronomen-w-fragen",
+   "title": "sein, Personalpronomen und W-Fragen",
+   "explain": "**sein** (*to be*) is the most important verb in German, and it's irregular, so learn it as a block:\n\n| | sein |\n|---|---|\n| ich | **bin** |\n| du | **bist** |\n| er / sie / es | **ist** |\n| wir | **sind** |\n| ihr | **seid** |\n| sie / Sie | **sind** |\n\n**The pronouns.** *du* is informal \"you\" (friends, family, children, and often people your own age in casual settings). *Sie* (capital S) is formal \"you\" (strangers, shop staff, at work, older people). *ihr* is \"you\" to several people you'd say *du* to. Small *sie* is \"she\" (with *ist*) or \"they\" (with *sind*); only the verb and context tell them apart.\n\n- Ich **bin** Anna. — I'm Anna.\n- **Sind** Sie Herr Weber? — Are you Mr Weber?\n- Das **ist** Tom. Er **ist** aus Hamburg. — This is Tom. He's from Hamburg.\n\n**W-Fragen** (question-word questions) start with a W-word, and the verb comes **second**:\n\n| W-word | | example |\n|---|---|---|\n| Wer? | who | **Wer** ist das? |\n| Wie? | how / what | **Wie** heißt du? |\n| Was? | what | **Was** ist das? |\n| Wo? | where | **Wo** wohnen Sie? |\n| Woher? | where from | **Woher** kommst du? |\n\nAnswer with the verb second too: *Ich **komme** aus Spanien.*\n\n**Pitfall:** English says \"What is your name?\" but German uses **Wie** (*how*): *Wie heißt du?* / *Wie ist Ihr Name?* — never *Was ist dein Name?* in normal speech.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich ___ Anna.",
+     "answers": [
+      "bin"
+     ],
+     "en": "I am Anna."
+    },
+    {
+     "type": "gap",
+     "prompt": "Du ___ aus Spanien.",
+     "answers": [
+      "bist"
+     ],
+     "en": "You are from Spain."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir ___ in Berlin.",
+     "answers": [
+      "sind"
+     ],
+     "en": "We are in Berlin."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Sie Frau Klein?",
+     "answers": [
+      "Sind"
+     ],
+     "en": "Are you Ms Klein?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ___ Herr Braun. Er ___ aus Wien.",
+     "answers": [
+      "ist | ist"
+     ],
+     "en": "This is Mr Braun. He is from Vienna."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ihr ___ sehr nett!",
+     "answers": [
+      "seid"
+     ],
+     "en": "You (all) are very nice!"
+    },
+    {
+     "type": "choice",
+     "prompt": "You meet your new boss. How do you ask her name?",
+     "options": [
+      "Wie heißt du?",
+      "Wie heißen Sie?",
+      "Was ist dein Name?"
+     ],
+     "answer": 1,
+     "explain": "With a boss you use the formal *Sie*, and German asks names with *wie*."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ kommst du? — Aus Polen.",
+     "options": [
+      "Wo",
+      "Woher",
+      "Wer"
+     ],
+     "answer": 1,
+     "explain": "*Woher* asks where someone comes from; *wo* asks where something is."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ ist das? — Das ist Maria.",
+     "options": [
+      "Was",
+      "Wer",
+      "Wie"
+     ],
+     "answer": 1,
+     "explain": "Asking about a person: *wer*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Sie ___ aus Italien. (they)",
+     "options": [
+      "ist",
+      "sind",
+      "seid"
+     ],
+     "answer": 1,
+     "explain": "*sie* = they takes *sind*; *sie* = she would take *ist*."
+    },
+    {
+     "type": "order",
+     "words": [
+      "wohnen",
+      "Sie",
+      "Wo",
+      "?"
+     ],
+     "answers": [
+      "Wo wohnen Sie?"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "heißt",
+      "du",
+      "Wie",
+      "?"
+     ],
+     "answers": [
+      "Wie heißt du?"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "ist",
+      "Das",
+      "Lukas",
+      "."
+     ],
+     "answers": [
+      "Das ist Lukas."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Who is that?",
+     "answers": [
+      "Wer ist das?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Where do you live? (informal)",
+     "answers": [
+      "Wo wohnst du?",
+      "Wo wohnt ihr?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We are from England.",
+     "answers": [
+      "Wir sind aus England.",
+      "Wir kommen aus England."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "praesens-heissen-kommen-wohnen",
+   "title": "Präsens: heißen, kommen, wohnen",
+   "explain": "Most German verbs follow one pattern. Take the **stem** (the infinitive minus *-en*: *komm-en* → **komm**) and add the ending for the person:\n\n| | kommen | wohnen | heißen |\n|---|---|---|---|\n| ich | komm**e** | wohn**e** | heiß**e** |\n| du | komm**st** | wohn**st** | heiß**t** ⚠ |\n| er / sie / es | komm**t** | wohn**t** | heiß**t** |\n| wir | komm**en** | wohn**en** | heiß**en** |\n| ihr | komm**t** | wohn**t** | heiß**t** |\n| sie / Sie | komm**en** | wohn**en** | heiß**en** |\n\nMemorise the endings as a chant: **-e, -st, -t, -en, -t, -en**.\n\n⚠ When the stem ends in **-s, -ß, -z** (heiß-, tanz-), the *du* form adds only **-t**: *du heißt*, not ~~du heißst~~.\n\nNotice that **wir**, **sie** (they) and **Sie** (formal you) always look like the infinitive. That makes the formal form easy: *Wo wohnen Sie? Woher kommen Sie? Wie heißen Sie?*\n\n- Ich **heiße** Paul und **wohne** in Köln.\n- Woher **kommst** du? — Ich **komme** aus Brasilien.\n- Frau Lee **wohnt** in München.\n\n**Pitfall:** the verb ending must match the subject. *Er wohnen* or *ich kommt* are the most common beginner errors; say the chant until the right ending comes automatically.\n\n### Numbers to 20\n\nThe word list gives you the numbers. From 13 to 19, say the unit first, then *-zehn*: *dreizehn, vierzehn, fünfzehn, achtzehn, neunzehn*. Two of them lose letters: ***sechzehn*** (16, not ~~sechszehn~~) and ***siebzehn*** (17, not ~~siebenzehn~~). To add, say *und … ist*: *Drei und vier ist sieben.* (Three and four is seven.)\n\nFor spelling your name, the letter names are in this unit's Sounds section. Watch out for **W**, called *veh*, and **V**, called *fau*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich ___ Paul. (heißen)",
+     "answers": [
+      "heiße"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Wie ___ du? (heißen)",
+     "answers": [
+      "heißt"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Woher ___ Sie? (kommen)",
+     "answers": [
+      "kommen"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Er ___ in Zürich. (wohnen)",
+     "answers": [
+      "wohnt"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir ___ aus Kanada. (kommen)",
+     "answers": [
+      "kommen"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ihr ___ in Berlin, oder? (wohnen)",
+     "answers": [
+      "wohnt"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Du ___ aus Japan und ___ in Hamburg. (kommen, wohnen)",
+     "answers": [
+      "kommst | wohnst"
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Which is correct?",
+     "options": [
+      "Du heißst Ben.",
+      "Du heißt Ben.",
+      "Du heißen Ben."
+     ],
+     "answer": 1,
+     "explain": "The stem *heiß-* ends in ß, so *du* adds only *-t*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Maria ___ aus Mexiko.",
+     "options": [
+      "komme",
+      "kommt",
+      "kommen"
+     ],
+     "answer": 1,
+     "explain": "Maria = sie (she) → *-t*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it formal: Wo wohnst du?",
+     "answers": [
+      "Wo wohnen Sie?"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Change the subject to 'er': Ich komme aus Österreich.",
+     "answers": [
+      "Er kommt aus Österreich."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Change the subject to 'wir': Ich wohne in Leipzig.",
+     "answers": [
+      "Wir wohnen in Leipzig."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "komme",
+      "aus",
+      "Ich",
+      "Indien",
+      "."
+     ],
+     "answers": [
+      "Ich komme aus Indien."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "My name is Sara and I live in Bonn.",
+     "answers": [
+      "Ich heiße Sara und ich wohne in Bonn.",
+      "Ich heiße Sara und wohne in Bonn.",
+      "Mein Name ist Sara und ich wohne in Bonn."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Where do you come from? (formal)",
+     "answers": [
+      "Woher kommen Sie?",
+      "Wo kommen Sie her?"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Drei und vier ist ___.",
+     "answers": [
+      "sieben"
+     ],
+     "en": "Three and four is seven."
+    },
+    {
+     "type": "gap",
+     "prompt": "Zehn und sechs ist ___.",
+     "answers": [
+      "sechzehn"
+     ],
+     "en": "Ten and six is sixteen."
+    },
+    {
+     "type": "gap",
+     "prompt": "17 = ___",
+     "answers": [
+      "siebzehn"
+     ],
+     "en": "Write the number as a word."
+    },
+    {
+     "type": "choice",
+     "prompt": "Weber: which letter name do you say for the W?",
+     "options": [
+      "doppel-u",
+      "veh",
+      "fau"
+     ],
+     "answer": 1,
+     "explain": "The German letter name of **W** is *veh* (and **V** is *fau*): *W – E – B – E – R*."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Im Sprachkurs",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Lehrerin",
+    "de": "Guten Morgen! Ich bin Frau Weber, Ihre Lehrerin.",
+    "en": "Good morning! I'm Ms Weber, your teacher."
+   },
+   {
+    "who": "Lehrerin",
+    "de": "Und wie heißen Sie?",
+    "en": "And what's your name?"
+   },
+   {
+    "who": "Carlos",
+    "de": "Guten Morgen! Ich heiße Carlos Ruiz.",
+    "en": "Good morning! My name is Carlos Ruiz."
+   },
+   {
+    "who": "Lehrerin",
+    "de": "Woher kommen Sie, Herr Ruiz?",
+    "en": "Where are you from, Mr Ruiz?"
+   },
+   {
+    "who": "Carlos",
+    "de": "Ich komme aus Spanien, aus Valencia.",
+    "en": "I'm from Spain, from Valencia."
+   },
+   {
+    "who": "Lehrerin",
+    "de": "Und wo wohnen Sie jetzt?",
+    "en": "And where do you live now?"
+   },
+   {
+    "who": "Carlos",
+    "de": "Ich wohne jetzt in München.",
+    "en": "I live in Munich now."
+   },
+   {
+    "who": "Mei",
+    "de": "Hallo, ich bin Mei. Ich wohne auch in München!",
+    "en": "Hi, I'm Mei. I live in Munich too!"
+   },
+   {
+    "who": "Carlos",
+    "de": "Hallo Mei! Woher kommst du?",
+    "en": "Hi Mei! Where are you from?"
+   },
+   {
+    "who": "Mei",
+    "de": "Ich komme aus China. Wie geht's?",
+    "en": "I'm from China. How are you?"
+   },
+   {
+    "who": "Carlos",
+    "de": "Danke, gut! Und dir?",
+    "en": "Fine, thanks! And you?"
+   },
+   {
+    "who": "Mei",
+    "de": "Sehr gut, danke.",
+    "en": "Very well, thanks."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wer ist Frau Weber?",
+    "options": [
+     "eine Studentin",
+     "die Lehrerin",
+     "Carlos' Freundin"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Woher kommt Carlos?",
+    "options": [
+     "aus China",
+     "aus Spanien",
+     "aus München"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wo wohnt Mei?",
+    "options": [
+     "in Valencia",
+     "in China",
+     "in München"
+    ],
+    "answer": 2
+   },
+   {
+    "type": "choice",
+    "prompt": "Why does Frau Weber say 'Sie' to Carlos, while Carlos says 'du' to Mei?",
+    "options": [
+     "Frau Weber is the teacher; Carlos and Mei are fellow students",
+     "Mei is older",
+     "Frau Weber is Carlos' friend"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "The alphabet and the German vowels",
+  "explain": "German spelling is very regular: once you know how letters sound, you can read almost any word aloud. Vowels are *pure* (no glide as in English \"go\" = /goʊ/): **a** as in *father*, **e** like the *ay* in *say* without the glide, **i** like *ee* in *see*, **o** like *o* in *more*, **u** like *oo* in *food*.\n\nThe **Umlaute**: **ä** is close to the *e* in *bed* (long: like *air* without the r); **ö** – say *e* (as in *say*) and round your lips; **ü** – say *ee* and round your lips tightly. **ß** (*Eszett*) is a sharp *s*.\n\nSpelling your name is a real A1 task (at the doctor's, on the phone), so practise the letter names: A (ah), B (beh), C (tseh), D (deh), E (eh), F (eff), G (geh), H (hah), I (ee), J (yott), K (kah), L (ell), M (emm), N (enn), O (oh), P (peh), Q (koo), R (err), S (ess), T (teh), U (oo), V (fau), W (veh), X (iks), Y (ypsilon), Z (tsett).",
+  "items": [
+   {
+    "de": "Name",
+    "en": "name"
+   },
+   {
+    "de": "Tee",
+    "en": "tea"
+   },
+   {
+    "de": "wie",
+    "en": "how"
+   },
+   {
+    "de": "wo",
+    "en": "where"
+   },
+   {
+    "de": "gut",
+    "en": "good"
+   },
+   {
+    "de": "Käse",
+    "en": "cheese"
+   },
+   {
+    "de": "schön",
+    "en": "beautiful"
+   },
+   {
+    "de": "Tür",
+    "en": "door"
+   },
+   {
+    "de": "Tschüss",
+    "en": "bye"
+   },
+   {
+    "de": "heißen",
+    "en": "to be called"
+   },
+   {
+    "de": "Guten Tag, ich heiße Anna.",
+    "en": "Hello, my name is Anna."
+   },
+   {
+    "de": "A – N – N – A",
+    "en": "spelling A-N-N-A"
+   }
+  ]
+ },
+ "speak": {
+  "title": "Am ersten Kurstag",
+  "setting_en": "Your first day at a German language school. You meet another student in the break.",
+  "role": "Jonas, a friendly student in the same course, about 25, from Hamburg. Uses 'du'. Speaks in very short, simple A1 sentences. After the learner says their name, he asks 'Wie schreibt man das?' and listens to it spelled letter by letter.",
+  "goals": [
+   "Greet Jonas",
+   "Say your name (Ich heiße …)",
+   "Spell your name letter by letter when Jonas asks",
+   "Say where you come from",
+   "Say where you live",
+   "Ask Jonas where he comes from",
+   "Say goodbye (Tschüss, Bis später)"
+  ],
+  "opener": "Hallo! Ich bin Jonas. Wie heißt du?",
+  "useful": [
+   "Ich heiße …",
+   "Ich komme aus …",
+   "Ich wohne in …",
+   "Und du? Woher kommst du?",
+   "Wie bitte?",
+   "Tschüss! Bis später!",
+   "Das schreibt man: A – N – N – A."
+  ],
+  "lines": [
+   {
+    "de": "Ich heiße Anna.",
+    "en": "My name is Anna.",
+    "frame": "Ich heiße …"
+   },
+   {
+    "de": "Ich komme aus Spanien.",
+    "en": "I'm from Spain.",
+    "frame": "Ich komme aus …"
+   },
+   {
+    "de": "Ich wohne in Berlin.",
+    "en": "I live in Berlin.",
+    "frame": "Ich wohne in …"
+   },
+   {
+    "de": "Und woher kommst du?",
+    "en": "And where are you from?"
+   },
+   {
+    "de": "Wie bitte?",
+    "en": "Pardon?"
+   },
+   {
+    "de": "Tschüss, bis später!",
+    "en": "Bye, see you later!"
+   },
+   {
+    "de": "Das schreibt man: A – N – N – A.",
+    "en": "You spell it A-N-N-A.",
+    "frame": "Das schreibt man: …"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Write a short message to your new course group introducing yourself: greeting, name, where you come from, where you live, a goodbye.",
+  "task_de": "Schreiben Sie eine kurze Nachricht an Ihre Kursgruppe: Gruß, Name, Herkunft, Wohnort, Abschied.",
+  "points": [
+   "Gruß",
+   "Name",
+   "Woher?",
+   "Wo?",
+   "Abschied"
+  ],
+  "min_words": 25
+ },
+ "real": [
+  {
+   "title": "Hallo!",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/hallo/l-37250531",
+   "minutes": 15,
+   "task": "Watch the episode video with German subtitles and note every greeting and goodbye you hear (Hallo, Guten Tag, Tschüss, Auf Wiedersehen), sorting them into formal and informal; then do all the lesson's exercises."
+  },
+  {
+   "title": "Ich heiße Emma",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/ich-heiße-emma/l-37262882",
+   "minutes": 15,
+   "task": "Watch and listen for 'Wie heißt du?' / 'Ich heiße …' and the pronouns ich and du; do the exercises, then write three sentences introducing yourself with heißen, kommen and wohnen."
+  },
+  {
+   "title": "Introduce yourself in Slow German | Super Easy German (1)",
+   "source": "Super Easy German (Easy German)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=r94aqLUO0wo",
+   "minutes": 5,
+   "task": "Watch twice (about 3 min) with German subtitles; pause after each self-introduction and repeat it aloud, then record your own version using the same sentence patterns."
+  }
+ ]
+}

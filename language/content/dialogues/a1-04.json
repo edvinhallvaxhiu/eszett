@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a1-04",
+ "title": "Meine neue Wohnung",
+ "setting_en": "You've just moved into a new flat. A friend calls and wants to know all about it.",
+ "role": "Mia, 26, a cheerful friend, uses 'du'. Asks curious questions about the flat (rooms, kitchen, balcony, furniture, rent). Speaks in short A1 sentences using der/die/das, ein/kein, nicht and plurals; does not use the accusative case herself except in 'Hast du einen Balkon?'-type chunks.",
+ "opener": "Hallo! Na, wie ist die neue Wohnung? Ist sie groß?",
+ "beats": [
+  {
+   "partner": "Greets the learner and asks how the new flat is and whether it's big.",
+   "task": "Say how many rooms your flat has.",
+   "guide": "Hi Mia! The flat has … rooms.",
+   "model": "Hallo Mia! Die Wohnung hat … Zimmer."
+  },
+  {
+   "partner": "Reacts with interest and asks which rooms there are.",
+   "task": "Name the rooms in your flat.",
+   "guide": "A living room, a bedroom, a kitchen and a bathroom.",
+   "model": "Ein Wohnzimmer, ein Schlafzimmer, eine Küche und ein Bad."
+  },
+  {
+   "partner": "Asks what the living room is like.",
+   "task": "Describe the living room with two adjectives.",
+   "guide": "The living room is bright and cosy.",
+   "model": "Das Wohnzimmer ist hell und gemütlich."
+  },
+  {
+   "partner": "Asks about the kitchen: is it big?",
+   "task": "Say the kitchen is small but modern.",
+   "guide": "No, the kitchen is small, but it's modern.",
+   "model": "Nein, die Küche ist klein, aber modern."
+  },
+  {
+   "partner": "Asks what furniture is in the bedroom.",
+   "task": "Name a piece of furniture in the bedroom and describe it.",
+   "guide": "There's a bed. It's new and very comfortable.",
+   "model": "Da ist ein Bett. Es ist neu und sehr bequem."
+  },
+  {
+   "partner": "Asks whether there's a sofa in the living room.",
+   "task": "Say there's no sofa and no lamps yet.",
+   "guide": "No, there's no sofa yet. And no lamps either!",
+   "model": "Nein, da ist noch kein Sofa. Und auch keine Lampen!"
+  },
+  {
+   "partner": "Asks about the rent: is it expensive?",
+   "task": "Say the rent isn't expensive and give the amount.",
+   "guide": "No, the rent isn't expensive. It's … euros.",
+   "model": "Nein, die Miete ist nicht teuer. Sie ist … Euro."
+  },
+  {
+   "partner": "Says the flat sounds great and waits for a question back.",
+   "task": "Ask Mia what her flat is like.",
+   "guide": "And your flat? What's it like?",
+   "model": "Und deine Wohnung? Wie ist sie?"
+  },
+  {
+   "partner": "Says her flat is old and small, but it has a balcony.",
+   "task": "Ask Mia if the balcony is big.",
+   "guide": "Oh, nice! Is the balcony big?",
+   "model": "Oh, schön! Ist der Balkon groß?"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "a1-06",
+ "title": "Wann hast du Zeit?",
+ "setting_en": "Your new flatmate wants to know your daily routine, so you can plan the bathroom, the shopping and a time to cook together.",
+ "role": "Leon, 30, a relaxed new flatmate, uses 'du'. Asks about the learner's routine one question at a time and answers with his own (he gets up late and works afternoons). Speaks in short A1 sentences with separable verbs, um / am / von … bis, and everyday clock times.",
+ "opener": "Hallo! Du, wann stehst du eigentlich morgens auf?",
+ "beats": [
+  {
+   "partner": "Says hello and asks when the learner gets up in the morning.",
+   "task": "Say what time you get up.",
+   "guide": "I get up at …",
+   "model": "Ich stehe um … auf."
+  },
+  {
+   "partner": "Nods and asks what the learner does first in the morning.",
+   "task": "Say what you do first and what you do next.",
+   "guide": "First I have a shower, then I have breakfast.",
+   "model": "Zuerst dusche ich, dann frühstücke ich."
+  },
+  {
+   "partner": "Says that's fine, he showers in the evening, and asks when the learner works or studies.",
+   "task": "Say what hours you work or study.",
+   "guide": "I work from … to …",
+   "model": "Ich arbeite von … bis …"
+  },
+  {
+   "partner": "Says the bathroom is free for them in the morning, then waits.",
+   "task": "Ask Leon when he gets up.",
+   "guide": "And you? When do you get up?",
+   "model": "Und du? Wann stehst du auf?"
+  },
+  {
+   "partner": "Laughs: he gets up late, at about ten, and works from two to eight. Asks what the learner does in the evening.",
+   "task": "Say what you do in the evening.",
+   "guide": "In the evening I cook, and then I watch TV.",
+   "model": "Am Abend koche ich, und dann sehe ich fern."
+  },
+  {
+   "partner": "Says they need to plan the shopping too.",
+   "task": "Ask Leon when he does the shopping.",
+   "guide": "When do you do the shopping?",
+   "model": "Wann kaufst du ein?"
+  },
+  {
+   "partner": "Says he often shops on Saturday morning and would like to cook together some time.",
+   "task": "Ask Leon if he is free on Saturday.",
+   "guide": "Good idea! Are you free on Saturday?",
+   "model": "Gute Idee! Hast du am Samstag Zeit?"
+  },
+  {
+   "partner": "Says yes, on Saturday evening, and asks what time suits the learner.",
+   "task": "Suggest a time to cook together.",
+   "guide": "At half past seven? Then we'll cook together.",
+   "model": "Um halb acht? Dann kochen wir zusammen."
+  },
+  {
+   "partner": "Agrees to half past seven and asks if the learner is coming along to the shopping in the morning.",
+   "task": "Say yes, you'd like to come along.",
+   "guide": "Yes, I'd love to. I'll come along!",
+   "model": "Ja, gern, ich komme mit!"
+  }
+ ]
+}

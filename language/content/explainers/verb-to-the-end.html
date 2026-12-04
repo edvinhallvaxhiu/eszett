@@ -1,0 +1,63 @@
+<!--card {"id": "verb-to-the-end", "title": "weil and dass: the verb goes to the end", "level": "A2", "summary": "In a clause with weil or dass, the conjugated verb goes to the very end.", "points": ["a2-02/nebensatz-weil-dass"]} -->
+<style>
+  .ex-mark { display: inline-grid; margin-left: -3px; font-family: var(--serif); font-size: 17px; }
+  .ex-mark > span { grid-area: 1 / 1; transition: opacity .25s; }
+  .ex-cap { display: inline-grid; justify-items: center; }
+  .ex-cap > span { grid-area: 1 / 1; transition: opacity .25s; }
+</style>
+<p class="ex-idea">In a clause with <span class="de">weil</span> or <span class="de">dass</span>, the conjugated verb goes to the <b>very end</b>.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <div class="ex-sentence">
+      <span class="ex-tok" data-t="ich1">Ich</span>
+      <span class="ex-tok verb" data-t="bin">bin</span>
+      <span class="ex-tok" data-t="muede">müde</span>
+      <span class="ex-mark"><span data-t="dot">.</span><span data-t="comma">,</span></span>
+      <span class="ex-tok" data-t="weil">weil</span>
+    </div>
+    <div class="ex-sentence" id="sub">
+      <span class="ex-tok" data-t="ich2"><span class="ex-cap"><span data-t="big">I</span><span data-t="small">i</span></span>ch</span>
+      <span class="ex-tok verb" data-t="arbeite">arbeite</span>
+      <span class="ex-tok" data-t="viel">viel</span>
+      <span class="ex-mark" data-t="stop">.</span>
+    </div>
+  </div>
+  <div class="ex-step" data-target="#sub" data-order="ich2 arbeite viel stop" data-on="bin arbeite">Two sentences: I'm tired. I work a lot. In each one the verb is second.</div>
+  <div class="ex-step" data-target="#sub" data-order="ich2 arbeite viel stop" data-show="comma weil small" data-hide="dot big" data-on="weil">Join them with <span class="de">weil</span> (because) and a comma. The verb is still in the wrong place.</div>
+  <div class="ex-step" data-target="#sub" data-order="ich2 viel arbeite stop" data-on="arbeite">In a <span class="de">weil</span> clause the conjugated verb goes to the very end. So <span class="de">arbeite</span> slides past <span class="de">viel</span>.</div>
+  <div class="ex-step" data-target="#sub" data-order="ich2 viel arbeite stop" data-on="bin"><span class="de" data-say="Ich bin müde, weil ich viel arbeite.">Ich bin müde, weil ich viel arbeite.</span> I'm tired because I work a lot. Only the <span class="de">weil</span> clause changes: <span class="de">bin</span> stays second.</div>
+</div>
+<div class="ex-list">
+  <div class="ex-ex"><span class="de" data-say="Ich bleibe zu Hause, weil es regnet.">Ich bleibe zu Hause, weil es <b>regnet</b>.</span><span class="en">I'm staying at home because it's raining.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Ich glaube, dass der Bus um acht kommt.">Ich glaube, dass der Bus um acht <b>kommt</b>.</span><span class="en">I think (that) the bus comes at eight.</span></div>
+  <div class="ex-ex"><span class="de" data-say="Ich trinke noch einen Kaffee, weil ich schlecht geschlafen habe.">Ich trinke noch einen Kaffee, weil ich schlecht geschlafen <b>habe</b>.</span><span class="en">I'm having another coffee because I slept badly.</span></div>
+</div>
+<p class="ex-rule">With two verbs, the conjugated one comes last.</p>
+<p class="ex-pitfall">English keeps the verb in the middle: because I work a lot. Don't copy that into German. <span class="de">weil ich arbeite viel</span> is wrong.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">We're going by bus because the car is broken.</span><span class="ex-a de">Wir fahren mit dem Bus, weil das Auto kaputt ist.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">I know (that) you have a car.</span><span class="ex-a de">Ich weiß, dass du ein Auto hast.</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Anna trinkt Tee, weil sie krank ___. (sein)", "answers": ["ist"], "en": "Anna is drinking tea because she is ill."},
+{"type": "gap", "prompt": "Ich rufe dich an, weil ich eine Frage ___. (haben)", "answers": ["habe"], "en": "I'm calling you because I have a question."},
+{"type": "gap", "prompt": "Wir wissen, dass Paul gut ___. (kochen)", "answers": ["kocht"], "en": "We know that Paul cooks well."},
+{"type": "gap", "prompt": "Lisa geht schon um neun ins Bett, ___ sie morgen um fünf aufstehen muss.", "answers": ["weil", "da"], "en": "Lisa is going to bed at nine because she has to get up at five tomorrow."},
+{"type": "gap", "prompt": "Ich finde, ___ dieses Restaurant zu teuer ist.", "answers": ["dass"], "en": "I think that this restaurant is too expensive."},
+{"type": "choice", "prompt": "Wir gehen nicht spazieren, weil …", "options": ["es ist kalt.", "es kalt ist.", "ist es kalt."], "answer": 1, "explain": "After *weil* the conjugated verb goes to the very end: *es kalt ist*."},
+{"type": "choice", "prompt": "Mein Vater sagt, dass …", "options": ["er kommt heute später.", "kommt er heute später.", "er heute später kommt."], "answer": 2, "explain": "After *dass* the subject comes first and the conjugated verb goes to the very end: *er heute später kommt*."},
+{"type": "order", "words": ["Fieber", "weil", "ich", "gehe", ",", "Ich", "zum", "Arzt", "habe", "."], "answers": ["Ich gehe zum Arzt, weil ich Fieber habe."], "en": "I'm going to the doctor because I have a fever."},
+{"type": "order", "words": ["kommt", "Maria", "dass", ",", "Ich", "nicht", "heute", "glaube", "."], "answers": ["Ich glaube, dass Maria heute nicht kommt.", "Ich glaube, dass heute Maria nicht kommt."], "en": "I think that Maria isn't coming today."},
+{"type": "transform", "prompt": "Join with 'weil': Ich gehe heute nicht einkaufen. Das Geschäft ist zu.", "answers": ["Ich gehe heute nicht einkaufen, weil das Geschäft zu ist.", "Weil das Geschäft zu ist, gehe ich heute nicht einkaufen."]},
+{"type": "transform", "prompt": "Join with 'dass': Ich hoffe … Du hast am Samstag Zeit.", "answers": ["Ich hoffe, dass du am Samstag Zeit hast."]},
+{"type": "gap", "prompt": "Ben ist glücklich, weil er eine neue Wohnung ___ ___. (finden, Perfekt)", "answers": ["gefunden | hat"], "en": "Ben is happy because he has found a new flat.", "explain": "With two verbs, the conjugated one comes last: *gefunden hat*."},
+{"type": "choice", "prompt": "Maria bleibt heute hier, weil …", "options": ["sie kochen muss.", "sie muss kochen.", "sie muss kochen gehen."], "answer": 0, "explain": "The conjugated verb is *muss*, so it goes last, after the infinitive: *kochen muss*."},
+{"type": "choice", "prompt": "Ich habe keinen Hunger, weil …", "options": ["ich habe schon gegessen.", "ich schon habe gegessen.", "ich schon gegessen habe."], "answer": 2, "explain": "In the Perfekt the conjugated verb is *habe*, so it goes last, after the participle: *gegessen habe*."},
+{"type": "gap", "prompt": "Der Arzt sagt, dass ich mehr Wasser trinken ___. (sollen)", "answers": ["soll", "sollte"], "en": "The doctor says that I should drink more water.", "explain": "*soll* (or *sollte*) is the conjugated verb, so it comes after the infinitive *trinken*."},
+{"type": "transform", "prompt": "Join with 'dass': Ich weiß … Der Zug kommt um zehn an.", "answers": ["Ich weiß, dass der Zug um zehn ankommt."], "explain": "A separable verb joins up again at the end of the clause: *ankommt*."},
+{"type": "transform", "prompt": "Join with 'weil': Wir sind glücklich. Wir haben das Spiel gewonnen.", "answers": ["Wir sind glücklich, weil wir das Spiel gewonnen haben.", "Weil wir das Spiel gewonnen haben, sind wir glücklich."], "explain": "*haben* is the conjugated verb, so it moves to the very end, after *gewonnen*."},
+{"type": "transform", "prompt": "Join with 'weil': Julia fährt nach Wien. Sie möchte ihre Schwester besuchen.", "answers": ["Julia fährt nach Wien, weil sie ihre Schwester besuchen möchte.", "Weil sie ihre Schwester besuchen möchte, fährt Julia nach Wien.", "Weil Julia ihre Schwester besuchen möchte, fährt sie nach Wien."], "explain": "*möchte* is the conjugated verb, so it comes last, after *besuchen*."},
+{"type": "translate", "prompt": "She says that the film is very good.", "answers": ["Sie sagt, dass der Film sehr gut ist.", "Sie sagt, der Film ist sehr gut.", "Sie sagt, der Film sei sehr gut.", "Sie sagt, dass der Film sehr gut sei."]},
+{"type": "translate", "prompt": "We're taking a taxi because we missed the bus.", "answers": ["Wir nehmen ein Taxi, weil wir den Bus verpasst haben.", "Wir nehmen ein Taxi, denn wir haben den Bus verpasst.", "Wir fahren mit dem Taxi, weil wir den Bus verpasst haben.", "Wir fahren mit dem Taxi, denn wir haben den Bus verpasst.", "Weil wir den Bus verpasst haben, nehmen wir ein Taxi.", "Weil wir den Bus verpasst haben, fahren wir mit dem Taxi.", "Wir fahren Taxi, weil wir den Bus verpasst haben.", "Wir fahren Taxi, denn wir haben den Bus verpasst.", "Weil wir den Bus verpasst haben, fahren wir Taxi.", "Wir nehmen das Taxi, weil wir den Bus verpasst haben.", "Wir nehmen das Taxi, denn wir haben den Bus verpasst.", "Weil wir den Bus verpasst haben, nehmen wir das Taxi.", "Wir nehmen ein Taxi, da wir den Bus verpasst haben.", "Da wir den Bus verpasst haben, nehmen wir ein Taxi.", "Wir fahren mit dem Taxi, da wir den Bus verpasst haben.", "Da wir den Bus verpasst haben, fahren wir mit dem Taxi.", "Wir fahren Taxi, da wir den Bus verpasst haben.", "Da wir den Bus verpasst haben, fahren wir Taxi.", "Wir nehmen das Taxi, da wir den Bus verpasst haben.", "Da wir den Bus verpasst haben, nehmen wir das Taxi."], "explain": "With *weil* or *da*, the conjugated verb *haben* goes last. *denn* keeps normal word order."}
+] -->

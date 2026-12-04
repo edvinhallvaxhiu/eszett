@@ -1,0 +1,1303 @@
+{
+ "id": "b2-08",
+ "level": "B2",
+ "title": "Wirtschaft und Konsum",
+ "title_en": "Economy and consumption",
+ "can_do": [
+  "Understand news articles and reports about globalisation, start-ups and the sharing economy",
+  "Use formal genitive prepositions (angesichts, hinsichtlich, mittels, zugunsten) to write in a compact, precise style",
+  "Use adjectives with their fixed prepositions correctly, including da(r)- and wo(r)- forms",
+  "Present a business idea convincingly and respond to critical questions",
+  "Write a forum post arguing for or against a consumption trend"
+ ],
+ "words": [
+  {
+   "de": "die Globalisierung",
+   "en": "globalisation",
+   "pos": "noun",
+   "ex": "Die Globalisierung hat den Welthandel stark verändert.",
+   "ex_en": "Globalisation has changed world trade dramatically.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Konsum",
+   "en": "consumption",
+   "pos": "noun",
+   "ex": "Der Konsum ist im letzten Quartal leicht gesunken.",
+   "ex_en": "Consumption fell slightly in the last quarter.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Verbraucher",
+   "en": "consumer (f: die Verbraucherin)",
+   "pos": "noun",
+   "ex": "Viele Verbraucher achten heute stärker auf die Herkunft der Produkte.",
+   "ex_en": "Many consumers today pay more attention to where products come from.",
+   "plural": "die Verbraucher"
+  },
+  {
+   "de": "das Unternehmen",
+   "en": "company, business, enterprise",
+   "pos": "noun",
+   "ex": "Das Unternehmen beschäftigt rund 200 Mitarbeiter.",
+   "ex_en": "The company employs around 200 people.",
+   "plural": "die Unternehmen"
+  },
+  {
+   "de": "der Konzern",
+   "en": "group, corporation (large company)",
+   "pos": "noun",
+   "ex": "Internationale Konzerne zahlen oft erstaunlich wenig Steuern.",
+   "ex_en": "International corporations often pay surprisingly little tax.",
+   "plural": "die Konzerne"
+  },
+  {
+   "de": "der Gründer",
+   "en": "founder (f: die Gründerin)",
+   "pos": "noun",
+   "ex": "Die Gründer haben ihr Start-up in einer WG-Küche gestartet.",
+   "ex_en": "The founders started their start-up in a shared-flat kitchen.",
+   "plural": "die Gründer"
+  },
+  {
+   "de": "das Start-up",
+   "en": "start-up",
+   "pos": "noun",
+   "ex": "Berlin gilt als Hauptstadt der Start-ups in Deutschland.",
+   "ex_en": "Berlin is considered Germany's start-up capital.",
+   "plural": "die Start-ups"
+  },
+  {
+   "de": "die Geschäftsidee",
+   "en": "business idea",
+   "pos": "noun",
+   "ex": "Ihre Geschäftsidee klingt einfach, ist aber clever.",
+   "ex_en": "Her business idea sounds simple but is clever.",
+   "plural": "die Geschäftsideen"
+  },
+  {
+   "de": "das Geschäftsmodell",
+   "en": "business model",
+   "pos": "noun",
+   "ex": "Ohne Werbung funktioniert das Geschäftsmodell der Plattform nicht.",
+   "ex_en": "Without advertising, the platform's business model doesn't work.",
+   "plural": "die Geschäftsmodelle"
+  },
+  {
+   "de": "der Umsatz",
+   "en": "turnover, sales, revenue",
+   "pos": "noun",
+   "ex": "Der Umsatz ist um zehn Prozent gestiegen.",
+   "ex_en": "Sales have risen by ten percent.",
+   "plural": "die Umsätze"
+  },
+  {
+   "de": "der Gewinn",
+   "en": "profit; prize",
+   "pos": "noun",
+   "ex": "Im dritten Jahr hat die Firma zum ersten Mal Gewinn gemacht.",
+   "ex_en": "In its third year the firm made a profit for the first time.",
+   "plural": "die Gewinne"
+  },
+  {
+   "de": "der Verlust",
+   "en": "loss",
+   "pos": "noun",
+   "ex": "Wegen der Krise musste der Händler hohe Verluste hinnehmen.",
+   "ex_en": "Because of the crisis the retailer had to accept heavy losses.",
+   "plural": "die Verluste"
+  },
+  {
+   "de": "die Investition",
+   "en": "investment",
+   "pos": "noun",
+   "ex": "Die neue Maschine war eine teure, aber sinnvolle Investition.",
+   "ex_en": "The new machine was an expensive but sensible investment.",
+   "plural": "die Investitionen"
+  },
+  {
+   "de": "der Investor",
+   "en": "investor (f: die Investorin)",
+   "pos": "noun",
+   "ex": "Das Start-up sucht noch einen Investor für die nächste Phase.",
+   "ex_en": "The start-up is still looking for an investor for the next phase.",
+   "plural": "die Investoren"
+  },
+  {
+   "de": "der Wettbewerb",
+   "en": "competition (in a market; also a contest)",
+   "pos": "noun",
+   "ex": "Der Wettbewerb im Onlinehandel ist extrem hart.",
+   "ex_en": "Competition in online retail is extremely tough.",
+   "plural": "die Wettbewerbe"
+  },
+  {
+   "de": "die Konkurrenz",
+   "en": "competition; competitors",
+   "pos": "noun",
+   "ex": "Die Konkurrenz aus Asien ist oft deutlich billiger.",
+   "ex_en": "The competition from Asia is often considerably cheaper.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Nachfrage",
+   "en": "demand",
+   "pos": "noun",
+   "ex": "Die Nachfrage nach gebrauchten Handys steigt.",
+   "ex_en": "Demand for second-hand phones is rising.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Lieferkette",
+   "en": "supply chain",
+   "pos": "noun",
+   "ex": "Während der Pandemie sind viele Lieferketten zusammengebrochen.",
+   "ex_en": "During the pandemic many supply chains collapsed.",
+   "plural": "die Lieferketten"
+  },
+  {
+   "de": "der Zoll",
+   "en": "customs duty, tariff; customs",
+   "pos": "noun",
+   "ex": "Die USA haben neue Zölle auf Stahl eingeführt.",
+   "ex_en": "The USA has introduced new tariffs on steel.",
+   "plural": "die Zölle"
+  },
+  {
+   "de": "die Plattform",
+   "en": "platform",
+   "pos": "noun",
+   "ex": "Auf dieser Plattform kann man Werkzeuge von Nachbarn leihen.",
+   "ex_en": "On this platform you can borrow tools from neighbours.",
+   "plural": "die Plattformen"
+  },
+  {
+   "de": "der Anbieter",
+   "en": "provider, supplier",
+   "pos": "noun",
+   "ex": "Wir haben die Preise von fünf Anbietern verglichen.",
+   "ex_en": "We compared the prices of five providers.",
+   "plural": "die Anbieter"
+  },
+  {
+   "de": "der Standort",
+   "en": "location, site (of a business)",
+   "pos": "noun",
+   "ex": "Die Firma schließt zwei Standorte in Norddeutschland.",
+   "ex_en": "The firm is closing two sites in northern Germany.",
+   "plural": "die Standorte"
+  },
+  {
+   "de": "die Branche",
+   "en": "industry, sector",
+   "pos": "noun",
+   "ex": "In der Gastronomie-Branche fehlen Fachkräfte.",
+   "ex_en": "There is a shortage of skilled workers in the hospitality sector.",
+   "plural": "die Branchen"
+  },
+  {
+   "de": "der Fachkräftemangel",
+   "en": "shortage of skilled workers",
+   "pos": "noun",
+   "ex": "Der Fachkräftemangel bremst das Wachstum vieler Betriebe.",
+   "ex_en": "The shortage of skilled workers is slowing the growth of many businesses.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Weltmarkt",
+   "en": "world market",
+   "pos": "noun",
+   "ex": "Angesichts der Konkurrenz auf dem Weltmarkt müssen die Preise sinken.",
+   "ex_en": "Given the competition on the world market, prices have to fall.",
+   "plural": "die Weltmärkte"
+  },
+  {
+   "de": "der Verbrauch",
+   "en": "consumption, use (of energy, water, etc.)",
+   "pos": "noun",
+   "ex": "Der Verbrauch von Plastik ist leicht zurückgegangen.",
+   "ex_en": "The use of plastic has fallen slightly.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Bilanz",
+   "en": "balance sheet; overall result, assessment",
+   "pos": "noun",
+   "ex": "Nach einem Jahr fällt die Bilanz des Projekts positiv aus.",
+   "ex_en": "After a year, the project's overall result is positive.",
+   "plural": "die Bilanzen"
+  },
+  {
+   "de": "die Spende",
+   "en": "donation",
+   "pos": "noun",
+   "ex": "Der Verein finanziert sich hauptsächlich durch Spenden.",
+   "ex_en": "The association is financed mainly through donations.",
+   "plural": "die Spenden"
+  },
+  {
+   "de": "der Mitgliedsbeitrag",
+   "en": "membership fee",
+   "pos": "noun",
+   "ex": "Der Mitgliedsbeitrag beträgt 30 Euro im Jahr.",
+   "ex_en": "The membership fee is 30 euros a year.",
+   "plural": "die Mitgliedsbeiträge"
+  },
+  {
+   "de": "das Carsharing",
+   "en": "car sharing",
+   "pos": "noun",
+   "ex": "Seit es Carsharing gibt, brauche ich kein eigenes Auto mehr.",
+   "ex_en": "Since car sharing has existed, I don't need my own car any more.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "gründen",
+   "en": "to found, set up",
+   "pos": "verb",
+   "ex": "Sie hat mit 24 ihr erstes Unternehmen gegründet.",
+   "ex_en": "She founded her first company at 24.",
+   "forms": "gründet, gründete, hat gegründet"
+  },
+  {
+   "de": "investieren in + Akk.",
+   "en": "to invest in",
+   "pos": "verb",
+   "ex": "Die Stadt will mehr in Radwege investieren.",
+   "ex_en": "The city wants to invest more in cycle paths.",
+   "forms": "investiert, investierte, hat investiert"
+  },
+  {
+   "de": "herstellen",
+   "en": "to produce, manufacture; separable",
+   "pos": "verb",
+   "ex": "Die Schuhe werden in Portugal hergestellt.",
+   "ex_en": "The shoes are made in Portugal.",
+   "forms": "stellt her, stellte her, hat hergestellt"
+  },
+  {
+   "de": "verlagern",
+   "en": "to relocate, shift (e.g. production)",
+   "pos": "verb",
+   "ex": "Viele Firmen haben ihre Produktion ins Ausland verlagert.",
+   "ex_en": "Many firms have moved their production abroad.",
+   "forms": "verlagert, verlagerte, hat verlagert"
+  },
+  {
+   "de": "ausleihen",
+   "en": "to borrow; to lend (out); separable",
+   "pos": "verb",
+   "ex": "Ich habe mir für den Umzug einen Transporter ausgeliehen.",
+   "ex_en": "I borrowed a van for the move.",
+   "forms": "leiht aus, lieh aus, hat ausgeliehen"
+  },
+  {
+   "de": "vermieten",
+   "en": "to rent out, let",
+   "pos": "verb",
+   "ex": "Sie vermieten ihre Wohnung im Sommer an Touristen.",
+   "ex_en": "They rent out their flat to tourists in summer.",
+   "forms": "vermietet, vermietete, hat vermietet"
+  },
+  {
+   "de": "umgehen",
+   "en": "to get around, circumvent (rules); inseparable",
+   "pos": "verb",
+   "ex": "Manche Plattformen umgehen das Gesetz ganz bewusst.",
+   "ex_en": "Some platforms deliberately get around the law.",
+   "forms": "umgeht, umging, hat umgangen"
+  },
+  {
+   "de": "vorwerfen",
+   "en": "to accuse (jdm. etw. vorwerfen = accuse sb of sth); separable",
+   "pos": "verb",
+   "ex": "Die Gewerkschaft wirft dem Konzern vor, die Fahrer schlecht zu bezahlen.",
+   "ex_en": "The union accuses the corporation of paying its drivers badly.",
+   "forms": "wirft vor, warf vor, hat vorgeworfen"
+  },
+  {
+   "de": "plädieren für + Akk.",
+   "en": "to argue for, call for",
+   "pos": "verb",
+   "ex": "Die Expertin plädiert für strengere Regeln.",
+   "ex_en": "The expert argues for stricter rules.",
+   "forms": "plädiert, plädierte, hat plädiert"
+  },
+  {
+   "de": "scheitern an + Dat.",
+   "en": "to fail (because of)",
+   "pos": "verb",
+   "ex": "Viele Start-ups scheitern an der Finanzierung.",
+   "ex_en": "Many start-ups fail because of financing.",
+   "forms": "scheitert, scheiterte, ist gescheitert"
+  },
+  {
+   "de": "sich lohnen",
+   "en": "to be worth it, pay off",
+   "pos": "verb",
+   "ex": "Ein eigenes Auto lohnt sich in der Stadt kaum.",
+   "ex_en": "Having your own car is hardly worth it in the city.",
+   "forms": "lohnt sich, lohnte sich, hat sich gelohnt"
+  },
+  {
+   "de": "profitieren von + Dat.",
+   "en": "to benefit from, profit from",
+   "pos": "verb",
+   "ex": "Vor allem große Konzerne profitieren vom freien Handel.",
+   "ex_en": "Above all, large corporations profit from free trade.",
+   "forms": "profitiert, profitierte, hat profitiert"
+  },
+  {
+   "de": "ausfallen",
+   "en": "to turn out (positiv/negativ ausfallen); also: to be cancelled; separable",
+   "pos": "verb",
+   "ex": "Die Bilanz fällt gemischt aus.",
+   "ex_en": "The overall result is mixed.",
+   "forms": "fällt aus, fiel aus, ist ausgefallen"
+  },
+  {
+   "de": "angesichts + Gen.",
+   "en": "in view of, given, faced with",
+   "pos": "prep",
+   "ex": "Angesichts der hohen Mieten ziehen viele junge Familien aufs Land.",
+   "ex_en": "Given the high rents, many young families are moving to the country."
+  },
+  {
+   "de": "hinsichtlich + Gen.",
+   "en": "with regard to, regarding (formal)",
+   "pos": "prep",
+   "ex": "Hinsichtlich der Lieferzeit gibt es leider keine Garantie.",
+   "ex_en": "Regarding the delivery time, there is unfortunately no guarantee."
+  },
+  {
+   "de": "mittels + Gen.",
+   "en": "by means of, using (formal)",
+   "pos": "prep",
+   "ex": "Die Bestellung wird mittels eines QR-Codes bestätigt.",
+   "ex_en": "The order is confirmed by means of a QR code."
+  },
+  {
+   "de": "zugunsten + Gen.",
+   "en": "in favour of, for the benefit of",
+   "pos": "prep",
+   "ex": "Das Konzert findet zugunsten der Tafel statt.",
+   "ex_en": "The concert is taking place in aid of the food bank."
+  },
+  {
+   "de": "abhängig von + Dat.",
+   "en": "dependent on",
+   "pos": "adj",
+   "ex": "Die Region ist stark vom Tourismus abhängig.",
+   "ex_en": "The region is heavily dependent on tourism."
+  },
+  {
+   "de": "angewiesen auf + Akk.",
+   "en": "reliant on, dependent on",
+   "pos": "adj",
+   "ex": "Viele Rentner sind auf ihr Auto angewiesen.",
+   "ex_en": "Many pensioners rely on their car."
+  },
+  {
+   "de": "interessiert an + Dat.",
+   "en": "interested in",
+   "pos": "adj",
+   "ex": "Der Investor ist sehr an unserem Produkt interessiert.",
+   "ex_en": "The investor is very interested in our product."
+  },
+  {
+   "de": "zuständig für + Akk.",
+   "en": "responsible for, in charge of (as one's job)",
+   "pos": "adj",
+   "ex": "Frau Ott ist für die Buchhaltung zuständig.",
+   "ex_en": "Ms Ott is in charge of accounting."
+  },
+  {
+   "de": "verantwortlich für + Akk.",
+   "en": "responsible for (to blame / accountable)",
+   "pos": "adj",
+   "ex": "Wer ist für diesen Fehler verantwortlich?",
+   "ex_en": "Who is responsible for this mistake?"
+  },
+  {
+   "de": "überzeugt von + Dat.",
+   "en": "convinced of",
+   "pos": "adj",
+   "ex": "Ich bin von unserer Idee absolut überzeugt.",
+   "ex_en": "I'm absolutely convinced of our idea."
+  },
+  {
+   "de": "skeptisch gegenüber + Dat.",
+   "en": "sceptical of",
+   "pos": "adj",
+   "ex": "Ältere Kunden sind Online-Banking gegenüber oft skeptisch.",
+   "ex_en": "Older customers are often sceptical of online banking."
+  },
+  {
+   "de": "begeistert von + Dat.",
+   "en": "enthusiastic about, thrilled with",
+   "pos": "adj",
+   "ex": "Die Testkunden waren von der App begeistert.",
+   "ex_en": "The test customers were thrilled with the app."
+  },
+  {
+   "de": "stolz auf + Akk.",
+   "en": "proud of",
+   "pos": "adj",
+   "ex": "Das Team ist stolz auf seinen ersten großen Auftrag.",
+   "ex_en": "The team is proud of its first big order."
+  },
+  {
+   "de": "gespannt auf + Akk.",
+   "en": "eager to see, curious about",
+   "pos": "adj",
+   "ex": "Wir sind gespannt auf die Reaktionen der Kunden.",
+   "ex_en": "We're eager to see the customers' reactions."
+  },
+  {
+   "de": "bereit zu + Dat.",
+   "en": "ready for, willing to",
+   "pos": "adj",
+   "ex": "Die Gewerkschaft ist zu Verhandlungen bereit.",
+   "ex_en": "The union is willing to negotiate."
+  },
+  {
+   "de": "rentabel",
+   "en": "profitable, cost-effective",
+   "pos": "adj",
+   "ex": "Erst nach drei Jahren war der Laden rentabel.",
+   "ex_en": "The shop was only profitable after three years."
+  },
+  {
+   "de": "widersprüchlich",
+   "en": "contradictory, mixed",
+   "pos": "adj",
+   "ex": "Die Studien liefern widersprüchliche Ergebnisse.",
+   "ex_en": "The studies deliver contradictory results."
+  },
+  {
+   "de": "ehrenamtlich",
+   "en": "voluntary, unpaid (work)",
+   "pos": "adj",
+   "ex": "Im Repair-Café arbeiten alle ehrenamtlich.",
+   "ex_en": "Everyone at the repair café works on a voluntary basis."
+  },
+  {
+   "de": "nach wie vor",
+   "en": "still, as before",
+   "pos": "adv",
+   "ex": "Bargeld ist in Deutschland nach wie vor beliebt.",
+   "ex_en": "Cash is still popular in Germany."
+  },
+  {
+   "de": "ohnehin",
+   "en": "anyway, in any case, already",
+   "pos": "adv",
+   "ex": "Der Wohnungsmarkt ist ohnehin schon knapp.",
+   "ex_en": "The housing market is tight anyway."
+  },
+  {
+   "de": "Gewinn / Verluste machen",
+   "en": "to make a profit / losses",
+   "pos": "phrase",
+   "ex": "Im ersten Jahr hat das Café nur Verluste gemacht.",
+   "ex_en": "In its first year the café only made losses."
+  },
+  {
+   "de": "ein Risiko eingehen",
+   "en": "to take a risk",
+   "pos": "phrase",
+   "ex": "Wer ein Unternehmen gründet, geht ein großes Risiko ein.",
+   "ex_en": "Anyone who founds a company takes a big risk."
+  },
+  {
+   "de": "etwas auf den Markt bringen",
+   "en": "to bring sth onto the market, launch",
+   "pos": "phrase",
+   "ex": "Im Frühjahr bringt die Firma ein neues Modell auf den Markt.",
+   "ex_en": "In spring the firm is launching a new model."
+  },
+  {
+   "de": "in Anspruch nehmen",
+   "en": "to make use of (a service or offer)",
+   "pos": "phrase",
+   "ex": "Immer mehr Kunden nehmen Sharing-Angebote in Anspruch.",
+   "ex_en": "More and more customers are making use of sharing services."
+  },
+  {
+   "de": "Rechnung tragen + Dat.",
+   "en": "to take into account, to allow for",
+   "pos": "phrase",
+   "ex": "Mit dem neuen Angebot will die Firma der steigenden Nachfrage Rechnung tragen.",
+   "ex_en": "With the new offer the company wants to allow for rising demand."
+  },
+  {
+   "de": "Bilanz ziehen",
+   "en": "to take stock, sum up",
+   "pos": "phrase",
+   "ex": "Nach fünf Jahren ziehen die Gründer Bilanz.",
+   "ex_en": "After five years, the founders take stock."
+  },
+  {
+   "de": "wie Pilze aus dem Boden schießen",
+   "en": "to spring up like mushrooms (everywhere, quickly)",
+   "pos": "phrase",
+   "ex": "Überall schießen neue Lieferdienste wie Pilze aus dem Boden.",
+   "ex_en": "New delivery services are springing up everywhere."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "genitiv-praepositionen-b2",
+   "title": "Präpositionen mit Genitiv: angesichts, hinsichtlich, mittels, zugunsten",
+   "explain": "You already know the everyday genitive prepositions **wegen, trotz, während, statt, innerhalb, außerhalb** (B1) and the causal and concessive ones **aufgrund, infolge, ungeachtet** (B2). This unit adds four that you meet constantly in business news, reports and formal letters. They make your writing denser and more precise — exactly the *Nominalstil* that B2 texts and the exam expect.\n\n| Präposition | meaning | typical use |\n|---|---|---|\n| **angesichts** + Gen. | in view of, given, faced with | a situation that causes a reaction |\n| **hinsichtlich** + Gen. | with regard to, regarding | the topic/aspect you are talking about |\n| **mittels** + Gen. | by means of, using | the tool or method |\n| **zugunsten** + Gen. | in favour of, for the benefit of | who/what profits |\n\n**The genitive forms** (revise them, they are the whole difficulty):\n\n| | m | f | n | Pl |\n|---|---|---|---|---|\n| definite | **des** Markt**es** | **der** Krise | **des** Unternehmen**s** | **der** Kosten |\n| indefinite | **eines** Server**s** | **einer** App | **eines** Produkt**s** | – |\n| adjective, no article | – | – | – | **hoher** Preise |\n\nAfter *des/eines* the adjective ends in **-en**; without an article the plural adjective takes **-er**: *zugunsten klein**er** Unternehmen*.\n\n**Examples**\n- **Angesichts der** steigenden Energiepreise verlagern viele Firmen ihre Produktion. — *Given the rising energy prices, many firms are relocating production.*\n- **Hinsichtlich des** Preises sind wir flexibel. — *As far as the price is concerned, we're flexible.*\n- Die Kunden bezahlen **mittels einer** App. — *Customers pay using an app.*\n- Die Stadt verzichtet **zugunsten des** Radverkehrs auf Parkplätze. — *The city is giving up parking spaces in favour of cycling.*\n\n**How to build it.** Take a *weil*- or *indem*-clause and turn the verb into a noun (b2-01): *Weil die Mieten **steigen** …* → ***Angesichts der steigenden Mieten** …*; *…, indem man einen Sensor **benutzt*** → *… **mittels eines Sensors***; *…, damit kleine Firmen **profitieren*** → *… **zugunsten kleiner Firmen***.\n\n**Special cases**\n- When a plural noun stands alone, the genitive is invisible, so German switches to the **dative**: ***mittels Lastenrädern*** (not ~~mittels Lastenräder~~). With *zugunsten* you can also use **von**: *zugunsten **von** Familien mit Kindern*.\n- *zugunsten* may also be written *zu Gunsten*; both are correct.\n\n**Four more you'll read.** These aren't all genitive-only, so learn each with its case:\n\n| Präposition | meaning | example |\n|---|---|---|\n| **anhand** + Gen. | on the basis of, using | *Sie erklärt das Modell **anhand** eines Beispiels.* |\n| **dank** + Gen./Dat. | thanks to | ***Dank** der neuen Investition konnte die Firma wachsen.* |\n| **jenseits** + Gen. | beyond, on the other side of | ***Jenseits** der Grenze beginnt ein anderer Markt.* |\n| **entlang** | along | **after** the noun + Akk.: *den Fluss **entlang***; **before** the noun + Dat.: ***entlang** dem Fluss* |\n\n*gemäß, anlässlich, bezüglich* and others follow in c1-08.\n\n**Pitfalls**\n1. In spoken German you will hear *angesichts dem* or *wegen dem* — in writing and in the exam, always use the **genitive**.\n2. Don't forget the **-s/-es** on masculine and neuter nouns: *hinsichtlich des Preis**es***, *mittels eines Server**s***. Weak (n-declension) nouns take **-n** instead: *zugunsten des Kunde**n***.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Hinsichtlich ___ Finanzierung gibt es noch offene Fragen.",
+     "answers": [
+      "der"
+     ],
+     "en": "There are still open questions regarding the financing."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Stadt verzichtet zugunsten ___ Radverkehrs auf neue Parkplätze.",
+     "answers": [
+      "des"
+     ],
+     "en": "The city is giving up new parking spaces in favour of cycling."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mittels ___ neuen App kann man Werkzeuge in der Nachbarschaft leihen.",
+     "answers": [
+      "einer"
+     ],
+     "en": "Using a new app, you can borrow tools in your neighbourhood."
+    },
+    {
+     "type": "gap",
+     "prompt": "Angesichts ___ senkt das Start-up seine Preise. (die wachsende Konkurrenz)",
+     "answers": [
+      "der wachsenden Konkurrenz"
+     ],
+     "en": "In view of the growing competition, the start-up is lowering its prices."
+    },
+    {
+     "type": "gap",
+     "prompt": "Hinsichtlich ___ sind sich die Gründer nicht einig. (die laufenden Kosten)",
+     "answers": [
+      "der laufenden Kosten"
+     ],
+     "en": "The founders disagree about the running costs."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Daten werden mittels ___ übertragen. (ein sicherer Server)",
+     "answers": [
+      "eines sicheren Servers"
+     ],
+     "en": "The data is transferred by means of a secure server."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Regierung senkt die Steuern zugunsten ___. (kleine Unternehmen)",
+     "answers": [
+      "kleiner Unternehmen",
+      "von kleinen Unternehmen"
+     ],
+     "en": "The government is lowering taxes for the benefit of small businesses."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct in written German?",
+     "options": [
+      "Angesichts dem Fachkräftemangel suchen viele Betriebe im Ausland.",
+      "Angesichts des Fachkräftemangels suchen viele Betriebe im Ausland.",
+      "Angesichts den Fachkräftemangel suchen viele Betriebe im Ausland."
+     ],
+     "answer": 1,
+     "explain": "*angesichts* takes the **genitive**: *des* + noun with *-s*. The dative (*dem*) is colloquial and counts as a mistake in writing."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Kundin hat eine Frage ___ der Lieferzeit.",
+     "options": [
+      "mittels",
+      "hinsichtlich",
+      "zugunsten",
+      "angesichts"
+     ],
+     "answer": 1,
+     "explain": "*hinsichtlich* = *regarding, with regard to*: it names the topic of the question."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Verein sammelt Geld ___ obdachloser Menschen.",
+     "options": [
+      "angesichts",
+      "mittels",
+      "zugunsten",
+      "hinsichtlich"
+     ],
+     "answer": 2,
+     "explain": "The homeless people **benefit** from the money: *zugunsten*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Pakete werden ___ ausgeliefert.",
+     "options": [
+      "mittels Lastenräder",
+      "mittels Lastenrädern",
+      "mittels der Lastenrädern"
+     ],
+     "answer": 1,
+     "explain": "A plural noun without article can't show the genitive, so German uses the **dative** (-n): *mittels Lastenrädern*. *mittels der Lastenräder* would also be correct, but *der Lastenrädern* mixes cases."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which ending is missing? *Hinsichtlich des Preis___ sind wir flexibel.*",
+     "options": [
+      "–",
+      "-es",
+      "-en"
+     ],
+     "answer": 1,
+     "explain": "Masculine and neuter nouns take *-s/-es* in the genitive; after *-s* it is *-es*: *des Preises*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Formulieren Sie mit „angesichts“: Weil die Mieten steigen, ziehen viele Familien aufs Land.",
+     "answers": [
+      "Angesichts der steigenden Mieten ziehen viele Familien aufs Land.",
+      "Viele Familien ziehen angesichts der steigenden Mieten aufs Land.",
+      "Angesichts steigender Mieten ziehen viele Familien aufs Land.",
+      "Viele Familien ziehen angesichts steigender Mieten aufs Land."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Formulieren Sie mit „mittels“: Die Firma misst den Verbrauch, indem sie einen Sensor benutzt.",
+     "answers": [
+      "Die Firma misst den Verbrauch mittels eines Sensors.",
+      "Mittels eines Sensors misst die Firma den Verbrauch.",
+      "Die Firma misst mittels eines Sensors den Verbrauch."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "investieren",
+      "der",
+      ".",
+      "viele",
+      "Anleger",
+      "Krise",
+      "Angesichts",
+      "vorsichtiger"
+     ],
+     "answers": [
+      "Angesichts der Krise investieren viele Anleger vorsichtiger.",
+      "Viele Anleger investieren angesichts der Krise vorsichtiger."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "With regard to the price, we are flexible.",
+     "answers": [
+      "Hinsichtlich des Preises sind wir flexibel.",
+      "Wir sind hinsichtlich des Preises flexibel.",
+      "Bezüglich des Preises sind wir flexibel.",
+      "Wir sind bezüglich des Preises flexibel."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ eines Beispiels erklärt die Professorin das Modell.",
+     "answers": [
+      "Anhand",
+      "Mithilfe",
+      "Mittels"
+     ],
+     "en": "The professor explains the model using an example."
+    },
+    {
+     "type": "gap",
+     "prompt": "Dank ___ Investition konnte die Firma wachsen. (die neue Investition)",
+     "answers": [
+      "der neuen"
+     ],
+     "en": "Thanks to the new investment, the company was able to grow."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die neue Radroute führt den Fluss ___.",
+     "answers": [
+      "entlang"
+     ],
+     "en": "The new cycle route runs along the river."
+    },
+    {
+     "type": "choice",
+     "prompt": "Jenseits ___ Grenze beginnt ein anderer Markt.",
+     "options": [
+      "der",
+      "die",
+      "den"
+     ],
+     "answer": 0,
+     "explain": "*jenseits* + Genitiv: *die Grenze → der Grenze*."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ der Einwanderung brauchen viele Städte mehr Sprachkurse.",
+     "answers": [
+      "Angesichts"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ der Gesichtserkennung gibt es noch viele offene Fragen.",
+     "answers": [
+      "Hinsichtlich",
+      "Bezüglich"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'zugunsten': Die Firma verzichtet auf klimaschädliche Produkte, damit die Umwelt davon profitiert.",
+     "answers": [
+      "Die Firma verzichtet zugunsten der Umwelt auf klimaschädliche Produkte."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Angesichts die steigenden Energiepreise verlagern viele Firmen ihre Produktion.",
+     "answers": [
+      "Angesichts der steigenden Energiepreise verlagern viele Firmen ihre Produktion.",
+      "Viele Firmen verlagern angesichts der steigenden Energiepreise ihre Produktion."
+     ],
+     "explain": "*angesichts* takes the **genitive**: plural *die Preise* becomes *der Preise*, with *-en* on the adjective."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ (in view of) der hohen Nachfrage sucht unser Start-up neue Investoren. ___ (with regard to) des Preises sind wir flexibel. Die Kunden bestellen ___ (by means of) einer App. Ein Teil des Gewinns wird ___ (in favour of) kleiner Betriebe in der Region verwendet.",
+     "answers": [
+      "Angesichts | Hinsichtlich | mittels | zugunsten",
+      "Angesichts | Hinsichtlich | mittels | zu Gunsten",
+      "Angesichts | Bezüglich | mittels | zugunsten",
+      "Angesichts | Bezüglich | mittels | zu Gunsten",
+      "Angesichts | Hinsichtlich | mithilfe | zugunsten",
+      "Angesichts | Hinsichtlich | mithilfe | zu Gunsten",
+      "Angesichts | Bezüglich | mithilfe | zugunsten",
+      "Angesichts | Bezüglich | mithilfe | zu Gunsten",
+      "Angesichts | Hinsichtlich | mit Hilfe | zugunsten",
+      "Angesichts | Hinsichtlich | mit Hilfe | zu Gunsten",
+      "Angesichts | Bezüglich | mit Hilfe | zugunsten",
+      "Angesichts | Bezüglich | mit Hilfe | zu Gunsten"
+     ],
+     "en": "In view of the high demand, our start-up is looking for new investors. As far as the price is concerned, we're flexible. Customers order using an app. Part of the profit is used for the benefit of small businesses in the region."
+    },
+    {
+     "type": "free",
+     "prompt": "You're pitching a start-up to investors. Write 2-4 sentences on the situation you're reacting to, how your product works, and who benefits.",
+     "criteria": "Uses at least three of angesichts, hinsichtlich, mittels and zugunsten with the genitive (dative or von only with a bare plural). The verb comes straight after such a phrase in position 1. 2-4 sentences, formal.",
+     "model": "Angesichts des wachsenden Online-Handels bieten wir kleinen Läden eine neue Plattform an. Die Kunden bezahlen mittels einer App. Hinsichtlich der Gebühren sind wir flexibel, und zehn Prozent des Gewinns spenden wir zugunsten lokaler Projekte."
+    }
+   ]
+  },
+  {
+   "id": "adjektive-mit-praepositionen-b2",
+   "title": "Adjektive mit Präpositionen",
+   "explain": "Many German adjectives are tied to a **fixed preposition**, just like verbs (*warten auf*) and nouns (*Interesse an*). The preposition is not logical and rarely matches English — *interested **in*** is *interessiert **an***, *proud **of*** is *stolz **auf***. You simply have to learn adjective + preposition + case as one block.\n\n| Adjektiv | Präp. + Kasus | English |\n|---|---|---|\n| abhängig | von + D | dependent on |\n| begeistert / überzeugt / enttäuscht | von + D | thrilled with / convinced of / disappointed in |\n| interessiert | an + D | interested in |\n| beteiligt | an + D | involved in |\n| skeptisch | gegenüber + D | sceptical of |\n| zufrieden | mit + D | satisfied with |\n| bereit | zu + D | ready for, willing to |\n| angewiesen | auf + A | reliant on |\n| stolz / gespannt / neidisch | auf + A | proud of / eager to see / envious of |\n| zuständig / verantwortlich | für + A | in charge of / responsible for |\n\n**Examples**\n- Die Region ist stark **vom** Tourismus **abhängig**. — *The region is heavily dependent on tourism.*\n- Kleine Läden sind **auf** Stammkunden **angewiesen**. — *Small shops rely on regular customers.*\n- Der Investor ist **an** unserer Idee **interessiert**. — *The investor is interested in our idea.*\n- Wer ist hier **für** den Einkauf **zuständig**? — *Who is in charge of purchasing here?*\n\n**Word order.** In a main clause the adjective usually goes to the **end** and the prepositional phrase sits in the middle: *Ich bin **mit dem Ergebnis** sehr **zufrieden***. Putting it after the adjective (*Ich bin zufrieden mit dem Ergebnis*) is also possible, especially in speech.\n\n**Things, ideas, clauses → da(r)- / wo(r)-**\n- Question: ***Worauf** bist du stolz?* — ***Woran** ist sie interessiert?*\n- Reference: *Ich bin **davon** überzeugt.*\n- Pointing forward to a *dass*-clause or *zu*-infinitive: *Wir sind gespannt **darauf**, wie die Kunden reagieren.* / *Ich bin **dazu** bereit, mehr zu zahlen.* (Here the *da*-word is often optional: *Ich bin überzeugt, dass …*)\n\n**People → preposition + pronoun**\n- ***Von wem** bist du enttäuscht?* — *Von meinem Chef. Ich bin **von ihm** enttäuscht* (not ~~davon~~).\n\n**Pitfalls**\n1. Translating the English preposition: ~~interessiert in~~, ~~stolz von~~, ~~abhängig auf~~. Learn the German pair.\n2. The case: *auf* and *an* are two-way prepositions, but with these adjectives the case is fixed — *angewiesen auf* + **Akk.**, *interessiert an* + **Dat.**\n3. *zuständig für* = it's your job/role; *verantwortlich für* = you are accountable (often for something that went wrong).",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Viele junge Leute sind nicht mehr ___ einem eigenen Auto interessiert.",
+     "answers": [
+      "an"
+     ],
+     "en": "Many young people are no longer interested in having their own car."
+    },
+    {
+     "type": "gap",
+     "prompt": "Kleine Läden sind oft ___ Stammkunden angewiesen.",
+     "answers": [
+      "auf"
+     ],
+     "en": "Small shops often rely on regular customers."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wer ist in eurem Start-up ___ das Marketing zuständig?",
+     "answers": [
+      "für"
+     ],
+     "en": "Who is in charge of marketing in your start-up?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Branche ist stark ___ Exporten abhängig.",
+     "answers": [
+      "von"
+     ],
+     "en": "The sector is heavily dependent on exports."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir sind gespannt ___, wie die Kunden reagieren.",
+     "answers": [
+      "darauf"
+     ],
+     "en": "We're curious to see how the customers react."
+    },
+    {
+     "type": "gap",
+     "prompt": "Bist du wirklich ___ überzeugt, dass sich das lohnt?",
+     "answers": [
+      "davon"
+     ],
+     "en": "Are you really convinced that it's worth it?"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ bist du denn so stolz? — Auf unseren ersten Gewinn!",
+     "answers": [
+      "Worauf"
+     ],
+     "en": "What are you so proud of? — Of our first profit!"
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Gründerin ist sehr ___ ihr Team.",
+     "options": [
+      "stolz von",
+      "stolz auf",
+      "stolz über"
+     ],
+     "answer": 1,
+     "explain": "*stolz auf* + Akk. — not the English *of*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Viele Verbraucher sind ___ Online-Bewertungen skeptisch.",
+     "options": [
+      "gegenüber",
+      "auf",
+      "an"
+     ],
+     "answer": 0,
+     "explain": "*skeptisch gegenüber* + Dat. (*gegenüber* may also come after the noun)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Mein Chef hat mich enttäuscht. Ich bin ___ enttäuscht.",
+     "options": [
+      "davon",
+      "von ihm",
+      "von ihn"
+     ],
+     "answer": 1,
+     "explain": "For **people** use preposition + pronoun; *von* takes the dative: *von ihm*. *davon* is only for things and ideas."
+    },
+    {
+     "type": "choice",
+     "prompt": "Sind Sie ___ einem Kompromiss bereit?",
+     "options": [
+      "für",
+      "zu",
+      "an"
+     ],
+     "answer": 1,
+     "explain": "*bereit zu* + Dat.: *zu einem Kompromiss*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit einem dass-Satz: Wir sind überzeugt. Die Idee hat Erfolg.",
+     "answers": [
+      "Wir sind davon überzeugt, dass die Idee Erfolg hat.",
+      "Wir sind überzeugt, dass die Idee Erfolg hat."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Fragen Sie nach dem Ende des Satzes: Sie ist an nachhaltiger Mode interessiert.",
+     "answers": [
+      "Woran ist sie interessiert?"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "sehr",
+      ".",
+      "bin",
+      "dem",
+      "Ich",
+      "mit",
+      "Ergebnis",
+      "zufrieden"
+     ],
+     "answers": [
+      "Ich bin mit dem Ergebnis sehr zufrieden.",
+      "Ich bin sehr zufrieden mit dem Ergebnis."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The company is responsible for the damage.",
+     "answers": [
+      "Das Unternehmen ist für den Schaden verantwortlich.",
+      "Die Firma ist für den Schaden verantwortlich.",
+      "Das Unternehmen ist verantwortlich für den Schaden.",
+      "Die Firma ist verantwortlich für den Schaden."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Many small firms are dependent on a few customers.",
+     "answers": [
+      "Viele kleine Firmen sind von wenigen Kunden abhängig.",
+      "Viele kleine Unternehmen sind von wenigen Kunden abhängig.",
+      "Viele kleine Firmen sind abhängig von wenigen Kunden.",
+      "Viele kleine Unternehmen sind abhängig von wenigen Kunden.",
+      "Viele kleine Firmen sind von einigen Kunden abhängig.",
+      "Viele kleine Unternehmen sind von einigen Kunden abhängig.",
+      "Viele kleine Firmen sind von ein paar Kunden abhängig.",
+      "Viele kleine Unternehmen sind von ein paar Kunden abhängig."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ist der Verein angewiesen? — Auf Spenden.",
+     "answers": [
+      "Worauf"
+     ],
+     "en": "What does the association depend on? — On donations."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ sind die Mitglieder so begeistert? — Von der neuen App.",
+     "answers": [
+      "Wovon"
+     ],
+     "en": "What are the members so enthusiastic about? — The new app."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie ist stolz ___, dass ihr Start-up gewachsen ist.",
+     "answers": [
+      "darauf"
+     ],
+     "en": "She's proud that her start-up has grown."
+    },
+    {
+     "type": "gap",
+     "prompt": "Viele Bewerber sind unzufrieden ___ dem Angebot, weil es unter ihrer Gehaltsvorstellung liegt.",
+     "answers": [
+      "mit"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Stadt ist stolz ___ ihre weltoffene Kultur und auf Menschen jeder Herkunft.",
+     "answers": [
+      "auf"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Erfolg ist abhängig ___ der Medienkompetenz der Nutzer und ihrer Eigeninitiative.",
+     "answers": [
+      "von"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Der Investor ist sehr interessiert in unserer Geschäftsidee.",
+     "answers": [
+      "Der Investor ist sehr interessiert an unserer Geschäftsidee.",
+      "Der Investor ist an unserer Geschäftsidee sehr interessiert."
+     ],
+     "explain": "It's *interessiert **an** + Dativ*: don't copy English \"interested in\"."
+    },
+    {
+     "type": "gap",
+     "prompt": "Viele kleine Läden sind ___ Stammkunden angewiesen. Die Region ist außerdem stark ___ Tourismus abhängig. Unser Chef ist stolz ___ den neuen Standort, aber ___ den Zahlen ist er noch nicht zufrieden. Wer ist eigentlich ___ den Einkauf zuständig?",
+     "answers": [
+      "auf | vom | auf | mit | für"
+     ],
+     "en": "Many small shops rely on regular customers. The region is also heavily dependent on tourism. Our boss is proud of the new location, but he isn't satisfied with the figures yet. Who is actually in charge of purchasing?"
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-4 sentences as a consumer comparing small local shops with buying online.",
+     "criteria": "Uses at least three adjectives with their fixed preposition from this point (e.g. begeistert von, angewiesen auf, zufrieden mit, abhängig von, skeptisch gegenüber, bereit zu), with the correct case. da(r)- for things, preposition + pronoun for people. 2-4 sentences.",
+     "model": "Ich bin von kleinen Läden begeistert, weil sie auf Stammkunden angewiesen sind und deshalb gut beraten. Mit der Beratung im Internet bin ich selten zufrieden. Außerdem bin ich dazu bereit, für gute Qualität mehr zu zahlen."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Teilen statt besitzen – ein Geschäftsmodell mit Zukunft?",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Ein Auto, das 23 Stunden am Tag ungenutzt herumsteht, eine Bohrmaschine, die im Jahr nur wenige Minuten läuft: Angesichts solcher Zahlen wirkt privater Besitz geradezu verschwenderisch.",
+    "en": "A car that stands around unused 23 hours a day, a drill that runs only a few minutes a year: given such figures, private ownership seems downright wasteful."
+   },
+   {
+    "de": "Genau hier setzt die sogenannte Sharing-Economy an: Statt Dinge zu kaufen, teilen wir sie – mittels Apps und Online-Plattformen, oft mit völlig Fremden.",
+    "en": "This is exactly where the so-called sharing economy comes in: instead of buying things, we share them – by means of apps and online platforms, often with complete strangers."
+   },
+   {
+    "de": "Vor gut fünfzehn Jahren galt das Modell als kleine Revolution.",
+    "en": "A good fifteen years ago the model was seen as a small revolution."
+   },
+   {
+    "de": "Plattformen für Carsharing, Ferienwohnungen oder Werkzeuge schossen wie Pilze aus dem Boden, und zahlreiche Start-ups wollten von dem Trend profitieren.",
+    "en": "Platforms for car sharing, holiday flats or tools sprang up everywhere, and countless start-ups wanted to profit from the trend."
+   },
+   {
+    "de": "Die Versprechen waren groß: weniger Ressourcenverbrauch, niedrigere Kosten für die Verbraucher und mehr Gemeinschaft in der Nachbarschaft.",
+    "en": "The promises were big: less use of resources, lower costs for consumers and more community in the neighbourhood."
+   },
+   {
+    "de": "Doch wie fällt die Bilanz heute aus?",
+    "en": "But what does the balance look like today?"
+   },
+   {
+    "de": "„Die Idee ist nach wie vor richtig, aber man muss genauer hinschauen“, sagt die Wirtschaftswissenschaftlerin Miriam Kessler, die seit Jahren zu neuen Konsummodellen forscht.",
+    "en": "\"The idea is still right, but you have to look more closely,\" says economist Miriam Kessler, who has been researching new consumption models for years."
+   },
+   {
+    "de": "Hinsichtlich der Umweltbilanz seien die Ergebnisse gemischt.",
+    "en": "With regard to the environmental balance, she says, the results are mixed."
+   },
+   {
+    "de": "Carsharing etwa könne private Autos ersetzen, wenn die Fahrzeuge in der Stadt gut verfügbar seien.",
+    "en": "Car sharing, for example, can replace private cars if the vehicles are readily available in the city."
+   },
+   {
+    "de": "Wer allerdings auf Fahrrad oder Bus verzichte und stattdessen ein Leihauto nehme, schade der Umwelt eher.",
+    "en": "But anyone who gives up the bike or the bus and takes a rental car instead is, if anything, harming the environment."
+   },
+   {
+    "de": "Ohne einen gewissen Verzicht und gute Rahmenbedingungen, etwa genügend Stellplätze und faire Preise, bleibt der Effekt gering.",
+    "en": "Without a certain amount of doing without and good framework conditions, such as enough parking spaces and fair prices, the effect remains small."
+   },
+   {
+    "de": "Auch wirtschaftlich ist das Bild widersprüchlich.",
+    "en": "Economically, too, the picture is contradictory."
+   },
+   {
+    "de": "Viele Plattformen sind inzwischen global agierende Konzerne, die mit dem ursprünglichen Gedanken des Teilens nur noch wenig zu tun haben.",
+    "en": "Many platforms are now globally operating corporations that have little to do with the original idea of sharing."
+   },
+   {
+    "de": "Kritiker werfen ihnen vor, zugunsten ihrer Gewinne Regeln zu umgehen – etwa wenn Wohnungen dauerhaft an Touristen vermietet werden und dann auf dem ohnehin knappen Wohnungsmarkt fehlen.",
+    "en": "Critics accuse them of getting around rules for the sake of their profits – for instance when flats are permanently let to tourists and are then missing from the already tight housing market."
+   },
+   {
+    "de": "Fahrer und Kuriere, die für solche Firmen arbeiten, sind häufig selbstständig und damit von einzelnen Aufträgen abhängig.",
+    "en": "Drivers and couriers who work for such firms are often self-employed and therefore dependent on individual jobs."
+   },
+   {
+    "de": "Das ortsunabhängige Arbeiten, mit dem die Firmen werben, bedeutet für viele vor allem ständige Erreichbarkeit.",
+    "en": "The location-independent work that the companies advertise means above all constant availability for many."
+   },
+   {
+    "de": "Gleichzeitig zeigen kleinere Initiativen, dass es auch anders geht.",
+    "en": "At the same time, smaller initiatives show that there is another way."
+   },
+   {
+    "de": "In Leipzig hat Jonas Brandt, 31, mit zwei Freunden eine „Bibliothek der Dinge“ gegründet.",
+    "en": "In Leipzig, Jonas Brandt, 31, founded a \"library of things\" with two friends."
+   },
+   {
+    "de": "Gegen einen kleinen Mitgliedsbeitrag kann man dort Zelte, Beamer oder Nähmaschinen ausleihen.",
+    "en": "For a small membership fee you can borrow tents, projectors or sewing machines there."
+   },
+   {
+    "de": "„Am Anfang waren viele skeptisch gegenüber der Idee“, erzählt Brandt.",
+    "en": "\"At the beginning, many people were sceptical about the idea,\" says Brandt."
+   },
+   {
+    "de": "„Heute haben wir über 800 Mitglieder, und die meisten sind begeistert davon, wie viel Geld und Platz sie sparen.“",
+    "en": "\"Today we have over 800 members, and most of them are thrilled by how much money and space they save.\""
+   },
+   {
+    "de": "Reich werden die Gründer damit allerdings nicht: Der Verein ist auf Spenden und ehrenamtliche Helfer angewiesen.",
+    "en": "The founders won't get rich from it, though: the association relies on donations and volunteers."
+   },
+   {
+    "de": "Ob die Sharing-Economy die Welt nachhaltiger macht, hängt also weniger von der Technik ab als von den Regeln, die wir ihr geben.",
+    "en": "So whether the sharing economy makes the world more sustainable depends less on the technology than on the rules we give it."
+   },
+   {
+    "de": "Kessler plädiert deshalb für klare Gesetze und mehr Unterstützung für lokale Projekte.",
+    "en": "Kessler therefore argues for clear laws and more support for local projects."
+   },
+   {
+    "de": "Und sie erinnert an eine einfache Wahrheit: Das nachhaltigste Produkt ist immer noch das, das gar nicht erst hergestellt werden muss.",
+    "en": "And she points to a simple truth: the most sustainable product is still the one that never has to be made in the first place."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was versprach die Sharing-Economy am Anfang?",
+    "options": [
+     "Höhere Gewinne für große Konzerne",
+     "Weniger Ressourcenverbrauch und niedrigere Kosten",
+     "Mehr private Autos in den Städten"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wann schadet Carsharing laut Miriam Kessler eher der Umwelt?",
+    "options": [
+     "Wenn die Autos in der Stadt gut verfügbar sind",
+     "Wenn Menschen statt Bus oder Fahrrad ein Leihauto nehmen",
+     "Wenn man dafür das eigene Auto verkauft"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was werfen Kritiker großen Plattformen vor?",
+    "options": [
+     "Sie umgehen Regeln, um mehr Gewinn zu machen.",
+     "Sie zahlen ihren Fahrern zu hohe Löhne.",
+     "Sie vermieten keine Wohnungen an Touristen."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Der Leipziger Verein ist auf ___ und ehrenamtliche Helfer angewiesen.",
+    "answers": [
+     "Spenden"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie reagierten die Leute zuerst auf die „Bibliothek der Dinge“?",
+    "options": [
+     "begeistert",
+     "skeptisch",
+     "gleichgültig"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ist die Hauptaussage des Artikels?",
+    "options": [
+     "Die Sharing-Economy ist gescheitert.",
+     "Ob Teilen nachhaltig ist, hängt von den Regeln ab.",
+     "Besitz ist immer besser als Teilen."
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Der Pitch: Überzeugen Sie die Investorin!",
+  "setting_en": "You have founded a small start-up with a sharing or sustainability idea (you choose: e.g. a tool-sharing app, a repair service, a clothes-rental shop). You have five minutes to pitch it to a business angel who might invest.",
+  "role": "Dr. Katrin Wolff, 52, an experienced investor (business angel) in Munich. Uses formal 'Sie'. Direct, critical and a little impatient: she interrupts with sharp follow-up questions about the market, the competition, the numbers and the risks, and pushes back on vague answers. Speaks natural, fluent B2 business German (Nominalstil, Nomen-Verb-Verbindungen, genitive prepositions like hinsichtlich/angesichts), at normal speed, but rephrases if the learner asks.",
+  "goals": [
+   "Describe the problem your idea solves",
+   "Name your target group",
+   "Say what sets you apart from the competition",
+   "Explain how the start-up earns money",
+   "Say how much investment you need",
+   "Answer two critical objections with concrete arguments",
+   "Propose terms for her stake (e.g. … Prozent Beteiligung)",
+   "Suggest a next step (e.g. a second meeting)"
+  ],
+  "opener": "Guten Tag, schön, dass Sie da sind. Sie haben fünf Minuten – überzeugen Sie mich. Worum geht es bei Ihrer Geschäftsidee, und warum sollte ausgerechnet ich in Ihr Unternehmen investieren?",
+  "useful": [
+   "Unsere Idee löst ein ganz konkretes Problem: …",
+   "Unsere Zielgruppe sind vor allem …",
+   "Im Unterschied zur Konkurrenz bieten wir …",
+   "Hinsichtlich der Finanzierung brauchen wir …",
+   "Wir sind davon überzeugt, dass die Nachfrage steigen wird, weil …",
+   "Das ist ein berechtigter Einwand. Allerdings …",
+   "Angesichts der aktuellen Entwicklung rechnen wir damit, dass …",
+   "Wären Sie bereit, über eine Beteiligung von … Prozent zu sprechen?"
+  ],
+  "lines": [
+   {
+    "de": "Unsere Idee löst ein ganz konkretes Problem: Viele Leute kaufen Werkzeug, das sie nur einmal im Jahr brauchen.",
+    "en": "Our idea solves a very specific problem: lots of people buy tools they only need once a year."
+   },
+   {
+    "de": "Unsere Zielgruppe sind vor allem junge Leute in Großstädten.",
+    "en": "Our target group is mainly young people in big cities.",
+    "frame": "Unsere Zielgruppe sind vor allem …"
+   },
+   {
+    "de": "Im Unterschied zur Konkurrenz bieten wir eine Lieferung noch am selben Tag.",
+    "en": "Unlike the competition, we offer same-day delivery.",
+    "frame": "Im Unterschied zur Konkurrenz bieten wir …"
+   },
+   {
+    "de": "Hinsichtlich der Finanzierung brauchen wir Kapital für die ersten zwei Jahre.",
+    "en": "As for funding, we need capital for the first two years.",
+    "frame": "Hinsichtlich der Finanzierung brauchen wir …"
+   },
+   {
+    "de": "Wir sind davon überzeugt, dass die Nachfrage steigen wird, weil immer mehr Menschen teilen statt kaufen wollen.",
+    "en": "We're convinced that demand will grow, because more and more people want to share rather than buy."
+   },
+   {
+    "de": "Das ist ein berechtigter Einwand. Allerdings ist der Markt noch lange nicht gesättigt.",
+    "en": "That's a fair objection. However, the market is far from saturated."
+   },
+   {
+    "de": "Angesichts der aktuellen Entwicklung rechnen wir damit, dass wir in zwei Jahren Gewinn machen.",
+    "en": "Given how things are developing, we expect to be making a profit in two years."
+   },
+   {
+    "de": "Wären Sie bereit, über eine Beteiligung von zehn Prozent zu sprechen?",
+    "en": "Would you be willing to discuss a ten per cent stake?",
+    "frame": "Wären Sie bereit, über eine Beteiligung von … Prozent zu sprechen?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You are writing a post in an online forum on the topic \"Teilen statt besitzen – die Zukunft des Konsums?\". Give your opinion and argue it clearly. Write about 150 words.",
+  "task_de": "Sie schreiben einen Beitrag in einem Online-Forum zum Thema „Teilen statt besitzen – die Zukunft des Konsums?“. Äußern Sie Ihre Meinung und begründen Sie sie. Schreiben Sie circa 150 Wörter.",
+  "points": [
+   "Äußern Sie Ihre Meinung zur Sharing-Economy.",
+   "Nennen Sie Gründe, warum immer mehr Menschen teilen statt kaufen.",
+   "Berichten Sie von eigenen Erfahrungen (z. B. Carsharing, Leihen, Tauschen).",
+   "Nennen Sie mögliche Nachteile oder Risiken."
+  ],
+  "min_words": 150
+ },
+ "real": [
+  {
+   "title": "Werksschließungen bei VW: eine Stadt in Sorge",
+   "source": "DW Video-Thema",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/werksschließungen-bei-vw-eine-stadt-in-sorge/l-78068174",
+   "minutes": 20,
+   "task": "Watch the report on VW plant closures in Zwickau. Do the exercises, especially 'Welche Präposition ist richtig?'. Write 3 sentences about the crisis with angesichts, hinsichtlich and zugunsten."
+  },
+  {
+   "title": "Mehr Rechenzentren für Europa",
+   "source": "DW Top-Thema mit Vokabeln",
+   "kind": "article",
+   "url": "https://learngerman.dw.com/de/mehr-rechenzentren-für-europa/l-79596248",
+   "minutes": 20,
+   "task": "Read and listen to the article on new European data centres and the protests against them. Do the exercises, including 'Wie lauten die Präpositionen?'. Note adjectives with fixed prepositions (abhängig von, verantwortlich für)."
+  }
+ ]
+}

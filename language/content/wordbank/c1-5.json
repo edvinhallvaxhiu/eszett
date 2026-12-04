@@ -1,0 +1,4311 @@
+{
+ "level": "C1",
+ "packs": [
+  {
+   "id": "c1-5-wb-literatur",
+   "title": "Literarische Gattungen",
+   "title_en": "Literary genres",
+   "words": [
+    {
+     "de": "die Lyrik",
+     "en": "poetry as a genre",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Lyrik der Romantik handelt oft von Sehnsucht und Natur.",
+     "ex_en": "The poetry of Romanticism is often about longing and nature.",
+     "use": "produce"
+    },
+    {
+     "de": "die Prosa",
+     "en": "prose",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Thomas Manns Prosa ist für ihre langen, kunstvollen Sätze bekannt.",
+     "ex_en": "Thomas Mann's prose is known for its long, artful sentences.",
+     "use": "produce"
+    },
+    {
+     "de": "das Epos",
+     "en": "epic",
+     "pos": "noun",
+     "plural": "die Epen",
+     "ex": "Das Nibelungenlied gilt als das bekannteste deutsche Epos des Mittelalters.",
+     "ex_en": "The Nibelungenlied is regarded as the best-known German epic poem of the Middle Ages.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ballade",
+     "en": "ballad",
+     "pos": "noun",
+     "plural": "die Balladen",
+     "ex": "In der Schule mussten früher viele Kinder Balladen von Schiller auswendig lernen.",
+     "ex_en": "Many children used to have to learn Schiller's ballads by heart at school.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Vers",
+     "en": "verse",
+     "pos": "noun",
+     "plural": "die Verse",
+     "ex": "Das Drama ist durchgehend in Versen geschrieben.",
+     "ex_en": "The drama is written entirely in lines of verse.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Reim",
+     "en": "rhyme",
+     "pos": "noun",
+     "plural": "die Reime",
+     "ex": "Moderne Gedichte verzichten häufig auf den Reim.",
+     "ex_en": "Modern poems often do without rhyme.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Sonett",
+     "en": "sonnet",
+     "pos": "noun",
+     "plural": "die Sonette",
+     "ex": "Das Sonett besteht aus vierzehn Zeilen und folgt einem strengen Schema.",
+     "ex_en": "The sonnet consists of fourteen lines and follows a strict scheme.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fabel",
+     "en": "fable",
+     "pos": "noun",
+     "plural": "die Fabeln",
+     "ex": "In der Fabel überlistet der Fuchs den eitlen Raben.",
+     "ex_en": "In the fable the fox outwits the vain raven.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sage",
+     "en": "traditional tale linked to a real place or person",
+     "pos": "noun",
+     "plural": "die Sagen",
+     "ex": "Um die Burg am Rhein ranken sich zahlreiche Sagen.",
+     "ex_en": "Numerous traditional tales surround the castle on the Rhine.",
+     "use": "produce"
+    },
+    {
+     "de": "die Legende",
+     "en": "legend",
+     "pos": "noun",
+     "plural": "die Legenden",
+     "ex": "Dass der Dichter arm gestorben sei, ist eine Legende.",
+     "ex_en": "That the poet died poor is a legend.",
+     "use": "produce"
+    },
+    {
+     "de": "der Mythos",
+     "en": "myth",
+     "pos": "noun",
+     "plural": "die Mythen",
+     "ex": "Der Mythos vom Fortschritt hat im 20. Jahrhundert tiefe Risse bekommen.",
+     "ex_en": "The myth of progress developed deep cracks in the 20th century.",
+     "use": "produce"
+    },
+    {
+     "de": "der Klassiker",
+     "en": "classic",
+     "pos": "noun",
+     "plural": "die Klassiker",
+     "ex": "Dieser Roman ist längst ein Klassiker der Nachkriegsliteratur.",
+     "ex_en": "This novel has long been a classic of post-war literature.",
+     "use": "produce"
+    },
+    {
+     "de": "der Schmöker",
+     "en": "thick, entertaining book (informal)",
+     "pos": "noun",
+     "plural": "die Schmöker",
+     "ex": "Im Urlaub liest sie am liebsten dicke Schmöker.",
+     "ex_en": "On holiday she likes best to read thick page-turners.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Wälzer",
+     "en": "huge, heavy tome (informal)",
+     "pos": "noun",
+     "plural": "die Wälzer",
+     "ex": "Der Wälzer hat über tausend Seiten und ist kaum zu tragen.",
+     "ex_en": "The tome has over a thousand pages and can hardly be carried.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Bildungsroman",
+     "en": "bildungsroman, coming-of-age novel",
+     "pos": "noun",
+     "plural": "die Bildungsromane",
+     "ex": "Goethes „Wilhelm Meister“ gilt als Muster des Bildungsromans.",
+     "ex_en": "Goethe's \"Wilhelm Meister\" is regarded as the model of the bildungsroman.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Sachbuch",
+     "en": "non-fiction book",
+     "pos": "noun",
+     "plural": "die Sachbücher",
+     "ex": "Sein Sachbuch über die Geschichte des Geldes wurde überraschend zum Erfolg.",
+     "ex_en": "His non-fiction book on the history of money became a surprise success.",
+     "use": "produce"
+    },
+    {
+     "de": "die Belletristik",
+     "en": "fiction and light literature as a bookshop category",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Romane findet man im Erdgeschoss bei der Belletristik.",
+     "ex_en": "Novels can be found on the ground floor in the fiction section.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Anthologie",
+     "en": "anthology",
+     "pos": "noun",
+     "plural": "die Anthologien",
+     "ex": "Die Anthologie versammelt Erzählungen aus fünf Jahrzehnten.",
+     "ex_en": "The anthology brings together short stories from five decades.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Autobiografie",
+     "en": "autobiography",
+     "pos": "noun",
+     "plural": "die Autobiografien",
+     "ex": "In ihrer Autobiografie schildert die Schauspielerin ihre schwierige Kindheit.",
+     "ex_en": "In her autobiography the actress describes her difficult childhood.",
+     "use": "produce"
+    },
+    {
+     "de": "die Trilogie",
+     "en": "trilogy",
+     "pos": "noun",
+     "plural": "die Trilogien",
+     "ex": "Der letzte Band der Trilogie erscheint im Herbst.",
+     "ex_en": "The last volume of the trilogy comes out in the autumn.",
+     "use": "produce"
+    },
+    {
+     "de": "das Frühwerk",
+     "en": "works from the start of an artist's career",
+     "pos": "noun",
+     "plural": "die Frühwerke",
+     "ex": "Im Frühwerk des Malers ist der spätere Stil noch kaum zu erkennen.",
+     "ex_en": "In the painter's early work the later style can hardly be recognised yet.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Spätwerk",
+     "en": "works from the last years of an artist's career",
+     "pos": "noun",
+     "plural": "die Spätwerke",
+     "ex": "Beethovens Spätwerk stieß bei den Zeitgenossen oft auf Unverständnis.",
+     "ex_en": "Beethoven's late work often met with incomprehension among his contemporaries.",
+     "use": "recognise"
+    },
+    {
+     "de": "dichten",
+     "en": "to write poems",
+     "pos": "verb",
+     "forms": "dichtet, dichtete, hat gedichtet",
+     "ex": "Schon als Schüler begann er zu dichten.",
+     "ex_en": "He began writing poems while still at school.",
+     "use": "recognise"
+    },
+    {
+     "de": "literarisch",
+     "en": "literary",
+     "pos": "adj",
+     "ex": "Das Tagebuch hat kaum literarischen Wert, ist aber ein wichtiges Zeitdokument.",
+     "ex_en": "The diary has little literary value but is an important document of its time.",
+     "use": "produce"
+    },
+    {
+     "de": "lyrisch",
+     "en": "lyrical, poetic",
+     "pos": "adj",
+     "ex": "Die lyrische Sprache des Films steht im Kontrast zu seiner harten Handlung.",
+     "ex_en": "The film's poetic language contrasts with its harsh plot.",
+     "use": "recognise"
+    },
+    {
+     "de": "episch",
+     "en": "epic",
+     "pos": "adj",
+     "ex": "Der Regisseur erzählt die Familiengeschichte in epischer Breite.",
+     "ex_en": "The director tells the family's story at epic length.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Lektüre",
+     "en": "reading matter; the act of reading a text",
+     "pos": "noun",
+     "plural": "die Lektüren",
+     "ex": "Die Lektüre des Romans setzt einige historische Kenntnisse voraus.",
+     "ex_en": "Reading the novel presupposes some historical knowledge.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-erzaehlen",
+   "title": "Erzählen und Bücher machen",
+   "title_en": "Storytelling and publishing",
+   "words": [
+    {
+     "de": "die Neuauflage",
+     "en": "new printing of a book; also a revival or rerun",
+     "pos": "noun",
+     "plural": "die Neuauflagen",
+     "ex": "Die überarbeitete Neuauflage des Handbuchs erscheint im März.",
+     "ex_en": "The revised new edition of the handbook comes out in March.",
+     "use": "produce"
+    },
+    {
+     "de": "der Bücherwurm",
+     "en": "person who loves reading (humorous)",
+     "pos": "noun",
+     "plural": "die Bücherwürmer",
+     "ex": "Schon als Kind war sie ein echter Bücherwurm.",
+     "ex_en": "Even as a child she was a real bookworm.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Ich-Erzähler",
+     "en": "first-person narrating voice",
+     "pos": "noun",
+     "plural": "die Ich-Erzähler",
+     "ex": "Der Ich-Erzähler erfährt erst am Schluss die Wahrheit über seinen Vater.",
+     "ex_en": "The first-person narrator only learns the truth about his father at the end.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Handlungsstrang",
+     "en": "one line of events in a story",
+     "pos": "noun",
+     "plural": "die Handlungsstränge",
+     "ex": "Am Ende laufen die drei Handlungsstränge überraschend zusammen.",
+     "ex_en": "In the end the three plot lines surprisingly converge.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Nebenfigur",
+     "en": "minor character in a story",
+     "pos": "noun",
+     "plural": "die Nebenfiguren",
+     "ex": "Oft sind es gerade die Nebenfiguren, die einen Roman lebendig machen.",
+     "ex_en": "It is often the minor characters that bring a novel to life.",
+     "use": "produce"
+    },
+    {
+     "de": "der Protagonist",
+     "en": "protagonist",
+     "pos": "noun",
+     "plural": "die Protagonisten",
+     "ex": "Der Protagonist verliert im Laufe des Romans alle seine Illusionen.",
+     "ex_en": "The protagonist loses all his illusions over the course of the novel.",
+     "use": "produce"
+    },
+    {
+     "de": "der Antagonist",
+     "en": "antagonist",
+     "pos": "noun",
+     "plural": "die Antagonisten",
+     "ex": "Als Antagonist wirkt der Kommissar sympathischer als der eigentliche Held.",
+     "ex_en": "As the antagonist, the inspector seems more likeable than the actual hero.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Erzählperspektive",
+     "en": "narrative point of view",
+     "pos": "noun",
+     "plural": "die Erzählperspektiven",
+     "ex": "Durch die wechselnde Erzählperspektive erlebt man den Konflikt von beiden Seiten.",
+     "ex_en": "Through the changing point of view one experiences the conflict from both sides.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Spannungsbogen",
+     "en": "arc of suspense across a story",
+     "pos": "noun",
+     "plural": "die Spannungsbögen",
+     "ex": "Der Spannungsbogen bricht in der Mitte des Films leider völlig ein.",
+     "ex_en": "The arc of suspense unfortunately collapses completely in the middle of the film.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Pointe",
+     "en": "punchline; surprising twist at the end",
+     "pos": "noun",
+     "plural": "die Pointen",
+     "ex": "Der Witz war gut, aber er hat die Pointe verdorben.",
+     "ex_en": "The joke was good, but he spoiled the punchline.",
+     "use": "produce"
+    },
+    {
+     "de": "die Rückblende",
+     "en": "flashback in a film or story",
+     "pos": "noun",
+     "plural": "die Rückblenden",
+     "ex": "In Rückblenden erfährt das Publikum, wie die Ehe zerbrach.",
+     "ex_en": "In flashbacks the audience learns how the marriage fell apart.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Leitmotiv",
+     "en": "leitmotif",
+     "pos": "noun",
+     "plural": "die Leitmotive",
+     "ex": "Das Wasser zieht sich als Leitmotiv durch das gesamte Buch.",
+     "ex_en": "Water runs through the whole book as a leitmotif.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Vorwort",
+     "en": "introductory text at the start of a book",
+     "pos": "noun",
+     "plural": "die Vorworte",
+     "ex": "Im Vorwort erklärt die Herausgeberin ihre Auswahl.",
+     "ex_en": "In the preface the editor explains her selection.",
+     "use": "produce"
+    },
+    {
+     "de": "das Nachwort",
+     "en": "closing remarks after the main text of a book",
+     "pos": "noun",
+     "plural": "die Nachworte",
+     "ex": "Das Nachwort ordnet den Text in die Epoche ein.",
+     "ex_en": "The afterword places the text in its period.",
+     "use": "produce"
+    },
+    {
+     "de": "die Lesung",
+     "en": "public event where an author reads from a work",
+     "pos": "noun",
+     "plural": "die Lesungen",
+     "ex": "Zur Lesung der Nobelpreisträgerin kamen über 500 Menschen.",
+     "ex_en": "Over 500 people came to the Nobel laureate's reading.",
+     "use": "produce"
+    },
+    {
+     "de": "der Lektor",
+     "en": "publisher's editor who prepares manuscripts",
+     "pos": "noun",
+     "plural": "die Lektoren",
+     "ex": "Der Lektor schlug vor, das zweite Kapitel stark zu kürzen.",
+     "ex_en": "The editor suggested cutting the second chapter heavily.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Pseudonym",
+     "en": "pseudonym",
+     "pos": "noun",
+     "plural": "die Pseudonyme",
+     "ex": "Unter einem Pseudonym veröffentlichte sie mehrere Kriminalromane.",
+     "ex_en": "She published several crime novels under a pseudonym.",
+     "use": "produce"
+    },
+    {
+     "de": "die Erstausgabe",
+     "en": "first printed edition of a book",
+     "pos": "noun",
+     "plural": "die Erstausgaben",
+     "ex": "Eine Erstausgabe des Romans erzielte bei der Auktion 40.000 Euro.",
+     "ex_en": "A first edition of the novel fetched 40,000 euros at auction.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Buchhandel",
+     "en": "the book trade",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Buchhandel klagt seit Jahren über sinkende Leserzahlen.",
+     "ex_en": "The book trade has been complaining for years about falling reader numbers.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Buchmesse",
+     "en": "trade fair for publishers and books",
+     "pos": "noun",
+     "plural": "die Buchmessen",
+     "ex": "Auf der Frankfurter Buchmesse wird jedes Jahr ein Gastland vorgestellt.",
+     "ex_en": "Every year a guest country is presented at the Frankfurt book fair.",
+     "use": "produce"
+    },
+    {
+     "de": "der Bestseller",
+     "en": "bestseller",
+     "pos": "noun",
+     "plural": "die Bestseller",
+     "ex": "Trotz schwacher Kritiken wurde das Buch zum Bestseller.",
+     "ex_en": "Despite weak reviews the book became a bestseller.",
+     "use": "produce"
+    },
+    {
+     "de": "der Literaturkritiker",
+     "en": "person who reviews books professionally",
+     "pos": "noun",
+     "plural": "die Literaturkritiker",
+     "ex": "Der bekannte Literaturkritiker zerriss den Roman in seiner Sendung.",
+     "ex_en": "The well-known book reviewer tore the novel to pieces on his programme.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Literaturnobelpreis",
+     "en": "the top international prize for writers",
+     "pos": "noun",
+     "plural": "die Literaturnobelpreise",
+     "ex": "Thomas Mann erhielt den Literaturnobelpreis im Jahr 1929.",
+     "ex_en": "Thomas Mann received the Nobel Prize in Literature in 1929.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Weltliteratur",
+     "en": "world literature",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Kafkas Romane gehören längst zur Weltliteratur.",
+     "ex_en": "Kafka's novels have long been part of world literature.",
+     "use": "produce"
+    },
+    {
+     "de": "die Dichtung",
+     "en": "poetic works; imaginative writing",
+     "pos": "noun",
+     "plural": "die Dichtungen",
+     "ex": "Für Goethe waren Wahrheit und Dichtung nicht immer scharf zu trennen.",
+     "ex_en": "For Goethe, truth and poetic invention could not always be sharply separated.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-stilmittel",
+   "title": "Stilmittel und Deutung",
+   "title_en": "Stylistic devices and interpretation",
+   "words": [
+    {
+     "de": "die Metapher",
+     "en": "metaphor",
+     "pos": "noun",
+     "plural": "die Metaphern",
+     "ex": "„Das Meer der Zeit“ ist eine häufig gebrauchte Metapher.",
+     "ex_en": "\"The sea of time\" is a frequently used metaphor.",
+     "use": "produce"
+    },
+    {
+     "de": "die Allegorie",
+     "en": "allegory",
+     "pos": "noun",
+     "plural": "die Allegorien",
+     "ex": "Die Frau mit der Waage ist eine Allegorie der Gerechtigkeit.",
+     "ex_en": "The woman with the scales is an allegory of justice.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Parodie",
+     "en": "parody",
+     "pos": "noun",
+     "plural": "die Parodien",
+     "ex": "Der Film ist eine gelungene Parodie auf das Agentengenre.",
+     "ex_en": "The film is a successful parody of the spy genre.",
+     "use": "produce"
+    },
+    {
+     "de": "die Satire",
+     "en": "satire",
+     "pos": "noun",
+     "plural": "die Satiren",
+     "ex": "Die Satire nimmt die Eitelkeit der Politiker ins Visier.",
+     "ex_en": "The satire takes aim at politicians' vanity.",
+     "use": "produce"
+    },
+    {
+     "de": "satirisch",
+     "en": "satirical",
+     "pos": "adj",
+     "ex": "Das satirische Magazin provoziert regelmäßig mit seinen Titelbildern.",
+     "ex_en": "The satirical magazine regularly provokes with its cover pictures.",
+     "use": "produce"
+    },
+    {
+     "de": "ironisch",
+     "en": "ironic",
+     "pos": "adj",
+     "ex": "Seine Bemerkung war ironisch gemeint, aber niemand lachte.",
+     "ex_en": "His remark was meant ironically, but nobody laughed.",
+     "use": "produce"
+    },
+    {
+     "de": "der Sarkasmus",
+     "en": "sarcasm",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Hinter ihrem Sarkasmus verbarg sich tiefe Enttäuschung.",
+     "ex_en": "Deep disappointment lay behind her sarcasm.",
+     "use": "produce"
+    },
+    {
+     "de": "sarkastisch",
+     "en": "sarcastic",
+     "pos": "adj",
+     "ex": "„Das hast du ja wieder toll gemacht“, sagte sie sarkastisch.",
+     "ex_en": "\"You did a great job there again,\" she said sarcastically.",
+     "use": "produce"
+    },
+    {
+     "de": "zynisch",
+     "en": "cynical",
+     "pos": "adj",
+     "ex": "Nach dreißig Jahren in der Politik war er zynisch geworden.",
+     "ex_en": "After thirty years in politics he had become cynical.",
+     "use": "produce"
+    },
+    {
+     "de": "der Zynismus",
+     "en": "cynicism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Zynismus dieser Äußerung über die Opfer empörte viele.",
+     "ex_en": "The cynicism of this remark about the victims outraged many.",
+     "use": "produce"
+    },
+    {
+     "de": "humorvoll",
+     "en": "humorous",
+     "pos": "adj",
+     "ex": "Der Autor erzählt humorvoll von den Missverständnissen zwischen den Generationen.",
+     "ex_en": "The author tells humorously of the misunderstandings between the generations.",
+     "use": "produce"
+    },
+    {
+     "de": "die Anspielung",
+     "en": "indirect reference to something",
+     "pos": "noun",
+     "plural": "die Anspielungen",
+     "ex": "Der Text steckt voller Anspielungen auf die griechische Mythologie.",
+     "ex_en": "The text is full of allusions to Greek mythology.",
+     "use": "produce"
+    },
+    {
+     "de": "die Symbolik",
+     "en": "symbolism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die religiöse Symbolik des Gemäldes erschließt sich erst auf den zweiten Blick.",
+     "ex_en": "The painting's religious symbolism only reveals itself at second glance.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Sinnbild",
+     "en": "thing that stands for an idea, emblem",
+     "pos": "noun",
+     "plural": "die Sinnbilder",
+     "ex": "Die Berliner Mauer wurde zum Sinnbild der Teilung Europas.",
+     "ex_en": "The Berlin Wall became the emblem of Europe's division.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Stilmittel",
+     "en": "technique a writer uses for effect",
+     "pos": "noun",
+     "plural": "die Stilmittel",
+     "ex": "Wiederholung ist in politischen Reden ein beliebtes Stilmittel.",
+     "ex_en": "Repetition is a popular rhetorical device in political speeches.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Schreibstil",
+     "en": "an author's manner of writing",
+     "pos": "noun",
+     "plural": "die Schreibstile",
+     "ex": "Ihr knapper Schreibstil erinnert an amerikanische Autoren.",
+     "ex_en": "Her terse way of writing is reminiscent of American authors.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Topos",
+     "en": "topos",
+     "pos": "noun",
+     "plural": "die Topoi",
+     "ex": "Die Reise als Weg zu sich selbst ist ein alter Topos der Literatur.",
+     "ex_en": "The journey as a way to oneself is an old topos of literature.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Textstelle",
+     "en": "passage in a text",
+     "pos": "noun",
+     "plural": "die Textstellen",
+     "ex": "Belegen Sie Ihre These bitte mit einer passenden Textstelle.",
+     "ex_en": "Please support your thesis with a suitable passage.",
+     "use": "produce"
+    },
+    {
+     "de": "die Mehrdeutigkeit",
+     "en": "ambiguity, having several possible meanings",
+     "pos": "noun",
+     "plural": "die Mehrdeutigkeiten",
+     "ex": "Gerade die Mehrdeutigkeit macht dieses Gedicht so reizvoll.",
+     "ex_en": "It is precisely the ambiguity that makes this poem so appealing.",
+     "use": "recognise"
+    },
+    {
+     "de": "bildhaft",
+     "en": "vivid, using images to express something",
+     "pos": "adj",
+     "ex": "Sie beschreibt die Landschaft so bildhaft, dass man sie vor sich sieht.",
+     "ex_en": "She describes the landscape so vividly that you can see it before you.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Pathos",
+     "en": "pathos",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Redner kam ohne jedes falsche Pathos aus.",
+     "ex_en": "The speaker managed without any false pathos.",
+     "use": "recognise"
+    },
+    {
+     "de": "pathetisch",
+     "en": "overly solemn and emotional (not \"pitiful\")",
+     "pos": "adj",
+     "ex": "Seine pathetische Rede wirkte auf das junge Publikum eher komisch.",
+     "ex_en": "His overblown, solemn speech seemed rather comic to the young audience.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Rhetorik",
+     "en": "rhetoric",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Mit geschickter Rhetorik lenkte der Minister von der Frage ab.",
+     "ex_en": "With skilful rhetoric the minister steered away from the question.",
+     "use": "produce"
+    },
+    {
+     "de": "rhetorisch",
+     "en": "rhetorical",
+     "pos": "adj",
+     "ex": "Sie verfügt über großes rhetorisches Talent.",
+     "ex_en": "She has great rhetorical talent.",
+     "use": "produce"
+    },
+    {
+     "de": "die rhetorische Frage",
+     "en": "rhetorical question",
+     "pos": "phrase",
+     "plural": "die rhetorischen Fragen",
+     "ex": "„Wer will das schon?“ war natürlich eine rhetorische Frage.",
+     "ex_en": "\"Who wants that anyway?\" was of course a rhetorical question.",
+     "use": "produce"
+    },
+    {
+     "de": "das Wortspiel",
+     "en": "pun, play on words",
+     "pos": "noun",
+     "plural": "die Wortspiele",
+     "ex": "Der Titel der Komödie ist ein Wortspiel, das sich kaum übersetzen lässt.",
+     "ex_en": "The title of the comedy is a pun that can hardly be translated.",
+     "use": "produce"
+    },
+    {
+     "de": "die Stilblüte",
+     "en": "unintentionally funny phrasing",
+     "pos": "noun",
+     "plural": "die Stilblüten",
+     "ex": "Die schönsten Stilblüten aus Schulaufsätzen wurden in einem Band gesammelt.",
+     "ex_en": "The funniest unintentional blunders of phrasing from school essays were collected in a volume.",
+     "use": "recognise"
+    },
+    {
+     "de": "rätselhaft",
+     "en": "mysterious, hard to explain",
+     "pos": "adj",
+     "ex": "Das rätselhafte Lächeln der Mona Lisa fasziniert bis heute.",
+     "ex_en": "The Mona Lisa's enigmatic smile still fascinates people today.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-theater",
+   "title": "Theater und Bühne",
+   "title_en": "Theatre and the stage",
+   "words": [
+    {
+     "de": "die Premiere",
+     "en": "premiere",
+     "pos": "noun",
+     "plural": "die Premieren",
+     "ex": "Bei der Premiere gab es lautstarke Proteste im Publikum.",
+     "ex_en": "At the premiere there were loud protests in the audience.",
+     "use": "produce"
+    },
+    {
+     "de": "die Regie",
+     "en": "direction of a play or film",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Bei diesem Stück führt eine bekannte Schauspielerin zum ersten Mal Regie.",
+     "ex_en": "A well-known actress is directing for the first time on this play.",
+     "use": "produce"
+    },
+    {
+     "de": "das Ensemble",
+     "en": "ensemble (a theatre's permanent company)",
+     "pos": "noun",
+     "plural": "die Ensembles",
+     "ex": "Sie gehört seit zehn Jahren zum Ensemble des Wiener Burgtheaters.",
+     "ex_en": "She has belonged to the ensemble of the Vienna Burgtheater for ten years.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Dramaturg",
+     "en": "dramaturge, theatre's literary adviser",
+     "pos": "noun",
+     "plural": "die Dramaturgen",
+     "ex": "Der Dramaturg kürzte den Text um fast eine Stunde.",
+     "ex_en": "The dramaturge cut the text by almost an hour.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Tragödie",
+     "en": "tragedy",
+     "pos": "noun",
+     "plural": "die Tragödien",
+     "ex": "Die griechische Tragödie endet meist mit dem Untergang des Helden.",
+     "ex_en": "Greek tragedy usually ends with the hero's downfall.",
+     "use": "produce"
+    },
+    {
+     "de": "die Komödie",
+     "en": "comedy",
+     "pos": "noun",
+     "plural": "die Komödien",
+     "ex": "Trotz des ernsten Themas ist das Stück eine echte Komödie.",
+     "ex_en": "Despite the serious subject, the play is a real comedy.",
+     "use": "produce"
+    },
+    {
+     "de": "der Akt",
+     "en": "act",
+     "pos": "noun",
+     "plural": "die Akte",
+     "ex": "Im dritten Akt kommt es zum offenen Streit zwischen den Brüdern.",
+     "ex_en": "In the third act an open quarrel breaks out between the brothers.",
+     "use": "produce"
+    },
+    {
+     "de": "die Szene",
+     "en": "scene; also a public fuss",
+     "pos": "noun",
+     "plural": "die Szenen",
+     "ex": "Die letzte Szene spielt auf einem leeren Marktplatz.",
+     "ex_en": "The last scene takes place in an empty market square.",
+     "use": "produce"
+    },
+    {
+     "de": "der Monolog",
+     "en": "monologue",
+     "pos": "noun",
+     "plural": "die Monologe",
+     "ex": "In einem langen Monolog denkt Hamlet über den Tod nach.",
+     "ex_en": "In a long monologue Hamlet reflects on death.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kulisse",
+     "en": "stage scenery, backdrop",
+     "pos": "noun",
+     "plural": "die Kulissen",
+     "ex": "Hinter den Kulissen des Festivals herrschte ein heftiger Streit.",
+     "ex_en": "Behind the scenes of the festival a fierce dispute was raging.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Requisit",
+     "en": "prop",
+     "pos": "noun",
+     "plural": "die Requisiten",
+     "ex": "Das Messer im letzten Akt ist nur ein Requisit aus Plastik.",
+     "ex_en": "The knife in the last act is only a plastic prop.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Besetzung",
+     "en": "cast, the choice of actors for roles",
+     "pos": "noun",
+     "plural": "die Besetzungen",
+     "ex": "Die Besetzung der Hauptrolle mit einem Laien überraschte die Kritik.",
+     "ex_en": "Casting a non-professional in the leading role surprised the critics.",
+     "use": "produce"
+    },
+    {
+     "de": "die Nebenrolle",
+     "en": "supporting part in a play or film",
+     "pos": "noun",
+     "plural": "die Nebenrollen",
+     "ex": "Für diese kleine Nebenrolle bekam er einen Oscar.",
+     "ex_en": "He got an Oscar for this small supporting part.",
+     "use": "produce"
+    },
+    {
+     "de": "der Darsteller",
+     "en": "actor seen as playing a specific part",
+     "pos": "noun",
+     "plural": "die Darsteller",
+     "ex": "Der Darsteller des Königs überzeugte vor allem in den stillen Momenten.",
+     "ex_en": "The performer playing the king was particularly convincing in the quiet moments.",
+     "use": "produce"
+    },
+    {
+     "de": "verkörpern",
+     "en": "to embody; to play a role",
+     "pos": "verb",
+     "forms": "verkörpert, verkörperte, hat verkörpert",
+     "ex": "Keine verkörpert die Rolle der Medea so eindringlich wie sie.",
+     "ex_en": "Nobody embodies the role of Medea as powerfully as she does.",
+     "use": "produce"
+    },
+    {
+     "de": "schauspielerisch",
+     "en": "relating to acting ability",
+     "pos": "adj",
+     "ex": "Der Film ist vor allem eine schauspielerische Glanzleistung.",
+     "ex_en": "The film is above all a brilliant achievement in acting.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Probe",
+     "en": "rehearsal; also a sample or test",
+     "pos": "noun",
+     "plural": "die Proben",
+     "ex": "Die Proben zu dem neuen Stück dauern schon seit acht Wochen.",
+     "ex_en": "Rehearsals for the new play have already been going on for eight weeks.",
+     "use": "produce"
+    },
+    {
+     "de": "proben",
+     "en": "to rehearse",
+     "pos": "verb",
+     "forms": "probt, probte, hat geprobt",
+     "ex": "Das Orchester probt zweimal pro Woche im Stadtsaal.",
+     "ex_en": "The orchestra rehearses twice a week in the town hall.",
+     "use": "produce"
+    },
+    {
+     "de": "der Intendant",
+     "en": "artistic and general director of a theatre or broadcaster",
+     "pos": "noun",
+     "plural": "die Intendanten",
+     "ex": "Der neue Intendant will mehr junge Menschen ins Theater locken.",
+     "ex_en": "The theatre's new director wants to attract more young people.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Spielzeit",
+     "en": "theatre's season; also the run of a film",
+     "pos": "noun",
+     "plural": "die Spielzeiten",
+     "ex": "Das Theater eröffnet die neue Spielzeit mit einem Stück von Brecht.",
+     "ex_en": "The theatre opens the new season with a play by Brecht.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Beifall",
+     "en": "applause; also approval",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Nach der Vorstellung gab es minutenlangen Beifall.",
+     "ex_en": "After the performance there were minutes of applause.",
+     "use": "produce"
+    },
+    {
+     "de": "die Zugabe",
+     "en": "extra piece at the end at the audience's demand, encore",
+     "pos": "noun",
+     "plural": "die Zugaben",
+     "ex": "Nach drei Zugaben ließ das Publikum den Pianisten endlich gehen.",
+     "ex_en": "After three encores the audience finally let the pianist go.",
+     "use": "produce"
+    },
+    {
+     "de": "der Zuschauerraum",
+     "en": "the part of a theatre where the audience sits",
+     "pos": "noun",
+     "plural": "die Zuschauerräume",
+     "ex": "Als das Licht im Zuschauerraum erlosch, wurde es still.",
+     "ex_en": "When the lights in the auditorium went out, it fell silent.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Festspiele (Pl.)",
+     "en": "annual prestigious arts festival",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Die Salzburger Festspiele ziehen jeden Sommer Gäste aus aller Welt an.",
+     "ex_en": "The Salzburg Festival attracts guests from all over the world every summer.",
+     "use": "produce"
+    },
+    {
+     "de": "das Kabarett",
+     "en": "cabaret (political stage satire)",
+     "pos": "noun",
+     "plural": "die Kabaretts",
+     "ex": "Im Kabarett werden Politiker seit jeher verspottet.",
+     "ex_en": "Politicians have always been mocked in cabaret.",
+     "use": "produce"
+    },
+    {
+     "de": "der Kabarettist",
+     "en": "cabaret artist",
+     "pos": "noun",
+     "plural": "die Kabarettisten",
+     "ex": "Der Kabarettist nahm in seinem Programm vor allem die Regierung aufs Korn.",
+     "ex_en": "The cabaret artist targeted above all the government in his show.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-film-musik",
+   "title": "Film und Musik",
+   "title_en": "Film and music",
+   "words": [
+    {
+     "de": "der Drehbuchautor",
+     "en": "screenwriter",
+     "pos": "noun",
+     "plural": "die Drehbuchautoren",
+     "ex": "Der Drehbuchautor änderte das Ende der Romanvorlage.",
+     "ex_en": "The screenwriter changed the ending of the novel the film was based on.",
+     "use": "produce"
+    },
+    {
+     "de": "der Vorspann",
+     "en": "opening credits of a film",
+     "pos": "noun",
+     "plural": "die Vorspanne",
+     "ex": "Der Vorspann des Films ist schon ein kleines Kunstwerk.",
+     "ex_en": "The film's opening credits are already a little work of art.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Abspann",
+     "en": "closing credits of a film",
+     "pos": "noun",
+     "plural": "die Abspanne",
+     "ex": "Viele Zuschauer verlassen das Kino schon während des Abspanns.",
+     "ex_en": "Many viewers leave the cinema during the closing credits.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Synchronisation",
+     "en": "dubbing of a film into another language",
+     "pos": "noun",
+     "plural": "die Synchronisationen",
+     "ex": "Die Synchronisation ausländischer Filme hat in Deutschland eine lange Tradition.",
+     "ex_en": "The dubbing of foreign films has a long tradition in Germany.",
+     "use": "recognise"
+    },
+    {
+     "de": "synchronisieren",
+     "en": "to dub (a film)",
+     "pos": "verb",
+     "forms": "synchronisiert, synchronisierte, hat synchronisiert",
+     "ex": "Hollywoodstars werden oft jahrelang von denselben Sprechern synchronisiert.",
+     "ex_en": "Hollywood stars are often dubbed by the same voice actors for years.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Filmmusik",
+     "en": "film music, soundtrack",
+     "pos": "noun",
+     "plural": "die Filmmusiken",
+     "ex": "Die Filmmusik verstärkt die bedrückende Stimmung erheblich.",
+     "ex_en": "The film music considerably heightens the oppressive mood.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kameraführung",
+     "en": "camera work",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die unruhige Kameraführung vermittelt ein Gefühl von Gefahr.",
+     "ex_en": "The restless camerawork conveys a feeling of danger.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Schnitt",
+     "en": "film editing; also a cut",
+     "pos": "noun",
+     "plural": "die Schnitte",
+     "ex": "Durch den schnellen Schnitt wirken die Kampfszenen besonders brutal.",
+     "ex_en": "The fast editing makes the fight scenes seem especially brutal.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Dreharbeiten (Pl.)",
+     "en": "the shooting of a film",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Die Dreharbeiten fanden größtenteils in Prag statt.",
+     "ex_en": "The filming mostly took place in Prague.",
+     "use": "produce"
+    },
+    {
+     "de": "der Kassenschlager",
+     "en": "film or product earning huge sums, big hit",
+     "pos": "noun",
+     "plural": "die Kassenschlager",
+     "ex": "Der preiswert produzierte Film entwickelte sich zum Kassenschlager.",
+     "ex_en": "The cheaply produced film turned into a box-office hit.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Dokumentarfilm",
+     "en": "documentary",
+     "pos": "noun",
+     "plural": "die Dokumentarfilme",
+     "ex": "Der Dokumentarfilm begleitet drei Flüchtlingsfamilien ein Jahr lang.",
+     "ex_en": "The documentary follows three refugee families for a year.",
+     "use": "produce"
+    },
+    {
+     "de": "die Sinfonie",
+     "en": "symphony",
+     "pos": "noun",
+     "plural": "die Sinfonien",
+     "ex": "Mahlers Sinfonien stellen hohe Anforderungen an das Orchester.",
+     "ex_en": "Mahler's symphonies make high demands on the orchestra.",
+     "use": "produce"
+    },
+    {
+     "de": "der Dirigent",
+     "en": "person who leads an orchestra",
+     "pos": "noun",
+     "plural": "die Dirigenten",
+     "ex": "Der Dirigent verlangte von den Musikern absolute Präzision.",
+     "ex_en": "The conductor demanded absolute precision from the musicians.",
+     "use": "produce"
+    },
+    {
+     "de": "dirigieren",
+     "en": "to conduct (an orchestra)",
+     "pos": "verb",
+     "forms": "dirigiert, dirigierte, hat dirigiert",
+     "ex": "An diesem Abend dirigierte sie zum ersten Mal die Wiener Philharmoniker.",
+     "ex_en": "That evening she conducted the Vienna Philharmonic for the first time.",
+     "use": "produce"
+    },
+    {
+     "de": "der Komponist",
+     "en": "composer",
+     "pos": "noun",
+     "plural": "die Komponisten",
+     "ex": "Viele Komponisten des 19. Jahrhunderts ließen sich von Volksliedern anregen.",
+     "ex_en": "Many 19th-century composers drew inspiration from folk songs.",
+     "use": "produce"
+    },
+    {
+     "de": "komponieren",
+     "en": "to compose",
+     "pos": "verb",
+     "forms": "komponiert, komponierte, hat komponiert",
+     "ex": "Schubert komponierte in seinem kurzen Leben über 600 Lieder.",
+     "ex_en": "Schubert composed over 600 songs in his short life.",
+     "use": "produce"
+    },
+    {
+     "de": "die Komposition",
+     "en": "composition; also the arrangement of a picture",
+     "pos": "noun",
+     "plural": "die Kompositionen",
+     "ex": "Die Komposition des Bildes lenkt den Blick auf die Mutter.",
+     "ex_en": "The composition of the picture directs the eye to the mother.",
+     "use": "produce"
+    },
+    {
+     "de": "die Melodie",
+     "en": "melody, tune",
+     "pos": "noun",
+     "plural": "die Melodien",
+     "ex": "Die schlichte Melodie geht einem tagelang nicht aus dem Kopf.",
+     "ex_en": "The simple tune stays in your head for days.",
+     "use": "produce"
+    },
+    {
+     "de": "der Rhythmus",
+     "en": "rhythm",
+     "pos": "noun",
+     "plural": "die Rhythmen",
+     "ex": "Der Rhythmus der Trommeln versetzte die Tänzer in Trance.",
+     "ex_en": "The rhythm of the drums put the dancers into a trance.",
+     "use": "produce"
+    },
+    {
+     "de": "die Harmonie",
+     "en": "harmony",
+     "pos": "noun",
+     "plural": "die Harmonien",
+     "ex": "Die Harmonien dieses Stücks klangen für die Zeitgenossen unerhört.",
+     "ex_en": "This piece's harmonies sounded outrageous to contemporaries.",
+     "use": "produce"
+    },
+    {
+     "de": "der Takt",
+     "en": "musical bar or beat; also tact",
+     "pos": "noun",
+     "plural": "die Takte",
+     "ex": "Der Pianist kam im dritten Takt aus dem Konzept.",
+     "ex_en": "The pianist lost his way in the third bar.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Tonart",
+     "en": "musical key; also tone of voice",
+     "pos": "noun",
+     "plural": "die Tonarten",
+     "ex": "Die Sinfonie steht in der Tonart d-Moll.",
+     "ex_en": "The symphony is in the key of D minor.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Solist",
+     "en": "soloist",
+     "pos": "noun",
+     "plural": "die Solisten",
+     "ex": "Als Solist trat ein erst sechzehnjähriger Geiger auf.",
+     "ex_en": "A violinist of only sixteen appeared as the featured soloist.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kammermusik",
+     "en": "chamber music",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Brahms schrieb einige der schönsten Werke der Kammermusik.",
+     "ex_en": "Brahms wrote some of the most beautiful works of chamber music.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Tournee",
+     "en": "tour",
+     "pos": "noun",
+     "plural": "die Tourneen",
+     "ex": "Die Band geht im Frühjahr auf große Europa-Tournee.",
+     "ex_en": "The band is going on a major European tour in the spring.",
+     "use": "produce"
+    },
+    {
+     "de": "virtuos",
+     "en": "virtuoso",
+     "pos": "adj",
+     "ex": "Sie spielte das schwierige Konzert geradezu virtuos.",
+     "ex_en": "She played the difficult concerto with real virtuosity.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Virtuose",
+     "en": "virtuoso",
+     "pos": "noun",
+     "plural": "die Virtuosen",
+     "ex": "Paganini galt als der größte Virtuose seiner Zeit.",
+     "ex_en": "Paganini was regarded as the greatest virtuoso of his day.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-bildende-kunst",
+   "title": "Bildende Kunst",
+   "title_en": "The visual arts",
+   "words": [
+    {
+     "de": "die Bildhauerei",
+     "en": "the art of carving figures",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Rodin hat die moderne Bildhauerei entscheidend geprägt.",
+     "ex_en": "Rodin decisively shaped modern sculpture.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Bildhauer",
+     "en": "artist who carves figures",
+     "pos": "noun",
+     "plural": "die Bildhauer",
+     "ex": "Der Bildhauer arbeitete jahrelang an dem Marmorblock.",
+     "ex_en": "The sculptor worked for years on the block of marble.",
+     "use": "produce"
+    },
+    {
+     "de": "das Ölgemälde",
+     "en": "oil painting",
+     "pos": "noun",
+     "plural": "die Ölgemälde",
+     "ex": "Das Ölgemälde zeigt eine Winterlandschaft bei Sonnenuntergang.",
+     "ex_en": "The oil painting shows a winter landscape at sunset.",
+     "use": "produce"
+    },
+    {
+     "de": "das Aquarell",
+     "en": "watercolour",
+     "pos": "noun",
+     "plural": "die Aquarelle",
+     "ex": "Auf seinen Italienreisen malte Dürer zahlreiche Aquarelle.",
+     "ex_en": "On his journeys to Italy Dürer painted numerous watercolours.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Radierung",
+     "en": "picture printed from an acid-etched plate",
+     "pos": "noun",
+     "plural": "die Radierungen",
+     "ex": "Rembrandts Radierungen sind heute sehr begehrt.",
+     "ex_en": "Rembrandt's etchings are highly sought after today.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Holzschnitt",
+     "en": "print made from a carved block",
+     "pos": "noun",
+     "plural": "die Holzschnitte",
+     "ex": "Die Expressionisten entdeckten den Holzschnitt wieder für sich.",
+     "ex_en": "The Expressionists rediscovered the woodcut for themselves.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Porträt",
+     "en": "portrait",
+     "pos": "noun",
+     "plural": "die Porträts",
+     "ex": "Das Porträt des Kaisers hängt im Treppenhaus des Schlosses.",
+     "ex_en": "The portrait of the emperor hangs in the castle's stairwell.",
+     "use": "produce"
+    },
+    {
+     "de": "das Selbstporträt",
+     "en": "self-portrait",
+     "pos": "noun",
+     "plural": "die Selbstporträts",
+     "ex": "In ihren Selbstporträts verarbeitete Frida Kahlo ihren Schmerz.",
+     "ex_en": "In her self-portraits Frida Kahlo processed her pain.",
+     "use": "produce"
+    },
+    {
+     "de": "das Stillleben",
+     "en": "painting of objects such as fruit and flowers",
+     "pos": "noun",
+     "plural": "die Stillleben",
+     "ex": "Das Stillleben zeigt Früchte, eine Kerze und einen Schädel.",
+     "ex_en": "The still-life painting shows fruit, a candle and a skull.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Fresko",
+     "en": "fresco",
+     "pos": "noun",
+     "plural": "die Fresken",
+     "ex": "Die Fresken in der Klosterkirche wurden erst 1950 wiederentdeckt.",
+     "ex_en": "The frescoes in the monastery church were only rediscovered in 1950.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Leinwand",
+     "en": "canvas; also a cinema screen",
+     "pos": "noun",
+     "plural": "die Leinwände",
+     "ex": "Der Maler trägt die Farbe in dicken Schichten auf die Leinwand auf.",
+     "ex_en": "The painter applies the paint to the canvas in thick layers.",
+     "use": "produce"
+    },
+    {
+     "de": "die Staffelei",
+     "en": "stand that holds a picture during painting",
+     "pos": "noun",
+     "plural": "die Staffeleien",
+     "ex": "Mitten im Atelier stand eine Staffelei mit einem unvollendeten Bild.",
+     "ex_en": "In the middle of the studio stood an easel with an unfinished picture.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Pinsel",
+     "en": "tool for applying paint, brush",
+     "pos": "noun",
+     "plural": "die Pinsel",
+     "ex": "Für feine Linien benutzte er einen besonders dünnen Pinsel.",
+     "ex_en": "For fine lines he used a particularly thin brush.",
+     "use": "produce"
+    },
+    {
+     "de": "die Farbgebung",
+     "en": "choice and use of colours in a work",
+     "pos": "noun",
+     "plural": "die Farbgebungen",
+     "ex": "Die kühle Farbgebung verstärkt die Einsamkeit der Figuren.",
+     "ex_en": "The cool colouring heightens the figures' loneliness.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Perspektive",
+     "en": "perspective",
+     "pos": "noun",
+     "plural": "die Perspektiven",
+     "ex": "Erst in der Renaissance wurde die Perspektive mathematisch berechnet.",
+     "ex_en": "Only in the Renaissance was perspective calculated mathematically.",
+     "use": "produce"
+    },
+    {
+     "de": "das Meisterwerk",
+     "en": "masterpiece",
+     "pos": "noun",
+     "plural": "die Meisterwerke",
+     "ex": "Die Kritik feierte das Bild als Meisterwerk der Moderne.",
+     "ex_en": "The critics hailed the picture as a masterpiece of modernism.",
+     "use": "produce"
+    },
+    {
+     "de": "der Galerist",
+     "en": "gallery owner",
+     "pos": "noun",
+     "plural": "die Galeristen",
+     "ex": "Der Galerist entdeckte die junge Künstlerin auf einer Studentenausstellung.",
+     "ex_en": "The gallery owner discovered the young artist at a student exhibition.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Kurator",
+     "en": "curator",
+     "pos": "noun",
+     "plural": "die Kuratoren",
+     "ex": "Der Kurator hat die Werke bewusst nicht chronologisch angeordnet.",
+     "ex_en": "The curator deliberately did not arrange the works chronologically.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sammlung",
+     "en": "collection",
+     "pos": "noun",
+     "plural": "die Sammlungen",
+     "ex": "Die Sammlung des Museums umfasst mehr als 20.000 Zeichnungen.",
+     "ex_en": "The museum's collection comprises more than 20,000 drawings.",
+     "use": "produce"
+    },
+    {
+     "de": "die Auktion",
+     "en": "auction",
+     "pos": "noun",
+     "plural": "die Auktionen",
+     "ex": "Das Gemälde wurde bei einer Auktion in London für zehn Millionen Pfund verkauft.",
+     "ex_en": "The painting was sold at an auction in London for ten million pounds.",
+     "use": "produce"
+    },
+    {
+     "de": "versteigern",
+     "en": "to sell to the highest bidder",
+     "pos": "verb",
+     "forms": "versteigert, versteigerte, hat versteigert",
+     "ex": "Der Nachlass des Schriftstellers wird im Mai versteigert.",
+     "ex_en": "The writer's estate will be auctioned in May.",
+     "use": "produce"
+    },
+    {
+     "de": "die Avantgarde",
+     "en": "avant-garde",
+     "pos": "noun",
+     "plural": "die Avantgarden",
+     "ex": "Die Berliner Avantgarde der 1920er Jahre brach mit allen Traditionen.",
+     "ex_en": "Berlin's avant-garde of the 1920s broke with all traditions.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Expressionismus",
+     "en": "Expressionism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Expressionismus wollte nicht die Welt abbilden, sondern innere Zustände.",
+     "ex_en": "Expressionism wanted to depict not the world, but inner states.",
+     "use": "recognise"
+    },
+    {
+     "de": "gegenständlich",
+     "en": "figurative, depicting recognisable objects",
+     "pos": "adj",
+     "ex": "Nach Jahren der Abstraktion kehrte der Maler zur gegenständlichen Kunst zurück.",
+     "ex_en": "After years of abstraction the painter returned to figurative art.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Installation",
+     "en": "installation",
+     "pos": "noun",
+     "plural": "die Installationen",
+     "ex": "Die Installation aus tausend Glühbirnen füllt den ganzen Saal.",
+     "ex_en": "The installation made of a thousand light bulbs fills the entire hall.",
+     "use": "produce"
+    },
+    {
+     "de": "die Ästhetik",
+     "en": "aesthetics",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die kühle Ästhetik des Films erinnert an Werbefotografie.",
+     "ex_en": "The film's cool aesthetic is reminiscent of advertising photography.",
+     "use": "produce"
+    },
+    {
+     "de": "ästhetisch",
+     "en": "aesthetic",
+     "pos": "adj",
+     "ex": "Die Ausstellung ist nicht nur ästhetisch, sondern auch politisch anspruchsvoll.",
+     "ex_en": "The exhibition is demanding not only aesthetically but also politically.",
+     "use": "produce"
+    },
+    {
+     "de": "geschmacklos",
+     "en": "in bad taste, tasteless",
+     "pos": "adj",
+     "ex": "Viele empfanden den Scherz über die Opfer als geschmacklos.",
+     "ex_en": "Many found the joke about the victims to be in poor taste.",
+     "use": "produce"
+    },
+    {
+     "de": "die Stilrichtung",
+     "en": "style or movement in art or music",
+     "pos": "noun",
+     "plural": "die Stilrichtungen",
+     "ex": "Der Architekt verband mehrere Stilrichtungen in einem Gebäude.",
+     "ex_en": "The architect combined several styles in one building.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Restaurierung",
+     "en": "restoration",
+     "pos": "noun",
+     "plural": "die Restaurierungen",
+     "ex": "Die Restaurierung des Altars dauerte zwölf Jahre.",
+     "ex_en": "The restoration of the altar took twelve years.",
+     "use": "produce"
+    },
+    {
+     "de": "restaurieren",
+     "en": "to restore",
+     "pos": "verb",
+     "forms": "restauriert, restaurierte, hat restauriert",
+     "ex": "Das Fresko wurde von Fachleuten sorgfältig restauriert.",
+     "ex_en": "The fresco was carefully restored by experts.",
+     "use": "produce"
+    },
+    {
+     "de": "das Atelier",
+     "en": "artist's workroom, studio",
+     "pos": "noun",
+     "plural": "die Ateliers",
+     "ex": "Der Künstler arbeitete in einem kalten Atelier unter dem Dach.",
+     "ex_en": "The artist worked in a cold studio under the roof.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-epochen",
+   "title": "Epochen und Kulturgeschichte",
+   "title_en": "Periods and cultural history",
+   "words": [
+    {
+     "de": "abendländisch",
+     "en": "of Western, Christian-influenced culture (elevated)",
+     "pos": "adj",
+     "ex": "Die Musik des Mittelalters gehört zu den Wurzeln der abendländischen Kultur.",
+     "ex_en": "The music of the Middle Ages is among the roots of Western culture.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Baukunst",
+     "en": "architecture as an art (elevated)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Dom gilt als Höhepunkt der romanischen Baukunst.",
+     "ex_en": "The cathedral is regarded as a high point of Romanesque architecture.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Humanist",
+     "en": "humanist",
+     "pos": "noun",
+     "plural": "die Humanisten",
+     "ex": "Der Humanist Erasmus von Rotterdam schrieb seine Werke auf Latein.",
+     "ex_en": "The humanist Erasmus of Rotterdam wrote his works in Latin.",
+     "use": "recognise"
+    },
+    {
+     "de": "antik",
+     "en": "ancient; also antique",
+     "pos": "adj",
+     "ex": "Die Tempel wurden nach antikem Vorbild errichtet.",
+     "ex_en": "The temples were built on the ancient model.",
+     "use": "produce"
+    },
+    {
+     "de": "das Abendland",
+     "en": "the Occident, Western Christian culture (elevated)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Christentum hat das Abendland über Jahrhunderte geformt.",
+     "ex_en": "Christianity shaped the West for centuries.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Geisteswissenschaften (Pl.)",
+     "en": "the humanities",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Absolventen der Geisteswissenschaften finden oft nur schwer eine feste Stelle.",
+     "ex_en": "Humanities graduates often find it difficult to get a permanent job.",
+     "use": "produce"
+    },
+    {
+     "de": "die Geistesgeschichte",
+     "en": "history of ideas",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Aufklärung gilt als Wendepunkt der europäischen Geistesgeschichte.",
+     "ex_en": "The Enlightenment is regarded as a turning point in the European history of ideas.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kulturgeschichte",
+     "en": "cultural history",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Buch erzählt die Kulturgeschichte des Kaffees von Arabien bis Wien.",
+     "ex_en": "The book tells the cultural history of coffee from Arabia to Vienna.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kunstgeschichte",
+     "en": "art history",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Sie hat in Heidelberg Kunstgeschichte studiert.",
+     "ex_en": "She studied history of art in Heidelberg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Zivilisation",
+     "en": "civilisation",
+     "pos": "noun",
+     "plural": "die Zivilisationen",
+     "ex": "Die Zivilisation der Maya brach aus bis heute ungeklärten Gründen zusammen.",
+     "ex_en": "The Maya civilisation collapsed for reasons that remain unexplained to this day.",
+     "use": "produce"
+    },
+    {
+     "de": "der Gelehrte",
+     "en": "learned scholar (declined like an adjective)",
+     "pos": "noun",
+     "plural": "die Gelehrten",
+     "ex": "Der Gelehrte beherrschte neben Latein auch Griechisch und Hebräisch.",
+     "ex_en": "Besides Latin, the scholar also had a command of Greek and Hebrew.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Romantik",
+     "en": "Romanticism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "In der Romantik wurde die Sehnsucht zum zentralen Thema der Dichtung.",
+     "ex_en": "In Romanticism longing became the central subject of poetry.",
+     "use": "produce"
+    },
+    {
+     "de": "der Barock",
+     "en": "the Baroque",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die prunkvollen Kirchen in Süddeutschland stammen aus dem Barock.",
+     "ex_en": "The opulent churches in southern Germany date from the Baroque.",
+     "use": "produce"
+    },
+    {
+     "de": "die Gotik",
+     "en": "the Gothic period",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Kölner Dom ist ein Hauptwerk der Gotik.",
+     "ex_en": "Cologne Cathedral is a major work of the Gothic.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Moderne",
+     "en": "modernism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Mit der Moderne lösten sich die Künstler von festen Regeln.",
+     "ex_en": "With modernism artists broke free from fixed rules.",
+     "use": "produce"
+    },
+    {
+     "de": "die Postmoderne",
+     "en": "postmodernism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Postmoderne misstraut allen großen Erzählungen.",
+     "ex_en": "Postmodernism mistrusts all grand narratives.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Jugendstil",
+     "en": "Art Nouveau",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Haus mit den Blumenornamenten ist ein schönes Beispiel für den Jugendstil.",
+     "ex_en": "The house with the floral ornaments is a fine example of Art Nouveau.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Bauwerk",
+     "en": "large or significant building or structure",
+     "pos": "noun",
+     "plural": "die Bauwerke",
+     "ex": "Die Brücke zählt zu den kühnsten Bauwerken ihrer Zeit.",
+     "ex_en": "The bridge is among the boldest structures of its time.",
+     "use": "produce"
+    },
+    {
+     "de": "der Denkmalschutz",
+     "en": "legal protection of historic buildings",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Gebäude steht unter Denkmalschutz und darf nicht abgerissen werden.",
+     "ex_en": "The building is listed as protected and may not be demolished.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kathedrale",
+     "en": "cathedral",
+     "pos": "noun",
+     "plural": "die Kathedralen",
+     "ex": "Die Kathedrale von Chartres beeindruckt durch ihre bunten Glasfenster.",
+     "ex_en": "Chartres Cathedral impresses with its coloured glass windows.",
+     "use": "produce"
+    },
+    {
+     "de": "die Fassade",
+     "en": "façade",
+     "pos": "noun",
+     "plural": "die Fassaden",
+     "ex": "Hinter der freundlichen Fassade verbarg sich großer Ehrgeiz.",
+     "ex_en": "Great ambition lay hidden behind the friendly façade.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kuppel",
+     "en": "dome",
+     "pos": "noun",
+     "plural": "die Kuppeln",
+     "ex": "Die gläserne Kuppel des Reichstags ist ein beliebtes Ziel für Touristen.",
+     "ex_en": "The glass dome of the Reichstag is a popular destination for tourists.",
+     "use": "recognise"
+    },
+    {
+     "de": "zeitgenössisch",
+     "en": "contemporary, of the present or of the same period",
+     "pos": "adj",
+     "ex": "Das Museum zeigt ausschließlich zeitgenössische Kunst.",
+     "ex_en": "The museum shows contemporary art exclusively.",
+     "use": "produce"
+    },
+    {
+     "de": "der Zeitgenosse",
+     "en": "person living at the same time as another",
+     "pos": "noun",
+     "plural": "die Zeitgenossen",
+     "ex": "Goethe und Beethoven waren Zeitgenossen und trafen sich sogar persönlich.",
+     "ex_en": "Goethe and Beethoven lived at the same time and even met in person.",
+     "use": "produce"
+    },
+    {
+     "de": "der Vordenker",
+     "en": "person whose ideas anticipate later developments",
+     "pos": "noun",
+     "plural": "die Vordenker",
+     "ex": "Rousseau gilt als Vordenker der modernen Pädagogik.",
+     "ex_en": "Rousseau is regarded as an intellectual pioneer of modern education.",
+     "use": "produce"
+    },
+    {
+     "de": "das Vermächtnis",
+     "en": "legacy left for later generations",
+     "pos": "noun",
+     "plural": "die Vermächtnisse",
+     "ex": "Sein Vermächtnis besteht vor allem in seinen Briefen an die Tochter.",
+     "ex_en": "His legacy consists above all of his letters to his daughter.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-kulturleben",
+   "title": "Kulturleben und Gesellschaft",
+   "title_en": "Cultural life and society",
+   "words": [
+    {
+     "de": "das Kulturerbe",
+     "en": "cultural heritage",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das historische Stadtzentrum gehört zum Kulturerbe Europas.",
+     "ex_en": "The historic city centre is part of Europe's cultural heritage.",
+     "use": "produce"
+    },
+    {
+     "de": "das Weltkulturerbe",
+     "en": "World Heritage",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Seit 1994 gehört die Völklinger Hütte zum Weltkulturerbe.",
+     "ex_en": "The Völklingen ironworks has been a UNESCO World Heritage site since 1994.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kulturpolitik",
+     "en": "cultural policy",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "In Deutschland liegt die Kulturpolitik vor allem bei den Bundesländern.",
+     "ex_en": "In Germany cultural policy is mainly in the hands of the federal states.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kulturszene",
+     "en": "cultural scene, arts scene",
+     "pos": "noun",
+     "plural": "die Kulturszenen",
+     "ex": "Leipzig hat eine lebendige und vergleichsweise günstige Kulturszene.",
+     "ex_en": "Leipzig has a lively and comparatively inexpensive arts scene.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Popkultur",
+     "en": "pop culture",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Comics galten lange als banal, heute sind sie aus der Popkultur nicht wegzudenken.",
+     "ex_en": "Comics long counted as banal; today they are an indispensable part of pop culture.",
+     "use": "produce"
+    },
+    {
+     "de": "die Massenkultur",
+     "en": "mass culture",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Adorno sah in der Massenkultur eine Form der Manipulation.",
+     "ex_en": "Adorno saw in mass culture a form of manipulation.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Subkultur",
+     "en": "subculture",
+     "pos": "noun",
+     "plural": "die Subkulturen",
+     "ex": "Die Punkbewegung entstand als Subkultur in den britischen Großstädten.",
+     "ex_en": "The punk movement emerged as a subculture in British cities.",
+     "use": "produce"
+    },
+    {
+     "de": "die Gegenkultur",
+     "en": "counterculture",
+     "pos": "noun",
+     "plural": "die Gegenkulturen",
+     "ex": "Die Hippies der 1960er Jahre verstanden sich als Gegenkultur.",
+     "ex_en": "The hippies of the 1960s saw themselves as a counterculture.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Leitkultur",
+     "en": "disputed idea of a dominant national culture for immigrants to adopt",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Begriff der Leitkultur ist in Deutschland seit Jahren umstritten.",
+     "ex_en": "The concept of a guiding national culture has been controversial in Germany for years.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Kulturgut",
+     "en": "cultural asset",
+     "pos": "noun",
+     "plural": "die Kulturgüter",
+     "ex": "Nach dem Krieg wurden geraubte Kulturgüter an die Museen zurückgegeben.",
+     "ex_en": "After the war looted cultural treasures were returned to the museums.",
+     "use": "recognise"
+    },
+    {
+     "de": "rezipieren",
+     "en": "to receive (a work; academic)",
+     "pos": "verb",
+     "forms": "rezipiert, rezipierte, hat rezipiert",
+     "ex": "Nietzsche wurde in Frankreich ganz anders rezipiert als in Deutschland.",
+     "ex_en": "Nietzsche was received quite differently in France than in Germany.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kreativität",
+     "en": "creativity",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "In starren Hierarchien bleibt die Kreativität oft auf der Strecke.",
+     "ex_en": "In rigid hierarchies, creativity often falls by the wayside.",
+     "use": "produce"
+    },
+    {
+     "de": "die Inspiration",
+     "en": "inspiration",
+     "pos": "noun",
+     "plural": "die Inspirationen",
+     "ex": "Reisen nach Nordafrika wurden für Paul Klee zur wichtigen Inspiration.",
+     "ex_en": "Journeys to North Africa became an important inspiration for Paul Klee.",
+     "use": "produce"
+    },
+    {
+     "de": "inspirieren",
+     "en": "to inspire",
+     "pos": "verb",
+     "forms": "inspiriert, inspirierte, hat inspiriert",
+     "ex": "Die Landschaft der Provence inspirierte zahlreiche Maler.",
+     "ex_en": "The landscape of Provence inspired numerous painters.",
+     "use": "produce"
+    },
+    {
+     "de": "die Muse",
+     "en": "muse",
+     "pos": "noun",
+     "plural": "die Musen",
+     "ex": "Lange galt sie nur als Muse des Malers, nicht als eigenständige Künstlerin.",
+     "ex_en": "For a long time she was seen only as the painter's muse, not as an artist in her own right.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Genie",
+     "en": "genius",
+     "pos": "noun",
+     "plural": "die Genies",
+     "ex": "Mozart wird oft als musikalisches Genie bezeichnet.",
+     "ex_en": "Mozart is often described as a musical genius.",
+     "use": "produce"
+    },
+    {
+     "de": "genial",
+     "en": "brilliantly clever (not \"friendly\")",
+     "pos": "adj",
+     "ex": "Die Lösung des Problems war so einfach wie genial.",
+     "ex_en": "The solution to the problem was as simple as it was brilliant.",
+     "use": "produce"
+    },
+    {
+     "de": "die Gedenkstätte",
+     "en": "memorial site at a place of historic suffering",
+     "pos": "noun",
+     "plural": "die Gedenkstätten",
+     "ex": "Viele Schulklassen besuchen die Gedenkstätte im ehemaligen Konzentrationslager.",
+     "ex_en": "Many school classes visit the memorial site at the former concentration camp.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Bürgertum",
+     "en": "the middle classes, bourgeoisie",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Im 19. Jahrhundert wurde das Bürgertum zum wichtigsten Publikum der Theater.",
+     "ex_en": "In the 19th century the middle classes became the theatres' most important audience.",
+     "use": "recognise"
+    },
+    {
+     "de": "bürgerlich",
+     "en": "middle-class; conventional; also civil (law)",
+     "pos": "adj",
+     "ex": "Der Autor rechnet in seinem Roman mit der bürgerlichen Moral ab.",
+     "ex_en": "In his novel the author settles accounts with middle-class morality.",
+     "use": "produce"
+    },
+    {
+     "de": "das Bildungsbürgertum",
+     "en": "educated upper-middle class",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Lange war die Oper dem Bildungsbürgertum vorbehalten.",
+     "ex_en": "For a long time opera was the preserve of the educated middle class.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Ressentiment",
+     "en": "resentment",
+     "pos": "noun",
+     "plural": "die Ressentiments",
+     "ex": "Der Politiker schürt gezielt Ressentiments gegen Einwanderer.",
+     "ex_en": "The politician deliberately stirs up resentment against immigrants.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Völkerverständigung",
+     "en": "mutual understanding between nations",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Schüleraustausch soll einen Beitrag zur Völkerverständigung leisten.",
+     "ex_en": "The student exchange is intended to contribute to international understanding.",
+     "use": "recognise"
+    },
+    {
+     "de": "provinziell",
+     "en": "provincial",
+     "pos": "adj",
+     "ex": "Viele Künstler empfanden das Kulturleben ihrer Heimatstadt als provinziell.",
+     "ex_en": "Many artists found the cultural life of their home town provincial.",
+     "use": "produce"
+    },
+    {
+     "de": "der Spießer",
+     "en": "narrow-minded conformist (derogatory)",
+     "pos": "noun",
+     "plural": "die Spießer",
+     "ex": "Als Jugendlicher wollte er um keinen Preis ein Spießer werden.",
+     "ex_en": "As a teenager he didn't want to become a stuffy conformist at any price.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Dekadenz",
+     "en": "decadence",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Roman schildert die Dekadenz einer Kaufmannsfamilie über vier Generationen.",
+     "ex_en": "The novel depicts the decadence of a merchant family over four generations.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Nostalgie",
+     "en": "nostalgia",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die alten Fernsehserien wecken bei vielen Menschen Nostalgie.",
+     "ex_en": "The old TV series awaken nostalgia in many people.",
+     "use": "produce"
+    },
+    {
+     "de": "zeitlos",
+     "en": "never going out of fashion or relevance",
+     "pos": "adj",
+     "ex": "Die Fragen dieses Stücks sind zeitlos und berühren auch heutige Zuschauer.",
+     "ex_en": "The questions of this play never date and also touch today's audiences.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-presse",
+   "title": "Presse und Rundfunk",
+   "title_en": "The press and broadcasting",
+   "words": [
+    {
+     "de": "die Boulevardpresse",
+     "en": "tabloid newspapers as a whole",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Boulevardpresse berichtete tagelang über die Scheidung des Sängers.",
+     "ex_en": "The tabloids reported on the singer's divorce for days.",
+     "use": "produce"
+    },
+    {
+     "de": "der Boulevard",
+     "en": "wide tree-lined street; in media: tabloid journalism",
+     "pos": "noun",
+     "plural": "die Boulevards",
+     "ex": "Im Boulevard zählen Schlagzeilen mehr als sorgfältige Recherche.",
+     "ex_en": "In tabloid journalism, headlines count more than careful research.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Boulevardblatt",
+     "en": "a single tabloid newspaper",
+     "pos": "noun",
+     "plural": "die Boulevardblätter",
+     "ex": "Das Boulevardblatt druckte die Fotos ohne Zustimmung der Familie.",
+     "ex_en": "The tabloid printed the photos without the family's consent.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Klatschpresse",
+     "en": "magazines about celebrities' private lives",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Über ihre angebliche Affäre spekuliert seit Wochen die Klatschpresse.",
+     "ex_en": "The gossip magazines have been speculating for weeks about her alleged affair.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Glosse",
+     "en": "short witty opinion piece in a newspaper",
+     "pos": "noun",
+     "plural": "die Glossen",
+     "ex": "In seiner Glosse macht sich der Autor über die neue Sprachregelung lustig.",
+     "ex_en": "In his witty short column the author makes fun of the new language rules.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kolumne",
+     "en": "column (regular opinion piece)",
+     "pos": "noun",
+     "plural": "die Kolumnen",
+     "ex": "Sie schreibt jede Woche eine Kolumne über das Leben auf dem Land.",
+     "ex_en": "Every week she writes a column about life in the country.",
+     "use": "produce"
+    },
+    {
+     "de": "der Kolumnist",
+     "en": "columnist",
+     "pos": "noun",
+     "plural": "die Kolumnisten",
+     "ex": "Der Kolumnist kritisierte die Rede des Kanzlers scharf.",
+     "ex_en": "The columnist sharply criticised the chancellor's speech.",
+     "use": "produce"
+    },
+    {
+     "de": "die Pressemitteilung",
+     "en": "press release",
+     "pos": "noun",
+     "plural": "die Pressemitteilungen",
+     "ex": "Das Ministerium bestätigte den Rücktritt in einer knappen Pressemitteilung.",
+     "ex_en": "The ministry confirmed the resignation in a brief press release.",
+     "use": "produce"
+    },
+    {
+     "de": "der Chefredakteur",
+     "en": "editor-in-chief",
+     "pos": "noun",
+     "plural": "die Chefredakteure",
+     "ex": "Nach dem Skandal musste der Chefredakteur seinen Posten räumen.",
+     "ex_en": "After the scandal the editor-in-chief had to vacate his post.",
+     "use": "produce"
+    },
+    {
+     "de": "der Korrespondent",
+     "en": "correspondent",
+     "pos": "noun",
+     "plural": "die Korrespondenten",
+     "ex": "Die Korrespondentin berichtet seit zehn Jahren aus dem Nahen Osten.",
+     "ex_en": "The correspondent has been reporting from the Middle East for ten years.",
+     "use": "produce"
+    },
+    {
+     "de": "investigativ",
+     "en": "investigative",
+     "pos": "adj",
+     "ex": "Der investigative Journalismus braucht Zeit und damit auch Geld.",
+     "ex_en": "Investigative journalism needs time and therefore money too.",
+     "use": "produce"
+    },
+    {
+     "de": "die Enthüllung",
+     "en": "revelation of something hidden",
+     "pos": "noun",
+     "plural": "die Enthüllungen",
+     "ex": "Nach den Enthüllungen der Zeitung trat der Minister zurück.",
+     "ex_en": "After the newspaper's revelations the minister resigned.",
+     "use": "produce"
+    },
+    {
+     "de": "enthüllen",
+     "en": "to reveal; to unveil (a monument); inseparable",
+     "pos": "verb",
+     "forms": "enthüllt, enthüllte, hat enthüllt",
+     "ex": "Das Magazin enthüllte die geheimen Zahlungen an den Parteichef.",
+     "ex_en": "The magazine revealed the secret payments to the party leader.",
+     "use": "produce"
+    },
+    {
+     "de": "der Skandal",
+     "en": "scandal",
+     "pos": "noun",
+     "plural": "die Skandale",
+     "ex": "Der Skandal um die manipulierten Abgaswerte erschütterte die Branche.",
+     "ex_en": "The scandal over the manipulated exhaust values shook the industry.",
+     "use": "produce"
+    },
+    {
+     "de": "der Informant",
+     "en": "informant",
+     "pos": "noun",
+     "plural": "die Informanten",
+     "ex": "Die Journalistin weigerte sich, den Namen ihres Informanten zu nennen.",
+     "ex_en": "The journalist refused to name her informant.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Quote",
+     "en": "viewing figures; also a set proportion (e.g. for women)",
+     "pos": "noun",
+     "plural": "die Quoten",
+     "ex": "Für die Quote opfern manche Sender jeden Anspruch.",
+     "ex_en": "For the sake of ratings some channels sacrifice any standards.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Privatsender",
+     "en": "commercial TV or radio channel",
+     "pos": "noun",
+     "plural": "die Privatsender",
+     "ex": "Privatsender finanzieren sich fast ausschließlich über Werbung.",
+     "ex_en": "Commercial channels finance themselves almost exclusively through advertising.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Rundfunkbeitrag",
+     "en": "compulsory fee for German public broadcasting",
+     "pos": "noun",
+     "plural": "die Rundfunkbeiträge",
+     "ex": "Über die Höhe des Rundfunkbeitrags wird immer wieder gestritten.",
+     "ex_en": "The level of the public broadcasting fee is repeatedly argued over.",
+     "use": "recognise"
+    },
+    {
+     "de": "ausstrahlen",
+     "en": "to broadcast; also to radiate (calm etc.); separable",
+     "pos": "verb",
+     "forms": "strahlt aus, strahlte aus, hat ausgestrahlt",
+     "ex": "Die Dokumentation wird am Sonntag um 20 Uhr ausgestrahlt.",
+     "ex_en": "The documentary will be broadcast on Sunday at 8 pm.",
+     "use": "produce"
+    },
+    {
+     "de": "die Ausstrahlung",
+     "en": "broadcast of a programme; also charisma",
+     "pos": "noun",
+     "plural": "die Ausstrahlungen",
+     "ex": "Nach der Ausstrahlung der Sendung gingen Hunderte Beschwerden ein.",
+     "ex_en": "After the programme went out hundreds of complaints came in.",
+     "use": "produce"
+    },
+    {
+     "de": "zensieren",
+     "en": "to suppress or cut content officially; (school) to grade",
+     "pos": "verb",
+     "forms": "zensiert, zensierte, hat zensiert",
+     "ex": "Das Regime zensierte alle kritischen Artikel über den Krieg.",
+     "ex_en": "The regime suppressed all critical articles about the war.",
+     "use": "produce"
+    },
+    {
+     "de": "unseriös",
+     "en": "not trustworthy or respectable",
+     "pos": "adj",
+     "ex": "Solche Prognosen ohne Datengrundlage sind schlicht unseriös.",
+     "ex_en": "Such forecasts without a data basis are simply not credible.",
+     "use": "produce"
+    },
+    {
+     "de": "das Impressum",
+     "en": "legally required statement of a publication's publisher",
+     "pos": "noun",
+     "plural": "die Impressen",
+     "ex": "Laut Gesetz muss jede geschäftliche Website ein Impressum haben.",
+     "ex_en": "By law every commercial website must have a legal notice naming its publisher.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sondersendung",
+     "en": "extra broadcast because of a major event",
+     "pos": "noun",
+     "plural": "die Sondersendungen",
+     "ex": "Nach dem Anschlag brachten alle Sender Sondersendungen.",
+     "ex_en": "After the attack all channels ran special programmes.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Karikaturist",
+     "en": "cartoonist, caricaturist",
+     "pos": "noun",
+     "plural": "die Karikaturisten",
+     "ex": "Der Karikaturist zeichnete die Kanzlerin als Raute.",
+     "ex_en": "The cartoonist drew the chancellor as a diamond shape.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Printmedium",
+     "en": "print medium",
+     "pos": "noun",
+     "plural": "die Printmedien",
+     "ex": "Die Printmedien verlieren seit Jahren Leser an das Internet.",
+     "ex_en": "The print media have been losing readers to the internet for years.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Berichtigung",
+     "en": "published correction of an error",
+     "pos": "noun",
+     "plural": "die Berichtigungen",
+     "ex": "Die Zeitung musste schon am nächsten Tag eine Berichtigung abdrucken.",
+     "ex_en": "The newspaper had to print a correction the very next day.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-oeffentlichkeit",
+   "title": "Medien und öffentliche Meinung",
+   "title_en": "Media and public opinion",
+   "words": [
+    {
+     "de": "die Karikatur",
+     "en": "caricature, cartoon",
+     "pos": "noun",
+     "plural": "die Karikaturen",
+     "ex": "Die Karikatur des Präsidenten löste diplomatische Spannungen aus.",
+     "ex_en": "The caricature of the president triggered diplomatic tensions.",
+     "use": "produce"
+    },
+    {
+     "de": "sensationslüstern",
+     "en": "craving sensational stories",
+     "pos": "adj",
+     "ex": "Sensationslüsterne Gaffer behinderten am Unfallort die Rettungskräfte.",
+     "ex_en": "Thrill-seeking onlookers obstructed the rescue workers at the accident site.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Meinungsbildner",
+     "en": "person or medium shaping public views",
+     "pos": "noun",
+     "plural": "die Meinungsbildner",
+     "ex": "Früher galten große Tageszeitungen als die wichtigsten Meinungsbildner.",
+     "ex_en": "Large daily newspapers used to be seen as the main opinion formers.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Meinungsmache",
+     "en": "deliberate one-sided swaying of opinion (derogatory)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Kritiker werfen dem Sender plumpe Meinungsmache vor.",
+     "ex_en": "Critics accuse the channel of crude opinion-mongering.",
+     "use": "recognise"
+    },
+    {
+     "de": "die öffentliche Meinung",
+     "en": "public opinion",
+     "pos": "phrase",
+     "plural": "nur Sg.",
+     "ex": "Der Skandal hat die öffentliche Meinung schlagartig verändert.",
+     "ex_en": "The scandal abruptly changed public opinion.",
+     "use": "produce"
+    },
+    {
+     "de": "die Meinungsumfrage",
+     "en": "poll of what people think",
+     "pos": "noun",
+     "plural": "die Meinungsumfragen",
+     "ex": "Laut einer aktuellen Meinungsumfrage liegen beide Parteien gleichauf.",
+     "ex_en": "According to a recent poll both parties are neck and neck.",
+     "use": "produce"
+    },
+    {
+     "de": "die Massenmedien (Pl.)",
+     "en": "mass media",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Die Massenmedien haben die Wahrnehmung des Krieges entscheidend geprägt.",
+     "ex_en": "The mass media decisively shaped the perception of the war.",
+     "use": "produce"
+    },
+    {
+     "de": "der Medienkonsum",
+     "en": "media consumption",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Medienkonsum von Jugendlichen hat seit der Pandemie stark zugenommen.",
+     "ex_en": "Young people's media consumption has risen sharply since the pandemic.",
+     "use": "produce"
+    },
+    {
+     "de": "der Verschwörungstheoretiker",
+     "en": "conspiracy theorist",
+     "pos": "noun",
+     "plural": "die Verschwörungstheoretiker",
+     "ex": "Der Verschwörungstheoretiker sah hinter jedem Ereignis eine geheime Elite.",
+     "ex_en": "The conspiracy theorist saw a secret elite behind every event.",
+     "use": "produce"
+    },
+    {
+     "de": "die Gerüchteküche",
+     "en": "hotbed of rumours (informal)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "In der Gerüchteküche des Parlaments brodelt es seit Tagen.",
+     "ex_en": "Parliament's rumour mill has been bubbling for days.",
+     "use": "recognise"
+    },
+    {
+     "de": "hetzen gegen + Akk.",
+     "en": "to stir up hatred against",
+     "pos": "verb",
+     "forms": "hetzt, hetzte, hat gehetzt",
+     "ex": "Der Blogger hetzte im Netz gegen Politikerinnen und Journalisten.",
+     "ex_en": "The blogger stirred up hatred online against women politicians and journalists.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Cybermobbing",
+     "en": "cyberbullying",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Viele Schulen klären ihre Schüler inzwischen über Cybermobbing auf.",
+     "ex_en": "Many schools now educate their pupils about cyberbullying.",
+     "use": "produce"
+    },
+    {
+     "de": "der Troll",
+     "en": "troll",
+     "pos": "noun",
+     "plural": "die Trolle",
+     "ex": "Am besten ignoriert man Trolle in den sozialen Medien einfach.",
+     "ex_en": "It's best simply to ignore trolls on social media.",
+     "use": "produce"
+    },
+    {
+     "de": "viral",
+     "en": "viral",
+     "pos": "adj",
+     "ex": "Das Video ging innerhalb weniger Stunden viral.",
+     "ex_en": "The video went viral within a few hours.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kommentarspalte",
+     "en": "section below an online article for reader remarks",
+     "pos": "noun",
+     "plural": "die Kommentarspalten",
+     "ex": "Wegen der vielen Beleidigungen schloss die Zeitung die Kommentarspalte.",
+     "ex_en": "Because of the many insults the newspaper closed the readers' comments section.",
+     "use": "produce"
+    },
+    {
+     "de": "die Bildunterschrift",
+     "en": "caption under a picture",
+     "pos": "noun",
+     "plural": "die Bildunterschriften",
+     "ex": "In der Bildunterschrift war der Politiker falsch benannt.",
+     "ex_en": "In the caption the politician was wrongly named.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sensationsgier",
+     "en": "craving for shocking news",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Sensationsgier des Publikums macht auch vor Unfallopfern nicht halt.",
+     "ex_en": "The public's craving for shock does not stop even at accident victims.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Effekthascherei",
+     "en": "cheap striving for effect (derogatory)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Film ist laut, teuer und reine Effekthascherei.",
+     "ex_en": "The film is loud, expensive and nothing but cheap showmanship.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Selbstdarstellung",
+     "en": "the way people present themselves to others",
+     "pos": "noun",
+     "plural": "die Selbstdarstellungen",
+     "ex": "In den sozialen Medien geht es oft nur um Selbstdarstellung.",
+     "ex_en": "On social media it is often only about self-promotion.",
+     "use": "produce"
+    },
+    {
+     "de": "die Schleichwerbung",
+     "en": "hidden advertising disguised as content",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Influencer müssen bezahlte Beiträge kennzeichnen, sonst gilt das als Schleichwerbung.",
+     "ex_en": "Influencers must label paid posts; otherwise it counts as covert advertising.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Werbespot",
+     "en": "short commercial on TV or radio",
+     "pos": "noun",
+     "plural": "die Werbespots",
+     "ex": "Der Werbespot läuft in der Halbzeitpause des Länderspiels.",
+     "ex_en": "The commercial is running at half-time in the international match.",
+     "use": "produce"
+    },
+    {
+     "de": "der Quotendruck",
+     "en": "pressure on a channel for high viewing figures",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Unter dem Quotendruck wird das Programm immer seichter.",
+     "ex_en": "Under pressure for ratings the programming gets ever shallower.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Infotainment",
+     "en": "infotainment",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Sendung ist weniger Nachrichtenmagazin als Infotainment.",
+     "ex_en": "The show is less a news magazine than infotainment.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Medienethik",
+     "en": "media ethics",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Darf man Fotos von Toten zeigen? Das ist eine Grundfrage der Medienethik.",
+     "ex_en": "May one show photos of the dead? That is a basic question of media ethics.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Hetzkampagne",
+     "en": "smear campaign, campaign of hate",
+     "pos": "noun",
+     "plural": "die Hetzkampagnen",
+     "ex": "Gegen die Journalistin lief in den sozialen Medien eine regelrechte Hetzkampagne.",
+     "ex_en": "A downright smear campaign was waged against the journalist on social media.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-sprachwissenschaft",
+   "title": "Sprache und Sprachwissenschaft",
+   "title_en": "Language and linguistics",
+   "words": [
+    {
+     "de": "das Kürzel",
+     "en": "abbreviation, code letters",
+     "pos": "noun",
+     "plural": "die Kürzel",
+     "ex": "Unter dem Artikel steht nur das Kürzel des Autors.",
+     "ex_en": "Under the article there are only the author's initials.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Sprachwissenschaftler",
+     "en": "linguist",
+     "pos": "noun",
+     "plural": "die Sprachwissenschaftler",
+     "ex": "Der Sprachwissenschaftler erforscht die Dialekte der Alpenregion.",
+     "ex_en": "The linguist researches the dialects of the Alpine region.",
+     "use": "produce"
+    },
+    {
+     "de": "die Zweitsprache",
+     "en": "second language",
+     "pos": "noun",
+     "plural": "die Zweitsprachen",
+     "ex": "Für viele Kinder in der Klasse ist Deutsch die Zweitsprache.",
+     "ex_en": "For many children in the class German is their second language.",
+     "use": "produce"
+    },
+    {
+     "de": "die Hochsprache",
+     "en": "standard form of a language, as opposed to dialects",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "In den Nachrichten wird die Hochsprache gesprochen, nicht der Dialekt.",
+     "ex_en": "In the news the standard language is spoken, not dialect.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Gebärdensprache",
+     "en": "sign language",
+     "pos": "noun",
+     "plural": "die Gebärdensprachen",
+     "ex": "Im Fernsehen übersetzt eine Dolmetscherin die Rede in Gebärdensprache.",
+     "ex_en": "On TV an interpreter translates the speech into sign language.",
+     "use": "produce"
+    },
+    {
+     "de": "die Rechtschreibung",
+     "en": "spelling",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Rechtschreibung fällt auch vielen Muttersprachlern schwer.",
+     "ex_en": "Spelling is difficult even for many native speakers.",
+     "use": "produce"
+    },
+    {
+     "de": "die Rechtschreibreform",
+     "en": "official change to spelling rules",
+     "pos": "noun",
+     "plural": "die Rechtschreibreformen",
+     "ex": "Die Rechtschreibreform von 1996 löste jahrelange Proteste aus.",
+     "ex_en": "The spelling changes of 1996 triggered years of protest.",
+     "use": "produce"
+    },
+    {
+     "de": "der Duden",
+     "en": "Germany's standard reference dictionary",
+     "pos": "noun",
+     "plural": "die Duden",
+     "ex": "Im Zweifel schaut man im Duden nach.",
+     "ex_en": "When in doubt, you look it up in the standard dictionary.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Redensart",
+     "en": "common fixed saying",
+     "pos": "noun",
+     "plural": "die Redensarten",
+     "ex": "„Ins Gras beißen“ ist eine Redensart für „sterben“.",
+     "ex_en": "\"To bite the grass\" is a set expression for \"to die\".",
+     "use": "recognise"
+    },
+    {
+     "de": "das Sprichwort",
+     "en": "traditional saying with a piece of advice",
+     "pos": "noun",
+     "plural": "die Sprichwörter",
+     "ex": "„Morgenstund hat Gold im Mund“ ist ein bekanntes Sprichwort.",
+     "ex_en": "\"The morning hour has gold in its mouth\" is a well-known proverb.",
+     "use": "produce"
+    },
+    {
+     "de": "der Spracherwerb",
+     "en": "the learning of a language, esp. by children",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der kindliche Spracherwerb verläuft erstaunlich schnell.",
+     "ex_en": "Children's acquisition of language proceeds astonishingly quickly.",
+     "use": "produce"
+    },
+    {
+     "de": "die Sprachentwicklung",
+     "en": "progress of language in a child or a society",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Zu viel Bildschirmzeit kann die Sprachentwicklung von Kleinkindern hemmen.",
+     "ex_en": "Too much screen time can hinder toddlers' development of speech.",
+     "use": "produce"
+    },
+    {
+     "de": "die Sprachkenntnisse (Pl.)",
+     "en": "what one knows of a foreign language",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Für die Einbürgerung sind Sprachkenntnisse auf B1-Niveau erforderlich.",
+     "ex_en": "Language skills at B1 level are required for naturalisation.",
+     "use": "produce"
+    },
+    {
+     "de": "das Wortfeld",
+     "en": "group of words linked by meaning",
+     "pos": "noun",
+     "plural": "die Wortfelder",
+     "ex": "Zum Wortfeld „gehen“ gehören auch „schlendern“ und „stapfen“.",
+     "ex_en": "The semantic field of \"walking\" also includes \"strolling\" and \"trudging\".",
+     "use": "recognise"
+    },
+    {
+     "de": "die Wortbildung",
+     "en": "the way new words are formed",
+     "pos": "noun",
+     "plural": "die Wortbildungen",
+     "ex": "Die deutsche Wortbildung erlaubt fast unbegrenzt lange Zusammensetzungen.",
+     "ex_en": "German word formation allows almost unlimited long compounds.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Neologismus",
+     "en": "neologism",
+     "pos": "noun",
+     "plural": "die Neologismen",
+     "ex": "Das Wort „googeln“ war vor einigen Jahren noch ein Neologismus.",
+     "ex_en": "The word \"googeln\" was still a neologism some years ago.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Silbe",
+     "en": "syllable",
+     "pos": "noun",
+     "plural": "die Silben",
+     "ex": "Im Deutschen liegt die Betonung meist auf der ersten Silbe.",
+     "ex_en": "In German the stress is usually on the first syllable.",
+     "use": "produce"
+    },
+    {
+     "de": "die Etymologie",
+     "en": "etymology",
+     "pos": "noun",
+     "plural": "die Etymologien",
+     "ex": "Die Etymologie des Wortes „Arbeit“ führt zur Bedeutung „Mühsal“.",
+     "ex_en": "The etymology of the word \"Arbeit\" leads to the meaning \"toil\".",
+     "use": "recognise"
+    },
+    {
+     "de": "die Stilebene",
+     "en": "level of formality of an expression",
+     "pos": "noun",
+     "plural": "die Stilebenen",
+     "ex": "„Kriegen“ und „erhalten“ gehören unterschiedlichen Stilebenen an.",
+     "ex_en": "\"Kriegen\" and \"erhalten\" belong to different levels of formality.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Gendersternchen",
+     "en": "asterisk in words like \"Lehrer*innen\", marking gender inclusion",
+     "pos": "noun",
+     "plural": "die Gendersternchen",
+     "ex": "Das Gendersternchen ist in vielen Behörden verboten.",
+     "ex_en": "The gender asterisk is forbidden in many public offices.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sprachgemeinschaft",
+     "en": "all the people who use one language",
+     "pos": "noun",
+     "plural": "die Sprachgemeinschaften",
+     "ex": "Die deutsche Sprachgemeinschaft umfasst rund hundert Millionen Menschen.",
+     "ex_en": "The community of German speakers comprises around a hundred million people.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Satzbau",
+     "en": "sentence structure",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Sein komplizierter Satzbau erschwert das Verständnis der Texte.",
+     "ex_en": "His complicated sentence structure makes the texts harder to understand.",
+     "use": "produce"
+    },
+    {
+     "de": "die Satzstellung",
+     "en": "word order within a sentence",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Satzstellung im Nebensatz bereitet Deutschlernenden lange Schwierigkeiten.",
+     "ex_en": "Word order in subordinate clauses causes German learners difficulty for a long time.",
+     "use": "produce"
+    },
+    {
+     "de": "die Lautschrift",
+     "en": "phonetic transcription",
+     "pos": "noun",
+     "plural": "die Lautschriften",
+     "ex": "In Wörterbüchern zeigt die Lautschrift, wie ein Wort ausgesprochen wird.",
+     "ex_en": "In dictionaries phonetic transcription shows how a word is pronounced.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sprachkritik",
+     "en": "critical analysis of how language is used",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Karl Kraus gilt bis heute als Meister der Sprachkritik.",
+     "ex_en": "Karl Kraus is still regarded as a master of the critical analysis of language use.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-ausdruck",
+   "title": "Reden und Formulieren",
+   "title_en": "Speaking and phrasing",
+   "words": [
+    {
+     "de": "flüstern",
+     "en": "to speak very quietly using only breath",
+     "pos": "verb",
+     "forms": "flüstert, flüsterte, hat geflüstert",
+     "ex": "Im Lesesaal flüsterten die Studenten nur miteinander.",
+     "ex_en": "In the reading room the students only whispered to each other.",
+     "use": "produce"
+    },
+    {
+     "de": "das Wortgefecht",
+     "en": "sharp exchange of arguments, verbal duel",
+     "pos": "noun",
+     "plural": "die Wortgefechte",
+     "ex": "Die beiden Kandidaten lieferten sich ein hitziges Wortgefecht.",
+     "ex_en": "The two candidates engaged in a heated verbal battle.",
+     "use": "recognise"
+    },
+    {
+     "de": "sprachlich",
+     "en": "relating to language",
+     "pos": "adj",
+     "ex": "Der Aufsatz ist sprachlich einwandfrei, aber inhaltlich schwach.",
+     "ex_en": "The essay is linguistically flawless but weak in content.",
+     "use": "produce"
+    },
+    {
+     "de": "sprachgewandt",
+     "en": "articulate, skilled with words",
+     "pos": "adj",
+     "ex": "Die sprachgewandte Anwältin ließ sich nie aus der Ruhe bringen.",
+     "ex_en": "The articulate lawyer never let herself be rattled.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Formulierung",
+     "en": "wording, formulation",
+     "pos": "noun",
+     "plural": "die Formulierungen",
+     "ex": "Über die genaue Formulierung des Beschlusses wurde stundenlang gestritten.",
+     "ex_en": "The exact wording of the resolution was argued over for hours.",
+     "use": "produce"
+    },
+    {
+     "de": "das Fachchinesisch",
+     "en": "impenetrable technical language (informal)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Vertrag war für Laien reines Fachchinesisch.",
+     "ex_en": "For lay people the contract was pure incomprehensible jargon.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Kauderwelsch",
+     "en": "unintelligible mix of languages, gibberish",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Aus Englisch und Deutsch entstand in der Firma ein seltsames Kauderwelsch.",
+     "ex_en": "Out of English and German a strange gibberish developed in the company.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Jargon",
+     "en": "jargon",
+     "pos": "noun",
+     "plural": "die Jargons",
+     "ex": "Im Jargon der Börsenhändler heißt das schlicht „Crash“.",
+     "ex_en": "In stock traders' jargon that is simply called a \"crash\".",
+     "use": "produce"
+    },
+    {
+     "de": "der Slang",
+     "en": "slang",
+     "pos": "noun",
+     "plural": "die Slangs",
+     "ex": "Der Rapper schreibt seine Texte im Slang der Berliner Vororte.",
+     "ex_en": "The rapper writes his lyrics in the slang of the Berlin suburbs.",
+     "use": "produce"
+    },
+    {
+     "de": "das Beamtendeutsch",
+     "en": "stiff, convoluted language of officials (derogatory)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Bescheid ist in schwer verständlichem Beamtendeutsch verfasst.",
+     "ex_en": "The notice is written in hard-to-understand officialese.",
+     "use": "recognise"
+    },
+    {
+     "de": "dolmetschen",
+     "en": "to interpret orally between languages",
+     "pos": "verb",
+     "forms": "dolmetscht, dolmetschte, hat gedolmetscht",
+     "ex": "Sie dolmetscht auf internationalen Konferenzen zwischen Deutsch und Arabisch.",
+     "ex_en": "She interprets between German and Arabic at international conferences.",
+     "use": "produce"
+    },
+    {
+     "de": "der Dolmetscher",
+     "en": "person who translates speech orally",
+     "pos": "noun",
+     "plural": "die Dolmetscher",
+     "ex": "Beim Gipfeltreffen saßen die Dolmetscher in schalldichten Kabinen.",
+     "ex_en": "At the summit the interpreters sat in soundproof booths.",
+     "use": "produce"
+    },
+    {
+     "de": "wiedergeben",
+     "en": "to reproduce or report in words; separable",
+     "pos": "verb",
+     "forms": "gibt wieder, gab wieder, hat wiedergegeben",
+     "ex": "Geben Sie den Inhalt des Textes bitte mit eigenen Worten wieder.",
+     "ex_en": "Please reproduce the content of the text in your own words.",
+     "use": "produce"
+    },
+    {
+     "de": "die Wiedergabe",
+     "en": "report in words; also playback",
+     "pos": "noun",
+     "plural": "die Wiedergaben",
+     "ex": "Die Wiedergabe des Gesprächs in der Zeitung war nicht korrekt.",
+     "ex_en": "The newspaper's account of the conversation was not accurate.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ausdruckskraft",
+     "en": "power of expression",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Ausdruckskraft ihrer Stimme berührte das gesamte Publikum.",
+     "ex_en": "The expressive power of her voice moved the whole audience.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Phrase",
+     "en": "empty phrase, cliché; (grammar) phrase",
+     "pos": "noun",
+     "plural": "die Phrasen",
+     "ex": "Der Politiker drosch in seiner Rede nur leere Phrasen.",
+     "ex_en": "In his speech the politician only churned out empty clichés.",
+     "use": "produce"
+    },
+    {
+     "de": "das Schlagwort",
+     "en": "slogan, buzzword",
+     "pos": "noun",
+     "plural": "die Schlagwörter",
+     "ex": "„Nachhaltigkeit“ ist inzwischen zum bloßen Schlagwort verkommen.",
+     "ex_en": "\"Sustainability\" has now degenerated into a mere buzzword.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Unwort",
+     "en": "word judged misleading or inhumane; publicly condemned term",
+     "pos": "noun",
+     "plural": "die Unwörter",
+     "ex": "„Lügenpresse“ wurde 2014 zum Unwort des Jahres gewählt.",
+     "ex_en": "\"Lügenpresse\" was voted the worst word of the year in 2014.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Abkürzung",
+     "en": "shortened form of a word; also a short cut",
+     "pos": "noun",
+     "plural": "die Abkürzungen",
+     "ex": "Die vielen Abkürzungen in dem Bericht machen ihn für Laien unverständlich.",
+     "ex_en": "The many shortened forms in the report make it incomprehensible for lay people.",
+     "use": "produce"
+    },
+    {
+     "de": "sprachlos",
+     "en": "speechless",
+     "pos": "adj",
+     "ex": "Über so viel Frechheit war sie einen Moment lang sprachlos.",
+     "ex_en": "She was speechless for a moment at such cheek.",
+     "use": "produce"
+    },
+    {
+     "de": "stammeln",
+     "en": "to speak haltingly from confusion or shock",
+     "pos": "verb",
+     "forms": "stammelt, stammelte, hat gestammelt",
+     "ex": "Verlegen stammelte er eine Entschuldigung.",
+     "ex_en": "Embarrassed, he stuttered out an apology.",
+     "use": "recognise"
+    },
+    {
+     "de": "stottern",
+     "en": "to have a speech impediment repeating sounds",
+     "pos": "verb",
+     "forms": "stottert, stotterte, hat gestottert",
+     "ex": "Als Kind stotterte der spätere Schauspieler stark.",
+     "ex_en": "As a child the later actor had a strong stammer.",
+     "use": "produce"
+    },
+    {
+     "de": "nuscheln",
+     "en": "to speak indistinctly, to mumble",
+     "pos": "verb",
+     "forms": "nuschelt, nuschelte, hat genuschelt",
+     "ex": "Der Schauspieler nuschelte so sehr, dass man kaum etwas verstand.",
+     "ex_en": "The actor mumbled so much that one could hardly understand anything.",
+     "use": "recognise"
+    },
+    {
+     "de": "schwafeln",
+     "en": "to blather on about nothing (informal, derogatory)",
+     "pos": "verb",
+     "forms": "schwafelt, schwafelte, hat geschwafelt",
+     "ex": "Statt zu antworten, schwafelte er eine Viertelstunde von Verantwortung.",
+     "ex_en": "Instead of answering, he blathered on about responsibility for a quarter of an hour.",
+     "use": "recognise"
+    },
+    {
+     "de": "plaudern",
+     "en": "to chat in a relaxed way",
+     "pos": "verb",
+     "forms": "plaudert, plauderte, hat geplaudert",
+     "ex": "Beim Kaffee plauderten sie über alte Zeiten.",
+     "ex_en": "Over coffee they chatted about old times.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sprachlosigkeit",
+     "en": "inability to talk about something, lack of communication",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Film zeigt die Sprachlosigkeit zwischen Vater und Sohn.",
+     "ex_en": "The film shows the failure to communicate between father and son.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-philosophie-begriffe",
+   "title": "Philosophische Grundbegriffe",
+   "title_en": "Basic philosophical concepts",
+   "words": [
+    {
+     "de": "die Philosophie",
+     "en": "philosophy",
+     "pos": "noun",
+     "plural": "die Philosophien",
+     "ex": "Kants Philosophie stellt die Vernunft in den Mittelpunkt.",
+     "ex_en": "Kant's philosophy places reason at the centre.",
+     "use": "produce"
+    },
+    {
+     "de": "der Philosoph",
+     "en": "philosopher",
+     "pos": "noun",
+     "plural": "die Philosophen",
+     "ex": "Der Philosoph Hegel lehrte lange an der Universität Berlin.",
+     "ex_en": "The philosopher Hegel taught for a long time at the University of Berlin.",
+     "use": "produce"
+    },
+    {
+     "de": "philosophisch",
+     "en": "philosophical",
+     "pos": "adj",
+     "ex": "Das Stück wirft philosophische Fragen nach Schuld und Freiheit auf.",
+     "ex_en": "The play raises philosophical questions of guilt and freedom.",
+     "use": "produce"
+    },
+    {
+     "de": "die Vernunft",
+     "en": "reason, capacity for sensible judgement",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Nach Kant soll der Mensch sich seiner eigenen Vernunft bedienen.",
+     "ex_en": "According to Kant, people should make use of their own reason.",
+     "use": "produce"
+    },
+    {
+     "de": "der Verstand",
+     "en": "intellect; the mind's capacity to understand",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das übersteigt den menschlichen Verstand.",
+     "ex_en": "That is beyond the human intellect.",
+     "use": "produce"
+    },
+    {
+     "de": "rational",
+     "en": "rational",
+     "pos": "adj",
+     "ex": "Eine rein rationale Entscheidung gibt es in der Liebe wohl kaum.",
+     "ex_en": "There is hardly such a thing as a purely rational decision in love.",
+     "use": "produce"
+    },
+    {
+     "de": "irrational",
+     "en": "irrational",
+     "pos": "adj",
+     "ex": "Die Angst vor dem Fliegen ist oft völlig irrational.",
+     "ex_en": "Fear of flying is often entirely irrational.",
+     "use": "produce"
+    },
+    {
+     "de": "die Metaphysik",
+     "en": "metaphysics",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Metaphysik fragt nach dem, was jenseits der Erfahrung liegt.",
+     "ex_en": "Metaphysics asks about what lies beyond experience.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Logik",
+     "en": "logic",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Dieser Argumentation fehlt jede Logik.",
+     "ex_en": "This argument lacks any logic.",
+     "use": "produce"
+    },
+    {
+     "de": "logisch",
+     "en": "logical; also obvious (informal)",
+     "pos": "adj",
+     "ex": "Aus den Prämissen folgt logisch nicht, was der Autor behauptet.",
+     "ex_en": "What the author claims does not logically follow from the premises.",
+     "use": "produce"
+    },
+    {
+     "de": "die Dialektik",
+     "en": "dialectics",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "In Hegels Dialektik wird jeder Gegensatz auf höherer Stufe aufgehoben.",
+     "ex_en": "In Hegel's dialectics every opposition is resolved at a higher level.",
+     "use": "recognise"
+    },
+    {
+     "de": "dialektisch",
+     "en": "dialectical",
+     "pos": "adj",
+     "ex": "Eine dialektische Erörterung wägt Pro und Kontra gegeneinander ab.",
+     "ex_en": "A dialectical essay weighs up pros and cons against each other.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Geist",
+     "en": "mind, intellect; also ghost",
+     "pos": "noun",
+     "plural": "die Geister",
+     "ex": "Geist und Körper lassen sich nach Descartes klar trennen.",
+     "ex_en": "According to Descartes, mind and body can be clearly separated.",
+     "use": "produce"
+    },
+    {
+     "de": "das Dasein",
+     "en": "human existence, being (elevated)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Roman fragt nach dem Sinn des menschlichen Daseins.",
+     "ex_en": "The novel asks about the meaning of human existence.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Existenz",
+     "en": "existence; also a livelihood",
+     "pos": "noun",
+     "plural": "die Existenzen",
+     "ex": "Ob die Existenz Gottes beweisbar ist, bleibt umstritten.",
+     "ex_en": "Whether the existence of God can be proved remains disputed.",
+     "use": "produce"
+    },
+    {
+     "de": "das Wesen",
+     "en": "true nature; also a living creature",
+     "pos": "noun",
+     "plural": "die Wesen",
+     "ex": "Das Wesen der Zeit lässt sich kaum in Worte fassen.",
+     "ex_en": "The true nature of time can hardly be put into words.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Wahrheit",
+     "en": "what corresponds to the facts",
+     "pos": "noun",
+     "plural": "die Wahrheiten",
+     "ex": "Gibt es eine objektive Wahrheit oder nur Perspektiven?",
+     "ex_en": "Is there an objective truth or only perspectives?",
+     "use": "produce"
+    },
+    {
+     "de": "das Subjekt",
+     "en": "subject",
+     "pos": "noun",
+     "plural": "die Subjekte",
+     "ex": "Bei Descartes wird das denkende Subjekt zum Ausgangspunkt aller Erkenntnis.",
+     "ex_en": "In Descartes the thinking subject becomes the starting point of all knowledge.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Subjektivität",
+     "en": "subjectivity",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Subjektivität der Wahrnehmung lässt sich nie ganz ausschalten.",
+     "ex_en": "The subjectivity of perception can never be entirely eliminated.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Denker",
+     "en": "thinker",
+     "pos": "noun",
+     "plural": "die Denker",
+     "ex": "Hannah Arendt zählt zu den wichtigsten politischen Denkern des 20. Jahrhunderts.",
+     "ex_en": "Hannah Arendt is among the most important political thinkers of the 20th century.",
+     "use": "produce"
+    },
+    {
+     "de": "der Gedankengang",
+     "en": "train of thought",
+     "pos": "noun",
+     "plural": "die Gedankengänge",
+     "ex": "Können Sie diesen Gedankengang noch einmal erläutern?",
+     "ex_en": "Can you explain that train of thought again?",
+     "use": "produce"
+    },
+    {
+     "de": "das Gedankenexperiment",
+     "en": "thought experiment",
+     "pos": "noun",
+     "plural": "die Gedankenexperimente",
+     "ex": "Einsteins Gedankenexperimente führten ihn zur Relativitätstheorie.",
+     "ex_en": "Einstein's thought experiments led him to the theory of relativity.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Weltbild",
+     "en": "one's overall picture of how the world works",
+     "pos": "noun",
+     "plural": "die Weltbilder",
+     "ex": "Die Entdeckungen des Kopernikus erschütterten das mittelalterliche Weltbild.",
+     "ex_en": "Copernicus's discoveries shook the medieval picture of the world.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Menschenbild",
+     "en": "one's view of what humans are essentially like",
+     "pos": "noun",
+     "plural": "die Menschenbilder",
+     "ex": "Dem Gesetz liegt das Menschenbild eines mündigen Bürgers zugrunde.",
+     "ex_en": "The law is based on a conception of humans as responsible citizens.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sinnfrage",
+     "en": "question of life's purpose",
+     "pos": "noun",
+     "plural": "die Sinnfragen",
+     "ex": "In der Lebensmitte stellt sich vielen Menschen die Sinnfrage.",
+     "ex_en": "In midlife many people face the question of what it's all for.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-philosophie-denken",
+   "title": "Denkrichtungen und Weisheit",
+   "title_en": "Schools of thought and wisdom",
+   "words": [
+    {
+     "de": "der Rationalismus",
+     "en": "rationalism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Descartes gilt als Begründer des neuzeitlichen Rationalismus.",
+     "ex_en": "Descartes is regarded as the founder of modern rationalism.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Empirismus",
+     "en": "empiricism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Empirismus behauptet, dass alles Wissen aus der Erfahrung stammt.",
+     "ex_en": "Empiricism claims that all knowledge comes from experience.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Existenzialismus",
+     "en": "existentialism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Sartre machte den Existenzialismus im Nachkriegs-Paris zur Mode.",
+     "ex_en": "Sartre made existentialism fashionable in post-war Paris.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Idealismus",
+     "en": "idealism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Mit jugendlichem Idealismus wollte sie die Welt verändern.",
+     "ex_en": "With youthful idealism she wanted to change the world.",
+     "use": "produce"
+    },
+    {
+     "de": "idealistisch",
+     "en": "idealistic",
+     "pos": "adj",
+     "ex": "Sein idealistisches Projekt scheiterte an der Finanzierung.",
+     "ex_en": "His idealistic project failed for lack of funding.",
+     "use": "produce"
+    },
+    {
+     "de": "der Materialismus",
+     "en": "materialism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Roman kritisiert den Materialismus der Wohlstandsgesellschaft.",
+     "ex_en": "The novel criticises the materialism of the affluent society.",
+     "use": "produce"
+    },
+    {
+     "de": "materialistisch",
+     "en": "materialistic",
+     "pos": "adj",
+     "ex": "Ihre Generation gilt als weniger materialistisch als die ihrer Eltern.",
+     "ex_en": "Her generation is regarded as less materialistic than their parents'.",
+     "use": "produce"
+    },
+    {
+     "de": "der Relativismus",
+     "en": "relativism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der moralische Relativismus lehnt allgemeingültige Werte ab.",
+     "ex_en": "Moral relativism rejects universally valid values.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Skeptiker",
+     "en": "sceptic",
+     "pos": "noun",
+     "plural": "die Skeptiker",
+     "ex": "Selbst der größte Skeptiker musste das Ergebnis schließlich anerkennen.",
+     "ex_en": "Even the greatest sceptic finally had to recognise the result.",
+     "use": "produce"
+    },
+    {
+     "de": "skeptisch",
+     "en": "sceptical",
+     "pos": "adj",
+     "ex": "Experten äußerten sich skeptisch über den Zeitplan.",
+     "ex_en": "Experts were sceptical about the timetable.",
+     "use": "produce"
+    },
+    {
+     "de": "der Nihilismus",
+     "en": "nihilism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Nietzsche sah den Nihilismus als Gefahr für die europäische Kultur.",
+     "ex_en": "Nietzsche saw nihilism as a danger to European culture.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Determinismus",
+     "en": "determinism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Determinismus lässt wenig Raum für den freien Willen.",
+     "ex_en": "Determinism leaves little room for free will.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Utilitarismus",
+     "en": "utilitarianism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Utilitarismus bewertet Handlungen allein nach ihren Folgen.",
+     "ex_en": "Utilitarianism judges actions solely by their consequences.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Willensfreiheit",
+     "en": "freedom of choice, free will",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Hirnforschung hat die Debatte über die Willensfreiheit neu entfacht.",
+     "ex_en": "Brain research has rekindled the debate on free will.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Prinzip",
+     "en": "principle",
+     "pos": "noun",
+     "plural": "die Prinzipien",
+     "ex": "Aus Prinzip nimmt er keine Geschenke von Geschäftspartnern an.",
+     "ex_en": "On principle he accepts no gifts from business partners.",
+     "use": "produce"
+    },
+    {
+     "de": "die Definition",
+     "en": "definition",
+     "pos": "noun",
+     "plural": "die Definitionen",
+     "ex": "Eine allgemein anerkannte Definition von Kunst gibt es nicht.",
+     "ex_en": "There is no generally accepted definition of art.",
+     "use": "produce"
+    },
+    {
+     "de": "definieren",
+     "en": "to define",
+     "pos": "verb",
+     "forms": "definiert, definierte, hat definiert",
+     "ex": "Viele Menschen definieren sich über ihre Arbeit.",
+     "ex_en": "Many people define themselves through their work.",
+     "use": "produce"
+    },
+    {
+     "de": "die Weisheit",
+     "en": "wisdom",
+     "pos": "noun",
+     "plural": "die Weisheiten",
+     "ex": "Im Alter kommt nicht automatisch die Weisheit.",
+     "ex_en": "Wisdom does not automatically come with age.",
+     "use": "produce"
+    },
+    {
+     "de": "die Lebensweisheit",
+     "en": "nugget of advice gained from experience",
+     "pos": "noun",
+     "plural": "die Lebensweisheiten",
+     "ex": "Der Kalender bringt jeden Tag eine neue Lebensweisheit.",
+     "ex_en": "The calendar gives a new piece of folk wisdom every day.",
+     "use": "recognise"
+    },
+    {
+     "de": "weise",
+     "en": "wise",
+     "pos": "adj",
+     "ex": "Es war weise von ihr, in dem Streit zu schweigen.",
+     "ex_en": "It was wise of her to stay silent in the dispute.",
+     "use": "produce"
+    },
+    {
+     "de": "ergründen",
+     "en": "to get to the bottom of; inseparable",
+     "pos": "verb",
+     "forms": "ergründet, ergründete, hat ergründet",
+     "ex": "Die Ursachen des Phänomens konnten bisher nicht ergründet werden.",
+     "ex_en": "The causes of the phenomenon have not yet been fathomed.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Vergänglichkeit",
+     "en": "impermanence, the passing of all things",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die barocke Dichtung kreist immer wieder um die Vergänglichkeit.",
+     "ex_en": "Baroque poetry constantly circles around impermanence.",
+     "use": "recognise"
+    },
+    {
+     "de": "vergänglich",
+     "en": "transient, not lasting",
+     "pos": "adj",
+     "ex": "Ruhm und Reichtum sind vergänglich.",
+     "ex_en": "Fame and wealth do not last.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Endlichkeit",
+     "en": "the fact that life has a limit",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Erst im Alter wird vielen die eigene Endlichkeit bewusst.",
+     "ex_en": "It is only in old age that many become aware of their own mortality.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ewigkeit",
+     "en": "eternity; also (informal) a very long time",
+     "pos": "noun",
+     "plural": "die Ewigkeiten",
+     "ex": "Die Wartezeit kam ihr wie eine Ewigkeit vor.",
+     "ex_en": "The wait seemed like an eternity to her.",
+     "use": "produce"
+    },
+    {
+     "de": "absurd",
+     "en": "absurd",
+     "pos": "adj",
+     "ex": "Der Vorwurf ist völlig absurd.",
+     "ex_en": "The accusation is completely absurd.",
+     "use": "produce"
+    },
+    {
+     "de": "der kategorische Imperativ",
+     "en": "the categorical imperative",
+     "pos": "phrase",
+     "plural": "nur Sg.",
+     "ex": "Der kategorische Imperativ verlangt, nur nach allgemein gültigen Maximen zu handeln.",
+     "ex_en": "The categorical imperative demands acting only on universally valid maxims.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-glaube",
+   "title": "Glaube und Lehre",
+   "title_en": "Faith and doctrine",
+   "words": [
+    {
+     "de": "religiös",
+     "en": "religious",
+     "pos": "adj",
+     "ex": "In der Großstadt spielen religiöse Feste kaum noch eine Rolle.",
+     "ex_en": "In the big city religious festivals hardly play a role any more.",
+     "use": "produce"
+    },
+    {
+     "de": "der Glaube",
+     "en": "belief, esp. in God (genitive ends in -ns)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Sein Glaube gab ihm in der schweren Zeit Halt.",
+     "ex_en": "His faith gave him support during the difficult time.",
+     "use": "produce"
+    },
+    {
+     "de": "gläubig",
+     "en": "believing in God, devout",
+     "pos": "adj",
+     "ex": "Ihre tief gläubigen Eltern gingen jeden Sonntag zur Messe.",
+     "ex_en": "Her deeply devout parents went to mass every Sunday.",
+     "use": "produce"
+    },
+    {
+     "de": "der Atheist",
+     "en": "atheist",
+     "pos": "noun",
+     "plural": "die Atheisten",
+     "ex": "Als überzeugter Atheist lehnt er jede Form von Religion ab.",
+     "ex_en": "As a convinced atheist he rejects every form of religion.",
+     "use": "produce"
+    },
+    {
+     "de": "der Agnostiker",
+     "en": "agnostic",
+     "pos": "noun",
+     "plural": "die Agnostiker",
+     "ex": "Als Agnostiker lässt er die Frage nach Gott bewusst offen.",
+     "ex_en": "As an agnostic he deliberately leaves the question of God open.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Konfession",
+     "en": "Christian denomination",
+     "pos": "noun",
+     "plural": "die Konfessionen",
+     "ex": "Im Dorf leben Angehörige beider Konfessionen friedlich zusammen.",
+     "ex_en": "Members of both denominations live together peacefully in the village.",
+     "use": "produce"
+    },
+    {
+     "de": "konfessionslos",
+     "en": "belonging to no church",
+     "pos": "adj",
+     "ex": "In Ostdeutschland ist die Mehrheit der Bevölkerung konfessionslos.",
+     "ex_en": "In eastern Germany the majority of the population belongs to no church.",
+     "use": "produce"
+    },
+    {
+     "de": "evangelisch",
+     "en": "Protestant",
+     "pos": "adj",
+     "ex": "Die evangelische Kirche erlaubt Frauen das Amt der Pfarrerin.",
+     "ex_en": "The Protestant church allows women to hold the office of pastor.",
+     "use": "produce"
+    },
+    {
+     "de": "das Judentum",
+     "en": "Judaism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Judentum ist die älteste der drei monotheistischen Religionen.",
+     "ex_en": "Judaism is the oldest of the three monotheistic religions.",
+     "use": "produce"
+    },
+    {
+     "de": "das Christentum",
+     "en": "Christianity",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Christentum breitete sich rasch im Römischen Reich aus.",
+     "ex_en": "Christianity spread rapidly through the Roman Empire.",
+     "use": "produce"
+    },
+    {
+     "de": "der Islam",
+     "en": "Islam",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Islam ist inzwischen die zweitgrößte Religionsgemeinschaft in Deutschland.",
+     "ex_en": "Islam is now the second-largest religious community in Germany.",
+     "use": "produce"
+    },
+    {
+     "de": "die Bibel",
+     "en": "the Bible",
+     "pos": "noun",
+     "plural": "die Bibeln",
+     "ex": "Luthers Übersetzung der Bibel prägte die deutsche Sprache nachhaltig.",
+     "ex_en": "Luther's translation of the Bible had a lasting influence on the German language.",
+     "use": "produce"
+    },
+    {
+     "de": "der Koran",
+     "en": "the Koran",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Viele Muslime lernen schon als Kinder Teile des Korans auswendig.",
+     "ex_en": "Many Muslims learn parts of the Koran by heart as children.",
+     "use": "produce"
+    },
+    {
+     "de": "das Evangelium",
+     "en": "gospel",
+     "pos": "noun",
+     "plural": "die Evangelien",
+     "ex": "Die Geschichte von Jesu Geburt steht im Evangelium nach Lukas.",
+     "ex_en": "The story of Jesus' birth is in the Gospel of Luke.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Gebot",
+     "en": "commandment; also a bid at auction",
+     "pos": "noun",
+     "plural": "die Gebote",
+     "ex": "Das Gebot der Nächstenliebe steht im Zentrum der christlichen Ethik.",
+     "ex_en": "The commandment to love one's neighbour is at the centre of Christian ethics.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sünde",
+     "en": "sin",
+     "pos": "noun",
+     "plural": "die Sünden",
+     "ex": "Nach kirchlicher Lehre kann jede Sünde vergeben werden.",
+     "ex_en": "According to church teaching, every sin can be forgiven.",
+     "use": "produce"
+    },
+    {
+     "de": "vergeben",
+     "en": "to forgive (elevated); also to award (a prize)",
+     "pos": "verb",
+     "forms": "vergibt, vergab, hat vergeben",
+     "ex": "Sie konnte ihrem Bruder den Verrat nie vergeben.",
+     "ex_en": "She could never forgive her brother for the betrayal.",
+     "use": "produce"
+    },
+    {
+     "de": "die Vergebung",
+     "en": "forgiveness",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Opfer sprach dem Täter vor Gericht seine Vergebung aus.",
+     "ex_en": "In court the victim offered the offender forgiveness.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Erlösung",
+     "en": "salvation; relief from suffering",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Christen hoffen auf Erlösung durch den Glauben.",
+     "ex_en": "Christians hope for salvation through faith.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Gnade",
+     "en": "divine mercy; also clemency",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Verurteilte bat den König um Gnade.",
+     "ex_en": "The condemned man begged the king for mercy.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Offenbarung",
+     "en": "divine revelation; also an eye-opening experience",
+     "pos": "noun",
+     "plural": "die Offenbarungen",
+     "ex": "Für den jungen Musiker war das Konzert eine wahre Offenbarung.",
+     "ex_en": "For the young musician the concert was a real revelation.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Prophet",
+     "en": "prophet",
+     "pos": "noun",
+     "plural": "die Propheten",
+     "ex": "Mohammed gilt den Muslimen als der letzte Prophet.",
+     "ex_en": "Muslims regard Muhammad as the last prophet.",
+     "use": "produce"
+    },
+    {
+     "de": "das Jenseits",
+     "en": "the world after death",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Viele Religionen versprechen ein besseres Leben im Jenseits.",
+     "ex_en": "Many religions promise a better life in the hereafter.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Diesseits",
+     "en": "this earthly life",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Philosoph interessierte sich nur für das Diesseits, nicht für ein Leben nach dem Tod.",
+     "ex_en": "The philosopher was interested only in this world, not in a life after death.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Auferstehung",
+     "en": "rising from the dead",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "An Ostern feiern Christen die Auferstehung Jesu.",
+     "ex_en": "At Easter Christians celebrate the resurrection of Jesus.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Wiedergeburt",
+     "en": "reincarnation; also a revival",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Im Buddhismus spielt der Gedanke der Wiedergeburt eine zentrale Rolle.",
+     "ex_en": "In Buddhism the idea of reincarnation plays a central role.",
+     "use": "produce"
+    },
+    {
+     "de": "die Unsterblichkeit",
+     "en": "immortality",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Viele Tech-Milliardäre träumen von der Unsterblichkeit.",
+     "ex_en": "Many tech billionaires dream of immortality.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Seele",
+     "en": "soul",
+     "pos": "noun",
+     "plural": "die Seelen",
+     "ex": "Nach christlicher Vorstellung lebt die Seele nach dem Tod weiter.",
+     "ex_en": "According to Christian belief the soul lives on after death.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-religion-leben",
+   "title": "Religion im Leben und in der Gesellschaft",
+   "title_en": "Religion in life and society",
+   "words": [
+    {
+     "de": "heilig",
+     "en": "sacred, holy",
+     "pos": "adj",
+     "ex": "Der Fluss Ganges gilt den Hindus als heilig.",
+     "ex_en": "Hindus regard the River Ganges as sacred.",
+     "use": "produce"
+    },
+    {
+     "de": "das Heiligtum",
+     "en": "sacred place or object",
+     "pos": "noun",
+     "plural": "die Heiligtümer",
+     "ex": "Die Pilger besuchten das Heiligtum auf dem Berg.",
+     "ex_en": "The pilgrims visited the shrine on the mountain.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Gebet",
+     "en": "words addressed to God",
+     "pos": "noun",
+     "plural": "die Gebete",
+     "ex": "Fünfmal am Tag ruft der Muezzin zum Gebet.",
+     "ex_en": "Five times a day the muezzin calls people to prayer.",
+     "use": "produce"
+    },
+    {
+     "de": "beten",
+     "en": "to pray",
+     "pos": "verb",
+     "forms": "betet, betete, hat gebetet",
+     "ex": "Die Angehörigen beteten für die vermissten Bergleute.",
+     "ex_en": "The relatives prayed for the missing miners.",
+     "use": "produce"
+    },
+    {
+     "de": "der Gottesdienst",
+     "en": "church service",
+     "pos": "noun",
+     "plural": "die Gottesdienste",
+     "ex": "Sonntags ist der Gottesdienst oft nur noch schwach besucht.",
+     "ex_en": "On Sundays the church service is often only poorly attended now.",
+     "use": "produce"
+    },
+    {
+     "de": "die Predigt",
+     "en": "religious sermon",
+     "pos": "noun",
+     "plural": "die Predigten",
+     "ex": "In seiner Predigt rief der Pfarrer zur Versöhnung auf.",
+     "ex_en": "In his sermon the pastor called for reconciliation.",
+     "use": "recognise"
+    },
+    {
+     "de": "predigen",
+     "en": "to deliver a sermon; also to lecture someone (critical)",
+     "pos": "verb",
+     "forms": "predigt, predigte, hat gepredigt",
+     "ex": "Wer Wasser predigt und Wein trinkt, verliert seine Glaubwürdigkeit.",
+     "ex_en": "Whoever preaches water and drinks wine loses credibility.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Beichte",
+     "en": "confession of sins to a priest",
+     "pos": "noun",
+     "plural": "die Beichten",
+     "ex": "Der Priester darf nichts von dem verraten, was er in der Beichte hört.",
+     "ex_en": "The priest may not reveal anything he hears in confession.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Ritual",
+     "en": "ritual",
+     "pos": "noun",
+     "plural": "die Rituale",
+     "ex": "Das gemeinsame Abendessen ist für die Familie ein festes Ritual.",
+     "ex_en": "The shared evening meal is a fixed ritual for the family.",
+     "use": "produce"
+    },
+    {
+     "de": "das Kloster",
+     "en": "monastery, convent",
+     "pos": "noun",
+     "plural": "die Klöster",
+     "ex": "Im Mittelalter waren die Klöster die Zentren der Gelehrsamkeit.",
+     "ex_en": "In the Middle Ages monasteries were the centres of learning.",
+     "use": "produce"
+    },
+    {
+     "de": "der Mönch",
+     "en": "monk",
+     "pos": "noun",
+     "plural": "die Mönche",
+     "ex": "Die Mönche schrieben die antiken Texte von Hand ab.",
+     "ex_en": "The monks copied the ancient texts by hand.",
+     "use": "produce"
+    },
+    {
+     "de": "die Nonne",
+     "en": "nun",
+     "pos": "noun",
+     "plural": "die Nonnen",
+     "ex": "Hildegard von Bingen war Nonne, Dichterin und Komponistin.",
+     "ex_en": "Hildegard of Bingen was a nun, poet and composer.",
+     "use": "produce"
+    },
+    {
+     "de": "der Priester",
+     "en": "priest",
+     "pos": "noun",
+     "plural": "die Priester",
+     "ex": "Katholische Priester dürfen nicht heiraten.",
+     "ex_en": "Catholic priests may not marry.",
+     "use": "produce"
+    },
+    {
+     "de": "der Pfarrer",
+     "en": "minister of a local parish",
+     "pos": "noun",
+     "plural": "die Pfarrer",
+     "ex": "Der Pfarrer kennt fast alle Familien im Dorf.",
+     "ex_en": "The parish minister knows almost all the families in the village.",
+     "use": "produce"
+    },
+    {
+     "de": "der Bischof",
+     "en": "bishop",
+     "pos": "noun",
+     "plural": "die Bischöfe",
+     "ex": "Der Bischof äußerte sich besorgt über die vielen Kirchenaustritte.",
+     "ex_en": "The bishop expressed concern about the many people leaving the church.",
+     "use": "produce"
+    },
+    {
+     "de": "der Papst",
+     "en": "pope",
+     "pos": "noun",
+     "plural": "die Päpste",
+     "ex": "Der Papst rief in seiner Osteransprache zum Frieden auf.",
+     "ex_en": "The Pope called for peace in his Easter address.",
+     "use": "produce"
+    },
+    {
+     "de": "die Moschee",
+     "en": "mosque",
+     "pos": "noun",
+     "plural": "die Moscheen",
+     "ex": "Der Bau der neuen Moschee löste in der Stadt eine heftige Debatte aus.",
+     "ex_en": "The building of the new mosque triggered a fierce debate in the city.",
+     "use": "produce"
+    },
+    {
+     "de": "die Synagoge",
+     "en": "synagogue",
+     "pos": "noun",
+     "plural": "die Synagogen",
+     "ex": "In der Pogromnacht 1938 wurden zahlreiche Synagogen zerstört.",
+     "ex_en": "In the pogrom night of 1938 numerous synagogues were destroyed.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kirchensteuer",
+     "en": "church tax",
+     "pos": "noun",
+     "plural": "die Kirchensteuern",
+     "ex": "Wer aus der Kirche austritt, zahlt keine Kirchensteuer mehr.",
+     "ex_en": "Anyone leaving the church no longer pays church tax.",
+     "use": "produce"
+    },
+    {
+     "de": "die Pilgerfahrt",
+     "en": "pilgrimage",
+     "pos": "noun",
+     "plural": "die Pilgerfahrten",
+     "ex": "Die Pilgerfahrt nach Mekka ist für viele Muslime ein Lebensziel.",
+     "ex_en": "The pilgrimage to Mecca is a lifelong goal for many Muslims.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Pilger",
+     "en": "pilgrim",
+     "pos": "noun",
+     "plural": "die Pilger",
+     "ex": "Jedes Jahr wandern Tausende Pilger auf dem Jakobsweg nach Santiago.",
+     "ex_en": "Every year thousands of pilgrims walk the Way of St James to Santiago.",
+     "use": "produce"
+    },
+    {
+     "de": "der Aberglaube",
+     "en": "irrational belief in magic or omens (genitive ends in -ns)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Angst vor der Zahl 13 ist reiner Aberglaube.",
+     "ex_en": "Fear of the number 13 is pure superstition.",
+     "use": "produce"
+    },
+    {
+     "de": "abergläubisch",
+     "en": "irrationally believing in omens and luck",
+     "pos": "adj",
+     "ex": "Der abergläubische Spieler zog vor dem Spiel immer dieselben Socken an.",
+     "ex_en": "The superstitious player always put on the same socks before the match.",
+     "use": "produce"
+    },
+    {
+     "de": "der Fundamentalismus",
+     "en": "fundamentalism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der religiöse Fundamentalismus lehnt die moderne Wissenschaft teilweise ab.",
+     "ex_en": "Religious fundamentalism partly rejects modern science.",
+     "use": "produce"
+    },
+    {
+     "de": "der Fanatismus",
+     "en": "fanaticism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Fanatismus der Anhänger erschreckte selbst die Parteiführung.",
+     "ex_en": "The followers' fanaticism frightened even the party leadership.",
+     "use": "produce"
+    },
+    {
+     "de": "fanatisch",
+     "en": "fanatical",
+     "pos": "adj",
+     "ex": "Fanatische Anhänger griffen die Journalisten vor dem Stadion an.",
+     "ex_en": "Fanatical supporters attacked the journalists outside the stadium.",
+     "use": "produce"
+    },
+    {
+     "de": "die Sekte",
+     "en": "sect",
+     "pos": "noun",
+     "plural": "die Sekten",
+     "ex": "Sie brauchte Jahre, um sich aus der Sekte zu lösen.",
+     "ex_en": "It took her years to break away from the sect.",
+     "use": "produce"
+    },
+    {
+     "de": "das Dogma",
+     "en": "dogma",
+     "pos": "noun",
+     "plural": "die Dogmen",
+     "ex": "Die Sparpolitik wurde lange wie ein Dogma behandelt.",
+     "ex_en": "Austerity was treated for a long time like a dogma.",
+     "use": "recognise"
+    },
+    {
+     "de": "dogmatisch",
+     "en": "dogmatic",
+     "pos": "adj",
+     "ex": "Der Professor vertrat seine Theorie sehr dogmatisch und ließ keine Kritik zu.",
+     "ex_en": "The professor defended his theory very dogmatically and allowed no criticism.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Religionsfreiheit",
+     "en": "freedom of religion",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Grundgesetz garantiert die Religionsfreiheit.",
+     "ex_en": "The Basic Law guarantees freedom of religion.",
+     "use": "produce"
+    },
+    {
+     "de": "die Spiritualität",
+     "en": "spirituality",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Viele suchen heute Spiritualität außerhalb der Kirchen.",
+     "ex_en": "Many people today seek spirituality outside the churches.",
+     "use": "produce"
+    },
+    {
+     "de": "spirituell",
+     "en": "spiritual",
+     "pos": "adj",
+     "ex": "Der Autor beschreibt seine Pilgerreise als spirituelle Erfahrung.",
+     "ex_en": "The author describes his pilgrimage as a spiritual experience.",
+     "use": "produce"
+    },
+    {
+     "de": "fromm",
+     "en": "devout, pious",
+     "pos": "adj",
+     "ex": "Seine fromme Großmutter betete jeden Abend den Rosenkranz.",
+     "ex_en": "His pious grandmother said the rosary every evening.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Schöpfung",
+     "en": "God's creation of the world; a created work",
+     "pos": "noun",
+     "plural": "die Schöpfungen",
+     "ex": "Nach der Bibel dauerte die Schöpfung sechs Tage.",
+     "ex_en": "According to the Bible, creation took six days.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Theologie",
+     "en": "theology",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Sie studierte Theologie, wurde aber nie Pfarrerin.",
+     "ex_en": "She studied theology but never became a pastor.",
+     "use": "produce"
+    },
+    {
+     "de": "der Segen",
+     "en": "God's blessing; also (informal) approval",
+     "pos": "noun",
+     "plural": "die Segen",
+     "ex": "Das Brautpaar empfing vor dem Altar den Segen.",
+     "ex_en": "The bridal couple received the blessing before the altar.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Nächstenliebe",
+     "en": "love of other people as a Christian duty",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Nächstenliebe ist ein Grundgedanke des Christentums.",
+     "ex_en": "Charity towards one's neighbour is a basic idea of Christianity.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Demut",
+     "en": "humility",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Preisträger nahm die Auszeichnung mit Demut entgegen.",
+     "ex_en": "The winner accepted the award with humility.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-5-wb-ethik",
+   "title": "Ethik und Moral",
+   "title_en": "Ethics and morality",
+   "words": [
+    {
+     "de": "die Moral",
+     "en": "morals; also the moral of a story",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Moral der Geschichte ist denkbar einfach.",
+     "ex_en": "The moral of the story could hardly be simpler.",
+     "use": "produce"
+    },
+    {
+     "de": "moralisch",
+     "en": "moral",
+     "pos": "adj",
+     "ex": "Rechtlich ist das in Ordnung, moralisch aber fragwürdig.",
+     "ex_en": "Legally that is fine, but morally questionable.",
+     "use": "produce"
+    },
+    {
+     "de": "unmoralisch",
+     "en": "immoral",
+     "pos": "adj",
+     "ex": "Viele halten die hohen Managergehälter für unmoralisch.",
+     "ex_en": "Many consider managers' high salaries to be immoral.",
+     "use": "produce"
+    },
+    {
+     "de": "moralisieren",
+     "en": "to moralise",
+     "pos": "verb",
+     "forms": "moralisiert, moralisierte, hat moralisiert",
+     "ex": "Der Autor zeigt die Missstände, ohne dabei zu moralisieren.",
+     "ex_en": "The author shows the abuses without moralising.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Tugend",
+     "en": "moral quality or excellence",
+     "pos": "noun",
+     "plural": "die Tugenden",
+     "ex": "Pünktlichkeit gilt in Deutschland als klassische Tugend.",
+     "ex_en": "Punctuality is regarded as a classic virtue in Germany.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sitte",
+     "en": "custom; moral norms of a society",
+     "pos": "noun",
+     "plural": "die Sitten",
+     "ex": "Es ist bei uns Sitte, den Gastgebern etwas mitzubringen.",
+     "ex_en": "It is the custom with us to bring something for the hosts.",
+     "use": "produce"
+    },
+    {
+     "de": "sittenwidrig",
+     "en": "contrary to accepted moral standards (legal term)",
+     "pos": "adj",
+     "ex": "Das Gericht erklärte den Vertrag für sittenwidrig und damit nichtig.",
+     "ex_en": "The court declared the contract contrary to public morals and thus void.",
+     "use": "recognise"
+    },
+    {
+     "de": "gewissenhaft",
+     "en": "conscientious, careful",
+     "pos": "adj",
+     "ex": "Die Kommission hat alle Unterlagen gewissenhaft geprüft.",
+     "ex_en": "The commission conscientiously checked all the documents.",
+     "use": "produce"
+    },
+    {
+     "de": "gewissenlos",
+     "en": "without scruples",
+     "pos": "adj",
+     "ex": "Der gewissenlose Unternehmer ließ giftige Abfälle in den Fluss leiten.",
+     "ex_en": "The unscrupulous businessman had toxic waste channelled into the river.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Gewissensfrage",
+     "en": "issue that each person must decide by their own moral sense",
+     "pos": "noun",
+     "plural": "die Gewissensfragen",
+     "ex": "Die Abstimmung über die Sterbehilfe gilt im Parlament als Gewissensfrage.",
+     "ex_en": "The vote on assisted dying counts as a matter of conscience in parliament.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Gewissensbisse (Pl.)",
+     "en": "pangs of guilt",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Wegen der Lüge plagten ihn tagelang Gewissensbisse.",
+     "ex_en": "He was tormented by pangs of guilt about the lie for days.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Menschenwürde",
+     "en": "human dignity",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Artikel 1 des Grundgesetzes erklärt die Menschenwürde für unantastbar.",
+     "ex_en": "Article 1 of the Basic Law declares human dignity inviolable.",
+     "use": "produce"
+    },
+    {
+     "de": "die Grundwerte (Pl.)",
+     "en": "basic values",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Freiheit und Gleichheit gehören zu den Grundwerten der Demokratie.",
+     "ex_en": "Freedom and equality are among the fundamental values of democracy.",
+     "use": "produce"
+    },
+    {
+     "de": "die Heuchelei",
+     "en": "pretending to have higher morals than one does",
+     "pos": "noun",
+     "plural": "die Heucheleien",
+     "ex": "Die Empörung der Partei über die Affäre ist reine Heuchelei.",
+     "ex_en": "The party's outrage about the affair is pure hypocrisy.",
+     "use": "recognise"
+    },
+    {
+     "de": "verwerflich",
+     "en": "morally reprehensible (formal)",
+     "pos": "adj",
+     "ex": "Es ist nicht verwerflich, nach Gewinn zu streben.",
+     "ex_en": "It is not reprehensible to strive for profit.",
+     "use": "recognise"
+    },
+    {
+     "de": "unvertretbar",
+     "en": "impossible to justify",
+     "pos": "adj",
+     "ex": "Die Risiken dieser Versuche sind aus Sicht des Gremiums unvertretbar.",
+     "ex_en": "In the committee's view the risks of these experiments cannot be justified.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Integrität",
+     "en": "integrity",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "An der Integrität der Richterin bestand nie ein Zweifel.",
+     "ex_en": "There was never any doubt about the judge's integrity.",
+     "use": "produce"
+    },
+    {
+     "de": "der Schwangerschaftsabbruch",
+     "en": "medical termination of pregnancy (formal)",
+     "pos": "noun",
+     "plural": "die Schwangerschaftsabbrüche",
+     "ex": "Über den Schwangerschaftsabbruch wird in vielen Ländern erbittert gestritten.",
+     "ex_en": "Abortion is bitterly contested in many countries.",
+     "use": "produce"
+    },
+    {
+     "de": "die Todesstrafe",
+     "en": "capital punishment",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "In der Bundesrepublik ist die Todesstrafe seit 1949 abgeschafft.",
+     "ex_en": "Capital punishment has been abolished in the Federal Republic since 1949.",
+     "use": "produce"
+    },
+    {
+     "de": "die Zivilcourage",
+     "en": "moral courage",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Mit ihrem Eingreifen in der U-Bahn zeigte sie Zivilcourage.",
+     "ex_en": "By intervening on the underground she showed moral courage.",
+     "use": "produce"
+    },
+    {
+     "de": "der Altruismus",
+     "en": "altruism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Auch hinter scheinbarem Altruismus stecken oft eigene Interessen.",
+     "ex_en": "Even behind apparent altruism there are often personal interests.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Eigennutz",
+     "en": "self-interest",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Politiker handelte nicht aus Überzeugung, sondern aus reinem Eigennutz.",
+     "ex_en": "The politician acted not out of conviction but out of pure self-interest.",
+     "use": "recognise"
+    },
+    {
+     "de": "das kleinere Übel",
+     "en": "the less bad of two bad options",
+     "pos": "phrase",
+     "plural": "nur Sg.",
+     "ex": "Viele wählten die Partei nur als das kleinere Übel.",
+     "ex_en": "Many voted for the party only as the lesser evil.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Habgier",
+     "en": "excessive desire for wealth",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Vor Gericht nannte die Staatsanwältin Habgier als Motiv für den Mord.",
+     "ex_en": "In court the prosecutor gave greed as the motive for the murder.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Eitelkeit",
+     "en": "excessive pride in one's looks or abilities",
+     "pos": "noun",
+     "plural": "die Eitelkeiten",
+     "ex": "Seine Eitelkeit ließ es nicht zu, einen Fehler einzugestehen.",
+     "ex_en": "His vanity did not allow him to admit a mistake.",
+     "use": "produce"
+    },
+    {
+     "de": "selbstlos",
+     "en": "selfless",
+     "pos": "adj",
+     "ex": "Die Helfer kümmerten sich selbstlos um die Verletzten.",
+     "ex_en": "The helpers selflessly looked after the injured.",
+     "use": "produce"
+    },
+    {
+     "de": "die Vergeltung",
+     "en": "retaliation for a wrong",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Armee kündigte Vergeltung für den Angriff an.",
+     "ex_en": "The army announced retaliation for the attack.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Schande",
+     "en": "deep public disgrace",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Es ist eine Schande, wie die Stadt mit ihren Obdachlosen umgeht.",
+     "ex_en": "It is a disgrace how the city treats its homeless people.",
+     "use": "recognise"
+    },
+    {
+     "de": "schamlos",
+     "en": "shameless",
+     "pos": "adj",
+     "ex": "Die Firma nutzte die Notlage ihrer Kunden schamlos aus.",
+     "ex_en": "The company shamelessly exploited its customers' plight.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Anstand",
+     "en": "decent behaviour",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Anstand gebietet, sich bei den Betroffenen zu entschuldigen.",
+     "ex_en": "Decency demands apologising to those affected.",
+     "use": "produce"
+    },
+    {
+     "de": "die Gesinnung",
+     "en": "one's underlying moral or political convictions",
+     "pos": "noun",
+     "plural": "die Gesinnungen",
+     "ex": "Wegen seiner politischen Gesinnung verlor er im Dritten Reich seine Stelle.",
+     "ex_en": "He lost his job under the Third Reich because of his political convictions.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Zwickmühle",
+     "en": "situation with only bad options, predicament",
+     "pos": "noun",
+     "plural": "die Zwickmühlen",
+     "ex": "Die Ministerin steckt in einer Zwickmühle: Beide Lösungen schaden ihr.",
+     "ex_en": "The minister is in a predicament: both solutions harm her.",
+     "use": "recognise"
+    }
+   ]
+  }
+ ]
+}

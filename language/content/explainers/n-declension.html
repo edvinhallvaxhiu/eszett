@@ -1,0 +1,74 @@
+<!--card {"id": "n-declension", "title": "n-Deklination: -n or -en almost everywhere", "level": "B1", "summary": "Some masculine nouns add -n or -en in every case except the nominative singular: der Student, den Studenten, dem Studenten, des Studenten.", "points": ["b1-09/n-deklination"]} -->
+<style>
+  .nd-stage { gap: 5px; }
+  .nd-row { display: grid; grid-template-columns: 4.6rem 3.3rem auto; justify-content: start; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 10px; }
+  .nd-case { font-size: 12px; font-weight: 600; }
+  .nd-row .ex-tok { padding: 3px 8px; font-size: 16px; }
+  .nd-row .ex-tok.on { background: var(--accent-soft); }
+  .nd-art { justify-content: center; }
+  .nd-row .ex-end:not(.ex-hide) { transition-delay: .3s; }
+  @media (prefers-reduced-motion: reduce) { .nd-row .ex-end:not(.ex-hide) { transition-delay: 0s; } }
+</style>
+<p class="ex-idea">Some masculine nouns add <b>-n</b> or <b>-en</b> in every case except the nominative singular.</p>
+<div class="ex-steps">
+  <div class="ex-stage nd-stage">
+    <div class="nd-row bg-nom">
+      <span class="nd-case c-nom">Nominative</span>
+      <span class="ex-tok nd-art c-nom" data-t="a-nom">der</span>
+      <span class="ex-tok" data-t="n-nom">Student</span>
+    </div>
+    <div class="nd-row bg-akk">
+      <span class="nd-case c-akk">Accusative</span>
+      <span class="ex-tok nd-art c-akk" data-t="a-akk">den</span>
+      <span class="ex-tok" data-t="n-akk">Student<span class="ex-end c-akk" data-t="e-akk">en</span></span>
+    </div>
+    <div class="nd-row bg-dat">
+      <span class="nd-case c-dat">Dative</span>
+      <span class="ex-tok nd-art c-dat" data-t="a-dat">dem</span>
+      <span class="ex-tok" data-t="n-dat">Student<span class="ex-end c-dat" data-t="e-dat">en</span></span>
+    </div>
+    <div class="nd-row bg-gen">
+      <span class="nd-case c-gen">Genitive</span>
+      <span class="ex-tok nd-art c-gen" data-t="a-gen">des</span>
+      <span class="ex-tok" data-t="n-gen">Student<span class="ex-end c-gen" data-t="e-gen">en</span></span>
+    </div>
+  </div>
+  <div class="ex-step" data-on="n-nom"><b class="c-nom">Nominative singular:</b> no ending.<br><span class="de" data-say="Der Student wohnt neben mir.">Der Student wohnt neben mir.</span><br><span class="en">The student lives next door to me.</span></div>
+  <div class="ex-step" data-show="a-akk n-akk e-akk" data-on="n-akk"><b class="c-akk">Accusative:</b> the noun takes -en.<br><span class="de" data-say="Ich sehe den Studenten oft im Bus.">Ich sehe den Student<b class="c-akk">en</b> oft im Bus.</span><br><span class="en">I often see the student on the bus.</span></div>
+  <div class="ex-step" data-show="a-dat n-dat e-dat" data-on="n-dat"><b class="c-dat">Dative:</b> -en again.<br><span class="de" data-say="Wir helfen dem Studenten beim Umzug.">Wir helfen dem Student<b class="c-dat">en</b> beim Umzug.</span><br><span class="en">We're helping the student move house.</span></div>
+  <div class="ex-step" data-show="a-gen n-gen e-gen" data-on="n-gen"><b class="c-gen">Genitive:</b> -en too, with no extra -s.<br><span class="de" data-say="Das Zimmer des Studenten ist klein.">Das Zimmer des Student<b class="c-gen">en</b> ist klein.</span><br><span class="en">The student's room is small.</span></div>
+</div>
+<p>The plural has the ending too: <span class="de" data-say="die Studenten">die Studenten</span> <span class="en">(the students)</span>.</p>
+<div class="ex-list">
+  <p class="ex-label">Other nouns: just -n after a final -e, mostly -en otherwise (but den Herrn, den Nachbarn)</p>
+  <div class="ex-ex"><span class="de" data-say="Ich rufe den Kunden morgen an.">Ich rufe den Kunde<b class="c-akk">n</b> morgen an.</span><span class="en">I'll call the customer tomorrow. (der Kunde)</span></div>
+  <div class="ex-ex"><span class="de" data-say="Wir zeigen dem Touristen den Weg.">Wir zeigen dem Tourist<b class="c-dat">en</b> den Weg.</span><span class="en">We're showing the tourist the way. (der Tourist)</span></div>
+</div>
+<p class="ex-pitfall">This group is mostly masculine nouns for people ending in -e, -ent, -ant or -ist, plus a few you just learn, like <span class="de">der Mensch</span> <span class="en">(the person)</span>. Many other masculine nouns for people don't take the ending: <span class="de">der Lehrer</span> <span class="en">(the teacher)</span> gives <span class="de">den Lehrer</span>, <span class="de">dem Lehrer</span>, and the normal genitive <span class="de">des Lehrers</span>.</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">I'm helping my <b>colleague</b>. (der Kollege)</span><span class="ex-a de">Ich helfe meinem Kollegen.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">the <b>intern's</b> desk (der Praktikant)</span><span class="ex-a de">der Schreibtisch des Praktikanten</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Kennst du den ___ von nebenan? (der Junge)", "answers": ["Jungen"], "en": "Do you know the boy from next door?", "explain": "Accusative singular of a noun ending in -e: just add -n."},
+{"type": "gap", "prompt": "Die Ärztin spricht mit dem ___. (der Patient)", "answers": ["Patienten"], "en": "The doctor is talking to the patient.", "explain": "mit takes the dative, and nouns in -ent add -en."},
+{"type": "gap", "prompt": "Das Auto des ___ steht vor dem Haus. (der Polizist)", "answers": ["Polizisten"], "en": "The police officer's car is parked in front of the house.", "explain": "Genitive: -en, with no extra -s."},
+{"type": "gap", "prompt": "Ich kenne keinen ___ in dieser Stadt. (der Mensch)", "answers": ["Menschen"], "en": "I don't know a single person in this town.", "explain": "der Mensch is one of the nouns you just learn: den Menschen, dem Menschen, des Menschen."},
+{"type": "gap", "prompt": "Ich schreibe ___ Schneider eine E-Mail. (Herr)", "answers": ["Herrn"], "en": "I'm writing Mr Schneider an email.", "explain": "Herr takes just -n in the singular, even in front of a name."},
+{"type": "choice", "prompt": "Morgen besuche ich ___.", "options": ["meinen Neffe", "meinen Neffen", "meinem Neffen"], "answer": 1, "explain": "besuchen takes the accusative, and der Neffe ends in -e, so it adds -n: meinen Neffen."},
+{"type": "choice", "prompt": "Die Adresse ___ fehlt noch.", "options": ["des Kunde", "des Kundens", "des Kunden"], "answer": 2, "explain": "The genitive of der Kunde is des Kunden. These nouns take no extra -s."},
+{"type": "choice", "prompt": "___ wartet schon vor der Tür.", "options": ["Der Kollege", "Der Kollegen", "Den Kollegen"], "answer": 0, "explain": "He is the subject, so this is the nominative singular, the one form with no ending."},
+{"type": "choice", "prompt": "Which noun adds -en in the accusative?", "options": ["der Vater", "der Journalist", "der Bäcker"], "answer": 1, "explain": "Nouns in -ist belong to this group: den Journalisten. The others stay the same: den Vater, den Bäcker."},
+{"type": "choice", "prompt": "Wir danken ___ für das Geschenk.", "options": ["unserem Freund", "unserem Freunden", "unseren Freund"], "answer": 0, "explain": "danken takes the dative. der Freund is not in this group, so it has no ending in the dative singular."},
+{"type": "gap", "prompt": "Ich gebe dem ___ und dem ___ einen Kaffee. (der Student, der Kollege)", "answers": ["Studenten | Kollegen"], "en": "I'm giving the student and the colleague a coffee.", "explain": "Both are dative. Student adds -en, and Kollege adds just -n after its final -e."},
+{"type": "transform", "prompt": "Start with 'Morgen treffen wir' and use this as the object: der Kollege aus Berlin", "answers": ["Morgen treffen wir den Kollegen aus Berlin."], "explain": "As the object, der Kollege becomes den Kollegen."},
+{"type": "transform", "prompt": "Change to the plural: Der Experte kommt morgen.", "answers": ["Die Experten kommen morgen."], "explain": "The plural has the ending too, even in the nominative."},
+{"type": "transform", "prompt": "Say whose it is, using the genitive: das Handy + der Junge", "answers": ["das Handy des Jungen", "Das Handy des Jungen", "Das ist das Handy des Jungen."], "explain": "des Jungen: -n, with no extra -s."},
+{"type": "order", "words": ["Kollegen", "hilft", "Anna", "heute", "dem", "."], "answers": ["Anna hilft dem Kollegen heute.", "Anna hilft heute dem Kollegen.", "Heute hilft Anna dem Kollegen.", "Dem Kollegen hilft Anna heute.", "Dem Kollegen hilft heute Anna.", "Heute hilft dem Kollegen Anna."], "explain": "helfen takes the dative, so dem Kollegen."},
+{"type": "order", "words": ["Präsidenten", "Die", "Rede", "des", "war", "kurz", "."], "answers": ["Die Rede des Präsidenten war kurz."], "explain": "des Präsidenten is the genitive and follows the noun it belongs to."},
+{"type": "order", "words": ["glaube", "Nachbarn", "Ich", "der", ",", "kennt", "dass", "Junge", "den", "."], "answers": ["Ich glaube, dass der Junge den Nachbarn kennt.", "Ich glaube, dass den Nachbarn der Junge kennt."], "explain": "der Junge is the subject, with no ending. den Nachbarn is the object, with -n. The verb goes last after dass."},
+{"type": "translate", "prompt": "I know this tourist. (der Tourist)", "answers": ["Ich kenne diesen Touristen.", "Diesen Touristen kenne ich."], "explain": "kennen takes the accusative: diesen Touristen."},
+{"type": "translate", "prompt": "I'm talking to Mr Klein and his neighbour. (der Nachbar)", "answers": ["Ich spreche mit Herrn Klein und seinem Nachbarn.", "Ich rede mit Herrn Klein und seinem Nachbarn.", "Mit Herrn Klein und seinem Nachbarn spreche ich.", "Mit Herrn Klein und seinem Nachbarn rede ich.", "Ich spreche mit Herrn Klein und dessen Nachbarn.", "Ich rede mit Herrn Klein und dessen Nachbarn.", "Ich spreche mit Herrn Klein und mit seinem Nachbarn.", "Ich rede mit Herrn Klein und mit seinem Nachbarn.", "Ich spreche gerade mit Herrn Klein und seinem Nachbarn.", "Ich rede gerade mit Herrn Klein und seinem Nachbarn.", "Ich unterhalte mich mit Herrn Klein und seinem Nachbarn.", "Ich unterhalte mich gerade mit Herrn Klein und seinem Nachbarn.", "Ich spreche gerade mit Herrn Klein und mit seinem Nachbarn.", "Ich rede gerade mit Herrn Klein und mit seinem Nachbarn.", "Gerade spreche ich mit Herrn Klein und seinem Nachbarn.", "Gerade rede ich mit Herrn Klein und seinem Nachbarn."], "explain": "After mit, both are dative. Herr and Nachbar each take just -n."},
+{"type": "translate", "prompt": "The customer is thanking the baker and his colleague. (der Kunde, der Kollege)", "answers": ["Der Kunde dankt dem Bäcker und seinem Kollegen.", "Der Kunde dankt dem Bäcker und dessen Kollegen.", "Dem Bäcker und seinem Kollegen dankt der Kunde.", "Der Kunde bedankt sich beim Bäcker und seinem Kollegen.", "Der Kunde bedankt sich bei dem Bäcker und seinem Kollegen.", "Der Kunde bedankt sich beim Bäcker und dessen Kollegen.", "Der Kunde bedankt sich bei dem Bäcker und dessen Kollegen.", "Der Kunde bedankt sich beim Bäcker und bei seinem Kollegen.", "Der Kunde bedankt sich bei dem Bäcker und bei seinem Kollegen.", "Der Kunde bedankt sich beim Bäcker und bei dessen Kollegen.", "Dem Bäcker und dessen Kollegen dankt der Kunde.", "Beim Bäcker und seinem Kollegen bedankt sich der Kunde."], "explain": "der Kunde is the subject, so no ending. der Bäcker isn't in this group, so dem Bäcker, but seinem Kollegen takes -n."}
+] -->

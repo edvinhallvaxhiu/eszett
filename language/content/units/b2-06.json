@@ -1,0 +1,1144 @@
+{
+ "id": "b2-06",
+ "level": "B2",
+ "title": "Gesundheit und Psychologie",
+ "title_en": "Health and psychology",
+ "can_do": [
+  "Understand popular-science articles about mental health, habits and happiness research",
+  "Express degrees of certainty and report claims with subjective modal verbs (muss, dürfte, kann, soll, will)",
+  "Make suppositions about the past with Futur II and adverbs such as wohl and vermutlich",
+  "Talk sensitively with someone about stress, speculate about causes and suggest solutions",
+  "Write a forum post weighing up the effects of smartphones on well-being"
+ ],
+ "words": [
+  {
+   "de": "die Psyche",
+   "en": "psyche, mind",
+   "pos": "noun",
+   "plural": "die Psychen",
+   "ex": "Dauerstress schadet nicht nur dem Körper, sondern auch der Psyche.",
+   "ex_en": "Constant stress harms not only the body but also the mind."
+  },
+  {
+   "de": "die Psychologie",
+   "en": "psychology",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Sie hat in Heidelberg Psychologie studiert.",
+   "ex_en": "She studied psychology in Heidelberg."
+  },
+  {
+   "de": "der Psychologe / die Psychologin",
+   "en": "psychologist (n-Deklination: den/dem/des Psychologen)",
+   "pos": "noun",
+   "plural": "die Psychologen / die Psychologinnen",
+   "ex": "Die Psychologin rät, feste Pausen einzuplanen.",
+   "ex_en": "The psychologist advises scheduling fixed breaks."
+  },
+  {
+   "de": "die Psychotherapie",
+   "en": "psychotherapy",
+   "pos": "noun",
+   "plural": "die Psychotherapien",
+   "ex": "Die Krankenkasse übernimmt die Kosten für die Psychotherapie.",
+   "ex_en": "The health insurance covers the cost of psychotherapy."
+  },
+  {
+   "de": "der Therapeut / die Therapeutin",
+   "en": "therapist (n-Deklination: den/dem/des Therapeuten)",
+   "pos": "noun",
+   "plural": "die Therapeuten / die Therapeutinnen",
+   "ex": "Er hat endlich einen Therapeuten gefunden, der Zeit für ihn hat.",
+   "ex_en": "He has finally found a therapist who has time for him."
+  },
+  {
+   "de": "die Depression",
+   "en": "depression",
+   "pos": "noun",
+   "plural": "die Depressionen",
+   "ex": "Eine Depression ist eine ernsthafte Krankheit, keine schlechte Laune.",
+   "ex_en": "Depression is a serious illness, not a bad mood."
+  },
+  {
+   "de": "die Angststörung",
+   "en": "anxiety disorder",
+   "pos": "noun",
+   "plural": "die Angststörungen",
+   "ex": "Angststörungen gehören zu den häufigsten psychischen Erkrankungen.",
+   "ex_en": "Anxiety disorders are among the most common mental illnesses."
+  },
+  {
+   "de": "die Erkrankung",
+   "en": "illness, disease",
+   "pos": "noun",
+   "plural": "die Erkrankungen",
+   "ex": "Psychische Erkrankungen sind oft der Grund für lange Krankschreibungen.",
+   "ex_en": "Mental illnesses are often the reason for long periods of sick leave."
+  },
+  {
+   "de": "das Burn-out",
+   "en": "burnout",
+   "pos": "noun",
+   "plural": "die Burn-outs",
+   "ex": "Nach Jahren mit 60-Stunden-Wochen hatte sie ein Burn-out.",
+   "ex_en": "After years of 60-hour weeks she had burnout."
+  },
+  {
+   "de": "die Erschöpfung",
+   "en": "exhaustion",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Ständige Erschöpfung kann ein Warnsignal sein.",
+   "ex_en": "Constant exhaustion can be a warning sign."
+  },
+  {
+   "de": "die Resilienz",
+   "en": "resilience",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Resilienz kann man bis zu einem gewissen Grad trainieren.",
+   "ex_en": "Resilience can be trained to a certain degree."
+  },
+  {
+   "de": "die Gewohnheit",
+   "en": "habit",
+   "pos": "noun",
+   "plural": "die Gewohnheiten",
+   "ex": "Alte Gewohnheiten legt man nur schwer ab.",
+   "ex_en": "Old habits are hard to break."
+  },
+  {
+   "de": "das Verhalten",
+   "en": "behaviour",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Sein Verhalten hat sich in den letzten Wochen stark verändert.",
+   "ex_en": "His behaviour has changed a lot in recent weeks."
+  },
+  {
+   "de": "die Motivation",
+   "en": "motivation",
+   "pos": "noun",
+   "plural": "–",
+   "ex": "Im Winter fehlt mir oft die Motivation, Sport zu machen.",
+   "ex_en": "In winter I often lack the motivation to do sport."
+  },
+  {
+   "de": "die Selbstdisziplin",
+   "en": "self-discipline",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Für ein Fernstudium braucht man viel Selbstdisziplin.",
+   "ex_en": "You need a lot of self-discipline for distance learning."
+  },
+  {
+   "de": "die Glücksforschung",
+   "en": "happiness research",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Die Glücksforschung untersucht, was Menschen zufrieden macht.",
+   "ex_en": "Happiness research studies what makes people content."
+  },
+  {
+   "de": "die Zufriedenheit",
+   "en": "contentment, satisfaction",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Die Zufriedenheit mit dem Job hängt stark vom Team ab.",
+   "ex_en": "Job satisfaction depends heavily on the team."
+  },
+  {
+   "de": "das Wohlbefinden",
+   "en": "well-being",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Bewegung an der frischen Luft steigert das Wohlbefinden.",
+   "ex_en": "Exercise in the fresh air increases well-being."
+  },
+  {
+   "de": "die Achtsamkeit",
+   "en": "mindfulness",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "In dem Kurs lernt man Übungen zur Achtsamkeit.",
+   "ex_en": "In the course you learn mindfulness exercises."
+  },
+  {
+   "de": "die Bildschirmzeit",
+   "en": "screen time",
+   "pos": "noun",
+   "plural": "–",
+   "ex": "Meine Bildschirmzeit liegt bei fünf Stunden am Tag – viel zu viel.",
+   "ex_en": "My screen time is five hours a day – far too much."
+  },
+  {
+   "de": "der Schlafmangel",
+   "en": "lack of sleep",
+   "pos": "noun",
+   "plural": "nur Sg.",
+   "ex": "Schlafmangel macht reizbar und unkonzentriert.",
+   "ex_en": "Lack of sleep makes you irritable and unable to concentrate."
+  },
+  {
+   "de": "das Gehirn",
+   "en": "brain",
+   "pos": "noun",
+   "plural": "die Gehirne",
+   "ex": "Das Gehirn braucht Pausen, um Informationen zu verarbeiten.",
+   "ex_en": "The brain needs breaks to process information."
+  },
+  {
+   "de": "das Hormon",
+   "en": "hormone",
+   "pos": "noun",
+   "plural": "die Hormone",
+   "ex": "Beim Sport schüttet der Körper Glückshormone aus.",
+   "ex_en": "During exercise the body releases happiness hormones."
+  },
+  {
+   "de": "die Ursache",
+   "en": "cause",
+   "pos": "noun",
+   "plural": "die Ursachen",
+   "ex": "Die Ursachen für Schlafstörungen sind vielfältig.",
+   "ex_en": "The causes of sleep disorders are varied."
+  },
+  {
+   "de": "das Symptom",
+   "en": "symptom",
+   "pos": "noun",
+   "plural": "die Symptome",
+   "ex": "Typische Symptome sind Müdigkeit und Antriebslosigkeit.",
+   "ex_en": "Typical symptoms are tiredness and lack of drive."
+  },
+  {
+   "de": "der Therapieplatz",
+   "en": "place in therapy (with a therapist)",
+   "pos": "noun",
+   "plural": "die Therapieplätze",
+   "ex": "Auf einen Therapieplatz wartet man oft mehrere Monate.",
+   "ex_en": "You often wait several months for a place in therapy."
+  },
+  {
+   "de": "das Stigma",
+   "en": "stigma",
+   "pos": "noun",
+   "plural": "die Stigmata / die Stigmen",
+   "ex": "Psychische Krankheiten sind immer noch mit einem Stigma verbunden.",
+   "ex_en": "Mental illnesses still carry a stigma."
+  },
+  {
+   "de": "der Rückfall",
+   "en": "relapse",
+   "pos": "noun",
+   "plural": "die Rückfälle",
+   "ex": "Nach drei Monaten ohne Zigarette hatte er einen Rückfall.",
+   "ex_en": "After three months without a cigarette he relapsed."
+  },
+  {
+   "de": "die Sucht",
+   "en": "addiction",
+   "pos": "noun",
+   "plural": "die Süchte",
+   "ex": "Die Grenze zwischen Gewohnheit und Sucht ist manchmal fließend.",
+   "ex_en": "The line between habit and addiction is sometimes blurred."
+  },
+  {
+   "de": "die Belohnung",
+   "en": "reward",
+   "pos": "noun",
+   "plural": "die Belohnungen",
+   "ex": "Unser Gehirn reagiert stark auf schnelle Belohnungen.",
+   "ex_en": "Our brain responds strongly to quick rewards."
+  },
+  {
+   "de": "sich erholen von + Dat.",
+   "en": "to recover from",
+   "pos": "verb",
+   "forms": "erholt sich, erholte sich, hat sich erholt",
+   "ex": "Von dem Burn-out hat sie sich nur langsam erholt.",
+   "ex_en": "She recovered only slowly from the burnout."
+  },
+  {
+   "de": "bewältigen",
+   "en": "to cope with, manage, overcome",
+   "pos": "verb",
+   "forms": "bewältigt, bewältigte, hat bewältigt",
+   "ex": "Mit Unterstützung lässt sich eine Krise leichter bewältigen.",
+   "ex_en": "A crisis is easier to cope with when you have support."
+  },
+  {
+   "de": "die Veranlagung",
+   "en": "predisposition, disposition",
+   "pos": "noun",
+   "ex": "Für Depressionen kann es eine genetische Veranlagung geben.",
+   "ex_en": "There can be a genetic predisposition to depression.",
+   "plural": "die Veranlagungen"
+  },
+  {
+   "de": "sich etwas angewöhnen",
+   "en": "to get into the habit of something; separable",
+   "pos": "verb",
+   "forms": "gewöhnt sich an, gewöhnte sich an, hat sich angewöhnt",
+   "ex": "Ich habe mir angewöhnt, abends das Handy auszuschalten.",
+   "ex_en": "I've got into the habit of switching my phone off in the evening."
+  },
+  {
+   "de": "sich etwas abgewöhnen",
+   "en": "to break the habit of, give up; separable",
+   "pos": "verb",
+   "forms": "gewöhnt sich ab, gewöhnte sich ab, hat sich abgewöhnt",
+   "ex": "Er will sich das Rauchen endgültig abgewöhnen.",
+   "ex_en": "He wants to give up smoking for good."
+  },
+  {
+   "de": "leiden an / unter + Dat.",
+   "en": "to suffer from",
+   "pos": "verb",
+   "forms": "leidet, litt, hat gelitten",
+   "ex": "Viele Studierende leiden unter Prüfungsangst.",
+   "ex_en": "Many students suffer from exam anxiety."
+  },
+  {
+   "de": "vorbeugen + Dat.",
+   "en": "to prevent; separable",
+   "pos": "verb",
+   "forms": "beugt vor, beugte vor, hat vorgebeugt",
+   "ex": "Regelmäßige Bewegung beugt vielen Krankheiten vor.",
+   "ex_en": "Regular exercise prevents many illnesses."
+  },
+  {
+   "de": "grübeln über + Akk.",
+   "en": "to brood, ruminate about",
+   "pos": "verb",
+   "forms": "grübelt, grübelte, hat gegrübelt",
+   "ex": "Nachts liege ich oft wach und grüble über die Arbeit.",
+   "ex_en": "At night I often lie awake brooding about work."
+  },
+  {
+   "de": "verdrängen",
+   "en": "to suppress, repress; to push out",
+   "pos": "verb",
+   "forms": "verdrängt, verdrängte, hat verdrängt",
+   "ex": "Jahrelang hat er seine Probleme einfach verdrängt.",
+   "ex_en": "For years he simply suppressed his problems."
+  },
+  {
+   "de": "vermuten",
+   "en": "to suspect, presume",
+   "pos": "verb",
+   "forms": "vermutet, vermutete, hat vermutet",
+   "ex": "Die Ärztin vermutet, dass der Stress die Ursache ist.",
+   "ex_en": "The doctor suspects that stress is the cause."
+  },
+  {
+   "de": "sich überwinden",
+   "en": "to force oneself, overcome one's reluctance",
+   "pos": "verb",
+   "forms": "überwindet sich, überwand sich, hat sich überwunden",
+   "ex": "Ich musste mich überwinden, zum ersten Mal über meine Ängste zu sprechen.",
+   "ex_en": "I had to force myself to talk about my fears for the first time."
+  },
+  {
+   "de": "psychisch",
+   "en": "mental, psychological",
+   "pos": "adj",
+   "ex": "Psychische Gesundheit ist genauso wichtig wie körperliche.",
+   "ex_en": "Mental health is just as important as physical health."
+  },
+  {
+   "de": "erschöpft",
+   "en": "exhausted",
+   "pos": "adj",
+   "ex": "Nach der Nachtschicht war sie völlig erschöpft.",
+   "ex_en": "After the night shift she was completely exhausted."
+  },
+  {
+   "de": "ausgeglichen",
+   "en": "balanced, even-tempered",
+   "pos": "adj",
+   "ex": "Seit er meditiert, wirkt er viel ausgeglichener.",
+   "ex_en": "Since he started meditating he seems much more balanced."
+  },
+  {
+   "de": "belastbar",
+   "en": "resilient, able to cope with pressure",
+   "pos": "adj",
+   "ex": "In Stellenanzeigen wird oft eine belastbare Persönlichkeit gesucht.",
+   "ex_en": "Job adverts often ask for someone who copes well with pressure."
+  },
+  {
+   "de": "vermutlich",
+   "en": "presumably, probably",
+   "pos": "adv",
+   "ex": "Die Wartezeit beträgt vermutlich drei Monate.",
+   "ex_en": "The waiting time is presumably three months."
+  },
+  {
+   "de": "die Selbstfürsorge",
+   "en": "self-care",
+   "pos": "noun",
+   "ex": "Selbstfürsorge hat nichts mit Egoismus zu tun.",
+   "ex_en": "Self-care has nothing to do with selfishness.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "offenbar",
+   "en": "evidently, apparently",
+   "pos": "adv",
+   "ex": "Die Methode wirkt offenbar nicht bei allen.",
+   "ex_en": "The method evidently doesn't work for everyone."
+  },
+  {
+   "de": "zweifellos",
+   "en": "undoubtedly",
+   "pos": "adv",
+   "ex": "Schlaf ist zweifellos einer der wichtigsten Faktoren für die Gesundheit.",
+   "ex_en": "Sleep is undoubtedly one of the most important factors for health."
+  },
+  {
+   "de": "professionelle Hilfe in Anspruch nehmen",
+   "en": "to seek professional help",
+   "pos": "phrase",
+   "ex": "Wer länger als zwei Wochen niedergeschlagen ist, sollte professionelle Hilfe in Anspruch nehmen.",
+   "ex_en": "Anyone who feels low for more than two weeks should seek professional help."
+  },
+  {
+   "de": "eine Gewohnheit ablegen",
+   "en": "to break a habit",
+   "pos": "phrase",
+   "ex": "Es dauert Wochen, eine Gewohnheit abzulegen.",
+   "ex_en": "It takes weeks to break a habit."
+  },
+  {
+   "de": "an seine Grenzen stoßen",
+   "en": "to reach one's limits",
+   "pos": "phrase",
+   "ex": "Bei der Pflege ihrer Mutter ist sie an ihre Grenzen gestoßen.",
+   "ex_en": "Caring for her mother, she reached her limits."
+  },
+  {
+   "de": "jemandem zu schaffen machen",
+   "en": "to trouble someone, give someone a hard time",
+   "pos": "phrase",
+   "ex": "Die Dunkelheit im Winter macht mir sehr zu schaffen.",
+   "ex_en": "The darkness in winter really gets to me."
+  },
+  {
+   "de": "auf andere Gedanken kommen",
+   "en": "to take one's mind off things",
+   "pos": "phrase",
+   "ex": "Beim Joggen komme ich auf andere Gedanken.",
+   "ex_en": "Jogging takes my mind off things."
+  },
+  {
+   "de": "zur Ruhe kommen",
+   "en": "to calm down, find peace",
+   "pos": "phrase",
+   "ex": "Im Urlaub komme ich endlich zur Ruhe.",
+   "ex_en": "On holiday I finally get to relax."
+  },
+  {
+   "de": "sich etwas Gutes tun",
+   "en": "to treat oneself, do something good for oneself",
+   "pos": "phrase",
+   "ex": "Tu dir mal was Gutes und geh in die Sauna!",
+   "ex_en": "Treat yourself and go to the sauna!"
+  },
+  {
+   "de": "Glückshormone ausschütten",
+   "en": "to release happiness hormones",
+   "pos": "phrase",
+   "ex": "Beim Lachen schüttet der Körper Glückshormone aus.",
+   "ex_en": "When you laugh your body releases happiness hormones."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "modalverben-subjektiv",
+   "title": "Modalverben in subjektiver Bedeutung: soll, will, muss, dürfte, kann",
+   "explain": "Modal verbs have two kinds of meaning. **Objectively** they describe the subject's ability, obligation or wish: *Sie muss arbeiten* (she has to work). **Subjectively** they show what the **speaker** thinks about how likely something is, or where the information comes from: *Sie muss krank sein* (she must be ill — I'm almost sure). B2 texts, especially news and science journalism, use the subjective meanings all the time.\n\n| modal | meaning | paraphrase | example |\n|---|---|---|---|\n| **muss** | I'm almost certain | *bestimmt, sicher* | *Sie **muss** krank sein.* |\n| **dürfte** | probably | *wahrscheinlich* | *Das **dürfte** stimmen.* |\n| **kann / könnte** | possibly | *vielleicht* | *Das **kann / könnte** stimmen.* |\n| **kann nicht** | impossible | *unmöglich* | *Das **kann nicht** stimmen.* |\n| **soll** | others say so | *man sagt, es heißt* | *Lachen **soll** gesund sein.* |\n| **will** | the subject claims it | *er behauptet* | *Er **will** nie krank gewesen sein.* |\n\n*muss → dürfte → kann/könnte* is a scale from most to least certain. *soll* and *will* are about the **source**: *soll* = hearsay (you know it from b2-03), *will* = the person claims it about themselves, and the speaker has doubts.\n\n**Talking about the past.** Keep the modal in the **present** and use the **Infinitiv Perfekt** (Partizip II + *haben/sein*):\n- *Sie **muss** den Termin **vergessen haben**.* — She must have forgotten the appointment.\n- *Er **will** schon um sechs **joggen gegangen sein**.* — He claims to have gone jogging at six.\n- *Das **dürfte** an dem Schlafmangel **gelegen haben**.* — That was probably down to the lack of sleep.\n\nCompare the objective past: *Sie **musste** den Termin absagen* — she **had to** cancel the appointment.\n\n**Examples**\n- *Er sieht furchtbar aus. Er **muss** die ganze Nacht gegrübelt haben.* — He looks terrible. He must have been brooding all night.\n- *Die Wartezeit **dürfte** bei drei bis sechs Monaten liegen.* — The waiting time is probably three to six months.\n- *Der Patient **will** die Tabletten regelmäßig genommen haben.* — The patient claims to have taken the tablets regularly (but I'm not sure).\n\n**Step by step**\n1. Decide how sure you are (or where the information comes from) and pick the modal.\n2. Conjugate the modal for the subject — normally in the present.\n3. Present situation: infinitive at the end. Past situation: Partizip II + *haben/sein* at the end.\n\n**Pitfalls**\n- ***muss nicht*** means \"not necessarily\", ***kann nicht*** means \"impossible\": *Das muss nicht stimmen* (it isn't necessarily true) ≠ *Das kann nicht stimmen* (it can't be true).\n- English *should* is not *soll*: *Das sollte stimmen* = \"that should be right (I expect)\", while *Das soll stimmen* = \"it's said to be right\".\n- *will* here has nothing to do with the future: *Er will das gesehen haben* = he claims he saw it.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Sie ist seit Tagen nicht im Büro. Sie ___ krank sein. (I'm almost sure)",
+     "answers": [
+      "muss"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Medikament ist neu. Es ___ Nebenwirkungen haben. (it's possible)",
+     "answers": [
+      "kann",
+      "könnte"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Studie kommt von einer seriösen Uni. Ihre Ergebnisse ___ stimmen. (probably)",
+     "answers": [
+      "dürften"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Man sagt, dass Lachen das Immunsystem stärkt. → Lachen ___ das Immunsystem stärken.",
+     "answers": [
+      "soll"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Er behauptet, dass er die Studie nicht kennt. → Er ___ die Studie nicht kennen.",
+     "answers": [
+      "will"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich bin sicher, dass sie den Termin vergessen hat. → Sie muss den Termin vergessen ___.",
+     "answers": [
+      "haben"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Er behauptet, er sei schon um sechs Uhr joggen gegangen. → Er will schon um sechs Uhr joggen gegangen ___.",
+     "answers": [
+      "sein"
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "*Das kann nicht stimmen.* means:",
+     "options": [
+      "That's impossible.",
+      "That isn't necessarily true.",
+      "That's probably true."
+     ],
+     "answer": 0,
+     "explain": "*kann nicht* (subjective) = impossible. 'Not necessarily' would be *muss nicht*."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Sie soll eine Therapie gemacht haben.* – Where does the information come from?",
+     "options": [
+      "Other people say so.",
+      "She says so herself.",
+      "The speaker is sure of it."
+     ],
+     "answer": 0,
+     "explain": "*soll* = hearsay. If she said it herself, it would be *Sie will …*"
+    },
+    {
+     "type": "choice",
+     "prompt": "*Der Patient will die Tabletten regelmäßig genommen haben.*",
+     "options": [
+      "The patient claims he took them regularly – the speaker has doubts.",
+      "The patient wants to take them regularly.",
+      "The patient had to take them regularly."
+     ],
+     "answer": 0,
+     "explain": "Subjective *will* + Infinitiv Perfekt = the subject claims something about his own past."
+    },
+    {
+     "type": "choice",
+     "prompt": "Order from most certain to least certain:",
+     "options": [
+      "muss – dürfte – könnte",
+      "könnte – dürfte – muss",
+      "dürfte – muss – könnte"
+     ],
+     "answer": 0,
+     "explain": "*muss* ≈ certain, *dürfte* ≈ probably, *könnte* ≈ possibly."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is about obligation, not probability?",
+     "options": [
+      "Sie musste gestern lange arbeiten.",
+      "Sie muss gestern lange gearbeitet haben.",
+      "Sie dürfte gestern lange gearbeitet haben."
+     ],
+     "answer": 0,
+     "explain": "Objective past: *musste* + infinitive. Subjective: modal in the present + Infinitiv Perfekt."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use a modal verb: Ich bin ziemlich sicher, dass er Liebeskummer hat.",
+     "answers": [
+      "Er muss Liebeskummer haben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'dürfte': Wahrscheinlich ist die Wartezeit auf einen Therapieplatz lang.",
+     "answers": [
+      "Die Wartezeit auf einen Therapieplatz dürfte lang sein."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'soll': Es heißt, die Studie wurde gefälscht.",
+     "answers": [
+      "Die Studie soll gefälscht worden sein."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Sie",
+      "muss",
+      "gegrübelt",
+      "die",
+      "haben",
+      "Nacht",
+      ".",
+      "ganze"
+     ],
+     "answers": [
+      "Sie muss die ganze Nacht gegrübelt haben."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "He claims to have slept for eight hours.",
+     "answers": [
+      "Er will acht Stunden geschlafen haben.",
+      "Er will acht Stunden lang geschlafen haben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'soll': Es heißt, die Geschäftsleitung hat die Zahlen manipuliert.",
+     "answers": [
+      "Die Geschäftsleitung soll die Zahlen manipuliert haben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'will': Er behauptet, die Manipulation selbst entlarvt zu haben.",
+     "answers": [
+      "Er will die Manipulation selbst entlarvt haben."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Firma ___ schon klimaneutral sein (das behauptet sie selbst), legt aber keine Beweise vor.",
+     "answers": [
+      "will"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'dürfte': Der Generationenvertrag wird vermutlich bald gesellschaftlich umstritten sein.",
+     "answers": [
+      "Der Generationenvertrag dürfte bald gesellschaftlich umstritten sein."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Sie ist nicht gekommen. Sie musste den Termin vergessen haben.",
+     "answers": [
+      "Sie ist nicht gekommen. Sie muss den Termin vergessen haben."
+     ],
+     "explain": "For a guess about the past, keep the modal in the **present** and use the Infinitiv Perfekt: *muss … vergessen haben*. *musste* is the objective past (*had to*)."
+    },
+    {
+     "type": "gap",
+     "prompt": "Anna sieht seit Wochen erschöpft aus. Sie ___ (I'm almost sure) unter großem Stress stehen. Ihr Kollege ___ (he claims) nie krank gewesen sein, aber das glaube ich ihm nicht. Sport ___ (people say) gegen Stress helfen. Das ___ (probably) stimmen, denn auch viele Studien zeigen es.",
+     "answers": [
+      "muss | will | soll | dürfte"
+     ],
+     "en": "Anna has been looking exhausted for weeks. She must be under a lot of stress. Her colleague claims never to have been ill, but I don't believe him. Exercise is said to help against stress. That's probably true, because many studies show it too."
+    },
+    {
+     "type": "free",
+     "prompt": "A colleague hasn't been at work for a week and rumours are going round. Write 2-4 sentences: what you're nearly sure of, what people say, and what he claims himself.",
+     "criteria": "Uses at least three subjective modal verbs with different meanings (muss, dürfte, kann/könnte, soll, will), at least one with the Infinitiv Perfekt for the past. The modal stays in the present. 2-4 sentences.",
+     "model": "Tom muss wirklich krank sein, denn er geht nicht ans Telefon. Er soll letzte Woche beim Arzt gewesen sein. Er selbst will nur eine Erkältung gehabt haben, aber das dürfte nicht stimmen."
+    }
+   ]
+  },
+  {
+   "id": "vermutungen-futur-2",
+   "title": "Vermutungen: wohl, vermutlich, Futur II",
+   "explain": "German has many ways to say \"I'm not sure, but…\". The simplest are **adverbs**; the most German is the **Futur** used for **suppositions**. You know Futur I for guesses about the present (*Er wird krank sein*). At B2 add **Futur II** for guesses about the **past**.\n\n**Adverbs of supposition** (most → least certain)\n\n| adverb | |\n|---|---|\n| *sicher, bestimmt, zweifellos* | almost certain |\n| *wahrscheinlich, vermutlich* | probably |\n| *wohl* | probably, I suppose (often with Futur) |\n| *vielleicht, möglicherweise* | perhaps |\n\n**Futur II: werden + Partizip II + haben / sein**\n\n| | |\n|---|---|\n| ich **werde** … gemacht **haben** | ich **werde** … gegangen **sein** |\n| du **wirst** … gemacht **haben** | du **wirst** … gegangen **sein** |\n| er / sie / es **wird** … gemacht **haben** | er / sie / es **wird** … gegangen **sein** |\n| ihr **werdet** … gemacht **haben** | ihr **werdet** … gegangen **sein** |\n| wir / sie / Sie **werden** … gemacht **haben** | wir / sie / Sie **werden** … gegangen **sein** |\n\nChoose *haben* or *sein* exactly as in the Perfekt: *er hat geschlafen → er wird geschlafen **haben***; *er ist gegangen → er wird gegangen **sein***.\n\n**Two uses**\n1. **Supposition about the past** (very common), usually with *wohl, sicher, bestimmt*:\n   *Sie ist nicht gekommen. Sie **wird** den Termin **wohl vergessen haben**.* — She'll have forgotten the appointment (I suppose).\n2. **An action completed by a point in the future**:\n   *Bis Juni **werde** ich die Therapie **abgeschlossen haben**.* — By June I will have finished the therapy. (b2-09 comes back to this use.)\n\n**Present vs. past supposition**\n- *Er **wird** jetzt im Büro **sein**.* (Futur I) — He'll be in the office now.\n- *Er **wird** gestern im Büro **gewesen sein**.* (Futur II) — He'll have been in the office yesterday.\n\n**Examples**\n- *Du siehst müde aus. Du **wirst** schlecht **geschlafen haben**.* — You look tired. I expect you slept badly.\n- *Die Kinder **werden** schon nach Hause **gekommen sein** – die Tür ist offen.* — The children will already have come home – the door's open.\n- *In einem Jahr **werde** ich mir das Rauchen **abgewöhnt haben**.* — In a year I'll have given up smoking.\n\n**Step by step**\n1. Put the sentence in the Perfekt: *Sie hat die Nachricht nicht gelesen.*\n2. Replace *hat* with the right form of *werden*, and move *haben* to the very end: *Sie **wird** die Nachricht nicht gelesen **haben**.*\n3. Add *wohl* if you like: *Sie wird die Nachricht **wohl** nicht gelesen haben.*\n\n**Pitfalls**\n- Word order at the end is **Partizip II + haben/sein**: *vergessen haben*, never *~~haben vergessen~~*. In a subordinate clause *werden* goes last: *…, dass er den Termin vergessen haben **wird**.*\n- English speakers rarely use \"will have\" for guesses, so they don't recognise it in German. When you see *wird … haben/sein* in a text about the past, read it as \"probably\".",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Er ist noch nicht da. Er ___ wohl den Zug verpasst haben.",
+     "answers": [
+      "wird"
+     ],
+     "en": "He's not here yet. He'll have missed the train."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie sieht erschöpft aus. Sie wird schlecht geschlafen ___.",
+     "answers": [
+      "haben"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Tür ist offen. Die Kinder werden schon nach Hause gekommen ___.",
+     "answers": [
+      "sein"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Bis nächsten Sommer ___ ich mir das Rauchen abgewöhnt haben.",
+     "answers": [
+      "werde"
+     ],
+     "en": "By next summer I'll have given up smoking."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich bin nicht ganz sicher, aber das ist ___ die beste Lösung.",
+     "answers": [
+      "wohl",
+      "vermutlich",
+      "wahrscheinlich",
+      "vielleicht"
+     ],
+     "en": "I'm not quite sure, but that's probably the best solution."
+    },
+    {
+     "type": "choice",
+     "prompt": "*Er wird krank gewesen sein.* refers to:",
+     "options": [
+      "a supposition about the past",
+      "a plan for the future",
+      "a fact in the present"
+     ],
+     "answer": 0,
+     "explain": "Futur II + *wohl*-meaning: I suppose he was ill."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is a supposition about the present?",
+     "options": [
+      "Sie wird jetzt beim Sport sein.",
+      "Sie wird beim Sport gewesen sein.",
+      "Sie war beim Sport."
+     ],
+     "answer": 0,
+     "explain": "Futur I (*wird … sein*) = supposition about now."
+    },
+    {
+     "type": "choice",
+     "prompt": "Futur II of *Sie hat sich gut erholt*:",
+     "options": [
+      "Sie wird sich gut erholt haben.",
+      "Sie wird sich gut erholen haben.",
+      "Sie wird sich gut erholt sein."
+     ],
+     "answer": 0,
+     "explain": "Partizip II + the Perfekt auxiliary (*haben*) at the end."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which statement is the most certain?",
+     "options": [
+      "Er hat bestimmt Stress.",
+      "Er hat vielleicht Stress.",
+      "Er hat möglicherweise Stress."
+     ],
+     "answer": 0,
+     "explain": "*bestimmt* ≈ certainly; *vielleicht / möglicherweise* ≈ perhaps."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich glaube, dass er den Termin ___.",
+     "options": [
+      "vergessen haben wird",
+      "wird vergessen haben",
+      "haben vergessen wird"
+     ],
+     "answer": 0,
+     "explain": "In a subordinate clause the finite verb *wird* goes last: *vergessen haben wird*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Futur II: Wahrscheinlich hat sie die Nachricht nicht gelesen.",
+     "answers": [
+      "Sie wird die Nachricht wohl nicht gelesen haben.",
+      "Sie wird die Nachricht nicht gelesen haben.",
+      "Sie wird wohl die Nachricht nicht gelesen haben.",
+      "Sie wird die Nachricht wahrscheinlich nicht gelesen haben.",
+      "Wahrscheinlich wird sie die Nachricht nicht gelesen haben."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Futur II: Vermutlich ist er schon ins Bett gegangen.",
+     "answers": [
+      "Er wird wohl schon ins Bett gegangen sein.",
+      "Er wird schon ins Bett gegangen sein.",
+      "Er wird vermutlich schon ins Bett gegangen sein.",
+      "Vermutlich wird er schon ins Bett gegangen sein."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Futur I: Wahrscheinlich ist sie gerade beim Sport.",
+     "answers": [
+      "Sie wird wohl gerade beim Sport sein.",
+      "Sie wird gerade beim Sport sein.",
+      "Sie wird wahrscheinlich gerade beim Sport sein.",
+      "Wahrscheinlich wird sie gerade beim Sport sein."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'vermutlich' and the Perfekt: Er wird wohl zu viel gearbeitet haben.",
+     "answers": [
+      "Er hat vermutlich zu viel gearbeitet.",
+      "Vermutlich hat er zu viel gearbeitet."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "werde",
+      "In",
+      ".",
+      "haben",
+      "Ausbildung",
+      "ich",
+      "abgeschlossen",
+      "die",
+      "Jahr",
+      "einem"
+     ],
+     "answers": [
+      "In einem Jahr werde ich die Ausbildung abgeschlossen haben.",
+      "Ich werde die Ausbildung in einem Jahr abgeschlossen haben.",
+      "Ich werde in einem Jahr die Ausbildung abgeschlossen haben."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She'll probably have forgotten the appointment.",
+     "answers": [
+      "Sie wird den Termin wohl vergessen haben.",
+      "Sie wird wohl den Termin vergessen haben.",
+      "Sie hat den Termin wahrscheinlich vergessen.",
+      "Sie hat den Termin vermutlich vergessen.",
+      "Sie hat wahrscheinlich den Termin vergessen.",
+      "Sie hat vermutlich den Termin vergessen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use Futur II with 'wohl': Die Förderung ist vermutlich gestrichen worden.",
+     "answers": [
+      "Die Förderung wird wohl gestrichen worden sein."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Urteil zur Meinungsfreiheit ist ___ nachvollziehbar: Das Gericht wird die Folgen genau geprüft haben.",
+     "answers": [
+      "vermutlich",
+      "wohl",
+      "wahrscheinlich"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use 'vermutlich' and the Perfekt: Sie wird den Bericht zur Nachhaltigkeit wohl gelesen haben.",
+     "answers": [
+      "Sie hat den Bericht zur Nachhaltigkeit vermutlich gelesen."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Er ist nicht gekommen. Er wird den Termin wohl haben vergessen.",
+     "answers": [
+      "Er ist nicht gekommen. Er wird den Termin wohl vergessen haben.",
+      "Er ist nicht gekommen. Er wird wohl den Termin vergessen haben.",
+      "Er ist nicht gekommen. Er hat den Termin wohl vergessen."
+     ],
+     "explain": "The end of a Futur II clause is always **Partizip II + haben/sein**: *vergessen haben*, never *haben vergessen*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Lena ist heute nicht zum Yoga gekommen. Sie wird wohl schlecht geschlafen ___. Oder sie ___ den Kurs vergessen haben. Ihre Tür ist offen, sie wird also schon nach Hause gekommen ___. Jetzt ___ sie wohl im Bett liegen.",
+     "answers": [
+      "haben | wird | sein | wird",
+      "haben | könnte | sein | wird",
+      "haben | dürfte | sein | wird"
+     ],
+     "en": "Lena didn't come to yoga today. She'll probably have slept badly. Or she'll have forgotten the class. Her door is open, so she'll already have come home. She'll probably be lying in bed now."
+    },
+    {
+     "type": "free",
+     "prompt": "A cheerful friend looked exhausted yesterday and hasn't answered your messages all day. Write 2-4 sentences guessing what happened and what is going on now.",
+     "criteria": "Uses at least two Futur II suppositions about the past (werden + Partizip II + haben/sein, with the same auxiliary as in the Perfekt), usually with wohl, sicher or bestimmt. A guess about now takes Futur I. 2-4 sentences.",
+     "model": "Mia wird gestern wohl zu viel gearbeitet haben. Sie wird früh ins Bett gegangen sein und ihr Handy nicht gehört haben. Jetzt wird sie wohl beim Arzt sein."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Was uns wirklich glücklich macht",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Geld, Erfolg, ein schönes Haus – lange galt es als ausgemacht, dass solche Dinge glücklich machen.",
+    "en": "Money, success, a nice house – for a long time it was taken for granted that such things make you happy."
+   },
+   {
+    "de": "Die Glücksforschung zeichnet inzwischen ein deutlich differenzierteres Bild.",
+    "en": "Happiness research now paints a much more nuanced picture."
+   },
+   {
+    "de": "Eine der bekanntesten Studien zu diesem Thema läuft seit 1938 an der Harvard-Universität und begleitet Menschen über ihr ganzes Leben.",
+    "en": "One of the best-known studies on the subject has been running at Harvard University since 1938 and follows people throughout their lives."
+   },
+   {
+    "de": "Ihr zentrales Ergebnis dürfte viele überraschen: Nicht Reichtum oder Ruhm, sondern gute Beziehungen sind der wichtigste Faktor für ein glückliches und gesundes Leben.",
+    "en": "Its central finding will probably surprise many people: not wealth or fame but good relationships are the most important factor for a happy and healthy life."
+   },
+   {
+    "de": "Wer mit 50 Jahren am zufriedensten mit seinen Beziehungen war, war mit 80 auch körperlich am gesündesten.",
+    "en": "Those who were most satisfied with their relationships at 50 were also the healthiest physically at 80."
+   },
+   {
+    "de": "Einsamkeit hingegen soll ähnlich schädlich sein wie Rauchen oder starkes Übergewicht.",
+    "en": "Loneliness, on the other hand, is said to be about as harmful as smoking or severe obesity."
+   },
+   {
+    "de": "Und was ist mit dem Geld? Ganz unwichtig kann es nicht sein.",
+    "en": "And what about money? It can't be completely unimportant."
+   },
+   {
+    "de": "Wer jeden Monat Angst hat, die Miete nicht bezahlen zu können, wird kaum zufrieden sein.",
+    "en": "Anyone who's afraid every month of not being able to pay the rent is hardly going to be content."
+   },
+   {
+    "de": "Ab einem gewissen Einkommen steigt das Glück aber nur noch langsam – darüber sind sich die meisten Forschenden einig.",
+    "en": "Above a certain income, however, happiness only rises slowly – most researchers agree on that."
+   },
+   {
+    "de": "Erstaunlich ist auch, wie stark unsere Gewohnheiten unser Wohlbefinden beeinflussen.",
+    "en": "It's also astonishing how strongly our habits influence our well-being."
+   },
+   {
+    "de": "Regelmäßige Bewegung, ausreichend Schlaf und Zeit in der Natur wirken nachweislich positiv auf die Psyche.",
+    "en": "Regular exercise, enough sleep and time in nature have a proven positive effect on the mind."
+   },
+   {
+    "de": "Eine halbe Stunde Spazierengehen kann die Stimmung oft mehr heben als ein neues Smartphone.",
+    "en": "Half an hour's walk can often lift your mood more than a new smartphone."
+   },
+   {
+    "de": "Auch Beziehungen lassen sich pflegen wie eine Gewohnheit: Ein kurzer Anruf bei einer alten Freundin oder ein Gespräch mit den Nachbarn kann mehr bewirken, als man denkt.",
+    "en": "Relationships too can be cultivated like a habit: a quick call to an old friend or a chat with the neighbours can achieve more than you'd think."
+   },
+   {
+    "de": "Auch wer in einem Mehrgenerationenhaus lebt, dürfte seltener einsam sein als der Durchschnitt, vermuten manche Forschende.",
+    "en": "Anyone living in a multigenerational house is probably less often lonely than average too, some researchers suspect."
+   },
+   {
+    "de": "Warum fällt es uns trotzdem so schwer, uns gesunde Gewohnheiten anzugewöhnen?",
+    "en": "So why do we still find it so hard to adopt healthy habits?"
+   },
+   {
+    "de": "„Unser Gehirn liebt die sofortige Belohnung“, erklärt die Psychologin Anja Roth. „Der kurze Kick beim Scrollen wirkt stärker als die Aussicht, in einem Monat fitter zu sein.“",
+    "en": "'Our brain loves instant rewards,' explains psychologist Anja Roth. 'The quick kick from scrolling is more powerful than the prospect of being fitter in a month.'"
+   },
+   {
+    "de": "Ihr Tipp: neue Gewohnheiten an bestehende knüpfen.",
+    "en": "Her tip: link new habits to existing ones."
+   },
+   {
+    "de": "Wer zum Beispiel jeden Abend nach dem Zähneputzen drei Dinge aufschreibt, für die er dankbar ist, wird nach einigen Wochen gelassener geworden sein – so jedenfalls die Erfahrung vieler ihrer Klientinnen und Klienten.",
+    "en": "Anyone who, for example, writes down three things they're grateful for every evening after brushing their teeth will have become calmer after a few weeks – at least that's the experience of many of her clients."
+   },
+   {
+    "de": "Und wenn das Glück trotz allem ausbleibt? Dann kann eine Depression dahinterstecken, die professionelle Hilfe braucht.",
+    "en": "And if happiness fails to appear despite everything? Then there may be depression behind it, which needs professional help."
+   },
+   {
+    "de": "Als Gründe nennen Fachleute vor allem die Überlastung im Beruf und die ständigen Belastungen im Alltag.",
+    "en": "Experts name above all overwork in the job and the constant strains of everyday life as the reasons."
+   },
+   {
+    "de": "Noch immer warten Betroffene in Deutschland oft monatelang auf einen Therapieplatz.",
+    "en": "People affected in Germany still often wait months for a place in therapy."
+   },
+   {
+    "de": "Gleichzeitig hat die Zahl der Krankschreibungen wegen psychischer Erkrankungen in den letzten Jahren deutlich zugenommen.",
+    "en": "At the same time, the number of sick notes due to mental illness has risen significantly in recent years."
+   },
+   {
+    "de": "Viele werden in dieser Zeit versucht haben, die Krankheit allein zu bewältigen – ein Fehler, warnt Roth.",
+    "en": "Many will have tried to cope with the illness alone during that time – a mistake, warns Roth."
+   },
+   {
+    "de": "Psychische Erkrankungen seien genauso ernst zu nehmen wie ein gebrochenes Bein. „Wer sich Hilfe holt, zeigt keine Schwäche, sondern Stärke.“",
+    "en": "Mental illnesses must be taken just as seriously as a broken leg, she says. 'Anyone who gets help is showing strength, not weakness.'"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Was ist laut der Harvard-Studie der wichtigste Faktor für ein glückliches Leben?",
+    "options": [
+     "Geld",
+     "gute Beziehungen",
+     "beruflicher Erfolg"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was sagt der Text über Geld?",
+    "options": [
+     "Es ist völlig unwichtig.",
+     "Ab einem bestimmten Einkommen macht mehr Geld kaum glücklicher.",
+     "Je mehr Geld man hat, desto glücklicher ist man."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was bedeutet: „Einsamkeit soll ähnlich schädlich sein wie Rauchen“?",
+    "options": [
+     "Man sagt / Studien berichten, dass Einsamkeit so schädlich ist.",
+     "Einsamkeit muss schädlich sein.",
+     "Einsamkeit sollte schädlich sein."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum fällt es uns schwer, gesunde Gewohnheiten aufzubauen?",
+    "options": [
+     "Weil das Gehirn sofortige Belohnungen bevorzugt.",
+     "Weil Sport zu teuer ist.",
+     "Weil wir zu wenig Zeit haben."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Anja Roth rät, neue Gewohnheiten an ___ Gewohnheiten zu knüpfen.",
+    "answers": [
+     "bestehende"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Welche Haltung hat Anja Roth zur Psychotherapie?",
+    "options": [
+     "Sich Hilfe zu holen ist ein Zeichen von Stärke.",
+     "Man sollte zuerst versuchen, die Krankheit allein zu bewältigen.",
+     "Therapie hilft nur selten."
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "speak": {
+  "title": "Ein Kollege am Limit",
+  "setting_en": "Your colleague Tobias has seemed exhausted and irritable for weeks, often works late and recently forgot an important meeting. Over coffee you talk to him. Show concern, speculate carefully about what might be wrong, and try to persuade him to change something or get help.",
+  "role": "Tobias Lehmann, 38, project manager, married with a three-year-old daughter, colleague of the learner (uses 'du'). Tired, a bit defensive at first: plays it down ('Ist halt gerade viel los'), claims he sleeps fine. Gradually opens up if the learner is empathetic (sleepless nights, pressure from his boss, guilt towards his family). Rejects quick fixes, but accepts concrete, realistic suggestions. Speaks natural, colloquial B2 German with modal particles and suppositions ('Das wird schon wieder', 'Das dürfte sich bald legen').",
+  "goals": [
+   "Say what you've noticed about him (Mir ist aufgefallen, dass …)",
+   "Express concern tactfully (Ich will dir nicht zu nahe treten …)",
+   "Speculate about a cause with muss, dürfte or könnte",
+   "Make a guess about the past (wohl/vermutlich or Futur II)",
+   "Push back gently when he plays it down",
+   "Suggest two concrete steps (e.g. talk to the boss, see a doctor)",
+   "Name the one next step you agree on"
+  ],
+  "opener": "Ach, hallo! Ja, setz dich ruhig. Sorry, ich bin heute ein bisschen durch den Wind – ist halt gerade viel los. Aber das wird schon wieder. Wie läuft's bei dir?",
+  "useful": [
+   "Darf ich dich mal was fragen? Mir ist aufgefallen, dass …",
+   "Du musst ziemlich unter Druck stehen, oder?",
+   "Das dürfte doch auch mit dem neuen Projekt zu tun haben.",
+   "Du wirst in letzter Zeit wohl kaum geschlafen haben.",
+   "Ich will dir nicht zu nahe treten, aber …",
+   "Hast du schon mal überlegt, mit deiner Chefin darüber zu reden?",
+   "Wie wäre es, wenn du zuerst mal zum Hausarzt gehst?"
+  ],
+  "lines": [
+   {
+    "de": "Darf ich dich mal was fragen?",
+    "en": "Can I ask you something?"
+   },
+   {
+    "de": "Mir ist aufgefallen, dass du in letzter Zeit oft bis spät abends im Büro bist.",
+    "en": "I've noticed that you've often been in the office until late in the evening recently.",
+    "frame": "Mir ist aufgefallen, dass …"
+   },
+   {
+    "de": "Du musst ziemlich unter Druck stehen, oder?",
+    "en": "You must be under quite a lot of pressure, right?"
+   },
+   {
+    "de": "Das dürfte doch auch mit dem neuen Projekt zu tun haben.",
+    "en": "That probably has something to do with the new project as well.",
+    "frame": "Das dürfte doch auch mit … zu tun haben."
+   },
+   {
+    "de": "Du wirst in letzter Zeit wohl kaum geschlafen haben.",
+    "en": "I expect you've hardly slept lately.",
+    "frame": "Du wirst in letzter Zeit wohl … haben."
+   },
+   {
+    "de": "Ich will dir nicht zu nahe treten, aber du wirkst seit Wochen völlig erschöpft.",
+    "en": "I don't want to overstep, but you've seemed completely worn out for weeks."
+   },
+   {
+    "de": "Hast du schon mal überlegt, mit deiner Chefin darüber zu reden?",
+    "en": "Have you ever thought about talking to your boss about it?",
+    "frame": "Hast du schon mal überlegt, …?"
+   },
+   {
+    "de": "Wie wäre es, wenn du zuerst mal zum Hausarzt gehst?",
+    "en": "How about going to your GP first?"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "A health magazine asks its readers: 'Do smartphones make us unhappy?' Write a forum post (about 150 words) giving your opinion.",
+  "task_de": "Ein Gesundheitsmagazin fragt seine Leserinnen und Leser: „Machen Smartphones unglücklich?“ Schreiben Sie einen Forumsbeitrag (circa 150 Wörter).",
+  "points": [
+   "Äußern Sie Ihre Meinung zu der Frage.",
+   "Beschreiben Sie Ihre eigenen Gewohnheiten (z. B. Bildschirmzeit, Schlaf).",
+   "Nennen Sie mögliche Folgen für die psychische Gesundheit.",
+   "Geben Sie Tipps für einen gesünderen Umgang mit dem Smartphone."
+  ],
+  "min_words": 150
+ },
+ "real": [
+  {
+   "title": "Ein Leben mit Zwängen",
+   "source": "DW Top-Thema mit Vokabeln",
+   "kind": "article",
+   "url": "https://learngerman.dw.com/de/ein-leben-mit-zwängen/l-79563608",
+   "minutes": 20,
+   "task": "Read and listen to the article about living with OCD. Find statements of probability or reported claims and rephrase them with subjective modal verbs (soll, dürfte, muss). Then do the exercises, including 'Übe die Komposita aus dem Text'."
+  },
+  {
+   "title": "Mental Health in Germany | Easy German 429",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=hVH0waLVCyY",
+   "minutes": 12,
+   "task": "Watch with German subtitles. Note what people do for their mental health. Then write 3 guesses about the speakers using wohl, vermutlich and Futur II (e.g. 'Sie wird schon Erfahrung mit Therapie gemacht haben')."
+  }
+ ]
+}

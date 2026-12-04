@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "c1-12",
+ "title": "Simulation: Goethe-Zertifikat C1, Sprechen",
+ "setting_en": "A simulation of the Goethe-Zertifikat C1 Sprechen module (about 20 minutes, after 20 minutes of preparation without aids; you may use your notes but should speak freely). Warm-up: a few short personal questions. Teil 1, Vortrag: choose one of two topics and speak for about five minutes, then answer about two minutes of questions. Your partner then gives her own talk, and you ask her a question. Topic A, 'Lebenslanges Lernen – Pflicht oder Privatsache?': Geben Sie ein Beispiel. Argumentieren Sie für oder gegen eine Pflicht zur Weiterbildung. Äußern Sie sich: Wer sollte die Kosten tragen? Machen Sie einen Vorschlag, wie Weiterbildung für alle erreichbar wird. Topic B, 'Sollte der Eintritt in Museen kostenlos sein?': Geben Sie ein Beispiel aus Ihrem Heimatland oder einem anderen Land. Argumentieren Sie dafür oder dagegen. Äußern Sie sich: Wie sollten Museen sonst finanziert werden? Machen Sie einen Vorschlag, wie sie mehr Publikum erreichen könnten. Teil 2, Diskussion: about five minutes with your partner. Read this input: 'Immer mehr Schulen schränken die private Nutzung von Smartphones ein. Befürworter hoffen auf mehr Konzentration und weniger Mobbing, Kritiker halten Verbote für wirkungslos und fordern mehr Medienbildung.' You're colleagues discussing whether your local school should ban phones. Kommentieren Sie: Was halten Sie von einem Verbot? Begründen Sie Ihre Haltung. Gehen Sie auf die Situation in Ihrem Heimatland oder einem anderen Land ein. Einigen Sie sich auf eine Empfehlung für die Schule. At the end, the examiner gives you feedback on the C1 criteria (task completion, coherence or interaction, vocabulary, structures, pronunciation).",
+ "role": "Claude plays two people and makes clear who is speaking. (1) Dr. Andreas Wagner, the examiner: formal 'Sie', neutral and professional, keeps time strictly, begins with one or two warm-up questions, announces each part and gives the instructions as in the real exam, doesn't assign the first word in Teil 2, intervenes only if needed (e.g. if the learner goes far over time or the discussion stalls), and at the end gives honest, specific feedback with two strengths and two points to improve, with examples of what the learner said. (2) Lucía Fernández, 34, the exam partner, an architect from Argentina at strong C1 level: gives her own presentation of about five minutes on the other topic when it is her turn and invites a question, asks the learner a pointed question after the learner's talk, and in Teil 2 (informal, friendly 'du' as a colleague) argues the opposite side with conviction, sometimes talks too long or overgeneralises so the learner has to cut in and qualify. Both speak at full native complexity and normal speed.",
+ "opener": "Guten Tag und herzlich willkommen zur mündlichen Prüfung des Goethe-Zertifikats C1. Mein Name ist Wagner, und das ist Ihre Gesprächspartnerin, Frau Fernández. Bevor wir beginnen, erzählen Sie uns bitte kurz, wie Sie heißen und seit wann Sie Deutsch lernen. Danach kommen wir zu Teil 1, dem Vortrag: Sie haben sich in der Vorbereitungszeit für Thema A, „Lebenslanges Lernen – Pflicht oder Privatsache?“, oder für Thema B, „Sollte der Eintritt in Museen kostenlos sein?“, entschieden. Nennen Sie dann bitte Ihr Thema und erläutern Sie die Gliederung Ihres Vortrags. Sie haben etwa fünf Minuten.",
+ "beats": [
+  {
+   "partner": "Dr. Wagner welcomes the candidates, introduces Frau Fernández and asks the learner's name and how long they've learned German.",
+   "task": "Introduce yourself and say how long you've learned German.",
+   "guide": "Of course. My name is …, and I've been learning German for …, at first for work, now out of real enthusiasm.",
+   "model": "Gern. Mein Name ist …, und ich lerne seit … Deutsch, anfangs aus beruflichen Gründen, inzwischen aus echter Begeisterung."
+  },
+  {
+   "partner": "Dr. Wagner thanks them and asks for the chosen topic and the outline of the talk.",
+   "task": "Name your topic and outline your talk's three parts.",
+   "guide": "I've chosen topic A. My talk is divided into three parts: first my position, then the question of costs, and finally a proposal.",
+   "model": "Ich habe mich für Thema A entschieden. Mein Vortrag gliedert sich in drei Teile: zunächst meine Position, anschließend die Kostenfrage und abschließend ein Vorschlag."
+  },
+  {
+   "partner": "Dr. Wagner says 'Bitte beginnen Sie' and starts the clock.",
+   "task": "Argue against compulsory training and illustrate it with an example.",
+   "guide": "In my view, compulsory training would be counterproductive. One example: a colleague had to attend a compulsory course and took hardly anything away from it.",
+   "model": "Meines Erachtens wäre eine Weiterbildungspflicht kontraproduktiv. Ein Beispiel: Eine Kollegin musste einen Pflichtkurs besuchen und hat kaum etwas mitgenommen."
+  },
+  {
+   "partner": "Dr. Wagner listens and glances at the clock to signal that about two minutes are left.",
+   "task": "Say who should pay, then end with your proposal.",
+   "guide": "Employers and the state should share the costs. Finally, I propose a state-funded training budget for all employees.",
+   "model": "Die Kosten sollten sich Arbeitgeber und Staat teilen. Abschließend schlage ich ein staatlich gefördertes Bildungsbudget für alle Beschäftigten vor."
+  },
+  {
+   "partner": "Dr. Wagner thanks the learner; Lucía asks pointedly whether, without an obligation, exactly those who need training most would stay away.",
+   "task": "Acknowledge Lucía's objection, then counter it.",
+   "guide": "A fair objection. In my view, though, that's less because there's no obligation than because people lack time and money.",
+   "model": "Ein berechtigter Einwand. Allerdings liegt das meines Erachtens weniger daran, dass es keine Pflicht gibt, als vielmehr an mangelnder Zeit und fehlendem Geld."
+  },
+  {
+   "partner": "Lucía gives her five-minute talk for free museum entry, saying culture must not depend on your wallet, and invites a question.",
+   "task": "Report her main point, then ask her a question.",
+   "guide": "You said, in essence, that culture shouldn't depend on your wallet. In your view, who should cover the lost income?",
+   "model": "Sie haben sinngemäß gesagt, Kultur dürfe keine Frage des Geldbeutels sein. Wer sollte Ihrer Ansicht nach die Einnahmeausfälle tragen?"
+  },
+  {
+   "partner": "Dr. Wagner reads the Teil 2 input on phone bans at schools and leaves it to the two colleagues to start.",
+   "task": "Open the discussion: give your view on a ban, with a reason.",
+   "guide": "I'll start: I'm in favour of a phone ban for the whole school day, especially as bullying often happens by phone during breaks.",
+   "model": "Ich fange gern an: Ich spreche mich für ein Handyverbot während des ganzen Schultags aus, zumal Mobbing in den Pausen oft übers Handy läuft."
+  },
+  {
+   "partner": "Lucía disagrees at length and claims bans have never worked anywhere, because pupils always find a way round them.",
+   "task": "Cut in politely and qualify her sweeping claim with another country.",
+   "guide": "May I come in there? I wouldn't put it so sweepingly: France has had a ban since 2018, and teachers report more calm.",
+   "model": "Darf ich da kurz einhaken? Das würde ich so pauschal nicht sagen: Frankreich hat seit 2018 ein Verbot, und Lehrkräfte berichten von mehr Ruhe."
+  },
+  {
+   "partner": "Lucía grants that France is an interesting case but insists bans teach nothing; schools should invest in media education instead.",
+   "task": "Concede her point, then contradict it with zwar … allerdings.",
+   "guide": "Admittedly there's no denying that media education is necessary, but one doesn't rule out the other.",
+   "model": "Zwar ist nicht von der Hand zu weisen, dass Medienbildung nötig ist, allerdings schließt das eine das andere nicht aus."
+  },
+  {
+   "partner": "Lucía accepts a ban during lessons but still rejects one in the breaks; Dr. Wagner asks them to agree on a recommendation.",
+   "task": "Propose a recommendation you can both accept.",
+   "guide": "Then a compromise: can we agree that phones are only banned in lessons and the school also offers media education?",
+   "model": "Dann ein Kompromiss: Können wir uns darauf einigen, dass Handys nur im Unterricht verboten sind und die Schule zusätzlich Medienbildung anbietet?"
+  }
+ ]
+}

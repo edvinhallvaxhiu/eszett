@@ -1,0 +1,79 @@
+<!--card {"id": "state-or-process-passive", "title": "State or process: sein or werden", "level": "B2", "summary": "In the passive, werden plus participle shows the process, an action happening. sein plus participle shows the state that results.", "points": ["b2-02/zustandspassiv"]} -->
+<style>
+  .door { display: block; width: 150px; max-width: 100%; height: auto; margin: 0 auto; }
+  .door [data-t] { transition: opacity .45s, transform .45s var(--ease); transform-box: fill-box; transform-origin: left center; }
+  .door .ajar.ex-hide { transform: scaleX(1.75); }
+  .door .shut.ex-hide { transform: scaleX(.57); }
+  .door .panel { fill: var(--surface); stroke: var(--text-2); stroke-width: 2; stroke-linejoin: round; }
+  .door .knob { fill: var(--text-2); }
+  .verb-swap { display: inline-grid; }
+  .verb-swap .ex-tok { grid-area: 1 / 1; justify-content: center; }
+  .ex-stage .ex-tok.on { background: var(--accent-soft); }
+</style>
+<p class="ex-idea">In the passive, <span class="de">werden</span> plus participle shows the <b>process</b>. <span class="de">sein</span> plus participle shows the <b>state</b> that results.</p>
+<div class="ex-steps">
+  <div class="ex-stage">
+    <svg class="door" viewBox="0 0 160 112" role="img" aria-label="A door swinging shut, then standing closed">
+      <rect x="50" y="10" width="60" height="90" fill="var(--border)" stroke="var(--text-2)" stroke-width="2"/>
+      <line x1="16" y1="100" x2="144" y2="100" stroke="var(--text-2)" stroke-width="2" stroke-linecap="round"/>
+      <g class="ajar" data-t="ajar">
+        <polygon class="panel" points="52,12 84,6 84,106 52,98"/>
+        <circle class="knob" cx="78" cy="56" r="2.5"/>
+      </g>
+      <path data-t="swing" d="M89 52 Q 97 47 105 52 M100 45 L105 52 L97 54" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="shut" data-t="shut">
+        <rect class="panel" x="52" y="12" width="56" height="86"/>
+        <circle class="knob" cx="100" cy="56" r="2.5"/>
+      </g>
+    </svg>
+    <div class="ex-sentence">
+      <span class="ex-tok" data-t="subj">Die Tür</span>
+      <span class="verb-swap">
+        <span class="ex-tok verb" data-t="wird" data-say="Die Tür wird geschlossen.">wird</span>
+        <span class="ex-tok verb" data-t="ist" data-say="Die Tür ist geschlossen.">ist</span>
+      </span>
+      <span class="ex-tok" data-t="part">geschlossen</span>
+    </div>
+  </div>
+  <div class="ex-step" data-on="wird"><b>The door is being closed.</b> The action is happening now, so German uses <span class="de">werden</span>. This is the process.</div>
+  <div class="ex-step" data-on="ist" data-show="ist shut" data-hide="wird ajar swing"><b>The door is closed.</b> The action is over and this is the result, so German uses <span class="de">sein</span>. This is the state.</div>
+</div>
+<div class="ex-table-wrap"><table class="ex-table">
+  <tr><th>Process</th><th>State</th></tr>
+  <tr>
+    <td><span class="de" data-say="Das Auto wird repariert.">Das Auto <b>wird</b> repariert.</span><br><span class="en">The car is being repaired.</span></td>
+    <td><span class="de" data-say="Das Auto ist repariert.">Das Auto <b>ist</b> repariert.</span><br><span class="en">The car is repaired.</span></td>
+  </tr>
+  <tr>
+    <td><span class="de" data-say="Die Wohnung wird geputzt.">Die Wohnung <b>wird</b> geputzt.</span><br><span class="en">The flat is being cleaned.</span></td>
+    <td><span class="de" data-say="Die Wohnung ist geputzt.">Die Wohnung <b>ist</b> geputzt.</span><br><span class="en">The flat is cleaned.</span></td>
+  </tr>
+</table></div>
+<p class="ex-pitfall">English "The door is closed" can mean the action or the result. German makes you choose. For the action, use <span class="de">werden</span>. For the result, use <span class="de">sein</span>. The <span class="de">sein</span> form normally needs a transitive verb whose action leaves a result: <span class="de">Das Problem ist gelöst</span> is a state, but <span class="de">Er ist nach Boston geflogen</span> is the Perfekt (he flew).</p>
+<div class="ex-try">
+  <h3>Try it: tap to check</h3>
+  <button type="button" class="ex-flash"><span class="ex-q">The bill is being paid.</span><span class="ex-a de">Die Rechnung wird bezahlt.</span></button>
+  <button type="button" class="ex-flash"><span class="ex-q">The bill is paid. It's done.</span><span class="ex-a de">Die Rechnung ist bezahlt.</span></button>
+</div>
+<!--exercises [
+{"type": "gap", "prompt": "Das Fenster ___ schon geöffnet, im Zimmer ist es kühl.", "answers": ["ist"], "en": "The window is already open, it's cool in the room."},
+{"type": "gap", "prompt": "Der Tisch ___ gerade gedeckt. Hilf mir bitte mit den Tellern!", "answers": ["wird"], "en": "The table is being set right now. Please help me with the plates!"},
+{"type": "gap", "prompt": "Moment, die Pizza ___ noch gebacken. Sie braucht zehn Minuten.", "answers": ["wird"], "en": "One moment, the pizza is still being baked. It needs ten minutes."},
+{"type": "choice", "prompt": "Dein Fahrrad ___ repariert, du kannst es abholen.", "options": ["wird", "hat", "ist"], "answer": 2, "explain": "It's finished and ready to collect, so this is the state: *sein*."},
+{"type": "choice", "prompt": "The invitations are being sent right now.", "options": ["Die Einladungen sind gerade verschickt.", "Die Einladungen werden gerade verschickt.", "Die Einladungen haben gerade verschickt."], "answer": 1, "explain": "The action is still going on, so this is the process: *werden*."},
+{"type": "gap", "prompt": "Der Kuchen ist schon ___, wir können essen. (schneiden)", "answers": ["geschnitten"], "en": "The cake is already cut, we can eat."},
+{"type": "order", "words": ["repariert", "gestern", "Die", "ist", "Heizung", "seit", "."], "answers": ["Die Heizung ist seit gestern repariert.", "Seit gestern ist die Heizung repariert."], "explain": "*seit gestern* describes a state that has lasted since yesterday, so *sein*."},
+{"type": "transform", "prompt": "Make it the state: Man hat die Betten gemacht.", "answers": ["Die Betten sind gemacht."]},
+{"type": "transform", "prompt": "Make it the state: Der Brief wird unterschrieben.", "answers": ["Der Brief ist unterschrieben."]},
+{"type": "transform", "prompt": "Make it the process: Die Straße ist gesperrt.", "answers": ["Die Straße wird gesperrt."]},
+{"type": "translate", "prompt": "The table is reserved for us.", "answers": ["Der Tisch ist für uns reserviert."]},
+{"type": "translate", "prompt": "The flowers are being watered right now.", "answers": ["Die Blumen werden gerade gegossen.", "Die Blumen werden jetzt gegossen.", "Gerade werden die Blumen gegossen.", "Jetzt werden die Blumen gegossen.", "Die Blumen werden im Moment gegossen.", "Im Moment werden die Blumen gegossen.", "Die Blumen werden jetzt gerade gegossen.", "Jetzt gerade werden die Blumen gegossen."]},
+{"type": "gap", "prompt": "Als ich nach Hause kam, ___ die Küche schon aufgeräumt.", "answers": ["war"], "en": "When I got home, the kitchen was already tidied up.", "explain": "The result was already there when I arrived: the state in the past, so *war*."},
+{"type": "gap", "prompt": "Gestern ___ das Dach repariert, deshalb war es so laut.", "answers": ["wurde"], "en": "Yesterday the roof was being repaired, which is why it was so loud.", "explain": "The noise came from the work itself: the process in the past, so *wurde*."},
+{"type": "gap", "prompt": "Das Paket ___ gerade verpackt. In einer Stunde ___ es fertig verpackt.", "answers": ["wird | ist"], "en": "The parcel is being wrapped right now. In an hour it will be fully wrapped.", "explain": "First the action in progress, then the finished result. German often uses the present for the future."},
+{"type": "transform", "prompt": "Make it the state in the past: Man hatte den Wagen schon verkauft.", "answers": ["Der Wagen war schon verkauft."]},
+{"type": "order", "words": ["schon", "Als", "geschlossen", "kamen", "der", ",", "war", "wir", "Laden", "."], "answers": ["Als wir kamen, war der Laden schon geschlossen.", "Der Laden war schon geschlossen, als wir kamen.", "Als der Laden schon geschlossen war, kamen wir.", "Schon als wir kamen, war der Laden geschlossen."]},
+{"type": "choice", "prompt": "In which sentence is *ist* + participle the state of a passive?", "options": ["Der Zug ist abgefahren.", "Das Ticket ist gekauft.", "Das Kind ist eingeschlafen."], "answer": 1, "explain": "*kaufen* is transitive: someone bought the ticket, and now it is bought. *abfahren* and *einschlafen* are intransitive and take *sein* in the Perfekt, so those are active past tenses."},
+{"type": "gap", "prompt": "Wenn wir um acht losfahren, müssen die Koffer schon gepackt ___.", "answers": ["sein"], "en": "When we set off at eight, the suitcases must already be packed.", "explain": "*schon* points to a finished result that must exist by then, so modal + participle + *sein*."},
+{"type": "translate", "prompt": "When I woke up, the windows were already closed.", "answers": ["Als ich aufwachte, waren die Fenster schon geschlossen.", "Als ich aufgewacht bin, waren die Fenster schon geschlossen.", "Die Fenster waren schon geschlossen, als ich aufwachte.", "Die Fenster waren schon geschlossen, als ich aufgewacht bin.", "Als ich aufwachte, waren die Fenster bereits geschlossen.", "Als ich aufgewacht bin, waren die Fenster bereits geschlossen.", "Die Fenster waren bereits geschlossen, als ich aufwachte.", "Die Fenster waren bereits geschlossen, als ich aufgewacht bin.", "Als ich wach wurde, waren die Fenster schon geschlossen.", "Die Fenster waren schon geschlossen, als ich wach wurde.", "Als ich aufgewacht war, waren die Fenster schon geschlossen.", "Die Fenster waren schon geschlossen, als ich aufgewacht war.", "Als ich wach wurde, waren die Fenster bereits geschlossen.", "Die Fenster waren bereits geschlossen, als ich wach wurde.", "Als ich aufgewacht war, waren die Fenster bereits geschlossen.", "Die Fenster waren bereits geschlossen, als ich aufgewacht war."], "explain": "The closing was over by then, so the state in the past: *waren geschlossen*."}
+] -->

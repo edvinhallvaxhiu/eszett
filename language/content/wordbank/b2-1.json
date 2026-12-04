@@ -1,0 +1,3418 @@
+{
+ "level": "B2",
+ "packs": [
+  {
+   "id": "b2-1-wb-arbeit",
+   "title": "Arbeit und Beruf",
+   "title_en": "Work and employment",
+   "words": [
+    {
+     "de": "die Abfindung",
+     "en": "severance pay on leaving a job",
+     "pos": "noun",
+     "plural": "die Abfindungen",
+     "ex": "Nach zwanzig Jahren im Betrieb erhielt die Mitarbeiterin eine hohe Abfindung.",
+     "ex_en": "After twenty years at the company the employee received a large severance payment."
+    },
+    {
+     "de": "die Kündigungsfrist",
+     "en": "notice period",
+     "pos": "noun",
+     "plural": "die Kündigungsfristen",
+     "ex": "Die gesetzliche Kündigungsfrist beträgt in diesem Fall drei Monate.",
+     "ex_en": "The statutory notice period in this case is three months."
+    },
+    {
+     "de": "der Tarifvertrag",
+     "en": "collective wage agreement between unions and employers",
+     "pos": "noun",
+     "plural": "die Tarifverträge",
+     "ex": "Der neue Tarifvertrag sieht fünf Prozent mehr Lohn vor.",
+     "ex_en": "The new collective agreement provides for five per cent higher pay."
+    },
+    {
+     "de": "die Niederlassung",
+     "en": "branch or local office of a company",
+     "pos": "noun",
+     "plural": "die Niederlassungen",
+     "ex": "Die Firma eröffnet im nächsten Jahr eine Niederlassung in Wien.",
+     "ex_en": "The company is opening a branch in Vienna next year."
+    },
+    {
+     "de": "die Insolvenz",
+     "en": "bankruptcy, inability to pay one's debts",
+     "pos": "noun",
+     "plural": "die Insolvenzen",
+     "ex": "Wegen der hohen Schulden musste das Unternehmen Insolvenz anmelden.",
+     "ex_en": "Because of its high debts the company had to file for bankruptcy."
+    },
+    {
+     "de": "die Zuständigkeit",
+     "en": "area of responsibility, remit",
+     "pos": "noun",
+     "plural": "die Zuständigkeiten",
+     "ex": "Diese Frage fällt nicht in die Zuständigkeit unserer Abteilung.",
+     "ex_en": "This question does not fall within our department's remit."
+    },
+    {
+     "de": "der Einkauf",
+     "en": "purchasing department; a purchase",
+     "pos": "noun",
+     "plural": "die Einkäufe",
+     "ex": "Im Einkauf vergleicht man täglich die Preise der Lieferanten.",
+     "ex_en": "In the purchasing department, suppliers' prices are compared daily."
+    },
+    {
+     "de": "eine Frist einhalten",
+     "en": "to meet a deadline",
+     "pos": "phrase",
+     "ex": "Wer die Frist nicht einhält, muss mit Nachteilen rechnen.",
+     "ex_en": "Anyone who misses the deadline must expect disadvantages."
+    },
+    {
+     "de": "einen Vertrag abschließen",
+     "en": "to conclude a contract",
+     "pos": "phrase",
+     "ex": "Die beiden Firmen haben gestern einen Vertrag abgeschlossen.",
+     "ex_en": "The two companies concluded a contract yesterday."
+    },
+    {
+     "de": "eine Vereinbarung treffen",
+     "en": "to reach an agreement",
+     "pos": "phrase",
+     "ex": "Betriebsrat und Geschäftsleitung haben eine Vereinbarung getroffen.",
+     "ex_en": "The works council and management have reached an agreement."
+    },
+    {
+     "de": "eine Ausnahme machen",
+     "en": "to make an exception",
+     "pos": "phrase",
+     "ex": "Bei Krankheit macht die Chefin selbstverständlich eine Ausnahme.",
+     "ex_en": "In case of illness the boss naturally makes an exception."
+    },
+    {
+     "de": "die Verantwortung tragen",
+     "en": "to bear responsibility",
+     "pos": "phrase",
+     "ex": "Am Ende trägt die Projektleiterin die Verantwortung für das Ergebnis.",
+     "ex_en": "In the end the project manager bears responsibility for the result."
+    },
+    {
+     "de": "die Arbeitsbedingungen (Pl.)",
+     "en": "conditions at the workplace",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Die Beschäftigten fordern bessere Arbeitsbedingungen.",
+     "ex_en": "The staff are demanding better working conditions."
+    },
+    {
+     "de": "die Stellenbeschreibung",
+     "en": "job description",
+     "pos": "noun",
+     "plural": "die Stellenbeschreibungen",
+     "ex": "Laut Stellenbeschreibung gehört auch die Kundenbetreuung zu den Aufgaben.",
+     "ex_en": "According to the job description, looking after customers is also one of the duties."
+    },
+    {
+     "de": "die Abmahnung",
+     "en": "formal written warning from an employer",
+     "pos": "noun",
+     "plural": "die Abmahnungen",
+     "ex": "Nach mehrmaligem Zuspätkommen bekam der Kollege eine Abmahnung.",
+     "ex_en": "After repeatedly arriving late, the colleague received a formal warning."
+    },
+    {
+     "de": "die Schichtarbeit",
+     "en": "work in rotating shifts",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Schichtarbeit kann auf Dauer den Schlaf stören.",
+     "ex_en": "Working in rotating shifts can disturb sleep in the long run."
+    },
+    {
+     "de": "die Arbeitskraft",
+     "en": "worker; capacity to work",
+     "pos": "noun",
+     "plural": "die Arbeitskräfte",
+     "ex": "In der Pflege fehlen überall qualifizierte Arbeitskräfte.",
+     "ex_en": "Qualified workers are lacking everywhere in care."
+    },
+    {
+     "de": "der Aufwand",
+     "en": "effort or expense required",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Aufwand für das Projekt war größer als erwartet.",
+     "ex_en": "The effort required for the project was greater than expected."
+    },
+    {
+     "de": "die Auslastung",
+     "en": "degree to which capacity is used",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Auslastung der Fabrik liegt derzeit bei nur 60 Prozent.",
+     "ex_en": "The factory is currently running at only 60 per cent of capacity."
+    },
+    {
+     "de": "der Vorstand",
+     "en": "board of directors",
+     "pos": "noun",
+     "plural": "die Vorstände",
+     "ex": "Der Vorstand hat beschlossen, zwei Werke zu schließen.",
+     "ex_en": "The board has decided to close two plants."
+    },
+    {
+     "de": "der Geschäftsführer / die Geschäftsführerin",
+     "en": "managing director",
+     "pos": "noun",
+     "plural": "die Geschäftsführer",
+     "ex": "Die Geschäftsführerin stellte die neue Strategie vor.",
+     "ex_en": "The managing director presented the new strategy."
+    },
+    {
+     "de": "der Lieferant",
+     "en": "supplier",
+     "pos": "noun",
+     "plural": "die Lieferanten",
+     "ex": "Der Lieferant konnte die Ware nicht rechtzeitig bereitstellen.",
+     "ex_en": "The supplier was not able to provide the goods in time."
+    },
+    {
+     "de": "die Abrechnung",
+     "en": "settlement of accounts; invoice statement",
+     "pos": "noun",
+     "plural": "die Abrechnungen",
+     "ex": "Die Abrechnung der Reisekosten erfolgt am Monatsende.",
+     "ex_en": "Travel expenses are settled at the end of the month."
+    },
+    {
+     "de": "der Anspruch",
+     "en": "entitlement, claim; high standard",
+     "pos": "noun",
+     "plural": "die Ansprüche",
+     "ex": "Nach sechs Monaten besteht ein Anspruch auf den vollen Jahresurlaub.",
+     "ex_en": "After six months there is an entitlement to the full annual leave."
+    },
+    {
+     "de": "kalkulieren",
+     "en": "to calculate (costs)",
+     "pos": "verb",
+     "forms": "kalkuliert, kalkulierte, hat kalkuliert",
+     "ex": "Die Firma hat die Kosten des Umbaus zu niedrig kalkuliert.",
+     "ex_en": "The company calculated the conversion costs too low."
+    },
+    {
+     "de": "leitend",
+     "en": "in a senior, managerial position",
+     "pos": "adj",
+     "ex": "Sie arbeitet als leitende Angestellte bei einer Versicherung.",
+     "ex_en": "She works as a senior employee at an insurance company."
+    },
+    {
+     "de": "der Aufstieg",
+     "en": "career advancement; rise",
+     "pos": "noun",
+     "plural": "die Aufstiege",
+     "ex": "Ohne Weiterbildung ist der berufliche Aufstieg oft schwierig.",
+     "ex_en": "Without further training, career advancement is often difficult."
+    },
+    {
+     "de": "die Kurzarbeit",
+     "en": "reduced hours during a downturn, partly paid by the state",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Während der Krise wurde ein Teil der Belegschaft in Kurzarbeit geschickt.",
+     "ex_en": "During the crisis part of the workforce was put on reduced hours."
+    },
+    {
+     "de": "die Arbeitslosenquote",
+     "en": "share of the workforce without a job",
+     "pos": "noun",
+     "plural": "die Arbeitslosenquoten",
+     "ex": "Die Arbeitslosenquote ist im letzten Jahr leicht gesunken.",
+     "ex_en": "The unemployment rate fell slightly last year."
+    },
+    {
+     "de": "der Beschäftigte / die Beschäftigte",
+     "en": "person in employment (general term)",
+     "pos": "noun",
+     "plural": "die Beschäftigten",
+     "ex": "Das Unternehmen hat weltweit rund 5000 Beschäftigte.",
+     "ex_en": "The company has around 5,000 employees worldwide."
+    }
+   ]
+  },
+  {
+   "id": "b2-1-wb-wirtschaft",
+   "title": "Wirtschaft und Finanzen",
+   "title_en": "Economy and finance",
+   "words": [
+    {
+     "de": "die Aktie",
+     "en": "share in a company, stock",
+     "pos": "noun",
+     "plural": "die Aktien",
+     "ex": "Nach der guten Nachricht stieg der Kurs der Aktie deutlich.",
+     "ex_en": "After the good news the share price rose sharply."
+    },
+    {
+     "de": "die Inflation",
+     "en": "inflation",
+     "pos": "noun",
+     "plural": "die Inflationen",
+     "ex": "Die Inflation hat viele Lebensmittel spürbar teurer gemacht.",
+     "ex_en": "Inflation has made many foods noticeably more expensive."
+    },
+    {
+     "de": "die Subvention",
+     "en": "subsidy",
+     "pos": "noun",
+     "plural": "die Subventionen",
+     "ex": "Die Landwirtschaft ist stark von staatlichen Subventionen abhängig.",
+     "ex_en": "Agriculture is heavily dependent on state subsidies."
+    },
+    {
+     "de": "die Steuererklärung",
+     "en": "tax return",
+     "pos": "noun",
+     "plural": "die Steuererklärungen",
+     "ex": "Die Steuererklärung muss bis Ende Juli beim Finanzamt sein.",
+     "ex_en": "The tax return must reach the tax office by the end of July."
+    },
+    {
+     "de": "der Wohlstand",
+     "en": "prosperity, affluence",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Wohlstand ist in der Bevölkerung ungleich verteilt.",
+     "ex_en": "Prosperity is unevenly distributed among the population."
+    },
+    {
+     "de": "eine Rechnung begleichen",
+     "en": "to settle a bill (formal)",
+     "pos": "phrase",
+     "ex": "Bitte begleichen Sie die Rechnung innerhalb von 14 Tagen.",
+     "ex_en": "Please settle the bill within 14 days."
+    },
+    {
+     "de": "der Überfluss",
+     "en": "abundance, more than is needed",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "In reichen Ländern leben viele Menschen im Überfluss.",
+     "ex_en": "In rich countries many people live in abundance."
+    },
+    {
+     "de": "die Versicherung",
+     "en": "insurance; insurance company",
+     "pos": "noun",
+     "plural": "die Versicherungen",
+     "ex": "Die Versicherung hat den Schaden am Auto übernommen.",
+     "ex_en": "The insurance company covered the damage to the car."
+    },
+    {
+     "de": "die Börse",
+     "en": "stock exchange",
+     "pos": "noun",
+     "plural": "die Börsen",
+     "ex": "An der Börse fielen die Kurse am Montag stark.",
+     "ex_en": "On the stock exchange prices fell sharply on Monday."
+    },
+    {
+     "de": "die Konjunktur",
+     "en": "state of the economy, economic cycle",
+     "pos": "noun",
+     "plural": "die Konjunkturen",
+     "ex": "Die Regierung will mit Investitionen die Konjunktur beleben.",
+     "ex_en": "The government wants to stimulate the economy with investments."
+    },
+    {
+     "de": "das Wachstum",
+     "en": "growth",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Für dieses Jahr rechnen Experten mit einem geringen Wachstum.",
+     "ex_en": "Experts are expecting low growth this year."
+    },
+    {
+     "de": "der Handel",
+     "en": "trade, commerce",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Handel mit China hat in den letzten Jahren zugenommen.",
+     "ex_en": "Trade with China has increased in recent years."
+    },
+    {
+     "de": "der Preisanstieg",
+     "en": "increase in prices",
+     "pos": "noun",
+     "plural": "die Preisanstiege",
+     "ex": "Der Preisanstieg bei Energie belastet viele Haushalte.",
+     "ex_en": "The rise in energy prices is a burden for many households."
+    },
+    {
+     "de": "die Kaufkraft",
+     "en": "what people's money can actually buy",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Wenn die Löhne nicht steigen, sinkt die Kaufkraft.",
+     "ex_en": "If wages don't rise, people's purchasing power falls."
+    },
+    {
+     "de": "das Vermögen",
+     "en": "wealth, assets",
+     "pos": "noun",
+     "plural": "die Vermögen",
+     "ex": "Die reichsten zehn Prozent besitzen einen Großteil des Vermögens.",
+     "ex_en": "The richest ten per cent own a large part of the wealth."
+    },
+    {
+     "de": "der Zuschuss",
+     "en": "grant, financial contribution towards a cost",
+     "pos": "noun",
+     "plural": "die Zuschüsse",
+     "ex": "Für neue Heizungen gibt es einen staatlichen Zuschuss.",
+     "ex_en": "There is a state grant for new heating systems."
+    },
+    {
+     "de": "der Aufschwung",
+     "en": "economic upturn",
+     "pos": "noun",
+     "plural": "die Aufschwünge",
+     "ex": "Nach der Rezession folgte ein kräftiger Aufschwung.",
+     "ex_en": "The recession was followed by a strong upturn."
+    },
+    {
+     "de": "der Konkurrent / die Konkurrentin",
+     "en": "business rival",
+     "pos": "noun",
+     "plural": "die Konkurrenten",
+     "ex": "Der größte Konkurrent verkauft das gleiche Produkt billiger.",
+     "ex_en": "The biggest rival sells the same product more cheaply."
+    },
+    {
+     "de": "der Verbraucherschutz",
+     "en": "protection of shoppers' rights",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Verbraucherschutz soll Kunden vor überteuerten Online-Verträgen bewahren.",
+     "ex_en": "Consumer protection is meant to keep customers safe from overpriced online contracts."
+    },
+    {
+     "de": "die Lebenshaltungskosten (Pl.)",
+     "en": "cost of living",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "In Großstädten sind die Lebenshaltungskosten besonders hoch.",
+     "ex_en": "The cost of living is particularly high in big cities."
+    },
+    {
+     "de": "wirtschaftlich",
+     "en": "economic; cost-effective",
+     "pos": "adj",
+     "ex": "Das Land befindet sich in einer schwierigen wirtschaftlichen Lage.",
+     "ex_en": "The country is in a difficult economic situation."
+    },
+    {
+     "de": "kostspielig",
+     "en": "expensive, costly (rather formal)",
+     "pos": "adj",
+     "ex": "Die Reparatur der alten Brücke wäre sehr kostspielig.",
+     "ex_en": "Repairing the old bridge would be very costly."
+    },
+    {
+     "de": "die Währung",
+     "en": "currency",
+     "pos": "noun",
+     "plural": "die Währungen",
+     "ex": "Der Euro ist die gemeinsame Währung vieler EU-Länder.",
+     "ex_en": "The euro is the common currency of many EU countries."
+    },
+    {
+     "de": "steigern",
+     "en": "to increase, raise (sales, performance)",
+     "pos": "verb",
+     "forms": "steigert, steigerte, hat gesteigert",
+     "ex": "Mit besserer Werbung konnte die Firma ihren Umsatz steigern.",
+     "ex_en": "With better advertising the company was able to increase its turnover."
+    },
+    {
+     "de": "senken",
+     "en": "to lower, reduce (prices, costs)",
+     "pos": "verb",
+     "forms": "senkt, senkte, hat gesenkt",
+     "ex": "Die Zentralbank hat die Zinsen erneut gesenkt.",
+     "ex_en": "The central bank has lowered interest rates again."
+    },
+    {
+     "de": "der Anteil",
+     "en": "share, proportion",
+     "pos": "noun",
+     "plural": "die Anteile",
+     "ex": "Der Anteil der Frauen in Führungspositionen wächst nur langsam.",
+     "ex_en": "The proportion of women in management positions is growing only slowly."
+    },
+    {
+     "de": "der Rückgang",
+     "en": "decline, drop",
+     "pos": "noun",
+     "plural": "die Rückgänge",
+     "ex": "Der Rückgang der Verkaufszahlen beunruhigt die Geschäftsleitung.",
+     "ex_en": "The drop in sales figures worries management."
+    },
+    {
+     "de": "der Anstieg",
+     "en": "rise, upward movement",
+     "pos": "noun",
+     "plural": "die Anstiege",
+     "ex": "Experten erklären den Anstieg der Mieten mit dem knappen Wohnraum.",
+     "ex_en": "Experts explain the rise in rents by the shortage of housing."
+    },
+    {
+     "de": "die Rate",
+     "en": "instalment; rate (of births, growth etc.)",
+     "pos": "noun",
+     "plural": "die Raten",
+     "ex": "Das neue Auto zahlt die Familie in monatlichen Raten ab.",
+     "ex_en": "The family is paying off the new car in monthly instalments."
+    }
+   ]
+  },
+  {
+   "id": "b2-1-wb-recht",
+   "title": "Recht und Verwaltung",
+   "title_en": "Law and administration",
+   "words": [
+    {
+     "de": "die Verfassung",
+     "en": "constitution of a state; condition",
+     "pos": "noun",
+     "plural": "die Verfassungen",
+     "ex": "Die Verfassung garantiert allen Bürgern die gleichen Grundrechte.",
+     "ex_en": "The constitution guarantees all citizens the same fundamental rights."
+    },
+    {
+     "de": "die Klage",
+     "en": "lawsuit; complaint",
+     "pos": "noun",
+     "plural": "die Klagen",
+     "ex": "Die Mieterin reichte beim Gericht Klage gegen den Vermieter ein.",
+     "ex_en": "The tenant filed a lawsuit against the landlord in court."
+    },
+    {
+     "de": "der Paragraf",
+     "en": "paragraph, section (of a law)",
+     "pos": "noun",
+     "plural": "die Paragrafen",
+     "ex": "Nach Paragraf 5 dieses Gesetzes ist das Parken hier verboten.",
+     "ex_en": "Under section 5 of this law, parking here is prohibited."
+    },
+    {
+     "de": "die Genehmigung",
+     "en": "official permission, permit",
+     "pos": "noun",
+     "plural": "die Genehmigungen",
+     "ex": "Für den Umbau des Hauses braucht man eine Genehmigung der Stadt.",
+     "ex_en": "You need a permit from the city to convert the house."
+    },
+    {
+     "de": "genehmigen",
+     "en": "to approve officially",
+     "pos": "verb",
+     "forms": "genehmigt, genehmigte, hat genehmigt",
+     "ex": "Die Behörde hat den Bau der neuen Halle genehmigt.",
+     "ex_en": "The authority has approved the construction of the new hall."
+    },
+    {
+     "de": "der Einspruch",
+     "en": "formal objection, appeal against a decision",
+     "pos": "noun",
+     "plural": "die Einsprüche",
+     "ex": "Gegen den Steuerbescheid kann man innerhalb eines Monats Einspruch einlegen.",
+     "ex_en": "You can lodge an objection to the tax assessment within a month."
+    },
+    {
+     "de": "die Aufenthaltserlaubnis",
+     "en": "residence permit",
+     "pos": "noun",
+     "plural": "die Aufenthaltserlaubnisse",
+     "ex": "Ohne Aufenthaltserlaubnis darf sie nicht länger im Land bleiben.",
+     "ex_en": "Without a residence permit she may not stay in the country any longer."
+    },
+    {
+     "de": "die Staatsbürgerschaft",
+     "en": "citizenship, nationality in legal terms",
+     "pos": "noun",
+     "plural": "die Staatsbürgerschaften",
+     "ex": "Nach acht Jahren beantragte die Familie die deutsche Staatsbürgerschaft.",
+     "ex_en": "After eight years the family applied for German citizenship."
+    },
+    {
+     "de": "die Bürokratie",
+     "en": "bureaucracy, red tape",
+     "pos": "noun",
+     "plural": "die Bürokratien",
+     "ex": "Viele Unternehmer klagen über zu viel Bürokratie.",
+     "ex_en": "Many business owners complain about too much red tape."
+    },
+    {
+     "de": "die Gerichtsverhandlung",
+     "en": "court hearing, trial",
+     "pos": "noun",
+     "plural": "die Gerichtsverhandlungen",
+     "ex": "Die Gerichtsverhandlung wurde auf den nächsten Monat verschoben.",
+     "ex_en": "The court hearing was postponed until next month."
+    },
+    {
+     "de": "der Richter / die Richterin",
+     "en": "judge",
+     "pos": "noun",
+     "plural": "die Richter",
+     "ex": "Die Richterin hörte zuerst die Zeugen an.",
+     "ex_en": "The judge first heard the witnesses."
+    },
+    {
+     "de": "die Straftat",
+     "en": "criminal offence",
+     "pos": "noun",
+     "plural": "die Straftaten",
+     "ex": "Die Zahl der Straftaten im Internet nimmt zu.",
+     "ex_en": "The number of criminal offences on the internet is increasing."
+    },
+    {
+     "de": "die Bescheinigung",
+     "en": "official certificate, written proof",
+     "pos": "noun",
+     "plural": "die Bescheinigungen",
+     "ex": "Für das Finanzamt braucht man eine Bescheinigung des Arbeitgebers.",
+     "ex_en": "For the tax office you need written confirmation from the employer."
+    },
+    {
+     "de": "die Vollmacht",
+     "en": "power of attorney, written authorisation",
+     "pos": "noun",
+     "plural": "die Vollmachten",
+     "ex": "Mit einer Vollmacht darf der Sohn die Bankgeschäfte erledigen.",
+     "ex_en": "With written authorisation the son may handle the banking."
+    },
+    {
+     "de": "die Vorschrift",
+     "en": "rule laid down by an authority, regulation",
+     "pos": "noun",
+     "plural": "die Vorschriften",
+     "ex": "Aus Sicherheitsgründen müssen alle die Vorschriften beachten.",
+     "ex_en": "For safety reasons everyone must observe the regulations."
+    },
+    {
+     "de": "die Verordnung",
+     "en": "official decree; doctor's prescription",
+     "pos": "noun",
+     "plural": "die Verordnungen",
+     "ex": "Eine neue Verordnung regelt die Nutzung von Drohnen.",
+     "ex_en": "A new decree regulates the use of drones."
+    },
+    {
+     "de": "gesetzlich",
+     "en": "statutory, laid down by law",
+     "pos": "adj",
+     "ex": "Der gesetzliche Mindesturlaub beträgt 20 Tage.",
+     "ex_en": "The statutory minimum holiday is 20 days."
+    },
+    {
+     "de": "rechtlich",
+     "en": "legal, regarding the law",
+     "pos": "adj",
+     "ex": "Rechtlich gesehen ist diese Klausel im Vertrag unwirksam.",
+     "ex_en": "From a legal point of view, this clause in the contract is invalid."
+    },
+    {
+     "de": "verstoßen gegen + Akk.",
+     "en": "to break, violate (a rule)",
+     "pos": "verb",
+     "forms": "verstößt, verstieß, hat verstoßen",
+     "ex": "Die Firma hat gegen das Datenschutzgesetz verstoßen.",
+     "ex_en": "The company has violated the data protection act."
+    },
+    {
+     "de": "ermitteln",
+     "en": "to investigate; to determine",
+     "pos": "verb",
+     "forms": "ermittelt, ermittelte, hat ermittelt",
+     "ex": "Die Polizei ermittelt noch in diesem Fall.",
+     "ex_en": "The police are still investigating this case."
+    },
+    {
+     "de": "die Bestimmung",
+     "en": "legal provision; purpose",
+     "pos": "noun",
+     "plural": "die Bestimmungen",
+     "ex": "Nach den neuen Bestimmungen gilt hier ein striktes Rauchverbot.",
+     "ex_en": "Under the new provisions a strict smoking ban applies here."
+    },
+    {
+     "de": "die Haft",
+     "en": "imprisonment, custody",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Angeklagte muss für drei Jahre in Haft.",
+     "ex_en": "The defendant has to go to prison for three years."
+    },
+    {
+     "de": "die Geldstrafe",
+     "en": "fine imposed as punishment",
+     "pos": "noun",
+     "plural": "die Geldstrafen",
+     "ex": "Wer zu schnell fährt, muss mit einer Geldstrafe rechnen.",
+     "ex_en": "Anyone who drives too fast must expect a fine."
+    },
+    {
+     "de": "der Angeklagte / die Angeklagte",
+     "en": "person on trial, defendant",
+     "pos": "noun",
+     "plural": "die Angeklagten",
+     "ex": "Die Angeklagte bestritt vor Gericht jede Schuld.",
+     "ex_en": "The defendant denied all guilt in court."
+    },
+    {
+     "de": "die Festnahme",
+     "en": "arrest",
+     "pos": "noun",
+     "plural": "die Festnahmen",
+     "ex": "Nach der Festnahme wurde der Verdächtige verhört.",
+     "ex_en": "After the arrest the suspect was questioned."
+    }
+   ]
+  },
+  {
+   "id": "b2-1-wb-gesellschaft",
+   "title": "Gesellschaft und Zusammenleben",
+   "title_en": "Society and living together",
+   "words": [
+    {
+     "de": "die Menschenrechte (Pl.)",
+     "en": "human rights",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Die Organisation dokumentiert Verletzungen der Menschenrechte weltweit.",
+     "ex_en": "The organisation documents human rights violations worldwide."
+    },
+    {
+     "de": "der Flüchtling",
+     "en": "refugee",
+     "pos": "noun",
+     "plural": "die Flüchtlinge",
+     "ex": "Viele Flüchtlinge haben in Deutschland eine neue Heimat gefunden.",
+     "ex_en": "Many refugees have found a new home in Germany."
+    },
+    {
+     "de": "der Rassismus",
+     "en": "racism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Schule startet ein Projekt gegen Rassismus.",
+     "ex_en": "The school is starting a project against racism."
+    },
+    {
+     "de": "der Frieden",
+     "en": "peace",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Nach dem langen Krieg sehnen sich die Menschen nach Frieden.",
+     "ex_en": "After the long war people yearn for peace."
+    },
+    {
+     "de": "die Sozialhilfe",
+     "en": "state welfare benefit for those in need",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Wer nicht arbeiten kann, hat unter Umständen Anspruch auf Sozialhilfe.",
+     "ex_en": "Those unable to work may be entitled to welfare benefit."
+    },
+    {
+     "de": "die Ungleichheit",
+     "en": "inequality",
+     "pos": "noun",
+     "plural": "die Ungleichheiten",
+     "ex": "Die soziale Ungleichheit hat in den letzten Jahrzehnten zugenommen.",
+     "ex_en": "Social inequality has increased in recent decades."
+    },
+    {
+     "de": "die Gerechtigkeit",
+     "en": "justice, fairness",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Demonstrierenden fordern mehr soziale Gerechtigkeit.",
+     "ex_en": "The demonstrators are demanding more social justice."
+    },
+    {
+     "de": "die Geburtenrate",
+     "en": "birth rate",
+     "pos": "noun",
+     "plural": "die Geburtenraten",
+     "ex": "Trotz Kindergeld bleibt die Geburtenrate in Deutschland niedrig.",
+     "ex_en": "Despite child benefit the birth rate in Germany remains low."
+    },
+    {
+     "de": "die Lebenserwartung",
+     "en": "life expectancy",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Lebenserwartung ist dank besserer Medizin deutlich gestiegen.",
+     "ex_en": "Life expectancy has risen markedly thanks to better medicine."
+    },
+    {
+     "de": "die Gewalt",
+     "en": "violence; force, power",
+     "pos": "noun",
+     "plural": "die Gewalten",
+     "ex": "Gewalt darf nie ein Mittel in politischen Konflikten sein.",
+     "ex_en": "Violence must never be a means in political conflicts."
+    },
+    {
+     "de": "das Vorbild",
+     "en": "role model",
+     "pos": "noun",
+     "plural": "die Vorbilder",
+     "ex": "Eltern sind für ihre Kinder das wichtigste Vorbild.",
+     "ex_en": "Parents are their children's most important role model."
+    },
+    {
+     "de": "die Toleranz",
+     "en": "tolerance",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Eine offene Gesellschaft braucht Toleranz gegenüber anderen Lebensweisen.",
+     "ex_en": "An open society needs tolerance of other ways of life."
+    },
+    {
+     "de": "die Würde",
+     "en": "dignity",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Würde des Menschen ist laut Grundgesetz unantastbar.",
+     "ex_en": "According to the Basic Law, human dignity is inviolable."
+    },
+    {
+     "de": "der Sozialstaat",
+     "en": "welfare state",
+     "pos": "noun",
+     "plural": "die Sozialstaaten",
+     "ex": "Der Sozialstaat hilft Menschen in Notlagen.",
+     "ex_en": "The welfare state helps people in emergencies."
+    },
+    {
+     "de": "die Mittelschicht",
+     "en": "middle class",
+     "pos": "noun",
+     "plural": "die Mittelschichten",
+     "ex": "Die steigenden Preise treffen zunehmend auch die Mittelschicht.",
+     "ex_en": "Rising prices are increasingly affecting the middle class too."
+    },
+    {
+     "de": "die Randgruppe",
+     "en": "marginalised group",
+     "pos": "noun",
+     "plural": "die Randgruppen",
+     "ex": "Der Verein setzt sich für gesellschaftliche Randgruppen ein.",
+     "ex_en": "The association campaigns on behalf of marginalised groups in society."
+    },
+    {
+     "de": "die Kluft",
+     "en": "wide gap, divide (between groups)",
+     "pos": "noun",
+     "plural": "die Klüfte",
+     "ex": "Die Kluft zwischen Arm und Reich wird immer größer.",
+     "ex_en": "The gap between rich and poor is getting wider and wider."
+    },
+    {
+     "de": "die Wertvorstellung",
+     "en": "personal or social value, moral belief",
+     "pos": "noun",
+     "plural": "die Wertvorstellungen",
+     "ex": "Die Wertvorstellungen der Generationen unterscheiden sich oft stark.",
+     "ex_en": "The values of different generations often differ greatly."
+    },
+    {
+     "de": "die Unterdrückung",
+     "en": "oppression",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Buch erzählt von der Unterdrückung einer Minderheit.",
+     "ex_en": "The book tells of the oppression of a minority."
+    },
+    {
+     "de": "unterdrücken",
+     "en": "to oppress; to suppress",
+     "pos": "verb",
+     "forms": "unterdrückt, unterdrückte, hat unterdrückt",
+     "ex": "Das Regime unterdrückte jede Form von Kritik.",
+     "ex_en": "The regime suppressed every form of criticism."
+    },
+    {
+     "de": "die Obdachlosigkeit",
+     "en": "homelessness",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Stadt will mit einem neuen Programm die Obdachlosigkeit bekämpfen.",
+     "ex_en": "The city wants to combat homelessness with a new programme."
+    },
+    {
+     "de": "obdachlos",
+     "en": "without a home, living on the streets",
+     "pos": "adj",
+     "ex": "Im Winter sind obdachlose Menschen besonders gefährdet.",
+     "ex_en": "In winter people living on the streets are particularly at risk."
+    },
+    {
+     "de": "der Bürgerkrieg",
+     "en": "civil war",
+     "pos": "noun",
+     "plural": "die Bürgerkriege",
+     "ex": "Wegen des Bürgerkriegs mussten Millionen das Land verlassen.",
+     "ex_en": "Because of the civil war millions had to leave the country."
+    },
+    {
+     "de": "die Gleichstellung",
+     "en": "equal status (e.g. of women and men) in law and practice",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Gesetz soll die Gleichstellung von Frauen im Beruf fördern.",
+     "ex_en": "The law is intended to promote equal status for women at work."
+    },
+    {
+     "de": "der Rechtsstaat",
+     "en": "state governed by the rule of law",
+     "pos": "noun",
+     "plural": "die Rechtsstaaten",
+     "ex": "In einem Rechtsstaat müssen sich auch Politiker an die Gesetze halten.",
+     "ex_en": "In a state under the rule of law, politicians too must obey the laws."
+    },
+    {
+     "de": "die Einwohnerzahl",
+     "en": "number of inhabitants",
+     "pos": "noun",
+     "plural": "die Einwohnerzahlen",
+     "ex": "Die Einwohnerzahl der Stadt hat sich verdoppelt.",
+     "ex_en": "The number of inhabitants of the city has doubled."
+    }
+   ]
+  },
+  {
+   "id": "b2-1-wb-medien-technik",
+   "title": "Medien und Technik",
+   "title_en": "Media and technology",
+   "words": [
+    {
+     "de": "der Speicher",
+     "en": "memory, storage; attic",
+     "pos": "noun",
+     "plural": "die Speicher",
+     "ex": "Das neue Handy hat doppelt so viel Speicher wie das alte.",
+     "ex_en": "The new phone has twice as much storage as the old one."
+    },
+    {
+     "de": "die Verschlüsselung",
+     "en": "encryption",
+     "pos": "noun",
+     "plural": "die Verschlüsselungen",
+     "ex": "Eine sichere Verschlüsselung schützt die Nachrichten vor Dritten.",
+     "ex_en": "Secure encryption protects messages from third parties."
+    },
+    {
+     "de": "die Zielgruppe",
+     "en": "target audience",
+     "pos": "noun",
+     "plural": "die Zielgruppen",
+     "ex": "Die Zielgruppe der Sendung sind Jugendliche zwischen 14 und 19 Jahren.",
+     "ex_en": "The programme's target audience is young people between 14 and 19."
+    },
+    {
+     "de": "in Betrieb nehmen",
+     "en": "to put into operation, commission (a facility)",
+     "pos": "phrase",
+     "ex": "Die neue Anlage wird im Frühjahr in Betrieb genommen.",
+     "ex_en": "The new plant will be put into operation in the spring."
+    },
+    {
+     "de": "die Auflage",
+     "en": "print run; condition imposed",
+     "pos": "noun",
+     "plural": "die Auflagen",
+     "ex": "Die Zeitung hat eine tägliche Auflage von 200 000 Exemplaren.",
+     "ex_en": "The newspaper has a daily print run of 200,000 copies."
+    },
+    {
+     "de": "die Meldung",
+     "en": "news item; official report",
+     "pos": "noun",
+     "plural": "die Meldungen",
+     "ex": "Die Meldung verbreitete sich innerhalb weniger Minuten im Netz.",
+     "ex_en": "The news item spread online within minutes."
+    },
+    {
+     "de": "die Nachrichtenagentur",
+     "en": "news agency",
+     "pos": "noun",
+     "plural": "die Nachrichtenagenturen",
+     "ex": "Viele Zeitungen übernehmen Texte von großen Nachrichtenagenturen.",
+     "ex_en": "Many newspapers use texts from major news agencies."
+    },
+    {
+     "de": "die Pressekonferenz",
+     "en": "press conference",
+     "pos": "noun",
+     "plural": "die Pressekonferenzen",
+     "ex": "Die Ministerin äußerte sich auf einer Pressekonferenz zu dem Skandal.",
+     "ex_en": "The minister commented on the scandal at a press conference."
+    },
+    {
+     "de": "die Tageszeitung",
+     "en": "daily newspaper",
+     "pos": "noun",
+     "plural": "die Tageszeitungen",
+     "ex": "Immer weniger junge Leute lesen eine gedruckte Tageszeitung.",
+     "ex_en": "Fewer and fewer young people read a printed daily newspaper."
+    },
+    {
+     "de": "die Schnittstelle",
+     "en": "interface between systems",
+     "pos": "noun",
+     "plural": "die Schnittstellen",
+     "ex": "Über diese Schnittstelle tauschen die beiden Programme Daten aus.",
+     "ex_en": "The two programs exchange data via this interface."
+    },
+    {
+     "de": "die Sicherheitslücke",
+     "en": "security flaw in software",
+     "pos": "noun",
+     "plural": "die Sicherheitslücken",
+     "ex": "Das Update schließt eine gefährliche Sicherheitslücke.",
+     "ex_en": "The update closes a dangerous security hole."
+    },
+    {
+     "de": "der Hackerangriff",
+     "en": "hacker attack, cyberattack",
+     "pos": "noun",
+     "plural": "die Hackerangriffe",
+     "ex": "Nach einem Hackerangriff war die Website tagelang nicht erreichbar.",
+     "ex_en": "After a cyberattack the website was unreachable for days."
+    },
+    {
+     "de": "verschlüsseln",
+     "en": "to encrypt",
+     "pos": "verb",
+     "forms": "verschlüsselt, verschlüsselte, hat verschlüsselt",
+     "ex": "Der Messenger verschlüsselt alle Nachrichten automatisch.",
+     "ex_en": "The messaging app encrypts all messages automatically."
+    },
+    {
+     "de": "die Verbreitung",
+     "en": "spread, dissemination",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Soziale Netzwerke beschleunigen die Verbreitung von Falschmeldungen.",
+     "ex_en": "Social networks speed up the spread of false reports."
+    },
+    {
+     "de": "das Urheberrecht",
+     "en": "copyright",
+     "pos": "noun",
+     "plural": "die Urheberrechte",
+     "ex": "Wer fremde Fotos veröffentlicht, kann gegen das Urheberrecht verstoßen.",
+     "ex_en": "Anyone who publishes other people's photos may infringe copyright."
+    },
+    {
+     "de": "der Zugriff",
+     "en": "access (to data or a system)",
+     "pos": "noun",
+     "plural": "die Zugriffe",
+     "ex": "Nur wenige Mitarbeitende haben Zugriff auf die Kundendaten.",
+     "ex_en": "Only a few members of staff have access to the customer data."
+    },
+    {
+     "de": "zugreifen auf + Akk.",
+     "en": "to access (data); separable",
+     "pos": "verb",
+     "forms": "greift zu, griff zu, hat zugegriffen",
+     "ex": "Die App möchte auf alle Kontakte zugreifen.",
+     "ex_en": "The app wants to access all contacts."
+    },
+    {
+     "de": "die Vernetzung",
+     "en": "digital interconnection, networking",
+     "pos": "noun",
+     "plural": "die Vernetzungen",
+     "ex": "Die Vernetzung von Geräten erleichtert den Alltag, birgt aber Risiken.",
+     "ex_en": "The networking of devices makes everyday life easier, but carries risks."
+    },
+    {
+     "de": "vernetzt",
+     "en": "connected, linked up",
+     "pos": "adj",
+     "ex": "Moderne Autos sind stark mit dem Internet vernetzt.",
+     "ex_en": "Modern cars are closely connected to the internet."
+    },
+    {
+     "de": "objektiv",
+     "en": "objective",
+     "pos": "adj",
+     "ex": "Ein guter Bericht sollte möglichst objektiv sein.",
+     "ex_en": "A good report should be as objective as possible."
+    },
+    {
+     "de": "subjektiv",
+     "en": "subjective",
+     "pos": "adj",
+     "ex": "Diese Bewertung ist rein subjektiv und nicht belegt.",
+     "ex_en": "This assessment is purely subjective and not backed up."
+    },
+    {
+     "de": "die Einschaltquote",
+     "en": "TV audience rating",
+     "pos": "noun",
+     "plural": "die Einschaltquoten",
+     "ex": "Das Finale erzielte die höchste Einschaltquote des Jahres.",
+     "ex_en": "The final achieved the highest viewing figures of the year."
+    },
+    {
+     "de": "die Datenbank",
+     "en": "database",
+     "pos": "noun",
+     "plural": "die Datenbanken",
+     "ex": "Die Adressen aller Kunden liegen in einer zentralen Datenbank.",
+     "ex_en": "All customers' addresses are held in a central database."
+    },
+    {
+     "de": "die Nutzungsbedingungen (Pl.)",
+     "en": "terms of use",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Kaum jemand liest die Nutzungsbedingungen einer App wirklich durch.",
+     "ex_en": "Hardly anyone really reads through an app's terms of use."
+    },
+    {
+     "de": "die Titelseite",
+     "en": "front page",
+     "pos": "noun",
+     "plural": "die Titelseiten",
+     "ex": "Der Skandal schaffte es auf die Titelseite aller großen Zeitungen.",
+     "ex_en": "The scandal made the front page of all the major newspapers."
+    },
+    {
+     "de": "die Bezahlschranke",
+     "en": "paywall on a news site",
+     "pos": "noun",
+     "plural": "die Bezahlschranken",
+     "ex": "Viele Artikel stehen inzwischen hinter einer Bezahlschranke.",
+     "ex_en": "Many articles are now behind a paywall."
+    }
+   ]
+  },
+  {
+   "id": "b2-1-wb-umwelt",
+   "title": "Umwelt und Landwirtschaft",
+   "title_en": "Environment and farming",
+   "words": [
+    {
+     "de": "die Verschmutzung",
+     "en": "pollution, contamination",
+     "pos": "noun",
+     "plural": "die Verschmutzungen",
+     "ex": "Die Verschmutzung der Meere durch Plastik ist ein globales Problem.",
+     "ex_en": "The pollution of the seas by plastic is a global problem."
+    },
+    {
+     "de": "die Stromversorgung",
+     "en": "electricity supply",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Nach dem Sturm brach in der Region die Stromversorgung zusammen.",
+     "ex_en": "After the storm the electricity supply in the region collapsed."
+    },
+    {
+     "de": "das Recycling",
+     "en": "recycling",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Durch Recycling lassen sich wertvolle Rohstoffe zurückgewinnen.",
+     "ex_en": "Through recycling, valuable raw materials can be recovered."
+    },
+    {
+     "de": "die Landwirtschaft",
+     "en": "agriculture, farming",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Landwirtschaft leidet zunehmend unter langen Dürreperioden.",
+     "ex_en": "Farming is increasingly suffering from long droughts."
+    },
+    {
+     "de": "der Anbau",
+     "en": "cultivation of crops; building extension",
+     "pos": "noun",
+     "plural": "die Anbauten",
+     "ex": "Der Anbau von Mais braucht in manchen Regionen viel Wasser.",
+     "ex_en": "The cultivation of maize needs a lot of water in some regions."
+    },
+    {
+     "de": "ökologisch",
+     "en": "ecological, environmentally sound",
+     "pos": "adj",
+     "ex": "Die Hersteller setzen zunehmend auf ökologische Verpackungen.",
+     "ex_en": "Manufacturers are increasingly focusing on environmentally sound packaging."
+    },
+    {
+     "de": "die Artenvielfalt",
+     "en": "biodiversity",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Pestizide gefährden die Artenvielfalt auf den Feldern.",
+     "ex_en": "Pesticides endanger biodiversity in the fields."
+    },
+    {
+     "de": "aussterben",
+     "en": "to die out (a species); separable",
+     "pos": "verb",
+     "forms": "stirbt aus, starb aus, ist ausgestorben",
+     "ex": "Viele Tierarten könnten in den nächsten Jahrzehnten aussterben.",
+     "ex_en": "Many animal species could die out in the coming decades."
+    },
+    {
+     "de": "der Lebensraum",
+     "en": "natural habitat",
+     "pos": "noun",
+     "plural": "die Lebensräume",
+     "ex": "Durch die Abholzung verlieren viele Tiere ihren Lebensraum.",
+     "ex_en": "Because of deforestation many animals are losing their habitat."
+    },
+    {
+     "de": "der Schadstoff",
+     "en": "harmful substance, pollutant",
+     "pos": "noun",
+     "plural": "die Schadstoffe",
+     "ex": "Alte Dieselmotoren stoßen besonders viele Schadstoffe aus.",
+     "ex_en": "Old diesel engines emit particularly large quantities of pollutants."
+    },
+    {
+     "de": "der Gletscher",
+     "en": "glacier",
+     "pos": "noun",
+     "plural": "die Gletscher",
+     "ex": "In den Alpen schmelzen die Gletscher immer schneller.",
+     "ex_en": "In the Alps the glaciers are melting faster and faster."
+    },
+    {
+     "de": "fossil",
+     "en": "fossil (of fuels)",
+     "pos": "adj",
+     "ex": "Fossile Brennstoffe sollen nach und nach ersetzt werden.",
+     "ex_en": "Fossil fuels are to be gradually replaced."
+    },
+    {
+     "de": "die Kohle",
+     "en": "coal",
+     "pos": "noun",
+     "plural": "die Kohlen",
+     "ex": "Deutschland will bis spätestens 2038 aus der Kohle aussteigen.",
+     "ex_en": "Germany wants to phase out coal by 2038 at the latest."
+    },
+    {
+     "de": "das Erdöl",
+     "en": "crude oil, petroleum",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Viele Kunststoffe werden aus Erdöl hergestellt.",
+     "ex_en": "Many plastics are made from crude oil."
+    },
+    {
+     "de": "das Erdgas",
+     "en": "natural gas",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Ein großer Teil der Haushalte heizt noch immer mit Erdgas.",
+     "ex_en": "A large proportion of households still heat with natural gas."
+    },
+    {
+     "de": "das Insekt",
+     "en": "insect",
+     "pos": "noun",
+     "plural": "die Insekten",
+     "ex": "Ohne Insekten gäbe es viele Früchte nicht.",
+     "ex_en": "Without insects many fruits would not exist."
+    },
+    {
+     "de": "das Pestizid",
+     "en": "pesticide",
+     "pos": "noun",
+     "plural": "die Pestizide",
+     "ex": "Im Bio-Landbau sind chemische Pestizide verboten.",
+     "ex_en": "Chemical pesticides are prohibited in organic farming."
+    },
+    {
+     "de": "der Dünger",
+     "en": "fertiliser",
+     "pos": "noun",
+     "plural": "die Dünger",
+     "ex": "Zu viel Dünger gelangt ins Grundwasser.",
+     "ex_en": "Too much fertiliser gets into the groundwater."
+    },
+    {
+     "de": "die Massentierhaltung",
+     "en": "factory farming",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Tierschützer protestieren seit Langem gegen die Massentierhaltung.",
+     "ex_en": "Animal rights activists have long been protesting against factory farming."
+    },
+    {
+     "de": "ernten",
+     "en": "to harvest",
+     "pos": "verb",
+     "forms": "erntet, erntete, hat geerntet",
+     "ex": "Die Trauben werden im Herbst von Hand geerntet.",
+     "ex_en": "The grapes are harvested by hand in autumn."
+    },
+    {
+     "de": "anbauen",
+     "en": "to grow (crops); separable",
+     "pos": "verb",
+     "forms": "baut an, baute an, hat angebaut",
+     "ex": "In dieser Region baut man vor allem Wein an.",
+     "ex_en": "In this region mainly grapes for wine are grown."
+    },
+    {
+     "de": "das Naturschutzgebiet",
+     "en": "nature reserve",
+     "pos": "noun",
+     "plural": "die Naturschutzgebiete",
+     "ex": "Im Naturschutzgebiet dürfen Besucher die Wege nicht verlassen.",
+     "ex_en": "In the nature reserve visitors may not leave the paths."
+    },
+    {
+     "de": "die Wärmepumpe",
+     "en": "heat pump",
+     "pos": "noun",
+     "plural": "die Wärmepumpen",
+     "ex": "Immer mehr Hausbesitzer lassen eine Wärmepumpe einbauen.",
+     "ex_en": "More and more homeowners are having a heat pump installed."
+    },
+    {
+     "de": "bedrohen",
+     "en": "to threaten, put in danger",
+     "pos": "verb",
+     "forms": "bedroht, bedrohte, hat bedroht",
+     "ex": "Der steigende Meeresspiegel bedroht viele Küstenstädte.",
+     "ex_en": "The rising sea level threatens many coastal cities."
+    },
+    {
+     "de": "die Bedrohung",
+     "en": "threat",
+     "pos": "noun",
+     "plural": "die Bedrohungen",
+     "ex": "Der Klimawandel ist eine ernste Bedrohung für künftige Generationen.",
+     "ex_en": "Climate change is a serious threat to future generations."
+    },
+    {
+     "de": "gefährden",
+     "en": "to endanger, put at risk (often unintentionally)",
+     "pos": "verb",
+     "forms": "gefährdet, gefährdete, hat gefährdet",
+     "ex": "Rauchen gefährdet die Gesundheit.",
+     "ex_en": "Smoking puts your health at risk."
+    },
+    {
+     "de": "der Rohstoffverbrauch",
+     "en": "consumption of raw materials",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Langlebige Produkte könnten den Rohstoffverbrauch deutlich senken.",
+     "ex_en": "Long-lasting products could significantly reduce the consumption of raw materials."
+    },
+    {
+     "de": "das Grundwasser",
+     "en": "water beneath the ground surface",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Fluss und das Grundwasser sind mit Nitrat belastet.",
+     "ex_en": "The river and the water under the ground are contaminated with nitrate."
+    },
+    {
+     "de": "die Abholzung",
+     "en": "deforestation, large-scale felling of trees",
+     "pos": "noun",
+     "plural": "die Abholzungen",
+     "ex": "Die Abholzung des Regenwaldes schreitet weiter voran.",
+     "ex_en": "The felling of the rainforest continues to advance."
+    },
+    {
+     "de": "die Dürreperiode",
+     "en": "prolonged period without rain",
+     "pos": "noun",
+     "plural": "die Dürreperioden",
+     "ex": "Experten rechnen künftig mit häufigeren Dürreperioden.",
+     "ex_en": "Experts expect more frequent periods without rain in future."
+    },
+    {
+     "de": "der Tierschutz",
+     "en": "protection of animals",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Tierschutz ist in Deutschland im Grundgesetz verankert.",
+     "ex_en": "The protection of animals is anchored in the German Basic Law."
+    }
+   ]
+  },
+  {
+   "id": "b2-1-wb-gesundheit",
+   "title": "Gesundheit und Medizin",
+   "title_en": "Health and medicine",
+   "words": [
+    {
+     "de": "die Diagnose",
+     "en": "diagnosis",
+     "pos": "noun",
+     "plural": "die Diagnosen",
+     "ex": "Erst nach mehreren Untersuchungen stand die Diagnose fest.",
+     "ex_en": "Only after several examinations was the diagnosis certain."
+    },
+    {
+     "de": "die Nebenwirkung",
+     "en": "side effect",
+     "pos": "noun",
+     "plural": "die Nebenwirkungen",
+     "ex": "Das Medikament kann starke Nebenwirkungen haben.",
+     "ex_en": "The medicine can have strong side effects."
+    },
+    {
+     "de": "die Entzündung",
+     "en": "inflammation",
+     "pos": "noun",
+     "plural": "die Entzündungen",
+     "ex": "Gegen die Entzündung im Hals hilft ein Antibiotikum.",
+     "ex_en": "An antibiotic helps against the inflammation in the throat."
+    },
+    {
+     "de": "die Operation",
+     "en": "operation, surgery",
+     "pos": "noun",
+     "plural": "die Operationen",
+     "ex": "Nach der Operation muss die Patientin noch ein paar Tage bleiben.",
+     "ex_en": "After the operation the patient has to stay a few more days."
+    },
+    {
+     "de": "das Immunsystem",
+     "en": "immune system",
+     "pos": "noun",
+     "plural": "die Immunsysteme",
+     "ex": "Ausreichend Schlaf stärkt das Immunsystem.",
+     "ex_en": "Getting enough sleep strengthens the immune system."
+    },
+    {
+     "de": "ansteckend",
+     "en": "contagious, catching",
+     "pos": "adj",
+     "ex": "Die Krankheit ist hoch ansteckend, deshalb bleibt die Klasse zu Hause.",
+     "ex_en": "The illness is highly contagious, so the class is staying at home."
+    },
+    {
+     "de": "chronisch",
+     "en": "chronic",
+     "pos": "adj",
+     "ex": "Viele ältere Menschen leiden unter chronischen Rückenschmerzen.",
+     "ex_en": "Many older people suffer from chronic back pain."
+    },
+    {
+     "de": "der Kreislauf",
+     "en": "circulation (of blood); cycle",
+     "pos": "noun",
+     "plural": "die Kreisläufe",
+     "ex": "Bei großer Hitze macht vielen Menschen der Kreislauf zu schaffen.",
+     "ex_en": "In great heat many people have problems with their circulation."
+    },
+    {
+     "de": "anstecken",
+     "en": "to infect, pass an illness to; separable",
+     "pos": "verb",
+     "forms": "steckt an, steckte an, hat angesteckt",
+     "ex": "Das Kind hat die ganze Familie mit der Grippe angesteckt.",
+     "ex_en": "The child passed the flu on to the whole family."
+    },
+    {
+     "de": "der Erreger",
+     "en": "pathogen, germ that causes disease",
+     "pos": "noun",
+     "plural": "die Erreger",
+     "ex": "Der Erreger wird vor allem über die Luft übertragen.",
+     "ex_en": "The pathogen is transmitted mainly through the air."
+    },
+    {
+     "de": "die Heilung",
+     "en": "cure, healing",
+     "pos": "noun",
+     "plural": "die Heilungen",
+     "ex": "Die Forschung macht Hoffnung auf eine Heilung dieser Krankheit.",
+     "ex_en": "The research offers hope of a cure for this disease."
+    },
+    {
+     "de": "heilen",
+     "en": "to cure; to heal",
+     "pos": "verb",
+     "forms": "heilt, heilte, hat geheilt (of a wound healing by itself: ist geheilt)",
+     "ex": "Die Wunde ist inzwischen gut geheilt.",
+     "ex_en": "The wound has now healed well."
+    },
+    {
+     "de": "die Vorsorge",
+     "en": "preventive care; provision for the future",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Durch regelmäßige Vorsorge lassen sich schwere Erkrankungen früh erkennen.",
+     "ex_en": "Through regular preventive care, serious illnesses can be detected early."
+    },
+    {
+     "de": "die Pflege",
+     "en": "care of the sick or elderly; upkeep",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "In der Pflege fehlen vor allem auf dem Land Fachkräfte.",
+     "ex_en": "Skilled staff are lacking in nursing care, especially in the countryside."
+    },
+    {
+     "de": "die Pflegekraft",
+     "en": "care worker, nurse",
+     "pos": "noun",
+     "plural": "die Pflegekräfte",
+     "ex": "Die Pflegekräfte arbeiten oft unter großem Zeitdruck.",
+     "ex_en": "Care workers often work under great time pressure."
+    },
+    {
+     "de": "das Pflegeheim",
+     "en": "nursing home",
+     "pos": "noun",
+     "plural": "die Pflegeheime",
+     "ex": "Seit dem Sturz lebt die Großmutter in einem Pflegeheim.",
+     "ex_en": "Since the fall the grandmother has been living in a nursing home."
+    },
+    {
+     "de": "das Bewusstsein",
+     "en": "consciousness; awareness",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Bei dem Unfall verlor der Fahrer kurz das Bewusstsein.",
+     "ex_en": "In the accident the driver briefly lost consciousness."
+    },
+    {
+     "de": "bewusstlos",
+     "en": "unconscious",
+     "pos": "adj",
+     "ex": "Die Sanitäter fanden die Frau bewusstlos auf dem Boden.",
+     "ex_en": "The paramedics found the woman unconscious on the floor."
+    },
+    {
+     "de": "der Herzinfarkt",
+     "en": "heart attack",
+     "pos": "noun",
+     "plural": "die Herzinfarkte",
+     "ex": "Stress kann das Risiko für einen Herzinfarkt erhöhen.",
+     "ex_en": "Stress can increase the risk of a heart attack."
+    },
+    {
+     "de": "der Schlaganfall",
+     "en": "stroke",
+     "pos": "noun",
+     "plural": "die Schlaganfälle",
+     "ex": "Nach dem Schlaganfall musste er wieder sprechen lernen.",
+     "ex_en": "After the stroke he had to learn to speak again."
+    },
+    {
+     "de": "der Krebs",
+     "en": "cancer (the disease)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Früh erkannt lässt sich Krebs oft gut behandeln.",
+     "ex_en": "If detected early, cancer can often be treated well."
+    },
+    {
+     "de": "das Gelenk",
+     "en": "joint (knee, elbow etc.)",
+     "pos": "noun",
+     "plural": "die Gelenke",
+     "ex": "Beim Schwimmen werden die Gelenke geschont.",
+     "ex_en": "Swimming is gentle on the joints."
+    },
+    {
+     "de": "die Wirbelsäule",
+     "en": "spine",
+     "pos": "noun",
+     "plural": "die Wirbelsäulen",
+     "ex": "Langes Sitzen belastet die Wirbelsäule.",
+     "ex_en": "Sitting for long periods puts a strain on the spine."
+    },
+    {
+     "de": "die Lunge",
+     "en": "lung(s)",
+     "pos": "noun",
+     "plural": "die Lungen",
+     "ex": "Der Rauch schadet vor allem der Lunge.",
+     "ex_en": "Smoke harms the lungs above all."
+    },
+    {
+     "de": "die Durchblutung",
+     "en": "blood flow",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Sport fördert die Durchblutung des Gehirns.",
+     "ex_en": "Exercise promotes blood flow to the brain."
+    },
+    {
+     "de": "die Dosis",
+     "en": "dose",
+     "pos": "noun",
+     "plural": "die Dosen",
+     "ex": "Die Dosis sollte nur nach Absprache mit dem Arzt erhöht werden.",
+     "ex_en": "The dose should only be increased after consulting the doctor."
+    },
+    {
+     "de": "die Narkose",
+     "en": "general anaesthetic",
+     "pos": "noun",
+     "plural": "die Narkosen",
+     "ex": "Der Eingriff findet unter Narkose statt.",
+     "ex_en": "The procedure takes place under general anaesthetic."
+    },
+    {
+     "de": "die Genesung",
+     "en": "recovery from illness (formal)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das ganze Team wünschte der Kollegin eine schnelle Genesung.",
+     "ex_en": "The whole team wished the colleague a quick recovery."
+    },
+    {
+     "de": "der Eingriff",
+     "en": "medical procedure; intervention",
+     "pos": "noun",
+     "plural": "die Eingriffe",
+     "ex": "Es handelt sich um einen kleinen Eingriff ohne großes Risiko.",
+     "ex_en": "It is a minor procedure without much risk."
+    },
+    {
+     "de": "der Bluthochdruck",
+     "en": "high blood pressure",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Salzreiche Kost kann Bluthochdruck begünstigen.",
+     "ex_en": "A salty diet can encourage high blood pressure."
+    },
+    {
+     "de": "gesundheitsschädlich",
+     "en": "bad for one's health",
+     "pos": "adj",
+     "ex": "Feinstaub in der Luft gilt als gesundheitsschädlich.",
+     "ex_en": "Fine dust in the air is considered harmful to health."
+    },
+    {
+     "de": "die Abhängigkeit",
+     "en": "dependence, addiction",
+     "pos": "noun",
+     "plural": "die Abhängigkeiten",
+     "ex": "Die Abhängigkeit vom Smartphone ist inzwischen ein ernstes Thema.",
+     "ex_en": "Dependence on smartphones is now a serious issue."
+    }
+   ]
+  },
+  {
+   "id": "b2-1-wb-bildung",
+   "title": "Bildung und Studium",
+   "title_en": "Education and university",
+   "words": [
+    {
+     "de": "der Studienplatz",
+     "en": "place on a university course",
+     "pos": "noun",
+     "plural": "die Studienplätze",
+     "ex": "Für Medizin gibt es deutlich weniger Studienplätze als Bewerber.",
+     "ex_en": "There are far fewer places for medicine than applicants."
+    },
+    {
+     "de": "die Lehrkraft",
+     "en": "teacher (formal, gender-neutral)",
+     "pos": "noun",
+     "plural": "die Lehrkräfte",
+     "ex": "An vielen Schulen fehlen qualifizierte Lehrkräfte.",
+     "ex_en": "Qualified teachers are lacking at many schools."
+    },
+    {
+     "de": "die Studienordnung",
+     "en": "official rules for a degree programme",
+     "pos": "noun",
+     "plural": "die Studienordnungen",
+     "ex": "Die Studienordnung legt fest, welche Prüfungen abzulegen sind.",
+     "ex_en": "The programme regulations lay down which examinations must be taken."
+    },
+    {
+     "de": "die Zulassung",
+     "en": "admission; official licence",
+     "pos": "noun",
+     "plural": "die Zulassungen",
+     "ex": "Für die Zulassung zum Studium braucht man das Abitur.",
+     "ex_en": "You need the Abitur for admission to university."
+    },
+    {
+     "de": "die Lehrveranstaltung",
+     "en": "university class of any kind",
+     "pos": "noun",
+     "plural": "die Lehrveranstaltungen",
+     "ex": "Die meisten Lehrveranstaltungen finden in diesem Semester online statt.",
+     "ex_en": "Most classes are taking place online this semester."
+    },
+    {
+     "de": "die Hausarbeit",
+     "en": "term paper; housework",
+     "pos": "noun",
+     "plural": "die Hausarbeiten",
+     "ex": "Die Hausarbeit muss bis zum Ende der Semesterferien abgegeben werden.",
+     "ex_en": "The term paper must be handed in by the end of the semester break."
+    },
+    {
+     "de": "die Abschlussarbeit",
+     "en": "final thesis",
+     "pos": "noun",
+     "plural": "die Abschlussarbeiten",
+     "ex": "In ihrer Abschlussarbeit untersuchte sie das Lernen mit KI.",
+     "ex_en": "In her final thesis she investigated learning with AI."
+    },
+    {
+     "de": "der Dozent / die Dozentin",
+     "en": "university lecturer",
+     "pos": "noun",
+     "plural": "die Dozenten",
+     "ex": "Der Dozent erklärte die Aufgabe noch einmal in der Sprechstunde.",
+     "ex_en": "The lecturer explained the assignment again during consultation hours."
+    },
+    {
+     "de": "der Betreuer / die Betreuerin",
+     "en": "supervisor of a thesis; carer",
+     "pos": "noun",
+     "plural": "die Betreuer",
+     "ex": "Die Betreuerin gab wertvolle Hinweise zur Gliederung der Arbeit.",
+     "ex_en": "The supervisor gave valuable advice on the structure of the paper."
+    },
+    {
+     "de": "das Bildungssystem",
+     "en": "education system",
+     "pos": "noun",
+     "plural": "die Bildungssysteme",
+     "ex": "Das deutsche Bildungssystem ist von Bundesland zu Bundesland verschieden.",
+     "ex_en": "The German education system differs from one federal state to another."
+    },
+    {
+     "de": "die Schulpflicht",
+     "en": "legal duty to attend school",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "In Deutschland gilt die Schulpflicht in der Regel für neun oder zehn Jahre.",
+     "ex_en": "In Germany compulsory schooling usually lasts nine or ten years."
+    },
+    {
+     "de": "die Ganztagsschule",
+     "en": "school with lessons and activities all day",
+     "pos": "noun",
+     "plural": "die Ganztagsschulen",
+     "ex": "An einer Ganztagsschule bekommen die Kinder auch ein Mittagessen.",
+     "ex_en": "At an all-day school the children also get lunch."
+    },
+    {
+     "de": "der Lehrplan",
+     "en": "curriculum",
+     "pos": "noun",
+     "plural": "die Lehrpläne",
+     "ex": "Das Thema Medienkompetenz wurde neu in den Lehrplan aufgenommen.",
+     "ex_en": "The topic of media literacy has been newly added to the curriculum."
+    },
+    {
+     "de": "die Allgemeinbildung",
+     "en": "general knowledge, broad education",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Quiz prüft die Allgemeinbildung der Teilnehmenden.",
+     "ex_en": "The quiz tests the participants' general knowledge."
+    },
+    {
+     "de": "die Promotion",
+     "en": "doctorate",
+     "pos": "noun",
+     "plural": "die Promotionen",
+     "ex": "Nach der Promotion ging sie als Forscherin in die USA.",
+     "ex_en": "After her doctorate she went to the USA as a researcher."
+    },
+    {
+     "de": "der Doktortitel",
+     "en": "doctorate, doctoral title",
+     "pos": "noun",
+     "plural": "die Doktortitel",
+     "ex": "Der Minister musste seinen Doktortitel wegen Plagiats zurückgeben.",
+     "ex_en": "The minister had to return his PhD title because of plagiarism."
+    },
+    {
+     "de": "das Auswahlverfahren",
+     "en": "selection process",
+     "pos": "noun",
+     "plural": "die Auswahlverfahren",
+     "ex": "Am Ende des Auswahlverfahrens blieben nur drei Bewerber übrig.",
+     "ex_en": "At the end of the selection process only three applicants remained."
+    },
+    {
+     "de": "das Literaturverzeichnis",
+     "en": "bibliography at the end of a paper",
+     "pos": "noun",
+     "plural": "die Literaturverzeichnisse",
+     "ex": "Alle verwendeten Quellen müssen im Literaturverzeichnis stehen.",
+     "ex_en": "All sources used must be listed in the bibliography."
+    },
+    {
+     "de": "das Zitat",
+     "en": "quotation from a text or person",
+     "pos": "noun",
+     "plural": "die Zitate",
+     "ex": "Der Artikel beginnt mit einem Zitat des Philosophen Kant.",
+     "ex_en": "The article begins with a quotation from the philosopher Kant."
+    },
+    {
+     "de": "sich immatrikulieren",
+     "en": "to enrol at a university",
+     "pos": "verb",
+     "forms": "immatrikuliert sich, immatrikulierte sich, hat sich immatrikuliert",
+     "ex": "Nach der Zusage kann man sich online immatrikulieren.",
+     "ex_en": "After being accepted you can enrol online."
+    },
+    {
+     "de": "die Begabung",
+     "en": "natural talent, gift",
+     "pos": "noun",
+     "plural": "die Begabungen",
+     "ex": "Schon früh zeigte das Mädchen eine große Begabung für Mathematik.",
+     "ex_en": "Early on the girl showed a great talent for mathematics."
+    },
+    {
+     "de": "die Wissenslücke",
+     "en": "gap in someone's knowledge",
+     "pos": "noun",
+     "plural": "die Wissenslücken",
+     "ex": "Der Test deckte einige Wissenslücken auf.",
+     "ex_en": "The test revealed a few gaps in knowledge."
+    },
+    {
+     "de": "der Erzieher / die Erzieherin",
+     "en": "nursery or day-care teacher",
+     "pos": "noun",
+     "plural": "die Erzieher",
+     "ex": "Erzieherinnen und Erzieher werden in ganz Deutschland gesucht.",
+     "ex_en": "Nursery teachers are in demand all over Germany."
+    },
+    {
+     "de": "der Bildungsabschluss",
+     "en": "educational qualification",
+     "pos": "noun",
+     "plural": "die Bildungsabschlüsse",
+     "ex": "Ein höherer Bildungsabschluss bedeutet meist auch ein höheres Einkommen.",
+     "ex_en": "A higher educational qualification usually also means a higher income."
+    },
+    {
+     "de": "die Hochschulreife",
+     "en": "qualification entitling one to study at university",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Mit dem Abitur erwirbt man die allgemeine Hochschulreife.",
+     "ex_en": "With the Abitur you gain the general entitlement to study at university."
+    },
+    {
+     "de": "das Nachschlagewerk",
+     "en": "reference work such as a dictionary",
+     "pos": "noun",
+     "plural": "die Nachschlagewerke",
+     "ex": "Früher nutzte man in der Bibliothek vor allem gedruckte Nachschlagewerke.",
+     "ex_en": "In the past people mainly used printed reference works in the library."
+    }
+   ]
+  },
+  {
+   "id": "b2-1-wb-gefuehle",
+   "title": "Gefühle und Charakter",
+   "title_en": "Feelings and character",
+   "words": [
+    {
+     "de": "die Erleichterung",
+     "en": "relief",
+     "pos": "noun",
+     "plural": "die Erleichterungen",
+     "ex": "Zur großen Erleichterung aller wurde niemand verletzt.",
+     "ex_en": "To everyone's great relief, nobody was injured."
+    },
+    {
+     "de": "der Neid",
+     "en": "envy, resenting what others have",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Erfolg der Schwester löste bei ihm Neid aus.",
+     "ex_en": "His sister's success provoked envy in him."
+    },
+    {
+     "de": "das Mitleid",
+     "en": "pity, compassion for someone suffering",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Viele empfanden Mitleid mit den Opfern der Katastrophe.",
+     "ex_en": "Many felt pity for the victims of the disaster."
+    },
+    {
+     "de": "die Scham",
+     "en": "shame",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Aus Scham sprach er mit niemandem über seine Schulden.",
+     "ex_en": "Out of shame he spoke to nobody about his debts."
+    },
+    {
+     "de": "die Verzweiflung",
+     "en": "despair",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "In ihrer Verzweiflung wandte sich die Familie an die Presse.",
+     "ex_en": "In their despair the family turned to the press."
+    },
+    {
+     "de": "die Neugier",
+     "en": "curiosity",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Aus reiner Neugier öffnete sie die alte Kiste.",
+     "ex_en": "Out of sheer curiosity she opened the old box."
+    },
+    {
+     "de": "die Zuversicht",
+     "en": "confidence in a good outcome, optimism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Trotz der Krise blickt die Unternehmerin mit Zuversicht in die Zukunft.",
+     "ex_en": "Despite the crisis the entrepreneur looks to the future with optimism."
+    },
+    {
+     "de": "das Selbstbewusstsein",
+     "en": "self-confidence",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der erste Erfolg stärkte das Selbstbewusstsein der jungen Sängerin.",
+     "ex_en": "The first success boosted the young singer's self-confidence."
+    },
+    {
+     "de": "die Bescheidenheit",
+     "en": "modesty",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Trotz ihres Ruhms ist sie für ihre Bescheidenheit bekannt.",
+     "ex_en": "Despite her fame she is known for her modesty."
+    },
+    {
+     "de": "neidisch",
+     "en": "envious",
+     "pos": "adj",
+     "ex": "Manche Nachbarn sind neidisch auf das neue Auto.",
+     "ex_en": "Some neighbours are envious of the new car."
+    },
+    {
+     "de": "ratlos",
+     "en": "at a loss, not knowing what to do",
+     "pos": "adj",
+     "ex": "Die Techniker standen ratlos vor der defekten Maschine.",
+     "ex_en": "The technicians stood at a loss in front of the broken machine."
+    },
+    {
+     "de": "ehrgeizig",
+     "en": "ambitious",
+     "pos": "adj",
+     "ex": "Die ehrgeizige Studentin will ihr Studium in fünf Semestern schaffen.",
+     "ex_en": "The ambitious student wants to complete her degree in five semesters."
+    },
+    {
+     "de": "der Ehrgeiz",
+     "en": "ambition, drive to succeed",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Sein Ehrgeiz treibt ihn zu immer neuen Leistungen an.",
+     "ex_en": "His drive to succeed spurs him on to ever new achievements."
+    },
+    {
+     "de": "die Trauer",
+     "en": "grief, mourning",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Trauer um den Verstorbenen war in der ganzen Stadt spürbar.",
+     "ex_en": "The grief for the deceased could be felt throughout the town."
+    },
+    {
+     "de": "die Dankbarkeit",
+     "en": "gratitude",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Familie zeigte ihre Dankbarkeit mit einem langen Brief.",
+     "ex_en": "The family showed their gratitude with a long letter."
+    },
+    {
+     "de": "die Gelassenheit",
+     "en": "calm composure under pressure",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Mit großer Gelassenheit reagierte sie auf die Vorwürfe.",
+     "ex_en": "She responded to the accusations with great composure."
+    },
+    {
+     "de": "gelassen",
+     "en": "calm, unruffled",
+     "pos": "adj",
+     "ex": "Trotz des Termindrucks blieb der Chef ganz gelassen.",
+     "ex_en": "Despite the pressure of deadlines the boss remained quite unruffled."
+    },
+    {
+     "de": "bescheiden",
+     "en": "modest; humble",
+     "pos": "adj",
+     "ex": "Trotz ihres Reichtums führt die Familie ein bescheidenes Leben.",
+     "ex_en": "Despite their wealth the family lead a modest life."
+    },
+    {
+     "de": "selbstbewusst",
+     "en": "self-assured",
+     "pos": "adj",
+     "ex": "Die Kandidatin trat beim Vorstellungsgespräch sehr selbstbewusst auf.",
+     "ex_en": "The candidate came across as very self-assured at the interview."
+    },
+    {
+     "de": "verzweifelt",
+     "en": "desperate, in despair",
+     "pos": "adj",
+     "ex": "Die Eltern suchten verzweifelt nach ihrem Kind.",
+     "ex_en": "The parents searched desperately for their child."
+    },
+    {
+     "de": "erleichtert",
+     "en": "relieved",
+     "pos": "adj",
+     "ex": "Nach der bestandenen Prüfung waren alle erleichtert.",
+     "ex_en": "After passing the exam everyone was relieved."
+    },
+    {
+     "de": "zuversichtlich",
+     "en": "optimistic, confident of success",
+     "pos": "adj",
+     "ex": "Die Ärzte sind zuversichtlich, dass die Therapie wirkt.",
+     "ex_en": "The doctors are optimistic that the therapy will work."
+    },
+    {
+     "de": "eitel",
+     "en": "vain, overly concerned with appearance",
+     "pos": "adj",
+     "ex": "Der eitle Schauspieler schaut ständig in den Spiegel.",
+     "ex_en": "The vain actor is constantly looking in the mirror."
+    },
+    {
+     "de": "großzügig",
+     "en": "generous; broad-minded",
+     "pos": "adj",
+     "ex": "Dank einer großzügigen Spende konnte das Heim renoviert werden.",
+     "ex_en": "Thanks to a generous donation the home could be renovated."
+    },
+    {
+     "de": "schüchtern",
+     "en": "shy",
+     "pos": "adj",
+     "ex": "Das schüchterne Kind versteckte sich hinter seiner Mutter.",
+     "ex_en": "The shy child hid behind its mother."
+    },
+    {
+     "de": "die Zuneigung",
+     "en": "affection",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Kinder brauchen vor allem Zeit und Zuneigung.",
+     "ex_en": "Above all children need time and affection."
+    },
+    {
+     "de": "die Abneigung",
+     "en": "dislike, aversion",
+     "pos": "noun",
+     "plural": "die Abneigungen",
+     "ex": "Schon als Kind hatte er eine Abneigung gegen Fisch.",
+     "ex_en": "Even as a child he had an aversion to fish."
+    },
+    {
+     "de": "der Ekel",
+     "en": "disgust",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Beim Anblick des verschimmelten Brotes spürte sie Ekel.",
+     "ex_en": "At the sight of the mouldy bread she felt disgust."
+    },
+    {
+     "de": "die Furcht",
+     "en": "fear (formal or literary)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Aus Furcht vor Strafe sagte niemand die Wahrheit.",
+     "ex_en": "For fear of punishment nobody told the truth."
+    },
+    {
+     "de": "verlegen",
+     "en": "embarrassed, self-conscious",
+     "pos": "adj",
+     "ex": "Verlegen schaute der Junge auf den Boden.",
+     "ex_en": "The boy looked at the floor in embarrassment."
+    },
+    {
+     "de": "sich schämen für + Akk.",
+     "en": "to be ashamed of",
+     "pos": "verb",
+     "forms": "schämt sich, schämte sich, hat sich geschämt",
+     "ex": "Viele Betroffene schämen sich für ihre Sucht.",
+     "ex_en": "Many of those affected are ashamed of their addiction."
+    },
+    {
+     "de": "beneiden um + Akk.",
+     "en": "to envy someone for something",
+     "pos": "verb",
+     "forms": "beneidet, beneidete, hat beneidet",
+     "ex": "Alle beneiden sie um ihre Gelassenheit.",
+     "ex_en": "Everyone envies her for her composure."
+    },
+    {
+     "de": "zurückhaltend",
+     "en": "reserved; cautious",
+     "pos": "adj",
+     "ex": "In großen Gruppen ist der neue Kollege eher zurückhaltend.",
+     "ex_en": "In large groups the new colleague is rather reserved."
+    }
+   ]
+  },
+  {
+   "id": "b2-1-wb-kultur",
+   "title": "Kultur und Geschichte",
+   "title_en": "Culture and history",
+   "words": [
+    {
+     "de": "die Inszenierung",
+     "en": "stage production of a play or opera",
+     "pos": "noun",
+     "plural": "die Inszenierungen",
+     "ex": "Die moderne Inszenierung des Stücks spaltete die Kritiker.",
+     "ex_en": "The modern production of the play divided the critics."
+    },
+    {
+     "de": "die Erzählung",
+     "en": "short narrative work, story",
+     "pos": "noun",
+     "plural": "die Erzählungen",
+     "ex": "In dieser Erzählung geht es um einen Jungen auf der Flucht.",
+     "ex_en": "This story is about a boy on the run."
+    },
+    {
+     "de": "die Hauptfigur",
+     "en": "main character",
+     "pos": "noun",
+     "plural": "die Hauptfiguren",
+     "ex": "Die Hauptfigur des Romans ist eine junge Ärztin.",
+     "ex_en": "The main character of the novel is a young doctor."
+    },
+    {
+     "de": "die Epoche",
+     "en": "epoch, period",
+     "pos": "noun",
+     "plural": "die Epochen",
+     "ex": "Das Barock war eine prägende Epoche der europäischen Kunst.",
+     "ex_en": "The Baroque was a formative epoch of European art."
+    },
+    {
+     "de": "die Gattung",
+     "en": "genre; (biological) genus",
+     "pos": "noun",
+     "plural": "die Gattungen",
+     "ex": "Die Novelle ist eine eigene literarische Gattung.",
+     "ex_en": "The novella is a literary genre of its own."
+    },
+    {
+     "de": "die Novelle",
+     "en": "novella; amendment to a law",
+     "pos": "noun",
+     "plural": "die Novellen",
+     "ex": "Die Novelle erzählt von einer unerhörten Begebenheit.",
+     "ex_en": "The novella tells of an extraordinary event."
+    },
+    {
+     "de": "der Erzähler / die Erzählerin",
+     "en": "narrator",
+     "pos": "noun",
+     "plural": "die Erzähler",
+     "ex": "Der Erzähler kennt die Gedanken aller Figuren.",
+     "ex_en": "The narrator knows the thoughts of all the characters."
+    },
+    {
+     "de": "die Uraufführung",
+     "en": "first ever performance of a work",
+     "pos": "noun",
+     "plural": "die Uraufführungen",
+     "ex": "Die Uraufführung der Oper fand 1791 in Wien statt.",
+     "ex_en": "The first ever performance of the opera took place in Vienna in 1791."
+    },
+    {
+     "de": "das Drehbuch",
+     "en": "screenplay",
+     "pos": "noun",
+     "plural": "die Drehbücher",
+     "ex": "Das Drehbuch basiert auf einer wahren Geschichte.",
+     "ex_en": "The screenplay is based on a true story."
+    },
+    {
+     "de": "das Bühnenbild",
+     "en": "stage set",
+     "pos": "noun",
+     "plural": "die Bühnenbilder",
+     "ex": "Das schlichte Bühnenbild passt gut zu dem düsteren Stück.",
+     "ex_en": "The simple stage set suits the dark play well."
+    },
+    {
+     "de": "die Malerei",
+     "en": "art of painting",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Kurs beschäftigt sich mit der Malerei des 19. Jahrhunderts.",
+     "ex_en": "The course deals with 19th-century painting."
+    },
+    {
+     "de": "das Mittelalter",
+     "en": "Middle Ages",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Viele Burgen in der Region stammen aus dem Mittelalter.",
+     "ex_en": "Many castles in the region date from the Middle Ages."
+    },
+    {
+     "de": "die Aufklärung",
+     "en": "Enlightenment; clearing up; sex education",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Kant zählt zu den wichtigsten Denkern der Aufklärung.",
+     "ex_en": "Kant is one of the most important thinkers of the Enlightenment."
+    },
+    {
+     "de": "die Wiedervereinigung",
+     "en": "reunification (of Germany in 1990)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Seit der Wiedervereinigung hat sich Berlin stark verändert.",
+     "ex_en": "Berlin has changed greatly since reunification."
+    },
+    {
+     "de": "das Erbe",
+     "en": "inheritance, heritage",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das kulturelle Erbe der Region soll besser geschützt werden.",
+     "ex_en": "The cultural heritage of the region is to be better protected."
+    },
+    {
+     "de": "die Interpretation",
+     "en": "interpretation",
+     "pos": "noun",
+     "plural": "die Interpretationen",
+     "ex": "Für dieses Gedicht gibt es verschiedene Interpretationen.",
+     "ex_en": "There are various interpretations of this poem."
+    },
+    {
+     "de": "interpretieren",
+     "en": "to interpret",
+     "pos": "verb",
+     "forms": "interpretiert, interpretierte, hat interpretiert",
+     "ex": "Die Schüler sollen den Text im Unterricht interpretieren.",
+     "ex_en": "The pupils are to interpret the text in class."
+    },
+    {
+     "de": "die Übersetzung",
+     "en": "translation",
+     "pos": "noun",
+     "plural": "die Übersetzungen",
+     "ex": "Die deutsche Übersetzung des Romans erschien zwei Jahre später.",
+     "ex_en": "The German translation of the novel appeared two years later."
+    },
+    {
+     "de": "inszenieren",
+     "en": "to stage, direct (a play); to orchestrate",
+     "pos": "verb",
+     "forms": "inszeniert, inszenierte, hat inszeniert",
+     "ex": "Die junge Regisseurin hat das Stück neu inszeniert.",
+     "ex_en": "The young director has staged the play anew."
+    },
+    {
+     "de": "der Schauplatz",
+     "en": "setting, scene of events",
+     "pos": "noun",
+     "plural": "die Schauplätze",
+     "ex": "Schauplatz des Krimis ist eine kleine Insel in der Ostsee.",
+     "ex_en": "The setting of the crime novel is a small island in the Baltic."
+    },
+    {
+     "de": "die Rezension",
+     "en": "written review of a book or film",
+     "pos": "noun",
+     "plural": "die Rezensionen",
+     "ex": "Die Rezension in der Zeitung lobte vor allem die Sprache des Buches.",
+     "ex_en": "The newspaper review praised above all the book's language."
+    },
+    {
+     "de": "der Dichter / die Dichterin",
+     "en": "poet",
+     "pos": "noun",
+     "plural": "die Dichter",
+     "ex": "Heinrich Heine zählt zu den bekanntesten deutschen Dichtern.",
+     "ex_en": "Heinrich Heine is one of the best-known German poets."
+    },
+    {
+     "de": "die Kurzgeschichte",
+     "en": "short story",
+     "pos": "noun",
+     "plural": "die Kurzgeschichten",
+     "ex": "Die Kurzgeschichte beginnt mitten in der Handlung.",
+     "ex_en": "The short story begins in the middle of the action."
+    },
+    {
+     "de": "der Kritiker / die Kritikerin",
+     "en": "critic, reviewer",
+     "pos": "noun",
+     "plural": "die Kritiker",
+     "ex": "Die Kritiker lobten den Film als Meisterwerk.",
+     "ex_en": "The critics praised the film as a masterpiece."
+    },
+    {
+     "de": "die Gegenwart",
+     "en": "the present time",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Ausstellung schlägt einen Bogen von der Antike bis zur Gegenwart.",
+     "ex_en": "The exhibition spans the period from antiquity to the present day."
+    },
+    {
+     "de": "die Strophe",
+     "en": "verse of a poem or song",
+     "pos": "noun",
+     "plural": "die Strophen",
+     "ex": "Das Gedicht besteht aus vier Strophen.",
+     "ex_en": "The poem consists of four verses."
+    }
+   ]
+  },
+  {
+   "id": "b2-1-wb-stadt-wohnen",
+   "title": "Stadt und Wohnen",
+   "title_en": "City and housing",
+   "words": [
+    {
+     "de": "der Fußgänger",
+     "en": "pedestrian",
+     "pos": "noun",
+     "plural": "die Fußgänger",
+     "ex": "Auf dem Zebrastreifen haben Fußgänger Vorrang.",
+     "ex_en": "Pedestrians have priority at a zebra crossing."
+    },
+    {
+     "de": "das Fortbewegungsmittel",
+     "en": "means of getting from place to place",
+     "pos": "noun",
+     "plural": "die Fortbewegungsmittel",
+     "ex": "Das Fahrrad ist in dieser Stadt das beliebteste Fortbewegungsmittel.",
+     "ex_en": "The bicycle is the most popular way of getting around in this city."
+    },
+    {
+     "de": "die Renovierung",
+     "en": "renovation, refurbishment",
+     "pos": "noun",
+     "plural": "die Renovierungen",
+     "ex": "Während der Renovierung bleibt das Hotel geschlossen.",
+     "ex_en": "The hotel remains closed during the refurbishment."
+    },
+    {
+     "de": "der Bürgersteig",
+     "en": "pavement, sidewalk",
+     "pos": "noun",
+     "plural": "die Bürgersteige",
+     "ex": "Die E-Scooter dürfen nicht auf dem Bürgersteig fahren.",
+     "ex_en": "E-scooters are not allowed to ride on the pavement."
+    },
+    {
+     "de": "die Sanierung",
+     "en": "thorough restoration of a building; redevelopment",
+     "pos": "noun",
+     "plural": "die Sanierungen",
+     "ex": "Die Sanierung der alten Schule kostet Millionen.",
+     "ex_en": "The restoration of the old school is costing millions."
+    },
+    {
+     "de": "die Modernisierung",
+     "en": "modernisation",
+     "pos": "noun",
+     "plural": "die Modernisierungen",
+     "ex": "Nach der Modernisierung darf die Miete steigen.",
+     "ex_en": "After the modernisation, the rent may go up."
+    },
+    {
+     "de": "die Hausverwaltung",
+     "en": "property management company",
+     "pos": "noun",
+     "plural": "die Hausverwaltungen",
+     "ex": "Bei Schäden sollte man sich sofort an die Hausverwaltung wenden.",
+     "ex_en": "In the event of damage one should contact the property management immediately."
+    },
+    {
+     "de": "der Rollstuhl",
+     "en": "wheelchair",
+     "pos": "noun",
+     "plural": "die Rollstühle",
+     "ex": "Der Bahnhof ist mit dem Rollstuhl leider schwer zugänglich.",
+     "ex_en": "Unfortunately the station is hard to access by wheelchair."
+    },
+    {
+     "de": "die Barriere",
+     "en": "barrier",
+     "pos": "noun",
+     "plural": "die Barrieren",
+     "ex": "Die Stadt will Barrieren für Menschen mit Behinderung abbauen.",
+     "ex_en": "The city wants to remove barriers for people with disabilities."
+    },
+    {
+     "de": "der Stromausfall",
+     "en": "power cut",
+     "pos": "noun",
+     "plural": "die Stromausfälle",
+     "ex": "Ein Stromausfall legte gestern den gesamten Stadtteil lahm.",
+     "ex_en": "A power cut paralysed the entire district yesterday."
+    },
+    {
+     "de": "das Hochhaus",
+     "en": "high-rise building",
+     "pos": "noun",
+     "plural": "die Hochhäuser",
+     "ex": "Am Stadtrand entstehen mehrere neue Hochhäuser.",
+     "ex_en": "Several new high-rise buildings are going up on the edge of town."
+    },
+    {
+     "de": "die Siedlung",
+     "en": "housing estate, settlement",
+     "pos": "noun",
+     "plural": "die Siedlungen",
+     "ex": "Die neue Siedlung bietet Wohnraum für 2000 Menschen.",
+     "ex_en": "The new housing estate provides homes for 2,000 people."
+    },
+    {
+     "de": "die Stadtverwaltung",
+     "en": "city administration",
+     "pos": "noun",
+     "plural": "die Stadtverwaltungen",
+     "ex": "Die Stadtverwaltung hat die Bürger zu einer Versammlung eingeladen.",
+     "ex_en": "The city administration has invited residents to a meeting."
+    },
+    {
+     "de": "der Zebrastreifen",
+     "en": "zebra crossing",
+     "pos": "noun",
+     "plural": "die Zebrastreifen",
+     "ex": "Vor dem Zebrastreifen müssen Autos langsamer fahren.",
+     "ex_en": "Cars must slow down in front of the zebra crossing."
+    },
+    {
+     "de": "der Stadtverkehr",
+     "en": "urban traffic",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Im Stadtverkehr verbrauchen Autos besonders viel Benzin.",
+     "ex_en": "In urban traffic cars use especially large amounts of petrol."
+    },
+    {
+     "de": "die Fernwärme",
+     "en": "district heating",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die neuen Wohnungen werden mit Fernwärme beheizt.",
+     "ex_en": "The new flats are heated by district heating."
+    },
+    {
+     "de": "der Leerstand",
+     "en": "empty, unoccupied property",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "In der Innenstadt nimmt der Leerstand von Geschäften zu.",
+     "ex_en": "In the city centre the number of empty shops is increasing."
+    },
+    {
+     "de": "die Wohnfläche",
+     "en": "living space (in square metres)",
+     "pos": "noun",
+     "plural": "die Wohnflächen",
+     "ex": "Die Wohnung hat eine Wohnfläche von 85 Quadratmetern.",
+     "ex_en": "The flat has a living space of 85 square metres."
+    },
+    {
+     "de": "der Anwohner / die Anwohnerin",
+     "en": "person living near a particular place",
+     "pos": "noun",
+     "plural": "die Anwohner",
+     "ex": "Die Anwohner beschweren sich über den Lärm der Baustelle.",
+     "ex_en": "The local residents are complaining about the noise from the building site."
+    },
+    {
+     "de": "der Umbau",
+     "en": "conversion, structural alteration",
+     "pos": "noun",
+     "plural": "die Umbauten",
+     "ex": "Nach dem Umbau bietet der Bahnhof deutlich mehr Platz.",
+     "ex_en": "After the conversion the station offers considerably more space."
+    },
+    {
+     "de": "der Mietspiegel",
+     "en": "official table of typical local rents",
+     "pos": "noun",
+     "plural": "die Mietspiegel",
+     "ex": "Laut Mietspiegel ist diese Wohnung zu teuer.",
+     "ex_en": "According to the local rent index this flat is too expensive."
+    },
+    {
+     "de": "die Nebenkostenabrechnung",
+     "en": "annual statement of utility charges",
+     "pos": "noun",
+     "plural": "die Nebenkostenabrechnungen",
+     "ex": "Mit der Nebenkostenabrechnung kam eine hohe Nachzahlung.",
+     "ex_en": "The annual utility statement brought a high additional payment."
+    },
+    {
+     "de": "der Eigenbedarf",
+     "en": "landlord's need of a flat for own use",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Vermieter kündigte der Familie wegen Eigenbedarfs.",
+     "ex_en": "The landlord gave the family notice because he needed the flat for his own use."
+    },
+    {
+     "de": "die Wärmedämmung",
+     "en": "thermal insulation of a building",
+     "pos": "noun",
+     "plural": "die Wärmedämmungen",
+     "ex": "Eine gute Wärmedämmung senkt die Heizkosten erheblich.",
+     "ex_en": "Good thermal insulation lowers heating costs considerably."
+    },
+    {
+     "de": "der Lärmschutz",
+     "en": "protection from noise",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "An der Autobahn wurden Wände zum Lärmschutz errichtet.",
+     "ex_en": "Noise barriers were built along the motorway."
+    },
+    {
+     "de": "das Wohngeld",
+     "en": "state housing benefit",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Haushalte mit geringem Einkommen können Wohngeld bekommen.",
+     "ex_en": "Households on a low income can receive housing benefit."
+    },
+    {
+     "de": "das Neubaugebiet",
+     "en": "newly developed housing area",
+     "pos": "noun",
+     "plural": "die Neubaugebiete",
+     "ex": "Im Neubaugebiet am Stadtrand wohnen viele junge Familien.",
+     "ex_en": "Many young families live in the new housing area on the edge of town."
+    },
+    {
+     "de": "die Stadtentwicklung",
+     "en": "urban development",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Bei der Stadtentwicklung sollen die Bürger stärker mitreden.",
+     "ex_en": "Citizens are to have more of a say in urban development."
+    }
+   ]
+  },
+  {
+   "id": "b2-1-wb-argumentieren-verben",
+   "title": "Argumentieren: Verben und Wendungen",
+   "title_en": "Arguing: verbs and phrases",
+   "words": [
+    {
+     "de": "beurteilen",
+     "en": "to assess, judge",
+     "pos": "verb",
+     "forms": "beurteilt, beurteilte, hat beurteilt",
+     "ex": "Ohne genaue Zahlen lässt sich die Lage kaum beurteilen.",
+     "ex_en": "Without exact figures the situation can hardly be assessed."
+    },
+    {
+     "de": "berücksichtigen",
+     "en": "to take into account",
+     "pos": "verb",
+     "forms": "berücksichtigt, berücksichtigte, hat berücksichtigt",
+     "ex": "Die Studie berücksichtigt auch die Meinung älterer Menschen.",
+     "ex_en": "The study also takes older people's opinions into account."
+    },
+    {
+     "de": "bezweifeln",
+     "en": "to doubt, question whether something is true",
+     "pos": "verb",
+     "forms": "bezweifelt, bezweifelte, hat bezweifelt",
+     "ex": "Viele Fachleute bezweifeln, dass das Ziel erreichbar ist.",
+     "ex_en": "Many experts doubt that the goal is achievable."
+    },
+    {
+     "de": "einschränken",
+     "en": "to limit, restrict; separable",
+     "pos": "verb",
+     "forms": "schränkt ein, schränkte ein, hat eingeschränkt",
+     "ex": "Das neue Gesetz schränkt die Rechte der Mieter nicht ein.",
+     "ex_en": "The new law does not restrict tenants' rights."
+    },
+    {
+     "de": "entsprechen + Dat.",
+     "en": "to correspond to, match",
+     "pos": "verb",
+     "forms": "entspricht, entsprach, hat entsprochen",
+     "ex": "Diese Darstellung entspricht nicht den Tatsachen.",
+     "ex_en": "This account does not correspond to the facts."
+    },
+    {
+     "de": "erwähnen",
+     "en": "to mention",
+     "pos": "verb",
+     "forms": "erwähnt, erwähnte, hat erwähnt",
+     "ex": "Der Autor erwähnt das Problem nur am Rande.",
+     "ex_en": "The author mentions the problem only in passing."
+    },
+    {
+     "de": "erweitern",
+     "en": "to expand, broaden",
+     "pos": "verb",
+     "forms": "erweitert, erweiterte, hat erweitert",
+     "ex": "Auslandsaufenthalte können den Horizont erweitern.",
+     "ex_en": "Stays abroad can broaden one's horizons."
+    },
+    {
+     "de": "fördern",
+     "en": "to promote, support the development of",
+     "pos": "verb",
+     "forms": "fördert, förderte, hat gefördert",
+     "ex": "Das Land fördert den Ausbau von Radwegen.",
+     "ex_en": "The state is supporting the expansion of cycle paths."
+    },
+    {
+     "de": "voraussetzen",
+     "en": "to presuppose, require; separable",
+     "pos": "verb",
+     "forms": "setzt voraus, setzte voraus, hat vorausgesetzt",
+     "ex": "Dieser Kurs setzt gute Grundkenntnisse voraus.",
+     "ex_en": "This course requires a good basic knowledge."
+    },
+    {
+     "de": "sich beziehen auf + Akk.",
+     "en": "to refer to, relate to",
+     "pos": "verb",
+     "forms": "bezieht sich, bezog sich, hat sich bezogen",
+     "ex": "Die Kritik bezieht sich vor allem auf die hohen Kosten.",
+     "ex_en": "The criticism relates above all to the high costs."
+    },
+    {
+     "de": "sich ergeben aus + Dat.",
+     "en": "to result from, arise from",
+     "pos": "verb",
+     "forms": "ergibt sich, ergab sich, hat sich ergeben",
+     "ex": "Aus den Daten ergibt sich ein klares Bild.",
+     "ex_en": "A clear picture emerges from the data."
+    },
+    {
+     "de": "sich herausstellen",
+     "en": "to turn out, become clear; separable",
+     "pos": "verb",
+     "forms": "stellt sich heraus, stellte sich heraus, hat sich herausgestellt",
+     "ex": "Später stellte sich heraus, dass die Meldung falsch war.",
+     "ex_en": "It later turned out that the report was false."
+    },
+    {
+     "de": "befürchten",
+     "en": "to fear that something bad will happen",
+     "pos": "verb",
+     "forms": "befürchtet, befürchtete, hat befürchtet",
+     "ex": "Die Gewerkschaft befürchtet einen weiteren Stellenabbau.",
+     "ex_en": "The union fears further job cuts."
+    },
+    {
+     "de": "geraten in + Akk.",
+     "en": "to get into (a difficult situation) by accident",
+     "pos": "verb",
+     "forms": "gerät, geriet, ist geraten",
+     "ex": "Durch die hohen Kosten geriet die Firma in Schwierigkeiten.",
+     "ex_en": "Because of the high costs the company got into difficulties."
+    },
+    {
+     "de": "hinzufügen",
+     "en": "to add (to what exists); separable",
+     "pos": "verb",
+     "forms": "fügt hinzu, fügte hinzu, hat hinzugefügt",
+     "ex": "Dem ist aus Sicht der Experten nichts hinzuzufügen.",
+     "ex_en": "From the experts' point of view there is nothing to add to this."
+    },
+    {
+     "de": "wahrnehmen",
+     "en": "to perceive; to make use of; separable",
+     "pos": "verb",
+     "forms": "nimmt wahr, nahm wahr, hat wahrgenommen",
+     "ex": "Viele Menschen nehmen die Gefahr gar nicht wahr.",
+     "ex_en": "Many people do not perceive the danger at all."
+    },
+    {
+     "de": "zurückführen auf + Akk.",
+     "en": "to attribute to, trace back to; separable",
+     "pos": "verb",
+     "forms": "führt zurück, führte zurück, hat zurückgeführt",
+     "ex": "Forscher führen den Rückgang auf den Klimawandel zurück.",
+     "ex_en": "Researchers attribute the decline to climate change."
+    },
+    {
+     "de": "Bezug nehmen auf + Akk.",
+     "en": "to refer to (formal)",
+     "pos": "phrase",
+     "ex": "Der Redner nahm in seiner Antwort Bezug auf den Bericht.",
+     "ex_en": "In his reply the speaker referred to the report."
+    },
+    {
+     "de": "in Erwägung ziehen",
+     "en": "to consider as a possibility",
+     "pos": "phrase",
+     "ex": "Die Stadt zieht ein Fahrverbot für Dieselautos in Erwägung.",
+     "ex_en": "The city is considering a driving ban for diesel cars."
+    },
+    {
+     "de": "einen Kompromiss schließen",
+     "en": "to reach a compromise",
+     "pos": "phrase",
+     "ex": "Nach langen Verhandlungen schlossen beide Seiten einen Kompromiss.",
+     "ex_en": "After long negotiations both sides reached a compromise."
+    },
+    {
+     "de": "zur Kenntnis nehmen",
+     "en": "to take note of",
+     "pos": "phrase",
+     "ex": "Der Vorstand hat die Kritik zur Kenntnis genommen.",
+     "ex_en": "The board has taken note of the criticism."
+    },
+    {
+     "de": "sich in Verbindung setzen mit + Dat.",
+     "en": "to get in touch with (formal)",
+     "pos": "phrase",
+     "ex": "Bitte setzen Sie sich mit unserem Kundendienst in Verbindung.",
+     "ex_en": "Please get in touch with our customer service."
+    },
+    {
+     "de": "rechtfertigen",
+     "en": "to justify",
+     "pos": "verb",
+     "forms": "rechtfertigt, rechtfertigte, hat gerechtfertigt",
+     "ex": "Der Zweck rechtfertigt nicht jedes Mittel.",
+     "ex_en": "The end does not justify every means."
+    },
+    {
+     "de": "verdeutlichen",
+     "en": "to make clear, illustrate",
+     "pos": "verb",
+     "forms": "verdeutlicht, verdeutlichte, hat verdeutlicht",
+     "ex": "Ein Beispiel soll das Problem verdeutlichen.",
+     "ex_en": "An example is intended to make the problem clear."
+    },
+    {
+     "de": "erläutern",
+     "en": "to explain in detail, elucidate",
+     "pos": "verb",
+     "forms": "erläutert, erläuterte, hat erläutert",
+     "ex": "Die Grafik erläutert den Aufbau des Systems.",
+     "ex_en": "The chart explains the structure of the system."
+    },
+    {
+     "de": "überschätzen",
+     "en": "to overestimate",
+     "pos": "verb",
+     "forms": "überschätzt, überschätzte, hat überschätzt",
+     "ex": "Viele Autofahrer überschätzen ihre eigenen Fähigkeiten.",
+     "ex_en": "Many drivers overestimate their own abilities."
+    },
+    {
+     "de": "unterschätzen",
+     "en": "to underestimate",
+     "pos": "verb",
+     "forms": "unterschätzt, unterschätzte, hat unterschätzt",
+     "ex": "Die Risiken der Technik sollte man nicht unterschätzen.",
+     "ex_en": "The risks of the technology should not be underestimated."
+    },
+    {
+     "de": "einschätzen",
+     "en": "to estimate, form a view of; separable",
+     "pos": "verb",
+     "forms": "schätzt ein, schätzte ein, hat eingeschätzt",
+     "ex": "Wie schätzen Fachleute die Lage ein?",
+     "ex_en": "How do specialists assess the situation?"
+    },
+    {
+     "de": "übertreiben",
+     "en": "to exaggerate; inseparable",
+     "pos": "verb",
+     "forms": "übertreibt, übertrieb, hat übertrieben",
+     "ex": "Manche Zeitungen übertreiben bei diesem Thema maßlos.",
+     "ex_en": "Some newspapers exaggerate wildly on this topic."
+    }
+   ]
+  },
+  {
+   "id": "b2-1-wb-argumentieren-nomen",
+   "title": "Argumentieren: Nomen",
+   "title_en": "Arguing: nouns",
+   "words": [
+    {
+     "de": "die Bedingung",
+     "en": "condition, requirement",
+     "pos": "noun",
+     "plural": "die Bedingungen",
+     "ex": "Der Vertrag gilt nur unter einer bestimmten Bedingung.",
+     "ex_en": "The contract applies only under a certain condition."
+    },
+    {
+     "de": "die Einschätzung",
+     "en": "assessment, personal evaluation",
+     "pos": "noun",
+     "plural": "die Einschätzungen",
+     "ex": "Nach Einschätzung der Forscher wird das Problem noch größer.",
+     "ex_en": "According to the researchers' assessment the problem will get even bigger."
+    },
+    {
+     "de": "die Ablehnung",
+     "en": "rejection",
+     "pos": "noun",
+     "plural": "die Ablehnungen",
+     "ex": "Der Vorschlag stieß bei den Bürgern auf Ablehnung.",
+     "ex_en": "The proposal met with rejection among citizens."
+    },
+    {
+     "de": "der Aspekt",
+     "en": "aspect",
+     "pos": "noun",
+     "plural": "die Aspekte",
+     "ex": "Ein wichtiger Aspekt wurde in der Debatte bisher kaum beachtet.",
+     "ex_en": "One important aspect has hardly been considered in the debate so far."
+    },
+    {
+     "de": "der Gesichtspunkt",
+     "en": "point of view, criterion",
+     "pos": "noun",
+     "plural": "die Gesichtspunkte",
+     "ex": "Unter finanziellen Gesichtspunkten ist das Projekt sinnvoll.",
+     "ex_en": "From a financial point of view the project makes sense."
+    },
+    {
+     "de": "der Widerstand",
+     "en": "resistance, opposition",
+     "pos": "noun",
+     "plural": "die Widerstände",
+     "ex": "Gegen den Bau des Windparks regt sich Widerstand.",
+     "ex_en": "Opposition to the construction of the wind farm is stirring."
+    },
+    {
+     "de": "die Annahme",
+     "en": "assumption; acceptance",
+     "pos": "noun",
+     "plural": "die Annahmen",
+     "ex": "Diese Annahme hat sich als falsch erwiesen.",
+     "ex_en": "This assumption has proved to be wrong."
+    },
+    {
+     "de": "die Auswirkung",
+     "en": "effect, impact on something",
+     "pos": "noun",
+     "plural": "die Auswirkungen",
+     "ex": "Die Auswirkungen des Gesetzes sind noch nicht absehbar.",
+     "ex_en": "The impact of the law cannot yet be foreseen."
+    },
+    {
+     "de": "die Übertreibung",
+     "en": "exaggeration",
+     "pos": "noun",
+     "plural": "die Übertreibungen",
+     "ex": "Der Text arbeitet bewusst mit Übertreibungen.",
+     "ex_en": "The text deliberately uses exaggerations."
+    },
+    {
+     "de": "die Rechtfertigung",
+     "en": "justification",
+     "pos": "noun",
+     "plural": "die Rechtfertigungen",
+     "ex": "Für dieses Verhalten gibt es keine Rechtfertigung.",
+     "ex_en": "There is no justification for this behaviour."
+    },
+    {
+     "de": "das Ausmaß",
+     "en": "extent, scale (often of something bad)",
+     "pos": "noun",
+     "plural": "die Ausmaße",
+     "ex": "Das Ausmaß der Schäden wurde erst Tage später deutlich.",
+     "ex_en": "The extent of the damage only became clear days later."
+    },
+    {
+     "de": "der Umfang",
+     "en": "scope, amount; circumference",
+     "pos": "noun",
+     "plural": "die Umfänge",
+     "ex": "Der Umfang der Arbeit sollte 20 Seiten nicht überschreiten.",
+     "ex_en": "The length of the paper should not exceed 20 pages."
+    },
+    {
+     "de": "der Maßstab",
+     "en": "standard, yardstick; scale",
+     "pos": "noun",
+     "plural": "die Maßstäbe",
+     "ex": "Das neue Modell setzt in Sachen Sicherheit neue Maßstäbe.",
+     "ex_en": "The new model sets new standards in terms of safety."
+    },
+    {
+     "de": "die Tendenz",
+     "en": "tendency, trend",
+     "pos": "noun",
+     "plural": "die Tendenzen",
+     "ex": "Die Tendenz zeigt klar nach oben.",
+     "ex_en": "The trend is clearly upward."
+    },
+    {
+     "de": "die Grundlage",
+     "en": "basis, foundation",
+     "pos": "noun",
+     "plural": "die Grundlagen",
+     "ex": "Vertrauen ist die Grundlage jeder Zusammenarbeit.",
+     "ex_en": "Trust is the foundation of all cooperation."
+    },
+    {
+     "de": "der Rahmen",
+     "en": "framework; frame",
+     "pos": "noun",
+     "plural": "die Rahmen",
+     "ex": "Im Rahmen des Projekts werden 50 Personen befragt.",
+     "ex_en": "Within the framework of the project, 50 people will be surveyed."
+    },
+    {
+     "de": "der Umstand",
+     "en": "circumstance",
+     "pos": "noun",
+     "plural": "die Umstände",
+     "ex": "Die genauen Umstände des Unfalls sind noch unklar.",
+     "ex_en": "The exact circumstances of the accident are still unclear."
+    },
+    {
+     "de": "die Problematik",
+     "en": "set of problems, issue",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Artikel geht ausführlich auf die Problematik ein.",
+     "ex_en": "The article goes into the issue in detail."
+    },
+    {
+     "de": "die Vorgehensweise",
+     "en": "procedure, method of proceeding",
+     "pos": "noun",
+     "plural": "die Vorgehensweisen",
+     "ex": "Die Vorgehensweise der Behörde stößt auf Kritik.",
+     "ex_en": "The authority's way of proceeding is meeting with criticism."
+    },
+    {
+     "de": "die Sichtweise",
+     "en": "way of seeing a matter, perspective",
+     "pos": "noun",
+     "plural": "die Sichtweisen",
+     "ex": "Der Autor stellt beide Sichtweisen gegenüber.",
+     "ex_en": "The author contrasts the two perspectives."
+    },
+    {
+     "de": "der Lösungsansatz",
+     "en": "approach to solving a problem",
+     "pos": "noun",
+     "plural": "die Lösungsansätze",
+     "ex": "Das Team prüft derzeit verschiedene Lösungsansätze.",
+     "ex_en": "The team is currently examining various approaches to the problem."
+    },
+    {
+     "de": "die Befürchtung",
+     "en": "fear that something bad will happen",
+     "pos": "noun",
+     "plural": "die Befürchtungen",
+     "ex": "Die Befürchtungen der Anwohner haben sich leider bestätigt.",
+     "ex_en": "The residents' fears have unfortunately been confirmed."
+    },
+    {
+     "de": "die Erkenntnis",
+     "en": "finding, insight",
+     "pos": "noun",
+     "plural": "die Erkenntnisse",
+     "ex": "Neue wissenschaftliche Erkenntnisse widerlegen diese Theorie.",
+     "ex_en": "New scientific findings refute this theory."
+    },
+    {
+     "de": "die Überzeugung",
+     "en": "firm belief, conviction",
+     "pos": "noun",
+     "plural": "die Überzeugungen",
+     "ex": "Sie vertritt ihre politische Überzeugung auch gegen Widerstände.",
+     "ex_en": "She defends her political conviction even against opposition."
+    },
+    {
+     "de": "der Kritikpunkt",
+     "en": "point of criticism",
+     "pos": "noun",
+     "plural": "die Kritikpunkte",
+     "ex": "Der wichtigste Kritikpunkt sind die hohen Kosten.",
+     "ex_en": "The main point of criticism is the high cost."
+    },
+    {
+     "de": "der Konsens",
+     "en": "consensus",
+     "pos": "noun",
+     "plural": "die Konsense",
+     "ex": "Über dieses Ziel herrscht in der Politik weitgehend Konsens.",
+     "ex_en": "There is broad consensus in politics on this goal."
+    }
+   ]
+  },
+  {
+   "id": "b2-1-wb-beschreiben",
+   "title": "Genauer beschreiben",
+   "title_en": "Describing more precisely",
+   "words": [
+    {
+     "de": "angemessen",
+     "en": "appropriate, reasonable (of a price or reaction)",
+     "pos": "adj",
+     "ex": "Die Entschädigung erscheint den meisten angemessen.",
+     "ex_en": "The compensation seems reasonable to most people."
+    },
+    {
+     "de": "bedeutend",
+     "en": "significant, important (of a person or event)",
+     "pos": "adj",
+     "ex": "Goethe gilt als einer der bedeutendsten deutschen Dichter.",
+     "ex_en": "Goethe is considered one of the most important German poets."
+    },
+    {
+     "de": "beträchtlich",
+     "en": "sizeable, quite large (of a sum or number)",
+     "pos": "adj",
+     "ex": "Die Reparatur verursachte beträchtliche Kosten.",
+     "ex_en": "The repair caused sizeable costs."
+    },
+    {
+     "de": "erheblich",
+     "en": "serious, substantial (of harm or differences)",
+     "pos": "adj",
+     "ex": "Der Sturm richtete erhebliche Schäden an.",
+     "ex_en": "The storm caused substantial damage."
+    },
+    {
+     "de": "wesentlich",
+     "en": "essential, fundamental; (with comparative) much",
+     "pos": "adj",
+     "ex": "Der wesentliche Unterschied liegt im Preis.",
+     "ex_en": "The essential difference lies in the price."
+    },
+    {
+     "de": "gewöhnlich",
+     "en": "usual, ordinary; usually",
+     "pos": "adj",
+     "ex": "Gewöhnlich beginnt die Sitzung um neun Uhr.",
+     "ex_en": "The meeting usually starts at nine o'clock."
+    },
+    {
+     "de": "grundsätzlich",
+     "en": "as a matter of principle, in general",
+     "pos": "adj",
+     "ex": "Grundsätzlich ist gegen den Plan nichts einzuwenden.",
+     "ex_en": "In principle there is nothing to object to in the plan."
+    },
+    {
+     "de": "gegenseitig",
+     "en": "mutual, each other",
+     "pos": "adj",
+     "ex": "In einem guten Team unterstützen sich alle gegenseitig.",
+     "ex_en": "In a good team everyone supports one another."
+    },
+    {
+     "de": "hauptsächlich",
+     "en": "mainly (most neutral term)",
+     "pos": "adv",
+     "ex": "Die Kosten entstehen hauptsächlich durch das Personal.",
+     "ex_en": "The costs arise mainly from staff."
+    },
+    {
+     "de": "überwiegend",
+     "en": "predominantly, for the greater part (quantity)",
+     "pos": "adv",
+     "ex": "Die Reaktionen waren überwiegend positiv.",
+     "ex_en": "The reactions were predominantly positive."
+    },
+    {
+     "de": "vorwiegend",
+     "en": "chiefly, for the most part (often of habits)",
+     "pos": "adv",
+     "ex": "Das Medikament wird vorwiegend bei Kindern eingesetzt.",
+     "ex_en": "The medicine is used chiefly with children."
+    },
+    {
+     "de": "unvermeidlich",
+     "en": "inevitable",
+     "pos": "adj",
+     "ex": "Bei so einem großen Projekt sind Verzögerungen unvermeidlich.",
+     "ex_en": "In such a big project delays are inevitable."
+    },
+    {
+     "de": "vergleichbar",
+     "en": "comparable",
+     "pos": "adj",
+     "ex": "In vergleichbaren Fällen entschied das Gericht anders.",
+     "ex_en": "In comparable cases the court ruled differently."
+    },
+    {
+     "de": "vorübergehend",
+     "en": "temporary, for a short time",
+     "pos": "adj",
+     "ex": "Die Bibliothek ist vorübergehend geschlossen.",
+     "ex_en": "The library is temporarily closed."
+    },
+    {
+     "de": "zahlreich",
+     "en": "numerous",
+     "pos": "adj",
+     "ex": "Zahlreiche Besucher kamen trotz des Regens zum Fest.",
+     "ex_en": "Numerous visitors came to the festival despite the rain."
+    },
+    {
+     "de": "allmählich",
+     "en": "gradually",
+     "pos": "adv",
+     "ex": "Allmählich gewöhnen sich die Menschen an die neue Technik.",
+     "ex_en": "People are gradually getting used to the new technology."
+    },
+    {
+     "de": "sogenannt",
+     "en": "so-called",
+     "pos": "adj",
+     "ex": "Die sogenannte Generation Z legt viel Wert auf Freizeit.",
+     "ex_en": "The so-called Generation Z sets great store by free time."
+    },
+    {
+     "de": "ehemalig",
+     "en": "former",
+     "pos": "adj",
+     "ex": "Der ehemalige Bürgermeister leitet nun eine Stiftung.",
+     "ex_en": "The former mayor now runs a foundation."
+    },
+    {
+     "de": "gegenwärtig",
+     "en": "at present, current",
+     "pos": "adj",
+     "ex": "Gegenwärtig arbeiten rund 300 Menschen in dem Werk.",
+     "ex_en": "At present around 300 people work at the plant."
+    },
+    {
+     "de": "künftig",
+     "en": "future; from now on",
+     "pos": "adj",
+     "ex": "Künftig sollen die Daten besser geschützt werden.",
+     "ex_en": "In future the data is to be better protected."
+    },
+    {
+     "de": "bisherig",
+     "en": "previous, up to now",
+     "pos": "adj",
+     "ex": "Die bisherigen Ergebnisse sind vielversprechend.",
+     "ex_en": "The results so far are promising."
+    },
+    {
+     "de": "umfangreich",
+     "en": "extensive, comprehensive",
+     "pos": "adj",
+     "ex": "Die Bibliothek besitzt eine umfangreiche Sammlung alter Karten.",
+     "ex_en": "The library has an extensive collection of old maps."
+    },
+    {
+     "de": "vielseitig",
+     "en": "versatile",
+     "pos": "adj",
+     "ex": "Die vielseitige Künstlerin malt, singt und schreibt.",
+     "ex_en": "The versatile artist paints, sings and writes."
+    },
+    {
+     "de": "ausführlich",
+     "en": "detailed, at length",
+     "pos": "adj",
+     "ex": "Der Bericht beschreibt den Vorfall ausführlich.",
+     "ex_en": "The report describes the incident at length."
+    },
+    {
+     "de": "weitgehend",
+     "en": "largely, to a great extent",
+     "pos": "adv",
+     "ex": "Die Arbeiten sind inzwischen weitgehend abgeschlossen.",
+     "ex_en": "The work is now largely complete."
+    },
+    {
+     "de": "teilweise",
+     "en": "partly, in some cases",
+     "pos": "adv",
+     "ex": "Die Straße ist teilweise gesperrt.",
+     "ex_en": "The road is partly closed."
+    },
+    {
+     "de": "vollständig",
+     "en": "complete, entire",
+     "pos": "adj",
+     "ex": "Bitte füllen Sie das Formular vollständig aus.",
+     "ex_en": "Please fill in the form completely."
+    },
+    {
+     "de": "dauerhaft",
+     "en": "lasting, permanent",
+     "pos": "adj",
+     "ex": "Eine dauerhafte Lösung ist noch nicht in Sicht.",
+     "ex_en": "A lasting solution is not yet in sight."
+    },
+    {
+     "de": "gezielt",
+     "en": "targeted, purposeful",
+     "pos": "adj",
+     "ex": "Die Schule fördert schwächere Schüler gezielt.",
+     "ex_en": "The school gives weaker pupils targeted support."
+    },
+    {
+     "de": "absichtlich",
+     "en": "deliberately, on purpose",
+     "pos": "adv",
+     "ex": "Der Fehler wurde absichtlich nicht korrigiert.",
+     "ex_en": "The mistake was deliberately not corrected."
+    }
+   ]
+  },
+  {
+   "id": "b2-1-wb-konnektoren",
+   "title": "Texte verbinden",
+   "title_en": "Connecting ideas",
+   "words": [
+    {
+     "de": "beziehungsweise",
+     "en": "or rather; or, as the case may be",
+     "pos": "conj",
+     "ex": "Der Kurs dauert je nach Niveau drei beziehungsweise vier Wochen.",
+     "ex_en": "Depending on the level, the course lasts three or four weeks."
+    },
+    {
+     "de": "vielmehr",
+     "en": "rather, on the contrary",
+     "pos": "adv",
+     "ex": "Das ist kein Nachteil, sondern vielmehr eine große Chance.",
+     "ex_en": "That is no disadvantage, but rather a great opportunity."
+    },
+    {
+     "de": "dementsprechend",
+     "en": "accordingly",
+     "pos": "adv",
+     "ex": "Die Nachfrage ist hoch, dementsprechend steigen die Preise.",
+     "ex_en": "Demand is high, and prices are rising accordingly."
+    },
+    {
+     "de": "stattdessen",
+     "en": "instead",
+     "pos": "adv",
+     "ex": "Das Konzert fiel aus, stattdessen gab es eine Lesung.",
+     "ex_en": "The concert was cancelled; there was a reading instead."
+    },
+    {
+     "de": "immerhin",
+     "en": "at least, after all (a consolation)",
+     "pos": "adv",
+     "ex": "Das Team hat verloren, aber immerhin ein Tor geschossen.",
+     "ex_en": "The team lost, but at least scored a goal."
+    },
+    {
+     "de": "jedenfalls",
+     "en": "in any case, at any rate",
+     "pos": "adv",
+     "ex": "Die Prüfung war schwer, jedenfalls schwerer als erwartet.",
+     "ex_en": "The exam was hard, at any rate harder than expected."
+    },
+    {
+     "de": "keineswegs",
+     "en": "by no means, not at all",
+     "pos": "adv",
+     "ex": "Das Problem ist keineswegs gelöst.",
+     "ex_en": "The problem is by no means solved."
+    },
+    {
+     "de": "durchaus",
+     "en": "quite, definitely (stressing that something is possible)",
+     "pos": "adv",
+     "ex": "Diese Lösung ist durchaus denkbar.",
+     "ex_en": "This solution is quite conceivable."
+    },
+    {
+     "de": "möglicherweise",
+     "en": "possibly, perhaps",
+     "pos": "adv",
+     "ex": "Der Zug hat möglicherweise Verspätung.",
+     "ex_en": "The train may possibly be late."
+    },
+    {
+     "de": "offensichtlich",
+     "en": "obviously, evidently",
+     "pos": "adv",
+     "ex": "Die Maßnahme hat offensichtlich nicht gewirkt.",
+     "ex_en": "The measure has evidently not worked."
+    },
+    {
+     "de": "tatsächlich",
+     "en": "actually, in fact",
+     "pos": "adv",
+     "ex": "Tatsächlich sind die Zahlen besser als befürchtet.",
+     "ex_en": "In fact the figures are better than feared."
+    },
+    {
+     "de": "zudem",
+     "en": "in addition, moreover",
+     "pos": "adv",
+     "ex": "Das Hotel ist günstig und liegt zudem direkt am Strand.",
+     "ex_en": "The hotel is inexpensive and moreover right on the beach."
+    },
+    {
+     "de": "überdies",
+     "en": "furthermore (formal)",
+     "pos": "adv",
+     "ex": "Die Wohnung ist zu klein und überdies sehr laut.",
+     "ex_en": "The flat is too small and furthermore very noisy."
+    },
+    {
+     "de": "ferner",
+     "en": "further, also (in formal lists)",
+     "pos": "adv",
+     "ex": "Ferner wurde über den Haushalt gesprochen.",
+     "ex_en": "Further, the budget was discussed."
+    },
+    {
+     "de": "somit",
+     "en": "thus, therefore (drawing a conclusion)",
+     "pos": "adv",
+     "ex": "Der Antrag kam zu spät und ist somit ungültig.",
+     "ex_en": "The application came too late and is therefore invalid."
+    },
+    {
+     "de": "dadurch",
+     "en": "as a result; thereby",
+     "pos": "adv",
+     "ex": "Die Firma spart Energie und senkt dadurch ihre Kosten.",
+     "ex_en": "The company saves energy and thereby lowers its costs."
+    },
+    {
+     "de": "andernfalls",
+     "en": "otherwise, if not",
+     "pos": "adv",
+     "ex": "Zahlen Sie bis Freitag, andernfalls wird eine Gebühr fällig.",
+     "ex_en": "Pay by Friday; otherwise a fee becomes due."
+    },
+    {
+     "de": "wobei",
+     "en": "although, whereby (adding a restriction)",
+     "pos": "conj",
+     "ex": "Der Film war gut, wobei das Ende etwas schwach war.",
+     "ex_en": "The film was good, although the ending was somewhat weak."
+    },
+    {
+     "de": "insofern",
+     "en": "in this respect, to that extent",
+     "pos": "adv",
+     "ex": "Die Daten fehlen, insofern ist keine genaue Aussage möglich.",
+     "ex_en": "The data are missing; to that extent no precise statement is possible."
+    },
+    {
+     "de": "insbesondere",
+     "en": "in particular",
+     "pos": "adv",
+     "ex": "Insbesondere ältere Menschen leiden unter der Hitze.",
+     "ex_en": "Older people in particular suffer from the heat."
+    },
+    {
+     "de": "letztlich",
+     "en": "ultimately",
+     "pos": "adv",
+     "ex": "Letztlich entscheiden die Wähler über die Zukunft des Landes.",
+     "ex_en": "Ultimately the voters decide the country's future."
+    },
+    {
+     "de": "im Allgemeinen",
+     "en": "generally, as a rule",
+     "pos": "phrase",
+     "ex": "Im Allgemeinen sind die Züge hier pünktlich.",
+     "ex_en": "Generally the trains here are on time."
+    },
+    {
+     "de": "im Gegenteil",
+     "en": "on the contrary",
+     "pos": "phrase",
+     "ex": "Die Lage hat sich nicht verbessert, im Gegenteil.",
+     "ex_en": "The situation has not improved, on the contrary."
+    },
+    {
+     "de": "im Übrigen",
+     "en": "moreover, by the way (adding a point)",
+     "pos": "phrase",
+     "ex": "Im Übrigen wurde dieses Thema schon letzte Woche besprochen.",
+     "ex_en": "Moreover, this topic was already discussed last week."
+    },
+    {
+     "de": "in der Regel",
+     "en": "as a rule, usually",
+     "pos": "phrase",
+     "ex": "In der Regel dauert die Bearbeitung zwei Wochen.",
+     "ex_en": "As a rule processing takes two weeks."
+    },
+    {
+     "de": "unter Umständen",
+     "en": "possibly, under certain circumstances",
+     "pos": "phrase",
+     "ex": "Unter Umständen kann die Frist verlängert werden.",
+     "ex_en": "Under certain circumstances the deadline can be extended."
+    },
+    {
+     "de": "es sei denn",
+     "en": "unless",
+     "pos": "conj",
+     "ex": "Das Fest findet statt, es sei denn, es regnet.",
+     "ex_en": "The party will take place unless it rains."
+    },
+    {
+     "de": "abgesehen davon",
+     "en": "apart from that",
+     "pos": "phrase",
+     "ex": "Abgesehen davon gab es keine weiteren Einwände.",
+     "ex_en": "Apart from that there were no further objections."
+    },
+    {
+     "de": "davon ausgehen, dass",
+     "en": "to assume that",
+     "pos": "phrase",
+     "ex": "Experten gehen davon aus, dass die Preise weiter steigen.",
+     "ex_en": "Experts assume that prices will continue to rise."
+    }
+   ]
+  }
+ ]
+}

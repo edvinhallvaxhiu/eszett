@@ -1,0 +1,1199 @@
+{
+ "id": "b1-10",
+ "level": "B1",
+ "title": "Wohnen und Stadtleben",
+ "title_en": "Housing and city life",
+ "can_do": [
+  "Talk about the housing market, rents and looking for a flat",
+  "Compare life in the city, the suburbs and the countryside",
+  "Talk about regrets and missed chances (Wenn ich das gewusst hätte, …)",
+  "Make unreal comparisons with als ob (Er tut so, als ob …)",
+  "Weigh up two flats with a partner and reach a decision",
+  "Write a personal e-mail about a move to a new home"
+ ],
+ "words": [
+  {
+   "de": "der Wohnungsmarkt",
+   "en": "housing market",
+   "pos": "noun",
+   "ex": "Der Wohnungsmarkt in den Großstädten ist sehr angespannt.",
+   "ex_en": "The housing market in the big cities is very tight.",
+   "plural": "die Wohnungsmärkte"
+  },
+  {
+   "de": "die Warmmiete",
+   "en": "rent including heating and service charges",
+   "pos": "noun",
+   "ex": "Die Warmmiete beträgt 900 Euro.",
+   "ex_en": "The rent including heating and service charges is 900 euros.",
+   "plural": "die Warmmieten"
+  },
+  {
+   "de": "die Kaltmiete",
+   "en": "basic rent (without heating and other charges)",
+   "pos": "noun",
+   "ex": "Die Kaltmiete beträgt 750 Euro.",
+   "ex_en": "The basic rent is 750 euros.",
+   "plural": "die Kaltmieten"
+  },
+  {
+   "de": "die Nebenkosten (Pl.)",
+   "en": "additional costs (heating, water, rubbish etc.)",
+   "pos": "noun",
+   "ex": "Sind die Nebenkosten in der Miete enthalten?",
+   "ex_en": "Are the additional costs included in the rent?",
+   "plural": "–"
+  },
+  {
+   "de": "die Kaution",
+   "en": "(rent) deposit",
+   "pos": "noun",
+   "ex": "Beim Einzug muss man oft eine Kaution von drei Monatsmieten bezahlen.",
+   "ex_en": "When you move in you often have to pay a deposit of three months' rent.",
+   "plural": "die Kautionen"
+  },
+  {
+   "de": "die Mieterhöhung",
+   "en": "rent increase",
+   "pos": "noun",
+   "ex": "Die Mieterhöhung kam für uns völlig überraschend.",
+   "ex_en": "The rent increase came as a complete surprise to us.",
+   "plural": "die Mieterhöhungen"
+  },
+  {
+   "de": "der Eigentümer",
+   "en": "owner (of a property; f: die Eigentümerin)",
+   "pos": "noun",
+   "ex": "Der Eigentümer will das Haus verkaufen.",
+   "ex_en": "The owner wants to sell the house.",
+   "plural": "die Eigentümer"
+  },
+  {
+   "de": "der Mietvertrag",
+   "en": "tenancy agreement, lease",
+   "pos": "noun",
+   "ex": "Lies den Mietvertrag genau, bevor du unterschreibst.",
+   "ex_en": "Read the lease carefully before you sign.",
+   "plural": "die Mietverträge"
+  },
+  {
+   "de": "die Eigentumswohnung",
+   "en": "owner-occupied flat",
+   "pos": "noun",
+   "ex": "Meine Eltern haben sich eine Eigentumswohnung gekauft.",
+   "ex_en": "My parents have bought a flat.",
+   "plural": "die Eigentumswohnungen"
+  },
+  {
+   "de": "die Wohngemeinschaft (WG)",
+   "en": "shared flat, flat-share",
+   "pos": "noun",
+   "ex": "In meiner WG wohnen wir zu viert.",
+   "ex_en": "There are four of us in my flat-share.",
+   "plural": "die Wohngemeinschaften"
+  },
+  {
+   "de": "die Besichtigung",
+   "en": "viewing (of a flat)",
+   "pos": "noun",
+   "ex": "Zur Besichtigung kamen über fünfzig Leute.",
+   "ex_en": "Over fifty people came to the viewing.",
+   "plural": "die Besichtigungen"
+  },
+  {
+   "de": "der Altbau",
+   "en": "old building (typically before 1949, high ceilings)",
+   "pos": "noun",
+   "ex": "Wir wohnen in einem schönen Altbau mit hohen Decken.",
+   "ex_en": "We live in a lovely old building with high ceilings.",
+   "plural": "die Altbauten"
+  },
+  {
+   "de": "der Neubau",
+   "en": "new building",
+   "pos": "noun",
+   "ex": "Die Wohnungen im Neubau sind modern, aber teuer.",
+   "ex_en": "The flats in the new building are modern but expensive.",
+   "plural": "die Neubauten"
+  },
+  {
+   "de": "das Stockwerk",
+   "en": "floor, storey",
+   "pos": "noun",
+   "ex": "Das Haus hat sechs Stockwerke und keinen Aufzug.",
+   "ex_en": "The building has six floors and no lift.",
+   "plural": "die Stockwerke"
+  },
+  {
+   "de": "der Aufzug",
+   "en": "lift, elevator",
+   "pos": "noun",
+   "ex": "Zum Glück gibt es einen Aufzug.",
+   "ex_en": "Luckily there's a lift.",
+   "plural": "die Aufzüge"
+  },
+  {
+   "de": "das Treppenhaus",
+   "en": "stairwell, staircase",
+   "pos": "noun",
+   "ex": "Im Treppenhaus riecht es nach Essen.",
+   "ex_en": "The stairwell smells of food.",
+   "plural": "die Treppenhäuser"
+  },
+  {
+   "de": "der Quadratmeter",
+   "en": "square metre",
+   "pos": "noun",
+   "ex": "Die Wohnung hat 60 Quadratmeter.",
+   "ex_en": "The flat is 60 square metres.",
+   "plural": "die Quadratmeter"
+  },
+  {
+   "de": "der Makler",
+   "en": "estate agent",
+   "pos": "noun",
+   "ex": "Der Makler zeigt uns morgen die Wohnung.",
+   "ex_en": "The estate agent is showing us the flat tomorrow.",
+   "plural": "die Makler"
+  },
+  {
+   "de": "die Anzeige",
+   "en": "advert, ad",
+   "pos": "noun",
+   "ex": "Ich habe die Wohnung über eine Anzeige im Internet gefunden.",
+   "ex_en": "I found the flat through an online ad.",
+   "plural": "die Anzeigen"
+  },
+  {
+   "de": "die Nachfrage",
+   "en": "demand",
+   "pos": "noun",
+   "ex": "Die Nachfrage nach kleinen Wohnungen ist riesig.",
+   "ex_en": "The demand for small flats is huge.",
+   "plural": "die Nachfragen"
+  },
+  {
+   "de": "das Viertel",
+   "en": "quarter, neighbourhood",
+   "pos": "noun",
+   "ex": "Unser Viertel ist bunt und lebendig.",
+   "ex_en": "Our neighbourhood is colourful and lively.",
+   "plural": "die Viertel"
+  },
+  {
+   "de": "der Stadtteil",
+   "en": "district, part of town",
+   "pos": "noun",
+   "ex": "In welchem Stadtteil wohnst du?",
+   "ex_en": "Which part of town do you live in?",
+   "plural": "die Stadtteile"
+  },
+  {
+   "de": "der Vorort",
+   "en": "suburb",
+   "pos": "noun",
+   "ex": "Viele Familien ziehen in die Vororte.",
+   "ex_en": "Many families move to the suburbs.",
+   "plural": "die Vororte"
+  },
+  {
+   "de": "die Innenstadt",
+   "en": "town centre, city centre",
+   "pos": "noun",
+   "ex": "In der Innenstadt findet man kaum einen Parkplatz.",
+   "ex_en": "You can hardly find a parking space in the city centre.",
+   "plural": "die Innenstädte"
+  },
+  {
+   "de": "die Großstadt",
+   "en": "big city",
+   "pos": "noun",
+   "ex": "Ich bin in einer Großstadt aufgewachsen.",
+   "ex_en": "I grew up in a big city.",
+   "plural": "die Großstädte"
+  },
+  {
+   "de": "die Lebensqualität",
+   "en": "quality of life",
+   "pos": "noun",
+   "ex": "Auf dem Land ist die Lebensqualität für viele Menschen höher.",
+   "ex_en": "For many people the quality of life is higher in the countryside.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Grünfläche",
+   "en": "green space",
+   "pos": "noun",
+   "ex": "Die Stadt will mehr Grünflächen schaffen.",
+   "ex_en": "The city wants to create more green spaces.",
+   "plural": "die Grünflächen"
+  },
+  {
+   "de": "die Infrastruktur",
+   "en": "infrastructure",
+   "pos": "noun",
+   "ex": "Die Infrastruktur im Dorf ist schlecht: kein Arzt, kein Supermarkt.",
+   "ex_en": "The infrastructure in the village is poor: no doctor, no supermarket.",
+   "plural": "die Infrastrukturen"
+  },
+  {
+   "de": "die Anbindung",
+   "en": "(transport) connection",
+   "pos": "noun",
+   "ex": "Der Vorort hat eine gute Anbindung an die Innenstadt.",
+   "ex_en": "The suburb has a good connection to the city centre.",
+   "plural": "die Anbindungen"
+  },
+  {
+   "de": "der Lärm",
+   "en": "noise",
+   "pos": "noun",
+   "ex": "Der Lärm von der Straße stört mich nachts.",
+   "ex_en": "The noise from the street bothers me at night.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Nachbarschaft",
+   "en": "neighbourhood; the neighbours",
+   "pos": "noun",
+   "ex": "In unserer Nachbarschaft hilft man sich gegenseitig.",
+   "ex_en": "In our neighbourhood people help each other.",
+   "plural": "die Nachbarschaften"
+  },
+  {
+   "de": "der Pendler",
+   "en": "commuter",
+   "pos": "noun",
+   "ex": "Jeden Morgen fahren Tausende Pendler in die Stadt.",
+   "ex_en": "Every morning thousands of commuters travel into the city.",
+   "plural": "die Pendler"
+  },
+  {
+   "de": "die Gentrifizierung",
+   "en": "gentrification",
+   "pos": "noun",
+   "ex": "Wegen der Gentrifizierung können sich viele alte Mieter das Viertel nicht mehr leisten.",
+   "ex_en": "Because of gentrification many long-standing tenants can no longer afford the neighbourhood.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "mieten",
+   "en": "to rent (as a tenant)",
+   "pos": "verb",
+   "ex": "Wir haben eine Dreizimmerwohnung gemietet.",
+   "ex_en": "We've rented a three-room flat.",
+   "forms": "mietet, mietete, hat gemietet"
+  },
+  {
+   "de": "die Wohnungsnot",
+   "en": "housing shortage",
+   "pos": "noun",
+   "ex": "In vielen Großstädten herrscht Wohnungsnot.",
+   "ex_en": "There's a housing shortage in many big cities.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "kündigen",
+   "en": "to give notice; to terminate (a contract)",
+   "pos": "verb",
+   "ex": "Ich habe meine Wohnung zum Ende des Monats gekündigt.",
+   "ex_en": "I've given notice on my flat for the end of the month.",
+   "forms": "kündigt, kündigte, hat gekündigt"
+  },
+  {
+   "de": "besichtigen",
+   "en": "to view, to look round",
+   "pos": "verb",
+   "ex": "Können wir die Wohnung am Samstag besichtigen?",
+   "ex_en": "Can we view the flat on Saturday?",
+   "forms": "besichtigt, besichtigte, hat besichtigt"
+  },
+  {
+   "de": "pendeln",
+   "en": "to commute",
+   "pos": "verb",
+   "ex": "Ich pendle jeden Tag 40 Minuten zur Arbeit.",
+   "ex_en": "I commute 40 minutes to work every day.",
+   "forms": "pendelt, pendelte, ist gependelt"
+  },
+  {
+   "de": "sich einleben",
+   "en": "to settle in; separable",
+   "pos": "verb",
+   "ex": "Habt ihr euch in der neuen Wohnung schon eingelebt?",
+   "ex_en": "Have you settled into the new flat yet?",
+   "forms": "lebt sich ein, lebte sich ein, hat sich eingelebt"
+  },
+  {
+   "de": "die Anonymität",
+   "en": "anonymity",
+   "pos": "noun",
+   "ex": "Die Anonymität der Großstadt gefällt nicht jedem.",
+   "ex_en": "Not everyone likes the anonymity of a big city.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "renovieren",
+   "en": "to renovate, to redecorate",
+   "pos": "verb",
+   "ex": "Vor dem Einzug haben wir die Küche renoviert.",
+   "ex_en": "Before moving in we renovated the kitchen.",
+   "forms": "renoviert, renovierte, hat renoviert"
+  },
+  {
+   "de": "sich (Dat.) etwas leisten",
+   "en": "to afford something; to treat oneself to something",
+   "pos": "verb",
+   "ex": "Eine Wohnung in der Innenstadt kann ich mir nicht leisten.",
+   "ex_en": "I can't afford a flat in the city centre.",
+   "forms": "leistet sich, leistete sich, hat sich geleistet"
+  },
+  {
+   "de": "der Untermieter",
+   "en": "subtenant, lodger (f: die Untermieterin)",
+   "pos": "noun",
+   "ex": "Für das kleine Zimmer suchen wir einen Untermieter.",
+   "ex_en": "We're looking for a lodger for the small room.",
+   "plural": "die Untermieter"
+  },
+  {
+   "de": "sich beschweren über + Akk.",
+   "en": "to complain about",
+   "pos": "verb",
+   "ex": "Die Nachbarn haben sich über die laute Musik beschwert.",
+   "ex_en": "The neighbours complained about the loud music.",
+   "forms": "beschwert sich, beschwerte sich, hat sich beschwert"
+  },
+  {
+   "de": "stören",
+   "en": "to disturb, to bother",
+   "pos": "verb",
+   "ex": "Stört es dich, wenn ich das Fenster aufmache?",
+   "ex_en": "Do you mind if I open the window?",
+   "forms": "stört, störte, hat gestört"
+  },
+  {
+   "de": "bereuen",
+   "en": "to regret",
+   "pos": "verb",
+   "ex": "Ich habe den Umzug keinen Tag bereut.",
+   "ex_en": "I haven't regretted the move for a single day.",
+   "forms": "bereut, bereute, hat bereut"
+  },
+  {
+   "de": "die Wohnungssuche",
+   "en": "flat-hunting",
+   "pos": "noun",
+   "ex": "Wenn ich früher mit der Wohnungssuche angefangen hätte, hätte ich etwas Günstigeres gefunden.",
+   "ex_en": "If I had started flat-hunting earlier, I'd have found something cheaper.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "bezahlbar",
+   "en": "affordable",
+   "pos": "adj",
+   "ex": "Bezahlbare Wohnungen sind in vielen Städten knapp.",
+   "ex_en": "Affordable flats are scarce in many cities."
+  },
+  {
+   "de": "lebendig",
+   "en": "lively",
+   "pos": "adj",
+   "ex": "Abends ist die Altstadt sehr lebendig.",
+   "ex_en": "The old town is very lively in the evenings."
+  },
+  {
+   "de": "möbliert",
+   "en": "furnished",
+   "pos": "adj",
+   "ex": "Ich suche ein möbliertes Zimmer für sechs Monate.",
+   "ex_en": "I'm looking for a furnished room for six months."
+  },
+  {
+   "de": "ländlich",
+   "en": "rural",
+   "pos": "adj",
+   "ex": "Sie ist in einer ländlichen Gegend aufgewachsen.",
+   "ex_en": "She grew up in a rural area."
+  },
+  {
+   "de": "anonym",
+   "en": "anonymous, impersonal",
+   "pos": "adj",
+   "ex": "In der Großstadt ist das Leben oft anonym.",
+   "ex_en": "Life in a big city is often anonymous."
+  },
+  {
+   "de": "verkehrsgünstig",
+   "en": "well connected (by transport)",
+   "pos": "adj",
+   "ex": "Die Wohnung liegt verkehrsgünstig, direkt an der U-Bahn.",
+   "ex_en": "The flat is well connected, right by the underground."
+  },
+  {
+   "de": "zentral",
+   "en": "central",
+   "pos": "adj",
+   "ex": "Wir wohnen zentral, aber trotzdem ruhig.",
+   "ex_en": "We live centrally but it's still quiet."
+  },
+  {
+   "de": "auf dem Land wohnen",
+   "en": "to live in the country",
+   "pos": "phrase",
+   "ex": "Seit zwei Jahren wohnen wir auf dem Land.",
+   "ex_en": "We've been living in the country for two years."
+  },
+  {
+   "de": "aufs Land ziehen",
+   "en": "to move to the country",
+   "pos": "phrase",
+   "ex": "Nach der Geburt ihres Sohnes sind sie aufs Land gezogen.",
+   "ex_en": "After their son was born they moved to the country."
+  },
+  {
+   "de": "zur Miete wohnen",
+   "en": "to rent, to live in rented accommodation",
+   "pos": "phrase",
+   "ex": "In Deutschland wohnt etwa die Hälfte der Menschen zur Miete.",
+   "ex_en": "In Germany about half of all people live in rented housing."
+  },
+  {
+   "de": "die Nase voll haben von + Dat.",
+   "en": "to be fed up with (informal)",
+   "pos": "phrase",
+   "ex": "Ich habe die Nase voll von dem Lärm!",
+   "ex_en": "I'm fed up with the noise!"
+  },
+  {
+   "de": "jemandem auf die Nerven gehen",
+   "en": "to get on someone's nerves",
+   "pos": "phrase",
+   "ex": "Der Hund der Nachbarn geht mir auf die Nerven.",
+   "ex_en": "The neighbours' dog gets on my nerves."
+  },
+  {
+   "de": "sich wie zu Hause fühlen",
+   "en": "to feel at home",
+   "pos": "phrase",
+   "ex": "In diesem Viertel fühle ich mich wie zu Hause.",
+   "ex_en": "I feel at home in this neighbourhood."
+  },
+  {
+   "de": "so tun, als ob …",
+   "en": "to act as if, to pretend that …",
+   "pos": "phrase",
+   "ex": "Er tut so, als ob er nichts gehört hätte.",
+   "ex_en": "He's acting as if he hadn't heard anything."
+  },
+  {
+   "de": "aussehen, als ob …",
+   "en": "to look as if …",
+   "pos": "phrase",
+   "ex": "Es sieht aus, als ob es gleich regnen würde.",
+   "ex_en": "It looks as if it's going to rain any minute."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "konjunktiv-ii-vergangenheit",
+   "title": "Konjunktiv II der Vergangenheit",
+   "explain": "In unit b1-04 you used the Konjunktiv II for the **present**: *Wenn ich Zeit hätte, würde ich mitkommen.* To talk about things that **could have happened in the past but didn't**, regrets, missed chances and reproaches, you need the **Konjunktiv II der Vergangenheit**.\n\n**Form:** **hätte** or **wäre** + **Partizip II**. You choose *hätte* or *wäre* exactly as in the Perfekt: verbs with *haben* → *hätte*, verbs with *sein* (movement, change of state, *bleiben, sein*) → *wäre*.\n\n| | haben-Verben | sein-Verben |\n|---|---|---|\n| ich | **hätte** … gemacht | **wäre** … gegangen |\n| du | **hättest** … gemacht | **wär(e)st** … gegangen |\n| er / sie / es | **hätte** … gemacht | **wäre** … gegangen |\n| wir | **hätten** … gemacht | **wären** … gegangen |\n| ihr | **hättet** … gemacht | **wär(e)t** … gegangen |\n| sie / Sie | **hätten** … gemacht | **wären** … gegangen |\n\n**What it is used for**\n\n- **Unreal conditions in the past:** ***Wenn** ich das **gewusst hätte**, **wäre** ich früher **gekommen**.* — *If I had known that, I would have come earlier.*\n- **Regrets and wishes:** *Ich **hätte** gern im Altbau **gewohnt**.* — *I would have liked to live in the old building.* / ***Hätte** ich doch nur den Vertrag **gelesen**!* — *If only I had read the contract!*\n- **Reproaches** with a modal verb (two infinitives at the end): *Du **hättest** mich **anrufen sollen**!* — *You should have called me!*\n- **Near misses** with *fast / beinahe*: *Ich **hätte** fast den Zug **verpasst**.* — *I almost missed the train.*\n\n**Building a sentence step by step**\n\n1. Find the real past: *Ich hatte keine Zeit. Ich bin nicht mitgekommen.*\n2. Turn it round (positive ↔ negative): *Zeit gehabt – mitgekommen.*\n3. *wenn*-clause with the conjugated verb at the end: ***Wenn** ich Zeit gehabt **hätte**,*\n4. Main clause starts with the verb: ***wäre** ich **mitgekommen**.*\n\nYou can also drop *wenn* and start with the verb: ***Hätte** ich Zeit gehabt, **wäre** ich mitgekommen.*\n\n**Pitfalls for English speakers**\n\n- English \"would have\" is **not** *würde … haben*. Use *hätte/wäre*: ~~Ich würde es gekauft haben~~ → *Ich **hätte** es **gekauft**.*\n- The *if*-clause also uses Konjunktiv II, not the Präteritum: ~~Wenn ich das wusste~~ → *Wenn ich das gewusst **hätte***.\n- Don't mix up *hätte* and *wäre*: ~~Ich hätte nach Hause gegangen~~ → *Ich **wäre** nach Hause gegangen.*\n\n**The real past of modal verbs: the double infinitive.** *hätte … sollen* has a twin for things that really happened: the **Perfekt of a modal verb**. It uses *haben* + main verb in the infinitive + modal in the infinitive, not *gemusst*.\n\n| | real: it happened | unreal: it didn't |\n|---|---|---|\n| main clause | *Ich **habe** gestern arbeiten **müssen**.* | *Ich **hätte** gestern arbeiten **sollen**.* |\n| subordinate clause | *…, weil ich **habe** arbeiten **müssen**.* | *…, weil ich **hätte** arbeiten **sollen**.* |\n\n*I had to work yesterday.* / *I should have worked yesterday.*\n\n**Three rules**\n- The auxiliary is always *haben*, even with *sein*-verbs: *Wir **haben** umziehen müssen* (not ~~sind~~).\n- In a subordinate clause the auxiliary stands **in front of** the two infinitives, an exception to verb-last: *…, weil ich gestern **habe** arbeiten müssen* (not ~~arbeiten müssen habe~~).\n- *gemusst, gekonnt, gewollt* appear only when the modal stands alone: *Das habe ich nicht **gewollt**.*\n\nIn everyday German the Präteritum is usually simpler and more common: *Ich **musste** gestern arbeiten.* / *…, weil ich gestern arbeiten **musste**.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Wenn ich das gewusst ___, wäre ich früher gekommen.",
+     "answers": [
+      "hätte"
+     ],
+     "en": "If I had known that, I would have come earlier."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wenn wir mehr Geld gehabt hätten, ___ wir die Wohnung gekauft.",
+     "answers": [
+      "hätten"
+     ],
+     "en": "If we had had more money, we would have bought the flat."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wenn der Bus pünktlich gewesen wäre, ___ ich nicht zu spät gekommen.",
+     "answers": [
+      "wäre"
+     ],
+     "en": "If the bus had been on time, I wouldn't have been late."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich ___ gern in der Altstadt gewohnt, aber die Mieten waren zu hoch.",
+     "answers": [
+      "hätte"
+     ],
+     "en": "I would have liked to live in the old town, but the rents were too high."
+    },
+    {
+     "type": "gap",
+     "prompt": "Fast ___ ich den Zug verpasst!",
+     "answers": [
+      "hätte"
+     ],
+     "en": "I almost missed the train!"
+    },
+    {
+     "type": "gap",
+     "prompt": "Wenn du mich ___ hättest, ___ ich dir beim Umzug geholfen.",
+     "answers": [
+      "gefragt | hätte",
+      "gebeten | hätte"
+     ],
+     "en": "If you had asked me, I would have helped you with the move."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wenn wir früher losgefahren ___, hätten wir keinen Stau gehabt.",
+     "options": [
+      "hätten",
+      "wären",
+      "würden"
+     ],
+     "answer": 1,
+     "explain": "*losfahren* forms the Perfekt with *sein*, so: **wären** losgefahren."
+    },
+    {
+     "type": "choice",
+     "prompt": "Du ___ mich anrufen sollen!",
+     "options": [
+      "hättest",
+      "wärst",
+      "würdest"
+     ],
+     "answer": 0,
+     "explain": "Reproach: **hätte** + infinitive + *sollen* (two infinitives at the end)."
+    },
+    {
+     "type": "choice",
+     "prompt": "If I had known that, I would have stayed at home.",
+     "options": [
+      "Wenn ich das gewusst hätte, wäre ich zu Hause geblieben.",
+      "Wenn ich das gewusst hätte, hätte ich zu Hause geblieben.",
+      "Wenn ich das wusste, würde ich zu Hause geblieben haben."
+     ],
+     "answer": 0,
+     "explain": "*bleiben* takes *sein* → **wäre geblieben**; and the *wenn*-clause needs *hätte … gewusst*."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ ich das doch früher gewusst!",
+     "options": [
+      "Hätte",
+      "Wäre",
+      "Würde"
+     ],
+     "answer": 0,
+     "explain": "A wish about the past starts with **Hätte/Wäre**; *wissen* takes *haben*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Make an unreal past condition: Ich hatte keine Zeit. Ich bin nicht mitgekommen.",
+     "answers": [
+      "Wenn ich Zeit gehabt hätte, wäre ich mitgekommen.",
+      "Hätte ich Zeit gehabt, wäre ich mitgekommen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Complete: Wir haben die Wohnung nicht genommen, weil sie so dunkel war. → Wenn die Wohnung nicht so dunkel gewesen wäre, …",
+     "answers": [
+      "Wenn die Wohnung nicht so dunkel gewesen wäre, hätten wir sie genommen.",
+      "hätten wir sie genommen.",
+      "hätten wir sie genommen"
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Express a regret with 'hätte … sollen': Ich habe den Mietvertrag nicht genau gelesen.",
+     "answers": [
+      "Ich hätte den Mietvertrag genau lesen sollen.",
+      "Ich hätte den Mietvertrag genauer lesen sollen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Geld",
+      "Wohnung",
+      ".",
+      "hätte",
+      "die",
+      "gehabt",
+      "gekauft",
+      "ich",
+      "ich",
+      "Wenn",
+      ",",
+      "mehr",
+      "hätte"
+     ],
+     "answers": [
+      "Wenn ich mehr Geld gehabt hätte, hätte ich die Wohnung gekauft.",
+      "Ich hätte die Wohnung gekauft, wenn ich mehr Geld gehabt hätte."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We would have moved to the country.",
+     "answers": [
+      "Wir wären aufs Land gezogen.",
+      "Wir wären auf das Land gezogen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "If you had come earlier, you would have seen the flat.",
+     "answers": [
+      "Wenn du früher gekommen wärst, hättest du die Wohnung gesehen.",
+      "Wenn du früher gekommen wärest, hättest du die Wohnung gesehen.",
+      "Wärst du früher gekommen, hättest du die Wohnung gesehen.",
+      "Wenn Sie früher gekommen wären, hätten Sie die Wohnung gesehen.",
+      "Wären Sie früher gekommen, hätten Sie die Wohnung gesehen.",
+      "Wenn ihr früher gekommen wärt, hättet ihr die Wohnung gesehen.",
+      "Wärt ihr früher gekommen, hättet ihr die Wohnung gesehen."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe gestern lange im Büro arbeiten ___. (müssen)",
+     "answers": [
+      "müssen"
+     ],
+     "en": "I had to work late at the office yesterday."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Wir haben die Wohnung renovieren müssen.",
+      "Wir haben die Wohnung renovieren gemusst.",
+      "Wir haben die Wohnung renoviert müssen."
+     ],
+     "answer": 0,
+     "explain": "With a second verb, the Perfekt of a modal has two infinitives: *renovieren müssen*. *gemusst* is only for a modal standing alone."
+    },
+    {
+     "type": "transform",
+     "prompt": "Ins Perfekt: Wir konnten die Miete nicht bezahlen.",
+     "answers": [
+      "Wir haben die Miete nicht bezahlen können."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "habe",
+      "müde",
+      "gestern",
+      ",",
+      "arbeiten",
+      "weil",
+      "Ich",
+      ".",
+      "bin",
+      "müssen",
+      "ich"
+     ],
+     "answers": [
+      "Ich bin müde, weil ich gestern habe arbeiten müssen.",
+      "Weil ich gestern habe arbeiten müssen, bin ich müde."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich ___ das Referat früher schreiben sollen.",
+     "answers": [
+      "hätte"
+     ],
+     "en": "I should have written the presentation earlier."
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it unreal: Ich bin nicht aufs Gymnasium gegangen, deshalb habe ich kein Abitur. Wenn …",
+     "answers": [
+      "Wenn ich aufs Gymnasium gegangen wäre, hätte ich Abitur.",
+      "Wenn ich aufs Gymnasium gegangen wäre, hätte ich jetzt Abitur."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We would have eaten in the canteen.",
+     "answers": [
+      "Wir hätten in der Mensa gegessen."
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Wenn ich früher gekommen hätte, hätte ich die Wohnung bekommen.",
+     "answers": [
+      "Wenn ich früher gekommen wäre, hätte ich die Wohnung bekommen.",
+      "Ich hätte die Wohnung bekommen, wenn ich früher gekommen wäre."
+     ],
+     "explain": "*kommen* takes **sein** in the Perfekt (*ich bin gekommen*), so the past Konjunktiv II is *gekommen **wäre***."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir haben die Wohnung in der Stadt leider nicht genommen. Wenn wir damals mehr Geld gehabt ___, ___ wir in der Stadt geblieben. Wir ___ dann nicht so viel Zeit im Auto verloren. Außerdem ___ unsere Kinder dort schneller Freunde gefunden. Ich ___ so gern in der Nähe vom Park gewohnt!",
+     "answers": [
+      "hätten | wären | hätten | hätten | hätte"
+     ],
+     "en": "Unfortunately we didn't take the flat in the city. If we'd had more money back then, we would have stayed in the city. We wouldn't have lost so much time in the car. Besides, our children would have made friends more quickly there. I would so much have liked to live near the park!"
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences of regret about a decision on where to live.",
+     "criteria": "Must use the past Konjunktiv II (hätte/wäre + Partizip II at the end) at least twice, with the right auxiliary, for something that did not happen, including at least one wenn-clause.",
+     "model": "Wenn wir früher nach einer Wohnung gesucht hätten, hätten wir nicht so viel bezahlt. Ich wäre lieber in der Stadt geblieben. Außerdem hätten wir dort keine so lange Fahrt zur Arbeit gehabt."
+    }
+   ]
+  },
+  {
+   "id": "als-ob-vergleichssaetze",
+   "title": "Irreale Vergleichssätze mit als ob",
+   "explain": "**als ob** (*as if, as though*) compares reality with something that is **not true** or only imagined. It introduces a subordinate clause, and the verb is in the **Konjunktiv II**.\n\n**Typical main clauses:** *so tun, als ob …* (to act as if), *aussehen, als ob …* (to look as if), *sich anhören / klingen, als ob …* (to sound as if), *sich fühlen, als ob …* / *Es fühlt sich an, als ob …* (to feel as if), *Es ist, als ob …*\n\n| time of the comparison | form | example |\n|---|---|---|\n| same time (now / then) | Konjunktiv II Gegenwart: *wäre, hätte, könnte, würde + Inf.* | Er tut so, als ob er der Chef **wäre**. |\n| earlier | Konjunktiv II Vergangenheit: *hätte / wäre + Partizip II* | Sie sieht aus, als ob sie nicht **geschlafen hätte**. |\n\n**Two word orders**\n\n1. **als ob** + … + verb at the **end**: *Er tut so, **als ob** er alles **wüsste**.*\n2. **als** + verb **directly after it** (no *ob*): *Er tut so, **als wüsste** er alles.*\n\nBoth mean exactly the same; the second is a little more elegant and common in writing.\n\n**Examples**\n\n- Mein Nachbar tut so, **als ob** er mich nicht **kennen würde**. — *My neighbour acts as if he didn't know me.*\n- Die Wohnung sieht aus, **als hätte** hier jahrelang niemand **gewohnt**. — *The flat looks as if nobody had lived here for years.*\n- Es fühlt sich an, **als ob** ich schon immer hier **gewohnt hätte**. — *It feels as if I'd always lived here.*\n- Du redest, **als ob** du alles besser wissen **würdest**. — *You talk as if you knew everything better.*\n\n**Step by step:** say what *seems* to be the case (*Er ist der Chef.*) → put the verb into Konjunktiv II (*wäre*) → either *als ob* + verb at the end (*als ob er der Chef wäre*) or *als* + verb first (*als wäre er der Chef*). If the imagined thing happened **before** the moment you're describing, use *hätte/wäre* + Partizip II.\n\n**Pitfalls for English speakers**\n\n- English often uses the simple past (*as if he was the boss*). German needs the Konjunktiv II: ~~als ob er der Chef war~~ → *als ob er der Chef **wäre***.\n- Don't combine both word orders: ~~als ob wäre er krank~~. Either *als ob er krank wäre* or *als wäre er krank*.\n- *wie* is not used here: ~~wie ob~~ / ~~wie wenn~~ (the latter is colloquial only).",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Er tut so, als ob er der Chef ___.",
+     "answers": [
+      "wäre"
+     ],
+     "en": "He acts as if he were the boss."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie sieht aus, als ob sie nicht geschlafen ___.",
+     "answers": [
+      "hätte"
+     ],
+     "en": "She looks as if she hadn't slept."
+    },
+    {
+     "type": "gap",
+     "prompt": "Du redest, als ob du alles besser wissen ___.",
+     "answers": [
+      "würdest"
+     ],
+     "en": "You talk as if you knew everything better."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Wohnung sieht aus, als ___ hier seit Jahren niemand gewohnt.",
+     "answers": [
+      "hätte"
+     ],
+     "en": "The flat looks as if nobody had lived here for years."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich fühle mich hier, als ob ich schon immer hier gewohnt ___.",
+     "answers": [
+      "hätte"
+     ],
+     "en": "I feel as if I'd always lived here."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mein Nachbar grüßt mich nie. Er tut so, als ob er mich nicht ___.",
+     "answers": [
+      "kennen würde",
+      "kennte"
+     ],
+     "en": "My neighbour never says hello. He acts as if he didn't know me."
+    },
+    {
+     "type": "choice",
+     "prompt": "Es klingt, als ob jemand an der Tür ___.",
+     "options": [
+      "wäre",
+      "war",
+      "ist gewesen"
+     ],
+     "answer": 0,
+     "explain": "Unreal comparison → Konjunktiv II: **wäre**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er tut so, als ___ krank.",
+     "options": [
+      "ob er wäre",
+      "wäre er",
+      "ob wäre er"
+     ],
+     "answer": 1,
+     "explain": "With **als** alone, the verb comes straight after it: *als **wäre** er krank*. With *als ob* it would be *als ob er krank wäre*."
+    },
+    {
+     "type": "choice",
+     "prompt": "She looks as if she had seen a ghost.",
+     "options": [
+      "Sie sieht aus, als ob sie ein Gespenst gesehen hätte.",
+      "Sie sieht aus, als ob sie ein Gespenst gesehen hat.",
+      "Sie sieht aus, wie ob sie ein Gespenst gesehen hätte."
+     ],
+     "answer": 0,
+     "explain": "Earlier, imagined event → **hätte + Partizip II**, and the conjunction is **als ob**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Er spricht so gut Deutsch, als ob er in Deutschland aufgewachsen ___.",
+     "options": [
+      "hätte",
+      "wäre",
+      "würde"
+     ],
+     "answer": 1,
+     "explain": "*aufwachsen* forms its perfect with *sein* → **wäre aufgewachsen**."
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with als (without ob): Er tut so, als ob er reich wäre.",
+     "answers": [
+      "Er tut so, als wäre er reich."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with als ob: Sie tut so, als hätte sie nichts gehört.",
+     "answers": [
+      "Sie tut so, als ob sie nichts gehört hätte."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Combine with als ob: Das Zimmer sieht aus … Hier war ein Sturm.",
+     "answers": [
+      "Das Zimmer sieht aus, als ob hier ein Sturm gewesen wäre.",
+      "Das Zimmer sieht aus, als wäre hier ein Sturm gewesen.",
+      "Das Zimmer sieht aus, als ob ein Sturm hier gewesen wäre.",
+      "Das Zimmer sieht aus, als wäre ein Sturm hier gewesen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Zeit",
+      "ob",
+      "so",
+      "hätte",
+      "keine",
+      "als",
+      "Sie",
+      ",",
+      "tut",
+      ".",
+      "sie"
+     ],
+     "answers": [
+      "Sie tut so, als ob sie keine Zeit hätte."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "It feels as if I had always lived here.",
+     "answers": [
+      "Es fühlt sich an, als ob ich schon immer hier gewohnt hätte.",
+      "Es fühlt sich an, als hätte ich schon immer hier gewohnt.",
+      "Es fühlt sich an, als ob ich immer schon hier gewohnt hätte.",
+      "Es fühlt sich an, als hätte ich immer schon hier gewohnt.",
+      "Es ist, als ob ich schon immer hier gewohnt hätte.",
+      "Es ist, als hätte ich schon immer hier gewohnt."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "He acts as if he were the landlord.",
+     "answers": [
+      "Er tut so, als ob er der Vermieter wäre.",
+      "Er tut so, als wäre er der Vermieter."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Er tut so, als ob er die Vorlesung verstanden ___.",
+     "answers": [
+      "hätte"
+     ],
+     "en": "He acts as if he had understood the lecture."
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with als ob: Sie spricht, als wäre sie meine Kommilitonin.",
+     "answers": [
+      "Sie spricht, als ob sie meine Kommilitonin wäre."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Studiengebühren sind hoch. Es sieht aus, ___ er nicht weiterstudieren könnte.",
+     "options": [
+      "als ob",
+      "wie ob",
+      "als dass"
+     ],
+     "answer": 0,
+     "explain": "The set phrase: *es sieht aus, als ob*."
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Er tut so, als ob er alles weiß.",
+     "answers": [
+      "Er tut so, als ob er alles wüsste.",
+      "Er tut so, als ob er alles wissen würde.",
+      "Er tut so, als wüsste er alles.",
+      "Er tut so, als wenn er alles wüsste."
+     ],
+     "explain": "*als ob* compares with something not true, so the verb is in the **Konjunktiv II**: *wüsste*, not the indicative *weiß*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mein Nachbar benimmt sich, ___ ob ihm das ganze Haus gehören würde. Er tut immer so, als ob er sehr viel Geld ___. Als ich ihn um Hilfe bat, sah er mich an, als ob ich verrückt ___. Und seine Frau spricht so laut, als ob wir alle schlecht hören ___.",
+     "answers": [
+      "als | hätte | wäre | würden",
+      "als | hätte | wäre | könnten"
+     ],
+     "en": "My neighbour behaves as if the whole building belonged to him. He always acts as if he had a lot of money. When I asked him for help, he looked at me as if I were crazy. And his wife speaks so loudly, as if we were all hard of hearing."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences describing a neighbour or a neighbourhood that gives a false impression.",
+     "criteria": "Must use als ob with the Konjunktiv II (hätte, wäre, würde + infinitive …) and the verb at the end at least twice, after phrases like so tun, aussehen, sich fühlen.",
+     "model": "Unser Viertel sieht aus, als ob niemand dort wohnen würde. Mein Nachbar tut immer so, als ob er keine Zeit hätte. Manchmal fühle ich mich hier, als ob ich im Urlaub wäre."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Von der Großstadt aufs Dorf",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Vor zwei Jahren hätte ich nie gedacht, dass ich einmal in einem Dorf mit 800 Einwohnern leben würde.",
+    "en": "Two years ago I would never have thought that one day I'd live in a village of 800 people."
+   },
+   {
+    "de": "Zehn Jahre lang habe ich in München gewohnt, mitten in einem lebendigen Viertel mit Cafés, Kinos und Bars.",
+    "en": "For ten years I lived in Munich, right in the middle of a lively neighbourhood with cafés, cinemas and bars."
+   },
+   {
+    "de": "Ich habe das Stadtleben geliebt, aber die Miete wurde jedes Jahr teurer.",
+    "en": "I loved city life, but the rent got more expensive every year."
+   },
+   {
+    "de": "Am Ende habe ich für 45 Quadratmeter im Altbau fast die Hälfte meines Gehalts bezahlt.",
+    "en": "In the end I was paying almost half my salary for 45 square metres in an old building."
+   },
+   {
+    "de": "Als mein Vermieter mir dann gekündigt hat, habe ich wochenlang Anzeigen gelesen und Wohnungen besichtigt.",
+    "en": "When my landlord then gave me notice, I spent weeks reading ads and viewing flats."
+   },
+   {
+    "de": "Bei einer Besichtigung standen sechzig Leute im Treppenhaus. Es sah aus, als ob dort eine Party wäre.",
+    "en": "At one viewing there were sixty people in the stairwell. It looked as if there was a party going on."
+   },
+   {
+    "de": "Da habe ich mich gefragt: Warum eigentlich nicht aufs Land?",
+    "en": "So I asked myself: why not move to the country?"
+   },
+   {
+    "de": "Heute wohne ich in einem kleinen Haus mit Garten, und meine Miete ist nur halb so hoch wie in der Stadt.",
+    "en": "Today I live in a little house with a garden, and my rent is only half as high as in the city."
+   },
+   {
+    "de": "Zweimal pro Woche pendle ich mit dem Zug nach München, an den anderen Tagen arbeite ich im Homeoffice. Im Zug sitzen oft Azubis und Studenten, die für ihre Klausuren lernen.",
+    "en": "Twice a week I commute to Munich by train; on the other days I work from home. On the train there are often trainees and students studying for their exams."
+   },
+   {
+    "de": "Die ersten Wochen waren nicht leicht. Im Dorf haben mich alle angeschaut, als wäre ich eine Touristin.",
+    "en": "The first few weeks weren't easy. In the village everyone looked at me as if I were a tourist."
+   },
+   {
+    "de": "Inzwischen habe ich mich gut eingelebt. Meine Nachbarin bringt mir Eier von ihren Hühnern, und im Sommer feiern wir zusammen das Dorffest. Ihr Sohn geht auf die Realschule im nächsten Ort und zeigt mir stolz jedes Zeugnis.",
+    "en": "By now I've settled in well. My neighbour brings me eggs from her hens, and in summer we celebrate the village festival together. Her son goes to the secondary school in the next village and proudly shows me every report."
+   },
+   {
+    "de": "Natürlich gibt es auch Nachteile. Der letzte Bus fährt um acht Uhr abends, und ohne Auto kommt man danach kaum noch weg.",
+    "en": "Of course there are disadvantages too. The last bus leaves at eight in the evening, and without a car you can hardly get anywhere after that."
+   },
+   {
+    "de": "Manchmal vermisse ich die Kinos und die spontanen Treffen mit Freunden.",
+    "en": "Sometimes I miss the cinemas and meeting friends spontaneously."
+   },
+   {
+    "de": "Bereue ich meine Entscheidung? Nein. Aber manches hätte ich anders gemacht.",
+    "en": "Do I regret my decision? No. But I would have done some things differently."
+   },
+   {
+    "de": "Ich hätte zum Beispiel viel früher den Führerschein machen sollen, denn den habe ich erst hier gemacht.",
+    "en": "For example, I should have taken my driving test much earlier, because I only did it here."
+   },
+   {
+    "de": "Und wenn ich gewusst hätte, wie ruhig die Nächte auf dem Land sind, wäre ich schon viel früher umgezogen.",
+    "en": "And if I'd known how quiet the nights are in the country, I would have moved much sooner."
+   },
+   {
+    "de": "Mein Fazit: Das Landleben ist nicht für jeden etwas.",
+    "en": "My conclusion: country life isn't for everyone."
+   },
+   {
+    "de": "Aber für mich fühlt es sich an, als ob ich endlich angekommen wäre.",
+    "en": "But for me it feels as if I've finally arrived."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum hat die Autorin München verlassen?",
+    "options": [
+     "Die Miete war sehr hoch, und ihr Vermieter hat ihr gekündigt.",
+     "Sie hat einen neuen Job auf dem Land gefunden.",
+     "Sie hat das Stadtleben nie gemocht."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Sie pendelt ___ pro Woche mit dem Zug nach München.",
+    "answers": [
+     "zweimal",
+     "2-mal",
+     "zwei Mal"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie haben die Leute im Dorf am Anfang reagiert?",
+    "options": [
+     "Sie haben ein Fest für sie gefeiert.",
+     "Sie haben sie angeschaut, als wäre sie eine Touristin.",
+     "Sie haben ihr sofort Eier gebracht."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ist ein Nachteil des Dorfes?",
+    "options": [
+     "Abends fährt nach acht Uhr kein Bus mehr.",
+     "Die Mieten sind sehr hoch.",
+     "Es ist nachts sehr laut."
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hätte die Autorin anders gemacht?",
+    "options": [
+     "Sie wäre in München geblieben.",
+     "Sie hätte früher den Führerschein machen sollen.",
+     "Sie hätte ein größeres Haus gemietet."
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Stadt oder Vorort?",
+  "setting_en": "You and your partner are looking for a new flat and have two offers. Flat A: 55 m², old building in a lively central neighbourhood, 1,150 euros, 10 minutes to work. Flat B: 85 m² with a small garden in a quiet suburb, 1,050 euros, 45 minutes to work by train. Discuss both and decide together.",
+  "role": "Daniel, 34, your partner. Calm, practical, likes the idea of a garden and quiet, but you can convince him. He regrets that last time you rushed into a flat ('Wenn wir damals länger gesucht hätten, …'). Speaks natural everyday B1 German in medium-length sentences, gives reasons, sometimes exaggerates with 'als ob' ('Du tust so, als ob 45 Minuten eine Weltreise wären!').",
+  "goals": [
+   "Say what you like about one flat (Mir gefällt an …, dass …)",
+   "Name a disadvantage of one flat (Ein Nachteil ist …)",
+   "Compare the two flats (größer, teurer, ruhiger)",
+   "Counter one of Daniel's arguments (Das stimmt zwar, aber …)",
+   "Say what you would have done differently last time (Wenn wir damals … hätten, …)",
+   "Say he is exaggerating, with als ob (Du tust so, als ob …)",
+   "Propose a decision or a compromise (Was hältst du davon, wenn …?)"
+  ],
+  "opener": "So, wir müssen uns bis Freitag entscheiden. Ehrlich gesagt gefällt mir die Wohnung im Vorort mit dem Garten richtig gut. Und dir? Welche findest du besser?",
+  "useful": [
+   "Mir gefällt an Wohnung A, dass …",
+   "Ein Nachteil ist aber …",
+   "Im Vergleich zu … ist …",
+   "Das stimmt zwar, aber …",
+   "Wenn wir damals … hätten, …",
+   "Du tust so, als ob …",
+   "Was hältst du davon, wenn wir …?",
+   "Okay, dann nehmen wir …"
+  ],
+  "lines": [
+   {
+    "de": "Mir gefällt an Wohnung A, dass sie so zentral liegt.",
+    "en": "What I like about flat A is that it's so central.",
+    "frame": "Mir gefällt an Wohnung A, dass …"
+   },
+   {
+    "de": "Ein Nachteil ist aber die hohe Miete.",
+    "en": "One drawback, though, is the high rent."
+   },
+   {
+    "de": "Im Vergleich zu Wohnung A ist Wohnung B viel größer.",
+    "en": "Compared with flat A, flat B is much bigger."
+   },
+   {
+    "de": "Das stimmt zwar, aber ich möchte nicht jeden Tag pendeln.",
+    "en": "That's true, but I don't want to commute every day."
+   },
+   {
+    "de": "Wenn wir damals länger gesucht hätten, hätten wir etwas Besseres gefunden.",
+    "en": "If we had looked for longer back then, we would have found something better.",
+    "frame": "Wenn wir damals … hätten, …"
+   },
+   {
+    "de": "Du tust so, als ob der Garten das Wichtigste wäre.",
+    "en": "You're acting as if the garden were the most important thing.",
+    "frame": "Du tust so, als ob …"
+   },
+   {
+    "de": "Was hältst du davon, wenn wir beide Wohnungen noch einmal besichtigen?",
+    "en": "What do you say we view both flats once more?"
+   },
+   {
+    "de": "Okay, dann nehmen wir die Wohnung im Vorort.",
+    "en": "Okay, then we'll take the flat in the suburb.",
+    "frame": "Okay, dann nehmen wir …"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "You moved to a new flat in a different town a month ago. Write an e-mail to a friend (about 80-100 words).",
+  "task_de": "Sie sind vor einem Monat in eine neue Wohnung in einer anderen Stadt gezogen. Schreiben Sie Ihrer Freundin / Ihrem Freund eine E-Mail (ca. 80-100 Wörter).",
+  "points": [
+   "Beschreiben Sie die Wohnung und das Viertel.",
+   "Was ist anders als vorher?",
+   "Was hätten Sie beim Umzug anders gemacht?",
+   "Laden Sie Ihre Freundin / Ihren Freund ein."
+  ],
+  "min_words": 80
+ },
+ "real": [
+  {
+   "title": "German in Real Life: Apartment Viewing in Berlin",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=3KZnAVWL5IQ",
+   "minutes": 14,
+   "task": "Watch with German subtitles; note questions asked at the viewing (Kaltmiete, Nebenkosten, Kaution). Then say what you would have asked, using Konjunktiv II der Vergangenheit (Ich hätte gefragt, ob ...)."
+  },
+  {
+   "title": "What Berliners Pay for Rent in 2025 | Easy German 625",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=xx197BBwx6Q",
+   "minutes": 14,
+   "task": "Watch with German subtitles; note 3 rents and how people found their flat. Write 2 sentences with als ob (Es ist, als ob man im Lotto gewinnen müsste)."
+  }
+ ]
+}

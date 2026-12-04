@@ -1,0 +1,471 @@
+// Deutsch · Playground: a blank canvas where the Playground teacher (the assistant panel, in its own conversation per
+// session) builds exercises on the fly, one card at a time, from what it knows and remembers about the learner.
+// The teacher writes a ```card block; the assistant panel hands it to applyCards, the server checks it, and the card
+// appears here. When the learner submits it, the teacher is told how it went and adds the next one.
+import { $, $$, esc, icon, ICONS, pageContext, toast, confirmDialog, modal, go, store, ago, apiHeaders } from "/js/core.js";
+import { de, job, onServer, studyKind, profileId, ownKey, hubTabs, fmtDate, fmtDuration } from "./common.js";
+import { renderCard, TYPES, META, scoreBadge } from "./cards/index.js";
+
+const IDEAS = ["Speaking and listening", "My weak spots", "Exam practice", "Something about my work", "Grammar I keep getting wrong"];
+export const KIND_OF = { lesen: "input", hoeren: "input", sprechen: "speak", schreiben: "write" };
+
+let live = null; // the session on screen: {sid, refresh()}
+
+/* ---------- the teacher's card blocks (assistant.js) ---------- */
+export function cardBlocks(text) {
+  return [...(text || "").matchAll(/```card[ \t]*\n([\s\S]*?)\n```[ \t]*(?=\n|$)/g)].map((m) => m[1]);
+}
+
+/** Put the teacher's cards on the canvas of session `key` ("pg:<profile>:<session>"). One at a time: the first block
+    is tried, any others are dropped. {summary, href, errors, fixable}. */
+export async function applyCards(blocks, key) {
+  const [, pid, sid] = key.split(":");
+  if (pid !== profileId()) return { errors: ["This session belongs to another profile."], fixable: false };
+  const href = `#/de/playground/${sid}`;
+  try {
+    const { card } = await de(`pg/session/${sid}/card`, { spec: blocks[0] });
+    live?.sid === sid && live.refresh();
+    const extra = blocks.length > 1 ? ` (${blocks.length - 1} more card${blocks.length > 2 ? "s" : ""} in the same reply dropped: one at a time)` : "";
+    return { summary: `Card ${card.n} on the canvas: ${card.spec.title || TYPES[card.spec.type]?.[0] || card.spec.type}${extra}`, href, errors: [] };
+  } catch (e) {
+    return { href, errors: [e.message], fixable: !/belongs to another|doesn't exist|still open/.test(e.message) };
+  }
+}
+
+export const imageUrl = (file) => `/api/de/pg/image?p=${encodeURIComponent(profileId())}&f=${encodeURIComponent(file)}`;
+const assessFn = (p) => job("pg/assess", p);
+/** A session's card types as icons: one per glyph (several types share one), in the types' own order. */
+const typeIcons = (types) => {
+  const order = Object.keys(TYPES), by = new Map();
+  for (const t of types.filter((t) => !META.has(t)).sort((a, b) => order.indexOf(a) - order.indexOf(b))) {
+    const [label, ic] = TYPES[t] || [t, "spark"];
+    by.set(ic, [...(by.get(ic) || []), label]);
+  }
+  return [...by].slice(0, 6).map(([ic, labels]) => `<span title="${esc(labels.join(", "))}">${icon(ic)}</span>`).join("");
+};
+const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
+/** When a session was last worked on: "3 days ago", and past a month its date as everywhere else ("3 Nov 2026"). */
+const when = (ts) => (Date.now() - ts < 30 * 86400e3 ? ago(ts) : fmtDate(ts));
+
+export async function render(view, sid) {
+  studyKind("study");
+  return sid ? canvas(view, sid) : home(view);
+}
+
+/* ---------- home: the sessions, and a new one ---------- */
+async function home(view) {
+  const { sessions } = await de("pg/sessions");
+  view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner pg-home">
+    <div class="page-head"><div><h1>Playground</h1></div>${hubTabs("Playground")}</div>
+    <div class="row-gap"><button class="btn primary" id="pg-new">${ICONS.plus}New session</button></div>
+    ${sessions.length ? `<div class="pg-list">${sessions.slice(0, 60).map((x) => { const last = (x.updated || x.created) * 1000; return `<a class="pg-row" href="#/de/playground/${x.id}">
+        <span class="pg-row-main"><span class="pg-row-title de-text">${esc(x.title || x.focus || "Untitled session")}</span>
+          <span class="muted small">${x.status === "open" ? `<span class="pg-live">In progress</span> · ` : ""}${sameDay(last, x.created * 1000) ? "" : `Started ${fmtDate(x.created * 1000)} · `}${x.cards} card${x.cards === 1 ? "" : "s"}</span></span>
+        <span class="pg-row-types">${typeIcons(x.types)}</span>
+        <span class="pg-row-end"><span class="pg-row-score">${x.score != null ? `${Math.round(x.score * 100)}%` : ""}</span><span class="pg-row-when muted small" title="${fmtDate(last)}">${when(last)}</span></span></a>`; }).join("")}</div>`
+      : `<div class="empty-state"><h2>Your first session</h2>
+          <p class="muted">Your teacher looks at your course, your mistakes and what you've done lately, and plans it from there.</p>
+          <button class="btn primary" id="pg-new-2">${ICONS.plus}New session</button></div>`}
+  </div></div>`;
+  [$("#pg-new"), $("#pg-new-2")].forEach((b) => b && (b.onclick = newSession));
+  pageContext.set(() => ({ label: "Deutsch · Playground", context: { page: "Eszett: Playground home (past sessions; start a new one)" },
+    suggestions: ["What should my next Playground session focus on?", "How does the Playground work?"] }));
+}
+
+/** The New session dialog, in steps: how to shape it (auto, or a focus), the focus, the length; then the canvas. */
+async function newSession() {
+  const st = { mode: "auto", focus: "", minutes: store.get(ownKey("pg.minutes"), 30), step: 0 };
+  const steps = () => (st.mode === "auto" ? ["shape", "length"] : ["shape", "focus", "length"]);
+  const sid = await modal({
+    title: "New session", actions: [],
+    body: `<div class="pg-steps"><div class="pg-dots"></div><div class="pg-step-body"></div>
+      <div class="pg-step-foot"><button class="btn ghost" data-back>Back</button><span class="spacer"></span><button class="btn primary" data-next></button></div></div>`,
+    onMount: (node, close) => {
+      node.querySelector(".modal").classList.add("pg-modal");
+      const bodyEl = $(".pg-step-body", node), back = $("[data-back]", node), next = $("[data-next]", node);
+      const paint = () => {
+        const list = steps(), name = list[st.step], last = st.step === list.length - 1;
+        $(".pg-dots", node).innerHTML = list.map((_, i) => `<i class="${i === st.step ? "on" : i < st.step ? "done" : ""}"></i>`).join("");
+        if (name === "shape") bodyEl.innerHTML = `<p class="pg-step-q">How should we shape it?</p><div class="pg-modes">
+            <button class="pg-mode ${st.mode === "auto" ? "on" : ""}" data-mode="auto">${ICONS.spark}<b>Auto</b><span class="muted small">Your teacher decides from your history: your course, the mistakes you repeat, what you've done lately and what you've skipped.</span><span class="chip">Recommended</span></button>
+            <button class="pg-mode ${st.mode === "focus" ? "on" : ""}" data-mode="focus">${ICONS.target}<b>Choose a focus</b><span class="muted small">Say what you want to work on: a skill, a topic, an exam part.</span></button></div>`;
+        if (name === "focus") bodyEl.innerHTML = `<p class="pg-step-q">What would you like to work on?</p>
+            <div class="chips">${IDEAS.map((t) => `<button class="fchip ${st.focus === t ? "on" : ""}" data-idea="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+            <textarea class="text-in pg-focus-in" rows="3" placeholder="…or in your own words: “a job interview”, “Perfekt with sein”, “Goethe B1 Lesen”">${esc(st.focus)}</textarea>`;
+        if (name === "length") bodyEl.innerHTML = `<p class="pg-step-q">How long?</p><div class="pg-mins">${[20, 30, 45, 60].map((m) =>
+            `<button class="pg-min ${m === st.minutes ? "on" : ""}" data-m="${m}"><b>${m}</b><span class="muted small">min</span></button>`).join("")}</div>
+            <p class="muted small">${st.mode === "auto" ? "Your teacher plans the session from your history." : `Focus: ${esc(st.focus)}`} You can end it any time.</p>`;
+        back.style.visibility = st.step ? "visible" : "hidden";
+        next.innerHTML = last ? `${ICONS.play}Start` : "Next";
+        next.disabled = name === "focus" && !st.focus.trim();
+        $(".pg-focus-in", node)?.addEventListener("input", (e) => { st.focus = e.target.value; next.disabled = !st.focus.trim(); $$("[data-idea]", node).forEach((b) => b.classList.toggle("on", b.dataset.idea === st.focus)); });
+        $(".pg-focus-in", node)?.focus();
+      };
+      node.addEventListener("click", (e) => {
+        const mode = e.target.closest("[data-mode]"), idea = e.target.closest("[data-idea]"), m = e.target.closest("[data-m]");
+        if (mode) { st.mode = mode.dataset.mode; st.step = 1; return paint(); }
+        if (idea) { st.focus = idea.dataset.idea; return paint(); }
+        if (m) { st.minutes = +m.dataset.m; store.set(ownKey("pg.minutes"), st.minutes); return paint(); }
+      });
+      back.onclick = () => { st.step = Math.max(0, st.step - 1); paint(); };
+      next.onclick = async () => {
+        if (st.step < steps().length - 1) { st.step++; return paint(); }
+        next.disabled = true;
+        try {
+          const sess = await de("pg/new", { focus: st.mode === "auto" ? "" : st.focus.trim(), minutes: st.minutes });
+          close(sess.id);
+        } catch (err) { toast(err.message); next.disabled = false; }
+      };
+      paint();
+    },
+  });
+  if (sid) go(`#/de/playground/${sid}`);
+}
+
+/* ---------- a session's canvas ---------- */
+async function canvas(view, sid) {
+  let sess = await de(`pg/session/${sid}`);
+  const { openAssistant, tell, assistantBusy } = await import("/js/assistant.js");
+  // The stage shows one card: the one you're on. The others wait behind it, on the rail at the left: a line per card,
+  // the one on stage in the accent colour; hover for what it is, click to bring it forward.
+  view.innerHTML = `<div class="page pg-page">
+    <nav class="pg-rail" aria-label="The cards of this session"></nav><div class="pg-tip" hidden></div>
+    <div class="pg-scroll fade-top"><div class="page-inner pg-canvas">
+      <a class="back top" href="#/de/playground">${ICONS.arrowLeft}Playground</a>
+      <div class="page-head"><div>
+        <h1 class="pg-title" contenteditable="plaintext-only" spellcheck="false"></h1><p class="sub pg-sub-line"></p></div>
+        <div class="pg-head-actions"><button class="btn small ghost" id="pg-end"></button>
+          <button class="icon-btn" id="pg-del" title="Delete this session">${ICONS.trash}</button></div></div>
+      <div class="pg-stage"></div>
+      <div class="pg-tail"></div>
+    </div></div>
+    <button class="pg-new-pill" hidden></button></div>`;
+  const stage = $(".pg-stage", view), tail = $(".pg-tail", view), rail = $(".pg-rail", view), tip = $(".pg-tip", view);
+  const scroller = $(".pg-scroll", view), pill = $(".pg-new-pill", view);
+  const shown = new Map(); // n → {slot, state, handle}: every card has a slot on the stage; only one is visible
+  let dead = false, viewing = null, kickTimer = null;
+
+  // The session's clock: active time only. It counts while this canvas is open in a visible window and the session is
+  // open (leaving the page, hiding the window or ending the session stops it); the server keeps the total (sess.active)
+  // and the page sends what it counted since (unsent) every 15 seconds, and before telling the teacher the time.
+  let unsent = 0, lastBeat = Date.now(), sinceSend = 0;
+  const counting = () => !dead && sess.status === "open" && document.visibilityState === "visible";
+  const usedSecs = () => (sess.active || 0) + unsent;
+  const sendTime = async () => {
+    const secs = unsent;
+    unsent = 0; sinceSend = 0;
+    if (secs < 0.5) return;
+    try { sess.active = (await de(`pg/session/${sid}/tick`, { secs })).active; }
+    catch { unsent += secs; } // offline for a moment: sent with the next one
+  };
+  const beat = setInterval(() => {
+    const now = Date.now(), d = Math.min((now - lastBeat) / 1000, 5); // (a sleeping laptop doesn't count)
+    lastBeat = now;
+    if (!counting()) return;
+    const before = Math.floor(usedSecs() / 60);
+    unsent += d; sinceSend += d;
+    if (Math.floor(usedSecs() / 60) !== before) paintHead();
+    if (sinceSend >= 15) sendTime();
+  }, 1000);
+  // Hiding the window, closing or reloading the tab: a request that outlives the page carries the last seconds (the
+  // window is hidden first when a tab closes, so an ordinary request could be cut off).
+  const onHide = () => {
+    if (unsent < 0.5) return;
+    const secs = unsent;
+    unsent = 0; sinceSend = 0;
+    sess.active = (sess.active || 0) + secs;
+    fetch(`/api/de/pg/session/${sid}/tick`, { method: "POST", keepalive: true, headers: { ...apiHeaders, "Content-Type": "application/json" }, body: JSON.stringify({ secs }) }).catch(() => {});
+  };
+  const onVisible = () => { lastBeat = Date.now(); if (document.visibilityState === "hidden") onHide(); };
+  document.addEventListener("visibilitychange", onVisible);
+  window.addEventListener("pagehide", onHide);
+  // The Learner Mind changes as the session goes (the background maintainer, a kept memory): the teacher's notes are
+  // from the session's start, so the next message tells it to read the memory again.
+  let mindSeen = null, mindChanged = false;
+  const mindHead = () => de("mind/head").then((h) => {
+    if (mindSeen != null && h.index_rev !== mindSeen) mindChanged = true;
+    mindSeen ??= h.index_rev;
+  }).catch(() => {});
+  mindHead();
+  const memoryNote = () => {
+    if (!mindChanged) return "";
+    mindChanged = false;
+    de("mind/head").then((h) => (mindSeen = h.index_rev)).catch(() => {});
+    return "\nWhat the course knows about them changed since you last read it: Read mind/index.md again before the next card.";
+  };
+  /** The line every "[Playground]" message ends with (whole minutes used, as in the header). */
+  const timeLine = () => {
+    const used = Math.floor(usedSecs() / 60), left = sess.minutes - used;
+    return `\nTime: ${used} of ${sess.minutes} min used, ${left > 0 ? `${left} left.` : left === 0 ? "time is up: wrap up now." : `${-left} over: wrap up now.`}`;
+  };
+  // The time line is written when the message goes: one that waits for the teacher's answer to end says the time then.
+  // (Sent synchronously, so the teacher is busy at once and the Start/Next buttons can't be pressed twice.)
+  const tellTeacher = (text) => { sendTime(); tell(() => text + timeLine() + memoryNote(), sess.thread); };
+
+  const paintHead = () => {
+    const t = $(".pg-title", view);
+    if (document.activeElement !== t) t.textContent = sess.title || sess.focus || "New session";
+    const n = sess.cards.filter((c) => c.state === "done" && !META.has(c.spec.type)).length, used = Math.floor(usedSecs() / 60);
+    const time = sess.status === "open" ? `${fmtDuration(used)} of ${fmtDuration(sess.minutes)}` : sess.active != null ? `${fmtDuration(used)} worked` : `about ${fmtDuration(sess.minutes)}`; // (no clock before it had one)
+    $(".pg-sub-line", view).textContent = `${fmtDate(sess.created * 1000)} · ${time} · ${n} card${n === 1 ? "" : "s"} done`;
+    $(".pg-sub-line", view).classList.toggle("over", sess.status === "open" && used >= sess.minutes);
+    $("#pg-end").innerHTML = sess.status === "open" ? `${ICONS.flag}End session` : `${ICONS.play}Continue`;
+    $(".pg-page", view).classList.toggle("is-ended", sess.status === "ended");
+  };
+  $(".pg-title", view).addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
+  $(".pg-title", view).addEventListener("blur", async (e) => {
+    const title = e.target.textContent.trim();
+    if (!title || title === (sess.title || sess.focus || "New session")) return;
+    try { sess.title = (await de(`pg/session/${sid}/rename`, { title })).title; } catch (err) { toast(err.message); paintHead(); }
+  });
+
+  const ctxFor = (card) => ({
+    mode: "session", key: `${sid}.${card.n}${card.rev ? `.${card.rev}` : ""}`, imageUrl, assess: (p) => assessFn({ ...p, sid }), tell: (text) => tell(text, sess.thread),
+    submit: (result) => submit(card, result),
+    onSaveDrill: async () => {
+      const r = await de("pg/drills/save", { sid, n: card.n });
+      card.drill = r.drill.id;
+      toast(r.existing ? "Already in Saved" : "Added to Saved");
+    },
+  });
+
+  const submit = async (card, result) => {
+    if (card.state === "done") return; // (a second click while the first was on its way)
+    await sendTime(); // first: a wrap card ends the session, and an ended session's clock takes no more
+    // (with the version done: a card the teacher replaced meanwhile keeps its number, and the server refuses the mix-up)
+    const { card: done } = await de(`pg/session/${sid}/submit`, { n: card.n, rev: card.rev || 0, result });
+    if (card.state === "done") return;
+    Object.assign(card, done);
+    const i = sess.cards.findIndex((c) => c.n === card.n);
+    if (i >= 0) sess.cards[i] = { ...sess.cards[i], ...done };
+    const s = card.spec;
+    if (s.type === "wrap") sess.status = "ended";
+    paint();
+    if (s.type !== "wrap") {
+      // The summary, and the exact errors (wrong → right), so the next card can aim at the very pattern they missed.
+      const errs = (done.result?.errors || result.errors || []).filter((e) => e.wrong && e.right).slice(0, 6);
+      const what = s.type === "choice" ? `They chose: "${result.choice}". Make that the next card.` : (done.result?.summary || result.summary || "") +
+        (errs.length ? `\nTheir errors:\n${errs.map((e) => `- ${e.wrong} → ${e.right}${e.topic ? ` (${e.topic})` : ""}`).join("\n")}` : "");
+      tellTeacher(`[Playground] Card ${card.n} (${s.type} · ${s.title || ""}) done. ${what}\nAdd the next card.`);
+    }
+  };
+
+  const paintCard = async (card, slot) => {
+    const host = document.createElement("article");
+    slot.replaceChildren(host);
+    const handle = await renderCard(host, card, ctxFor(card));
+    if (dead || slot.firstChild !== host) return handle.destroy(); // left, or painted again meanwhile
+    const cur = shown.get(card.n);
+    if (cur) { cur.handle?.destroy(); cur.handle = handle; }
+  };
+
+  const latest = () => sess.cards[sess.cards.length - 1]?.n ?? null;
+
+  /** Bring card n onto the stage: the one there goes behind (it shrinks back and fades), n comes forward. */
+  const show = (n, { instant = false } = {}) => {
+    const to = shown.get(n);
+    if (!to) return;
+    const from = viewing != null ? shown.get(viewing) : null;
+    const forward = viewing == null || n > viewing;
+    viewing = n;
+    if (from && from !== to) {
+      from.slot.classList.remove("enter-up", "enter-down");
+      from.slot.classList.add(forward ? "behind" : "away");
+      setTimeout(() => { if (viewing !== +from.slot.dataset.n) { from.slot.hidden = true; from.slot.classList.remove("behind", "away"); } }, 280);
+    }
+    to.slot.hidden = false;
+    to.slot.classList.remove("behind", "away", "enter-up", "enter-down");
+    if (!instant && from && from !== to) { void to.slot.offsetWidth; to.slot.classList.add(forward ? "enter-up" : "enter-down"); }
+    scroller.scrollTo({ top: 0, behavior: instant ? "auto" : "smooth" });
+    paintPill();
+    paintRail();
+    paintTail();
+    pageContext.changed();
+  };
+  pill.onclick = () => show(latest());
+  /** A checked card with feedback to read (not a plan, a choice, a lesson or the words). */
+  const hasFeedback = (n) => { const c = sess.cards.find((x) => x.n === n); return !!c && c.state === "done" && !META.has(c.spec.type) && !["lesson", "words"].includes(c.spec.type); };
+  /** The newer card waiting while you read the feedback of the one before it. */
+  const waiting = () => (viewing != null && latest() > viewing && hasFeedback(viewing) && sess.cards.find((c) => c.n === latest())?.state !== "done" ? latest() : null);
+  const paintPill = () => {
+    pill.hidden = viewing === latest() || latest() == null;
+    pill.innerHTML = waiting() ? `Card ${latest()} is ready${ICONS.arrowRight}` : `${ICONS.arrowRight}Back to card ${latest()}`;
+  };
+
+  const paint = () => {
+    paintHead();
+    const ns = new Set(sess.cards.map((c) => c.n));
+    for (const [n, x] of shown) if (!ns.has(n)) { x.handle?.destroy(); x.slot.remove(); shown.delete(n); if (viewing === n) viewing = null; }
+    const wasLatest = viewing == null || !sess.cards.some((c) => c.n > viewing && shown.has(c.n));
+    let added = null;
+    for (const card of sess.cards) {
+      let x = shown.get(card.n);
+      if (x && x.state === card.state && x.rev === (card.rev || 0)) continue;
+      if (!x) {
+        const slot = document.createElement("div");
+        slot.className = "pg-slot";
+        slot.dataset.n = card.n;
+        slot.hidden = true;
+        stage.appendChild(slot);
+        x = { slot, state: card.state, handle: null };
+        shown.set(card.n, x);
+        added = card.n;
+      }
+      x.state = card.state;
+      x.rev = card.rev || 0;
+      paintCard(card, x.slot);
+    }
+    const open = sess.cards.find((c) => c.state !== "done");
+    studyKind(KIND_OF[open?.skill] || "study");
+    // A new card comes forward when you were on the newest one, unless that one was just checked and shows its feedback:
+    // then it waits (the pill and the line under the card offer it) so the corrections can be read. Looking back at an
+    // older card, the pill offers it too.
+    if (viewing == null && latest() != null) show(latest(), { instant: true });
+    else if (added != null && wasLatest && !hasFeedback(viewing)) show(added);
+    else { paintRail(); paintTail(); paintPill(); }
+    pageContext.changed();
+  };
+
+  /* The rail: a line per card, done ones quiet, the open one marked, the one on stage in the accent colour. */
+  const paintRail = () => {
+    rail.innerHTML = sess.cards.map((c) => {
+      const score = c.state === "done" && typeof c.result?.score === "number" ? c.result.score : null;
+      return `<button type="button" class="pg-tick ${c.state} ${META.has(c.spec.type) ? "meta" : ""} ${c.n === viewing ? "on" : ""}" data-n="${c.n}"
+        aria-label="Card ${c.n}: ${esc(TYPES[c.spec.type]?.[0] || c.spec.type)}${c.spec.title ? `, ${esc(c.spec.title)}` : ""}${score != null ? `, ${Math.round(score * 100)}%` : ""}"><i></i></button>`;
+    }).join("");
+    rail.hidden = sess.cards.length < 2;
+  };
+  rail.addEventListener("click", (e) => { const b = e.target.closest(".pg-tick"); if (b) { tip.hidden = true; show(+b.dataset.n); } });
+  rail.addEventListener("mouseover", (e) => {
+    const b = e.target.closest(".pg-tick");
+    if (!b) return;
+    const c = sess.cards.find((x) => x.n === +b.dataset.n);
+    if (!c) return;
+    const [label, ic] = TYPES[c.spec.type] || [c.spec.type, "spark"];
+    const score = c.state === "done" && typeof c.result?.score === "number" ? c.result.score : null;
+    tip.innerHTML = `<div class="pg-tip-kind">${icon(ic)}<span>${c.n} · ${esc(label)}</span><span class="level-badge lv-${esc(c.spec.level)}">${esc(c.spec.level)}</span></div>
+      ${c.spec.title && !META.has(c.spec.type) ? `<div class="pg-tip-title de-text">${esc(c.spec.title)}</div>` : ""}
+      <div class="pg-tip-state">${c.state !== "done" ? `<span class="pg-live-dot"></span>In progress` : score != null ? `${scoreBadge(score)}${esc((c.result?.summary || "").slice(0, 90))}` : `${ICONS.check}Done`}</div>`;
+    const r = b.getBoundingClientRect(), host = $(".pg-page", view).getBoundingClientRect();
+    tip.style.top = `${r.top + r.height / 2 - host.top}px`;
+    tip.style.left = `${r.right - host.left + 4}px`;
+    tip.hidden = false;
+  });
+  rail.addEventListener("mouseleave", () => { tip.hidden = true; });
+
+  const paintTail = () => {
+    const last = sess.cards[sess.cards.length - 1];
+    if (last && viewing !== last.n) { // looking back: the next step waits on the newest card (offered here when it's ready)
+      const w = waiting();
+      tail.innerHTML = w ? `<div class="pg-wait"><span class="muted">Your next card is ready when you are.</span><button class="btn small primary" id="pg-go">Card ${w}${ICONS.arrowRight}</button></div>` : "";
+      $("#pg-go", tail)?.addEventListener("click", () => show(w));
+      return;
+    }
+    if (sess.status === "ended") {
+      tail.innerHTML = `<div class="pg-end-note"><div><b>Session ended.</b> <span class="muted">Your teacher takes what it learnt about you into the next one.</span></div>
+        <a class="btn small" href="#/de/playground">New session</a></div>`;
+      return;
+    }
+    if (last && last.state !== "done") { tail.innerHTML = ""; return; }
+    const busy = assistantBusy();
+    tail.innerHTML = `<div class="pg-wait">${busy ? `<span class="spark spin">${ICONS.spark}</span><span>${last ? "Your teacher is preparing the next card…" : "Your teacher is planning the session…"}</span>`
+      : `<span class="muted">${last ? "Ready for the next card." : "Your teacher is ready."}</span><button class="btn small primary" id="pg-next">${ICONS.spark}${last ? "Next card" : "Start"}</button>`}</div>`;
+    $("#pg-next", tail)?.addEventListener("click", (e) => {
+      e.currentTarget.disabled = true;
+      tellTeacher(last ? "[Playground] Next card, please." : kickoff());
+      setTimeout(paintTail, 150);
+    });
+  };
+
+  const kickoff = () => `[Playground] A new session, about ${sess.minutes} minutes. ` +
+    (sess.focus ? `The learner asked for: "${sess.focus}".` : "No request: plan it from what you know about them.") + " Start with the first card.";
+
+  const refresh = async () => {
+    if (dead) return;
+    let next;
+    try { next = await de(`pg/session/${sid}`); } catch (e) { return dead ? undefined : toast(e.message); }
+    if (dead) return; // left meanwhile: painting now would set the next page's study kind
+    sess = next;
+    paint();
+  };
+  live = { sid, refresh };
+
+  // Photo searches that failed in a row: after two, the teacher is asked for a card without a picture, so a search
+  // that can't succeed (offline, Commons down) doesn't loop.
+  let photoFails = 0;
+  const offServer = onServer((type, data) => {
+    if (type === "de.mind") return dead || data.profile !== profileId() ? undefined : mindHead();
+    if (dead || data.session !== sid) return;
+    if (type === "de.pg") {
+      if (data.state === "failed") {
+        photoFails++;
+        toast("No photo fitted that card: asking your teacher for another");
+        tellTeacher(`[Playground] Card ${data.n} couldn't be shown: ${data.error}. ` + (photoFails >= 2
+          ? "Photos aren't working right now: send a card of another type, without a picture."
+          : "Send a different card (another picture, or another type)."));
+      } else if (data.state === "open") photoFails = 0;
+      refresh();
+    }
+  });
+  // The line under the last card follows the teacher: "preparing…" while it answers, a button once it's quiet.
+  let wasBusy = assistantBusy();
+  const busyWatch = setInterval(() => { const b = assistantBusy(); if (b !== wasBusy) { wasBusy = b; paintTail(); } }, 700);
+
+  $("#pg-end").onclick = async () => {
+    try {
+      if (sess.status === "open") {
+        const open = sess.cards.find((c) => c.state !== "done");
+        if (!(await confirmDialog({ title: "End this session?", body: open ? "The card on the canvas isn't finished. Your teacher will still note what it learnt about you." : "Your teacher notes what it learnt about you for next time.", ok: "End session" }))) return;
+        await sendTime();
+        sess = await de(`pg/session/${sid}/end`, {});
+      } else {
+        unsent = 0;
+        sess = await de(`pg/session/${sid}/reopen`, {});
+        tellTeacher(`[Playground] The learner continues this session: about ${sess.minutes} minutes more, the clock starts again. Add the next card.`);
+      }
+    } catch (e) { return toast(e.message); }
+    paint();
+  };
+  $("#pg-del").onclick = async () => {
+    if (!(await confirmDialog({ title: "Delete this session?", body: "Its cards and conversation go. Cards you saved from it stay.", ok: "Delete", danger: true }))) return;
+    try { await de(`pg/session/${sid}/delete`, {}); } catch (e) { return toast(e.message); }
+    (await import("/js/assistant.js")).dropThread(sess.thread);
+    go("#/de/playground");
+  };
+
+  pageContext.set(() => {
+    const open = sess.cards.find((c) => c.state !== "done");
+    const on = sess.cards.find((c) => c.n === viewing);
+    return {
+      label: `Playground · ${sess.title || sess.focus || "new session"}`, thread: sess.thread,
+      context: {
+        page: "Eszett Playground: the session's canvas, where your cards appear",
+        canvas: sess.cards.map((c) => `${c.n}. ${c.spec.type} · ${c.spec.title || ""} · ${c.state}${c.state === "done" && c.result ? ` — ${c.result.summary || ""}` : ""}`).join("\n") || "(empty: no card yet)",
+        card: open ? `Card ${open.n} (${open.spec.type}) is open: the learner is working on it. Don't give its answers away.` : "",
+        time: sess.status === "open" ? timeLine().trim() : "The session has ended.",
+        looking_at: on && on !== open ? `The learner is looking back at card ${on.n} (${on.spec.type} · ${on.spec.title || ""}).` : "",
+      },
+      suggestions: sess.status === "open" && sess.cards.length ? ["Give me something to listen to next.", "Make it harder.", "Explain the grammar of the last card."] : [],
+    };
+  });
+  paint();
+  openAssistant();
+  if (!sess.cards.length && !store.get(ownKey(`pg.kicked.${sid}`), false)) {
+    store.set(ownKey(`pg.kicked.${sid}`), true);
+    kickTimer = setTimeout(() => { tellTeacher(kickoff()); paintTail(); }, 250);
+  }
+  return {
+    unmount() {
+      sendTime(); // (before dead: what it counted up to leaving)
+      dead = true;
+      clearInterval(beat);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("pagehide", onHide);
+      if (live?.sid === sid) live = null;
+      offServer();
+      clearInterval(busyWatch);
+      clearTimeout(kickTimer);
+      for (const x of shown.values()) x.handle?.destroy();
+    },
+  };
+}

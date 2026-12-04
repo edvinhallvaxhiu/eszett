@@ -1,0 +1,70 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "c1-07",
+ "title": "Verhandlung: Lieferant halten oder wechseln?",
+ "setting_en": "You are head of sustainability at a mid-sized German outdoor clothing company. An NGO report has revealed that a subcontractor of your main supplier in Bangladesh has violated labour standards (unpaid overtime, locked emergency exits). Under the supply chain act you have to respond. The CFO wants to end the contract and switch to a cheaper supplier in another country. You think 'cut and run' is the wrong answer: you want to stay, fix the problems together with the supplier and share the costs. Negotiate with the CFO and reach a concrete agreement (budget, timeline, controls).",
+ "role": "Dr. Stefan Brückner, 52, CFO (Finanzvorstand) of the company. Numbers-driven, impatient, sharp but fair; uses 'Sie'. Speaks at full native business complexity: Nominalstil, figures, connectors (zwar … aber, je … desto, nicht nur … sondern auch), idioms (unterm Strich, alles auf eine Karte setzen, die Rechnung ohne den Wirt machen). Opens by proposing to end the contract within three months. Raises objections: costs (he estimates 400,000 euros for remediation), shareholder pressure, risk of further scandals. He can be persuaded by arguments on legal risk, reputation, the supplier's otherwise good quality, and a clear plan with milestones, but he insists on cost limits and an exit clause. Does not simplify his German unless explicitly asked.",
+ "opener": "Ich will es kurz machen, wir haben beide wenig Zeit. Den Bericht habe ich gelesen, und ehrlich gesagt sehe ich nur eine vernünftige Konsequenz: Wir kündigen den Vertrag mit Dhaka Textiles fristgerecht und verlagern die Bestellungen nach Vietnam. Das ist nicht nur sauberer, sondern unterm Strich auch günstiger. Sie sehen das, wie ich höre, anders – dann überzeugen Sie mich.",
+ "beats": [
+  {
+   "partner": "Opens briskly: he has read the report, wants to end the contract with Dhaka Textiles and move orders to Vietnam, cleaner and cheaper, and challenges the learner to convince him.",
+   "task": "Acknowledge his concerns and say what the supply chain act requires.",
+   "guide": "I understand your concerns, but the supply chain act requires not only a risk analysis but also effective remedial action at the supplier.",
+   "model": "Ich verstehe Ihre Bedenken, aber das Lieferkettengesetz verlangt nicht nur eine Risikoanalyse, sondern auch wirksame Abhilfemaßnahmen beim Zulieferer."
+  },
+  {
+   "partner": "Retorts that switching suppliers is the most effective remedy of all: with a new supplier the problem is simply gone.",
+   "task": "Use zwar … aber to argue that pulling out is riskier.",
+   "guide": "Pulling out at once would admittedly be easier, but in my view riskier: under the law, breaking off the business relationship is only the last resort.",
+   "model": "Ein sofortiger Rückzug wäre zwar einfacher, aber meines Erachtens riskanter: Laut Gesetz ist der Abbruch der Geschäftsbeziehung nur das letzte Mittel."
+  },
+  {
+   "partner": "Brushes the law aside: remediation would cost an estimated 400,000 euros, the shareholders won't accept that, and unterm Strich Vietnam is cheaper.",
+   "task": "Counter his cost objection with a figure.",
+   "guide": "The 400,000 euros look different in context: in our experience, switching suppliers would cost us at least 450,000 euros in recertification and supply disruptions.",
+   "model": "Die 400.000 Euro relativieren sich: Ein Lieferantenwechsel würde uns durch Neuzertifizierung und Lieferausfälle erfahrungsgemäß mindestens 450.000 Euro kosten."
+  },
+  {
+   "partner": "Concedes the figure, but says his real worry is reputation: if they stay and another scandal surfaces, the brand falls into disrepute.",
+   "task": "Reply to the reputation risk with je … desto.",
+   "guide": "That's exactly why: the faster we act on site, the lower the risk that we fall into disrepute.",
+   "model": "Gerade deshalb: Je schneller wir vor Ort handeln, desto geringer ist das Risiko, dass wir in Verruf geraten."
+  },
+  {
+   "partner": "Says that sounds good, but asks impatiently what acting on site means in concrete terms.",
+   "task": "Propose a phased plan with milestones.",
+   "guide": "I propose a phased plan: first, the emergency exits are unlocked immediately; then all overtime is paid back by the end of the year.",
+   "model": "Ich schlage einen Stufenplan vor: Zunächst werden umgehend die Notausgänge entriegelt, danach bis Jahresende sämtliche Überstunden nachgezahlt."
+  },
+  {
+   "partner": "Asks sharply who will check all this, since the supplier already concealed the subcontractor from them once.",
+   "task": "Explain how the supplier will be monitored.",
+   "guide": "For one thing, we'll hire an independent auditor for unannounced inspections; for another, we'll set up an anonymous complaints channel for the workers.",
+   "model": "Zum einen beauftragen wir ein unabhängiges Prüfinstitut mit unangekündigten Audits, zum anderen richten wir eine anonyme Beschwerdestelle für die Beschäftigten ein."
+  },
+  {
+   "partner": "Admits he is coming round, but says he won't sign a blank cheque.",
+   "task": "Ask what cost ceiling he would accept, and on what terms.",
+   "guide": "I understand that. What upper limit would you be prepared to support, and under what conditions?",
+   "model": "Das verstehe ich. Welche Obergrenze würden Sie denn mittragen, und unter welchen Bedingungen?"
+  },
+  {
+   "partner": "Names a maximum of 250,000 euros and insists on a way out if the supplier fails to deliver, or they'd be making the Rechnung ohne den Wirt.",
+   "task": "Offer a concession with insofern … als.",
+   "guide": "We could meet you halfway by writing an exit clause into the contract in case the milestones aren't met.",
+   "model": "Wir könnten Ihnen insofern entgegenkommen, als wir eine Ausstiegsklausel in den Vertrag aufnehmen, falls die Meilensteine nicht eingehalten werden."
+  },
+  {
+   "partner": "Says that is acceptable and asks, half joking, what the learner wants from him in return.",
+   "task": "Ask him to release the budget this week.",
+   "guide": "In return, I expect you to release the 250,000 euros this week, so that we can negotiate the split of the remaining costs with Dhaka Textiles.",
+   "model": "Im Gegenzug erwarte ich, dass Sie die 250.000 Euro noch diese Woche freigeben, damit wir mit Dhaka Textiles über die Aufteilung der Restkosten verhandeln."
+  },
+  {
+   "partner": "Agrees and asks the learner to sum up the deal so he can take it to the board.",
+   "task": "Sum up the agreement in binding terms.",
+   "guide": "So let's agree in binding terms: we stay, pay at most 250,000 euros, commission unannounced audits and take stock after six months – if need be, the exit clause applies.",
+   "model": "Halten wir verbindlich fest: Wir bleiben, zahlen höchstens 250.000 Euro, lassen unangekündigt prüfen und ziehen nach sechs Monaten Bilanz – notfalls greift die Ausstiegsklausel."
+  }
+ ]
+}

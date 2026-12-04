@@ -1,0 +1,77 @@
+Eszett
+Copyright (c) 2026 Edvin Hallvaxhiu
+
+Everything in this repository, the code and the course content in
+language/content/ alike, is under the MIT licence (LICENSE), except the
+third-party parts below.
+
+This project includes or uses the third-party parts below. Each keeps its own
+licence; nothing here changes those terms.
+
+===============================================================================
+Bundled in this repository
+===============================================================================
+
+CodeMirror 5.65.16
+  Path:      static/vendor/codemirror_5.65.16_*.min.js,
+             static/vendor/codemirror_5.65.16_codemirror.min.css
+             (core, runmode addon, javascript/python/shell/sql modes)
+  Copyright: (C) 2017 by Marijn Haverbeke and others
+  Licence:   MIT
+  Source:    https://github.com/codemirror/codemirror5/tree/5.65.16
+  Text:      static/vendor/LICENSES/CodeMirror-LICENSE.txt
+             (https://raw.githubusercontent.com/codemirror/codemirror5/5.65.16/LICENSE)
+
+marked 12.0.2
+  Path:      static/vendor/marked_12.0.2_marked.min.js
+  Copyright: (c) 2018+, MarkedJS; (c) 2011-2018, Christopher Jeffrey
+  Licence:   MIT (marked's licence file also carries the BSD-style licence of
+             the original Markdown, (c) 2004 John Gruber)
+  Source:    https://github.com/markedjs/marked/tree/v12.0.2
+  Text:      static/vendor/LICENSES/marked-LICENSE.md
+             (https://raw.githubusercontent.com/markedjs/marked/v12.0.2/LICENSE.md)
+
+DOMPurify 3.1.6
+  Path:      static/vendor/dompurify_3.1.6_purify.min.js
+  Copyright: 2024 Dr.-Ing. Mario Heiderich, Cure53 and other contributors
+  Licence:   Apache-2.0 OR MPL-2.0 (your choice)
+  Source:    https://github.com/cure53/DOMPurify/tree/3.1.6
+  Text:      static/vendor/LICENSES/DOMPurify-LICENSE.txt
+             (https://raw.githubusercontent.com/cure53/DOMPurify/3.1.6/LICENSE)
+
+Wiktionary sample (test fixture)
+  Path:      language/tools/fixtures/dictionary.jsonl
+  Copyright: Wiktionary contributors
+  Licence:   CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+  Source:    Wiktionary (https://en.wiktionary.org/), as extracted by kaikki.org
+             (https://kaikki.org/), a small sample of the German entries.
+  Note:      The full dictionary that language/tools/setup_dictionary.sh
+             downloads at setup comes from the same source under the same
+             licence; it is not stored in this repository.
+
+===============================================================================
+Used at run time or to make the content (not stored in this repository)
+===============================================================================
+
+Wikimedia Commons photos
+  The Speak page's picture mode and the Playground's picture cards search
+  Wikimedia Commons (https://commons.wikimedia.org/) and download photos at
+  run time. Each photo stays under its own licence
+  (usually a Creative Commons licence or public domain), and the app shows its
+  author and licence with the photo. No photos are bundled.
+
+Microsoft Azure neural voices
+  The app can read German aloud with Microsoft Azure AI Speech neural
+  text-to-speech voices, with the user's own Azure Speech key. Use of the
+  service and of its output is subject to Microsoft's terms:
+  https://www.microsoft.com/licensing/terms/productoffering/MicrosoftAzure
+
+===============================================================================
+Trademarks and affiliation
+===============================================================================
+
+Eszett is an independent project. It is not affiliated with, endorsed
+by or sponsored by Anthropic, Microsoft, the Goethe-Institut, telc or Coffee
+Break Languages. Exam formats are described in the app's own words and the
+practice tests are original. Names of these organisations and their products
+are used only to identify them and remain their owners' trademarks.

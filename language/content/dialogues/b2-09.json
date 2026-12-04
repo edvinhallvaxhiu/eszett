@@ -1,0 +1,64 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b2-09",
+ "title": "Podiumsdiskussion: Wahlpflicht für alle?",
+ "setting_en": "A panel discussion at an adult education centre (Volkshochschule) on the question: should Germany introduce compulsory voting, as in Belgium or Australia? You argue for it; Dr. Berger argues against it. At the end, try to agree on at least one measure that would raise turnout.",
+ "role": "Dr. Thomas Berger, 58, a political scientist and experienced debater. Uses formal 'Sie'. Polite but sharp: he argues against compulsory voting, challenges weak arguments, asks for examples and occasionally interrupts. Speaks fluent, natural B2-C1 German at normal speed, with Konjunktiv II past (man hätte … sollen) and formal connectors, but rephrases when asked.",
+ "opener": "Guten Abend und herzlich willkommen. Bei der letzten Bundestagswahl ist fast jeder Fünfte nicht wählen gegangen. Ich halte eine Wahlpflicht trotzdem für den falschen Weg – Demokratie lebt von Freiwilligkeit. Wie sehen Sie das?",
+ "beats": [
+  {
+   "partner": "Welcomes the audience, notes that almost one in five didn't vote at the last federal election, says compulsory voting is still the wrong way, and asks for the learner's view.",
+   "task": "State your position clearly with 'Ich vertrete die Auffassung'.",
+   "guide": "Good evening. I take the view that compulsory voting would strengthen our democracy.",
+   "model": "Guten Abend. Ich vertrete die Auffassung, dass eine Wahlpflicht unsere Demokratie stärken würde."
+  },
+  {
+   "partner": "Asks sharply why: forcing people to the polls doesn't make them better citizens.",
+   "task": "Give your first argument, with a reason.",
+   "guide": "One important argument for it is that every group would then be represented in parliament, including poorer people, who vote less often today.",
+   "model": "Ein wichtiges Argument dafür ist, dass dann alle Bevölkerungsgruppen im Parlament vertreten wären, auch Ärmere, die heute seltener wählen."
+  },
+  {
+   "partner": "Doubts that compulsion achieves anything except higher numbers on paper, and asks for a real example where it works.",
+   "task": "Counter him with a second argument, using Australia as an example.",
+   "guide": "I have to disagree with you there: look at Australia. Turnout there is over 90 percent, and parties have to address all voters.",
+   "model": "Da muss ich Ihnen widersprechen: Schauen Sie nach Australien. Dort liegt die Wahlbeteiligung bei über 90 Prozent, und die Parteien müssen alle Wähler ansprechen."
+  },
+  {
+   "partner": "Argues that freedom also includes the freedom not to vote, and that compulsion would violate it.",
+   "task": "Agree partly with 'Da haben Sie teilweise recht, aber …'.",
+   "guide": "You're partly right, but leaving it voluntary clearly isn't enough. And anyone who doesn't want to vote for any party can still spoil their ballot.",
+   "model": "Da haben Sie teilweise recht, aber Freiwilligkeit allein reicht offensichtlich nicht aus. Und wer keine Partei wählen will, kann ja ungültig wählen."
+  },
+  {
+   "partner": "Says the real problem is disillusionment with politics: people stay at home because they feel no party represents them.",
+   "task": "Criticise how politicians reacted, with hätte … sollen.",
+   "guide": "That's exactly why politicians should have reacted to falling turnout much earlier, instead of just complaining about disillusionment.",
+   "model": "Genau deshalb hätte die Politik viel früher auf die sinkende Wahlbeteiligung reagieren sollen, statt nur über Politikverdrossenheit zu klagen."
+  },
+  {
+   "partner": "Concedes that much went wrong ('Man hätte vieles besser machen können') and asks what concretely should have been done.",
+   "task": "Say what could have been done, with hätte … können.",
+   "guide": "They could, for example, have lowered the voting age to 16 for federal elections or made postal voting simpler.",
+   "model": "Man hätte zum Beispiel das Wahlalter bei Bundestagswahlen auf 16 senken oder die Briefwahl vereinfachen können."
+  },
+  {
+   "partner": "Pounces: these are sensible ideas, which is exactly his point, since they work without any compulsion.",
+   "task": "Ask Dr. Berger what he would do to raise turnout.",
+   "guide": "Then let me ask you in return: what would you do specifically to raise turnout?",
+   "model": "Dann lassen Sie mich zurückfragen: Was würden Sie konkret tun, um die Wahlbeteiligung zu erhöhen?"
+  },
+  {
+   "partner": "Says he would make voting easier and give citizens more say locally, then asks if they can agree on at least one measure.",
+   "task": "Propose one measure to agree on, with 'Wie wäre es, wenn …'.",
+   "guide": "How about agreeing that political education in schools needs to be strengthened?",
+   "model": "Wie wäre es, wenn wir uns darauf einigen, dass politische Bildung an Schulen gestärkt werden muss?"
+  },
+  {
+   "partner": "Accepts that as a good compromise, though he still rejects compulsory voting, and asks the learner to sum up for the audience.",
+   "task": "Summarise the result with 'Zusammenfassend lässt sich sagen'.",
+   "guide": "To sum up: we don't agree on compulsory voting, but we both want more political education.",
+   "model": "Zusammenfassend lässt sich sagen: Bei der Wahlpflicht sind wir uns zwar nicht einig, aber wir wollen beide mehr politische Bildung."
+  }
+ ]
+}

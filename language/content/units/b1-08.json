@@ -1,0 +1,1273 @@
+{
+ "id": "b1-08",
+ "level": "B1",
+ "title": "Umwelt und Nachhaltigkeit",
+ "title_en": "Environment and sustainability",
+ "can_do": [
+  "Talk about climate change, energy, mobility and sustainable shopping",
+  "Describe causes and consequences using the genitive (die Folgen des Klimawandels)",
+  "Give reasons, contrasts and alternatives with wegen, trotz, statt, während, innerhalb and außerhalb",
+  "Discuss and agree on practical steps to live more sustainably",
+  "Write a forum post giving your opinion on an environmental question"
+ ],
+ "words": [
+  {
+   "de": "der Naturschutz",
+   "en": "nature conservation",
+   "pos": "noun",
+   "ex": "Der Naturschutz ist für viele junge Menschen wichtig.",
+   "ex_en": "Nature conservation matters to many young people.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Treibhauseffekt",
+   "en": "greenhouse effect",
+   "pos": "noun",
+   "ex": "CO₂ verstärkt den Treibhauseffekt.",
+   "ex_en": "CO₂ strengthens the greenhouse effect.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Klimaschutz",
+   "en": "climate protection",
+   "pos": "noun",
+   "ex": "Jeder kann etwas für den Klimaschutz tun.",
+   "ex_en": "Everyone can do something for climate protection.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Nachhaltigkeit",
+   "en": "sustainability",
+   "pos": "noun",
+   "ex": "Nachhaltigkeit spielt beim Einkaufen eine immer größere Rolle.",
+   "ex_en": "Sustainability plays an ever bigger role in shopping.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Energie",
+   "en": "energy",
+   "pos": "noun",
+   "ex": "Wir sollten im Alltag weniger Energie verbrauchen.",
+   "ex_en": "We should use less energy in everyday life.",
+   "plural": "die Energien"
+  },
+  {
+   "de": "der Strom",
+   "en": "electricity",
+   "pos": "noun",
+   "ex": "Der Strom ist dieses Jahr wieder teurer geworden.",
+   "ex_en": "Electricity has got more expensive again this year.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Ökostrom",
+   "en": "green electricity",
+   "pos": "noun",
+   "ex": "Seit Januar beziehen wir Ökostrom.",
+   "ex_en": "Since January we've been getting green electricity.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Kraftwerk",
+   "en": "power station",
+   "pos": "noun",
+   "ex": "Das alte Kohlekraftwerk wird bald abgeschaltet.",
+   "ex_en": "The old coal power station will soon be shut down.",
+   "plural": "die Kraftwerke"
+  },
+  {
+   "de": "die Solaranlage",
+   "en": "solar power system, solar panels",
+   "pos": "noun",
+   "ex": "Auf dem Dach unseres Hauses gibt es eine Solaranlage.",
+   "ex_en": "There are solar panels on the roof of our house.",
+   "plural": "die Solaranlagen"
+  },
+  {
+   "de": "das Windrad",
+   "en": "wind turbine",
+   "pos": "noun",
+   "ex": "Im Norden Deutschlands sieht man viele Windräder.",
+   "ex_en": "In the north of Germany you see lots of wind turbines.",
+   "plural": "die Windräder"
+  },
+  {
+   "de": "der Verbrauch",
+   "en": "consumption",
+   "pos": "noun",
+   "ex": "Der Verbrauch an Wasser ist im Sommer besonders hoch.",
+   "ex_en": "Water consumption is especially high in summer.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Müll",
+   "en": "rubbish, waste",
+   "pos": "noun",
+   "ex": "Wir produzieren viel zu viel Müll.",
+   "ex_en": "We produce far too much rubbish.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Mülltrennung",
+   "en": "sorting rubbish (for recycling)",
+   "pos": "noun",
+   "ex": "In Deutschland ist Mülltrennung ganz normal.",
+   "ex_en": "In Germany, sorting your rubbish is completely normal.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Verpackung",
+   "en": "packaging",
+   "pos": "noun",
+   "ex": "Viele Verpackungen sind aus Plastik.",
+   "ex_en": "A lot of packaging is made of plastic.",
+   "plural": "die Verpackungen"
+  },
+  {
+   "de": "das Plastik",
+   "en": "plastic",
+   "pos": "noun",
+   "ex": "Ich versuche, weniger Plastik zu kaufen.",
+   "ex_en": "I try to buy less plastic.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Mehrwegflasche",
+   "en": "returnable (refillable) bottle",
+   "pos": "noun",
+   "ex": "Für eine Mehrwegflasche bekommt man Pfand zurück.",
+   "ex_en": "You get a deposit back for a returnable bottle.",
+   "plural": "die Mehrwegflaschen"
+  },
+  {
+   "de": "der Verkehr",
+   "en": "traffic",
+   "pos": "noun",
+   "ex": "Der Verkehr in der Innenstadt ist morgens sehr dicht.",
+   "ex_en": "The traffic in the city centre is very heavy in the mornings.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Verkehrsmittel",
+   "en": "means of transport",
+   "pos": "noun",
+   "ex": "Ich benutze lieber öffentliche Verkehrsmittel.",
+   "ex_en": "I prefer to use public transport.",
+   "plural": "die Verkehrsmittel"
+  },
+  {
+   "de": "das Elektroauto",
+   "en": "electric car",
+   "pos": "noun",
+   "ex": "Trotz des hohen Preises kaufen immer mehr Leute ein Elektroauto.",
+   "ex_en": "Despite the high price, more and more people are buying an electric car.",
+   "plural": "die Elektroautos"
+  },
+  {
+   "de": "die Folge",
+   "en": "consequence",
+   "pos": "noun",
+   "ex": "Die Folgen der Dürre sind für die Bauern schlimm.",
+   "ex_en": "The consequences of the drought are terrible for the farmers.",
+   "plural": "die Folgen"
+  },
+  {
+   "de": "die Ursache",
+   "en": "cause",
+   "pos": "noun",
+   "ex": "Was ist die Ursache des Problems?",
+   "ex_en": "What is the cause of the problem?",
+   "plural": "die Ursachen"
+  },
+  {
+   "de": "die Hitze",
+   "en": "heat",
+   "pos": "noun",
+   "ex": "Wegen der Hitze konnte ich nicht schlafen.",
+   "ex_en": "I couldn't sleep because of the heat.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Dürre",
+   "en": "drought",
+   "pos": "noun",
+   "ex": "Nach der langen Dürre waren die Felder ganz trocken.",
+   "ex_en": "After the long drought the fields were completely dry.",
+   "plural": "die Dürren"
+  },
+  {
+   "de": "das Hochwasser",
+   "en": "flood",
+   "pos": "noun",
+   "ex": "Das Hochwasser hat viele Häuser zerstört.",
+   "ex_en": "The flood destroyed many houses.",
+   "plural": "die Hochwasser"
+  },
+  {
+   "de": "die Ressource",
+   "en": "resource",
+   "pos": "noun",
+   "ex": "Wasser ist eine wertvolle Ressource.",
+   "ex_en": "Water is a valuable resource.",
+   "plural": "die Ressourcen"
+  },
+  {
+   "de": "der Rohstoff",
+   "en": "raw material",
+   "pos": "noun",
+   "ex": "Für Handys braucht man seltene Rohstoffe.",
+   "ex_en": "You need rare raw materials to make mobile phones.",
+   "plural": "die Rohstoffe"
+  },
+  {
+   "de": "der Fußabdruck",
+   "en": "footprint",
+   "pos": "noun",
+   "ex": "Wer weniger Fleisch isst, verkleinert seinen ökologischen Fußabdruck.",
+   "ex_en": "Anyone who eats less meat reduces their ecological footprint.",
+   "plural": "die Fußabdrücke"
+  },
+  {
+   "de": "die Maßnahme",
+   "en": "measure, step",
+   "pos": "noun",
+   "ex": "Die Stadt plant neue Maßnahmen gegen den Verkehr.",
+   "ex_en": "The city is planning new measures against the traffic.",
+   "plural": "die Maßnahmen"
+  },
+  {
+   "de": "die Regierung",
+   "en": "government",
+   "pos": "noun",
+   "ex": "Die Regierung will den Ausbau der Windenergie fördern.",
+   "ex_en": "The government wants to promote the expansion of wind energy.",
+   "plural": "die Regierungen"
+  },
+  {
+   "de": "der Verpackungsmüll",
+   "en": "packaging waste",
+   "pos": "noun",
+   "ex": "Beim Einkaufen im Supermarkt entsteht viel Verpackungsmüll.",
+   "ex_en": "Shopping at the supermarket creates a lot of packaging waste.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Solarenergie",
+   "en": "solar energy",
+   "pos": "noun",
+   "ex": "Immer mehr Häuser nutzen Solarenergie.",
+   "ex_en": "More and more houses use solar energy.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Zukunft",
+   "en": "future",
+   "pos": "noun",
+   "ex": "Die Zukunft unserer Kinder liegt uns am Herzen.",
+   "ex_en": "Our children's future really matters to us.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Wochenmarkt",
+   "en": "weekly (farmers') market",
+   "pos": "noun",
+   "ex": "Samstags kaufe ich Gemüse auf dem Wochenmarkt.",
+   "ex_en": "On Saturdays I buy vegetables at the weekly market.",
+   "plural": "die Wochenmärkte"
+  },
+  {
+   "de": "schützen (vor + Dat.)",
+   "en": "to protect (from)",
+   "pos": "verb",
+   "ex": "Bäume schützen die Stadt vor Hitze.",
+   "ex_en": "Trees protect the city from heat.",
+   "forms": "schützt, schützte, hat geschützt"
+  },
+  {
+   "de": "verbrauchen",
+   "en": "to consume, to use (up)",
+   "pos": "verb",
+   "ex": "Ein alter Kühlschrank verbraucht viel Strom.",
+   "ex_en": "An old fridge uses a lot of electricity.",
+   "forms": "verbraucht, verbrauchte, hat verbraucht"
+  },
+  {
+   "de": "vermeiden",
+   "en": "to avoid",
+   "pos": "verb",
+   "ex": "Wir versuchen, unnötige Verpackungen zu vermeiden.",
+   "ex_en": "We try to avoid unnecessary packaging.",
+   "forms": "vermeidet, vermied, hat vermieden"
+  },
+  {
+   "de": "verzichten auf + Akk.",
+   "en": "to do without, to give up",
+   "pos": "verb",
+   "ex": "Ich verzichte seit einem Jahr auf Flugreisen.",
+   "ex_en": "I've been doing without flights for a year.",
+   "forms": "verzichtet, verzichtete, hat verzichtet"
+  },
+  {
+   "de": "die Lebensmittelverschwendung",
+   "en": "food waste",
+   "pos": "noun",
+   "ex": "Lebensmittelverschwendung ist eines der Probleme unserer Gesellschaft.",
+   "ex_en": "Food waste is one of the problems of our society.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "reduzieren",
+   "en": "to reduce",
+   "pos": "verb",
+   "ex": "Die Firma will ihren Energieverbrauch um 30 Prozent reduzieren.",
+   "ex_en": "The company wants to reduce its energy consumption by 30 per cent.",
+   "forms": "reduziert, reduzierte, hat reduziert"
+  },
+  {
+   "de": "verschwenden",
+   "en": "to waste",
+   "pos": "verb",
+   "ex": "Wer bei offenem Fenster heizt, verschwendet Energie.",
+   "ex_en": "If you heat with the window open, you waste energy.",
+   "forms": "verschwendet, verschwendete, hat verschwendet"
+  },
+  {
+   "de": "steigen",
+   "en": "to rise, to go up",
+   "pos": "verb",
+   "ex": "Die Temperaturen steigen jedes Jahr weiter.",
+   "ex_en": "Temperatures keep rising every year.",
+   "forms": "steigt, stieg, ist gestiegen"
+  },
+  {
+   "de": "sinken",
+   "en": "to fall, to go down",
+   "pos": "verb",
+   "ex": "Unser Stromverbrauch ist deutlich gesunken.",
+   "ex_en": "Our electricity consumption has fallen considerably.",
+   "forms": "sinkt, sank, ist gesunken"
+  },
+  {
+   "de": "recyceln",
+   "en": "to recycle",
+   "pos": "verb",
+   "ex": "Altglas kann man sehr gut recyceln.",
+   "ex_en": "Old glass can be recycled very well.",
+   "forms": "recycelt, recycelte, hat recycelt"
+  },
+  {
+   "de": "umsteigen auf + Akk.",
+   "en": "to switch to (a means of transport, a product); separable",
+   "pos": "verb",
+   "ex": "Viele sind wegen der hohen Benzinpreise auf das Fahrrad umgestiegen.",
+   "ex_en": "Many people have switched to the bike because of high petrol prices.",
+   "forms": "steigt um, stieg um, ist umgestiegen"
+  },
+  {
+   "de": "beitragen zu + Dat.",
+   "en": "to contribute to; separable",
+   "pos": "verb",
+   "ex": "Jeder kann etwas zum Klimaschutz beitragen.",
+   "ex_en": "Everyone can contribute something to climate protection.",
+   "forms": "trägt bei, trug bei, hat beigetragen"
+  },
+  {
+   "de": "sich engagieren für + Akk.",
+   "en": "to be actively involved in, to campaign for",
+   "pos": "verb",
+   "ex": "Meine Schwester engagiert sich für den Naturschutz.",
+   "ex_en": "My sister is actively involved in nature conservation.",
+   "forms": "engagiert sich, engagierte sich, hat sich engagiert"
+  },
+  {
+   "de": "die Fahrgemeinschaft",
+   "en": "car pool",
+   "pos": "noun",
+   "ex": "Wegen der hohen Benzinpreise bilden wir eine Fahrgemeinschaft.",
+   "ex_en": "Because of high petrol prices we're forming a car pool.",
+   "plural": "die Fahrgemeinschaften"
+  },
+  {
+   "de": "ausschalten",
+   "en": "to switch off; separable",
+   "pos": "verb",
+   "ex": "Schalte bitte das Licht aus, wenn du gehst.",
+   "ex_en": "Please switch off the light when you leave.",
+   "forms": "schaltet aus, schaltete aus, hat ausgeschaltet"
+  },
+  {
+   "de": "erzeugen",
+   "en": "to produce, to generate",
+   "pos": "verb",
+   "ex": "Die Solaranlage erzeugt Strom für das ganze Haus.",
+   "ex_en": "The solar panels generate electricity for the whole house.",
+   "forms": "erzeugt, erzeugte, hat erzeugt"
+  },
+  {
+   "de": "nachhaltig",
+   "en": "sustainable",
+   "pos": "adj",
+   "ex": "Ich möchte nachhaltiger leben.",
+   "ex_en": "I'd like to live more sustainably."
+  },
+  {
+   "de": "umweltfreundlich",
+   "en": "environmentally friendly",
+   "pos": "adj",
+   "ex": "Der Zug ist umweltfreundlicher als das Flugzeug.",
+   "ex_en": "The train is more environmentally friendly than the plane."
+  },
+  {
+   "de": "klimaneutral",
+   "en": "climate-neutral",
+   "pos": "adj",
+   "ex": "Die Stadt will bis 2035 klimaneutral sein.",
+   "ex_en": "The city wants to be climate-neutral by 2035."
+  },
+  {
+   "de": "erneuerbar",
+   "en": "renewable",
+   "pos": "adj",
+   "ex": "Erneuerbare Energien wie Wind und Sonne werden immer wichtiger.",
+   "ex_en": "Renewable energies like wind and solar are becoming more and more important."
+  },
+  {
+   "de": "regional",
+   "en": "regional, local",
+   "pos": "adj",
+   "ex": "Regionales Obst hat kurze Transportwege.",
+   "ex_en": "Regional fruit has short transport routes."
+  },
+  {
+   "de": "saisonal",
+   "en": "seasonal",
+   "pos": "adj",
+   "ex": "Im Winter kaufe ich saisonales Gemüse wie Kohl und Lauch.",
+   "ex_en": "In winter I buy seasonal vegetables like cabbage and leeks."
+  },
+  {
+   "de": "schädlich für + Akk.",
+   "en": "harmful to",
+   "pos": "adj",
+   "ex": "Plastik im Meer ist schädlich für Fische und Vögel.",
+   "ex_en": "Plastic in the sea is harmful to fish and birds."
+  },
+  {
+   "de": "weltweit",
+   "en": "worldwide",
+   "pos": "adv",
+   "ex": "Weltweit steigen die Temperaturen.",
+   "ex_en": "Temperatures are rising worldwide."
+  },
+  {
+   "de": "wegen + Gen.",
+   "en": "because of",
+   "pos": "prep",
+   "ex": "Wegen des Sturms fiel der Zug aus.",
+   "ex_en": "The train was cancelled because of the storm."
+  },
+  {
+   "de": "trotz + Gen.",
+   "en": "despite, in spite of",
+   "pos": "prep",
+   "ex": "Trotz des Regens sind wir mit dem Rad gefahren.",
+   "ex_en": "Despite the rain we went by bike."
+  },
+  {
+   "de": "statt / anstatt + Gen.",
+   "en": "instead of",
+   "pos": "prep",
+   "ex": "Statt eines Autos hat sie ein Lastenrad gekauft.",
+   "ex_en": "Instead of a car she bought a cargo bike."
+  },
+  {
+   "de": "innerhalb + Gen.",
+   "en": "within (time or place)",
+   "pos": "prep",
+   "ex": "Das Paket kommt innerhalb einer Woche.",
+   "ex_en": "The parcel will arrive within a week."
+  },
+  {
+   "de": "außerhalb + Gen.",
+   "en": "outside (of)",
+   "pos": "prep",
+   "ex": "Wir wohnen außerhalb der Stadt.",
+   "ex_en": "We live outside the town."
+  },
+  {
+   "de": "der Regenwald",
+   "en": "rainforest",
+   "pos": "noun",
+   "ex": "Die Zerstörung des Regenwalds schadet dem Klima.",
+   "ex_en": "The destruction of the rainforest harms the climate.",
+   "plural": "die Regenwälder"
+  },
+  {
+   "de": "eine Rolle spielen",
+   "en": "to play a role, to matter",
+   "pos": "phrase",
+   "ex": "Der Preis spielt für viele Kunden eine große Rolle.",
+   "ex_en": "Price matters a lot to many customers."
+  },
+  {
+   "de": "einen Beitrag leisten (zu + Dat.)",
+   "en": "to make a contribution (to)",
+   "pos": "phrase",
+   "ex": "Mit dem Fahrrad leistest du einen kleinen Beitrag zum Klimaschutz.",
+   "ex_en": "By cycling you make a small contribution to climate protection."
+  },
+  {
+   "de": "die Abgase (Pl.)",
+   "en": "exhaust fumes, emissions",
+   "pos": "noun",
+   "ex": "Die Abgase der Autos verschmutzen die Luft.",
+   "ex_en": "Exhaust fumes from cars pollute the air.",
+   "plural": "–"
+  },
+  {
+   "de": "die Atomkraft",
+   "en": "nuclear power",
+   "pos": "noun",
+   "ex": "Deutschland ist 2023 aus der Atomkraft ausgestiegen.",
+   "ex_en": "Germany phased out nuclear power in 2023.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "in Kauf nehmen",
+   "en": "to accept (a disadvantage), to put up with",
+   "pos": "phrase",
+   "ex": "Für die Umwelt nehme ich eine längere Fahrt gern in Kauf.",
+   "ex_en": "For the sake of the environment I'm happy to put up with a longer journey."
+  },
+  {
+   "de": "Maßnahmen ergreifen",
+   "en": "to take measures",
+   "pos": "phrase",
+   "ex": "Die Stadt muss schnell Maßnahmen gegen die Hitze ergreifen.",
+   "ex_en": "The city must quickly take measures against the heat."
+  },
+  {
+   "de": "so gut es geht",
+   "en": "as far as possible, as best you can",
+   "pos": "phrase",
+   "ex": "Wir vermeiden Plastik, so gut es geht.",
+   "ex_en": "We avoid plastic as best we can."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "genitiv",
+   "title": "Der Genitiv",
+   "explain": "The **Genitiv** is the fourth German case. It shows that something belongs to or is part of something else, the job English does with *'s* or *of*: *das Auto **meines Vaters*** (my father's car), *die Folgen **des Klimawandels*** (the consequences of climate change). In relaxed speech Germans often say **von + Dativ** instead (*das Auto von meinem Vater*), but in writing, in the news and in exams the genitive is normal, and the prepositions in the next section need it.\n\n| | maskulin | neutral | feminin | Plural |\n|---|---|---|---|---|\n| bestimmter Artikel | **des** Verkehr**s** | **des** Haus**es** | **der** Stadt | **der** Kinder |\n| unbestimmter Artikel | **eines** Tag**es** | **eines** Auto**s** | **einer** Woche | (von + Dativ) |\n| Possessivartikel | **meines** Vater**s** | **unseres** Dach**s** | **ihrer** Mutter | **unserer** Kinder |\n| mit Adjektiv | des neu**en** Plan**s** | des groß**en** Haus**es** | der neu**en** Regel | der neu**en** Ideen |\n\n**The rules**\n\n1. **Masculine and neuter:** the article ends in **-es** (*des, eines, meines, keines*) and the **noun** gets **-s** or **-es**. Use **-es** after nouns ending in -s, -ß, -x, -z, -sch, however long they are (*des Hauses, des Flusses, des Platzes, des Erlebnisses*); use **-s** after other longer nouns (*des Verkehrs, des Problems, des Wassers*). With other short nouns both are fine: *des Tags / des Tages*.\n2. **Feminine and plural:** the article is **der** (*einer, meiner, unserer*), and the noun does not change.\n3. **Adjectives** after an article always end in **-en** in the genitive. Without an article (plural) they end in **-er**: *die Summe viel**er** klein**er** Schritte*.\n4. **Names** just add **-s**, with no apostrophe, and stand *before* the noun: ***Annas** Fahrrad, **Deutschlands** Wälder*. Names ending in -s, -x or -z take only an apostrophe: *Hans' Idee*.\n5. The question word is **wessen?** (whose?): *Wessen Fahrrad ist das?*\n\n**Examples**\n\n- Der Verbrauch **des** Kühlschrank**s** ist zu hoch. — *The fridge's consumption is too high.*\n- Auf dem Dach **unseres** Haus**es** gibt es eine Solaranlage. — *There are solar panels on the roof of our house.*\n- Die Folgen **der** Dürre sind schlimm. — *The consequences of the drought are bad.*\n- Die Meinung **der** jungen Leute ist wichtig. — *The opinion of young people is important.*\n\n**Step by step:** find the \"owner\" noun → check its gender and number → choose **des** (m/n) or **der** (f/Pl.) → for m/n add **-s/-es** to the noun → give any adjective **-en**. The genitive phrase usually comes **after** the noun it describes: *die Zukunft **unserer Kinder***.\n\n**Pitfalls for English speakers**\n\n- Forgetting the noun ending: ~~des Verkehr~~ → *des Verkehr**s***. And feminine nouns never take it: ~~der Stadts~~ → *der Stadt*.\n- Copying English word order: *our children's future* is *die Zukunft unserer Kinder*, not ~~unserer Kinder Zukunft~~ (only names go first).\n- The apostrophe: ~~Anna's Rad~~ → ***Annas** Rad*.\n\nA small group of masculine nouns (*der Mensch, der Kollege*) works differently; they come in the next unit.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Das ist das Fahrrad ___ Lehrerin.",
+     "answers": [
+      "der"
+     ],
+     "en": "That is the teacher's bike."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Folgen ___ Klimawandels sind überall sichtbar.",
+     "answers": [
+      "des"
+     ],
+     "en": "The consequences of climate change are visible everywhere."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Zukunft ___ Kinder ist uns wichtig.",
+     "answers": [
+      "der"
+     ],
+     "en": "The children's future is important to us."
+    },
+    {
+     "type": "gap",
+     "prompt": "Auf dem Dach des Haus___ ist eine Solaranlage.",
+     "answers": [
+      "es"
+     ],
+     "en": "There are solar panels on the roof of the house.",
+     "hint": "a one-syllable noun ending in -s"
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Preis des neu___ Fahrrads war hoch.",
+     "answers": [
+      "en"
+     ],
+     "en": "The price of the new bike was high."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das ist der Garten ___ Freundin.",
+     "options": [
+      "meiner",
+      "meine",
+      "meines"
+     ],
+     "answer": 0,
+     "explain": "*die Freundin* is feminine: genitive **meiner**, and the noun stays the same."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Lage ___ Bahnhofs ist ideal.",
+     "options": [
+      "dem",
+      "des",
+      "der"
+     ],
+     "answer": 1,
+     "explain": "*der Bahnhof* is masculine: genitive **des**, and the noun gets **-s**."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ Fahrrad ist das? — Das ist Pauls Fahrrad.",
+     "options": [
+      "Wem",
+      "Wer",
+      "Wessen"
+     ],
+     "answer": 2,
+     "explain": "**Wessen** asks *whose*; *wem* is the dative (to whom)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Das ist Anna's Laptop.",
+      "Das ist Annas Laptop.",
+      "Das ist der Laptop Anna."
+     ],
+     "answer": 1,
+     "explain": "German adds a plain **-s** to names, without an apostrophe."
+    },
+    {
+     "type": "transform",
+     "prompt": "Use the genitive instead of von: Das ist das Auto von meinem Bruder.",
+     "answers": [
+      "Das ist das Auto meines Bruders."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use the genitive instead of von: Die Farbe von der Tasche gefällt mir.",
+     "answers": [
+      "Die Farbe der Tasche gefällt mir."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Use the genitive instead of von: Die Ideen von den Schülern sind gut.",
+     "answers": [
+      "Die Ideen der Schüler sind gut."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "dramatisch",
+      ".",
+      "sind",
+      "Die",
+      "Klimawandels",
+      "Folgen",
+      "des"
+     ],
+     "answers": [
+      "Die Folgen des Klimawandels sind dramatisch."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The end of the film was sad.",
+     "answers": [
+      "Das Ende des Films war traurig.",
+      "Das Ende des Filmes war traurig."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The energy consumption of the city is rising.",
+     "answers": [
+      "Der Energieverbrauch der Stadt steigt.",
+      "Der Energieverbrauch der Stadt nimmt zu.",
+      "Der Energieverbrauch der Stadt steigt an."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Landschaft ___ Küste ist wunderschön.",
+     "answers": [
+      "der"
+     ],
+     "en": "The landscape of the coast is beautiful."
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with the genitive: die Gastfreundschaft von den Einheimischen",
+     "answers": [
+      "die Gastfreundschaft der Einheimischen"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Die Folgen des Klimawandel sind schon heute sichtbar.",
+     "answers": [
+      "Die Folgen des Klimawandels sind schon heute sichtbar.",
+      "Schon heute sind die Folgen des Klimawandels sichtbar."
+     ],
+     "explain": "Masculine and neuter nouns add **-s** or **-es** in the genitive singular: *des Klimawandel**s***."
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Schutz ___ Umwelt geht uns alle an. Die Folgen ___ Klimawandels sieht man heute überall. Auch das Verhalten ___ Menschen muss sich ändern: Der Verbrauch ___ Energie ist in vielen Haushalten zu hoch, und die Hälfte ___ Mülls könnte recycelt werden.",
+     "answers": [
+      "der | des | der | der | des"
+     ],
+     "en": "Protecting the environment concerns us all. You can see the consequences of climate change everywhere today. People's behaviour must change too: energy consumption is too high in many households, and half of the rubbish could be recycled."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences about an environmental problem in your town.",
+     "criteria": "Must use at least two genitive noun phrases (with der/des/eines/einer/meiner …, -s on masculine and neuter nouns), not von + dative.",
+     "model": "Die Luft im Zentrum unserer Stadt ist sehr schlecht. Das größte Problem ist die Zahl der Autos. Die Einwohner des Viertels wünschen sich deshalb mehr Radwege."
+    }
+   ]
+  },
+  {
+   "id": "genitiv-praepositionen",
+   "title": "Präpositionen mit Genitiv",
+   "explain": "Six common prepositions take the **genitive**. They are typical of written German, news and formal speech.\n\n| Präposition | meaning | example |\n|---|---|---|\n| **wegen** | because of | **Wegen des Staus** kam ich zu spät. |\n| **trotz** | despite | **Trotz des Regens** fahre ich Rad. |\n| **während** | during | **Während der Fahrt** lese ich. |\n| **statt / anstatt** | instead of | **Statt eines Autos** kaufen wir ein Lastenrad. |\n| **innerhalb** | within, inside | **Innerhalb eines Jahres** ist der Verbrauch gesunken. |\n| **außerhalb** | outside (of) | Sie wohnt **außerhalb der Stadt**. |\n\nAfter them come the genitive forms: *des/eines … -s* (m/n), *der/einer* (f/Pl.), adjectives in **-en**: *wegen **des** stark**en** Regen**s***.\n\n**Examples**\n\n- **Wegen der hohen Preise** kaufen viele Leute weniger Fleisch. — *Because of the high prices many people buy less meat.*\n- Bitte antworten Sie **innerhalb einer Woche**. — *Please reply within a week.*\n\n**Preposition or conjunction?** Several of these have a twin that introduces a clause:\n\n| + noun (genitive) | + clause (verb at the end) |\n|---|---|\n| **wegen** des Regens | **weil** es regnet |\n| **während** des Essens | **während** wir essen |\n| **statt** eines Autos | **statt** ein Auto **zu** kaufen |\n\nA *weil*-clause turned into *wegen* + noun is shorter and more formal.\n\n**Useful details**\n\n- Before a number or a plural without article, use **innerhalb von / außerhalb von + Dativ**: *innerhalb **von** zwei Wochen*, *außerhalb **von** Berlin*.\n- In everyday speech you will hear *wegen* and *trotz* with the dative (*wegen dem Wetter*). Understand it, but write the genitive.\n\n**Pitfalls for English speakers**\n\n- Using the accusative or dative out of habit: ~~trotz den Regen~~ → *trotz **des** Regen**s***.\n- Forgetting the noun's **-s**: ~~wegen des Stau~~ → *wegen des Stau**s***.\n\n**Other place and time prepositions you still need** (not with the genitive):\n\n| preposition | case | meaning | example |\n|---|---|---|---|\n| **gegenüber** | Dat. | opposite | Der Laden liegt **gegenüber dem** Bahnhof. |\n| **entlang** | Akk., after the noun | along | Wir fahren **den Fluss entlang**. |\n| **um … herum** | Akk. | (all) around | Der Weg führt **um den See herum**. |\n| **außer** | Dat. | except | **Außer mir** fahren alle mit dem Rad. |\n| **ab** | usually no article | from … on | **Ab Montag** ist die Straße gesperrt. |\n| **gegen** | Akk. | at about (time) | Ich komme **gegen acht Uhr**. |\n| **über** | Akk. | more than (time) | Ich habe **über eine Stunde** gewartet. |\n| **zwischen** | Dat. | between (time) | **Zwischen Weihnachten und Neujahr** ist das Büro geschlossen. |\n\n**Direction words: hin- and her-.** *hin* points **away** from the speaker, *her* points **towards** the speaker. *Komm **herein**!* (the speaker is inside) / *Geh **hinein**!* (the speaker is outside). In everyday speech you nearly always hear the short forms:\n\n| full forms | short form | example |\n|---|---|---|\n| hinein / herein | **rein** | Komm **rein**! |\n| hinaus / heraus | **raus** | Ich gehe kurz **raus**. |\n| hinauf / herauf | **rauf** | Wir gehen zu Fuß **rauf**. |\n| hinunter / herunter | **runter** | Das Glas ist **runtergefallen**. |\n| hinüber / herüber | **rüber** | Komm doch **rüber**! |\n\n*weg, vorbei, zurück, weiter, zusammen* and *mit* work the same way: *weggehen, vorbeikommen, zurückfahren, weitergehen, zusammenarbeiten, mitmachen*. As separable prefixes they go to the end of the clause: *Ich **komme** heute Abend **vorbei**.*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "___ des Regens fahre ich heute mit dem Fahrrad.",
+     "answers": [
+      "Trotz"
+     ],
+     "en": "Despite the rain I'm cycling today."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ des Streiks fahren heute keine Busse.",
+     "answers": [
+      "Wegen"
+     ],
+     "en": "Because of the strike there are no buses today."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ der Ferien ist die Stadt sehr ruhig.",
+     "answers": [
+      "Während"
+     ],
+     "en": "During the holidays the town is very quiet."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir nehmen den Zug ___ des Flugzeugs.",
+     "answers": [
+      "statt",
+      "anstatt"
+     ],
+     "en": "We're taking the train instead of the plane."
+    },
+    {
+     "type": "gap",
+     "prompt": "Unser Haus liegt ___ der Stadt, mitten im Grünen.",
+     "answers": [
+      "außerhalb"
+     ],
+     "en": "Our house is outside the town, out in the countryside."
+    },
+    {
+     "type": "gap",
+     "prompt": "Trotz ___ schlecht___ Wetters sind wir gewandert.",
+     "answers": [
+      "des | en"
+     ],
+     "en": "Despite the bad weather we went hiking."
+    },
+    {
+     "type": "choice",
+     "prompt": "Trotz ___ Hitze arbeiten die Bauern auf dem Feld.",
+     "options": [
+      "die",
+      "der",
+      "dem"
+     ],
+     "answer": 1,
+     "explain": "*die Hitze* is feminine; after *trotz* it takes the genitive **der**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wegen ___ kamen wir zu spät.",
+     "options": [
+      "des Staus",
+      "den Stau",
+      "des Stau"
+     ],
+     "answer": 0,
+     "explain": "Genitive masculine: **des** + noun with **-s**: *des Staus*. (*wegen dem Stau* is colloquial.)"
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Handwerker kommen innerhalb ___ zwei Tagen.",
+     "options": [
+      "der",
+      "von",
+      "des"
+     ],
+     "answer": 1,
+     "explain": "Before a number with no article, use **innerhalb von** + dative."
+    },
+    {
+     "type": "choice",
+     "prompt": "___ ich krank war, habe ich viel gelesen.",
+     "options": [
+      "Wegen",
+      "Trotz",
+      "Während"
+     ],
+     "answer": 2,
+     "explain": "A clause with the verb at the end needs a conjunction: **während** works as both preposition and conjunction; *wegen* and *trotz* can't introduce a clause."
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with wegen: Weil es stark regnet, findet das Fest im Saal statt.",
+     "answers": [
+      "Wegen des starken Regens findet das Fest im Saal statt.",
+      "Das Fest findet wegen des starken Regens im Saal statt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with trotz: Das Wetter ist schlecht. Trotzdem fahren wir mit dem Rad.",
+     "answers": [
+      "Trotz des schlechten Wetters fahren wir mit dem Rad.",
+      "Wir fahren trotz des schlechten Wetters mit dem Rad."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with während: Wir waren im Urlaub. Da haben wir viel gelesen.",
+     "answers": [
+      "Während des Urlaubs haben wir viel gelesen.",
+      "Wir haben während des Urlaubs viel gelesen."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "nimmt",
+      "Autos",
+      ".",
+      "eines",
+      "Straßenbahn",
+      "Statt",
+      "sie",
+      "die"
+     ],
+     "answers": [
+      "Statt eines Autos nimmt sie die Straßenbahn.",
+      "Sie nimmt statt eines Autos die Straßenbahn."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Because of the heat we stayed at home.",
+     "answers": [
+      "Wegen der Hitze sind wir zu Hause geblieben.",
+      "Wegen der Hitze blieben wir zu Hause.",
+      "Wir sind wegen der Hitze zu Hause geblieben.",
+      "Wir blieben wegen der Hitze zu Hause.",
+      "Wegen der Hitze sind wir zuhause geblieben.",
+      "Wegen der Hitze blieben wir zuhause."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Despite the high prices, many people buy organic products.",
+     "answers": [
+      "Trotz der hohen Preise kaufen viele Menschen Bioprodukte.",
+      "Trotz der hohen Preise kaufen viele Leute Bioprodukte.",
+      "Trotz der hohen Preise kaufen viele Menschen Bio-Produkte.",
+      "Trotz der hohen Preise kaufen viele Leute Bio-Produkte.",
+      "Viele Menschen kaufen trotz der hohen Preise Bioprodukte.",
+      "Viele Leute kaufen trotz der hohen Preise Bioprodukte."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Bioladen liegt gegenüber ___ Bahnhof.",
+     "answers": [
+      "dem",
+      "vom"
+     ],
+     "en": "The organic shop is opposite the station."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir fahren mit dem Rad den Fluss ___.",
+     "answers": [
+      "entlang"
+     ],
+     "en": "We're cycling along the river."
+    },
+    {
+     "type": "choice",
+     "prompt": "\"Everyone except me came by bike.\"",
+     "options": [
+      "Alle außer mir sind mit dem Rad gekommen.",
+      "Alle außer mich sind mit dem Rad gekommen.",
+      "Alle außer ich sind mit dem Rad gekommen."
+     ],
+     "answer": 0,
+     "explain": "*außer* takes the dative: *außer mir*."
+    },
+    {
+     "type": "translate",
+     "prompt": "I waited for more than an hour.",
+     "answers": [
+      "Ich habe über eine Stunde gewartet.",
+      "Ich habe mehr als eine Stunde gewartet.",
+      "Ich wartete über eine Stunde.",
+      "Ich wartete mehr als eine Stunde.",
+      "Ich habe länger als eine Stunde gewartet.",
+      "Ich wartete länger als eine Stunde."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "You are inside the house and somebody knocks at the door. You call out:",
+     "options": [
+      "Kommen Sie herein!",
+      "Kommen Sie hinein!",
+      "Gehen Sie herein!"
+     ],
+     "answer": 0,
+     "explain": "The movement is **towards** you, the speaker, so it's *her-*: *herein*. And in everyday speech: *Komm rein!*"
+    },
+    {
+     "type": "transform",
+     "prompt": "Sagen Sie es in der Alltagssprache: Er geht aus dem Zimmer hinaus.",
+     "answers": [
+      "Er geht aus dem Zimmer raus."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ des fehlenden Visums durfte er nicht einreisen.",
+     "answers": [
+      "Wegen"
+     ],
+     "en": "Because of the missing visa he wasn't allowed to enter the country."
+    },
+    {
+     "type": "gap",
+     "prompt": "Während ___ Aufenthalts haben wir viel gelernt.",
+     "answers": [
+      "des"
+     ],
+     "en": "During the stay we learned a lot."
+    },
+    {
+     "type": "transform",
+     "prompt": "Rewrite with innerhalb: Sie können in einer Woche stornieren.",
+     "answers": [
+      "Sie können innerhalb einer Woche stornieren."
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Statt ___ Jugendherberge haben wir ein Hotel gebucht.",
+     "options": [
+      "einer",
+      "eine",
+      "einen"
+     ],
+     "answer": 0,
+     "explain": "*statt* + genitive; feminine: *einer*."
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Trotz des schlechten Wetter fahre ich mit dem Rad.",
+     "answers": [
+      "Trotz des schlechten Wetters fahre ich mit dem Rad.",
+      "Ich fahre trotz des schlechten Wetters mit dem Rad."
+     ],
+     "explain": "*trotz* takes the genitive, and the neuter noun needs its **-s**: *des schlechten Wetter**s***."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ der großen Hitze gibt es in unserer Region zu wenig Wasser. ___ aller Warnungen waschen manche Leute noch ihr Auto. ___ des Sommers darf man den Garten nur abends gießen. Das gilt nicht nur im Dorf, sondern auch ___ des Dorfes. ___ neuer Straßen pflanzt die Gemeinde jetzt mehr Bäume.",
+     "answers": [
+      "Wegen | Trotz | Während | außerhalb | Statt",
+      "Wegen | Trotz | Während | außerhalb | Anstatt",
+      "Aufgrund | Trotz | Während | außerhalb | Statt",
+      "Aufgrund | Trotz | Während | außerhalb | Anstatt",
+      "Wegen | Trotz | Während | außerhalb | Anstelle",
+      "Aufgrund | Trotz | Während | außerhalb | Anstelle"
+     ],
+     "en": "Because of the great heat there is too little water in our region. Despite all the warnings, some people still wash their cars. During the summer you may only water the garden in the evening. This applies not only in the village but also outside it. Instead of new roads, the municipality is now planting more trees."
+    },
+    {
+     "type": "free",
+     "prompt": "Write 2-3 sentences about how you try to live more sustainably.",
+     "criteria": "Must use at least two of wegen, trotz, während, statt, innerhalb, außerhalb, each with a genitive phrase, and the verb in position 2 if the phrase comes first.",
+     "model": "Wegen der hohen Benzinpreise fahre ich jetzt mehr mit dem Rad. Trotz des schlechten Wetters lasse ich das Auto zu Hause. Statt eines neuen Handys habe ich mir ein gebrauchtes gekauft."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Unser Jahr der kleinen Schritte",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Vor einem Jahr haben meine Frau und ich beschlossen, nachhaltiger zu leben.",
+    "en": "A year ago my wife and I decided to live more sustainably."
+   },
+   {
+    "de": "Der Grund war ein Dokumentarfilm über die Folgen des Klimawandels, den wir an einem Sonntagabend gesehen hatten.",
+    "en": "The reason was a documentary about the consequences of climate change that we had watched one Sunday evening."
+   },
+   {
+    "de": "Die Bilder der trockenen Felder und der überfluteten Dörfer haben uns lange nicht losgelassen.",
+    "en": "The pictures of the dry fields and the flooded villages stayed with us for a long time."
+   },
+   {
+    "de": "Wir wollten aber nicht nur darüber reden, sondern auch etwas ändern.",
+    "en": "But we didn't just want to talk about it; we wanted to change something too."
+   },
+   {
+    "de": "Zuerst haben wir den Stromverbrauch unserer Wohnung genau überprüft.",
+    "en": "First we checked our flat's electricity consumption carefully."
+   },
+   {
+    "de": "Seitdem schalten wir Geräte ganz aus, statt sie im Stand-by-Modus zu lassen, und wir haben zu einem Ökostrom-Anbieter gewechselt.",
+    "en": "Since then we switch devices off completely instead of leaving them on standby, and we've changed to a green electricity supplier."
+   },
+   {
+    "de": "Innerhalb eines Jahres ist unsere Stromrechnung um fast zwanzig Prozent gesunken.",
+    "en": "Within a year our electricity bill has fallen by almost twenty per cent."
+   },
+   {
+    "de": "Die größte Veränderung betraf aber unsere Mobilität.",
+    "en": "But the biggest change concerned how we get around."
+   },
+   {
+    "de": "Wegen der ständigen Staus auf dem Weg zur Arbeit bin ich schon im Frühling auf das Fahrrad umgestiegen.",
+    "en": "Because of the constant traffic jams on the way to work, I switched to the bike back in spring."
+   },
+   {
+    "de": "Trotz des vielen Regens im Herbst habe ich das Auto nur selten vermisst.",
+    "en": "Despite all the rain in autumn, I only rarely missed the car."
+   },
+   {
+    "de": "Meine Frau arbeitet außerhalb der Stadt und fährt jetzt mit dem Zug.",
+    "en": "My wife works outside the city and now takes the train."
+   },
+   {
+    "de": "Das dauert zwar länger, ist aber viel entspannter: Während der Fahrt liest sie oder beantwortet E-Mails. Nur wenn die Züge überfüllt sind, ärgert sie sich.",
+    "en": "It does take longer, but it's much more relaxing: during the journey she reads or answers e-mails. She only gets annoyed when the trains are overcrowded."
+   },
+   {
+    "de": "Am Ende des Jahres haben wir unser Auto schließlich verkauft.",
+    "en": "At the end of the year we finally sold our car."
+   },
+   {
+    "de": "Auch beim Einkaufen achten wir heute mehr auf die Umwelt.",
+    "en": "We also pay more attention to the environment when we shop now."
+   },
+   {
+    "de": "Wir kaufen regionales und saisonales Gemüse auf dem Wochenmarkt und vermeiden Verpackungen, so gut es geht.",
+    "en": "We buy regional, seasonal vegetables at the weekly market and avoid packaging as best we can."
+   },
+   {
+    "de": "Ganz ohne Plastik zu leben, ist allerdings schwierig, denn viele Produkte gibt es nur in Plastik verpackt.",
+    "en": "Living completely without plastic is difficult, though, because many products only come wrapped in plastic."
+   },
+   {
+    "de": "Ehrlich gesagt haben wir auch nicht auf alles verzichtet.",
+    "en": "To be honest, we haven't given up everything either."
+   },
+   {
+    "de": "Wegen unserer Familie in Spanien fliegen wir einmal im Jahr, und darauf wollen wir auch in Zukunft nicht verzichten. Dann übernachten wir in einer kleinen Unterkunft an der Küste, statt eine Rundreise zu machen.",
+    "en": "Because of our family in Spain we fly once a year, and we don't want to give that up in future either. We then stay overnight in small accommodation on the coast rather than doing a tour."
+   },
+   {
+    "de": "Was haben wir in diesem Jahr gelernt? Nachhaltigkeit bedeutet nicht, perfekt zu sein.",
+    "en": "What have we learned this year? Sustainability doesn't mean being perfect."
+   },
+   {
+    "de": "Jeder kleine Schritt leistet einen Beitrag, und die Summe vieler kleiner Schritte kann eine Menge verändern.",
+    "en": "Every small step makes a contribution, and the sum of many small steps can change a lot."
+   },
+   {
+    "de": "Und ganz nebenbei sparen wir Geld und leben gesünder.",
+    "en": "And on top of that we save money and live more healthily."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum wollte das Paar nachhaltiger leben?",
+    "options": [
+     "Wegen eines Films über den Klimawandel",
+     "Wegen der hohen Stromrechnung",
+     "Wegen eines Hochwassers in ihrem Dorf"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Innerhalb eines Jahres ist die Stromrechnung um fast ___ Prozent gesunken.",
+    "answers": [
+     "zwanzig",
+     "20"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie kommt die Frau jetzt zur Arbeit?",
+    "options": [
+     "mit dem Fahrrad",
+     "mit dem Zug",
+     "mit dem Auto"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Warum ist der Autor auf das Fahrrad umgestiegen?",
+    "options": [
+     "Wegen des Regens",
+     "Wegen der Staus auf dem Weg zur Arbeit",
+     "Wegen der Kosten des Autos"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Worauf möchte das Paar auch in Zukunft nicht verzichten?",
+    "options": [
+     "auf das Auto",
+     "auf Verpackungen",
+     "auf den Flug zu ihrer Familie in Spanien"
+    ],
+    "answer": 2
+   },
+   {
+    "type": "choice",
+    "prompt": "Was ist die wichtigste Erkenntnis des Textes?",
+    "options": [
+     "Man muss perfekt sein, um nachhaltig zu leben.",
+     "Auch viele kleine Schritte können viel verändern.",
+     "Ohne Plastik zu leben ist ganz einfach."
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Unsere WG wird grüner",
+  "setting_en": "You share a flat (WG) with Mia. The last electricity bill was high, and she wants to make the flat more sustainable. Discuss ideas together and agree on a plan of at least three concrete steps.",
+  "role": "Mia, 24, your flatmate, a student. Friendly and enthusiastic but practical; she likes some ideas and objects to others (e.g. she doesn't want to give up her long hot showers, and she thinks a cargo bike is too expensive). Speaks natural, everyday B1 German in medium-length sentences, uses weil/dass clauses and occasionally wegen/trotz, and asks the learner for reasons.",
+  "goals": [
+   "Suggest a first measure (Wie wäre es, wenn wir …?)",
+   "Give a reason with wegen (Wegen der hohen Kosten …)",
+   "Suggest an alternative with statt (Statt … könnten wir …)",
+   "Make a point with trotz (Trotz … finde ich, dass …)",
+   "Answer one of Mia's objections with a reason",
+   "Propose a compromise",
+   "Summarise the plan: who does what, from when"
+  ],
+  "opener": "Du, hast du die Stromrechnung gesehen? Die ist echt hoch! Ich finde, wir sollten in unserer WG etwas ändern. Was meinst du, wo könnten wir anfangen?",
+  "useful": [
+   "Wie wäre es, wenn wir …?",
+   "Ich schlage vor, dass wir …",
+   "Statt … könnten wir doch …",
+   "Wegen der hohen Kosten …",
+   "Das finde ich eine gute Idee, aber …",
+   "Da bin ich nicht so sicher, weil …",
+   "Trotz … finde ich, dass …",
+   "Also gut, dann machen wir es so: …"
+  ],
+  "lines": [
+   {
+    "de": "Wie wäre es, wenn wir öfter das Licht ausschalten?",
+    "en": "How about we switch the lights off more often?",
+    "frame": "Wie wäre es, wenn wir …?"
+   },
+   {
+    "de": "Ich schlage vor, dass wir zu Ökostrom wechseln.",
+    "en": "I suggest we switch to green electricity."
+   },
+   {
+    "de": "Statt der Plastikflaschen könnten wir doch Mehrwegflaschen kaufen.",
+    "en": "Instead of plastic bottles, we could buy returnable ones.",
+    "frame": "Statt … könnten wir doch …"
+   },
+   {
+    "de": "Wegen der hohen Kosten sollten wir weniger heizen.",
+    "en": "Because of the high costs we should heat less.",
+    "frame": "Wegen der hohen Kosten …"
+   },
+   {
+    "de": "Das finde ich eine gute Idee, aber im Winter ist das schwierig.",
+    "en": "I think that's a good idea, but it's difficult in winter."
+   },
+   {
+    "de": "Da bin ich nicht so sicher, weil wir dadurch kaum Strom sparen.",
+    "en": "I'm not so sure about that, because it hardly saves us any electricity."
+   },
+   {
+    "de": "Trotz des höheren Preises finde ich, dass wir regional einkaufen sollten.",
+    "en": "Despite the higher price, I think we should shop locally.",
+    "frame": "Trotz … finde ich, dass …"
+   },
+   {
+    "de": "Also gut, dann machen wir es so.",
+    "en": "All right then, let's do it that way."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "In an online forum of an environmental magazine, readers are discussing: \"Should cars be banned from city centres?\" Write your opinion (about 80-100 words).",
+  "task_de": "In einem Forum einer Umweltzeitschrift diskutieren Leserinnen und Leser: „Sollte man Autos in den Innenstädten verbieten?“ Schreiben Sie Ihre Meinung (ca. 80-100 Wörter).",
+  "points": [
+   "Ihre Meinung zum Thema",
+   "Gründe für Ihre Meinung (z. B. wegen …, trotz …)",
+   "Eigene Erfahrungen mit Verkehr in Ihrer Stadt",
+   "Ein Vorschlag: Was sollte die Stadt statt eines Verbots oder zusätzlich tun?"
+  ],
+  "min_words": 80
+ },
+ "real": [
+  {
+   "title": "Fast-Tech und das Problem mit dem Müll",
+   "source": "DW Top-Thema",
+   "kind": "audio + text",
+   "url": "https://learngerman.dw.com/de/fast-tech-und-das-problem-mit-dem-müll/l-79711839",
+   "minutes": 15,
+   "task": "Listen while reading, then do the exercises. Highlight every Genitiv (des Elektroschrotts ...) and say whether you shop sustainably for electronics."
+  },
+  {
+   "title": "Mensch und Umwelt",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/mensch-und-umwelt/l-38507260",
+   "minutes": 20,
+   "task": "Watch the video and note how people talk about environmental problems and make suggestions. Do the exercises, then write 3 suggestions for your own town, using statt, trotz and wegen."
+  }
+ ]
+}

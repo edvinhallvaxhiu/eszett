@@ -1,0 +1,1151 @@
+{
+ "id": "a1-12",
+ "level": "A1",
+ "title": "Was ist passiert?",
+ "title_en": "What happened?",
+ "can_do": [
+  "Say what you did at the weekend or on holiday",
+  "Talk about a party or celebration in the past",
+  "Say where you were and what you had (war, hatte)",
+  "Ask others about their weekend and react to their news",
+  "Congratulate someone on a birthday or celebration",
+  "Write a short exam-style message (about 30 words: greeting, three points, closing) and fill in a simple form"
+ ],
+ "words": [
+  {
+   "de": "gestern",
+   "en": "yesterday",
+   "pos": "adv",
+   "ex": "Gestern war ich im Kino.",
+   "ex_en": "Yesterday I was at the cinema."
+  },
+  {
+   "de": "vorgestern",
+   "en": "the day before yesterday",
+   "pos": "adv",
+   "ex": "Vorgestern hatte ich Geburtstag.",
+   "ex_en": "It was my birthday the day before yesterday."
+  },
+  {
+   "de": "letzte Woche",
+   "en": "last week",
+   "pos": "phrase",
+   "ex": "Letzte Woche war ich krank.",
+   "ex_en": "Last week I was ill."
+  },
+  {
+   "de": "früher",
+   "en": "in the past, before, used to",
+   "pos": "adv",
+   "ex": "Früher hatte ich einen Hund.",
+   "ex_en": "I used to have a dog."
+  },
+  {
+   "de": "lange",
+   "en": "(for) a long time",
+   "pos": "adv",
+   "ex": "Wir haben lange gefeiert.",
+   "ex_en": "We celebrated for a long time."
+  },
+  {
+   "de": "der Geburtstag",
+   "en": "birthday",
+   "pos": "noun",
+   "ex": "Wann hast du Geburtstag?",
+   "ex_en": "When is your birthday?",
+   "plural": "die Geburtstage"
+  },
+  {
+   "de": "die Party",
+   "en": "party",
+   "pos": "noun",
+   "ex": "Die Party war super!",
+   "ex_en": "The party was great!",
+   "plural": "die Partys"
+  },
+  {
+   "de": "das Fest",
+   "en": "celebration, festival, party",
+   "pos": "noun",
+   "ex": "Das Fest war sehr schön.",
+   "ex_en": "The celebration was very nice.",
+   "plural": "die Feste"
+  },
+  {
+   "de": "die Feier",
+   "en": "celebration, party",
+   "pos": "noun",
+   "ex": "Kommst du zur Feier?",
+   "ex_en": "Are you coming to the celebration?",
+   "plural": "die Feiern"
+  },
+  {
+   "de": "feiern",
+   "en": "to celebrate, to party",
+   "pos": "verb",
+   "ex": "Wir haben bis drei Uhr gefeiert.",
+   "ex_en": "We partied until three o'clock.",
+   "forms": "feiert, feierte, hat gefeiert"
+  },
+  {
+   "de": "das Geschenk",
+   "en": "present, gift",
+   "pos": "noun",
+   "ex": "Danke für das Geschenk!",
+   "ex_en": "Thanks for the present!",
+   "plural": "die Geschenke"
+  },
+  {
+   "de": "schenken",
+   "en": "to give (as a present)",
+   "pos": "verb",
+   "ex": "Was hast du ihr geschenkt?",
+   "ex_en": "What did you give her?",
+   "forms": "schenkt, schenkte, hat geschenkt"
+  },
+  {
+   "de": "bekommen",
+   "en": "to get, to receive",
+   "pos": "verb",
+   "ex": "Ich habe viele Geschenke bekommen.",
+   "ex_en": "I got lots of presents.",
+   "forms": "bekommt, bekam, hat bekommen"
+  },
+  {
+   "de": "der Gast",
+   "en": "guest",
+   "pos": "noun",
+   "ex": "Wir hatten zwanzig Gäste.",
+   "ex_en": "We had twenty guests.",
+   "plural": "die Gäste"
+  },
+  {
+   "de": "einladen",
+   "en": "to invite; separable",
+   "pos": "verb",
+   "ex": "Ich lade dich zu meiner Party ein.",
+   "ex_en": "I'm inviting you to my party.",
+   "forms": "lädt ein, lud ein, hat eingeladen"
+  },
+  {
+   "de": "die Torte",
+   "en": "gateau, (layered) cake",
+   "pos": "noun",
+   "ex": "Die Torte war sehr lecker.",
+   "ex_en": "The cake was delicious.",
+   "plural": "die Torten"
+  },
+  {
+   "de": "das Picknick",
+   "en": "picnic",
+   "pos": "noun",
+   "ex": "Am Sonntag haben wir im Park ein Picknick gemacht.",
+   "ex_en": "On Sunday we had a picnic in the park.",
+   "plural": "die Picknicks"
+  },
+  {
+   "de": "die Kerze",
+   "en": "candle",
+   "pos": "noun",
+   "ex": "Auf der Torte waren dreißig Kerzen.",
+   "ex_en": "There were thirty candles on the cake.",
+   "plural": "die Kerzen"
+  },
+  {
+   "de": "die Überraschung",
+   "en": "surprise",
+   "pos": "noun",
+   "ex": "Die Party war eine Überraschung.",
+   "ex_en": "The party was a surprise.",
+   "plural": "die Überraschungen"
+  },
+  {
+   "de": "die Blume",
+   "en": "flower",
+   "pos": "noun",
+   "ex": "Ich habe ihr Blumen geschenkt.",
+   "ex_en": "I gave her flowers.",
+   "plural": "die Blumen"
+  },
+  {
+   "de": "Herzlichen Glückwunsch!",
+   "en": "Congratulations! / Happy birthday!",
+   "pos": "phrase",
+   "ex": "Herzlichen Glückwunsch zum Geburtstag!",
+   "ex_en": "Happy birthday!"
+  },
+  {
+   "de": "Alles Gute!",
+   "en": "All the best!",
+   "pos": "phrase",
+   "ex": "Alles Gute zum Geburtstag, Lisa!",
+   "ex_en": "Happy birthday, Lisa!"
+  },
+  {
+   "de": "gratulieren + Dat.",
+   "en": "to congratulate",
+   "pos": "verb",
+   "ex": "Wir haben ihm zum Geburtstag gratuliert.",
+   "ex_en": "We wished him a happy birthday.",
+   "forms": "gratuliert, gratulierte, hat gratuliert"
+  },
+  {
+   "de": "die Hochzeit",
+   "en": "wedding",
+   "pos": "noun",
+   "ex": "Die Hochzeit war im Juni.",
+   "ex_en": "The wedding was in June.",
+   "plural": "die Hochzeiten"
+  },
+  {
+   "de": "Weihnachten",
+   "en": "Christmas",
+   "pos": "other",
+   "ex": "Weihnachten waren wir bei meinen Eltern.",
+   "ex_en": "At Christmas we were at my parents'."
+  },
+  {
+   "de": "Silvester",
+   "en": "New Year's Eve",
+   "pos": "other",
+   "ex": "Silvester haben wir in Berlin gefeiert.",
+   "ex_en": "We celebrated New Year's Eve in Berlin."
+  },
+  {
+   "de": "Ostern",
+   "en": "Easter",
+   "pos": "other",
+   "ex": "Ostern hatten wir eine Woche Urlaub.",
+   "ex_en": "At Easter we had a week's holiday."
+  },
+  {
+   "de": "der Ausflug",
+   "en": "trip, outing",
+   "pos": "noun",
+   "ex": "Am Sonntag haben wir einen Ausflug gemacht.",
+   "ex_en": "On Sunday we went on a trip.",
+   "plural": "die Ausflüge"
+  },
+  {
+   "de": "die Reise",
+   "en": "journey, trip",
+   "pos": "noun",
+   "ex": "Die Reise war lang, aber schön.",
+   "ex_en": "The journey was long but nice.",
+   "plural": "die Reisen"
+  },
+  {
+   "de": "der Besuch",
+   "en": "visit; visitor(s)",
+   "pos": "noun",
+   "ex": "Am Wochenende hatten wir Besuch.",
+   "ex_en": "At the weekend we had visitors.",
+   "plural": "die Besuche"
+  },
+  {
+   "de": "passieren",
+   "en": "to happen",
+   "pos": "verb",
+   "ex": "Was ist passiert?",
+   "ex_en": "What happened?",
+   "forms": "passiert, passierte, ist passiert"
+  },
+  {
+   "de": "lachen",
+   "en": "to laugh",
+   "pos": "verb",
+   "ex": "Wir haben viel gelacht.",
+   "ex_en": "We laughed a lot.",
+   "forms": "lacht, lachte, hat gelacht"
+  },
+  {
+   "de": "erzählen",
+   "en": "to tell (a story, news)",
+   "pos": "verb",
+   "ex": "Erzähl mal! Wie war die Hochzeit?",
+   "ex_en": "Tell me! How was the wedding?",
+   "forms": "erzählt, erzählte, hat erzählt"
+  },
+  {
+   "de": "fliegen",
+   "en": "to fly",
+   "pos": "verb",
+   "ex": "Wir sind nach Spanien geflogen.",
+   "ex_en": "We flew to Spain.",
+   "forms": "fliegt, flog, ist geflogen"
+  },
+  {
+   "de": "laufen",
+   "en": "to run; to walk",
+   "pos": "verb",
+   "ex": "Ich bin am Sonntag zehn Kilometer gelaufen.",
+   "ex_en": "I ran ten kilometres on Sunday.",
+   "forms": "läuft, lief, ist gelaufen"
+  },
+  {
+   "de": "spazieren gehen",
+   "en": "to go for a walk",
+   "pos": "verb",
+   "ex": "Nach dem Essen sind wir spazieren gegangen.",
+   "ex_en": "After the meal we went for a walk.",
+   "forms": "geht spazieren, ging spazieren, ist spazieren gegangen"
+  },
+  {
+   "de": "grillen",
+   "en": "to have a barbecue, to grill",
+   "pos": "verb",
+   "ex": "Am Samstag haben wir im Garten gegrillt.",
+   "ex_en": "On Saturday we had a barbecue in the garden.",
+   "forms": "grillt, grillte, hat gegrillt"
+  },
+  {
+   "de": "putzen",
+   "en": "to clean",
+   "pos": "verb",
+   "ex": "Am Sonntag habe ich die Wohnung geputzt.",
+   "ex_en": "On Sunday I cleaned the flat.",
+   "forms": "putzt, putzte, hat geputzt"
+  },
+  {
+   "de": "warten (auf + Akk.)",
+   "en": "to wait (for)",
+   "pos": "verb",
+   "ex": "Ich habe eine Stunde auf den Bus gewartet.",
+   "ex_en": "I waited an hour for the bus.",
+   "forms": "wartet, wartete, hat gewartet"
+  },
+  {
+   "de": "dauern",
+   "en": "to last, to take (time)",
+   "pos": "verb",
+   "ex": "Die Party hat bis zwei Uhr gedauert.",
+   "ex_en": "The party went on until two o'clock.",
+   "forms": "dauert, dauerte, hat gedauert"
+  },
+  {
+   "de": "vergessen",
+   "en": "to forget",
+   "pos": "verb",
+   "ex": "Ich habe seinen Geburtstag vergessen!",
+   "ex_en": "I forgot his birthday!",
+   "forms": "vergisst, vergaß, hat vergessen"
+  },
+  {
+   "de": "Glück haben",
+   "en": "to be lucky",
+   "pos": "phrase",
+   "ex": "Wir hatten Glück: Das Wetter war super.",
+   "ex_en": "We were lucky: the weather was great."
+  },
+  {
+   "de": "Pech haben",
+   "en": "to be unlucky",
+   "pos": "phrase",
+   "ex": "Ich hatte Pech, der Zug war weg.",
+   "ex_en": "I was unlucky, the train had gone."
+  },
+  {
+   "de": "anstrengend",
+   "en": "tiring, exhausting",
+   "pos": "adj",
+   "ex": "Die Reise war sehr anstrengend.",
+   "ex_en": "The journey was very tiring."
+  },
+  {
+   "de": "schrecklich",
+   "en": "terrible, awful",
+   "pos": "adj",
+   "ex": "Das Wetter war schrecklich.",
+   "ex_en": "The weather was terrible."
+  },
+  {
+   "de": "Wie war …?",
+   "en": "How was …?",
+   "pos": "phrase",
+   "ex": "Wie war dein Wochenende?",
+   "ex_en": "How was your weekend?"
+  },
+  {
+   "de": "Was ist los?",
+   "en": "What's the matter? / What's going on?",
+   "pos": "phrase",
+   "ex": "Du bist so still. Was ist los?",
+   "ex_en": "You're so quiet. What's the matter?"
+  },
+  {
+   "de": "Wirklich?",
+   "en": "Really?",
+   "pos": "phrase",
+   "ex": "Du warst in Paris? Wirklich?",
+   "ex_en": "You were in Paris? Really?"
+  },
+  {
+   "de": "das Essen",
+   "en": "food; meal",
+   "pos": "noun",
+   "ex": "Das Essen war sehr lecker.",
+   "ex_en": "The food was very tasty.",
+   "plural": "die Essen"
+  },
+  {
+   "de": "nächste Woche",
+   "en": "next week",
+   "pos": "phrase",
+   "ex": "Nächste Woche fahre ich nach Wien.",
+   "ex_en": "Next week I'm going to Vienna."
+  },
+  {
+   "de": "der Gruß",
+   "en": "greeting; Viele Grüße = best wishes (to end a message)",
+   "pos": "noun",
+   "ex": "Viele Grüße an deine Eltern!",
+   "ex_en": "Best wishes to your parents!",
+   "plural": "die Grüße"
+  },
+  {
+   "de": "der Brief",
+   "en": "letter",
+   "pos": "noun",
+   "ex": "Ich habe gestern einen Brief bekommen.",
+   "ex_en": "I got a letter yesterday.",
+   "plural": "die Briefe"
+  },
+  {
+   "de": "die Briefmarke",
+   "en": "stamp",
+   "pos": "noun",
+   "ex": "Der Brief braucht eine Briefmarke.",
+   "ex_en": "The letter needs a stamp.",
+   "plural": "die Briefmarken"
+  },
+  {
+   "de": "die Anrede",
+   "en": "form of address (Liebe Anna, …)",
+   "pos": "noun",
+   "ex": "Schreiben Sie eine Anrede und einen Gruß.",
+   "ex_en": "Write a form of address and a closing.",
+   "plural": "die Anreden"
+  },
+  {
+   "de": "die Aussage",
+   "en": "statement",
+   "pos": "noun",
+   "ex": "Ist die Aussage richtig oder falsch?",
+   "ex_en": "Is the statement right or wrong?",
+   "plural": "die Aussagen"
+  },
+  {
+   "de": "das Beispiel",
+   "en": "example; zum Beispiel = for example",
+   "pos": "noun",
+   "ex": "Am Anfang gibt es ein Beispiel.",
+   "ex_en": "There is an example at the beginning.",
+   "plural": "die Beispiele"
+  },
+  {
+   "de": "ankreuzen",
+   "en": "to tick, to mark with a cross; separable",
+   "pos": "verb",
+   "ex": "Kreuzen Sie a oder b an.",
+   "ex_en": "Mark a or b with a cross.",
+   "forms": "kreuzt an, kreuzte an, hat angekreuzt"
+  },
+  {
+   "de": "das Schild",
+   "en": "sign",
+   "pos": "noun",
+   "ex": "Auf dem Schild steht: Heute geschlossen.",
+   "ex_en": "The sign says: Closed today.",
+   "plural": "die Schilder"
+  },
+  {
+   "de": "geöffnet",
+   "en": "open (on signs)",
+   "pos": "adj",
+   "ex": "Das Geschäft ist bis 18 Uhr geöffnet.",
+   "ex_en": "The shop is open until 6 pm."
+  },
+  {
+   "de": "geschlossen",
+   "en": "closed (on signs)",
+   "pos": "adj",
+   "ex": "Bis Donnerstag geschlossen.",
+   "ex_en": "Closed until Thursday."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "perfekt-haben-sein",
+   "title": "Das Perfekt mit haben und sein",
+   "explain": "When Germans **talk** about the past, they mostly use the **Perfekt**: *Ich habe Tennis gespielt* covers English *I played tennis*, *I have played tennis* and *I did play tennis*.\n\n**The structure** is another sentence bracket, like the modal verbs: a form of **haben** or **sein** in **position 2**, and the **past participle** (*Partizip II*) at the **end**.\n\n| Position 1 | haben / sein (2) | … | Partizip II (end) |\n|---|---|---|---|\n| Ich | **habe** | am Samstag Fußball | **gespielt**. |\n| Wir | **sind** | nach Berlin | **gefahren**. |\n| Was | **hast** | du am Wochenende | **gemacht**? |\n\n**Regular participles:** **ge** + stem + **t**.\n\n| Infinitiv | Partizip II |\n|---|---|\n| machen | **ge**mach**t** |\n| kaufen | **ge**kauf**t** |\n| feiern | **ge**feier**t** |\n| arbeiten | **ge**arbeit**et** (stem ends in -t/-d → -et) |\n| telefonieren | telefonier**t** (‑ieren verbs: **no ge-**) |\n| besuchen, erzählen | besuch**t**, erzähl**t** (be‑, er‑, ver‑: **no ge-**) |\n\n**Some common irregular participles** end in **-en** – learn them as words: *gegessen, getrunken, geschlafen, gesehen, gelesen, gefahren, gegangen, gekommen, geflogen, geblieben*. (More irregular and separable verbs follow at A2.)\n\n**haben or sein?** Most verbs take **haben**. Use **sein** with verbs of **movement from A to B** (*gehen, fahren, kommen, fliegen, laufen*) and with **bleiben** and **passieren**:\n\n- *Ich **bin** nach Hause **gegangen**.* — I went home.\n- *Wir **sind** zu Hause **geblieben**.* — We stayed at home.\n- *Was **ist** **passiert**?* — What happened?\n- *Sie **hat** eine Torte **gekauft**.* — She bought a cake.\n\n**How to build it:** 1) haben or sein? 2) conjugate it for the subject and put it second, 3) form the participle, 4) put it at the very end.\n\n**Pitfalls:**\n- The participle goes **to the end**, not next to *haben*: ~~Ich habe gespielt Tennis~~ → *Ich habe Tennis gespielt*.\n- Movement verbs take **sein**: ~~Ich habe nach Hause gegangen~~ → *Ich **bin** nach Hause gegangen*.\n\n### The core verbs in the Perfekt\n\nThese fifteen verbs are the ones to know cold at this level, in three groups:\n\n| group | verbs |\n|---|---|\n| regular, with *haben* | gearbeitet, gefragt, geglaubt, gehabt, gelernt, gemacht |\n| irregular, with *haben* | gegessen, gelesen, geschlafen, gesehen, getrunken, **verstanden** |\n| with *sein* | **bin** geblieben, **bin** gefahren, **ist** passiert |\n\n*verstanden* has no *ge-*, because of the prefix *ver-*.\n\n- Das **habe** ich nicht **verstanden**. — I didn't understand that.\n- Ich **habe** schon **gegessen**. — I've already eaten.\n- Das **habe** ich nicht **geglaubt**. — I didn't believe that.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich ___ am Samstag Fußball gespielt.",
+     "answers": [
+      "habe"
+     ],
+     "en": "I played football on Saturday."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir ___ nach Berlin gefahren.",
+     "answers": [
+      "sind"
+     ],
+     "en": "We went to Berlin."
+    },
+    {
+     "type": "gap",
+     "prompt": "Hast du am Wochenende viel ___? (arbeiten)",
+     "answers": [
+      "gearbeitet"
+     ],
+     "en": "Did you work a lot at the weekend?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie hat eine Torte ___. (kaufen)",
+     "answers": [
+      "gekauft"
+     ],
+     "en": "She bought a cake."
+    },
+    {
+     "type": "gap",
+     "prompt": "Was ist ___? (passieren)",
+     "answers": [
+      "passiert"
+     ],
+     "en": "What happened?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Er ___ zu Hause geblieben.",
+     "answers": [
+      "ist"
+     ],
+     "en": "He stayed at home."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ihr gestern ins Kino gegangen?",
+     "answers": [
+      "Seid"
+     ],
+     "en": "Did you (all) go to the cinema yesterday?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe meine Oma ___. (besuchen)",
+     "answers": [
+      "besucht"
+     ],
+     "en": "I visited my grandma."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich ___ nach Hause gegangen. (Perfekt)",
+     "options": [
+      "habe",
+      "bin",
+      "war"
+     ],
+     "answer": 1,
+     "explain": "*gehen* is movement from A to B → *sein*."
+    },
+    {
+     "type": "choice",
+     "prompt": "The participle of 'telefonieren' is …",
+     "options": [
+      "getelefoniert",
+      "telefoniert",
+      "telefonierte"
+     ],
+     "answer": 1,
+     "explain": "Verbs ending in *-ieren* have no *ge-*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Ich habe gekocht Spaghetti.",
+      "Ich habe Spaghetti gekocht.",
+      "Ich Spaghetti gekocht habe."
+     ],
+     "answer": 1,
+     "explain": "*haben* in position 2, the participle at the very end."
+    },
+    {
+     "type": "transform",
+     "prompt": "Put it into the Perfekt: Ich mache eine Party.",
+     "answers": [
+      "Ich habe eine Party gemacht."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put it into the Perfekt: Wir fahren nach Hamburg.",
+     "answers": [
+      "Wir sind nach Hamburg gefahren."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "lange",
+      "Sonntag",
+      "wir",
+      ".",
+      "geschlafen",
+      "haben",
+      "Am"
+     ],
+     "answers": [
+      "Am Sonntag haben wir lange geschlafen.",
+      "Wir haben am Sonntag lange geschlafen."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "What did you do at the weekend? (informal)",
+     "answers": [
+      "Was hast du am Wochenende gemacht?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We celebrated and danced.",
+     "answers": [
+      "Wir haben gefeiert und getanzt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das habe ich leider nicht ___. (verstehen)",
+     "answers": [
+      "verstanden"
+     ],
+     "en": "Unfortunately I didn't understand that."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich habe schon ___. (essen)",
+     "answers": [
+      "gegessen"
+     ],
+     "en": "I've already eaten."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das ___ ich nicht geglaubt.",
+     "options": [
+      "habe",
+      "bin",
+      "war"
+     ],
+     "answer": 0,
+     "explain": "*glauben* takes **haben** in the Perfekt: *ich habe geglaubt*."
+    },
+    {
+     "type": "translate",
+     "prompt": "Yesterday I read a book.",
+     "answers": [
+      "Gestern habe ich ein Buch gelesen.",
+      "Ich habe gestern ein Buch gelesen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "praeteritum-sein-haben",
+   "title": "Präteritum von sein und haben: war und hatte",
+   "explain": "German has a second past tense, the **Präteritum**. For most verbs it's used in writing, but for **sein** and **haben** it's the normal past form in speech too. Germans say *Ich **war** krank* much more often than *Ich bin krank gewesen*.\n\n| | sein | haben |\n|---|---|---|\n| ich | **war** | **hatte** |\n| du | **warst** | **hattest** |\n| er / sie / es | **war** | **hatte** |\n| wir | **waren** | **hatten** |\n| ihr | **wart** | **hattet** |\n| sie / Sie | **waren** | **hatten** |\n\nNotice: **ich** and **er/sie/es** are identical and have **no ending** (*ich war, sie war; ich hatte, er hatte*) – just like the modal verbs. The other endings are the ones you know: *-st, -en, -t, -en*.\n\nIt's a single verb, so it simply stands in **position 2**:\n\n- *Wo **warst** du gestern? – Ich **war** bei Anna.* — Where were you yesterday? – I was at Anna's.\n- *Wir **hatten** keine Zeit.* — We didn't have time.\n- *Am Samstag **hatte** meine Schwester Geburtstag.* — On Saturday it was my sister's birthday.\n\nUse *war/hatte* for **being and having**, the Perfekt for **actions**: *Ich **war** in Köln und **habe** den Dom **gesehen**.*\n\n**Pitfalls:**\n- ~~Ich habe krank gewesen~~: *sein* takes *sein* in the Perfekt (*ich bin gewesen*) – but just say ***Ich war krank***.\n- No *-e* on *ich war* (~~ich ware~~), but *hatte* always has **double t** and an *-e*: *ich hatte*.\n- *wart* (ihr) has no *e*: *Wo **wart** ihr?*\n\n### The real exam: Goethe-Zertifikat A1: Start Deutsch 1\n\nThis is how it works, according to the Goethe-Institut:\n\n| part | time | what you do |\n|---|---|---|\n| **Hören** | about 20 min | 15 tasks in 3 parts: short everyday conversations (a, b or c); loudspeaker announcements (richtig/falsch); phone messages (a, b or c). Parts 1 and 3 are played twice, part 2 only once. |\n| **Lesen** | about 25 min | 15 tasks in 3 parts: short notes or e-mails (richtig/falsch); small ads (which of two fits?); signs and notices (richtig/falsch). |\n| **Schreiben** | about 20 min | Teil 1: fill 5 gaps in a form from a short text. Teil 2: a short message of about 30 words covering 3 points. |\n| **Sprechen** | about 15 min, in a group of up to 4, no preparation time | Teil 1: introduce yourself, spell something, say a number. Teil 2: with word cards, ask and answer questions on a topic. Teil 3: with picture cards, make a request and respond to one. |\n\nEach part is worth 25 points; you need **60 of 100** to pass. If you repeat the exam, you repeat all of it.\n\n**Strategy:**\n\n- **Hören:** read the questions first, then listen for the one detail they ask about: a time, a place, a price.\n- **Lesen:** don't stop at unknown words. You usually need only one detail. Look at signs and ads for times, days and places.\n- **Schreiben:** cover **all three points**. Write *Liebe Nina, / Lieber Tom,* and end with *Viele Grüße*.\n- **Sprechen:** being understood counts more than having no mistakes. In Teil 2, make a real question from your card: the topic is *Einkaufen*, the card says *Stadtplan*: *Wo kann ich einen Stadtplan bekommen?* In Teil 3, **ask for something**, as a short request or a polite question: *Ein Glas Wasser, bitte!* or *Kann ich bitte ein Glas Wasser haben?*\n\nThe Goethe-Institut's website has a free practice set for this exam.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Gestern ___ ich krank.",
+     "answers": [
+      "war"
+     ],
+     "en": "Yesterday I was ill."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wo ___ du am Samstag?",
+     "answers": [
+      "warst"
+     ],
+     "en": "Where were you on Saturday?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir ___ keine Zeit.",
+     "answers": [
+      "hatten"
+     ],
+     "en": "We didn't have time."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Party ___ super!",
+     "answers": [
+      "war"
+     ],
+     "en": "The party was great!"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ ihr im Urlaub in Spanien?",
+     "answers": [
+      "Wart"
+     ],
+     "en": "Were you (all) in Spain on holiday?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich ___ Geburtstag und meine Freunde ___ alle da.",
+     "answers": [
+      "hatte | waren"
+     ],
+     "en": "It was my birthday and my friends were all there."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ du Glück?",
+     "answers": [
+      "Hattest"
+     ],
+     "en": "Were you lucky?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Früher ___ Lisa ein Fahrrad.",
+     "answers": [
+      "hatte"
+     ],
+     "en": "Lisa used to have a bike."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wie ___ das Wetter in Italien?",
+     "options": [
+      "war",
+      "warst",
+      "hatte"
+     ],
+     "answer": 0,
+     "explain": "*das Wetter* = es → *war*."
+    },
+    {
+     "type": "choice",
+     "prompt": "How do you say 'Yesterday we were at home'?",
+     "options": [
+      "Gestern wir waren zu Hause.",
+      "Gestern waren wir zu Hause.",
+      "Gestern haben wir zu Hause gewesen."
+     ],
+     "answer": 1,
+     "explain": "Verb in position 2 after *gestern*; and *sein* in the past is simply *war/waren*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Du ___ Kopfschmerzen, oder?",
+     "options": [
+      "hattest",
+      "hattet",
+      "hatte"
+     ],
+     "answer": 0,
+     "explain": "*du* → *hattest*."
+    },
+    {
+     "type": "transform",
+     "prompt": "Put it into the past: Ich bin im Büro.",
+     "answers": [
+      "Ich war im Büro.",
+      "Ich bin im Büro gewesen."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put it into the past: Wir haben Urlaub.",
+     "answers": [
+      "Wir hatten Urlaub.",
+      "Wir haben Urlaub gehabt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Put it into the past: Hast du Zeit?",
+     "answers": [
+      "Hattest du Zeit?",
+      "Hast du Zeit gehabt?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Where were you yesterday? (informal)",
+     "answers": [
+      "Wo warst du gestern?",
+      "Wo warst du denn gestern?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The party was great and we had a lot of fun.",
+     "answers": [
+      "Die Party war toll und wir hatten viel Spaß.",
+      "Die Party war toll, und wir hatten viel Spaß.",
+      "Die Party war super und wir hatten viel Spaß.",
+      "Die Party war super, und wir hatten viel Spaß.",
+      "Die Party war toll und wir haben viel Spaß gehabt.",
+      "Die Party war toll, und wir haben viel Spaß gehabt.",
+      "Die Party war super und wir haben viel Spaß gehabt.",
+      "Die Party war super, und wir haben viel Spaß gehabt."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie heißen Eva Kim. Sie sind am 12.04.1998 in Seoul geboren und wohnen jetzt in Köln. Formular – Geburtsort: ___",
+     "answers": [
+      "Seoul"
+     ],
+     "en": "Your name is Eva Kim. You were born in Seoul on 12.04.1998 and now live in Cologne. Form – place of birth: ___"
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie heißen Eva Kim. Sie sind am 12.04.1998 in Seoul geboren und wohnen jetzt in Köln. Formular – Familienname: ___",
+     "answers": [
+      "Kim"
+     ],
+     "en": "Form – family name: ___"
+    },
+    {
+     "type": "choice",
+     "prompt": "A sign says: *Heute geschlossen.* Richtig oder falsch? *Das Geschäft ist heute offen.*",
+     "options": [
+      "Falsch",
+      "Richtig"
+     ],
+     "answer": 0,
+     "explain": "*geschlossen* means *closed*, so the statement is **falsch**."
+    },
+    {
+     "type": "choice",
+     "prompt": "Sprechen, Teil 2. The topic is *Einkaufen*, your card says *Stadtplan*. Which is a good question?",
+     "options": [
+      "Der Stadtplan ist gut.",
+      "Wo kann ich einen Stadtplan bekommen?",
+      "Ich brauche keinen Stadtplan."
+     ],
+     "answer": 1,
+     "explain": "Teil 2 asks for a **question** that uses the word on your card."
+    },
+    {
+     "type": "choice",
+     "prompt": "Sprechen, Teil 3. Your card shows a glass of water. What do you say?",
+     "options": [
+      "Ein Glas Wasser, bitte!",
+      "Ich trinke gern Wasser.",
+      "Was kostet das Wasser?"
+     ],
+     "answer": 0,
+     "explain": "Teil 3 asks you to **request** something: *Ein Glas Wasser, bitte!* or *Kann ich bitte ein Glas Wasser haben?* The other two don't ask for the water."
+    },
+    {
+     "type": "choice",
+     "prompt": "You write to a friend called Nina. How do you start?",
+     "options": [
+      "Lieber Nina,",
+      "Liebe Nina,",
+      "Sehr geehrte Nina,"
+     ],
+     "answer": 1,
+     "explain": "Nina is female, so **Liebe**; *Sehr geehrte* is for formal letters."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Wie war dein Wochenende?",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Max",
+    "de": "Hallo Lea! Wie war dein Wochenende?",
+    "en": "Hi Lea! How was your weekend?"
+   },
+   {
+    "who": "Lea",
+    "de": "Super! Am Samstag hatte meine Schwester Geburtstag. Wir haben eine Party gemacht.",
+    "en": "Great! On Saturday it was my sister's birthday. We had a party."
+   },
+   {
+    "who": "Max",
+    "de": "Ah, schön! Wie alt ist sie jetzt?",
+    "en": "Oh, nice! How old is she now?"
+   },
+   {
+    "who": "Lea",
+    "de": "Dreißig! Wir haben im Garten gegrillt und bis zwei Uhr getanzt.",
+    "en": "Thirty! We had a barbecue in the garden and danced until two."
+   },
+   {
+    "who": "Max",
+    "de": "Toll! Waren viele Gäste da?",
+    "en": "Great! Were there lots of guests?"
+   },
+   {
+    "who": "Lea",
+    "de": "Ja, ungefähr zwanzig. Und ich habe eine Torte gekauft – mit dreißig Kerzen!",
+    "en": "Yes, about twenty. And I bought a cake – with thirty candles!"
+   },
+   {
+    "who": "Max",
+    "de": "Und was hast du ihr geschenkt?",
+    "en": "And what did you give her?"
+   },
+   {
+    "who": "Lea",
+    "de": "Eine Reise nach Wien. Das war eine Überraschung!",
+    "en": "A trip to Vienna. That was a surprise!"
+   },
+   {
+    "who": "Lea",
+    "de": "Und du? Was hast du gemacht?",
+    "en": "And you? What did you do?"
+   },
+   {
+    "who": "Max",
+    "de": "Ach, ich hatte leider Pech. Am Freitag bin ich nach Hamburg gefahren …",
+    "en": "Oh, unfortunately I was unlucky. On Friday I went to Hamburg …"
+   },
+   {
+    "who": "Lea",
+    "de": "Oh nein! Was ist passiert?",
+    "en": "Oh no! What happened?"
+   },
+   {
+    "who": "Max",
+    "de": "Ich war krank! Ich hatte Fieber und bin bis Sonntag im Hotel geblieben.",
+    "en": "I was ill! I had a temperature and stayed in the hotel until Sunday."
+   },
+   {
+    "who": "Lea",
+    "de": "So ein Pech! Und wie geht es dir jetzt?",
+    "en": "What bad luck! And how are you now?"
+   },
+   {
+    "who": "Max",
+    "de": "Jetzt geht es mir wieder gut, danke.",
+    "en": "I'm fine again now, thanks."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wer hatte am Samstag Geburtstag?",
+    "options": [
+     "Lea",
+     "Leas Schwester",
+     "Max"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was haben sie auf der Party gemacht?",
+    "options": [
+     "gegrillt und getanzt",
+     "gekocht und gesungen",
+     "Fußball gespielt"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was war Leas Geschenk?",
+    "options": [
+     "eine Torte",
+     "eine Reise nach Wien",
+     "dreißig Kerzen"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wo war Max am Wochenende?",
+    "options": [
+     "in Wien",
+     "in Hamburg",
+     "zu Hause"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Max hatte ___ und ist im Hotel geblieben.",
+    "answers": [
+     "Fieber"
+    ]
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "Consolidation: shadowing whole sentences",
+  "explain": "You've now practised the main German sounds one by one. The next step is to put them together in **whole sentences** at natural speed. The best technique for that is **shadowing**.\n\n**How to shadow:**\n1. **Listen** to a sentence once without speaking.\n2. **Listen again and speak along** with the voice, a fraction of a second behind it, like a shadow. Don't stop to correct yourself.\n3. **Copy everything**: the speed, the melody, the pauses, which words are strong and which are weak.\n4. Repeat 3–5 times until you can say it **without** the recording, then record yourself and compare.\n\n**What to listen for in Perfekt sentences:**\n- The **main stress** is usually on the **participle** or the new information at the end: *Wir haben ge**GRILLT**.* *Ich bin nach **HAM**burg gefahren.*\n- The small words in the middle are **weak and fast**: *haben, ich, hast du* are almost swallowed. In casual speech *Hast du …?* often sounds like \"hass-tu\", and *Ich hab…* drops the *-e*.\n- The prefix **ge-** is never stressed: *ge-MACHT, ge-FEI-ert*.\n\n**Bring in everything from this level:** the back-of-the-mouth **r** and the vowel *-er* (*Geburtstag, Party, war*), clear **ei/ie** (*Feier, viel*), **final devoicing** (*Geburtstag, gesund, Ausflug*), the **h** and the **glottal stop** (*Hast | du | am | Abend …?*) and the **melody** – falling for statements and W-questions, rising for yes/no questions.\n\n**The English-speaker trap:** reading word by word with equal weight on every word. German has a strong rhythm: one or two strong beats per phrase, everything else light. Shadowing trains exactly that.",
+  "items": [
+   {
+    "de": "gestern",
+    "en": "yesterday"
+   },
+   {
+    "de": "Geburtstag",
+    "en": "birthday"
+   },
+   {
+    "de": "Wie war dein Wochenende?",
+    "en": "How was your weekend?"
+   },
+   {
+    "de": "Am Samstag habe ich lange geschlafen.",
+    "en": "On Saturday I slept in."
+   },
+   {
+    "de": "Wir haben gegrillt und getanzt.",
+    "en": "We had a barbecue and danced."
+   },
+   {
+    "de": "Ich bin nach Hamburg gefahren.",
+    "en": "I went to Hamburg."
+   },
+   {
+    "de": "Was ist passiert?",
+    "en": "What happened?"
+   },
+   {
+    "de": "Ich war krank und hatte Fieber.",
+    "en": "I was ill and had a temperature."
+   },
+   {
+    "de": "Herzlichen Glückwunsch zum Geburtstag!",
+    "en": "Happy birthday!"
+   },
+   {
+    "de": "Die Party war super!",
+    "en": "The party was great!"
+   },
+   {
+    "de": "Hast du am Freitag gearbeitet?",
+    "en": "Did you work on Friday?"
+   },
+   {
+    "de": "Wir sind zu Hause geblieben.",
+    "en": "We stayed at home."
+   },
+   {
+    "de": "So ein Pech!",
+    "en": "What bad luck!"
+   }
+  ]
+ },
+ "speak": {
+  "title": "Wie war dein Wochenende?",
+  "setting_en": "It's Monday morning before your German class. A classmate asks you about your weekend. You tell him what you did and ask about his.",
+  "role": "Kemal, 30, a chatty classmate from the German course. Uses 'du'. Speaks in short A1 sentences using the Perfekt (regular verbs, gegangen, gefahren, geblieben) and war/hatte. His own story: on Sunday it was his birthday, he had a party with friends and got a bike as a present. He reacts to what you say (Toll! Wirklich? So ein Pech!).",
+  "goals": [
+   "Say one thing you did (Am Samstag habe ich …)",
+   "Say where you went (Ich bin nach … gefahren)",
+   "Say where you were (Ich war …)",
+   "Say how it was (Das war …)",
+   "Ask Kemal what he did",
+   "React to his news (Wirklich? Toll! So ein Pech!)",
+   "Congratulate him on his birthday"
+  ],
+  "opener": "Hallo! Na, wie war dein Wochenende? Was hast du gemacht?",
+  "useful": [
+   "Am Samstag habe ich … gemacht.",
+   "Am Sonntag bin ich nach … gefahren.",
+   "Ich war in … / bei …",
+   "Das war toll / langweilig / anstrengend.",
+   "Und du? Was hast du gemacht?",
+   "Wirklich? Toll!",
+   "So ein Pech!",
+   "Herzlichen Glückwunsch nachträglich!"
+  ],
+  "lines": [
+   {
+    "de": "Am Samstag habe ich Sport gemacht.",
+    "en": "On Saturday I did some sport.",
+    "frame": "Am Samstag habe ich … gemacht."
+   },
+   {
+    "de": "Am Sonntag bin ich nach Hamburg gefahren.",
+    "en": "On Sunday I went to Hamburg.",
+    "frame": "Am Sonntag bin ich nach … gefahren."
+   },
+   {
+    "de": "Ich war bei Freunden.",
+    "en": "I was at some friends' place.",
+    "frame": "Ich war bei …"
+   },
+   {
+    "de": "Das war toll.",
+    "en": "It was great."
+   },
+   {
+    "de": "Und was hast du gemacht?",
+    "en": "And what did you do?"
+   },
+   {
+    "de": "Wirklich? Toll!",
+    "en": "Really? Great!"
+   },
+   {
+    "de": "So ein Pech!",
+    "en": "What bad luck!"
+   },
+   {
+    "de": "Herzlichen Glückwunsch nachträglich!",
+    "en": "A belated happy birthday!"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Exam format (Schreiben, Teil 2): Your friend Nina had a birthday party on Saturday, but you weren't there. Write her a short message of about 30 words. Cover all three points, and begin and end the way a message should (Liebe Nina, … Viele Grüße).",
+  "task_de": "Ihre Freundin Nina hatte am Samstag eine Geburtstagsparty. Sie waren nicht da. Schreiben Sie Nina eine Nachricht (circa 30 Wörter). Schreiben Sie auch eine Anrede und einen Gruß.",
+  "points": [
+   "Warum waren Sie nicht auf der Party?",
+   "Fragen Sie: Wie war die Party?",
+   "Wann können Sie Nina besuchen?"
+  ],
+  "min_words": 30
+ },
+ "real": [
+  {
+   "title": "Wie war dein Urlaub?",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/wie-war-dein-urlaub/l-37648534",
+   "minutes": 15,
+   "task": "Watch and write down every Perfekt form with haben (ich habe gemacht, gesehen …) and every 'war'; do the exercises on the present perfect with haben."
+  },
+  {
+   "title": "Der Ausflug",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/der-ausflug/l-37651657",
+   "minutes": 15,
+   "task": "Watch and note which verbs take sein in the Perfekt (gefahren, gegangen, gekommen); do the exercises on the present perfect with sein."
+  },
+  {
+   "title": "Our Weekend in Slow German | Super Easy German 262",
+   "source": "Super Easy German (Easy German)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=u8M5d4XyNYQ",
+   "minutes": 15,
+   "task": "Watch with German subtitles and collect 6 Perfekt sentences (3 with haben, 3 with sein); then tell your own last weekend in 5 sentences."
+  }
+ ]
+}

@@ -1,0 +1,4204 @@
+{
+ "level": "C1",
+ "packs": [
+  {
+   "id": "c1-2-parlament",
+   "title": "Parlament und Regierung",
+   "title_en": "Parliament and government",
+   "words": [
+    {
+     "de": "die Amtszeit",
+     "en": "term of office (how long someone holds a post)",
+     "pos": "noun",
+     "plural": "die Amtszeiten",
+     "ex": "Die Amtszeit des Bundespräsidenten beträgt fünf Jahre.",
+     "ex_en": "The Federal President's term of office is five years.",
+     "use": "produce"
+    },
+    {
+     "de": "die Fraktion",
+     "en": "parliamentary group (a party's members in parliament)",
+     "pos": "noun",
+     "plural": "die Fraktionen",
+     "ex": "Die Fraktion stimmte geschlossen gegen den Antrag.",
+     "ex_en": "The parliamentary group voted unanimously against the motion.",
+     "use": "produce"
+    },
+    {
+     "de": "die Regierungsbildung",
+     "en": "forming a government after an election",
+     "pos": "noun",
+     "plural": "die Regierungsbildungen",
+     "ex": "Die Regierungsbildung zog sich über mehrere Monate hin.",
+     "ex_en": "Forming a government dragged on for several months.",
+     "use": "produce"
+    },
+    {
+     "de": "der Bundesrat",
+     "en": "federal chamber through which the governments of the Länder take part in law-making",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Gesetz braucht noch die Zustimmung des Bundesrates.",
+     "ex_en": "The law still needs the approval of the Bundesrat.",
+     "use": "produce"
+    },
+    {
+     "de": "das Mandat",
+     "en": "mandate; seat in parliament",
+     "pos": "noun",
+     "plural": "die Mandate",
+     "ex": "Die Abgeordnete legte ihr Mandat nach dem Skandal nieder.",
+     "ex_en": "The MP gave up her seat after the scandal.",
+     "use": "produce"
+    },
+    {
+     "de": "das Plenum",
+     "en": "plenum, plenary session",
+     "pos": "noun",
+     "plural": "die Plenen",
+     "ex": "Heute Abend wird das Gesetz im Plenum debattiert.",
+     "ex_en": "The law will be debated in the plenum this evening.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Ausschuss",
+     "en": "committee (a smaller working body of a parliament or organisation)",
+     "pos": "noun",
+     "plural": "die Ausschüsse",
+     "ex": "Der Entwurf wird zunächst im zuständigen Ausschuss beraten.",
+     "ex_en": "The draft is first discussed in the relevant committee.",
+     "use": "produce"
+    },
+    {
+     "de": "der Koalitionsvertrag",
+     "en": "coalition agreement",
+     "pos": "noun",
+     "plural": "die Koalitionsverträge",
+     "ex": "Im Koalitionsvertrag wurde eine Reform des Wahlrechts vereinbart.",
+     "ex_en": "An electoral reform was agreed in the coalition agreement.",
+     "use": "produce"
+    },
+    {
+     "de": "das Kabinett",
+     "en": "cabinet (the ministers of a government as a body)",
+     "pos": "noun",
+     "plural": "die Kabinette",
+     "ex": "Das Kabinett hat den Entwurf am Mittwoch gebilligt.",
+     "ex_en": "The cabinet approved the draft on Wednesday.",
+     "use": "produce"
+    },
+    {
+     "de": "das Ressort",
+     "en": "ministerial portfolio; area of responsibility",
+     "pos": "noun",
+     "plural": "die Ressorts",
+     "ex": "Nach der Wahl übernahm sie das Ressort für Arbeit und Soziales.",
+     "ex_en": "After the election she took over the portfolio for labour and social affairs.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Staatssekretär",
+     "en": "junior minister; top civil servant under a minister",
+     "pos": "noun",
+     "plural": "die Staatssekretäre",
+     "ex": "Der Staatssekretär vertrat den Minister bei der Anhörung.",
+     "ex_en": "The junior minister stood in for the minister at the hearing.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Gesetzgebung",
+     "en": "legislation (the process of making laws)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Gesetzgebung hinkt der technischen Entwicklung oft hinterher.",
+     "ex_en": "Legislation often lags behind technical developments.",
+     "use": "produce"
+    },
+    {
+     "de": "der Gesetzgeber",
+     "en": "the legislator; the body that makes the laws",
+     "pos": "noun",
+     "plural": "die Gesetzgeber",
+     "ex": "Hier ist nun der Gesetzgeber gefordert, eine klare Regelung zu schaffen.",
+     "ex_en": "It is now up to the legislator to create a clear rule.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Misstrauensvotum",
+     "en": "vote of no confidence brought by parliament",
+     "pos": "noun",
+     "plural": "die Misstrauensvoten",
+     "ex": "Das Misstrauensvotum brachte den Kanzler 1982 zu Fall.",
+     "ex_en": "The vote of no confidence brought down the chancellor in 1982.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Vertrauensfrage",
+     "en": "motion of confidence put by the head of government themselves",
+     "pos": "noun",
+     "plural": "die Vertrauensfragen",
+     "ex": "Der Kanzler stellte die Vertrauensfrage, um Neuwahlen zu ermöglichen.",
+     "ex_en": "The chancellor called a confidence motion in order to make new elections possible.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Machtwechsel",
+     "en": "change of power from one government to another",
+     "pos": "noun",
+     "plural": "die Machtwechsel",
+     "ex": "Der Machtwechsel verlief trotz des harten Wahlkampfs friedlich.",
+     "ex_en": "The change of power was peaceful despite the tough campaign.",
+     "use": "produce"
+    },
+    {
+     "de": "der Ministerpräsident",
+     "en": "minister-president (head of a German Land)",
+     "pos": "noun",
+     "plural": "die Ministerpräsidenten",
+     "ex": "Der Ministerpräsident von Bayern äußerte sich kritisch zu dem Plan.",
+     "ex_en": "The minister-president of Bavaria spoke critically of the plan.",
+     "use": "produce"
+    },
+    {
+     "de": "der Landtag",
+     "en": "parliament of a German Land",
+     "pos": "noun",
+     "plural": "die Landtage",
+     "ex": "Im September wird in drei Bundesländern ein neuer Landtag gewählt.",
+     "ex_en": "In September a new state parliament is being elected in three federal states.",
+     "use": "produce"
+    },
+    {
+     "de": "der Fraktionszwang",
+     "en": "obligation for MPs to vote along party lines",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Bei Fragen des Gewissens wird der Fraktionszwang meist aufgehoben.",
+     "ex_en": "On matters of conscience the obligation to vote along party lines is usually lifted.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Hinterbänkler",
+     "en": "backbencher (an MP without a prominent role)",
+     "pos": "noun",
+     "plural": "die Hinterbänkler",
+     "ex": "Als Hinterbänkler hatte er kaum Einfluss auf die Parteilinie.",
+     "ex_en": "As a backbencher he had hardly any influence on the party line.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sondierungsgespräche (Pl.)",
+     "en": "exploratory talks held before formal coalition negotiations",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Die Sondierungsgespräche scheiterten am Streit über die Migrationspolitik.",
+     "ex_en": "The exploratory talks failed over the dispute about migration policy.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Mehrheitsverhältnisse (Pl.)",
+     "en": "balance of power; how the votes are distributed",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Durch den Parteiwechsel änderten sich die Mehrheitsverhältnisse im Stadtrat.",
+     "ex_en": "The switch of party changed the balance of power on the town council.",
+     "use": "produce"
+    },
+    {
+     "de": "die Zweidrittelmehrheit",
+     "en": "two-thirds majority",
+     "pos": "noun",
+     "plural": "die Zweidrittelmehrheiten",
+     "ex": "Für eine Änderung des Grundgesetzes ist eine Zweidrittelmehrheit nötig.",
+     "ex_en": "A majority of two thirds is needed to change the Basic Law.",
+     "use": "produce"
+    },
+    {
+     "de": "der Beschluss",
+     "en": "formal decision taken by a body or an assembly",
+     "pos": "noun",
+     "plural": "die Beschlüsse",
+     "ex": "Der Beschluss des Parlaments fiel mit knapper Mehrheit.",
+     "ex_en": "Parliament's decision was taken by a narrow majority.",
+     "use": "produce"
+    },
+    {
+     "de": "der Rücktritt",
+     "en": "resignation from an office",
+     "pos": "noun",
+     "plural": "die Rücktritte",
+     "ex": "Nach der Affäre forderte die Presse den Rücktritt der Ministerin.",
+     "ex_en": "After the affair the press demanded the minister's resignation.",
+     "use": "produce"
+    },
+    {
+     "de": "ratifizieren",
+     "en": "to ratify",
+     "pos": "verb",
+     "forms": "ratifiziert, ratifizierte, hat ratifiziert",
+     "ex": "Noch haben nicht alle Staaten das Abkommen ratifiziert.",
+     "ex_en": "Not all states have ratified the agreement yet.",
+     "use": "recognise"
+    },
+    {
+     "de": "amtieren",
+     "en": "to hold office; to serve in a post",
+     "pos": "verb",
+     "forms": "amtiert, amtierte, hat amtiert",
+     "ex": "Der amtierende Präsident tritt nicht noch einmal an.",
+     "ex_en": "The president currently in office is not standing again.",
+     "use": "recognise"
+    },
+    {
+     "de": "einberufen",
+     "en": "to convene (a meeting or body); separable",
+     "pos": "verb",
+     "forms": "beruft ein, berief ein, hat einberufen",
+     "ex": "Wegen der Krise wurde eine Sondersitzung des Parlaments einberufen.",
+     "ex_en": "Because of the crisis a special session of parliament was convened.",
+     "use": "recognise"
+    },
+    {
+     "de": "vereidigen",
+     "en": "to swear someone in",
+     "pos": "verb",
+     "forms": "vereidigt, vereidigte, hat vereidigt",
+     "ex": "Die neue Kanzlerin wurde am Vormittag im Bundestag vereidigt.",
+     "ex_en": "The new chancellor was sworn in at the Bundestag in the morning.",
+     "use": "recognise"
+    },
+    {
+     "de": "vertagen",
+     "en": "to adjourn; to put off to a later date",
+     "pos": "verb",
+     "forms": "vertagt, vertagte, hat vertagt",
+     "ex": "Die Abstimmung wurde auf die nächste Woche vertagt.",
+     "ex_en": "The vote was put off until next week.",
+     "use": "recognise"
+    },
+    {
+     "de": "ernennen zu + Dat.",
+     "en": "to appoint someone to a post",
+     "pos": "verb",
+     "forms": "ernennt, ernannte, hat ernannt",
+     "ex": "Der Präsident ernannte ihn zum Außenminister.",
+     "ex_en": "The president appointed him foreign minister.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-2-wahlen",
+   "title": "Wahlen und Parteien",
+   "title_en": "Elections and parties",
+   "words": [
+    {
+     "de": "die Sperrklausel",
+     "en": "minimum share of the vote a party needs to enter parliament",
+     "pos": "noun",
+     "plural": "die Sperrklauseln",
+     "ex": "Die Partei scheiterte an der Sperrklausel und zog nicht in den Landtag ein.",
+     "ex_en": "The party failed to reach the minimum vote share and did not enter the state parliament.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Erststimme",
+     "en": "first vote on a German ballot, for a local candidate",
+     "pos": "noun",
+     "plural": "die Erststimmen",
+     "ex": "Mit der Erststimme wählt man einen Kandidaten aus dem eigenen Wahlkreis.",
+     "ex_en": "With the first vote you choose a candidate from your own constituency.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Zweitstimme",
+     "en": "second vote on a German ballot, for a party list",
+     "pos": "noun",
+     "plural": "die Zweitstimmen",
+     "ex": "Die Zweitstimme entscheidet über die Stärke der Parteien im Bundestag.",
+     "ex_en": "The second vote decides how strong the parties are in the Bundestag.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Wahlkreis",
+     "en": "constituency",
+     "pos": "noun",
+     "plural": "die Wahlkreise",
+     "ex": "Das Land ist in 299 Wahlkreise eingeteilt.",
+     "ex_en": "The country is divided into 299 constituencies.",
+     "use": "produce"
+    },
+    {
+     "de": "die Stichwahl",
+     "en": "run-off vote between the two leading candidates",
+     "pos": "noun",
+     "plural": "die Stichwahlen",
+     "ex": "Da niemand die absolute Mehrheit erreichte, kommt es zur Stichwahl.",
+     "ex_en": "Since nobody reached an absolute majority, there will be a run-off.",
+     "use": "produce"
+    },
+    {
+     "de": "die Volksabstimmung",
+     "en": "referendum (a direct vote by all citizens on one issue)",
+     "pos": "noun",
+     "plural": "die Volksabstimmungen",
+     "ex": "In der Schweiz wird regelmäßig per Volksabstimmung über Gesetze entschieden.",
+     "ex_en": "In Switzerland laws are regularly decided by referendum.",
+     "use": "produce"
+    },
+    {
+     "de": "das Bürgerbegehren",
+     "en": "local citizens' petition that can force a local referendum",
+     "pos": "noun",
+     "plural": "die Bürgerbegehren",
+     "ex": "Ein Bürgerbegehren stoppte den Bau des Einkaufszentrums.",
+     "ex_en": "A local citizens' petition stopped the building of the shopping centre.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Spitzenkandidat",
+     "en": "lead candidate at the top of a party's list",
+     "pos": "noun",
+     "plural": "die Spitzenkandidaten",
+     "ex": "Die Partei schickt ihren Fraktionschef als Spitzenkandidaten ins Rennen.",
+     "ex_en": "The party is fielding the leader of its parliamentary group as lead candidate.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Parteitag",
+     "en": "party conference",
+     "pos": "noun",
+     "plural": "die Parteitage",
+     "ex": "Auf dem Parteitag wurde die Vorsitzende im Amt bestätigt.",
+     "ex_en": "At the party conference the leader was confirmed in office.",
+     "use": "produce"
+    },
+    {
+     "de": "der Stammwähler",
+     "en": "loyal voter who always backs the same party",
+     "pos": "noun",
+     "plural": "die Stammwähler",
+     "ex": "Selbst viele Stammwähler wandten sich von der Volkspartei ab.",
+     "ex_en": "Even many loyal voters turned away from the big party.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Wechselwähler",
+     "en": "floating voter who changes party between elections",
+     "pos": "noun",
+     "plural": "die Wechselwähler",
+     "ex": "Im Wahlkampf bemühen sich alle Parteien um die Wechselwähler.",
+     "ex_en": "In the campaign all the parties court the floating voters.",
+     "use": "produce"
+    },
+    {
+     "de": "der Nichtwähler",
+     "en": "person who does not vote",
+     "pos": "noun",
+     "plural": "die Nichtwähler",
+     "ex": "Die Nichtwähler waren bei dieser Wahl die größte Gruppe.",
+     "ex_en": "Those who did not vote were the biggest group in this election.",
+     "use": "produce"
+    },
+    {
+     "de": "die Hochrechnung",
+     "en": "projection of the final result on election night",
+     "pos": "noun",
+     "plural": "die Hochrechnungen",
+     "ex": "Nach der ersten Hochrechnung liegt die Opposition knapp vorn.",
+     "ex_en": "According to the first projection the opposition is narrowly ahead.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Umfragewert",
+     "en": "poll rating",
+     "pos": "noun",
+     "plural": "die Umfragewerte",
+     "ex": "Die Umfragewerte der Regierung sind seit Monaten im Keller.",
+     "ex_en": "The government's poll ratings have been rock-bottom for months.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Wahlversprechen",
+     "en": "election pledge",
+     "pos": "noun",
+     "plural": "die Wahlversprechen",
+     "ex": "Wegen der Haushaltslage konnte sie ihr Wahlversprechen nicht einlösen.",
+     "ex_en": "Because of the budget situation she couldn't keep her election pledge.",
+     "use": "produce"
+    },
+    {
+     "de": "der Populismus",
+     "en": "populism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Populismus lebt von einfachen Antworten auf komplizierte Fragen.",
+     "ex_en": "Populism thrives on simple answers to complicated questions.",
+     "use": "produce"
+    },
+    {
+     "de": "rechtspopulistisch",
+     "en": "right-wing populist",
+     "pos": "adj",
+     "ex": "Die rechtspopulistische Partei gewann vor allem auf dem Land Stimmen.",
+     "ex_en": "The right-wing populist party gained votes above all in rural areas.",
+     "use": "produce"
+    },
+    {
+     "de": "der Rechtsruck",
+     "en": "sudden shift of voters or politics to the right",
+     "pos": "noun",
+     "plural": "die Rechtsrucke",
+     "ex": "Viele Kommentatoren sehen in dem Ergebnis einen Rechtsruck.",
+     "ex_en": "Many commentators see the result as a shift to the right.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Lobbyismus",
+     "en": "lobbying",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Kritiker fordern strengere Regeln gegen den Lobbyismus in Berlin.",
+     "ex_en": "Critics are calling for stricter rules against lobbying in Berlin.",
+     "use": "produce"
+    },
+    {
+     "de": "der Extremismus",
+     "en": "extremism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Programm soll Jugendliche vor politischem Extremismus schützen.",
+     "ex_en": "The programme is meant to protect young people from political extremism.",
+     "use": "produce"
+    },
+    {
+     "de": "die Radikalisierung",
+     "en": "radicalisation",
+     "pos": "noun",
+     "plural": "die Radikalisierungen",
+     "ex": "Die Radikalisierung vieler junger Männer begann im Internet.",
+     "ex_en": "The radicalisation of many young men began online.",
+     "use": "produce"
+    },
+    {
+     "de": "der Demagoge",
+     "en": "demagogue",
+     "pos": "noun",
+     "plural": "die Demagogen",
+     "ex": "Der Redner galt als Demagoge, der gezielt Ängste schürte.",
+     "ex_en": "The speaker was regarded as a demagogue who deliberately fanned fears.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Machtmissbrauch",
+     "en": "abuse of power",
+     "pos": "noun",
+     "plural": "die Machtmissbräuche",
+     "ex": "Dem Bürgermeister wird Machtmissbrauch vorgeworfen.",
+     "ex_en": "The mayor is accused of abuse of power.",
+     "use": "produce"
+    },
+    {
+     "de": "die Vetternwirtschaft",
+     "en": "nepotism; handing out posts to relatives and friends",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Opposition warf dem Minister Vetternwirtschaft vor.",
+     "ex_en": "The opposition accused the minister of nepotism.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Rechenschaft",
+     "en": "accountability (with ablegen: to answer for one's actions)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Regierung muss dem Parlament Rechenschaft über die Ausgaben ablegen.",
+     "ex_en": "The government has to account to parliament for the spending.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Parität",
+     "en": "parity",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Partei strebt auf ihren Wahllisten die Parität von Frauen und Männern an.",
+     "ex_en": "The party is aiming for parity of women and men on its electoral lists.",
+     "use": "recognise"
+    },
+    {
+     "de": "parteiisch",
+     "en": "biased; taking one side (of a person or judgement)",
+     "pos": "adj",
+     "ex": "Dem Moderator wurde vorgeworfen, parteiisch zu sein.",
+     "ex_en": "The moderator was accused of taking sides.",
+     "use": "produce"
+    },
+    {
+     "de": "nominieren",
+     "en": "to nominate",
+     "pos": "verb",
+     "forms": "nominiert, nominierte, hat nominiert",
+     "ex": "Die Delegierten nominierten sie zur Kandidatin für das Bürgermeisteramt.",
+     "ex_en": "The delegates nominated her as candidate for mayor.",
+     "use": "recognise"
+    },
+    {
+     "de": "abwählen",
+     "en": "to vote someone out of office; separable",
+     "pos": "verb",
+     "forms": "wählt ab, wählte ab, hat abgewählt",
+     "ex": "Nach zwölf Jahren wurde die Regierung abgewählt.",
+     "ex_en": "After twelve years the government was voted out.",
+     "use": "produce"
+    },
+    {
+     "de": "sich der Stimme enthalten",
+     "en": "to abstain from voting",
+     "pos": "verb",
+     "forms": "enthält sich, enthielt sich, hat sich enthalten",
+     "ex": "Drei Abgeordnete stimmten dagegen, zwei enthielten sich der Stimme.",
+     "ex_en": "Three MPs voted against, two abstained.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-2-staat",
+   "title": "Staat und Verfassung",
+   "title_en": "State and constitution",
+   "words": [
+    {
+     "de": "die Rechtsstaatlichkeit",
+     "en": "rule of law",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die EU sieht in dem Land die Rechtsstaatlichkeit bedroht.",
+     "ex_en": "The EU sees the rule of law under threat in that country.",
+     "use": "produce"
+    },
+    {
+     "de": "der Wohlfahrtsstaat",
+     "en": "welfare state",
+     "pos": "noun",
+     "plural": "die Wohlfahrtsstaaten",
+     "ex": "Schweden gilt als klassischer Wohlfahrtsstaat.",
+     "ex_en": "Sweden is regarded as a classic welfare state.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Bundesverfassungsgericht",
+     "en": "Federal Constitutional Court",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Bundesverfassungsgericht erklärte das Gesetz für nichtig.",
+     "ex_en": "The Federal Constitutional Court declared the law void.",
+     "use": "produce"
+    },
+    {
+     "de": "der Verfassungsschutz",
+     "en": "Germany's domestic intelligence service",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Verfassungsschutz beobachtet die Gruppe seit Jahren.",
+     "ex_en": "The domestic intelligence service has been monitoring the group for years.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Verfassungsänderung",
+     "en": "constitutional amendment",
+     "pos": "noun",
+     "plural": "die Verfassungsänderungen",
+     "ex": "Für eine Verfassungsänderung fehlen der Regierung die nötigen Stimmen.",
+     "ex_en": "The government lacks the votes needed for a constitutional amendment.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Föderalismus",
+     "en": "federalism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Föderalismus zeigt sich besonders deutlich in der Bildungspolitik.",
+     "ex_en": "Federalism shows particularly clearly in education policy.",
+     "use": "produce"
+    },
+    {
+     "de": "die Souveränität",
+     "en": "sovereignty",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Einmarsch verletzte die Souveränität des Nachbarlandes.",
+     "ex_en": "The invasion violated the neighbouring country's sovereignty.",
+     "use": "produce"
+    },
+    {
+     "de": "das Staatsoberhaupt",
+     "en": "head of state",
+     "pos": "noun",
+     "plural": "die Staatsoberhäupter",
+     "ex": "In Deutschland ist der Bundespräsident das Staatsoberhaupt.",
+     "ex_en": "In Germany the Federal President is the head of state.",
+     "use": "produce"
+    },
+    {
+     "de": "die Staatsform",
+     "en": "form of government (such as a republic)",
+     "pos": "noun",
+     "plural": "die Staatsformen",
+     "ex": "Eine parlamentarische Monarchie ist eine verbreitete Staatsform in Europa.",
+     "ex_en": "A parliamentary monarchy is a widespread form of government in Europe.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Staatsgewalt",
+     "en": "state authority; the state's power over its people",
+     "pos": "noun",
+     "plural": "die Staatsgewalten",
+     "ex": "Laut Grundgesetz geht alle Staatsgewalt vom Volke aus.",
+     "ex_en": "According to the Basic Law all state authority comes from the people.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Gewaltmonopol",
+     "en": "the state's sole right to use physical force",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Bürgerwehren stellen das Gewaltmonopol des Staates infrage.",
+     "ex_en": "Vigilante groups call into question the state's sole right to use force.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Monarchie",
+     "en": "monarchy",
+     "pos": "noun",
+     "plural": "die Monarchien",
+     "ex": "Großbritannien ist bis heute eine Monarchie.",
+     "ex_en": "Britain is still a monarchy today.",
+     "use": "produce"
+    },
+    {
+     "de": "die Autokratie",
+     "en": "autocracy",
+     "pos": "noun",
+     "plural": "die Autokratien",
+     "ex": "Das Land entwickelte sich schrittweise zu einer Autokratie.",
+     "ex_en": "The country gradually developed into an autocracy.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Demokratisierung",
+     "en": "democratisation",
+     "pos": "noun",
+     "plural": "die Demokratisierungen",
+     "ex": "Nach dem Sturz des Regimes begann eine langsame Demokratisierung.",
+     "ex_en": "After the fall of the regime a slow move towards democracy began.",
+     "use": "produce"
+    },
+    {
+     "de": "die Legitimität",
+     "en": "legitimacy",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die niedrige Wahlbeteiligung stellte die Legitimität der Regierung infrage.",
+     "ex_en": "The low turnout called the legitimacy of the government into question.",
+     "use": "produce"
+    },
+    {
+     "de": "legitimieren",
+     "en": "to legitimise",
+     "pos": "verb",
+     "forms": "legitimiert, legitimierte, hat legitimiert",
+     "ex": "Die Junta versuchte, ihre Herrschaft durch Scheinwahlen zu legitimieren.",
+     "ex_en": "The junta tried to legitimise its rule through sham elections.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Exekutive",
+     "en": "the executive",
+     "pos": "noun",
+     "plural": "die Exekutiven",
+     "ex": "Die Polizei gehört zur Exekutive.",
+     "ex_en": "The police belong to the executive.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Legislative",
+     "en": "the legislature",
+     "pos": "noun",
+     "plural": "die Legislativen",
+     "ex": "Das Parlament bildet die Legislative.",
+     "ex_en": "Parliament forms the legislature.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Judikative",
+     "en": "the judiciary",
+     "pos": "noun",
+     "plural": "die Judikativen",
+     "ex": "Die Judikative muss von der Regierung unabhängig bleiben.",
+     "ex_en": "The judiciary must remain independent of the government.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Notstand",
+     "en": "state of emergency as a national crisis or acute shortage",
+     "pos": "noun",
+     "plural": "die Notstände",
+     "ex": "Nach dem Erdbeben rief die Regierung den nationalen Notstand aus.",
+     "ex_en": "After the earthquake the government declared a national emergency.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Ausnahmezustand",
+     "en": "legal state of emergency suspending normal rules",
+     "pos": "noun",
+     "plural": "die Ausnahmezustände",
+     "ex": "Während des Ausnahmezustands waren Demonstrationen verboten.",
+     "ex_en": "During the suspension of normal rule demonstrations were banned.",
+     "use": "produce"
+    },
+    {
+     "de": "das Grundrecht",
+     "en": "basic right guaranteed by the constitution",
+     "pos": "noun",
+     "plural": "die Grundrechte",
+     "ex": "Die Meinungsfreiheit ist ein Grundrecht, das auch unbequeme Ansichten schützt.",
+     "ex_en": "Freedom of opinion is a basic right that also protects uncomfortable views.",
+     "use": "produce"
+    },
+    {
+     "de": "die Versammlungsfreiheit",
+     "en": "freedom of assembly",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Versammlungsfreiheit gilt auch für Demonstrationen, die der Regierung nicht gefallen.",
+     "ex_en": "Freedom of assembly also applies to demonstrations the government doesn't like.",
+     "use": "produce"
+    },
+    {
+     "de": "verfassungswidrig",
+     "en": "unconstitutional",
+     "pos": "adj",
+     "ex": "Die Richter hielten die Regelung für verfassungswidrig.",
+     "ex_en": "The judges considered the rule to be unconstitutional.",
+     "use": "produce"
+    },
+    {
+     "de": "die Zivilgesellschaft",
+     "en": "civil society (citizens' groups independent of the state)",
+     "pos": "noun",
+     "plural": "die Zivilgesellschaften",
+     "ex": "Eine starke Zivilgesellschaft ist für jede Demokratie unverzichtbar.",
+     "ex_en": "A strong civil society is indispensable to every democracy.",
+     "use": "produce"
+    },
+    {
+     "de": "die Daseinsvorsorge",
+     "en": "public provision of basic services such as water, power and transport",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Krankenhäuser gehören zur staatlichen Daseinsvorsorge.",
+     "ex_en": "Hospitals are part of the state's provision of basic services.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-2-diplomatie",
+   "title": "Diplomatie und internationale Konflikte",
+   "title_en": "Diplomacy and international conflict",
+   "words": [
+    {
+     "de": "die Diplomatie",
+     "en": "diplomacy; also tact",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Konflikt lässt sich nur durch Diplomatie lösen.",
+     "ex_en": "The conflict can only be resolved through diplomacy.",
+     "use": "produce"
+    },
+    {
+     "de": "der Botschafter",
+     "en": "ambassador",
+     "pos": "noun",
+     "plural": "die Botschafter",
+     "ex": "Das Außenministerium bestellte den Botschafter ein.",
+     "ex_en": "The foreign ministry summoned the ambassador.",
+     "use": "produce"
+    },
+    {
+     "de": "das Gipfeltreffen",
+     "en": "summit meeting of heads of government",
+     "pos": "noun",
+     "plural": "die Gipfeltreffen",
+     "ex": "Beim Gipfeltreffen in Brüssel einigte man sich auf neue Hilfen.",
+     "ex_en": "At the summit in Brussels they agreed on new aid.",
+     "use": "produce"
+    },
+    {
+     "de": "das Völkerrecht",
+     "en": "international law",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Angriff verstößt eindeutig gegen das Völkerrecht.",
+     "ex_en": "The attack clearly violates international law.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Menschenrechtsverletzung",
+     "en": "human rights violation",
+     "pos": "noun",
+     "plural": "die Menschenrechtsverletzungen",
+     "ex": "Der Bericht dokumentiert zahlreiche Menschenrechtsverletzungen.",
+     "ex_en": "The report documents numerous human rights violations.",
+     "use": "produce"
+    },
+    {
+     "de": "die Sanktion",
+     "en": "sanction",
+     "pos": "noun",
+     "plural": "die Sanktionen",
+     "ex": "Die EU beschloss weitere Sanktionen gegen das Regime.",
+     "ex_en": "The EU decided on further sanctions against the regime.",
+     "use": "produce"
+    },
+    {
+     "de": "das Embargo",
+     "en": "embargo",
+     "pos": "noun",
+     "plural": "die Embargos",
+     "ex": "Wegen des Embargos dürfen keine Waffen geliefert werden.",
+     "ex_en": "Because of the embargo no weapons may be supplied.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Waffenstillstand",
+     "en": "formal truce agreed between warring parties",
+     "pos": "noun",
+     "plural": "die Waffenstillstände",
+     "ex": "Nach Monaten der Kämpfe wurde endlich ein Waffenstillstand unterzeichnet.",
+     "ex_en": "After months of fighting a formal truce was finally signed.",
+     "use": "produce"
+    },
+    {
+     "de": "die Waffenruhe",
+     "en": "temporary ceasefire, often short and local",
+     "pos": "noun",
+     "plural": "die Waffenruhen",
+     "ex": "Die Waffenruhe hielt nur wenige Stunden.",
+     "ex_en": "The temporary ceasefire lasted only a few hours.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Annexion",
+     "en": "annexation",
+     "pos": "noun",
+     "plural": "die Annexionen",
+     "ex": "Die Annexion der Halbinsel wurde international nicht anerkannt.",
+     "ex_en": "The annexation of the peninsula was not recognised internationally.",
+     "use": "recognise"
+    },
+    {
+     "de": "annektieren",
+     "en": "to annex",
+     "pos": "verb",
+     "forms": "annektiert, annektierte, hat annektiert",
+     "ex": "Das Gebiet wurde 2014 völkerrechtswidrig annektiert.",
+     "ex_en": "The territory was annexed in violation of international law in 2014.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Aufrüstung",
+     "en": "building up of a country's military strength",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Aufrüstung verschlingt einen großen Teil des Staatshaushalts.",
+     "ex_en": "The arms build-up swallows a large part of the state budget.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Abrüstung",
+     "en": "reduction of a country's weapons",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Beide Staaten verpflichteten sich zur atomaren Abrüstung.",
+     "ex_en": "Both states committed themselves to reducing their nuclear weapons.",
+     "use": "produce"
+    },
+    {
+     "de": "die Abschreckung",
+     "en": "deterrence through military strength",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Strategie der Abschreckung prägte die Sicherheitspolitik über Jahrzehnte.",
+     "ex_en": "The strategy of deterrence shaped security policy for decades.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Streitkräfte (Pl.)",
+     "en": "armed forces",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Die Streitkräfte wurden in höchste Alarmbereitschaft versetzt.",
+     "ex_en": "The armed forces were put on the highest alert.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Wehrpflicht",
+     "en": "compulsory military service",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "In Deutschland wurde die Wehrpflicht 2011 ausgesetzt.",
+     "ex_en": "In Germany compulsory military service was suspended in 2011.",
+     "use": "produce"
+    },
+    {
+     "de": "der Binnenmarkt",
+     "en": "single internal market (for example of the EU)",
+     "pos": "noun",
+     "plural": "die Binnenmärkte",
+     "ex": "Im europäischen Binnenmarkt können Waren frei gehandelt werden.",
+     "ex_en": "Goods can be traded freely in the European single market.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Beitritt",
+     "en": "joining; accession to an organisation or alliance",
+     "pos": "noun",
+     "plural": "die Beitritte",
+     "ex": "Der Beitritt zur EU setzt tiefgreifende Reformen voraus.",
+     "ex_en": "Joining the EU requires far-reaching reforms.",
+     "use": "produce"
+    },
+    {
+     "de": "das Vetorecht",
+     "en": "right of veto",
+     "pos": "noun",
+     "plural": "die Vetorechte",
+     "ex": "Mit seinem Vetorecht verhinderte das Land die Resolution.",
+     "ex_en": "With its right of veto the country prevented the resolution.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Richtlinie",
+     "en": "directive (an EU law that members must transpose); guideline",
+     "pos": "noun",
+     "plural": "die Richtlinien",
+     "ex": "Die Richtlinie der EU muss bis Jahresende in nationales Recht umgesetzt werden.",
+     "ex_en": "The EU directive must be transposed into national law by the end of the year.",
+     "use": "produce"
+    },
+    {
+     "de": "die Hegemonie",
+     "en": "hegemony",
+     "pos": "noun",
+     "plural": "die Hegemonien",
+     "ex": "Die Hegemonie der USA wird zunehmend von China herausgefordert.",
+     "ex_en": "US hegemony is increasingly being challenged by China.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Großmacht",
+     "en": "great power (a state with worldwide influence)",
+     "pos": "noun",
+     "plural": "die Großmächte",
+     "ex": "Beide Großmächte kämpfen um Einfluss in Zentralasien.",
+     "ex_en": "Both world powers are fighting for influence in Central Asia.",
+     "use": "produce"
+    },
+    {
+     "de": "der Geheimdienst",
+     "en": "secret service",
+     "pos": "noun",
+     "plural": "die Geheimdienste",
+     "ex": "Der Geheimdienst hatte die Telefone mehrerer Politiker abgehört.",
+     "ex_en": "The secret service had tapped several politicians' phones.",
+     "use": "produce"
+    },
+    {
+     "de": "die Spionage",
+     "en": "espionage, spying",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Diplomat wurde wegen Spionage ausgewiesen.",
+     "ex_en": "The diplomat was expelled for spying.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Bündnis",
+     "en": "alliance (between states, parties or organisations)",
+     "pos": "noun",
+     "plural": "die Bündnisse",
+     "ex": "Die NATO ist das wichtigste militärische Bündnis des Westens.",
+     "ex_en": "NATO is the West's most important military alliance.",
+     "use": "produce"
+    },
+    {
+     "de": "der Stellvertreterkrieg",
+     "en": "proxy war",
+     "pos": "noun",
+     "plural": "die Stellvertreterkriege",
+     "ex": "In dem Land tobt längst ein Stellvertreterkrieg zwischen Regionalmächten.",
+     "ex_en": "A proxy war between regional powers has long been raging in that country.",
+     "use": "recognise"
+    },
+    {
+     "de": "intervenieren",
+     "en": "to intervene",
+     "pos": "verb",
+     "forms": "interveniert, intervenierte, hat interveniert",
+     "ex": "Die Nachbarstaaten intervenierten, um das Blutvergießen zu beenden.",
+     "ex_en": "The neighbouring states intervened to end the bloodshed.",
+     "use": "produce"
+    },
+    {
+     "de": "eskalieren",
+     "en": "to escalate",
+     "pos": "verb",
+     "forms": "eskaliert, eskalierte, ist eskaliert",
+     "ex": "Der Streit um die Grenze ist in den letzten Wochen eskaliert.",
+     "ex_en": "The border dispute has escalated in recent weeks.",
+     "use": "produce"
+    },
+    {
+     "de": "deeskalieren",
+     "en": "to de-escalate",
+     "pos": "verb",
+     "forms": "deeskaliert, deeskalierte, hat deeskaliert",
+     "ex": "Die Polizei versuchte, die Lage durch Gespräche zu deeskalieren.",
+     "ex_en": "The police tried to de-escalate the situation through talks.",
+     "use": "recognise"
+    },
+    {
+     "de": "verhängen über + Akk.",
+     "en": "to impose (a sanction, a ban or a curfew)",
+     "pos": "verb",
+     "forms": "verhängt, verhängte, hat verhängt",
+     "ex": "Die Behörden verhängten eine Ausgangssperre über die Stadt.",
+     "ex_en": "The authorities imposed a curfew on the city.",
+     "use": "recognise"
+    },
+    {
+     "de": "bilateral",
+     "en": "bilateral",
+     "pos": "adj",
+     "ex": "Die beiden Staaten schlossen ein bilaterales Handelsabkommen.",
+     "ex_en": "The two states concluded a bilateral trade agreement.",
+     "use": "recognise"
+    },
+    {
+     "de": "multilateral",
+     "en": "multilateral",
+     "pos": "adj",
+     "ex": "Solche Probleme lassen sich nur auf multilateraler Ebene lösen.",
+     "ex_en": "Problems like this can only be solved at a multilateral level.",
+     "use": "recognise"
+    },
+    {
+     "de": "geopolitisch",
+     "en": "geopolitical",
+     "pos": "adj",
+     "ex": "Der Hafen hat eine enorme geopolitische Bedeutung.",
+     "ex_en": "The port is of enormous geopolitical importance.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-2-gericht",
+   "title": "Vor Gericht",
+   "title_en": "In court",
+   "words": [
+    {
+     "de": "die Anklage",
+     "en": "criminal charge; indictment",
+     "pos": "noun",
+     "plural": "die Anklagen",
+     "ex": "Die Staatsanwaltschaft erhob Anklage wegen Betrugs.",
+     "ex_en": "The public prosecutor brought a charge of fraud.",
+     "use": "produce"
+    },
+    {
+     "de": "anklagen wegen + Gen.",
+     "en": "to charge someone with a crime; separable",
+     "pos": "verb",
+     "forms": "klagt an, klagte an, hat angeklagt",
+     "ex": "Er wurde wegen Mordes angeklagt.",
+     "ex_en": "He was charged with murder.",
+     "use": "produce"
+    },
+    {
+     "de": "verklagen auf + Akk.",
+     "en": "to sue (a person or firm, for something)",
+     "pos": "verb",
+     "forms": "verklagt, verklagte, hat verklagt",
+     "ex": "Die Mieterin verklagte den Vermieter auf Schadensersatz.",
+     "ex_en": "The tenant sued the landlord for damages.",
+     "use": "produce"
+    },
+    {
+     "de": "die Staatsanwaltschaft",
+     "en": "public prosecutor's office",
+     "pos": "noun",
+     "plural": "die Staatsanwaltschaften",
+     "ex": "Die Staatsanwaltschaft ermittelt gegen den früheren Vorstand.",
+     "ex_en": "The public prosecutor's office is investigating the former board.",
+     "use": "produce"
+    },
+    {
+     "de": "der Verteidiger",
+     "en": "defence lawyer",
+     "pos": "noun",
+     "plural": "die Verteidiger",
+     "ex": "Sein Verteidiger plädierte auf Freispruch.",
+     "ex_en": "His defence lawyer pleaded for an acquittal.",
+     "use": "produce"
+    },
+    {
+     "de": "das Plädoyer",
+     "en": "closing speech in court; also a passionate plea for a cause",
+     "pos": "noun",
+     "plural": "die Plädoyers",
+     "ex": "In ihrem Plädoyer sprach die Anwältin von einem Justizversagen.",
+     "ex_en": "In her closing speech the lawyer spoke of a failure of justice.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Schöffe",
+     "en": "lay judge (a citizen who sits on a criminal court)",
+     "pos": "noun",
+     "plural": "die Schöffen",
+     "ex": "Neben den Berufsrichtern entscheiden auch zwei Schöffen über das Urteil.",
+     "ex_en": "Alongside the professional judges two lay judges also decide on the verdict.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Sachverständige",
+     "en": "expert witness (adjectival noun, also used of a woman with die)",
+     "pos": "noun",
+     "plural": "die Sachverständigen",
+     "ex": "Der Sachverständige hielt den Täter für voll schuldfähig.",
+     "ex_en": "The expert witness considered the offender to be fully responsible.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Revision",
+     "en": "appeal on points of law only",
+     "pos": "noun",
+     "plural": "die Revisionen",
+     "ex": "Die Verteidigung kündigte an, Revision einzulegen.",
+     "ex_en": "The defence announced that it would appeal on points of law.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Rechtsmittel",
+     "en": "legal remedy, such as an appeal against a decision",
+     "pos": "noun",
+     "plural": "die Rechtsmittel",
+     "ex": "Gegen dieses Urteil können Sie innerhalb eines Monats Rechtsmittel einlegen.",
+     "ex_en": "You can lodge an appeal against this judgment within a month.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Beweismittel",
+     "en": "piece of evidence admitted in court",
+     "pos": "noun",
+     "plural": "die Beweismittel",
+     "ex": "Das heimlich aufgenommene Video ist als Beweismittel nicht zugelassen.",
+     "ex_en": "The secretly recorded video is not admissible as evidence.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Indiz",
+     "en": "circumstantial clue pointing to guilt, not direct proof",
+     "pos": "noun",
+     "plural": "die Indizien",
+     "ex": "Das Gericht verurteilte ihn allein aufgrund von Indizien.",
+     "ex_en": "The court convicted him on circumstantial evidence alone.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Freispruch",
+     "en": "acquittal",
+     "pos": "noun",
+     "plural": "die Freisprüche",
+     "ex": "Nach zwei Jahren Prozess endete das Verfahren mit einem Freispruch.",
+     "ex_en": "After two years of trial the proceedings ended with an acquittal.",
+     "use": "produce"
+    },
+    {
+     "de": "der Schuldspruch",
+     "en": "verdict of guilty",
+     "pos": "noun",
+     "plural": "die Schuldsprüche",
+     "ex": "Der Schuldspruch löste im Gerichtssaal Tumulte aus.",
+     "ex_en": "The guilty verdict caused uproar in the courtroom.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Strafmaß",
+     "en": "severity of the sentence imposed",
+     "pos": "noun",
+     "plural": "die Strafmaße",
+     "ex": "Über das Strafmaß entscheidet das Gericht erst nächste Woche.",
+     "ex_en": "The court will not decide on the severity of the sentence until next week.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Bewährung",
+     "en": "probation; a suspended sentence",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Sie erhielt zwei Jahre auf Bewährung.",
+     "ex_en": "She was given a two-year suspended sentence.",
+     "use": "produce"
+    },
+    {
+     "de": "die Haftstrafe",
+     "en": "prison sentence",
+     "pos": "noun",
+     "plural": "die Haftstrafen",
+     "ex": "Der Betrüger muss eine mehrjährige Haftstrafe antreten.",
+     "ex_en": "The fraudster has to begin a prison sentence of several years.",
+     "use": "produce"
+    },
+    {
+     "de": "die Untersuchungshaft",
+     "en": "custody while awaiting trial",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Wegen Fluchtgefahr bleibt der Verdächtige in Untersuchungshaft.",
+     "ex_en": "Because he might flee, the suspect remains in custody until the trial.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Geldbuße",
+     "en": "administrative fine for a minor offence (not a criminal penalty)",
+     "pos": "noun",
+     "plural": "die Geldbußen",
+     "ex": "Wegen zu schnellen Fahrens musste sie eine Geldbuße zahlen.",
+     "ex_en": "She had to pay a fine for speeding.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Gesetzeslücke",
+     "en": "legal loophole",
+     "pos": "noun",
+     "plural": "die Gesetzeslücken",
+     "ex": "Die Firma nutzte eine Gesetzeslücke, um Steuern zu sparen.",
+     "ex_en": "The company used a legal loophole to save tax.",
+     "use": "produce"
+    },
+    {
+     "de": "der Mandant",
+     "en": "a lawyer's client",
+     "pos": "noun",
+     "plural": "die Mandanten",
+     "ex": "Die Anwältin riet ihrem Mandanten, die Aussage zu verweigern.",
+     "ex_en": "The lawyer advised her client to refuse to make a statement.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Amtsgericht",
+     "en": "local court (the lowest level of ordinary courts in Germany)",
+     "pos": "noun",
+     "plural": "die Amtsgerichte",
+     "ex": "Kleinere Streitfälle werden beim Amtsgericht verhandelt.",
+     "ex_en": "Smaller disputes are heard at the local court.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Justizirrtum",
+     "en": "miscarriage of justice",
+     "pos": "noun",
+     "plural": "die Justizirrtümer",
+     "ex": "Erst nach 20 Jahren stellte sich der Fall als Justizirrtum heraus.",
+     "ex_en": "Only after 20 years did the case turn out to be a miscarriage of justice.",
+     "use": "recognise"
+    },
+    {
+     "de": "vernehmen",
+     "en": "to question formally (a witness or suspect); also, in literary use, to hear",
+     "pos": "verb",
+     "forms": "vernimmt, vernahm, hat vernommen",
+     "ex": "Die Polizei vernahm den Zeugen mehrere Stunden lang.",
+     "ex_en": "The police questioned the witness for several hours.",
+     "use": "recognise"
+    },
+    {
+     "de": "gestehen",
+     "en": "to confess (a crime or something embarrassing)",
+     "pos": "verb",
+     "forms": "gesteht, gestand, hat gestanden",
+     "ex": "Nach langem Leugnen gestand er die Tat.",
+     "ex_en": "After denying it for a long time he confessed to the deed.",
+     "use": "produce"
+    },
+    {
+     "de": "leugnen",
+     "en": "to deny (a fact or guilt), often against the evidence",
+     "pos": "verb",
+     "forms": "leugnet, leugnete, hat geleugnet",
+     "ex": "Trotz der Beweise leugnet die Angeklagte jede Schuld.",
+     "ex_en": "Despite the evidence the accused denies all guilt.",
+     "use": "produce"
+    },
+    {
+     "de": "begnadigen",
+     "en": "to pardon; to cancel a convicted person's sentence",
+     "pos": "verb",
+     "forms": "begnadigt, begnadigte, hat begnadigt",
+     "ex": "Der Präsident begnadigte mehrere politische Gefangene.",
+     "ex_en": "The president pardoned several political prisoners.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-2-straftaten",
+   "title": "Straftaten und Ermittlungen",
+   "title_en": "Crimes and investigations",
+   "words": [
+    {
+     "de": "der Tatverdächtige",
+     "en": "person suspected of a crime (adjectival noun, also used of a woman with die)",
+     "pos": "noun",
+     "plural": "die Tatverdächtigen",
+     "ex": "Der Tatverdächtige wurde noch am selben Abend gefasst.",
+     "ex_en": "The suspect was caught that same evening.",
+     "use": "produce"
+    },
+    {
+     "de": "die Ermittlung",
+     "en": "investigation, mostly plural: official inquiries by police or prosecutors",
+     "pos": "noun",
+     "plural": "die Ermittlungen",
+     "ex": "Die Ermittlungen gegen den Manager wurden eingestellt.",
+     "ex_en": "The investigations into the manager were dropped.",
+     "use": "produce"
+    },
+    {
+     "de": "der Haftbefehl",
+     "en": "arrest warrant",
+     "pos": "noun",
+     "plural": "die Haftbefehle",
+     "ex": "Gegen den flüchtigen Unternehmer liegt ein internationaler Haftbefehl vor.",
+     "ex_en": "There is an international arrest warrant for the fugitive businessman.",
+     "use": "produce"
+    },
+    {
+     "de": "das Geständnis",
+     "en": "confession",
+     "pos": "noun",
+     "plural": "die Geständnisse",
+     "ex": "Das Geständnis wirkte sich strafmildernd aus.",
+     "ex_en": "The confession had the effect of reducing the sentence.",
+     "use": "produce"
+    },
+    {
+     "de": "der Vorsatz",
+     "en": "criminal intent; also a firm resolution",
+     "pos": "noun",
+     "plural": "die Vorsätze",
+     "ex": "Das Gericht sah es als erwiesen an, dass er mit Vorsatz gehandelt hatte.",
+     "ex_en": "The court considered it proven that he had acted with intent.",
+     "use": "recognise"
+    },
+    {
+     "de": "vorsätzlich",
+     "en": "deliberate; with intent",
+     "pos": "adj",
+     "ex": "Das Feuer wurde offenbar vorsätzlich gelegt.",
+     "ex_en": "The fire was apparently started deliberately.",
+     "use": "produce"
+    },
+    {
+     "de": "die Fahrlässigkeit",
+     "en": "negligence (causing harm without intending it)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Arzt wurde wegen grober Fahrlässigkeit verurteilt.",
+     "ex_en": "The doctor was convicted of gross negligence.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Körperverletzung",
+     "en": "bodily harm; assault",
+     "pos": "noun",
+     "plural": "die Körperverletzungen",
+     "ex": "Nach der Schlägerei wurde er wegen Körperverletzung angezeigt.",
+     "ex_en": "After the brawl he was reported for assault.",
+     "use": "produce"
+    },
+    {
+     "de": "der Totschlag",
+     "en": "manslaughter (killing without the aggravating features of murder)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Gericht wertete die Tat nicht als Mord, sondern als Totschlag.",
+     "ex_en": "The court did not rate the act as murder, but as manslaughter.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Unterschlagung",
+     "en": "embezzlement",
+     "pos": "noun",
+     "plural": "die Unterschlagungen",
+     "ex": "Die Kassiererin wurde wegen Unterschlagung entlassen.",
+     "ex_en": "The cashier was dismissed for embezzlement.",
+     "use": "recognise"
+    },
+    {
+     "de": "unterschlagen",
+     "en": "to embezzle; to withhold (information); inseparable",
+     "pos": "verb",
+     "forms": "unterschlägt, unterschlug, hat unterschlagen",
+     "ex": "Der Vereinskassierer hatte über Jahre Spenden unterschlagen.",
+     "ex_en": "The club treasurer had embezzled donations for years.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Erpressung",
+     "en": "blackmail; extortion",
+     "pos": "noun",
+     "plural": "die Erpressungen",
+     "ex": "Die Bande lebte von der Erpressung kleiner Geschäftsleute.",
+     "ex_en": "The gang lived off extorting money from small business owners.",
+     "use": "produce"
+    },
+    {
+     "de": "erpressen",
+     "en": "to blackmail; to extort",
+     "pos": "verb",
+     "forms": "erpresst, erpresste, hat erpresst",
+     "ex": "Die Hacker erpressten das Krankenhaus mit gestohlenen Daten.",
+     "ex_en": "The hackers blackmailed the hospital with stolen data.",
+     "use": "produce"
+    },
+    {
+     "de": "die Bestechung",
+     "en": "bribery (the act of offering a bribe)",
+     "pos": "noun",
+     "plural": "die Bestechungen",
+     "ex": "Der Konzern zahlte wegen Bestechung eine Milliardenstrafe.",
+     "ex_en": "The corporation paid a fine of billions for bribery.",
+     "use": "produce"
+    },
+    {
+     "de": "bestechen",
+     "en": "to bribe; (of qualities) to impress",
+     "pos": "verb",
+     "forms": "besticht, bestach, hat bestochen",
+     "ex": "Der Bauunternehmer soll mehrere Beamte bestochen haben.",
+     "ex_en": "The building contractor is said to have bribed several officials.",
+     "use": "produce"
+    },
+    {
+     "de": "die Steuerhinterziehung",
+     "en": "tax evasion (illegal)",
+     "pos": "noun",
+     "plural": "die Steuerhinterziehungen",
+     "ex": "Der Fußballfunktionär saß wegen Steuerhinterziehung im Gefängnis.",
+     "ex_en": "The football official was in prison for tax evasion.",
+     "use": "produce"
+    },
+    {
+     "de": "die Geldwäsche",
+     "en": "money laundering",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Über das Café soll die Gruppe Geldwäsche betrieben haben.",
+     "ex_en": "The group is said to have laundered money through the café.",
+     "use": "produce"
+    },
+    {
+     "de": "der Hausfriedensbruch",
+     "en": "trespass (refusing to leave or entering without permission)",
+     "pos": "noun",
+     "plural": "die Hausfriedensbrüche",
+     "ex": "Die Aktivisten wurden wegen Hausfriedensbruchs angezeigt.",
+     "ex_en": "The activists were reported for trespassing.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Verleumdung",
+     "en": "slander; spreading statements one knows to be false",
+     "pos": "noun",
+     "plural": "die Verleumdungen",
+     "ex": "Die Politikerin klagte wegen Verleumdung gegen das Portal.",
+     "ex_en": "The politician sued the website for slander.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Volksverhetzung",
+     "en": "criminal incitement to hatred against a group of people",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Für seine Rede im Netz wurde er wegen Volksverhetzung verurteilt.",
+     "ex_en": "He was convicted of inciting hatred for his speech online.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sachbeschädigung",
+     "en": "criminal damage to property",
+     "pos": "noun",
+     "plural": "die Sachbeschädigungen",
+     "ex": "Graffiti an fremden Häusern gilt als Sachbeschädigung.",
+     "ex_en": "Graffiti on other people's buildings counts as criminal damage.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Notwehr",
+     "en": "self-defence",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Hausbesitzer gab an, in Notwehr gehandelt zu haben.",
+     "ex_en": "The home owner stated that he had acted in self-defence.",
+     "use": "produce"
+    },
+    {
+     "de": "der Tatort",
+     "en": "crime scene",
+     "pos": "noun",
+     "plural": "die Tatorte",
+     "ex": "Die Spurensicherung sucht am Tatort nach Fingerabdrücken.",
+     "ex_en": "The forensics team is searching the scene of the crime for fingerprints.",
+     "use": "produce"
+    },
+    {
+     "de": "die Vorstrafe",
+     "en": "previous conviction",
+     "pos": "noun",
+     "plural": "die Vorstrafen",
+     "ex": "Wegen seiner Vorstrafen fiel das Urteil härter aus.",
+     "ex_en": "Because of his previous convictions the sentence was harsher.",
+     "use": "recognise"
+    },
+    {
+     "de": "vorbestraft",
+     "en": "having a criminal record",
+     "pos": "adj",
+     "ex": "Der Mann ist bereits mehrfach wegen Einbruchs vorbestraft.",
+     "ex_en": "The man already has several convictions for burglary.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Beihilfe",
+     "en": "aiding and abetting; also a state financial grant",
+     "pos": "noun",
+     "plural": "die Beihilfen",
+     "ex": "Der Fahrer wurde wegen Beihilfe zum Raub verurteilt.",
+     "ex_en": "The driver was convicted of aiding and abetting the robbery.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Resozialisierung",
+     "en": "rehabilitation of offenders back into society",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Ziel des Strafvollzugs ist vor allem die Resozialisierung der Täter.",
+     "ex_en": "The main aim of the penal system is to bring offenders back into society.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-2-zivilrecht",
+   "title": "Verträge, Erbe und Haftung",
+   "title_en": "Contracts, inheritance and liability",
+   "words": [
+    {
+     "de": "der Widerruf",
+     "en": "revocation; withdrawing a declaration or contract",
+     "pos": "noun",
+     "plural": "die Widerrufe",
+     "ex": "Der Widerruf des Vertrags muss innerhalb von 14 Tagen erfolgen.",
+     "ex_en": "The contract must be cancelled within 14 days.",
+     "use": "produce"
+    },
+    {
+     "de": "widerrufen",
+     "en": "to revoke; to retract (an order, a statement); inseparable",
+     "pos": "verb",
+     "forms": "widerruft, widerrief, hat widerrufen",
+     "ex": "Die Zeugin widerrief ihre Aussage vor Gericht.",
+     "ex_en": "The witness retracted her statement in court.",
+     "use": "produce"
+    },
+    {
+     "de": "der Haftungsausschluss",
+     "en": "disclaimer; exclusion of liability",
+     "pos": "noun",
+     "plural": "die Haftungsausschlüsse",
+     "ex": "Ein Haftungsausschluss schützt den Anbieter nicht in jedem Fall.",
+     "ex_en": "A disclaimer does not protect the provider in every case.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Schadensersatz",
+     "en": "compensation for damage or loss",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Gericht sprach der Familie Schadensersatz zu.",
+     "ex_en": "The court awarded the family damages.",
+     "use": "produce"
+    },
+    {
+     "de": "das Schmerzensgeld",
+     "en": "compensation for pain and suffering",
+     "pos": "noun",
+     "plural": "die Schmerzensgelder",
+     "ex": "Nach dem Behandlungsfehler erhielt die Patientin Schmerzensgeld.",
+     "ex_en": "After the medical error the patient received compensation for pain and suffering.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Vertragsbruch",
+     "en": "breach of contract",
+     "pos": "noun",
+     "plural": "die Vertragsbrüche",
+     "ex": "Die Lieferung blieb aus, was einen klaren Vertragsbruch darstellt.",
+     "ex_en": "The delivery never came, which constitutes a clear breach of contract.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Klausel",
+     "en": "clause",
+     "pos": "noun",
+     "plural": "die Klauseln",
+     "ex": "Diese Klausel im Mietvertrag ist unwirksam.",
+     "ex_en": "This clause in the tenancy agreement is invalid.",
+     "use": "produce"
+    },
+    {
+     "de": "die Vertragspartei",
+     "en": "party to a contract",
+     "pos": "noun",
+     "plural": "die Vertragsparteien",
+     "ex": "Beide Vertragsparteien müssen der Änderung zustimmen.",
+     "ex_en": "Both parties to the contract must agree to the change.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Vorbehalt",
+     "en": "reservation; condition (with unter: provisionally)",
+     "pos": "noun",
+     "plural": "die Vorbehalte",
+     "ex": "Die Zusage gilt nur unter dem Vorbehalt der Finanzierung.",
+     "ex_en": "The promise is only valid subject to financing.",
+     "use": "produce"
+    },
+    {
+     "de": "einen Vergleich schließen",
+     "en": "to reach a settlement in a legal dispute",
+     "pos": "phrase",
+     "ex": "Die Parteien schlossen schließlich einen Vergleich.",
+     "ex_en": "The parties finally reached a settlement.",
+     "use": "recognise"
+    },
+    {
+     "de": "nichtig",
+     "en": "legally void",
+     "pos": "adj",
+     "ex": "Ein Vertrag, der gegen die guten Sitten verstößt, ist nichtig.",
+     "ex_en": "A contract that offends public morals is void.",
+     "use": "recognise"
+    },
+    {
+     "de": "geschäftsfähig",
+     "en": "legally able to enter into contracts",
+     "pos": "adj",
+     "ex": "Mit 18 Jahren ist man in Deutschland voll geschäftsfähig.",
+     "ex_en": "In Germany you have full legal capacity at 18.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Erbschaft",
+     "en": "inheritance (what someone receives)",
+     "pos": "noun",
+     "plural": "die Erbschaften",
+     "ex": "Auf eine größere Erbschaft fallen hohe Steuern an.",
+     "ex_en": "Large inheritances are subject to high taxes.",
+     "use": "produce"
+    },
+    {
+     "de": "das Testament",
+     "en": "will, testament",
+     "pos": "noun",
+     "plural": "die Testamente",
+     "ex": "In ihrem Testament vermachte sie das Haus einer Stiftung.",
+     "ex_en": "In her will she left the house to a foundation.",
+     "use": "produce"
+    },
+    {
+     "de": "vererben",
+     "en": "to leave to someone in a will; (of traits) to pass on",
+     "pos": "verb",
+     "forms": "vererbt, vererbte, hat vererbt",
+     "ex": "Sein Vermögen vererbte er dem örtlichen Tierheim.",
+     "ex_en": "He left his fortune to the local animal shelter.",
+     "use": "produce"
+    },
+    {
+     "de": "erben",
+     "en": "to inherit",
+     "pos": "verb",
+     "forms": "erbt, erbte, hat geerbt",
+     "ex": "Die Geschwister erbten das Haus zu gleichen Teilen.",
+     "ex_en": "The siblings inherited the house in equal shares.",
+     "use": "produce"
+    },
+    {
+     "de": "der Unterhalt",
+     "en": "maintenance payments to a child or former spouse; also upkeep",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Nach der Trennung muss er Unterhalt für die Kinder zahlen.",
+     "ex_en": "After the separation he has to pay maintenance for the children.",
+     "use": "produce"
+    },
+    {
+     "de": "das Sorgerecht",
+     "en": "custody of a child",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Gericht sprach beiden Elternteilen das gemeinsame Sorgerecht zu.",
+     "ex_en": "The court granted both parents joint custody.",
+     "use": "produce"
+    },
+    {
+     "de": "der Vormund",
+     "en": "legal guardian of a minor",
+     "pos": "noun",
+     "plural": "die Vormünder",
+     "ex": "Für das Waisenkind bestellte das Gericht einen Vormund.",
+     "ex_en": "The court appointed a guardian for the orphan.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Notar",
+     "en": "notary",
+     "pos": "noun",
+     "plural": "die Notare",
+     "ex": "Ein Hauskauf muss in Deutschland vor einem Notar beurkundet werden.",
+     "ex_en": "In Germany a house purchase has to be certified by a notary.",
+     "use": "produce"
+    },
+    {
+     "de": "die Beglaubigung",
+     "en": "official certification that a copy or signature is genuine",
+     "pos": "noun",
+     "plural": "die Beglaubigungen",
+     "ex": "Für die Beglaubigung der Zeugnisse verlangt das Amt fünf Euro.",
+     "ex_en": "The office charges five euros for certifying the school reports.",
+     "use": "recognise"
+    },
+    {
+     "de": "beglaubigen",
+     "en": "to certify officially as genuine",
+     "pos": "verb",
+     "forms": "beglaubigt, beglaubigte, hat beglaubigt",
+     "ex": "Die Kopie muss von einer Behörde beglaubigt werden.",
+     "ex_en": "The copy must be certified by an authority.",
+     "use": "produce"
+    },
+    {
+     "de": "die Pfändung",
+     "en": "seizure of assets for unpaid debts",
+     "pos": "noun",
+     "plural": "die Pfändungen",
+     "ex": "Weil er die Schulden nicht zahlte, kam es zur Pfändung seines Autos.",
+     "ex_en": "Because he didn't pay the debts, his car was seized.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Bürgschaft",
+     "en": "guarantee; pledge to pay if another person cannot",
+     "pos": "noun",
+     "plural": "die Bürgschaften",
+     "ex": "Für den Kredit musste der Vater eine Bürgschaft übernehmen.",
+     "ex_en": "The father had to act as guarantor for the loan.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Gewährleistung",
+     "en": "seller's statutory liability for defects in goods",
+     "pos": "noun",
+     "plural": "die Gewährleistungen",
+     "ex": "Auf gebrauchte Waren bietet der Händler ein Jahr Gewährleistung.",
+     "ex_en": "The dealer offers one year's statutory cover against defects on used goods.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Persönlichkeitsrecht",
+     "en": "right to privacy and to control one's own image",
+     "pos": "noun",
+     "plural": "die Persönlichkeitsrechte",
+     "ex": "Das Foto verletzt die Persönlichkeitsrechte der Betroffenen.",
+     "ex_en": "The photo violates the privacy rights of those affected.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-2-behoerden",
+   "title": "Behörden und Anträge",
+   "title_en": "Authorities and applications",
+   "words": [
+    {
+     "de": "der Sachbearbeiter",
+     "en": "clerk who deals with cases in an office",
+     "pos": "noun",
+     "plural": "die Sachbearbeiter",
+     "ex": "Der Sachbearbeiter bat um weitere Unterlagen.",
+     "ex_en": "The clerk dealing with the case asked for further documents.",
+     "use": "produce"
+    },
+    {
+     "de": "der Antragsteller",
+     "en": "applicant",
+     "pos": "noun",
+     "plural": "die Antragsteller",
+     "ex": "Antragsteller müssen ihr Einkommen der letzten drei Monate nachweisen.",
+     "ex_en": "Applicants must provide proof of their income for the last three months.",
+     "use": "produce"
+    },
+    {
+     "de": "bewilligen",
+     "en": "to grant (money or a request) officially",
+     "pos": "verb",
+     "forms": "bewilligt, bewilligte, hat bewilligt",
+     "ex": "Das Amt bewilligte der Familie einen Zuschuss für die Heizung.",
+     "ex_en": "The office granted the family a subsidy for the heating.",
+     "use": "produce"
+    },
+    {
+     "de": "fristgerecht",
+     "en": "within the time limit set",
+     "pos": "adj",
+     "ex": "Die Kündigung ging nicht fristgerecht ein.",
+     "ex_en": "The notice of termination was not received within the time limit.",
+     "use": "produce"
+    },
+    {
+     "de": "der Vordruck",
+     "en": "printed blank form to fill in",
+     "pos": "noun",
+     "plural": "die Vordrucke",
+     "ex": "Bitte verwenden Sie den Vordruck auf der Website des Amtes.",
+     "ex_en": "Please use the blank form on the office's website.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Aktenzeichen",
+     "en": "file reference number on official letters",
+     "pos": "noun",
+     "plural": "die Aktenzeichen",
+     "ex": "Bitte geben Sie bei jeder Anfrage das Aktenzeichen an.",
+     "ex_en": "Please quote the file reference with every enquiry.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Nachweis",
+     "en": "proof; documentary evidence of something",
+     "pos": "noun",
+     "plural": "die Nachweise",
+     "ex": "Ohne Nachweis der Krankenversicherung bekommt man kein Visum.",
+     "ex_en": "Without proof of health insurance you don't get a visa.",
+     "use": "produce"
+    },
+    {
+     "de": "einreichen",
+     "en": "to submit (documents, a complaint); separable",
+     "pos": "verb",
+     "forms": "reicht ein, reichte ein, hat eingereicht",
+     "ex": "Die Unterlagen müssen bis Freitag eingereicht werden.",
+     "ex_en": "The documents must be submitted by Friday.",
+     "use": "produce"
+    },
+    {
+     "de": "nachreichen",
+     "en": "to hand in later (a missing document); separable",
+     "pos": "verb",
+     "forms": "reicht nach, reichte nach, hat nachgereicht",
+     "ex": "Die Geburtsurkunde können Sie auch später nachreichen.",
+     "ex_en": "You can also hand in the birth certificate later.",
+     "use": "produce"
+    },
+    {
+     "de": "erteilen",
+     "en": "to give formally (permission, information, a lesson)",
+     "pos": "verb",
+     "forms": "erteilt, erteilte, hat erteilt",
+     "ex": "Das Ministerium erteilte der Firma die Erlaubnis zum Export.",
+     "ex_en": "The ministry gave the company formal permission to export.",
+     "use": "produce"
+    },
+    {
+     "de": "befristen",
+     "en": "to limit in time (a contract or permit)",
+     "pos": "verb",
+     "forms": "befristet, befristete, hat befristet",
+     "ex": "Die Stadt befristete die Erlaubnis auf zwei Jahre.",
+     "ex_en": "The city limited the permit to two years.",
+     "use": "produce"
+    },
+    {
+     "de": "anordnen",
+     "en": "to order officially; separable",
+     "pos": "verb",
+     "forms": "ordnet an, ordnete an, hat angeordnet",
+     "ex": "Die Behörde ordnete die Räumung des Gebäudes an.",
+     "ex_en": "The authority ordered the building to be cleared.",
+     "use": "produce"
+    },
+    {
+     "de": "einstufen als + Akk.",
+     "en": "to classify; to rate officially; separable",
+     "pos": "verb",
+     "forms": "stuft ein, stufte ein, hat eingestuft",
+     "ex": "Das Gebäude wurde als einsturzgefährdet eingestuft.",
+     "ex_en": "The building was classified as being in danger of collapse.",
+     "use": "produce"
+    },
+    {
+     "de": "amtlich",
+     "en": "official; issued by an authority",
+     "pos": "adj",
+     "ex": "Das amtliche Endergebnis der Wahl liegt erst morgen vor.",
+     "ex_en": "The official final result of the election will only be available tomorrow.",
+     "use": "produce"
+    },
+    {
+     "de": "behördlich",
+     "en": "by or relating to the authorities",
+     "pos": "adj",
+     "ex": "Das Fest wurde auf behördliche Anordnung abgesagt.",
+     "ex_en": "The festival was cancelled by order of the authorities.",
+     "use": "produce"
+    },
+    {
+     "de": "ordnungsgemäß",
+     "en": "properly; in accordance with the rules",
+     "pos": "adj",
+     "ex": "Die Abfälle wurden nicht ordnungsgemäß entsorgt.",
+     "ex_en": "The waste was not disposed of in accordance with the rules.",
+     "use": "recognise"
+    },
+    {
+     "de": "gebührenpflichtig",
+     "en": "subject to a charge or fee",
+     "pos": "adj",
+     "ex": "Die Verlängerung des Ausweises ist gebührenpflichtig.",
+     "ex_en": "Renewing the identity card incurs a fee.",
+     "use": "recognise"
+    },
+    {
+     "de": "befugt",
+     "en": "authorised; having the official power to do something",
+     "pos": "adj",
+     "ex": "Nur die Polizei ist befugt, die Personalien zu überprüfen.",
+     "ex_en": "Only the police are authorised to check personal details.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Meldepflicht",
+     "en": "legal duty to register (one's address, a disease)",
+     "pos": "noun",
+     "plural": "die Meldepflichten",
+     "ex": "In Deutschland besteht eine Meldepflicht für jeden Wohnsitz.",
+     "ex_en": "In Germany there is a legal duty to register every place of residence.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Standesamt",
+     "en": "registry office for births, marriages and deaths",
+     "pos": "noun",
+     "plural": "die Standesämter",
+     "ex": "Die Trauung fand auf dem Standesamt im Rathaus statt.",
+     "ex_en": "The wedding took place at the registry office in the town hall.",
+     "use": "produce"
+    },
+    {
+     "de": "das Ordnungsamt",
+     "en": "municipal office for public order, parking fines and the like",
+     "pos": "noun",
+     "plural": "die Ordnungsämter",
+     "ex": "Das Ordnungsamt kontrolliert die Einhaltung der Lärmschutzregeln.",
+     "ex_en": "The municipal public order office checks compliance with the noise rules.",
+     "use": "produce"
+    },
+    {
+     "de": "das Führungszeugnis",
+     "en": "official certificate of (no) criminal record",
+     "pos": "noun",
+     "plural": "die Führungszeugnisse",
+     "ex": "Wer mit Kindern arbeitet, muss ein Führungszeugnis vorlegen.",
+     "ex_en": "Anyone working with children has to present a certificate of no criminal record.",
+     "use": "produce"
+    },
+    {
+     "de": "die Satzung",
+     "en": "statutes; rules of an association or a municipality",
+     "pos": "noun",
+     "plural": "die Satzungen",
+     "ex": "Laut Satzung wählt der Verein jedes Jahr einen neuen Vorstand.",
+     "ex_en": "According to its statutes the association elects a new board each year.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Ermessen",
+     "en": "discretion; an official's freedom to decide",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Entscheidung liegt im Ermessen der Behörde.",
+     "ex_en": "The decision is at the authority's discretion.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Bürokratieabbau",
+     "en": "cutting of red tape",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Jede Regierung verspricht Bürokratieabbau, doch selten geschieht viel.",
+     "ex_en": "Every government promises to cut red tape, but rarely does much happen.",
+     "use": "recognise"
+    },
+    {
+     "de": "bürokratisch",
+     "en": "bureaucratic",
+     "pos": "adj",
+     "ex": "Das Verfahren ist so bürokratisch, dass viele aufgeben.",
+     "ex_en": "The procedure is so bureaucratic that many give up.",
+     "use": "produce"
+    },
+    {
+     "de": "der Landkreis",
+     "en": "rural administrative district in Germany",
+     "pos": "noun",
+     "plural": "die Landkreise",
+     "ex": "Der Landkreis schließt zwei seiner kleineren Krankenhäuser.",
+     "ex_en": "The rural district is closing two of its smaller hospitals.",
+     "use": "produce"
+    },
+    {
+     "de": "die Sozialleistung",
+     "en": "social benefit paid by the state",
+     "pos": "noun",
+     "plural": "die Sozialleistungen",
+     "ex": "Rund jeder zehnte Einwohner bezieht Sozialleistungen.",
+     "ex_en": "Around one resident in ten receives social benefits.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-2-ungleichheit",
+   "title": "Ungleichheit und Gleichstellung",
+   "title_en": "Inequality and equal treatment",
+   "words": [
+    {
+     "de": "die Chancengerechtigkeit",
+     "en": "fair opportunities regardless of background",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Mehr Ganztagsschulen sollen die Chancengerechtigkeit erhöhen.",
+     "ex_en": "More all-day schools are meant to make opportunities fairer.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Bildungsgerechtigkeit",
+     "en": "fair access to education for all social groups",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Studien zeigen, dass es um die Bildungsgerechtigkeit in Deutschland schlecht bestellt ist.",
+     "ex_en": "Studies show that fair access to schooling in Germany is in a poor state.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kinderarmut",
+     "en": "child poverty",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Kinderarmut ist trotz guter Wirtschaftslage gestiegen.",
+     "ex_en": "Child poverty has risen despite the good economic situation.",
+     "use": "produce"
+    },
+    {
+     "de": "die Unterschicht",
+     "en": "lower class of society",
+     "pos": "noun",
+     "plural": "die Unterschichten",
+     "ex": "Der Roman schildert das Leben der städtischen Unterschicht.",
+     "ex_en": "The novel depicts the life of the urban lower class.",
+     "use": "produce"
+    },
+    {
+     "de": "die Oberschicht",
+     "en": "upper class of society",
+     "pos": "noun",
+     "plural": "die Oberschichten",
+     "ex": "Der Zugang zu dieser Universität blieb lange der Oberschicht vorbehalten.",
+     "ex_en": "Access to this university was long reserved for the upper class.",
+     "use": "produce"
+    },
+    {
+     "de": "die Elite",
+     "en": "elite",
+     "pos": "noun",
+     "plural": "die Eliten",
+     "ex": "Populisten stellen sich gern gegen die politische Elite.",
+     "ex_en": "Populists like to set themselves against the political elite.",
+     "use": "produce"
+    },
+    {
+     "de": "der soziale Aufstieg",
+     "en": "upward social mobility",
+     "pos": "phrase",
+     "ex": "Bildung gilt noch immer als Schlüssel zum sozialen Aufstieg.",
+     "ex_en": "Education is still regarded as the key to upward social mobility.",
+     "use": "produce"
+    },
+    {
+     "de": "die Abstiegsangst",
+     "en": "fear of losing one's social status",
+     "pos": "noun",
+     "plural": "die Abstiegsängste",
+     "ex": "Die Abstiegsangst treibt auch gut verdienende Familien um.",
+     "ex_en": "The fear of slipping down the social ladder worries well-paid families too.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Prekariat",
+     "en": "precariat",
+     "pos": "noun",
+     "plural": "die Prekariate",
+     "ex": "Viele Paketboten gehören zum neuen Prekariat.",
+     "ex_en": "Many parcel couriers belong to the new precariat.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Parallelgesellschaft",
+     "en": "community living apart from mainstream society by its own rules",
+     "pos": "noun",
+     "plural": "die Parallelgesellschaften",
+     "ex": "Die Sorge vor Parallelgesellschaften prägt die Debatte seit Jahren.",
+     "ex_en": "Concern about parallel societies has shaped the debate for years.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Existenzminimum",
+     "en": "minimum income needed to live",
+     "pos": "noun",
+     "plural": "die Existenzminima",
+     "ex": "Der Staat muss das Existenzminimum jedes Bürgers sichern.",
+     "ex_en": "The state has to secure every citizen's minimum means of living.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Grundeinkommen",
+     "en": "basic income paid to everyone by the state",
+     "pos": "noun",
+     "plural": "die Grundeinkommen",
+     "ex": "In einem Modellversuch erhielten 120 Menschen ein bedingungsloses Grundeinkommen.",
+     "ex_en": "In a pilot project 120 people received an unconditional state income.",
+     "use": "produce"
+    },
+    {
+     "de": "das Gemeinwohl",
+     "en": "the common good",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Eigentum soll laut Grundgesetz zugleich dem Gemeinwohl dienen.",
+     "ex_en": "According to the Basic Law, property should also serve the common good.",
+     "use": "produce"
+    },
+    {
+     "de": "das Lohngefälle",
+     "en": "pay gap between groups or regions",
+     "pos": "noun",
+     "plural": "die Lohngefälle",
+     "ex": "Zwischen Ost und West besteht noch immer ein deutliches Lohngefälle.",
+     "ex_en": "There is still a clear difference in pay between east and west.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Milieu",
+     "en": "milieu, social environment",
+     "pos": "noun",
+     "plural": "die Milieus",
+     "ex": "Sie stammt aus einem bürgerlichen Milieu in Süddeutschland.",
+     "ex_en": "She comes from a middle-class milieu in southern Germany.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sozialisation",
+     "en": "socialisation",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Sozialisation prägt auch unser Verhältnis zum Geld.",
+     "ex_en": "Socialisation also shapes our relationship with money.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Prestige",
+     "en": "prestige",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Pflegeberufe haben trotz ihrer Bedeutung wenig Prestige.",
+     "ex_en": "Despite their importance, nursing jobs have little prestige.",
+     "use": "recognise"
+    },
+    {
+     "de": "verarmen",
+     "en": "to become poor; to sink into poverty",
+     "pos": "verb",
+     "forms": "verarmt, verarmte, ist verarmt",
+     "ex": "Nach dem Krieg verarmten viele einst wohlhabende Familien.",
+     "ex_en": "After the war many formerly wealthy families became poor.",
+     "use": "recognise"
+    },
+    {
+     "de": "umverteilen",
+     "en": "to redistribute (wealth); separable",
+     "pos": "verb",
+     "forms": "verteilt um, verteilte um, hat umverteilt",
+     "ex": "Die Partei will Vermögen stärker von oben nach unten umverteilen.",
+     "ex_en": "The party wants to redistribute wealth more from top to bottom.",
+     "use": "recognise"
+    },
+    {
+     "de": "spalten",
+     "en": "to split; to divide (a group, a society)",
+     "pos": "verb",
+     "forms": "spaltet, spaltete, hat gespalten",
+     "ex": "Die Frage hat die Gesellschaft tief gespalten.",
+     "ex_en": "The question has deeply divided society.",
+     "use": "produce"
+    },
+    {
+     "de": "privilegiert",
+     "en": "privileged",
+     "pos": "adj",
+     "ex": "Sie wuchs in privilegierten Verhältnissen auf.",
+     "ex_en": "She grew up in privileged circumstances.",
+     "use": "produce"
+    },
+    {
+     "de": "sozialverträglich",
+     "en": "acceptable in its effects on people, especially the poorer",
+     "pos": "adj",
+     "ex": "Der Stellenabbau soll sozialverträglich erfolgen.",
+     "ex_en": "The job cuts are to be made in a socially acceptable way.",
+     "use": "recognise"
+    },
+    {
+     "de": "ausgrenzen",
+     "en": "to exclude; to push out of a group; separable",
+     "pos": "verb",
+     "forms": "grenzt aus, grenzte aus, hat ausgegrenzt",
+     "ex": "In der Schule wurden die Kinder wegen ihrer Herkunft ausgegrenzt.",
+     "ex_en": "At school the children were excluded because of their background.",
+     "use": "produce"
+    },
+    {
+     "de": "die Frauenquote",
+     "en": "required minimum share of women, for example on company boards",
+     "pos": "noun",
+     "plural": "die Frauenquoten",
+     "ex": "Die Frauenquote in Aufsichtsräten ist politisch umstritten.",
+     "ex_en": "The required share of women on supervisory boards is politically controversial.",
+     "use": "produce"
+    },
+    {
+     "de": "das Patriarchat",
+     "en": "patriarchy",
+     "pos": "noun",
+     "plural": "die Patriarchate",
+     "ex": "Die Autorin beschreibt, wie das Patriarchat bis heute nachwirkt.",
+     "ex_en": "The author describes how patriarchy still has effects today.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Rollenbild",
+     "en": "idea of how a man or woman is expected to behave",
+     "pos": "noun",
+     "plural": "die Rollenbilder",
+     "ex": "Werbung verstärkt oft traditionelle Rollenbilder.",
+     "ex_en": "Advertising often reinforces traditional ideas of gender roles.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Feminismus",
+     "en": "feminism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Feminismus der 1970er-Jahre veränderte das Familienrecht.",
+     "ex_en": "The feminism of the 1970s changed family law.",
+     "use": "produce"
+    },
+    {
+     "de": "der Antisemitismus",
+     "en": "antisemitism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Zentralrat warnte vor wachsendem Antisemitismus.",
+     "ex_en": "The Central Council warned of growing antisemitism.",
+     "use": "produce"
+    },
+    {
+     "de": "der Sexismus",
+     "en": "sexism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Kampagne macht auf Sexismus am Arbeitsplatz aufmerksam.",
+     "ex_en": "The campaign draws attention to sexism in the workplace.",
+     "use": "produce"
+    },
+    {
+     "de": "die Stigmatisierung",
+     "en": "stigmatisation",
+     "pos": "noun",
+     "plural": "die Stigmatisierungen",
+     "ex": "Viele psychisch Kranke leiden unter ihrer Stigmatisierung.",
+     "ex_en": "Many mentally ill people suffer from their stigmatisation.",
+     "use": "recognise"
+    },
+    {
+     "de": "stigmatisieren",
+     "en": "to stigmatise",
+     "pos": "verb",
+     "forms": "stigmatisiert, stigmatisierte, hat stigmatisiert",
+     "ex": "Solche Begriffe stigmatisieren Menschen, die auf Hilfe angewiesen sind.",
+     "ex_en": "Such terms stigmatise people who depend on help.",
+     "use": "recognise"
+    },
+    {
+     "de": "diskriminieren",
+     "en": "to discriminate against",
+     "pos": "verb",
+     "forms": "diskriminiert, diskriminierte, hat diskriminiert",
+     "ex": "Die Regelung diskriminiert Teilzeitkräfte, also vor allem Frauen.",
+     "ex_en": "The rule discriminates against part-time workers, and hence above all women.",
+     "use": "produce"
+    },
+    {
+     "de": "der Sündenbock",
+     "en": "scapegoat",
+     "pos": "noun",
+     "plural": "die Sündenböcke",
+     "ex": "In Krisenzeiten werden Minderheiten leicht zum Sündenbock gemacht.",
+     "ex_en": "In times of crisis minorities easily get made into scapegoats.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Inklusion",
+     "en": "inclusion",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Inklusion bedeutet, dass Kinder mit und ohne Behinderung gemeinsam lernen.",
+     "ex_en": "Inclusion means that children with and without disabilities learn together.",
+     "use": "produce"
+    },
+    {
+     "de": "die Barrierefreiheit",
+     "en": "step-free, unobstructed access for people with disabilities",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Bei älteren Bahnhöfen fehlt oft die Barrierefreiheit.",
+     "ex_en": "Older stations often lack step-free access.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-2-migration",
+   "title": "Migration und Integration",
+   "title_en": "Migration and integration",
+   "words": [
+    {
+     "de": "die Einwanderungsgesellschaft",
+     "en": "society shaped by immigration",
+     "pos": "noun",
+     "plural": "die Einwanderungsgesellschaften",
+     "ex": "Deutschland versteht sich inzwischen als Einwanderungsgesellschaft.",
+     "ex_en": "Germany now sees itself as a society shaped by immigrants.",
+     "use": "produce"
+    },
+    {
+     "de": "die Mehrheitsgesellschaft",
+     "en": "majority of society, as opposed to minorities",
+     "pos": "noun",
+     "plural": "die Mehrheitsgesellschaften",
+     "ex": "Integration verlangt auch etwas von der Mehrheitsgesellschaft.",
+     "ex_en": "Integration also demands something of the majority population.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Auswanderung",
+     "en": "leaving one's country to live abroad",
+     "pos": "noun",
+     "plural": "die Auswanderungen",
+     "ex": "Im 19. Jahrhundert prägte die Auswanderung nach Amerika viele Dörfer.",
+     "ex_en": "In the 19th century emigration to America shaped many villages.",
+     "use": "produce"
+    },
+    {
+     "de": "die Fluchtursache",
+     "en": "reason why people are forced to leave their homes",
+     "pos": "noun",
+     "plural": "die Fluchtursachen",
+     "ex": "Die Politik will die Fluchtursachen vor Ort bekämpfen.",
+     "ex_en": "Politicians want to tackle the reasons people leave at the source.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Asylbewerber",
+     "en": "asylum seeker",
+     "pos": "noun",
+     "plural": "die Asylbewerber",
+     "ex": "Asylbewerber dürfen in den ersten Monaten nicht arbeiten.",
+     "ex_en": "Asylum seekers are not allowed to work in the first few months.",
+     "use": "produce"
+    },
+    {
+     "de": "das Asylverfahren",
+     "en": "asylum procedure",
+     "pos": "noun",
+     "plural": "die Asylverfahren",
+     "ex": "Das Asylverfahren dauert oft länger als ein Jahr.",
+     "ex_en": "The asylum procedure often takes longer than a year.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Schleuser",
+     "en": "person who smuggles migrants across borders for money",
+     "pos": "noun",
+     "plural": "die Schleuser",
+     "ex": "Die Schleuser verlangten mehrere Tausend Euro für die Überfahrt.",
+     "ex_en": "The people smugglers demanded several thousand euros for the crossing.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Fremdenfeindlichkeit",
+     "en": "hostility towards foreigners",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Bürgermeisterin stellte sich öffentlich gegen die Fremdenfeindlichkeit.",
+     "ex_en": "The mayor took a public stand against hostility to foreigners.",
+     "use": "produce"
+    },
+    {
+     "de": "fremdenfeindlich",
+     "en": "hostile towards foreigners",
+     "pos": "adj",
+     "ex": "Nach dem fremdenfeindlichen Anschlag gingen Tausende auf die Straße.",
+     "ex_en": "After the xenophobic attack thousands took to the streets.",
+     "use": "produce"
+    },
+    {
+     "de": "die Assimilation",
+     "en": "assimilation",
+     "pos": "noun",
+     "plural": "die Assimilationen",
+     "ex": "Integration ist nicht dasselbe wie vollständige Assimilation.",
+     "ex_en": "Integration is not the same as complete assimilation.",
+     "use": "recognise"
+    },
+    {
+     "de": "sich assimilieren",
+     "en": "to assimilate",
+     "pos": "verb",
+     "forms": "assimiliert sich, assimilierte sich, hat sich assimiliert",
+     "ex": "Die zweite Generation hatte sich längst assimiliert.",
+     "ex_en": "The second generation had long since assimilated.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Gastarbeiter",
+     "en": "guest worker (recruited to West Germany in the 1950s-70s)",
+     "pos": "noun",
+     "plural": "die Gastarbeiter",
+     "ex": "In den 1960er-Jahren kamen viele Gastarbeiter aus der Türkei und Italien.",
+     "ex_en": "In the 1960s many foreign workers came from Turkey and Italy.",
+     "use": "produce"
+    },
+    {
+     "de": "das Anwerbeabkommen",
+     "en": "treaty for recruiting workers from another country",
+     "pos": "noun",
+     "plural": "die Anwerbeabkommen",
+     "ex": "Das Anwerbeabkommen mit der Türkei wurde 1961 unterzeichnet.",
+     "ex_en": "The recruitment treaty with Turkey was signed in 1961.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Herkunftsland",
+     "en": "country of origin",
+     "pos": "noun",
+     "plural": "die Herkunftsländer",
+     "ex": "Viele schicken Geld an ihre Verwandten im Herkunftsland.",
+     "ex_en": "Many send money to their relatives in their country of origin.",
+     "use": "produce"
+    },
+    {
+     "de": "das Aufnahmeland",
+     "en": "country that takes in migrants or refugees",
+     "pos": "noun",
+     "plural": "die Aufnahmeländer",
+     "ex": "Die Nachbarstaaten des Krisengebiets sind die wichtigsten Aufnahmeländer.",
+     "ex_en": "The neighbouring states of the crisis area are the main host countries.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Abschottung",
+     "en": "sealing a country or group off from outside",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Kritiker sprechen von einer Politik der Abschottung Europas.",
+     "ex_en": "Critics speak of a policy of sealing Europe off.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Obergrenze",
+     "en": "upper limit",
+     "pos": "noun",
+     "plural": "die Obergrenzen",
+     "ex": "Über eine Obergrenze für Flüchtlinge stritt die Koalition monatelang.",
+     "ex_en": "The coalition argued for months over an upper limit for refugees.",
+     "use": "produce"
+    },
+    {
+     "de": "die Duldung",
+     "en": "temporary suspension of deportation; also tolerating something",
+     "pos": "noun",
+     "plural": "die Duldungen",
+     "ex": "Mit einer Duldung lebt die Familie seit Jahren in Unsicherheit.",
+     "ex_en": "With only a temporary stay of deportation the family has lived in uncertainty for years.",
+     "use": "recognise"
+    },
+    {
+     "de": "dulden",
+     "en": "to tolerate; to put up with",
+     "pos": "verb",
+     "forms": "duldet, duldete, hat geduldet",
+     "ex": "Die Schule duldet keine rassistischen Äußerungen.",
+     "ex_en": "The school does not tolerate racist remarks.",
+     "use": "produce"
+    },
+    {
+     "de": "das Bleiberecht",
+     "en": "right to stay in a country",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Gut integrierte Jugendliche sollen ein Bleiberecht bekommen.",
+     "ex_en": "Well-integrated young people are to be given the right to stay.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Aufenthaltstitel",
+     "en": "official permit allowing a foreigner to live in a country",
+     "pos": "noun",
+     "plural": "die Aufenthaltstitel",
+     "ex": "Ohne gültigen Aufenthaltstitel darf sie nicht arbeiten.",
+     "ex_en": "Without a valid residence permit she may not work.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ausländerbehörde",
+     "en": "immigration office",
+     "pos": "noun",
+     "plural": "die Ausländerbehörden",
+     "ex": "Bei der Ausländerbehörde muss man oft Monate auf einen Termin warten.",
+     "ex_en": "You often have to wait months for an appointment at the immigration office.",
+     "use": "produce"
+    },
+    {
+     "de": "der Doppelpass",
+     "en": "informal: having two citizenships at once",
+     "pos": "noun",
+     "plural": "die Doppelpässe",
+     "ex": "Der Doppelpass bleibt im Wahlkampf ein Streitthema.",
+     "ex_en": "Holding two passports remains a disputed topic in the election campaign.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Zweisprachigkeit",
+     "en": "ability to use two languages",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Zweisprachigkeit gilt heute eher als Vorteil denn als Hindernis.",
+     "ex_en": "Knowing two languages is now seen as an advantage rather than an obstacle.",
+     "use": "produce"
+    },
+    {
+     "de": "mehrsprachig",
+     "en": "using or speaking several languages",
+     "pos": "adj",
+     "ex": "In der Klinik gibt es mehrsprachige Informationsblätter.",
+     "ex_en": "There are information leaflets in several languages at the clinic.",
+     "use": "produce"
+    },
+    {
+     "de": "multikulturell",
+     "en": "multicultural",
+     "pos": "adj",
+     "ex": "Das Stadtviertel ist für sein multikulturelles Leben bekannt.",
+     "ex_en": "The neighbourhood is known for its multicultural life.",
+     "use": "produce"
+    },
+    {
+     "de": "einbürgern",
+     "en": "to naturalise (make someone a citizen); separable",
+     "pos": "verb",
+     "forms": "bürgert ein, bürgerte ein, hat eingebürgert",
+     "ex": "Im letzten Jahr wurden so viele Menschen eingebürgert wie nie zuvor.",
+     "ex_en": "Last year more people were naturalised than ever before.",
+     "use": "recognise"
+    },
+    {
+     "de": "abschieben",
+     "en": "to deport; separable",
+     "pos": "verb",
+     "forms": "schiebt ab, schob ab, hat abgeschoben",
+     "ex": "Die Familie wurde nach Jahren in Deutschland abgeschoben.",
+     "ex_en": "The family was deported after years in Germany.",
+     "use": "produce"
+    },
+    {
+     "de": "die Abschiebung",
+     "en": "deportation",
+     "pos": "noun",
+     "plural": "die Abschiebungen",
+     "ex": "Das Gericht stoppte die Abschiebung in letzter Minute.",
+     "ex_en": "The court stopped the deportation at the last minute.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-2-wandel",
+   "title": "Gesellschaftlicher Wandel",
+   "title_en": "Social change",
+   "words": [
+    {
+     "de": "der demografische Wandel",
+     "en": "demographic change: an ageing, shrinking population",
+     "pos": "phrase",
+     "ex": "Der demografische Wandel stellt die Rentenkassen vor große Probleme.",
+     "ex_en": "Demographic change presents the pension funds with big problems.",
+     "use": "produce"
+    },
+    {
+     "de": "der Pflegenotstand",
+     "en": "acute shortage of nursing and care staff",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Viele Heime schlagen wegen des Pflegenotstands Alarm.",
+     "ex_en": "Many care homes are sounding the alarm because of the shortage of care staff.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Babyboomer",
+     "en": "baby boomer",
+     "pos": "noun",
+     "plural": "die Babyboomer",
+     "ex": "Wenn die Babyboomer in Rente gehen, fehlen Millionen Arbeitskräfte.",
+     "ex_en": "When the baby boomers retire, millions of workers will be missing.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Landflucht",
+     "en": "movement of people out of rural areas into cities",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Landflucht lässt ganze Dörfer im Osten veröden.",
+     "ex_en": "The rural exodus is leaving whole villages in the east deserted.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Urbanisierung",
+     "en": "urbanisation",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Urbanisierung schreitet weltweit rasant voran.",
+     "ex_en": "Urbanisation is progressing rapidly worldwide.",
+     "use": "produce"
+    },
+    {
+     "de": "die Säkularisierung",
+     "en": "secularisation",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Mit der Säkularisierung verloren die Kirchen an Einfluss.",
+     "ex_en": "With secularisation, the churches lost influence.",
+     "use": "recognise"
+    },
+    {
+     "de": "säkular",
+     "en": "secular",
+     "pos": "adj",
+     "ex": "Der Staat versteht sich als säkular und neutral.",
+     "ex_en": "The state sees itself as secular and neutral.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Kirchenaustritt",
+     "en": "formally leaving the church",
+     "pos": "noun",
+     "plural": "die Kirchenaustritte",
+     "ex": "Die Zahl der Kirchenaustritte erreichte einen neuen Höchststand.",
+     "ex_en": "The number of people leaving the church reached a new high.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Individualisierung",
+     "en": "individualisation",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Individualisierung hat traditionelle Bindungen gelockert.",
+     "ex_en": "The focus on the individual has loosened traditional ties.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Wertewandel",
+     "en": "shift in a society's values",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Wertewandel zeigt sich auch in der Einstellung zur Arbeit.",
+     "ex_en": "The shift in values also shows in attitudes to work.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Strukturwandel",
+     "en": "fundamental change in an economy's or a region's make-up",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Ruhrgebiet musste nach dem Ende der Kohle einen tiefen Strukturwandel bewältigen.",
+     "ex_en": "After the end of coal the Ruhr had to cope with a deep economic transformation.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Patchworkfamilie",
+     "en": "patchwork family, blended family",
+     "pos": "noun",
+     "plural": "die Patchworkfamilien",
+     "ex": "In einer Patchworkfamilie leben oft Kinder aus mehreren Beziehungen zusammen.",
+     "ex_en": "In a blended family children from several relationships often live together.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Alleinerziehende",
+     "en": "single mother (adjectival noun, also used of a man with der)",
+     "pos": "noun",
+     "plural": "die Alleinerziehenden",
+     "ex": "Viele Alleinerziehende sind von Armut bedroht.",
+     "ex_en": "Many single parents are at risk of poverty.",
+     "use": "produce"
+    },
+    {
+     "de": "die Regenbogenfamilie",
+     "en": "rainbow family (same-sex parents)",
+     "pos": "noun",
+     "plural": "die Regenbogenfamilien",
+     "ex": "Die Rechte von Regenbogenfamilien wurden zuletzt gestärkt.",
+     "ex_en": "The rights of rainbow families have recently been strengthened.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Vereinbarkeit von + Dat.",
+     "en": "compatibility, especially of family and career",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Vereinbarkeit von Familie und Beruf bleibt für viele eine Herausforderung.",
+     "ex_en": "Combining family and career remains a challenge for many.",
+     "use": "produce"
+    },
+    {
+     "de": "die Geschlechterrolle",
+     "en": "behaviour society expects of men or women",
+     "pos": "noun",
+     "plural": "die Geschlechterrollen",
+     "ex": "Kinder übernehmen Geschlechterrollen schon sehr früh.",
+     "ex_en": "Children take on gender roles at a very early age.",
+     "use": "produce"
+    },
+    {
+     "de": "die Emanzipation",
+     "en": "emancipation",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Wahlrecht war ein wichtiger Schritt der Emanzipation der Frau.",
+     "ex_en": "The right to vote was an important step in the emancipation of women.",
+     "use": "produce"
+    },
+    {
+     "de": "die Selbstbestimmung",
+     "en": "right to decide for oneself",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Gesetz stärkt die Selbstbestimmung alter Menschen.",
+     "ex_en": "The law strengthens the right of old people to decide for themselves.",
+     "use": "produce"
+    },
+    {
+     "de": "die Konsumgesellschaft",
+     "en": "consumer society",
+     "pos": "noun",
+     "plural": "die Konsumgesellschaften",
+     "ex": "Der Film ist eine bissige Kritik an der Konsumgesellschaft.",
+     "ex_en": "The film is a biting critique of the consumer society.",
+     "use": "produce"
+    },
+    {
+     "de": "der Sozialneid",
+     "en": "resentment of others' wealth or status",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Debatte um Managergehälter wird oft als Sozialneid abgetan.",
+     "ex_en": "The debate on managers' pay is often dismissed as resentment of the rich.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Vereinsamung",
+     "en": "growing loneliness; becoming isolated",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Besonders im Alter nimmt die Vereinsamung zu.",
+     "ex_en": "Isolation increases particularly in old age.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Entfremdung",
+     "en": "alienation; growing apart from people or institutions",
+     "pos": "noun",
+     "plural": "die Entfremdungen",
+     "ex": "Die Studie spricht von einer Entfremdung zwischen Bürgern und Politik.",
+     "ex_en": "The study speaks of a growing gulf between citizens and politics.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Verrohung",
+     "en": "coarsening; loss of civilised behaviour",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Viele beklagen die Verrohung der Sprache in den sozialen Medien.",
+     "ex_en": "Many lament the coarsening of language on social media.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Tabu",
+     "en": "taboo",
+     "pos": "noun",
+     "plural": "die Tabus",
+     "ex": "Über Geld zu sprechen ist hierzulande fast noch ein Tabu.",
+     "ex_en": "Talking about money is still almost a taboo in this country.",
+     "use": "produce"
+    },
+    {
+     "de": "schrumpfen",
+     "en": "to shrink",
+     "pos": "verb",
+     "forms": "schrumpft, schrumpfte, ist geschrumpft",
+     "ex": "Die Bevölkerung vieler Kleinstädte schrumpft seit Jahren.",
+     "ex_en": "The population of many small towns has been shrinking for years.",
+     "use": "produce"
+    },
+    {
+     "de": "altern",
+     "en": "to age",
+     "pos": "verb",
+     "forms": "altert, alterte, ist gealtert",
+     "ex": "Japan altert schneller als jedes andere Industrieland.",
+     "ex_en": "Japan is ageing faster than any other industrial country.",
+     "use": "produce"
+    },
+    {
+     "de": "progressiv",
+     "en": "progressive",
+     "pos": "adj",
+     "ex": "Das Land hat eines der progressivsten Familiengesetze Europas.",
+     "ex_en": "The country has one of the most progressive family laws in Europe.",
+     "use": "produce"
+    },
+    {
+     "de": "rückständig",
+     "en": "backward; lagging behind the times",
+     "pos": "adj",
+     "ex": "Die Region galt lange als wirtschaftlich rückständig.",
+     "ex_en": "The region was long regarded as economically backward.",
+     "use": "recognise"
+    },
+    {
+     "de": "gesamtgesellschaftlich",
+     "en": "affecting society as a whole",
+     "pos": "adj",
+     "ex": "Der Klimawandel ist eine gesamtgesellschaftliche Aufgabe.",
+     "ex_en": "Climate change is a task for the whole of society.",
+     "use": "recognise"
+    },
+    {
+     "de": "tiefgreifend",
+     "en": "profound; far-reaching (of changes)",
+     "pos": "adj",
+     "ex": "Das Internet hat tiefgreifende Veränderungen ausgelöst.",
+     "ex_en": "The internet has triggered profound changes.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-2-protest",
+   "title": "Protest und Engagement",
+   "title_en": "Protest and civic engagement",
+   "words": [
+    {
+     "de": "die Protestbewegung",
+     "en": "protest movement",
+     "pos": "noun",
+     "plural": "die Protestbewegungen",
+     "ex": "Aus der kleinen Gruppe entstand bald eine landesweite Protestbewegung.",
+     "ex_en": "The small group soon turned into a nationwide protest movement.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kundgebung",
+     "en": "public political rally with speeches",
+     "pos": "noun",
+     "plural": "die Kundgebungen",
+     "ex": "Zu der Kundgebung auf dem Marktplatz kamen rund 5.000 Menschen.",
+     "ex_en": "Around 5,000 people came to the rally on the market square.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Gegendemonstration",
+     "en": "counter-demonstration",
+     "pos": "noun",
+     "plural": "die Gegendemonstrationen",
+     "ex": "Die Polizei trennte die Rechtsextremen von der Gegendemonstration.",
+     "ex_en": "The police kept the right-wing extremists apart from the counter-demonstration.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Sitzblockade",
+     "en": "sit-down blockade",
+     "pos": "noun",
+     "plural": "die Sitzblockaden",
+     "ex": "Mit einer Sitzblockade legten die Aktivisten den Berufsverkehr lahm.",
+     "ex_en": "With a sit-down blockade the activists brought rush-hour traffic to a standstill.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Mahnwache",
+     "en": "peaceful vigil held as a warning or in remembrance",
+     "pos": "noun",
+     "plural": "die Mahnwachen",
+     "ex": "Vor dem Rathaus hielten Bürger eine Mahnwache für die Opfer ab.",
+     "ex_en": "Citizens held a vigil for the victims in front of the town hall.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Bürgerrechtler",
+     "en": "civil rights campaigner",
+     "pos": "noun",
+     "plural": "die Bürgerrechtler",
+     "ex": "In der DDR wurden Bürgerrechtler von der Stasi überwacht.",
+     "ex_en": "In the GDR civil rights campaigners were watched by the Stasi.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Nichtregierungsorganisation",
+     "en": "non-governmental organisation, NGO",
+     "pos": "noun",
+     "plural": "die Nichtregierungsorganisationen",
+     "ex": "Mehrere Nichtregierungsorganisationen kritisierten den Bericht scharf.",
+     "ex_en": "Several NGOs sharply criticised the report.",
+     "use": "produce"
+    },
+    {
+     "de": "die Tarifverhandlung",
+     "en": "pay negotiation between union and employers",
+     "pos": "noun",
+     "plural": "die Tarifverhandlungen",
+     "ex": "Die Tarifverhandlungen wurden ohne Ergebnis abgebrochen.",
+     "ex_en": "The pay negotiations were broken off without result.",
+     "use": "produce"
+    },
+    {
+     "de": "der Arbeitskampf",
+     "en": "industrial dispute, with strikes or lockouts",
+     "pos": "noun",
+     "plural": "die Arbeitskämpfe",
+     "ex": "Der Arbeitskampf bei der Bahn dauert nun schon drei Wochen.",
+     "ex_en": "The industrial dispute at the railway has been going on for three weeks now.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Warnstreik",
+     "en": "warning strike",
+     "pos": "noun",
+     "plural": "die Warnstreiks",
+     "ex": "Wegen eines Warnstreiks fielen am Morgen viele Busse aus.",
+     "ex_en": "Because of a warning strike many buses were cancelled this morning.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Boykott",
+     "en": "boycott",
+     "pos": "noun",
+     "plural": "die Boykotte",
+     "ex": "Die Gruppe rief zum Boykott der Firma auf.",
+     "ex_en": "The group called for a boycott of the firm.",
+     "use": "produce"
+    },
+    {
+     "de": "boykottieren",
+     "en": "to boycott",
+     "pos": "verb",
+     "forms": "boykottiert, boykottierte, hat boykottiert",
+     "ex": "Mehrere Länder boykottierten die Olympischen Spiele.",
+     "ex_en": "Several countries boycotted the Olympic Games.",
+     "use": "produce"
+    },
+    {
+     "de": "der zivile Ungehorsam",
+     "en": "civil disobedience (deliberate, non-violent law-breaking)",
+     "pos": "phrase",
+     "ex": "Die Gruppe rechtfertigt ihre Aktionen als zivilen Ungehorsam.",
+     "ex_en": "The group justifies its actions as civil disobedience.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Aufstand",
+     "en": "uprising; rebellion",
+     "pos": "noun",
+     "plural": "die Aufstände",
+     "ex": "Der Aufstand wurde von der Armee blutig niedergeschlagen.",
+     "ex_en": "The uprising was bloodily put down by the army.",
+     "use": "produce"
+    },
+    {
+     "de": "die Ausschreitungen (Pl.)",
+     "en": "violent riots or clashes during an event",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Nach dem Spiel kam es zu schweren Ausschreitungen.",
+     "ex_en": "After the match there were serious riots.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Mobilisierung",
+     "en": "mobilisation",
+     "pos": "noun",
+     "plural": "die Mobilisierungen",
+     "ex": "Die Mobilisierung junger Wähler gelang vor allem über die sozialen Netzwerke.",
+     "ex_en": "The mobilisation of young voters succeeded above all through social networks.",
+     "use": "produce"
+    },
+    {
+     "de": "mobilisieren",
+     "en": "to mobilise",
+     "pos": "verb",
+     "forms": "mobilisiert, mobilisierte, hat mobilisiert",
+     "ex": "Die Bewegung mobilisierte Hunderttausende im ganzen Land.",
+     "ex_en": "The movement mobilised hundreds of thousands across the country.",
+     "use": "produce"
+    },
+    {
+     "de": "die Verschwörungstheorie",
+     "en": "conspiracy theory",
+     "pos": "noun",
+     "plural": "die Verschwörungstheorien",
+     "ex": "Im Netz verbreiten sich Verschwörungstheorien rasend schnell.",
+     "ex_en": "Conspiracy theories spread at lightning speed online.",
+     "use": "produce"
+    },
+    {
+     "de": "der Shitstorm",
+     "en": "shitstorm, wave of online outrage (informal)",
+     "pos": "noun",
+     "plural": "die Shitstorms",
+     "ex": "Wegen eines Werbespots geriet das Unternehmen in einen Shitstorm.",
+     "ex_en": "Because of an advert the company found itself in a shitstorm.",
+     "use": "recognise"
+    },
+    {
+     "de": "aufrufen zu + Dat.",
+     "en": "to call on people publicly to do something; separable",
+     "pos": "verb",
+     "forms": "ruft auf, rief auf, hat aufgerufen",
+     "ex": "Die Gewerkschaft rief zum Streik auf.",
+     "ex_en": "The union called for a strike.",
+     "use": "produce"
+    },
+    {
+     "de": "mitbestimmen",
+     "en": "to have a say in decisions; separable",
+     "pos": "verb",
+     "forms": "bestimmt mit, bestimmte mit, hat mitbestimmt",
+     "ex": "In großen Firmen können die Beschäftigten über den Aufsichtsrat mitbestimmen.",
+     "ex_en": "In large firms employees can have a say through the supervisory board.",
+     "use": "produce"
+    },
+    {
+     "de": "aushandeln",
+     "en": "to negotiate and reach (a deal); separable",
+     "pos": "verb",
+     "forms": "handelt aus, handelte aus, hat ausgehandelt",
+     "ex": "Die Sozialpartner handelten einen neuen Tarifvertrag aus.",
+     "ex_en": "The employers and unions negotiated a new pay agreement.",
+     "use": "produce"
+    },
+    {
+     "de": "sich solidarisieren mit + Dat.",
+     "en": "to show solidarity with",
+     "pos": "verb",
+     "forms": "solidarisiert sich, solidarisierte sich, hat sich solidarisiert",
+     "ex": "Auch viele Studenten solidarisierten sich mit den streikenden Arbeitern.",
+     "ex_en": "Many students also showed solidarity with the striking workers.",
+     "use": "recognise"
+    },
+    {
+     "de": "gewaltfrei",
+     "en": "non-violent",
+     "pos": "adj",
+     "ex": "Die Bewegung setzt ausschließlich auf gewaltfreien Protest.",
+     "ex_en": "The movement relies exclusively on non-violent protest.",
+     "use": "produce"
+    },
+    {
+     "de": "der Rückhalt",
+     "en": "backing; support from a group",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Vorsitzende verlor den Rückhalt in der eigenen Partei.",
+     "ex_en": "The leader lost the backing of her own party.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Unmut",
+     "en": "displeasure; simmering discontent",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Preiserhöhungen sorgten für großen Unmut in der Bevölkerung.",
+     "ex_en": "The price rises caused great discontent among the public.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-2-epochen",
+   "title": "Von der Antike bis zur Aufklärung",
+   "title_en": "From antiquity to the Enlightenment",
+   "words": [
+    {
+     "de": "die Antike",
+     "en": "antiquity (ancient Greek and Roman times)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Viele Philosophen der Antike beschäftigten sich mit der Frage der Gerechtigkeit.",
+     "ex_en": "Many philosophers of antiquity dealt with the question of justice.",
+     "use": "produce"
+    },
+    {
+     "de": "mittelalterlich",
+     "en": "medieval",
+     "pos": "adj",
+     "ex": "Die mittelalterliche Altstadt zieht viele Touristen an.",
+     "ex_en": "The medieval old town attracts many tourists.",
+     "use": "produce"
+    },
+    {
+     "de": "die Neuzeit",
+     "en": "the modern era (from around 1500 onwards)",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Mit der Erfindung des Buchdrucks begann für viele Historiker die Neuzeit.",
+     "ex_en": "For many historians the modern era began with the invention of printing.",
+     "use": "produce"
+    },
+    {
+     "de": "das Zeitalter",
+     "en": "age; long era named after what marks it",
+     "pos": "noun",
+     "plural": "die Zeitalter",
+     "ex": "Wir leben im Zeitalter der künstlichen Intelligenz.",
+     "ex_en": "We live in the age of artificial intelligence.",
+     "use": "produce"
+    },
+    {
+     "de": "das Kaiserreich",
+     "en": "empire; in Germany often the one from 1871 to 1918",
+     "pos": "noun",
+     "plural": "die Kaiserreiche",
+     "ex": "Im Kaiserreich hatten Frauen noch kein Wahlrecht.",
+     "ex_en": "Under the German Empire women did not yet have the vote.",
+     "use": "produce"
+    },
+    {
+     "de": "der Fürst",
+     "en": "prince; ruler of a territory below a king",
+     "pos": "noun",
+     "plural": "die Fürsten",
+     "ex": "Die Fürsten regierten ihre Gebiete nahezu unabhängig vom Kaiser.",
+     "ex_en": "The princes ruled their territories almost independently of the emperor.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Adel",
+     "en": "the nobility",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Adel genoss bis 1918 zahlreiche Vorrechte.",
+     "ex_en": "The nobility enjoyed numerous privileges until 1918.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Leibeigene",
+     "en": "serf (adjectival noun, also used of a woman with die)",
+     "pos": "noun",
+     "plural": "die Leibeigenen",
+     "ex": "Die Leibeigenen durften das Land ihres Herrn nicht verlassen.",
+     "ex_en": "The serfs were not allowed to leave their lord's land.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ständegesellschaft",
+     "en": "pre-modern society divided into clergy, nobles and commoners",
+     "pos": "noun",
+     "plural": "die Ständegesellschaften",
+     "ex": "In der Ständegesellschaft bestimmte die Geburt über den Lebensweg.",
+     "ex_en": "In the pre-modern order of estates, birth determined the course of one's life.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Reformation",
+     "en": "the Reformation",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Reformation spaltete die Christen in Deutschland.",
+     "ex_en": "The Reformation split the Christians in Germany.",
+     "use": "produce"
+    },
+    {
+     "de": "der Ablass",
+     "en": "indulgence (medieval remission of sins, often paid for with money)",
+     "pos": "noun",
+     "plural": "die Ablässe",
+     "ex": "Luther protestierte gegen den Verkauf von Ablässen.",
+     "ex_en": "Luther protested against the sale of indulgences.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Renaissance",
+     "en": "the Renaissance; also a revival",
+     "pos": "noun",
+     "plural": "die Renaissancen",
+     "ex": "In der Renaissance entdeckten Gelehrte die antiken Texte neu.",
+     "ex_en": "In the Renaissance scholars rediscovered the ancient texts.",
+     "use": "produce"
+    },
+    {
+     "de": "der Humanismus",
+     "en": "humanism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Erasmus von Rotterdam zählt zu den großen Vertretern des Humanismus.",
+     "ex_en": "Erasmus of Rotterdam is one of the great representatives of humanism.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Dreißigjährige Krieg",
+     "en": "the Thirty Years' War",
+     "pos": "phrase",
+     "ex": "Der Dreißigjährige Krieg verwüstete weite Teile Mitteleuropas.",
+     "ex_en": "The war of 1618-1648 devastated large parts of Central Europe.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Absolutismus",
+     "en": "absolutism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Ludwig XIV. gilt als Inbegriff des Absolutismus.",
+     "ex_en": "Louis XIV is regarded as the epitome of absolutism.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Völkerwanderung",
+     "en": "great migration of peoples at the end of the Roman Empire",
+     "pos": "noun",
+     "plural": "die Völkerwanderungen",
+     "ex": "Die Völkerwanderung trug zum Untergang des Weströmischen Reiches bei.",
+     "ex_en": "The great migration of peoples contributed to the fall of the Western Roman Empire.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Pest",
+     "en": "the plague",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Im 14. Jahrhundert starb etwa ein Drittel der Europäer an der Pest.",
+     "ex_en": "In the 14th century about a third of Europeans died of the plague.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Hexenverfolgung",
+     "en": "early modern persecution of women and men accused of witchcraft",
+     "pos": "noun",
+     "plural": "die Hexenverfolgungen",
+     "ex": "Der Hexenverfolgung fielen in Europa Zehntausende zum Opfer.",
+     "ex_en": "Tens of thousands in Europe fell victim to the witch hunts.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Kreuzzug",
+     "en": "crusade",
+     "pos": "noun",
+     "plural": "die Kreuzzüge",
+     "ex": "Der Erste Kreuzzug begann im Jahr 1096.",
+     "ex_en": "The First Crusade began in 1096.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Eroberung",
+     "en": "conquest",
+     "pos": "noun",
+     "plural": "die Eroberungen",
+     "ex": "Nach der Eroberung der Stadt wurde die gesamte Bevölkerung vertrieben.",
+     "ex_en": "After the conquest of the city the whole population was driven out.",
+     "use": "produce"
+    },
+    {
+     "de": "erobern",
+     "en": "to conquer",
+     "pos": "verb",
+     "forms": "erobert, eroberte, hat erobert",
+     "ex": "Die Römer eroberten große Teile Europas.",
+     "ex_en": "The Romans conquered large parts of Europe.",
+     "use": "produce"
+    },
+    {
+     "de": "die Sklaverei",
+     "en": "slavery",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "In den USA wurde die Sklaverei erst 1865 abgeschafft.",
+     "ex_en": "Slavery was not abolished in the USA until 1865.",
+     "use": "produce"
+    },
+    {
+     "de": "die Herrschaft",
+     "en": "rule; dominion",
+     "pos": "noun",
+     "plural": "die Herrschaften",
+     "ex": "Unter der Herrschaft Karls des Großen wuchs das Frankenreich gewaltig.",
+     "ex_en": "Under the rule of Charlemagne the Frankish realm grew enormously.",
+     "use": "produce"
+    },
+    {
+     "de": "der Untertan",
+     "en": "subject of a ruler",
+     "pos": "noun",
+     "plural": "die Untertanen",
+     "ex": "Der König verlangte von seinen Untertanen absoluten Gehorsam.",
+     "ex_en": "The king demanded absolute obedience from his subjects.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Vorherrschaft",
+     "en": "dominance; supremacy over others",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Rom und Karthago kämpften um die Vorherrschaft im Mittelmeer.",
+     "ex_en": "Rome and Carthage fought for supremacy in the Mediterranean.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Blütezeit",
+     "en": "golden age; period of greatest flourishing",
+     "pos": "noun",
+     "plural": "die Blütezeiten",
+     "ex": "Die Hanse erlebte im 14. Jahrhundert ihre Blütezeit.",
+     "ex_en": "The Hanseatic League had its heyday in the 14th century.",
+     "use": "recognise"
+    },
+    {
+     "de": "unterwerfen",
+     "en": "to subjugate; inseparable",
+     "pos": "verb",
+     "forms": "unterwirft, unterwarf, hat unterworfen",
+     "ex": "Die Kolonialherren unterwarfen die einheimische Bevölkerung mit Gewalt.",
+     "ex_en": "The colonial rulers subjugated the local population by force.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-2-geschichtsschreibung",
+   "title": "Revolutionen, Kolonien und Geschichtsschreibung",
+   "title_en": "Revolutions, colonies and writing history",
+   "words": [
+    {
+     "de": "der Reichskanzler",
+     "en": "Reich Chancellor",
+     "pos": "noun",
+     "plural": "die Reichskanzler",
+     "ex": "Bismarck war der erste Reichskanzler des neuen Staates.",
+     "ex_en": "Bismarck was the first Reich Chancellor of the new state.",
+     "use": "recognise"
+    },
+    {
+     "de": "ausgraben",
+     "en": "to dig up (ruins, remains); separable",
+     "pos": "verb",
+     "forms": "gräbt aus, grub aus, hat ausgegraben",
+     "ex": "Archäologen gruben in der Nähe der Stadt ein römisches Lager aus.",
+     "ex_en": "Archaeologists dug up a Roman camp near the town.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Märzrevolution",
+     "en": "the March Revolution of 1848",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Märzrevolution scheiterte, doch ihre Ideen wirkten weiter.",
+     "ex_en": "The German revolution of 1848 failed, but its ideas lived on.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Revolutionär",
+     "en": "revolutionary",
+     "pos": "noun",
+     "plural": "die Revolutionäre",
+     "ex": "Viele Revolutionäre mussten nach 1848 ins Exil gehen.",
+     "ex_en": "Many revolutionaries had to go into exile after 1848.",
+     "use": "produce"
+    },
+    {
+     "de": "die Industrialisierung",
+     "en": "industrialisation",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Industrialisierung zog Millionen Menschen in die Städte.",
+     "ex_en": "Industrialisation drew millions of people to the cities.",
+     "use": "produce"
+    },
+    {
+     "de": "der Kolonialismus",
+     "en": "colonialism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Folgen des Kolonialismus sind in Afrika bis heute spürbar.",
+     "ex_en": "The consequences of colonial rule can still be felt in Africa today.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kolonie",
+     "en": "colony",
+     "pos": "noun",
+     "plural": "die Kolonien",
+     "ex": "Das heutige Namibia war einst eine deutsche Kolonie.",
+     "ex_en": "Present-day Namibia was once a German colony.",
+     "use": "produce"
+    },
+    {
+     "de": "der Imperialismus",
+     "en": "imperialism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Im Zeitalter des Imperialismus wetteiferten die Mächte um Gebiete in Übersee.",
+     "ex_en": "In the age of imperialism the powers competed for territories overseas.",
+     "use": "produce"
+    },
+    {
+     "de": "die Arbeiterbewegung",
+     "en": "labour movement",
+     "pos": "noun",
+     "plural": "die Arbeiterbewegungen",
+     "ex": "Die Arbeiterbewegung erkämpfte den Achtstundentag.",
+     "ex_en": "The labour movement won the eight-hour day.",
+     "use": "produce"
+    },
+    {
+     "de": "die Reichsgründung",
+     "en": "founding of the German Empire in 1871",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Bismarck gilt als der Architekt der Reichsgründung von 1871.",
+     "ex_en": "Bismarck is regarded as the architect of the founding of the German Empire in 1871.",
+     "use": "recognise"
+    },
+    {
+     "de": "absetzen",
+     "en": "to remove from office; separable",
+     "pos": "verb",
+     "forms": "setzt ab, setzte ab, hat abgesetzt",
+     "ex": "Das Parlament setzte den König ab und rief die Republik aus.",
+     "ex_en": "Parliament removed the king and proclaimed the republic.",
+     "use": "produce"
+    },
+    {
+     "de": "sich auflehnen gegen + Akk.",
+     "en": "to rebel against (authority); separable",
+     "pos": "verb",
+     "forms": "lehnt sich auf, lehnte sich auf, hat sich aufgelehnt",
+     "ex": "Die Bauern lehnten sich gegen die hohen Abgaben auf.",
+     "ex_en": "The peasants rebelled against the high dues.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Zerfall",
+     "en": "break-up; gradual disintegration",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Nach dem Zerfall der Sowjetunion entstanden 15 neue Staaten.",
+     "ex_en": "After the break-up of the Soviet Union 15 new states came into being.",
+     "use": "produce"
+    },
+    {
+     "de": "zerfallen in + Akk.",
+     "en": "to break up into parts; to disintegrate",
+     "pos": "verb",
+     "forms": "zerfällt, zerfiel, ist zerfallen",
+     "ex": "Das Reich zerfiel nach dem Tod des Herrschers in mehrere Teile.",
+     "ex_en": "The empire broke up into several parts after the ruler's death.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Überlieferung",
+     "en": "tradition; what has been handed down from the past",
+     "pos": "noun",
+     "plural": "die Überlieferungen",
+     "ex": "Nach der Überlieferung wurde die Stadt im Jahr 753 gegründet.",
+     "ex_en": "According to tradition the city was founded in 753.",
+     "use": "recognise"
+    },
+    {
+     "de": "überliefern",
+     "en": "to hand down to later generations; inseparable",
+     "pos": "verb",
+     "forms": "überliefert, überlieferte, hat überliefert",
+     "ex": "Der Text ist nur in einer späteren Abschrift überliefert.",
+     "ex_en": "The text has only been handed down in a later copy.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Geschichtsschreibung",
+     "en": "writing of history; historians' account",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Lange kamen Frauen in der Geschichtsschreibung kaum vor.",
+     "ex_en": "For a long time women hardly featured in historical accounts.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Geschichtsbild",
+     "en": "a person's or society's view of history",
+     "pos": "noun",
+     "plural": "die Geschichtsbilder",
+     "ex": "Das Schulbuch vermittelt ein stark vereinfachtes Geschichtsbild.",
+     "ex_en": "The textbook conveys a highly simplified view of the past.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Chronik",
+     "en": "chronicle",
+     "pos": "noun",
+     "plural": "die Chroniken",
+     "ex": "Die Chronik des Klosters berichtet von einem großen Brand.",
+     "ex_en": "The monastery's chronicle reports a great fire.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Archiv",
+     "en": "archive",
+     "pos": "noun",
+     "plural": "die Archive",
+     "ex": "Im Archiv der Stadt fand sie Briefe aus dem 17. Jahrhundert.",
+     "ex_en": "In the city's archive she found letters from the 17th century.",
+     "use": "produce"
+    },
+    {
+     "de": "die Ausgrabung",
+     "en": "archaeological dig",
+     "pos": "noun",
+     "plural": "die Ausgrabungen",
+     "ex": "Bei den Ausgrabungen stieß man auf Reste einer römischen Villa.",
+     "ex_en": "During the digs they came across the remains of a Roman villa.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Vorfahre",
+     "en": "ancestor",
+     "pos": "noun",
+     "plural": "die Vorfahren",
+     "ex": "Seine Vorfahren waren im 18. Jahrhundert aus der Pfalz ausgewandert.",
+     "ex_en": "His ancestors had emigrated from the Palatinate in the 18th century.",
+     "use": "produce"
+    },
+    {
+     "de": "der Nachfahre",
+     "en": "descendant",
+     "pos": "noun",
+     "plural": "die Nachfahren",
+     "ex": "Die Nachfahren der Opfer fordern eine offizielle Entschuldigung.",
+     "ex_en": "The victims' descendants are demanding an official apology.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Abstammung",
+     "en": "descent; family or ethnic origin",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Niemand darf wegen seiner Abstammung benachteiligt werden.",
+     "ex_en": "Nobody may be disadvantaged because of their descent.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Zeitenwende",
+     "en": "historic turning point; an epoch-making change",
+     "pos": "noun",
+     "plural": "die Zeitenwenden",
+     "ex": "Der Kanzler sprach nach dem Angriff von einer Zeitenwende.",
+     "ex_en": "After the attack the chancellor spoke of a historic turning point.",
+     "use": "recognise"
+    }
+   ]
+  },
+  {
+   "id": "c1-2-ns-zeit",
+   "title": "Weimar und Nationalsozialismus",
+   "title_en": "Weimar and National Socialism",
+   "words": [
+    {
+     "de": "die Weimarer Republik",
+     "en": "the Weimar Republic",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Weimarer Republik scheiterte auch an fehlenden Demokraten.",
+     "ex_en": "The Weimar Republic also failed for lack of democrats.",
+     "use": "produce"
+    },
+    {
+     "de": "der Versailler Vertrag",
+     "en": "the Treaty of Versailles",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Versailler Vertrag erlegte Deutschland hohe Zahlungen auf.",
+     "ex_en": "The Treaty of Versailles imposed high payments on Germany.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Reparationen (Pl.)",
+     "en": "reparations",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Die Reparationen belasteten die junge Republik schwer.",
+     "ex_en": "The reparations weighed heavily on the young republic.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Weltwirtschaftskrise",
+     "en": "the global economic crash of 1929 and the following years",
+     "pos": "noun",
+     "plural": "die Weltwirtschaftskrisen",
+     "ex": "Die Weltwirtschaftskrise trieb die Arbeitslosigkeit in die Höhe.",
+     "ex_en": "The global crash of 1929 sent unemployment soaring.",
+     "use": "produce"
+    },
+    {
+     "de": "der Nationalsozialismus",
+     "en": "National Socialism, Nazism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Viele Schulklassen besuchen Orte, die an den Nationalsozialismus erinnern.",
+     "ex_en": "Many school classes visit places that recall National Socialism.",
+     "use": "produce"
+    },
+    {
+     "de": "die Machtergreifung",
+     "en": "the Nazi seizure of power in 1933",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Nach der Machtergreifung 1933 wurden die Gewerkschaften zerschlagen.",
+     "ex_en": "After the Nazi takeover in 1933 the trade unions were smashed.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Ermächtigungsgesetz",
+     "en": "1933 law letting Hitler's government legislate without parliament",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Mit dem Ermächtigungsgesetz schaltete sich der Reichstag praktisch selbst aus.",
+     "ex_en": "With the enabling act of 1933 the Reichstag effectively switched itself off.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Gleichschaltung",
+     "en": "Nazi forcing of all institutions into line with the regime",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Gleichschaltung der Presse war bereits 1934 weitgehend abgeschlossen.",
+     "ex_en": "Forcing the press into line with the regime was already largely complete by 1934.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Holocaust",
+     "en": "the Holocaust",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Holocaust kostete rund sechs Millionen Juden das Leben.",
+     "ex_en": "The Holocaust cost around six million Jews their lives.",
+     "use": "produce"
+    },
+    {
+     "de": "der Völkermord",
+     "en": "genocide",
+     "pos": "noun",
+     "plural": "die Völkermorde",
+     "ex": "Die Bundesregierung erkannte den Völkermord an den Herero offiziell an.",
+     "ex_en": "The federal government officially recognised the genocide of the Herero.",
+     "use": "produce"
+    },
+    {
+     "de": "das Konzentrationslager",
+     "en": "concentration camp (short: KZ)",
+     "pos": "noun",
+     "plural": "die Konzentrationslager",
+     "ex": "Das Konzentrationslager Dachau wurde schon 1933 errichtet.",
+     "ex_en": "The Dachau concentration camp was set up as early as 1933.",
+     "use": "produce"
+    },
+    {
+     "de": "das Vernichtungslager",
+     "en": "extermination camp",
+     "pos": "noun",
+     "plural": "die Vernichtungslager",
+     "ex": "Auschwitz-Birkenau war das größte Vernichtungslager der Nazis.",
+     "ex_en": "Auschwitz-Birkenau was the Nazis' biggest extermination camp.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Pogrom",
+     "en": "pogrom",
+     "pos": "noun",
+     "plural": "die Pogrome",
+     "ex": "In der Nacht des Pogroms vom 9. November 1938 brannten überall die Synagogen.",
+     "ex_en": "On the night of the pogrom of 9 November 1938 synagogues burned everywhere.",
+     "use": "recognise"
+    },
+    {
+     "de": "deportieren",
+     "en": "to deport",
+     "pos": "verb",
+     "forms": "deportiert, deportierte, hat deportiert",
+     "ex": "Die jüdischen Familien der Stadt wurden 1942 deportiert.",
+     "ex_en": "The Jewish families of the town were deported in 1942.",
+     "use": "produce"
+    },
+    {
+     "de": "der Mitläufer",
+     "en": "person who passively went along with a regime",
+     "pos": "noun",
+     "plural": "die Mitläufer",
+     "ex": "Nach dem Krieg stuften die Behörden ihn lediglich als Mitläufer ein.",
+     "ex_en": "After the war the authorities merely classified him as a passive follower.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Kapitulation",
+     "en": "capitulation, surrender",
+     "pos": "noun",
+     "plural": "die Kapitulationen",
+     "ex": "Mit der Kapitulation am 8. Mai 1945 endete der Krieg in Europa.",
+     "ex_en": "With the surrender on 8 May 1945 the war in Europe ended.",
+     "use": "produce"
+    },
+    {
+     "de": "kapitulieren vor + Dat.",
+     "en": "to capitulate, to surrender to",
+     "pos": "verb",
+     "forms": "kapituliert, kapitulierte, hat kapituliert",
+     "ex": "Die Stadt kapitulierte nach wochenlangen Kämpfen.",
+     "ex_en": "The city surrendered after weeks of fighting.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Alliierten (Pl.)",
+     "en": "the Allies",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Die Alliierten teilten Deutschland in vier Zonen auf.",
+     "ex_en": "The Allied powers divided Germany into four zones.",
+     "use": "produce"
+    },
+    {
+     "de": "die Besatzungszone",
+     "en": "zone occupied by one of the victorious powers after 1945",
+     "pos": "noun",
+     "plural": "die Besatzungszonen",
+     "ex": "Aus der sowjetischen Besatzungszone ging später die DDR hervor.",
+     "ex_en": "The Soviet-occupied sector later became the GDR.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Entnazifizierung",
+     "en": "denazification",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Entnazifizierung blieb in der Justiz oft halbherzig.",
+     "ex_en": "Denazification often remained half-hearted in the justice system.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Kriegsverbrecher",
+     "en": "war criminal",
+     "pos": "noun",
+     "plural": "die Kriegsverbrecher",
+     "ex": "In Nürnberg standen führende Kriegsverbrecher vor Gericht.",
+     "ex_en": "Leading war criminals stood trial in Nuremberg.",
+     "use": "produce"
+    },
+    {
+     "de": "die Kollektivschuld",
+     "en": "collective guilt",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Bundespräsident wies den Begriff der Kollektivschuld zurück.",
+     "ex_en": "The Federal President rejected the idea of collective guilt.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Vertreibung",
+     "en": "expulsion of people from their homeland",
+     "pos": "noun",
+     "plural": "die Vertreibungen",
+     "ex": "Nach 1945 verloren Millionen Deutsche durch die Vertreibung ihre Heimat.",
+     "ex_en": "After 1945 millions of Germans lost their homes through being driven out.",
+     "use": "produce"
+    },
+    {
+     "de": "die Zwangsarbeit",
+     "en": "forced labour",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Große Firmen profitierten während des Krieges von der Zwangsarbeit.",
+     "ex_en": "Big companies profited from forced labour during the war.",
+     "use": "produce"
+    },
+    {
+     "de": "die Trümmer (Pl.)",
+     "en": "ruins; rubble",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "1945 lagen viele deutsche Städte in Trümmern.",
+     "ex_en": "In 1945 many German cities lay in ruins.",
+     "use": "produce"
+    },
+    {
+     "de": "totalitär",
+     "en": "totalitarian",
+     "pos": "adj",
+     "ex": "Der totalitäre Staat duldete keinerlei Opposition.",
+     "ex_en": "The totalitarian state tolerated no opposition at all.",
+     "use": "produce"
+    },
+    {
+     "de": "gedenken + Gen.",
+     "en": "to commemorate; to remember solemnly",
+     "pos": "verb",
+     "forms": "gedenkt, gedachte, hat gedacht",
+     "ex": "Am 27. Januar gedenkt der Bundestag der Opfer des Nationalsozialismus.",
+     "ex_en": "On 27 January the Bundestag commemorates the victims of Nazism.",
+     "use": "produce"
+    },
+    {
+     "de": "das Mahnmal",
+     "en": "memorial meant as a warning for the future",
+     "pos": "noun",
+     "plural": "die Mahnmale",
+     "ex": "Das Mahnmal in Berlin erinnert an die ermordeten Juden Europas.",
+     "ex_en": "The memorial in Berlin commemorates the murdered Jews of Europe.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Stolperstein",
+     "en": "brass plaque in the pavement for a victim of the Nazis; also a stumbling block",
+     "pos": "noun",
+     "plural": "die Stolpersteine",
+     "ex": "Vor dem Haus erinnert ein Stolperstein an die ermordete Familie.",
+     "ex_en": "A brass plaque in the pavement in front of the house commemorates the murdered family.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Vergangenheitsbewältigung",
+     "en": "coming to terms with a difficult past, especially the Nazi era",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Vergangenheitsbewältigung begann in Westdeutschland erst spät.",
+     "ex_en": "Coming to terms with the past only began late in West Germany.",
+     "use": "produce"
+    },
+    {
+     "de": "die Aufarbeitung",
+     "en": "critical examination of past wrongs",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Kirche hat die Aufarbeitung der Missbrauchsfälle lange verzögert.",
+     "ex_en": "The Church long delayed the examination of the abuse cases.",
+     "use": "produce"
+    },
+    {
+     "de": "aufarbeiten",
+     "en": "to critically examine past events; separable",
+     "pos": "verb",
+     "forms": "arbeitet auf, arbeitete auf, hat aufgearbeitet",
+     "ex": "Das Unternehmen ließ seine Geschichte von Historikern aufarbeiten.",
+     "ex_en": "The company had historians critically examine its past.",
+     "use": "produce"
+    }
+   ]
+  },
+  {
+   "id": "c1-2-nachkrieg",
+   "title": "Teilung und Einheit",
+   "title_en": "Division and unity",
+   "words": [
+    {
+     "de": "die Nachkriegszeit",
+     "en": "the post-war period",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "In der Nachkriegszeit herrschte in den Städten große Wohnungsnot.",
+     "ex_en": "In the post-war period there was a great housing shortage in the cities.",
+     "use": "produce"
+    },
+    {
+     "de": "der Wiederaufbau",
+     "en": "reconstruction",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Wiederaufbau der Dresdner Frauenkirche dauerte elf Jahre.",
+     "ex_en": "The reconstruction of the Dresden Frauenkirche took eleven years.",
+     "use": "produce"
+    },
+    {
+     "de": "das Wirtschaftswunder",
+     "en": "economic miracle",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Wirtschaftswunder brachte vielen Familien das erste Auto.",
+     "ex_en": "The economic miracle brought many families their first car.",
+     "use": "produce"
+    },
+    {
+     "de": "der Kalte Krieg",
+     "en": "the Cold War",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Im Kalten Krieg standen sich zwei Machtblöcke feindlich gegenüber.",
+     "ex_en": "During the Cold War two power blocs faced each other with hostility.",
+     "use": "produce"
+    },
+    {
+     "de": "der Eiserne Vorhang",
+     "en": "the Iron Curtain",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Eiserne Vorhang trennte Europa über vier Jahrzehnte.",
+     "ex_en": "The Iron Curtain divided Europe for over four decades.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Ostblock",
+     "en": "the Eastern Bloc",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Mit dem Ende des Ostblocks änderte sich auch die NATO.",
+     "ex_en": "With the end of the Eastern Bloc NATO also changed.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Wettrüsten",
+     "en": "arms race",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Das Wettrüsten kostete beide Supermächte Unsummen.",
+     "ex_en": "The arms race cost both superpowers vast sums.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ostpolitik",
+     "en": "Willy Brandt's policy of détente towards Eastern Europe",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Für seine Ostpolitik erhielt Willy Brandt den Friedensnobelpreis.",
+     "ex_en": "Willy Brandt received the Nobel Peace Prize for his Ostpolitik.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Teilung",
+     "en": "division; partition",
+     "pos": "noun",
+     "plural": "die Teilungen",
+     "ex": "Die Teilung Deutschlands dauerte 40 Jahre.",
+     "ex_en": "Germany's division lasted 40 years.",
+     "use": "produce"
+    },
+    {
+     "de": "der Mauerbau",
+     "en": "building of the Berlin Wall in 1961",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Mauerbau riss 1961 viele Familien auseinander.",
+     "ex_en": "The building of the Berlin Wall in 1961 tore many families apart.",
+     "use": "recognise"
+    },
+    {
+     "de": "der Mauerfall",
+     "en": "the fall of the Berlin Wall",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Am Abend des Mauerfalls feierten Tausende auf den Straßen Berlins.",
+     "ex_en": "On the evening the Wall came down thousands celebrated on the streets of Berlin.",
+     "use": "produce"
+    },
+    {
+     "de": "die Stasi",
+     "en": "the Stasi, the GDR's secret police",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Stasi überwachte Millionen Bürger der DDR.",
+     "ex_en": "The Stasi monitored millions of citizens of the GDR.",
+     "use": "produce"
+    },
+    {
+     "de": "der Spitzel",
+     "en": "informer; undercover snoop",
+     "pos": "noun",
+     "plural": "die Spitzel",
+     "ex": "Erst nach der Wende erfuhr sie, dass ihr Nachbar ein Spitzel war.",
+     "ex_en": "Only after 1989 did she find out that her neighbour was an informer.",
+     "use": "recognise"
+    },
+    {
+     "de": "bespitzeln",
+     "en": "to spy on someone covertly",
+     "pos": "verb",
+     "forms": "bespitzelt, bespitzelte, hat bespitzelt",
+     "ex": "Der Schriftsteller wurde jahrelang von Freunden bespitzelt.",
+     "ex_en": "The writer was spied on for years by friends.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Planwirtschaft",
+     "en": "planned economy",
+     "pos": "noun",
+     "plural": "die Planwirtschaften",
+     "ex": "In der Planwirtschaft waren viele Konsumgüter knapp.",
+     "ex_en": "In the planned economy many consumer goods were scarce.",
+     "use": "produce"
+    },
+    {
+     "de": "die Republikflucht",
+     "en": "the GDR crime of fleeing the country",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Wegen versuchter Republikflucht saß er zwei Jahre im Gefängnis.",
+     "ex_en": "He spent two years in prison for attempting to escape from the GDR.",
+     "use": "recognise"
+    },
+    {
+     "de": "das Regime",
+     "en": "regime",
+     "pos": "noun",
+     "plural": "die Regime",
+     "ex": "Das Regime ließ Oppositionelle verhaften.",
+     "ex_en": "The regime had opposition members arrested.",
+     "use": "produce"
+    },
+    {
+     "de": "der Regimekritiker",
+     "en": "dissident, critic of a regime",
+     "pos": "noun",
+     "plural": "die Regimekritiker",
+     "ex": "Der Regimekritiker wurde 1976 aus der DDR ausgebürgert.",
+     "ex_en": "The dissident was stripped of his GDR citizenship in 1976.",
+     "use": "produce"
+    },
+    {
+     "de": "die Montagsdemonstration",
+     "en": "Monday demonstration (Leipzig, 1989)",
+     "pos": "noun",
+     "plural": "die Montagsdemonstrationen",
+     "ex": "Die Montagsdemonstrationen in Leipzig wurden zum Symbol des Protests.",
+     "ex_en": "The Monday demonstrations in Leipzig became a symbol of protest.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Friedliche Revolution",
+     "en": "the Peaceful Revolution of 1989",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Friedliche Revolution von 1989 stürzte die SED ohne Blutvergießen.",
+     "ex_en": "The Peaceful Revolution of 1989 toppled the SED without bloodshed.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Wende",
+     "en": "the political change in East Germany in 1989; also a turning point",
+     "pos": "noun",
+     "plural": "die Wenden",
+     "ex": "Nach der Wende verloren viele Ostdeutsche ihren Arbeitsplatz.",
+     "ex_en": "After the political change of 1989 many East Germans lost their jobs.",
+     "use": "produce"
+    },
+    {
+     "de": "die Treuhand",
+     "en": "the agency that privatised East German state firms after 1990",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Die Treuhand privatisierte oder schloss Tausende DDR-Betriebe.",
+     "ex_en": "The privatisation agency sold or closed thousands of GDR firms.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Ostalgie",
+     "en": "nostalgia for life in the GDR",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Film löste eine Welle der Ostalgie aus.",
+     "ex_en": "The film set off a wave of nostalgia for the GDR.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Achtundsechziger (Pl.)",
+     "en": "the West German protest generation of the late 1960s",
+     "pos": "noun",
+     "plural": "–",
+     "ex": "Die Achtundsechziger stellten die Autorität ihrer Eltern radikal infrage.",
+     "ex_en": "The late-1960s protest generation radically questioned their parents' authority.",
+     "use": "recognise"
+    },
+    {
+     "de": "die Studentenbewegung",
+     "en": "student movement",
+     "pos": "noun",
+     "plural": "die Studentenbewegungen",
+     "ex": "Die Studentenbewegung forderte eine Aufarbeitung der Nazi-Vergangenheit.",
+     "ex_en": "The student movement demanded that the Nazi past be examined.",
+     "use": "produce"
+    },
+    {
+     "de": "der Terrorismus",
+     "en": "terrorism",
+     "pos": "noun",
+     "plural": "nur Sg.",
+     "ex": "Der Terrorismus der RAF erschütterte die Bundesrepublik in den 1970er-Jahren.",
+     "ex_en": "The terrorism of the RAF shook West Germany in the 1970s.",
+     "use": "produce"
+    }
+   ]
+  }
+ ]
+}

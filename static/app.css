@@ -1,0 +1,486 @@
+/* Colors come from the base palette in theme.css, which switches light and dark itself: each token below names the
+   role it plays. One scale for sizes, corners, icons and type follows. */
+:root {
+  /* Controls: every button, segment, dropdown and text box is one of these heights, so side by side they line up. */
+  --ctl-xs: 24px;  /* inline with a line of text */
+  --ctl-sm: 28px;  /* inside a row, a menu, or another control */
+  --ctl: 32px;     /* anything that stands on a row of its own */
+  --ctl-lg: 40px;  /* the box an answer is typed in or picked from */
+  /* Corners, by what the thing is: a child is one step below its container. */
+  --r-mark: 4px;    /* highlights, keycaps, inline code */
+  --r-item: 6px;    /* a row in a menu, the pill in a segment */
+  --r-ctl: 8px;     /* buttons, inputs, any box inside a card */
+  --r-card: 12px;   /* cards, tiles, popovers */
+  --r-panel: 16px;  /* the assistant, modals */
+  --r-pill: 999px;
+  /* Icons, by role: in a compact control or beside small text; the default; on a tile; the few big ones. */
+  --icon-sm: 14px;
+  --icon: 16px;
+  --icon-lg: 20px;
+  --icon-xl: 24px;
+  /* Type: weights are 400, 500 and 600 only. */
+  --fs-micro: 11px;       /* codes in a badge, keycaps, axis ticks */
+  --fs-caption: 12px;     /* labels, chips, counts */
+  --fs-footnote: 13px;    /* meta lines, and every control's label */
+  --fs-body: 14px;
+  --fs-heading: 15px;     /* card and dialog titles; explanatory prose */
+  --fs-reading: 16px;     /* the German you read, hear or type */
+  --fs-title: 20px;       /* section titles */
+  --fs-page-title: 24px;  /* every page's h1 */
+  --fs-display: 28px;     /* the greeting, a word on a card */
+  /* One page column. */
+  --page-w: 796px;
+  --page-w-wide: 1176px;  /* a body that needs two columns (the reader, the cheat sheets, the wiki) */
+  --page-gutter: 32px;
+  --as-inset: 6px;  /* the assistant floats this far from the window's edges: its 32px header then sits on the 46px title row's centre line */
+
+  --bg: var(--lh-page);
+  --bg-nav: var(--lh-sidebar);
+  --surface: var(--lh-panel);
+  --surface-2: color-mix(in srgb, var(--lh-contrast) 4%, var(--lh-panel));  /* a tinted block inside a page or card */
+  --hover: var(--lh-hovered);
+  --active: var(--lh-selected);
+  /* Drawn lines use the palette's line token (12%), a step stronger than a card's 8% ring, in both themes. */
+  --border: var(--lh-line-1);
+  --border-strong: var(--lh-line-2);
+  --composer-ring: var(--lh-box-ring);  /* (12% in light, 8% in dark: never brighter than the panel's own edge) */
+  --field: var(--lh-field);  /* a box you type or pick in: clear on a white card, a slight lift in dark (never var(--bg), a hole in a card or a dialog) */
+  --text: var(--lh-text-1);
+  --text-2: var(--lh-text-2);
+  --muted: var(--lh-text-3);
+  /* The accent (your progress, what is current or next, a highlighted word) is the same petrol as --act, below: one colour
+     beside the greys. Clay is left only as the full stop of the app's mark. */
+  --accent: var(--act);
+  --accent-strong: var(--act-text);  /* the accent that text may wear */
+  --accent-soft: color-mix(in srgb, var(--act) 14%, transparent);
+  /* Petrol: what you act with. Buttons that move you on, what you picked, focus, and a link's line: a muted blue-green,
+     clay's opposite, so the two balance. White text on it in light (4.9:1); in dark a softer petrol with dark text on it
+     (8:1). */
+  --act: #2e7a8a;
+  --act-hover: #276b79;
+  --on-act: #ffffff;
+  --act-text: #286e7d;  /* petrol that text may wear: 5.8:1 on white */
+  --act-soft: color-mix(in srgb, var(--act) 9%, transparent);
+  --act-edge: color-mix(in srgb, var(--act) 55%, transparent);
+  --focus: var(--act);
+  --agent: var(--act);  /* Claude in this app (its mark, its button, its "working" spinner) */
+  --danger: var(--lh-danger-text);
+  --danger-soft: var(--lh-danger-bg);
+  --ok: var(--lh-ok-text);
+  --user-bubble: var(--lh-bubble, var(--lh-btn));
+  --code-bg: var(--lh-tint);
+  --panel: var(--lh-panel);
+  --scroll-thumb: var(--lh-a20);
+  --scroll-thumb-hover: var(--lh-a50);
+  --composer: var(--lh-popover);
+  --shadow: var(--lh-shadow-2);
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --serif: "New York", ui-serif, Georgia, Cambria, "Times New Roman", serif;  /* the greeting, and German shown as the thing to learn */
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  /* syntax */
+  --syn-kw: var(--lh-syn-magenta);
+  --syn-str: var(--lh-syn-green);
+  --syn-num: var(--lh-syn-orange);
+  --syn-def: var(--lh-syn-blue);
+  --syn-com: var(--lh-mid);
+  --syn-builtin: var(--lh-syn-violet);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark;
+    --act: #7db8c4; --act-hover: #93c6d0; --on-act: #0d1a1d; --act-text: #93c6d0; --act-soft: color-mix(in srgb, #7db8c4 13%, transparent); }
+}
+:root[data-theme="dark"] { color-scheme: dark;
+  --act: #7db8c4; --act-hover: #93c6d0; --on-act: #0d1a1d; --act-text: #93c6d0; --act-soft: color-mix(in srgb, #7db8c4 13%, transparent); }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+b, strong, th { font-weight: 600; }
+h1, h2, h3, h4, h5, h6 { font-weight: 600; }
+button { cursor: pointer; }
+[data-icon] { display: inline-flex; align-items: center; justify-content: center; }
+svg { display: block; }
+.spacer { flex: 1; }
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--act); }
+input[type="checkbox"] { width: var(--icon); height: var(--icon); }
+
+/* ---------- layout ---------- */
+#app {
+  display: grid;
+  grid-template-columns: var(--nav-w, 248px) minmax(0, 1fr) 0 0 var(--rail-w, 52px);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100vh;
+  overflow: hidden;
+}
+#app > * { min-height: 0; grid-row: 1; }  /* one row: placed by column only (the rail comes before the panel in the page) */
+/* Pin each area to its column so hiding one doesn't shift the others. */
+#nav { grid-column: 1; }
+#main { grid-column: 2; }
+#resizer { grid-column: 3; }
+#assistant { grid-column: 4; }
+#as-rail { grid-column: 5; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 10px; }  /* (#nav's bottom inset: the assistant's button and the profile chip share a centre line) */
+#app.show-assistant { grid-template-columns: var(--nav-w, 248px) minmax(0, 1fr) 12px var(--as-w, 400px) 0; }
+#app.show-assistant #as-rail { visibility: hidden; }
+#app.nav-collapsed { --nav-w: 0px; }
+#app.nav-collapsed #nav { visibility: hidden; }
+/* With the sidebar hidden, a button at the top left brings it back on every page. */
+#main { position: relative; }
+#nav-expand { display: none; position: absolute; top: 12px; left: 8px; z-index: 20; }
+#app.nav-collapsed #nav-expand { display: inline-flex; }
+#app.nav-collapsed #main { padding-left: 40px; }
+
+/* ---------- left nav ---------- */
+#nav {
+  background: var(--bg-nav);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+.nav-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 0 12px 8px; }
+.brand { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: var(--fs-reading); letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+/* The app's mark (desktop/make_icon.py draws the same for the Dock): a large white serif ß on petrol, a warm full stop. */
+.brand-mark { position: relative; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #2e7a8a;
+  color: #fff; font: 700 18px/1 var(--serif); padding-right: 3px; }
+.brand-mark::after { content: ""; position: absolute; right: 2.5px; bottom: 4.5px; width: 3px; height: 3px; border-radius: 50%; background: #d97757; }
+.spark { color: var(--agent); }
+.spark svg { width: var(--icon); height: var(--icon); }
+.spark.big svg { width: var(--icon-xl); height: var(--icon-xl); }
+.nav-item {
+  display: flex; align-items: center; gap: 8px; text-decoration: none;
+  width: 100%; padding: 0 8px; border: 0; border-radius: var(--r-ctl);
+  background: transparent; text-align: left; color: var(--text-2);
+  height: var(--ctl);
+}
+.nav-item:hover { background: var(--hover); }
+.nav-item svg { width: var(--icon); height: var(--icon); stroke-width: 2; }  /* (one weight for the eight: the spark's own stroke is 2.6) */
+.nav-item.active { background: var(--active); color: var(--text); }
+.nav-item.active > svg:first-child { color: var(--act-text); }  /* (where you are: its icon in sky) */
+.nav-item .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-item .badge { font-size: var(--fs-caption); color: var(--muted); font-variant-numeric: tabular-nums; }
+.nav-links { display: flex; flex-direction: column; gap: 2px; flex: 1; overflow-y: auto; min-height: 0; }
+.nav-foot { margin-top: 8px; position: relative; display: flex; align-items: center; gap: 4px; }
+#theme-toggle { margin-left: auto; }  /* (at the right end before a profile is picked too, where it stays once the chip is there) */
+@keyframes pulse { 50% { opacity: 0.35; } }
+
+/* ---------- buttons ---------- */
+/* One icon button: 32px on a row of its own, 28px in the window's chrome rows (the title bar, the assistant's header,
+   a dialog's head, the lookup's history). */
+.icon-btn {
+  width: var(--ctl); height: var(--ctl); padding: 0; border: 0; border-radius: var(--r-ctl);
+  background: transparent; color: var(--muted);
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+}
+:where(#title-bar, .as-head, .modal-head, .lookup-nav) .icon-btn { width: var(--ctl-sm); height: var(--ctl-sm); border-radius: var(--r-item); }
+.icon-btn:hover:where(:not(:disabled)), .icon-btn[aria-expanded="true"] { background: var(--hover); color: var(--text); }
+.icon-btn:disabled { opacity: 0.5; cursor: default; }
+.icon-btn svg { width: var(--icon); height: var(--icon); }
+
+/* ---------- main ---------- */
+#main { display: flex; flex-direction: column; min-width: 0; }
+#view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/* Code highlighting (CodeMirror's runmode, core.js highlight()) */
+.cm-s-default .cm-keyword { color: var(--syn-kw); }
+.cm-s-default .cm-string, .cm-s-default .cm-string-2 { color: var(--syn-str); }
+.cm-s-default .cm-number { color: var(--syn-num); }
+.cm-s-default .cm-def { color: var(--syn-def); }
+.cm-s-default .cm-comment { color: var(--syn-com); font-style: italic; }
+.cm-s-default .cm-builtin { color: var(--syn-builtin); }
+.cm-s-default .cm-variable-2, .cm-s-default .cm-property { color: var(--text-2); }
+.cm-s-default .cm-operator { color: var(--text-2); }
+.cm-s-default .cm-meta { color: var(--syn-num); }
+.cm-s-default .cm-header { color: var(--text); font-weight: 600; }
+.cm-s-default .cm-link, .cm-s-default .cm-url { color: var(--accent-strong); }
+
+/* ---------- markdown (pages + chat) ---------- */
+.md { color: var(--text); overflow-wrap: anywhere; }
+.md h1, .md h2, .md h3 { font-weight: 600; line-height: 1.2; }
+.md h1 { font-size: var(--fs-page-title); margin: 12px 0 8px; }
+.md h2 { font-size: var(--fs-title); margin: 14px 0 6px; }
+.md h3 { font-size: var(--fs-reading); margin: 12px 0 4px; }
+.md p { margin: 6px 0; }
+.md ul, .md ol { padding-left: 22px; margin: 6px 0; }
+.md li { margin: 2px 0; }
+.md code {
+  font: 0.88em var(--mono); background: var(--code-bg); border: 1px solid var(--border);
+  padding: 1px 5px; border-radius: var(--r-mark);
+}
+.md pre { margin: 8px 0; }
+.md pre code { display: block; padding: 0; border: 0; background: none; font-size: var(--fs-footnote); line-height: 1.5; }
+.md blockquote { margin: 8px 0; padding: 2px 14px; border-left: 3px solid var(--border-strong); color: var(--text-2); }
+.md a { color: inherit; }
+.md table { border-collapse: collapse; display: block; max-width: 100%; overflow-x: auto; }
+/* `anywhere` would let a column shrink to one letter wide; `break-word` keeps whole words when the table can scroll. */
+.md th, .md td { border: 1px solid var(--border); padding: 4px 10px; overflow-wrap: break-word; }
+.md th { white-space: nowrap; }
+.md hr, .md-render hr { border: 0; border-top: 1px solid var(--border); }
+.codeblock {
+  border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--code-bg); overflow: hidden; margin: 10px 0;
+}
+.codeblock .cb-head {
+  display: flex; align-items: center; gap: 4px; padding: 3px 4px 3px 12px;
+  font-size: var(--fs-caption); color: var(--muted);
+}
+.codeblock .cb-head button {
+  border: 0; background: transparent; color: var(--muted); font-size: var(--fs-caption);
+  height: var(--ctl-xs); padding: 0 8px; border-radius: var(--r-item); display: inline-flex; gap: 6px; align-items: center;
+}
+.codeblock .cb-head button:hover { background: var(--hover); color: var(--text); }
+.codeblock .cb-head svg { width: var(--icon-sm); height: var(--icon-sm); }
+.codeblock pre { margin: 0; padding: 10px 12px; overflow-x: auto; font: var(--fs-footnote)/1.5 var(--mono); }
+
+/* ---------- assistant ---------- */
+#resizer { cursor: col-resize; position: relative; background: var(--bg); }
+#resizer::after {
+  content: ""; position: absolute; top: 50%; left: 4px; width: 4px; height: 44px; margin-top: -22px;
+  border-radius: var(--r-pill); background: var(--border-strong); opacity: 0; transition: opacity 0.15s;
+}
+#resizer:hover::after, #resizer.dragging::after { opacity: 1; background: var(--muted); }
+#app:not(.show-assistant) #resizer, #app:not(.show-assistant) #assistant { display: none; }
+/* Floating card, inset from the window edges. */
+#assistant {
+  display: flex; flex-direction: column; min-width: 0;
+  margin: var(--as-inset) var(--as-inset) var(--as-inset) 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-panel);
+  overflow: hidden;  /* no drop shadow: the main column paints over its side, leaving a band below */
+}
+#app.show-assistant #main { background: var(--bg); }
+/* The header is what the panel covers of the window's 46px title row, so its label and buttons share that row's centre
+   line with the title-bar buttons and a page's breadcrumb. Its last glyph ends on the panel's 16px inset (the X fills 10 of
+   its 28px button, so the button's box stops 7px from the edge). */
+.as-head { display: flex; align-items: center; gap: 4px; height: max(var(--ctl), calc(46px / var(--zf, 1) - 2 * (var(--as-inset) + 1px))); padding: 0 7px 0 16px; flex: none; position: relative; }
+
+/* No divider lines: scrolled content fades out as it passes under the header.
+   The fade is only applied once the area is scrolled, so content at rest is untouched. */
+.fade-top.scrolled {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+}
+/* What the assistant sees, as a quiet label; context and model live in the ⋮ menu. */
+.ctx-label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 0 1 auto; font-size: var(--fs-footnote); color: var(--muted); }
+.ctx-label .txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ctx-label svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
+.ctx-label.off { opacity: 0.7; }
+/* Menus: the assistant's own, a pop-up under its button (core.js popupMenu) and a dropdown's list are one surface with
+   one row: 6px padding around 28px rows, so the corners are concentric (12 = 6 + 6). */
+:is(.as-menu, .pop-menu, .dd-menu) { z-index: 40; padding: 6px; background: var(--lh-popover); border: 1px solid var(--border); border-radius: var(--r-card); box-shadow: var(--lh-shadow-pop); }
+:is(.menu-item, .dd-item) {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: var(--ctl-sm); padding: 4px 8px; border: 0; border-radius: var(--r-item);
+  background: transparent; color: var(--text); font: inherit; font-size: var(--fs-footnote); text-align: left; cursor: pointer;
+}
+:is(.menu-item, .dd-item):is(:hover, :focus-visible) { background: var(--hover); outline: none; }
+:is(.menu-item, .dd-item):disabled { opacity: 0.5; cursor: default; background: transparent; }
+:is(.menu-item, .dd-item) > svg { width: var(--icon-sm); height: var(--icon-sm); color: var(--muted); flex: none; }
+:is(.menu-item, .dd-item) .tick { margin-left: auto; display: inline-flex; flex: none; color: var(--text); }
+:is(.menu-item, .dd-item) .tick svg { width: var(--icon-sm); height: var(--icon-sm); }
+.menu-item small { color: var(--muted); font-size: var(--fs-caption); }
+:is(.menu-label, .dd-group) { padding: 6px 8px 2px; font-size: var(--fs-caption); font-weight: 500; color: var(--muted); }
+.menu-sep { height: 8px; }  /* (a gap between two groups, no line) */
+/* The assistant's menu: 6px under its 28px button, on the header's right inset; a row's explanation is its second line. */
+.as-menu { position: absolute; top: calc(50% + var(--ctl-sm) / 2 + 6px); right: 7px; width: min(280px, calc(100% - 14px)); }
+.as-menu .menu-item small { display: block; }
+#chat { flex: 1; overflow-y: auto; padding: 16px 16px 8px; position: relative; }
+#chat-spacer { flex: none; }
+/* The empty state is one centred column: the mark, the heading and the text on a 320px measure; the suggestions on the
+   chat's 16px inset, the composer's edges. */
+.empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 12vh 0 0; }
+.empty h2 { font-family: var(--serif); font-weight: 400; font-size: var(--fs-page-title); margin: 12px 0 8px; letter-spacing: -0.01em; }
+.empty p { color: var(--text-2); margin: 0 0 16px; max-width: 320px; }
+.suggestions { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.suggestions button {
+  border: 0; background: var(--hover); border-radius: var(--r-ctl);
+  padding: 6px 12px; text-align: left; color: var(--text-2); font-size: var(--fs-footnote);
+  min-height: var(--ctl);
+}
+.suggestions button:hover { background: var(--active); color: var(--text); }
+
+.msg { margin-bottom: 16px; }
+.msg.user { display: flex; flex-direction: column; align-items: flex-end; }
+.msg.user .bubble {
+  background: var(--user-bubble); border-radius: var(--r-card); padding: 8px 12px; max-width: 88%;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.ctx-note {
+  font-size: var(--fs-caption); color: var(--muted); margin-top: 4px; border: 0; background: none; padding: 0;
+  display: inline-flex; gap: 6px; align-items: center;
+}
+.ctx-note svg { width: var(--icon-sm); height: var(--icon-sm); }
+.ctx-note.clickable:hover { color: var(--text); }
+.ctx-raw {
+  margin: 6px 0 0; max-width: 100%; max-height: 240px; overflow: auto; font: var(--fs-caption)/1.5 var(--mono);
+  background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 8px 10px;
+  white-space: pre-wrap; color: var(--text-2);
+}
+.msg.assistant .md { font-size: var(--fs-body); line-height: 1.6; }
+.msg.assistant .md > :first-child { margin-top: 0; }
+.thinking { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--fs-footnote); margin: 4px 0; }
+.thinking .spark svg { width: var(--icon); height: var(--icon); animation: spin 2.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.msg-error {
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent); background: var(--danger-soft);
+  border-radius: var(--r-ctl); padding: 8px 12px; font-size: var(--fs-footnote); color: var(--text-2);
+}
+.msg-error strong { color: var(--danger); }
+.msg-meta { font-size: var(--fs-caption); color: var(--muted); margin-top: 4px; }
+/* The app talking to the assistant (a rejected Playground block to fix): a quiet line, not a bubble. */
+.msg.app-note { display: flex; align-items: flex-start; gap: 6px; margin: 10px 0; font-size: var(--fs-caption); color: var(--muted); }
+.msg.app-note .ic { display: inline-flex; flex: none; margin-top: 2px; }
+.msg.app-note svg { width: var(--icon-sm); height: var(--icon-sm); }
+/* Compaction: a quiet line in the conversation, not a message. */
+.msg.compact-note { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 14px 0; font-size: var(--fs-caption); color: var(--muted); }
+.msg.compact-note .spark svg { width: var(--icon-sm); height: var(--icon-sm); }
+.msg.compact-note.working .spark svg { animation: spin 2.4s linear infinite; }
+
+#composer { padding: 8px 16px 16px; flex: none; position: relative; }  /* (the box on the messages' edges: one 16px inset in the panel) */
+#scroll-bottom {
+  position: absolute; top: -38px; left: 50%; z-index: 2;
+  width: var(--ctl); height: var(--ctl); border-radius: 50%;
+  border: 1px solid var(--border); background: var(--composer); color: var(--text-2);
+  box-shadow: var(--lh-shadow-1);
+  opacity: 0; pointer-events: none; transform: translate(-50%, 6px);
+  transition: opacity 0.15s, transform 0.15s;
+}
+#scroll-bottom.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+#scroll-bottom:hover { color: var(--text); border-color: var(--border-strong); }
+#scroll-bottom svg { width: var(--icon); height: var(--icon); }
+/* One row: the text grows upward as you type more lines, the send button stays at the bottom right. */
+.composer-box {
+  display: flex; align-items: flex-end; gap: 8px;
+  border: 1px solid var(--composer-ring); border-radius: var(--r-card); background: var(--composer);
+  min-height: var(--ctl-lg); padding: 3px 3px 3px 12px;  /* (40 = 1 + 3 + the 32px send button + 3 + 1; no drop shadow: the panel would clip it into a band) */
+}
+#prompt {
+  flex: 1; min-width: 0; border: 0; outline: none; resize: none; background: transparent;
+  max-height: 200px; line-height: 1.5; padding: 5px 0;
+}
+#prompt::placeholder { color: var(--muted); }
+.as-head .interview-badge { flex: none; }
+.as-head .ctx-label:has(+ .interview-badge:not([hidden])) .txt { display: none; }  /* (during a test the badge is the label: the page's name would only fit as a stub) */
+/* Ghost buttons: send (a return arrow) and, while answering, stop. */
+.send-btn {
+  width: var(--ctl); height: var(--ctl); border-radius: var(--r-ctl); border: 0; flex: none;
+  background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center;
+}
+.send-btn:hover { background: var(--hover); color: var(--text); }
+.composer-box:has(#prompt:not(:placeholder-shown)) .send-btn { color: var(--act-text); }  /* ready to send */
+.send-btn:disabled { opacity: 0.5; cursor: default; }
+.send-btn svg { width: var(--icon); height: var(--icon); }
+.send-btn.stop { color: var(--text); }
+.send-btn.stop svg { width: var(--icon-lg); height: var(--icon-lg); }
+
+/* Above everything, an open dialog and its scrim included (layers: page 0-6, title bar 20, menus 40, dialogs 60, lists and word pop-ups 1000). */
+#toast {
+  position: fixed; bottom: 16px; left: 50%; transform: translate(-50%, 20px);
+  padding: 6px 12px; border-radius: var(--r-ctl); background: var(--lh-ink); color: var(--lh-on-ink);
+  font-size: var(--fs-footnote); line-height: 20px; box-shadow: var(--lh-shadow-pop);
+  opacity: 0; pointer-events: none; transition: all 0.18s; z-index: 1100; max-width: 80vw;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Thin, track-less scrollbars that only darken on hover. */
+* { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: var(--r-ctl); border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); border: 2px solid transparent; background-clip: padding-box; }
+
+@media (max-width: 900px) {
+  #app, #app.show-assistant { grid-template-columns: 0 minmax(0, 1fr) 0 0 44px; }
+  #nav { display: none; }
+  #app.show-assistant #main { display: none; }
+  #app.show-assistant { grid-template-columns: 0 0 0 1fr 0; }
+  #assistant { margin: var(--as-inset); }
+  #nav-expand { display: none !important; }
+  #app.nav-collapsed #main { padding-left: 0; }
+  /* In the desktop window (its smallest size, or zoomed in) the sidebar stays reachable: main.js fit() hides it as it does
+     beside the open assistant, the title-bar button brings it back, and the page starts after the title-bar buttons. */
+  html.desktop-shell #app:not(.show-assistant) { grid-template-columns: var(--nav-w, 248px) minmax(0, 1fr) 0 0 44px; }
+  html.desktop-shell #nav { display: flex; }
+  html.desktop-shell .as-head { padding-left: var(--tb-end, calc(184px / var(--zf, 1))); }  /* (the assistant fills the window: its label starts after the title-bar buttons) */
+}
+
+/* ---------- inside the desktop app (desktop/: an Electron window with inset traffic lights) ----------
+   The title-bar row holds the traffic lights (drawn by macOS at 16,16) and #title-bar's sidebar, back
+   and forward buttons. Both are sized in window pixels: --zf is the page zoom (set by the app), so
+   dividing by it keeps them the size of the traffic lights at any zoom. */
+html.desktop-shell .brand, html.desktop-shell #nav-collapse, html.desktop-shell #nav-expand { display: none !important; }
+html.desktop-shell :is(.nav-head, .week-bar) { height: calc(46px / var(--zf, 1)); padding: 0; }
+html.desktop-shell #nav { padding-top: 0; }  /* (its head is the title row itself, y 0-46: all of it drags the window) */
+html.desktop-shell .nav-head { margin-bottom: 8px; }
+html.desktop-shell :is(.nav-head, .as-head, .week-bar) { -webkit-app-region: drag; }
+html.desktop-shell :is(.nav-head, .as-head, .week-bar) :is(a, button, input, select, textarea, label, [role="button"], .ctx-label) { -webkit-app-region: no-drag; }
+html.desktop-shell #as-rail { -webkit-app-region: drag; }
+html.desktop-shell #assistant-fab { -webkit-app-region: no-drag; }
+/* A page's breadcrumb ("← Review") sits on the title-bar row, centered with the traffic lights and the
+   sidebar button: a row of the window's 46px, pulled up into the page's top padding (--pad-top). */
+html.desktop-shell :is(.back.top) {
+  display: flex; align-items: center; height: calc(46px / var(--zf, 1));
+  margin-top: calc(-1 * var(--pad-top, 30px)); margin-bottom: 0;
+}
+html.desktop-shell .back.top { width: fit-content; }
+/* Lifted out of the scrolling page (core.js hoistCrumb): it stays on that row while the page scrolls. */
+.crumb-bar { flex: none; }
+.crumb-inner { margin: 0 auto; height: 40px; display: flex; align-items: flex-end; }
+.crumb-bar .back.top { margin: 0; }
+html.desktop-shell .crumb-inner { height: calc(46px / var(--zf, 1)); align-items: center; }
+html.desktop-shell .crumb-bar { -webkit-app-region: drag; }
+html.desktop-shell .crumb-bar .back.top { -webkit-app-region: no-drag; margin-top: 0; }
+.crumb-bar + * .page-inner, .crumb-bar + .page-inner { --pad-top: 14px; }
+/* In the window every page's title sits on the sidebar's first row (y 54-86: the 46px title row + 8px), under a breadcrumb or not. */
+html.desktop-shell .page-inner { --pad-top: calc(46px / var(--zf, 1) + 8px); }
+html.desktop-shell :is(.crumb-bar + * .page-inner, .crumb-bar + .page-inner) { --pad-top: 8px; }
+#title-bar {
+  position: fixed; top: 0; left: 84px; height: 46px; z-index: 20;  /* (over the page, under menus and a dialog's scrim) */
+  display: flex; align-items: center; gap: 4px;
+  zoom: calc(1 / var(--zf, 1)); -webkit-app-region: no-drag;
+}
+/* With the sidebar hidden, the page starts after the title-bar buttons (--tb-end). A page with a toolbar of its own on
+   that row keeps the full width: only its toolbar moves over. */
+html.desktop-shell #app.nav-collapsed { --tb-end: calc(184px / var(--zf, 1)); }
+html.desktop-shell #app.nav-collapsed #main { padding-left: var(--tb-end); }
+/* The Playground keeps the full width: its canvas and breadcrumb move over, and its card rail follows the canvas (--pg-inset, playground.css). */
+#app.nav-collapsed #main:has(.pg-page) { padding-left: 0; }
+#app.nav-collapsed :is(.pg-scroll, #main:has(.pg-page) .crumb-bar) { padding-left: 40px; }
+#app.nav-collapsed .pg-page { --pg-inset: 40px; }
+html.desktop-shell #app.nav-collapsed #main:has(.pg-page) { padding-left: 0; }
+html.desktop-shell #app.nav-collapsed :is(.pg-scroll, #main:has(.pg-page) .crumb-bar) { padding-left: var(--tb-end); }
+html.desktop-shell #app.nav-collapsed .pg-page { --pg-inset: var(--tb-end); }
+/* Full screen hides the traffic lights: the buttons take their place. */
+html.desktop-shell.fullscreen #title-bar { left: 10px; }  /* (its first glyph on the sidebar's icon column, x=16) */
+html.desktop-shell.fullscreen #app.nav-collapsed { --tb-end: calc(112px / var(--zf, 1)); }
+
+/* a pop-up menu under its button */
+.pop-menu { position: absolute; top: calc(100% + 6px); right: 0; min-width: 240px; white-space: nowrap; }
+
+/* Our dropdown (core.js dropdown()): a button showing the choice, a list of our own under it. */
+select.dd-native { display: none !important; }
+/* The button is a field: the same edge and fill as a text box beside it. */
+.dd-btn {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%; height: var(--ctl); padding: 0 10px 0 12px; border: 1px solid var(--border-strong);
+  border-radius: var(--r-ctl); background: var(--field); color: var(--text); font: inherit; font-size: var(--fs-footnote); text-align: left; cursor: pointer;
+}
+.dd-btn:hover:not(:disabled), .dd-btn[aria-expanded="true"] { background: var(--hover); }
+.dd-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+:is(.btn, .icon-btn, .send-btn, .say-btn, .fchip, .tab, .seg button, .nav-item, .option):focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+:is(.tab, .seg button):focus-visible { outline-offset: -2px; }
+/* (kept out of the list above: an id inside :is() would outweigh the tabs' inset ring) */
+.profile-chip:focus-visible, #assistant-fab:focus-visible, .suggestions button:focus-visible, #scroll-bottom:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.dd-btn:disabled { opacity: 0.5; cursor: default; }
+.dd-btn .dd-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dd-btn > svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; color: var(--muted); transition: transform 0.15s; }
+.dd-btn[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.dd-menu { position: fixed; z-index: 1000; max-width: min(420px, calc(100vw - 16px)); overflow-y: auto; overscroll-behavior: contain; }
+.dd-item:focus { outline: none; }

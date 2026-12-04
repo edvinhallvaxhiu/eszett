@@ -1,0 +1,162 @@
+// App start: layout, theme, routes, the event stream and the assistant.
+import { $, store, route, render, hydrateIcons, refreshBadges, setupFade, setupDropdowns, ICONS, APP, modKey, isMac } from "./core.js";
+import { initAssistant, onAssistantEvent } from "./assistant.js";
+import { connectEvents } from "./events.js";
+
+route(/^\/de$/, (v) => import("/language/js/today.js").then((m) => m.render(v)));
+route(/^\/de\/path$/, (v) => import("/language/js/path.js").then((m) => m.render(v)));
+route(/^\/de\/level\/([A-Z]\d)$/, // (any level: the page and the server know which exist)
+   (v, L) => import("/language/js/path.js").then((m) => m.renderLevelTest(v, L)));
+route(/^\/de\/unit\/([a-z0-9-]+)(?:\/(\w+))?(?:\?g=([a-z0-9-]+))?$/, (v, id, step, g) => import("/language/js/unit.js").then((m) => m.render(v, id, step, g)));
+route(/^\/de\/words\/([A-Z]\d)(?:\/([a-z0-9-]+))?$/, (v, L, pack) => import("/language/js/wordbank.js").then((m) => m.render(v, L, pack)));
+route(/^\/de\/review(?:\?(more|ahead))?$/, (v, mode) => import("/language/js/review.js").then((m) => m.render(v, mode || "")));
+route(/^\/de\/review\/cards$/, (v) => import("/language/js/review.js").then((m) => m.renderCards(v)));
+route(/^\/de\/vocab$/, (v) => import("/language/js/vocab.js").then((m) => m.render(v)));
+route(/^\/de\/dict(?:\/(.+))?$/, (v, word) => import("/language/js/dict.js").then((m) => m.render(v, word || "")));
+route(/^\/de\/speak(?:\/([\w-]+))?(?:\?(.*))?$/, (v, sid, q) => import("/language/js/speak.js").then((m) => m.render(v, sid, q)));
+route(/^\/de\/write(?:\/([\w-]+))?(?:\?(.*))?$/, (v, id, q) => import("/language/js/write.js").then((m) => m.render(v, id, q)));
+route(/^\/de\/input(?:\/([\w-]+))?$/, (v, id) => import("/language/js/input.js").then((m) => m.render(v, id)));
+// (before the grammar point's route, which "sheets/a1" would match too; a sheet is a level, "a1", or a topic sheet's id)
+route(/^\/de\/grammar\/sheets\/([a-z0-9-]+)\/([a-z0-9-]+)\/practice$/, (v, sheet, block) => import("/language/js/sheet-practice.js").then((m) => m.render(v, sheet, block)));
+route(/^\/de\/grammar\/sheets(?:\/([a-z0-9-]+))?$/, (v, sheet) => import("/language/js/sheets.js").then((m) => m.render(v, sheet)));
+route(/^\/de\/grammar\/cards(?:\/([a-z0-9-]+)(\/practice)?)?$/, (v, cid, practice) => import("/language/js/explainers.js").then((m) => m.render(v, cid, practice)));
+route(/^\/de\/grammar(?:\/([a-z0-9-]+)\/([a-z0-9-]+)(?:\/(practice))?)?$/, (v, uid, gid, tab) => import("/language/js/grammar.js").then((m) => m.render(v, uid, gid, tab)));
+route(/^\/de\/settings$/, (v) => import("/language/js/settings.js").then((m) => m.render(v)));
+route(/^\/de\/level\/([A-Z]\d)\/exam\/([a-z0-9-]+)$/, (v, L, id) => import("/language/js/exam.js").then((m) => m.render(v, L, id)));
+route(/^\/de\/tests$/, (v) => import("/language/js/tests.js").then((m) => m.renderInventory(v)));
+route(/^\/de\/tests\/([a-z0-9-]+)$/, (v, id) => import("/language/js/tests.js").then((m) => m.renderTest(v, id)));
+route(/^\/de\/tests\/([a-z0-9-]+)\/([a-z0-9-]+)(?:\?(.*))?$/, (v, id, part, q) => import("/language/js/tests.js").then((m) => m.renderPart(v, id, part, q)));
+route(/^\/de\/mix\/([a-z0-9-]+)$/, (v, id) => import("/language/js/mix.js").then((m) => m.render(v, id)));
+route(/^\/de\/progress$/, (v) => import("/language/js/progress.js").then((m) => m.render(v)));
+route(/^\/de\/mind$/, (v) => import("/language/js/mind.js").then((m) => m.render(v)));
+route(/^\/de\/mind\/wiki(?:\/(.+))?$/, (v, path) => import("/language/js/mindwiki.js").then((m) => m.render(v, path)));
+route(/^\/de\/playground(?:\/([\w-]+))?$/, (v, sid) => import("/language/js/playground.js").then((m) => m.render(v, sid)));
+route(/^\/de\/drills(?:\/([\w-]+))?$/, (v, id) => import("/language/js/drills.js").then((m) => m.render(v, id)));
+
+/* ---------- theme: system, light, dark ---------- */
+const THEMES = ["system", "light", "dark"];
+function applyTheme(t) {
+  if (t === "system") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = t;
+  const b = $("#theme-toggle");
+  b.innerHTML = ICONS[{ system: "monitor", light: "sun", dark: "moon" }[t]];
+  b.title = `Theme: ${t} (click to change)`;
+}
+
+/* ---------- layout ---------- */
+const WIDE_ENOUGH = 1280;
+function setupLayout() {
+  const app = $("#app");
+  // Eszett: the page keeps its width. In a small window the assistant starts closed, and opening it hides the sidebar.
+  const german = APP === "language";
+  if (store.get("assistantOpen", german ? window.innerWidth >= WIDE_ENOUGH : true) === false) app.classList.remove("show-assistant");
+  if (store.get("navCollapsed", false)) app.classList.add("nav-collapsed");
+  const w = store.get("assistantWidth", null);
+  if (w && !german) app.style.setProperty("--as-w", w + "px");
+  const fit = () => {
+    if (!german) return;
+    // A width they dragged to is kept while it fits; otherwise a share of the window.
+    const dragged = store.get("assistantWidth", null);
+    app.style.setProperty("--as-w", Math.round(dragged ? Math.min(dragged, Math.max(320, window.innerWidth * 0.45)) : Math.min(400, Math.max(320, window.innerWidth * 0.36))) + "px");
+    const tight = (!!window.desktopShell && window.innerWidth <= 900) || (window.innerWidth < 1200 && app.classList.contains("show-assistant")); // (900: app.css's narrow layout)
+    if (tight !== app.classList.contains("nav-auto")) {
+      app.classList.toggle("nav-auto", tight);
+      app.classList.toggle("nav-collapsed", tight || store.get("navCollapsed", false));
+    }
+  };
+  fit();
+  window.addEventListener("resize", fit);
+  new MutationObserver(fit).observe(app, { attributes: true, attributeFilter: ["class"] });
+  $("#nav-collapse").onclick = () => { app.classList.toggle("nav-collapsed"); store.set("navCollapsed", app.classList.contains("nav-collapsed")); };
+  if (window.desktopShell) setupTitleBar(app);
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-open-nav]")) { app.classList.remove("nav-collapsed"); store.set("navCollapsed", false); }
+  });
+  const resizer = $("#resizer");
+  if (german) resizer.addEventListener("dblclick", () => { store.set("assistantWidth", 400); fit(); });
+  resizer.addEventListener("mousedown", (e) => {
+    e.preventDefault();
+    resizer.classList.add("dragging");
+    const move = (ev) => {
+      const width = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth * (german ? 0.45 : 0.6));
+      app.style.setProperty("--as-w", width + "px");
+      store.set("assistantWidth", Math.round(width));
+    };
+    const up = () => {
+      resizer.classList.remove("dragging");
+      window.removeEventListener("mousemove", move);
+      window.removeEventListener("mouseup", up);
+      window.dispatchEvent(new Event("resize"));
+    };
+    window.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", up);
+  });
+  let theme = store.get("theme", "system");
+  applyTheme(theme);
+  $("#theme-toggle").onclick = () => {
+    theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+    store.set("theme", theme);
+    applyTheme(theme);
+  };
+}
+
+/* ---------- start ---------- */
+hydrateIcons();
+setupLayout();
+setupFade(document);
+setupDropdowns();
+// Eszett: whose window this is, before any page or the assistant asks the server for their data. Without it
+// nothing starts: a request without a profile would read and write the first learner's progress.
+const profileReady = APP !== "language" || await import("/language/js/profiles.js").then((m) => m.initProfile()).then(() => true, (e) => {
+  $("#view").innerHTML = `<div class="page"><div class="empty-state"><h2>Couldn't load your profiles</h2><p>${String(e.message || e)}</p>
+    <button class="btn primary" onclick="location.reload()">Try again</button></div></div>`;
+  return false;
+});
+if (profileReady) {
+  connectEvents(onAssistantEvent);
+  initAssistant();
+  window.addEventListener("hashchange", render);
+  render();
+  refreshBadges();
+  // ⌘K / Ctrl+K: the dictionary's quick lookup, over any page (language/static/js/lookup.js).
+  if (APP === "language") window.addEventListener("keydown", (e) => {
+    if (!modKey(e) || e.altKey || e.shiftKey || (isMac && e.ctrlKey) || e.key.toLowerCase() !== "k") return;
+    e.preventDefault();
+    import("/language/js/lookup.js").then((m) => m.toggleLookup());
+  });
+  const kHint = APP === "language" && $("#nav-kbd-k"); // (the shortcut, shown on the Dictionary's nav item; a click opens it too)
+  if (kHint) {
+    if (!isMac) kHint.textContent = "Ctrl K";
+    kHint.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); import("/language/js/lookup.js").then((m) => m.toggleLookup()); });
+  }
+}
+
+/* ---------- desktop window title bar ----------
+   In the Mac app (desktop/), the sidebar, back and forward buttons sit beside the traffic lights,
+   in place of the brand row; app.css keeps them their size whatever the page zoom. */
+function setupTitleBar(app) {
+  document.documentElement.classList.add("desktop-shell");
+  const bar = document.createElement("div");
+  bar.id = "title-bar";
+  bar.innerHTML = `<button class="icon-btn" data-act="nav" title="Toggle sidebar">${ICONS.panelLeft}</button>
+    <button class="icon-btn" data-act="back" title="Back (⌘[)">${ICONS.arrowLeft}</button>
+    <button class="icon-btn" data-act="forward" title="Forward (⌘])">${ICONS.arrowRight}</button>`;
+  document.body.appendChild(bar);
+  const [nav, back, forward] = bar.querySelectorAll("button");
+  nav.onclick = () => { app.classList.toggle("nav-collapsed"); store.set("navCollapsed", app.classList.contains("nav-collapsed")); };
+  back.onclick = () => history.back();
+  forward.onclick = () => history.forward();
+  const paint = () => {
+    back.disabled = !(window.navigation?.canGoBack ?? true);
+    forward.disabled = !(window.navigation?.canGoForward ?? true);
+  };
+  window.navigation?.addEventListener("currententrychange", paint);
+  window.addEventListener("hashchange", paint);
+  paint();
+  window.addEventListener("keydown", (e) => {
+    // An editor already took ⌘[ / ⌘] (dedent / indent; CodeMirror only prevents the default): don't also leave the page.
+    if (e.defaultPrevented || !e.metaKey || e.altKey || e.ctrlKey) return;
+    if (e.key === "[") { e.preventDefault(); history.back(); }
+    if (e.key === "]") { e.preventDefault(); history.forward(); }
+  });
+}

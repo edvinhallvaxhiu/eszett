@@ -1,0 +1,1157 @@
+{
+ "id": "b2-10",
+ "level": "B2",
+ "title": "Kultur und Identität",
+ "title_en": "Culture and identity",
+ "can_do": [
+  "Understand personal essays and columns about Heimat, regional identity and growing up between languages",
+  "Add precise information with relative clauses using dessen/deren, was and wo(r)-",
+  "Use es correctly as a placeholder, as a correlate for dass/zu-clauses and in fixed expressions",
+  "Present your own idea of Heimat and defend it in a discussion with someone who sees it differently",
+  "Write a reasoned forum post about identity, language and belonging"
+ ],
+ "words": [
+  {
+   "de": "die Heimat",
+   "en": "home, homeland (the place/culture where you belong)",
+   "pos": "noun",
+   "ex": "Für viele ist Heimat dort, wo die Familie lebt.",
+   "ex_en": "For many people, home is where the family lives.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Identität",
+   "en": "identity",
+   "pos": "noun",
+   "ex": "Sprache ist ein wichtiger Teil unserer Identität.",
+   "ex_en": "Language is an important part of our identity.",
+   "plural": "die Identitäten"
+  },
+  {
+   "de": "die Herkunft",
+   "en": "origin, background",
+   "pos": "noun",
+   "ex": "Ihre Herkunft spielt im Job keine Rolle.",
+   "ex_en": "Her background plays no role at work.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Zugehörigkeit",
+   "en": "belonging, membership",
+   "pos": "noun",
+   "ex": "Im Verein habe ich zum ersten Mal ein Gefühl der Zugehörigkeit erlebt.",
+   "ex_en": "In the club I experienced a sense of belonging for the first time.",
+   "plural": "die Zugehörigkeiten"
+  },
+  {
+   "de": "das Heimweh",
+   "en": "homesickness",
+   "pos": "noun",
+   "ex": "In den ersten Wochen hatte sie schreckliches Heimweh.",
+   "ex_en": "In the first weeks she was terribly homesick.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Wurzel",
+   "en": "root",
+   "pos": "noun",
+   "ex": "Meine Wurzeln liegen in Italien, aber ich bin in Köln geboren.",
+   "ex_en": "My roots are in Italy, but I was born in Cologne.",
+   "plural": "die Wurzeln"
+  },
+  {
+   "de": "die Tradition",
+   "en": "tradition",
+   "pos": "noun",
+   "ex": "Das Maibaumaufstellen ist in Bayern eine alte Tradition.",
+   "ex_en": "Putting up the maypole is an old tradition in Bavaria.",
+   "plural": "die Traditionen"
+  },
+  {
+   "de": "das Brauchtum",
+   "en": "customs, traditions (collectively)",
+   "pos": "noun",
+   "ex": "In vielen Dörfern wird das Brauchtum noch gepflegt.",
+   "ex_en": "In many villages the old customs are still kept alive.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Mundart",
+   "en": "dialect, vernacular",
+   "pos": "noun",
+   "ex": "Im Theater des Dorfes wird nur Mundart gesprochen.",
+   "ex_en": "Only dialect is spoken at the village theatre.",
+   "plural": "die Mundarten"
+  },
+  {
+   "de": "die Muttersprache",
+   "en": "mother tongue, native language",
+   "pos": "noun",
+   "ex": "Seine Muttersprache ist Türkisch, aber er träumt auf Deutsch.",
+   "ex_en": "His native language is Turkish, but he dreams in German.",
+   "plural": "die Muttersprachen"
+  },
+  {
+   "de": "die Mehrsprachigkeit",
+   "en": "multilingualism",
+   "pos": "noun",
+   "ex": "Mehrsprachigkeit ist für Kinder ein großer Vorteil.",
+   "ex_en": "Multilingualism is a big advantage for children.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "das Stereotyp",
+   "en": "stereotype",
+   "pos": "noun",
+   "ex": "Über Bayern gibt es viele Stereotype, die kaum der Wirklichkeit entsprechen.",
+   "ex_en": "There are many stereotypes about Bavaria that hardly match reality.",
+   "plural": "die Stereotype"
+  },
+  {
+   "de": "das Klischee",
+   "en": "cliché, stereotype",
+   "pos": "noun",
+   "ex": "Nicht alle Bayern tragen Lederhosen – das ist ein Klischee.",
+   "ex_en": "Not all Bavarians wear lederhosen – that's a cliché.",
+   "plural": "die Klischees"
+  },
+  {
+   "de": "die Region",
+   "en": "region",
+   "pos": "noun",
+   "ex": "Die Region ist für ihren Wein bekannt.",
+   "ex_en": "The region is known for its wine.",
+   "plural": "die Regionen"
+  },
+  {
+   "de": "das Bundesland",
+   "en": "federal state (of Germany/Austria)",
+   "pos": "noun",
+   "ex": "Deutschland besteht aus 16 Bundesländern.",
+   "ex_en": "Germany consists of 16 federal states.",
+   "plural": "die Bundesländer"
+  },
+  {
+   "de": "die Tracht",
+   "en": "traditional costume",
+   "pos": "noun",
+   "ex": "Beim Schützenfest tragen viele ihre Tracht.",
+   "ex_en": "At the marksmen's festival many people wear their traditional costume.",
+   "plural": "die Trachten"
+  },
+  {
+   "de": "das Volksfest",
+   "en": "funfair, folk festival",
+   "pos": "noun",
+   "ex": "Das größte Volksfest der Welt ist das Oktoberfest.",
+   "ex_en": "The largest folk festival in the world is the Oktoberfest.",
+   "plural": "die Volksfeste"
+  },
+  {
+   "de": "das Zugehörigkeitsgefühl",
+   "en": "sense of belonging",
+   "pos": "noun",
+   "ex": "Es ist oft die Sprache, die Menschen ein Zugehörigkeitsgefühl gibt.",
+   "ex_en": "It's often language that gives people a sense of belonging.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Vielfalt",
+   "en": "diversity, variety",
+   "pos": "noun",
+   "ex": "Die kulturelle Vielfalt der Stadt gefällt mir.",
+   "ex_en": "I like the city's cultural diversity.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "die Erinnerungskultur",
+   "en": "culture of remembrance",
+   "pos": "noun",
+   "ex": "Die Erinnerungskultur spielt in Deutschland eine wichtige Rolle.",
+   "ex_en": "The culture of remembrance plays an important role in Germany.",
+   "plural": "die Erinnerungskulturen"
+  },
+  {
+   "de": "die Eigenart",
+   "en": "peculiarity, characteristic",
+   "pos": "noun",
+   "ex": "Jede Stadt hat ihre Eigenarten.",
+   "ex_en": "Every city has its own peculiarities.",
+   "plural": "die Eigenarten"
+  },
+  {
+   "de": "die Wahrnehmung",
+   "en": "perception",
+   "pos": "noun",
+   "ex": "Das Leben im Ausland hat meine Wahrnehmung von Deutschland verändert.",
+   "ex_en": "Living abroad changed my perception of Germany.",
+   "plural": "die Wahrnehmungen"
+  },
+  {
+   "de": "der Begriff",
+   "en": "term, concept",
+   "pos": "noun",
+   "ex": "„Heimat“ ist ein Begriff, der sich schwer übersetzen lässt.",
+   "ex_en": "\"Heimat\" is a term that is hard to translate.",
+   "plural": "die Begriffe"
+  },
+  {
+   "de": "die Fremde",
+   "en": "foreign parts, abroad (in der Fremde)",
+   "pos": "noun",
+   "ex": "Erst in der Fremde habe ich gemerkt, was mir fehlt.",
+   "ex_en": "Only when I was abroad did I notice what I was missing.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Lokalpatriotismus",
+   "en": "local pride, local patriotism",
+   "pos": "noun",
+   "ex": "Der Lokalpatriotismus der Kölner ist legendär.",
+   "ex_en": "The local pride of the people of Cologne is legendary.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Reichtum",
+   "en": "wealth; richness, asset",
+   "pos": "noun",
+   "ex": "Zwei Kulturen zu kennen ist ein großer Reichtum.",
+   "ex_en": "Knowing two cultures is a great asset.",
+   "plural": "die Reichtümer"
+  },
+  {
+   "de": "prägen",
+   "en": "to shape, influence, mark",
+   "pos": "verb",
+   "ex": "Die Jahre in Japan haben ihn stark geprägt.",
+   "ex_en": "The years in Japan shaped him greatly.",
+   "forms": "prägt, prägte, hat geprägt"
+  },
+  {
+   "de": "sich identifizieren mit + Dat.",
+   "en": "to identify with",
+   "pos": "verb",
+   "ex": "Viele Hamburger identifizieren sich stärker mit ihrer Stadt als mit Deutschland.",
+   "ex_en": "Many Hamburg people identify more strongly with their city than with Germany.",
+   "forms": "identifiziert sich, identifizierte sich, hat sich identifiziert"
+  },
+  {
+   "de": "vermissen",
+   "en": "to miss",
+   "pos": "verb",
+   "ex": "Im Ausland vermisse ich vor allem das Brot.",
+   "ex_en": "Abroad, I miss the bread above all.",
+   "forms": "vermisst, vermisste, hat vermisst"
+  },
+  {
+   "de": "pflegen",
+   "en": "to keep up, cultivate (traditions); to care for",
+   "pos": "verb",
+   "ex": "Im Dorf werden die alten Bräuche noch gepflegt.",
+   "ex_en": "The old customs are still kept up in the village.",
+   "forms": "pflegt, pflegte, hat gepflegt"
+  },
+  {
+   "de": "bewahren",
+   "en": "to preserve, keep",
+   "pos": "verb",
+   "ex": "Der Verein will den Dialekt für die nächste Generation bewahren.",
+   "ex_en": "The association wants to preserve the dialect for the next generation.",
+   "forms": "bewahrt, bewahrte, hat bewahrt"
+  },
+  {
+   "de": "verbinden mit + Dat.",
+   "en": "to associate with; to connect",
+   "pos": "verb",
+   "ex": "Was verbindest du mit dem Wort Heimat?",
+   "ex_en": "What do you associate with the word Heimat?",
+   "forms": "verbindet, verband, hat verbunden"
+  },
+  {
+   "de": "sich anpassen an + Akk.",
+   "en": "to adapt to; separable",
+   "pos": "verb",
+   "ex": "Kinder passen sich schnell an eine neue Umgebung an.",
+   "ex_en": "Children adapt quickly to a new environment.",
+   "forms": "passt sich an, passte sich an, hat sich angepasst"
+  },
+  {
+   "de": "sich abgrenzen von + Dat.",
+   "en": "to distance oneself from, set oneself apart; separable",
+   "pos": "verb",
+   "ex": "Jugendliche wollen sich oft von ihren Eltern abgrenzen.",
+   "ex_en": "Teenagers often want to set themselves apart from their parents.",
+   "forms": "grenzt sich ab, grenzte sich ab, hat sich abgegrenzt"
+  },
+  {
+   "de": "die Wurzeln (Pl.)",
+   "en": "roots (origins)",
+   "pos": "noun",
+   "ex": "Meine Wurzeln liegen in Anatolien.",
+   "ex_en": "My roots are in Anatolia.",
+   "plural": "–"
+  },
+  {
+   "de": "zurückkehren",
+   "en": "to return; separable",
+   "pos": "verb",
+   "ex": "Nach zehn Jahren ist sie in ihr Heimatdorf zurückgekehrt.",
+   "ex_en": "After ten years she returned to her home village.",
+   "forms": "kehrt zurück, kehrte zurück, ist zurückgekehrt"
+  },
+  {
+   "de": "ausmachen",
+   "en": "to make up, constitute; separable",
+   "pos": "verb",
+   "ex": "Was macht für dich Heimat aus?",
+   "ex_en": "What makes something home for you?",
+   "forms": "macht aus, machte aus, hat ausgemacht"
+  },
+  {
+   "de": "empfinden",
+   "en": "to feel, perceive",
+   "pos": "verb",
+   "ex": "Ich empfinde den Dialekt als Teil meiner Identität.",
+   "ex_en": "I feel the dialect is part of my identity.",
+   "forms": "empfindet, empfand, hat empfunden"
+  },
+  {
+   "de": "auffallen",
+   "en": "to be noticeable; jdm. fällt etw. auf = sb notices sth; separable",
+   "pos": "verb",
+   "ex": "Mir ist aufgefallen, dass hier alle pünktlich sind.",
+   "ex_en": "I noticed that everyone here is punctual.",
+   "forms": "fällt auf, fiel auf, ist aufgefallen"
+  },
+  {
+   "de": "gelingen",
+   "en": "to succeed (es gelingt jdm., … zu …)",
+   "pos": "verb",
+   "ex": "Es ist ihr gelungen, in Berlin Freunde zu finden.",
+   "ex_en": "She succeeded in finding friends in Berlin.",
+   "forms": "gelingt, gelang, ist gelungen"
+  },
+  {
+   "de": "vertraut",
+   "en": "familiar",
+   "pos": "adj",
+   "ex": "Der Geruch des Meeres ist mir seit meiner Kindheit vertraut.",
+   "ex_en": "The smell of the sea has been familiar to me since childhood."
+  },
+  {
+   "de": "zweisprachig",
+   "en": "bilingual",
+   "pos": "adj",
+   "ex": "Unsere Kinder wachsen zweisprachig auf.",
+   "ex_en": "Our children are growing up bilingual."
+  },
+  {
+   "de": "weltoffen",
+   "en": "cosmopolitan, open-minded",
+   "pos": "adj",
+   "ex": "Hamburg gilt als weltoffene Stadt.",
+   "ex_en": "Hamburg is regarded as a cosmopolitan city."
+  },
+  {
+   "de": "bodenständig",
+   "en": "down-to-earth; rooted in the region",
+   "pos": "adj",
+   "ex": "Die Leute hier sind bodenständig und ehrlich.",
+   "ex_en": "The people here are down-to-earth and honest."
+  },
+  {
+   "de": "verwurzelt in + Dat.",
+   "en": "rooted in",
+   "pos": "adj",
+   "ex": "Die Familie ist tief in der Region verwurzelt.",
+   "ex_en": "The family is deeply rooted in the region."
+  },
+  {
+   "de": "zerrissen",
+   "en": "torn (between)",
+   "pos": "adj",
+   "ex": "Zwischen ihren beiden Heimatländern fühlt sie sich oft zerrissen.",
+   "ex_en": "She often feels torn between her two home countries."
+  },
+  {
+   "de": "nirgends",
+   "en": "nowhere",
+   "pos": "adv",
+   "ex": "Nirgends schmeckt der Kaffee so gut wie bei meiner Oma.",
+   "ex_en": "Nowhere does coffee taste as good as at my grandma's."
+  },
+  {
+   "de": "sich zu Hause fühlen",
+   "en": "to feel at home",
+   "pos": "phrase",
+   "ex": "Nach zwei Jahren fühle ich mich in Leipzig wirklich zu Hause.",
+   "ex_en": "After two years I really feel at home in Leipzig."
+  },
+  {
+   "de": "Wurzeln schlagen",
+   "en": "to put down roots",
+   "pos": "phrase",
+   "ex": "Sie ist oft umgezogen und hat nirgends Wurzeln geschlagen.",
+   "ex_en": "She moved often and never put down roots anywhere."
+  },
+  {
+   "de": "Heimweh haben nach + Dat.",
+   "en": "to be homesick for",
+   "pos": "phrase",
+   "ex": "Hast du manchmal Heimweh nach Polen?",
+   "ex_en": "Are you sometimes homesick for Poland?"
+  },
+  {
+   "de": "zwischen zwei Kulturen stehen",
+   "en": "to be caught between two cultures",
+   "pos": "phrase",
+   "ex": "Viele Kinder von Einwanderern stehen zwischen zwei Kulturen.",
+   "ex_en": "Many children of immigrants are caught between two cultures."
+  },
+  {
+   "de": "es geht um + Akk.",
+   "en": "it's about, it concerns",
+   "pos": "phrase",
+   "ex": "In dem Film geht es um eine Familie aus Sizilien.",
+   "ex_en": "The film is about a family from Sicily."
+  },
+  {
+   "de": "es handelt sich um + Akk.",
+   "en": "it is (a matter of), we are dealing with",
+   "pos": "phrase",
+   "ex": "Bei der Tracht handelt es sich um ein Erbstück.",
+   "ex_en": "The costume is an heirloom."
+  },
+  {
+   "de": "es kommt auf + Akk. an",
+   "en": "it depends on",
+   "pos": "phrase",
+   "ex": "Es kommt auf die Arbeit an, ob ich bleibe.",
+   "ex_en": "Whether I stay depends on the job."
+  },
+  {
+   "de": "es fällt jdm. schwer/leicht",
+   "en": "sb finds it hard/easy",
+   "pos": "phrase",
+   "ex": "Es fällt mir schwer, Abschied zu nehmen.",
+   "ex_en": "I find it hard to say goodbye."
+  },
+  {
+   "de": "jdm. am Herzen liegen",
+   "en": "to be close to sb's heart, matter a lot to sb",
+   "pos": "phrase",
+   "ex": "Die Zukunft des Dorfes liegt ihr sehr am Herzen.",
+   "ex_en": "The village's future matters a great deal to her."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "relativsaetze-dessen-deren-was-wo",
+   "title": "Relativsätze: dessen/deren, was und wo(r)-",
+   "explain": "You know relative clauses with *der, die, das, den, dem, denen* (B1) and with prepositions (*die Stadt, in der ich wohne*). At B2 you need two more groups: the **genitive** relative pronouns and the relative pronoun **was** (with its partner **wo(r)-**).\n\n**1. dessen / deren = whose**\n\n| antecedent | relative pronoun |\n|---|---|\n| masculine / neuter | **dessen** |\n| feminine / plural | **deren** |\n\n- *Mein Großvater, **dessen** Familie aus Schlesien stammt, spricht kein Polnisch.* — *My grandfather, whose family comes from Silesia, doesn't speak Polish.*\n- *Die Dörfer, **deren** Bewohner noch Platt sprechen, werden immer weniger.* — *The villages whose inhabitants still speak Low German are becoming fewer.*\n- With a preposition: *die Stadt, in **deren** Altstadt ich gespielt habe*.\n\n*dessen/deren* agree with the **owner** (the antecedent), never with the thing owned: *der Sänger, **dessen** Lieder …* (Lieder is plural, but the owner *der Sänger* is masculine). The noun after it has **no article**, and an adjective takes the **strong** ending: *der Autor, dessen neu**er** Roman …*\n\n**2. was = which, that**\n\nUse **was** instead of *das* after:\n- **alles, nichts, etwas, vieles, weniges, manches**: *Es gibt vieles, **was** ich vermisse.*\n- a neuter **superlative** used as a noun: *Das ist das Schönste, **was** ich je erlebt habe.*\n- the demonstrative *das*: *Das, **was** du sagst, stimmt.*\n- a **whole clause**: *Sie hat zehn Jahre im Ausland gelebt, **was** man ihrem Deutsch nicht anhört.* (= and you can't hear that …)\n\n**3. wo(r) + preposition** replaces *was* when a preposition is needed: *etwas, **worüber** man oft nachdenkt* (nachdenken über), *alles, **wofür** sie gekämpft hat*, *das, **worauf** ich mich freue*. Use *wor-* before a vowel: *woran, worüber, worum*.\n\n**4. wo for places** can replace *in dem / in der*: *das Dorf, **wo** ich aufgewachsen bin* = *das Dorf, **in dem** ich aufgewachsen bin*. Also after times: *in dem Moment, **wo** …* (more formal: *in dem*).\n\n**5. Who exactly? derjenige, solche, jener, irgend-.** These pointing and vague words often come with a relative clause.\n\n| word | meaning | how it works |\n|---|---|---|\n| **derjenige, diejenige, dasjenige, diejenigen** | the one(s) who, those who (formal) | both parts decline, *der-* like the article and *-jenige* like an adjective: ***Diejenigen**, die hier aufgewachsen sind, kennen den Dialekt.* *die Meinung **derjenigen**, die …* |\n| **solche** | such, of that kind | endings like *dieser*: ***Solche** Bräuche gibt es nur hier.* After *ein*, adjective endings: *ein **solcher** Brauch* |\n| **jener** | that (one) (written) | endings like *dieser*: *in **jener** Zeit* |\n| **irgendein, irgendwelche** | some, any (no matter which) | *irgendein* declines like *ein*, plural *irgendwelche*: *aus **irgendeinem** Dorf*, *Haben Sie **irgendwelche** Fragen?* |\n| **irgendjemand, irgendetwas, irgendwo, irgendwann, irgendwie** | someone, something, somewhere, sometime, somehow | *Das habe ich **irgendwo** gelesen.* |\n| **mancher, sämtliche, mehrere** | some, all (formal), several | *manche Leute*; *sämtliche alt**en** Bräuche* (adjective *-en*); *mehrere alt**e** Häuser* (adjective strong) |\n\n**How to build a dessen/deren clause:** *Ich habe eine Freundin. **Ihr** Vater ist Schweizer.* → replace the possessive (*ihr*) with the relative pronoun for the owner (*eine Freundin* → f → **deren**) → *Ich habe eine Freundin, **deren** Vater Schweizer ist.*\n\n**Pitfalls**\n1. ~~das Buch, was ich lese~~ — after a normal neuter noun use *das*. *was* only after the words in point 2.\n2. Choosing dessen/deren by the second noun: ~~die Frau, dessen Sohn~~ → *die Frau, **deren** Sohn*.\n3. *auf was, über was* are colloquial; in writing use ***worauf, worüber***.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Das ist die Autorin, ___ Roman über Heimat ein Bestseller wurde.",
+     "answers": [
+      "deren"
+     ],
+     "en": "That's the author whose novel about home became a bestseller."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mein Großvater, ___ Familie aus Schlesien stammt, spricht kein Polnisch.",
+     "answers": [
+      "dessen"
+     ],
+     "en": "My grandfather, whose family comes from Silesia, doesn't speak Polish."
+    },
+    {
+     "type": "gap",
+     "prompt": "Die Dörfer, ___ Bewohner noch Platt sprechen, werden immer weniger.",
+     "answers": [
+      "deren"
+     ],
+     "en": "The villages whose inhabitants still speak Low German are becoming fewer."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich besuche die Stadt, in ___ Altstadt ich als Kind gespielt habe.",
+     "answers": [
+      "deren"
+     ],
+     "en": "I'm visiting the town in whose old town I played as a child."
+    },
+    {
+     "type": "gap",
+     "prompt": "Es gibt vieles, ___ ich an meiner Heimat vermisse.",
+     "answers": [
+      "was"
+     ],
+     "en": "There's a lot I miss about my home."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist das Schönste, ___ ich je erlebt habe.",
+     "answers": [
+      "was"
+     ],
+     "en": "That's the most beautiful thing I've ever experienced."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie hat lange im Ausland gelebt, ___ man ihrem Deutsch nicht anhört.",
+     "answers": [
+      "was"
+     ],
+     "en": "She lived abroad for a long time, which you can't hear in her German."
+    },
+    {
+     "type": "gap",
+     "prompt": "Heimat ist etwas, ___ man oft erst in der Fremde nachdenkt. (nachdenken über)",
+     "answers": [
+      "worüber"
+     ],
+     "en": "Home is something you often only think about when abroad."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Dorf, ___ ich aufgewachsen bin, hat heute nur noch 300 Einwohner.",
+     "answers": [
+      "wo",
+      "in dem"
+     ],
+     "en": "The village where I grew up has only 300 inhabitants today."
+    },
+    {
+     "type": "choice",
+     "prompt": "Der Sänger, ___ Lieder im Dialekt sind, ist in ganz Bayern bekannt.",
+     "options": [
+      "deren",
+      "dessen",
+      "dem"
+     ],
+     "answer": 1,
+     "explain": "The owner is *der Sänger* (masculine) → *dessen*, even though *Lieder* is plural."
+    },
+    {
+     "type": "choice",
+     "prompt": "Alles, ___ er über seine Kindheit erzählt hat, stimmt.",
+     "options": [
+      "das",
+      "was",
+      "dem"
+     ],
+     "answer": 1,
+     "explain": "After *alles* the relative pronoun is *was*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das ist genau das, ___ ich mich so freue. (sich freuen auf)",
+     "options": [
+      "worauf",
+      "darauf",
+      "auf was"
+     ],
+     "answer": 0,
+     "explain": "*was* + preposition becomes *wo(r)-* + preposition: *worauf*. *auf was* is colloquial; *darauf* is not a relative word."
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit einem Relativsatz: Ich habe eine Freundin. Ihr Vater ist Schweizer.",
+     "answers": [
+      "Ich habe eine Freundin, deren Vater Schweizer ist."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Verbinden Sie mit einem Relativsatz: Wir besuchten ein Museum. Seine Ausstellung zeigt alte Trachten.",
+     "answers": [
+      "Wir besuchten ein Museum, dessen Ausstellung alte Trachten zeigt.",
+      "Wir besuchten ein Museum, dessen Ausstellung alte Trachten zeigte."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      ".",
+      "ist",
+      "Das",
+      "mich",
+      "erinnere",
+      ",",
+      "ich",
+      "etwas",
+      "gern",
+      "woran"
+     ],
+     "answers": [
+      "Das ist etwas, woran ich mich gern erinnere.",
+      "Das ist etwas, woran ich mich gerne erinnere."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "She speaks three languages, which impresses me.",
+     "answers": [
+      "Sie spricht drei Sprachen, was mich beeindruckt.",
+      "Sie spricht drei Sprachen, was ich beeindruckend finde."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___, die hier aufgewachsen sind, sprechen oft noch Dialekt.",
+     "answers": [
+      "Diejenigen"
+     ],
+     "en": "Those who grew up here often still speak dialect."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist die Meinung ___, die nie hier gelebt haben.",
+     "answers": [
+      "derjenigen"
+     ],
+     "en": "That's the opinion of those who have never lived here."
+    },
+    {
+     "type": "gap",
+     "prompt": "Haben Sie noch ___ Fragen? (any at all, plural)",
+     "answers": [
+      "irgendwelche"
+     ],
+     "en": "Do you have any questions at all?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie kommt aus ___ kleinen Dorf in Bayern. (some, no idea which; das Dorf)",
+     "answers": [
+      "irgendeinem"
+     ],
+     "en": "She comes from some little village in Bavaria."
+    },
+    {
+     "type": "choice",
+     "prompt": "Sämtliche ___ Bräuche sind hier noch lebendig.",
+     "options": [
+      "alten",
+      "alte",
+      "alter"
+     ],
+     "answer": 0,
+     "explain": "After *sämtliche* the adjective takes *-en*, as after *die*. After *mehrere* it would be strong: *mehrere alte Bräuche*."
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist die Regierung, ___ Legislaturperiode bald endet.",
+     "answers": [
+      "deren"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Der Journalist, ___ Leitartikel als irreführend kritisiert wurde, entschuldigte sich.",
+     "answers": [
+      "dessen"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Das ist alles, ___ die Verbraucher wissen müssen.",
+     "answers": [
+      "was"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie hat einen Berufswechsel gewagt, ___ niemand gerechnet hatte.",
+     "answers": [
+      "womit"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Der Sänger, deren Lieder alle kennen, kommt aus Bayern.",
+     "answers": [
+      "Der Sänger, dessen Lieder alle kennen, kommt aus Bayern."
+     ],
+     "explain": "*dessen/deren* agrees with the **owner**, not the thing owned. *der Sänger* is masculine, so it's *dessen*, even though *Lieder* is plural."
+    },
+    {
+     "type": "gap",
+     "prompt": "Mein Großvater, ___ Familie aus Schlesien stammt, spricht noch Dialekt. Es gibt vieles, ___ er an seiner Heimat vermisst. Das Dorf, ___ er aufgewachsen ist, existiert heute kaum noch. Das Einzige, ___ er sich noch freut, sind die Volksfeste.",
+     "answers": [
+      "dessen | was | wo | worüber",
+      "dessen | was | in dem | worüber",
+      "dessen | was | wo | worauf",
+      "dessen | was | in dem | worauf"
+     ],
+     "en": "My grandfather, whose family comes from Silesia, still speaks dialect. There's a lot he misses about his home. The village where he grew up hardly exists today. The only thing he's still happy about is the local festivals."
+    },
+    {
+     "type": "free",
+     "prompt": "Describe a person or a place connected with your idea of Heimat. Write 2-4 sentences.",
+     "criteria": "Uses at least one relative clause with dessen or deren (agreeing with the owner, no article after it) and at least one with was or wo(r)-, with the verb last. 2-4 sentences.",
+     "model": "Meine Großmutter, deren Familie aus Sizilien stammt, hat mir viele Traditionen gezeigt. Es gibt vieles, was ich an ihrem Dorf liebe. Das Schönste, woran ich mich erinnere, ist das Volksfest im Sommer."
+    }
+   ]
+  },
+  {
+   "id": "es-korrelat-platzhalter",
+   "title": "Das Korrelat es und es als Platzhalter",
+   "explain": "Little **es** does three different jobs in German. Knowing which one you're looking at tells you whether it can disappear or must stay.\n\n| type | example | can it disappear? |\n|---|---|---|\n| **1. Platzhalter** (placeholder in position 1) | ***Es** leben viele Familien hier.* | yes — whenever something else is in position 1 |\n| **2. Korrelat** (points to a *dass*- or *zu*-clause) | ***Es** freut mich, dass du kommst.* | yes — when the clause comes first; sometimes optional, sometimes obligatory |\n| **3. fixed es** (part of the verb) | ***Es** geht um Heimat.* | **no, never** |\n\n**1. es as Platzhalter.** German wants something before the verb. If the real subject comes later (to make it new or important), *es* fills position 1. It is **not the subject**: the verb agrees with the real subject.\n- ***Es** kamen viele Gäste zum Fest.* → *Zum Fest **kamen** viele Gäste.* (no *es*!)\n- Also in the impersonal passive: ***Es** wurde viel getanzt.* → *Gestern **wurde** viel getanzt.*\n\n**2. es as Korrelat.** It announces a subject or object clause that follows:\n- ***Es** ist wichtig, dass wir unsere Traditionen bewahren.* → *Dass wir unsere Traditionen bewahren, ist wichtig.*\n- *Ich finde **es** schade, dass die Kinder keinen Dialekt mehr sprechen.*\n- With *finden / halten für + adjective*, *es* is **obligatory** in the middle field: *Ich halte **es** für richtig, …* With many other verbs it is optional: *Ich bedaure (**es**), dass …*\n\nIf the clause moves to the front, *es* vanishes: *Dass sie so schnell Deutsch gelernt hat, überrascht mich.* The same goes for *es fällt mir schwer/leicht* and *es gelingt mir*: *Abschied zu nehmen fällt mir schwer.*\n\n**3. fixed es.** Some expressions always have *es*, wherever it stands — learn them as phrases:\n- *es gibt* + Akk. — *In Bayern gibt **es** viele Bräuche.*\n- *es geht um* — *In dem Roman geht **es** um eine Familie aus Sizilien.*\n- *es handelt sich um* — *Bei der Tracht handelt **es** sich um ein Erbstück.*\n- *es kommt auf … an* — *Es kommt darauf an, wo man aufwächst.*\n- weather: *es regnet*, *es schneit*.\n\n**How to decide:** Put something else in position 1. If *es* now sounds wrong (*~~Heute es kamen~~*, *~~Heute kamen es~~*), it was a Platzhalter. If it simply moves behind the verb (*Heute gibt **es** …*), it is fixed.\n\n**Pitfalls**\n1. Making the verb agree with *es*: ~~Es kommt viele Gäste~~ → *Es **kommen** viele Gäste.*\n2. Keeping the Platzhalter: ~~Gestern wurde es viel getanzt~~ → *Gestern wurde viel getanzt.*\n3. Dropping fixed *es* the English way: ~~In dem Buch geht um …~~ → *In dem Buch geht **es** um …*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "In Bayern ___ es viele Traditionen, die noch gepflegt werden.",
+     "answers": [
+      "gibt"
+     ],
+     "en": "In Bavaria there are many traditions that are still kept up."
+    },
+    {
+     "type": "gap",
+     "prompt": "___ freut mich sehr, dass du zu unserem Fest kommst.",
+     "answers": [
+      "Es"
+     ],
+     "en": "I'm very pleased that you're coming to our celebration."
+    },
+    {
+     "type": "gap",
+     "prompt": "In diesem Roman geht ___ um eine Frau, die zwischen zwei Kulturen steht.",
+     "answers": [
+      "es"
+     ],
+     "en": "This novel is about a woman caught between two cultures."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich finde ___ schade, dass meine Kinder keinen Dialekt mehr sprechen.",
+     "answers": [
+      "es"
+     ],
+     "en": "I think it's a pity my children no longer speak dialect."
+    },
+    {
+     "type": "gap",
+     "prompt": "Es ___ immer mehr junge Menschen in die Städte. (ziehen, Präsens)",
+     "answers": [
+      "ziehen"
+     ],
+     "en": "More and more young people are moving to the cities."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Es kamen viele Gäste zum Heimatfest.",
+      "Es kam viele Gäste zum Heimatfest.",
+      "Zum Heimatfest es kamen viele Gäste."
+     ],
+     "answer": 0,
+     "explain": "The verb agrees with the real subject *viele Gäste* (plural); *es* only holds position 1."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Gestern es wurde viel getanzt.",
+      "Gestern wurde viel getanzt.",
+      "Gestern wurde es viel getanzt."
+     ],
+     "answer": 1,
+     "explain": "The placeholder *es* disappears when another element (*gestern*) takes position 1."
+    },
+    {
+     "type": "choice",
+     "prompt": "Dass sie so schnell Deutsch gelernt hat, ___ mich.",
+     "options": [
+      "überrascht es",
+      "überrascht",
+      "es überrascht"
+     ],
+     "answer": 1,
+     "explain": "When the *dass*-clause stands in position 1, the correlate *es* is dropped."
+    },
+    {
+     "type": "choice",
+     "prompt": "Bei diesem Projekt ___ um die Geschichte unserer Stadt.",
+     "options": [
+      "geht",
+      "geht es",
+      "es geht"
+     ],
+     "answer": 1,
+     "explain": "*es geht um* is a fixed expression: *es* stays and follows the verb."
+    },
+    {
+     "type": "choice",
+     "prompt": "Mir fällt ___ schwer, mich an das Wetter hier zu gewöhnen.",
+     "options": [
+      "es",
+      "das",
+      "sie"
+     ],
+     "answer": 0,
+     "explain": "*es fällt mir schwer, … zu …* — *es* points to the infinitive clause. (After *Mir* you'll sometimes hear it dropped, but *es* is the form to use.)"
+    },
+    {
+     "type": "transform",
+     "prompt": "Beginnen Sie mit dem dass-Satz: Es ist wichtig, dass wir unsere Traditionen bewahren.",
+     "answers": [
+      "Dass wir unsere Traditionen bewahren, ist wichtig."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Beginnen Sie mit „Auf dem Land“: Es gibt auf dem Land kaum noch junge Leute.",
+     "answers": [
+      "Auf dem Land gibt es kaum noch junge Leute."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Beginnen Sie mit „Heute“: Es arbeiten viele Menschen aus Polen in der Region.",
+     "answers": [
+      "Heute arbeiten viele Menschen aus Polen in der Region."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      ",",
+      "Es",
+      ".",
+      "darauf",
+      "kommt",
+      "an",
+      "wo",
+      "man",
+      "ist",
+      "aufgewachsen"
+     ],
+     "answers": [
+      "Es kommt darauf an, wo man aufgewachsen ist."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I find it hard to explain what Heimat means.",
+     "answers": [
+      "Es fällt mir schwer, zu erklären, was Heimat bedeutet.",
+      "Es fällt mir schwer zu erklären, was Heimat bedeutet.",
+      "Mir fällt es schwer, zu erklären, was Heimat bedeutet.",
+      "Mir fällt es schwer zu erklären, was Heimat bedeutet.",
+      "Ich finde es schwer, zu erklären, was Heimat bedeutet.",
+      "Ich finde es schwer zu erklären, was Heimat bedeutet.",
+      "Ich finde es schwierig, zu erklären, was Heimat bedeutet.",
+      "Ich finde es schwierig zu erklären, was Heimat bedeutet."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The book is about a family from Silesia.",
+     "answers": [
+      "In dem Buch geht es um eine Familie aus Schlesien.",
+      "Im Buch geht es um eine Familie aus Schlesien.",
+      "Es geht in dem Buch um eine Familie aus Schlesien.",
+      "Das Buch handelt von einer Familie aus Schlesien.",
+      "Es geht im Buch um eine Familie aus Schlesien."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Beginnen Sie mit „Am Standort Leipzig“: Es herrscht am Standort Leipzig harter Wettbewerb.",
+     "answers": [
+      "Am Standort Leipzig herrscht harter Wettbewerb."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich halte ___ für wichtig, die Ausgrenzung von Menschen mit Migrationshintergrund zu bekämpfen.",
+     "answers": [
+      "es"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "___ fehlen in vielen Schulen Lehrkräfte; der Lehrermangel betrifft alle Bundesländer.",
+     "answers": [
+      "Es"
+     ]
+    }
+   ],
+   "produce": [
+    {
+     "type": "fix",
+     "prompt": "Gestern wurde es auf dem Volksfest viel getanzt.",
+     "answers": [
+      "Gestern wurde auf dem Volksfest viel getanzt.",
+      "Auf dem Volksfest wurde gestern viel getanzt.",
+      "Es wurde gestern auf dem Volksfest viel getanzt."
+     ],
+     "explain": "*es* only fills position 1 here. As soon as something else stands there (*Gestern*), the placeholder disappears."
+    },
+    {
+     "type": "gap",
+     "prompt": "Es ___ (kommen) jedes Jahr viele Gäste zu unserem Volksfest. In diesem Jahr geht ___ um das Thema Heimat. Ich finde ___ schade, dass die Kinder kaum noch Dialekt sprechen. Deshalb ist ___ wichtig, dass wir unsere Traditionen bewahren.",
+     "answers": [
+      "kommen | es | es | es"
+     ],
+     "en": "Many guests come to our festival every year. This year it's about the theme of Heimat. I think it's a pity that children hardly speak dialect any more. That's why it's important that we preserve our traditions."
+    },
+    {
+     "type": "free",
+     "prompt": "Say what matters to you about a tradition from the place you come from. Write 2-4 sentences.",
+     "criteria": "Uses at least one es as Korrelat pointing to a dass- or zu-clause (e.g. Ich finde es wichtig, dass …) and at least one fixed es (es gibt, es geht um, es handelt sich um, es kommt auf … an). No placeholder es when something else is in position 1. 2-4 sentences.",
+     "model": "In meiner Region gibt es im Herbst ein großes Volksfest. Dabei geht es nicht nur um Musik, sondern auch um Gemeinschaft. Ich finde es wichtig, dass auch junge Menschen mitmachen."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Mehr als ein Ort – was Heimat für mich bedeutet",
+  "kind": "text",
+  "lines": [
+   {
+    "de": "Es gibt Wörter, die sich kaum übersetzen lassen, und „Heimat“ ist eines davon.",
+    "en": "There are words that can hardly be translated, and \"Heimat\" is one of them."
+   },
+   {
+    "de": "„Home“ ist zu klein, „homeland“ klingt nach Politik – und beides trifft nicht das, was ich empfinde, wenn ich an das Ruhrgebiet denke.",
+    "en": "\"Home\" is too small, \"homeland\" sounds political – and neither captures what I feel when I think of the Ruhr area."
+   },
+   {
+    "de": "Ich bin in Gelsenkirchen aufgewachsen, einer Stadt, deren Zechen längst geschlossen sind, deren Menschen aber immer noch stolz auf ihre Geschichte sind.",
+    "en": "I grew up in Gelsenkirchen, a city whose coal mines closed long ago but whose people are still proud of their history."
+   },
+   {
+    "de": "Mein Großvater, dessen Familie aus Oberschlesien stammt, kam in den Sechzigerjahren als Bergmann ins Revier.",
+    "en": "My grandfather, whose family comes from Upper Silesia, came to the Ruhr as a miner in the sixties."
+   },
+   {
+    "de": "Das war die Zeit, in der viele Familien durch Zuwanderung ins Revier kamen und Vorurteile nur langsam abgebaut wurden.",
+    "en": "That was the time when many families came to the region through immigration and prejudices were only slowly broken down."
+   },
+   {
+    "de": "Zu Hause wurde Deutsch gesprochen, beim Sonntagsessen mit der Oma manchmal Polnisch, was ich als Kind eher peinlich fand.",
+    "en": "At home we spoke German, at Sunday lunch with Grandma sometimes Polish, which I found rather embarrassing as a child."
+   },
+   {
+    "de": "Heute bin ich froh darüber, denn es sind gerade diese zwei Sprachen, die mich geprägt haben.",
+    "en": "Today I'm glad about it, because it's precisely these two languages that have shaped me."
+   },
+   {
+    "de": "Seit sechs Jahren lebe ich in Lissabon, wo ich als Softwareentwickler arbeite.",
+    "en": "For six years I've been living in Lisbon, where I work as a software developer."
+   },
+   {
+    "de": "Am Anfang habe ich nichts vermisst. Es war aufregend, neu anzufangen, und es gefiel mir, dass mich niemand kannte.",
+    "en": "At first I didn't miss anything. It was exciting to start afresh, and I liked the fact that nobody knew me."
+   },
+   {
+    "de": "Doch irgendwann fiel es mir auf: Ich hörte genauer hin, wenn im Café jemand Deutsch sprach, und im Supermarkt suchte ich vergeblich nach richtigem Schwarzbrot.",
+    "en": "But at some point I noticed it: I listened more closely when someone in the café spoke German, and in the supermarket I searched in vain for proper dark rye bread."
+   },
+   {
+    "de": "Ich ertappte mich sogar dabei, wie ich meinen portugiesischen Kollegen stolz von der Currywurst erzählte.",
+    "en": "I even caught myself proudly telling my Portuguese colleagues about currywurst."
+   },
+   {
+    "de": "Heimweh nach einem Ort, den ich mit 19 unbedingt verlassen wollte – damit hatte ich nicht gerechnet.",
+    "en": "Homesickness for a place I desperately wanted to leave at 19 – I hadn't expected that."
+   },
+   {
+    "de": "Was macht Heimat also aus?",
+    "en": "So what makes a place home?"
+   },
+   {
+    "de": "Eine Soziologin, mit der ich für diesen Text gesprochen habe, erklärt es so: Heimat sei weniger ein Ort als ein Gefühl der Zugehörigkeit.",
+    "en": "A sociologist I spoke to for this piece explains it like this: home is less a place than a feeling of belonging."
+   },
+   {
+    "de": "Der Zusammenhalt entstehe nicht durch einen Pass oder das Wahlrecht allein, sondern im Alltag.",
+    "en": "Cohesion, she says, doesn't come from a passport or the right to vote alone, but from everyday life."
+   },
+   {
+    "de": "Es gehe darum, verstanden zu werden, ohne alles erklären zu müssen.",
+    "en": "It's about being understood without having to explain everything."
+   },
+   {
+    "de": "Das ist genau das, worum es mir geht.",
+    "en": "That is exactly what it's about for me."
+   },
+   {
+    "de": "In Gelsenkirchen muss ich niemandem erklären, warum man samstags um halb vier nicht anrufen sollte, wenn Schalke spielt.",
+    "en": "In Gelsenkirchen I don't have to explain to anyone why you shouldn't phone at half past three on a Saturday when Schalke are playing."
+   },
+   {
+    "de": "In Lissabon dagegen habe ich Freunde gefunden, mit denen ich über vieles rede, worüber ich mit meinen alten Schulfreunden nie gesprochen hätte.",
+    "en": "In Lisbon, on the other hand, I've found friends with whom I talk about many things I would never have discussed with my old school friends."
+   },
+   {
+    "de": "Vielleicht ist es deshalb gar nicht nötig, sich für eine Heimat zu entscheiden.",
+    "en": "So perhaps it isn't necessary to choose one home at all."
+   },
+   {
+    "de": "Viele Menschen, deren Biografien zwischen Ländern und Sprachen verlaufen, kennen dieses Gefühl: Man ist nirgends ganz zu Hause und überall ein bisschen.",
+    "en": "Many people whose lives run between countries and languages know this feeling: you're nowhere completely at home and a little bit at home everywhere."
+   },
+   {
+    "de": "Ich habe es lange als Verlust empfunden. Inzwischen halte ich es für einen Reichtum.",
+    "en": "For a long time I felt it as a loss. Now I consider it an asset."
+   },
+   {
+    "de": "Wenn mich heute jemand fragt, woher ich komme, antworte ich: aus Gelsenkirchen, mit polnischen Wurzeln, zu Hause in Lissabon.",
+    "en": "When someone asks me today where I come from, I answer: from Gelsenkirchen, with Polish roots, at home in Lisbon."
+   },
+   {
+    "de": "Und es stört mich nicht mehr, dass die Antwort etwas länger dauert.",
+    "en": "And it no longer bothers me that the answer takes a little longer."
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Warum lässt sich „Heimat“ laut Autor schwer übersetzen?",
+    "options": [
+     "Weil das Wort sehr alt ist.",
+     "Weil „home“ und „homeland“ nicht genau dasselbe ausdrücken.",
+     "Weil es im Englischen kein Wort für Ort gibt."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie fand der Autor als Kind das Polnische beim Sonntagsessen?",
+    "options": [
+     "eher peinlich",
+     "sehr spannend",
+     "völlig unverständlich"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "prompt": "Was hat ihn in Lissabon überrascht?",
+    "options": [
+     "dass er keine Arbeit fand",
+     "dass er Heimweh bekam",
+     "dass alle Deutsch sprachen"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "gap",
+    "prompt": "Laut der Soziologin ist Heimat weniger ein Ort als ein Gefühl der ___.",
+    "answers": [
+     "Zugehörigkeit"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie bewertet der Autor heute, dass er „nirgends ganz zu Hause“ ist?",
+    "options": [
+     "als Verlust",
+     "als Reichtum",
+     "als Problem für seine Arbeit"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "speak": {
+  "title": "Streitgespräch: Kann man sich Heimat aussuchen?",
+  "setting_en": "A local radio station has invited you and the chairman of a traditional costume club (Trachtenverein) to discuss the question \"Is Heimat where you were born – or can you choose it?\" Start with a short statement (about one minute) of what Heimat means to you, then discuss. Describe one tradition from your own region or country and find at least one point you agree on.",
+  "role": "Alois Huber, 67, chairman of a Trachtenverein in a small Bavarian village. Uses formal 'Sie'. Warm and humorous but firmly convinced that Heimat means the place you were born, its dialect and its customs; sceptical of 'Heimat to go'. Asks the learner personal questions and challenges them. Speaks fluent B2 standard German with occasional mild Bavarian colouring (Servus, gell, a bissl) that he explains if asked; uses relative clauses with dessen/deren and expressions like es geht um, es kommt darauf an.",
+  "goals": [
+   "Say in a short statement what Heimat means to you",
+   "Describe a tradition or custom from your region",
+   "Say what that tradition means to you (etwas, was/woran …)",
+   "Disagree politely with one of his points, giving a reason",
+   "Ask Herr Huber two follow-up questions about his view",
+   "State one point you both agree on"
+  ],
+  "opener": "Servus und grüß Gott! Ich sag's Ihnen gleich ehrlich: Für mich ist Heimat dort, wo man geboren ist, wo man den Dialekt spricht und die Bräuche kennt. Das kann man sich doch nicht einfach aussuchen wie ein neues Auto. Oder sehen Sie das anders?",
+  "useful": [
+   "Für mich ist Heimat weniger ein Ort als ein Gefühl.",
+   "Es kommt meiner Meinung nach darauf an, …",
+   "In meiner Region gibt es einen Brauch, der …",
+   "Das ist etwas, woran ich mich gern erinnere.",
+   "Da muss ich Ihnen widersprechen: …",
+   "Ich halte es für wichtig, dass …",
+   "Was meinen Sie genau mit …?",
+   "In einem Punkt sind wir uns einig: …"
+  ],
+  "lines": [
+   {
+    "de": "Für mich ist Heimat weniger ein Ort als ein Gefühl.",
+    "en": "For me, home is less a place than a feeling."
+   },
+   {
+    "de": "Es kommt meiner Meinung nach darauf an, wo man sich zu Hause fühlt.",
+    "en": "In my opinion it comes down to where you feel at home.",
+    "frame": "Es kommt meiner Meinung nach darauf an, …"
+   },
+   {
+    "de": "In meiner Region gibt es einen Brauch, der jedes Jahr im Frühling gefeiert wird.",
+    "en": "In my region there's a custom that is celebrated every spring.",
+    "frame": "In meiner Region gibt es einen Brauch, der …"
+   },
+   {
+    "de": "Das ist etwas, woran ich mich gern erinnere.",
+    "en": "That's something I like to remember."
+   },
+   {
+    "de": "Da muss ich Ihnen widersprechen: Man kann auch in der Fremde Wurzeln schlagen.",
+    "en": "I have to disagree with you there: you can put down roots far from home too."
+   },
+   {
+    "de": "Ich halte es für wichtig, dass man Traditionen pflegt, ohne sich von anderen abzugrenzen.",
+    "en": "I think it's important to keep traditions alive without shutting yourself off from others.",
+    "frame": "Ich halte es für wichtig, dass …"
+   },
+   {
+    "de": "Was meinen Sie genau mit Brauchtum?",
+    "en": "What exactly do you mean by Brauchtum?",
+    "frame": "Was meinen Sie genau mit …?"
+   },
+   {
+    "de": "In einem Punkt sind wir uns einig: Heimat liegt uns beiden am Herzen.",
+    "en": "We agree on one thing: home matters deeply to both of us."
+   }
+  ]
+ },
+ "write": {
+  "task_en": "An online magazine asks its readers: \"Heimat – a place or a feeling?\" Write a forum post giving and justifying your opinion. Write about 150 words.",
+  "task_de": "Ein Online-Magazin fragt seine Leserinnen und Leser: „Heimat – ein Ort oder ein Gefühl?“. Schreiben Sie einen Forumsbeitrag von circa 150 Wörtern.",
+  "points": [
+   "Äußern Sie Ihre Meinung zur Frage.",
+   "Beschreiben Sie, was Heimat für Sie persönlich ausmacht.",
+   "Welche Rolle spielen Sprache und Dialekt für Ihre Identität?",
+   "Kann man eine zweite Heimat finden? Begründen Sie Ihre Antwort."
+  ],
+  "min_words": 150
+ },
+ "real": [
+  {
+   "title": "Winnetou: zwischen Kult und Kritik",
+   "source": "DW Video-Thema",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/de/winnetou-zwischen-kult-und-kritik/l-79579300",
+   "minutes": 20,
+   "task": "Watch the report on the German Karl May cult and how Native Americans see it. Do the exercises, including 'Was sagen die Besucherinnen und Besucher?'. Write 3 relative clauses with dessen/deren or was/wo(r)- about cultural identity."
+  },
+  {
+   "title": "We Asked Foreigners in Berlin: How Long Does It Take To Feel at Home in Germany? | Easy German 505",
+   "source": "Easy German",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=yY6Ej8ovVU8",
+   "minutes": 15,
+   "task": "Watch with German subtitles and note what makes people feel at home (Heimat). Then write a short paragraph about your own Heimat that uses es in its different jobs ('Es fällt mir schwer, ...', 'Es gibt ...')."
+  }
+ ]
+}

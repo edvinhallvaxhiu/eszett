@@ -1,0 +1,58 @@
+{
+ "format": "language-hub/dialogue@1",
+ "unit": "b1-08",
+ "title": "Unsere WG wird grüner",
+ "setting_en": "You share a flat (WG) with Mia. The last electricity bill was high, and she wants to make the flat more sustainable. Discuss ideas together and agree on a plan of at least three concrete steps.",
+ "role": "Mia, 24, your flatmate, a student. Friendly and enthusiastic but practical; she likes some ideas and objects to others (e.g. she doesn't want to give up her long hot showers, and she thinks a cargo bike is too expensive). Speaks natural, everyday B1 German in medium-length sentences, uses weil/dass clauses and occasionally wegen/trotz, and asks the learner for reasons.",
+ "opener": "Du, hast du die Stromrechnung gesehen? Die ist echt hoch! Ich finde, wir sollten in unserer WG etwas ändern. Was meinst du, wo könnten wir anfangen?",
+ "beats": [
+  {
+   "partner": "Complains about the high electricity bill and asks where they could start.",
+   "task": "Suggest a first step with 'Wie wäre es, wenn …'.",
+   "guide": "Yes, I saw it. How about we always switch off the lights and the computers?",
+   "model": "Ja, die habe ich gesehen. Wie wäre es, wenn wir das Licht und die Computer immer ausschalten?"
+  },
+  {
+   "partner": "Likes the idea but thinks it's too small a step, and asks for a bigger change.",
+   "task": "Suggest green electricity and give a reason with wegen.",
+   "guide": "I suggest we switch to green electricity. Because of climate change, I think that's really important.",
+   "model": "Ich schlage vor, dass wir zu Ökostrom wechseln. Wegen des Klimawandels finde ich das wirklich wichtig."
+  },
+  {
+   "partner": "Agrees to green electricity, then admits she buys lots of water in plastic bottles.",
+   "task": "Suggest an alternative with statt.",
+   "guide": "Instead of plastic bottles, we could just drink tap water or buy returnable bottles.",
+   "model": "Statt der Plastikflaschen könnten wir doch Leitungswasser trinken oder Mehrwegflaschen kaufen."
+  },
+  {
+   "partner": "Agrees, then says she'd like to buy regional food at the market, but it's too expensive for students.",
+   "task": "Politely disagree with Mia, using trotz.",
+   "guide": "I'm not so sure. Despite the higher prices, I think we should buy regional, seasonal food at the market.",
+   "model": "Da bin ich nicht so sicher. Trotz der höheren Preise finde ich, dass wir regional und saisonal auf dem Wochenmarkt einkaufen sollten."
+  },
+  {
+   "partner": "Says once a week would be fine, and asks if the learner has another idea.",
+   "task": "Ask Mia politely whether she could take shorter showers.",
+   "guide": "And what about showering? Could you maybe take slightly shorter showers?",
+   "model": "Und was ist mit dem Duschen? Könntest du vielleicht ein bisschen kürzer duschen?"
+  },
+  {
+   "partner": "Objects: she loves her long hot showers, especially in winter, and asks why it matters.",
+   "task": "Answer her objection with a reason.",
+   "guide": "I understand, but heating the water takes a lot of energy. That's partly why the bill is so high.",
+   "model": "Das verstehe ich, aber das Erhitzen des Wassers kostet sehr viel Energie. Deshalb ist die Rechnung auch so hoch."
+  },
+  {
+   "partner": "Admits that's true, but says she can't give up her hot showers completely.",
+   "task": "Propose a compromise about the showers.",
+   "guide": "How about a compromise? During the week you take shorter showers, and at the weekend as long as you like.",
+   "model": "Wie wäre es mit einem Kompromiss? Während der Woche duschst du kürzer und am Wochenende so lange, wie du willst."
+  },
+  {
+   "partner": "Laughs, accepts the deal and asks the learner to sum up who does what.",
+   "task": "Summarise the plan: who does what, from when.",
+   "guide": "All right: from Monday I'll take care of the green electricity, you buy returnable bottles, and on Saturdays we go to the market.",
+   "model": "Also gut: Ich kümmere mich ab Montag um den Ökostrom, du kaufst Mehrwegflaschen, und samstags gehen wir zum Wochenmarkt."
+  }
+ ]
+}

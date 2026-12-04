@@ -1,0 +1,746 @@
+{
+ "level": "A1",
+ "packs": [
+  {
+   "id": "a1-1-wb-formulare-technik",
+   "title": "Formulare, Post und Technik",
+   "title_en": "Forms, post and technology",
+   "words": [
+    {
+     "de": "der Absender",
+     "en": "sender (of a letter or parcel)",
+     "pos": "noun",
+     "ex": "Der Absender steht oben links auf dem Brief.",
+     "ex_en": "The sender is at the top left of the letter.",
+     "plural": "die Absender"
+    },
+    {
+     "de": "der Empfänger",
+     "en": "recipient, addressee (of a letter or parcel)",
+     "pos": "noun",
+     "ex": "Wer ist der Empfänger von diesem Paket?",
+     "ex_en": "Who is the recipient of this parcel?",
+     "plural": "die Empfänger"
+    },
+    {
+     "de": "der Familienstand",
+     "en": "marital status (on a form)",
+     "pos": "noun",
+     "ex": "Im Formular stehen Name, Alter und Familienstand.",
+     "ex_en": "The form asks for name, age and marital status.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "das Geburtsjahr",
+     "en": "year of birth",
+     "pos": "noun",
+     "ex": "Bitte schreiben Sie hier Ihr Geburtsjahr.",
+     "ex_en": "Please write your year of birth here.",
+     "plural": "die Geburtsjahre"
+    },
+    {
+     "de": "männlich",
+     "en": "male (on a form); masculine (grammar)",
+     "pos": "adj",
+     "ex": "Im Formular steht: männlich oder weiblich.",
+     "ex_en": "The form says: male or female."
+    },
+    {
+     "de": "weiblich",
+     "en": "female (on a form); feminine (grammar)",
+     "pos": "adj",
+     "ex": "Das Wort „Frau“ ist weiblich: die Frau.",
+     "ex_en": "The word \"Frau\" is feminine: die Frau."
+    },
+    {
+     "de": "die Papiere (Pl.)",
+     "en": "identity documents, official papers",
+     "pos": "noun",
+     "ex": "Der Polizist möchte seine Papiere sehen.",
+     "ex_en": "The police officer wants to see his documents.",
+     "plural": "–"
+    },
+    {
+     "de": "gültig",
+     "en": "valid (ticket, passport)",
+     "pos": "adj",
+     "ex": "Der Pass ist noch zwei Jahre gültig.",
+     "ex_en": "The passport is still valid for two years."
+    },
+    {
+     "de": "die Anmeldung",
+     "en": "registration, sign-up; reception desk (at a doctor's)",
+     "pos": "noun",
+     "ex": "Die Anmeldung für den Kurs ist online.",
+     "ex_en": "Registration for the course is online.",
+     "plural": "die Anmeldungen"
+    },
+    {
+     "de": "sich anmelden",
+     "en": "to register, to sign up; separable",
+     "pos": "verb",
+     "ex": "Wo kann man sich für den Kurs anmelden?",
+     "ex_en": "Where can you sign up for the course?",
+     "forms": "meldet sich an, meldete sich an, hat sich angemeldet"
+    },
+    {
+     "de": "die Auskunft",
+     "en": "information (given at a desk or by phone); information desk",
+     "pos": "noun",
+     "ex": "Fragen Sie bitte an der Auskunft.",
+     "ex_en": "Please ask at the information desk.",
+     "plural": "die Auskünfte"
+    },
+    {
+     "de": "der Beamte / die Beamtin",
+     "en": "civil servant, public official",
+     "pos": "noun",
+     "ex": "Der Beamte arbeitet im Rathaus.",
+     "ex_en": "The civil servant works at the town hall.",
+     "plural": "die Beamten / die Beamtinnen"
+    },
+    {
+     "de": "der Schalter",
+     "en": "service counter (post office, bank, station); switch (for a light)",
+     "pos": "noun",
+     "ex": "Die Briefmarken gibt es am Schalter.",
+     "ex_en": "You can get the stamps at the counter.",
+     "plural": "die Schalter"
+    },
+    {
+     "de": "der Bleistift",
+     "en": "pencil",
+     "pos": "noun",
+     "ex": "Schreiben Sie bitte mit Bleistift.",
+     "ex_en": "Please write in pencil.",
+     "plural": "die Bleistifte"
+    },
+    {
+     "de": "der Text",
+     "en": "text",
+     "pos": "noun",
+     "ex": "Lesen Sie bitte den Text.",
+     "ex_en": "Please read the text.",
+     "plural": "die Texte"
+    },
+    {
+     "de": "der Satz",
+     "en": "sentence (grammar)",
+     "pos": "noun",
+     "ex": "Schreiben Sie bitte einen Satz mit diesem Wort.",
+     "ex_en": "Please write a sentence with this word.",
+     "plural": "die Sätze"
+    },
+    {
+     "de": "das Thema",
+     "en": "topic, subject (of a talk or lesson)",
+     "pos": "noun",
+     "ex": "Was ist heute das Thema?",
+     "ex_en": "What is the topic today?",
+     "plural": "die Themen"
+    },
+    {
+     "de": "bedeuten",
+     "en": "to mean, to signify",
+     "pos": "verb",
+     "ex": "Was bedeutet dieses Wort?",
+     "ex_en": "What does this word mean?",
+     "forms": "bedeutet, bedeutete, hat bedeutet"
+    },
+    {
+     "de": "das Fax",
+     "en": "fax",
+     "pos": "noun",
+     "ex": "Schicken Sie das Formular bitte per Fax oder per E-Mail.",
+     "ex_en": "Please send the form by fax or by email.",
+     "plural": "die Faxe"
+    },
+    {
+     "de": "der Anrufbeantworter",
+     "en": "answering machine, voicemail",
+     "pos": "noun",
+     "ex": "Auf dem Anrufbeantworter ist eine Nachricht von Tom.",
+     "ex_en": "There is a message from Tom on the answering machine.",
+     "plural": "die Anrufbeantworter"
+    },
+    {
+     "de": "die Vorwahl",
+     "en": "dialling code, area code",
+     "pos": "noun",
+     "ex": "Die Vorwahl von Berlin ist 030.",
+     "ex_en": "The dialling code for Berlin is 030.",
+     "plural": "die Vorwahlen"
+    },
+    {
+     "de": "die Ansage",
+     "en": "spoken announcement (station, phone, radio)",
+     "pos": "noun",
+     "ex": "Die Ansage am Bahnhof ist sehr laut.",
+     "ex_en": "The announcement at the station is very loud.",
+     "plural": "die Ansagen"
+    },
+    {
+     "de": "besetzt",
+     "en": "occupied, taken (seat, toilet); engaged (phone)",
+     "pos": "adj",
+     "ex": "Ist der Platz hier besetzt?",
+     "ex_en": "Is this seat taken?"
+    },
+    {
+     "de": "anklicken",
+     "en": "to click on (on a screen); separable",
+     "pos": "verb",
+     "ex": "Klicken Sie bitte das Foto an.",
+     "ex_en": "Please click on the photo.",
+     "forms": "klickt an, klickte an, hat angeklickt"
+    },
+    {
+     "de": "anmachen",
+     "en": "to switch on (light, TV); separable",
+     "pos": "verb",
+     "ex": "Kannst du bitte das Licht anmachen?",
+     "ex_en": "Can you switch on the light, please?",
+     "forms": "macht an, machte an, hat angemacht"
+    },
+    {
+     "de": "drücken",
+     "en": "to press, to push (a button, a door)",
+     "pos": "verb",
+     "ex": "Drücken Sie bitte die Taste 1.",
+     "ex_en": "Please press key 1.",
+     "forms": "drückt, drückte, hat gedrückt"
+    },
+    {
+     "de": "die CD",
+     "en": "CD",
+     "pos": "noun",
+     "ex": "Er hört im Auto eine CD.",
+     "ex_en": "He listens to a CD in the car.",
+     "plural": "die CDs"
+    },
+    {
+     "de": "automatisch",
+     "en": "automatic",
+     "pos": "adj",
+     "ex": "Die Tür geht automatisch auf.",
+     "ex_en": "The door opens automatically."
+    },
+    {
+     "de": "der Automat",
+     "en": "vending machine, ticket machine",
+     "pos": "noun",
+     "ex": "Am Automaten kann man Fahrkarten kaufen.",
+     "ex_en": "You can buy tickets at the machine.",
+     "plural": "die Automaten"
+    },
+    {
+     "de": "die Maschine",
+     "en": "machine; also an aeroplane",
+     "pos": "noun",
+     "ex": "Die Maschine in der Fabrik ist kaputt.",
+     "ex_en": "The machine in the factory is broken.",
+     "plural": "die Maschinen"
+    },
+    {
+     "de": "abgeben",
+     "en": "to hand in, to hand over; separable",
+     "pos": "verb",
+     "ex": "Bitte geben Sie das Formular am Schalter ab.",
+     "ex_en": "Please hand in the form at the counter.",
+     "forms": "gibt ab, gab ab, hat abgegeben"
+    }
+   ]
+  },
+  {
+   "id": "a1-1-wb-unterwegs",
+   "title": "Unterwegs: Reisen, Hotel und Orte",
+   "title_en": "Out and about: travel, hotels and places",
+   "words": [
+    {
+     "de": "der Bahnsteig",
+     "en": "railway platform",
+     "pos": "noun",
+     "ex": "Wir warten auf dem Bahnsteig.",
+     "ex_en": "We are waiting on the platform.",
+     "plural": "die Bahnsteige"
+    },
+    {
+     "de": "der Abflug",
+     "en": "departure (of a plane)",
+     "pos": "noun",
+     "ex": "Der Abflug ist um 9 Uhr.",
+     "ex_en": "The departure is at 9 o'clock.",
+     "plural": "die Abflüge"
+    },
+    {
+     "de": "abfliegen",
+     "en": "to take off, to leave by plane; separable",
+     "pos": "verb",
+     "ex": "Das Flugzeug fliegt um 9 Uhr ab.",
+     "ex_en": "The plane takes off at 9 o'clock.",
+     "forms": "fliegt ab, flog ab, ist abgeflogen"
+    },
+    {
+     "de": "das Ticket",
+     "en": "ticket",
+     "pos": "noun",
+     "ex": "Hast du das Ticket für den Flug?",
+     "ex_en": "Do you have the ticket for the flight?",
+     "plural": "die Tickets"
+    },
+    {
+     "de": "das Reisebüro",
+     "en": "travel agency",
+     "pos": "noun",
+     "ex": "Das Reisebüro ist am Samstag bis 13 Uhr offen.",
+     "ex_en": "The travel agency is open until 1 p.m. on Saturday.",
+     "plural": "die Reisebüros"
+    },
+    {
+     "de": "der Prospekt",
+     "en": "brochure, leaflet",
+     "pos": "noun",
+     "ex": "Der Prospekt zeigt Fotos vom Hotel.",
+     "ex_en": "The brochure shows photos of the hotel.",
+     "plural": "die Prospekte"
+    },
+    {
+     "de": "das Doppelzimmer",
+     "en": "double room (hotel)",
+     "pos": "noun",
+     "ex": "Haben Sie noch ein Doppelzimmer frei?",
+     "ex_en": "Do you still have a double room available?",
+     "plural": "die Doppelzimmer"
+    },
+    {
+     "de": "das Einzelzimmer",
+     "en": "single room (hotel)",
+     "pos": "noun",
+     "ex": "Ein Einzelzimmer kostet 70 Euro pro Nacht.",
+     "ex_en": "A single room costs 70 euros per night.",
+     "plural": "die Einzelzimmer"
+    },
+    {
+     "de": "die Rezeption",
+     "en": "reception desk, front desk (hotel)",
+     "pos": "noun",
+     "ex": "Den Schlüssel bekommen Sie an der Rezeption.",
+     "ex_en": "You get the key at the front desk.",
+     "plural": "die Rezeptionen"
+    },
+    {
+     "de": "das Apartment",
+     "en": "apartment, small flat",
+     "pos": "noun",
+     "ex": "Das Apartment hat ein Zimmer, eine Küche und ein Bad.",
+     "ex_en": "The apartment has one room, a kitchen and a bathroom.",
+     "plural": "die Apartments"
+    },
+    {
+     "de": "der Lkw",
+     "en": "truck, lorry",
+     "pos": "noun",
+     "ex": "Der Lkw steht vor dem Supermarkt.",
+     "ex_en": "The truck is parked in front of the supermarket.",
+     "plural": "die Lkws"
+    },
+    {
+     "de": "der Fahrer",
+     "en": "driver (of a car, bus or truck)",
+     "pos": "noun",
+     "ex": "Der Fahrer wartet vor dem Hotel.",
+     "ex_en": "The driver is waiting in front of the hotel.",
+     "plural": "die Fahrer"
+    },
+    {
+     "de": "halten",
+     "en": "to stop (of a vehicle); to hold",
+     "pos": "verb",
+     "ex": "Der Bus hält vor dem Rathaus.",
+     "ex_en": "The bus stops in front of the town hall.",
+     "forms": "hält, hielt, hat gehalten"
+    },
+    {
+     "de": "die Halle",
+     "en": "hall (sports, trade fair, station)",
+     "pos": "noun",
+     "ex": "Die Kinder spielen in der Halle Fußball.",
+     "ex_en": "The children play football in the sports hall.",
+     "plural": "die Hallen"
+    },
+    {
+     "de": "der Ort",
+     "en": "place; small town",
+     "pos": "noun",
+     "ex": "Der Ort liegt am Meer.",
+     "ex_en": "The small town is by the sea.",
+     "plural": "die Orte"
+    },
+    {
+     "de": "das Dorf",
+     "en": "village",
+     "pos": "noun",
+     "ex": "Seine Eltern wohnen in einem Dorf.",
+     "ex_en": "His parents live in a village.",
+     "plural": "die Dörfer"
+    },
+    {
+     "de": "der Plan",
+     "en": "plan; map (of a town or network)",
+     "pos": "noun",
+     "ex": "Was ist dein Plan für morgen?",
+     "ex_en": "What's your plan for tomorrow?",
+     "plural": "die Pläne"
+    },
+    {
+     "de": "der Stock",
+     "en": "floor, storey (of a building)",
+     "pos": "noun",
+     "ex": "Die Praxis ist im 2. Stock.",
+     "ex_en": "The doctor's office is on the second floor.",
+     "plural": "–"
+    },
+    {
+     "de": "der Raum",
+     "en": "room, space (general, e.g. a classroom or office, less a bedroom)",
+     "pos": "noun",
+     "ex": "Der Kurs ist heute in Raum 12.",
+     "ex_en": "The course is in room 12 today.",
+     "plural": "die Räume"
+    },
+    {
+     "de": "international",
+     "en": "international",
+     "pos": "adj",
+     "ex": "Die Schule ist international: Die Kinder kommen aus 30 Ländern.",
+     "ex_en": "The school is international: the children come from 30 countries."
+    },
+    {
+     "de": "ausländisch",
+     "en": "foreign, from another country",
+     "pos": "adj",
+     "ex": "Ist die Firma deutsch oder ausländisch?",
+     "ex_en": "Is the company German or foreign?"
+    },
+    {
+     "de": "eilig",
+     "en": "urgent; in a hurry (with: es … haben)",
+     "pos": "adj",
+     "ex": "Entschuldigung, ich habe es eilig.",
+     "ex_en": "Sorry, I'm in a hurry."
+    },
+    {
+     "de": "der Eintritt",
+     "en": "admission, entry fee",
+     "pos": "noun",
+     "ex": "Der Eintritt kostet acht Euro.",
+     "ex_en": "Admission costs eight euros.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Disco",
+     "en": "disco",
+     "pos": "noun",
+     "ex": "Am Samstag tanzen sie in der Disco.",
+     "ex_en": "On Saturday they dance at the disco.",
+     "plural": "die Discos"
+    },
+    {
+     "de": "der Kiosk",
+     "en": "kiosk",
+     "pos": "noun",
+     "ex": "Am Kiosk gibt es Zeitungen und Getränke.",
+     "ex_en": "At the kiosk you can get newspapers and drinks.",
+     "plural": "die Kioske"
+    },
+    {
+     "de": "das Lokal",
+     "en": "pub, restaurant, bar (general word for a place to eat or drink)",
+     "pos": "noun",
+     "ex": "Das Lokal ist am Sonntag geschlossen.",
+     "ex_en": "The pub is closed on Sunday.",
+     "plural": "die Lokale"
+    },
+    {
+     "de": "Achtung!",
+     "en": "Attention! / Watch out!",
+     "pos": "phrase",
+     "ex": "Achtung, der Boden ist nass!",
+     "ex_en": "Watch out, the floor is wet!"
+    },
+    {
+     "de": "mitnehmen",
+     "en": "to take along, to bring with you; separable",
+     "pos": "verb",
+     "ex": "Nimm bitte einen Regenschirm mit!",
+     "ex_en": "Please take an umbrella with you!",
+     "forms": "nimmt mit, nahm mit, hat mitgenommen"
+    },
+    {
+     "de": "das Gewicht",
+     "en": "weight",
+     "pos": "noun",
+     "ex": "Der Koffer hat ein Gewicht von 20 Kilo.",
+     "ex_en": "The suitcase has a weight of 20 kilos.",
+     "plural": "die Gewichte"
+    },
+    {
+     "de": "die Mitte",
+     "en": "middle, centre",
+     "pos": "noun",
+     "ex": "Der Tisch steht in der Mitte vom Zimmer.",
+     "ex_en": "The table is in the middle of the room.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "daneben",
+     "en": "next to it, beside it",
+     "pos": "adv",
+     "ex": "Da ist die Post, und daneben ist die Bäckerei.",
+     "ex_en": "There is the post office, and next to it is the bakery."
+    },
+    {
+     "de": "hinten",
+     "en": "at the back, behind",
+     "pos": "adv",
+     "ex": "Die Toilette ist hinten links.",
+     "ex_en": "The toilet is at the back on the left."
+    }
+   ]
+  },
+  {
+   "id": "a1-1-wb-alltag",
+   "title": "Essen, Menschen und Alltag",
+   "title_en": "Food, people and everyday life",
+   "words": [
+    {
+     "de": "die Bäckerei",
+     "en": "bakery",
+     "pos": "noun",
+     "ex": "Die Bäckerei öffnet um sechs Uhr.",
+     "ex_en": "The bakery opens at six o'clock.",
+     "plural": "die Bäckereien"
+    },
+    {
+     "de": "die Birne",
+     "en": "pear; light bulb",
+     "pos": "noun",
+     "ex": "Möchtest du einen Apfel oder eine Birne?",
+     "ex_en": "Would you like an apple or a pear?",
+     "plural": "die Birnen"
+    },
+    {
+     "de": "bitter",
+     "en": "bitter",
+     "pos": "adj",
+     "ex": "Der Kaffee ist sehr bitter.",
+     "ex_en": "The coffee is very bitter."
+    },
+    {
+     "de": "das Hähnchen",
+     "en": "chicken (as food)",
+     "pos": "noun",
+     "ex": "Heute gibt es Hähnchen mit Reis.",
+     "ex_en": "Today there is chicken with rice.",
+     "plural": "die Hähnchen"
+    },
+    {
+     "de": "das Öl",
+     "en": "oil (for cooking or for a car)",
+     "pos": "noun",
+     "ex": "Für den Salat brauchen wir noch Öl.",
+     "ex_en": "We still need oil for the salad.",
+     "plural": "die Öle"
+    },
+    {
+     "de": "die Pommes frites (Pl.)",
+     "en": "chips, French fries",
+     "pos": "noun",
+     "ex": "Das Kind isst Hähnchen mit Pommes frites.",
+     "ex_en": "The child is eating chicken with chips.",
+     "plural": "–"
+    },
+    {
+     "de": "das Salz",
+     "en": "salt",
+     "pos": "noun",
+     "ex": "Die Suppe braucht noch Salz.",
+     "ex_en": "The soup needs more salt.",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "der Schinken",
+     "en": "ham",
+     "pos": "noun",
+     "ex": "Möchten Sie das Brot mit Käse oder mit Schinken?",
+     "ex_en": "Would you like the bread with cheese or with ham?",
+     "plural": "die Schinken"
+    },
+    {
+     "de": "riechen",
+     "en": "to smell (give off or notice a smell)",
+     "pos": "verb",
+     "ex": "Das Brot riecht sehr gut.",
+     "ex_en": "The bread smells very good.",
+     "forms": "riecht, roch, hat gerochen"
+    },
+    {
+     "de": "der Bekannte / die Bekannte",
+     "en": "acquaintance (someone you know, less close than a friend)",
+     "pos": "noun",
+     "ex": "Das ist eine Bekannte von Tom.",
+     "ex_en": "That's an acquaintance of Tom's.",
+     "plural": "die Bekannten"
+    },
+    {
+     "de": "bekannt",
+     "en": "well-known, famous",
+     "pos": "adj",
+     "ex": "Der Sänger ist in Deutschland sehr bekannt.",
+     "ex_en": "The singer is very well-known in Germany."
+    },
+    {
+     "de": "die Dame",
+     "en": "lady (polite word for a woman)",
+     "pos": "noun",
+     "ex": "Die Dame an der Kasse ist sehr nett.",
+     "ex_en": "The lady at the checkout is very nice.",
+     "plural": "die Damen"
+    },
+    {
+     "de": "die Hausfrau",
+     "en": "housewife",
+     "pos": "noun",
+     "ex": "Frau Bauer ist Hausfrau und hat drei Kinder.",
+     "ex_en": "Mrs Bauer is a housewife and has three children.",
+     "plural": "die Hausfrauen"
+    },
+    {
+     "de": "der Hausmann",
+     "en": "househusband, stay-at-home husband",
+     "pos": "noun",
+     "ex": "Tom ist zurzeit Hausmann und kocht jeden Tag.",
+     "ex_en": "Tom is a househusband at the moment and cooks every day.",
+     "plural": "die Hausmänner"
+    },
+    {
+     "de": "der Jugendliche / die Jugendliche",
+     "en": "teenager, young person",
+     "pos": "noun",
+     "ex": "Der Kurs ist für Jugendliche von 14 bis 17 Jahren.",
+     "ex_en": "The course is for teenagers aged 14 to 17.",
+     "plural": "die Jugendlichen"
+    },
+    {
+     "de": "der Kindergarten",
+     "en": "kindergarten, nursery school",
+     "pos": "noun",
+     "ex": "Anna ist vier und geht in den Kindergarten.",
+     "ex_en": "Anna is four and goes to kindergarten.",
+     "plural": "die Kindergärten"
+    },
+    {
+     "de": "tot",
+     "en": "dead, no longer alive",
+     "pos": "adj",
+     "ex": "Die Pflanze ist tot.",
+     "ex_en": "The plant is dead."
+    },
+    {
+     "de": "anbieten",
+     "en": "to offer (a course, a drink, help); separable",
+     "pos": "verb",
+     "ex": "Die Schule bietet Kurse am Abend an.",
+     "ex_en": "The school offers courses in the evening.",
+     "forms": "bietet an, bot an, hat angeboten"
+    },
+    {
+     "de": "der Blick",
+     "en": "view; look, glance",
+     "pos": "noun",
+     "ex": "Vom Hotelzimmer hat man einen Blick auf das Meer.",
+     "ex_en": "From the hotel room you have a view of the sea.",
+     "plural": "die Blicke"
+    },
+    {
+     "de": "circa",
+     "en": "about, approximately (with numbers)",
+     "pos": "adv",
+     "ex": "Die Fahrt dauert circa zwei Stunden.",
+     "ex_en": "The journey takes about two hours."
+    },
+    {
+     "de": "enden",
+     "en": "to finish, to come to a close",
+     "pos": "verb",
+     "ex": "Der Kurs endet um 18 Uhr.",
+     "ex_en": "The course finishes at 6 p.m.",
+     "forms": "endet, endete, hat geendet"
+    },
+    {
+     "de": "das Feuer",
+     "en": "fire; a light (for a cigarette)",
+     "pos": "noun",
+     "ex": "Im Garten machen sie ein Feuer.",
+     "ex_en": "They are making a fire in the garden.",
+     "plural": "die Feuer"
+    },
+    {
+     "de": "holen",
+     "en": "to fetch, to go and get",
+     "pos": "verb",
+     "ex": "Kannst du bitte Brot holen?",
+     "ex_en": "Can you go and get some bread, please?",
+     "forms": "holt, holte, hat geholt"
+    },
+    {
+     "de": "kriegen",
+     "en": "to get, to receive (informal)",
+     "pos": "verb",
+     "ex": "Er kriegt ein Fahrrad zum Geburtstag.",
+     "ex_en": "He's getting a bike for his birthday.",
+     "forms": "kriegt, kriegte, hat gekriegt"
+    },
+    {
+     "de": "mitmachen",
+     "en": "to take part, to join in; separable",
+     "pos": "verb",
+     "ex": "Alle Kinder machen beim Spiel mit.",
+     "ex_en": "All the children join in the game.",
+     "forms": "macht mit, machte mit, hat mitgemacht"
+    },
+    {
+     "de": "die Ordnung",
+     "en": "order, tidiness; (with \"in\") all right, OK",
+     "pos": "noun",
+     "ex": "Ist alles in Ordnung?",
+     "ex_en": "Is everything all right?",
+     "plural": "nur Sg."
+    },
+    {
+     "de": "die Reparatur",
+     "en": "repair",
+     "pos": "noun",
+     "ex": "Die Reparatur vom Auto kostet 300 Euro.",
+     "ex_en": "The repair of the car costs 300 euros.",
+     "plural": "die Reparaturen"
+    },
+    {
+     "de": "der Teil",
+     "en": "part, portion (of a whole)",
+     "pos": "noun",
+     "ex": "Ein Teil vom Kuchen ist noch da.",
+     "ex_en": "Part of the cake is still there.",
+     "plural": "die Teile"
+    },
+    {
+     "de": "zurzeit",
+     "en": "at the moment, currently",
+     "pos": "adv",
+     "ex": "Frau Klein ist zurzeit im Urlaub.",
+     "ex_en": "Ms Klein is on holiday at the moment."
+    }
+   ]
+  }
+ ]
+}

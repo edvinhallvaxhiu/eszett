@@ -1,0 +1,1319 @@
+{
+ "id": "a1-08",
+ "level": "A1",
+ "title": "In der Stadt",
+ "title_en": "In town",
+ "can_do": [
+  "Name places in town and say where they are",
+  "Say how you get somewhere (by bus, by bike, on foot)",
+  "Ask the way and understand simple directions",
+  "Give directions and instructions with the imperative (Sie and du)",
+  "Link two sentences with und, aber, oder and denn"
+ ],
+ "words": [
+  {
+   "de": "der Bahnhof",
+   "en": "(railway) station",
+   "pos": "noun",
+   "ex": "Der Bahnhof ist nicht weit.",
+   "ex_en": "The station isn't far.",
+   "plural": "die Bahnhöfe"
+  },
+  {
+   "de": "die Haltestelle",
+   "en": "(bus/tram) stop",
+   "pos": "noun",
+   "ex": "Die Haltestelle ist gleich hier.",
+   "ex_en": "The stop is right here.",
+   "plural": "die Haltestellen"
+  },
+  {
+   "de": "die Post",
+   "en": "post office; post, mail",
+   "pos": "noun",
+   "ex": "Die Post ist am Marktplatz.",
+   "ex_en": "The post office is on the market square.",
+   "plural": "–"
+  },
+  {
+   "de": "die Bank",
+   "en": "bank",
+   "pos": "noun",
+   "ex": "Ich gehe zur Bank.",
+   "ex_en": "I'm going to the bank.",
+   "plural": "die Banken"
+  },
+  {
+   "de": "das Krankenhaus",
+   "en": "hospital",
+   "pos": "noun",
+   "ex": "Das Krankenhaus ist im Zentrum.",
+   "ex_en": "The hospital is in the centre.",
+   "plural": "die Krankenhäuser"
+  },
+  {
+   "de": "das Rathaus",
+   "en": "town hall",
+   "pos": "noun",
+   "ex": "Das Rathaus ist sehr alt.",
+   "ex_en": "The town hall is very old.",
+   "plural": "die Rathäuser"
+  },
+  {
+   "de": "die Kirche",
+   "en": "church",
+   "pos": "noun",
+   "ex": "Die Kirche ist am Marktplatz.",
+   "ex_en": "The church is on the market square.",
+   "plural": "die Kirchen"
+  },
+  {
+   "de": "das Hotel",
+   "en": "hotel",
+   "pos": "noun",
+   "ex": "Unser Hotel ist am Bahnhof.",
+   "ex_en": "Our hotel is at the station.",
+   "plural": "die Hotels"
+  },
+  {
+   "de": "das Restaurant",
+   "en": "restaurant",
+   "pos": "noun",
+   "ex": "Wir essen heute im Restaurant.",
+   "ex_en": "We're eating at a restaurant today.",
+   "plural": "die Restaurants"
+  },
+  {
+   "de": "der Platz",
+   "en": "square; place, seat",
+   "pos": "noun",
+   "ex": "Der Platz ist sehr schön.",
+   "ex_en": "The square is very beautiful.",
+   "plural": "die Plätze"
+  },
+  {
+   "de": "die Straße",
+   "en": "street, road",
+   "pos": "noun",
+   "ex": "Ich wohne in der Goethestraße.",
+   "ex_en": "I live on Goethestraße.",
+   "plural": "die Straßen"
+  },
+  {
+   "de": "die Ampel",
+   "en": "traffic lights",
+   "pos": "noun",
+   "ex": "Gehen Sie bis zur Ampel.",
+   "ex_en": "Go as far as the traffic lights.",
+   "plural": "die Ampeln"
+  },
+  {
+   "de": "die Kreuzung",
+   "en": "crossroads, junction",
+   "pos": "noun",
+   "ex": "An der Kreuzung biegen Sie rechts ab.",
+   "ex_en": "Turn right at the junction.",
+   "plural": "die Kreuzungen"
+  },
+  {
+   "de": "die Ecke",
+   "en": "corner",
+   "pos": "noun",
+   "ex": "Die Bank ist an der Ecke.",
+   "ex_en": "The bank is on the corner.",
+   "plural": "die Ecken"
+  },
+  {
+   "de": "die Brücke",
+   "en": "bridge",
+   "pos": "noun",
+   "ex": "Nach der Brücke biegen Sie links ab.",
+   "ex_en": "After the bridge, turn left.",
+   "plural": "die Brücken"
+  },
+  {
+   "de": "das Zentrum",
+   "en": "(town) centre",
+   "pos": "noun",
+   "ex": "Das Hotel ist im Zentrum.",
+   "ex_en": "The hotel is in the centre.",
+   "plural": "die Zentren"
+  },
+  {
+   "de": "der Flughafen",
+   "en": "airport",
+   "pos": "noun",
+   "ex": "Wie komme ich zum Flughafen?",
+   "ex_en": "How do I get to the airport?",
+   "plural": "die Flughäfen"
+  },
+  {
+   "de": "die Bibliothek",
+   "en": "library",
+   "pos": "noun",
+   "ex": "Die Bibliothek ist am Samstag geschlossen.",
+   "ex_en": "The library is closed on Saturdays.",
+   "plural": "die Bibliotheken"
+  },
+  {
+   "de": "der Stadtplan",
+   "en": "town map, city map",
+   "pos": "noun",
+   "ex": "Haben Sie einen Stadtplan?",
+   "ex_en": "Do you have a map of the town?",
+   "plural": "die Stadtpläne"
+  },
+  {
+   "de": "der Weg",
+   "en": "way, path",
+   "pos": "noun",
+   "ex": "Entschuldigung, ich suche den Weg zum Bahnhof.",
+   "ex_en": "Excuse me, I'm looking for the way to the station.",
+   "plural": "die Wege"
+  },
+  {
+   "de": "der Bus",
+   "en": "bus",
+   "pos": "noun",
+   "ex": "Ich fahre mit dem Bus.",
+   "ex_en": "I go by bus.",
+   "plural": "die Busse"
+  },
+  {
+   "de": "die U-Bahn",
+   "en": "underground, subway",
+   "pos": "noun",
+   "ex": "Nimm die U-Bahn, das geht schnell.",
+   "ex_en": "Take the underground, it's quick.",
+   "plural": "die U-Bahnen"
+  },
+  {
+   "de": "die Straßenbahn",
+   "en": "tram",
+   "pos": "noun",
+   "ex": "Die Straßenbahn fährt alle zehn Minuten.",
+   "ex_en": "The tram runs every ten minutes.",
+   "plural": "die Straßenbahnen"
+  },
+  {
+   "de": "der Zug",
+   "en": "train",
+   "pos": "noun",
+   "ex": "Der Zug nach Berlin fährt um neun Uhr.",
+   "ex_en": "The train to Berlin leaves at nine.",
+   "plural": "die Züge"
+  },
+  {
+   "de": "das Auto",
+   "en": "car",
+   "pos": "noun",
+   "ex": "Fährst du mit dem Auto?",
+   "ex_en": "Are you going by car?",
+   "plural": "die Autos"
+  },
+  {
+   "de": "das Fahrrad",
+   "en": "bicycle, bike",
+   "pos": "noun",
+   "ex": "Ich fahre mit dem Fahrrad zur Arbeit.",
+   "ex_en": "I cycle to work.",
+   "plural": "die Fahrräder"
+  },
+  {
+   "de": "das Taxi",
+   "en": "taxi",
+   "pos": "noun",
+   "ex": "Nehmen Sie doch ein Taxi!",
+   "ex_en": "Why don't you take a taxi!",
+   "plural": "die Taxis"
+  },
+  {
+   "de": "die Fahrkarte",
+   "en": "ticket (for bus/train)",
+   "pos": "noun",
+   "ex": "Wo kann ich eine Fahrkarte kaufen?",
+   "ex_en": "Where can I buy a ticket?",
+   "plural": "die Fahrkarten"
+  },
+  {
+   "de": "zu Fuß",
+   "en": "on foot",
+   "pos": "phrase",
+   "ex": "Ich gehe zu Fuß, es ist nicht weit.",
+   "ex_en": "I'm walking, it isn't far."
+  },
+  {
+   "de": "fahren",
+   "en": "to go (by vehicle), to drive, to ride",
+   "pos": "verb",
+   "ex": "Er fährt mit der U-Bahn.",
+   "ex_en": "He goes by underground.",
+   "forms": "fährt, fuhr, ist gefahren"
+  },
+  {
+   "de": "die Station",
+   "en": "stop, station (on a bus/tram/underground line)",
+   "pos": "noun",
+   "ex": "Das sind nur drei Stationen.",
+   "ex_en": "It's only three stops.",
+   "plural": "die Stationen"
+  },
+  {
+   "de": "der Hauptbahnhof",
+   "en": "main station",
+   "pos": "noun",
+   "ex": "Der Zug fährt vom Hauptbahnhof ab.",
+   "ex_en": "The train leaves from the main station.",
+   "plural": "die Hauptbahnhöfe"
+  },
+  {
+   "de": "suchen",
+   "en": "to look for",
+   "pos": "verb",
+   "ex": "Ich suche die Post.",
+   "ex_en": "I'm looking for the post office.",
+   "forms": "sucht, suchte, hat gesucht"
+  },
+  {
+   "de": "finden",
+   "en": "to find",
+   "pos": "verb",
+   "ex": "Ich finde das Hotel nicht.",
+   "ex_en": "I can't find the hotel.",
+   "forms": "findet, fand, hat gefunden"
+  },
+  {
+   "de": "abbiegen",
+   "en": "to turn (left/right); separable",
+   "pos": "verb",
+   "ex": "Biegen Sie an der Ampel links ab.",
+   "ex_en": "Turn left at the traffic lights.",
+   "forms": "biegt ab, bog ab, ist abgebogen"
+  },
+  {
+   "de": "einsteigen",
+   "en": "to get on/in; separable",
+   "pos": "verb",
+   "ex": "Steig schnell ein!",
+   "ex_en": "Get on quickly!",
+   "forms": "steigt ein, stieg ein, ist eingestiegen"
+  },
+  {
+   "de": "aussteigen",
+   "en": "to get off/out; separable",
+   "pos": "verb",
+   "ex": "Wir steigen am Rathaus aus.",
+   "ex_en": "We get off at the town hall.",
+   "forms": "steigt aus, stieg aus, ist ausgestiegen"
+  },
+  {
+   "de": "umsteigen",
+   "en": "to change (trains, buses); separable",
+   "pos": "verb",
+   "ex": "In Köln steigen wir um.",
+   "ex_en": "We change in Cologne.",
+   "forms": "steigt um, stieg um, ist umgestiegen"
+  },
+  {
+   "de": "geradeaus",
+   "en": "straight on, straight ahead",
+   "pos": "adv",
+   "ex": "Gehen Sie immer geradeaus.",
+   "ex_en": "Keep going straight ahead."
+  },
+  {
+   "de": "links",
+   "en": "(on the) left",
+   "pos": "adv",
+   "ex": "Die Kirche ist links.",
+   "ex_en": "The church is on the left."
+  },
+  {
+   "de": "rechts",
+   "en": "(on the) right",
+   "pos": "adv",
+   "ex": "Die zweite Straße rechts.",
+   "ex_en": "The second street on the right."
+  },
+  {
+   "de": "weit",
+   "en": "far",
+   "pos": "adj",
+   "ex": "Ist der Bahnhof weit?",
+   "ex_en": "Is the station far?"
+  },
+  {
+   "de": "in der Nähe",
+   "en": "nearby, close by",
+   "pos": "phrase",
+   "ex": "Gibt es hier in der Nähe eine Bank?",
+   "ex_en": "Is there a bank near here?"
+  },
+  {
+   "de": "Wie komme ich zum/zur …?",
+   "en": "How do I get to …?",
+   "pos": "phrase",
+   "ex": "Entschuldigung, wie komme ich zur Post?",
+   "ex_en": "Excuse me, how do I get to the post office?"
+  },
+  {
+   "de": "mit + Dat.",
+   "en": "with; by (transport)",
+   "pos": "prep",
+   "ex": "Ich fahre mit dem Zug.",
+   "ex_en": "I'm going by train."
+  },
+  {
+   "de": "zu + Dat.",
+   "en": "to (a place, a person)",
+   "pos": "prep",
+   "ex": "Wie komme ich zum Bahnhof?",
+   "ex_en": "How do I get to the station?"
+  },
+  {
+   "de": "bei + Dat.",
+   "en": "at (someone's place); near",
+   "pos": "prep",
+   "ex": "Ich bin heute Abend bei Anna.",
+   "ex_en": "I'm at Anna's this evening."
+  },
+  {
+   "de": "von + Dat.",
+   "en": "from; of",
+   "pos": "prep",
+   "ex": "Der Bus fährt vom Bahnhof zum Flughafen.",
+   "ex_en": "The bus goes from the station to the airport."
+  },
+  {
+   "de": "an + Dat.",
+   "en": "at, on (a place: Wo?)",
+   "pos": "prep",
+   "ex": "Ich warte am Bahnhof.",
+   "ex_en": "I'm waiting at the station."
+  },
+  {
+   "de": "der Baum",
+   "en": "tree",
+   "pos": "noun",
+   "ex": "Im Park gibt es viele Bäume.",
+   "ex_en": "There are many trees in the park.",
+   "plural": "die Bäume"
+  },
+  {
+   "de": "wissen",
+   "en": "to know (a fact); irregular in the singular",
+   "pos": "verb",
+   "ex": "Wo ist die Post? – Das weiß ich leider nicht.",
+   "ex_en": "Where is the post office? – I'm afraid I don't know.",
+   "forms": "weiß, wusste, hat gewusst"
+  },
+  {
+   "de": "schnell",
+   "en": "fast, quick(ly)",
+   "pos": "adj",
+   "ex": "Die U-Bahn ist schnell.",
+   "ex_en": "The underground is fast."
+  },
+  {
+   "de": "langsam",
+   "en": "slow(ly)",
+   "pos": "adj",
+   "ex": "Sprechen Sie bitte langsam!",
+   "ex_en": "Please speak slowly!"
+  },
+  {
+   "de": "mal",
+   "en": "softens a request or suggestion (no direct translation)",
+   "pos": "other",
+   "ex": "Sag mal, wo ist die Post?",
+   "ex_en": "Tell me, where is the post office?"
+  },
+  {
+   "de": "gerade",
+   "en": "right now, at the moment",
+   "pos": "adv",
+   "ex": "Ich bin gerade im Bus.",
+   "ex_en": "I'm on the bus right now."
+  },
+  {
+   "de": "öffnen",
+   "en": "to open",
+   "pos": "verb",
+   "ex": "Die Bank öffnet um neun Uhr.",
+   "ex_en": "The bank opens at nine.",
+   "forms": "öffnet, öffnete, hat geöffnet"
+  },
+  {
+   "de": "schließen",
+   "en": "to close",
+   "pos": "verb",
+   "ex": "Die Post schließt um 18 Uhr.",
+   "ex_en": "The post office closes at 6 p.m.",
+   "forms": "schließt, schloss, hat geschlossen"
+  },
+  {
+   "de": "das Geschäft",
+   "en": "shop, business",
+   "pos": "noun",
+   "ex": "Das Geschäft ist in der Nähe.",
+   "ex_en": "The shop is nearby.",
+   "plural": "die Geschäfte"
+  },
+  {
+   "de": "die Polizei",
+   "en": "police",
+   "pos": "noun",
+   "ex": "Die Polizei ist am Bahnhof.",
+   "ex_en": "The police are at the station.",
+   "plural": "nur Sg."
+  },
+  {
+   "de": "der Ausgang",
+   "en": "exit",
+   "pos": "noun",
+   "ex": "Wo ist der Ausgang?",
+   "ex_en": "Where is the exit?",
+   "plural": "die Ausgänge"
+  },
+  {
+   "de": "der Eingang",
+   "en": "entrance",
+   "pos": "noun",
+   "ex": "Der Eingang ist an der Ecke.",
+   "ex_en": "The entrance is on the corner.",
+   "plural": "die Eingänge"
+  },
+  {
+   "de": "weiter",
+   "en": "further, on",
+   "pos": "adv",
+   "ex": "Gehen Sie weiter geradeaus.",
+   "ex_en": "Keep going straight on."
+  },
+  {
+   "de": "das Café",
+   "en": "café",
+   "pos": "noun",
+   "ex": "Das Café ist in der Nähe.",
+   "ex_en": "The café is nearby.",
+   "plural": "die Cafés"
+  }
+ ],
+ "grammar": [
+  {
+   "id": "dativ-praepositionen",
+   "title": "Präpositionen mit Dativ: in, an, zu, mit, bei, von",
+   "explain": "To say *where* something is, *where to* you're going and *how*, you need prepositions. These six take the **dative case** (*Dativ*), which changes the article:\n\n| | der (m) | die (f) | das (n) | die (Pl) |\n|---|---|---|---|---|\n| Nominativ | der / ein | die / eine | das / ein | die / – |\n| **Dativ** | **dem / einem** | **der / einer** | **dem / einem** | **den** + noun**-n** |\n\n*kein* works like *ein*: *keinem, keiner, keinem, keinen*. In the plural the noun gets an extra **-n** if it doesn't already end in -n or -s: *mit den Kinder**n***, but *mit den Autos*.\n\n**Contractions** — in speech and writing, these are the normal forms:\n\n| | | |\n|---|---|---|\n| zu + dem = **zum** | zu + der = **zur** | in + dem = **im** |\n| an + dem = **am** | bei + dem = **beim** | von + dem = **vom** |\n\n**What they mean:**\n- **in / an** — *where?* (location): *Ich bin **im** Park. Wir warten **am** Bahnhof.*\n- **zu** — *where to?* (to a place or person): *Wie komme ich **zum** Bahnhof / **zur** Post?*\n- **mit** — *with, by* (transport): *Ich fahre **mit dem** Bus / **mit der** U-Bahn.*\n- **bei** — *at someone's (place)*: *Ich bin **bei** Anna.*\n- **von** — *from*: *Ich komme **vom** Bahnhof / **von der** Arbeit.*\n\nExample: *Wir fahren **mit dem** Fahrrad **zur** Arbeit.* — We cycle to work.\n\n**How to build it:** 1) know the noun's gender (*die Post*), 2) take the dative article (*der*), 3) contract if possible (*zu + der → zur*).\n\n**Pitfalls:**\n- English says *by bus*, but German needs the article: *mit **dem** Bus*, not ~~mit Bus~~. Exception: *zu Fuß* (on foot).\n- *zur* is for feminine nouns, *zum* for masculine and neuter. *zum Bahnhof* (der), *zur Bank* (die), *zum Hotel* (das).\n\n### More place words: aus, nach, auf, unter\n\n| word | meaning | examples |\n|---|---|---|\n| **aus** (+ dative) | from, out of; made of | **aus** Italien, **aus** der Schweiz; **aus** Plastik |\n| **nach** | to (towns and countries without an article), home | **nach** Paris, **nach** Deutschland, **nach** Hause |\n| **von … nach** | from A to B | **von** Hamburg **nach** Bremen |\n| **auf** (+ dative) | on | **auf** dem Tisch, **auf** dem Marktplatz |\n| **unter** (+ dative) | under; at (a phone number) | **unter** dem Tisch, **unter** der Nummer 2040 |\n\n***zu Hause*** means *at home*, ***nach Hause*** means *(to) home*: *Ich bin **zu Hause**. Ich gehe **nach Hause**.*\n\n### Where to? ins Kino, in die Stadt\n\nFor **where?** (no movement) *in* and *an* take the dative. For **where to?** (moving there) they take the **accusative**. The full system comes in A2 unit 1; for now, learn these as phrases:\n\n| Wo? (dative) | Wohin? (accusative) |\n|---|---|\n| **im** Kino | **ins** Kino |\n| **in der** Stadt | **in die** Stadt |\n| **im** Park | **in den** Park |\n| **am** See | **an den** See |\n\n- Wir gehen heute **ins Kino**. — We're going to the cinema today.\n\n### Recognising the genitive\n\nGerman has a fourth case, the genitive. At this level you only need to **recognise** it on forms and signs: *die Nummer **des** Wagens* (the number of the carriage), *der Name **der** Straße* (the name of the street). Read *des / der* here as *of the*.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich fahre mit ___ Bus.",
+     "answers": [
+      "dem"
+     ],
+     "en": "I go by bus."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wie komme ich ___ Bahnhof? (zu + dem)",
+     "answers": [
+      "zum"
+     ],
+     "en": "How do I get to the station?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Wie komme ich ___ Post? (zu + der)",
+     "answers": [
+      "zur"
+     ],
+     "en": "How do I get to the post office?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Das Hotel ist ___ Zentrum. (in + dem)",
+     "answers": [
+      "im"
+     ],
+     "en": "The hotel is in the centre."
+    },
+    {
+     "type": "gap",
+     "prompt": "Sie fährt mit ___ U-Bahn.",
+     "answers": [
+      "der"
+     ],
+     "en": "She goes by underground."
+    },
+    {
+     "type": "gap",
+     "prompt": "Wir treffen Anna ___ Bahnhof. (an + dem)",
+     "answers": [
+      "am"
+     ],
+     "en": "We're meeting Anna at the station."
+    },
+    {
+     "type": "gap",
+     "prompt": "Er kommt gerade ___ ___ Bank. (von + die Bank)",
+     "answers": [
+      "von | der"
+     ],
+     "en": "He's just coming from the bank."
+    },
+    {
+     "type": "gap",
+     "prompt": "Fährst du mit ___ Fahrrad oder mit ___ Auto?",
+     "answers": [
+      "dem | dem"
+     ],
+     "en": "Are you going by bike or by car?"
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich fahre ___ Flughafen.",
+     "options": [
+      "zur",
+      "zum",
+      "zu"
+     ],
+     "answer": 1,
+     "explain": "*der Flughafen* is masculine: zu + dem → *zum*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich fahre mit ___ Kindern.",
+     "options": [
+      "die",
+      "den",
+      "dem"
+     ],
+     "answer": 1,
+     "explain": "Dative plural: *den* + noun with *-n* (*Kindern*)."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wo ist Tom? – Er ist ___ Bibliothek.",
+     "options": [
+      "in die",
+      "in der",
+      "im"
+     ],
+     "answer": 1,
+     "explain": "*die Bibliothek* is feminine, and *Wo?* takes the dative: *in der*."
+    },
+    {
+     "type": "order",
+     "words": [
+      "Arbeit",
+      ".",
+      "der",
+      "Ich",
+      "mit",
+      "Straßenbahn",
+      "fahre",
+      "zur"
+     ],
+     "answers": [
+      "Ich fahre mit der Straßenbahn zur Arbeit.",
+      "Ich fahre zur Arbeit mit der Straßenbahn.",
+      "Mit der Straßenbahn fahre ich zur Arbeit.",
+      "Zur Arbeit fahre ich mit der Straßenbahn."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "zum",
+      "?",
+      "komme",
+      "ich",
+      "Wie",
+      "Rathaus"
+     ],
+     "answers": [
+      "Wie komme ich zum Rathaus?"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I go to work by bus.",
+     "answers": [
+      "Ich fahre mit dem Bus zur Arbeit.",
+      "Zur Arbeit fahre ich mit dem Bus.",
+      "Mit dem Bus fahre ich zur Arbeit.",
+      "Ich fahre zur Arbeit mit dem Bus."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "The bank is at the station.",
+     "answers": [
+      "Die Bank ist am Bahnhof.",
+      "Die Bank ist beim Bahnhof."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "We are at Lisa's.",
+     "answers": [
+      "Wir sind bei Lisa."
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich fahre ___ Paris.",
+     "answers": [
+      "nach"
+     ],
+     "en": "I'm going to Paris."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich gehe jetzt ___ Hause.",
+     "answers": [
+      "nach"
+     ],
+     "en": "I'm going home now."
+    },
+    {
+     "type": "choice",
+     "prompt": "Wir gehen heute ___ Kino.",
+     "options": [
+      "im",
+      "am",
+      "ins"
+     ],
+     "answer": 2,
+     "explain": "Moving somewhere (*where to?*) takes the accusative: *in + das =* **ins** Kino."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das Buch liegt ___ Tisch.",
+     "options": [
+      "auf den",
+      "auf dem",
+      "auf der"
+     ],
+     "answer": 1,
+     "explain": "*Where?* with no movement takes the dative, and *der Tisch* is masculine: **auf dem** Tisch."
+    },
+    {
+     "type": "choice",
+     "prompt": "Die Nummer des Wagens ist 14. What is 14?",
+     "options": [
+      "the number of the carriage",
+      "the number of cars",
+      "the driver's number"
+     ],
+     "answer": 0,
+     "explain": "*des Wagens* is a genitive, meaning *of the carriage* (or *of the car*)."
+    },
+    {
+     "type": "translate",
+     "prompt": "I'm travelling from Berlin to Munich.",
+     "answers": [
+      "Ich fahre von Berlin nach München.",
+      "Ich reise von Berlin nach München."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "imperativ-sie-du",
+   "title": "Imperativ: Sie und du",
+   "explain": "The **imperative** is the form for instructions, requests and directions: *Go straight on! Take the bus!* German has a form for each kind of *you*. Here are **Sie** and **du** (the *ihr* form follows in unit 10).\n\n**Sie-form:** take the normal *Sie* form and swap the order — **verb first, then Sie**:\n*Sie gehen geradeaus.* → ***Gehen Sie** geradeaus!*\n\n**du-form:** take the *du* form, drop **du** and the ending **-st**:\n*du gehst* → ***Geh!*** · *du nimmst* → ***Nimm!*** · *du kommst* → ***Komm!***\n\n| Infinitiv | du … | Imperativ (du) | Imperativ (Sie) |\n|---|---|---|---|\n| gehen | du gehst | **Geh!** | **Gehen Sie!** |\n| nehmen | du nimmst | **Nimm!** | **Nehmen Sie!** |\n| fahren | du fährst | **Fahr!** ⚠ | **Fahren Sie!** |\n| abbiegen | du biegst ab | **Bieg ab!** | **Biegen Sie ab!** |\n| sein | du bist | **Sei!** ⚠ | **Seien Sie!** ⚠ |\n\n⚠ Verbs that change **a → ä** in the *du* form lose the umlaut: *du fährst* → ***Fahr!*** But verbs with **e → i/ie** keep the change: *du nimmst* → ***Nimm!***, *du liest* → ***Lies!*** And *sein* is irregular: *Sei!* / *Seien Sie!*\n\n**Separable verbs** split as usual: the prefix goes to the end. *Steigen Sie am Rathaus **aus**! Steig hier **um**!*\n\nIn writing you sometimes see an extra *-e* in the du-form (*Gehe! Fahre!*): it's correct but sounds formal; in speech say *Geh! Fahr!*\n\nAdd **bitte** to sound polite: *Nehmen Sie **bitte** die U-Bahn.* / *Komm **bitte** mit!*\n\n- *Gehen Sie die erste Straße links.* — Take the first street on the left.\n- *Biegen Sie an der Ampel rechts ab.* — Turn right at the lights.\n- *Nimm die Straßenbahn Nummer 4!* — Take tram number 4!\n- *Steig an der Haltestelle „Rathaus“ aus!* — Get off at the \"Rathaus\" stop!\n\n**Pitfalls:**\n- No pronoun in the du-form: ~~Nimmst du den Bus!~~ is a question, not an order. Say ***Nimm** den Bus!*\n- But the Sie-form **needs** *Sie*: ~~Gehen geradeaus!~~ → *Gehen **Sie** geradeaus!*",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "___ Sie bitte geradeaus! (gehen)",
+     "answers": [
+      "Gehen"
+     ],
+     "en": "Please go straight on!"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ den Bus Nummer 5! (nehmen, du)",
+     "answers": [
+      "Nimm"
+     ],
+     "en": "Take bus number 5!"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Sie an der Ampel links ___! (abbiegen)",
+     "answers": [
+      "Biegen | ab"
+     ],
+     "en": "Turn left at the traffic lights!"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ bitte langsam! (fahren, du)",
+     "answers": [
+      "Fahr",
+      "Fahre"
+     ],
+     "en": "Please drive slowly!"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ am Bahnhof ___! (aussteigen, du)",
+     "answers": [
+      "Steig | aus",
+      "Steige | aus"
+     ],
+     "en": "Get off at the station!"
+    },
+    {
+     "type": "gap",
+     "prompt": "___ Sie bitte pünktlich! (sein)",
+     "answers": [
+      "Seien"
+     ],
+     "en": "Please be on time!"
+    },
+    {
+     "type": "choice",
+     "prompt": "Tell your friend to take the tram.",
+     "options": [
+      "Nimmst die Straßenbahn!",
+      "Nimm die Straßenbahn!",
+      "Nehm die Straßenbahn!"
+     ],
+     "answer": 1,
+     "explain": "*du nimmst* → drop *du* and *-st* → *Nimm!* The e → i change stays."
+    },
+    {
+     "type": "choice",
+     "prompt": "The du-imperative of 'fahren' is …",
+     "options": [
+      "Fähr!",
+      "Fahr!",
+      "Fahrst!"
+     ],
+     "answer": 1,
+     "explain": "The a → ä change of *du fährst* disappears in the imperative: *Fahr!*"
+    },
+    {
+     "type": "choice",
+     "prompt": "You give a stranger directions. What do you say?",
+     "options": [
+      "Geh die erste Straße rechts.",
+      "Gehen Sie die erste Straße rechts.",
+      "Gehen die erste Straße rechts."
+     ],
+     "answer": 1,
+     "explain": "With a stranger use *Sie*, and the Sie-imperative keeps the pronoun: *Gehen Sie …*"
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it a du-imperative: Sie nehmen die U-Bahn.",
+     "answers": [
+      "Nimm die U-Bahn!",
+      "Nimm die U-Bahn."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it a Sie-imperative: Du fährst mit dem Taxi.",
+     "answers": [
+      "Fahren Sie mit dem Taxi!",
+      "Fahren Sie mit dem Taxi."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Make it a du-imperative: Du steigst in Hamburg um.",
+     "answers": [
+      "Steig in Hamburg um!",
+      "Steige in Hamburg um!",
+      "Steig in Hamburg um.",
+      "Steige in Hamburg um."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "Sie",
+      "geradeaus",
+      "Gehen",
+      "!",
+      "bitte"
+     ],
+     "answers": [
+      "Gehen Sie bitte geradeaus!",
+      "Bitte gehen Sie geradeaus!",
+      "Gehen Sie geradeaus, bitte!"
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "an",
+      "Steig",
+      "der",
+      "!",
+      "Haltestelle",
+      "aus"
+     ],
+     "answers": [
+      "Steig an der Haltestelle aus!"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Turn right at the traffic lights. (formal)",
+     "answers": [
+      "Biegen Sie an der Ampel rechts ab!",
+      "Biegen Sie bitte an der Ampel rechts ab!",
+      "An der Ampel biegen Sie rechts ab!",
+      "Biegen Sie an der Ampel rechts ab.",
+      "Biegen Sie bitte an der Ampel rechts ab.",
+      "An der Ampel biegen Sie rechts ab."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Take the bus! (informal)",
+     "answers": [
+      "Nimm den Bus!",
+      "Nimm den Bus."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "konnektor-aber-denn",
+   "title": "aber, und, oder, denn: Hauptsatz + Hauptsatz",
+   "explain": "Two complete sentences often belong together. **und**, **aber**, **oder** and **denn** join them into one, and nothing changes in either sentence: each part stays a *Hauptsatz* (main clause), with the verb in position 2.\n\n| connector | meaning | example |\n|---|---|---|\n| **und** | and (adds something) | Tom geht zur Bank **und** ich gehe zur Post. |\n| **aber** | but (a contrast) | Ich fahre mit dem Bus, **aber** Anna geht zu Fuß. |\n| **oder** | or (a choice) | Wir nehmen die U-Bahn **oder** wir fahren mit dem Taxi. |\n| **denn** | because (the reason) | Ich nehme das Fahrrad, **denn** der Weg ist nicht weit. |\n\n**The connector doesn't count as a position.** It stands in front of the second sentence, so the next word is position 1 and the verb still comes second:\n\n| connector | position 1 | verb | rest |\n|---|---|---|---|\n| aber | Anna | **geht** | zu Fuß. |\n| denn | der Weg | **ist** | nicht weit. |\n| aber | heute | **nehme** | ich den Zug. |\n\n- *Das Hotel ist schön, **aber** es ist teuer.* — The hotel is nice, but it's expensive.\n- *Ich gehe zu Fuß, **denn** das Zentrum ist nicht weit.* — I'm walking, because the centre isn't far.\n- *Fährst du mit dem Auto **oder** nimmst du den Zug?* — Are you driving or taking the train?\n\n**How to build it:** (1) Write two normal sentences. (2) Replace the full stop with the connector. (3) Leave the word order alone.\n\n**Commas:** put a comma before **aber** and **denn**. Before **und** and **oder** you normally don't need one.\n\n**Same subject?** After *und*, *oder* and *aber* you can drop it: *Ich gehe zum Bahnhof **und** nehme den Zug.* After *denn*, keep it.\n\n**Pitfall 1:** don't put the verb straight after the connector: ~~denn habe ich keine Zeit~~ → *denn **ich habe** keine Zeit*.\n\n**Pitfall 2:** the *denn* part comes **second**. Say the result first, then the reason: ~~Denn der Weg ist nicht weit, ich nehme das Fahrrad.~~ → *Ich nehme das Fahrrad, **denn** der Weg ist nicht weit.*\n\nLater you'll meet *weil*, which also means *because* but changes the word order. For now, *denn* gives you a reason without any new rule.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Ich fahre mit dem Bus, ___ Anna geht zu Fuß.",
+     "answers": [
+      "aber"
+     ],
+     "en": "I'm taking the bus, but Anna is walking."
+    },
+    {
+     "type": "gap",
+     "prompt": "Ich nehme das Fahrrad, ___ der Weg ist nicht weit.",
+     "answers": [
+      "denn"
+     ],
+     "en": "I'm taking the bike, because the way isn't far."
+    },
+    {
+     "type": "gap",
+     "prompt": "Nehmen wir die U-Bahn ___ fahren wir mit dem Taxi?",
+     "answers": [
+      "oder"
+     ],
+     "en": "Shall we take the underground or go by taxi?"
+    },
+    {
+     "type": "gap",
+     "prompt": "Tom geht zur Bank ___ ich gehe zur Post.",
+     "answers": [
+      "und"
+     ],
+     "en": "Tom is going to the bank and I'm going to the post office."
+    },
+    {
+     "type": "choice",
+     "prompt": "Ich fahre mit dem Taxi, ___",
+     "options": [
+      "denn ich habe keine Zeit.",
+      "denn habe ich keine Zeit.",
+      "denn keine Zeit ich habe."
+     ],
+     "answer": 0,
+     "explain": "*denn* doesn't take a position, so the subject comes next and the verb stays second: *denn **ich habe** keine Zeit*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Das Hotel ist schön, ___ es ist sehr teuer.",
+     "options": [
+      "und",
+      "aber",
+      "oder"
+     ],
+     "answer": 1,
+     "explain": "Nice but expensive is a contrast, so *aber*."
+    },
+    {
+     "type": "choice",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "Ich suche den Bahnhof aber ich finde den Weg nicht.",
+      "Ich suche den Bahnhof, aber ich finde den Weg nicht.",
+      "Ich suche den Bahnhof, aber finde ich den Weg nicht."
+     ],
+     "answer": 1,
+     "explain": "*aber* needs a comma in front of it, and the word order after it doesn't change: *ich finde*."
+    },
+    {
+     "type": "order",
+     "words": [
+      "denn",
+      "Ich",
+      "ist",
+      "nicht",
+      "gehe",
+      "weit",
+      "zu",
+      ",",
+      "das",
+      "Fuß",
+      "Zentrum",
+      "."
+     ],
+     "answers": [
+      "Ich gehe zu Fuß, denn das Zentrum ist nicht weit."
+     ]
+    },
+    {
+     "type": "order",
+     "words": [
+      "heute",
+      "fahre",
+      "Zug",
+      "gern",
+      "aber",
+      "Ich",
+      "den",
+      "Auto",
+      ",",
+      "nehme",
+      "ich",
+      "."
+     ],
+     "answers": [
+      "Ich fahre gern Auto, aber heute nehme ich den Zug.",
+      "Ich fahre gern Auto, aber ich nehme heute den Zug."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with denn: Ich nehme den Bus. Das Auto ist kaputt.",
+     "answers": [
+      "Ich nehme den Bus, denn das Auto ist kaputt."
+     ]
+    },
+    {
+     "type": "transform",
+     "prompt": "Join with aber: Der Zug ist schnell. Die Fahrkarte ist teuer.",
+     "answers": [
+      "Der Zug ist schnell, aber die Fahrkarte ist teuer."
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "I'm going to the station because I want to take the train.",
+     "answers": [
+      "Ich gehe zum Bahnhof, denn ich will den Zug nehmen.",
+      "Ich fahre zum Bahnhof, denn ich will den Zug nehmen.",
+      "Ich gehe zum Bahnhof, denn ich möchte den Zug nehmen.",
+      "Ich fahre zum Bahnhof, denn ich möchte den Zug nehmen."
+     ]
+    }
+   ]
+  }
+ ],
+ "text": {
+  "title": "Wie komme ich zum Museum?",
+  "kind": "dialogue",
+  "lines": [
+   {
+    "who": "Touristin",
+    "de": "Entschuldigung, wie komme ich zum Stadtmuseum?",
+    "en": "Excuse me, how do I get to the city museum?"
+   },
+   {
+    "who": "Mann",
+    "de": "Zum Stadtmuseum? Das ist nicht so weit. Gehen Sie hier geradeaus bis zur Ampel.",
+    "en": "To the city museum? It isn't that far. Go straight on here as far as the traffic lights."
+   },
+   {
+    "who": "Touristin",
+    "de": "Bis zur Ampel, okay.",
+    "en": "As far as the lights, okay."
+   },
+   {
+    "who": "Mann",
+    "de": "An der Ampel biegen Sie links ab. Dann nehmen Sie die zweite Straße rechts.",
+    "en": "At the lights turn left. Then take the second street on the right."
+   },
+   {
+    "who": "Touristin",
+    "de": "Und dann?",
+    "en": "And then?"
+   },
+   {
+    "who": "Mann",
+    "de": "Dann sehen Sie den Marktplatz. Das Museum ist direkt am Marktplatz.",
+    "en": "Then you'll see the market square. The museum is right on the market square."
+   },
+   {
+    "who": "Touristin",
+    "de": "Wie lange brauche ich zu Fuß?",
+    "en": "How long does it take on foot?"
+   },
+   {
+    "who": "Mann",
+    "de": "Zu Fuß? Ungefähr fünfzehn Minuten.",
+    "en": "On foot? About fifteen minutes."
+   },
+   {
+    "who": "Touristin",
+    "de": "Hm, das ist ein bisschen weit. Gibt es auch einen Bus?",
+    "en": "Hm, that's a bit far. Is there a bus too?"
+   },
+   {
+    "who": "Mann",
+    "de": "Ja, nehmen Sie den Bus Nummer 12. Die Haltestelle ist dort, beim Hotel.",
+    "en": "Yes, take bus number 12. The stop is over there, by the hotel."
+   },
+   {
+    "who": "Touristin",
+    "de": "Und wo steige ich aus?",
+    "en": "And where do I get off?"
+   },
+   {
+    "who": "Mann",
+    "de": "Steigen Sie am Marktplatz aus. Das sind nur drei Stationen.",
+    "en": "Get off at the market square. It's only three stops."
+   },
+   {
+    "who": "Touristin",
+    "de": "Vielen Dank für die Hilfe!",
+    "en": "Thanks a lot for your help!"
+   },
+   {
+    "who": "Mann",
+    "de": "Gern geschehen! Viel Spaß im Museum!",
+    "en": "You're welcome! Enjoy the museum!"
+   }
+  ],
+  "questions": [
+   {
+    "type": "choice",
+    "prompt": "Wohin will die Touristin?",
+    "options": [
+     "zum Bahnhof",
+     "zum Stadtmuseum",
+     "zum Hotel"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Was macht sie an der Ampel?",
+    "options": [
+     "Sie biegt rechts ab.",
+     "Sie biegt links ab.",
+     "Sie geht geradeaus."
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wie lange braucht sie zu Fuß?",
+    "options": [
+     "fünf Minuten",
+     "fünfzehn Minuten",
+     "fünfzig Minuten"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "choice",
+    "prompt": "Wo ist die Haltestelle?",
+    "options": [
+     "beim Hotel",
+     "am Marktplatz",
+     "an der Ampel"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "gap",
+    "prompt": "Sie nimmt den Bus Nummer ___.",
+    "answers": [
+     "12",
+     "zwölf"
+    ]
+   }
+  ]
+ },
+ "sounds": {
+  "focus": "ei, ie, eu, äu",
+  "explain": "German has a few vowel pairs (*diphthongs*) that English speakers often read the English way. The good news: they are always pronounced the same.\n\n| spelling | sounds like | examples |\n|---|---|---|\n| **ei** (also *ai*) | English *eye* [aɪ] | *drei, weit, Zeit, mein* |\n| **ie** | a long *ee* [iː] | *vier, hier, sie, Brief* |\n| **eu** / **äu** | English *oy* in *boy* [ɔʏ] | *heute, neu, Leute, Häuser* |\n\n**The trick for ei and ie:** say the English name of the **second** letter. In **ei** the second letter is *i* → \"eye\": *Wein* = \"vine\". In **ie** the second letter is *e* → \"ee\": *Wien* (Vienna) = \"veen\". So *Wein* (wine) and *Wien* (Vienna) are a famous minimal pair, and the scientist is \"Ein-shtine\", not \"Een-steen\".\n\n**eu and äu** sound exactly the same: *heute* (today) and *Häute* (skins) are pronounced identically. Round your lips at the start, as in *boy*.\n\n**The English-speaker trap:** reading *ie* as \"eye\" (as in English *pie*) or *ei* as \"ee\" (as in English *receive*). Before you say a word, look at the second letter. Also make the German *ei* a little more open and shorter than the slow English \"eye\".\n\n**Practise** with pairs: *mein – Miene*, *Wein – Wien*, *bei – Biene*, then whole directions: *Geh hier geradeaus und dann links!*",
+  "items": [
+   {
+    "de": "drei",
+    "en": "three"
+   },
+   {
+    "de": "weit",
+    "en": "far"
+   },
+   {
+    "de": "Zeit",
+    "en": "time"
+   },
+   {
+    "de": "Wein",
+    "en": "wine"
+   },
+   {
+    "de": "Wien",
+    "en": "Vienna"
+   },
+   {
+    "de": "hier",
+    "en": "here"
+   },
+   {
+    "de": "vier",
+    "en": "four"
+   },
+   {
+    "de": "heute",
+    "en": "today"
+   },
+   {
+    "de": "neu",
+    "en": "new"
+   },
+   {
+    "de": "Leute",
+    "en": "people"
+   },
+   {
+    "de": "Häuser",
+    "en": "houses"
+   },
+   {
+    "de": "Kreuzung",
+    "en": "crossroads"
+   },
+   {
+    "de": "Geh hier geradeaus!",
+    "en": "Go straight on here!"
+   },
+   {
+    "de": "Neun Leute steigen ein.",
+    "en": "Nine people get on."
+   },
+   {
+    "de": "Ist die Kreuzung weit?",
+    "en": "Is the junction far?"
+   }
+  ]
+ },
+ "speak": {
+  "title": "Entschuldigung, wo ist …?",
+  "setting_en": "You're visiting Leipzig and need to get from the town centre to the main station (Hauptbahnhof). You stop a woman in the street and ask the way.",
+  "role": "Frau Krüger, about 60, a friendly local in Leipzig. Uses 'Sie'. Gives directions in short, simple A1 sentences with Sie-imperatives (Gehen Sie …, Nehmen Sie …, Steigen Sie … aus) and dative prepositions (zum, zur, am, mit der Straßenbahn). Speaks slowly and repeats when asked.",
+  "goals": [
+   "Ask the way to the station (Wie komme ich zum …?)",
+   "Ask if it is far",
+   "Ask if you can walk there (zu Fuß)",
+   "Ask if you can take a tram or bus",
+   "Ask where to get off (aussteigen)",
+   "Repeat the directions to check them (geradeaus, links, rechts)"
+  ],
+  "opener": "Ja, bitte? Kann ich Ihnen helfen?",
+  "useful": [
+   "Entschuldigung, wie komme ich zum Bahnhof?",
+   "Ist das weit?",
+   "Kann ich zu Fuß gehen?",
+   "Wo ist die Haltestelle?",
+   "Wo steige ich aus?",
+   "Also: geradeaus und dann links?",
+   "Noch einmal, bitte. Langsam, bitte.",
+   "Vielen Dank!"
+  ],
+  "lines": [
+   {
+    "de": "Entschuldigung, wie komme ich zum Bahnhof?",
+    "en": "Excuse me, how do I get to the station?",
+    "frame": "Entschuldigung, wie komme ich …?"
+   },
+   {
+    "de": "Ist das weit?",
+    "en": "Is it far?"
+   },
+   {
+    "de": "Kann ich zu Fuß gehen?",
+    "en": "Can I walk there?"
+   },
+   {
+    "de": "Wo ist die Haltestelle?",
+    "en": "Where is the stop?",
+    "frame": "Wo ist …?"
+   },
+   {
+    "de": "Wo steige ich aus?",
+    "en": "Where do I get off?"
+   },
+   {
+    "de": "Ich gehe also geradeaus und dann links?",
+    "en": "So I go straight on and then left?",
+    "frame": "Ich gehe also … und dann …?"
+   },
+   {
+    "de": "Noch einmal, bitte.",
+    "en": "Once more, please."
+   },
+   {
+    "de": "Langsam, bitte.",
+    "en": "Slowly, please."
+   },
+   {
+    "de": "Vielen Dank!",
+    "en": "Thank you very much!"
+   }
+  ]
+ },
+ "write": {
+  "task_en": "Your friend Ben is coming to visit you on Saturday and arrives at the station. Write him a message: how does he get from the station to your flat (tram or bus, where to get off, which way to walk), and when are you at home?",
+  "task_de": "Ihr Freund Ben besucht Sie am Samstag. Er kommt am Bahnhof an. Schreiben Sie Ben eine Nachricht: Wie kommt er vom Bahnhof zu Ihrer Wohnung? Wann sind Sie zu Hause?",
+  "points": [
+   "Bahnhof: Straßenbahn oder Bus?",
+   "Wo aussteigen?",
+   "Weg zur Wohnung (links, rechts, geradeaus)",
+   "Wann sind Sie zu Hause?"
+  ],
+  "min_words": 30
+ },
+ "real": [
+  {
+   "title": "An der Ampel links",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/an-der-ampel-links/l-37595076",
+   "minutes": 15,
+   "task": "Watch and write down each direction instruction (geradeaus, an der Ampel links …); do the exercises on prepositions of place and the dative."
+  },
+  {
+   "title": "Mit Bus und Bahn",
+   "source": "Nicos Weg (DW)",
+   "kind": "video + exercises",
+   "url": "https://learngerman.dw.com/en/mit-bus-und-bahn/l-37595395",
+   "minutes": 15,
+   "task": "Watch and note every 'mit dem/der …' phrase; do the exercises on mit + dative, then say how you get to work or the shops."
+  },
+  {
+   "title": "Asking for Directions in Slow German | Super Easy German 240",
+   "source": "Super Easy German (Easy German)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=4ebH7pms42c",
+   "minutes": 10,
+   "task": "Watch and note the questions people ask (Wie komme ich zum/zur …?) and the imperatives in the answers (Gehen Sie …, Nimm …); repeat 3 exchanges aloud."
+  }
+ ]
+}
