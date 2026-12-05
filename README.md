@@ -28,11 +28,13 @@ The name is the German letter ß, *Eszett*, which no other language has.
 - **Profiles**, so several people can learn on one Mac.
 
 **Tandem** (in the sidebar) puts a Claude teacher in charge: one long conversation that takes you
-through the course step by step. The chat is the page, and the teacher opens the course's own pages in a panel beside
-it, hears what you finished, writes extra exercise cards when the unit's aren't enough, and marks a section done only
-once the course's own measure says you've reached its bar. It keeps its own reminders of what to come back to, and a
-daily plan made by a background model you choose in Settings. Your progress is shared with the manual course; switch
-back any time. It uses more Claude usage than working through the course on your own.
+through the course step by step. The chat is the page, and the teacher opens the course's own pages beside it, hears
+what you finished, writes extra exercise cards when the unit's aren't enough (all of them kept, to look back at or do
+again), and marks a section done only once the course's own measure says you've reached its bar. It keeps its own
+notes and reminders of what to come back to, and a daily plan made by a background model you choose in Settings; you
+can read them on the Memories page and remove what you don't want. Your progress is shared with the manual course;
+switch back any time, or reset Tandem in Settings. It uses more Claude usage than working through the course on your
+own.
 
 ## Requirements
 
@@ -61,7 +63,9 @@ cd eszett
 ```
 
 `run.sh` starts `app/server.py`, a standard-library HTTP server on 127.0.0.1, and opens the page in your browser
-(`--no-browser` keeps it from opening a tab).
+(`--no-browser` keeps it from opening a tab). The link it opens signs that browser in for Tandem, whose routes only the
+app's own windows may call; in another browser, open `http://127.0.0.1:8766/?launch=<key>` with the key from
+`notebooks/.eszett-key`.
 
 ### As a Mac app
 
@@ -290,6 +294,7 @@ Other Claude work (checking free answers, extra practice, readers, feedback) goe
 
 ### Docs
 
+- [language/docs/AGENTIC.md](language/docs/AGENTIC.md): Tandem, the teacher-led mode, and how it works
 - [language/docs/AUTHORING.md](language/docs/AUTHORING.md): the content format, for writing or fixing units
 - [language/docs/DESIGN.md](language/docs/DESIGN.md): the course's design and the reasoning behind it
 - [language/docs/DIALOGUES.md](language/docs/DIALOGUES.md): guided dialogues

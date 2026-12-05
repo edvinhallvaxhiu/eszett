@@ -2,7 +2,7 @@
 // session) builds exercises on the fly, one card at a time, from what it knows and remembers about the learner.
 // The teacher writes a ```card block; the assistant panel hands it to applyCards, the server checks it, and the card
 // appears here. When the learner submits it, the teacher is told how it went and adds the next one.
-import { $, $$, esc, icon, ICONS, pageContext, toast, confirmDialog, modal, go, store, ago, apiHeaders, isMac } from "/js/core.js";
+import { $, $$, esc, icon, ICONS, pageContext, toast, confirmDialog, modal, go, store, ago, apiHeaders, isMac, isoDate } from "/js/core.js";
 import { setCardNav, enterTeacherMode, takeEntered, setCardDay } from "/js/teacher-mode.js";
 import { de, job, onServer, studyKind, profileId, ownKey, hubTabs, fmtDate, fmtDuration } from "./common.js";
 import { renderCard, TYPES, META, scoreBadge } from "./cards/index.js";
@@ -106,7 +106,7 @@ export async function renderTandem(view, day, n) {
     pageContext.set(() => ({ label: `Your cards · ${dayLabel(day, cd.today)}`, context: { page: `Eszett Tandem: the cards of ${day}: none` } }));
     return;
   }
-  return canvas(view, has.sid, { day, n: n ? +n : null, today: cd.today });
+  return canvas(view, has.sid, { day, n: n ? +n : null, today: cd.today, live: cd.live });
 }
 
 /* ---------- home: the sessions, and a new one ---------- */
@@ -186,8 +186,9 @@ async function canvas(view, sid, opts = {}) {
   // Teacher mode's container (ag-YYYYMMDD, language/app/agentic.py): the teacher's own cards, in its one conversation.
   // No clock, no End, Continue or Delete, no kickoff and no "Next card" (the teacher decides), and its reports are "[App]".
   const box = sid.startsWith("ag-");
-  // (a past day's cards are for looking back: an unfinished one isn't workable there; any can be done again today)
-  const past = box && !!opts.day && opts.day !== opts.today;
+  // (a past day's cards are for looking back: an unfinished one isn't workable there; any can be done again today. Not
+  // the day of a card left open past midnight (live): that card is still the one in play, finished where it is.)
+  const past = box && !!opts.day && opts.day !== opts.today && opts.day !== opts.live;
   // The stage shows one card: the one you're on. The others wait behind it, on the rail at the left: a line per card,
   // the one on stage in the accent colour; hover for what it is, click to bring it forward.
   view.innerHTML = `<div class="page pg-page${box ? " tm-cards-page" : ""}">
@@ -312,7 +313,9 @@ async function canvas(view, sid, opts = {}) {
       const what = s.type === "choice" ? `They chose: "${result.choice}". Make that the next card.` : (done.result?.summary || result.summary || "") +
         (errs.length ? `\nTheir errors:\n${errs.map((e) => `- ${e.wrong} → ${e.right}${e.topic ? ` (${e.topic})` : ""}`).join("\n")}` : "");
       const took = box && done.done_at && card.created ? Math.round((done.done_at - card.created) / 60) : null; // (minutes, from the server's times)
-      tellTeacher(box ? `[App] Card ${card.n} (${s.type} · ${s.title || ""}) done${took != null ? `, took ${took < 1 ? "under a minute" : took === 1 ? "1 min" : `${took} min`}` : ""}. ${what}`
+      // (a card of another day, one left open past midnight: today has a card of that number too)
+      const now = isoDate(), which = box && dayOfSid(sid) !== now ? `Card ${card.n} of ${dayLabel(dayOfSid(sid), now)}` : `Card ${card.n}`;
+      tellTeacher(box ? `[App] ${which} (${s.type} · ${s.title || ""}) done${took != null ? `, took ${took < 1 ? "under a minute" : took === 1 ? "1 min" : `${took} min`}` : ""}. ${what}`
         : `[Playground] Card ${card.n} (${s.type} · ${s.title || ""}) done. ${what}\nAdd the next card.`);
     }
   };

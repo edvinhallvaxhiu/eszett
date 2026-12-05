@@ -5,17 +5,26 @@ done on a target, the limits, lateness); every `plan` op and its refusals; the g
 slipped, the unit done) and the unit payload's `teacher`; the container session for the teacher's cards; the server's
 context sections through the Coach (hashed, since_last_time once, recent_chat for a lost session, the cap); report; the
 conversation's log and its pages; the privacy rules in every other Claude process's arguments; the Learner Mind's
-ingest of the conversation without its plan blocks; a system prompt that stays the same all day; the assistant's
-hooks; the thread's profile and its deletion; the de.activity event and the background_model setting. Stage 2, the
-daily planner: once a day, the claim (a second caller doesn't run it, a stale one is taken over), the 7-day skip and that
-opening Teacher mode plans, stable ids across days, every check on a bad answer, failure back-off, the background thread,
-the model passed, the de.agentic event, and that a failure leaves ag/state and the context sections working.
+ingest of the conversation without the teacher's tool calls (or an older log's plan blocks); a system prompt that stays
+the same all day; the assistant's hooks and the tools' lines in the log; the thread's profile and its deletion; the
+launch link's cookie that Tandem's routes ask for; what outlives a reset (a reply in flight, a window's old session, an
+old card's photo search); the de.activity event (reviews and vocabulary too) and the background_model setting. And
+each fixed edge: a point's running count, the log read once, the learner's own next activity, a misshapen entry, a unit
+done only while it is, a report handed out once, what a reset keeps, moves and tells every window, the cap, sections
+that say "none", two servers on one conversation, a card's photo names and searches, saved drills of a changed card,
+the refusals' words, the Learner Mind's chunks of Tandem's conversation and its remember calls, the shim behind a proxy,
+and a teacher without its tools. Stage 2, the daily planner: once a day, the claim (a second caller doesn't run it, a
+stale one is taken over, the app quitting gives it back), the 7-day skip and that opening Teacher mode plans, stable ids
+across days, every check on a bad answer, failure back-off, the background thread, the model passed, the de.agentic
+event, that a failure leaves ag/state and the context sections working, who closed a task it drops, a deferred task the
+next day, and closed reminders forgotten after a month.
 
   python3 language/tools/check_agentic.py
 
 Nothing outside the temporary folder is written. Prints each failed check and exits 1 if there were any.
 """
 
+import contextlib
 import datetime as dt
 import io
 import json
@@ -42,6 +51,14 @@ def check(ok, what):
     print(("ok    " if ok else "FAIL  ") + what)
     if not ok:
         FAILED.append(what)
+
+
+def answer(fn):
+    """fn's result, or the exception it raised (a check that reports what went wrong instead of stopping the run)."""
+    try:
+        return fn()
+    except Exception as e:
+        return e
 
 
 def raises(fn, kind=Exception, has=""):
@@ -127,6 +144,20 @@ def logline(de, kind, detail, ts=None, **extra):
         f.write(json.dumps({"ts": ts or time.time(), "type": kind, "detail": detail, **extra}) + "\n")
 
 
+@contextlib.contextmanager
+def progress_at(path):
+    """DEUTSCH_PROGRESS for one check (the Profiles and server Apps it makes), put back after it."""
+    old = os.environ.get("DEUTSCH_PROGRESS")
+    os.environ["DEUTSCH_PROGRESS"] = str(path)
+    try:
+        yield
+    finally:
+        if old is None:
+            os.environ.pop("DEUTSCH_PROGRESS", None)
+        else:
+            os.environ["DEUTSCH_PROGRESS"] = old
+
+
 def _hammer(prog, who, n):
     """One of two processes writing the same plan at once."""
     de = api(Path(prog))
@@ -138,13 +169,27 @@ def main():
     tmp = Path(tempfile.mkdtemp(prefix="check-agentic-"))
     os.environ["DEUTSCH_PROGRESS"] = str(tmp / "unused")  # nothing may fall back to the real progress folder
     import claude_json
+    import mind as M
     fake = FakeClaude()
     real_ask = claude_json.ask
     claude_json.ask = fake
+    minds, real_init = [], M.Mind.__init__
+
+    def init(self, de):  # (every Mind the run makes: its render timer is stopped before the folder goes)
+        real_init(self, de)
+        minds.append(self)
+    M.Mind.__init__ = init
     try:
         run(tmp, fake)
     finally:
         claude_json.ask = real_ask
+        M.Mind.__init__ = real_init
+        for m in minds:  # (closed: a render waiting or running writes nothing more)
+            m.de.closed = True
+            t = m._render_timer
+            if t:
+                t.cancel()
+                t.join(5)
         shutil.rmtree(tmp, ignore_errors=True)
     print(f"{len(FAILED)} failed check(s)")
     return 1 if FAILED else 0
@@ -160,20 +205,35 @@ def run(tmp, fake):
     A.Agentic._spawn = lambda self, fn, *args: fn(*args)
     store(tmp, A)
     timeline(tmp, A, day)
+    notes_and_triggers(tmp, A, day)
+    store_and_reset(tmp, A, day)
     plan_ops(tmp, A, day)
     gate(tmp, A, day)
     container(tmp, A, day)
     context(tmp, A, day)
+    context_more(tmp, A, day)
     report_and_chat(tmp, A, day)
-    privacy(tmp, A, fake)
-    prompt_and_threads(tmp, A, day)
-    hooks(tmp, A, fake)
+    with progress_at(tmp / "pv"):  # (each check that makes Profiles or a server App gets its own folder, put back after)
+        privacy(tmp, A, fake)
+    mind_more(tmp, A, fake)
+    with progress_at(tmp / "pt"):
+        prompt_and_threads(tmp, A, day)
+    with progress_at(tmp / "hk"):
+        hooks(tmp, A, fake)
+    with progress_at(tmp / "as"):
+        assistant_more(tmp, A)
     settings_and_events(tmp, A)
     planner(tmp, A, day, fake, real_spawn)
     cards_rule(tmp, A, day, fake, real_spawn)
     teacher_plan(tmp, A, day, fake)
-    tools(tmp, A, day, fake)
-    memory_and_reset(tmp, A, day, fake, real_spawn)
+    planner_more(tmp, A, day, fake, real_spawn)
+    cards_more(tmp, A, day)
+    with progress_at(tmp / "tl-srv"):
+        tools(tmp, A, day, fake)
+    with progress_at(tmp / "mr-srv"):
+        memory_and_reset(tmp, A, day, fake, real_spawn)
+    with progress_at(tmp / "sr"):
+        after_reset(tmp, A, day)
     time_aware(tmp, A, day)
 
 
@@ -336,7 +396,7 @@ def timeline(tmp, A, day):
     check(len(item(de, rid)["notes"]) == n1, "each piece of work is noted once, however often the sweep runs")
     check(item(de, rnow)["status"] == "due" and "note: " in json.dumps(ag.sections()["timeline"]), "a due reminder's notes reach the teacher with it")
 
-    # The limit: 60 waiting; 12 ops a block.
+    # The limit: 60 waiting; 12 ops a call.
     prog = tmp / "t3"
     de = api(prog)
     ag = de.agentic
@@ -345,10 +405,273 @@ def timeline(tmp, A, day):
     r = remind(de, in_days=3)
     check(not r["applied"] and "60 reminders" in r["refused"][0]["why"], "at most 60 waiting reminders")
     r = ag.apply_plan([{"op": "scratch", "text": f"n{i}"} for i in range(14)])
-    check(len(r["applied"]) == 12 and len(r["refused"]) == 2 and "At most 12" in r["refused"][0]["why"] and ag.data()["scratch"] == "n11",
-          "at most 12 ops a block: the rest refused, the first 12 applied")
-    check(bool(raises(lambda: ag.apply_plan("scratch"), ValueError)) and bool(raises(lambda: ag.apply_plan([]), ValueError)), "a block that isn't a list of ops is an error")
-    check(ag.apply_plan({"ops": [{"op": "scratch", "text": "wrapped"}]})["applied"] and ag.data()["scratch"] == "wrapped", "the block's own {\"ops\": […]} is taken as it is")
+    check(len(r["applied"]) == 12 and len(r["refused"]) == 2 and r["refused"][0]["why"] == "At most 12 ops in one call." and ag.data()["scratch"] == "n11",
+          "at most 12 ops a call: the rest refused, the first 12 applied")
+    check(bool(raises(lambda: ag.apply_plan("scratch"), ValueError)) and bool(raises(lambda: ag.apply_plan([]), ValueError)), "a call that isn't a list of ops is an error")
+    check(bool(raises(lambda: ag.apply_plan({"ops": [{"op": "scratch", "text": "wrapped"}]}), ValueError)) and ag.data()["scratch"] == "n11",
+          "an {\"ops\": […]} dict isn't a list of ops: refused, nothing applied")
+
+
+def noon(d, h=12):
+    """A time on day d (a fixed hour: the same whenever the run is)."""
+    return dt.datetime.combine(d, dt.time(h)).timestamp()
+
+
+def notes_and_triggers(tmp, A, day):
+    """The notes on a reminder (a running count kept as one line, the log read once) and the triggers that wait for the
+    learner's own next activity."""
+    y = dt.date.today() - dt.timedelta(days=1)  # (the reminders made yesterday noon: their work all on one known day)
+    # Answers on a point: one note a day, its count kept current; the other notes stay.
+    de = api(tmp / "n1")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    gid = de.unit(UID)["grammar"][0]["id"]
+    rid = remind(de, in_days=5, target={"unit": UID, "section": "read", "point": gid})["applied"][0]["id"]
+    ag._mutate(lambda d: item_in(d, rid).update(created=noon(y)))
+    logline(de, "step", f"{UID} · read", ts=noon(y) + 60)
+    ag.sweep()
+    for i in range(13):
+        st = de.state()
+        st["mistakes"].setdefault("Akkusativ", {"n": 0, "last": 0}).setdefault("tries", []).append([noon(y, 13) + i, i % 2, gid])
+        de.save(st)
+        ag.sweep()
+    x = item(de, rid)
+    pts = [n for n in x["notes"] if str(n.get("key") or "").startswith("point:")]
+    check(len(pts) == 1 and pts[0]["key"] == f"point:{y.isoformat()}" and pts[0]["text"].startswith(f"13 answers on {gid}"),
+          f"answers on a reminder's point: one note for the day, its count kept current ({[n['text'][:24] for n in pts]})")
+    check([k for k in x["noted"] if k.startswith("point:")] == [f"point:{y.isoformat()}"], "…one key for the day in noted")
+    check(any("Unit step" in n["text"] for n in x["notes"]), "…and the note on their step before is still there")
+
+    # The log is read once: apply_plan doesn't annotate, a sweep starts after what it read last.
+    de = api(tmp / "n2")
+    ag = de.agentic
+    for k in range(5):
+        ag.apply_plan([{"op": "remind", "text": f"r{k}-{i}", "in_days": 5, "target": {"unit": UID}} for i in range(12)])
+    ag._mutate(lambda d: [x.update(created=noon(y)) for x in d["timeline"]])
+    with open(de.prog / "log.jsonl", "a", encoding="utf-8") as f:
+        f.writelines(json.dumps({"ts": noon(y, 13) + i / 100, "type": "levels", "detail": "levelled 1 card"}) + "\n" for i in range(5000))
+    ag.sweep()
+    marks = [x.get("log_ts") or 0 for x in ag.data()["timeline"]]
+    calls = {"annotate": 0, "since": []}
+    real_ann, real_since = A.Agentic._annotate, A.Agentic._log_since
+
+    def ann(self, *a):
+        calls["annotate"] += 1
+        return real_ann(self, *a)
+
+    def since(self, t0):
+        calls["since"].append(t0)
+        return real_since(self, t0)
+    A.Agentic._annotate, A.Agentic._log_since = ann, since
+    try:
+        ag.apply_plan([{"op": "scratch", "text": "x"}])
+        check(calls["annotate"] == 0, f"apply_plan only fires and expires: no notes looked for ({calls['annotate']} _annotate calls)")
+        ag.sweep()
+        check(min(marks) >= noon(y, 13) + 49.99 and calls["since"] and min(calls["since"]) >= min(marks),
+              "a sweep reads the log only after what each reminder read last (60 reminders, 5000 old lines)")
+    finally:
+        A.Agentic._annotate, A.Agentic._log_since = real_ann, real_since
+    de = api(tmp / "n3")
+    ag = de.agentic
+    rid = remind(de, in_days=5, target={"unit": UID})["applied"][0]["id"]
+    ag._mutate(lambda d: item_in(d, rid).update(created=noon(y)))
+    with open(de.prog / "log.jsonl", "a", encoding="utf-8") as f:
+        f.writelines(json.dumps({"ts": noon(y, 13) + i, "type": "step", "detail": f"{UID} · words"}) + "\n" for i in range(150))
+    ag.sweep()
+    x = item(de, rid)
+    check(len(x["notes"]) == A.NOTES_MAX and not any(str(k).startswith("log:") for k in x["noted"]),
+          "150 lines on the target: noted (the newest kept), no key per line")
+    raw, mtime = ag.path.read_bytes(), ag.path.stat().st_mtime_ns
+    ag.sweep()
+    check(ag.path.read_bytes() == raw and ag.path.stat().st_mtime_ns == mtime, "…a second sweep changes nothing (plan.json not written)")
+
+    # "Their next X" is the learner's own, from when it was set.
+    de = api(tmp / "n4")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    rp = remind(de, when={"activity": "playground"})["applied"][0]["id"]
+    logline(de, "playground", "Teacher's card · exercises · 80%", ts=time.time() + 1, src="playground ag-20261205 #1")
+    ag.sweep()
+    check(item(de, rp)["status"] == "waiting", "after their next Playground card: the teacher's own card in the container isn't it")
+    logline(de, "playground", "Im Café · lesson", ts=time.time() + 2, src="playground 20261204-ab12x #2")
+    ag.sweep()
+    check(item(de, rp)["status"] == "due", "…a card of a Playground session of theirs is")
+    rw = ag.tool("add_reminder", {"text": "Ask about the letter", "in_days": 10})["text"].split("(")[-1].rstrip(")")
+    c = item(de, rw)["created"]
+    ag._mutate(lambda d: item_in(d, rw).update(created=c - 100, when_set=c - 100))  # (made 100 s ago)
+    logline(de, "write", "A letter · 80 words", ts=c - 50)
+    r = ag.tool("update_reminder", {"id": rw, "when": {"activity": "write"}})
+    ag.sweep()
+    check(not r["isError"] and r["text"].startswith("Reminder updated") and item(de, rw)["status"] == "waiting",
+          f"update_reminder to wait for their next writing: what they wrote before doesn't fire it ({r['text']})")
+    logline(de, "write", "Another letter · 90 words", ts=time.time() + 3)
+    ag.sweep()
+    check(item(de, rw)["status"] == "due", "…their next writing does")
+    # Closing and moving at once is refused whole; a move with a refused edit is an error, though the move applied.
+    rm = ag.tool("add_reminder", {"text": "Bring back sein", "in_days": 10})["text"].split("(")[-1].rstrip(")")
+    before = item(de, rm)
+    r = ag.tool("update_reminder", {"id": rm, "status": "done", "in_days": 2})
+    check(r["isError"] and "not both" in r["text"] and item(de, rm) == before, f"update_reminder: status and a move together are refused, nothing changed ({r['text'][:60]})")
+    r = ag.tool("update_reminder", {"id": rm, "text": "", "in_days": 2})
+    check(r["isError"] is True and "Not done:" in r["text"] and item(de, rm)["due"] == (day.d + dt.timedelta(days=2)).isoformat(),
+          "…a move with a refused edit: an error result, saying what wasn't done (the move applied)")
+    check(ag.tool("update_reminder", {"id": rm, "text": "y", "in_days": 3})["isError"] is False, "…both fine: no error")
+
+
+def item_in(d, iid):
+    return next(x for x in d["timeline"] if x["id"] == iid)
+
+
+def skills_stub(de, ok):
+    """de.unit_skills for every unit, from `ok` ({section: whether it reaches its bar}, changed by the check)."""
+    de.unit_skills = lambda st, uid, data=None: {k: {"score": 1.0 if v else 0.2, "bar": 0.8, "ok": v, "hint": "do it", "step": k}
+                                                 for k, v in ok.items()}
+
+
+def store_and_reset(tmp, A, day):
+    """The store's own edges: a misshapen entry, a unit done and slipped, the units since_last_time follows, a report
+    handed out once, and what a reset keeps, moves and never shares."""
+    trash = tmp / "sx-trash"
+    # One misshapen entry: Tandem says so; the course's pages work as without Tandem.
+    de = api(tmp / "sx1")
+    de.post("ag/enter", {})
+    de.agentic.path.write_text(json.dumps({"confirmed": {UID: ["words"]}, "used": time.time()}), encoding="utf-8")
+    said = [str(answer(lambda: de.get(p, {}))) for p in ("ag/state", "ag/memory")]
+    check(all("isn't a Tandem plan" in s for s in said), f"a confirmed entry that isn't an object: ag/state and ag/memory say the plan isn't one (409) ({said})")
+    got = [answer(lambda: de.get(p, {})[0]) for p in (f"unit/{UID}", "state", "syllabus", "review", "progress")]
+    check(got == [200] * 5 and "teacher" not in de.get(f"unit/{UID}", {})[1], f"…the unit, Today, the course map, Review and Progress still work ({got})")
+
+    # A unit done with the teacher is done while every section still is; its first date comes back when it recovers.
+    de = api(tmp / "sx2")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    ok = {"words": True, "grammar": True, "read": True}
+    skills_stub(de, ok)
+    first = ag.confirm(UID)["unit_done"]
+    check(first and ag.data()["units_done"].get(UID) == first, "(every section confirmed: the unit is done)")
+    ok["read"] = False
+    rid = remind(de, when={"unit_done": UID})["applied"][0]["id"]
+    ag.sweep()
+    check(de.get("ag/state", {})[1]["course"]["done_at"] is None and de.get("ag/memory", {})[1]["units"][0]["done_at"] is None
+          and "units_done_with_you" not in ag.sections()["course"], "a section slipped: the unit isn't done (ag/state, ag/memory, the course section)")
+    check(item(de, rid)["status"] == "waiting", "…and a reminder for when it's done waits")
+    ok["read"] = True
+    ag.sweep()
+    check(de.get("ag/state", {})[1]["course"]["done_at"] == first and item(de, rid)["status"] == "due", "recovered: done again, with its first date")
+    de = api(tmp / "sx3")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    ok = {"words": True, "grammar": True, "read": True}
+    skills_stub(de, ok)
+    ag.confirm(UID, ["words"])
+    ok["words"] = False
+    ag.confirm(UID, ["grammar", "read"])
+    check(not ag.data()["units_done"].get(UID), "(the rest confirmed while one has slipped: not done)")
+    ok["words"] = True
+    ag.sweep()
+    check(bool(ag.data()["units_done"].get(UID)), "…it recovers: the next sweep records the unit done")
+
+    # since_last_time follows the units confirmed most lately (and the current one): 20 of them.
+    de = api(tmp / "sx4")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    ok = {"read": True}
+    skills_stub(de, ok)
+    units = [u for u in de.order if u != UID][:25]
+    ag._mutate(lambda d: d["confirmed"].update({u: {"read": 1000 + i} for i, u in enumerate(units)}))
+    ag.seen_turn()
+    ok["read"] = False
+    changed = (ag.sections().get("since_last_time") or {}).get("sections_changed") or []
+    check(f"{units[-1]} read: done → open" in changed, f"with 25 units confirmed, the one confirmed last is followed ({len(changed)} changed)")
+
+    # A report is handed out once; after a reset, new work is reported again.
+    de = api(tmp / "sx5")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    t0 = time.time() - 1
+    de.post(f"unit/{UID}/step", {"step": "read"})
+    r1, r2 = ag.report(t0), ag.report(t0)
+    check(r1["text"] and r2["text"] == "" and r2["upto"] >= r1["upto"], "a second window asking for the same report gets nothing (the teacher hears it once)")
+    check(ag._reported == 0, "…handing it out isn't telling the teacher (since_last_time keeps it until a message carries it)")
+    ag.reset(False, trash)
+    de.post(f"unit/{UID}/step", {"step": "words"})
+    check("words" in ag.report(t0)["text"], "after a reset, new work is reported again")
+
+    # A reset of the conversation only: the days stay (when they last talked), nothing else of what it had seen.
+    de = api(tmp / "sx6")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    day.go(-2)
+    ag.seen_turn()
+    day.go(2)
+    ag.seen_turn()
+    ag.reset(False, trash)
+    seen = ag.data()["seen"]
+    last = ag.sections()["today"]["last_teacher_mode_day"]
+    check(set(seen) == {"day", "prev_day"} and last.startswith((day.d - dt.timedelta(days=2)).isoformat()) and "first day" not in last,
+          f"reset, conversation only: the teacher still knows when they last talked ({last})")
+    check("since_last_time" not in ag.sections(), "…and gets no since_last_time from before")
+
+    # A plan that can't be read: the conversation alone isn't reset (nothing moved); with memory, it goes to the trash as it is.
+    de = api(tmp / "sx7")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    ag.append_turn("user", "hi")
+    ag.path.write_text("{not json", encoding="utf-8")
+    check(bool(raises(lambda: ag.reset(False, trash), RuntimeError)) and ag.chat_path.exists(),
+          "reset, conversation only, with a plan that can't be read: refused, the chat left where it was")
+    r = answer(lambda: ag.reset(True, trash))
+    d = answer(lambda: json.loads(ag.path.read_text()))
+    check(isinstance(r, dict) and (Path(r["trash"]) / "agentic" / "plan.json").read_text() == "{not json" and isinstance(d, dict)
+          and d["timeline"] == [] and d.get("epoch"),
+          "…with memory: the unreadable plan moved to the trash as it is, a new empty plan with its epoch")
+
+    # Two resets in the same second: two trash folders, the first one's plan kept.
+    de = api(tmp / "sx8")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    remind(de, text="Keep me in the trash", in_days=3)
+
+    class Frozen(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 5, 10, 0, 0)
+    real_dt = A.dt
+    A.dt = type(dt)("dt_frozen")  # (agentic's datetime module, with now() stopped at one second)
+    A.dt.__dict__.update({k: getattr(dt, k) for k in dir(dt) if not k.startswith("__")}, datetime=Frozen)
+    try:
+        r1 = ag.reset(True, trash)
+        r2 = ag.reset(True, trash)
+    finally:
+        A.dt = real_dt
+    kept = json.loads((Path(r1["trash"]) / "agentic" / "plan.json").read_text())
+    check(r1["trash"] != r2["trash"] and any(x["text"] == "Keep me in the trash" for x in kept["timeline"]),
+          "two resets in the same second: two trash folders, the first one's plan kept")
+
+    # A saved drill of a card a reset moved away no longer points at it: today's new card 1 is another card.
+    de = api(tmp / "sx9")
+    de.post("settings", {"auto_cards": False})
+    ag = de.agentic
+    de.post("ag/enter", {})
+    sid = ag.add_card({"type": "lesson", "title": "sein", "level": "A1", "body": "ich bin, du bist"})["sid"]
+    d1 = de.post("pg/drills/save", {"sid": sid, "n": 1})[1]["drill"]
+    ag.reset(True, trash)
+    out = ag.add_card({"type": "lesson", "title": "haben", "level": "A1", "body": "ich habe, du hast"})
+    r = de.post("pg/drills/save", {"sid": sid, "n": 1})[1]
+    drills = {x["id"]: x for x in de.get("pg/drills", {})[1]["drills"]}
+    check(out["sid"] == sid and out["card"]["n"] == 1 and not r.get("existing") and r["drill"]["id"] != d1["id"]
+          and r["drill"]["spec"]["title"] == "haben", "after a reset with memory (the same day): the new card 1 saves as a new drill")
+    check(drills[d1["id"]].get("from") is None, "…the old drill kept, no longer pointing at the card")
+
+    # cards.md is read and written under the store's lock.
+    held = []
+    real_containers = ag.containers
+    ag.containers = lambda: (held.append(ag._held), real_containers())[1]
+    try:
+        ag.write_index()
+    finally:
+        del ag.containers
+    check(held and all(h > 0 for h in held), f"write_index reads the cards under the lock it writes cards.md with ({held})")
 
 
 # ----------------------------------------------------------------------------- plan ops
@@ -358,9 +681,9 @@ def plan_ops(tmp, A, day):
     de = api(prog)
     ag = de.agentic
     de.post("ag/enter", {})
-    status, out = 200, ag.apply_plan([{"op": "remind", "text": "a", "in_days": 2}, {"op": "remind", "text": "b", "in_days": 2},
-                                       {"op": "remind", "text": "c", "when": {"activity": "write"}}, {"op": "fly"}, "nope"])
-    check(status == 200 and len(out["applied"]) == 3 and len(out["refused"]) == 2, "apply_plan: a bad op is refused, the rest apply")
+    out = ag.apply_plan([{"op": "remind", "text": "a", "in_days": 2}, {"op": "remind", "text": "b", "in_days": 2},
+                         {"op": "remind", "text": "c", "when": {"activity": "write"}}, {"op": "fly"}, "nope"])
+    check(len(out["applied"]) == 3 and len(out["refused"]) == 2, "apply_plan: a bad op is refused, the rest apply")
     check("remind, reminder, reschedule, task, scratch" in out["refused"][0]["why"] and "object" in out["refused"][1]["why"], "…with why")
     a, b, c = (x["id"] for x in out["applied"])
     r = ag.apply_plan([{"op": "reminder", "id": a, "status": "done"}, {"op": "reminder", "id": a, "status": "done"},
@@ -398,7 +721,7 @@ def plan_ops(tmp, A, day):
     check(ag.data()["scratch"] == "second", "scratch replaces the whole scratchpad")
     r = ag.apply_plan([{"op": "scratch", "text": "x" * 2001}])
     check(r["refused"] and "2000" in r["refused"][0]["why"] and ag.data()["scratch"] == "second", "a scratchpad over 2000 characters is refused, the old one kept")
-    check(ag.apply_plan([{"op": "scratch", "text": ""}])["applied"][0]["said"] == "Notes cleared" and "scratchpad" not in ag.sections(), "an empty scratchpad clears it")
+    check(ag.apply_plan([{"op": "scratch", "text": ""}])["applied"][0]["said"] == "Notes cleared" and ag.sections().get("scratchpad") == "empty", "an empty scratchpad clears it")
 
 
 # ----------------------------------------------------------------------------- the gate
@@ -416,12 +739,12 @@ def gate(tmp, A, day):
     check(all(set(v) == {"state", "at"} and v["state"] == "open" for v in p["teacher"]["skills"].values()), "…each section {state, at}, open at first")
     clear0, mastered0 = p["status"]["clear"], p["status"]["mastered"]
 
-    status, out = 200, de.agentic.confirm(UID, ["read"])
-    check(status == 200 and not out["marked"] and out["refused"][0]["section"] == "read", "done on a section that isn't ready: refused")
+    out = de.agentic.confirm(UID, ["read"])
+    check(not out["marked"] and out["refused"][0]["section"] == "read", "done on a section that isn't ready: refused")
     check("0% against a bar of 100%" in out["refused"][0]["why"] and "Read the text" in out["refused"][0]["why"], f"…saying its score, its bar and what to do ({out['refused'][0]['why']})")
     out = ag.confirm(UID, ["dance"])
     check(out["refused"] and "no section 'dance'" in out["refused"][0]["why"], "an unknown section is refused")
-    check(bool(raises(lambda: ag.confirm("z9-99", ["read"]), LookupError)), "an unknown unit is an error (404)")
+    check(bool(raises(lambda: ag.confirm("z9-99", ["read"]), LookupError)), "an unknown unit is an error")
     out = ag.confirm(UID)
     check(not out["marked"] and "No section" in out["refused"][0]["why"], "done with no sections and none ready: says so")
 
@@ -465,13 +788,13 @@ def container(tmp, A, day):
     de.post("ag/enter", {})
     check(de.get("ag/state", {})[1]["container"] is None, "no container until the teacher writes a card")
     lesson = {"type": "lesson", "title": "Akkusativ", "level": "A1", "body": "den, einen, keinen"}
-    check("open_card" not in ag.sections(), "no open card, nothing said about one")
-    status, out = 200, ag.add_card(dict(lesson))
+    check(ag.sections().get("open_card", "").startswith("none"), "no open card: says there's none")
+    out = ag.add_card(dict(lesson))
     sid = "ag-" + day.d.strftime("%Y%m%d")
     before = ag.data()
     check("Card 1 (lesson · Akkusativ)" in ag.sections().get("open_card", "") and ag.data() == before,
           "an unfinished card of the teacher's goes with the next message (and saying so writes nothing)")
-    check(status == 200 and out["sid"] == sid and out["card"]["n"] == 1, f"ag/card: into today's container ({out.get('sid')})")
+    check(out["sid"] == sid and out["card"]["n"] == 1, f"add_card: into today's container ({out.get('sid')})")
     check(ag.data()["container"] == sid and de.get("ag/state", {})[1]["container"] == sid, "plan.json names the current container")
     check(sid not in [s["id"] for s in de.get("pg/sessions", {})[1]["sessions"]], "the container isn't listed on the Playground page")
     check(pg.thread(sid) == "ag:t" and de.get(f"pg/session/{sid}", {})[1]["thread"] == "ag:t", "its thread is the teacher's own")
@@ -485,7 +808,7 @@ def container(tmp, A, day):
         {"type": "gap", "prompt": "Wir haben ___ Garten.", "answers": ["keinen"]}]}
     check(bool(raises(lambda: ag.add_card(dict(ex)), P.CardError, "still open")), "one card at a time, as in the Playground")
     pg.submit(sid, 1, {"summary": "read"})
-    check("open_card" not in ag.sections(), "…and no longer once it's submitted")
+    check(ag.sections().get("open_card", "").startswith("none"), "…and none once it's submitted")
     ag.add_card(dict(ex))
     ev0 = len(de.state()["evidence"])
     pg.submit(sid, 2, {"score": 0.5, "summary": "2 of 3", "errors": [{"wrong": "ein Kaffee", "right": "einen Kaffee", "topic": "Akkusativ"}]})
@@ -506,6 +829,7 @@ def container(tmp, A, day):
     other = pg.new({})
     check(pg.session(new["id"])["status"] == "open" and other["id"] in [s["id"] for s in pg.sessions()], "(the Playground's own sessions are as before)")
 
+    pg.submit(sid, 3, {"summary": "read"})  # (a card left open past midnight stays the one in play: finished first)
     day.go(1)
     sid2 = ag.add_card(dict(lesson))["sid"]
     check(sid2 != sid and sid2 == "ag-" + day.d.strftime("%Y%m%d") and ag.data()["container"] == sid2, "a new container each local day")
@@ -523,9 +847,11 @@ def context(tmp, A, day):
     ag.apply_plan([{"op": "scratch", "text": "Watch the endings."}, {"op": "remind", "text": "Today's", "on": day.d.isoformat()}])
     page = {"page": {"route": "unit"}, "course": {"x": 1}}
     block, kind, sent, gone, h = coach.context_block(page, "Unit", "", {}, "", session="s1")
-    check(kind == "full" and sent[:5] == ["today", "now", "course", "timeline", "scratchpad"], f"server sections first, in order ({sent})")
+    check(kind == "full" and sent[:8] == ["today", "now", "course", "open_card", "tasks", "timeline", "scratchpad", "reviews"],
+          f"server sections first, in order ({sent})")
     check("page_course" in sent and "page" in sent, "a page section named like a server one is kept apart (page_course)")
-    check("since_last_time" not in sent and "recent_chat" not in sent and "tasks" not in sent, "sections with nothing to say are left out")
+    check("since_last_time" not in sent and "recent_chat" not in sent and "none open today" in block,
+          "transient sections with nothing to say are left out; the plan's say there's nothing")
     check("Watch the endings." in block and "due today" in block and "weekday" in block, "the scratchpad, due reminders and today are in the block")
     block2, kind2, sent2, _, h2 = coach.context_block(page, "Unit", "", h, "", session="s1")
     check(kind2 == "unchanged" and "unchanged" in block2, "nothing changed: one short line (hashed like the page's)")
@@ -553,9 +879,13 @@ def context(tmp, A, day):
     upto = ag.report(ag.data()["seen"]["ts"])["upto"]
     check(upto > 0, "(a report covers it)")
     _, _, sent8, _, _ = coach.context_block(page, "Unit", "", h7, "", session="s1")
-    check("since_last_time" not in sent8, "work an [App] report already told isn't told again")
+    check("since_last_time" in sent8, "a report fetched but never sent moves nothing")
+    b8, _, sent8, _, _ = coach.context_block({**page, "reported_upto": upto}, "Unit", "", h7, "", session="s1")
+    check("since_last_time" not in sent8 and "reported_upto" not in sent8 and "reported_upto" not in b8,
+          "work an [App] report already told isn't told again (the message carries reported_upto, never a section)")
     seen = ag.data()["seen"]
-    ag._mutate(lambda d: d["seen"].update(ts=time.time() - 3 * 86400, day=(day.d - dt.timedelta(days=3)).isoformat()))
+    away = day.d - dt.timedelta(days=3)  # (noon of the frozen day three days back: the same gap whenever the run is)
+    ag._mutate(lambda d: d["seen"].update(ts=dt.datetime.combine(away, dt.time(12)).timestamp(), day=away.isoformat()))
     block9, _, _, _, _ = coach.context_block(page, "Unit", "", {}, "", session="s1")
     check("3 days since your last turn" in block9, "days away are in since_last_time")
     ag._mutate(lambda d: d.update(seen=seen))
@@ -567,10 +897,12 @@ def context(tmp, A, day):
     check(f"{UID} read: open → ready" in block10, "since_last_time names sections whose state changed")
 
     # recent_chat: only for a lost session (none yet, but the log has turns).
-    coach.on_turn("ag:t", "assistant", "Gut! ```plan\n{\"ops\": [{\"op\": \"scratch\", \"text\": \"SECRET\"}]}\n``` Jetzt die Wörter.", None)
+    coach.on_turn("ag:t", "assistant", "Gut! ```plan\n{\"ops\": [{\"op\": \"scratch\", \"text\": \"SECRET\"}]}\n``` Weiter so.", None)
+    coach.on_turn("ag:t", "assistant", "Gut!\n\n[write_notes: Notes saved]\n\n[give_card refused]\n\nJetzt die Wörter.", None)
     b_lost, _, sent_lost, _, _ = coach.context_block(page, "Unit", "", {}, "", session=None)
     check("recent_chat" in sent_lost and "Jetzt die Wörter." in b_lost and "Weiter." in b_lost, "a lost session: recent_chat carries the last turns")
-    check("SECRET" not in b_lost, "…without the content of the teacher's blocks")
+    check("[write_notes: Notes saved]" in b_lost and "[give_card refused]" in b_lost, "…with what the teacher did (its tool lines)")
+    check("SECRET" not in b_lost and "[plan block]" in b_lost, "…and an older log's blocks as one word each, without their content")
     _, _, sent_ok, _, _ = coach.context_block(page, "Unit", "", {}, "", session="s1")
     check("recent_chat" not in sent_ok, "a live session: no recent_chat")
     fresh = api(tmp / "x2")
@@ -585,6 +917,98 @@ def context(tmp, A, day):
     check(len(b) <= 8000 + 60, f"the tutor's cap is unchanged ({len(b)})")
     b, kind_off, _, _, _ = coach.context_block(None, "Unit", "", {}, "", session="s1")
     check("course" in b and kind_off == "full", "page context switched off: the server's sections still go")
+
+
+def context_more(tmp, A, day):
+    """The sections at their edges: past the cap, with nothing to say, across midnight, from two servers, and the
+    teacher's tool lines in the log."""
+    import tutor_base as TB
+    # Past the cap: a running test first; the due list capped; what was cut goes again with the next message.
+    de = api(tmp / "xc1")
+    ag = de.agentic
+    coach = ag.coach()
+    de.post("ag/enter", {})
+    for k in range(5):
+        ag.apply_plan([{"op": "remind", "text": f"Due {k}-{i} " + "x" * 200, "on": day.d.isoformat()} for i in range(12)])
+    ag._mutate(lambda d: [x.update(notes=[{"ts": time.time(), "text": f"note {j} " + "y" * 190, "key": None} for j in range(3)])
+                          for x in d["timeline"]])
+    due = ag.sections()["timeline"]["due"]
+    check(len(due) == A.DUE_SHOWN + 1 and due[-1].startswith("+50 more due"), f"60 due reminders: the first {A.DUE_SHOWN} listed, the rest counted ({due[-1][:20]})")
+    exam = "A practice test is running: no hints, no answers."
+    alone = len(coach.context_block({"exam_mode": exam}, "Test", "", {}, "", session="s1")[0])
+    page = {"exam_mode": exam, "page": {"text": "Wort " * ((A.CONTEXT_CAP - alone + 1000) // 5)}}  # (too much with the rest, not alone)
+    b, _, sent, _, h = coach.context_block(page, "Test", "", {}, "", session="s1")
+    check(exam in b.split("(cut)")[0] and b.index(exam) < b.index("today"), "a running test's exam_mode comes first, never past the cap")
+    check("page" not in sent and "page" not in h, "a section the cap cut isn't sent, nor hashed")
+    _, kind2, sent2, _, _ = coach.context_block(page, "Test", "", h, "", session="s1")
+    check(kind2 == "changes" and "page" in sent2, "…so it goes again with the next message")
+    secs = {"a": "a" * 50, "b": "b" * 100, "c": "c" * 30}
+    block, _, sent, _, h = TB.context_block(secs, "here", "", {}, cap=120)
+    check(sent == ["a"] and set(h) == {"a"} and "(cut)" in block, f"tutor_base: only the sections that fit whole are sent and hashed ({sent})")
+    _, _, _, _, h2 = TB.context_block(secs, "here", "", {"a": "x", "b": "OLDB", "c": "OLDC"}, cap=120)
+    check(h2["b"] == "OLDB" and h2["c"] == "OLDC", "…a cut one keeps its old hash")
+    block, kind, sent, gone, h = TB.context_block(secs, "here", "", {})
+    check(sent == ["a", "b", "c"] and set(h) == set(secs) and "(cut)" not in block and kind == "full", "…under the cap, as before")
+
+    # Nothing to say is said: the plan's sections are always sent, and none ever reads "no longer on screen".
+    de = api(tmp / "xc2")
+    de.post("settings", {"auto_cards": False})
+    ag = de.agentic
+    coach = ag.coach()
+    de.post("ag/enter", {})
+    sec = ag.sections()
+    check(sec.get("tasks") == "none open today" and sec.get("timeline") == "nothing due or waiting" and sec.get("scratchpad") == "empty"
+          and sec.get("open_card", "").startswith("none") and sec.get("reviews") in ("none due", "couldn't be counted this time"),
+          f"with nothing open: tasks, timeline, open_card, scratchpad and reviews say so ({sec.get('reviews')})")
+    _, _, sent, _, h = coach.context_block({"page": "x"}, "P", "", {}, "", session="s1")
+    check(all(k in sent for k in ("tasks", "timeline", "open_card", "scratchpad", "reviews")), "…and are sent")
+    sid = ag.add_card({"type": "lesson", "title": "sein", "level": "A1", "body": "ich bin"})["sid"]
+    _, _, _, _, h = coach.context_block({"page": "x"}, "P", "", h, "", session="s1")
+    de.playground.submit(sid, 1, {"summary": "read"})
+    b, _, sent, gone, _ = coach.context_block({"page": "x"}, "P", "", h, "", session="s1")
+    check("open_card" in sent and gone == [] and "No longer on screen" not in b, "a card submitted: open_card says none, never \"no longer on screen\"")
+
+    # Across midnight: a chat that goes on isn't days away.
+    de = api(tmp / "xc3")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    d0, real_now = day.d, A._now
+    at = lambda d, h, m: dt.datetime.combine(d, dt.time(h, m)).timestamp()
+    try:
+        A._now = lambda: at(d0, 0, 3)
+        ag._mutate(lambda d: d["seen"].update(ts=at(d0 - dt.timedelta(days=1), 23, 58), day=(d0 - dt.timedelta(days=1)).isoformat()))
+        check("away" not in (ag.sections().get("since_last_time") or {}), "3 minutes across midnight: not a day away")
+        ag._mutate(lambda d: d["seen"].update(ts=at(d0 - dt.timedelta(days=1), 17, 0)))
+        away = (ag.sections().get("since_last_time") or {}).get("away") or ""
+        check(away.startswith("1 day since your last turn"), f"7 hours, yesterday: a day away ({away})")
+    finally:
+        A._now = real_now
+
+    # Two servers, one conversation: each teacher hears the work and the turns that went to the other since its own turn.
+    prog = tmp / "xc4"
+    a, b = api(prog).agentic, api(prog).agentic
+    a.de.post("ag/enter", {})
+    a.seen_turn()
+    a._my_ts -= 10  # (its turn 10 s ago, their step 5 s ago: then the other server's turn)
+    a._mutate(lambda d: d["seen"].update(ts=d["seen"]["ts"] - 10))
+    logline(a.de, "step", f"{UID} · words", ts=a._my_ts + 5)
+    b.append_turn("user", "hi")
+    b.seen_turn()
+    b.append_turn("assistant", "B says hallo")
+    sa, sb = a.sections(session=True), b.sections(session=True)
+    work = " ".join((sa.get("since_last_time") or {}).get("their_work") or [])
+    check(f"{UID} · words" in work and "B says hallo" in str(sa.get("missed_chat")),
+          f"two servers: one hears the work since its own turn, and the turns it missed ({work}, {' '.join(str(sa.get('missed_chat')).split())[:60]})")
+    check("missed_chat" not in sb, "…the other, which had them, gets no missed_chat")
+
+    # The teacher's tool lines: in the log and the recap, not in "Earlier messages".
+    de = api(tmp / "xc5")
+    ag = de.agentic
+    ag.append_turn("user", "Grammatik?")
+    ag.append_turn("assistant", "Here is unit 1's grammar.\n\n[open_page: Opened: Hallo! · Grammar]\n\n[give_card refused: card 2 is open]\n\nGo on.")
+    check(ag.chat_page()["turns"][-1]["text"] == "Here is unit 1's grammar.\n\nGo on.", "Earlier messages: the words without the tool lines")
+    rc = str(ag.sections(session=False).get("recent_chat"))
+    check("[open_page: Opened: Hallo! · Grammar]" in rc and "[give_card refused: card 2 is open]" in rc, "recent_chat keeps what the teacher did")
 
 
 # ----------------------------------------------------------------------------- report and the conversation's log
@@ -620,8 +1044,8 @@ def report_and_chat(tmp, A, day):
         coach.on_turn("ag:t", "user", f"Frage {i}", "app" if i == 0 else None)
         coach.on_turn("ag:t", "assistant", f"Antwort {i}", None)
     rows = ag.chat_turns()
-    check(len(rows) == 120 and rows[0] == {**rows[0], "role": "user", "text": "Frage 0", "origin": "app"} and set(rows[0]) == {"ts", "role", "text", "origin"},
-          "chat.jsonl: {ts, role, text, origin} per turn")
+    check(len(rows) == 120 and rows[0] == {**rows[0], "role": "user", "text": "Frage 0", "origin": "app"} and set(rows[0]) == {"ts", "role", "text", "origin", "srv"},
+          "chat.jsonl: {ts, role, text, origin, srv} per turn")
     status, page = de.get("ag/chat", {})
     check(status == 200 and [t["n"] for t in page["turns"]] == list(range(70, 120)) and page["more"] and page["total"] == 120, "ag/chat: the latest 50 by default")
     page = de.get("ag/chat", {"before": "70", "limit": "50"})[1]
@@ -648,8 +1072,7 @@ def privacy(tmp, A, fake):
     import mind as M
     from profiles import Profiles
     import tutor_base
-    os.environ["DEUTSCH_PROGRESS"] = str(tmp / "pv")
-    profiles = Profiles(ROOT, Hub(), tutor_module=tutor_base)
+    profiles = Profiles(ROOT, Hub(), tutor_module=tutor_base)  # (on DEUTSCH_PROGRESS: run() points it at tmp/pv)
     de = profiles.api(None)
     pid = de.profile["id"]
     deny = A.deny_rules(de.prog)
@@ -686,7 +1109,20 @@ def privacy(tmp, A, fake):
         check(set(arg(cmds[thread], "--disallowedTools").split(",")) == set(deny) and f"Read(/{de.prog}/**)" in arg(cmds[thread], "--allowedTools"),
               f"{thread.split(':')[0]}: the progress folder allowed, the private plan denied")
     ag_cmd = cmds[f"ag:{pid}"]
-    check("--disallowedTools" not in ag_cmd and f"Read(/{de.prog}/**)" in arg(ag_cmd, "--allowedTools"), "the Coach may read the plan")
+    check(set(arg(ag_cmd, "--disallowedTools").split(",")) == set(A._profiles_rules(de.prog)) and f"Read(/{de.prog}/**)" in arg(ag_cmd, "--allowedTools"),
+          "the Coach may read the plan (denied only other learners' folders and the trash)")
+    check(not (tmp / "nowhere" / "profiles").exists() and len(A._profiles_rules(tmp / "nowhere")) == 2,
+          "the profiles/ deny is there before the folder is (a process started before the first reset keeps its rules)")
+    import fnmatch
+    legacy = tmp / "pv-legacy"  # (the legacy layout: the first learner's folder is the base, other learners and the trash inside)
+    (legacy / "profiles" / ".trash").mkdir(parents=True)
+    rules = A.deny_rules(legacy)
+    inside = [legacy / "profiles" / ".trash" / "tandem-t-x" / "agentic" / "chat.jsonl", legacy / "profiles" / "p-2" / "agentic" / "plan.json"]
+    check(f"Read(/{legacy}/profiles/**)" in rules and f"Read(/{legacy.resolve()}/profiles/**)" in rules
+          and all(any(fnmatch.fnmatch(str(f), r[len("Read(/"):-1]) for r in rules) for f in inside),
+          "every other process: other learners' folders and the trash inside the folder are denied (both spellings)")
+    check(set(A._profiles_rules(de.prog)) <= set(deny) and set(A._profiles_rules(de.prog)) == set(de.agentic.coach().tutor.deny_rules()),
+          "…the tutor's too; the Coach's deny is only that")
     check(not any(r.startswith("Skill(") for r in arg(ag_cmd, "--allowedTools").split(",")) and arg(ag_cmd, "--tools") == AS.TOOLS,
           "the Coach has the Playground teacher's tools (no explainer skill)")
 
@@ -721,6 +1157,11 @@ def privacy(tmp, A, fake):
     folder.mkdir(parents=True)
     lines = [{"type": "user", "message": {"role": "user", "content": "<app-context>\nwhere: Today\n</app-context>\n\nIch möchte heute sprechen."}},
              {"type": "assistant", "message": {"content": [{"type": "text", "text": "Gut, wir sprechen!\n```plan\n{\"ops\": [{\"op\": \"scratch\", \"text\": \"PRIVATE-NOTE\"}]}\n```\n```show\n{\"href\": \"#/de/speak\"}\n```"}]}},
+             # (the tools' era: the plan goes through tool calls, and a Read's result comes back in a user line)
+             {"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "tu1", "name": "mcp__tandem__write_notes", "input": {"text": "SCRATCH-SECRET"}},
+                                                           {"type": "tool_use", "id": "tu2", "name": "Read", "input": {"file_path": "x"}}]}},
+             {"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "tu1", "content": "Notes saved"},
+                                                                      {"type": "tool_result", "tool_use_id": "tu2", "content": [{"type": "text", "text": "FILE-CONTENTS"}]}]}},
              {"type": "user", "message": {"role": "user", "content": "[App] The learner finished:\n- Speaking: Im Café · 6 min"}},
              {"type": "assistant", "message": {"content": [{"type": "text", "text": "Super gemacht."}]}}]
     (folder / f"{sess}.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines), encoding="utf-8")
@@ -741,8 +1182,136 @@ def privacy(tmp, A, fake):
     check(prompts and "Tandem chat" in prompts[0]["prompt"] and set(prompts[0].get("deny") or ()) == set(deny), "…labelled as Teacher mode's, its Claude call denied the plan")
     turns = de.mind._turns(sess, private=True)
     check(any(who == "APP" and t.startswith("[App] The learner finished") for who, t in turns), "\"[App]\" messages are the app's, not the learner's")
+    check(not any("SCRATCH-SECRET" in t or "FILE-CONTENTS" in t for _, t in turns) and prompts
+          and "SCRATCH-SECRET" not in prompts[0]["prompt"] and "FILE-CONTENTS" not in prompts[0]["prompt"],
+          "…the teacher's tool calls (its plan) and a file it read stay out of the ingest")
     check(any("PRIVATE-NOTE" in t for _, t in de.mind._turns(sess)), "(a tutor's chat is read as before)")
     os.environ.pop("CLAUDE_CONFIG_DIR")
+
+
+def transcript(de, cfg, sess, turns):
+    """A Claude Code transcript for de's folder: turns are (role, content), content a string or a list of blocks."""
+    folder = cfg / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(de.prog))
+    folder.mkdir(parents=True, exist_ok=True)
+    lines = [{"type": r, "message": {"role": r, "content": c}} for r, c in turns]
+    (folder / f"{sess}.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines), encoding="utf-8")
+
+
+def mind_more(tmp, A, fake):
+    """What the Learner Mind learns from Tandem: the app's card reports between typed messages, a long stretch in
+    chunks, the teacher's remember calls (noted once), and where its memories come from; and the answers that tell
+    the teacher something happened."""
+    cfg = tmp / "mm-config"
+    old_cfg = os.environ.get("CLAUDE_CONFIG_DIR")
+    os.environ["CLAUDE_CONFIG_DIR"] = str(cfg)
+    try:
+        de = api(tmp / "mm1")
+        mind = de.mind
+        rec = lambda thread, sess: mind._rec_chat(f"{thread}@{sess}", {"data": {"session": sess}})
+        learn = lambda r: mind._mutate(lambda d: d.setdefault("chat_marks", {}).update({r["mark"][0]: r["mark"][1]}), "process:ingest", "ingest")
+        text = lambda s: [{"type": "text", "text": s}]
+        sess = "1b5c7a1e-1111-2222-3333-444455556666"
+        talk = [("user", "Hallo, ich bin Anna."), ("assistant", text("Hallo Anna!"))]
+        transcript(de, cfg, sess, talk)
+        learn(rec("ag:t", sess))
+        talk += [("user", "[App] Card 1 (exercises · den, einen) done: 2 of 3. Their errors: ein Kaffee → einen Kaffee"),
+                 ("assistant", text("Fast alles richtig."))]
+        transcript(de, cfg, sess, talk)
+        r = rec("ag:t", sess)
+        n = len(mind._turns(sess, private=True))
+        check(r and "[App] Card 1" in r["text"] and r["mark"][1].get("t") == n, "a card report with no typed message after it is still learnt from (its mark: a turn index)")
+        talk += [("user", "Noch eine Frage."), ("assistant", text("Ja?"))]
+        transcript(de, cfg, sess, talk)
+        mind._mutate(lambda d: d["chat_marks"].update({f"ag:t@{sess}": {"session": sess, "n": 1}}), "process:ingest", "ingest")
+        r = rec("ag:t", sess)
+        body = r["text"].split("\n", 1)[1] if r else ""
+        check(body.startswith("LEARNER: Noch eine Frage.") and "Hallo, ich bin Anna." not in body,
+              "an older mark (n learner messages) starts at the next learner message, as it did")
+        sd = "2b5c7a1e-1111-2222-3333-444455556666"
+        transcript(de, cfg, sd, talk)
+        r = rec("de", sd)
+        turns = mind._turns(sd)
+        nl = sum(1 for who, _ in turns if who == "LEARNER")
+        want = {"ref": "chat:de", "key": f"chat:de@{sd}:{nl}", "label": f"Tutor chat ({nl} new messages)",
+                "text": "\n".join(f"{who}: {t}" for who, t in turns)[-mind_rc():], "mark": (f"de@{sd}", {"session": sd, "n": nl})}
+        check(r and {**r, "mark": (r["mark"][0], {k: v for k, v in r["mark"][1].items() if k != "at"})} == want, "a tutor's chat: its record as before")
+
+        # A long stretch of card reports: in chunks from where it was learnt, each marked as far as it went.
+        sl = "3b5c7a1e-1111-2222-3333-444455556666"
+        talk = [("user", "Hallo"), ("assistant", text("Hi"))]
+        for i in range(20):
+            talk += [("user", f"[App] Card {i + 1} (exercises) done: 3 of 5. Their errors: " + "ein → einen; " * 50), ("assistant", text(f"Weiter {i}"))]
+        transcript(de, cfg, sl, talk)
+        turns = mind._turns(sl, private=True)
+        mind._mutate(lambda d: d["chat_marks"].update({f"ag:t@{sl}": {"session": sl, "t": 2}}), "process:ingest", "ingest")
+        r = rec("ag:t", sl)
+        lines = r["text"].split("\n")
+        end = r["mark"][1].get("t") or 0
+        check(lines[1].startswith(f"APP: {turns[2][1][:30]}") and len(r["text"]) <= mind_rc() and 2 < end < len(turns),
+              f"a long stretch: its head first, at most {mind_rc()} characters, marked as far as it went ({end} of {len(turns)})")
+        learn(r)
+        r.get("after", lambda *a: None)(None, None)
+        check(any(j.get("ref") == f"chat:ag:t@{sl}" and j["state"] == "queued" for j in mind.jobs()), "…the rest queued after it")
+        r2 = rec("ag:t", sl)
+        check(r2 and end < len(turns) and r2["text"].split("\n")[1].startswith(f"{turns[end][0]}: {turns[end][1][:30]}"),
+              "…the next chunk starts where it stopped")
+
+        # The teacher's remember calls: one line saying what was noted already; its other tools never.
+        sr = "4b5c7a1e-1111-2222-3333-444455556666"
+        transcript(de, cfg, sr, [("user", "Ich vergesse immer den Akkusativ."),
+                                 ("assistant", [{"type": "text", "text": "Das merke ich mir."},
+                                                {"type": "tool_use", "id": "u1", "name": "mcp__tandem__remember", "input": {"op": "add", "type": "gap", "text": "Forgets the accusative"}},
+                                                {"type": "tool_use", "id": "u2", "name": "mcp__tandem__write_notes", "input": {"text": "SCRATCH-SECRET"}}]),
+                                 ("user", [{"type": "tool_result", "tool_use_id": "u1", "content": "Noted: Forgets the accusative"}])])
+        tt = mind._turns(sr, private=True)
+        check(any(who == "TUTOR" and '(already noted: gap "Forgets the accusative")' in t for who, t in tt) and "SCRATCH-SECRET" not in json.dumps(tt),
+              "the teacher's remember call: a line saying it was noted already (its other tools left out)")
+        r = rec("ag:t", sr)
+        check(r and r["text"].startswith('(Lines "(already noted: …)"'), "…and the Tandem record says not to note it again")
+        rd = rec("de", sr)
+        check(rd and "already noted" not in rd["text"] and "SCRATCH-SECRET" not in rd["text"], "a tutor's chat: neither")
+    finally:
+        if old_cfg is None:
+            os.environ.pop("CLAUDE_CONFIG_DIR", None)
+        else:
+            os.environ["CLAUDE_CONFIG_DIR"] = old_cfg
+
+    # remember: an asked memory names its id (Undo), says when it was there already; all of it credited to Tandem.
+    ag = de.agentic
+    r = ag.tool("remember", {"asked": True, "type": "gap", "text": "Mixes up der and den"})
+    m = re.fullmatch(r"Remembered: Mixes up der and den \((m[0-9a-f]+)\)", r["text"])
+    items = {x["id"]: x for x in mind.data()["items"]}
+    check(m and m.group(1) in items and items[m.group(1)]["text"] == "Mixes up der and den", f"remember, asked: the new memory's id for Undo ({r['text']})")
+    check(m and any(e.get("src") == "chat:ag:t" for e in items[m.group(1)]["evidence"]), "…credited to Tandem's conversation (chat:ag:t)")
+    check(ag.tool("remember", {"asked": True, "type": "gap", "text": "Mixes up der and den"})["text"] == "Already remembered: Mixes up der and den",
+          "…the same again: already remembered (nothing for Undo to take away)")
+    check(ag.tool("remember", {"type": "works", "text": "Short cards"})["text"] == "Noted: Short cards", "a note: noted")
+    de.post("action/remember", {"type": "goal", "text": "B1 by June"})
+    x = next(x for x in mind.data()["items"] if x["text"] == "B1 by June")
+    check(any(e.get("src") == "chat" for e in x["evidence"]), "a memory from a tutor's chat is credited as before (chat)")
+
+    # Review and Vocabulary answers tell an open Tandem page (de.activity), without a log line; the report counts them.
+    hub = Hub()
+    de = api(tmp / "mm2", hub=hub)
+    lines = lambda: (de.prog / "log.jsonl").read_text().count("\n") if (de.prog / "log.jsonl").exists() else 0
+    n0 = lines()
+    de.log_review({"id": "w:x"}, 3, "review", {})
+    key = next(iter(de.vocab_catalog()["entries"]))
+    de.post("vocab/answer", {"key": key, "singular": "zzz", "plural": "zzz"})
+    kinds = [(d["type"], d["profile"], isinstance(d["ts"], float)) for e, d in hub.events if e == "de.activity"]
+    check(kinds == [("review", "t", True), ("vocab", "t", True)] and lines() == n0,
+          f"a review answer and a vocabulary answer publish de.activity (no log line) ({kinds})")
+    t0 = time.time() - 10
+    (de.prog / "vocab.json").write_text(json.dumps({"words": {"k1": [{"t": t0 + 1, "s": 2, "word": 1}],
+                                                              "k2": [{"t": t0 + 2, "s": 3, "word": 1, "article": 0}]}}))
+    out = de.agentic.report(t0)
+    check("- Vocabulary: 2 answers, 1 wrong" in out["text"] and out["upto"] >= t0 + 2,
+          f"the report counts vocabulary answers ({out['text'][:80]!r})")
+
+
+def mind_rc():
+    import mind as M
+    return M.RECORD_CHARS
 
 
 # ----------------------------------------------------------------------------- the prompt, the thread, deletion
@@ -751,8 +1320,7 @@ def prompt_and_threads(tmp, A, day):
     from profiles import Profiles
     import tutor_base
     import server
-    os.environ["DEUTSCH_PROGRESS"] = str(tmp / "pt")
-    profiles = Profiles(ROOT, Hub(), tutor_module=tutor_base)
+    profiles = Profiles(ROOT, Hub(), tutor_module=tutor_base)  # (tmp/pt: run())
     created = profiles.create("Zweite")
     pid = created["id"]
     coach = profiles.for_thread(f"ag:{pid}")
@@ -773,8 +1341,11 @@ def prompt_and_threads(tmp, A, day):
                  "recent_chat", "Stay inside what they've been taught", "How the course measures them", "exam_mode", "testout", "Card catalog"):
         check(must in p1, f"AG_PROMPT teaches {must}")
     check("```" not in p1 and "fenced block" not in p1, "the teacher's prompt has no block syntax left (its tools instead)")
+    check("[From the app, not the" not in p1, "…nor the fix loop's \"[From the app, not the learner]\" messages (a tool's refusal is its result)")
     check("Closing the panel sends you nothing" in p1 and "left something unfinished" not in p1,
           "the teacher's prompt: closing a page or a card isn't reported")
+    check("The learner sees only what they can open" in p1 and "read only by you" in p1 and "which the learner also sees" not in p1,
+          "the teacher's prompt: only a card or a page shows in the chat, every other result is the teacher's to put in words")
     check("STEERING THE SESSION" not in p1 and "- wrap:" not in p1, "the catalog has no plan, choice or wrap cards")
     day.go(1)
     p3 = coach.system_prompt()
@@ -810,8 +1381,7 @@ def hooks(tmp, A, fake):
     import assistant as AS
     from profiles import Profiles
     import tutor_base
-    os.environ["DEUTSCH_PROGRESS"] = str(tmp / "hk")
-    hub = Hub()
+    hub = Hub()  # (DEUTSCH_PROGRESS is tmp/hk: run())
     profiles = Profiles(ROOT, hub, tutor_module=tutor_base)
     de = profiles.api(None)
     pid = de.profile["id"]
@@ -827,26 +1397,53 @@ def hooks(tmp, A, fake):
         check("<app-context>" in sent and "course:" in sent and sent.rstrip().endswith("Hallo!"), "a message to the Coach carries the server's sections")
         rows = de.agentic.chat_turns()
         check(rows and rows[-1]["role"] == "user" and rows[-1]["text"] == "Hallo!" and de.agentic.data()["seen"].get("ts"), "on_turn: the user's message is logged, seen moves")
+        # A reply with Tandem's tools in it (and a Read): the events, and what is logged.
+        k = len(hub.events)
+        a._handle({"type": "stream_event", "event": {"type": "content_block_start", "content_block": {"type": "tool_use", "id": "t1", "name": "mcp__tandem__write_notes"}}})
         a._handle({"type": "assistant", "message": {"id": "m1", "content": [{"type": "text", "text": "Hallo! Fangen wir an."}]}})
-        a._handle({"type": "assistant", "message": {"id": "m2", "content": [{"type": "tool_use", "id": "x", "name": "Read", "input": {}}]}})
-        a._handle({"type": "assistant", "message": {"id": "m3", "content": [{"type": "text", "text": "```show\n{\"href\": \"#/de\"}\n```"}]}})
+        a._handle({"type": "assistant", "message": {"id": "m2", "content": [
+            {"type": "tool_use", "id": "t1", "name": "mcp__tandem__write_notes", "input": {"text": "SCRATCH-SECRET"}},
+            {"type": "tool_use", "id": "t2", "name": "Read", "input": {"file_path": "x"}}]}})
+        a._handle({"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "t1", "content": "Notes saved"},
+                                                           {"type": "tool_result", "tool_use_id": "t2", "content": [{"type": "text", "text": "FILE-CONTENTS"}]}]}})
+        a._handle({"type": "assistant", "message": {"id": "m3", "content": [{"type": "tool_use", "id": "t3", "name": "mcp__tandem__open_page", "input": {"href": "#/de"}}]}})
+        a._handle({"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "t3", "content": [{"type": "text", "text": "Opened: Today"}]}]}})
+        a._handle({"type": "assistant", "message": {"id": "m4", "content": [{"type": "tool_use", "id": "t4", "name": "mcp__tandem__give_card", "input": {}}]}})
+        a._handle({"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "t4", "is_error": True,
+                                                            "content": "<tool_use_error>InputValidationError: mcp__tandem__give_card</tool_use_error>"}]}})
+        a._handle({"type": "assistant", "message": {"id": "m5", "content": [{"type": "text", "text": "Los geht's."}]}})
         a._handle({"type": "result", "result": "only the last part", "is_error": False})
+        ev = hub.events[k:]
+        check(("assistant.tool_start", {"id": "t1", "name": "mcp__tandem__write_notes", "thread": thread}) in ev,
+              "assistant.tool_start: a tool's line from the moment its call starts")
+        res = {d["id"]: d for e, d in ev if e == "assistant.tool_result"}
+        check(res["t1"].get("text") == "Notes saved" and "text" not in res["t2"] and res["t3"]["text"] == "Opened: Today",
+              "assistant.tool_result: a Tandem tool's line, never a Read's result")
+        check(res["t4"]["isError"] and res["t4"]["text"] == "", "…the CLI's own refusal: no text (its markup isn't the app's line)")
         rows = de.agentic.chat_turns()
-        check(rows[-1]["role"] == "assistant" and rows[-1]["text"] == "Hallo! Fangen wir an.\n\n```show\n{\"href\": \"#/de\"}\n```", "on_turn: the reply's whole text when it ends")
+        check(rows[-1]["role"] == "assistant" and rows[-1]["text"] == "Hallo! Fangen wir an.\n\n[write_notes: Notes saved]\n\n[open_page: Opened: Today]"
+              "\n\n[give_card refused]\n\nLos geht's.", f"on_turn: the reply's whole text, a line per Tandem tool call in its place ({rows[-1]['text']!r})")
+        check("FILE-CONTENTS" not in json.dumps(rows) and "SCRATCH-SECRET" not in json.dumps(rows), "…no file read, no tool's input")
+        page = de.agentic.chat_page()["turns"]
+        check(page[-1]["text"] == "Hallo! Fangen wir an.\n\nLos geht's.", "ag/chat (Earlier messages): the words, without the tool lines")
         n = len(rows)
         a.busy = False
         a.session_id = "0b5c7a1e-1111-2222-3333-444455556666"
         a.compact(thread=thread)
         a._handle({"type": "system", "subtype": "compact_boundary", "compact_metadata": {"pre_tokens": 10, "post_tokens": 2}})
         a._handle({"type": "result", "result": "Summary of it all", "is_error": False})
-        time.sleep(0.3)
+        queued = lambda: any(j.get("ref") == f"chat:{thread}@{a.session_id}" for j in de.mind.jobs())
+        until = time.monotonic() + 5  # (on_compacted runs on a thread of its own)
+        while not queued() and time.monotonic() < until:
+            time.sleep(0.02)
         check(len(de.agentic.chat_turns()) == n, "a compaction's summary isn't logged as a reply")
-        check(any(j.get("ref") == f"chat:{thread}@{a.session_id}" for j in de.mind.jobs()), "on_compacted: the Learner Mind's chat ingest is queued")
+        check(queued(), "on_compacted: the Learner Mind's chat ingest is queued")
         a.busy = False
         a.session_id = None
         a.send("Weiter", {"context": {}, "label": "Teacher"}, thread=thread)
         sent = json.loads(a.proc.stdin.getvalue().splitlines()[-1])["message"]["content"]
-        check("recent_chat" in sent.replace(" ", "_") and "Fangen wir an" in sent, "WANTS_SESSION: a lost session gets recent_chat")
+        check("recent_chat" in sent.replace(" ", "_") and "Fangen wir an" in sent and "[open_page: Opened: Today]" in sent,
+              "WANTS_SESSION: a lost session gets recent_chat, with what the teacher did")
         a.busy = False
         a._enter("de")
         a.proc = FakeProc()
@@ -860,6 +1457,139 @@ def hooks(tmp, A, fake):
             a.idle.cancel()
         a.proc = None
         a.busy = False
+
+
+class Spawn:
+    """subprocess.Popen for the assistant, recording each command: a process that reads nothing and says nothing until
+    closed, whose group is a sleeper of the check's own (what _kill signals)."""
+
+    def __init__(self):
+        import subprocess
+        self.popen, self.cmds, self.procs = subprocess.Popen, [], []  # (the real one: the check puts this in its place)
+
+    def __call__(self, cmd, **kw):
+        self.cmds.append(cmd)
+        p = type("Proc", (), {})()
+        p.sleeper = self.popen(["sleep", "60"], start_new_session=True)
+        p.pid, p.stdin, p.stderr = p.sleeper.pid, io.StringIO(), io.StringIO("")
+        r, p.w = os.pipe()
+        p.stdout = os.fdopen(r)
+        p.poll = lambda: None
+        p.wait = lambda timeout=None: 0
+        self.procs.append(p)
+        return p
+
+    def close(self):
+        for p in self.procs:
+            if p.sleeper.poll() is None:
+                p.sleeper.kill()
+            p.sleeper.wait()
+            try:
+                os.close(p.w)
+            except OSError:
+                pass
+
+
+def assistant_more(tmp, A):
+    """The assistant with Tandem: a reset elsewhere forgets the session everywhere, a teacher without its tools, the
+    CLI's own tool errors, a refusal's line, and a reply's hooks running while it's still the turn's."""
+    import assistant as AS
+    from profiles import Profiles
+    import tutor_base
+    hub = Hub()
+    profiles = Profiles(ROOT, hub, tutor_module=tutor_base)  # (DEUTSCH_PROGRESS is tmp/as: run())
+    de = profiles.api(None)
+    ag = de.agentic
+    de.post("ag/enter", {})
+    thread = ag.thread()
+    old, other = "0b5c7a1e-1111-2222-3333-444455556666", "1c5c7a1e-1111-2222-3333-444455556666"
+    spawn = Spawn()
+    real = AS.subprocess.Popen
+    AS.subprocess.Popen = spawn
+    mk = lambda name: AS.Assistant(hub, None, str(tmp / f"as-{name}.json"), profiles={"de": profiles, "pg": profiles, "ag": profiles})
+    a, b = mk("a"), mk("b")
+    page = {"context": {}, "label": "Tandem"}
+    resumed = lambda: "--resume" in spawn.cmds[-1] and spawn.cmds[-1][spawn.cmds[-1].index("--resume") + 1]
+    try:
+        for x in (a, b):
+            x.claude = "claude"
+        # Before a reset: a window's session is resumed (by this server and the other).
+        a.send("Hallo", page, thread=thread)
+        a.session_id, a.busy = old, False
+        a._store()
+        b.send("Hallo", page, thread=thread, session=old, epoch=ag.epoch())
+        b.busy = False
+        check(resumed() == old, "(the other server takes up the window's session)")
+        # A reset (another window, the other server): neither resumes the old conversation, whatever a window holds.
+        ag.reset(False, tmp / "as-trash")
+        a.send("Neu", page, thread=thread, session=old, epoch=None)
+        a.busy = False
+        check(not resumed() and a.session_id is None and a.threads[thread]["epoch"] == ag.epoch(),
+              "after a reset: a new conversation, not the old session (the thread keeps the reset's epoch)")
+        b.send("Neu", page, thread=thread, session=old, epoch=None)
+        b.busy = False
+        check(not resumed() and b.session_id is None, "…on the other server too, which held the old session")
+        a.send("Hi tutor", page, thread="de", session=other)
+        a.busy = False
+        check(resumed() == other, "the tutor's thread still takes up a window's session")
+
+        # A teacher whose tools didn't load says so, and starts again on the next message.
+        a._enter(thread)
+        a.prompt = "x"
+        k = len(hub.events)
+        a._handle({"type": "system", "subtype": "init", "session_id": other, "tools": ["Read"]})
+        check(any(e == "assistant.error" for e, _ in hub.events[k:]) and a.prompt is None, "Tandem's process without its tools: an error, and a new process next time")
+        a.prompt, k = "x", len(hub.events)
+        a._handle({"type": "system", "subtype": "init", "session_id": other, "tools": ["Read", "mcp__tandem__open_page"]})
+        check(not any(e == "assistant.error" for e, _ in hub.events[k:]) and a.prompt == "x", "…with them: nothing said")
+        a._enter("de")
+        a.prompt, k = "x", len(hub.events)
+        a._handle({"type": "system", "subtype": "init", "session_id": other, "tools": ["Read"]})
+        check(not any(e == "assistant.error" for e, _ in hub.events[k:]) and a.prompt == "x", "…the tutor has none to load")
+
+        # A reply's tool lines: the CLI's own error (either markup) is no line of the app's; the app's refusal is.
+        a._enter(thread)
+        a.proc = None
+        a.send("Weiter", page, thread=thread)  # (its process started for it)
+        k = len(hub.events)
+        a._handle({"type": "assistant", "message": {"id": "q1", "content": [{"type": "tool_use", "id": "o1", "name": "mcp__tandem__open_page", "input": {}}]}})
+        a._handle({"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "o1", "is_error": True,
+                                                           "content": "<\\tool_use_error>Error: No such tool available<\\/tool_use_error>"}]}})
+        a._handle({"type": "assistant", "message": {"id": "q2", "content": [{"type": "tool_use", "id": "g1", "name": "mcp__tandem__give_card", "input": {}}]}})
+        a._handle({"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "g1", "is_error": True,
+                                                           "content": [{"type": "text", "text": "card 2 (lesson) is still open: wait"}]}]}})
+        res = {d["id"]: d for e, d in hub.events[k:] if e == "assistant.tool_result"}
+        check(res["o1"]["isError"] and res["o1"]["text"] == "", "the CLI's error markup (<\\tool_use_error>) isn't shown as the tool's line")
+
+        # The reply's hooks run while the turn is still busy: a send meanwhile is refused; done is the turn's own.
+        coach, tried = a.learn, []
+
+        def on_turn(*x, _real=coach.on_turn):
+            try:
+                a.send("Hi", page, thread="de")
+                tried.append("sent")
+            except RuntimeError as e:
+                tried.append(str(e))
+            return _real(*x)
+        coach.on_turn = on_turn
+        try:
+            a._handle({"type": "assistant", "message": {"id": "q3", "content": [{"type": "text", "text": "Gut."}]}})
+            a._handle({"type": "result", "result": "Gut.", "is_error": False})
+        finally:
+            del coach.on_turn
+        done = [d for e, d in hub.events[k:] if e == "assistant.done"]
+        check(tried and "still answering" in tried[0] and done and done[-1]["thread"] == thread and not a.busy,
+              f"a send while a reply's hooks run is refused; its done is the teacher's ({tried})")
+        last = ag.chat_turns()[-1]["text"]
+        check(last.endswith("Gut.") and "[give_card refused: card 2 (lesson) is still open: wait]" in last and "[open_page refused]" in last,
+              f"the reply logged with its tool lines: the app's refusal with why, the CLI's without ({last!r})")
+    finally:
+        AS.subprocess.Popen = real
+        for x in (a, b):
+            if x.idle:
+                x.idle.cancel()
+            x.proc, x.busy = None, False
+        spawn.close()
 
 
 # ----------------------------------------------------------------------------- the activity event, the setting
@@ -889,7 +1619,7 @@ def settings_and_events(tmp, A):
     t = de2.agentic._timer
     check(t is not None and t.daemon and t.is_alive(), "a daemon timer waits for the next midnight")
     de2.shutdown(stt=False)
-    time.sleep(0.05)
+    t.join(1)
     check(not t.is_alive(), "…and stops with the profile")
 
 
@@ -970,7 +1700,7 @@ def planner(tmp, A, day, fake, real_spawn):
     de.get("ag/state", {})
     left = {t["id"]: t for t in ag.data()["tasks"]}
     check([t["text"] for t in open_tasks(de)] == ["A", "B", "C", "D", "E"], "five new ones fill the day")
-    check(all(left[i]["status"] == "dropped" and "no room" in left[i]["by"] for i in now), "…the ones it didn't mention are dropped when there's no room")
+    check(all(left[i]["status"] == "dropped" and "no room" in (left[i].get("closed_by") or "") for i in now), "…the ones it didn't mention are dropped when there's no room")
 
     # A bad answer: every part checked.
     day.go(1)
@@ -1081,7 +1811,7 @@ def planner(tmp, A, day, fake, real_spawn):
         check(status == 200 and st["planned"] is None and st["planning"] is False and f["n"] == 1 and "overloaded" in f["error"],
               "a failed plan: ag/state answers, the failure is kept")
         sec = ag.sections()
-        check("course" in sec and sec.get("scratchpad") == "Still here." and "tasks" not in sec and "app_note" not in sec,
+        check("course" in sec and sec.get("scratchpad") == "Still here." and sec.get("tasks") == "none open today" and "app_note" not in sec,
               "…the teacher's context sections work without it")
         back = lambda s: ag._mutate(lambda d: d["plan_fail"].update(at=d["plan_fail"]["at"] - s))
         tries = []
@@ -1248,6 +1978,104 @@ def cards_rule(tmp, A, day, fake, real_spawn):
     day.d = d0
 
 
+def planner_more(tmp, A, day, fake, real_spawn):
+    """The planner and what it leaves: who made a task it drops, a deferred task the next day, closed reminders after a
+    month, its claim when the app quits, and opening Tandem after a week away."""
+    import threading
+    d0 = day.d
+    try:
+        # A teacher's task the planner drops stays the teacher's: closed_by says who closed it.
+        de = api(tmp / "pm1")
+        ag = de.agentic
+        fake.answer = plan()
+        de.post("ag/enter", {})
+        t1 = ag.tool("add_task", {"text": "A card on sein"})["text"].split("(")[-1].rstrip(")")
+        t2 = ag.tool("add_task", {"text": "A card on haben"})["text"].split("(")[-1].rstrip(")")
+        day.go(1)
+        fake.answer = plan("A", "B", "C", "D", "E", drop=[t1])
+        de.get("ag/state", {})
+        ts = {t["id"]: t for t in ag.data()["tasks"]}
+        check(ts[t1]["by"] == "teacher" and ts[t1].get("closed_by") == "planner" and ts[t1]["status"] == "dropped",
+              "a task of the teacher's the planner drops: still the teacher's, closed by the planner")
+        check(ts[t2]["by"] == "teacher" and ts[t2].get("closed_by") == "planner: no room in the day", "…dropped for want of room: the same")
+
+        # A task deferred on an earlier day: carried like an open one, or dropped when there's no room.
+        de = api(tmp / "pm2")
+        ag = de.agentic
+        day.d = d0
+        fake.answer = plan("Speak about the weekend", "Words of unit 1")
+        de.post("ag/enter", {})
+        a, b = [t["id"] for t in ag.data()["tasks"]]
+        ag.tool("update_task", {"id": a, "status": "deferred"})
+        day.go(1)
+        fake.answer = plan()
+        de.get("ag/state", {})
+        ts = {t["id"]: t for t in ag.data()["tasks"]}
+        check(ts[a]["status"] == "open" and "closed" not in ts[a] and a in [t["id"] for t in de.get("ag/state", {})[1]["tasks"]],
+              "a task deferred yesterday that the planner doesn't mention: open again in today's list")
+        ag.tool("update_task", {"id": b, "status": "deferred"})
+        check(next(t for t in ag.data()["tasks"] if t["id"] == b)["status"] == "deferred", "(deferred today by the teacher: it stays so today)")
+        day.go(1)
+        fake.answer = plan("A", "B", "C", "D", "E")
+        de.get("ag/state", {})
+        x = next(t for t in ag.data()["tasks"] if t["id"] == b)
+        check(x["status"] == "dropped" and x.get("closed_by") == "planner: no room in the day", "…the next day, with no room: dropped, saying why")
+
+        # Closed reminders are forgotten after a month (the Memories page lists the last 14 days).
+        de = api(tmp / "pm3")
+        ag = de.agentic
+        day.d = d0
+        de.post("ag/enter", {})
+        old, recent = (remind(de, text=t, in_days=2)["applied"][0]["id"] for t in ("Closed long ago", "Closed lately"))
+        ag._mutate(lambda d: (item_in(d, old).update(status="done", closed=time.time() - 40 * 86400),
+                              item_in(d, recent).update(status="done", closed=time.time() - 10 * 86400)))
+        day.go(1)
+        de.get("ag/state", {})
+        ids = [x["id"] for x in ag.data()["timeline"]]
+        check(ag.data()["planned"] == day.d.isoformat() and old not in ids and recent in ids, "a reminder closed 40 days ago is gone once the day's plan lands")
+        check(recent in [x["id"] for x in de.get("ag/memory", {})[1]["reminders"]["closed"]], "…one closed 10 days ago stays, on the Memories page")
+
+        # The app quits while its planner waits for Claude: its claim is given back (another server's is left alone).
+        day.d = d0
+        A.Agentic._spawn = real_spawn
+        fake.gate = threading.Event()
+        de = de2 = None
+        try:
+            de = api(tmp / "pm4")
+            de.post("ag/enter", {})
+            check(isinstance(de.agentic.data()["planning"], float), "(a planner waits for Claude)")
+            de.agentic.shutdown()
+            check(de.agentic.data()["planning"] is None and not api(tmp / "pm4").get("ag/state", {"peek": "1"})[1]["planning"],
+                  "the app quits mid-plan: its claim is given back (the next start isn't held for 10 minutes)")
+            de2 = api(tmp / "pm5")
+            de2.post("ag/enter", {})
+            other = time.time() + 1
+            de2.agentic._mutate(lambda d: d.update(planning=other))
+            de2.agentic.shutdown()
+            check(de2.agentic.data()["planning"] == other, "…a claim another server took over is left as it is")
+        finally:
+            fake.gate.set()
+            for x in (de, de2):
+                if x and x.agentic._plan_thread:
+                    x.agentic._plan_thread.join(10)
+            fake.gate = None
+
+        # Opening Tandem after 8 days away plans the day (and the page waits for it).
+        held = []
+        A.Agentic._spawn = lambda self, fn, *args: held.append(fn)
+        de = api(tmp / "pm6")
+        de.post("ag/enter", {})
+        de.agentic._mutate(lambda d: d.update(used=time.time() - 8 * 86400, seen={"ts": time.time() - 8 * 86400}, planned=None, planning=None))
+        held.clear()
+        st = de.post("ag/enter", {})[1]
+        check(st["plan_wait"] is True and len(held) == 1, "POST ag/enter after 8 days away: a planner starts, the first message waits for it")
+    finally:
+        A.Agentic._spawn = lambda self, fn, *args: fn(*args)
+        fake.gate = None
+        fake.answer = {"ops": []}
+        day.d = d0
+
+
 # ----------------------------------------------------------------------------- the teacher owns the day's plan
 
 def teacher_plan(tmp, A, day, fake):
@@ -1291,6 +2119,16 @@ def teacher_plan(tmp, A, day, fake):
     r = ag.apply_plan([{"op": "task", "id": t2, "status": "open"}, {"op": "task", "id": t2, "status": "open"},
                        {"op": "task", "id": p2, "status": "nope"}, {"op": "task", "id": p2}])
     check([x["said"] for x in r["applied"]] == ["Task reopened"] and len(r["refused"]) == 3, "reopen a task; refused: open already, a bad status, nothing to change")
+    # The Plan overview: what the teacher closed as done today, in the day's order; not what it dropped or deferred.
+    moved, day.d = day.d, dt.date.today()  # (done_today goes by the day a task was closed on the clock)
+    ra = ag.apply_plan([{"op": "task", "text": "Cross me off"}, {"op": "task", "text": "Put me away"}])["applied"]
+    ag.apply_plan([{"op": "task", "id": ra[0]["id"], "status": "done"}, {"op": "task", "id": ra[1]["id"], "status": "dropped"}])
+    st = de.get("ag/state", {})[1]
+    check([t["id"] for t in st["done_today"]] == [tf["id"], ra[0]["id"]] and st["done_today"][1]["text"] == "Cross me off",
+          f"ag/state done_today: the tasks done today, in order ({[t['id'] for t in st['done_today']]})")
+    check(not {ra[0]["id"], ra[1]["id"]} & {t["id"] for t in st["tasks"]} and ra[1]["id"] not in [t["id"] for t in st["done_today"]],
+          "…tasks stays the open ones; a dropped one is in neither")
+    day.d = moved
     # The cap on open tasks.
     n_open = len(open_())
     r = ag.apply_plan([{"op": "task", "text": f"Extra {i}"} for i in range(A.TASKS_OPEN_MAX - n_open + 1)])
@@ -1333,6 +2171,199 @@ def teacher_plan(tmp, A, day, fake):
     day.d = d0
 
 
+# ----------------------------------------------------------------------------- the teacher's cards at their edges
+
+def wait_for(cond, s=10):
+    until = time.monotonic() + s
+    while not cond() and time.monotonic() < until:
+        time.sleep(0.02)
+    return cond()
+
+
+def stub_pictures(pg, gate=None, fail=False):
+    """The photo search without the web: a photo file (or a failure), once `gate` is set. -> the searches ended."""
+    ended, real = [], pg._find_pictures
+
+    def picture(sid, want, stem, card=None):
+        if gate:
+            gate.wait(10)
+        if fail:
+            raise RuntimeError("no photo found")
+        f = pg.dir / "img" / sid / f"{stem}.jpg"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(b"jpg")
+        return {"file": f"{sid}/{f.name}", "credit": "c", "license": "l", "source": "s", "description": "d"}
+
+    def find(sid, n):
+        try:
+            real(sid, n)
+        finally:
+            ended.append((sid, n))
+    pg.picture, pg._find_pictures = picture, find
+    return ended
+
+
+PIC = {"type": "picture", "title": "Am Bahnhof", "level": "A1", "intro": "Describe it.", "tasks": ["What do you see?"],
+       "image": {"query": "station", "want": "a station"}}
+LESSON = {"type": "lesson", "title": "sein", "level": "A1", "body": "ich bin, du bist"}
+EX = {"type": "exercises", "title": "den, einen", "level": "A1", "intro": "Fill the gaps.", "items": [
+    {"type": "gap", "prompt": "Ich trinke ___ Kaffee.", "answers": ["einen"]}, {"type": "gap", "prompt": "Siehst du ___ Tisch?", "answers": ["den"]},
+    {"type": "gap", "prompt": "Wir haben ___ Garten.", "answers": ["keinen"]}]}
+
+
+def cards_more(tmp, A, day):
+    """The teacher's cards: a stored card's photo names, a photo search the other server runs, saved drills of a card
+    that changed, the refusals' words, a repeat replaced, a failed search's number."""
+    import subprocess
+    import threading
+    import playground as P
+    card = lambda: json.loads(json.dumps(EX))
+    today = "ag-" + day.d.strftime("%Y%m%d")
+
+    def profile(name):
+        de = api(tmp / name)
+        de.post("settings", {"auto_cards": False})
+        de.post("ag/enter", {})
+        return de, de.agentic, de.playground
+
+    # A stored card's photo is copied only from this learner's card pictures, never from any other file.
+    for name, bad in (("cm1", "../../state.json"), ("cm2", None)):
+        de, ag, pg = profile(name)
+        bad = bad or str(de.prog / "state.json")
+        de.save(de.state())
+        (pg.dir / "img").mkdir(parents=True, exist_ok=True)  # (as it is once any card had a photo: "img/../.." then resolves)
+        old = "ag-20200101"
+        pg._save({"id": old, "title": "x", "focus": "", "minutes": 0, "created": time.time(), "status": "open", "container": True,
+                  "cards": [{"n": 1, "created": time.time(), "spec": {**PIC, "image": {**PIC["image"], "file": bad, "credit": "c"}}, "state": "done"}],
+                  "memo": None})
+        gate = threading.Event()
+        ended = stub_pictures(pg, gate)
+        try:
+            out = ag.again(f"{old}#1")
+            img = pg.dir / "img" / today
+            check(out["card"]["state"] == "preparing" and "file" not in out["card"]["spec"]["image"] and not (img.exists() and any(img.iterdir())),
+                  f"repeat_card of a card naming {'a path out of its folder' if name == 'cm1' else 'an absolute path'}: nothing copied, its photo found again")
+        finally:
+            gate.set()
+            wait_for(lambda: ended)
+    de, ag, pg = profile("cm2b")
+    ended = stub_pictures(pg)
+    out = ag.add_card({**PIC, "image": {**PIC["image"], "file": f"{today}/1-0.jpg", "credit": "c"}})
+    wait_for(lambda: ended)
+    check(not ({"file", "credit"} & set(out["card"]["spec"]["image"])), "a card the teacher writes never names a photo of its own (file, credit)")
+
+    # The other server's photo search: its card stays while that server lives.
+    prog = tmp / "cm3"
+    a, b = api(prog), api(prog)
+    a.post("settings", {"auto_cards": False})
+    a.post("ag/enter", {})
+    gate = threading.Event()
+    ended = stub_pictures(a.playground, gate)
+    live = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+    try:
+        sid = a.agentic.add_card(dict(PIC))["sid"]
+        s = a.playground.session(sid)
+        s["cards"][0]["finding"]["pid"] = live.pid  # (stamped by another process that runs the search)
+        a.playground._save(s)
+        check(b.get(f"pg/session/{sid}", {})[1]["cards"], "a picture card the other server is finding a photo for: this server keeps it")
+        live.kill()
+        live.wait()
+        check(not b.get(f"pg/session/{sid}", {})[1]["cards"], "…once that server is gone, its card goes")
+    finally:
+        if live.poll() is None:
+            live.kill()
+            live.wait()
+        gate.set()
+        wait_for(lambda: ended)
+    # A search that fails after its card was replaced by another with its number: the other card stays.
+    de = api(tmp / "cm4")
+    pg = de.playground
+    sid = pg.new({})["id"]
+    pg.add_card(sid, dict(LESSON))
+    pg.submit(sid, 1, {"summary": "read"})
+    gate = threading.Event()
+    ended = stub_pictures(pg, gate, fail=True)
+    hub = de.hub
+    k = len(hub.events)
+    pg.add_card(sid, dict(PIC))
+    s = pg.session(sid)
+    s["cards"][1] = {"n": 2, "created": time.time() + 5, "spec": dict(LESSON), "state": "open", "skill": "lesen"}
+    pg._save(s)
+    gate.set()
+    wait_for(lambda: ended)
+    cards = pg.session(sid)["cards"]
+    check(len(cards) == 2 and cards[1]["spec"]["type"] == "lesson" and not any(d.get("state") == "failed" for e, d in hub.events[k:]),
+          "a failed search whose card was replaced meanwhile: the new card stays, no \"failed\"")
+
+    # Saving and removing a drill isn't work on the session; a changed card is another card.
+    de, ag, pg = profile("cm5")
+    sid = ag.add_card(card())["sid"]
+    p = pg._path(sid)
+    os.utime(p, (1_000_000, 1_000_000))
+    upd = pg.session(sid).get("updated")
+    r1 = de.post("pg/drills/save", {"sid": sid, "n": 1})[1]
+    check(p.stat().st_mtime == 1_000_000 and pg.session(sid).get("updated") == upd and pg.session(sid)["cards"][0].get("drill") == r1["drill"]["id"],
+          "saving a card as a drill: the card marked, the session not made newer")
+    de.post("pg/drills/delete", {"id": r1["drill"]["id"]})
+    check(p.stat().st_mtime == 1_000_000 and pg.session(sid).get("updated") == upd and "drill" not in pg.session(sid)["cards"][0],
+          "…removing it: the same")
+    r1 = de.post("pg/drills/save", {"sid": sid, "n": 1})[1]
+    ag.tool("replace_card", {"card": {**card(), "title": "den, einen, keinen"}})
+    check("drill" not in pg.session(sid)["cards"][0], "a replaced card isn't marked saved (the drill was the card before)")
+    r2 = de.post("pg/drills/save", {"sid": sid, "n": 1})[1]
+    r3 = de.post("pg/drills/save", {"sid": sid, "n": 1})[1]
+    check(not r2.get("existing") and r2["drill"]["id"] != r1["drill"]["id"] and r2["drill"]["from"].get("rev") == 1,
+          "…saving it: a new drill, of this version")
+    check(r3.get("existing") and r3["drill"]["id"] == r2["drill"]["id"], "…saving the same version again: the one saved")
+
+    # The refusals' words: the tools the teacher has.
+    r = ag.tool("give_card", {"card": card()})
+    check(r["isError"] and "replace_card" in r["text"] and '"replace": true' not in r["text"], f"give_card while a card is open: names replace_card ({r['text'][-50:]})")
+    psid = pg.new({})["id"]
+    pg.add_card(psid, dict(LESSON))
+    e = raises(lambda: pg.add_card(psid, dict(LESSON)), P.CardError, "still open")
+    check(e and '"replace": true' in str(e), "…the Playground's teacher keeps its own wording")
+    r = ag.tool("repeat_card", {"ref": f"{sid}#1"})
+    check(r["isError"] and "replace_card" in r["text"], "repeat_card while today's card is open: refused, naming replace_card")
+    check(bool(raises(lambda: de.post("ag/again", {"ref": f"{sid}#1"}), P.CardError, "Finish card 1 first")),
+          "the page's Do it again while today's card is open: refused in the learner's words (a 400)")
+    idx = ag.index_path.read_text()
+    check("open_card" in idx and "repeat_card" in idx and "show block" not in idx and "card block" not in idx, "cards.md names the tools, not blocks")
+    r = ag.tool("repeat_card", {"ref": "x"})
+    check(r["isError"] and r["text"].startswith("ref is"), f"repeat_card with a bad ref: says what a ref is ({r['text'][:40]})")
+    pg.submit(sid, 1, {"score": 1, "summary": "3/3"})
+    n0 = len(pg.session(sid)["cards"])
+    r = ag.tool("replace_card", {"card": card()})
+    check(r["isError"] and "no card is open to replace" in r["text"] and len(pg.session(sid)["cards"]) == n0,
+          "replace_card with no card open: refused, no card added")
+    pg.submit(psid, 1, {"summary": "read"})
+    check(pg.add_card(psid, {**LESSON, "replace": True})["card"]["n"] == 2, "…in the Playground, a replace with none open is a new card (as before)")
+
+    # A repeat replaced is a new card: no longer a repeat (its evidence counts, the index says nothing of a copy).
+    r = ag.tool("repeat_card", {"ref": f"{sid}#1"})
+    n = len(pg.session(sid)["cards"])
+    ag.tool("replace_card", {"card": {**card(), "title": "Neue Lücken"}})
+    c = pg.session(sid)["cards"][-1]
+    check(not r["isError"] and c["n"] == n and "again" not in c, "a repeat replaced: the new card isn't a repeat")
+    ev0 = len(de.state()["evidence"])
+    pg.submit(sid, n, {"score": 1, "summary": "3/3"})
+    line = next(ln for ln in ag.index_path.read_text().splitlines() if ln.startswith(f"{sid}#{n} "))
+    check(len(de.state()["evidence"]) == ev0 + 1 and "again of" not in line, "…its result is evidence, and cards.md doesn't call it a copy")
+
+    # A failed photo search: the card leaves the index, and its number isn't given again.
+    ended = stub_pictures(pg, fail=True)
+    nf = ag.add_card(dict(PIC))["card"]["n"]
+    wait_for(lambda: ended)
+    check(f"{sid}#{nf} " not in ag.index_path.read_text(), "a container card whose photo wasn't found: gone from cards.md")
+    nxt = ag.add_card(card())["card"]["n"]
+    check(nxt == nf + 1, f"…and its number isn't given to the next card (a ref is the card's for good: {nf}, {nxt})")
+    psid = pg.new({})["id"]
+    ended = stub_pictures(pg, fail=True)
+    pg.add_card(psid, dict(PIC))
+    wait_for(lambda: ended)
+    check(pg.add_card(psid, dict(LESSON))["card"]["n"] == 1, "…a Playground session's next card takes the next place, as before")
+
+
 # ----------------------------------------------------------------------------- the teacher's tools
 
 def tools(tmp, A, day, fake):
@@ -1366,17 +2397,17 @@ def tools(tmp, A, day, fake):
         {"type": "gap", "prompt": "Wir haben ___ Garten.", "answers": ["keinen"]}]}
     r = call("give_card", card=ex)
     sid = "ag-" + day.d.strftime("%Y%m%d")
-    check(not r["isError"] and r["text"] == "Card 1 on the canvas: den, einen", f"give_card: placed ({r['text']})")
+    check(not r["isError"] and r["text"] == f"Card 1 ({sid}#1) on the canvas: den, einen", f"give_card: placed ({r['text']})")
     check(opened()[-1]["href"] == f"#/de/tandem/cards/{day.d.isoformat()}/1", "…and opened on today's canvas")
     r = call("give_card", card=ex)
     check(r["isError"] and "still open" in r["text"], "give_card while a card is open: refused, with why")
     r = call("give_card", card={"type": "nope", "title": "x", "level": "A1", "intro": "x"})
     check(r["isError"] and "unknown type" in r["text"], "give_card: check_card's message is the refusal")
     r = call("replace_card", card={**ex, "title": "den, einen, keinen"})
-    check(not r["isError"] and r["text"].startswith("Card 1 changed") and de.playground.session(sid)["cards"][0]["rev"] == 1, "replace_card: the open one changed")
+    check(not r["isError"] and r["text"].startswith(f"Card 1 ({sid}#1) changed") and de.playground.session(sid)["cards"][0]["rev"] == 1, "replace_card: the open one changed")
     de.playground.submit(sid, 1, {"score": 1, "summary": "3/3"})
     r = call("repeat_card", ref=f"{sid}#1")
-    check(not r["isError"] and r["text"].startswith("Card 2 on the canvas again") and f"{sid}#1" in r["text"], f"repeat_card ({r['text']})")
+    check(not r["isError"] and r["text"].startswith(f"Card 2 ({sid}#2) on the canvas again") and f"{sid}#1" in r["text"], f"repeat_card ({r['text']})")
     check(call("repeat_card", ref="nope")["isError"] and call("open_card", ref=f"{sid}#9")["isError"], "repeat_card and open_card refuse a bad or unknown ref")
     r = call("open_card", ref=f"{sid}#1")
     check(not r["isError"] and opened()[-1]["href"] == f"#/de/tandem/cards/{day.d.isoformat()}/1", "open_card: that day's canvas, that card")
@@ -1404,9 +2435,14 @@ def tools(tmp, A, day, fake):
     check(r["text"].startswith("Task added") and call("update_task", id=tid, status="done")["text"].startswith("Task done"), "add_task, update_task")
     check(call("write_notes", text="Working on articles.")["text"].startswith("Notes saved") and ag.data()["scratch"] == "Working on articles.", "write_notes: the scratchpad")
     # Remember: the Learner Mind, as a mind block did.
-    n0 = len(de.mind.inbox()) if hasattr(de.mind, "inbox") else None
+    inbox = de.mind.dir / "inbox.jsonl"
+    rows = lambda: [json.loads(x) for x in inbox.read_text(encoding="utf-8").splitlines()] if inbox.exists() else []
+    n0 = len(rows())
     r = call("remember", type="works", text="Short cards with five gaps keep them going.")
     check(not r["isError"] and r["text"].startswith("Noted"), f"remember: noted for the maintainer ({r['text'][:50]})")
+    got = rows()
+    check(len(got) == n0 + 1 and "Short cards with five gaps" in json.dumps(got[-1]) and "chat:ag:t" in json.dumps(got[-1]),
+          "…it reached the Learner Mind's inbox, credited to this conversation")
     check(call("remember", type="life", text="Has a dog.")["isError"], "remember refuses personal facts")
     check(call("remember", type="works", text="")["isError"], "…and an empty note")
     check(call("fly")["isError"] and call("open_page", href=1)["isError"], "an unknown tool or a bad input: an error result, never an exception")
@@ -1420,6 +2456,7 @@ def tools(tmp, A, day, fake):
         mode = stat.S_IMODE(os.stat(cfg).st_mode)
         c = json.loads(Path(cfg).read_text())["mcpServers"]["tandem"]
         check(mode == 0o600 and c["env"]["TANDEM_PROFILE"] == "t" and c["args"][0].endswith("tandem_tools.py"), f"the --mcp-config file: private ({oct(mode)}), the profile, the shim")
+        check(c["env"]["TANDEM_EPOCH"] == (ag.epoch() or ""), "…and the conversation's reset id as the process starts")
         rules = coach.tutor.read_rules()
         check(all(f"mcp__tandem__{n}" in rules for n in A.TOOL_NAMES), "the teacher's tools are allowed by name")
         check(not any(r.startswith("mcp__") for r in de.tutor.read_rules() + de.playground.teacher("x").tutor.read_rules())
@@ -1461,6 +2498,9 @@ def tools(tmp, A, day, fake):
         check(st == 200 and out == {"text": "Notes saved", "isError": False} and app.deutsch.api(pid).agentic.data()["scratch"] == "From the endpoint.",
               "…a call applied for the profile it names")
         check(post({"name": "write_notes", "input": {}}, app.tandem_secret)[0] == 400, "…a call without its profile: refused")
+        st, out = post({"profile": pid, "name": "write_notes", "input": {"text": "From before a reset."}, "epoch": "0123abcd"}, app.tandem_secret)
+        check(st == 200 and out["isError"] and "reset" in out["text"] and app.deutsch.api(pid).agentic.data()["scratch"] == "From the endpoint.",
+              "…a call from a process started before the last reset: refused, nothing changed")
         env = {**os.environ, "TANDEM_URL": url, "TANDEM_PROFILE": pid, "TANDEM_SECRET": app.tandem_secret}
         shim = subprocess.Popen([sys.executable, str(HERE.parent / "app" / "tandem_tools.py")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=env)
         def rpc(msg):
@@ -1486,6 +2526,40 @@ def tools(tmp, A, day, fake):
             capture_output=True, text=True, env=env, timeout=10)
         out = json.loads(shim.stdout)
         check(out["result"]["isError"] is True and "Forbidden" in out["result"]["content"][0]["text"], "…with the wrong secret: refused (an error result)")
+        shim = subprocess.run([sys.executable, str(HERE.parent / "app" / "tandem_tools.py")], input=json.dumps(
+            {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}) + "\n", capture_output=True, text=True, env=env, timeout=10)
+        out = json.loads(shim.stdout)
+        check((out.get("error") or {}).get("code") == -32603 and "result" not in out and "tools/list failed" in shim.stderr,
+              "…tools/list refused: an error (-32603), never an empty list of tools")
+        # A proxy in the environment never sees the app's calls (the secret, the inputs): the shim talks to it directly.
+        import socket
+        proxy, got = socket.socket(), []
+        proxy.bind(("127.0.0.1", 0))
+        proxy.listen(5)
+
+        def accept():
+            while True:
+                try:
+                    c, _ = proxy.accept()
+                except OSError:
+                    return
+                got.append(c.recv(4096))
+                c.close()
+        threading.Thread(target=accept, daemon=True).start()
+        purl = f"http://127.0.0.1:{proxy.getsockname()[1]}"
+        penv = {**{k: v for k, v in env.items() if k.lower() != "no_proxy"}, "TANDEM_SECRET": app.tandem_secret,
+                "HTTP_PROXY": purl, "http_proxy": purl, "ALL_PROXY": purl}
+        try:
+            shim = subprocess.run([sys.executable, str(HERE.parent / "app" / "tandem_tools.py")], input="".join(json.dumps(m) + "\n" for m in (
+                {"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
+                {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "list_reminders", "arguments": {}}})),
+                capture_output=True, text=True, env=penv, timeout=20)
+        finally:
+            proxy.close()
+        outs = [json.loads(x) for x in shim.stdout.splitlines()]
+        check(len(outs) == 2 and len((outs[0].get("result") or {}).get("tools") or []) == len(A.TOOLS)
+              and ((outs[1].get("result") or {}).get("content") or [{}])[0].get("text") == "No reminders (open)." and not got,
+              f"…with HTTP_PROXY set: the app answers, the proxy gets nothing ({len(got)} connections)")
     finally:
         httpd.shutdown()
 
@@ -1549,8 +2623,8 @@ def memory_and_reset(tmp, A, day, fake, real_spawn):
     r = ag.reset(False, trash)
     d = ag.data()
     check(not ag.chat_path.exists() and ag.chat_turns() == [] and r["moved"] == ["agentic/chat.jsonl"], "reset, conversation: chat.jsonl moved away")
-    check(d["scratch"] == "Working on sein." and d["timeline"] and d["tasks"] and d["used"] and d["seen"] == {} and d.get("screen") is None,
-          "…the plan, notes and tasks stay; what it had seen and the last screen are forgotten")
+    check(d["scratch"] == "Working on sein." and d["timeline"] and d["tasks"] and d["used"] and set(d["seen"]) <= {"day", "prev_day"} and d.get("screen") is None,
+          "…the plan, notes and tasks stay; what it had seen (but the days) and the last screen are forgotten")
     check(de.playground.session(sid)["cards"] and (Path(r["trash"]) / "agentic" / "chat.jsonl").exists(), "…the cards stay; the chat is in the trash")
     check("recent_chat" not in ag.sections(session=False) and "since_last_time" not in ag.sections(), "…a new conversation gets no recent_chat, nothing stale")
     reads = [x[len("Read(/"):-1] for x in de.tutor.read_rules() + ag.coach().tutor.read_rules() if x.startswith("Read(")] + [str(de.prog) + "/**"]
@@ -1561,7 +2635,7 @@ def memory_and_reset(tmp, A, day, fake, real_spawn):
     r1 = de.post("pg/drills/save", {"sid": sid, "n": 1})[1]
     r2 = de.post("pg/drills/save", {"sid": sid, "n": 1})[1]
     drills = de.get("pg/drills", {})[1]["drills"]
-    check(r2.get("existing") and r2["drill"]["id"] == r1["drill"]["id"] and len([x for x in drills if x.get("from") == {"sid": sid, "n": 1}]) == 1,
+    check(r2.get("existing") and r2["drill"]["id"] == r1["drill"]["id"] and len([x for x in drills if (x.get("from") or {}).get("sid") == sid and x["from"].get("n") == 1]) == 1,
           "a Tandem card saved to Saved, once (saving it again doesn't duplicate)")
     check(pg.session(sid)["cards"][0].get("drill") == r1["drill"]["id"], "…the card itself says it's saved (its bookmark filled when reopened)")
     check(r1["drill"]["category"] == "grammar" and r1["drill"]["level"] == "A1" and r1["drill"]["attempts"] == [], "…filed by category and level; an open card has no first attempt")
@@ -1607,27 +2681,197 @@ def memory_and_reset(tmp, A, day, fake, real_spawn):
     day.go(-1)
 
     # Through the server: the conversation's assistant thread is dropped, the trash is the profiles' own.
-    import urllib.request
     import server as S
     from http.server import ThreadingHTTPServer
     (tmp / "ws-reset").mkdir(exist_ok=True)  # (main() makes the workspace)
     app = S.App(str(tmp / "ws-reset"))
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), S.make_handler(app))
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    import http.client
+
+    def ask(method, path, body=None, headers=None):  # (no redirect followed: the launch link's answer is checked as it is)
+        c = http.client.HTTPConnection("127.0.0.1", httpd.server_address[1], timeout=10)
+        c.request(method, path, body=None if body is None else json.dumps(body), headers={"Content-Type": "application/json", **(headers or {})})
+        r = c.getresponse()
+        out = (r.status, r.getheader("Set-Cookie") or "", r.getheader("Location"), r.read())
+        c.close()
+        return out
     try:
         pid = app.deutsch.listing()["default"]
         agx = app.deutsch.api(pid).agentic
         agx.append_turn("user", "hi")
         thread = agx.thread()
         app.assistant.threads[thread] = {"session_id": "00000000-0000-0000-0000-000000000000"}
-        req = urllib.request.Request(f"http://127.0.0.1:{httpd.server_address[1]}/api/de/ag/reset", data=json.dumps({"memory": False}).encode(),
-                                     headers={"Content-Type": "application/json", "X-Profile": pid}, method="POST")
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            out = json.loads(resp.read())
+        # Tandem's routes are the app's own windows': the key is in no page, only in the launch link's cookie.
+        key, own = app.api_token, {"X-Profile": pid}
+        st, _, _, page = ask("GET", "/")
+        check(st == 200 and key.encode() not in page, "GET /: the page doesn't show the key")
+        check(ask("GET", "/api/de/ag/chat", headers=own)[0] == 403 and ask("POST", "/api/de/ag/reset", {"memory": False}, own)[0] == 403
+              and ask("POST", "/api/assistant/send", {"thread": thread, "text": "x"}, own)[0] == 403,
+              "without it: Tandem's routes and its thread are refused")
+        st, cookie, where, _ = ask("GET", "/?launch=wrong")
+        check(st == 200 and not cookie, "a wrong launch key: the page, no cookie")
+        st, cookie, where, _ = ask("GET", f"/?launch={key}")
+        check(st == 303 and where == "/" and cookie.startswith(f"{app.cookie_name}={key};") and "HttpOnly" in cookie and "SameSite=Strict" in cookie,
+              "the launch link: an HttpOnly, SameSite=Strict cookie, and the address without the key")
+        own["Cookie"] = f"{app.cookie_name}={key}"
+        check(ask("GET", "/api/de/ag/chat", headers=own)[0] == 200, "…with it, Tandem's routes answer")
+        check(oct(os.stat(Path(app.workspace) / S.KEY_FILE).st_mode & 0o777) == "0o600" and S.page_key(app.workspace) == key,
+              "the key is private (0600) and kept: a server started again takes it, so an open window keeps working")
+        check(ask("GET", "/api/de/state", headers={"X-Profile": pid})[0] == 200, "the course's own routes answer without it, as before")
+        events, real_publish = [], app.hub.publish
+
+        def publish(event, data):  # (and whether the thread was dropped by then)
+            events.append((event, data, thread in app.assistant.threads))
+            real_publish(event, data)
+        app.hub.publish = publish
+        e0 = agx.epoch()
+        st, _, _, raw = ask("POST", "/api/de/ag/reset", {"memory": False}, own)
+        out = json.loads(raw)
         check(thread not in app.assistant.threads and not agx.chat_turns(), "POST ag/reset: the conversation's assistant thread is dropped, its log gone")
         check(Path(out["trash"]).parent == app.deutsch.base / "profiles" / ".trash", "…into the profiles' trash")
+        check(("assistant.reset", {"thread": thread, "model": None}, False) in events and agx.epoch() and agx.epoch() != e0,
+              "…every window is told (assistant.reset, once the thread is gone), and the store has a new epoch")
+        # A plan that can't be read: the conversation alone isn't reset (the thread and its log stay); with memory it is.
+        agx.append_turn("user", "hi")
+        app.assistant.threads[thread] = {"session_id": "00000000-0000-0000-0000-000000000000"}
+        agx.path.write_text("{not json", encoding="utf-8")
+        k = len(events)
+        st, _, _, _ = ask("POST", "/api/de/ag/reset", {"memory": False}, own)
+        check(st == 409 and agx.chat_path.exists() and thread in app.assistant.threads and not any(e == "assistant.reset" for e, _, _ in events[k:]),
+              "POST ag/reset with a plan that can't be read: 409, the conversation left as it was")
+        st, _, _, raw = ask("POST", "/api/de/ag/reset", {"memory": True}, own)
+        out = json.loads(raw)
+        check(st == 200 and (Path(out["trash"]) / "agentic" / "plan.json").read_text() == "{not json" and json.loads(agx.path.read_text()).get("epoch")
+              and thread not in app.assistant.threads, "…with memory: 200, the plan in the trash as it was, a new empty one")
     finally:
         httpd.shutdown()
+
+
+# ----------------------------------------------------------------------------- what outlives a reset
+
+class DeadProc(FakeProc):
+    """A process that has ended (nothing to signal: _kill leaves it)."""
+
+    def poll(self):
+        return 0
+
+
+def after_reset(tmp, A, day):
+    """What was running when Tandem was reset (by another window or the other server) never reaches the new
+    conversation: a reply in flight, a session a window still holds, an old card's photo search."""
+    import threading
+    import assistant as AS
+    from profiles import Profiles
+    import tutor_base
+    hub = Hub()
+    profiles = Profiles(ROOT, hub, tutor_module=tutor_base)
+    de = profiles.api(None)
+    ag = de.agentic
+    de.post("settings", {"auto_cards": False})
+    de.post("ag/enter", {})
+    trash = tmp / "sr-trash"
+    thread = ag.thread()
+    a = AS.Assistant(hub, None, str(tmp / "sr-threads.json"), profiles={"de": profiles, "pg": profiles, "ag": profiles})
+    a._enter(thread)
+    a.proc = FakeProc()
+    a.prompt = a.learn.system_prompt()
+    a.seen_init = True
+    old = "0b5c7a1e-1111-2222-3333-444455556666"
+    try:
+        # A reply in flight when the other server reset: neither it nor what it did is logged in the new conversation.
+        a.send("Hallo!", {"context": {}, "label": "Teacher"}, thread=thread)
+        ag.reset(False, trash)
+        a._handle({"type": "assistant", "message": {"id": "r1", "content": [{"type": "text", "text": "OLD-REPLY"}]}})
+        a.proc = DeadProc()
+        a._handle({"type": "result", "result": "OLD-REPLY", "is_error": False})
+        check(ag.chat_turns() == [], "a reply from a process started before a reset isn't logged in the new conversation")
+        # A session a window still holds from before the reset is never taken up; one from after it is.
+        a.proc, a.busy, a.session_id = None, False, None
+        check(a._reset_elsewhere() and a.epoch == ag.epoch(), "(the reset is seen)")
+        a._adopt(old, None, False)
+        check(a.session_id is None, "a window's session from before the reset (its epoch) isn't resumed")
+        a._adopt(old, ag.epoch(), False)
+        check(a.session_id == old, "…one started after it is")
+        # A store that can't be read isn't a reset: the session stays.
+        good = ag.path.read_bytes()
+        ag.path.write_text("{not json", encoding="utf-8")
+        check(not a._reset_elsewhere() and a.session_id == old, "an epoch that can't be read forgets nothing")
+        ag.path.write_bytes(good)
+        ag._cache = (None, None)
+        # Stop pressed once the reply's result is in (its hooks running): nothing to stop, no second done.
+        a.proc = FakeProc()
+        a.send("Noch eins", {"context": {}, "label": "Teacher"}, thread=thread)
+        coach, k = a.learn, len(hub.events)
+        coach.on_turn = lambda *x, _real=coach.on_turn: (a.stop(), _real(*x))
+        a.proc = DeadProc()
+        try:
+            a._handle({"type": "result", "result": "Ja.", "is_error": False})
+        finally:
+            del coach.on_turn
+        done = [d for e, d in hub.events[k:] if e == "assistant.done"]
+        check(len(done) == 1 and not done[0].get("stopped") and not a.busy, "Stop after a reply's result: its one done, not a stopped one")
+    finally:
+        if a.idle:
+            a.idle.cancel()
+        a.proc = None
+        a.busy = False
+
+    # A note kept current (a running count) comes back when newer notes pushed it out.
+    x = {"notes": [], "noted": []}
+    A.Agentic._note(x, "3 answers", "point:d", update=True)
+    for i in range(A.NOTES_MAX):
+        A.Agentic._note(x, f"note {i}", f"k{i}")
+    check(A.Agentic._note(x, "4 answers", "point:d", update=True) and x["notes"][-1]["text"] == "4 answers",
+          "a day's running count pushed out of the kept notes is added again")
+
+    # An old card's photo search that outlives a reset (with memory) touches nothing of the new card with its number.
+    pg = de.playground
+    gates, calls, ended = {}, [], []
+
+    def picture(sid, want, stem, card=None):
+        i = len(calls)
+        calls.append(stem)
+        gates.setdefault(i, threading.Event()).wait(10)
+        f = pg.dir / "img" / sid / f"{stem}.jpg"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("Old" if i == 0 else "New")
+        return {"file": f"{sid}/{f.name}", "credit": "c", "license": "l", "source": "s", "description": "d"}
+    real_find = pg._find_pictures
+
+    def find(sid, n):
+        try:
+            real_find(sid, n)
+        finally:
+            ended.append(n)
+
+    def wait(cond):
+        until = time.monotonic() + 10
+        while not cond() and time.monotonic() < until:
+            time.sleep(0.02)
+        return cond()
+    pg.picture, pg._find_pictures = picture, find
+    try:
+        pic = {"type": "picture", "title": "Am Bahnhof", "level": "A1", "intro": "Describe it.", "tasks": ["What do you see?"],
+               "image": {"query": "station", "want": "a station"}}
+        sid = ag.add_card(dict(pic))["sid"]
+        ag.reset(True, trash)
+        new = ag.add_card(dict(pic))["card"]
+        check(new["n"] == 1 and wait(lambda: len(calls) == 2), "(a new card 1 while the old card 1's search still runs)")
+        gates.setdefault(0, threading.Event()).set()
+        check(wait(lambda: len(ended) == 1), "(the old search ended)")
+        card = pg.session(sid)["cards"][0]
+        check(card["state"] == "preparing" and pg._search_alive(sid, card), "the old search's end leaves the new card's search running")
+        check(de.get(f"pg/session/{sid}", {})[1]["cards"], "…so the canvas doesn't drop the new card as dead")
+        gates.setdefault(1, threading.Event()).set()
+        check(wait(lambda: len(ended) == 2), "(the new search ended)")
+        card = pg.session(sid)["cards"][0]
+        check(card["state"] == "open" and (pg.dir / "img" / card["spec"]["image"]["file"]).read_text() == "New" and calls[0] != calls[1],
+              "…and its photo is its own: the old search wrote another file")
+    finally:
+        del pg.picture, pg._find_pictures
+        for g in gates.values():
+            g.set()
 
 
 # ----------------------------------------------------------------------------- the time: the `now` section
@@ -1648,7 +2892,8 @@ def time_aware(tmp, A, day):
         clock["t"] = at(2026, 12, 7, 11, 35)
         check(ag.sections()["now"] == "11:35 (morning); their last message was 3 h 20 min ago", f"…after a pause: how long ({ag.sections()['now']})")
         ag.append_turn("user", "noch da")
-        ag.append_turn("app", "x", "app")
+        clock["t"] = at(2026, 12, 7, 15, 0)
+        ag.coach().on_turn("ag:t", "user", "[App] x", "app")  # (as assistant.py logs a report: a user turn from the app, later)
         clock["t"] = at(2026, 12, 7, 23, 50)
         check(ag.sections()["now"].startswith("23:50 (night); their last message was 12 h 15 min ago"), "…late: night (an [App] report isn't theirs)")
         clock["t"] = at(2026, 12, 7, 21, 40)

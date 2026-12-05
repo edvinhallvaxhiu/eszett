@@ -9,6 +9,7 @@ Mac app passes it); it is the only app.
 
 import argparse
 import errno
+import hashlib
 import hmac
 import json
 import mimetypes
@@ -18,7 +19,9 @@ import re
 import secrets
 import signal
 import sys
+import tempfile
 import threading
+import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -47,6 +50,36 @@ CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 
        "media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' about:; object-src 'none'; "
        "base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
 SAFE_HEADERS = {"X-Frame-Options": "DENY", "Content-Security-Policy": CSP, "X-Content-Type-Options": "nosniff"}
+KEY_FILE = ".eszett-key"  # (in the workspace: the key a window of the app proves itself with, page_key)
+
+
+def page_key(workspace):
+    """The key of this workspace's app windows: random, made once and kept in the workspace (0600), so a server started
+    again (or the other one sharing the folder) takes the same, and a window left open keeps working. Never in a page:
+    a window gets it as an HttpOnly cookie from the launch link (Handler.launch), and the key itself is only in this
+    file, which no other user can read."""
+    path = os.path.join(workspace, KEY_FILE)
+    os.makedirs(workspace, exist_ok=True)
+    for _ in range(20):
+        try:
+            with open(path) as f:
+                key = f.read().strip()
+            if len(key) >= 32:
+                os.chmod(path, 0o600)
+                return key
+        except FileNotFoundError:
+            fd, tmp = tempfile.mkstemp(dir=workspace, prefix=".eszett-key-")  # (0600)
+            with os.fdopen(fd, "w") as f:
+                f.write(secrets.token_urlsafe(32))
+            try:
+                os.link(tmp, path)  # (made whole, or not at all: two servers starting at once take the same one)
+            except FileExistsError:
+                pass
+            finally:
+                os.unlink(tmp)
+            continue
+        time.sleep(0.05)  # (another server is writing it)
+    raise RuntimeError(f"{path} isn't a key: remove it, and start Eszett again.")
 
 
 class Hub:
@@ -98,6 +131,14 @@ class App:
         # Tandem's tools (language/app/tandem_tools.py) call back into this server with this secret: random per start,
         # never sent to a page or in an event; only the teacher's MCP server has it (its config file, agentic.mcp_config).
         self.tandem_secret = secrets.token_urlsafe(32)
+        # The key of the app's own windows (page_key): asked of the requests that act in Tandem's name (Handler.page_token),
+        # as a cookie only the launch link sets, so another local process (another user's too) can't drive them.
+        self.api_token = page_key(workspace)
+        self.cookie_name = "eszett-" + hashlib.sha256(self.api_token.encode()).hexdigest()[:10]  # (a cookie ignores the port)
+
+    def launch_url(self, url):
+        """The link that opens a window of the app with its key (the server's own browser tab, the Mac app's window)."""
+        return f"{url}/?launch={self.api_token}"
 
     def delete_profile(self, pid):
         """Remove a learner: their folder goes to the trash, and their German teacher's and Teacher mode's threads go."""
@@ -181,6 +222,32 @@ def make_handler(app):
             origin = self.headers.get("Origin")
             return origin is None or urlparse(origin).netloc == self.headers.get("Host")
 
+        def page_token(self):
+            """Whether the request comes from a window of the app: it carries the key's cookie (HttpOnly, SameSite=Strict),
+            which only the launch link sets (launch). No page shows the key, so a process that can only ask this server for
+            pages can't send it."""
+            for part in (self.headers.get("Cookie") or "").split(";"):
+                name, _, value = part.strip().partition("=")
+                if name == app.cookie_name and hmac.compare_digest(value.encode(), app.api_token.encode()):
+                    return True
+            return False
+
+        def launch(self, query):
+            """GET /?launch=<key>: the window is the app's own from now on (its cookie set), then the address loses the key.
+            A wrong key is ignored: the page loads as it would, without Tandem."""
+            key = parse_qs(query).get("launch", [""])[0]
+            if not hmac.compare_digest(key.encode(), app.api_token.encode()):
+                return self.static("/")
+            self.send_response(303)
+            self.send_header("Location", "/")
+            self.send_header("Set-Cookie", f"{app.cookie_name}={app.api_token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=31536000")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def forbidden(self):
+            return self.send_json({"error": "This window can't use Tandem: open Eszett from its own link (./run.sh or the Mac "
+                                            "app opens it)."}, 403)
+
         def parse_request(self):
             # Only answer requests addressed to localhost (blocks DNS rebinding).
             if not super().parse_request():
@@ -237,10 +304,19 @@ def make_handler(app):
                     self.send_header("Cache-Control", "private, max-age=86400")
                     self.end_headers()
                     return self.wfile.write(data)
+                # Tandem's own routes act for the learner (its chat, its plan, its reset): only this server's page may
+                # call them, never another local process (its tools' route has its own secret).
+                if sub.startswith("ag/") and sub != "ag/tool" and not self.page_token():
+                    return self.forbidden()
                 if sub == "ag/reset" and method == "POST":  # Tandem starts over: its conversation (and its memory)
                     api = profiles.api(self.headers.get("X-Profile") or None)
-                    app.assistant.drop_thread(api.agentic.thread())  # (a reply in flight is stopped)
-                    return self.send_json(api.agentic.reset(bool(body.get("memory")), profiles.base / "profiles" / ".trash"))
+                    thread = api.agentic.thread()
+                    out = api.agentic.reset(bool(body.get("memory")), profiles.base / "profiles" / ".trash")
+                    # Only once it's done (a refused reset leaves the conversation alone): the thread goes (a reply in
+                    # flight is stopped), and every window forgets its copy, which would otherwise resume it.
+                    app.assistant.drop_thread(thread)
+                    app.hub.publish("assistant.reset", {"thread": thread, "model": None})
+                    return self.send_json(out)
                 if sub.startswith("pg/session/") and sub.endswith("/delete") and method == "POST":
                     pid = self.headers.get("X-Profile") or None
                     out = profiles.api(pid).playground.delete(sub.split("/")[2])
@@ -254,7 +330,8 @@ def make_handler(app):
                     agentic = profiles.api(str(body["profile"])).agentic
                     if body.get("list"):
                         return self.send_json({"tools": __import__("agentic").TOOLS})
-                    return self.send_json(agentic.tool(body.get("name"), body.get("input") or {}))
+                    epoch = body.get("epoch")  # (the reset id the teacher's process started under, tandem_tools.py)
+                    return self.send_json(agentic.tool(body.get("name"), body.get("input") or {}, None if epoch is None else str(epoch)))
                 # Everything else is one learner's: the profile the page names (each window keeps its own).
                 api = profiles.api(self.headers.get("X-Profile") or None)
                 if method == "GET":
@@ -279,7 +356,8 @@ def make_handler(app):
             return self.send_json(payload, status)
 
         def do_GET(self):
-            path = urlparse(self.path).path
+            url = urlparse(self.path)
+            path = url.path
             # Reading is the app's own too: another site's page may not make it fetch, start Claude's background work, or
             # play a clip (the browser says where a request comes from; an older one that doesn't is let through).
             if path.startswith("/api/") and self.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
@@ -293,6 +371,8 @@ def make_handler(app):
                     "app": app.name,
                     "assistant": {"available": bool(app.assistant.claude), "busy": app.assistant.busy, "model": app.assistant.model, "session": app.assistant.session_id, "thread": app.assistant.thread, "threads": app.assistant.sessions()},
                 })
+            if path == "/" and "launch=" in url.query:
+                return self.launch(url.query)
             return self.static(path)
 
         def do_POST(self):
@@ -305,12 +385,17 @@ def make_handler(app):
                 body = self.read_json()
             except ValueError:
                 return self.error("Invalid JSON")
+            # Tandem's conversation runs its tools: only the app's page may write to it, start it over or compact it.
+            if (path in ("/api/assistant/send", "/api/assistant/compact", "/api/assistant/reset")
+                    and isinstance(body, dict) and str(body.get("thread") or "").startswith("ag:") and not self.page_token()):
+                return self.forbidden()
             try:
                 if path == "/api/assistant/send":
-                    app.assistant.send(body.get("text", ""), body.get("page"), body.get("model"), body.get("thread"), body.get("session"), body.get("origin"))
+                    app.assistant.send(body.get("text", ""), body.get("page"), body.get("model"), body.get("thread"), body.get("session"), body.get("origin"),
+                                        body.get("epoch"))
                     return self.send_json({"ok": True})
                 if path == "/api/assistant/compact":
-                    app.assistant.compact(body.get("thread"), body.get("session"))
+                    app.assistant.compact(body.get("thread"), body.get("session"), body.get("epoch"))
                     return self.send_json({"ok": True})
                 if path == "/api/assistant/stop":
                     app.assistant.stop()
@@ -408,10 +493,11 @@ def main():
     import agentic  # (language/app: Tandem's tools call back here, on the port actually bound)
     agentic.configure_tools(url, app.tandem_secret)
     print(f"Eszett running at {url}  (workspace: {workspace})")
+    print(f"Tandem works in the window it opens; in another browser, open {url}/?launch=<the key in {os.path.join(workspace, KEY_FILE)}>")
     if not app.assistant.claude:
         print("Warning: `claude` CLI not found on PATH — the assistant panel will be unavailable.")
     if not args.no_browser:
-        threading.Timer(0.6, lambda: webbrowser.open(url)).start()
+        threading.Timer(0.6, lambda: webbrowser.open(app.launch_url(url))).start()
     # The Mac app stops the server with SIGTERM (desktop/main.js): the same as Ctrl-C here, so what runs on the way out
     # runs then too (the assistant telling the Learner Mind a conversation paused, the speaking partners' processes).
     signal.signal(signal.SIGTERM, signal.default_int_handler)

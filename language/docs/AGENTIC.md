@@ -1,452 +1,528 @@
-# Tandem (agentic mode): design and implementation plan
+# Tandem
 
-One endless conversation with a teacher that drives the learner through the course: it opens the course's own
-sections beside the chat, probes, and moves on only once a section is mastered. It keeps a plan (a timeline,
-a scratchpad, today's tasks) that a daily background planner keeps in order. No other tutor reads the plan; the
-learner sees it on their Memories page and may remove items there.
+Tandem is one endless conversation with a teacher who leads the learner through the course. The teacher opens the
+course's own pages beside the chat, writes exercise cards of its own when the unit's aren't enough, hears what the
+learner finished, and marks a section of a unit done only once the course's own measure says it is ready. It keeps a
+private plan (a timeline of reminders, a scratchpad, today's tasks) that a daily planner starts each day. No other
+tutor reads the plan; the learner sees it on their Memories page and may remove items there.
 
-This file is the build plan. Once the feature is built, phase 4 trims it to a design note of what exists.
+In the code Tandem is still called Teacher mode in places (`teacher-mode.js`, the `teacherMode` flag, `agentic.py`).
+This note describes what is there now.
 
-## 1. What was decided (with the user)
+## 1. Principles
 
-- **A sidebar entry**, "Tandem", next to the manual sections. No setup choice. Manual mode and Tandem share
-  all progress; the learner can switch any time.
-- **One endless conversation** per learner. Claude Code compacts it by itself; nothing durable lives only in the
-  conversation (see §3.4).
-- **Chat is the main UI.** Exercises are shown beside it, as a split.
-- **Reuse first.** The teacher opens what the unit already has (words, grammar, read, speak, write, check, cheat
-  sheets, review, mix). Only when it wants more does it write an ad-hoc card, as the Playground teacher does.
-- **Mastery: code allows, the teacher decides.** A section can be marked done by the teacher only when the app's own
-  measure (`unit_skills`, the Unit clear bars) says it is ready. The teacher may hold back a ready section. A done
-  section whose measure later drops is no longer done. The unit page shows the teacher's confirmations. Self-study
-  keeps today's meaning of clear and mastered, unchanged.
-- **The teacher sees the open page's live state** (the page context every page already gives) and the learner can
-  write to the teacher while something is open.
-- **Finished work is injected as a message from the app** ("[App] …"), like an async tool result. Leaving something
-  unfinished is reported too.
-- **Catch-up in silence.** What changed since the teacher's last turn (manual work, days away, reviews due) reaches
-  it as hidden context with the learner's next message.
-- **Timeline memory.** The teacher writes reminders as relative ("in 5 days"), a date, or an event ("when unit 6 is
-  done"). The app stores fixed dates. Due means on or after; dates never shift for absence; lateness is shown.
-  Reminders may carry an expiry and a target (unit, section). Manual work on the target is noted on the reminder, and
-  the teacher decides whether to close it.
-- **A daily planner** in two stages: stage 1 is code (collect due reminders, expire, annotate, check event triggers)
-  and runs whenever the app runs; stage 2 is one Claude call a day that turns it into 3 to 5 active tasks with stable
-  ids. Stage 2 is skipped when Tandem hasn't been used for 7 days, and runs when it is next opened.
-- **Private store.** Timeline, scratchpad and tasks are read only by the Tandem teacher and the planner.
-  Durable facts about the learner still go to the shared Learner Mind.
-- **Models.** A "Background model" setting (default: the latest Sonnet, stored as the alias `sonnet`) for the planner
-  and memory management (the Learner Mind's maintainer). The teacher's chat model is the panel's own picker.
+- **Shared progress.** Tandem and the manual course share every bit of progress. The learner can switch at any time:
+  the sidebar's Tandem item enters it, any other item leaves it. Self-study keeps its own meaning of clear and
+  mastered; nothing in Tandem changes it.
+- **The chat is the page.** Exercises open beside the chat, never inside it. Every exercise is a page of the course or
+  a card, because a card records the result (which feeds the measures and the card history) and the chat records
+  nothing.
+- **Reuse first.** The teacher opens what the course already has (a unit's steps, grammar rules and their practice,
+  cheat sheets, Review, Vocabulary, Speak, Write, Listen & read, mixed reviews, level tests). It writes a card of its
+  own only for more practice, another angle, or a quick probe.
+- **Code allows, the teacher decides.** The teacher can mark a section done only while the app measures it as ready;
+  it may hold a ready section back.
+- **Tools, not text.** The teacher acts in the app only through tool calls, applied on the server at once and answered
+  in the same turn. Its chat text is only ever talk.
+- **Nothing durable lives only in the conversation.** Claude Code compacts the conversation by itself. The plan, the
+  Learner Mind and the progress files reach the teacher as context sections with every message, all of them again
+  after a compaction.
+- **The app reports; closing sends nothing.** Finished work reaches the teacher as an "[App]" message. Closing a page
+  or a card is the learner's right and sends nothing; the status goes with their next message.
 
-## 2. The shape of the solution
+## 2. Layout and routes
 
-Tandem is **a layout, a thread and a server profile**. It adds no second chat UI and no second page system.
-
-- **Layout.** In Tandem the existing assistant panel becomes the page: the chat fills the main area beside the
-  sidebar, unboxed, in a centred reading column. `#view` (the router's page area) is the content: when a route other
-  than `#/de/tandem` is on screen it opens as a floating panel beside the chat, like a chat app's artifact. In-panel
-  navigation (unit tabs, Next step) is the ordinary router.
-- **Thread.** In Tandem the panel shows the thread `ag:<profile id>` whatever page is on screen (a page's own
-  `thread`, like the Playground canvas's, is overridden).
-- **Profile.** `ag:` threads get a new assistant profile, the Coach (`language/app/agentic.py`), with its own system
-  prompt, its own context sections computed on the server, and its own Read rules.
-- **Driving.** The teacher acts through tools, real tool calls of its Claude Code process: a stdio MCP server
-  (`language/app/tandem_tools.py`) that forwards each call to the app's own server, which applies it at once and answers
-  with one line (a refusal as an error result, which the teacher reads in the same turn). Actions apply whether or not a
-  page is open; the page follows the server.
+Tandem is a layout, a thread and a server profile. It adds no second chat UI and no second page system: the
+assistant panel becomes the page, and `#view` (the router's page area) becomes what is open beside it.
 
 ```
-[sidebar] [ chat: thread ag:<pid> (the page) ]                     nothing open (#/de/tandem)
-[sidebar] [ chat (narrower) ] | [ #view: any route, a floating panel ]   something open
+[sidebar] [ chat: thread ag:<pid>, centred column ]                  nothing open (#/de/tandem)
+[sidebar] [ chat (narrower) ] | [ #view: the open route, frameless ]   something open (tm-open)
 ```
 
-## 3. Server
+- **Mode.** A per-window flag (`sessionStorage` `teacherMode`) and the class `teacher-mode` on `#app`
+  (`static/js/teacher-mode.js`, wired from `main.js`). A reload keeps it. The sidebar's Tandem item turns it on; any
+  other sidebar item, or the brand, turns it off before the route changes. In a narrow window the chat's close button
+  is the way out.
+- **Nothing open** (`#/de/tandem`): the chat fills the main area beside the sidebar, unboxed on the page's background,
+  its messages and composer in a centred column of at most 760px, its header a quiet top bar. `#view` is hidden.
+- **Something open** (`tm-open`: any other route while in Tandem): the chat keeps the left, about 42% of the area by
+  default and at least 380px (dragging the resizer sets its own width, `teacherWidth`; a double click resets it). The
+  open page is the frameless right part of the main area, at least 420px, on the page's own background, with a slim
+  header: the page's label and a close back to `#/de/tandem`.
+- **Narrow windows** (900px and under): one column, the chat or the open page, with a "Show exercise" / "Back to chat"
+  switch. "Show exercise" is marked when the teacher opened something new.
+- **The top bar**: the model's name (the chat's menu, which in Tandem has only the model), Plan (the overview), and a
+  calendar button for the day whose cards show.
+- **Keys**: Alt+↑ / Alt+↓ move between the day's cards (from the chat they open the last or the first); Esc closes
+  the open page when nothing inside it needs the key.
+- **House style**: no divider lines, fade-on-scroll, the chat never scrolls by itself while the learner reads back,
+  the accent tokens only.
 
-### 3.1 New module `language/app/agentic.py`
+| Route | What it shows |
+|---|---|
+| `#/de/tandem` | The chat alone (`language/static/js/teacher.js`), and the day's cards as a rail on the chat's right edge |
+| `#/de/tandem/plan` | The overview in the panel: today's tasks (the open ones, then those done today crossed out with a check; deferred and dropped ones not shown), the current unit's sections (open, ready, or done: a check and its name crossed out), what's coming up (due reminders, the waiting count, reviews due), a link to the Tandem tab of Memories. Read-only, from `GET ag/state`; drawn again on the teacher's changes at the same scroll place (its top fade wired again), where what it just closed crosses itself off with a short fade and the tasks slide to their places |
+| `#/de/tandem/cards[/<YYYY-MM-DD>[/<n>]]` | One day's cards in the panel (`playground.js` `renderTandem`), today's by default, card n on stage |
+| `#/de/teacher[/plan]` | Redirects to `#/de/tandem[/plan]` |
+| `#/de/playground/ag-YYYYMMDD` | Redirects to that day's cards |
+| any other route | Opens in the panel beside the chat |
 
-`class Agentic` (one per `DeutschAPI`, as `de.agentic`, created after `de.playground`) and `class Coach` (the
-assistant profile, like `playground.Teacher`).
+There is no start button. Entering Tandem calls `POST ag/enter`, which sets `used` and starts today's plan when it is
+missing. The empty chat is the small spark and "Say hi to begin.", with no suggestion buttons. The conversation starts
+with whatever the learner writes. The day's first message waits for today's plan when one is on its way (§9).
 
-Files, in the learner's progress folder under `agentic/`:
+## 3. The thread and the Coach
+
+- **Thread.** In Tandem the panel shows the thread `ag:<profile id>` whatever page is on screen (a page's own thread,
+  like the Playground canvas's, is overridden). One thread per learner, for good.
+- **Profile.** `ag:` threads get their own assistant profile, the Coach (`language/app/agentic.py`), routed by
+  `profiles.py` `for_thread`. `Agentic` is created once per `DeutschAPI` as `de.agentic`; deleting a profile drops its
+  `ag:` thread too.
+- **System prompt** (`AG_PROMPT`): the role, the loop (decide from course, tasks and timeline; open the course's page;
+  end the turn and wait for the "[App]" report; react, probe if unsure; `mark_done` when ready), one thing open at a
+  time, no answers while something is open, exercises are cards never chat, the gate, the tools and the rules they
+  can't check, the plan, time, after time away, the first message (offer a unit's Test out or the level test to someone
+  who knows some German), short replies, exam mode. It reuses the Playground's scope rule ("Stay inside what they've
+  been taught"), the tutor's notes on the measures, the card catalog and the Learner Mind's part (with `remember` in
+  place of `mind` blocks), and ends with a dossier (name, level, skill estimates, coverage, mistakes, what to bring
+  back, the mind's brief). It is rendered once per local day: the assistant restarts the Claude process whenever the
+  system prompt changes, so it must not change between turns.
+- **Process.** The learner's tutor wiring without the explainer skill (`_CoachTutor`), with Tandem's own `/compact`
+  instruction (keep where the course stands, what is open without its answers, what was promised, how the learner felt
+  about pace; leave out the plan, which comes back in the context). Its Read rules cover the course and the learner's
+  progress, `agentic/` included. Claude Code setting sources are off except the pinned sign-in settings.
+- **Hooks** (`app/assistant.py`, each looked up with `getattr`, so other profiles are untouched):
+  - `on_turn(thread, role, text, origin)`: after a user message was written to the process, and when a reply ends. The
+    Coach appends the turn to `chat.jsonl`; a user message also moves what the teacher has seen (`seen_turn`).
+  - `on_compacted(thread, session)`: the Learner Mind learns from the conversation now (its transcript on disk still
+    has everything).
+  - `epoch()`: the store's reset id (§14).
+  - `WANTS_SESSION`: `context_block` is told whether the thread has a session (for `recent_chat`).
+- **Model.** The chat's model is the panel's own picker. The page is always sent in Tandem (the manual course's
+  "Don't share" doesn't apply), and the conversation compacts by itself (no "Compact now").
+
+## 4. The teacher's tools
+
+The tools are real tool calls of the teacher's Claude Code process (`agentic.TOOLS`, JSON Schemas). Each lands in
+`Agentic.tool`, is applied at once whether or not a Tandem window is open, and answers with one short line. A refusal
+is an error result with why, which the teacher reads in the same turn. In the chat only what can be opened stays: a
+card or a page is a pill in its place in the reply; every other call shows a quiet line only while it runs (§13).
+
+| Tool | What it does |
+|---|---|
+| `open_page {href}` | Opens one of the course's pages beside the chat: Today, a unit or one of its steps (also `testout`), a grammar rule or its practice, a cheat sheet, Review, Vocabulary, Speak, Write, Listen & read, a mixed review, a level test. Unit, step, grammar and sheet ids are checked; anything else is refused. "Opened: Hallo! · Grammar" |
+| `open_card {ref}` | Opens an earlier card of its own (`ag-YYYYMMDD#n`) for the learner to look back at |
+| `give_card {card}` | Puts a card of its own on today's canvas and opens it. Refused while another card is open |
+| `replace_card {card}` | Changes the card that is open now (same number; what was typed in it is lost). Refused when none is open |
+| `repeat_card {ref}` | Sets an earlier card again, as a new card on today's canvas (its photos copied while their files exist), and opens it |
+| `mark_done {unit, sections}` | Marks sections done, only those the app measures as ready (§7) |
+| `add_reminder` | A reminder: `text`, exactly one of `in_days` / `on` / `when`, optional `until` and `target` (§8) |
+| `update_reminder` | Changes a reminder, waiting or due: text, target, expiry or event; closes it (`status` done or dropped); or moves it (`in_days`, 0 = due now, or `on`). Closing and moving in one call is refused |
+| `list_reminders {status?}` | The whole timeline (open by default; or waiting, due, done, dropped, all) |
+| `add_task` | Adds a task to today's list after the open ones; with `from` (a live reminder) it brings that reminder forward and takes its text and target when none is given |
+| `update_task` | Changes one of today's tasks: text, why, target, or status (done, deferred, dropped, or open to reopen). A task from a reminder that is done closes the reminder too |
+| `write_notes {text}` | Rewrites the whole scratchpad (at most 2000 characters) |
+| `remember` | Changes the Learner Mind: `add` (a note for the maintainer; with `asked: true` a memory at once), `forget` (only when asked), `evidence`. Personal facts are refused. The source is the thread, `chat:ag:<profile>` |
+| `search_cards {query?, type?, since?, limit?}` | Every card it ever made, newest first, one line each with its ref |
+| `get_card {ref}` | One card in full: its items and answers, and how the learner did |
+
+What changes the screen (`open_page`, `open_card` and every card it places) is published on the hub as
+`de.agentic {profile, do: "open", href, label, at}` and kept in `plan.json` as `screen`. Every Tandem window of the
+learner opens it; a Tandem window opened later shows it once, within 6 hours. `mark_done` and the plan tools publish
+`{do: "refresh"}` (`mark_done` names its unit, so an open unit page redraws its meters).
+
+**The MCP shim** (`language/app/tandem_tools.py`) is a stdio MCP server with no logic of its own: initialize, ping,
+tools/list and tools/call, each forwarded to the app's server as `POST /api/de/ag/tool`. A failed tools/list is an
+error, never an empty list. It never uses a proxy (an `HTTP_PROXY` would otherwise see the secret and every input).
+Its config (`--mcp-config`) is written by `agentic.mcp_config` when the teacher's process starts: a 0600 file in the
+system temp folder, outside every Read rule, removed when the app quits. It names the server's actual URL (server.py
+tells `agentic.configure_tools` once it has bound its port), the profile, the secret and the epoch. The Coach's
+`--allowedTools` lists `mcp__tandem__<name>` for each tool, with `--strict-mcp-config`; no other thread has them. A
+teacher process whose tools didn't load says so in the chat and is started again on the next message.
+
+**The secret.** `ag/tool` asks for the header `X-Tandem-Secret`: random per server start, compared in constant time,
+never in a page or an event. Without it the answer is 403. A call also carries `TANDEM_EPOCH`, the reset id its
+process started under; a call from a process that outlived a reset (the other server's, mid-turn) is refused and
+changes nothing (§14).
+
+**The app's own windows.** Every other `ag/…` route, and the assistant's send, compact and reset for an `ag:` thread,
+act in the learner's name, so only a window of the app may call them (server.py `page_token`; otherwise 403 with a line
+saying how to open Eszett). The proof is a cookie (HttpOnly, SameSite=Strict) holding the workspace's key
+(`<workspace>/.eszett-key`, 0600, made once and kept, so a restarted server or the other one sharing the folder takes
+the same and an open window keeps working). No page shows the key. A window gets the cookie from the launch link,
+`/?launch=<key>`, which `./run.sh` opens in the browser and the Mac app loads, and which redirects to `/` without it.
+
+## 5. The private store
+
+In the learner's progress folder:
 
 | File | Holds |
 |---|---|
-| `agentic/plan.json` | `{v, timeline: [...], scratch: str, tasks: [...], confirmed: {uid: {skill: ts}}, units_done: {uid: ts}, seen: {ts, ...}, used: ts, planned: "YYYY-MM-DD", planning: ts, container: sid}` |
-| `agentic/chat.jsonl` | every turn of the endless conversation `{ts, role, text, origin}` (the visible log, and the recap after a lost session) |
-| `agentic/.lock` | cross-process write lock (two servers can run: the Mac app and `./run.sh`) |
+| `agentic/plan.json` | `{v, timeline, scratch, tasks, confirmed: {uid: {skill: ts}}, units_done: {uid: ts}, seen: {ts, day, prev_day, states, srv}, used, planned, planning, plan_fail, plan_note, container, screen, epoch}` |
+| `agentic/chat.jsonl` | Every turn of the conversation, `{ts, role, text, origin, srv}` (`origin`: none for the learner, "app" for a report; `srv`: the server process that wrote it). A reply's text has one line per tool call in its place, `[name: result]` or `[name refused: why]` (`agentic.MARKER`), kept for the recap and recovery and left out of "Earlier messages" |
+| `agentic/cards.md` | The index of the teacher's cards (generated, §6) |
+| `agentic/.lock` | The cross-process lock: two servers can run at once (the Mac app and `./run.sh`) |
+| `playground/ag-YYYYMMDD.json` | A day's container of the teacher's cards (§6), with its photos in `playground/img/ag-…/` |
 
-All writes go through one `_mutate(fn)` (the profile's lock, an `fcntl.flock`, strict reread, atomic write through
-`de._write`), as `mind.py` does. A file that can't be parsed is never overwritten.
+Every write goes through `_mutate` (the profile's lock, an `fcntl.flock`, a strict reread, an atomic write through
+`de._write`), as `mind.py` does. A file that can't be parsed or isn't the store's shape is never overwritten: writes
+are refused, `ag/state` says so, the teacher gets an `app_note` section instead of the plan, and every course page
+keeps working.
 
-**Sections and the gate**
+**Who reads it.**
 
-- A unit's sections are the keys of `de.unit_skills(st, uid)` (words, grammar, read, speak, write, check).
-- `section_states(st, uid)` → per skill `{state, score, bar, hint, step, confirmed_at, slipped}`:
-  - `done`: confirmed by the teacher and the measure is still ok;
-  - `ready`: the measure is ok, not confirmed;
-  - `open`: the measure is not ok (`slipped: true` when it had been confirmed).
-- `confirm(uid, skills)`: for each skill, refuse unless `ok` (the refusal names score and bar in words). When every
-  section of the unit is done, set `units_done[uid]`. Returns what was marked and what was refused, with reasons.
-- `de.unit_status(...)` and the `unit/<id>` payload gain `teacher: {skills: {skill: {state, at}}, done_at}` only when
-  the learner has used Tandem (`used` set). Nothing else about clear or mastered changes.
+| Who | Sees the plan |
+|---|---|
+| The Tandem teacher (the Coach) | Yes: as context sections, and by Read and Grep (`agentic/`, `cards.md`) |
+| The daily planner | Yes: in its prompt |
+| The learner | Yes: the Memories page's Tandem tab (`GET ag/memory`: notes, tasks, reminders, sections done), where they may remove a task or a reminder |
+| The tutor (`de:`), the Playground teacher (`pg:`), the Learner Mind's maintainer, every other `claude_json.ask` with Read | No |
 
-**Timeline**
+The others' Read rule on the progress folder gets a matching deny, `Read(/<prog>/agentic/**)` in both spellings of the
+path (`agentic.deny_rules`; a deny wins over an allow under `--permission-mode dontAsk`). Every process, the Coach
+included, also denies `Read(/<prog>/profiles/**)`: in the legacy layout the first learner's folder holds the other
+learners' folders and the reset trash. That deny is there whether or not the folder exists yet, since a process keeps
+the rules it started with.
 
-- Item: `{id, text, target: {unit?, section?, point?}, due: "YYYY-MM-DD"?, when: {...}?, until: "YYYY-MM-DD"?,
-  created, status: waiting|due|done|dropped, notes: [{ts, text}], fired: ts?}`.
-- The teacher gives `in_days` (1..365), `on` (a date), or `when`; the server computes `due` from today's local date.
-  `when` is one of `{"unit_done": uid}`, `{"section_ready": [uid, skill]}`, `{"activity": kind}` (a log line of that
-  kind after `created`: speak, write, review, playground, check).
-- At most 60 waiting items; text at most 240 characters; ids are short and stable (`t` + 6 hex).
+The Learner Mind's ingest of an `ag:` thread keeps only the text blocks of the transcript, so the teacher's tool calls
+(the plan's among them) and what a Read returned never reach it. The one exception is `remember`, which comes in as a
+line "(already noted: …)" so the ingest doesn't apply it twice. The ingest reads the conversation in turn order, the
+"[App]" reports included, in chunks. `mind.brief` is given nothing from the plan. `AG_PROMPT` and `PLAN_SYSTEM` tell
+both writers that the learner can read the plan: write plainly and kindly, and respect a removal.
 
-**Stage 1: `sweep(now=None)`** (code only; idempotent; cheap)
+## 6. Cards
 
-- Marks waiting items `due` when `due <= today` or their `when` holds; sets `fired`.
-- Drops items past `until` (status `dropped`, note "expired").
-- Annotates items with manual work on their target since `created` (from `log.jsonl` and the unit's status), once
-  per piece of work.
-- Computes `gap_days` (days since `used`), sections that slipped, reviews due.
-- Runs on: `Agentic` creation when `used` is set, every `GET ag/state`, and a daemon timer to the next local
-  midnight plus 5 minutes while the server lives.
+**A container per day.** The teacher's cards live in a hidden Playground session per local day, `ag-YYYYMMDD`
+("From your teacher"), made on demand; `plan.json` `container` names the latest. The Playground's own machinery does
+the rest: `add_card`, `submit`, `_record`, the photo search, `pg/assess`, saving as a drill. For a container:
 
-**Stage 2: `plan_day()`** (one Claude call; phase 2)
+- `Playground.sessions()` leaves it out; `new()` never ends it; `thread(sid)` is the `ag:` thread; `ingest_record`
+  skips it (the conversation's own ingest covers it); it can't be deleted (only Reset moves it away).
+- No clock, no minutes, no wrap: `plan`, `choice` and `wrap` cards are refused (the teacher steers in the chat).
+- One open card at a time. A card's number is never reused in its container (`next_n`), so a ref in the teacher's
+  notes always means the same card.
+- A card left open past midnight stays the card in play on its own day: `replace_card` changes it there, and no new
+  card is given until it is submitted. The `open_card` section names it with its ref.
+- The canvas (`language/static/js/playground.js`) shows no clock, no time line in messages, no End, Continue or
+  Delete, no kickoff and no "Next card": the teacher decides what's next. Its back link goes to `#/de/tandem`.
+- A finished card reports itself to the teacher as "[App] Card n (type · title) done, took 4 min. …" (the card's
+  `created` to its `done_at`, the server's times).
 
-Its role: consolidate yesterday and start the day. During the day the teacher owns the plan (the ops below, in real
-time); the planner doesn't run again until the next day, and what the teacher added, changed, closed, deferred or moved
-that day it leaves as it is (the teacher's open tasks of the day come first in it). The teacher sees its whole backlog:
-the `timeline` section lists the due reminders, then the waiting ones soonest first (the next 15, the rest counted;
-all of them in `agentic/plan.json`).
+**The card history.** Every card the teacher ever made stays in its day's container.
 
-- Runs once per local date (`planned`), claimed under the lock with `planning: ts` (stale after 10 minutes) so two
-  servers never both run it. In a background thread; never blocks a request. Failures back off (no retry storm) and
-  never break the chat: without a plan the teacher still gets stage 1's result.
-- Skipped when `used` is older than 7 days; `GET ag/state` (opening Tandem) starts it when today's is missing.
-- `claude_json.ask` with the background model, no tools. Prompt: stage 1's result, yesterday's open tasks with ids,
-  the scratchpad, `de.mind.brief("teacher")`, the course position and section states, reviews due, today's date.
-- Schema: `{keep: [task id], drop: [task id], add: [{text, why, target?, from?: timeline id}], note}`; the result is
-  3 to 5 open tasks. Kept tasks keep their ids. Task: `{id, text, why, target, from, created, status:
-  open|done|deferred|dropped, day}`.
+- `agentic/cards.md`: one line per card, newest first: ref (`ag-YYYYMMDD#n`), day, type, title, level, state and score,
+  the result clipped, missed topics, "again of". Rewritten under the store's lock whenever a container card is added,
+  replaced, gets its photo or is submitted. The Coach greps it; the other tutors' deny covers it.
+- `search_cards` and `get_card` search and read the same cards; `open_card` and `repeat_card` bring one back.
+- `GET ag/cards` → `{today, live, days: [{day, sid, cards, done, open}]}`: the days with cards, newest first, and the
+  day of a card an earlier day left open (`live`).
+- On the chat page the day's cards are a rail on the right edge (the Playground canvas's rail, ticks and tip); a tick
+  opens that card in the panel. The calendar button in the top bar picks the day (days with cards are marked; today is
+  the default and comes back on the next visit). Under 900px there is no rail beside the chat: picking a day opens its
+  cards in the panel, whose canvas keeps its own rail.
+- A past day's cards are for looking back: finished ones with their feedback, unfinished ones not workable there.
+  Any of them, and a finished one today, has **Do it again**: `POST ag/again {ref}` copies it onto today's canvas as a
+  new card (refused while a card is still open) and tells the teacher with an "[App]" line.
 
-**The plan's ops** (`apply_plan(ops)`, which the plan tools call: add_reminder, update_reminder, add_task, update_task,
-write_notes; each op validated; a bad op is refused with a reason and the rest still apply)
+**Saving cards.** Every container card, today's or a past day's, has "Save to do again later" (the bookmark), as in
+the Playground; saved cards are on the Saved page (`#/de/drills`). `save_drill` marks the source card (`card.drill`) so
+the bookmark shows filled and a second save is no duplicate; deleting the drill unmarks it; a replaced card loses the
+mark. The teacher knows the learner can save any card and may suggest it.
 
-- `{"op": "remind", "text", "in_days"|"on"|"when", "until"?, "target"?}`
-- `{"op": "reminder", "id", "text"?, "target"?, "until"?, "when"?, "status"?}` edits a reminder, waiting or due
-  ("status": done | dropped closes it; "when" makes it wait for an event); `{"op": "reschedule", "id", "in_days"|"on"}`
-  moves one to a day (`in_days: 0` or today: due now). Quiet lines: "Reminder updated", "Reminder moved to today"…
-- `{"op": "task", "text", "why"?, "target"?, "from"?}` (no id) adds a task to today's list after the open ones,
-  `by: "teacher"`; with `from` (a live reminder) and no text it takes the reminder's text and target: bringing the
-  backlog forward. At most 8 open tasks.
-- `{"op": "task", "id", "text"?, "why"?, "target"?, "status"?}` edits one (status done | deferred | dropped, or open to
-  reopen it; a closed one is reopened before it can be closed otherwise). A task with `from` that is done closes its
-  reminder too (with a note); dropping it leaves the reminder as it was.
-- `{"op": "scratch", "text"}` (replaces the whole scratchpad; at most 2000 characters)
+## 7. Mastery: the gate
 
-**Ad-hoc cards: the Playground's machinery, unchanged**
+A unit's sections are the keys of `de.unit_skills(st, uid)`: words, grammar, read, speak, write, check (those the unit
+has). `section_states` gives each `{state, score, bar, hint, step, confirmed_at, slipped}`:
 
-- The teacher's cards live in a hidden Playground session, the container: id `ag-YYYYMMDD` (a new one per local
-  day, made on demand; `plan.json` `container` names the current one). `Playground.add_card`, `submit`, `_record`,
-  the photo search, `pg/assess` and Save as drill then work as they are.
-- `Playground.sessions()` leaves out ids starting `ag-`; `Playground.new()` never ends them; `Playground.thread(sid)`
-  returns the `ag:` thread for them; `ingest_record` skips them (the conversation's own ingest covers them).
-- Container sessions have no clock, no minutes and no wrap: `plan`, `choice` and `wrap` cards are refused there
-  (`CardError`: the teacher steers in the chat).
+| State | Means |
+|---|---|
+| `done` | Confirmed by the teacher, and the measure still reaches its bar |
+| `ready` | The measure reaches its bar, not confirmed |
+| `open` | The measure doesn't reach its bar (`slipped` when it had been confirmed) |
 
-**What the teacher is told each turn: server context sections**
+- `confirm(uid, sections)` (the `mark_done` tool) marks each named section that is ready and refuses the others,
+  saying score against bar and what to do ("read isn't ready: 0% against a bar of 100% (…)").
+- When every section is done, the unit is done with the teacher (`units_done[uid]`, the first time). A unit that gets
+  there again after a slip gets its date in the next sweep. One that slipped isn't listed as done meanwhile.
+- The unit page's payload (`unit/<id>` and `de.unit_status`) gains `teacher: {skills: {skill: {state, at}}, done_at}`
+  only once the learner has used Tandem. A confirmed meter carries a small mark, its title says when ("Confirmed by
+  your teacher on 5 Dec", or that it slipped since), and a unit done with the teacher says "Completed with your
+  teacher". The course map marks such units quietly. Nothing shows for a learner who never used Tandem.
 
-`Coach.context_block(context, label, mode, old, rp_line)` merges server sections with the page's own, then calls
-`tutor_base.context_block` (give it an optional `cap`; the Coach uses 14000). Sections are hashed like the page's,
-so only what changed is sent, and all of it again after a compaction (the assistant already clears the hashes).
-Order: server sections first.
+## 8. The timeline and tasks
+
+**Reminders.** `{id, text, target: {unit?, section?, point?}, due?, when?, until?, created, when_set, status:
+waiting | due | done | dropped, notes, fired, closed?}`.
+
+- The teacher gives `in_days` (1 to 365), `on` (a date, at most a year ahead) or `when`; the server stores a fixed
+  local date. Due means on or after that day; dates never shift for days away; lateness is shown.
+- `when` is one event:
+
+| Event | Fires when |
+|---|---|
+| `{"unit_done": uid}` | The unit is done with the teacher, or clear in the manual course |
+| `{"section_ready": [uid, section]}` | That section's measure reaches its bar |
+| `{"activity": kind}` (speak, write, playground, check) | A log line of that kind after the trigger was set (`when_set`), not one of the teacher's own container cards |
+| `{"activity": "review"}` | A Review answer after the trigger was set |
+
+- `until` drops it after that day (note "expired"). At most 60 waiting; text at most 240 characters; the newest 12
+  notes kept; ids `t` + 6 hex. Closed reminders are forgotten 30 days after closing.
+- **Notes** record the learner's own work on the target since the reminder was set: log lines on the unit (and
+  section), the unit's conversations and texts, the section reaching its bar, and answers on the grammar point (one
+  line a day, its count kept current). Each piece of work is noted once.
+
+**Tasks.** `{id, text, why, target, from, created, status: open | done | deferred | dropped, day, by, closed?}`, ids `k`
++ 6 hex. The planner makes at most 5 open a day; with the teacher's own, at most 8 open. Closed tasks are forgotten
+after 30 days.
+
+**Who changes them.**
+
+| Who | What |
+|---|---|
+| Stage 1 (code, §9) | Fires due reminders, drops expired ones, adds notes |
+| The planner (once a day, §9) | Keeps, drops, adds and carries tasks; leaves what the teacher did today alone |
+| The teacher (its tools, any time) | Adds, edits, closes, defers and reopens tasks; sets, edits, closes and moves reminders; rewrites the scratchpad |
+| The learner (Memories) | Removes an open task or reminder: `POST ag/memory/remove {kind, id}` sets it dropped with `removed_by: "learner"`; the teacher hears of it in `since_last_time` |
+| Reset with memory (§14) | Empties the plan |
+
+## 9. The daily planner
+
+**Stage 1: `sweep`** (code only, idempotent, cheap). Runs when `Agentic` is created for a learner who used Tandem,
+on every `GET ag/state`, before the planner, and on a timer at 5 minutes past local midnight while the server runs. Each
+plan change also fires and expires (a reminder set for today is due at once). It reads the log only as far back as a
+waiting event or a reminder's last look needs.
+
+**Stage 2: `plan_day`** (one Claude call a day). Its role is to consolidate yesterday and start the day; during the
+day the teacher owns the plan.
+
+- Once per local date (`planned`). Claimed under the lock with `planning: ts`, so two servers never both run it; a
+  claim older than 10 minutes is a planner that died and is taken over. The call runs on a background thread and never
+  blocks a request. When the app quits, a planner of its own still running gives its claim back.
+- Started by `GET ag/state` (not with `?peek=1`), `POST ag/enter`, and the midnight timer. Skipped once Tandem has
+  gone unused for 7 days (the last turn, else the last entry); entering Tandem is use, so it plans again.
+- Failures are kept in the store (`plan_fail`) and back off: 10 minutes, then an hour, then 4 hours, then the next
+  day. They never break the chat: without a plan the teacher still has stage 1's result and the course.
+- `claude_json.ask` with the background model, no tools, a 180 s timeout. `PLAN_SYSTEM` describes the job; the prompt
+  is data, never instructions: today and the last Tandem day, the course (as the teacher sees it), what happened since
+  the teacher's last turn, due reminders with ids, targets, lateness and notes, the waiting count, open and deferred
+  tasks from earlier days, tasks closed in the last 3 days, review cards due, the scratchpad, `de.mind.brief`.
+- The answer `{keep: [id], drop: [id], add: [{text, why, target?, from?}], note}` is checked in every part (`_land`):
+  ids must be open or deferred tasks from earlier days; an added task needs text, a target that exists in the course
+  and a `from` that is a live reminder. What the teacher added or changed today is left as it is and comes first.
+  Then: added, kept, and the rest carried over while there is room; what has no room is dropped (`closed_by:
+  "planner"`). Kept tasks keep their ids. The note reaches the teacher with the tasks.
+- `de.agentic {profile, planned, tasks}` when a plan lands; `{profile, planned: null, failed: true}` when a run ends
+  without one.
+
+**The day's first message waits.** Once a local day, before the first message is sent, the page calls `POST
+ag/enter` (writing to the teacher is use). When its `plan_wait` says a plan is on its way, the message shows at once
+with "Your teacher is preparing today's plan…" in place of "Thinking…", and goes once `de.agentic` arrives. A failed
+run, a planner no longer on it (asked every 5 s with `?peek=1`) or 90 seconds end the wait. Stop, or leaving Tandem,
+cancels it and puts the text back in the box.
+
+## 10. What the teacher is told each turn
+
+`Coach.context_block` merges the server's sections with the page's: the page's `exam_mode` first (a running test
+never falls past the cap), then the server's sections, then the rest of the page's (one named like a server section is
+prefixed `page_`). It calls `tutor_base.context_block` with a cap of 14000 characters. Sections are hashed like the
+page's, so only what changed is sent, and all of it again after a compaction. The page's `reported_upto` is taken out
+first and is never a section (§11).
+
+`today`, `now`, `course`, `open_card`, `tasks`, `timeline`, `scratchpad` and `reviews` are always there, with a value
+that says so when there is nothing ("none open today", "nothing due or waiting", "empty", "none due", "none: every
+card of yours is finished"): one that empties arrives as a change, never as "No longer on screen".
+`since_last_time`, `missed_chat` and `recent_chat` come and go: when they have nothing to say they are left out and
+dropped from the hashes.
 
 | Section | Content |
 |---|---|
-| `today` | date, weekday, days since the last Tandem turn |
-| `now` | the machine's local time, 24 h, with the part of the day ("08:15 (morning)"; night is 22:00 to 05:00), and when the learner's last message (chat.jsonl's last learner turn) is more than 20 min old: "their last message was 3 h 20 min ago" / "yesterday at 21:40" / "N days ago (date at HH:MM)". Sent every message, by design. |
-| `since_last_time` | what happened since `seen.ts` outside this conversation: log lines (grouped, clipped), units or sections that changed state, the gap, and `removed_by_the_learner` (reminders and tasks the learner removed on the Memories page). Empty when nothing did. |
-| `course` | level, current unit, each section's state with score against bar, the next unit; units done with the teacher |
-| `tasks` | today's open tasks with ids and why (or "today's plan is being prepared") |
-| `timeline` | due and overdue reminders with ids, how late, their notes; how many are waiting |
-| `scratchpad` | the teacher's own notes |
-| `reviews` | cards due |
-| `recent_chat` | only when the thread has no session yet but `chat.jsonl` has turns (a lost session): the last turns, clipped, so the conversation goes on |
+| `today` | Date, weekday, and the last day before today with a Tandem turn ("yesterday", "N days ago", or "none before today: this is your first day together") |
+| `now` | The local time, 24 h, with the part of the day ("08:15 (morning)"; night is 22:00 to 05:00), and, when the learner's last message is more than 20 minutes old, how long ago ("3 h 20 min ago", "yesterday at 21:40", "N days ago (date at HH:MM)"). Changes every message, by design |
+| `since_last_time` | What happened outside this conversation since the teacher's last turn: `away` (a new date and at least 6 hours), `their_work` (log lines grouped by kind, clipped), `reviews_done`, `removed_by_the_learner`, `sections_changed` (the current unit's and the confirmed units'). Work a delivered "[App]" report covered is left out |
+| `missed_chat` | Turns that went to the other server's teacher since this server's last turn (the Mac app and `./run.sh` each run their own Claude process for the one conversation), so this teacher hears what was said there |
+| `course` | Level, the current unit with each section's state and score against bar, the next unit, sections that slipped elsewhere, units done with the teacher |
+| `open_card` | The teacher's card that isn't finished yet (today's, or one an earlier day left open, with its ref), and that the learner may have closed it |
+| `tasks` | Today's open tasks with ids, why, "added by you", the reminder they come from, the day they were made if not today, and the planner's note; "Today's plan is being prepared." while a planner holds a live claim |
+| `timeline` | Due reminders (the first 10, with ids, how late, notes), then the waiting ones soonest first with their day or trigger (the first 15, the rest counted; all of them in `agentic/plan.json`) |
+| `scratchpad` | The teacher's own notes |
+| `reviews` | Review cards due |
+| `recent_chat` | Only when the thread has no session but `chat.jsonl` has turns (a lost session): the last 12 turns, clipped, with the replies' tool lines, so the conversation goes on |
 
-`seen.ts` moves forward in `Coach.on_turn` (below), after the message was written to the process.
+A section that can't be put together is replaced by one `app_note` saying so; the conversation goes on.
 
-**Routes** (`deutsch.py` hands every `ag/…` path to `Agentic.get` / `Agentic.post`, as it does `pg/…`)
+**Cursors.** `seen.ts` (with the section states then) moves forward at every learner message, after it was written to
+the process. Each server process also keeps its own cursor, the time and section states of its own last turn: when
+the other server's teacher had the last turn, `since_last_time` reports from this process's own cursor, so neither
+teacher misses work that happened while the other was talking.
 
-- `GET ag/state` → `{thread, used, container, course (section states of the current unit), tasks, timeline (due),
-  waiting, next_due, planning, planned, plan_wait, gap_days, reviews_due}`; runs `sweep`, starts stage 2 if today's is
-  missing (`?peek=1`: never starts it); sets nothing else. `plan_wait`: today's plan is missing and a planner is on it
-  (started by this call or before), so the day's first message is worth holding for it; false when it can't come
-  (never used, idle a week, backing off, failed for the day).
-- `de.agentic` on the hub: `{profile, planned, tasks}` when a plan lands, `{profile, planned: null, failed: true}` when a
-  run ends without one.
-- `POST ag/enter` → sets `used` (each entry), starts today's plan at once, returns `ag/state`.
-- `POST ag/again` `{ref: "ag-YYYYMMDD#n"}` (the page's "Do it again"): that card's spec copied onto today's container
-  as a new card (its photos copied while their files exist, else searched again; one open card at a time; meta cards
-  refused) → `{card, sid, again}`. The teacher's own actions are tools (below), not page routes.
-- `POST ag/tool` `{profile, name, input}` or `{profile, list: true}`: Tandem's tools (server.py; only with the header
-  `X-Tandem-Secret`, random per server start, compared in constant time, never in a page or an event; else 403) →
-  `Agentic.tool` → `{text, isError}`, or the tool list.
+## 11. Reports from the app
 
-**The teacher's tools** (`agentic.TOOLS`, JSON Schemas; `tandem_tools.py` serves them over MCP stdio: initialize,
-tools/list, tools/call, ping; its config (`--mcp-config`, 0600, in the temp folder, outside every Read rule, removed at
-exit) names the server's actual URL (server.py tells `agentic.configure_tools` once it has bound its port), the
-profile and the secret; the Coach's `--allowedTools` lists `mcp__tandem__<name>`, no other thread's does):
-open_page {href} (the allow-list, unit, step and grammar ids checked), open_card {ref}, give_card {card},
-replace_card {card}, repeat_card {ref}, mark_done {unit, sections}, add_reminder, update_reminder (edit, close, move:
-in_days 0 = due now), list_reminders {status?}, add_task, update_task, write_notes {text}, remember (add / forget /
-evidence, as a `mind` block did), search_cards {query?, type?, since?, limit?}, get_card {ref}. What changes the screen
-is published as `de.agentic {profile, do: "open", href, label, at}` and kept as plan.json `screen`, which a Tandem
-window opened later shows once (within 6 hours); mark_done and the plan tools publish `{do: "refresh"}`.
-- `GET ag/cards` → `{today, days: [{day, sid, cards, done, open}]}`: the days with cards, newest first.
-- `GET ag/memory` → the learner's view of the plan (the Memories page), in display order: `{used, notes, tasks: [{id,
-  text, why, status, day, by, removed, target}] (open first, then those closed today), reminders: {due: [{id, text, when,
-  late_days, notes, target}], waiting: [{id, text, when, until, target}] (dated soonest first, then events, their
-  triggers in plain words: "when unit 6 (A2) is done", "after your next speaking session"), closed: [{id, text, status,
-  closed, removed}] (14 days)}, units: [{unit, label, done_at, sections: [{section, at, state}]}]}`. Targets in words.
-- `POST ag/memory/remove` `{kind: "reminder" | "task", id}`: the learner removes one: status `dropped`, `closed` now,
-  `removed_by: "learner"` (a reminder also gets the note "removed by the learner"); refused for a closed one; publishes
-  `{do: "refresh"}` → the view again. The teacher hears of it in `since_last_time`.
-- `POST ag/reset` `{memory: bool}` (server.py, not `Agentic.post`: it first drops the conversation's assistant
-  thread, stopping a reply in flight) → `Agentic.reset` → `{trash, memory, moved: [names]}`. Under the store's lock;
-  nothing is deleted, everything is moved to `<profiles base>/profiles/.trash/tandem-<pid>-<YYYYmmdd-HHMMSS>/` (beside
-  the profile folders, so outside every Read rule). Conversation only: `chat.jsonl` moved; `seen` and `screen`
-  forgotten; plan, notes, tasks, reminders and cards stay. With memory, also: `plan.json` copied to the trash and reset
-  to empty (`used` stays), `cards.md` and every `playground/ag-*` container with its photos and clock moved (an open
-  card too). Saved drills stay (they are the learner's, in `drills.json`). A planner still running finds its claim
-  (`planning`) gone, so its result is dropped.
-- `agentic/cards.md` (generated): one short line per card ever made, newest first, with its stable ref
-  (`ag-YYYYMMDD#n`), day, type, title, level, state and score, the result clipped, missed topics, "again of";
-  rewritten whenever a container card is added, replaced, gets its photo or is submitted. The Coach greps it; the
-  other tutors' deny rule covers it.
-- `GET ag/report?after=<ts>` → `{text, upto}`: what was finished since `after`, as the "[App]" message's text: each
-  activity with its result, then the affected sections' state against their bar. Empty text when nothing counts.
-- `GET ag/chat?before=<n>&limit=50` → older turns from `chat.jsonl` for "Earlier messages".
+- `DeutschAPI.log` publishes `de.activity {profile, type, ts}` with every log line. Review and Vocabulary answers
+  write no log line and publish it too (`type: "review"`, `"vocab"`).
+- In Tandem the page (`teacher-mode.js`) listens: 1.5 s after the last log line (a step's lines arrive together), or a
+  minute after the last Review or Vocabulary answer (one report for a session, not one per card), or at once when the
+  route changes. Then it asks `GET ag/report?after=<the window's cursor>`.
+- `report(after)` → `{text, upto}`: each activity since `after` with its result (log lines of the learner's work, not
+  the teacher's container cards; a Review row "N answers, N Again" from `reviews.jsonl`; a Vocabulary row "N answers,
+  N wrong" from `vocab.json`), then where the touched units and the current unit stand, section by section against
+  their bars. Empty text when nothing counts.
+- **The server keeps the claim.** Reading and moving it is one step under a lock: every Tandem window asks, and only
+  the first gets the text, so two windows never both send a report.
+- The page keeps `upto` as its cursor and sends the text with `tell(text, agThread, "app", {reported_upto: upto})`;
+  `tell` queues while the teacher is answering. `reported_upto` goes with the message's context, never shown to the
+  teacher: the Coach notes it (`note_reported`) before it puts `since_last_time` together, which then leaves out only
+  what a delivered report covered. A report fetched and never sent is told in `since_last_time` instead. Leaving
+  Tandem drops a report still waiting.
+- In the chat an "[App]" message is one small event line ("Finished speaking a1-03…"), expandable to the full text.
 
-### 3.2 `app/assistant.py` and `app/server.py`
+**Closing what the teacher opened sends nothing.** The learner may close a page or a card whenever they like. The
+status goes with their next message: the open page's own context says what is open now, the `open_card` section says
+whether a card of the teacher's still waits, and when nothing is open the chat page's context carries one line, "The
+learner closed "…", which you opened, without finishing it", until something else is opened or reported. That line is
+written only once the reports have settled (a step finished just before leaving reports itself first). Moving between
+the teacher's cards, or a glance at the plan, isn't leaving.
 
-- `server.py`: `profiles={"de": ..., "pg": ..., "ag": self.deutsch}`.
-- `profiles.py` `for_thread`: `ag:<pid>` → `self.api(pid).agentic.coach()`; `chat_left` for `ag:` threads →
-  `api.agentic.chat_left(thread, session)` (queues the Learner Mind's chat ingest, as the tutor's does).
-  Deleting a profile drops its `ag:` thread too.
-- `assistant.py`: two optional profile hooks, both guarded with `getattr` so other profiles are untouched:
-  - `on_turn(thread, role, text, origin)`: called after a user message was written to the process, and at `result`
-    with the reply's text. The Coach appends to `chat.jsonl` and moves `seen.ts`.
-  - on `compact_boundary`: `on_compacted(thread, session)` → the Coach queues the chat ingest now (the transcript on
-    disk still has everything, so nothing is lost by harvesting after the fact).
-- `Coach.tutor`: the learner's `_Tutor` without the Skill (as `_NoSkills`), with `COMPACT` replaced by a
-  Tandem instruction (keep: where the course stands, what is open and unfinished without its answers, what was
-  promised, how the learner felt about pace; the plan, tasks and scratchpad come back in app-context, so don't
-  restate them).
+## 12. Time
 
-### 3.3 Privacy of the plan store (from the other tutors)
+- `today` says when they last talked; `now` gives the time of day and how long since the learner's last message;
+  `since_last_time` says how long they were away (a chat across midnight isn't away).
+- Card reports say how long a card took.
+- The prompt's Time section: greet for the time of day; late at night or short on time, keep it short and small; after
+  hours away within a day, a quick "welcome back" and re-check what was open. After days away: read
+  `since_last_time`, warm up on what slipped, and merge, drop or move overdue reminders rather than replay them all.
+- Reminders are fixed dates in local time; the planner runs once per local date; the system prompt is rendered once per
+  local date.
 
-- The tutor (`de:`), the Playground teacher (`pg:`), the Learner Mind's maintainer and every `claude_json.ask` that
-  has Read must not read `agentic/**`: their allow rule `Read(/<prog>/**)` gets a matching deny,
-  `--disallowedTools "Read(/<prog>/agentic/**)"` (both path spellings, as `read_rules` does). Verify with a real
-  call that the deny wins under `--permission-mode dontAsk`; if the CLI flag behaves differently, keep the store
-  outside what they may read instead (never rely on the prompt).
-- The Coach may Read the course and the learner's progress, including `agentic/`.
-- The mind's chat ingest of an `ag:` thread strips fenced `plan` blocks from the text it is shown.
-- `mind.brief` is not given anything from the plan store.
-- It is not secret from the learner: the Memories page shows notes, tasks, reminders and sections done (`ag/memory`).
-  `AG_PROMPT` and `PLAN_SYSTEM` say so: write plainly and kindly, and respect a removal.
+## 13. The chat and its log
 
-### 3.4 Why compaction can't lose anything
+- **Tool calls in the chat** (`static/js/assistant.js` `toolMark`, `ag:` threads only): `assistant.py` publishes
+  `assistant.tool_start`, `assistant.tool` and `assistant.tool_result` (with the result's text for `mcp__tandem__*`
+  calls). Only what the learner can click stays in the chat; the teacher's own words are the trace of the rest.
+  - **A card** (`give_card`, `replace_card`, `repeat_card`, `open_card`) is one pill, one line tall (`a.tm-pill`): while
+    `give_card` or `replace_card` is written (from `tool_start` to its result), three dots turn in a triangle with
+    fading trails and a light circles the pill's hairline; its words say "Writing your card…" ("Rewriting your card…"),
+    then the card's title once the call's input is in. When the card is on the canvas the same pill settles: the dots
+    spiral into one quiet dot, the light fades out, the words cross-fade to "Der neue Nachbar · Essay · A2", and it is
+    a link to the card on its own day, which the result names ("Card 2 (ag-YYYYMMDD#2) on the canvas: …"), named
+    "Open card 2: …". It stays as that card's mark, after a reload too (drawn settled, without the animation). A card
+    set again or opened has the settled pill at once; its kind and level are looked up from its day's container once.
+    A card refused fades out and is gone.
+  - **A page** (`open_page`) is the same pill settled, with an arrow and the page's label ("Hallo! · Words").
+  - **Everything else** (`mark_done`, `remember`, `add_reminder`, `update_reminder`, `add_task`, `update_task`,
+    `write_notes`) leaves nothing: while it runs a quiet shimmering line says what it's doing ("Noting it…",
+    "Checking the section…"), and when its result comes, done or refused, the line fades and closes up in about 0.3 s.
+    Its effects show where they belong (the server's `de.agentic` refresh: the Plan overview, the unit's meters,
+    Memories). A reply that has ended isn't saved with those calls, and a reply that was only such calls, with no
+    words, shows nothing at all (`.msg.is-empty`: not even its gap). The lookups (`search_cards`, `get_card`,
+    `list_reminders`) stay out of the text; the working line says them. The system prompt tells the teacher so: only a
+    card or a page shows, every other result is read by it alone, so it says in its own words what changed or why
+    something was refused.
+  - Each call has one element (by its id) that `renderEntry` puts back each time the reply is redrawn as its text
+    streams in, so nothing restarts. Everything that moves is drawn by one `requestAnimationFrame` loop from the clock
+    (not CSS animations, which a browser restarts when the element is moved), running only while something moves. With
+    reduced motion: still dots, settled at once, and what goes is gone at once. When a conversation is reset, or its
+    entries are trimmed after a compaction, the elements of calls no longer in any thread are let go (`pruneMarks`).
+- A stray tagged fence in a Tandem reply (`show`, `card`, `done`, `plan`, `mind`, `action`) is hidden, never applied.
+  The tutor and the Playground teacher keep their blocks.
+- **The log.** `chat.jsonl` (§5) is the visible log. The browser keeps the latest 150 entries; "Earlier messages" at
+  the top loads older ones from `GET ag/chat?before=<n>&limit=50`: the words only, without the tool calls (a reply that
+  only used tools isn't shown there). Where the browser's entries start in the log is found by counting its messages
+  back from the end (every message went through the log first).
+- **After a compaction** (`assistant.compacted`; Claude Code compacts by itself when the conversation is long) every
+  entry before it leaves the window's chat and what it saves: the chat starts at the "Conversation compacted" line (put
+  before the message it came with, when it came by itself), and "Earlier messages" above it loads the older turns from
+  the log again, starting over from there so none is shown twice or skipped. The learner's place stays: at the end if
+  they were there, else what they were reading stays where it is on screen as far as what's left allows. The Tutor's
+  chat keeps its history after a compaction.
+- **Lost replies.** A reply the page lost (the tab closed or reloaded while it came: "Interrupted") is filled in from
+  the log when Tandem opens again, matched to its message by place.
+- **A lost session.** When Claude Code no longer has the conversation, the next message starts a new one and
+  `recent_chat` carries the last turns.
 
-- Durable state is never only in the conversation: it is in `plan.json`, the Learner Mind and the progress files,
-  and reaches the teacher as context sections, all resent after a compaction.
-- The system prompt holds the rules, the card catalog and a slow dossier (name, level, coverage, mistakes, the
-  mind's brief) rendered **once per local day** and cached in memory with its date. It must not change between
-  turns: the assistant restarts the process whenever the system prompt changes.
-- The visible log is `chat.jsonl`; the page keeps only the latest entries locally.
+## 14. Reset and the trash
 
-### 3.5 The Coach's system prompt (`AG_PROMPT`)
+Settings → Tandem → "Reset Tandem…" opens a modal with two choices, "The conversation only" (the default) and "The
+conversation and its memory", and a danger "Reset". It calls `POST ag/reset {memory}` (server.py) →
+`Agentic.reset` → `{trash, memory, moved: [names]}`. Nothing is deleted: everything goes under the store's lock to
+`<profiles base>/profiles/.trash/tandem-<pid>-<YYYYmmdd-HHMMSS>-<random>/`, beside the profile folders and outside
+every Read rule (in the legacy layout the `profiles/**` deny keeps it out).
 
-Write it in the voice of `PG_PROMPT` and `TUTOR_PROMPT`, reusing `CATALOG`, `MIND_BLOCKS`, the scope rule ("Stay
-inside what they've been taught") and the measuring notes. It must say:
-
-- You lead one endless conversation; you see the page beside the chat through app-context; "[App]" messages are the
-  app's reports, never the learner.
-- The loop: decide what's next from `course`, `tasks`, `timeline` → `show` the course's own section first → wait
-  for the "[App]" report → respond, probe from another angle if unsure → `done` when ready and you agree → next.
-- One thing open at a time. While something is open, never give its answers; nudge, then hint.
-- Reuse first; a `card` only for more practice than the unit has, a different angle, or a probe.
-- `done` works only for sections the app shows as `ready`; if refused, the app says why. You may hold a ready
-  section back, and say why in a line.
-- The tools: what each is for, and the rules the schemas can't hold (one thing open at a time; after opening a page or
-  giving a card, end the turn and wait for the "[App]" report; no exercise in the chat; never claim an action a tool
-  didn't confirm). No fenced-block syntax; the Learner Mind's part says `remember` instead of `mind` blocks.
-- The plan: the plan tools; the scratchpad is yours (short, rewritten whole); reminders for what must come back,
-  with a target when there is one. Other tutors can't read it; the learner sees it on Memories and may remove items
-  (write plainly and kindly; respect removals). Facts about how they learn go to `remember`. The learner can save any
-  card to their Saved page.
-- Time: greet for the time of day (`now`); late at night or short on time, keep it short and small; after hours away
-  within a day, a quick "welcome back" and re-check what was open; reports may say how long a card took.
-- After time away: read `since_last_time`, re-check before going on (a short warm-up on what slipped), don't replay
-  every overdue reminder: merge, drop, reschedule.
-- A new learner: ask what they know; offer Test out (`#/de/unit/<id>/testout`) or the level test rather than
-  guessing.
-- The learner may take over at any time (skip, "I know this", pick something else): follow, then replan.
-- Chat replies short; explanation language as the tutor's; exam mode as the tutor's.
-
-open_page's targets: Today, a unit and its steps (also `testout`), a grammar rule and its practice, cheat sheets,
-Review, Vocabulary, Speak, Write, Listen & read, mix, a level test. Anything else is refused by the server with a reason.
-
-## 4. Front end
-
-### 4.1 Tandem (`static/js/teacher-mode.js`, new, small; wired from `main.js`)
-
-- State: `sessionStorage` flag per window (`teacherMode`), plus a class on `#app` (`teacher-mode`).
-- Enter: the sidebar's Tandem item (`#/de/tandem`; the old `#/de/teacher` redirects). Leave: any other sidebar item (a click handler on
-  `#nav-de .nav-item` clears the flag before the route changes). Reload keeps the mode.
-- While on, the panel shows `ag:<pid>` (assistant.js: one place decides the shown thread; in Tandem it is the
-  `ag:` thread whatever `pageContext` says), is always open, and its close button leaves Tandem.
-- Layout (CSS in `static/app.css`, tokens only): with nothing open (`#/de/tandem`) the chat fills the main area,
-  unboxed, its messages and composer in a centred column (760px at most), its header a quiet top bar. With something
-  open (`tm-open`: any other route) the chat keeps the left (about 42% beside the sidebar, min 380px; the resizer keeps
-  its own width key) and the page floats on the right in a rounded panel (min 420px) with a slim header (its label and
-  a close back to `#/de/tandem`). Narrow windows (under 900px): chat only; while something is open, a "Show exercise" /
-  "Back to chat" switch.
-- Keep the house style: floating rounded surfaces, no divider lines, fade-on-scroll, never auto-scroll the chat
-  while the learner reads back, petrol accent tokens only (`--act*`), no new colours.
-
-### 4.2 The Tandem page (`language/static/js/teacher.js`, routes `#/de/tandem` and `#/de/tandem/plan`)
-
-`#/de/tandem` is the chat alone (`#view` stays empty). The overview (the teacher's plan for today, where the course
-stands: the current unit's sections as open / ready / done, what's waiting on the timeline: count, next due) opens in
-the panel at `#/de/tandem/plan`, from the Plan button in the chat's top bar. Quiet, read-only; from `GET ag/state`.
-
-There is no start button: Tandem is a chat. Entering it calls `ag/enter` (which starts the day's plan); the empty chat
-is almost nothing: the small spark and "Say hi to begin.", centred, the composer below; no suggestion buttons
-anywhere while an `ag:` thread is shown (the Tandem page contexts carry none, and `renderSuggestions` gives none for
-`ag:`). The note that Tandem uses more Claude usage lives in Settings. The conversation starts with whatever the
-learner writes. The day's first message waits for the day's plan when one is
-on its way (`plan_wait`): it shows at once with "Your teacher is preparing today's plan…" in place of "Thinking…" and
-goes once `de.agentic` arrives; a failed run, a planner no longer on it (checked every 5 s) or 90 s end the wait, and
-Stop cancels it (the text goes back in the box). The chat's menu in Tandem has only the model: it always sends the
-page (the manual course's "Don't share" doesn't apply) and compacts by itself.
-
-The day's cards: a rail on the chat page's right edge (the Playground canvas's own rail, ticks and tip), today's by
-default, with a day filter on top (a pop-up of the days with cards, "Today" first; back to today on the next visit);
-a tick opens that card in the panel (`#/de/tandem/cards/<YYYY-MM-DD>/<n>`), where the canvas shows only the card on
-stage and the panel's header has the same day filter. Alt+↑ / Alt+↓ move between the day's cards (from the chat they
-open the last or the first); Esc closes the panel. A past day's cards are for looking back: finished ones with their
-feedback, unfinished ones not workable there; any of them, and a finished one today, has "Do it again", which sets it
-on today's canvas (`ag/card {again}`) and tells the teacher with an "[App]" line. `#/de/playground/ag-…` redirects to
-the day's cards. No rail under 900px (the shortcuts still work).
-
-### 4.3 Tools in the chat (`static/js/assistant.js`, for `ag:` threads only)
-
-- `assistant.py` publishes `assistant.tool` and `assistant.tool_result`; for `mcp__tandem__*` calls the result event
-  carries the result's text. Each such call is one quiet line in its place in the reply: while it runs, a calm line of
-  what it's doing ("Preparing a card…", "Opening a page…"), then its result ("Opened: Hallo! · Grammar", "Reminder set
-  for 8 Dec", "Not marked: …"; the teacher's ids are left out of the line; a refusal says what didn't happen). Lines
-  that opened something link to it. The lookups (search_cards, get_card, list_reminders) stay out of the text, as a
-  Read does: the working line says them.
-- No fix loop for tools: the teacher has the refusal in the same turn. A stray tagged fence in a Tandem reply is hidden,
-  never applied; the Tutor and the Playground teacher keep their blocks.
-- The page follows the server (`teacher-mode.js` `showScreen`): `de.agentic {do: "open"}` opens the page in every Tandem
-  window of the learner, recorded as what the teacher opened (for the unfinished report); `ag/state.screen` brings it
-  to a window opened later, once. A reply lost by the page (the tab closed or reloaded while it came; "Interrupted")
-  is filled in from the log when Tandem opens again.
-- For every thread, the streamed text is settled before it's rendered: a fence still arriving, an open bold or code
-  span, a half-written link, a table without its separator row are held back or closed; the blocks the Tutor and the
-  Playground teacher write show a placeholder while they stream ("Preparing a card…").
-
-Exercises are cards, never chat (AG_PROMPT and PLAN_SYSTEM say so, with the reason: a card records the result, which
-feeds the measures and the history; the chat records nothing).
-
-### 4.4 Reports from the app
-
-- `DeutschAPI.log` also publishes `de.activity` `{profile, type, ts}` on the hub.
-- In Tandem, `teacher-mode.js` listens: on activity it waits 1.5 s (so a step's lines arrive together), asks
-  `GET ag/report?after=<last reported ts>`, and when there is text sends it with `tell(text, agThread, "app")`.
-  `tell` already queues while the teacher is answering.
-- Container cards keep the canvas's own report ("[Playground] Card n … done"), worded "[App]" for `ag-` sessions and
-  with how long it took ("done, took 4 min": the card's `created` to its `done_at`, the server's times).
-- Closing what the teacher opened sends nothing: the learner may close a page or a card whenever they like. The
-  status goes with their next message: the page's own context says what is open, the server's `open_card` section
-  says whether a card of the teacher's still waits on today's canvas, and the chat page's context notes what they
-  closed without finishing.
-- "[App]" messages render as one small event line in the chat (not a learner bubble), expandable to the full text.
-
-### 4.5 The canvas for container sessions (`language/static/js/playground.js`)
-
-For a session whose id starts `ag-`: no clock, no time line in messages, no End / Continue / Delete, no kickoff, no
-"Next card" button (the teacher decides), title "From your teacher", back link to `#/de/tandem`. Everything else
-as it is, including "Save to do again later" (the bookmark) on every card, today's or a past day's (the past-day
-placeholder has it too). `save_drill` marks the source card (`card.drill`) so the bookmark shows filled on reopen and a
-second save is no duplicate; deleting the drill unmarks it.
-
-### 4.6 Elsewhere
-
-- `static/index.html`: the sidebar item, after Today: `<a class="nav-item" href="#/de/tandem"
-  data-nav="de/tandem">` with an existing icon and the name "Tandem".
-- Unit page (`unit.js` `clearRow`): when the payload has `teacher`, a meter the teacher confirmed carries a small
-  mark and its title says so ("Confirmed by your teacher on 5 Dec"); a unit done with the teacher shows "Completed
-  with your teacher" in the head. The course map (`path.js`) marks such units quietly. Nothing shows for learners who
-  never used Tandem.
-- Today (`today.js`): when Tandem was used and something is due or open, one quiet line: "Your teacher has 3
-  things waiting", linking to `#/de/tandem`. No Claude call.
-- Settings: a Tandem section: one line on what it is, the muted usage note, and "Reset Tandem…": an app modal with
-  two choices, "The conversation only" (default) and "The conversation and its memory", and a danger "Reset" →
-  `POST ag/reset`; then a toast, the local Tandem chat dropped (shown again
-  empty when Tandem is on screen), the Tandem window's session keys cleared.
-- Memories (`mind.js`): once Tandem was used, a Tandem tab (after Current): an explanation line with a link to
-  Settings, "Its notes", "Today" (tasks, open first), "Reminders" (Due with lateness, Coming up by date or trigger,
-  closed in the last two weeks folded), "Done with your teacher" (sections per unit). Read-only, except a remove button
-  on open tasks and reminders (confirm → `ag/memory/remove`). It follows the teacher's changes live (`de.agentic` events,
-  other than `open`, reload `ag/memory`).
-- The Plan overview (`#/de/tandem/plan`) shows due reminder texts ("due today", "N days late"), the waiting count and
-  a link "All of it in Memories" (opens the Tandem tab).
-- Settings (`settings.js`, `deutsch.py` `SETTINGS` and its validation): `background_model` (`sonnet` default; the
-  same choices as the panel's model picker), described as "Used for the daily plan and for keeping your memories".
-  `mind.py`'s three `model="sonnet"` (ingest, lint, import) and the planner read it.
-- Endless thread in the browser: for `ag:` threads `persist` keeps the latest 150 entries; "Earlier messages" at the
-  top of the chat loads older ones from `ag/chat` (rendered plain, blocks hidden).
-- `README.md`: a short paragraph under the feature list. `language/docs/DESIGN.md`: a section pointing here.
-
-## 5. Phases
-
-Each phase ends with every `language/tools/check_*.py` passing (run them all), `node --check` clean on every changed
-`.js` file, and the server starting on a throwaway progress folder.
-
-| Phase | Scope | Done when |
+| | The conversation only | The conversation and its memory |
 |---|---|---|
-| 1 | Server core: `agentic.py` (store, sections and gate, timeline, sweep, context sections, routes, container cards, report, chat log), the Coach and `AG_PROMPT`, the assistant hooks, the `ag` profile wiring, privacy rules, `de.activity`, the `background_model` setting (stored and validated only), `check_agentic.py` | the new check covers every rule in §3.1 to §3.3 with Claude stubbed, and passes |
-| 2 | The planner (stage 2), its scheduling and claim, the background model in `mind.py` and the planner, checks for both | `check_agentic.py` covers once-a-day, the 7-day skip, the claim, stable ids, failure back-off; `check_mind.py` still passes |
-| 3 | Front end: §4 | a Tandem session works end to end in the browser against a throwaway folder |
-| 4 | Live verification with real Claude calls, fixes, docs (trim this file to what was built) | the test script below passes by hand |
+| `chat.jsonl` | Moved to the trash | Moved to the trash |
+| What the teacher had seen | `seen.ts`, `states`, `srv` and `screen` forgotten; the day history (`seen.day`, `prev_day`) kept, so `today` still knows when they last talked | Forgotten with the plan |
+| Plan, notes, tasks, reminders, sections done | Kept | `plan.json` copied to the trash and emptied (`used` stays); one that can't be read is moved as it is |
+| The teacher's cards | Kept | `cards.md` and every `playground/ag-*` container, with its photos and clock, moved. Saved drills stay (the learner's own copies), no longer pointing at their card |
+| A planner still running | Lands as usual | Finds its claim gone; its result is dropped |
 
-Phases 2 and 3 can run at the same time after phase 1 (they touch different files: 2 is `agentic.py`'s planner part,
-`mind.py`, checks; 3 is `static/` and `language/static/`, plus `index.html`).
+A conversation-only reset of a plan that can't be read is refused, and leaves everything where it was.
 
-### End-to-end script (phase 4)
+**Every window forgets.** Only once the reset is done, server.py drops the conversation's assistant thread (stopping
+a reply in flight) and publishes `assistant.reset {thread}`. Every open window hears it and clears its copy of the
+chat, its "Earlier messages" and what it kept about Tandem (the report cursor, what the teacher opened, the screen, the
+closed line, the day of cards on show). A window that finds the server's log empty while it still shows a
+conversation starts afresh too.
 
-1. Open Tandem on a fresh profile and write "hi": it waits for the day's plan, then the teacher greets, says how
-   Tandem works and asks where to begin.
-2. The teacher shows unit 1's words; do the step; an "[App]" line appears and the teacher reacts.
-3. Ask a question mid-exercise: the teacher answers without giving the key away.
-4. The teacher sends an ad-hoc card; submit it; it reacts.
-5. Ask it to mark a section done that isn't ready: refused with the reason. Bring one to its bar: marked, and the
-   unit page shows the confirmation.
-6. "Remind me of this in 3 days": a reminder is stored with a fixed date; not readable by the tutor's process.
-7. Leave to manual mode, do a grammar step, come back: the teacher knows (since_last_time) without a visible message.
-8. Force a compaction (the panel's Summarize): the next reply still knows the plan, tasks and section states.
-9. Move the clock (a test hook or edited file dates): the reminder is due, the planner makes tasks, and they reach
-   the teacher with the first message of the day.
+**The epoch covers what missed the event.** Every reset writes a new random `epoch` into `plan.json`. The assistant
+keeps, per thread, the epoch it last saw; before a send or a compact it compares it with the profile's, and when it
+differs (a reset from another window, or on the other server) it forgets the thread's session. A session a page hands
+back is resumed only with the epoch it was started under (`assistant.init` carries it; the page sends it back). A reply
+from a process started under an older epoch isn't logged, and that process's tool calls are refused. A store that
+can't be read isn't a reset: nothing is forgotten.
 
-## 6. Constraints for whoever builds this
+## 15. Elsewhere in the app
 
-- Python standard library only; vanilla JS modules; no new dependencies; no build step.
-- Match the code's style: module docstrings that explain the design, comments that say why, small helpers.
-- Never read or write the real learner data (`language/content/progress`, `profiles/`): checks and trial runs use a
-  temporary folder (`DEUTSCH_PROGRESS`), and trial servers use port 8799 and their own `--workspace`.
-- Nothing personal in tracked files (no names, no `/Users/…` paths, no usage numbers).
-- Format ids, the bundle id and config folders named `language-hub` stay as they are.
-- Don't commit or push; leave the work in this checkout.
-- Deviations from this plan are fine when the code shows a better way: note each one, with the reason, in the
-  final report.
+- **Sidebar** (`static/index.html`): "Tandem", after Today, `href="#/de/tandem"`. While in Tandem it stays the active
+  item whatever the panel shows.
+- **Today** (`today.js`): once Tandem was used and something is waiting (open tasks and due reminders, from
+  `ag/state?peek=1`, never starting a plan), one quiet line, "Tandem: your teacher has 3 things waiting".
+- **Memories** (`mind.js`): once Tandem was used, a Tandem tab after Current: a line explaining it (with a link to
+  Settings to clear it all), "Its notes", "Today" (tasks, open first, then those closed today), "Reminders" (Due with
+  lateness, Coming up by date or trigger in plain words, closed in the last two weeks folded), "Done with your
+  teacher" (sections per unit). Read-only, except a remove button on open tasks and reminders (with a confirm). It
+  follows the teacher's changes live (`de.agentic` events other than `open`). Evidence from Tandem is credited to
+  "Tandem" and to "Tandem cards, <day>".
+- **Settings** (`settings.js`, `deutsch.py` `SETTINGS`): `background_model` ("Default", Opus, Sonnet, Haiku; Sonnet
+  by default, stored as the alias `sonnet`), "Used for Tandem's daily plan and for keeping your memories": the planner
+  and the Learner Mind's maintainer read it. The Tandem section has one line on what it is, the note that it uses more
+  Claude usage than working on your own, and "Reset Tandem…" (§14).
+
+## 16. Routes
+
+`deutsch.py` hands every `ag/…` path to `Agentic.get` / `Agentic.post`, as it does `pg/…`. All of them need the app's
+window cookie (§4) except `ag/tool`, which needs the secret.
+
+| Route | Does |
+|---|---|
+| `GET ag/state[?peek=1]` | Runs `sweep`, starts today's plan when missing (not with `peek`) → `{thread, used, container, course, tasks (open), done_today (the tasks closed as done today, in the day's order), timeline (due), waiting, next_due, planning, planned, plan_wait, gap_days, screen, reviews_due}`. `plan_wait`: today's plan is missing and a planner is on it; false when it can't come (never used, idle a week, backing off, failed for the day) |
+| `POST ag/enter` | Sets `used`, then `ag/state` |
+| `GET ag/report?after=<ts>` | `{text, upto}` (§11) |
+| `GET ag/chat?before=<n>&limit=<n>` | Older turns for "Earlier messages" (at most 200 a page) → `{turns, total, more}` |
+| `GET ag/cards` | The days with cards (§6) |
+| `POST ag/again {ref}` | "Do it again" → `{card, sid, again}` |
+| `GET ag/memory` | The learner's view of the plan, in display order, targets and triggers in words |
+| `POST ag/memory/remove {kind, id}` | The learner removes a task or a reminder → the view again |
+| `POST ag/reset {memory}` | Reset (server.py, §14) |
+| `POST ag/tool {profile, name, input, epoch}` or `{profile, list: true}` | The teacher's tools (server.py, the secret, §4) → `{text, isError}` or the tool list |
+
+## 17. The checks
+
+`language/tools/check_agentic.py` runs against a throwaway progress folder with Claude stubbed out
+(`DEUTSCH_MIND_WORKER=0`; nothing outside the temporary folder is written):
+
+```
+python3 language/tools/check_agentic.py
+```
+
+It covers the store (locking, atomic writes, a file that can't be read or is misshapen never overwritten, two
+processes at once); every timeline rule and limit and every op with its refusals; the gate and the unit payload's
+`teacher`; the containers and the card index; the context sections through the Coach (hashing, `since_last_time` once,
+`recent_chat`, the cap); reports and their claim; the conversation's log and its pages; the privacy rules in every
+other Claude process's arguments; the Learner Mind's ingest without the tool calls; a system prompt that stays the
+same all day; the assistant's hooks and the tool lines in the log; the thread's profile and its deletion; the launch
+link's cookie; what outlives a reset (a reply in flight, a window's old session, an old card's photo search);
+`de.activity` and `background_model`; and stage 2 (once a day, the claim and its takeover, the 7-day skip, stable ids,
+every check on a bad answer, the back-off, the background thread, the model passed, the `de.agentic` event, and that
+a failure leaves `ag/state` and the context sections working). It prints each failed check and exits 1 if there were
+any. The other `check_*.py` scripts cover the rest of the course and should stay green with Tandem in place.

@@ -104,7 +104,9 @@ def context_block(sections, label, mode, old, rp_line="", cap=None):
     cap: its length at most (CONTEXT_CHARS by default; Teacher mode's carries the course and its plan too).
     kind: "full" (no hashes yet in this session: all of it), "changes" (only the sections whose hash differs,
     plus a line naming the unchanged and the removed ones), "unchanged" (one short line), "off" (they
-    switched it off: only the mode and role-play lines, if any, and the stored hashes stay)."""
+    switched it off: only the mode and role-play lines, if any, and the stored hashes stay). A block past the cap is
+    cut: the sections that didn't fit whole keep their old hashes (and aren't among those sent), so they go again with
+    the next message."""
     mode_line = ([MODES[mode]] if mode in MODES else []) + ([rp_line] if rp_line else [])
     if sections is None:
         return ("<app-context>\n%s\n</app-context>" % "\n".join(mode_line) if mode_line else ""), "off", [], [], None
@@ -114,7 +116,8 @@ def context_block(sections, label, mode, old, rp_line="", cap=None):
     kind = "full" if not old else "changes" if sent or gone else "unchanged"
     if kind == "unchanged" and mode in ("", "still") and not rp_line:
         return '<app-context unchanged="true"%s/>' % (' timed="on"' if mode else ""), kind, [], [], hashes
-    lines = mode_line + (["where: " + str(label)] if label and kind != "unchanged" else []) + readable({k: sections[k] for k in sent})
+    head = mode_line + (["where: " + str(label)] if label and kind != "unchanged" else [])
+    lines = head + readable({k: sections[k] for k in sent})
     if kind != "full":
         keep = [k.replace("_", " ") for k in sections if k not in sent]
         lines += (["Unchanged since my last message: " + ", ".join(keep)] if keep else []) + (
@@ -122,6 +125,19 @@ def context_block(sections, label, mode, old, rp_line="", cap=None):
     block = defang("\n".join(lines))
     cap = cap or CONTEXT_CHARS
     if len(block) > cap:
+        # A section that doesn't fit whole wasn't seen: it keeps the hash it had (or none), so the next message sends
+        # it again rather than calling it unchanged.
+        pos, cut = len("\n".join(head)), []
+        for k in sent:
+            pos += len("\n".join(readable({k: sections[k]}))) + 1
+            if pos > cap:
+                cut.append(k)
+        for k in cut:
+            if k in old:
+                hashes[k] = old[k]
+            else:
+                hashes.pop(k, None)
+        sent = [k for k in sent if k not in cut]
         block = block[:cap] + "\n… (cut)"
     return "<app-context>\n%s\n</app-context>" % block, kind, sent, gone, hashes
 

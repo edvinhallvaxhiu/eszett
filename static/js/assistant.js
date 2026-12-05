@@ -2,7 +2,7 @@
 // Pages describe themselves through pageContext (core.js); the server turns that into an
 // <app-context> block and sends only what changed since the last message.
 import { $, api, esc, store, ICONS, renderMarkdown, toast, pageContext, go, modKey, hydrateIcons, nextFrame, modal, confirmDialog, refreshBadges, render, isoDate } from "./core.js";
-import { isTeacherMode, agThread, leaveTeacherMode } from "./teacher-mode.js";
+import { isTeacherMode, agThread, leaveTeacherMode, forgetTandemWindow } from "./teacher-mode.js";
 
 /* Conversations are threads: one per learner's German teacher ("de", "de:<id>"), one per Playground session
    ("pg:<id>:<session>") and Teacher mode's endless one ("ag:<id>"), each with its own Claude session on the server. The
@@ -23,10 +23,16 @@ function thread(key) {
     // If it has none on record, the next message hands it this one to resume. (Teacher mode's conversation never starts
     // afresh: its log is the server's, and a new session carries on from it, so what's shown stays.)
     if (serverSessions?.[key] && t.session && serverSessions[key] !== t.session)
-      Object.assign(t, isAg(key) ? { session: serverSessions[key] } : { entries: [], session: null, roleplay: null });
+      Object.assign(t, isAg(key) ? { session: serverSessions[key], epoch: null } : { entries: [], session: null, roleplay: null });
     // A reply still coming in when the page was left isn't waited for here any more (initAssistant takes it up
-    // again if the server is still answering it); otherwise it would say "Thinking…" for good.
-    for (const e of t.entries) if (e.pending) { e.pending = false; if (!e.parts?.length && !e.meta) e.meta = "Interrupted"; }
+    // again if the server is still answering it); otherwise it would say "Thinking…" for good. In Tandem every reply
+    // that hadn't ended is marked (live: set until its done), so recoverReplies fills in the whole of it from the log;
+    // elsewhere only one that had nothing yet. (resumed: initAssistant sets it again, after this, on one really resumed.)
+    for (const e of t.entries) {
+      delete e.resumed;
+      if (isAg(key) && (e.pending || e.live)) { e.pending = false; delete e.live; if (!e.meta) e.meta = "Interrupted"; }
+      else if (e.pending) { e.pending = false; if (!e.parts?.length && !e.meta) e.meta = "Interrupted"; }
+    }
     threads.set(key, t);
   }
   return threads.get(key);
@@ -42,13 +48,25 @@ const chat = {
 const persist = (key = shown) => {
   const t = thread(key);
   let entries = t.entries.filter((e) => !e.transient);
-  if (isAg(key)) entries = entries.slice(-AG_KEEP);
-  store.set("chat.t." + key, { entries, session: t.session, roleplay: t.roleplay, ...(t.lastTurn ? { lastTurn: t.lastTurn } : {}) });
+  if (isAg(key) && entries.length > AG_KEEP) {
+    entries = entries.slice(-AG_KEEP);
+    // (the kept ones start with a message: a reply whose message was cut is the log's, and shows under Earlier messages)
+    const i = entries.findIndex((e) => e.role === "user");
+    if (i > 0) entries = entries.slice(i);
+  }
+  // (Tandem: a reply that has ended keeps only the calls that left something to click; the others showed nothing after
+  // their result, and aren't kept either. One still coming keeps them all, as it may be taken up again after a reload.)
+  if (isAg(key)) entries = entries.map((e) => (e.role === "assistant" && e.parts?.some((p) => p.kind === "tool" && !leavesMark(p))
+    && !e.pending && !e.live && !e.resumed && e !== t.current ? { ...e, parts: e.parts.filter((p) => p.kind !== "tool" || leavesMark(p)) } : e));
+  // (epoch: the reset the session was started after, assistant.init: the server resumes a session only with its own)
+  store.set("chat.t." + key, { entries, session: t.session, epoch: t.epoch ?? null, roleplay: t.roleplay, ...(t.lastTurn ? { lastTurn: t.lastTurn } : {}) });
 };
 
 /** Show the conversation of `key` (the page decides: a Playground session has its own; in Teacher mode, the teacher's). */
 function showThread(key) {
   if (key === shown) return;
+  // (a message held for the day's plan was Tandem's: leaving it ends the wait now, the text back in the box)
+  if (planHold && key !== shown) planHold.cancel();
   shown = key;
   pinnedEntry = null;
   renderModeChip();
@@ -135,12 +153,13 @@ export async function ask(text, opts = {}) {
 
 /** A message from the app itself to the conversation on screen (the Playground reporting a submitted card). While an
     answer is still coming it waits for it, and goes only if that conversation is still the one on screen. text may be
-    a function, called when the message goes (so what it says, like the time, is as of then). */
+    a function, called when the message goes (so what it says, like the time, is as of then). extra: keys added to the
+    message's context (Tandem's report: how far it reported, which the server notes only once the report is sent). */
 const queued = [];
-export function tell(text, key = shown, origin = "canvas") {
-  if (chat.busy) { queued.push({ text, key, origin }); return; }
+export function tell(text, key = shown, origin = "canvas", extra = null) {
+  if (chat.busy) { queued.push({ text, key, origin, extra }); return; }
   if (key !== shown) return;
-  send(typeof text === "function" ? text() : text, origin);
+  send(typeof text === "function" ? text() : text, origin, extra);
 }
 /** The assistant is free again (an answer ended, or the conversation was reset): the next queued message goes, in
     order. One for a conversation no longer on screen is dropped, and the one after it goes instead; if the assistant
@@ -150,7 +169,7 @@ function sendQueued() {
   setTimeout(() => {
     while (queued.length && !chat.busy) {
       const q = queued.shift();
-      if (q.key === shown) return send(typeof q.text === "function" ? q.text() : q.text, q.origin);
+      if (q.key === shown) return send(typeof q.text === "function" ? q.text() : q.text, q.origin, q.extra);
     }
   }, 300);
 }
@@ -230,7 +249,7 @@ function dropOtherPending(keep) {
   try { for (const k of Object.keys(sessionStorage)) if (k.startsWith(PENDING) && k !== PENDING + keep) sessionStorage.removeItem(k); } catch {}
 }
 
-async function send(text, origin = null) {
+async function send(text, origin = null, extra = null) {
   text = text.trim();
   if (!text) return;
   if (chat.busy) return toast("Wait for the current answer, or press stop");
@@ -243,6 +262,7 @@ async function send(text, origin = null) {
   const ending = !origin && !!chat.roleplay && text.length <= 80 && RP_END_RX.test(text);
   if (ending) { chat.roleplay = null; persist(); renderModeChip(); } // the server then says it ended: debrief now
   const { payload, ctx } = pagePayload();
+  if (extra) payload.context = { ...(payload.context || {}), ...extra }; // (even with nothing else shared: the server needs it)
   if (ending) payload.timed = false; // the message that ends a role-play is part of it
   if (clicked.length && payload.context) { payload.context.learner_clicked = clicked.join("; "); clicked = []; }
   $("#as-undo")?.remove();
@@ -252,7 +272,7 @@ async function send(text, origin = null) {
   setBusy(true);
   try {
     askedIn = shown;
-    await api("/api/assistant/send", { text, page: payload, model: $("#model").value, thread: shown, session: chat.session, origin });
+    await api("/api/assistant/send", { text, page: payload, model: $("#model").value, thread: shown, session: chat.session, epoch: thread(shown).epoch ?? null, origin });
     if (chat.roleplay?.start) { chat.roleplay.start = false; persist(); }
   } catch (e) {
     setBusy(false);
@@ -266,16 +286,17 @@ async function send(text, origin = null) {
 }
 
 /* ================= Tandem: the day's first message waits for the day's plan =================
-   Once a local day: GET ag/state (which starts the planner when today's plan is missing) says whether a plan is on its
-   way (plan_wait). If it is, the message shows at once with a quiet line in place of "Thinking…", and goes to the
-   teacher once the plan has landed (de.agentic). Never for long: a failed run (de.agentic failed), a planner that stops
-   being on it (asked again every 5 s) or 90 seconds end the wait; Stop cancels it and puts the text back in the box. */
+   Once a local day: POST ag/enter (writing to the teacher is use, so a week away doesn't stop the plan; it starts the
+   planner when today's plan is missing) says whether a plan is on its way (plan_wait). If it is, the message shows at
+   once with a quiet line in place of "Thinking…", and goes to the teacher once the plan has landed (de.agentic). Never
+   for long: a failed run (de.agentic failed), a planner that stops being on it (asked again every 5 s) or 90 seconds
+   end the wait; Stop, or leaving Tandem, cancels it and puts the text back in the box. */
 let planReadyDay = null, planHold = null;
 const PLAN_WAIT_MAX = 90000;
 async function waitForPlan(text) {
   const today = isoDate();
   if (planReadyDay === today) return true;
-  const st = await api("/api/de/ag/state").catch(() => null);
+  const st = await api("/api/de/ag/enter", {}).catch(() => null);
   if (!st?.plan_wait) { planReadyDay = today; return true; }
   const key = shown, t = thread(key);
   const u = { role: "user", text, transient: true, held: true }, a = { role: "assistant", parts: [], pending: true, transient: true, waitPlan: true };
@@ -298,7 +319,8 @@ async function waitForPlan(text) {
   if (pinnedEntry === u) pinnedEntry = null;
   setBusy(false);
   renderChat();
-  if (!proceed) { // (Stop: what they wrote is back in the box)
+  // (Stop, or Tandem left meanwhile, whose message it was: what they wrote is back in the box, sent to no one)
+  if (!proceed || shown !== key || !isTeacherMode()) {
     const prompt = $("#prompt");
     if (!prompt.value.trim()) { prompt.value = text; prompt.dispatchEvent(new Event("input")); }
     return false;
@@ -332,7 +354,8 @@ export function onAssistantEvent(type, data) {
       if (t.entries.length) dirtyEntries.add(t.entries[t.entries.length - 1]); // (its Retry goes)
       t.entries.push({ role: "user", origin: data.origin, text: data.text, context: data.context, gone: data.gone, kind: data.kind, contextBlock: data.contextBlock, roleplay: data.roleplay });
       if (here && !quiet) pinnedEntry = t.entries[t.entries.length - 1];
-      t.current = { role: "assistant", parts: [], pending: true };
+      // (Tandem: live until its done, saved with it, so a reply that ended while the page was away is recovered whole)
+      t.current = isAg(key) ? { role: "assistant", parts: [], pending: true, live: true } : { role: "assistant", parts: [], pending: true };
       t.entries.push(t.current);
       setBusy(true);
       break;
@@ -345,9 +368,11 @@ export function onAssistantEvent(type, data) {
       break;
     case "assistant.compacted":
       if (cur?.compact) cur.compact = { done: true, before: data.before, after: data.after };
+      if (isAg(key)) compactedAg(key, t, cur, data);
       break;
     case "assistant.init":
       t.session = data.session;
+      t.epoch = data.epoch ?? null;
       if (data.model) t.model = data.model;
       break;
     case "assistant.text_start":
@@ -372,7 +397,15 @@ export function onAssistantEvent(type, data) {
       break;
     }
     case "assistant.tool_result":
-      if (cur) { const t = cur.parts.find((p) => p.kind === "tool" && p.id === data.id); if (t) { t.done = true; t.isError = data.isError; if (data.text != null) t.text = data.text; } cur.pending = true; }
+      if (cur) {
+        const t = cur.parts.find((p) => p.kind === "tool" && p.id === data.id);
+        if (t) {
+          t.done = true; t.isError = data.isError;
+          if (data.text != null) t.text = data.text;
+          t.day ??= isoDate(); // (the day its card went into: the pill links there on any later day too)
+        }
+        cur.pending = true;
+      }
       break;
     case "assistant.error":
       (cur || t.entries[t.entries.length - 1] || { parts: [] }).parts?.push({ kind: "error", message: data.message, retry: true });
@@ -380,6 +413,7 @@ export function onAssistantEvent(type, data) {
     case "assistant.done":
       if (cur) {
         cur.pending = false;
+        delete cur.live;
         if (cur.resumed) settleResumed(cur, data.text);
         if (data.isError) {
           const t = cur.parts.find((p) => p.kind === "text" && p.text.trim() === (data.message || "").trim());
@@ -414,11 +448,17 @@ export function onAssistantEvent(type, data) {
       clearPending(key); t.lastTurn = null;
       t.entries = [];
       t.session = null;
+      t.epoch = null;
       t.current = null;
       t.roleplay = null;
       streaming.clear();
-      setBusy(false);
+      // (a reply coming in another conversation isn't over because this one was reset)
+      if (!busyThread || busyThread === key) setBusy(false);
       sendQueued();
+      // Tandem reset (here or in another window): its earlier messages and what this window knew of its pages go too.
+      if (isAg(key)) { earlier.delete(key); if (here) renderEarlier(); }
+      if (key === agThread()) forgetTandemWindow();
+      pruneMarks(); // (its pills and lines let go: nothing will draw them again)
       if (here) renderModeChip();
       break;
   }
@@ -470,12 +510,17 @@ async function applyCards(entry, key) {
 
 /* ================= Tandem's tools in the chat =================
    The teacher acts through tools (language/app/tandem_tools.py → POST ag/tool, applied on the server whether or not a
-   page is open). Each call of one of them is one quiet line in its place in the reply: while it runs, a calm line of
-   what it's doing ("Preparing a card…"); then its result, the same line the teacher read ("Opened: Hallo! · Grammar",
-   "Not marked: …"). Its lookups (search_cards, get_card, list_reminders) stay out of the text, as a Read does: the working
-   line says them. A stray tagged fence in a Tandem reply (from habit) is hidden, never applied. */
+   page is open). Only what the learner can click stays in the chat: a card the teacher put on the canvas (give_card,
+   replace_card, repeat_card) or opened (open_card) is a pill that opens it, and a page it opened (open_page) the same pill
+   with an arrow. That pill is the card's or the page's mark in the conversation for good, after a reload too. Every other
+   call (a section marked done, a reminder, a task, the notes, a memory) leaves nothing: while it runs a quiet line says
+   what it's doing ("Noting it…"), and when its result comes the line fades away, done or refused; the teacher's own words
+   say what came of it, and what it changed shows where it belongs (the Plan overview, the unit's meters, Memories: the
+   server's de.agentic events). Its lookups (search_cards, get_card, list_reminders) stay out of the text, as a Read does:
+   the working line says them. A stray tagged fence in a Tandem reply (from habit) is hidden, never applied. */
 const AG_STRAY_RX = /```(show|card|done|plan|mind|action)[ \t]*\n([\s\S]*?)\n```[ \t]*(?=\n|$)/g;
 const AG_STRAY_OPEN_RX = /```(show|card|done|plan|mind|action)[ \t]*\n[\s\S]*$/;
+// (each tool's icon and its line while it runs; give_card and replace_card have the pill instead)
 const TANDEM_TOOL = {
   open_page: ["arrowRight", "Opening a page…"], open_card: ["arrowRight", "Opening a card…"],
   give_card: ["wand", "Preparing a card…"], replace_card: ["wand", "Changing the card…"], repeat_card: ["wand", "Setting the card again…"],
@@ -483,48 +528,339 @@ const TANDEM_TOOL = {
   add_reminder: ["calendar", "Noting it…"], update_reminder: ["calendar", "Noting it…"], add_task: ["calendar", "Noting it…"],
   update_task: ["calendar", "Noting it…"], write_notes: ["calendar", "Noting it…"],
 };
-const TOOL_REFUSED = { open_page: "Page not opened", open_card: "Card not opened", give_card: "Card not placed", replace_card: "Card not changed",
-  repeat_card: "Card not set again", remember: "Not noted" };
+const TANDEM_MARK = new Set(["open_page", "open_card", "give_card", "replace_card", "repeat_card"]); // (what leaves a pill)
 const TANDEM_LOOKUP = { search_cards: "Looking through your cards…", get_card: "Looking at an earlier card…", list_reminders: "Looking at the plan…" };
+// (the card types as the cards name themselves: language/static/js/cards/index.js TYPES)
 const CARD_KIND = { reading: "Reading", headings: "Headings", ads: "Ads and situations", opinions: "Who thinks what", gap_text: "Gap text",
   listening: "Listening", dictation: "Dictation", ear: "Ear training", picture: "Describe the picture", roleplay: "Role-play",
   dialogue: "Guided dialogue", presentation: "Short talk", question_cards: "Question cards", shadowing: "Shadowing", email: "Email",
   form: "Form", forum: "Forum post", essay: "Essay", picture_story: "Picture story", register: "Formal or informal",
-  translation: "Translate into German", exercises: "Exercises", lesson: "Mini lesson", words: "Words" };
+  translation: "Translate into German", exercises: "Exercises", lesson: "Mini lesson", words: "Words from this session" };
 const tandemTool = (name) => (String(name || "").startsWith("mcp__tandem__") ? name.slice(13) : null);
-/** Where a tool's line leads, when it opened something. */
+/** Whether a tool call stays in the chat: a card or a page it put there, to open. */
+const leavesMark = (part) => part.kind === "tool" && TANDEM_MARK.has(tandemTool(part.name)) && !!part.done && !part.isError;
+/** Where a tool's pill leads. */
 function toolHref(tool, part) {
-  if (tool === "open_page") return String(part.input?.href || "") || null;
+  if (tool === "open_page") {
+    // (as the server read it, page_label: "/de/review" and "de/review" are the app's routes, never a server path)
+    let h = String(part.input?.href || "").trim();
+    if (/^\/?de(\/.*)?$/.test(h)) h = "#" + (h.startsWith("/") ? "" : "/") + h;
+    return h.startsWith("#/de") ? h : null;
+  }
   const m = /^(ag-(\d{4})(\d{2})(\d{2}))#(\d+)$/.exec(String(part.input?.ref || ""));
   if (tool === "open_card" && m) return `#/de/tandem/cards/${m[2]}-${m[3]}-${m[4]}/${m[5]}`;
+  if (!/^(give|replace|repeat)_card$/.test(tool)) return null;
+  // (the result names its card's container, "Card 2 (ag-YYYYMMDD#2) …": a card left open past midnight is changed on
+  // its own day; a result from before it said so falls back to the day it came, then today)
+  const c = /^Card (\d+) \(ag-(\d{4})(\d{2})(\d{2})#\d+\)/.exec(part.text || "");
+  if (c) return `#/de/tandem/cards/${c[2]}-${c[3]}-${c[4]}/${c[1]}`;
   const n = /^Card (\d+) /.exec(part.text || "");
-  if (/^(give|replace|repeat)_card$/.test(tool) && n) return `#/de/tandem/cards/${isoDate()}/${n[1]}`;
-  return null;
+  return n ? `#/de/tandem/cards/${part.day || isoDate()}/${n[1]}` : null;
 }
-function toolLine(part) {
-  const tool = tandemTool(part.name), [ic, pending] = TANDEM_TOOL[tool] || ["check", "Working…"];
-  const href = part.done && !part.isError ? toolHref(tool, part) : null;
-  const el = document.createElement(href ? "a" : "div");
-  if (href) el.href = href;
-  if (!part.done && /^(give|replace)_card$/.test(tool || "")) {
-    // A card being written: a small card takes shape in the chat, its lines drawn one after the other; its kind and
-    // title show once the teacher has written them. It becomes the quiet line when the card is on the canvas.
-    const c = part.input?.card || {}, kind = CARD_KIND[c.type] || "";
-    el.className = "tm-build";
-    el.setAttribute("role", "status");
-    el.innerHTML = `<div class="tm-build-head"><span class="spark spin">${ICONS.spark}</span><span>${esc(part.writing || !c.title ? (tool === "replace_card" ? "Rewriting your card…" : "Writing your card…") : "Putting it on the canvas…")}</span></div>
-      ${c.title ? `<div class="tm-build-title de-text">${esc(c.title)}</div>${kind ? `<div class="tm-build-kind">${esc(kind)}${c.level ? ` · ${esc(c.level)}` : ""}</div>` : ""}` : `<i></i><i></i><i></i>`}`;
-  } else if (!part.done) {
-    el.className = "tm-line pending";
-    el.innerHTML = `${tool && /card$/.test(tool) ? `<span class="spark spin">${ICONS.spark}</span>` : ICONS[ic] || ""}<span>${esc(pending)}</span>`;
-  } else {
-    // (the teacher's ids, which it reads in the result, aren't the learner's; a refusal says what didn't happen first)
-    let text = String(part.text || "").replace(/ \((?:[tk][0-9a-f]{6}(?:, )?)+\)$/, "");
-    if (part.isError && !/^Not /.test(text)) text = `${TOOL_REFUSED[tool] || "Not done"}: ${text}`;
-    el.className = "tm-line" + (part.isError ? " bad" : "");
-    el.innerHTML = `${ICONS[part.isError ? "alert" : ic] || ""}<span>${esc(text || "Done")}</span>`;
+/** The card a call placed or opened, as its pill names it: {n, title, type, level}. Its number and title are the result's
+    ("Card 2 (ag-…#2) on the canvas: …", "Opened card 2 of 5 Dec: …"); its kind and level the call's own card, or, for one
+    set again or opened (whose call names only its ref), looked up once (lookUpCard). */
+function cardOf(part) {
+  const c = part.input?.card || {}, seen = part.card || {}, text = String(part.text || "");
+  const m = /^Card (\d+)(?: \(ag-\d{8}#\d+\))? [^:]*: (.*)$/.exec(text) || /^Opened card (\d+) of [^:]*: (.*)$/.exec(text);
+  const title = c.title || seen.title || (m ? m[2].replace(/ \(its photo is being found\)$/, "") : "");
+  return { n: m ? +m[1] : null, title, type: c.type || seen.type || "", level: c.level || seen.level || "" };
+}
+/** What a pill says and is named: "Der neue Nachbar · Essay · A2", "Open card 1: Der neue Nachbar"; a page's "Hallo! · Words". */
+function pillLabel(tool, part) {
+  if (tool === "open_page") {
+    const page = String(part.text || "").replace(/^Opened: /, "") || "the page";
+    return { text: page, name: `Open ${page}` };
   }
-  return el;
+  const c = cardOf(part), kind = CARD_KIND[c.type] || "";
+  const title = c.title && c.title !== c.type ? c.title : ""; // (a card without a title is named by its type, on the server too)
+  return { text: [title, kind, c.level].filter(Boolean).join(" · ") || "Your card",
+    name: `Open ${c.n ? `card ${c.n}` : "the card"}: ${title || kind || "your card"}` };
+}
+const looked = new Set(); // tool-call ids whose card was looked up (once a window)
+function lookUpCard(part, entry, href) {
+  const m = /\/cards\/(\d{4})-(\d{2})-(\d{2})\/(\d+)$/.exec(href || "");
+  if (!m || !part.id || looked.has(part.id) || !ownThread(shown)) return;
+  looked.add(part.id);
+  api(`/api/de/pg/session/ag-${m[1]}${m[2]}${m[3]}`).then((s) => {
+    const spec = (s.cards || []).find((c) => c.n === +m[4])?.spec;
+    if (!spec) return;
+    part.card = { title: spec.title || "", type: spec.type || "", level: spec.level || "" };
+    saveEntry(entry);
+  }, () => {});
+}
+
+/* ---------- what stands for a call in the chat: a pill, or a quiet line ----------
+   One element per tool call (by its id), kept while the reply is drawn again and again as its text streams in:
+   renderEntry puts the same element back each time, so nothing in it restarts or jumps. All that moves in it is drawn by
+   one requestAnimationFrame loop from the clock (markFrame), not by CSS animations or transitions, which a browser
+   restarts or cuts when their element is taken out and put back; the loop runs only while something moves.
+   A card being written: three dots turn in a triangle, each with a fading trail, and a light circles the pill's hairline;
+   its words say what's happening, then the card's title. When the card is on the canvas the same pill settles: the dots
+   spiral in to one quiet dot, the light fades away, the words become the card's name, kind and level, and it is a link to
+   the card, the same height as before. A card refused fades out and is gone. Reduced motion: still dots, settled at once,
+   and what goes is gone at once. */
+const marks = new Map(); // tool-call id -> {key, el, kind: "pill" | "line", phase: writing | settling | settled | running | vanishing, …}
+const moving = new Set();
+let markRaf = 0;
+const PILL = { easeIn: 1400, settle: 2400, fade: 1200, swap: 300, comet: 3200, trail: 10, comets: 10 };
+const SVG_NS = "http://www.w3.org/2000/svg";
+const TAU = Math.PI * 2;
+const stillMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const smoother = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (x * 6 - 15) + 10); };
+const frac = (x) => x - Math.floor(x);
+function svgEl(tag, attrs) {
+  const e = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+function move(m) {
+  moving.add(m);
+  if (!markRaf) markRaf = requestAnimationFrame(markFrame);
+}
+function markFrame(now) {
+  markRaf = 0;
+  for (const m of moving) if (!(m.phase === "vanishing" ? stepVanish(m, now) : stepPill(m, now))) moving.delete(m);
+  if (moving.size) markRaf = requestAnimationFrame(markFrame);
+}
+/** The pill: an <a> (a link once there's something to open) over its hairline, the edge of an SVG that also carries the
+    light while a card is written; then the dots, or a page's arrow; then its words. */
+function makePill(key, icon = null) {
+  const el = document.createElement("a");
+  el.className = "tm-pill";
+  const ring = svgEl("svg", { class: "tm-pill-ring", "aria-hidden": "true", focusable: "false" });
+  ring.append(svgEl("rect", { class: "tm-pill-edge", x: 0, y: 0, width: "100%", height: "100%", rx: 10, pathLength: 100 }));
+  el.append(ring);
+  let fig = null;
+  if (icon) el.insertAdjacentHTML("beforeend", `<span class="tm-pill-icon">${icon}</span>`);
+  else {
+    fig = svgEl("svg", { class: "tm-pill-fig", viewBox: "-13 -8 26 16", width: 26, height: 16, "aria-hidden": "true", focusable: "false" });
+    fig.append(svgEl("circle", { cx: 0, cy: 0, r: 2.1 }));
+    el.append(fig);
+  }
+  const text = document.createElement("span");
+  text.className = "tm-pill-text";
+  el.append(text);
+  return { key, el, kind: "pill", phase: "settled", ring, fig, text, shown: "", want: "" };
+}
+/** A pill's words: changed at once while nothing moves; else the loop fades them out and the new ones in. */
+function setText(p, text) {
+  p.want = text;
+  if ((!p.shown || !moving.has(p)) && p.shown !== text) p.text.textContent = p.shown = text;
+}
+function startWriting(p) {
+  p.phase = "writing";
+  p.t0 = performance.now();
+  p.frame = 0;
+  p.hist = [[], [], []];
+  p.el.classList.add("writing");
+  p.el.setAttribute("role", "status");
+  const still = stillMotion();
+  p.fig.replaceChildren();
+  if (!still) {
+    // (each body's trail: the 10 places it was, every second frame; drawn under the heads)
+    const trails = svgEl("g", {});
+    p.trails = [0, 1, 2].map(() => Array.from({ length: PILL.trail }, (_, k) => {
+      const c = svgEl("circle", { r: (1.25 * 0.86 ** k).toFixed(3), opacity: 0 });
+      trails.append(c);
+      return c;
+    }));
+    p.fig.append(trails);
+    // The light: ten short dashes on the hairline's path, each a little behind the one before and fainter.
+    p.comet = svgEl("g", { class: "tm-pill-comet" });
+    p.comets = Array.from({ length: PILL.comets }, (_, i) => {
+      const r = svgEl("rect", { x: 0, y: 0, width: "100%", height: "100%", rx: 10, pathLength: 100, "stroke-dasharray": "3.2 96.8", opacity: (0.7 ** i).toFixed(4) });
+      p.comet.append(r);
+      return r;
+    });
+    p.ring.append(p.comet);
+  }
+  // (still: the three dots where they start, at their full size)
+  p.heads = [0, 1, 2].map((i) => {
+    const ph = (i * TAU) / 3;
+    const c = svgEl("circle", { cx: (9.5 * 0.72 * Math.cos(ph)).toFixed(2), cy: (6 * 0.72 * Math.sin(ph)).toFixed(2), r: 1.6 });
+    p.fig.append(c);
+    return c;
+  });
+  if (!still) { drawPill(p, p.t0); move(p); }
+}
+/** One frame of a pill that writes or settles; false once it has settled, or rests. */
+function stepPill(p, now) {
+  if (p.phase === "writing" && !p.el.isConnected) {
+    // (off screen a while, its conversation left: it rests, and goes on from the clock once it's drawn again, toolMark)
+    p.away ??= now;
+    if (now - p.away > 1000) { p.away = null; p.hist = [[], [], []]; return false; }
+  } else p.away = null;
+  drawPill(p, now);
+  const fading = stepText(p, now);
+  if (p.phase !== "settling") return true;
+  const s = now - p.ts;
+  if (p.comet && s >= PILL.fade) { p.comet.remove(); p.comet = p.comets = null; } // (faded out: gone, the hairline stays)
+  if (s < PILL.settle || p.comet || fading) return true;
+  finish(p);
+  return false;
+}
+function drawPill(p, now) {
+  const T = Math.max(0, now - p.t0), settling = p.phase === "settling";
+  // k: 1 while it writes, 1 → 0 as it settles; amp: how far the dots are from the middle (easing in at the start)
+  const k = settling ? 1 - smoother((now - p.ts) / PILL.settle) : 1;
+  const amp = settling ? p.ampAt * k : smoother(T / PILL.easeIn);
+  const r = 0.72 + 0.24 * Math.sin(T * 0.0013), at = [];
+  for (let i = 0; i < 3; i++) {
+    const ph = T * 0.0015 + (i * TAU) / 3;
+    at.push([9.5 * r * Math.cos(ph) * amp, 6 * r * Math.sin(ph) * amp]);
+  }
+  if (++p.frame % 2 === 0) p.hist.forEach((h, i) => { h.unshift(at[i]); if (h.length > PILL.trail) h.length = PILL.trail; });
+  if (!p.el.isConnected) return; // (not on screen: its time goes on, and it's drawn as it is now once it's back)
+  const head = (1.6 + 0.5 * (1 - k)).toFixed(3);
+  p.heads.forEach((c, i) => { c.setAttribute("cx", at[i][0].toFixed(2)); c.setAttribute("cy", at[i][1].toFixed(2)); c.setAttribute("r", head); });
+  p.trails?.forEach((row, i) => row.forEach((c, j) => {
+    const was = p.hist[i][j];
+    if (!was) return;
+    c.setAttribute("cx", was[0].toFixed(2));
+    c.setAttribute("cy", was[1].toFixed(2));
+    c.setAttribute("opacity", (0.5 * 0.74 ** j * amp).toFixed(3));
+  }));
+  p.comets?.forEach((c, i) => c.setAttribute("stroke-dashoffset", (-frac((T - i * 75) / PILL.comet) * 100).toFixed(2)));
+  if (settling) {
+    const f = smoother((now - p.ts) / PILL.fade);
+    p.fig.style.fill = `color-mix(in srgb, var(--muted) ${(f * 100).toFixed(1)}%, var(--act))`;
+    p.comet?.setAttribute("opacity", (1 - f).toFixed(3));
+  }
+}
+/** The words' cross-fade (out, swap, in); true while it runs. */
+function stepText(p, now) {
+  if (p.fadeAt == null) {
+    if (p.want === p.shown) return false;
+    p.fadeAt = now;
+    p.swapped = false;
+  }
+  const f = now - p.fadeAt;
+  if (f < PILL.swap) { p.text.style.opacity = (1 - smoother(f / PILL.swap)).toFixed(3); return true; }
+  if (!p.swapped) { p.text.textContent = p.shown = p.want; p.swapped = true; } // (the latest words, if they changed meanwhile)
+  const g = (f - PILL.swap) / PILL.swap;
+  if (g < 1) { p.text.style.opacity = smoother(g).toFixed(3); return true; }
+  p.text.style.opacity = "";
+  p.fadeAt = null;
+  return p.want !== p.shown; // (changed again since the swap: another round)
+}
+/** The card is on the canvas: the pill that wrote it settles, from wherever its dots are. */
+function settlePill(p) {
+  if (stillMotion()) return finish(p);
+  const now = performance.now();
+  p.ampAt = smoother((now - p.t0) / PILL.easeIn);
+  p.ts = now;
+  p.phase = "settling";
+  move(p);
+}
+/** Its settled look, for good: one quiet dot (where the three met), the hairline, its words. */
+function finish(p) {
+  p.phase = "settled";
+  p.el.classList.remove("writing");
+  p.comet?.remove();
+  p.comet = p.comets = p.trails = p.heads = p.hist = null;
+  if (p.fig) { p.fig.replaceChildren(svgEl("circle", { cx: 0, cy: 0, r: 2.1 })); p.fig.style.fill = ""; }
+  p.text.textContent = p.shown = p.want;
+  p.text.style.opacity = "";
+  p.fadeAt = null;
+  moving.delete(p);
+}
+function linkPill(p, href, name) {
+  p.el.removeAttribute("role");
+  p.el.setAttribute("href", href);
+  p.el.setAttribute("aria-label", name);
+}
+/** A call that leaves nothing (or a card refused): what stood for it fades and closes up, then it's gone. */
+function vanish(m) {
+  if (m.phase === "vanishing") return;
+  m.el.removeAttribute("role");
+  m.el.removeAttribute("href");
+  m.el.setAttribute("aria-hidden", "true");
+  if (stillMotion()) { m.el.remove(); marks.delete(m.key); moving.delete(m); return; }
+  m.phase = "vanishing";
+  m.tv = performance.now();
+  m.dur = m.kind === "pill" ? 400 : 300;
+  move(m);
+}
+const BOX = ["marginTop", "marginBottom", "paddingTop", "paddingBottom", "borderTopWidth", "borderBottomWidth"];
+function stepVanish(m, now) {
+  const el = m.el;
+  if (!m.box && el.isConnected) { // (its size, once it's on screen: it closes up as it fades, so nothing under it jumps)
+    const cs = getComputedStyle(el);
+    m.box = { h: el.offsetHeight };
+    for (const k of BOX) m.box[k] = parseFloat(cs[k]) || 0;
+    Object.assign(el.style, { boxSizing: "border-box", overflow: "hidden" });
+  }
+  const o = 1 - smoother((now - m.tv) / m.dur);
+  el.style.opacity = o.toFixed(3);
+  if (m.box) {
+    el.style.height = `${m.box.h * o}px`;
+    for (const k of BOX) el.style[k] = `${m.box[k] * o}px`;
+  }
+  // (the last thing its reply showed: the reply's own gap closes with it, so no empty space is left where it was)
+  const host = el.parentElement, alone = host?.classList.contains("msg") && host.childElementCount === 1;
+  if (alone && m.host !== host) { m.host = host; m.hostMb = parseFloat(getComputedStyle(host).marginBottom) || 0; }
+  if (alone) host.style.marginBottom = `${m.hostMb * o}px`;
+  if (o > 0) return true;
+  el.remove();
+  if (alone) { host.classList.add("is-empty"); host.style.marginBottom = ""; }
+  marks.delete(m.key);
+  return false;
+}
+/** Marks whose call is no longer in any conversation this window holds (one reset, or trimmed after a compaction) let
+    go of their elements; those still in one stay, to be put back when it's drawn again. */
+function pruneMarks() {
+  if (!marks.size && !looked.size) return;
+  const held = new Set();
+  for (const t of threads.values()) for (const e of t.entries) for (const p of e.parts || []) if (p.kind === "tool") held.add(p.id || p);
+  for (const [key, m] of marks) if (!held.has(key)) { m.el.remove(); moving.delete(m); marks.delete(key); }
+  for (const id of looked) if (!held.has(id)) looked.delete(id);
+}
+function quietLine(key, tool) {
+  const [ic, text] = TANDEM_TOOL[tool];
+  const el = document.createElement("div");
+  el.className = "tm-line pending";
+  el.innerHTML = `${/card$/.test(tool) ? `<span class="spark spin">${ICONS.spark}</span>` : ICONS[ic] || ""}<span>${esc(text)}</span>`;
+  return { key, el, kind: "line", phase: "running" };
+}
+/** What a Tandem tool call shows in its reply, drawn or drawn again (live: the reply is still coming): its pill, its
+    quiet line, or nothing. The same element each time, by the call's id. */
+function toolMark(part, entry, live) {
+  const tool = tandemTool(part.name), key = part.id || part;
+  let m = marks.get(key);
+  const drop = () => { if (m) { m.el.remove(); moving.delete(m); } };
+  const href = leavesMark(part) ? toolHref(tool, part) : null;
+  if (href) {
+    if (m?.kind !== "pill") { // (a page or a card opened, or any of them drawn again after a reload: settled from the start)
+      drop();
+      m = makePill(key, tool === "open_page" ? ICONS.arrowRight : null);
+      marks.set(key, m);
+    } else if (m.phase === "writing") settlePill(m);
+    const { text, name } = pillLabel(tool, part);
+    setText(m, text);
+    linkPill(m, href, name);
+    if (tool !== "open_page" && !cardOf(part).type) lookUpCard(part, entry, href);
+    return m.el;
+  }
+  if (!part.done && live && /^(give|replace)_card$/.test(tool)) {
+    if (m?.kind !== "pill") {
+      drop();
+      m = makePill(key);
+      marks.set(key, m);
+      startWriting(m);
+    } else if (m.phase === "writing" && !moving.has(m) && !stillMotion()) move(m); // (back on screen after resting)
+    const c = part.input?.card;
+    setText(m, !part.writing && c?.title ? c.title : tool === "replace_card" ? "Rewriting your card…" : "Writing your card…");
+    return m.el;
+  }
+  if (!part.done && live) {
+    if (!m) marks.set(key, (m = quietLine(key, tool)));
+    return m.el;
+  }
+  // (done with nothing to click, refused, or never heard back: what stood for it goes)
+  if (!m) return null;
+  vanish(m);
+  return marks.has(key) ? m.el : null;
 }
 
 /* ================= Teacher mode's reports in the chat =================
@@ -554,6 +890,7 @@ function appEvent(entry) {
     const fresh = appEvent(entry);
     div.replaceWith(fresh);
     if (entryEls.get(entry) === div) entryEls.set(entry, fresh);
+    fresh.querySelector("button").focus(); // (the toggle was replaced: focus stays on it, not on the page)
   };
   return div;
 }
@@ -573,8 +910,9 @@ async function checkEarlier(key) {
   // one: it starts afresh here too. (Not while a first message is on its way: that one isn't logged yet.)
   const t = thread(key);
   if (e.total === 0 && t.entries.length && !chat.busy && !t.entries.some((x) => x.pending || x.held || x.transient)) {
-    Object.assign(t, { entries: [], session: null, lastTurn: null, current: null });
+    Object.assign(t, { entries: [], session: null, epoch: null, lastTurn: null, current: null });
     persist(key);
+    pruneMarks();
     if (key === shown) renderChat();
     return;
   }
@@ -591,43 +929,85 @@ async function recoverReplies(key) {
   if (!lost.length || chat.busy) return;
   const page = await api("/api/de/ag/chat?limit=80").catch(() => null);
   if (!page) return;
-  const texts = page.turns.map((x) => x.text);
   for (const [entry, i] of lost) {
-    const asked = t.entries[i - 1], j = asked?.role === "user" ? texts.lastIndexOf(asked.text) : -1, reply = page.turns[j + 1];
-    if (j < 0 || reply?.role !== "assistant") continue;
-    entry.parts = [...entry.parts.filter((p) => p.kind === "tool" && p.done), { kind: "text", text: reply.text }];
+    // Its message is found by place, not by text (a later "ja" would be another's): the k-th message from the end here
+    // is the k-th from the end in the log, as every message shown went through the log first.
+    const asked = t.entries[i - 1];
+    if (asked?.role !== "user" || asked.transient) continue;
+    const k = t.entries.slice(i - 1).filter((e) => e.role === "user" && !e.transient).length;
+    let j = page.turns.length - 1;
+    for (let seen = 0; j >= 0; j--) if (page.turns[j].role === "user" && ++seen === k) break;
+    const reply = page.turns[j + 1];
+    if (j < 0 || page.turns[j].text !== asked.text || reply?.role !== "assistant") continue;
+    // (a reply of tool calls only has no words in the log: its tool lines are what it was)
+    entry.parts = [...entry.parts.filter((p) => p.kind === "tool" && p.done), ...(reply.text ? [{ kind: "text", text: reply.text }] : [])];
     delete entry.meta;
     dirtyEntries.add(entry);
   }
+  pruneMarks(); // (the lines of calls that never heard back went)
   persist(key);
   scheduleFrame();
+}
+/** Tandem's conversation was compacted (Claude Code does it by itself when it gets long; the teacher goes on from its
+    summary): what came before leaves this window's chat, which now starts at the "Conversation compacted" line, with
+    Earlier messages above it loading those turns again from the server's log. The learner's place stays: at the end if
+    they were there; else what they were reading stays where it is on screen, as far as what's left allows. (The Tutor
+    keeps its history: only Tandem's chat is endless.) */
+function compactedAg(key, t, cur, data) {
+  let mark = cur?.compact ? cur : null;
+  if (!mark) {
+    // (by itself, as a message went in: the line goes before that message, which the teacher read after the summary)
+    mark = { role: "assistant", parts: [], compact: { done: true, before: data.before, after: data.after } };
+    const i = cur ? t.entries.indexOf(cur) : -1;
+    t.entries.splice(i < 0 ? t.entries.length : t.entries[i - 1]?.role === "user" ? i - 1 : i, 0, mark);
+  }
+  const cut = t.entries.indexOf(mark), gone = t.entries.slice(0, cut);
+  const here = key === shown, box = $("#chat");
+  // (what stays in view: the first entry kept that's on screen, held at the same height while what's above it goes)
+  const anchor = here ? t.entries.slice(cut).map((x) => entryEls.get(x)).find((n) => n?.parentNode === box) : null;
+  const atEnd = here && !readingBack(), y = anchor?.getBoundingClientRect().top;
+  t.entries = t.entries.slice(cut);
+  if (gone.includes(pinnedEntry)) pinnedEntry = null;
+  // Earlier messages starts again from the line: which turns this window has is found again (loadEarlier counts its
+  // messages back in the log), and nothing loaded before is kept, so none comes twice and none is skipped.
+  const e = earlierOf(key);
+  e.more = e.more || e.turns.length > 0 || gone.some((x) => !x.transient && (x.role === "user" || x.parts?.some((p) => p.kind === "text")));
+  Object.assign(e, { before: null, turns: [], gen: (e.gen || 0) + 1 });
+  pruneMarks(); // (the pills of the replies that left: Earlier messages draws those turns plain)
+  if (!here) return;
+  renderEarlier();
+  syncChat();
+  if (anchor?.isConnected) box.scrollTop += anchor.getBoundingClientRect().top - y;
+  if (atEnd && readingBack()) box.scrollTop = box.scrollHeight - ($("#chat-spacer")?.offsetHeight || 0) - box.clientHeight;
 }
 async function loadEarlier(key) {
   const e = earlierOf(key);
   if (e.busy) return;
   e.busy = true;
   renderEarlier();
+  // (a compaction while this loads starts Earlier messages again from its line, compactedAg: what this was loading for
+  // the entries it trimmed would be put in the wrong place, so it's left)
+  const gen = e.gen;
   try {
-    if (e.before == null) {
+    let before = e.before;
+    if (before == null) {
       // Where this browser's entries start in the log: at its U-th message from the end (every message the browser
-      // shows went through the server's log first).
-      const U = thread(key).entries.filter((x) => x.role === "user").length;
-      let before = null, seen = 0, at = null;
+      // shows went through the server's log first; one held for the day's plan hasn't yet).
+      const U = thread(key).entries.filter((x) => x.role === "user" && !x.transient).length;
+      let from = null, seen = 0, at = null;
       for (;;) {
-        const page = await api(`/api/de/ag/chat?limit=200${before != null ? `&before=${before}` : ""}`);
+        const page = await api(`/api/de/ag/chat?limit=200${from != null ? `&before=${from}` : ""}`);
         if (!U) { at = page.total; break; }
         for (let i = page.turns.length - 1; i >= 0 && at == null; i--) if (page.turns[i].role === "user" && ++seen === U) at = page.turns[i].n;
         if (at != null || !page.more || !page.turns.length) break;
-        before = page.turns[0].n;
+        from = page.turns[0].n;
       }
-      e.before = at ?? 0;
+      before = at ?? 0;
     }
-    if (e.before > 0) {
-      const page = await api(`/api/de/ag/chat?before=${e.before}&limit=50`);
-      e.turns = [...page.turns, ...e.turns];
-      e.before = page.turns[0]?.n ?? 0;
-      e.more = page.more;
-    } else e.more = false;
+    if (before > 0) {
+      const page = await api(`/api/de/ag/chat?before=${before}&limit=50`);
+      if (e.gen === gen) Object.assign(e, { turns: [...page.turns, ...e.turns], before: page.turns[0]?.n ?? 0, more: page.more });
+    } else if (e.gen === gen) Object.assign(e, { before, more: false });
   } catch (err) { toast(err.message); }
   e.busy = false;
   if (key !== shown) return;
@@ -643,23 +1023,32 @@ function renderEarlier() {
     box.id = "chat-earlier";
     $("#chat-empty").after(box);
   }
+  const had = box.contains(document.activeElement); // (the button had focus: it's drawn again, and keeps it)
   box.replaceChildren();
   if (!isAg(shown)) return;
   const e = earlierOf(shown);
   if (e.more || e.busy) {
     const b = document.createElement("button");
     b.className = "btn small ghost earlier-btn";
-    b.disabled = e.busy;
+    // (aria-disabled, not disabled, while it loads: a disabled button can't keep focus; loadEarlier ignores the click)
+    if (e.busy) b.setAttribute("aria-disabled", "true");
     b.innerHTML = `${ICONS.up}<span>${e.busy ? "Loading…" : "Earlier messages"}</span>`;
     b.onclick = () => loadEarlier(shown);
     box.append(b);
   }
   for (const t of e.turns) {
+    if (t.role !== "user" && !t.text) continue; // (a reply that only used tools: no words to show here)
     const entry = t.role === "user" ? { role: "user", origin: t.origin, text: t.text, earlier: true }
       : { role: "assistant", parts: [{ kind: "text", text: t.text }], earlier: true };
     box.append(renderEntry(entry));
   }
   $("#chat-empty").style.display = chat.entries.length || e.turns.length ? "none" : "";
+  if (had) {
+    // (no button once all is loaded: focus goes to what was loaded, where the button was)
+    const b = box.querySelector(".earlier-btn");
+    if (!b) box.tabIndex = -1;
+    (b || box).focus({ preventScroll: true });
+  }
 }
 
 /* ================= what the learner mind should remember =================
@@ -747,24 +1136,27 @@ function memoryLine(part, entry) {
   const line = document.createElement("div");
   line.className = "mem-line";
   line.innerHTML = `<span>${esc(part.undone ? "Not remembered" : part.verb)}: ${esc(part.text)}</span>`;
-  if ((part.id || part.noted) && !part.undone) {
-    const undo = document.createElement("button");
-    undo.textContent = "Undo";
-    undo.disabled = inFlight.has(part);
-    undo.onclick = async () => {
-      if (inFlight.has(part)) return;
-      inFlight.add(part);
-      undo.disabled = true;
-      try {
-        await (part.id ? api("/api/de/mind/forget", { id: part.id }) : api("/api/de/action/unnote", { type: part.type, text: part.text, since: part.at }));
-        part.undone = true;
-        inFlight.delete(part);
-        saveEntry(entry);
-      } catch (e) { inFlight.delete(part); undo.disabled = false; saveEntry(entry); toast(e.message); }
-    };
-    line.append(" · ", undo);
-  }
+  if ((part.id || part.noted) && !part.undone)
+    line.append(" · ", undoButton(part, entry, () => (part.id ? api("/api/de/mind/forget", { id: part.id }) : api("/api/de/action/unnote", { type: part.type, text: part.text, since: part.at }))));
   return line;
+}
+/** A memory line's Undo: run() takes it back; then the part says so (undone) and its entry is saved and drawn again. */
+function undoButton(part, entry, run) {
+  const undo = document.createElement("button");
+  undo.textContent = "Undo";
+  undo.disabled = inFlight.has(part);
+  undo.onclick = async () => {
+    if (inFlight.has(part)) return;
+    inFlight.add(part);
+    undo.disabled = true;
+    try {
+      await run();
+      part.undone = true;
+      inFlight.delete(part);
+      saveEntry(entry);
+    } catch (e) { inFlight.delete(part); undo.disabled = false; saveEntry(entry); toast(e.message); }
+  };
+  return undo;
 }
 /** An entry changed after its reply ended: save its thread and show it again. */
 function saveEntry(entry) {
@@ -780,6 +1172,7 @@ const ACTION_RX = /```action[ \t]*\n([\s\S]*?)\n```[ \t]*(?=\n|$)/g;
 let clicked = []; // what the learner clicked since their last message: the next one tells the tutor
 
 async function applyActions(entry, key, canFix) {
+  if (isAg(key)) return; // (Tandem's teacher acts through its tools: a stray ```action fence is hidden, never applied)
   const text = entry.parts.filter((p) => p.kind === "text").map((p) => p.text).join("\n");
   const errors = /```action[ \t]*\n/.test(text.replace(ACTION_RX, "")) ? ["an ```action block isn't closed: end it with ``` on a line of its own"] : [];
   const actions = [];
@@ -1016,10 +1409,16 @@ function settleStream(text) {
   }
   let para = lines.join("\n");
   para = para.replace(/\[([^\]\n]*)\]\([^)\n]*$/, "$1").replace(/\[([^\]\n]*)$/, "$1");
-  if ((para.replace(/``+/g, "").match(/`/g) || []).length % 2) para = closeSpan(para, "`");
-  const bare = para.replace(/`[^`\n]*`/g, "");
+  // What can still have a span open is what follows the last fenced block (closed: an open one returned above). A
+  // fenced block ends a paragraph, and the markers in it are code; nothing is closed after its closing fence.
+  const fences = [...para.matchAll(/^[ \t]*```.*$/gm)], last = fences[fences.length - 1];
+  const open = last ? para.slice(last.index + last[0].length) : para;
+  // Code spans (runs of equal length) are literal; then an odd single backtick left is one still open.
+  let bare = open.replace(/(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g, "");
+  if ((bare.replace(/``+/g, "").match(/`/g) || []).length % 2) { para = closeSpan(para, "`"); bare = bare.replace(/`[^`]*$/, ""); }
   if ((bare.match(/\*\*/g) || []).length % 2) para = closeSpan(para, "**");
-  const singles = bare.replace(/\*\*/g, "").replace(/^\s*\*\s/gm, "").match(/\*/g) || [];
+  // (a list's bullet, and a star inside a word, as in Lehrer*innen, open nothing)
+  const singles = bare.replace(/\*\*/g, "").replace(/^\s*\*\s/gm, "").replace(/(?<=[\p{L}\p{N}_])\*(?=[\p{L}\p{N}_])/gu, "").match(/\*/g) || [];
   if (singles.length % 2) para = closeSpan(para, "*");
   return head + para;
 }
@@ -1089,21 +1488,25 @@ function renderEntry(entry) {
     div.appendChild(note);
     return div;
   }
-  // (a reply still arriving, here or after a reload: what's cut mid-token is settled before it's rendered)
+  // (a reply still arriving, here or after a reload: what's cut mid-token is settled before it's rendered. Only its last
+  // part can still grow: a text a tool call followed has ended, and shows as written.)
   const live = !!entry.pending || !!entry.resumed || entry === thread(shown).current;
+  const tail = entry.parts[entry.parts.length - 1];
   for (const part of entry.parts) {
     if (part.kind === "text") {
       const md = document.createElement("div");
       md.className = "md";
       const ready = !entry.pending && !streaming.has(part);
       let src = shownText(part);
-      if (live || streaming.has(part)) src = settleStream(src);
+      if ((live && part === tail) || streaming.has(part)) src = settleStream(src);
       if (isAg(shown)) src = src.replace(AG_STRAY_RX, "").replace(AG_STRAY_OPEN_RX, "");
       md.innerHTML = renderMarkdown(hidePlaygroundBlocks(isTutor(shown) ? explainerSlots(src, ready) : src, entry), { codeActions: "chat" });
       mountExplainers(md, part, entry);
       div.appendChild(md);
     } else if (part.kind === "tool") {
-      if (isAg(shown) && TANDEM_TOOL[tandemTool(part.name)]) div.appendChild(toolLine(part)); // (Tandem's actions: a line each)
+      // (Tandem's actions: a pill for what can be opened, a quiet line while the rest run; the same element each time)
+      const mark = isAg(shown) && TANDEM_TOOL[tandemTool(part.name)] ? toolMark(part, entry, live) : null;
+      if (mark) div.appendChild(mark);
       continue; // (the rest: the working line says what it's doing)
     } else if (part.kind === "note") {
       div.insertAdjacentHTML("beforeend", `<a class="pg-note" href="${esc(part.href)}">${ICONS[part.icon] || ICONS.flask}<span>${esc(part.text)}</span>${part.open ? `<span class="pg-open">Open${ICONS.arrowRight}</span>` : ""}</a>`);
@@ -1125,6 +1528,8 @@ function renderEntry(entry) {
   const line = entry.pending || entry === chat.current ? workingLine(entry) : "";
   if (line) div.insertAdjacentHTML("beforeend", `<div class="thinking"><span class="spark">${ICONS.spark}</span>${esc(line)}</div>`);
   if (entry.meta) div.insertAdjacentHTML("beforeend", `<div class="msg-meta">${esc(entry.meta)}</div>`);
+  // (Tandem: a reply of calls that left nothing, and no words, shows nothing, not even its gap)
+  if (isAg(shown) && !div.childElementCount) div.classList.add("is-empty");
   return div;
 }
 
@@ -1142,6 +1547,9 @@ function syncChat() {
   const box = $("#chat");
   $("#chat-empty").style.display = chat.entries.length || (isAg(shown) && earlierOf(shown).turns.length) ? "none" : "";
   const live = new Set();
+  // (an element kept across redraws, a Tandem pill, loses focus when its entry is drawn again: it gets it back)
+  const focused = box.contains(document.activeElement) ? document.activeElement : null;
+  let prev = null;
   for (const entry of chat.entries) {
     let node = entryEls.get(entry);
     if (!node || dirtyEntries.has(entry)) {
@@ -1151,10 +1559,17 @@ function syncChat() {
       entryEls.set(entry, node);
     }
     live.add(node);
-    if (node.parentNode !== box) box.appendChild(node);
+    // (a new one goes after the entry before it: at the end, or in its place for one put in before others, as
+    // Tandem's "Conversation compacted" line is)
+    if (node.parentNode !== box) {
+      const first = prev ? null : box.querySelector(":scope > .msg");
+      if (prev) prev.after(node); else if (first) first.before(node); else box.appendChild(node);
+    }
+    prev = node;
   }
   box.querySelectorAll(":scope > .msg").forEach((m) => { if (!live.has(m)) m.remove(); });
   dirtyEntries.clear();
+  if (focused?.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
   const pinned = sizeSpacer(box);
   if (scrollOnNextSync && pinned) {
     scrollOnNextSync = false;
@@ -1298,13 +1713,13 @@ function setupMenu() {
       <div class="menu-sep"></div><div class="menu-label">Model</div>
       ${MODELS.map(([v, name, note]) => `<button class="menu-item" role="menuitemradio" data-model="${v}"><span>${name}${note ? `<small>${note}</small>` : ""}</span>${tick(model === v)}</button>`).join("")}${lastTurnLine()}`;
   };
-  const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); document.removeEventListener("mousedown", outside); document.removeEventListener("keydown", onKey, true); };
+  const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); named?.setAttribute("aria-expanded", "false"); document.removeEventListener("mousedown", outside); document.removeEventListener("keydown", onKey, true); };
   const outside = (e) => { if (!menu.contains(e.target) && !btn.contains(e.target) && !named?.contains(e.target)) close(); };
   // (Escape closes the menu only: caught first, so Tandem's Escape doesn't also close the open page)
   const onKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); (named?.offsetParent ? named : btn).focus(); } };
   btn.onclick = () => {
     if (!menu.hidden) return close();
-    paint(); menu.hidden = false; btn.setAttribute("aria-expanded", "true");
+    paint(); menu.hidden = false; btn.setAttribute("aria-expanded", "true"); named?.setAttribute("aria-expanded", "true");
     // (Tandem: the menu opens under the model's name, the first of the top bar's buttons)
     // (never past the chat's right edge: beside an open page the column is narrow)
     const left = isAg(shown) && named?.offsetParent ? Math.max(7, Math.min(named.offsetLeft, named.offsetParent.clientWidth - menu.offsetWidth - 7)) : null;
@@ -1320,7 +1735,7 @@ function setupMenu() {
     if (!item) return;
     if (item.dataset.ctx) { store.set("ctxOff", item.dataset.ctx === "off"); updateContextChip(); }
     if (item.dataset.model !== undefined) { $("#model").value = item.dataset.model; store.set("model", item.dataset.model); paintName(); }
-    if (item.hasAttribute("data-compact")) api("/api/assistant/compact", { thread: shown, session: chat.session }).catch((e) => toast(e.message));
+    if (item.hasAttribute("data-compact")) api("/api/assistant/compact", { thread: shown, session: chat.session, epoch: thread(shown).epoch ?? null }).catch((e) => toast(e.message));
     close();
   };
 }
@@ -1427,6 +1842,7 @@ export async function initAssistant() {
         delete last.meta;
         last.pending = !last.parts.length;
         last.resumed = true;
+        if (isAg(status.assistant.thread)) last.live = true; // (still not ended: thread() marked it, and took the mark off)
         t.current = last;
       }
     }

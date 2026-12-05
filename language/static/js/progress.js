@@ -11,6 +11,7 @@ function source(src) {
   const s = String(src);
   let m;
   if ((m = s.match(/^unit ([a-z]\d)-(\d+) (check|text)/))) return `Unit ${+m[2]} of ${m[1].toUpperCase()}, ${m[3] === "check" ? "Check" : "reading"}`;
+  if (s.startsWith("playground ag-")) return "Tandem"; // (Tandem's cards of a day: playground ag-YYYYMMDD #n)
   if (s.startsWith("playground")) return "Playground";
   if (s.startsWith("speaking")) return "A conversation";
   if (s.startsWith("writing")) return "A text you wrote";

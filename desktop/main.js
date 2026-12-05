@@ -148,7 +148,10 @@ function createWindow(port) {
     if (win.isFullScreen()) { win.once("leave-full-screen", () => win.hide()); win.setFullScreen(false); }
     else win.hide();
   });
-  win.loadURL(origin + "/");
+  // (with the workspace's key, server.py page_key: the window gets its cookie, which Tandem's routes ask for)
+  let key = "";
+  try { key = fs.readFileSync(path.join(settings().practiceDir, "notebooks", ".eszett-key"), "utf8").trim(); } catch {}
+  win.loadURL(origin + "/" + (key ? `?launch=${encodeURIComponent(key)}` : ""));
 }
 
 if (!app.requestSingleInstanceLock()) {

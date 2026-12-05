@@ -7,7 +7,8 @@ MCP over stdio: JSON-RPC 2.0, one message per line. Handled: initialize (answeri
 asks for), notifications (no answer), ping, tools/list and tools/call; anything else is "method not found".
 
 Environment (from the config file the app writes): TANDEM_URL (the app's server, e.g. http://127.0.0.1:8766),
-TANDEM_PROFILE (the learner's profile id) and TANDEM_SECRET.
+TANDEM_PROFILE (the learner's profile id), TANDEM_SECRET, and TANDEM_EPOCH (the conversation's reset id when the
+teacher's process started: a call from a process that outlived a reset is refused).
 
 Python standard library only; started as `python3 tandem_tools.py`.
 """
@@ -20,16 +21,20 @@ import urllib.request
 
 PROTOCOL = "2025-06-18"  # (answered when the client names none; otherwise its own version is echoed)
 TIMEOUT = 120  # seconds a call may take (a card whose photo is checked by the server answers at once; nothing waits on Claude)
+# No proxy, ever: the app is on loopback, and an HTTP_PROXY in the environment (urllib applies it to 127.0.0.1 too)
+# would get the secret and every tool input, and break every call.
+_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
 def _post(body):
     """The app's answer to one request: a dict, or {"error": why} when it can't be reached or refused the request."""
     url = os.environ.get("TANDEM_URL", "").rstrip("/") + "/api/de/ag/tool"
-    data = json.dumps({**body, "profile": os.environ.get("TANDEM_PROFILE")}).encode()
+    epoch = {"epoch": os.environ["TANDEM_EPOCH"]} if "TANDEM_EPOCH" in os.environ else {}
+    data = json.dumps({**body, "profile": os.environ.get("TANDEM_PROFILE"), **epoch}).encode()
     req = urllib.request.Request(url, data=data, method="POST", headers={
         "Content-Type": "application/json", "X-Tandem-Secret": os.environ.get("TANDEM_SECRET", "")})
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        with _OPENER.open(req, timeout=TIMEOUT) as r:
             return json.loads(r.read().decode("utf-8") or "{}")
     except urllib.error.HTTPError as e:
         try:
@@ -52,6 +57,10 @@ def _answer(msg):
         return {}
     if method == "tools/list":
         out = _post({"list": True})
+        if "error" in out:  # an error, not an empty list: a server with no tools would look fine and leave the teacher tool-less
+            sys.stderr.write(f"tandem: tools/list failed: {out['error']}\n")
+            sys.stderr.flush()
+            raise RuntimeError(out["error"])
         return {"tools": out.get("tools") or []}
     if method == "tools/call":
         out = _post({"name": params.get("name"), "input": params.get("arguments") or {}})

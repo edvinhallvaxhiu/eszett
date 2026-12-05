@@ -47,6 +47,10 @@ export function source(src, titles = {}) {
   switch (kind) {
     case "pg": // ("pg:drill": a drill attempt, which has no session of its own)
       if (id === "drill") return { label: "Saved card", href: "#/de/drills" };
+      { // (Tandem's cards of a day, ag-YYYYMMDD: no Playground session the learner made, and no title)
+        const m = id.match(/^ag-(\d{4})(\d{2})(\d{2})$/);
+        if (m) { const d = shortDay(new Date(+m[1], +m[2] - 1, +m[3])); return { label: "Tandem cards, " + d, href: `#/de/tandem/cards/${m[1]}-${m[2]}-${m[3]}`, day: d }; }
+      }
       return { label: titles[id] ? `Playground “${titles[id]}”` : at("Playground session"), href: id ? `#/de/playground/${id}` : "", day };
     case "talk": return { label: at("Speaking"), href: id ? `#/de/speak/${id}` : "#/de/speak" };
     case "write": return { label: at("Writing"), href: id ? `#/de/write/${id}` : "#/de/write" };
@@ -54,7 +58,7 @@ export function source(src, titles = {}) {
     case "level": return { label: `Prüfung ${id}`, href: id ? `#/de/level/${id}` : "" };
     case "review": return { label: `Review${/^\d{4}-\d\d-\d\d$/.test(id) ? ", " + shortDay(new Date(id + "T12:00")) : ""}`, href: "#/de/review" };
     case "reader": return { label: "Listen & read", href: id ? `#/de/input/${id}` : "#/de/input" };
-    case "chat": return { label: "Tutor chat", href: "" };
+    case "chat": return id.startsWith("ag:") ? { label: "Tandem", href: "#/de/tandem" } : { label: "Tutor chat", href: "" }; // (ag:<profile>: Tandem's thread)
     case "human": return { label: "You", href: "" };
     case "import": return { label: "Imported", href: "" };
     case "settings": return { label: "Settings", href: "#/de/settings" };

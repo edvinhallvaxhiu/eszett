@@ -20,6 +20,11 @@ language/app/agentic.py, has them all):
                                         ("assistant", with its whole text): the Coach keeps its conversation's log
   on_compacted(thread, session_id)      the conversation was compacted (by /compact or by itself)
   WANTS_SESSION = True                  context_block gets session=<the thread's session id or None>
+  epoch()                               a profile whose conversation can be reset elsewhere (another window, the
+                                        other server): a change forgets the thread's session, and a page's session is
+                                        resumed only with the epoch it was started under (assistant.init says it); a
+                                        reply from a process started before the change isn't logged (on_turn). It may
+                                        raise when it can't tell: not knowing isn't a reset
 Thread "ag:<profile>" is Teacher mode's one endless conversation.
 """
 
@@ -35,6 +40,9 @@ import time
 
 # A Claude Code session id, as the page hands one back: a UUID. Anything else (a "--settings=..." passed as one) is ignored.
 SESSION_ID = re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
+# A tool result the CLI made itself (no such tool, a bad input, a cancel), wrapped in its own markup: "<\tool_use_error>…"
+# (some builds write it without the backslash).
+TOOL_USE_ERROR = re.compile(r"<\\?tool_use_error>")
 
 TOOLS = "Read,Grep,Glob,WebSearch,WebFetch"
 # Web pages it may open without asking: Claude's and the API's docs. Any other URL is refused
@@ -49,7 +57,8 @@ WEB = ["WebSearch"] + [f"WebFetch(domain:{d})" for d in DOCS]
 IDLE_LEFT = 15 * 60  # a conversation with no new message this long after its last answer counts as paused
 
 # What a thread remembers between switches and restarts.
-THREAD_STATE = {"session_id": None, "hashes": {}, "prev_timed": False, "roleplay": None, "roleplay_count": 0}
+THREAD_STATE = {"session_id": None, "hashes": {}, "prev_timed": False, "roleplay": None, "roleplay_count": 0, "epoch": None}
+_UNKNOWN = object()  # (a profile's epoch() that couldn't tell)
 
 
 class Assistant:
@@ -75,6 +84,8 @@ class Assistant:
         self.last_output = 0.0  # when the process last said anything (_watch)
         self.turn = 0  # counts the turns, so a watch on an earlier one lets go
         self.reply = None  # the text of the reply being written, for on_turn (None while a compaction runs)
+        self.proc_epoch = None  # the thread's epoch when the running process started (a reset since: its reply isn't logged)
+        self.finishing = None  # the turn whose result is in (its hooks run): nothing left to stop
         self._enter("main")
 
     @property
@@ -180,6 +191,7 @@ class Assistant:
             cmd += ["--resume", self.session_id]
         self.stderr_tail = []
         self.seen_init = False
+        self.proc_epoch = self.epoch
         proc = subprocess.Popen(
             cmd, cwd=getattr(self.learn, "cwd", None) or str(self.learn.root), env={**os.environ, **self.learn.tutor.ENV},
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -210,6 +222,32 @@ class Assistant:
         self._store()
         return True
 
+    @staticmethod
+    def _epoch_of(learn):
+        """learn's epoch() (see the module docstring): None for a profile without one, _UNKNOWN when it can't tell."""
+        ep = getattr(learn, "epoch", None)
+        if not callable(ep):
+            return None
+        try:
+            return ep()
+        except Exception:
+            return _UNKNOWN
+
+    def _reset_elsewhere(self):
+        """The thread's conversation was reset since this server last used it (lock held): its profile's epoch() moved
+        on (another window's Reset, or the other server's). Forget the session, so neither this server nor a page that
+        still holds the old one resumes what the learner asked to wipe. True if it was forgotten. (An epoch that can't be
+        read, a damaged store, forgets nothing.)"""
+        cur = self._epoch_of(self.learn)
+        if cur is _UNKNOWN or cur == self.epoch:
+            return False
+        self._kill()
+        self.session_id = None
+        self.hashes = {}
+        self.epoch = cur
+        self._store()
+        return True
+
     def _kill(self):
         proc, self.proc = self.proc, None
         if proc and proc.poll() is None:
@@ -233,9 +271,10 @@ class Assistant:
         self._publish("assistant.reset", {"model": self.model})
 
     def stop(self):
-        """Abort the current turn. The conversation is kept via --resume."""
+        """Abort the current turn. The conversation is kept via --resume. (A turn whose result is in has ended: its
+        process is kept, and its own done follows.)"""
         with self.lock:
-            if not self.busy:
+            if not self.busy or self.finishing == self.turn:
                 return
             self._kill()
             self.busy = False
@@ -266,20 +305,28 @@ class Assistant:
 
     # -- sending -----------------------------------------------------------
 
-    def send(self, text, page, model=None, thread=None, session=None, origin=None):
+    def _adopt(self, session, epoch, stale):
+        """The page's session for the thread, when this server has none on record (lock held): only a session id (never
+        a flag for the CLI), and only one started under the thread's epoch as it is now (the page has it from
+        assistant.init): a window that missed a reset never brings the wiped conversation back."""
+        if session and not stale and not self.session_id and SESSION_ID.fullmatch(str(session)) and (epoch or None) == self.epoch:
+            self.session_id = session
+
+    def send(self, text, page, model=None, thread=None, session=None, origin=None, epoch=None):
         """page: {"context": {section: value}, "label": str, "timed": bool, "roleplay": mode or None,
         "roleplayStart": bool}, from the page the learner is on. thread: whose conversation.
-        session: the session the browser last saw for it, resumed if this server has none on record.
+        session: the session the browser last saw for it, resumed if this server has none on record (epoch: the one it
+        was started under, _adopt).
         origin: "app" for a message the app sends itself (a rejected card or block to fix)."""
         page = page or {}
         with self.lock:
             if self.busy:
                 raise RuntimeError("The assistant is still answering.")
             self._switch(thread)
+            stale = self._reset_elsewhere()  # (then the page's session is the wiped one too)
             if self.idle:  # a new message: the conversation isn't idle (its answer starts the clock again)
                 self.idle.cancel()
-            if session and not self.session_id and SESSION_ID.fullmatch(str(session)):  # (a session id, never a flag for the CLI)
-                self.session_id = session
+            self._adopt(session, epoch, stale)
             if model is not None and (model or None) != self.model:
                 # Switching models keeps the conversation by resuming it.
                 self.model = model or None
@@ -311,14 +358,14 @@ class Assistant:
         self._publish("assistant.user", {"text": text, "origin": origin, "context": sent, "gone": gone, "kind": kind,
                                             "contextBlock": block, "roleplay": self.roleplay})
 
-    def compact(self, thread=None, session=None):
+    def compact(self, thread=None, session=None, epoch=None):
         """Summarise the conversation so far (Claude Code's /compact), freeing context; same session."""
         with self.lock:
             if self.busy:
                 raise RuntimeError("The assistant is still answering.")
             self._switch(thread)
-            if session and not self.session_id and SESSION_ID.fullmatch(str(session)):  # (a session id, never a flag for the CLI)
-                self.session_id = session
+            stale = self._reset_elsewhere()
+            self._adopt(session, epoch, stale)
             if not self.session_id:
                 raise RuntimeError("There's nothing to compact yet.")
             self._ready()
@@ -433,9 +480,19 @@ class Assistant:
         elif kind == "system" and msg.get("subtype") == "init":
             self.seen_init = True
             self.session_id = msg.get("session_id") or self.session_id
+            tools = msg.get("tools")
+            # Tandem's teacher acts only through its own tools: a process whose tools didn't load (its MCP server's list
+            # failed) would talk on without them, for as long as it runs. Say so, and start it again on the next send.
+            toolless = (str(self.thread).startswith("ag:") and isinstance(tools, list)
+                        and not any(str(n).startswith("mcp__tandem__") for n in tools))
             with self.lock:
                 self._store()
-            self._publish("assistant.init", {"model": msg.get("model"), "session": self.session_id})
+                if toolless:
+                    self.prompt = None  # (_ready restarts a process whose prompt isn't today's)
+            self._publish("assistant.init", {"model": msg.get("model"), "session": self.session_id, "epoch": self.epoch})
+            if toolless:
+                self._publish("assistant.error", {"message": "Your teacher's tools didn't load, so it can talk but can't "
+                                                             "open pages or give cards. Your next message starts it again."})
         elif kind == "stream_event":
             ev = msg.get("event", {})
             etype = ev.get("type")
@@ -475,12 +532,23 @@ class Assistant:
                     ev = {"id": block.get("tool_use_id"), "isError": bool(block.get("is_error"))}
                     # (Tandem's own tools: their one-line result is what the chat shows in their place; other tools'
                     # results, a file read, stay out of the events)
-                    if str(self.tool_names.pop(block.get("tool_use_id"), "")).startswith("mcp__tandem__"):
+                    name = str(self.tool_names.pop(block.get("tool_use_id"), ""))
+                    if name.startswith("mcp__tandem__"):
                         c = block.get("content")
-                        ev["text"] = (c if isinstance(c, str) else " ".join(x.get("text", "") for x in c or [] if isinstance(x, dict)))[:600]
+                        t = (c if isinstance(c, str) else " ".join(x.get("text", "") for x in c or [] if isinstance(x, dict))).strip()
+                        if TOOL_USE_ERROR.match(t):  # the CLI's own error (markup and the tool's inner name), not the app's line
+                            t = ""
+                        ev["text"] = t[:600]
+                        # (the reply that is logged keeps what the teacher did, in order with its words: the recap of a
+                        # lost session and "Earlier messages" would otherwise show only the words)
+                        if self.reply is not None:
+                            short = name[len("mcp__tandem__"):]
+                            self.reply.append(f"[{short}{' refused' if ev['isError'] else ''}"
+                                              f"{': ' + ' '.join(t.split())[:160] if t else ''}]")
                     self._publish("assistant.tool_result", ev)
         elif kind == "result":
-            self.busy = False
+            # Busy until done is out: a send let in earlier would switch the thread, and this turn's log line and done
+            # event would go to the other conversation (so what follows uses the turn's own thread and profile).
             self.streamed_messages.clear()
             payload = {
                 "isError": bool(msg.get("is_error")),
@@ -489,20 +557,30 @@ class Assistant:
             }
             if msg.get("is_error"):
                 payload["message"] = msg.get("result") or "; ".join(msg.get("errors") or []) or "Claude returned an error."
-            elif getattr(self.learn.tutor, "FULL_RESULT", False):
-                payload["text"] = msg.get("result")
             with self.lock:
+                thread, learn, turn, spawned = self.thread, self.learn, self.turn, self.proc_epoch
+                reply, self.reply = self.reply, None
+                self.finishing = turn
+                full = getattr(learn.tutor, "FULL_RESULT", False)
                 lost = self._forget_lost_session(payload.get("message") or "")
                 self._store()
                 if self.idle:
                     self.idle.cancel()
-                self.idle = threading.Timer(IDLE_LEFT, self._left, (self.thread, self.session_id))
+                self.idle = threading.Timer(IDLE_LEFT, self._left, (thread, self.session_id))
                 self.idle.daemon = True
                 self.idle.start()
+            if full and not msg.get("is_error"):
+                payload["text"] = msg.get("result")
             if lost:
-                self._publish("assistant.init", {"model": None, "session": None})
+                self.hub.publish("assistant.init", {"model": None, "session": None, "thread": thread})
                 payload["message"] = "Claude Code no longer has this conversation (old ones are cleaned up), so the next message starts a new one."
-            reply, self.reply = self.reply, None
-            if reply is not None and not msg.get("is_error"):  # (the reply's whole text: every text block of the turn)
-                self._hook(self.learn, "on_turn", self.thread, "assistant", "\n\n".join(t for t in reply if t) or msg.get("result") or "", None)
-            self._publish("assistant.done", payload)
+            # (a reply from a process started before a reset, the other server's: what it said and did belongs to the
+            # wiped conversation, never to the new one's log)
+            cur = self._epoch_of(learn)
+            if reply is not None and not msg.get("is_error") and (cur is _UNKNOWN or cur == spawned):
+                # (the reply's whole text: every text block of the turn)
+                self._hook(learn, "on_turn", thread, "assistant", "\n\n".join(t for t in reply if t) or msg.get("result") or "", None)
+            with self.lock:
+                if self.turn == turn:  # (a Stop meanwhile ended this turn, and a send may have started the next)
+                    self.busy = False
+            self.hub.publish("assistant.done", {**payload, "thread": thread})

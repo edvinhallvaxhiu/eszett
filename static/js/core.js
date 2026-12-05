@@ -39,6 +39,7 @@ export function nextFrame(fn, ms = 120) {
 /* ================= API ================= */
 // Headers every API request carries (Eszett names its learner here: X-Profile).
 export const apiHeaders = {};
+// (Tandem's routes also need the window's key, a cookie the launch link set: server.py page_token. It goes by itself.)
 export async function api(path, body, method) {
   const res = await fetch(path, {
     method: method || (body === undefined ? "GET" : "POST"),

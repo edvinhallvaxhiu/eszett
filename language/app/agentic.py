@@ -2,9 +2,10 @@
 
 Teacher mode is a layout, a thread and a server profile (language/docs/AGENTIC.md). The thread is "ag:<profile>"; its
 assistant profile is the Coach (below), with its own system prompt (AG_PROMPT), its own context sections computed here,
-and Read rules that include this learner's private plan. The teacher drives the app with fenced blocks the page applies
-when a reply ends: `show` (open one of the course's own pages beside the chat), `card` (an ad-hoc exercise, through the
-Playground's machinery), `done` (confirm sections of a unit), `plan` (its private plan) and `mind` (as everywhere).
+and Read rules that include this learner's private plan. The teacher drives the app with tools (TOOLS, below: open a
+course page beside the chat, give or repeat a card of its own through the Playground's machinery, mark sections of a
+unit done, change its private plan, remember something in the Learner Mind), served to its Claude Code process by
+tandem_tools.py, which calls POST ag/tool; each call lands in Agentic.tool and is answered in the same turn.
 
 Mastery: code allows, the teacher decides. A section of a unit (the keys of deutsch.unit_skills: words, grammar, read,
 speak, write, check) can be confirmed only while the app's own measure says it reaches its bar (`confirm`); it is
@@ -25,7 +26,8 @@ stops waiting.
 The teacher's cards: every card it ever wrote is in the daily containers; agentic/cards.md is their index (one short line
 per card, newest first, with a stable reference ag-YYYYMMDD#n), rebuilt whenever a container card is added, replaced or
 submitted, which the Coach reads and greps (the full card is in playground/<sid>.json). `again` copies an old card onto
-today's container as a new card (ag/card {again}); GET ag/cards lists the days that have cards.
+today's container as a new card (the repeat_card tool; the page's POST ag/again); GET ag/cards lists the days that
+have cards.
 
 Nothing durable lives only in the conversation (Claude Code compacts it by itself): the plan, the Learner Mind and the
 progress files reach the teacher as context sections with every message, all again after a compaction. The system
@@ -38,11 +40,14 @@ over an allow under --permission-mode dontAsk, verified with the CLI).
 
 Files, in the learner's progress folder:
   agentic/plan.json     {v, timeline, scratch, tasks, confirmed: {uid: {skill: ts}}, units_done: {uid: ts},
-                        seen: {ts, day, prev_day, states}, used, planned, planning, plan_fail: {day, n, at, error},
-                        plan_note: {day, text}, container}
+                        seen: {ts, day, prev_day, states, srv}, used, planned, planning, plan_fail: {day, n, at, error},
+                        plan_note: {day, text}, container, epoch (a new one at every reset: a page's session from
+                        before it is never resumed)}
                         a task: {id, text, why, target, from, created, status: open|done|deferred|dropped, day, closed?}
-  agentic/chat.jsonl    every turn of the endless conversation {ts, role, text, origin}: the visible log, and the
-                        recap after a lost session
+  agentic/chat.jsonl    every turn of the endless conversation {ts, role, text, origin, srv}: the visible log, and the
+                        recap after a lost session (srv: the server process that wrote it). A reply's text has one
+                        marker line per tool call ("[open_page: Opened: …]", MARKER), so the recap says what was done;
+                        "Earlier messages" (chat_page) leaves them out
   agentic/cards.md      the index of the teacher's cards (generated; see cards_index)
   agentic/.lock         the cross-process write lock (the Mac app and ./run.sh can both run)
 Ad-hoc cards live in a hidden Playground session per local day, playground/ag-YYYYMMDD.json (the container).
@@ -70,7 +75,7 @@ V = 1
 TIMELINE_MAX = 60       # waiting reminders at most
 TEXT_MAX = 240          # a reminder's or a task's text
 SCRATCH_MAX = 2000      # the scratchpad
-OPS_MAX = 12            # ops in one plan block
+OPS_MAX = 12            # ops in one apply_plan call
 NOTES_MAX = 12          # notes kept on a reminder (the newest)
 NOTED_MAX = 100         # keys of the work already noted on a reminder
 DAYS_MAX = 365          # in_days, and how far ahead "on" may be
@@ -88,6 +93,7 @@ PLAN_BACKOFF = (10 * 60, 60 * 60, 4 * 3600)  # after the 1st, 2nd, 3rd failure o
 TASKS_MAX = 5             # open tasks the planner makes a day at most
 TASKS_OPEN_MAX = 8        # open tasks at most once the teacher adds its own during the day
 BACKLOG_SHOWN = 15        # waiting reminders listed to the teacher (the rest counted; all of them are in plan.json)
+DUE_SHOWN = 10            # due reminders listed in full (the rest counted: with their notes they'd crowd out the page's sections)
 TASKS_KEEP_DAYS = 30      # closed tasks are forgotten after this
 WHY_MAX, NOTE_MAX = 200, 400
 # What the learner did, as log.jsonl names it, and how a report says it. The rest (levels, unparked, clear…) is housekeeping.
@@ -95,9 +101,11 @@ WORK = {"step": "Unit step", "check": "Check", "words": "Words", "speak": "Speak
         "playground": "Playground card", "input": "Listen & read", "level": "Level test", "testout": "Test out",
         "sheet-practice": "Cheat-sheet practice", "tests": "Practice test"}
 # Server sections that come and go: their absence isn't "no longer on screen" (dropped from the hashes instead).
-TRANSIENT = ("since_last_time", "recent_chat")
+TRANSIENT = ("since_last_time", "missed_chat", "recent_chat")
 NOW_PAUSE = 20 * 60  # a gap since the learner's last message worth saying (a normal back-and-forth says nothing)
-SECTION_ORDER = ("today", "now", "since_last_time", "course", "open_card", "tasks", "timeline", "scratchpad", "reviews", "recent_chat")
+AWAY_MIN = 6 * 3600  # since_last_time's "away" needs this long as well as a new date (a chat across midnight isn't away)
+SECTION_ORDER = ("today", "now", "since_last_time", "missed_chat", "course", "open_card", "tasks", "timeline", "scratchpad",
+                 "reviews", "recent_chat")
 BLOCKS = re.compile(r"```(plan|card|done|show|mind)\s*.*?```", re.S)  # the teacher's blocks, in a recap: one word each
 
 
@@ -126,15 +134,17 @@ def _drop_mcp_files():
             pass
 
 
-def mcp_config(pid):
+def mcp_config(pid, epoch=None):
     """The --mcp-config file for a profile's teacher (0600 in the temp folder, outside every Read rule; rewritten at each
-    process start; gone when the app quits), or None while the server's address isn't known."""
+    process start; gone when the app quits), or None while the server's address isn't known. epoch: the conversation's
+    reset id as the process starts (its calls carry it: Agentic.tool refuses a process that outlived a reset)."""
     if not ENDPOINT["url"] or not ENDPOINT["secret"]:
         return None
     import sys
     cfg = {"mcpServers": {"tandem": {"type": "stdio", "command": sys.executable,
                                      "args": [str(Path(__file__).resolve().parent / "tandem_tools.py")],
-                                     "env": {"TANDEM_URL": ENDPOINT["url"], "TANDEM_PROFILE": str(pid), "TANDEM_SECRET": ENDPOINT["secret"]}}}}
+                                     "env": {"TANDEM_URL": ENDPOINT["url"], "TANDEM_PROFILE": str(pid), "TANDEM_SECRET": ENDPOINT["secret"],
+                                             "TANDEM_EPOCH": epoch or ""}}}}
     fd, tmp = tempfile.mkstemp(prefix="tandem-mcp-", suffix=".json")  # (0600)
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(cfg, f)
@@ -205,7 +215,8 @@ TOOLS = [
      "reminder forward, taking its text when you give none; the reminder is closed when the task is done.", "inputSchema": {
         "type": "object", "additionalProperties": False, "properties": {
             "text": {"type": "string"}, "why": {"type": "string"}, "target": _TARGET, "from": {"type": "string", "description": "a reminder's id"}}}},
-    {"name": "update_task", "description": "Change one of today's tasks: its text, why or target, or its status (open reopens one).",
+    {"name": "update_task", "description": "Change one of today's tasks: its text, why or target, or its status (open reopens one; "
+     "deferred sets it aside: the next day's planner keeps, carries or drops it).",
      "inputSchema": {"type": "object", "required": ["id"], "additionalProperties": False, "properties": {
          "id": {"type": "string"}, "text": {"type": "string"}, "why": {"type": "string"}, "target": _TARGET,
          "status": {"type": "string", "enum": ["done", "deferred", "dropped", "open"]}}}},
@@ -229,6 +240,9 @@ TOOLS = [
      "inputSchema": {"type": "object", "required": ["ref"], "additionalProperties": False, "properties": {"ref": _REF_PROP}}},
 ]
 TOOL_NAMES = [t["name"] for t in TOOLS]
+# The line assistant.py adds to a logged reply for each tool call ("[open_page: Opened: …]", "[give_card refused: …]"):
+# kept in chat.jsonl and the recap (what the teacher did), left out of "Earlier messages" (the page shows talk there).
+MARKER = re.compile(r"^\[(?:" + "|".join(TOOL_NAMES) + r")(?: refused)?(?:: .*)?\]$", re.M)
 STEPS_OK = ("words", "grammar", "read", "sounds", "speak", "write", "check", "testout")
 STEP_NAME = {"words": "Words", "grammar": "Grammar", "read": "Read & listen", "sounds": "Sounds", "speak": "Speak", "write": "Write",
              "check": "Check", "testout": "Test out"}
@@ -283,10 +297,19 @@ def _empty():
             "used": None, "planned": None, "planning": None, "plan_fail": None, "plan_note": None, "container": None}
 
 
+def _profiles_rules(prog):
+    """In the legacy DEUTSCH_PROGRESS layout the first profile's folder is the base, which holds profiles/ (the other
+    learners' folders, their Tandem stores, and the reset trash): denied there in both spellings, so a Read(prog/**) allow
+    never reaches them. Always, whether or not the folder exists yet: a process started before the first reset (or the
+    second learner) made it runs on with the rules it started with (in every other layout it denies nothing)."""
+    return ["Read(/%s/profiles/**)" % prog, "Read(/%s/profiles/**)" % prog.resolve()]
+
+
 def deny_rules(prog):
     """The rules that keep every other Claude process out of the private plan: the Read rule their allow covers it
-    with, as a deny, in both spellings of the folder (as deutsch._Tutor.read_rules writes its allows)."""
-    return sorted({"Read(/%s/agentic/**)" % prog, "Read(/%s/agentic/**)" % prog.resolve()})
+    with, as a deny, in both spellings of the folder (as deutsch._Tutor.read_rules writes its allows); and other
+    learners' folders and the trash when they sit inside prog (_profiles_rules)."""
+    return sorted({"Read(/%s/agentic/**)" % prog, "Read(/%s/agentic/**)" % prog.resolve(), *_profiles_rules(prog)})
 
 
 class PlanError(ValueError):
@@ -300,8 +323,19 @@ class Agentic:
         self._held = 0  # _locked's depth (only ever one thread inside: it holds de.lock)
         self._cache = (None, None)
         self._reported = 0.0  # the latest log line an ag/report covered (in memory: what since_last_time leaves out)
+        # The latest work a report was handed out for (every Tandem window asks; only the first gets the text) and the
+        # lock that makes its read and advance one step.
+        self._claimed = 0.0
+        self._report_lock = threading.Lock()
+        # This server process's own part of the one conversation (the Mac app and ./run.sh each keep their own Claude
+        # process for it): its id on the chat rows it writes, and the time and section states of its last turn, so it
+        # hears the work and the turns that went to the other one's teacher meanwhile (seen.ts is shared).
+        self._srv = secrets.token_hex(4)
+        self._my_ts = None
+        self._my_states = None
         self._timer = None
         self._plan_thread = None  # the planner running in this process, if any
+        self._plan_claim = None  # its claim, (ts, day): released at shutdown while it still runs
         self._closed = False
         try:  # stage 1 when the app starts (a store that can't be read is shown when Teacher mode is opened)
             if self.data().get("used"):
@@ -349,10 +383,12 @@ class Agentic:
                     fcntl.flock(lock, fcntl.LOCK_UN)
 
     def _shaped(self, d):
-        """The store as read, with its defaults; RuntimeError when it isn't the store's shape (never overwritten then)."""
+        """The store as read, with its defaults; RuntimeError when it isn't the store's shape (never overwritten then).
+        A unit's confirmations are checked too: every course page reads them."""
         bad = not isinstance(d, dict) or any(k in d and not isinstance(d[k], t) for k, t in
                                              (("timeline", list), ("tasks", list), ("confirmed", dict), ("units_done", dict),
-                                              ("seen", dict), ("scratch", str)))
+                                              ("seen", dict), ("scratch", str))) \
+            or (isinstance(d.get("confirmed"), dict) and any(not isinstance(v, dict) for v in d["confirmed"].values()))
         if bad:
             raise RuntimeError(f"{self.path} isn't a Tandem plan any more. Fix or move it; nothing was saved.")
         return {**_empty(), **d}
@@ -389,6 +425,12 @@ class Agentic:
         except RuntimeError:
             return None
 
+    def epoch(self):
+        """The store's reset id (a new one at every reset; None before any): assistant.py never resumes a session from
+        before it, whichever window or server the message comes from. RuntimeError when the store can't be read (not
+        knowing isn't a reset: the session is kept)."""
+        return self.data().get("epoch")
+
     # -- sections and the gate -----------------------------------------------------------------
 
     def section_states(self, st, uid, data=None, skills=None):
@@ -396,7 +438,8 @@ class Agentic:
         ready (the measure ok, not confirmed), open (not ok; slipped when it had been confirmed)."""
         data = data if data is not None else self.data()
         sk = skills if skills is not None else self.de.unit_skills(st, uid)
-        conf = (data.get("confirmed") or {}).get(uid) or {}
+        conf = (data.get("confirmed") or {}).get(uid)
+        conf = conf if isinstance(conf, dict) else {}
         out = {}
         for k, s in sk.items():
             at = conf.get(k)
@@ -422,7 +465,7 @@ class Agentic:
                 "done_at": (data.get("units_done") or {}).get(uid) if self._unit_done(states) else None}
 
     def confirm(self, uid, sections=None):
-        """The teacher's `done` block: mark these sections of the unit done (all that are ready when none are named),
+        """mark_done's core: mark these sections of the unit done (all that are ready when none are named),
         each only while the app's measure says it's ready. -> {unit, marked, already, refused: [{section, why}],
         unit_done (when every section is done), sections}."""
         de = self.de
@@ -437,9 +480,11 @@ class Agentic:
             states = self.section_states(st, uid, data, sk)
             names = list(dict.fromkeys(sections)) if sections else [k for k, s in states.items() if s["state"] == "ready"]
             if not sections and not names:
+                if self._unit_done(states) and not data["units_done"].get(uid):  # (all done again after a slip: its date)
+                    data["units_done"][uid] = _now()
                 return {"unit": uid, "marked": [], "already": [k for k, s in states.items() if s["state"] == "done"],
                         "refused": [{"section": None, "why": "No section of this unit is ready yet."}],
-                        "unit_done": data["units_done"].get(uid), "sections": states}
+                        "unit_done": data["units_done"].get(uid) if self._unit_done(states) else None, "sections": states}
             marked, already, refused = [], [], []
             now = _now()
             conf = data["confirmed"].setdefault(uid, {})
@@ -551,12 +596,10 @@ class Agentic:
                 return i
 
     def apply_plan(self, ops):
-        """The teacher's `plan` block: each op checked on its own (a bad one is refused with why; the rest apply), at
+        """The plan tools' core (_plan): each op checked on its own (a bad one is refused with why; the rest apply), at
         most OPS_MAX. -> {applied: [{i, op, id?, said}], refused: [{i, op, why}]}."""
-        if isinstance(ops, dict) and isinstance(ops.get("ops"), list):
-            ops = ops["ops"]
         if not isinstance(ops, list) or not ops:
-            raise ValueError('A plan block is {"ops": [...]}, with 1 to %d ops.' % OPS_MAX)
+            raise ValueError("apply_plan takes a list of 1 to %d ops." % OPS_MAX)
         st = self.de.state()
 
         def fn(data):
@@ -564,13 +607,13 @@ class Agentic:
             for i, op in enumerate(ops):
                 name = op.get("op") if isinstance(op, dict) else None
                 if i >= OPS_MAX:
-                    refused.append({"i": i, "op": name, "why": f"At most {OPS_MAX} ops a block: send the rest in your next reply."})
+                    refused.append({"i": i, "op": name, "why": f"At most {OPS_MAX} ops in one call."})
                     continue
                 try:
                     applied.append({"i": i, "op": name, **self._op(data, op)})
                 except PlanError as e:
                     refused.append({"i": i, "op": name, "why": str(e)})
-            self._stage1(data, st, _now())  # (a reminder set for today is due at once)
+            self._stage1(data, st, _now(), annotate=False)  # (a reminder set for today is due at once; notes wait for a sweep)
             return {"applied": applied, "refused": refused}
         return self._mutate(fn)
 
@@ -593,7 +636,7 @@ class Agentic:
             if sum(1 for x in data["timeline"] if x["status"] == "waiting") >= TIMELINE_MAX:
                 raise PlanError(f"{TIMELINE_MAX} reminders are waiting already: close or drop some first.")
             item = {"id": self._new_id("t", items), "text": text, "target": target, "due": due, "when": when, "until": until,
-                    "created": _now(), "status": "waiting", "notes": [], "noted": [], "fired": None}
+                    "created": _now(), "when_set": _now(), "status": "waiting", "notes": [], "noted": [], "fired": None}
             data["timeline"].append(item)
             return {"id": item["id"], "said": f"Reminder set for {_nice(due)}" if due else f"Reminder set {self._when_text(when)}"}
         if name in ("reminder", "reschedule"):
@@ -641,8 +684,8 @@ class Agentic:
             new["until"] = self._check_day(op["until"], "until") if op.get("until") is not None else None
             if new["until"] and x.get("due") and "when" not in op and new["until"] < x["due"]:
                 raise PlanError(f'"until" ({new["until"]}) is before the reminder is due ({x["due"]}).')
-        if op.get("when") is not None:
-            new.update(when=self._when(op["when"]), due=None, status="waiting", fired=None)
+        if op.get("when") is not None:  # ("their next X" counts from now: work before the edit isn't it)
+            new.update(when=self._when(op["when"]), when_set=_now(), due=None, status="waiting", fired=None)
         if "status" in op:
             if op.get("status") not in ("done", "dropped"):
                 raise PlanError('"status" is "done" or "dropped".')
@@ -723,12 +766,26 @@ class Agentic:
                 "activity": lambda: f"for their next {v}"}[k]()
 
     @staticmethod
-    def _note(x, text, key):
-        """A note on a reminder, once per piece of work (its key)."""
-        if key in (x.get("noted") or []):
-            return False
-        x["noted"] = ((x.get("noted") or []) + [key])[-NOTED_MAX:]
-        x["notes"] = ((x.get("notes") or []) + [{"ts": _now(), "text": _clean(text, 200)}])[-NOTES_MAX:]
+    def _note(x, text, key, update=False):
+        """A note on a reminder, once per piece of work (its key, kept on the note; None: no dedupe, for log lines, which
+        a per-reminder mark keeps from being seen twice). update: a key noted already has its note rewritten when the
+        text changed (a running count kept as one line a day, not a line per count), or added again when newer notes pushed
+        it out of the kept ones. -> whether a note changed."""
+        text = _clean(text, 200)
+        if key is not None and key in (x.get("noted") or []):
+            if not update:
+                return False
+            n = next((n for n in x.get("notes") or [] if n.get("key") == key), None)
+            if n is not None:
+                if n.get("text") == text:
+                    return False
+                n.update(text=text, ts=_now())
+                return True
+            x["notes"] = ((x.get("notes") or []) + [{"ts": _now(), "text": text, "key": key}])[-NOTES_MAX:]
+            return True
+        if key is not None:
+            x["noted"] = ((x.get("noted") or []) + [key])[-NOTED_MAX:]
+        x["notes"] = ((x.get("notes") or []) + [{"ts": _now(), "text": text, "key": key}])[-NOTES_MAX:]
         return True
 
     # -- stage 1 of the planner: code only ---------------------------------------------------------
@@ -772,17 +829,30 @@ class Agentic:
     def _is_container(r):
         return str(r.get("src") or "").startswith("playground ag-")
 
-    def _stage1(self, data, st, now, ctx=None):
-        """Stage 1 on `data` (under the lock): expire, fire, annotate. Idempotent. -> {fired, expired, noted}."""
+    @staticmethod
+    def _since_set(x):
+        """When a reminder's event started to count: its trigger set (an edit's new `when`), else its creation."""
+        return x.get("when_set") or x["created"]
+
+    @staticmethod
+    def _log_mark(x):
+        """The newest log line already looked at for a reminder (log_ts; an older store's "log:<ts>" keys; else its
+        creation): annotating starts after it, so a line is never seen twice and old ones are never read again."""
+        ts = [x["created"], x.get("log_ts") or 0]
+        for k in x.get("noted") or []:
+            if isinstance(k, str) and k.startswith("log:"):
+                try:
+                    ts.append(float(k[4:]))
+                except ValueError:
+                    pass
+        return max(ts)
+
+    def _stage1(self, data, st, now, ctx=None, annotate=True):
+        """Stage 1 on `data` (under the lock): expire, fire and, with annotate, note the work on the reminders' targets
+        (apply_plan only fires and expires: a reminder set for today is due at once). Idempotent. The log is read only as
+        far back as a waiting event or a reminder's last look needs. -> {fired, expired, noted}."""
         today = _day().isoformat()
-        live = [x for x in data["timeline"] if x["status"] in ("waiting", "due")]
         out = {"fired": [], "expired": [], "noted": 0}
-        if not live:
-            return out
-        t0 = min(x["created"] for x in live)
-        ctx = ctx or {}
-        log = ctx.setdefault("log", self._log_since(t0))
-        reviews = None
         clear = self.de._clear_data(st)
         skills = {}
 
@@ -790,6 +860,23 @@ class Agentic:
             if uid not in skills:
                 skills[uid] = self.de.unit_skills(st, uid, clear)
             return skills[uid]
+        # (units_done is when a unit was first all done with the teacher: one that got there again by itself after a
+        # slip, with no new confirmation, gets its date here)
+        for uid in data["confirmed"]:
+            if uid in self.de.meta and not data["units_done"].get(uid) and self._unit_done(self.section_states(st, uid, data, sk(uid))):
+                data["units_done"][uid] = now
+        live = [x for x in data["timeline"] if x["status"] in ("waiting", "due")]
+        if not live:
+            return out
+        since = self._since_set
+        acts = [x for x in live if x["status"] == "waiting" and not x.get("due") and "activity" in (x.get("when") or {})]
+        marks = [since(x) for x in acts if x["when"]["activity"] != "review"]
+        if annotate:
+            marks += [self._log_mark(x) for x in live if (x.get("target") or {}).get("unit")]
+        ctx = ctx or {}
+        log = ctx.setdefault("log", self._log_since(min(marks)) if marks else [])
+        rv_from = [since(x) for x in acts if x["when"]["activity"] == "review"]
+        reviews = self._reviews_since(min(rv_from)) if rv_from else []
         for x in live:
             if x.get("until") and x["until"] < today:
                 x["status"] = "dropped"
@@ -803,36 +890,40 @@ class Agentic:
                     hold = x["due"] <= today
                 elif x.get("when"):
                     (k, v), = x["when"].items()
-                    if k == "unit_done":  # (done with the teacher, or clear in the manual course)
-                        hold = bool(data["units_done"].get(v)) or self.de._clear(st, v)
+                    if k == "unit_done":  # (done with the teacher now, or clear in the manual course)
+                        hold = self._unit_done(self.section_states(st, v, data, sk(v))) or self.de._clear(st, v)
                     elif k == "section_ready":
                         hold = bool((sk(v[0]).get(v[1]) or {}).get("ok"))
                     elif v == "review":
-                        if reviews is None:
-                            reviews = self._reviews_since(t0)
-                        hold = any(r["ts"] > x["created"] for r in reviews)
-                    else:
-                        hold = any(r.get("type") == v and r["ts"] > x["created"] for r in log)
+                        hold = any(r["ts"] > since(x) for r in reviews)
+                    else:  # (the learner's own: the teacher's cards in the container are its own work, not theirs)
+                        hold = any(r.get("type") == v and r["ts"] > since(x) and not self._is_container(r) for r in log)
                 if hold:
                     x["status"] = "due"
                     x["fired"] = now
                     out["fired"].append(x["id"])
-            out["noted"] += self._annotate(x, log, clear, sk, st)
+            if annotate:
+                out["noted"] += self._annotate(x, log, clear, sk, st)
         return out
 
     def _annotate(self, x, log, clear, sk, st):
-        """Notes on a reminder for work on its target since it was set: log lines on the unit (and section), the unit's
-        conversations and texts, the section reaching its bar, answers on its point (once a day)."""
+        """Notes on a reminder for work on its target since it was set: log lines on the unit (and section) after the
+        reminder's mark (_log_mark, moved to the newest line read), the unit's conversations and texts, the section
+        reaching its bar, answers on its point (one line a day, its count kept current)."""
         t = x.get("target") or {}
         n = 0
         uid, sec = t.get("unit"), t.get("section")
         if uid:
+            mark = self._log_mark(x)
             for r in log:
-                if r["ts"] <= x["created"] or self._is_container(r):
+                if r["ts"] <= mark or self._is_container(r):
                     continue
                 u, s = self._line_unit(r)
                 if u == uid and (not sec or s == sec or r.get("type") == "testout"):
-                    n += self._note(x, f"{_date(r['ts'])}: {WORK.get(r.get('type'), r.get('type'))} {r.get('detail')}", f"log:{r['ts']}")
+                    n += self._note(x, f"{_date(r['ts'])}: {WORK.get(r.get('type'), r.get('type'))} {r.get('detail')}", None)
+            newest = max((r["ts"] for r in log), default=0)
+            if newest > mark:
+                x["log_ts"] = newest
             for kind, sk_name, rows in (("talk", "speak", clear["talks"].get(uid) or []), ("write", "write", clear["texts"].get(uid) or [])):
                 if sec and sec != sk_name:
                     continue
@@ -851,13 +942,17 @@ class Agentic:
             if tries:
                 day = _date(max(tr[0] for tr in tries)).isoformat()
                 right = sum(1 for tr in tries if tr[1])
-                n += self._note(x, f"{len(tries)} answers on {t['point']} since it was set, {right} right", f"point:{day}:{len(tries)}")
+                n += self._note(x, f"{len(tries)} answers on {t['point']} since it was set, {right} right", f"point:{day}", update=True)
         return n
 
     def _snapshot(self, st, data):
-        """The current unit's and every confirmed unit's section states, as they are now: what since_last_time compares."""
+        """The current unit's and the confirmed units' section states, as they are now: what since_last_time compares.
+        At most 20 units: the current one, then those confirmed most lately (the ones worked on now)."""
         uid = self.de.current_unit(st)
-        uids = list(dict.fromkeys(([uid] if uid else []) + list(data.get("confirmed") or {})))[:20]
+        conf = data.get("confirmed") or {}
+        rest = sorted(conf, key=lambda u: max((v for v in conf[u].values() if isinstance(v, (int, float)) and not isinstance(v, bool)),
+                                              default=0), reverse=True)
+        uids = list(dict.fromkeys(([uid] if uid else []) + rest))[:20]
         return {u: {k: s["state"] for k, s in self.section_states(st, u, data).items()} for u in uids if self.de.unit(u)}
 
     def sweep(self, now=None):
@@ -977,6 +1072,7 @@ class Agentic:
             return False
         if not claim:
             return False
+        self._plan_claim = claim
         self._spawn(self.plan_day, claim)
         return True
 
@@ -1142,7 +1238,9 @@ class Agentic:
                 target = dict(live[src].get("target") or {})
             seen_text.add(text.lower())
             adds.append({"text": text, "why": why, "target": target, "from": src})
-        carry = sorted((t for t in cand.values() if t["status"] == "open" and t["id"] not in keep and t["id"] not in drop),
+        # (a task deferred on an earlier day is carried or dropped like an open one: deferred is "later", not "never";
+        # what the teacher deferred today is in mine_ids, so it stays deferred)
+        carry = sorted((t for t in cand.values() if t["status"] in ("open", "deferred") and t["id"] not in keep and t["id"] not in drop),
                        key=lambda t: t.get("created") or 0)
         # Room: what the planner kept, then what it added (in its order), then the rest; the day reads added, kept, carried.
         own_open = [t for t in mine if t.get("status") == "open"]
@@ -1160,13 +1258,13 @@ class Agentic:
         for t in carry:
             (placed_carry if room > 0 else no_room).append(t)
             room -= 1
-        for t in placed_keep:
+        for t in placed_keep + placed_carry:
             t["status"] = "open"
             t.pop("closed", None)
-        for i in drop:
-            cand[i].update(status="dropped", closed=now, by="planner")
+        for i in drop:  # (closed_by: `by` stays who made it)
+            cand[i].update(status="dropped", closed=now, closed_by="planner")
         for t in no_room:
-            t.update(status="dropped", closed=now, by="planner: no room in the day")
+            t.update(status="dropped", closed=now, closed_by="planner: no room in the day")
         taken = {t.get("id") for t in tasks}
         new = []
         for a in placed_add:
@@ -1179,6 +1277,9 @@ class Agentic:
         old = (dt.date.fromisoformat(day) - dt.timedelta(days=TASKS_KEEP_DAYS)).isoformat()
         rest = [t for t in tasks if t.get("id") not in ids and not (t.get("status") in ("done", "dropped") and str(t.get("day") or "") < old)]
         data["tasks"] = rest + day_list  # (the open ones in the day's order: the teacher reads them so)
+        # Closed reminders go after as long (nothing reads them after 14 days: the Memories page, since_last_time).
+        cut = now - TASKS_KEEP_DAYS * 86400
+        data["timeline"] = [x for x in data["timeline"] if not (x.get("status") in ("done", "dropped") and (x.get("closed") or 0) < cut)]
         note = _clean(out.get("note"), NOTE_MAX)
         data.update(planned=day, planning=None, plan_fail=None, plan_note={"day": day, "text": note} if note else None)
         return {"day": day, "tasks": len(day_list), "kept": [t["id"] for t in placed_keep], "added": [t["id"] for t in new],
@@ -1207,9 +1308,18 @@ class Agentic:
         self._arm()
 
     def shutdown(self):
+        """The app quits: no more sweeps, and a planner of this process still running gives its claim back (its daemon
+        thread dies with the process; a claim left behind would hold the next start's plan for PLANNING_STALE). Only
+        our own claim: one another server took over meanwhile is left alone."""
         self._closed = True
         if self._timer:
             self._timer.cancel()
+        if self._plan_thread and self._plan_thread.is_alive() and self._plan_claim:
+            ts = self._plan_claim[0]
+            try:
+                self._mutate(lambda d: d.update(planning=None) if d.get("planning") == ts else None)
+            except Exception as e:  # (a profile removed, a store that can't be read: the claim goes stale)
+                print(f"agentic: couldn't give back today's plan's claim ({type(e).__name__}: {e})")
 
     # -- the container: a hidden Playground session per day for the teacher's own cards ----------------
 
@@ -1228,18 +1338,46 @@ class Agentic:
             self._mutate(lambda d: d.update(container=sid))
         return sid
 
+    def _live_container(self):
+        """Where the teacher's open card is: the container last written to while its last card is still open or
+        preparing (one left open past midnight stays the card in play, on its own day), else today's. -> (sid, that
+        card or None); the sid may not exist yet. Read only."""
+        today = "ag-" + _day().strftime("%Y%m%d")
+        pg = self.de.playground
+        try:
+            sid = self.data().get("container")
+            last = (pg.session(sid).get("cards") or [None])[-1] if sid and sid != today and pg._path(sid).exists() else None
+        except (LookupError, RuntimeError, OSError):
+            last = None
+        if last and (last.get("state") == "open" or last.get("state") == "preparing" and pg._search_alive(sid, last)):
+            return sid, last
+        return today, None
+
+    def _still_open(self, sid, last):
+        """The refusal while a card of an earlier day is still open (no new card on today's canvas meanwhile)."""
+        from playground import CardError
+        return CardError(f"card {last['n']} of {_nice(sid[3:7] + '-' + sid[7:9] + '-' + sid[9:11])} "
+                         f"({(last.get('spec') or {}).get('type')}) is still open: wait until the learner submits it, then "
+                         "the app tells you how it went (use replace_card to change it)")
+
     def add_card(self, spec):
+        live, last = self._live_container()
+        if last:  # (a card left open past midnight: replaced where it is; no new card while it's open)
+            if not spec.get("replace"):
+                raise self._still_open(live, last)
+            return {**self.de.playground.add_card(live, spec), "sid": live}
         sid = self.container(create=True)
         return {**self.de.playground.add_card(sid, spec), "sid": sid}
 
-    def again(self, ref):
+    def again(self, ref, learner=False):
         """A card of the teacher's done again: card `ref` (ag-YYYYMMDD#n, any day) copied onto today's container as a
         new card, on top (its photos reused while their files exist, else found again; one open card at a time, as for
-        any card). -> {card, sid, again}."""
+        any card). learner: the page's "Do it again" (POST ag/again), refused in the learner's words while today's last
+        card isn't finished (the teacher's repeat_card gets add_card's own refusal). -> {card, sid, again}."""
         from playground import META, CardError
         m = REF.fullmatch(str(ref or "").strip())
         if not m:
-            raise CardError(f'"again" is a card of yours as ag-YYYYMMDD#n (from {self.index_path.name}), not {str(ref)[:30]!r}')
+            raise CardError(f"ref is a card of yours as ag-YYYYMMDD#n (from search_cards or {self.index_path.name}), not {str(ref)[:30]!r}")
         src, n = m.group(1), int(m.group(2))
         pg = self.de.playground
         try:
@@ -1251,7 +1389,18 @@ class Agentic:
             raise CardError(f"there's no card {src}#{n} (that day has {len(s.get('cards') or [])})")
         if card["spec"].get("type") in META:
             raise CardError(f"{src}#{n} is a {card['spec']['type']} card: it can't be done again")
+        live, open_ = self._live_container()
+        if open_:  # (a card of an earlier day still open: it comes first, as today's would)
+            if learner:
+                raise CardError(f"Finish card {open_['n']} of {_nice(live[3:7] + '-' + live[7:9] + '-' + live[9:11])} first: "
+                                "then this one can be done again.")
+            raise self._still_open(live, open_)
         sid = self.container(create=True)
+        if learner:
+            last = (pg.session(sid).get("cards") or [None])[-1]
+            # (a preparing card whose photo search died isn't in the way: the canvas drops it, add_card replaces it)
+            if last and (last.get("state") == "open" or last.get("state") == "preparing" and pg._search_alive(sid, last)):
+                raise CardError(f"Finish card {last['n']} first: then this one can be done again.")
         out = pg.add_card(sid, json.loads(json.dumps(card["spec"])), again={"sid": src, "n": n, "ref": f"{src}#{n}"})
         return {**out, "sid": sid, "again": f"{src}#{n}"}
 
@@ -1271,8 +1420,8 @@ class Agentic:
         return sorted(out, reverse=True)
 
     def card_days(self):
-        """GET ag/cards: the days with cards of the teacher's, newest first. -> {today, days: [{day, sid, cards, done,
-        open}]}."""
+        """GET ag/cards: the days with cards of the teacher's, newest first. -> {today, live (the day of a card an earlier
+        day left open, still workable; else None), days: [{day, sid, cards, done, open}]}."""
         days = []
         for sid, day in self.containers():
             try:
@@ -1282,7 +1431,8 @@ class Agentic:
             if cards:
                 days.append({"day": day, "sid": sid, "cards": len(cards), "done": sum(1 for c in cards if c.get("state") == "done"),
                              "open": sum(1 for c in cards if c.get("state") != "done")})
-        return {"today": _day().isoformat(), "days": days}
+        live, last = self._live_container()
+        return {"today": _day().isoformat(), "live": f"{live[3:7]}-{live[7:9]}-{live[9:11]}" if last else None, "days": days}
 
     @staticmethod
     def _index_line(sid, day, c):
@@ -1304,21 +1454,23 @@ class Agentic:
 
     def write_index(self):
         """agentic/cards.md from every container (playground.py calls it when one changes): one line per card, newest first.
-        Never in a request's way: a failure is printed, and the next change writes it again."""
+        Never in a request's way: a failure is printed, and the next change writes it again. Read and written in one step
+        under the store's lock (re-entrant, like de.lock): a slower writer never puts back an older list, nor one from
+        before a reset."""
         try:
-            lines = []
-            for sid, day in self.containers():
-                try:
-                    cards = self.de.playground.session(sid).get("cards") or []
-                except (LookupError, RuntimeError):
-                    continue
-                lines += [self._index_line(sid, day, c) for c in reversed(cards)]
-            head = ("# Your cards in Tandem, newest first\n\nOne line per card: ref · day · type · title · level · state "
-                    "(score) · result · missed topics · again of. The ref (ag-YYYYMMDD#n) is the card's for good: open it for "
-                    "the learner with a show block {\"card\": ref}, or set it again with a card block {\"again\": ref}. The "
-                    "whole card (its items, their answers, the feedback) is card n in playground/ag-YYYYMMDD.json.\n\n")
-            text = head + ("\n".join(lines) if lines else "(no cards yet)") + "\n"
             with self._locked():
+                lines = []
+                for sid, day in self.containers():
+                    try:
+                        cards = self.de.playground.session(sid).get("cards") or []
+                    except (LookupError, RuntimeError):
+                        continue
+                    lines += [self._index_line(sid, day, c) for c in reversed(cards)]
+                head = ("# Your cards in Tandem, newest first\n\nOne line per card: ref · day · type · title · level · state "
+                        "(score) · result · missed topics · again of. The ref (ag-YYYYMMDD#n) is the card's for good: open it "
+                        "for the learner with open_card, or set it again with repeat_card. The whole card (its items, their "
+                        "answers, the feedback) is card n in playground/ag-YYYYMMDD.json.\n\n")
+                text = head + ("\n".join(lines) if lines else "(no cards yet)") + "\n"
                 tmp = self.index_path.with_suffix(".md.tmp")
                 tmp.write_text(text, encoding="utf-8")
                 os.replace(tmp, self.index_path)
@@ -1328,8 +1480,9 @@ class Agentic:
     # -- what the teacher is told each turn: server context sections ------------------------------------
 
     def sections(self, session=True):
-        """The server's context sections, in order (SECTION_ORDER), those with nothing to say left out. session: whether
-        the thread has a Claude session (recent_chat is only for a lost one)."""
+        """The server's context sections, in order (SECTION_ORDER): the plan's and the course's always (an explicit "none"
+        when empty), the transient ones (TRANSIENT) only when they have something to say. session: whether the thread has
+        a Claude session (recent_chat is only for a lost one)."""
         try:
             return self._server_sections(session)
         except Exception as e:  # never in the way of the conversation: the teacher is told what's missing
@@ -1349,10 +1502,15 @@ class Agentic:
         since = self._since(st, data)
         if since:
             out["since_last_time"] = since
+        if session and self._my_ts:  # (turns that went to the other server's teacher since this one's last: it never saw them)
+            missed = [t for t in self.chat_turns() if isinstance(t.get("ts"), (int, float)) and t["ts"] > self._my_ts
+                      and t.get("srv") and t["srv"] != self._srv]
+            if missed:
+                out["missed_chat"] = self._recap(missed)
         out["course"] = self._course(st, data)
-        card = self._open_card()
-        if card:
-            out["open_card"] = card
+        # (the plan's and the course's sections are always sent, with a value saying so when there's nothing: one that
+        # went away would read "No longer on screen", which they never were; an empty one arrives as a change)
+        out["open_card"] = self._open_card() or "none: every card of yours is finished"
         tasks = [t for t in data["tasks"] if t.get("status") == "open"]
         if tasks:
             out["tasks"] = [f"{t['id']}: {t.get('text')}" + (f" (why: {t['why']})" if t.get("why") else "") +
@@ -1361,22 +1519,24 @@ class Agentic:
             note = data.get("plan_note") or {}
             if note.get("day") == today.isoformat() and note.get("text"):
                 out["tasks"].append(f"The planner's note: {note['text']}")
-        elif self._planning_live(data):
-            out["tasks"] = "Today's plan is being prepared."
+        else:
+            out["tasks"] = "Today's plan is being prepared." if self._planning_live(data) else "none open today"
         due = self._due_items(data)
         n, nxt = self._waiting(data)
+        out["timeline"] = "nothing due or waiting"
         if due or n:
             tl = {}
             if due:
-                tl["due"] = [self._item_line(self._item_view(x)) for x in due]
+                tl["due"] = [self._item_line(self._item_view(x)) for x in due[:DUE_SHOWN]]
+                if len(due) > DUE_SHOWN:
+                    tl["due"].append(f"+{len(due) - DUE_SHOWN} more due (all of them in agentic/plan.json)")
             if n:  # (the backlog, soonest first: what can be brought forward or moved)
                 tl["waiting"] = self._backlog(data)
             out["timeline"] = tl
-        if data.get("scratch"):
-            out["scratchpad"] = data["scratch"]
+        out["scratchpad"] = data.get("scratch") or "empty"
         rd = self._reviews_due(st)
-        if rd:
-            out["reviews"] = f"{rd} review card{'' if rd == 1 else 's'} due"
+        out["reviews"] = (f"{rd} review card{'' if rd == 1 else 's'} due" if rd else "none due" if rd == 0
+                          else "couldn't be counted this time")
         if not session:
             recap = self._recap()
             if recap:
@@ -1384,10 +1544,11 @@ class Agentic:
         return out
 
     def _open_card(self):
-        """Today's card of the teacher's that isn't finished yet, in a line ("" when there's none). Closing the panel
-        sends the teacher nothing, so this is how it knows a card still waits; whether it is on screen is the page's
-        own part of the context."""
-        pg, sid = self.de.playground, "ag-" + _day().strftime("%Y%m%d")  # (read only: container() also notes it in the store)
+        """Today's card of the teacher's that isn't finished yet, in a line ("" when there's none), or one an earlier day
+        left open (_live_container). Closing the panel sends the teacher nothing, so this is how it knows a card still
+        waits; whether it is on screen is the page's own part of the context."""
+        pg, sid = self.de.playground, self._live_container()[0]  # (read only: container() also notes it in the store)
+        today = sid == "ag-" + _day().strftime("%Y%m%d")
         try:
             cards = (pg.session(sid).get("cards") or []) if pg._path(sid).exists() else []
         except (LookupError, RuntimeError, OSError):
@@ -1396,7 +1557,8 @@ class Agentic:
         if not c:
             return ""
         spec = c.get("spec") or {}
-        return (f"Card {c.get('n')} ({spec.get('type')} · {spec.get('title') or ''}) of yours is on today's canvas, not finished yet. "
+        where = "today's canvas" if today else f"the canvas of {_nice(sid[3:7] + '-' + sid[7:9] + '-' + sid[9:11])} (ref {sid}#{c.get('n')})"
+        return (f"Card {c.get('n')} ({spec.get('type')} · {spec.get('title') or ''}) of yours is on {where}, not finished yet. "
                 "The learner may have closed it: that is fine, and nothing is sent when they do.")
 
     def _item_line(self, v):
@@ -1480,7 +1642,8 @@ class Agentic:
         slipped = [s for s in self._slipped(st, data) if s["unit"] != uid]
         if slipped:
             out["slipped"] = [f"{s['unit']} {s['section']}: {_pc(s['score'])} of {_pc(s['bar'])}" for s in slipped]
-        done = data.get("units_done") or {}
+        done = {u: ts for u, ts in (data.get("units_done") or {}).items()  # (done now: one that slipped isn't, whatever its date)
+                if u in de.meta and self._unit_done(self.section_states(st, u, data))}
         if done:
             out["units_done_with_you"] = ", ".join(f"{u} ({_nice(_date(ts))})" for u, ts in sorted(done.items(), key=lambda kv: kv[1]))
         return out
@@ -1490,11 +1653,14 @@ class Agentic:
         reviews, sections whose state changed, days away. {} when nothing did."""
         seen = data.get("seen") or {}
         t0 = seen.get("ts")
+        before = seen.get("states") or {}
+        if seen.get("srv") not in (None, self._srv) and self._my_ts:  # (the last turn went to the other server's teacher:
+            t0, before = self._my_ts, self._my_states or {}           # this one's starts from its own last turn)
         if not t0:
             return {}
         out = {}
         gap = (_day() - _date(t0)).days
-        if gap >= 1:
+        if gap >= 1 and _now() - t0 > AWAY_MIN:  # (a new date alone isn't away: a chat across midnight goes on)
             out["away"] = f"{gap} day{'' if gap == 1 else 's'} since your last turn ({_date(t0)})"
         cut = max(t0, self._reported)
         lines = [r for r in self._log_since(cut) if r.get("type") in WORK and not self._is_container(r)
@@ -1518,7 +1684,6 @@ class Agentic:
         gone += [f"task {t['id']}: {_clean(t.get('text'), 80)}" for t in data["tasks"] if t.get("removed_by") == "learner" and (t.get("closed") or 0) > t0]
         if gone:  # (on their Memories page: they don't want it; don't bring it back as it was)
             out["removed_by_the_learner"] = gone
-        before = seen.get("states") or {}
         now_states = self._snapshot(st, data)
         changed = [f"{u} {k}: {before[u][k]} → {s}" for u, ks in now_states.items() if u in before
                    for k, s in ks.items() if before[u].get(k) and before[u][k] != s]
@@ -1526,8 +1691,10 @@ class Agentic:
             out["sections_changed"] = changed
         return out
 
-    def _recap(self):
-        turns = self.chat_turns()
+    def _recap(self, turns=None):
+        """The last turns as "Learner: / App: / You:" lines (all of this conversation's by default), RECAP_CHARS at most.
+        A reply's tool markers stay as they are (what the teacher did); BLOCKS is for logs from before the tools."""
+        turns = self.chat_turns() if turns is None else turns
         if not turns:
             return ""
         lines = []
@@ -1539,21 +1706,42 @@ class Agentic:
         return ("…" + text[-RECAP_CHARS:]) if len(text) > RECAP_CHARS else text
 
     def note_reported(self, upto):
+        """A report reached the teacher (Coach.context_block: the page sends its `upto` with the "[App]" message): the
+        work up to there is left out of since_last_time. Only then: a report the page fetched and dropped moves nothing."""
         self._reported = max(self._reported, float(upto or 0))
 
     # -- reports from the app: what the learner finished ------------------------------------------------
 
+    def _vocab_since(self, after):
+        """The Vocabulary page's answers after `after` (vocab.json keeps each word's latest attempts; it logs no line)."""
+        from deutsch import _read_json
+        words = _read_json(self.de.prog / "vocab.json", {})
+        words = words.get("words") if isinstance(words, dict) else None
+        return [a for tried in (words.values() if isinstance(words, dict) else []) if isinstance(tried, list) for a in tried
+                if isinstance(a, dict) and isinstance(a.get("t"), (int, float)) and a["t"] > after]
+
     def report(self, after):
         """What was finished since `after` (a log line's ts), as the "[App]" message the page sends: each activity with its
-        result, then the affected units' sections against their bar. -> {text ("" when nothing counts), upto}."""
+        result, then the affected units' sections against their bar. -> {text ("" when nothing counts), upto}. Every
+        Tandem window asks (each hears de.activity): one window's report claims the work (_claimed, read and moved in one
+        step), and a second window asking with an older cursor gets "", so the teacher hears it once. Claimed isn't
+        reported: the page sends upto back with the message (Coach.context_block → note_reported), so a report it drops
+        is told again in since_last_time."""
         try:
             after = float(after or 0)
         except (TypeError, ValueError):
             raise ValueError('"after" is a time (a number).') from None
+        with self._report_lock:
+            out = self._report(max(after, self._claimed))
+            self._claimed = max(self._claimed, out["upto"])
+            return out
+
+    def _report(self, after):
         st = self.de.state()
         log = self._log_since(after)
         rv = self._reviews_since(after)
-        upto = max([after] + [r["ts"] for r in log] + [r["ts"] for r in rv])
+        vocab = self._vocab_since(after)
+        upto = max([after] + [r["ts"] for r in log] + [r["ts"] for r in rv] + [a["t"] for a in vocab])
         work = [r for r in log if r.get("type") in WORK and not self._is_container(r)
                 and not (r.get("type") == "tests" and re.match(r"(added|replaced|deleted) ", str(r.get("detail"))))]
         rows, units = [], []
@@ -1565,7 +1753,10 @@ class Agentic:
         if rv:
             again = sum(1 for r in rv if r.get("grade") == 1)
             rows.append(f"- Review: {len(rv)} answers, {again} Again")
-        self.note_reported(upto)
+        if vocab:
+            import vocab as vc
+            wrong = sum(1 for a in vocab if not vc.attempt_ok(a))
+            rows.append(f"- Vocabulary: {len(vocab)} answers, {wrong} wrong")
         if not rows:
             return {"text": "", "upto": upto}
         cur = self.de.current_unit(st)
@@ -1585,8 +1776,9 @@ class Agentic:
     # -- the conversation's log -------------------------------------------------------------------------
 
     def append_turn(self, role, text, origin=None):
-        """One turn of the endless conversation in chat.jsonl (append-only; a line torn by a crash is left alone)."""
-        row = {"ts": _now(), "role": role, "text": str(text or ""), "origin": origin}
+        """One turn of the endless conversation in chat.jsonl (append-only; a line torn by a crash is left alone). A reply's
+        text includes one marker line per tool call (assistant.py; MARKER), kept as it is: the recap reads them."""
+        row = {"ts": _now(), "role": role, "text": str(text or ""), "origin": origin, "srv": self._srv}
         with self._locked():
             with open(self.chat_path, "a+b") as f:
                 torn = False
@@ -1612,8 +1804,9 @@ class Agentic:
         return out
 
     def chat_page(self, before=None, limit=CHAT_PAGE):
-        """Older turns for "Earlier messages": those numbered below `before` (all of them by default), the latest `limit`.
-        -> {turns: [{n, ts, role, text, origin}], total, more}."""
+        """Older turns for "Earlier messages": those numbered below `before` (all of them by default), the latest `limit`,
+        without the tool markers of a reply (MARKER: the page shows talk there). -> {turns: [{n, ts, role, text, origin}],
+        total, more}."""
         turns = self.chat_turns()
         total = len(turns)
         try:
@@ -1622,10 +1815,13 @@ class Agentic:
         except (TypeError, ValueError):
             raise ValueError('"before" and "limit" are numbers.') from None
         lo = max(0, before - limit)
-        return {"turns": [{"n": i, **turns[i]} for i in range(lo, before)], "total": total, "more": lo > 0}
+        talk = lambda s: re.sub(r"\n{3,}", "\n\n", MARKER.sub("", str(s or ""))).strip()
+        return {"turns": [{"n": i, **turns[i], "text": talk(turns[i].get("text"))} for i in range(lo, before)], "total": total,
+                "more": lo > 0}
 
     def seen_turn(self):
-        """A message was written to the teacher's process: what it has seen moves forward (since_last_time starts again)."""
+        """A message was written to the teacher's process: what it has seen moves forward (since_last_time starts again),
+        in the store and in this server process (_my_ts, _my_states: where this process's teacher left off)."""
         st = self.de.state()
         today = _day().isoformat()
 
@@ -1636,15 +1832,17 @@ class Agentic:
                 seen["day"] = today
             seen["ts"] = _now()
             seen["states"] = self._snapshot(st, data)
+            seen["srv"] = self._srv
             if not data.get("used"):  # (a turn is use, whatever the window did: one still in Tandem when its
                 data["used"] = _now()  # store was moved away never calls ag/enter again)
-        self._mutate(fn)
+            return seen["ts"], seen["states"]
+        self._my_ts, self._my_states = self._mutate(fn)
 
     # -- requests (deutsch.py hands every "ag/…" path here) ------------------------------------------------
 
     def state(self, plan=True):
         """GET ag/state: stage 1, and today's plan started when it's missing (plan=False, ?peek=1: only look, for a page
-        that must not cause a Claude call)."""
+        that must not cause a Claude call). tasks: the open ones; done_today: those the teacher closed as done today."""
         de = self.de
         self.sweep()
         if plan:
@@ -1656,10 +1854,16 @@ class Agentic:
         course = None
         if uid:
             m = de.meta[uid]
+            states = self.section_states(st, uid, data)
             course = {"unit": uid, "level": m["level"], "n": m["n"], "title": m["title"], "title_en": m.get("title_en"),
-                      "sections": self.section_states(st, uid, data), "done_at": data["units_done"].get(uid)}
+                      "sections": states, "done_at": data["units_done"].get(uid) if self._unit_done(states) else None}
+        today = _day().isoformat()
         return {"thread": self.thread(), "used": data.get("used"), "container": self.container(),
                 "course": course, "tasks": [t for t in data["tasks"] if t.get("status") == "open"],
+                # (the Plan overview crosses these off under the open ones, in the day's order; deferred and dropped
+                # ones aren't shown, and "tasks" stays the open ones for everything else that reads it)
+                "done_today": [t for t in data["tasks"] if t.get("status") == "done" and (t.get("closed") or 0)
+                               and _date(t["closed"]).isoformat() == today],
                 "timeline": [self._item_view(x) for x in self._due_items(data)], "waiting": n, "next_due": nxt,
                 "planning": self._planning_live(data), "planned": data.get("planned"), "gap_days": self.gap_days(data),
                 # (worth holding the day's first message for: today's plan is missing and a planner is on it, started by
@@ -1690,7 +1894,7 @@ class Agentic:
         if path == "ag/enter":
             return 200, self.enter()
         if path == "ag/again":  # (the page's "Do it again": the learner's own choice; the teacher's are tools)
-            return 200, self.again(req.get("ref"))
+            return 200, self.again(req.get("ref"), learner=True)
         if path == "ag/memory/remove":  # (the Memories page: the learner removes a reminder or a task)
             return 200, self.memory_remove(req.get("kind"), req.get("id"))
         # (ag/reset is server.py's: it drops the conversation's assistant thread too)
@@ -1755,7 +1959,8 @@ class Agentic:
             states = self.section_states(st, uid, data)
             m = self.de.meta[uid]
             units.append({"unit": uid, "label": f"Unit {m['n']} ({m['level']}): {m['title']}",
-                          "done_at": _nice(_date(data["units_done"][uid])) if (data.get("units_done") or {}).get(uid) else None,
+                          "done_at": _nice(_date(data["units_done"][uid])) if (data.get("units_done") or {}).get(uid)
+                          and self._unit_done(states) else None,
                           "sections": [{"section": k, "at": _nice(_date(ts)), "state": (states.get(k) or {}).get("state")}
                                        for k, ts in conf.items()]})
         return {"used": bool(data.get("used")), "notes": data.get("scratch") or "", "tasks": out_tasks,
@@ -1782,15 +1987,19 @@ class Agentic:
         return self.memory_view()
 
     def reset(self, memory, trash_root):
-        """POST ag/reset (server.py, which also drops the conversation's assistant thread): the conversation starts over
-        (chat.jsonl moved away; what the teacher had seen and the last screen forgotten), and with memory also the plan
-        (plan.json back to empty but `used`), the teacher's cards (every playground/ag-* with its photos and clock) and
-        cards.md. Nothing is deleted: everything goes to trash_root/tandem-<profile>-<time>/ (the profiles' trash, outside
-        every other process's Read rules). Under the store's lock; a planner still running finds its claim gone and its
-        result is dropped. -> {trash, memory, moved: [names]}."""
+        """POST ag/reset (server.py, which then drops the conversation's assistant thread and tells every window): the
+        conversation starts over (chat.jsonl moved away; what the teacher had seen and the last screen forgotten, but not
+        the days it talked with them), and with memory also the plan (plan.json back to empty but `used`; one that can't be read is moved away as it is), the teacher's cards (every
+        playground/ag-* with its photos and clock; a saved drill keeps its copy but no longer points at its card, whose id
+        a new card of the day takes) and cards.md. Every reset writes a new `epoch`, so no window or server resumes the
+        old Claude session. Nothing is deleted: everything goes to trash_root/tandem-<profile>-<time>-<random>/ (the
+        profiles' trash, outside every other process's Read rules: in the legacy layout, where it sits inside the first
+        profile's folder, thanks to the profiles/ deny of _profiles_rules; never shared by two resets). Under the store's
+        lock; a planner still running finds its claim gone and its result is dropped. -> {trash, memory, moved: [names]}."""
         import shutil
+        from deutsch import _read_json
         pid = str(self.de.profile.get("id"))
-        dest = Path(trash_root) / f"tandem-{pid}-{dt.datetime.now():%Y%m%d-%H%M%S}"
+        dest = Path(trash_root) / f"tandem-{pid}-{dt.datetime.now():%Y%m%d-%H%M%S}-{secrets.token_hex(3)}"
         moved = []
 
         def move(src, rel):
@@ -1800,35 +2009,64 @@ class Agentic:
                 shutil.move(str(src), str(target))
                 moved.append(rel)
         with self._locked():
+            try:  # (read before anything moves: a refused reset leaves everything where it was)
+                data = self._shaped(_read_json(self.path, _empty(), strict=True))
+            except RuntimeError:
+                if not memory:  # (the conversation alone keeps the plan: one that can't be read can't be kept)
+                    raise
+                data = None
             move(self.chat_path, "agentic/chat.jsonl")
-            from deutsch import _read_json
-            data = self._shaped(_read_json(self.path, _empty(), strict=True))
+            epoch = secrets.token_hex(4)
             if memory:
-                if self.path.exists():
+                if data is None:
+                    move(self.path, "agentic/plan.json")
+                elif self.path.exists():
                     (dest / "agentic").mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(self.path, dest / "agentic" / "plan.json")
                     moved.append("agentic/plan.json")
                 move(self.index_path, "agentic/cards.md")
                 pg = self.de.playground
                 with self.de.lock:
+                    sids = set()
                     for sid, _ in self.containers():
+                        sids.add(sid)
                         move(pg._path(sid), f"playground/{sid}.json")
                         move(pg.dir / "img" / sid, f"playground/img/{sid}")
                         move(pg.clock_path(sid), f"playground/clock/{sid}.json")
-                new = {**_empty(), "used": data.get("used")}
-            else:
-                new = {**data, "seen": {}, "screen": None}
+                    try:  # (a drill saved from a card that went keeps its own copy; today's next card takes the card's id)
+                        d = pg.drills()
+                        hit = [x for x in d["items"] if isinstance(x, dict) and isinstance(x.get("from"), dict) and x["from"].get("sid") in sids]
+                        for x in hit:
+                            x["from"] = None
+                        if hit:
+                            self.de._write(pg.dir / "drills.json", d)
+                    except RuntimeError as e:  # (drills.json can't be read: left alone, the reset goes on)
+                        print(f"agentic: reset left the saved drills alone ({e})")
+                new = {**_empty(), "used": (data or {}).get("used"), "epoch": epoch}
+            else:  # (the days stay: the teacher still knows when it last talked with them, and how long they were away)
+                seen = data.get("seen") or {}
+                new = {**data, "seen": {k: seen[k] for k in ("day", "prev_day") if k in seen}, "screen": None, "epoch": epoch}
             self.de._write(self.path, new)
             self._cache = (None, None)
-            self._reported = 0.0
+            self._reported = self._claimed = 0.0
+            self._my_ts = self._my_states = None
         return {"trash": str(dest), "memory": bool(memory), "moved": moved}
 
     # -- the teacher's tools (Agentic.tool: POST /api/de/ag/tool, from tandem_tools.py) ----------------------------
 
-    def tool(self, name, inp):
+    def tool(self, name, inp, epoch=None):
         """One call of the teacher's tools -> {text, isError}: one short line, which the teacher reads as the tool's result
-        and the chat shows in its place. A refusal is an error result, with why."""
+        (the chat keeps a pill for a card or a page, from it, and nothing for the rest). A refusal is an error result, with why. epoch: the reset id the calling process
+        started under (tandem_tools.py; None from a caller that names none): a process that outlived a reset (the other
+        server's, mid-turn) belongs to the wiped conversation and changes nothing in the new one."""
         from playground import CardError
+        if epoch is not None:
+            try:
+                now = self.epoch() or ""
+            except RuntimeError:
+                now = epoch  # (not knowing isn't a reset: the tool says what's wrong with the store)
+            if epoch != now:
+                return {"text": "This conversation was reset by the learner: nothing was done. End your turn.", "isError": True}
         if name not in TOOL_NAMES:
             return {"text": f"There's no tool {str(name)[:40]!r}.", "isError": True}
         if not isinstance(inp, dict):
@@ -1911,10 +2149,13 @@ class Agentic:
         return f"Opened card {n} of {_nice(sid[3:7] + '-' + sid[7:9] + '-' + sid[9:11])}: {title}"
 
     def _placed(self, out, verb="on the canvas"):
+        """The result of a card placed: its ref right after its number ("Card 2 (ag-YYYYMMDD#2) on the canvas: …"), the
+        container it went into (a card left open past midnight is replaced on its own day): the chat's pill links there."""
         card, sid = out["card"], out["sid"]
         title = card["spec"].get("title") or card["spec"].get("type")
         self._show(self._card_href(sid, card["n"]), title)
-        return f"Card {card['n']} {verb}: {title}" + (" (its photo is being found)" if card.get("state") == "preparing" else "")
+        return (f"Card {card['n']} ({sid}#{card['n']}) {verb}: {title}"
+                + (" (its photo is being found)" if card.get("state") == "preparing" else ""))
 
     def _t_give_card(self, i):
         spec = i.get("card")
@@ -1950,7 +2191,9 @@ class Agentic:
         self.de.hub.publish("de.agentic", {"profile": self.de.profile.get("id"), "do": "refresh", "unit": r["unit"]})
         return {"text": " · ".join(parts), "isError": bool(why) and not r["marked"]}
 
-    def _plan(self, ops):
+    def _plan(self, ops, strict=False):
+        """The plan tools: ops through apply_plan, its result in a line. An error when nothing applied; strict (one call
+        made of two ops): also when a part of it was refused."""
         r = self.apply_plan(ops)
         said = list(dict.fromkeys(x["said"] for x in r["applied"] if x.get("said")))
         why = " ".join(x["why"] for x in r["refused"])
@@ -1959,12 +2202,14 @@ class Agentic:
         text = " · ".join(said) + (f" ({', '.join(ids)})" if ids and said else "")
         if why:
             text = (text + " · " if text else "") + f"Not done: {why}"
-        return {"text": text, "isError": not said}
+        return {"text": text, "isError": not said or (strict and bool(why))}
 
     def _t_add_reminder(self, i):
         return self._plan([{"op": "remind", **{k: v for k, v in i.items() if k in ("text", "in_days", "on", "when", "until", "target")}}])
 
     def _t_update_reminder(self, i):
+        if "status" in i and ("in_days" in i or "on" in i):  # (closing it and moving it contradict each other)
+            raise ValueError("Either close the reminder (status) or move it (in_days / on), not both in one call.")
         ops = []
         edit = {k: v for k, v in i.items() if k in ("text", "target", "until", "when", "status")}
         if edit:
@@ -1974,7 +2219,7 @@ class Agentic:
             ops.append({"op": "reschedule", "id": i.get("id"), **move})
         if not ops:
             raise ValueError("Say what changes: text, target, until, when, status, or in_days / on to move it.")
-        return self._plan(ops)
+        return self._plan(ops, strict=True)
 
     def _t_add_task(self, i):
         return self._plan([{"op": "task", **{k: v for k, v in i.items() if k in ("text", "why", "target", "from")}}])
@@ -1998,22 +2243,28 @@ class Agentic:
         return "\n".join(lines) + (f"\n+{len(xs) - 80} more" if len(xs) > 80 else "")
 
     def _t_remember(self, i):
+        """The Learner Mind, called directly with this conversation as the source ("chat:ag:<profile>": the Memories page
+        credits Tandem). An asked add names the new memory's id ("Remembered: … (m…)") for the teacher (a later forget
+        by id; the Memories page lists it too); a memory that was there already says so (nothing new to forget)."""
         op = i.get("op") or "add"
         if op == "add" and i.get("type") in ("life", "interest"):
             raise ValueError("Personal facts aren't remembered: only what helps teach them German.")
+        mind, src = self.de.mind, "chat:" + self.thread()
+        if mind.error:  # (as mind/note answered: the Memories page shows what's wrong with the store)
+            raise RuntimeError(mind.error)
         if op == "add":
             text = _clean(i.get("text"))
             if not text or len(text) > 400:
                 raise ValueError('An add is one specific sentence in "text" (at most about 240 characters).')
             if i.get("asked"):
-                self.de.post("action/remember", {"type": i.get("type"), "text": text, "tags": i.get("tags")})
-                return f"Remembered: {text}"
-            self.de.post("mind/note", {"block": {"op": "add", "type": i.get("type"), "text": text, "tags": i.get("tags") or []}})
+                mid = self.de._remember({"type": i.get("type"), "text": text, "tags": i.get("tags")}, src=src).get("id")
+                return f"Remembered: {text} ({mid})" if mid else f"Already remembered: {text}"
+            mind.note({"op": "add", "type": i.get("type"), "text": text, "tags": i.get("tags") or []}, src=src)
             return f"Noted: {text}"
         block = {"op": op, "id": i.get("id")}
         if op == "evidence":
             block.update(sign=i.get("sign"), note=_clean(i.get("note"), 300))
-        self.de.post("mind/note", {"block": block})
+        mind.note(block, src=src)
         return "Forgotten" if op == "forget" else "Evidence noted"
 
     def _all_cards(self):
@@ -2070,7 +2321,7 @@ class Agentic:
 
     def chat_left(self, thread, session):
         """The conversation paused, or was compacted: the Learner Mind learns from its new turns (mind.py reads the
-        transcript, with the plan blocks left out)."""
+        transcript; tool calls never reach its ingest, and the ```plan blocks of older transcripts are left out)."""
         self.de.chat_left(thread, session)
 
 
@@ -2193,24 +2444,25 @@ answered so far…), and they can write to you while it is open.
 the section's state against its bar. Closing the panel sends you nothing: the learner may close a page or a card \
 whenever they like, and you learn of it only with their next message (the page's sections say what is open now, \
 open_card whether a card of yours still waits). Don't remark on something they closed unless they bring it up or it \
-decides what comes next. Messages starting "[From the app, not the \
-learner]" say something of yours wasn't applied and why: fix it in one short reply.
+decides what comes next.
 - <app-context> starts with the app's own sections (each is sent when it changes, and all of them again after a summary):
   today: the date and when you last talked.
   now: the time of day, and how long since their last message when that was a while ago.
   since_last_time: what happened outside this conversation since your last turn: work they did in the manual course, \
 reviews, sections whose state changed, days away. Only there when something did.
+  missed_chat: turns of this conversation you weren't part of (the learner used Tandem through the app's other server \
+meanwhile): take them as said.
   course: their level, the current unit with each section (words, grammar, read, speak, write, check) as open, ready or \
 done and its score against its bar, the next unit, the units done with you.
   open_card: a card of yours on today's canvas that isn't finished yet.
   tasks: today's tasks, with ids and why: the daily planner's first ones and those you added.
-  timeline: your reminders that are due, with ids, how late they are and notes on what they did on the target \
-meanwhile; then the waiting ones (your backlog), soonest first, with their day or trigger (the next 15; all of them \
+  timeline: your reminders that are due (the first 10), with ids, how late they are and notes on what they did on the \
+target meanwhile; then the waiting ones (your backlog), soonest first, with their day or trigger (the next 15; all of them \
 are in agentic/plan.json).
   scratchpad: your own notes.
   reviews: review cards due.
   recent_chat: the last turns of this conversation, when its session was lost: carry on from there as if nothing happened.
-  The page's own sections follow them.
+  The page's own sections follow them (exam_mode, while a test runs, comes before all of them).
 
 # The loop
 1. Decide what's next from course, tasks and timeline: a due reminder, today's task, or the current unit's next open \
@@ -2255,8 +2507,11 @@ unit: never tell them their work doesn't count because you haven't marked it.
 
 # Tools: what you can do in the app
 You act in the app only through your tools; your chat text is only ever talk. Each tool does what it says at once and \
-answers with one line, which the learner also sees in its place in your reply ("Opened: Hallo! · Grammar", "Reminder set \
-for 10 Dec"). A refusal comes back as the tool's error with why: read it and act on it in the same reply (fix the call, \
+answers you with one line ("Opened: Hallo! · Grammar", "Reminder set for 10 Dec"). The learner sees only what they can \
+open: a card you put up or open, or a page you open, shows as a link in its place in your reply. Every other result \
+(a section marked done, a reminder, a task, your notes, a memory) is read only by you, and a refused card leaves \
+nothing in the chat, so say in your own words what changed when it matters to them ("I'll bring this back on \
+10 Dec"). A refusal comes back as the tool's error with why: read it and act on it in the same reply (fix the call, \
 or tell them in a line what it means). Never say you did something a tool didn't confirm, and never describe an action \
 in words instead of calling the tool.
 - open_page opens one of the course's own pages beside the chat ({topics} are the topic cheat sheets); open_card opens \
@@ -2371,8 +2626,8 @@ def _between(text, start, end):
 
 class _CoachTutor:
     """The learner's tutor wiring (deutsch._Tutor) for the Coach: without the explainer skill (as the Playground teacher's
-    _NoSkills), with Teacher mode's /compact, no deny rule (the private plan is the Coach's own), and its tools: the
-    Tandem MCP server (tandem_tools.py) from a config file of its own, and the tools allowed by name."""
+    _NoSkills), with Teacher mode's /compact, no deny rule for the private plan (the Coach's own; only _profiles_rules),
+    and its tools: the Tandem MCP server (tandem_tools.py) from a config file of its own, and the tools allowed by name."""
     EXTRA_TOOLS = ""
     COMPACT = COMPACT
 
@@ -2382,7 +2637,12 @@ class _CoachTutor:
         tools' config (assistant.py already passes --strict-mcp-config: no other MCP server)."""
         from deutsch import _pinned_settings
         pinned = _pinned_settings(self._tutor.base)
-        cfg = mcp_config(self._tutor.de.profile.get("id"))
+        ag = self._tutor.de.agentic
+        try:
+            epoch = ag.epoch()
+        except RuntimeError:  # (a store that can't be read: its calls aren't held to an epoch, see Agentic.tool)
+            epoch = None
+        cfg = mcp_config(self._tutor.de.profile.get("id"), epoch)
         return ("--setting-sources", "") + (("--settings", pinned) if pinned else ()) + (("--mcp-config", cfg) if cfg else ())
 
     def __init__(self, tutor):
@@ -2396,7 +2656,8 @@ class _CoachTutor:
         return [r for r in self._tutor.read_rules() if not r.startswith("Skill(")] + [f"mcp__tandem__{n}" for n in TOOL_NAMES]
 
     def deny_rules(self):
-        return []
+        """None for its own plan; other learners' folders and the trash when they sit inside its prog (legacy layout)."""
+        return _profiles_rules(self._tutor.de.prog)
 
 
 class Coach:
@@ -2478,14 +2739,25 @@ class Coach:
         ])
 
     def context_block(self, context, label, mode, old, rp_line="", session=None):
-        """The server's sections first, then the page's (a page section named like a server one is prefixed "page_"),
-        hashed like the page's so only what changed is sent; all of it again after a compaction (the assistant clears the
-        hashes). A transient section that has gone (since_last_time once seen) is dropped from the hashes, not listed as
-        gone."""
+        """The page's exam_mode first (a running test must never fall past the cap), then the server's sections, then the
+        rest of the page's (a page section named like a server one is prefixed "page_"), hashed like the page's so only
+        what changed is sent; all of it again after a compaction (the assistant clears the hashes). A transient section
+        that has gone (since_last_time once seen) is dropped from the hashes, not listed as gone. The page's
+        reported_upto (an "[App]" report this message carries) is never a section: the work up to there is reported,
+        before since_last_time is put together."""
         base = self.de.tutor.base
-        server = self.ag.sections(session=bool(session))
         page = base.sections_of(context) or {}
-        merged = dict(server)
+        v = page.pop("reported_upto", None)
+        if v is not None:
+            try:
+                self.ag.note_reported(v)
+            except (TypeError, ValueError):
+                pass
+        server = self.ag.sections(session=bool(session))
+        merged = {}
+        if "exam_mode" in page:
+            merged["exam_mode"] = page.pop("exam_mode")
+        merged.update(server)
         for k, v in page.items():
             merged[k if k not in server else "page_" + k] = v
         old = {k: v for k, v in (old or {}).items() if k not in TRANSIENT or k in merged}
@@ -2493,6 +2765,11 @@ class Coach:
 
     def roleplay_line(self, rp, prev, n, start=False):
         return ""
+
+    def epoch(self):
+        """The store's reset id (assistant.py: a session from before the last reset is never resumed; RuntimeError when
+        the store can't be read)."""
+        return self.ag.epoch()
 
     def on_turn(self, thread, role, text, origin=None):
         """assistant.py: a message was written to the process (role "user"), or a reply ended ("assistant"). Kept in

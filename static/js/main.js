@@ -2,7 +2,7 @@
 import { $, store, route, render, hydrateIcons, refreshBadges, setupFade, setupDropdowns, ICONS, APP, modKey, isMac } from "./core.js";
 import { initAssistant, onAssistantEvent } from "./assistant.js";
 import { connectEvents } from "./events.js";
-import { initTeacherMode, isTeacherMode, applyWidth, TEACHER_MIN, PANE_MIN } from "./teacher-mode.js";
+import { initTeacherMode, loadTeacherWindow, isTeacherMode, applyWidth, TEACHER_MIN, PANE_MIN } from "./teacher-mode.js";
 
 route(/^\/de$/, (v) => import("/language/js/today.js").then((m) => m.render(v)));
 route(/^\/de\/path$/, (v) => import("/language/js/path.js").then((m) => m.render(v)));
@@ -134,6 +134,7 @@ const profileReady = APP !== "language" || await import("/language/js/profiles.j
   return false;
 });
 if (profileReady) {
+  if (APP === "language") loadTeacherWindow(); // (Tandem's window state is the learner's: their keys, now they're known)
   connectEvents(onAssistantEvent);
   initAssistant();
   window.addEventListener("hashchange", render);

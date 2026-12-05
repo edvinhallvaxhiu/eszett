@@ -1021,6 +1021,9 @@ class DeutschAPI:
             return
         with open(self.prog / "reviews.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        # (as log() does for its lines: Tandem's page then reports the answers to the teacher; no log line, so the
+        # course's own activity list stays as it was)
+        self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": "review", "ts": row["ts"]})
 
     def _review_rows(self, day):
         """A day's lines of reviews.jsonl, and when the log began (its first line). (None, None) with no log yet."""
@@ -1628,6 +1631,7 @@ class DeutschAPI:
             tried.append(attempt)
             del tried[:-vocab.MAX_ATTEMPTS]
             self._write(self.prog / "vocab.json", data)
+            self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": "vocab", "ts": attempt["t"]})  # (as log_review)
         card = self.cards().get("w:" + key)
         st = vocab.strength(tried, card, now)
         return {**r, "head": e["head"], "plural": e["plural"],
@@ -2430,12 +2434,13 @@ class DeutschAPI:
         return next((x for x in self.mind.data().get("items") or [] if x.get("status") != "deprecated" and x.get("type") == kind
                      and _norm_text(x.get("text")) == said), None)
 
-    def _remember(self, req):
+    def _remember(self, req, src="chat"):
         """A ```mind add the learner asked for ("asked": true): theirs, so it's a memory at once and Undo can forget it. -> {id},
-        none when it was known already (Undo then mustn't remove what was there before)."""
+        none when it was known already (Undo then mustn't remove what was there before). src: the conversation it came
+        from (Tandem's remember tool names its thread: "chat:ag:<profile>")."""
         kind, text = str(req.get("type") or ""), _plain(req.get("text"), 400)
         tags = [str(t)[:60] for t in req.get("tags") or [] if isinstance(t, str)][:8] if isinstance(req.get("tags"), list) else []
-        out = self.mind.add(kind, text, tags=tags, src="chat")
+        out = self.mind.add(kind, text, tags=tags, src=src)
         return {"id": out.get("id") if out.get("created") else None}  # (Mind.add's own word on whether it was new)
 
     def _unnote(self, req):

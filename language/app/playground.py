@@ -32,6 +32,7 @@ import datetime as dt
 import html
 import http.client
 import json
+import os
 import re
 import shutil
 import threading
@@ -281,6 +282,14 @@ UA = "Eszett/1.0 (a personal German-learning app on a learner's Mac; low volume)
 
 def _now():
     return time.time()
+
+
+# A photo search stamped by another process (the other server sharing this folder) counts as running while that process
+# lives, for this long at most: a search takes a minute or two, and a pid is reused in time.
+FINDING_STALE = 15 * 60
+_GONE = object()  # (no card's `created`: a photo search whose card was never read, or a mark that isn't there)
+# What a photo search found, on a card's image: only the search (_find_pictures) and a copy (_copy_pictures) set them.
+FOUND_FIELDS = ("file", "credit", "license", "source", "description")
 
 
 def is_container(sid):
@@ -575,7 +584,9 @@ class Playground:
     def __init__(self, de):
         self.de = de  # deutsch.DeutschAPI: the learner's progress, lock, jobs and hub
         self.teachers = {}
-        self.finding = set()  # (sid, n) of picture cards whose photos are being found now
+        # (sid, n) of picture cards whose photos are being found now -> that card's `created`: a search that outlived its
+        # card (a reset, a drop) never takes the mark of the new card that has its number
+        self.finding = {}
 
     @property
     def dir(self):
@@ -600,6 +611,14 @@ class Playground:
         s["updated"] = _now()
         self.de._write(self._path(s["id"]), s)
         self._write_clock(s)
+
+    def _save_quiet(self, s):
+        """Save a change that isn't work on the session (a card's bookmark): its "updated" and its file's time stay, so
+        an old session doesn't come first on the Playground page as just worked on."""
+        p = self._path(s["id"])
+        st = p.stat()
+        self.de._write(p, s)
+        os.utime(p, (st.st_atime, st.st_mtime))
 
     def clock_path(self, sid):
         return self.dir / "clock" / f"{sid}.json"
@@ -704,10 +723,29 @@ class Playground:
                         "types": sorted({c["spec"]["type"] for c in done})})
         return out
 
+    def _search_alive(self, sid, card):
+        """Whether a preparing card's photo search still runs: in this process, or in the one its stamp names (the other
+        server sharing this folder: alive, and stamped less than FINDING_STALE ago)."""
+        if self.finding.get((sid, card["n"]), _GONE) == card.get("created"):
+            return True
+        f = card.get("finding")
+        if not isinstance(f, dict) or _now() - (f.get("at") or 0) >= FINDING_STALE or f.get("pid") == os.getpid():
+            return False
+        try:
+            pid = int(f.get("pid"))
+            if pid <= 0:
+                return False
+            os.kill(pid, 0)
+        except PermissionError:  # (it lives, as another user's)
+            return True
+        except (OSError, TypeError, ValueError, OverflowError):
+            return False
+        return True
+
     def _drop_dead(self, s):
         """Remove a last picture card whose photo search died with the server that ran it (lock held). True if one went."""
         last = s["cards"][-1] if s["cards"] else None
-        if last and last["state"] == "preparing" and (s["id"], last["n"]) not in self.finding:
+        if last and last["state"] == "preparing" and not self._search_alive(s["id"], last):
             s["cards"].pop()
             return True
         return False
@@ -717,9 +755,12 @@ class Playground:
         offers to ask the teacher for the next card)."""
         with self.de.lock:
             s = self.session(sid)
-            if self._drop_dead(s):
+            dropped = self._drop_dead(s)
+            if dropped:
                 self._save(s)
-            return s
+        if dropped:  # (Tandem's index of its cards no longer lists it)
+            self._indexed(sid)
+        return s
 
     def _public(self, s):
         return {k: v for k, v in s.items() if k != "dossier"} | {"thread": self.thread(s["id"])}
@@ -808,6 +849,12 @@ class Playground:
         spec = check_card(spec)
         if is_container(sid) and spec["type"] in META:  # (no clock, no minutes, no wrap: the teacher steers in the chat)
             raise CardError(f"a {spec['type']} card has no place here: in Tandem you steer in the chat, so say it there")
+        if again is None:  # a card the model wrote never names files of its own (a repeat's are its stored card's)
+            wants = [spec.get("image")] if spec["type"] == "picture" else spec.get("images") if spec["type"] == "picture_story" else None
+            for w in wants or []:
+                if isinstance(w, dict):
+                    for k in FOUND_FIELDS:
+                        w.pop(k, None)
         with self.de.lock:
             s = self.session(sid)
             self._drop_dead(s)  # a card whose photo search died with the server goes: the teacher sends this one instead
@@ -816,19 +863,35 @@ class Playground:
                 raise CardError(f"card {last['n']} is still finding its photo: try again when it's on the canvas")
             if last and last["state"] in ("open", "preparing") and not replace:
                 raise CardError(f"card {last['n']} ({last['spec']['type']}) is still open: wait until the learner submits it, "
-                                "then the app tells you how it went (or send it again with \"replace\": true to change it)")
+                                "then the app tells you how it went " + ("(use replace_card to change it)" if is_container(sid) else
+                                                                         "(or send it again with \"replace\": true to change it)"))
+            if replace and is_container(sid) and not (last and last["state"] in ("open", "preparing")):
+                # (Tandem's replace_card would report a new card as a changed one; the Playground's makes it a new card)
+                raise CardError("no card is open to replace: use give_card for a new one")
+            # The number of a new card: a container's never comes back (a dropped card's ref, in the teacher's notes,
+            # must not come to mean another card), a Playground session's is the next one.
+            new_n = (max(s.get("next_n") or 1, max((c["n"] for c in s["cards"]), default=0) + 1) if is_container(sid)
+                     else len(s["cards"]) + 1)
             needs_pictures = spec["type"] in ("picture", "picture_story")
             if needs_pictures and again:  # (its photos, when they're all still there: copied under the new card's name)
-                needs_pictures = not self._copy_pictures(spec, sid, len(s["cards"]) + 1 if not (last and last["state"] == "open" and replace) else last["n"])
+                needs_pictures = not self._copy_pictures(spec, sid, new_n if not (last and last["state"] == "open" and replace) else last["n"])
             fields = {"spec": spec, "state": "preparing" if needs_pictures else "open", "skill": SKILL_OF[spec["type"]],
-                      **({"again": again["ref"]} if again else {})}
+                      **({"again": again["ref"]} if again else {}),
+                      # (whose search it is: the other server sharing this folder doesn't take it for a dead one)
+                      **({"finding": {"pid": os.getpid(), "at": _now()}} if needs_pictures else {})}
             if last and last["state"] == "open":  # (replace: same number; rev makes the canvas paint it again)
+                # What belonged to the card it replaces goes: a repeat's mark (fields bring it back when this is one
+                # too), its saved drill (the new card isn't saved) and a search's stamp.
+                for k in ("again", "drill", "finding"):
+                    last.pop(k, None)
                 last.update(fields, rev=(last.get("rev") or 0) + 1)
                 card, n = last, last["n"]
             else:
-                n = len(s["cards"]) + 1
+                n = new_n
                 card = {"n": n, "created": _now(), **fields}
                 s["cards"].append(card)
+                if is_container(sid):
+                    s["next_n"] = n + 1
             if s["status"] == "ended":  # going on after the end: distilled again when it ends, and the clock starts again
                 s["memo"] = None
                 s["active"], s["tick_at"] = 0, _now()
@@ -837,7 +900,7 @@ class Playground:
                 s["title"] = spec.get("title", "")[:80]
             self._save(s)
             if needs_pictures:  # (marked before the lock goes, or a request in between would take it for a dead search)
-                self.finding.add((sid, n))
+                self.finding[(sid, n)] = card.get("created")
         if needs_pictures:
             threading.Thread(target=self._find_pictures, args=(sid, n), daemon=True).start()
         self._publish(sid, n=n, state=card["state"])
@@ -853,10 +916,17 @@ class Playground:
         """A card done again: its photos copied to this session's folder as card n's (lock held). False when one is
         missing (the card then finds its photos again, as a new one does: the spec's found fields are dropped)."""
         wants = [spec.get("image")] if spec["type"] == "picture" else list(spec.get("images") or [])
-        srcs = [self.dir / "img" / str((w or {}).get("file") or "") for w in wants]
-        if not wants or not all(isinstance(w, dict) and w.get("file") and p.is_file() for w, p in zip(wants, srcs)):
+        srcs = []
+        for w in wants:  # (each a card picture of this learner's, as the page would be served it: never any other file)
+            f = w.get("file") if isinstance(w, dict) else None
+            try:
+                p = self.image_path(f) if isinstance(f, str) and not f.startswith("drills/") else None
+            except LookupError:
+                p = None
+            srcs.append(p if p and p.is_file() else None)
+        if not wants or not all(srcs):
             for w in wants:
-                for k in ("file", "credit", "license", "source", "description"):
+                for k in FOUND_FIELDS:
                     if isinstance(w, dict):
                         w.pop(k, None)
             return False
@@ -885,7 +955,7 @@ class Playground:
             if card["state"] == "done":
                 return {"card": card}
             if card["state"] != "open":
-                raise RuntimeError("This card isn't ready yet." if (sid, n) in self.finding else
+                raise RuntimeError("This card isn't ready yet." if self._search_alive(sid, card) else
                                    "This card's photo search stopped (the app was restarted): ask your teacher for the next card.")
             card["result"] = _clean_result(result)
             if card["spec"]["type"] == "dialogue":  # (run on the Speak page, away from the canvas: its time counts here)
@@ -953,23 +1023,35 @@ class Playground:
 
     # -- pictures ----------------------------------------------------------------
 
+    def _preparing(self, s, n, born):
+        """Card n of session s, if it is still the one a photo search started for (made at `born`) and still waits for
+        it: meanwhile it may have been dropped (by the other server) and its number given to another card."""
+        return next((c for c in s["cards"] if c["n"] == n and c.get("created") == born and c["state"] == "preparing"), None)
+
     def _find_pictures(self, sid, n):
+        born = _GONE  # (until its card is read: then nothing matches it)
         try:
             s = self.session(sid)
             card = next(c for c in s["cards"] if c["n"] == n)
+            born = card.get("created")
             spec = card["spec"]
             wants = [spec["image"]] if spec["type"] == "picture" else spec["images"]
             # A replaced card (rev) gets files of its own: the same name would be the same URL, and the page would go on
             # showing the old photo from its cache (a day) while the answer is graded against the new one.
-            stem = f"{n}r{card['rev']}" if card.get("rev") else str(n)
+            # And each search its own token: one that outlived its card (a reset gave the number to a new card) must
+            # never write over the new card's photo.
+            stem = (f"{n}r{card['rev']}" if card.get("rev") else str(n)) + "-" + uuid.uuid4().hex[:6]
             found = [self.picture(sid, w, f"{stem}-{i}", card=spec) for i, w in enumerate(wants)]
             with self.de.lock:
                 s = self.session(sid)
-                card = next(c for c in s["cards"] if c["n"] == n)
+                card = self._preparing(s, n, born)
+                if not card:  # (not this search's card any more: nothing to show)
+                    return
                 if spec["type"] == "picture":
                     card["spec"]["image"] = {**card["spec"]["image"], **found[0]}
                 else:
                     card["spec"]["images"] = [{**w, **f} for w, f in zip(card["spec"]["images"], found)]
+                card.pop("finding", None)
                 card["state"] = "open"
                 self._save(s)
             self._publish(sid, n=n, state="open")
@@ -978,13 +1060,19 @@ class Playground:
             with self.de.lock:
                 try:
                     s = self.session(sid)
-                    s["cards"] = [c for c in s["cards"] if c["n"] != n]
+                    card = self._preparing(s, n, born)
+                    if not card:  # (only this search's card goes, never another that has its number now)
+                        return
+                    s["cards"].remove(card)
                     self._save(s)
                 except Exception:  # the session or the profile is gone
                     return
             self._publish(sid, n=n, state="failed", error=str(e))
+            self._indexed(sid)  # (Tandem's index of its cards no longer lists it)
         finally:
-            self.finding.discard((sid, n))
+            with self.de.lock:  # (only this search's own mark: a new card with its number has its own)
+                if self.finding.get((sid, n), _GONE) == born:
+                    del self.finding[(sid, n)]
 
     def picture(self, sid, want, stem, card=None):
         """A photo from Wikimedia Commons that shows `want` and fits the card (`card`: its task and questions, which the
@@ -1228,11 +1316,14 @@ class Playground:
             if self.de.closed:
                 raise RuntimeError("This profile was removed; nothing was saved.")
             d = self.drills()
-            if req.get("sid") and any(x.get("from") == {"sid": req["sid"], "n": req["n"]} for x in d["items"]):
-                drill = next(x for x in d["items"] if x.get("from") == {"sid": req["sid"], "n": req["n"]})
+            # (this version of the card: one replaced since keeps its number, and is another card; a drill saved
+            # before versions were kept has no rev, and matches a card that was never replaced)
+            drill = req.get("sid") and next((x for x in d["items"] if (f := x.get("from") or {}).get("sid") == req["sid"]
+                                             and f.get("n") == req["n"] and (f.get("rev") or 0) == (card.get("rev") or 0)), None)
+            if drill:
                 if card.get("drill") != drill["id"]:
                     card["drill"] = drill["id"]
-                    self._save(s)
+                    self._save_quiet(s)
                 return {"drill": drill, "existing": True}
             did = "d" + uuid.uuid4().hex[:8]
             for i, im in enumerate([spec.get("image")] if spec["type"] == "picture" else spec.get("images") or []):
@@ -1245,7 +1336,7 @@ class Playground:
             skill = SKILL_OF[spec["type"]]
             drill = {"id": did, "spec": spec, "type": spec["type"], "skill": skill, "category": CATEGORY.get(skill, "grammar"),
                      "level": spec["level"], "title": spec.get("title"), "focus": spec.get("focus") or [],
-                     "saved": _now(), "attempts": [], "from": {"sid": req["sid"], "n": req["n"]} if req.get("sid") else None}
+                     "saved": _now(), "attempts": [], "from": {"sid": req["sid"], "n": req["n"], "rev": card.get("rev") or 0} if req.get("sid") else None}
             # The session's own result is the first attempt.
             if req.get("sid") and card.get("state") == "done" and isinstance((card.get("result") or {}).get("score"), (int, float)):
                 drill["attempts"].append({"ts": card.get("done_at"), "score": card["result"]["score"]})
@@ -1253,7 +1344,7 @@ class Playground:
             self.de._write(self.dir / "drills.json", d)
             if req.get("sid"):  # (the card says it's saved when its canvas is opened again: its bookmark filled)
                 card["drill"] = did
-                self._save(s)
+                self._save_quiet(s)
             return {"drill": drill}
 
     def delete_drill(self, did):
@@ -1269,7 +1360,7 @@ class Playground:
                     card = next((c for c in s["cards"] if c["n"] == src.get("n")), None)
                     if card and card.get("drill") == did:
                         card.pop("drill", None)
-                        self._save(s)
+                        self._save_quiet(s)
                 except (LookupError, RuntimeError):
                     pass
             if re.fullmatch(r"d[0-9a-f]{8}", did or ""):  # its copied pictures go with it (save_drill's drills/img/<id>-<i>.jpg)

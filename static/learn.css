@@ -92,7 +92,7 @@ a { color: inherit; }
 .row-gap:has(> .btn:first-child + .btn:last-child) { display: inline-grid; grid-template-columns: 1fr 1fr; width: fit-content; }
 @container (max-width: 440px) { .row-gap:has(> .btn:first-child + .btn:last-child) { display: flex; } }
 .row-gap > .btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }  /* (a long label is cut at its card's edge, never past it) */
-.btn:disabled { opacity: 0.5; cursor: default; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: default; }  /* (aria-disabled: one that keeps its focus while it waits) */
 .btn svg { width: var(--icon-sm); height: var(--icon-sm); }
 .btn.primary { background: var(--act); border-color: var(--act); color: var(--on-act); }
 .btn.primary:hover:where(:not(:disabled)) { background: var(--act-hover); border-color: var(--act-hover); }

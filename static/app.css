@@ -170,7 +170,7 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 #chat-empty.tm-empty .spark.big svg { width: var(--icon-lg); height: var(--icon-lg); }
 #chat-empty.tm-empty p { margin: 0; color: var(--text-2); font: 400 var(--fs-title)/1.3 var(--serif); letter-spacing: -0.01em; }
 /* The top bar's Plan, the panel's header, and the narrow layout's switch between the chat and the panel. */
-#tm-show, #tm-back, #tm-plan, #tm-days, #tm-model, #tm-pane-head, #tm-rail-box { display: none; }
+#tm-show, #tm-back, #tm-plan, #tm-days, #tm-model, #tm-pane-head, #tm-rail-box, #tm-nav-expand { display: none; }
 #app.teacher-mode :is(#tm-plan, #tm-days, #tm-model) { display: inline-flex; }
 /* (the chat is Tandem: no label for whose it is or what it sees, and the model's name in place of the menu's dots) */
 #app.teacher-mode :is(#as-who, #ctx-chip, #as-menu-btn) { display: none; }
@@ -185,7 +185,7 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 #tm-pane-head { position: relative; }  /* (the day filter's menu opens under its button) */
 #tm-pane-head .icon-btn { width: var(--ctl-sm); height: var(--ctl-sm); border-radius: var(--r-item); }
 /* The day's cards: the Playground canvas's rail, on the chat page's right edge while nothing is open (teacher.js); the
-   canvas in the panel shows only the card on stage. The day filter sits on top of the rail. */
+   canvas in the panel shows only the card on stage (and its own rail in a narrow window). The day filter sits on top of the rail. */
 #app.teacher-mode #assistant { position: relative; }
 #app.teacher-mode:not(.tm-open) #tm-rail-box:not([hidden]) {
   display: flex; flex-direction: column; align-items: flex-end; gap: 6px; position: absolute; z-index: 5;
@@ -197,14 +197,16 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 #tm-rail-box .pg-tick { justify-content: center; width: var(--ctl-sm); padding: 0; }
 #tm-days.on { color: var(--act-text); }
 /* The calendar under it: a month, the days with cards marked and pickable. */
-.date-pop { min-width: 0; width: 252px; padding: 10px; white-space: normal; }
+.pop-menu.date-pop { min-width: 0; width: 252px; padding: 10px; white-space: normal; }  /* (over the later menu rules) */
 .date-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: var(--fs-footnote); font-weight: 600; margin-bottom: 6px; }
 .date-head .icon-btn:disabled { opacity: 0.3; cursor: default; }
 .date-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
 .date-grid i { font-style: normal; font-size: var(--fs-caption); color: var(--muted); text-align: center; padding: 2px 0 4px; }
 .date-day { position: relative; aspect-ratio: 1; border: 0; border-radius: var(--r-item); background: transparent; color: var(--text); font: inherit; font-size: var(--fs-footnote); cursor: pointer; }
 .date-day:disabled { color: var(--muted); opacity: 0.45; cursor: default; }
-.date-day:not(:disabled):is(:hover, :focus-visible) { background: var(--hover); outline: none; }
+.date-day:not(:disabled, .on):is(:hover, :focus-visible) { background: var(--hover); }
+.date-day.on:is(:hover, :focus-visible) { background: var(--act-hover); }  /* (the picked day keeps its fill, so its number stays readable) */
+.date-day:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .date-day.has::after { content: ""; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--act); }
 .date-day.today { box-shadow: inset 0 0 0 1px var(--border-strong); }
 .date-day.on { background: var(--act); color: var(--on-act); }
@@ -222,7 +224,7 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 #app.teacher-mode #main .de-unit .week-body-inner { max-width: none; }
 #app.teacher-mode #main :is(.pg-rail, .pg-tip) { display: none !important; }
 .pg-tip-keys { margin-top: 2px; font-size: var(--fs-caption); color: var(--muted); white-space: nowrap; letter-spacing: 0.02em; }
-/* A block still arriving, or not applied yet: its quiet line in the place of the one it becomes. */
+/* A tool call still running: its quiet line, which fades away when its result comes (assistant.js toolMark). */
 .tm-line.pending .spark svg { width: var(--icon-sm); height: var(--icon-sm); }
 /* What the teacher is doing right now reads as an action: a light passes through its words. */
 .tm-line.pending > span:last-child {
@@ -230,38 +232,42 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
   -webkit-background-clip: text; background-clip: text; color: transparent; animation: tm-shimmer 1.8s linear infinite;
 }
 @keyframes tm-shimmer { from { background-position: 110% 0; } to { background-position: -110% 0; } }
-/* A card being written: a small card takes shape, its lines drawn one after the other while a sheen crosses it; its
-   title appears once the teacher has written it. */
-.tm-build { position: relative; overflow: hidden; display: grid; gap: 8px; width: min(340px, 100%); margin: 8px 0; padding: 12px 14px;
-  border: 1px solid var(--act-edge, var(--border)); border-radius: var(--r-card); background: var(--panel); animation: tm-rise 0.36s cubic-bezier(.2, .8, .2, 1); }
-.tm-build-head { display: flex; align-items: center; gap: 6px; font-size: var(--fs-caption); color: var(--text-2); }
-.tm-build-head .spark { color: var(--act-text); }
-.tm-build-head .spark svg { width: var(--icon-sm); height: var(--icon-sm); }
-.tm-build-title { font-weight: 600; animation: tm-rise 0.3s ease; }
-.tm-build-kind { font-size: var(--fs-caption); color: var(--muted); margin-top: -4px; }
-.tm-build > i { display: block; height: 8px; border-radius: var(--r-pill); background: var(--hover); transform-origin: left center; animation: tm-write 2s ease-in-out infinite; }
-.tm-build > i:nth-of-type(1) { width: 84%; }
-.tm-build > i:nth-of-type(2) { width: 62%; animation-delay: 0.28s; }
-.tm-build > i:nth-of-type(3) { width: 44%; animation-delay: 0.56s; }
-.tm-build::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-100%);
-  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--act) 16%, transparent) 50%, transparent 70%); animation: tm-sheen 2.4s ease-in-out infinite; }
-@keyframes tm-write { 0% { transform: scaleX(0); opacity: 0.35; } 40%, 75% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0.35; } }
-@keyframes tm-sheen { to { transform: translateX(100%); } }
-@keyframes tm-rise { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .tm-build, .tm-build > i, .tm-build::after, .tm-build-title, .tm-line.pending > span:last-child { animation: none; }
+/* A card of the teacher's in the chat: one pill, one line tall, that is first the card being written (three dots
+   turning, a light circling its hairline) and then, settled, the link to the card; a page it opened is the same pill
+   with an arrow. What moves in it is drawn by assistant.js from the clock, so it survives the reply being redrawn: no
+   animation here. Its hairline is the ring's edge (its own border stays transparent: the same size either way). */
+.tm-pill { position: relative; display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; margin: 8px 0;
+  padding: 7px 12px; border: 1px solid transparent; border-radius: 10px; background: var(--panel); color: var(--text-2);
+  font-size: var(--fs-caption); line-height: 16px; text-decoration: none; }
+a.tm-pill[href]:hover { color: var(--text); }
+a.tm-pill[href]:hover .tm-pill-edge { stroke: var(--muted); }
+.tm-pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tm-pill-ring { position: absolute; left: -0.5px; top: -0.5px; width: calc(100% + 1px); height: calc(100% + 1px); overflow: visible; fill: none; pointer-events: none; }
+.tm-pill-edge { stroke: var(--border-strong); stroke-width: 1; }
+.tm-pill-comet rect { stroke: var(--act); stroke-width: 1.5; stroke-linecap: round; }
+.tm-pill-fig { flex: none; width: 26px; height: 16px; overflow: visible; fill: var(--muted); }
+.tm-pill.writing .tm-pill-fig { fill: var(--act); }
+.tm-pill-icon { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 26px; height: 16px; color: var(--muted); }
+.tm-pill-icon svg { width: var(--icon-sm); height: var(--icon-sm); }
+.tm-pill-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .tm-line.pending > span:last-child, .tm-line.pending .spark.spin svg { animation: none; }  /* (the spark's spin is learn.css's, which loads later) */
   .tm-line.pending > span:last-child { color: var(--muted); background: none; } }
 #app.teacher-mode #main .page-inner, html.desktop-shell #app.teacher-mode #main .page-inner { --pad-top: 12px; }  /* (the panel's header is above it) */
 #app.teacher-mode #main :is(.crumb-bar:has(a.back.top[href="#/de/tandem"]), a.back.top[href="#/de/tandem"]) { display: none; }  /* (the canvas's way back is the panel's close) */
 html.desktop-shell #tm-pane-head { -webkit-app-region: drag; }
 html.desktop-shell #tm-pane-head button { -webkit-app-region: no-drag; }
 @media (min-width: 901px) {
-  /* With the sidebar hidden its button sits at the start of the chat's top bar, which makes room for it; the panel needs none. */
+  /* With the sidebar hidden its button sits at the start of the chat's top bar, which makes room for it; the panel needs none.
+     While something is open that is the panel's own button, fixed over the bar; with nothing open the panel is hidden
+     and takes it along, so the bar has a button of its own. */
   #app.teacher-mode.nav-collapsed #main, #app.teacher-mode.nav-collapsed #main:has(.pg-page) { padding-left: 0; }
   #app.teacher-mode.nav-collapsed #nav-expand { position: fixed; top: calc((46px / var(--zf, 1) - var(--ctl)) / 2); left: 8px; }
-  #app.teacher-mode.nav-collapsed .as-head { padding-left: 48px; }
+  #app.teacher-mode.nav-collapsed.tm-open .as-head { padding-left: 48px; }
+  html:not(.desktop-shell) #app.teacher-mode.nav-collapsed:not(.tm-open) #tm-nav-expand { display: inline-flex; }
   #app.teacher-mode.nav-collapsed :is(.pg-scroll, #main:has(.pg-page) .crumb-bar) { padding-left: 0; }
   #app.teacher-mode.nav-collapsed .pg-page { --pg-inset: 0px; }
   html.desktop-shell #app.teacher-mode.nav-collapsed .as-head { padding-left: var(--tb-end); }
+  html.desktop-shell #app.teacher-mode.nav-collapsed #main { padding-left: 0; }  /* (over the course's title-bar inset below) */
   html.desktop-shell #app.teacher-mode.nav-collapsed :is(.pg-scroll, #main:has(.pg-page) .crumb-bar) { padding-left: 0; }
   html.desktop-shell #app.teacher-mode.nav-collapsed .pg-page { --pg-inset: 0px; }
 }
@@ -437,6 +443,7 @@ html.desktop-shell #tm-pane-head button { -webkit-app-region: no-drag; }
 .suggestions button:hover { background: var(--active); color: var(--text); }
 
 .msg { margin-bottom: 16px; }
+.msg.is-empty { display: none; } /* (a Tandem reply whose calls all left nothing, and no words: no gap where it was) */
 .msg.user { display: flex; flex-direction: column; align-items: flex-end; }
 .msg.user .bubble {
   background: var(--user-bubble); border-radius: var(--r-card); padding: 8px 12px; max-width: 88%;
@@ -468,10 +475,9 @@ html.desktop-shell #tm-pane-head button { -webkit-app-region: no-drag; }
 .msg.app-note { display: flex; align-items: flex-start; gap: 6px; margin: 10px 0; font-size: var(--fs-caption); color: var(--muted); }
 .msg.app-note .ic { display: inline-flex; flex: none; margin-top: 2px; }
 .msg.app-note svg { width: var(--icon-sm); height: var(--icon-sm); }
-/* Teacher mode: a block of the teacher's is one quiet line in its place (a page opened, a card, a section marked done,
-   the plan kept), and the app's report of the learner's work is one line that opens to the whole message. */
-.tm-line { display: flex; align-items: center; gap: 6px; width: fit-content; max-width: 100%; margin: 6px 0; font-size: var(--fs-caption); color: var(--muted); text-decoration: none; }
-a.tm-line:hover { color: var(--text); }
+/* Teacher mode: a tool call of the teacher's that is still running is one quiet line in its place (a section being
+   marked done, the plan kept), and the app's report of the learner's work is one line that opens to the whole message. */
+.tm-line { display: flex; align-items: center; gap: 6px; width: fit-content; max-width: 100%; margin: 6px 0; font-size: var(--fs-caption); color: var(--muted); }
 .tm-line svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
 .msg.app-event { flex-direction: column; gap: 6px; }
 .app-event-line { display: inline-flex; align-items: flex-start; gap: 6px; max-width: 100%; border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
@@ -562,7 +568,9 @@ a.tm-line:hover { color: var(--text); }
   #app.teacher-mode.tm-open.tm-pane #assistant { display: none; }
   #app.teacher-mode.tm-open.tm-pane #main { display: flex; margin: 0; }
   #app.teacher-mode.tm-open #tm-show, #app.teacher-mode.tm-open.tm-pane #tm-back { display: inline-flex; }
-  #tm-rail-box, #app.teacher-mode:not(.tm-open) #tm-rail-box:not([hidden]) { display: none; }  /* (no rail here: the shortcuts still move between the cards) */
+  #tm-rail-box, #app.teacher-mode:not(.tm-open) #tm-rail-box:not([hidden]) { display: none; }  /* (no rail beside the chat here) */
+  /* (the panel's canvas keeps its own rail instead, so a touch can move between the day's cards; its hover tip stays off) */
+  #app.teacher-mode #main .pg-rail:not([hidden]) { display: flex !important; }
   /* (the desktop window keeps its sidebar reachable here too, as above, and the bar starts after the title-bar buttons) */
   html.desktop-shell #app.teacher-mode, html.desktop-shell #app.teacher-mode.tm-open { grid-template-columns: var(--nav-w, 248px) minmax(0, 1fr) 0 0 0; }
   html.desktop-shell #app.teacher-mode.tm-open.tm-pane { grid-template-columns: var(--nav-w, 248px) 0 0 minmax(0, 1fr) 0; }

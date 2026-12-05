@@ -44,6 +44,8 @@ export function leaveTeacherMode({ closePanel = false } = {}) {
   ses.set(FLAG, null);
   ses.set(own("opened"), null);
   opened = null;
+  clearTimeout(timer); // (a report waiting to be asked for isn't: Tandem is off, nobody would hear it)
+  armed = false;
   apply(false, closePanel);
   if (closePanel && /^#\/de\/(tandem|teacher)(\/|$)/.test(location.hash)) go("#/de");
 }
@@ -59,6 +61,7 @@ function apply(on, closePanel = false) {
     syncOpen();
     applyWidth();
   });
+  paintPlan();
   updateContextChip();
   window.dispatchEvent(new Event("resize")); // (main.js fit(): the sidebar folds away beside a wide chat in a small window)
 }
@@ -96,8 +99,11 @@ function paintPaneTitle() {
   const alt = isMac ? "⌥" : "Alt+";
   t.title = /^#\/de\/tandem\/cards/.test(location.hash) ? `${alt}↑ ${alt}↓ previous and next card · Esc closes` : "Esc closes";
 }
-/** The panel's close: back to the chat alone (leaving what was open, which may be reported as unfinished). */
-export function closePane() { go("#/de/tandem"); }
+/** The top bar's Plan says whether the plan is what the panel shows. */
+function paintPlan() { $("#tm-plan")?.setAttribute("aria-pressed", String(isTeacherMode() && /^#\/de\/tandem\/plan\/?$/.test(location.hash))); }
+/** The panel's close: back to the chat alone (leaving what was open, which may be reported as unfinished). The panel
+    hides now, so the focus, which was in it, goes to the composer. */
+export function closePane() { go("#/de/tandem"); syncOpen(); setTimeout(() => $("#prompt")?.focus(), 0); }
 
 /* ---------- the day's cards: Alt+↑ / Alt+↓, and Esc ----------
    Whoever shows the day's cards says how to move between them (setCardNav): the chat page's rail (teacher.js) opens one
@@ -109,8 +115,8 @@ const editing = (el) => !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELEC
 function onKey(e) {
   if (!isTeacherMode() || e.defaultPrevented) return;
   if (e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
-    // (not inside a card's own text box, where the keys move the caret; the composer keeps them for the cards)
-    if (e.target.closest?.("#main") && (e.target.tagName === "TEXTAREA" || e.target.isContentEditable)) return;
+    // (not inside a card's own field, where the keys move the caret or open a select; the composer keeps them for the cards)
+    if (e.target.closest?.("#main") && editing(e.target)) return;
     if (!cardNav) return;
     e.preventDefault();
     cardNav.step(e.key === "ArrowUp" ? -1 : 1);
@@ -135,9 +141,12 @@ export function applyWidth() {
 
 /* ---------- narrow windows: one column, the chat or the pane ---------- */
 export function showPane(on) {
-  const app = $("#app");
+  const app = $("#app"), a = document.activeElement;
+  syncOpen(); // (a route go() just set opens the panel now, so its Back to chat can take the focus)
   app.classList.toggle("tm-pane", !!on);
   if (on) $("#tm-show")?.classList.remove("fresh");
+  // (the switch hid the focus, the button pressed or the half it was in: it goes to the other half's switch)
+  if (!a || a === document.body || !a.offsetParent) (on ? $("#tm-back") : $("#tm-show")?.offsetParent ? $("#tm-show") : $("#prompt"))?.focus();
 }
 /** The teacher opened something: in a narrow window the chat stays, and its "Show exercise" says there's something new. */
 function markFresh() { if (!$("#app").classList.contains("tm-pane")) $("#tm-show")?.classList.add("fresh"); }
@@ -196,12 +205,23 @@ async function openPicker(anchor) {
   }
   el.addEventListener("click", (e) => {
     const step = e.target.closest("[data-step]"), day = e.target.closest("[data-day]");
-    if (step && !step.disabled) { month = new Date(month.getFullYear(), month.getMonth() + +step.dataset.step, 1, 12); return paint(); }
+    if (step && !step.disabled) {
+      const s = step.dataset.step;
+      month = new Date(month.getFullYear(), month.getMonth() + +s, 1, 12);
+      paint(); // (the arrow is drawn anew: the focus goes to the new one, or to a day when that end is reached)
+      return (el.querySelector(`[data-step="${s}"]:not([disabled])`) || el.querySelector(".date-day:not([disabled])"))?.focus();
+    }
     if (!day || day.disabled) return;
+    // (a narrow window has no rail: the day's cards open in the panel, which takes the window and the focus)
+    const narrow = matchMedia("(max-width: 900px)").matches;
     close();
+    anchor.focus(); // (narrow: the panel hides it, and showPane moves the focus on)
     setCardDay(day.dataset.day, cd.today);
     // (something open: that day's cards take the panel; nothing open: the rail shows them)
-    if (isOpenRoute()) go(day.dataset.day === cd.today ? "#/de/tandem/cards" : `#/de/tandem/cards/${day.dataset.day}`);
+    if (isOpenRoute() || narrow) {
+      go(day.dataset.day === cd.today ? "#/de/tandem/cards" : `#/de/tandem/cards/${day.dataset.day}`);
+      if (narrow) showPane(true);
+    }
   });
   paint();
   picker = { close };
@@ -214,11 +234,12 @@ async function openPicker(anchor) {
 
 /* ---------- what the teacher opened, and leaving it unfinished ---------- */
 const own = (k) => `ag.${pid()}.${k}`;
-let opened = null; // {href, label, at, reported}: the page or card the teacher's last show or card block opened
-function loadOpened() { try { opened = JSON.parse(ses.get(own("opened")) || "null"); } catch { opened = null; } left = ses.get(own("left")) || null; }
+let opened = null; // {href, label, at, reported}: the page or card the teacher last opened (de.agentic do: open)
+/** main.js, once the window's learner is known (their keys): what the teacher opened, and left, as a reload found it. */
+export function loadTeacherWindow() { try { opened = JSON.parse(ses.get(own("opened")) || "null"); } catch { opened = null; } left = ses.get(own("left")) || null; }
 function saveOpened() { ses.set(own("opened"), opened ? JSON.stringify(opened) : null); }
-/** assistant.js: a show or card block opened href (label: what the chat line called it). */
-export function noteOpened(href, label) {
+/** The page or card the teacher last opened (de.agentic do: open): href, and label, what the server called it. */
+function noteOpened(href, label) {
   opened = { href, label, at: Date.now() };
   saveOpened();
   setLeft(null);
@@ -260,18 +281,23 @@ const leaves = (from, to) => {
   const a = pathOf(from), b = pathOf(to), cards = "/de/tandem/cards";
   if ((a === cards || a.startsWith(cards + "/")) && (b === cards || b.startsWith(cards + "/"))) return false;
   if (b === "/de/tandem/plan") return false; // (a glance at the plan: what was open is left when the panel closes)
+  if (a === "/de") return b !== a; // (Today is one page: every route is inside "/de")
   return !(b === a || b.startsWith(a + "/"));
 };
 
 function onRouteChange() {
   syncOpen();
+  paintPlan();
+  // (a report waiting for Review's or Vocabulary's answers to stop goes now: the learner left the page, or moved on)
+  if (isTeacherMode() && armed) { clearTimeout(timer); armed = false; report(); }
   if (!isTeacherMode() || !opened) return;
   if (!leaves(opened.href, location.hash)) return;
   const was = opened, ctx = pageContext.get(); // (still the page being left: main.js renders the next one after this)
   opened = null;
   saveOpened();
-  // (the teacher's card canvas is "your teacher's card"; a course page by its own label)
-  const label = (/\/playground\/ag-/.test(was.href) ? was.label : ctx?.label || was.label || "the page").replace(/^Deutsch · /, "");
+  // (a card by the title the server gave it, not the canvas's "Your cards · …"; a course page by its own label)
+  const isCard = /^#?\/de\/tandem\/cards\//.test(was.href);
+  const label = ((isCard ? was.label || ctx?.label : ctx?.label || was.label) || "the page").replace(/^Deutsch · /, "");
   // A step just finished reports itself a moment later (the 1.5 s below): only once that's settled is it "unfinished".
   afterReports(() => { if (isTeacherMode() && !(lastReportAt > was.at) && !opened) { setLeft(label); pageContext.changed(); } });
 }
@@ -280,10 +306,11 @@ function onRouteChange() {
 let timer = null, armed = false, inflight = 0, chain = Promise.resolve(), lastReportAt = 0;
 function onActivity(data) {
   if (!isTeacherMode() || data.profile !== pid()) return;
-  // (a step's lines arrive together: wait until they've stopped for 1.5 s)
+  // (a step's lines arrive together: wait until they've stopped for 1.5 s. Review and Vocabulary send one per answer:
+  // wait for a minute without one, or for the route to change, so a session is one report, not one per card)
   clearTimeout(timer);
   armed = true;
-  timer = setTimeout(() => { armed = false; report(); }, 1500);
+  timer = setTimeout(() => { armed = false; report(); }, data.type === "review" || data.type === "vocab" ? 60000 : 1500);
 }
 function report() {
   inflight++;
@@ -295,7 +322,7 @@ function report() {
       if (r.text && isTeacherMode()) {
         lastReportAt = Date.now();
         noteReported();
-        tell(r.text, agThread(), "app");
+        tell(r.text, agThread(), "app", { reported_upto: r.upto }); // (the server counts it told once it reaches the teacher)
       }
     } catch (e) { console.warn("Teacher mode: no report", e); }
   }).finally(() => { inflight--; flushWaiting(); });
@@ -312,12 +339,12 @@ function flushWaiting() {
 /* ---------- start ---------- */
 /** main.js, before the assistant and the first page: the mode as this window left it. */
 export function initTeacherMode() {
-  loadOpened();
   if (ses.get(FLAG) === "1") {
     const app = $("#app");
     app.classList.add("teacher-mode", "show-assistant");
     app.classList.toggle("tm-open", isOpenRoute());
     applyWidth();
+    paintPlan();
   }
   window.addEventListener("keydown", onKey);
   $("#tm-days")?.addEventListener("click", (e) => openPicker(e.currentTarget));
@@ -331,13 +358,13 @@ export function initTeacherMode() {
     if (a.getAttribute("href") === "#/de/tandem") return;
     leaveTeacherMode();
   }, true);
-  // The narrow layout's switch, and a chat line that opened something takes you to it there.
+  // The narrow layout's switch, and a pill in the chat (a card, a page the teacher opened) takes you to it there.
   document.addEventListener("click", (e) => {
     if (e.target.closest("#tm-show")) return showPane(true);
     if (e.target.closest("#tm-back")) return showPane(false);
     if (e.target.closest("#tm-close")) return closePane();
     if (e.target.closest("#tm-plan")) return go(location.hash === "#/de/tandem/plan" ? "#/de/tandem" : "#/de/tandem/plan");
-    if (e.target.closest(".tm-line[href]") && isTeacherMode()) showPane(true);
+    if (e.target.closest(".tm-pill[href]") && isTeacherMode()) showPane(true);
   });
   document.addEventListener("server-event", (e) => {
     const { type, data } = e.detail;

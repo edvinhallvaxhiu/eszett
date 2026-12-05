@@ -213,6 +213,19 @@ def _card_line(raw):
         return "[card]"
 
 
+def _noted(i):
+    """Tandem's remember call in a transcript, as one line: what it applied to the mind then (an ingest must not again)."""
+    i = i if isinstance(i, dict) else {}
+    op = i.get("op") or "add"
+    if op == "add":
+        return f'(already noted: {i.get("type")} "{_clip(str(i.get("text") or ""), 300)}")'
+    if op == "evidence":
+        return f'(already noted: evidence {"-1" if str(i.get("sign")).strip().startswith("-") else "+1"} on {i.get("id")})'
+    if op == "forget":
+        return f"(already noted: forgot {i.get('id')})"
+    return ""
+
+
 def _write_text(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix="." + path.name)
@@ -1201,10 +1214,11 @@ class Mind:
         # created: a new memory, not one that was there already (the chat's Undo may forget only the first kind)
         return {**self.view(), "id": mid, "created": created}
 
-    def note(self, b):
+    def note(self, b, src="chat"):
         """A tutor's or teacher's ```mind block: an add is an observation for the maintainer (it becomes a draft, then
         stable with more evidence, like everything else learnt; a kind that isn't learnt is dropped); evidence counts once;
-        a forget (only when the learner asked for it) deletes."""
+        a forget (only when the learner asked for it) deletes. src: the conversation it came from (Tandem's remember tool
+        names its thread: "chat:ag:<profile>")."""
         op = b.get("op")
         if op == "add":
             kind = KIND_OF.get(b.get("type"), b.get("type"))
@@ -1213,7 +1227,7 @@ class Mind:
             if kind not in LEARNED:
                 raise ValueError(f"A memory is one of: {', '.join(LEARNED)}.")
             tags = b.get("tags") if isinstance(b.get("tags"), list) else []
-            self.observe("tutor", "chat", kind, _clip(str(b.get("text") or ""), 400), tags=[str(t)[:60] for t in tags][:8])
+            self.observe("tutor", src, kind, _clip(str(b.get("text") or ""), 400), tags=[str(t)[:60] for t in tags][:8])
             return {"ok": True}
         mid = str(b.get("id") or "")
         if op == "evidence":
@@ -1222,7 +1236,7 @@ class Mind:
             if str(b.get("sign", 1)).strip() not in ("1", "+1", "1.0", "-1", "-1.0"):
                 raise ValueError('"sign" is 1 (it showed again) or -1 (they got it right)')
             sign = -1 if str(b.get("sign")).strip().startswith("-") else 1
-            if not self.evidence(mid, sign, "chat", "tutor", str(b.get("note") or "")[:60], 0.6,
+            if not self.evidence(mid, sign, src, "tutor", str(b.get("note") or "")[:60], 0.6,
                                  key=f"chat|{mid}|{sign}|{uuid.uuid4().hex[:8]}"):
                 raise LookupError("There's no such memory (or it was retired): use an id from mind/index.md.")
             return {"ok": True}
@@ -1878,7 +1892,9 @@ class Mind:
         # replace one conversation with the next); "chat:<thread>" from before. The record is the thread's either way.
         thread, _, of = thread.partition("@")
         session = (job.get("data") or {}).get("session") or of or self.de.chat_sessions().get(thread)
-        teacher = thread.startswith("ag:")  # Teacher mode's conversation: its private plan blocks are left out
+        # Teacher mode's conversation: its private plan stays out. What keeps it out is that _turns keeps only text blocks,
+        # so the teacher's tool calls (its plan's among them) never get here; the ```plan pattern is for older transcripts.
+        teacher = thread.startswith("ag:")
         turns = self._turns(session, private=teacher)
         if not turns:
             return None
@@ -1886,6 +1902,8 @@ class Mind:
         # (a kept chat restored) and must not be read again from its start. (A mark by thread alone is from before.)
         marks = self.data().get("chat_marks") or {}
         mark = marks.get(f"{thread}@{session}") or marks.get(thread) or {}
+        if teacher:
+            return self._rec_tandem(thread, session, turns, mark)
         start = mark.get("n", 0) if mark.get("session") == session else 0
         n = sum(1 for who, _ in turns if who == "LEARNER")
         if n <= start:
@@ -1899,6 +1917,42 @@ class Mind:
                 "label": f"{'Tandem chat' if teacher else 'Tutor chat'} ({n - start} new messages)",
                 "text": "\n".join(out)[-RECORD_CHARS:], "mark": (f"{thread}@{session}", {"session": session, "n": n, "at": _iso()})}
 
+    def _rec_tandem(self, thread, session, turns, mark):
+        """Tandem's conversation, from where it was last learnt from, in order. Its mark is a turn index ("t"): the app's
+        card reports come between the learner's typed messages, and a stretch of them must be learnt from too. A long
+        stretch goes in chunks of RECORD_CHARS, each marked as far as it went, the next queued after it."""
+        if mark.get("session") != session:
+            start = 0
+        elif "t" in mark:
+            start = int(mark["t"] or 0)
+        elif "n" in mark:  # (a mark from before: n learner turns were learnt from, and what came with them)
+            learner = [i for i, (who, _) in enumerate(turns) if who == "LEARNER"]
+            start = learner[mark["n"]] if mark["n"] < len(learner) else len(turns)
+        else:
+            start = 0
+        if not any(who in ("LEARNER", "APP") for who, _ in turns[start:]):
+            return None
+        head = ('(Lines "(already noted: …)" were applied to the learner model when they happened: '
+                "don't add them or their evidence again.)")
+        out, size, end = [head], len(head), start
+        for who, text in turns[start:]:
+            line = f"{who}: {text}"
+            if end > start and size + 1 + len(line) > RECORD_CHARS:
+                break
+            out.append(line)
+            size += 1 + len(line)
+            end += 1
+        n = sum(1 for who, _ in turns[:end] if who == "LEARNER")
+        ref = f"chat:{thread}@{session}"
+
+        def after(res, title):  # the rest, next (only once this chunk's mark is kept: never the same chunk again)
+            m = (self.data().get("chat_marks") or {}).get(f"{thread}@{session}") or {}
+            if m.get("session") == session and m.get("t") == end:
+                self.enqueue("ingest", ref, data={"session": session})
+        return {"ref": "chat:" + thread, "key": f"{ref}:t{end}", "label": f"Tandem chat ({end - start} new turns)",
+                "text": "\n".join(out), "mark": (f"{thread}@{session}", {"session": session, "n": n, "t": end, "at": _iso()}),
+                **({"after": after} if end < len(turns) else {})}
+
     def _chat_text(self, thread, budget=6000, head="Chat"):
         try:
             turns = self._turns(self.de.chat_sessions().get(thread))
@@ -1911,8 +1965,11 @@ class Mind:
 
     def _turns(self, session, private=False):
         """A Claude Code conversation (the transcript it keeps for --resume) as [(LEARNER|APP|TUTOR, text)]: the page's
-        <app-context> blocks, tool calls and app notes left out, cards shortened. private: Teacher mode's, whose ```plan
-        blocks (the teacher's private plan, agentic.py) are left out too."""
+        <app-context> blocks, tool calls and app notes left out, cards shortened. private: Teacher mode's. Its private plan
+        (agentic.py) is kept out by keeping only text blocks: the teacher writes the plan with tool calls, which are
+        dropped (never keep a tool call's input here). The ```plan pattern below is only for older transcripts, from when
+        the plan was a block in the reply. Its remember calls alone come in, as the TUTOR's "(already noted: …)" lines,
+        so the ingest doesn't count what they already applied again."""
         if not session or not re.fullmatch(r"[0-9a-f-]{8,64}", str(session)):
             return []
         base = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / "projects"
@@ -1932,7 +1989,10 @@ class Mind:
                 continue
             c = (o.get("message") or {}).get("content")
             if isinstance(c, list):
-                c = "\n".join(b.get("text", "") for b in c if isinstance(b, dict) and b.get("type") == "text")
+                c = "\n".join(b.get("text", "") if b.get("type") == "text" else _noted(b.get("input"))
+                              for b in c if isinstance(b, dict) and (b.get("type") == "text" or (
+                                  private and o.get("type") == "assistant" and b.get("type") == "tool_use"
+                                  and b.get("name") == "mcp__tandem__remember")))
             text = re.sub(r"<(app-context|system-reminder)>.*?</\1>", "", str(c or ""), flags=re.S)
             text = re.sub(r"```card\s*(\{.*?\})\s*```", lambda m: _card_line(m.group(1)), text, flags=re.S).strip()
             if private:

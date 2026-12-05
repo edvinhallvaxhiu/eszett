@@ -1855,6 +1855,20 @@ p.small > a:not([class]) > svg { display: inline-block; width: var(--icon-sm); h
 .tm-secs { display: flex; flex-direction: column; gap: 2px; margin: 0 -10px -6px; }
 .tm-sec { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--ctl); padding: 4px 10px; border-radius: var(--r-ctl); color: var(--text); text-decoration: none; font-size: var(--fs-body); }
 .tm-sec:hover { background: var(--hover); }
+/* The plan's tasks: an open one has a small empty ring, one done today a check, its words crossed out and quiet. A section
+   marked done reads the same in its row. One the teacher has just closed crosses itself off (teacher.js .just-done). */
+.tm-tasks li.tm-task { flex-direction: row; align-items: flex-start; gap: 8px; }
+.tm-check { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--icon-sm); height: 1.5em; height: 1lh; color: var(--muted); }
+.tm-check svg { width: var(--icon-sm); height: var(--icon-sm); }
+.tm-task:not(.done) .tm-check::before { content: ""; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--border-strong); }
+:is(.tm-task, .tm-sec).done .tm-task-text { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.tm-sec-name { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.tm-sec.done .tm-check { height: auto; }
+.just-done .tm-task-text { animation: tm-cross 0.7s ease both; }
+.just-done .tm-check { animation: tm-check-in 0.4s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes tm-cross { from { color: var(--text); text-decoration-color: transparent; } }
+@keyframes tm-check-in { from { opacity: 0; transform: scale(0.6); } }
+@media (prefers-reduced-motion: reduce) { .just-done :is(.tm-task-text, .tm-check) { animation: none; } }
 /* A section the teacher confirmed: a small petrol dot after its name on the unit's meters (the title says when). */
 .clear-m .clear-t { width: 5px; height: 5px; border-radius: 50%; background: var(--act); flex: none; margin-left: -2px; }
 .unit-taught { display: inline-flex; color: var(--act-text); margin-right: 6px; }

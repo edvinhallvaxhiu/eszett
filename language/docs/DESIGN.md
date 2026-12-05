@@ -459,13 +459,18 @@ it remembers from earlier sessions.
 
 ## 9c. Tandem
 
-The sidebar's **Tandem** (`#/de/tandem`): one endless conversation (thread `ag:<profile>`) with a teacher who drives
-the course. The chat is the page, and whatever the teacher opens (the router's page area) shows in a panel beside it
-(`static/js/teacher-mode.js`). The teacher acts through tools (open a page, give or repeat a card, mark a section done,
-its plan, the Learner Mind, its card history: an MCP server, `language/app/tandem_tools.py`, that calls back into the
-app), applied at once on the server, and hears "[App]" reports of what the learner finished. A section is marked done
-only while the course's measure says it is ready. Its private plan (reminders, a scratchpad, the day's tasks from a
-daily planner) is kept in `agentic/` and read by no other Claude process. The design and its decisions:
+The sidebar's **Tandem** (`#/de/tandem`): one endless conversation (thread `ag:<profile>`, its profile the Coach in
+`language/app/agentic.py`) with a teacher who leads the learner through the course. The chat is the page, and whatever
+the teacher opens (the router's page area) shows beside it, in the right part of the main area
+(`static/js/teacher-mode.js`). The teacher acts only through tools (open a page, give, change or repeat a card of its
+own, mark sections done, change its plan, remember something in the Learner Mind, search its cards), served by an MCP
+shim (`language/app/tandem_tools.py`) that calls back into the app with a per-start secret; each call is applied at
+once on the server and answered in the same turn. Its own cards live in a hidden Playground session per day
+(`ag-YYYYMMDD`), indexed in `agentic/cards.md`. It hears "[App]" reports of what the learner finished; closing a page
+or a card sends nothing. A section can be marked done only while the course's measure says it is ready. Its private
+plan (reminders, a scratchpad, the day's tasks, which a daily planner on the background model starts each day) is kept
+in `agentic/`: no other Claude process may read it, and the learner sees it on the Memories page and may remove items.
+Settings has its Reset (the conversation, or also its memory; everything goes to the trash). The design:
 [AGENTIC.md](AGENTIC.md).
 
 ## 10. Architecture

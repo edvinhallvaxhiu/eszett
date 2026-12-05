@@ -43,7 +43,7 @@ export async function render(view, id, step, g) {
   cleanup = (await steps[step](body, ctx)) || null;
   // Teacher mode: the teacher marked a section of this unit done (assistant.js): its meters show it at once.
   const onTeacher = async (e) => {
-    if (e.detail?.unit && e.detail.unit !== id) return;
+    if (e.detail?.unit !== id) return; // (only mark_done changes a unit's teacher view, and it names the unit: the plan tools don't)
     try { const r = await de("unit/" + id); paintClear(view, id, r.status); const pct = $("#unit-pct", view); if (pct) pct.innerHTML = progressText(r.status); } catch {}
   };
   window.addEventListener("teacher-plan", onTeacher);

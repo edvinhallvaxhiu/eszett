@@ -3,6 +3,8 @@ __pycache__/
 # The assistant's conversations (Claude session ids per thread): personal
 # (notebooks/.assistant-threads-language.json)
 notebooks/.assistant-threads-*.json
+# The key of the app's own windows (app/server.py page_key)
+notebooks/.eszett-key
 desktop/node_modules/
 desktop/dist/
 desktop/build/
