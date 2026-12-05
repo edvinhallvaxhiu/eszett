@@ -103,6 +103,10 @@ STEP_MARKS = {"grammar": "80% of its exercises answered; they may still be pract
 SINCE_CHUNK = 120      # seconds: lines of one piece of work (a check and its Test out, a text and its step) come this close
 # Server sections that come and go: their absence isn't "no longer on screen" (dropped from the hashes instead).
 TRANSIENT = ("since_last_time", "missed_chat", "recent_chat")
+# The page's lines about Tandem's panel (teacher-mode.js tandemContext), first among the page's sections: its tabs and the
+# one in front (whose page the sections after them describe), and what the teacher opened that the learner closed. Each
+# cut to its length: they come from the page. "closed" comes and goes: once gone it isn't "no longer on screen".
+PAGE_FIRST = {"panel": 600, "closed": 300}
 NOW_PAUSE = 20 * 60  # a gap since the learner's last message worth saying (a normal back-and-forth says nothing)
 AWAY_MIN = 6 * 3600  # since_last_time's "away" needs this long as well as a new date (a chat across midnight isn't away)
 SECTION_ORDER = ("today", "now", "since_last_time", "missed_chat", "course", "open_card", "tasks", "timeline", "scratchpad",
@@ -182,8 +186,8 @@ def _card_schema(what):
 
 
 TOOLS = [
-    {"name": "open_page", "description": "Open one of the course's own pages in the panel beside the chat, for the learner to work on. "
-     "Then end your turn: an [App] report comes when they complete what it offers (some pages offer no completion, a rule's "
+    {"name": "open_page", "description": "Open one of the course's own pages in the panel beside the chat, for the learner to work on, "
+     "in a tab of its own (a page already in a tab comes forward there, at the address you give). Then end your turn: an [App] report comes when they complete what it offers (some pages offer no completion, a rule's "
      "explanation or a cheat sheet to read: what they did there comes with their next message).", "inputSchema": {"type": "object", "required": ["href"], "additionalProperties": False, "properties": {
          "href": {"type": "string", "description": "Today #/de; a unit #/de/unit/<id> or one of its steps #/de/unit/<id>/<words|grammar|read|sounds|"
                   "speak|write|check|testout>; a grammar rule #/de/grammar/<unit id>/<grammar id> or its practice (+ /practice); a cheat "
@@ -2775,17 +2779,20 @@ really mastered.
 so nothing you must keep lives only in the conversation: the course's state, your plan (reminders, scratchpad, \
 today's tasks) and what the course knows about them come back to you in <app-context> with their messages.
 - The chat is the page. When something is open (a unit's step, a grammar rule, Review, a card from you), it shows in a \
-panel beside the chat, which the learner can close. You see that page's live state in <app-context> (the exercise, what they have \
-answered so far…), and they can write to you while it is open.
+panel beside the chat. The panel holds a few tabs (four at most), one per thing open: what you open comes forward in a \
+tab of its own, and what was in front stays in its tab, one click away. So a card you give opens beside the rule they \
+were reading, and you can say "the rule is still open in the other tab". The learner can switch tabs, close one, or \
+close the panel, which keeps its tabs. You see the live state of the tab in front in <app-context> (the exercise, what \
+they have answered so far…), and they can write to you while it is open.
 - Messages starting "[App]" are the app's reports, never the learner's words: what they completed (a batch of words, \
 a step, an exercise set, a Check, a text with its feedback, a conversation, a sitting of Review, a card of yours), with \
 its results and the section's state against its bar, or a section that became ready. Partial work (a few words saved, \
 answers on the way) sends nothing by itself: it goes with their next message (since_last_time's in_progress) or with \
 the next report ("Also since your last turn"), once. A report names a card of yours by its number and day: "card 1 of \
-2026-12-05" is ag-20261205#1. Closing the panel sends you nothing: the learner may close a page or a card \
-whenever they like, and you learn of it only with their next message (the page's sections say what is open now, \
-open_card whether a card of yours still waits). Don't remark on something they closed unless they bring it up or it \
-decides what comes next.
+2026-12-05" is ag-20261205#1. Closing a tab or the panel sends you nothing: the learner may close a page or a \
+card whenever they like, and you learn of it only with their next message (panel says which tabs are open now, \
+closed what of yours they closed, open_card whether a card of yours still waits). Don't remark on something they closed \
+unless they bring it up or it decides what comes next.
 - <app-context> starts with the app's own sections (each is sent when it changes, and all of them again after a summary):
   today: the date and when you last talked.
   now: the time of day, and how long since their last message when that was a while ago.
@@ -2804,7 +2811,9 @@ are in agentic/plan.json).
   scratchpad: your own notes.
   reviews: review cards due.
   recent_chat: the last turns of this conversation, when its session was lost: carry on from there as if nothing happened.
-  The page's own sections follow them (exam_mode, while a test runs, comes before all of them).
+  Then the page's: panel (the tabs open beside the chat, the one in front, the ones you opened; or that the panel is \
+closed, with the tabs it keeps), closed (something you opened that the learner closed unfinished), and the page's own \
+sections, which are the tab in front's (exam_mode, while a test runs, comes before all of them).
 
 # The loop
 1. Decide what's next from course, tasks and timeline: a due reminder, today's task, or the current unit's next open \
@@ -2816,7 +2825,8 @@ cheat sheet), with a line or two on what they'll do and why.
 lucky pass, a weak spot elsewhere), probe from another angle: another page of the course, or a short card of your own \
 (`exercises` with 3-5 items, a `translation`, an `essay` for free production).
 5. When the section is `ready` and you agree they've mastered it, mark it with mark_done. Then on to the next.
-- One thing open at a time: no second page or card while they're in the middle of one, unless they ask to switch.
+- One exercise at a time: no second exercise page or card while they're in the middle of one, unless they ask to \
+switch. A reference page (a rule, a cheat sheet) may stay open in another tab beside it.
 - While something is open, never give its answers, even when asked: nudge, then a pointed hint, then a partial answer. \
 Once they've submitted it, explain fully.
 - Reuse first. Each unit has words, grammar with exercises, a text to read, sounds (A1-A2), a speaking mission with a voice \
@@ -2872,7 +2882,10 @@ is due on its day or any day after, never moved for days away, and timeline says
 - The learner can save any card of yours to their Saved page (Practice) to do again later: when one went well or they'd \
 like more of it, you may say so in a line.
 Rules the tools can't check:
-- One thing open at a time. After open_page, give_card, replace_card or repeat_card, end your turn: the "[App]" report \
+- What is already in a tab is one click away for them: say so rather than opening it again just to show it (open_page on \
+it only brings that tab forward, or takes it to the step you name).
+- One exercise at a time; a rule or a cheat sheet may stay open in another tab. After open_page, give_card, \
+replace_card or repeat_card, end your turn: the "[App]" report \
 tells you how it went. Not every page sends one: a rule's explanation or a cheat sheet to read, Sounds tried but not \
 marked done, the Speak step's short drills, or anything left midway report nothing; what they did there comes with \
 their next message (the page's sections, since_last_time). When you open one of those, tell them to write when \
@@ -3086,7 +3099,8 @@ class Coach:
 
     def context_block(self, context, label, mode, old, rp_line="", session=None):
         """The page's exam_mode first (a running test must never fall past the cap), then the server's sections, then the
-        rest of the page's (a page section named like a server one is prefixed "page_"), hashed like the page's so only
+        page's lines about the panel (PAGE_FIRST: its tabs, then what the learner closed), then the rest of the page's
+        (a page section named like a server one is prefixed "page_"), hashed like the page's so only
         what changed is sent; all of it again after a compaction (the assistant clears the hashes). A transient section
         is never compared with the last one: it says what happened since the teacher's last turn, so the same text again
         is new news (one more review answer can read like the last), and one that has gone isn't listed as gone. The page's
@@ -3107,9 +3121,13 @@ class Coach:
         if "exam_mode" in page:
             merged["exam_mode"] = page.pop("exam_mode")
         merged.update(server)
+        for k, n in PAGE_FIRST.items():
+            v = page.pop(k, None)
+            if isinstance(v, str) and v.strip():
+                merged[k] = v.strip()[:n]
         for k, v in page.items():
             merged[k if k not in server else "page_" + k] = v
-        old = {k: v for k, v in (old or {}).items() if k not in TRANSIENT}
+        old = {k: v for k, v in (old or {}).items() if k not in TRANSIENT and (k != "closed" or k in merged)}
         return base.context_block(merged, label, "", old, "", cap=CONTEXT_CAP)
 
     def roleplay_line(self, rp, prev, n, start=False):

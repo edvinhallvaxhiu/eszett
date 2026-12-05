@@ -1,6 +1,6 @@
 // Deutsch · a unit: its steps as tabs (Words, Grammar, Read & listen, Sounds, Speak, Write, Check).
 import { $, $$, esc, ICONS, renderMarkdown, pageContext, toast, setupFade, refreshBadges, go, store, confirmDialog } from "/js/core.js";
-import { de, job, exercise, check, sayBtn, speak, prefetch, stopSpeaking, STEP, studyKind, activeSecs, diffWords, norm, wordLine, clickableWords, linesHtml, answersFor, deThread, bandName, foldText, levelBand, CORE_EXERCISES, fold, ownKey, exerciseContext, fmtDate, fmtDuration, podRow, podTick, podCatchUp } from "./common.js";
+import { de, job, exercise, check, sayBtn, speak, prefetch, stopSpeaking, STEP, studyKind, pageSecs, diffWords, norm, wordLine, clickableWords, linesHtml, answersFor, deThread, bandName, foldText, levelBand, CORE_EXERCISES, fold, ownKey, exerciseContext, fmtDate, fmtDuration, podRow, podTick, podCatchUp } from "./common.js";
 import { exerciseRunner } from "./grammar-practice.js";
 import { videoRow, wireVideo } from "./video.js";
 import { Mic, hear } from "./mic.js";
@@ -47,7 +47,11 @@ export async function render(view, id, step, g) {
     try { const r = await de("unit/" + id); paintClear(view, id, r.status); const pct = $("#unit-pct", view); if (pct) pct.innerHTML = progressText(r.status); } catch {}
   };
   window.addEventListener("teacher-plan", onTeacher);
-  return { unmount() { window.removeEventListener("teacher-plan", onTeacher); stopSpeaking(); cleanup?.(); cleanup = null; } };
+  return { unmount() { window.removeEventListener("teacher-plan", onTeacher); stopSpeaking(); cleanup?.(); cleanup = null; },
+    // Tandem: behind another of the panel's tabs, the words and grammar steps sleep as they are (a batch of words under
+    // way, the answers given); the others hold the microphone, a text being read aloud or a check, and are left.
+    park: () => step === "words" || step === "grammar",
+    unpark: () => onTeacher({ detail: { unit: id } }) }; // (its meters, which a mark_done meanwhile may have changed)
 }
 
 /** Where the unit stands, in a few quiet words. */
@@ -192,7 +196,7 @@ export function learnSession(host, how, batch) {
   if (how.intro) how.intro.hidden = true;
   const results = [];
   let i = 0, phase = "meet", t0 = 0, missed = false, sent = 0, unsent = [];
-  const from = activeSecs(); // (the batch's active time: from its start, as the study clock counts it)
+  const from = pageSecs(host); // (the batch's active time: from its start, as the study clock counts it, not in another of Tandem's tabs)
   // Saved every few words, so stopping halfway (or leaving the page) keeps what was learnt. A batch whose save failed
   // (the server restarting, say) goes again with the next one, so no word is lost on the way. extra: the batch's end,
   // which goes even with no word left to save.
@@ -255,7 +259,7 @@ export function learnSession(host, how, batch) {
   const finish = async () => {
     host.innerHTML = `<section class="card"><p>Saving…</p></section>`;
     let r;
-    try { r = await save({ end: true, batch: results.length, secs: Math.round(activeSecs() - from) }); }
+    try { r = await save({ end: true, batch: results.length, secs: Math.round(pageSecs(host) - from) }); }
     catch (e) { // nothing is lost: what wasn't saved goes again with the retry
       host.innerHTML = `<section class="card"><p>Couldn't save your words: ${esc(e.message)}</p><div class="row-gap"><button class="btn primary" id="save-again">Try again</button></div></section>`;
       $("#save-again", host).onclick = finish;
@@ -267,7 +271,8 @@ export function learnSession(host, how, batch) {
     await how.done(r);
   };
   // (not Enter meant for something else: the assistant's message box, any field, or a key another handler took)
-  const onKey = (e) => { if (e.key === "Enter" && phase === "meet" && $("#go", host) && !e.defaultPrevented && !e.target.closest?.("input, textarea, select, [contenteditable]")) { e.preventDefault(); $("#go", host).click(); } };
+  // (nor while the page sleeps behind another of Tandem's tabs: inert, its Enter is the page in front's)
+  const onKey = (e) => { if (e.key === "Enter" && phase === "meet" && $("#go", host) && !host.closest("[inert]") && !e.defaultPrevented && !e.target.closest?.("input, textarea, select, [contenteditable]")) { e.preventDefault(); $("#go", host).click(); } };
   document.addEventListener("keydown", onKey);
   show();
   return () => { document.removeEventListener("keydown", onKey); save()?.catch(() => {}); };

@@ -1,7 +1,7 @@
 // Exercises one at a time: a grammar rule's, a card's and a unit point's, with a running count. A rule's are fresh, written
 // by Claude for its page (deutsch.py _do_fresh), so they're never the unit's own.
 import { $, $$, esc, icon, ICONS, toast } from "/js/core.js";
-import { de, exercise, job, sittingDone, activeSecs } from "./common.js";
+import { de, exercise, job, sittingDone, pageSecs } from "./common.js";
 
 /** items: [{ex, key?, topic?, tag?}], plain exercises work too. answered: {index: ok}. onAnswer(i, result) saves one.
     count(text): the count, whenever it changes. end(el): fills what shows after the last one. quiet: don't take the focus.
@@ -49,7 +49,7 @@ export function exerciseRunner(host, items, { answered = {}, onAnswer, topic, co
       if (sitting && here && !told) {
         told = true;
         const n = Object.keys(answered).length;
-        sittingDone({ what: "exercises", n, wrong: n - right, secs: activeSecs() - from, ...sitting });
+        sittingDone({ what: "exercises", n, wrong: n - right, secs: pageSecs(host) - from, ...sitting }); // (not the time in another of Tandem's tabs)
       }
     } else {
       let m = mounted.get(at);
@@ -58,7 +58,7 @@ export function exerciseRunner(host, items, { answered = {}, onAnswer, topic, co
         stage.appendChild(box);
         const api = exercise(box, item.ex, { n: i + 1, seed: i + 3, topic: item.topic || topic, answered: answered[i] === undefined ? null : { ok: answered[i] },
           onResult: async (r) => {
-            if (!here++) from = activeSecs();
+            if (!here++) from = pageSecs(host);
             answered[i] = r.ok;
             paintCount();
             if (!r.judged && at === i) $(".xr-next", host).focus(); // Enter goes on to the next

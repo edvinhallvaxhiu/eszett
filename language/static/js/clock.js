@@ -14,7 +14,7 @@
 //   or coming back to its window, isn't input.
 // The kind is the page's (studyKind), else the route's (ROUTE_KIND), so a page that sets none never inherits a stale one;
 // on a dashboard, talking with the assistant (typing or clicking in it, its reply being written or read) is "study".
-import { apiHeaders } from "/js/core.js";
+import { apiHeaders, onPark } from "/js/core.js";
 
 const IDLE = { review: 300, write: 300, speak: 180, input: 180, study: 180, browse: 60 }; // seconds after the last input
 const UNFOCUSED = 30; // seconds after the last input, once the window has lost focus
@@ -34,6 +34,9 @@ let set = { hash: null, kind: "study" };
 /** This page's kind of study (until the route changes). */
 export function studyKind(k) { set = { hash: location.hash, kind: k }; }
 export const currentKind = () => (set.hash === location.hash ? set.kind : routeKind(location.hash));
+// (a page that goes to sleep behind another of Tandem's tabs keeps its kind for when it comes forward, at its address
+// then; the page in front gets its own back after a page that loaded too late set another)
+onPark({ save: () => ({ ...set }), put: (s, waking) => { if (s) set = waking ? { hash: location.hash, kind: s.kind } : s; } });
 
 let lastActive = 0, lastAssist = 0; // (lastAssist: input inside the assistant panel)
 /** The learner did something (an explainer card's frame, the mic hearing speech). */

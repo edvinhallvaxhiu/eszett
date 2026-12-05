@@ -2,15 +2,15 @@
 // the assistant panel fills the main area beside the sidebar, unboxed, in a centred reading column, and shows the
 // teacher's one endless conversation ("ag:<profile>") whatever page is open. #view, the router's page area, is the
 // content: on #/de/tandem nothing is open and it is hidden; any other route (a unit step the teacher showed, its card
-// canvas, the plan at #/de/tandem/plan) opens it as a floating panel beside the chat (`tm-open`), with a slim header
-// whose close goes back to #/de/tandem. Like a chat app with artifacts.
+// canvas, the plan at #/de/tandem/plan) opens it as a panel beside the chat (`tm-open`), with a slim header of tabs, one
+// for each thing open there, and a close that goes back to #/de/tandem and keeps the tabs. Like a chat app with artifacts.
 // The mode belongs to the window (sessionStorage, so a reload keeps it): the sidebar's Teacher item turns it on (the
 // route #/de/tandem), any other sidebar item or the chat's close button turns it off.
 //
-// While it is on, this module also tells the teacher what the learner completed ("[App] …" from GET ag/report, a moment
+// While it is on, this module also tells the teacher what the learner completed ("[App]" from GET ag/report, a moment
 // after a de.activity event whose signal says so: agentic.py ACTIVITY). Progress on the way (words saved midway, an
 // answer) and closing what the teacher opened send nothing: they go with the learner's next message.
-import { $, api, store, pageContext, go, isMac, ICONS } from "./core.js";
+import { $, api, store, pageContext, go, isMac, ICONS, esc, toast, setHolder, sleepPage, dropPage, leavingNote, routing, onPark } from "./core.js";
 import { tell, updateContextChip } from "./assistant.js";
 
 const FLAG = "teacherMode";
@@ -43,10 +43,9 @@ export function takeEntered() { const was = justEntered; justEntered = false; re
 export function leaveTeacherMode({ closePanel = false } = {}) {
   if (!isTeacherMode()) return;
   ses.set(FLAG, null);
-  ses.set(own("opened"), null);
-  opened = null;
   clearTimeout(timer); // (a report waiting to be asked for isn't: Tandem is off, nobody would hear it)
   armed = false;
+  putTabsAway();
   apply(false, closePanel);
   if (closePanel && /^#\/de\/(tandem|teacher)(\/|$)/.test(location.hash)) go("#/de");
 }
@@ -58,11 +57,16 @@ function apply(on, closePanel = false) {
     app.classList.remove("tm-pane");
     if (on) app.classList.add("show-assistant");
     else app.classList.toggle("show-assistant", !closePanel && store.get("assistantOpen", true) !== false);
-    if (!on) app.classList.remove("tm-open");
+    if (!on) app.classList.remove("tm-open", "tm-kept");
     syncOpen();
     applyWidth();
   });
+  // (the panel's content is the tab in front's: #view is its tabpanel in Tandem, and the plain page area elsewhere)
+  const view = $("#view");
+  if (on) view.setAttribute("role", "tabpanel");
+  else { view.removeAttribute("role"); view.removeAttribute("aria-labelledby"); }
   paintPlan();
+  paintStrip();
   updateContextChip();
   window.dispatchEvent(new Event("resize")); // (main.js fit(): the sidebar folds away beside a wide chat in a small window)
 }
@@ -85,42 +89,429 @@ function keepScroll(change) {
 }
 function syncOpen() {
   const app = $("#app"), open = isTeacherMode() && isOpenRoute();
+  // (tm-kept: the panel is closed with tabs in it, which "Show exercise" opens again)
+  app.classList.toggle("tm-kept", isTeacherMode() && !open && tabs.length > 0);
   if (app.classList.contains("tm-open") === open) return;
   keepScroll(() => {
     app.classList.toggle("tm-open", open);
     if (!open) app.classList.remove("tm-pane");
   });
-  paintPaneTitle();
-}
-/** The panel's header: the label of the page in it. */
-function paintPaneTitle() {
-  const t = $("#tm-pane-title");
-  if (!t) return;
-  t.textContent = isTeacherMode() && isOpenRoute() ? (pageContext.get()?.label || "").replace(/^Deutsch · /, "") : "";
-  const alt = isMac ? "⌥" : "Alt+";
-  t.title = /^#\/de\/tandem\/cards/.test(location.hash) ? `${alt}↑ ${alt}↓ previous and next card · Esc closes` : "Esc closes";
 }
 /** The top bar's Plan says whether the plan is what the panel shows. */
-function paintPlan() { $("#tm-plan")?.setAttribute("aria-pressed", String(isTeacherMode() && /^#\/de\/tandem\/plan\/?$/.test(location.hash))); }
-/** The panel's close: back to the chat alone (leaving what was open, which may be reported as unfinished). The panel
-    hides now, so the focus, which was in it, goes to the composer. */
-export function closePane() { go("#/de/tandem"); syncOpen(); setTimeout(() => $("#prompt")?.focus(), 0); }
+function paintPlan() { $("#tm-plan")?.setAttribute("aria-pressed", String(isTeacherMode() && isOpenRoute() && shownTab?.key === "plan")); }
+/** The panel's close: back to the chat alone. Its tabs stay, asleep or to be drawn again, for when it opens again; what
+    the teacher opened isn't left by it. The panel hides now, so the focus, which was in it, goes to the composer. A
+    page that runs something live (a speaking session) isn't left behind: the learner hears why (force: it goes). */
+export function closePane({ force = false } = {}) {
+  const note = force ? "" : leavingNote();
+  if (note) { toast(note); return false; }
+  go("#/de/tandem");
+  syncOpen();
+  setTimeout(() => $("#prompt")?.focus(), 0);
+  return true;
+}
+
+/* ---------- the panel's tabs ----------
+   Each thing open in the panel is a tab in its header: a course page, the teacher's cards (one tab for the canvas, any
+   day, any card), the Plan. At most four; a fifth pushes out the one used least recently (never the one in front).
+   The router draws each tab's page in a box of its own inside #view (core.js setHolder): the page in front before goes
+   behind, asleep when it can (the canvas, a grammar rule, a cheat sheet, a unit's words and grammar), so what was typed,
+   picked and scrolled is there when it comes forward; any other is drawn again at its address, scrolled back to where it
+   was. Opening something already in a tab brings that tab forward (at the new address, when it has one); what the
+   teacher opens, a pill or a receipt in the chat, the Plan and the card rail open in a tab of their own; a link inside a
+   page stays in its tab (another step of the same unit) or replaces its content (the learner went on), unless what it
+   leads to already has a tab. The tabs and the one in front survive a reload (this window's, this learner's) and go when
+   Tandem is reset or the learner changes. */
+const MAX_TABS = 4;
+let tabs = []; // [{id, key, href, label, used, teacher, opened, fresh, scroll}], in the strip's order
+let frontId = null; // the tab the panel shows, and shows again when it is opened again
+let shownTab = null; // the tab whose page the router last drew while the panel was open (null: the panel is closed)
+let intent = null; // {href, id}: the next route opens that tab (it came from outside the panel)
+let focusTo = null; // the tab whose button takes the focus when the strip is drawn again (it was picked, or the one in front closed)
+let traversing = null; // the address Back or Forward is going to (the history's: the Navigation API says so)
+const boxes = new Map(); // tab id -> its box in #view
+const asleep = new Map(); // tab id -> the page asleep in its box (core.js sleepPage, with the address it slept at)
+let baseBox = null; // the box of Tandem's own page while the panel is closed (teacher.js: the chat alone)
+
+/** What a tab holds: the one place that says when two addresses are the same thing, which then share a tab. The
+    teacher's cards are one thing (any day, any card); a unit is one across its steps; a grammar rule is one with its
+    practice, a cheat sheet one with its blocks' practice; a word bank level one across its packs; Review one; the Speak
+    page's lobby one, and each speaking session its own (its address says which: what it was started with); each Write
+    task, text, mixed review, level test, level exam and practice test its own. null: not a tab (the chat alone). */
+export function tabKey(hash) {
+  const [path, query = ""] = String(hash || "").replace(/^#/, "").split("?");
+  const [a = "", b = "", c = "", d = ""] = path.replace(/\/+$/, "").split("/").slice(2);
+  switch (a) {
+    case "": return "today";
+    case "tandem": case "teacher": return b === "cards" ? "cards" : b === "plan" ? "plan" : null;
+    case "playground": return /^ag-\d{8}$/.test(b) ? "cards" : `playground:${b}`; // (a day's container goes to its cards)
+    case "grammar": return b === "sheets" ? `sheet:${c}` : b === "cards" ? `explainer:${c}` : b ? `grammar:${b}/${c}` : "grammar";
+    case "speak": return b ? `speak:${b}` : query ? `speak?${query}` : "speak";
+    case "level": return c === "exam" ? `level:${b}/exam/${d}` : `level:${b}`;
+    case "review": case "dict": case "drills": case "mind": return a;
+    default: return b ? `${a}:${b}` : a; // (unit:<id>, words:<level>, write:<id>, input:<id>, mix:<id>, tests:<id>…)
+  }
+}
+/** Whether a page that changed its own address (replaceState: the card on stage, a rule's half) is still the thing its
+    tab holds: the same key, or the cheat sheets' bare address (the learner's level's sheet) once it says which it is. */
+const samePlace = (key, next) => !!next && (next === key || (key === "sheet:" && next.startsWith("sheet:")));
+/** The tab in front takes the address its page has now, when the page changed it itself (and it is still that thing). */
+function syncFront() {
+  if (!shownTab || !isTeacherMode()) return;
+  const k = tabKey(location.hash);
+  if (samePlace(shownTab.key, k) && !tabs.some((t) => t !== shownTab && t.key === k)) Object.assign(shownTab, { href: location.hash, key: k });
+}
+/** The kind of page a tab holds: its icon, the name it has until its page says its own, and the pages of one module,
+    of which only one sleeps at a time (a module keeps its page's state in its own variables). */
+const kindOf = (key) => String(key).split(":")[0];
+const KIND = { // [icon (the sidebar's, where the page has one), name]
+  cards: ["spark", "Your cards"], plan: ["target", "Plan"], today: ["home", "Today"], path: ["map", "Course"], unit: ["map", "Unit"],
+  level: ["flag", "Level test"], mix: ["shuffle", "Mixed review"], tests: ["flag", "Practice test"], words: ["book", "Word bank"],
+  review: ["layers", "Review"], vocab: ["book", "Vocabulary"], dict: ["library", "Dictionary"], grammar: ["type", "Grammar"],
+  sheet: ["type", "Cheat sheet"], explainer: ["type", "Grammar card"], speak: ["mic", "Speak"], input: ["headphones", "Listen & read"],
+  write: ["pencil", "Write"], playground: ["flask", "Playground"], drills: ["bookmark", "Saved"], progress: ["chart", "Progress"],
+  mind: ["brain", "Memories"], settings: ["chart", "Settings"],
+};
+const tabLabel = (t) => (t.label || KIND[kindOf(t.key)]?.[1] || "Page").replace(/^Deutsch · /, "");
+const byId = (id) => tabs.find((t) => t.id === id) || null;
+const tabOfBox = (box) => tabs.find((t) => boxes.get(t.id) === box) || null;
+
+/* The tabs are this window's, for whichever learner the window is: a profile switch (a reload) finds another's and drops
+   them. */
+const TABS = "ag.tabs";
+function saveTabs() {
+  syncFront();
+  const keep = ({ id, key, href, label, used, teacher, opened, fresh, scroll }) => ({ id, key, href, label, used, teacher, opened, fresh, scroll });
+  ses.set(TABS, tabs.length ? JSON.stringify({ pid: pid(), front: frontId, tabs: tabs.map(keep) }) : null);
+}
+function loadTabs() {
+  let d = null;
+  try { d = JSON.parse(ses.get(TABS) || "null"); } catch {}
+  tabs = d?.pid === pid() && Array.isArray(d.tabs) ? d.tabs.filter((t) => t?.id && tabKey(t.href)).slice(0, MAX_TABS).map((t) => ({ ...t, key: tabKey(t.href) })) : [];
+  frontId = byId(d?.front)?.id ?? tabs[0]?.id ?? null;
+  if (!tabs.length) ses.set(TABS, null);
+}
+
+/** A box of its own in #view for a tab's page; the chat alone's page has one too (baseBox). */
+function boxOf(tab) {
+  let b = boxes.get(tab.id);
+  if (!b?.isConnected) {
+    // (a box a page outside the panel painted over: the page asleep in it is gone with it)
+    if (b) { const rec = asleep.get(tab.id); if (rec) { dropPage(rec.page); asleep.delete(tab.id); } }
+    b = document.createElement("div");
+    b.className = "tm-box";
+    b.dataset.tab = tab.id;
+    $("#view").appendChild(b);
+    boxes.set(tab.id, b);
+  }
+  return b;
+}
+function base() {
+  if (!baseBox?.isConnected) {
+    baseBox = document.createElement("div");
+    baseBox.className = "tm-box tm-base";
+    $("#view").appendChild(baseBox);
+  }
+  return baseBox;
+}
+/** Only the box in front shows; the others are hidden and inert (no focus, no clicks, no find-in-page), the box of a tab
+    closed while its page was in front too, until the router lets it go (holder.stow). */
+function showBox(box) {
+  for (const b of $("#view").querySelectorAll(":scope > .tm-box")) { const on = b === box; b.hidden = !on; b.inert = !on; }
+  const front = byId(frontId);
+  if (front && box !== baseBox) $("#view").setAttribute("aria-labelledby", `tm-tab-${front.id}`);
+}
+
+/* Where each tab was scrolled to, kept as it goes behind (a hidden box forgets its scroll) and put back when it comes
+   forward: a page asleep has the same elements; one drawn again at the same address gets as close as its elements allow. */
+const pathTo = (box, el) => { const p = []; for (let n = el; n && n !== box; n = n.parentElement) p.unshift([...n.parentElement.children].indexOf(n)); return p; };
+function saveScroll(tab) {
+  const box = boxes.get(tab?.id);
+  if (!box?.isConnected || box.hidden) return;
+  const at = [...box.querySelectorAll("*")].filter((n) => n.scrollTop > 0 || n.scrollLeft > 0).slice(0, 12).map((n) => [pathTo(box, n), Math.round(n.scrollTop), Math.round(n.scrollLeft)]);
+  tab.scroll = { href: tab.href, at };
+}
+function restoreScroll(box, at) {
+  const put = () => {
+    for (const [path, top, left] of at) {
+      let n = box;
+      for (const i of path) n = n?.children[i];
+      if (n) { n.scrollTop = top; n.scrollLeft = left; }
+    }
+  };
+  // (a page that fills in a moment later, as its data comes, is put back again then)
+  put(); requestAnimationFrame(put); setTimeout(put, 300);
+}
+
+/** The router's holder in Tandem (core.js render): the route's tab, its box, and the page asleep there. */
+const holder = {
+  place(hash) {
+    // (Tandem's own addresses turn it on as they are drawn, so their first page goes where Tandem's pages go: its page
+    // would do it a moment later, teacher.js or playground.js renderTandem, which then find it on)
+    if (!isTeacherMode() && /^#\/de\/(?:tandem|teacher)(?:\/|$)/.test(hash)) enterTeacherMode();
+    if (!isTeacherMode()) return null;
+    // (what the manual course left in #view: Tandem's pages live in boxes of their own)
+    for (const c of [...$("#view").children]) if (!c.classList.contains("tm-box")) c.remove();
+    const prev = shownTab;
+    if (prev) { saveScroll(prev); prev.used = Date.now(); }
+    // (Back or Forward to this address: the history's, not a link inside the page in front)
+    const back = !!traversing && traversing === new URL(hash, location.href).href;
+    traversing = null;
+    const key = tabKey(hash);
+    if (!key) { // the chat alone: the panel closes, its tabs wait
+      shownTab = null;
+      intent = null;
+      showBox(base());
+      paintStrip();
+      return { box: baseBox, sleeping: null };
+    }
+    let tab = intent?.href === hash ? byId(intent.id) : null;
+    intent = null;
+    tab ||= tabs.find((t) => t.key === key) || null;
+    // A link inside the page in front, to something not open: its new content. Not the cards' tab, whose canvas holds
+    // what the learner is doing on the teacher's cards: what a card links to (a conversation's review) opens beside it.
+    if (!tab && prev && tabs.includes(prev) && !back && prev.key !== "cards") {
+      tab = prev;
+      leftBehind(tab);
+      Object.assign(tab, { label: "", teacher: false, scroll: null });
+    }
+    tab ||= addTab(hash);
+    Object.assign(tab, { href: hash, key, used: Date.now(), fresh: false });
+    frontId = tab.id;
+    shownTab = tab;
+    const box = boxOf(tab);
+    showBox(box);
+    const sleeping = asleep.get(tab.id) || null;
+    asleep.delete(tab.id);
+    saveTabs();
+    paintStrip();
+    paintPlan();
+    return { box, sleeping };
+  },
+  /** The page that was in front goes behind: asleep in its box when it can, else gone (drawn again when it's back). */
+  stow(box, page, provider) {
+    const tab = tabOfBox(box);
+    if (tab && page && box.isConnected) {
+      const rec = sleepPage(box, page, provider);
+      if (rec) { rec.href = tab.href; asleep.set(tab.id, rec); return; }
+    }
+    dropPage(page);
+    if (tab || box === baseBox) box.replaceChildren();
+    else if (box.classList.contains("tm-box")) box.remove(); // (a tab closed while it was in front)
+  },
+  /** A page is drawn afresh in a tab's box: a page of the same module asleep in another tab goes (one at a time). */
+  fresh(box) {
+    const tab = tabOfBox(box);
+    if (!tab) return;
+    for (const [id, rec] of [...asleep]) {
+      const t = byId(id);
+      if (t && t !== tab && kindOf(t.key) === kindOf(tab.key)) { dropPage(rec.page); asleep.delete(id); boxes.get(id)?.replaceChildren(); }
+    }
+  },
+  /** A page drawn in box after the learner had gone on was dropped: what it drew goes (and the page asleep there, if it
+      painted over one), so the box's tab is drawn afresh when it comes forward. */
+  spoilt(box) {
+    const tab = tabOfBox(box);
+    if (!tab) { if (box !== baseBox) box.remove(); else box.replaceChildren(); return; }
+    const rec = asleep.get(tab.id);
+    if (rec) { dropPage(rec.page); asleep.delete(tab.id); }
+    box.replaceChildren();
+  },
+  /** The page in front was drawn, or woke. Its label is the one its context gives now (the router has just put the
+      front page's in place: a page still loading elsewhere can't lend it its own). Its scroll comes back when it is at
+      the address it was scrolled at (not when it woke at another: another card, the rule's other half, start at the top). */
+  drawn(box) {
+    const tab = tabOfBox(box);
+    if (tab && tab === shownTab) {
+      syncFront(); // (a page that said where it is as it loaded: the cheat sheet of the learner's level)
+      const l = pageContext.get()?.label;
+      if (l) tab.label = l.replace(/^Deutsch · /, "");
+      saveTabs();
+    }
+    if (tab?.scroll && tab.scroll.href === tab.href) restoreScroll(box, tab.scroll.at);
+    paintStrip();
+  },
+};
+
+/** A new tab, at the end of the strip. A fifth pushes out the one used least recently, never the one in front. */
+function addTab(hash, label = "") {
+  const tab = { id: "t" + Math.random().toString(36).slice(2, 9), key: tabKey(hash), href: hash, label, used: Date.now(), teacher: false, opened: null, fresh: false, scroll: null };
+  tabs.push(tab);
+  while (tabs.length > MAX_TABS) {
+    const out = tabs.filter((t) => t !== tab && t.id !== frontId).sort((a, b) => a.used - b.used)[0];
+    if (!out) break;
+    leftBehind(out); // (the teacher's, gone with nothing handed in, as when the learner closes it; unless the teacher opened the fifth)
+    removeTab(out);
+  }
+  return tab;
+}
+/** A tab goes: the page asleep in it with it. The tab in front keeps its box until the router has moved on from it. */
+function removeTab(tab) {
+  tabs = tabs.filter((t) => t !== tab);
+  const rec = asleep.get(tab.id);
+  if (rec) { dropPage(rec.page); asleep.delete(tab.id); }
+  const box = boxes.get(tab.id);
+  boxes.delete(tab.id);
+  if (tab !== shownTab) box?.remove();
+  if (frontId === tab.id) frontId = null;
+}
+
+/** Bring a tab forward (the learner picked it). A page in front that runs something live isn't left: the learner hears
+    why (check: false, for a tab chosen because the one in front closed). -> false when refused. */
+function bring(tab, { check = true } = {}) {
+  if (!tab) return false;
+  if (tab === shownTab && isOpenRoute()) return true;
+  const note = check && isOpenRoute() ? leavingNote() : "";
+  if (note) { toast(note); return false; }
+  intent = { href: tab.href, id: tab.id };
+  go(tab.href);
+  return true;
+}
+
+/** Open something in the panel from outside it (the teacher's tools, a pill, a receipt or a link in the chat, the Plan,
+    the card rail): in its own tab, or the tab that already holds it, which comes forward at this address. by: "teacher"
+    (label: what the server called it) or "learner". While the page in front runs something live (a speaking session),
+    what the teacher opens waits in its tab, marked new, and the learner's own click is refused with why. */
+export function openInPanel(href, { by = "learner", label = "" } = {}) {
+  const key = tabKey(href);
+  if (!key) { go(href); return true; }
+  syncFront(); // (the page in front may have said where it is since: the same sheet, asked for by its own address)
+  let tab = tabs.find((t) => t.key === key) || null;
+  const note = tab && tab === shownTab ? "" : isOpenRoute() ? leavingNote() : "";
+  if (note && by !== "teacher") { toast(note); return false; }
+  if (!tab) tab = addTab(href, label);
+  if (by === "teacher") noteOpened(tab, label);
+  if (note) { // (the teacher's, behind the conversation under way; at its address, which a page asleep there takes as it wakes)
+    tab.fresh = true;
+    tab.href = href;
+    saveTabs();
+    paintStrip();
+    toast(`Your teacher opened ${label ? `"${label}"` : "something"}: it waits in its own tab`);
+    return false;
+  }
+  if (tab === shownTab && location.hash === href && isOpenRoute()) { saveTabs(); paintStrip(); return true; }
+  intent = { href, id: tab.id };
+  go(href);
+  return true;
+}
+
+/** The learner closes a tab (its close button, Delete). The teacher's, not handed in, is noted for the next message;
+    the tab in front gives way to the one used most recently, and the last one closes the panel. */
+export function closeTab(tab) {
+  if (!tab || !tabs.includes(tab)) return;
+  const front = tab === shownTab && isOpenRoute();
+  leftBehind(tab);
+  removeTab(tab);
+  if (!front) { saveTabs(); paintStrip(); syncOpen(); return; }
+  const next = [...tabs].sort((a, b) => b.used - a.used)[0];
+  focusTo = next?.id || null;
+  if (next) bring(next, { check: false });
+  else closePane({ force: true });
+}
+
+/** Leaving Tandem: the pages behind go (the one in front is unmounted by the next route); the tabs are kept as they
+    are, for the next visit. */
+function putTabsAway() {
+  saveTabs();
+  for (const rec of asleep.values()) dropPage(rec.page);
+  asleep.clear();
+  // (the box in front holds the router's page until the next route unmounts it and draws over #view, laid out as #view
+  // itself meanwhile (app.css); a box nobody knows of any more, it goes as such when Tandem is entered again: core.js
+  // render, holder.stow)
+  const showing = shownTab ? boxes.get(shownTab.id) : baseBox;
+  for (const b of [...boxes.values(), baseBox]) if (b && b !== showing) b.remove();
+  boxes.clear();
+  baseBox = null;
+  shownTab = null;
+  intent = null;
+}
+
+/** The strip: a tab per thing open, the one in front marked by its hairline and weight, each with its kind's icon, its
+    label (cut short with the whole of it as its tooltip) and a close. A tablist: the arrow keys, Home and End move the
+    focus between the tabs, Enter or Space brings the one focused forward (moving through them doesn't load each page on
+    the way, nor fill the history), Delete closes one. The close buttons are for the pointer (Delete is the keyboard's),
+    so a screen reader finds only tabs in the list. */
+function paintStrip() {
+  const strip = $("#tm-tabs");
+  if (!strip) return;
+  const had = strip.contains(document.activeElement) ? document.activeElement.closest(".tm-tab")?.dataset.id : null;
+  const alt = isMac ? "⌥" : "Alt+";
+  strip.innerHTML = !isTeacherMode() ? "" : tabs.map((t) => {
+    const on = t.id === frontId, label = tabLabel(t), kind = KIND[kindOf(t.key)] || ["file"];
+    const tip = t.key === "cards" ? `${label} · ${alt}↑ ${alt}↓ previous and next card` : label;
+    return `<div class="tm-tab${on ? " on" : ""}${t.fresh ? " fresh" : ""}" data-id="${t.id}" role="presentation">
+      <button type="button" role="tab" class="tm-tab-btn" id="tm-tab-${t.id}" aria-selected="${on}" aria-controls="view" aria-keyshortcuts="Delete" tabindex="${on ? 0 : -1}" title="${esc(tip)}">
+        <span class="tm-tab-ic" aria-hidden="true">${ICONS[kind[0]] || ICONS.file}</span><span class="tm-tab-label">${esc(label)}</span>${t.fresh ? `<span class="tm-tab-new" title="New from your teacher"><span>new</span></span>` : ""}</button>
+      <button type="button" class="tm-tab-x" tabindex="-1" aria-hidden="true" title="Close this tab (Delete)">${ICONS.x}</button></div>`;
+  }).join("");
+  // (the focus follows into the strip only from it, or from nowhere: not from the composer the learner went on to type in)
+  const a = document.activeElement, free = !a || a === document.body || strip.contains(a) || !a.isConnected;
+  const to = free ? focusTo || had : had;
+  focusTo = null;
+  if (to) (strip.querySelector(`[data-id="${to}"] .tm-tab-btn`) || strip.querySelector(".tm-tab.on .tm-tab-btn"))?.focus();
+  syncOpen();
+}
+function wireStrip() {
+  const strip = $("#tm-tabs");
+  if (!strip) return;
+  strip.addEventListener("click", (e) => {
+    const tab = byId(e.target.closest(".tm-tab")?.dataset.id);
+    if (!tab) return;
+    if (e.target.closest(".tm-tab-x")) return closeTab(tab);
+    bring(tab);
+  });
+  strip.addEventListener("auxclick", (e) => { if (e.button === 1) { e.preventDefault(); closeTab(byId(e.target.closest(".tm-tab")?.dataset.id)); } });
+  strip.addEventListener("keydown", (e) => {
+    if (!e.target.matches(".tm-tab-btn") || e.altKey || e.metaKey || e.ctrlKey) return;
+    const i = tabs.findIndex((t) => t.id === e.target.closest(".tm-tab").dataset.id);
+    const to = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (to !== undefined && tabs.length) { // (the focus only: Enter or Space, the button's click, brings it forward)
+      e.preventDefault();
+      strip.querySelector(`[data-id="${tabs[(to + tabs.length) % tabs.length].id}"] .tm-tab-btn`)?.focus();
+    } else if (e.key === "Delete") {
+      e.preventDefault();
+      const t = tabs[i];
+      if (t !== shownTab) focusTo = shownTab?.id || null; // (the focus stays in the strip, on the tab in front)
+      closeTab(t);
+    }
+  });
+}
+
+/** What the teacher is told with each message about the panel: its tabs, the one in front (whose page the page's own
+    sections are), the ones it opened. Short: the page's sections say the rest. */
+export function panelContext() {
+  const name = (t) => `"${tabLabel(t).slice(0, 80)}"${t.teacher ? " (you opened it)" : ""}`;
+  if (!tabs.length) return "nothing open: the chat alone";
+  if (!isOpenRoute()) return `closed: the chat alone. Its ${tabs.length === 1 ? "tab is" : `${tabs.length} tabs are`} kept for when the learner opens it again: ${tabs.map(name).join(", ")}`;
+  const front = shownTab || byId(frontId), rest = tabs.filter((t) => t !== front);
+  return `${front ? `${name(front)} in front` : "open"}${rest.length ? `; also open in ${rest.length === 1 ? "a tab" : "tabs"} behind it: ${rest.map(name).join(", ")}` : ", no other tab"}`;
+}
+/** Tandem's lines with each message (assistant.js): the panel, and what the teacher opened that the learner closed. */
+export function tandemContext() {
+  const closed = leftNote();
+  return { panel: panelContext(), ...(closed ? { closed } : {}) };
+}
 
 /* ---------- the day's cards: Alt+↑ / Alt+↓, and Esc ----------
    Whoever shows the day's cards says how to move between them (setCardNav): the chat page's rail (teacher.js) opens one
-   in the panel; the canvas in the panel (playground.js) brings the previous or next onto its stage. Esc closes the panel
-   when nothing in it needs the key. */
+   in the panel; the canvas in the panel (playground.js) brings the previous or next onto its stage. With another tab in
+   front, or from the chat, the keys bring the cards' tab forward. Esc closes the panel when nothing in it needs the key. */
 let cardNav = null;
 export function setCardNav(nav) { cardNav = nav; }
+// (the keys are the page in front's: a page that loaded too late, or one waking, doesn't keep another's; core.js onPark)
+onPark({ save: () => cardNav, put: (nav) => { cardNav = nav ?? null; } });
 const editing = (el) => !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
 function onKey(e) {
   if (!isTeacherMode() || e.defaultPrevented) return;
   if (e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
     // (not inside a card's own field, where the keys move the caret or open a select; the composer keeps them for the cards)
     if (e.target.closest?.("#main") && editing(e.target)) return;
-    if (!cardNav) return;
-    e.preventDefault();
-    cardNav.step(e.key === "ArrowUp" ? -1 : 1);
+    const d = e.key === "ArrowUp" ? -1 : 1, open = isOpenRoute();
+    if (open && shownTab?.key === "cards") { if (cardNav) { e.preventDefault(); cardNav.step(d); } return; }
+    const cards = tabs.find((t) => t.key === "cards");
+    if (cards) { e.preventDefault(); if (bring(cards)) showPane(true); return; }
+    if (cardNav) { e.preventDefault(); cardNav.step(d); return; } // (the chat's rail: the day's last or first card)
+    if (open) { e.preventDefault(); openInPanel(cardDay ? `#/de/tandem/cards/${cardDay}` : "#/de/tandem/cards"); }
     return;
   }
   if (e.key === "Escape" && $("#app").classList.contains("tm-open") && !e.altKey && !e.metaKey && !e.ctrlKey) {
@@ -218,10 +609,9 @@ async function openPicker(anchor) {
     close();
     anchor.focus(); // (narrow: the panel hides it, and showPane moves the focus on)
     setCardDay(day.dataset.day, cd.today);
-    // (something open: that day's cards take the panel; nothing open: the rail shows them)
+    // (something open: that day's cards take the panel, in the cards' tab; nothing open: the rail shows them)
     if (isOpenRoute() || narrow) {
-      go(day.dataset.day === cd.today ? "#/de/tandem/cards" : `#/de/tandem/cards/${day.dataset.day}`);
-      if (narrow) showPane(true);
+      if (openInPanel(day.dataset.day === cd.today ? "#/de/tandem/cards" : `#/de/tandem/cards/${day.dataset.day}`) && narrow) showPane(true);
     }
   });
   paint();
@@ -235,72 +625,83 @@ async function openPicker(anchor) {
 
 /* ---------- what the teacher opened, and leaving it unfinished ---------- */
 const own = (k) => `ag.${pid()}.${k}`;
-let opened = null; // {href, label, at, reported}: the page or card the teacher last opened (de.agentic do: open)
-/** main.js, once the window's learner is known (their keys): what the teacher opened, and left, as a reload found it. */
-export function loadTeacherWindow() { try { opened = JSON.parse(ses.get(own("opened")) || "null"); } catch { opened = null; } left = ses.get(own("left")) || null; }
-function saveOpened() { ses.set(own("opened"), opened ? JSON.stringify(opened) : null); }
-/** The page or card the teacher last opened (de.agentic do: open): href, and label, what the server called it. */
-function noteOpened(href, label) {
-  opened = { href, label, at: Date.now() };
-  saveOpened();
+let lastOpenAt = 0; // when the teacher last opened something
+/** main.js, once the window's learner is known (their keys): the tabs, and what the teacher opened and the learner
+    left, as a reload found them. */
+export function loadTeacherWindow() {
+  loadTabs();
+  left = ses.get(own("left")) || null;
+  ses.set(own("opened"), null); // (what one "opened" key kept before the tabs: each tab keeps its own now)
+  syncOpen();
+}
+/** The teacher opened a page or a card in this tab (de.agentic do: open): label, what the server called it. */
+function noteOpened(tab, label) {
+  tab.opened = { label, at: Date.now() };
+  tab.teacher = true;
+  if (label && !tab.label) tab.label = label;
+  lastOpenAt = Date.now();
   setLeft(null);
   markFresh();
 }
 /** The teacher opened a page or a card (its tools, on the server: de.agentic {do: "open"}, or ag/state's screen for a
-    window opened later): this window shows it, once, and keeps it as what the teacher opened. A screen from hours ago
-    isn't brought back. */
+    window opened later): this window shows it, once, in a tab of its own (or the tab that holds it, which comes
+    forward), and keeps it as what the teacher opened. A screen from hours ago isn't brought back. */
 const SCREEN_FRESH = 6 * 3600;
 export function showScreen(screen) {
   if (!screen?.href || !isTeacherMode()) return;
   const seen = +(ses.get(own("screen")) || 0);
   if (!(screen.at > seen) || Date.now() / 1000 - screen.at > SCREEN_FRESH) return;
   ses.set(own("screen"), String(screen.at));
-  noteOpened(screen.href, screen.label || "");
-  if (location.hash !== screen.href) go(screen.href);
+  openInPanel(screen.href, { by: "teacher", label: screen.label || "" });
 }
 /** A report about the learner's work reached the teacher: what it opened isn't left unfinished. */
-export function noteReported() { if (opened) { opened = null; saveOpened(); } setLeft(null); }
-/* Closing what the teacher opened sends nothing: the learner may close a page or a card whenever they like. What was
-   left goes with their next message instead, as a line of the chat page's context (teacher.js), until something else
-   is opened or reported. */
+export function noteReported() { for (const t of tabs) t.opened = null; saveTabs(); setLeft(null); }
+/* Closing what the teacher opened sends nothing: the learner may close a tab whenever they like. What was left goes
+   with their next message instead, as a line of the context (tandemContext), until something else is opened or
+   reported. Moving between tabs, or closing the panel, which keeps them, isn't leaving. */
 let left = null; // the label of what the teacher opened and the learner closed without a result
 function setLeft(label) { left = label || null; ses.set(own("left"), left); }
-/** Tandem was reset (Settings): what this window kept about it goes (what was reported, opened, shown, left; the day of
-    cards on screen). */
+/** A tab the teacher opened goes (closed, or its content replaced by a link inside it) with nothing handed in: once the
+    reports have settled (a step finished just before is still on its way), it is noted for the next message. */
+function leftBehind(tab) {
+  const was = tab.opened;
+  if (!was) return;
+  tab.opened = null;
+  // (a card by the title the server gave it, not the canvas's "Your cards · …"; a course page by its own label)
+  const label = ((tab.key === "cards" ? was.label || tab.label : tab.label || was.label) || "the page").replace(/^Deutsch · /, "");
+  const at = Date.now();
+  // (">=": the teacher's open that pushed it out comes in the same moment)
+  afterReports(() => { if (isTeacherMode() && !(lastReportAt > was.at) && !(lastOpenAt >= at)) { setLeft(label); pageContext.changed(); } });
+}
+/** Tandem was reset (Settings): what this window kept about it goes (what was reported, opened, shown, left; the tabs;
+    the day of cards on screen). */
 export function forgetTandemWindow() {
   for (const k of ["upto", "opened", "screen", "left"]) ses.set(own(k), null);
-  opened = null;
   left = null;
   cardDay = null;
+  for (const rec of asleep.values()) dropPage(rec.page);
+  asleep.clear();
+  for (const t of [...tabs]) if (t !== shownTab) removeTab(t);
+  if (shownTab) removeTab(shownTab);
+  tabs = [];
+  frontId = null;
+  ses.set(TABS, null);
+  if (isTeacherMode() && isOpenRoute()) closePane({ force: true });
+  paintStrip();
 }
 export const leftNote = () => (left ? `The learner closed "${left}", which you opened, without finishing it. No need to mention it unless it matters for what's next.` : "");
 
-const pathOf = (h) => String(h || "").replace(/^#/, "").split("?")[0].replace(/\/+$/, "");
-/** Leaving: the new route is neither what was opened nor a page inside it (a unit's step tabs are the unit's). */
-// (moving between the teacher's cards, any day's, in the panel isn't leaving them: closing the panel is)
-const leaves = (from, to) => {
-  const a = pathOf(from), b = pathOf(to), cards = "/de/tandem/cards";
-  if ((a === cards || a.startsWith(cards + "/")) && (b === cards || b.startsWith(cards + "/"))) return false;
-  if (b === "/de/tandem/plan") return false; // (a glance at the plan: what was open is left when the panel closes)
-  if (a === "/de") return b !== a; // (Today is one page: every route is inside "/de")
-  return !(b === a || b.startsWith(a + "/"));
-};
-
-function onRouteChange() {
+function onRouteChange(e) {
+  // (the address the page in front had until now, its own replaceState included: its tab goes back to it. Only when it
+  // is that thing: two addresses set before the first hashchange came give the second an old one that was never drawn)
+  if (shownTab && isTeacherMode() && e?.oldURL) {
+    const old = new URL(e.oldURL).hash, k = tabKey(old);
+    if (samePlace(shownTab.key, k) && !tabs.some((t) => t !== shownTab && t.key === k)) Object.assign(shownTab, { href: old, key: k });
+  }
   syncOpen();
   paintPlan();
   // (a report waiting for a step's lines to settle goes now: the learner left the page, or moved on)
   if (isTeacherMode() && armed) { clearTimeout(timer); armed = false; report(); }
-  if (!isTeacherMode() || !opened) return;
-  if (!leaves(opened.href, location.hash)) return;
-  const was = opened, ctx = pageContext.get(); // (still the page being left: main.js renders the next one after this)
-  opened = null;
-  saveOpened();
-  // (a card by the title the server gave it, not the canvas's "Your cards · …"; a course page by its own label)
-  const isCard = /^#?\/de\/tandem\/cards\//.test(was.href);
-  const label = ((isCard ? was.label || ctx?.label : ctx?.label || was.label) || "the page").replace(/^Deutsch · /, "");
-  // A step just finished reports itself a moment later (SETTLE below): only once that's settled is it "unfinished".
-  afterReports(() => { if (isTeacherMode() && !(lastReportAt > was.at) && !opened) { setLeft(label); pageContext.changed(); } });
 }
 
 /* ---------- reports: what the learner completed ----------
@@ -356,18 +757,32 @@ function flushWaiting() {
 /* ---------- start ---------- */
 /** main.js, before the assistant and the first page: the mode as this window left it. */
 export function initTeacherMode() {
+  setHolder(holder);
   if (ses.get(FLAG) === "1") {
     const app = $("#app");
     app.classList.add("teacher-mode", "show-assistant");
     app.classList.toggle("tm-open", isOpenRoute());
+    $("#view").setAttribute("role", "tabpanel");
     applyWidth();
     paintPlan();
   }
+  wireStrip();
   window.addEventListener("keydown", onKey);
   $("#tm-days")?.addEventListener("click", (e) => openPicker(e.currentTarget));
-  document.addEventListener("context-change", paintPaneTitle);
+  // The page in front says what it is: its tab's label (the router clears it while the next one is drawn). Not while a
+  // page is loading: one the learner already went on from may set its own then (holder.drawn takes the label instead).
+  document.addEventListener("context-change", () => {
+    const l = shownTab && isTeacherMode() && !routing() ? pageContext.get()?.label : null;
+    if (!l) return;
+    const v = l.replace(/^Deutsch · /, "");
+    if (v !== shownTab.label) { shownTab.label = v; saveTabs(); paintStrip(); }
+  });
   // (before main.js's own hashchange listener renders the next page, so the page being left can still be read)
   window.addEventListener("hashchange", onRouteChange);
+  window.addEventListener("pagehide", () => { if (isTeacherMode()) { saveScroll(shownTab); saveTabs(); } }); // (a reload finds it scrolled as it was)
+  // Back and Forward (the history's) go to an address in a tab of its own, or the tab that holds it: they don't replace
+  // what the tab in front holds as a link inside it does. (Where the browser can't say so, they count as links.)
+  window.navigation?.addEventListener("navigate", (e) => { traversing = e.navigationType === "traverse" ? e.destination.url : null; });
   // Any other sidebar item (or the brand) leaves Teacher mode, before the route changes.
   document.addEventListener("click", (e) => {
     const a = e.target.closest("#nav .nav-item, #nav .brand");
@@ -375,13 +790,27 @@ export function initTeacherMode() {
     if (a.getAttribute("href") === "#/de/tandem") return;
     leaveTeacherMode();
   }, true);
-  // The narrow layout's switch, and a pill in the chat (a card, a page the teacher opened) takes you to it there.
+  // The narrow layout's switch; the panel's close; the Plan. A link in the chat (a card's or a page's pill, a receipt,
+  // a link in a reply) opens in the panel in a tab of its own, and takes you to it in a narrow window.
   document.addEventListener("click", (e) => {
-    if (e.target.closest("#tm-show")) return showPane(true);
+    if (!isTeacherMode()) return;
+    if (e.target.closest("#tm-show")) {
+      const front = byId(frontId);
+      if (!isOpenRoute() && front && !bring(front, { check: false })) return;
+      return showPane(true);
+    }
     if (e.target.closest("#tm-back")) return showPane(false);
     if (e.target.closest("#tm-close")) return closePane();
-    if (e.target.closest("#tm-plan")) return go(location.hash === "#/de/tandem/plan" ? "#/de/tandem" : "#/de/tandem/plan");
-    if (e.target.closest(".tm-pill[href], .receipt[href]") && isTeacherMode()) showPane(true);
+    if (e.target.closest("#tm-plan")) {
+      const plan = tabs.find((t) => t.key === "plan");
+      if (plan && plan === shownTab && isOpenRoute()) return closeTab(plan);
+      if (openInPanel("#/de/tandem/plan")) showPane(true);
+      return;
+    }
+    const a = e.target.closest("#assistant a[href^='#/de']");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (openInPanel(a.getAttribute("href"))) showPane(true);
   });
   document.addEventListener("server-event", (e) => {
     const { type, data } = e.detail;

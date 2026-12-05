@@ -2,7 +2,7 @@
 // Pages describe themselves through pageContext (core.js); the server turns that into an
 // <app-context> block and sends only what changed since the last message.
 import { $, api, esc, store, ICONS, renderMarkdown, toast, pageContext, go, modKey, hydrateIcons, nextFrame, modal, confirmDialog, refreshBadges, render, isoDate } from "./core.js";
-import { isTeacherMode, agThread, leaveTeacherMode, forgetTandemWindow } from "./teacher-mode.js";
+import { isTeacherMode, agThread, leaveTeacherMode, forgetTandemWindow, tandemContext } from "./teacher-mode.js";
 
 /* Conversations are threads: one per learner's German teacher ("de", "de:<id>"), one per Playground session
    ("pg:<id>:<session>") and Teacher mode's endless one ("ag:<id>"), each with its own Claude session on the server. The
@@ -238,6 +238,9 @@ function pagePayload() {
   // A role-play is never a timed attempt (the course's rule): its messages aren't interview mode, nor tutor hints.
   const payload = { label: ctx.label, context: off ? null : ctx.context, timed: !!ctx.timed && !chat.roleplay };
   payload.context = tutorContext(ctx, off);
+  // Tandem: which tabs the panel holds and which is in front (the page's sections are the front tab's), and what the
+  // teacher opened that the learner closed (agentic.py Coach.context_block puts them first among the page's)
+  if (isAg(shown) && payload.context) Object.assign(payload.context, tandemContext());
   if (chat.roleplay) {
     payload.roleplay = chat.roleplay.mode;
     payload.roleplayStart = !!chat.roleplay.start;

@@ -4,7 +4,7 @@
 import { $, $$, esc, ICONS, toast, apiHeaders } from "/js/core.js";
 import { de, job, onServer, speak, stopSpeaking, sayBtn, check, diffWords, bandName, LEVELS } from "../common.js";
 import { MAX_SECS } from "../mic.js";
-import { recorder, figure, timer, cardTimer, assess, feedback, fixIt, fixLine, scoreLine, submitBar, clip } from "./kit.js";
+import { recorder, figure, timer, cardTimer, assess, feedback, fixIt, fixLine, scoreLine, submitBar, clip, talkStarted, talkEnded, isAsleep } from "./kit.js";
 
 const levelNum = (L) => LEVELS.indexOf(L) + 1; // A1 → 1 … C1 → 5; 0 for an unknown level
 const said = (text, secs, written) => (text ? `<div class="sp-said"><div class="eyebrow">${written ? "What you wrote" : `What Whisper heard${secs ? ` · ${secs} s of speech` : ""}`}</div><p class="de-text">${esc(text)}</p></div>` : "");
@@ -342,7 +342,7 @@ function roleplay(body, spec, ctx) {
     if (sid && !ended) fetch("/api/de/voice/drop", { method: "POST", keepalive: true,
       headers: { ...apiHeaders, "Content-Type": "application/json" }, body: JSON.stringify({ session: sid }) });
   };
-  const close = () => { off?.(); off = null; rec?.destroy(); exam?.stop(); stopSpeaking(); window.removeEventListener("pagehide", onHide); };
+  const close = () => { off?.(); off = null; rec?.destroy(); exam?.stop(); stopSpeaking(); window.removeEventListener("pagehide", onHide); talkEnded(body); };
 
   // The debrief scores it: the goals reached (live or as the debrief judged them) and the level the speaking showed.
   const end = async () => {
@@ -393,17 +393,23 @@ function roleplay(body, spec, ctx) {
     const b = e.currentTarget;
     b.disabled = true;
     b.innerHTML = `<span class="spark spin">${ICONS.spark}</span><span>Getting your partner ready…</span>`;
+    // (live from the click: Tandem's panel doesn't put its canvas behind another tab while it starts, nor until it ends)
+    talkStarted(body);
+    const again = () => { talkEnded(body); b.disabled = false; b.innerHTML = `${ICONS.mic}<span>Start the conversation</span>`; };
     let sess;
     try {
       sess = await de("voice/start", { mode: "roleplay", title: spec.title || "Role-play", setting: spec.setting, role: spec.role + (FORMAT[spec.format] || ""),
         goals, opener: spec.opener, useful, level: spec.level, plan: false, src: ctx.src }); // the card's goals are set: no planner before it
-    } catch (err) { toast(err.message); b.disabled = false; b.innerHTML = `${ICONS.mic}<span>Start the conversation</span>`; return; }
+    } catch (err) { toast(err.message); again(); return; }
     if (!sess.session) { // (another start, in another window, overtook this one)
       toast("A conversation was started in another window. Try again here when it's over.");
-      b.disabled = false; b.innerHTML = `${ICONS.mic}<span>Start the conversation</span>`; return;
+      again(); return;
     }
     sid = sess.session;
-    if (dead) return de("voice/drop", { session: sid }).catch(() => {}); // the card left while it started
+    if (dead) { talkEnded(body); return de("voice/drop", { session: sid }).catch(() => {}); } // the card left while it started
+    // (its canvas went behind another tab all the same, as the teacher's reset or a closed panel can make it: a
+    // conversation doesn't start where nobody hears it)
+    if (isAsleep(body)) { de("voice/drop", { session: sid }).catch(() => {}); sid = null; again(); return; }
     off = onServer(onEvent);
     window.addEventListener("pagehide", onHide);
     foot.innerHTML = `<div class="sp-rp-talk"><div class="sp-rec"></div>

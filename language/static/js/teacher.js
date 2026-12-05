@@ -4,9 +4,9 @@
 // Playground canvas's rail, with a day filter). #/de/tandem/plan opens the overview in the panel beside the chat: quiet
 // and read-only, from GET ag/state: the teacher's plan for today, where the course stands (the current unit's sections
 // as open, ready or done), what's waiting on the timeline.
-import { $, esc, ICONS, pageContext, go, store, setupFade } from "/js/core.js";
+import { $, esc, ICONS, pageContext, store, setupFade } from "/js/core.js";
 import { de, studyKind, onServer, profileId, fmtDate, ownKey } from "./common.js";
-import { enterTeacherMode, takeEntered, isTeacherMode, setCardNav, showScreen, showPane, leftNote, getCardDay, setCardDay } from "/js/teacher-mode.js";
+import { enterTeacherMode, takeEntered, isTeacherMode, setCardNav, showScreen, showPane, openInPanel, getCardDay, setCardDay } from "/js/teacher-mode.js";
 import { railHtml, wireRail } from "./playground.js";
 
 const SECTION = { words: "Words", grammar: "Grammar", read: "Reading", speak: "Speaking", write: "Writing", check: "The Check" };
@@ -33,14 +33,13 @@ function paintRail() {
   if (rail.wired) return;
   rail.wired = true;
   wireRail(nav, $("#tm-tip"), $("#assistant"), { cards: () => rail.cards, side: "left", keys: true,
-    onPick: (n) => { go(`#/de/tandem/cards/${railDay()}/${n}`); showPane(true); } });
+    onPick: (n) => { if (openInPanel(`#/de/tandem/cards/${railDay()}/${n}`)) showPane(true); } }); // (in the cards' tab)
 }
 /** From the chat (nothing open): Alt+↑ opens the day's last card, Alt+↓ its first. */
 // (in a narrow window the card takes the whole area at once: the keys were asked to show it)
 const railNav = { step: (d) => {
   if (!rail.cards.length) return;
-  go(`#/de/tandem/cards/${railDay()}/${(d < 0 ? rail.cards[rail.cards.length - 1] : rail.cards[0]).n}`);
-  showPane(true);
+  if (openInPanel(`#/de/tandem/cards/${railDay()}/${(d < 0 ? rail.cards[rail.cards.length - 1] : rail.cards[0]).n}`)) showPane(true);
 } };
 
 export async function render(view, sub) {
@@ -96,7 +95,7 @@ export async function render(view, sub) {
     context: { page: "Eszett Tandem: the overview in the panel beside the chat (the plan for today, where the course stands, what's waiting), opened by the learner" },
   } : {
     label: "Nothing open",
-    context: { page: "Eszett Tandem: the chat alone, nothing is open beside it", closed: leftNote() },
+    context: { page: "Eszett Tandem: the chat alone, nothing is open beside it" }, // (the tabs kept, and what was closed: assistant.js, tandemContext)
   }));
   return {
     unmount() {

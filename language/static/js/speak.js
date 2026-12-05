@@ -343,7 +343,10 @@ async function begin(view, s, vs, req, here, resumed) {
     </div>
   </div>`;
   current = session(view, sess, { canHear, holdMode, silenceMs: SILENCE[meta.level] || 1200, auto: s.settings.auto_cards, goalsShown });
-  return { unmount() { current?.stop(); current = null; } };
+  // (Tandem's panel asks before it puts this page behind another tab: a conversation ends when its page goes, as when
+  // the learner leaves it for another page, so the panel stays on it and says so)
+  return { unmount() { current?.stop(); current = null; },
+    leaving: () => (current?.live ? "A speaking session ends when you leave it. End it first, or close its tab to stop it." : "") };
 }
 
 function session(view, sess, opt) {
@@ -918,7 +921,7 @@ function session(view, sess, opt) {
     context: { page: "Deutsch hub: a live voice conversation with the speaking partner (a separate Claude)", session: meta.title,
       transcript: $$(".turn", view).map((t) => (t.classList.contains("you") ? "Learner: " : "Partner: ") + ($(".say", t)?.textContent || $(".bubble", t)?.textContent || "")).join("\n").slice(-3000) },
     suggestions: meta.mode === "exam" ? [] : ["How do I say what I want to say here?", "What did my partner just mean?", "Give me a phrase to disagree politely."] }));
-  return { stop };
+  return { stop, get live() { return !stopped; } };
 }
 
 // The goal tags (<goals>, <focus>, <pivot>) are the server's (voice.py): they go first, so they are never shown or spoken,

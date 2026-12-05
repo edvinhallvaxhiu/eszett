@@ -325,48 +325,148 @@ let navSeq = 0, shownSeq = 0; // the latest navigation, and the latest one whose
 export function route(pattern, load) { routes.push({ pattern, load }); }
 export function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
 
-export async function render() {
+/* ---------- pages side by side: Tandem's tabs ----------
+   Elsewhere the router shows one page at a time in #view. While a holder is set (static/js/teacher-mode.js, in Tandem)
+   each route gets a box of its own inside #view, one box per tab of the panel: the page in front before goes behind,
+   asleep when it can be (its park()), so what was typed, picked and scrolled is still there when its tab comes forward;
+   a page that can't sleep is unmounted, and drawn again when it comes back.
+   The holder: place(hash) -> {box, sleeping} (the route's box, and the page asleep in it, handed over), stow(box, page,
+   provider) (the page in front goes behind: the holder puts it to sleep or drops it; page null: it had none, or it was
+   still loading), fresh(box) (a page is about to be drawn there), drawn(box, woke) (it was), spoilt(box) (a page drawn
+   there too late, after the learner had gone on, was dropped: what it left goes). A page that can sleep has park()
+   (false: not now), and may have unpark(), reroute(hash) (it takes another address of its own without being drawn
+   again: true) and leaving() (why leaving it now would end something live, e.g. a speaking session). */
+let holder = null, shownIn = null; // shownIn: the box the page in front was drawn into (#view, or one of the holder's)
+export function setHolder(h) { holder = h; }
+/** The page in front: why leaving it now would end something it runs ("" when nothing would). */
+export function leavingNote() { try { return (current?.leaving?.() || "").trim(); } catch (e) { console.warn(e); return ""; } }
+/** Whether el belongs to the page in front, or to the one being drawn for it: not a page asleep in another of Tandem's
+    boxes, nor one that finished loading after the learner had gone on. A page that changes the address by itself
+    (replaceState) asks first. */
+export const inFront = (el) => !!shownIn?.contains(el);
+/** Whether a page is still being drawn (the latest navigation hasn't finished loading). */
+export const routing = () => shownSeq !== navSeq;
+const keepers = [];
+/** What the app keeps about the page in front, for the modules that keep such things (clock.js: the study kind;
+    common.js: the exercise the assistant sees, the German voice, the time a page slept; teacher-mode.js: the card keys).
+    k: {save() -> what it keeps now, put(v, waking): put that back (waking: for a page that wakes, at its address now), park(box): a page asleep in box lets go of what it mustn't
+    run or show behind another, wake(box): it comes forward}. The router saves as a page goes to sleep and puts back as
+    it wakes; it saves again for each page that comes to the front, and puts that back after a page drawn too late (the
+    learner had gone on) wrote over it. */
+export function onPark(k) { keepers.push(k); }
+const each = (fn) => keepers.map((k, i) => { try { return fn(k, i); } catch (e) { console.warn(e); return undefined; } });
+const saveKept = () => each((k) => k.save?.());
+const putKept = (state, waking = false) => state && each((k, i) => k.put?.(state[i], waking));
+let front = null; // the page in front's context provider and what the keepers kept, as it last came to the front
+function keepFront() { front = { provider: contextProvider, state: saveKept() }; }
+/** The page in `box` goes behind another: asleep, as it is, when it can be. -> {page, provider, state} or null (it
+    can't sleep: the caller unmounts it). Its media stop, and its ids are put aside while it sleeps, since pages look their
+    elements up by id in the whole document and must find the one in front. */
+export function sleepPage(box, page, provider) {
+  if (typeof page?.park !== "function") return null;
+  // (something live, a conversation, ends as its page goes, as it always has: it isn't left running where nobody hears it)
+  try { if ((page.leaving?.() || "").trim()) return null; } catch (e) { console.warn(e); return null; }
+  try { if (page.park() === false) return null; } catch (e) { console.warn(e); return null; }
+  const state = saveKept();
+  each((k) => k.park?.(box));
+  box.querySelectorAll("audio, video").forEach((m) => { try { m.pause(); } catch {} });
+  box.querySelectorAll("[id]").forEach((n) => { n.dataset.sleepId = n.id; n.removeAttribute("id"); });
+  return { page, provider, state };
+}
+/** It comes forward as it was: its ids back (before anything of it runs, which looks them up), what was kept, then its
+    own unpark(). */
+function wakePage(box, rec) {
+  box.querySelectorAll("[data-sleep-id]").forEach((n) => { if (!document.getElementById(n.dataset.sleepId)) n.id = n.dataset.sleepId; delete n.dataset.sleepId; });
+  putKept(rec.state, true);
+  each((k) => k.wake?.(box));
+  try { rec.page.unpark?.(); } catch (e) { console.warn(e); }
+}
+export function dropPage(page) { try { page?.unmount?.(); } catch (e) { console.warn(e); } }
+const watched = new WeakSet();
+
+/** Draw the route of the address. again: the page in front is drawn afresh (a page drawn too late painted over it). */
+export async function render(again) {
+  again = again === true; // (hashchange calls it with its event)
   const seq = ++navSeq;
   const hash = location.hash.replace(/^#/, "") || "/";
   // Eszett's pages live under #/de: any other address goes to Today.
   const german = /^\/de(\/|$|\?)/.test(hash);
   if (!german) return location.replace("#/de");
   const view = $("#view");
-  for (const r of routes) {
-    const m = hash.match(r.pattern);
-    if (!m) continue;
-    try { current?.unmount?.(); } catch (e) { console.warn(e); }
+  let m = null;
+  const found = routes.find((x) => (m = hash.match(x.pattern)));
+  const spot = holder?.place(location.hash) || null; // (Tandem: the route's tab's box)
+  if (!found && !spot) { shownSeq = seq; notFound(view); return; }
+  const r = found || { load: notFound }; // (in Tandem's panel, "Not found" is that tab's page)
+  {
+    const box = spot?.box || view;
+    // A page that takes another address of its own where it is (Tandem's canvas: another card) isn't drawn again.
+    if (spot && current && box === shownIn && !again) {
+      let took = false;
+      try { took = !!current.reroute?.(location.hash); } catch (e) { console.warn(e); }
+      if (took) { shownSeq = seq; markNav(hash); pageContext.changed(); keepFront(); return; }
+    }
+    const leaving = current;
     current = null;
+    // (it goes behind; or, a page that returned nothing or was still loading, what it drew goes: its tab draws it again)
+    if (spot && shownIn && box !== shownIn) holder.stow(shownIn, again ? (dropPage(leaving), null) : leaving, contextProvider);
+    else dropPage(leaving);
     pageContext.set(null);
+    // A page asleep in the route's box comes forward as it was, when it takes this address. It wakes first (its ids
+    // back, its own state), since taking another address (reroute) looks up its elements.
+    const sleeping = spot?.sleeping;
+    if (sleeping) {
+      const want = location.hash;
+      shownIn = box;
+      wakePage(box, sleeping);
+      let takes = sleeping.href === want;
+      if (!takes) try { takes = !!sleeping.page.reroute?.(want); } catch (e) { console.warn(e); }
+      if (takes) {
+        current = sleeping.page;
+        pageContext.set(sleeping.provider);
+        shownSeq = seq;
+        markNav(hash);
+        keepFront();
+        holder.drawn(box, true);
+        return;
+      }
+      dropPage(sleeping.page);
+      box.replaceChildren();
+    }
+    if (spot) holder.fresh(box);
+    shownIn = box;
     // The page on screen stays until the next one has painted, so a tab of the same hub swaps in place with no blank
     // between; only a slow load shows the spinner.
-    const was = view.firstElementChild;
-    setTimeout(() => { if (seq === navSeq && shownSeq !== seq && view.firstElementChild === was) view.innerHTML = `<div class="page-loading"><span class="spark spin">${ICONS.spark}</span></div>`; }, 400);
+    const was = box.firstElementChild;
+    setTimeout(() => { if (seq === navSeq && shownSeq !== seq && box.firstElementChild === was) box.innerHTML = `<div class="page-loading"><span class="spark spin">${ICONS.spark}</span></div>`; }, 400);
     markNav(hash);
     try {
-      const page = await r.load(view, ...m.slice(1).map((x) => (x === undefined ? x : decodeURIComponent(x))));
-      if (seq !== navSeq) return superseded(page);
+      const page = await r.load(box, ...(m || []).slice(1).map((x) => (x === undefined ? x : decodeURIComponent(x))));
+      if (seq !== navSeq) return superseded(page, box);
       current = page || null;
     } catch (e) {
-      if (seq !== navSeq) return;
+      if (seq !== navSeq) return box === view ? undefined : superseded(null, box); // (in a box of Tandem's: what it left goes)
       console.error(e);
-      view.innerHTML = `<div class="page"><div class="empty-state">${icon("alert")}<h2>Couldn't load this page</h2><p>${esc(e.message)}</p></div></div>`;
+      box.innerHTML = `<div class="page"><div class="empty-state">${icon("alert")}<h2>Couldn't load this page</h2><p>${esc(e.message)}</p></div></div>`;
     }
     shownSeq = seq;
-    hoistCrumb(view);
-    setupFade(view);
-    return;
+    keepFront();
+    hoistCrumb(box);
+    setupFade(box);
+    if (spot) {
+      if (!watched.has(box)) { watched.add(box); new MutationObserver(() => hoistCrumb(box)).observe(box, { childList: true }); }
+      holder.drawn(box, false);
+    }
   }
-  shownSeq = seq;
-  view.innerHTML = `<div class="page"><div class="empty-state"><h2>Not found</h2><p><a href="#/">Back to Today</a></p></div></div>`;
 }
+function notFound(view) { view.innerHTML = `<div class="page"><div class="empty-state"><h2>Not found</h2><p><a href="#/">Back to Today</a></p></div></div>`; }
 
 /** A page's breadcrumb ("← Playground") stays put while the page scrolls: it moves out of the scrolling page into a bar
     of its own above it, on the title-bar row, lined up with the page's content. Pages that paint themselves again
-    later get the same (an observer on #view). */
+    later get the same (an observer on #view, and on each of Tandem's boxes, which have their own). */
 function hoistCrumb(view) {
   // (One already in its bar stays; one outside a .page-inner, like a library document's, has no column to line up with.)
-  const crumb = view.querySelector(":scope > :not(.crumb-bar) .page-inner .back.top");
+  const crumb = view.querySelector(":scope > :not(.crumb-bar, .tm-box) .page-inner .back.top");
   const page = crumb && [...view.children].find((c) => c.contains(crumb));
   if (!page) return;
   const inner = crumb.closest(".page-inner");
@@ -394,12 +494,22 @@ function markNav(hash) {
 }
 
 /** A page that finished loading after the learner had already gone on to another: it must not stay mounted, nor
-    keep the assistant's context. Pages fill #view once their data arrives, so if the
-    later page was already on screen this one has painted over it: render the later one again. */
-function superseded(page) {
-  try { page?.unmount?.(); } catch (e) { console.warn(e); }
+    keep the assistant's context. In #view it has painted over the later page, if that one was already on screen: the
+    later one is drawn again. In one of Tandem's boxes behind the page in front, what it drew goes, and the page in front
+    stays as it is: its context and what the app keeps about it (the study kind, the card keys) are put back, since the
+    late page set its own as it loaded. */
+function superseded(page, box) {
+  dropPage(page);
+  const behind = box !== shownIn && box !== $("#view");
+  if (behind) holder?.spoilt(box);
+  const settled = shownSeq === navSeq; // (else the later page is still loading: it sets its own as it lands)
+  if (behind && settled && shownIn?.isConnected) {
+    pageContext.set(front?.provider || null);
+    putKept(front?.state);
+    return;
+  }
   pageContext.set(null);
-  if (shownSeq === navSeq) render();
+  if (settled) render(true);
 }
 
 /** Scroll areas fade their content under the top edge once scrolled. */

@@ -30,7 +30,8 @@ const ordered = (d) => d.themes.flatMap((t) => d.points.filter((p) => p.theme ==
 
 export async function render(view, uid, gid, tab) {
   studyKind("study");
-  return gid ? point(view, uid, gid, tab) : list(view);
+  // (nothing here runs by itself: behind another of Tandem's tabs the page sleeps as it is, its place and answers kept)
+  return { park() {}, ...(gid ? await point(view, uid, gid, tab) : await list(view)) };
 }
 
 async function list(view) {
@@ -122,7 +123,7 @@ async function point(view, uid, gid, tab) {
     view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner narrow">${crumb}
       <div class="empty-state">${icon("search")}<h2>This grammar point isn't in the course.</h2><a class="btn" href="#/de/grammar">Back to Grammar</a></div></div></div>`;
     pageContext.set(() => ({ label: "Deutsch · Grammar", thread: deThread(), context: { page: "Deutsch hub: grammar reference" } }));
-    return;
+    return {};
   }
   const theme = idx.themes.find((t) => t.key === p.theme);
   const seq = ordered(idx), i = seq.indexOf(p), prev = seq[i - 1], next = seq[i + 1];
@@ -168,4 +169,12 @@ async function point(view, uid, gid, tab) {
       progress: `${p.done}/${p.total}, ${p.right} right`, slips: p.slip_topics.join(", ") || "none", explain: d.explain.slice(0, 1500) },
     suggestions: ["Give me 5 quick sentences to test this.", "What's the most common mistake here?", "Compare this with English."] }));
   openTab(tab === "practice" ? "exercises" : "explain");
+  // (Tandem: the rule asked for again, or its practice, in the tab it's open in: the other half, as it was left)
+  return { reroute: (hash) => {
+    const m = /^#\/de\/grammar\/([a-z0-9-]+)\/([a-z0-9-]+)(\/practice)?$/.exec(hash);
+    if (!m || m[1] !== uid || m[2] !== gid) return false;
+    const t = m[3] ? "exercises" : "explain";
+    if (t !== on) openTab(t);
+    return true;
+  } };
 }

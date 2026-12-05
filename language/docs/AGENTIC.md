@@ -37,8 +37,9 @@ Tandem is a layout, a thread and a server profile. It adds no second chat UI and
 assistant panel becomes the page, and `#view` (the router's page area) becomes what is open beside it.
 
 ```
-[sidebar] [ chat: thread ag:<pid>, centred column ]                  nothing open (#/de/tandem)
-[sidebar] [ chat (narrower) ] | [ #view: the open route, frameless ]   something open (tm-open)
+[sidebar] [ chat: thread ag:<pid>, centred column ]                             nothing open (#/de/tandem)
+[sidebar] [ chat (narrower) ] | [ tabs: [Grammar · sein] [Your cards] [x]  ]      something open (tm-open)
+                              | [ #view: the tab in front's page, frameless ]
 ```
 
 - **Mode.** A per-window flag (`sessionStorage` `teacherMode`) and the class `teacher-mode` on `#app`
@@ -50,24 +51,110 @@ assistant panel becomes the page, and `#view` (the router's page area) becomes w
 - **Something open** (`tm-open`: any other route while in Tandem): the chat keeps the left, about 42% of the area by
   default and at least 380px (dragging the resizer sets its own width, `teacherWidth`; a double click resets it). The
   open page is the frameless right part of the main area, at least 420px, on the page's own background, with a slim
-  header: the page's label and a close back to `#/de/tandem`.
+  header: a tab for each thing open in the panel (below) and the panel's close, back to `#/de/tandem`.
+- **The panel's close** (and Esc) closes the panel, not a tab: the chat is alone again and the tabs are kept, so
+  "Show exercise" (shown whenever the panel is closed with tabs in it), a pill or a receipt in the chat opens it again
+  on the tab that was in front. A page that runs something live isn't put away (below).
 - **Narrow windows** (900px and under): one column, the chat or the open page, with a "Show exercise" / "Back to chat"
-  switch. "Show exercise" is marked when the teacher opened something new.
+  switch; the panel's header there is "Back to chat", the tabs beside it, and the close. "Show exercise" is marked
+  when the teacher opened something new.
 - **The top bar**: the model's name (the chat's menu, which in Tandem has only the model), Plan (the overview), and a
   calendar button for the day whose cards show.
-- **Keys**: Alt+↑ / Alt+↓ move between the day's cards (from the chat they open the last or the first); Esc closes
-  the open page when nothing inside it needs the key.
+- **Keys**: Alt+↑ / Alt+↓ move between the day's cards when the cards' tab is in front; from another tab, or from the
+  chat, they bring that tab forward (with no cards' tab yet, from the chat they open the day's last or first card); Esc
+  closes the panel when nothing inside it needs the key. Within the tabs: ←/→, Home and End move the focus between them,
+  Enter or Space brings the focused one forward (moving through the tabs doesn't load each page on the way, nor fill the
+  history), Delete closes one; the close buttons are the pointer's, hidden from a screen reader. There is no Ctrl+Tab-like
+  cycling (it would clash with the browser's and the Mac app's own shortcuts).
 - **House style**: no divider lines, fade-on-scroll, the chat never scrolls by itself while the learner reads back,
   the accent tokens only.
 
 | Route | What it shows |
 |---|---|
 | `#/de/tandem` | The chat alone (`language/static/js/teacher.js`), and the day's cards as a rail on the chat's right edge |
-| `#/de/tandem/plan` | The overview in the panel: today's tasks (the open ones, then those done today crossed out with a check; deferred and dropped ones not shown), the current unit's sections (open, ready, or done: a check and its name crossed out), what's coming up (due reminders, the waiting count, reviews due), a link to the Tandem tab of Memories. Read-only, from `GET ag/state`; drawn again on the teacher's changes at the same scroll place (its top fade wired again), where what it just closed crosses itself off with a short fade and the tasks slide to their places |
+| `#/de/tandem/plan` | The overview in a tab of the panel (the top bar's Plan opens it, or closes its tab when it is in front): today's tasks (the open ones, then those done today crossed out with a check; deferred and dropped ones not shown), the current unit's sections (open, ready, or done: a check and its name crossed out), what's coming up (due reminders, the waiting count, reviews due), a link to the Tandem tab of Memories. Read-only, from `GET ag/state`; drawn again on the teacher's changes at the same scroll place (its top fade wired again), where what it just closed crosses itself off with a short fade and the tasks slide to their places |
 | `#/de/tandem/cards[/<YYYY-MM-DD>[/<n>]]` | One day's cards in the panel (`playground.js` `renderTandem`), today's by default, card n on stage |
 | `#/de/teacher[/plan]` | Redirects to `#/de/tandem[/plan]` |
 | `#/de/playground/ag-YYYYMMDD` | Redirects to that day's cards |
 | any other route | Opens in the panel beside the chat |
+
+### The panel's tabs
+
+`static/js/teacher-mode.js` keeps the tabs; `static/js/core.js` (the router) draws each tab's page in a box of its own.
+
+- **A tab** is one thing open: a course page (a unit's step, a grammar rule and its practice, a cheat sheet, Review,
+  Vocabulary, Speak, Write, Listen & read, a mixed review, a level test…), the teacher's cards (one tab for the canvas:
+  any day, any card) or the Plan. Its label is the page's own (`pageContext` label without "Deutsch · "; the server's
+  label until the page has drawn), cut short with the whole of it as its tooltip, after its kind's icon (the sidebar's,
+  where the page has one), with a close. At most four: a fifth pushes out the one used least recently, never the one in
+  front. In order of opening.
+- **The same thing** is decided by one function, `tabKey(hash)`: the cards (`#/de/tandem/cards…`, and a day's
+  `#/de/playground/ag-…`) are `cards`; a unit is `unit:<id>` across its steps; a grammar rule `grammar:<unit>/<id>` with
+  its practice; a cheat sheet `sheet:<id>` with its blocks' practice; a word bank level `words:<L>` across its packs;
+  Review (and its card list), the Dictionary, Memories, Saved one each; the Speak lobby `speak`, and each speaking
+  session its own (`speak:<id>`, or `speak?<what it was started with>`); a level test `level:<L>` and each of its exams
+  `level:<L>/exam/<id>`; anything else by its first two parts (`write:<id>`, `input:<id>`, `mix:<id>`, `tests:<id>`…).
+  The cheat sheets' bare address (`sheet:`, the learner's level's sheet) becomes that sheet's key once the page says
+  which it is (`samePlace`), so asking for it by its own address finds the tab. `#/de/tandem` itself is no tab: the chat
+  alone.
+- **Opening.** What comes from outside the panel opens in its own tab, or brings forward the tab that holds it, at the
+  new address: the teacher's tools (`de.agentic {do: "open"}`), a pill, a receipt or a link in the chat, the Plan, the
+  card rail and the calendar. A link inside a page stays in its tab when it is the same thing (another step of the unit),
+  else replaces that tab's content (the learner went on), unless what it leads to already has a tab, which comes
+  forward. Two exceptions open a tab of its own instead: a link on the cards canvas (a conversation's review: the canvas
+  keeps what the learner is doing on the other cards), and Back or Forward (the history's, told by the Navigation API's
+  `traverse`; where the browser can't tell, they count as links). So with a rule open, a card the teacher gives comes
+  forward in the cards' tab and the rule is one click away.
+- **Closing.** Closing the tab in front brings the one used most recently forward; closing the last one closes the
+  panel. The panel's own close keeps the tabs. A tab closed while its page is still loading, or whose page keeps nothing
+  (Today, the Course, a mixed review), takes its box with it as the router moves on.
+- **Kept.** The tabs, their addresses, labels and scroll places, and the one in front are kept per window and learner
+  (`sessionStorage` `ag.tabs`, with the profile's id: another learner's are dropped), so a reload finds them; they go
+  when Tandem is reset. Leaving Tandem keeps the list (its pages go), for the next visit.
+
+**What a page keeps.** The router shows one page at a time elsewhere; in Tandem it asks the holder (`core.js`
+`setHolder`) for the route's box. The page in front, when it goes behind, sleeps when it can (`park()` on its page
+object) and is unmounted otherwise; a sleeping page comes forward as it was when it takes the address (the same one, or
+its `reroute(hash)`: the canvas takes another card of the same day, a rule its other half), else it is dropped and drawn
+again. A sleeping page wakes before it is asked to take another address (its ids back first: the rule's sub-tabs are
+looked up by id). Only one sleeping page per kind of tab (a module keeps its page's state in its own variables). While
+a page sleeps its box is hidden and inert, its media are paused, its ids are put aside (pages look their elements up by
+id in the whole document) and what the app keeps about the page in front (`core.js onPark`: the study kind, clock.js;
+the card keys, teacher-mode.js) is set aside for it; the exercise the assistant reads and the German voice
+(common.js) go with it, so the teacher always reads the front tab's. Scroll places are saved as a tab goes behind (and
+as the window unloads) and put back when it comes forward at the address it was scrolled at (a page drawn again gets
+as close as its elements allow; one that wakes at another address, another card or the rule's other half, starts at
+the top).
+
+**A page that loads too late.** When the learner (or the teacher) has gone on while a page was loading, the page is
+dropped as it lands, and what it drew in its box goes (with the page asleep there, if it painted over one). The page in
+front stays as it is: the router keeps the context provider and what `onPark`'s keepers kept for each page that comes
+to the front, and puts them back, since the late page set its own as it loaded; a tab's label is taken from the
+context the router put in place, never while a page is loading. Pages that change the address, the study kind or the
+card keys by themselves do it only while they are the page in front (`core.js inFront`).
+
+| Page | Behind another tab |
+|---|---|
+| The cards canvas (`playground.js`) | Sleeps: what was typed and picked stays. The teacher's next card is drawn meanwhile, but the address, the study kind and Alt+↑/↓ stay the tab in front's; a take being recorded ends (and is transcribed), the microphone is let go, a card's countdown stands still, a card drawn meanwhile starts with its countdown held (`cards/kit.js` `pauseCards`) |
+| A grammar rule (`grammar.js`) | Sleeps, with its Explanation or Exercises half, its place and its answers |
+| A cheat sheet (`sheets.js`) | Sleeps (not fitted for print while behind) |
+| A unit (`unit.js`) | Sleeps on its words and grammar steps (a batch of words under way, the answers given); the other steps hold the microphone, a text read aloud or a check, and are drawn again |
+| Everything else (Review, Vocabulary, Speak, Write, Listen & read, mixed review, tests, the Plan…) | Unmounted as on leaving it, and drawn again at its address, scrolled back; Write's draft is kept by Write itself |
+
+**Something live isn't left.** A page whose `leaving()` says leaving it would end something it runs (a Speak session; a
+role-play card's conversation on the canvas, from the moment its Start is pressed) isn't put behind another tab, nor
+the panel closed: the learner is told, gently, that a speaking session ends when you leave it, and to end it first or
+close its tab (closing its tab ends it, as leaving the page always has). What the teacher opens meanwhile waits in its
+tab, marked new. Browser back still leaves it, as before: a page with something live never sleeps (`core.js
+sleepPage`), it is unmounted, which ends the conversation.
+
+**The study clock and the reports** go on as before: a sleeping page counts nothing (only the page in front sets the
+study kind; its media and microphone have stopped), and switching tabs isn't leaving. A page's own count of active
+time (a card's since it was first touched, a batch of words, a set of exercises: `common.js pageSecs`) leaves out the
+time it slept behind another tab. Each tab remembers whether the
+teacher opened it (`teacher`) and what it opened there not yet reported on (`opened`): closing such a tab, or replacing
+its content by a link inside it, or its being pushed out by a fifth the learner opened, with nothing handed in, is
+"closed" (§11), noted once the reports have settled.
 
 There is no start button. Entering Tandem calls `POST ag/enter`, which sets `used` and starts today's plan when it is
 missing. The empty chat is the small spark and "Say hi to begin.", with no suggestion buttons. The conversation starts
@@ -80,9 +167,11 @@ with whatever the learner writes. The day's first message waits for today's plan
 - **Profile.** `ag:` threads get their own assistant profile, the Coach (`language/app/agentic.py`), routed by
   `profiles.py` `for_thread`. `Agentic` is created once per `DeutschAPI` as `de.agentic`; deleting a profile drops its
   `ag:` thread too.
-- **System prompt** (`AG_PROMPT`): the role, the loop (decide from course, tasks and timeline; open the course's page;
-  end the turn and wait for the "[App]" report; react, probe if unsure; `mark_done` when ready), one thing open at a
-  time, no answers while something is open, exercises are cards never chat, the gate, the tools and the rules they
+- **System prompt** (`AG_PROMPT`): the role, the panel and its tabs (what it opens comes forward beside what was there:
+  "the rule is still open in the other tab"), the loop (decide from course, tasks and timeline; open the course's page;
+  end the turn and wait for the "[App]" report; react, probe if unsure; `mark_done` when ready), one exercise at a time
+  (a reference page, a rule or a cheat sheet, may stay open in another tab; what is already in a tab isn't opened again
+  just to show it), no answers while something is open, exercises are cards never chat, the gate, the tools and the rules they
   can't check, the plan, time, after time away, the first message (offer a unit's Test out or the level test to someone
   who knows some German), short replies, exam mode. It reuses the Playground's scope rule ("Stay inside what they've
   been taught"), the tutor's notes on the measures, the card catalog and the Learner Mind's part (with `remember` in
@@ -112,7 +201,7 @@ card or a page is a pill in its place in the reply; every other call shows a qui
 
 | Tool | What it does |
 |---|---|
-| `open_page {href}` | Opens one of the course's pages beside the chat: Today, a unit or one of its steps (also `testout`), a grammar rule or its practice, a cheat sheet, Review, Vocabulary, Speak, Write, Listen & read, a mixed review, a level test. Unit, step, grammar and sheet ids are checked; anything else is refused. "Opened: Hallo! · Grammar" |
+| `open_page {href}` | Opens one of the course's pages beside the chat, in a tab of its own (a page already in a tab comes forward there, at that address): Today, a unit or one of its steps (also `testout`), a grammar rule or its practice, a cheat sheet, Review, Vocabulary, Speak, Write, Listen & read, a mixed review, a level test. Unit, step, grammar and sheet ids are checked; anything else is refused. "Opened: Hallo! · Grammar" |
 | `open_card {ref}` | Opens an earlier card of its own (`ag-YYYYMMDD#n`) for the learner to look back at |
 | `give_card {card}` | Puts a card of its own on today's canvas and opens it. Refused while another card is open |
 | `replace_card {card}` | Changes the card that is open now (same number; what was typed in it is lost). Refused when none is open |
@@ -325,7 +414,8 @@ cancels it and puts the text back in the box.
 ## 10. What the teacher is told each turn
 
 `Coach.context_block` merges the server's sections with the page's: the page's `exam_mode` first (a running test
-never falls past the cap), then the server's sections, then the rest of the page's (one named like a server section is
+never falls past the cap), then the server's sections, then the page's lines about the panel (`PAGE_FIRST`: `panel`,
+then `closed`, each cut to its length), then the rest of the page's (one named like a server section is
 prefixed `page_`). It calls `tutor_base.context_block` with a cap of 14000 characters. Sections are hashed like the
 page's, so only what changed is sent, and all of it again after a compaction. The page's `reported_upto` is taken out
 first and is never a section (§11).
@@ -350,6 +440,8 @@ teacher's last turn, so the same text again is new news (one more review answer 
 | `scratchpad` | The teacher's own notes |
 | `reviews` | Review cards due |
 | `recent_chat` | Only when the thread has no session but `chat.jsonl` has turns (a lost session): the last 12 turns, clipped, with the replies' tool lines, so the conversation goes on |
+| `panel` (the page's) | The panel's tabs, from every Tandem message (teacher-mode.js `tandemContext`): `"Your cards · Today" (you opened it) in front; also open in a tab behind it: "Grammar · sein…" (you opened it)`, or `closed: the chat alone. Its tab is kept for when the learner opens it again: …`, or `nothing open: the chat alone`. The page's own sections after it are the front tab's |
+| `closed` (the page's) | What the teacher opened that the learner closed unfinished (§11), while it holds; once gone it isn't "no longer on screen" |
 
 A section that can't be put together is replaced by one `app_note` saying so; the conversation goes on.
 
@@ -447,12 +539,13 @@ was told, closed by default. A receipt is `{kind, title, what, result, score?, s
 receipt. Receipts stay, like the teacher's card pills. An "[App]" message without receipts (one from before them, a
 card that couldn't be shown) stays the quiet event line, expandable to the full text.
 
-**Closing what the teacher opened sends nothing.** The learner may close a page or a card whenever they like. The
-status goes with their next message: the open page's own context says what is open now, the `open_card` section says
-whether a card of the teacher's still waits, and when nothing is open the chat page's context carries one line, "The
-learner closed "…", which you opened, without finishing it", until something else is opened or reported. That line is
-written only once the reports have settled (a step finished just before leaving reports itself first). Moving between
-the teacher's cards, or a glance at the plan, isn't leaving.
+**Closing what the teacher opened sends nothing.** The learner may close a tab whenever they like. The status goes with
+their next message: `panel` says which tabs are open now and which is in front, the front tab's own context what is on
+it, the `open_card` section whether a card of the teacher's still waits, and `closed` carries one line, "The learner
+closed "…", which you opened, without finishing it", until something else is opened or reported. That line is written
+only once the reports have settled (a step finished just before leaving reports itself first), for a tab the teacher
+opened that is closed, or whose content a link inside it replaced, with no report since. Switching tabs, moving between
+the teacher's cards, or closing the panel (which keeps its tabs) isn't leaving.
 
 ## 12. Time
 
@@ -531,8 +624,8 @@ A conversation-only reset of a plan that can't be read is refused, and leaves ev
 
 **Every window forgets.** Only once the reset is done, server.py drops the conversation's assistant thread (stopping
 a reply in flight) and publishes `assistant.reset {thread}`. Every open window hears it and clears its copy of the
-chat, its "Earlier messages" and what it kept about Tandem (the report cursor, what the teacher opened, the screen, the
-closed line, the day of cards on show). A window that finds the server's log empty while it still shows a
+chat, its "Earlier messages" and what it kept about Tandem (the report cursor, the panel's tabs and what the teacher
+opened in them, the screen, the closed line, the day of cards on show); a window in Tandem with its panel open closes it. A window that finds the server's log empty while it still shows a
 conversation starts afresh too.
 
 **The epoch covers what missed the event.** Every reset writes a new random `epoch` into `plan.json`. The assistant
@@ -589,7 +682,8 @@ python3 language/tools/check_agentic.py
 It covers the store (locking, atomic writes, a file that can't be read or is misshapen never overwritten, two
 processes at once); every timeline rule and limit and every op with its refusals; the gate and the unit payload's
 `teacher`; the containers and the card index; the context sections through the Coach (hashing, `since_last_time` once,
-`recent_chat`, the cap); reports and their claim; only completions reported (the classification covers every kind the
+`recent_chat`, the cap); the panel's lines (`panel`, then `closed`, after the server's sections and before the page's
+own, each cut to its length; `closed` gone isn't "no longer on screen"); reports and their claim; only completions reported (the classification covers every kind the
 app logs; progress alone sends nothing and goes with the next message, summed up and never repeated; a completion is
 one report with one receipt, the progress on the way folded in; a section crossing its bar; a card's conversation
 reported once, by the card, whether the teacher's, a saved drill's or a Playground card's, and `voice/start` keeping

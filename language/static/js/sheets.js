@@ -1,7 +1,7 @@
 // Deutsch · Grammar · Cheat sheets: a level's grammar at a glance (content/sheets, deutsch.py sheet_payload), to look
 // things up while studying or to print on one A4 page (two for B2 and C1). Opens at the learner's own level. Next to the
 // levels, the topic sheets (content/sheets/topics: connectors, prepositions, an exam part's phrases), at their own id.
-import { $, $$, esc, icon, ICONS, pageContext, popupMenu } from "/js/core.js";
+import { $, $$, esc, icon, ICONS, pageContext, popupMenu, inFront } from "/js/core.js";
 import { de, studyKind, deThread, ownKey, plain, LEVEL_NAME } from "./common.js";
 import { draft } from "/js/assistant.js";
 import { tabs, wireTabs } from "./explainers.js";
@@ -89,7 +89,7 @@ export async function render(view, sid) {
   if (!sid) { // the learner's own level, and the address says which it is (Back goes where they came from)
     const { current } = await de("sheets");
     sid = current.toLowerCase();
-    history.replaceState(null, "", `#/de/grammar/sheets/${sid}`);
+    if (inFront(view)) history.replaceState(null, "", `#/de/grammar/sheets/${sid}`); // (not once another page is in front)
   }
   try { d = await de(`sheets/${sid}`); } catch { d = null; }
   const head = (sub) => `<div class="page-head"><div><h1>Grammar</h1><p class="sub">${sub}</p></div>${tabs("sheets")}</div>`;
@@ -131,7 +131,8 @@ export async function render(view, sid) {
   $("#sh-print", view).onclick = () => window.print();
   // ⌘P as well as the button: the sheet takes its print look for the print, and its screen look after.
   const sheet = $(".sh-sheet", view);
-  const before = () => fitPrint(sheet, d.pages || 1), after = () => unfit(sheet);
+  let asleep = false; // (behind another of Tandem's tabs: another page is the one printed)
+  const before = () => { if (!asleep) fitPrint(sheet, d.pages || 1); }, after = () => unfit(sheet);
   window.addEventListener("beforeprint", before);
   window.addEventListener("afterprint", after);
   const text = d.blocks.map(blockText).join("\n\n");
@@ -161,5 +162,6 @@ export async function render(view, sid) {
       topic_sheets: topics.map((t) => `${t.title} [${t.id}]`).join("; ") },
     suggestions: topic ? ["Which part of this sheet matters most for the exam?", "Quiz me on one block of this sheet."]
       : [`Which part of the ${L} sheet should I learn first?`, "Explain the word order block with new examples."] }));
-  return { unmount() { ro.disconnect(); window.removeEventListener("beforeprint", before); window.removeEventListener("afterprint", after); } };
+  return { unmount() { ro.disconnect(); window.removeEventListener("beforeprint", before); window.removeEventListener("afterprint", after); },
+    park() { asleep = true; }, unpark() { asleep = false; cut(); } }; // (Tandem: a sheet stays open in its tab, where it was read)
 }

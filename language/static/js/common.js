@@ -1,7 +1,7 @@
 // The Deutsch hub's shared pieces: its API, Claude jobs, checking typed German, the German voice, the exercise
 // renderer (grammar, checks, practice, comprehension questions) and the study-time clock.
-import { $, $$, api, apiHeaders, esc, ICONS, renderMarkdown, toast, store } from "/js/core.js";
-import { hold, mediaCheck, reading, wordsIn } from "./clock.js";
+import { $, $$, api, apiHeaders, esc, ICONS, renderMarkdown, toast, store, onPark } from "/js/core.js";
+import { hold, mediaCheck, reading, wordsIn, activeSecs } from "./clock.js";
 
 export async function de(path, body) {
   try {
@@ -521,8 +521,37 @@ export const CORE_EXERCISES = 10;
 /* The exercise the learner is on, for the assistant: what's asked, and once they've answered, their answer and the key. */
 let activeEx = null;
 export const setActiveExercise = (a) => { activeEx = a; };
+/* A page that goes to sleep behind another of Tandem's tabs (core.js onPark) takes its exercise with it, so the teacher
+   reads the front tab's (a box asleep is still in the document, and inert), and the German voice stops. The study clock
+   still runs for the tab in front: naps keeps how long each box slept on it, so a page's own count (pageSecs: a card's,
+   a batch's, a set's) leaves out the time spent in another tab. */
+const parkedEx = new WeakMap(); // a box asleep -> the exercise it had
+const naps = new WeakMap(); // a box -> {slept: seconds of the study clock it slept, since: when it went to sleep, or null}
+onPark({
+  park(box) {
+    stopSpeaking();
+    if (activeEx?.host && box.contains(activeEx.host)) { parkedEx.set(box, activeEx); activeEx = null; }
+    const z = naps.get(box) || { slept: 0, since: null };
+    z.since ??= activeSecs();
+    naps.set(box, z);
+  },
+  wake(box) {
+    if (parkedEx.has(box)) { activeEx = parkedEx.get(box); parkedEx.delete(box); }
+    const z = naps.get(box);
+    if (z?.since != null) { z.slept += activeSecs() - z.since; z.since = null; }
+  },
+});
+/** The study clock (activeSecs) as the page that el is in counts it: less the time it slept behind another tab. */
+export function pageSecs(el) {
+  const now = activeSecs();
+  for (let n = el; n; n = n.parentElement) {
+    const z = naps.get(n);
+    if (z) return now - z.slept - (z.since != null ? now - z.since : 0);
+  }
+  return now;
+}
 export function exerciseContext() {
-  if (!activeEx?.host?.isConnected) return null;
+  if (!activeEx?.host?.isConnected || activeEx.host.closest("[inert]")) return null;
   const { ex, topic, answer, ok } = activeEx;
   const asked = ex.prompt || (ex.words || []).join(" / ");
   const out = { exercise: `${TYPE_LABEL[ex.type] || ex.type}: ${asked}`.slice(0, 500), rule: topic || "" };

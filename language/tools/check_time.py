@@ -313,6 +313,7 @@ globalThis.setInterval = () => 0; globalThis.setTimeout = () => 0; globalThis.cl
 const posts = []; let fail = false;
 globalThis.fetch = (u, o) => { posts.push(JSON.parse(o.body)); return fail ? Promise.reject(new Error("down")) : Promise.resolve({ ok: true, status: 200 }); };
 const apiHeaders = { "X-Profile": "me" };
+const onPark = () => {}; // (core.js: Tandem's tabs, which this harness has none of)
 __CLOCK__
 const total = () => spans.reduce((a, s) => a + (s[1] - s[0]), 0);
 const run = (secs, each) => { for (let i = 0; i < secs; i++) { T += 1000; each?.(i); beat(); } };

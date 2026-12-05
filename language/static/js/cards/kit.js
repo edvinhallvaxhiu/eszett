@@ -71,6 +71,29 @@ async function openMic() {
 }
 export function closeMic() { mic?.cancelRecording(); mic?.close(); mic = null; }
 
+/* ---------- a canvas behind another of Tandem's tabs (playground.js park) ----------
+   Asleep, a canvas keeps its cards as they are, but nothing of it runs: a take being recorded ends (and is transcribed
+   as if Stop was pressed), the microphone is let go (the next take opens it again), and the countdowns stand still until
+   it comes forward, those of a card drawn while it sleeps (the teacher's next one) too. A conversation can't sleep:
+   talkingIn says one is live, or starting, and the canvas isn't left while it is. */
+const clocks = new Set(); // the countdowns running: {host, pause(), resume()}
+const asleep = new Set(); // the canvases asleep (their stage)
+const talks = new Set(); // the elements of the conversations under way (a role-play's body)
+const sleeping = (el) => [...asleep].some((root) => root.contains(el));
+export const talkingIn = (root) => [...talks].some((el) => root.contains(el));
+export function talkStarted(el) { talks.add(el); }
+export function talkEnded(el) { talks.delete(el); }
+/** Whether el is on a canvas asleep behind another tab (what it would start now waits, or doesn't start). */
+export const isAsleep = (el) => sleeping(el);
+export function pauseCards(root) {
+  asleep.add(root);
+  if (active?.host && root.contains(active.host)) active.stop();
+  // (once the take has come back from the microphone: closing it before would cut it off)
+  setTimeout(() => { if (mic && !active) { mic.close(); mic = null; } }, 50);
+  for (const c of clocks) if (root.contains(c.host)) c.pause();
+}
+export function resumeCards(root) { asleep.delete(root); for (const c of clocks) if (root.contains(c.host)) c.resume(); }
+
 /** Record the learner and transcribe it on the Mac (Whisper). onText({text, secs}) after each take; the learner can
     record again. opts: maxSecs, silenceMs (a pause this long ends the take; long for monologues), plain + context (one
     word or sentence: Whisper writes what it heard), label. Returns {stop(), destroy()}. */
@@ -92,7 +115,7 @@ export function recorder(host, { maxSecs = 120, silenceMs = 3500, plain = false,
   };
   // Whisper starts warming once for a card's recorders (a shadowing card has ten), not once each.
   if (Date.now() - warmed > 60000) { warmed = Date.now(); de("voice/warm", {}).catch(() => {}); }
-  const me = {};
+  const me = { host };
   btn.onclick = async () => {
     if (state === "recording") return mic?.stopRecording();
     if (state !== "idle" && state !== "idle-again") return; // opening the mic, or transcribing
@@ -148,17 +171,26 @@ export function figure(img, ctx, cls = "") {
 /* ---------- time ---------- */
 /** A countdown chip; onEnd() at zero. Returns {stop(), elapsed()}. */
 export function timer(host, secs, { onEnd, label = "" } = {}) {
-  const t0 = Date.now();
+  let t0 = Date.now(), held = 0; // (held: since when it stands still, behind another of Tandem's tabs)
+  const ran = () => (held || Date.now()) - t0;
   host.classList.add("pg-timer");
   const paint = () => {
-    const left = Math.max(0, secs - Math.floor((Date.now() - t0) / 1000));
+    const left = Math.max(0, secs - Math.floor(ran() / 1000));
     host.innerHTML = `${ICONS.clock}<span>${label ? esc(label) + " " : ""}${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}</span>`;
     host.classList.toggle("low", left <= 30);
-    if (!left) { clearInterval(iv); onEnd?.(); }
+    if (!left) { stop(); onEnd?.(); }
   };
-  const iv = setInterval(paint, 1000);
+  let iv = null;
+  const me = { host,
+    pause: () => { if (held) return; held = Date.now(); clearInterval(iv); },
+    resume: () => { if (!held) return; t0 += Date.now() - held; held = 0; iv = setInterval(paint, 1000); paint(); } };
+  function stop() { clearInterval(iv); clocks.delete(me); }
+  clocks.add(me);
+  // (a card drawn on a canvas asleep: its clock starts held, and runs once the canvas comes forward)
+  if (sleeping(host)) held = t0;
+  else iv = setInterval(paint, 1000);
   paint();
-  return { stop: () => clearInterval(iv), elapsed: () => Math.round((Date.now() - t0) / 1000) };
+  return { stop, elapsed: () => Math.round(ran() / 1000) };
 }
 /** An open card's exam clock (spec.timer) in host; at zero, onEnd() hands in what's there. A card without one (or a
     done card) gets a clock that does nothing. Returns {stop(), elapsed()}. */

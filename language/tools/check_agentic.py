@@ -969,6 +969,24 @@ def context_more(tmp, A, day):
     b, _, sent, gone, _ = coach.context_block({"page": "x"}, "P", "", h, "", session="s1")
     check("open_card" in sent and gone == [] and "No longer on screen" not in b, "a card submitted: open_card says none, never \"no longer on screen\"")
 
+    # Tandem's panel (teacher-mode.js tandemContext): its tabs, then what the learner closed, first among the page's
+    # sections and after the server's; each cut to its length; "closed" gone isn't "no longer on screen".
+    panel = '"Your cards · Today" (you opened it) in front; also open in a tab behind it: "Grammar · Der Artikel" (you opened it)'
+    closed = 'The learner closed "Hallo! · Words", which you opened, without finishing it.'
+    page = {"page": "Eszett Tandem: the canvas", "canvas": "1. exercises · den", "panel": panel, "closed": closed}
+    b, _, sent, _, h = coach.context_block(page, "Your cards · Today", "", {}, "", session="s1")
+    order = [b.find(x) for x in ("reviews:", "panel:", "closed:", "page:", "canvas:")]
+    check(all(i >= 0 for i in order) and order == sorted(order), f"the panel line, then closed, come after the server's sections and before the page's own ({order})")
+    check(panel in b and "panel" in sent and "closed" in sent, "…whole, and sent")
+    _, _, sent2, _, h2 = coach.context_block(page, "Your cards · Today", "", h, "", session="s1")
+    check("panel" not in sent2 and "closed" not in sent2, "…once: the same tabs again are unchanged")
+    b3, _, sent3, gone3, _ = coach.context_block({**{k: v for k, v in page.items() if k != "closed"}, "panel": "nothing open: the chat alone"},
+                                                 "Nothing open", "", h2, "", session="s1")
+    check("panel" in sent3 and "closed" not in gone3 and "No longer on screen: closed" not in b3, "…a change of tabs is sent; closed going isn't \"no longer on screen\"")
+    b4, _, _, _, _ = coach.context_block({"page": "x", "panel": "p" * 5000, "closed": "   "}, "P", "", {}, "", session="s1")
+    check("p" * A.PAGE_FIRST["panel"] in b4 and "p" * (A.PAGE_FIRST["panel"] + 1) not in b4 and "closed:" not in b4,
+          "…a panel line from the page is cut to its length, and an empty closed line is left out")
+
     # Across midnight: a chat that goes on isn't days away.
     de = api(tmp / "xc3")
     ag = de.agentic
@@ -1556,8 +1574,19 @@ def prompt_and_threads(tmp, A, day):
         check(must in p1, f"AG_PROMPT teaches {must}")
     check("```" not in p1 and "fenced block" not in p1, "the teacher's prompt has no block syntax left (its tools instead)")
     check("[From the app, not the" not in p1, "…nor the fix loop's \"[From the app, not the learner]\" messages (a tool's refusal is its result)")
-    check("Closing the panel sends you nothing" in p1 and "left something unfinished" not in p1,
+    check("Closing a tab or the panel sends you nothing" in p1 and "left something unfinished" not in p1,
           "the teacher's prompt: closing a page or a card isn't reported")
+    # Tandem's panel holds a few tabs: what it opens comes forward beside what was there.
+    check("The panel holds a few tabs (four at most)" in p1 and "the rule is still open in the other tab" in p1
+          and "comes forward in a tab of its own" in p1,
+          "the teacher's prompt: the panel's tabs, and a card opening beside the rule")
+    check("One exercise at a time" in p1 and "A reference page (a rule, a cheat sheet) may stay open in another tab" in p1
+          and "One thing open at a time" not in p1, "…one exercise at a time, a reference page may stay open beside it")
+    check("one click away for them: say so rather than opening it again" in p1, "…and it doesn't reopen what is already in a tab")
+    check("panel (the tabs open beside the chat, the one in front" in p1 and "which are the tab in front's" in p1,
+          "…and it is told what the panel and closed sections are")
+    tool = next(t for t in A.TOOLS if t["name"] == "open_page")
+    check("in a tab of its own (a page already in a tab comes forward" in tool["description"], "open_page says it opens a tab of its own")
     check("The learner sees only what they can open" in p1 and "read only by you" in p1 and "which the learner also sees" not in p1,
           "the teacher's prompt: only a card or a page shows in the chat, every other result is the teacher's to put in words")
     check("STEERING THE SESSION" not in p1 and "- wrap:" not in p1, "the catalog has no plan, choice or wrap cards")
