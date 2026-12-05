@@ -7,8 +7,9 @@
 // The mode belongs to the window (sessionStorage, so a reload keeps it): the sidebar's Teacher item turns it on (the
 // route #/de/tandem), any other sidebar item or the chat's close button turns it off.
 //
-// While it is on, this module also tells the teacher what the learner finished ("[App] …" from GET ag/report, a
-// moment after the server's de.activity events). Closing what the teacher opened sends nothing: it's noted for the next message.
+// While it is on, this module also tells the teacher what the learner completed ("[App] …" from GET ag/report, a moment
+// after a de.activity event whose signal says so: agentic.py ACTIVITY). Progress on the way (words saved midway, an
+// answer) and closing what the teacher opened send nothing: they go with the learner's next message.
 import { $, api, store, pageContext, go, isMac, ICONS } from "./core.js";
 import { tell, updateContextChip } from "./assistant.js";
 
@@ -288,7 +289,7 @@ const leaves = (from, to) => {
 function onRouteChange() {
   syncOpen();
   paintPlan();
-  // (a report waiting for Review's or Vocabulary's answers to stop goes now: the learner left the page, or moved on)
+  // (a report waiting for a step's lines to settle goes now: the learner left the page, or moved on)
   if (isTeacherMode() && armed) { clearTimeout(timer); armed = false; report(); }
   if (!isTeacherMode() || !opened) return;
   if (!leaves(opened.href, location.hash)) return;
@@ -298,19 +299,33 @@ function onRouteChange() {
   // (a card by the title the server gave it, not the canvas's "Your cards · …"; a course page by its own label)
   const isCard = /^#?\/de\/tandem\/cards\//.test(was.href);
   const label = ((isCard ? was.label || ctx?.label : ctx?.label || was.label) || "the page").replace(/^Deutsch · /, "");
-  // A step just finished reports itself a moment later (the 1.5 s below): only once that's settled is it "unfinished".
+  // A step just finished reports itself a moment later (SETTLE below): only once that's settled is it "unfinished".
   afterReports(() => { if (isTeacherMode() && !(lastReportAt > was.at) && !opened) { setLeft(label); pageContext.changed(); } });
 }
 
-/* ---------- reports: what the learner finished ---------- */
-let timer = null, armed = false, inflight = 0, chain = Promise.resolve(), lastReportAt = 0;
+/* ---------- reports: what the learner completed ----------
+   Each de.activity carries its signal, the line's class in the server's one table (agentic.py ACTIVITY): "done" (the
+   learner completed something: asked for once the lines of that piece of work have come, a moment later), "progress"
+   (a few words saved, an answer: asked for too, later, only so that a section of the current unit crossing its bar is
+   heard of; for progress alone the server answers nothing, and it goes with the learner's next message), "card" (one of
+   the teacher's cards: the canvas reports it) and "none" (housekeeping). The server decides; this only asks. */
+let timer = null, armed = false, armedWait = 0, armedAt = 0, inflight = 0, chain = Promise.resolve(), lastReportAt = 0;
+// ms: a quiet this long after a completion's last line (the lines of one piece of work can come in two requests: a
+// writing task's feedback, then its step; a conversation's end, then its exam part), and after an answer (they come one
+// after another). Never longer than SETTLE_MAX after the first line: a stream of them still gets its report.
+const SETTLE = { done: 1500, progress: 2500 }, SETTLE_MAX = 6000;
 function onActivity(data) {
   if (!isTeacherMode() || data.profile !== pid()) return;
-  // (a step's lines arrive together: wait until they've stopped for 1.5 s. Review and Vocabulary send one per answer:
-  // wait for a minute without one, or for the route to change, so a session is one report, not one per card)
+  const wait = SETTLE[data.signal];
+  if (!wait) return;
+  // (progress after a completion doesn't put the completion's report off; a completion after progress goes sooner)
+  if (armed && armedWait < wait) return;
+  const now = Date.now();
+  if (!armed) armedAt = now;
   clearTimeout(timer);
   armed = true;
-  timer = setTimeout(() => { armed = false; report(); }, data.type === "review" || data.type === "vocab" ? 60000 : 1500);
+  armedWait = wait;
+  timer = setTimeout(() => { armed = false; report(); }, Math.max(0, Math.min(wait, armedAt + SETTLE_MAX - now)));
 }
 function report() {
   inflight++;
@@ -322,13 +337,15 @@ function report() {
       if (r.text && isTeacherMode()) {
         lastReportAt = Date.now();
         noteReported();
-        tell(r.text, agThread(), "app", { reported_upto: r.upto }); // (the server counts it told once it reaches the teacher)
+        // (the server counts it told once it reaches the teacher; its receipts are what the chat shows on the learner's side)
+        tell(r.text, agThread(), "app", { reported_upto: r.upto, receipts: r.receipts || [] });
       }
     } catch (e) { console.warn("Teacher mode: no report", e); }
   }).finally(() => { inflight--; flushWaiting(); });
 }
 // What waits for the reports to settle: a step finished just before the route changed is still on its way (its POST,
-// then the event, then the 1.5 s), so the check is made 1.7 s on, and after any report still being asked for.
+// then the event, then SETTLE), so the check is made 1.7 s on, once no report waits to be asked for (armed) or is
+// being asked for.
 const waiting = [];
 function afterReports(fn) { waiting.push(fn); setTimeout(() => { waiting.includes(fn) && (fn.due = true); flushWaiting(); }, 1700); }
 function flushWaiting() {
@@ -364,7 +381,7 @@ export function initTeacherMode() {
     if (e.target.closest("#tm-back")) return showPane(false);
     if (e.target.closest("#tm-close")) return closePane();
     if (e.target.closest("#tm-plan")) return go(location.hash === "#/de/tandem/plan" ? "#/de/tandem" : "#/de/tandem/plan");
-    if (e.target.closest(".tm-pill[href]") && isTeacherMode()) showPane(true);
+    if (e.target.closest(".tm-pill[href], .receipt[href]") && isTeacherMode()) showPane(true);
   });
   document.addEventListener("server-event", (e) => {
     const { type, data } = e.detail;

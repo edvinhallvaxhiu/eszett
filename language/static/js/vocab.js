@@ -2,7 +2,7 @@
 // exercises built from them. Grading and strength are the server's (app/vocab.py). This practice is apart from Review:
 // it writes only vocab.json, never a card.
 import { $, $$, esc, icon, ICONS, pageContext, store, ago, bar, toast, setupFade } from "/js/core.js";
-import { de, sayBtn, speak, stopSpeaking, foldText, studyKind, deThread, ownKey, LEVELS, fold as foldCard, fmtDate } from "./common.js";
+import { de, sayBtn, speak, stopSpeaking, foldText, studyKind, sittingDone, activeSecs, deThread, ownKey, LEVELS, fold as foldCard, fmtDate } from "./common.js";
 
 const SLICE = 60; // rows added at a time as the list scrolls: 8,000 at once would stall every keystroke
 const STRENGTHS = [["all", "All"], ["new", "New"], ["weak", "Weak"], ["shaky", "Shaky"], ["strong", "Strong"]];
@@ -277,6 +277,7 @@ function run(view, keys, { note, back, alive }) {
   const done = []; // {w, r (the server's answer), first (their first try at it, what the score counts)}
   // A word they get wrong goes to the end of the deck, up to MAX_MISSES times, so a hard one can't trap them in a loop.
   const base = cards.length, misses = new Map();
+  const from = activeSecs(); // (the exercise's active time, for Tandem's report)
   const kept = new Map(); // key → {box: what they typed}: the boxes right last time, filled in when the card comes back
   let i = 0, here = null; // here: what the assistant may know about the current card
   view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner unit-body vo-page">
@@ -387,6 +388,8 @@ function run(view, keys, { note, back, alive }) {
     if (leave) { leave.innerHTML = `${ICONS.arrowLeft}Vocabulary`; leave.onclick = back; }
     const firsts = done.filter((d) => d.first); // the score and the parts: first tries (a repeat follows seeing the answer)
     const right = firsts.filter((d) => d.r.ok).length;
+    // (Tandem: the exercise reached its end, the one thing about it the teacher hears; each answer was only progress)
+    sittingDone({ what: "vocab", n: firsts.length, wrong: firsts.length - right, secs: activeSecs() - from, href: "#/de/vocab" });
     const part = (p) => ({ wrong: firsts.filter((d) => d.r.parts[p] === false).length, asked: firsts.filter((d) => d.r.parts[p] !== null).length });
     const tile = (label, p) => { const x = part(p); return `<div class="stat-tile"><div class="stat-label"><span>${label}</span></div><b>${x.asked ? x.wrong : "–"}</b><span class="muted small">${x.asked ? `wrong of ${x.asked}` : "not asked"}</span></div>`; };
     const seen = new Set();

@@ -16,8 +16,11 @@ answer, or the app closing): it then defines chat_left(thread, session_id) (Esze
 
 Optional profile hooks (each looked up with getattr, so a profile without them is untouched; Teacher mode's Coach,
 language/app/agentic.py, has them all):
-  on_turn(thread, role, text, origin)   a user message was written to the process ("user"), or a reply ended
-                                        ("assistant", with its whole text): the Coach keeps its conversation's log
+  on_turn(thread, role, text, origin[, receipts])
+                                        a user message was written to the process ("user"), or a reply ended
+                                        ("assistant", with its whole text): the Coach keeps its conversation's log.
+                                        receipts: what an app message handed in (page["receipts"], receipts_of), only
+                                        when it has some
   on_compacted(thread, session_id)      the conversation was compacted (by /compact or by itself)
   WANTS_SESSION = True                  context_block gets session=<the thread's session id or None>
   epoch()                               a profile whose conversation can be reset elsewhere (another window, the
@@ -52,6 +55,28 @@ WEB = ["WebSearch"] + [f"WebFetch(domain:{d})" for d in DOCS]
 # Read, Grep and Glob are allowed under the course content and the learner's progress only (the profile's
 # tutor.read_rules(): a Read rule covers Grep and Glob);
 # a bare "Read" would let dontAsk approve reading any file on the disk.
+
+
+# An app message's receipts (Tandem: what the learner handed in, drawn on their side of the chat), as the page sends
+# them: at most 8, each a few short fields. Anything else is left out; they are shown, never sent to Claude.
+RECEIPT_TEXT = {"kind": 24, "title": 120, "what": 80, "result": 120, "href": 200}
+
+
+def receipts_of(v):
+    out = []
+    for r in v[:8] if isinstance(v, list) else []:
+        if not isinstance(r, dict):
+            continue
+        x = {k: " ".join(r[k].split())[:n] for k, n in RECEIPT_TEXT.items() if isinstance(r.get(k), str)}
+        if not x.get("title") and not x.get("what"):
+            continue
+        if not str(x.get("href") or "").startswith("#/"):  # (an address inside the app, nothing else)
+            x.pop("href", None)
+        for k in ("score", "secs"):
+            if isinstance(r.get(k), (int, float)) and not isinstance(r.get(k), bool) and 0 <= r[k] <= (1 if k == "score" else 86400):
+                x[k] = r[k]
+        out.append(x)
+    return out
 
 
 IDLE_LEFT = 15 * 60  # a conversation with no new message this long after its last answer counts as paused
@@ -319,6 +344,7 @@ class Assistant:
         was started under, _adopt).
         origin: "app" for a message the app sends itself (a rejected card or block to fix)."""
         page = page or {}
+        receipts = receipts_of(page.get("receipts")) if origin else []  # (only the app's own messages hand something in)
         with self.lock:
             if self.busy:
                 raise RuntimeError("The assistant is still answering.")
@@ -354,9 +380,9 @@ class Assistant:
             self.reply = []
             learn, thread = self.learn, self.thread
         # (after the lock: the hook takes the profile's locks, and a profile's lock is never held while waiting for this one)
-        self._hook(learn, "on_turn", thread, "user", text, origin)
+        self._hook(learn, "on_turn", thread, "user", text, origin, *((receipts,) if receipts else ()))
         self._publish("assistant.user", {"text": text, "origin": origin, "context": sent, "gone": gone, "kind": kind,
-                                            "contextBlock": block, "roleplay": self.roleplay})
+                                            "contextBlock": block, "roleplay": self.roleplay, **({"receipts": receipts} if receipts else {})})
 
     def compact(self, thread=None, session=None, epoch=None):
         """Summarise the conversation so far (Claude Code's /compact), freeing context; same session."""

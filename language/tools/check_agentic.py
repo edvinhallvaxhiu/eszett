@@ -213,6 +213,7 @@ def run(tmp, fake):
     context(tmp, A, day)
     context_more(tmp, A, day)
     report_and_chat(tmp, A, day)
+    completions(tmp, A, day, fake)
     with progress_at(tmp / "pv"):  # (each check that makes Profiles or a server App gets its own folder, put back after)
         privacy(tmp, A, fake)
     mind_more(tmp, A, fake)
@@ -589,12 +590,12 @@ def store_and_reset(tmp, A, day):
     ag = de.agentic
     de.post("ag/enter", {})
     t0 = time.time() - 1
-    de.post(f"unit/{UID}/step", {"step": "read"})
+    de.post(f"unit/{UID}/step", {"step": "read", "end": True})
     r1, r2 = ag.report(t0), ag.report(t0)
     check(r1["text"] and r2["text"] == "" and r2["upto"] >= r1["upto"], "a second window asking for the same report gets nothing (the teacher hears it once)")
     check(ag._reported == 0, "…handing it out isn't telling the teacher (since_last_time keeps it until a message carries it)")
     ag.reset(False, trash)
-    de.post(f"unit/{UID}/step", {"step": "words"})
+    de.post(f"unit/{UID}/step", {"step": "words", "end": True})
     check("words" in ag.report(t0)["text"], "after a reset, new work is reported again")
 
     # A reset of the conversation only: the days stay (when they last talked), nothing else of what it had seen.
@@ -865,11 +866,11 @@ def context(tmp, A, day):
     coach.on_turn("ag:t", "user", "Hallo!", None)
     _, _, sent5, gone5, h5 = coach.context_block(page, "Unit", "", h3, "", session="s1")
     check("since_last_time" not in sent5, "right after a turn, nothing has happened since")
-    de.post(f"unit/{UID}/step", {"step": "words"})
+    de.post(f"unit/{UID}/step", {"step": "words", "end": True})
     logline(de, "levels", "levelled 3 cards")
     logline(de, "playground", "Card · exercises", src=f"playground ag-{day.d:%Y%m%d} #1")
     block6, kind6, sent6, gone6, h6 = coach.context_block(page, "Unit", "", h5, "", session="s1")
-    check("since_last_time" in sent6 and f"{UID} · words" in block6, "since_last_time: their work since the last turn")
+    check("since_last_time" in sent6 and re.search(rf"Words, .*\({UID}\): done", block6), "since_last_time: their work since the last turn")
     check("levelled" not in block6 and "Card · exercises" not in block6, "…not housekeeping, nor the teacher's own cards")
     coach.on_turn("ag:t", "user", "Weiter.", None)
     block7, kind7, sent7, gone7, h7 = coach.context_block(page, "Unit", "", h6, "", session="s1")
@@ -991,13 +992,13 @@ def context_more(tmp, A, day):
     a.seen_turn()
     a._my_ts -= 10  # (its turn 10 s ago, their step 5 s ago: then the other server's turn)
     a._mutate(lambda d: d["seen"].update(ts=d["seen"]["ts"] - 10))
-    logline(a.de, "step", f"{UID} · words", ts=a._my_ts + 5)
+    logline(a.de, "step", f"{UID} · words", ts=a._my_ts + 5, end=True)
     b.append_turn("user", "hi")
     b.seen_turn()
     b.append_turn("assistant", "B says hallo")
     sa, sb = a.sections(session=True), b.sections(session=True)
     work = " ".join((sa.get("since_last_time") or {}).get("their_work") or [])
-    check(f"{UID} · words" in work and "B says hallo" in str(sa.get("missed_chat")),
+    check(f"({UID}): done" in work and "B says hallo" in str(sa.get("missed_chat")),
           f"two servers: one hears the work since its own turn, and the turns it missed ({work}, {' '.join(str(sa.get('missed_chat')).split())[:60]})")
     check("missed_chat" not in sb, "…the other, which had them, gets no missed_chat")
 
@@ -1020,8 +1021,8 @@ def report_and_chat(tmp, A, day):
     de.post("ag/enter", {})
     t0 = time.time() - 1
     status, out = de.get("ag/report", {"after": str(t0)})
-    check(status == 200 and out == {"text": "", "upto": t0}, "nothing finished: empty text")
-    de.post(f"unit/{UID}/step", {"step": "read"})
+    check(status == 200 and out == {"text": "", "upto": t0, "receipts": []}, "nothing finished: empty text")
+    de.post(f"unit/{UID}/step", {"step": "read", "end": True})
     logline(de, "levels", "levelled 3 cards")
     logline(de, "playground", "Teacher's card · lesson", src="playground ag-x #1")
     logline(de, "tests", "added pack-1")
@@ -1030,8 +1031,10 @@ def report_and_chat(tmp, A, day):
             f.write(json.dumps({"ts": time.time(), "id": "w:x", "grade": g}) + "\n")
     out = de.get("ag/report", {"after": str(t0)})[1]
     text = out["text"]
-    check(text.startswith("[App] ") and f"Unit step: {UID} · read" in text, "a report: each activity with what it was")
-    check("Review: 3 answers, 1 Again" in text, "…reviews counted")
+    check(text.startswith("[App] ") and re.search(rf"Read and listen, .*\({UID}\): done", text), "a report: each activity with what it was")
+    check("Also since your last turn: 3 review answers, 1 Again." in text, "…reviews counted, as progress on the way")
+    check([r["kind"] for r in out["receipts"]] == ["step"] and out["receipts"][0]["href"] == f"#/de/unit/{UID}/read",
+          f"…one receipt, for the step, that opens it ({out['receipts']})")
     check("levelled" not in text and "Teacher's card" not in text and "pack-1" not in text, "…not housekeeping, not the teacher's own cards (the canvas reports those)")
     check("Where it stands now" in text and "read done" not in text and "read ready, 100% of 100%" in text, "…then the unit's sections against their bar")
     check(out["upto"] > t0, "upto: where the next report starts")
@@ -1299,14 +1302,225 @@ def mind_more(tmp, A, fake):
     key = next(iter(de.vocab_catalog()["entries"]))
     de.post("vocab/answer", {"key": key, "singular": "zzz", "plural": "zzz"})
     kinds = [(d["type"], d["profile"], isinstance(d["ts"], float)) for e, d in hub.events if e == "de.activity"]
-    check(kinds == [("review", "t", True), ("vocab", "t", True)] and lines() == n0,
+    check(kinds == [("review", "t", True), ("vocab", "t", True)] and lines() == n0
+          and all(d.get("signal") == "progress" for e, d in hub.events if e == "de.activity"),
           f"a review answer and a vocabulary answer publish de.activity (no log line) ({kinds})")
     t0 = time.time() - 10
     (de.prog / "vocab.json").write_text(json.dumps({"words": {"k1": [{"t": t0 + 1, "s": 2, "word": 1}],
                                                               "k2": [{"t": t0 + 2, "s": 3, "word": 1, "article": 0}]}}))
     out = de.agentic.report(t0)
-    check("- Vocabulary: 2 answers, 1 wrong" in out["text"] and out["upto"] >= t0 + 2,
-          f"the report counts vocabulary answers ({out['text'][:80]!r})")
+    check(out["text"] == "" and out["upto"] == t0, f"vocabulary answers alone are progress: no report ({out['text'][:80]!r})")
+    de.post("sitting", {"what": "vocab", "n": 2, "wrong": 1, "secs": 95, "href": "#/de/vocab"})
+    out = de.agentic.report(t0)
+    check("Vocabulary: an exercise finished, 2 words, 1 right the first time (active 2 min)." in out["text"] and out["upto"] >= t0 + 2
+          and "vocabulary answer" not in out["text"], f"the exercise's end is reported, its answers folded in ({out['text'][:120]!r})")
+
+
+# ----------------------------------------------------------------------------- reports: only real completions
+
+def completions(tmp, A, day, fake):
+    """The one table (Agentic.ACTIVITY): every kind the app logs is in it; progress alone sends nothing and goes with the
+    next message; a completion is one report, with the progress on the way folded in; nothing is told twice; a card's
+    conversation is the card's; durations are active time, or nothing."""
+    import assistant
+    app_dir = HERE.parent / "app"
+    kinds = set()
+    for f in app_dir.glob("*.py"):
+        kinds |= set(re.findall(r'\b(?:self|de|self\.de)\.log\("([\w-]+)"', f.read_text(encoding="utf-8")))
+    missing = sorted(k for k in kinds | {"review", "vocab", "answer", "sitting"} if k not in A.Agentic.ACTIVITY)
+    check(len(kinds) >= 15 and not missing, f"ACTIVITY classes every kind the app logs ({len(kinds)} kinds; missing: {missing})")
+    cls = A.Agentic.activity_class
+    check([cls({"type": "words", "detail": "x"}), cls({"type": "words", "end": True}), cls({"type": "step"}), cls({"type": "step", "end": True}),
+           cls({"type": "leech"}), cls({"type": "speak", "turns": 0}), cls({"type": "speak", "turns": 3}),
+           cls({"type": "speak", "turns": 3, "src": "playground ag-20261205 #1"}), cls({"type": "tests", "detail": "added p1"}), cls({"type": "nope"})]
+          == ["progress", "done", "progress", "done", "none", "none", "done", "card", "none", "none"], "…each line's class: progress, done, card or none")
+
+    hub = Hub()
+    de = api(tmp / "cp1", hub=hub)
+    ag = de.agentic
+    coach = ag.coach()
+    de.post("ag/enter", {})
+    coach.on_turn("ag:t", "user", "Hallo!", None)  # (since_last_time is from the teacher's last turn)
+    u = de.meta[UID]
+    words = [w["de"] for w in de.unit(UID)["words"]][:12]
+    t0 = time.time() - 1
+    # Words saved every 5 (the page's chunks), grammar answers, a review answer: progress, no report.
+    de.post(f"unit/{UID}/words", {"results": [{"de": w, "grade": 3} for w in words[:5]]})
+    de.post(f"unit/{UID}/words", {"results": [{"de": w, "grade": 3} for w in words[5:10]]})
+    for ok in (True, False, True):
+        de.post(f"unit/{UID}/answer", {"key": f"{de.unit(UID)['grammar'][0]['id']}:0", "ok": ok})
+    de.log_review({"id": "w:x"}, 1, "review", {})
+    sig = [(d["type"], d["signal"]) for e, d in hub.events if e == "de.activity"]
+    check(sig[:2] == [("words", "progress"), ("words", "progress")] and ("answer", "progress") in sig and sig[-1] == ("review", "progress"),
+          f"de.activity says progress for a chunk of words, an answer, a review answer ({sig[:3]}…)")
+    out = ag.report(t0)
+    check(out["text"] == "" and out["receipts"] == [] and out["upto"] == max(t0, ag.data()["seen"]["ts"]) and ag._claimed < out["upto"] + 1e-6,
+          "progress alone: no report, and nothing claimed (the cursor stays at the teacher's last turn)")
+    # The learner writes mid-batch: the progress goes with that message, summed up.
+    page = {"page": {"route": "unit"}}
+    block, _, sent, _, h = coach.context_block(page, "Unit", "", {}, "", session="s1")
+    check("in progress:" in block and f"10 words learnt in {u['title']} ({UID})" in block and f"3 exercises in {u['title']} ({UID}), 1 wrong" in block
+          and "1 review answer, 1 Again" in block, f"a message mid-batch carries the progress since the teacher's last turn ({block[block.find('since_last'):][:300]!r})")
+    coach.on_turn("ag:t", "user", "Wie geht's weiter?", None)
+    # The batch ends: one report, with this batch's words; what went with the message isn't told again.
+    de.post(f"unit/{UID}/words", {"results": [{"de": w, "grade": 3} for w in words[10:12]], "end": True, "batch": 12, "secs": 340})
+    rows = [json.loads(x) for x in (de.prog / "log.jsonl").read_text().splitlines()]
+    check(rows[-1]["type"] == "words" and rows[-1].get("end") is True and rows[-1].get("batch") == 12 and rows[-1].get("secs") == 340,
+          "the batch's last save is a line that says end, with the batch's count and active seconds")
+    out = ag.report(t0)
+    rc = out["receipts"]
+    check(out["text"].startswith("[App] The learner finished:\n- Words, ") and "12 words learnt, the batch finished" in out["text"]
+          and "(active 6 min)" in out["text"], f"the end of the batch is one report, with its active time ({out['text'][:160]!r})")
+    check("Also since your last turn" not in out["text"] and "review answer" not in out["text"],
+          "…the progress a message already carried isn't told again")
+    check(len(rc) == 1 and rc[0]["kind"] == "words" and rc[0]["title"] == u["title"] and rc[0]["result"] == "12 words learnt"
+          and rc[0]["secs"] == 340 and rc[0]["href"] == f"#/de/unit/{UID}/words", f"…one receipt for it ({rc})")
+    check(ag.report(t0)["text"] == "", "…once: asked again, nothing")
+    # Progress, then a completion, with no message between: the progress rides with the report, once.
+    de.post(f"unit/{UID}/answer", {"key": f"{de.unit(UID)['grammar'][0]['id']}:1", "ok": False})
+    de.post(f"unit/{UID}/step", {"step": "read", "end": True})
+    out = ag.report(t0)
+    check(re.search(rf"Read and listen, .*\({UID}\): done", out["text"]) and f"Also since your last turn: 1 exercise in {u['title']} ({UID}), 1 wrong." in out["text"],
+          f"progress on the way is folded into the next completion report ({out['text'][:200]!r})")
+    block, _, sent, _, h = coach.context_block({**page, "reported_upto": out["upto"]}, "Unit", "", h, "", session="s1")
+    check("since_last_time" not in sent, "…and isn't in the message that carries that report")
+    coach.on_turn("ag:t", "user", out["text"], "app")
+    # A section of the current unit that crosses its bar is a signal of its own (the baseline: what the teacher last heard).
+    ag._told = (time.time() + 1, {UID: {**{k: s["state"] for k, s in ag.section_states(de.state(), UID).items()}, "read": "open"}})
+    de.log_review({"id": "w:y"}, 3, "review", {})
+    out = ag.report(t0)
+    check(out["text"].startswith(f"[App] A section of {u['title']} ({UID}) became ready: read") and out["receipts"][0]["kind"] == "ready"
+          and "1 review answer, 0 Again" in out["text"], f"a section that became ready is reported, with the progress since ({out['text'][:160]!r})")
+    check(ag.report(t0)["text"] == "", "…once")
+
+    # A completion, then a message before the page asks: the message told it; the report has nothing left.
+    de.post(f"unit/{UID}/step", {"step": "sounds", "end": True}) if "sounds" in de.unit(UID) else logline(de, "check", f"{UID}: 40%")
+    coach.context_block(page, "Unit", "", h, "", session="s1")
+    check(ag.report(t0)["text"] == "", "work a message's since_last_time told isn't reported again by a late report")
+    coach.on_turn("ag:t", "user", "ok", None)
+
+    # The teacher's dialogue or role-play card: its conversation is the card's (src), reported once, by the canvas.
+    sid = f"ag-{day.d:%Y%m%d}"
+    logline(de, "speak", "Der neue Nachbar · 6 min", turns=5, mins=6.2, mode="guided", id="s1", src=f"playground {sid} #1")
+    logline(de, "playground", "Der neue Nachbar · roleplay · 62%", src=f"playground {sid} #1")
+    check(ag.report(t0)["text"] == "", "a card's conversation and its card line: no ag/report (the canvas sends the card's one report)")
+    # A conversation where the learner never spoke is no completion; one where they did is, with its own minutes.
+    logline(de, "speak", "Im Café · 1 min", turns=0, mins=0.6, mode="free", id="s2")
+    check(ag.report(t0)["text"] == "", "a conversation with no turn of the learner's: nothing to report")
+    logline(de, "speak", "Im Café · 4 min", turns=6, mins=4.4, mode="free", id="s3")
+    out = ag.report(t0)
+    check("Speaking: Im Café, 6 turns of theirs, ended with its review (active 4 min)." in out["text"] and out["receipts"][0]["secs"] == 264
+          and out["receipts"][0]["href"] == "#/de/speak/s3", f"a conversation: one report, its own minutes ({out['text'][:120]!r})")
+    # A check with its Test out: one piece of work, one receipt; no secs known, no time said.
+    logline(de, "testout", f"{UID}: tested out · 30 words into Review as known")
+    logline(de, "check", f"{UID}: 90% · passed")
+    out = ag.report(t0)
+    check(len(out["receipts"]) == 1 and out["receipts"][0]["kind"] == "check" and out["receipts"][0]["score"] == 0.9
+          and out["receipts"][0]["what"] == "Test out" and "active" not in out["text"], f"a check and its Test out: one receipt, no time said ({out['receipts']})")
+    # A practice test part (level + tests lines from one call): one.
+    logline(de, "level", "A1 lesen: 80%")
+    logline(de, "tests", "p1 lesen: 80%")
+    out = ag.report(t0)
+    check(len(out["receipts"]) == 1 and out["receipts"][0]["kind"] == "tests", f"a practice test part: one receipt ({out['receipts']})")
+
+    # The sitting route: Tandem's pages say a sitting ended; nothing answered, nothing logged.
+    n = (de.prog / "log.jsonl").read_text().count("\n")
+    check(de.post("sitting", {"what": "review", "n": 0})[1] == {"ok": False} and (de.prog / "log.jsonl").read_text().count("\n") == n,
+          "a sitting with nothing answered isn't one")
+    check(de.post("sitting", {"what": "nope", "n": 3})[0] == 400, "…an unknown sitting is refused")
+    for ok in (True, False):
+        de.log_review({"id": "w:z"}, 1 if not ok else 3, "review", {})
+    de.post("sitting", {"what": "review", "n": 24, "wrong": 3, "secs": 300, "href": "#/de/review"})
+    out = ag.report(t0)
+    check(out["receipts"] and out["receipts"][0]["title"] == "Review" and out["receipts"][0]["what"] == "24 cards"
+          and "review answer" not in out["text"], f"Review's end: one report, its answers folded in ({out['text'][:220]!r})")
+
+    # Receipts travel with the message: checked by the assistant, kept in the log, in Earlier messages.
+    good = assistant.receipts_of([{"kind": "card", "title": " Der  neue Nachbar ", "what": "Guided dialogue", "result": "5 of 8 turns", "score": 0.62,
+                                   "secs": 372, "href": "#/de/tandem/cards/2026-12-05/2", "evil": "x"},
+                                  {"title": "x", "href": "javascript:alert(1)", "score": 7}, "nope"] + [{"title": "y"}] * 9)
+    check(good[0] == {"kind": "card", "title": "Der neue Nachbar", "what": "Guided dialogue", "result": "5 of 8 turns", "href": "#/de/tandem/cards/2026-12-05/2",
+                      "score": 0.62, "secs": 372} and "href" not in good[1] and "score" not in good[1] and len(good) == 7,
+          f"receipts_of keeps a receipt's few fields, an app address only, at most 8 ({good[:2]})")
+    coach.on_turn("ag:t", "user", "[App] Card 2 (dialogue · Der neue Nachbar) done.", "canvas", good[:1])
+    last = ag.chat_page()["turns"][-1]
+    check(last.get("receipts") == good[:1] and last["origin"] == "canvas", "…kept with the turn in the log, and in its pages (Earlier messages)")
+    completions_more(de, A, fake, sid)
+
+
+def completions_more(de, A, fake, sid):
+    """The paths a review of the completions found open: a card's conversation outside Tandem's canvas, a mixed review's
+    unit, a word bank pack, the grammar step's mark, the same progress twice, and the canvas's card context."""
+    ag, coach = de.agentic, de.agentic.coach()
+    t0 = time.time() - 1
+    coach.on_turn("ag:t", "user", "Weiter.", None)
+    # A saved drill's or a Playground card's conversation is its card's: the card's own line reports it, once.
+    cls = A.Agentic.activity_class
+    check([cls({"type": "speak", "turns": 3, "src": "drill d1"}), cls({"type": "speak", "turns": 3, "src": "playground pg-20261205-1 #2"})] == ["none", "none"],
+          "a conversation run for a saved drill or a Playground card isn't a completion of its own")
+    logline(de, "speak", "Im Café · 4 min", turns=4, mins=4.0, mode="roleplay", id="s9", src="drill d1")
+    logline(de, "playground", "Im Café · roleplay · 70%", src="drill d1")
+    out = ag.report(t0)
+    check([r["kind"] for r in out["receipts"]] == ["playground"] and "Speaking:" not in out["text"],
+          f"a drill's role-play: one report, the card's ({out['text'][:120]!r})")
+    # The wiring: the page's src goes with voice/start, and the conversation's line carries it (only a card's own form).
+    import voice
+    real_warm, voice.Talk.warm = voice.Talk.warm, lambda self: None  # (no Claude process)
+    try:
+        got = []
+        for src in (f"playground {sid} #3", "drill d1", "playground x #1; rm"):
+            fake.error, fake.answer = RuntimeError("no plan"), None
+            sess = de.talk_start({"mode": "roleplay", "title": "Im Café", "setting": "Ein Café", "role": "Kellner", "goals": ["Bestellen", "Zahlen"],
+                                  "opener": "Hallo!", "level": "A2", "plan": False, "src": src})
+            t = de.talks[sess["session"]]
+            t.turns += [{"who": "you", "text": "Ich möchte einen Kaffee, bitte.", "ts": 0}]
+            fake.error, fake.answer = None, {"summary": "s", "errors": [], "upgrades": [], "strengths": [], "band": 2, "band_why": "b",
+                                             "next_focus": "n", "goals_met": [1], "english_words": 0}
+            de._do_debrief({"session": t.id})
+            row = next(r for r in de.recent(5) if r["type"] == "speak")
+            got.append((row.get("src"), cls(row)))
+        check(got == [(f"playground {sid} #3", "card"), ("drill d1", "none"), (None, "done")],
+              f"voice/start keeps a card's src and the conversation's line carries it; anything else is left out ({got})")
+    finally:
+        voice.Talk.warm = real_warm
+        fake.error, fake.answer = None, {}
+    ag.report(t0)  # (the plain conversation just made: told, out of the way)
+    # A mixed review: the unit it followed, by name, and its page.
+    u = de.meta[UID]
+    de.post(f"mix/{UID}", {"score": 0.8})
+    out = ag.report(t0)
+    rc = out["receipts"][0] if out["receipts"] else {}
+    check(f"Mixed review after {u['title']} ({UID}): 80%" in out["text"] and "None" not in out["text"] and rc.get("href") == f"#/de/mix/{UID}"
+          and rc.get("what") == f"After {u['title']}", f"a mixed review names the unit it followed ({out['text'][:100]!r}, {rc})")
+    # A word bank pack: its title and its own page, never its id.
+    lvl, pack = next((lvl, p) for lvl, packs in de.wordbank().items() for p in packs)
+    de.post(f"wordbank/{pack['id']}/words", {"results": [{"de": w["de"], "grade": 3} for w in pack["words"][:2]], "end": True, "batch": 2})
+    out = ag.report(t0)
+    rc = out["receipts"][0] if out["receipts"] else {}
+    check(rc.get("title") == pack["title"] and rc.get("href") == f"#/de/words/{lvl}/{pack['id']}" and pack["id"] not in out["text"]
+          and pack["title"] in out["text"], f"a word bank batch: the pack's title and page, not its id ({rc}, {out['text'][:120]!r})")
+    # The grammar step's 80% mark, reached during a point's set: told with the set's end, not as progress after it.
+    logline(de, "step", f"{UID} · grammar")
+    de.post("sitting", {"what": "exercises", "n": 6, "wrong": 1, "title": "Verben", "where": f"unit:{UID}", "href": f"#/de/unit/{UID}/grammar"})
+    out = ag.report(t0)
+    check("the set finished, 5 of 6 right; with it the grammar step counts as done" in out["text"] and "Also since" not in out["text"],
+          f"the grammar step's mark goes with the set it was reached in ({out['text'][:200]!r})")
+    # The same progress twice, a message each time: each message carries its own (a transient section is never "unchanged").
+    page, h = {"page": {"route": "review"}}, {}
+    sent_twice = []
+    for card in ("w:p1", "w:p2"):
+        de.log_review({"id": card}, 3, "review", {})
+        block, _, sent, _, h = coach.context_block(page, "Review", "", h, "", session="s1")
+        sent_twice.append("since_last_time" in sent and "1 review answer, 0 Again" in block)
+        coach.on_turn("ag:t", "user", "Noch eine.", None)
+    check(sent_twice == [True, True], f"progress that reads the same as last time is still sent with the next message ({sent_twice})")
+    # The canvas's card context (playground.js ctxFor): assess, tell and submit are code, not lost in a comment.
+    js = (HERE.parent / "static" / "js" / "playground.js").read_text(encoding="utf-8")
+    body = js[js.find("const ctxFor = (card) => ({"):][:1500]
+    body = body[:body.find("\n  });")]
+    code = "\n".join(re.sub(r"(^|\s)//.*$", "", line) for line in body.splitlines())
+    check(all(re.search(rf"\b{k}:", code) for k in ("assess", "tell", "submit", "src")),
+          "the canvas gives each card assess, tell, submit and src (none of them commented out)")
 
 
 def mind_rc():
@@ -1599,7 +1813,8 @@ def settings_and_events(tmp, A):
     de = api(tmp / "e1", hub=hub)
     de.log("step", f"{UID} · words")
     ev = [d for e, d in hub.events if e == "de.activity"]
-    check(ev and ev[-1]["type"] == "step" and ev[-1]["profile"] == "t" and isinstance(ev[-1]["ts"], float), "DeutschAPI.log publishes de.activity {profile, type, ts}")
+    check(ev and ev[-1]["type"] == "step" and ev[-1]["profile"] == "t" and isinstance(ev[-1]["ts"], float) and ev[-1]["signal"] == "progress",
+          "DeutschAPI.log publishes de.activity {profile, type, ts, signal}")
     check(ev[-1]["ts"] == de.recent(1)[0]["ts"], "…with the log line's own time (what ag/report reads after)")
     st = de.get("state", {})[1]
     check(st["settings"]["background_model"] == "sonnet", "background_model: sonnet by default")

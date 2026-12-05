@@ -123,6 +123,19 @@ function setupLayout() {
 
 /* ---------- start ---------- */
 hydrateIcons();
+/* ---------- scrollbars: overlaid by the system, or in the layout (app.css) ----------
+   Where the system draws scrollbars in the layout, the app draws its own thin ones; where it overlays them, it keeps
+   its own. A probe that asks for the standard thin bar tells which: an overlaid one takes no width. Again when the
+   window comes back, as plugging in a mouse can change it. */
+function probeScrollbars() {
+  const d = document.createElement("div");
+  d.style.cssText = "position:absolute;top:-200px;left:-200px;width:100px;height:100px;overflow:scroll;scrollbar-width:thin;visibility:hidden";
+  document.body.appendChild(d);
+  document.documentElement.classList.toggle("classic-scroll", d.offsetWidth - d.clientWidth > 0);
+  d.remove();
+}
+probeScrollbars();
+window.addEventListener("focus", probeScrollbars);
 setupLayout();
 setupFade(document);
 setupDropdowns();

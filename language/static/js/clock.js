@@ -110,7 +110,11 @@ function engaged(now) {
 }
 
 /* ---------- accrual: 1 s beats into stretches [start, end, kind] (epoch seconds) ---------- */
-let spans = [], cur = null, lastBeat = Date.now();
+let spans = [], cur = null, lastBeat = Date.now(), engagedMs = 0;
+/** The seconds this window has counted as engaged since it loaded: a page takes it at the start of something and again
+    at its end, and the difference is the time the learner was actually at it (what Tandem's reports say, never the
+    time a page merely stood open). */
+export const activeSecs = () => engagedMs / 1000;
 function beat() {
   const now = Date.now();
   // (a beat late by more than a few seconds: the machine slept or the timer was throttled; only media may claim more)
@@ -118,6 +122,7 @@ function beat() {
   const dt = Math.min(now - lastBeat, media ? 65000 : 5000);
   lastBeat = now;
   if (dt <= 0 || !engaged(now)) { cur = null; return; }
+  engagedMs += dt;
   const kind = kindAt(now), s = (now - dt) / 1000, e = now / 1000;
   if (cur && cur[2] === kind && s - cur[1] < 1.5) cur[1] = e;
   else { cur = [s, e, kind]; spans.push(cur); }

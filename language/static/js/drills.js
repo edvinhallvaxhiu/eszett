@@ -65,7 +65,7 @@ async function drill(view, id) {
   const show = async (card) => {
     handle?.destroy();
     handle = await renderCard(host, card, {
-      mode: "drill", key: `drill.${id}`, imageUrl, assess: (p) => job("pg/assess", { ...p, drill: id }),
+      mode: "drill", key: `drill.${id}`, imageUrl, src: `drill ${id}`, assess: (p) => job("pg/assess", { ...p, drill: id }),
       submit: async (result) => {
         const r = await de("pg/drills/attempt", { id, result });
         Object.assign(d, r.drill);

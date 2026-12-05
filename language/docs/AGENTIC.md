@@ -27,8 +27,9 @@ This note describes what is there now.
 - **Nothing durable lives only in the conversation.** Claude Code compacts the conversation by itself. The plan, the
   Learner Mind and the progress files reach the teacher as context sections with every message, all of them again
   after a compaction.
-- **The app reports; closing sends nothing.** Finished work reaches the teacher as an "[App]" message. Closing a page
-  or a card is the learner's right and sends nothing; the status goes with their next message.
+- **The app reports completions; closing sends nothing.** Completed work reaches the teacher as an "[App]" message, a
+  receipt on the learner's side of the chat. Progress on the way (a few words saved, an answer) and closing a page or a
+  card send nothing: they go with the learner's next message.
 
 ## 2. Layout and routes
 
@@ -160,7 +161,7 @@ In the learner's progress folder:
 | File | Holds |
 |---|---|
 | `agentic/plan.json` | `{v, timeline, scratch, tasks, confirmed: {uid: {skill: ts}}, units_done: {uid: ts}, seen: {ts, day, prev_day, states, srv}, used, planned, planning, plan_fail, plan_note, container, screen, epoch}` |
-| `agentic/chat.jsonl` | Every turn of the conversation, `{ts, role, text, origin, srv}` (`origin`: none for the learner, "app" for a report; `srv`: the server process that wrote it). A reply's text has one line per tool call in its place, `[name: result]` or `[name refused: why]` (`agentic.MARKER`), kept for the recap and recovery and left out of "Earlier messages" |
+| `agentic/chat.jsonl` | Every turn of the conversation, `{ts, role, text, origin, srv, receipts?}` (`origin`: none for the learner, "app" for a report, "canvas" for a card's; `srv`: the server process that wrote it; `receipts`: what a report handed in, §11). A reply's text has one line per tool call in its place, `[name: result]` or `[name refused: why]` (`agentic.MARKER`), kept for the recap and recovery and left out of "Earlier messages" |
 | `agentic/cards.md` | The index of the teacher's cards (generated, §6) |
 | `agentic/.lock` | The cross-process lock: two servers can run at once (the Mac app and `./run.sh`) |
 | `playground/ag-YYYYMMDD.json` | A day's container of the teacher's cards (§6), with its photos in `playground/img/ag-…/` |
@@ -206,8 +207,8 @@ the rest: `add_card`, `submit`, `_record`, the photo search, `pg/assess`, saving
   card is given until it is submitted. The `open_card` section names it with its ref.
 - The canvas (`language/static/js/playground.js`) shows no clock, no time line in messages, no End, Continue or
   Delete, no kickoff and no "Next card": the teacher decides what's next. Its back link goes to `#/de/tandem`.
-- A finished card reports itself to the teacher as "[App] Card n (type · title) done, took 4 min. …" (the card's
-  `created` to its `done_at`, the server's times).
+- A finished card reports itself to the teacher as "[App] Card n (type · title) done (active 4 min). …", the time the
+  learner was at it (§11), with a receipt for the chat.
 
 **The card history.** Every card the teacher ever made stays in its day's container.
 
@@ -332,14 +333,15 @@ first and is never a section (§11).
 `today`, `now`, `course`, `open_card`, `tasks`, `timeline`, `scratchpad` and `reviews` are always there, with a value
 that says so when there is nothing ("none open today", "nothing due or waiting", "empty", "none due", "none: every
 card of yours is finished"): one that empties arrives as a change, never as "No longer on screen".
-`since_last_time`, `missed_chat` and `recent_chat` come and go: when they have nothing to say they are left out and
-dropped from the hashes.
+`since_last_time`, `missed_chat` and `recent_chat` come and go: when they have nothing to say they are left out. They
+are never compared with what was sent before (their hashes are dropped every time): each says what happened since the
+teacher's last turn, so the same text again is new news (one more review answer reads like the last one).
 
 | Section | Content |
 |---|---|
 | `today` | Date, weekday, and the last day before today with a Tandem turn ("yesterday", "N days ago", or "none before today: this is your first day together") |
 | `now` | The local time, 24 h, with the part of the day ("08:15 (morning)"; night is 22:00 to 05:00), and, when the learner's last message is more than 20 minutes old, how long ago ("3 h 20 min ago", "yesterday at 21:40", "N days ago (date at HH:MM)"). Changes every message, by design |
-| `since_last_time` | What happened outside this conversation since the teacher's last turn: `away` (a new date and at least 6 hours), `their_work` (log lines grouped by kind, clipped), `reviews_done`, `removed_by_the_learner`, `sections_changed` (the current unit's and the confirmed units'). Work a delivered "[App]" report covered is left out |
+| `since_last_time` | What happened since the teacher's last turn that no delivered "[App]" report told: `away` (a new date and at least 6 hours), `their_work` (completions, one line each), `in_progress` (progress summed up: words learnt, exercises and review or vocabulary answers, a step's mark passed), `removed_by_the_learner`, `sections_changed` (the current unit's and the confirmed units'). §11 |
 | `missed_chat` | Turns that went to the other server's teacher since this server's last turn (the Mac app and `./run.sh` each run their own Claude process for the one conversation), so this teacher hears what was said there |
 | `course` | Level, the current unit with each section's state and score against bar, the next unit, sections that slipped elsewhere, units done with the teacher |
 | `open_card` | The teacher's card that isn't finished yet (today's, or one an earlier day left open, with its ref), and that the learner may have closed it |
@@ -358,23 +360,92 @@ teacher misses work that happened while the other was talking.
 
 ## 11. Reports from the app
 
-- `DeutschAPI.log` publishes `de.activity {profile, type, ts}` with every log line. Review and Vocabulary answers
-  write no log line and publish it too (`type: "review"`, `"vocab"`).
-- In Tandem the page (`teacher-mode.js`) listens: 1.5 s after the last log line (a step's lines arrive together), or a
-  minute after the last Review or Vocabulary answer (one report for a session, not one per card), or at once when the
-  route changes. Then it asks `GET ag/report?after=<the window's cursor>`.
-- `report(after)` → `{text, upto}`: each activity since `after` with its result (log lines of the learner's work, not
-  the teacher's container cards; a Review row "N answers, N Again" from `reviews.jsonl`; a Vocabulary row "N answers,
-  N wrong" from `vocab.json`), then where the touched units and the current unit stand, section by section against
-  their bars. Empty text when nothing counts.
-- **The server keeps the claim.** Reading and moving it is one step under a lock: every Tandem window asks, and only
-  the first gets the text, so two windows never both send a report.
-- The page keeps `upto` as its cursor and sends the text with `tell(text, agThread, "app", {reported_upto: upto})`;
-  `tell` queues while the teacher is answering. `reported_upto` goes with the message's context, never shown to the
-  teacher: the Coach notes it (`note_reported`) before it puts `since_last_time` together, which then leaves out only
-  what a delivered report covered. A report fetched and never sent is told in `since_last_time` instead. Leaving
-  Tandem drops a report still waiting.
-- In the chat an "[App]" message is one small event line ("Finished speaking a1-03…"), expandable to the full text.
+The teacher is told only when the learner **completed** something; partial progress never makes it take a turn.
+
+**One table.** `Agentic.ACTIVITY` (agentic.py, next to `report()`) classes every kind of line `DeutschAPI.log` writes,
+and the answers that write none, as `done`, `progress`, `card` or `none`. `report()`, `since_last_time` and the page's
+`onActivity` all read it: `DeutschAPI.log` publishes `de.activity {profile, type, ts, signal}` with the line's class
+(`Agentic.activity_class`), and the answers publish `signal: "progress"`.
+
+| Kind | Class | Notes |
+|---|---|---|
+| `step` | done with `end`, else progress | The page says `end` when it saw the step through: the words step after the batch that finished it, all of a text's questions, Sounds' "Mark as done", a writing task's feedback. The grammar step's 80% mark and Sounds' half tried are milestones the learner goes on from (`STEP_MARKS` says which). The grammar step's mark goes with the point's set it was reached in ("with it the grammar step counts as done"), else with the next message |
+| `words` | done with `end`, else progress | Saved every 5 words; the batch's last save says `end`, with `batch` (its count) and `secs`. A word bank pack's is named by its title, and its receipt opens `#/de/words/<level>/<pack>` |
+| `sitting` | done | In Tandem only, a page whose sitting reached its end says so (`POST sitting {what, n, wrong, secs, title?, where?, href?}`, common.js `sittingDone`): Review's queue empty, Vocabulary's exercise finished, an exercise set's end reached after answering (a unit's points and More practice, a rule's fresh set, cheat-sheet practice) |
+| `check` | done | A unit's Check, Test out's, a mixed review (its unit from "mixed review after <unit>") |
+| `testout` | done | Part of the check, text or conversation that settled it |
+| `speak` | done; none with `turns: 0` or a saved drill's or Playground card's `src`; card with a teacher's card's `src` | Now with `id, turns, mins, mode, unit?, src?`. A conversation run for any card is that card's: its `playground` line reports it |
+| `write` | done | A round of feedback; now with `id, words, unit?, band?, secs?` |
+| `playground` | done, card for the teacher's container | A Playground or saved card |
+| `input`, `level`, `tests` | done | `tests` housekeeping ("added", "replaced", "deleted") is none |
+| `sheet-practice`, `leech`, `clear`, `levels`, `unparked` | none | Claude writing questions, housekeeping |
+| `review`, `vocab`, `answer` | progress | `reviews.jsonl`, `vocab.json`'s attempts, `answers.jsonl` (`DeutschAPI.log_answer`: a unit's or a rule's graded exercise, `{ts, where, ok}`; no log line, so the course's own activity list is as before) |
+
+**The page asks, the server decides.** `teacher-mode.js` asks `GET ag/report?after=<the window's cursor>` once the
+lines have been quiet for 1.5 s after a `done` (a piece of work's lines can come in two requests: a writing task's
+feedback, then its step; a conversation's end, then its exam part) or 2.5 s after `progress` (only so that a section
+crossing its bar is heard of), each further line starting the wait again, but never more than 6 s after the first;
+never for `card` or `none`; and at once when the route changes. There is no quiet-minute timer.
+
+Some pages offer no completion: a rule's explanation or a cheat sheet to read, Sounds tried but not marked done, the
+Speak step's short drills (which log nothing). What the learner did there goes with their next message; the prompt and
+`open_page` say so, so the teacher doesn't wait on a report that won't come.
+
+**`report(after)` → `{text, upto, receipts}`.** It starts after the latest of `after`, the claim (`_claimed`: what a
+report handed out, or a message's `since_last_time` told, `told_until`) and the teacher's last turn (`seen.ts`), so
+nothing is told twice. In what follows:
+
+- The completions, each a group of the lines of one piece of work (`_digest`: a step, Test out or a Prüfung or
+  practice test part joins the words, check, text or conversation it was part of, within `SINCE_CHUNK`), each with the
+  progress on the way to it folded in (the batch's words saved midway, the sitting's answers, the set's answers): one
+  line each for the teacher, and one receipt each for the chat.
+- A section of the current unit that crossed its bar since the teacher last heard (the baseline: the last report's
+  section states, or those at its last turn), unless a card of the teacher's did it (the canvas tells that one).
+- With neither: `""`, and nothing is claimed: progress alone waits for the learner's next message.
+- Otherwise: `[App] The learner finished:` and the lines, `Became ready: …`, `Also since your last turn: …` (the
+  progress no completion took), then where the touched units and the current unit stand. A section crossing alone is
+  `[App] A section of … became ready: …`.
+- Times are the learner's active time where the app knows it: a batch's and a sitting's study-clock seconds (clock.js
+  `activeSecs`, counted while the window is engaged), a text's since it opened or since its last feedback, a
+  conversation's own minutes. Nothing is said when none is known.
+
+**Claimed isn't told.** The page keeps `upto` as its cursor and sends the text with `tell(text, agThread, "app",
+{reported_upto, receipts})`; `tell` queues while the teacher is answering, and two reports waiting for the same answer
+go as one message (the texts joined, the earlier one's "where it stands" left to the later one's, the receipts
+stacked, the higher `reported_upto`): sent apart, the first would carry only its own cursor, and the second's work
+would go with it as `since_last_time` and then be told again. `reported_upto` goes with the message's
+context, never shown to the teacher: the Coach notes it (`note_reported`) before it puts `since_last_time` together. A
+report fetched and never sent is told in `since_last_time` instead. Leaving Tandem drops a report still waiting.
+
+**What goes with the next message.** `since_last_time` holds, since the teacher's last turn and after what a delivered
+report covered: `their_work` (completions no report told: in the manual course, or a dropped report), `in_progress`
+(the progress, summed up: "20 words learnt in Hallo! (a1-01); 6 exercises in Hallo! (a1-01), 2 wrong; 14 review
+answers, 2 Again"), `removed_by_the_learner`, `sections_changed` (from what a delivered report said, when one came
+after the turn) and `away`. Building it moves the claim (`told_until`), so a report asked for a moment later doesn't
+repeat it.
+
+**The teacher's cards.** A card reports itself from the canvas (`[App] Card 2 (dialogue · Der neue Nachbar) done
+(active 6 min). …`, origin "canvas"), with its receipt (`playground.js cardReceipt`). Its active time is the card's own
+conversation minutes (a dialogue or role-play), else the study clock from the learner's first touch of the card to
+its hand-in; a card touched before a reload says no time. A conversation run for a card carries the card's `src` from
+`voice/start` (cards/speak.js; the dialogue's through `de.guided.card` to the Speak page), so its `speak` line is the
+card's and never a report of its own. A dialogue or role-play ended with nothing said hands nothing in: the voice
+session goes, and the card stays open to start again (only a teacher's card: a Playground or saved card is handed in
+with its 0 turns, as before). "Do it again" names the old card by its number and day ("card 1
+of 2026-12-05"; the prompt says that is `ag-20261205#1`), with a receipt for the new one.
+
+**In the chat** (assistant.js `receiptsEntry`): a message that carries receipts is drawn on the learner's side, one
+receipt per thing handed in, stacked in one group, on the user bubble's surface: a first line saying what it was
+("Der neue Nachbar · Guided dialogue", "Hallo! · Words", "Review · 24 cards", "Doing again: Der neue Nachbar"), a
+quiet second line with how it went (a score badge, "2 of 5 turns · 2 right", "15 words learnt", the active time). Each
+is a link to what it was (a card on its own day), named in one sentence ("Handed in Der neue Nachbar (guided
+dialogue): 40%, 2 of 5 turns, 2 right, 6 min. Opens it."; a section that became ready: "Hallo!, words is ready: 85%,
+the bar is 80%. Opens it."; one with no address is a labelled group). "Details" under the group shows exactly what the teacher
+was told, closed by default. A receipt is `{kind, title, what, result, score?, secs?, href?}`, checked by
+`assistant.receipts_of` (at most 8, short strings, an address inside the app only); it is published with
+`assistant.user`, kept on the chat entry, and in `chat.jsonl`, so a reload and "Earlier messages" draw the same
+receipt. Receipts stay, like the teacher's card pills. An "[App]" message without receipts (one from before them, a
+card that couldn't be shown) stays the quiet event line, expandable to the full text.
 
 **Closing what the teacher opened sends nothing.** The learner may close a page or a card whenever they like. The
 status goes with their next message: the open page's own context says what is open now, the `open_card` section says
@@ -387,7 +458,7 @@ the teacher's cards, or a glance at the plan, isn't leaving.
 
 - `today` says when they last talked; `now` gives the time of day and how long since the learner's last message;
   `since_last_time` says how long they were away (a chat across midnight isn't away).
-- Card reports say how long a card took.
+- Reports say how long the learner was actually at it, where the app knows it (§11); otherwise nothing.
 - The prompt's Time section: greet for the time of day; late at night or short on time, keep it short and small; after
   hours away within a day, a quick "welcome back" and re-check what was open. After days away: read
   `since_last_time`, warm up on what slipped, and merge, drop or move overdue reminders rather than replay them all.
@@ -497,7 +568,7 @@ window cookie (§4) except `ag/tool`, which needs the secret.
 |---|---|
 | `GET ag/state[?peek=1]` | Runs `sweep`, starts today's plan when missing (not with `peek`) → `{thread, used, container, course, tasks (open), done_today (the tasks closed as done today, in the day's order), timeline (due), waiting, next_due, planning, planned, plan_wait, gap_days, screen, reviews_due}`. `plan_wait`: today's plan is missing and a planner is on it; false when it can't come (never used, idle a week, backing off, failed for the day) |
 | `POST ag/enter` | Sets `used`, then `ag/state` |
-| `GET ag/report?after=<ts>` | `{text, upto}` (§11) |
+| `GET ag/report?after=<ts>` | `{text, upto, receipts}` (§11) |
 | `GET ag/chat?before=<n>&limit=<n>` | Older turns for "Earlier messages" (at most 200 a page) → `{turns, total, more}` |
 | `GET ag/cards` | The days with cards (§6) |
 | `POST ag/again {ref}` | "Do it again" → `{card, sid, again}` |
@@ -518,11 +589,18 @@ python3 language/tools/check_agentic.py
 It covers the store (locking, atomic writes, a file that can't be read or is misshapen never overwritten, two
 processes at once); every timeline rule and limit and every op with its refusals; the gate and the unit payload's
 `teacher`; the containers and the card index; the context sections through the Coach (hashing, `since_last_time` once,
-`recent_chat`, the cap); reports and their claim; the conversation's log and its pages; the privacy rules in every
+`recent_chat`, the cap); reports and their claim; only completions reported (the classification covers every kind the
+app logs; progress alone sends nothing and goes with the next message, summed up and never repeated; a completion is
+one report with one receipt, the progress on the way folded in; a section crossing its bar; a card's conversation
+reported once, by the card, whether the teacher's, a saved drill's or a Playground card's, and `voice/start` keeping
+the card's `src` for its `speak` line; a conversation with no turn of the learner's is nothing; durations from active
+time, or none; a mixed review's unit and a word bank pack's title and page; the grammar step's mark told with its set;
+the same progress twice still sent with each message; the canvas's card context keeping `assess`, `tell`, `submit` and
+`src` as code); receipts checked, kept in the log and its pages; the conversation's log and its pages; the privacy rules in every
 other Claude process's arguments; the Learner Mind's ingest without the tool calls; a system prompt that stays the
 same all day; the assistant's hooks and the tool lines in the log; the thread's profile and its deletion; the launch
 link's cookie; what outlives a reset (a reply in flight, a window's old session, an old card's photo search);
-`de.activity` and `background_model`; and stage 2 (once a day, the claim and its takeover, the 7-day skip, stable ids,
+`de.activity` and its signal, and `background_model`; and stage 2 (once a day, the claim and its takeover, the 7-day skip, stable ids,
 every check on a bad answer, the back-off, the background thread, the model passed, the `de.agentic` event, and that
 a failure leaves `ag/state` and the context sections working). It prints each failed check and exits 1 if there were
 any. The other `check_*.py` scripts cover the rest of the course and should stay green with Tandem in place.

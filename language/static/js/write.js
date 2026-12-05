@@ -1,6 +1,6 @@
 // Deutsch · Write: a writing task, Claude's feedback (corrections, Goethe criteria, a model text), then a rewrite.
 import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, store, renderMarkdown } from "/js/core.js";
-import { de, job, sayBtn, bandName, studyKind, diffWords, deThread, ownKey, hubTabs, fold, fmtDate, fmtDuration, hardBreaks } from "./common.js";
+import { de, job, sayBtn, bandName, studyKind, activeSecs, diffWords, deThread, ownKey, hubTabs, fold, fmtDate, fmtDuration, hardBreaks } from "./common.js";
 
 const CRITERIA = { task: "Task", coherence: "Coherence", vocabulary: "Vocabulary", structures: "Structures" };
 // The writing part of each level's Goethe exam, in its real format and word counts (from the official Modellsätze).
@@ -37,6 +37,7 @@ export function writeTask(host, t) {
   writing = { t, rec: null };
   const draftKey = ownKey(`draft.${t.test ? `test.${t.test}` : t.unit || "free"}${t.testout ? ".testout" : ""}.${(t.task_en || "").slice(0, 40)}`);
   const started = Date.now();
+  let from = activeSecs(); // (the time at it since it opened, or since the last feedback: what Tandem's report says)
   const about = [t.testout ? "Test out" : "", t.min_words ? `at least ${t.min_words} words` : "", t.minutes ? `<span class="wt-clock"></span>` : ""].filter(Boolean).join(" · ");
   host.innerHTML = `<section class="card write-task">
       <div class="card-head"><h3>${t.test ? esc(t.label) : "Writing task"}</h3>${host.closest(".de-unit") ? "" : `<span class="chip">${esc(t.level || "")}</span>`}<span class="muted small">${about}</span></div>
@@ -66,8 +67,9 @@ export function writeTask(host, t) {
     btn.disabled = true;
     btn.innerHTML = `<span class="spark spin">${ICONS.spark}</span>Claude is reading…`;
     try {
-      const rec = await job("write", { unit: t.unit, level: t.level, task: taskText(t), points: t.points, text: box.value, minutes: Math.round((Date.now() - started) / 60000),
+      const rec = await job("write", { unit: t.unit, level: t.level, task: taskText(t), points: t.points, text: box.value, minutes: Math.round((Date.now() - started) / 60000), active: Math.round(activeSecs() - from),
         ...(t.testout ? { testout: true } : {}), ...(t.title ? { title: t.title } : {}) });
+      from = activeSecs();
       showFeedback($(".fb-host", host), rec, box);
       writing = { t, rec };
       store.set(draftKey, "");
@@ -146,7 +148,7 @@ export async function render(view, id, q) {
   const host = $("#task-host");
   const open = async (t) => { writeTask(host, t); host.scrollIntoView({ block: "start" }); $(".write-box", host).focus(); };
   $$(".task-row, .lb-suggest [data-free]", view).forEach((b) => b.onclick = async () => {
-    if (b.dataset.unit) { const d = await de("unit/" + b.dataset.unit); return open({ unit: d.unit.id, level: d.unit.level, ...d.unit.write, onDone: () => de(`unit/${d.unit.id}/step`, { step: "write" }) }); }
+    if (b.dataset.unit) { const d = await de("unit/" + b.dataset.unit); return open({ unit: d.unit.id, level: d.unit.level, ...d.unit.write, onDone: () => de(`unit/${d.unit.id}/step`, { step: "write", end: true }) }); }
     if (b.dataset.free) return open({ level: lvl, ...(FREE[lvl] || FREE.A1)[+b.dataset.free], onDone: exam ? (rec) => reportPart(host, exam, rec) : undefined });
     open({ level: lvl, task_en: "Write about anything: your day, an opinion, a story.", task_de: "Freies Schreiben", points: [], min_words: 20 });
   });

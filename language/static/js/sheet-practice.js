@@ -163,6 +163,7 @@ export async function render(view, sheet, bid) {
     const at = current ? order.findIndex((q) => q.id === current) : -1;
     runner = exerciseRunner($("#sp-run", body), order.map((q) => ({ ex: q.ex, topic: pointTitle(q), tag: TYPE_LABEL[q.ex.type] })), {
       answered, quiet, start: at >= 0 ? at : undefined,
+      sitting: { title: "Cheat-sheet practice", where: `sheet:${sheet}/${bid}`, href: location.hash },
       count: (t) => { $("#sp-count", body).textContent = t; },
       meta: (k) => `<span>${esc(pointTitle(order[k]))}</span><span aria-hidden="true">·</span><span>${record(order[k])}</span>${histBtn(order[k])}`,
       onAnswer: async (i, r) => {

@@ -217,11 +217,7 @@ select:not([multiple]):not([size]) {
 .week-parts span.some { background: var(--accent-soft); color: var(--accent-strong); }
 .week-parts span.full { background: var(--ok-soft); color: var(--ok); }
 .tabs { display: flex; gap: 2px; margin-bottom: 4px; overflow-x: auto; overflow-y: hidden; }
-/* Scrolls sideways when narrow, with a hairline scrollbar (the standard properties would override this size in Chrome). */
-.tabs { scrollbar-width: auto; scrollbar-color: auto; }
-.tabs::-webkit-scrollbar { height: 3px; }
-.tabs::-webkit-scrollbar-thumb { border: 0; border-radius: 3px; background: var(--scroll-thumb); }
-@supports (-moz-appearance: none) { .tabs { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; } }
+/* (scrolls sideways when narrow, with the app's one scrollbar: app.css) */
 .tab { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .tab:hover { color: var(--text); }
 .tab.on { color: var(--text); font-weight: 500; }

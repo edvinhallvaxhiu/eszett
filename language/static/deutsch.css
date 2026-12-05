@@ -589,7 +589,7 @@ a.chip.mk-src:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--bord
 .mw-filter { flex: none; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--field); color: var(--text); font: inherit; font-size: var(--fs-body); height: var(--ctl); }
 .mw-filter:focus { outline: none; border-color: var(--focus); }
 /* A row's edges are the filter box's edges, its label 1px from the placeholder's start; its focus ring stays inside the scroller. */
-.mw-tree { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 2px 0 24px; scroll-padding-bottom: 24px; font-size: var(--fs-body); }
+.mw-tree { flex: 1; min-height: 0; overflow-y: auto; padding: 2px 0 24px; scroll-padding-bottom: 24px; font-size: var(--fs-body); }
 .mw-dir, .mw-file { display: flex; align-items: center; gap: 6px; width: 100%; min-height: var(--ctl-sm); padding: 3px 12px; border: 0; border-radius: var(--r-item);
   background: none; color: var(--text-2); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
 :is(.mw-dir, .mw-file):focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
@@ -607,7 +607,7 @@ a.chip.mk-src:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--bord
 .mw-tree.filtering .mw-index { display: none; }
 .mw-draft { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); flex: none; margin-left: auto; }
 /* The page is reading text: on the page itself, not in a card. Both scrollers fade out at their lower edge, and under their upper edge once scrolled. */
-.mw-article { min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 0 24px 24px 0; }
+.mw-article { min-height: 0; overflow-y: auto; padding: 0 24px 24px 0; }
 .mw-tree, .mw-article { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); }
 :is(.mw-tree, .mw-article).scrolled { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 24px), transparent); }
 .mw-head-block { margin-bottom: 14px; }

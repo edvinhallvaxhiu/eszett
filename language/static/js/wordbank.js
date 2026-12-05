@@ -71,7 +71,7 @@ function renderPack(view, L, pack, known, nw) {
   const host = $("#learn-host", view);
   $("#learn", view)?.addEventListener("click", (e) => { off = learnSession(host, {
     intro: $(".words-intro", view),
-    post: (results) => de(`wordbank/${pack.id}/words`, { results }),
+    post: (results, extra) => de(`wordbank/${pack.id}/words`, { results, ...extra }),
     // Painted again through the router, and only while this page is still the one on screen.
     done: () => { refreshBadges(); if (host.isConnected) go(location.hash); } }, batchFor(e.currentTarget, today, unseen)); });
   pageContext.set(() => ({ label: `Deutsch · ${pack.title}`, thread: deThread(), context: { page: `Word bank pack ${pack.title} (${L})`, words: pack.words.map((w) => `${w.de} = ${w.en}`).join("; ") },

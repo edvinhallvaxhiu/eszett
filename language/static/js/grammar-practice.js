@@ -1,12 +1,14 @@
 // Exercises one at a time: a grammar rule's, a card's and a unit point's, with a running count. A rule's are fresh, written
 // by Claude for its page (deutsch.py _do_fresh), so they're never the unit's own.
 import { $, $$, esc, icon, ICONS, toast } from "/js/core.js";
-import { de, exercise, job } from "./common.js";
+import { de, exercise, job, sittingDone, activeSecs } from "./common.js";
 
 /** items: [{ex, key?, topic?, tag?}], plain exercises work too. answered: {index: ok}. onAnswer(i, result) saves one.
     count(text): the count, whenever it changes. end(el): fills what shows after the last one. quiet: don't take the focus.
-    meta(k, item): a line over exercise k (its own record, say), painted when it shows and after each answer. */
-export function exerciseRunner(host, items, { answered = {}, onAnswer, topic, count, end, start, quiet = false, meta }) {
+    meta(k, item): a line over exercise k (its own record, say), painted when it shows and after each answer.
+    sitting: {title, where, href}: in Tandem, reaching the end after answering here tells the teacher the set is done
+    (common.js sittingDone), once; a set opened already finished, or left midway, tells nothing. */
+export function exerciseRunner(host, items, { answered = {}, onAnswer, topic, count, end, start, quiet = false, meta, sitting }) {
   const list = items.map((x) => (x.ex ? x : { ex: x }));
   const open = list.findIndex((_, k) => answered[k] === undefined);
   let at = start ?? (open < 0 ? list.length : open);
@@ -15,6 +17,7 @@ export function exerciseRunner(host, items, { answered = {}, onAnswer, topic, co
       <div class="xr-end" hidden></div>
       <div class="xr-nav"><button class="btn xr-prev" type="button">${ICONS.arrowLeft}Back</button><span class="spacer"></span><button class="btn xr-next" type="button">Skip${ICONS.arrowRight}</button><span class="xr-check"></span></div></div></div>`;
   const stage = $(".xr-stage", host), mounted = new Map();
+  let here = 0, from = 0, told = false; // (answers given in this visit, the active time at the first of them, the end told)
   const paintMeta = () => { const el = $(".xr-meta", host); if (el) { el.innerHTML = at < list.length ? meta(at, list[at]) || "" : ""; el.hidden = !el.innerHTML; } };
   const paintCount = () => {
     const done = Object.keys(answered).length, right = Object.values(answered).filter(Boolean).length;
@@ -43,6 +46,11 @@ export function exerciseRunner(host, items, { answered = {}, onAnswer, topic, co
       const right = Object.values(answered).filter(Boolean).length;
       $(".xr-end", host).innerHTML = `<div class="xr-score"><b>${right}</b> of ${list.length} right</div><div class="xr-extra"></div>`;
       end?.($(".xr-extra", host));
+      if (sitting && here && !told) {
+        told = true;
+        const n = Object.keys(answered).length;
+        sittingDone({ what: "exercises", n, wrong: n - right, secs: activeSecs() - from, ...sitting });
+      }
     } else {
       let m = mounted.get(at);
       if (!m) {
@@ -50,6 +58,7 @@ export function exerciseRunner(host, items, { answered = {}, onAnswer, topic, co
         stage.appendChild(box);
         const api = exercise(box, item.ex, { n: i + 1, seed: i + 3, topic: item.topic || topic, answered: answered[i] === undefined ? null : { ok: answered[i] },
           onResult: async (r) => {
+            if (!here++) from = activeSecs();
             answered[i] = r.ok;
             paintCount();
             if (!r.judged && at === i) $(".xr-next", host).focus(); // Enter goes on to the next
@@ -83,6 +92,7 @@ export async function freshExercises(host, uid, gid, topic) {
     wait.innerHTML = "";
     exerciseRunner(list, d.exercises, { answered: { ...d.answered }, topic, count: (t) => { count.textContent = t; },
       onAnswer: (i, r) => de(`grammar/${uid}/${gid}/fresh/answer`, { i, ok: r.ok, topic: r.topic || topic }),
+      sitting: { title: topic, where: `grammar:${uid}/${gid}`, href: location.hash },
       end: (el) => { el.innerHTML = `<button class="btn primary" id="gp-new" type="button">${ICONS.spark}20 new exercises</button>`; $("#gp-new", el).onclick = () => write(true); } });
     const reset = $("#gp-reset", host);
     reset.hidden = false;

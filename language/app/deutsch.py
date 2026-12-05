@@ -16,6 +16,7 @@ Progress (personal, git-ignored) in language/content/progress/:
   generated/      practice items and readers Claude wrote on request
   vocab.json      the Vocabulary page's practice: each word's recent attempts (vocab.py). Apart from Review: no cards
   log.jsonl       activity, one event per line
+  answers.jsonl   every graded exercise of a unit or a rule: when, where, right or not (Tandem's progress: log_answer)
   mind/           what every role knows about the learner (mind.py)
   agentic/        Teacher mode's private plan and its conversation's log (agentic.py)
 
@@ -368,6 +369,16 @@ def _known(cards, w):
     return vocab.has_card(cards.get("w:" + norm_key(w["de"])))
 
 
+def _batch_end(req):
+    """A Words save's own end of the batch (the page's last save says so, with the batch's count and its active
+    seconds): the log line's extras, which make it the completion Tandem reports (Agentic.ACTIVITY "words")."""
+    if not req.get("end"):
+        return {}
+    ok = lambda v, hi: isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= hi
+    return {"end": True, **({"batch": int(req["batch"])} if ok(req.get("batch"), 5000) else {}),
+            **({"secs": int(req["secs"])} if ok(req.get("secs"), 6 * 3600) and req["secs"] >= 1 else {})}
+
+
 def _clipped(xs, n, width=60):
     """At most n of a request's strings, each at most width characters (what a record for the mind keeps)."""
     return [str(t)[:width] for t in xs or []][:n]
@@ -575,10 +586,23 @@ class DeutschAPI:
             return
         self.prog.mkdir(parents=True, exist_ok=True)
         ts = _now()
+        row = {"ts": ts, "type": kind, "detail": detail, **extra}
         with open(self.prog / "log.jsonl", "a", encoding="utf-8") as f:
-            f.write(json.dumps({"ts": ts, "type": kind, "detail": detail, **extra}, ensure_ascii=False) + "\n")
-        # (Teacher mode's page asks ag/report for what it means: the teacher hears what the learner finished)
-        self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": kind, "ts": ts})
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        # (Tandem's page asks ag/report when the learner completed something: signal is the line's class in
+        # Agentic.ACTIVITY, so progress and housekeeping never make the teacher take a turn)
+        self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": kind, "ts": ts, "signal": Agentic.activity_class(row)})
+
+    def log_answer(self, where, ok):
+        """One graded exercise in answers.jsonl ({ts, where, ok}; where: "unit:<id>" or "grammar:<unit>/<point>"): no log
+        line, so the course's own activity list stays as it was. Tandem counts them as progress (Agentic.ACTIVITY
+        "answer"): told with the learner's next message, or folded into the end of the set."""
+        if self.closed:
+            return
+        row = {"ts": _now(), "where": where, "ok": bool(ok)}  # (not rounded: Tandem's cursors compare it with log lines' times)
+        with open(self.prog / "answers.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": "answer", "ts": row["ts"], "signal": "progress"})
 
     def recent(self, n=12):
         try:
@@ -1012,7 +1036,8 @@ class DeutschAPI:
         st["reviewed"], which is the daily limit's count of review cards. ahead: a review card answered before it was
         due (Review ahead), "ahead": true."""
         ms = req.get("ms")
-        row = {"ts": round(_now(), 1), "id": card.get("id"), "grade": grade, "was": was,
+        # (ts as it is: Tandem compares it with log lines and its cursors, so a rounded one could fall before what came first)
+        row = {"ts": _now(), "id": card.get("id"), "grade": grade, "was": was,
                "ms": int(ms) if isinstance(ms, (int, float)) and not isinstance(ms, bool) and 0 <= ms < 36e5 else None,
                "mode": req.get("mode") if req.get("mode") in ("type", "voice") else None}
         if ahead:
@@ -1023,7 +1048,7 @@ class DeutschAPI:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
         # (as log() does for its lines: Tandem's page then reports the answers to the teacher; no log line, so the
         # course's own activity list stays as it was)
-        self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": "review", "ts": row["ts"]})
+        self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": "review", "ts": row["ts"], "signal": "progress"})
 
     def _review_rows(self, day):
         """A day's lines of reviews.jsonl, and when the log began (its first line). (None, None) with no log yet."""
@@ -1631,7 +1656,7 @@ class DeutschAPI:
             tried.append(attempt)
             del tried[:-vocab.MAX_ATTEMPTS]
             self._write(self.prog / "vocab.json", data)
-            self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": "vocab", "ts": attempt["t"]})  # (as log_review)
+            self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": "vocab", "ts": attempt["t"], "signal": "progress"})  # (as log_review)
         card = self.cards().get("w:" + key)
         st = vocab.strength(tried, card, now)
         return {**r, "head": e["head"], "plural": e["plural"],
@@ -2557,7 +2582,9 @@ class DeutschAPI:
                 else:
                     p["steps"].pop(step, None)
                 self.save(st)
-                self.log("step", f"{uid} · {step}")
+                # (end: the page saw the step through, so the teacher hears of it; a mark passed on the way, the grammar
+                # step's 80% or Sounds' half tried, is progress: Agentic.ACTIVITY)
+                self.log("step", f"{uid} · {step}", **({"end": True} if req.get("end") and req.get("done", True) else {}))
                 # Only the grammar step's answers teach the Mind something here: the words step, the speaking mission and
                 # the writing task send their own records, and reading or sounds marked done say nothing about the learner.
                 if req.get("done", True) and step == "grammar":
@@ -2628,6 +2655,7 @@ class DeutschAPI:
                 if req.get("topic"):  # (the rule's own exercises: filed under it)
                     self._mistake(st, req["topic"], ok=bool(req.get("ok")), src=f"unit:{uid}", key=f"fresh:{uid}:{gid}:{cur['set']}:{i}:{'ok' if req.get('ok') else 'x'}", point=gid)
                 self.save(st)
+                self.log_answer(f"grammar:{uid}/{gid}", req.get("ok"))
                 return 200, {"ok": True}
             if m := re.fullmatch(r"grammar/([a-z0-9-]+)/([a-z0-9-]+)/fresh/reset", path):
                 # The same exercises, blank again. What they did stays in the rule's progress.
@@ -2659,6 +2687,7 @@ class DeutschAPI:
                     point = gid if any(g["id"] == gid for g in (self.unit(uid) or {}).get("grammar") or []) else None
                     self._mistake(st, req["topic"], ok=bool(req.get("ok")), src=f"unit:{uid}", key=f"ex:{uid}:{req['key']}:{_today()}:{'ok' if req.get('ok') else 'x'}", point=point)  # (a retry the other way counts too)
                 self.save(st)
+                self.log_answer(f"unit:{uid}", req.get("ok"))
                 return 200, {"ok": True}
             if m := re.fullmatch(r"unit/([a-z0-9-]+)/check", path):
                 uid = m.group(1)
@@ -2712,7 +2741,7 @@ class DeutschAPI:
                 if seen >= len(u["words"]):
                     p["steps"]["words"] = p["steps"].get("words") or _now()
                 self.save(st)
-                self.log("words", f"{uid}: {len(req.get('results') or [])} words")
+                self.log("words", f"{uid}: {len(req.get('results') or [])} words", **_batch_end(req))
                 # (the page saves every 5 words: a session-long wait merges them into one ingest, not one Claude call each)
                 self._learn(f"unit:{uid}:words", {"results": [{"de": str(r.get("de"))[:60], "grade": r.get("grade")}
                                                               for r in req.get("results") or [] if isinstance(r, dict)][:60]},
@@ -2736,10 +2765,29 @@ class DeutschAPI:
                         cards[cid] = card
                 self.save_cards(cards)
                 self.save(st)
-                self.log("words", f"{pack['id']}: {len(req.get('results') or [])} words")
+                self.log("words", f"{pack['id']}: {len(req.get('results') or [])} words", **_batch_end(req))
                 return 200, {"known": sum(1 for w in pack["words"] if _known(cards, w)), "n": len(pack["words"])}
             if path == "vocab/answer":
                 return 200, self.vocab_answer(req, self.learner_level(st)[0])
+            if path == "sitting":
+                # Tandem: a sitting reached its end on its page (Review's or Vocabulary's queue empty, an exercise set's
+                # last one answered). Its answers on the way were progress; this line is the completion the teacher
+                # hears of (Agentic.ACTIVITY "sitting"). Only Tandem's pages send it: the course's own log is as before.
+                what = req.get("what")
+                if what not in ("review", "vocab", "exercises"):
+                    return 400, {"error": "unknown sitting"}
+                num = lambda v, hi: max(0, min(hi, int(v))) if isinstance(v, (int, float)) and not isinstance(v, bool) else 0
+                n, wrong, secs = num(req.get("n"), 5000), num(req.get("wrong"), 5000), num(req.get("secs"), 6 * 3600)
+                if not n:
+                    return 200, {"ok": False}  # (nothing answered: nothing done)
+                title = " ".join(str(req.get("title") or "").split())[:120]
+                where, href = str(req.get("where") or ""), str(req.get("href") or "")
+                label = {"review": "Review", "vocab": "Vocabulary", "exercises": title or "Exercises"}[what]
+                self.log("sitting", f"{label} · {n} answered · {min(wrong, n)} wrong", what=what, n=n, wrong=min(wrong, n),
+                         **({"secs": secs} if secs else {}), **({"title": title} if title else {}),
+                         **({"where": where} if re.fullmatch(r"(unit|grammar|sheet):[\w/.-]{1,80}", where) else {}),
+                         **({"href": href} if re.fullmatch(r"#/de/[\w/?=&.:-]{0,160}", href) else {}))
+                return 200, {"ok": True}
             if m := re.fullmatch(rf"level/({LEVEL_RX})/part", path):
                 # One part of a level's Prüfung: Lesen and Hören from their sets, Sprechen and Schreiben from the simulations.
                 lvl, part, score = m.group(1), req.get("part"), float(req.get("score") or 0)
@@ -3759,7 +3807,10 @@ class DeutschAPI:
             if st["settings"]["auto_cards"]:
                 self._mistake_cards(out.get("errors") or [], f"writing {wid}",
                                     lambda wrong: {"task": task, "sentence": _sentence_with(req.get("text") or "", wrong)})
-        self.log("write", task[:80])
+        active = req.get("active")
+        self.log("write", task[:80], id=wid, words=record["words"], **({"unit": req["unit"]} if req.get("unit") in self.meta else {}),
+                 **({"band": record["band"]} if isinstance(record["band"], (int, float)) else {}),
+                 **({"secs": int(active)} if isinstance(active, (int, float)) and not isinstance(active, bool) and 1 <= active <= 6 * 3600 else {}))
         self._take(out, "write:" + wid, "write")
         self._learn("write:" + wid)
         return record
@@ -3896,6 +3947,9 @@ class DeutschAPI:
         u = self.unit(uid) if uid in self.meta else None
         seq = self.start_seq = self.start_seq + 1
         system, opener, meta = self.talk_prompt(st, mode, u, req)
+        src = str(req.get("src") or "")
+        if re.fullmatch(r"playground [\w-]{1,40} #\d{1,4}|drill [\w-]{1,40}", src):  # (a card's conversation: its log line is the card's)
+            meta["src"] = src
         if seq != self.start_seq:  # a reload or a quick back and forth started another while this one planned: that one stands
             return {"session": None}
         if self.closed:  # the profile was removed while the goals were planned: no partner process for it to keep
@@ -4177,7 +4231,9 @@ class DeutschAPI:
             if d and st["settings"]["auto_cards"]:
                 self._mistake_cards(d.get("errors") or [], f"speaking {sid}",
                                     lambda said: {"task": t.meta["title"], **_turn_context(turns, said)})
-        self.log("speak", f"{t.meta['title']} · {round(minutes)} min")
+        # (turns: one where the learner never spoke isn't work to report; src: a card's, which the card reports itself)
+        self.log("speak", f"{t.meta['title']} · {round(minutes)} min", id=sid, turns=len(mine), mins=round(minutes, 1), mode=t.meta["mode"],
+                 **({"unit": t.meta["unit"]} if t.meta.get("unit") else {}), **({"src": t.meta["src"]} if t.meta.get("src") else {}))
         if record["debrief"]:
             d = record["debrief"]
             self._take(d, "talk:" + sid, "debrief")

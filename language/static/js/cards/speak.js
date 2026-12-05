@@ -289,9 +289,10 @@ function roleplay(body, spec, ctx) {
       ${feedback(ctx.result?.feedback)}`;
     return;
   }
+  const startFoot = `<button type="button" class="btn primary sp-rp-start">${ICONS.mic}<span>Start the conversation</span></button>
+      <span class="muted small">Your partner speaks first. Press Speak to answer, or type.</span>`;
   body.innerHTML = `${head(false)}<div class="sp-log" hidden aria-live="polite"></div>
-    <div class="sp-rp-foot"><button type="button" class="btn primary sp-rp-start">${ICONS.mic}<span>Start the conversation</span></button>
-      <span class="muted small">Your partner speaks first. Press Speak to answer, or type.</span></div>
+    <div class="sp-rp-foot">${startFoot}</div>
     <div class="sp-out"></div>`;
   const log = $(".sp-log", body), foot = $(".sp-rp-foot", body), out = $(".sp-out", body);
   let sid = null, rec = null, off = null, exam = null, dead = false, ended = false, waiting = false, replyText = "", replyEl = null;
@@ -346,11 +347,25 @@ function roleplay(body, spec, ctx) {
   // The debrief scores it: the goals reached (live or as the debrief judged them) and the level the speaking showed.
   const end = async () => {
     if (ended) return;
+    // Tandem's teacher's card (its src) with nothing said: no conversation to hand in. The partner goes, and the card is
+    // as it was, to start again (closing it isn't finishing it: the teacher hears it is still open with the learner's
+    // next message). A Playground or saved card is handed in as before, its teacher told "0 turns".
+    if (/^playground ag-/.test(ctx.src || "") && !turns.some((t) => t.who === "you")) {
+      if (sid) de("voice/drop", { session: sid }).catch(() => {});
+      close();
+      sid = null;
+      turns.length = 0; speechSecs.length = 0; met.clear();
+      $$(".sp-goals li", body).forEach((li) => li.classList.remove("done"));
+      log.replaceChildren(); log.hidden = true;
+      foot.innerHTML = startFoot;
+      $(".sp-rp-start", foot).onclick = start;
+      return toast("Nothing was said, so nothing was handed in. Start again when you're ready.");
+    }
     ended = true;
     close();
     foot.innerHTML = `<div class="pg-working"><span class="spark spin">${ICONS.spark}</span>Claude is writing your feedback…</div>`;
-    let d = null;
-    try { d = (await job("voice/end", { session: sid, speech_secs: speechSecs })).debrief; } catch (e) { toast(e.message); }
+    let d = null, mins = 0;
+    try { const rec = await job("voice/end", { session: sid, speech_secs: speechSecs }); d = rec.debrief; mins = rec.minutes || 0; } catch (e) { toast(e.message); }
     (d?.goals_met || []).forEach((n) => tick([n]));
     const frac = goals.length ? met.size / goals.length : 0;
     const fit = d?.band ? Math.min(1, d.band / (levelNum(spec.level) || 3)) : 0;
@@ -361,6 +376,7 @@ function roleplay(body, spec, ctx) {
       points: goals.map((g, i) => ({ point: g, met: met.has(i + 1) })) };
     foot.innerHTML = "";
     const result = { score, band: d?.band, errors, feedback: fb, secs: Math.round(speechSecs.reduce((a, b) => a + b, 0)), answers: { turns, debrief: d },
+      active: Math.round(mins * 60), // (the conversation's own minutes: what the canvas's report says it took)
       summary: clip(`Role-play: ${met.size}/${goals.length} goals${d?.band ? `, ~${bandName(d.band)}` : ""}. ${d ? d.summary : `Only ${turns.filter((t) => t.who === "you").length} turns: no debrief.`}`) };
     // The conversation can't be ended twice: a failed submit offers to hand in the same result again.
     const retry = async () => {
@@ -373,14 +389,14 @@ function roleplay(body, spec, ctx) {
     await retry();
   };
 
-  $(".sp-rp-start", foot).onclick = async (e) => {
+  const start = async (e) => {
     const b = e.currentTarget;
     b.disabled = true;
     b.innerHTML = `<span class="spark spin">${ICONS.spark}</span><span>Getting your partner ready…</span>`;
     let sess;
     try {
       sess = await de("voice/start", { mode: "roleplay", title: spec.title || "Role-play", setting: spec.setting, role: spec.role + (FORMAT[spec.format] || ""),
-        goals, opener: spec.opener, useful, level: spec.level, plan: false }); // the card's goals are set: no planner before it
+        goals, opener: spec.opener, useful, level: spec.level, plan: false, src: ctx.src }); // the card's goals are set: no planner before it
     } catch (err) { toast(err.message); b.disabled = false; b.innerHTML = `${ICONS.mic}<span>Start the conversation</span>`; return; }
     if (!sess.session) { // (another start, in another window, overtook this one)
       toast("A conversation was started in another window. Try again here when it's over.");
@@ -421,6 +437,7 @@ function roleplay(body, spec, ctx) {
     add("partner", opener);
     speak(opener);
   };
+  $(".sp-rp-start", foot).onclick = start;
 
   return () => {
     dead = true;
@@ -458,8 +475,9 @@ function dialogue(body, spec, ctx) {
         summary: d ? d.summary : "Too short for a review: say a few more turns next time.",
         points: turns.map((x) => ({ point: x.better, met: x.ok })) };
       const help = { task: "the task only", guide: "the English guide", model: "the German shown" }[r?.help] || "help";
+      // (active: the conversation's own minutes, which the canvas's report says; not the hours the card stood open)
       const result = { score, band: d?.band, errors, feedback: fb, answers: { record: stored.done, help: r?.help },
-        secs: Math.round((r?.minutes || 0) * 60),
+        secs: Math.round((r?.minutes || 0) * 60), active: Math.round((r?.minutes || 0) * 60),
         summary: clip(`Guided dialogue with ${help}: ${turns.length} of ${spec.beats.length} turns taken, ${right} right. ${d ? d.summary : "No review."}`) };
       const hand = async () => {
         try { await ctx.submit(result); } catch (e) {
@@ -478,7 +496,7 @@ function dialogue(body, spec, ctx) {
       <button type="button" class="btn primary sp-gd-start">${ICONS.mic}<span>Start the dialogue</span></button></div>`;
   $$("[data-h]", body).forEach((b) => (b.onclick = () => { help = b.dataset.h; $$("[data-h]", body).forEach((x) => x.classList.toggle("on", x === b)); }));
   $(".sp-gd-start", body).onclick = () => {
-    sessionStorage.setItem(GUIDED_CARD, JSON.stringify({ key: ctx.key, back: location.hash,
+    sessionStorage.setItem(GUIDED_CARD, JSON.stringify({ key: ctx.key, back: location.hash, src: ctx.src,
       spec: { title: spec.title, level: spec.level, setting_en: spec.setting_en, role: spec.role, opener: spec.opener, beats: spec.beats } }));
     location.hash = `#/de/speak?mode=guided&help=${help}`;
   };

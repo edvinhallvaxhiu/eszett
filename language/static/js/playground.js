@@ -4,7 +4,7 @@
 // appears here. When the learner submits it, the teacher is told how it went and adds the next one.
 import { $, $$, esc, icon, ICONS, pageContext, toast, confirmDialog, modal, go, store, ago, apiHeaders, isoDate } from "/js/core.js";
 import { setCardNav, enterTeacherMode, takeEntered, setCardDay } from "/js/teacher-mode.js";
-import { de, job, onServer, studyKind, profileId, ownKey, hubTabs, fmtDate, fmtDuration } from "./common.js";
+import { de, job, onServer, studyKind, activeSecs, profileId, ownKey, hubTabs, fmtDate, fmtDuration } from "./common.js";
 import { renderCard, TYPES, META, scoreBadge } from "./cards/index.js";
 
 const IDEAS = ["Speaking and listening", "My weak spots", "Exam practice", "Something about my work", "Grammar I keep getting wrong"];
@@ -95,6 +95,21 @@ export function wireRail(rail, tip, host, { cards, onPick, side = "right", keys 
    day (ag-YYYYMMDD, language/app/agentic.py); a past day's are for looking back (finished ones with their feedback), and
    any of them can be done again on today's canvas. */
 export const dayOfSid = (sid) => `${sid.slice(3, 7)}-${sid.slice(7, 9)}-${sid.slice(9, 11)}`;
+/** A teacher's card handed in, as the learner's receipt in Tandem's chat (assistant.js draws it): what it was, and
+    how it went in a few words (the score is a badge of its own). */
+export function cardReceipt(card, result, active, href) {
+  const s = card.spec, fb = result?.feedback || {}, pts = fb.points || [];
+  const count = (xs, f) => xs.filter(f).length;
+  let line = "";
+  if (s.type === "dialogue") line = `${pts.length} of ${(s.beats || []).length || pts.length} turns · ${count(pts, (p) => p.met)} right`;
+  else if (s.type === "roleplay") line = `${count(result?.answers?.turns || [], (t) => t.who === "you")} turns · ${count(pts, (p) => p.met)} of ${pts.length} goals`;
+  else if (result?.errors?.length) line = `${result.errors.length} to look at`;
+  else if (typeof result?.score !== "number") line = "Handed in";
+  const what = s.type === "dialogue" ? "Guided dialogue" : TYPES[s.type]?.[0] || s.type;
+  return { kind: "card", title: s.title || what, what, result: line, href,
+    ...(typeof result?.score === "number" ? { score: Math.max(0, Math.min(1, result.score)) } : {}),
+    ...(active >= 1 ? { secs: Math.round(active) } : {}) };
+}
 export const dayLabel = (day, today) => (day === today ? "Today" : new Date(day + "T12:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }));
 export async function renderTandem(view, day, n) {
   studyKind("study");
@@ -290,7 +305,9 @@ async function canvas(view, sid, opts = {}) {
   });
 
   const ctxFor = (card) => ({
-    mode: "session", key: `${sid}.${card.n}${card.rev ? `.${card.rev}` : ""}`, imageUrl, assess: (p) => assessFn({ ...p, sid }), tell: (text) => tell(text, sess.thread),
+    mode: "session", key: `${sid}.${card.n}${card.rev ? `.${card.rev}` : ""}`, imageUrl,
+    // (src: a conversation run for the card is the card's, and its line is reported with it)
+    src: `playground ${sid} #${card.n}`, assess: (p) => assessFn({ ...p, sid }), tell: (text) => tell(text, sess.thread),
     submit: (result) => submit(card, result),
     onSaveDrill: async () => {
       const r = await de("pg/drills/save", { sid, n: card.n });
@@ -301,6 +318,9 @@ async function canvas(view, sid, opts = {}) {
 
   const submit = async (card, result) => {
     if (card.state === "done") return; // (a second click while the first was on its way)
+    // (the time the learner was at it: a conversation's own minutes, else the study clock since they first touched it)
+    const at = touched.get(`${card.n}.${card.rev || 0}`);
+    const active = Number.isFinite(result.active) ? result.active : at != null ? activeSecs() - at : null;
     await sendTime(); // first: a wrap card ends the session, and an ended session's clock takes no more
     // (with the version done: a card the teacher replaced meanwhile keeps its number, and the server refuses the mix-up)
     const { card: done } = await de(`pg/session/${sid}/submit`, { n: card.n, rev: card.rev || 0, result });
@@ -316,11 +336,12 @@ async function canvas(view, sid, opts = {}) {
       const errs = (done.result?.errors || result.errors || []).filter((e) => e.wrong && e.right).slice(0, 6);
       const what = s.type === "choice" ? `They chose: "${result.choice}". Make that the next card.` : (done.result?.summary || result.summary || "") +
         (errs.length ? `\nTheir errors:\n${errs.map((e) => `- ${e.wrong} → ${e.right}${e.topic ? ` (${e.topic})` : ""}`).join("\n")}` : "");
-      const took = box && done.done_at && card.created ? Math.round((done.done_at - card.created) / 60) : null; // (minutes, from the server's times)
       // (a card of another day, one left open past midnight: today has a card of that number too)
-      const now = isoDate(), which = box && dayOfSid(sid) !== now ? `Card ${card.n} of ${dayLabel(dayOfSid(sid), now)}` : `Card ${card.n}`;
-      tellTeacher(box ? `[App] ${which} (${s.type} · ${s.title || ""}) done${took != null ? `, took ${took < 1 ? "under a minute" : took === 1 ? "1 min" : `${took} min`}` : ""}. ${what}`
-        : `[Playground] Card ${card.n} (${s.type} · ${s.title || ""}) done. ${what}\nAdd the next card.`);
+      const now = isoDate(), which = box && dayOfSid(sid) !== now ? `Card ${card.n} of ${dayOfSid(sid)}` : `Card ${card.n}`;
+      const took = active == null || active < 1 ? "" : active < 60 ? " (active under a minute)" : ` (active ${Math.round(active / 60)} min)`; // (as the receipt says it)
+      if (box) tell(() => `[App] ${which} (${s.type} · ${s.title || ""}) done${took}. ${what}`,
+        sess.thread, "canvas", { receipts: [cardReceipt(card, done.result || result, active, `#/de/tandem/cards/${dayOfSid(sid)}/${card.n}`)] });
+      else tellTeacher(`[Playground] Card ${card.n} (${s.type} · ${s.title || ""}) done. ${what}\nAdd the next card.`);
     }
   };
 
@@ -381,6 +402,14 @@ async function canvas(view, sid, opts = {}) {
     pill.innerHTML = waiting() ? `Card ${latest()} is ready${ICONS.arrowRight}` : `${ICONS.arrowRight}Back to card ${latest()}`;
   };
 
+  // Tandem: when the learner first touched each card (the study clock's count then), so its report says how long they
+  // were at it, not the hours it stood open. A card touched before a reload says no time: none is known.
+  const touched = new Map(); // "n.rev" -> activeSecs() at the first touch
+  if (box) for (const t of ["pointerdown", "keydown", "input"]) stage.addEventListener(t, (e) => {
+    const n = +e.target.closest?.(".pg-slot")?.dataset.n, c = sess.cards.find((x) => x.n === n);
+    if (c && c.state !== "done" && !touched.has(`${n}.${c.rev || 0}`)) touched.set(`${n}.${c.rev || 0}`, activeSecs());
+  }, true);
+
   const paint = () => {
     paintHead();
     const ns = new Set(sess.cards.map((c) => c.n));
@@ -433,7 +462,10 @@ async function canvas(view, sid, opts = {}) {
     btn.disabled = true;
     try {
       const r = await de("ag/again", { ref: `${sid}#${card.n}` });
-      tell(`[App] The learner chose to do ${sid}#${card.n} (${card.spec.type} · ${card.spec.title || ""}) again: it's card ${r.card.n} on today's canvas.`, sess.thread, "app");
+      // (the card by its number and day, as the learner knows it; the teacher's prompt says how that maps to its ref)
+      const of = dayOfSid(sid) === isoDate() ? "of today" : `of ${dayOfSid(sid)}`, href = `#/de/tandem/cards/${dayOfSid(r.sid)}/${r.card.n}`;
+      tell(`[App] The learner chose to do card ${card.n} ${of} (${card.spec.type} · ${card.spec.title || ""}) again: it's card ${r.card.n} on today's canvas.`, sess.thread, "app",
+        { receipts: [{ kind: "again", title: card.spec.title || TYPES[card.spec.type]?.[0] || "Card", what: TYPES[card.spec.type]?.[0] || card.spec.type, href }] });
       go(`#/de/tandem/cards/${dayOfSid(r.sid)}/${r.card.n}`);
     } catch (e) { btn.disabled = false; toast(e.message); }
   };

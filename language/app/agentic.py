@@ -44,7 +44,7 @@ Files, in the learner's progress folder:
                         plan_note: {day, text}, container, epoch (a new one at every reset: a page's session from
                         before it is never resumed)}
                         a task: {id, text, why, target, from, created, status: open|done|deferred|dropped, day, closed?}
-  agentic/chat.jsonl    every turn of the endless conversation {ts, role, text, origin, srv}: the visible log, and the
+  agentic/chat.jsonl    every turn of the endless conversation {ts, role, text, origin, srv, receipts?}: the visible log, and the
                         recap after a lost session (srv: the server process that wrote it). A reply's text has one
                         marker line per tool call ("[open_page: Opened: …]", MARKER), so the recap says what was done;
                         "Earlier messages" (chat_page) leaves them out
@@ -96,10 +96,11 @@ BACKLOG_SHOWN = 15        # waiting reminders listed to the teacher (the rest co
 DUE_SHOWN = 10            # due reminders listed in full (the rest counted: with their notes they'd crowd out the page's sections)
 TASKS_KEEP_DAYS = 30      # closed tasks are forgotten after this
 WHY_MAX, NOTE_MAX = 200, 400
-# What the learner did, as log.jsonl names it, and how a report says it. The rest (levels, unparked, clear…) is housekeeping.
-WORK = {"step": "Unit step", "check": "Check", "words": "Words", "speak": "Speaking", "write": "Writing",
-        "playground": "Playground card", "input": "Listen & read", "level": "Level test", "testout": "Test out",
-        "sheet-practice": "Cheat-sheet practice", "tests": "Practice test"}
+STEP_NAMES = {"words": "Words", "grammar": "Grammar", "read": "Read and listen", "sounds": "Sounds", "speak": "Speaking mission",
+              "write": "Writing task", "check": "Check"}  # (a unit's steps and sections, as its pages name them)
+# A step the page marks done on the way, before the learner is through with it: what the mark was (they may go on).
+STEP_MARKS = {"grammar": "80% of its exercises answered; they may still be practising", "sounds": "half of its sounds tried"}
+SINCE_CHUNK = 120      # seconds: lines of one piece of work (a check and its Test out, a text and its step) come this close
 # Server sections that come and go: their absence isn't "no longer on screen" (dropped from the hashes instead).
 TRANSIENT = ("since_last_time", "missed_chat", "recent_chat")
 NOW_PAUSE = 20 * 60  # a gap since the learner's last message worth saying (a normal back-and-forth says nothing)
@@ -182,7 +183,8 @@ def _card_schema(what):
 
 TOOLS = [
     {"name": "open_page", "description": "Open one of the course's own pages in the panel beside the chat, for the learner to work on. "
-     "Then end your turn and wait for the [App] report.", "inputSchema": {"type": "object", "required": ["href"], "additionalProperties": False, "properties": {
+     "Then end your turn: an [App] report comes when they complete what it offers (some pages offer no completion, a rule's "
+     "explanation or a cheat sheet to read: what they did there comes with their next message).", "inputSchema": {"type": "object", "required": ["href"], "additionalProperties": False, "properties": {
          "href": {"type": "string", "description": "Today #/de; a unit #/de/unit/<id> or one of its steps #/de/unit/<id>/<words|grammar|read|sounds|"
                   "speak|write|check|testout>; a grammar rule #/de/grammar/<unit id>/<grammar id> or its practice (+ /practice); a cheat "
                   "sheet #/de/grammar/sheets/<a1…c1 or a topic sheet id>; #/de/review, #/de/vocab, #/de/speak, #/de/write, #/de/input; "
@@ -323,9 +325,10 @@ class Agentic:
         self._held = 0  # _locked's depth (only ever one thread inside: it holds de.lock)
         self._cache = (None, None)
         self._reported = 0.0  # the latest log line an ag/report covered (in memory: what since_last_time leaves out)
-        # The latest work a report was handed out for (every Tandem window asks; only the first gets the text) and the
-        # lock that makes its read and advance one step.
+        # The latest work a report was handed out for, or a message's since_last_time told (every Tandem window asks;
+        # only the first gets the text), and the lock that makes its read and advance one step.
         self._claimed = 0.0
+        self._told = (0.0, None)  # (when, the section states then): the last report's, the baseline for "became ready"
         self._report_lock = threading.Lock()
         # This server process's own part of the one conversation (the Mac app and ./run.sh each keep their own Claude
         # process for it): its id on the chat rows it writes, and the time and section states of its last turn, so it
@@ -795,25 +798,7 @@ class Agentic:
 
     def _reviews_since(self, t0):
         """reviews.jsonl's answers after t0 (from its end)."""
-        try:
-            with open(self.de.prog / "reviews.jsonl", "rb") as f:
-                f.seek(0, os.SEEK_END)
-                f.seek(max(0, f.tell() - 2_000_000))
-                lines = f.read().decode("utf-8", "replace").splitlines()
-        except OSError:
-            return []
-        out = []
-        for line in reversed(lines):
-            try:
-                r = json.loads(line)
-            except ValueError:
-                continue
-            if not isinstance(r, dict) or not isinstance(r.get("ts"), (int, float)):
-                continue
-            if r["ts"] <= t0:
-                break
-            out.append(r)
-        return out[::-1]
+        return self._jsonl_since("reviews.jsonl", t0)
 
     def _line_unit(self, r):
         """The unit (and section) a log line is about: "a1-03 · grammar" (a step), "a1-03: 85%" (a check), "a1-03: 12
@@ -920,7 +905,7 @@ class Agentic:
                     continue
                 u, s = self._line_unit(r)
                 if u == uid and (not sec or s == sec or r.get("type") == "testout"):
-                    n += self._note(x, f"{_date(r['ts'])}: {WORK.get(r.get('type'), r.get('type'))} {r.get('detail')}", None)
+                    n += self._note(x, f"{_date(r['ts'])}: {self._label(r.get('type'))} {r.get('detail')}", None)
             newest = max((r["ts"] for r in log), default=0)
             if newest > mark:
                 x["log_ts"] = newest
@@ -1662,29 +1647,23 @@ class Agentic:
         gap = (_day() - _date(t0)).days
         if gap >= 1 and _now() - t0 > AWAY_MIN:  # (a new date alone isn't away: a chat across midnight goes on)
             out["away"] = f"{gap} day{'' if gap == 1 else 's'} since your last turn ({_date(t0)})"
-        cut = max(t0, self._reported)
-        lines = [r for r in self._log_since(cut) if r.get("type") in WORK and not self._is_container(r)
-                 and not (r.get("type") == "tests" and re.match(r"(added|replaced|deleted) ", str(r.get("detail"))))]
-        if lines:
-            groups = []
-            for r in lines:
-                label = WORK[r["type"]]
-                if groups and groups[-1][0] == label:
-                    groups[-1][1].append(str(r.get("detail") or ""))
-                else:
-                    groups.append((label, [str(r.get("detail") or "")]))
-            rows = [f"{label}: " + "; ".join(_clean(d, 80) for d in ds[:6]) + (f"; +{len(ds) - 6} more" if len(ds) > 6 else "")
-                    for label, ds in groups]
-            out["their_work"] = rows[-SINCE_LINES:]
-        rv = self._reviews_since(cut)
-        if rv:
-            again = sum(1 for r in rv if r.get("grade") == 1)
-            out["reviews_done"] = f"{len(rv)} review answers ({again} Again)"
+        # The learner's work since then that no delivered report told (ACTIVITY): what they finished, here or in the
+        # manual course, and what is still under way (words saved midway, answers), summed up. The teacher's own
+        # cards are the canvas's to report.
+        rows, _ = self._work(max(t0, self._reported))
+        done, rest = self._digest(rows)
+        if done:
+            out["their_work"] = [self._describe(g)[0] for g in done][-SINCE_LINES:]
+        under_way = self._progress_line(rest)
+        if under_way:
+            out["in_progress"] = under_way
         gone = [f"reminder {x['id']}: {_clean(x['text'], 80)}" for x in data["timeline"] if x.get("removed_by") == "learner" and (x.get("closed") or 0) > t0]
         gone += [f"task {t['id']}: {_clean(t.get('text'), 80)}" for t in data["tasks"] if t.get("removed_by") == "learner" and (t.get("closed") or 0) > t0]
         if gone:  # (on their Memories page: they don't want it; don't bring it back as it was)
             out["removed_by_the_learner"] = gone
         now_states = self._snapshot(st, data)
+        if self._told[1] is not None and self._told[0] >= (t0 or 0) and self._reported >= self._told[0]:
+            before = self._told[1]  # (a delivered report already said where the sections stood then: from there)
         changed = [f"{u} {k}: {before[u][k]} → {s}" for u, ks in now_states.items() if u in before
                    for k, s in ks.items() if before[u].get(k) and before[u][k] != s]
         if changed:
@@ -1710,7 +1689,95 @@ class Agentic:
         work up to there is left out of since_last_time. Only then: a report the page fetched and dropped moves nothing."""
         self._reported = max(self._reported, float(upto or 0))
 
+    def told_until(self, ts):
+        """A message's since_last_time told the teacher the work until ts (Coach.context_block): no report hands it out
+        again, a report still waiting to be asked for included (the claim, as report() keeps it)."""
+        with self._report_lock:
+            self._claimed = max(self._claimed, float(ts or 0))
+
     # -- reports from the app: what the learner finished ------------------------------------------------
+    #
+    # Every kind of line DeutschAPI.log writes, and the answers that write none (Review's reviews.jsonl, Vocabulary's
+    # vocab.json, the graded exercises' answers.jsonl), by what it means to the teacher. The one table report() (what
+    # makes an "[App]" message), since_last_time (what goes with the learner's next message) and the page's onActivity
+    # (the `signal` deutsch.log puts on de.activity, activity_class) all read:
+    #   done      the learner completed something: it is reported now
+    #   progress  part of something under way: nothing by itself; it goes with the learner's next message
+    #             (since_last_time's in_progress), or with the next report ("Also since your last turn"), once
+    #   card      a card of the teacher's own (its line, and a conversation run for it): the canvas reports it
+    #   none      not the learner's work (housekeeping, Claude writing questions)
+    # `is` is the class, or a function of the line where only the page could tell (its `end`: it saw the end).
+    ACTIVITY = {
+        # (end: the words step after the batch that finished it, all of a text's questions answered, Sounds' "Mark as
+        # done", a writing task's feedback. Without it: the grammar step's 80% mark or Sounds' half tried, milestones
+        # passed while the learner goes on)
+        "step": {"label": "Unit step", "is": lambda r: "done" if r.get("end") else "progress"},
+        # (saved every 5 words, so stopping midway keeps them; the batch's last save says end, with the batch's count)
+        "words": {"label": "Words", "is": lambda r: "done" if r.get("end") else "progress"},
+        # (in Tandem, a page whose sitting reached its end says so: Review's or Vocabulary's queue empty, an exercise
+        # set's last one answered; its answers on the way were progress)
+        "sitting": {"label": "Finished", "is": "done"},
+        "check": {"label": "Check", "is": "done"},  # (a unit's Check, Test out's, a mixed review)
+        "testout": {"label": "Test out", "is": "done"},  # (with the check, text or conversation that settled it)
+        # (a conversation that reached its end or review; one where the learner never spoke isn't work (its `turns`), and
+        # one run for a card (its `src`: a Playground or saved card's; the teacher's own are `card` already) is the card's,
+        # whose own "playground" line reports it once it is handed in)
+        "speak": {"label": "Speaking", "is": lambda r: "none" if r.get("turns") == 0 or r.get("src") else "done"},
+        "write": {"label": "Writing", "is": "done"},  # (a round of feedback on a text)
+        "playground": {"label": "Playground card", "is": "done"},  # (a Playground or saved card; the teacher's are `card`)
+        "input": {"label": "Listen & read", "is": "done"},  # (time logged: a podcast lesson, a real item, by hand)
+        "level": {"label": "Level test", "is": "done"},  # (a level test, or a part of the Prüfung)
+        "tests": {"label": "Practice test", "is": lambda r: "none" if re.match(r"(added|replaced|deleted) ", str(r.get("detail") or "")) else "done"},
+        "sheet-practice": {"label": "Cheat-sheet practice", "is": "none"},  # (Claude wrote new questions; answers log nothing)
+        "leech": {"label": "Set aside", "is": "none"},  # (a card Review set aside midway)
+        "clear": {"label": "Kept as clear", "is": "none"},
+        "levels": {"label": "Cards levelled", "is": "none"},
+        "unparked": {"label": "Cards back in Review", "is": "none"},
+        "review": {"label": "Review", "is": "progress"},  # (reviews.jsonl: an answer)
+        "vocab": {"label": "Vocabulary", "is": "progress"},  # (vocab.json: an answer)
+        "answer": {"label": "Exercises", "is": "progress"},  # (answers.jsonl: a graded exercise of a unit or a rule)
+    }
+    # A line that is part of another piece of work, not one of its own, when it comes within SINCE_CHUNK of it: a step
+    # with the words, text or conversation that finished it; Test out with what settled it; a Prüfung or practice test
+    # part with the text or conversation it scored. Their order in a group: the first of these names it.
+    LEADS = ("words", "write", "speak", "check", "tests", "level", "sitting", "playground", "input", "step", "testout")
+    PART_OF = ("step", "testout", "level", "tests")
+
+    @classmethod
+    def activity_class(cls, r):
+        """ACTIVITY's class of one row: "done", "progress", "card" or "none" (a kind it doesn't name: none)."""
+        if cls._is_container(r):
+            return "card"
+        a = cls.ACTIVITY.get(r.get("type"))
+        if not a:
+            return "none"
+        return a["is"](r) if callable(a["is"]) else a["is"]
+
+    @classmethod
+    def _label(cls, kind):
+        return (cls.ACTIVITY.get(kind) or {}).get("label") or kind
+
+    def _jsonl_since(self, name, t0):
+        """A ledger's rows after t0, read from its end (reviews.jsonl, answers.jsonl)."""
+        try:
+            with open(self.de.prog / name, "rb") as f:
+                f.seek(0, os.SEEK_END)
+                f.seek(max(0, f.tell() - 2_000_000))
+                lines = f.read().decode("utf-8", "replace").splitlines()
+        except OSError:
+            return []
+        out = []
+        for line in reversed(lines):
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(r, dict) or not isinstance(r.get("ts"), (int, float)):
+                continue
+            if r["ts"] <= t0:
+                break
+            out.append(r)
+        return out[::-1]
 
     def _vocab_since(self, after):
         """The Vocabulary page's answers after `after` (vocab.json keeps each word's latest attempts; it logs no line)."""
@@ -1720,65 +1787,334 @@ class Agentic:
         return [a for tried in (words.values() if isinstance(words, dict) else []) if isinstance(tried, list) for a in tried
                 if isinstance(a, dict) and isinstance(a.get("t"), (int, float)) and a["t"] > after]
 
+    def _work(self, after):
+        """Everything the learner did after `after`, oldest first, each row with its ACTIVITY class (`cls`): the log's
+        lines, and the answers that write none as {ts, type: review | vocab | answer, ok, where}. -> (rows, upto: the
+        newest row's time, else `after`)."""
+        import vocab as vc
+        rows = [dict(r, cls=self.activity_class(r)) for r in self._log_since(after)]
+        rows += [{"ts": r["ts"], "type": "review", "ok": r.get("grade") != 1, "cls": "progress"} for r in self._jsonl_since("reviews.jsonl", after)]
+        rows += [{"ts": a["t"], "type": "vocab", "ok": bool(vc.attempt_ok(a)), "cls": "progress"} for a in self._vocab_since(after)]
+        rows += [{"ts": r["ts"], "type": "answer", "ok": bool(r.get("ok")), "where": str(r.get("where") or ""), "cls": "progress"}
+                 for r in self._jsonl_since("answers.jsonl", after)]
+        rows.sort(key=lambda r: r["ts"])
+        return rows, max([after] + [r["ts"] for r in rows])
+
+    def _unit_of(self, r):
+        """The unit a row is about: a step's, check's, words' or Test out's (its detail), a text's or a conversation's
+        (`unit`), an answer's or a sitting's (`where`, "unit:<id>" or "grammar:<id>/<point>")."""
+        u = r.get("unit") if r.get("unit") in self.de.meta else None
+        if not u and r.get("type") in ("answer", "sitting"):
+            m = re.match(r"(?:unit|grammar):([a-z0-9-]+)", str(r.get("where") or ""))
+            u = m.group(1) if m and m.group(1) in self.de.meta else None
+        if not u and r.get("type") == "check":  # (a mixed review: "mixed review after a1-04: 80%", the unit it followed)
+            m = re.match(r"mixed review after ([a-z0-9-]+):", str(r.get("detail") or ""))
+            u = m.group(1) if m and m.group(1) in self.de.meta else None
+        return u or self._line_unit(r)[0]
+
+    def _pack(self, key):
+        """A word bank pack by its id -> (level, pack), or (None, None): the pack a words line is about."""
+        try:
+            bank = self.de.wordbank()
+        except Exception:  # (the course's files unreadable: the line says the id)
+            return None, None
+        return next(((lvl, p) for lvl, packs in bank.items() for p in packs if p.get("id") == key), (None, None))
+
+    def _words_place(self, key):
+        """Where a batch of words was learnt, for the teacher: the unit, else the word bank's pack by its title."""
+        if key in self.de.meta:
+            return self._unit_title(key)
+        lvl, p = self._pack(key)
+        return f"the word bank's {p.get('title') or key} ({lvl})" if p else "the word bank"
+
+    def _progress_key(self, r):
+        """What a progress row is part of, so the completion of that thing takes it in: a batch of words (its unit or
+        pack), a Review or Vocabulary sitting, an exercise set (where it was)."""
+        t = r.get("type")
+        if t == "words":
+            return ("words", str(r.get("detail") or "").split(":")[0])
+        if t in ("review", "vocab"):
+            return (t,)
+        if t == "answer":
+            return ("answer", r.get("where"))
+        if t == "step" and str(r.get("detail") or "").endswith(" · grammar"):  # (its 80% mark: one with the set it came in)
+            return ("answer", "unit:" + str(r.get("detail")).split(" · ")[0])
+        if t == "sitting":
+            return ("answer", r.get("where")) if r.get("what") == "exercises" else (r.get("what"),)
+        return None
+
+    def _digest(self, rows):
+        """The rows as the teacher hears them: (done: the completions, each a group of the lines of one piece of work, with
+        the progress on the way to it folded in (`took`); rest: the progress no completion took)."""
+        done, rest = [], []
+        for r in rows:
+            if r["cls"] == "done":
+                g = done[-1] if done else None
+                if g and r["ts"] - g["rows"][-1]["ts"] <= SINCE_CHUNK and self._belongs(r, g):
+                    g["rows"].append(r)
+                else:
+                    done.append({"rows": [r], "took": []})
+                key = self._progress_key(r)
+                if key:  # (the words saved midway, a sitting's answers: one piece of work with this)
+                    took = [x for x in rest if self._progress_key(x) == key]
+                    done[-1]["took"] += took
+                    rest = [x for x in rest if x not in took]
+            elif r["cls"] == "progress":
+                rest.append(r)
+        for g in done:
+            g["lead"] = min(g["rows"], key=lambda x: self.LEADS.index(x["type"]) if x["type"] in self.LEADS else len(self.LEADS))
+        return done, rest
+
+    def _belongs(self, r, g):
+        """Whether line r is part of the piece of work in group g (PART_OF), or g is only such parts and r what they were
+        part of (Test out's line comes before its check's)."""
+        kinds = {x["type"] for x in g["rows"]}
+        units = {self._unit_of(x) for x in g["rows"]} - {None}
+        u = self._unit_of(r)
+        exam = {"write", "speak", "level", "tests"}
+        if r["type"] in self.PART_OF:
+            if r["type"] in ("level", "tests"):
+                return bool(kinds & exam)
+            return bool(u and u in units)
+        if kinds <= set(self.PART_OF):  # (the group so far is parts: this is what they belong to)
+            return bool(u and u in units) or (r["type"] in exam and bool(kinds & exam))
+        return False
+
+    def _unit_title(self, uid):
+        m = self.de.meta.get(uid) or {}
+        return f"{m.get('title') or uid} ({uid})" if m else str(uid)
+
+    @staticmethod
+    def _mins(secs):
+        if not isinstance(secs, (int, float)) or isinstance(secs, bool) or secs <= 0:
+            return ""
+        return "under a minute" if secs < 60 else f"{round(secs / 60)} min"  # (as the chat's receipt says it)
+
+    def _describe(self, g):
+        """One completed piece of work -> (the line the teacher reads, the receipt the learner sees). A receipt:
+        {kind, title, what, result, score (0-1) or None, secs (active seconds, where the app knows them) or None, href}."""
+        r, kinds = g["lead"], [x["type"] for x in g["rows"]]
+        t, d = r["type"], str(r.get("detail") or "")
+        uid = self._unit_of(r)
+        unit = self.de.meta.get(uid) or {}
+        secs = r.get("secs") if isinstance(r.get("secs"), (int, float)) and not isinstance(r.get("secs"), bool) else None
+        pc = re.search(r"(\d+)%", d)
+        score = int(pc.group(1)) / 100 if pc else None
+        rc = {"kind": t, "title": unit.get("title") or "", "what": self._label(t), "result": "", "score": None, "secs": None,
+              "href": f"#/de/unit/{uid}" if uid else "#/de"}
+        extra = []
+        if "step" in kinds and t != "step":
+            extra.append(f"the {next(x for x in g['rows'] if x['type'] == 'step')['detail'].split(' · ')[-1]} step is done")
+        if "testout" in kinds:
+            extra.append("the unit's Test out is settled")
+        if t == "words":
+            n = r.get("batch") if isinstance(r.get("batch"), int) else sum(int(m.group(1)) for x in [r, *g["took"]]
+                                                                         for m in [re.search(r"(\d+) words", str(x.get("detail") or ""))] if m)
+            key = d.split(":")[0]
+            lvl, pack = (None, None) if uid else self._pack(key)
+            rc.update(title=unit.get("title") or (pack or {}).get("title") or "Word bank", what="Words", result=f"{n} word{'' if n == 1 else 's'} learnt",
+                      href=f"#/de/unit/{uid}/words" if uid else f"#/de/words/{lvl}/{key}" if pack else "#/de/path")
+            line = f"Words, {self._words_place(uid or key)}: {n} words learnt, the batch finished"
+        elif t == "sitting":
+            n, wrong, what = int(r.get("n") or 0), int(r.get("wrong") or 0), r.get("what")
+            score = (n - wrong) / n if n else None
+            if what == "review":
+                rc.update(title="Review", what=f"{n} card{'' if n == 1 else 's'}", result=f"{wrong} Again" if wrong else "None forgotten", href="#/de/review")
+                line = f"Review: a sitting finished, {n} cards, {wrong} Again"
+                score = None
+            elif what == "vocab":
+                rc.update(title="Vocabulary", what=f"{n} word{'' if n == 1 else 's'}", result=f"{n - wrong} of {n} right the first time", href="#/de/vocab")
+                line = f"Vocabulary: an exercise finished, {n} words, {n - wrong} right the first time"
+            else:
+                rc.update(title=_clean(r.get("title"), 80) or unit.get("title") or "Exercises", what="Exercises", result=f"{n - wrong} of {n} right")
+                line = f"Exercises, {_clean(r.get('title'), 80) or 'a set'}" + (f" in {self._unit_title(uid)}" if uid else "") + f": the set finished, {n - wrong} of {n} right"
+                if any(x["type"] == "step" for x in g["took"]):  # (the grammar step's mark was reached in this set)
+                    extra.append("with it the grammar step counts as done (80% of its exercises answered)")
+            if r.get("href"):
+                rc["href"] = r["href"]
+        elif t == "check":
+            mixed = d.startswith("mixed review after ")
+            ok = "passed" in d
+            if mixed:
+                rc.update(title="Mixed review", what=f"After {unit['title']}" if unit.get("title") else "Mixed review", result="Done",
+                          href=f"#/de/mix/{uid}" if uid else "#/de/path")
+                line = "Mixed review" + (f" after {self._unit_title(uid)}" if uid else "") + f": {pc.group(0) if pc else d}"
+            else:
+                rc.update(what="Test out" if "testout" in kinds else "Check", result="Passed" if ok else "Not passed yet", href=f"#/de/unit/{uid}/check")
+                line = f"Check, {self._unit_title(uid)}: {pc.group(0) if pc else '?'}" + (", passed" if ok else ", not passed")
+        elif t == "write":
+            words, band = r.get("words"), r.get("band")
+            rc.update(title=_clean(d, 60), what="Writing", result=(f"{words} words" if isinstance(words, int) else "Feedback given"),
+                      href=f"#/de/write/{r['id']}" if re.fullmatch(r"[\w-]{1,40}", str(r.get("id") or "")) else "#/de/write")
+            line = f"Writing: {_clean(d, 80)}" + (f" ({words} words)" if isinstance(words, int) else "") + ", feedback given" + \
+                (f", band {band}" if isinstance(band, (int, float)) and band else "")
+            score = None
+        elif t == "speak":
+            title = re.sub(r" · \d+ min$", "", d)
+            turns, mins = r.get("turns"), r.get("mins")
+            secs = mins * 60 if isinstance(mins, (int, float)) and not isinstance(mins, bool) else None
+            rc.update(title=_clean(title, 60), what="Guided dialogue" if r.get("mode") == "guided" else "Speaking",
+                      result=f"{turns} turn{'' if turns == 1 else 's'} of yours" if isinstance(turns, int) else "Ended",
+                      href=f"#/de/speak/{r['id']}" if re.fullmatch(r"[\w-]{1,40}", str(r.get("id") or "")) else "#/de/speak")
+            line = f"Speaking: {_clean(title, 80)}" + (f", {turns} turns of theirs" if isinstance(turns, int) else "") + ", ended with its review"
+            score = None
+        elif t in ("level", "tests"):
+            lvl = d.split()[0] if d else ""
+            part = re.sub(r":.*$", "", d.split(" ", 1)[-1]) if " " in d else ""
+            if t == "level":
+                rc.update(title=f"Prüfung {lvl}", what="Level test" if part == "test" else part.capitalize(), result="Passed" if "passed" in d else "Scored",
+                          href=f"#/de/level/{lvl}")
+            else:
+                rc.update(title="Practice test", what=part.capitalize(), result="Scored", href="#/de/tests")
+            line = f"{self._label(t)}: {_clean(d, 80)}"
+        elif t == "input":
+            m = re.search(r"· (\d+(?:\.\d+)?) min$", d)
+            rc.update(title=_clean(re.sub(r" · \d+(?:\.\d+)? min$", "", d), 60), what="Listen & read", result=f"{m.group(1)} min" if m else "Logged",
+                      href="#/de/input")
+            line = f"Listen & read: {_clean(d, 80)}"
+            score = None
+        elif t == "playground":
+            parts = d.split(" · ")
+            rc.update(title=_clean(parts[0], 60), what=(parts[1] if len(parts) > 1 else "Card").capitalize(), result="Done", href="#/de/drills")
+            line = f"Card: {_clean(d, 80)}"
+        elif t == "testout":
+            rc.update(what="Test out", result="Settled", href=f"#/de/unit/{uid}/testout")
+            line = f"Test out, {self._unit_title(uid)}: {_clean(d.split(': ', 1)[-1], 80)}"
+            score = None
+        else:  # a step, done
+            step = d.split(" · ")[-1]
+            rc.update(what=STEP_NAMES.get(step, step.capitalize()), result="Done", href=f"#/de/unit/{uid}/{step}")
+            line = f"{STEP_NAMES.get(step, step.capitalize())}, {self._unit_title(uid)}: done"
+            if step == "read":
+                rd = ((self.de.state().get("units") or {}).get(uid) or {}).get("read") or {}
+                if isinstance(rd.get("n"), int) and rd["n"] > 0:
+                    score = rd.get("right", 0) / rd["n"]
+                    rc["result"] = f"{rd.get('right', 0)} of {rd['n']} right"
+                    line += f", {rd.get('right', 0)} of {rd['n']} questions right"
+            if step == "write" and uid:
+                rc["what"] = "Writing task"
+        if score is not None:
+            rc["score"] = round(score, 2)
+        mins = self._mins(secs)
+        if mins:
+            rc["secs"] = int(round(secs))
+        line += ("; " + "; ".join(extra) if extra else "") + (f" (active {mins})" if mins else "") + "."
+        rc["title"] = rc["title"] or rc["what"]
+        return line, rc
+
+    def _progress_line(self, rows):
+        """Progress still under way, summed up: "20 words learnt in Hallo! (a1-01); 6 exercises in Hallo! (a1-01), 2
+        wrong; 14 review answers, 2 Again". "" when there is none."""
+        words, answers, steps = {}, {}, []
+        rv, vo = [0, 0], [0, 0]
+        for r in rows:
+            t = r.get("type")
+            if t == "words":
+                key = str(r.get("detail") or "").split(":")[0]
+                m = re.search(r"(\d+) words", str(r.get("detail") or ""))
+                words[key] = words.get(key, 0) + (int(m.group(1)) if m else 0)
+            elif t == "answer":
+                a = answers.setdefault(self._unit_of(r) or r.get("where") or "", [0, 0])
+                a[0] += 1
+                a[1] += not r.get("ok")
+            elif t in ("review", "vocab"):
+                c = rv if t == "review" else vo
+                c[0] += 1
+                c[1] += not r.get("ok")
+            elif t == "step":
+                d = str(r.get("detail") or "")
+                uid, step = d.split(" · ")[0], d.split(" · ")[-1]
+                why = STEP_MARKS.get(step)
+                steps.append(f"the {STEP_NAMES.get(step, step).lower()} step of {self._unit_title(uid)} counts as done" + (f" ({why})" if why else ""))
+        out = [f"{n} words learnt in {self._words_place(k)}" for k, n in words.items() if n]
+        out += [f"{n} exercise{'' if n == 1 else 's'} in {self._unit_title(k) if k in self.de.meta else k or 'a grammar rule'}, {w} wrong"
+                for k, (n, w) in answers.items()]
+        if rv[0]:
+            out.append(f"{rv[0]} review answer{'' if rv[0] == 1 else 's'}, {rv[1]} Again")
+        if vo[0]:
+            out.append(f"{vo[0]} vocabulary answer{'' if vo[0] == 1 else 's'}, {vo[1]} wrong")
+        return "; ".join(out + list(dict.fromkeys(steps)))
+
+    def _baseline(self, data):
+        """The section states the teacher last heard: the last report's, or those at its last turn if that came after."""
+        seen = data.get("seen") or {}
+        at, states = self._told
+        return states if states is not None and at >= (seen.get("ts") or 0) else seen.get("states") or {}
+
     def report(self, after):
-        """What was finished since `after` (a log line's ts), as the "[App]" message the page sends: each activity with its
-        result, then the affected units' sections against their bar. -> {text ("" when nothing counts), upto}. Every
-        Tandem window asks (each hears de.activity): one window's report claims the work (_claimed, read and moved in one
-        step), and a second window asking with an older cursor gets "", so the teacher hears it once. Claimed isn't
-        reported: the page sends upto back with the message (Coach.context_block → note_reported), so a report it drops
-        is told again in since_last_time."""
+        """What the learner completed since the teacher last heard (ACTIVITY), as the "[App]" message the page sends: each
+        completion with its result (and a receipt for the chat), the progress on the way that wasn't told yet ("Also
+        since your last turn"), a section of the current unit that became ready, then where the units stand. ->
+        {text ("" when nothing was completed: progress alone waits for the next message), upto, receipts}.
+        It starts after the latest of `after` (the window's cursor), the claim (_claimed: what a report handed out, or a
+        message's since_last_time told) and the teacher's last turn, so nothing is told twice: every Tandem window asks
+        (each hears de.activity) and only the first gets the text. Claimed isn't reported: the page sends upto back with
+        the message (Coach.context_block → note_reported), so a report it drops is told in since_last_time instead."""
         try:
             after = float(after or 0)
         except (TypeError, ValueError):
             raise ValueError('"after" is a time (a number).') from None
         with self._report_lock:
-            out = self._report(max(after, self._claimed))
-            self._claimed = max(self._claimed, out["upto"])
+            try:
+                data = self.data()
+            except RuntimeError:
+                data = _empty()
+            lb = max(after, self._claimed, float((data.get("seen") or {}).get("ts") or 0))
+            out = self._report(lb, data)
+            if out["text"]:
+                self._claimed = max(self._claimed, out["upto"])
+                self._told = (out["upto"], out.pop("states"))
+            out.pop("states", None)
             return out
 
-    def _report(self, after):
+    def _report(self, after, data):
         st = self.de.state()
-        log = self._log_since(after)
-        rv = self._reviews_since(after)
-        vocab = self._vocab_since(after)
-        upto = max([after] + [r["ts"] for r in log] + [r["ts"] for r in rv] + [a["t"] for a in vocab])
-        work = [r for r in log if r.get("type") in WORK and not self._is_container(r)
-                and not (r.get("type") == "tests" and re.match(r"(added|replaced|deleted) ", str(r.get("detail"))))]
-        rows, units = [], []
-        for r in work:
-            rows.append(f"- {WORK[r['type']]}: {_clean(r.get('detail'), 160)}")
-            u, _ = self._line_unit(r)
-            if u:
-                units.append(u)
-        if rv:
-            again = sum(1 for r in rv if r.get("grade") == 1)
-            rows.append(f"- Review: {len(rv)} answers, {again} Again")
-        if vocab:
-            import vocab as vc
-            wrong = sum(1 for a in vocab if not vc.attempt_ok(a))
-            rows.append(f"- Vocabulary: {len(vocab)} answers, {wrong} wrong")
-        if not rows:
-            return {"text": "", "upto": upto}
+        rows, upto = self._work(after)
+        done, rest = self._digest(rows)
         cur = self.de.current_unit(st)
-        try:
-            data = self.data()
-        except RuntimeError:
-            data = _empty()
+        states = self._snapshot(st, data)
+        # A section of the current unit that crossed its bar since the teacher last heard (not by a card of the
+        # teacher's: the canvas's report and its message's sections tell that one)
+        ready = []
+        if cur and not any(r["cls"] == "card" for r in rows):
+            before = self._baseline(data).get(cur) or {}
+            ready = [k for k, s in (states.get(cur) or {}).items() if s == "ready" and before.get(k) == "open"]
+        if not done and not ready:
+            return {"text": "", "upto": after, "receipts": []}
+        lines, receipts = [], []
+        for g in done:
+            line, rc = self._describe(g)
+            lines.append("- " + line)
+            receipts.append(rc)
+        sec = self.section_states(st, cur, data) if cur and ready else {}
+        if ready and not done:
+            for k in ready:
+                receipts.append({"kind": "ready", "title": self.de.meta[cur]["title"], "what": STEP_NAMES.get(k, k.capitalize()),
+                                 "result": f"{_pc(sec[k]['score'])}, the bar is {_pc(sec[k]['bar'])}", "score": None, "secs": None,
+                                 "href": f"#/de/unit/{cur}/{k}"})
+        units = [u for g in done for u in [self._unit_of(g["lead"])] if u]
         where = []
         for u in dict.fromkeys(units + ([cur] if cur else [])):
             if not self.de.unit(u):
                 continue
-            states = self.section_states(st, u, data)
-            where.append(f"- {self._unit_line(u)}: " + "; ".join(f"{k} {self._state_line(k, s)}" for k, s in states.items()))
-        text = "[App] The learner finished:\n" + "\n".join(rows) + ("\nWhere it stands now:\n" + "\n".join(where) if where else "")
-        return {"text": text, "upto": upto}
+            ss = self.section_states(st, u, data)
+            where.append(f"- {self._unit_line(u)}: " + "; ".join(f"{k} {self._state_line(k, s)}" for k, s in ss.items()))
+        head = ("[App] The learner finished:\n" + "\n".join(lines)) if lines else \
+            f"[App] A section of {self._unit_title(cur)} became ready: " + ", ".join(f"{k} ({_pc(sec[k]['score'])} of {_pc(sec[k]['bar'])})" for k in ready) + "."
+        if ready and lines:
+            head += f"\nBecame ready: " + ", ".join(f"{self._unit_title(cur)} {k}" for k in ready) + "."
+        also = self._progress_line(rest)
+        text = head + (f"\nAlso since your last turn: {also}." if also else "") + ("\nWhere it stands now:\n" + "\n".join(where) if where else "")
+        return {"text": text, "upto": upto, "receipts": receipts[:8], "states": states}
 
     # -- the conversation's log -------------------------------------------------------------------------
 
-    def append_turn(self, role, text, origin=None):
+    def append_turn(self, role, text, origin=None, receipts=None):
         """One turn of the endless conversation in chat.jsonl (append-only; a line torn by a crash is left alone). A reply's
-        text includes one marker line per tool call (assistant.py; MARKER), kept as it is: the recap reads them."""
-        row = {"ts": _now(), "role": role, "text": str(text or ""), "origin": origin, "srv": self._srv}
+        text includes one marker line per tool call (assistant.py; MARKER), kept as it is: the recap reads them. receipts:
+        what an "[App]" report handed in, as the chat draws it (assistant.py has checked their shape)."""
+        row = {"ts": _now(), "role": role, "text": str(text or ""), "origin": origin, "srv": self._srv,
+               **({"receipts": receipts} if receipts else {})}
         with self._locked():
             with open(self.chat_path, "a+b") as f:
                 torn = False
@@ -2049,6 +2385,7 @@ class Agentic:
             self.de._write(self.path, new)
             self._cache = (None, None)
             self._reported = self._claimed = 0.0
+            self._told = (0.0, None)
             self._my_ts = self._my_states = None
         return {"trash": str(dest), "memory": bool(memory), "moved": moved}
 
@@ -2440,16 +2777,21 @@ today's tasks) and what the course knows about them come back to you in <app-con
 - The chat is the page. When something is open (a unit's step, a grammar rule, Review, a card from you), it shows in a \
 panel beside the chat, which the learner can close. You see that page's live state in <app-context> (the exercise, what they have \
 answered so far…), and they can write to you while it is open.
-- Messages starting "[App]" are the app's reports, never the learner's words: what they finished, with its results and \
-the section's state against its bar. Closing the panel sends you nothing: the learner may close a page or a card \
+- Messages starting "[App]" are the app's reports, never the learner's words: what they completed (a batch of words, \
+a step, an exercise set, a Check, a text with its feedback, a conversation, a sitting of Review, a card of yours), with \
+its results and the section's state against its bar, or a section that became ready. Partial work (a few words saved, \
+answers on the way) sends nothing by itself: it goes with their next message (since_last_time's in_progress) or with \
+the next report ("Also since your last turn"), once. A report names a card of yours by its number and day: "card 1 of \
+2026-12-05" is ag-20261205#1. Closing the panel sends you nothing: the learner may close a page or a card \
 whenever they like, and you learn of it only with their next message (the page's sections say what is open now, \
 open_card whether a card of yours still waits). Don't remark on something they closed unless they bring it up or it \
 decides what comes next.
 - <app-context> starts with the app's own sections (each is sent when it changes, and all of them again after a summary):
   today: the date and when you last talked.
   now: the time of day, and how long since their last message when that was a while ago.
-  since_last_time: what happened outside this conversation since your last turn: work they did in the manual course, \
-reviews, sections whose state changed, days away. Only there when something did.
+  since_last_time: what happened since your last turn that no report told you: work they completed (their_work: in \
+the manual course, or a report that never reached you), work still under way (in_progress: words learnt, exercises and \
+review answers, summed up), sections whose state changed, days away. Only there when something did.
   missed_chat: turns of this conversation you weren't part of (the learner used Tandem through the app's other server \
 meanwhile): take them as said.
   course: their level, the current unit with each section (words, grammar, read, speak, write, check) as open, ready or \
@@ -2531,7 +2873,10 @@ is due on its day or any day after, never moved for days away, and timeline says
 like more of it, you may say so in a line.
 Rules the tools can't check:
 - One thing open at a time. After open_page, give_card, replace_card or repeat_card, end your turn: the "[App]" report \
-tells you how it went.
+tells you how it went. Not every page sends one: a rule's explanation or a cheat sheet to read, Sounds tried but not \
+marked done, the Speak step's short drills, or anything left midway report nothing; what they did there comes with \
+their next message (the page's sections, since_last_time). When you open one of those, tell them to write when \
+they're done.
 - No exercise in your chat text (above): a card or a page.
 - The plan is yours to change as the day goes; the daily planner only starts the day. Close tasks as you finish them. \
 When today's tasks are all done and the learner wants to go on, choose what's next yourself: add a task from what you \
@@ -2551,7 +2896,8 @@ earlier cards are gone. To bring one back, open_card or repeat_card. (The same l
 Use the time well, never for its own sake: greet for the time of day; late at night, or when they say they have little \
 time, keep it short and pick something small. After a long pause within a day (now says their last message was hours \
 ago), a quick "welcome back", then re-open or re-check what was open rather than assume they remember it. Reports \
-may say how long an exercise took: a quick result and a slow one mean different things.
+say how long they were actually at it ("active 6 min") when the app knows it: a quick result and a slow one mean \
+different things. No time said means it isn't known, not that it was quick.
 
 # After time away
 When since_last_time shows days away or work done alone, read it before going on: re-check first (a short warm-up on \
@@ -2742,7 +3088,8 @@ class Coach:
         """The page's exam_mode first (a running test must never fall past the cap), then the server's sections, then the
         rest of the page's (a page section named like a server one is prefixed "page_"), hashed like the page's so only
         what changed is sent; all of it again after a compaction (the assistant clears the hashes). A transient section
-        that has gone (since_last_time once seen) is dropped from the hashes, not listed as gone. The page's
+        is never compared with the last one: it says what happened since the teacher's last turn, so the same text again
+        is new news (one more review answer can read like the last), and one that has gone isn't listed as gone. The page's
         reported_upto (an "[App]" report this message carries) is never a section: the work up to there is reported,
         before since_last_time is put together."""
         base = self.de.tutor.base
@@ -2753,14 +3100,16 @@ class Coach:
                 self.ag.note_reported(v)
             except (TypeError, ValueError):
                 pass
+        at = _now()
         server = self.ag.sections(session=bool(session))
+        self.ag.told_until(at)  # (since_last_time told the work until now: no report hands it out again)
         merged = {}
         if "exam_mode" in page:
             merged["exam_mode"] = page.pop("exam_mode")
         merged.update(server)
         for k, v in page.items():
             merged[k if k not in server else "page_" + k] = v
-        old = {k: v for k, v in (old or {}).items() if k not in TRANSIENT or k in merged}
+        old = {k: v for k, v in (old or {}).items() if k not in TRANSIENT}
         return base.context_block(merged, label, "", old, "", cap=CONTEXT_CAP)
 
     def roleplay_line(self, rp, prev, n, start=False):
@@ -2771,10 +3120,11 @@ class Coach:
         the store can't be read)."""
         return self.ag.epoch()
 
-    def on_turn(self, thread, role, text, origin=None):
+    def on_turn(self, thread, role, text, origin=None, receipts=None):
         """assistant.py: a message was written to the process (role "user"), or a reply ended ("assistant"). Kept in
-        chat.jsonl; a user message moves what the teacher has seen (since_last_time starts again)."""
-        self.ag.append_turn(role, text, origin)
+        chat.jsonl (with a report's receipts: the chat draws them again from there); a user message moves what the
+        teacher has seen (since_last_time starts again)."""
+        self.ag.append_turn(role, text, origin, receipts)
         if role == "user":
             self.ag.seen_turn()
 

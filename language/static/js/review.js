@@ -1,7 +1,7 @@
 // Deutsch · Review: the spaced-repetition queue (FSRS): words, phrases and your own mistakes, answered by typing or
 // out loud (Whisper on this Mac writes down what was said, and it's checked like a typed answer).
 import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, confirmDialog, store } from "/js/core.js";
-import { de, job, onServer, profileId, check, diffWords, sayBtn, speak, stopSpeaking, studyKind, answersFor, deThread, fold, fmtDate, spellingOnly, answerWords, ownKey } from "./common.js";
+import { de, job, onServer, profileId, check, diffWords, sayBtn, speak, stopSpeaking, studyKind, sittingDone, activeSecs, answersFor, deThread, fold, fmtDate, spellingOnly, answerWords, ownKey } from "./common.js";
 import { Mic, hear } from "./mic.js";
 import { seeChips, wireSeeChips } from "./explainers.js";
 
@@ -62,6 +62,7 @@ export async function render(view, mode = "") {
   const queue = [...r.cards];
   const capped = r.ahead ? "Ahead · " : r.cards.length < st.due ? `${r.cards.length} of ${st.due} today · ` : ""; // a session takes at most 60
   let i = 0, done = 0, right = 0, latest = st;
+  const from = activeSecs(); // (the sitting's active time, for Tandem's report)
   const wasDue = new Map(r.cards.map((c) => [c.id, c.due])), nowDue = new Map(); // (ahead: which cards went later)
   const voice = await answerVoice();
   view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner narrow">
@@ -113,6 +114,8 @@ export async function render(view, mode = "") {
     context(c, st);
   };
   const finish = () => {
+    // (Tandem: the sitting reached its end, the one thing about it the teacher hears; each answer was only progress)
+    sittingDone({ what: "review", n: done, wrong: done - right, secs: activeSecs() - from, href: "#/de/review" });
     studyKind("browse"); // (the summary: the reviewing is over)
     refreshBadges();
     context(null, latest);

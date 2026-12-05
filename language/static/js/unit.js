@@ -1,6 +1,6 @@
 // Deutsch · a unit: its steps as tabs (Words, Grammar, Read & listen, Sounds, Speak, Write, Check).
 import { $, $$, esc, ICONS, renderMarkdown, pageContext, toast, setupFade, refreshBadges, go, store, confirmDialog } from "/js/core.js";
-import { de, job, exercise, check, sayBtn, speak, prefetch, stopSpeaking, STEP, studyKind, diffWords, norm, wordLine, clickableWords, linesHtml, answersFor, deThread, bandName, foldText, levelBand, CORE_EXERCISES, fold, ownKey, exerciseContext, fmtDate, fmtDuration, podRow, podTick, podCatchUp } from "./common.js";
+import { de, job, exercise, check, sayBtn, speak, prefetch, stopSpeaking, STEP, studyKind, activeSecs, diffWords, norm, wordLine, clickableWords, linesHtml, answersFor, deThread, bandName, foldText, levelBand, CORE_EXERCISES, fold, ownKey, exerciseContext, fmtDate, fmtDuration, podRow, podTick, podCatchUp } from "./common.js";
 import { exerciseRunner } from "./grammar-practice.js";
 import { videoRow, wireVideo } from "./video.js";
 import { Mic, hear } from "./mic.js";
@@ -147,9 +147,9 @@ function words(body, ctx) {
   let off = null;
   $("#learn")?.addEventListener("click", (e) => { off = learnSession($("#learn-host"), {
     intro: $(".words-intro", body),
-    post: (results) => de(`unit/${ctx.id}/words`, { results }),
+    post: (results, extra) => de(`unit/${ctx.id}/words`, { results, ...extra }),
     done: async (r) => {
-      if (r.status?.done.includes("words")) await ctx.markDone("words");
+      if (r.status?.done.includes("words")) await ctx.markDone("words", { end: true });
       go(`#/de/unit/${ctx.id}/words`);
     } }, batchFor(e.currentTarget, today, unseen)); });
   $("#word-q").addEventListener("input", (e) => {
@@ -185,18 +185,22 @@ export function learnBtns(today, all) {
 export const batchFor = (btn, today, unseen) => (btn.dataset.learn === "more" ? unseen.slice(0, ANYWAY) : today.batch);
 
 /** Meet each word (hear it, see it in use), then produce it from the English; the first try sets its first review.
-    how: {intro (hidden meanwhile), post(results) → promise of the server's answer, done(the last answer)}. */
+    how: {intro (hidden meanwhile), post(results, extra) → promise of the server's answer, done(the last answer)}. The
+    last save says the batch ended (extra: end, the batch's count, its active seconds), so Tandem's teacher hears of the
+    batch once, at its end, not of each few words saved on the way (agentic.py ACTIVITY "words"). */
 export function learnSession(host, how, batch) {
   if (how.intro) how.intro.hidden = true;
   const results = [];
   let i = 0, phase = "meet", t0 = 0, missed = false, sent = 0, unsent = [];
+  const from = activeSecs(); // (the batch's active time: from its start, as the study clock counts it)
   // Saved every few words, so stopping halfway (or leaving the page) keeps what was learnt. A batch whose save failed
-  // (the server restarting, say) goes again with the next one, so no word is lost on the way.
-  const save = () => {
+  // (the server restarting, say) goes again with the next one, so no word is lost on the way. extra: the batch's end,
+  // which goes even with no word left to save.
+  const save = (extra) => {
     const part = [...unsent, ...results.slice(sent)];
     unsent = [];
     sent = results.length;
-    return part.length ? how.post(part).catch((e) => { unsent = [...part, ...unsent]; throw e; }) : null;
+    return part.length || extra ? how.post(part, extra).catch((e) => { unsent = [...part, ...unsent]; throw e; }) : null;
   };
   const queue = [...batch];
   const show = () => {
@@ -251,7 +255,7 @@ export function learnSession(host, how, batch) {
   const finish = async () => {
     host.innerHTML = `<section class="card"><p>Saving…</p></section>`;
     let r;
-    try { r = (await save()) || (await how.post([])); }
+    try { r = await save({ end: true, batch: results.length, secs: Math.round(activeSecs() - from) }); }
     catch (e) { // nothing is lost: what wasn't saved goes again with the retry
       host.innerHTML = `<section class="card"><p>Couldn't save your words: ${esc(e.message)}</p><div class="row-gap"><button class="btn primary" id="save-again">Try again</button></div></section>`;
       $("#save-again", host).onclick = finish;
@@ -299,6 +303,8 @@ function grammar(body, ctx) {
   paintCount();
   // (Answered before the step shrank to its core exercises: already enough, with nothing left to trigger it.)
   if (count >= Math.ceil(total * 0.8) && !ctx.d.status.done.includes("grammar")) { ctx.d.status.done.push("grammar"); ctx.markDone("grammar"); }
+  // (the 80% mark is a milestone, not the end: the learner usually goes on, so Tandem's teacher hears of the point's
+  // set when it ends, `sitting`, and of the mark with the next message)
   const answer = async (key, r, topic) => {
     const first = answered[key] === undefined;
     answered[key] = r.ok;
@@ -316,6 +322,7 @@ function grammar(body, ctx) {
     const more = moreList(g), host = $("#gram-more", body);
     host.innerHTML = fold("More practice", `<div id="gram-more-run"></div><div class="row-gap"><button class="btn ghost" id="more-btn" type="button">${ICONS.spark}Write 10 more</button></div>`, { meta: more.length ? `${more.length} exercises` : "", cls: "gram-more" });
     if (more.length) exerciseRunner($("#gram-more-run", host), more, { topic: g.title, quiet: true,
+      sitting: { title: `${g.title.split(":")[0]} · more practice`, where: `unit:${id}`, href: `#/de/unit/${id}/grammar` },
       answered: Object.fromEntries(more.flatMap((x, k) => (answered[x.key] === undefined ? [] : [[k, answered[x.key]]]))),
       onAnswer: (i, r, item) => answer(item.key, r, g.title), end: (el) => { el.textContent = "That's all of them."; } });
     $("#more-btn", host).onclick = async (e) => {
@@ -345,6 +352,7 @@ function grammar(body, ctx) {
     } else {
       const list = items(point);
       exerciseRunner($("#gram-run", body), list, { topic: point.title,
+        sitting: { title: point.title.split(":")[0], where: `unit:${id}`, href: `#/de/unit/${id}/grammar` },
         answered: Object.fromEntries(list.flatMap((x, k) => (answered[x.key] === undefined ? [] : [[k, answered[x.key]]]))),
         count: (t) => { $("#gram-point-count", body).textContent = t; },
         onAnswer: (i, r, item) => answer(item.key, r, point.title),
@@ -413,7 +421,7 @@ function read(body, ctx) {
       const answered = results.filter((x) => x !== null).length, right = results.filter(Boolean).length;
       if (answered === t.questions.length && !reported) {
         reported = true;
-        ctx.markDone("read", { right, n: answered });
+        ctx.markDone("read", { right, n: answered, end: true });
         de("evidence", { skill: "lesen", band: levelBand(u.level) * (right / answered >= 0.75 ? 1 : 0.85), src: `unit ${id} text` });
         toast(`${right} of ${answered} right`);
       }
@@ -464,7 +472,7 @@ function sounds(body, ctx) {
     </section>
     <div class="row-gap step-end"><span class="spacer"></span><button class="btn" id="sounds-done">Mark as done</button>${nextStepBtn(ctx, "sounds")}</div>`;
   $$(".say-btn.slow", body).forEach((b) => b.addEventListener("click", () => { stopSpeaking(); speak(b.dataset.slow, { rate: 0.65 }); }));
-  $("#sounds-done").onclick = () => ctx.markDone("sounds");
+  $("#sounds-done").onclick = () => ctx.markDone("sounds", { end: true }); // (the learner's own "done": half tried is only a mark)
   let active = null; // the row recording now: {b, row}
   const idle = (btn, label) => { btn.classList.remove("live"); btn.disabled = false; btn.innerHTML = `${ICONS.mic}${label}`; };
   const letters = (t) => norm(t).toLowerCase().replace(/[–-]/g, " ").replace(/[^\p{L}\s]/gu, "").replace(/\s+/g, " ").trim();
@@ -570,7 +578,7 @@ function write(body, ctx) {
   const host = document.createElement("div");
   body.appendChild(host);
   const off = writeTask(host, { unit: id, level: u.level, task_en: u.write.task_en, task_de: u.write.task_de, points: u.write.points, min_words: u.write.min_words,
-    onDone: () => { ctx.markDone("write"); } });
+    onDone: () => { ctx.markDone("write", { end: true }); } });
   body.insertAdjacentHTML("beforeend", `<div class="row-gap step-end"><span class="spacer"></span>${nextStepBtn(ctx, "write")}</div>`);
   setContext(ctx, "write", { task: u.write.task_en });
   return off;

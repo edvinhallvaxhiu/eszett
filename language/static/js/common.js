@@ -662,8 +662,19 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
 
 /* ---------- study time ---------- */
 // The clock itself is clock.js (engaged stretches, reported to the server); pages say what kind of study they are.
-export { studyKind, busyStudying } from "./clock.js";
+export { studyKind, busyStudying, activeSecs } from "./clock.js";
 mediaCheck(() => speaking()); // (the German voice playing counts, whatever the page)
+
+/* ---------- Tandem: a sitting that reached its end ---------- */
+/** In Tandem, a page whose sitting reached its end says so (agentic.py ACTIVITY "sitting"): Review's or Vocabulary's
+    queue empty, an exercise set's last one answered. Its answers on the way were only progress, so this is what makes
+    the teacher hear of it, once. body: {what: review | vocab | exercises, n, wrong, secs, title?, where?, href?}.
+    Elsewhere nothing is sent: the manual course's log stays as it was. (Tandem is a class on #app, teacher-mode.js:
+    read here, so this module doesn't import the assistant.) */
+export function sittingDone(body) {
+  if (!document.getElementById("app")?.classList.contains("teacher-mode") || !(body?.n > 0)) return;
+  de("sitting", { ...body, secs: Math.round(body.secs || 0) }).catch(() => {}); // (nothing lost: its answers go with the next message)
+}
 
 /* ---------- small pieces ---------- */
 const HUBS = [

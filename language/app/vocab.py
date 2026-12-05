@@ -617,7 +617,8 @@ def attempt_from(result, seconds, now, given=()):
     """One attempt as vocab.json keeps it: t, s (seconds), and word/article/plural where asked: 1 right, 0 wrong, or the
     credit between for a miss that counts less (see SPELLING_CREDIT). given: parts not asked this time (already right
     and filled in on a card's repeat): they say nothing new, so they're left out."""
-    a = {"t": round(now, 1), "s": round(max(0.0, float(seconds or 0)), 1)}
+    # (t as it is: Tandem compares it with log lines and its cursors, and a time rounded up could pass a line written after)
+    a = {"t": now, "s": round(max(0.0, float(seconds or 0)), 1)}
     for part, v in result["parts"].items():
         if v is not None and part not in given:
             c = (result.get("credit") or {}).get(part)

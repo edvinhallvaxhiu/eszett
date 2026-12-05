@@ -154,10 +154,24 @@ export async function ask(text, opts = {}) {
 /** A message from the app itself to the conversation on screen (the Playground reporting a submitted card). While an
     answer is still coming it waits for it, and goes only if that conversation is still the one on screen. text may be
     a function, called when the message goes (so what it says, like the time, is as of then). extra: keys added to the
-    message's context (Tandem's report: how far it reported, which the server notes only once the report is sent). */
+    message's context (Tandem's report: how far it reported, which the server notes only once the report is sent), and
+    `receipts`: what the message hands in, drawn on the learner's side of the chat (receiptsEntry), never sent to Claude. */
 const queued = [];
+// (a Tandem report: the app's message that says how far it reported)
+const isReport = (q) => q.origin === "app" && typeof q.text === "string" && Number.isFinite(q.extra?.reported_upto);
 export function tell(text, key = shown, origin = "canvas", extra = null) {
-  if (chat.busy) { queued.push({ text, key, origin, extra }); return; }
+  if (chat.busy) {
+    // Two reports waiting for the same answer go as one: sent apart, the first would carry only its own cursor, so the
+    // second's work would also go with it as since_last_time and be told twice. The earlier one's "where it stands" is
+    // left to the later one's, which is newer; their receipts stack in one group.
+    const q = { text, key, origin, extra }, prev = isReport(q) && queued.findLast((x) => x.key === key && isReport(x));
+    if (prev) {
+      prev.text = prev.text.replace(/\nWhere it stands now:[\s\S]*$/, "") + "\n" + text.replace(/^\[App\]\s*/, "");
+      prev.extra = { ...prev.extra, ...extra, reported_upto: Math.max(prev.extra.reported_upto, extra.reported_upto),
+        receipts: [...(prev.extra.receipts || []), ...(extra.receipts || [])] };
+    } else queued.push(q);
+    return;
+  }
   if (key !== shown) return;
   send(typeof text === "function" ? text() : text, origin, extra);
 }
@@ -262,7 +276,9 @@ async function send(text, origin = null, extra = null) {
   const ending = !origin && !!chat.roleplay && text.length <= 80 && RP_END_RX.test(text);
   if (ending) { chat.roleplay = null; persist(); renderModeChip(); } // the server then says it ended: debrief now
   const { payload, ctx } = pagePayload();
-  if (extra) payload.context = { ...(payload.context || {}), ...extra }; // (even with nothing else shared: the server needs it)
+  const { receipts, ...more } = extra || {};
+  if (Object.keys(more).length) payload.context = { ...(payload.context || {}), ...more }; // (even with nothing else shared: the server needs it)
+  if (receipts?.length) payload.receipts = receipts; // (kept with the turn in the server's log, and published with it)
   if (ending) payload.timed = false; // the message that ends a role-play is part of it
   if (clicked.length && payload.context) { payload.context.learner_clicked = clicked.join("; "); clicked = []; }
   $("#as-undo")?.remove();
@@ -352,7 +368,8 @@ export function onAssistantEvent(type, data) {
       if (!quiet) scrollOnNextSync = true;
       busyThread = key;
       if (t.entries.length) dirtyEntries.add(t.entries[t.entries.length - 1]); // (its Retry goes)
-      t.entries.push({ role: "user", origin: data.origin, text: data.text, context: data.context, gone: data.gone, kind: data.kind, contextBlock: data.contextBlock, roleplay: data.roleplay });
+      t.entries.push({ role: "user", origin: data.origin, text: data.text, context: data.context, gone: data.gone, kind: data.kind, contextBlock: data.contextBlock, roleplay: data.roleplay,
+        ...(data.receipts?.length ? { receipts: data.receipts } : {}) });
       if (here && !quiet) pinnedEntry = t.entries[t.entries.length - 1];
       // (Tandem: live until its done, saved with it, so a reply that ended while the page was away is recovered whole)
       t.current = isAg(key) ? { role: "assistant", parts: [], pending: true, live: true } : { role: "assistant", parts: [], pending: true };
@@ -895,6 +912,54 @@ function appEvent(entry) {
   return div;
 }
 
+/* ================= Tandem: what the learner handed in =================
+   A report of something the learner completed (ag/report's, a card from the canvas, Do it again) belongs to their side
+   of the chat: one receipt per thing handed in, right-aligned on the user bubble's surface, stacked in one group when
+   several came together. Its first line says what it was in the learner's words, the second how it went (a score
+   badge, a short result, the time they were at it). It opens what it was (a card on its own day). "Details" shows
+   exactly what the teacher was told. The receipts come with the turn (data, not parsed text): the server keeps them in
+   its log, so a reload and Earlier messages draw them the same. */
+const openReceipts = new WeakSet();
+const fmtSecs = (s) => (s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min` : s >= 60 ? `${Math.round(s / 60)} min` : "under a minute");
+function receiptHtml(r) {
+  const again = r.kind === "again", ready = r.kind === "ready"; // (ready: a section that crossed its bar, nothing handed in)
+  const pc = typeof r.score === "number" ? Math.round(r.score * 100) : null;
+  const time = r.secs >= 1 ? fmtSecs(r.secs) : "";
+  const head = again ? `Doing again: ${r.title}` : ready ? `${r.title} · ${r.what} is ready`
+    : [r.title, r.what].filter((x, i, a) => x && a.indexOf(x) === i).join(" · ");
+  const bits = [r.result, time].filter(Boolean);
+  // (its accessible name, one sentence: "Handed in Die neue Nachbarin (guided dialogue): 40%, 2 of 5 turns, 2 right, 6 min. Opens it.")
+  const low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+  const what = r.what && r.what !== r.title ? ` (${low(r.what)})` : "";
+  const how = [pc != null ? `${pc}%` : "", ...bits].filter(Boolean).join(", ").replace(/ · /g, ", ");
+  const opens = r.href ? (again ? " Opens the new card." : " Opens it.") : "";
+  const said = again ? `Doing again: ${r.title}${what}.${opens}` : ready ? `${r.title}, ${low(r.what || "")} is ready${how ? `: ${how}` : ""}.${opens}`
+    : `Handed in ${r.title || r.what}${what}${how ? `: ${how}` : ""}.${opens}`;
+  // (a link names itself by its label; one without an address is a labelled group, as a plain span's label isn't read)
+  const tag = r.href ? "a" : "span";
+  return `<${tag} class="receipt${again ? " again" : ""}"${r.href ? ` href="${esc(r.href)}"` : ` role="group"`} aria-label="${esc(said)}">
+    <span class="rc-mark" aria-hidden="true">${again ? ICONS.restart : ICONS.check}</span>
+    <span class="rc-text" aria-hidden="true"><span class="rc-head">${esc(head)}</span>
+      ${pc != null || bits.length || (again && r.what) ? `<span class="rc-result">${pc != null ? `<span class="rc-score">${pc}%</span>` : ""}${again ? esc(r.what || "") : bits.map((b) => `<span>${esc(b)}</span>`).join(`<span class="rc-dot">·</span>`)}</span>` : ""}</span></${tag}>`;
+}
+function receiptsEntry(entry) {
+  const div = document.createElement("div");
+  const open = openReceipts.has(entry);
+  div.className = "msg user receipts" + (open ? " open" : "");
+  const full = esc(String(entry.text || "").replace(/^\[(?:App|Playground)\]\s*/, ""));
+  div.innerHTML = `<div class="rc-group">${entry.receipts.map(receiptHtml).join("")}</div>
+    <button class="rc-details" type="button" aria-expanded="${open}">Details<span class="ic">${ICONS.chevron}</span></button>
+    ${open ? `<div class="rc-full">${full}</div>` : ""}`;
+  div.querySelector(".rc-details").onclick = () => {
+    if (openReceipts.has(entry)) openReceipts.delete(entry); else openReceipts.add(entry);
+    const fresh = receiptsEntry(entry);
+    div.replaceWith(fresh);
+    if (entryEls.get(entry) === div) entryEls.set(entry, fresh);
+    fresh.querySelector(".rc-details").focus(); // (the toggle was drawn again: the focus stays on it)
+  };
+  return div;
+}
+
 /* ================= Teacher mode's earlier messages =================
    The browser keeps the endless thread's latest AG_KEEP entries; the rest are in the server's log (agentic/chat.jsonl),
    loaded on demand above them ("Earlier messages"), plain: no context notes, blocks hidden. */
@@ -1038,7 +1103,7 @@ function renderEarlier() {
   }
   for (const t of e.turns) {
     if (t.role !== "user" && !t.text) continue; // (a reply that only used tools: no words to show here)
-    const entry = t.role === "user" ? { role: "user", origin: t.origin, text: t.text, earlier: true }
+    const entry = t.role === "user" ? { role: "user", origin: t.origin, text: t.text, earlier: true, ...(t.receipts?.length ? { receipts: t.receipts } : {}) }
       : { role: "assistant", parts: [{ kind: "text", text: t.text }], earlier: true };
     box.append(renderEntry(entry));
   }
@@ -1452,7 +1517,9 @@ function renderEntry(entry) {
     div.innerHTML = `<span class="spark">${ICONS.spark}</span>${c.done ? `Conversation compacted${c.before && c.after ? ` · ${tokens(c.before)} → ${tokens(c.after)} tokens` : ""}` : entry.meta ? "Compaction stopped" : "Compacting the conversation…"}`;
     return div;
   }
-  // Teacher mode: the app's reports are an event line; its requests to fix a block are the line below, as elsewhere.
+  // Teacher mode: what the learner handed in is a receipt on their side; the app's other reports are an event line (and
+  // so are reports from before receipts); its requests to fix a block are the line below, as elsewhere.
+  if (entry.role === "user" && isAg(shown) && entry.receipts?.length) return receiptsEntry(entry);
   if (entry.role === "user" && isAg(shown) && (entry.origin === "app" || entry.origin === "canvas") && !/^\[From the app/.test(entry.text || "")) return appEvent(entry);
   if (entry.role === "user" && entry.origin === "canvas") { // the Playground telling its teacher how a card went
     div.className = "msg app-note";
