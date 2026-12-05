@@ -589,14 +589,14 @@ class DeutschAPI:
         row = {"ts": ts, "type": kind, "detail": detail, **extra}
         with open(self.prog / "log.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
-        # (Tandem's page asks ag/report when the learner completed something: signal is the line's class in
-        # Agentic.ACTIVITY, so progress and housekeeping never make the teacher take a turn)
+        # (Tandem's page asks ag/report when the learner submitted something: signal is the line's class in
+        # Agentic.ACTIVITY, so practice, progress and housekeeping never make the teacher take a turn)
         self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": kind, "ts": ts, "signal": Agentic.activity_class(row)})
 
     def log_answer(self, where, ok):
-        """One graded exercise in answers.jsonl ({ts, where, ok}; where: "unit:<id>" or "grammar:<unit>/<point>"): no log
-        line, so the course's own activity list stays as it was. Tandem counts them as progress (Agentic.ACTIVITY
-        "answer"): told with the learner's next message, or folded into the end of the set."""
+        """One graded exercise in answers.jsonl ({ts, where, ok}; where: "unit:<id>", "grammar:<unit>/<point>" or
+        "sheet:<sheet>/<block>"): no log line, so the course's own activity list stays as it was. Tandem counts them as
+        progress (Agentic.ACTIVITY "answer"): handed in with its page's work, or told with the learner's next message."""
         if self.closed:
             return
         row = {"ts": _now(), "where": where, "ok": bool(ok)}  # (not rounded: Tandem's cursors compare it with log lines' times)
@@ -2582,8 +2582,8 @@ class DeutschAPI:
                 else:
                     p["steps"].pop(step, None)
                 self.save(st)
-                # (end: the page saw the step through, so the teacher hears of it; a mark passed on the way, the grammar
-                # step's 80% or Sounds' half tried, is progress: Agentic.ACTIVITY)
+                # (end: the page saw the step through, which Tandem's Hand in says, or reports by itself for a submission;
+                # a mark passed on the way, the grammar step's 80% or Sounds' half tried, is progress: Agentic.ACTIVITY)
                 self.log("step", f"{uid} · {step}", **({"end": True} if req.get("end") and req.get("done", True) else {}))
                 # Only the grammar step's answers teach the Mind something here: the words step, the speaking mission and
                 # the writing task send their own records, and reading or sounds marked done say nothing about the learner.
@@ -2614,8 +2614,10 @@ class DeutschAPI:
                     if minutes:  # (heard before: nothing done today, so nothing in the day's log either)
                         self.add_minutes(st, "input", minutes)
                         # "pod": Done today shows the line only while this tick stands (not taken back, not replaced).
+                        # (unit: ticked on a unit's Real German step, that page's to hand in in Tandem; else Listen & read's)
+                        unit = {"unit": req["unit"]} if isinstance(req.get("unit"), str) and req["unit"] in self.meta else {}
                         self.log("input", f"{self.podcast()['title']} {x['season']}.{x['n']:02d}: {x['title']} · {round(minutes)} min",
-                                 pod=x["id"], ts=at)
+                                 pod=x["id"], ts=at, **unit)
                 self.save(st)
                 return 200, {"listened": heard, "hours": self.hours(st)}
             if m := re.fullmatch(r"unit/([a-z0-9-]+)/real", path):
@@ -2638,7 +2640,7 @@ class DeutschAPI:
                     minutes = max(1.0, min(240.0, float(req.get("minutes") or item.get("minutes") or 15)))
                     self.add_minutes(st, "input", minutes)
                     done[item["url"]] = {"ts": int(_now()), "day": _today(), "minutes": minutes, "note": str(req.get("note") or "")[:500]}
-                    self.log("input", f"{item['title']} ({item['source']}) · {round(minutes)} min")
+                    self.log("input", f"{item['title']} ({item['source']}) · {round(minutes)} min", unit=uid)  # (its page: Tandem's hand-in)
                 self.save(st)
                 return 200, {"real": done, "hours": self.hours(st)}
             if m := re.fullmatch(r"grammar/([a-z0-9-]+)/([a-z0-9-]+)/fresh/answer", path):
@@ -2771,8 +2773,9 @@ class DeutschAPI:
                 return 200, self.vocab_answer(req, self.learner_level(st)[0])
             if path == "sitting":
                 # Tandem: a sitting reached its end on its page (Review's or Vocabulary's queue empty, an exercise set's
-                # last one answered). Its answers on the way were progress; this line is the completion the teacher
-                # hears of (Agentic.ACTIVITY "sitting"). Only Tandem's pages send it: the course's own log is as before.
+                # last one answered). Its answers on the way were progress; this line says the sitting ended, which the
+                # learner's Hand in tells the teacher, or the next message in passing (Agentic.ACTIVITY "sitting": it
+                # sends nothing by itself). Only Tandem's pages send it: the course's own log is as before.
                 what = req.get("what")
                 if what not in ("review", "vocab", "exercises"):
                     return 400, {"error": "unknown sitting"}

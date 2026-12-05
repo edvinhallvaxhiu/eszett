@@ -1,13 +1,14 @@
 // Exercises one at a time: a grammar rule's, a card's and a unit point's, with a running count. A rule's are fresh, written
 // by Claude for its page (deutsch.py _do_fresh), so they're never the unit's own.
 import { $, $$, esc, icon, ICONS, toast } from "/js/core.js";
-import { de, exercise, job, sittingDone, pageSecs } from "./common.js";
+import { de, exercise, job, sittingDone, pageSecs, handInSpot } from "./common.js";
 
 /** items: [{ex, key?, topic?, tag?}], plain exercises work too. answered: {index: ok}. onAnswer(i, result) saves one.
     count(text): the count, whenever it changes. end(el): fills what shows after the last one. quiet: don't take the focus.
     meta(k, item): a line over exercise k (its own record, say), painted when it shows and after each answer.
-    sitting: {title, where, href}: in Tandem, reaching the end after answering here tells the teacher the set is done
-    (common.js sittingDone), once; a set opened already finished, or left midway, tells nothing. */
+    sitting: {title, where, href}: in Tandem, reaching the end after answering here notes the set as finished (common.js
+    sittingDone), once, for the learner's Hand in, which the end offers beside the page's own next actions (handInSpot);
+    a set opened already finished, or left midway, notes nothing. */
 export function exerciseRunner(host, items, { answered = {}, onAnswer, topic, count, end, start, quiet = false, meta, sitting }) {
   const list = items.map((x) => (x.ex ? x : { ex: x }));
   const open = list.findIndex((_, k) => answered[k] === undefined);
@@ -46,6 +47,7 @@ export function exerciseRunner(host, items, { answered = {}, onAnswer, topic, co
       const right = Object.values(answered).filter(Boolean).length;
       $(".xr-end", host).innerHTML = `<div class="xr-score"><b>${right}</b> of ${list.length} right</div><div class="xr-extra"></div>`;
       end?.($(".xr-extra", host));
+      if (sitting) $(".xr-extra", host).insertAdjacentHTML("beforeend", handInSpot());
       if (sitting && here && !told) {
         told = true;
         const n = Object.keys(answered).length;

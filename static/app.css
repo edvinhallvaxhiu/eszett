@@ -183,7 +183,25 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
   display: flex; align-items: center; gap: 8px; flex: none; padding: 0 12px; font-size: var(--fs-footnote); color: var(--muted);
   height: calc(46px / var(--zf, 1));  /* (the chat's top bar's height: one title row across the window) */
 }
-#tm-pane-head { position: relative; }  /* (the day filter's menu opens under its button) */
+#tm-pane-head { position: relative; container: tm-head / inline-size; }  /* (the day filter's menu opens under its button) */
+/* The tab in front's Hand in (teacher-mode.js paintHandIn): a small primary button after the tabs, with what it would
+   send ("· 12 exercises") while the panel has the room; narrower, the word alone. The page's own offer at its natural
+   end (common.js handInSpot) is a quiet ghost button beside its next actions, or on a line of its own below them. */
+#tm-handin { flex: none; height: var(--ctl-sm); padding: 0 10px; }
+#tm-handin:focus-visible, .tm-handin-inline:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* ("Handing in…", then "Handed in": aria-disabled, so a keyboard press keeps its focus, and still readable meanwhile) */
+#tm-handin[aria-disabled="true"], #tm-handin[aria-disabled="true"]:hover { opacity: 1; background: var(--act); border-color: var(--act); }
+#tm-handin svg { width: var(--icon-sm); height: var(--icon-sm); }
+@container tm-head (max-width: 560px) { .tm-handin-n { display: none; } }
+/* (narrower still, a phone or a zoomed window: "Back to chat" keeps its arrow alone, its words for a screen reader, so
+   the tabs keep the room for three or four) */
+@container tm-head (max-width: 460px) {
+  #tm-back { width: var(--ctl-sm); padding: 0; justify-content: center; }
+  .tm-back-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+.tm-handin-inline.below { display: flex; width: fit-content; margin-top: 10px; }
+.xr-extra:has(> .tm-handin-inline:not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.xr-extra:has(> .tm-handin-inline:not([hidden])) > :not(.btn) { flex-basis: 100%; margin: 0; }
 #tm-pane-head .icon-btn { flex: none; width: var(--ctl-sm); height: var(--ctl-sm); border-radius: var(--r-item); }
 /* The panel's tabs (teacher-mode.js paintStrip): one per thing open, sharing the row and shrinking to their icon and an
    ellipsis, never onto a second row. The one in front wears the pills' hairline on the panel's surface and its label's

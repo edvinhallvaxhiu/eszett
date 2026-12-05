@@ -1,7 +1,7 @@
 // Deutsch · Review: the spaced-repetition queue (FSRS): words, phrases and your own mistakes, answered by typing or
 // out loud (Whisper on this Mac writes down what was said, and it's checked like a typed answer).
 import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, confirmDialog, store } from "/js/core.js";
-import { de, job, onServer, profileId, check, diffWords, sayBtn, speak, stopSpeaking, studyKind, sittingDone, activeSecs, answersFor, deThread, fold, fmtDate, spellingOnly, answerWords, ownKey } from "./common.js";
+import { de, job, onServer, profileId, check, diffWords, sayBtn, speak, stopSpeaking, studyKind, sittingDone, handInSpot, activeSecs, answersFor, deThread, fold, fmtDate, spellingOnly, answerWords, ownKey } from "./common.js";
 import { Mic, hear } from "./mic.js";
 import { seeChips, wireSeeChips } from "./explainers.js";
 
@@ -114,7 +114,7 @@ export async function render(view, mode = "") {
     context(c, st);
   };
   const finish = () => {
-    // (Tandem: the sitting reached its end, the one thing about it the teacher hears; each answer was only progress)
+    // (Tandem: the sitting reached its end, which the learner's Hand in tells the teacher, offered under its buttons)
     sittingDone({ what: "review", n: done, wrong: done - right, secs: activeSecs() - from, href: "#/de/review" });
     studyKind("browse"); // (the summary: the reviewing is over)
     refreshBadges();
@@ -123,7 +123,7 @@ export async function render(view, mode = "") {
     const later = [...nowDue].filter(([id, due]) => due > (wasDue.get(id) || 0)).length; // (the 24-hour count is capped: it may not move)
     const outlook = r.ahead ? `${later} card${later === 1 ? "" : "s"} moved later.` : `Next 24 hours: ${latest.tomorrow}.`;
     host.innerHTML = `<section class="card check-result"><div class="big-score">${done}</div><h2>Fertig! Reviews done.</h2>
-      <p>${right} of ${done} right. ${outlook}</p><div class="row-gap"><a class="btn primary" href="#/de">Back to today</a>${latest.waiting ? moreBtn(latest.waiting) : ahead ? aheadBtn(ahead) : ""}</div>
+      <p>${right} of ${done} right. ${outlook}</p><div class="row-gap"><a class="btn primary" href="#/de">Back to today</a>${latest.waiting ? moreBtn(latest.waiting) : ahead ? aheadBtn(ahead) : ""}</div>${handInSpot({ below: true })}
       ${ahead ? AHEAD_NOTE : ""}</section>`;
     wireMore(host);
   };

@@ -1,6 +1,6 @@
 // Deutsch · a mixed review: twelve exercises from the four units up to this one, so what was learned earlier comes back.
 import { $, esc, ICONS, pageContext, refreshBadges } from "/js/core.js";
-import { de, studyKind, deThread, exerciseContext } from "./common.js";
+import { de, studyKind, deThread, exerciseContext, handInSpot } from "./common.js";
 import { exerciseRunner } from "./grammar-practice.js";
 
 export async function render(view, uid) {
@@ -19,7 +19,7 @@ export async function render(view, uid) {
       if (!n) { el.innerHTML = `<a class="btn" href="#/de/path">The course</a>`; return; }
       const right = Object.values(results).filter(Boolean).length;
       const missed = [...new Set(Object.entries(results).filter(([, ok]) => !ok).map(([i]) => d.items[i].topic))];
-      el.innerHTML = `${missed.length ? `<p class="muted small">To look at again: <b>${missed.map(esc).join(", ")}</b></p>` : ""}<a class="btn primary" href="#/de/path">The course${ICONS.arrowRight}</a>`;
+      el.innerHTML = `${missed.length ? `<p class="muted small">To look at again: <b>${missed.map(esc).join(", ")}</b></p>` : ""}<a class="btn primary" href="#/de/path">The course${ICONS.arrowRight}</a>${handInSpot()}`; // (in Tandem: hand it in)
       if (posted) return; // (back and on to the end again: counted once)
       posted = true;
       await de(`mix/${uid}`, { score: right / d.items.length, missed_topics: missed });

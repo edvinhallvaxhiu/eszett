@@ -154,21 +154,24 @@ export async function ask(text, opts = {}) {
 /** A message from the app itself to the conversation on screen (the Playground reporting a submitted card). While an
     answer is still coming it waits for it, and goes only if that conversation is still the one on screen. text may be
     a function, called when the message goes (so what it says, like the time, is as of then). extra: keys added to the
-    message's context (Tandem's report: how far it reported, which the server notes only once the report is sent), and
-    `receipts`: what the message hands in, drawn on the learner's side of the chat (receiptsEntry), never sent to Claude. */
+    message's context (Tandem's report: how far it reported, reported_upto, or which page's work it hands in and how
+    far, handed_in; the server notes them only once the message is sent), and `receipts`: what the message hands in,
+    drawn on the learner's side of the chat (receiptsEntry), never sent to Claude. */
 const queued = [];
-// (a Tandem report: the app's message that says how far it reported)
-const isReport = (q) => q.origin === "app" && typeof q.text === "string" && Number.isFinite(q.extra?.reported_upto);
+// (a Tandem report: the app's message that says how far it reported, or what the learner's Hand in covered)
+const isReport = (q) => q.origin === "app" && typeof q.text === "string" && (Number.isFinite(q.extra?.reported_upto) || Array.isArray(q.extra?.handed_in));
 export function tell(text, key = shown, origin = "canvas", extra = null) {
   if (chat.busy) {
-    // Two reports waiting for the same answer go as one: sent apart, the first would carry only its own cursor, so the
-    // second's work would also go with it as since_last_time and be told twice. The earlier one's "where it stands" is
-    // left to the later one's, which is newer; their receipts stack in one group.
+    // Two reports (or hand-ins) waiting for the same answer go as one: sent apart, the first would carry only its own
+    // cursor, so the second's work would also go with it as since_last_time and be told twice. The earlier one's
+    // "where it stands" is left to the later one's, which is newer; their receipts stack in one group.
     const q = { text, key, origin, extra }, prev = isReport(q) && queued.findLast((x) => x.key === key && isReport(x));
     if (prev) {
       prev.text = prev.text.replace(/\nWhere it stands now:[\s\S]*$/, "") + "\n" + text.replace(/^\[App\]\s*/, "");
-      prev.extra = { ...prev.extra, ...extra, reported_upto: Math.max(prev.extra.reported_upto, extra.reported_upto),
-        receipts: [...(prev.extra.receipts || []), ...(extra.receipts || [])] };
+      const upto = [prev.extra.reported_upto, extra.reported_upto].filter(Number.isFinite);
+      const handed = [...(prev.extra.handed_in || []), ...(extra.handed_in || [])];
+      prev.extra = { ...prev.extra, ...extra, receipts: [...(prev.extra.receipts || []), ...(extra.receipts || [])],
+        ...(upto.length ? { reported_upto: Math.max(...upto) } : {}), ...(handed.length ? { handed_in: handed } : {}) };
     } else queued.push(q);
     return;
   }
@@ -275,7 +278,9 @@ async function send(text, origin = null, extra = null) {
   // The learner (or the canvas, or Teacher mode's report of their work) spoke: the app may ask for fixes again.
   const report = isAg(shown) && /^\[App\]/.test(text);
   if (origin !== "app" || report) fixTries = 0;
-  if (report) window.dispatchEvent(new Event("teacher-report")); // (what the teacher opened has been reported on)
+  // (what the teacher opened has been reported on; a hand-in alone covers only its own pages: `handed`, their keys)
+  const handed = Array.isArray(extra?.handed_in) && !Number.isFinite(extra?.reported_upto) ? extra.handed_in.map((h) => h?.scope) : null;
+  if (report) window.dispatchEvent(new CustomEvent("teacher-report", { detail: { handed } }));
   const ending = !origin && !!chat.roleplay && text.length <= 80 && RP_END_RX.test(text);
   if (ending) { chat.roleplay = null; persist(); renderModeChip(); } // the server then says it ended: debrief now
   const { payload, ctx } = pagePayload();
@@ -916,8 +921,9 @@ function appEvent(entry) {
 }
 
 /* ================= Tandem: what the learner handed in =================
-   A report of something the learner completed (ag/report's, a card from the canvas, Do it again) belongs to their side
-   of the chat: one receipt per thing handed in, right-aligned on the user bubble's surface, stacked in one group when
+   A report of something the learner handed in (their Hand in, ag/report's submissions, a card from the canvas, Do it
+   again) belongs to their side of the chat: one receipt per thing handed in, right-aligned on the user bubble's
+   surface, stacked in one group when
    several came together. Its first line says what it was in the learner's words, the second how it went (a score
    badge, a short result, the time they were at it). It opens what it was (a card on its own day). "Details" shows
    exactly what the teacher was told. The receipts come with the turn (data, not parsed text): the server keeps them in
@@ -925,7 +931,7 @@ function appEvent(entry) {
 const openReceipts = new WeakSet();
 const fmtSecs = (s) => (s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min` : s >= 60 ? `${Math.round(s / 60)} min` : "under a minute");
 function receiptHtml(r) {
-  const again = r.kind === "again", ready = r.kind === "ready"; // (ready: a section that crossed its bar, nothing handed in)
+  const again = r.kind === "again", ready = r.kind === "ready"; // (ready: an older log's section that crossed its bar, nothing handed in)
   const pc = typeof r.score === "number" ? Math.round(r.score * 100) : null;
   const time = r.secs >= 1 ? fmtSecs(r.secs) : "";
   const head = again ? `Doing again: ${r.title}` : ready ? `${r.title} · ${r.what} is ready`

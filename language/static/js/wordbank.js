@@ -1,7 +1,7 @@
 // Deutsch · Word bank: a level's words beyond its units, in themed packs, learnt like a unit's words and then in Review.
 import { $, $$, esc, ICONS, pageContext, ring, refreshBadges, go } from "/js/core.js";
-import { de, sayBtn, wordLine, foldText, studyKind, deThread, LEVEL_NAME, stopSpeaking } from "./common.js";
-import { learnSession, newBatch, learnBtns, batchFor } from "./unit.js";
+import { de, sayBtn, wordLine, foldText, studyKind, deThread, LEVEL_NAME, stopSpeaking, handInSpot } from "./common.js";
+import { learnSession, newBatch, learnBtns, batchFor, batchEnded, afterBatch } from "./unit.js";
 
 const row = (w, known, pack) => `<div class="word-row ${known.has(w.de) ? "known" : ""}" data-q="${esc(foldText([w.de, w.plural, w.en, w.ex, w.ex_en].join(" ")))}">
     ${sayBtn(w.de)}<span class="w-de">${wordLine(w)}</span><span class="w-en muted">${esc(w.en)}${pack ? ` <a class="small" href="#/de/words/${esc(pack.level)}/${esc(pack.id)}">${esc(pack.title)}</a>` : ""}</span>
@@ -59,7 +59,7 @@ function renderPack(view, L, pack, known, nw) {
     <a class="back top" href="#/de/words/${L}">${ICONS.arrowLeft}Word bank ${L}</a>
     <section class="card words-intro"><div class="card-head"><h3>${esc(pack.title)}</h3><span class="muted small">${pack.words.length - unseen.length}/${pack.words.length} learned</span></div>
       <p class="muted small">${esc(pack.title_en)}. You'll hear each word, see it in a sentence, then type it from the English. Each is saved as you go, and then comes back in Review.</p>
-      <div class="row-gap">${unseen.length ? learnBtns(today, false) : `<span class="chip ok">${ICONS.check}All learned</span>`}</div>
+      <div class="row-gap">${unseen.length ? learnBtns(today, false) : `<span class="chip ok">${ICONS.check}All learned</span>`}</div>${afterBatch(`pack:${pack.id}`) ? handInSpot({ below: true }) : ""}
       ${today.note ? `<p class="muted small">${today.note}</p>` : ""}</section>
     <div id="learn-host"></div>
     <section class="card word-list-card"><div class="card-head"><div class="search">${ICONS.search}
@@ -73,7 +73,7 @@ function renderPack(view, L, pack, known, nw) {
     intro: $(".words-intro", view),
     post: (results, extra) => de(`wordbank/${pack.id}/words`, { results, ...extra }),
     // Painted again through the router, and only while this page is still the one on screen.
-    done: () => { refreshBadges(); if (host.isConnected) go(location.hash); } }, batchFor(e.currentTarget, today, unseen)); });
+    done: () => { refreshBadges(); if (host.isConnected) { batchEnded(`pack:${pack.id}`); go(location.hash); } } }, batchFor(e.currentTarget, today, unseen)); });
   pageContext.set(() => ({ label: `Deutsch · ${pack.title}`, thread: deThread(), context: { page: `Word bank pack ${pack.title} (${L})`, words: pack.words.map((w) => `${w.de} = ${w.en}`).join("; ") },
     suggestions: ["Quiz me on these words.", "Make a short story with these words."] }));
   // (the router calls unmount: leaving mid-session saves what was learnt and drops the session's key handler)

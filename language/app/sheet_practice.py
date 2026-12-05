@@ -397,6 +397,8 @@ class SheetPractice:
                     last["card"] = cid
         data["run"]["answers"][q["id"]] = {"ok": ok, "answer": answer, "ts": t}
         self.save(sid, bid, data)
+        if not req.get("judged"):  # (Tandem's practice on this sheet, for its Hand in; Claude's word on it changes no count)
+            self.de.log_answer(f"sheet:{sid}/{bid}", ok)
         ref = q.get("point") or ""
         g = next((g for r, _, g in self.points(b) if r == ref), None)
         src, key = f"sheet:{sid}-{bid}", f"sheet:{sid}-{bid}:{q['id']}:{run}:{q['tries']}:{'ok' if ok else 'x'}"

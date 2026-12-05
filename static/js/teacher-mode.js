@@ -7,9 +7,12 @@
 // The mode belongs to the window (sessionStorage, so a reload keeps it): the sidebar's Teacher item turns it on (the
 // route #/de/tandem), any other sidebar item or the chat's close button turns it off.
 //
-// While it is on, this module also tells the teacher what the learner completed ("[App]" from GET ag/report, a moment
-// after a de.activity event whose signal says so: agentic.py ACTIVITY). Progress on the way (words saved midway, an
-// answer) and closing what the teacher opened send nothing: they go with the learner's next message.
+// While it is on, this module also tells the teacher what the learner handed in: a submission (a Check, a writing task's
+// feedback, a conversation ended: "[App]" from GET ag/report, a moment after a de.activity event whose signal says so,
+// agentic.py ACTIVITY), and a practice page's work when the learner presses Hand in (POST ag/handin, the panel header's
+// button and the page's own offer at its natural end). Practice itself (answers, a set or a batch finished, a section
+// crossing its bar) and closing what the teacher opened send nothing: the learner decides when to hand it in, and what
+// they didn't goes with their next message, seen in passing.
 import { $, api, store, pageContext, go, isMac, ICONS, esc, toast, setHolder, sleepPage, dropPage, leavingNote, routing, onPark } from "./core.js";
 import { tell, updateContextChip } from "./assistant.js";
 
@@ -45,6 +48,8 @@ export function leaveTeacherMode({ closePanel = false } = {}) {
   ses.set(FLAG, null);
   clearTimeout(timer); // (a report waiting to be asked for isn't: Tandem is off, nobody would hear it)
   armed = false;
+  clearTimeout(handTimer);
+  hand = { key: null, n: 0, label: "" };
   putTabsAway();
   apply(false, closePanel);
   if (closePanel && /^#\/de\/(tandem|teacher)(\/|$)/.test(location.hash)) go("#/de");
@@ -67,6 +72,7 @@ function apply(on, closePanel = false) {
   else { view.removeAttribute("role"); view.removeAttribute("aria-labelledby"); }
   paintPlan();
   paintStrip();
+  paintHandIn();
   updateContextChip();
   window.dispatchEvent(new Event("resize")); // (main.js fit(): the sidebar folds away beside a wide chat in a small window)
 }
@@ -263,6 +269,7 @@ const holder = {
       intent = null;
       showBox(base());
       paintStrip();
+      refreshHandIn(0);
       return { box: baseBox, sleeping: null };
     }
     let tab = intent?.href === hash ? byId(intent.id) : null;
@@ -276,11 +283,14 @@ const holder = {
       Object.assign(tab, { label: "", teacher: false, scroll: null });
     }
     tab ||= addTab(hash);
+    if (tab.key !== key) tab.secsAt = null; // (another page in this tab: its active time starts now)
     Object.assign(tab, { href: hash, key, used: Date.now(), fresh: false });
     frontId = tab.id;
     shownTab = tab;
     const box = boxOf(tab);
     showBox(box);
+    tab.secsAt ??= pageSecsOf(box);
+    refreshHandIn(0);
     const sleeping = asleep.get(tab.id) || null;
     asleep.delete(tab.id);
     saveTabs();
@@ -689,7 +699,8 @@ export function forgetTandemWindow() {
   if (isTeacherMode() && isOpenRoute()) closePane({ force: true });
   paintStrip();
 }
-export const leftNote = () => (left ? `The learner closed "${left}", which you opened, without finishing it. No need to mention it unless it matters for what's next.` : "");
+// (not "unfinished": they may have finished it and not handed it in, which since_last_time shows, seen in passing)
+export const leftNote = () => (left ? `The learner closed "${left}", which you opened, without handing it in; what they did there, if anything, is in since_last_time (seen in passing). No need to mention it unless it matters for what's next.` : "");
 
 function onRouteChange(e) {
   // (the address the page in front had until now, its own replaceState included: its tab goes back to it. Only when it
@@ -704,29 +715,27 @@ function onRouteChange(e) {
   if (isTeacherMode() && armed) { clearTimeout(timer); armed = false; report(); }
 }
 
-/* ---------- reports: what the learner completed ----------
-   Each de.activity carries its signal, the line's class in the server's one table (agentic.py ACTIVITY): "done" (the
-   learner completed something: asked for once the lines of that piece of work have come, a moment later), "progress"
-   (a few words saved, an answer: asked for too, later, only so that a section of the current unit crossing its bar is
-   heard of; for progress alone the server answers nothing, and it goes with the learner's next message), "card" (one of
-   the teacher's cards: the canvas reports it) and "none" (housekeeping). The server decides; this only asks. */
-let timer = null, armed = false, armedWait = 0, armedAt = 0, inflight = 0, chain = Promise.resolve(), lastReportAt = 0;
-// ms: a quiet this long after a completion's last line (the lines of one piece of work can come in two requests: a
-// writing task's feedback, then its step; a conversation's end, then its exam part), and after an answer (they come one
-// after another). Never longer than SETTLE_MAX after the first line: a stream of them still gets its report.
-const SETTLE = { done: 1500, progress: 2500 }, SETTLE_MAX = 6000;
+/* ---------- reports: what the learner submitted ----------
+   Each de.activity carries its signal, the line's class in the server's one table (agentic.py ACTIVITY): "done" (a
+   submission with a result, a Check, a writing task's feedback, a conversation ended: asked for once the lines of that
+   piece of work have come, a moment later), "handin" and "progress" (practice: a set or a batch finished, an answer;
+   nothing is asked for, the Hand in's count is brought up to date), "card" (one of the teacher's cards: the canvas
+   reports it) and "none" (housekeeping). The server decides; this only asks. */
+let timer = null, armed = false, armedAt = 0, inflight = 0, chain = Promise.resolve(), lastReportAt = 0;
+// ms: a quiet this long after a submission's last line (the lines of one piece of work can come in two requests: a
+// writing task's feedback, then its step; a conversation's end, then its exam part). Never longer than SETTLE_MAX after
+// the first line: a stream of them still gets its report.
+const SETTLE = 1500, SETTLE_MAX = 6000;
 function onActivity(data) {
   if (!isTeacherMode() || data.profile !== pid()) return;
-  const wait = SETTLE[data.signal];
-  if (!wait) return;
-  // (progress after a completion doesn't put the completion's report off; a completion after progress goes sooner)
-  if (armed && armedWait < wait) return;
+  if (data.signal === "handin" || data.signal === "progress") return refreshHandIn(600);
+  if (data.signal !== "done") return;
+  refreshHandIn(600); // (a mixed review's end, or a submission on a page with practice on it)
   const now = Date.now();
   if (!armed) armedAt = now;
   clearTimeout(timer);
   armed = true;
-  armedWait = wait;
-  timer = setTimeout(() => { armed = false; report(); }, Math.max(0, Math.min(wait, armedAt + SETTLE_MAX - now)));
+  timer = setTimeout(() => { armed = false; report(); }, Math.max(0, Math.min(SETTLE, armedAt + SETTLE_MAX - now)));
 }
 function report() {
   inflight++;
@@ -752,6 +761,108 @@ function afterReports(fn) { waiting.push(fn); setTimeout(() => { waiting.include
 function flushWaiting() {
   if (armed || inflight > 0) return;
   for (const fn of waiting.filter((f) => f.due)) { waiting.splice(waiting.indexOf(fn), 1); fn(); }
+}
+
+/* ---------- handing in: the learner decides when the teacher hears of their practice ----------
+   A practice page (a unit's steps, a grammar rule's exercises, a cheat sheet's practice, the word bank, Review,
+   Vocabulary, a mixed review) sends nothing by itself. Its tab, in front, has "Hand in" in the panel's header, with what
+   it would send ("Hand in · 12 exercises", the server's count: GET ag/handin), shown only while there is something new;
+   the page offers the same quietly where it reaches a natural end (common.js handInSpot). Pressing either sends that
+   page's work since it was last handed in (POST ag/handin: the server claims it, so a second press finds nothing) as
+   one "[App]" message with one receipt, and the teacher replies once. Only the tab in front's: never what waits in the
+   other tabs. */
+const HANDIN_KINDS = new Set(["unit", "grammar", "sheet", "words", "review", "vocab", "mix", "input"]);
+let hand = { key: null, n: 0, label: "" }; // what the tab in front has to hand in, as the server last said
+// A Hand in going ("busy") or just gone ("done", for a moment), and whose tab it is: another tab in front meanwhile
+// shows its own, not this one's.
+let handState = { key: null, s: "" };
+const stateOf = (tab) => (tab && handState.key === tab.key ? handState.s : "");
+let handTimer = null, handSeq = 0;
+let common = null; // language/js/common.js, for a page's own active time (pageSecs: less the time it slept behind)
+import("/language/js/common.js").then((m) => { common = m; }).catch(() => {});
+const pageSecsOf = (box) => (common && box ? common.pageSecs(box) : null);
+/** The tab whose work Hand in would send: the one in front, while the panel is open, when it is a practice page. */
+const handTab = () => { const t = isTeacherMode() && isOpenRoute() ? shownTab : null; return t && HANDIN_KINDS.has(kindOf(t.key)) ? t : null; };
+/** Ask the server what the tab in front has to hand in, after `wait` ms (a burst of answers asks once). It is the
+    page's, whichever window the work was done in: the server's count is the same in every window. */
+function refreshHandIn(wait = 400) {
+  clearTimeout(handTimer);
+  paintHandIn(); // (another tab in front: its button goes at once, until the server says)
+  handTimer = setTimeout(async () => {
+    const tab = handTab(), seq = ++handSeq;
+    if (!tab) { hand = { key: null, n: 0, label: "" }; return paintHandIn(); }
+    let next = { key: tab.key, n: 0, label: "" };
+    try {
+      const r = await ag(`ag/handin?scope=${encodeURIComponent(tab.key)}`);
+      next = { key: tab.key, n: +r.n || 0, label: String(r.label || "") };
+    } catch {} // (nothing known: nothing offered)
+    if (seq !== handSeq) return; // (a later ask is on its way: the tab in front changed, or more was done)
+    hand = next;
+    paintHandIn();
+  }, wait);
+}
+/** The header's Hand in and the page's own offers, as the tab in front stands: shown only while it has something new to
+    hand in (or one is going, or has just gone). While it goes it is aria-disabled, not disabled, so a keyboard press
+    keeps its focus (handIn ignores it meanwhile); when it then hides, the focus goes to the tab in front. */
+function paintHandIn() {
+  const tab = handTab(), mine = !!tab && hand.key === tab.key, n = mine ? hand.n : 0, st = stateOf(tab);
+  const show = !!tab && (n > 0 || !!st);
+  const label = mine ? hand.label : "", what = label ? `: ${label}` : "";
+  const tip = `Hand in what you did on this page since you last handed it in${what}. Your teacher replies once.`;
+  const b = $("#tm-handin");
+  if (b) {
+    const had = document.activeElement === b;
+    b.hidden = !show;
+    b.setAttribute("aria-disabled", st ? "true" : "false");
+    b.innerHTML = st === "done" ? `${ICONS.check}Handed in` : st === "busy" ? "Handing in…"
+      : `Hand in${label ? `<span class="tm-handin-n">· ${esc(label)}</span>` : ""}`; // (the button's gap spaces them)
+    b.setAttribute("aria-label", st === "done" ? "Handed in to your teacher" : st === "busy" ? "Handing in to your teacher" : `Hand in to your teacher${what}`);
+    b.title = tip;
+    if (had && b.hidden) $("#tm-tabs .tm-tab.on .tm-tab-btn")?.focus(); // (the focus stays in the header, on the tab in front)
+  }
+  const box = tab ? boxes.get(tab.id) : null;
+  for (const x of document.querySelectorAll(".tm-handin-inline")) {
+    const had = document.activeElement === x, on = show && !!box?.contains(x);
+    x.hidden = !on;
+    x.setAttribute("aria-disabled", st ? "true" : "false");
+    x.textContent = st === "done" ? "Handed in" : "Hand in to your teacher";
+    x.title = tip;
+    if (had && !on) $("#tm-tabs .tm-tab.on .tm-tab-btn")?.focus();
+  }
+}
+/** Hand in the tab in front's work: one "[App]" message with its receipt, the page's active time since it was last
+    handed in going with it (what the rows can't tell: answers midway). Nothing new: nothing is sent. The server's claim
+    stands once the message carries it (handed_in, with the span it took); one that never goes (this window reloaded,
+    or left Tandem, while the message waited for the teacher's answer) is let go after a while, and can be handed in
+    again. Only this tab's: what the teacher opened elsewhere and the learner closed is still said. */
+async function handIn() {
+  const tab = handTab();
+  if (!tab || handState.s === "busy" || stateOf(tab)) return;
+  const key = tab.key;
+  handState = { key, s: "busy" };
+  paintHandIn();
+  let r = null;
+  const now = pageSecsOf(boxes.get(tab.id));
+  try {
+    r = await ag("ag/handin", { scope: key, href: tab.href,
+      secs: now != null && tab.secsAt != null ? Math.max(0, Math.round(now - tab.secsAt)) : 0 });
+  } catch (e) { toast(`Couldn't hand it in: ${e.message}`); }
+  if (r?.text && isTeacherMode()) {
+    tab.secsAt = now;
+    hand = { key, n: 0, label: "" };
+    tab.opened = null; // (what the teacher opened here was handed in: closing it now leaves nothing unsaid)
+    saveTabs();
+    // (the server counts it handed in once it reaches the teacher; its receipt is what the chat shows on the learner's side)
+    tell(r.text, agThread(), "app", { handed_in: [{ scope: r.scope, from: r.from, upto: r.upto }], receipts: r.receipts || [] });
+    handState = { key, s: "done" };
+    paintHandIn();
+    if ($("#app").classList.contains("tm-pane")) toast("Handed in to your teacher"); // (the chat, and its receipt, are out of sight)
+    setTimeout(() => { if (handState.key === key) handState = { key: null, s: "" }; refreshHandIn(0); }, 2000);
+    return;
+  }
+  if (r && !r.text) toast("Nothing new to hand in from this page");
+  handState = { key: null, s: "" };
+  refreshHandIn(0);
 }
 
 /* ---------- start ---------- */
@@ -800,6 +911,7 @@ export function initTeacherMode() {
       return showPane(true);
     }
     if (e.target.closest("#tm-back")) return showPane(false);
+    if (e.target.closest("#tm-handin, .tm-handin-inline")) return handIn();
     if (e.target.closest("#tm-close")) return closePane();
     if (e.target.closest("#tm-plan")) {
       const plan = tabs.find((t) => t.key === "plan");
@@ -820,6 +932,14 @@ export function initTeacherMode() {
       else if (data.do === "refresh") window.dispatchEvent(new CustomEvent("teacher-plan", { detail: { unit: data.unit } }));
     }
   });
-  // A message from the app to the teacher (a report, the canvas's card): what was opened has been reported.
-  window.addEventListener("teacher-report", () => { lastReportAt = Date.now(); noteReported(); });
+  // A page put its offer to hand in where it reached its end (common.js handInSpot): shown when there's something new.
+  window.addEventListener("tandem-handin-spot", () => refreshHandIn(300));
+  // A message from the app to the teacher (a report, the canvas's card): what was opened has been reported. A hand-in
+  // alone covers its own tabs only: what the teacher opened elsewhere, and the learner closed, is still said.
+  window.addEventListener("teacher-report", (e) => {
+    const handed = e.detail?.handed;
+    if (!handed) { lastReportAt = Date.now(); noteReported(); return; }
+    for (const t of tabs) if (handed.includes(t.key)) t.opened = null;
+    saveTabs();
+  });
 }

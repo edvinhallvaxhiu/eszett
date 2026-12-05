@@ -3,7 +3,8 @@ Claude stubbed out: the private store (locking, atomic writes, an unparseable or
 processes at once); every timeline rule (in_days / on / when, due on or after and never moved, expiry, notes on work
 done on a target, the limits, lateness); every `plan` op and its refusals; the gate (refused with its reason, done,
 slipped, the unit done) and the unit payload's `teacher`; the container session for the teacher's cards; the server's
-context sections through the Coach (hashed, since_last_time once, recent_chat for a lost session, the cap); report; the
+context sections through the Coach (hashed, since_last_time once, recent_chat for a lost session, the cap); report and the
+learner's Hand in; the
 conversation's log and its pages; the privacy rules in every other Claude process's arguments; the Learner Mind's
 ingest of the conversation without the teacher's tool calls (or an older log's plan blocks); a system prompt that stays
 the same all day; the assistant's hooks and the tools' lines in the log; the thread's profile and its deletion; the
@@ -214,6 +215,7 @@ def run(tmp, fake):
     context_more(tmp, A, day)
     report_and_chat(tmp, A, day)
     completions(tmp, A, day, fake)
+    handin_spans(tmp, A)
     with progress_at(tmp / "pv"):  # (each check that makes Profiles or a server App gets its own folder, put back after)
         privacy(tmp, A, fake)
     mind_more(tmp, A, fake)
@@ -590,13 +592,13 @@ def store_and_reset(tmp, A, day):
     ag = de.agentic
     de.post("ag/enter", {})
     t0 = time.time() - 1
-    de.post(f"unit/{UID}/step", {"step": "read", "end": True})
+    logline(de, "check", f"{UID}: 85% · passed")
     r1, r2 = ag.report(t0), ag.report(t0)
     check(r1["text"] and r2["text"] == "" and r2["upto"] >= r1["upto"], "a second window asking for the same report gets nothing (the teacher hears it once)")
     check(ag._reported == 0, "…handing it out isn't telling the teacher (since_last_time keeps it until a message carries it)")
     ag.reset(False, trash)
-    de.post(f"unit/{UID}/step", {"step": "words", "end": True})
-    check("words" in ag.report(t0)["text"], "after a reset, new work is reported again")
+    de.post(f"unit/{UID}/step", {"step": "write", "end": True})
+    check("write step is done" in ag.report(t0)["text"], "after a reset, new work is reported again")
 
     # A reset of the conversation only: the days stay (when they last talked), nothing else of what it had seen.
     de = api(tmp / "sx6")
@@ -972,7 +974,7 @@ def context_more(tmp, A, day):
     # Tandem's panel (teacher-mode.js tandemContext): its tabs, then what the learner closed, first among the page's
     # sections and after the server's; each cut to its length; "closed" gone isn't "no longer on screen".
     panel = '"Your cards · Today" (you opened it) in front; also open in a tab behind it: "Grammar · Der Artikel" (you opened it)'
-    closed = 'The learner closed "Hallo! · Words", which you opened, without finishing it.'
+    closed = 'The learner closed "Hallo! · Words", which you opened, without handing it in; what they did there, if anything, is in since_last_time (seen in passing).'
     page = {"page": "Eszett Tandem: the canvas", "canvas": "1. exercises · den", "panel": panel, "closed": closed}
     b, _, sent, _, h = coach.context_block(page, "Your cards · Today", "", {}, "", session="s1")
     order = [b.find(x) for x in ("reviews:", "panel:", "closed:", "page:", "canvas:")]
@@ -1010,7 +1012,7 @@ def context_more(tmp, A, day):
     a.seen_turn()
     a._my_ts -= 10  # (its turn 10 s ago, their step 5 s ago: then the other server's turn)
     a._mutate(lambda d: d["seen"].update(ts=d["seen"]["ts"] - 10))
-    logline(a.de, "step", f"{UID} · words", ts=a._my_ts + 5, end=True)
+    logline(a.de, "step", f"{UID} · write", ts=a._my_ts + 5, end=True)
     b.append_turn("user", "hi")
     b.seen_turn()
     b.append_turn("assistant", "B says hallo")
@@ -1047,12 +1049,15 @@ def report_and_chat(tmp, A, day):
     with open(prog / "reviews.jsonl", "a") as f:
         for g in (3, 1, 3):
             f.write(json.dumps({"ts": time.time(), "id": "w:x", "grade": g}) + "\n")
+    check(de.get("ag/report", {"after": str(t0)})[1]["text"] == "", "practice alone (a step marked done, review answers): no report")
+    logline(de, "check", f"{UID}: 85% · passed")
     out = de.get("ag/report", {"after": str(t0)})[1]
     text = out["text"]
-    check(text.startswith("[App] ") and re.search(rf"Read and listen, .*\({UID}\): done", text), "a report: each activity with what it was")
-    check("Also since your last turn: 3 review answers, 1 Again." in text, "…reviews counted, as progress on the way")
-    check([r["kind"] for r in out["receipts"]] == ["step"] and out["receipts"][0]["href"] == f"#/de/unit/{UID}/read",
-          f"…one receipt, for the step, that opens it ({out['receipts']})")
+    check(text.startswith("[App] ") and re.search(rf"Check, .*\({UID}\): 85%, passed\.", text), "a report: each submission with what it was")
+    check("review answer" not in text and "Read and listen" not in text and "Also since" not in text,
+          "…without the practice on the way, which waits for a hand-in or the next message")
+    check([r["kind"] for r in out["receipts"]] == ["check"] and out["receipts"][0]["href"] == f"#/de/unit/{UID}/check",
+          f"…one receipt, for the check, that opens it ({out['receipts']})")
     check("levelled" not in text and "Teacher's card" not in text and "pack-1" not in text, "…not housekeeping, not the teacher's own cards (the canvas reports those)")
     check("Where it stands now" in text and "read done" not in text and "read ready, 100% of 100%" in text, "…then the unit's sections against their bar")
     check(out["upto"] > t0, "upto: where the next report starts")
@@ -1329,17 +1334,21 @@ def mind_more(tmp, A, fake):
     out = de.agentic.report(t0)
     check(out["text"] == "" and out["upto"] == t0, f"vocabulary answers alone are progress: no report ({out['text'][:80]!r})")
     de.post("sitting", {"what": "vocab", "n": 2, "wrong": 1, "secs": 95, "href": "#/de/vocab"})
-    out = de.agentic.report(t0)
-    check("Vocabulary: an exercise finished, 2 words, 1 right the first time (active 2 min)." in out["text"] and out["upto"] >= t0 + 2
-          and "vocabulary answer" not in out["text"], f"the exercise's end is reported, its answers folded in ({out['text'][:120]!r})")
+    check(de.agentic.report(t0)["text"] == "", "the exercise's end: no report by itself")
+    out = de.agentic.handin("vocab")
+    check(re.search(r"Vocabulary: 2 answers, \d wrong; the sitting reached its end\.", out["text"]) and "(active 2 min)" in out["text"] and out["upto"] >= t0 + 2
+          and out["receipts"][0]["title"] == "Vocabulary", f"the exercise handed in: its answers and its end ({out['text'][:120]!r})")
 
 
 # ----------------------------------------------------------------------------- reports: only real completions
 
 def completions(tmp, A, day, fake):
-    """The one table (Agentic.ACTIVITY): every kind the app logs is in it; progress alone sends nothing and goes with the
-    next message; a completion is one report, with the progress on the way folded in; nothing is told twice; a card's
-    conversation is the card's; durations are active time, or nothing."""
+    """The one table (Agentic.ACTIVITY): every kind the app logs is in it; practice on a page sends nothing by itself,
+    however far the learner gets (a set or a batch finished, a sitting ended, a section crossing its bar); the learner's
+    Hand in sends that page's work once, with one receipt and the section's state; what they never hand in goes with
+    their next message, seen in passing, and isn't repeated after a later hand-in; a submission (a Check, a writing
+    task's feedback, a conversation ended, a test part) still reports itself once; a card's conversation is the card's;
+    durations are active time, or nothing."""
     import assistant
     app_dir = HERE.parent / "app"
     kinds = set()
@@ -1348,10 +1357,16 @@ def completions(tmp, A, day, fake):
     missing = sorted(k for k in kinds | {"review", "vocab", "answer", "sitting"} if k not in A.Agentic.ACTIVITY)
     check(len(kinds) >= 15 and not missing, f"ACTIVITY classes every kind the app logs ({len(kinds)} kinds; missing: {missing})")
     cls = A.Agentic.activity_class
-    check([cls({"type": "words", "detail": "x"}), cls({"type": "words", "end": True}), cls({"type": "step"}), cls({"type": "step", "end": True}),
-           cls({"type": "leech"}), cls({"type": "speak", "turns": 0}), cls({"type": "speak", "turns": 3}),
-           cls({"type": "speak", "turns": 3, "src": "playground ag-20261205 #1"}), cls({"type": "tests", "detail": "added p1"}), cls({"type": "nope"})]
-          == ["progress", "done", "progress", "done", "none", "none", "done", "card", "none", "none"], "…each line's class: progress, done, card or none")
+    got = [cls({"type": "words", "detail": "x"}), cls({"type": "words", "end": True}), cls({"type": "step", "detail": f"{UID} · grammar"}),
+           cls({"type": "step", "detail": f"{UID} · words", "end": True}), cls({"type": "step", "detail": f"{UID} · read", "end": True}),
+           cls({"type": "step", "detail": f"{UID} · sounds", "end": True}), cls({"type": "step", "detail": f"{UID} · write", "end": True}),
+           cls({"type": "sitting"}), cls({"type": "check", "detail": f"mixed review after {UID}: 80%"}), cls({"type": "check", "detail": f"{UID}: 80%"}),
+           cls({"type": "input", "detail": "x · 20 min"}), cls({"type": "leech"}), cls({"type": "speak", "turns": 0}), cls({"type": "speak", "turns": 3}),
+           cls({"type": "speak", "turns": 3, "src": "playground ag-20261205 #1"}), cls({"type": "write"}), cls({"type": "tests", "detail": "added p1"}),
+           cls({"type": "tests", "detail": "p1 lesen: 80%"}), cls({"type": "level", "detail": "A1 test: 80%"}), cls({"type": "nope"})]
+    check(got == ["progress", "handin", "progress", "handin", "handin", "handin", "done", "handin", "handin", "done", "handin", "none", "none",
+                  "done", "card", "done", "none", "done", "done", "none"],
+          f"…each line's class: practice is handin or progress (a batch, a set, a sitting, a step, a mixed review, listening), a submission done ({got})")
 
     hub = Hub()
     de = api(tmp / "cp1", hub=hub)
@@ -1360,13 +1375,15 @@ def completions(tmp, A, day, fake):
     de.post("ag/enter", {})
     coach.on_turn("ag:t", "user", "Hallo!", None)  # (since_last_time is from the teacher's last turn)
     u = de.meta[UID]
+    gid = de.unit(UID)["grammar"][0]["id"]
     words = [w["de"] for w in de.unit(UID)["words"]][:12]
     t0 = time.time() - 1
+    unit = f"unit:{UID}"
     # Words saved every 5 (the page's chunks), grammar answers, a review answer: progress, no report.
     de.post(f"unit/{UID}/words", {"results": [{"de": w, "grade": 3} for w in words[:5]]})
     de.post(f"unit/{UID}/words", {"results": [{"de": w, "grade": 3} for w in words[5:10]]})
-    for ok in (True, False, True):
-        de.post(f"unit/{UID}/answer", {"key": f"{de.unit(UID)['grammar'][0]['id']}:0", "ok": ok})
+    for i, ok in enumerate((True, False, True)):
+        de.post(f"unit/{UID}/answer", {"key": f"{gid}:{i}", "ok": ok})
     de.log_review({"id": "w:x"}, 1, "review", {})
     sig = [(d["type"], d["signal"]) for e, d in hub.events if e == "de.activity"]
     check(sig[:2] == [("words", "progress"), ("words", "progress")] and ("answer", "progress") in sig and sig[-1] == ("review", "progress"),
@@ -1374,45 +1391,76 @@ def completions(tmp, A, day, fake):
     out = ag.report(t0)
     check(out["text"] == "" and out["receipts"] == [] and out["upto"] == max(t0, ag.data()["seen"]["ts"]) and ag._claimed < out["upto"] + 1e-6,
           "progress alone: no report, and nothing claimed (the cursor stays at the teacher's last turn)")
-    # The learner writes mid-batch: the progress goes with that message, summed up.
+    # The learner writes mid-batch: the practice goes with that message, summed up, seen in passing (not handed in).
     page = {"page": {"route": "unit"}}
     block, _, sent, _, h = coach.context_block(page, "Unit", "", {}, "", session="s1")
-    check("in progress:" in block and f"10 words learnt in {u['title']} ({UID})" in block and f"3 exercises in {u['title']} ({UID}), 1 wrong" in block
-          and "1 review answer, 1 Again" in block, f"a message mid-batch carries the progress since the teacher's last turn ({block[block.find('since_last'):][:300]!r})")
+    check("seen in passing:" in block and f"10 words learnt in {u['title']} ({UID})" in block and f"3 exercises in {u['title']} ({UID}), 1 wrong" in block
+          and "1 review answer, 1 Again" in block and "their work" not in block,
+          f"a message mid-batch carries the practice since the teacher's last turn, seen in passing ({block[block.find('since last'):][:300]!r})")
     coach.on_turn("ag:t", "user", "Wie geht's weiter?", None)
-    # The batch ends: one report, with this batch's words; what went with the message isn't told again.
+    # The batch ends, the set ends, the read step is marked done (its section crosses its bar): nothing is sent by itself.
+    n_ev = len(hub.events)
     de.post(f"unit/{UID}/words", {"results": [{"de": w, "grade": 3} for w in words[10:12]], "end": True, "batch": 12, "secs": 340})
     rows = [json.loads(x) for x in (de.prog / "log.jsonl").read_text().splitlines()]
     check(rows[-1]["type"] == "words" and rows[-1].get("end") is True and rows[-1].get("batch") == 12 and rows[-1].get("secs") == 340,
           "the batch's last save is a line that says end, with the batch's count and active seconds")
-    out = ag.report(t0)
-    rc = out["receipts"]
-    check(out["text"].startswith("[App] The learner finished:\n- Words, ") and "12 words learnt, the batch finished" in out["text"]
-          and "(active 6 min)" in out["text"], f"the end of the batch is one report, with its active time ({out['text'][:160]!r})")
-    check("Also since your last turn" not in out["text"] and "review answer" not in out["text"],
-          "…the progress a message already carried isn't told again")
-    check(len(rc) == 1 and rc[0]["kind"] == "words" and rc[0]["title"] == u["title"] and rc[0]["result"] == "12 words learnt"
-          and rc[0]["secs"] == 340 and rc[0]["href"] == f"#/de/unit/{UID}/words", f"…one receipt for it ({rc})")
-    check(ag.report(t0)["text"] == "", "…once: asked again, nothing")
-    # Progress, then a completion, with no message between: the progress rides with the report, once.
-    de.post(f"unit/{UID}/answer", {"key": f"{de.unit(UID)['grammar'][0]['id']}:1", "ok": False})
+    de.post("sitting", {"what": "exercises", "n": 3, "wrong": 1, "title": "Verben", "where": unit, "href": f"#/de/unit/{UID}/grammar", "secs": 120})
+    read_was = ag.section_states(de.state(), UID)["read"]["state"]
     de.post(f"unit/{UID}/step", {"step": "read", "end": True})
+    sig = [(d["type"], d["signal"]) for e, d in hub.events[n_ev:] if e == "de.activity"]
+    check(sig == [("words", "handin"), ("sitting", "handin"), ("step", "handin")], f"…their lines say handin, not done ({sig})")
+    check(read_was == "open" and ag.section_states(de.state(), UID)["read"]["state"] == "ready", "…the read section crossed its bar meanwhile")
     out = ag.report(t0)
-    check(re.search(rf"Read and listen, .*\({UID}\): done", out["text"]) and f"Also since your last turn: 1 exercise in {u['title']} ({UID}), 1 wrong." in out["text"],
-          f"progress on the way is folded into the next completion report ({out['text'][:200]!r})")
-    block, _, sent, _, h = coach.context_block({**page, "reported_upto": out["upto"]}, "Unit", "", h, "", session="s1")
-    check("since_last_time" not in sent, "…and isn't in the message that carries that report")
+    check(out["text"] == "" and out["receipts"] == [], f"a finished batch, a finished set, a step marked done and a section crossing its bar: no report ({out['text'][:120]!r})")
+    # Hand in: the tab in front's page, everything since it was last handed in, once.
+    status, peek = de.get("ag/handin", {"scope": unit})
+    check(status == 200 and peek["n"] > 0 and peek["label"] == "3 exercises, 12 words", f"the Hand in's count: what it would send ({peek})")
+    check(de.get("ag/handin", {"scope": "review"})[1]["label"] == "1 card" and de.get("ag/handin", {"scope": "plan"})[1]["n"] == 0,
+          "…each page its own (Review's answer isn't the unit's; a page with no practice has nothing)")
+    status, out = de.post("ag/handin", {"scope": unit, "secs": 600, "href": f"#/de/unit/{UID}/grammar"})
+    text, rc = out["text"], out["receipts"]
+    check(status == 200 and text.startswith(f"[App] The learner handed in their work on {u['title']} (active 10 min):\n")
+          and f"Grammar exercises in {u['title']} ({UID}), Verben: 3 exercises, 2 right (67%); 1 set finished." in text
+          and f"Words, {u['title']} ({UID}): 12 words learnt, the batch finished." in text and "The read and listen step is done" in text,
+          f"a hand-in: everything done on the page, finished or not, with its results and the page's active time ({text[:400]!r})")
+    check(re.search(rf"The read section of .*\({UID}\) is at 100%, its bar is 100%: ready\.", text) and re.search(r"The words section of .* is at \d+%, its bar is \d+%: open", text)
+          and "Where it stands now:" in text and "review" not in text.split("Where it stands now")[0].lower(),
+          "…the sections it counts for against their bar (ready said here, not on its own), then where the unit stands; not another page's work")
+    check(len(rc) == 1 and rc[0]["kind"] == "handin" and rc[0]["title"] == u["title"] and rc[0]["what"] == "Practice" and rc[0]["secs"] == 600
+          and rc[0]["href"] == f"#/de/unit/{UID}/grammar" and "read ready" in rc[0]["result"] and rc[0].get("score") is None,
+          f"…one receipt for it (no one kind's score as the badge of several) ({rc})")
+    check(de.post("ag/handin", {"scope": unit})[1]["text"] == "" and de.get("ag/handin", {"scope": unit})[1]["n"] == 0,
+          "handing in again with nothing new: nothing, and the count says so")
+    check(api(de.prog).agentic.handin(unit)["text"] == "", "…from another window or the other server too (the claim is the store's)")
+    check(bool(raises(lambda: de.post("ag/handin", {"scope": "<script>"}), ValueError)), "a scope that is no tab's key is refused")
+    block, _, sent, _, h = coach.context_block({**page, "handed_in": [{"scope": out["scope"], "upto": out["upto"]}]}, "Unit", "", h, "", session="s1")
+    check("seen in passing" not in block and "words learnt" not in block and "handed_in" not in block and "handed in:" not in block,
+          "the message that carries a hand-in doesn't repeat its work (nor shows its cursor)")
+    coach.on_turn("ag:t", "user", text, "app", rc)
+    # Not handed in: it rides with the next message, in passing, and isn't repeated once a later hand-in took it.
+    for i, ok in ((3, False), (4, True)):
+        de.post(f"unit/{UID}/answer", {"key": f"{gid}:{i}", "ok": ok})
+    de.log_answer(f"grammar:{UID}/{gid}", True)  # (a rule's own page: another tab)
+    block, _, sent, _, h = coach.context_block(page, "Unit", "", h, "", session="s1")
+    check("seen in passing:" in block and f"2 exercises in {u['title']} ({UID}), 1 wrong" in block and "1 exercise in the grammar rule " in block,
+          f"practice not handed in goes with the next message, seen in passing ({block[block.find('since last'):][:200]!r})")
+    coach.on_turn("ag:t", "user", "Noch zwei.", None)
+    out = de.post("ag/handin", {"scope": unit})[1]
+    check(f"2 exercises, 1 right (50%); no set finished yet." in out["text"] and "active" not in out["text"].split("\n")[0]
+          and out["receipts"][0]["result"].startswith("1 of 2 right"),
+          f"…a later hand-in still hands it in (since the page's last hand-in), with no time it can't tell ({out['text'][:200]!r})")
+    g = de.post("ag/handin", {"scope": f"grammar:{UID}/{gid}"})[1]
+    check(g["text"].startswith("[App] The learner handed in their work on ") and ": 1 exercise, 1 right (100%)" in g["text"]
+          and g["receipts"][0]["what"] == "Grammar" and g["receipts"][0]["href"] == f"#/de/grammar/{UID}/{gid}",
+          f"a rule's page hands in its own work, not the unit's ({g['text'][:160]!r})")
+    coach.context_block({**page, "handed_in": [{"scope": out["scope"], "upto": out["upto"]}, {"scope": g["scope"], "upto": g["upto"]}]}, "Unit", "", h, "", session="s1")
     coach.on_turn("ag:t", "user", out["text"], "app")
-    # A section of the current unit that crosses its bar is a signal of its own (the baseline: what the teacher last heard).
-    ag._told = (time.time() + 1, {UID: {**{k: s["state"] for k, s in ag.section_states(de.state(), UID).items()}, "read": "open"}})
-    de.log_review({"id": "w:y"}, 3, "review", {})
-    out = ag.report(t0)
-    check(out["text"].startswith(f"[App] A section of {u['title']} ({UID}) became ready: read") and out["receipts"][0]["kind"] == "ready"
-          and "1 review answer, 0 Again" in out["text"], f"a section that became ready is reported, with the progress since ({out['text'][:160]!r})")
-    check(ag.report(t0)["text"] == "", "…once")
+    block, _, sent, _, h = coach.context_block(page, "Unit", "", h, "", session="s1")
+    check("since_last_time" not in sent, "…and the next message doesn't repeat what the hand-in took")
+    coach.on_turn("ag:t", "user", "Gut.", None)
 
-    # A completion, then a message before the page asks: the message told it; the report has nothing left.
-    de.post(f"unit/{UID}/step", {"step": "sounds", "end": True}) if "sounds" in de.unit(UID) else logline(de, "check", f"{UID}: 40%")
+    # A submission reports itself, once; a message before the page asks told it, and the report has nothing left.
+    logline(de, "check", f"{UID}: 40%")
     coach.context_block(page, "Unit", "", h, "", session="s1")
     check(ag.report(t0)["text"] == "", "work a message's since_last_time told isn't reported again by a late report")
     coach.on_turn("ag:t", "user", "ok", None)
@@ -1428,7 +1476,7 @@ def completions(tmp, A, day, fake):
     logline(de, "speak", "Im Café · 4 min", turns=6, mins=4.4, mode="free", id="s3")
     out = ag.report(t0)
     check("Speaking: Im Café, 6 turns of theirs, ended with its review (active 4 min)." in out["text"] and out["receipts"][0]["secs"] == 264
-          and out["receipts"][0]["href"] == "#/de/speak/s3", f"a conversation: one report, its own minutes ({out['text'][:120]!r})")
+          and out["receipts"][0]["href"] == "#/de/speak/s3", f"a conversation ended with its feedback: one report, its own minutes ({out['text'][:120]!r})")
     # A check with its Test out: one piece of work, one receipt; no secs known, no time said.
     logline(de, "testout", f"{UID}: tested out · 30 words into Review as known")
     logline(de, "check", f"{UID}: 90% · passed")
@@ -1440,6 +1488,13 @@ def completions(tmp, A, day, fake):
     logline(de, "tests", "p1 lesen: 80%")
     out = ag.report(t0)
     check(len(out["receipts"]) == 1 and out["receipts"][0]["kind"] == "tests", f"a practice test part: one receipt ({out['receipts']})")
+    # A writing task's feedback and its step: one report, by itself.
+    logline(de, "write", "Über mich", id="w1", words=40, unit=UID)
+    de.post(f"unit/{UID}/step", {"step": "write", "end": True})
+    out = ag.report(t0)
+    check(len(out["receipts"]) == 1 and "Writing: Über mich (40 words), feedback given; the write step is done." in out["text"],
+          f"asking for feedback on a writing task: one report, with its step ({out['text'][:120]!r})")
+    check(ag.report(t0)["text"] == "", "…once")
 
     # The sitting route: Tandem's pages say a sitting ended; nothing answered, nothing logged.
     n = (de.prog / "log.jsonl").read_text().count("\n")
@@ -1449,9 +1504,12 @@ def completions(tmp, A, day, fake):
     for ok in (True, False):
         de.log_review({"id": "w:z"}, 1 if not ok else 3, "review", {})
     de.post("sitting", {"what": "review", "n": 24, "wrong": 3, "secs": 300, "href": "#/de/review"})
-    out = ag.report(t0)
-    check(out["receipts"] and out["receipts"][0]["title"] == "Review" and out["receipts"][0]["what"] == "24 cards"
-          and "review answer" not in out["text"], f"Review's end: one report, its answers folded in ({out['text'][:220]!r})")
+    check(ag.report(t0)["text"] == "", "Review's queue empty: no report by itself")
+    out = de.post("ag/handin", {"scope": "review"})[1]
+    rc = out["receipts"][0] if out["receipts"] else {}
+    check(re.search(r"Review: \d+ cards, \d+ Again; the sitting reached its end\.", out["text"]) and "(active 5 min)" in out["text"]
+          and rc.get("title") == "Review" and rc.get("href") == "#/de/review" and "Where it stands now" in out["text"],
+          f"Review handed in: its answers and its end, the sitting's active time, one receipt ({out['text'][:200]!r})")
 
     # Receipts travel with the message: checked by the assistant, kept in the log, in Earlier messages.
     good = assistant.receipts_of([{"kind": "card", "title": " Der  neue Nachbar ", "what": "Guided dialogue", "result": "5 of 8 turns", "score": 0.62,
@@ -1503,26 +1561,32 @@ def completions_more(de, A, fake, sid):
         voice.Talk.warm = real_warm
         fake.error, fake.answer = None, {}
     ag.report(t0)  # (the plain conversation just made: told, out of the way)
-    # A mixed review: the unit it followed, by name, and its page.
+    # A mixed review is practice: its end sends nothing; handed in, it names the unit it followed, by its page.
     u = de.meta[UID]
     de.post(f"mix/{UID}", {"score": 0.8})
-    out = ag.report(t0)
+    check(ag.report(t0)["text"] == "", "a mixed review's end: no report by itself")
+    out = de.post("ag/handin", {"scope": f"mix:{UID}"})[1]
     rc = out["receipts"][0] if out["receipts"] else {}
     check(f"Mixed review after {u['title']} ({UID}): 80%" in out["text"] and "None" not in out["text"] and rc.get("href") == f"#/de/mix/{UID}"
-          and rc.get("what") == f"After {u['title']}", f"a mixed review names the unit it followed ({out['text'][:100]!r}, {rc})")
-    # A word bank pack: its title and its own page, never its id.
+          and rc.get("what") == f"After {u['title']}" and rc.get("score") == 0.8, f"a mixed review handed in names the unit it followed ({out['text'][:100]!r}, {rc})")
+    # A word bank pack: its title and its own page (the tab's), never its id.
     lvl, pack = next((lvl, p) for lvl, packs in de.wordbank().items() for p in packs)
     de.post(f"wordbank/{pack['id']}/words", {"results": [{"de": w["de"], "grade": 3} for w in pack["words"][:2]], "end": True, "batch": 2})
-    out = ag.report(t0)
+    check(ag.report(t0)["text"] == "" and de.get("ag/handin", {"scope": f"words:{lvl}"})[1]["label"] == "2 words",
+          "a word bank batch: no report by itself; its level's tab has 2 words to hand in")
+    out = de.post("ag/handin", {"scope": f"words:{lvl}", "href": f"#/de/words/{lvl}/{pack['id']}"})[1]
     rc = out["receipts"][0] if out["receipts"] else {}
     check(rc.get("title") == pack["title"] and rc.get("href") == f"#/de/words/{lvl}/{pack['id']}" and pack["id"] not in out["text"]
-          and pack["title"] in out["text"], f"a word bank batch: the pack's title and page, not its id ({rc}, {out['text'][:120]!r})")
-    # The grammar step's 80% mark, reached during a point's set: told with the set's end, not as progress after it.
+          and pack["title"] in out["text"], f"a word bank batch handed in: the pack's title and page, not its id ({rc}, {out['text'][:120]!r})")
+    # The grammar step's 80% mark, reached during a point's set: handed in with the set.
     logline(de, "step", f"{UID} · grammar")
     de.post("sitting", {"what": "exercises", "n": 6, "wrong": 1, "title": "Verben", "where": f"unit:{UID}", "href": f"#/de/unit/{UID}/grammar"})
-    out = ag.report(t0)
-    check("the set finished, 5 of 6 right; with it the grammar step counts as done" in out["text"] and "Also since" not in out["text"],
-          f"the grammar step's mark goes with the set it was reached in ({out['text'][:200]!r})")
+    out = de.post("ag/handin", {"scope": f"unit:{UID}"})[1]
+    check("6 exercises, 5 right (83%); 1 set finished." in out["text"] and "The grammar step counts as done (80% of its exercises answered" in out["text"],
+          f"the grammar step's mark goes with the set it was reached in ({out['text'][:300]!r})")
+    # A cheat sheet's practice: its answers count for its own tab, midway too.
+    de.log_answer("sheet:a1/b1", False)
+    check(de.get("ag/handin", {"scope": "sheet:a1"})[1]["label"] == "1 exercise", "a cheat sheet's practice is its tab's to hand in")
     # The same progress twice, a message each time: each message carries its own (a transient section is never "unchanged").
     page, h = {"page": {"route": "review"}}, {}
     sent_twice = []
@@ -1539,6 +1603,118 @@ def completions_more(de, A, fake, sid):
     code = "\n".join(re.sub(r"(^|\s)//.*$", "", line) for line in body.splitlines())
     check(all(re.search(rf"\b{k}:", code) for k in ("assess", "tell", "submit", "src")),
           "the canvas gives each card assess, tell, submit and src (none of them commented out)")
+    # The teacher knows the difference, and the page asks for nothing on practice: only Hand in sends it.
+    prompt = A.AG_PROMPT
+    check("Handed in means: judge it and react" in prompt and "Seen in passing isn't handed in" in prompt and "Don't ask them to hand" in prompt
+          and "End your turn and wait: for the learner to hand it in" in prompt, "AG_PROMPT: handed in is judged, seen in passing isn't; after opening a page, wait")
+    tm = (HERE.parent.parent / "static" / "js" / "teacher-mode.js").read_text(encoding="utf-8")
+    on = tm[tm.find("function onActivity(data)"):][:700]
+    check('data.signal === "handin" || data.signal === "progress") return refreshHandIn(' in on and 'if (data.signal !== "done") return;' in on,
+          "teacher-mode.js asks for a report only on a submission; practice only brings the Hand in's count up to date")
+    common = (HERE.parent / "static" / "js" / "common.js").read_text(encoding="utf-8")
+    spot = common[common.find("export function handInSpot"):][:300]
+    check('if (!inTandem()) return "";' in spot, "the page's own Hand in offer is Tandem's only: the manual course's buttons stay as they are")
+
+
+def handin_spans(tmp, A):
+    """What a review of Hand in found open: practice from before a hand-in's span is never dropped from since_last_time
+    (older than HANDIN_SPAN, or done before the page's window entered Tandem); a hand-in is the page's, whichever window
+    or server; a claim stands once a message carried it, or for HANDIN_HOLD while it may still go, and one that never
+    went takes nothing and comes back; a podcast lesson ticked on a unit's step is that unit's; and the page's wiring."""
+    de = api(tmp / "hs1")
+    ag, coach = de.agentic, de.agentic.coach()
+    de.post("ag/enter", {})
+    real_now, now = A._now, time.time()
+    unit, page = f"unit:{UID}", {"page": {"route": "unit"}}
+    try:
+        A._now = lambda: now - 2 * 86400
+        coach.on_turn("ag:t", "user", "Hallo!", None)  # (the teacher's last turn: two days ago)
+    finally:
+        A._now = real_now
+    rows = [{"ts": now - 14 * 3600 + i, "where": unit, "ok": True} for i in range(5)] + [{"ts": now - 5, "where": unit, "ok": False}]
+    (de.prog / "answers.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    check(ag.handin(unit, peek=True)["n"] == 1, "a hand-in reaches back HANDIN_SPAN at most: the answers 14 hours ago aren't in it")
+    out = ag.handin(unit)
+    check(": 1 exercise, 0 right (0%)" in out["text"] and out["from"] >= now - A.HANDIN_SPAN - 5 and out["upto"] == now - 5,
+          f"…the hand-in covers the one answer, and says the span it took ({out['text'][:160]!r})")
+    block, _, _, _, h = coach.context_block({**page, "handed_in": [{"scope": out["scope"], "from": out["from"], "upto": out["upto"]}]},
+                                            "Unit", "", {}, "", session="s1")
+    check("seen in passing:" in block and "5 exercises in " in block and "6 exercises" not in block,
+          f"…the older answers, never handed in, still go in passing: only the span a hand-in took is left out ({block[block.find('since last'):][:240]!r})")
+    claim = ag.data()["handed"][unit][-1]
+    check(claim["sent"] is True and claim["from"] == out["from"], f"the message that carried it marks its claim sent, in the store ({claim})")
+    coach.on_turn("ag:t", "user", out["text"], "app")
+
+    # The page's, not the window's: practice from any window (or before Tandem) is in one hand-in, from any of them.
+    for i in range(3):
+        de.log_answer(unit, True)
+    other = api(de.prog).agentic
+    check(other.handin(unit, peek=True)["n"] == 3 and ag.handin(unit, peek=True)["n"] == 3, "every window and server counts the page's work alike")
+    out = other.handin(unit)
+    check(": 3 exercises, 3 right (100%)" in out["text"] and ag.handin(unit, peek=True)["n"] == 0, "…and one hand-in, from any of them, takes it all")
+
+    # Claimed, not carried (the page reloaded with the message queued): it takes nothing, and comes back after HANDIN_HOLD.
+    for ok in (True, False):
+        de.log_answer(unit, ok)
+    lost = ag.handin(unit)
+    check(lost["text"] and ag.handin(unit, peek=True)["n"] == 0, "a hand-in just claimed holds the count at nothing while its message may still go")
+    block, _, _, _, h = coach.context_block(page, "Unit", "", h, "", session="s1")
+    check("seen in passing:" in block and "exercises in " in block,
+          f"…but a hand-in no message carried takes nothing out of since_last_time ({block[block.find('since last'):][:200]!r})")
+    try:
+        A._now = lambda: time.time() + A.HANDIN_HOLD + 1
+        check(ag.handin(unit, peek=True)["n"] == 5, "…after HANDIN_HOLD, unsent, it is let go: its work (with the other window's 3, also never carried) counts again")
+        again = ag.handin(unit)
+        claims = ag.data()["handed"][unit]
+        check(": 5 exercises, 4 right (80%)" in again["text"], f"…and can be handed in again ({again['text'][:160]!r})")
+        check(sum(1 for c in claims if not c.get("sent")) == 1, f"…the lapsed claim gone, the new one in its place ({claims})")
+    finally:
+        A._now = real_now
+    coach.on_turn("ag:t", "user", "Weiter.", None)
+
+    # A sent claim stands for good: HANDIN_HOLD is only for one still on its way.
+    de.log_answer(unit, True)
+    sent = ag.handin(unit)
+    coach.context_block({**page, "handed_in": [{"scope": sent["scope"], "from": sent["from"], "upto": sent["upto"]}]}, "Unit", "", h, "", session="s1")
+    try:
+        A._now = lambda: time.time() + A.HANDIN_HOLD + 1
+        check(ag.handin(unit, peek=True)["n"] == 0, "a hand-in a message carried never comes back")
+    finally:
+        A._now = real_now
+    coach.on_turn("ag:t", "user", sent["text"], "app")
+
+    # A podcast lesson ticked on a unit's Real German step is that unit's to hand in; on Listen & read, its own.
+    lessons = [x for s in de.podcast()["seasons"] for x in s["lessons"]]
+    if lessons:
+        de.post("podcast/listened", {"id": lessons[0]["id"], "unit": UID, "minutes": 10})
+        if len(lessons) > 1:
+            de.post("podcast/listened", {"id": lessons[1]["id"], "unit": ["x"], "minutes": 10})
+        lines = [json.loads(x) for x in (de.prog / "log.jsonl").read_text().splitlines() if '"input"' in x]
+        check(lines[0].get("unit") == UID and (len(lines) < 2 or "unit" not in lines[1]), f"a tick on a unit's step says its unit; anything else isn't kept ({lines})")
+        check(ag.handin(unit, peek=True)["label"] == "1 item logged" and (len(lessons) < 2 or ag.handin("input", peek=True)["n"] == 1),
+              "…and its Hand in counts it (\"1 item logged\"); Listen & read's tick is Listen & read's")
+    else:
+        check(False, "the course has podcast lessons to tick")
+
+    # The page's wiring (source checks: what the steps above can't reach).
+    tm = (HERE.parent.parent / "static" / "js" / "teacher-mode.js").read_text(encoding="utf-8")
+    hand = tm[tm.find("async function handIn()"):][:2400]
+    paint = tm[tm.find("function paintHandIn()"):][:2400]
+    check("from: r.from, upto: r.upto" in hand and "noteReported()" not in hand and "lastReportAt" not in hand and "tab.opened = null" in hand,
+          "teacher-mode.js: a hand-in sends the span it took, and clears only its own tab's opened (never the note about another)")
+    check('setAttribute("aria-disabled"' in paint and ".disabled =" not in paint, "…its controls are aria-disabled while it goes, so a keyboard press keeps the focus")
+    check("handState.key === tab.key" in tm, "…whose hand-in is going or just went: the tab's own, not every tab's")
+    check("without handing it in" in tm and "without finishing it" not in tm and "without handing it in" in A.AG_PROMPT,
+          "the closed note says not handed in (a set may be finished and not handed in), in the note and the prompt")
+    asst = (HERE.parent.parent / "static" / "js" / "assistant.js").read_text(encoding="utf-8")
+    check("detail: { handed }" in asst and "e.detail?.handed" in tm, "a message that only hands in covers its own tabs (teacher-report's handed)")
+    css = (HERE.parent.parent / "static" / "app.css").read_text(encoding="utf-8")
+    check("@container tm-head (max-width: 460px)" in css and ".tm-back-label" in css, "narrow: Back to chat keeps its arrow alone, so the tabs keep their room")
+    unit_js = (HERE.parent / "static" / "js" / "unit.js").read_text(encoding="utf-8")
+    read_js = unit_js[unit_js.find("function read(body, ctx)"):unit_js.find("function sounds(body, ctx)")]
+    check(read_js.count("handInSpot(") == 1 and 'markDone("read", { right, n: answered, end: true });\n        $(".side-foot", body)?.insertAdjacentHTML("beforeend", handInSpot())' in read_js
+          and "afterBatch(`unit:${ctx.id}`) ? handInSpot(" in unit_js,
+          "unit.js offers Hand in only at an end: the text's questions through, Sounds marked done, a batch just ended")
 
 
 def mind_rc():

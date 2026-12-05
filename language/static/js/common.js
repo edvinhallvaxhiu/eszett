@@ -694,15 +694,27 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
 export { studyKind, busyStudying, activeSecs } from "./clock.js";
 mediaCheck(() => speaking()); // (the German voice playing counts, whatever the page)
 
-/* ---------- Tandem: a sitting that reached its end ---------- */
+/* ---------- Tandem: a sitting that reached its end, and handing in ---------- */
+// (Tandem is a class on #app, teacher-mode.js: read here, so this module doesn't import the assistant.)
+const inTandem = () => !!document.getElementById("app")?.classList.contains("teacher-mode");
 /** In Tandem, a page whose sitting reached its end says so (agentic.py ACTIVITY "sitting"): Review's or Vocabulary's
-    queue empty, an exercise set's last one answered. Its answers on the way were only progress, so this is what makes
-    the teacher hear of it, once. body: {what: review | vocab | exercises, n, wrong, secs, title?, where?, href?}.
-    Elsewhere nothing is sent: the manual course's log stays as it was. (Tandem is a class on #app, teacher-mode.js:
-    read here, so this module doesn't import the assistant.) */
+    queue empty, an exercise set's last one answered. It sends the teacher nothing: it is what the learner's Hand in
+    says of the set (how many, how many right, its active time), or what the next message carries in passing.
+    body: {what: review | vocab | exercises, n, wrong, secs, title?, where?, href?}. Elsewhere nothing is sent: the
+    manual course's log stays as it was. */
 export function sittingDone(body) {
-  if (!document.getElementById("app")?.classList.contains("teacher-mode") || !(body?.n > 0)) return;
-  de("sitting", { ...body, secs: Math.round(body.secs || 0) }).catch(() => {}); // (nothing lost: its answers go with the next message)
+  if (!inTandem() || !(body?.n > 0)) return;
+  de("sitting", { ...body, secs: Math.round(body.secs || 0) }).catch(() => {}); // (nothing lost: its answers are there)
+}
+/** In Tandem, the quiet offer to hand this page's work in to the teacher, where the page reaches a natural end (an
+    exercise set's last one, a batch of words, a sitting, a step marked done), after the page's own next actions: beside
+    them in a row, or `below` a row whose buttons share its width. "" in the manual course, whose buttons stay as they
+    are. It starts hidden: teacher-mode.js shows it while the tab in front has something new to hand in, and its click
+    is that tab's Hand in (the panel header's button). */
+export function handInSpot({ below = false } = {}) {
+  if (!inTandem()) return "";
+  setTimeout(() => window.dispatchEvent(new Event("tandem-handin-spot")), 0); // (once the page has put it in place)
+  return `<button class="btn ghost tm-handin-inline${below ? " below" : ""}" type="button" hidden>Hand in to your teacher</button>`;
 }
 
 /* ---------- small pieces ---------- */
@@ -725,8 +737,9 @@ export const podRow = (x, r, units = "") => `<div class="pod-row ${r ? "is-done"
   <span class="muted small pod-when">${r ? (r.minutes ? `${fmtDate(r.ts * 1000)} · ${fmtDuration(r.minutes)}` : "heard before") : `about ${fmtDuration(x.minutes)}`}</span></div>`;
 /** The tick of a podRow clicked: heard (its time logged, or none when catching up on lessons heard before) or taken
     back. Returns every lesson heard, as the server has it now. */
-export async function podTick(x, was, catchUp) {
-  const r = await de("podcast/listened", was ? { id: x.id, undo: true } : { id: x.id, ...(catchUp ? { minutes: 0 } : {}) });
+export async function podTick(x, was, catchUp, unit = "") {
+  // (unit: ticked on that unit's Real German step, so Tandem's Hand in there takes it; Listen & read's has none)
+  const r = await de("podcast/listened", was ? { id: x.id, undo: true } : { id: x.id, ...(catchUp ? { minutes: 0 } : {}), ...(unit ? { unit } : {}) });
   toast(was ? "Taken back" : catchUp ? "Marked as heard" : `${fmtDuration(x.minutes)} logged`);
   return r.listened;
 }

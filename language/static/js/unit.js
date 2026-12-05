@@ -1,6 +1,6 @@
 // Deutsch · a unit: its steps as tabs (Words, Grammar, Read & listen, Sounds, Speak, Write, Check).
 import { $, $$, esc, ICONS, renderMarkdown, pageContext, toast, setupFade, refreshBadges, go, store, confirmDialog } from "/js/core.js";
-import { de, job, exercise, check, sayBtn, speak, prefetch, stopSpeaking, STEP, studyKind, pageSecs, diffWords, norm, wordLine, clickableWords, linesHtml, answersFor, deThread, bandName, foldText, levelBand, CORE_EXERCISES, fold, ownKey, exerciseContext, fmtDate, fmtDuration, podRow, podTick, podCatchUp } from "./common.js";
+import { de, job, exercise, check, sayBtn, speak, prefetch, stopSpeaking, STEP, studyKind, pageSecs, diffWords, norm, wordLine, clickableWords, linesHtml, answersFor, deThread, bandName, foldText, levelBand, CORE_EXERCISES, fold, ownKey, exerciseContext, fmtDate, fmtDuration, podRow, podTick, podCatchUp, handInSpot } from "./common.js";
 import { exerciseRunner } from "./grammar-practice.js";
 import { videoRow, wireVideo } from "./video.js";
 import { Mic, hear } from "./mic.js";
@@ -140,7 +140,7 @@ function words(body, ctx) {
   body.innerHTML = `<section class="card words-intro">
       <div class="card-head"><h3>The words of this unit</h3><span class="muted small">${known.size}/${u.words.length} learned${d.status.skills?.words ? ` · ${d.status.skills.words.held} held` : ""}</span></div>
       <p class="muted small">Hear it, see it, type it. Saved as you go; then it comes back in <a href="#/de/review">Review</a>.</p>
-      <div class="row-gap">${unseen.length ? learnBtns(today, today.batch.length === u.words.length) : `<span class="chip ok">${ICONS.check}All learned</span><span class="spacer"></span>${nextStepBtn(ctx, "words")}`}</div>
+      <div class="row-gap">${unseen.length ? learnBtns(today, today.batch.length === u.words.length) : `<span class="chip ok">${ICONS.check}All learned</span><span class="spacer"></span>${nextStepBtn(ctx, "words")}`}</div>${afterBatch(`unit:${ctx.id}`) ? handInSpot({ below: true }) : ""}
       ${today.note ? `<p class="muted small">${today.note}</p>` : ""}
     </section>
     <div id="learn-host"></div>
@@ -154,6 +154,7 @@ function words(body, ctx) {
     post: (results, extra) => de(`unit/${ctx.id}/words`, { results, ...extra }),
     done: async (r) => {
       if (r.status?.done.includes("words")) await ctx.markDone("words", { end: true });
+      batchEnded(`unit:${ctx.id}`);
       go(`#/de/unit/${ctx.id}/words`);
     } }, batchFor(e.currentTarget, today, unseen)); });
   $("#word-q").addEventListener("input", (e) => {
@@ -187,11 +188,17 @@ export function learnBtns(today, all) {
     : `<button class="btn ghost" id="learn" data-learn="more">${ICONS.play}Learn ${ANYWAY} anyway</button>`;
 }
 export const batchFor = (btn, today, unseen) => (btn.dataset.learn === "more" ? unseen.slice(0, ANYWAY) : today.batch);
+// A batch of words that just ended (its page's key: unit:<id>, pack:<id>), so the page the router draws again after it
+// offers Tandem's Hand in under its buttons: there only, the batch's natural end, not on every visit to the page.
+let justEnded = "";
+export const batchEnded = (key) => { justEnded = key; };
+export const afterBatch = (key) => { const was = justEnded === key; justEnded = ""; return was; };
 
 /** Meet each word (hear it, see it in use), then produce it from the English; the first try sets its first review.
     how: {intro (hidden meanwhile), post(results, extra) → promise of the server's answer, done(the last answer)}. The
-    last save says the batch ended (extra: end, the batch's count, its active seconds), so Tandem's teacher hears of the
-    batch once, at its end, not of each few words saved on the way (agentic.py ACTIVITY "words"). */
+    last save says the batch ended (extra: end, the batch's count, its active seconds), so Tandem's Hand in can say the
+    batch finished and how long it took (agentic.py ACTIVITY "words"); the teacher hears of it when the learner hands
+    the page's work in. */
 export function learnSession(host, how, batch) {
   if (how.intro) how.intro.hidden = true;
   const results = [];
@@ -308,8 +315,8 @@ function grammar(body, ctx) {
   paintCount();
   // (Answered before the step shrank to its core exercises: already enough, with nothing left to trigger it.)
   if (count >= Math.ceil(total * 0.8) && !ctx.d.status.done.includes("grammar")) { ctx.d.status.done.push("grammar"); ctx.markDone("grammar"); }
-  // (the 80% mark is a milestone, not the end: the learner usually goes on, so Tandem's teacher hears of the point's
-  // set when it ends, `sitting`, and of the mark with the next message)
+  // (the 80% mark is a milestone, not the end: the learner usually goes on; Tandem's teacher hears of it with the
+  // page's work when the learner hands it in, or in passing with their next message)
   const answer = async (key, r, topic) => {
     const first = answered[key] === undefined;
     answered[key] = r.ok;
@@ -427,6 +434,7 @@ function read(body, ctx) {
       if (answered === t.questions.length && !reported) {
         reported = true;
         ctx.markDone("read", { right, n: answered, end: true });
+        $(".side-foot", body)?.insertAdjacentHTML("beforeend", handInSpot()); // (in Tandem: the text's end, offered here)
         de("evidence", { skill: "lesen", band: levelBand(u.level) * (right / answered >= 0.75 ? 1 : 0.85), src: `unit ${id} text` });
         toast(`${right} of ${answered} right`);
       }
@@ -477,7 +485,10 @@ function sounds(body, ctx) {
     </section>
     <div class="row-gap step-end"><span class="spacer"></span><button class="btn" id="sounds-done">Mark as done</button>${nextStepBtn(ctx, "sounds")}</div>`;
   $$(".say-btn.slow", body).forEach((b) => b.addEventListener("click", () => { stopSpeaking(); speak(b.dataset.slow, { rate: 0.65 }); }));
-  $("#sounds-done").onclick = () => ctx.markDone("sounds", { end: true }); // (the learner's own "done": half tried is only a mark)
+  $("#sounds-done").onclick = () => {
+    ctx.markDone("sounds", { end: true }); // (the learner's own "done": half tried is only a mark)
+    if (!$(".tm-handin-inline", body)) $(".step-end", body).insertAdjacentHTML("beforeend", handInSpot()); // (in Tandem: offered here)
+  };
   let active = null; // the row recording now: {b, row}
   const idle = (btn, label) => { btn.classList.remove("live"); btn.disabled = false; btn.innerHTML = `${ICONS.mic}${label}`; };
   const letters = (t) => norm(t).toLowerCase().replace(/[–-]/g, " ").replace(/[^\p{L}\s]/gu, "").replace(/\s+/g, " ").trim();
@@ -598,6 +609,17 @@ function realStep(body, ctx) {
   const u = { ...ctx.u, real: ctx.u.real || [] }, pod = d.podcast || { lessons: [], listened: {} };
   const done = (d.progress.real ||= {});
   let catchUp = false, busy = false; // (busy: one tick at a time, so answers can't cross)
+  // (in Tandem, once something here was marked done or ticked in this visit: the offer to hand it in, at the step's end)
+  let marked = false;
+  const spot = () => { const h = marked ? handInSpot() : ""; return h && `<span class="spacer"></span>${h}`; };
+  const offer = () => {
+    marked = true;
+    const h = $(".tm-handin-inline", body) ? "" : spot();
+    if (!h) return;
+    const end = $(".step-end", body);
+    if (end) end.insertAdjacentHTML("beforeend", h);
+    else body.insertAdjacentHTML("beforeend", `<div class="row-gap step-end">${h}</div>`);
+  };
   const podHtml = () => `<div class="card-head"><h3>${esc(pod.title)}</h3><a class="muted small" href="#/de/input">All lessons</a></div>
     <p class="muted small pod-intro">The podcast lessons that go with this unit. Tick one when you've heard it: its time counts as listening.${
       pod.lessons.some((x) => x.show) ? ` Season 3 is its own show in podcast apps: “${esc(pod.lessons.find((x) => x.show).show)}”.` : ""}</p>
@@ -624,7 +646,7 @@ function realStep(body, ctx) {
         </section>`;
       }).join("")}
       ${pod.lessons.length ? `<section class="card pod-card">${podHtml()}</section>` : ""}</div>
-      ${u.real.length ? `<div class="row-gap step-end"><span class="muted small">${n} of ${u.real.length} done</span></div>` : ""}`;
+      ${u.real.length ? `<div class="row-gap step-end"><span class="muted small">${n} of ${u.real.length} done</span>${spot()}</div>` : ""}`;
     const tab = $(".tab-extra .tab-count", ctx.view);
     if (tab) tab.textContent = `${n}/${u.real.length}`;
   };
@@ -642,11 +664,13 @@ function realStep(body, ctx) {
       const x = pod.lessons.find((l) => l.id === tick.closest("[data-pod]").dataset.pod);
       busy = true;
       try {
-        const all = await podTick(x, pod.listened[x.id], catchUp);
+        const was = pod.listened[x.id];
+        const all = await podTick(x, was, catchUp, id); // (the unit's: in Tandem, this page's to hand in)
         pod.listened = Object.fromEntries(pod.lessons.filter((l) => all[l.id]).map((l) => [l.id, all[l.id]]));
         $(".pod-card", body).innerHTML = podHtml(); // (its card alone: a form open on an item above keeps what's typed)
         $(`[data-pod="${x.id}"] .pod-tick`, body)?.focus({ preventScroll: true });
         setCtx();
+        if (!was && !catchUp) offer(); // (heard before this app: nothing done today, nothing to hand in)
       } catch (err) { toast(err.message); }
       busy = false;
       return;
@@ -662,7 +686,7 @@ function realStep(body, ctx) {
     e.preventDefault();
     const card = e.target.closest(".real-item"), x = u.real[+card.dataset.i], f = e.target;
     $$("button", f).forEach((b) => (b.disabled = true));
-    try { await send(x, { minutes: +f.m.value || x.minutes, note: f.note.value.trim() }); toast(`${fmtDuration(+f.m.value || x.minutes)} logged`); }
+    try { await send(x, { minutes: +f.m.value || x.minutes, note: f.note.value.trim() }); toast(`${fmtDuration(+f.m.value || x.minutes)} logged`); offer(); }
     catch (err) { toast(err.message); $$("button", f).forEach((b) => (b.disabled = false)); }
   };
   paint();

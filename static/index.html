@@ -46,10 +46,12 @@
   <main id="main">
     <button class="icon-btn" id="nav-expand" data-open-nav title="Show sidebar" data-icon="panelLeft"></button>
     <!-- Tandem (Teacher mode): this area is the panel beside the chat when something is open; its slim header holds a
-         tab for each thing open in it (teacher-mode.js), and the panel's close. -->
+         tab for each thing open in it (teacher-mode.js), the tab in front's Hand in (while it has practice not handed
+         in yet), and the panel's close. -->
     <div id="tm-pane-head">
-      <button class="btn small ghost" id="tm-back" type="button"><span data-icon="arrowLeft"></span>Back to chat</button>
+      <button class="btn small ghost" id="tm-back" type="button" title="Back to chat"><span data-icon="arrowLeft"></span><span class="tm-back-label">Back to chat</span></button>
       <div id="tm-tabs" role="tablist" aria-label="Open beside the chat"></div>
+      <button class="btn small primary" id="tm-handin" type="button" hidden>Hand in</button>
       <button class="icon-btn" id="tm-close" type="button" title="Close the panel (Esc): its tabs are kept" aria-label="Close the panel" data-icon="x"></button></div>
     <div id="view"></div>
   </main>

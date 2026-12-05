@@ -2,7 +2,7 @@
 // exercises built from them. Grading and strength are the server's (app/vocab.py). This practice is apart from Review:
 // it writes only vocab.json, never a card.
 import { $, $$, esc, icon, ICONS, pageContext, store, ago, bar, toast, setupFade } from "/js/core.js";
-import { de, sayBtn, speak, stopSpeaking, foldText, studyKind, sittingDone, activeSecs, deThread, ownKey, LEVELS, fold as foldCard, fmtDate } from "./common.js";
+import { de, sayBtn, speak, stopSpeaking, foldText, studyKind, sittingDone, handInSpot, activeSecs, deThread, ownKey, LEVELS, fold as foldCard, fmtDate } from "./common.js";
 
 const SLICE = 60; // rows added at a time as the list scrolls: 8,000 at once would stall every keystroke
 const STRENGTHS = [["all", "All"], ["new", "New"], ["weak", "Weak"], ["shaky", "Shaky"], ["strong", "Strong"]];
@@ -388,7 +388,7 @@ function run(view, keys, { note, back, alive }) {
     if (leave) { leave.innerHTML = `${ICONS.arrowLeft}Vocabulary`; leave.onclick = back; }
     const firsts = done.filter((d) => d.first); // the score and the parts: first tries (a repeat follows seeing the answer)
     const right = firsts.filter((d) => d.r.ok).length;
-    // (Tandem: the exercise reached its end, the one thing about it the teacher hears; each answer was only progress)
+    // (Tandem: the exercise reached its end, which the learner's Hand in tells the teacher, offered under its buttons)
     sittingDone({ what: "vocab", n: firsts.length, wrong: firsts.length - right, secs: activeSecs() - from, href: "#/de/vocab" });
     const part = (p) => ({ wrong: firsts.filter((d) => d.r.parts[p] === false).length, asked: firsts.filter((d) => d.r.parts[p] !== null).length });
     const tile = (label, p) => { const x = part(p); return `<div class="stat-tile"><div class="stat-label"><span>${label}</span></div><b>${x.asked ? x.wrong : "–"}</b><span class="muted small">${x.asked ? `wrong of ${x.asked}` : "not asked"}</span></div>`; };
@@ -401,7 +401,7 @@ function run(view, keys, { note, back, alive }) {
         <span class="eyebrow">Exercise done${firsts.length < base ? ` · ${firsts.length} of ${base} cards` : ""}</span>
         <p class="vo-score">${right} of ${firsts.length} right the first time</p>
         <div class="vo-end-parts">${tile("Articles", "article")}${tile("Plurals", "plural")}${tile("Words", "word")}</div>
-        <div class="row-gap">${weak.length ? `<button class="btn primary" id="vo-again-all">${ICONS.restart}Practise these again</button>` : ""}<button class="btn" id="vo-new">New exercise</button></div>
+        <div class="row-gap">${weak.length ? `<button class="btn primary" id="vo-again-all">${ICONS.restart}Practise these again</button>` : ""}<button class="btn" id="vo-new">New exercise</button></div>${handInSpot({ below: true })}
         ${weak.length ? `<div class="vo-weak"><div class="card-head"><h3>Weak words</h3><span class="muted small">${weak.length}</span></div>
           <div class="word-table fade-top">${weak.map(({ w, r }) => `<div class="vo-row">${sayBtn(saying(w))}<span class="vo-de">${formsLine(w)}</span><span class="vo-en muted">${esc(w.en)}</span><span class="vo-meta"><span class="chip ${ST_CHIP[r.cls] || ""}">${r.cls}</span></span></div>`).join("")}</div></div>` : ""}
       </section>`;
