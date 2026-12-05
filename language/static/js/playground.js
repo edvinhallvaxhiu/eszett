@@ -2,7 +2,7 @@
 // session) builds exercises on the fly, one card at a time, from what it knows and remembers about the learner.
 // The teacher writes a ```card block; the assistant panel hands it to applyCards, the server checks it, and the card
 // appears here. When the learner submits it, the teacher is told how it went and adds the next one.
-import { $, $$, esc, icon, ICONS, pageContext, toast, confirmDialog, modal, go, store, ago, apiHeaders, isMac, isoDate } from "/js/core.js";
+import { $, $$, esc, icon, ICONS, pageContext, toast, confirmDialog, modal, go, store, ago, apiHeaders, isoDate } from "/js/core.js";
 import { setCardNav, enterTeacherMode, takeEntered, setCardDay } from "/js/teacher-mode.js";
 import { de, job, onServer, studyKind, profileId, ownKey, hubTabs, fmtDate, fmtDuration } from "./common.js";
 import { renderCard, TYPES, META, scoreBadge } from "./cards/index.js";
@@ -73,10 +73,14 @@ export function wireRail(rail, tip, host, { cards, onPick, side = "right", keys 
     if (!c) return;
     const [label, ic] = TYPES[c.spec.type] || [c.spec.type, "spark"];
     const score = c.state === "done" && typeof c.result?.score === "number" ? c.result.score : null;
-    tip.innerHTML = `<div class="pg-tip-kind">${icon(ic)}<span>${c.n} · ${esc(label)}</span><span class="level-badge lv-${esc(c.spec.level)}">${esc(c.spec.level)}</span></div>
+    const state = c.state !== "done" ? `<span class="pg-live-dot" title="In progress"></span>` : score != null ? scoreBadge(score) : `<span class="pg-tip-check" title="Done">${ICONS.check}</span>`;
+    tip.classList.toggle("compact", keys);
+    // Tandem's rail (keys): one short line beside the tick: its state, number, title and level. The Playground's
+    // canvas keeps the fuller tip.
+    tip.innerHTML = keys ? `<div class="pg-tip-row">${state}<span class="pg-tip-n">${c.n}</span><span class="pg-tip-title de-text">${esc(c.spec.title && !META.has(c.spec.type) ? c.spec.title : label)}</span><span class="level-badge lv-${esc(c.spec.level)}">${esc(c.spec.level)}</span></div>`
+      : `<div class="pg-tip-kind">${icon(ic)}<span>${c.n} · ${esc(label)}</span><span class="level-badge lv-${esc(c.spec.level)}">${esc(c.spec.level)}</span></div>
       ${c.spec.title && !META.has(c.spec.type) ? `<div class="pg-tip-title de-text">${esc(c.spec.title)}</div>` : ""}
-      <div class="pg-tip-state">${c.state !== "done" ? `<span class="pg-live-dot"></span>In progress` : score != null ? `${scoreBadge(score)}${esc((c.result?.summary || "").slice(0, 90))}` : `${ICONS.check}Done`}</div>
-      ${keys ? `<div class="pg-tip-keys" title="Previous and next card">${isMac ? "⌥↑ ⌥↓" : "Alt+↑ Alt+↓"}</div>` : ""}`;
+      <div class="pg-tip-state">${c.state !== "done" ? `<span class="pg-live-dot"></span>In progress` : score != null ? `${scoreBadge(score)}${esc((c.result?.summary || "").slice(0, 90))}` : `${ICONS.check}Done`}</div>`;
     const r = b.getBoundingClientRect(), h = host.getBoundingClientRect();
     tip.style.top = `${r.top + r.height / 2 - h.top}px`;
     tip.style.left = side === "left" ? `${r.left - h.left - 4 - tip.offsetWidth}px` : `${r.right - h.left + 4}px`;

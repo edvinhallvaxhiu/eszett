@@ -223,7 +223,14 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 #app.teacher-mode #main .de-unit .week-body { padding-top: 12px; padding-inline: 16px; }
 #app.teacher-mode #main .de-unit .week-body-inner { max-width: none; }
 #app.teacher-mode #main :is(.pg-rail, .pg-tip) { display: none !important; }
-.pg-tip-keys { margin-top: 2px; font-size: var(--fs-caption); color: var(--muted); white-space: nowrap; letter-spacing: 0.02em; }
+/* Tandem's rail tip: one short line (the Playground's canvas keeps the fuller one). */
+.pg-tip.compact { width: max-content; max-width: 300px; padding: 6px 10px; border-radius: var(--r-item); }
+.pg-tip-row { display: flex; align-items: center; gap: 8px; font-size: var(--fs-footnote); line-height: 1.3; }
+.pg-tip-row .pg-tip-n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.pg-tip-row .pg-tip-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: inherit; font-weight: 500; }
+.pg-tip-row :is(.pg-live-dot, .pg-badge, .level-badge, .pg-tip-check) { flex: none; }
+.pg-tip-check { display: inline-flex; color: var(--muted); }
+.pg-tip-check svg { width: var(--icon-sm); height: var(--icon-sm); }
 /* A tool call still running: its quiet line, which fades away when its result comes (assistant.js toolMark). */
 .tm-line.pending .spark svg { width: var(--icon-sm); height: var(--icon-sm); }
 /* What the teacher is doing right now reads as an action: a light passes through its words. */
