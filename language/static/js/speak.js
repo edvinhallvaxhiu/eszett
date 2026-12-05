@@ -302,18 +302,24 @@ async function begin(view, s, vs, req, here, resumed) {
   const goalsShown = store.get(ownKey("speak.goals"), true);
   const canHear = ["ready", "idle", "starting"].includes(vs.stt.state);
   const holdMode = s.settings.turns === "hold";
+  const kind = `${{ mission: "Unit mission", guided: "Guided dialogue", free: "Conversation", roleplay: "Role-play", exam: "Prüfung", shadow: "Shadowing", thema: "Thema", picture: "Picture" }[meta.mode] || ""} · ${meta.level}`;
+  // The goals have two controls, and the session's width shows one (deutsch.css, @container talk): beside the
+  // conversation, Hide/Show goals (a preference that stays); in a narrow column (Tandem's panel, a narrow window), the
+  // meter, a line of progress that opens the list over the conversation for a look and closes again.
   view.innerHTML = `<div class="talk-page">
     <header class="talk-head">
       <a class="icon-btn" href="${backTo(meta).href}" title="Leave (no feedback)">${ICONS.arrowLeft}</a>
-      <div class="talk-title"><b class="de-text">${esc(meta.title.replace(/^(Thema|Bild): /, ""))}</b><span class="talk-kind">${esc({ mission: "Unit mission", guided: "Guided dialogue", free: "Conversation", roleplay: "Role-play", exam: "Prüfung", shadow: "Shadowing", thema: "Thema", picture: "Picture" }[meta.mode] || "")} · ${esc(meta.level)}</span></div>
+      <div class="talk-title"><b class="de-text">${esc(meta.title.replace(/^(Thema|Bild): /, ""))}</b><span class="talk-kind">${esc(kind)}</span></div>
       <span class="talk-clock muted small" id="clock">0:00</span>
-      ${meta.goals.length ? `<button class="btn small" id="goals-toggle">${goalsShown ? "Hide goals" : "Show goals"}</button>` : ""}
+      ${meta.goals.length ? `<button type="button" class="goal-meter" id="goal-meter" aria-expanded="false" aria-controls="tracker"><span class="goal-segs" aria-hidden="true"></span><span class="goal-count"></span><span class="goal-now"></span>${ICONS.down}</button>
+      <button class="btn small" id="goals-toggle">${goalsShown ? "Hide goals" : "Show goals"}</button>` : ""}
       <button class="btn primary" id="end">${ICONS.flag}${meta.mode === "thema" ? "Submit for review" : "End &amp; feedback"}</button>
     </header>
     <div class="talk-main">
       <div class="talk-convo">${meta.picture ? `<figure class="talk-pic"><a href="${imageUrl(meta.picture.file)}" target="_blank" rel="noopener" title="Open the picture full size"><img src="${imageUrl(meta.picture.file)}" alt="The picture to describe"></a>
           <figcaption class="muted small">${picCredit(meta.picture)}</figcaption></figure>` : ""}<div class="talk-scroll fade-top" id="talk-scroll"><div class="talk-inner">
-        ${meta.setting ? meta.setting_md ? `<div class="talk-setting md-render small">${renderMarkdown(meta.setting, { noMedia: true })}</div>` : `<div class="talk-setting muted small">${esc(meta.setting)}</div>` : ""}
+        <div class="talk-meta eyebrow">${esc(kind)}</div>
+        ${meta.setting ? `<div class="talk-scene">${meta.setting_md ? `<div class="talk-setting md-render small">${renderMarkdown(meta.setting, { noMedia: true })}</div>` : `<div class="talk-setting muted small">${esc(meta.setting)}</div>`}<button type="button" class="linklike small scene-more" aria-expanded="false" hidden>More</button></div>` : ""}
         ${meta.notes ? `<div class="talk-setting small de-text"><div class="eyebrow">Your notes</div>${esc(meta.notes)}</div>` : ""}
         <div id="turns"></div>
       </div></div>
@@ -388,7 +394,7 @@ function session(view, sess, opt) {
   $$(".pcard-word", view).forEach((b) => (b.onclick = () => { b.outerHTML = `<span class="pcard-de de-text">${esc(b.dataset.word)}</span>`; }));
 
   /* --- the goals: the server keeps them (voice.py) and says where they stand with each voice.done --- */
-  const tracker = $("#tracker", view), side = $("#talk-side", view), toggle = $("#goals-toggle", view);
+  const tracker = $("#tracker", view), toggle = $("#goals-toggle", view), meter = $("#goal-meter", view);
   let goalsNow = meta.goals || [], focusNow = meta.focus; // as the last reply left them (the Hint reads them too)
   const checksOpen = new Set(); // open goals whose check was clicked open
   const paintTracker = (goals, focus) => {
@@ -402,13 +408,28 @@ function session(view, sess, opt) {
       return `<li class="${g.done ? "done" : inFocus ? "focus" : ""}${check && !inFocus ? " has-check" : ""}" data-n="${g.n}">${esc(g.text)}${g.optional ? ` <span class="muted small">extra</span>` : ""}${
         check && (inFocus || checksOpen.has(g.n)) ? `<div class="goal-check muted small">${esc(check)}</div>` : ""}</li>`;
     };
-    tracker.innerHTML = `<div class="track-head"><span class="eyebrow">Goals</span><span class="muted small">${goals.filter((g) => g.done).length} of ${goals.length}</span></div>
-      <ol class="goals live">${goals.map(li).join("")}</ol>${need.length && need.every((g) => g.done) ? `<p class="goals-reached muted small">All goals reached: end when you like</p>` : ""}`;
+    const done = goals.filter((g) => g.done).length, reached = need.length && need.every((g) => g.done);
+    tracker.innerHTML = `<div class="track-head"><span class="eyebrow">Goals</span><span class="muted small">${done} of ${goals.length}</span></div>
+      <ol class="goals live">${goals.map(li).join("")}</ol>${reached ? `<p class="goals-reached muted small">All goals reached: end when you like</p>` : ""}`;
+    if (!meter) return;
+    // The meter: a segment per goal (the done ones filled, the one in focus marked), the count, and the goal to work on,
+    // except in a guided dialogue, whose card above the input already says it.
+    const now = reached ? null : goals.find((g) => g.n === focus && !g.done) || goals.find((g) => !g.done && !g.optional);
+    const text = meta.mode === "guided" ? "" : reached ? "All goals reached" : now?.text || "";
+    $(".goal-segs", meter).style.setProperty("--n", goals.length);
+    $(".goal-segs", meter).innerHTML = goals.map((g) => `<i class="${g.done ? "on" : g === now ? "now" : ""}"></i>`).join("");
+    $(".goal-count", meter).textContent = `${done} of ${goals.length}`;
+    $(".goal-now", meter).textContent = text;
+    meter.classList.toggle("has-now", !!text);
+    meter.title = text ? `Goals: ${text}` : "Goals";
+    meter.setAttribute("aria-label", `Goals, ${done} of ${goals.length} done${text ? `. ${text}` : ""}`);
   };
+  // (classes, not hidden: Hide goals is the wide layout's, and in a narrow column the meter still opens the list)
+  const page = $(".talk-page", view);
   const showGoals = (on) => {
     if (!tracker) return;
-    tracker.hidden = !on;
-    side.hidden = !on && !meta.useful.length && !meta.cards?.length && !meta.points; // nothing else there: the conversation takes the room
+    page.classList.toggle("goals-off", !on);
+    page.classList.toggle("side-off", !on && !meta.useful.length && !meta.cards?.length && !meta.points); // nothing else there: the conversation takes the room
     toggle.textContent = on ? "Hide goals" : "Show goals";
   };
   if (tracker) {
@@ -423,6 +444,55 @@ function session(view, sess, opt) {
       if (!open) return;
       checksOpen.has(open.n) ? checksOpen.delete(open.n) : checksOpen.add(open.n);
       paintTracker(goalsNow, focusNow);
+    };
+  }
+  // The meter's list (a narrow column): open for a look, whatever Hide/Show goals says beside the conversation; closed
+  // again by the meter, Escape, or a click anywhere else. Not remembered: the conversation is what the column is for.
+  let listOpen = false;
+  const openList = (on) => {
+    listOpen = on;
+    page.classList.toggle("goals-open", on);
+    meter?.setAttribute("aria-expanded", String(on));
+  };
+  if (meter) meter.onclick = () => openList(!listOpen);
+  const onListKey = (e) => {
+    // (on the document, so it comes before Tandem's Escape on the window, which would close the whole panel)
+    if (e.key !== "Escape" || !listOpen || !meter?.offsetParent) return;
+    // (a field outside the session, e.g. Tandem's chat box, keeps its key; the list closes there on the next click)
+    const a = document.activeElement;
+    if (a?.matches?.("input, textarea, [contenteditable]") && !view.contains(a)) return;
+    e.preventDefault();
+    openList(false);
+    // (back to the meter only from the meter, its list, or nowhere: never out of a field the learner is typing in)
+    if (!a || a === document.body || a.closest?.("#goal-meter, #tracker")) meter.focus();
+  };
+  const onListPointer = (e) => { if (listOpen && !e.target.closest?.("#goal-meter, #tracker")) openList(false); };
+  document.addEventListener("keydown", onListKey);
+  document.addEventListener("pointerdown", onListPointer);
+
+  // The scene, in a narrow column: three lines (deutsch.css), and More when there is more of it (a test's whole sheet).
+  // (More shows only in a narrow column, deutsch.css: one left open there doesn't follow the session out to full width)
+  const scene = $(".talk-scene", view), sceneMore = $(".scene-more", view), sceneBox = scene && $(".talk-setting", scene);
+  const fitScene = () => {
+    if (!scene || scene.classList.contains("open")) return;
+    const more = sceneBox.scrollHeight > sceneBox.clientHeight + 1;
+    sceneMore.hidden = !more;
+    scene.classList.toggle("clamped", more);
+  };
+  // Watched: the scene's text, whose box More doesn't resize (watching the scene itself, which it does, loops), and the
+  // page, so a list left open in a narrow column is closed once the session is wide and the meter gone.
+  const fitWidth = () => { fitScene(); if (listOpen && !meter?.offsetParent) openList(false); };
+  const sizeWatch = "ResizeObserver" in window ? new ResizeObserver(fitWidth) : null;
+  sizeWatch?.observe(page);
+  if (scene) {
+    sizeWatch?.observe(sceneBox);
+    fitScene();
+    sceneMore.onclick = () => {
+      const on = !scene.classList.contains("open");
+      scene.classList.toggle("open", on);
+      sceneMore.textContent = on ? "Less" : "More";
+      sceneMore.setAttribute("aria-expanded", String(on));
+      if (!on) fitScene();
     };
   }
 
@@ -490,7 +560,7 @@ function session(view, sess, opt) {
       <i class="heard-count" style="animation-duration:${HEARD_MS}ms"></i>`;
     heardBox.hidden = false;
     const at = document.activeElement; // a button clicked just before (Again, Slower, the orb) would take the Enter that sends this
-    if (at?.closest?.(".help-row, #orb, #goals-toggle")) at.blur();
+    if (at?.closest?.(".help-row, #orb, #goals-toggle, #goal-meter")) at.blur();
     pending.timer = typing ? null : setTimeout(sendHeard, HEARD_MS);
     if (!opt.holdMode) mic?.listen(true); // hands-free: talking on adds to the turn
   };
@@ -565,6 +635,8 @@ function session(view, sess, opt) {
   const paintMono = () => {
     if (!monoBox) return;
     clearInterval(monoClock);
+    // (the phase on the page: in a narrow column the card gives room to the talk once it is under way, deutsch.css)
+    page.dataset.phase = phase || "";
     if (phase === "intro") {
       monoBox.innerHTML = `<div class="cue-head"><span class="eyebrow">Warm-up</span><button type="button" class="btn small ghost" id="mono-go">I'm ready to talk</button></div>
         <p class="cue-guide">Claude asks a question or two, then gives you the floor for about ${meta.talk_minutes || 2} min.</p>`;
@@ -768,6 +840,7 @@ function session(view, sess, opt) {
     dropHeard(); // (a turn heard but not yet sent goes with the session)
     interrupt(); off(); clearInterval(clock); clearInterval(monoClock); busyStudying(false);
     window.removeEventListener("keydown", onKey); window.removeEventListener("keyup", onKey);
+    document.removeEventListener("keydown", onListKey); document.removeEventListener("pointerdown", onListPointer); sizeWatch?.disconnect();
     mic?.close(); mic = null;
   }
 

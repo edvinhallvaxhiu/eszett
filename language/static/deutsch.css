@@ -271,6 +271,7 @@ mark.err { background: var(--danger-soft); color: inherit; border-radius: var(--
 .talk-setting { padding: 10px 12px; border-radius: var(--r-ctl); background: var(--hover); white-space: pre-line; }
 .talk-side { flex: none; width: 250px; overflow-y: auto; padding: 12px 0; font-size: var(--fs-body); }
 .talk-side[hidden], .goal-track[hidden] { display: none; }
+.talk-page.goals-off .goal-track, .talk-page.side-off .talk-side { display: none; }  /* (Hide goals, speak.js showGoals: beside the conversation only) */
 .goal-track { padding: 16px; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--border); margin-bottom: 16px; }
 /* The A1 exam's picture cards (Teil 3): a picture, its number, and the word only when asked for. */
 .pcards-block { margin-bottom: 16px; }
@@ -293,16 +294,7 @@ mark.err { background: var(--danger-soft); color: inherit; border-radius: var(--
 /* A debrief's done goal carries the check icon of the strengths under it, in the marker's gutter (still a list item: the open goals keep their numbers). */
 .goals.final li.done { list-style: none; position: relative; }
 .goals.final li.done > svg { position: absolute; left: -20px; top: 2px; width: var(--icon); height: var(--icon); color: var(--ok); }
-/* Little room (a narrow window, or the assistant open beside it): the tracker sits above the conversation; the useful phrases wait for more room. */
-@container talk (max-width: 760px) {
-  .talk-head { flex-wrap: wrap; padding: 12px 16px 6px; }
-  .talk-title { flex-basis: calc(100% - 52px); }
-  .talk-clock { margin-right: auto; }
-  .talk-main { flex-direction: column; gap: 0; padding: 0 16px; }
-  .talk-side { order: -1; width: auto; max-height: 40%; padding: 4px 0 0; }
-  .useful-block { display: none; }
-  .goal-track { margin-bottom: 4px; }
-}
+/* (a session in little room: "Speak · a session in a narrow column", after the rest of its rules) */
 #turns, .transcript { display: flex; flex-direction: column; gap: 12px; }
 .turn { display: flex; flex-direction: column; max-width: 78%; }
 .turn.you { align-self: flex-end; align-items: flex-end; }
@@ -1785,6 +1777,13 @@ p.small > a:not([class]) > svg { display: inline-block; width: var(--icon-sm); h
 .gt-said { display: flex; align-items: center; gap: 6px; color: var(--text-2); }
 .gt-row.ok .gt-said svg { width: var(--icon); height: var(--icon); color: var(--ok); }
 .gt-better { display: flex; align-items: center; gap: 6px; }
+/* A session's review in a narrow column (Tandem's panel, a narrow window): what was said over the better version, not
+   beside it, and a turn's help under its task once they don't fit on one line. */
+@container page (max-width: 560px) {
+  #fix-card .err-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .gt-head { flex-wrap: wrap; row-gap: 0; }
+  .gt-head > .muted { white-space: nowrap; }
+}
 .guided-card .gd-go { margin-top: 4px; flex-wrap: wrap; }
 .guided-card .gd-go > .btn { margin-left: auto; }  /* (on the card's right inset like the Start buttons above, apart from the segment) */
 .guided-card .gd-tries { margin-top: 12px; }
@@ -1842,6 +1841,79 @@ p.small > a:not([class]) > svg { display: inline-block; width: var(--icon-sm); h
 .past-pic { margin: 0; }
 .past-pic img { display: block; max-width: 100%; max-height: 360px; border-radius: var(--r-card); }
 @media (max-width: 900px) { .talk-pic img { height: min(34vh, 320px); } }
+
+/* ---------- Speak · a session in a narrow column (speak.js begin) ----------
+   Little room (a narrow window, the assistant open beside it, Tandem's panel): the conversation is the page. One row
+   of controls; the goals fold into the meter, whose list opens over the conversation; the scene is a few quiet lines;
+   the Thema's card or the exam's picture cards stay above; the useful phrases wait for more room. On the session's own
+   width, so one set of rules serves every place it is shown, and the wide layout above it is untouched. (Here, after
+   the session's other rules, which it adjusts at the same specificity.) */
+.goal-meter, .talk-meta, .scene-more { display: none; }  /* (the meta, over the scene, only where nothing else names the session: Tandem's panel, app.css) */
+@container talk (max-width: 760px) {
+  /* Two rows: the way back and the title, then the controls, which never wrap: the meter gives way (its goal is cut
+     short) before End does. Where the title row is hidden (Tandem's panel, app.css) the controls are the only row. */
+  .talk-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 8px; padding: 10px 16px 6px; }
+  .talk-head > a.icon-btn { grid-area: 1 / 1; }
+  .talk-title { grid-area: 1 / 2 / auto / -1; margin-bottom: 6px; }
+  .talk-clock { grid-area: 2 / 1; }
+  #goals-toggle { display: none; }
+  #end { grid-area: 2 / 3; }
+  /* The meter: a segment per goal (done ones filled, the one in focus darker), the count, the goal to work on, a chevron. */
+  .goal-meter { grid-area: 2 / 2; justify-self: end; max-width: 100%;
+    display: inline-flex; align-items: center; gap: 8px; min-width: 0; height: var(--ctl); padding: 0 8px 0 10px;
+    border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--text-2); font: inherit; font-size: var(--fs-footnote); cursor: pointer; }
+  .goal-meter:hover, .goal-meter[aria-expanded="true"] { background: var(--hover); color: var(--text); }
+  .goal-meter:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .goal-meter > svg { flex: none; width: var(--icon-sm); height: var(--icon-sm); color: var(--muted); transition: transform .15s; }
+  .goal-meter[aria-expanded="true"] > svg { transform: rotate(180deg); }
+  .goal-segs { flex: 0 1 auto; display: flex; gap: 2px; width: min(72px, calc(var(--n, 4) * 12px)); min-width: calc(var(--n, 4) * 4px); }  /* (short of room, the segments narrow first) */
+  .goal-segs i { flex: 1; height: 4px; border-radius: var(--r-pill); background: var(--ring-track); }
+  .goal-segs i.on { background: var(--ok); }
+  .goal-segs i.now { background: var(--border-strong); }
+  .goal-count { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .goal-now { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+  .goal-now:empty { display: none; }
+  /* (narrower still, a meter that names the goal has a line of its own under the controls, its words on the clock's edge;
+     and in the narrowest, a phone's width, the count alone says it: a dozen segments would run under End) */
+  @container talk (max-width: 560px) {
+    .goal-meter.has-now { grid-area: 3 / 1 / auto / -1; justify-self: start; max-width: calc(100% + 10px); margin: 2px 0 0 -10px; }
+  }
+  @container talk (max-width: 400px) { .goal-segs { display: none; } }
+  /* (the title before what kind of session it is, when the row is short) */
+  .talk-title b { flex: none; max-width: 100%; }
+  .talk-kind { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .talk-main { position: relative; flex-direction: column; gap: 0; padding: 0 16px; }
+  .talk-side, .talk-page.side-off .talk-side { order: -1; display: flex; flex-direction: column; width: auto; max-height: 36%; padding: 0; }  /* (Hide goals is the wide layout's: here the side holds the meter's list) */
+  .useful-block { display: none; }
+  .thema-card, .pcards-block { margin: 4px 0 8px; }
+  .pcards { grid-template-columns: repeat(2, minmax(0, 120px)); }
+  .pcard { padding: 8px 6px; }
+  .pcard-pic { font-size: 36px; }
+  /* The meter's list: a floating card just under the row of controls, over the top of the conversation. */
+  .talk-page:not(.goals-open) .goal-track { display: none; }
+  .talk-page.goals-open .goal-track { display: block; position: absolute; z-index: 30; top: 2px; left: 16px; right: 16px; margin: 0;
+    max-height: min(60%, 420px); overflow-y: auto; background: var(--lh-popover); box-shadow: var(--lh-shadow-pop); }
+  /* The scene: no box, three lines in the secondary colour, and More for the rest. */
+  .talk-inner { gap: 10px; padding-top: 8px; }
+  .talk-scene { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .talk-scene .talk-setting { padding: 0; background: none; color: var(--text-2); max-height: 3lh; overflow: hidden; }
+  .talk-scene.clamped:not(.open) .talk-setting { -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent); mask-image: linear-gradient(to bottom, #000 50%, transparent); }
+  .talk-scene.open .talk-setting { max-height: none; }
+  .talk-scene .scene-more:not([hidden]) { display: inline; color: var(--text-2); }
+  .turn { max-width: 88%; }
+  /* The picture to describe stays in view, smaller; the turn's card and the voice a little tighter. */
+  .talk-pic img { height: min(30vh, 260px); }
+  .guided-cue { padding: 12px 14px; gap: 4px; }
+  /* A short column: the turn's card (or the Thema's talk) gives way, scrolling in itself, before the voice and the box
+     to type in would leave the bottom; once a Thema talk is under way its card above takes less, and its box to talk
+     into is smaller. */
+  .guided-cue { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+  .talk-page:is([data-phase="monologue"], [data-phase="followup"], [data-phase="finished"]) .talk-side { max-height: 24%; }
+  .mono-box .mono-text { min-height: 60px; max-height: 20vh; }
+  .talk-foot { gap: 6px; padding-bottom: 12px; }
+  .orb { height: 40px; }
+  .voice-bars { height: 36px; }
+}
 /* the Speak composer: its ring takes the sky while you type in it */
 .lb-composer:focus-within { border-color: var(--act-edge); }
 

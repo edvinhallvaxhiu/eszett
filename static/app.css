@@ -223,6 +223,16 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 #app.teacher-mode #main .de-unit .week-body { padding-top: 12px; padding-inline: 16px; }
 #app.teacher-mode #main .de-unit .week-body-inner { max-width: none; }
 #app.teacher-mode #main :is(.pg-rail, .pg-tip) { display: none !important; }
+/* A Speak session (speak.js): the panel's header names it and closes it, so its own back arrow and title go, and its
+   row is only the clock and the controls; what kind of session it is stays, quietly, over its scene. */
+#app.teacher-mode #main .talk-head > :is(a.icon-btn, .talk-title) { display: none; }
+#app.teacher-mode #main .talk-clock { margin-right: auto; }
+#app.teacher-mode #main .talk-meta { display: block; }
+/* (a page whose way back is hidden here starts with its header, which pins where it starts, as a first child's does
+   (learn.css): nothing passes in a gap above it, e.g. a Speak session's review) */
+@media (min-height: 560px) {
+  #app.teacher-mode #main .page.scroll > .page-inner > a.back.top:first-child + .page-head { margin-top: calc(-1 * var(--pad-top)); padding-top: var(--pad-top); }
+}
 /* Tandem's rail tip: one short line (the Playground's canvas keeps the fuller one). */
 .pg-tip.compact { width: max-content; max-width: 300px; padding: 6px 10px; border-radius: var(--r-item); }
 .pg-tip-row { display: flex; align-items: center; gap: 8px; font-size: var(--fs-footnote); line-height: 1.3; }
