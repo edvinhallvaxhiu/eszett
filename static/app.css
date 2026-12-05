@@ -621,18 +621,20 @@ a.receipt:hover { background: var(--hover); }
    - Where the system overlays its scrollbars (macOS's default), the standard properties keep them overlaid: thin, out of
      the layout, shown while scrolling. Nothing takes room from the page.
    - Where it draws them in the layout (a mouse plugged in, or "Show scroll bars: Always"), main.js marks <html> with
-     .classic-scroll, and the WebKit pseudo-elements draw a 6px thumb in a 10px lane (Chromium and Safari ignore those
-     while the standard properties are set, so they are set back to auto there). Firefox keeps the standard ones.
+     .classic-scroll, and the WebKit pseudo-elements draw a 4px thumb in an 8px lane, shown only while the pointer is
+     over its scrolling area (as an overlaid one shows only while scrolling) and stronger on the thumb itself (Chromium
+     and Safari ignore those while the standard properties are set, so they are set back to auto there). Firefox keeps
+     the standard ones.
    - A place that hides its scrollbar (scrollbar-width: none: the tabs, the card rail) stays hidden: the rules below have
      no specificity of their own (:where), so any component's rule wins over them. */
 * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
 :where(*:hover) { scrollbar-color: var(--scroll-thumb-hover) transparent; }
 @supports selector(::-webkit-scrollbar) {
   :where(.classic-scroll, .classic-scroll *) { scrollbar-width: auto; scrollbar-color: auto; }
-  ::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
   ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
-  ::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: var(--r-pill); background: var(--scroll-thumb) padding-box; }
-  :hover::-webkit-scrollbar-thumb { background-color: color-mix(in srgb, var(--scroll-thumb), var(--scroll-thumb-hover)); }
+  ::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: var(--r-pill); background: transparent padding-box; min-height: 32px; min-width: 32px; }
+  :hover::-webkit-scrollbar-thumb { background-color: var(--scroll-thumb); }
   ::-webkit-scrollbar-thumb:is(:hover, :active) { background-color: var(--scroll-thumb-hover); }
 }
 
