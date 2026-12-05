@@ -340,9 +340,10 @@ feeds the measures and the history; the chat records nothing).
   `GET ag/report?after=<last reported ts>`, and when there is text sends it with `tell(text, agThread, "app")`.
   `tell` already queues while the teacher is answering.
 - Container cards keep the canvas's own report ("[Playground] Card n … done"), worded "[App]" for `ag-` sessions.
-- Leaving unfinished: when the route changes away from something the teacher opened (`show` or a card) and no
-  report was sent since it opened, send "[App] The learner left <label> without finishing." with the page's last
-  context summary (take `pageContext.get()` just before the route changes).
+- Closing what the teacher opened sends nothing: the learner may close a page or a card whenever they like. The
+  status goes with their next message: the page's own context says what is open, the server's `open_card` section
+  says whether a card of the teacher's still waits on today's canvas, and the chat page's context notes what they
+  closed without finishing.
 - "[App]" messages render as one small event line in the chat (not a learner bubble), expandable to the full text.
 
 ### 4.5 The canvas for container sessions (`language/static/js/playground.js`)

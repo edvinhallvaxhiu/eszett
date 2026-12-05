@@ -447,6 +447,10 @@ class Assistant:
                     self._publish("assistant.text_start", {})
                 elif block.get("type") == "thinking":
                     self._publish("assistant.thinking", {})
+                elif block.get("type") == "tool_use":
+                    # (a tool's call takes shape: its name is known before its input is written, which for a
+                    # card is most of the wait, so the page can say what is being made from the start)
+                    self._publish("assistant.tool_start", {"id": block.get("id"), "name": block.get("name")})
             elif etype == "content_block_delta":
                 delta = ev.get("delta", {})
                 if delta.get("type") == "text_delta":

@@ -96,7 +96,7 @@ WORK = {"step": "Unit step", "check": "Check", "words": "Words", "speak": "Speak
         "sheet-practice": "Cheat-sheet practice", "tests": "Practice test"}
 # Server sections that come and go: their absence isn't "no longer on screen" (dropped from the hashes instead).
 TRANSIENT = ("since_last_time", "recent_chat")
-SECTION_ORDER = ("today", "since_last_time", "course", "tasks", "timeline", "scratchpad", "reviews", "recent_chat")
+SECTION_ORDER = ("today", "since_last_time", "course", "open_card", "tasks", "timeline", "scratchpad", "reviews", "recent_chat")
 BLOCKS = re.compile(r"```(plan|card|done|show|mind)\s*.*?```", re.S)  # the teacher's blocks, in a recap: one word each
 
 
@@ -1348,6 +1348,9 @@ class Agentic:
         if since:
             out["since_last_time"] = since
         out["course"] = self._course(st, data)
+        card = self._open_card()
+        if card:
+            out["open_card"] = card
         tasks = [t for t in data["tasks"] if t.get("status") == "open"]
         if tasks:
             out["tasks"] = [f"{t['id']}: {t.get('text')}" + (f" (why: {t['why']})" if t.get("why") else "") +
@@ -1377,6 +1380,22 @@ class Agentic:
             if recap:
                 out["recent_chat"] = recap
         return out
+
+    def _open_card(self):
+        """Today's card of the teacher's that isn't finished yet, in a line ("" when there's none). Closing the panel
+        sends the teacher nothing, so this is how it knows a card still waits; whether it is on screen is the page's
+        own part of the context."""
+        pg, sid = self.de.playground, "ag-" + _day().strftime("%Y%m%d")  # (read only: container() also notes it in the store)
+        try:
+            cards = (pg.session(sid).get("cards") or []) if pg._path(sid).exists() else []
+        except (LookupError, RuntimeError, OSError):
+            return ""
+        c = next((c for c in reversed(cards) if c.get("state") in ("open", "preparing")), None)
+        if not c:
+            return ""
+        spec = c.get("spec") or {}
+        return (f"Card {c.get('n')} ({spec.get('type')} · {spec.get('title') or ''}) of yours is on today's canvas, not finished yet. "
+                "The learner may have closed it: that is fine, and nothing is sent when they do.")
 
     def _item_line(self, v):
         t = v["target"]
@@ -1989,7 +2008,10 @@ today's tasks) and what the course knows about them come back to you in <app-con
 panel beside the chat, which the learner can close. You see that page's live state in <app-context> (the exercise, what they have \
 answered so far…), and they can write to you while it is open.
 - Messages starting "[App]" are the app's reports, never the learner's words: what they finished, with its results and \
-the section's state against its bar, or that they left something unfinished. Messages starting "[From the app, not the \
+the section's state against its bar. Closing the panel sends you nothing: the learner may close a page or a card \
+whenever they like, and you learn of it only with their next message (the page's sections say what is open now, \
+open_card whether a card of yours still waits). Don't remark on something they closed unless they bring it up or it \
+decides what comes next. Messages starting "[From the app, not the \
 learner]" say something of yours wasn't applied and why: fix it in one short reply.
 - <app-context> starts with the app's own sections (each is sent when it changes, and all of them again after a summary):
   today: the date and when you last talked.
@@ -1997,6 +2019,7 @@ learner]" say something of yours wasn't applied and why: fix it in one short rep
 reviews, sections whose state changed, days away. Only there when something did.
   course: their level, the current unit with each section (words, grammar, read, speak, write, check) as open, ready or \
 done and its score against its bar, the next unit, the units done with you.
+  open_card: a card of yours on today's canvas that isn't finished yet.
   tasks: today's tasks, with ids and why: the daily planner's first ones and those you added.
   timeline: your reminders that are due, with ids, how late they are and notes on what they did on the target \
 meanwhile; then the waiting ones (your backlog), soonest first, with their day or trigger (the next 15; all of them \

@@ -463,8 +463,12 @@ def container(tmp, A, day):
     de.post("ag/enter", {})
     check(de.get("ag/state", {})[1]["container"] is None, "no container until the teacher writes a card")
     lesson = {"type": "lesson", "title": "Akkusativ", "level": "A1", "body": "den, einen, keinen"}
+    check("open_card" not in ag.sections(), "no open card, nothing said about one")
     status, out = 200, ag.add_card(dict(lesson))
     sid = "ag-" + day.d.strftime("%Y%m%d")
+    before = ag.data()
+    check("Card 1 (lesson · Akkusativ)" in ag.sections().get("open_card", "") and ag.data() == before,
+          "an unfinished card of the teacher's goes with the next message (and saying so writes nothing)")
     check(status == 200 and out["sid"] == sid and out["card"]["n"] == 1, f"ag/card: into today's container ({out.get('sid')})")
     check(ag.data()["container"] == sid and de.get("ag/state", {})[1]["container"] == sid, "plan.json names the current container")
     check(sid not in [s["id"] for s in de.get("pg/sessions", {})[1]["sessions"]], "the container isn't listed on the Playground page")
@@ -479,6 +483,7 @@ def container(tmp, A, day):
         {"type": "gap", "prompt": "Wir haben ___ Garten.", "answers": ["keinen"]}]}
     check(bool(raises(lambda: ag.add_card(dict(ex)), P.CardError, "still open")), "one card at a time, as in the Playground")
     pg.submit(sid, 1, {"summary": "read"})
+    check("open_card" not in ag.sections(), "…and no longer once it's submitted")
     ag.add_card(dict(ex))
     ev0 = len(de.state()["evidence"])
     pg.submit(sid, 2, {"score": 0.5, "summary": "2 of 3", "errors": [{"wrong": "ein Kaffee", "right": "einen Kaffee", "topic": "Akkusativ"}]})
@@ -766,6 +771,8 @@ def prompt_and_threads(tmp, A, day):
                  "recent_chat", "Stay inside what they've been taught", "How the course measures them", "exam_mode", "testout", "Card catalog"):
         check(must in p1, f"AG_PROMPT teaches {must}")
     check("```" not in p1 and "fenced block" not in p1, "the teacher's prompt has no block syntax left (its tools instead)")
+    check("Closing the panel sends you nothing" in p1 and "left something unfinished" not in p1,
+          "the teacher's prompt: closing a page or a card isn't reported")
     check("STEERING THE SESSION" not in p1 and "- wrap:" not in p1, "the catalog has no plan, choice or wrap cards")
     day.go(1)
     p3 = coach.system_prompt()

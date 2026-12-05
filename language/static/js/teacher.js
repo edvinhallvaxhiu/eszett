@@ -6,40 +6,34 @@
 // as open, ready or done), what's waiting on the timeline.
 import { $, esc, ICONS, pageContext, go } from "/js/core.js";
 import { de, studyKind, onServer, profileId, fmtDate } from "./common.js";
-import { enterTeacherMode, takeEntered, isTeacherMode, setCardNav, showScreen, showPane } from "/js/teacher-mode.js";
-import { railHtml, wireRail, daysMenu, dayLabel } from "./playground.js";
+import { enterTeacherMode, takeEntered, isTeacherMode, setCardNav, showScreen, showPane, leftNote, getCardDay, setCardDay } from "/js/teacher-mode.js";
+import { railHtml, wireRail } from "./playground.js";
 
 const SECTION = { words: "Words", grammar: "Grammar", read: "Reading", speak: "Speaking", write: "Writing", check: "The Check" };
 const day = (iso) => (iso ? fmtDate(iso + "T12:00").replace(/ \d{4}$/, "") : "");
 
 /* ---------- the chat page's rail: the day's cards ----------
-   Today's by default; the day picked in its filter holds until Tandem is left (the next visit starts on today). */
-const rail = { day: null, cd: null, cards: [], wired: false };
+   Today's by default; the day picked in the top bar's calendar (teacher-mode.js) holds until Tandem is left. */
+const rail = { cd: null, cards: [], wired: false };
 async function loadRail() {
   try {
     rail.cd = await de("ag/cards");
-    const d = rail.cd.days.find((x) => x.day === (rail.day || rail.cd.today));
+    const d = rail.cd.days.find((x) => x.day === railDay());
     rail.cards = d ? (await de(`pg/session/${d.sid}`)).cards || [] : [];
   } catch { rail.cards = []; }
   paintRail();
 }
-const railDay = () => rail.day || rail.cd?.today;
+const railDay = () => getCardDay() || rail.cd?.today;
 function paintRail() {
-  const box = $("#tm-rail-box"), nav = $("#tm-rail"), btn = $("#tm-days");
+  const box = $("#tm-rail-box"), nav = $("#tm-rail");
   if (!box || !rail.cd) return;
   nav.innerHTML = railHtml(rail.cards, null);
-  nav.hidden = !rail.cards.length;
-  box.hidden = !rail.cards.length && !rail.cd.days.length; // (no cards at all: no rail; only other days': just the filter)
-  btn.title = `Cards of: ${dayLabel(railDay(), rail.cd.today)}`;
-  btn.classList.toggle("on", railDay() !== rail.cd.today);
+  box.hidden = nav.hidden = !rail.cards.length; // (a day without cards: no rail)
+  setCardDay(railDay(), rail.cd.today);
   if (rail.wired) return;
   rail.wired = true;
   wireRail(nav, $("#tm-tip"), $("#assistant"), { cards: () => rail.cards, side: "left", keys: true,
     onPick: (n) => { go(`#/de/tandem/cards/${railDay()}/${n}`); showPane(true); } });
-  btn.onclick = async () => {
-    rail.cd = await de("ag/cards").catch(() => rail.cd);
-    daysMenu(btn, rail.cd, railDay(), (d) => { rail.day = d; loadRail(); });
-  };
 }
 /** From the chat (nothing open): Alt+↑ opens the day's last card, Alt+↓ its first. */
 // (in a narrow window the card takes the whole area at once: the keys were asked to show it)
@@ -79,6 +73,7 @@ export async function render(view, sub) {
   });
   const onPlan = () => refresh();
   window.addEventListener("teacher-plan", onPlan);
+  window.addEventListener("tandem-day", loadRail);
   setCardNav(railNav);
 
   paint();
@@ -89,7 +84,7 @@ export async function render(view, sub) {
     suggestions: ["What are we doing today?", "Can we practise speaking?"],
   } : {
     label: "Nothing open",
-    context: { page: "Eszett Tandem: the chat alone, nothing is open beside it" },
+    context: { page: "Eszett Tandem: the chat alone, nothing is open beside it", closed: leftNote() },
     suggestions: ["Hi!", "What are we doing today?", "I already know some German."],
   }));
   return {
@@ -98,6 +93,7 @@ export async function render(view, sub) {
       off();
       setCardNav(null);
       window.removeEventListener("teacher-plan", onPlan);
+      window.removeEventListener("tandem-day", loadRail);
     },
   };
 }

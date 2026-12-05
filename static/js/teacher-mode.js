@@ -8,8 +8,8 @@
 // route #/de/tandem), any other sidebar item or the chat's close button turns it off.
 //
 // While it is on, this module also tells the teacher what the learner finished ("[App] …" from GET ag/report, a
-// moment after the server's de.activity events) and when they left something the teacher opened without finishing it.
-import { $, api, store, pageContext, go, isMac } from "./core.js";
+// moment after the server's de.activity events). Closing what the teacher opened sends nothing: it's noted for the next message.
+import { $, api, store, pageContext, go, isMac, ICONS } from "./core.js";
 import { tell, updateContextChip } from "./assistant.js";
 
 const FLAG = "teacherMode";
@@ -30,6 +30,7 @@ export function enterTeacherMode() {
   if (isTeacherMode()) return false;
   ses.set(FLAG, "1");
   ses.set(own("upto"), String(Date.now() / 1000)); // (what was done before is the teacher's since_last_time, not a report)
+  setCardDay(null);
   apply(true);
   justEntered = true;
   return true;
@@ -141,15 +142,86 @@ export function showPane(on) {
 /** The teacher opened something: in a narrow window the chat stays, and its "Show exercise" says there's something new. */
 function markFresh() { if (!$("#app").classList.contains("tm-pane")) $("#tm-show")?.classList.add("fresh"); }
 
+/* ---------- the day whose cards show: the calendar in the chat's top bar ----------
+   Today's by default. Picking another day shows that day's cards: on the rail while nothing is open, in the panel
+   while something is. The choice holds until Tandem is left (the next visit starts on today). */
+let cardDay = null; // "YYYY-MM-DD", or null for today
+export const getCardDay = () => cardDay;
+const dayName = (day) => new Date(day + "T12:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+/** The day on show (a card's page says which, too): the button's title and its mark. Tells the rail when it changed. */
+export function setCardDay(day, today) {
+  const next = day && day !== today ? day : null, changed = next !== cardDay;
+  cardDay = next;
+  const b = $("#tm-days");
+  if (b) { b.title = `Cards of: ${cardDay ? dayName(cardDay) : "Today"}`; b.classList.toggle("on", !!cardDay); }
+  if (changed) window.dispatchEvent(new CustomEvent("tandem-day"));
+}
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+/** A month's calendar under the button: days with cards can be picked (a dot marks them), today always. */
+let picker = null;
+function closePicker() { picker?.close(); }
+async function openPicker(anchor) {
+  if (picker) return closePicker();
+  const cd = await api("/api/de/ag/cards").catch(() => null);
+  if (!cd || picker) return;
+  const has = new Map(cd.days.map((d) => [d.day, d.cards]));
+  const first = cd.days.length ? cd.days[cd.days.length - 1].day : cd.today;
+  const sel = cardDay || cd.today;
+  let month = new Date(sel.slice(0, 7) + "-01T12:00");
+  const el = document.createElement("div");
+  el.className = "pop-menu date-pop";
+  el.setAttribute("role", "dialog");
+  el.setAttribute("aria-label", "Pick a day to see its cards");
+  const paint = () => {
+    const y = month.getFullYear(), m = month.getMonth(), ym = iso(month).slice(0, 7);
+    const lead = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate(); // (weeks start on Monday)
+    const cells = Array.from({ length: lead }, () => `<span></span>`).concat(Array.from({ length: n }, (_, i) => {
+      const day = `${ym}-${String(i + 1).padStart(2, "0")}`, cards = has.get(day) || 0, ok = cards || day === cd.today;
+      return `<button type="button" class="date-day${day === sel ? " on" : ""}${day === cd.today ? " today" : ""}${cards ? " has" : ""}" data-day="${day}" ${ok ? "" : "disabled"}
+        aria-label="${dayName(day)}${cards ? `, ${cards} card${cards === 1 ? "" : "s"}` : day === cd.today ? ", today" : ", no cards"}"${day === sel ? ` aria-current="date"` : ""}>${i + 1}</button>`;
+    }));
+    el.innerHTML = `<div class="date-head"><button type="button" class="icon-btn" data-step="-1" aria-label="Earlier month" ${ym <= first.slice(0, 7) ? "disabled" : ""}>${ICONS.arrowLeft}</button>
+        <span>${month.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</span>
+        <button type="button" class="icon-btn" data-step="1" aria-label="Later month" ${ym >= cd.today.slice(0, 7) ? "disabled" : ""}>${ICONS.arrowRight}</button></div>
+      <div class="date-grid">${["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => `<i>${d}</i>`).join("")}${cells.join("")}</div>
+      <div class="date-foot"><span class="muted">${cd.days.length ? "Days with cards are marked" : "No cards yet"}</span><button type="button" class="linklike" data-day="${cd.today}">Today</button></div>`;
+  };
+  const away = (e) => { if (!el.contains(e.target) && !anchor.contains(e.target)) close(); };
+  const key = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); anchor.focus(); } };
+  function close() {
+    el.remove(); picker = null;
+    anchor.setAttribute("aria-expanded", "false");
+    document.removeEventListener("pointerdown", away, true);
+    document.removeEventListener("keydown", key, true);
+  }
+  el.addEventListener("click", (e) => {
+    const step = e.target.closest("[data-step]"), day = e.target.closest("[data-day]");
+    if (step && !step.disabled) { month = new Date(month.getFullYear(), month.getMonth() + +step.dataset.step, 1, 12); return paint(); }
+    if (!day || day.disabled) return;
+    close();
+    setCardDay(day.dataset.day, cd.today);
+    // (something open: that day's cards take the panel; nothing open: the rail shows them)
+    if (isOpenRoute()) go(day.dataset.day === cd.today ? "#/de/tandem/cards" : `#/de/tandem/cards/${day.dataset.day}`);
+  });
+  paint();
+  picker = { close };
+  anchor.after(el);
+  anchor.setAttribute("aria-expanded", "true");
+  document.addEventListener("pointerdown", away, true);
+  document.addEventListener("keydown", key, true);
+  el.querySelector(".date-day.on, .date-day.today")?.focus();
+}
+
 /* ---------- what the teacher opened, and leaving it unfinished ---------- */
 const own = (k) => `ag.${pid()}.${k}`;
 let opened = null; // {href, label, at, reported}: the page or card the teacher's last show or card block opened
-function loadOpened() { try { opened = JSON.parse(ses.get(own("opened")) || "null"); } catch { opened = null; } }
+function loadOpened() { try { opened = JSON.parse(ses.get(own("opened")) || "null"); } catch { opened = null; } left = ses.get(own("left")) || null; }
 function saveOpened() { ses.set(own("opened"), opened ? JSON.stringify(opened) : null); }
 /** assistant.js: a show or card block opened href (label: what the chat line called it). */
 export function noteOpened(href, label) {
   opened = { href, label, at: Date.now() };
   saveOpened();
+  setLeft(null);
   markFresh();
 }
 /** The teacher opened a page or a card (its tools, on the server: de.agentic {do: "open"}, or ag/state's screen for a
@@ -165,7 +237,13 @@ export function showScreen(screen) {
   if (location.hash !== screen.href) go(screen.href);
 }
 /** A report about the learner's work reached the teacher: what it opened isn't left unfinished. */
-export function noteReported() { if (opened) { opened = null; saveOpened(); } }
+export function noteReported() { if (opened) { opened = null; saveOpened(); } setLeft(null); }
+/* Closing what the teacher opened sends nothing: the learner may close a page or a card whenever they like. What was
+   left goes with their next message instead, as a line of the chat page's context (teacher.js), until something else
+   is opened or reported. */
+let left = null; // the label of what the teacher opened and the learner closed without a result
+function setLeft(label) { left = label || null; ses.set(own("left"), left); }
+export const leftNote = () => (left ? `The learner closed "${left}", which you opened, without finishing it. No need to mention it unless it matters for what's next.` : "");
 
 const pathOf = (h) => String(h || "").replace(/^#/, "").split("?")[0].replace(/\/+$/, "");
 /** Leaving: the new route is neither what was opened nor a page inside it (a unit's step tabs are the unit's). */
@@ -177,16 +255,6 @@ const leaves = (from, to) => {
   return !(b === a || b.startsWith(a + "/"));
 };
 
-/** The page's own context as the teacher would have seen it, in a few lines (its answer key left out). */
-function contextSummary(ctx) {
-  if (!ctx) return "";
-  const lines = Object.entries(ctx.context || {})
-    .filter(([k, v]) => v !== "" && v != null && !["key", "learner_mind", "unit_file"].includes(k))
-    .map(([k, v]) => `${k.replace(/_/g, " ")}: ${(typeof v === "string" ? v : JSON.stringify(v)).replace(/\s+/g, " ").slice(0, 240)}`);
-  const text = lines.join("\n");
-  return text.length > 1500 ? text.slice(0, 1500) + "…" : text;
-}
-
 function onRouteChange() {
   syncOpen();
   if (!isTeacherMode() || !opened) return;
@@ -196,12 +264,8 @@ function onRouteChange() {
   saveOpened();
   // (the teacher's card canvas is "your teacher's card"; a course page by its own label)
   const label = (/\/playground\/ag-/.test(was.href) ? was.label : ctx?.label || was.label || "the page").replace(/^Deutsch · /, "");
-  const summary = contextSummary(ctx);
   // A step just finished reports itself a moment later (the 1.5 s below): only once that's settled is it "unfinished".
-  afterReports(() => {
-    if (!isTeacherMode() || lastReportAt > was.at) return;
-    tell(`[App] The learner left ${label} without finishing.` + (summary ? `\nWhat the page showed when they left:\n${summary}` : ""), agThread(), "app");
-  });
+  afterReports(() => { if (isTeacherMode() && !(lastReportAt > was.at) && !opened) { setLeft(label); pageContext.changed(); } });
 }
 
 /* ---------- reports: what the learner finished ---------- */
@@ -248,6 +312,7 @@ export function initTeacherMode() {
     applyWidth();
   }
   window.addEventListener("keydown", onKey);
+  $("#tm-days")?.addEventListener("click", (e) => openPicker(e.currentTarget));
   document.addEventListener("context-change", paintPaneTitle);
   // (before main.js's own hashchange listener renders the next page, so the page being left can still be read)
   window.addEventListener("hashchange", onRouteChange);

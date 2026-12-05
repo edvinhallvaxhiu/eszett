@@ -3,7 +3,7 @@
 // The teacher writes a ```card block; the assistant panel hands it to applyCards, the server checks it, and the card
 // appears here. When the learner submits it, the teacher is told how it went and adds the next one.
 import { $, $$, esc, icon, ICONS, pageContext, toast, confirmDialog, modal, go, store, ago, apiHeaders, popupMenu, kbd } from "/js/core.js";
-import { setCardNav, enterTeacherMode, takeEntered } from "/js/teacher-mode.js";
+import { setCardNav, enterTeacherMode, takeEntered, setCardDay } from "/js/teacher-mode.js";
 import { de, job, onServer, studyKind, profileId, ownKey, hubTabs, fmtDate, fmtDuration } from "./common.js";
 import { renderCard, TYPES, META, scoreBadge } from "./cards/index.js";
 
@@ -92,31 +92,17 @@ export function wireRail(rail, tip, host, { cards, onPick, side = "right", keys 
    any of them can be done again on today's canvas. */
 export const dayOfSid = (sid) => `${sid.slice(3, 7)}-${sid.slice(7, 9)}-${sid.slice(9, 11)}`;
 export const dayLabel = (day, today) => (day === today ? "Today" : new Date(day + "T12:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }));
-/** The days with cards, "Today" first, as a pop-up menu under anchor; onPick(day). cd: GET ag/cards. */
-export function daysMenu(anchor, cd, current, onPick) {
-  const days = cd.days.some((d) => d.day === cd.today) ? cd.days : [{ day: cd.today, cards: 0 }, ...cd.days];
-  popupMenu(anchor, days.map((d) => ({ label: dayLabel(d.day, cd.today), hint: d.cards ? `${d.cards} card${d.cards === 1 ? "" : "s"}` : "none yet",
-    checked: d.day === current, onClick: () => onPick(d.day) })));
-}
-/** The panel's header gets the day filter while a day of Tandem's cards is on screen. */
-function paneDays(cd, day) {
-  const b = $("#tm-pane-days");
-  if (!b) return;
-  b.title = `Cards of: ${dayLabel(day, cd.today)}`;
-  // (the days as they are now: a card may have come since the page was painted)
-  b.onclick = async () => daysMenu(b, await de("ag/cards").catch(() => cd), day, (d) => go(`#/de/tandem/cards/${d}`));
-}
 export async function renderTandem(view, day, n) {
   studyKind("study");
   if (enterTeacherMode() && takeEntered()) de("ag/enter", {}).catch(() => {}); // (an address of Tandem's: in Tandem)
   const cd = await de("ag/cards");
   day ||= cd.today;
   const has = cd.days.find((d) => d.day === day);
-  paneDays(cd, day);
+  setCardDay(day, cd.today); // (the top bar's calendar shows the day on screen)
   if (!has) {
     view.innerHTML = `<div class="page scroll fade-top tm-cards-page"><div class="page-inner"><div class="empty-state">
       <h2>${day === cd.today ? "No cards yet today" : "No cards that day"}</h2>
-      <p class="muted">Your teacher's cards appear here as you work together${cd.days.length ? ": earlier days are in the menu above" : ""}.</p></div></div></div>`;
+      <p class="muted">Your teacher's cards appear here as you work together${cd.days.length ? ": earlier days are in the calendar above" : ""}.</p></div></div></div>`;
     pageContext.set(() => ({ label: `Your cards · ${dayLabel(day, cd.today)}`, context: { page: `Eszett Tandem: the cards of ${day}: none` } }));
     return;
   }

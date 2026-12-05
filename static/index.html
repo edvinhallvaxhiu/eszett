@@ -48,7 +48,6 @@
     <!-- Tandem (Teacher mode): this area is the panel beside the chat when something is open; its slim header. -->
     <div id="tm-pane-head"><span id="tm-pane-title"></span><span class="spacer"></span>
       <button class="btn small ghost" id="tm-back" type="button"><span data-icon="arrowLeft"></span>Back to chat</button>
-      <button class="icon-btn" id="tm-pane-days" type="button" title="Cards of another day" data-icon="calendar" aria-haspopup="menu"></button>
       <button class="icon-btn" id="tm-close" type="button" title="Close" data-icon="x"></button></div>
     <div id="view"></div>
   </main>
@@ -65,6 +64,7 @@
       <span class="mode-chip" id="mode-chip" hidden></span>
       <div class="spacer"></div>
       <button class="btn small ghost" id="tm-plan" type="button" title="Your teacher's plan for today"><span data-icon="target"></span>Plan</button>
+      <button class="icon-btn" id="tm-days" type="button" title="Cards of: Today" data-icon="calendar" aria-haspopup="dialog" aria-expanded="false"></button>
       <button class="btn small ghost" id="tm-show" type="button">Show exercise<span data-icon="arrowRight"></span></button>
       <select id="model" hidden>
         <option value="">Default</option>
@@ -72,6 +72,7 @@
         <option value="sonnet">Sonnet</option>
         <option value="haiku">Haiku</option>
       </select>
+      <button class="btn small ghost" id="tm-model" type="button" title="The model your teacher runs on" aria-haspopup="menu"></button>
       <button class="icon-btn" id="as-menu-btn" title="Context and model" data-icon="more" aria-haspopup="menu" aria-expanded="false"></button>
       <button class="icon-btn" id="new-chat" title="New conversation" data-icon="newChat"></button>
       <button class="icon-btn" id="assistant-close" title="Close (⌘J)" data-icon="x"></button>
@@ -87,7 +88,7 @@
       <div id="chat-spacer"></div>
     </div>
     <!-- Tandem: the day's cards, as the Playground canvas's rail, on the chat page's right edge (teacher.js) -->
-    <div id="tm-rail-box" hidden><button class="icon-btn" id="tm-days" type="button" title="Cards of: Today" data-icon="calendar" aria-haspopup="menu"></button>
+    <div id="tm-rail-box" hidden>
       <nav class="pg-rail" id="tm-rail" aria-label="Your cards of the day"></nav></div>
     <div class="pg-tip" id="tm-tip" hidden></div>
     <form id="composer">

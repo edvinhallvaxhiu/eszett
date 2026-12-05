@@ -158,8 +158,7 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 /* (the open page is simply the right part of the main area: the page's own background, no frame; the gap and the
    resizer's hit area between the two columns, which shows only on hover or drag, keep them apart) */
 #app.teacher-mode.tm-open #main { margin: 0; background: var(--bg); border: 0; border-radius: 0; overflow: hidden; }
-/* (one quiet line down the middle of the gap marks where the chat ends and the open page begins) */
-#app.teacher-mode #resizer { background: linear-gradient(var(--border), var(--border)) center / 1px 100% no-repeat; }
+#app.teacher-mode #resizer { background: transparent; }
 #app.teacher-mode .as-head { height: calc(46px / var(--zf, 1)); padding: 0 12px 0 16px; }
 #app.teacher-mode :is(#chat, #composer) { padding-inline: max(16px, calc((100% - 760px) / 2)); }
 /* (Tandem is where you are, whatever the panel shows) */
@@ -168,8 +167,11 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 /* The empty chat's one line on what Tandem costs (it goes with the empty state once there are messages). */
 #tm-usage { margin-top: -8px; }
 /* The top bar's Plan, the panel's header, and the narrow layout's switch between the chat and the panel. */
-#tm-show, #tm-back, #tm-plan, #tm-pane-head, #tm-pane-days, #tm-rail-box { display: none; }
-#app.teacher-mode #tm-plan { display: inline-flex; }
+#tm-show, #tm-back, #tm-plan, #tm-days, #tm-model, #tm-pane-head, #tm-rail-box { display: none; }
+#app.teacher-mode :is(#tm-plan, #tm-days, #tm-model) { display: inline-flex; }
+/* (the chat is Tandem: no label for whose it is or what it sees, and the model's name in place of the menu's dots) */
+#app.teacher-mode :is(#as-who, #ctx-chip, #as-menu-btn) { display: none; }
+#app.teacher-mode .as-head .icon-btn { width: var(--ctl-sm); height: var(--ctl-sm); border-radius: var(--r-item); }
 #app.teacher-mode:has(.tm-page) #tm-plan { background: var(--hover); color: var(--text); }  /* (the plan is open) */
 #tm-show.fresh { color: var(--act-text); }
 #app.teacher-mode.tm-open #tm-pane-head {
@@ -179,7 +181,6 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 #tm-pane-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #tm-pane-head { position: relative; }  /* (the day filter's menu opens under its button) */
 #tm-pane-head .icon-btn { width: var(--ctl-sm); height: var(--ctl-sm); border-radius: var(--r-item); }
-#app.teacher-mode:has(#view .tm-cards-page) #tm-pane-days { display: inline-flex; }
 /* The day's cards: the Playground canvas's rail, on the chat page's right edge while nothing is open (teacher.js); the
    canvas in the panel shows only the card on stage. The day filter sits on top of the rail. */
 #app.teacher-mode #assistant { position: relative; }
@@ -190,13 +191,60 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 #app.teacher-mode:not(.tm-open):has(#tm-rail-box:not([hidden])) :is(#chat, #composer) { padding-inline: max(48px, calc((100% - 760px) / 2)); }
 #tm-rail-box .pg-rail { position: static; max-height: none; min-height: 0; flex: 0 1 auto; }
 #tm-rail-box .pg-tick { justify-content: flex-end; }
-#tm-rail-box .icon-btn { width: var(--ctl-sm); height: var(--ctl-sm); border-radius: var(--r-item); }
-:is(#tm-days, #tm-pane-days).on { color: var(--act-text); }
+#tm-days.on { color: var(--act-text); }
+/* The calendar under it: a month, the days with cards marked and pickable. */
+.date-pop { min-width: 0; width: 252px; padding: 10px; white-space: normal; }
+.date-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: var(--fs-footnote); font-weight: 600; margin-bottom: 6px; }
+.date-head .icon-btn:disabled { opacity: 0.3; cursor: default; }
+.date-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.date-grid i { font-style: normal; font-size: var(--fs-caption); color: var(--muted); text-align: center; padding: 2px 0 4px; }
+.date-day { position: relative; aspect-ratio: 1; border: 0; border-radius: var(--r-item); background: transparent; color: var(--text); font: inherit; font-size: var(--fs-footnote); cursor: pointer; }
+.date-day:disabled { color: var(--muted); opacity: 0.45; cursor: default; }
+.date-day:not(:disabled):is(:hover, :focus-visible) { background: var(--hover); outline: none; }
+.date-day.has::after { content: ""; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--act); }
+.date-day.today { box-shadow: inset 0 0 0 1px var(--border-strong); }
+.date-day.on { background: var(--act); color: var(--on-act); }
+.date-day.on.has::after { background: var(--on-act); }
+.date-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: var(--fs-caption); }
+/* The teacher's cards use the panel's whole width (the panel is as wide as the learner drags it). */
+#app.teacher-mode #main .tm-cards-page .page-inner { max-width: none; }
+/* What the teacher opens is the exercise itself, not a small copy of the course's page: a unit's step shows without the
+   unit's title row, meters, Test out and step tabs (the panel's header names it; the teacher decides what comes next,
+   so no "Next" either), and other pages without their hub's tabs or way back. */
+#app.teacher-mode #main .de-unit .week-header, #app.teacher-mode #main :is(.next-step, .hub-tabs, .crumb-bar, a.back.top) { display: none; }
+#app.teacher-mode #main .de-unit .week-body { padding-top: 12px; }
+#app.teacher-mode #main .de-unit .week-body-inner { max-width: none; }
 #app.teacher-mode #main :is(.pg-rail, .pg-tip) { display: none !important; }
 .pg-tip-keys { display: flex; align-items: center; gap: 4px; margin-top: 2px; font-size: var(--fs-caption); color: var(--muted); }
 .pg-tip-keys span:last-child { margin-left: 2px; }
 /* A block still arriving, or not applied yet: its quiet line in the place of the one it becomes. */
 .tm-line.pending .spark svg { width: var(--icon-sm); height: var(--icon-sm); }
+/* What the teacher is doing right now reads as an action: a light passes through its words. */
+.tm-line.pending > span:last-child {
+  background: linear-gradient(90deg, var(--muted) 35%, var(--text) 50%, var(--muted) 65%) 0 0 / 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: tm-shimmer 1.8s linear infinite;
+}
+@keyframes tm-shimmer { from { background-position: 110% 0; } to { background-position: -110% 0; } }
+/* A card being written: a small card takes shape, its lines drawn one after the other while a sheen crosses it; its
+   title appears once the teacher has written it. */
+.tm-build { position: relative; overflow: hidden; display: grid; gap: 8px; width: min(340px, 100%); margin: 8px 0; padding: 12px 14px;
+  border: 1px solid var(--act-edge, var(--border)); border-radius: var(--r-card); background: var(--panel); animation: tm-rise 0.36s cubic-bezier(.2, .8, .2, 1); }
+.tm-build-head { display: flex; align-items: center; gap: 6px; font-size: var(--fs-caption); color: var(--text-2); }
+.tm-build-head .spark { color: var(--act-text); }
+.tm-build-head .spark svg { width: var(--icon-sm); height: var(--icon-sm); }
+.tm-build-title { font-weight: 600; animation: tm-rise 0.3s ease; }
+.tm-build-kind { font-size: var(--fs-caption); color: var(--muted); margin-top: -4px; }
+.tm-build > i { display: block; height: 8px; border-radius: var(--r-pill); background: var(--hover); transform-origin: left center; animation: tm-write 2s ease-in-out infinite; }
+.tm-build > i:nth-of-type(1) { width: 84%; }
+.tm-build > i:nth-of-type(2) { width: 62%; animation-delay: 0.28s; }
+.tm-build > i:nth-of-type(3) { width: 44%; animation-delay: 0.56s; }
+.tm-build::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-100%);
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--act) 16%, transparent) 50%, transparent 70%); animation: tm-sheen 2.4s ease-in-out infinite; }
+@keyframes tm-write { 0% { transform: scaleX(0); opacity: 0.35; } 40%, 75% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0.35; } }
+@keyframes tm-sheen { to { transform: translateX(100%); } }
+@keyframes tm-rise { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tm-build, .tm-build > i, .tm-build::after, .tm-build-title, .tm-line.pending > span:last-child { animation: none; }
+  .tm-line.pending > span:last-child { color: var(--muted); background: none; } }
 #app.teacher-mode #main .page-inner, html.desktop-shell #app.teacher-mode #main .page-inner { --pad-top: 12px; }  /* (the panel's header is above it) */
 #app.teacher-mode #main :is(.crumb-bar:has(a.back.top[href="#/de/tandem"]), a.back.top[href="#/de/tandem"]) { display: none; }  /* (the canvas's way back is the panel's close) */
 html.desktop-shell #tm-pane-head { -webkit-app-region: drag; }

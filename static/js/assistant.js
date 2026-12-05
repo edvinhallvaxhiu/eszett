@@ -365,9 +365,15 @@ export function onAssistantEvent(type, data) {
         else if (Date.now() - lastSaved > 2000) { lastSaved = Date.now(); persist(key); }
       }
       return; // frequent: the reveal loop renders, and nothing is persisted per delta
-    case "assistant.tool":
-      if (cur) { cur.pending = false; cur.parts.push({ kind: "tool", id: data.id, name: data.name, input: data.input, done: false }); }
+    case "assistant.tool_start": // (the call is being written: its line shows from now, before its input is there)
+      if (cur && data.id && !cur.parts.some((p) => p.kind === "tool" && p.id === data.id)) { cur.pending = false; cur.parts.push({ kind: "tool", id: data.id, name: data.name, input: {}, done: false, writing: true }); }
       break;
+    case "assistant.tool": {
+      const early = cur?.parts.find((p) => p.kind === "tool" && p.id === data.id);
+      if (early) Object.assign(early, { input: data.input, writing: false });
+      else if (cur) { cur.pending = false; cur.parts.push({ kind: "tool", id: data.id, name: data.name, input: data.input, done: false }); }
+      break;
+    }
     case "assistant.tool_result":
       if (cur) { const t = cur.parts.find((p) => p.kind === "tool" && p.id === data.id); if (t) { t.done = true; t.isError = data.isError; if (data.text != null) t.text = data.text; } cur.pending = true; }
       break;
@@ -483,6 +489,11 @@ const TANDEM_TOOL = {
 const TOOL_REFUSED = { open_page: "Page not opened", open_card: "Card not opened", give_card: "Card not placed", replace_card: "Card not changed",
   repeat_card: "Card not set again", remember: "Not noted" };
 const TANDEM_LOOKUP = { search_cards: "Looking through your cards…", get_card: "Looking at an earlier card…", list_reminders: "Looking at the plan…" };
+const CARD_KIND = { reading: "Reading", headings: "Headings", ads: "Ads and situations", opinions: "Who thinks what", gap_text: "Gap text",
+  listening: "Listening", dictation: "Dictation", ear: "Ear training", picture: "Describe the picture", roleplay: "Role-play",
+  dialogue: "Guided dialogue", presentation: "Short talk", question_cards: "Question cards", shadowing: "Shadowing", email: "Email",
+  form: "Form", forum: "Forum post", essay: "Essay", picture_story: "Picture story", register: "Formal or informal",
+  translation: "Translate into German", exercises: "Exercises", lesson: "Mini lesson", words: "Words" };
 const tandemTool = (name) => (String(name || "").startsWith("mcp__tandem__") ? name.slice(13) : null);
 /** Where a tool's line leads, when it opened something. */
 function toolHref(tool, part) {
@@ -498,7 +509,15 @@ function toolLine(part) {
   const href = part.done && !part.isError ? toolHref(tool, part) : null;
   const el = document.createElement(href ? "a" : "div");
   if (href) el.href = href;
-  if (!part.done) {
+  if (!part.done && /^(give|replace)_card$/.test(tool || "")) {
+    // A card being written: a small card takes shape in the chat, its lines drawn one after the other; its kind and
+    // title show once the teacher has written them. It becomes the quiet line when the card is on the canvas.
+    const c = part.input?.card || {}, kind = CARD_KIND[c.type] || "";
+    el.className = "tm-build";
+    el.setAttribute("role", "status");
+    el.innerHTML = `<div class="tm-build-head"><span class="spark spin">${ICONS.spark}</span><span>${esc(part.writing || !c.title ? (tool === "replace_card" ? "Rewriting your card…" : "Writing your card…") : "Putting it on the canvas…")}</span></div>
+      ${c.title ? `<div class="tm-build-title de-text">${esc(c.title)}</div>${kind ? `<div class="tm-build-kind">${esc(kind)}${c.level ? ` · ${esc(c.level)}` : ""}</div>` : ""}` : `<i></i><i></i><i></i>`}`;
+  } else if (!part.done) {
     el.className = "tm-line pending";
     el.innerHTML = `${tool && /card$/.test(tool) ? `<span class="spark spin">${ICONS.spark}</span>` : ICONS[ic] || ""}<span>${esc(pending)}</span>`;
   } else {
@@ -1046,7 +1065,7 @@ function renderEntry(entry) {
     bubble.className = "bubble";
     bubble.textContent = entry.text;
     div.appendChild(bubble);
-    if (entry.earlier || entry.held) return div; // (from the server's log, or not sent yet: no context note)
+    if (entry.earlier || entry.held || isAg(shown)) return div; // (from the server's log, not sent yet, or Tandem, which always sees the page: no context note)
     const note = document.createElement("button");
     note.className = "ctx-note" + (entry.contextBlock ? " clickable" : "");
     note.innerHTML = ICONS.eye + esc(contextNote(entry));
@@ -1256,8 +1275,9 @@ function lastTurnLine() {
   return `<div class="menu-sep"></div><div class="as-last-turn">Last reply: ${esc(last.model || "default model")} · ${secs < 60 ? `${secs} s` : `${Math.floor(secs / 60)} min ${secs % 60} s`}</div>`;
 }
 function setupMenu() {
-  const btn = $("#as-menu-btn"), menu = $("#as-menu");
+  const btn = $("#as-menu-btn"), menu = $("#as-menu"), named = $("#tm-model"); // (named: Tandem's button, the model's name)
   const tick = (on) => (on ? `<span class="tick">${ICONS.check}</span>` : "");
+  const paintName = () => { if (named) named.textContent = (MODELS.find(([v]) => v === $("#model").value) || MODELS[0])[1]; };
   const paint = () => {
     const off = store.get("ctxOff", false), model = $("#model").value;
     // (Tandem: the model only. It always sees the page, and its conversation is summarised by itself when it's long.)
@@ -1273,7 +1293,7 @@ function setupMenu() {
       ${MODELS.map(([v, name, note]) => `<button class="menu-item" role="menuitemradio" data-model="${v}"><span>${name}${note ? `<small>${note}</small>` : ""}</span>${tick(model === v)}</button>`).join("")}${lastTurnLine()}`;
   };
   const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); document.removeEventListener("mousedown", outside); document.removeEventListener("keydown", onKey); };
-  const outside = (e) => { if (!menu.contains(e.target) && !btn.contains(e.target)) close(); };
+  const outside = (e) => { if (!menu.contains(e.target) && !btn.contains(e.target) && !named?.contains(e.target)) close(); };
   const onKey = (e) => { if (e.key === "Escape") { close(); btn.focus(); } };
   btn.onclick = () => {
     if (!menu.hidden) return close();
@@ -1281,11 +1301,13 @@ function setupMenu() {
     document.addEventListener("mousedown", outside);
     document.addEventListener("keydown", onKey);
   };
+  if (named) named.onclick = btn.onclick;
+  paintName();
   menu.onclick = (e) => {
     const item = e.target.closest(".menu-item");
     if (!item) return;
     if (item.dataset.ctx) { store.set("ctxOff", item.dataset.ctx === "off"); updateContextChip(); }
-    if (item.dataset.model !== undefined) { $("#model").value = item.dataset.model; store.set("model", item.dataset.model); }
+    if (item.dataset.model !== undefined) { $("#model").value = item.dataset.model; store.set("model", item.dataset.model); paintName(); }
     if (item.hasAttribute("data-compact")) api("/api/assistant/compact", { thread: shown, session: chat.session }).catch((e) => toast(e.message));
     close();
   };
