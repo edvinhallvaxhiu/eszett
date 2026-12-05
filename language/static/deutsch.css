@@ -1847,7 +1847,6 @@ p.small > a:not([class]) > svg { display: inline-block; width: var(--icon-sm); h
 
 /* ---------- Teacher mode (teacher.js, and its marks elsewhere) ---------- */
 .tm-page .card-head { margin-bottom: 8px; }
-.tm-intro p { max-width: 60ch; }
 .tm-tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: var(--fs-body); }
 .tm-tasks li { display: flex; flex-direction: column; gap: 2px; }
 .tm-unit { margin: 0 0 8px; font-size: var(--fs-body); }

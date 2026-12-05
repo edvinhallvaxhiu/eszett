@@ -31,10 +31,13 @@ route(/^\/de\/mix\/([a-z0-9-]+)$/, (v, id) => import("/language/js/mix.js").then
 route(/^\/de\/progress$/, (v) => import("/language/js/progress.js").then((m) => m.render(v)));
 route(/^\/de\/mind$/, (v) => import("/language/js/mind.js").then((m) => m.render(v)));
 route(/^\/de\/mind\/wiki(?:\/(.+))?$/, (v, path) => import("/language/js/mindwiki.js").then((m) => m.render(v, path)));
+// (Tandem's daily containers have their own address: the day's cards, in the panel beside the chat)
+route(/^\/de\/playground\/ag-(\d{4})(\d{2})(\d{2})$/, (v, y, m, d) => { location.replace(`#/de/tandem/cards/${y}-${m}-${d}`); });
 route(/^\/de\/playground(?:\/([\w-]+))?$/, (v, sid) => import("/language/js/playground.js").then((m) => m.render(v, sid)));
 route(/^\/de\/drills(?:\/([\w-]+))?$/, (v, id) => import("/language/js/drills.js").then((m) => m.render(v, id)));
 // Tandem (Teacher mode): the chat alone, or its plan in the panel; #/de/teacher is its old address.
 route(/^\/de\/tandem(?:\/(plan))?$/, (v, sub) => import("/language/js/teacher.js").then((m) => m.render(v, sub)));
+route(/^\/de\/tandem\/cards(?:\/(\d{4}-\d{2}-\d{2}))?(?:\/(\d+))?$/, (v, day, n) => import("/language/js/playground.js").then((m) => m.renderTandem(v, day, n)));
 route(/^\/de\/teacher(?:\/(plan))?$/, (v, sub) => { location.replace("#/de/tandem" + (sub ? "/" + sub : "")); });
 
 /* ---------- theme: system, light, dark ---------- */

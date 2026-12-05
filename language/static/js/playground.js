@@ -2,7 +2,8 @@
 // session) builds exercises on the fly, one card at a time, from what it knows and remembers about the learner.
 // The teacher writes a ```card block; the assistant panel hands it to applyCards, the server checks it, and the card
 // appears here. When the learner submits it, the teacher is told how it went and adds the next one.
-import { $, $$, esc, icon, ICONS, pageContext, toast, confirmDialog, modal, go, store, ago, apiHeaders } from "/js/core.js";
+import { $, $$, esc, icon, ICONS, pageContext, toast, confirmDialog, modal, go, store, ago, apiHeaders, popupMenu, kbd } from "/js/core.js";
+import { setCardNav, enterTeacherMode, takeEntered } from "/js/teacher-mode.js";
 import { de, job, onServer, studyKind, profileId, ownKey, hubTabs, fmtDate, fmtDuration } from "./common.js";
 import { renderCard, TYPES, META, scoreBadge } from "./cards/index.js";
 
@@ -50,6 +51,76 @@ const when = (ts) => (Date.now() - ts < 30 * 86400e3 ? ago(ts) : fmtDate(ts));
 export async function render(view, sid) {
   studyKind("study");
   return sid ? canvas(view, sid) : home(view);
+}
+
+/* ---------- the rail: a line per card (a canvas's, and Tandem's chat page's) ---------- */
+/** The rail's ticks: done ones quiet, the open one marked, the one on stage (viewing) in the accent colour. */
+export function railHtml(cards, viewing) {
+  return cards.map((c) => {
+    const score = c.state === "done" && typeof c.result?.score === "number" ? c.result.score : null;
+    return `<button type="button" class="pg-tick ${c.state} ${META.has(c.spec.type) ? "meta" : ""} ${c.n === viewing ? "on" : ""}" data-n="${c.n}"
+      aria-label="Card ${c.n}: ${esc(TYPES[c.spec.type]?.[0] || c.spec.type)}${c.spec.title ? `, ${esc(c.spec.title)}` : ""}${score != null ? `, ${Math.round(score * 100)}%` : ""}"><i></i></button>`;
+  }).join("");
+}
+/** Hover a tick for what its card is (beside the rail: right of it, or left for a rail on the right edge); click to
+    pick it. cards: () => the cards on the rail; host: the positioned box the tip is placed in; keys: say the shortcuts. */
+export function wireRail(rail, tip, host, { cards, onPick, side = "right", keys = false }) {
+  rail.addEventListener("click", (e) => { const b = e.target.closest(".pg-tick"); if (b) { tip.hidden = true; onPick(+b.dataset.n); } });
+  rail.addEventListener("mouseover", (e) => {
+    const b = e.target.closest(".pg-tick");
+    if (!b) return;
+    const c = cards().find((x) => x.n === +b.dataset.n);
+    if (!c) return;
+    const [label, ic] = TYPES[c.spec.type] || [c.spec.type, "spark"];
+    const score = c.state === "done" && typeof c.result?.score === "number" ? c.result.score : null;
+    tip.innerHTML = `<div class="pg-tip-kind">${icon(ic)}<span>${c.n} · ${esc(label)}</span><span class="level-badge lv-${esc(c.spec.level)}">${esc(c.spec.level)}</span></div>
+      ${c.spec.title && !META.has(c.spec.type) ? `<div class="pg-tip-title de-text">${esc(c.spec.title)}</div>` : ""}
+      <div class="pg-tip-state">${c.state !== "done" ? `<span class="pg-live-dot"></span>In progress` : score != null ? `${scoreBadge(score)}${esc((c.result?.summary || "").slice(0, 90))}` : `${ICONS.check}Done`}</div>
+      ${keys ? `<div class="pg-tip-keys">${kbd("alt", "↑")}${kbd("alt", "↓")}<span>previous and next card</span></div>` : ""}`;
+    const r = b.getBoundingClientRect(), h = host.getBoundingClientRect();
+    tip.style.top = `${r.top + r.height / 2 - h.top}px`;
+    tip.style.left = side === "left" ? `${r.left - h.left - 4 - tip.offsetWidth}px` : `${r.right - h.left + 4}px`;
+    tip.hidden = false;
+    if (side === "left") tip.style.left = `${r.left - h.left - 4 - tip.offsetWidth}px`; // (its width once shown)
+  });
+  rail.addEventListener("mouseleave", () => { tip.hidden = true; });
+}
+
+/* ---------- Tandem's cards: one day's canvas, in the panel beside the chat ----------
+   #/de/tandem/cards[/<YYYY-MM-DD>[/<n>]]: today's by default. The teacher's cards live in a hidden Playground session per
+   day (ag-YYYYMMDD, language/app/agentic.py); a past day's are for looking back (finished ones with their feedback), and
+   any of them can be done again on today's canvas. */
+export const dayOfSid = (sid) => `${sid.slice(3, 7)}-${sid.slice(7, 9)}-${sid.slice(9, 11)}`;
+export const dayLabel = (day, today) => (day === today ? "Today" : new Date(day + "T12:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }));
+/** The days with cards, "Today" first, as a pop-up menu under anchor; onPick(day). cd: GET ag/cards. */
+export function daysMenu(anchor, cd, current, onPick) {
+  const days = cd.days.some((d) => d.day === cd.today) ? cd.days : [{ day: cd.today, cards: 0 }, ...cd.days];
+  popupMenu(anchor, days.map((d) => ({ label: dayLabel(d.day, cd.today), hint: d.cards ? `${d.cards} card${d.cards === 1 ? "" : "s"}` : "none yet",
+    checked: d.day === current, onClick: () => onPick(d.day) })));
+}
+/** The panel's header gets the day filter while a day of Tandem's cards is on screen. */
+function paneDays(cd, day) {
+  const b = $("#tm-pane-days");
+  if (!b) return;
+  b.title = `Cards of: ${dayLabel(day, cd.today)}`;
+  // (the days as they are now: a card may have come since the page was painted)
+  b.onclick = async () => daysMenu(b, await de("ag/cards").catch(() => cd), day, (d) => go(`#/de/tandem/cards/${d}`));
+}
+export async function renderTandem(view, day, n) {
+  studyKind("study");
+  if (enterTeacherMode() && takeEntered()) de("ag/enter", {}).catch(() => {}); // (an address of Tandem's: in Tandem)
+  const cd = await de("ag/cards");
+  day ||= cd.today;
+  const has = cd.days.find((d) => d.day === day);
+  paneDays(cd, day);
+  if (!has) {
+    view.innerHTML = `<div class="page scroll fade-top tm-cards-page"><div class="page-inner"><div class="empty-state">
+      <h2>${day === cd.today ? "No cards yet today" : "No cards that day"}</h2>
+      <p class="muted">Your teacher's cards appear here as you work together${cd.days.length ? ": earlier days are in the menu above" : ""}.</p></div></div></div>`;
+    pageContext.set(() => ({ label: `Your cards · ${dayLabel(day, cd.today)}`, context: { page: `Eszett Tandem: the cards of ${day}: none` } }));
+    return;
+  }
+  return canvas(view, has.sid, { day, n: n ? +n : null, today: cd.today });
 }
 
 /* ---------- home: the sessions, and a new one ---------- */
@@ -123,15 +194,17 @@ async function newSession() {
 }
 
 /* ---------- a session's canvas ---------- */
-async function canvas(view, sid) {
+async function canvas(view, sid, opts = {}) {
   let sess = await de(`pg/session/${sid}`);
   const { openAssistant, tell, assistantBusy } = await import("/js/assistant.js");
   // Teacher mode's container (ag-YYYYMMDD, language/app/agentic.py): the teacher's own cards, in its one conversation.
   // No clock, no End, Continue or Delete, no kickoff and no "Next card" (the teacher decides), and its reports are "[App]".
   const box = sid.startsWith("ag-");
+  // (a past day's cards are for looking back: an unfinished one isn't workable there; any can be done again today)
+  const past = box && !!opts.day && opts.day !== opts.today;
   // The stage shows one card: the one you're on. The others wait behind it, on the rail at the left: a line per card,
   // the one on stage in the accent colour; hover for what it is, click to bring it forward.
-  view.innerHTML = `<div class="page pg-page">
+  view.innerHTML = `<div class="page pg-page${box ? " tm-cards-page" : ""}">
     <nav class="pg-rail" aria-label="The cards of this session"></nav><div class="pg-tip" hidden></div>
     <div class="pg-scroll fade-top"><div class="page-inner pg-canvas">
       ${box ? `<a class="back top" href="#/de/tandem">${ICONS.arrowLeft}Tandem</a>` : `<a class="back top" href="#/de/playground">${ICONS.arrowLeft}Playground</a>`}
@@ -258,6 +331,12 @@ async function canvas(view, sid) {
   };
 
   const paintCard = async (card, slot) => {
+    if (past && card.state !== "done") { // (left unfinished that day: what it was, and Do it again under it)
+      const [label, ic] = TYPES[card.spec.type] || [card.spec.type, "spark"];
+      slot.innerHTML = `<article class="pg-card pg-past"><div class="pg-card-kind">${icon(ic)}<span>${card.n} · ${esc(label)}</span></div>
+        <h3 class="pg-card-title de-text">${esc(card.spec.title || "")}</h3><p class="muted small">Not finished that day. Do it again to work on it today.</p></article>`;
+      return;
+    }
     const host = document.createElement("article");
     slot.replaceChildren(host);
     const handle = await renderCard(host, card, ctxFor(card));
@@ -284,6 +363,8 @@ async function canvas(view, sid) {
     to.slot.classList.remove("behind", "away", "enter-up", "enter-down");
     if (!instant && from && from !== to) { void to.slot.offsetWidth; to.slot.classList.add(forward ? "enter-up" : "enter-down"); }
     scroller.scrollTo({ top: 0, behavior: instant ? "auto" : "smooth" });
+    // (Tandem: the address says which card is on stage, without painting the page again)
+    if (box && opts.day) { const h = `#/de/tandem/cards/${opts.day}/${n}`; if (location.hash !== h) history.replaceState(null, "", h); }
     paintPill();
     paintRail();
     paintTail();
@@ -295,7 +376,7 @@ async function canvas(view, sid) {
   /** The newer card waiting while you read the feedback of the one before it. */
   const waiting = () => (viewing != null && latest() > viewing && hasFeedback(viewing) && sess.cards.find((c) => c.n === latest())?.state !== "done" ? latest() : null);
   const paintPill = () => {
-    pill.hidden = viewing === latest() || latest() == null;
+    pill.hidden = past || viewing === latest() || latest() == null; // (a past day's cards wait for nothing)
     pill.innerHTML = waiting() ? `Card ${latest()} is ready${ICONS.arrowRight}` : `${ICONS.arrowRight}Back to card ${latest()}`;
   };
 
@@ -327,41 +408,51 @@ async function canvas(view, sid) {
     // A new card comes forward when you were on the newest one, unless that one was just checked and shows its feedback:
     // then it waits (the pill and the line under the card offer it) so the corrections can be read. Looking back at an
     // older card, the pill offers it too.
-    if (viewing == null && latest() != null) show(latest(), { instant: true });
+    if (viewing == null && latest() != null) show(opts.n && shown.has(opts.n) ? opts.n : latest(), { instant: true });
     else if (added != null && wasLatest && !hasFeedback(viewing)) show(added);
     else { paintRail(); paintTail(); paintPill(); }
     pageContext.changed();
   };
 
-  /* The rail: a line per card, done ones quiet, the open one marked, the one on stage in the accent colour. */
+  /* The rail: a line per card, done ones quiet, the open one marked, the one on stage in the accent colour. (In Tandem's
+     panel it's hidden: the chat page's own rail lists the day's cards, and the shortcuts move between them.) */
   const paintRail = () => {
-    rail.innerHTML = sess.cards.map((c) => {
-      const score = c.state === "done" && typeof c.result?.score === "number" ? c.result.score : null;
-      return `<button type="button" class="pg-tick ${c.state} ${META.has(c.spec.type) ? "meta" : ""} ${c.n === viewing ? "on" : ""}" data-n="${c.n}"
-        aria-label="Card ${c.n}: ${esc(TYPES[c.spec.type]?.[0] || c.spec.type)}${c.spec.title ? `, ${esc(c.spec.title)}` : ""}${score != null ? `, ${Math.round(score * 100)}%` : ""}"><i></i></button>`;
-    }).join("");
+    rail.innerHTML = railHtml(sess.cards, viewing);
     rail.hidden = sess.cards.length < 2;
   };
-  rail.addEventListener("click", (e) => { const b = e.target.closest(".pg-tick"); if (b) { tip.hidden = true; show(+b.dataset.n); } });
-  rail.addEventListener("mouseover", (e) => {
-    const b = e.target.closest(".pg-tick");
-    if (!b) return;
-    const c = sess.cards.find((x) => x.n === +b.dataset.n);
-    if (!c) return;
-    const [label, ic] = TYPES[c.spec.type] || [c.spec.type, "spark"];
-    const score = c.state === "done" && typeof c.result?.score === "number" ? c.result.score : null;
-    tip.innerHTML = `<div class="pg-tip-kind">${icon(ic)}<span>${c.n} · ${esc(label)}</span><span class="level-badge lv-${esc(c.spec.level)}">${esc(c.spec.level)}</span></div>
-      ${c.spec.title && !META.has(c.spec.type) ? `<div class="pg-tip-title de-text">${esc(c.spec.title)}</div>` : ""}
-      <div class="pg-tip-state">${c.state !== "done" ? `<span class="pg-live-dot"></span>In progress` : score != null ? `${scoreBadge(score)}${esc((c.result?.summary || "").slice(0, 90))}` : `${ICONS.check}Done`}</div>`;
-    const r = b.getBoundingClientRect(), host = $(".pg-page", view).getBoundingClientRect();
-    tip.style.top = `${r.top + r.height / 2 - host.top}px`;
-    tip.style.left = `${r.right - host.left + 4}px`;
-    tip.hidden = false;
-  });
-  rail.addEventListener("mouseleave", () => { tip.hidden = true; });
+  wireRail(rail, tip, $(".pg-page", view), { cards: () => sess.cards, onPick: (n) => show(n) });
+  if (box) setCardNav({ step: (d) => { // (Alt+↑ / Alt+↓, teacher-mode.js)
+    const ns = sess.cards.map((c) => c.n), i = ns.indexOf(viewing);
+    const to = ns[Math.max(0, Math.min(ns.length - 1, (i < 0 ? ns.length - 1 : i + d)))];
+    if (to != null && to !== viewing) show(to);
+  } });
+
+  /** Tandem: a card done again, as a new card on top of today's canvas (agentic.again); the teacher is told. */
+  const doAgain = async (card, btn) => {
+    btn.disabled = true;
+    try {
+      const r = await de("ag/again", { ref: `${sid}#${card.n}` });
+      tell(`[App] The learner chose to do ${sid}#${card.n} (${card.spec.type} · ${card.spec.title || ""}) again: it's card ${r.card.n} on today's canvas.`, sess.thread, "app");
+      go(`#/de/tandem/cards/${dayOfSid(r.sid)}/${r.card.n}`);
+    } catch (e) { btn.disabled = false; toast(e.message); }
+  };
 
   const paintTail = () => {
     const last = sess.cards[sess.cards.length - 1];
+    if (box) { // (the teacher decides what's next, in the chat; a finished card, or any of a past day's, can be done again)
+      const on = sess.cards.find((c) => c.n === viewing);
+      const again = on && !META.has(on.spec.type) && (past || on.state === "done");
+      const busy = !past && assistantBusy() && (!last || last.state === "done");
+      const w = !past && waiting();
+      tail.innerHTML = !on ? (last ? "" : `<div class="pg-wait"><span class="muted">Your teacher's cards appear here.</span></div>`)
+        : `<div class="pg-wait">${busy && viewing === last?.n ? `<span class="spark spin">${ICONS.spark}</span><span>Your teacher is answering…</span>`
+          : `<span class="muted">${past ? `From ${dayLabel(opts.day, opts.today)}.` : w ? "Your next card is ready when you are." : ""}</span>`}
+          ${again ? `<button class="btn small" id="pg-again">${ICONS.restart}Do it again</button>` : ""}
+          ${w ? `<button class="btn small primary" id="pg-go">Card ${w}${ICONS.arrowRight}</button>` : ""}</div>`;
+      $("#pg-again", tail)?.addEventListener("click", (e) => doAgain(on, e.currentTarget));
+      $("#pg-go", tail)?.addEventListener("click", () => show(w));
+      return;
+    }
     if (last && viewing !== last.n) { // looking back: the next step waits on the newest card (offered here when it's ready)
       const w = waiting();
       tail.innerHTML = w ? `<div class="pg-wait"><span class="muted">Your next card is ready when you are.</span><button class="btn small primary" id="pg-go">Card ${w}${ICONS.arrowRight}</button></div>` : "";
@@ -375,11 +466,6 @@ async function canvas(view, sid) {
     }
     if (last && last.state !== "done") { tail.innerHTML = ""; return; }
     const busy = assistantBusy();
-    if (box) { // (the teacher decides what's next, in the chat)
-      tail.innerHTML = busy ? `<div class="pg-wait"><span class="spark spin">${ICONS.spark}</span><span>Your teacher is answering…</span></div>`
-        : last ? "" : `<div class="pg-wait"><span class="muted">Your teacher's cards appear here.</span></div>`;
-      return;
-    }
     tail.innerHTML = `<div class="pg-wait">${busy ? `<span class="spark spin">${ICONS.spark}</span><span>${last ? "Your teacher is preparing the next card…" : "Your teacher is planning the session…"}</span>`
       : `<span class="muted">${last ? "Ready for the next card." : "Your teacher is ready."}</span><button class="btn small primary" id="pg-next">${ICONS.spark}${last ? "Next card" : "Start"}</button>`}</div>`;
     $("#pg-next", tail)?.addEventListener("click", (e) => {
@@ -449,7 +535,7 @@ async function canvas(view, sid) {
     const open = sess.cards.find((c) => c.state !== "done");
     const on = sess.cards.find((c) => c.n === viewing);
     return {
-      label: box ? "From your teacher" : `Playground · ${sess.title || sess.focus || "new session"}`, thread: sess.thread,
+      label: box ? `Your cards · ${dayLabel(opts.day || opts.today, opts.today)}` : `Playground · ${sess.title || sess.focus || "new session"}`, thread: sess.thread,
       context: {
         page: box ? "Eszett Tandem: the canvas of your own cards, in the panel beside the chat" : "Eszett Playground: the session's canvas, where your cards appear",
         canvas: sess.cards.map((c) => `${c.n}. ${c.spec.type} · ${c.spec.title || ""} · ${c.state}${c.state === "done" && c.result ? ` — ${c.result.summary || ""}` : ""}`).join("\n") || "(empty: no card yet)",
@@ -462,6 +548,7 @@ async function canvas(view, sid) {
         })(),
         time: box ? "" : sess.status === "open" ? timeLine().trim() : "The session has ended.",
         looking_at: on && on !== open ? `The learner is looking back at card ${on.n} (${on.spec.type} · ${on.spec.title || ""}).` : "",
+        past_day: past ? `These are the cards of ${opts.day}, a past day, to look back at: unfinished ones can't be done here; Do it again sets one on today's canvas.` : "",
       },
       suggestions: sess.status === "open" && sess.cards.length ? ["Give me something to listen to next.", "Make it harder.", "Explain the grammar of the last card."] : [],
     };
@@ -480,6 +567,7 @@ async function canvas(view, sid) {
       document.removeEventListener("visibilitychange", onVisible);
       window.removeEventListener("pagehide", onHide);
       if (live?.sid === sid) live = null;
+      if (box) setCardNav(null);
       offServer();
       clearInterval(busyWatch);
       clearTimeout(kickTimer);

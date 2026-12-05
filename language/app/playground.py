@@ -794,9 +794,11 @@ class Playground:
 
     # -- cards -------------------------------------------------------------------
 
-    def add_card(self, sid, spec):
+    def add_card(self, sid, spec, again=None):
         """A card the teacher wrote: checked, then added (its pictures are found in the background). With "replace": true
-        it takes the place of the card that's open, under the same number; with none open it's simply a new card."""
+        it takes the place of the card that's open, under the same number; with none open it's simply a new card.
+        again: {sid, n, ref} when it's an earlier card of Tandem's done again (agentic.again): its photos are copied while
+        their files exist (else found again), and the card says what it is a copy of."""
         if isinstance(spec, str):
             try:
                 spec = json.loads(spec)
@@ -816,7 +818,10 @@ class Playground:
                 raise CardError(f"card {last['n']} ({last['spec']['type']}) is still open: wait until the learner submits it, "
                                 "then the app tells you how it went (or send it again with \"replace\": true to change it)")
             needs_pictures = spec["type"] in ("picture", "picture_story")
-            fields = {"spec": spec, "state": "preparing" if needs_pictures else "open", "skill": SKILL_OF[spec["type"]]}
+            if needs_pictures and again:  # (its photos, when they're all still there: copied under the new card's name)
+                needs_pictures = not self._copy_pictures(spec, sid, len(s["cards"]) + 1 if not (last and last["state"] == "open" and replace) else last["n"])
+            fields = {"spec": spec, "state": "preparing" if needs_pictures else "open", "skill": SKILL_OF[spec["type"]],
+                      **({"again": again["ref"]} if again else {})}
             if last and last["state"] == "open":  # (replace: same number; rev makes the canvas paint it again)
                 last.update(fields, rev=(last.get("rev") or 0) + 1)
                 card, n = last, last["n"]
@@ -836,7 +841,32 @@ class Playground:
         if needs_pictures:
             threading.Thread(target=self._find_pictures, args=(sid, n), daemon=True).start()
         self._publish(sid, n=n, state=card["state"])
+        self._indexed(sid)
         return {"card": card}
+
+    def _indexed(self, sid):
+        """A Tandem container changed: the teacher's index of its cards (agentic/cards.md) is written again."""
+        if is_container(sid) and getattr(self.de, "agentic", None):
+            self.de.agentic.write_index()
+
+    def _copy_pictures(self, spec, sid, n):
+        """A card done again: its photos copied to this session's folder as card n's (lock held). False when one is
+        missing (the card then finds its photos again, as a new one does: the spec's found fields are dropped)."""
+        wants = [spec.get("image")] if spec["type"] == "picture" else list(spec.get("images") or [])
+        srcs = [self.dir / "img" / str((w or {}).get("file") or "") for w in wants]
+        if not wants or not all(isinstance(w, dict) and w.get("file") and p.is_file() for w, p in zip(wants, srcs)):
+            for w in wants:
+                for k in ("file", "credit", "license", "source", "description"):
+                    if isinstance(w, dict):
+                        w.pop(k, None)
+            return False
+        folder = self.dir / "img" / sid
+        folder.mkdir(parents=True, exist_ok=True)
+        for i, (w, p) in enumerate(zip(wants, srcs)):
+            dest = folder / f"{n}-{i}.jpg"
+            shutil.copyfile(p, dest)
+            w["file"] = f"{sid}/{dest.name}"
+        return True
 
     def submit(self, sid, n, result, rev=None):
         """The learner finished card n (rev: the version of it they did, as the page had it): keep how it went, and what
@@ -865,13 +895,15 @@ class Playground:
                     s["active"] = round((s.get("active") or 0) + min(float(mins), 90) * 60, 1)
             card["state"] = "done"
             card["done_at"] = _now()
-            self._record(card, f"playground {sid} #{n}")
+            # (a card done again may be remembered: no evidence of their level, as a drill done again)
+            self._record(card, f"playground {sid} #{n}", again=bool(card.get("again")))
             if card["spec"]["type"] == "wrap":
                 s["status"] = "ended"
             self._save(s)
         if card["spec"]["type"] == "wrap":
             self._learn(sid)
         self._publish(sid, n=n, state="done")
+        self._indexed(sid)
         return {"card": card}
 
     def _record(self, card, src, again=False):
@@ -941,6 +973,7 @@ class Playground:
                 card["state"] = "open"
                 self._save(s)
             self._publish(sid, n=n, state="open")
+            self._indexed(sid)
         except Exception as e:  # no picture fits: the card goes, and the teacher is asked for another
             with self.de.lock:
                 try:

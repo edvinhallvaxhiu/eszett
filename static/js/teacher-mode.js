@@ -9,7 +9,7 @@
 //
 // While it is on, this module also tells the teacher what the learner finished ("[App] …" from GET ag/report, a
 // moment after the server's de.activity events) and when they left something the teacher opened without finishing it.
-import { $, api, store, pageContext, go, toast, hydrateIcons } from "./core.js";
+import { $, api, store, pageContext, go, isMac } from "./core.js";
 import { tell, updateContextChip } from "./assistant.js";
 
 const FLAG = "teacherMode";
@@ -54,12 +54,11 @@ function apply(on, closePanel = false) {
     app.classList.remove("tm-pane");
     if (on) app.classList.add("show-assistant");
     else app.classList.toggle("show-assistant", !closePanel && store.get("assistantOpen", true) !== false);
-    if (!on) app.classList.remove("tm-open", "tm-first");
+    if (!on) app.classList.remove("tm-open");
     syncOpen();
     applyWidth();
   });
   updateContextChip();
-  paintIntro();
   window.dispatchEvent(new Event("resize")); // (main.js fit(): the sidebar folds away beside a wide chat in a small window)
 }
 
@@ -91,43 +90,38 @@ function syncOpen() {
 /** The panel's header: the label of the page in it. */
 function paintPaneTitle() {
   const t = $("#tm-pane-title");
-  if (t) t.textContent = isTeacherMode() && isOpenRoute() ? (pageContext.get()?.label || "").replace(/^Deutsch · /, "") : "";
+  if (!t) return;
+  t.textContent = isTeacherMode() && isOpenRoute() ? (pageContext.get()?.label || "").replace(/^Deutsch · /, "") : "";
+  const alt = isMac ? "⌥" : "Alt+";
+  t.title = /^#\/de\/tandem\/cards/.test(location.hash) ? `${alt}↑ ${alt}↓ previous and next card · Esc closes` : "Esc closes";
 }
 /** The panel's close: back to the chat alone (leaving what was open, which may be reported as unfinished). */
 export function closePane() { go("#/de/tandem"); }
 
-/* ---------- first use: the chat's empty state explains it, with Start ---------- */
-const KICKOFF = "[App] The learner opened Tandem for the first time. Greet them in a line or two, say how you'll work "
-  + "together, and find out where to begin.";
-let firstUse = false;
-/** teacher.js: whether Teacher mode has been started yet (ag/state's used). */
-export function setFirstUse(first) {
-  firstUse = !!first;
-  $("#app").classList.toggle("tm-first", firstUse && isTeacherMode());
-  paintIntro();
-}
-function paintIntro() {
-  const empty = $("#chat-empty");
-  if (!empty) return;
-  let box = $("#tm-intro");
-  const want = firstUse && isTeacherMode();
-  if (!want) return box?.remove();
-  if (box) return;
-  box = document.createElement("div");
-  box.id = "tm-intro";
-  box.innerHTML = `<p class="small">Tandem uses more of your Claude usage than working through the course on your own.
-    Your progress is shared with the course: switch back any time from the sidebar.</p>
-    <button class="btn primary" id="tm-start" type="button"><span data-icon="play"></span>Start</button>`;
-  hydrateIcons(box);
-  empty.querySelector("p").after(box);
-  box.querySelector("#tm-start").onclick = async (e) => {
-    const b = e.currentTarget;
-    b.disabled = true;
-    try { await ag("ag/enter", {}); } catch (err) { b.disabled = false; return toast(err.message); }
-    setFirstUse(false);
-    window.dispatchEvent(new CustomEvent("teacher-plan", { detail: {} })); // (the plan, if open, reads it again)
-    tell(KICKOFF, agThread(), "app");
-  };
+/* ---------- the day's cards: Alt+↑ / Alt+↓, and Esc ----------
+   Whoever shows the day's cards says how to move between them (setCardNav): the chat page's rail (teacher.js) opens one
+   in the panel; the canvas in the panel (playground.js) brings the previous or next onto its stage. Esc closes the panel
+   when nothing in it needs the key. */
+let cardNav = null;
+export function setCardNav(nav) { cardNav = nav; }
+const editing = (el) => !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+function onKey(e) {
+  if (!isTeacherMode() || e.defaultPrevented) return;
+  if (e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+    // (not inside a card's own text box, where the keys move the caret; the composer keeps them for the cards)
+    if (e.target.closest?.("#main") && (e.target.tagName === "TEXTAREA" || e.target.isContentEditable)) return;
+    if (!cardNav) return;
+    e.preventDefault();
+    cardNav.step(e.key === "ArrowUp" ? -1 : 1);
+    return;
+  }
+  if (e.key === "Escape" && $("#app").classList.contains("tm-open") && !e.altKey && !e.metaKey && !e.ctrlKey) {
+    if ($("#modal-root")?.children.length || document.querySelector(".pop-menu, .dd-menu, .word-pop, .lookup")) return;
+    if (editing(document.activeElement) && document.activeElement.closest("#main")) return; // (its input needs the key)
+    if (document.activeElement === $("#prompt") && $("#prompt").value) return;
+    e.preventDefault();
+    closePane();
+  }
 }
 
 /* ---------- the chat column's width beside an open panel: its own, dragged on the resizer (main.js) ---------- */
@@ -158,12 +152,30 @@ export function noteOpened(href, label) {
   saveOpened();
   markFresh();
 }
+/** The teacher opened a page or a card (its tools, on the server: de.agentic {do: "open"}, or ag/state's screen for a
+    window opened later): this window shows it, once, and keeps it as what the teacher opened. A screen from hours ago
+    isn't brought back. */
+const SCREEN_FRESH = 6 * 3600;
+export function showScreen(screen) {
+  if (!screen?.href || !isTeacherMode()) return;
+  const seen = +(ses.get(own("screen")) || 0);
+  if (!(screen.at > seen) || Date.now() / 1000 - screen.at > SCREEN_FRESH) return;
+  ses.set(own("screen"), String(screen.at));
+  noteOpened(screen.href, screen.label || "");
+  if (location.hash !== screen.href) go(screen.href);
+}
 /** A report about the learner's work reached the teacher: what it opened isn't left unfinished. */
 export function noteReported() { if (opened) { opened = null; saveOpened(); } }
 
 const pathOf = (h) => String(h || "").replace(/^#/, "").split("?")[0].replace(/\/+$/, "");
 /** Leaving: the new route is neither what was opened nor a page inside it (a unit's step tabs are the unit's). */
-const leaves = (from, to) => { const a = pathOf(from), b = pathOf(to); return !(b === a || b.startsWith(a + "/")); };
+// (moving between the teacher's cards, any day's, in the panel isn't leaving them: closing the panel is)
+const leaves = (from, to) => {
+  const a = pathOf(from), b = pathOf(to), cards = "/de/tandem/cards";
+  if ((a === cards || a.startsWith(cards + "/")) && (b === cards || b.startsWith(cards + "/"))) return false;
+  if (b === "/de/tandem/plan") return false; // (a glance at the plan: what was open is left when the panel closes)
+  return !(b === a || b.startsWith(a + "/"));
+};
 
 /** The page's own context as the teacher would have seen it, in a few lines (its answer key left out). */
 function contextSummary(ctx) {
@@ -234,9 +246,8 @@ export function initTeacherMode() {
     app.classList.add("teacher-mode", "show-assistant");
     app.classList.toggle("tm-open", isOpenRoute());
     applyWidth();
-    // (opened on another page than #/de/tandem: whether it was ever started, for the chat's empty state)
-    ag("ag/state?peek=1").then((s) => { if (isTeacherMode()) setFirstUse(!s.used); }, () => {});
   }
+  window.addEventListener("keydown", onKey);
   document.addEventListener("context-change", paintPaneTitle);
   // (before main.js's own hashchange listener renders the next page, so the page being left can still be read)
   window.addEventListener("hashchange", onRouteChange);
@@ -258,6 +269,10 @@ export function initTeacherMode() {
   document.addEventListener("server-event", (e) => {
     const { type, data } = e.detail;
     if (type === "de.activity") onActivity(data);
+    if (type === "de.agentic" && data.profile === pid()) {
+      if (data.do === "open") showScreen(data);
+      else if (data.do === "refresh") window.dispatchEvent(new CustomEvent("teacher-plan", { detail: { unit: data.unit } }));
+    }
   });
   // A message from the app to the teacher (a report, the canvas's card): what was opened has been reported.
   window.addEventListener("teacher-report", () => { lastReportAt = Date.now(); noteReported(); });

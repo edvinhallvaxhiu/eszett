@@ -48,6 +48,7 @@
     <!-- Tandem (Teacher mode): this area is the panel beside the chat when something is open; its slim header. -->
     <div id="tm-pane-head"><span id="tm-pane-title"></span><span class="spacer"></span>
       <button class="btn small ghost" id="tm-back" type="button"><span data-icon="arrowLeft"></span>Back to chat</button>
+      <button class="icon-btn" id="tm-pane-days" type="button" title="Cards of another day" data-icon="calendar" aria-haspopup="menu"></button>
       <button class="icon-btn" id="tm-close" type="button" title="Close" data-icon="x"></button></div>
     <div id="view"></div>
   </main>
@@ -63,7 +64,7 @@
       <span class="interview-badge" id="interview-badge" hidden>Help limited: exam in progress</span>
       <span class="mode-chip" id="mode-chip" hidden></span>
       <div class="spacer"></div>
-      <button class="btn small ghost" id="tm-plan" type="button" title="Your teacher's plan for today"><span data-icon="calendar"></span>Plan</button>
+      <button class="btn small ghost" id="tm-plan" type="button" title="Your teacher's plan for today"><span data-icon="target"></span>Plan</button>
       <button class="btn small ghost" id="tm-show" type="button">Show exercise<span data-icon="arrowRight"></span></button>
       <select id="model" hidden>
         <option value="">Default</option>
@@ -85,6 +86,10 @@
       </div>
       <div id="chat-spacer"></div>
     </div>
+    <!-- Tandem: the day's cards, as the Playground canvas's rail, on the chat page's right edge (teacher.js) -->
+    <div id="tm-rail-box" hidden><button class="icon-btn" id="tm-days" type="button" title="Cards of: Today" data-icon="calendar" aria-haspopup="menu"></button>
+      <nav class="pg-rail" id="tm-rail" aria-label="Your cards of the day"></nav></div>
+    <div class="pg-tip" id="tm-tip" hidden></div>
     <form id="composer">
       <button type="button" id="scroll-bottom" title="Scroll to bottom" data-icon="arrowDown"></button>
       <div class="composer-box">

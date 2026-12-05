@@ -1,8 +1,8 @@
 // The assistant panel: a headless Claude Code conversation that sees the page the learner is on.
 // Pages describe themselves through pageContext (core.js); the server turns that into an
 // <app-context> block and sends only what changed since the last message.
-import { $, api, esc, store, ICONS, renderMarkdown, toast, pageContext, go, modKey, hydrateIcons, nextFrame, modal, confirmDialog, refreshBadges, render } from "./core.js";
-import { isTeacherMode, agThread, leaveTeacherMode, noteOpened, noteReported } from "./teacher-mode.js";
+import { $, api, esc, store, ICONS, renderMarkdown, toast, pageContext, go, modKey, hydrateIcons, nextFrame, modal, confirmDialog, refreshBadges, render, isoDate } from "./core.js";
+import { isTeacherMode, agThread, leaveTeacherMode } from "./teacher-mode.js";
 
 /* Conversations are threads: one per learner's German teacher ("de", "de:<id>"), one per Playground session
    ("pg:<id>:<session>") and Teacher mode's endless one ("ag:<id>"), each with its own Claude session on the server. The
@@ -61,8 +61,17 @@ function showThread(key) {
     $("#prompt").placeholder = key.startsWith("pg:") ? "Ask your Playground teacher…" : isAg(key) ? "Write to your teacher…" : "Ask your German teacher…";
   $("#chat-empty h2").textContent = isAg(key) ? "Tandem" : EMPTY_HEAD;
   $("#chat-empty p").textContent = key.startsWith("pg:") ? "Your Playground teacher. It builds the cards on the canvas one at a time and adapts to how you do. Ask for anything: more listening, an exam part, a topic you like."
-    : isAg(key) ? "Your teacher takes you through the course in one long conversation. It opens each step beside the chat, sees how it goes, and moves on once you've mastered it."
+    : isAg(key) ? "Say hi to begin. Your teacher takes you through the course one step at a time, opening each exercise beside the chat."
     : EMPTY_TEXT;
+  // (Tandem: one quiet line on what it costs, until there are messages: the empty state goes then)
+  let usage = $("#tm-usage");
+  if (isAg(key) && !usage) {
+    usage = document.createElement("p");
+    usage.id = "tm-usage";
+    usage.className = "small muted";
+    usage.textContent = "Tandem uses more of your Claude usage than working through the course on your own.";
+    $("#chat-empty p").after(usage);
+  } else if (!isAg(key)) usage?.remove();
   if (isAg(key)) checkEarlier(key);
 }
 /** A Playground session was deleted: so is its conversation (the server drops its session too). The panel goes back
@@ -191,9 +200,11 @@ function tutorContext(ctx, off) {
   return { ...first, ...all };
 }
 
+/** Whether the page goes with the next message: the learner's choice, except in Tandem, which can't teach without it. */
+const sharingOff = () => store.get("ctxOff", false) && !isAg(shown);
 function pagePayload() {
   const ctx = pageContext.get() || noPageContext();
-  const off = store.get("ctxOff", false);
+  const off = sharingOff();
   // A role-play is never a timed attempt (the course's rule): its messages aren't interview mode, nor tutor hints.
   const payload = { label: ctx.label, context: off ? null : ctx.context, timed: !!ctx.timed && !chat.roleplay };
   payload.context = tutorContext(ctx, off);
@@ -226,6 +237,8 @@ async function send(text, origin = null) {
   text = text.trim();
   if (!text) return;
   if (chat.busy) return toast("Wait for the current answer, or press stop");
+  // Tandem: the day's first message waits for the day's plan, so the teacher's first reply already has its tasks.
+  if (isAg(shown) && !origin && !(await waitForPlan(text))) return;
   // The learner (or the canvas, or Teacher mode's report of their work) spoke: the app may ask for fixes again.
   const report = isAg(shown) && /^\[App\]/.test(text);
   if (origin !== "app" || report) fixTries = 0;
@@ -253,6 +266,48 @@ async function send(text, origin = null) {
     chat.entries.push({ role: "assistant", parts: [{ kind: "error", message: e.message }] });
     renderChat();
   }
+}
+
+/* ================= Tandem: the day's first message waits for the day's plan =================
+   Once a local day: GET ag/state (which starts the planner when today's plan is missing) says whether a plan is on its
+   way (plan_wait). If it is, the message shows at once with a quiet line in place of "Thinking…", and goes to the
+   teacher once the plan has landed (de.agentic). Never for long: a failed run (de.agentic failed), a planner that stops
+   being on it (asked again every 5 s) or 90 seconds end the wait; Stop cancels it and puts the text back in the box. */
+let planReadyDay = null, planHold = null;
+const PLAN_WAIT_MAX = 90000;
+async function waitForPlan(text) {
+  const today = isoDate();
+  if (planReadyDay === today) return true;
+  const st = await api("/api/de/ag/state").catch(() => null);
+  if (!st?.plan_wait) { planReadyDay = today; return true; }
+  const key = shown, t = thread(key);
+  const u = { role: "user", text, transient: true, held: true }, a = { role: "assistant", parts: [], pending: true, transient: true, waitPlan: true };
+  t.entries.push(u, a);
+  pinnedEntry = u; scrollOnNextSync = true;
+  busyThread = key;
+  setBusy(true);
+  scheduleFrame();
+  const pid = document.documentElement.dataset.profile || "me";
+  const proceed = await new Promise((resolve) => {
+    let poll = null, timer = null;
+    const done = (v) => { document.removeEventListener("server-event", onEv); clearInterval(poll); clearTimeout(timer); planHold = null; resolve(v); };
+    const onEv = (e) => { const { type, data } = e.detail; if (type === "de.agentic" && data.profile === pid) done(true); };
+    document.addEventListener("server-event", onEv);
+    timer = setTimeout(() => done(true), PLAN_WAIT_MAX);
+    poll = setInterval(() => api("/api/de/ag/state?peek=1").then((s) => { if (!s.plan_wait) done(true); }, () => done(true)), 5000);
+    planHold = { cancel: () => done(false) };
+  });
+  t.entries = t.entries.filter((e) => e !== u && e !== a);
+  if (pinnedEntry === u) pinnedEntry = null;
+  setBusy(false);
+  renderChat();
+  if (!proceed) { // (Stop: what they wrote is back in the box)
+    const prompt = $("#prompt");
+    if (!prompt.value.trim()) { prompt.value = text; prompt.dispatchEvent(new Event("input")); }
+    return false;
+  }
+  planReadyDay = today;
+  return true;
 }
 
 /* ================= events from the server ================= */
@@ -314,7 +369,7 @@ export function onAssistantEvent(type, data) {
       if (cur) { cur.pending = false; cur.parts.push({ kind: "tool", id: data.id, name: data.name, input: data.input, done: false }); }
       break;
     case "assistant.tool_result":
-      if (cur) { const t = cur.parts.find((p) => p.kind === "tool" && p.id === data.id); if (t) { t.done = true; t.isError = data.isError; } cur.pending = true; }
+      if (cur) { const t = cur.parts.find((p) => p.kind === "tool" && p.id === data.id); if (t) { t.done = true; t.isError = data.isError; if (data.text != null) t.text = data.text; } cur.pending = true; }
       break;
     case "assistant.error":
       (cur || t.entries[t.entries.length - 1] || { parts: [] }).parts?.push({ kind: "error", message: data.message, retry: true });
@@ -382,7 +437,6 @@ function settleResumed(entry, text) {
    A Playground session's teacher ("pg:…") writes ```card blocks: they go onto its canvas (applyCards, below). */
 async function applyPlayground(entry, key) {
   if (key.startsWith("pg:")) return applyCards(entry, key);
-  if (isAg(key)) return applyTeacher(entry, key);
 }
 
 /* Eszett's Playground: the teacher's ```card blocks go onto the session's canvas (language/static/js/playground.js),
@@ -411,127 +465,50 @@ async function applyCards(entry, key) {
   scheduleFrame();
 }
 
-/* ================= Teacher mode's blocks =================
-   The teacher ("ag:…", language/app/agentic.py AG_PROMPT) drives the app with ```show, ```card, ```done and ```plan
-   blocks (and ```mind, as everywhere). They are applied in the order written when its reply ends, in the tab that sent
-   the message; in the chat each becomes one quiet line in its place (entry.agLines). What the app refuses goes back to
-   the teacher through the fix loop, with why. */
-const AG_RX = /```(show|card|done|plan)[ \t]*\n([\s\S]*?)\n```[ \t]*(?=\n|$)/g;
-const AG_OPEN_RX = /```(show|card|done|plan)[ \t]*\n[\s\S]*$/;
-// The pages the teacher may open (AG_PROMPT's list): Today, a unit and its steps, a grammar rule and its practice, the
-// cheat sheets, Review, Vocabulary, Speak, Write, Listen & read, a mixed review, a level test.
-const SHOW_OK = [
-  /^#\/de$/,
-  /^#\/de\/unit\/[a-z0-9-]+(?:\/(?:words|grammar|read|sounds|speak|write|check|testout))?$/,
-  /^#\/de\/grammar\/sheets\/[a-z0-9-]+$/,
-  /^#\/de\/grammar\/(?!sheets\/|cards\/)[a-z0-9-]+\/[a-z0-9-]+(?:\/practice)?$/,
-  /^#\/de\/(?:review|vocab|speak|write|input)$/,
-  /^#\/de\/mix\/[a-z0-9-]+$/,
-  /^#\/de\/level\/(?:A1|A2|B1|B2|C1)$/,
-];
-const SECTION_NAME = { words: "Words", grammar: "Grammar", read: "Reading", speak: "Speaking", write: "Writing", check: "The Check" };
-const sectionList = (ks) => { const n = ks.map((k) => SECTION_NAME[k] || k); return (n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n[n.length - 1].replace(/^The/, "the") : n[0] || ""); };
-const hrefLabel = (href) => href.replace(/^#\/de\/?/, "").split("/").filter(Boolean).join(" · ") || "Today";
-
-/** Wait for the page at href to be on screen (it has set its context, or failed): its error, or "". */
-async function pageSettled(href) {
-  const t0 = Date.now();
-  await new Promise((r) => setTimeout(r, 80)); // (the hash change renders on the next task: the old page's context goes first)
-  while (Date.now() - t0 < 8000) {
-    const err = $("#view .empty-state h2")?.textContent;
-    if (location.hash === href && (pageContext.get() || err === "Couldn't load this page" || err === "Not found")) break;
-    await new Promise((r) => setTimeout(r, 100));
-  }
-  const err = $("#view .empty-state h2")?.textContent;
-  return err === "Couldn't load this page" || err === "Not found" ? ($("#view .empty-state p")?.textContent || err).trim() : "";
+/* ================= Tandem's tools in the chat =================
+   The teacher acts through tools (language/app/tandem_tools.py → POST ag/tool, applied on the server whether or not a
+   page is open). Each call of one of them is one quiet line in its place in the reply: while it runs, a calm line of
+   what it's doing ("Preparing a card…"); then its result, the same line the teacher read ("Opened: Hallo! · Grammar",
+   "Not marked: …"). Its lookups (search_cards, get_card, list_reminders) stay out of the text, as a Read does: the working
+   line says them. A stray tagged fence in a Tandem reply (from habit) is hidden, never applied. */
+const AG_STRAY_RX = /```(show|card|done|plan|mind|action)[ \t]*\n([\s\S]*?)\n```[ \t]*(?=\n|$)/g;
+const AG_STRAY_OPEN_RX = /```(show|card|done|plan|mind|action)[ \t]*\n[\s\S]*$/;
+const TANDEM_TOOL = {
+  open_page: ["arrowRight", "Opening a page…"], open_card: ["arrowRight", "Opening a card…"],
+  give_card: ["wand", "Preparing a card…"], replace_card: ["wand", "Changing the card…"], repeat_card: ["wand", "Setting the card again…"],
+  mark_done: ["check", "Checking the section…"], remember: ["brain", "Noting it…"],
+  add_reminder: ["calendar", "Noting it…"], update_reminder: ["calendar", "Noting it…"], add_task: ["calendar", "Noting it…"],
+  update_task: ["calendar", "Noting it…"], write_notes: ["calendar", "Noting it…"],
+};
+const TOOL_REFUSED = { open_page: "Page not opened", open_card: "Card not opened", give_card: "Card not placed", replace_card: "Card not changed",
+  repeat_card: "Card not set again", remember: "Not noted" };
+const TANDEM_LOOKUP = { search_cards: "Looking through your cards…", get_card: "Looking at an earlier card…", list_reminders: "Looking at the plan…" };
+const tandemTool = (name) => (String(name || "").startsWith("mcp__tandem__") ? name.slice(13) : null);
+/** Where a tool's line leads, when it opened something. */
+function toolHref(tool, part) {
+  if (tool === "open_page") return String(part.input?.href || "") || null;
+  const m = /^(ag-(\d{4})(\d{2})(\d{2}))#(\d+)$/.exec(String(part.input?.ref || ""));
+  if (tool === "open_card" && m) return `#/de/tandem/cards/${m[2]}-${m[3]}-${m[4]}/${m[5]}`;
+  const n = /^Card (\d+) /.exec(part.text || "");
+  if (/^(give|replace|repeat)_card$/.test(tool) && n) return `#/de/tandem/cards/${isoDate()}/${n[1]}`;
+  return null;
 }
-
-/** One block -> its line {kind, text, href?, bad?, why?} (why: what the teacher is told). */
-async function applyAgBlock(b, state) {
-  let o = null;
-  try { o = JSON.parse(b.body); } catch {}
-  if (b.kind === "show") {
-    if (!o || typeof o !== "object") return { kind: b.kind, bad: true, text: "A page wasn't opened", why: "the block isn't valid JSON: {\"href\": \"#/de/...\"}" };
-    let href = String(o.href || "").trim();
-    if (/^\/?de(\/|$)/.test(href)) href = "#" + (href.startsWith("/") ? "" : "/") + href;
-    if (state.shows++) return { kind: b.kind, bad: true, text: "Only one page opens at a time", why: `one show per reply: ${href} wasn't opened (the first one was)` };
-    if (!SHOW_OK.some((rx) => rx.test(href))) return { kind: b.kind, bad: true, text: "A page wasn't opened", why: `${href || "(no href)"} isn't one of the pages you may open` };
-    if (pageContext.get()?.examMode) return { kind: b.kind, bad: true, text: "A page wasn't opened during a test", why: "a test is running in the pane: wait for its report" };
-    noteOpened(href, hrefLabel(href)); // (before the route changes: the teacher moving on isn't the learner leaving)
-    go(href);
-    const err = await pageSettled(href);
-    if (err) { noteReported(); return { kind: b.kind, bad: true, text: "The page didn't open", href, why: `${href} didn't load: ${err}` }; }
-    const label = (location.hash === href && pageContext.get()?.label || hrefLabel(href)).replace(/^Deutsch · /, "");
-    return { kind: b.kind, text: `Opened: ${label}`, href };
+function toolLine(part) {
+  const tool = tandemTool(part.name), [ic, pending] = TANDEM_TOOL[tool] || ["check", "Working…"];
+  const href = part.done && !part.isError ? toolHref(tool, part) : null;
+  const el = document.createElement(href ? "a" : "div");
+  if (href) el.href = href;
+  if (!part.done) {
+    el.className = "tm-line pending";
+    el.innerHTML = `${tool && /card$/.test(tool) ? `<span class="spark spin">${ICONS.spark}</span>` : ICONS[ic] || ""}<span>${esc(pending)}</span>`;
+  } else {
+    // (the teacher's ids, which it reads in the result, aren't the learner's; a refusal says what didn't happen first)
+    let text = String(part.text || "").replace(/ \((?:[tk][0-9a-f]{6}(?:, )?)+\)$/, "");
+    if (part.isError && !/^Not /.test(text)) text = `${TOOL_REFUSED[tool] || "Not done"}: ${text}`;
+    el.className = "tm-line" + (part.isError ? " bad" : "");
+    el.innerHTML = `${ICONS[part.isError ? "alert" : ic] || ""}<span>${esc(text || "Done")}</span>`;
   }
-  if (b.kind === "card") {
-    try {
-      const r = await api("/api/de/ag/card", { spec: b.body });
-      const href = `#/de/playground/${r.sid}`;
-      noteOpened(href, "your teacher's card");
-      go(href);
-      return { kind: b.kind, text: `Card ${r.card.n} on the canvas: ${r.card.spec?.title || r.card.spec?.type || ""}`, href };
-    } catch (e) { return { kind: b.kind, bad: true, text: `Card not placed: ${e.message}`, why: e.message }; }
-  }
-  if (!o || typeof o !== "object") return { kind: b.kind, bad: true, text: `The ${b.kind} block wasn't applied`, why: `the ${b.kind} block isn't valid JSON` };
-  if (b.kind === "done") {
-    try {
-      const r = await api("/api/de/ag/done", { unit: o.unit, ...(o.sections ? { sections: o.sections } : {}) });
-      const parts = [];
-      if (r.marked.length) parts.push(`${sectionList(r.marked)} marked done`);
-      if (r.already.length && !r.marked.length) parts.push(`${sectionList(r.already)} already done`);
-      if (r.unit_done && r.marked.length) parts.push("the unit is done with your teacher");
-      const why = r.refused.map((x) => x.why).join(" ");
-      if (why) parts.push(`Not marked: ${why}`);
-      window.dispatchEvent(new CustomEvent("teacher-plan", { detail: { unit: r.unit } }));
-      return { kind: b.kind, text: parts.join(" · ").replace(/^./, (c) => c.toUpperCase()), bad: !!why && !r.marked.length, why: why && `done for ${r.unit}: ${why}` };
-    } catch (e) { return { kind: b.kind, bad: true, text: `Not marked: ${e.message}`, why: e.message }; }
-  }
-  try { // plan
-    const r = await api("/api/de/ag/plan", { ops: Array.isArray(o) ? o : o.ops });
-    const said = [...new Set(r.applied.map((x) => x.said).filter(Boolean))];
-    const why = r.refused.map((x) => `op ${x.i + 1} (${x.op || "?"}): ${x.why}`).join(" ");
-    window.dispatchEvent(new CustomEvent("teacher-plan", { detail: {} }));
-    return { kind: b.kind, text: [said.join(" · "), r.refused.length ? `${r.refused.length === 1 ? "One change" : `${r.refused.length} changes`} not saved` : ""].filter(Boolean).join(" · "),
-      bad: !said.length, why };
-  } catch (e) { return { kind: b.kind, bad: true, text: "Not saved", why: e.message }; }
-}
-
-async function applyTeacher(entry, key) {
-  const text = entry.parts.filter((p) => p.kind === "text").map((p) => p.text).join("\n");
-  const blocks = [...text.matchAll(AG_RX)].map((m) => ({ kind: m[1], body: m[2] }));
-  const unclosed = AG_OPEN_RX.test(text.replace(AG_RX, ""));
-  if (!blocks.length && !unclosed) return;
-  const lines = [], refused = [], state = { shows: 0 };
-  for (const b of blocks) {
-    let line;
-    try { line = await applyAgBlock(b, state); } catch (e) { line = { kind: b.kind, bad: true, text: `The ${b.kind} block wasn't applied`, why: e.message }; }
-    lines.push(line);
-    entry.agLines = [...lines]; // (each line shows as soon as its block is applied)
-    saveEntry(entry);
-    if (line.why) refused.push(`${b.kind}: ${line.why}`);
-  }
-  if (unclosed) refused.push("a block isn't closed: end it with ``` on a line of its own");
-  entry.agLines = lines;
-  saveEntry(entry);
-  if (refused.length && fixTries < 2 && key === shown) {
-    fixTries++;
-    setTimeout(() => tell(`[From the app, not the learner] Some blocks from your last reply weren't applied:\n${refused.map((e) => "- " + e).join("\n")}\n`
-      + "Fix what can be fixed in one short reply, sending only the corrected blocks. A section that isn't ready stays open: don't send it again.", key, "app"), 300);
-  }
-}
-const AG_LINE_ICON = { show: "arrowRight", card: "wand", done: "check", plan: "calendar" };
-/** The quiet lines in place of a reply's blocks (renderEntry's slots). */
-function mountAgLines(md, entry) {
-  md.querySelectorAll("[data-ag-line]").forEach((slot) => {
-    const line = entry.agLines?.[+slot.dataset.agLine];
-    if (!line?.text) return slot.remove();
-    const el = document.createElement(line.href && !line.bad ? "a" : "div");
-    el.className = "tm-line" + (line.bad ? " bad" : "");
-    if (line.href && !line.bad) el.href = line.href;
-    el.innerHTML = `${ICONS[line.bad ? "alert" : AG_LINE_ICON[line.kind]] || ""}<span>${esc(line.text)}</span>`;
-    slot.replaceWith(el);
-  });
+  return el;
 }
 
 /* ================= Teacher mode's reports in the chat =================
@@ -546,7 +523,7 @@ function eventSummary(text) {
     for (const l of lines.slice(1)) { if (!l.startsWith("- ")) break; items.push(l.slice(2)); }
     first = items.length ? `Finished ${items[0].replace(/^([^:]+): /, (_, w) => w.toLowerCase() + " ")}${items.length > 1 ? ` and ${items.length - 1} more` : ""}` : "Finished some work";
   } else if (/opened (?:Teacher mode|Tandem) for the first time/i.test(first)) first = "You started Tandem";
-  else first = first.replace(/^The learner left /, "You left ").replace(/\.$/, "");
+  else first = first.replace(/^The learner left /, "You left ").replace(/^The learner chose /, "You chose ").replace(/\.$/, "");
   return first.length > 160 ? first.slice(0, 159) + "…" : first;
 }
 function appEvent(entry) {
@@ -576,8 +553,29 @@ async function checkEarlier(key) {
   const e = earlierOf(key);
   if (e.total != null) return renderEarlier();
   try { e.total = (await api("/api/de/ag/chat?limit=1")).total; } catch { return; }
+  recoverReplies(key);
   e.more = e.total > localTurns(thread(key));
   if (key === shown) renderEarlier();
+}
+/** Replies this page lost (the tab was closed or reloaded while they came, and they ended meanwhile: "Interrupted" here)
+    went on on the server: each one's whole text is the log's turn after the message it answered. Its tool lines that
+    never heard back go. */
+async function recoverReplies(key) {
+  const t = thread(key);
+  const lost = t.entries.map((e, i) => [e, i]).filter(([e]) => e.role === "assistant" && e.meta === "Interrupted" && !e.compact);
+  if (!lost.length || chat.busy) return;
+  const page = await api("/api/de/ag/chat?limit=80").catch(() => null);
+  if (!page) return;
+  const texts = page.turns.map((x) => x.text);
+  for (const [entry, i] of lost) {
+    const asked = t.entries[i - 1], j = asked?.role === "user" ? texts.lastIndexOf(asked.text) : -1, reply = page.turns[j + 1];
+    if (j < 0 || reply?.role !== "assistant") continue;
+    entry.parts = [...entry.parts.filter((p) => p.kind === "tool" && p.done), { kind: "text", text: reply.text }];
+    delete entry.meta;
+    dirtyEntries.add(entry);
+  }
+  persist(key);
+  scheduleFrame();
 }
 async function loadEarlier(key) {
   const e = earlierOf(key);
@@ -683,7 +681,7 @@ function mindProblem(b) {
 }
 
 function applyMind(entry, key) {
-  if (!(key === "de" || key.startsWith("de:") || key.startsWith("pg:") || isAg(key))) return;
+  if (!(key === "de" || key.startsWith("de:") || key.startsWith("pg:"))) return; // (Tandem's teacher calls remember)
   const text = entry.parts.filter((p) => p.kind === "text").map((p) => p.text).join("\n");
   const errors = [], sent = [];
   for (const m of text.matchAll(MIND_RX)) {
@@ -890,9 +888,13 @@ function mountExplainers(md, part, entry) {
 
 /** While it works, one line says what it's doing; once it writes, the line goes. Eszett's tutor only. */
 function workingLine(entry) {
+  if (entry.waitPlan) return "Your teacher is preparing today's plan…";
   const last = entry.parts[entry.parts.length - 1];
   if (last?.kind === "text" && last.text.trim()) return EX_DONE(last.text) ? "" : "Making an explainer…";
   if (last?.kind !== "tool") return "Thinking…";
+  const tt = tandemTool(last.name);
+  if (TANDEM_TOOL[tt]) return last.done ? "Thinking…" : ""; // (its own line says what it's doing)
+  if (TANDEM_LOOKUP[tt]) return TANDEM_LOOKUP[tt];
   const name = last.name, where = String(last.input?.file_path || last.input?.pattern || last.input?.path || "");
   if (name === "Skill") return "Getting ready to make an explainer…";
   if (name === "WebSearch") return "Searching the web…";
@@ -930,7 +932,7 @@ function tick(now) {
     const target = part.text.length, shown = revealed.get(part) ?? target, backlog = target - shown;
     if (backlog <= 0) {
       streaming.delete(part); revealed.delete(part);
-      if (part.text.includes("```explainer")) dirtyEntries.add(entry); // all of it is shown: its card can play now
+      dirtyEntries.add(entry); // all of it is shown: drawn once more as final (settled no more; an explainer's card can play)
       continue;
     }
     // At least ~60 chars/s, and fast enough to drain any backlog in ~400ms.
@@ -959,6 +961,44 @@ function contextNote(entry) {
   return plainContextNote(entry);
 }
 
+/* ================= streaming without raw flashes =================
+   The revealed text is cut anywhere: mid-fence, mid-bold, mid-link, a table's header without its separator yet. Before
+   it's rendered, what's incomplete is held back or closed, so the reply never shows raw markdown for a frame: a fence
+   still arriving at the very end (```ca, a block about to start) is held until its line is in; a heading or list marker
+   alone, a table until its separator row is in (and its last row until it's whole); an unclosed [link or (target)
+   shows as plain text; an open `code`, **bold** or *italic* span is closed at the end (or a dangling marker dropped).
+   Inside an unclosed ordinary code fence nothing changes: marked shows it as code to the end. Cheap: only the last
+   paragraph is looked at. A finished reply is never settled. */
+function closeSpan(text, mark) {
+  // (a marker at the very end opens nothing yet: dropped; else closed before any trailing space, where it still closes)
+  if (text.endsWith(mark)) return text.slice(0, -mark.length);
+  return text.replace(/(\s*)$/, mark + "$1");
+}
+function settleStream(text) {
+  // (a whole closing fence, ``` alone, that closes an open block stays: it's complete)
+  const closing = /(^|\n)[ \t]*```[ \t]*$/.test(text) && (text.match(/^[ \t]*```/gm) || []).length % 2 === 0;
+  if (!closing) text = text.replace(/(^|\n)[ \t]*`{1,3}[^`\n]*$/, "$1");
+  if ((text.match(/^[ \t]*```/gm) || []).length % 2) return text;
+  const cut = text.lastIndexOf("\n\n");
+  const head = text.slice(0, cut + 1), lines = text.slice(cut + 1).split("\n");
+  if (/^\s*(#{1,6}|[-*+]|\d+[.)])\s*$/.test(lines[lines.length - 1])) lines.pop();
+  let t = lines.length;
+  while (t > 0 && /^\s*\|/.test(lines[t - 1])) t--;
+  if (t < lines.length) {
+    const rows = lines.slice(t);
+    if (rows.length < 2 || !/^\s*\|?\s*:?-{2,}/.test(rows[1])) lines.length = t;
+    else if (rows.length > 2 && !/\|\s*$/.test(rows[rows.length - 1])) lines.pop();
+  }
+  let para = lines.join("\n");
+  para = para.replace(/\[([^\]\n]*)\]\([^)\n]*$/, "$1").replace(/\[([^\]\n]*)$/, "$1");
+  if ((para.replace(/``+/g, "").match(/`/g) || []).length % 2) para = closeSpan(para, "`");
+  const bare = para.replace(/`[^`\n]*`/g, "");
+  if ((bare.match(/\*\*/g) || []).length % 2) para = closeSpan(para, "**");
+  const singles = bare.replace(/\*\*/g, "").replace(/^\s*\*\s/gm, "").match(/\*/g) || [];
+  if (singles.length % 2) para = closeSpan(para, "*");
+  return head + para;
+}
+
 /** Card, action and mind blocks aren't chat text: a ```card block shows as one line with the card's title, the others
  *  not at all. Nothing of a block shows while it streams in. */
 function hidePlaygroundBlocks(text, entry) {
@@ -974,7 +1014,7 @@ function hidePlaygroundBlocks(text, entry) {
       const placed = entry?.cardPlaced;
       return `\n> **${placed && !cards++ ? "Card on your canvas" : placed === undefined ? "Card" : "Card not placed"}:** ${t.replace(/[*_`]/g, "")}\n`;
     })
-    .replace(/```card[ \t]*\n[\s\S]*$/, "> *Making a card…*");
+    .replace(/```card[ \t]*\n[\s\S]*$/, "> *Preparing a card…*");
 }
 const tokens = (n) => (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n));
 function renderEntry(entry) {
@@ -1006,7 +1046,7 @@ function renderEntry(entry) {
     bubble.className = "bubble";
     bubble.textContent = entry.text;
     div.appendChild(bubble);
-    if (entry.earlier) return div; // (from the server's log: what went with it isn't kept)
+    if (entry.earlier || entry.held) return div; // (from the server's log, or not sent yet: no context note)
     const note = document.createElement("button");
     note.className = "ctx-note" + (entry.contextBlock ? " clickable" : "");
     note.innerHTML = ICONS.eye + esc(contextNote(entry));
@@ -1024,20 +1064,22 @@ function renderEntry(entry) {
     div.appendChild(note);
     return div;
   }
-  let agAt = 0; // (Teacher mode: the reply's blocks are numbered across its text parts, as applyTeacher numbers them)
+  // (a reply still arriving, here or after a reload: what's cut mid-token is settled before it's rendered)
+  const live = !!entry.pending || !!entry.resumed || entry === thread(shown).current;
   for (const part of entry.parts) {
     if (part.kind === "text") {
       const md = document.createElement("div");
       md.className = "md";
       const ready = !entry.pending && !streaming.has(part);
       let src = shownText(part);
-      if (isAg(shown)) src = src.replace(AG_RX, () => `\n<div data-ag-line="${agAt++}"></div>\n`).replace(AG_OPEN_RX, "");
+      if (live || streaming.has(part)) src = settleStream(src);
+      if (isAg(shown)) src = src.replace(AG_STRAY_RX, "").replace(AG_STRAY_OPEN_RX, "");
       md.innerHTML = renderMarkdown(hidePlaygroundBlocks(isTutor(shown) ? explainerSlots(src, ready) : src, entry), { codeActions: "chat" });
       mountExplainers(md, part, entry);
-      if (isAg(shown)) mountAgLines(md, entry);
       div.appendChild(md);
     } else if (part.kind === "tool") {
-      continue; // the working line says what it's doing
+      if (isAg(shown) && TANDEM_TOOL[tandemTool(part.name)]) div.appendChild(toolLine(part)); // (Tandem's actions: a line each)
+      continue; // (the rest: the working line says what it's doing)
     } else if (part.kind === "note") {
       div.insertAdjacentHTML("beforeend", `<a class="pg-note" href="${esc(part.href)}">${ICONS[part.icon] || ICONS.flask}<span>${esc(part.text)}</span>${part.open ? `<span class="pg-open">Open${ICONS.arrowRight}</span>` : ""}</a>`);
     } else if (part.kind === "error") {
@@ -1218,6 +1260,10 @@ function setupMenu() {
   const tick = (on) => (on ? `<span class="tick">${ICONS.check}</span>` : "");
   const paint = () => {
     const off = store.get("ctxOff", false), model = $("#model").value;
+    // (Tandem: the model only. It always sees the page, and its conversation is summarised by itself when it's long.)
+    const models = `<div class="menu-label">Model</div>
+      ${MODELS.map(([v, name, note]) => `<button class="menu-item" role="menuitemradio" data-model="${v}"><span>${name}${note ? `<small>${note}</small>` : ""}</span>${tick(model === v)}</button>`).join("")}${lastTurnLine()}`;
+    if (isAg(shown)) { menu.innerHTML = models; return; }
     menu.innerHTML = `<div class="menu-label">Context</div>
       <button class="menu-item" role="menuitemradio" data-ctx="on">Share what's on screen${tick(!off)}</button>
       <button class="menu-item" role="menuitemradio" data-ctx="off"><span>Don't share<small>Stops the page context only: the tutor can still read your course, progress and memories</small></span>${tick(off)}</button>
@@ -1249,7 +1295,7 @@ export function updateContextChip() {
   const ctx = pageContext.get();
   // The one place that decides the conversation on screen: Teacher mode's whatever the page, else the page's own.
   showThread(isTeacherMode() ? agThread() : ctx?.thread || homeThread());
-  const off = store.get("ctxOff", false);
+  const off = sharingOff();
   const chipEl = $("#ctx-chip");
   chipEl.classList.toggle("off", off);
   chipEl.querySelector(".txt").textContent = off ? "Not sharing this page" : ctx?.label || "This page";
@@ -1297,7 +1343,12 @@ export async function initAssistant() {
     autosize();
     send(text);
   });
-  $("#send").addEventListener("click", async (e) => { if (chat.busy) { e.preventDefault(); if (await mayStop()) api("/api/assistant/stop", {}); } });
+  $("#send").addEventListener("click", async (e) => {
+    if (!chat.busy) return;
+    e.preventDefault();
+    if (planHold) return planHold.cancel(); // (a message held for the day's plan: not sent, back in the box)
+    if (await mayStop()) api("/api/assistant/stop", {});
+  });
   $("#new-chat").onclick = async () => {
     return newConversation();
   };

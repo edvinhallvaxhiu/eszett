@@ -460,12 +460,13 @@ it remembers from earlier sessions.
 ## 9c. Tandem
 
 The sidebar's **Tandem** (`#/de/tandem`): one endless conversation (thread `ag:<profile>`) with a teacher who drives
-the course. The chat is the page, and whatever the teacher opens (the router's page area) floats in a panel beside it
-(`static/js/teacher-mode.js`); the teacher opens the course's own pages there with fenced blocks (`show`, `card`,
-`done`, `plan`, `mind`), applied when a reply ends (`static/js/assistant.js`), and hears "[App]" reports of what the
-learner finished. A section is marked done only while the course's measure says it is ready. Its private plan
-(reminders, a scratchpad, the day's tasks from a daily planner) is kept in `agentic/` and read by no other Claude
-process. The design and its decisions: [AGENTIC.md](AGENTIC.md).
+the course. The chat is the page, and whatever the teacher opens (the router's page area) shows in a panel beside it
+(`static/js/teacher-mode.js`). The teacher acts through tools (open a page, give or repeat a card, mark a section done,
+its plan, the Learner Mind, its card history: an MCP server, `language/app/tandem_tools.py`, that calls back into the
+app), applied at once on the server, and hears "[App]" reports of what the learner finished. A section is marked done
+only while the course's measure says it is ready. Its private plan (reminders, a scratchpad, the day's tasks from a
+daily planner) is kept in `agentic/` and read by no other Claude process. The design and its decisions:
+[AGENTIC.md](AGENTIC.md).
 
 ## 10. Architecture
 

@@ -1,23 +1,64 @@
 // Deutsch · Tandem (#/de/tandem): Teacher mode's own route (language/docs/AGENTIC.md §4.2). Opening it turns the mode on
-// (static/js/teacher-mode.js). On #/de/tandem nothing is open: the chat is the page, and #view stays empty (the chat's
-// empty state carries the first-use intro and Start). #/de/tandem/plan opens the overview in the panel beside the chat:
-// quiet and read-only, from GET ag/state: the teacher's plan for today, where the course stands (the current unit's
-// sections as open, ready or done), what's waiting on the timeline.
-import { esc, ICONS, pageContext } from "/js/core.js";
+// (static/js/teacher-mode.js) and tells the server (ag/enter: it sets `used` and starts the day's plan). On #/de/tandem
+// nothing is open: the chat is the page, #view stays empty, and the day's cards are a rail on the chat's right edge (the
+// Playground canvas's rail, with a day filter). #/de/tandem/plan opens the overview in the panel beside the chat: quiet
+// and read-only, from GET ag/state: the teacher's plan for today, where the course stands (the current unit's sections
+// as open, ready or done), what's waiting on the timeline.
+import { $, esc, ICONS, pageContext, go } from "/js/core.js";
 import { de, studyKind, onServer, profileId, fmtDate } from "./common.js";
-import { enterTeacherMode, takeEntered, isTeacherMode, setFirstUse } from "/js/teacher-mode.js";
+import { enterTeacherMode, takeEntered, isTeacherMode, setCardNav, showScreen, showPane } from "/js/teacher-mode.js";
+import { railHtml, wireRail, daysMenu, dayLabel } from "./playground.js";
 
 const SECTION = { words: "Words", grammar: "Grammar", read: "Reading", speak: "Speaking", write: "Writing", check: "The Check" };
 const day = (iso) => (iso ? fmtDate(iso + "T12:00").replace(/ \d{4}$/, "") : "");
+
+/* ---------- the chat page's rail: the day's cards ----------
+   Today's by default; the day picked in its filter holds until Tandem is left (the next visit starts on today). */
+const rail = { day: null, cd: null, cards: [], wired: false };
+async function loadRail() {
+  try {
+    rail.cd = await de("ag/cards");
+    const d = rail.cd.days.find((x) => x.day === (rail.day || rail.cd.today));
+    rail.cards = d ? (await de(`pg/session/${d.sid}`)).cards || [] : [];
+  } catch { rail.cards = []; }
+  paintRail();
+}
+const railDay = () => rail.day || rail.cd?.today;
+function paintRail() {
+  const box = $("#tm-rail-box"), nav = $("#tm-rail"), btn = $("#tm-days");
+  if (!box || !rail.cd) return;
+  nav.innerHTML = railHtml(rail.cards, null);
+  nav.hidden = !rail.cards.length;
+  box.hidden = !rail.cards.length && !rail.cd.days.length; // (no cards at all: no rail; only other days': just the filter)
+  btn.title = `Cards of: ${dayLabel(railDay(), rail.cd.today)}`;
+  btn.classList.toggle("on", railDay() !== rail.cd.today);
+  if (rail.wired) return;
+  rail.wired = true;
+  wireRail(nav, $("#tm-tip"), $("#assistant"), { cards: () => rail.cards, side: "left", keys: true,
+    onPick: (n) => { go(`#/de/tandem/cards/${railDay()}/${n}`); showPane(true); } });
+  btn.onclick = async () => {
+    rail.cd = await de("ag/cards").catch(() => rail.cd);
+    daysMenu(btn, rail.cd, railDay(), (d) => { rail.day = d; loadRail(); });
+  };
+}
+/** From the chat (nothing open): Alt+↑ opens the day's last card, Alt+↓ its first. */
+// (in a narrow window the card takes the whole area at once: the keys were asked to show it)
+const railNav = { step: (d) => {
+  if (!rail.cards.length) return;
+  go(`#/de/tandem/cards/${railDay()}/${(d < 0 ? rail.cards[rail.cards.length - 1] : rail.cards[0]).n}`);
+  showPane(true);
+} };
 
 export async function render(view, sub) {
   studyKind("browse"); // (the chat alone, or an overview: looking, not learning; time talking with the teacher counts)
   enterTeacherMode();
   const entered = takeEntered();
-  let s = await de("ag/state");
-  if (s.used && entered) s = await de("ag/enter", {}); // (each entry says so; it resets nothing)
-  setFirstUse(!s.used);
+  if (entered) rail.day = null; // (a new visit: today's cards)
+  // (each entry says so: it sets `used` and starts the day's plan at once, so it's usually ready by the first message)
+  let s = await de(entered ? "ag/enter" : "ag/state", entered ? {} : undefined);
   let dead = false;
+  // (what the teacher opened while no Tandem window was showing it, a reply that went on after the tab was closed)
+  if (sub !== "plan") setTimeout(() => showScreen(s.screen), 0);
 
   const paint = () => {
     if (sub !== "plan") { view.innerHTML = `<div class="tm-blank"></div>`; return; }
@@ -27,27 +68,35 @@ export async function render(view, sub) {
   };
   const refresh = async () => {
     if (dead || !isTeacherMode()) return;
-    try { const next = await de("ag/state"); if (!dead) { s = next; setFirstUse(!s.used); paint(); } } catch {}
+    try { const next = await de("ag/state"); if (!dead) { s = next; paint(); } } catch {}
   };
-  // The day's plan landed (the background planner), or the teacher's own blocks changed the plan or a section.
-  const off = onServer((type, data) => { if (type === "de.agentic" && data.profile === profileId()) refresh(); });
+  // The day's plan landed (the background planner), or the teacher's own blocks changed the plan or a section; a card
+  // of the teacher's changed (the rail).
+  const off = onServer((type, data) => {
+    if (dead || data.profile !== profileId()) return;
+    if (type === "de.agentic") refresh();
+    if (type === "de.pg" && String(data.session || "").startsWith("ag-")) loadRail();
+  });
   const onPlan = () => refresh();
   window.addEventListener("teacher-plan", onPlan);
+  setCardNav(railNav);
 
   paint();
+  loadRail();
   pageContext.set(() => (sub === "plan" ? {
     label: "Plan",
     context: { page: "Eszett Tandem: the overview in the panel beside the chat (the plan for today, where the course stands, what's waiting), opened by the learner" },
     suggestions: ["What are we doing today?", "Can we practise speaking?"],
   } : {
     label: "Nothing open",
-    context: { page: s.used ? "Eszett Tandem: the chat alone, nothing is open beside it" : "Eszett Tandem, before its first start: the chat explains it, with a Start button" },
-    suggestions: ["What are we doing today?", "I already know some German.", "Can we practise speaking?"],
+    context: { page: "Eszett Tandem: the chat alone, nothing is open beside it" },
+    suggestions: ["Hi!", "What are we doing today?", "I already know some German."],
   }));
   return {
     unmount() {
       dead = true;
       off();
+      setCardNav(null);
       window.removeEventListener("teacher-plan", onPlan);
     },
   };

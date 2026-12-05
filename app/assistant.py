@@ -64,6 +64,7 @@ class Assistant:
         self.busy = False
         self.stderr_tail = []
         self.streamed_messages = set()
+        self.tool_names = {}  # tool_use id -> name, until its result (Tandem's tools' results go into the events)
         self.prompt = None  # the system prompt the running process was started with
         self.seen_init = False  # whether the running process has started its session
         self.claude = shutil.which("claude")
@@ -456,6 +457,7 @@ class Assistant:
             for block in message.get("content", []):
                 btype = block.get("type")
                 if btype == "tool_use":
+                    self.tool_names[block.get("id")] = block.get("name")
                     self._publish("assistant.tool", {"id": block.get("id"), "name": block.get("name"), "input": block.get("input")})
                 if btype == "text" and self.reply is not None:
                     self.reply.append(block.get("text", ""))
@@ -466,7 +468,13 @@ class Assistant:
         elif kind == "user":
             for block in msg.get("message", {}).get("content", []) or []:
                 if isinstance(block, dict) and block.get("type") == "tool_result":
-                    self._publish("assistant.tool_result", {"id": block.get("tool_use_id"), "isError": bool(block.get("is_error"))})
+                    ev = {"id": block.get("tool_use_id"), "isError": bool(block.get("is_error"))}
+                    # (Tandem's own tools: their one-line result is what the chat shows in their place; other tools'
+                    # results, a file read, stay out of the events)
+                    if str(self.tool_names.pop(block.get("tool_use_id"), "")).startswith("mcp__tandem__"):
+                        c = block.get("content")
+                        ev["text"] = (c if isinstance(c, str) else " ".join(x.get("text", "") for x in c or [] if isinstance(x, dict)))[:600]
+                    self._publish("assistant.tool_result", ev)
         elif kind == "result":
             self.busy = False
             self.streamed_messages.clear()

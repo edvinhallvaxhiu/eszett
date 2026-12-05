@@ -9,11 +9,13 @@ Mac app passes it); it is the only app.
 
 import argparse
 import errno
+import hmac
 import json
 import mimetypes
 import os
 import queue
 import re
+import secrets
 import signal
 import sys
 import threading
@@ -93,6 +95,9 @@ class App:
         self.assistant = Assistant(self.hub, NoMainThread(), os.path.join(workspace, ".assistant-threads-language.json"),
                                    profiles={"de": self.deutsch, "pg": self.deutsch, "ag": self.deutsch})
         self.deutsch.chat_sessions = self.assistant.sessions  # (what each learner's mind reads its chats from)
+        # Tandem's tools (language/app/tandem_tools.py) call back into this server with this secret: random per start,
+        # never sent to a page or in an event; only the teacher's MCP server has it (its config file, agentic.mcp_config).
+        self.tandem_secret = secrets.token_urlsafe(32)
 
     def delete_profile(self, pid):
         """Remove a learner: their folder goes to the trash, and their German teacher's and Teacher mode's threads go."""
@@ -237,6 +242,15 @@ def make_handler(app):
                     out = profiles.api(pid).playground.delete(sub.split("/")[2])
                     app.assistant.drop_thread(out["thread"])
                     return self.send_json(out)
+                if sub == "ag/tool" and method == "POST":  # Tandem's tools: its MCP server, never a page (its secret)
+                    if not hmac.compare_digest(str(self.headers.get("X-Tandem-Secret") or ""), app.tandem_secret):
+                        return self.send_json({"error": "Forbidden"}, 403)
+                    if not body.get("profile"):
+                        raise ValueError("A tool call names its profile.")
+                    agentic = profiles.api(str(body["profile"])).agentic
+                    if body.get("list"):
+                        return self.send_json({"tools": __import__("agentic").TOOLS})
+                    return self.send_json(agentic.tool(body.get("name"), body.get("input") or {}))
                 # Everything else is one learner's: the profile the page names (each window keeps its own).
                 api = profiles.api(self.headers.get("X-Profile") or None)
                 if method == "GET":
@@ -387,6 +401,8 @@ def main():
         sys.exit(f"No free port between {args.port} and {args.port + 19}. Pass --port to choose another.")
     server.daemon_threads = True
     url = f"http://127.0.0.1:{port}"
+    import agentic  # (language/app: Tandem's tools call back here, on the port actually bound)
+    agentic.configure_tools(url, app.tandem_secret)
     print(f"Eszett running at {url}  (workspace: {workspace})")
     if not app.assistant.claude:
         print("Warning: `claude` CLI not found on PATH — the assistant panel will be unavailable.")

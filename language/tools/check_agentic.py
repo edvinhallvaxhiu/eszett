@@ -170,6 +170,9 @@ def run(tmp, fake):
     hooks(tmp, A, fake)
     settings_and_events(tmp, A)
     planner(tmp, A, day, fake, real_spawn)
+    cards_rule(tmp, A, day, fake, real_spawn)
+    teacher_plan(tmp, A, day, fake)
+    tools(tmp, A, day, fake)
 
 
 # ----------------------------------------------------------------------------- the store
@@ -353,9 +356,9 @@ def plan_ops(tmp, A, day):
     de = api(prog)
     ag = de.agentic
     de.post("ag/enter", {})
-    status, out = de.post("ag/plan", {"ops": [{"op": "remind", "text": "a", "in_days": 2}, {"op": "remind", "text": "b", "in_days": 2},
-                                              {"op": "remind", "text": "c", "when": {"activity": "write"}}, {"op": "fly"}, "nope"]})
-    check(status == 200 and len(out["applied"]) == 3 and len(out["refused"]) == 2, "POST ag/plan: a bad op is refused, the rest apply")
+    status, out = 200, ag.apply_plan([{"op": "remind", "text": "a", "in_days": 2}, {"op": "remind", "text": "b", "in_days": 2},
+                                       {"op": "remind", "text": "c", "when": {"activity": "write"}}, {"op": "fly"}, "nope"])
+    check(status == 200 and len(out["applied"]) == 3 and len(out["refused"]) == 2, "apply_plan: a bad op is refused, the rest apply")
     check("remind, reminder, reschedule, task, scratch" in out["refused"][0]["why"] and "object" in out["refused"][1]["why"], "…with why")
     a, b, c = (x["id"] for x in out["applied"])
     r = ag.apply_plan([{"op": "reminder", "id": a, "status": "done"}, {"op": "reminder", "id": a, "status": "done"},
@@ -411,7 +414,7 @@ def gate(tmp, A, day):
     check(all(set(v) == {"state", "at"} and v["state"] == "open" for v in p["teacher"]["skills"].values()), "…each section {state, at}, open at first")
     clear0, mastered0 = p["status"]["clear"], p["status"]["mastered"]
 
-    status, out = de.post("ag/done", {"unit": UID, "sections": ["read"]})
+    status, out = 200, de.agentic.confirm(UID, ["read"])
     check(status == 200 and not out["marked"] and out["refused"][0]["section"] == "read", "done on a section that isn't ready: refused")
     check("0% against a bar of 100%" in out["refused"][0]["why"] and "Read the text" in out["refused"][0]["why"], f"…saying its score, its bar and what to do ({out['refused'][0]['why']})")
     out = ag.confirm(UID, ["dance"])
@@ -460,7 +463,7 @@ def container(tmp, A, day):
     de.post("ag/enter", {})
     check(de.get("ag/state", {})[1]["container"] is None, "no container until the teacher writes a card")
     lesson = {"type": "lesson", "title": "Akkusativ", "level": "A1", "body": "den, einen, keinen"}
-    status, out = de.post("ag/card", {"spec": dict(lesson)})
+    status, out = 200, ag.add_card(dict(lesson))
     sid = "ag-" + day.d.strftime("%Y%m%d")
     check(status == 200 and out["sid"] == sid and out["card"]["n"] == 1, f"ag/card: into today's container ({out.get('sid')})")
     check(ag.data()["container"] == sid and de.get("ag/state", {})[1]["container"] == sid, "plan.json names the current container")
@@ -759,9 +762,10 @@ def prompt_and_threads(tmp, A, day):
     p2 = coach.system_prompt()
     check(p1 == p2, "the system prompt stays the same all day, whatever changes (the process isn't restarted)")
     check(day.d.isoformat() in p1 and "changes all the time" not in p1, "…it has today's date, not the plan")
-    for must in ("```show", "```card", "```done", "```plan", "```mind", "[App]", "since_last_time", "recent_chat", "Stay inside what they've been taught",
-                 "How the course measures them", "exam_mode", "testout", "Card catalog", "in_days", "section_ready"):
+    for must in ("open_page", "give_card", "mark_done", "add_reminder", "add_task", "remember", "search_cards", "[App]", "since_last_time",
+                 "recent_chat", "Stay inside what they've been taught", "How the course measures them", "exam_mode", "testout", "Card catalog"):
         check(must in p1, f"AG_PROMPT teaches {must}")
+    check("```" not in p1 and "fenced block" not in p1, "the teacher's prompt has no block syntax left (its tools instead)")
     check("STEERING THE SESSION" not in p1 and "- wrap:" not in p1, "the catalog has no plan, choice or wrap cards")
     day.go(1)
     p3 = coach.system_prompt()
@@ -1081,7 +1085,7 @@ def planner(tmp, A, day, fake, real_spawn):
             tries.append(len(fake.planner_calls()) > before)
             check(tries[-1] == runs, f"back-off: {'a retry' if runs else 'no retry'} {round((time.time() - f['at']) / 60)} min after failure {f['n']}")
         check(ag.data()["plan_fail"]["n"] == 4 and len(fake.planner_calls()) == n + 4, "four tries in a day at most")
-        check(not [e for e, _ in hub.events if e == "de.agentic"], "no event without a plan")
+        check(all(d.get("failed") and d["planned"] is None for e, d in hub.events if e == "de.agentic"), "without a plan, only failed events")
         day.go(1)
         fake.error = None
         fake.answer = plan("After a bad day")
@@ -1102,6 +1106,379 @@ def planner(tmp, A, day, fake, real_spawn):
     check(fake.planner_calls()[-1]["model"] is None, "…\"\" passes model=None (the CLI's default)")
     check(de.background_model() is None and api(tmp / "p7").background_model() == "sonnet", "DeutschAPI.background_model: the setting, sonnet by default")
     day.d = d0
+
+
+# ----------------------------------------------------------------------------- exercises are cards; the cards' history
+
+def cards_rule(tmp, A, day, fake, real_spawn):
+    import fnmatch
+    import threading
+    import playground as P
+    # The prompts: every exercise is a page or a card, never questions in the chat.
+    chat_work = re.compile(r"(questions|sentences|quiz|probe|warm-up|exercise)s?[^.\n]{0,40}\bin the chat\b", re.I)
+    allowed = re.compile(r"never (ask )?(exercise )?questions in the chat", re.I)
+    for name, text in (("AG_PROMPT", A.AG_PROMPT), ("PLAN_SYSTEM", A.PLAN_SYSTEM)):
+        bad = [m.group(0) for m in chat_work.finditer(text) if not allowed.search(text[max(0, m.start() - 20):m.end()])]
+        check(not bad, f"{name} never sets work in the chat ({bad})")
+    check("Every exercise is a page of the course or a card: never ask exercise questions in the chat." in A.AG_PROMPT
+          and "the chat records nothing" in A.AG_PROMPT, "AG_PROMPT states the rule, with its reason")
+    check("A quick check is \"a short card\"" in A.PLAN_SYSTEM and "never questions in the chat" in A.PLAN_SYSTEM,
+          "PLAN_SYSTEM: tasks never ask for work in the chat; a quick check is a short card")
+    check("Tandem has no start button" in A.AG_PROMPT and "propose where to start" in A.AG_PROMPT, "AG_PROMPT: the first message, with no start button")
+
+    # Waiting for the day's plan: plan_wait while a planner is on it, and an event when a run ends either way.
+    hub = Hub()
+    de = api(tmp / "w1", hub=hub)
+    A.Agentic._spawn = real_spawn
+    try:
+        fake.gate = threading.Event()
+        fake.answer = plan("Waited for")
+        st = de.post("ag/enter", {})[1]
+        check(st["plan_wait"] is True and st["planning"] is True, "ag/enter starts the planner at once: plan_wait while it's on it")
+        check(de.get("ag/state", {"peek": "1"})[1]["plan_wait"] is True, "…peek says so too")
+        fake.gate.set()
+        de.agentic._plan_thread.join(10)
+        st = de.get("ag/state", {"peek": "1"})[1]
+        check(st["plan_wait"] is False and st["tasks"], "…and not once the plan is there")
+    finally:
+        fake.gate = None
+        A.Agentic._spawn = lambda self, fn, *args: fn(*args)
+    d0 = day.d
+    hub2 = Hub()
+    de2 = api(tmp / "w2", hub=hub2)
+    fake.error = RuntimeError("overloaded")
+    try:
+        st = de2.post("ag/enter", {})[1]
+        check(st["plan_wait"] is False, "a failed run: nothing to wait for")
+        ev = [d for e, d in hub2.events if e == "de.agentic"]
+        check(ev == [{"profile": "t", "planned": None, "failed": True}], f"…and de.agentic says it failed ({ev})")
+        check(de2.get("ag/state", {})[1]["plan_wait"] is False, "backing off: nothing to wait for")
+    finally:
+        fake.error = None
+    check(api(tmp / "w3").get("ag/state", {})[1]["plan_wait"] is False, "never used: nothing to wait for")
+    day.d = d0
+
+    # The index of the teacher's cards.
+    de = api(tmp / "i1")
+    de.post("settings", {"auto_cards": False})
+    ag, pg = de.agentic, de.playground
+    de.post("ag/enter", {})
+    sid = "ag-" + day.d.strftime("%Y%m%d")
+    ex = {"type": "exercises", "title": "den, einen", "level": "A1", "intro": "Fill the gaps.", "items": [
+        {"type": "gap", "prompt": "Ich trinke ___ Kaffee.", "answers": ["einen"]},
+        {"type": "gap", "prompt": "Siehst du ___ Tisch?", "answers": ["den"]},
+        {"type": "gap", "prompt": "Wir haben ___ Garten.", "answers": ["keinen"]}]}
+    ag.add_card(dict(ex))
+    idx = ag.index_path.read_text()
+    check(f"{sid}#1 · {day.d.isoformat()} · exercises · den, einen · A1 · open" in idx, "cards.md: a line for a card when it's added")
+    ag.add_card({**ex, "title": "den, einen, keinen", "replace": True})
+    check(f"{sid}#1 · {day.d.isoformat()} · exercises · den, einen, keinen" in ag.index_path.read_text(), "…written again when it's replaced")
+    pg.submit(sid, 1, {"score": 0.5, "summary": "1 of 2 right", "errors": [{"wrong": "ein", "right": "einen", "topic": "Akkusativ"}]})
+    idx = ag.index_path.read_text()
+    check(f"{sid}#1" in idx and "done 50% · 1 of 2 right · missed: Akkusativ" in idx, "…and when it's submitted: score, result, missed topics")
+    day.go(1)
+    sid2 = "ag-" + day.d.strftime("%Y%m%d")
+    ag.add_card({"type": "lesson", "title": "Dativ", "level": "A1", "body": "dem, einem"})
+    lines = [ln for ln in ag.index_path.read_text().splitlines() if ln.startswith("ag-")]
+    check([ln.split(" · ")[0] for ln in lines] == [f"{sid2}#1", f"{sid}#1"], f"newest first, refs stable across days ({[ln[:14] for ln in lines]})")
+    check(all(len(ln) < 400 for ln in lines), "short lines (grep-able)")
+    days = de.get("ag/cards", {})[1]
+    check(days["today"] == day.d.isoformat() and [d["sid"] for d in days["days"]] == [sid2, sid] and days["days"][1]["done"] == 1
+          and days["days"][0]["open"] == 1, "GET ag/cards: the days with cards, newest first, with counts")
+    deny = A.deny_rules(de.prog)
+    check(any(fnmatch.fnmatch(str(ag.index_path), r[len("Read(/"):-1]) for r in deny) and set(deny) == set(de.tutor.deny_rules()),
+          "the other tutors' deny rule covers agentic/cards.md")
+    check("agentic/cards.md" in ag.coach()._render() and "search_cards finds any card" in A.AG_PROMPT, "the teacher is told how to find its cards")
+
+    # Again: an old card copied onto today's container as a new card.
+    pg.submit(sid2, 1, {"summary": "read"})
+    status, out = de.post("ag/again", {"ref": f"{sid}#1"})
+    s2 = pg.session(sid2)
+    check(status == 200 and out["sid"] == sid2 and out["card"]["n"] == 2 and out["again"] == f"{sid}#1", "again: a new card on today's container, on top")
+    check(s2["cards"][1]["spec"]["title"] == "den, einen, keinen" and s2["cards"][1]["state"] == "open" and s2["cards"][1]["again"] == f"{sid}#1",
+          "…a copy of the card's spec, open, saying what it copies")
+    check(pg.session(sid)["cards"][0]["state"] == "done", "…the old card is left as it was")
+    check(f"{sid2}#2" in ag.index_path.read_text() and f"again of {sid}#1" in ag.index_path.read_text(), "…and in the index")
+    check(bool(raises(lambda: ag.again(f"{sid}#1"), P.CardError, "still open")), "again: one open card at a time")
+    ev0 = len(de.state()["evidence"])
+    pg.submit(sid2, 2, {"score": 1, "summary": "2 of 2"})
+    check(len(de.state()["evidence"]) == ev0, "(a card done again is no new evidence of their level)")
+    check(bool(raises(lambda: ag.again("ag-19990101#1"), P.CardError, "no cards on that day")), "again refuses a day without cards")
+    check(bool(raises(lambda: ag.again(f"{sid}#9"), P.CardError, "no card")), "…a number that day hasn't")
+    check(bool(raises(lambda: ag.again("pg-1#1"), P.CardError, "ag-YYYYMMDD#n")), "…and anything that isn't a ref")
+    meta_sid = "ag-20200101"
+    pg._save({"id": meta_sid, "title": "x", "focus": "", "minutes": 0, "created": time.time(), "status": "open", "container": True,
+              "cards": [{"n": 1, "spec": {"type": "plan", "title": "x", "level": "A1", "body": "x"}, "state": "done"}], "memo": None})
+    check(bool(raises(lambda: ag.again(f"{meta_sid}#1"), P.CardError, "can't be done again")), "…and a meta card")
+    check(bool(raises(lambda: de.post("ag/again", {"ref": "nope"}), ValueError, "ag-YYYYMMDD#n")), "ag/again refuses with why (a 400)")
+    # A picture card done again: its photo copied while the file is there; when it's gone, found again.
+    pic = {"type": "picture", "title": "Am Bahnhof", "level": "A1", "intro": "Describe it.", "tasks": ["What do you see?"],
+           "image": {"query": "train station", "want": "a station", "file": f"{meta_sid}/1-0.jpg", "description": "a station"}}
+    img = pg.dir / "img" / meta_sid
+    img.mkdir(parents=True, exist_ok=True)
+    (img / "1-0.jpg").write_bytes(b"jpg")
+    s = pg.session(meta_sid)
+    s["cards"].append({"n": 2, "spec": pic, "state": "done"})
+    pg._save(s)
+    try:
+        P.check_card(json.loads(json.dumps(pic)))
+        ok_pic = True
+    except P.CardError:
+        ok_pic = False
+    if ok_pic:
+        out = ag.again(f"{meta_sid}#2")
+        n = out["card"]["n"]
+        f = out["card"]["spec"]["image"].get("file")
+        check(out["card"]["state"] == "open" and f == f"{sid2}/{n}-0.jpg" and (pg.dir / "img" / f).read_bytes() == b"jpg",
+              "again: a picture card's photo is copied, the card open at once")
+        w = {"query": "x", "want": "y", "file": "gone/1-0.jpg", "credit": "c"}
+        check(pg._copy_pictures({"type": "picture", "image": w}, sid2, 9) is False and "file" not in w and "credit" not in w,
+              "…a missing photo: the found fields go, so it's searched again")
+    else:
+        check(False, "the picture card for the again check is valid")
+    day.d = d0
+
+
+# ----------------------------------------------------------------------------- the teacher owns the day's plan
+
+def teacher_plan(tmp, A, day, fake):
+    d0 = day.d
+    iso = d0.isoformat()
+    de = api(tmp / "own1")
+    ag = de.agentic
+    fake.answer = plan("Planner one", "Planner two")
+    de.post("ag/enter", {})
+    open_ = lambda: [t for t in ag.data()["tasks"] if t["status"] == "open"]
+    p1, p2 = [t["id"] for t in open_()]
+    # Adding a task, any time.
+    r = ag.apply_plan([{"op": "task", "text": "A short card on sein", "why": "they hesitated on bist",
+                        "target": {"unit": UID, "section": "grammar"}}])
+    t = next(t for t in ag.data()["tasks"] if t["id"] == r["applied"][0]["id"])
+    check(r["applied"][0]["said"] == "Task added" and t["by"] == "teacher" and t["status"] == "open" and t["day"] == iso
+          and t["target"] == {"unit": UID, "section": "grammar"}, "task without id: added, the teacher's, today's")
+    check([x["id"] for x in open_()][-1] == t["id"], "…after the open ones")
+    check("(added by you)" in json.dumps(ag.sections()["tasks"]), "…and the teacher sees it as its own")
+    # From the backlog: a waiting reminder brought forward; its text when none is given.
+    rid = remind(de, text="Re-test du bist / Sie sind", in_days=6, target={"unit": UID})["applied"][0]["id"]
+    r = ag.apply_plan([{"op": "task", "from": rid}])
+    tf = next(x for x in ag.data()["tasks"] if x["id"] == r["applied"][0]["id"])
+    check(r["applied"][0]["said"] == "Task added from a reminder" and tf["text"] == "Re-test du bist / Sie sind" and tf["from"] == rid
+          and tf["target"] == {"unit": UID}, "task with from: the reminder's text and target")
+    r = ag.apply_plan([{"op": "task", "from": "t000000"}, {"op": "task"}, {"op": "task", "text": "x" * 300}])
+    check(len(r["refused"]) == 3, "adding refuses an unknown reminder, no text, a text too long")
+    # Editing a task; a task from a reminder that is done closes the reminder.
+    r = ag.apply_plan([{"op": "task", "id": p1, "text": "Planner one, shorter", "why": "less time today"}])
+    check(r["applied"][0]["said"] == "Task updated" and next(x for x in ag.data()["tasks"] if x["id"] == p1)["text"] == "Planner one, shorter",
+          "task with id: its text and why changed")
+    r = ag.apply_plan([{"op": "task", "id": tf["id"], "status": "done"}])
+    rem = next(x for x in ag.data()["timeline"] if x["id"] == rid)
+    check("its reminder closed" in r["applied"][0]["said"] and rem["status"] == "done" and any("done with today's task" in n["text"] for n in rem["notes"]),
+          "a task from a reminder, done: the reminder is done too, with a note")
+    rid2 = remind(de, text="Bring back Akkusativ", in_days=3)["applied"][0]["id"]
+    r = ag.apply_plan([{"op": "task", "from": rid2}])
+    t2 = r["applied"][0]["id"]
+    ag.apply_plan([{"op": "task", "id": t2, "status": "dropped"}])
+    check(next(x for x in ag.data()["timeline"] if x["id"] == rid2)["status"] == "waiting", "…dropping the task leaves the reminder as it was")
+    r = ag.apply_plan([{"op": "task", "id": t2, "status": "open"}, {"op": "task", "id": t2, "status": "open"},
+                       {"op": "task", "id": p2, "status": "nope"}, {"op": "task", "id": p2}])
+    check([x["said"] for x in r["applied"]] == ["Task reopened"] and len(r["refused"]) == 3, "reopen a task; refused: open already, a bad status, nothing to change")
+    # The cap on open tasks.
+    n_open = len(open_())
+    r = ag.apply_plan([{"op": "task", "text": f"Extra {i}"} for i in range(A.TASKS_OPEN_MAX - n_open + 1)])
+    check(len(open_()) == A.TASKS_OPEN_MAX and len(r["refused"]) == 1 and "open already" in r["refused"][0]["why"], f"at most {A.TASKS_OPEN_MAX} open tasks")
+    # Reminders: edit one waiting, move one to today, waiting ones too.
+    rid3 = remind(de, text="Ask about the trip", in_days=10)["applied"][0]["id"]
+    r = ag.apply_plan([{"op": "reminder", "id": rid3, "text": "Ask how the trip went", "until": (d0 + dt.timedelta(days=20)).isoformat()}])
+    x = next(x for x in ag.data()["timeline"] if x["id"] == rid3)
+    check(r["applied"][0]["said"] == "Reminder updated" and x["text"] == "Ask how the trip went" and x["status"] == "waiting", "reminder: a waiting one edited")
+    r = ag.apply_plan([{"op": "reschedule", "id": rid3, "in_days": 0}])
+    x = next(x for x in ag.data()["timeline"] if x["id"] == rid3)
+    check(r["applied"][0]["said"] == "Reminder moved to today" and x["due"] == iso and x["status"] == "due", "reschedule in_days 0: due now")
+    r = ag.apply_plan([{"op": "reminder", "id": rid3, "when": {"activity": "speak"}}])
+    x = next(x for x in ag.data()["timeline"] if x["id"] == rid3)
+    check(x["when"] == {"activity": "speak"} and x["due"] is None and x["status"] == "waiting", "reminder: made to wait for an event")
+    r = ag.apply_plan([{"op": "reminder", "id": rid3}, {"op": "reminder", "id": rid3, "status": "maybe"},
+                       {"op": "reminder", "id": rid3, "text": ""}, {"op": "remind", "text": "x", "in_days": 0}])
+    check(len(r["refused"]) == 4, "reminder edits refused: nothing to change, a bad status, empty text; a new one isn't due now (in_days 1+)")
+    # The backlog in the context section: soonest first, capped, the rest counted.
+    for i in range(A.BACKLOG_SHOWN + 3):
+        remind(de, text=f"Backlog {i:02d}", in_days=20 + i)
+    wl = ag.sections()["timeline"]["waiting"]
+    check(len(wl) == A.BACKLOG_SHOWN + 1 and wl[-1].startswith("+") and "plan.json" in wl[-1], f"the backlog: {A.BACKLOG_SHOWN} lines and the rest counted")
+    dues = [re.search(r"due (\d{4}-\d{2}-\d{2})", ln).group(1) for ln in wl[:-1] if "due " in ln]
+    check(dues == sorted(dues) and "Bring back Akkusativ" in wl[0], "…soonest first, with ids and days")
+    # The planner the next day leaves the teacher's tasks of that day alone.
+    day.go(1)
+    iso2 = day.d.isoformat()
+    ag._mutate(lambda d: d["tasks"].append({"id": "kfeed01", "text": "Teacher's own, today", "why": "", "status": "open", "day": iso2,
+                                             "by": "teacher", "created": time.time()}))
+    defer = open_()[0]["id"]
+    ag._mutate(lambda d: next(t for t in d["tasks"] if t["id"] == defer).update(status="deferred", by_teacher=iso2))
+    fake.answer = plan("New one", keep=[defer], drop=["kfeed01"])
+    de.get("ag/state", {})
+    ts = {t["id"]: t for t in ag.data()["tasks"]}
+    check(ts["kfeed01"]["status"] == "open" and ts["kfeed01"]["text"] == "Teacher's own, today", "the planner leaves the teacher's task of today as it is (not dropped, not rewritten)")
+    check(ts[defer]["status"] == "deferred", "…and doesn't reopen what the teacher deferred today")
+    check([t["text"] for t in open_()][0] == "Teacher's own, today", "…which comes first in the day")
+    check("owns the plan as the day goes" in A.PLAN_SYSTEM and "The plan is yours to change" in A.AG_PROMPT, "both prompts say who owns the day")
+    day.d = d0
+
+
+# ----------------------------------------------------------------------------- the teacher's tools
+
+def tools(tmp, A, day, fake):
+    import fnmatch
+    import stat
+    import subprocess
+    import threading
+    import urllib.error
+    import urllib.request
+    hub = Hub()
+    de = api(tmp / "tl1", hub=hub)
+    de.post("settings", {"auto_cards": False})
+    ag = de.agentic
+    de.post("ag/enter", {})
+    call = lambda name, **inp: ag.tool(name, inp)
+    opened = lambda: [d for e, d in hub.events if e == "de.agentic" and d.get("do") == "open"]
+    # Pages.
+    r = call("open_page", href=f"#/de/unit/{UID}/grammar")
+    check(not r["isError"] and r["text"].startswith("Opened: ") and "Grammar" in r["text"], f"open_page: opened, one line ({r['text']})")
+    ev = opened()[-1]
+    check(ev["href"] == f"#/de/unit/{UID}/grammar" and ag.data()["screen"]["href"] == ev["href"], "…published for the page (do: open) and remembered as the screen")
+    for bad, why in ((f"#/de/unit/{UID}/nope", "has no step"), ("#/de/unit/zz-99", "no unit"), ("#/de/settings", "isn't one of the pages"),
+                     (f"#/de/grammar/{UID}/nope", "no grammar rule"), ("#/de/grammar/sheets/zz", "no cheat sheet")):
+        r = call("open_page", href=bad)
+        check(r["isError"] and why in r["text"], f"open_page refuses {bad} ({r['text'][:60]})")
+    check(call("open_page", href="#/de/review")["text"] == "Opened: Review" and call("open_page", href="/de/vocab")["text"] == "Opened: Vocabulary",
+          "open_page: the fixed pages, a href without its #")
+    # Cards.
+    ex = {"type": "exercises", "title": "den, einen", "level": "A1", "intro": "Fill the gaps.", "items": [
+        {"type": "gap", "prompt": "Ich trinke ___ Kaffee.", "answers": ["einen"]}, {"type": "gap", "prompt": "Siehst du ___ Tisch?", "answers": ["den"]},
+        {"type": "gap", "prompt": "Wir haben ___ Garten.", "answers": ["keinen"]}]}
+    r = call("give_card", card=ex)
+    sid = "ag-" + day.d.strftime("%Y%m%d")
+    check(not r["isError"] and r["text"] == "Card 1 on the canvas: den, einen", f"give_card: placed ({r['text']})")
+    check(opened()[-1]["href"] == f"#/de/tandem/cards/{day.d.isoformat()}/1", "…and opened on today's canvas")
+    r = call("give_card", card=ex)
+    check(r["isError"] and "still open" in r["text"], "give_card while a card is open: refused, with why")
+    r = call("give_card", card={"type": "nope", "title": "x", "level": "A1", "intro": "x"})
+    check(r["isError"] and "unknown type" in r["text"], "give_card: check_card's message is the refusal")
+    r = call("replace_card", card={**ex, "title": "den, einen, keinen"})
+    check(not r["isError"] and r["text"].startswith("Card 1 changed") and de.playground.session(sid)["cards"][0]["rev"] == 1, "replace_card: the open one changed")
+    de.playground.submit(sid, 1, {"score": 1, "summary": "3/3"})
+    r = call("repeat_card", ref=f"{sid}#1")
+    check(not r["isError"] and r["text"].startswith("Card 2 on the canvas again") and f"{sid}#1" in r["text"], f"repeat_card ({r['text']})")
+    check(call("repeat_card", ref="nope")["isError"] and call("open_card", ref=f"{sid}#9")["isError"], "repeat_card and open_card refuse a bad or unknown ref")
+    r = call("open_card", ref=f"{sid}#1")
+    check(not r["isError"] and opened()[-1]["href"] == f"#/de/tandem/cards/{day.d.isoformat()}/1", "open_card: that day's canvas, that card")
+    r = call("search_cards", query="keinen")
+    check(f"{sid}#1" in r["text"] and f"{sid}#2" in r["text"] and r["text"].index(f"{sid}#2") < r["text"].index(f"{sid}#1"), "search_cards: matches, newest first")
+    check(call("search_cards", query="zzz")["text"] == "No card matches." and call("search_cards", type="lesson")["text"] == "No card matches.", "…by words and by type")
+    r = call("get_card", ref=f"{sid}#1")
+    check("keinen" in r["text"] and "3/3" in r["text"] and not r["isError"], "get_card: the card and how they did")
+    # The section gate.
+    r = call("mark_done", unit=UID, sections=["grammar"])
+    check(r["isError"] and "Not marked" in r["text"] and "isn't ready" in r["text"], f"mark_done on an open section: refused with score and bar ({r['text'][:70]})")
+    # The plan.
+    r = call("add_reminder", text="Re-test den/einen", in_days=3, target={"unit": UID, "section": "grammar"})
+    rid = r["text"].split("(")[-1].rstrip(")")
+    check(not r["isError"] and r["text"].startswith("Reminder set for") and rid.startswith("t"), f"add_reminder ({r['text']})")
+    check(call("add_reminder", text="x")["isError"], "add_reminder refuses one without a day or event")
+    r = call("update_reminder", id=rid, in_days=0)
+    check(r["text"].startswith("Reminder moved to today") and next(x for x in ag.data()["timeline"] if x["id"] == rid)["status"] == "due", "update_reminder: moved to today, due now")
+    r = call("update_reminder", id=rid, text="Re-test den/einen/keinen", status="done")
+    check(not r["isError"] and next(x for x in ag.data()["timeline"] if x["id"] == rid)["status"] == "done", "update_reminder: edited and closed")
+    check(call("update_reminder", id=rid)["isError"], "update_reminder with nothing to change: refused")
+    check(rid in call("list_reminders", status="all")["text"] and call("list_reminders")["text"] == "No reminders (open).", "list_reminders: the whole timeline, or the open ones")
+    r = call("add_task", text="A short card on sein")
+    tid = r["text"].split("(")[-1].rstrip(")")
+    check(r["text"].startswith("Task added") and call("update_task", id=tid, status="done")["text"].startswith("Task done"), "add_task, update_task")
+    check(call("write_notes", text="Working on articles.")["text"].startswith("Notes saved") and ag.data()["scratch"] == "Working on articles.", "write_notes: the scratchpad")
+    # Remember: the Learner Mind, as a mind block did.
+    n0 = len(de.mind.inbox()) if hasattr(de.mind, "inbox") else None
+    r = call("remember", type="works", text="Short cards with five gaps keep them going.")
+    check(not r["isError"] and r["text"].startswith("Noted"), f"remember: noted for the maintainer ({r['text'][:50]})")
+    check(call("remember", type="life", text="Has a dog.")["isError"], "remember refuses personal facts")
+    check(call("remember", type="works", text="")["isError"], "…and an empty note")
+    check(call("fly")["isError"] and call("open_page", href=1)["isError"], "an unknown tool or a bad input: an error result, never an exception")
+
+    # Wiring: the config file, the tools allowed for Tandem only, the Read rules.
+    A.configure_tools("http://127.0.0.1:1", "s" * 40)
+    try:
+        coach = ag.coach()
+        args = coach.tutor.CLI_ARGS
+        cfg = args[args.index("--mcp-config") + 1]
+        mode = stat.S_IMODE(os.stat(cfg).st_mode)
+        c = json.loads(Path(cfg).read_text())["mcpServers"]["tandem"]
+        check(mode == 0o600 and c["env"]["TANDEM_PROFILE"] == "t" and c["args"][0].endswith("tandem_tools.py"), f"the --mcp-config file: private ({oct(mode)}), the profile, the shim")
+        rules = coach.tutor.read_rules()
+        check(all(f"mcp__tandem__{n}" in rules for n in A.TOOL_NAMES), "the teacher's tools are allowed by name")
+        check(not any(r.startswith("mcp__") for r in de.tutor.read_rules() + de.playground.teacher("x").tutor.read_rules())
+              if hasattr(de.playground, "teacher") else not any(r.startswith("mcp__") for r in de.tutor.read_rules()), "…for Tandem only (not the tutor, not the Playground teacher)")
+        reads = [r[len("Read(/"):-1] for r in rules if r.startswith("Read(")]
+        check(not any(fnmatch.fnmatch(cfg, g) or fnmatch.fnmatch(os.path.realpath(cfg), g) for g in reads), "the config file is outside every Read rule")
+        check("s" * 40 not in json.dumps(hub.events) and "s" * 40 not in json.dumps(ag.state()), "the secret is in no event and no page payload")
+    finally:
+        A.configure_tools(None, None)
+
+    # The endpoint (server.py) and the shim over real stdio.
+    sys.path.insert(0, str(HERE.parent.parent / "app"))
+    import server as S
+    from http.server import ThreadingHTTPServer
+    app = S.App(str(tmp / "ws"))
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), S.make_handler(app))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{httpd.server_address[1]}"
+    pid = app.deutsch.listing()["default"]
+
+    def post(body, secret=None, profile_header=None):
+        h = {"Content-Type": "application/json"}
+        if secret is not None:
+            h["X-Tandem-Secret"] = secret
+        if profile_header:
+            h["X-Profile"] = profile_header
+        req = urllib.request.Request(url + "/api/de/ag/tool", data=json.dumps(body).encode(), headers=h, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read() or b"{}")
+    try:
+        check(post({"profile": pid, "list": True})[0] == 403 and post({"profile": pid, "list": True}, "wrong")[0] == 403
+              and post({"name": "write_notes", "input": {"text": "x"}}, profile_header=pid)[0] == 403, "the endpoint: 403 without the secret (a page has none)")
+        st, out = post({"profile": pid, "list": True}, app.tandem_secret)
+        check(st == 200 and [t["name"] for t in out["tools"]] == A.TOOL_NAMES, "…with it: the tools")
+        st, out = post({"profile": pid, "name": "write_notes", "input": {"text": "From the endpoint."}}, app.tandem_secret)
+        check(st == 200 and out == {"text": "Notes saved", "isError": False} and app.deutsch.api(pid).agentic.data()["scratch"] == "From the endpoint.",
+              "…a call applied for the profile it names")
+        check(post({"name": "write_notes", "input": {}}, app.tandem_secret)[0] == 400, "…a call without its profile: refused")
+        env = {**os.environ, "TANDEM_URL": url, "TANDEM_PROFILE": pid, "TANDEM_SECRET": app.tandem_secret}
+        shim = subprocess.Popen([sys.executable, str(HERE.parent / "app" / "tandem_tools.py")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=env)
+        def rpc(msg):
+            shim.stdin.write(json.dumps(msg) + "\n")
+            shim.stdin.flush()
+            return json.loads(shim.stdout.readline()) if "id" in msg else None
+        init = rpc({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "x"}}})
+        rpc({"jsonrpc": "2.0", "method": "notifications/initialized"})
+        lst = rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+        res = rpc({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "list_reminders", "arguments": {}}})
+        bad = rpc({"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "mark_done", "arguments": {"unit": UID, "sections": ["check"]}}})
+        unk = rpc({"jsonrpc": "2.0", "id": 5, "method": "resources/list"})
+        shim.stdin.close()
+        shim.wait(5)
+        check(init["result"]["protocolVersion"] == "2025-06-18" and init["result"]["capabilities"] == {"tools": {}}, "the shim: initialize (the client's protocol version)")
+        check(len(lst["result"]["tools"]) == len(A.TOOLS) and all("inputSchema" in t for t in lst["result"]["tools"]), "…tools/list from the app")
+        check(res["result"]["content"][0]["text"] == "No reminders (open)." and res["result"]["isError"] is False, "…tools/call: the app's line")
+        check(bad["result"]["isError"] is True and "Not marked" in bad["result"]["content"][0]["text"], "…a refusal is an error result")
+        check(unk["error"]["code"] == -32601, "…anything else: method not found")
+        env["TANDEM_SECRET"] = "wrong"
+        shim = subprocess.run([sys.executable, str(HERE.parent / "app" / "tandem_tools.py")], input=json.dumps(
+            {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "write_notes", "arguments": {"text": "y"}}}) + "\n",
+            capture_output=True, text=True, env=env, timeout=10)
+        out = json.loads(shim.stdout)
+        check(out["result"]["isError"] is True and "Forbidden" in out["result"]["content"][0]["text"], "…with the wrong secret: refused (an error result)")
+    finally:
+        httpd.shutdown()
 
 
 if __name__ == "__main__":
