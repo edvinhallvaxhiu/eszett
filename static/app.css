@@ -218,8 +218,7 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 #app.teacher-mode #main .de-unit .week-body { padding-top: 12px; padding-inline: 16px; }
 #app.teacher-mode #main .de-unit .week-body-inner { max-width: none; }
 #app.teacher-mode #main :is(.pg-rail, .pg-tip) { display: none !important; }
-.pg-tip-keys { display: flex; align-items: center; gap: 4px; margin-top: 2px; font-size: var(--fs-caption); color: var(--muted); }
-.pg-tip-keys span:last-child { margin-left: 2px; }
+.pg-tip-keys { margin-top: 2px; font-size: var(--fs-caption); color: var(--muted); white-space: nowrap; letter-spacing: 0.02em; }
 /* A block still arriving, or not applied yet: its quiet line in the place of the one it becomes. */
 .tm-line.pending .spark svg { width: var(--icon-sm); height: var(--icon-sm); }
 /* What the teacher is doing right now reads as an action: a light passes through its words. */

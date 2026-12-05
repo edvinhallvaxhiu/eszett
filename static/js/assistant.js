@@ -572,6 +572,15 @@ async function checkEarlier(key) {
   const e = earlierOf(key);
   if (e.total != null) return renderEarlier();
   try { e.total = (await api("/api/de/ag/chat?limit=1")).total; } catch { return; }
+  // The server has no conversation at all (Tandem was reset, or its data moved away) while this window still shows
+  // one: it starts afresh here too. (Not while a first message is on its way: that one isn't logged yet.)
+  const t = thread(key);
+  if (e.total === 0 && t.entries.length && !chat.busy && !t.entries.some((x) => x.pending || x.held || x.transient)) {
+    Object.assign(t, { entries: [], session: null, lastTurn: null, current: null });
+    persist(key);
+    if (key === shown) renderChat();
+    return;
+  }
   recoverReplies(key);
   e.more = e.total > localTurns(thread(key));
   if (key === shown) renderEarlier();

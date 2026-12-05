@@ -2,7 +2,7 @@
 // session) builds exercises on the fly, one card at a time, from what it knows and remembers about the learner.
 // The teacher writes a ```card block; the assistant panel hands it to applyCards, the server checks it, and the card
 // appears here. When the learner submits it, the teacher is told how it went and adds the next one.
-import { $, $$, esc, icon, ICONS, pageContext, toast, confirmDialog, modal, go, store, ago, apiHeaders, popupMenu, kbd } from "/js/core.js";
+import { $, $$, esc, icon, ICONS, pageContext, toast, confirmDialog, modal, go, store, ago, apiHeaders, isMac } from "/js/core.js";
 import { setCardNav, enterTeacherMode, takeEntered, setCardDay } from "/js/teacher-mode.js";
 import { de, job, onServer, studyKind, profileId, ownKey, hubTabs, fmtDate, fmtDuration } from "./common.js";
 import { renderCard, TYPES, META, scoreBadge } from "./cards/index.js";
@@ -76,7 +76,7 @@ export function wireRail(rail, tip, host, { cards, onPick, side = "right", keys 
     tip.innerHTML = `<div class="pg-tip-kind">${icon(ic)}<span>${c.n} · ${esc(label)}</span><span class="level-badge lv-${esc(c.spec.level)}">${esc(c.spec.level)}</span></div>
       ${c.spec.title && !META.has(c.spec.type) ? `<div class="pg-tip-title de-text">${esc(c.spec.title)}</div>` : ""}
       <div class="pg-tip-state">${c.state !== "done" ? `<span class="pg-live-dot"></span>In progress` : score != null ? `${scoreBadge(score)}${esc((c.result?.summary || "").slice(0, 90))}` : `${ICONS.check}Done`}</div>
-      ${keys ? `<div class="pg-tip-keys">${kbd("alt", "↑")}${kbd("alt", "↓")}<span>previous and next card</span></div>` : ""}`;
+      ${keys ? `<div class="pg-tip-keys" title="Previous and next card">${isMac ? "⌥↑ ⌥↓" : "Alt+↑ Alt+↓"}</div>` : ""}`;
     const r = b.getBoundingClientRect(), h = host.getBoundingClientRect();
     tip.style.top = `${r.top + r.height / 2 - h.top}px`;
     tip.style.left = side === "left" ? `${r.left - h.left - 4 - tip.offsetWidth}px` : `${r.right - h.left + 4}px`;
