@@ -171,7 +171,6 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 #app.teacher-mode :is(#tm-plan, #tm-days, #tm-model) { display: inline-flex; }
 /* (the chat is Tandem: no label for whose it is or what it sees, and the model's name in place of the menu's dots) */
 #app.teacher-mode :is(#as-who, #ctx-chip, #as-menu-btn) { display: none; }
-#app.teacher-mode #tm-model { margin-left: -8px; }  /* (its text lines up with the chat's edge) */
 #app.teacher-mode .as-head .icon-btn { width: var(--ctl-sm); height: var(--ctl-sm); border-radius: var(--r-item); }
 #app.teacher-mode:has(.tm-page) #tm-plan { background: var(--hover); color: var(--text); }  /* (the plan is open) */
 #tm-show.fresh { color: var(--act-text); }
@@ -213,7 +212,9 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
    unit's title row, meters, Test out and step tabs (the panel's header names it; the teacher decides what comes next,
    so no "Next" either), and other pages without their hub's tabs or way back. */
 #app.teacher-mode #main .de-unit .week-header, #app.teacher-mode #main :is(.next-step, .hub-tabs, .crumb-bar, a.back.top) { display: none; }
-#app.teacher-mode #main .de-unit .week-body { padding-top: 12px; }
+/* (the open page starts as far from the handle between the two columns as the chat ends before it: 16px each side) */
+#app.teacher-mode #main { --page-gutter: 16px; }
+#app.teacher-mode #main .de-unit .week-body { padding-top: 12px; padding-inline: 16px; }
 #app.teacher-mode #main .de-unit .week-body-inner { max-width: none; }
 #app.teacher-mode #main :is(.pg-rail, .pg-tip) { display: none !important; }
 .pg-tip-keys { display: flex; align-items: center; gap: 4px; margin-top: 2px; font-size: var(--fs-caption); color: var(--muted); }

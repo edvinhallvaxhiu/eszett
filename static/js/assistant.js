@@ -1292,18 +1292,20 @@ function setupMenu() {
       <div class="menu-sep"></div><div class="menu-label">Model</div>
       ${MODELS.map(([v, name, note]) => `<button class="menu-item" role="menuitemradio" data-model="${v}"><span>${name}${note ? `<small>${note}</small>` : ""}</span>${tick(model === v)}</button>`).join("")}${lastTurnLine()}`;
   };
-  const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); document.removeEventListener("mousedown", outside); document.removeEventListener("keydown", onKey); };
+  const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); document.removeEventListener("mousedown", outside); document.removeEventListener("keydown", onKey, true); };
   const outside = (e) => { if (!menu.contains(e.target) && !btn.contains(e.target) && !named?.contains(e.target)) close(); };
-  const onKey = (e) => { if (e.key === "Escape") { close(); btn.focus(); } };
+  // (Escape closes the menu only: caught first, so Tandem's Escape doesn't also close the open page)
+  const onKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); (named?.offsetParent ? named : btn).focus(); } };
   btn.onclick = () => {
     if (!menu.hidden) return close();
     paint(); menu.hidden = false; btn.setAttribute("aria-expanded", "true");
-    // (Tandem: the menu opens under the model's name, at the left of the top bar)
-    const left = isAg(shown) && named?.offsetParent ? named.offsetLeft : null;
+    // (Tandem: the menu opens under the model's name, the first of the top bar's buttons)
+    // (never past the chat's right edge: beside an open page the column is narrow)
+    const left = isAg(shown) && named?.offsetParent ? Math.max(7, Math.min(named.offsetLeft, named.offsetParent.clientWidth - menu.offsetWidth - 7)) : null;
     menu.style.left = left == null ? "" : `${left}px`;
     menu.style.right = left == null ? "" : "auto";
     document.addEventListener("mousedown", outside);
-    document.addEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey, true);
   };
   if (named) named.onclick = btn.onclick;
   paintName();
