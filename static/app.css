@@ -186,11 +186,12 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 #app.teacher-mode #assistant { position: relative; }
 #app.teacher-mode:not(.tm-open) #tm-rail-box:not([hidden]) {
   display: flex; flex-direction: column; align-items: flex-end; gap: 6px; position: absolute; z-index: 5;
-  right: 8px; top: calc(46px / var(--zf, 1) + 12px); max-height: calc(100% - 46px / var(--zf, 1) - 120px);
+  right: 12px; top: calc(46px / var(--zf, 1) + 12px); max-height: calc(100% - 46px / var(--zf, 1) - 120px);
 }
 #app.teacher-mode:not(.tm-open):has(#tm-rail-box:not([hidden])) :is(#chat, #composer) { padding-inline: max(48px, calc((100% - 760px) / 2)); }
 #tm-rail-box .pg-rail { position: static; max-height: none; min-height: 0; flex: 0 1 auto; }
-#tm-rail-box .pg-tick { justify-content: flex-end; }
+/* (the rail is as wide as the calendar's button above it and sits under it: each line centred on the icon) */
+#tm-rail-box .pg-tick { justify-content: center; width: var(--ctl-sm); padding: 0; }
 #tm-days.on { color: var(--act-text); }
 /* The calendar under it: a month, the days with cards marked and pickable. */
 .date-pop { min-width: 0; width: 252px; padding: 10px; white-space: normal; }
