@@ -59,6 +59,7 @@
 
   <aside id="assistant">
     <header class="as-head">
+      <button class="btn small ghost" id="tm-model" type="button" title="The model your teacher runs on" aria-haspopup="menu"></button>
       <span class="ctx-label" id="ctx-chip" title="What the assistant sees with your next message"><span data-icon="eye"></span><span class="txt">This page</span></span>
       <span class="interview-badge" id="interview-badge" hidden>Help limited: exam in progress</span>
       <span class="mode-chip" id="mode-chip" hidden></span>
@@ -72,7 +73,6 @@
         <option value="sonnet">Sonnet</option>
         <option value="haiku">Haiku</option>
       </select>
-      <button class="btn small ghost" id="tm-model" type="button" title="The model your teacher runs on" aria-haspopup="menu"></button>
       <button class="icon-btn" id="as-menu-btn" title="Context and model" data-icon="more" aria-haspopup="menu" aria-expanded="false"></button>
       <button class="icon-btn" id="new-chat" title="New conversation" data-icon="newChat"></button>
       <button class="icon-btn" id="assistant-close" title="Close (⌘J)" data-icon="x"></button>

@@ -1298,6 +1298,10 @@ function setupMenu() {
   btn.onclick = () => {
     if (!menu.hidden) return close();
     paint(); menu.hidden = false; btn.setAttribute("aria-expanded", "true");
+    // (Tandem: the menu opens under the model's name, at the left of the top bar)
+    const left = isAg(shown) && named?.offsetParent ? named.offsetLeft : null;
+    menu.style.left = left == null ? "" : `${left}px`;
+    menu.style.right = left == null ? "" : "auto";
     document.addEventListener("mousedown", outside);
     document.addEventListener("keydown", onKey);
   };

@@ -171,6 +171,7 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 #app.teacher-mode :is(#tm-plan, #tm-days, #tm-model) { display: inline-flex; }
 /* (the chat is Tandem: no label for whose it is or what it sees, and the model's name in place of the menu's dots) */
 #app.teacher-mode :is(#as-who, #ctx-chip, #as-menu-btn) { display: none; }
+#app.teacher-mode #tm-model { margin-left: -8px; }  /* (its text lines up with the chat's edge) */
 #app.teacher-mode .as-head .icon-btn { width: var(--ctl-sm); height: var(--ctl-sm); border-radius: var(--r-item); }
 #app.teacher-mode:has(.tm-page) #tm-plan { background: var(--hover); color: var(--text); }  /* (the plan is open) */
 #tm-show.fresh { color: var(--act-text); }
