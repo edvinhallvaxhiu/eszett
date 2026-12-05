@@ -158,7 +158,8 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 /* (the open page is simply the right part of the main area: the page's own background, no frame; the gap and the
    resizer's hit area between the two columns, which shows only on hover or drag, keep them apart) */
 #app.teacher-mode.tm-open #main { margin: 0; background: var(--bg); border: 0; border-radius: 0; overflow: hidden; }
-#app.teacher-mode #resizer { background: transparent; }
+/* (one quiet line down the middle of the gap marks where the chat ends and the open page begins) */
+#app.teacher-mode #resizer { background: linear-gradient(var(--border), var(--border)) center / 1px 100% no-repeat; }
 #app.teacher-mode .as-head { height: calc(46px / var(--zf, 1)); padding: 0 12px 0 16px; }
 #app.teacher-mode :is(#chat, #composer) { padding-inline: max(16px, calc((100% - 760px) / 2)); }
 /* (Tandem is where you are, whatever the panel shows) */
