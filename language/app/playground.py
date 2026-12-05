@@ -20,6 +20,9 @@ Files, in the learner's progress folder:
   playground/drills.json       saved cards, with their attempts
   playground/drills/img/       the drills' pictures (copied, so a drill outlives its session)
   playground/clock/<sid>.json  a session's clock (minutes used and left), which the teacher reads when it wants to
+  playground/ag-YYYYMMDD.json  Teacher mode's container (agentic.py): that day's cards from the teacher, in a hidden
+                               session that is never listed, never ended, has no plan, choice or wrap cards, and whose
+                               thread is the teacher's own ("ag:<profile>"); its cards are recorded as any others
 
 A session's clock counts active time only: the canvas page counts while it is open in a visible window and the session
 is open, and sends what it counted every few seconds (`tick`). Reopening an ended session starts the clock again.
@@ -278,6 +281,11 @@ UA = "Eszett/1.0 (a personal German-learning app on a learner's Mac; low volume)
 
 def _now():
     return time.time()
+
+
+def is_container(sid):
+    """A Teacher-mode container session (agentic.py): ag-YYYYMMDD."""
+    return str(sid or "").startswith("ag-")
 
 
 def _card_context(spec):
@@ -676,9 +684,11 @@ class Playground:
 
     # -- sessions ----------------------------------------------------------------
 
-    def sessions(self):
+    def sessions(self, hidden=False):
+        """The sessions, newest first. hidden: Teacher mode's containers too (ag-…: never listed on the Playground page)."""
         out = []
-        paths = [p for p in self.dir.glob("*.json") if p.name not in ("memory.json", "drills.json")]
+        paths = [p for p in self.dir.glob("*.json") if p.name not in ("memory.json", "drills.json")
+                 and (hidden or not is_container(p.stem))]
         for p in sorted(paths, key=lambda p: p.stat().st_mtime, reverse=True)[:100]:  # only the files listed are read
             try:
                 s = json.loads(p.read_text(encoding="utf-8"))
@@ -715,6 +725,8 @@ class Playground:
         return {k: v for k, v in s.items() if k != "dossier"} | {"thread": self.thread(s["id"])}
 
     def thread(self, sid):
+        if is_container(sid):  # (Teacher mode's cards: its teacher hears how they went)
+            return f"ag:{self.de.profile.get('id')}"
         return f"pg:{self.de.profile.get('id')}:{sid}"
 
     def new(self, req):
@@ -757,6 +769,8 @@ class Playground:
             return {"title": s["title"]}
 
     def delete(self, sid):
+        if is_container(sid):  # (its thread is the teacher's whole conversation: server.py would drop it)
+            raise ValueError("These are your teacher's cards: they stay with your conversation.")
         with self.de.lock:
             path, img, trash = self._path(sid), self.dir / "img" / sid, self.dir / ".trash"
             if path.exists():
@@ -790,6 +804,8 @@ class Playground:
                 raise CardError(f"the block isn't valid JSON ({e})")
         replace = isinstance(spec, dict) and spec.pop("replace", False) is True
         spec = check_card(spec)
+        if is_container(sid) and spec["type"] in META:  # (no clock, no minutes, no wrap: the teacher steers in the chat)
+            raise CardError(f"a {spec['type']} card has no place here: in Tandem you steer in the chat, so say it there")
         with self.de.lock:
             s = self.session(sid)
             self._drop_dead(s)  # a card whose photo search died with the server goes: the teacher sends this one instead
@@ -865,7 +881,7 @@ class Playground:
         r, spec = card["result"], card["spec"]
         score = r.get("score")
         if spec["type"] in ("roleplay", "dialogue"):  # its debrief (deutsch._do_debrief) already kept the evidence, mistakes and cards
-            self.de.log("playground", f"{spec.get('title')} · roleplay" + (f" · {round(score * 100)}%" if isinstance(score, (int, float)) else ""))
+            self.de.log("playground", f"{spec.get('title')} · roleplay" + (f" · {round(score * 100)}%" if isinstance(score, (int, float)) else ""), src=src)
             return
         st = self.de.state()
         skill = SKILL_OF.get(spec["type"])
@@ -900,7 +916,8 @@ class Playground:
         self.de.save(st)
         if r.get("errors") and st["settings"]["auto_cards"]:
             self.de._mistake_cards(r["errors"], src, lambda said: {"task": spec.get("title")})
-        self.de.log("playground", f"{spec.get('title')} · {spec['type']}" + (f" · {round(score * 100)}%" if isinstance(score, (int, float)) else ""))
+        # (src: which session, so Teacher mode can tell its own cards, which the canvas reports, from the Playground's)
+        self.de.log("playground", f"{spec.get('title')} · {spec['type']}" + (f" · {round(score * 100)}%" if isinstance(score, (int, float)) else ""), src=src)
 
     # -- pictures ----------------------------------------------------------------
 
@@ -1065,6 +1082,8 @@ class Playground:
         return self.memories()
 
     def end(self, sid, quiet=False):
+        if is_container(sid):  # (Teacher mode's cards have no end: the conversation goes on)
+            raise ValueError("Your teacher's cards have no end: the conversation goes on.")
         with self.de.lock:
             s = self.session(sid)
             s["status"] = "ended"
@@ -1085,6 +1104,8 @@ class Playground:
         """What the Learner Mind's maintainer reads about a finished session (mind.py _record): its cards since the last
         time it was learnt from, the teacher's proposed memories; None when
         there's nothing new (an ended session is then done)."""
+        if is_container(sid):  # (Teacher mode's cards: its conversation's own ingest covers them)
+            return None
         try:
             s = self.session(sid)
         except LookupError:

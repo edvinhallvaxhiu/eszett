@@ -72,8 +72,8 @@ class Hub:
 
 
 class NoMainThread:
-    """The assistant's "main" thread. Eszett's conversations are the German teacher's ("de", "de:<id>") and the
-    Playground teachers' ("pg:..."): the page names one with every message, and only a page that hasn't said yet whose
+    """The assistant's "main" thread. Eszett's conversations are the German teacher's ("de", "de:<id>"), the
+    Playground teachers' ("pg:...") and Teacher mode's ("ag:<id>"): the page names one with every message, and only a page that hasn't said yet whose
     it is would send on "main". There is no teacher for it, so such a message is refused (409) rather than answered."""
 
     def system_prompt(self):
@@ -91,8 +91,15 @@ class App:
         # The assistant's conversations are threads, one per learner's teacher and Playground session; their sessions are
         # kept beside them in this file (its name is kept, so existing conversations carry over).
         self.assistant = Assistant(self.hub, NoMainThread(), os.path.join(workspace, ".assistant-threads-language.json"),
-                                   profiles={"de": self.deutsch, "pg": self.deutsch})
+                                   profiles={"de": self.deutsch, "pg": self.deutsch, "ag": self.deutsch})
         self.deutsch.chat_sessions = self.assistant.sessions  # (what each learner's mind reads its chats from)
+
+    def delete_profile(self, pid):
+        """Remove a learner: their folder goes to the trash, and their German teacher's and Teacher mode's threads go."""
+        out = self.deutsch.delete(pid)
+        for thread in (f"de:{pid}", f"ag:{pid}"):
+            self.assistant.drop_thread(thread)
+        return out
 
 
 def make_handler(app):
@@ -195,8 +202,7 @@ def make_handler(app):
                 if sub.startswith("profiles"):  # profiles, profiles/rename, profiles/delete
                     action = {"profiles": lambda: profiles.create(body.get("name")),
                               "profiles/rename": lambda: profiles.rename(body.get("id"), body.get("name")),
-                              "profiles/delete": lambda: (profiles.delete(body.get("id")),
-                                                          app.assistant.drop_thread("de:" + str(body.get("id"))))[0]}.get(sub)
+                              "profiles/delete": lambda: app.delete_profile(str(body.get("id")))}.get(sub)
                     if not action:
                         raise LookupError("Not found")
                     return self.send_json(action())

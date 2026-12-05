@@ -27,6 +27,13 @@ The name is the German letter ß, *Eszett*, which no other language has.
 - **Practice tests** you type up from a mock exam and upload, run timed and marked like the exam.
 - **Profiles**, so several people can learn on one Mac.
 
+**Tandem** (in the sidebar) puts a Claude teacher in charge: one long conversation that takes you
+through the course step by step. The chat is the page, and the teacher opens the course's own pages in a panel beside
+it, hears what you finished, writes extra exercise cards when the unit's aren't enough, and marks a section done only
+once the course's own measure says you've reached its bar. It keeps its own reminders of what to come back to, and a
+daily plan made by a background model you choose in Settings. Your progress is shared with the manual course; switch
+back any time. It uses more Claude usage than working through the course on your own.
+
 ## Requirements
 
 - **macOS**. Local speech recognition needs Apple Silicon.

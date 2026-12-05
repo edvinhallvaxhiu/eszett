@@ -7,8 +7,10 @@ without the new files reads as before. The page's clock (node): what counts as e
 windows with and without audio, waiting on Claude and reading the answer, the route's kind, retrying a failed report.
 
 Run: python3 language/tools/check_time.py
+     CHECK_TIME_AT=00:20 python3 language/tools/check_time.py   (as if it were that time of day today)
 """
 
+import contextlib
 import datetime as dt
 import json
 import os
@@ -38,6 +40,43 @@ def check(name, ok, detail=""):
 class Hub:
     def publish(self, *a, **k):
         pass
+
+
+class Clock:
+    """time.time, movable (date.today() reads time.time too, so deutsch._now and _today, studytime and the fixtures all
+    see the same clock). CHECK_TIME_AT=HH:MM runs the whole check at that time of day today; room() gives a fixture
+    whose stretches reach back from now the time it needs on one date."""
+
+    def __init__(self):
+        self.real = time.time
+        self.offset = 0.0
+        time.time = self
+
+    def __call__(self):
+        return self.real() + self.offset
+
+    def at(self, hhmm):
+        h, m = (int(x) for x in hhmm.split(":"))
+        self.offset += dt.datetime.combine(dt.date.today(), dt.time(h, m)).timestamp() - self()
+
+    @contextlib.contextmanager
+    def room(self, need, after=300):
+        """At least `need` seconds since local midnight and `after` before the next one: otherwise (the first hour of a
+        day, its last minutes) the clock is moved, for this block only, to `need` seconds and a minute past midnight, so
+        the fixture's minutes aren't split between two dates. Midnight's split has its own check (check_union)."""
+        now = self()
+        mid = dt.datetime.combine(dt.date.fromtimestamp(now), dt.time()).timestamp()
+        nxt = dt.datetime.combine(dt.date.fromtimestamp(now) + dt.timedelta(days=1), dt.time()).timestamp()
+        old = self.offset
+        if now - mid < need or nxt - now < after:
+            self.offset += mid + need + 60 - now
+        try:
+            yield
+        finally:
+            self.offset = old
+
+
+CLOCK = Clock()
 
 
 def secs(got, day=None):
@@ -335,11 +374,16 @@ def check_page_clock():
 
 
 def main():
+    if os.environ.get("CHECK_TIME_AT"):
+        CLOCK.at(os.environ["CHECK_TIME_AT"])
+        print(f"(the clock says {dt.datetime.fromtimestamp(time.time()):%Y-%m-%d %H:%M})")
     check_union()
-    check_api()
+    with CLOCK.room(3600):  # (its stretches reach 50 minutes back from now, all of them today's)
+        check_api()
     check_page_clock()
     check_durations()
-    check_done()
+    with CLOCK.room(3600):  # (today's sittings: a few minutes back from now)
+        check_done()
     print("all good" if not failed else f"{failed} failed")
     sys.exit(1 if failed else 0)
 

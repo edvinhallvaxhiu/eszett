@@ -1844,3 +1844,22 @@ p.small > a:not([class]) > svg { display: inline-block; width: var(--icon-sm); h
 @media (max-width: 900px) { .talk-pic img { height: min(34vh, 320px); } }
 /* the Speak composer: its ring takes the sky while you type in it */
 .lb-composer:focus-within { border-color: var(--act-edge); }
+
+/* ---------- Teacher mode (teacher.js, and its marks elsewhere) ---------- */
+.tm-page .card-head { margin-bottom: 8px; }
+.tm-intro p { max-width: 60ch; }
+.tm-tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: var(--fs-body); }
+.tm-tasks li { display: flex; flex-direction: column; gap: 2px; }
+.tm-unit { margin: 0 0 8px; font-size: var(--fs-body); }
+.tm-unit a { color: var(--text); text-decoration: none; }
+.tm-unit a:hover { text-decoration: underline; text-decoration-color: var(--lh-line-3); text-underline-offset: 2px; }
+.tm-secs { display: flex; flex-direction: column; gap: 2px; margin: 0 -10px -6px; }
+.tm-sec { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--ctl); padding: 4px 10px; border-radius: var(--r-ctl); color: var(--text); text-decoration: none; font-size: var(--fs-body); }
+.tm-sec:hover { background: var(--hover); }
+/* A section the teacher confirmed: a small petrol dot after its name on the unit's meters (the title says when). */
+.clear-m .clear-t { width: 5px; height: 5px; border-radius: 50%; background: var(--act); flex: none; margin-left: -2px; }
+.unit-taught { display: inline-flex; color: var(--act-text); margin-right: 6px; }
+.unit-taught svg { width: var(--icon-sm); height: var(--icon-sm); }
+.today-teacher { margin: 0; }
+.today-teacher a { color: var(--text-2); }
+.set-label { display: flex; flex-direction: column; gap: 2px; }

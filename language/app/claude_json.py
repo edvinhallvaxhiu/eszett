@@ -15,15 +15,18 @@ ENV = {"CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1", "CLAUDE_CODE_DISABLE_AUTO_MEMORY":
        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1"}
 
 
-def ask(prompt, schema, system, model="sonnet", timeout=180, cwd=None, effort=None, tools=(), allow=()):
+def ask(prompt, schema, system, model="sonnet", timeout=180, cwd=None, effort=None, tools=(), allow=(), deny=()):
     """The structured answer (a dict matching `schema`) to `prompt`. Raises RuntimeError when Claude can't answer.
-    tools: the tools it may use (none by default), each call allowed by a rule in `allow` (e.g. "Read(//folder/**)")."""
+    tools: the tools it may use (none by default), each call allowed by a rule in `allow` (e.g. "Read(//folder/**)")
+    unless a rule in `deny` refuses it (a deny wins over an allow: Teacher mode's private plan, agentic.deny_rules)."""
     if not CLAUDE:
         raise RuntimeError("The `claude` CLI was not found on PATH. Install Claude Code and run `claude` once to log in.")
     cmd = [CLAUDE, "-p", "--output-format", "json", "--json-schema", json.dumps(schema),
            "--system-prompt", system, "--tools", ",".join(tools), "--strict-mcp-config", "--permission-mode", "dontAsk"]
     if allow:
         cmd += ["--allowedTools", ",".join(allow)]
+    if deny:
+        cmd += ["--disallowedTools", ",".join(deny)]
     if model:
         cmd += ["--model", model]
     if effort:

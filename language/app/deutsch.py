@@ -17,6 +17,7 @@ Progress (personal, git-ignored) in language/content/progress/:
   vocab.json      the Vocabulary page's practice: each word's recent attempts (vocab.py). Apart from Review: no cards
   log.jsonl       activity, one event per line
   mind/           what every role knows about the learner (mind.py)
+  agentic/        Teacher mode's private plan and its conversation's log (agentic.py)
 
 What needs judgement (a free answer, writing feedback, new practice, readers, debriefs) goes to Claude through
 claude_json.ask; speaking sessions run in voice.Talk processes with the partner prompt written here.
@@ -46,7 +47,8 @@ import videos
 import vocab
 from mind import EXAMS, INGEST_DEBOUNCE, KIND_OF, MIND_BLOCKS, NOT_A_MISTAKE, REFS_PROPS, REFS_RULE, Mind, _norm_text, _ts
 from dictionary import Dictionary
-from playground import META as PLAYGROUND_META, Playground
+from playground import META as PLAYGROUND_META, Playground, is_container
+from agentic import Agentic, deny_rules
 from voice import DEFAULT_CHECK, STT, Talk, goal_lines, strip_control
 
 LEVELS = ("A1", "A2", "B1", "B2", "C1")
@@ -78,9 +80,11 @@ SETTINGS = {
     "corrections": "after",  # speaking: "after" (debrief only) or "live" (a fix under each turn)
     "turns": "auto",         # speaking: "auto" (hands-free, detects the end of a turn) or "hold" (hold Space)
     "talk_model": "haiku",   # the speaking partner's model: Haiku answers fastest (Sonnet, Opus selectable)
+    "background_model": "sonnet",  # the daily plan and the Learner Mind's upkeep ("" = Claude Code's own default)
     "auto_cards": True,      # add a debrief's mistakes to the review queue by themselves
     "start": None,           # first day (set on first use)
 }
+BACKGROUND_MODELS = ("", "opus", "sonnet", "haiku")  # the assistant panel's model picker's choices
 # How long a level takes from zero (cumulative hours, Goethe-Institut guidance incl. self-study).
 HOURS = {"A1": 150, "A2": 350, "B1": 650, "B2": 1000, "C1": 1500}
 WORDS_TARGET = {"A1": 650, "A2": 1300, "B1": 2400, "B2": 4000, "C1": 8000}
@@ -434,6 +438,7 @@ class DeutschAPI:
         # turn may learn from a Playground session.
         self.dictionary = Dictionary()  # the offline dictionary (dictionary.py): one file for every learner
         self.playground = Playground(self)  # the canvas where a teacher builds exercises on the fly (playground.py)
+        self.agentic = Agentic(self)  # Teacher mode: its private plan, the gate, the Coach (agentic.py); uses the Playground
         # A store that can't be read or used (a file that doesn't parse, or one edited into another shape): shown on the
         # Memories page, nothing written until it's fixed. Never the whole course's failure: this runs for every request
         # until the API is built.
@@ -459,6 +464,7 @@ class DeutschAPI:
     def shutdown(self, stt=True):
         if stt:
             self.stt.shutdown()
+        self.agentic.shutdown()
         for sid in list(self.talks):  # (a copy: a reload grace may drop one meanwhile) left without feedback, learnt from
             self._talk_drop(sid)
         self.talks.clear()
@@ -536,6 +542,18 @@ class DeutschAPI:
             st["settings"]["start"] = _today()
         return st
 
+    def background_model(self):
+        """The model for Claude work nobody waits on (Teacher mode's daily plan, the Learner Mind's upkeep): the learner's
+        background_model setting as claude_json.ask takes it, None for Claude Code's own default (the setting's ""). A
+        state.json that can't be read, or a value that isn't one of the choices, is the default setting's."""
+        try:
+            m = self.state()["settings"].get("background_model")
+        except Exception:
+            m = None
+        if m not in BACKGROUND_MODELS:
+            m = SETTINGS["background_model"]
+        return m or None
+
     def _write(self, path, data):
         """Every write of this learner's progress: refused once their profile is removed (profiles.py), so a job or
         request still running then can't recreate the folder that moved to the trash."""
@@ -556,8 +574,11 @@ class DeutschAPI:
         if self.closed:
             return
         self.prog.mkdir(parents=True, exist_ok=True)
+        ts = _now()
         with open(self.prog / "log.jsonl", "a", encoding="utf-8") as f:
-            f.write(json.dumps({"ts": _now(), "type": kind, "detail": detail, **extra}, ensure_ascii=False) + "\n")
+            f.write(json.dumps({"ts": ts, "type": kind, "detail": detail, **extra}, ensure_ascii=False) + "\n")
+        # (Teacher mode's page asks ag/report for what it means: the teacher hears what the learner finished)
+        self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": kind, "ts": ts})
 
     def recent(self, n=12):
         try:
@@ -596,6 +617,10 @@ class DeutschAPI:
             out.update(skills=sk, clear=bool(steps) and (bool(p.get("tested_out")) or bool(p.get("clear_kept")) or all(s["ok"] for s in sk.values())),
                        tested_out=bool(p.get("tested_out")), clear_kept=bool(p.get("clear_kept")) and not p.get("tested_out"),
                        testout=self._testout_view(p))
+            # What the teacher confirmed, only for a learner who has used Teacher mode (clear and mastered don't change).
+            teacher = self.agentic.teacher_view(uid, sk) if steps and getattr(self, "agentic", None) else None
+            if teacher:
+                out["teacher"] = teacher
         return out
 
     def _clear(self, st, uid):
@@ -1161,7 +1186,7 @@ class DeutschAPI:
                 g["detail"] = " · ".join(i["title"] for i in g["items"][:3]) + (f" · +{len(g['items']) - 3}" if len(g["items"]) > 3 else "")
 
         # The Playground: each session worked on today, its cards and its own clock
-        for s in self.playground.sessions():
+        for s in self.playground.sessions(hidden=True):  # (Teacher mode's cards are work done today too)
             if (s.get("worked") or 0) < t0:
                 continue
             full = _read_json(self.prog / "playground" / f"{s['id']}.json", {})
@@ -1175,7 +1200,8 @@ class DeutschAPI:
                 items.append({"title": c["spec"].get("title") or c["spec"].get("type"),
                               "detail": c["spec"].get("type", "") + (f" · {round(sc * 100)}%" if isinstance(sc, (int, float)) else "")})
             begun = max(t0, min([c.get("created") or c["done_at"] for c in done]))
-            rows.append({"kind": "playground", "start": begun, "end": max(c["done_at"] for c in done), "title": "Playground",
+            rows.append({"kind": "playground", "start": begun, "end": max(c["done_at"] for c in done),
+                         "title": "Tandem" if is_container(s["id"]) else "Playground",
                          "detail": f"{len(done)} card{'s' if len(done) != 1 else ''} · {s.get('title') or 'Session'}",
                          "own": (full.get("active") or 0) / 60 if (full.get("created") or 0) >= t0 and full.get("active") else None,
                          "about": False, "href": f"#/de/playground/{s['id']}", "items": items})
@@ -2106,6 +2132,8 @@ class DeutschAPI:
     def get(self, path, query):
         if path.startswith("pg/"):
             return self.playground.get(path, query)
+        if path.startswith("ag/"):
+            return self.agentic.get(path, query)
         if path == "dict" or path.startswith("dict/"):
             return self.dictionary.handle("GET", path, query)
         if path == "mind" or path.startswith("mind/"):
@@ -2133,7 +2161,9 @@ class DeutschAPI:
                 known = {c["id"] for c in cards.values() if vocab.has_card(c)}  # (a queued word is still to learn)
                 extra = _read_json(self.prog / "generated" / f"practice-{uid}.json", {})
                 idx = self.explainer_index()
-                return 200, {"unit": u, "meta": self.meta[uid], "status": self.unit_status(st, uid), "progress": p,
+                status = self.unit_status(st, uid)
+                return 200, {"unit": u, "meta": self.meta[uid], "status": status, "progress": p,
+                             **({"teacher": status["teacher"]} if status.get("teacher") else {}),
                              "known": [w["de"] for w in u["words"] if "w:" + norm_key(w["de"]) in known],
                              "explainers": {g["id"]: idx[f"{uid}/{g['id']}"] for g in u.get("grammar") or [] if f"{uid}/{g['id']}" in idx},
                              "videos": videos.for_unit(self.videos, u), "dialogue": self.dialogue_summary(uid), "extra": extra, "prev": self._neighbour(uid, -1), "next": self._neighbour(uid, 1),
@@ -2456,6 +2486,8 @@ class DeutschAPI:
     def post(self, path, req):
         if path.startswith("pg/"):
             return self.playground.post(path, req)
+        if path.startswith("ag/"):
+            return self.agentic.post(path, req)
         if path == "dict" or path.startswith("dict/"):
             return self.dictionary.handle("POST", path, {})
         if path == "mind" or path.startswith("mind/"):
@@ -2486,6 +2518,9 @@ class DeutschAPI:
                         st["settings"]["daily_new"] = max(0, min(100, int(req["daily_new"])))
                     except (TypeError, ValueError):
                         st["settings"]["daily_new"] = before.get("daily_new", SETTINGS["daily_new"])
+                if st["settings"].get("background_model") not in BACKGROUND_MODELS:  # (a model id isn't a flag for the CLI)
+                    st["settings"]["background_model"] = before.get("background_model") if before.get("background_model") in BACKGROUND_MODELS \
+                        else SETTINGS["background_model"]
                 self.save(st)
                 for k, what in (("explain_lang", "Explanations in: {} (auto: by level, en: English, de: German)"),
                                 ("corrections", "Speaking corrections: {} (after: in the debrief only, live: a fix under each turn)")):
@@ -4565,6 +4600,11 @@ class _Tutor:
         return ("--setting-sources", "", "--plugin-dir", self.PLUGIN_DIR) + (("--settings", pinned) if pinned else ())
     IDLE_LIMIT = 300  # seconds without any output before assistant.py ends the turn with an error
     FULL_RESULT = True  # a reply's end event also carries its whole text: a page reloaded mid-reply missed some of it
+
+    def deny_rules(self):
+        """Teacher mode's private plan, which the progress rule above would let it read (agentic.py: only its Coach may).
+        assistant.py passes these as --disallowedTools: a deny wins over an allow."""
+        return deny_rules(self.de.prog)
 
     def read_rules(self):
         """The course content, and this learner's own progress only (not the other profiles')."""

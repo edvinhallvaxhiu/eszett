@@ -126,16 +126,19 @@ async function newSession() {
 async function canvas(view, sid) {
   let sess = await de(`pg/session/${sid}`);
   const { openAssistant, tell, assistantBusy } = await import("/js/assistant.js");
+  // Teacher mode's container (ag-YYYYMMDD, language/app/agentic.py): the teacher's own cards, in its one conversation.
+  // No clock, no End, Continue or Delete, no kickoff and no "Next card" (the teacher decides), and its reports are "[App]".
+  const box = sid.startsWith("ag-");
   // The stage shows one card: the one you're on. The others wait behind it, on the rail at the left: a line per card,
   // the one on stage in the accent colour; hover for what it is, click to bring it forward.
   view.innerHTML = `<div class="page pg-page">
     <nav class="pg-rail" aria-label="The cards of this session"></nav><div class="pg-tip" hidden></div>
     <div class="pg-scroll fade-top"><div class="page-inner pg-canvas">
-      <a class="back top" href="#/de/playground">${ICONS.arrowLeft}Playground</a>
+      ${box ? `<a class="back top" href="#/de/tandem">${ICONS.arrowLeft}Tandem</a>` : `<a class="back top" href="#/de/playground">${ICONS.arrowLeft}Playground</a>`}
       <div class="page-head"><div>
-        <h1 class="pg-title" contenteditable="plaintext-only" spellcheck="false"></h1><p class="sub pg-sub-line"></p></div>
-        <div class="pg-head-actions"><button class="btn small ghost" id="pg-end"></button>
-          <button class="icon-btn" id="pg-del" title="Delete this session">${ICONS.trash}</button></div></div>
+        <h1 class="pg-title" ${box ? "" : `contenteditable="plaintext-only"`} spellcheck="false"></h1><p class="sub pg-sub-line"></p></div>
+        ${box ? "" : `<div class="pg-head-actions"><button class="btn small ghost" id="pg-end"></button>
+          <button class="icon-btn" id="pg-del" title="Delete this session">${ICONS.trash}</button></div>`}</div>
       <div class="pg-stage"></div>
       <div class="pg-tail"></div>
     </div></div>
@@ -149,7 +152,7 @@ async function canvas(view, sid) {
   // open (leaving the page, hiding the window or ending the session stops it); the server keeps the total (sess.active)
   // and the page sends what it counted since (unsent) every 15 seconds, and before telling the teacher the time.
   let unsent = 0, lastBeat = Date.now(), sinceSend = 0;
-  const counting = () => !dead && sess.status === "open" && document.visibilityState === "visible";
+  const counting = () => !box && !dead && sess.status === "open" && document.visibilityState === "visible";
   const usedSecs = () => (sess.active || 0) + unsent;
   const sendTime = async () => {
     const secs = unsent;
@@ -188,13 +191,14 @@ async function canvas(view, sid) {
   }).catch(() => {});
   mindHead();
   const memoryNote = () => {
-    if (!mindChanged) return "";
+    if (!mindChanged || box) return ""; // (Teacher mode's teacher hears of the memory with every message)
     mindChanged = false;
     de("mind/head").then((h) => (mindSeen = h.index_rev)).catch(() => {});
     return "\nWhat the course knows about them changed since you last read it: Read mind/index.md again before the next card.";
   };
   /** The line every "[Playground]" message ends with (whole minutes used, as in the header). */
   const timeLine = () => {
+    if (box) return "";
     const used = Math.floor(usedSecs() / 60), left = sess.minutes - used;
     return `\nTime: ${used} of ${sess.minutes} min used, ${left > 0 ? `${left} left.` : left === 0 ? "time is up: wrap up now." : `${-left} over: wrap up now.`}`;
   };
@@ -204,8 +208,9 @@ async function canvas(view, sid) {
 
   const paintHead = () => {
     const t = $(".pg-title", view);
-    if (document.activeElement !== t) t.textContent = sess.title || sess.focus || "New session";
+    if (document.activeElement !== t) t.textContent = box ? "From your teacher" : sess.title || sess.focus || "New session";
     const n = sess.cards.filter((c) => c.state === "done" && !META.has(c.spec.type)).length, used = Math.floor(usedSecs() / 60);
+    if (box) { $(".pg-sub-line", view).textContent = `${fmtDate(sess.created * 1000)} · ${n} card${n === 1 ? "" : "s"} done`; return; }
     const time = sess.status === "open" ? `${fmtDuration(used)} of ${fmtDuration(sess.minutes)}` : sess.active != null ? `${fmtDuration(used)} worked` : `about ${fmtDuration(sess.minutes)}`; // (no clock before it had one)
     $(".pg-sub-line", view).textContent = `${fmtDate(sess.created * 1000)} · ${time} · ${n} card${n === 1 ? "" : "s"} done`;
     $(".pg-sub-line", view).classList.toggle("over", sess.status === "open" && used >= sess.minutes);
@@ -214,6 +219,7 @@ async function canvas(view, sid) {
   };
   $(".pg-title", view).addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
   $(".pg-title", view).addEventListener("blur", async (e) => {
+    if (box) return;
     const title = e.target.textContent.trim();
     if (!title || title === (sess.title || sess.focus || "New session")) return;
     try { sess.title = (await de(`pg/session/${sid}/rename`, { title })).title; } catch (err) { toast(err.message); paintHead(); }
@@ -246,7 +252,8 @@ async function canvas(view, sid) {
       const errs = (done.result?.errors || result.errors || []).filter((e) => e.wrong && e.right).slice(0, 6);
       const what = s.type === "choice" ? `They chose: "${result.choice}". Make that the next card.` : (done.result?.summary || result.summary || "") +
         (errs.length ? `\nTheir errors:\n${errs.map((e) => `- ${e.wrong} → ${e.right}${e.topic ? ` (${e.topic})` : ""}`).join("\n")}` : "");
-      tellTeacher(`[Playground] Card ${card.n} (${s.type} · ${s.title || ""}) done. ${what}\nAdd the next card.`);
+      tellTeacher(box ? `[App] Card ${card.n} (${s.type} · ${s.title || ""}) done. ${what}`
+        : `[Playground] Card ${card.n} (${s.type} · ${s.title || ""}) done. ${what}\nAdd the next card.`);
     }
   };
 
@@ -368,6 +375,11 @@ async function canvas(view, sid) {
     }
     if (last && last.state !== "done") { tail.innerHTML = ""; return; }
     const busy = assistantBusy();
+    if (box) { // (the teacher decides what's next, in the chat)
+      tail.innerHTML = busy ? `<div class="pg-wait"><span class="spark spin">${ICONS.spark}</span><span>Your teacher is answering…</span></div>`
+        : last ? "" : `<div class="pg-wait"><span class="muted">Your teacher's cards appear here.</span></div>`;
+      return;
+    }
     tail.innerHTML = `<div class="pg-wait">${busy ? `<span class="spark spin">${ICONS.spark}</span><span>${last ? "Your teacher is preparing the next card…" : "Your teacher is planning the session…"}</span>`
       : `<span class="muted">${last ? "Ready for the next card." : "Your teacher is ready."}</span><button class="btn small primary" id="pg-next">${ICONS.spark}${last ? "Next card" : "Start"}</button>`}</div>`;
     $("#pg-next", tail)?.addEventListener("click", (e) => {
@@ -400,7 +412,7 @@ async function canvas(view, sid) {
       if (data.state === "failed") {
         photoFails++;
         toast("No photo fitted that card: asking your teacher for another");
-        tellTeacher(`[Playground] Card ${data.n} couldn't be shown: ${data.error}. ` + (photoFails >= 2
+        tellTeacher(`[${box ? "App" : "Playground"}] Card ${data.n} couldn't be shown: ${data.error}. ` + (photoFails >= 2
           ? "Photos aren't working right now: send a card of another type, without a picture."
           : "Send a different card (another picture, or another type)."));
       } else if (data.state === "open") photoFails = 0;
@@ -411,7 +423,7 @@ async function canvas(view, sid) {
   let wasBusy = assistantBusy();
   const busyWatch = setInterval(() => { const b = assistantBusy(); if (b !== wasBusy) { wasBusy = b; paintTail(); } }, 700);
 
-  $("#pg-end").onclick = async () => {
+  if (!box) $("#pg-end").onclick = async () => {
     try {
       if (sess.status === "open") {
         const open = sess.cards.find((c) => c.state !== "done");
@@ -426,7 +438,7 @@ async function canvas(view, sid) {
     } catch (e) { return toast(e.message); }
     paint();
   };
-  $("#pg-del").onclick = async () => {
+  if (!box) $("#pg-del").onclick = async () => {
     if (!(await confirmDialog({ title: "Delete this session?", body: "Its cards and conversation go. Cards you saved from it stay.", ok: "Delete", danger: true }))) return;
     try { await de(`pg/session/${sid}/delete`, {}); } catch (e) { return toast(e.message); }
     (await import("/js/assistant.js")).dropThread(sess.thread);
@@ -437,9 +449,9 @@ async function canvas(view, sid) {
     const open = sess.cards.find((c) => c.state !== "done");
     const on = sess.cards.find((c) => c.n === viewing);
     return {
-      label: `Playground · ${sess.title || sess.focus || "new session"}`, thread: sess.thread,
+      label: box ? "From your teacher" : `Playground · ${sess.title || sess.focus || "new session"}`, thread: sess.thread,
       context: {
-        page: "Eszett Playground: the session's canvas, where your cards appear",
+        page: box ? "Eszett Tandem: the canvas of your own cards, in the panel beside the chat" : "Eszett Playground: the session's canvas, where your cards appear",
         canvas: sess.cards.map((c) => `${c.n}. ${c.spec.type} · ${c.spec.title || ""} · ${c.state}${c.state === "done" && c.result ? ` — ${c.result.summary || ""}` : ""}`).join("\n") || "(empty: no card yet)",
         card: open ? `Card ${open.n} (${open.spec.type}) is open: the learner is working on it. Don't give its answers away.` : "",
         // What its photo shows (the picker's description of the photo it chose), so the teacher talks about the real picture.
@@ -448,7 +460,7 @@ async function canvas(view, sid) {
           const d = pics.filter((x) => x?.description).map((x, i) => `${pics.length > 1 ? `Picture ${i + 1}: ` : ""}${x.description}`);
           return d.length ? `Card ${c.n}'s photo${d.length > 1 ? "s" : ""}, as the app's picker saw ${d.length > 1 ? "them" : "it"} (for you: don't describe it for the learner): ${d.join(" ")}` : "";
         })(),
-        time: sess.status === "open" ? timeLine().trim() : "The session has ended.",
+        time: box ? "" : sess.status === "open" ? timeLine().trim() : "The session has ended.",
         looking_at: on && on !== open ? `The learner is looking back at card ${on.n} (${on.spec.type} · ${on.spec.title || ""}).` : "",
       },
       suggestions: sess.status === "open" && sess.cards.length ? ["Give me something to listen to next.", "Make it harder.", "Explain the grammar of the last card."] : [],
@@ -456,7 +468,7 @@ async function canvas(view, sid) {
   });
   paint();
   openAssistant();
-  if (!sess.cards.length && !store.get(ownKey(`pg.kicked.${sid}`), false)) {
+  if (!box && !sess.cards.length && !store.get(ownKey(`pg.kicked.${sid}`), false)) {
     store.set(ownKey(`pg.kicked.${sid}`), true);
     kickTimer = setTimeout(() => { tellTeacher(kickoff()); paintTail(); }, 250);
   }

@@ -83,8 +83,10 @@ function card(u, current) {
   const todo = Object.entries(u.skills || {}).filter(([, v]) => !v.ok).map(([k]) => SKILL_WORD[k]);
   const mark = u.clear ? `<span class="chip ok" title="${u.tested_out ? "Tested out" : u.clear_kept ? "Its Check was passed before units were measured as clear: it stays clear" : "Every skill at its bar"}">${ICONS.check}${u.tested_out ? "Tested out" : "Clear"}</span>`
     : u.started ? `<span class="unit-started">${u.mastered ? `<span class="unit-checked small" title="Check passed${u.best ? `, best ${Math.round(u.best * 100)}%` : ""}">${ICONS.check}Check</span>` : ""}<span title="${esc(`Started: ${ok} of ${sk.length} skills at their bar${todo.length ? `; still to do: ${todo.join(", ")}` : ""}`)}">${ring(sk.length ? ok / sk.length : u.progress, 22, 3)}</span></span>` : "";
+  // (Teacher mode, only once used: a unit done with the teacher is marked quietly beside its state)
+  const taught = u.teacher?.done_at ? `<span class="unit-taught" title="${esc(`Completed with your teacher on ${new Date(u.teacher.done_at * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`)}">${ICONS.users}</span>` : "";
   return `<a class="unit-card ${u.id === current ? "current" : ""} ${u.clear ? "mastered" : ""}" href="#/de/unit/${u.id}">
-    <div class="week-top"><span class="week-n">Unit ${u.n}</span>${mark}</div>
+    <div class="week-top"><span class="week-n">Unit ${u.n}</span>${taught ? `<span class="unit-started">${taught}${mark}</span>` : mark}</div>
     <span class="week-title">${esc(u.title)}</span>
     <span class="muted small">${esc(u.title_en)}</span>
     <span class="unit-gram small">${u.grammar.map((g) => esc(g.split(":")[0])).join(" · ")}</span>

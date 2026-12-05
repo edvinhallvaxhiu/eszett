@@ -13,6 +13,14 @@ Each thread's session id and what it last saw are kept in a JSON file, so thread
 
 A profile may want to know when a conversation pauses (left for another thread, idle IDLE_LEFT seconds after its last
 answer, or the app closing): it then defines chat_left(thread, session_id) (Eszett learns from the new turns).
+
+Optional profile hooks (each looked up with getattr, so a profile without them is untouched; Teacher mode's Coach,
+language/app/agentic.py, has them all):
+  on_turn(thread, role, text, origin)   a user message was written to the process ("user"), or a reply ended
+                                        ("assistant", with its whole text): the Coach keeps its conversation's log
+  on_compacted(thread, session_id)      the conversation was compacted (by /compact or by itself)
+  WANTS_SESSION = True                  context_block gets session=<the thread's session id or None>
+Thread "ag:<profile>" is Teacher mode's one endless conversation.
 """
 
 import json
@@ -65,6 +73,7 @@ class Assistant:
         self.idle = None  # the timer that tells the profile a conversation paused (_left)
         self.last_output = 0.0  # when the process last said anything (_watch)
         self.turn = 0  # counts the turns, so a watch on an earlier one lets go
+        self.reply = None  # the text of the reply being written, for on_turn (None while a compaction runs)
         self._enter("main")
 
     @property
@@ -160,6 +169,10 @@ class Assistant:
             "--strict-mcp-config",
             *getattr(self.learn.tutor, "CLI_ARGS", ()),
         ]
+        # What its Read rules cover but it may not read (Teacher mode's private plan): a deny wins over an allow.
+        deny = getattr(self.learn.tutor, "deny_rules", None)
+        if deny and deny():
+            cmd += ["--disallowedTools", ",".join(deny())]
         if self.model:
             cmd += ["--model", self.model]
         if resume and self.session_id:
@@ -290,6 +303,10 @@ class Assistant:
                 # It never got this message: the next one must send what this one would have.
                 self.hashes, self.prev_timed, self.roleplay, self.roleplay_count = before
                 raise RuntimeError("Could not reach the Claude process. " + "".join(self.stderr_tail[-5:]))
+            self.reply = []
+            learn, thread = self.learn, self.thread
+        # (after the lock: the hook takes the profile's locks, and a profile's lock is never held while waiting for this one)
+        self._hook(learn, "on_turn", thread, "user", text, origin)
         self._publish("assistant.user", {"text": text, "origin": origin, "context": sent, "gone": gone, "kind": kind,
                                             "contextBlock": block, "roleplay": self.roleplay})
 
@@ -306,6 +323,7 @@ class Assistant:
             self._ready()
             self.busy = True
             self.turn += 1  # (a compaction may be silent for long: not watched)
+            self.reply = None  # (its result is the summary, not a reply)
             self.hashes = {}  # the summary drops the page details: the next message sends them all again
             try:
                 # The tutor's /compact, with its instructions: keep an open item's key, hints and fix out of the summary.
@@ -333,6 +351,17 @@ class Assistant:
             self._publish("assistant.done", {"stopped": True, "timedOut": True})
             return
 
+    @staticmethod
+    def _hook(learn, name, *args):
+        """An optional profile hook (see the module docstring): never in the way of the conversation."""
+        fn = getattr(learn, name, None)
+        if not fn:
+            return
+        try:
+            fn(*args)
+        except Exception as exc:
+            print(f"[assistant] {name} failed:", exc)
+
     def _context(self, page):
         timed = bool(page.get("timed"))
         mode = "still" if timed and self.prev_timed else "on" if timed else "off" if self.prev_timed else ""
@@ -340,8 +369,10 @@ class Assistant:
         start = bool(rp) and (bool(page.get("roleplayStart")) or rp != self.roleplay)
         self.roleplay_count = 1 if start else self.roleplay_count + 1 if rp else 0
         rp_line = self.learn.roleplay_line(rp, self.roleplay, self.roleplay_count, start)
+        # (a profile that asks for it is told whether the thread has a session: Teacher mode recaps a lost one)
+        extra = {"session": self.session_id} if getattr(self.learn, "WANTS_SESSION", False) else {}
         block, kind, sent, gone, hashes = self.learn.context_block(
-            page.get("context"), page.get("label") or "", mode, self.hashes, rp_line)
+            page.get("context"), page.get("label") or "", mode, self.hashes, rp_line, **extra)
         if hashes is not None:
             self.hashes = hashes
         self.prev_timed = timed
@@ -395,6 +426,9 @@ class Assistant:
             meta = msg.get("compact_metadata") or {}
             self.hashes = {}  # compacted (on its own, too): the summary drops the page, so the next message sends it all
             self._publish("assistant.compacted", {"before": meta.get("pre_tokens"), "after": meta.get("post_tokens")})
+            learn, thread, session = self.learn, self.thread, self.session_id
+            if getattr(learn, "on_compacted", None):  # (on a thread of its own: it may take the profile's locks)
+                threading.Thread(target=self._hook, args=(learn, "on_compacted", thread, session), daemon=True).start()
         elif kind == "system" and msg.get("subtype") == "init":
             self.seen_init = True
             self.session_id = msg.get("session_id") or self.session_id
@@ -423,7 +457,9 @@ class Assistant:
                 btype = block.get("type")
                 if btype == "tool_use":
                     self._publish("assistant.tool", {"id": block.get("id"), "name": block.get("name"), "input": block.get("input")})
-                elif btype == "text" and not streamed:
+                if btype == "text" and self.reply is not None:
+                    self.reply.append(block.get("text", ""))
+                if btype == "text" and not streamed:
                     # No partial deltas (e.g. synthetic error messages): send whole text.
                     self._publish("assistant.text_start", {})
                     self._publish("assistant.text_delta", {"text": block.get("text", "")})
@@ -454,4 +490,7 @@ class Assistant:
             if lost:
                 self._publish("assistant.init", {"model": None, "session": None})
                 payload["message"] = "Claude Code no longer has this conversation (old ones are cleaned up), so the next message starts a new one."
+            reply, self.reply = self.reply, None
+            if reply is not None and not msg.get("is_error"):  # (the reply's whole text: every text block of the turn)
+                self._hook(self.learn, "on_turn", self.thread, "assistant", "\n\n".join(t for t in reply if t) or msg.get("result") or "", None)
             self._publish("assistant.done", payload)

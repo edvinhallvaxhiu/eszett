@@ -1,6 +1,6 @@
 """The German tutor's (deutsch._Tutor) Claude Code settings and context block.
 
-Eszett's assistant threads ("de", "de:<id>", "pg:...") run Claude Code with the settings below:
+Eszett's assistant threads ("de", "de:<id>", "pg:...", "ag:<id>") run Claude Code with the settings below:
   ENV, AUTH_KEYS, USER_SETTINGS    the Claude Code environment, and which sign-in keys of ~/.claude/settings.json it gets
   COMPACT                          the /compact command (with its instructions) the assistant's Summarize sends
   sections_of, context_block       the page's context as an <app-context> block, only what changed since the last message
@@ -99,8 +99,9 @@ def sections_of(context):
     return {str(k): steady(v) for k, v in context.items() if k != "timed"}
 
 
-def context_block(sections, label, mode, old, rp_line=""):
+def context_block(sections, label, mode, old, rp_line="", cap=None):
     """The app-context block for this message -> (block or "", kind, sections sent, sections gone, hashes).
+    cap: its length at most (CONTEXT_CHARS by default; Teacher mode's carries the course and its plan too).
     kind: "full" (no hashes yet in this session: all of it), "changes" (only the sections whose hash differs,
     plus a line naming the unchanged and the removed ones), "unchanged" (one short line), "off" (they
     switched it off: only the mode and role-play lines, if any, and the stored hashes stay)."""
@@ -119,8 +120,9 @@ def context_block(sections, label, mode, old, rp_line=""):
         lines += (["Unchanged since my last message: " + ", ".join(keep)] if keep else []) + (
             ["No longer on screen: " + ", ".join(k.replace("_", " ") for k in gone)] if gone else [])
     block = defang("\n".join(lines))
-    if len(block) > CONTEXT_CHARS:
-        block = block[:CONTEXT_CHARS] + "\n… (cut)"
+    cap = cap or CONTEXT_CHARS
+    if len(block) > cap:
+        block = block[:cap] + "\n… (cut)"
     return "<app-context>\n%s\n</app-context>" % block, kind, sent, gone, hashes
 
 

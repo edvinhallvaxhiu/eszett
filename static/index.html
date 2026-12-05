@@ -29,6 +29,7 @@
     </div>
     <nav class="nav-links fade-top" id="nav-de">
       <a class="nav-item" href="#/de" data-nav="de"><span data-icon="home"></span><span class="name">Today</span></a>
+      <a class="nav-item" href="#/de/tandem" data-nav="de/tandem de/teacher"><span data-icon="users"></span><span class="name">Tandem</span></a>
       <a class="nav-item" href="#/de/path" data-nav="de/path de/unit de/words de/level de/mix de/tests"><span data-icon="map"></span><span class="name">Course</span><span class="badge" id="badge-de-level"></span></a>
       <a class="nav-item" href="#/de/review" data-nav="de/review"><span data-icon="layers"></span><span class="name">Review</span><span class="badge" id="badge-de-review"></span></a>
       <a class="nav-item" href="#/de/vocab" data-nav="de/vocab"><span data-icon="book"></span><span class="name">Vocabulary</span></a>
@@ -44,6 +45,10 @@
 
   <main id="main">
     <button class="icon-btn" id="nav-expand" data-open-nav title="Show sidebar" data-icon="panelLeft"></button>
+    <!-- Tandem (Teacher mode): this area is the panel beside the chat when something is open; its slim header. -->
+    <div id="tm-pane-head"><span id="tm-pane-title"></span><span class="spacer"></span>
+      <button class="btn small ghost" id="tm-back" type="button"><span data-icon="arrowLeft"></span>Back to chat</button>
+      <button class="icon-btn" id="tm-close" type="button" title="Close" data-icon="x"></button></div>
     <div id="view"></div>
   </main>
 
@@ -58,6 +63,8 @@
       <span class="interview-badge" id="interview-badge" hidden>Help limited: exam in progress</span>
       <span class="mode-chip" id="mode-chip" hidden></span>
       <div class="spacer"></div>
+      <button class="btn small ghost" id="tm-plan" type="button" title="Your teacher's plan for today"><span data-icon="calendar"></span>Plan</button>
+      <button class="btn small ghost" id="tm-show" type="button">Show exercise<span data-icon="arrowRight"></span></button>
       <select id="model" hidden>
         <option value="">Default</option>
         <option value="opus">Opus</option>

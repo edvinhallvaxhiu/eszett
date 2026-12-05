@@ -41,6 +41,7 @@ function use(id) {
     lets it end what runs (a voice conversation's Claude process). */
 export function switchTo(id, flash) {
   session.set(KEY, id);
+  session.set("teacherMode", null); // (Teacher mode is a learner's own: the next one starts in the course, static/js/teacher-mode.js)
   if (flash) session.set(FLASH, flash);
   if (location.hash !== "#/de") location.hash = "#/de";
   setTimeout(() => location.reload(), 120);
@@ -49,6 +50,7 @@ export function switchTo(id, flash) {
 /** This window's profile was removed (in another window): ask again whose window it is. */
 export function profileGone() {
   session.set(KEY, null);
+  session.set("teacherMode", null);
   location.reload();
 }
 

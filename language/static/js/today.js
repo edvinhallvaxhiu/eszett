@@ -41,6 +41,7 @@ export async function render(view) {
       <div class="row-gap"><a class="btn primary" href="#/de/unit/a1-01/words">${ICONS.arrowRight}Start Unit 1: Hallo!</a><a class="btn" href="#/de/path">The whole course</a></div>
     </section>` : nextCard(plan)}
 
+    ${s.current?.teacher ? `<p class="muted small today-teacher" hidden></p>` : ""}
     ${s.unclear ? unclearNote(s.unclear) : ""}
 
     ${done.rows.length ? doneCard(done.rows) : ""}
@@ -59,6 +60,7 @@ export async function render(view) {
     e.currentTarget.remove();
   });
   $(".how-counted", view)?.addEventListener("click", howCounted);
+  teacherLine(view);
   refreshBadges(s);
   pageContext.set(() => ({
     label: "Deutsch · Today", thread: deThread(),
@@ -217,6 +219,19 @@ function unclearNote(u) {
   return `<a class="card unclear-note" href="${u.review ? "#/de/review" : `#/de/unit/${o.id}/${o.step || ""}`}">
     ${icon("layers")}<span><b>${u.n} units started and not clear yet.</b> <span class="muted">New units go easier once the earlier ones hold.
       ${tail}</span></span><span class="dr-mark">${ICONS.chevron}</span></a>`;
+}
+
+/** Teacher mode, once used (the current unit's status says so): one quiet line when the teacher has tasks open or
+    reminders due. No Claude call: ?peek=1 reads the plan as it stands and never starts the day's planner (opening
+    Teacher mode does that). */
+async function teacherLine(view) {
+  const p = $(".today-teacher", view);
+  if (!p) return;
+  const a = await de("ag/state?peek=1").catch(() => null);
+  const n = a?.used ? (a.tasks?.length || 0) + (a.timeline?.length || 0) : 0;
+  if (!n || !p.isConnected) return;
+  p.innerHTML = `<a href="#/de/tandem">Tandem: your teacher has ${n === 1 ? "1 thing" : `${n} things`} waiting</a>`;
+  p.hidden = false;
 }
 
 /** The countdown to the learner's exam (their goal in Memories), or an invitation to set one. */

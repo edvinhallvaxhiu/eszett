@@ -41,12 +41,22 @@ export async function render(view, id, step, g) {
   studyKind(step === "write" ? "write" : step === "read" || step === "real" ? "input" : "study");
   body.classList.remove("wide");
   cleanup = (await steps[step](body, ctx)) || null;
-  return { unmount() { stopSpeaking(); cleanup?.(); cleanup = null; } };
+  // Teacher mode: the teacher marked a section of this unit done (assistant.js): its meters show it at once.
+  const onTeacher = async (e) => {
+    if (e.detail?.unit && e.detail.unit !== id) return;
+    try { const r = await de("unit/" + id); paintClear(view, id, r.status); const pct = $("#unit-pct", view); if (pct) pct.innerHTML = progressText(r.status); } catch {}
+  };
+  window.addEventListener("teacher-plan", onTeacher);
+  return { unmount() { window.removeEventListener("teacher-plan", onTeacher); stopSpeaking(); cleanup?.(); cleanup = null; } };
 }
 
 /** Where the unit stands, in a few quiet words. */
 // (every step done: the clear row says what's left, so no "7 of 7 steps" beside "Words still to do")
-const progressText = (st) => (st.clear || st.done.length >= st.steps.length ? "" : st.done.length ? `${st.done.length} of ${st.steps.length} steps` : "");
+// (Teacher mode: a unit whose every section the teacher confirmed says so; only once Teacher mode was used)
+const progressText = (st) => (st.teacher?.done_at ? `<span title="${esc(`On ${shortDate(st.teacher.done_at)}`)}">Completed with your teacher</span>`
+  : st.clear || st.done.length >= st.steps.length ? "" : st.done.length ? `${st.done.length} of ${st.steps.length} steps` : "");
+/** A server time as "5 Dec" (this year) or "5 Dec 2025". */
+const shortDate = (ts) => { const d = new Date(ts * 1000); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(d.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" }) }); };
 
 // Unit clear (deutsch.py unit_skills): each skill's meter against its bar, linking to its step.
 const SKILL_NAME = { words: ["Words", "Words"], grammar: ["Grammar", "Grammar"], read: ["Read", "Reading"], speak: ["Speak", "Speaking"],
@@ -66,9 +76,12 @@ function clearRow(id, st, step) {
     : `<span class="clear-state">${esc(clearTodo(st))}</span>`;
   // Each meter: met ones carry a check, the others a hollow track filling towards the bar (not only a colour), and
   // the state is in the link's name for a screen reader.
-  const meters = sk.map(([k, v]) => `<a class="clear-m ${v.ok ? "ok" : ""} ${k === step ? "on" : ""}" href="#/de/unit/${id}/${v.step}" title="${esc(`${SKILL_NAME[k][0]}: ${v.hint}`)}"
-      aria-label="${esc(`${SKILL_NAME[k][0]}: ${v.ok ? "done" : "to do"}. ${v.hint}`)}">
-      <span>${SKILL_NAME[k][0]}</span>${v.ok && !v.kept ? `<em class="clear-ok" aria-hidden="true">${ICONS.check}</em>` : `<i aria-hidden="true"><b style="width:${v.ok ? 100 : Math.round(Math.min(1, v.score / (v.bar || 1)) * 100)}%"></b></i>`}</a>`).join("");
+  // Teacher mode (only once used): a section the teacher confirmed carries a small mark, and its title says when.
+  const taught = (k) => { const t = st.teacher?.skills?.[k]; return !t?.at ? "" : t.state === "done" ? `Confirmed by your teacher on ${shortDate(t.at)}.`
+    : `Your teacher confirmed it on ${shortDate(t.at)}; it has slipped below its bar since.`; };
+  const meters = sk.map(([k, v]) => `<a class="clear-m ${v.ok ? "ok" : ""} ${k === step ? "on" : ""}" href="#/de/unit/${id}/${v.step}" title="${esc(`${SKILL_NAME[k][0]}: ${v.hint}${taught(k) ? `. ${taught(k)}` : ""}`)}"
+      aria-label="${esc(`${SKILL_NAME[k][0]}: ${v.ok ? "done" : "to do"}. ${v.hint}${taught(k) ? `. ${taught(k)}` : ""}`)}">
+      <span>${SKILL_NAME[k][0]}</span>${st.teacher?.skills?.[k]?.state === "done" ? `<span class="clear-t" aria-hidden="true"></span>` : ""}${v.ok && !v.kept ? `<em class="clear-ok" aria-hidden="true">${ICONS.check}</em>` : `<i aria-hidden="true"><b style="width:${v.ok ? 100 : Math.round(Math.min(1, v.score / (v.bar || 1)) * 100)}%"></b></i>`}</a>`).join("");
   const test = st.clear ? "" : `<a class="clear-test ${step === "testout" ? "on" : ""}" href="#/de/unit/${id}/testout" title="Know this already? Pass the Check, a short talk and a short text">Test out</a>`;
   // (narrow screens: one short line, the meters open on tap)
   const todoN = sk.length - met;

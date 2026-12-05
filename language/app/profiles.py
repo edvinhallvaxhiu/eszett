@@ -6,7 +6,8 @@ profiles came in; new ones get `profiles/<id>/`. A removed profile's folder goes
 
 The page names its profile in an X-Profile header on every /api/de request (each window remembers its own); without
 one, the first profile answers. The course content, the speech recognizer (one Whisper worker) and the assistant
-bridge are shared; the German teacher's conversation is per profile (thread "de:<id>").
+bridge are shared; the German teacher's conversation is per profile (thread "de:<id>"), and so is Teacher mode's
+(thread "ag:<id>", agentic.py).
 """
 
 import datetime as dt
@@ -167,23 +168,30 @@ class Profiles:
     def for_thread(self, thread):
         """The assistant's profile for a German thread: "de" is the original learner's teacher (the conversation from
         before profiles), "de:<id>" another profile's. A removed profile's thread is a LookupError: never someone
-        else's teacher. "pg:<id>:<session>" is the Playground teacher of that learner's session."""
+        else's teacher. "pg:<id>:<session>" is the Playground teacher of that learner's session, "ag:<id>" their
+        Teacher-mode teacher (the Coach)."""
         if thread and thread.startswith("pg:"):  # a Playground session's teacher: "pg:<profile>:<session>"
             _, pid, sid = (thread.split(":", 2) + ["", ""])[:3]
             return self.api(pid).playground.teacher(sid)
+        if thread and thread.startswith("ag:"):  # Teacher mode's: "ag:<profile>"
+            return self.api(thread.split(":", 1)[1] or None).agentic.coach()
         pid = thread.split(":", 1)[1] if thread and ":" in thread else None
         return self.api(pid)
 
     def chat_left(self, thread, session):
         """A German conversation paused (assistant.py: left, idle, or the app closing): its learner's mind learns from
-        it. A Playground teacher's chat is learnt from with its session instead."""
+        it. A Playground teacher's chat is learnt from with its session instead; Teacher mode's as the tutor's (its
+        Coach leaves its private plan out)."""
         if not thread or thread.startswith("pg:"):
             return
         try:
-            api = self.for_thread(thread)
+            api = self.api(thread.split(":", 1)[1] or None) if thread.startswith("ag:") else self.for_thread(thread)
         except LookupError:
             return
-        api.chat_left(thread, session)
+        if thread.startswith("ag:"):
+            api.agentic.chat_left(thread, session)
+        else:
+            api.chat_left(thread, session)
 
     def shutdown(self):
         self.stt.shutdown()

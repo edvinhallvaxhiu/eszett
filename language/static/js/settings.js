@@ -30,6 +30,7 @@ export async function render(view) {
       <div class="set-row"><span title="Fewer on a day when the next days' reviews are already full">New words a day, at most</span>${seg("set-new", [...new Set([5, 10, 15, 20, 30, set.daily_new])].filter(Number.isFinite).sort((a, b) => a - b).map((n) => [n, String(n)]), set.daily_new)}</div>
       <div class="set-row"><span>The tutor explains in</span>${seg("set-lang", [["auto", "Auto (by level)"], ["en", "English"], ["de", "German"]], set.explain_lang)}</div>
       <div class="set-row"><span>Mistakes from speaking and writing</span>${seg("set-cards", [[true, "Become review cards"], [false, "Only in the debrief"]], set.auto_cards)}</div>
+      <div class="set-row"><span class="set-label">Background model<span class="muted small">Used for Tandem's daily plan and for keeping your memories</span></span>${seg("set-bg", [["", "Default", "Claude Code's own setting"], ["opus", "Opus"], ["sonnet", "Sonnet"], ["haiku", "Haiku"]], set.background_model ?? "sonnet")}</div>
     </section>
     <section class="card"><div class="card-head"><h3>Exam goal</h3></div><div id="set-exam"></div></section>
     <section class="card"><div class="card-head"><h3>Voice</h3></div>
@@ -47,7 +48,7 @@ export async function render(view) {
   </div></div>`;
 
   for (const [sel, key, conv] of [["#set-daily", "daily_minutes", Number], ["#set-reviews", "daily_reviews", Number], ["#set-new", "daily_new", Number], ["#set-lang", "explain_lang", String], ["#set-cards", "auto_cards", (v) => v === "true"],
-    ["#set-turns", "turns", String], ["#set-corr", "corrections", String], ["#set-model", "talk_model", String]])
+    ["#set-turns", "turns", String], ["#set-corr", "corrections", String], ["#set-model", "talk_model", String], ["#set-bg", "background_model", String]])
     $$(`${sel} button`, view).forEach((b) => b.onclick = async () => {
       $$(`${sel} button`, view).forEach((x) => x.classList.toggle("on", x === b));
       set[key] = conv(b.dataset.v);

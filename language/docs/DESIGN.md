@@ -457,6 +457,16 @@ it remembers from earlier sessions.
 - **Drills.** Any card can be saved (bookmark in its corner) and done again from Drills, filtered by skill and level;
   each attempt is kept and counts as evidence.
 
+## 9c. Tandem
+
+The sidebar's **Tandem** (`#/de/tandem`): one endless conversation (thread `ag:<profile>`) with a teacher who drives
+the course. The chat is the page, and whatever the teacher opens (the router's page area) floats in a panel beside it
+(`static/js/teacher-mode.js`); the teacher opens the course's own pages there with fenced blocks (`show`, `card`,
+`done`, `plan`, `mind`), applied when a reply ends (`static/js/assistant.js`), and hears "[App]" reports of what the
+learner finished. A section is marked done only while the course's measure says it is ready. Its private plan
+(reminders, a scratchpad, the day's tasks from a daily planner) is kept in `agentic/` and read by no other Claude
+process. The design and its decisions: [AGENTIC.md](AGENTIC.md).
+
 ## 10. Architecture
 
 Its own app and repository, **Eszett**: `app/server.py` (port 8766 with `./run.sh`, or 8778 in the Mac app,

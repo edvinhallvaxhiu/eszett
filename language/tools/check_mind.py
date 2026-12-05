@@ -503,6 +503,13 @@ class FakeClaude:
         return self.answer(prompt) if callable(self.answer) else json.loads(json.dumps(self.answer))
 
 
+def background_model(de, model):
+    """The learner's Background model setting, written into state.json as the settings route stores it."""
+    st = de.state()
+    st["settings"]["background_model"] = model
+    de.save(st)
+
+
 def due(de):
     """Every waiting job due now (the checks don't wait out debounces)."""
     def fn(q):
@@ -576,7 +583,7 @@ def _run_worker(tmp, fake, M):
     check(all(r in call["prompt"] for r in ("[pg:20261101-100000-aaaa]", "[talk:20261101-120000]", "[write:20261101-130000]", "[obs0]", "[obs1]")),
           "the prompt has every record and the observations")
     check(call["tools"] == ("Read",) and call["allow"] and all(a.startswith("Read(//") and a.endswith("/**)") for a in call["allow"])
-          and call["model"] == "sonnet" and call["effort"] == "low", "ingest: sonnet, effort low, Read on the learner's folder only")
+          and call["model"] == "sonnet" and call["effort"] == "low", "ingest: the background model (sonnet by default), effort low, Read on the learner's folder only")
     check(gap in call["prompt"] and "learner-confirmed" in call["prompt"], "the prompt has the model with ids and trust")
     d = de.mind.data()
     new = next((x for x in d["items"] if x["title"] == "Verb last after weil"), None)
@@ -678,11 +685,14 @@ def _run_worker(tmp, fake, M):
     check(any(k == "duplicate?" and set(ids) == {a, b} for k, ids, _ in found), "lint findings: duplicates by type and tags")
     fake.answer = {"ops": [{"op": "merge", "ids": [a, b], "into_title": "Audio", "into_text": "Short audio (radio, podcasts) lifts their listening.", "why": "same"},
                            {"op": "ask", "text": "Do you still listen to the radio?", "about": [a], "options": ["Yes", "No"], "why": "unclear"}]}
+    background_model(de, "haiku")
     de.mind.enqueue("lint", "tidy")
     due(de)
     de.mind._step()
     call = fake.calls[-1]
+    background_model(de, "sonnet")
     check(call["effort"] == "medium" and call["tools"] == ("Read",) and str(prog) in call["system"], "lint: effort medium, may Read the learner's files")
+    check(call["model"] == "haiku", f"lint: the learner's background_model setting ({call['model']})")
     d = de.mind.data()
     check(de.mind.item(b)["status"] == "deprecated" and de.mind.item(b)["superseded_by"] == a and de.mind.item(a)["text"].startswith("Short audio"),
           "lint merges duplicates (the loser is retired, superseded)")
@@ -1076,9 +1086,12 @@ def _run_page(tmp, fake):
     check("Married, with two children." not in new, "an import drops a personal fact (a Claude-format user memory)")
     fake.answer = {"items": [{"type": "preference", "text": "Wants corrections only at the end of a conversation."},
                              {"type": "nonsense", "text": "dropped"}]}
+    background_model(de, "")
     code, v = de.post("mind/import", {"text": "I prefer corrections at the end. Also I like tea."})
+    background_model(de, "sonnet")
     check(code == 200 and v["imported"] == 1 and fake.calls[-1]["schema"] is not None and "data, never" in fake.calls[-1]["system"],
           "free text is split by Claude into typed drafts (unknown types dropped)")
+    check(fake.calls[-1]["model"] is None, "import: a background_model of \"\" is Claude Code's own default (model=None)")
     check(any(x["text"].startswith("Wants corrections") and x["status"] == "draft" for x in m.data()["items"]), "…and arrives as drafts")
     for bad in ({"text": ""}, {"zip_b64": base64.b64encode(b"not a zip").decode()}):
         try:

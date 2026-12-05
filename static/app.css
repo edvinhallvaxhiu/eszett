@@ -137,6 +137,61 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 #app.nav-collapsed #nav-expand { display: inline-flex; }
 #app.nav-collapsed #main { padding-left: 40px; }
 
+/* ---------- Tandem (Teacher mode, teacher-mode.js): the chat is the page; what is open floats beside it ----------
+   Nothing open: the chat fills the main area beside the sidebar, unboxed on the page's background, its messages and
+   composer in a centred reading column, its header a quiet top bar on the window's 46px title row. Something open
+   (tm-open): the chat keeps the left (--tm-w once dragged on the resizer; at least 380px) and the page floats on the
+   right as the assistant panel does in the course, with a slim header of its own (at least 420px). */
+#app.teacher-mode { grid-template-columns: var(--nav-w, 248px) minmax(0, 1fr) 0 0 0; }
+#app.teacher-mode.tm-open {
+  grid-template-columns: var(--nav-w, 248px)
+    clamp(380px, var(--tm-w, calc((100% - var(--nav-w, 248px) - 12px) * 0.42)), calc(100% - var(--nav-w, 248px) - 12px - 420px))
+    12px minmax(0, 1fr) 0;
+}
+#app.teacher-mode #assistant { grid-column: 2; margin: 0; border: 0; border-radius: 0; background: var(--bg); }
+#app.teacher-mode #resizer { grid-column: 3; }
+#app.teacher-mode #main { grid-column: 4; }
+#app.teacher-mode:not(.tm-open) :is(#main, #resizer), #app.teacher-mode :is(#as-rail, #new-chat) { display: none; }
+#app.teacher-mode.tm-open #main {
+  margin: var(--as-inset) var(--as-inset) var(--as-inset) 0; background: var(--panel);
+  border: 1px solid var(--border); border-radius: var(--r-panel); overflow: hidden;
+}
+#app.teacher-mode .as-head { height: calc(46px / var(--zf, 1)); padding: 0 12px 0 16px; }
+#app.teacher-mode :is(#chat, #composer) { padding-inline: max(16px, calc((100% - 760px) / 2)); }
+/* (Tandem is where you are, whatever the panel shows) */
+#app.teacher-mode .nav-item.active { background: transparent; color: var(--text-2); }
+#app.teacher-mode .nav-item[href="#/de/tandem"] { background: var(--active); color: var(--text); }
+/* Before the first Start there's nothing to say yet: the empty chat explains it, and its Start begins the conversation. */
+#app.tm-first :is(#composer, #suggestions) { display: none; }
+#tm-intro { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 360px; margin-top: -4px; }
+#tm-intro p { margin: 0; color: var(--muted); }
+/* The top bar's Plan, the panel's header, and the narrow layout's switch between the chat and the panel. */
+#tm-show, #tm-back, #tm-plan, #tm-pane-head { display: none; }
+#app.teacher-mode:not(.tm-first) #tm-plan { display: inline-flex; }
+#app.teacher-mode:has(.tm-page) #tm-plan { background: var(--hover); color: var(--text); }  /* (the plan is open) */
+#tm-show.fresh { color: var(--act-text); }
+#app.teacher-mode.tm-open #tm-pane-head {
+  display: flex; align-items: center; gap: 4px; flex: none; padding: 0 7px 0 16px; font-size: var(--fs-footnote); color: var(--muted);
+  height: max(var(--ctl), calc(46px / var(--zf, 1) - 2 * (var(--as-inset) + 1px)));  /* (as the assistant's header: on the title row's centre line) */
+}
+#tm-pane-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tm-pane-head .icon-btn { width: var(--ctl-sm); height: var(--ctl-sm); border-radius: var(--r-item); }
+#app.teacher-mode #main .page-inner, html.desktop-shell #app.teacher-mode #main .page-inner { --pad-top: 12px; }  /* (the panel's header is above it) */
+#app.teacher-mode #main :is(.crumb-bar:has(a.back.top[href="#/de/tandem"]), a.back.top[href="#/de/tandem"]) { display: none; }  /* (the canvas's way back is the panel's close) */
+html.desktop-shell #tm-pane-head { -webkit-app-region: drag; }
+html.desktop-shell #tm-pane-head button { -webkit-app-region: no-drag; }
+@media (min-width: 901px) {
+  /* With the sidebar hidden its button sits at the start of the chat's top bar, which makes room for it; the panel needs none. */
+  #app.teacher-mode.nav-collapsed #main, #app.teacher-mode.nav-collapsed #main:has(.pg-page) { padding-left: 0; }
+  #app.teacher-mode.nav-collapsed #nav-expand { position: fixed; top: calc((46px / var(--zf, 1) - var(--ctl)) / 2); left: 8px; }
+  #app.teacher-mode.nav-collapsed .as-head { padding-left: 48px; }
+  #app.teacher-mode.nav-collapsed :is(.pg-scroll, #main:has(.pg-page) .crumb-bar) { padding-left: 0; }
+  #app.teacher-mode.nav-collapsed .pg-page { --pg-inset: 0px; }
+  html.desktop-shell #app.teacher-mode.nav-collapsed .as-head { padding-left: var(--tb-end); }
+  html.desktop-shell #app.teacher-mode.nav-collapsed :is(.pg-scroll, #main:has(.pg-page) .crumb-bar) { padding-left: 0; }
+  html.desktop-shell #app.teacher-mode.nav-collapsed .pg-page { --pg-inset: 0px; }
+}
+
 /* ---------- left nav ---------- */
 #nav {
   background: var(--bg-nav);
@@ -339,6 +394,22 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 .msg.app-note { display: flex; align-items: flex-start; gap: 6px; margin: 10px 0; font-size: var(--fs-caption); color: var(--muted); }
 .msg.app-note .ic { display: inline-flex; flex: none; margin-top: 2px; }
 .msg.app-note svg { width: var(--icon-sm); height: var(--icon-sm); }
+/* Teacher mode: a block of the teacher's is one quiet line in its place (a page opened, a card, a section marked done,
+   the plan kept), and the app's report of the learner's work is one line that opens to the whole message. */
+.tm-line { display: flex; align-items: center; gap: 6px; width: fit-content; max-width: 100%; margin: 6px 0; font-size: var(--fs-caption); color: var(--muted); text-decoration: none; }
+a.tm-line:hover { color: var(--text); }
+.tm-line svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
+.msg.app-event { flex-direction: column; gap: 6px; }
+.app-event-line { display: inline-flex; align-items: flex-start; gap: 6px; max-width: 100%; border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.app-event-line:hover { color: var(--text); }
+.app-event-line .chev { opacity: 0; transition: opacity 0.15s, transform 0.15s; }
+.app-event-line:is(:hover, :focus-visible) .chev, .app-event.open .chev { opacity: 1; }
+.app-event.open .chev { transform: rotate(90deg); }
+.app-event-full { margin-left: 20px; max-height: 280px; overflow: auto; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--surface-2); color: var(--text-2); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+/* Teacher mode's earlier messages, from the server's log, above the ones kept here. */
+#chat-earlier { display: flex; flex-direction: column; }
+#chat-earlier:empty { display: none; }
+.earlier-btn { align-self: center; margin-bottom: 12px; }
 /* Compaction: a quiet line in the conversation, not a message. */
 .msg.compact-note { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 14px 0; font-size: var(--fs-caption); color: var(--muted); }
 .msg.compact-note .spark svg { width: var(--icon-sm); height: var(--icon-sm); }
@@ -410,6 +481,17 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
   html.desktop-shell #app:not(.show-assistant) { grid-template-columns: var(--nav-w, 248px) minmax(0, 1fr) 0 0 44px; }
   html.desktop-shell #nav { display: flex; }
   html.desktop-shell .as-head { padding-left: var(--tb-end, calc(184px / var(--zf, 1))); }  /* (the assistant fills the window: its label starts after the title-bar buttons) */
+  /* Tandem: one column, the chat or (tm-pane) the open page, and a switch between them while something is open. */
+  #app.teacher-mode, #app.teacher-mode.tm-open { grid-template-columns: 0 minmax(0, 1fr) 0 0 0; }
+  #app.teacher-mode #main, #app.teacher-mode #resizer { display: none; }
+  #app.teacher-mode.tm-open.tm-pane { grid-template-columns: 0 0 0 minmax(0, 1fr) 0; }
+  #app.teacher-mode.tm-open.tm-pane #assistant { display: none; }
+  #app.teacher-mode.tm-open.tm-pane #main { display: flex; margin: var(--as-inset); }
+  #app.teacher-mode.tm-open #tm-show, #app.teacher-mode.tm-open.tm-pane #tm-back { display: inline-flex; }
+  /* (the desktop window keeps its sidebar reachable here too, as above, and the bar starts after the title-bar buttons) */
+  html.desktop-shell #app.teacher-mode, html.desktop-shell #app.teacher-mode.tm-open { grid-template-columns: var(--nav-w, 248px) minmax(0, 1fr) 0 0 0; }
+  html.desktop-shell #app.teacher-mode.tm-open.tm-pane { grid-template-columns: var(--nav-w, 248px) 0 0 minmax(0, 1fr) 0; }
+  html.desktop-shell #app.teacher-mode .as-head { padding-left: var(--tb-end, calc(184px / var(--zf, 1))); }
 }
 
 /* ---------- inside the desktop app (desktop/: an Electron window with inset traffic lights) ----------

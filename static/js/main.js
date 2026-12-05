@@ -2,6 +2,7 @@
 import { $, store, route, render, hydrateIcons, refreshBadges, setupFade, setupDropdowns, ICONS, APP, modKey, isMac } from "./core.js";
 import { initAssistant, onAssistantEvent } from "./assistant.js";
 import { connectEvents } from "./events.js";
+import { initTeacherMode, isTeacherMode, applyWidth, TEACHER_MIN, PANE_MIN } from "./teacher-mode.js";
 
 route(/^\/de$/, (v) => import("/language/js/today.js").then((m) => m.render(v)));
 route(/^\/de\/path$/, (v) => import("/language/js/path.js").then((m) => m.render(v)));
@@ -32,6 +33,9 @@ route(/^\/de\/mind$/, (v) => import("/language/js/mind.js").then((m) => m.render
 route(/^\/de\/mind\/wiki(?:\/(.+))?$/, (v, path) => import("/language/js/mindwiki.js").then((m) => m.render(v, path)));
 route(/^\/de\/playground(?:\/([\w-]+))?$/, (v, sid) => import("/language/js/playground.js").then((m) => m.render(v, sid)));
 route(/^\/de\/drills(?:\/([\w-]+))?$/, (v, id) => import("/language/js/drills.js").then((m) => m.render(v, id)));
+// Tandem (Teacher mode): the chat alone, or its plan in the panel; #/de/teacher is its old address.
+route(/^\/de\/tandem(?:\/(plan))?$/, (v, sub) => import("/language/js/teacher.js").then((m) => m.render(v, sub)));
+route(/^\/de\/teacher(?:\/(plan))?$/, (v, sub) => { location.replace("#/de/tandem" + (sub ? "/" + sub : "")); });
 
 /* ---------- theme: system, light, dark ---------- */
 const THEMES = ["system", "light", "dark"];
@@ -50,6 +54,7 @@ function setupLayout() {
   // Eszett: the page keeps its width. In a small window the assistant starts closed, and opening it hides the sidebar.
   const german = APP === "language";
   if (store.get("assistantOpen", german ? window.innerWidth >= WIDE_ENOUGH : true) === false) app.classList.remove("show-assistant");
+  if (german) initTeacherMode(); // (this window's Teacher mode, as a reload left it: before the first page renders)
   if (store.get("navCollapsed", false)) app.classList.add("nav-collapsed");
   const w = store.get("assistantWidth", null);
   if (w && !german) app.style.setProperty("--as-w", w + "px");
@@ -58,7 +63,9 @@ function setupLayout() {
     // A width they dragged to is kept while it fits; otherwise a share of the window.
     const dragged = store.get("assistantWidth", null);
     app.style.setProperty("--as-w", Math.round(dragged ? Math.min(dragged, Math.max(320, window.innerWidth * 0.45)) : Math.min(400, Math.max(320, window.innerWidth * 0.36))) + "px");
-    const tight = (!!window.desktopShell && window.innerWidth <= 900) || (window.innerWidth < 1200 && app.classList.contains("show-assistant")); // (900: app.css's narrow layout)
+    // (Tandem with nothing open: the chat is the page, so the sidebar has room beside it)
+    const beside = app.classList.contains("show-assistant") && !(app.classList.contains("teacher-mode") && !app.classList.contains("tm-open"));
+    const tight = (!!window.desktopShell && window.innerWidth <= 900) || (window.innerWidth < 1200 && beside); // (900: app.css's narrow layout)
     if (tight !== app.classList.contains("nav-auto")) {
       app.classList.toggle("nav-auto", tight);
       app.classList.toggle("nav-collapsed", tight || store.get("navCollapsed", false));
@@ -73,11 +80,22 @@ function setupLayout() {
     if (e.target.closest("[data-open-nav]")) { app.classList.remove("nav-collapsed"); store.set("navCollapsed", false); }
   });
   const resizer = $("#resizer");
-  if (german) resizer.addEventListener("dblclick", () => { store.set("assistantWidth", 400); fit(); });
+  // (Teacher mode: the chat is on the left, so the resizer works mirrored, with a width of its own; a double click goes
+  // back to the default share, about half the space beside the sidebar)
+  if (german) resizer.addEventListener("dblclick", () => {
+    if (isTeacherMode()) { store.set("teacherWidth", null); applyWidth(); return; }
+    store.set("assistantWidth", 400); fit();
+  });
   resizer.addEventListener("mousedown", (e) => {
     e.preventDefault();
     resizer.classList.add("dragging");
+    const teacher = isTeacherMode(), left = $("#assistant").getBoundingClientRect().left;
     const move = (ev) => {
+      if (teacher) {
+        const width = Math.round(Math.max(TEACHER_MIN, Math.min(ev.clientX - left, window.innerWidth - left - 12 - PANE_MIN)));
+        store.set("teacherWidth", width);
+        return applyWidth();
+      }
       const width = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth * (german ? 0.45 : 0.6));
       app.style.setProperty("--as-w", width + "px");
       store.set("assistantWidth", Math.round(width));
