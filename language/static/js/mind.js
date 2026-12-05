@@ -2,7 +2,9 @@
 // A line on the learner's exam goal (the form is in Settings); what Claude knows, by section, each item with its confidence, how far it's established and
 // where it was seen, with Edit, Pin, Private and Forget (optional: nothing here waits for the learner), its evidence and
 // its history with Undo; then what Claude's upkeep did (Activity), what was retired, what's blocked from being
-// relearnt, and its queue. Exports and import at the foot.
+// relearnt, and its queue. Exports and import at the foot. Once Tandem was used, a Tandem tab: the teacher's own working
+// notes there (its notes, today's tasks, its reminders, the sections it marked done; GET ag/memory), each task and
+// reminder removable by the learner (POST ag/memory/remove: the teacher sees that it was).
 import { $, $$, esc, icon, ICONS, pageContext, toast, modal, confirmDialog, popupMenu, ago, bar, store, plural, refreshBadges } from "/js/core.js";
 import { de, onServer, studyKind, profileId, ownKey, deThread, hubTabs, fold, fmtDate, fmtDuration } from "./common.js";
 
@@ -98,8 +100,10 @@ export async function render(view) {
   studyKind("browse");
   const st = { d: null, titles: {}, tab: store.get(ownKey("mind.tab"), "known"), open: new Set(), details: {}, editing: null,
     stale: false, log: null, folds: { gap: true }, all: new Set() };
-  const [d, pg] = await Promise.all([de("mind"), de("pg/sessions").catch(() => ({ sessions: [] }))]);
+  const [d, pg, tm] = await Promise.all([de("mind"), de("pg/sessions").catch(() => ({ sessions: [] })), de("ag/memory").catch(() => null)]);
   st.d = d;
+  st.tm = tm?.used ? tm : null; // (Tandem's part: only once it was used)
+  if (st.tab === "tandem" && !st.tm) st.tab = "known";
   for (const s of pg.sessions || []) st.titles[s.id] = s.title || s.focus || "";
 
   view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner mk-page">
@@ -120,7 +124,8 @@ export async function render(view) {
       return;
     }
     const y = $(".page", view).scrollTop;
-    body.innerHTML = goalLine(d) + `<div class="mk-tabs" role="tablist"><span class="seg">${TABS.map(([k, l]) =>
+    const tabs = st.tm ? [TABS[0], ["tandem", "Tandem"], ...TABS.slice(1)] : TABS;
+    body.innerHTML = goalLine(d) + `<div class="mk-tabs" role="tablist"><span class="seg">${tabs.map(([k, l]) =>
         `<button role="tab" data-tab="${k}" class="${st.tab === k ? "on" : ""}">${l}${tabCount(k)}</button>`).join("")}</span></div>
       <div id="mk-tab">${tabBody()}</div>` + footer();
     $(".page", view).scrollTop = y;
@@ -184,9 +189,39 @@ export async function render(view) {
     if (node && info) node.innerHTML = detailHtml(info.item, info.history);
   };
 
+  /* ----- Tandem: the teacher's working notes ----- */
+  const STATUS = { open: "", done: "Done today", deferred: "Put off", dropped: "Dropped" };
+  const tandemBody = () => {
+    const m = st.tm, rem = m.reminders;
+    const rm = (kind, id) => `<button class="icon-btn" data-tm-remove="${kind}" data-tm-id="${esc(id)}" title="Remove from your teacher's plan">${ICONS.trash}</button>`;
+    const line = (bits) => bits.filter(Boolean).map(esc).join(" · ");
+    const card = (title, inner) => `<section class="card"><div class="card-head"><h3>${title}</h3></div>${inner}</section>`;
+    const tasks = m.tasks.map((t) => `<div class="mk-simple"><span><b>${esc(t.text)}</b><span class="muted small">${line([
+        t.removed ? "Removed by you" : STATUS[t.status], t.why, t.target, t.by === "teacher" ? "added by your teacher" : ""])}</span></span>
+      ${t.status === "open" ? rm("task", t.id) : ""}</div>`).join("");
+    const due = rem.due.map((x) => `<div class="mk-simple"><span><b>${esc(x.text)}</b><span class="muted small">${line([
+        x.late_days ? `${x.when}, ${x.late_days} day${x.late_days === 1 ? "" : "s"} late` : x.when, x.target])}</span></span>${rm("reminder", x.id)}</div>`).join("");
+    const waiting = rem.waiting.map((x) => `<div class="mk-simple"><span><b>${esc(x.text)}</b><span class="muted small">${line([
+        x.when, x.until ? `until ${x.until}` : "", x.target])}</span></span>${rm("reminder", x.id)}</div>`).join("");
+    const closed = rem.closed.map((x) => `<div class="mk-simple tm-closed"><span><span>${esc(x.text)}</span><span class="muted small">${line([
+        x.removed ? "Removed by you" : x.status === "done" ? "Done" : "Dropped", x.closed])}</span></span></div>`).join("");
+    const units = m.units.map((u) => `<div class="mk-simple"><span><b>${esc(u.label)}</b><span class="muted small">${line([
+        u.done_at ? `Completed with your teacher on ${u.done_at}` : "",
+        ...u.sections.map((x) => `${SECTION_LABEL[x.section] || x.section} on ${x.at}${x.state === "open" ? " (slipped since)" : ""}`)])}</span></span></div>`).join("");
+    return `<p class="muted small mk-hint">Your teacher's own working notes in Tandem: what it plans and wants to come back to. You can remove a task or a reminder you don't want; it sees that you did. To clear them all, reset Tandem in <a href="#/de/settings">Settings</a>.</p>
+      ${m.notes ? card("Its notes", `<p class="tm-notes">${esc(m.notes)}</p>`) : ""}
+      ${card("Today", tasks || `<p class="muted small">No tasks today yet.</p>`)}
+      ${card("Reminders", (due ? `<span class="eyebrow">Due</span>${due}` : "") + (waiting ? `<span class="eyebrow">Coming up</span>${waiting}` : "")
+        + (!due && !waiting ? `<p class="muted small">Nothing waiting.</p>` : "")
+        + (closed ? `<div data-sec="tmclosed">${fold("Closed in the last two weeks", closed, { open: !!st.folds.tmclosed, meta: String(rem.closed.length) })}</div>` : ""))}
+      ${units ? card("Done with your teacher", units) : ""}`;
+  };
+  const SECTION_LABEL = { words: "Words", grammar: "Grammar", read: "Reading", speak: "Speaking", write: "Writing", check: "The Check" };
+
   /* ----- tabs ----- */
   const tabBody = () => {
     const d = st.d;
+    if (st.tab === "tandem" && st.tm) return tandemBody();
     if (st.tab === "known") {
       const live = d.items.filter((x) => x.status !== "deprecated");
       const full = SECTIONS.map(([k, title, types, hint]) => [k, title, hint, live.filter((x) => types.includes(x.type))
@@ -281,6 +316,16 @@ export async function render(view) {
     if (!t || !root.contains(t)) return;
     const rowEl = t.closest(".mk-row, .mk-simple"), id = rowEl?.dataset.id;
     if (t.dataset.tab) { st.tab = t.dataset.tab; store.set(ownKey("mind.tab"), st.tab); return paint(); }
+    if (t.dataset.tmRemove) {
+      const kind = t.dataset.tmRemove, tid = t.dataset.tmId;
+      const x = kind === "task" ? st.tm.tasks.find((y) => y.id === tid) : [...st.tm.reminders.due, ...st.tm.reminders.waiting].find((y) => y.id === tid);
+      const ok = await confirmDialog({ title: kind === "task" ? "Remove this task?" : "Remove this reminder?", ok: "Remove", danger: true,
+        body: `“${x?.text || ""}” comes off your teacher's plan. It sees that you removed it, so it won't simply bring it back.` });
+      if (!ok) return;
+      t.disabled = true;
+      try { st.tm = await de("ag/memory/remove", { kind, id: tid }); paint(); toast("Removed"); } catch (err) { toast(err.message); t.disabled = false; }
+      return;
+    }
     if (t.dataset.toggle !== undefined) {
       const open = !st.open.has(id);
       open ? st.open.add(id) : st.open.delete(id);
@@ -414,8 +459,22 @@ export async function render(view) {
 
   paint();
   let timer;
+  let tmTimer;
   const off = onServer((type, data) => {
-    if (type !== "de.mind" || (data.profile && data.profile !== profileId())) return;
+    if (data?.profile && data.profile !== profileId()) return;
+    if (type === "de.agentic" && data.do !== "open") { // (the teacher changed its plan: the Tandem tab follows)
+      clearTimeout(tmTimer);
+      tmTimer = setTimeout(async () => {
+        const tm = await de("ag/memory").catch(() => null);
+        if (!tm) return;
+        const had = !!st.tm;
+        st.tm = tm.used ? tm : null;
+        if (st.tab === "tandem" && !st.tm) st.tab = "known";
+        if (!st.editing && (had || st.tm)) paint();
+      }, 400);
+      return;
+    }
+    if (type !== "de.mind") return;
     clearTimeout(timer);
     timer = setTimeout(reload, 400); // a burst of writes (an ingest, then its render) repaints once
   });
@@ -424,5 +483,5 @@ export async function render(view) {
       exam: st.d.exam ? `${st.d.exam.exam} ${st.d.exam.level} on ${st.d.exam.date}` : "none set",
       mind_rev: st.d.index_rev },
     suggestions: ["Is anything here wrong or out of date?", "What should I work on first, given all this?", "Explain my biggest gap with examples."] }));
-  return { unmount() { off(); clearTimeout(timer); } };
+  return { unmount() { off(); clearTimeout(timer); clearTimeout(tmTimer); } };
 }

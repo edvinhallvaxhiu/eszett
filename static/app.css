@@ -164,8 +164,11 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 /* (Tandem is where you are, whatever the panel shows) */
 #app.teacher-mode .nav-item.active { background: transparent; color: var(--text-2); }
 #app.teacher-mode .nav-item[href="#/de/tandem"] { background: var(--active); color: var(--text); }
-/* The empty chat's one line on what Tandem costs (it goes with the empty state once there are messages). */
-#tm-usage { margin-top: -8px; }
+/* Tandem's empty chat: the spark and one short line, together in the middle of the chat; nothing else (assistant.js). */
+#chat-empty.tm-empty { min-height: 100%; justify-content: center; gap: 12px; padding: 0 0 8vh; }
+#chat-empty.tm-empty :is(h2, .suggestions) { display: none; }
+#chat-empty.tm-empty .spark.big svg { width: var(--icon-lg); height: var(--icon-lg); }
+#chat-empty.tm-empty p { margin: 0; color: var(--text-2); font: 400 var(--fs-title)/1.3 var(--serif); letter-spacing: -0.01em; }
 /* The top bar's Plan, the panel's header, and the narrow layout's switch between the chat and the panel. */
 #tm-show, #tm-back, #tm-plan, #tm-days, #tm-model, #tm-pane-head, #tm-rail-box { display: none; }
 #app.teacher-mode :is(#tm-plan, #tm-days, #tm-model) { display: inline-flex; }

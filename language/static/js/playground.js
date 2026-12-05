@@ -311,7 +311,8 @@ async function canvas(view, sid, opts = {}) {
       const errs = (done.result?.errors || result.errors || []).filter((e) => e.wrong && e.right).slice(0, 6);
       const what = s.type === "choice" ? `They chose: "${result.choice}". Make that the next card.` : (done.result?.summary || result.summary || "") +
         (errs.length ? `\nTheir errors:\n${errs.map((e) => `- ${e.wrong} → ${e.right}${e.topic ? ` (${e.topic})` : ""}`).join("\n")}` : "");
-      tellTeacher(box ? `[App] Card ${card.n} (${s.type} · ${s.title || ""}) done. ${what}`
+      const took = box && done.done_at && card.created ? Math.round((done.done_at - card.created) / 60) : null; // (minutes, from the server's times)
+      tellTeacher(box ? `[App] Card ${card.n} (${s.type} · ${s.title || ""}) done${took != null ? `, took ${took < 1 ? "under a minute" : took === 1 ? "1 min" : `${took} min`}` : ""}. ${what}`
         : `[Playground] Card ${card.n} (${s.type} · ${s.title || ""}) done. ${what}\nAdd the next card.`);
     }
   };
@@ -319,8 +320,15 @@ async function canvas(view, sid, opts = {}) {
   const paintCard = async (card, slot) => {
     if (past && card.state !== "done") { // (left unfinished that day: what it was, and Do it again under it)
       const [label, ic] = TYPES[card.spec.type] || [card.spec.type, "spark"];
-      slot.innerHTML = `<article class="pg-card pg-past"><div class="pg-card-kind">${icon(ic)}<span>${card.n} · ${esc(label)}</span></div>
+      // (it can still be kept for later, as any card: its bookmark, as the card frame draws it)
+      slot.innerHTML = `<article class="pg-card pg-past"><div class="pg-card-head"><div class="pg-card-kind">${icon(ic)}<span>${card.n} · ${esc(label)}</span></div>
+          ${META.has(card.spec.type) ? "" : `<div class="pg-card-tools"><button type="button" class="icon-btn pg-save ${card.drill ? "on" : ""}" title="${card.drill ? "Saved" : "Save to do again later"}">${ICONS.bookmark}</button></div>`}</div>
         <h3 class="pg-card-title de-text">${esc(card.spec.title || "")}</h3><p class="muted small">Not finished that day. Do it again to work on it today.</p></article>`;
+      $(".pg-save", slot)?.addEventListener("click", async (e) => {
+        const b = e.currentTarget;
+        if (b.classList.contains("on")) return;
+        try { await ctxFor(card).onSaveDrill(); b.classList.add("on"); b.title = "Saved"; } catch (err) { toast(err.message); }
+      });
       return;
     }
     const host = document.createElement("article");
@@ -536,7 +544,7 @@ async function canvas(view, sid, opts = {}) {
         looking_at: on && on !== open ? `The learner is looking back at card ${on.n} (${on.spec.type} · ${on.spec.title || ""}).` : "",
         past_day: past ? `These are the cards of ${opts.day}, a past day, to look back at: unfinished ones can't be done here; Do it again sets one on today's canvas.` : "",
       },
-      suggestions: sess.status === "open" && sess.cards.length ? ["Give me something to listen to next.", "Make it harder.", "Explain the grammar of the last card."] : [],
+      suggestions: !box && sess.status === "open" && sess.cards.length ? ["Give me something to listen to next.", "Make it harder.", "Explain the grammar of the last card."] : [],
     };
   });
   paint();

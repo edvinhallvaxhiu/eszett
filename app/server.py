@@ -237,6 +237,10 @@ def make_handler(app):
                     self.send_header("Cache-Control", "private, max-age=86400")
                     self.end_headers()
                     return self.wfile.write(data)
+                if sub == "ag/reset" and method == "POST":  # Tandem starts over: its conversation (and its memory)
+                    api = profiles.api(self.headers.get("X-Profile") or None)
+                    app.assistant.drop_thread(api.agentic.thread())  # (a reply in flight is stopped)
+                    return self.send_json(api.agentic.reset(bool(body.get("memory")), profiles.base / "profiles" / ".trash"))
                 if sub.startswith("pg/session/") and sub.endswith("/delete") and method == "POST":
                     pid = self.headers.get("X-Profile") or None
                     out = profiles.api(pid).playground.delete(sub.split("/")[2])

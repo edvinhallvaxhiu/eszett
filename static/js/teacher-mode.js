@@ -243,6 +243,14 @@ export function noteReported() { if (opened) { opened = null; saveOpened(); } se
    is opened or reported. */
 let left = null; // the label of what the teacher opened and the learner closed without a result
 function setLeft(label) { left = label || null; ses.set(own("left"), left); }
+/** Tandem was reset (Settings): what this window kept about it goes (what was reported, opened, shown, left; the day of
+    cards on screen). */
+export function forgetTandemWindow() {
+  for (const k of ["upto", "opened", "screen", "left"]) ses.set(own(k), null);
+  opened = null;
+  left = null;
+  cardDay = null;
+}
 export const leftNote = () => (left ? `The learner closed "${left}", which you opened, without finishing it. No need to mention it unless it matters for what's next.` : "");
 
 const pathOf = (h) => String(h || "").replace(/^#/, "").split("?")[0].replace(/\/+$/, "");

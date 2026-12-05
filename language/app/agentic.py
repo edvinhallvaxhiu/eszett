@@ -96,7 +96,8 @@ WORK = {"step": "Unit step", "check": "Check", "words": "Words", "speak": "Speak
         "sheet-practice": "Cheat-sheet practice", "tests": "Practice test"}
 # Server sections that come and go: their absence isn't "no longer on screen" (dropped from the hashes instead).
 TRANSIENT = ("since_last_time", "recent_chat")
-SECTION_ORDER = ("today", "since_last_time", "course", "open_card", "tasks", "timeline", "scratchpad", "reviews", "recent_chat")
+NOW_PAUSE = 20 * 60  # a gap since the learner's last message worth saying (a normal back-and-forth says nothing)
+SECTION_ORDER = ("today", "now", "since_last_time", "course", "open_card", "tasks", "timeline", "scratchpad", "reviews", "recent_chat")
 BLOCKS = re.compile(r"```(plan|card|done|show|mind)\s*.*?```", re.S)  # the teacher's blocks, in a recap: one word each
 
 
@@ -1344,6 +1345,7 @@ class Agentic:
         out["today"] = {"date": today.isoformat(), "weekday": today.strftime("%A"),
                         "last_teacher_mode_day": f"{last_day} ({'yesterday' if ago == 1 else f'{ago} days ago'})"
                         if last_day else "none before today: this is your first day together"}
+        out["now"] = self._now_line()  # (changes every message, by design: one or two short lines of its own)
         since = self._since(st, data)
         if since:
             out["since_last_time"] = since
@@ -1404,6 +1406,47 @@ class Agentic:
         when = f"due {v['due']}" if v["due"] else self._when_text(v["when"]).removeprefix("for ") + ": it happened"
         return (f"{v['id']}: {v['text']}" + (f" [target {tgt}]" if tgt else "") + f" · {when}, {late}" +
                 (f" · expires {v['until']}" if v.get("until") else "") + ("".join(f"\n  note: {n}" for n in v["notes"])))
+
+    @staticmethod
+    def _part_of_day(h):
+        return "night" if h < 5 or h >= 22 else "morning" if h < 12 else "afternoon" if h < 18 else "evening"
+
+    def _last_learner_ts(self):
+        """When the learner last wrote in this conversation (chat.jsonl's last turn of theirs, read from its end)."""
+        try:
+            with open(self.chat_path, "rb") as f:
+                f.seek(0, os.SEEK_END)
+                f.seek(max(0, f.tell() - 65536))
+                lines = f.read().decode("utf-8", "replace").splitlines()
+        except OSError:
+            return None
+        for line in reversed(lines):
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(r, dict) and r.get("role") == "user" and r.get("origin") in (None, "learner") and isinstance(r.get("ts"), (int, float)):
+                return r["ts"]
+        return None
+
+    def _now_line(self):
+        """The `now` section: the local time with the part of the day, and how long since the learner's last message
+        when that's more than NOW_PAUSE ("3 h 10 min ago", "yesterday at 21:40")."""
+        now = dt.datetime.fromtimestamp(_now())
+        line = f"{now:%H:%M} ({self._part_of_day(now.hour)})"
+        last = self._last_learner_ts()
+        if last and _now() - last > NOW_PAUSE:
+            then = dt.datetime.fromtimestamp(last)
+            days = (now.date() - then.date()).days
+            if days == 0:
+                mins = int((_now() - last) // 60)
+                ago = f"{mins // 60} h {mins % 60} min ago" if mins >= 60 else f"{mins} min ago"
+            elif days == 1:
+                ago = f"yesterday at {then:%H:%M}"
+            else:
+                ago = f"{days} days ago ({then.date().isoformat()} at {then:%H:%M})"
+            line += f"; their last message was {ago}"
+        return line
 
     def _backlog(self, data):
         """The waiting reminders, soonest first (dated ones, then those waiting for an event), BACKLOG_SHOWN at most and
@@ -1471,6 +1514,10 @@ class Agentic:
         if rv:
             again = sum(1 for r in rv if r.get("grade") == 1)
             out["reviews_done"] = f"{len(rv)} review answers ({again} Again)"
+        gone = [f"reminder {x['id']}: {_clean(x['text'], 80)}" for x in data["timeline"] if x.get("removed_by") == "learner" and (x.get("closed") or 0) > t0]
+        gone += [f"task {t['id']}: {_clean(t.get('text'), 80)}" for t in data["tasks"] if t.get("removed_by") == "learner" and (t.get("closed") or 0) > t0]
+        if gone:  # (on their Memories page: they don't want it; don't bring it back as it was)
+            out["removed_by_the_learner"] = gone
         before = seen.get("states") or {}
         now_states = self._snapshot(st, data)
         changed = [f"{u} {k}: {before[u][k]} → {s}" for u, ks in now_states.items() if u in before
@@ -1589,6 +1636,8 @@ class Agentic:
                 seen["day"] = today
             seen["ts"] = _now()
             seen["states"] = self._snapshot(st, data)
+            if not data.get("used"):  # (a turn is use, whatever the window did: one still in Tandem when its
+                data["used"] = _now()  # store was moved away never calls ag/enter again)
         self._mutate(fn)
 
     # -- requests (deutsch.py hands every "ag/…" path here) ------------------------------------------------
@@ -1632,6 +1681,8 @@ class Agentic:
             return 200, self.chat_page(query.get("before"), query.get("limit"))
         if path == "ag/cards":
             return 200, self.card_days()
+        if path == "ag/memory":
+            return 200, self.memory_view()
         return 404, {"error": "Not found"}
 
     def post(self, path, req):
@@ -1640,7 +1691,137 @@ class Agentic:
             return 200, self.enter()
         if path == "ag/again":  # (the page's "Do it again": the learner's own choice; the teacher's are tools)
             return 200, self.again(req.get("ref"))
+        if path == "ag/memory/remove":  # (the Memories page: the learner removes a reminder or a task)
+            return 200, self.memory_remove(req.get("kind"), req.get("id"))
+        # (ag/reset is server.py's: it drops the conversation's assistant thread too)
         return 404, {"error": "Not found"}
+
+    # -- the learner's view of the plan (the Memories page) and Reset (Settings) ----------------------------------
+
+    def _target_label(self, t):
+        t = t or {}
+        uid = t.get("unit")
+        if not uid or uid not in self.de.meta:
+            return t.get("point") or ""
+        m = self.de.meta[uid]
+        sec = {"words": "words", "grammar": "grammar", "read": "reading", "speak": "speaking", "write": "writing", "check": "the Check"}.get(t.get("section"))
+        return f"Unit {m['n']} ({m['level']}): {m['title']}" + (f", {sec}" if sec else "")
+
+    def _trigger_text(self, w):
+        """A reminder's event in plain words: "when unit 6 is done", "after your next speaking session"."""
+        if not w:
+            return ""
+        (k, v), = w.items()
+        unit = lambda uid: f"unit {self.de.meta[uid]['n']} ({self.de.meta[uid]['level']})" if uid in self.de.meta else str(uid)
+        if k == "unit_done":
+            return f"when {unit(v)} is done"
+        if k == "section_ready":
+            sec = {"words": "its words", "grammar": "its grammar", "read": "its reading", "speak": "its speaking", "write": "its writing",
+                   "check": "its Check"}.get(v[1], v[1])
+            return f"when {unit(v[0])} has {sec} ready"
+        return {"speak": "after your next speaking session", "write": "after your next writing", "review": "after your next review",
+                "playground": "after your next Playground card", "check": "after your next Check"}.get(v, f"after your next {v}")
+
+    def memory_view(self):
+        """GET ag/memory: the teacher's working notes as the learner sees them on the Memories page, in display order.
+        {used, notes, tasks: [{id, text, why, status, day, by, target}] (open first, then closed today), reminders: {due:
+        [{id, text, when, late_days, target, notes}], waiting: [... soonest first, then events], closed: [{id, text, status,
+        closed}] (14 days)}, units: [{unit, label, done_at, sections: [{section, at, state}]}]}."""
+        data = self.data()
+        today = _day().isoformat()
+        st = self.de.state()
+        tasks = [t for t in data["tasks"] if t.get("status") == "open"]
+        tasks += [t for t in data["tasks"] if t.get("status") in ("done", "deferred", "dropped") and (t.get("closed") or 0)
+                  and _date(t["closed"]).isoformat() == today and t not in tasks]
+        out_tasks = [{"id": t["id"], "text": t.get("text"), "why": t.get("why") or "", "status": t.get("status"), "day": t.get("day"),
+                      "by": t.get("by") or "planner", "removed": t.get("removed_by") == "learner", "target": self._target_label(t.get("target"))}
+                     for t in tasks]
+        due = [{**{k: v for k, v in self._item_view(x).items() if k in ("id", "text", "late_days", "notes")},
+                "when": f"due {_nice(x['due'])}" if x.get("due") else self._trigger_text(x.get("when")) + ": it happened",
+                "target": self._target_label(x.get("target"))} for x in self._due_items(data)]
+        wait = sorted((x for x in data["timeline"] if x["status"] == "waiting"),
+                      key=lambda x: (0, x["due"]) if x.get("due") else (1, str(x.get("created") or "")))
+        waiting = [{"id": x["id"], "text": x["text"], "when": f"on {_nice(x['due'])}" if x.get("due") else self._trigger_text(x.get("when")),
+                    "until": _nice(x["until"]) if x.get("until") else None, "target": self._target_label(x.get("target"))} for x in wait]
+        cut = _now() - 14 * 86400
+        closed = sorted((x for x in data["timeline"] if x["status"] in ("done", "dropped") and (x.get("closed") or 0) > cut),
+                        key=lambda x: -(x.get("closed") or 0))
+        closed = [{"id": x["id"], "text": x["text"], "status": x["status"], "closed": _nice(_date(x["closed"])),
+                   "removed": x.get("removed_by") == "learner"} for x in closed]
+        units = []
+        for uid, conf in (data.get("confirmed") or {}).items():
+            if uid not in self.de.meta:
+                continue
+            states = self.section_states(st, uid, data)
+            m = self.de.meta[uid]
+            units.append({"unit": uid, "label": f"Unit {m['n']} ({m['level']}): {m['title']}",
+                          "done_at": _nice(_date(data["units_done"][uid])) if (data.get("units_done") or {}).get(uid) else None,
+                          "sections": [{"section": k, "at": _nice(_date(ts)), "state": (states.get(k) or {}).get("state")}
+                                       for k, ts in conf.items()]})
+        return {"used": bool(data.get("used")), "notes": data.get("scratch") or "", "tasks": out_tasks,
+                "reminders": {"due": due, "waiting": waiting, "closed": closed}, "units": units}
+
+    def memory_remove(self, kind, iid):
+        """POST ag/memory/remove: the learner removes a reminder or a task of the teacher's (dropped, with a note: the
+        teacher sees it in since_last_time and doesn't bring it back blindly). -> the view again."""
+        if kind not in ("reminder", "task"):
+            raise ValueError('"kind" is "reminder" or "task".')
+
+        def fn(data):
+            items = data["timeline"] if kind == "reminder" else data["tasks"]
+            x = next((x for x in items if x.get("id") == iid), None)
+            if not x:
+                raise LookupError(f"There's no such {kind} (any more).")
+            if x.get("status") in ("done", "dropped"):
+                raise ValueError(f"That {kind} is closed already.")
+            x.update(status="dropped", closed=_now(), removed_by="learner")
+            if kind == "reminder":
+                self._note(x, "removed by the learner", "removed")
+        self._mutate(fn)
+        self.de.hub.publish("de.agentic", {"profile": self.de.profile.get("id"), "do": "refresh"})
+        return self.memory_view()
+
+    def reset(self, memory, trash_root):
+        """POST ag/reset (server.py, which also drops the conversation's assistant thread): the conversation starts over
+        (chat.jsonl moved away; what the teacher had seen and the last screen forgotten), and with memory also the plan
+        (plan.json back to empty but `used`), the teacher's cards (every playground/ag-* with its photos and clock) and
+        cards.md. Nothing is deleted: everything goes to trash_root/tandem-<profile>-<time>/ (the profiles' trash, outside
+        every other process's Read rules). Under the store's lock; a planner still running finds its claim gone and its
+        result is dropped. -> {trash, memory, moved: [names]}."""
+        import shutil
+        pid = str(self.de.profile.get("id"))
+        dest = Path(trash_root) / f"tandem-{pid}-{dt.datetime.now():%Y%m%d-%H%M%S}"
+        moved = []
+
+        def move(src, rel):
+            if src.exists():
+                target = dest / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(src), str(target))
+                moved.append(rel)
+        with self._locked():
+            move(self.chat_path, "agentic/chat.jsonl")
+            from deutsch import _read_json
+            data = self._shaped(_read_json(self.path, _empty(), strict=True))
+            if memory:
+                if self.path.exists():
+                    (dest / "agentic").mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(self.path, dest / "agentic" / "plan.json")
+                    moved.append("agentic/plan.json")
+                move(self.index_path, "agentic/cards.md")
+                pg = self.de.playground
+                with self.de.lock:
+                    for sid, _ in self.containers():
+                        move(pg._path(sid), f"playground/{sid}.json")
+                        move(pg.dir / "img" / sid, f"playground/img/{sid}")
+                        move(pg.clock_path(sid), f"playground/clock/{sid}.json")
+                new = {**_empty(), "used": data.get("used")}
+            else:
+                new = {**data, "seen": {}, "screen": None}
+            self.de._write(self.path, new)
+            self._cache = (None, None)
+            self._reported = 0.0
+        return {"trash": str(dest), "memory": bool(memory), "moved": moved}
 
     # -- the teacher's tools (Agentic.tool: POST /api/de/ag/tool, from tandem_tools.py) ----------------------------
 
@@ -1919,8 +2100,9 @@ PLAN_SYSTEM = """You plan one day of a German learner's lessons, for their teach
 The teacher is Claude, in Tandem, the teacher-led mode of Eszett, a German course from A1 to C1 for English speakers. It leads this \
 one learner through the course in a single long conversation: it opens the course's own pages beside the chat (a unit's \
 steps: words, grammar, read, speak, write, check; Review; cheat sheets) and writes small exercises of its own. Your role \
-is to consolidate yesterday and start the day: once a day, before the first lesson, you turn the teacher's private plan \
-and the course's state into today's first tasks. The teacher sees them with your reasons and owns the plan as the day \
+is to consolidate yesterday and start the day: once a day, before the first lesson, you turn the teacher's plan (which \
+no other tutor reads, and which the learner can see on their Memories page: write tasks plainly and kindly) and the \
+course's state into today's first tasks. The teacher sees them with your reasons and owns the plan as the day \
 goes: it adds tasks, closes them, brings reminders forward and moves them. You don't run again during the day. Tasks \
 the teacher added or changed today you never rewrite, and what it closed, deferred or moved stays so.
 Every exercise in Tandem is a page of the course or a card of the teacher's, never questions in the chat: the card \
@@ -2002,7 +2184,7 @@ really mastered.
 
 # Where you are
 - This is one endless conversation with this learner, across days and weeks. Claude Code summarises it now and then, \
-so nothing you must keep lives only in the conversation: the course's state, your private plan (reminders, scratchpad, \
+so nothing you must keep lives only in the conversation: the course's state, your plan (reminders, scratchpad, \
 today's tasks) and what the course knows about them come back to you in <app-context> with their messages.
 - The chat is the page. When something is open (a unit's step, a grammar rule, Review, a card from you), it shows in a \
 panel beside the chat, which the learner can close. You see that page's live state in <app-context> (the exercise, what they have \
@@ -2015,6 +2197,7 @@ decides what comes next. Messages starting "[From the app, not the \
 learner]" say something of yours wasn't applied and why: fix it in one short reply.
 - <app-context> starts with the app's own sections (each is sent when it changes, and all of them again after a summary):
   today: the date and when you last talked.
+  now: the time of day, and how long since their last message when that was a while ago.
   since_last_time: what happened outside this conversation since your last turn: work they did in the manual course, \
 reviews, sections whose state changed, days away. Only there when something did.
   course: their level, the current unit with each section (words, grammar, read, speak, write, check) as open, ready or \
@@ -2081,12 +2264,16 @@ one of your earlier cards for them to look back at.
 - give_card puts an exercise of your own on today's canvas (the card catalog below); replace_card changes the open one; \
 repeat_card sets an earlier card again as a new card. Plan, choice and wrap cards don't exist here: you steer in the chat.
 - mark_done marks sections of a unit done with you, only while the app measures them as ready.
-- Your private plan (only you and the daily planner see it, never the learner or their other tutors): add_reminder, \
+- Your plan (their other tutors can't read it; the learner sees your notes, tasks and reminders on their Memories page \
+and may remove items there: write them plainly and kindly, as notes you'd be fine with them reading, and respect a \
+removal, which since_last_time tells you about): add_reminder, \
 update_reminder (also to move one: in_days 0 brings it to today) and list_reminders; add_task (from: a reminder brings \
 it forward) and update_task; write_notes rewrites your scratchpad. The app turns "in days" into fixed dates: a reminder \
 is due on its day or any day after, never moved for days away, and timeline says how late it is.
 - remember changes what the course remembers about how they learn (see "The learner's wiki" below).
 - search_cards and get_card look through every card you have made; Read and Grep read the course and their progress.
+- The learner can save any card of yours to their Saved page (Practice) to do again later: when one went well or they'd \
+like more of it, you may say so in a line.
 Rules the tools can't check:
 - One thing open at a time. After open_page, give_card, replace_card or repeat_card, end your turn: the "[App]" report \
 tells you how it went.
@@ -2104,6 +2291,12 @@ search_cards finds any card you have ever made (newest first, by words in its ti
 type or since a day), get_card shows one in full. Look before you repeat an exercise, when the learner refers to an \
 earlier one ("the one with the pictures last week"), and after a summary of this conversation, when the details of \
 earlier cards are gone. To bring one back, open_card or repeat_card. (The same list is in {prog}/agentic/cards.md.)
+
+# Time
+Use the time well, never for its own sake: greet for the time of day; late at night, or when they say they have little \
+time, keep it short and pick something small. After a long pause within a day (now says their last message was hours \
+ago), a quick "welcome back", then re-open or re-check what was open rather than assume they remember it. Reports \
+may say how long an exercise took: a quick result and a slow one mean different things.
 
 # After time away
 When since_last_time shows days away or work done alone, read it before going on: re-check first (a short warm-up on \

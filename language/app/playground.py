@@ -1229,7 +1229,11 @@ class Playground:
                 raise RuntimeError("This profile was removed; nothing was saved.")
             d = self.drills()
             if req.get("sid") and any(x.get("from") == {"sid": req["sid"], "n": req["n"]} for x in d["items"]):
-                return {"drill": next(x for x in d["items"] if x.get("from") == {"sid": req["sid"], "n": req["n"]}), "existing": True}
+                drill = next(x for x in d["items"] if x.get("from") == {"sid": req["sid"], "n": req["n"]})
+                if card.get("drill") != drill["id"]:
+                    card["drill"] = drill["id"]
+                    self._save(s)
+                return {"drill": drill, "existing": True}
             did = "d" + uuid.uuid4().hex[:8]
             for i, im in enumerate([spec.get("image")] if spec["type"] == "picture" else spec.get("images") or []):
                 if im and im.get("file"):  # a copy: the drill keeps its picture when the session goes
@@ -1247,13 +1251,27 @@ class Playground:
                 drill["attempts"].append({"ts": card.get("done_at"), "score": card["result"]["score"]})
             d["items"].insert(0, drill)
             self.de._write(self.dir / "drills.json", d)
+            if req.get("sid"):  # (the card says it's saved when its canvas is opened again: its bookmark filled)
+                card["drill"] = did
+                self._save(s)
             return {"drill": drill}
 
     def delete_drill(self, did):
         with self.de.lock:
             d = self.drills()
+            gone = next((x for x in d["items"] if x["id"] == did), None)
             d["items"] = [x for x in d["items"] if x["id"] != did]
             self.de._write(self.dir / "drills.json", d)
+            src = (gone or {}).get("from") or {}
+            if src.get("sid"):  # (its card isn't marked saved any more, while its session is still there)
+                try:
+                    s = self.session(src["sid"])
+                    card = next((c for c in s["cards"] if c["n"] == src.get("n")), None)
+                    if card and card.get("drill") == did:
+                        card.pop("drill", None)
+                        self._save(s)
+                except (LookupError, RuntimeError):
+                    pass
             if re.fullmatch(r"d[0-9a-f]{8}", did or ""):  # its copied pictures go with it (save_drill's drills/img/<id>-<i>.jpg)
                 for p in (self.dir / "drills" / "img").glob(f"{did}-*.jpg"):
                     p.unlink(missing_ok=True)

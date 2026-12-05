@@ -59,27 +59,24 @@ function showThread(key) {
   renderWho(); renderBusyNote();
   if (document.documentElement.dataset.app === "language")
     $("#prompt").placeholder = key.startsWith("pg:") ? "Ask your Playground teacher…" : isAg(key) ? "Write to your teacher…" : "Ask your German teacher…";
-  $("#chat-empty h2").textContent = isAg(key) ? "Tandem" : EMPTY_HEAD;
+  // (Tandem's empty chat is one calm line under the spark, in the middle: no heading, no suggestions; app.css)
+  $("#chat-empty").classList.toggle("tm-empty", isAg(key));
+  $("#chat-empty h2").textContent = isAg(key) ? "" : EMPTY_HEAD;
   $("#chat-empty p").textContent = key.startsWith("pg:") ? "Your Playground teacher. It builds the cards on the canvas one at a time and adapts to how you do. Ask for anything: more listening, an exam part, a topic you like."
-    : isAg(key) ? "Say hi to begin. Your teacher takes you through the course one step at a time, opening each exercise beside the chat."
+    : isAg(key) ? "Say hi to begin."
     : EMPTY_TEXT;
-  // (Tandem: one quiet line on what it costs, until there are messages: the empty state goes then)
-  let usage = $("#tm-usage");
-  if (isAg(key) && !usage) {
-    usage = document.createElement("p");
-    usage.id = "tm-usage";
-    usage.className = "small muted";
-    usage.textContent = "Tandem uses more of your Claude usage than working through the course on your own.";
-    $("#chat-empty p").after(usage);
-  } else if (!isAg(key)) usage?.remove();
   if (isAg(key)) checkEarlier(key);
 }
 /** A Playground session was deleted: so is its conversation (the server drops its session too). The panel goes back
-    to the learner's German teacher. */
+    to the learner's German teacher (in Tandem, a reset Tandem conversation stays, empty). */
 export function dropThread(key) {
   threads.delete(key);
+  earlier.delete(key);
   store.set("chat.t." + key, null);
-  if (shown === key) showThread(homeThread());
+  if (shown !== key) return;
+  const next = isTeacherMode() && key === agThread() ? key : homeThread();
+  if (next === key) shown = null; // (so it draws again, now empty)
+  showThread(next);
 }
 /** The learner's own German teacher: "de" for the original profile, "de:<id>" for the others. */
 const homeThread = () => {
@@ -1344,7 +1341,8 @@ export function updateContextChip() {
 
 function renderSuggestions(ctx) {
   const box = $("#suggestions");
-  const items = ctx?.examMode ? [] : ctx?.suggestions || [
+  // (none in Tandem, whatever the page in its panel suggests: the chat starts with whatever the learner writes)
+  const items = ctx?.examMode || isAg(shown) ? [] : ctx?.suggestions || [
     "What should I focus on today?",
     ...(ctx ? ["Quiz me on something I keep missing."] : []), // (a page that failed, or that has nothing on it: nothing to quiz on)
     "Wie sagt man „I'm learning German“?",

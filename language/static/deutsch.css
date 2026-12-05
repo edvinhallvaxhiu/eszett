@@ -1862,3 +1862,16 @@ p.small > a:not([class]) > svg { display: inline-block; width: var(--icon-sm); h
 .today-teacher { margin: 0; }
 .today-teacher a { color: var(--text-2); }
 .set-label { display: flex; flex-direction: column; gap: 2px; }
+/* Settings → Reset Tandem: two choices, the one picked on the accent's soft fill. */
+.tm-reset-opts { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.tm-reset-opt { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: var(--r-ctl); cursor: pointer; }
+.tm-reset-opt:hover { background: var(--hover); }
+.tm-reset-opt:has(input:checked) { background: var(--act-soft); }
+.tm-reset-opt input { margin-top: 3px; flex: none; }
+.tm-reset-opt span { display: flex; flex-direction: column; gap: 2px; }
+
+/* Memories → Tandem: the teacher's notes as it wrote them; closed reminders quietly. */
+.tm-notes { margin: 0; white-space: pre-wrap; font-size: var(--fs-body); color: var(--text-2); }
+.mk-simple.tm-closed { color: var(--text-2); }
+.mk-page section.card > .eyebrow { display: block; margin: 10px 0 2px; }
+.mk-page section.card > .eyebrow:first-of-type { margin-top: 0; }

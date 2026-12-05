@@ -1,5 +1,5 @@
 // Deutsch · Settings: daily time, how the tutor teaches, the exam goal (saved through the Learner Mind) and the voice.
-import { $, $$, esc, ICONS, pageContext, toast } from "/js/core.js";
+import { $, $$, esc, ICONS, pageContext, toast, modal } from "/js/core.js";
 import { de, speak, stopSpeaking, germanVoices, voicePrefs, setVoicePrefs, hasPremiumVoice, refreshAzure, useAzure, azureVoice, studyKind, deThread, hubTabs, LEVELS, fmtDate, fmtDuration } from "./common.js";
 
 const EXAMS = ["Goethe", "telc", "ÖSD"];
@@ -32,6 +32,10 @@ export async function render(view) {
       <div class="set-row"><span>Mistakes from speaking and writing</span>${seg("set-cards", [[true, "Become review cards"], [false, "Only in the debrief"]], set.auto_cards)}</div>
       <div class="set-row"><span class="set-label">Background model<span class="muted small">Used for Tandem's daily plan and for keeping your memories</span></span>${seg("set-bg", [["", "Default", "Claude Code's own setting"], ["opus", "Opus"], ["sonnet", "Sonnet"], ["haiku", "Haiku"]], set.background_model ?? "sonnet")}</div>
     </section>
+    <section class="card"><div class="card-head"><h3>Tandem</h3></div>
+      <div class="set-rows"><div class="set-row"><span class="set-label">A teacher who leads you through the course, in one long conversation.
+        <span class="muted small">Tandem uses more of your Claude usage than working through the course on your own.</span></span>
+        <button class="btn" id="tm-reset">Reset Tandem…</button></div></div></section>
     <section class="card"><div class="card-head"><h3>Exam goal</h3></div><div id="set-exam"></div></section>
     <section class="card"><div class="card-head"><h3>Voice</h3></div>
       <div class="set-rows">
@@ -60,6 +64,7 @@ export async function render(view) {
     speak("Hallo! Schön, dass du da bist."); // (speak cuts off whatever is still being said)
   };
   $("#set-rate", view).oninput = (e) => { setVoicePrefs({ rate: +e.target.value }); $("#rate-v", view).textContent = e.target.value + "×"; };
+  $("#tm-reset", view).onclick = resetTandem;
   $("#test-voice", view).onclick = () => { stopSpeaking(); speak("Hallo! Schön, dass du da bist. Wollen wir ein bisschen Deutsch sprechen?"); };
 
   /* ----- the exam goal: what's set, or the form ----- */
@@ -106,4 +111,26 @@ export async function render(view) {
       exam: exam ? `${exam.exam} ${exam.level} on ${exam.date}` : "none set" },
     suggestions: ["How much daily time do I need for my goal?", "Should the tutor explain in German yet?"] }));
   return { unmount() { stopSpeaking(); } };
+}
+
+/** Settings → Tandem → Reset: the conversation only, or the conversation and its memory (POST ag/reset; what goes is
+    kept in the app's trash). This window forgets its Tandem chat and what it kept about Tandem. */
+async function resetTandem() {
+  const opt = (value, title, text, on) => `<label class="tm-reset-opt"><input type="radio" name="tm-reset" value="${value}" ${on ? "checked" : ""}>
+    <span><b>${title}</b><span class="muted small">${text}</span></span></label>`;
+  const choice = await modal({
+    title: "Reset Tandem?",
+    body: `<div class="tm-reset-opts">${opt("chat", "The conversation only", "The chat starts over. Your teacher keeps its plan, reminders, notes and the cards it made.", true)}
+      ${opt("memory", "The conversation and its memory", "Also its plan for today, reminders, notes, the sections it marked done, and its cards. Your course progress, review cards and memories stay.")}</div>
+      <p class="muted small">What's removed is kept in the app's trash (language/content/profiles/.trash/), so it can be restored by hand.</p>`,
+    actions: [{ label: "Cancel", value: () => null }, { label: "Reset", primary: true, danger: true, value: (n) => n.querySelector("input[name=tm-reset]:checked")?.value || "chat" }],
+  });
+  if (!choice) return;
+  try {
+    await de("ag/reset", { memory: choice === "memory" });
+  } catch (e) { return toast(e.message); }
+  const [{ dropThread }, { agThread, forgetTandemWindow }] = await Promise.all([import("/js/assistant.js"), import("/js/teacher-mode.js")]);
+  dropThread(agThread());
+  forgetTandemWindow();
+  toast(choice === "memory" ? "Tandem starts over: its conversation and memory are reset" : "Tandem's conversation starts over");
 }

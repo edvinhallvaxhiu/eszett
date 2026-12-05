@@ -173,6 +173,8 @@ def run(tmp, fake):
     cards_rule(tmp, A, day, fake, real_spawn)
     teacher_plan(tmp, A, day, fake)
     tools(tmp, A, day, fake)
+    memory_and_reset(tmp, A, day, fake, real_spawn)
+    time_aware(tmp, A, day)
 
 
 # ----------------------------------------------------------------------------- the store
@@ -521,7 +523,7 @@ def context(tmp, A, day):
     ag.apply_plan([{"op": "scratch", "text": "Watch the endings."}, {"op": "remind", "text": "Today's", "on": day.d.isoformat()}])
     page = {"page": {"route": "unit"}, "course": {"x": 1}}
     block, kind, sent, gone, h = coach.context_block(page, "Unit", "", {}, "", session="s1")
-    check(kind == "full" and sent[:4] == ["today", "course", "timeline", "scratchpad"], f"server sections first, in order ({sent})")
+    check(kind == "full" and sent[:5] == ["today", "now", "course", "timeline", "scratchpad"], f"server sections first, in order ({sent})")
     check("page_course" in sent and "page" in sent, "a page section named like a server one is kept apart (page_course)")
     check("since_last_time" not in sent and "recent_chat" not in sent and "tasks" not in sent, "sections with nothing to say are left out")
     check("Watch the endings." in block and "due today" in block and "weekday" in block, "the scratchpad, due reminders and today are in the block")
@@ -1486,6 +1488,182 @@ def tools(tmp, A, day, fake):
         check(out["result"]["isError"] is True and "Forbidden" in out["result"]["content"][0]["text"], "…with the wrong secret: refused (an error result)")
     finally:
         httpd.shutdown()
+
+
+# ----------------------------------------------------------------------------- the learner's view, and Reset
+
+def memory_and_reset(tmp, A, day, fake, real_spawn):
+    import fnmatch
+    import threading
+    de = api(tmp / "mr1" / "progress")  # (a profile's folder inside a base, as Profiles lays them out)
+    de.post("settings", {"auto_cards": False})
+    ag = de.agentic
+    # A turn is use: a window still in Tandem when its store was moved away never calls ag/enter again.
+    check(de.get("ag/memory", {})[1]["used"] is False, "ag/memory: not used before anything happened")
+    ag.seen_turn()
+    check(de.get("ag/memory", {})[1]["used"] is True, "a message to the teacher counts as using Tandem (without ag/enter)")
+    fake.answer = plan("Planner's task")
+    de.post("ag/enter", {})
+    # The Memories page's view.
+    ag.tool("write_notes", {"text": "Working on sein."})
+    r_due = remind(de, text="Re-test sein", on=day.d.isoformat(), target={"unit": UID, "section": "grammar"})["applied"][0]["id"]
+    r_wait = remind(de, text="Bring back greetings", in_days=4)["applied"][0]["id"]
+    r_ev = remind(de, text="Ask about the talk", when={"activity": "speak"})["applied"][0]["id"]
+    r_unit = remind(de, text="Celebrate", when={"unit_done": UID})["applied"][0]["id"]
+    t_mine = ag.tool("add_task", {"text": "A short card on sein", "why": "they hesitated"})["text"].split("(")[-1].rstrip(")")
+    v = de.get("ag/memory", {})[1]
+    check(v["used"] and v["notes"] == "Working on sein." and [t["text"] for t in v["tasks"]] == ["Planner's task", "A short card on sein"]
+          and v["tasks"][1]["by"] == "teacher", "GET ag/memory: notes, today's tasks in order, whose")
+    check([x["id"] for x in v["reminders"]["due"]] == [r_due] and v["reminders"]["due"][0]["when"].startswith("due ")
+          and v["reminders"]["due"][0]["target"].startswith("Unit 1 (A1): ") and v["reminders"]["due"][0]["target"].endswith(", grammar"),
+          "…due reminders first, with when and a target in words")
+    w = {x["id"]: x["when"] for x in v["reminders"]["waiting"]}
+    check(list(w)[0] == r_wait and w[r_wait].startswith("on ") and w[r_ev] == "after your next speaking session" and w[r_unit] == "when unit 1 (A1) is done",
+          f"…then waiting ones, soonest first, their triggers in plain words ({list(w.values())})")
+    # Removing: dropped with a note; the teacher hears it in since_last_time; closed ones are listed quietly.
+    ag.seen_turn()
+    v = de.post("ag/memory/remove", {"kind": "reminder", "id": r_wait})[1]
+    x = next(x for x in ag.data()["timeline"] if x["id"] == r_wait)
+    check(x["status"] == "dropped" and x.get("removed_by") == "learner" and any("removed by the learner" in n["text"] for n in x["notes"]),
+          "ag/memory/remove: a reminder dropped, with a note")
+    check(r_wait not in [y["id"] for y in v["reminders"]["waiting"]] and v["reminders"]["closed"][0]["removed"], "…the view lists it as closed, removed")
+    de.post("ag/memory/remove", {"kind": "task", "id": t_mine})
+    sec = ag.sections()
+    check("removed_by_the_learner" in sec.get("since_last_time", {}) and "Bring back greetings" in json.dumps(sec["since_last_time"])
+          and "A short card on sein" in json.dumps(sec["since_last_time"]) and "A short card on sein" not in json.dumps(sec.get("tasks", "")),
+          "…the teacher sees what the learner removed (since_last_time), and the task is gone from its list")
+    check(bool(raises(lambda: de.post("ag/memory/remove", {"kind": "task", "id": t_mine}), ValueError, "closed already"))
+          and bool(raises(lambda: de.post("ag/memory/remove", {"kind": "note", "id": "x"}), ValueError)), "…refuses a closed item and another kind")
+    for name, text in (("AG_PROMPT", A.AG_PROMPT), ("PLAN_SYSTEM", A.PLAN_SYSTEM)):
+        check("never the learner or" not in text and "private plan" not in text and "Memories page" in text, f"{name}: the plan is no secret from the learner")
+
+    # Reset, the conversation only: the chat goes, the plan stays.
+    trash = tmp / "mr1" / "profiles" / ".trash"
+    ag.append_turn("user", "hi")
+    ag.append_turn("assistant", "Hallo!")
+    ag._mutate(lambda d: d.update(screen={"href": "#/de/review", "at": time.time()}))
+    ex = {"type": "exercises", "title": "sein", "level": "A1", "intro": "Fill the gaps.", "items": [
+        {"type": "gap", "prompt": "Ich ___ Anna.", "answers": ["bin"]}, {"type": "gap", "prompt": "Du ___ Tom.", "answers": ["bist"]},
+        {"type": "gap", "prompt": "Er ___ hier.", "answers": ["ist"]}]}
+    sid = ag.add_card(dict(ex))["sid"]  # (left open: a reset while a card is open)
+    r = ag.reset(False, trash)
+    d = ag.data()
+    check(not ag.chat_path.exists() and ag.chat_turns() == [] and r["moved"] == ["agentic/chat.jsonl"], "reset, conversation: chat.jsonl moved away")
+    check(d["scratch"] == "Working on sein." and d["timeline"] and d["tasks"] and d["used"] and d["seen"] == {} and d.get("screen") is None,
+          "…the plan, notes and tasks stay; what it had seen and the last screen are forgotten")
+    check(de.playground.session(sid)["cards"] and (Path(r["trash"]) / "agentic" / "chat.jsonl").exists(), "…the cards stay; the chat is in the trash")
+    check("recent_chat" not in ag.sections(session=False) and "since_last_time" not in ag.sections(), "…a new conversation gets no recent_chat, nothing stale")
+    reads = [x[len("Read(/"):-1] for x in de.tutor.read_rules() + ag.coach().tutor.read_rules() if x.startswith("Read(")] + [str(de.prog) + "/**"]
+    check(not any(fnmatch.fnmatch(str(Path(r["trash"]) / "agentic" / "chat.jsonl"), g) for g in reads), "the trash is outside every Read rule (the tutor's, the teacher's)")
+
+    # The teacher's cards can be saved to Saved (Practice), open or done, and stay there after a full reset.
+    pg = de.playground
+    r1 = de.post("pg/drills/save", {"sid": sid, "n": 1})[1]
+    r2 = de.post("pg/drills/save", {"sid": sid, "n": 1})[1]
+    drills = de.get("pg/drills", {})[1]["drills"]
+    check(r2.get("existing") and r2["drill"]["id"] == r1["drill"]["id"] and len([x for x in drills if x.get("from") == {"sid": sid, "n": 1}]) == 1,
+          "a Tandem card saved to Saved, once (saving it again doesn't duplicate)")
+    check(pg.session(sid)["cards"][0].get("drill") == r1["drill"]["id"], "…the card itself says it's saved (its bookmark filled when reopened)")
+    check(r1["drill"]["category"] == "grammar" and r1["drill"]["level"] == "A1" and r1["drill"]["attempts"] == [], "…filed by category and level; an open card has no first attempt")
+    pg.submit(sid, 1, {"score": 1, "summary": "3/3"})
+    pic = {"type": "picture", "title": "Am Bahnhof", "level": "A1", "intro": "Describe it.", "tasks": ["What do you see?"],
+           "image": {"query": "station", "want": "a station", "file": f"{sid}/9-0.jpg"}}
+    (pg.dir / "img" / sid).mkdir(parents=True, exist_ok=True)
+    (pg.dir / "img" / sid / "9-0.jpg").write_bytes(b"jpg")
+    s0 = pg.session(sid)
+    s0["cards"].append({"n": 2, "spec": pic, "state": "done", "result": {"score": 0.5}, "done_at": time.time()})
+    pg._save(s0)
+    r3 = de.post("pg/drills/save", {"sid": sid, "n": 2})[1]["drill"]
+    check(r3["attempts"][0]["score"] == 0.5 and r3["spec"]["image"]["file"].startswith("drills/img/"), "a done picture card: its result is the first attempt, its photo copied")
+    de.post("pg/drills/delete", {"id": r3["id"]})
+    check(not pg.session(sid)["cards"][1].get("drill") and r3["id"] not in [x["id"] for x in de.get("pg/drills", {})[1]["drills"]],
+          "removed from Saved: the card isn't marked saved any more")
+    r3 = de.post("pg/drills/save", {"sid": sid, "n": 2})[1]["drill"]
+
+    # Reset with memory, while a planner is still on today's plan: its result must not come back.
+    day.go(1)
+    A.Agentic._spawn = real_spawn
+    try:
+        fake.gate = threading.Event()
+        fake.answer = plan("Yesterday's ghost")
+        de.get("ag/state", {})  # (the planner starts, and waits in "Claude")
+        check(ag._plan_thread and ag._plan_thread.is_alive() and ag.data()["planning"], "(a planner is running)")
+        r = ag.reset(True, trash)
+        fake.gate.set()
+        ag._plan_thread.join(10)
+    finally:
+        fake.gate = None
+        A.Agentic._spawn = lambda self, fn, *args: fn(*args)
+    d = ag.data()
+    check(d["tasks"] == [] and d["timeline"] == [] and d["scratch"] == "" and d["confirmed"] == {} and d["planned"] is None,
+          "reset with memory: plan, reminders, notes, sections done all gone; a planner that ends afterwards changes nothing")
+    check(d["used"] and d["container"] is None and not ag.index_path.exists(), "…`used` stays; no container, no cards.md")
+    check(not de.playground._path(sid).exists() and (Path(r["trash"]) / "playground" / f"{sid}.json").exists()
+          and (Path(r["trash"]) / "agentic" / "plan.json").exists(), "…the cards (an open one too) and the plan are in the trash, not deleted")
+    check(de.get("ag/cards", {})[1]["days"] == [] and de.get("ag/memory", {})[1]["tasks"] == [], "…the cards page and the memory view are empty")
+    kept = {x["id"]: x for x in de.get("pg/drills", {})[1]["drills"]}
+    check(r1["drill"]["id"] in kept and r3["id"] in kept and (pg.dir / kept[r3["id"]]["spec"]["image"]["file"]).exists(),
+          "…saved drills stay: they're the learner's, with their own copies of the pictures")
+    day.go(-1)
+
+    # Through the server: the conversation's assistant thread is dropped, the trash is the profiles' own.
+    import urllib.request
+    import server as S
+    from http.server import ThreadingHTTPServer
+    (tmp / "ws-reset").mkdir(exist_ok=True)  # (main() makes the workspace)
+    app = S.App(str(tmp / "ws-reset"))
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), S.make_handler(app))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        pid = app.deutsch.listing()["default"]
+        agx = app.deutsch.api(pid).agentic
+        agx.append_turn("user", "hi")
+        thread = agx.thread()
+        app.assistant.threads[thread] = {"session_id": "00000000-0000-0000-0000-000000000000"}
+        req = urllib.request.Request(f"http://127.0.0.1:{httpd.server_address[1]}/api/de/ag/reset", data=json.dumps({"memory": False}).encode(),
+                                     headers={"Content-Type": "application/json", "X-Profile": pid}, method="POST")
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            out = json.loads(resp.read())
+        check(thread not in app.assistant.threads and not agx.chat_turns(), "POST ag/reset: the conversation's assistant thread is dropped, its log gone")
+        check(Path(out["trash"]).parent == app.deutsch.base / "profiles" / ".trash", "…into the profiles' trash")
+    finally:
+        httpd.shutdown()
+
+
+# ----------------------------------------------------------------------------- the time: the `now` section
+
+def time_aware(tmp, A, day):
+    de = api(tmp / "now1")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    real_now = A._now
+    at = lambda y, mo, d, h, mi: dt.datetime(y, mo, d, h, mi).timestamp()
+    clock = {"t": at(2026, 12, 7, 8, 15)}
+    A._now = lambda: clock["t"]
+    try:
+        check(ag.sections()["now"] == "08:15 (morning)", f"now: the local time and the part of the day ({ag.sections()['now']})")
+        ag.append_turn("user", "hallo")
+        clock["t"] = at(2026, 12, 7, 8, 25)
+        check(ag.sections()["now"] == "08:25 (morning)", "…a normal back-and-forth (10 min): no line about their last message")
+        clock["t"] = at(2026, 12, 7, 11, 35)
+        check(ag.sections()["now"] == "11:35 (morning); their last message was 3 h 20 min ago", f"…after a pause: how long ({ag.sections()['now']})")
+        ag.append_turn("user", "noch da")
+        ag.append_turn("app", "x", "app")
+        clock["t"] = at(2026, 12, 7, 23, 50)
+        check(ag.sections()["now"].startswith("23:50 (night); their last message was 12 h 15 min ago"), "…late: night (an [App] report isn't theirs)")
+        clock["t"] = at(2026, 12, 7, 21, 40)
+        ag.append_turn("user", "gute nacht")
+        clock["t"] = at(2026, 12, 8, 0, 10)
+        check(ag.sections()["now"] == "00:10 (night); their last message was yesterday at 21:40", f"…just after midnight: yesterday ({ag.sections()['now']})")
+        coach = ag.coach()
+        _, _, sent1, _, h = coach.context_block({"page": "x"}, "P", "", {}, "", session="s")
+        clock["t"] = at(2026, 12, 8, 0, 12)
+        block, kind, sent2, _, _ = coach.context_block({"page": "x"}, "P", "", h, "", session="s")
+        check("now" in sent1 and sent2 == ["now"] and kind == "changes" and "Unchanged since my last message:" in block and "page" in block.split("Unchanged since my last message:")[1],
+              "the now section goes with every message; the rest is named unchanged")
+        check("# Time" in A.AG_PROMPT and "greet for the time of day" in A.AG_PROMPT, "AG_PROMPT: using the time well")
+    finally:
+        A._now = real_now
 
 
 if __name__ == "__main__":

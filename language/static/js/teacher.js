@@ -4,8 +4,8 @@
 // Playground canvas's rail, with a day filter). #/de/tandem/plan opens the overview in the panel beside the chat: quiet
 // and read-only, from GET ag/state: the teacher's plan for today, where the course stands (the current unit's sections
 // as open, ready or done), what's waiting on the timeline.
-import { $, esc, ICONS, pageContext, go } from "/js/core.js";
-import { de, studyKind, onServer, profileId, fmtDate } from "./common.js";
+import { $, esc, ICONS, pageContext, go, store } from "/js/core.js";
+import { de, studyKind, onServer, profileId, fmtDate, ownKey } from "./common.js";
 import { enterTeacherMode, takeEntered, isTeacherMode, setCardNav, showScreen, showPane, leftNote, getCardDay, setCardDay } from "/js/teacher-mode.js";
 import { railHtml, wireRail } from "./playground.js";
 
@@ -78,14 +78,14 @@ export async function render(view, sub) {
 
   paint();
   loadRail();
+  // (the plan's link to the Memories page opens its Tandem part)
+  view.addEventListener("click", (e) => { if (e.target.closest("[data-mind-tandem]")) store.set(ownKey("mind.tab"), "tandem"); });
   pageContext.set(() => (sub === "plan" ? {
     label: "Plan",
     context: { page: "Eszett Tandem: the overview in the panel beside the chat (the plan for today, where the course stands, what's waiting), opened by the learner" },
-    suggestions: ["What are we doing today?", "Can we practise speaking?"],
   } : {
     label: "Nothing open",
     context: { page: "Eszett Tandem: the chat alone, nothing is open beside it", closed: leftNote() },
-    suggestions: ["Hi!", "What are we doing today?", "I already know some German."],
   }));
   return {
     unmount() {
@@ -120,10 +120,11 @@ function course(s) {
 }
 
 function coming(s) {
-  const due = s.timeline?.length || 0, bits = [];
-  if (due) bits.push(`${due} reminder${due === 1 ? "" : "s"} due`);
+  // (the due reminders by their words, the rest counted: the whole of it is on the Memories page, which the learner reads)
+  const due = s.timeline || [], bits = [];
   if (s.waiting) bits.push(`${s.waiting} waiting${s.next_due ? `, the next on ${day(s.next_due)}` : ""}`);
   if (s.reviews_due) bits.push(`<a href="#/de/review">${s.reviews_due} review card${s.reviews_due === 1 ? "" : "s"} due</a>`);
-  return `<section class="card"><div class="card-head"><h3>Coming up</h3></div>
-    <p class="muted small">${bits.length ? bits.join(" · ") : "Nothing waiting. Your teacher keeps its own reminders of what to come back to."}</p></section>`;
+  return `<section class="card"><div class="card-head"><h3>Coming up</h3><a class="muted small" href="#/de/mind" data-mind-tandem>All of it in Memories</a></div>
+    ${due.length ? `<ul class="tm-tasks">${due.map((x) => `<li><span>${esc(x.text)}</span><span class="muted small">${x.late_days ? `${x.late_days} day${x.late_days === 1 ? "" : "s"} late` : "due today"}</span></li>`).join("")}</ul>` : ""}
+    <p class="muted small">${bits.length ? bits.join(" · ") : due.length ? "" : "Nothing waiting."}</p></section>`;
 }
