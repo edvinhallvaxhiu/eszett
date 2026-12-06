@@ -66,7 +66,9 @@ export async function render(view) {
   let live = true;
   const page = () => browse(view, () => live);
   page();
-  return { unmount() { live = false; stopSpeaking(); } }; // (the router calls unmount when the learner leaves)
+  // (the router calls unmount when the learner leaves. Tandem: behind another card, or with the panel closed, the list
+  // and an exercise under way sleep as they are, the voice stopped)
+  return { unmount() { live = false; stopSpeaking(); }, park() { stopSpeaking(); return true; } };
 }
 
 /* ======================= The list and the exercise builder ======================= */

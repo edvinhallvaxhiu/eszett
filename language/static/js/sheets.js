@@ -131,7 +131,7 @@ export async function render(view, sid) {
   $("#sh-print", view).onclick = () => window.print();
   // ⌘P as well as the button: the sheet takes its print look for the print, and its screen look after.
   const sheet = $(".sh-sheet", view);
-  let asleep = false; // (behind another of Tandem's tabs: another page is the one printed)
+  let asleep = false; // (behind another of Tandem's cards: another page is the one printed)
   const before = () => { if (!asleep) fitPrint(sheet, d.pages || 1); }, after = () => unfit(sheet);
   window.addEventListener("beforeprint", before);
   window.addEventListener("afterprint", after);
@@ -163,5 +163,5 @@ export async function render(view, sid) {
     suggestions: topic ? ["Which part of this sheet matters most for the exam?", "Quiz me on one block of this sheet."]
       : [`Which part of the ${L} sheet should I learn first?`, "Explain the word order block with new examples."] }));
   return { unmount() { ro.disconnect(); window.removeEventListener("beforeprint", before); window.removeEventListener("afterprint", after); },
-    park() { asleep = true; }, unpark() { asleep = false; cut(); } }; // (Tandem: a sheet stays open in its tab, where it was read)
+    park() { asleep = true; }, unpark() { asleep = false; cut(); } }; // (Tandem: a sheet stays open on its card, where it was read)
 }

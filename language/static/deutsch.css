@@ -1940,7 +1940,8 @@ p.small > a:not([class]) > svg { display: inline-block; width: var(--icon-sm); h
 .just-done .tm-check { animation: tm-check-in 0.4s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes tm-cross { from { color: var(--text); text-decoration-color: transparent; } }
 @keyframes tm-check-in { from { opacity: 0; transform: scale(0.6); } }
-@media (prefers-reduced-motion: reduce) { .just-done :is(.tm-task-text, .tm-check) { animation: none; } }
+.chip.just-done { animation: tm-check-in 0.4s cubic-bezier(.2, .8, .2, 1) both; }  /* (a unit the teacher has just finished) */
+@media (prefers-reduced-motion: reduce) { .just-done :is(.tm-task-text, .tm-check), .chip.just-done { animation: none; } }
 /* A section the teacher confirmed: a small petrol dot after its name on the unit's meters (the title says when). */
 .clear-m .clear-t { width: 5px; height: 5px; border-radius: 50%; background: var(--act); flex: none; margin-left: -2px; }
 .unit-taught { display: inline-flex; color: var(--act-text); margin-right: 6px; }

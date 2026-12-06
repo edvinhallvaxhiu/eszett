@@ -1,7 +1,7 @@
 // Deutsch · Grammar · Cards: the explainer cards, the course's and what Claude made for this learner, to browse and to
 // go through one after another. Each has its 20 exercises in a second tab; their answers stay here, apart from the units and Review.
-import { $, $$, esc, icon, ICONS, pageContext, store, toast, confirmDialog, modal, ago } from "/js/core.js";
-import { de, studyKind, deThread, ownKey, LEVEL_NAME, LEVELS, foldText, stopSpeaking, exerciseContext } from "./common.js";
+import { $, $$, esc, icon, ICONS, pageContext, store, toast, confirmDialog, modal, ago, inFront } from "/js/core.js";
+import { de, studyKind, deThread, ownKey, LEVEL_NAME, LEVELS, foldText, stopSpeaking, exerciseContext, answerOf } from "./common.js";
 import { ask } from "/js/assistant.js";
 import { mountCard } from "./explainer-frame.js";
 import { exerciseRunner } from "./grammar-practice.js";
@@ -126,7 +126,9 @@ async function one(view, cid, tab) {
   await mountCard($("#ex-host", view), c.html, { title: c.title, ownScripts: c.source === "course" });
   let on = null;
   const showList = (answered) => exerciseRunner($("#gp-list", view), c.exercises, { answered, topic: c.title, count: (t) => { $("#gp-count", view).textContent = t; },
-    onAnswer: (i, r) => de(`explainers/${cid}/answer`, { i, ok: r.ok }) });
+    // (in Tandem the card's exercises are its page card's to hand in: each answer, and the set's end, sittingDone)
+    sitting: { title: c.title, where: `explainer:${cid}`, href: `#/de/grammar/cards/${cid}/practice` },
+    onAnswer: (i, r) => de(`explainers/${cid}/answer`, { ...answerOf(r), i, ok: r.ok }) });
   showList({ ...c.answered });
   $("#gp-restart", view).onclick = async () => {
     try { await de(`explainers/${cid}/restart`, {}); showList({}); $(".page", view).scrollTop = 0; } catch (e) { toast(e.message); }
@@ -147,7 +149,7 @@ async function one(view, cid, tab) {
     try { await de(`explainers/${cid}/delete`, {}); location.hash = "#/de/grammar/cards"; } catch (e) { toast(e.message); }
   };
   const onKey = (e) => {
-    if (on === "exercises" || e.metaKey || e.altKey || e.ctrlKey || e.target.closest?.("input, textarea")) return;
+    if (on === "exercises" || e.metaKey || e.altKey || e.ctrlKey || e.target.closest?.("input, textarea") || !inFront(view.firstElementChild)) return; // (not while asleep behind another card)
     if (e.key === "ArrowRight" && next) location.hash = `#/de/grammar/cards/${next}`;
     if (e.key === "ArrowLeft" && prev) location.hash = `#/de/grammar/cards/${prev}`;
   };
@@ -156,5 +158,15 @@ async function one(view, cid, tab) {
     context: { page: on === "exercises" ? "Deutsch hub: an explainer card's exercises (don't give an answer before they've tried)" : "Deutsch hub: one explainer card", card: c.title, level: c.level, source: c.source, id: c.id, says: c.words.slice(0, 1500), ...(on === "exercises" ? exerciseContext() || {} : {}) },
     suggestions: ["Give me 3 quick sentences to try.", ...(c.source === "claude" ? ["Make this card simpler."] : []), "What's the most common mistake here?"] }));
   openTab(tab && c.exercises.length ? "exercises" : "card");
-  return { unmount() { document.removeEventListener("keydown", onKey); stopSpeaking(); } };
+  return { unmount() { document.removeEventListener("keydown", onKey); stopSpeaking(); },
+    // Tandem: behind another card, or with the panel closed, the card and its exercises sleep as they are (what was typed
+    // in an answer stays); asked for again at its other half, it switches there without being drawn again.
+    park() { stopSpeaking(); return true; },
+    reroute(hash) {
+      const m = /^#\/de\/grammar\/cards\/([a-z0-9-]+)(\/practice)?$/.exec(hash);
+      if (!m || m[1] !== cid || (m[2] && !c.exercises.length)) return false;
+      const t = m[2] ? "exercises" : "card";
+      if (t !== on) openTab(t);
+      return true;
+    } };
 }

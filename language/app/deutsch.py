@@ -25,6 +25,7 @@ claude_json.ask; speaking sessions run in voice.Talk processes with the partner 
 """
 
 import atexit
+import contextlib
 import datetime as dt
 import json
 import math
@@ -369,6 +370,13 @@ def _known(cards, w):
     return vocab.has_card(cards.get("w:" + norm_key(w["de"])))
 
 
+def _missed_words(req, known):
+    """A Words save's words the learner missed the first time (grade 1), the log line's `missed`: Tandem's hand-in tells
+    the teacher which. Only words of the batch's own list (known), at most 20."""
+    out = [str(r.get("de"))[:60] for r in req.get("results") or [] if isinstance(r, dict) and r.get("grade") == 1 and r.get("de") in known]
+    return {"missed": out[:20]} if out else {}
+
+
 def _batch_end(req):
     """A Words save's own end of the batch (the page's last save says so, with the batch's count and its active
     seconds): the log line's extras, which make it the completion Tandem reports (Agentic.ACTIVITY "words")."""
@@ -377,6 +385,13 @@ def _batch_end(req):
     ok = lambda v, hi: isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= hi
     return {"end": True, **({"batch": int(req["batch"])} if ok(req.get("batch"), 5000) else {}),
             **({"secs": int(req["secs"])} if ok(req.get("secs"), 6 * 3600) and req["secs"] >= 1 else {})}
+
+
+# The window a request came from (server.py DeutschAPI.window): whether it is in Tandem. Each request runs on its own
+# thread, so it is kept per thread. The learner's work says where it was done (de.activity's `tandem`): a Tandem window
+# reports only a submission made in Tandem, and work done in a window of the manual course is told with the next message,
+# in silence (R11).
+_WINDOW = threading.local()
 
 
 def _clipped(xs, n, width=60):
@@ -581,28 +596,55 @@ class DeutschAPI:
     def save_cards(self, cards):
         self._write(self.prog / "cards.json", cards)
 
+    @contextlib.contextmanager
+    def window(self, tandem):
+        """server.py: the request comes from a window in Tandem (its X-Tandem header) or not; None when it doesn't say."""
+        was = getattr(_WINDOW, "tandem", None)
+        _WINDOW.tandem = tandem
+        try:
+            yield
+        finally:
+            _WINDOW.tandem = was
+
+    @staticmethod
+    def _where_from():
+        """de.activity's `tandem`, when the request said which window it came from."""
+        t = getattr(_WINDOW, "tandem", None)
+        return {} if t is None else {"tandem": bool(t)}
+
     def log(self, kind, detail="", **extra):
         if self.closed:
             return
         self.prog.mkdir(parents=True, exist_ok=True)
         ts = _now()
-        row = {"ts": ts, "type": kind, "detail": detail, **extra}
+        # (a line written from a window of the manual course says so: Tandem tells it with the next message, never as a report)
+        row = {"ts": ts, "type": kind, "detail": detail, **extra, **({"tandem": False} if self._where_from().get("tandem") is False else {})}
         with open(self.prog / "log.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
         # (Tandem's page asks ag/report when the learner submitted something: signal is the line's class in
         # Agentic.ACTIVITY, so practice, progress and housekeeping never make the teacher take a turn)
-        self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": kind, "ts": ts, "signal": Agentic.activity_class(row)})
+        self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": kind, "ts": ts, "signal": Agentic.activity_class(row), **self._where_from()})
 
-    def log_answer(self, where, ok):
-        """One graded exercise in answers.jsonl ({ts, where, ok}; where: "unit:<id>", "grammar:<unit>/<point>" or
-        "sheet:<sheet>/<block>"): no log line, so the course's own activity list stays as it was. Tandem counts them as
-        progress (Agentic.ACTIVITY "answer"): handed in with its page's work, or told with the learner's next message."""
+    def log_answer(self, where, ok, req=None, key=None):
+        """One graded exercise in answers.jsonl ({ts, where, ok, key?, topic?, item?, answer?, expected?, judged?}): no log
+        line, so the course's own activity list stays as it was. where: "unit:<id>" (a unit's grammar), "read:<unit>" (its
+        text's questions), "grammar:<unit>/<point>", "sheet:<sheet>/<block>", "mix:<unit>", "explainer:<card>" or
+        "input:<text>" (a Listen & read text's questions). Tandem counts them as progress (Agentic.ACTIVITY "answer"):
+        handed in with its page's work, or told with the learner's next message. key: the exercise on its page; with
+        the page's request (req) the rest: its topic, what it asked, what the learner answered and the key (common.js
+        exercise: the hand-in tells the teacher what was missed), and judged, Claude's word on an answer given a moment
+        ago ("I think mine is right too"), which Tandem reads as that answer's verdict, not one more answer."""
         if self.closed:
             return
-        row = {"ts": _now(), "where": where, "ok": bool(ok)}  # (not rounded: Tandem's cursors compare it with log lines' times)
+        req = req if isinstance(req, dict) else {}
+        clip = lambda v, n: " ".join(str(v).split())[:n] if isinstance(v, (str, int, float)) and not isinstance(v, bool) and str(v).strip() else None
+        more = {"key": clip(key, 60), "topic": clip(req.get("topic"), 80), "item": clip(req.get("item"), 160),
+                "answer": clip(req.get("answer"), 120), "expected": clip(req.get("expected"), 120)}
+        row = {"ts": _now(), "where": where, "ok": bool(ok), **{k: v for k, v in more.items() if v},  # (ts not rounded: Tandem's cursors compare it with log lines' times)
+               **({"judged": True} if req.get("judged") is True else {})}
         with open(self.prog / "answers.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
-        self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": "answer", "ts": row["ts"], "signal": "progress"})
+        self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": "answer", "ts": row["ts"], "signal": "progress", **self._where_from()})
 
     def recent(self, n=12):
         try:
@@ -1048,7 +1090,7 @@ class DeutschAPI:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
         # (as log() does for its lines: Tandem's page then reports the answers to the teacher; no log line, so the
         # course's own activity list stays as it was)
-        self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": "review", "ts": row["ts"], "signal": "progress"})
+        self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": "review", "ts": row["ts"], "signal": "progress", **self._where_from()})
 
     def _review_rows(self, day):
         """A day's lines of reviews.jsonl, and when the log began (its first line). (None, None) with no log yet."""
@@ -1656,7 +1698,7 @@ class DeutschAPI:
             tried.append(attempt)
             del tried[:-vocab.MAX_ATTEMPTS]
             self._write(self.prog / "vocab.json", data)
-            self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": "vocab", "ts": attempt["t"], "signal": "progress"})  # (as log_review)
+            self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": "vocab", "ts": attempt["t"], "signal": "progress", **self._where_from()})  # (as log_review)
         card = self.cards().get("w:" + key)
         st = vocab.strength(tried, card, now)
         return {**r, "head": e["head"], "plural": e["plural"],
@@ -2536,6 +2578,7 @@ class DeutschAPI:
             if m := re.fullmatch(r"explainers/([a-z0-9-]+)/answer", path):
                 out = self.explainer_answer(m.group(1), req or {})
                 self._card_mistake(st, m.group(1), req or {})
+                self.log_answer(f"explainer:{m.group(1)}", (req or {}).get("ok"), req, key=(req or {}).get("i"))  # (Tandem: its card's Hand in)
                 return 200, out
             if m := re.fullmatch(r"explainers/([a-z0-9-]+)/restart", path):
                 self._card_answers_drop(m.group(1))
@@ -2657,7 +2700,7 @@ class DeutschAPI:
                 if req.get("topic"):  # (the rule's own exercises: filed under it)
                     self._mistake(st, req["topic"], ok=bool(req.get("ok")), src=f"unit:{uid}", key=f"fresh:{uid}:{gid}:{cur['set']}:{i}:{'ok' if req.get('ok') else 'x'}", point=gid)
                 self.save(st)
-                self.log_answer(f"grammar:{uid}/{gid}", req.get("ok"))
+                self.log_answer(f"grammar:{uid}/{gid}", req.get("ok"), req, key=f"{cur.get('set', 0)}:{i}")
                 return 200, {"ok": True}
             if m := re.fullmatch(r"grammar/([a-z0-9-]+)/([a-z0-9-]+)/fresh/reset", path):
                 # The same exercises, blank again. What they did stays in the rule's progress.
@@ -2689,7 +2732,20 @@ class DeutschAPI:
                     point = gid if any(g["id"] == gid for g in (self.unit(uid) or {}).get("grammar") or []) else None
                     self._mistake(st, req["topic"], ok=bool(req.get("ok")), src=f"unit:{uid}", key=f"ex:{uid}:{req['key']}:{_today()}:{'ok' if req.get('ok') else 'x'}", point=point)  # (a retry the other way counts too)
                 self.save(st)
-                self.log_answer(f"unit:{uid}", req.get("ok"))
+                self.log_answer(f"unit:{uid}", req.get("ok"), req, key=req["key"])
+                return 200, {"ok": True}
+            if m := re.fullmatch(r"(unit/([a-z0-9-]+)/read|mix/([a-z0-9-]+)|reader/([\w-]{1,60}))/answer", path):
+                # A question of a unit's text, of a mixed review or of a Listen & read text, answered: nothing in the
+                # course keeps it one by one (the page's own end does), but Tandem counts it as the page's practice under
+                # way, so the page can be handed in midway and its teacher sees how far the learner is (log_answer).
+                uid, mix, rid = m.group(2), m.group(3), m.group(4)
+                if uid and uid not in self.meta or mix and mix not in self.mix_points() or rid and not (self.prog / "readers" / f"{rid}.json").exists():
+                    raise LookupError("No such page.")
+                i = req.get("i")
+                if not (isinstance(i, int) and not isinstance(i, bool) and 0 <= i < 200):
+                    raise ValueError('"i" is the question\'s number.')
+                where = f"read:{uid}" if uid else f"mix:{mix}" if mix else f"input:{rid}"
+                self.log_answer(where, req.get("ok"), req, key=i)
                 return 200, {"ok": True}
             if m := re.fullmatch(r"unit/([a-z0-9-]+)/check", path):
                 uid = m.group(1)
@@ -2697,7 +2753,10 @@ class DeutschAPI:
                 score = float(req.get("score") or 0)
                 c = p["check"]
                 c["best"] = max(c.get("best") or 0, score)
-                c.setdefault("tries", []).append({"ts": _now(), "score": score})
+                at = _now()
+                missed = _clipped(req.get("missed_topics"), 12, 80)
+                # (each try with what it missed: Tandem's receipt opens that result again, unit.js ?try=)
+                c.setdefault("tries", []).append({"ts": at, "score": score, **({"missed": missed} if missed else {})})
                 passed = score >= PASS
                 if passed and not c.get("passed"):
                     c["passed"] = _now()
@@ -2711,7 +2770,7 @@ class DeutschAPI:
                 # (a Test out's Check; else a pass the usual way may finish a Test out under way: _testout_parts)
                 tested = self._testout_part(st, uid, "check", score, passed) if req.get("testout") else passed and self._testout_settle(st, uid)
                 self.save(st)
-                self.log("check", f"{uid}: {round(score * 100)}%" + (" · passed" if passed else ""))
+                self.log("check", f"{uid}: {round(score * 100)}%" + (" · passed" if passed else ""), at=int(at), **({"missed": missed} if missed else {}))
                 self._learn(f"unit:{uid}:check", {"score": score, "passed": passed,
                                                   "missed_topics": _clipped(req.get("missed_topics"), 20)})
                 nxt = self.current_unit(st)
@@ -2743,7 +2802,7 @@ class DeutschAPI:
                 if seen >= len(u["words"]):
                     p["steps"]["words"] = p["steps"].get("words") or _now()
                 self.save(st)
-                self.log("words", f"{uid}: {len(req.get('results') or [])} words", **_batch_end(req))
+                self.log("words", f"{uid}: {len(req.get('results') or [])} words", **_batch_end(req), **_missed_words(req, byde))
                 # (the page saves every 5 words: a session-long wait merges them into one ingest, not one Claude call each)
                 self._learn(f"unit:{uid}:words", {"results": [{"de": str(r.get("de"))[:60], "grade": r.get("grade")}
                                                               for r in req.get("results") or [] if isinstance(r, dict)][:60]},
@@ -2767,7 +2826,7 @@ class DeutschAPI:
                         cards[cid] = card
                 self.save_cards(cards)
                 self.save(st)
-                self.log("words", f"{pack['id']}: {len(req.get('results') or [])} words", **_batch_end(req))
+                self.log("words", f"{pack['id']}: {len(req.get('results') or [])} words", **_batch_end(req), **_missed_words(req, byde))
                 return 200, {"known": sum(1 for w in pack["words"] if _known(cards, w)), "n": len(pack["words"])}
             if path == "vocab/answer":
                 return 200, self.vocab_answer(req, self.learner_level(st)[0])
@@ -2788,7 +2847,7 @@ class DeutschAPI:
                 label = {"review": "Review", "vocab": "Vocabulary", "exercises": title or "Exercises"}[what]
                 self.log("sitting", f"{label} · {n} answered · {min(wrong, n)} wrong", what=what, n=n, wrong=min(wrong, n),
                          **({"secs": secs} if secs else {}), **({"title": title} if title else {}),
-                         **({"where": where} if re.fullmatch(r"(unit|grammar|sheet):[\w/.-]{1,80}", where) else {}),
+                         **({"where": where} if re.fullmatch(r"(unit|grammar|sheet|explainer|input):[\w/.-]{1,80}", where) else {}),
                          **({"href": href} if re.fullmatch(r"#/de/[\w/?=&.:-]{0,160}", href) else {}))
                 return 200, {"ok": True}
             if m := re.fullmatch(rf"level/({LEVEL_RX})/part", path):
@@ -2804,17 +2863,22 @@ class DeutschAPI:
                 score = float(req.get("score") or 0)
                 rec = st.setdefault("mix", {}).setdefault(m.group(1), {})
                 rec["best"], rec["ts"] = max(rec.get("best") or 0, score), _now()
+                missed = _clipped(req.get("missed_topics"), 12, 80)
+                # (its last tries with what they missed: Tandem's receipt opens that result again, mix.js ?try=)
+                rec["tries"] = ((rec.get("tries") if isinstance(rec.get("tries"), list) else []) +
+                                [{"ts": rec["ts"], "score": score, **({"missed": missed} if missed else {})}])[-20:]
                 for t in req.get("missed_topics") or []:
                     self._mistake(st, t, src=f"mix:{m.group(1)}", key=f"mix:{m.group(1)}:{_today()}:{t}")
                 self.save(st)
-                self.log("check", f"mixed review after {m.group(1)}: {round(score * 100)}%")
+                self.log("check", f"mixed review after {m.group(1)}: {round(score * 100)}%", at=int(rec["ts"]), **({"missed": missed} if missed else {}))
                 return 200, rec
             if m := re.fullmatch(rf"level/({LEVEL_RX})/test", path):
                 # The written level test (75% passes); its speaking and writing parts are the exam simulations.
                 lvl, score = m.group(1), float(req.get("score") or 0)
                 rec = st["levels"].setdefault(lvl, {})
                 rec["best"] = max(rec.get("best") or 0, score)
-                rec.setdefault("tries", []).append({"ts": _now(), "score": score})
+                at, missed = _now(), _clipped(req.get("missed_topics"), 12, 80)
+                rec.setdefault("tries", []).append({"ts": at, "score": score, **({"missed": missed} if missed else {})})  # (path.js ?try=)
                 rec.setdefault("parts", {})["written"] = rec["best"]
                 if score >= 0.75 and not rec.get("passed"):
                     rec["passed"] = _now()
@@ -2822,7 +2886,7 @@ class DeutschAPI:
                 for t in req.get("missed_topics") or []:
                     self._mistake(st, t, src=f"level:{lvl}")
                 self.save(st)
-                self.log("level", f"{lvl} test: {round(score * 100)}%" + (" · passed" if score >= 0.75 else ""))
+                self.log("level", f"{lvl} test: {round(score * 100)}%" + (" · passed" if score >= 0.75 else ""), at=int(at), **({"missed": missed} if missed else {}))
                 self._learn(f"level:{lvl}", {"score": score, "passed": score >= 0.75,
                                              "missed_topics": _clipped(req.get("missed_topics"), 30)})
                 return 200, {"passed": score >= 0.75, "level": rec, "parts": self.level_parts(st, lvl)}
@@ -3574,7 +3638,8 @@ class DeutschAPI:
             for u in units:
                 if by_unit[u] and len(items) < MIX_SET:
                     items.append(by_unit[u].pop())
-        return {"items": items, "units": units, "best": (st.get("mix") or {}).get(uid, {}).get("best")}
+        rec = (st.get("mix") or {}).get(uid, {})
+        return {"items": items, "units": units, "best": rec.get("best"), "tries": rec.get("tries") or []}
 
     def plan(self, st, cs, cur, cards=None, nb=None):
         """Today's blocks for the daily budget, most important first. cards, nb: the overview's (not read again).
@@ -3682,9 +3747,14 @@ class DeutschAPI:
             for k in list(self.jobs)[:-50]:
                 self.jobs.pop(k, None)
 
+        # (the window the job was asked from, which _WINDOW keeps per thread: every line the job logs on its own thread
+        # says it too, so writing feedback or a conversation's end in the manual course is never a Tandem report)
+        tandem = getattr(_WINDOW, "tandem", None)
+
         def run():
             try:
-                result = getattr(self, "_do_" + kind.replace("-", "_"))(req)
+                with self.window(tandem):
+                    result = getattr(self, "_do_" + kind.replace("-", "_"))(req)
                 self.jobs[jid] = {"state": "done", "kind": kind, "result": result}
             except Exception as e:  # shown to the learner, who can try again
                 self.jobs[jid] = {"state": "error", "kind": kind, "error": str(e)}

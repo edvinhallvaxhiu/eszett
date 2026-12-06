@@ -2,7 +2,9 @@
 // small UI components, and the page-context registry the assistant reads from.
 
 /* ================= DOM, text, storage ================= */
-export const $ = (sel, root = document) => root.querySelector(sel);
+// (an id looked up in a page's own box finds it while the page sleeps behind another of Tandem's cards too, its ids put
+// aside then: core.js sleepPage)
+export const $ = (sel, root = document) => root.querySelector(sel) ?? (root !== document && /^#[\w-]+$/.test(sel) ? root.querySelector(`[data-sleep-id="${sel.slice(1)}"]`) : null);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -325,11 +327,11 @@ let navSeq = 0, shownSeq = 0; // the latest navigation, and the latest one whose
 export function route(pattern, load) { routes.push({ pattern, load }); }
 export function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
 
-/* ---------- pages side by side: Tandem's tabs ----------
+/* ---------- pages side by side: Tandem's cards ----------
    Elsewhere the router shows one page at a time in #view. While a holder is set (static/js/teacher-mode.js, in Tandem)
-   each route gets a box of its own inside #view, one box per tab of the panel: the page in front before goes behind,
-   asleep when it can be (its park()), so what was typed, picked and scrolled is still there when its tab comes forward;
-   a page that can't sleep is unmounted, and drawn again when it comes back.
+   each route gets a box of its own inside #view, one box per card of the panel: the page in front before goes behind,
+   asleep when it can be (its park()), so what was typed, picked and scrolled is still there when its card comes back
+   on stage; a page that can't sleep is unmounted, and drawn again when it comes back.
    The holder: place(hash) -> {box, sleeping} (the route's box, and the page asleep in it, handed over), stow(box, page,
    provider) (the page in front goes behind: the holder puts it to sleep or drops it; page null: it had none, or it was
    still loading), fresh(box) (a page is about to be drawn there), drawn(box, woke) (it was), spoilt(box) (a page drawn
@@ -346,6 +348,9 @@ export function leavingNote() { try { return (current?.leaving?.() || "").trim()
 export const inFront = (el) => !!shownIn?.contains(el);
 /** Whether a page is still being drawn (the latest navigation hasn't finished loading). */
 export const routing = () => shownSeq !== navSeq;
+/** The page in front (its page object), once it has loaded: Tandem asks its canvas whether it takes the teacher's next
+    card where it is (offer). */
+export const frontPage = () => (routing() ? null : current);
 const keepers = [];
 /** What the app keeps about the page in front, for the modules that keep such things (clock.js: the study kind;
     common.js: the exercise the assistant sees, the German voice, the time a page slept; teacher-mode.js: the card keys).
@@ -354,6 +359,10 @@ const keepers = [];
     it wakes; it saves again for each page that comes to the front, and puts that back after a page drawn too late (the
     learner had gone on) wrote over it. */
 export function onPark(k) { keepers.push(k); }
+/** Whether a page drawn now may take the keyboard focus (its first field): not while the learner is typing to the teacher
+    (the chat's composer: the rest of their sentence would land in the page, R13), nor for a page Tandem's teacher brought
+    on stage, until the learner acts in the panel (teacher-mode.js sets #app's data-tm-by). */
+export const mayFocus = () => !document.activeElement?.closest?.("#composer") && document.getElementById("app")?.dataset.tmBy !== "teacher";
 const each = (fn) => keepers.map((k, i) => { try { return fn(k, i); } catch (e) { console.warn(e); return undefined; } });
 const saveKept = () => each((k) => k.save?.());
 const putKept = (state, waking = false) => state && each((k, i) => k.put?.(state[i], waking));
@@ -395,9 +404,9 @@ export async function render(again) {
   const view = $("#view");
   let m = null;
   const found = routes.find((x) => (m = hash.match(x.pattern)));
-  const spot = holder?.place(location.hash) || null; // (Tandem: the route's tab's box)
+  const spot = holder?.place(location.hash) || null; // (Tandem: the route's card's box)
   if (!found && !spot) { shownSeq = seq; notFound(view); return; }
-  const r = found || { load: notFound }; // (in Tandem's panel, "Not found" is that tab's page)
+  const r = found || { load: notFound }; // (in Tandem's panel, "Not found" is that card's page)
   {
     const box = spot?.box || view;
     // A page that takes another address of its own where it is (Tandem's canvas: another card) isn't drawn again.
@@ -408,7 +417,7 @@ export async function render(again) {
     }
     const leaving = current;
     current = null;
-    // (it goes behind; or, a page that returned nothing or was still loading, what it drew goes: its tab draws it again)
+    // (it goes behind; or, a page that returned nothing or was still loading, what it drew goes: its card draws it again)
     if (spot && shownIn && box !== shownIn) holder.stow(shownIn, again ? (dropPage(leaving), null) : leaving, contextProvider);
     else dropPage(leaving);
     pageContext.set(null);

@@ -74,7 +74,7 @@ function showThread(key) {
   renderChat();
   const box = $("#chat");
   box.scrollTop = box.scrollHeight;
-  renderWho(); renderBusyNote();
+  renderWho(); renderBusyNote(); paintModelName();
   if (document.documentElement.dataset.app === "language")
     $("#prompt").placeholder = key.startsWith("pg:") ? "Ask your Playground teacher…" : isAg(key) ? "Write to your teacher…" : "Ask your German teacher…";
   // (Tandem's empty chat is one calm line under the spark, in the middle: no heading, no suggestions; app.css)
@@ -156,7 +156,9 @@ export async function ask(text, opts = {}) {
     a function, called when the message goes (so what it says, like the time, is as of then). extra: keys added to the
     message's context (Tandem's report: how far it reported, reported_upto, or which page's work it hands in and how
     far, handed_in; the server notes them only once the message is sent), and `receipts`: what the message hands in,
-    drawn on the learner's side of the chat (receiptsEntry), never sent to Claude. */
+    drawn on the learner's side of the chat (receiptsEntry), never sent to Claude.
+    -> a promise of whether the message reached the server (false: it failed, or was dropped from the queue because its
+    conversation is no longer on screen), so Tandem's Hand in can offer the work again (teacher-mode.js handIn). */
 const queued = [];
 // (a Tandem report: the app's message that says how far it reported, or what the learner's Hand in covered)
 const isReport = (q) => q.origin === "app" && typeof q.text === "string" && (Number.isFinite(q.extra?.reported_upto) || Array.isArray(q.extra?.handed_in));
@@ -165,18 +167,20 @@ export function tell(text, key = shown, origin = "canvas", extra = null) {
     // Two reports (or hand-ins) waiting for the same answer go as one: sent apart, the first would carry only its own
     // cursor, so the second's work would also go with it as since_last_time and be told twice. The earlier one's
     // "where it stands" is left to the later one's, which is newer; their receipts stack in one group.
-    const q = { text, key, origin, extra }, prev = isReport(q) && queued.findLast((x) => x.key === key && isReport(x));
-    if (prev) {
-      prev.text = prev.text.replace(/\nWhere it stands now:[\s\S]*$/, "") + "\n" + text.replace(/^\[App\]\s*/, "");
-      const upto = [prev.extra.reported_upto, extra.reported_upto].filter(Number.isFinite);
-      const handed = [...(prev.extra.handed_in || []), ...(extra.handed_in || [])];
-      prev.extra = { ...prev.extra, ...extra, receipts: [...(prev.extra.receipts || []), ...(extra.receipts || [])],
-        ...(upto.length ? { reported_upto: Math.max(...upto) } : {}), ...(handed.length ? { handed_in: handed } : {}) };
-    } else queued.push(q);
-    return;
+    return new Promise((done) => {
+      const q = { text, key, origin, extra, done: [done] }, prev = isReport(q) && queued.findLast((x) => x.key === key && isReport(x));
+      if (prev) {
+        prev.text = prev.text.replace(/\nWhere it stands now:[\s\S]*$/, "") + "\n" + text.replace(/^\[App\]\s*/, "");
+        const upto = [prev.extra.reported_upto, extra.reported_upto].filter(Number.isFinite);
+        const handed = [...(prev.extra.handed_in || []), ...(extra.handed_in || [])];
+        prev.extra = { ...prev.extra, ...extra, receipts: [...(prev.extra.receipts || []), ...(extra.receipts || [])],
+          ...(upto.length ? { reported_upto: Math.max(...upto) } : {}), ...(handed.length ? { handed_in: handed } : {}) };
+        prev.done.push(done);
+      } else queued.push(q);
+    });
   }
-  if (key !== shown) return;
-  send(typeof text === "function" ? text() : text, origin, extra);
+  if (key !== shown) return Promise.resolve(false);
+  return send(typeof text === "function" ? text() : text, origin, extra);
 }
 /** The assistant is free again (an answer ended, or the conversation was reset): the next queued message goes, in
     order. One for a conversation no longer on screen is dropped, and the one after it goes instead; if the assistant
@@ -185,8 +189,9 @@ function sendQueued() {
   if (!queued.length) return;
   setTimeout(() => {
     while (queued.length && !chat.busy) {
-      const q = queued.shift();
-      if (q.key === shown) return send(typeof q.text === "function" ? q.text() : q.text, q.origin, q.extra);
+      const q = queued.shift(), went = (ok) => q.done?.forEach((f) => f(ok));
+      if (q.key === shown) return send(typeof q.text === "function" ? q.text() : q.text, q.origin, q.extra).then(went);
+      went(false);
     }
   }, 300);
 }
@@ -241,8 +246,8 @@ function pagePayload() {
   // A role-play is never a timed attempt (the course's rule): its messages aren't interview mode, nor tutor hints.
   const payload = { label: ctx.label, context: off ? null : ctx.context, timed: !!ctx.timed && !chat.roleplay };
   payload.context = tutorContext(ctx, off);
-  // Tandem: which tabs the panel holds and which is in front (the page's sections are the front tab's), and what the
-  // teacher opened that the learner closed (agentic.py Coach.context_block puts them first among the page's)
+  // Tandem: the card on stage, what it is (the page's sections are its page's), and for a page card its page, whose work
+  // since its last hand-in the server adds (agentic.py Coach.context_block puts the panel's line first among the page's)
   if (isAg(shown) && payload.context) Object.assign(payload.context, tandemContext());
   if (chat.roleplay) {
     payload.roleplay = chat.roleplay.mode;
@@ -269,16 +274,18 @@ function dropOtherPending(keep) {
   try { for (const k of Object.keys(sessionStorage)) if (k.startsWith(PENDING) && k !== PENDING + keep) sessionStorage.removeItem(k); } catch {}
 }
 
+/** -> whether the message reached the server (tell's callers learn it). */
 async function send(text, origin = null, extra = null) {
   text = text.trim();
-  if (!text) return;
-  if (chat.busy) return toast("Wait for the current answer, or press stop");
-  // Tandem: the day's first message waits for the day's plan, so the teacher's first reply already has its tasks.
-  if (isAg(shown) && !origin && !(await waitForPlan(text))) return;
+  if (!text) return false;
+  if (chat.busy) { toast("Wait for the current answer, or press stop"); return false; }
+  // Tandem: the day's first message waits for the day's plan, so the teacher's first reply already has its tasks; one
+  // from the app too (a card handed in, a report), drawn as it will be meanwhile.
+  if (isAg(shown) && !(await waitForPlan(text, origin, extra))) return false;
   // The learner (or the canvas, or Teacher mode's report of their work) spoke: the app may ask for fixes again.
   const report = isAg(shown) && /^\[App\]/.test(text);
   if (origin !== "app" || report) fixTries = 0;
-  // (what the teacher opened has been reported on; a hand-in alone covers only its own pages: `handed`, their keys)
+  // (a report or a hand-in went to the teacher: the rail's ticks say it; `handed`, the pages a hand-in alone covered)
   const handed = Array.isArray(extra?.handed_in) && !Number.isFinite(extra?.reported_upto) ? extra.handed_in.map((h) => h?.scope) : null;
   if (report) window.dispatchEvent(new CustomEvent("teacher-report", { detail: { handed } }));
   const ending = !origin && !!chat.roleplay && text.length <= 80 && RP_END_RX.test(text);
@@ -294,10 +301,13 @@ async function send(text, origin = null, extra = null) {
   markPending(shown);
   chat.sentHere = true; // only the tab that sent the message applies Playground blocks
   setBusy(true);
+  // (kept with the message's entry when it comes back as assistant.user: Retry sends it again as it was, receipts and all)
+  sentExtra = extra ? { text, extra } : null;
   try {
     askedIn = shown;
     await api("/api/assistant/send", { text, page: payload, model: $("#model").value, thread: shown, session: chat.session, epoch: thread(shown).epoch ?? null, origin });
     if (chat.roleplay?.start) { chat.roleplay.start = false; persist(); }
+    return true;
   } catch (e) {
     setBusy(false);
     // it never went: what they wrote is back in the box
@@ -306,8 +316,10 @@ async function send(text, origin = null, extra = null) {
     if (!origin && !prompt.value.trim()) { prompt.value = text; prompt.dispatchEvent(new Event("input")); }
     chat.entries.push({ role: "assistant", parts: [{ kind: "error", message: e.message }] });
     renderChat();
+    return false;
   }
 }
+let sentExtra = null; // {text, extra}: what the message this window sent last carried (send)
 
 /* ================= Tandem: the day's first message waits for the day's plan =================
    Once a local day: POST ag/enter (writing to the teacher is use, so a week away doesn't stop the plan; it starts the
@@ -317,13 +329,14 @@ async function send(text, origin = null, extra = null) {
    end the wait; Stop, or leaving Tandem, cancels it and puts the text back in the box. */
 let planReadyDay = null, planHold = null;
 const PLAN_WAIT_MAX = 90000;
-async function waitForPlan(text) {
+async function waitForPlan(text, origin = null, extra = null) {
   const today = isoDate();
   if (planReadyDay === today) return true;
   const st = await api("/api/de/ag/enter", {}).catch(() => null);
   if (!st?.plan_wait) { planReadyDay = today; return true; }
   const key = shown, t = thread(key);
-  const u = { role: "user", text, transient: true, held: true }, a = { role: "assistant", parts: [], pending: true, transient: true, waitPlan: true };
+  const u = { role: "user", text, transient: true, held: true, ...(origin ? { origin } : {}), ...(extra?.receipts?.length ? { receipts: extra.receipts } : {}) };
+  const a = { role: "assistant", parts: [], pending: true, transient: true, waitPlan: true };
   t.entries.push(u, a);
   pinnedEntry = u; scrollOnNextSync = true;
   busyThread = key;
@@ -333,7 +346,9 @@ async function waitForPlan(text) {
   const proceed = await new Promise((resolve) => {
     let poll = null, timer = null;
     const done = (v) => { document.removeEventListener("server-event", onEv); clearInterval(poll); clearTimeout(timer); planHold = null; resolve(v); };
-    const onEv = (e) => { const { type, data } = e.detail; if (type === "de.agentic" && data.profile === pid) done(true); };
+    // (the plan landed, or its run ended without one: an event that says `planned`; the plan tools' refresh, a hand-in's
+    // claim or a page opened are other de.agentic events, and don't end the wait)
+    const onEv = (e) => { const { type, data } = e.detail; if (type === "de.agentic" && data.profile === pid && "planned" in data) done(true); };
     document.addEventListener("server-event", onEv);
     timer = setTimeout(() => done(true), PLAN_WAIT_MAX);
     poll = setInterval(() => api("/api/de/ag/state?peek=1").then((s) => { if (!s.plan_wait) done(true); }, () => done(true)), 5000);
@@ -343,10 +358,11 @@ async function waitForPlan(text) {
   if (pinnedEntry === u) pinnedEntry = null;
   setBusy(false);
   renderChat();
-  // (Stop, or Tandem left meanwhile, whose message it was: what they wrote is back in the box, sent to no one)
+  // (Stop, or Tandem left meanwhile, whose message it was: what they wrote is back in the box, sent to no one. The app's
+  // own message is dropped as a queued one is: the server tells what it carried with the next message, since_last_time)
   if (!proceed || shown !== key || !isTeacherMode()) {
     const prompt = $("#prompt");
-    if (!prompt.value.trim()) { prompt.value = text; prompt.dispatchEvent(new Event("input")); }
+    if (!origin && !prompt.value.trim()) { prompt.value = text; prompt.dispatchEvent(new Event("input")); }
     return false;
   }
   planReadyDay = today;
@@ -377,7 +393,8 @@ export function onAssistantEvent(type, data) {
       busyThread = key;
       if (t.entries.length) dirtyEntries.add(t.entries[t.entries.length - 1]); // (its Retry goes)
       t.entries.push({ role: "user", origin: data.origin, text: data.text, context: data.context, gone: data.gone, kind: data.kind, contextBlock: data.contextBlock, roleplay: data.roleplay,
-        ...(data.receipts?.length ? { receipts: data.receipts } : {}) });
+        ...(data.receipts?.length ? { receipts: data.receipts } : {}), ...(data.origin && sentExtra?.text === data.text ? { extra: sentExtra.extra } : {}) });
+      if (sentExtra?.text === data.text) sentExtra = null;
       if (here && !quiet) pinnedEntry = t.entries[t.entries.length - 1];
       // (Tandem: live until its done, saved with it, so a reply that ended while the page was away is recovered whole)
       t.current = isAg(key) ? { role: "assistant", parts: [], pending: true, live: true } : { role: "assistant", parts: [], pending: true };
@@ -399,6 +416,7 @@ export function onAssistantEvent(type, data) {
       t.session = data.session;
       t.epoch = data.epoch ?? null;
       if (data.model) t.model = data.model;
+      if (key === shown) paintModelName(); // (with Default picked, the button names the model that answers)
       break;
     case "assistant.text_start":
       if (cur) lastText(cur);
@@ -449,7 +467,7 @@ export function onAssistantEvent(type, data) {
         // (Every window hears every thread: only one of this window's learner may write a reply's blocks, which go
         // to this window's profile. Another learner's reply here would land in the wrong folder and memory.)
         const sent = (chat.sentHere || hasPending(key)) && ownThread(key);
-        if (sent && !data.stopped && !data.isError) { applyMind(cur, key); applyPlayground(cur, key); }
+        if (sent && !data.stopped && !data.isError) { applyMind(cur, key); applyPlayground(cur, key); strayFence(cur, key); }
         if (!data.isError && ownThread(key)) applyExplainers(cur, key, sent && !data.stopped); // (a finished card is kept even after Stop or a reload)
         if (!data.isError && !data.stopped) applyActions(cur, key, sent);
         if (data.durationMs != null) t.lastTurn = { model: t.model || null, ms: data.durationMs };
@@ -466,10 +484,15 @@ export function onAssistantEvent(type, data) {
       chat.sentHere = false;
       t.current = null;
       setBusy(false);
+      // (a window that came back while this reply was coming couldn't trim a compaction it missed, nor fill in a lost
+      // reply: it does now, before anything else is sent)
+      if (isAg(key) && earlier.get(key)?.recheck) setTimeout(() => recheckEarlier(key), 0);
       sendQueued();
       break;
     case "assistant.reset":
       if (here) pinnedEntry = null;
+      // (Tandem reset with its memory starts a new plan: this window's next message waits for it again, as the day's first)
+      if (isAg(key)) planReadyDay = null;
       clearPending(key); t.lastTurn = null;
       t.entries = [];
       t.session = null;
@@ -535,26 +558,44 @@ async function applyCards(entry, key) {
 
 /* ================= Tandem's tools in the chat =================
    The teacher acts through tools (language/app/tandem_tools.py → POST ag/tool, applied on the server whether or not a
-   page is open). Only what the learner can click stays in the chat: a card the teacher put on the canvas (give_card,
-   replace_card, repeat_card) or opened (open_card) is a pill that opens it, and a page it opened (open_page) the same pill
-   with an arrow. That pill is the card's or the page's mark in the conversation for good, after a reload too. Every other
-   call (a section marked done, a reminder, a task, the notes, a memory) leaves nothing: while it runs a quiet line says
-   what it's doing ("Noting it…"), and when its result comes the line fades away, done or refused; the teacher's own words
-   say what came of it, and what it changed shows where it belongs (the Plan overview, the unit's meters, Memories: the
-   server's de.agentic events). Its lookups (search_cards, get_card, list_reminders) stay out of the text, as a Read does:
-   the working line says them. A stray tagged fence in a Tandem reply (from habit) is hidden, never applied. */
+   page is open). Only what the learner can click stays in the chat: every call that makes or opens a card (give_card,
+   replace_card, repeat_card, open_card, and open_page, whose page is a card of the day) is a pill that opens that card,
+   a page card's with an arrow. That pill is the card's mark in the conversation for good, after a reload too. Every other
+   call (a section marked done, a reminder, a task, the notes, a memory, a look through earlier cards) leaves nothing: while
+   it runs, the reply's one working line ("Thinking…") says it in plain words instead ("Saving a note…", "Setting a
+   reminder…"), then goes back to thinking, or gives way to the reply; no line of its own, nothing left afterwards, after
+   a reload or in Earlier messages either. The teacher's own words say what came of it, and what it changed shows where
+   it belongs (the Plan overview, the unit's meters, the rail's ticks, Memories: the server's de.agentic events). A stray
+   tagged fence in a Tandem reply (from habit) is hidden, never applied. */
 const AG_STRAY_RX = /```(show|card|done|plan|mind|action)[ \t]*\n([\s\S]*?)\n```[ \t]*(?=\n|$)/g;
 const AG_STRAY_OPEN_RX = /```(show|card|done|plan|mind|action)[ \t]*\n[\s\S]*$/;
-// (each tool's icon and its line while it runs; give_card and replace_card have the pill instead)
+/** Tandem: a reply with such a fence did nothing with it (R18: an exercise is a card, given with a tool). The teacher is
+    told once, in the window that sent the message, so it calls the tool now rather than wait for a report that can't
+    come; the learner sees the one quiet "Sent back to your teacher" line. */
+function strayFence(entry, key) {
+  if (!isAg(key) || key !== shown || fixTries >= 2) return;
+  const text = entry.parts.filter((p) => p.kind === "text").map((p) => p.text).join("\n");
+  const kinds = [...new Set([...text.matchAll(AG_STRAY_RX)].map((m) => m[1]).concat(AG_STRAY_OPEN_RX.exec(text.replace(AG_STRAY_RX, ""))?.[1] || []))];
+  if (!kinds.length) return;
+  fixTries++;
+  const card = kinds.includes("card") ? " The learner has no card from it: give it with give_card now." : " Use your tools for what it meant.";
+  // (the chat draws an app's message by its "- " lines, for the learner: only a neutral line is one; the instruction is
+  // the teacher's alone)
+  const seen = kinds.includes("card") ? "Your teacher is putting that on a card" : "Your teacher is doing that with the app instead";
+  setTimeout(() => tell(`[From the app, not the learner] Your last reply had a \`\`\`${kinds.join(" / ```")} block, which does nothing in Tandem: it isn't applied, and the learner doesn't see it.${card} Don't mention it to them. Their chat shows only this line:\n- ${seen}`, key, "app"), 300);
+}
+// (what a call that makes or opens a card says on its pill while it runs; its pill settles to the card's name)
 const TANDEM_TOOL = {
-  open_page: ["arrowRight", "Opening a page…"], open_card: ["arrowRight", "Opening a card…"],
-  give_card: ["wand", "Preparing a card…"], replace_card: ["wand", "Changing the card…"], repeat_card: ["wand", "Setting the card again…"],
-  mark_done: ["check", "Checking the section…"], remember: ["brain", "Noting it…"],
-  add_reminder: ["calendar", "Noting it…"], update_reminder: ["calendar", "Noting it…"], add_task: ["calendar", "Noting it…"],
-  update_task: ["calendar", "Noting it…"], write_notes: ["calendar", "Noting it…"],
+  open_page: "Opening a page…", open_card: "Opening a card…", give_card: "Writing your card…", replace_card: "Rewriting your card…",
+  repeat_card: "Setting the card again…",
 };
-const TANDEM_MARK = new Set(["open_page", "open_card", "give_card", "replace_card", "repeat_card"]); // (what leaves a pill)
-const TANDEM_LOOKUP = { search_cards: "Looking through your cards…", get_card: "Looking at an earlier card…", list_reminders: "Looking at the plan…" };
+// (what the working line says while a call that leaves nothing runs)
+const TANDEM_ACTION = {
+  mark_done: "Marking the section…", remember: "Saving a memory…", add_reminder: "Setting a reminder…",
+  update_reminder: "Changing a reminder…", list_reminders: "Looking at the reminders…", add_task: "Adding a task…",
+  update_task: "Updating a task…", list_tasks: "Looking at the tasks…", write_notes: "Saving a note…", search_cards: "Looking through earlier cards…",
+  get_card: "Looking at an earlier card…", get_state: "Looking at the plan…",
+};
 // (the card types as the cards name themselves: language/static/js/cards/index.js TYPES)
 const CARD_KIND = { reading: "Reading", headings: "Headings", ads: "Ads and situations", opinions: "Who thinks what", gap_text: "Gap text",
   listening: "Listening", dictation: "Dictation", ear: "Ear training", picture: "Describe the picture", roleplay: "Role-play",
@@ -562,10 +603,15 @@ const CARD_KIND = { reading: "Reading", headings: "Headings", ads: "Ads and situ
   form: "Form", forum: "Forum post", essay: "Essay", picture_story: "Picture story", register: "Formal or informal",
   translation: "Translate into German", exercises: "Exercises", lesson: "Mini lesson", words: "Words from this session" };
 const tandemTool = (name) => (String(name || "").startsWith("mcp__tandem__") ? name.slice(13) : null);
-/** Whether a tool call stays in the chat: a card or a page it put there, to open. */
-const leavesMark = (part) => part.kind === "tool" && TANDEM_MARK.has(tandemTool(part.name)) && !!part.done && !part.isError;
-/** Where a tool's pill leads. */
+/** Whether a tool call stays in the chat: a card it made or opened, to open. */
+const leavesMark = (part) => part.kind === "tool" && !!TANDEM_TOOL[tandemTool(part.name)] && !!part.done && !part.isError;
+/** Whether a call's card is a page of the course (open_page's, or a page card opened or set again): its pill's arrow. */
+const pageResult = (tool, part) => tool === "open_page" || / (?:opened|brought forward) beside the chat\b/.test(String(part.text || ""));
+/** Where a tool's pill leads: the card its result names ("Card 3 (ag-YYYYMMDD#3) …", the teacher's or a page card),
+    else, for a result from before page cards, the page it opened or the card its call named. */
 function toolHref(tool, part) {
+  const named = /^Card (\d+) \(ag-(\d{4})(\d{2})(\d{2})#\d+\)/.exec(part.text || "");
+  if (named) return `#/de/tandem/cards/${named[2]}-${named[3]}-${named[4]}/${named[1]}`;
   if (tool === "open_page") {
     // (as the server read it, page_label: "/de/review" and "de/review" are the app's routes, never a server path)
     let h = String(part.input?.href || "").trim();
@@ -575,27 +621,32 @@ function toolHref(tool, part) {
   const m = /^(ag-(\d{4})(\d{2})(\d{2}))#(\d+)$/.exec(String(part.input?.ref || ""));
   if (tool === "open_card" && m) return `#/de/tandem/cards/${m[2]}-${m[3]}-${m[4]}/${m[5]}`;
   if (!/^(give|replace|repeat)_card$/.test(tool)) return null;
-  // (the result names its card's container, "Card 2 (ag-YYYYMMDD#2) …": a card left open past midnight is changed on
-  // its own day; a result from before it said so falls back to the day it came, then today)
-  const c = /^Card (\d+) \(ag-(\d{4})(\d{2})(\d{2})#\d+\)/.exec(part.text || "");
-  if (c) return `#/de/tandem/cards/${c[2]}-${c[3]}-${c[4]}/${c[1]}`;
+  // (a result from before it named its card's container falls back to the day it came, then today)
   const n = /^Card (\d+) /.exec(part.text || "");
   return n ? `#/de/tandem/cards/${part.day || isoDate()}/${n[1]}` : null;
 }
 /** The card a call placed or opened, as its pill names it: {n, title, type, level}. Its number and title are the result's
-    ("Card 2 (ag-…#2) on the canvas: …", "Opened card 2 of 5 Dec: …"); its kind and level the call's own card, or, for one
+    ("Card 2 (ag-…#2) on the canvas: …", "Card 2 (ag-…#2) back on stage, from 5 Dec: …"; "Opened card 2 of 5 Dec: …" in an older log); its kind and level the call's own card, or, for one
     set again or opened (whose call names only its ref), looked up once (lookUpCard). */
 function cardOf(part) {
   const c = part.input?.card || {}, seen = part.card || {}, text = String(part.text || "");
   const m = /^Card (\d+)(?: \(ag-\d{8}#\d+\))? [^:]*: (.*)$/.exec(text) || /^Opened card (\d+) of [^:]*: (.*)$/.exec(text);
-  const title = c.title || seen.title || (m ? m[2].replace(/ \(its photo is being found\)$/, "") : "");
+  const title = c.title || seen.title || (m ? bareTitle(m[2]) : "");
   return { n: m ? +m[1] : null, title, type: c.type || seen.type || "", level: c.level || seen.level || "" };
 }
-/** What a pill says and is named: "Der neue Nachbar · Essay · A2", "Open card 1: Der neue Nachbar"; a page's "Hallo! · Words". */
+/** A title as a tool's result ends it, without what the result adds after it (agentic.py _placed: its photo being
+    found, a card set aside, no window open; a view that isn't a card). */
+// (the card's name alone: what the result adds for the teacher is left out, agentic.py _unseen, _set_aside, _first_handin)
+// (a note clipped in an older log, its bracket never closed, goes too)
+const bareTitle = (t) => String(t || "").replace(/ \(no window of the app is open right now.*$/, "").replace(/\. Set aside: .*$/, "")
+  .replace(/\. They haven't handed anything in yet: .*$/, "")
+  .replace(/ \(its photo is being found\)$/, "").replace(/ \(a view beside the chat, not a card of the day\)$/, "");
+/** What a pill says and is named: "Der neue Nachbar · Essay · A2", "Open card 1: Der neue Nachbar"; a page card's
+    "Hallo! · Words", "Open card 3: Hallo! · Words". */
 function pillLabel(tool, part) {
-  if (tool === "open_page") {
-    const page = String(part.text || "").replace(/^Opened: /, "") || "the page";
-    return { text: page, name: `Open ${page}` };
+  if (pageResult(tool, part)) {
+    const c = cardOf(part), page = (c.n ? c.title : bareTitle(String(part.text || "").replace(/^Opened: /, ""))) || "the page";
+    return { text: page, name: `Open ${c.n ? `card ${c.n}: ` : ""}${page}` };
   }
   const c = cardOf(part), kind = CARD_KIND[c.type] || "";
   const title = c.title && c.title !== c.type ? c.title : ""; // (a card without a title is named by its type, on the server too)
@@ -611,6 +662,11 @@ function lookUpCard(part, entry, href) {
     const spec = (s.cards || []).find((c) => c.n === +m[4])?.spec;
     if (!spec) return;
     part.card = { title: spec.title || "", type: spec.type || "", level: spec.level || "" };
+    if (entry.earlier) { // (a reply of Earlier messages: its pill's words, now with the card's kind and level)
+      const mk = marks.get(part.id), label = pillLabel(tandemTool(part.name), part);
+      if (mk) { setText(mk, label.text); mk.el.setAttribute("aria-label", label.name); }
+      return;
+    }
     saveEntry(entry);
   }, () => {});
 }
@@ -838,15 +894,10 @@ function pruneMarks() {
   if (!marks.size && !looked.size) return;
   const held = new Set();
   for (const t of threads.values()) for (const e of t.entries) for (const p of e.parts || []) if (p.kind === "tool") held.add(p.id || p);
+  // (and those of Earlier messages on show: the log's replies, drawn with their pills)
+  for (const e of earlier.values()) for (const t of e.turns) for (const p of e.drawn?.get(t.n)?.parts || []) if (p.kind === "tool") held.add(p.id);
   for (const [key, m] of marks) if (!held.has(key)) { m.el.remove(); moving.delete(m); marks.delete(key); }
   for (const id of looked) if (!held.has(id)) looked.delete(id);
-}
-function quietLine(key, tool) {
-  const [ic, text] = TANDEM_TOOL[tool];
-  const el = document.createElement("div");
-  el.className = "tm-line pending";
-  el.innerHTML = `${/card$/.test(tool) ? `<span class="spark spin">${ICONS.spark}</span>` : ICONS[ic] || ""}<span>${esc(text)}</span>`;
-  return { key, el, kind: "line", phase: "running" };
 }
 /** What a Tandem tool call shows in its reply, drawn or drawn again (live: the reply is still coming): its pill, its
     quiet line, or nothing. The same element each time, by the call's id. */
@@ -856,30 +907,30 @@ function toolMark(part, entry, live) {
   const drop = () => { if (m) { m.el.remove(); moving.delete(m); } };
   const href = leavesMark(part) ? toolHref(tool, part) : null;
   if (href) {
-    if (m?.kind !== "pill") { // (a page or a card opened, or any of them drawn again after a reload: settled from the start)
+    const page = pageResult(tool, part);
+    if (m?.kind !== "pill" || (page && !m.icon)) { // (a card drawn again after a reload, or one that turned out a page's: settled from the start)
       drop();
-      m = makePill(key, tool === "open_page" ? ICONS.arrowRight : null);
+      m = makePill(key, page ? ICONS.arrowRight : null);
+      m.icon = page;
       marks.set(key, m);
     } else if (m.phase === "writing") settlePill(m);
     const { text, name } = pillLabel(tool, part);
     setText(m, text);
     linkPill(m, href, name);
-    if (tool !== "open_page" && !cardOf(part).type) lookUpCard(part, entry, href);
+    if (!page && !cardOf(part).type) lookUpCard(part, entry, href);
     return m.el;
   }
-  if (!part.done && live && /^(give|replace)_card$/.test(tool)) {
+  if (!part.done && live) { // (the card being made or opened: its pill, writing, until its result comes)
     if (m?.kind !== "pill") {
       drop();
-      m = makePill(key);
+      m = makePill(key, tool === "open_page" ? ICONS.arrowRight : null);
+      m.icon = tool === "open_page";
       marks.set(key, m);
-      startWriting(m);
+      if (!m.icon) startWriting(m);
+      else m.el.setAttribute("role", "status");
     } else if (m.phase === "writing" && !moving.has(m) && !stillMotion()) move(m); // (back on screen after resting)
     const c = part.input?.card;
-    setText(m, !part.writing && c?.title ? c.title : tool === "replace_card" ? "Rewriting your card…" : "Writing your card…");
-    return m.el;
-  }
-  if (!part.done && live) {
-    if (!m) marks.set(key, (m = quietLine(key, tool)));
+    setText(m, !part.writing && c?.title ? c.title : TANDEM_TOOL[tool]);
     return m.el;
   }
   // (done with nothing to click, refused, or never heard back: what stood for it goes)
@@ -931,7 +982,8 @@ function appEvent(entry) {
 const openReceipts = new WeakSet();
 const fmtSecs = (s) => (s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min` : s >= 60 ? `${Math.round(s / 60)} min` : "under a minute");
 function receiptHtml(r) {
-  const again = r.kind === "again", ready = r.kind === "ready"; // (ready: an older log's section that crossed its bar, nothing handed in)
+  // (again and ready: an older log's, when Do it again sent a message and a section crossing its bar was a signal)
+  const again = r.kind === "again", ready = r.kind === "ready";
   const pc = typeof r.score === "number" ? Math.round(r.score * 100) : null;
   const time = r.secs >= 1 ? fmtSecs(r.secs) : "";
   const head = again ? `Doing again: ${r.title}` : ready ? `${r.title} · ${r.what} is ready`
@@ -979,7 +1031,8 @@ const localTurns = (t) => t.entries.filter((e) => !e.transient && (e.role === "u
 async function checkEarlier(key) {
   const e = earlierOf(key);
   if (e.total != null) return renderEarlier();
-  try { e.total = (await api("/api/de/ag/chat?limit=1")).total; } catch { return; }
+  let head;
+  try { head = await api("/api/de/ag/chat?limit=1"); e.total = head.total; } catch { return; }
   // The server has no conversation at all (Tandem was reset, or its data moved away) while this window still shows
   // one: it starts afresh here too. (Not while a first message is on its way: that one isn't logged yet.)
   const t = thread(key);
@@ -990,19 +1043,54 @@ async function checkEarlier(key) {
     if (key === shown) renderChat();
     return;
   }
-  recoverReplies(key);
-  e.more = e.total > localTurns(thread(key));
+  // (while a reply is coming neither can be done: done again when it ends, recheckEarlier)
+  e.recheck = !missedCompaction(key, t, head) || !(await recoverReplies(key));
+  e.more = e.more || e.total > localTurns(thread(key));
   if (key === shown) renderEarlier();
 }
+/** checkEarlier's work that waited for the reply coming as the window loaded (assistant.done). */
+async function recheckEarlier(key) {
+  const e = earlierOf(key);
+  if (!e.recheck || chat.busy) return;
+  e.recheck = false;
+  let head;
+  try { head = await api("/api/de/ag/chat?limit=1"); e.total = head.total; } catch { e.recheck = true; return; }
+  e.recheck = !missedCompaction(key, thread(key), head) || !(await recoverReplies(key));
+  e.more = e.more || e.total > localTurns(thread(key));
+  if (key === shown) renderEarlier();
+}
+/** A compaction this window wasn't there to hear (it was closed, or reloading, as it happened): what it saved from before
+    it leaves the chat as it would have (compactedAg), and the chat starts at the "Conversation compacted" line. The log
+    says where (chat_page's start, and start_users, the messages from there on); this window's messages are matched to
+    the log's by counting them back from the end, as loadEarlier does. */
+function missedCompaction(key, t, head) {
+  if (!head?.start) return true;
+  if (chat.busy || t.entries.some((x) => x.pending || x.held)) return false; // (not now: when the reply ends)
+  const users = t.entries.map((x, i) => [x, i]).filter(([x]) => x.role === "user" && !x.transient);
+  const extra = users.length - (head.start_users || 0);
+  if (extra <= 0) return true;
+  const cut = extra < users.length ? users[extra][1] : t.entries.length;
+  const gone = t.entries.slice(0, cut);
+  t.entries = [{ role: "assistant", parts: [], compact: { done: true } }, ...t.entries.slice(cut)];
+  if (gone.includes(pinnedEntry)) pinnedEntry = null;
+  const e = earlierOf(key);
+  Object.assign(e, { more: true, before: null, turns: [], gen: (e.gen || 0) + 1 });
+  pruneMarks();
+  persist(key);
+  if (key === shown) renderChat();
+  return true;
+}
 /** Replies this page lost (the tab was closed or reloaded while they came, and they ended meanwhile: "Interrupted" here)
-    went on on the server: each one's whole text is the log's turn after the message it answered. Its tool lines that
-    never heard back go. */
+    went on on the server: each one's whole text is the log's turn after the message it answered, with the pills of the
+    cards it made or opened in their places (the log keeps them, earlierParts), whether or not this page saw them come.
+    Its other calls leave nothing, as always. */
 async function recoverReplies(key) {
   const t = thread(key);
   const lost = t.entries.map((e, i) => [e, i]).filter(([e]) => e.role === "assistant" && e.meta === "Interrupted" && !e.compact);
-  if (!lost.length || chat.busy) return;
+  if (!lost.length) return true;
+  if (chat.busy) return false; // (not now: when the reply ends)
   const page = await api("/api/de/ag/chat?limit=80").catch(() => null);
-  if (!page) return;
+  if (!page) return true;
   for (const [entry, i] of lost) {
     // Its message is found by place, not by text (a later "ja" would be another's): the k-th message from the end here
     // is the k-th from the end in the log, as every message shown went through the log first.
@@ -1013,14 +1101,15 @@ async function recoverReplies(key) {
     for (let seen = 0; j >= 0; j--) if (page.turns[j].role === "user" && ++seen === k) break;
     const reply = page.turns[j + 1];
     if (j < 0 || page.turns[j].text !== asked.text || reply?.role !== "assistant") continue;
-    // (a reply of tool calls only has no words in the log: its tool lines are what it was)
-    entry.parts = [...entry.parts.filter((p) => p.kind === "tool" && p.done), ...(reply.text ? [{ kind: "text", text: reply.text }] : [])];
+    // (the pills it already had here keep their elements: matched in order, by the tool)
+    entry.parts = earlierParts(reply, `rec:${reply.n}`, entry.parts.filter((p) => p.kind === "tool" && leavesMark(p)));
     delete entry.meta;
     dirtyEntries.add(entry);
   }
   pruneMarks(); // (the lines of calls that never heard back went)
   persist(key);
   scheduleFrame();
+  return true;
 }
 /** Tandem's conversation was compacted (Claude Code does it by itself when it gets long; the teacher goes on from its
     summary): what came before leaves this window's chat, which now starts at the "Conversation compacted" line, with
@@ -1047,7 +1136,7 @@ function compactedAg(key, t, cur, data) {
   const e = earlierOf(key);
   e.more = e.more || e.turns.length > 0 || gone.some((x) => !x.transient && (x.role === "user" || x.parts?.some((p) => p.kind === "text")));
   Object.assign(e, { before: null, turns: [], gen: (e.gen || 0) + 1 });
-  pruneMarks(); // (the pills of the replies that left: Earlier messages draws those turns plain)
+  pruneMarks(); // (the pills of the replies that left: Earlier messages draws them again from the log, earlierParts)
   if (!here) return;
   renderEarlier();
   syncChat();
@@ -1090,6 +1179,20 @@ async function loadEarlier(key) {
   renderEarlier();
   box.scrollTop += box.scrollHeight - h;
 }
+/** A reply from the server's log as the chat draws it: its words, and in their places a settled pill for each card it
+    made or opened (agentic.py chat_page's parts, from the log's marker lines: R25, R26 "permanent in the chat"). Pills
+    this window already has (had: its tool parts, in order) keep their ids, so their elements stay. */
+function earlierParts(t, idBase, had = []) {
+  if (!Array.isArray(t.parts)) return t.text ? [{ kind: "text", text: t.text }] : [];
+  const left = [...had];
+  return t.parts.map((p, i) => {
+    if (p.kind !== "tool") return { kind: "text", text: String(p.text || "") };
+    const name = "mcp__tandem__" + p.name, mine = left.findIndex((x) => x.name === name);
+    const was = mine >= 0 ? left.splice(mine, 1)[0] : null;
+    return { ...(was || {}), kind: "tool", id: was?.id || `${idBase}:${i}`, name, text: String(p.text || ""), done: true, isError: false,
+      day: was?.day || (t.ts ? isoDate(new Date(t.ts * 1000)) : undefined) };
+  }).filter((p) => p.kind === "tool" || p.text.trim());
+}
 function renderEarlier() {
   let box = $("#chat-earlier");
   if (!box) {
@@ -1111,9 +1214,11 @@ function renderEarlier() {
     box.append(b);
   }
   for (const t of e.turns) {
-    if (t.role !== "user" && !t.text) continue; // (a reply that only used tools: no words to show here)
+    // (a reply that only used tools that leave nothing: nothing to show here, as in the live chat)
+    if (t.role !== "user" && !t.text && !t.parts?.some((p) => p.kind === "tool")) continue;
     const entry = t.role === "user" ? { role: "user", origin: t.origin, text: t.text, earlier: true, ...(t.receipts?.length ? { receipts: t.receipts } : {}) }
-      : { role: "assistant", parts: [{ kind: "text", text: t.text }], earlier: true };
+      : (e.drawn ||= new Map()).get(t.n) || { role: "assistant", parts: earlierParts(t, `earlier:${t.n}`), earlier: true };
+    if (t.role !== "user") e.drawn.set(t.n, entry); // (the same parts each time: its pills keep their elements)
     box.append(renderEntry(entry));
   }
   $("#chat-empty").style.display = chat.entries.length || e.turns.length ? "none" : "";
@@ -1154,8 +1259,31 @@ async function loadMindHead() {
 document.addEventListener("server-event", (e) => {
   const { type, data } = e.detail;
   if (type === "de.mind" && data.profile === (document.documentElement.dataset.profile || "me") && data.rev !== mindRev) loadMindHead();
+  if (type === "de.pg" && data.state === "failed") cardFailed(data);
 });
-
+/** Tandem: a picture card of the teacher's never showed (no photo fitted it, playground.py): its pill, which would open
+    a card that isn't there, goes as a refused card's does. */
+function cardFailed(data) {
+  const m = /^ag-(\d{4})(\d{2})(\d{2})$/.exec(String(data.session || ""));
+  if (!m || data.profile !== (document.documentElement.dataset.profile || "me")) return;
+  failedCards(`${m[1]}-${m[2]}-${m[3]}`, [data.n]);
+}
+/** The cards of a day that never showed, as the server keeps them (ag/day's failed, teacher-mode.js): the pills of a
+    reply this window saved, or drew from the log, while no window heard the failure go too. */
+export function failedCards(day, ns) {
+  const key = agThread(), want = new Set((ns || []).map((n) => `#/de/tandem/cards/${day}/${n}`));
+  if (!want.size) return;
+  let hit = false;
+  // (this window's own entries, and the replies Earlier messages drew from the log)
+  for (const en of [...thread(key).entries, ...(earlier.get(key)?.drawn?.values() || [])]) for (const p of en.parts || []) {
+    if (p.kind === "tool" && leavesMark(p) && /^(give|replace|repeat)_card$/.test(tandemTool(p.name) || "") && want.has(toolHref(tandemTool(p.name), p))) {
+      p.isError = true; p.failed = true; hit = true; dirtyEntries.add(en);
+    }
+  }
+  if (!hit) return;
+  persist(key);
+  if (key === shown) { renderEarlier(); scheduleFrame(); }
+}
 function mindProblem(b) {
   if (!b || typeof b !== "object" || Array.isArray(b)) return "a ```mind block holds one JSON object";
   if (b.op === "add") {
@@ -1385,8 +1513,9 @@ function workingLine(entry) {
   if (last?.kind === "text" && last.text.trim()) return EX_DONE(last.text) ? "" : "Making an explainer…";
   if (last?.kind !== "tool") return "Thinking…";
   const tt = tandemTool(last.name);
-  if (TANDEM_TOOL[tt]) return last.done ? "Thinking…" : ""; // (its own line says what it's doing)
-  if (TANDEM_LOOKUP[tt]) return TANDEM_LOOKUP[tt];
+  if (TANDEM_TOOL[tt]) return last.done ? "Thinking…" : ""; // (its pill says what it's doing)
+  // (a call that leaves nothing: the working line says it in plain words while it runs, then thinking again)
+  if (TANDEM_ACTION[tt]) return last.done ? "Thinking…" : TANDEM_ACTION[tt];
   const name = last.name, where = String(last.input?.file_path || last.input?.pattern || last.input?.path || "");
   if (name === "Skill") return "Getting ready to make an explainer…";
   if (name === "WebSearch") return "Searching the web…";
@@ -1457,14 +1586,36 @@ function contextNote(entry) {
    The revealed text is cut anywhere: mid-fence, mid-bold, mid-link, a table's header without its separator yet. Before
    it's rendered, what's incomplete is held back or closed, so the reply never shows raw markdown for a frame: a fence
    still arriving at the very end (```ca, a block about to start) is held until its line is in; a heading or list marker
-   alone, a table until its separator row is in (and its last row until it's whole); an unclosed [link or (target)
-   shows as plain text; an open `code`, **bold** or *italic* span is closed at the end (or a dangling marker dropped).
-   Inside an unclosed ordinary code fence nothing changes: marked shows it as code to the end. Cheap: only the last
-   paragraph is looked at. A finished reply is never settled. */
-function closeSpan(text, mark) {
-  // (a marker at the very end opens nothing yet: dropped; else closed before any trailing space, where it still closes)
-  if (text.endsWith(mark)) return text.slice(0, -mark.length);
-  return text.replace(/(\s*)$/, mark + "$1");
+   alone, a line of only dashes (a rule, or a heading's underline, still coming), a table until its separator row is
+   whole (as many cells as its header: marked needs all of them), and its last row until it's whole; an unclosed [link
+   or (target) shows as plain text; an open `code`, **bold**, *italic*, __bold__, _italic_ or ~~struck~~ span is closed
+   at the end, the innermost first (*italic* inside **bold** is "*…***", never "**…*"), or a marker with nothing after
+   it yet dropped. Inside an unclosed ordinary code fence nothing changes: marked shows it as code to the end. Cheap:
+   only the last paragraph is looked at. A finished reply is never settled. */
+const CELLS = (row) => row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|");
+/** The spans still open at the end of `text` (code spans taken out), outermost first: ["**", "*"]. A marker that
+ *  can open (something not blank after it) opens; one that can close (something not blank before it) closes the
+ *  innermost span of its kind. A star or an underscore inside a word (Lehrer*innen, snake_case) and a list's bullet are
+ *  no markers; a run of three stars is a bold and an italic. */
+function openSpans(text) {
+  const stack = [], rx = /\*{1,3}|_{1,3}|~~/g;
+  const word = (c) => !!c && /[\p{L}\p{N}]/u.test(c), blank = (c) => !c || /\s/.test(c);
+  let m;
+  while ((m = rx.exec(text))) {
+    const run = m[0], before = text[m.index - 1], after = text[m.index + run.length];
+    if (run[0] !== "~" && word(before) && word(after)) continue;
+    if (run[0] === "*" && run.length === 1 && blank(after) && /(^|\n)[ \t]*$/.test(text.slice(0, m.index))) continue;
+    // (a run of three: its two marks, in the order that closes the innermost first, or opens the outermost first)
+    const marks = run.length === 3 ? [run.slice(0, 2), run[0]] : [run];
+    const closing = marks.filter((k) => stack.includes(k)).sort((a, b) => stack.lastIndexOf(b) - stack.lastIndexOf(a));
+    let left = marks;
+    if (!blank(before) && closing.length) {
+      for (const k of closing) stack.splice(stack.lastIndexOf(k), 1);
+      left = marks.filter((k) => !closing.includes(k));
+    }
+    if (!blank(after)) stack.push(...(run.length === 3 ? left.slice().sort((a, b) => b.length - a.length) : left));
+  }
+  return stack;
 }
 function settleStream(text) {
   // (a whole closing fence, ``` alone, that closes an open block stays: it's complete)
@@ -1473,28 +1624,57 @@ function settleStream(text) {
   if ((text.match(/^[ \t]*```/gm) || []).length % 2) return text;
   const cut = text.lastIndexOf("\n\n");
   const head = text.slice(0, cut + 1), lines = text.slice(cut + 1).split("\n");
-  if (/^\s*(#{1,6}|[-*+]|\d+[.)])\s*$/.test(lines[lines.length - 1])) lines.pop();
+  // (a line with only its marker so far: a heading's #, a list's bullet or number, a rule's or an underline's dashes, a
+  // quote's >, a lone backslash)
+  const bare = (l) => /^\s*(#{1,6}|[-*+]|\d+[.)]|[-=_*]{2,}|>|\\)?\s*$/.test(l) || /^\s*([-*+]|\d+[.)])\s+(\*{1,3}|_{1,3}|~~)\s*$/.test(l);
+  const end = () => { while (lines.length && lines[lines.length - 1] === "") lines.pop(); };
+  const trail = lines[lines.length - 1] === "" ? "\n" : ""; // (the line break after a whole line: kept)
+  end();
+  if (lines.length && bare(lines[lines.length - 1]) && lines[lines.length - 1].trim()) lines.pop();
+  // A table: held until its separator row is whole, then shown row by row (the row coming in once it's whole).
   let t = lines.length;
   while (t > 0 && /^\s*\|/.test(lines[t - 1])) t--;
   if (t < lines.length) {
-    const rows = lines.slice(t);
-    if (rows.length < 2 || !/^\s*\|?\s*:?-{2,}/.test(rows[1])) lines.length = t;
-    else if (rows.length > 2 && !/\|\s*$/.test(rows[rows.length - 1])) lines.pop();
+    const rows = lines.slice(t), n = CELLS(rows[0]).length;
+    const sep = rows.length > 1 && CELLS(rows[1]).length === n && CELLS(rows[1]).every((c) => /^\s*:?-+:?\s*$/.test(c))
+      && (rows.length > 2 || trail || /\|\s*$/.test(rows[1]));
+    if (!sep) lines.length = t;
+    else if (rows.length > 2 && !trail && !/\|\s*$/.test(rows[rows.length - 1])) lines.pop();
   }
   let para = lines.join("\n");
-  para = para.replace(/\[([^\]\n]*)\]\([^)\n]*$/, "$1").replace(/\[([^\]\n]*)$/, "$1");
+  para = para.replace(/\[([^\]\n]*)\]\([^)\n]*$/, "$1").replace(/\[([^\]\n]*)\]?$/, "$1").replace(/\\$/, "");
   // What can still have a span open is what follows the last fenced block (closed: an open one returned above). A
   // fenced block ends a paragraph, and the markers in it are code; nothing is closed after its closing fence.
   const fences = [...para.matchAll(/^[ \t]*```.*$/gm)], last = fences[fences.length - 1];
-  const open = last ? para.slice(last.index + last[0].length) : para;
-  // Code spans (runs of equal length) are literal; then an odd single backtick left is one still open.
-  let bare = open.replace(/(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g, "");
-  if ((bare.replace(/``+/g, "").match(/`/g) || []).length % 2) { para = closeSpan(para, "`"); bare = bare.replace(/`[^`]*$/, ""); }
-  if ((bare.match(/\*\*/g) || []).length % 2) para = closeSpan(para, "**");
-  // (a list's bullet, and a star inside a word, as in Lehrer*innen, open nothing)
-  const singles = bare.replace(/\*\*/g, "").replace(/^\s*\*\s/gm, "").replace(/(?<=[\p{L}\p{N}_])\*(?=[\p{L}\p{N}_])/gu, "").match(/\*/g) || [];
-  if (singles.length % 2) para = closeSpan(para, "*");
-  return head + para;
+  const from = last ? last.index + last[0].length : 0;
+  // Code spans (runs of equal length) are literal, blanked out where they are; then a backtick left is one still open:
+  // closed (or dropped at the very end), and what follows it is code too.
+  // (blanked with a character that is neither a word's nor a space, so a marker beside a code span still opens or closes)
+  let open = para.slice(from).replace(/(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g, (s) => "\u0001".repeat(s.length));
+  const tick = open.replace(/``+/g, (s) => "\u0001".repeat(s.length)).lastIndexOf("`");
+  let code = "";
+  if (tick >= 0) {
+    open = open.slice(0, tick);
+    if (para.endsWith("`")) para = para.slice(0, -1);
+    else code = "`";
+  }
+  // A marker at the very end that closes nothing opens nothing yet either (a lone ~ may be the first of ~~): dropped,
+  // else it shows as it is.
+  const tm = !code && open.match(/(\*{1,3}|_{1,3}|~{1,2})$/);
+  if (tm) {
+    const prev = openSpans(open.slice(0, tm.index)), marks = tm[1].length === 3 ? [tm[1].slice(0, 2), tm[1][0]] : [tm[1]];
+    if (!(tm.index && !/\s/.test(open[tm.index - 1]) && marks.some((k) => prev.includes(k)))) {
+      para = para.slice(0, from + tm.index);
+      open = open.slice(0, tm.index);
+    }
+  }
+  // The spans still open, closed innermost first (one before a code span still open has that code after it).
+  const spans = openSpans(open + (code ? "\u0001" : ""));
+  const ws = para.match(/\s*$/)[0];
+  para = para.slice(0, para.length - ws.length) + code + spans.reverse().join("") + ws;
+  const out = para.split("\n");
+  if (out.length && bare(out[out.length - 1]) && out[out.length - 1].trim()) out.pop();
+  return head + out.join("\n") + (out.length === lines.length ? trail : "");
 }
 
 /** Card, action and mind blocks aren't chat text: a ```card block shows as one line with the card's title, the others
@@ -1580,7 +1760,8 @@ function renderEntry(entry) {
       mountExplainers(md, part, entry);
       div.appendChild(md);
     } else if (part.kind === "tool") {
-      // (Tandem's actions: a pill for what can be opened, a quiet line while the rest run; the same element each time)
+      // (Tandem's cards: a pill for each card made or opened, the same element each time; the other calls nothing here,
+      // the working line says them while they run)
       const mark = isAg(shown) && TANDEM_TOOL[tandemTool(part.name)] ? toolMark(part, entry, live) : null;
       if (mark) div.appendChild(mark);
       continue; // (the rest: the working line says what it's doing)
@@ -1616,7 +1797,8 @@ function retryReply(entry) {
   chat.entries.splice(i - 1, 2);
   persist();
   renderChat();
-  send(asked.text, asked.origin);
+  // (an app's message goes again with what it carried: its receipts, and what it reported or handed in)
+  send(asked.text, asked.origin, asked.extra || (asked.receipts?.length ? { receipts: asked.receipts } : null));
 }
 
 function syncChat() {
@@ -1765,6 +1947,22 @@ function previewContext() {
 
 /** The ⋮ menu in the header: whether the page goes with each message, and which model answers. */
 const MODELS = [["", "Default", "Claude Code's own setting"], ["opus", "Opus"], ["sonnet", "Sonnet"], ["haiku", "Haiku"]];
+/** The model's name on Tandem's button (R6): the one picked, else, with Default, the one the conversation's last reply
+ *  ran on ("claude-opus-…" is Opus), else "Default" (nothing has answered yet). */
+function modelName() {
+  const v = $("#model")?.value || "";
+  if (v) return (MODELS.find(([k]) => k === v) || MODELS[0])[1];
+  const t = thread(shown), ran = String(t.model || t.lastTurn?.model || "").toLowerCase();
+  const known = MODELS.find(([k]) => k && ran.includes(k));
+  if (known) return known[1];
+  // (another family than the three: its name from the id, "claude-fable-5-2" is Fable; "Default" only before any reply)
+  const fam = /(?:^|[./])claude-([a-z]+)/.exec(ran)?.[1];
+  return fam ? fam[0].toUpperCase() + fam.slice(1) : MODELS[0][1];
+}
+function paintModelName() {
+  const named = $("#tm-model");
+  if (named) named.textContent = modelName();
+}
 function lastTurnLine() {
   const last = thread(shown).lastTurn;
   if (!last) return "";
@@ -1774,7 +1972,6 @@ function lastTurnLine() {
 function setupMenu() {
   const btn = $("#as-menu-btn"), menu = $("#as-menu"), named = $("#tm-model"); // (named: Tandem's button, the model's name)
   const tick = (on) => (on ? `<span class="tick">${ICONS.check}</span>` : "");
-  const paintName = () => { if (named) named.textContent = (MODELS.find(([v]) => v === $("#model").value) || MODELS[0])[1]; };
   const paint = () => {
     const off = store.get("ctxOff", false), model = $("#model").value;
     // (Tandem: the model only. It always sees the page, and its conversation is summarised by itself when it's long.)
@@ -1805,12 +2002,12 @@ function setupMenu() {
     document.addEventListener("keydown", onKey, true);
   };
   if (named) named.onclick = btn.onclick;
-  paintName();
+  paintModelName();
   menu.onclick = (e) => {
     const item = e.target.closest(".menu-item");
     if (!item) return;
     if (item.dataset.ctx) { store.set("ctxOff", item.dataset.ctx === "off"); updateContextChip(); }
-    if (item.dataset.model !== undefined) { $("#model").value = item.dataset.model; store.set("model", item.dataset.model); paintName(); }
+    if (item.dataset.model !== undefined) { $("#model").value = item.dataset.model; store.set("model", item.dataset.model); paintModelName(); }
     if (item.hasAttribute("data-compact")) api("/api/assistant/compact", { thread: shown, session: chat.session, epoch: thread(shown).epoch ?? null }).catch((e) => toast(e.message));
     close();
   };

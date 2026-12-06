@@ -2,9 +2,9 @@
 // and shadowing. The learner records; Whisper (on the Mac) writes down what it heard; Claude assesses free answers,
 // shadowing is compared with the sentence here. The role-play talks to the same Talk process as the Speak page.
 import { $, $$, esc, ICONS, toast, apiHeaders } from "/js/core.js";
-import { de, job, onServer, speak, stopSpeaking, sayBtn, check, diffWords, bandName, LEVELS } from "../common.js";
+import { de, job, onServer, speak, stopSpeaking, sayBtn, check, diffWords, bandName, LEVELS, followEnd } from "../common.js";
 import { MAX_SECS } from "../mic.js";
-import { recorder, figure, timer, cardTimer, assess, feedback, fixIt, fixLine, scoreLine, submitBar, clip, talkStarted, talkEnded, isAsleep } from "./kit.js";
+import { recorder, figure, timer, cardTimer, assess, feedback, fixIt, fixLine, scoreLine, submitBar, clip, talkStarted, talkEnded, isAsleep, keepOf, answersSaid } from "./kit.js";
 
 const levelNum = (L) => LEVELS.indexOf(L) + 1; // A1 → 1 … C1 → 5; 0 for an unknown level
 const said = (text, secs, written) => (text ? `<div class="sp-said"><div class="eyebrow">${written ? "What you wrote" : `What Whisper heard${secs ? ` · ${secs} s of speech` : ""}`}</div><p class="de-text">${esc(text)}</p></div>` : "");
@@ -31,6 +31,10 @@ function monologue(body, spec, ctx, o) {
       <div class="sp-take"></div><div class="sp-sub"></div></div><div class="sp-out"></div>`;
   const ctrl = $(".sp-ctrl", body), out = $(".sp-out", body), bar = $(".sp-bar", body);
   let take = null, recState = "idle", target = null, prep = null, fb = null, going = null, timeUp = false, fix;
+  // (Tandem: the last take, kept with the card, comes back to be sent: kit.js keepOf)
+  const keep = keepOf(ctx), kept = keep?.get()?.take;
+  const keepNow = () => keep?.set({ take }, take ? clip(`${take.written ? `Written instead of spoken, ${words(take.text)} words` : `Recorded, ${take.secs} s`}, not sent for feedback yet: "${take.text}"`, 700)
+    : "Nothing recorded yet.");
 
   // Claude reads the take (once: a failed submit doesn't ask again), then the card is handed in.
   const send = () => (going ||= (async () => {
@@ -62,8 +66,10 @@ function monologue(body, spec, ctx, o) {
       } else if (s !== "hearing") target?.stop();
       if (timeUp && s.startsWith("idle")) setTimeout(() => send().catch((e) => toast(e.message))); // after onText
     },
-    onText: (t) => { take = t; fb = null; fix = undefined; $(".sp-take", body).innerHTML = said(t.text, t.secs) + `<p class="muted small">Not happy with it? Record again: only the last take counts.</p>`; sub.enable(); } });
+    onText: (t) => { take = t; fb = null; fix = undefined; $(".sp-take", body).innerHTML = said(t.text, t.secs) + `<p class="muted small">Not happy with it? Record again: only the last take counts.</p>`; sub.enable(); keepNow(); } });
   const sub = submitBar($(".sp-sub", body), { label: "Get feedback", disabled: true, onClick: send });
+  if (kept?.text && !kept.written) { take = { text: String(kept.text), secs: +kept.secs || 0 }; $(".sp-take", body).innerHTML = said(take.text, take.secs) + `<p class="muted small">Not happy with it? Record again: only the last take counts.</p>`; sub.enable(); }
+  else if (keep && !kept) keepNow();
   // Written instead of spoken: the box takes the recorder's place; what's typed is the take. Switching back to speaking
   // brings back the last spoken take, if there was one.
   if (o.canWrite) {
@@ -76,6 +82,7 @@ function monologue(body, spec, ctx, o) {
       $(".sp-wc", body).textContent = text ? `${words(text)} words` : "";
       $(".sp-take", body).innerHTML = "";
       setSub(!!take);
+      keepNow();
     };
     const mode = (to) => {
       const w = to === "write";
@@ -92,6 +99,7 @@ function monologue(body, spec, ctx, o) {
     };
     box.oninput = typed;
     $$(".sp-mode", body).forEach((b) => (b.onclick = () => mode(b.dataset.to)));
+    if (kept?.written && kept.text) { box.value = String(kept.text); mode("write"); }
   }
 
   if (o.prep) {
@@ -147,7 +155,10 @@ function question_cards(body, spec, ctx) {
   body.innerHTML = `${top}<p class="muted small">For each word, ask a question about the topic that uses it. Speak it aloud.</p>
     <div class="sp-qcards">${words.map((w, i) => cardHtml(w, i, "", null, true)).join("")}</div>
     <div class="sp-ctrl"><div class="sp-sub"></div><span class="sp-exam"></span></div><div class="sp-out"></div>`;
-  const got = words.map(() => ""), ctrl = $(".sp-ctrl", body), out = $(".sp-out", body);
+  // (Tandem: the questions asked before, kept with the card, come back: kit.js keepOf)
+  const keep = keepOf(ctx), kept = keep?.get()?.got || [];
+  const got = words.map((_, i) => String(kept[i] || "")), ctrl = $(".sp-ctrl", body), out = $(".sp-out", body);
+  const keepNow = () => keep?.set({ got: [...got] }, answersSaid(words.length, got.map((g, i) => (g ? `(${words[i]}) "${clip(g, 100)}"` : "")), "asked"));
   let fb = null, going = null, timeUp = false;
   const states = words.map(() => "idle");
   const settled = () => !states.some((x) => x === "recording" || x === "hearing" || x === "opening");
@@ -164,6 +175,7 @@ function question_cards(body, spec, ctx) {
       const left = got.filter((g) => !g).length;
       sub.enable(!left);
       $(".sp-left", body).textContent = left ? `${left} to go` : "All asked";
+      keepNow();
     } }));
   const text = () => words.map((w, i) => `${i + 1}. (${w}) ${got[i] || "(no question)"}`).join("\n");
   const send = () => (going ||= (async () => {
@@ -177,6 +189,12 @@ function question_cards(body, spec, ctx) {
       summary: clip(`Question cards (${ok}/${words.length} good): ${fb.summary}${bad.length ? ` Weak: ${bad.join("; ")}.` : ""}`) });
   })().catch((e) => { going = null; ctrl.hidden = false; $$(".sp-qrec", body).forEach((x) => (x.hidden = false)); throw e; }));
   const sub = submitBar($(".sp-sub", body), { label: "Get feedback", disabled: true, onClick: send, extra: `<span class="muted small sp-left">${words.length} to go</span>` });
+  if (got.some(Boolean)) {
+    $$(".sp-qcard", body).forEach((card, i) => { if (got[i]) $(".sp-qsaid", card).textContent = got[i]; });
+    const left = got.filter((g) => !g).length;
+    sub.enable(!left);
+    $(".sp-left", body).textContent = left ? `${left} to go` : "All asked";
+  } else keepNow();
   // Time's up: a question being said or transcribed still counts.
   const exam = cardTimer($(".sp-exam", body), spec, ctx, () => {
     timeUp = true;
@@ -218,7 +236,10 @@ function shadowing(body, spec, ctx) {
       <div class="sp-sh-line"><button type="button" class="icon-btn sp-play" title="Listen" aria-label="Listen to sentence ${i + 1}">${ICONS.play}</button><span class="de-text">${esc(s)}</span></div>
       <div class="sp-sh-rec"></div><div class="sp-sh-heard small"></div></li>`).join("")}</ol>
     <div class="sp-ctrl"><div class="sp-sub"></div><span class="sp-exam"></span></div>`;
-  const res = ss.map(() => null);
+  // (Tandem: the sentences said before, kept with the card, come back as they were heard: kit.js keepOf)
+  const keep = keepOf(ctx), kept = keep?.get()?.res || [];
+  const res = ss.map((_, i) => (kept[i]?.heard ? { heard: String(kept[i].heard), ok: !!kept[i].ok, tries: +kept[i].tries || 1 } : null));
+  const keepNow = () => keep?.set({ res: [...res] }, answersSaid(ss.length, res.map((r) => (r ? `heard "${clip(r.heard, 100)}" (${r.ok ? "matched" : "didn't match"})` : "")), "said"));
   let sent = false, timeUp = false;
   const rows = $$(".sp-sh", body);
   const states = ss.map(() => "idle");
@@ -237,6 +258,7 @@ function shadowing(body, spec, ctx) {
       const left = res.filter((r) => !r).length;
       sub.enable(!left);
       $(".sp-left", body).textContent = left ? `${left} to go` : "All done";
+      keepNow();
       if (res[i].ok) $(".sp-play", rows[i + 1] || li)?.focus({ preventScroll: true });
     } }));
   rows.forEach((li, i) => ($(".sp-play", li).onclick = () => speak(ss[i])));
@@ -250,6 +272,12 @@ function shadowing(body, spec, ctx) {
       .catch((e) => { sent = false; throw e; });
   };
   const sub = submitBar($(".sp-sub", body), { label: "Finish", disabled: true, onClick: finish, extra: `<span class="muted small sp-left">${ss.length} to go</span>` });
+  if (res.some(Boolean)) {
+    rows.forEach((li, i) => { if (!res[i]) return; li.classList.toggle("is-ok", res[i].ok); li.classList.toggle("is-bad", !res[i].ok); $(".sp-sh-heard", li).innerHTML = heardHtml(res[i], ss[i]) + (res[i].ok ? "" : ` <span class="muted">· try again?</span>`); });
+    const left = res.filter((r) => !r).length;
+    sub.enable(!left);
+    $(".sp-left", body).textContent = left ? `${left} to go` : "All done";
+  } else keepNow();
   const exam = cardTimer($(".sp-exam", body), spec, ctx, () => {
     timeUp = true;
     recs.forEach((r) => r.stop());
@@ -295,12 +323,18 @@ function roleplay(body, spec, ctx) {
     <div class="sp-rp-foot">${startFoot}</div>
     <div class="sp-out"></div>`;
   const log = $(".sp-log", body), foot = $(".sp-rp-foot", body), out = $(".sp-out", body);
+  const toEnd = followEnd(log); // (the newest turn in view, unless they scrolled the log back up to read)
   let sid = null, rec = null, off = null, exam = null, dead = false, ended = false, waiting = false, replyText = "", replyEl = null;
   const turns = [], speechSecs = [], met = new Set();
+  // (Tandem: where the conversation stands, for the teacher: a live one can't be kept, it ends when its card goes)
+  const keep = keepOf(ctx);
+  const keepNow = () => keep?.set(null, !turns.length ? "Not started yet." : clip(`In conversation: ${turns.filter((t) => t.who === "you").length} turns of theirs, `
+    + `goals reached ${met.size} of ${goals.length}. Their last turn: "${[...turns].reverse().find((t) => t.who === "you")?.text || ""}"`, 600));
+  keepNow();
 
   const add = (who, text, en) => {
     log.insertAdjacentHTML("beforeend", bubble(who, text, en));
-    log.scrollTop = log.scrollHeight;
+    toEnd();
     return log.lastElementChild;
   };
   const tick = (nums) => nums.forEach((n) => { if (n >= 1 && n <= goals.length) { met.add(n); $(`.sp-goals li[data-n="${n}"]`, body)?.classList.add("done"); } });
@@ -323,7 +357,7 @@ function roleplay(body, spec, ctx) {
     if (type === "voice.delta") {
       replyText += data.text;
       $(".sp-say", replyEl).textContent = parse(replyText).say || "…";
-      log.scrollTop = log.scrollHeight;
+      toEnd();
     } else if (type === "voice.done") {
       const el = replyEl;
       replyEl = null;
@@ -333,7 +367,8 @@ function roleplay(body, spec, ctx) {
       if (p.fix) $$(".sp-turn.you", log).pop()?.insertAdjacentHTML("beforeend", `<div class="sp-fix small">${ICONS.pencil}<span class="de-text">${esc(p.fix)}</span></div>`);
       tick(p.goals);
       turns.push({ who: "partner", text: p.say });
-      log.scrollTop = log.scrollHeight;
+      keepNow();
+      toEnd();
       busy(false);
       if (!dead && !ended) speak(p.say);
     }
@@ -393,7 +428,7 @@ function roleplay(body, spec, ctx) {
     const b = e.currentTarget;
     b.disabled = true;
     b.innerHTML = `<span class="spark spin">${ICONS.spark}</span><span>Getting your partner ready…</span>`;
-    // (live from the click: Tandem's panel doesn't put its canvas behind another tab while it starts, nor until it ends)
+    // (live from the click: Tandem's panel doesn't put its canvas behind another card while it starts, nor until it ends)
     talkStarted(body);
     const again = () => { talkEnded(body); b.disabled = false; b.innerHTML = `${ICONS.mic}<span>Start the conversation</span>`; };
     let sess;
@@ -407,7 +442,7 @@ function roleplay(body, spec, ctx) {
     }
     sid = sess.session;
     if (dead) { talkEnded(body); return de("voice/drop", { session: sid }).catch(() => {}); } // the card left while it started
-    // (its canvas went behind another tab all the same, as the teacher's reset or a closed panel can make it: a
+    // (its canvas went behind another card all the same, as the teacher's reset or a closed panel can make it: a
     // conversation doesn't start where nobody hears it)
     if (isAsleep(body)) { de("voice/drop", { session: sid }).catch(() => {}); sid = null; again(); return; }
     off = onServer(onEvent);
@@ -501,10 +536,14 @@ function dialogue(body, spec, ctx) {
     <div class="sp-rp-foot"><span class="seg small-seg" role="group" aria-label="Help">${GHELP.map(([k, l]) => `<button type="button" data-h="${k}" class="${k === help ? "on" : ""}">${l}</button>`).join("")}</span>
       <button type="button" class="btn primary sp-gd-start">${ICONS.mic}<span>Start the dialogue</span></button></div>`;
   $$("[data-h]", body).forEach((b) => (b.onclick = () => { help = b.dataset.h; $$("[data-h]", body).forEach((x) => x.classList.toggle("on", x === b)); }));
+  keepOf(ctx)?.set(null, "Not started yet: the dialogue runs on the Speak page, from the card's Start.");
   $(".sp-gd-start", body).onclick = () => {
     sessionStorage.setItem(GUIDED_CARD, JSON.stringify({ key: ctx.key, back: location.hash, src: ctx.src,
       spec: { title: spec.title, level: spec.level, setting_en: spec.setting_en, role: spec.role, opener: spec.opener, beats: spec.beats } }));
-    location.hash = `#/de/speak?mode=guided&help=${help}`;
+    // (Tandem: the card's own dialogue, named in its address (card=<day>.<n>), so the panel runs it in the card's place,
+    // the canvas's box, and draws the canvas again when it comes back, which hands the review in: teacher-mode.js pageKey)
+    const tm = /^#\/de\/tandem\/cards\/(\d{4}-\d{2}-\d{2})\/(\d+)$/.exec(location.hash);
+    location.hash = `#/de/speak?mode=guided&help=${help}${tm ? `&card=${tm[1]}.${tm[2]}` : ""}`;
   };
 }
 

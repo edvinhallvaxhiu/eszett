@@ -208,7 +208,7 @@ export async function render(view) {
     const waiting = rem.waiting.map((x) => `<div class="mk-simple"><span><b>${esc(x.text)}</b><span class="muted small">${line([
         x.when, x.until ? `until ${x.until}` : "", x.target])}</span></span>${rm("reminder", x.id)}</div>`).join("");
     const closed = rem.closed.map((x) => `<div class="mk-simple tm-closed"><span><span>${esc(x.text)}</span><span class="muted small">${line([
-        x.removed ? "Removed by you" : x.status === "done" ? "Done" : "Dropped", x.closed])}</span></span></div>`).join("");
+        x.removed ? "Removed by you" : x.status === "done" ? "Done" : x.expired ? "Expired" : "Dropped", x.closed])}</span></span></div>`).join("");
     const units = m.units.map((u) => `<div class="mk-simple"><span><b>${esc(u.label)}</b><span class="muted small">${line([
         u.done_at ? `Completed with your teacher on ${u.done_at}` : "",
         ...u.sections.map((x) => `${SECTION_LABEL[x.section] || x.section} on ${x.at}${x.state === "open" ? " (slipped since)" : ""}`)])}</span></span></div>`).join("");

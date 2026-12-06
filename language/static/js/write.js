@@ -1,5 +1,5 @@
 // Deutsch · Write: a writing task, Claude's feedback (corrections, Goethe criteria, a model text), then a rewrite.
-import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, store, renderMarkdown } from "/js/core.js";
+import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, store, renderMarkdown, mayFocus } from "/js/core.js";
 import { de, job, sayBtn, bandName, studyKind, activeSecs, diffWords, deThread, ownKey, hubTabs, fold, fmtDate, fmtDuration, hardBreaks } from "./common.js";
 
 const CRITERIA = { task: "Task", coherence: "Coherence", vocabulary: "Vocabulary", structures: "Structures" };
@@ -29,6 +29,9 @@ export function writingContext() {
   return { task: taskText(t), draft: box.value || "(nothing written yet)",
     ...(f ? { feedback: `${f.summary || ""}\n${(f.errors || []).map((e) => `${e.wrong} → ${e.right}: ${e.why}`).join("\n")}${rec.text === box.value ? "" : "\n(This feedback is on an earlier version of the draft.)"}` } : {}) };
 }
+
+/** Tandem (teacher-mode.js openInPanel): the feedback on a text the learner just asked for is on the page, being read. */
+export const writingReading = () => !!writing?.rec && !!writing.host?.isConnected && !!$(".feedback", writing.host);
 
 // The task as Claude marks it: the situation, the letter answered (a practice test's) and its closing instruction.
 const taskText = (t) => `${[t.task_de, t.text, t.after].filter(Boolean).join("\n\n")} (${t.task_en})`;
@@ -71,7 +74,7 @@ export function writeTask(host, t) {
         ...(t.testout ? { testout: true } : {}), ...(t.title ? { title: t.title } : {}) });
       from = activeSecs();
       showFeedback($(".fb-host", host), rec, box);
-      writing = { t, rec };
+      writing = { t, rec, host };
       store.set(draftKey, "");
       t.onDone?.(rec);
       refreshBadges();
@@ -146,7 +149,9 @@ export async function render(view, id, q) {
     ${hist.items.length ? `<section class="lb-recent"><div class="lb-head"><h3>Your texts</h3><span class="muted small">${hist.items.length}</span></div><div class="lb-rows">${hist.items.map((h) => `<a class="hist-row" href="#/de/write/${h.id}"><span>${esc(h.title || "Text")}</span><span class="muted small">${h.words || 0} words · ${bandName(h.band)} · ${fmtDate(h.ts * 1000)}</span></a>`).join("")}</div></section>` : ""}
   </div></div>`;
   const host = $("#task-host");
-  const open = async (t) => { writeTask(host, t); host.scrollIntoView({ block: "start" }); $(".write-box", host).focus(); };
+  // (the task comes into view with its box ready, unless the page was opened for the learner while they were in the
+  // chat, ?unit= from Tandem's teacher: then it stays where it is and leaves the keyboard where it was, R13, R43)
+  const open = async (t) => { writeTask(host, t); if (mayFocus()) { host.scrollIntoView({ block: "start" }); $(".write-box", host).focus(); } };
   $$(".task-row, .lb-suggest [data-free]", view).forEach((b) => b.onclick = async () => {
     if (b.dataset.unit) { const d = await de("unit/" + b.dataset.unit); return open({ unit: d.unit.id, level: d.unit.level, ...d.unit.write, onDone: () => de(`unit/${d.unit.id}/step`, { step: "write", end: true }) }); }
     if (b.dataset.free) return open({ level: lvl, ...(FREE[lvl] || FREE.A1)[+b.dataset.free], onDone: exam ? (rec) => reportPart(host, exam, rec) : undefined });

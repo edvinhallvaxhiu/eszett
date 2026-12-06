@@ -5,7 +5,7 @@
 // (ticked by the learner as a reminder) and a draft kept in the browser, so a reload doesn't lose what they wrote.
 import { $, $$, esc, ICONS, store } from "/js/core.js";
 import { check, diffWords, ownKey } from "../common.js";
-import { assess, feedback, figure, fixIt, fixLine, scoreLine, submitBar, timer } from "./kit.js";
+import { assess, feedback, figure, fixIt, fixLine, scoreLine, submitBar, timer, keepOf, clip, answersSaid } from "./kit.js";
 
 const countWords = (s) => (s.trim().match(/\S+/g) || []).length;
 const paras = (s) => esc(s || "").replace(/\n/g, "<br>");
@@ -37,7 +37,9 @@ function pad(host, spec, ctx, { onTimeUp } = {}) {
     </div>`;
   const ta = $("textarea", host), count = $(".wr-count", host);
   const size = () => { ta.style.height = "auto"; ta.style.height = `${ta.scrollHeight + 2}px`; };
-  const save = () => store.set(key, { text: ta.value, ticks: $$(".wr-point input", host).filter((x) => x.checked).map((x) => +x.dataset.i) });
+  // (the draft is the pad's own, as before; in Tandem the teacher reads where it stands too: kit.js keepOf)
+  const said = () => { const t = ta.value.trim(), n = countWords(t); return n ? clip(`${n} words written so far${spec.words ? ` (at least ${spec.words} asked)` : ""}: "${t}"`, 700) : "Nothing written yet."; };
+  const save = () => { store.set(key, { text: ta.value, ticks: $$(".wr-point input", host).filter((x) => x.checked).map((x) => +x.dataset.i) }); keepOf(ctx)?.set(null, said()); };
   const paint = () => {
     const n = countWords(ta.value);
     count.textContent = spec.words ? `${n} / ${spec.words} words` : `${n} ${n === 1 ? "word" : "words"}`;
@@ -46,9 +48,11 @@ function pad(host, spec, ctx, { onTimeUp } = {}) {
   ta.addEventListener("input", () => { size(); paint(); save(); });
   host.addEventListener("change", (e) => { if (e.target.closest(".wr-point")) save(); });
   paint();
+  keepOf(ctx)?.set(null, said());
   requestAnimationFrame(size);
   let over = false;
-  const clock = spec.timer ? timer($(".wr-timer", host), spec.timer, { onEnd: () => { over = true; ta.readOnly = true; onTimeUp?.(); } }) : null;
+  // (at zero: checked as it stands; in Tandem its report waits for the learner's Hand in, kit.js cardTimer)
+  const clock = spec.timer ? timer($(".wr-timer", host), spec.timer, { onEnd: () => { over = true; ta.readOnly = true; ctx.timeUp?.(); onTimeUp?.(); } }) : null;
   return {
     text: () => ta.value.trim(),
     secs: () => clock?.elapsed(),
@@ -195,7 +199,9 @@ function translation(body, spec, ctx) {
   const ins = $$(".tr-in", body), count = $(".wr-count", body);
   const size = (ta) => { ta.style.height = "auto"; ta.style.height = `${ta.scrollHeight + 2}px`; };
   const paint = () => { const n = ins.filter((x) => x.value.trim()).length; count.textContent = `${n} of ${parts.length} parts written`; count.classList.toggle("ok", n === parts.length); };
-  $(".tr-parts", body).addEventListener("input", (e) => { if (e.target.matches(".tr-in")) size(e.target); paint(); store.set(key, ins.map((x) => x.value)); });
+  const said = () => answersSaid(parts.length, ins.map((x) => (x.value.trim() ? `"${clip(x.value.trim(), 120)}"` : "")), "written");
+  $(".tr-parts", body).addEventListener("input", (e) => { if (e.target.matches(".tr-in")) size(e.target); paint(); store.set(key, ins.map((x) => x.value)); keepOf(ctx)?.set(null, said()); });
+  keepOf(ctx)?.set(null, said());
   // Enter goes on to the next part (Shift+Enter for a new line); on the last one it submits.
   ins.forEach((x, i) => x.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" || e.shiftKey) return;
@@ -241,7 +247,7 @@ function translation(body, spec, ctx) {
       dropDraft(key);
     },
   });
-  clock = spec.timer ? timer($(".wr-timer", body), spec.timer, { onEnd: () => { timeUp = true; lock(true); bar.button.click(); } }) : null;
+  clock = spec.timer ? timer($(".wr-timer", body), spec.timer, { onEnd: () => { timeUp = true; lock(true); ctx.timeUp?.(); bar.button.click(); } }) : null;
   return () => clock?.stop();
 }
 
@@ -266,7 +272,9 @@ function form(body, spec, ctx) {
     ${spec.timer ? `<div class="wr-bar"><span class="wr-timer"></span></div>` : ""}</div><div class="wr-sub"></div>`;
   const inputs = $$(".wr-fin", body);
   let clock = null;
-  $(".wr-form", body).addEventListener("input", () => store.set(key, inputs.map((x) => x.value)));
+  const said = () => answersSaid(fields.length, inputs.map((x, i) => (x.value.trim() ? `${fields[i].label}: "${clip(x.value.trim(), 60)}"` : "")), "filled in");
+  $(".wr-form", body).addEventListener("input", () => { store.set(key, inputs.map((x) => x.value)); keepOf(ctx)?.set(null, said()); });
+  keepOf(ctx)?.set(null, said());
   const bar = submitBar($(".wr-sub", body), {
     label: "Check",
     onClick: async () => {
@@ -290,7 +298,7 @@ function form(body, spec, ctx) {
     e.preventDefault();
     inputs[i + 1] ? inputs[i + 1].focus() : bar.button.click();
   }));
-  clock = spec.timer ? timer($(".wr-timer", body), spec.timer, { onEnd: () => bar.button.click() }) : null;
+  clock = spec.timer ? timer($(".wr-timer", body), spec.timer, { onEnd: () => { ctx.timeUp?.(); bar.button.click(); } }) : null;
   return () => clock?.stop();
 }
 

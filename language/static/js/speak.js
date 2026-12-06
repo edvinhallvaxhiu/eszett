@@ -1,7 +1,7 @@
 // Deutsch · Speak: voice conversations with Claude. You talk; Whisper (on this Mac) hears you; Claude answers in German
 // and its reply is spoken as it streams. Ends in a debrief: your mistakes, better phrases, a level estimate.
 import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, store, apiHeaders, renderMarkdown } from "/js/core.js";
-import { de, job, onServer, speak, prefetch, stopSpeaking, sayBtn, refreshAzure, bandName, studyKind, busyStudying, diffWords, deThread, LEVELS, ownKey, hubTabs, fold, fmtDate, addedText, fmtDuration, hardBreaks } from "./common.js";
+import { de, job, onServer, speak, prefetch, stopSpeaking, sayBtn, refreshAzure, bandName, studyKind, busyStudying, diffWords, deThread, LEVELS, ownKey, hubTabs, fold, fmtDate, addedText, fmtDuration, hardBreaks, followEnd } from "./common.js";
 import { voiceMeter } from "./voice-meter.js";
 import { Mic, hear } from "./mic.js";
 import { collapseRepeats, spokenMatch, SayMic } from "./saycheck.js";
@@ -58,6 +58,7 @@ const HELP_LABEL = { task: "Task only", guide: "English help", model: "German he
 const picCredit = (p) => [esc(p.credit || ""), esc(p.license || ""), p.source ? `<a href="${esc(p.source)}" target="_blank" rel="noopener">Wikimedia Commons</a>` : ""].filter(Boolean).join(" · ");
 
 let current = null; // the running session's controller
+let endedHere = null; // the session whose End & feedback this window pressed: its debrief is being read (Tandem: reading())
 // The conversation this tab is in, so a reload comes back to it (voice/resume) instead of starting another.
 const LIVE = "de.speak.live";
 const liveGet = () => { try { return JSON.parse(sessionStorage.getItem(LIVE)); } catch { return null; } };
@@ -240,7 +241,7 @@ function prepare(view, { t, p }, onStart) {
 // A guided dialogue opened from a Playground card goes back to that card, which takes its review (cards/speak.js).
 const GUIDED_CARD = "de.guided.card"; // sessionStorage: {key, spec, back} of the card that opened it
 const guidedCard = () => { try { return JSON.parse(sessionStorage.getItem(GUIDED_CARD) || "null"); } catch { return null; } };
-const backTo = (x) => (x?.mode === "guided" && !x.unit && !x.generated && guidedCard()?.back ? { href: guidedCard().back, label: "Playground" }
+const backTo = (x) => (x?.mode === "guided" && !x.unit && !x.generated && guidedCard()?.back ? { href: guidedCard().back, label: /^#\/de\/tandem\//.test(guidedCard().back) ? "Your card" : "Playground" }
   : (x?.mode === "mission" || x?.mode === "guided") && x.unit ? (x.testout ? { href: `#/de/unit/${x.unit}/testout`, label: "Test out" } : { href: `#/de/unit/${x.unit}/speak`, label: "Unit" })
   : x?.test ? { href: `#/de/tests/${x.test.id}`, label: "Practice test" } : { href: "#/de/speak", label: "Speak" });
 
@@ -343,10 +344,10 @@ async function begin(view, s, vs, req, here, resumed) {
     </div>
   </div>`;
   current = session(view, sess, { canHear, holdMode, silenceMs: SILENCE[meta.level] || 1200, auto: s.settings.auto_cards, goalsShown });
-  // (Tandem's panel asks before it puts this page behind another tab: a conversation ends when its page goes, as when
+  // (Tandem's panel asks before it puts this page behind another card: a conversation ends when its page goes, as when
   // the learner leaves it for another page, so the panel stays on it and says so)
   return { unmount() { current?.stop(); current = null; },
-    leaving: () => (current?.live ? "A speaking session ends when you leave it. End it first, or close its tab to stop it." : "") };
+    leaving: () => (current?.live ? "A speaking session ends when you leave it. End it first." : "") };
 }
 
 function session(view, sess, opt) {
@@ -369,7 +370,7 @@ function session(view, sess, opt) {
     wave.state(s);
     status.innerHTML = text ?? { listening: opt.holdMode ? "Hold <span class='kbd'>Space</span> to talk" : "Listening…", hearing: "Hearing you…", heard: opt.holdMode ? "Hold <span class='kbd'>Space</span> to say it again" : "Keep talking to add more", thinking: "Thinking…", speaking: "<span class='kbd'>Space</span> to interrupt", paused: "Paused", recording: "Release to send", idle: "" }[s] ?? "";
   };
-  const bottom = () => scroll.scrollTo({ top: scroll.scrollHeight, behavior: "smooth" });
+  const bottom = followEnd(scroll, { smooth: true }); // (the newest turn in view, unless they scrolled back up to read)
 
   const addTurn = (who, html, cls = "") => {
     const el = document.createElement("div");
@@ -827,7 +828,7 @@ function session(view, sess, opt) {
         if (rec.stats?.turns || !/^playground ag-/.test(card.src || "")) sessionStorage.setItem(GUIDED_CARD, JSON.stringify({ ...card, done: rec.id }));
         else toast("Nothing was said, so nothing was handed in. The card is still open.");
         location.hash = card.back;
-      } else location.hash = "#/de/speak/" + rec.id;
+      } else { endedHere = rec.id; location.hash = "#/de/speak/" + rec.id; }
       refreshBadges();
     } catch (e) { toast(e.message); location.hash = "#/de/speak"; }
   };
@@ -1154,5 +1155,9 @@ async function renderPast(view, sid) {
     context: { page: "Deutsch hub: the debrief of a speaking session", transcript: (r.turns || []).map((t) => `${t.who === "you" ? "Learner" : "Partner"}: ${parse(t.text).say || t.text}`).join("\n").slice(-4000),
       corrections: (d?.errors || []).filter((e) => !e.dropped).map((e) => `${e.you_said} → ${e.better} (${e.topic})`).join("\n") },
     suggestions: ["Explain my most important mistake.", "Make me practise these corrections.", "How can I sound more natural?"] }));
-  return { unmount() { gone = true; sayMic.close(); window.removeEventListener("keydown", onKey); } };
+  // (Tandem: the debrief of the conversation just ended here is being read: what the teacher opens meanwhile waits,
+  // offered, teacher-mode.js openInPanel)
+  const fresh = endedHere === sid;
+  if (fresh) endedHere = null;
+  return { unmount() { gone = true; sayMic.close(); window.removeEventListener("keydown", onKey); }, reading: () => fresh };
 }

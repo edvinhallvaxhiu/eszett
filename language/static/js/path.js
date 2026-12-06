@@ -1,6 +1,6 @@
 // Deutsch · Course: the five levels and their 64 units, in order, with where you are.
 import { $, esc, ICONS, pageContext, ring, refreshBadges, store, renderMarkdown } from "/js/core.js";
-import { de, STEP, LEVEL_NAME, studyKind, exercise, answersFor, deThread, ownKey, CORE_EXERCISES, fold, fmtDuration } from "./common.js";
+import { de, STEP, LEVEL_NAME, studyKind, exercise, answersFor, deThread, ownKey, CORE_EXERCISES, fold, fmtDuration, pastResult } from "./common.js";
 
 const CAN = {
   A1: "Introduce yourself, shop, order, ask the way, talk about your day and family in simple sentences.",
@@ -96,10 +96,11 @@ function card(u, current) {
 }
 
 /* ----- the level test: 40 written items across the level, then the exam simulations ----- */
-export async function renderLevelTest(view, L) {
+export async function renderLevelTest(view, L, tryAt) {
   studyKind("study");
   const d = await de("level/" + L);
   const parts = d.parts;
+  let note = ""; // (what the teacher reads once a test is over: its result, not "may be taking the test")
   const part = (k) => (parts.scores[k] ? `<span class="chip ${parts.ok[k] || (k === "sprachbausteine" && parts.scores[k] >= 0.6) ? "ok" : ""}">${parts.ok[k] ? ICONS.check : ""}${Math.round(parts.scores[k] * 100)}%</span>` : "");
   // A topic cheat sheet for this level's part (its phrases, to prepare with), linked after the part's line.
   const sheetFor = (k) => { const sh = (d.sheets || []).find((x) => x.part === k); return sh ? ` Phrases to prepare: <a href="#/de/grammar/sheets/${esc(sh.id)}">${esc(sh.title)}</a>.` : ""; };
@@ -108,6 +109,11 @@ export async function renderLevelTest(view, L) {
     <div class="page-head"><div><h1>Prüfung ${L}</h1>
       <p class="sub">${d.clear} of ${d.units.length} units clear · ${parts.complete ? "<b>Passed</b>" : `${parts.done} of ${parts.total} parts passed`}</p></div></div>
     ${d.guide ? fold("How this exam works",`<div class="md-render">${renderMarkdown(d.guide)}</div>`) : ""}
+    ${(() => { // (Tandem's receipt of the written test opens its result, ?try=<when>: shown above its start)
+      const t = tryAt && (d.result?.tries || []).find((x) => Math.floor(x.ts) === +tryAt);
+      if (t) note = `The learner is looking at the result of a written test they took earlier: ${Math.round(t.score * 100)}%${t.missed?.length ? `; points it missed: ${t.missed.join(", ")}` : ""}.`;
+      return t ? pastResult({ score: t.score, ts: t.ts, missed: t.missed, head: { pass: t.score >= 0.75, text: t.score >= 0.75 ? `${L} bestanden!` : "Not yet: 75% to pass.", what: `Written test ${L}` } }) : "";
+    })()}
     <section class="card" id="lt-intro"><div class="card-head"><h3>Written</h3>${part("written")}</div>
       <p class="muted small">40 questions from the whole level, typed in German. 75% passes.</p>
       <div class="row-gap"><button class="btn primary" id="lt-start">Start</button></div></section>
@@ -133,8 +139,10 @@ export async function renderLevelTest(view, L) {
       <div class="row-gap"><a class="btn" href="#/de/tests">${ICONS.plus}Upload a test</a></div></section>
     <p class="muted small">Practice in the exam's style, not official papers. <a href="${MODELLSATZ[L]}" target="_blank" rel="noopener">Goethe's own model paper ${ICONS.external}</a></p>
   </div></div>`;
+  let ended = false; // (the test's result is on the page, being read)
   $("#lt-start").onclick = () => {
     $("#lt-intro").hidden = true;
+    $(".past-result", view)?.remove();
     const pick = (arr, n) => [...arr].sort(() => Math.random() - 0.5).slice(0, n);
     // Held out where it can be: exercises past each point's step, then the rest. Words from the units and the word bank.
     const fromUnits = (rest) => d.units.flatMap((u) => u.grammar.flatMap((g) => (rest ? g.exercises.slice(CORE_EXERCISES) : g.exercises.slice(0, CORE_EXERCISES)).map((ex) => ({ ex, topic: g.title }))));
@@ -151,8 +159,8 @@ export async function renderLevelTest(view, L) {
         if (results[i] && !res.judged) return;
         results[i] = res;
         const n = results.filter(Boolean).length;
-        $("#lt-count").textContent = `${n} / ${items.length}`;
-        $("#lt-finish").disabled = n < items.length;
+        $("#lt-count", view).textContent = `${n} / ${items.length}`;
+        $("#lt-finish", view).disabled = n < items.length;
       } });
     });
     pageContext.changed();
@@ -160,12 +168,17 @@ export async function renderLevelTest(view, L) {
       const right = results.filter((x) => x?.ok).length, score = right / items.length;
       const missed = [...new Set(results.map((x, i) => (!x?.ok ? items[i].topic : null)).filter(Boolean))];
       const res = await de(`level/${L}/test`, { score, missed_topics: missed });
+      ended = true;
       view.querySelector(".page").scrollTop = 0;
       host.innerHTML = `<section class="card check-result ${res.passed ? "pass" : ""}"><div class="big-score">${Math.round(score * 100)}%</div>
         <h2>${res.passed ? `${L} bestanden!` : "Not yet: 75% to pass."}</h2><p>${right} of ${items.length} right.${missed.length ? ` To revise: <b>${missed.slice(0, 8).map(esc).join(", ")}</b>.` : ""}</p></section>`;
+      note = `The learner finished the written test: ${Math.round(score * 100)}%, ${right} of ${items.length} right, ${res.passed ? "passed" : "not passed"}${missed.length ? `; points it missed: ${missed.slice(0, 8).join(", ")}` : ""}.`;
       refreshBadges();
       pageContext.changed();
     };
   };
-  pageContext.set(() => ({ label: `Deutsch · Prüfung ${L}`, thread: deThread(), examMode: !!$("#lt-host .check-list"), context: { page: `Deutsch hub: the ${L} Prüfung`, note: "The learner may be taking the test: don't give answers to its questions." } }));
+  pageContext.set(() => ({ label: `Deutsch · Prüfung ${L}`, thread: deThread(), examMode: !!$("#lt-host .check-list"), context: { page: `Deutsch hub: the ${L} Prüfung`, note: $("#lt-host .check-list") || !note ? "The learner may be taking the test: don't give answers to its questions." : note } }));
+  // (Tandem: behind another card, or with the panel closed, a test under way sleeps with its answers: nothing of it runs;
+  // its result being read keeps the stage, teacher-mode.js openInPanel)
+  return { park: () => true, reading: () => ended };
 }

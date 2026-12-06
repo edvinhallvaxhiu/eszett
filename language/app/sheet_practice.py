@@ -397,8 +397,9 @@ class SheetPractice:
                     last["card"] = cid
         data["run"]["answers"][q["id"]] = {"ok": ok, "answer": answer, "ts": t}
         self.save(sid, bid, data)
-        if not req.get("judged"):  # (Tandem's practice on this sheet, for its Hand in; Claude's word on it changes no count)
-            self.de.log_answer(f"sheet:{sid}/{bid}", ok)
+        # (Tandem's practice on this sheet, for its Hand in. Claude's word on the answer just given is that answer's verdict:
+        # Tandem folds it into the answer of the same question in this run, as for every page: log_answer's judged)
+        self.de.log_answer(f"sheet:{sid}/{bid}", ok, {**req, "topic": req.get("topic") or _plain(b["title"])}, key=f"{q['id']}:{run}")
         ref = q.get("point") or ""
         g = next((g for r, _, g in self.points(b) if r == ref), None)
         src, key = f"sheet:{sid}-{bid}", f"sheet:{sid}-{bid}:{q['id']}:{run}:{q['tries']}:{'ok' if ok else 'x'}"

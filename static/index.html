@@ -45,14 +45,15 @@
 
   <main id="main">
     <button class="icon-btn" id="nav-expand" data-open-nav title="Show sidebar" data-icon="panelLeft"></button>
-    <!-- Tandem (Teacher mode): this area is the panel beside the chat when something is open; its slim header holds a
-         tab for each thing open in it (teacher-mode.js), the tab in front's Hand in (while it has practice not handed
-         in yet), and the panel's close. -->
+    <!-- Tandem (Teacher mode): this area is the panel beside the chat when something is open; its slim header names the
+         card on stage (teacher-mode.js paintPane), or the view over it with the way back to the card, and closes the
+         panel. A page card's Hand in is in the card itself. -->
     <div id="tm-pane-head">
       <button class="btn small ghost" id="tm-back" type="button" title="Back to chat"><span data-icon="arrowLeft"></span><span class="tm-back-label">Back to chat</span></button>
-      <div id="tm-tabs" role="tablist" aria-label="Open beside the chat"></div>
-      <button class="btn small primary" id="tm-handin" type="button" hidden>Hand in</button>
-      <button class="icon-btn" id="tm-close" type="button" title="Close the panel (Esc): its tabs are kept" aria-label="Close the panel" data-icon="x"></button></div>
+      <button class="btn small ghost" id="tm-to-card" type="button" hidden><span data-icon="arrowLeft"></span><span class="tm-to-card-label">Back to the card</span></button>
+      <div id="tm-pane-title"></div>
+      <button class="btn small" id="tm-offer" type="button" hidden></button>
+      <button class="icon-btn" id="tm-close" type="button" title="Close the panel (Esc): the card stays on the rail" aria-label="Close the panel" data-icon="x"></button></div>
     <div id="view"></div>
   </main>
 
@@ -71,7 +72,6 @@
       <button class="btn small ghost" id="tm-model" type="button" title="The model your teacher runs on" aria-haspopup="menu" aria-expanded="false"></button>
       <button class="btn small ghost" id="tm-plan" type="button" title="Your teacher's plan for today" aria-pressed="false"><span data-icon="target"></span>Plan</button>
       <button class="icon-btn" id="tm-days" type="button" title="Cards of: Today" data-icon="calendar" aria-haspopup="dialog" aria-expanded="false"></button>
-      <button class="btn small ghost" id="tm-show" type="button" title="Open the panel again, with its tabs">Show exercise<span data-icon="arrowRight"></span></button>
       <select id="model" hidden>
         <option value="">Default</option>
         <option value="opus">Opus</option>
@@ -92,9 +92,10 @@
       </div>
       <div id="chat-spacer"></div>
     </div>
-    <!-- Tandem: the day's cards, as the Playground canvas's rail, on the chat page's right edge (teacher.js) -->
+    <!-- Tandem: the day's cards, the teacher's and the page cards, on the chat's right edge under the calendar, whether
+         the panel is open or closed (teacher-mode.js paintRail) -->
     <div id="tm-rail-box" hidden>
-      <nav class="pg-rail" id="tm-rail" aria-label="Your cards of the day"></nav></div>
+      <nav class="pg-rail" id="tm-rail" aria-label="Your cards of the day" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"></nav></div>
     <div class="pg-tip" id="tm-tip" hidden></div>
     <form id="composer">
       <button type="button" id="scroll-bottom" title="Scroll to bottom" data-icon="arrowDown"></button>

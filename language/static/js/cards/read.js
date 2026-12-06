@@ -2,7 +2,7 @@
 // people, and a gap text with a dropdown in each gap. Every word of a German text can be clicked to hear it.
 import { $, $$, esc, ICONS, toast } from "/js/core.js";
 import { speak, prefetch, stopSpeaking, clickableWords } from "../common.js";
-import { questionSet, matchSelect, cardTimer, scoreLine, submitBar, clip, itemError } from "./kit.js";
+import { questionSet, matchSelect, cardTimer, scoreLine, submitBar, clip, itemError, keepOf, answersSaid } from "./kit.js";
 
 const letter = (k) => String.fromCharCode(97 + k);
 const short = (s, n = 60) => clip(String(s), n);
@@ -105,7 +105,11 @@ function reading(body, spec, ctx) {
       submitBar(s, { label: "Send again", onClick: async () => { await send(r); s.remove(); } });
     });
   };
-  const set = questionSet($(".rd-qs", body), qs, { onCheck });
+  // (Tandem: the picks made before, kept with the card, come back: kit.js keepOf)
+  const keep = keepOf(ctx), picked = keep?.get()?.picks || null;
+  const said = (picks) => answersSaid(qs.length, picks.map((p, i) => (p === null ? "" : `"${short(qs[i].options[p], 40)}" (not checked yet)`)));
+  const set = questionSet($(".rd-qs", body), qs, { onCheck, picked, onPick: (picks) => keep?.set({ picks }, said(picks)) });
+  if (keep && !picked) keep.set({ picks: qs.map(() => null) }, said(qs.map(() => null)));
   clock = cardTimer($(".rd-timer", body), spec, ctx, () => set.check());
   return () => { aloud.stop(); clock?.stop(); };
 }
@@ -115,8 +119,13 @@ function reading(body, spec, ctx) {
     row), choices (labels), answer, none ("None of them" = -1 allowed), what (for the summary), rowName(i)}. */
 function matchCard(body, spec, ctx, o) {
   const n = o.rows.length, done = ctx.done;
-  const picks = done ? (ctx.result?.answers || []).slice(0, n) : o.rows.map(() => null);
+  // (Tandem: the matches made before, kept with the card, come back: kit.js keepOf)
+  const keep = done ? null : keepOf(ctx), kept = keep?.get()?.picks;
+  const ok = (k) => k === null || (Number.isInteger(k) && k >= (o.none ? -1 : 0) && k < o.choices.length);
+  const picks = done ? (ctx.result?.answers || []).slice(0, n) : o.rows.map((_, i) => (kept && ok(kept[i] ?? null) ? kept[i] ?? null : null));
   while (picks.length < n) picks.push(null);
+  const label0 = (k) => (k === -1 ? "None of them" : o.choices[k]);
+  const said = () => answersSaid(n, picks.map((p, i) => (p === null ? "" : `${o.rowName(i)}: "${short(label0(p), 50)}" (not checked yet)`)), "matched");
   const label = (k) => (k === -1 ? "None of them" : k === null || k === undefined ? "nothing" : o.choices[k]);
   const doneMark = (i) => {
     const ok = picks[i] === o.answer[i];
@@ -128,7 +137,7 @@ function matchCard(body, spec, ctx, o) {
       <div class="rd-top"><span class="rd-timer"></span></div>
       <ol class="rd-rows">${o.rows.map((r, i) => `<li class="rd-row ${done ? (picks[i] === o.answer[i] ? "is-right" : "is-wrong") : ""}" data-i="${i}">
           <div class="rd-row-text">${r}</div>
-          <label class="rd-row-pick"><span class="rd-sr">Your match for ${esc(o.rowName(i))}</span>${done ? doneMark(i) : matchSelect(o.choices, null, { none: o.none })}</label></li>`).join("")}</ol>
+          <label class="rd-row-pick"><span class="rd-sr">Your match for ${esc(o.rowName(i))}</span>${done ? doneMark(i) : matchSelect(o.choices, picks[i], { none: o.none })}</label></li>`).join("")}</ol>
       <div class="rd-sub"></div></div>`;
   hearWords(body);
   const sub = $(".rd-sub", body);
@@ -148,14 +157,20 @@ function matchCard(body, spec, ctx, o) {
     } catch (e) { sent = false; selects.forEach((s) => (s.disabled = false)); throw e; }
   };
   const bar = submitBar(sub, { label: "Check", onClick: finish, disabled: true, extra: `<span class="muted small rd-left">${n} to match</span>` });
+  const count = () => {
+    const left = picks.filter((p) => p === null).length;
+    bar.enable(!left);
+    $(".rd-left", body).textContent = left ? `${left} to match` : "All matched";
+  };
   body.addEventListener("change", (e) => {
     const s = e.target.closest(".pg-select");
     if (!s) return;
     picks[+s.closest(".rd-row").dataset.i] = s.value === "" ? null : +s.value;
-    const left = picks.filter((p) => p === null).length;
-    bar.enable(!left);
-    $(".rd-left", body).textContent = left ? `${left} to match` : "All matched";
+    count();
+    keep?.set({ picks: [...picks] }, said());
   });
+  if (picks.some((p) => p !== null)) count();
+  else keep?.set({ picks: [...picks] }, said());
   clock = cardTimer($(".rd-timer", body), spec, ctx, () => finish().catch((e) => toast(e.message)));
   return () => clock?.stop();
 }
@@ -194,14 +209,18 @@ function opinions(body, spec, ctx) {
 /* ---------- gap text ---------- */
 function gap_text(body, spec, ctx) {
   const gaps = spec.gaps, n = gaps.length, done = ctx.done;
-  const picks = done ? (ctx.result?.answers || []).slice(0, n) : gaps.map(() => null);
+  // (Tandem: the gaps filled before, kept with the card, come back: kit.js keepOf)
+  const keep = done ? null : keepOf(ctx), kept = keep?.get()?.picks;
+  const picks = done ? (ctx.result?.answers || []).slice(0, n)
+    : gaps.map((g, i) => (Number.isInteger(kept?.[i]) && kept[i] >= 0 && kept[i] < g.options.length ? kept[i] : null));
   while (picks.length < n) picks.push(null);
+  const said = () => answersSaid(n, picks.map((p, i) => (p === null ? "" : `gap ${i + 1}: "${gaps[i].options[p]}" (not checked yet)`)), "filled");
   // The text and its markers alternate: text, "1", text, "2", …
   const parts = String(spec.text).split(/\[(\d+)\]/);
   const gapHtml = (i) => {
     const g = gaps[i];
     if (!g) return "";
-    if (!done) return `<label class="rd-gap"><span class="rd-gap-n">${i + 1}</span><span class="rd-sr">Gap ${i + 1}</span>${matchSelect(g.options, null, { cls: "rd-gap-sel", attrs: `data-i="${i}"` })}</label>`;
+    if (!done) return `<label class="rd-gap"><span class="rd-gap-n">${i + 1}</span><span class="rd-sr">Gap ${i + 1}</span>${matchSelect(g.options, picks[i], { cls: `rd-gap-sel${picks[i] !== null ? " set" : ""}`, attrs: `data-i="${i}"` })}</label>`;
     const ok = picks[i] === g.answer, mine = picks[i] === null ? "—" : g.options[picks[i]];
     return `<span class="rd-gap rd-gap-done ${ok ? "is-right" : "is-wrong"}"><span class="rd-gap-n">${i + 1}</span>${ok ? `<b>${esc(mine)}</b>` : `<del>${esc(mine)}</del> <b>${esc(g.options[g.answer])}</b>`}</span>`;
   };
@@ -244,15 +263,21 @@ function gap_text(body, spec, ctx) {
     } catch (e) { sent = false; selects.forEach((s) => (s.disabled = false)); throw e; }
   };
   const bar = submitBar(sub, { label: "Check", onClick: finish, disabled: true, extra: `<span class="muted small rd-left">${n} to fill</span>` });
+  const count = () => {
+    const left = picks.filter((p) => p === null).length;
+    bar.enable(!left);
+    $(".rd-left", body).textContent = left ? `${left} to fill` : "All filled";
+  };
   body.addEventListener("change", (e) => {
     const s = e.target.closest(".rd-gap-sel");
     if (!s) return;
     picks[+s.dataset.i] = s.value === "" ? null : +s.value;
     s.classList.toggle("set", s.value !== "");
-    const left = picks.filter((p) => p === null).length;
-    bar.enable(!left);
-    $(".rd-left", body).textContent = left ? `${left} to fill` : "All filled";
+    count();
+    keep?.set({ picks: [...picks] }, said());
   });
+  if (picks.some((p) => p !== null)) count();
+  else keep?.set({ picks: [...picks] }, said());
   clock = cardTimer($(".rd-timer", body), spec, ctx, () => finish().catch((e) => toast(e.message)));
   return () => clock?.stop();
 }

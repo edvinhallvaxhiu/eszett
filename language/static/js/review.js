@@ -1,6 +1,6 @@
 // Deutsch · Review: the spaced-repetition queue (FSRS): words, phrases and your own mistakes, answered by typing or
 // out loud (Whisper on this Mac writes down what was said, and it's checked like a typed answer).
-import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, confirmDialog, store } from "/js/core.js";
+import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, confirmDialog, store, mayFocus } from "/js/core.js";
 import { de, job, onServer, profileId, check, diffWords, sayBtn, speak, stopSpeaking, studyKind, sittingDone, handInSpot, activeSecs, answersFor, deThread, fold, fmtDate, spellingOnly, answerWords, ownKey } from "./common.js";
 import { Mic, hear } from "./mic.js";
 import { seeChips, wireSeeChips } from "./explainers.js";
@@ -400,7 +400,7 @@ function showCard(host, c, voice, explain, onGrade, onDiscard) {
   };
   $("#show", host).onclick = () => typed().trim() ? reveal(typed()) : inp.focus();
   $("#dunno", host).onclick = () => reveal("");
-  toAnswer();
+  if (mayFocus()) toAnswer(); // (not from the chat while the learner types to the teacher: R13)
 }
 
 /** Where a set-aside card's learner can look instead (deutsch.py leech_help): its explainers, its grammar points, the unit

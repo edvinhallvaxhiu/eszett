@@ -168,7 +168,7 @@ export async function render(view, sheet, bid) {
       meta: (k) => `<span>${esc(pointTitle(order[k]))}</span><span aria-hidden="true">·</span><span>${record(order[k])}</span>${histBtn(order[k])}`,
       onAnswer: async (i, r) => {
         const q = order[i];
-        const out = await de(`${api}/answer`, { q: q.id, ok: r.ok, answer: r.answer, judged: !!r.judged, run: d.run.id });
+        const out = await de(`${api}/answer`, { q: q.id, ok: r.ok, answer: r.answer, judged: !!r.judged, run: d.run.id, item: r.item, expected: r.expected, topic: r.topic });
         Object.assign(q, out.question);
         // (a bank reloaded meanwhile has its own copy, which History and "Show them" read)
         const now = d.questions.find((x) => x.id === q.id);

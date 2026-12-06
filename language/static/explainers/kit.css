@@ -7,6 +7,19 @@
 }
 :root[data-dark] { --nom: #8fb0e6; --akk: #e89a7f; --dat: #86c9a3; --gen: #c9a2dc; }
 * { box-sizing: border-box; }
+/* Scrollbars as in the app (app.css, whose rules can't reach into the frame): thin, a muted thumb on a transparent
+   track; where the system draws them in the layout (the page marks the frame's <html> with .classic-scroll), a 4px thumb
+   in an 8px lane, shown while the pointer is over its area. */
+* { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+:where(*:hover) { scrollbar-color: var(--scroll-thumb-hover) transparent; }
+@supports selector(::-webkit-scrollbar) {
+  :where(.classic-scroll, .classic-scroll *) { scrollbar-width: auto; scrollbar-color: auto; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: var(--r-pill); background: transparent padding-box; min-height: 32px; min-width: 32px; }
+  :hover::-webkit-scrollbar-thumb { background-color: var(--scroll-thumb); }
+  ::-webkit-scrollbar-thumb:is(:hover, :active) { background-color: var(--scroll-thumb-hover); }
+}
 html, body { margin: 0; padding: 0; background: transparent; }
 body { font: var(--fs-heading)/1.5 var(--sans); color: var(--text); overflow-x: hidden; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
 .ex { display: flex; flex-direction: column; gap: 14px; padding: 2px; }

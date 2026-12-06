@@ -334,7 +334,7 @@ def ahead_checks():
             "w:a25": rc("a25", 10, 0.25),  # 25% early: out
             "w:far": rc("far", 30, 0.15),  # 15% of 30 days is 4.5 days: past the 3-day cap
             "w:low": rc("low", 8, 0.15, s=3.0),  # nearly due, low stability: the lowest recall
-            "w:learn": {**rc("learn", 1, 0.1), "state": "learning"},
+            "w:learn": {**rc("learn", 2, 0.1), "state": "learning"},  # (answered 1.8 days ago: never today, whatever the hour)
             "w:susp": {**rc("susp", 10, 0.1), "suspended": True},
         }
         de.save_cards(cards)

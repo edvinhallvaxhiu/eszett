@@ -876,13 +876,13 @@ class Playground:
             if needs_pictures and again:  # (its photos, when they're all still there: copied under the new card's name)
                 needs_pictures = not self._copy_pictures(spec, sid, new_n if not (last and last["state"] == "open" and replace) else last["n"])
             fields = {"spec": spec, "state": "preparing" if needs_pictures else "open", "skill": SKILL_OF[spec["type"]],
-                      **({"again": again["ref"]} if again else {}),
+                      **({"again": again["ref"]} if again else {}), **({"again_by": again["by"]} if again and again.get("by") else {}),
                       # (whose search it is: the other server sharing this folder doesn't take it for a dead one)
                       **({"finding": {"pid": os.getpid(), "at": _now()}} if needs_pictures else {})}
             if last and last["state"] == "open":  # (replace: same number; rev makes the canvas paint it again)
                 # What belonged to the card it replaces goes: a repeat's mark (fields bring it back when this is one
                 # too), its saved drill (the new card isn't saved) and a search's stamp.
-                for k in ("again", "drill", "finding"):
+                for k in ("again", "again_by", "drill", "finding"):
                     last.pop(k, None)
                 last.update(fields, rev=(last.get("rev") or 0) + 1)
                 card, n = last, last["n"]
@@ -954,6 +954,8 @@ class Playground:
                                    "Do the new one on the canvas.")
             if card["state"] == "done":
                 return {"card": card}
+            if card["state"] == "left":  # (Tandem: set aside unfinished meanwhile; Do it again sets it again)
+                raise RuntimeError("This card was set aside, so that answer wasn't kept. Do it again to work on it.")
             if card["state"] != "open":
                 raise RuntimeError("This card isn't ready yet." if self._search_alive(sid, card) else
                                    "This card's photo search stopped (the app was restarted): ask your teacher for the next card.")
@@ -1064,6 +1066,10 @@ class Playground:
                     if not card:  # (only this search's card goes, never another that has its number now)
                         return
                     s["cards"].remove(card)
+                    if is_container(sid):  # (Tandem's teacher hears of it from the store, whether or not a canvas is open:
+                        # agentic.py's open_card section, and the canvas's one message, claimed so only one window sends it)
+                        s["failed"] = [*(s.get("failed") or [])[-4:], {"n": n, "type": card["spec"]["type"], "title": str(card["spec"].get("title") or "")[:80],
+                                                                         "error": str(e)[:200], "at": _now(), "told": False}]
                     self._save(s)
                 except Exception:  # the session or the profile is gone
                     return
@@ -1422,10 +1428,11 @@ class Playground:
                 for d in weak if d["attempts"][-1]["score"] < 0.75]
         return out
 
-    def _coverage(self, st):
+    def _coverage(self, st, done_word="Completed"):
         """What the course has taught them, unit by unit (the scope rule in PG_PROMPT keeps cards inside it): the units
         they completed with their grammar, the current one with the steps done, and the next units' grammar, which they
-        haven't been taught."""
+        haven't been taught. done_word: what a unit whose Check passed is called (Tandem's teacher: "Check passed", since
+        a unit is done there only once the teacher says so)."""
         de = self.de
         line = lambda u: f"{de.meta[u]['level']} unit {de.meta[u]['n']} ({u}), {de.meta[u]['title']}"
         gram = lambda u: "; ".join(g["title"] for g in (de.unit(u) or {}).get("grammar", [])) or "—"
@@ -1435,7 +1442,7 @@ class Playground:
             cur = None
         ahead = [u for u in de.order[de.order.index(cur) + 1:] if u not in done][:4] if cur else []
         out = ["Course coverage: what they have been taught (words and grammar of each unit are in units/<id>.json):",
-               *([f"- Completed: {line(u)}: {gram(u)}" for u in done] or ["- Completed: no units yet"])]
+               *([f"- {done_word}: {line(u)}: {gram(u)}" for u in done] or [f"- {done_word}: no units yet"])]
         if cur:
             s = de.unit_status(st, cur)
             out.append(f"- In progress: {line(cur)}: {gram(cur)} (steps done: {', '.join(s['done']) or 'none yet'}; "
@@ -1577,6 +1584,8 @@ def _clean_result(r):
     for k in ("answers", "feedback", "choice", "secs", "fix"):
         if r.get(k) is not None:
             out[k] = r[k]
+    if r.get("time_up") is True:  # (its clock ran out and checked it: Tandem's canvas leaves the handing in to the learner)
+        out["time_up"] = True
     out["missed_topics"] = [str(t)[:60] for t in (r.get("missed_topics") or [])][:12]
     out["right_topics"] = [str(t)[:60] for t in (r.get("right_topics") or [])][:12]
     out["errors"] = [{k: str(e.get(k) or "")[:300] for k in ("wrong", "right", "why", "topic", "point") if k != "point" or e.get("point")}

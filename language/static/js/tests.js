@@ -172,8 +172,9 @@ export async function renderPart(view, id, pid, q) {
   </div></div>`;
   const page = view.querySelector(".page");
   $("#ex-clock", view).textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} left`;
+  let asleep = false; // (behind another of Tandem's cards: its ids are put aside, its keys are the card on stage's)
   const tick = setInterval(() => {
-    if (finished) return;
+    if (finished || asleep) return;
     left = timeLeft();
     $("#ex-clock", view).textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} left`;
     if (!left) finish(true);
@@ -336,7 +337,11 @@ export async function renderPart(view, id, pid, q) {
     context: { page: `Deutsch hub: practice test "${t.title}" (${t.exam}, ${t.level}), part "${p.title}" (${KIND[p.part][0]})${finished ? ", finished" : ", in progress: no help with the answers"}`,
       ...(finished && result ? { result: `${result.right} of ${result.total} right (${pct(result.score)})`, missed: missedText(p, nums, result) } : {}) },
     suggestions: finished ? ["Why did I get the ones I missed wrong?", "How do I do better in this part?"] : [] }));
-  return { unmount() { finished = true; clearInterval(tick); playing = false; stopSpeaking(); busyStudying(false); window.removeEventListener("keydown", onKey); } };
+  return { unmount() { finished = true; clearInterval(tick); playing = false; stopSpeaking(); busyStudying(false); window.removeEventListener("keydown", onKey); },
+    // (Tandem: behind another card, or with the panel closed, the part sleeps with its answers; its audio stops, its
+    // keys are let go, and its clock, the time of day, is said again when it comes back)
+    park() { asleep = true; playing = false; run++; stopSpeaking(); busyStudying(false); window.removeEventListener("keydown", onKey); return true; },
+    unpark() { asleep = false; window.addEventListener("keydown", onKey); if (!finished) paintPlay(); } };
 }
 
 /** The exam's own numbers (n), and a running count for questions without one. */

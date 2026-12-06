@@ -334,17 +334,10 @@ def make_handler(app):
                     return self.send_json(agentic.tool(body.get("name"), body.get("input") or {}, None if epoch is None else str(epoch)))
                 # Everything else is one learner's: the profile the page names (each window keeps its own).
                 api = profiles.api(self.headers.get("X-Profile") or None)
-                if method == "GET":
-                    status, payload = api.get(sub, {k: v[0] for k, v in parse_qs(url.query).items()})
-                elif sub == "voice/hear":  # raw 16 kHz mono PCM16 from the page's microphone
-                    q = parse_qs(url.query)
-                    length = int(self.headers.get("Content-Length") or 0)
-                    if not 0 < length <= 16000 * 2 * (MAX_CLIP_SECS + CLIP_SLACK_SECS):
-                        self.close_connection = True  # the unread body must not be parsed as the next request
-                        raise ValueError(f"A clip is {MAX_CLIP_SECS // 60} minutes at most.")
-                    status, payload = 200, api.hear(self.rfile.read(length), q.get("lang", ["de"])[0], bool(q.get("plain")), q.get("context", [""])[0])
-                else:
-                    status, payload = api.post(sub, body)
+                # (whether the window is in Tandem: the learner's work says where it was done, deutsch.py window)
+                mode = self.headers.get("X-Tandem")
+                with api.window(None if mode not in ("0", "1") else mode == "1"):
+                    status, payload = self.deutsch_call(api, method, sub, url, body)
             except LookupError as exc:
                 status, payload = 404, {"error": str(exc)}
             except (ValueError, TypeError) as exc:
@@ -354,6 +347,19 @@ def make_handler(app):
             except Exception as exc:  # show it in the app rather than dropping the request
                 status, payload = 500, {"error": f"{type(exc).__name__}: {exc}"}
             return self.send_json(payload, status)
+
+        def deutsch_call(self, api, method, sub, url, body):
+            """One learner's route (deutsch): GET, the microphone's clip, or POST."""
+            if method == "GET":
+                return api.get(sub, {k: v[0] for k, v in parse_qs(url.query).items()})
+            if sub == "voice/hear":  # raw 16 kHz mono PCM16 from the page's microphone
+                q = parse_qs(url.query)
+                length = int(self.headers.get("Content-Length") or 0)
+                if not 0 < length <= 16000 * 2 * (MAX_CLIP_SECS + CLIP_SLACK_SECS):
+                    self.close_connection = True  # the unread body must not be parsed as the next request
+                    raise ValueError(f"A clip is {MAX_CLIP_SECS // 60} minutes at most.")
+                return 200, api.hear(self.rfile.read(length), q.get("lang", ["de"])[0], bool(q.get("plain")), q.get("context", [""])[0])
+            return api.post(sub, body)
 
         def do_GET(self):
             url = urlparse(self.path)

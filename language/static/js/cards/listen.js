@@ -2,7 +2,7 @@
 // dictation sentence by sentence, and ear training on minimal pairs. Nothing here shows the German before it's heard.
 import { $, $$, esc, ICONS, toast } from "/js/core.js";
 import { speak, prefetch, stopSpeaking, azureReady, castVoices, voiceCount, germanVoices, sayBtn, check, diffWords } from "../common.js";
-import { questionSet, scoreLine, submitBar, cardTimer, clip, itemError } from "./kit.js";
+import { questionSet, scoreLine, submitBar, cardTimer, clip, itemError, keepOf, answersSaid } from "./kit.js";
 
 const FORMAT = { dialogue: ["Dialogue", "users"], interview: ["Interview", "users"], announcement: ["Announcement", "volume"],
   voicemail: ["Voicemail", "headphones"], radio: ["Radio", "globe"], story: ["Story", "book"] };
@@ -18,7 +18,12 @@ function listening(body, spec, ctx) {
   const whoOf = (ln) => (names.has(ln.who) ? ln.who : speakers[0]?.name || "");
   const [fmtLabel, fmtIcon] = FORMAT[spec.format] || FORMAT.dialogue;
   const prior = ctx.result?.answers || {};
-  let used = ctx.done ? prior.plays || 0 : 0, playing = false, run = 0, cast = castVoices(speakers);
+  // (Tandem: the plays used and the picks made before, kept with the card, come back: a reload doesn't give plays back)
+  const keep = ctx.done ? null : keepOf(ctx), kept = keep?.get() || {};
+  let used = ctx.done ? prior.plays || 0 : Math.min(plays, Math.max(0, +kept.used || 0)), playing = false, run = 0, cast = castVoices(speakers);
+  let picks = Array.isArray(kept.picks) ? kept.picks : spec.questions.map(() => null);
+  const keepNow = () => keep?.set({ used, picks }, `Played ${used} of ${plays} times. ` +
+    answersSaid(spec.questions.length, picks.map((p, i) => (Number.isInteger(p) ? `"${spec.questions[i].options[p] ?? ""}" (not checked yet)` : ""))));
 
   body.innerHTML = `${spec.setting ? `<p class="ls-setting">${ICONS.map}<span>${esc(spec.setting)}</span></p>` : ""}
     <p class="ls-tip muted small" hidden>${esc(VOICE_TIP)}</p>
@@ -55,7 +60,7 @@ function listening(body, spec, ctx) {
   const stop = () => { run++; stopSpeaking(); playing = false; mark(null); paint(); };
   const playAll = async () => {
     const me = ++run;
-    if (!ctx.done) used++; // stopping half-way still counts the play
+    if (!ctx.done) { used++; keepNow(); } // stopping half-way still counts the play
     playing = true;
     cast = castVoices(speakers);
     paintCast(); tipCheck(); paint();
@@ -133,7 +138,9 @@ function listening(body, spec, ctx) {
     };
     await go();
   };
-  const set = questionSet(qs, spec.questions, { onCheck: send });
+  const set = questionSet(qs, spec.questions, { onCheck: send, picked: picks, onPick: (p) => { picks = p; keepNow(); } });
+  if (keep && !kept.picks) keepNow();
+  paint();
   clock = cardTimer($(".ls-timer-host", body), spec, ctx, () => set.check(), "");
   return () => { run++; clock.stop(); stopSpeaking(); };
 }
@@ -168,6 +175,13 @@ function dictation(body, spec, ctx) {
   if (ctx.done) return () => { run++; stopSpeaking(); };
 
   const inputs = $$("input[data-i]", body);
+  // (Tandem: what was written before, kept with the card, comes back: kit.js keepOf)
+  const keep = keepOf(ctx), kept = keep?.get()?.written || [];
+  inputs.forEach((inp, i) => { inp.value = String(kept[i] || ""); });
+  const keepNow = () => keep?.set({ written: inputs.map((x) => x.value) },
+    answersSaid(sents.length, inputs.map((x) => (x.value.trim() ? `"${clip(x.value.trim(), 80)}" (not checked yet)` : "")), "written"));
+  body.addEventListener("input", (e) => { if (e.target.matches("input[data-i]")) keepNow(); });
+  if (keep && !kept.length) keepNow();
   inputs.forEach((inp, i) => inp.addEventListener("keydown", (e) => {
     if (e.key !== "Enter") return;
     e.preventDefault();
@@ -203,7 +217,12 @@ function dictation(body, spec, ctx) {
 /** Minimal pairs: hear one word, pick which it was; checked at once, both words to replay after. */
 function ear(body, spec, ctx) {
   const pairs = spec.pairs;
-  const picks = ctx.done ? [...(ctx.result?.answers?.picks || pairs.map(() => null))] : pairs.map(() => null);
+  // (Tandem: the pairs answered before, kept with the card, come back answered: kit.js keepOf)
+  const keep = ctx.done ? null : keepOf(ctx), kept = keep?.get()?.picks || [];
+  const picks = ctx.done ? [...(ctx.result?.answers?.picks || pairs.map(() => null))]
+    : pairs.map((p, i) => (Number.isInteger(kept[i]) && kept[i] >= 0 && kept[i] < p.options.length ? kept[i] : null));
+  const keepNow = () => keep?.set({ picks: [...picks] }, answersSaid(pairs.length, picks.map((k, i) => (k == null ? ""
+    : `"${pairs[i].options[k]}" (${k === pairs[i].answer ? "right" : "wrong"})`))));
   body.innerHTML = `<div class="ls-top"><span class="muted small">Listen, then pick the word you heard.</span><span class="ls-timer-host"></span></div>
     <ol class="ls-ear">${pairs.map((p, i) => `<li class="ls-pair" data-i="${i}">
       <button type="button" class="btn small ls-hear" data-i="${i}" aria-label="Play word ${i + 1}">${ICONS.volume}<span>Play</span></button>
@@ -241,8 +260,10 @@ function ear(body, spec, ctx) {
     if (picks[i] != null) return;
     picks[i] = +b.dataset.k;
     settle(i);
+    keepNow();
     if (picks.every((x) => x != null)) finish();
   });
+  if (!ctx.done) { picks.forEach((k, i) => { if (k != null) settle(i); }); if (!kept.length) keepNow(); }
 
   if (ctx.done) {
     pairs.forEach((_, i) => settle(i));

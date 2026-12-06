@@ -2,7 +2,7 @@
 // cards that steer a session (the plan, a choice of what comes next, the wrap-up with what the teacher remembers).
 import { $, $$, esc, ICONS, renderMarkdown, toast } from "/js/core.js";
 import { de, exercise, sayBtn, diffWords, addedText } from "../common.js";
-import { itemError, scoreLine, submitBar } from "./kit.js";
+import { itemError, scoreLine, submitBar, keepOf, answersSaid } from "./kit.js";
 
 const TYPE_LABEL = { gap: "Fill the gap", choice: "Choose", order: "Put in order", transform: "Transform", translate: "Translate" };
 const rightAnswer = (it) => (it.type === "choice" ? it.options[it.answer] : (it.answers || [])[0] || "");
@@ -23,7 +23,10 @@ function exercises(body, spec, ctx) {
     }).join("")}</ol>${scoreLine(right, items.length)}`;
     return;
   }
-  const results = items.map(() => null);
+  // (Tandem: the items checked before, kept with the card, come back checked: kit.js keepOf)
+  const keep = keepOf(ctx), kept = keep?.get()?.results || [];
+  const results = items.map((_, i) => (kept[i] && typeof kept[i].ok === "boolean" ? kept[i] : null));
+  const said = () => answersSaid(items.length, results.map((r) => (r ? `"${r.answer}" (${r.ok ? "right" : "wrong"})` : "")));
   body.innerHTML = `<div class="pg-ex-list">${items.map(() => `<div class="pg-ex"></div>`).join("")}</div><div class="pg-ex-end"></div>`;
   const end = $(".pg-ex-end", body);
   const hosts = $$(".pg-ex", body);
@@ -52,11 +55,17 @@ function exercises(body, spec, ctx) {
       extra: `<span class="muted small">Think one of yours is right too? Ask Claude on it first.</span>` });
   };
   // (the item's own topic first: a judged answer comes back with Claude's topic, else this one)
-  items.forEach((it, i) => exercise(hosts[i], it, { n: i + 1, seed: i + 3, topic: it.topic || (spec.focus || [])[0] || "", onResult: (r) => {
-    results[i] = { ok: r.ok, answer: r.answer, topic: r.judged ? r.topic : "" };
-    update();
-    hosts[i + 1]?.querySelector("input")?.focus({ preventScroll: true });
-  } }));
+  let restoring = true;
+  items.forEach((it, i) => exercise(hosts[i], it, { n: i + 1, seed: i + 3, topic: it.topic || (spec.focus || [])[0] || "",
+    restore: results[i] ? { answer: results[i].answer, ok: results[i].ok, judged: !!results[i].topic } : null, onResult: (r) => {
+      results[i] = { ok: r.ok, answer: r.answer, topic: r.judged ? r.topic : "" };
+      update();
+      if (restoring) return; // (put back as it was: nothing moves, and nothing is kept again)
+      keep?.set({ results }, said());
+      hosts[i + 1]?.querySelector("input")?.focus({ preventScroll: true });
+    } }));
+  restoring = false;
+  if (keep && !kept.length) keep.set({ results }, said());
   update();
 }
 

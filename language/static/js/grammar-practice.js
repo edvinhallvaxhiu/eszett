@@ -1,7 +1,7 @@
 // Exercises one at a time: a grammar rule's, a card's and a unit point's, with a running count. A rule's are fresh, written
 // by Claude for its page (deutsch.py _do_fresh), so they're never the unit's own.
-import { $, $$, esc, icon, ICONS, toast } from "/js/core.js";
-import { de, exercise, job, sittingDone, pageSecs, handInSpot } from "./common.js";
+import { $, $$, esc, icon, ICONS, toast, mayFocus } from "/js/core.js";
+import { de, exercise, job, sittingDone, pageSecs, handInSpot, answerOf } from "./common.js";
 
 /** items: [{ex, key?, topic?, tag?}], plain exercises work too. answered: {index: ok}. onAnswer(i, result) saves one.
     count(text): the count, whenever it changes. end(el): fills what shows after the last one. quiet: don't take the focus.
@@ -51,7 +51,7 @@ export function exerciseRunner(host, items, { answered = {}, onAnswer, topic, co
       if (sitting && here && !told) {
         told = true;
         const n = Object.keys(answered).length;
-        sittingDone({ what: "exercises", n, wrong: n - right, secs: pageSecs(host) - from, ...sitting }); // (not the time in another of Tandem's tabs)
+        sittingDone({ what: "exercises", n, wrong: n - right, secs: pageSecs(host) - from, ...sitting }); // (not the time in another of Tandem's cards)
       }
     } else {
       let m = mounted.get(at);
@@ -73,7 +73,7 @@ export function exerciseRunner(host, items, { answered = {}, onAnswer, topic, co
         mounted.set(at, m);
       }
       m.box.hidden = false;
-      if (!quiet) { m.api.activate(); m.api.focus(); }
+      if (!quiet) { m.api.activate(); if (mayFocus()) m.api.focus(); }
       quiet = false; // (only the first paint: a list opened behind another doesn't take the focus or the tutor's attention)
     }
     paintCount();
@@ -89,14 +89,14 @@ export function exerciseRunner(host, items, { answered = {}, onAnswer, topic, co
 /** The Exercises tab of a rule: its current set, or a new one written on the spot. */
 export async function freshExercises(host, uid, gid, topic) {
   host.innerHTML = `<div class="gp-top"><span class="muted small" id="gp-count"></span><button class="btn" id="gp-reset" type="button" hidden>${ICONS.restart}Reset</button></div><div id="gp-list"></div><div class="row-gap" id="gp-end"></div>`;
-  const list = $("#gp-list", host), wait = $("#gp-end", host), count = $("#gp-count", host);
+  // (taken now: a set Claude finishes writing after the page went to sleep behind another card paints into them)
+  const list = $("#gp-list", host), wait = $("#gp-end", host), count = $("#gp-count", host), reset = $("#gp-reset", host);
   const show = (d) => {
     wait.innerHTML = "";
     exerciseRunner(list, d.exercises, { answered: { ...d.answered }, topic, count: (t) => { count.textContent = t; },
-      onAnswer: (i, r) => de(`grammar/${uid}/${gid}/fresh/answer`, { i, ok: r.ok, topic: r.topic || topic }),
+      onAnswer: (i, r) => de(`grammar/${uid}/${gid}/fresh/answer`, { ...answerOf(r), i, ok: r.ok, topic: r.topic || topic }),
       sitting: { title: topic, where: `grammar:${uid}/${gid}`, href: location.hash },
       end: (el) => { el.innerHTML = `<button class="btn primary" id="gp-new" type="button">${ICONS.spark}20 new exercises</button>`; $("#gp-new", el).onclick = () => write(true); } });
-    const reset = $("#gp-reset", host);
     reset.hidden = false;
     reset.onclick = async () => {
       try { await de(`grammar/${uid}/${gid}/fresh/reset`, {}); show({ ...d, answered: {} }); host.closest(".page").scrollTop = 0; } catch (e) { toast(e.message); }
@@ -105,7 +105,7 @@ export async function freshExercises(host, uid, gid, topic) {
   const write = async (another) => {
     list.innerHTML = "";
     count.textContent = "";
-    $("#gp-reset", host).hidden = true;
+    reset.hidden = true;
     wait.innerHTML = `<p class="muted small gp-wait"><span class="spark spin">${ICONS.spark}</span>Claude is writing 20 new exercises…</p>`;
     try {
       show(await job("fresh", { unit: uid, grammar: gid, another }));

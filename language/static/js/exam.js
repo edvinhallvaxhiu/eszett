@@ -25,7 +25,9 @@ export async function render(view, L, id) {
   const s = await de(`level/${L}/exam/${id}`);
   const answers = s.tasks.map((t) => new Array(t.questions.length).fill(null));
   const plays = s.tasks.map(() => 0);
-  let at = 0, left = s.minutes * 60, playing = false, finished = false, run = 0;
+  let at = 0, left = s.minutes * 60, playing = false, finished = false, run = 0, asleep = false;
+  // (the time of day, not a count of ticks: a part asleep behind another of Tandem's cards keeps its exam's time)
+  const end = Date.now() + s.minutes * 60000;
   view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner narrow exam-page">
     <a class="back top" href="#/de/level/${L}">${ICONS.arrowLeft}Prüfung ${L}</a>
     <div class="page-head"><div><h1>${esc(s.title)}</h1><p class="sub"><span id="ex-pos"></span> · <span id="ex-clock"></span></p></div></div>
@@ -33,8 +35,8 @@ export async function render(view, L, id) {
     <div class="row-gap"><button class="btn" id="ex-back" type="button">${ICONS.arrowLeft}Back</button><span class="spacer"></span><button class="btn primary" id="ex-go" type="button"></button></div>
   </div></div>`;
   const tick = setInterval(() => {
-    if (finished) return;
-    left = Math.max(0, left - 1);
+    if (finished || asleep) return;
+    left = Math.max(0, Math.round((end - Date.now()) / 1000));
     $("#ex-clock", view).textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} left`;
     if (!left) finish();
   }, 1000);
@@ -108,5 +110,9 @@ export async function render(view, L, id) {
   pageContext.set(() => ({ label: `Deutsch · Prüfung ${L}`, thread: deThread(), examMode: !finished,
     context: { page: `Deutsch hub: ${L} ${s.part === "hoeren" ? "Hören" : s.part === "lesen" ? "Lesen" : "Sprachbausteine"} exam set "${s.title}"${finished ? ", finished" : ", in progress: no help with the answers"}` },
     suggestions: finished ? ["Why did I get the ones I missed wrong?", "How do I do better in this part?"] : [] }));
-  return { unmount() { finished = true; clearInterval(tick); playing = false; stopSpeaking(); busyStudying(false); } };
+  return { unmount() { finished = true; clearInterval(tick); playing = false; stopSpeaking(); busyStudying(false); },
+    // (Tandem: behind another card, or with the panel closed, the part sleeps with its answers; its audio stops, and
+    // its clock goes on with the time of day, said again when it comes back)
+    park() { asleep = true; playing = false; run++; stopSpeaking(); busyStudying(false); return true; },
+    unpark() { asleep = false; if (!finished) paintPlay(); } };
 }

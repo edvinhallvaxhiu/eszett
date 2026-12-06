@@ -30,7 +30,7 @@ const ordered = (d) => d.themes.flatMap((t) => d.points.filter((p) => p.theme ==
 
 export async function render(view, uid, gid, tab) {
   studyKind("study");
-  // (nothing here runs by itself: behind another of Tandem's tabs the page sleeps as it is, its place and answers kept)
+  // (nothing here runs by itself: behind another of Tandem's cards the page sleeps as it is, its place and answers kept)
   return { park() {}, ...(gid ? await point(view, uid, gid, tab) : await list(view)) };
 }
 

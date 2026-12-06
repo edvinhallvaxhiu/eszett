@@ -210,12 +210,16 @@ def run(tmp, fake):
     store_and_reset(tmp, A, day)
     plan_ops(tmp, A, day)
     gate(tmp, A, day)
+    signoff(tmp, A, day)
+    plan_memory(tmp, A, day)
+    chat_rendering(A)
     container(tmp, A, day)
     context(tmp, A, day)
     context_more(tmp, A, day)
     report_and_chat(tmp, A, day)
     completions(tmp, A, day, fake)
     handin_spans(tmp, A)
+    handin_reach(tmp, A, day)
     with progress_at(tmp / "pv"):  # (each check that makes Profiles or a server App gets its own folder, put back after)
         privacy(tmp, A, fake)
     mind_more(tmp, A, fake)
@@ -231,6 +235,11 @@ def run(tmp, fake):
     teacher_plan(tmp, A, day, fake)
     planner_more(tmp, A, day, fake, real_spawn)
     cards_more(tmp, A, day)
+    page_cards(tmp, A, day)
+    panel_wiring(A)
+    page_logic(A)
+    cards_canvas(tmp, A, day)
+    review_round(tmp, A, day)
     with progress_at(tmp / "tl-srv"):
         tools(tmp, A, day, fake)
     with progress_at(tmp / "mr-srv"):
@@ -238,6 +247,10 @@ def run(tmp, fake):
     with progress_at(tmp / "sr"):
         after_reset(tmp, A, day)
     time_aware(tmp, A, day)
+    with progress_at(tmp / "lt"):
+        lost_turns(tmp, A)
+    compaction(tmp, A)
+    the_day(tmp, A, day, fake, real_spawn)
 
 
 # ----------------------------------------------------------------------------- the store
@@ -699,9 +712,19 @@ def plan_ops(tmp, A, day):
     x = item(de, c)
     check(x["due"] == (day.d + dt.timedelta(days=4)).isoformat() and x["when"] is None and x["status"] == "waiting" and r["applied"][0]["said"].startswith("Reminder moved to"),
           "reschedule: an event's reminder becomes a date")
-    r = ag.apply_plan([{"op": "reschedule", "id": c, "when": {"activity": "speak"}}, {"op": "reschedule", "id": a, "in_days": 2},
-                       {"op": "reschedule", "id": c, "on": "2000-01-01"}])
-    check(len(r["refused"]) == 3, "reschedule: to a day only, of a reminder still open, not to the past")
+    r = ag.apply_plan([{"op": "reschedule", "id": c, "when": {"activity": "speak"}}, {"op": "reschedule", "id": c, "on": "2000-01-01"}])
+    check(len(r["refused"]) == 2, "reschedule: to a day only, not to the past")
+    # A reminder closed (by mistake, or wanted again) comes back by moving it (55); one the learner removed doesn't.
+    r = ag.apply_plan([{"op": "reschedule", "id": a, "in_days": 2}])
+    x = item(de, a)
+    check(not r["refused"] and x["status"] == "waiting" and x.get("closed") is None and x["due"] == (day.d + dt.timedelta(days=2)).isoformat()
+          and r["applied"][0]["said"].startswith("Reminder reopened for"), f"a closed reminder is reopened by moving it (55) ({r})")
+    r = ag.apply_plan([{"op": "reminder", "id": b, "text": "changed"}])
+    check(r["refused"] and "move it (in_days or on) to bring it back" in r["refused"][0]["why"], "…an edit of a closed one says how to bring it back")
+    ag._mutate(lambda d: next(x for x in d["timeline"] if x["id"] == b).update(removed_by="learner"))
+    r = ag.apply_plan([{"op": "reschedule", "id": b, "in_days": 2}])
+    check(r["refused"] and "removed by the learner" in r["refused"][0]["why"] and item(de, b)["status"] == "dropped", "…one the learner removed stays removed")
+    ag.apply_plan([{"op": "reminder", "id": a, "status": "done"}])
     e = remind(de, in_days=2, until=(day.d + dt.timedelta(days=3)).isoformat())["applied"][0]["id"]
     r = ag.apply_plan([{"op": "reschedule", "id": e, "in_days": 9}])
     check(r["refused"] and "expires" in r["refused"][0]["why"], "reschedule: not past its expiry")
@@ -716,7 +739,9 @@ def plan_ops(tmp, A, day):
     ts = {t["id"]: t["status"] for t in ag.data()["tasks"]}
     check(ts == {"k111111": "done", "k222222": "deferred"} and [x["i"] for x in r["refused"]] == [2, 3, 4], "task: done, deferred; unknown, closed, bad status refused")
     check(ag.apply_plan([{"op": "task", "id": "k222222", "status": "done"}])["applied"], "a deferred task can still be done")
-    check("k111111" not in json.dumps(ag.sections().get("tasks", "")), "only open tasks reach the teacher")
+    sec = ag.sections().get("tasks", "")
+    check(sec[0] == "none open today" and "Done today: k111111: Words of unit 1; k222222: Speak" in json.dumps(sec),
+          f"no open task: none open today; then what was done today, by id (8: a summary may have lost it) ({sec})")
 
     # The scratchpad: replaced whole, at most 2000 characters.
     ag.apply_plan([{"op": "scratch", "text": "first"}])
@@ -777,6 +802,324 @@ def gate(tmp, A, day):
     p = de.get(f"unit/{UID}", {})[1]
     check(p["teacher"]["done_at"] == out["unit_done"], "the unit payload says when it was done with the teacher")
     check(UID in json.dumps(ag.sections()["course"].get("units_done_with_you", "")), "the teacher sees the units done with it")
+
+# ----------------------------------------------------------------------------- the teacher's sign-off after the Check
+
+def unit_stub(de, ok, uid=UID):
+    """de.unit_skills from `ok` ({section: reaches its bar}) for one unit; every other unit's sections open."""
+    de.unit_skills = lambda st, u, data=None: {k: {"score": 1.0 if (v and u == uid) else 0.2, "bar": 0.8, "ok": bool(v and u == uid),
+                                                   "hint": "do it", "step": k} for k, v in ok.items()}
+
+
+def signoff(tmp, A, day):
+    """A Check passed moves the course on, not the teacher's sign-off (43, 44): the Plan overview keeps the unit (and
+    crosses its Check off once the teacher marks it), the teacher keeps hearing of its open sections, the dossier says
+    "Check passed"; a mark taken back (55); words that need days (46)."""
+    import playground as P
+    prog = tmp / "so1"
+    de = api(prog)
+    ag = de.agentic
+    de.post("ag/enter", {})
+    ok = {"words": True, "grammar": True, "read": True, "speak": True, "write": True, "check": True}
+    unit_stub(de, ok)
+    ag.confirm(UID, ["words", "grammar", "read", "speak", "write"])
+    de.post(f"unit/{UID}/check", {"score": 0.9})
+    st = de.state()
+    check(de.current_unit(st) != UID, "the Check passed: the course's current unit moves on by itself (as before)")
+    s = ag.state()
+    check(s["course"]["unit"] != UID and [c["unit"] for c in s["earlier"]] == [UID] and s["earlier"][0]["sections"]["check"]["state"] == "ready"
+          and not s["earlier"][0]["done_at"], f"ag/state keeps the unit the teacher was working on, its Check ready to cross off (43) ({s.get('earlier')})")
+    course = ag.sections()["course"]
+    nf = course.get("not_finished_with_you") or []
+    check(len(nf) == 1 and UID in nf[0] and "ready to mark: check" in nf[0] and "done with you: words, grammar, read, speak, write" in nf[0],
+          f"…and the teacher is told it isn't finished with it, with what's left to mark (44) ({nf})")
+    r = ag.tool("mark_done", {"unit": UID, "sections": ["check"]})
+    s2 = ag.state()
+    e = next((c for c in s2["earlier"] if c["unit"] == UID), None)
+    check(not r["isError"] and "is done with you" in r["text"] and e and e["sections"]["check"]["state"] == "done" and e["done_at"],
+          f"mark_done of the Check: the overview still shows the unit, its Check done and the unit done with the teacher, that day (43) ({r['text']})")
+    check("not_finished_with_you" not in ag.sections()["course"], "…and it is no longer listed as not finished")
+    tj = (HERE.parent / "static" / "js" / "teacher.js").read_text(encoding="utf-8")
+    fn = tj[tj.find("function justDone("):]
+    fn = fn[:fn.find("\n}\n") + 2]
+    js = fn + "\nconst r = justDone(%s, %s); console.log(JSON.stringify([[...r.secs], [...r.units]]));" % (json.dumps(s), json.dumps(s2))
+    import subprocess
+    try:
+        got = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30).stdout)
+    except Exception as ex:
+        got = repr(ex)
+    check(got == [[f"{UID}:check"], [UID]], f"the overview crosses the Check off and says the unit is done, in its place (teacher.js justDone, run in node) ({got})")
+    check('(s.earlier || []).map((c) => course(c, fresh, "Earlier unit"))' in tj and "fresh?.secs.has(`${c.unit}:${k}`)" in tj,
+          "…every unit the overview shows, the earlier ones above the current one")
+    day.go(1)
+    try:
+        check(not ag.state()["earlier"], "the next day the unit done with the teacher is no longer shown")
+    finally:
+        day.go(-1)
+
+    # 44: the Check passed with sections open: the teacher keeps seeing them, a section ready later is news.
+    prog = tmp / "so2"
+    de = api(prog)
+    ag = de.agentic
+    coach = ag.coach()
+    de.post("ag/enter", {})
+    ok = {"words": True, "grammar": True, "read": True, "speak": False, "write": False, "check": True}
+    unit_stub(de, ok)
+    ag.confirm(UID, ["words", "read"])
+    de.post(f"unit/{UID}/check", {"score": 0.9})
+    nf = ag.sections()["course"].get("not_finished_with_you") or []
+    check(nf and UID in nf[0] and "open: speak 20% of 80%, write 20% of 80%" in nf[0] and "ready to mark: grammar" in nf[0] and "done with you: words, read" in nf[0],
+          f"the Check passed with speak and write open: course lists the unit and what's open (44) ({nf})")
+    check("not_finished_with_you" in ag._planner_prompt(day.d.isoformat(), ag.sweep()), "…the planner's THE COURSE too")
+    page = {"page": {"route": "chat"}}
+    _, _, _, _, h = coach.context_block(page, "Tandem", "", {}, "", session="s1")
+    coach.on_turn(f"ag:{de.profile['id']}", "user", "Hallo", None)
+    ok["speak"] = True
+    block, _, sent, _, _ = coach.context_block(page, "Tandem", "", h, "", session="s1")
+    check(f"{UID} speak: open → ready" in block, "…a section of it getting ready later is told (sections_changed)")
+    # (the same on a store where the teacher confirmed nothing: the unit is still watched for what it has open)
+    de_b = api(tmp / "so2b")
+    ag_b = de_b.agentic
+    coach_b = ag_b.coach()
+    de_b.post("ag/enter", {})
+    ok_b = {"words": True, "grammar": True, "read": True, "speak": False, "write": False, "check": True}
+    unit_stub(de_b, ok_b)
+    de_b.post(f"unit/{UID}/check", {"score": 0.9})
+    _, _, _, _, h_b = coach_b.context_block(page, "Tandem", "", {}, "", session="s1")
+    coach_b.on_turn(f"ag:{de_b.profile['id']}", "user", "Hallo", None)
+    ok_b["speak"] = True
+    block_b, _, _, _, _ = coach_b.context_block(page, "Tandem", "", h_b, "", session="s1")
+    check(f"{UID} speak: open → ready" in block_b and not ag_b.data().get("confirmed"),
+          "…with none of it confirmed, a section of it getting ready later is told too (44, finding 56)")
+    dossier = coach._dossier(de.state())
+    check("Check passed (taught; whether it is done with you is in course)" in dossier and "- Completed:" not in dossier,
+          "the dossier calls a unit whose Check passed that, not Completed (44)")
+    check("- Completed:" in "\n".join(de.playground._coverage(de.state())), "…the Playground's own dossier as before")
+    for t in ("not_finished_with_you", "isn't your sign-off", "Units they passed on their own before you met"):
+        check(t in A.AG_PROMPT, f"the prompt: {t!r}")
+    check("not_finished_with_you" in A.PLAN_SYSTEM and "reminders_expired" in A.PLAN_SYSTEM, "…and the planner's")
+    # An existing learner with many units passed: the nearest few, the rest counted.
+    st = de.state()
+    for u in de.order[1:9]:
+        st["units"].setdefault(u, {"steps": {}, "ex": {}, "check": {}, "words_seen": 0})["check"] = {"passed": time.time() - 90 * 86400, "best": 0.9}
+    de.save(st)
+    nf = ag.sections()["course"].get("not_finished_with_you") or []
+    check(len(nf) == A.UNFINISHED_SHOWN + 1 and nf[0].find(de.order[8]) > 0 and nf[-1].startswith("+5 earlier units"),
+          f"many units passed on their own: the nearest {A.UNFINISHED_SHOWN}, the rest counted ({nf[:1]} … {nf[-1:]})")
+    s = ag.state()
+    check([c["unit"] for c in s["earlier"]] == [UID], f"…the overview shows only the one worked on with the teacher ({[c['unit'] for c in s['earlier']]})")
+
+    # 55: a mark taken back.
+    r = ag.tool("mark_done", {"unit": UID, "sections": ["read"], "undo": True})
+    st3 = ag.section_states(de.state(), UID)
+    check(not r["isError"] and "no longer marked done" in r["text"] and st3["read"]["state"] == "ready" and not st3["read"]["confirmed_at"],
+          f"mark_done undo: the teacher's mark taken back, the measure untouched (55) ({r['text']})")
+    r = ag.tool("mark_done", {"unit": UID, "sections": ["grammar"], "undo": True})
+    check(r["isError"] and "isn't marked done by you" in r["text"], "…one it never marked: refused, with why")
+    unit_stub(de, {k: True for k in ok})
+    ag.confirm(UID)
+    check(ag.data()["units_done"].get(UID), "(every section done: the unit done)")
+    ag.confirm(UID, ["speak"], undo=True)
+    check(not ag.data()["units_done"].get(UID) and ag.teacher_view(UID, de.unit_skills(de.state(), UID))["done_at"] is None,
+          "…a unit no longer all done loses its date (done again later is a new one)")
+    check(bool(raises(lambda: ag.confirm(UID, None, undo=True), ValueError)), "…undo names its sections")
+
+    # 46: words that need days, said where the teacher meets it.
+    unit_stub(de, {"words": False, "grammar": True})
+    r = ag.tool("mark_done", {"unit": UID, "sections": ["words"]})
+    check(r["isError"] and "Review over the next days" in r["text"] and "section_ready" in r["text"], f"words refused: what it needs and what to do meanwhile (46) ({r['text'][:160]})")
+    check("no amount of work today gets there" in A.AG_PROMPT and "share right of the unit's" in A.AG_PROMPT and "best conversation or text" in A.AG_PROMPT,
+          "the prompt says what moves each section's measure (46)")
+
+
+def plan_memory(tmp, A, day):
+    """Reminders fire with the work, not at the next sweep (45); the store's file is never the way to read more (47);
+    a reminder that expired while away is told (50); the overview without doubles (54); tasks set aside listed (55);
+    the Learner Mind's change reaches the teacher the same day (48)."""
+    prog = tmp / "pmem1"
+    de = api(prog)
+    ag = de.agentic
+    coach = ag.coach()
+    de.post("ag/enter", {})
+    ok = {"words": False, "grammar": True, "read": False, "check": False}
+    unit_stub(de, ok)
+    ids = [remind(de, text=t, when=w)["applied"][0]["id"] for t, w in (
+        ("Probe the reading", {"section_ready": [UID, "read"]}), ("Ask how the review felt", {"activity": "review"}),
+        ("Offer the mixed review", {"unit_done": UID}))]
+    page = {"page": {"route": "chat"}}
+    _, _, _, _, h = coach.context_block(page, "Tandem", "", {}, "", session="s1")
+    coach.on_turn(f"ag:{de.profile['id']}", "user", "Hallo", None)
+    ok["read"] = True
+    with open(prog / "reviews.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps({"ts": time.time() + 1, "id": "w:x", "grade": 3}) + "\n")
+    hub = de.hub
+    n0 = len(hub.events)
+    block, _, sent, _, _ = coach.context_block(page, "Tandem", "", h, "", session="s1")
+    check([item(de, i)["status"] for i in ids] == ["due", "due", "waiting"] and "timeline" in sent and "Probe the reading" in block
+          and "Ask how the review felt" in block, "the work's own message makes its event reminders due, no sweep in between (45)")
+    check(any(e == "de.agentic" and d.get("do") == "refresh" for e, d in hub.events[n0:]), "…and the windows hear of it")
+    ok.update(words=True)
+    ag.confirm(UID, ["words", "grammar", "read"])
+    ok["check"] = True  # (the Check passes; the teacher's mark_done is the first thing to look at the plan after it)
+    r = ag.tool("mark_done", {"unit": UID, "sections": ["check"]})
+    check(item(de, ids[2])["status"] == "due" and f"Now due: {ids[2]}: Offer the mixed review" in r["text"],
+          f"mark_done that finishes the unit: its unit_done reminder is due at once, and the result says so (45) ({r['text']})")
+    w = remind(de, text="After their next text", when={"activity": "write"})["applied"][0]["id"]
+    logline(de, "write", f"{UID}: a text", ts=time.time() + 2)
+    mv = ag.memory_view()
+    check(item(de, w)["status"] == "due" and any(x["id"] == w for x in mv["reminders"]["due"]), "the Memories page sees it due too, without a sweep (45)")
+
+    # 54: a due reminder made a task is the task, not twice; the overview's list is short.
+    t = ag.tool("add_task", {"from": ids[0]})
+    s = ag.state()
+    check(any(x.get("from") == ids[0] for x in s["tasks"]) and all(x["id"] != ids[0] for x in s["timeline"]),
+          f"a due reminder a task was made from isn't listed again under Coming up, nor counted twice on Today (54) ({t['text']})")
+    tj = (HERE.parent / "static" / "js" / "teacher.js").read_text(encoding="utf-8")
+    check("const COMING_SHOWN = 5;" in tj and "more due" in tj, "…and Coming up lists the first few, the rest counted")
+
+    # 47: past what timeline shows, list_reminders (paged), never the store's file; list_tasks for tasks set aside.
+    for i in range(A.DUE_SHOWN + 3):
+        remind(de, text=f"Due one {i}", on=day.d.isoformat())
+    tl = ag.sections()["timeline"]
+    check(tl["due"][-1].startswith("+") and "list_reminders with status due" in tl["due"][-1] and "plan.json" not in json.dumps(tl),
+          f"more due than shown: the line points at list_reminders (47) ({tl['due'][-1]})")
+    check("all of them are in agentic/plan.json" not in " ".join(A.AG_PROMPT.split()) and "list_reminders (status due or waiting)" in " ".join(A.AG_PROMPT.split())
+          and "Don't Read agentic/plan.json" in A.AG_PROMPT,
+          "…and the prompt's timeline says so too")
+    r1 = ag.tool("list_reminders", {"status": "due", "limit": 5})
+    r2 = ag.tool("list_reminders", {"status": "due", "limit": 5, "offset": 5})
+    check(len(r1["text"].splitlines()) == 6 and "more (offset 5)" in r1["text"] and r2["text"].splitlines()[0] not in r1["text"],
+          "list_reminders pages: a limit and an offset")
+    check(ag.tool("list_reminders", {"limit": 99})["isError"], "…a limit past its most is refused")
+    k = ag.data()["tasks"][0]["id"]
+    ag.tool("update_task", {"id": k, "status": "deferred"})
+    lt = ag.tool("list_tasks", {})
+    check(not lt["isError"] and f"{k} · deferred" in lt["text"] and ag.tool("list_tasks", {"status": "deferred"})["text"].startswith(k),
+          f"list_tasks: the tasks set aside, with their ids (55) ({lt['text'][:120]})")
+    check("list_tasks" in A.TOOL_NAMES and "list_tasks" in A.AG_PROMPT, "…a tool of the teacher's, which the prompt names")
+    asst = (HERE.parent.parent / "static" / "js" / "assistant.js").read_text(encoding="utf-8")
+    check(all(f"{n}:" in asst[asst.find("const TANDEM_ACTION"):][:900] for n in A.TOOL_NAMES if n not in A.MARK_TOOLS),
+          "every tool that makes no card has its words in the thinking line")
+
+    # 50: a reminder whose until passed while they were away: told once, in since_last_time and to the planner.
+    prog = tmp / "pmem2"
+    de = api(prog)
+    ag = de.agentic
+    coach = ag.coach()
+    de.post("ag/enter", {})
+    x = remind(de, text="Come back to the reading", in_days=2, until=(day.d + dt.timedelta(days=3)).isoformat())["applied"][0]["id"]
+    coach.context_block(page, "Tandem", "", {}, "", session="s1")
+    coach.on_turn(f"ag:{de.profile['id']}", "user", "Tschüss", None)
+    real_now = A._now
+    day.go(5)
+    A._now = lambda: real_now() + 5 * 86400
+    try:
+        pp = ag._planner_prompt(day.d.isoformat(), ag.sweep())
+        check(f"{x}: Come back to the reading" in pp and "never due while they were here" in pp and "reminders_expired" in pp,
+              "a reminder that expired while they were away is in the planner's prompt (50)")
+        since = ag.sections()["since_last_time"]
+        check(any(x in l for l in since.get("reminders_expired") or []), f"…and in the teacher's since_last_time (50) ({since.get('reminders_expired')})")
+        mv = ag.memory_view()
+        check(any(c["id"] == x and c["expired"] for c in mv["reminders"]["closed"]), "…and Memories calls it expired")
+        mj = (HERE.parent / "static" / "js" / "mind.js").read_text(encoding="utf-8")
+        check('x.expired ? "Expired"' in mj, "…in words")
+        r = ag.tool("update_reminder", {"id": x, "in_days": 1})
+        check(not r["isError"] and item(de, x)["status"] == "waiting", "…and the teacher can bring it back by moving it (55)")
+    finally:
+        day.go(-5)
+        A._now = real_now
+
+    # 48: what the course knows changed during the day: the teacher hears it with the next message, once.
+    prog = tmp / "pmem3"
+    de = api(prog)
+    ag = de.agentic
+    coach = ag.coach()
+    de.post("ag/enter", {})
+    coach.system_prompt()
+    _, _, sent, _, h = coach.context_block(page, "Tandem", "", {}, "", session="s1")
+    check("learner_mind_now" not in sent, "the Learner Mind as in today's instructions: nothing extra")
+    de.post("mind/add", {"type": "preference", "text": "Correct me only at the end of a conversation."})
+    block, _, sent, _, h2 = coach.context_block(page, "Tandem", "", h, "", session="s1")
+    check("learner_mind_now" in sent and "Correct me only at the end of a conversation." in block, "a memory added during the day comes with the next message (48)")
+    _, _, sent, _, _ = coach.context_block(page, "Tandem", "", h2, "", session="s1")
+    check("learner_mind_now" not in sent, "…once (hashed like the rest)")
+    check("learner_mind_now" in A.AG_PROMPT and "mind_rev" in A.AG_PROMPT, "the prompt says what mind_rev and learner_mind_now mean (48)")
+
+
+def chat_rendering(A):
+    """No raw markdown while a reply streams (59, R10), run in node over every prefix of replies with a table, nested
+    spans, strike, underscores, lists, code and links; the model button's name (66); the explainer frame's scrollbars
+    (69); and the classes the panel hides still in the pages' markup (71)."""
+    import subprocess
+    root = HERE.parent.parent
+    samples = [
+        "So konjugierst du **sein**:\n\n| Person | sein | Beispiel |\n|---|---|---|\n| ich | bin | Ich bin müde. |\n| du | bist | Du bist hier. |\n\nAlles klar?",
+        "Sag: **Ich komme aus *Berlin***, nicht *aus Berlin kommen*.", "Nicht ~~Ich bin gehen~~, sondern **Ich gehe**.",
+        "Das ist __wichtig__ und _sehr_ einfach.", "Heute:\n\n1. **Wörter** lernen\n2. *Grammatik* üben\n\n---\n\nBis gleich!",
+        "Schreib `ich bin` und nicht `ich bist`.", "Mehr dazu [hier](#/de/grammar/a1-01/sein).", "## Das Verb sein\n\nEs ist **unregelmäßig**.",
+        "Liebe Lehrer*innen, das ist _ok_.", "Sag **`ich bin`** laut.", "Ein Satz.\nNoch einer mit **fett *und kursiv* zusammen**.",
+        "* eins\n* zwei\n\nRechne 3 * 4 = 12.", "Text davor\n\n| Fall | Artikel |\n|------|---------|\n| Nom. | der |\n| Akk. | den |",
+        "***Ganz wichtig***: so.", "__Wichtig:__ *du* bist dran."]
+    js = r"""
+const fs = require("fs"), root = process.argv[1];
+const src = fs.readFileSync(root + "/static/js/assistant.js", "utf8");
+const a = src.indexOf("const CELLS = "), b = src.indexOf("\n}\n", src.indexOf("function settleStream(")) + 3;
+eval(src.slice(a, b) + "\nglobalThis.settle = settleStream;");
+const { marked } = require(root + "/static/vendor/marked_12.0.2_marked.min.js");
+marked.setOptions({ gfm: true, breaks: false });
+const text = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const tags = (h) => new Set((h.match(/<([a-z0-9]+)/g) || []).map((t) => t.slice(1)));
+const cnt = (t, c) => t.split(c).length - 1, bad = [];
+for (const s of JSON.parse(process.argv[2])) {
+  const fin = marked.parse(s), ft = text(fin), ftags = tags(fin);
+  for (let i = 1; i <= s.length; i++) {
+    const html = marked.parse(settle(s.slice(0, i))), t = text(html), why = [];
+    for (const c of ["*", "_", "~", "|", "`", "#", "\\", "[", "]"]) if (cnt(t, c) > cnt(ft, c)) why.push(c);
+    if (/(^|\n)\s*(\d+\.|-{2,}|={2,})\s*($|\n)/.test(t)) why.push("a marker line");
+    for (const g of tags(html)) if (!ftags.has(g)) why.push("<" + g + ">");
+    if (why.length) bad.push(JSON.stringify(s.slice(0, i).slice(-24)) + ": " + why.join(" "));
+  }
+}
+console.log(JSON.stringify(bad));
+"""
+    try:
+        out = subprocess.run(["node", "-e", js, str(root), json.dumps(samples)], capture_output=True, text=True, timeout=60)
+        bad = json.loads(out.stdout)
+    except Exception as e:
+        bad = [repr(e)]
+    check(bad == [], f"no raw markdown in any prefix of a streamed reply: tables, nested spans, strike, underscores, lists, code, links (59) ({bad[:4]})")
+    asst = (root / "static" / "js" / "assistant.js").read_text(encoding="utf-8")
+    fn = asst[asst.find("function modelName("):]
+    fn = fn[:fn.find("\n}\n") + 2]
+    js = ("const MODELS = " + re.search(r"const MODELS = (\[.*?\]);\n", asst).group(1) + ";\nlet SEL = '', T = {};\nconst $ = () => ({ value: SEL });"
+          "const shown = 'x'; const thread = () => T;\n" + fn +
+          "\nconst out = [modelName()]; T = {model: 'claude-opus-4-5-20251101'}; out.push(modelName()); T = {lastTurn: {model: 'claude-sonnet-4-5'}}; out.push(modelName());"
+          " SEL = 'haiku'; out.push(modelName()); SEL = ''; T = {model: 'claude-fable-5-2'}; out.push(modelName());"
+          " T = {lastTurn: {model: 'us.anthropic.claude-mythos-1'}}; out.push(modelName()); T = {model: 'claude-haiku-5-5'}; out.push(modelName());"
+          " T = {model: 'gpt-x'}; out.push(modelName()); console.log(JSON.stringify(out));")
+    try:
+        got = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30).stdout)
+    except Exception as e:
+        got = repr(e)
+    check(got == ["Default", "Opus", "Sonnet", "Haiku", "Fable", "Mythos", "Haiku", "Default"],
+          f"the model button names the model: the one picked, else the one the last reply ran on, any family (66) ({got})")
+    check("if (key === shown) paintModelName();" in asst and "renderWho(); renderBusyNote(); paintModelName();" in asst, "…painted when a reply starts and when the chat changes")
+    kit = (root / "language" / "static" / "explainers" / "kit.css").read_text(encoding="utf-8")
+    fr = (root / "language" / "static" / "js" / "explainer-frame.js").read_text(encoding="utf-8")
+    check("scrollbar-width: thin" in kit and "::-webkit-scrollbar-thumb" in kit and '"--scroll-thumb"' in fr and 'class="classic-scroll"' in fr,
+          "an explainer card's frame has the app's thin scrollbars (69)")
+    css = (root / "static" / "app.css").read_text(encoding="utf-8")
+    pages = "".join(p.read_text(encoding="utf-8") for d in (root / "language" / "static" / "js", root / "static" / "js") for p in sorted(d.glob("*.js")))
+    hidden = set()
+    for rule in re.findall(r"#app\.teacher-mode #main[^{]*\{ display: none", css):
+        hidden |= set(re.findall(r"\.([a-z][\w-]+)", rule.split("#main", 1)[1]))
+    hidden -= {"teacher-mode"}
+    missing = sorted(c for c in hidden if not re.search(r'class="[^"]*\b' + re.escape(c) + r'\b', pages) and f"'{c}'" not in pages and f'"{c}"' not in pages)
+    check(len(hidden) > 8 and not missing, f"every class the panel hides is still in a page's markup: a renamed one would show again (71) ({missing})")
+    tm = (root / "static" / "js" / "teacher-mode.js").read_text(encoding="utf-8")
+    unit = (root / "language" / "static" / "js" / "unit.js").read_text(encoding="utf-8")
+    check("tm-pane-done" in tm and "Done with your teacher" in tm and "done with your teacher` : \"\"].filter(Boolean)" in unit and "with your teacher` : \"\"}${ICONS.chevron}" in unit,
+          "a section the teacher marked done is said in words: the panel's head, the unit's header and its narrow summary (53)")
 
 
 # ----------------------------------------------------------------------------- the container
@@ -971,23 +1314,22 @@ def context_more(tmp, A, day):
     b, _, sent, gone, _ = coach.context_block({"page": "x"}, "P", "", h, "", session="s1")
     check("open_card" in sent and gone == [] and "No longer on screen" not in b, "a card submitted: open_card says none, never \"no longer on screen\"")
 
-    # Tandem's panel (teacher-mode.js tandemContext): its tabs, then what the learner closed, first among the page's
-    # sections and after the server's; each cut to its length; "closed" gone isn't "no longer on screen".
-    panel = '"Your cards · Today" (you opened it) in front; also open in a tab behind it: "Grammar · Der Artikel" (you opened it)'
-    closed = 'The learner closed "Hallo! · Words", which you opened, without handing it in; what they did there, if anything, is in since_last_time (seen in passing).'
-    page = {"page": "Eszett Tandem: the canvas", "canvas": "1. exercises · den", "panel": panel, "closed": closed}
-    b, _, sent, _, h = coach.context_block(page, "Your cards · Today", "", {}, "", session="s1")
-    order = [b.find(x) for x in ("reviews:", "panel:", "closed:", "page:", "canvas:")]
-    check(all(i >= 0 for i in order) and order == sorted(order), f"the panel line, then closed, come after the server's sections and before the page's own ({order})")
-    check(panel in b and "panel" in sent and "closed" in sent, "…whole, and sent")
-    _, _, sent2, _, h2 = coach.context_block(page, "Your cards · Today", "", h, "", session="s1")
-    check("panel" not in sent2 and "closed" not in sent2, "…once: the same tabs again are unchanged")
-    b3, _, sent3, gone3, _ = coach.context_block({**{k: v for k, v in page.items() if k != "closed"}, "panel": "nothing open: the chat alone"},
-                                                 "Nothing open", "", h2, "", session="s1")
-    check("panel" in sent3 and "closed" not in gone3 and "No longer on screen: closed" not in b3, "…a change of tabs is sent; closed going isn't \"no longer on screen\"")
-    b4, _, _, _, _ = coach.context_block({"page": "x", "panel": "p" * 5000, "closed": "   "}, "P", "", {}, "", session="s1")
-    check("p" * A.PAGE_FIRST["panel"] in b4 and "p" * (A.PAGE_FIRST["panel"] + 1) not in b4 and "closed:" not in b4,
-          "…a panel line from the page is cut to its length, and an empty closed line is left out")
+    # Tandem's panel (teacher-mode.js tandemContext): the card on stage, first among the page's sections and after the
+    # server's, cut to its length; no line about something "closed" any more (going on from a card is never that), and
+    # an older window's "closed" going isn't "no longer on screen".
+    panel = 'card 2 of today on stage: your card "den, einen".'
+    page = {"page": "Eszett Tandem: the canvas", "canvas": "1. exercises · den", "panel": panel}
+    b, _, sent, _, h = coach.context_block(page, "Card 2", "", {}, "", session="s1")
+    order = [b.find(x) for x in ("reviews:", "panel:", "page:", "canvas:")]
+    check(all(i >= 0 for i in order) and order == sorted(order), f"the panel line comes after the server's sections and before the page's own ({order})")
+    check(panel in b and "panel" in sent and list(A.PAGE_FIRST) == ["panel"], "…whole, and sent; the panel's line is the page's only first line")
+    _, _, sent2, _, h2 = coach.context_block(page, "Card 2", "", h, "", session="s1")
+    check("panel" not in sent2, "…once: the same card on stage again is unchanged")
+    b3, _, sent3, gone3, _ = coach.context_block({**page, "panel": "closed: the chat alone."}, "Nothing open", "", {**h2, "closed": "x"}, "", session="s1")
+    check("panel" in sent3 and "closed" not in gone3 and "No longer on screen: closed" not in b3, "…a change of stage is sent; an old window's closed going isn't \"no longer on screen\"")
+    b4, _, _, _, _ = coach.context_block({"page": "x", "panel": "p" * 5000, "stage_scope": "nope:"}, "P", "", {}, "", session="s1")
+    check("p" * A.PAGE_FIRST["panel"] in b4 and "p" * (A.PAGE_FIRST["panel"] + 1) not in b4 and "stage_scope" not in b4,
+          "…a panel line from the page is cut to its length, and the card's page (stage_scope) is never a section")
 
     # Across midnight: a chat that goes on isn't days away.
     de = api(tmp / "xc3")
@@ -1397,6 +1739,7 @@ def completions(tmp, A, day, fake):
     check("seen in passing:" in block and f"10 words learnt in {u['title']} ({UID})" in block and f"3 exercises in {u['title']} ({UID}), 1 wrong" in block
           and "1 review answer, 1 Again" in block and "their work" not in block,
           f"a message mid-batch carries the practice since the teacher's last turn, seen in passing ({block[block.find('since last'):][:300]!r})")
+    check(re.search(r"1 Again \(\d\d:\d\d(?: to \d\d:\d\d)?\)", block), "…with when it was done (10)")
     coach.on_turn("ag:t", "user", "Wie geht's weiter?", None)
     # The batch ends, the set ends, the read step is marked done (its section crosses its bar): nothing is sent by itself.
     n_ev = len(hub.events)
@@ -1421,14 +1764,14 @@ def completions(tmp, A, day, fake):
     text, rc = out["text"], out["receipts"]
     check(status == 200 and text.startswith(f"[App] The learner handed in their work on {u['title']} (active 10 min):\n")
           and f"Grammar exercises in {u['title']} ({UID}), Verben: 3 exercises, 2 right (67%); 1 set finished." in text
-          and f"Words, {u['title']} ({UID}): 12 words learnt, the batch finished." in text and "The read and listen step is done" in text,
+          and f"Words, {u['title']} ({UID}): 12 words learnt, the batch finished; none missed the first time." in text and "The read and listen step is done" in text,
           f"a hand-in: everything done on the page, finished or not, with its results and the page's active time ({text[:400]!r})")
     check(re.search(rf"The read section of .*\({UID}\) is at 100%, its bar is 100%: ready\.", text) and re.search(r"The words section of .* is at \d+%, its bar is \d+%: open", text)
           and "Where it stands now:" in text and "review" not in text.split("Where it stands now")[0].lower(),
           "…the sections it counts for against their bar (ready said here, not on its own), then where the unit stands; not another page's work")
     check(len(rc) == 1 and rc[0]["kind"] == "handin" and rc[0]["title"] == u["title"] and rc[0]["what"] == "Practice" and rc[0]["secs"] == 600
-          and rc[0]["href"] == f"#/de/unit/{UID}/grammar" and "read ready" in rc[0]["result"] and rc[0].get("score") is None,
-          f"…one receipt for it (no one kind's score as the badge of several) ({rc})")
+          and rc[0]["href"] == f"#/de/unit/{UID}/grammar" and rc[0]["result"] == "2 of 3 right" and rc[0].get("score") is None,
+          f"…one receipt for it (no one kind's score as the badge of several, and no section state the learner would have to look up: finding 36) ({rc})")
     check(de.post("ag/handin", {"scope": unit})[1]["text"] == "" and de.get("ag/handin", {"scope": unit})[1]["n"] == 0,
           "handing in again with nothing new: nothing, and the count says so")
     check(api(de.prog).agentic.handin(unit)["text"] == "", "…from another window or the other server too (the claim is the store's)")
@@ -1446,7 +1789,7 @@ def completions(tmp, A, day, fake):
           f"practice not handed in goes with the next message, seen in passing ({block[block.find('since last'):][:200]!r})")
     coach.on_turn("ag:t", "user", "Noch zwei.", None)
     out = de.post("ag/handin", {"scope": unit})[1]
-    check(f"2 exercises, 1 right (50%); no set finished yet." in out["text"] and "active" not in out["text"].split("\n")[0]
+    check(f"2 exercises, 1 right (50%)." in out["text"] and "no set finished" not in out["text"] and "active" not in out["text"].split("\n")[0]
           and out["receipts"][0]["result"].startswith("1 of 2 right"),
           f"…a later hand-in still hands it in (since the page's last hand-in), with no time it can't tell ({out['text'][:200]!r})")
     g = de.post("ag/handin", {"scope": f"grammar:{UID}/{gid}"})[1]
@@ -1462,8 +1805,13 @@ def completions(tmp, A, day, fake):
     # A submission reports itself, once; a message before the page asks told it, and the report has nothing left.
     logline(de, "check", f"{UID}: 40%")
     coach.context_block(page, "Unit", "", h, "", session="s1")
-    check(ag.report(t0)["text"] == "", "work a message's since_last_time told isn't reported again by a late report")
+    first = ag.report(t0)["text"]
+    check("Check, " in first and "40%" in first and ag.report(t0)["text"] == "",
+          f"a message whose since_last_time told a submission but never reached the teacher (its write failed: no on_turn) claims nothing; a report still tells it, once (finding 35) ({first[:80]!r})")
+    logline(de, "check", f"{UID}: 45%")
+    coach.context_block(page, "Unit", "", h, "", session="s1")
     coach.on_turn("ag:t", "user", "ok", None)
+    check(ag.report(t0)["text"] == "", "work a message's since_last_time told isn't reported again by a late report")
 
     # The teacher's dialogue or role-play card: its conversation is the card's (src), reported once, by the canvas.
     sid = f"ag-{day.d:%Y%m%d}"
@@ -1567,7 +1915,7 @@ def completions_more(de, A, fake, sid):
     check(ag.report(t0)["text"] == "", "a mixed review's end: no report by itself")
     out = de.post("ag/handin", {"scope": f"mix:{UID}"})[1]
     rc = out["receipts"][0] if out["receipts"] else {}
-    check(f"Mixed review after {u['title']} ({UID}): 80%" in out["text"] and "None" not in out["text"] and rc.get("href") == f"#/de/mix/{UID}"
+    check(f"Mixed review after {u['title']} ({UID}): 80%" in out["text"] and "None" not in out["text"] and re.fullmatch(rf"#/de/mix/{UID}\?try=\d+", rc.get("href") or "")
           and rc.get("what") == f"After {u['title']}" and rc.get("score") == 0.8, f"a mixed review handed in names the unit it followed ({out['text'][:100]!r}, {rc})")
     # A word bank pack: its title and its own page (the tab's), never its id.
     lvl, pack = next((lvl, p) for lvl, packs in de.wordbank().items() for p in packs)
@@ -1609,7 +1957,7 @@ def completions_more(de, A, fake, sid):
           and "End your turn and wait: for the learner to hand it in" in prompt, "AG_PROMPT: handed in is judged, seen in passing isn't; after opening a page, wait")
     tm = (HERE.parent.parent / "static" / "js" / "teacher-mode.js").read_text(encoding="utf-8")
     on = tm[tm.find("function onActivity(data)"):][:700]
-    check('data.signal === "handin" || data.signal === "progress") return refreshHandIn(' in on and 'if (data.signal !== "done") return;' in on,
+    check('if (data.signal === "handin" || data.signal === "progress") { loadRailSoon(1500); return refreshHandIn(' in on and 'if (data.signal !== "done") return;' in on,
           "teacher-mode.js asks for a report only on a submission; practice only brings the Hand in's count up to date")
     common = (HERE.parent / "static" / "js" / "common.js").read_text(encoding="utf-8")
     spot = common[common.find("export function handInSpot"):][:300]
@@ -1642,8 +1990,10 @@ def handin_spans(tmp, A):
     check("seen in passing:" in block and "5 exercises in " in block and "6 exercises" not in block,
           f"…the older answers, never handed in, still go in passing: only the span a hand-in took is left out ({block[block.find('since last'):][:240]!r})")
     claim = ag.data()["handed"][unit][-1]
-    check(claim["sent"] is True and claim["from"] == out["from"], f"the message that carried it marks its claim sent, in the store ({claim})")
+    check(claim["sent"] is False, f"…its claim isn't sent while the message hasn't reached the teacher's process (finding 35) ({claim})")
     coach.on_turn("ag:t", "user", out["text"], "app")
+    claim = ag.data()["handed"][unit][-1]
+    check(claim["sent"] is True and claim["from"] == out["from"], f"the message that carried it marks its claim sent, in the store, once it went ({claim})")
 
     # The page's, not the window's: practice from any window (or before Tandem) is in one hand-in, from any of them.
     for i in range(3):
@@ -1676,12 +2026,12 @@ def handin_spans(tmp, A):
     de.log_answer(unit, True)
     sent = ag.handin(unit)
     coach.context_block({**page, "handed_in": [{"scope": sent["scope"], "from": sent["from"], "upto": sent["upto"]}]}, "Unit", "", h, "", session="s1")
+    coach.on_turn("ag:t", "user", sent["text"], "app")
     try:
         A._now = lambda: time.time() + A.HANDIN_HOLD + 1
         check(ag.handin(unit, peek=True)["n"] == 0, "a hand-in a message carried never comes back")
     finally:
         A._now = real_now
-    coach.on_turn("ag:t", "user", sent["text"], "app")
 
     # A podcast lesson ticked on a unit's Real German step is that unit's to hand in; on Listen & read, its own.
     lessons = [x for s in de.podcast()["seasons"] for x in s["lessons"]]
@@ -1700,21 +2050,237 @@ def handin_spans(tmp, A):
     tm = (HERE.parent.parent / "static" / "js" / "teacher-mode.js").read_text(encoding="utf-8")
     hand = tm[tm.find("async function handIn()"):][:2400]
     paint = tm[tm.find("function paintHandIn()"):][:2400]
-    check("from: r.from, upto: r.upto" in hand and "noteReported()" not in hand and "lastReportAt" not in hand and "tab.opened = null" in hand,
-          "teacher-mode.js: a hand-in sends the span it took, and clears only its own tab's opened (never the note about another)")
+    check("from: r.from, upto: r.upto" in hand and "noteReported" not in tm and "lastReportAt" not in tm and "href: cardHref(card) || card.href" in hand,
+          "teacher-mode.js: a hand-in sends the span it took, and its receipt opens the card it came from")
     check('setAttribute("aria-disabled"' in paint and ".disabled =" not in paint, "…its controls are aria-disabled while it goes, so a keyboard press keeps the focus")
-    check("handState.key === tab.key" in tm, "…whose hand-in is going or just went: the tab's own, not every tab's")
-    check("without handing it in" in tm and "without finishing it" not in tm and "without handing it in" in A.AG_PROMPT,
-          "the closed note says not handed in (a set may be finished and not handed in), in the note and the prompt")
-    asst = (HERE.parent.parent / "static" / "js" / "assistant.js").read_text(encoding="utf-8")
-    check("detail: { handed }" in asst and "e.detail?.handed" in tm, "a message that only hands in covers its own tabs (teacher-report's handed)")
+    check("handState.key === boxKey(card)" in tm, "…whose hand-in is going or just went: the card's own, not every card's")
+    check("without handing it in" not in tm and "leftBehind" not in tm and "closed" not in A.PAGE_FIRST,
+          "going on from a card (a link inside it, another card) is never told as \"closed without handing it in\"")
     css = (HERE.parent.parent / "static" / "app.css").read_text(encoding="utf-8")
-    check("@container tm-head (max-width: 460px)" in css and ".tm-back-label" in css, "narrow: Back to chat keeps its arrow alone, so the tabs keep their room")
+    check("@container tm-head (max-width: 460px)" in css and ".tm-back-label" in css, "narrow: Back to chat keeps its arrow alone, so the card's name keeps its room")
     unit_js = (HERE.parent / "static" / "js" / "unit.js").read_text(encoding="utf-8")
     read_js = unit_js[unit_js.find("function read(body, ctx)"):unit_js.find("function sounds(body, ctx)")]
     check(read_js.count("handInSpot(") == 1 and 'markDone("read", { right, n: answered, end: true });\n        $(".side-foot", body)?.insertAdjacentHTML("beforeend", handInSpot())' in read_js
           and "afterBatch(`unit:${ctx.id}`) ? handInSpot(" in unit_js,
           "unit.js offers Hand in only at an end: the text's questions through, Sounds marked done, a batch just ended")
+
+
+def handin_reach(tmp, A, day):
+    """What reaches the teacher from a hand-in, a report and a receipt (the review's group C): what was missed, not only
+    how many (C4, C3); one exercise disputed is one exercise (C1); no claim the rows can't make (C2); every practice page
+    hands in, midway too (28, 33: a Listen & read text, a mixed review, the unit's text, a grammar card), by one table of
+    pages, rows and scopes (42); where a unit stands after a Check on their own (34); a hand-in that never went is let go
+    at once (35); other windows hear of a hand-in (39); a reset with memory starts the hand-ins over (40); work done in a
+    window of the manual course is never a report (11); receipts open their result (C14); Retry keeps what a message
+    carried (12); and the teacher is told to say once how Hand in works (C11)."""
+    hub = Hub()
+    de = api(tmp / "hr1", hub=hub)
+    ag, coach = de.agentic, de.agentic.coach()
+    de.post("ag/enter", {})
+    coach.on_turn("ag:t", "user", "Hallo!", None)
+    u, unit = de.meta[UID], f"unit:{UID}"
+    g0 = de.unit(UID)["grammar"][0]
+    gid = g0["id"]
+
+    # C1: wrong, then "I think mine is right too" upheld: one exercise, right once; on a rule's page and a sheet too.
+    de.post(f"unit/{UID}/answer", {"key": f"{gid}:0", "ok": False, "item": "Ich ___ aus Berlin.", "answer": "bin", "expected": "komme", "topic": "Verben"})
+    de.post(f"unit/{UID}/answer", {"key": f"{gid}:0", "ok": True, "judged": True, "item": "Ich ___ aus Berlin.", "answer": "bin", "expected": "komme"})
+    peek = de.get("ag/handin", {"scope": unit})[1]
+    check(peek["n"] == 1 and peek["label"] == "1 exercise", f"C1: an exercise disputed and upheld is one exercise ({peek})")
+    out = de.post("ag/handin", {"scope": unit})[1]
+    check("1 exercise, 1 right (100%)" in out["text"] and "Missed" not in out["text"] and out["receipts"][0]["result"] == "1 of 1 right",
+          f"…handed in as one, right ({out['text'][:160]!r})")
+    coach.context_block({"page": "x", "handed_in": [{"scope": out["scope"], "from": out["from"], "upto": out["upto"]}]}, "U", "", {}, "", session="s")
+    coach.on_turn("ag:t", "user", out["text"], "app")
+    de.log_answer(f"grammar:{UID}/{gid}", False, {"item": "Du ___ Anna.", "answer": "bist", "expected": "heißt"}, key="0:3")
+    de.log_answer(f"grammar:{UID}/{gid}", False, {"judged": True}, key="0:3")  # (Claude disagreed: still one, still wrong)
+    de.log_answer(f"grammar:{UID}/{gid}", True, {"judged": True}, key="0:4")  # (a free answer Claude checked first: one of its own)
+    g = ag.handin(f"grammar:{UID}/{gid}")
+    check(": 2 exercises, 1 right (50%)" in g["text"] and '"Du ___ Anna.", they wrote "bist", key "heißt"' in g["text"],
+          f"…a dispute Claude turned down is one wrong exercise; a judged answer with none before it counts once ({g['text'][:240]!r})")
+    sp = (HERE.parent / "app" / "sheet_practice.py").read_text(encoding="utf-8")
+    check('if not req.get("judged")' not in sp and 'key=f"{q[\'id\']}:{run}"' in sp,
+          "…a cheat sheet's practice logs Claude's word too, as that question's verdict in its run (it was dropped: an upheld answer stayed wrong)")
+    js = {n: (HERE.parent / "static" / "js" / n).read_text(encoding="utf-8") for n in ("unit.js", "grammar-practice.js", "sheet-practice.js", "explainers.js", "mix.js", "input.js", "common.js", "path.js")}
+    check("...answerOf(r), key, ok: r.ok" in js["unit.js"] and "...answerOf(r), i, ok: r.ok, topic" in js["grammar-practice.js"]
+          and "judged: !!r.judged, run: d.run.id, item: r.item, expected: r.expected" in js["sheet-practice.js"]
+          and "judged: !!r.judged" in js["common.js"] and "item, expected: right" in js["common.js"],
+          "…every page sends judged with its answer, and what was asked, answered and the key (common.js answerOf)")
+
+    # C4: what was missed: the items with their answers and keys by point, the words missed the first time, the cards Again.
+    coach.on_turn("ag:t", "user", g["text"], "app")
+    for i in range(9):
+        de.post(f"unit/{UID}/answer", {"key": f"{gid}:{i}", "ok": i < 2, "item": f"Satz {i} ___.", "answer": f"a{i}", "expected": f"k{i}", "topic": "Verben" if i % 2 else "Artikel"})
+    words = de.unit(UID)["words"]
+    de.post(f"unit/{UID}/words", {"results": [{"de": w["de"], "grade": 1 if k < 2 else 3} for k, w in enumerate(words[:5])], "end": True, "batch": 5})
+    out = de.post("ag/handin", {"scope": unit})[1]
+    t = out["text"]
+    check('- Missed: "Satz 2 ___.", they wrote "a2", key "k2" (Artikel); "Satz 3 ___.", they wrote "a3", key "k3" (Verben)' in t
+          and "; and 1 more (Artikel 1)." in t, f"C4: a hand-in names what was missed: what was asked, what they wrote, the key, its point; the rest counted by point ({t[:600]!r})")
+    check(f"missed the first time: {words[0]['de']}, {words[1]['de']}" in t, "…and the words missed the first time in a batch")
+    rows = [json.loads(x) for x in (de.prog / "log.jsonl").read_text().splitlines() if '"words"' in x]
+    check(rows[-1].get("missed") == [words[0]["de"], words[1]["de"]], "…which the batch's line keeps (deutsch.py _missed_words)")
+    coach.on_turn("ag:t", "user", t, "app")
+    cards = de.cards()
+    cid = next(iter(cards))
+    de.log_review(cards[cid], 1, "review", {})
+    de.log_review(cards[cid], 3, "review", {})
+    r = ag.handin("review")
+    check(f"Review: 2 cards, 1 Again ({_clip_de(cards[cid])})" in r["text"] and "stopped midway" not in r["text"],
+          f"…Review names the cards answered Again, and says nothing of an end it didn't see (C2) ({r['text'][:160]!r})")
+
+    # C2: practice done without a sitting line (the manual course writes none): no "no set finished", no "stopped midway".
+    for i in range(3):
+        de.log_answer(unit, True, key=f"x:{i}")
+    out = ag.handin(unit)
+    check("no set finished" not in out["text"] and "set finished" not in out["text"] and ": 3 exercises, 3 right (100%)." in out["text"],
+          f"C2: no set said finished or not when no sitting line says so ({out['text'][:160]!r})")
+    coach.on_turn("ag:t", "user", out["text"], "app")
+
+    # C3, C14: a Check's report says the points it missed, and its receipt opens that try's result; the level test too.
+    t0 = time.time() - 1
+    de.post(f"unit/{UID}/check", {"score": 0.6, "missed_topics": ["Verben", "Artikel"]})
+    rep = ag.report(t0)
+    rc = rep["receipts"][0] if rep["receipts"] else {}
+    tries = de.state()["units"][UID]["check"]["tries"]
+    check("points it missed: Verben, Artikel" in rep["text"] and rc.get("href") == f"#/de/unit/{UID}/check?try={int(tries[-1]['ts'])}"
+          and tries[-1].get("missed") == ["Verben", "Artikel"],
+          f"C3/C14: the Check's report says the points it missed; its receipt opens that try, which keeps them ({rep['text'][:200]!r}, {rc.get('href')})")
+    de.post("level/A1/test", {"score": 0.5, "missed_topics": ["Perfekt"]})
+    rep = ag.report(t0)
+    rc = rep["receipts"][0] if rep["receipts"] else {}
+    check("points it missed: Perfekt" in rep["text"] and re.fullmatch(r"#/de/level/A1\?try=\d+", rc.get("href") or ""),
+          f"…the level test's too ({rep['text'][:160]!r}, {rc.get('href')})")
+    main = (HERE.parent.parent / "static" / "js" / "main.js").read_text(encoding="utf-8")
+    check("try=(\\d+)" in main and "m.render(v, id, step, g, at)" in main and "m.render(v, id, at)" in main and "m.renderLevelTest(v, L, at)" in main
+          and "pastResult(" in js["unit.js"] and "pastResult(" in js["mix.js"] and "pastResult(" in js["path.js"],
+          "…the Check, the mixed review and the level test draw the result a receipt opens (?try=), not a new start")
+    check('The learner finished the check: ${Math.round(score * 100)}%' in js["unit.js"] and "The learner finished the written test" in js["path.js"],
+          "C3: once the check is over, its page tells the teacher its result, not \"is taking the unit check\"")
+
+    # 34: a Check passed on their own moves the current unit on: since_last_time says where that unit stands.
+    st = de.state()
+    st["current"] = UID
+    de.save(st)
+    coach.on_turn("ag:t", "user", "ok", None)
+    de.post(f"unit/{UID}/check", {"score": 0.9})
+    block, *_ = coach.context_block({"page": "x"}, "U", "", {}, "", session="s")
+    check(de.current_unit(de.state()) != UID and "where they stand" in block and f"({UID}): {u['title']}" in block.split("where they stand")[1][:400],
+          f"34: a Check passed on their own: since_last_time says where that unit stands now, course being on the next ({block[block.find('where they'):][:200]!r})")
+    coach.on_turn("ag:t", "user", "ok", None)
+
+    # 28, 33, 42: every practice page hands in, midway too: one table of its address, a row of its practice and its scope.
+    rid = "rtest1"
+    (de.prog / "readers").mkdir(parents=True, exist_ok=True)
+    (de.prog / "readers" / f"{rid}.json").write_text(json.dumps({"id": rid, "title": "Im Park", "level": "A1", "kind": "listen", "lines": [],
+                                                                  "questions": [{"prompt": f"F{i}", "options": ["a", "b"], "answer": 0} for i in range(4)]}))
+    exp = next(c["id"] for c in de.explainer_list() if c.get("exercises"))
+    lvl, pack = next((lvl, p) for lvl, packs in de.wordbank().items() for p in packs)
+    mx = next(iter(de.mix_points()))  # (a mixed review that exists: after every fourth unit)
+    table = [  # (an address, a request that writes its practice, the scope its rows and the address are)
+        (f"#/de/unit/{UID}/grammar", lambda: de.post(f"unit/{UID}/answer", {"key": f"{gid}:1", "ok": True}), f"unit:{UID}/grammar"),
+        (f"#/de/unit/{UID}/read", lambda: de.post(f"unit/{UID}/read/answer", {"i": 0, "ok": False, "item": "Wo wohnt Anna?", "answer": "Bonn", "expected": "Berlin"}), f"unit:{UID}/read"),
+        (f"#/de/unit/{UID}/words", lambda: de.post(f"unit/{UID}/words", {"results": [{"de": words[0]["de"], "grade": 3}]}), f"unit:{UID}/words"),
+        (f"#/de/grammar/{UID}/{gid}/practice", lambda: de.log_answer(f"grammar:{UID}/{gid}", True, key="9:0"), f"grammar:{UID}/{gid}"),
+        ("#/de/grammar/sheets/a1/b1/practice", lambda: de.log_answer("sheet:a1/b1", True, key="q:1"), "sheet:a1"),
+        (f"#/de/grammar/cards/{exp}/practice", lambda: de.post(f"explainers/{exp}/answer", {"i": 0, "ok": False, "item": "x ___", "answer": "a", "expected": "b"}), f"explainer:{exp}"),
+        (f"#/de/words/{lvl}/{pack['id']}", lambda: de.post(f"wordbank/{pack['id']}/words", {"results": [{"de": pack["words"][0]["de"], "grade": 3}]}), f"words:{lvl}"),
+        ("#/de/review", lambda: de.log_review(cards[cid], 3, "review", {}), "review"),
+        (f"#/de/mix/{mx}", lambda: de.post(f"mix/{mx}/answer", {"i": 0, "ok": False, "item": "y ___", "answer": "c", "expected": "d", "topic": "Verben"}), f"mix:{mx}"),
+        (f"#/de/input/{rid}", lambda: de.post(f"reader/{rid}/answer", {"i": 1, "ok": True}), f"input:{rid}"),
+        ("#/de/input", lambda: de.post("time", {"kind": "input", "minutes": 5, "what": "a podcast"}), "input"),
+    ]
+    got = []
+    for href, do, scope in table:
+        before = ag.handin(scope, peek=True)["n"]
+        do()
+        after = ag.handin(scope, peek=True)
+        got.append((href, A.page_key(href) == scope, A.page_kind(scope) in A.HANDIN_PAGES, after["n"] > before))
+    bad = [x for x in got if not all(x[1:])]
+    check(not bad, f"42: every practice page's address is its scope, a page with a Hand in, and its practice counts there midway ({bad})")
+    check(ag.handin(unit, peek=True)["n"] >= 3, "…and a unit's card from before section cards (unit:<id>) still has every section's work")
+    hk = re.search(r"const HANDIN_KINDS = new Set\((\[[^\]]*\])\)", (HERE.parent.parent / "static" / "js" / "teacher-mode.js").read_text(encoding="utf-8"))
+    check(hk and set(json.loads(hk.group(1))) == set(A.HANDIN_PAGES), "…teacher-mode.js's HANDIN_KINDS are agentic.py's HANDIN_PAGES")
+    r = ag.handin(f"input:{rid}")
+    check(r["text"].startswith("[App] The learner handed in their work on Listen & read · Im Park:") and "Questions on Listen & read · Im Park: 1 of 4 answered, 1 right" in r["text"]
+          and r["receipts"][0]["href"] == f"#/de/input/{rid}", f"28: a Listen & read text hands in midway, how far through its questions ({r['text'][:200]!r})")
+    m = ag.stage_work(f"mix:{mx}")
+    check("1 exercise in the mixed review after " in m and "1 wrong" in m, f"33: a mixed review under way: its page card tells the teacher how far ({m!r})")
+    r = ag.handin(f"mix:{mx}")
+    check('Exercises in the mixed review after ' in r["text"] and '"y ___", they wrote "c", key "d" (Verben)' in r["text"], f"…and hands in midway, with what it missed ({r['text'][:200]!r})")
+    r = ag.handin(unit)
+    check(f"Questions on the text of {u['title']} ({UID}): 1 of " in r["text"] and '"Wo wohnt Anna?", they wrote "Bonn", key "Berlin"' in r["text"],
+          f"…the unit's text, three questions in (33) ({r['text'][:300]!r})")
+    r = ag.handin(f"explainer:{exp}")
+    check("Exercises of the grammar card " in r["text"] and r["receipts"][0]["href"] == f"#/de/grammar/cards/{exp}", f"…a grammar card's exercises (33) ({r['text'][:160]!r})")
+    check("handInSpot(" in js["input.js"] and "sittingDone({" in js["input.js"] and "reader/${r.id}/answer" in js["input.js"]
+          and "unit/${id}/read/answer" in js["unit.js"] and "mix/${uid}/answer" in js["mix.js"] and "where: `explainer:${cid}`" in js["explainers.js"],
+          "…the pages send each answer (a text's question, a mixed review's), a Listen & read text offers Hand in at its end, a grammar card's set ends as a sitting")
+    check("a Listen & read text's questions" in A.AG_PROMPT and "a grammar card's exercises" in A.AG_PROMPT
+          and "a Listen & read text's questions" in next(t for t in A.TOOLS if t["name"] == "open_page")["description"],
+          "…and the prompt and open_page name them among the pages with a Hand in")
+
+    # 35, 39: a hand-in claimed publishes for every window; one whose message never went is let go at once; a sent one stays.
+    de.log_answer(unit, True, key="z:1")
+    n_ev = len(hub.events)
+    h = ag.handin(unit)
+    ev = [x for e, x in hub.events[n_ev:] if e == "de.agentic" and x.get("do") == "handed"]
+    check(ev == [{"profile": "t", "do": "handed", "scope": unit}], f"39: a hand-in tells every window its page's count changed ({ev})")
+    check(de.post("ag/handin/release", {"scope": unit, "upto": h["upto"]})[1] == {"released": True} and ag.handin(unit, peek=True)["n"] == 1,
+          "35: a hand-in whose message never reached the teacher is let go at once: its work is offered again")
+    h = ag.handin(unit)
+    coach.context_block({"page": "x", "handed_in": [{"scope": unit, "from": h["from"], "upto": h["upto"]}]}, "U", "", {}, "", session="s")
+    coach.on_turn("ag:t", "user", h["text"], "app")
+    check(de.post("ag/handin/release", {"scope": unit, "upto": h["upto"]})[1] == {"released": False} and ag.handin(unit, peek=True)["n"] == 0,
+          "…one a message carried stays")
+    tm = (HERE.parent.parent / "static" / "js" / "teacher-mode.js").read_text(encoding="utf-8")
+    asst = (HERE.parent.parent / "static" / "js" / "assistant.js").read_text(encoding="utf-8")
+    hand = tm[tm.find("async function handIn()"):][:2600]
+    check("const went = tell(" in hand and 'ag("ag/handin/release"' in hand and 'data.do === "handed"' in tm
+          and "return send(typeof text" in asst and "prev.done.push(done)" in asst and "went(false)" in asst and "return true;" in asst[asst.find("async function send("):][:3000],
+          "…the page learns whether its message went (tell's promise) and lets an unsent hand-in go; every window refreshes on \"handed\"")
+    check("send(asked.text, asked.origin, asked.extra ||" in asst and "extra: sentExtra.extra" in asst, "12: Retry sends an app's message again with its receipts and what it carried")
+
+    # 40: a reset with its memory starts the hand-ins over: practice before it isn't the new teacher's to hand in.
+    de.log_answer(unit, True, key="r:1")
+    check(ag.handin(unit, peek=True)["n"] == 1, "…(practice not handed in yet)")
+    ag.reset(True, tmp / "hr-trash")
+    check(ag.handin(unit, peek=True)["n"] == 0 and isinstance(ag.data().get("fresh_from"), float), "40: after a reset with its memory, earlier practice isn't offered to hand in")
+    de.log_answer(unit, True, key="r:2")
+    check(ag.handin(unit, peek=True)["n"] == 1, "…what comes after it is")
+
+    # C11: the first practice page the teacher opens says to tell them once how Hand in works; not once they handed in.
+    r = ag.tool("open_page", {"href": "#/de/review"})
+    check("you see their work when they press Hand in" in r["text"] and "isn't asking" in A.AG_PROMPT and "press Hand in on its card, whenever they like" in A.AG_PROMPT,
+          "C11: the first message and the first practice page tell the teacher to say once how Hand in works (the rule against asking stays)")
+    ag.handin(unit)
+    r = ag.tool("open_page", {"href": "#/de/vocab"})
+    check("Hand in" not in r["text"], "…not once they have handed something in")
+    check(".replace(/\\. They haven't handed anything in yet: .*$/, \"\")" in asst, "…and the card's pill leaves that line out")
+
+    # 11: a submission made in a window of the manual course is never a report: it goes with the next message, in silence.
+    coach.on_turn("ag:t", "user", "ok", None)
+    t0 = time.time() - 0.5
+    n_ev = len(hub.events)
+    with de.window(False):
+        de.post(f"unit/{UID}/check", {"score": 0.7})
+    with de.window(True):
+        logline(de, "write", "Über mich", id="w9", words=30)
+        de.log("write", "Mein Tag", id="w8", words=30)
+    ev = [x.get("tandem") for e, x in hub.events[n_ev:] if e == "de.activity"]
+    rep = ag.report(t0)
+    check(ev == [False, True] and "Check, " not in rep["text"] and "Mein Tag" in rep["text"],
+          f"11: de.activity says which window the work was done in; a report leaves out a Check made in the manual course ({ev}, {rep['text'][:120]!r})")
+    coach.context_block({"page": "x", "reported_upto": rep["upto"]}, "U", "", {}, "", session="s")
+    block = coach.context_block({"page": "x"}, "U", "", {}, "", session="s")[0]
+    check("Check, " in block and "70%" in block, f"…it goes with the next message (their_work), whatever a later report covered ({block[block.find('their work'):][:160]!r})")
+    check("if (data.tandem === false) return refreshHandIn(600);" in tm and 'apiHeaders["X-Tandem"]' in tm
+          and 'self.headers.get("X-Tandem")' in (HERE.parent.parent / "app" / "server.py").read_text(encoding="utf-8"),
+          "…every request says whether its window is in Tandem, and a Tandem window asks for a report only for its own")
+
+
+def _clip_de(card):
+    return card.get("de") or card.get("front")
 
 
 def mind_rc():
@@ -1750,19 +2316,23 @@ def prompt_and_threads(tmp, A, day):
         check(must in p1, f"AG_PROMPT teaches {must}")
     check("```" not in p1 and "fenced block" not in p1, "the teacher's prompt has no block syntax left (its tools instead)")
     check("[From the app, not the" not in p1, "…nor the fix loop's \"[From the app, not the learner]\" messages (a tool's refusal is its result)")
-    check("Closing a tab or the panel sends you nothing" in p1 and "left something unfinished" not in p1,
-          "the teacher's prompt: closing a page or a card isn't reported")
-    # Tandem's panel holds a few tabs: what it opens comes forward beside what was there.
-    check("The panel holds a few tabs (four at most)" in p1 and "the rule is still open in the other tab" in p1
-          and "comes forward in a tab of its own" in p1,
-          "the teacher's prompt: the panel's tabs, and a card opening beside the rule")
-    check("One exercise at a time" in p1 and "A reference page (a rule, a cheat sheet) may stay open in another tab" in p1
-          and "One thing open at a time" not in p1, "…one exercise at a time, a reference page may stay open beside it")
-    check("one click away for them: say so rather than opening it again" in p1, "…and it doesn't reopen what is already in a tab")
-    check("panel (the tabs open beside the chat, the one in front" in p1 and "which are the tab in front's" in p1,
-          "…and it is told what the panel and closed sections are")
-    tool = next(t for t in A.TOOLS if t["name"] == "open_page")
-    check("in a tab of its own (a page already in a tab comes forward" in tool["description"], "open_page says it opens a tab of its own")
+    check("Going to another card or closing the panel sends you nothing" in p1 and "left something unfinished" not in p1,
+          "the teacher's prompt: leaving a card or closing the panel isn't reported")
+    # Everything the learner works on is a card of the day, in one list: a page the teacher opens too.
+    check("Everything the learner works on beside it is a card of the day, in one list" in p1 and "the rule is still there, card 2" in p1
+          and not re.search(r"\btabs?\b", p1),
+          "the teacher's prompt: cards of the day, a page card among them, a card coming on stage beside the rule; no tabs")
+    check("One exercise at a time" in p1 and "A reference page (a rule, a cheat sheet) may be a card of the day beside it" in p1
+          and "One thing open at a time" not in p1, "…one exercise at a time, a reference page may be another card beside it")
+    check("one click away for them: say so rather than opening it again" in p1, "…and it doesn't reopen what is already a card of today")
+    check("panel (the card on stage, what it is and who opened it, and for a page card where they stand in it" in p1
+          and "which are the card on stage's" in p1 and "closed (something you opened" not in p1,
+          "…and it is told what the panel's line says (R12: where they stand in the card on stage)")
+    tool = {t["name"]: t["description"] for t in A.TOOLS}
+    check("as a card of today (a page card, one per page a day" in tool["open_page"] and "Card 3 (ag-YYYYMMDD#3) opened beside the chat" in tool["open_page"]
+          and "tab" not in tool["open_page"], "open_page says it makes a card of today and how its result names it")
+    check("page card" in tool["open_card"] and "page card" in tool["repeat_card"] and "page card" in tool["search_cards"] and "page card" in tool["get_card"],
+          "open_card, repeat_card, search_cards and get_card say what they do with a page card")
     check("The learner sees only what they can open" in p1 and "read only by you" in p1 and "which the learner also sees" not in p1,
           "the teacher's prompt: only a card or a page shows in the chat, every other result is the teacher's to put in words")
     check("STEERING THE SESSION" not in p1 and "- wrap:" not in p1, "the catalog has no plan, choice or wrap cards")
@@ -1810,6 +2380,7 @@ def hooks(tmp, A, fake):
     a.proc = FakeProc()
     a.prompt = a.learn.system_prompt()
     a.seen_init = True
+    NOTE3 = "Card 3 (ag-20261206#3) opened beside the chat: Hallo! · Grammar (no window of the app is open right now: it shows when they come back)"
     try:
         a.send("Hallo!", {"context": {"page": {"route": "teacher"}}, "label": "Teacher"}, thread=thread)
         sent = json.loads(a.proc.stdin.getvalue().splitlines()[-1])["message"]["content"]
@@ -1826,7 +2397,7 @@ def hooks(tmp, A, fake):
         a._handle({"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "t1", "content": "Notes saved"},
                                                            {"type": "tool_result", "tool_use_id": "t2", "content": [{"type": "text", "text": "FILE-CONTENTS"}]}]}})
         a._handle({"type": "assistant", "message": {"id": "m3", "content": [{"type": "tool_use", "id": "t3", "name": "mcp__tandem__open_page", "input": {"href": "#/de"}}]}})
-        a._handle({"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "t3", "content": [{"type": "text", "text": "Opened: Today"}]}]}})
+        a._handle({"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "t3", "content": [{"type": "text", "text": NOTE3}]}]}})
         a._handle({"type": "assistant", "message": {"id": "m4", "content": [{"type": "tool_use", "id": "t4", "name": "mcp__tandem__give_card", "input": {}}]}})
         a._handle({"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "t4", "is_error": True,
                                                             "content": "<tool_use_error>InputValidationError: mcp__tandem__give_card</tool_use_error>"}]}})
@@ -1836,12 +2407,12 @@ def hooks(tmp, A, fake):
         check(("assistant.tool_start", {"id": "t1", "name": "mcp__tandem__write_notes", "thread": thread}) in ev,
               "assistant.tool_start: a tool's line from the moment its call starts")
         res = {d["id"]: d for e, d in ev if e == "assistant.tool_result"}
-        check(res["t1"].get("text") == "Notes saved" and "text" not in res["t2"] and res["t3"]["text"] == "Opened: Today",
+        check(res["t1"].get("text") == "Notes saved" and "text" not in res["t2"] and res["t3"]["text"] == NOTE3,
               "assistant.tool_result: a Tandem tool's line, never a Read's result")
         check(res["t4"]["isError"] and res["t4"]["text"] == "", "…the CLI's own refusal: no text (its markup isn't the app's line)")
         rows = de.agentic.chat_turns()
-        check(rows[-1]["role"] == "assistant" and rows[-1]["text"] == "Hallo! Fangen wir an.\n\n[write_notes: Notes saved]\n\n[open_page: Opened: Today]"
-              "\n\n[give_card refused]\n\nLos geht's.", f"on_turn: the reply's whole text, a line per Tandem tool call in its place ({rows[-1]['text']!r})")
+        check(rows[-1]["role"] == "assistant" and rows[-1]["text"] == "Hallo! Fangen wir an.\n\n[write_notes: Notes saved]\n\n[open_page: Card 3 (ag-20261206#3) opened beside the chat: Hallo! · Grammar]"
+              "\n\n[give_card refused]\n\nLos geht's.", f"on_turn: the reply's whole text, a line per Tandem tool call in its place, its result without the notes after the card's name (finding 19) ({rows[-1]['text']!r})")
         check("FILE-CONTENTS" not in json.dumps(rows) and "SCRATCH-SECRET" not in json.dumps(rows), "…no file read, no tool's input")
         page = de.agentic.chat_page()["turns"]
         check(page[-1]["text"] == "Hallo! Fangen wir an.\n\nLos geht's.", "ag/chat (Earlier messages): the words, without the tool lines")
@@ -1861,7 +2432,7 @@ def hooks(tmp, A, fake):
         a.session_id = None
         a.send("Weiter", {"context": {}, "label": "Teacher"}, thread=thread)
         sent = json.loads(a.proc.stdin.getvalue().splitlines()[-1])["message"]["content"]
-        check("recent_chat" in sent.replace(" ", "_") and "Fangen wir an" in sent and "[open_page: Opened: Today]" in sent,
+        check("recent_chat" in sent.replace(" ", "_") and "Fangen wir an" in sent and "[open_page: Card 3 (ag-20261206#3) opened beside the chat: Hallo! · Grammar]" in sent,
               "WANTS_SESSION: a lost session gets recent_chat, with what the teacher did")
         a.busy = False
         a._enter("de")
@@ -2213,6 +2784,7 @@ def planner(tmp, A, day, fake, real_spawn):
     st = de.post("ag/enter", {})[1]
     check(len(fake.planner_calls()) == n + 1 and st["planned"] == day.d.isoformat(), "opening Teacher mode again plans the day")
     day.go(1)
+    de.agentic._mutate(lambda d: d.update(used=time.time() + 86400))  # (used yesterday, as the moved day sees it)
     de.agentic._midnight()
     check(len(fake.planner_calls()) == n + 2 and de.agentic.data()["planned"] == day.d.isoformat(), "while it's in use, the midnight sweep plans the new day")
     de.shutdown(stt=False)
@@ -2231,8 +2803,10 @@ def planner(tmp, A, day, fake, real_spawn):
         check(status == 200 and st["planned"] is None and st["planning"] is False and f["n"] == 1 and "overloaded" in f["error"],
               "a failed plan: ag/state answers, the failure is kept")
         sec = ag.sections()
-        check("course" in sec and sec.get("scratchpad") == "Still here." and sec.get("tasks") == "none open today" and "app_note" not in sec,
+        check("course" in sec and sec.get("scratchpad") == "Still here." and sec.get("tasks", [""])[0] == "none open today" and "app_note" not in sec,
               "…the teacher's context sections work without it")
+        check("Today's plan couldn't be made (RuntimeError: Claude didn't answer: overloaded): plan the day yourself with add_task" in json.dumps(sec["tasks"]),
+              f"…and its tasks say the plan couldn't be made, and that it plans the day itself (7) ({sec['tasks']})")
         back = lambda s: ag._mutate(lambda d: d["plan_fail"].update(at=d["plan_fail"]["at"] - s))
         tries = []
         for wait, runs in ((0, False), (9 * 60, False), (2 * 60, True), (50 * 60, False), (11 * 60, True), (3 * 3600, False), (3700, True),
@@ -2281,8 +2855,13 @@ def cards_rule(tmp, A, day, fake, real_spawn):
         check(not bad, f"{name} never sets work in the chat ({bad})")
     check("Every exercise is a page of the course or a card: never ask exercise questions in the chat." in A.AG_PROMPT
           and "the chat records nothing" in A.AG_PROMPT, "AG_PROMPT states the rule, with its reason")
-    check("A quick check is \"a short card\"" in A.PLAN_SYSTEM and "never questions in the chat" in A.PLAN_SYSTEM,
-          "PLAN_SYSTEM: tasks never ask for work in the chat; a quick check is a short card")
+    check("A quick check is the course's own practice for it, or \"a short card\" when the course has none" in A.PLAN_SYSTEM
+          and "never questions in the chat" in A.PLAN_SYSTEM,
+          "PLAN_SYSTEM: tasks never ask for work in the chat; a quick check is the course's own practice, a short card when it has none")
+    # (R19, finding 20: the planner names the course's own page for a re-check or a probe, as the teacher's "Reuse first")
+    check("Reuse first, as the teacher does" in A.PLAN_SYSTEM and "with a short card\"" not in A.PLAN_SYSTEM
+          and "a short card only when the course has nothing for it" in A.PLAN_SYSTEM,
+          "PLAN_SYSTEM: reuse first; the warm-up and the probes name the course's page, a short card only when it has nothing")
     check("Tandem has no start button" in A.AG_PROMPT and "propose where to start" in A.AG_PROMPT, "AG_PROMPT: the first message, with no start button")
 
     # Waiting for the day's plan: plan_wait while a planner is on it, and an event when a run ends either way.
@@ -2398,6 +2977,13 @@ def cards_rule(tmp, A, day, fake, real_spawn):
     day.d = d0
 
 
+def a_day_ago(ag):
+    """The checks move the day (agentic._day), not the clock: what the teacher did to the plan a moment ago is put a day
+    back, as if it were yesterday's (the planner leaves what the teacher touched in the last hours alone)."""
+    ag._mutate(lambda d: [t.update(created=(t.get("created") or time.time()) - 86400, **({"touched": t["touched"] - 86400} if t.get("touched") else {}))
+                          for t in d["tasks"]])
+
+
 def planner_more(tmp, A, day, fake, real_spawn):
     """The planner and what it leaves: who made a task it drops, a deferred task the next day, closed reminders after a
     month, its claim when the app quits, and opening Tandem after a week away."""
@@ -2412,6 +2998,7 @@ def planner_more(tmp, A, day, fake, real_spawn):
         t1 = ag.tool("add_task", {"text": "A card on sein"})["text"].split("(")[-1].rstrip(")")
         t2 = ag.tool("add_task", {"text": "A card on haben"})["text"].split("(")[-1].rstrip(")")
         day.go(1)
+        a_day_ago(ag)
         fake.answer = plan("A", "B", "C", "D", "E", drop=[t1])
         de.get("ag/state", {})
         ts = {t["id"]: t for t in ag.data()["tasks"]}
@@ -2428,6 +3015,7 @@ def planner_more(tmp, A, day, fake, real_spawn):
         a, b = [t["id"] for t in ag.data()["tasks"]]
         ag.tool("update_task", {"id": a, "status": "deferred"})
         day.go(1)
+        a_day_ago(ag)
         fake.answer = plan()
         de.get("ag/state", {})
         ts = {t["id"]: t for t in ag.data()["tasks"]}
@@ -2436,6 +3024,7 @@ def planner_more(tmp, A, day, fake, real_spawn):
         ag.tool("update_task", {"id": b, "status": "deferred"})
         check(next(t for t in ag.data()["tasks"] if t["id"] == b)["status"] == "deferred", "(deferred today by the teacher: it stays so today)")
         day.go(1)
+        a_day_ago(ag)
         fake.answer = plan("A", "B", "C", "D", "E")
         de.get("ag/state", {})
         x = next(t for t in ag.data()["tasks"] if t["id"] == b)
@@ -2465,8 +3054,10 @@ def planner_more(tmp, A, day, fake, real_spawn):
             de.post("ag/enter", {})
             check(isinstance(de.agentic.data()["planning"], float), "(a planner waits for Claude)")
             de.agentic.shutdown()
-            check(de.agentic.data()["planning"] is None and not api(tmp / "pm4").get("ag/state", {"peek": "1"})[1]["planning"],
-                  "the app quits mid-plan: its claim is given back (the next start isn't held for 10 minutes)")
+            check(de.agentic.data()["planning"] is None, "the app quits mid-plan: its claim is given back")
+            de3 = api(tmp / "pm4")  # (the next start plans by itself, at once: not held for 10 minutes by a dead claim)
+            check(de3.agentic._plan_thread is not None and de3.agentic._plan_thread.is_alive() and de3.agentic.data()["planning"],
+                  "…the next start of the app plans the day at once (4: the plan starts when the app does)")
             de2 = api(tmp / "pm5")
             de2.post("ag/enter", {})
             other = time.time() + 1
@@ -2475,7 +3066,7 @@ def planner_more(tmp, A, day, fake, real_spawn):
             check(de2.agentic.data()["planning"] == other, "…a claim another server took over is left as it is")
         finally:
             fake.gate.set()
-            for x in (de, de2):
+            for x in (de, de2, locals().get("de3")):
                 if x and x.agentic._plan_thread:
                     x.agentic._plan_thread.join(10)
             fake.gate = None
@@ -2571,11 +3162,13 @@ def teacher_plan(tmp, A, day, fake):
     for i in range(A.BACKLOG_SHOWN + 3):
         remind(de, text=f"Backlog {i:02d}", in_days=20 + i)
     wl = ag.sections()["timeline"]["waiting"]
-    check(len(wl) == A.BACKLOG_SHOWN + 1 and wl[-1].startswith("+") and "plan.json" in wl[-1], f"the backlog: {A.BACKLOG_SHOWN} lines and the rest counted")
+    check(len(wl) == A.BACKLOG_SHOWN + 1 and wl[-1].startswith("+") and "list_reminders with status waiting" in wl[-1] and "plan.json" not in wl[-1],
+          f"the backlog: {A.BACKLOG_SHOWN} lines and the rest counted, pointing at list_reminders, not the store's file (47)")
     dues = [re.search(r"due (\d{4}-\d{2}-\d{2})", ln).group(1) for ln in wl[:-1] if "due " in ln]
     check(dues == sorted(dues) and "Bring back Akkusativ" in wl[0], "…soonest first, with ids and days")
     # The planner the next day leaves the teacher's tasks of that day alone.
     day.go(1)
+    a_day_ago(ag)
     iso2 = day.d.isoformat()
     ag._mutate(lambda d: d["tasks"].append({"id": "kfeed01", "text": "Teacher's own, today", "why": "", "status": "open", "day": iso2,
                                              "by": "teacher", "created": time.time()}))
@@ -2786,6 +3379,931 @@ def cards_more(tmp, A, day):
 
 # ----------------------------------------------------------------------------- the teacher's tools
 
+# ----------------------------------------------------------------------------- page cards: a page of the course is a card
+
+def page_cards(tmp, A, day):
+    """The panel's rebuild around cards (R20): a page of the course opened beside the chat is a card of its day (one per
+    page a day, numbered with the teacher's cards), made by open_page or by the learner going on to it (ag/page), never a
+    second card for the same page; the day's list for the rail (ag/day) with each page card's state (to hand in, handed
+    in, its section ready or done); the calendar's days; the teacher's index, search_cards, get_card, open_card and
+    repeat_card on a page card; where the learner stands in the page card on stage (R12, with the panel's line); and old
+    containers without pages."""
+    hub = Hub()
+    de = api(tmp / "pc1", hub=hub)
+    de.post("settings", {"auto_cards": False})
+    ag = de.agentic
+    de.post("ag/enter", {})
+    sid, d0 = "ag-" + day.d.strftime("%Y%m%d"), day.d.isoformat()
+    call = lambda name, **inp: ag.tool(name, inp)
+    opened = lambda: [x for e, x in hub.events if e == "de.agentic" and x.get("do") == "open"]
+
+    # The same rules for a page's key, on the server and in the page (teacher-mode.js pageKey).
+    hrefs = ["#/de", f"#/de/unit/{UID}", f"#/de/unit/{UID}/read", f"#/de/grammar/{UID}/sein", f"#/de/grammar/{UID}/sein/practice",
+             "#/de/grammar/sheets/a1", "#/de/grammar/sheets/a1/b2/practice", "#/de/grammar/sheets", "#/de/grammar/cards/x1",
+             "#/de/words/A1/p1", "#/de/review", "#/de/review/cards", "#/de/vocab", "#/de/speak", "#/de/speak/s9",
+             f"#/de/speak?mode=mission&unit={UID}", "#/de/write/w1", "#/de/input/t1", f"#/de/mix/{UID}", "#/de/level/A1",
+             "#/de/level/A1/exam/h1", "#/de/tests/t1/p2", "#/de/dict/Haus", "#/de/mind", "#/de/settings", "#/de/path",
+             "#/de/tandem", "#/de/tandem/plan", "#/de/tandem/cards/2026-12-05/2", "#/de/playground/ag-20261205",
+             "#/de/speak?mode=guided&help=guide&card=2026-12-05.2", "#/de/speak?mode=guided&help=guide", "#/de/write?unit=a1-01",
+             "#/de/drills", "#/de/tests", f"#/de/unit/{UID}/grammar?g=sein"]
+    tm = (HERE.parent.parent / "static" / "js" / "teacher-mode.js").read_text(encoding="utf-8")
+    fn = tm[tm.find("export function pageKey(hash)"):]
+    fn = fn[:fn.find("\n}\n") + 2].replace("export function", "function")
+    talk = re.search(r"const CARD_TALK = .*;", tm)  # (a card's guided dialogue: the canvas's)
+    fn = (talk.group(0) if talk else "") + "\n" + fn
+    kinds = re.search(r"const CARD_KINDS = new Set\((\[[^\]]*\])\)", tm)
+    import subprocess
+    js = f"{fn}\nconst kindOf = (key) => String(key).split(/[:?]/)[0];\nconst CARD = new Set({kinds.group(1) if kinds else '[]'});\n" \
+         f"console.log(JSON.stringify({json.dumps(hrefs)}.map((h) => [pageKey(h), CARD.has(kindOf(pageKey(h)))])));"
+    try:
+        out = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30).stdout)
+    except Exception as e:
+        out = repr(e)
+    want = [[A.page_key(h), A.is_card_page(h)] for h in hrefs]
+    check(out == want, f"the page's pageKey and CARD_KINDS say what agentic.py's page_key and CARD_PAGES say, for every kind of address ({out if out != want else ''})")
+    check(A.page_kind(f"speak?mode=mission&unit={UID}") == "speak" and not A.is_card_page("#/de/dict") and not A.is_card_page("#/de/tandem/plan")
+          and A.is_card_page(f"#/de/unit/{UID}/words"), "a speaking session started from a step is a speak page (finding 68); the Dictionary and the Plan aren't cards")
+
+    # open_page makes a card of today; again on the same page brings that one forward, at the new address. Each section
+    # of a unit is a card of its own (R20, R27: the grammar doesn't go when the next section opens).
+    title, gid = de.meta[UID]["title"], de.unit(UID)["grammar"][0]["id"]
+    r = call("open_page", href=f"#/de/unit/{UID}/grammar")
+    check(not r["isError"] and r["text"].split(". They haven't")[0] == f"Card 1 ({sid}#1) opened beside the chat: {title} · Grammar", f"open_page: card 1 of today ({r['text']})")
+    check("you see their work when they press Hand in" in r["text"],
+          "…a practice page opened before the learner ever handed anything in: the teacher is told to say once how Hand in works (finding C11)")
+    r = call("open_page", href=f"#/de/unit/{UID}/grammar?g={gid}")
+    s = de.playground.session(sid)
+    check(r["text"].startswith(f"Card 1 ({sid}#1) brought forward beside the chat") and len(s["pages"]) == 1
+          and s["pages"][0]["href"] == f"#/de/unit/{UID}/grammar?g={gid}" and s["pages"][0]["by"] == "teacher", "…the same page again is the same card, at the address given")
+    check(opened()[-1]["card"] == {"day": d0, "n": 1, "scope": f"unit:{UID}/grammar", "page": True}, "…and the page is told which card it is")
+    r = call("open_page", href=f"#/de/unit/{UID}/words")
+    check(r["text"].split(". They haven't")[0] == f"Card 2 ({sid}#2) opened beside the chat: {title} · Words" and len(de.playground.session(sid)["pages"]) == 2,
+          "another section of the unit is a card of its own: the grammar's card stays card 1 (R20, R27)")
+    # The learner going on to another page from a card: today's card for it, theirs; the same page: the same card.
+    st, out = de.post("ag/page", {"href": "#/de/review", "title": "Review"})
+    check(st == 200 and out["page"]["n"] == 3 and out["page"]["by"] == "learner" and out["made"] and out["day"] == d0, f"ag/page: the learner's page is card 3 of today ({out})")
+    st, out = de.post("ag/page", {"href": f"#/de/unit/{UID}/read", "title": f"{title} · Read & listen"})
+    check(out["page"]["n"] == 4 and out["made"] and out["page"]["by"] == "learner" and out["page"]["scope"] == f"unit:{UID}/read",
+          "…the unit's next section, gone on to from a card: a card of its own, the learner's")
+    st, out = de.post("ag/page", {"href": f"#/de/unit/{UID}/words", "title": f"{title} · Words"})
+    check(out["page"]["n"] == 2 and not out["made"] and out["page"]["by"] == "teacher" and out["page"]["title"] == f"{title} · Words",
+          "…a section with a card already: that card, still the teacher's, named as its page says")
+    check(ag.page_card(f"#/de/unit/{UID}")["page"]["scope"] == f"unit:{UID}/words" and A.page_key(f"#/de/unit/{UID}") == f"unit:{UID}"
+          and A.page_key(f"#/de/unit/{UID}/grammar?g={gid}") == f"unit:{UID}/grammar",
+          "the unit's bare address is the section it shows (its first open step): no card of the whole unit")
+    check(call("open_page", href=f"#/de/unit/{UID}")["text"].startswith(f"Card 2 ({sid}#2) brought forward beside the chat: {title} · Words"),
+          "…the teacher's open_page of it too, named as that section")
+    check(raises(lambda: ag.page_card("#/de/dict/Haus"), ValueError, "isn't a page of the course to work on") is not None
+          and raises(lambda: ag.page_card("https://example.com"), ValueError) is not None, "…a page that isn't something to work on is no card")
+    check(raises(lambda: ag.page_card(f"#/de/speak?mode=mission&unit={UID}"), ValueError, "starts a speaking session") is not None
+          and ag.page_card("#/de/speak/s9")["page"]["scope"] == "speak:s9",
+          "an address that starts a speaking session is no card (opened again it would start another); its review is one")
+    # Numbered with the teacher's cards: a number never comes back.
+    ex = {"type": "exercises", "title": "sein", "level": "A1", "intro": "Fill the gaps.", "items": [
+        {"type": "gap", "prompt": "Ich ___ Anna.", "answers": ["bin"]}, {"type": "gap", "prompt": "Du ___ Tom.", "answers": ["bist"]},
+        {"type": "gap", "prompt": "Er ___ Max.", "answers": ["ist"]}]}
+    r = call("give_card", card=ex)
+    check(r["text"].startswith(f"Card 6 ({sid}#6) on the canvas"), f"give_card after five page cards: card 6 ({r['text']})")
+    r = call("open_page", href="#/de/vocab")
+    check(r["text"].startswith(f"Card 7 ({sid}#7)") and not r["isError"], "a page card while a card of the teacher's is open: allowed (a page is no exercise card in the way)")
+
+    # The rail's day: the teacher's cards and the page cards, each page card's state, each section its own.
+    de.log_answer(f"unit:{UID}", True)
+    de.log_answer(f"unit:{UID}", False)
+    de.log_answer(f"read:{UID}", True)
+    st, dd = de.get("ag/day", {})
+    pg = {p["n"]: p for p in dd["pages"]}
+    check(st == 200 and dd["day"] == d0 and [c["n"] for c in dd["cards"]] == [6] and sorted(pg) == [1, 2, 3, 4, 5, 7]
+          and pg[1]["kind"] == "unit" and pg[1]["status"].get("pending") == 2 and pg[1]["status"].get("label") == "2 exercises"
+          and pg[4]["status"].get("pending") == 1 and pg[4]["status"].get("label") == "1 question" and pg[2]["status"].get("pending") == 0,
+          f"ag/day: the day's cards and pages, each section's card with its own work to hand in ({pg.get(1)}, {pg.get(4)})")
+    check(pg[1]["status"]["section"] == {"unit": UID, "key": "grammar", "state": "open"} and pg[4]["status"]["section"]["key"] == "read"
+          and "section" not in pg[3]["status"], "…and the unit section each counts for (its step), a page with none says none")
+    out = ag.handin(f"unit:{UID}/grammar", href=f"#/de/tandem/cards/{d0}/1")
+    check(out["receipts"][0]["href"] == f"#/de/tandem/cards/{d0}/1", "a hand-in's receipt opens the card it came from")
+    check("Grammar exercises in" in out["text"] and "Questions on" not in out["text"] and out["receipts"][0]["title"] == f"{title} · Grammar",
+          f"the grammar section's Hand in sends its exercises only, not the text's questions (R20: each section card its own Hand in) ({out['text'][:200]!r})")
+    ag.note_handed(out["scope"], out["upto"], out["from"])
+    pg = {p["n"]: p for p in de.get("ag/day", {})[1]["pages"]}
+    check(pg[1]["status"].get("pending") == 0 and pg[1]["status"].get("handed") == 1 and pg[4]["status"].get("pending") == 1 and not pg[4]["status"].get("handed"),
+          f"…then that card's tick says handed in, the read card's work is still its own ({pg[1]['status']}, {pg[4]['status']})")
+    check(ag.handin(f"unit:{UID}", peek=True)["n"] == 1, "a unit's card from before section cards (unit:<id>) hands in what no section card took")
+    de.post(f"unit/{UID}/step", {"step": "read"})
+    pg = {p["n"]: p for p in de.get("ag/day", {})[1]["pages"]}
+    check(pg[4]["status"]["section"]["state"] == "ready" and pg[1]["status"]["section"]["state"] == "open", "…the read section ready, on its own card")
+    check(call("mark_done", unit=UID, sections=["read"])["isError"] is False, "mark_done on the ready section")
+    pg = {p["n"]: p for p in de.get("ag/day", {})[1]["pages"]}
+    check(pg[4]["status"]["section"]["state"] == "done", "…and marked done by the teacher (finding 53: a confirmed section shows on its card's tick)")
+    check(de.get("ag/day", {"day": "1999-01-01"})[1]["pages"] == [] and raises(lambda: ag.day_cards("x"), ValueError) is not None,
+          "a day without cards has none; a bad day is refused")
+    cd = de.get("ag/cards", {})[1]
+    check(cd["days"][0]["day"] == d0 and cd["days"][0]["cards"] == 7 and cd["days"][0]["pages"] == 6, f"the calendar counts a day's page cards with its cards ({cd['days'][0]})")
+
+    # Where the learner stands in the page card on stage (R12): its work since its last hand-in, with the panel's line.
+    coach = ag.coach()
+    de.log_answer(f"unit:{UID}", True)
+    b, _, _, _, _ = coach.context_block({"page": "x", "panel": "card 1 of today on stage: a page.", "stage_scope": f"unit:{UID}/grammar"}, "P", "", {}, "", session="s1")
+    line = b[b.find("panel:"):][:400]
+    check("Not handed in yet since their last hand-in: " in line and "1 exercise" in line, f"the panel's line says the work on the card on stage since its last hand-in ({line!r})")
+    b, _, _, _, _ = coach.context_block({"page": "x", "panel": "card 3 of today on stage: a page.", "stage_scope": "review"}, "P", "", {}, "", session="s1")
+    check("Nothing done on it yet." in b[b.find("panel:"):][:300], "…or that nothing was done on it")
+    check(ag.stage_work("today") == "" and ag.stage_work("nope:x") == "", "…and nothing for a page with no Hand in")
+
+    # The teacher's history: the index, search_cards, get_card; open_card and repeat_card bring a page back.
+    idx = ag.index_path.read_text()
+    check(f"{sid}#1 · {d0} · page · " in idx and f"unit:{UID}/grammar · #/de/unit/{UID}/grammar?g={gid} · opened by you" in idx and f"{sid}#3 · {d0} · page · Review" in idx
+          and "opened by the learner" in idx, "cards.md lists the page cards, their page and who opened them")
+    r = call("search_cards", type="page")
+    check(f"{sid}#1" in r["text"] and f"{sid}#3" in r["text"] and f"{sid}#6" not in r["text"], "search_cards finds page cards (type page)")
+    check(f"{sid}#1" in call("search_cards", type="unit")["text"] and f"{sid}#3" in call("search_cards", query="review")["text"], "…by their page's kind, and by words")
+    r = call("get_card", ref=f"{sid}#4")
+    check(not r["isError"] and "page" in r["text"] and f"#/de/unit/{UID}/read" in r["text"] and "Opened by the learner" in r["text"]
+          and "is done" in r["text"], f"get_card on a page card ({r['text'][:200]!r})")
+    check("Handed in that day: 1 time" in call("get_card", ref=f"{sid}#1")["text"], "…its hand-ins that day")
+    r = call("open_card", ref=f"{sid}#3")
+    check(r["text"] == f"Card 3 ({sid}#3) opened beside the chat: Review" and opened()[-1]["card"]["n"] == 3, "open_card on today's page card: it comes on stage")
+    # A speaking session's start kept by an older build: never opened again (it would start another), never named by its key.
+    with de.lock:
+        s = de.playground.session(sid)
+        s["pages"].append({"n": 90, "href": f"#/de/speak?mode=mission&unit={UID}", "scope": f"speak?mode=mission&unit={UID}", "title": "", "by": "learner", "created": 1})
+        de.playground._save(s)
+    r = call("open_card", ref=f"{sid}#90")
+    check(r["isError"] and "start of a speaking session" in r["text"] and call("repeat_card", ref=f"{sid}#90")["isError"]
+          and 90 not in [p["n"] for p in de.get("ag/day", {})[1]["pages"]],
+          f"open_card and repeat_card refuse a session's start (the scope is never its name), and the rail doesn't list it ({r['text'][:80]!r})")
+    day.go(1)
+    try:
+        sid2 = "ag-" + day.d.strftime("%Y%m%d")
+        r = call("repeat_card", ref=f"{sid}#1")
+        check(not r["isError"] and r["text"].startswith(f"Card 1 ({sid2}#1) opened beside the chat again (the page of card 1 of "),
+              f"repeat_card on yesterday's page card: its page again, a card of today ({r['text']})")
+        r = call("open_card", ref=f"{sid}#7")
+        check(r["text"].startswith(f"Card 2 ({sid2}#2) opened beside the chat again") and opened()[-1]["href"] == "#/de/vocab", "…open_card on one: the same")
+        check(len(de.playground.session(sid)["pages"]) == 7, "…yesterday's cards stay as they were")
+    finally:
+        day.go(-1)
+    # An old container, without pages, works as before.
+    old = de.playground.session(sid)
+    old.pop("pages")
+    de.playground._save(old)
+    st, dd = de.get("ag/day", {})
+    check(st == 200 and dd["pages"] == [] and [c["n"] for c in dd["cards"]] == [6] and "No card matches." != call("search_cards", query="sein")["text"],
+          "a container from before page cards: its cards as they were, no pages")
+
+
+def panel_wiring(A):
+    """The page's side of the rebuild, read from the source where a check can't run it: no tabs anywhere; the top bar's
+    order; one rail in both states; the Hand in inside the card; the Plan a view; the card a page keeps (sleeping);
+    nothing in the panel moving its own scroll (R43: the read aloud loop, the canvas's next card, scroll put back late,
+    a live transcript); the teacher's actions in the thinking line (R26); and the findings fixed with it."""
+    js = HERE.parent.parent / "static" / "js"
+    tm = (js / "teacher-mode.js").read_text(encoding="utf-8")
+    html = (HERE.parent.parent / "static" / "index.html").read_text(encoding="utf-8")
+    css = (HERE.parent.parent / "static" / "app.css").read_text(encoding="utf-8")
+    asst = (js / "assistant.js").read_text(encoding="utf-8")
+    lj = HERE.parent / "static" / "js"
+    pg = (lj / "playground.js").read_text(encoding="utf-8")
+    unit = (lj / "unit.js").read_text(encoding="utf-8")
+    inp = (lj / "input.js").read_text(encoding="utf-8")
+    check(not any(x in tm + html + css for x in ("tm-tabs", "tabKey", "tm-tab-", "tm-kept", "tm-show", "#tm-handin", 'id="tm-handin"', "Show exercise")),
+          "no tab strip, tab state, Show exercise or header Hand in left in the page, its markup or its styles")
+    head = html[html.find('<header class="as-head">'):html.find("</header>")]
+    ids = re.findall(r'id="([\w-]+)"', head)
+    i = ids.index("tm-model")
+    check(ids[i:i + 3] == ["tm-model", "tm-plan", "tm-days"] and ":is(#tm-model, #tm-plan, #tm-days) { order: 1; }" in css,
+          "the top bar: [model][Plan][calendar], nothing between, the calendar last (narrow too: the chat's close comes before them)")
+    check("#app.teacher-mode #tm-rail-box:not([hidden]) {" in css and ":not(.tm-open) #tm-rail-box" not in css and "right: 12px" in css[css.find("#app.teacher-mode #tm-rail-box:not([hidden])"):][:300],
+          "one rail on the chat's right edge under the calendar, the panel open or closed (findings 24, 62)")
+    check("tm-card-foot" in tm and ':scope > .tm-card-foot .tm-handin' in tm and ".tm-card-foot" in css, "a page card's Hand in is in the card's own foot")
+    check("if (planShowing()) return backToCard();" in tm and "function backToCard()" in tm, "the Plan is a view: pressed again, back to the card on stage (or the chat)")
+    check("const CARD_KINDS = new Set(" in tm and 'next = { key: key === "plan" ? "plan" : "view", kind: "view" }' in tm,
+          "a page that isn't something to work on is a plain view in the panel, not a card")
+    check("samePage(stage.scope, key)" in tm and "pageCardOf(key)" in tm and "pointCard(card, hash)" in tm,
+          "a link inside a page card: the same page stays that card, another page is its card of today (made when there's none)")
+    check("cardOnStage" in pg and "offer(hash)" in pg and "!hasFeedback(viewing)" in pg[pg.find("offer(hash)"):][:500] and 'frontPage()?.offer?.(href)' in tm,
+          "the teacher's next card waits while the learner reads the feedback of the one on stage (finding 58)")
+    check("setCardNav" not in pg and "setCardNav" not in tm and '${box ? "" : `<a class="back top" href="#/de/playground">' in pg,
+          "Tandem's canvas: no head, rail or keys of its own (the panel's head, the chat's rail and its keys)")
+    rs = tm[tm.find("function restoreScroll"):][:1400]
+    check("put(true); requestAnimationFrame(() => put(false)); setTimeout(() => put(false), 300);" in rs and "if (!first && was" in rs,
+          "a card's scroll is put back once, and the late puts leave what the learner scrolled meanwhile (finding 65)")
+    read = unit[unit.find("function read(body, ctx)"):unit.find("function sounds(body, ctx)")]
+    check("scrollIntoView" not in read and "followLine(reader, lines[i], !hideText)" in read and "scrollIntoView" not in inp[inp.find("const playFrom"):][:600]
+          and "followLine(reader, lines[i], revealed)" in inp, "the text read aloud follows its line only within its own scroller, never the page's (finding 57)")
+    fl = unit[unit.find("export function followLine"):][:900]
+    check("overflowY" in fl and "dataset.followed" in fl and "if (!visible" in fl, "…not while hidden (Listen only), nor once the learner scrolled it away")
+    check('park: () => { if (step === "speak") return false;' in unit and "ctx.onPark = () => { playing = false; stopSpeaking(); };" in read
+          and "park() { playing = false; stopSpeaking(); return true; }" in inp, "a unit's steps (the text and its answers included) and a Listen & read text sleep behind another card (findings 61, C5)")
+    for f in ("path.js", "mix.js", "exam.js", "tests.js"):
+        check("park" in (lj / f).read_text(encoding="utf-8"), f"{f}: a test, a review or an exam part under way sleeps behind another card (C5)")
+    sp = (lj / "speak.js").read_text(encoding="utf-8")
+    check("followEnd(scroll" in sp and "log.scrollTop = log.scrollHeight" not in (lj / "cards" / "speak.js").read_text(encoding="utf-8"),
+          "a conversation's transcript follows its newest turn only while the learner is at its end")
+    check("TANDEM_ACTION" in asst and '"Saving a note…"' in asst and '"Setting a reminder…"' in asst and '"Looking through earlier cards…"' in asst
+          and "quietLine" not in asst and "tm-line" not in asst + css and "if (TANDEM_ACTION[tt]) return last.done ? \"Thinking…\" : TANDEM_ACTION[tt];" in asst,
+          "the teacher's actions show in the thinking line, in plain words, and leave nothing (R26)")
+    check("open_page: \"Opening a page…\"" in asst and "pageResult" in asst, "open_page makes a card, and has its pill (R25)")
+    check("String(key).split(/[:?]/)[0]" in tm, "a speaking session's card has its kind (finding 68)")
+    check('e.target.closest("#nav-kbd-k")' in tm, "the ⌘K badge opens the lookup without leaving Tandem (finding 67)")
+    check('if (isOpenRoute(hash)) ses.set(own("screen"), String(Date.now() / 1000));' in tm, "a window that enters on a panel address doesn't bring back what the teacher opened before (finding 70)")
+    check("rec.exam = exam;" in tm and "[...asleep.values()].some((rec) => rec.exam)" in tm and "exam_mode:" in tm[tm.find("export function tandemContext"):][:900],
+          "a test under way asleep behind another card (or the panel closed) still keeps the teacher from helping with it (exam_mode)")
+    check(".gr-tabs:has(> [data-tab^=\"#\"])" in css and ".sh-tools" in css and ".gr-nav" in css and 'class="btn next-step' in unit,
+          "the panel shows the section or exercise alone: no hub switches, levels, topic list, previous and next rule, or the Check's onward buttons (finding 60)")
+
+
+# The panel's rules and the chat's Tandem pieces, run in node: teacher-mode.js whole, with a small fake page around it,
+# and assistant.js's functions as written, their surroundings stubbed (fix group "cards", B-C, D-E: what a source grep
+# can't catch).
+TM_HARNESS = r'''// teacher-mode.js run in node with a small fake page around it: the panel's rules, exercised (check_agentic.py page_logic).
+const fs = require("fs"), root = process.argv[2];
+let src = fs.readFileSync(root + "/static/js/teacher-mode.js", "utf8");
+src = src.replace(/^import .*$/mg, "").replace(/^export /mg, "")
+  .replace('import("/language/js/common.js")', "Promise.resolve({ pageSecs: () => 0 })")
+  .replace('import("/language/js/playground.js")', 'Promise.resolve({ railHtml: () => "", wireRail() {} })');
+const mkEl = (id) => ({ id, hidden: false, inert: false, dataset: {}, style: { setProperty() {}, removeProperty() {} }, attrs: {}, children: [], innerHTML: "", textContent: "", title: "",
+  classList: { s: new Set(), add(...c) { c.forEach((x) => this.s.add(x)); }, remove(...c) { c.forEach((x) => this.s.delete(x)); },
+    toggle(c, on) { on = on === undefined ? !this.s.has(c) : !!on; if (on) this.s.add(c); else this.s.delete(c); return on; }, contains(c) { return this.s.has(c); } },
+  setAttribute(k, v) { this.attrs[k] = String(v); }, getAttribute(k) { return this.attrs[k] ?? null; }, querySelector() { const c = mkEl(""); c.parentElement = this; return c; }, querySelectorAll() { return []; },
+  appendChild(c) { this.children.push(c); c.parentElement = this; return c; }, prepend(c) { this.children.unshift(c); c.parentElement = this; },
+  remove() {}, replaceChildren() { this.children = []; }, contains() { return false; }, focus() {}, addEventListener() {}, closest() { return null; },
+  isConnected: true, getBoundingClientRect() { return { top: 0, bottom: 0 }; }, after() {} });
+const els = {};
+const $ = (sel) => (sel.startsWith("#") ? (els[sel.slice(1)] ||= mkEl(sel.slice(1))) : null);
+globalThis.document = { createElement: () => mkEl(""), getElementById: (id) => $("#" + id), addEventListener() {}, removeEventListener() {}, activeElement: null,
+  querySelector: () => null, querySelectorAll: () => [], documentElement: { dataset: { profile: "t" } } };
+globalThis.window = { addEventListener() {}, dispatchEvent() {}, navigation: null };
+globalThis.CustomEvent = class { constructor(t, o) { this.type = t; this.detail = o?.detail; } };
+globalThis.Event = class { constructor(t) { this.type = t; } };
+const ss = new Map();
+globalThis.sessionStorage = { getItem: (k) => ss.get(k) ?? null, setItem: (k, v) => ss.set(k, String(v)), removeItem: (k) => ss.delete(k) };
+let NARROW = false;
+globalThis.matchMedia = () => ({ matches: NARROW });
+globalThis.location = { hash: "#/de/tandem", href: "http://x/#/de/tandem" };
+const gone = [], calls = [], toasts = [];
+const go = (h) => { gone.push(h); location.hash = h; };
+let FRONT = null;
+const frontPage = () => FRONT;
+const api = async (path, body) => { calls.push([path, body]); return path.includes("ag/page") ? { page: { n: 9, scope: "x", by: "learner" }, day: "1999-01-01" } : {}; };
+const apiHeaders = {}, store = { get: (k, d) => d, set() {} }, pageContext = { get: () => null }, isMac = true, esc = (s) => String(s);
+const ICONS = new Proxy({}, { get: () => "" });
+const toast = (t) => toasts.push(t);
+const setHolder = () => {}, sleepPage = () => null, dropPage = () => {}, leavingNote = () => "", routing = () => false, onPark = () => {};
+const tell = () => true, updateContextChip = () => {}, failedCards = () => {};
+eval(src + `
+globalThis.T = { openInPanel, holder, openItem, boxKey, days, asleep, planShowing,
+  set: (o) => { if ("stage" in o) stage = o.stage; if ("shown" in o) shown = o.shown; if ("offered" in o) offered = o.offered; if ("fresh" in o) fresh = o.fresh; },
+  get: () => ({ stage, shown, offered, fresh, intent }) };`);
+const D = "2026-12-06";
+$("#app").classList.add("teacher-mode", "show-assistant");
+const day = { today: D, day: D, live: null, cards: [{ n: 5, state: "open", spec: { title: "x" } }, { n: 20, state: "done", spec: { title: "y" } }],
+  pages: [{ n: 3, href: "#/de/grammar/sheets/a1", scope: "sheet:a1", title: "A1 cheat sheet" }, { n: 7, href: "#/de/unit/a1-01/speak", scope: "unit:a1-01/speak", title: "Hallo! · Speak" }] };
+T.days.set("today", day); T.days.set(D, day);
+const out = {};
+const reset = (hash, front) => { location.hash = hash; gone.length = 0; calls.length = 0; FRONT = front; T.set({ offered: null, fresh: null }); };
+
+// 1. The teacher's open while a result is read on stage (the canvas's feedback): the stage stays, the card is offered.
+reset(`#/de/tandem/cards/${D}/20`, { reading: () => true, offer: () => false });
+T.set({ stage: { day: D, n: 20 }, shown: { key: "canvas", kind: "canvas", card: { day: D, n: 20 } } });
+out.page_held = [T.openInPanel("#/de/grammar/sheets/a1", { by: "teacher", card: { day: D, n: 3, page: true, scope: "sheet:a1" }, label: "A1" }), gone.slice(), T.get().offered?.card?.n, T.get().fresh];
+reset(`#/de/tandem/cards/${D}/20`, { reading: () => true, offer: () => false });
+out.card_held = [T.openInPanel(`#/de/tandem/cards/${D}/5`, { by: "teacher", card: { day: D, n: 5 } }), gone.slice(), T.get().offered?.card?.n];
+// …a Check's result on a page card: the same
+reset("#/de/unit/a1-01/check", { reading: () => true });
+T.set({ stage: { day: D, n: 8, page: true, scope: "unit:a1-01/check", href: "#/de/unit/a1-01/check" }, shown: { key: `p:${D}|unit:a1-01/check`, kind: "page", card: { day: D, n: 8, page: true, scope: "unit:a1-01/check" } } });
+out.check_held = [T.openInPanel("#/de/grammar/sheets/a1", { by: "teacher", card: { day: D, n: 3, page: true, scope: "sheet:a1" } }), gone.slice()];
+// …nothing being read: it opens; the learner's own click always opens
+reset("#/de/unit/a1-01/check", { reading: () => false });
+out.not_reading = [T.openInPanel("#/de/grammar/sheets/a1", { by: "teacher", card: { day: D, n: 3, page: true, scope: "sheet:a1" } }), gone.slice()];
+reset("#/de/unit/a1-01/check", { reading: () => true });
+out.learner = [T.openInPanel("#/de/grammar/sheets/a1", { by: "learner", card: { day: D, n: 3, page: true, scope: "sheet:a1" } }), gone.slice()];
+
+// 2. A page card of another day comes on stage as today's card for its page (the server makes or points it).
+reset(`#/de/tandem/cards/${D}/20`, null);
+T.set({ stage: null, shown: null });
+const old = { day: "2026-12-04", n: 2, page: true, scope: "unit:a1-01/grammar", href: "#/de/unit/a1-01/grammar", title: "Hallo! · Grammar", by: "learner" };
+T.openInPanel(old.href, { card: old });
+location.hash = old.href;
+T.holder.place(old.href);
+out.past = [T.get().stage.day, T.get().stage.n, calls.filter(([p]) => p === "/api/de/ag/page").map(([, b]) => b.href)];
+
+// 3. A speaking session started from a card runs in that card's box; the card keeps its own address; no card of its own.
+reset("#/de/unit/a1-01/speak", null);
+const sp = { day: D, n: 7, page: true, scope: "unit:a1-01/speak", href: "#/de/unit/a1-01/speak", title: "Hallo! · Speak" };
+T.openInPanel(sp.href, { card: sp });
+const box1 = T.holder.place(sp.href).box;
+calls.length = 0;
+location.hash = "#/de/speak?mode=mission&unit=a1-01";
+const box2 = T.holder.place(location.hash).box;
+out.starts = [box1 === box2, T.get().stage.href, T.get().stage.n, calls.filter(([p]) => p === "/api/de/ag/page").length];
+
+// 4. A unit's bare address is no card: a plain view for the moment unit.js takes to name its step.
+location.hash = "#/de/unit/a1-01";
+calls.length = 0;
+T.holder.place(location.hash);
+out.bare = [T.get().shown.kind, calls.filter(([p]) => p === "/api/de/ag/page").length];
+
+// 5. A card picked on the rail opens where its page itself last was (asleep at the rule's Exercises half).
+const g = { n: 4, href: "#/de/grammar/a1-01/sein", scope: "grammar:a1-01/sein", title: "sein" };
+T.asleep.set(T.boxKey({ day: D, page: true, scope: g.scope }), { href: "#/de/grammar/a1-01/sein/practice", page: {} });
+reset("#/de/unit/a1-01/check", null);
+T.openItem(g, D);
+out.own = gone.slice();
+
+// 7. The panel's head says "Done with your teacher" for a section the teacher marked done (finding 53).
+day.pages.push({ n: 11, href: "#/de/unit/a1-01/read", scope: "unit:a1-01/read", title: "Hallo! · Read & listen", status: { section: { unit: "a1-01", key: "read", state: "done" } } });
+reset("#/de/unit/a1-01/read", null);
+T.openInPanel("#/de/unit/a1-01/read", { card: { day: D, n: 11, page: true, scope: "unit:a1-01/read", href: "#/de/unit/a1-01/read" } });
+T.holder.place("#/de/unit/a1-01/read");
+out.done_head = $("#tm-pane-title").innerHTML.includes("Done with your teacher");
+
+// 6. The Plan pressed in a narrow window: pressed only while the plan is the column showing.
+NARROW = true;
+location.hash = "#/de/tandem/plan";
+T.set({ shown: { key: "plan", kind: "view" } });
+$("#app").classList.remove("tm-pane");
+const a = T.planShowing();
+$("#app").classList.add("tm-pane");
+out.plan = [a, T.planShowing()];
+console.log(JSON.stringify(out));
+setTimeout(() => process.exit(0), 50);
+'''
+ASST_HARNESS = r'''// assistant.js's Tandem pieces run in node (check_agentic.py page_logic): each function as written, its surroundings stubbed.
+const fs = require("fs"), root = process.argv[2];
+const src = fs.readFileSync(root + "/static/js/assistant.js", "utf8");
+const fn = (head) => { const i = src.indexOf(head); if (i < 0) throw new Error("missing " + head); return src.slice(i, src.indexOf("\n}\n", i) + 2).replace(/^export /, ""); };
+const line = (head) => { const i = src.indexOf(head); if (i < 0) throw new Error("missing " + head); return src.slice(i, src.indexOf(";\n", i) + 2); };
+const out = {};
+(async () => {
+  // A stray block: the learner's line is a neutral one; the instruction is the teacher's alone (finding 22).
+  {
+    const told = [];
+    const isAg = () => true, shown = "ag:t", tell = (t) => told.push(t), setTimeout = (f) => f();
+    let fixTries = 0;
+    eval(line("const AG_STRAY_RX") + line("const AG_STRAY_OPEN_RX") + fn("function strayFence(") + `
+      strayFence({ parts: [{ kind: "text", text: "Hier:\\n\`\`\`card\\n{\\"type\\": \\"exercises\\"}\\n\`\`\`" }] }, "ag:t");`);
+    out.stray = told.map((t) => t.split("\n").filter((l) => l.startsWith("- ")).map((l) => l.slice(2)));
+    out.stray_says = told.map((t) => /give_card/.test(t) && /Don't mention it/.test(t));
+  }
+  // A clipped note on a pill's title goes (finding 19).
+  {
+    eval(line("const bareTitle") + `out.bare = bareTitle("Ein Tag in der Stadt (no window of the app is open right now: it shows");`);
+  }
+  // A failed card's pill goes, in this window's entries and in what Earlier messages drew (finding C6).
+  {
+    const persist = () => {}, scheduleFrame = () => {}, renderEarlier = () => {}, agThread = () => "ag:t", shown = "ag:t", dirtyEntries = new Set(), isoDate = () => "2026-12-06";
+    const pill = (n) => ({ kind: "tool", id: "t" + n, name: "mcp__tandem__give_card", done: true, isError: false, text: `Card ${n} (ag-20261206#${n}) on the canvas: X` });
+    const T = { entries: [{ role: "assistant", parts: [pill(40), pill(1)] }] }, drawn = { role: "assistant", parts: [pill(40)] };
+    const thread = () => T, earlier = new Map([["ag:t", { drawn: new Map([[3, drawn]]) }]]);
+    eval(line("const TANDEM_TOOL") + line("const tandemTool") + line("const leavesMark") + fn("function toolHref(") + fn("export function failedCards(") + `
+      failedCards("2026-12-06", [40]);`);
+    out.failed = [T.entries[0].parts.map((p) => p.isError), drawn.parts[0].isError];
+  }
+  // A window that came back while a reply was coming trims the compaction it missed once the reply ends (finding 26).
+  {
+    let busy = true;
+    const chat = { get busy() { return busy; } }, E = {}, earlierOf = () => E, pruneMarks = () => {}, persist = () => {}, renderChat = () => {}, renderEarlier = () => {};
+    let pinnedEntry = null;
+    const shown = "x", api = async () => ({ start: 4, start_users: 1, total: 7 }), recoverReplies = async () => true;
+    const localTurns = (t) => t.entries.length;
+    const mk = () => ["u1", "a1", "u2", "a2", "u3", "a3"].map((x) => (x[0] === "u" ? { role: "user", text: x } : { role: "assistant", parts: [{ kind: "text", text: x }] }));
+    const T = { entries: mk() }, thread = () => T;
+    eval(fn("function missedCompaction(") + fn("async function recheckEarlier(") + `
+      out.trim_busy = missedCompaction("x", T, { start: 4, start_users: 1 });
+      E.recheck = true;`);
+    out.trim_entries_busy = T.entries.length;
+    busy = false;
+    await recheckEarlier("x");
+    out.trim_after = [T.entries.map((e) => (e.compact ? "|" : e.text || e.parts[0].text)).join(" "), E.recheck];
+  }
+  // The day's first message waits for the plan: held (the app's too), a hand-in's event doesn't end it, the plan's does;
+  // a failed run ends it; Stop puts the text back; once ready, the next message isn't held (findings 5, 13, 38).
+  {
+    const listeners = new Set(), calls = [];
+    let planState = { plan_wait: true };
+    const api = async (url) => { calls.push(url); return planState; };
+    const document = { addEventListener: (t, f) => listeners.add(f), removeEventListener: (t, f) => listeners.delete(f), documentElement: { dataset: { profile: "t" } } };
+    const fire = (type, data) => [...listeners].forEach((f) => f({ detail: { type, data } }));
+    const prompt = { value: "", dispatchEvent() {} }, $ = () => prompt;
+    const T = { entries: [] }, thread = () => T, shown = "ag:t", isoDate = () => "D", isTeacherMode = () => true;
+    let planReadyDay = null, pinnedEntry = null, scrollOnNextSync = false, busyThread = null, planHold = null;
+    const setBusy = () => {}, scheduleFrame = () => {}, renderChat = () => {}, PLAN_WAIT_MAX = 60000;
+    const setInterval = () => 0, clearInterval = () => {};
+    const Event = class {};
+    eval(fn("async function waitForPlan(") + `
+      globalThis.W = { waitForPlan, ready: () => planReadyDay, reset: () => { planReadyDay = null; }, hold: () => planHold };`);
+    const tick = () => new Promise((r) => setTimeout(r, 5));
+    let done = null;
+    const p1 = W.waitForPlan("[App] handed in", "app").then((v) => { done = v; });
+    await tick();
+    const held = T.entries.some((e) => e.held && e.origin === "app");
+    fire("de.agentic", { profile: "t", do: "handed", scope: "review" });
+    await tick();
+    const afterHandin = done;
+    fire("de.agentic", { profile: "t", planned: "D", tasks: [] });
+    await p1;
+    out.wait = [held, afterHandin, done, W.ready(), T.entries.length];
+    W.reset();
+    done = null;
+    const p2 = W.waitForPlan("hallo");
+    await tick();
+    fire("de.agentic", { profile: "t", planned: null, failed: true });
+    out.wait_failed = await p2;
+    W.reset();
+    const p3 = W.waitForPlan("mein Text");
+    await tick();
+    W.hold().cancel();
+    out.wait_cancel = [await p3, prompt.value];
+    planState = { plan_wait: false };
+    W.reset();
+    const n = calls.length;
+    out.wait_none = [await W.waitForPlan("x"), calls.length - n, await W.waitForPlan("y"), calls.length - n];
+  }
+  // The assistant's events for Tandem's thread: a compaction trims the chat (compactedAg), a reset makes the next message
+  // wait for the plan again and lets go of what the window kept, a reply's end runs what waited for it (findings 5, 6, 13, 26).
+  {
+    const spy = [];
+    const T = { entries: [], current: null }, thread = () => T, shown = "ag:t", isAg = (k) => String(k).startsWith("ag:"), agThread = () => "ag:t";
+    let askedIn = null, busyThread = null, pinnedEntry = null, scrollOnNextSync = false, lastSaved = 0, planReadyDay = "D";
+    const readingBack = () => false, dirtyEntries = new Set(), setBusy = () => {}, persist = () => {}, scheduleFrame = () => {}, streaming = new Set();
+    const compactedAg = (k) => spy.push("compacted " + k), clearPending = () => {}, sendQueued = () => {}, renderEarlier = () => {}, pruneMarks = () => {};
+    const forgetTandemWindow = () => spy.push("forgot"), renderModeChip = () => {}, paintModelName = () => spy.push("model"), hasPending = () => false, ownThread = () => true;
+    const recheckEarlier = (k) => spy.push("recheck " + k), setTimeout = (f) => f(), isoDate = () => "D", toast = () => {};
+    const chat = { sentHere: false }, earlier = new Map([["ag:t", { recheck: true }]]);
+    eval(fn("export function onAssistantEvent(") + `
+      onAssistantEvent("assistant.init", { thread: "ag:t", session: "s", model: "claude-fable-5-2" });
+      onAssistantEvent("assistant.compacted", { thread: "ag:t", before: 9, after: 2 });
+      onAssistantEvent("assistant.done", { thread: "ag:t" });
+      onAssistantEvent("assistant.reset", { thread: "ag:t" });
+      out.events = [spy, planReadyDay, earlier.has("ag:t")];`);
+  }
+  console.log(JSON.stringify(out));
+})().catch((e) => { console.log(JSON.stringify({ error: String(e && e.stack || e) })); });
+'''
+
+
+def page_logic(A):
+    """The panel's rules run in node (teacher-mode.js): what the teacher opens while a result is read on stage waits,
+    offered in the head (R43, finding 58, problem 1); a page card of another day comes on stage as today's card for its
+    page (walk-through 13); a speaking session runs in the card it was started from, which keeps its own address (no card
+    of its own); a unit's bare address is no card; a card picked on the rail opens where its page last was (a rule's
+    Exercises half); the head says a section done with the teacher; the Plan in a narrow window. And assistant.js's: a
+    stray block's line for the learner; a clipped note on a pill; a failed card's pill gone from saved and Earlier
+    messages; a compaction missed while a reply came, trimmed when it ends; the first message's hold (waitForPlan); the
+    events of Tandem's thread (compaction, reset, a reply's end, the model's name)."""
+    import subprocess
+    root = HERE.parent.parent
+    run = lambda js: json.loads(subprocess.run(["node", "-e", js, "x", str(root)], capture_output=True, text=True, timeout=60).stdout or "null")
+    try:
+        t = run(TM_HARNESS) or {}
+    except Exception as e:
+        t = {"error": repr(e)}
+    check(t.get("page_held") == [True, [], 3, "2026-12-06/3"] and t.get("card_held") == [True, [], 5] and t.get("check_held") == [True, []],
+          f"the teacher's open_page or open_card while the card on stage shows a result just handed in (a card's feedback, a Check's result): the stage stays, the card marked on the rail and offered (R43, 58) ({t.get('page_held')}, {t.get('card_held')}, {t.get('check_held')})")
+    check(t.get("not_reading") == [True, ["#/de/grammar/sheets/a1"]] and t.get("learner") == [True, ["#/de/grammar/sheets/a1"]],
+          "…nothing being read, it comes on stage; the learner's own click always does")
+    check(t.get("past") == ["2026-12-06", None, ["#/de/unit/a1-01/grammar"]],
+          f"a page card of another day (the calendar, an old receipt) comes on stage as today's card for its page, made or pointed by the server (walk-through 13) ({t.get('past')})")
+    check(t.get("starts") == [True, "#/de/unit/a1-01/speak", 7, 0],
+          f"a speaking session started from a card runs in that card's box, the card keeping its own address, and makes no card of its own ({t.get('starts')})")
+    check(t.get("bare") == ["view", 0], "a unit's bare address makes no card (unit.js puts its step's address in its place)")
+    check(t.get("own") == ["#/de/grammar/a1-01/sein/practice"], f"a card picked on the rail opens where its page last was, a rule's Exercises half ({t.get('own')})")
+    check(t.get("done_head") is True, "the panel's head says a section is done with the teacher (53)")
+    check(t.get("plan") == [False, True], "a narrow window: Plan is pressed only while the plan is the column showing, so one press shows it (problem 9)")
+    if t.get("error"):
+        check(False, f"(the teacher-mode harness ran: {t['error'][:300]})")
+    try:
+        a = run(ASST_HARNESS) or {}
+    except Exception as e:
+        a = {"error": repr(e)}
+    check(a.get("stray") == [["Your teacher is putting that on a card"]] and a.get("stray_says") == [True],
+          f"a stray block: the learner's chat shows a neutral line, the instruction to give_card is the teacher's alone (22) ({a.get('stray')})")
+    check(a.get("bare") == "Ein Tag in der Stadt", "a pill's title loses a note an older log clipped mid-way (19)")
+    check(a.get("failed") == [[True, False], True], "a picture card that never showed: its pill goes from the window's saved replies and from Earlier messages (C6)")
+    check(a.get("trim_busy") is False and a.get("trim_entries_busy") == 6 and a.get("trim_after") == ["| u3 a3", False],
+          f"a window back while a reply came: the compaction it missed is trimmed once the reply ends (R9) ({a.get('trim_after')})")
+    check(a.get("wait") == [True, None, True, "D", 0] and a.get("wait_failed") is True and a.get("wait_cancel") == [False, "mein Text"]
+          and a.get("wait_none") == [True, 1, True, 1],
+          f"the day's first message waits for the plan (the app's too); a hand-in's event doesn't end it, the plan's or a failed run's does; Stop puts the text back; once ready none is held (5, 13, 38) ({a.get('wait')}, {a.get('wait_none')})")
+    check(a.get("events") == [["model", "compacted ag:t", "recheck ag:t", "forgot"], None, False],
+          f"Tandem's thread events: the model's name painted, a compaction trims the chat, a reply's end runs what waited, a reset makes the next message wait again and lets go (6, 13, 66) ({a.get('events')})")
+    if a.get("error"):
+        check(False, f"(the assistant harness ran: {a['error'][:300]})")
+    # Coming up lists the first few, the rest counted (54), run.
+    tj = (root / "language" / "static" / "js" / "teacher.js").read_text(encoding="utf-8")
+    fn = tj[tj.find("const COMING_SHOWN"):]
+    fn = fn[:fn.find("\n}\n") + 2]
+    js = ("const esc = (s) => String(s); const day = (d) => d;\n" + fn +
+          "\nconst h = coming({timeline: Array.from({length: 8}, (_, i) => ({text: 'r' + i, late_days: 0})), waiting: 2});"
+          "\nconsole.log(JSON.stringify([(h.match(/<li>/g) || []).length, h.includes('3 more due')]));")
+    try:
+        got = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30).stdout)
+    except Exception as e:
+        got = repr(e)
+    check(got == [5, True], f"Coming up lists the first due reminders, the rest counted (54) ({got})")
+    # The page's own focus and lookups (problems 2, 5): run.
+    core = (root / "static" / "js" / "core.js").read_text(encoding="utf-8")
+    d = core[core.find("export const $ = "):]
+    d = d[:d.find(";\n") + 2].replace("export ", "")
+    mf = core[core.find("export const mayFocus"):]
+    mf = mf[:mf.find(";\n") + 2].replace("export ", "")
+    js = ("const sleeping = {getAttribute: () => null}; const root = {querySelector: (s) => s === '[data-sleep-id=\"play\"]' ? sleeping : null};"
+          "const app = {dataset: {}}; let typing = false; const document = {querySelector: () => null, getElementById: () => app, get activeElement() { return {closest: () => typing} }};\n"
+          + d + mf + "\nconst out = [$('#play', root) === sleeping, $('#play', document) === null, mayFocus()];"
+          " typing = true; out.push(mayFocus()); typing = false; app.dataset.tmBy = 'teacher'; out.push(mayFocus()); console.log(JSON.stringify(out));")
+    try:
+        got = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30).stdout)
+    except Exception as e:
+        got = repr(e)
+    check(got == [True, True, True, False, False],
+          f"a page asleep finds its own elements by id in its own box; a page drawn while the learner types to the teacher, or brought by the teacher, leaves the keyboard alone (R13) ({got})")
+    lj = root / "language" / "static" / "js"
+    src = {f: (lj / f).read_text(encoding="utf-8") for f in ("grammar-practice.js", "write.js", "review.js", "unit.js", "input.js", "path.js", "wordbank.js",
+                                                              "vocab.js", "explainers.js", "speak.js", "mix.js", "playground.js")}
+    check("if (mayFocus()) m.api.focus();" in src["grammar-practice.js"] and "if (mayFocus()) { host.scrollIntoView" in src["write.js"] and "if (mayFocus()) toAnswer();" in src["review.js"],
+          "…a rule's practice, a mixed review, a unit's writing task and Review ask before they take the focus (problem 2)")
+    check("reset = $(\"#gp-reset\", host);" in src["grammar-practice.js"] and "play = $(\"#play\", body)" in src["unit.js"] and "play = $(\"#play\", view)" in src["input.js"]
+          and "$(\"#lt-count\", view)" in src["path.js"] and "countEl.textContent" in src["unit.js"],
+          "…and what a page paints after an await is taken at render or looked up in its own view (problem 5)")
+    check("park() { stopSpeaking(); return true; }" in src["wordbank.js"] and "park() { stopSpeaking(); return true; }" in src["vocab.js"]
+          and "park() { stopSpeaking(); return true; }" in src["explainers.js"] and "reroute(hash) {" in src["explainers.js"] and "!inFront(view.firstElementChild)" in src["explainers.js"],
+          "a word bank pack, Vocabulary and a grammar card sleep behind another card, a grammar card's keys not while asleep (problem 6, C5)")
+    tmj = (root / "static" / "js" / "teacher-mode.js").read_text(encoding="utf-8")
+    check('const SEVERAL = new Set(["unit", "grammar", "sheet", "explainer", "words", "input", "mix", "level", "tests"]);' in tmj
+          and "const cleanups = new WeakMap();" in src["unit.js"] and "cleanup?.()" not in src["unit.js"].replace("cleanups.get(view)?.()", ""),
+          "two sections of a unit (and two rules…) may sleep side by side: unit.js keeps each view's cleanup")
+    check("reading: () => !dead && viewing != null && hasFeedback(viewing)" in src["playground.js"] and "reading: () => fresh" in src["speak.js"]
+          and "reading: () => !!ctx.result || (step === \"write\" && writingReading())" in src["unit.js"] and "reading: () => ended" in src["mix.js"]
+          and "reading: () => ended" in src["path.js"], "the pages that show a result just handed in say so (reading): the canvas, a Check, a text's feedback, a debrief, a review's and a test's result")
+    check("was.handle.destroy()" in src["playground.js"][src["playground.js"].find("const paintCard"):][:900],
+          "a card set aside while drawn stops what it ran: its clock, a recording, a conversation (problem 16)")
+    check('location.replace(`#/de/unit/${id}/${step}`);' in src["unit.js"] and 'document.getElementById("app")?.classList.contains("teacher-mode")' in src["unit.js"],
+          "Tandem: a unit's bare address goes on to the step it shows, so the card is that section's (the manual course shows it where it is)")
+    check("const handScope = (scope) => HANDIN_KINDS.has(kindOf(scope)) && /^[a-z]+(?::[\\w./-]+)?$/.test(String(scope));" in tmj,
+          "a list's bare key (the grammar cards', explainer:) asks for no Hand in (problem 11: no 400s)")
+
+
+def cards_canvas(tmp, A, day):
+    """The teacher's cards and their canvas (the review's group B): a card an earlier day left open never blocks the next
+    one (it is set aside, and is on today's rail meanwhile); give_card's aside; a finished card whose report never came,
+    or that its clock checked, is told with the next message, and one the canvas reported isn't; Do it again sends
+    nothing and the teacher reads it in open_card; Earlier messages and a recovered reply keep the cards' pills; a picture
+    card that never showed is told once; the course's grammar ids and a task's target; the pages open_page can open; and
+    the page's side, read from the source: a guided dialogue's hand-in, what a card keeps and tells (R12), the timed card
+    (R14), the live card on the rail, and the rest."""
+    import playground as P
+    hub = Hub()
+    de = api(tmp / "cc1", hub=hub)
+    de.post("settings", {"auto_cards": False})
+    ag, pg = de.agentic, de.playground
+    de.post("ag/enter", {})
+    call = lambda name, **inp: ag.tool(name, inp)
+    sid0 = "ag-" + day.d.strftime("%Y%m%d")
+
+    # Finding 16: a card left open, the next day, and six days later.
+    r = call("give_card", card=dict(EX))
+    check(not r["isError"] and pg.session(sid0)["cards"][0]["state"] == "open", "(a card given, left open)")
+    day.go(1)
+    sid1 = "ag-" + day.d.strftime("%Y%m%d")
+    de.post("ag/page", {"href": "#/de/review"})  # (a page card first: today's container, with no card of the teacher's yet)
+    de.get("ag/state", {})
+    cd = de.get("ag/cards", {})[1]
+    dd = de.get("ag/day", {})[1]
+    check(cd["live"] == dd["live"] == (day.d - dt.timedelta(days=1)).isoformat(), "the next day: ag/cards and ag/day name the day of the card left open (live)")
+    oc = ag.sections()["open_card"]
+    check("was left open" in oc and f"{sid0}#1" in oc and "sets it aside" in oc, f"…open_card: it is still theirs to finish, and the next card sets it aside ({oc[:90]})")
+    check("THE TEACHER'S CARD STILL OPEN" in ag._planner_prompt(day.d.isoformat(), {"due": [], "reviews_due": 0}) ,
+          "…the daily planner is told of it too (the doubt on R31)")
+    r = call("give_card", card={**LESSON, "title": "Dativ"})
+    old = pg.session(sid0)["cards"][0]
+    check(not r["isError"] and r["text"].startswith(f"Card 2 ({sid1}#2) on the canvas: Dativ. Set aside: card 1 of") and "left unfinished" in r["text"],
+          f"give_card the next day: on today's canvas, and the card left open is set aside, said so ({r['text'][:110]})")
+    check(old["state"] == "left" and old.get("left_at") and pg.session(sid1)["cards"][0]["state"] == "open",
+          "…the old card is set aside unfinished (left), the new one open on today's container")
+    check(de.get("ag/cards", {})[1]["live"] is None and "Dativ" in ag.sections()["open_card"] and "left open" not in ag.sections()["open_card"],
+          "…nothing is live any more; open_card names today's card")
+    idx = ag.index_path.read_text()
+    check(f"{sid0}#1" in idx and "set aside unfinished" in idx, "…and the index says so")
+    check([d["open"] for d in de.get("ag/cards", {})[1]["days"]] == [1, 0], "…a card set aside isn't counted open")
+    pg.submit(sid1, 2, {"summary": "read"})
+    # replace_card, repeat_card and the learner's Do it again, with a card of an earlier day open: today's canvas
+    for how in ("replace", "repeat", "again"):
+        dsid = "ag-" + day.d.strftime("%Y%m%d")
+        n0 = len(pg.session(dsid)["cards"]) if pg._path(dsid).exists() else 0
+        call("give_card", card={**LESSON, "title": f"open {how}"})
+        day.go(6 if how == "again" else 1)
+        tsid = "ag-" + day.d.strftime("%Y%m%d")
+        r = (call("replace_card", card={**LESSON, "title": "new"}) if how == "replace" else call("repeat_card", ref=f"{sid1}#2") if how == "repeat"
+             else {"text": "Set aside" if de.post("ag/again", {"ref": f"{sid1}#2"})[0] == 200 else "", "isError": False})
+        prev = pg.session(dsid)["cards"][n0]
+        check(not r["isError"] and "Set aside" in r["text"] and prev["state"] == "left" and pg.session(tsid)["cards"][-1]["state"] == "open",
+              f"{how} with an earlier day's card open: the old one set aside, the new one on today's canvas ({r['text'][:80]})")
+        pg.submit(tsid, pg.session(tsid)["cards"][-1]["n"], {"summary": "ok"})
+    # give_card's aside: today's open card set aside, at the teacher's word (the learner wanted to stop it).
+    tsid = "ag-" + day.d.strftime("%Y%m%d")
+    call("give_card", card={**LESSON, "title": "stop me"})
+    r = call("give_card", card={**LESSON, "title": "plain"})
+    check(r["isError"] and "still open" in r["text"], "give_card with today's card open: refused, as before")
+    r = call("give_card", card={**LESSON, "title": "instead"}, aside=True)
+    cs = pg.session(tsid)["cards"]
+    check(not r["isError"] and cs[-2]["state"] == "left" and cs[-1]["spec"]["title"] == "instead" and "Set aside: card" in r["text"],
+          "give_card aside: today's open card is set aside unfinished, the new one given")
+    gc = next(t for t in A.TOOLS if t["name"] == "give_card")
+    check("aside" in gc["inputSchema"]["properties"] and "card" in gc["inputSchema"]["properties"] and "aside: true" in A.AG_PROMPT,
+          "…in its schema and the prompt")
+    pg.submit(tsid, cs[-1]["n"], {"summary": "ok"})
+
+    # Findings 15, 30, 37: a finished card no report told comes with the next message; one the canvas reported doesn't.
+    ag.seen_turn()
+    time.sleep(0.01)
+    call("give_card", card=dict(EX))
+    n = pg.session(tsid)["cards"][-1]["n"]
+    pg.submit(tsid, n, {"score": 0.33, "summary": "1/3 right."})
+    mine = (ag.sections().get("since_last_time") or {}).get("your_cards") or []
+    check(len(mine) == 1 and f"Card {n} (exercises · den, einen)" in mine[0] and "never reached you" in mine[0] and "33%" in mine[0],
+          f"a card finished whose report never reached the teacher: since_last_time's your_cards ({mine})")
+    coach = ag.coach()
+    block, *_ = coach.context_block({"page": "x", "card_reported": [f"{tsid}#{n}"]}, "P", "", {}, "", session="s")
+    was = pg.session(tsid)["cards"][-1].get("reported")
+    coach.on_turn(ag.thread(), "user", "[App] Card done.", "canvas")
+    check("never reached you" not in block and "card_reported" not in block and not was and pg.session(tsid)["cards"][-1].get("reported"),
+          "…the canvas's message names the card (card_reported): not a section, not told again, and noted once the message went (finding 35)")
+    ag.seen_turn()
+    time.sleep(0.01)
+    call("give_card", card=dict(EX))
+    n = pg.session(tsid)["cards"][-1]["n"]
+    pg.submit(tsid, n, {"score": 0.5, "summary": "timed", "time_up": True})
+    mine = " ".join((ag.sections().get("since_last_time") or {}).get("your_cards") or [])
+    check(pg.session(tsid)["cards"][-1]["result"].get("time_up") is True and "time ran out" in mine and "haven't handed it in" in mine,
+          "a card its clock checked (time_up kept with its result): told as not handed in, seen in passing (R14)")
+    check("[App] Card 2" in A.AG_PROMPT and "your_cards" in A.AG_PROMPT and "a repeat of" in A.AG_PROMPT and "couldn't be shown" in A.AG_PROMPT,
+          "AG_PROMPT describes a card's report, your_cards, and the card that couldn't be shown (finding 18)")
+    pg.submit(tsid, n, {"summary": "x"})
+
+    # Findings 18, 32: Do it again sends nothing; open_card says the learner set it again.
+    status, out = de.post("ag/again", {"ref": f"{sid1}#2"})
+    oc = ag.sections()["open_card"]
+    check(status == 200 and f"set again by the learner (their Do it again) from {sid1}#2" in oc, f"Do it again: open_card names it, set again by the learner ({oc[:100]})")
+    pg.submit(out["sid"], out["card"]["n"], {"summary": "x"})
+
+    # Findings 19, 64, 3: the log's replies keep the pills of the cards they made or opened.
+    ag.append_turn("user", "Was nun?")
+    ag.append_turn("assistant", f"[give_card: Card 4 ({tsid}#4) on the canvas: Im Park]")
+    ag.append_turn("assistant", f"Here is a card.\n\n[give_card: Card 5 ({tsid}#5) on the canvas: den, einen]\n[add_task: Task added (k123456)]\n"
+                                "[give_card refused: card 5 is open]\n\nGo ahead.\n[open_page: Card 6 (" + tsid + "#6) opened beside the chat: Hallo! · Words]")
+    t1, t2 = ag.chat_page()["turns"][-2:]
+    check(t1["text"] == "" and t1["parts"] == [{"kind": "tool", "name": "give_card", "text": f"Card 4 ({tsid}#4) on the canvas: Im Park"}],
+          "Earlier messages: a reply that only gave a card keeps that card's pill (R26)")
+    check([p["kind"] + ":" + p.get("name", "") for p in t2["parts"]] == ["text:", "tool:give_card", "text:", "tool:open_page"]
+          and t2["parts"][0]["text"] == "Here is a card." and t2["text"] == "Here is a card.\n\nGo ahead.",
+          "…a reply's pills in their places among its words; a call that leaves nothing, or refused, isn't there")
+    asst = (HERE.parent.parent / "static" / "js" / "assistant.js").read_text(encoding="utf-8")
+    ren = asst[asst.find("function renderEarlier()"):][:2500]
+    check("earlierParts(t, `earlier:${t.n}`)" in ren and "e.drawn" in ren and "entry.parts = earlierParts(reply, `rec:${reply.n}`" in asst
+          and "e.drawn?.get(t.n)?.parts" in asst[asst.find("function pruneMarks"):][:700],
+          "…drawn as settled pills in Earlier messages and in a reply recovered after the window closed, and kept when marks are pruned")
+
+    # Finding C6: a picture card that never showed is told once (the first canvas to claim it, else open_card).
+    ag.seen_turn()
+    ended = stub_pictures(pg, fail=True)
+    try:
+        r = call("give_card", card=dict(PIC))
+        n = int(re.match(r"Card (\d+)", r["text"]).group(1))
+        check(wait_for(lambda: ended), "(the photo search failed)")
+    finally:
+        del pg.picture, pg._find_pictures
+    f = pg.session(tsid).get("failed") or []
+    oc = ag.sections()["open_card"]
+    check(f and f[-1]["n"] == n and not f[-1]["told"] and "never showed" in oc and "send another" in oc,
+          f"a picture card whose photo wasn't found: kept in the container, said in open_card ({oc[:80]})")
+    check(de.post("ag/failed", {"sid": tsid, "n": n})[1] == {"tell": True} and de.post("ag/failed", {"sid": tsid, "n": n})[1] == {"tell": False},
+          "…ag/failed: only the first window tells the teacher (W10)")
+    check("never showed" not in ag.sections()["open_card"], "…and once told, open_card doesn't say it again")
+    check(bool(raises(lambda: de.post("ag/failed", {"sid": "pg-1", "n": 1}), ValueError)), "…ag/failed takes a container's card only")
+
+    # Findings C13, 21: the grammar rules' ids in course; a task's target with the page that opens it.
+    course = ag.sections()["course"]
+    gids = [g["id"] for g in de.unit(de.current_unit(de.state())).get("grammar") or []]
+    check(gids and all(any(x.startswith(g + ":") for x in course.get("grammar_rules") or []) for g in gids),
+          f"course lists the current unit's grammar rules with their ids ({(course.get('grammar_rules') or [])[:2]})")
+    cur = de.current_unit(de.state())
+    ag.apply_plan([{"op": "task", "text": "Practise the articles", "target": {"unit": cur, "section": "grammar", "point": gids[0]}}])
+    tl = " ".join(ag.sections()["tasks"])
+    check(f"[target {cur} grammar {gids[0]}: #/de/grammar/{cur}/{gids[0]}]" in tl, f"tasks: a task's target, with the page that opens it ({tl[:140]})")
+
+    # Finding 25: the pages open_page can open, each id checked.
+    L = de.level_label(de.state())[:2] if de.level_label(de.state())[:2] in ("A1", "A2", "B1", "B2", "C1") else "A1"
+    bank = de.wordbank().get("A1") or []
+    sh = next((s for s in de.sheets() if s.get("blocks")), None)
+    good = [f"#/de/unit/{UID}/grammar?g={gids[0] if cur == UID else de.unit(UID)['grammar'][0]['id']}", "#/de/words/A1", f"#/de/write?unit={UID}",
+            "#/de/write?level=B1", "#/de/tests", "#/de/grammar/cards"]
+    if bank:
+        good.append(f"#/de/words/A1/{bank[0]['id']}")
+    if sh:
+        good.append(f"#/de/grammar/sheets/{sh['id']}/{sh['blocks'][0]['id']}/practice")
+    for h in good:
+        r = call("open_page", href=h)
+        check(not r["isError"] and r["text"].startswith("Card "), f"open_page {h}: a card of today ({r['text'][:70]})")
+    r = call("open_page", href="#/de/drills")
+    check(not r["isError"] and r["text"].startswith("Opened: Saved") and "not a card" in r["text"], f"open_page Saved: a view, not a card ({r['text'][:60]})")
+    for h in ("#/de/words/A1/no-such-pack", "#/de/write/nope", f"#/de/unit/{UID}/grammar?g=nope", f"#/de/unit/{UID}/read?g=x", "#/de/input/nope",
+              "#/de/grammar/sheets/a1/nope/practice", "#/de/drills/nope", "#/de/write?unit=nope"):
+        r = call("open_page", href=h)
+        check(r["isError"], f"open_page {h}: refused, with why ({r['text'][:60]})")
+    # The doubt on R21: a tool that opens something says so when no window of the app is there to show it.
+    de.hub.clients = set()
+    try:
+        r = call("open_page", href="#/de/review")
+        check("no window of the app is open right now" in r["text"], "open_page with no window open: the result says it shows when they come back")
+    finally:
+        del de.hub.clients
+    check(A.page_key("#/de/speak?mode=guided&help=guide&card=2026-12-05.2") == "cards" and A.page_key("#/de/speak?mode=guided&help=guide") == "speak?mode=guided&help=guide",
+          "page_key: a card's guided dialogue is that card's (the canvas); a dialogue of the Speak page's is its own")
+
+    # The page's side, read from the source.
+    js, lj = HERE.parent.parent / "static" / "js", HERE.parent / "static" / "js"
+    tm = (js / "teacher-mode.js").read_text(encoding="utf-8")
+    pgjs = (lj / "playground.js").read_text(encoding="utf-8")
+    cards = {f: (lj / "cards" / f).read_text(encoding="utf-8") for f in ("kit.js", "practice.js", "read.js", "listen.js", "write.js", "speak.js")}
+    spk = cards["speak.js"]
+    # Findings 14, 27: the guided dialogue of a card hands in when the learner comes back, without a reload.
+    check("&card=${tm[1]}.${tm[2]}" in spk and "CARD_TALK.test(query) ? \"cards\"" in tm and "[?&]card=(\\d{4}-\\d{2}-\\d{2})\\.(\\d+)" in tm,
+          "a card's guided dialogue names its card; the panel runs it in the canvas's place, which is drawn again on the way back (14, 27)")
+    unpark = pgjs[pgjs.find("    unpark() {"):][:500]
+    reroute = pgjs[pgjs.find("    reroute(hash) {"):][:700]
+    check("handGuided();" in unpark and "handGuided();" in reroute and "paintCard(c, x.slot)" in pgjs[pgjs.find("const handGuided"):][:500],
+          "…and the canvas that wakes or takes another card hands in a dialogue that ended meanwhile (no reload needed)")
+    # Findings 29, 17, 38: what the learner did on an open card is kept and told (R12).
+    check("keep: { get: () => store.get(workKey(card), null)?.state ?? null," in pgjs and "...(box ? {" in pgjs[pgjs.find("const ctxFor"):][:900]
+          and "card_progress: box && open ? (store.get(workKey(open), null)?.said" in pgjs,
+          "the canvas keeps each open card's work under its key (Tandem's only) and tells it as card_progress")
+    for f in ("practice.js", "read.js", "listen.js", "write.js", "speak.js"):
+        check("keepOf(ctx)" in cards[f], f"cards/{f}: its cards keep what was done, and say it for the teacher")
+    check("restore: results[i] ?" in cards["practice.js"] and "picked, onPick" in cards["read.js"] and "matchSelect(o.choices, picks[i]" in cards["read.js"]
+          and "used = ctx.done ? prior.plays || 0 : Math.min(plays" in cards["listen.js"], "…and are drawn again as they were: checked items, picks, matches, plays used")
+    check("asleep.get(\"canvas\")?.provider?.()?.context?.card_progress" in tm, "…told too while the card waits behind another card or the panel is closed")
+    check("dropWork(card)" in pgjs and 'ownKey(`ag.work.${sid}.`)' in pgjs, "…and let go once the card is finished, set aside or replaced")
+    # Finding 37: a timed card at zero is checked, and its report waits for the learner's Hand in (R14).
+    check("onEnd: () => { ctx.timeUp?.(); onEnd?.(); }" in cards["kit.js"] and cards["write.js"].count("ctx.timeUp?.()") == 3
+          and "held.set(card.n, reportOf(" in pgjs and 'id="pg-hand"' in pgjs and "if (s.type !== \"wrap\" && !late)" in pgjs,
+          "a card's clock at zero checks it; in Tandem its report waits for the learner's Hand in")
+    # Findings 18, 32: Do it again sends nothing.
+    again = pgjs[pgjs.find("const doAgain"):][:500]
+    check("tell(" not in again and "chose to do" not in pgjs, "Do it again sends the teacher nothing (R14, R17)")
+    # Finding 16: an earlier day's open card is on today's rail, and its own day isn't forced on the calendar.
+    check("liveDay: t.live" in tm and "t.live !== t.today && t.live !== want" in tm and "if (!picked && !cardDay && day && day === live" in tm
+          and "data-day=" in pgjs, "today's rail lists the card an earlier day left open first; opening it keeps today's rail")
+    check('(c.state === "left") {' in pgjs.replace("((past && card.state !== \"done\") || card.state === \"left\") {", '(c.state === "left") {')
+          and "Set aside unfinished." in pgjs, "a card set aside shows as such, with Do it again")
+    # Finding C7: after midnight, an address without a day is today's, the real one.
+    check("(m[1] || isoDate()) !== opts.day" in pgjs, "after midnight, Today isn't the canvas drawn yesterday (C7)")
+    # Finding 41: a Playground session followed to from Tandem opens in the Playground.
+    check("if (sid && isTeacherMode()) {" in pgjs and "Open it in the Playground" in pgjs, "a Playground session in Tandem's panel: it opens in the Playground (41)")
+    # Finding 22: a stray block tells the teacher once.
+    check("strayFence(cur, key)" in asst and "function strayFence" in asst and "fixTries >= 2" in asst[asst.find("function strayFence"):][:300],
+          "a stray ```card block: the teacher is told once to call its tool (22)")
+    # Finding C6, the page's side: the pill of a card that never showed goes; one window tells the teacher.
+    check("cardFailed(data)" in asst and 'de("ag/failed", { sid, n: data.n })' in pgjs, "…a failed picture card's pill goes, and the canvas claims before it tells (C6)")
+    # Finding 38: a message from the app waits for the day's plan too.
+    check("waitForPlan(text, origin, extra)" in asst, "the day's first message from the app waits for the plan as the learner's does (38)")
+    day.go(-9)
+
+
+def review_round(tmp, A, day):
+    """The review of the cards rebuild, the server's side: a mixed review only where the course has one (7); writing
+    feedback and a conversation's end from the manual course are never a report, from a job's own thread too (12); a card
+    an earlier day left open, finished after the teacher's turn of a later day, told when its report was lost (13); a card
+    the app refuses sets nothing aside (15); a card set aside answers its submit in its own words (16); a picture card that
+    never showed leaves no pill in Earlier messages, and the rail's day names it (18); a hand-in counts on the card it came
+    from (10); a stage 1 that can't read the plan is an app_note, never a refused message (20); the prompt's example of a
+    tool's result is the card form (11); a tool's logged marker keeps the card's name whole (19)."""
+    import playground as P
+    hub = Hub()
+    de = api(tmp / "rr1", hub=hub)
+    de.post("settings", {"auto_cards": False})
+    ag, pg = de.agentic, de.playground
+    de.post("ag/enter", {})
+    call = lambda name, **inp: ag.tool(name, inp)
+
+    # 7: a mixed review comes after every fourth unit of a level; open_page refuses the others, naming those that have one.
+    mx = de.mix_points()
+    no = next(u for u in de.order if u not in mx)
+    r = call("open_page", href=f"#/de/mix/{no}")
+    check(r["isError"] and "every fourth unit" in r["text"] and mx[0] in r["text"] and not (pg._path("ag-" + day.d.strftime("%Y%m%d")).exists()
+          and pg.session("ag-" + day.d.strftime("%Y%m%d")).get("pages")), f"open_page refuses a mixed review a unit doesn't have, naming those that have one (7) ({r['text'][:120]!r})")
+    check(not call("open_page", href=f"#/de/mix/{mx[0]}")["isError"] and "every fourth unit" in json.dumps(A.TOOLS), "…opens one that exists; the tool says which units have one")
+
+    # 12: a job started from a window of the manual course logs from its own thread as that window's.
+    de._do_fake_feedback = lambda req: de.log("write", "Mein Tag (40 words)", id="w1", words=40, unit=UID)
+    seen0 = time.time() - 600
+    ag._mutate(lambda d: d["seen"].update(ts=seen0, day=_iso(seen0)))
+    with de.window(False):
+        jid = de._job("fake-feedback", {})
+    wait_for(lambda: de.jobs[jid]["state"] != "running")
+    rows = [json.loads(x) for x in (de.prog / "log.jsonl").read_text().splitlines()]
+    w = next(x for x in reversed(rows) if x.get("type") == "write")
+    act = [x for e, x in hub.events if e == "de.activity" and x.get("type") == "write"]
+    check(w.get("tandem") is False and act and act[-1].get("tandem") is False,
+          "writing feedback asked for in the manual course: the line its job logs on its own thread says so, and its de.activity (12)")
+    check(ag.report(0)["text"] == "", "…so no Tandem window reports it")
+    with de.window(True):
+        logline(de, "level", "A1 lesen: 80%")
+    rep = ag.report(0)
+    coach = ag.coach()
+    block, *_ = coach.context_block({"page": "x", "reported_upto": rep["upto"]}, "T", "", {}, "", session="s1")
+    check(rep["text"] and "Mein Tag" in block[block.find("their work"):][:400],
+          f"…and it is told with the next message (their_work), even after a Tandem report (12) ({block[block.find('their work'):][:160]!r})")
+    coach.on_turn(ag.thread(), "user", "ok", None)
+
+    # 13: a card left open from an earlier day, finished after the teacher's turn of a later day, its report lost.
+    de2 = api(tmp / "rr2")
+    de2.post("settings", {"auto_cards": False})
+    ag2, pg2 = de2.agentic, de2.playground
+    de2.post("ag/enter", {})
+    day.go(-1)
+    try:
+        r = ag2.tool("give_card", {"card": dict(EX)})
+        sidy = "ag-" + day.d.strftime("%Y%m%d")
+    finally:
+        day.go(1)
+    check(not r["isError"], "(yesterday's card, left open)")
+    ag2.seen_turn()  # (the teacher's turn of today)
+    pg2.submit(sidy, 1, {"score": 1, "summary": "3/3"})
+    mine = (ag2.sections().get("since_last_time") or {}).get("your_cards") or []
+    check(any(f"of {sidy[3:7]}-{sidy[7:9]}-{sidy[9:11]}" in x and "never reached you" in x for x in mine),
+          f"a card an earlier day left open, finished after today's turn, its report lost: told with the next message (13) ({mine})")
+
+    # 15: a card the app refuses sets nothing aside: today's open card, and an earlier day's.
+    de3 = api(tmp / "rr3")
+    de3.post("settings", {"auto_cards": False})
+    ag3, pg3 = de3.agentic, de3.playground
+    de3.post("ag/enter", {})
+    sid3 = "ag-" + day.d.strftime("%Y%m%d")
+    ag3.tool("give_card", {"card": dict(EX)})
+    r = ag3.tool("give_card", {"card": {**EX, "items": []}, "aside": True})
+    check(r["isError"] and "items" in r["text"] and pg3.session(sid3)["cards"][0]["state"] == "open" and "none" not in str(ag3.sections()["open_card"]),
+          f"a refused give_card with aside: the open card stays open (15) ({r['text'][:80]!r})")
+    r = ag3.tool("give_card", {"card": {**EX, "type": "wrap"}, "aside": True})
+    check(r["isError"] and pg3.session(sid3)["cards"][0]["state"] == "open", "…a card type Tandem refuses (wrap): the same")
+    day.go(1)
+    try:
+        r = ag3.tool("replace_card", {"card": {**EX, "items": []}})
+        check(r["isError"] and pg3.session(sid3)["cards"][0]["state"] == "open" and de3.get("ag/day", {})[1]["live"] == (day.d - dt.timedelta(days=1)).isoformat(),
+              "…the next morning, a refused card leaves yesterday's open card in play (15)")
+        r = ag3.tool("give_card", {"card": dict(EX)})
+        check(not r["isError"] and "Set aside: card 1 of" in r["text"], "…and the next good card sets it aside, and says so")
+        # 16: a card set aside answers a late submit in its own words, not a photo search's.
+        err = raises(lambda: pg3.submit(sid3, 1, {"score": 1}), RuntimeError, "set aside")
+        check(err is not None and "photo" not in str(err), f"a card set aside while its page still ran: its submit says it was set aside (16) ({err})")
+    finally:
+        day.go(-1)
+
+    # 18: a picture card that never showed: no pill in Earlier messages, and the rail's day names it.
+    sid = "ag-" + day.d.strftime("%Y%m%d")
+    ag.tool("give_card", {"card": dict(EX)})
+    with de.lock:
+        s = pg.session(sid)
+        s.setdefault("failed", []).append({"n": 40, "type": "picture", "title": "Im Park", "error": "no photo", "at": time.time(), "told": True})
+        pg._save(s)
+    ag.append_turn("assistant", f"Schau mal.\n[give_card: Card 40 ({sid}#40) on the canvas: Im Park]\n[give_card: Card 1 ({sid}#1) on the canvas: den, einen]")
+    parts = ag.chat_page()["turns"][-1].get("parts") or []
+    check([p.get("text", "")[:7] for p in parts if p["kind"] == "tool"] == ["Card 1 "] and de.get("ag/day", {})[1].get("failed") == [40],
+          f"a picture card that never showed has no pill in Earlier messages, and ag/day lists it for the window's own pills (18) ({parts})")
+
+    # 10: a hand-in counts on the card it came from; one from before claims named theirs by its day.
+    de.post("ag/page", {"href": f"#/de/unit/{UID}/grammar"})
+    n_g = next(p["n"] for p in de.get("ag/day", {})[1]["pages"] if p["scope"] == f"unit:{UID}/grammar")
+    yday = (day.d - dt.timedelta(days=1)).isoformat()
+    de.log_answer(f"unit:{UID}", True)
+    out = ag.handin(f"unit:{UID}/grammar", href=f"#/de/tandem/cards/{yday}/{n_g}")
+    ag.note_handed(out["scope"], out["upto"], out["from"])
+    st = {p["n"]: p["status"] for p in de.get("ag/day", {})[1]["pages"]}
+    check(ag.data()["handed"][f"unit:{UID}/grammar"][-1].get("card") == f"#/de/tandem/cards/{yday}/{n_g}" and not st[n_g].get("handed"),
+          f"a hand-in names the card it came from: today's card of the page doesn't count another day's card's as its own (10) ({st[n_g]})")
+    de.log_answer(f"unit:{UID}", False)
+    out = ag.handin(f"unit:{UID}/grammar", href=f"#/de/tandem/cards/{day.d.isoformat()}/{n_g}")
+    ag.note_handed(out["scope"], out["upto"], out["from"])
+    st = {p["n"]: p["status"] for p in de.get("ag/day", {})[1]["pages"]}
+    check(st[n_g].get("handed") == 1, "…and counts its own (10)")
+
+    # 20: a timeline entry stage 1 can't read: the message still goes, with an app_note.
+    de4 = api(tmp / "rr4")
+    ag4 = de4.agentic
+    de4.post("ag/enter", {})
+    ag4._mutate(lambda d: d["timeline"].append({"id": "tbad001", "text": "hand-edited"}))
+    sec = ag4.sections()
+    block, *_ = ag4.coach().context_block({"page": "x"}, "T", "", {}, "", session="s1")
+    check("app_note" in sec and "app note" in block.replace("_", " "), f"a plan entry stage 1 can't read: the teacher gets an app_note and the message goes (20) ({str(sec)[:120]})")
+
+    # 11: the prompt's example of a tool's result is the card form, with its ref.
+    check("Card 3 (ag-20261206#3) opened beside the chat: Hallo! · Grammar" in A.AG_PROMPT and '("Opened: ' not in A.AG_PROMPT,
+          "AG_PROMPT's example of open_page's answer is the card form, its ref what the card tools take (11)")
+    # 19: a tool's logged marker keeps the card's ref and name, not the notes added after it.
+    check(A.Coach.mark_text("give_card", "Card 2 (ag-20261206#2) on the canvas: Ein sehr langer Titel. Set aside: card 1 of 5 Dec (…), left unfinished (no window of the app is open right now: it shows when they come back)")
+          == "Card 2 (ag-20261206#2) on the canvas: Ein sehr langer Titel" and A.Coach.mark_text("open_page", "Card 3 (ag-20261206#3) opened beside the chat: Review. They haven't handed anything in yet: say …")
+          == "Card 3 (ag-20261206#3) opened beside the chat: Review", "a tool's logged marker leaves out what the result adds after the card's name (19)")
+
+
 def tools(tmp, A, day, fake):
     import fnmatch
     import stat
@@ -2800,17 +4318,6 @@ def tools(tmp, A, day, fake):
     de.post("ag/enter", {})
     call = lambda name, **inp: ag.tool(name, inp)
     opened = lambda: [d for e, d in hub.events if e == "de.agentic" and d.get("do") == "open"]
-    # Pages.
-    r = call("open_page", href=f"#/de/unit/{UID}/grammar")
-    check(not r["isError"] and r["text"].startswith("Opened: ") and "Grammar" in r["text"], f"open_page: opened, one line ({r['text']})")
-    ev = opened()[-1]
-    check(ev["href"] == f"#/de/unit/{UID}/grammar" and ag.data()["screen"]["href"] == ev["href"], "…published for the page (do: open) and remembered as the screen")
-    for bad, why in ((f"#/de/unit/{UID}/nope", "has no step"), ("#/de/unit/zz-99", "no unit"), ("#/de/settings", "isn't one of the pages"),
-                     (f"#/de/grammar/{UID}/nope", "no grammar rule"), ("#/de/grammar/sheets/zz", "no cheat sheet")):
-        r = call("open_page", href=bad)
-        check(r["isError"] and why in r["text"], f"open_page refuses {bad} ({r['text'][:60]})")
-    check(call("open_page", href="#/de/review")["text"] == "Opened: Review" and call("open_page", href="/de/vocab")["text"] == "Opened: Vocabulary",
-          "open_page: the fixed pages, a href without its #")
     # Cards.
     ex = {"type": "exercises", "title": "den, einen", "level": "A1", "intro": "Fill the gaps.", "items": [
         {"type": "gap", "prompt": "Ich trinke ___ Kaffee.", "answers": ["einen"]}, {"type": "gap", "prompt": "Siehst du ___ Tisch?", "answers": ["den"]},
@@ -2831,11 +4338,25 @@ def tools(tmp, A, day, fake):
     check(call("repeat_card", ref="nope")["isError"] and call("open_card", ref=f"{sid}#9")["isError"], "repeat_card and open_card refuse a bad or unknown ref")
     r = call("open_card", ref=f"{sid}#1")
     check(not r["isError"] and opened()[-1]["href"] == f"#/de/tandem/cards/{day.d.isoformat()}/1", "open_card: that day's canvas, that card")
+    check(r["text"].startswith(f"Card 1 ({sid}#1) back on stage: "), f"…named by its ref, as give_card names its card: the chat's pill links to it from the log (finding 19) ({r['text']})")
     r = call("search_cards", query="keinen")
     check(f"{sid}#1" in r["text"] and f"{sid}#2" in r["text"] and r["text"].index(f"{sid}#2") < r["text"].index(f"{sid}#1"), "search_cards: matches, newest first")
     check(call("search_cards", query="zzz")["text"] == "No card matches." and call("search_cards", type="lesson")["text"] == "No card matches.", "…by words and by type")
     r = call("get_card", ref=f"{sid}#1")
     check("keinen" in r["text"] and "3/3" in r["text"] and not r["isError"], "get_card: the card and how they did")
+    # Pages: each a card of today, numbered with the teacher's cards (cards 1 and 2 are above).
+    r = call("open_page", href=f"#/de/unit/{UID}/grammar")
+    check(not r["isError"] and r["text"].startswith(f"Card 3 ({sid}#3) opened beside the chat: ") and "Grammar" in r["text"], f"open_page: a card of today, named as give_card names one ({r['text']})")
+    ev = opened()[-1]
+    check(ev["href"] == f"#/de/unit/{UID}/grammar" and ag.data()["screen"]["href"] == ev["href"] and ev["card"] == {"day": day.d.isoformat(), "n": 3, "scope": f"unit:{UID}/grammar", "page": True}
+          and ag.data()["screen"]["card"] == ev["card"], "…published for the page (do: open) with the card it is, and remembered as the screen")
+    for bad, why in ((f"#/de/unit/{UID}/nope", "has no step"), ("#/de/unit/zz-99", "no unit"), ("#/de/settings", "isn't one of the pages"),
+                     (f"#/de/grammar/{UID}/nope", "no grammar rule"), ("#/de/grammar/sheets/zz", "no cheat sheet")):
+        r = call("open_page", href=bad)
+        check(r["isError"] and why in r["text"], f"open_page refuses {bad} ({r['text'][:60]})")
+    check(call("open_page", href="#/de/review")["text"].split(". They haven't")[0] == f"Card 4 ({sid}#4) opened beside the chat: Review"
+          and call("open_page", href="/de/vocab")["text"].split(". They haven't")[0] == f"Card 5 ({sid}#5) opened beside the chat: Vocabulary",
+          "open_page: the fixed pages, a href without its #")
     # The section gate.
     r = call("mark_done", unit=UID, sections=["grammar"])
     check(r["isError"] and "Not marked" in r["text"] and "isn't ready" in r["text"], f"mark_done on an open section: refused with score and bar ({r['text'][:70]})")
@@ -3024,8 +4545,12 @@ def memory_and_reset(tmp, A, day, fake, real_spawn):
     de.post("ag/memory/remove", {"kind": "task", "id": t_mine})
     sec = ag.sections()
     check("removed_by_the_learner" in sec.get("since_last_time", {}) and "Bring back greetings" in json.dumps(sec["since_last_time"])
-          and "A short card on sein" in json.dumps(sec["since_last_time"]) and "A short card on sein" not in json.dumps(sec.get("tasks", "")),
+          and "A short card on sein" in json.dumps(sec["since_last_time"])
+          and not any("A short card on sein" in x and not x.startswith("Removed by the learner") for x in sec.get("tasks", [])),
           "…the teacher sees what the learner removed (since_last_time), and the task is gone from its list")
+    check(any(x.startswith("Removed by the learner lately (don't bring back as it was): ") and "A short card on sein" in x
+              and "Bring back greetings" in x for x in sec.get("tasks", [])),
+          "…and the tasks keep saying what the learner removed lately, after since_last_time told it once (49)")
     check(bool(raises(lambda: de.post("ag/memory/remove", {"kind": "task", "id": t_mine}), ValueError, "closed already"))
           and bool(raises(lambda: de.post("ag/memory/remove", {"kind": "note", "id": "x"}), ValueError)), "…refuses a closed item and another kind")
     for name, text in (("AG_PROMPT", A.AG_PROMPT), ("PLAN_SYSTEM", A.PLAN_SYSTEM)):
@@ -3082,9 +4607,23 @@ def memory_and_reset(tmp, A, day, fake, real_spawn):
         fake.answer = plan("Yesterday's ghost")
         de.get("ag/state", {})  # (the planner starts, and waits in "Claude")
         check(ag._plan_thread and ag._plan_thread.is_alive() and ag.data()["planning"], "(a planner is running)")
+        old = ag._plan_thread
+        k = len(de.hub.events)
         r = ag.reset(True, trash)
+        check(ag._plan_thread is None and ag.data()["planning"] is None, "(C9) the reset lets go of the planner that was running")
+        fake.answer = plan("The new day's plan")
+        held = []
+        A.Agentic._spawn = lambda self, fn, *args: held.append((fn, args))
+        st = de.post("ag/enter", {})[1]  # (the first message after the reset: a new plan starts at once, and the page waits for it)
+        check(st["plan_wait"] is True and len(held) == 1, "(C9) ag/enter right after a reset with memory starts the new plan: plan_wait, while the old run still waits")
         fake.gate.set()
-        ag._plan_thread.join(10)
+        old.join(10)
+        check(not [e for e, d in de.hub.events[k:] if e == "de.agentic" and "planned" in d],
+              "(C9) …the old run, ending, tells no window anything (a page holding its first message waits for the new plan)")
+        held[0][0](*held[0][1])
+        check([t["text"] for t in ag.data()["tasks"]] == ["The new day's plan"] and any(e == "de.agentic" and d.get("planned") for e, d in de.hub.events[k:]),
+              "(C9) …the new plan lands and is told")
+        ag._mutate(lambda d: d.update(tasks=[], planned=None, plan_note=None))
     finally:
         fake.gate = None
         A.Agentic._spawn = lambda self, fn, *args: fn(*args)
@@ -3295,6 +4834,450 @@ def after_reset(tmp, A, day):
 
 
 # ----------------------------------------------------------------------------- the time: the `now` section
+
+# ----------------------------------------------------------------------------- the day, the planner, compaction, a lost turn
+
+def lost_turns(tmp, A):
+    """A message that never reached the teacher (fix group D, finding 1): what it moved is put back, so the catch-up goes
+    with the next one; a lost session's message goes again by itself in a new session. A hand-in and a card's report it
+    carried go back too. The watch allows Claude Code's compaction its silence (9)."""
+    import assistant as AS
+    from profiles import Profiles
+    import tutor_base
+    hub = Hub()
+    profiles = Profiles(ROOT, hub, tutor_module=tutor_base)  # (DEUTSCH_PROGRESS is tmp/lt: run())
+    de = profiles.api(None)
+    ag = de.agentic
+    coach = ag.coach()
+    de.post("ag/enter", {})
+    thread = ag.thread()
+    spawn = Spawn()
+    real = AS.subprocess.Popen
+    AS.subprocess.Popen = spawn
+    a = AS.Assistant(hub, None, str(tmp / "lt-threads.json"), profiles={"de": profiles, "pg": profiles, "ag": profiles})
+    a.claude = "claude"
+    page = {"context": {}, "label": "Tandem"}
+    content = lambda: json.loads(spawn.procs[-1].stdin.getvalue().splitlines()[-1])["message"]["content"]
+    gone = "0b5c7a1e-1111-2222-3333-444455556666"
+    away = time.time() - 40 * 86400
+    try:
+        # Back after 40 days, with work done in the manual course meanwhile; Claude Code no longer has the session.
+        ag._mutate(lambda d: d.update(seen={"ts": away, "day": _iso(away), "states": {}}))
+        logline(de, "step", f"{UID} · write", ts=time.time() - 3 * 86400, end=True)
+        a._enter(thread)
+        a.session_id, a.epoch = gone, ag.epoch()
+        a.send("hi", page, thread=thread)
+        first = content()
+        check("--resume" in spawn.cmds[-1] and "away" in first and "40 days" in first and f"({UID}): done" in first,
+              "(the first message carries the catch-up: away, their work)")
+        k, n = len(hub.events), len(spawn.cmds)
+        a._handle({"type": "result", "is_error": True, "result": f"No conversation found with session ID: {gone}"})
+        again = content()
+        check(len(spawn.cmds) == n + 1 and "--resume" not in spawn.cmds[-1] and a.busy and a.session_id is None,
+              "a lost session: the same message goes again at once, in a new session (1)")
+        check("away" in again and "40 days" in again and f"({UID}): done" in again and "recent_chat" in again.replace(" ", "_") and again.rstrip().endswith("hi"),
+              "…with the catch-up it carried (away, their work) and the conversation so far (recent_chat)")
+        check(not [e for e, _ in hub.events[k:] if e in ("assistant.error", "assistant.done", "assistant.user")]
+              and [t["text"] for t in ag.chat_turns()].count("hi") == 1, "…no error for the learner to retry, and the message logged once")
+        a._handle({"type": "system", "subtype": "init", "session_id": "2c5c7a1e-1111-2222-3333-444455556666", "tools": ["mcp__tandem__open_page"]})
+        a._handle({"type": "assistant", "message": {"id": "r1", "content": [{"type": "text", "text": "Willkommen zurück!"}]}})
+        a._handle({"type": "result", "result": "Willkommen zurück!", "is_error": False})
+        check(not a.busy and ag.chat_turns()[-1]["text"] == "Willkommen zurück!" and "away" not in json.dumps(ag.sections().get("since_last_time") or {}),
+              "…its answer is logged, and the catch-up is told (the cursor moved)")
+
+        # An error before any answer (an API error, the process gone): the catch-up comes back for the next message.
+        five = time.time() - 5 * 86400
+        ag._mutate(lambda d: d["seen"].update(ts=five, day=_iso(five)))
+        a.send("noch da?", page, thread=thread)
+        check("5 days" in content(), "(the message carries 5 days away)")
+        a._handle({"type": "result", "is_error": True, "result": "API Error: overloaded"})
+        check(ag.data()["seen"]["ts"] == five and "5 days" in str((ag.sections().get("since_last_time") or {}).get("away")) and not a.busy,
+              "an error before any answer: what the teacher had seen goes back, and the next message carries the catch-up again (1)")
+        a.send("hallo?", page, thread=thread)
+        a._handle({"type": "assistant", "message": {"id": "e1", "model": "<synthetic>", "content": [{"type": "text", "text": "API Error: overloaded"}]}})
+        a._handle({"type": "result", "is_error": True, "result": "API Error: overloaded"})
+        check(ag.data()["seen"]["ts"] == five, "…Claude Code's own error text (an assistant message without a stream) isn't an answer: put back")
+        a.send("hallo?", page, thread=thread)
+        a._handle({"type": "stream_event", "event": {"type": "message_start", "message": {"id": "r2"}}})
+        a._handle({"type": "result", "is_error": True, "result": "API Error: overloaded"})
+        check(ag.data()["seen"]["ts"] > five + 60, "…once the answer had begun, the message reached the teacher: it stands")
+        ag._mutate(lambda d: d["seen"].update(ts=five, day=_iso(five)))
+        a.send("und jetzt?", page, thread=thread)
+        a.stop()
+        check(ag.data()["seen"]["ts"] == five, "…Stop before any answer: put back too")
+        a.send("und jetzt?", page, thread=thread)
+        p = spawn.procs[-1]
+        p.returncode = 1
+        a.stderr_tail = ["Error: something broke\n"]
+        os.close(p.w)  # (the process ends by itself, before any answer: its reader sees the end)
+        wait_for(lambda: not a.busy)
+        check(ag.data()["seen"]["ts"] == five and not a.busy, "…the process exiting before any answer: put back too")
+
+        # What a message carried goes back with it: a hand-in's claim isn't sent, a card's report isn't made.
+        now = time.time()
+        sid = ag.container(create=True)
+        s = de.playground.session(sid)
+        s["cards"].append({"n": 1, "spec": {"type": "exercises", "title": "Probe"}, "state": "done", "done_at": now - 5, "result": {"score": 1, "summary": "3/3"}})
+        de.playground._save(s)
+        ag._mutate(lambda d: d.update(handed={"review": [{"from": now - 600, "upto": now - 10, "at": now - 5, "sent": False}]}))
+        a.send("[App] handed in", {"context": {"handed_in": [{"scope": "review", "from": now - 600, "upto": now - 10}], "card_reported": [f"{sid}#1"]}, "label": "T"},
+               thread=thread, origin="app")
+        check(ag.data()["handed"]["review"][0]["sent"] is True and de.playground.session(sid)["cards"][0].get("reported"), "(sent: the claim and the card noted)")
+        a._handle({"type": "result", "is_error": True, "result": "API Error: overloaded"})
+        check(ag.data()["handed"]["review"][0]["sent"] is False and not de.playground.session(sid)["cards"][0].get("reported")
+              and "Probe" in json.dumps(ag.sections().get("since_last_time") or {}),
+              "…and back: the hand-in's claim no longer sent, the card's report unmade (told with the next message)")
+
+        # A report a lost message carried: its work goes with the next message (their_work), and this process's cursor
+        # and the claim go back with what the teacher had seen (finding 56).
+        import threading
+        t_seen = time.time() - 300
+        ag._mutate(lambda d: d["seen"].update(ts=t_seen, day=_iso(t_seen)))
+        logline(de, "step", f"{UID} · write", ts=time.time() - 60, end=True)
+        with ag._report_lock:  # (what earlier messages here told: from the teacher's cursor on)
+            ag._claimed = ag._report_out = t_seen
+        rep = ag.report(0)
+        before = (ag._my_ts, ag._reported)
+        a.send(rep["text"] or "[App] The learner finished", {"context": {"reported_upto": rep["upto"], "receipts": []}, "label": "T"}, thread=thread, origin="app")
+        sent_at = ag._my_ts
+        check(rep["text"] and ag._reported >= rep["upto"] and sent_at and sent_at > t_seen, "(a report's message: told, its cursor moved)")
+        a._handle({"type": "result", "is_error": True, "result": "API Error: overloaded"})
+        work = json.dumps((ag.sections().get("since_last_time") or {}).get("their_work") or [])
+        check((ag._my_ts, ag._reported) == before and ag._claimed < sent_at and "Writing task" in work,
+              f"a report's message lost: its work is told with the next message (their_work), this process's cursor and the claim back (finding 56) ({work[:120]})")
+        # Retry after a turn lost before any answer: the message is logged once (the window shows it once, finding 23).
+        n0 = [t["text"] for t in ag.chat_turns()].count("nochmal bitte")
+        a.send("nochmal bitte", page, thread=thread)
+        a._handle({"type": "result", "is_error": True, "result": "API Error: overloaded"})
+        a.send("nochmal bitte", page, thread=thread)
+        a._handle({"type": "assistant", "message": {"id": "r9", "content": [{"type": "text", "text": "Gern."}]}})
+        a._handle({"type": "result", "result": "Gern.", "is_error": False})
+        texts = [t["text"] for t in ag.chat_turns()]
+        check(texts.count("nochmal bitte") == n0 + 1 and texts[-2:] == ["nochmal bitte", "Gern."] and ag._recap().count("nochmal bitte") == 1,
+              f"Retry after a turn lost before any answer: the message is in the log once, as in the window (finding 23) ({texts[-3:]})")
+        # The watch ending a silent turn before any answer: what the message moved goes back too (finding 56).
+        five = time.time() - 5 * 86400
+        ag._mutate(lambda d: d["seen"].update(ts=five, day=_iso(five)))
+        a.send("bist du da?", page, thread=thread)
+        a.last_output = time.monotonic() - 5
+        w = threading.Thread(target=a._watch, args=(a.proc, a.turn, 1), daemon=True)
+        w.start()
+        w.join(8)
+        check(ag.data()["seen"]["ts"] == five and not a.busy, "…the watch ending a silent turn before any answer: put back too (finding 56)")
+
+        # Claude Code compacting by itself: the watch allows its silence, and ends a turn only past COMPACT_LIMIT.
+        a.send("lang", page, thread=thread)
+        a._handle({"type": "system", "subtype": "status", "status": "compacting"})
+        a.last_output = time.monotonic() - 5
+        w = threading.Thread(target=a._watch, args=(a.proc, a.turn, 1), daemon=True)
+        w.start()
+        time.sleep(2.5)
+        check(a.busy and a.compacting, "the watch lets a compaction be silent (9)")
+        a._handle({"type": "system", "subtype": "status", "status": None})
+        w.join(5)
+        check(not a.busy and not a.compacting, "…and ends a silent turn as before once it is over")
+        check(AS.COMPACT_LIMIT >= 15 * 60, "(COMPACT_LIMIT: a long silence allowed while compacting)")
+    finally:
+        AS.subprocess.Popen = real
+        if a.idle:
+            a.idle.cancel()
+        a._kill()
+        spawn.close()
+
+
+def _iso(ts):
+    return dt.datetime.fromtimestamp(ts).date().isoformat()
+
+
+def compaction(tmp, A):
+    """Tandem's summary instructions reach Claude Code's own compaction (2); where the chat starts after one, for a
+    window that wasn't there (R9); and the teacher's way back to its sections after one in the middle of a turn (C10)."""
+    import stat
+    import subprocess
+    import tutor_base
+    de = api(tmp / "cpx1")
+    ag = de.agentic
+    coach = ag.coach()
+    user = tmp / "cp-user-settings.json"
+    user.write_text(json.dumps({"env": {"ANTHROPIC_BASE_URL": "http://gateway"}, "permissions": {"allow": ["Bash"]}}))
+    old = getattr(tutor_base, "USER_SETTINGS", None)
+    tutor_base.USER_SETTINGS = user
+    try:
+        args = list(coach.tutor.CLI_ARGS)
+    finally:
+        tutor_base.USER_SETTINGS = old
+    path = Path(args[args.index("--settings") + 1])
+    cfg = json.loads(path.read_text())
+    hook = ((cfg.get("hooks") or {}).get("PreCompact") or [{}])[0]
+    out = subprocess.run(["sh", "-c", hook["hooks"][0]["command"]], capture_output=True, text=True).stdout
+    check(hook.get("matcher") == "auto" and out == A.COMPACT_TEXT and A.COMPACT == "/compact " + A.COMPACT_TEXT,
+          "Claude Code's own compaction gets Tandem's instructions: a PreCompact hook for \"auto\" prints them (2)")
+    check(cfg.get("env") == {"ANTHROPIC_BASE_URL": "http://gateway"} and "permissions" not in cfg and args[:2] == ["--setting-sources", ""],
+          "…beside the sign-in keys only, with no setting sources of the user's")
+    check(stat.S_IMODE(path.stat().st_mode) == 0o600 and str(de.prog) not in str(path) and str(path) in A._SETTINGS_FILES.values(),
+          "…in a private file outside the learner's folder, removed when the app quits")
+    check("get_state" in A.COMPACT_TEXT and "unchanged" in A.COMPACT_TEXT, "the summary ends saying how to get the sections back (C10)")
+
+    # Where the chat starts after a compaction: by itself as a message went in (the message stays), or between turns.
+    for role, text in (("user", "u1"), ("assistant", "a1"), ("user", "u2")):
+        ag.append_turn(role, text)
+    coach.on_compacted(ag.thread(), None)
+    ag.append_turn("assistant", "a2")
+    p = ag.chat_page(limit=1)
+    check(p["start"] == 2 and p["start_users"] == 1 and p["total"] == 4, f"ag/chat: a compaction as a message went in starts the chat at that message ({p['start']}, {p['start_users']})")
+    ag.append_turn("user", "u3")
+    ag.append_turn("assistant", "a3")
+    coach.on_compacted(ag.thread(), None)
+    p = ag.chat_page(limit=1)
+    check(p["start"] == 6 and p["start_users"] == 0 and [t["text"] for t in ag.chat_turns()] == ["u1", "a1", "u2", "a2", "u3", "a3"],
+          "…one between turns starts after it; the log's turns are as they were")
+    check(api(tmp / "cpx2").agentic.chat_page()["start"] == 0, "…none: 0")
+
+    # get_state: the sections as they are now (C10, and 8: what was closed today).
+    ag.apply_plan([{"op": "task", "text": "Card on sein"}, {"op": "task", "text": "Read the text"}, {"op": "scratch", "text": "Pace: slow."}])
+    k1 = ag.data()["tasks"][0]["id"]
+    ag.apply_plan([{"op": "task", "id": k1, "status": "deferred"}])
+    r = ag.tool("get_state", {})
+    check(not r["isError"] and all(s in r["text"] for s in ("today:", "course:", "open_card:", "tasks:", "timeline:", "scratchpad: Pace: slow.", "Read the text",
+                                                             f"Deferred today: {k1}: Card on sein")) and "since_last_time" not in r["text"],
+          "get_state: the app's own sections as they are now, deferred and done today included (C10, 8)")
+    check("get_state" in A.TOOL_NAMES and "get_state" in A.AG_PROMPT, "…a tool of the teacher's, which the prompt names")
+
+    # The page: a window that missed the compaction trims what it saved before it (run in node).
+    asst = (HERE.parent.parent / "static" / "js" / "assistant.js").read_text(encoding="utf-8")
+    fn = asst[asst.find("function missedCompaction("):]
+    fn = fn[:fn.find("\n}\n") + 2]
+    js = ("let pinnedEntry = null; const chat = {busy: false}; const E = {}; const earlierOf = () => E; const pruneMarks = () => {};"
+          "const persist = () => {}; const renderChat = () => {}; const shown = 'x';\n" + fn +
+          "\nconst mk = () => ['u1','a1','u2','a2','u3','a3'].map((x) => x[0] === 'u' ? {role: 'user', text: x} : {role: 'assistant', parts: [{kind: 'text', text: x}]});"
+          "\nconst run = (head) => { const t = {entries: mk()}; missedCompaction('k', t, head); return t.entries.map((e) => e.compact ? '|' : (e.text || e.parts[0].text)).join(' '); };"
+          "\nconsole.log(JSON.stringify([run({start: 4, start_users: 1}), run({start: 6, start_users: 0}), run({start: 2, start_users: 3}), run({start: 0}), E.more]));")
+    try:
+        got = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30).stdout)
+    except Exception as e:
+        got = repr(e)
+    check(got == ["| u3 a3", "|", "u1 a1 u2 a2 u3 a3", "u1 a1 u2 a2 u3 a3", True],
+          f"a window that missed a compaction starts its chat at the log's start, Earlier messages above (R9) ({got})")
+    check("e.recheck = !missedCompaction(key, t, head) || !(await recoverReplies(key));" in asst, "…when the Tandem chat is drawn (checkEarlier), and again when a reply that was coming ends (page_logic runs it)")
+    # compactedAg (live) and loadEarlier's place in the log, run in node too (13).
+    fc = asst[asst.find("function compactedAg("):]
+    fc = fc[:fc.find("\n}\n") + 2]
+    fl = asst[asst.find("async function loadEarlier("):]
+    fl = fl[:fl.find("\n}\n") + 2]
+    js = ("let pinnedEntry = null; const E = {turns: [], more: false, busy: false}; const earlierOf = () => E; const pruneMarks = () => {};"
+          "const $ = () => null; const entryEls = new Map(); const readingBack = () => false; const renderEarlier = () => {}; const syncChat = () => {};"
+          "const toast = () => {}; const shown = 'x'; let T;\nconst thread = () => T;\n"
+          "const LOG = ['u1','a1','u2','a2','u3','a3','u4'].map((x, n) => ({n, role: x[0] === 'u' ? 'user' : 'assistant', text: x}));\n"
+          "const api = async (url) => { const q = new URL('http://h' + url).searchParams; const before = q.has('before') ? +q.get('before') : LOG.length;"
+          " const lim = +q.get('limit'); const lo = Math.max(0, before - lim); return {turns: LOG.slice(lo, before), total: LOG.length, more: lo > 0}; };\n"
+          + fc + "\n" + fl +
+          "\nconst mk = (xs) => xs.map((x) => x[0] === 'u' ? {role: 'user', text: x} : {role: 'assistant', parts: [{kind: 'text', text: x}]});"
+          "\nconst show = (t) => t.entries.map((e) => e.compact ? '|' : (e.text || e.parts[0]?.text || '…')).join(' ');"
+          "\n(async () => { const out = [];"
+          " T = {entries: mk(['u2','a2','u3','a3','u4'])}; T.current = {role: 'assistant', parts: [], pending: true}; T.entries.push(T.current);"
+          " compactedAg('k', T, T.current, {before: 9, after: 2}); out.push(show(T), E.more);"
+          " await loadEarlier('k'); out.push(E.before, E.turns.map((t) => t.text).join(' '));"
+          " T = {entries: mk(['u3','a3','u4','a4'])}; const c = {role: 'assistant', parts: [], compact: {done: false}}; T.entries.push(c);"
+          " compactedAg('k', T, c, {before: 9, after: 2}); out.push(show(T));"
+          " console.log(JSON.stringify(out)); })();")
+    try:
+        got = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30).stdout)
+    except Exception as e:
+        got = repr(e)
+    check(got == ["| u4 …", True, 0, "u1 a1 u2 a2 u3 a3", "|"],
+          f"compactedAg cuts the chat at the line (before the message it came with), and Earlier messages loads from there, none twice (13) ({got})")
+    # The day's first message waits for the plan, after a reset too; only the plan's own event ends the wait (5, 6, 13).
+    reset = asst[asst.find('case "assistant.reset":'):][:400]
+    check("if (isAg(key)) planReadyDay = null;" in reset, "a reset (any window) makes the next message wait for the new plan again (6)")
+    wait = asst[asst.find("async function waitForPlan("):][:2400]
+    check('"planned" in data' in wait and "if (planReadyDay === today) return true;" in wait and 'api("/api/de/ag/enter", {})' in wait,
+          "…the wait ends on the plan's own event (landed or failed), not on any de.agentic event (a hand-in's, a tool's)")
+    snd = asst[asst.find("async function send("):][:900]
+    check("isAg(shown) && !(await waitForPlan(text, origin, extra))" in snd and "return send(typeof text === \"function\" ? text() : text, origin, extra);" in asst,
+          "…for every message, the learner's and the app's (tell goes through send) (5)")
+
+
+def the_day(tmp, A, day, fake, real_spawn):
+    """When the day's plan is made (4, 52, C8), what the planner is told (C8, 51, 49), what the teacher is told about
+    the plan (7, 8, 49), when the work was done (10), and the scratchpad's rule (C12)."""
+    d0 = day.d
+    real_now = A._now
+    try:
+        # The app starting plans the day, for a learner who used Tandem yesterday (4); not after days away (52).
+        prog = tmp / "dy1"
+        de = api(prog)
+        fake.answer = plan("Yesterday's")
+        de.post("ag/enter", {})
+        de.shutdown(stt=False)
+        day.go(1)  # (the clock's today is the moved day's yesterday: Tandem was used yesterday)
+        n = len(fake.planner_calls())
+        fake.answer = plan("Planned when the app started")
+        de = api(prog)
+        check(len(fake.planner_calls()) == n + 1 and de.agentic.data()["planned"] == day.d.isoformat(),
+              "the app starting plans the day (used yesterday): ready before Tandem is opened (4)")
+        de.shutdown(stt=False)
+        day.go(1)
+        n = len(fake.planner_calls())
+        de = api(prog)
+        de.agentic._midnight()
+        check(len(fake.planner_calls()) == n and de.agentic.data()["planned"] != day.d.isoformat(),
+              "…not after two days away: neither the start nor the day's watch makes a plan for a day nobody comes to (52)")
+        st = de.post("ag/enter", {})[1]
+        check(len(fake.planner_calls()) == n + 1 and st["planned"] == day.d.isoformat(), "…coming back to Tandem plans it")
+        # The watch's timer, run with a stubbed clock: never longer than DAY_TICK, and to the minute at 00:05.
+        class FakeDT(dt.datetime):
+            at = dt.datetime(2026, 12, 6, 23, 0)
+
+            @classmethod
+            def now(cls, tz=None):
+                return cls.at
+        delays = []
+
+        class FakeTimer:
+            def __init__(self, secs, fn):
+                delays.append(secs)
+                self.daemon = False
+
+            def start(self):
+                pass
+
+            def cancel(self):
+                pass
+        real_dt, real_timer = A.dt, A.threading.Timer
+        A.dt = type("dtm", (), {"datetime": FakeDT, "timedelta": dt.timedelta, "time": dt.time, "date": dt.date})
+        A.threading.Timer = FakeTimer
+        try:
+            was, de.agentic._timer = de.agentic._timer, None
+            de.agentic._arm()
+            FakeDT.at = dt.datetime(2026, 12, 6, 23, 58)
+            de.agentic._arm()
+        finally:
+            A.dt, A.threading.Timer = real_dt, real_timer
+            de.agentic._timer = was
+        check(delays == [A.DAY_TICK, 420] and A.DAY_TICK <= 30 * 60,
+              f"the day's watch looks at the wall clock every DAY_TICK, not one long timer a sleeping Mac makes late, and ticks at 00:05 (4) ({delays})")
+        # A new date seen by the watch sweeps: a reminder for that day is due without anything else asking (finding 56).
+        rid = remind(de, text="Ask about the trip", in_days=1)["applied"][0]["id"]
+        day.go(1)
+        de.agentic._midnight()
+        check(item(de, rid)["status"] == "due", "the day's watch sweeps on a new date: a reminder for that day is due by itself (4)")
+        de.shutdown(stt=False)
+        day.d = d0
+
+        # A lesson across midnight: no plan in the middle of it; the planner is told the time of their last message (C8).
+        prog = tmp / "dy2"
+        de = api(prog)
+        ag = de.agentic
+        fake.answer = plan("Day one")
+        de.post("ag/enter", {})
+        midnight = dt.datetime.combine(dt.date.today() + dt.timedelta(days=1), dt.time()).timestamp()
+        clock = {"t": midnight - 10 * 60}
+        A._now = lambda: clock["t"]
+        ag.append_turn("user", "noch eine Frage")
+        t_late = ag.tool("add_task", {"text": "Finish the dative card"})["text"]
+        clock["t"] = midnight + 5 * 60
+        day.go(1)
+        n = len(fake.planner_calls())
+        ag._mutate(lambda d: d.update(used=midnight - 600))
+        ag._midnight()
+        st = de.post("ag/enter", {})[1]
+        check(len(fake.planner_calls()) == n and st["plan_wait"] is False, "a lesson across midnight: no new plan in the middle of it, and the next message isn't held (C8)")
+        clock["t"] = midnight + 2 * 60
+        ag.append_turn("user", "und noch etwas")
+        clock["t"] = midnight + 5 * 60
+        ag._midnight()
+        de.get("ag/state", {})
+        check(len(fake.planner_calls()) == n, "…nor once they wrote again after midnight: the lesson goes on until they pause, the 00:05 tick and the Plan too (C8, finding 21)")
+        clock["t"] = midnight + 45 * 60
+        fake.answer = plan("Planned after the lesson", drop=[ag.data()["tasks"][-1]["id"]])
+        ag._midnight()
+        p = fake.planner_calls()[-1]["prompt"] if len(fake.planner_calls()) > n else ""
+        check(len(fake.planner_calls()) == n + 1 and "NOW: 00:45 (night); their last message was 43 min ago" in p,
+              f"…once they paused, the day's watch plans it, the planner told when they last wrote ({p[p.find('NOW'):][:70]!r})")
+        late = next(t for t in ag.data()["tasks"] if t.get("text") == "Finish the dative card")
+        check(late["status"] == "open" and ag.data()["tasks"].index(late) >= 0 and "Finish the dative card" == [t["text"] for t in ag.data()["tasks"] if t["status"] == "open"][0],
+              "…and leaves alone what the teacher added before midnight (C8)")
+        A._now = real_now
+        day.d = d0
+
+        # The planner after days away sees what the last Tandem day closed (51), and what the learner removed (49).
+        prog = tmp / "dy3"
+        de = api(prog)
+        ag = de.agentic
+        fake.answer = plan("Drill the Akkusativ articles again", "Words of unit 1", "Read the text", "Speak")
+        de.post("ag/enter", {})
+        ag.seen_turn()
+        ts = {t["text"]: t["id"] for t in ag.data()["tasks"]}
+        ag.apply_plan([{"op": "task", "id": ts["Words of unit 1"], "status": "done"}, {"op": "task", "id": ts["Read the text"], "status": "done"}])
+        de.post("ag/memory/remove", {"kind": "task", "id": ts["Drill the Akkusativ articles again"]})
+        rid = remind(de, text="Ask about the weekend", in_days=3)["applied"][0]["id"]
+        de.post("ag/memory/remove", {"kind": "reminder", "id": rid})
+        ag._mutate(lambda d: [t.update(closed=t["closed"] - 5 * 86400, created=t.get("created", 0) - 5 * 86400) for t in d["tasks"] if t.get("closed")]
+                   + [x.update(closed=x["closed"] - 5 * 86400) for x in d["timeline"] if x.get("closed")]
+                   + [d["seen"].update(ts=d["seen"]["ts"] - 5 * 86400, day=(d0 - dt.timedelta(days=5)).isoformat()), d.update(planned=None)])
+        fake.answer = plan("drill the akkusativ articles again!", "Re-check the words", note="Back after five days.")
+        res = ag.plan_day()
+        p = fake.planner_calls()[-1]["prompt"]
+        check("TASKS CLOSED SINCE THE LAST DAY IN TEACHER MODE:" in p and "Words of unit 1" in p and "Read the text" in p,
+              "after five days away the planner sees what the last Tandem day closed, not only the last 3 clock days (51)")
+        rem = p[p.find("REMOVED BY THE LEARNER"):]
+        check("REMOVED BY THE LEARNER" in p and "Drill the Akkusativ articles again" in rem and "Ask about the weekend" in rem,
+              "…and what the learner removed, tasks and reminders (49)")
+        check("Drill the Akkusativ" not in p[p.find("TASKS CLOSED SINCE"):p.find("REMOVED BY")], "…a removed task isn't among the plain closed ones")
+        check(res and any("the learner removed that one" in r for r in res["refused"])
+              and [t["text"] for t in ag.data()["tasks"] if t["status"] == "open"][0] == "Re-check the words",
+              "the planner adding back what the learner removed (however cased or punctuated) is refused (49)")
+        ag._mutate(lambda d: d["tasks"].append({"id": "kfeed02", "text": "Unit a1-04 grammar: the Akkusativ articles", "status": "dropped",
+                                                 "removed_by": "learner", "closed": time.time(), "day": d0.isoformat()}))
+        data = ag.data()
+        check(ag._was_removed(data, "unit a1-04 grammar - the akkusativ article") and not ag._was_removed(data, "Unit a1-05 grammar: the Akkusativ articles"),
+              "…nearly the same words are the same task; another unit's is another (49)")
+        check("REMOVED BY THE LEARNER" in A.PLAN_SYSTEM and "Never bring back what the learner removed" in A.PLAN_SYSTEM,
+              "PLAN_SYSTEM says to respect a removal, as the Memories page promises")
+
+        # The teacher's tasks section: where the plan stands (7), what was closed today (8), removals (49).
+        prog = tmp / "dy4"
+        de = api(prog)
+        ag = de.agentic
+        fake.answer = plan("Yesterday's open one")
+        de.post("ag/enter", {})
+        day.go(1)
+        ag._mutate(lambda d: d.update(planning=time.time()))
+        sec = ag.sections()["tasks"]
+        check(isinstance(sec, list) and "Yesterday's open one" in sec[0] and any("Today's plan is still being prepared" in x for x in sec),
+              f"tasks: open ones from earlier days while the plan is being prepared say so (7) ({sec})")
+        ag._mutate(lambda d: d.update(planning=None, plan_fail={"day": day.d.isoformat(), "n": 1, "at": time.time(), "error": "RuntimeError: claude: command not found"}))
+        sec = ag.sections()["tasks"]
+        check(any("Today's plan couldn't be made (RuntimeError: claude: command not found): plan the day yourself" in x for x in sec),
+              "…a plan that couldn't be made: the teacher plans the day itself (7)")
+        day.d = d0
+
+        # When the work was done (10): their work and what was seen in passing, with its day or time; the recap with times.
+        prog = tmp / "dy5"
+        de = api(prog)
+        ag = de.agentic
+        de.post("ag/enter", {})
+        five = time.time() - 5 * 86400
+        ag._mutate(lambda d: d.update(seen={"ts": five, "day": _iso(five), "states": {}}))
+        when = time.time() - 3 * 86400
+        logline(de, "step", f"{UID} · write", ts=when, end=True)
+        w = dt.datetime.fromtimestamp(when)
+        work = (ag.sections().get("since_last_time") or {}).get("their_work") or []
+        check(work and work[0].startswith(f"{w:%a} {w.day} {w:%b} {w:%H:%M}: "), f"their_work says when, with its day before today (10) ({work[:1]})")
+        logline(de, "step", f"{UID} · write", ts=time.time() - 60, end=True)
+        work = (ag.sections().get("since_last_time") or {}).get("their_work") or []
+        check(re.match(r"\d\d:\d\d: ", work[-1] if work else ""), "…and only its time today")
+        ag.append_turn("user", "hallo")
+        check(re.search(r"Learner \(\d\d:\d\d\): hallo", str(ag.sections(session=False).get("recent_chat"))), "recent_chat's lines say when (10)")
+
+        # The scratchpad's rule (C12).
+        check("Your scratchpad is the one free place that outlives a summary" in A.AG_PROMPT and "before a lesson ends" in A.AG_PROMPT,
+              "AG_PROMPT says when to rewrite the scratchpad (C12)")
+    finally:
+        A._now = real_now
+        day.d = d0
+        fake.answer = {"ops": []}
+
 
 def time_aware(tmp, A, day):
     de = api(tmp / "now1")

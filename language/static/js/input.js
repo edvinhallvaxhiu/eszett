@@ -2,8 +2,8 @@
 // the podcast course followed beside this one (its lessons ticked off, each with the units it goes with), and a
 // curated path through real German media, with logged time (input is most of the hours to C1).
 import { $, $$, esc, icon, ICONS, pageContext, toast, store, modal } from "/js/core.js";
-import { de, job, exercise, speak, prefetch, stopSpeaking, studyKind, linesHtml, sayBtn, deThread, LEVELS, ownKey, levelBand, hubTabs, fold, fmtDate, exerciseContext, addedText, fmtDuration, podRow, podTick, podCatchUp } from "./common.js";
-import { wordPopup } from "./unit.js";
+import { de, job, exercise, speak, prefetch, stopSpeaking, studyKind, linesHtml, sayBtn, deThread, LEVELS, ownKey, levelBand, hubTabs, fold, fmtDate, exerciseContext, addedText, fmtDuration, podRow, podTick, podCatchUp, answerOf, sittingDone, handInSpot, pageSecs } from "./common.js";
+import { wordPopup, followLine } from "./unit.js";
 
 const IDEAS = {
   A1: ["Ein Tag in Berlin", "Im Supermarkt", "Meine neue Wohnung", "Ein Picknick im Park"],
@@ -51,11 +51,11 @@ export async function render(view, id) {
   };
   $$("[data-kind]", view).forEach((b) => b.onclick = async () => {
     $$("[data-kind]", view).forEach((x) => (x.disabled = true));
-    $("#gen-status").innerHTML = `<span class="spark spin">${ICONS.spark}</span> Claude is writing it, using the words you know…`;
+    $("#gen-status", view).innerHTML = `<span class="spark spin">${ICONS.spark}</span> Claude is writing it, using the words you know…`;
     try {
-      const r = await job("reader", { kind: b.dataset.kind, topic: $("#topic").value.trim() || topic, level: lvl });
+      const r = await job("reader", { kind: b.dataset.kind, topic: $("#topic", view).value.trim() || topic, level: lvl });
       location.hash = "#/de/input/" + r.id;
-    } catch (e) { toast(e.message); $("#gen-status").textContent = ""; $$("[data-kind]", view).forEach((x) => (x.disabled = false)); }
+    } catch (e) { toast(e.message); $("#gen-status", view).textContent = ""; $$("[data-kind]", view).forEach((x) => (x.disabled = false)); }
   });
   $$(".log-btn", view).forEach((b) => b.onclick = () => logTime(b.dataset.what));
   if (pod.seasons.length) podcast($("#pod", view), pod);
@@ -143,18 +143,19 @@ async function reader(view, id) {
   // (The clock counts reading by its input, wheel and keys included, and the text's audio while it plays, not the reader
   // being open: one left open in a window counted forever.)
   const lines = $$(".line", view);
+  const reader = $(".reader", view), play = $("#play", view); // (the loop ends after an await: maybe while the page sleeps)
   const playFrom = async (k) => {
-    playing = true; $("#play").innerHTML = `${ICONS.stop}Stop`;
+    playing = true; play.innerHTML = `${ICONS.stop}Stop`;
     for (let i = k; i < r.lines.length && playing; i++) {
       lines.forEach((x) => x.classList.toggle("on", +x.dataset.i === i));
-      if (revealed) lines[i].scrollIntoView({ block: "nearest", behavior: "smooth" });
+      followLine(reader, lines[i], revealed); // (within the text's own scroller only: the questions may share the page's)
       if (r.lines[i + 1]) prefetch(r.lines[i + 1].de); // ready by the time it's its turn
       await speak(r.lines[i].de);
       if (playing) await new Promise((res) => setTimeout(res, 300));
     }
-    playing = false; lines.forEach((x) => x.classList.remove("on")); $("#play").innerHTML = `${ICONS.play}Play`;
+    playing = false; lines.forEach((x) => x.classList.remove("on")); play.innerHTML = `${ICONS.play}Play`;
   };
-  $("#play").onclick = () => { if (playing) { playing = false; stopSpeaking(); } else playFrom(0); };
+  play.onclick = () => { if (playing) { playing = false; stopSpeaking(); } else { reader.removeAttribute("data-followed"); playFrom(0); } };
   $("#t-en").onclick = (e) => { showEn = !showEn; e.target.classList.toggle("on", showEn); e.target.setAttribute("aria-pressed", String(showEn)); $$(".line-en", view).forEach((x) => (x.hidden = !showEn)); };
   const setRevealed = (on) => {
     revealed = on;
@@ -176,15 +177,19 @@ async function reader(view, id) {
     const res = await de("cards/add", { cards: gloss.map((g) => ({ kind: "word", de: g.de, en: g.en, level: r.level })) });
     toast(addedText(res)); b.disabled = true; b.innerHTML = `${ICONS.check}In your review cards`;
   });
-  let right = 0, n = 0;
+  let right = 0, n = 0, from = null;
   r.questions.forEach((q, i) => {
     const h = document.createElement("div"); $("#qs").appendChild(h);
     exercise(h, { type: "choice", ...q }, { n: i + 1, onResult: (res) => {
       n++; if (res.ok) right++;
-      $("#qs-count").textContent = `${n}/${r.questions.length}`;
+      if (from == null) from = pageSecs(view);
+      // (each question, for Tandem: the text can be handed in midway, and its teacher sees how far they are)
+      de(`reader/${r.id}/answer`, { ...answerOf(res), i, ok: res.ok }).catch(() => {});
+      $("#qs-count", view).textContent = `${n}/${r.questions.length}`;
       if (n === r.questions.length) {
         reveal();
-        $("#qs-done").innerHTML = `<div class="qs-done ${right / n >= 0.75 ? "good" : ""}"><b>${right} of ${n} right</b><span class="muted small">${right / n >= 0.75 ? "Gut gemacht! The text is now open: click words you didn't know." : "Read it again with English on, then try the words."}</span></div>`;
+        $("#qs-done", view).innerHTML = `<div class="qs-done ${right / n >= 0.75 ? "good" : ""}"><b>${right} of ${n} right</b><span class="muted small">${right / n >= 0.75 ? "Gut gemacht! The text is now open: click words you didn't know." : "Read it again with English on, then try the words."}</span></div>${handInSpot({ below: true })}`; // (in Tandem: the text's end, offered here)
+        sittingDone({ what: "exercises", n, wrong: n - right, secs: pageSecs(view) - from, title: r.title, where: `input:${r.id}`, href: `#/de/input/${r.id}` });
         const band = levelBand(r.level) * (right / n >= 0.75 ? 1 : 0.85);
         de("evidence", { skill: listen ? "hoeren" : "lesen", band, src: `reader ${r.id}` });
         toast(`${right} of ${n} right`);
@@ -195,5 +200,6 @@ async function reader(view, id) {
     context: { page: `Deutsch hub: a graded ${listen ? "listening dialogue" : "reading text"} (${r.level})`, text: r.lines.map((l) => (l.who ? l.who + ": " : "") + l.de).join("\n"),
       note: listen && !revealed ? "Listening task: the learner hasn't seen the text; don't quote it or answer the questions for them." : "", ...(exerciseContext() || {}) },
     suggestions: ["Explain the grammar in the second sentence.", "What does this text say, in simple German?", "Ask me three questions about it."] }));
-  return { unmount() { playing = false; stopSpeaking(); } };
+  // (Tandem: behind another card, or with the panel closed, the text sleeps with its answered questions; its voice stops)
+  return { unmount() { playing = false; stopSpeaking(); }, park() { playing = false; stopSpeaking(); return true; } };
 }

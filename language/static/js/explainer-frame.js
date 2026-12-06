@@ -10,7 +10,9 @@ const policy = (scripts) => `default-src 'none'; style-src 'unsafe-inline'; scri
 const TOKENS = ["--bg", "--surface", "--surface-2", "--border", "--border-strong", "--text", "--text-2", "--muted", "--accent", "--accent-strong", "--accent-soft", "--ok", "--danger", "--code-bg", "--sans", "--serif", "--mono",
   // (the kit's buttons, focus ring, corners, control height and type sizes are the app's)
   "--focus", "--lh-btn", "--lh-btn-hover", "--lh-ink", "--lh-ink-hover", "--lh-on-ink", "--act", "--act-hover", "--on-act",
-  "--r-ctl", "--r-card", "--ctl", "--fs-caption", "--fs-footnote", "--fs-body", "--fs-heading", "--fs-reading"];
+  "--r-ctl", "--r-card", "--ctl", "--fs-caption", "--fs-footnote", "--fs-body", "--fs-heading", "--fs-reading",
+  // (its scrollbars are the app's too: kit.css repeats app.css's rules, which can't reach into the frame)
+  "--scroll-thumb", "--scroll-thumb-hover", "--r-pill"];
 
 let kit = null;
 // (A load that failed is forgotten, so the next card tries again: a server restarting must not break cards until a reload.)
@@ -67,7 +69,7 @@ export async function mountCard(host, html, { title = "Explainer card", onError,
   frame.setAttribute("referrerpolicy", "no-referrer");
   frame.style.colorScheme = isDark() ? "dark" : "light"; // (a frame whose scheme differs from its page's isn't see-through)
   const nonce = crypto.getRandomValues(new Uint32Array(4)).join("");
-  frame.srcdoc = `<!doctype html><html lang="de"${isDark() ? " data-dark" : ""}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${policy(ownScripts ? "'unsafe-inline'" : `'nonce-${nonce}'`)}"><meta name="viewport" content="width=device-width, initial-scale=1"><style id="ex-tokens">${tokens()}</style><style>${css}</style><script nonce="${nonce}">${js}</script></head><body><div class="ex">${html}</div></body></html>`;
+  frame.srcdoc = `<!doctype html><html lang="de"${isDark() ? " data-dark" : ""}${document.documentElement.classList.contains("classic-scroll") ? ' class="classic-scroll"' : ""}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${policy(ownScripts ? "'unsafe-inline'" : `'nonce-${nonce}'`)}"><meta name="viewport" content="width=device-width, initial-scale=1"><style id="ex-tokens">${tokens()}</style><style>${css}</style><script nonce="${nonce}">${js}</script></head><body><div class="ex">${html}</div></body></html>`;
   let loads = 0;
   frame.addEventListener("load", () => { // a second load means the card sent itself somewhere else: it stops here
     if (++loads > 1) { live.delete(frame.contentWindow); frame.remove(); host.innerHTML = `<p class="muted small">This card tried to leave its page, so it was stopped.</p>`; }

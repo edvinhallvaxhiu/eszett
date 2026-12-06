@@ -12,9 +12,10 @@ export const pct = (x) => `${Math.round((x || 0) * 100)}%`;
 export const clip = (s, n = 400) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
 /** Comprehension questions: options to pick, all checked together. opts.prior: the answers of a done card (shown
-    checked); opts.onCheck({right, total, answers, missed}) once checked. Returns {check(), get complete()}. */
-export function questionSet(host, questions, { prior = null, onCheck, label = "Check answers", start = 1 } = {}) {
-  const picks = prior ? [...prior] : questions.map(() => null);
+    checked); opts.picked: the picks of an open card kept from before (shown picked, not checked); opts.onPick(picks)
+    after each pick; opts.onCheck({right, total, answers, missed}) once checked. Returns {check(), get complete()}. */
+export function questionSet(host, questions, { prior = null, picked = null, onPick, onCheck, label = "Check answers", start = 1 } = {}) {
+  const picks = prior ? [...prior] : questions.map((q, i) => (Number.isInteger(picked?.[i]) && picked[i] >= 0 && picked[i] < q.options.length ? picked[i] : null));
   host.innerHTML = `<ol class="pg-qs" start="${start}">${questions.map((q, i) => `<li class="pg-q" data-i="${i}">
       <div class="pg-q-prompt">${renderMarkdown(q.prompt)}</div>
       <div class="pg-opts ${q.options.length === 2 ? "two" : ""}">${q.options.map((o, k) =>
@@ -39,16 +40,21 @@ export function questionSet(host, questions, { prior = null, onCheck, label = "C
     onCheck?.({ right, total: questions.length, answers: [...picks], missed });
   };
   if (prior) { paint(); check(); return { check, complete: true }; }
+  const count = () => {
+    const left = picks.filter((p) => p === null).length;
+    $(".pg-check", host).disabled = left > 0;
+    $(".pg-left", host).textContent = left ? `${left} to answer` : "All answered";
+  };
   host.addEventListener("click", (e) => {
     const b = e.target.closest(".pg-opt");
     if (!b || checked) return;
     const i = +b.closest(".pg-q").dataset.i;
     picks[i] = +b.dataset.k;
     paint();
-    const left = picks.filter((p) => p === null).length;
-    $(".pg-check", host).disabled = left > 0;
-    $(".pg-left", host).textContent = left ? `${left} to answer` : "All answered";
+    count();
+    onPick?.([...picks]);
   });
+  if (picks.some((p) => p !== null)) { paint(); count(); }
   $(".pg-check", host).onclick = check;
   return { check, get complete() { return picks.every((p) => p !== null); } };
 }
@@ -71,7 +77,7 @@ async function openMic() {
 }
 export function closeMic() { mic?.cancelRecording(); mic?.close(); mic = null; }
 
-/* ---------- a canvas behind another of Tandem's tabs (playground.js park) ----------
+/* ---------- a canvas behind another of Tandem's cards (playground.js park) ----------
    Asleep, a canvas keeps its cards as they are, but nothing of it runs: a take being recorded ends (and is transcribed
    as if Stop was pressed), the microphone is let go (the next take opens it again), and the countdowns stand still until
    it comes forward, those of a card drawn while it sleeps (the teacher's next one) too. A conversation can't sleep:
@@ -83,7 +89,7 @@ const sleeping = (el) => [...asleep].some((root) => root.contains(el));
 export const talkingIn = (root) => [...talks].some((el) => root.contains(el));
 export function talkStarted(el) { talks.add(el); }
 export function talkEnded(el) { talks.delete(el); }
-/** Whether el is on a canvas asleep behind another tab (what it would start now waits, or doesn't start). */
+/** Whether el is on a canvas asleep behind another card (what it would start now waits, or doesn't start). */
 export const isAsleep = (el) => sleeping(el);
 export function pauseCards(root) {
   asleep.add(root);
@@ -171,7 +177,7 @@ export function figure(img, ctx, cls = "") {
 /* ---------- time ---------- */
 /** A countdown chip; onEnd() at zero. Returns {stop(), elapsed()}. */
 export function timer(host, secs, { onEnd, label = "" } = {}) {
-  let t0 = Date.now(), held = 0; // (held: since when it stands still, behind another of Tandem's tabs)
+  let t0 = Date.now(), held = 0; // (held: since when it stands still, behind another of Tandem's cards)
   const ran = () => (held || Date.now()) - t0;
   host.classList.add("pg-timer");
   const paint = () => {
@@ -192,11 +198,28 @@ export function timer(host, secs, { onEnd, label = "" } = {}) {
   paint();
   return { stop, elapsed: () => Math.round(ran() / 1000) };
 }
-/** An open card's exam clock (spec.timer) in host; at zero, onEnd() hands in what's there. A card without one (or a
-    done card) gets a clock that does nothing. Returns {stop(), elapsed()}. */
+/** An open card's exam clock (spec.timer) in host; at zero, onEnd() checks what's there and hands it in. In Tandem the
+    canvas is told first (ctx.timeUp): the card is checked as before, but its report waits for the learner's own Hand in
+    (R14: nothing goes to the teacher that they didn't press). A card without one (or a done card) gets a clock that does
+    nothing. Returns {stop(), elapsed()}. */
 export function cardTimer(host, spec, ctx, onEnd, label = "Time left") {
   if (ctx.done || !spec.timer || !host) return { stop() {}, elapsed() {} };
-  return timer(host, spec.timer, { onEnd, label });
+  return timer(host, spec.timer, { onEnd: () => { ctx.timeUp?.(); onEnd?.(); }, label });
+}
+
+/* ---------- Tandem: what the learner did on an open card, kept ----------
+   A card of the teacher's keeps what the learner did on it while it is open (ctx.keep, the canvas's: Tandem's cards
+   only; a Playground session's and a saved card's are as before), in the browser under the card's key: a reload, going
+   to another card or another day, or leaving Tandem doesn't lose it, and the card is drawn again as it was. The teacher
+   reads it too, with each message (the canvas's card_progress, R12): `said` is what the card says of it in a line or
+   a few, their answers so far and which were checked right, never the key of what isn't answered. keep.get() -> the
+   state the card kept, or null; keep.set(state, said). */
+export const keepOf = (ctx) => ctx.keep || null;
+/** "3 of 5 answered" and each answer as the teacher reads it: n. "their answer" (right / wrong / not checked yet). */
+export function answersSaid(total, items, head = "answered") {
+  const done = items.filter(Boolean);
+  if (!done.length) return `Nothing ${head} yet (${total} to do).`;
+  return clip(`${done.length} of ${total} ${head}: ` + items.map((x, i) => (x ? `${i + 1}. ${x}` : "")).filter(Boolean).join("; "), 900);
 }
 
 /* ---------- Claude's assessment of a free answer ---------- */

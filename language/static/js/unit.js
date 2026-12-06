@@ -1,21 +1,30 @@
 // Deutsch · a unit: its steps as tabs (Words, Grammar, Read & listen, Sounds, Speak, Write, Check).
 import { $, $$, esc, ICONS, renderMarkdown, pageContext, toast, setupFade, refreshBadges, go, store, confirmDialog } from "/js/core.js";
-import { de, job, exercise, check, sayBtn, speak, prefetch, stopSpeaking, STEP, studyKind, pageSecs, diffWords, norm, wordLine, clickableWords, linesHtml, answersFor, deThread, bandName, foldText, levelBand, CORE_EXERCISES, fold, ownKey, exerciseContext, fmtDate, fmtDuration, podRow, podTick, podCatchUp, handInSpot } from "./common.js";
+import { de, job, exercise, check, sayBtn, speak, prefetch, stopSpeaking, STEP, studyKind, pageSecs, diffWords, norm, wordLine, clickableWords, linesHtml, answersFor, deThread, bandName, foldText, levelBand, CORE_EXERCISES, fold, ownKey, exerciseContext, fmtDate, fmtDuration, podRow, podTick, podCatchUp, handInSpot, answerOf, pastResult } from "./common.js";
 import { exerciseRunner } from "./grammar-practice.js";
 import { videoRow, wireVideo } from "./video.js";
 import { Mic, hear } from "./mic.js";
-import { writeTask, writingContext } from "./write.js";
+import { writeTask, writingContext, writingReading } from "./write.js";
 import { seeChips, wireSeeChips } from "./explainers.js";
 import { mountSpeakDrills } from "./speak-drills.js";
 
-let cleanup = null;
+// view -> its step's cleanup (a step drawn again in the same view cleans up the one before): per view, so a unit page asleep
+// in another of Tandem's boxes keeps its own (two sections of a unit can sleep side by side, teacher-mode.js SEVERAL)
+const cleanups = new WeakMap();
 
-export async function render(view, id, step, g) {
-  cleanup?.(); cleanup = null;
+export async function render(view, id, step, g, tryAt) {
+  cleanups.get(view)?.(); cleanups.delete(view);
   const d = await de("unit/" + id);
   const u = d.unit, st = d.status;
   const real = [...(u.real || []), ...(d.podcast?.lessons || [])]; // (the tab is there for either)
+  const asked = step;
   if (!st.steps.includes(step) && !(step === "real" && real.length) && step !== "testout") step = st.steps.find((k) => !st.done.includes(k)) || "words";
+  // Tandem: each section of a unit is a card of its own (teacher-mode.js pageKey): the unit's bare address goes on to the
+  // step it shows, in its place in the history, so the card is that step's. (The manual course shows it where it is.)
+  if (!asked && location.hash === `#/de/unit/${id}` && document.getElementById("app")?.classList.contains("teacher-mode")) {
+    location.replace(`#/de/unit/${id}/${step}`);
+    return null;
+  }
   view.innerHTML = `<div class="week-page de-unit ${st.clear ? "mastered" : ""}">
     <div class="week-header"><div class="week-header-inner">
       <div class="week-bar">
@@ -36,29 +45,39 @@ export async function render(view, id, step, g) {
   setupFade(view);
   wireClear(view);
   const body = $("#step-body");
-  const ctx = { id, d, u, view, body, g, markDone: (k, extra) => markDone(id, k, view, extra) };
+  const ctx = { id, d, u, view, body, g, tryAt, markDone: (k, extra) => markDone(id, k, view, extra) };
   const steps = { words, grammar, read, sounds, speak: speakStep, write, check: checkStep, real: realStep, testout: testoutStep };
   studyKind(step === "write" ? "write" : step === "read" || step === "real" ? "input" : "study");
   body.classList.remove("wide");
-  cleanup = (await steps[step](body, ctx)) || null;
+  const done = (await steps[step](body, ctx)) || null;
+  if (done) cleanups.set(view, done);
   // Teacher mode: the teacher marked a section of this unit done (assistant.js): its meters show it at once.
   const onTeacher = async (e) => {
     if (e.detail?.unit !== id) return; // (only mark_done changes a unit's teacher view, and it names the unit: the plan tools don't)
     try { const r = await de("unit/" + id); paintClear(view, id, r.status); const pct = $("#unit-pct", view); if (pct) pct.innerHTML = progressText(r.status); } catch {}
   };
   window.addEventListener("teacher-plan", onTeacher);
-  return { unmount() { window.removeEventListener("teacher-plan", onTeacher); stopSpeaking(); cleanup?.(); cleanup = null; },
-    // Tandem: behind another of the panel's tabs, the words and grammar steps sleep as they are (a batch of words under
-    // way, the answers given); the others hold the microphone, a text being read aloud or a check, and are left.
-    park: () => step === "words" || step === "grammar",
-    unpark: () => onTeacher({ detail: { unit: id } }) }; // (its meters, which a mark_done meanwhile may have changed)
+  return { unmount() { window.removeEventListener("teacher-plan", onTeacher); stopSpeaking(); cleanups.get(view)?.(); cleanups.delete(view); },
+    // Tandem: behind another card, or with the panel closed, a step sleeps as it is (a batch of words under way, the
+    // answers given, a text's questions answered, the sounds tried, a check under way); what it runs stops first (the
+    // voice reading the text, the microphone: ctx.onPark). The Speak step's drills hold the microphone mid-drill, and
+    // are drawn again.
+    park: () => { if (step === "speak") return false; stopSpeaking(); ctx.onPark?.(); return true; },
+    unpark: () => onTeacher({ detail: { unit: id } }), // (its meters, which a mark_done meanwhile may have changed)
+    // (Tandem: the result of the Check just finished, or the feedback on the writing task, is being read: what the
+    // teacher opens meanwhile waits, offered, teacher-mode.js openInPanel)
+    reading: () => !!ctx.result || (step === "write" && writingReading()) };
 }
 
 /** Where the unit stands, in a few quiet words. */
 // (every step done: the clear row says what's left, so no "7 of 7 steps" beside "Words still to do")
 // (Teacher mode: a unit whose every section the teacher confirmed says so; only once Teacher mode was used)
+// (and, before that, how many of its sections the teacher marked done, in words: the meters' mark is small, R29)
 const progressText = (st) => (st.teacher?.done_at ? `<span title="${esc(`On ${shortDate(st.teacher.done_at)}`)}">Completed with your teacher</span>`
-  : st.clear || st.done.length >= st.steps.length ? "" : st.done.length ? `${st.done.length} of ${st.steps.length} steps` : "");
+  : [st.clear || st.done.length >= st.steps.length ? "" : st.done.length ? `${st.done.length} of ${st.steps.length} steps` : "",
+    teacherDone(st) ? `${teacherDone(st)} done with your teacher` : ""].filter(Boolean).join(" · "));
+/** How many of the unit's sections the teacher marked done (Tandem, once used), while not all of them are. */
+const teacherDone = (st) => { const ks = Object.keys(st.skills || {}), n = ks.filter((k) => st.teacher?.skills?.[k]?.state === "done").length; return n < ks.length ? n : 0; };
 /** A server time as "5 Dec" (this year) or "5 Dec 2025". */
 const shortDate = (ts) => { const d = new Date(ts * 1000); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(d.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" }) }); };
 
@@ -76,6 +95,7 @@ function clearRow(id, st, step) {
   const sk = Object.entries(st.skills || {});
   if (!sk.length) return "";
   const met = sk.filter(([, v]) => v.ok).length;
+  const conf = teacherDone(st);
   const head = st.clear ? `<span class="clear-state ok" title="${st.clear_kept ? "Its Check was passed before units were measured as clear: it stays clear" : ""}">${ICONS.check}${st.tested_out ? "Tested out" : "Clear"}</span>`
     : `<span class="clear-state">${esc(clearTodo(st))}</span>`;
   // Each meter: met ones carry a check, the others a hollow track filling towards the bar (not only a colour), and
@@ -90,7 +110,7 @@ function clearRow(id, st, step) {
   // (narrow screens: one short line, the meters open on tap)
   const todoN = sk.length - met;
   const sum = `<button class="clear-sum" type="button" aria-expanded="false">${esc(st.clear ? "Skills"
-    : todoN > 2 ? `${met} of ${sk.length} skills at their bar` : `${met} of ${sk.length} · ${clearTodo(st).replace(" still to do", " to do")}`)}${ICONS.chevron}</button>`;
+    : todoN > 2 ? `${met} of ${sk.length} skills at their bar` : `${met} of ${sk.length} · ${clearTodo(st).replace(" still to do", " to do")}`)}${conf ? ` · ${conf} with your teacher` : ""}${ICONS.chevron}</button>`;
   return `${head}${sum}${test}<span class="clear-meters">${meters}</span>`;
 }
 function wireClear(view) {
@@ -203,7 +223,7 @@ export function learnSession(host, how, batch) {
   if (how.intro) how.intro.hidden = true;
   const results = [];
   let i = 0, phase = "meet", t0 = 0, missed = false, sent = 0, unsent = [];
-  const from = pageSecs(host); // (the batch's active time: from its start, as the study clock counts it, not in another of Tandem's tabs)
+  const from = pageSecs(host); // (the batch's active time: from its start, as the study clock counts it, not in another of Tandem's cards)
   // Saved every few words, so stopping halfway (or leaving the page) keeps what was learnt. A batch whose save failed
   // (the server restarting, say) goes again with the next one, so no word is lost on the way. extra: the batch's end,
   // which goes even with no word left to save.
@@ -278,7 +298,7 @@ export function learnSession(host, how, batch) {
     await how.done(r);
   };
   // (not Enter meant for something else: the assistant's message box, any field, or a key another handler took)
-  // (nor while the page sleeps behind another of Tandem's tabs: inert, its Enter is the page in front's)
+  // (nor while the page sleeps behind another of Tandem's cards: inert, its Enter is the card on stage's)
   const onKey = (e) => { if (e.key === "Enter" && phase === "meet" && $("#go", host) && !host.closest("[inert]") && !e.defaultPrevented && !e.target.closest?.("input, textarea, select, [contenteditable]")) { e.preventDefault(); $("#go", host).click(); } };
   document.addEventListener("keydown", onKey);
   show();
@@ -311,7 +331,10 @@ function grammar(body, ctx) {
       <div id="gram-ex" hidden><div class="gp-top"><span class="muted small" id="gram-point-count"></span></div><div id="gram-run"></div><div id="gram-more"></div></div>
     </section>
     <div class="row-gap step-end"><span class="muted small" id="gram-count"></span><span class="spacer"></span>${nextStepBtn(ctx, "grammar")}</div>`;
-  const paintCount = () => { $("#gram-count").textContent = `${Math.min(count, total)} of ${total} exercises done`; };
+  // (the elements a later answer paints, taken now: an answer judged after the page went to sleep behind another card
+  // finds its ids put aside, core.js sleepPage)
+  const countEl = $("#gram-count", body);
+  const paintCount = () => { countEl.textContent = `${Math.min(count, total)} of ${total} exercises done`; };
   paintCount();
   // (Answered before the step shrank to its core exercises: already enough, with nothing left to trigger it.)
   if (count >= Math.ceil(total * 0.8) && !ctx.d.status.done.includes("grammar")) { ctx.d.status.done.push("grammar"); ctx.markDone("grammar"); }
@@ -320,7 +343,7 @@ function grammar(body, ctx) {
   const answer = async (key, r, topic) => {
     const first = answered[key] === undefined;
     answered[key] = r.ok;
-    await de(`unit/${id}/answer`, { key, ok: r.ok, topic: r.topic || topic });
+    await de(`unit/${id}/answer`, { ...answerOf(r), key, ok: r.ok, topic: r.topic || topic }); // (judged: Claude's word on it, one exercise still)
     if (first && stepKeys.has(key)) {
       count++; paintCount();
       if (count >= Math.ceil(total * 0.8) && !ctx.d.status.done.includes("grammar")) { ctx.d.status.done.push("grammar"); ctx.markDone("grammar"); toast("Grammar step done"); }
@@ -403,18 +426,19 @@ function read(body, ctx) {
       <div class="row-gap side-foot"><span class="spacer"></span>${nextStepBtn(ctx, "read")}</div></aside>
     </div>`;
   const lines = $$(".line", body);
+  const reader = $(".reader", body), play = $("#play", body); // (the loop ends after an await: maybe while the page sleeps)
   const playFrom = async (k) => {
-    playing = true; $("#play").innerHTML = `${ICONS.stop}Stop`;
+    playing = true; play.innerHTML = `${ICONS.stop}Stop`;
     for (let i = k; i < t.lines.length && playing; i++) {
       lines.forEach((x) => x.classList.toggle("on", +x.dataset.i === i));
-      lines[i].scrollIntoView({ block: "nearest", behavior: "smooth" });
+      followLine(reader, lines[i], !hideText);
       if (t.lines[i + 1]) prefetch(t.lines[i + 1].de); // ready by the time it's its turn
       await speak(t.lines[i].de);
       if (playing) await new Promise((r) => setTimeout(r, 250));
     }
-    playing = false; lines.forEach((x) => x.classList.remove("on")); $("#play").innerHTML = `${ICONS.play}Play all`;
+    playing = false; lines.forEach((x) => x.classList.remove("on")); play.innerHTML = `${ICONS.play}Play all`;
   };
-  $("#play").onclick = () => { if (playing) { playing = false; stopSpeaking(); } else playFrom(0); };
+  play.onclick = () => { if (playing) { playing = false; stopSpeaking(); } else { reader.removeAttribute("data-followed"); playFrom(0); } };
   $("#t-en").onclick = (e) => { showEn = !showEn; e.target.classList.toggle("on", showEn); e.target.setAttribute("aria-pressed", String(showEn)); $$(".line-en", body).forEach((x) => (x.hidden = !showEn)); };
   $("#t-hide").onclick = (e) => { hideText = !hideText; e.target.classList.toggle("on", hideText); e.target.setAttribute("aria-pressed", String(hideText)); $(".lines", body).classList.toggle("blurred", hideText); };
   body.querySelector(".lines").addEventListener("click", (e) => {
@@ -430,6 +454,8 @@ function read(body, ctx) {
     const host = document.createElement("div"); qs.appendChild(host);
     exercise(host, q, { n: i + 1, onResult: (r) => {
       results[i] = r.ok;
+      // (each question, for Tandem: the text can be handed in midway, and its teacher sees how far they are)
+      de(`unit/${id}/read/answer`, { ...answerOf(r), i, ok: r.ok }).catch(() => {});
       const answered = results.filter((x) => x !== null).length, right = results.filter(Boolean).length;
       if (answered === t.questions.length && !reported) {
         reported = true;
@@ -441,7 +467,25 @@ function read(body, ctx) {
     } });
   });
   setContext(ctx, "read", { text: t.lines.map((l) => (l.who ? l.who + ": " : "") + l.de).join("\n") });
+  ctx.onPark = () => { playing = false; stopSpeaking(); };
   return () => { playing = false; stopSpeaking(); };
+}
+/** The line being read aloud, kept in view within the text's own scroller, never by moving anything else: where the
+    text and its questions share one scroller (a narrow page, Tandem's panel), the learner may be reading the
+    questions, and the page doesn't move under them (R43). Not while the text is hidden (Listen only), nor once the
+    learner has scrolled the text away from the line it last followed. */
+export function followLine(scroller, line, visible = true) {
+  if (!visible || !scroller || !line) return;
+  const style = getComputedStyle(scroller);
+  if (!/(auto|scroll)/.test(style.overflowY) || scroller.scrollHeight <= scroller.clientHeight + 1) return; // (the page's scroller, not the text's own)
+  const was = +(scroller.dataset.followed ?? -1);
+  if (was >= 0 && Math.abs(scroller.scrollTop - was) > 4) return; // (the learner scrolled it since: theirs)
+  const r = line.getBoundingClientRect(), b = scroller.getBoundingClientRect();
+  let to = scroller.scrollTop;
+  if (r.top < b.top) to += r.top - b.top - 8;
+  else if (r.bottom > b.bottom) to += r.bottom - b.bottom + 8;
+  if (to !== scroller.scrollTop) scroller.scrollTo({ top: to, behavior: "smooth" });
+  scroller.dataset.followed = String(Math.max(0, Math.min(to, scroller.scrollHeight - scroller.clientHeight)));
 }
 const wordsHtml = clickableWords;
 
@@ -523,6 +567,8 @@ function sounds(body, ctx) {
     idle(b, "Again");
   });
   setContext(ctx, "sounds", { sounds: `${s.focus}. Items: ${s.items.map((x) => x.de).join(", ")}` });
+  // (asleep: a take under way is dropped and the microphone let go; it opens again on the next "Say it")
+  ctx.onPark = () => { if (active) { mic?.cancelRecording(); idle(active.b, "Say it"); active = null; } mic?.close(); mic = null; };
   return () => mic?.close();
 }
 
@@ -704,9 +750,17 @@ function checkStep(body, ctx) {
       <p class="muted small">20 questions from this unit: its grammar and its words (type them in German, nouns with their article). 80% passes it and moves you on. You can take it as often as you like, or straight away if you already know this.</p>
       <div class="row-gap"><button class="btn primary" type="button" id="start">Start the check</button></div></section>
     <div id="check-host"></div>`;
-  $("#start").onclick = () => { runCheck($("#check-host"), ctx); pageContext.changed(); };
+  $("#start").onclick = () => { $(".past-result", body)?.remove(); runCheck($("#check-host"), ctx); pageContext.changed(); };
   setContext(ctx, "check", { note: "The learner is taking the unit check: don't give answers to its questions." });
-  if (store.get(CHECK_KEY(id))) runCheck($("#check-host"), ctx); // one under way: straight back to it
+  if (store.get(CHECK_KEY(id))) return runCheck($("#check-host"), ctx); // one under way: straight back to it
+  // (Tandem's receipt of a check opens its result, ?try=<when>: shown above the start, as the check's end showed it)
+  const past = ctx.tryAt && (d.progress?.check?.tries || []).find((t) => Math.floor(t.ts) === +ctx.tryAt);
+  if (past) {
+    const ok = past.score >= 0.8, pc = Math.round(past.score * 100);
+    body.insertAdjacentHTML("afterbegin", pastResult({ score: past.score, ts: past.ts, missed: past.missed,
+      head: { pass: ok, text: ok ? "Check passed" : "Not passed: 80% passes", what: "Unit check" } }));
+    setContext(ctx, "check", { note: `The learner is looking at the result of a check they took earlier: ${pc}%, ${ok ? "passed" : "not passed"}${past.missed?.length ? `; points it missed: ${past.missed.join(", ")}` : ""}.` });
+  }
 }
 
 // A check under way, kept in this browser per unit (its questions and the answers so far), so leaving the tab or the
@@ -736,10 +790,11 @@ function runCheck(host, ctx, testout = false) {
   const keep = () => store.set(key, { q, r: results });
   keep();
   host.innerHTML = `<div class="check-list"></div><div class="row-gap step-end"><span class="muted small" id="check-count"></span><button class="btn small ghost" id="check-reset" type="button">${ICONS.restart}Start over</button><span class="spacer"></span><button class="btn primary" id="finish" disabled>Finish</button></div>`;
+  const countEl = $("#check-count", host), finishEl = $("#finish", host); // (an answer judged later may come while the page sleeps)
   const count = () => {
     const n = results.filter(Boolean).length;
-    $("#check-count").textContent = `${n} / ${items.length}`;
-    $("#finish").disabled = n < items.length;
+    countEl.textContent = `${n} / ${items.length}`;
+    finishEl.disabled = n < items.length;
   };
   const list = $(".check-list", host);
   items.forEach((it, i) => {
@@ -764,6 +819,7 @@ function runCheck(host, ctx, testout = false) {
     store.set(key, null);
     paintClear(ctx.view, id, r.status);
     if (testout) return render(ctx.view, id, "testout");
+    ctx.result = true;
     window.scrollTo(0, 0);
     host.closest(".week-body").scrollTop = 0;
     host.innerHTML = `<section class="card check-result ${r.passed ? "pass" : ""}">
@@ -771,10 +827,12 @@ function runCheck(host, ctx, testout = false) {
       <h2>${r.passed ? (r.status.clear ? "Bestanden! Unit clear." : "Bestanden! Check passed.") : "Not yet: 80% to pass."}</h2>
       <p>${right} of ${items.length} right.${missed.length ? ` To look at again: <b>${missed.map(esc).join(", ")}</b>.` : ""}${r.passed && !r.status.clear ? ` For the unit to be clear: ${esc(clearTodo(r.status).toLowerCase())}.` : ""}</p>
       <div class="row-gap">${r.passed
-        ? `${r.level_done ? `<a class="btn primary" href="#/de/level/${r.level_done}">Take the Prüfung ${r.level_done} ${ICONS.arrowRight}</a>` : ""}${r.next ? `<a class="btn ${r.level_done ? "" : "primary"}" href="#/de/unit/${r.next}">Next unit ${ICONS.arrowRight}</a>` : `<a class="btn" href="#/de/path">The course</a>`}`
+        ? `${r.level_done ? `<a class="btn primary next-step" href="#/de/level/${r.level_done}">Take the Prüfung ${r.level_done} ${ICONS.arrowRight}</a>` : ""}${r.next ? `<a class="btn next-step ${r.level_done ? "" : "primary"}" href="#/de/unit/${r.next}">Next unit ${ICONS.arrowRight}</a>` : `<a class="btn next-step" href="#/de/path">The course</a>`}`
         : `<button class="btn primary" id="again">Try again</button><a class="btn" href="#/de/unit/${id}/grammar">Back to the grammar</a>`}</div>
     </section>`;
     $("#again", host)?.addEventListener("click", () => render(ctx.view, id, "check"));
+    // (the check is over: the teacher reads its result, not "taking the check", nor an exam to keep answers from)
+    setContext(ctx, "check", { note: `The learner finished the check: ${Math.round(score * 100)}%, ${right} of ${items.length} right, ${r.passed ? "passed" : "not passed"}${missed.length ? `; points it missed: ${missed.join(", ")}` : ""}.` });
     refreshBadges();
     pageContext.changed();
   };

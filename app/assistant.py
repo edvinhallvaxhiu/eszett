@@ -21,7 +21,13 @@ language/app/agentic.py, has them all):
                                         ("assistant", with its whole text): the Coach keeps its conversation's log.
                                         receipts: what an app message handed in (page["receipts"], receipts_of), only
                                         when it has some
+  on_turn_lost(thread)                  the message on_turn("user") told of never reached Claude (the turn ended in an
+                                        error, the process exited, the watch or Stop ended it before any answer came):
+                                        what the message moved can be put back, so the next one carries it again
+  on_resent(thread)                     the same message went again by itself (RESEND_LOST, below), without on_turn
   on_compacted(thread, session_id)      the conversation was compacted (by /compact or by itself)
+  RESEND_LOST = True                    a message whose session Claude Code no longer has goes again at once, in a new
+                                        session, instead of ending in an error for the learner to retry
   WANTS_SESSION = True                  context_block gets session=<the thread's session id or None>
   epoch()                               a profile whose conversation can be reset elsewhere (another window, the
                                         other server): a change forgets the thread's session, and a page's session is
@@ -80,6 +86,9 @@ def receipts_of(v):
 
 
 IDLE_LEFT = 15 * 60  # a conversation with no new message this long after its last answer counts as paused
+# While Claude Code compacts the conversation (its status "compacting", by itself or by /compact) it may say nothing for a
+# long while: the watch allows this much silence then, instead of the profile's IDLE_LIMIT.
+COMPACT_LIMIT = 20 * 60
 
 # What a thread remembers between switches and restarts.
 THREAD_STATE = {"session_id": None, "hashes": {}, "prev_timed": False, "roleplay": None, "roleplay_count": 0, "epoch": None}
@@ -111,6 +120,11 @@ class Assistant:
         self.reply = None  # the text of the reply being written, for on_turn (None while a compaction runs)
         self.proc_epoch = None  # the thread's epoch when the running process started (a reset since: its reply isn't logged)
         self.finishing = None  # the turn whose result is in (its hooks run): nothing left to stop
+        # The message of the turn running now, while nothing of Claude's answer has come ((turn, text, page, origin,
+        # receipts), or None): a turn that ends before any answer never reached Claude (on_turn_lost), and a lost
+        # session's message can go again (RESEND_LOST).
+        self.asking = None
+        self.compacting = False  # Claude Code said it is compacting (status "compacting"), until its boundary
         self._enter("main")
 
     @property
@@ -168,6 +182,7 @@ class Assistant:
             if self.thread == thread:
                 self._kill()
                 self.busy = False
+                self.asking = None
                 self.streamed_messages.clear()
                 self._enter("main")
             self.threads.pop(thread, None)
@@ -289,6 +304,7 @@ class Assistant:
             self._kill()
             self.model = model or None
             self.busy = False
+            self.asking = None
             self.streamed_messages.clear()
             for k, v in THREAD_STATE.items():
                 setattr(self, k, dict(v) if isinstance(v, dict) else v)
@@ -303,6 +319,8 @@ class Assistant:
                 return
             self._kill()
             self.busy = False
+            lost = self._unanswered(self.turn)
+        self._lost_turn(lost)
         self._publish("assistant.done", {"stopped": True})
 
     def shutdown(self):
@@ -357,32 +375,75 @@ class Assistant:
                 # Switching models keeps the conversation by resuming it.
                 self.model = model or None
                 self._kill()
-            self._ready()
-            before = (self.hashes, self.prev_timed, self.roleplay, self.roleplay_count)
-            block, kind, sent, gone = self._context(page)
-            # Text starting with "/" is the learner's, never a Claude Code command (tutor.as_text adds a space).
-            content = f"{block}\n\n{text}" if block else self.learn.tutor.as_text(text)
-            self.busy = True
-            self.turn += 1
-            self.last_output = time.monotonic()
-            limit = getattr(self.learn.tutor, "IDLE_LIMIT", 0)  # (a profile's choice: Eszett's tutor sets it)
-            if limit:
-                threading.Thread(target=self._watch, args=(self.proc, self.turn, limit), daemon=True).start()
-            line = json.dumps({"type": "user", "message": {"role": "user", "content": content}})
-            try:
-                self.proc.stdin.write(line + "\n")
-                self.proc.stdin.flush()
-            except (BrokenPipeError, OSError):
-                self.busy = False
-                # It never got this message: the next one must send what this one would have.
-                self.hashes, self.prev_timed, self.roleplay, self.roleplay_count = before
-                raise RuntimeError("Could not reach the Claude process. " + "".join(self.stderr_tail[-5:]))
-            self.reply = []
+            block, kind, sent, gone = self._write(text, page, origin, receipts)
             learn, thread = self.learn, self.thread
         # (after the lock: the hook takes the profile's locks, and a profile's lock is never held while waiting for this one)
         self._hook(learn, "on_turn", thread, "user", text, origin, *((receipts,) if receipts else ()))
         self._publish("assistant.user", {"text": text, "origin": origin, "context": sent, "gone": gone, "kind": kind,
                                             "contextBlock": block, "roleplay": self.roleplay, **({"receipts": receipts} if receipts else {})})
+
+    def _write(self, text, page, origin, receipts):
+        """One message to the process (lock held, not busy): started when it isn't, the page's context put together, the
+        line written. -> (block, kind, sent, gone). RuntimeError when the process can't be reached (nothing moved)."""
+        self._ready()
+        before = (self.hashes, self.prev_timed, self.roleplay, self.roleplay_count)
+        block, kind, sent, gone = self._context(page)
+        # Text starting with "/" is the learner's, never a Claude Code command (tutor.as_text adds a space).
+        content = f"{block}\n\n{text}" if block else self.learn.tutor.as_text(text)
+        self.busy = True
+        self.turn += 1
+        self.last_output = time.monotonic()
+        self.compacting = False
+        limit = getattr(self.learn.tutor, "IDLE_LIMIT", 0)  # (a profile's choice: Eszett's tutor sets it)
+        if limit:
+            threading.Thread(target=self._watch, args=(self.proc, self.turn, limit), daemon=True).start()
+        line = json.dumps({"type": "user", "message": {"role": "user", "content": content}})
+        try:
+            self.proc.stdin.write(line + "\n")
+            self.proc.stdin.flush()
+        except (BrokenPipeError, OSError):
+            self.busy = False
+            # It never got this message: the next one must send what this one would have.
+            self.hashes, self.prev_timed, self.roleplay, self.roleplay_count = before
+            raise RuntimeError("Could not reach the Claude process. " + "".join(self.stderr_tail[-5:]))
+        self.reply = []
+        self.asking = (self.turn, text, page, origin, receipts)
+        return block, kind, sent, gone
+
+    def _unanswered(self, turn=None):
+        """The message of the turn that ends now, when nothing of Claude's answer came for it (lock held), and forget it:
+        (thread, profile, message) or None. turn: only that turn's."""
+        a, self.asking = self.asking, None
+        if not a or (turn is not None and a[0] != turn):
+            return None
+        return self.thread, self.learn, a
+
+    def _lost_turn(self, lost):
+        """A turn ended before Claude answered anything (_unanswered's lost, or None): the profile hears that its message
+        never reached the teacher (on_turn_lost), so what that message moved (Tandem: what the teacher has seen, the
+        catch-up after time away) is put back and goes with the next message. Outside the lock."""
+        if lost:
+            self._hook(lost[1], "on_turn_lost", lost[0])
+
+    def _resend(self, lost):
+        """A message whose session Claude Code no longer has (it cleans old transcripts up) goes again at once in a new
+        session, with the whole page (and Tandem's recap of the conversation so far), when its profile asks for it
+        (RESEND_LOST): the learner sees the answer, not an error to retry. Once. Outside the lock (its hooks take the
+        profile's locks). -> whether it went."""
+        if not lost or not getattr(lost[1], "RESEND_LOST", False):
+            return False
+        thread, learn, (_, text, page, origin, receipts) = lost
+        with self.lock:
+            if self.busy or self.thread != thread or self.session_id:
+                return False
+            self._kill()  # (a process that answered with the error may still be running: the new session is a new process)
+            try:
+                self._write(text, page, origin, receipts)
+            except RuntimeError:
+                return False
+            self.asking = None  # (once: a second lost session is the learner's to retry)
+        self._hook(learn, "on_resent", thread)
+        return True
 
     def compact(self, thread=None, session=None, epoch=None):
         """Summarise the conversation so far (Claude Code's /compact), freeing context; same session."""
@@ -398,6 +459,7 @@ class Assistant:
             self.busy = True
             self.turn += 1  # (a compaction may be silent for long: not watched)
             self.reply = None  # (its result is the summary, not a reply)
+            self.asking = None
             self.hashes = {}  # the summary drops the page details: the next message sends them all again
             try:
                 # The tutor's /compact, with its instructions: keep an open item's key, hints and fix out of the summary.
@@ -415,13 +477,17 @@ class Assistant:
             with self.lock:
                 if proc is not self.proc or turn != self.turn or not self.busy:
                     return
-                if time.monotonic() - self.last_output < limit:
+                # (Claude Code compacting the conversation by itself, inside this turn, may be silent for long)
+                quiet = max(limit, COMPACT_LIMIT) if self.compacting else limit
+                if time.monotonic() - self.last_output < quiet:
                     continue
                 self._kill()
                 self.busy = False
                 self.hashes = {}  # whether it took the message is unknown: the next one sends the whole page again
                 self._store()
-            self._publish("assistant.error", {"message": f"No answer for {limit // 60} minutes, so this reply was stopped. Your conversation is safe."})
+                lost = self._unanswered(turn)
+            self._lost_turn(lost)
+            self._publish("assistant.error", {"message": f"No answer for {quiet // 60} minutes, so this reply was stopped. Your conversation is safe."})
             self._publish("assistant.done", {"stopped": True, "timedOut": True})
             return
 
@@ -486,6 +552,10 @@ class Assistant:
             if was_busy and not lost:
                 self.hashes = {}  # whether it took the message is unknown: the next one sends the whole page again
                 self._store()
+            unanswered = self._unanswered() if was_busy else None
+        self._lost_turn(unanswered)
+        if lost and self._resend(unanswered):  # (a new session took the message: its answer comes as usual)
+            return
         if lost:
             self._publish("assistant.init", {"model": None, "session": None})
         if was_busy:
@@ -496,7 +566,14 @@ class Assistant:
 
     def _handle(self, msg):
         kind = msg.get("type")
+        if kind == "stream_event":
+            # (Claude is answering: the message reached it. A whole "assistant" message without a stream is Claude Code's
+            # own, an API error's text, which isn't an answer)
+            self.asking = None
+        if kind == "system" and msg.get("subtype") == "status":
+            self.compacting = msg.get("status") == "compacting"
         if kind == "system" and msg.get("subtype") == "compact_boundary":
+            self.compacting = False
             meta = msg.get("compact_metadata") or {}
             self.hashes = {}  # compacted (on its own, too): the summary drops the page, so the next message sends it all
             self._publish("assistant.compacted", {"before": meta.get("pre_tokens"), "after": meta.get("post_tokens")})
@@ -569,8 +646,11 @@ class Assistant:
                         # lost session and "Earlier messages" would otherwise show only the words)
                         if self.reply is not None:
                             short = name[len("mcp__tandem__"):]
+                            # (the profile may leave out what a result adds after the card's name: Coach.mark_text)
+                            keep = getattr(self.learn, "mark_text", None)
+                            m = (keep(short, t) if keep and not ev["isError"] else t)
                             self.reply.append(f"[{short}{' refused' if ev['isError'] else ''}"
-                                              f"{': ' + ' '.join(t.split())[:160] if t else ''}]")
+                                              f"{': ' + ' '.join(m.split())[:160] if m else ''}]")
                     self._publish("assistant.tool_result", ev)
         elif kind == "result":
             # Busy until done is out: a send let in earlier would switch the thread, and this turn's log line and done
@@ -589,6 +669,9 @@ class Assistant:
                 self.finishing = turn
                 full = getattr(learn.tutor, "FULL_RESULT", False)
                 lost = self._forget_lost_session(payload.get("message") or "")
+                unanswered = self._unanswered(turn) if msg.get("is_error") else None
+                self.asking = None
+                self.compacting = False
                 self._store()
                 if self.idle:
                     self.idle.cancel()
@@ -597,6 +680,13 @@ class Assistant:
                 self.idle.start()
             if full and not msg.get("is_error"):
                 payload["text"] = msg.get("result")
+            self._lost_turn(unanswered)
+            if lost and unanswered and getattr(learn, "RESEND_LOST", False):
+                with self.lock:
+                    if self.turn == turn:
+                        self.busy = False  # (free for the message to go again in a new session)
+                if self._resend(unanswered):
+                    return
             if lost:
                 self.hub.publish("assistant.init", {"model": None, "session": None, "thread": thread})
                 payload["message"] = "Claude Code no longer has this conversation (old ones are cleaned up), so the next message starts a new one."

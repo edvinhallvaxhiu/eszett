@@ -6,9 +6,10 @@ import { initTeacherMode, loadTeacherWindow, isTeacherMode, applyWidth, TEACHER_
 
 route(/^\/de$/, (v) => import("/language/js/today.js").then((m) => m.render(v)));
 route(/^\/de\/path$/, (v) => import("/language/js/path.js").then((m) => m.render(v)));
-route(/^\/de\/level\/([A-Z]\d)$/, // (any level: the page and the server know which exist)
-   (v, L) => import("/language/js/path.js").then((m) => m.renderLevelTest(v, L)));
-route(/^\/de\/unit\/([a-z0-9-]+)(?:\/(\w+))?(?:\?g=([a-z0-9-]+))?$/, (v, id, step, g) => import("/language/js/unit.js").then((m) => m.render(v, id, step, g)));
+// (?try=<when>: a result taken then, which Tandem's receipt opens)
+route(/^\/de\/level\/([A-Z]\d)(?:\?try=(\d+))?$/, // (any level: the page and the server know which exist)
+   (v, L, at) => import("/language/js/path.js").then((m) => m.renderLevelTest(v, L, at)));
+route(/^\/de\/unit\/([a-z0-9-]+)(?:\/(\w+))?(?:\?(?:g=([a-z0-9-]+)|try=(\d+)))?$/, (v, id, step, g, at) => import("/language/js/unit.js").then((m) => m.render(v, id, step, g, at)));
 route(/^\/de\/words\/([A-Z]\d)(?:\/([a-z0-9-]+))?$/, (v, L, pack) => import("/language/js/wordbank.js").then((m) => m.render(v, L, pack)));
 route(/^\/de\/review(?:\?(more|ahead))?$/, (v, mode) => import("/language/js/review.js").then((m) => m.render(v, mode || "")));
 route(/^\/de\/review\/cards$/, (v) => import("/language/js/review.js").then((m) => m.renderCards(v)));
@@ -27,7 +28,7 @@ route(/^\/de\/level\/([A-Z]\d)\/exam\/([a-z0-9-]+)$/, (v, L, id) => import("/lan
 route(/^\/de\/tests$/, (v) => import("/language/js/tests.js").then((m) => m.renderInventory(v)));
 route(/^\/de\/tests\/([a-z0-9-]+)$/, (v, id) => import("/language/js/tests.js").then((m) => m.renderTest(v, id)));
 route(/^\/de\/tests\/([a-z0-9-]+)\/([a-z0-9-]+)(?:\?(.*))?$/, (v, id, part, q) => import("/language/js/tests.js").then((m) => m.renderPart(v, id, part, q)));
-route(/^\/de\/mix\/([a-z0-9-]+)$/, (v, id) => import("/language/js/mix.js").then((m) => m.render(v, id)));
+route(/^\/de\/mix\/([a-z0-9-]+)(?:\?try=(\d+))?$/, (v, id, at) => import("/language/js/mix.js").then((m) => m.render(v, id, at)));
 route(/^\/de\/progress$/, (v) => import("/language/js/progress.js").then((m) => m.render(v)));
 route(/^\/de\/mind$/, (v) => import("/language/js/mind.js").then((m) => m.render(v)));
 route(/^\/de\/mind\/wiki(?:\/(.+))?$/, (v, path) => import("/language/js/mindwiki.js").then((m) => m.render(v, path)));

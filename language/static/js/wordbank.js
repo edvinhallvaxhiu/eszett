@@ -1,5 +1,5 @@
 // Deutsch · Word bank: a level's words beyond its units, in themed packs, learnt like a unit's words and then in Review.
-import { $, $$, esc, ICONS, pageContext, ring, refreshBadges, go } from "/js/core.js";
+import { $, $$, esc, ICONS, pageContext, ring, refreshBadges, go, inFront } from "/js/core.js";
 import { de, sayBtn, wordLine, foldText, studyKind, deThread, LEVEL_NAME, stopSpeaking, handInSpot } from "./common.js";
 import { learnSession, newBatch, learnBtns, batchFor, batchEnded, afterBatch } from "./unit.js";
 
@@ -73,9 +73,11 @@ function renderPack(view, L, pack, known, nw) {
     intro: $(".words-intro", view),
     post: (results, extra) => de(`wordbank/${pack.id}/words`, { results, ...extra }),
     // Painted again through the router, and only while this page is still the one on screen.
-    done: () => { refreshBadges(); if (host.isConnected) { batchEnded(`pack:${pack.id}`); go(location.hash); } } }, batchFor(e.currentTarget, today, unseen)); });
+    done: () => { refreshBadges(); if (host.isConnected && inFront(host)) { batchEnded(`pack:${pack.id}`); go(location.hash); } } }, batchFor(e.currentTarget, today, unseen)); });
   pageContext.set(() => ({ label: `Deutsch · ${pack.title}`, thread: deThread(), context: { page: `Word bank pack ${pack.title} (${L})`, words: pack.words.map((w) => `${w.de} = ${w.en}`).join("; ") },
     suggestions: ["Quiz me on these words.", "Make a short story with these words."] }));
-  // (the router calls unmount: leaving mid-session saves what was learnt and drops the session's key handler)
-  return { unmount() { off?.(); stopSpeaking(); } };
+  // (the router calls unmount: leaving mid-session saves what was learnt and drops the session's key handler. Tandem:
+  // behind another card, or with the panel closed, a batch under way sleeps where it is, its voice stopped, as a unit's
+  // words step does)
+  return { unmount() { off?.(); stopSpeaking(); }, park() { stopSpeaking(); return true; } };
 }

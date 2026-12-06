@@ -34,7 +34,7 @@ let set = { hash: null, kind: "study" };
 /** This page's kind of study (until the route changes). */
 export function studyKind(k) { set = { hash: location.hash, kind: k }; }
 export const currentKind = () => (set.hash === location.hash ? set.kind : routeKind(location.hash));
-// (a page that goes to sleep behind another of Tandem's tabs keeps its kind for when it comes forward, at its address
+// (a page that goes to sleep behind another of Tandem's cards keeps its kind for when it comes forward, at its address
 // then; the page in front gets its own back after a page that loaded too late set another)
 onPark({ save: () => ({ ...set }), put: (s, waking) => { if (s) set = waking ? { hash: location.hash, kind: s.kind } : s; } });
 

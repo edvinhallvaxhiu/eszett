@@ -521,10 +521,10 @@ export const CORE_EXERCISES = 10;
 /* The exercise the learner is on, for the assistant: what's asked, and once they've answered, their answer and the key. */
 let activeEx = null;
 export const setActiveExercise = (a) => { activeEx = a; };
-/* A page that goes to sleep behind another of Tandem's tabs (core.js onPark) takes its exercise with it, so the teacher
+/* A page that goes to sleep behind another of Tandem's cards (core.js onPark) takes its exercise with it, so the teacher
    reads the front tab's (a box asleep is still in the document, and inert), and the German voice stops. The study clock
-   still runs for the tab in front: naps keeps how long each box slept on it, so a page's own count (pageSecs: a card's,
-   a batch's, a set's) leaves out the time spent in another tab. */
+   still runs for the card on stage: naps keeps how long each box slept on it, so a page's own count (pageSecs: a card's,
+   a batch's, a set's) leaves out the time spent on another card. */
 const parkedEx = new WeakMap(); // a box asleep -> the exercise it had
 const naps = new WeakMap(); // a box -> {slept: seconds of the study clock it slept, since: when it went to sleep, or null}
 onPark({
@@ -541,7 +541,7 @@ onPark({
     if (z?.since != null) { z.slept += activeSecs() - z.since; z.since = null; }
   },
 });
-/** The study clock (activeSecs) as the page that el is in counts it: less the time it slept behind another tab. */
+/** The study clock (activeSecs) as the page that el is in counts it: less the time it slept behind another card. */
 export function pageSecs(el) {
   const now = activeSecs();
   for (let n = el; n; n = n.parentElement) {
@@ -566,7 +566,13 @@ export function exerciseContext() {
 }
 const shuffle = (arr, seed = 1) => { const a = [...arr]; let s = seed; for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor((s / 233280) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-/** Render one exercise into host. onResult({ok, answer, judged}) once it's checked. Returns {focus, check}. */
+/** What an answer's request tells Tandem of it (deutsch.py log_answer): what was asked, what they wrote, the key, its
+    point, and whether it is Claude's word on an answer given a moment ago (counted as that answer's verdict, not one
+    more). The manual course keeps what it kept: these only go to answers.jsonl. */
+export const answerOf = (r) => ({ item: r.item, answer: r.answer, expected: r.expected, topic: r.topic, judged: !!r.judged });
+
+/** Render one exercise into host. onResult({ok, answer, judged, topic, item, expected}) once it's checked (item: what it
+    asked; expected: its key). Returns {focus, check}. */
 export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered = null, restore = null } = {}) {
   host.classList.add("ex");
   const label = `<div class="ex-top"><span class="eyebrow">${[n, ex.type === "choice" ? "" : TYPE_LABEL[ex.type]].filter(Boolean).join(" · ")}</span>${ex.hint ? `<button class="hint-btn" type="button">Hint</button>` : ""}</div>`;
@@ -593,6 +599,7 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
   const result = $(".ex-result", host), more = $(".ex-more", host), checkBtn = $(".ex-check", host);
   let done = false;
   const me = { host, ex, topic };
+  const item = String(ex.prompt || (ex.words || []).join(" / ")).slice(0, 300);
   const activate = () => setActiveExercise(me);
   host.addEventListener("focusin", activate);
   host.addEventListener("pointerdown", activate);
@@ -621,10 +628,10 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
         more.insertAdjacentHTML("afterbegin", `<div class="judge ${r.correct ? "ok" : "bad"}">${r.correct ? `${ICONS.check} <b>Claude: that's right too.</b>` : `<b>Claude:</b>`} ${esc(r.explain)}${r.better && !r.correct ? `<div>Better: <b class="de-text">${esc(r.better)}</b></div>` : ""}</div>`);
         me.ok = r.correct;
         if (r.correct) { host.classList.add("is-right"); host.classList.remove("is-wrong"); result.innerHTML = `<span class="ok-text">${ICONS.check} Richtig!</span>`; }
-        onResult?.({ ok: r.correct, answer, judged: true, topic: r.topic || topic });
+        onResult?.({ ok: r.correct, answer, judged: true, topic: r.topic || topic, item, expected: right });
       } catch (err) { b.disabled = false; b.textContent = "Try asking again"; toast(err.message); }
     });
-    onResult?.({ ok, answer, topic, judged });
+    onResult?.({ ok, answer, topic, judged, item, expected: right });
   };
 
   const checkNow = () => {
@@ -709,12 +716,39 @@ export function sittingDone(body) {
 /** In Tandem, the quiet offer to hand this page's work in to the teacher, where the page reaches a natural end (an
     exercise set's last one, a batch of words, a sitting, a step marked done), after the page's own next actions: beside
     them in a row, or `below` a row whose buttons share its width. "" in the manual course, whose buttons stay as they
-    are. It starts hidden: teacher-mode.js shows it while the tab in front has something new to hand in, and its click
-    is that tab's Hand in (the panel header's button). */
+    are. It starts hidden: teacher-mode.js shows it while the card on stage has something new to hand in, and its click
+    is that card's Hand in (the button in the card's foot). */
 export function handInSpot({ below = false } = {}) {
   if (!inTandem()) return "";
   setTimeout(() => window.dispatchEvent(new Event("tandem-handin-spot")), 0); // (once the page has put it in place)
   return `<button class="btn ghost tm-handin-inline${below ? " below" : ""}" type="button" hidden>Hand in to your teacher</button>`;
+}
+
+/** A result taken earlier, as its page shows it when a receipt in Tandem's chat opens it (?try=<when>): the score,
+    passed or not, when, and the points it missed. The page's own Start stays as it was. */
+export function pastResult({ score, head, ts, missed = [] }) {
+  return `<section class="card check-result past-result ${head.pass ? "pass" : ""}">
+    <div class="big-score">${Math.round((score || 0) * 100)}%</div>
+    <h2>${esc(head.text)}</h2>
+    <p>${ts ? `${esc(head.what)}, ${esc(fmtDate(ts * 1000))}.` : ""}${missed?.length ? ` To look at again: <b>${missed.map(esc).join(", ")}</b>.` : ""}</p></section>`;
+}
+
+/* ---------- a live transcript that follows its newest line ---------- */
+/** A transcript growing at its end (a conversation's turns): follow() keeps its newest line in view only while the
+    learner is at its end, as a chat does; once they scroll back up to read, it stays where they are until they come
+    back down (R43: a page never moves under the learner by itself). Its own scrolls don't count as theirs. */
+export function followEnd(scroller, { smooth = false } = {}) {
+  let atEnd = true, mine = 0;
+  scroller?.addEventListener("scroll", () => {
+    if (Date.now() - mine < 700) return; // (the scroll it made itself, still on its way)
+    atEnd = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 60;
+  }, { passive: true });
+  return () => {
+    if (!scroller || !atEnd) return;
+    mine = Date.now();
+    if (smooth) scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" });
+    else scroller.scrollTop = scroller.scrollHeight;
+  };
 }
 
 /* ---------- small pieces ---------- */
