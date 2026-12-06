@@ -1,7 +1,8 @@
-// Deutsch · Saved: Playground cards saved to do again, filtered by skill and level. A drill opens on its own page,
-// fresh each time; every attempt is kept (and counts as evidence, like the card did in its session).
+// Deutsch · Saved: cards saved to do again (a Playground session's, or Tandem's teacher's), filtered by skill and level.
+// A drill opens on its own page, fresh each time; every attempt is kept (and counts as evidence, like the card did in its
+// session). In Tandem the teacher looks them up (look_up saved, get_result saved:<id>): the page says only what is live.
 import { $, $$, esc, icon, ICONS, pageContext, toast, confirmDialog, go, store, ago } from "/js/core.js";
-import { de, job, deThread, ownKey, studyKind, LEVELS, hubTabs } from "./common.js";
+import { de, job, deThread, ownKey, studyKind, LEVELS, hubTabs, inTandem } from "./common.js";
 import { renderCard, TYPES, CATEGORIES, scoreBadge } from "./cards/index.js";
 import { imageUrl, KIND_OF } from "./playground.js";
 
@@ -45,7 +46,9 @@ async function list(view) {
   lvl.onchange = () => { f.level = lvl.value; store.set(ownKey("drills.level"), f.level); paint(); };
   $(".dr-q", view).oninput = (e) => { f.q = e.target.value.trim(); paint(); };
   paint();
-  pageContext.set(() => ({ label: "Deutsch · Saved", thread: deThread(), context: { page: "Eszett: Saved (Playground cards to do again)" } }));
+  pageContext.set(() => ({ label: "Deutsch · Saved", thread: deThread(), context: { page: "Eszett: Saved (cards kept to do again: the Playground's and the teacher's)",
+    shown: `${drills.length} saved` + (f.cat !== "all" || f.level !== "all" || f.q ? `; filtered to ${[f.cat !== "all" ? CATEGORIES[f.cat]?.[0] : "", f.level !== "all" ? f.level : "", f.q ? `"${f.q}"` : ""].filter(Boolean).join(", ")}` : "")
+      + (inTandem() ? " (look_up saved lists them with ids)" : "") } }));
 }
 
 async function drill(view, id) {
@@ -83,9 +86,17 @@ async function drill(view, id) {
     toast("Removed from Saved");
     go("#/de/drills");
   };
+  // (an attempt as the teacher reads it: the score and summary, then each mistake, then what they wrote or said; the
+  // tries before it. In Tandem the card itself is a lookup away, get_result saved:<id>, so the message carries only its line)
+  const pc = (x) => (typeof x === "number" ? `${Math.round(x * 100)}%` : "done");
+  const attemptText = (a) => `${pc(a.score)}. ${a.summary || ""}`
+    + ((a.errors || []).length ? `\nErrors:\n${a.errors.slice(0, 6).map((e) => `- ${e.wrong} → ${e.right}${e.topic ? ` (${e.topic})` : ""}`).join("\n")}` : "")
+    + (a.answers?.text || a.answers?.transcript ? `\nTheir answer: ${String(a.answers.text || a.answers.transcript).slice(0, 400)}` : "");
   pageContext.set(() => ({ label: `Saved · ${d.title || d.type}`, thread: deThread(),
-    context: { page: `Eszett: a saved drill (${d.type}, ${d.level}) the learner is doing again`, drill: JSON.stringify(d.spec).slice(0, 4000),
-      ...(attempt ? { attempt: JSON.stringify(attempt).slice(0, 1500), note: "They've submitted this drill: explain fully." }
+    context: { page: `Eszett: a saved card (${d.type}, ${d.level}) the learner is doing again`,
+      drill: inTandem() ? `${d.id} · ${d.type} · ${d.level} · "${d.title || ""}"${d.spec.intro ? `: ${d.spec.intro}` : ""} (the whole card: get_result saved:${d.id})` : JSON.stringify(d.spec).slice(0, 4000),
+      attempts: d.attempts.length ? `${d.attempts.length}: ${d.attempts.slice(-6).map((a) => pc(a.score)).join(", ")}` : "none yet",
+      ...(attempt ? { attempt: attemptText(attempt).slice(0, 1500), note: "They've submitted this drill: explain fully." }
         : { note: "A graded drill: don't give its answers away before they submit; nudge, then hint." }) } }));
   return { unmount() { handle?.destroy(); } };
 }

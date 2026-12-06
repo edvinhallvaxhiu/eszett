@@ -1,23 +1,16 @@
 // Deutsch · Write: a writing task, Claude's feedback (corrections, Goethe criteria, a model text), then a rewrite.
 import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, store, renderMarkdown, mayFocus } from "/js/core.js";
-import { de, job, sayBtn, bandName, studyKind, activeSecs, diffWords, deThread, ownKey, hubTabs, fold, fmtDate, fmtDuration, hardBreaks } from "./common.js";
+import { de, job, sayBtn, bandName, studyKind, activeSecs, diffWords, deThread, ownKey, hubTabs, fold, fmtDate, fmtDuration, hardBreaks, inTandem } from "./common.js";
 
 const CRITERIA = { task: "Task", coherence: "Coherence", vocabulary: "Vocabulary", structures: "Structures" };
-// The writing part of each level's Goethe exam, in its real format and word counts (from the official Modellsätze).
-const FREE = {
-  A1: [{ label: "Teil 1: ein Formular ausfüllen", task_en: "Goethe A1 Schreiben Teil 1: help a friend with a form. The situation gives you the five details missing from the form: write them one per line, e.g. Alter: …", task_de: "Ihr Freund Karim Haddad aus Damaskus ist 34 Jahre alt. Er wohnt in der Bahnhofstraße 12 in Bremen. Im Mai möchte er an der Volkshochschule einen Deutschkurs machen. Er hat keine Kreditkarte. Im Anmeldeformular fehlen fünf Informationen. Schreiben Sie die fünf Informationen.", points: ["Geburtsort", "Alter", "Straße, Hausnummer", "Kursbeginn (Monat)", "Zahlungsweise: bar oder Kreditkarte"], min_words: 5 },
-       { label: "Teil 2: eine kurze Mitteilung", task_en: "Goethe A1 Schreiben Teil 2: you are ill and can't go to your German course tomorrow. Write to your teacher, Frau Bauer, about 30 words: one or two sentences for each point, with a greeting and a closing.", task_de: "Sie sind krank und können morgen nicht zum Deutschkurs kommen. Schreiben Sie an Ihre Lehrerin, Frau Bauer. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Schreiben Sie auch eine Anrede und einen Gruß.", points: ["Warum schreiben Sie?", "Bitten Sie: die Hausaufgaben per E-Mail.", "Fragen Sie: Wann ist der nächste Kurs?"], min_words: 30 }],
-  A2: [{ label: "Teil 1: eine SMS", task_en: "Goethe A2 Schreiben Teil 1: you're on the bus and your friend Daniel is waiting for you in a café. Write him a text message of 20-30 words, on all three points.", task_de: "Sie sind im Bus. Ihr Freund Daniel wartet im Café auf Sie. Schreiben Sie Daniel eine SMS. Schreiben Sie 20–30 Wörter. Schreiben Sie zu allen drei Punkten.", points: ["Sagen Sie, dass Sie später kommen.", "Schreiben Sie, warum.", "Nennen Sie einen neuen Treffpunkt und eine neue Uhrzeit."], min_words: 20 },
-       { label: "Teil 2: eine E-Mail", task_en: "Goethe A2 Schreiben Teil 2: your neighbour, Frau Schubert, is going on holiday for two weeks and has asked you to water her plants. Write her an e-mail of 30-40 words, on all three points.", task_de: "Ihre Nachbarin, Frau Schubert, fährt zwei Wochen in Urlaub. Sie hat Sie gefragt: Können Sie ihre Blumen gießen? Schreiben Sie Frau Schubert eine E-Mail. Schreiben Sie 30–40 Wörter. Schreiben Sie zu allen drei Punkten.", points: ["Sagen Sie, dass Sie gern helfen.", "Fragen Sie, wie oft Sie die Blumen gießen sollen.", "Schreiben Sie, wann Sie den Schlüssel abholen."], min_words: 30 }],
-  B1: [{ label: "Aufgabe 1: eine persönliche E-Mail", task_en: "Goethe B1 Schreiben Aufgabe 1 (20 minutes): you moved a month ago, and a friend who was ill couldn't help. Write an e-mail of about 80 words on all three points, with a greeting, an opening, the points in order and a closing.", task_de: "Sie sind vor einem Monat umgezogen. Ein Freund konnte Ihnen nicht helfen, weil er krank war. Schreiben Sie eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss).", points: ["Beschreiben Sie: Wie war der Umzug?", "Begründen Sie: Was gefällt Ihnen an der neuen Wohnung besonders?", "Machen Sie einen Vorschlag für einen Besuch."], min_words: 80 },
-       { label: "Aufgabe 2: ein Forumsbeitrag", task_en: "Goethe B1 Schreiben Aufgabe 2 (25 minutes): you saw a TV discussion on 'Children and smartphones'. In the programme's online guest book, Sven writes: 'Vor zwölf braucht kein Kind ein Smartphone. Die Kinder sollen draußen spielen!' Write your opinion, about 80 words.", task_de: "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Kinder und Smartphones“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung: „Vor zwölf braucht kein Kind ein Smartphone. Die Kinder sollen draußen spielen!“ (Sven) Schreiben Sie nun Ihre Meinung zum Thema (circa 80 Wörter).", points: ["Ihre Meinung", "Gründe", "ein Beispiel"], min_words: 80 },
-       { label: "Aufgabe 3: eine kurze höfliche E-Mail", task_en: "Goethe B1 Schreiben Aufgabe 3 (15 minutes): your landlord, Herr Vogel, has invited you to a meeting about the new heating, but you can't come. Write him a polite e-mail of about 40 words, with a greeting and a closing.", task_de: "Ihr Vermieter, Herr Vogel, hat Sie zu einem Gespräch über die neue Heizung eingeladen. Zu dem Termin können Sie aber nicht kommen. Schreiben Sie an Herrn Vogel. Entschuldigen Sie sich höflich und berichten Sie, warum Sie nicht kommen können. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss.", points: ["Entschuldigung", "Grund", "Anrede und Gruß"], min_words: 40 }],
-  B2: [{ label: "Teil 1: ein Forumsbeitrag", task_en: "Goethe B2 Schreiben Teil 1 (suggested 50 minutes): a forum post on working from home, about 150 words, on all four points, with an introduction and a conclusion.", task_de: "Sie schreiben einen Forumsbeitrag zum Thema Homeoffice. Denken Sie an eine Einleitung und einen Schluss. Schreiben Sie circa 150 Wörter.", points: ["Äußern Sie Ihre Meinung zum Homeoffice.", "Nennen Sie Gründe, warum so viele Menschen von zu Hause arbeiten möchten.", "Nennen Sie andere Möglichkeiten, Arbeit und Privatleben zu verbinden.", "Nennen Sie Vorteile dieser anderen Möglichkeiten."], min_words: 150 },
-       { label: "Teil 2: eine Nachricht", task_en: "Goethe B2 Schreiben Teil 2 (suggested 25 minutes): your course leader, Frau Arnold, has asked you to help organise the summer party, but you have an exam that week. Write her a message of about 100 words on all four points, in a suitable order, with a greeting and a closing.", task_de: "Ihre Kursleiterin, Frau Arnold, hat Sie gebeten, bei der Organisation des Sommerfests zu helfen. In dieser Woche haben Sie aber eine wichtige Prüfung. Schreiben Sie eine Nachricht an Frau Arnold. Überlegen Sie sich eine passende Reihenfolge für die Inhaltspunkte. Vergessen Sie nicht Anrede und Gruß. Schreiben Sie circa 100 Wörter.", points: ["Beschreiben Sie Ihre Situation.", "Bitten Sie um Verständnis.", "Zeigen Sie Verständnis für die Lage von Frau Arnold.", "Machen Sie einen Vorschlag, wie Sie trotzdem helfen können."], min_words: 100 }],
-  C1: [{ label: "Teil 1: ein Forumsbeitrag", task_en: "Goethe C1 Schreiben Teil 1 (suggested 50 minutes): for an internet forum on study and careers, write a contribution of about 230 words to the discussion on AI at university, on all four points.", task_de: "Für das Internetforum Studium & Beruf verfassen Sie einen Diskussionsbeitrag zum Thema „Künstliche Intelligenz im Studium: Hilfe oder Gefahr?“. Schreiben Sie circa 230 Wörter. Bei der Bewertung wird darauf geachtet, wie genau die Inhaltspunkte bearbeitet sind, wie korrekt der Text ist und wie gut die Sätze und Abschnitte sprachlich miteinander verknüpft sind.", points: ["Erklären Sie, warum immer mehr Studierende KI-Programme nutzen.", "Argumentieren Sie anhand eines Beispiels für oder gegen ihren Einsatz.", "Nennen Sie Gründe, die gegen eine Nutzung in Prüfungen sprechen.", "Erläutern Sie, wie Hochschulen damit umgehen könnten."], min_words: 230 },
-       { label: "Teil 2: eine (halb-)formelle E-Mail", task_en: "Goethe C1 Schreiben Teil 2 (suggested 25 minutes): you attended a conference that was badly organised in places. Write an e-mail of about 120 words to the organiser, Frau Dr. Seidel, on all four points, in a suitably polite register.", task_de: "Sie haben an einer Fachtagung teilgenommen. Inhaltlich war sie anregend, die Organisation ließ aber zu wünschen übrig. Schreiben Sie eine E-Mail an die Organisatorin, Frau Dr. Seidel. Schreiben Sie circa 120 Wörter.", points: ["Eröffnen Sie Ihr Schreiben höflich, indem Sie das Gelungene würdigen.", "Nennen Sie Mängel und deren Folgen anhand von Beispielen.", "Beschreiben Sie, unter welchen Bedingungen Sie wieder teilnehmen würden.", "Machen Sie einen konkreten Verbesserungsvorschlag."], min_words: 120 }],
-};
-const FREE_MINUTES = { A1: 20, A2: 30, B1: 60, B2: 75, C1: 75 }; // the exam's whole writing part
+// The writing part of each level's Goethe exam, in its real format and word counts (content/exams/schreiben.json,
+// deutsch.py writing_tasks: the teacher in Tandem looks the same tasks up): {minutes: the exam's whole writing part per
+// level, tasks: per level}. Read once.
+let examTasks = null;
+const loadExamTasks = () => (examTasks ||= de("writing/tasks").catch((e) => { examTasks = null; throw e; }));
+// Tandem: the Write page is drawn again whenever it comes back on stage (it doesn't sleep), so the text last marked on a
+// task comes back with its feedback, ready for the rewrite, for this long. The manual course starts each task afresh.
+const KEEP_MS = 12 * 3600 * 1000;
 
 /** A writing task in host: the task, a text box, then Claude's feedback. Returns a cleanup function. */
 /** What the assistant sees of the task open on this page: the task, the draft, and the feedback on it (or {} with none open). */
@@ -27,18 +20,30 @@ export function writingContext() {
   if (!writing || !box) return {};
   const { t, rec } = writing, f = rec?.feedback;
   return { task: taskText(t), draft: box.value || "(nothing written yet)",
-    ...(f ? { feedback: `${f.summary || ""}\n${(f.errors || []).map((e) => `${e.wrong} → ${e.right}: ${e.why}`).join("\n")}${rec.text === box.value ? "" : "\n(This feedback is on an earlier version of the draft.)"}` } : {}) };
+    ...(f ? { feedback: `${f.summary || ""}\n${(f.errors || []).map((e) => `${e.wrong} → ${e.right}${e.topic ? ` (${e.topic})` : ""}: ${e.why}`).join("\n")}${rec.text === box.value ? "" : "\n(This feedback is on an earlier version of the draft.)"}`,
+      marked: markedLine(rec) } : {}) };
 }
 
+/** A marked text in one line for the teacher: its id, the level it showed, the four criteria, the next focus. */
+const markedLine = (rec) => {
+  const f = rec.feedback || {};
+  return `write:${rec.id}, level shown ${bandName(f.band)}; ${Object.entries(CRITERIA).map(([k, l]) => `${l.toLowerCase()} ${f.scores?.[k] ?? "?"}/4`).join(", ")}`
+    + `${f.next_focus ? `; next focus: ${f.next_focus}` : ""}${rec.rewrite_of ? `; a rewrite of write:${rec.rewrite_of}` : ""}`;
+};
+
 /** Tandem (teacher-mode.js openInPanel): the feedback on a text the learner just asked for is on the page, being read. */
-export const writingReading = () => !!writing?.rec && !!writing.host?.isConnected && !!$(".feedback", writing.host);
+// (fresh: asked for here; feedback drawn again with its text, for the rewrite, is no result just submitted)
+export const writingReading = () => !!writing?.fresh && !!writing.host?.isConnected && !!$(".feedback", writing.host);
 
 // The task as Claude marks it: the situation, the letter answered (a practice test's) and its closing instruction.
-const taskText = (t) => `${[t.task_de, t.text, t.after].filter(Boolean).join("\n\n")} (${t.task_en})`;
+const taskText = (t) => `${[t.task_de, t.text, t.after].filter(Boolean).join("\n\n")}${t.task_en ? ` (${t.task_en})` : ""}`;
 
+/** t: the task ({task_de, task_en, points, min_words, unit?, level, kind?, label?, title?, testout?, minutes?, onDone?});
+    t.rec: a past text of it to write again (its text in the box, its feedback under it: ?rewrite=1). */
 export function writeTask(host, t) {
   writing = { t, rec: null };
   const draftKey = ownKey(`draft.${t.test ? `test.${t.test}` : t.unit || "free"}${t.testout ? ".testout" : ""}.${(t.task_en || "").slice(0, 40)}`);
+  const keptKey = `${draftKey}.fb`; // (Tandem: the text last marked on this task, {id, at, text})
   const started = Date.now();
   let from = activeSecs(); // (the time at it since it opened, or since the last feedback: what Tandem's report says)
   const about = [t.testout ? "Test out" : "", t.min_words ? `at least ${t.min_words} words` : "", t.minutes ? `<span class="wt-clock"></span>` : ""].filter(Boolean).join(" · ");
@@ -46,7 +51,7 @@ export function writeTask(host, t) {
       <div class="card-head"><h3>${t.test ? esc(t.label) : "Writing task"}</h3>${host.closest(".de-unit") ? "" : `<span class="chip">${esc(t.level || "")}</span>`}<span class="muted small">${about}</span></div>
       <p class="de-text"><b>${esc(t.task_de)}</b></p>
       ${t.text ? `<div class="md-render exam-text de-text write-letter">${renderMarkdown(hardBreaks(t.text))}</div>` : ""}
-      <p class="muted">${esc(t.task_en)}</p>
+      ${t.task_en ? `<p class="muted">${esc(t.task_en)}</p>` : ""}
       ${t.points?.length ? `<div class="chips">${t.points.map((p) => `<span class="chip">${esc(p)}</span>`).join("")}</div>` : ""}
       ${t.after ? `<p class="de-text small">${esc(t.after)}</p>` : ""}
       <textarea class="write-box de-text" rows="10" spellcheck="false" placeholder="Schreib hier… (spellcheck is off on purpose)"></textarea>
@@ -55,7 +60,28 @@ export function writeTask(host, t) {
   const box = $(".write-box", host), btn = $("#fb-btn", host), wc = $(".wc", host);
   box.value = store.get(draftKey, "");
   const count = () => { const n = (box.value.trim().match(/\S+/g) || []).length; wc.textContent = `${n} word${n === 1 ? "" : "s"}`; btn.disabled = n < Math.min(10, t.min_words || 10); store.set(draftKey, box.value); return n; };
-  box.oninput = count; count();
+  box.oninput = count;
+  // The text marked last, back with its feedback: a past text to write again, or (Tandem) this task's latest. A kept one
+  // past its time, or outside Tandem, goes, and with it the draft when it is still that text (the manual course's box
+  // starts empty after feedback, as it always has).
+  const marked = (rec) => {
+    if (writing?.t !== t || !host.isConnected || !rec?.feedback) return;
+    showFeedback($(".fb-host", host), rec, box);
+    writing = { t, rec, host };
+    btn.innerHTML = `${ICONS.spark}Check again`;
+    pageContext.changed();
+  };
+  const kept = store.get(keptKey, null);
+  if (t.rec) {
+    if (!(kept?.id === t.rec.id && box.value)) box.value = t.rec.text || "";
+    marked(t.rec);
+  } else if (kept?.id && inTandem() && Date.now() - (kept.at || 0) < KEEP_MS) {
+    de("writing/" + kept.id).then(marked).catch(() => {});
+  } else if (kept) {
+    store.set(keptKey, null);
+    if (box.value === kept.text) box.value = "";
+  }
+  count();
   if (t.minutes) { // the exam's time, counted down; nothing is taken away at the end
     const clock = $(".wt-clock", host), end = started + t.minutes * 60000;
     const tick = () => {
@@ -70,12 +96,17 @@ export function writeTask(host, t) {
     btn.disabled = true;
     btn.innerHTML = `<span class="spark spin">${ICONS.spark}</span>Claude is reading…`;
     try {
+      // (what it was written for, kept with the text: the kind of task and the task itself; and the marked text of this
+      // task it rewrites, when one was in the box: Check again after feedback, or a past text opened to write again)
+      const before = writing?.t === t ? writing.rec?.id : null;
       const rec = await job("write", { unit: t.unit, level: t.level, task: taskText(t), points: t.points, text: box.value, minutes: Math.round((Date.now() - started) / 60000), active: Math.round(activeSecs() - from),
+        kind: t.kind, label: t.label, task_de: t.task_de, task_en: t.task_en, min_words: t.min_words, ...(before ? { rewrite_of: before } : {}),
         ...(t.testout ? { testout: true } : {}), ...(t.title ? { title: t.title } : {}) });
       from = activeSecs();
       showFeedback($(".fb-host", host), rec, box);
-      writing = { t, rec, host };
-      store.set(draftKey, "");
+      writing = { t, rec, host, fresh: true };
+      if (inTandem()) store.set(keptKey, { id: rec.id, at: Date.now(), text: box.value });
+      else store.set(draftKey, "");
       t.onDone?.(rec);
       refreshBadges();
     } catch (e) { toast(e.message); }
@@ -121,10 +152,11 @@ export function showFeedback(host, rec, box) {
 
 export async function render(view, id, q) {
   studyKind("write");
-  if (id) return renderOne(view, id);
   const params = new URLSearchParams(q || "");
-  if (params.get("test")) return renderTest(view, params.get("test"), params.get("part"));
-  const [s, hist, syl] = await Promise.all([de("state"), de("writing"), de("syllabus")]);
+  if (id) return renderOne(view, id, params.get("rewrite") === "1");
+  if (params.get("test")) return renderTest(view, params.get("test"), params.get("part"), +params.get("task") || 0);
+  const [s, hist, syl, ex] = await Promise.all([de("state"), de("writing"), de("syllabus"), loadExamTasks()]);
+  const FREE = ex.tasks, FREE_MINUTES = ex.minutes;
   // #/de/write?level=B2 (from a level test): that level's exam tasks, whatever level the learner is on.
   const exam = FREE[params.get("level")] ? params.get("level") : null;
   const lvl = exam || s.level;
@@ -152,15 +184,28 @@ export async function render(view, id, q) {
   // (the task comes into view with its box ready, unless the page was opened for the learner while they were in the
   // chat, ?unit= from Tandem's teacher: then it stays where it is and leaves the keyboard where it was, R13, R43)
   const open = async (t) => { writeTask(host, t); if (mayFocus()) { host.scrollIntoView({ block: "start" }); $(".write-box", host).focus(); } };
+  // (kind: what the text is written for, kept with it, deutsch.py WRITE_KINDS; a unit's task is its unit's)
+  const openUnit = async (uid) => { const d = await de("unit/" + uid); return open({ unit: d.unit.id, level: d.unit.level, ...d.unit.write, onDone: () => de(`unit/${d.unit.id}/step`, { step: "write", end: true }) }); };
+  const openExam = (i) => open({ level: lvl, kind: exam ? "pruefung" : "exam", ...(FREE[lvl] || FREE.A1)[i], onDone: exam ? (rec) => reportPart(host, exam, rec) : undefined });
+  const openFree = () => open({ level: lvl, kind: "free", task_en: "Write about anything: your day, an opinion, a story.", task_de: "Freies Schreiben", points: [], min_words: 20 });
   $$(".task-row, .lb-suggest [data-free]", view).forEach((b) => b.onclick = async () => {
-    if (b.dataset.unit) { const d = await de("unit/" + b.dataset.unit); return open({ unit: d.unit.id, level: d.unit.level, ...d.unit.write, onDone: () => de(`unit/${d.unit.id}/step`, { step: "write", end: true }) }); }
-    if (b.dataset.free) return open({ level: lvl, ...(FREE[lvl] || FREE.A1)[+b.dataset.free], onDone: exam ? (rec) => reportPart(host, exam, rec) : undefined });
-    open({ level: lvl, task_en: "Write about anything: your day, an opinion, a story.", task_de: "Freies Schreiben", points: [], min_words: 20 });
+    if (b.dataset.unit) return openUnit(b.dataset.unit);
+    if (b.dataset.free) return openExam(+b.dataset.free);
+    openFree();
   });
-  if (params.get("unit")) view.querySelector(`.task-row[data-unit="${CSS.escape(params.get("unit"))}"]`)?.click();
-  pageContext.set(() => ({ label: "Deutsch · Write", thread: deThread(),
-    context: { page: "Deutsch hub: Write", draft: "(no task open)", ...writingContext() },
-    suggestions: ["How do I structure a forum post?", "Give me useful phrases for giving my opinion.", "Check my sentence before I submit."] }));
+  // An address that names a task opens it, whether or not the page lists it (Tandem's teacher, agentic.py page_label):
+  // ?unit=<id> a unit's task (also one not started, or not among the last six), ?free=1 free writing, ?exam=<n> the n-th
+  // exam-style task at their level, ?level=<L>&task=<n> the n-th task of that Prüfung.
+  const nth = +(exam ? params.get("task") : params.get("exam")) - 1;
+  if (params.get("unit")) openUnit(params.get("unit")).catch((e) => toast(e.message));
+  else if (params.get("free") === "1" && !exam) openFree();
+  else if (nth >= 0 && (FREE[lvl] || FREE.A1)[nth]) openExam(nth);
+  // A Prüfung's Schreiben: each text's criteria count for that level's Schreiben part (best kept), so until Claude has
+  // marked it, the tutor treats it as the exam it is.
+  pageContext.set(() => ({ label: "Deutsch · Write", thread: deThread(), ...(exam ? { examMode: !!$(".write-box") && !writing?.rec } : {}),
+    context: { page: exam ? `Deutsch hub: Write, the Schreiben of the ${exam} Prüfung (a text's criteria count for that level's Schreiben part, the best kept; 60% passes it)` : "Deutsch hub: Write",
+      draft: "(no task open)", ...writingContext() },
+    suggestions: exam ? [] : ["How do I structure a forum post?", "Give me useful phrases for giving my opinion.", "Check my sentence before I submit."] }));
 }
 
 /** A task opened from a Prüfung: its score counts for the level's Schreiben part (criteria 0-4 each), and a way back. */
@@ -170,11 +215,12 @@ function reportPart(host, L, rec) {
   $(".fb-host", host).insertAdjacentHTML("beforeend", `<div class="row-gap"><a class="btn primary" href="#/de/level/${L}">${ICONS.arrowLeft}Prüfung ${L}</a></div>`);
 }
 
-/** #/de/write?test=<id>&part=<part>: a practice test's Schreiben (tests.js), its tasks timed and marked like the exam's.
-    The score (as reportPart counts it) goes to the test, which counts it for the level's Prüfung too. Only a task's
+/** #/de/write?test=<id>&part=<part>[&task=<n>]: a practice test's Schreiben (tests.js), its tasks timed and marked like
+    the exam's (&task=: the n-th task opened). The score (as reportPart counts it) goes to the test, which counts it for the
+    level's Prüfung too. Only a task's
     first marking counts, as in the exam: Check again after it (a rewrite with the corrections and the model answer to
     hand) is feedback only. A part of several tasks is scored on all of them (testbank.py). */
-async function renderTest(view, tid, pid) {
+async function renderTest(view, tid, pid, nth) {
   const t = (await de(`tests/${tid}`)).test;
   const p = t.parts.find((x) => x.id === pid && x.part === "schreiben");
   if (!p) throw new Error("This test has no such writing part.");
@@ -182,7 +228,7 @@ async function renderTest(view, tid, pid) {
   const task = (i) => {
     const x = p.tasks[i];
     let counted = false; // (this opening of the task: its first marking is the attempt)
-    return { level: t.level, test: t.id, label: x.title, title: `${t.title}: ${x.title}`, task_de: x.instructions, text: x.text, after: x.after,
+    return { level: t.level, test: t.id, kind: "test", label: x.title, title: `${t.title}: ${x.title}`, task_de: x.instructions, text: x.text, after: x.after,
       task_en: x.task_en, points: x.points, min_words: x.min_words, minutes: each,
       onDone: (rec) => {
         const fb = $(".fb-host", host);
@@ -200,6 +246,7 @@ async function renderTest(view, tid, pid) {
   </div></div>`;
   const host = $("#task-host");
   if (p.tasks.length === 1) writeTask(host, task(0));
+  else if (nth >= 1 && nth <= p.tasks.length) writeTask(host, task(nth - 1)); // (named by its address: it waits for the learner's own start)
   $$(".task-row", view).forEach((b) => (b.onclick = () => { writeTask(host, task(+b.dataset.i)); host.scrollIntoView({ block: "start" }); $(".write-box", host).focus(); }));
   // Until Claude has marked it, the tutor treats it as the exam it is.
   pageContext.set(() => ({ label: `Deutsch · ${t.title}`, thread: deThread(), examMode: !!$(".write-box") && !writing?.rec,
@@ -218,12 +265,38 @@ function reportTest(host, t, p, i, rec, failed) {
     .catch((e) => { failed(); toast(e.message); });
 }
 
-async function renderOne(view, id) {
+/** #/de/write/<id>: a past text with its feedback, to read. With ?rewrite=1 (Tandem's teacher, after the feedback): its
+    task again, that text in the box and its feedback under it, to write it better and check again: a new text, which says
+    it rewrites this one. Feedback only for a Prüfung's or a practice test's text, whose first marking was the one that
+    counted; a unit's counts for its unit as its task always does. */
+async function renderOne(view, id, rewrite) {
   const rec = await de("writing/" + id);
+  if (rewrite && rec.text) return rewriteOne(view, rec);
   view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner narrow">
     <a class="back top" href="#/de/write">${ICONS.arrowLeft}Write</a>
     <div class="page-head"><div><h1>${esc(rec.title || "Text")}</h1><p class="sub">${fmtDate(rec.ts * 1000)}</p></div></div>
     <div id="fb"></div></div></div>`;
   showFeedback($("#fb"), rec, null);
-  pageContext.set(() => ({ label: "Deutsch · a past text", thread: deThread(), context: { page: "Deutsch hub: feedback on a text", text: rec.text, corrections: (rec.feedback?.errors || []).map((e) => `${e.wrong} → ${e.right}`).join("\n") } }));
+  const f = rec.feedback || {};
+  pageContext.set(() => ({ label: "Deutsch · a past text", thread: deThread(), context: { page: "Deutsch hub: feedback on a past text (to read: no box here)",
+    title: rec.title || "", written: fmtDate(rec.ts * 1000), marked: markedLine(rec), summary: f.summary || "", text: rec.text,
+    corrections: (f.errors || []).map((e) => `${e.wrong} → ${e.right}${e.topic ? ` (${e.topic})` : ""}: ${e.why}`).join("\n") } }));
+}
+
+async function rewriteOne(view, rec) {
+  // (the task as it was set: kept with the text; an older text of a unit's task, from its unit)
+  const u = rec.unit && !rec.task_de ? (await de("unit/" + rec.unit).catch(() => null))?.unit?.write : null;
+  const test = rec.kind === "test";
+  const t = { unit: rec.unit || undefined, level: rec.level, kind: rec.kind === "testout" ? "unit" : rec.kind, label: rec.label, title: rec.title,
+    task_de: test ? rec.task : rec.task_de || u?.task_de || rec.title, task_en: test ? "" : rec.task_en || u?.task_en || "", points: rec.points || u?.points || [],
+    min_words: rec.min_words || u?.min_words, rec,
+    onDone: rec.unit ? () => de(`unit/${rec.unit}/step`, { step: "write", end: true }) : undefined };
+  view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner narrow">
+    <a class="back top" href="#/de/write">${ICONS.arrowLeft}Write</a>
+    <div class="page-head"><div><h1>${esc(rec.label || (rec.kind === "free" ? "Free writing" : rec.title) || "Text")}</h1><p class="sub">Your text of ${fmtDate(rec.ts * 1000)}: write it again, better</p></div></div>
+    <div id="task-host"></div></div></div>`;
+  writeTask($("#task-host"), t);
+  pageContext.set(() => ({ label: "Deutsch · Write", thread: deThread(),
+    context: { page: `Deutsch hub: Write, writing a past text again (write:${rec.id})`, draft: "(no task open)", ...writingContext() },
+    suggestions: [] }));
 }

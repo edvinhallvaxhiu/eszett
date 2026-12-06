@@ -5,7 +5,7 @@
 // (ticked by the learner as a reminder) and a draft kept in the browser, so a reload doesn't lose what they wrote.
 import { $, $$, esc, ICONS, store } from "/js/core.js";
 import { check, diffWords, ownKey } from "../common.js";
-import { assess, feedback, figure, fixIt, fixLine, scoreLine, submitBar, timer, keepOf, clip, answersSaid } from "./kit.js";
+import { assess, feedback, figure, fixIt, fixLine, scoreLine, submitBar, timer, keepOf, clip, answersSaid, fitSummary } from "./kit.js";
 
 const countWords = (s) => (s.trim().match(/\S+/g) || []).length;
 const paras = (s) => esc(s || "").replace(/\n/g, "<br>");
@@ -103,7 +103,7 @@ function writing(body, spec, ctx, { top, label, note = "" }) {
         await ctx.submit(fb ? {
           score: fb.score, band: fb.band, errors: fb.errors, feedback: fb, answers: { text },
           missed_topics: [...new Set((fb.errors || []).map((e) => e.topic).filter(Boolean))].slice(0, 3),
-          summary: `${label}, ${n} words${timeUp ? " (time ran out)" : ""}: ${fb.summary}${short}${unmet.length ? ` Points not covered: ${unmet.join("; ")}.` : ""}${fixLine(done.fix)}`.slice(0, 700),
+          summary: fitSummary(`${label}, ${n} words${timeUp ? " (time ran out)" : ""}: `, fb.summary || "", `${short}${unmet.length ? ` Points not covered: ${unmet.join("; ")}.` : ""}${fixLine(done.fix)}`, 700),
           fix: done.fix || undefined,
         } : { score: 0, answers: { text: "" }, summary: `${label}: time ran out before they wrote anything.` });
       } catch (e) { p.lock(false); throw e; }
@@ -240,7 +240,7 @@ function translation(body, spec, ctx) {
         await ctx.submit(fb ? {
           score: fb.score, band: fb.band, errors: fb.errors, feedback: fb, answers: { parts: said },
           missed_topics: [...new Set((fb.errors || []).map((e) => e.topic).filter(Boolean))].slice(0, 3),
-          summary: `Translation, ${right}/${parts.length} parts right${timeUp ? " (time ran out)" : ""}.${missed.length ? ` Wrong: ${missed.join("; ")}.` : ""} ${fb.summary}${fixLine(done.fix)}`.slice(0, 800),
+          summary: fitSummary(`Translation, ${right}/${parts.length} parts right${timeUp ? " (time ran out)" : ""}.${missed.length ? ` Wrong: ${missed.join("; ")}.` : ""} `, fb.summary || "", fixLine(done.fix), 800),
           fix: done.fix || undefined,
         } : { score: 0, answers: { parts: said }, summary: "Translation: time ran out before they wrote anything." });
       } catch (e) { lock(false); throw e; }

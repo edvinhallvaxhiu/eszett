@@ -129,12 +129,14 @@ export function closePane({ force = false } = {}) {
    is its own (unit:<id>/<step>, R20: grammar doesn't go when Read & listen opens; the unit's bare address, which shows
    its first open step, becomes that step's as it is drawn); a grammar rule one with its practice; a cheat sheet one with its blocks' practice; a word bank level one
    across its packs; Review one; the Speak page's lobby one, and each speaking session its own (its address says which:
-   what it was started with); each Write task, text, mixed review, level test, level exam and practice test its own.
+   what it was started with); the Write page one across its tasks (free writing, an exam task, a Prüfung's), and each
+   text of theirs, mixed review, level test, level exam and practice test its own.
    The teacher's cards are "cards" (any day, any card: the canvas). null: the chat alone. agentic.py page_key says the
    same, for the server's page cards and submissions. A guided dialogue started from one of the teacher's cards
    (#/de/speak?mode=guided…&card=<day>.<n>) is that card's: it runs where the canvas was, and coming back draws the
    canvas again, which submits its review (cards/speak.js). */
 const CARD_TALK = /(?:^|&)card=\d{4}-\d{2}-\d{2}\.\d+(?:&|$)/;
+const START_TALK = /(?:^|&)mode=/; // (what starts a conversation: speak.js render)
 export function pageKey(hash) {
   const [path, query = ""] = String(hash || "").replace(/^#/, "").split("?");
   const [a = "", b = "", c = "", d = ""] = path.replace(/\/+$/, "").split("/").slice(2);
@@ -144,7 +146,8 @@ export function pageKey(hash) {
     case "playground": return /^ag-\d{8}$/.test(b) ? "cards" : b ? `playground:${b}` : "playground"; // (a day's container goes to its cards)
     case "grammar": return b === "sheets" ? `sheet:${c}` : b === "cards" ? `explainer:${c}` : b ? `grammar:${b}/${c}` : "grammar";
     // (a card's guided dialogue, card=<day>.<n>: that card's, so it runs in the canvas's place, cards/speak.js)
-    case "speak": return b ? `speak:${b}` : CARD_TALK.test(query) ? "cards" : query ? `speak?${query}` : "speak";
+    // (the lobby set to one kind of conversation, ?show=, is the lobby: only ?mode= starts one)
+    case "speak": return b ? `speak:${b}` : CARD_TALK.test(query) ? "cards" : START_TALK.test(query) ? `speak?${query}` : "speak";
     case "level": return c === "exam" ? `level:${b}/exam/${d}` : `level:${b}`;
     case "review": case "dict": case "drills": case "mind": return a;
     case "unit": return c ? `unit:${b}/${c}` : b ? `unit:${b}` : a; // (a section of a unit: its step)
@@ -158,7 +161,7 @@ export const kindOf = (key) => String(key).split(/[:?]/)[0];
     dialogue). It is no card of its own: it runs in the box of the card the learner pressed Start on, whose address stays
     its own, so that card opened again from the rail, a key or the calendar never starts another conversation; the session's
     end goes on to its review, #/de/speak/<id>, which is a card. */
-const starts = (hash) => /^#\/de\/speak\?/.test(hash) && !CARD_TALK.test(String(hash).split("?")[1] || "");
+const starts = (hash) => /^#\/de\/speak\?/.test(hash) && START_TALK.test(String(hash).split("?")[1] || "") && !CARD_TALK.test(String(hash).split("?")[1] || "");
 /** A unit's bare address (#/de/unit/<id>): unit.js shows its first open step at that step's own address, the card. */
 const bareUnit = (key) => /^unit:[^/]+$/.test(key || "");
 // Something to work on, and so a card of the day (agentic.py CARD_PAGES); any other page is a plain view in the panel.

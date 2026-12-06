@@ -60,11 +60,14 @@ const sourceLink = (w) => {
   return o.kind === "unit" ? `<a href="#/de/unit/${esc(o.id)}/words">Unit: ${esc(o.title)}</a>` : `<a href="#/de/words/${esc(o.level)}/${esc(o.id)}">Word bank: ${esc(o.title)}</a>`;
 };
 
-export async function render(view) {
+/** query: an exercise asked for by the address (Tandem's teacher, agentic.py _vocab_label): "weak" (the 20 weakest), or
+    units=<id,…> | levels=<L,…> with which, amount and kind, started at once as its own buttons start it. */
+export async function render(view, query = "") {
   studyKind("study");
   await load();
   let live = true;
-  const page = () => browse(view, () => live);
+  const q = Object.fromEntries(new URLSearchParams(query || ""));
+  const page = () => browse(view, () => live, query ? q : null);
   page();
   // (the router calls unmount when the learner leaves. Tandem: behind another card, or with the panel closed, the list
   // and an exercise under way sleep as they are, the voice stopped)
@@ -72,7 +75,7 @@ export async function render(view) {
 }
 
 /* ======================= The list and the exercise builder ======================= */
-function browse(view, alive) {
+function browse(view, alive, auto = null) {
   const words = cat.words;
   const pick = (k, ok, dflt) => { const v = store.get(ownKey("vocab." + k), dflt); return ok.includes(v) ? v : dflt; };
   const f = { q: "", level: pick("level", ["all", ...LEVELS], "all"), kind: pick("kind", KINDS.map((x) => x[0]), "all"), st: pick("st", STRENGTHS.map((x) => x[0]), "all") };
@@ -245,14 +248,18 @@ function browse(view, alive) {
   $("#vo-bkind", view).onchange = (e) => { b.kind = e.target.value; saveBuilder(); };
 
   const again = () => load().then(() => { if (alive()) browse(view, alive); }, (e) => toast(e.message));
-  const start = (keys, note) => run(view, keys, { note, back: again, alive });
+  const start = (keys, note, title) => run(view, keys, { note, back: again, alive, title });
+  // What the exercise was, for Tandem's report: "weak words", "Hallo!, 20 words, nouns only".
+  const titleOf = (q) => q.which === "weak" && q.amount == WEAK_SESSION && !q.units && q.levels === LEVELS.join(",") ? "weak words"
+    : [q.units ? q.units.split(",").map((id) => units.find((u) => u.id === id)?.title || id).join(", ") : (q.levels || "").replace(/,/g, ", "),
+      `${q.amount || 20} words`, q.which && q.which !== "mixed" ? WHICH.find(([k]) => k === q.which)?.[1].toLowerCase() : "", q.kind === "noun" ? "nouns only" : ""].filter(Boolean).join(", ");
   const ask = async (q, btn, say = true) => {
     btn.disabled = true;
     try {
       const d = await de(`vocab/exercise?${new URLSearchParams(q)}`);
       if (!alive()) return;
       if (!d.keys.length) { btn.disabled = false; return toast("No word matches these choices."); }
-      start(d.keys, say && d.keys.length < d.asked ? `There were only ${d.keys.length} word${d.keys.length === 1 ? "" : "s"} for this, not ${d.asked}.` : "");
+      start(d.keys, say && d.keys.length < d.asked ? `There were only ${d.keys.length} word${d.keys.length === 1 ? "" : "s"} for this, not ${d.asked}.` : "", titleOf(q));
     } catch (e) { btn.disabled = false; toast(e.message); }
   };
   $("#vo-start", view).onclick = (e) => ask({ ...(b.from === "units" ? { units: [...b.units].join(",") } : { levels: [...b.levels].join(",") }), amount: b.amount, which: b.which, kind: b.kind }, e.currentTarget);
@@ -260,6 +267,11 @@ function browse(view, alive) {
 
   paintBuilder();
   paintList();
+  // An exercise the address asked for starts as the button would (one with nothing to match stays on the list, saying so).
+  if (auto && "weak" in auto && !weakAll.length) toast("No weak words yet: practise some first.");
+  else if (auto) ask("weak" in auto ? { levels: LEVELS.join(","), amount: WEAK_SESSION, which: "weak", kind: "all" }
+    : { ...(auto.units ? { units: auto.units } : { levels: auto.levels || LEVELS.join(",") }), amount: auto.amount || 20, which: auto.which || "mixed", kind: auto.kind || "all" },
+  $("weak" in auto ? "#vo-weak" : "#vo-start", view), !("weak" in auto));
   pageContext.set(() => ({ label: "Deutsch · Vocabulary", thread: deThread(),
     context: { page: "Deutsch hub: Vocabulary: all the course's words, how strong each is, and card exercises built from them (their own practice, apart from Review)",
       filters: `${f.level}, ${f.kind}, ${f.st}${f.q ? `, search "${f.q}"` : ""}: ${matches.length} words`,
@@ -274,7 +286,7 @@ const BOXES = { both: [["sg", "Singular, with article", "der, die or das …"], 
 
 const MAX_MISSES = 3;
 
-function run(view, keys, { note, back, alive }) {
+function run(view, keys, { note, back, alive, title = "" }) {
   const cards = keys.map((k) => cat.byKey.get(k)).filter(Boolean);
   const done = []; // {w, r (the server's answer), first (their first try at it, what the score counts)}
   // A word they get wrong goes to the end of the deck, up to MAX_MISSES times, so a hard one can't trap them in a loop.
@@ -391,7 +403,7 @@ function run(view, keys, { note, back, alive }) {
     const firsts = done.filter((d) => d.first); // the score and the parts: first tries (a repeat follows seeing the answer)
     const right = firsts.filter((d) => d.r.ok).length;
     // (Tandem: the exercise reached its end, which the learner's Submit tells the teacher, offered under its buttons)
-    sittingDone({ what: "vocab", n: firsts.length, wrong: firsts.length - right, secs: activeSecs() - from, href: "#/de/vocab" });
+    sittingDone({ what: "vocab", n: firsts.length, wrong: firsts.length - right, secs: activeSecs() - from, href: "#/de/vocab", ...(title ? { title } : {}) });
     const part = (p) => ({ wrong: firsts.filter((d) => d.r.parts[p] === false).length, asked: firsts.filter((d) => d.r.parts[p] !== null).length });
     const tile = (label, p) => { const x = part(p); return `<div class="stat-tile"><div class="stat-label"><span>${label}</span></div><b>${x.asked ? x.wrong : "–"}</b><span class="muted small">${x.asked ? `wrong of ${x.asked}` : "not asked"}</span></div>`; };
     const seen = new Set();
@@ -408,7 +420,7 @@ function run(view, keys, { note, back, alive }) {
           <div class="word-table fade-top">${weak.map(({ w, r }) => `<div class="vo-row">${sayBtn(saying(w))}<span class="vo-de">${formsLine(w)}</span><span class="vo-en muted">${esc(w.en)}</span><span class="vo-meta"><span class="chip ${ST_CHIP[r.cls] || ""}">${r.cls}</span></span></div>`).join("")}</div></div>` : ""}
       </section>`;
     setupFade(host);
-    $("#vo-again-all", host)?.addEventListener("click", () => run(view, weak.map((d) => d.w.k), { back, alive }));
+    $("#vo-again-all", host)?.addEventListener("click", () => run(view, weak.map((d) => d.w.k), { back, alive, title: "the words just missed, again" }));
     $("#vo-new", host).onclick = back;
     pageContext.changed();
   };

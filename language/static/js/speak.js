@@ -1,6 +1,6 @@
 // Deutsch · Speak: voice conversations with Claude. You talk; Whisper (on this Mac) hears you; Claude answers in German
 // and its reply is spoken as it streams. Ends in a debrief: your mistakes, better phrases, a level estimate.
-import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, store, apiHeaders, renderMarkdown } from "/js/core.js";
+import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, store, apiHeaders, renderMarkdown, mayFocus } from "/js/core.js";
 import { de, job, onServer, speak, prefetch, stopSpeaking, sayBtn, refreshAzure, bandName, studyKind, busyStudying, diffWords, deThread, LEVELS, ownKey, hubTabs, fold, fmtDate, addedText, fmtDuration, hardBreaks, followEnd } from "./common.js";
 import { voiceMeter } from "./voice-meter.js";
 import { Mic, hear } from "./mic.js";
@@ -53,6 +53,7 @@ const MODES = {
 const LENGTH = { s: "5 min", m: "10 min", l: "15 min" };
 const LENGTH_BY_LEVEL = { A1: "s", A2: "m", B1: "m", B2: "l", C1: "l" }; // (as the server's: longer as the level grows)
 const HELP_LABEL = { task: "Task only", guide: "English help", model: "German help" };
+const KIND_NAME = { mission: "Unit mission", guided: "Guided dialogue", free: "Conversation", roleplay: "Role-play", exam: "Prüfung", shadow: "Shadowing", thema: "Thema", picture: "Picture" };
 
 /** A Commons photo's credit line: its author, its licence and a link to its page there (the licence asks for all three). */
 const picCredit = (p) => [esc(p.credit || ""), esc(p.license || ""), p.source ? `<a href="${esc(p.source)}" target="_blank" rel="noopener">Wikimedia Commons</a>` : ""].filter(Boolean).join(" · ");
@@ -71,11 +72,11 @@ export async function render(view, sid, q) {
   const params = new URLSearchParams(q || "");
   const [s, vs] = await Promise.all([de("state"), de("voice/status"), refreshAzure()]);
   if (params.get("mode")) return start(view, s, vs, Object.fromEntries(params));
-  return lobby(view, s, vs);
+  return lobby(view, s, vs, Object.fromEntries(params));
 }
 
 /* ======================= the lobby ======================= */
-function lobby(view, s, vs) {
+function lobby(view, s, vs, p = {}) {
   const lvl = s.level;
   const cur = s.current;
   const stt = vs.stt;
@@ -84,6 +85,10 @@ function lobby(view, s, vs) {
   let shown = saved?.at === lvl && LEVELS.includes(saved.pick) ? saved.pick : lvl;
   // The mode, length and help last picked; a length picked at an earlier level gives way to the new level's default.
   let mode = MODES[store.get(ownKey("speak.mode"), "free")] ? store.get(ownKey("speak.mode"), "free") : "free";
+  // ?show=<kind>[&level=][&topic=][&rp=]: the page set to one kind of conversation (Tandem's teacher, tandem_know.py
+  // SPEAK_KINDS), shown and not kept as their choice; they press Start
+  if (MODES[p.show]) mode = p.show;
+  if (p.show && LEVELS.includes(p.level)) shown = p.level;
   const savedLen = store.get(ownKey("speak.len"), null);
   let len = savedLen?.at === lvl && LENGTH[savedLen.pick] ? savedLen.pick : LENGTH_BY_LEVEL[lvl] || "m";
   let help = HELP_LABEL[store.get(ownKey("speak.help"), "guide")] ? store.get(ownKey("speak.help"), "guide") : "guide";
@@ -141,14 +146,25 @@ function lobby(view, s, vs) {
   };
   paintLevel();
   $("#rp-toggle").onclick = (e) => { const b = e.currentTarget, on = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", String(on)); $("#rp-wrap").hidden = !on; };
+  if (MODES[p.show] && p.topic) $("#own-topic").value = String(p.topic).slice(0, 120);
+  if (p.show === "roleplay") { $("#rp-toggle").setAttribute("aria-expanded", "true"); $("#rp-wrap").hidden = false; }
+  const aim = MODES[p.show] ? "#own-go" : p.show === "roleplay" ? `.rp-row[data-i="${/^[0-2]$/.test(p.rp || "") ? p.rp : 0}"]` : p.show === "shadow" ? "#tile-shadow" : p.show === "exam" ? "#tile-exam" : "";
+  if (aim && mayFocus()) $(aim, view)?.focus({ preventScroll: true });
   $("#talk-level").onchange = (e) => { shown = e.target.value; store.set(ownKey("speak.level"), { pick: shown, at: lvl }); paintLevel(); };
+  let recent = [];
   de("sessions").then(({ sessions }) => {
+    recent = sessions;
     if (!sessions.length) return;
     if (!$("#history")) return;
     $("#history").innerHTML = `<section class="lb-recent"><div class="lb-head"><h3>Recent conversations</h3><span class="muted small">${sessions.length > 15 ? `15 of ${sessions.length}` : String(sessions.length)}</span></div><div class="lb-rows">${sessions.slice(0, 15).map((x) =>
       `<a class="hist-row" href="#/de/speak/${x.id}"><span>${esc(x.title || "Session")}</span><span class="muted small">${[x.minutes ? fmtDuration(x.minutes) : "", bandName(x.band), fmtDate(x.ts * 1000)].filter(Boolean).join(" · ")}</span></a>`).join("")}</div></section>`;
   });
-  pageContext.set(() => ({ label: "Deutsch · Speak", thread: deThread(), context: { page: "Deutsch hub: Speak (voice conversations), the lobby" },
+  // (what the page is set to, what's on it at that level, their last conversation: the rest is look_up speak_page's)
+  pageContext.set(() => ({ label: "Deutsch · Speak", thread: deThread(), context: { page: "Deutsch hub: Speak (voice conversations), the lobby",
+      set_to: `${MODES[mode].label}${mode === "guided" ? ` (${HELP_LABEL[help]})` : ""}, ${shown}, ${LENGTH[len]}${$("#own-topic")?.value.trim() ? `, topic: ${$("#own-topic").value.trim().slice(0, 80)}` : ""}`,
+      role_plays: `${shown}: ${ROLEPLAYS[shown].map((r, i) => `${i} ${r.title}`).join("; ")}${$("#rp-wrap")?.hidden === false ? " (the list is open)" : ""}`,
+      ...(recent.length ? { recent: `${recent.length} conversations; the last: ${recent[0].title || "Session"} · ${recent[0].mode} · ${fmtDate(recent[0].ts * 1000)} (speak:${recent[0].id})` } : {}),
+      ...(stt.state === "missing" ? { voice: "speech recognition isn't set up: the card at the top sets it up; conversations can be typed meanwhile" } : {}) },
     suggestions: ["Give me phrases to keep a conversation going.", "How do I say I didn't understand?", "Which role-play should I try?"] }));
   return { unmount: off };
 }
@@ -303,7 +319,7 @@ async function begin(view, s, vs, req, here, resumed) {
   const goalsShown = store.get(ownKey("speak.goals"), true);
   const canHear = ["ready", "idle", "starting"].includes(vs.stt.state);
   const holdMode = s.settings.turns === "hold";
-  const kind = `${{ mission: "Unit mission", guided: "Guided dialogue", free: "Conversation", roleplay: "Role-play", exam: "Prüfung", shadow: "Shadowing", thema: "Thema", picture: "Picture" }[meta.mode] || ""} · ${meta.level}`;
+  const kind = `${KIND_NAME[meta.mode] || ""} · ${meta.level}`;
   // The goals have two controls, and the session's width shows one (deutsch.css, @container talk): beside the
   // conversation, Hide/Show goals (a preference that stays); in a narrow column (Tandem's panel, a narrow window), the
   // meter, a line of progress that opens the list over the conversation for a look and closes again.
@@ -919,7 +935,16 @@ function session(view, sess, opt) {
     }
   })();
   pageContext.set(() => ({ label: `Deutsch · Speaking: ${meta.title}`, thread: deThread(), examMode: meta.mode === "exam",
+    // (what kind it is and where it stands: its goals, or a guided dialogue's turn with the help on screen. Its German is
+    // the turn's answer: the teacher sends them to the cue's own help first, AG_PROMPT and get_unit say so)
     context: { page: "Deutsch hub: a live voice conversation with the speaking partner (a separate Claude)", session: meta.title,
+      kind: `${KIND_NAME[meta.mode] || meta.mode} · ${meta.level}` + (meta.unit ? ` of unit ${meta.unit}` : "") + (meta.testout ? " (Test out: no help with it)" : "")
+        // (a card's own guided dialogue, run here in its place: its review goes back to the card, which reports it)
+        + (meta.mode === "guided" && !meta.unit && !meta.generated && guidedCard()?.back
+          ? (/^#\/de\/tandem\//.test(guidedCard().back) ? " (your card's dialogue: its review goes back to your card)" : " (a Playground or saved card's dialogue)") : ""),
+      ...(goalsNow.length && meta.mode !== "guided" ? { goals: goalsNow.map((g) => (g.done ? "[done] " : g.n === focusNow ? "[now] " : "") + g.text).join("; ") } : {}),
+      ...(meta.mode === "guided" ? { your_turn: next?.n ? `turn ${next.n} of ${(meta.beats || []).length}: ${next.task}; help on screen: ${HELP_NAME[shown]}`
+        + (shown !== "model" ? `; more help is the cue's "Show it in ${shown === "task" ? "English" : "German"}"` : "") : "the whole dialogue is done: End & feedback for the review" } : {}),
       transcript: $$(".turn", view).map((t) => (t.classList.contains("you") ? "Learner: " : "Partner: ") + ($(".say", t)?.textContent || $(".bubble", t)?.textContent || "")).join("\n").slice(-3000) },
     suggestions: meta.mode === "exam" ? [] : ["How do I say what I want to say here?", "What did my partner just mean?", "Give me a phrase to disagree politely."] }));
   return { stop, get live() { return !stopped; } };
@@ -1152,7 +1177,17 @@ async function renderPast(view, sid) {
     toast(addedText(res)); e.target.disabled = true; refreshBadges();
   });
   pageContext.set(() => ({ label: "Deutsch · Speaking debrief", thread: deThread(),
-    context: { page: "Deutsch hub: the debrief of a speaking session", transcript: (r.turns || []).map((t) => `${t.who === "you" ? "Learner" : "Partner"}: ${parse(t.text).say || t.text}`).join("\n").slice(-4000),
+    // (what it was and how it went in a line or two; the review turn by turn, the goals, the mistakes: get_result speak:<id>)
+    context: { page: "Deutsch hub: the debrief of a speaking session",
+      session: `${r.title || "Session"} · ${r.testout ? "Test out's conversation" : KIND_NAME[r.mode] || r.mode}` + (r.unit ? ` of unit ${r.unit}` : "") + (r.help ? `, with the ${HELP_NAME[r.help]}` : "") + ` (get_result speak:${sid})`,
+      result: !d ? (r.debrief_error ? "the feedback couldn't be written" : "too short for feedback: nothing was judged")
+        : [r.mode === "guided" && d.turns?.length ? `${d.turns.filter((x) => x.ok).length} of ${d.turns.length} turns right` : "",
+          (r.goals || []).length && r.mode !== "guided" ? `${r.goals.filter((g) => g.done && !g.optional).length} of ${r.goals.filter((g) => !g.optional).length} goals` : "",
+          d.band ? `level ${bandName(d.band)}` : "", r.testout && r.clear ? `Test out's part: ${r.clear.ok ? "passed" : r.clear.short ? "too short" : "not yet"}` : "",
+          d.next_focus ? `next time: ${d.next_focus}` : ""].filter(Boolean).join("; "),
+      ...((d?.errors || []).some((e) => !e.dropped) ? { said_again: `${d.errors.filter((e) => !e.dropped && (e.resaid || 0) >= 2).length} of ${d.errors.filter((e) => !e.dropped).length} corrected sentences said from memory`
+        + (d.errors.some((e) => e.dropped) ? `; ${d.errors.filter((e) => e.dropped).length} taken off as misheard` : "") } : {}),
+      transcript: (r.turns || []).map((t) => `${t.who === "you" ? "Learner" : "Partner"}: ${parse(t.text).say || t.text}`).join("\n").slice(-4000),
       corrections: (d?.errors || []).filter((e) => !e.dropped).map((e) => `${e.you_said} → ${e.better} (${e.topic})`).join("\n") },
     suggestions: ["Explain my most important mistake.", "Make me practise these corrections.", "How can I sound more natural?"] }));
   // (Tandem: the debrief of the conversation just ended here is being read: what the teacher opens meanwhile waits,

@@ -10,6 +10,9 @@ import { scoreClass } from "./index.js";
 export const pct = (x) => `${Math.round((x || 0) * 100)}%`;
 /** A line for the teacher's summary, cut to n characters. */
 export const clip = (s, n = 400) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+/** A report's summary within n characters, cutting only its middle (Claude's own summary): the head (what it was) and the
+    tail (what wasn't covered, how fixing their own mistakes went) always reach the teacher. */
+export const fitSummary = (head, middle, tail, n = 700) => head + clip(middle, Math.max(40, n - head.length - tail.length)) + tail;
 
 /** Comprehension questions: options to pick, all checked together. opts.prior: the answers of a done card (shown
     checked); opts.picked: the picks of an open card kept from before (shown picked, not checked); opts.onPick(picks)

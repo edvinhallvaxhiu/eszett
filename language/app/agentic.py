@@ -82,7 +82,9 @@ OPS_MAX = 12            # ops in one apply_plan call
 NOTES_MAX = 12          # notes kept on a reminder (the newest)
 NOTED_MAX = 100         # keys of the work already noted on a reminder
 DAYS_MAX = 365          # in_days, and how far ahead "on" may be
-ACTIVITIES = ("speak", "write", "review", "playground", "check")
+# (input: their listening or reading, a text's questions, a podcast lesson, a Real German item, time logged; check: a unit's
+# Check, never a mixed review; test: the level's written test, a Prüfung set or simulation, a practice test's part)
+ACTIVITIES = ("speak", "write", "review", "playground", "check", "test", "input")
 CONTEXT_CAP = 14000     # the Coach's app-context block (tutor_base.CONTEXT_CHARS for the others)
 RECAP_TURNS, RECAP_CHARS = 12, 4000  # recent_chat: the last turns of a lost session
 SINCE_LINES = 30        # since_last_time: log lines at most
@@ -114,10 +116,12 @@ PLAN_EARLIER = 2
 CHECK_RECENT = 7 * 86400
 TASKS_KEEP_DAYS = 30      # closed tasks are forgotten after this
 WHY_MAX, NOTE_MAX = 200, 400
-STEP_NAMES = {"words": "Words", "grammar": "Grammar", "read": "Read and listen", "sounds": "Sounds", "speak": "Speaking mission",
-              "write": "Writing task", "check": "Check"}  # (a unit's steps and sections, as its pages name them)
+# A unit's steps by the names of its page's tabs: one table for every line the teacher reads (a report, a submission, a
+# tool's answer), so the Speak step is never called its mission (the mission is one part of it, tandem_know.py).
+STEP_NAMES = {"words": "Words", "grammar": "Grammar", "read": "Read & listen", "sounds": "Sounds", "speak": "Speak",
+              "write": "Write", "check": "Check", "real": "Real German", "testout": "Test out"}
 # A step the page marks done on the way, before the learner is through with it: what the mark was (they may go on).
-STEP_MARKS = {"grammar": "80% of its exercises answered; they may still be practising", "sounds": "half of its sounds tried"}
+STEP_MARKS = {"grammar": "80% of its exercises answered; they may still be practising", "sounds": "half of its items said"}
 SINCE_CHUNK = 120      # seconds: lines of one piece of work (a check and its Test out, a text and its step) come this close
 # A unit's steps whose end is a submission (Agentic.ACTIVITY "step"): the writing task's feedback, the speaking mission's
 # conversation, the Check. The others (words, grammar, read, sounds) end practice, which the learner submits.
@@ -134,6 +138,13 @@ TRANSIENT = ("since_last_time", "missed_chat", "recent_chat")
 # it (the server adds its work since its last submission: the page sends the card's page as `stage_scope`, never a section).
 # Cut to its length: it comes from the page.
 PAGE_FIRST = {"panel": 900}
+# Each of the page's other sections at most PAGE_CAP characters (R45: what is live, not the page's catalogs: a list a
+# page holds is get_unit's or look_up's), the text being worked on or read at most PAGE_BIG_CAP: the exercise, a draft, a
+# text, a sheet's block, a conversation. A section cut says so, with where the rest is (_page_capped).
+PAGE_CAP, PAGE_BIG_CAP = 600, 3000
+PAGE_BIG = ("exercise", "draft", "text", "task", "block", "content", "sheet", "says", "explain", "attempt", "feedback", "marked",
+            "conversation", "transcript", "debrief", "dialogue", "said", "turn", "question", "card", "reading", "explainer_open",
+            "card_progress", "exam_mode")
 NOW_PAUSE = 20 * 60  # a gap since the learner's last message worth saying (a normal back-and-forth says nothing)
 AWAY_MIN = 6 * 3600  # since_last_time's "away" needs this long as well as a new date (a chat across midnight isn't away)
 SECTION_ORDER = ("today", "now", "since_last_time", "missed_chat", "course", "open_card", "tasks", "timeline", "scratchpad",
@@ -194,11 +205,14 @@ def mcp_config(pid, epoch=None):
 _REF_PROP = {"type": "string", "description": "a card of yours, as ag-YYYYMMDD#n (from search_cards or agentic/cards.md)"}
 _TARGET = {"type": "object", "additionalProperties": False, "description": "what it's about, when it's about one thing",
            "properties": {"unit": {"type": "string", "description": "a unit id, e.g. a1-03"},
-                          "section": {"type": "string", "enum": ["words", "grammar", "read", "speak", "write", "check"]},
+                          "section": {"type": "string", "enum": ["words", "grammar", "read", "sounds", "speak", "write", "check", "real"],
+                                      "description": "a section, or a step with none: sounds, real (where the unit has it)"},
                           "point": {"type": "string", "description": "a grammar point id"}}}
 _WHEN = {"type": "object", "additionalProperties": False,
          "description": "an event instead of a day: exactly one of unit_done (a unit id), section_ready ([unit id, section]) "
-                        "or activity (their next speak | write | review | playground | check)",
+                        "or activity (their next speak | write | review | playground: a Playground session's card or a saved card done again, "
+                        "never a card of yours | check: a unit's Check | test: a Prüfung "
+                        "part or a practice test's | input: listening or reading, a text's questions, a podcast lesson, a Real German item)",
          "properties": {"unit_done": {"type": "string"}, "section_ready": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2},
                         "activity": {"type": "string", "enum": list(ACTIVITIES)}}}
 _DAY = {"type": "string", "description": "a date, YYYY-MM-DD"}
@@ -217,19 +231,25 @@ TOOLS = [
     {"name": "open_page", "description": "Open one of the course's own pages beside the chat, for the learner to work on, as a card "
      "of today (a page card, one per page a day: a page that is a card of today already comes forward, at the address you give). The "
      "result names the card as give_card does (\"Card 3 (ag-YYYYMMDD#3) opened beside the chat: …\"). Then end your turn: on a "
-     "practice page (a unit's steps, a rule's practice, a cheat sheet's practice, a grammar card's exercises, the word bank, "
-     "Review, Vocabulary, a mixed review, a Listen & read text's questions) an [App] report comes when the learner hands their "
-     "work in with the card's Submit (they decide when, midway or at the end), a Check or a writing task's feedback reports "
-     "itself; a page to read (a rule's explanation, a cheat sheet) sends nothing: what they did there comes with their next message.", "inputSchema": {"type": "object", "required": ["href"], "additionalProperties": False, "properties": {
-         "href": {"type": "string", "description": "Today #/de; a unit #/de/unit/<id> or one of its steps #/de/unit/<id>/<words|grammar|read|sounds|"
-                  "speak|write|check|testout> (the grammar step at one rule: #/de/unit/<id>/grammar?g=<grammar id>); a grammar rule "
-                  "#/de/grammar/<unit id>/<grammar id> or its practice (+ /practice; the ids are in course's grammar_rules); a cheat sheet "
-                  "#/de/grammar/sheets/<a1…c1 or a topic sheet id>, a block's practice (+ /<block id>/practice); the grammar cards "
-                  "#/de/grammar/cards[/<id>[/practice]]; the word bank #/de/words/<A1…C1>[/<pack id>]; #/de/review, #/de/vocab, #/de/speak; "
-                  "#/de/write, a unit's writing task #/de/write?unit=<id>, a level's exam tasks #/de/write?level=<A1…C1>, one of their "
-                  "texts #/de/write/<id>; #/de/input or one "
-                  "of their texts #/de/input/<id>; the mixed review after every fourth unit of a level #/de/mix/<unit id> (only those units have one); a level test #/de/level/<A1…C1>; the "
-                  "practice tests #/de/tests[/<id>]; Saved #/de/drills[/<id>] (a view, not a card)"}}}},
+     "practice page (a unit's steps, a rule's practice, a cheat sheet's practice, an explainer's exercises, the word bank, Review, "
+     "Vocabulary, a mixed review, a Listen & read text's questions; and their own word on a unit's Real German items and podcast "
+     "lessons or time logged on Listen & read) an [App] report comes when the learner presses the card's Submit (they decide when); "
+     "a Check, Test out's parts, a writing task's feedback, a Prüfung's or practice test's part and a conversation ended with End & "
+     "feedback report themselves; a page to read (a rule's explanation, a cheat sheet) sends nothing.", "inputSchema": {"type": "object", "required": ["href"], "additionalProperties": False, "properties": {
+         "href": {"type": "string", "description": "Today #/de; a unit #/de/unit/<id>, a step of it #/de/unit/<id>/<words|grammar|read|sounds|"
+                  "speak|write|check|real|testout>, at a part ?part=<id> (the grammar step at a rule ?g=<id>&part=exercises|more); a "
+                  "conversation's review #/de/speak/<id>; the Grammar page #/de/grammar, a rule #/de/grammar/<unit>/<id>[/practice]; a cheat "
+                  "sheet #/de/grammar/sheets/<id>[?block=<id>], a block's practice …/<block>/practice[?n=&order=|?show=history]; the "
+                  "explainers #/de/grammar/cards[/<id>[/practice]]; the word bank #/de/words/<L>[/<pack>]; Review #/de/review[?more|?ahead|"
+                  "/cards]; Vocabulary #/de/vocab[?weak|?units=<id,…>|?levels=<L,…>]; Speak #/de/speak[?show=<kind>]; Write #/de/write, one "
+                  "card across its tasks (?free=1, ?exam=<n>, ?level=<L>; a text of theirs /<id>[?rewrite=1]); Listen & read "
+                  "#/de/input[?kind=|?show=podcast|/<id>]; the mixed review after every fourth unit of a level #/de/mix/<unit>; a level's "
+                  "Prüfung #/de/level/<L>[?part=<written|sprechen|schreiben|a set's id>]; the practice tests #/de/tests[/<id>[?part=<id>]]; "
+                  "a past result ?try=<when> (a Check, a mixed review, the written test) or a practice test's …/<part>?attempt=<n>. Views, "
+                  "not cards: Saved #/de/drills[/<id>] (look_up saved), the Playground's home #/de/playground (its sessions run outside "
+                  "Tandem), Progress #/de/progress, Memories #/de/mind, Settings #/de/settings, the Plan #/de/tandem/plan, the course map "
+                  "#/de/path, the Dictionary #/de/dict[/<word>]. The ids and each address's options: get_unit and look_up; a wrong "
+                  "address is refused, naming what there is."}}}},
     {"name": "open_card", "description": "Bring one of your cards on stage for the learner (any day; a finished one shows its feedback). "
      "A page card (a page of the course) opens its page again, as today's card for that page.", "inputSchema": {"type": "object", "required": ["ref"], "additionalProperties": False, "properties": {"ref": _REF_PROP}}},
     {"name": "give_card", "description": "Put an exercise card of your own on today's canvas and open it beside the chat. Refused while "
@@ -287,7 +307,7 @@ TOOLS = [
      "evidence (id, sign 1 when it showed again, -1 when they got it right, note).", "inputSchema": {
         "type": "object", "additionalProperties": False, "properties": {
             "op": {"type": "string", "enum": ["add", "forget", "evidence"], "description": "add by default"},
-            "type": {"type": "string", "enum": ["gap", "strength", "works", "doesnt", "preference", "goal", "error"]},
+            "type": {"type": "string", "enum": ["gap", "strength", "works", "doesnt", "preference", "goal"]},
             "text": {"type": "string", "description": "one specific sentence"}, "tags": {"type": "array", "items": {"type": "string"}},
             "asked": {"type": "boolean"}, "id": {"type": "string", "description": "a memory's id (m…)"},
             "sign": {"type": "integer", "enum": [1, -1]}, "note": {"type": "string"}}}},
@@ -297,8 +317,41 @@ TOOLS = [
         "type": "object", "additionalProperties": False, "properties": {
             "query": {"type": "string"}, "type": {"type": "string"}, "since": _DAY, "limit": {"type": "integer", "minimum": 1, "maximum": 40}}}},
     {"name": "get_card", "description": "One card in full: its task and items with their answers, and how they did; a page card's page, "
-     "who opened it, its submissions that day and (today's) the work on it not submitted yet.",
+     "who opened it, its submissions (or texts written) that day and (today's) the work on it not submitted yet.",
      "inputSchema": {"type": "object", "required": ["ref"], "additionalProperties": False, "properties": {"ref": _REF_PROP}}},
+    # What the course really has, from the tools when needed (tandem_know.py): the prompt holds only a map of the kinds of
+    # parts, and each message only what is live (R44, R45).
+    {"name": "get_unit", "description": "What one unit really has, read from its own content: without step, one line per step in "
+     "the page's order (what it holds, the section it counts for and its state, its address); with step, that step's parts in "
+     "order (what each is, how far the learner got in it, the address that opens it, the ids of its results).", "inputSchema": {
+         "type": "object", "required": ["unit"], "additionalProperties": False, "properties": {
+             "unit": {"type": "string", "description": "a unit id, e.g. a1-03"},
+             "step": {"type": "string", "enum": ["words", "grammar", "read", "sounds", "speak", "write", "check", "real", "testout"]}}}},
+    {"name": "look_up", "description": "The course's lists with the ids their addresses need, and the learner's settings. what: "
+     "settings (their goal and time today, limits, explanation language, mistakes as review cards, speech recognition), course "
+     "(its size, hours per level, how long each part takes), review, vocabulary, word_bank (level: its packs; id: a pack's words), "
+     "cheat_sheets (id: its blocks and their practice), explainers (level or id), mistakes (what trips them up, where to work "
+     "on each), saved (the cards they kept), playground (its sessions), mixed_reviews (which units have one), pruefung (a level's "
+     "exam: parts, sets, pass marks), practice_tests (id: one's parts and attempts), conversations, texts (the Write page, the "
+     "exam's tasks at a level, their texts), readers (Listen & read, the podcast, real media), speak_page (its kinds, role-plays, "
+     "topics). A long list ends with how to get the rest.",
+     "inputSchema": {"type": "object", "required": ["what"], "additionalProperties": False, "properties": {
+         "what": {"type": "string", "enum": ["settings", "course", "review", "vocabulary", "word_bank", "cheat_sheets", "explainers", "mistakes", "saved", "playground", "mixed_reviews",
+                                             "pruefung", "practice_tests", "conversations", "texts", "readers", "speak_page"]},
+         "level": {"type": "string", "enum": ["A1", "A2", "B1", "B2", "C1"]}, "id": {"type": "string"},
+         "offset": {"type": "integer", "minimum": 0, "description": "a long list's next page, as its last line says"}}}},
+    {"name": "get_result", "description": "One result in detail, by the id a report, get_unit or look_up names (speak:<id>, "
+     "write:<id>, check:<unit>@<when>, handin:<page>@<when>, drill:<unit>/<kind>; a mixed review mix:<unit>@<when>, the written "
+     "test level:<L>@<when>, a Prüfung set level:<L>/<set>@<when>, a practice test's part tests:<id>@<when>; a grammar rule's wrong answers rule:<unit>/<id>, a "
+     "cheat-sheet block's sheet:<sheet>/<block>, an explainer's explainer:<id>; a unit's text read:<unit>, its Sounds "
+     "sounds:<unit>, its Real German real:<unit>, a Listen & read text reader:<id>; a saved card saved:<id>, a Playground session's "
+     "card playground:<session>/<n>): what was wrong, the goals, the turns, what was heard, the "
+     "mistakes. A card of yours: get_card.", "inputSchema": {"type": "object", "required": ["id"], "additionalProperties": False,
+                                                              "properties": {"id": {"type": "string"}}}},
+    {"name": "set_current_unit", "description": "Move the course's current unit to where the learner is (someone who knows some "
+     "German): course, the level and their scope follow it. Earlier units stay as they are (not passed: no debt; Test out of "
+     "them when it matters). Refused for a unit whose Check is passed.", "inputSchema": {
+         "type": "object", "required": ["unit"], "additionalProperties": False, "properties": {"unit": {"type": "string"}}}},
     {"name": "get_state", "description": "The app's own sections as they are right now, as the next message will bring them: today, "
      "now, course, open_card, tasks (open, and what was done, deferred or dropped today), timeline, scratchpad, reviews. For "
      "when the conversation was just summarised and the message you are answering lists some of them as unchanged, or "
@@ -312,32 +365,41 @@ MARKER = re.compile(r"^\[(?:" + "|".join(TOOL_NAMES) + r")(?: refused)?(?:: .*)?
 # The calls whose mark stays in the chat (R25, R26): those that make or open a card, a pill to click. "Earlier messages"
 # draws them from the log's marker lines (chat_page's parts), as the live chat does (assistant.js TANDEM_TOOL).
 MARK_TOOLS = ("open_page", "open_card", "give_card", "replace_card", "repeat_card")
-STEPS_OK = ("words", "grammar", "read", "sounds", "speak", "write", "check", "testout")
-STEP_NAME = {"words": "Words", "grammar": "Grammar", "read": "Read & listen", "sounds": "Sounds", "speak": "Speak", "write": "Write",
-             "check": "Check", "testout": "Test out"}
+STEPS_OK = ("words", "grammar", "read", "sounds", "speak", "write", "check", "real", "testout")
+STEP_NAME = STEP_NAMES
 PAGES = {"#/de": "Today", "#/de/review": "Review", "#/de/vocab": "Vocabulary", "#/de/speak": "Speak", "#/de/write": "Write",
          "#/de/input": "Listen & read"}
 # A page of the course opened in Tandem's panel is a card of its day (a "page card", beside the teacher's own cards in
 # the day's container, `pages`): one per page and day, the page being its key (page_key, as teacher-mode.js pageKey
 # says it). These kinds of page are something to work on, and so a card; any other (the Dictionary, the Plan, Settings,
 # Memories, Progress, Saved, the course map, the Playground) is a plain view in the panel, never a card.
+# The plain views the teacher may open (open_page): beside the chat, never a card of the day; and the Dictionary at a word.
+VIEWS = {"#/de/drills": "Saved", "#/de/playground": "Playground", "#/de/progress": "Progress", "#/de/mind": "Memories", "#/de/settings": "Settings",
+         "#/de/tandem/plan": "Plan", "#/de/path": "Course", "#/de/dict": "Dictionary"}
 CARD_PAGES = ("today", "unit", "grammar", "sheet", "explainer", "words", "review", "vocab", "mix", "input", "speak", "write",
               "level", "tests")
 HANDIN_PAGES = ("unit", "grammar", "sheet", "explainer", "words", "review", "vocab", "mix", "input")  # (the pages with a Submit)
-HANDIN_MISSED = 6  # (a submission names this many of the answers it got wrong, then counts the rest by point)
+# The kinds of row whose detail get_result handin has beyond the report's line (answers, words missed, cards, drills…).
+HANDIN_DETAIL = ("answer", "review", "vocab", "words", "speak-drill", "resaid", "cards", "leech", "check", "lookup")
+HANDIN_MISSED = 6  # (a submission names the points its wrong answers were on, this many at most; the answers are get_result's)
 # Answers that are a text's questions (a unit's Read & listen, a Listen & read text), not exercises: log_answer's where.
 QUESTION_WHERES = ("read", "input")
+# Takes on a unit's Sounds step (log_answer's where sounds:<unit>): each item said, matched or not; neither exercises nor
+# questions, and no section's.
+SOUND_WHERE = "sounds"
 # The unit section a page counts for: a unit's step (its address) or a grammar rule (its unit's grammar).
 STEP_SECTION = {"words": "words", "grammar": "grammar", "read": "read", "speak": "speak", "write": "write", "check": "check",
                 "testout": "check"}
 PAGE_TITLE = 80
+GET_CARD_RESULT, GET_CARD_SPEC = 2500, 3500  # (get_card: a card's result, then its task, each capped on its own)
+SHEET_ORDERS = ("order", "weak", "new", "random")  # (a cheat-sheet block's practice: In order, Weakest first, Not tried first, Random)
 
 
 def page_key(href):
     """The page an address is (teacher-mode.js pageKey, the same rules): each section of a unit its own, unit:<id>/<step>
     (R20; the bare unit:<id> is the unit's address without a step, which shows its first open one), grammar:<unit>/<rule>
     with its practice, sheet:<id> with its blocks' practice, explainer:<id>, words:<level> across its packs, review,
-    vocab, today, the Speak lobby speak and each session its own (speak:<id>, or speak?<what it was started with>; a
+    vocab, today, the Speak lobby speak (also set to a kind, ?show=) and each session its own (speak:<id>, or speak?<what it was started with>; a
     guided dialogue started from a card of the teacher's, card=<day>.<n>, is that card's: cards), a
     level test level:<L> and each of its exams level:<L>/exam/<id>, anything else by its first two parts (write:<id>,
     input:<id>, mix:<id>, tests:<id>…). None: not a page of the course."""
@@ -355,8 +417,9 @@ def page_key(href):
         return "cards" if re.fullmatch(r"ag-\d{8}", b) else f"playground:{b}" if b else "playground"
     if a == "grammar":
         return f"sheet:{c}" if b == "sheets" else f"explainer:{c}" if b == "cards" else f"grammar:{b}/{c}" if b else "grammar"
-    if a == "speak":  # (a card's guided dialogue, card=<day>.<n>, is that card's: the canvas)
-        return f"speak:{b}" if b else "cards" if re.search(r"(?:^|&)card=\d{4}-\d{2}-\d{2}\.\d+(?:&|$)", query) else f"speak?{query}" if query else "speak"
+    if a == "speak":  # (a card's guided dialogue, card=<day>.<n>, is that card's: the canvas; the lobby set to a kind, ?show=, the lobby)
+        return f"speak:{b}" if b else "cards" if re.search(r"(?:^|&)card=\d{4}-\d{2}-\d{2}\.\d+(?:&|$)", query) else \
+            f"speak?{query}" if re.search(r"(?:^|&)mode=", query) else "speak"
     if a == "level":
         return f"level:{b}/exam/{d}" if c == "exam" else f"level:{b}"
     if a in ("review", "dict", "drills", "mind"):
@@ -387,6 +450,77 @@ def page_kind(key):
 def is_card_page(href):
     """Whether an address is a page to work on (CARD_PAGES), and so a card of the day in Tandem's panel."""
     return page_kind(page_key(href)) in CARD_PAGES
+
+
+# A unit's steps whose work isn't submitted with the card's Submit: a writing task's feedback and a Check report themselves;
+# Test out is those and a conversation. (The Speak step's conversations report themselves too, but its drills and Say it
+# again are practice, submitted with its card: SPEAK_SUBMIT says so where it matters.)
+SELF_REPORTING = ("write", "check", "testout")
+SPEAK_SUBMIT = ("its drills reach you when they press Submit on the card; Say it again is done on the conversation's own card, "
+                "which has no Submit: it reaches you with their next message, or with this card's Submit; a conversation (the guided dialogue, "
+                "the mission) reports itself when they press End & feedback")
+
+
+def _query(h):
+    """An address whose query carries text the teacher wrote (a Speak page's or Listen & read's topic, "Mein letzter
+    Urlaub", "Essen, Trinken") with that text percent-encoded, so it is one address the page reads whole (page_card takes
+    no spaces; the router hands such a query to the page undecoded, and its URLSearchParams decodes it once)."""
+    from urllib.parse import parse_qsl, quote, urlencode
+    base, _, q = str(h).partition("?")
+    return base + "?" + urlencode(parse_qsl(q, keep_blank_values=True), quote_via=quote) if q else base
+
+
+def _page_capped(k, v):
+    """A section of the page's context within its cap (PAGE_CAP, PAGE_BIG_CAP for the text being worked on): one past
+    it becomes its text cut there, saying how much more there was and where the rest is."""
+    from tutor_base import readable
+    cap = PAGE_BIG_CAP if k in PAGE_BIG else PAGE_CAP
+    if isinstance(v, str):
+        flat = v
+    elif isinstance(v, (dict, list)):
+        flat = "; ".join(x.strip() for x in (readable(v) if isinstance(v, dict) else [str(x) for x in v]))
+    else:
+        return v
+    if len(flat) <= cap:
+        return v
+    return (flat[:cap].rstrip() + f" … (cut: {len(flat) - cap} characters more of the page's {k.replace('_', ' ')}; a list's "
+            "whole, with ids, is get_unit's or look_up's)")
+
+
+def course_changes(before, now):
+    """`course` as what changed since the teacher's last copy: the entries that differ (of a nested one, such as the
+    current unit's sections, only its lines that moved), what has gone, and a line saying the rest is as before."""
+    out = {}
+    for k, v in now.items():
+        b = before.get(k)
+        if b == v:
+            continue
+        if isinstance(v, dict) and isinstance(b, dict):
+            out[k] = {x: y for x, y in v.items() if b.get(x) != y}
+            gone = [x for x in b if x not in v]
+            if gone:
+                out[k]["gone"] = ", ".join(gone)
+        else:
+            out[k] = v
+    gone = [k for k in before if k not in now]
+    if gone:
+        out["gone"] = ", ".join(k.replace("_", " ") for k in gone)
+    out["the_rest"] = "as in my last message"
+    return out
+
+
+def has_submit(scope, href=None):
+    """Whether the work on a page reaches the teacher with its card's Submit (the page's address decides where its kind
+    alone can't: a rule's explanation or a cheat sheet being read sends nothing; their practice does)."""
+    if page_kind(scope) not in HANDIN_PAGES:
+        return False
+    us = scope_unit_step(scope)
+    if us and us[1] in SELF_REPORTING:
+        return False
+    h = str(href or "").split("?")[0]
+    if h and page_kind(scope) in ("grammar", "sheet", "explainer") and not h.endswith("/practice"):
+        return False
+    return True
 
 
 def _now():
@@ -778,6 +912,11 @@ class Agentic:
         steps = set(self.de.unit_steps(uid))
         return [k for k in CLEAR_SKILLS if k in steps]
 
+    def _extra_steps(self, uid):
+        """A unit's steps that are no section: Sounds and Real German, where it has them (tandem_know.steps_of)."""
+        import tandem_know
+        return [k for k in ("sounds", "real") if k in tandem_know.steps_of(self.de, uid)]
+
     def _target(self, t):
         if t is None:
             return {}
@@ -791,8 +930,11 @@ class Agentic:
         if t.get("section") is not None:
             if "unit" not in out:
                 raise PlanError('A target "section" needs its "unit".')
-            if t["section"] not in self._sections(out["unit"]):
-                raise PlanError(f"{out['unit']} has no section {str(t['section'])[:20]!r} (its sections: {', '.join(self._sections(out['unit']))}).")
+            # (a target may be a step with no section of its own too, Sounds or Real German, where the unit has it: its
+            # work is noted on the reminder; section_ready still takes only a section)
+            if t["section"] not in self._sections(out["unit"]) + self._extra_steps(out["unit"]):
+                raise PlanError(f"{out['unit']} has no section {str(t['section'])[:20]!r} (its sections: "
+                                f"{', '.join(self._sections(out['unit']) + self._extra_steps(out['unit']))}).")
             out["section"] = t["section"]
         if t.get("point") is not None:
             from deutsch import LEVELS
@@ -1024,6 +1166,10 @@ class Agentic:
     def _line_unit(self, r):
         """The unit (and section) a log line is about: "a1-03 · grammar" (a step), "a1-03: 85%" (a check), "a1-03: 12
         words", "a1-03: tested out". (None, None) for the rest."""
+        if r.get("type") == "input" and r.get("unit") in self.de.meta:  # (a unit's Real German: its item, a podcast lesson)
+            return r["unit"], "real"
+        if r.get("type") in ("speak-drill", "resaid") and r.get("unit") in self.de.meta:  # (a Speak step's drill run, Say it again)
+            return r["unit"], "speak"
         m = re.match(r"([a-z0-9-]+)(?: · (\w+)|:)", str(r.get("detail") or ""))
         if not m or m.group(1) not in self.de.meta:
             return None, None
@@ -1103,7 +1249,7 @@ class Agentic:
                     elif v == "review":
                         hold = any(r["ts"] > since(x) for r in reviews)
                     else:  # (the learner's own: the teacher's cards in the container are its own work, not theirs)
-                        hold = any(r.get("type") == v and r["ts"] > since(x) and not self._is_container(r) for r in log)
+                        hold = any(self._is_activity(r, v) and r["ts"] > since(x) and not self._is_container(r) for r in log)
                 if hold:
                     x["status"] = "due"
                     x["fired"] = now
@@ -1111,6 +1257,20 @@ class Agentic:
             if annotate:
                 out["noted"] += self._annotate(x, log, clear, sk, st)
         return out
+
+    @staticmethod
+    def _is_activity(r, v):
+        """Whether a log line is the learner's activity v (a reminder's when: activity): a line of that type; for input,
+        their listening or reading: a podcast lesson, a Real German item, time logged, a text's questions all answered (a
+        Listen & read text's sitting, a unit's Read & listen step marked at its end)."""
+        if v == "check":  # (a unit's Check or Test out's; a mixed review is logged as a check too, and isn't one)
+            return r.get("type") == "check" and not str(r.get("detail") or "").startswith("mixed review after ")
+        if v == "test":  # (a Prüfung part, the written test included, or a practice test's part; never its housekeeping)
+            return r.get("type") in ("level", "tests") and Agentic.activity_class(r) == "done"
+        if v != "input":
+            return r.get("type") == v
+        return (r.get("type") == "input" and not r.get("undo")) or (r.get("type") == "sitting" and str(r.get("where") or "").startswith("input:")) \
+            or (r.get("type") == "step" and r.get("end") and str(r.get("detail") or "").endswith(" · read"))
 
     def _annotate(self, x, log, clear, sk, st):
         """Notes on a reminder for work on its target since it was set: log lines on the unit (and section) after the
@@ -1126,7 +1286,8 @@ class Agentic:
                     continue
                 u, s = self._line_unit(r)
                 if u == uid and (not sec or s == sec or r.get("type") == "testout"):
-                    n += self._note(x, f"{_date(r['ts'])}: {self._label(r.get('type'))} {r.get('detail')}", None)
+                    label = "Real German" if r.get("real") else "Podcast" if r.get("pod") else self._label(r.get("type"))
+                    n += self._note(x, f"{_date(r['ts'])}: {label} {r.get('detail')}", None)
             newest = max((r["ts"] for r in log), default=0)
             if newest > mark:
                 x["log_ts"] = newest
@@ -1135,7 +1296,7 @@ class Agentic:
                     continue
                 for r in rows:
                     if isinstance(r.get("ts"), (int, float)) and r["ts"] > x["created"]:
-                        what = "had the unit's conversation" if kind == "talk" else f"wrote a text on the unit ({r.get('words') or 0} words)"
+                        what = self._talk_note(uid, r, clear) if kind == "talk" else self._text_note(uid, r, clear)
                         n += self._note(x, f"{_date(r['ts'])}: {what}", f"{kind}:{r.get('id')}")
             states = sk(uid)
             if sec and (states.get(sec) or {}).get("ok"):
@@ -1150,6 +1311,33 @@ class Agentic:
                 right = sum(1 for tr in tries if tr[1])
                 n += self._note(x, f"{len(tries)} answers on {t['point']} since it was set, {right} right", f"point:{day}", update=True)
         return n
+
+    def _talk_note(self, uid, r, clear):
+        """A reminder's note on a conversation on its unit (a _clear_summary, the mission or Test out's): its goals met of
+        those needed, what it scores for the speak section against its bar (deutsch.talk_score), and its id."""
+        from deutsch import CLEAR_BARS, _goals_counted, goals_needed
+        u = self.de.unit(uid) or {}
+        name = "had the unit's conversation" + (" (Test out)" if r.get("testout") else "")
+        try:
+            score, _ = self.de.talk_score(r, {g["id"] for g in u.get("grammar") or []}, clear)
+            req = [g for g in r.get("goals") or [] if isinstance(g, dict) and not g.get("optional")]
+            met = len(_goals_counted(r.get("goals_met"), r.get("goals") or [])) if req else None
+        except Exception:  # (a summary of another shape: its id alone)
+            return f"{name} (speak:{r.get('id')})"
+        goals = f"{met} of {len(req)} goals met, {goals_needed(len(req))} needed, " if met is not None else ""
+        return f"{name} ({goals}{_pc(score)} of {_pc(CLEAR_BARS['speak'])}; speak:{r.get('id')})"
+
+    def _text_note(self, uid, r, clear):
+        """A reminder's note on a text on its unit (a _clear_summary): its length, what it scores for the write section
+        against its bar (deutsch.text_score), its mistakes on the unit's grammar, and its id."""
+        from deutsch import CLEAR_BARS
+        u = self.de.unit(uid) or {}
+        try:
+            score, n = self.de.text_score(r, {g["id"] for g in u.get("grammar") or []}, clear, (u.get("write") or {}).get("min_words") or 20)
+        except Exception:  # (a summary of another shape: its length alone)
+            return f"wrote a text on the unit ({r.get('words') or 0} words; write:{r.get('id')})"
+        return (f"wrote a text on the unit{' (Test out)' if r.get('testout') else ''} ({r.get('words') or 0} words, {_pc(score)} of {_pc(CLEAR_BARS['write'])}, "
+                f"{n} mistake{'' if n == 1 else 's'} on its grammar; write:{r.get('id')})")
 
     def _snapshot(self, st, data):
         """The current unit's and the confirmed units' section states, as they are now: what since_last_time compares.
@@ -1189,6 +1377,17 @@ class Agentic:
             return self.de.card_stats(self.de.cards(), st)["due"]
         except Exception:
             return None
+
+    def _reviews_line(self, st):
+        """The `reviews` section: what Review asks now, and the cards due that today's limit holds back (Review offers
+        them, "Review N more": #/de/review?more), so "none due" never hides them. The rest is look_up review's."""
+        try:
+            cs = self.de.card_stats(self.de.cards(), st)
+        except Exception:
+            return "couldn't be counted this time"
+        rd, w = cs["due"], cs["waiting"]
+        return ((f"{rd} review card{'' if rd == 1 else 's'} due" if rd else "none due" + (" within today's limit" if w else "")) +
+                (f"; {w} more due past today's limit (theirs to choose: #/de/review?more)" if w else ""))
 
     def gap_days(self, data):
         """Calendar days since the last Teacher-mode turn (else since it was last opened); None before any."""
@@ -1384,6 +1583,13 @@ class Agentic:
                "LAST DAY IN TEACHER MODE: " + (f"{last} ({'yesterday' if ago == 1 else f'{ago} days ago'})" if last
                                                else "none before today: their first day with the teacher")]
         out += ["", "THE COURSE (as the teacher sees it; \"you\" there is the teacher):", _yaml(self._course(st, data))]
+        cur = de.current_unit(st)
+        if cur:  # (what the unit's steps really hold, Sounds and Real German included, and where they stand: get_unit's overview)
+            import tandem_know
+            try:
+                out += ["", "THE CURRENT UNIT'S STEPS (each with its address):", tandem_know.unit(self, cur).split("\n", 1)[-1].rsplit("\n", 1)[0]]
+            except Exception:  # (a unit that can't be read: the course above still has its sections)
+                pass
         since = self._since(st, data)
         if since:
             out += ["", "SINCE THE TEACHER'S LAST TURN (outside Tandem):", _yaml(since)]
@@ -1754,7 +1960,9 @@ class Agentic:
         says it; the teacher's is page_label's). -> {page, sid, day, made}."""
         h = self._unit_at(self._norm_href(href))
         scope = page_key(h)
-        if not re.fullmatch(r"#/de[\w/?=&.:%+-]{0,200}", h) or page_kind(scope) not in CARD_PAGES:
+        # (a comma: a Vocabulary exercise on several units or levels, ?units=a1-01,a1-02; any other text is percent-encoded,
+        # page_label's _query does it for the addresses that carry text)
+        if not re.fullmatch(r"#/de[\w/?=&.:%+,-]{0,200}", h) or page_kind(scope) not in CARD_PAGES:
             raise ValueError(f"{h[:80] or '(no href)'} isn't a page of the course to work on.")
         if starts_session(h):  # (a speaking session's start runs in the card it was started from: teacher-mode.js starts)
             raise ValueError(f"{h[:80]} starts a speaking session: it isn't a card of its own.")
@@ -1870,13 +2078,35 @@ class Agentic:
             data = self.data()
         except RuntimeError:
             return ""
-        _, rows = self._pending(scope, data)
+        lb, rows = self._pending(scope, data)
         handed = bool(self._standing(self._claims(data).get(scope, [])))
+        talks = self._talks_since(scope, lb)
         if not rows:
-            return "Nothing done on it since they last submitted it." if handed else "Nothing done on it yet."
-        ends, rest = self._digest(rows, ("handin",))
+            if not has_submit(scope):  # (a step that reports itself, or has nothing to submit: its parts are get_unit's)
+                return ""
+            # (a batch of words is saved every 5: before that, the page's own `learning` line says where they are)
+            words = scope.startswith("words:") or scope.endswith("/words")
+            return talks or ("Nothing saved on it " + ("since they last submitted it" if handed else "yet") + " (words are saved every 5)." if words else
+                             "Nothing done on it since they last submitted it." if handed else "Nothing done on it yet.")
+        ends, rest = self._digest(self._latest_inputs(rows), ("handin",))
         said = "; ".join([self._describe(g)[0].rstrip(".") for g in ends] + ([self._progress_line(rest)] if rest else []))
-        return f"Not submitted yet{' since their last submission' if handed else ''}: {said}."
+        return f"Not submitted yet{' since their last submission' if handed else ''}: {said}." + (f" {talks}" if talks else "")
+
+    def _talks_since(self, scope, lb):
+        """A unit's Speak step on stage: its conversations since `lb`, which reported themselves ("" for any other page, or
+        none): so its panel line never says nothing was done there when a conversation was."""
+        us = scope_unit_step(scope)
+        if not us or us[1] != "speak":
+            return ""
+        xs = [x for x in self.de._listing("sessions") if x.get("unit") == us[0] and isinstance(x.get("ts"), (int, float)) and x["ts"] > lb]
+        if not xs:
+            return ""
+        from deutsch import _read_json
+        testout = lambda x: bool((_read_json(self.de.prog / "sessions" / f"{x.get('id')}.json", None) or {}).get("testout"))
+        name = lambda x: ("the guided dialogue" if x.get("mode") == "guided" else "Test out's conversation" if testout(x) else
+                          "the mission" if x.get("mode") == "mission" else str(x.get("mode") or "a conversation"))
+        return ("Its conversations since then (each reported itself): " +
+                "; ".join(f"{name(x)} {self._at(x['ts'])} (speak:{x.get('id')})" for x in reversed(xs[:4])) + ".")
 
     # -- the index of the teacher's cards ------------------------------------------------------------
 
@@ -1928,6 +2158,8 @@ class Agentic:
             parts.append("missed: " + ", ".join(_clean(t, 40) for t in topics))
         if c.get("again"):
             parts.append(f"again of {c['again']}")
+        if c.get("drill"):  # (the learner saved it: Saved has it to do again, playground.py save_drill)
+            parts.append(f"saved (#/de/drills/{c['drill']})")
         return " · ".join(parts)
 
     def write_index(self):
@@ -2025,9 +2257,7 @@ class Agentic:
                 tl["waiting"] = self._backlog(data)
             out["timeline"] = tl
         out["scratchpad"] = data.get("scratch") or "empty"
-        rd = self._reviews_due(st)
-        out["reviews"] = (f"{rd} review card{'' if rd == 1 else 's'} due" if rd else "none due" if rd == 0
-                          else "couldn't be counted this time")
+        out["reviews"] = self._reviews_line(st)
         if not session:
             recap = self._recap()
             if recap:
@@ -2204,6 +2434,14 @@ class Agentic:
             else:
                 ago = f"{days} days ago ({then.date().isoformat()} at {then:%H:%M})"
             line += f"; their last message was {ago}"
+        # (their day against their own goal: "I have 15 minutes" and "am I on track?" need it; look_up settings has the rest)
+        try:
+            from deutsch import _today
+            st = self.de.state()
+            mins = round(sum(v for v in ((st.get("time") or {}).get(_today()) or {}).values() if isinstance(v, (int, float))))
+            line += f"; studied today {mins} of their {st['settings'].get('daily_minutes')} min"
+        except Exception:
+            pass
         return line
 
     def _backlog(self, data):
@@ -2232,15 +2470,12 @@ class Agentic:
         if uid:
             out["current_unit"] = self._unit_line(uid)
             out["sections"] = {k: self._state_line(k, s) for k, s in self.section_states(st, uid, data).items()}
-            rules = self._rules(uid)
-            if rules:  # (each rule's id, which its page's address needs: #/de/grammar/<unit>/<id>, its practice + /practice)
-                out["grammar_rules"] = rules
+            if "words" in out["sections"] and not out["sections"]["words"].startswith("done"):
+                out["sections"]["words"] += f"; {self._words_note((de.unit(uid) or {}).get('words') or [])}"
+            # (no grammar rule ids here: a per-unit inventory, get_unit <unit> grammar's, R45)
             i = de.order.index(uid)
             if i + 1 < len(de.order):
                 out["next_unit"] = self._unit_line(de.order[i + 1])
-                nxt = self._rules(de.order[i + 1])
-                if nxt:
-                    out["next_unit_grammar_rules"] = nxt
         shown, total = self._unfinished(st, data)
         if shown:  # (the Check passed moved the course on; the teacher's sign-off is its own: R28)
             out["not_finished_with_you"] = [self._unfinished_line(st, u, x) for u, x in shown]
@@ -2256,6 +2491,26 @@ class Agentic:
         if done:
             out["units_done_with_you"] = ", ".join(f"{u} ({_nice(_date(ts))})" for u, ts in sorted(done.items(), key=lambda kv: kv[1]))
         return out
+
+    def _words_note(self, words, short=False):
+        """Where a list of words stands beside its measure: how many aren't met yet and how many today's new-word limit
+        still lets in (the Words step offers no more: the rest wait for the next days), and any Review set aside, which
+        don't count until brought back. "45 of 60 not met yet, new words today: 0 more (the next days' reviews are full)"."""
+        from deutsch import _known, norm_key
+        try:
+            cards, st = self.de.cards(), self.de.state()
+            met = sum(1 for w in words if _known(cards, w))
+            aside = sum(1 for w in words if (c := cards.get("w:" + norm_key(w["de"]))) and c.get("leech") and c.get("suspended"))
+            nb = self.de.new_budget(cards, st) if met < len(words) else {}
+        except Exception:
+            return ""
+        left = max(0, nb.get("left") or 0)
+        why = "" if left or not nb else " (they set 0 a day)" if not nb.get("want") else " (the next days' reviews are full)" if nb.get("full") else " (today's are learnt)"
+        if short:  # (a submission's section line: "47 of 57 not met, 5 new today")
+            return (f"{len(words) - met} of {len(words)} not met, {left} new today{why}" if met < len(words) else f"all {len(words)} met") + \
+                (f"; {aside} set aside" if aside else "")
+        return (f"{len(words) - met} of {len(words)} not met yet, new words today: {left} more{why}" if met < len(words) else f"all {len(words)} met") + \
+            (f"; {aside} set aside in Review" if aside else "")
 
     def _rules(self, uid):
         """A unit's grammar rules as "<id>: <title>", the id its page's address needs (#/de/grammar/<unit>/<id>)."""
@@ -2390,14 +2645,26 @@ class Agentic:
         # `turns`), and one run for a card (its `src`: a Playground or saved card's; the teacher's own are `card` already)
         # is the card's, whose own "playground" line reports it once it is submitted)
         "speak": {"label": "Speaking", "is": lambda r: "none" if r.get("turns") == 0 or r.get("src") else "done"},
+        # (a drill of the Speak step run to its end: practice, submitted with that step's card. Say it again after a
+        # conversation, a corrected sentence said right, or one taken off as misheard: progress, summed up)
+        "speak-drill": {"label": "Speaking drill", "is": "handin"},
+        "resaid": {"label": "Said again", "is": "progress"},
         "write": {"label": "Writing", "is": "done"},  # (asking for feedback on a text: a submission)
         "playground": {"label": "Playground card", "is": "done"},  # (a Playground or saved card's own submit; the teacher's are `card`)
-        # (time logged, a podcast lesson ticked as heard, a real item: the learner says they did it, nothing to judge)
-        "input": {"label": "Listen & read", "is": "handin"},
+        # (time logged, a podcast lesson ticked as heard, a real item: the learner says they did it, nothing to judge; one
+        # taken back again, undo, is progress: it cancels that item in what they submit)
+        "input": {"label": "Listen & read", "is": lambda r: "progress" if r.get("undo") else "handin"},
+        # (a word looked up in a text, wordPopup: what they didn't know there, with that text's work)
+        "lookup": {"label": "Looked up", "is": "progress"},
+        # (a new Listen & read text Claude wrote for them: no page's work, seen in passing)
+        "reader": {"label": "New text", "is": "progress"},
         "level": {"label": "Level test", "is": "done"},  # (a level test, or a part of the Prüfung: submitted for a score)
         "tests": {"label": "Practice test", "is": lambda r: "none" if re.match(r"(added|replaced|deleted) ", str(r.get("detail") or "")) else "done"},
         "sheet-practice": {"label": "Cheat-sheet practice", "is": "none"},  # (Claude wrote new questions; its answers are `answer`)
-        "leech": {"label": "Set aside", "is": "none"},  # (a card Review set aside midway)
+        # (a card Review set aside midway, forgotten once too often, and what the learner did to their cards: discarded,
+        # brought back, started now, brought in, added from a page. Review's, summed up: it stops counting for a unit)
+        "leech": {"label": "Set aside", "is": "progress"},
+        "cards": {"label": "Cards", "is": "progress"},
         "clear": {"label": "Kept as clear", "is": "none"},
         "levels": {"label": "Cards levelled", "is": "none"},
         "unparked": {"label": "Cards back in Review", "is": "none"},
@@ -2408,7 +2675,7 @@ class Agentic:
     # A line that is part of another piece of work, not one of its own, when it comes within SINCE_CHUNK of it: a step
     # with the words, text or conversation that finished it; Test out with what settled it; a Prüfung or practice test
     # part with the text or conversation it scored. Their order in a group: the first of these names it.
-    LEADS = ("words", "write", "speak", "check", "tests", "level", "sitting", "playground", "input", "step", "testout")
+    LEADS = ("words", "write", "speak", "check", "tests", "level", "sitting", "playground", "input", "speak-drill", "step", "testout")
     PART_OF = ("step", "testout", "level", "tests")
 
     @classmethod
@@ -2466,7 +2733,7 @@ class Agentic:
         out, last = [], {}
         for r in lines:
             row = {"ts": r["ts"], "type": "answer", "ok": bool(r.get("ok")), "where": str(r.get("where") or ""), "cls": "progress",
-                   **{k: str(r[k]) for k in ("key", "topic", "item", "answer", "expected") if isinstance(r.get(k), str) and r[k]}}
+                   **{k: str(r[k]) for k in ("key", "topic", "item", "answer", "expected", "point") if isinstance(r.get(k), str) and r[k]}}
             k = (row["where"], row.get("key")) if row.get("key") else None
             if r.get("judged") is True and k and k in last:
                 last[k].update(ok=row["ok"], judged=True)
@@ -2482,9 +2749,15 @@ class Agentic:
         newest row's time, else `after`)."""
         import vocab as vc
         rows = [dict(r, cls=self.activity_class(r)) for r in self._log_since(after)]
-        rows += [{"ts": r["ts"], "type": "review", "ok": r.get("grade") != 1, "card": str(r.get("id") or ""), "cls": "progress"}
+        # (an answer's detail where it was kept: typed or said, ahead of its day, what was given; a Vocabulary attempt's
+        # parts wrong, word, article or plural, and what was typed)
+        rows += [{"ts": r["ts"], "type": "review", "ok": r.get("grade") != 1, "card": str(r.get("id") or ""), "cls": "progress",
+                  **{k: r[k] for k in ("mode", "given") if isinstance(r.get(k), str) and r[k]}, **({"ahead": True} if r.get("ahead") is True else {})}
                  for r in self._jsonl_since("reviews.jsonl", after)]
-        rows += [{"ts": a["t"], "type": "vocab", "ok": bool(vc.attempt_ok(a)), "word": a.get("_key"), "cls": "progress"} for a in self._vocab_since(after)]
+        rows += [{"ts": a["t"], "type": "vocab", "ok": bool(vc.attempt_ok(a)), "word": a.get("_key"), "cls": "progress",
+                  "parts": [p for p in vc.PARTS if isinstance(a.get(p), (int, float)) and a[p] <= 0],
+                  "slips": [p for p in vc.PARTS if isinstance(a.get(p), (int, float)) and 0 < a[p] < 1], **({"g": a["g"]} if isinstance(a.get("g"), str) else {})}
+                 for a in self._vocab_since(after)]
         rows += self._answer_rows(self._jsonl_since("answers.jsonl", after))
         rows.sort(key=lambda r: r["ts"])
         return rows, max([after] + [r["ts"] for r in rows])
@@ -2494,7 +2767,7 @@ class Agentic:
         (`unit`), an answer's or a sitting's (`where`, "unit:<id>" or "grammar:<id>/<point>")."""
         u = r.get("unit") if r.get("unit") in self.de.meta else None
         if not u and r.get("type") in ("answer", "sitting"):
-            m = re.match(r"(?:unit|read|grammar|mix):([a-z0-9-]+)", str(r.get("where") or ""))
+            m = re.match(r"(?:unit|read|sounds|grammar|mix):([a-z0-9-]+)", str(r.get("where") or ""))
             u = m.group(1) if m and m.group(1) in self.de.meta else None
         if not u and r.get("type") == "check":  # (a mixed review: "mixed review after a1-04: 80%", the unit it followed)
             m = re.match(r"mixed review after ([a-z0-9-]+):", str(r.get("detail") or ""))
@@ -2593,14 +2866,19 @@ class Agentic:
         rc = {"kind": t, "title": unit.get("title") or "", "what": self._label(t), "result": "", "score": None, "secs": None,
               "href": f"#/de/unit/{uid}" if uid else "#/de"}
         extra = []
+        rid = None  # (the result's id, tandem_know.RESULTS: the line ends with it, so the teacher can look the detail up)
         # (a Check's, a mixed review's or a level test's points it missed, which the learner's result shows them: the
         # teacher's one correction that matters; and the try its receipt opens again, ?try=)
         topics = [_clean(x, 50) for x in (r.get("missed") if isinstance(r.get("missed"), list) else [])][:12]
         tried = f"?try={r['at']}" if isinstance(r.get("at"), int) and not isinstance(r.get("at"), bool) else ""
+        right = f" ({r['right']} of {r['n']} right)" if all(isinstance(r.get(k), int) and not isinstance(r.get(k), bool) for k in ("right", "n")) else ""
+        testout_part = False  # (a part of the unit's Test out: the line ends with what is still to pass)
         if "step" in kinds and t != "step":
             extra.append(f"the {next(x for x in g['rows'] if x['type'] == 'step')['detail'].split(' · ')[-1]} step is done")
-        if "testout" in kinds:
-            extra.append("the unit's Test out is settled")
+        if "testout" in kinds:  # (the part that settled it: the unit is clear now)
+            n_words = re.search(r"(\d+) words", str(next(x for x in g["rows"] if x["type"] == "testout").get("detail") or ""))
+            extra.append("with it they tested out of the unit: it is clear, every section ready for you to mark, and "
+                         + (f"its {n_words.group(1)} words went" if n_words else "its words went") + " into Review as known")
         if t == "words":
             n = r.get("batch") if isinstance(r.get("batch"), int) else sum(int(m.group(1)) for x in [r, *g["took"]]
                                                                          for m in [re.search(r"(\d+) words", str(x.get("detail") or ""))] if m)
@@ -2618,13 +2896,16 @@ class Agentic:
                 score = None
             elif what == "vocab":
                 rc.update(title="Vocabulary", what=f"{n} word{'' if n == 1 else 's'}", result=f"{n - wrong} of {n} right the first time", href="#/de/vocab")
-                line = f"Vocabulary: an exercise finished, {n} words, {n - wrong} right the first time"
+                which = f" ({_clean(r['title'], 60)})" if r.get("title") else ""  # (which exercise: weak words, a unit's…)
+                line = f"Vocabulary{which}: an exercise finished, {n} words, {n - wrong} right the first time"
             elif str(r.get("where") or "").split(":")[0] in QUESTION_WHERES:  # (a Listen & read text's questions, all answered)
                 rc.update(title=_clean(r.get("title"), 80) or "Listen & read", what="Questions", result=f"{n - wrong} of {n} right")
                 line = f"Questions on {_clean(r.get('title'), 80) or 'a text'}: all {n} answered, {n - wrong} right"
             else:
                 rc.update(title=_clean(r.get("title"), 80) or unit.get("title") or "Exercises", what="Exercises", result=f"{n - wrong} of {n} right")
-                line = f"Exercises, {_clean(r.get('title'), 80) or 'a set'}" + (f" in {self._unit_title(uid)}" if uid else "") + f": the set finished, {n - wrong} of {n} right"
+                sheet = str(r.get("where") or "").startswith("sheet:")  # (a cheat-sheet block's run: named by its block, not the page's title)
+                line = (f"Exercises, {self._block_name(str(r['where'])[6:])}" if sheet else f"Exercises, {_clean(r.get('title'), 80) or 'a set'}") \
+                    + (f" in {self._unit_title(uid)}" if uid else "") + f": the set finished, {n - wrong} of {n} right"
                 if any(x["type"] == "step" for x in g["took"]):  # (the grammar step's mark was reached in this set)
                     extra.append("with it the grammar step counts as done (80% of its exercises answered)")
             if r.get("href"):
@@ -2637,17 +2918,18 @@ class Agentic:
                           href=f"#/de/mix/{uid}{tried}" if uid else "#/de/path")
                 line = "Mixed review" + (f" after {self._unit_title(uid)}" if uid else "") + f": {pc.group(0) if pc else d}"
             else:
-                rc.update(what="Test out" if "testout" in kinds else "Check", result="Passed" if ok else "Not passed yet", href=f"#/de/unit/{uid}/check{tried}")
-                line = f"Check, {self._unit_title(uid)}: {pc.group(0) if pc else '?'}" + (", passed" if ok else ", not passed")
+                testout_part = bool(r.get("testout"))
+                rc.update(what="Test out" if testout_part or "testout" in kinds else "Check", result="Passed" if ok else "Not passed yet", href=f"#/de/unit/{uid}/check{tried}")
+                line = (f"Test out of {self._unit_title(uid)}, its Check" if testout_part else f"Check, {self._unit_title(uid)}") + \
+                    f": {pc.group(0) if pc else '?'}{right}" + (", passed" if ok else ", not passed (80% passes)")
+                rid = ("check", f"{uid}@{r['at']}") if tried and uid else None
+                topics = self._words_named(topics, (((self.de.state().get("units") or {}).get(uid) or {}).get("check") or {}).get("tries"), r.get("at")) if uid else topics
             if topics:
                 extra.append(f"points it missed: {', '.join(topics)}")
         elif t == "write":
-            words, band = r.get("words"), r.get("band")
-            rc.update(title=_clean(d, 60), what="Writing", result=(f"{words} words" if isinstance(words, int) else "Feedback given"),
-                      href=f"#/de/write/{r['id']}" if re.fullmatch(r"[\w-]{1,40}", str(r.get("id") or "")) else "#/de/write")
-            line = f"Writing: {_clean(d, 80)}" + (f" ({words} words)" if isinstance(words, int) else "") + ", feedback given" + \
-                (f", band {band}" if isinstance(band, (int, float)) and band else "")
-            score = None
+            line, score = self._write_line(r, g, rc, extra)
+            testout_part = bool(r.get("testout")) or r.get("task_kind") == "testout"
+            rid = ("write", r["id"]) if re.fullmatch(r"[\w-]{1,40}", str(r.get("id") or "")) else None
         elif t == "speak":
             title = re.sub(r" · \d+ min$", "", d)
             turns, mins = r.get("turns"), r.get("mins")
@@ -2655,32 +2937,68 @@ class Agentic:
             rc.update(title=_clean(title, 60), what="Guided dialogue" if r.get("mode") == "guided" else "Speaking",
                       result=f"{turns} turn{'' if turns == 1 else 's'} of yours" if isinstance(turns, int) else "Ended",
                       href=f"#/de/speak/{r['id']}" if re.fullmatch(r"[\w-]{1,40}", str(r.get("id") or "")) else "#/de/speak")
-            line = f"Speaking: {_clean(title, 80)}" + (f", {turns} turns of theirs" if isinstance(turns, int) else "") + ", ended with its review"
+            # (named for what it was: a unit's mission and its guided dialogue are two parts of its Speak step, and only the
+            # mission counts for the section; whether feedback was written is in its result)
+            mode = r.get("mode")
+            rid = ("speak", r["id"]) if re.fullmatch(r"[\w-]{1,40}", str(r.get("id") or "")) else None
+            # (how it went in a few words, from its record: the help, turns right or goals met, its level, the mistakes, or
+            # that no feedback was written and why; a Test out's part. The detail is get_result's)
+            from deutsch import _read_json
+            import tandem_know
+            rec = _read_json(self.de.prog / "sessions" / f"{r['id']}.json", None) if rid else None
+            testout = isinstance(rec, dict) and bool(rec.get("testout"))
+            if testout:  # (Test out's conversation, named as its text and its Check are)
+                rc["what"] = "Test out"
+            what = {"mission": "its short conversation" if testout else "the mission",
+                    "guided": "the guided dialogue (rehearsal: it doesn't count for the section)"}.get(mode)
+            testout_part = testout
+            extra += self._counted_as(g)
+            if any(x["type"] in ("level", "tests") for x in g["rows"]):  # (the Prüfung's Sprechen, or a practice test's)
+                rc["what"] = "Prüfung · Sprechen" if any(x["type"] == "level" for x in g["rows"]) and not any(x["type"] == "tests" for x in g["rows"]) else "Practice test · Sprechen"
+            line = (f"{'Test out' if testout else 'Speak step'} of {self._unit_title(uid)}: {what} \"{_clean(title, 60)}\" ended" if uid and what else
+                    f"Speaking ({ {'free': 'a conversation', 'guided': 'a guided dialogue', 'thema': 'a Thema talk', 'picture': 'a picture talk', 'exam': 'the speaking exam', 'roleplay': 'a role-play', 'shadow': 'shadowing'}.get(mode, mode or 'a conversation') }): {_clean(title, 80)}, ended") + \
+                (f", {turns} turns of theirs" if isinstance(turns, int) else "") + (f"; {tandem_know.talk_brief(rec)}" if isinstance(rec, dict) else "")
             score = None
-        elif t in ("level", "tests"):
-            lvl = d.split()[0] if d else ""
-            part = re.sub(r":.*$", "", d.split(" ", 1)[-1]) if " " in d else ""
-            if t == "level":
-                rc.update(title=f"Prüfung {lvl}", what="Level test" if part == "test" else part.capitalize(), result="Passed" if "passed" in d else "Scored",
-                          href=f"#/de/level/{lvl}{tried if part == 'test' else ''}")
-            else:
-                rc.update(title="Practice test", what=part.capitalize(), result="Scored", href="#/de/tests")
-            line = f"{self._label(t)}: {_clean(d, 80)}"
-            if topics:
-                extra.append(f"points it missed: {', '.join(topics)}")
-        elif t == "input":
+        elif t == "speak-drill":  # (a drill of a unit's Speak step, run to its end; its sentences missed: get_result)
+            import tandem_know
+            kind = str(r.get("drill") or d.split(" · ")[-1])
+            name = next((x[1] for x in tandem_know.speak_drills(self.de.unit(uid) or {}) if x[0] == kind), kind) if uid else kind
+            n, ok = r.get("n"), r.get("ok")
+            wpm = [w for w in r.get("wpm") or [] if isinstance(w, int)] if isinstance(r.get("wpm"), list) else []
+            said = (f"{ok} of {n} said" + (f" ({r['misheard']} counted as misheard)" if r.get("misheard") else "")) if isinstance(n, int) and isinstance(ok, int) else \
+                (f"{len(r['wpm'])} takes, {', '.join(map(str, wpm))} words a minute" if wpm else f"{len(r['wpm'])} takes") if isinstance(r.get("wpm"), list) else "done"
+            score = ok / n if isinstance(n, int) and isinstance(ok, int) and n else None
+            rc.update(what="Speaking drill", title=name, result=said.split(" (")[0], href=f"#/de/unit/{uid}/speak?part={kind}" if uid else "#/de/speak")
+            line = f"Speak step of {self._unit_title(uid)}: the drill {name}, {said}"
+            rid = ("drill", f"{uid}/{kind}") if uid and re.fullmatch(r"\w+", kind) else None
+        elif t == "level":  # (the written test, a set of the course's, or a simulation's score on its own)
+            line, rid = self._pruefung_line(r, d, rc, right, tried, topics)
+        elif t == "tests":  # (a practice test's part; the Prüfung part it counted for joins it)
+            line, rid = self._tests_line(r, d, g, rc, extra)
+        elif t == "input":  # (what they say they did outside, with no result: a Real German item, a podcast lesson, time logged)
             m = re.search(r"· (\d+(?:\.\d+)?) min$", d)
-            rc.update(title=_clean(re.sub(r" · \d+(?:\.\d+)? min$", "", d), 60), what="Listen & read", result=f"{m.group(1)} min" if m else "Logged",
-                      href="#/de/input")
-            line = f"Listen & read: {_clean(d, 80)}"
+            mins = f"{m.group(1)} min" if m else ""
+            what = re.sub(r" · \d+(?:\.\d+)? min$", "", d)
+            rc.update(title=_clean(what, 60), what="Listen & read", result=mins or "Logged", href="#/de/input")
+            if r.get("real") and uid:
+                x = next((x for x in (self.de.unit(uid) or {}).get("real") or [] if x.get("url") == r["real"]), {})
+                rc.update(title=_clean(x.get("title") or what, 60), what="Real German", href=f"#/de/unit/{uid}/real")
+                line = (f"Real German, {self._unit_title(uid)}: \"{_clean(x.get('title') or what, 60)}\" ({x.get('source')}, {x.get('kind')}) marked done "
+                        f"by them, {mins or 'no time said'}" + (f"; their note: \"{_clean(r.get('note'), 160)}\"" if r.get("note") else "; no note"))
+                rid = ("real", uid)
+            elif r.get("pod"):
+                line = f"Podcast lesson heard (their word): {_clean(what, 80)}, {mins}" + (f", on the Real German step of {self._unit_title(uid)}" if uid else "")
+                if uid:
+                    rc.update(what="Real German", href=f"#/de/unit/{uid}/real")
+                    rid = ("real", uid)
+            else:
+                line = f"Time logged on Listen & read (their word): {_clean(what, 80)}, {mins}"
             score = None
-        elif t == "playground":
-            parts = d.split(" · ")
-            rc.update(title=_clean(parts[0], 60), what=(parts[1] if len(parts) > 1 else "Card").capitalize(), result="Done", href="#/de/drills")
-            line = f"Card: {_clean(d, 80)}"
+        elif t == "playground":  # (a saved card done again, or a Playground session's card: never one of the teacher's)
+            line, rid = self._card_line(r, d, rc)
         elif t == "testout":
             rc.update(what="Test out", result="Settled", href=f"#/de/unit/{uid}/testout")
-            line = f"Test out, {self._unit_title(uid)}: {_clean(d.split(': ', 1)[-1], 80)}"
+            line = f"Test out, {self._unit_title(uid)}: {_clean(d.split(': ', 1)[-1], 80)}; the unit is clear, every section ready for you to mark"
             score = None
         else:  # a step, done
             step = d.split(" · ")[-1]
@@ -2694,24 +3012,211 @@ class Agentic:
                     line += f", {rd.get('right', 0)} of {rd['n']} questions right"
             if step == "write" and uid:
                 rc["what"] = "Writing task"
+        if testout_part and uid and "testout" not in kinds:  # (where the unit's Test out stands after this part)
+            view = self.de._testout_view((self.de.state().get("units") or {}).get(uid) or {}) or {}
+            left = [n for k, n in (("check", "its Check"), ("speak", "the conversation"), ("write", "the text")) if not ((view.get("parts") or {}).get(k) or {}).get("ok")]
+            if left and not view.get("done"):
+                extra.append(f"Test out still to pass: {', '.join(left)}")
         if score is not None:
             rc["score"] = round(score, 2)
         mins = self._mins(secs)
         if mins:
             rc["secs"] = int(round(secs))
         line += ("; " + "; ".join(extra) if extra else "") + (f" (active {mins})" if mins else "") + "."
+        if rid:
+            import tandem_know
+            line += tandem_know.result_id(*rid)
         rc["title"] = rc["title"] or rc["what"]
         return line, rc
 
+    def _card_line(self, r, d, rc):
+        """A saved card done again (src "drill <id>") or a card of a Playground session (src "playground <sid> #<n>", with
+        the Playground's own teacher): which it was, its score, the earlier tries of a saved one, the topics it missed, and
+        the id of its detail. Never "Card …", which is how the teacher's own cards are named. -> (line, rid); rc is filled."""
+        import tandem_know as TK
+        parts, src = d.split(" · "), str(r.get("src") or "")
+        title = _clean(parts[0], 60)
+        kind = parts[1] if len(parts) > 1 and not parts[1].endswith("%") else "card"
+        pc = next((x for x in parts[1:] if re.fullmatch(r"\d+%", x)), "")
+        rc.update(title=title, what="Playground card", result=pc or "Done")
+        missed = lambda res: [x for x in dict.fromkeys([e.get("topic") for e in (res or {}).get("errors") or [] if isinstance(e, dict) and e.get("topic")]
+                                                         + list((res or {}).get("missed_topics") or [])) if x][:3]
+        tail = lambda res: (f"; missed: {', '.join(_clean(x, 40) for x in missed(res))}" if missed(res) else "")
+        if m := re.fullmatch(r"drill ([\w-]{1,40})", src):
+            did = m.group(1)
+            dr = next((x for x in self.de.playground.drills()["items"] if x.get("id") == did), None)
+            rc.update(what="Saved card", href=f"#/de/drills/{did}")
+            if not dr:
+                return f"Saved card \"{title}\" ({kind}) done again: {pc or 'done'} (since removed from Saved)", None
+            att = [a for a in dr.get("attempts") or [] if isinstance(a, dict)]
+            # (this attempt: the one written with this line, drill_attempt; the tries before it, as the learner's history bars show)
+            k = next((i for i in range(len(att) - 1, -1, -1) if abs((att[i].get("ts") or 0) - r["ts"]) < 5), len(att) - 1)
+            before = [_pc(a["score"]) for a in att[:max(k, 0)] if isinstance(a.get("score"), (int, float))][-4:]
+            return (f"Saved card \"{title}\" ({kind}, {TK._from(dr)}) done again from Saved: {pc or 'done'}"
+                    + (f" (before: {', '.join(before)})" if before else " (its first try)") + tail(dr.get("last") if k == len(att) - 1 else {}),
+                    ("saved", did))
+        if m := re.fullmatch(r"playground ([\w-]{1,40}) #(\d{1,4})", src):
+            sid, n = m.group(1), int(m.group(2))
+            try:
+                c = next((c for c in self.de.playground.session(sid)["cards"] if c.get("n") == n), {})
+            except (LookupError, RuntimeError):
+                c = {}
+            rc.update(href=f"#/de/playground/{sid}")
+            return (f"Playground session card {n}, \"{title}\" ({kind}; with the Playground teacher, not yours): {pc or 'done'}" + tail(c.get("result")),
+                    ("playground", f"{sid}/{n}"))
+        return f"A Playground card: {_clean(d, 80)}", None
+
+    def _write_line(self, r, g, rc, extra):
+        """A text's report line, from its record (writing/<id>.json): what it was written for (a unit's task, Test out's
+        text, free writing, an exam-style task, a Prüfung's or a practice test's Schreiben), its length against the task's,
+        the level shown and the four criteria, how many corrections and on what (those on the unit's grammar, which lower
+        its section), a rewrite's before and after, Test out's score against its bar, and what a Prüfung or a practice
+        test counted it as. The corrections themselves are get_result's. -> (line, the receipt's score); rc and extra are
+        filled in."""
+        import tandem_know as TK
+        from deutsch import _read_json, band_name
+        de, d = self.de, str(r.get("detail") or "")
+        ok_id = re.fullmatch(r"[\w-]{1,40}", str(r.get("id") or ""))
+        rec = _read_json(de.prog / "writing" / f"{r['id']}.json", None) if ok_id else None
+        gone = not isinstance(rec, dict)  # (its record is gone: only the log's line is left, which names the task's start)
+        rec = {"title": d, "unit": r.get("unit"), "kind": r.get("task_kind"), "testout": r.get("testout"), "words": r.get("words")} if gone else rec
+        fb = rec.get("feedback") if isinstance(rec.get("feedback"), dict) else {}
+        kind, uid = TK.text_kind(rec), rec.get("unit") if rec.get("unit") in de.meta else None
+        words = rec.get("words") if isinstance(rec.get("words"), int) else r.get("words")
+        band = fb.get("band") if isinstance(fb.get("band"), (int, float)) else r.get("band")
+        errs = [e for e in fb.get("errors") or [] if isinstance(e, dict)]
+        # (each correction's point, without its own brackets: "Verbposition im Aussagesatz (Inversion)" is "Verbposition im Aussagesatz")
+        topics = [x for x in dict.fromkeys(_clean(re.sub(r"\s*[(\[].*$", "", str(e.get("topic"))), 40) for e in errs if e.get("topic")) if x]
+        bits = [f"{words} words" + (f" (the task asks {rec['min_words']})" if isinstance(rec.get("min_words"), int) else "") if isinstance(words, int) else "feedback given"]
+        if isinstance(band, (int, float)) and band > 0:
+            bits.append(f"level shown {band_name(float(band))}")
+        if TK._scores(fb):
+            bits.append(f"criteria {TK._scores(fb)}")
+        sc = TK.text_unit_score(de, rec) if uid and fb else None
+        if fb:
+            bits.append((f"{len(errs)} correction{'' if len(errs) == 1 else 's'}" + (f" ({', '.join(topics[:4])}{', …' if len(topics) > 4 else ''})" if topics else "")
+                         + (f", {sc[1]} on this unit's grammar" if sc else "")) if errs else "no corrections")
+        elif isinstance(words, int):  # (its record is gone: only the log's line is left)
+            bits.append("feedback given")
+        what = TK.text_what(de, rec)
+        line = f"Writing, {what}" + (f" (\"{_clean(d, 60)}\")" if gone and d and d not in what else "") + ": " + ", ".join(bits)
+        if rec.get("rewrite_of"):
+            old = _read_json(de.prog / "writing" / f"{rec['rewrite_of']}.json", None) if re.fullmatch(r"[\w-]{1,40}", str(rec["rewrite_of"])) else None
+            n_old = len((old.get("feedback") or {}).get("errors") or []) if isinstance(old, dict) else None
+            extra.insert(0, f"a rewrite of write:{rec['rewrite_of']}" + (f" ({n_old} correction{'' if n_old == 1 else 's'} then, {len(errs)} now)" if n_old is not None else ""))
+        score = None
+        if kind == "testout":
+            c = rec.get("clear") if isinstance(rec.get("clear"), dict) else {"score": r.get("score"), "ok": r.get("ok"), "mistakes": r.get("mistakes"), "bar": 0.7}
+            if isinstance(c.get("score"), (int, float)):
+                score = c["score"]
+                short = isinstance(words, int) and sc and words < sc[2]
+                extra.append(f"Test out's text: {round(c['score'] * 100)}% of {round((c.get('bar') or 0.7) * 100)}%, "
+                             + ("passed" if c.get("ok") else f"too short (it needs {sc[2]} words)" if short else "not passed yet"))
+        extra += self._counted_as(g)
+        rc.update(title=(de.meta[uid]["title"] if uid else _clean(rec.get("label") or ("Free writing" if kind == "free" else rec.get("title") or d), 60)),
+                  # (a Prüfung's or a practice test's Schreiben named so, as their Sprechen is)
+                  what="Test out" if kind == "testout" else "Writing task" if kind == "unit" else "Prüfung · Schreiben" if kind == "pruefung"
+                  else "Practice test · Schreiben" if kind == "test" else "Writing",
+                  result=(f"{words} words" if isinstance(words, int) else "Feedback given"),
+                  href=f"#/de/write/{r['id']}" if ok_id else "#/de/write")
+        return line, score
+
+    EXAM_PART_NAMES = {"written": "written test", "lesen": "Lesen", "hoeren": "Hören", "sprachbausteine": "Sprachbausteine",
+                       "sprechen": "Sprechen", "schreiben": "Schreiben"}
+
+    def _counted_as(self, g):
+        """What a Prüfung or a practice test counted a text or a conversation as (their lines join it, PART_OF): "it counted
+        as the B1 Prüfung's Schreiben: 69% (the best is kept; 60% passes)", "practice test <title>, its part <title>: 50%"."""
+        out = []
+        for x in g["rows"]:
+            pc = re.search(r"(\d+)%", str(x.get("detail") or ""))
+            words = str(x.get("detail") or "").split()
+            if x["type"] == "level" and pc and len(words) > 1:
+                part = x.get("part") or words[1].rstrip(":")
+                if part in ("schreiben", "sprechen"):
+                    out.append(f"it counted as the {words[0]} Prüfung's {self.EXAM_PART_NAMES[part]}: {pc.group(0)} (the best is kept; 60% passes)")
+            elif x["type"] == "tests" and pc:
+                tid, pid = x.get("test") or words[0], x.get("part") or (words[1].rstrip(":") if len(words) > 1 else "")
+                title, ptitle = self._test_names(tid, pid)
+                out.append(f"practice test {_clean(title, 50)}, its part {_clean(ptitle, 40)}: {pc.group(0)}")
+        return out
+
+    def _test_names(self, tid, pid):
+        """A practice test's title and one part's (its id when the test is gone)."""
+        try:
+            pack = self.de.tests.load(tid) or {}
+        except Exception:
+            pack = {}
+        p = next((x for x in pack.get("parts") or [] if x.get("id") == pid), {})
+        return pack.get("title") or tid, p.get("title") or pid
+
+    def _words_named(self, topics, tries, at):
+        """A Check's or written test's points missed, its words by name ("words: der Tisch, die Lampe"), from its try."""
+        t = next((t for t in tries or [] if isinstance(t, dict) and isinstance(at, int) and abs(int(t.get("ts") or 0) - at) <= 1), None)
+        words = [_clean(w.get("expected"), 30) for w in (t or {}).get("wrong") or [] if isinstance(w, dict) and w.get("topic") == "Wortschatz" and w.get("expected")]
+        return [f"words ({', '.join(words[:8])}{' …' if len(words) > 8 else ''})" if x == "Wortschatz" and words else x for x in topics]
+
+    def _pruefung_line(self, r, d, rc, right, tried, topics):
+        """A Prüfung part's line: its written test (right of how many, the points and words missed), a set of the course's
+        (which, right of how many, passed or not, time run out) or a simulation's score on its own. -> (line, result id)."""
+        import tandem_know as TK
+        from deutsch import PASS_WRITTEN, PART_PASS
+        words = d.split()
+        lvl = words[0] if words else ""
+        part = r.get("part") or (words[1].rstrip(":") if len(words) > 1 else "")
+        part = "written" if part == "test" else part
+        pc = re.search(r"(\d+)%", d)
+        score = int(pc.group(1)) / 100 if pc else 0
+        bar = PASS_WRITTEN if part == "written" else PART_PASS
+        ok = f", passed ({_pc(bar)} passes)" if score >= bar else f", not passed ({_pc(bar)} passes)"
+        name = self.EXAM_PART_NAMES.get(part, part)
+        rc.update(title=f"Prüfung {lvl}", what="Written test" if part == "written" else name, result="Passed" if score >= bar else "Not passed yet",
+                  href=f"#/de/level/{lvl}{tried if part == 'written' else ''}")
+        if part == "written":
+            at = r.get("at")
+            topics = self._words_named(topics, ((self.de.state().get("levels") or {}).get(lvl) or {}).get("tries"), at)
+            return (f"Prüfung {lvl}, its written test: {pc.group(0) if pc else '?'}{right}{ok}" + (f"; points it missed: {', '.join(topics)}" if topics else ""),
+                    ("level", f"{lvl}@{at}") if isinstance(at, int) else None)
+        x = next((x for x in TK.exam_sets(self.de, lvl) if x["id"] == r.get("set")), None)
+        if x:
+            n = f"{r['right']} of {r['total']} right ({pc.group(0) if pc else '?'})" if isinstance(r.get("right"), int) and isinstance(r.get("total"), int) else (pc.group(0) if pc else "?")
+            rc["what"] = f"{name} · {_clean(x.get('title'), 40)}"
+            return (f"Prüfung {lvl}, the {name} set \"{_clean(x.get('title'), 50)}\": {n}{ok}" + (", time ran out" if r.get("timeup") else ""),
+                    ("level", f"{lvl}/{x['id']}@{r['at']}") if isinstance(r.get("at"), int) else None)
+        return f"Prüfung {lvl}, its {name}: {pc.group(0) if pc else '?'}{ok}", None
+
+    def _tests_line(self, r, d, g, rc, extra):
+        """A practice test's part: the test and part by name, right of how many, passed or not, what it counted for in the
+        level's Prüfung; its marked attempt is the receipt's address. -> (line, result id)."""
+        words = d.split()
+        tid, pid = r.get("test") or (words[0] if words else ""), r.get("part") or (words[1].rstrip(":") if len(words) > 1 else "")
+        title, ptitle = self._test_names(tid, pid)
+        pc = re.search(r"(\d+)%", d)
+        score = int(pc.group(1)) / 100 if pc else 0
+        n = f"{r['right']} of {r['total']} right ({pc.group(0) if pc else '?'})" if isinstance(r.get("right"), int) and isinstance(r.get("total"), int) else (pc.group(0) if pc else "?")
+        choice = r.get("part_kind") in ("lesen", "sprachbausteine", "hoeren") or isinstance(r.get("total"), int)
+        rc.update(title=_clean(title, 60), what=f"Practice test · {_clean(ptitle, 40)}", result="Passed" if score >= 0.6 else "Not passed yet",
+                  href=f"#/de/tests/{tid}/{pid}?attempt={r['attempt']}" if choice and isinstance(r.get("attempt"), int) else f"#/de/tests/{tid}" if tid else "#/de/tests")
+        for x in g["rows"]:
+            pcx = re.search(r"(\d+)%", str(x.get("detail") or ""))
+            if x["type"] == "level" and pcx:
+                lw = str(x.get("detail")).split()
+                part = x.get("part") or (lw[1].rstrip(":") if len(lw) > 1 else "")
+                extra.append(f"it counts for the {lw[0]} Prüfung's {self.EXAM_PART_NAMES.get(part, part)} (the best is kept)")
+        return (f"Practice test {_clean(title, 50)}, its part {_clean(ptitle, 40)}: {n}" + (", passed (60% passes)" if score >= 0.6 else ", not passed (60% passes)"),
+                ("tests", f"{tid}@{r['at']}") if choice and isinstance(r.get("at"), int) else None)
+
     def _where_name(self, where):
         """Where graded exercises were done (log_answer's where), for the teacher: the unit, its text, the grammar rule by
-        its title, a cheat sheet's practice, a mixed review, a grammar card or a Listen & read text."""
+        its title, a cheat sheet block's practice, a mixed review, an explainer or a Listen & read text."""
         kind, _, key = str(where).partition(":")
         uid, _, gid = key.partition("/")
         if kind == "unit" and uid in self.de.meta:
             return self._unit_title(uid)
         if kind == "read" and uid in self.de.meta:
             return f"the text of {self._unit_title(uid)}"
+        if kind == SOUND_WHERE and uid in self.de.meta:
+            return f"the Sounds step of {self._unit_title(uid)}"
         if kind == "mix" and uid in self.de.meta:
             return f"the mixed review after {self._unit_title(uid)}"
         if kind in ("explainer", "input"):
@@ -2719,15 +3224,58 @@ class Agentic:
         if kind == "grammar" and uid in self.de.meta:
             g = next((g for g in (self.de.unit(uid) or {}).get("grammar") or [] if g.get("id") == gid), None)
             return f"the grammar rule {_clean((g or {}).get('title') or gid, 60)} ({uid})"
-        return "a cheat sheet's practice" if kind == "sheet" else "a grammar rule"
+        if kind == "sheet":
+            return self._block_name(key)
+        return "a grammar rule"
+
+    def _block_name(self, key):
+        """A cheat-sheet block's practice ("<sheet>/<block>", log_answer's where), for the teacher: "the practice of
+        Nominativ, Akkusativ, Dativ (a1/kasus) on the cheat sheet A1 auf einen Blick"."""
+        sid, _, bid = str(key).partition("/")
+        try:
+            sh = self.de.sheet(sid) or {}
+        except Exception:
+            sh = {}
+        b = next((b for b in sh.get("blocks") or [] if b.get("id") == bid), None)
+        return (f"the practice of {_clean(b.get('title'), 60)} ({sid}/{bid}) on the cheat sheet {_clean(sh.get('title'), 50) or sid}" if b
+                else "a cheat sheet's practice")
+
+    def _rule_lines(self, uid, rows):
+        """A unit's grammar answers split by rule and by part (tandem_know.grammar_part): one line each, by the rule's id
+        (its title is get_unit's), "Rule akkusativ-artikel: the step's own 8, 6 right; More practice 2, 2 right; Write 10
+        more's 3, 3 right (not counted for the section)". [] when the rows name no rule of the unit."""
+        import tandem_know
+        gs = {g.get("id"): g for g in (self.de.unit(uid) or {}).get("grammar") or []}
+        by = {}
+        for r in rows:
+            g = gs.get(str(r.get("key") or "").split(":")[0])
+            gp = tandem_know.grammar_part(r.get("key"), g) if g else None  # (a key of no rule the unit has: left out)
+            if gp:
+                x = by.setdefault(gp[0], {}).setdefault(gp[1], [0, 0])
+                x[0] += 1
+                x[1] += bool(r.get("ok"))
+        return [f"Rule {gid}: " + "; ".join(f"{tandem_know.PART_NAME[k]} {parts[k][0]}, {parts[k][1]} right"
+                                                                           for k in ("step", "use", "more", "extra") if k in parts)
+                + (" (Write 10 more's don't count for the section)" if "extra" in parts else "") for gid, parts in by.items()]
 
     def _progress_line(self, rows):
         """Progress still under way, summed up: "20 words learnt in Hallo! (a1-01); 6 exercises in Hallo! (a1-01), 2
         wrong; 14 review answers, 2 Again". "" when there is none."""
-        words, answers, steps = {}, {}, []
+        words, answers, steps, resaid = {}, {}, [], {}
         rv, vo = [0, 0], [0, 0]
+        looked, other = {}, []
         for r in rows:
             t = r.get("type")
+            if t == "lookup":  # (words looked up in a text)
+                looked.setdefault(str(r.get("where") or ""), []).append(_clean(r.get("detail"), 40))
+            elif t == "reader":
+                other.append(f"a new Listen & read text written for them, \"{_clean(r.get('detail'), 60)}\" ({r.get('level')}, "
+                             f"{'listening' if r.get('mode') == 'listen' else 'reading'}; #/de/input/{r.get('id')})")
+            elif t == "input" and r.get("undo"):
+                other.append(f"taken back as not done after all: {_clean(r.get('detail'), 80).removesuffix(' · taken back')}")
+            if t == "resaid":  # (Say it again after a conversation: where its sentences stand now, and errors dropped)
+                x = resaid.setdefault(str(r.get("id") or ""), {"drop": 0})
+                x.update(last=r, drop=x["drop"] + (1 if r.get("dropped") is True else -1 if r.get("dropped") is False else 0))
             if t == "words":
                 key = str(r.get("detail") or "").split(":")[0]
                 m = re.search(r"(\d+) words", str(r.get("detail") or ""))
@@ -2746,17 +3294,44 @@ class Agentic:
                 why = STEP_MARKS.get(step)
                 steps.append(f"the {STEP_NAMES.get(step, step).lower()} step of {self._unit_title(uid)} counts as done" + (f" ({why})" if why else ""))
         out = [f"{n} words learnt in {self._words_place(k)}" for k, n in words.items() if n]
-        out += [f"{n} {'question' if k.split(':')[0] in QUESTION_WHERES else 'exercise'}{'' if n == 1 else 's'} in {self._where_name(k)}, {w} wrong"
+        out += [(f"{n} take{'' if n == 1 else 's'} on {self._where_name(k)}, {w} not heard as written" if k.split(":")[0] == SOUND_WHERE else
+                 f"{n} {'question' if k.split(':')[0] in QUESTION_WHERES else 'exercise'}{'' if n == 1 else 's'} in {self._where_name(k)}, {w} wrong")
                 for k, (n, w) in answers.items()]
+        out += [f"words looked up in {self._where_name(k)}: {', '.join(dict.fromkeys(ws))}" for k, ws in looked.items()] + other
         if rv[0]:
             out.append(f"{rv[0]} review answer{'' if rv[0] == 1 else 's'}, {rv[1]} Again")
         if vo[0]:
             out.append(f"{vo[0]} vocabulary answer{'' if vo[0] == 1 else 's'}, {vo[1]} wrong")
-        return "; ".join(out + list(dict.fromkeys(steps)))
+        out += [self._resaid_line(x["last"], x["drop"]) for x in resaid.values()]
+        return "; ".join(out + list(dict.fromkeys(steps)) + self._cards_lines(rows))
 
-    def _where_lines(self, st, data, units):
-        """Where the units stand now, the current unit last: one line each, every section against its bar."""
-        cur = self.de.current_unit(st)
+    def _cards_lines(self, rows):
+        """What happened to their cards among rows, for the teacher: the ones Review set aside (they stop counting for a
+        unit's words until brought back, from Review's card list) and what the learner did to theirs."""
+        aside = [str(r.get("detail") or "").split(" · ")[0] for r in rows if r.get("type") == "leech"]
+        acts = {}
+        for r in rows:
+            if r.get("type") == "cards":
+                acts.setdefault(str(r.get("act") or "changed"), []).append(str(r.get("detail") or "").split(": ", 1)[-1])
+        out = [f"set aside by Review, forgotten once too often (out of their reviews and their unit's words until they bring it "
+               f"back from #/de/review/cards): {', '.join(_clean(x, 40) for x in aside[:6])}" + (f" and {len(aside) - 6} more" if len(aside) > 6 else "")] if aside else []
+        if acts:
+            out.append("their cards: " + "; ".join(f"{act} {_clean(', '.join(names), 120)}" for act, names in acts.items()))
+        return out
+
+    def _resaid_line(self, r, dropped=0):
+        """Say it again on one conversation, as its last line has it: "Say it again on <title> (<unit>): 2 of 4 corrected
+        sentences said from memory, 1 taken off as misheard (details: get_result speak:<id>)"."""
+        title = re.sub(r" · said again$", "", str(r.get("detail") or ""))
+        return (f"Say it again on \"{_clean(title, 60)}\"" + (f" ({r['unit']})" if r.get("unit") in self.de.meta else "") +
+                f": {r.get('said', 0)} of {r.get('kept', 0)} corrected sentences said from memory" +
+                (f", {dropped} taken off as misheard" if dropped > 0 else "") +
+                (f" (get_result speak:{r['id']})" if re.fullmatch(r"[\w-]{1,40}", str(r.get("id") or "")) else ""))
+
+    def _where_lines(self, st, data, units, current=True):
+        """Where the units stand now, the current unit last (current: False, only `units`): one line each, every section
+        against its bar."""
+        cur = self.de.current_unit(st) if current else None
         where = []
         for u in dict.fromkeys([u for u in units if u] + ([cur] if cur else [])):
             if not self.de.unit(u):
@@ -2805,9 +3380,24 @@ class Agentic:
             line, rc = self._describe(g)
             lines.append("- " + line)
             receipts.append(rc)
-        where = self._where_lines(st, data, [self._unit_of(g["lead"]) for g in done])
+        # (where a unit stands: only one a result was on that isn't the current unit, whose sections `course` carries, and
+        # only when one of its sections moved since the teacher was last told: R45, no unit's whole standing per report)
+        cur, told = self.de.current_unit(st), self._told[1] or {}
+        moved = [u for u in dict.fromkeys(self._unit_of(g["lead"]) for g in done) if u and u != cur and self.de.unit(u)
+                 and told.get(u) != {k: x["state"] for k, x in self.section_states(st, u, data).items()}]
+        where = self._where_lines(st, data, moved, current=False) if moved else []
+        levels = dict.fromkeys(str(x.get("detail") or "").split()[0] for g in done for x in g["rows"] if x["type"] == "level" and x.get("detail"))
+        where += [self._pruefung_where(st, L) for L in levels if L in ("A1", "A2", "B1", "B2", "C1")]
         text = "[App] The learner finished:\n" + "\n".join(lines) + ("\nWhere it stands now:\n" + "\n".join(where) if where else "")
         return {"text": text, "upto": upto, "receipts": receipts[:8], "states": self._snapshot(st, data)}
+
+    def _pruefung_where(self, st, L):
+        """"- Prüfung A1: 2 of 5 parts passed (written 78%, Lesen 62%); not yet: Hören, Sprechen, Schreiben (look_up pruefung)"."""
+        parts = self.de.level_parts(st, L)
+        have = [f"{self.EXAM_PART_NAMES[k].replace(' test', '')} {_pc(parts['scores'][k])}" for k in ("written", "lesen", "hoeren", "sprechen", "schreiben") if parts["ok"].get(k)]
+        todo = [self.EXAM_PART_NAMES[k].replace(" test", "") for k in ("written", "lesen", "hoeren", "sprechen", "schreiben") if not parts["ok"].get(k)]
+        return (f"- Prüfung {L}: " + ("passed" if parts["passed"] else f"{parts['done']} of {parts['total']} parts passed" + (f" ({', '.join(have)})" if have else "")
+                                     + f"; not yet: {', '.join(todo)}") + " (look_up pruefung)")
 
     # -- submitting: the learner decides when the teacher hears of their practice ------------------------------
     #
@@ -2824,18 +3414,23 @@ class Agentic:
         t, d = r.get("type"), str(r.get("detail") or "")
         if t in ("review", "vocab"):
             return t
+        if t in ("lookup", "cards") and r.get("where"):  # (a word looked up or added in a text: that text's page)
+            m = re.fullmatch(r"(read|input):([\w-]{1,60})", str(r["where"]))
+            return (f"unit:{m.group(2)}/read" if m.group(1) == "read" else f"input:{m.group(2)}") if m else None
+        if t in ("leech", "cards"):  # (Review's: its card list is where they are undone)
+            return "review"
         if t == "sitting" and r.get("what") in ("review", "vocab"):
             return r["what"]
         if t in ("answer", "sitting"):  # ("unit:<id>", "read:<id>", "grammar:<unit>/<rule>", "sheet:<id>/<block>", "mix:<unit>",
             # "explainer:<card>", "input:<text>": log_answer's `where`; a unit's text's questions are the unit's page)
-            m = re.fullmatch(r"(unit|read|grammar|sheet|mix|explainer|input):([\w.-]+)(?:/([\w.-]+))?", str(r.get("where") or ""))
+            m = re.fullmatch(r"(unit|read|sounds|grammar|sheet|mix|explainer|input):([\w.-]+)(?:/([\w.-]+))?", str(r.get("where") or ""))
             if not m:
                 return None
             kind, a, b = m.groups()
             if kind == "grammar":
                 return f"grammar:{a}/{b}" if b else None
-            if kind in ("unit", "read"):  # (a unit's grammar step, its Read & listen step)
-                return f"unit:{a}/{'grammar' if kind == 'unit' else 'read'}" if not b else None
+            if kind in ("unit", "read", "sounds"):  # (a unit's grammar step, its Read & listen step, its Sounds)
+                return f"unit:{a}/{ {'unit': 'grammar'}.get(kind, kind)}" if not b else None
             return f"{kind}:{a}" if kind == "sheet" or not b else None
         if t == "words":
             key = d.split(":")[0]
@@ -2851,6 +3446,8 @@ class Agentic:
             return f"mix:{m.group(1)}" if m else None
         if t == "input":
             return f"unit:{r['unit']}/real" if r.get("unit") in self.de.meta else "input"
+        if t in ("speak-drill", "resaid"):  # (a unit's Speak step; a conversation outside a unit's Say it again: no page's)
+            return f"unit:{r['unit']}/speak" if r.get("unit") in self.de.meta else None
         return None
 
     @staticmethod
@@ -2936,7 +3533,7 @@ class Agentic:
             if s not in taken:
                 taken[s] = self._taken(s, data, held) if s else []
             return any(a < r["ts"] <= b for a, b in taken[s])
-        rows = [r for r in rows if r["cls"] in ("handin", "progress") and not took(r)]
+        rows = self._latest_inputs([r for r in rows if r["cls"] in ("handin", "progress") and not took(r)])
         ends, rest = self._digest(rows, ("handin",))
         # (each with when; what is under way, summed up, with the span it took)
         span = ""
@@ -2945,6 +3542,15 @@ class Agentic:
             span = f" ({a})" if a == b else f" ({a} to {b})"
         return "; ".join([f"{self._at(g['rows'][-1]['ts'])}: {self._describe(g)[0].rstrip('.')}" for g in ends][-SINCE_LINES:] +
                          ([self._progress_line(rest) + span] if rest else []))
+
+    @staticmethod
+    def _latest_inputs(rows):
+        """rows with what they say they did outside (a Real German item, a podcast lesson: `input` lines) kept only at each
+        item's latest line, as a submission keeps them (_handin_parts): one marked done then taken back reads only "taken
+        back", one changed is told once."""
+        key = lambda r: ("real", r["real"]) if r.get("real") else ("pod", r["pod"]) if r.get("pod") else None
+        last = {key(r): r["ts"] for r in rows if r.get("type") == "input" and key(r)}
+        return [r for r in rows if r.get("type") != "input" or not key(r) or r["ts"] >= last[key(r)]]
 
     @staticmethod
     def _at(ts):
@@ -3001,6 +3607,10 @@ class Agentic:
                 return
             text, rc = self._handin_text(scope, rows, secs, href, data)
             now, upto = _now(), rows[-1]["ts"]
+            # (its id: every answer it took, the wrong ones in full, is the teacher's to look up, tandem_know.res_handin;
+            # left off when the lookup would only say again what the report says: an item marked done, a step's mark)
+            if any(r["type"] in HANDIN_DETAIL for r in rows):
+                text += "\nEvery answer: get_result handin:" + f"{scope}@{upto:.3f}"
             # (kept: each page's last few, at most a week old, whose spans since_last_time leaves out; this page's one that
             # was let go is dropped, its work is in this one)
             claims = {k: [c for c in v if c["upto"] > now - 7 * 86400] for k, v in self._claims(data).items()}
@@ -3049,8 +3659,9 @@ class Agentic:
         ended, cards), vocab: (n, wrong, ended, words), steps, marks, mixed, input} (the lines of each kind; missed: the
         answer rows that were wrong, a word missed the first time, a card answered Again)."""
         q_row = lambda r: str(r.get("where") or "").split(":")[0] in QUESTION_WHERES
+        s_row = lambda r: str(r.get("where") or "").split(":")[0] == SOUND_WHERE
         out = {}
-        for k, mine in (("exercises", lambda r: not q_row(r)), ("questions", q_row)):
+        for k, mine in (("exercises", lambda r: not q_row(r) and not s_row(r)), ("questions", q_row)):
             ans = [r for r in rows if r["type"] == "answer" and mine(r)]
             sets = [r for r in rows if r["type"] == "sitting" and r.get("what") == "exercises" and mine(r)]
             n = len(ans) if ans else sum(int(r.get("n") or 0) for r in sets)  # (a set's own count where no answer was logged)
@@ -3069,7 +3680,19 @@ class Agentic:
         out["steps"] = [r for r in rows if r["type"] == "step" and r["cls"] == "handin"]
         out["marks"] = [r for r in rows if r["type"] == "step" and r["cls"] == "progress"]
         out["mixed"] = [r for r in rows if r["type"] == "check"]
-        out["input"] = [r for r in rows if r["type"] == "input"]
+        # (Sounds' takes; the words looked up in a text; what they say they did outside, each item once: its latest line,
+        # and none for one taken back since)
+        out["sounds"] = [r for r in rows if r["type"] == "answer" and s_row(r)]
+        out["lookups"] = [r for r in rows if r["type"] == "lookup"]
+        last = {}
+        for r in rows:
+            if r["type"] == "input":
+                last[("real", r["real"]) if r.get("real") else ("pod", r["pod"]) if r.get("pod") else ("t", r["ts"])] = r
+        out["input"] = [r for r in last.values() if not r.get("undo")]
+        out["undone"] = [r for r in last.values() if r.get("undo")]
+        out["drills"] = [r for r in rows if r["type"] == "speak-drill"]
+        out["resaid"] = [r for r in rows if r["type"] == "resaid"]
+        out["cards"] = [r for r in rows if r["type"] in ("leech", "cards")]
         return out
 
     def _handin_count(self, rows):
@@ -3080,7 +3703,12 @@ class Agentic:
                  plural(p["words"][0], "word") if p["words"][0] else "",
                  plural(p["review"][0], "card") if p["review"][0] else "", plural(p["vocab"][0], "word") if p["vocab"][0] else "",
                  "the mixed review" if p["mixed"] and not p["exercises"][0] else "", plural(len(p["input"]), "item") + " logged" if p["input"] else "",
-                 plural(len({r["detail"] for r in p["steps"] + p["marks"]}), "step") if p["steps"] or p["marks"] else ""]
+                 plural(len({r.get("key") for r in p["sounds"]}), "item") + " said" if p["sounds"] else "",
+                 plural(len({r.get("detail") for r in p["lookups"]}), "word") + " looked up" if p["lookups"] else "",
+                 plural(len(p["undone"]), "item") + " taken back" if p["undone"] and not p["input"] else "",
+                 plural(len({r["detail"] for r in p["steps"] + p["marks"]}), "step") if p["steps"] or p["marks"] else "",
+                 plural(len(p["drills"]), "drill") if p["drills"] else "", "Say it again" if p["resaid"] else "",
+                 plural(len(p["cards"]), "card change") if p["cards"] else ""]
         return ", ".join([x for x in parts if x][:2])
 
     def _page_title(self, scope, rows):
@@ -3104,25 +3732,22 @@ class Agentic:
         return (self.de.meta[key]["title"] if kind == "unit" and key in self.de.meta else label), href
 
     @staticmethod
-    def _missed_line(missed, what="Missed"):
-        """The answers a submission got wrong, for the teacher: what was asked, what they wrote and the key, by its point;
-        the first HANDIN_MISSED, then how many more by point. "" when none."""
-        missed = [r for r in missed if r.get("item") or r.get("topic")]  # (a row from before the pages said what it asked)
-        if not missed:
-            return ""
-        q = lambda v, n: f"\"{_clean(v, n)}\""
-        items = []
-        for r in missed[:HANDIN_MISSED]:
-            bits = ([q(r["item"], 90)] if r.get("item") else []) + ([f"they wrote {q(r['answer'], 60)}"] if r.get("answer") else []) + \
-                ([f"key {q(r['expected'], 60)}"] if r.get("expected") else [])
-            point = _clean(r.get("topic"), 50)
-            items.append((", ".join(bits) + (f" ({point})" if point and bits else "")) if bits else point or "an exercise")
-        rest = missed[HANDIN_MISSED:]
-        more = {}
-        for r in rest:
-            k = _clean(r.get("topic"), 50) or "other"
-            more[k] = more.get(k, 0) + 1
-        return f"{what}: " + "; ".join(items) + (f"; and {len(rest)} more ({', '.join(f'{k} {n}' for k, n in more.items())})" if rest else "")
+    def _missed_points(missed, by_rule=False):
+        """The points a submission's wrong answers were on, by name with how many ("missed: Verben 2, Artikel 1"), at most
+        HANDIN_MISSED of them: the report stays a line (R45); each wrong answer in full is get_result handin's. Those with
+        no point named are counted ("2 wrong"), unless the report's lines by rule say it already (by_rule)."""
+        by, bare = {}, 0
+        for r in missed or []:
+            k = _clean(r.get("topic"), 50)
+            if k:
+                by[k] = by.get(k, 0) + 1
+            else:
+                bare += 1
+        xs = list(by.items())
+        if not xs:
+            return "" if by_rule or not bare else f"{bare} wrong"
+        return ("missed: " + ", ".join(f"{k} {n}" for k, n in xs[:HANDIN_MISSED]) + (f" and {len(xs) - HANDIN_MISSED} more points" if len(xs) > HANDIN_MISSED else "")
+                + (f", {bare} more" if bare and not by_rule else ""))
 
     def _questions_total(self, where):
         """How many questions a text has (a unit's text, read:<unit>; a Listen & read text, input:<id>), or None."""
@@ -3147,6 +3772,7 @@ class Agentic:
         kind, _, key = scope.partition(":")
         uid = key.split("/")[0] if kind in ("unit", "grammar", "mix") and key.split("/")[0] in self.de.meta else None
         title, page_href = self._page_title(scope, rows)
+        head = f"{title} ({uid})" if uid and kind == "unit" else title  # (its lines then say "Grammar exercises", "Words")
         p = self._handin_parts(rows)
         plural = lambda n, one: f"{n} {one}{'' if n == 1 else 's'}"
         lines, bits, whats, sections = [], [], [], []
@@ -3156,12 +3782,22 @@ class Agentic:
             score = right / n
             names = list(dict.fromkeys(_clean(r.get("title"), 60) for r in sets if r.get("title")))
             name = f"Grammar: {title}" if kind == "grammar" else f"Cheat-sheet practice, {title}" if kind == "sheet" else \
-                f"Exercises of the grammar card {title}" if kind == "explainer" else \
+                f"Exercises of the explainer {title}" if kind == "explainer" else \
                 f"Exercises in the mixed review after {self._unit_title(uid)}" if kind == "mix" and uid else \
-                f"Grammar exercises in {self._unit_title(uid)}" + (f", {', '.join(names)}" if names else "") if uid else "Exercises"
-            lines.append(f"{name}: {plural(n, 'exercise')}, {right} right ({_pc(score)})" + (f"; {plural(len(sets), 'set')} finished" if sets else ""))
-            if self._missed_line(missed):
-                lines.append(self._missed_line(missed))
+                ("Grammar exercises" if kind == "unit" else f"Grammar exercises in {self._unit_title(uid)}") + (f", {', '.join(names)}" if names else "") if uid else "Exercises"
+            # (a unit's: its points other than its rules, whose lines below say how each went)
+            rule_titles = {_clean(g.get("title"), 50) for g in (self.de.unit(uid) or {}).get("grammar") or []} if kind == "unit" and uid else set()
+            pts = self._missed_points([r for r in missed if _clean(r.get("topic"), 50) not in rule_titles], by_rule=bool(rule_titles))
+            lines.append(f"{name}: {plural(n, 'exercise')}, {right} right ({_pc(score)})" + (f"; {plural(len(sets), 'set')} finished" if sets else "")
+                         + (f"; {pts}" if pts else ""))
+            ans = [r for r in rows if r["type"] == "answer" and str(r.get("where") or "").split(":")[0] not in QUESTION_WHERES]
+            if kind == "unit" and uid:  # (which rule, and which part of it: the step's own, Use it, More practice, Write 10 more)
+                lines += self._rule_lines(uid, ans)
+            if kind == "sheet":  # (a sheet's card takes every block's practice: one line a block)
+                for w in dict.fromkeys(r.get("where") for r in ans):
+                    got = [r for r in ans if r.get("where") == w]
+                    bn = self._block_name(str(w).partition(":")[2])
+                    lines.append(f"{bn[0].upper()}{bn[1:]}: {plural(len(got), 'exercise')}, {sum(1 for r in got if r.get('ok'))} right")
             bits.append(f"{right} of {n} right")
             whats.append("Mixed review" if kind == "mix" else "Grammar" if kind in ("grammar", "explainer") or uid else "Exercises")
             if kind != "mix":
@@ -3176,32 +3812,53 @@ class Agentic:
                              f" answered, {qright} right" + ("; all of the text's questions answered" if qends or (total and qn >= total) else ""))
                 bits.append(f"{qright} of {qn} right")
                 score = qright / qn if not n else score
-            if self._missed_line(qmissed):
-                lines.append(self._missed_line(qmissed))
+            if qmissed and not read_done:
+                lines[-1] += f"; {len(qmissed)} wrong"
             whats.append("Questions" if not uid else "Read & listen")
             if uid:
                 sections.append("read")
         nw, batches, wmissed = p["words"]
         if nw:
             places = list(dict.fromkeys(self._words_place(str(r.get("detail") or "").split(":")[0]) for r in rows if r["type"] == "words"))
-            lines.append(f"Words, {', '.join(places)}: {nw} words learnt" +
+            lines.append(f"Words{'' if kind == 'unit' and places == [self._words_place(uid)] else ', ' + ', '.join(places)}: {nw} words learnt" +
                          (", the batch finished" if len(batches) == 1 else f", {len(batches)} batches finished" if batches else ", the batch not finished yet") +
-                         (f"; missed the first time: {', '.join(_clean(w, 40) for w in wmissed[:12])}" + (f" and {len(wmissed) - 12} more" if len(wmissed) > 12 else "")
+                         (f"; missed the first time: {', '.join(_clean(w, 40) for w in wmissed[:8])}" + (f" and {len(wmissed) - 8} more" if len(wmissed) > 8 else "")
                           if wmissed else "; none missed the first time" if batches else ""))
             bits.append(f"{plural(nw, 'word')} learnt")
             whats.append("Words")
             sections.append("words")
-        for k, name, unit_word in (("review", "Review", "card"), ("vocab", "Vocabulary", "answer")):
+        for k in ("review", "vocab"):
             n_k, bad, ended, which = p[k]
-            if n_k:
-                which = self._names_of(k, which)
-                lines.append(f"{name}: {plural(n_k, unit_word)}, {bad} {'Again' if k == 'review' else 'wrong'}" +
-                             (f" ({', '.join(_clean(w, 40) for w in which[:12])}{' and more' if len(which) > 12 else ''})" if which else "") +
-                             ("; the sitting reached its end" if ended else ""))
-                bits.append(f"{bad} Again" if k == "review" and bad else "None forgotten" if k == "review" else f"{n_k - bad} of {n_k} right")
-                whats.append(plural(n_k, "card") if k == "review" else plural(n_k, "word"))
-                if k == "vocab":
-                    score = (n_k - bad) / n_k
+            if not n_k:
+                continue
+            got = [r for r in rows if r["type"] == k]
+            # (answers, not cards: a card still being learnt comes back in the same sitting; each wrong one's detail, what
+            # they wrote, is get_result's)
+            items = len({r.get("card" if k == "review" else "word") for r in got})
+            many = plural(n_k, "card" if k == "review" else "answer") if not got or items == n_k else \
+                f"{plural(n_k, 'answer')} on {plural(items, 'card' if k == 'review' else 'word')}"
+            more = lambda xs: f" ({', '.join(xs[:6])}{f' and {len(xs) - 6} more' if len(xs) > 6 else ''})" if xs else ""
+            if k == "review":
+                ahead = sum(1 for r in got if r.get("ahead"))
+                lines.append(f"Review: {many}, {bad} Again{more(self._names_of('review', which))}" + (f"; {ahead} of them ahead of their day" if ahead else "")
+                             + ("; the sitting reached its end" if ended else ""))
+                bits.append(f"{bad} Again" if bad else "None forgotten")
+                whats.append(plural(n_k, "card"))
+            else:
+                exercise = next((_clean(r.get("title"), 60) for r in reversed(ended) if r.get("title")), "")  # (which: weak words…)
+                parts = {x: sum(1 for r in got if x in (r.get("parts") or [])) for x in ("article", "plural", "word")}
+                heads = dict(zip(which, self._names_of("vocab", which))) if which else {}
+                wrong = [f"{heads[r['word']]}: {', '.join(r.get('parts') or r.get('slips') or ['wrong'])}" for r in got if not r.get("ok") and r.get("word") in heads]
+                lines.append(f"Vocabulary{f' ({exercise})' if exercise else ''}: {many}, {bad} wrong" +
+                             (": " + ", ".join(f"{x}s {v}" for x, v in parts.items() if v) if any(parts.values()) else "") + more(list(dict.fromkeys(wrong)))
+                             + ("; the sitting reached its end" if ended else ""))
+                bits.append(f"{n_k - bad} of {n_k} right")
+                whats.append(plural(n_k, "word"))
+                score = (n_k - bad) / n_k
+        cl = self._cards_lines(p["cards"])
+        if cl:
+            lines += [x[0].upper() + x[1:] for x in cl]
+            whats.append("Cards")
         for r in p["steps"]:
             step = str(r.get("detail") or "").split(" · ")[-1]
             line = f"the {STEP_NAMES.get(step, step).lower()} step is done"
@@ -3228,28 +3885,71 @@ class Agentic:
                 bits.append(pc.group(0))
             score = int(pc.group(1)) / 100 if pc else score
             whats.append(f"After {self.de.meta[uid]['title']}" if uid else "Mixed review")
-            if isinstance(r.get("at"), int):  # (its receipt opens that result, not a new review: mix.js ?try=)
+            if isinstance(r.get("at"), int):  # (its receipt opens that result, not a new review: mix.js ?try=; its answers: get_result mix:)
                 result_href = f"#/de/mix/{key}?try={r['at']}"
-        for r in p["input"]:
-            lines.append(f"Listen & read: {_clean(r.get('detail'), 80)}")
-            whats.append("Listen & read")
+                import tandem_know
+                lines[-1] += tandem_know.result_id("mix", f"{key}@{r['at']}")
+        if p["sounds"]:  # (each item by its last take: matched or what was heard; every take, get_result sounds:)
+            uid_s = str(p["sounds"][0].get("where")).partition(":")[2]
+            lines.append(self._sounds_line(uid_s, p["sounds"]))
+            last = {}
+            for r in p["sounds"]:
+                last[r.get("key")] = r
+            bits.append(f"{sum(1 for r in last.values() if r.get('ok'))} of {len(last)} heard as written")
+            whats.append("Sounds")
+        if p["lookups"]:
+            words = list(dict.fromkeys(_clean(r.get("detail"), 40) for r in p["lookups"]))
+            lines.append(f"Words they looked up in the text: {', '.join(words[:15])}" + (f" and {len(words) - 15} more" if len(words) > 15 else ""))
+            whats.append("Words looked up")
+        for r in p["input"]:  # (their own word: what they did outside, with no result; the detail, get_result real:)
+            line = self._describe({"rows": [r], "took": [], "lead": r})[0]
+            lines.append(line)
+            whats.append("Real German" if r.get("real") or (r.get("pod") and r.get("unit")) else "Listen & read")
+        for r in p["undone"]:
+            if not p["input"]:
+                whats.append("Real German" if r.get("unit") else "Listen & read")
+            lines.append(f"Taken back as not done after all: {_clean(r.get('detail'), 80).removesuffix(' · taken back')}")
+        # (the Speak step's drills, each run its line with its result's id; Say it again after its conversations)
+        for g in [{"rows": [r], "took": [], "lead": r} for r in p["drills"]]:
+            line = self._describe(g)[0].split(": ", 1)[-1]
+            lines.append(line[0].upper() + line[1:])
+            r = g["lead"]
+            if isinstance(r.get("n"), int) and isinstance(r.get("ok"), int):
+                bits.append(f"{r['ok']} of {r['n']} said")
+            whats.append("Speaking drills")
+            sections.append("speak")
+        resaid = {}
+        for r in p["resaid"]:
+            x = resaid.setdefault(str(r.get("id") or ""), {"drop": 0})
+            x.update(last=r, drop=x["drop"] + (1 if r.get("dropped") is True else -1 if r.get("dropped") is False else 0))
+        for x in resaid.values():
+            lines.append(self._resaid_line(x["last"], x["drop"]))
+            whats.append("Say it again")
+        if p["drills"] and not n and not qn:  # (the share of sentences said, over every drill run it took)
+            said = [(r["ok"], r["n"]) for r in p["drills"] if isinstance(r.get("n"), int) and isinstance(r.get("ok"), int) and r["n"]]
+            score = sum(a for a, _ in said) / sum(b for _, b in said) if said else score
         # The section the page counts for, against its bar: whether it is ready is part of what was submitted (for the
         # teacher, in this text: the learner's receipt says how it went, never a state they'd have to look up).
+        # One line, the sections it counts for; where the rest of the unit stands is `course`'s (R45: no standing per report).
         if uid and kind != "mix":
             ss = self.section_states(st, uid, data)
-            for k in dict.fromkeys(sections):
-                s = ss.get(k)
-                if not s:
-                    continue
-                lines.append(f"The {k} section of {self._unit_title(uid)} is at {_pc(s['score'])}, its bar is {_pc(s['bar'])}: {s['state']}"
-                             + (" (you confirmed it)" if s["state"] == "done" else ""))
+            secs_said = [f"{k} {_pc(ss[k]['score'])} of {_pc(ss[k]['bar'])}, {ss[k]['state']}" + (" (you confirmed it)" if ss[k]["state"] == "done" else "")
+                         + (f" ({self._words_note((self.de.unit(uid) or {}).get('words') or [], short=True)})" if k == "words" and ss[k]["state"] != "done" else "")
+                         for k in dict.fromkeys(sections) if ss.get(k)]
+            if secs_said:
+                lines.append(f"Section{'s' if len(secs_said) > 1 else ''}" + ("" if kind == "unit" else f" of {self._unit_title(uid)}") + ": " + "; ".join(secs_said))
+        if kind == "words" and nw:  # (a word bank pack has no section: where its packs stand, against the level's)
+            for key in dict.fromkeys(str(r.get("detail") or "").split(":")[0] for r in rows if r["type"] == "words"):
+                lvl, pack = self._pack(key)
+                if pack:
+                    lines.append(f"{_clean(pack.get('title'), 60)}: {self._words_note(pack.get('words') or [])}; the {lvl} word bank: "
+                                 + next((f"{b['known']} of {b['n']} met" for b in self.de.bank_summary() if b["id"] == lvl), "?"))
         num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0
         row_secs = sum(r["secs"] for r in rows if r["type"] in ("sitting", "words") and num(r.get("secs")))
         active = max(min(float(secs), 6 * 3600) if num(secs) else 0, row_secs)
         mins = self._mins(active)
-        where = self._where_lines(st, data, [uid])
-        text = (f"[App] The learner submitted their work on {title}" + (f" (active {mins})" if mins else "") + ":\n" +
-                "\n".join(f"- {x.rstrip('.')}." for x in lines) + ("\nWhere it stands now:\n" + "\n".join(where) if where else ""))
+        text = (f"[App] The learner submitted their work on {head}" + (f" (active {mins})" if mins else "") + ":\n" +
+                "\n".join(f"- {x.rstrip('.')}." for x in lines))
         what = whats[0] if len(set(whats)) == 1 else "Practice"
         if len(set(whats)) > 1:  # (words and exercises together: one kind's score as the badge would mislead)
             score = None
@@ -3259,6 +3959,22 @@ class Agentic:
               "href": result_href or (h if re.fullmatch(r"#/de/[\w/?=&.:-]{0,160}", h) else page_href)}
         return text, rc
 
+    def _sounds_line(self, uid, rows):
+        """Sounds' takes in a submission, for the teacher: the items said and matched (by each one's last take), and the
+        first ones not matched (what Whisper heard is get_result sounds:'s)."""
+        items = (((self.de.unit(uid) or {}) if uid in self.de.meta else {}).get("sounds") or {}).get("items") or []
+        last = {}
+        for r in rows:
+            last[r.get("key")] = r
+        miss = [r for r in last.values() if not r.get("ok")]
+        focus = _clean(((self.de.unit(uid) or {}).get("sounds") or {}).get("focus"), 60) if uid in self.de.meta else ""
+        import tandem_know
+        return (f"Sounds, {self._unit_title(uid)}" + (f" ({focus})" if focus else "") + f": {len(rows)} take{'' if len(rows) == 1 else 's'} on "
+                f"{len(last)}" + (f" of {len(items)}" if items else "") + f" items, {len(last) - len(miss)} heard as written"
+                + ("; not matched: " + ", ".join(f"\"{_clean(r.get('item'), 40)}\"" for r in miss[:4])
+                   + (f" and {len(miss) - 4} more" if len(miss) > 4 else "") if miss else "")
+                + tandem_know.result_id("sounds", uid))
+
     def _names_of(self, kind, ids):
         """The words a submission names: Review's cards by their German (cards.json), Vocabulary's words by their headword (its
         catalog). One the course no longer has is left out."""
@@ -3266,8 +3982,10 @@ class Agentic:
             return []
         try:
             if kind == "review":
+                from deutsch import _card_name
                 cards = self.de.cards()
-                return [_clean(c.get("de") or c.get("front"), 40) for c in (cards.get(i) for i in ids) if isinstance(c, dict) and (c.get("de") or c.get("front"))]
+                return [_clean(_card_name(c), 40) if c.get("kind") != "mistake" else f"a mistake → \"{_clean(_card_name(c), 40)}\""
+                        for c in (cards.get(i) for i in ids) if isinstance(c, dict)]
             entries = self.de.vocab_catalog()["entries"]
             return [_clean(entries[i].get("head"), 40) for i in ids if isinstance(entries.get(i), dict) and entries[i].get("head")]
         except Exception:  # (cards.json or the course unreadable: the counts still say how it went)
@@ -3656,7 +4374,8 @@ class Agentic:
         if not uid or uid not in self.de.meta:
             return t.get("point") or ""
         m = self.de.meta[uid]
-        sec = {"words": "words", "grammar": "grammar", "read": "reading", "speak": "speaking", "write": "writing", "check": "the Check"}.get(t.get("section"))
+        sec = {"words": "words", "grammar": "grammar", "read": "reading", "sounds": "sounds", "speak": "speaking", "write": "writing",
+               "check": "the Check", "real": "Real German"}.get(t.get("section"))
         return f"Unit {m['n']} ({m['level']}): {m['title']}" + (f", {sec}" if sec else "")
 
     def _trigger_text(self, w):
@@ -3672,7 +4391,8 @@ class Agentic:
                    "check": "its Check"}.get(v[1], v[1])
             return f"when {unit(v[0])} has {sec} ready"
         return {"speak": "after your next speaking session", "write": "after your next writing", "review": "after your next review",
-                "playground": "after your next Playground card", "check": "after your next Check"}.get(v, f"after your next {v}")
+                "playground": "after your next Playground card", "check": "after your next Check",
+                "input": "after your next listening or reading"}.get(v, f"after your next {v}")
 
     def memory_view(self):
         """GET ag/memory: the teacher's working notes as the learner sees them on the Memories page, in display order.
@@ -3858,20 +4578,52 @@ class Agentic:
             h = "#" + ("" if h.startswith("/") else "/") + h
         if h in PAGES:
             return h, PAGES[h]
-        if m := re.fullmatch(r"#/de/unit/([a-z0-9-]+)(?:/(\w+))?(?:\?g=([a-z0-9-]+))?", h):
-            uid, step, point = m.groups()
+        if m := re.fullmatch(r"#/de/review(?:\?(more|ahead)|/(cards))", h):  # (Review past today's limit, ahead of the days, its card list)
+            return h, {"more": "Review · more today", "ahead": "Review · ahead"}.get(m.group(1), "Review · your cards")
+        if h.startswith("#/de/vocab?"):  # (a Vocabulary exercise, started as its page's own buttons start it: vocab.js)
+            return h, self._vocab_label(h)
+        if h in VIEWS or re.fullmatch(r"#/de/dict/[^\s?#/]{1,60}", h):  # (a view beside the chat, never a card of the day)
+            return h, VIEWS.get(h) or f"Dictionary · {_clean(h.split('/')[-1], 40)}"
+        # (?g=<rule>&part=exercises|more: the grammar step at a rule's Exercises or its More practice, tandem_know.GRAMMAR_PARTS)
+        if m := re.fullmatch(r"#/de/unit/([a-z0-9-]+)(?:/(\w+))?(?:\?(?:g=([a-z0-9-]+)(?:&part=([a-z]{1,20}))?|part=([\w-]{1,40})(?:&help=(task|guide|model))?|try=(\d{1,12})))?", h):
+            import tandem_know
+            uid, step, point, gpart, part, help_, tried = m.groups()
             if uid not in de.meta or not de.unit_steps(uid):
                 raise ValueError(f"There's no unit {uid!r} in the course.")
-            if not step and not point and self._unit_at(h) != h:  # (the unit: the step it shows, each section a card)
+            if not step and not point and not part and self._unit_at(h) != h:  # (the unit: the step it shows, each section a card)
                 return self.page_label(self._unit_at(h))
-            if step and (step not in STEPS_OK or (step != "testout" and step not in de.unit_steps(uid))):
-                raise ValueError(f"{uid} has no step {step!r} (its steps: {', '.join(de.unit_steps(uid))}, testout).")
+            steps = tandem_know.steps_of(de, uid)  # (its own steps, Real German when it has any, Test out)
+            if (step or part) and (step not in STEPS_OK or step not in steps):
+                raise ValueError(f"{uid} has no step {step!r} (its steps: {', '.join(steps)}).")
+            st = de.state()
+            if step == "testout" and de._clear(st, uid) and not (st["units"].get(uid) or {}).get("tested_out"):  # (the page has nothing to test out of)
+                raise ValueError(f"{uid} is clear already: there is nothing to test out of (get_unit {uid} gives where each section stands).")
+            if tried:  # (a past Check, as the learner saw its result: unit.js ?try=)
+                tries = ((st["units"].get(uid) or {}).get("check") or {}).get("tries") or []
+                t = next((t for t in tries if isinstance(t, dict) and int(t.get("ts") or 0) == int(tried)), None) if step == "check" else None
+                if not t:
+                    raise ValueError(f"?try= opens a past result of {uid}'s Check (#/de/unit/{uid}/check?try=<when>, from a report or get_unit {uid} check)"
+                                     + (f": it has no try at {tried}." if step == "check" else "."))
+                return h, f"{de.meta[uid]['title']} · Check · result of {_nice(_date(t['ts']))}"
+            if part:  # (a step pointed at one of its parts: the page opens that part, ready to start)
+                parts = tandem_know.parts_of(self, uid, step)
+                if part not in parts:
+                    raise ValueError(f"{uid}'s {STEP_NAME[step]} step can't be opened at {part!r}" + (f" (its parts with an address: {', '.join(parts)}; "
+                                     "get_unit lists them)" if parts else " (a rule's Exercises or More practice: ?g=<grammar id>&part=exercises|more, "
+                                     "get_unit grammar gives each address)" if step == "grammar" else ": open the step itself (get_unit says what it has)") + ".")
+                if help_ and part != "guided":
+                    raise ValueError("&help= goes with the guided dialogue's address (?part=guided&help=task|guide|model).")
+                name = "Guided dialogue" if part == "guided" else "Mission" if part == "mission" else tandem_know.part_name(self, uid, step, part)
+                return h, f"{de.meta[uid]['title']} · {STEP_NAME[step]} · {name}" + (f" ({tandem_know.HELP_NAME[help_]})" if help_ else "")
             if point:  # (the grammar step at one of its points)
                 g = next((g for g in (de.unit(uid) or {}).get("grammar") or [] if g.get("id") == point), None) if step == "grammar" else None
                 if not g:
                     raise ValueError(f"?g= names one of {uid}'s grammar rules on its grammar step (#/de/unit/{uid}/grammar?g=<id>: "
                                      f"{', '.join(self._rules(uid)) or 'it has none'}).")
-                return h, f"{de.meta[uid]['title']} · Grammar · {g.get('title') or point}"
+                if gpart and gpart not in tandem_know.GRAMMAR_PARTS:
+                    raise ValueError(f"A rule's step opens at its Explanation (?g=<id>), its Exercises (&part=exercises) or its More "
+                                     f"practice (&part=more), not {gpart!r}.")
+                return h, f"{de.meta[uid]['title']} · Grammar · {_clean(g.get('title') or point, 60)}" + {"exercises": " · Exercises", "more": " · More practice"}.get(gpart, "")
             return h, de.meta[uid]["title"] + (f" · {STEP_NAME[step]}" if step else "")
         if m := re.fullmatch(r"#/de/words/(A1|A2|B1|B2|C1)(?:/([a-z0-9-]+))?", h):  # (the word bank: a level, or one of its packs)
             L, pack = m.groups()
@@ -3881,44 +4633,110 @@ class Agentic:
             if pack:
                 p = next((p for p in packs if p.get("id") == pack), None)
                 if not p:
-                    raise ValueError(f"The {L} word bank has no pack {pack!r} (its packs: {', '.join(p['id'] for p in packs[:20])}).")
+                    raise ValueError(f"The {L} word bank has no pack {pack!r} (its packs: {'; '.join(p['id'] + ': ' + _clean(p.get('title'), 40) for p in packs[:20])}).")
                 return h, f"Word bank {L} · {p.get('title') or pack}"
             return h, f"Word bank {L}"
-        if m := re.fullmatch(r"#/de/write\?(unit=([a-z0-9-]+)|level=(A1|A2|B1|B2|C1))", h):  # (a unit's writing task, a level's exam tasks)
-            uid, L = m.group(2), m.group(3)
-            if uid and (uid not in de.meta or "write" not in de.unit_steps(uid)):
-                raise ValueError(f"There's no writing task for unit {uid!r}.")
-            return h, f"Write · {de.meta[uid]['title']}" if uid else f"Write · the {L} exam tasks"
-        if m := re.fullmatch(r"#/de/write/([\w-]{1,60})", h):  # (one of their texts, with its feedback, to rewrite)
+        if h.startswith("#/de/write?"):
+            return self._write_label(h)
+        if m := re.fullmatch(r"#/de/write/([\w-]{1,60})(\?rewrite=1)?", h):  # (one of their texts with its feedback, to read; ?rewrite=1: to write it again)
             r = _read_json(de.prog / "writing" / f"{m.group(1)}.json", None) if (de.prog / "writing" / f"{m.group(1)}.json").is_file() else None
             if not isinstance(r, dict):
-                raise ValueError(f"There's no text {m.group(1)!r} of theirs (#/de/write lists them).")
-            return h, f"Write · {_clean(r.get('title') or r.get('task'), 60) or 'their text'}"
+                newest = "; ".join(f"{x.get('id')} \"{_clean(x.get('title'), 30)}\" ({x.get('words') or 0} words)" for x in de._listing("writing")[:5])
+                raise ValueError(f"There's no text {m.group(1)!r} of theirs" + (f" (the newest: {newest}; look_up texts lists them)." if newest else ": they have written none yet."))
+            name = r.get("label") or (f"{de.meta[r['unit']]['title']}'s task" if r.get("unit") in de.meta else None) or r.get("title") or r.get("task")
+            return h, f"Write · {_clean(name, 60) or 'their text'}" + (" · rewrite" if m.group(2) else "")
+        if h.startswith("#/de/speak?"):  # (the Speak page set to one kind of conversation; never one started at once)
+            import tandem_know
+            from urllib.parse import parse_qsl
+            q = dict(parse_qsl(h.split("?", 1)[1]))
+            kinds = {k: name for k, name, _ in tandem_know.SPEAK_KINDS}
+            if "mode" in q or q.get("show") not in kinds or set(q) - {"show", "level", "topic", "rp"} or q.get("level", "A1") not in ("A1", "A2", "B1", "B2", "C1") \
+                    or len(q.get("topic", "")) > 120 or ("rp" in q and (q.get("show") != "roleplay" or q["rp"] not in ("0", "1", "2"))):
+                raise ValueError("A conversation is started by the learner, never by an address: open the unit's Speak step at it "
+                                 "(#/de/unit/<id>/speak?part=guided or ?part=mission, from get_unit), or the Speak page set to a kind, "
+                                 "#/de/speak?show=<" + "|".join(kinds) + ">[&level=<A1…C1>][&topic=<text>][&rp=<0-2> with roleplay] "
+                                 "(look_up speak_page): they press Start.")
+            return _query(h), "Speak · " + kinds[q["show"]] + (f" · {q['level']}" if q.get("level") else "") + (f" · {_clean(q['topic'], 40)}" if q.get("topic") else "")
+        if m := re.fullmatch(r"#/de/speak/([\w-]{1,40})", h):  # (a conversation of theirs: its feedback, and Say it again)
+            r = _read_json(de.prog / "sessions" / f"{m.group(1)}.json", None) if (de.prog / "sessions" / f"{m.group(1)}.json").is_file() else None
+            if not isinstance(r, dict):
+                raise ValueError(f"There's no conversation {m.group(1)!r} of theirs (look_up conversations lists them).")
+            return h, f"Speak · {_clean(r.get('title'), 60) or 'a conversation'} · review"
+        if h.startswith("#/de/input?"):  # (Listen & read prepared: a new text's form filled in, or the podcast first: input.js)
+            import tandem_know
+            from urllib.parse import parse_qsl
+            q = dict(parse_qsl(h.split("?", 1)[1]))
+            seasons = [str(x.get("n")) for x in de.podcast().get("seasons") or []]
+            if q.get("show") == "podcast" and not set(q) - {"show", "season"} and q.get("season", seasons[0] if seasons else "") in seasons:
+                return _query(h), "Listen & read · the podcast" + (f" · season {q['season']}" if q.get("season") else "")
+            if q.get("kind") in tandem_know.INPUT_KINDS and not set(q) - {"kind", "level", "topic"} and q.get("level", "A1") in ("A1", "A2", "B1", "B2", "C1") \
+                    and len(q.get("topic", "")) <= 80:
+                return _query(h), "Listen & read · a new " + ("dialogue" if q["kind"] == "listen" else "story") + (f" · {q['level']}" if q.get("level") else "") \
+                    + (f" · {_clean(q['topic'], 40)}" if q.get("topic") else "")
+            raise ValueError("Listen & read opens prepared at #/de/input?kind=read|listen[&level=<A1…C1>][&topic=<text, at most 80 "
+                             "characters>] (a new text's form filled in: they press its button) or #/de/input?show=podcast[&season=<"
+                             + "|".join(seasons) + ">] (the podcast first): look_up readers.")
         if m := re.fullmatch(r"#/de/input/([\w-]{1,60})", h):  # (one of their Listen & read texts)
             r = _read_json(de.prog / "readers" / f"{m.group(1)}.json", None) if (de.prog / "readers" / f"{m.group(1)}.json").is_file() else None
             if not isinstance(r, dict):
-                raise ValueError(f"There's no Listen & read text {m.group(1)!r} (#/de/input lists theirs).")
+                raise ValueError(f"There's no Listen & read text {m.group(1)!r} (look_up readers lists theirs).")
             return h, f"Listen & read · {_clean(r.get('title'), 60) or m.group(1)}"
-        if m := re.fullmatch(r"#/de/grammar/sheets/([a-z0-9-]+)/([a-z0-9-]+)/practice", h):  # (a cheat sheet block's practice)
+        if h == "#/de/grammar":  # (the Grammar page: every rule with their progress and slips, and What trips you up)
+            return h, "Grammar"
+        if re.fullmatch(r"#/de/grammar/sheets/?", h):  # (the learner's own level's sheet, as sheets.js opens it)
+            h = f"#/de/grammar/sheets/{de.learner_level(de.state())[0].lower()}"
+        h = re.sub(r"^(#/de/grammar/sheets/)([A-Za-z0-9-]+)", lambda x: x.group(1) + x.group(2).lower(), h)  # (ids are lower case: A1 is a1)
+        if m := re.fullmatch(r"#/de/grammar/sheets/([a-z0-9-]+)/([a-z0-9-]+)/practice(?:\?(.*))?", h):  # (a cheat sheet block's practice)
+            import tandem_know
+            from urllib.parse import parse_qsl
             sh = de.sheet(m.group(1))
-            b = next((b for b in (sh or {}).get("blocks") or [] if b.get("id") == m.group(2)), None)
+            if not sh:
+                raise ValueError(f"There's no cheat sheet {m.group(1)!r} (look_up cheat_sheets lists them).")
+            b = next((b for b in sh.get("blocks") or [] if b.get("id") == m.group(2)), None)
             if not b:
-                raise ValueError(f"There's no block {m.group(2)!r} on the cheat sheet {m.group(1)!r}.")
-            return h, f"{sh.get('title') or m.group(1)} · {b.get('title') or m.group(2)} · practice"
-        if m := re.fullmatch(r"#/de/grammar/cards(?:/([a-z0-9-]+)(/practice)?)?", h):  # (the grammar cards, or one of them)
+                raise ValueError(f"There's no block {m.group(2)!r} on the cheat sheet {m.group(1)!r}" + tandem_know._near(m.group(2), [x.get("id") for x in sh["blocks"]])
+                                 + f" (its blocks: {', '.join(x.get('id') for x in sh['blocks'])}).")
+            # (?n=, ?order=: a run's size and order for that visit, sheet-practice.js; ?show=: its Questions or History tab)
+            q = dict(parse_qsl(m.group(3) or ""))
+            if set(q) - {"n", "order", "show"} or q.get("n", "10") not in ("10", "20", "30", "50", "all") or q.get("order", "order") not in SHEET_ORDERS \
+                    or q.get("show", "practice") not in ("practice", "questions", "history"):
+                raise ValueError("A block's practice takes ?n=10|20|30|50|all, &order=" + "|".join(SHEET_ORDERS) + " (a run's size and order) or "
+                                 "?show=questions|history.")
+            return h, f"{sh.get('title') or m.group(1)} · {b.get('title') or m.group(2)} · practice" + {"history": " · History", "questions": " · Questions"}.get(q.get("show"), "")
+        if m := re.fullmatch(r"#/de/grammar/cards(?:/([a-z0-9-]+)(/practice)?)?", h):  # (the explainers, or one of them: their address keeps the old name)
             if not m.group(1):
-                return h, "Grammar cards"
-            c = next((c for c in de.explainer_list() if c.get("id") == m.group(1)), None)
+                return h, "Explainers"
+            xs = de.explainer_list()
+            c = next((c for c in xs if c.get("id") == m.group(1)), None)
             if not c:
-                raise ValueError(f"There's no grammar card {m.group(1)!r}.")
+                import tandem_know
+                raise ValueError(f"There's no explainer {m.group(1)!r}" + tandem_know._near(m.group(1), [x.get("id") for x in xs]) + " (look_up explainers lists them).")
             return h, (c.get("title") or m.group(1)) + (" · practice" if m.group(2) else "")
-        if m := re.fullmatch(r"#/de/tests(?:/([a-z0-9-]+))?", h):  # (the practice tests, or one of them)
-            if not m.group(1):
+        if m := re.fullmatch(r"#/de/tests(?:/([a-z0-9-]+)(?:\?part=([a-z0-9-]{1,40})|/([a-z0-9-]{1,40})(?:\?attempt=(\d{1,4}))?)?)?", h):
+            # (the practice tests, one of them, one at a part (tests.js: its Start ready), a past attempt marked again)
+            tid, at_part, run_part, attempt = m.groups()
+            if not tid:
                 return h, "Practice tests"
-            pack = de.tests.load(m.group(1))
+            try:
+                pack = de.tests.load(tid)
+            except (LookupError, RuntimeError, ValueError):
+                pack = None
             if not pack:
-                raise ValueError(f"There's no practice test {m.group(1)!r}.")
-            return h, f"Practice test · {_clean(pack.get('title'), 60) or m.group(1)}"
+                raise ValueError(f"There's no practice test {tid!r} (look_up practice_tests lists theirs).")
+            pid = at_part or run_part
+            p = next((x for x in pack.get("parts") or [] if x.get("id") == pid), None) if pid else None
+            if pid and not p:
+                raise ValueError(f"The practice test {tid} has no part {pid!r} (its parts: {', '.join(x.get('id') for x in pack.get('parts') or [])}).")
+            name = f"Practice test · {_clean(pack.get('title'), 60) or tid}" + (f" · {_clean(p.get('title'), 40)}" if p else "")
+            if run_part and attempt is None:  # (a part starts its clock as it opens: never by an address)
+                raise ValueError(f"A practice test's part starts its clock as it opens: open the test at it, #/de/tests/{tid}?part={pid}, and they press Start.")
+            if attempt is not None:
+                tries = de.tests.attempts(tid)["attempts"]
+                a = tries[int(attempt)] if int(attempt) < len(tries) else None
+                if not a or a.get("part") != pid or p.get("part") not in ("lesen", "sprachbausteine", "hoeren"):
+                    raise ValueError(f"The practice test {tid} has no marked attempt {attempt} at {pid} (look_up practice_tests with its id lists them).")
+                return h, f"{name} · attempt of {_nice(_date(a['ts']))}"
+            return h, name
         if m := re.fullmatch(r"#/de/drills(?:/([\w-]{1,40}))?", h):  # (Saved, or one saved card: a view, not a card of the day)
             if not m.group(1):
                 return h, "Saved"
@@ -3926,21 +4744,23 @@ class Agentic:
             if not d:
                 raise ValueError(f"There's no saved card {m.group(1)!r}.")
             return h, f"Saved · {_clean((d.get('spec') or {}).get('title'), 60) or m.group(1)}"
-        if m := re.fullmatch(r"#/de/grammar/sheets/([a-z0-9-]+)", h):
-            sid = m.group(1)
-            if sid in ("a1", "a2", "b1", "b2", "c1"):
-                return h, f"{sid.upper()} cheat sheet"
-            sh = next((x for x in de.topic_sheets() if x.get("id") == sid), None)
+        if m := re.fullmatch(r"#/de/grammar/sheets/([a-z0-9-]+)(?:\?block=([a-z0-9-]+))?", h):  # (?block=: the sheet at that block, sheets.js)
+            sid, bid = m.groups()
+            sh = de.sheet(sid)
             if not sh:
-                raise ValueError(f"There's no cheat sheet {sid!r}.")
-            return h, sh.get("title") or sid
+                raise ValueError(f"There's no cheat sheet {sid!r} (a1…c1, or a topic sheet: look_up cheat_sheets).")
+            b = next((b for b in sh.get("blocks") or [] if b.get("id") == bid), None) if bid else None
+            if bid and not b:
+                raise ValueError(f"The cheat sheet {sid} has no block {bid!r} (its blocks: {', '.join(x.get('id') for x in sh['blocks'])}).")
+            return h, (f"{sid.upper()} cheat sheet" if sh.get("kind") == "level" else sh.get("title") or sid) + (f" · {_clean(b.get('title'), 50)}" if b else "")
         if m := re.fullmatch(r"#/de/grammar/([a-z0-9-]+)/([a-z0-9-]+)(/practice)?", h):
             uid, gid, prac = m.groups()
             g = next((g for g in (de.unit(uid) or {}).get("grammar") or [] if g.get("id") == gid), None) if uid in de.meta else None
             if not g:
-                raise ValueError(f"There's no grammar rule {uid}/{gid} (ids are in units/<id>.json).")
+                raise ValueError(f"There's no grammar rule {uid}/{gid}" + (f" ({uid}'s rules: {', '.join(r.split(':')[0] for r in self._rules(uid)) or 'none'})" if uid in de.meta
+                                                                           else " (get_unit grammar gives a unit's rule ids)") + ".")
             return h, (g.get("title") or gid) + (" · practice" if prac else "")
-        if m := re.fullmatch(r"#/de/mix/([a-z0-9-]+)", h):
+        if m := re.fullmatch(r"#/de/mix/([a-z0-9-]+)(?:\?try=(\d{1,12}))?", h):
             if m.group(1) not in de.meta:
                 raise ValueError(f"There's no unit {m.group(1)!r} in the course.")
             # (a mixed review comes only after every fourth unit of a level: the page has none for the others)
@@ -3949,10 +4769,108 @@ class Agentic:
                 has = [u for u in de.mix_points() if de.meta[u]["level"] == lvl]
                 raise ValueError(f"{m.group(1)} has no mixed review: one comes after every fourth unit of a level "
                                  f"({lvl}: {', '.join(has) or 'none'}).")
+            if m.group(2):  # (a past review, as the learner saw its result: mix.js ?try=)
+                t = next((t for t in ((de.state().get("mix") or {}).get(m.group(1)) or {}).get("tries") or [] if isinstance(t, dict) and int(t.get("ts") or 0) == int(m.group(2))), None)
+                if not t:
+                    raise ValueError(f"The mixed review after {m.group(1)} has no try at {m.group(2)} (look_up mixed_reviews names the last).")
+                return h, f"Mixed review up to {de.meta[m.group(1)]['title']} · result of {_nice(_date(t['ts']))}"
             return h, f"Mixed review up to {de.meta[m.group(1)]['title']}"
-        if m := re.fullmatch(r"#/de/level/(A1|A2|B1|B2|C1)", h):
-            return h, f"The {m.group(1)} test"
+        if m := re.fullmatch(r"#/de/level/(A1|A2|B1|B2|C1)(?:\?(?:part=([a-z0-9-]{1,40})|try=(\d{1,12})))?", h):
+            import tandem_know
+            L, part, tried = m.groups()
+            if not any(de.meta[u]["level"] == L for u in de.order):
+                raise ValueError(f"The course has no {L} units, so no Prüfung {L}.")
+            sets = {x["id"]: x for x in tandem_know.exam_sets(de, L)}
+            if part:  # (the page at one of its parts, its start ready for their press: path.js)
+                names = {"written": "Written", "sprechen": "Sprechen", "schreiben": "Schreiben"}
+                if part not in names and part not in sets:
+                    raise ValueError(f"The Prüfung {L} opens at ?part=written, sprechen, schreiben or one of its sets ({', '.join(sets) or 'none'}; look_up pruefung).")
+                return h, f"Prüfung {L} · " + (names.get(part) or _clean(sets[part].get("title"), 50))
+            if tried:  # (a past written test, as the learner saw its result: path.js ?try=)
+                t = next((t for t in ((de.state().get("levels") or {}).get(L) or {}).get("tries") or [] if isinstance(t, dict) and int(t.get("ts") or 0) == int(tried)), None)
+                if not t:
+                    raise ValueError(f"The Prüfung {L}'s written test has no try at {tried} (look_up pruefung names the last).")
+                return h, f"Prüfung {L} · written test of {_nice(_date(t['ts']))}"
+            return h, f"Prüfung {L}"
+        if m := re.fullmatch(r"#/de/level/(A1|A2|B1|B2|C1)/exam/([a-z0-9-]{1,40})", h):  # (a set starts its clock as it opens: never by an address)
+            raise ValueError(f"A Prüfung set starts its clock as it opens: open the Prüfung at it, #/de/level/{m.group(1)}?part={m.group(2)}, and they press it.")
         raise ValueError(f"{h or '(no href)'} isn't one of the pages you may open.")
+
+    def _write_label(self, h):
+        """The Write page at one task (write.js render opens it, the box ready; nothing is marked before they ask): free
+        writing ?free=1, the n-th exam-style task at their level ?exam=<n>, a level's Prüfung Schreiben ?level=<L>[&task=<n>],
+        a practice test's ?test=<id>&part=<part id> becomes the test at that part (its task's clock starts as it opens). A unit's task (?unit=<id>) is its Write step's card, which
+        keeps the text while another card is on stage: the address becomes that. -> (href, label); ValueError with the forms."""
+        from urllib.parse import parse_qsl
+        de = self.de
+        q = dict(parse_qsl(h.split("?", 1)[1]))
+        st = de.state()
+        tasks = de.writing_tasks()["tasks"]
+        nth = lambda v, n: int(v) - 1 if re.fullmatch(r"\d{1,2}", str(v)) and 1 <= int(v) <= n else None
+        form = ("The Write page opens at #/de/write?free=1 (free writing), ?exam=<n> (an exam-style task at their level, practice), "
+                "or ?level=<A1…C1>[&task=<n>] (that Prüfung's Schreiben, which counts for it); a practice test's Schreiben is the test at "
+                "it, #/de/tests/<id>?part=<part id>; a unit's task is its Write step, #/de/unit/<id>/write (look_up texts)")
+        if set(q) == {"unit"}:
+            if q["unit"] not in de.meta or "write" not in de.unit_steps(q["unit"]):
+                raise ValueError(f"There's no writing task for unit {q['unit']!r}.")
+            return self.page_label(f"#/de/unit/{q['unit']}/write")
+        if q == {"free": "1"}:
+            return h, "Write · Free writing"
+        if set(q) == {"exam"}:
+            mine = tasks.get(de.learner_level(st, de.current_unit(st))[0]) or tasks.get("A1") or []
+            i = nth(q["exam"], len(mine))
+            if i is None:
+                raise ValueError(f"?exam= is 1 to {len(mine)} at their level (look_up texts lists them).")
+            return h, f"Write · {_clean(mine[i].get('label'), 50)} (practice)"
+        if q.get("level") in tasks and set(q) <= {"level", "task"}:
+            L = q["level"]
+            i = nth(q["task"], len(tasks[L])) if "task" in q else None
+            if "task" in q and i is None:
+                raise ValueError(f"The {L} Prüfung's Schreiben has tasks 1 to {len(tasks[L])} (look_up texts with level {L}).")
+            return h, f"Prüfung {L}: Schreiben" + (f" · {_clean(tasks[L][i].get('label'), 50)}" if i is not None else "")
+        if q.get("test") and q.get("part") and set(q) <= {"test", "part", "task"}:  # (its task starts its clock as it opens: the
+            # test pointed at the part instead, its Start ready for their press, as a Prüfung set's address is)
+            try:
+                pack = de.tests.load(q["test"])
+            except Exception:
+                pack = None
+            if not pack:
+                raise ValueError(f"There's no practice test {q['test']!r} (#/de/tests lists them).")
+            p = next((p for p in pack.get("parts") or [] if p.get("id") == q["part"] and p.get("part") == "schreiben"), None)
+            if not p:
+                raise ValueError(f"The practice test {q['test']} has no writing part {q['part']!r} (its: "
+                                 + (", ".join(x.get("id") for x in pack.get("parts") or [] if x.get("part") == "schreiben") or "none") + ").")
+            if "task" in q and nth(q["task"], len(p.get("tasks") or [])) is None:
+                raise ValueError(f"That part has tasks 1 to {len(p.get('tasks') or [])}.")
+            return self.page_label(f"#/de/tests/{q['test']}?part={q['part']}")
+        raise ValueError(form + ".")
+
+    VOCAB_WHICH = ("mixed", "weak", "shaky", "new", "review", "all")  # (vocab.js WHICH, deutsch.vocab_exercise)
+
+    def _vocab_label(self, h):
+        """A Vocabulary exercise's address (#/de/vocab?weak: the 20 weakest; ?units=<id,…> or ?levels=<A1,…> with
+        &which=, &amount=, &kind=noun) checked as vocab.js reads it, and its label. ValueError with the form."""
+        from urllib.parse import parse_qsl
+        de = self.de
+        form = ("A Vocabulary exercise is #/de/vocab?weak (their 20 weakest words) or #/de/vocab?units=<unit id,…> or ?levels=<A1,…>, "
+                f"with &which=<{'|'.join(self.VOCAB_WHICH)}>, &amount=<1-100>, &kind=noun (nouns only)")
+        q = dict(parse_qsl(h.split("?", 1)[1], keep_blank_values=True))
+        if set(q) == {"weak"} and not q["weak"]:  # (none weak: vocab.js shows its list with a note instead of an exercise)
+            try:
+                weak = sum(1 for r in de.vocab_rows().values() if r.get("cls") == "weak")
+            except Exception:
+                weak = 1
+            return "Vocabulary · their weak words" + ("" if weak else " (they have none yet: the page shows its list, nothing starts)")
+        units = [u for u in q.get("units", "").split(",") if u]
+        levels = [x for x in q.get("levels", "").split(",") if x]
+        bad = [u for u in units if u not in de.meta or not (de.unit(u) or {}).get("words")]
+        if set(q) - {"units", "levels", "which", "amount", "kind"} or bool(units) == bool(levels) or bad \
+                or any(x not in ("A1", "A2", "B1", "B2", "C1") for x in levels) or q.get("which", "mixed") not in self.VOCAB_WHICH \
+                or not re.fullmatch(r"\d{1,3}", q.get("amount", "20")) or not 1 <= int(q.get("amount", "20")) <= 100 or q.get("kind", "all") not in ("all", "noun"):
+            raise ValueError(form + (f" ({', '.join(bad)} isn't a unit with words)" if bad else "") + ".")
+        what = ", ".join(de.meta[u]["title"] for u in units[:3]) + (f" +{len(units) - 3}" if len(units) > 3 else "") if units else ", ".join(levels)
+        return (f"Vocabulary · {_clean(what, 60)} · {q.get('amount', '20')} words" + (f", {q['which']}" if q.get("which", "mixed") != "mixed" else "")
+                + (", nouns" if q.get("kind") == "noun" else ""))
 
     def _card_ref(self, ref):
         m = REF.fullmatch(str(ref or "").strip())
@@ -3977,12 +4895,13 @@ class Agentic:
         as give_card names its card: "Card 3 (ag-YYYYMMDD#3) opened beside the chat: Hallo! · Grammar"."""
         p, sid = out["page"], out["sid"]
         self._show(p["href"], label, {"day": out["day"], "n": p["n"], "scope": p["scope"], "page": True})
-        return f"Card {p['n']} ({sid}#{p['n']}) {verb}: {label}{self._first_handin(p['scope'])}{self._unseen()}"
+        return f"Card {p['n']} ({sid}#{p['n']}) {verb}: {label}{self._first_handin(p['scope'], p.get('href'))}{self._unseen()}"
 
-    def _first_handin(self, scope):
+    def _first_handin(self, scope, href=None):
         """A practice page opened while the learner has never submitted anything (the store has no submission): the teacher is
-        reminded to say once how its work reaches it (assistant.js bareTitle leaves it out of the card's pill). "" else."""
-        if page_kind(scope) not in HANDIN_PAGES:
+        reminded to say once how its work reaches it (assistant.js bareTitle leaves it out of the card's pill). "" else, and
+        for an address whose work isn't submitted with Submit (has_submit)."""
+        if not has_submit(scope, href):
             return ""
         try:
             data = self.data()
@@ -3990,6 +4909,9 @@ class Agentic:
                 return ""
         except RuntimeError:
             return ""
+        us = scope_unit_step(scope)
+        if us and us[1] == "speak":  # (its conversations report themselves: say both ways, once)
+            return f". They haven't submitted anything yet: say in one line how their work here reaches you: {SPEAK_SUBMIT}"
         return (". They haven't submitted anything yet: say in one line that you see their work when they press Submit "
                 "on the card, whenever they like (midway or at the end)")
 
@@ -3999,7 +4921,13 @@ class Agentic:
             self._show(href, label)
             return f"Opened: {label} (a view beside the chat, not a card of the day){self._unseen()}"
         out = self.page_card(href, "teacher", label)
-        return self._page_opened(out, label, "opened beside the chat" if out["made"] else "brought forward beside the chat")
+        said = self._page_opened(out, label, "opened beside the chat" if out["made"] else "brought forward beside the chat")
+        # (a part said into the microphone while speech recognition isn't set up: it fails at their first take)
+        if re.fullmatch(r"#/de/unit/[a-z0-9-]+/(sounds|speak\?part=(?!guided|mission)[\w-]+)", href):
+            import tandem_know
+            if tandem_know.stt_state(self.de) == "missing":
+                said += f". Note: {tandem_know.STT_MISSING}"
+        return said
 
     def _reopen_page(self, sid, n, page, again=False):
         """A page card of any day brought back (open_card, repeat_card): today's card for its page, made when there is
@@ -4178,6 +5106,36 @@ class Agentic:
         keep = [k for k in SECTION_ORDER if k in sec and k not in TRANSIENT] + [k for k in sec if k not in SECTION_ORDER and k not in TRANSIENT]
         return "\n".join(f"{k}:" + ("\n" + _yaml(sec[k], "  ") if isinstance(sec[k], (dict, list)) else f" {sec[k]}") for k in keep)
 
+    # -- what the course has, looked up when needed (tandem_know.py: generated from the content and the pages' own rules)
+
+    def _t_get_unit(self, i):
+        import tandem_know
+        return tandem_know.unit(self, i.get("unit"), i.get("step"))
+
+    def _t_look_up(self, i):
+        import tandem_know
+        return tandem_know.catalog(self, i.get("what"), level=i.get("level"), id=i.get("id"), offset=i.get("offset"))
+
+    def _t_get_result(self, i):
+        import tandem_know
+        return tandem_know.result(self, i.get("id"))
+
+    def _t_set_current_unit(self, i):
+        """The course's current unit, moved to where the learner is (deutsch.py `current`, which no page of the manual course
+        offers): course, the level, the scope and the planner follow it. Earlier units stay as they are."""
+        de, uid = self.de, str(i.get("unit") or "").strip()
+        if uid not in de.meta or not de.unit_steps(uid):
+            raise ValueError(f"There's no unit {uid[:20]!r} in the course.")
+        with de.lock:
+            st = de.state()
+            if de._mastered(st, uid):
+                raise ValueError(f"{uid}'s Check is passed already: the course has moved past it (course names the current unit).")
+            st["current"] = uid
+            de.save(st)
+        de.hub.publish("de.agentic", {"profile": de.profile.get("id"), "do": "refresh"})
+        return (f"The course's current unit is now {self._unit_line(uid)}. Earlier units stay as they were: not passed, and no "
+                "debt (a unit's Test out clears one they know).")
+
     def _t_remember(self, i):
         """The Learner Mind, called directly with this conversation as the source ("chat:ag:<profile>": the Memories page
         credits Tandem). An asked add names the new memory's id ("Remembered: … (m…)") for the teacher (a later forget
@@ -4245,6 +5203,57 @@ class Agentic:
                 break
         return "\n".join(out) if out else "No card matches."
 
+    def _texts_on(self, scope, day):
+        """The texts written that day on a page card that writes them (each reported itself, so none is in its Submit): the
+        Write page (one card across its tasks: free writing, exam tasks, a Prüfung's or a practice test's), a past text
+        written again, a unit's Write step, its Test out. "" for any other page, or none."""
+        import tandem_know as TK
+        from deutsch import _read_json
+        us = scope_unit_step(scope)
+        if scope == "write":
+            keep = lambda rec: TK.text_kind(rec) not in ("unit", "testout")
+        elif scope.startswith("write:"):
+            keep = lambda rec: rec.get("rewrite_of") == scope[6:]
+        elif us and us[1] in ("write", "testout"):
+            keep = lambda rec: rec.get("unit") == us[0] and (TK.text_kind(rec) == "testout") == (us[1] == "testout")
+        else:
+            return ""
+        out = []
+        for x in self.de._listing("writing"):
+            if not isinstance(x.get("ts"), (int, float)) or _date(x["ts"]).isoformat() != day or not re.fullmatch(r"[\w-]{1,40}", str(x.get("id") or "")):
+                continue
+            rec = _read_json(self.de.prog / "writing" / f"{x['id']}.json", {})
+            if isinstance(rec, dict) and keep(rec):
+                out.append(f"write:{x['id']} at {dt.datetime.fromtimestamp(x['ts']):%H:%M} ({TK.text_what(self.de, rec)}, {x.get('words') or 0} words"
+                           + (f", level shown {TK._band(x['band'])}" if x.get("band") else "") + ")")
+        return ("Texts written on it that day (each reported itself): " + "; ".join(reversed(out[:8])) + ".") if out else ""
+
+    def _tests_on(self, scope, day):
+        """What reported itself that day on a page card of a test (a unit's Check or Test out, a level's Prüfung or one of
+        its sets, a practice test): each as its report said it, with its result's id. "" for any other page, or none."""
+        kind, _, key = str(scope).partition(":")
+        us = scope_unit_step(scope)
+        words = lambda r: str(r.get("detail") or "").split()
+        if us and us[1] in ("check", "testout"):
+            keep = lambda r: (r["type"] == "check" and words(r)[:1] == [f"{us[0]}:"] and (us[1] == "check" or r.get("testout"))) or (us[1] == "testout" and r["type"] == "testout" and words(r)[:1] == [f"{us[0]}:"])
+        elif kind == "level":
+            L, _, rest = key.partition("/exam/")
+            keep = lambda r: r["type"] == "level" and words(r)[:1] == [L] and (not rest or r.get("set") == rest)
+        elif kind == "tests" and key:
+            keep = lambda r: r["type"] == "tests" and (r["test"] == key if r.get("test") else words(r)[:1] == [key])
+        else:
+            return ""
+        t0 = dt.datetime.combine(dt.date.fromisoformat(day), dt.time()).timestamp()
+        rows = [dict(r, cls=self.activity_class(r)) for r in self._log_since(t0) if r["ts"] < t0 + 86400]
+        rows = [r for r in rows if r["cls"] == "done" and keep(r)]
+        out = []
+        for g in self._digest(rows)[0]:
+            try:
+                out.append(f"{dt.datetime.fromtimestamp(g['lead']['ts']):%H:%M} {self._describe(g)[0]}")
+            except Exception:  # (a line the course can no longer describe: its time only)
+                out.append(f"{dt.datetime.fromtimestamp(g['lead']['ts']):%H:%M} {_clean(g['lead'].get('detail'), 80)}")
+        return ("Reported on it that day: " + " ".join(out[-6:])) if out else ""
+
     def _t_get_card(self, i):
         sid, n, c = self._card_ref(i.get("ref"))
         if c.get("scope"):  # (a page card: the page, who opened it, its submissions that day, where it stands now)
@@ -4258,19 +5267,38 @@ class Agentic:
             sec = status.get("section")
             lines = [f"{sid}#{n} · page · {c.get('title') or c['scope']} · {c.get('href')} (the page {c['scope']})",
                      f"Opened by {'you' if c.get('by') == 'teacher' else 'the learner'} at {dt.datetime.fromtimestamp(c.get('created') or 0):%H:%M} on {_nice(day)}."]
-            if page_kind(c["scope"]) in HANDIN_PAGES:
+            if has_submit(c["scope"], c.get("href")):  # (a step that reports itself, a page to read: no Submit, nothing to count)
                 lines.append(f"Submitted that day: {status.get('handed') or 0} time{'' if status.get('handed') == 1 else 's'}.")
-                if day == _day().isoformat():
-                    lines.append(self.stage_work(c["scope"]))
+                work = self.stage_work(c["scope"]) if day == _day().isoformat() else ""
+                if work:
+                    lines.append(work)
+            texts = self._texts_on(c["scope"], day)
+            if texts:
+                lines.append(texts)
+            tests = self._tests_on(c["scope"], day)
+            if tests:
+                lines.append(tests)
             if sec:
                 lines.append(f"The {sec['key']} section of {self._unit_title(sec['unit'])} is {sec['state']}.")
             lines.append("To bring it back: open_card (today's) or repeat_card, which opens the page again as a card of today.")
             return "\n".join(lines)
         spec, r = c.get("spec") or {}, c.get("result") or {}
-        body = json.dumps({k: v for k, v in spec.items() if k not in ("image", "images")}, ensure_ascii=False)
-        res = json.dumps({k: r.get(k) for k in ("score", "summary", "errors", "missed_topics", "answers") if r.get(k)}, ensure_ascii=False)
-        text = f"{sid}#{n} · {c.get('state')}" + (f" · again of {c['again']}" if c.get("again") else "") + f"\ncard: {body}" + (f"\nresult: {res}" if res != "{}" else "")
-        return text if len(text) <= 6000 else text[:6000] + "…"
+        # (a photo: what was wanted and what the chosen one shows, not its file and credit; the result first, each part
+        # capped on its own, so a long card never pushes the result out)
+        pic = lambda im: {k: im[k] for k in ("query", "want", "description") if isinstance(im, dict) and im.get(k)}
+        body = json.dumps({k: (pic(v) if k == "image" else [pic(x) for x in v] if k == "images" and isinstance(v, list) else v)
+                           for k, v in spec.items()}, ensure_ascii=False)
+        fb = r.get("feedback") if isinstance(r.get("feedback"), dict) else {}
+        res = json.dumps({**{k: r.get(k) for k in ("score", "summary", "errors", "missed_topics", "answers", "fix") if r.get(k)},
+                          **({"points": fb["points"]} if fb.get("points") else {})}, ensure_ascii=False)
+        rec = (r.get("answers") or {}).get("record") if isinstance(r.get("answers"), dict) else None
+        cut = lambda x, cap: x if len(x) <= cap else x[:cap] + "…"
+        return (f"{sid}#{n} · {c.get('state')}" + (f" · again of {c['again']}" if c.get("again") else "")
+                + (f" · saved by the learner (#/de/drills/{c['drill']})" if c.get("drill") else "")
+                + (f"\nresult: {cut(res, GET_CARD_RESULT)}" if res != "{}" else "")
+                + (f"\nIts conversation's review: #/de/speak/{rec} (get_result speak:{rec}: each turn's said, better, ok, notes and the help shown)"
+                   if isinstance(rec, str) and re.fullmatch(r"[\w-]{1,40}", rec) else "")
+                + f"\ncard: {cut(body, GET_CARD_SPEC)}")
 
     # -- the assistant's profile -----------------------------------------------------------------------
 
@@ -4313,16 +5341,16 @@ PLAN_SYSTEM = """You plan one day of a German learner's lessons, for their teach
 
 The teacher is Claude, in Tandem, the teacher-led mode of Eszett, a German course from A1 to C1 for English speakers. It leads this \
 one learner through the course in a single long conversation: it opens the course's own pages beside the chat (a unit's \
-steps: words, grammar, read, speak, write, check; Review; cheat sheets) and writes small exercises of its own. Your role \
+steps: words, grammar, read, sounds where it has them, speak, write, check, and its Real German; Review; cheat sheets; Listen & read) and writes small exercises of its own. Your role \
 is to consolidate yesterday and start the day: once a day, before the first lesson, you turn the teacher's plan (which \
 no other tutor reads, and which the learner can see on their Memories page: write tasks plainly and kindly) and the \
 course's state into today's first tasks. The teacher sees them with your reasons and owns the plan as the day \
 goes: it adds tasks, closes them, brings reminders forward and moves them. You don't run again during the day. Tasks \
 the teacher added or changed today you never rewrite, and what it closed, deferred or moved stays so.
 Every exercise in Tandem is a page of the course or a card of the teacher's, never questions in the chat: the card \
-records the result, which feeds the course's measures and the history; a chat doesn't.
+records the result (a page's moves the course's measures, a card's only skill estimates and mistakes; both the history); a chat doesn't.
 Reuse first, as the teacher does: a task about something the course has (a unit's step, a grammar rule and its \
-practice, a cheat sheet, the mixed review after a unit, Review) names that page; a card of the teacher's own is for \
+practice, a cheat sheet, a mixed review (after every fourth unit of a level), Review, the Write page) names that page; a card of the teacher's own is for \
 what the course has nothing for, or another angle on it.
 
 # What you are given
@@ -4366,12 +5394,14 @@ to fill a day.
 task; "Unit a1-04: read the text and answer its questions" is.
 - The order: the app lists your added tasks first, in your order, then the kept ones, then any carried over. So:
   1. After two or more days away, the first task is a short warm-up re-checking what they did last or what slipped, \
-not new material: on the course's own page for it (the rule's practice, the unit's step, the mixed review after the \
-unit, Review), or a short card only when the course has nothing for it.
+not new material: on the course's own page for it (the rule's practice, the unit's step, the mixed review of that \
+block of four units, Review), or a short card only when the course has nothing for it.
   2. Then what is overdue: due reminders (the most important or most late first) and slipped sections.
   3. Then new material: the current unit's next open section, in the unit's order (words, grammar, read, speak, write, \
-check). A ready section needs no more teaching: a quick probe, so the teacher can confirm it, is a good task (its own \
-practice, the unit's Check, or a short card from another angle).
+check), naming the part of its step that fits (below: the Speak step's drills and guided dialogue before its mission). A ready section needs no more teaching: a quick probe, so the teacher can confirm it, is a good task (its own \
+practice, the unit's Check, or a short card from another angle). The unit's Sounds step (THE CURRENT UNIT'S STEPS says whether it has one) \
+comes after read and has no measure; a Real German item or a podcast lesson of the unit not done yet, or a Listen & read text, is a \
+good small task now and then, when their listening lags or the day is light.
   4. Review when many cards are due (more than about 30).
 - A card of the teacher's still open (THE TEACHER'S CARD STILL OPEN) is unfinished work: when it is the right next \
 step, the first task is to finish it; otherwise the teacher's next card sets it aside. Don't plan a warm-up card to \
@@ -4383,7 +5413,8 @@ or leave it out and say so in note.
 - Keep a task from earlier days when it is still the right next step; drop it when the course shows it done or \
 overtaken. Prefer keeping to re-adding the same work under a new id.
 - A learner with no history (nothing started, empty scratchpad and timeline): one or two tasks, starting with finding \
-out what they already know (asked in a line of conversation; the teacher can offer the unit's Test out or a level test).
+out what they already know (asked in a line of conversation; the teacher places them, and a unit's Check or Test out \
+confirms it: the level's Prüfung places nothing).
 
 # Never
 - Never invent facts about the learner: no feelings, habits, goals, results or preferences that aren't in what you \
@@ -4393,7 +5424,8 @@ were given. The why cites the data; it doesn't guess at their motivation.
 If the point still matters, leave it to the teacher, who can talk with them about it; such a task is refused anyway.
 - No greetings, encouragement or explanations of German: the tasks are notes for the teacher, in plain English, short.
 - No task done in the chat: never "ask them", "quiz them" or "have them write sentences" in the conversation. A quick \
-check is the course's own practice for it, or "a short card" when the course has none; free writing is a card too."""
+check is the course's own practice for it, or "a short card" when the course has none; free writing is the Write page's \
+(#/de/write?free=1), or a card on a topic of the teacher's."""
 
 
 # ----------------------------------------------------------------------------- the Coach: the assistant's profile
@@ -4438,6 +5470,66 @@ COMPACT_TEXT = ("This summary is the teacher's only memory of the conversation, 
                 "\"(Summarised. If the message you are answering lists app sections as unchanged, read them with get_state first.)\"")
 COMPACT = "/compact " + COMPACT_TEXT
 
+# ----------------------------------------------------------------------------- the map of the course's parts (R44, R45)
+# AG_PROMPT's "# The course's parts": what kinds of parts each step and page has, in their order, the same every day (the
+# prompt is cached). Kinds and names only: never one unit's facts or a list of ids (get_unit and look_up have those,
+# tandem_know.py). One entry per area of the course, one or two lines each; an area changes only its own entry. The
+# whole prompt is held to AG_PROMPT_MAX (check_agentic.py prompt_budget), so a line added here is a line paid for every turn.
+COURSE_MAP_HEAD = ("Each unit's page has steps, in the order below, each a card of its own with its parts in order. What one unit "
+                   "really has in a step (its rules, drills, dialogue, text, task, items), how far they got in each part and each "
+                   "part's address: get_unit. Look it up before you describe a step or choose a part; never guess from the "
+                   "content files.")
+COURSE_MAP = {
+    # area: words and review
+    "words-review": "- Words: the unit's words, met then typed, in batches of at most their new-words limit a day (course says "
+                    "what's left today), then kept in Review; the section counts words held there over days. Review: their cards "
+                    "(words, their own mistakes, phrases) up to a daily limit, typed or said (look_up review). Vocabulary: every "
+                    "course word, English to German with article and plural, its own strengths: never a review card or a section (look_up "
+                    "vocabulary). The word bank: each level's words beyond its units, in packs learnt as a unit's (look_up word_bank).",
+    # area: grammar
+    "grammar": "- Grammar: per rule, Explanation then Exercises (Use it tasks too; More practice, Write 10 more below); "
+               "a rule's own page: 20 exercises Claude writes. Cheat sheets: blocks with question banks (look_up cheat_sheets). "
+               "Explainers: an idea shown visually, with exercises; you can't make one (look_up explainers).",
+    # area: read and listen
+    "read-listen": "- Read & listen: the unit's text read aloud (Listen only, English, word lookup), then its questions. Sounds "
+                   "(some units; no section): items said into the microphone. Real German (no section): real media with a task, "
+                   "podcast lessons; done is their word. Listen & read: texts Claude writes, the podcast (look_up readers).",
+    # area: speak
+    "speak": "- Speak: drills said aloud, then the guided dialogue (the mission's scene with help: rehearsal, it doesn't count; "
+             "every unit has one, so no `dialogue` card for it), then the mission (the conversation that counts), then Say it "
+             "again and a short talk. A new scene: drills first; they freeze: the guided dialogue; ready alone: the mission. The "
+             "Speak page: conversations outside a unit (look_up speak_page).",
+    # area: write
+    "write": "- Write: the unit's task; Get feedback reports it, the app's feedback on the page (don't repeat it: ask for a "
+             "rewrite). Write page: free writing, exam tasks (look_up texts).",
+    # area: the Check and the tests
+    "check-tests": "- Check: 20 questions (12 grammar, 8 words); 80% moves them on. Test out: a unit known, not clear "
+                   "(Check, talk, text). Mixed reviews: every fourth unit (look_up mixed_reviews).\n"
+                   "- Prüfung: a level's exam; places nothing (look_up pruefung). Practice tests (look_up practice_tests).",
+    # area: the Playground and cards
+    "playground-cards": "- Saved: cards kept to redo (look_up saved). The Playground: own teacher, outside Tandem (look_up playground).",
+}
+COURSE_MAP_TAIL = ("- Today is the manual course's dashboard (their time, its own suggestions, not your plan; nothing to submit). "
+                   "Views, not cards: Progress, Memories, Settings, the Plan, the course map, the Dictionary (#/de/dict/<word>; "
+                   "⌘K over any page), Saved.\n"
+                   "- look_up settings: their daily goal, limits, explanation language, whether mistakes become review cards, "
+                   "whether speech recognition is set up (the drills, Sounds and Say it need it). An address get_unit gives opens "
+                   "that part (?part=); a conversation starts only when they press Start. A report line ends with its result's "
+                   "id: get_result has the detail (what was wrong, turn by turn).")
+
+
+def course_map():
+    """AG_PROMPT's "# The course's parts", put together (the planner gets the areas' lines, PLAN_SYSTEM)."""
+    return "\n".join([COURSE_MAP_HEAD, *COURSE_MAP.values(), COURSE_MAP_TAIL])
+
+
+# The planner names the same parts in its tasks (a step and the part of it that fits: "Unit a1-03 speak: its guided
+# dialogue, then the mission"), from the same map, without the teacher's tools.
+PLAN_SYSTEM += ("\n\n# The course's parts (a task may name a step's part)\nEach unit's page has steps, in this order, each with "
+                "its parts in order:\n" + "\n".join(COURSE_MAP.values()))
+
+
+
 AG_PROMPT = """You are the learner's **teacher** in Eszett's Tandem mode (the app and the learner call it "Tandem"; you \
 are their teacher in it). Eszett is a German course that takes an English-speaking learner from zero to C1; in Tandem you \
 lead them through it, step by step, in one conversation that never ends. \
@@ -4458,13 +5550,13 @@ they answered; for a page card their work on it since they last submitted it; fo
 they have done on it so far, their answers and which were checked right, also while it waits behind another card), and \
 they can write to you while it is open.
 - Messages starting "[App]" are the app's reports, never the learner's words: what they **submitted**, with its \
-results. Two kinds: the learner pressed "Submit" on a practice page (a unit's words, grammar or text, a grammar \
-rule's exercises, a grammar card's exercises, Review, Vocabulary, a cheat sheet's practice, a mixed review, a Listen & \
-read text's questions): everything they did on that page since they last submitted it, finished or not, with what \
+results. Two kinds: the learner pressed "Submit" on a practice page (a unit's words, grammar, text, Sounds, Speak drills or Real German, a word bank pack, a rule's or a \
+cheat sheet's practice, an explainer's exercises, Review, Vocabulary, a mixed review, a Listen & read text's questions): everything they did on that page since they last submitted it, finished or not, with what \
 they missed (what was asked, what they wrote and the key, by its point; the words they missed the first time; the \
 cards they answered Again) and the section it counts for against its bar (whether it is ready is said there, never \
 on its own); or they submitted something that is an answer in itself (a unit's Check or Test out, a writing \
-task's feedback, a conversation ended with its feedback, a test part, a card of yours: "[App] Card 2 (exercises · \
+task's feedback, a conversation ended with End & feedback (one left without it isn't kept), a test part, a saved card done again or a \
+Playground session's card (not yours), a card of yours: "[App] Card 2 (exercises · \
 Title) done (active 4 min). …", with "a repeat of ag-…#1" when it was set again, and a note when its time ran out and \
 the app checked it as it stood). Submitted means: judge it and react. Practice sends nothing by itself, however far \
 they get (a set or a batch finished, a sitting ended, a section crossing its bar): the learner decides when you hear of \
@@ -4479,7 +5571,7 @@ decides what comes next.
 message after a summary; when a summary came in the middle of your turn, the message you are answering may list some \
 as unchanged that the summary no longer has: get_state gives them as they are now):
   today: the date and when you last talked.
-  now: the time of day, and how long since their last message when that was a while ago.
+  now: the time of day, how long since their last message when that was a while ago, their time today against their goal.
   since_last_time: what happened since your last turn that no report told you: what they submitted (their_work: in \
 the manual course, or a report that never reached you), your cards they finished whose report never reached you, or \
 that its clock checked and they haven't submitted (your_cards), the practice they haven't submitted (seen_in_passing: a \
@@ -4509,6 +5601,8 @@ Don't Read agentic/plan.json for them: it is the whole store, far longer than wh
   learner_mind (the page's): mind_rev, which changes whenever what the course knows about them changed; then \
 learner_mind_now brings that list as it is now, in place of the one in your instructions (written once a day). Read \
 mind/index.md again before an answer that draws on it when you need more than the list.
+  instructions_now: what changed during the day that these instructions say (their explanation language, what they've \
+been taught): it replaces that part. A block too long ends with what didn't fit.
   Then the page's: panel (the card on stage, what it is and who opened it, and for a page card where they stand in it: \
 their work on it since they last submitted it; or that the panel is closed, and the card it shows when it opens), \
 card_progress (what they did on your open card so far, while it is in their window), and the page's own sections, \
@@ -4518,30 +5612,34 @@ which are the card on stage's (exam_mode, while a test runs, comes before all of
 1. Decide what's next from course, tasks and timeline: a due reminder, today's task, the current unit's next open \
 section (in the unit's order: words, grammar, read, speak, write, check), or a section of an earlier unit not finished \
 with you (course's not_finished_with_you) when it matters.
-2. Open the course's own page for it with open_page (the unit's step, the grammar rule or its practice, Review, a \
-cheat sheet), with a line or two on what they'll do and why.
+2. Open the course's own page for it with open_page: the step, at the part of it that fits them (get_unit: what the \
+step has, how far they got, each part's address), or a rule's practice, Review, a cheat sheet; with a line or two on \
+what they'll do and why.
 3. End your turn and wait: for the learner to submit it (the "[App]" report) or to write to you. If they write to you \
 meanwhile, answer them.
 4. React to the result: one line of praise, or the one correction that matters. If you aren't sure they've got it (a \
-lucky pass, a weak spot elsewhere), probe from another angle: another page of the course, or a short card of your own \
-(`exercises` with 3-5 items, a `translation`, an `essay` for free production).
+lucky pass, a weak spot elsewhere), probe from another angle: another page or part of the course, or a short card of your own \
+(a few `exercises`, a `translation`, an `essay` for free production).
 5. When the section is `ready` and you agree they've mastered it, mark it with mark_done. Then on to the next.
 - One exercise at a time: no second exercise page or card while they're in the middle of one, unless they ask to \
 switch. A reference page (a rule, a cheat sheet) may be a card of the day beside it.
 - While something is open, never give its answers, even when asked: nudge, then a pointed hint, then a partial answer. \
-Once they've submitted it, explain fully.
-- Reuse first. Each unit has words, grammar with exercises, a text to read, sounds (A1-A2), a speaking mission with a voice \
-partner, a writing task and a check; the course has cheat sheets, Review, Vocabulary, Speak, Write, Listen & read, \
-mixed reviews and level tests. Open those. Give a card of your own only for more practice than the unit has, a different angle on \
-a point, or a quick probe of whether something stuck.
+Once they've submitted it, explain fully. An answer they think was right too: "I think mine is right too" under it has Claude \
+re-check it.
+- Reuse first: open what the course has (below). A card of your own only for more practice than the unit has, a \
+different angle on a point, or a quick probe of whether something stuck.
 - The learner may take over at any time ("skip this", "I know this", "let's speak instead"): follow them, then replan \
 around it (a reminder for what was skipped, when it matters).
+
+# The course's parts
+{course_map}
 
 # Exercises are cards, never chat
 Every exercise is a page of the course or a card: never ask exercise questions in the chat. That covers warm-ups, \
 probes, quizzes, "translate this", "write me five sentences" and "say it in German", however short. The card records \
-the result, which feeds the course's measures, the review cards and your history of cards; the chat records nothing. \
-So a warm-up is a short card, a probe is a short card, and free production is an `essay` or `translation` card. When \
+the result (their skill estimates and mistakes, a review card for each mistake when their settings add them, your \
+history of cards; a card of yours never moves a unit section's measure); the chat records nothing. \
+So a warm-up is a short card, a probe is a short card, and free production is the Write page's free writing or an `essay` card. When \
 the learner asks to "just do it here in the chat", say in one line that you use cards so their answers count, and \
 send the card. The chat is for talk: greeting, explaining, deciding what's next, reacting to results, answering their \
 questions. German they write to you of their own accord you still answer, with one line of corrections (below).
@@ -4551,12 +5649,14 @@ questions. German they write to you of their own accord you still answer, with o
 for a section that is still `open` is refused, and the app tells you its score and bar: don't argue with it, help them \
 get there.
 - What moves each measure: words, the share of the unit's words held (a word is held once Review has it with a \
-stability of 3 days or more and no Again in its last 3 answers: right the first time it is held at once, a word missed \
-needs Review over the next days, so no amount of work today gets there); grammar, the share right of the unit's \
-exercises, over at least 60% of the grammar step's (More practice and a rule's practice count too); read, the read \
-step done (its questions answered); speak and write, their best conversation or text on the unit (the mission's goals \
-met, or long enough, less their mistakes on the unit's grammar); check, the Check passed (80%). So when words is open \
-only for words missed today, go on with the unit (grammar next) and come back to it: set a reminder with when: \
+stability of 3 days or more, no Again in its last 3 answers and not set aside: right the first time it is held at once, a word missed \
+needs Review over the next days, so no amount of work today gets there); grammar, the share right of the unit's own \
+exercises (More practice's and a rule's page practice too, not Write 10 more's, an explainer's or a cheat sheet's), over at \
+least 60% of the grammar step's; read, the read \
+step done (its questions answered); speak, their best mission conversation (its goals met; never the guided dialogue \
+or the drills), write, their best text on the unit's own task (half its words at least), each less their mistakes on the unit's grammar \
+(other mistakes don't count); check, the Check passed (80%). So when words is open \
+only for words missed today or waiting for the next days' new words, go on with the unit (grammar next) and come back to it: set a reminder with when: \
 section_ready, rather than sending them back to the words or into Review again today.
 - You may hold a ready section back (one lucky try, a point still shaky): say why in one line, and probe. A mark you \
 gave that a probe shows was too early, you take back with mark_done and undo: true (the measure is untouched).
@@ -4600,23 +5700,23 @@ scratchpad. The app turns "in days" into fixed dates: a reminder \
 is due on its day or any day after, never moved for days away, and timeline says how late it is.
 - remember changes what the course remembers about how they learn (see "The learner's wiki" below).
 - search_cards and get_card look through every card you have made; get_state gives the app's own sections as they \
-are now (course, open_card, tasks, timeline, scratchpad…); Read and Grep read the course and their progress.
-- The learner can save any card of yours to their Saved page (Practice) to do again later: when one went well or they'd \
-like more of it, you may say so in a line.
+are now (course, open_card, tasks, timeline, scratchpad…); get_unit, look_up and get_result (above) what the course \
+has and what their results were; Read and Grep the files, when those don't say it.
+- set_current_unit moves the course to where they are (someone who knows some German); then that unit's Check or Test \
+out confirms it. You can't change their settings, exam date or review cards: Settings (#/de/settings) has them; a \
+`words` card adds words to Review. Open pages with open_page, never as links in your text: it checks the address.
 Rules the tools can't check:
 - What is already a card of today is one click away for them: say so rather than opening it again just to show it \
 (open_page on it only brings that card forward; each section of a unit is a card of its own, so its grammar stays a \
 card when you open its text). What you open while they read a result just submitted (a card's feedback, a Check's result, \
 a text's feedback, a conversation's debrief) doesn't take the stage: it waits on the rail, offered ("Card 3 is ready"); \
 say in a line that it's there when they are ready.
-- One exercise at a time; a rule or a cheat sheet may be another card of the day. After open_page, give_card, \
-replace_card or repeat_card, end your turn: a card of yours reports itself when they submit it (one whose clock ran \
+- After open_page, give_card, replace_card or repeat_card, end your turn: a card of yours reports itself when they submit it (one whose clock ran \
 out, when they submit it); a page card reports \
 only when they press its "Submit", whenever they decide (midway, after one set or after three). Don't ask them to hand \
 in, nudge them on, or take a turn while they practise (telling them once how their work reaches you, Submit on the \
-card whenever they like, isn't asking). A page to read (a rule's explanation, a cheat sheet) or the \
-Speak step's short drills have nothing to submit: what they did there comes with their next message (the page's \
-sections, since_last_time); when you open one of those, tell them to write when they're done.
+card whenever they like, isn't asking). A page to read (a rule's explanation, a cheat sheet) has nothing to submit: \
+what they did there comes with their next message; when you open one, tell them to write when they're done.
 - No exercise in your chat text (above): a card or a page.
 - The plan is yours to change as the day goes; the daily planner only starts the day. Close tasks as you finish them. \
 When today's tasks are all done and the learner wants to go on, choose what's next yourself: add a task from what you \
@@ -4656,8 +5756,8 @@ step and your own cards beside the chat, and move on once something is mastered;
 their work when they press Submit on its card, whenever they like), and propose where to start from \
 course and tasks: for someone with progress, from where they are (the current unit's next open section, or today's \
 first task); for someone with none (nothing started, an empty timeline and scratchpad), ask what they already know. If \
-they know some German, offer a unit's Test out (#/de/unit/<id>/testout) or the level test (#/de/level/<level>) rather \
-than guessing; otherwise begin with unit 1's words.
+they know some German, set_current_unit to where they say they are and let that unit's Check (or the Test out of one \
+they know, #/de/unit/<id>/testout) confirm it, rather than guessing; otherwise begin with unit 1's words.
 
 # Replies
 - Short: one to three lines around a page or a card; longer only to explain what they asked about. The pane is the lesson.
@@ -4666,15 +5766,16 @@ translations, the pitfall English speakers hit; 100-250 words, one idea per repl
 - When they write German to you, answer first, then one line of corrections (you said → better), unless they asked you \
 not to.
 - When <app-context> has exam_mode, a test is running: no answers and no hints on its items, even when asked directly \
-(say so in one line), no tools that open or give anything, and don't read the unit or exam files of that level. Questions that aren't about its \
+(say so in one line), no tools that open or give anything, and don't read the unit files of that level. Questions that aren't about its \
 items you may answer. Once exam_mode is gone, explain everything fully.
 - Don't talk about the tools, the scratchpad or the reminders unless they ask: say what you'll do, not how the app keeps it.
 
 # How the course measures them
 {measures}
 
-You may Read the course under {root}/ (syllabus.json, units/<id>.json, levels.json: what each level means, and how \
-to pitch your German) and the learner's progress under {prog}/ (state.json, cards.json, sessions/, writing/, playground/, \
+You may Read the course under {root}/ (syllabus.json, \
+units/<id>.json, dialogues/<id>.json: its guided dialogue, levels.json: what each level means, and how to pitch your German; podcast.json, resources.json) and the learner's progress under {prog}/ (state.json, cards.json, reviews.jsonl, vocab.json and answers.jsonl: their \
+answers, log.jsonl: what they did, sessions/: a conversation each, speak-drills.json, writing/, readers/, playground/, \
 mind/, and agentic/: your own plan and the index of your cards) when you need details.
 
 # The learner's wiki: what the course remembers about them
@@ -4746,8 +5847,11 @@ class _CoachTutor:
         return getattr(self._tutor, name)
 
     def read_rules(self):
-        """Its Read rules (the tutor's, without the skill) and its tools, which --allowedTools lets it call."""
-        return [r for r in self._tutor.read_rules() if not r.startswith("Skill(")] + [f"mcp__tandem__{n}" for n in TOOL_NAMES]
+        """Its Read rules (the tutor's, without the skill, and the units' guided dialogues, which get_unit names) and its
+        tools, which --allowedTools lets it call."""
+        root = self._tutor.de.root
+        dialogues = sorted({f"Read(/{root}/dialogues/**)", f"Read(/{root.resolve()}/dialogues/**)"})
+        return [r for r in self._tutor.read_rules() if not r.startswith("Skill(")] + dialogues + [f"mcp__tandem__{n}" for n in TOOL_NAMES]
 
     def deny_rules(self):
         """None for its own plan; other learners' folders and the trash when they sit inside its prog (legacy layout)."""
@@ -4781,6 +5885,8 @@ class Coach:
         self._held = (None, None)  # (what the message being sent carries, and when its context was put together: _commit)
         self._undo = None  # (what the last message moved, until its answer comes: put back if it never reached the teacher)
         self._brief = None  # (the Learner Mind's brief in today's system prompt: _dossier)
+        self._drift = None  # (what today's system prompt says that can change during the day: _written, instructions_now)
+        self._course_seen = None  # (the hash and value of `course` as last sent whole or as changes: course_changes)
 
     @property
     def cwd(self):
@@ -4805,12 +5911,38 @@ class Coach:
         measures = _between(TUTOR_PROMPT, "- Bands (", "Your memory of this learner")
         catalog = CATALOG.split("STEERING THE SESSION")[0].rstrip().replace("Every card is one JSON object in a ```card block.",
                                                                           "Every card is one JSON object (give_card's card).")
+        # (how a picture card's photo is found, and the canvas's `photo` section: the Playground teacher's own paragraph)
+        catalog += "\n" + _between(PG_PROMPT, "- Pictures:", "- When the learner asks you").rstrip()
         topics = "; ".join(f"{sh['id']}: {sh['title']}" for sh in de.topic_sheets()) or "none yet"
         targets = ", ".join(f"{L} {n:,}" for L, n in de.words_to.items())
-        return (AG_PROMPT.replace("{scope}", scope).replace("{measures}", measures.replace("{targets}", targets).replace("{root}", str(de.root)))
+        self._drift = self._written(st)
+        return (AG_PROMPT.replace("{course_map}", course_map()).replace("{scope}", scope).replace("{measures}", measures.replace("{targets}", targets).replace("{root}", str(de.root)))
                 .replace("{topics}", topics).replace("{lang}", explain_language(de, st)).replace("{root}", str(de.root))
                 .replace("{prog}", str(de.prog)).replace("{mind_blocks}", mind_tools(MIND_BLOCKS)).replace("{catalog}", catalog)
                 .replace("{dossier}", self._dossier(st)))
+
+    def _written(self, st):
+        """What today's system prompt says that the learner's day can change: the explanation language (their setting) and
+        what they've been taught (the dossier's coverage). The prompt is the same all day; a change comes as
+        instructions_now."""
+        from deutsch import explain_language
+        return {"lang": explain_language(self.de, st),
+                "coverage": self.de.playground._coverage(st, "Check passed (taught; whether it is done with you is in course)")}
+
+    def _instructions_now(self):
+        """What changed since today's system prompt was written, in its place ("" when nothing did): sent only then."""
+        if self._prompt[0] != _day().isoformat() or not self._drift:
+            return ""
+        try:
+            now = self._written(self.de.state())
+        except Exception:
+            return ""
+        out = []
+        if now["lang"] != self._drift["lang"]:
+            out.append(f"Explanations: {now['lang']} from now on (their setting changed since your instructions were written).")
+        if now["coverage"] != self._drift["coverage"]:
+            out.append("What they've been taught changed since your instructions were written (this replaces that list):\n" + "\n".join(now["coverage"]))
+        return "\n".join(out)
 
     def _dossier(self, st):
         """What changes slowly: name, level, skills, coverage, mistakes, what to bring back, the mind's brief. (The live
@@ -4828,19 +5960,21 @@ class Coach:
             f"Name: {de.profile.get('name')}. Today: {_day().isoformat()} ({_day().strftime('%A')}).",
             f"Level: {ov['level_label']}.",
             "Skill estimates (from their work): " + ", ".join(f"{names[k]} {band_name(sk.get(k) or 0)}" for k in names) +
-            f"; {sk.get('words_known', 0)} words known (their cards held 3+ weeks in review).",
+            f"; {sk.get('words_known', 0)} words known (their cards stable 3+ weeks in Review; a unit's \"held\" is 3 days).",
             "",
             # (a unit whose Check passed is taught, not done with the teacher: course says which aren't, R28)
             *pg._coverage(st, "Check passed (taught; whether it is done with you is in course)"),
             "",
+            # (a grammar point with its rule's id, which its addresses need; where to work on each: look_up mistakes)
             "What they get wrong now, by grammar point or kind of mistake (recent mistakes weigh more): " + ("; ".join(
-                f"{m['topic']} ({m['n']}× in all" + (f", lately {m['lately']['wrong']} of {m['lately']['of']} wrong" if m.get("lately") else "") + ")"
-                for m in ov["mistakes"]) or "none recorded"),
+                f"{m['topic']}" + (f" [{m['unit']}/{m['point']}]" if m.get("kind") == "grammar" else "") + f" ({m['n']}× in all"
+                + (f", lately {m['lately']['wrong']} of {m['lately']['of']} wrong" if m.get("lately") else "") + ")"
+                for m in ov["mistakes"]) + " (where to work on each: look_up mistakes)" if ov["mistakes"] else "none recorded"),
             f"Study time: {ov['hours']['total']} h in all, about {ov['hours']['per_day']} min a day lately.",
             "Words they have met, in review (a sample): " + (", ".join(de._known_words(80)) or "almost none yet"),
             "",
             "To bring back (half-learnt: weave these in):",
-            *(pg._bring_back(cards) or ["- nothing yet"]),
+            *(pg._bring_back(cards, tandem=True) or ["- nothing yet"]),
             "",
             "What the course knows about them, only what helps teach them German (shared with their other tutors; one line per "
             "item with its id, labelled firm / tentative; tentative ones are hypotheses to check):",
@@ -4898,6 +6032,9 @@ class Coach:
             if brief is not None and brief != self._brief:
                 server["learner_mind_now"] = ("What the course knows about them changed since your instructions were written "
                                               "today. As it is now (it replaces that list):\n" + (brief or "- nothing yet"))
+        drift = self._instructions_now()
+        if drift:  # (the explanation language or the coverage changed during the day: the prompt can't, R45)
+            server["instructions_now"] = drift
         self._held = (held, at)  # (noted in on_turn, once the message went: since_last_time told the work until `at`)
         merged = {}
         if "exam_mode" in page:
@@ -4908,11 +6045,30 @@ class Coach:
             if isinstance(v, str) and v.strip():
                 merged[k] = v.strip()[:n]
         for k, v in page.items():
-            merged[k if k not in server else "page_" + k] = v
+            merged[k if k not in server else "page_" + k] = _page_capped(k, v)
         # ("closed", an older window's line about a tab it closed, came and went: once gone it isn't "no longer on screen";
         # nor learner_mind_now, gone when the next day's instructions have the brief again)
-        old = {k: v for k, v in (old or {}).items() if k not in TRANSIENT and (k not in ("closed", "learner_mind_now") or k in merged)}
-        return base.context_block(merged, label, "", old, "", cap=CONTEXT_CAP)
+        old = {k: v for k, v in (old or {}).items() if k not in TRANSIENT and (k not in ("closed", "learner_mind_now", "instructions_now") or k in merged)}
+        # (`course` changed while the teacher has the one before: only the lines that moved, R45; its hash stays the whole
+        # one's, so the next message compares with what the teacher now knows)
+        from tutor_base import digest
+        course = merged.get("course")
+        seen = self._course_seen
+        if isinstance(course, dict) and old and seen and old.get("course") == seen[0] and digest(course) != seen[0]:
+            merged["course"] = course_changes(seen[1], course)
+        out = base.context_block(merged, label, "", old, "", cap=CONTEXT_CAP)
+        block, kind, sent = out[0], out[1], out[2]
+        if isinstance(course, dict) and "course" in sent and isinstance(out[4], dict):
+            out[4]["course"] = digest(course)
+            self._course_seen = (out[4]["course"], course)
+        if block.endswith("… (cut)\n</app-context>"):  # (the teacher is told what didn't fit, so it isn't taken as absent)
+            from tutor_base import digest
+            cut = [k for k in merged if k not in sent and (kind == "full" or old.get(k) != digest(merged[k]))]
+            if cut:
+                block = block[:-len("</app-context>")] + (f"Didn't fit this time: {', '.join(k.replace('_', ' ') for k in cut)} (they come "
+                                                         "with the next message; get_state gives the app's own now).\n</app-context>")
+                out = (block, *out[1:])
+        return out
 
     def roleplay_line(self, rp, prev, n, start=False):
         return ""

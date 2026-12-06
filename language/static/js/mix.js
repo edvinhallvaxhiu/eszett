@@ -28,7 +28,8 @@ export async function render(view, uid, tryAt) {
     onAnswer: (i, r) => {
       results[i] = r.ok;
       // (each answer, for Tandem: the review can be submitted midway, and its teacher sees how far they are)
-      de(`mix/${uid}/answer`, { ...answerOf(r), i, ok: r.ok }).catch(() => {});
+      // (with the rule it was on, "<unit>/<id>": a miss then points to that rule's practice)
+      de(`mix/${uid}/answer`, { ...answerOf(r), i, ok: r.ok, ...(d.items[i]?.point ? { point: d.items[i].point } : {}) }).catch(() => {});
     },
     end: async (el) => {
       const n = Object.keys(results).length;

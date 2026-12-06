@@ -209,7 +209,8 @@ async function home(view) {
           <button class="btn primary" id="pg-new-2">${ICONS.plus}New session</button></div>`}
   </div></div>`;
   [$("#pg-new"), $("#pg-new-2")].forEach((b) => b && (b.onclick = newSession));
-  pageContext.set(() => ({ label: "Deutsch · Playground", context: { page: "Eszett: Playground home (past sessions; start a new one)" },
+  pageContext.set(() => ({ label: "Deutsch · Playground", context: { page: "Eszett: Playground home (past sessions; start a new one)"
+      + (isTeacherMode() ? ". Its sessions run here, outside Tandem, with the Playground teacher (look_up playground lists them)" : "") },
     suggestions: ["What should my next Playground session focus on?", "How does the Playground work?"] }));
 }
 

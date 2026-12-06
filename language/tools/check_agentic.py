@@ -247,6 +247,17 @@ def run(tmp, fake):
     with progress_at(tmp / "sr"):
         after_reset(tmp, A, day)
     time_aware(tmp, A, day)
+    knowledge(tmp, A, day)
+    speak_area(tmp, A, day)
+    words_review(tmp, A, day)
+    grammar_area(tmp, A, day)
+    read_listen_area(tmp, A, day)
+    write_area(tmp, A, day)
+    check_tests_area(tmp, A, day)
+    playground_cards_area(tmp, A, day)
+    repair_round(tmp, A, day)
+    with progress_at(tmp / "kb"):
+        budgets(tmp, A, day)
     with progress_at(tmp / "lt"):
         lost_turns(tmp, A)
     compaction(tmp, A)
@@ -928,7 +939,8 @@ def signoff(tmp, A, day):
     unit_stub(de, {"words": False, "grammar": True})
     r = ag.tool("mark_done", {"unit": UID, "sections": ["words"]})
     check(r["isError"] and "Review over the next days" in r["text"] and "section_ready" in r["text"], f"words refused: what it needs and what to do meanwhile (46) ({r['text'][:160]})")
-    check("no amount of work today gets there" in A.AG_PROMPT and "share right of the unit's" in A.AG_PROMPT and "best conversation or text" in A.AG_PROMPT,
+    check("no amount of work today gets there" in A.AG_PROMPT and "share right of the unit's" in A.AG_PROMPT and "best mission conversation" in A.AG_PROMPT
+          and "never the guided dialogue" in A.AG_PROMPT,
           "the prompt says what moves each section's measure (46)")
 
 
@@ -1256,10 +1268,12 @@ def context(tmp, A, day):
     check("recent_chat" not in sent_new, "a first conversation (an empty log): no recent_chat")
 
     # The cap: 14000 for the Coach; the tutor's stays 8000.
-    big = {"page": {"text": "Wort " * 5000}}
+    # (each page section has its own cap, A.PAGE_CAP and A.PAGE_BIG_CAP: only several texts being worked on reach 14000)
+    big = {k: "Wort " * 1000 for k in ("text", "draft", "block", "content", "sheet", "says")}
     b, _, _, _, _ = coach.context_block(big, "Unit", "", {}, "", session="s1")
-    check(len(b) <= A.CONTEXT_CAP + 60 and len(b) > 9000 and "(cut)" in b, f"the Coach's block is capped at {A.CONTEXT_CAP} ({len(b)})")
-    b, _, _, _, _ = de.context_block(big, "Unit", "", {}, "")
+    check(len(b) <= A.CONTEXT_CAP + 300 and len(b) > 9000 and "(cut)" in b, f"the Coach's block is capped at {A.CONTEXT_CAP} ({len(b)})")
+    check("Didn't fit this time: " in b and "says (they come with the next message" in b, f"…and it ends saying what didn't fit (critic 148) ({b[-200:]!r})")
+    b, _, _, _, _ = de.context_block({"page": {"text": "Wort " * 5000}}, "Unit", "", {}, "")
     check(len(b) <= 8000 + 60, f"the tutor's cap is unchanged ({len(b)})")
     b, kind_off, _, _, _ = coach.context_block(None, "Unit", "", {}, "", session="s1")
     check("course" in b and kind_off == "full", "page context switched off: the server's sections still go")
@@ -1282,12 +1296,13 @@ def context_more(tmp, A, day):
     check(len(due) == A.DUE_SHOWN + 1 and due[-1].startswith("+50 more due"), f"60 due reminders: the first {A.DUE_SHOWN} listed, the rest counted ({due[-1][:20]})")
     exam = "A practice test is running: no hints, no answers."
     alone = len(coach.context_block({"exam_mode": exam}, "Test", "", {}, "", session="s1")[0])
-    page = {"exam_mode": exam, "page": {"text": "Wort " * ((A.CONTEXT_CAP - alone + 1000) // 5)}}  # (too much with the rest, not alone)
+    # (too much with the rest, not alone: texts being read, each within its own cap, A.PAGE_BIG_CAP)
+    page = {"exam_mode": exam, **{k: "Wort " * (A.PAGE_BIG_CAP // 5) for k in ("text", "draft", "block", "content", "sheet")}}
     b, _, sent, _, h = coach.context_block(page, "Test", "", {}, "", session="s1")
     check(exam in b.split("(cut)")[0] and b.index(exam) < b.index("today"), "a running test's exam_mode comes first, never past the cap")
-    check("page" not in sent and "page" not in h, "a section the cap cut isn't sent, nor hashed")
+    check("sheet" not in sent and "sheet" not in h, "a section the cap cut isn't sent, nor hashed")
     _, kind2, sent2, _, _ = coach.context_block(page, "Test", "", h, "", session="s1")
-    check(kind2 == "changes" and "page" in sent2, "…so it goes again with the next message")
+    check(kind2 == "changes" and "sheet" in sent2, "…so it goes again with the next message")
     secs = {"a": "a" * 50, "b": "b" * 100, "c": "c" * 30}
     block, _, sent, _, h = TB.context_block(secs, "here", "", {}, cap=120)
     check(sent == ["a"] and set(h) == {"a"} and "(cut)" in block, f"tutor_base: only the sections that fit whole are sent and hashed ({sent})")
@@ -1401,7 +1416,7 @@ def report_and_chat(tmp, A, day):
     check([r["kind"] for r in out["receipts"]] == ["check"] and out["receipts"][0]["href"] == f"#/de/unit/{UID}/check",
           f"…one receipt, for the check, that opens it ({out['receipts']})")
     check("levelled" not in text and "Teacher's card" not in text and "pack-1" not in text, "…not housekeeping, not the teacher's own cards (the canvas reports those)")
-    check("Where it stands now" in text and "read done" not in text and "read ready, 100% of 100%" in text, "…then the unit's sections against their bar")
+    check("Where it stands now" not in text and "read done" not in text, "…without the current unit's whole standing, which course carries (R45)")
     check(out["upto"] > t0, "upto: where the next report starts")
     check(de.get("ag/report", {"after": str(out["upto"])})[1]["text"] == "", "the next report starts after it")
     check(bool(raises(lambda: de.get("ag/report", {"after": "soon"}), ValueError)), "a bad after is an error (400)")
@@ -1678,7 +1693,7 @@ def mind_more(tmp, A, fake):
     de.post("sitting", {"what": "vocab", "n": 2, "wrong": 1, "secs": 95, "href": "#/de/vocab"})
     check(de.agentic.report(t0)["text"] == "", "the exercise's end: no report by itself")
     out = de.agentic.handin("vocab")
-    check(re.search(r"Vocabulary: 2 answers, \d wrong; the sitting reached its end\.", out["text"]) and "(active 2 min)" in out["text"] and out["upto"] >= t0 + 2
+    check(re.search(r"Vocabulary: 2 answers, 1 wrong: articles 1; the sitting reached its end\.", out["text"]) and "(active 2 min)" in out["text"] and out["upto"] >= t0 + 2
           and out["receipts"][0]["title"] == "Vocabulary", f"the exercise submitted: its answers and its end ({out['text'][:120]!r})")
 
 
@@ -1706,7 +1721,7 @@ def completions(tmp, A, day, fake):
            cls({"type": "input", "detail": "x · 20 min"}), cls({"type": "leech"}), cls({"type": "speak", "turns": 0}), cls({"type": "speak", "turns": 3}),
            cls({"type": "speak", "turns": 3, "src": "playground ag-20261205 #1"}), cls({"type": "write"}), cls({"type": "tests", "detail": "added p1"}),
            cls({"type": "tests", "detail": "p1 lesen: 80%"}), cls({"type": "level", "detail": "A1 test: 80%"}), cls({"type": "nope"})]
-    check(got == ["progress", "handin", "progress", "handin", "handin", "handin", "done", "handin", "handin", "done", "handin", "none", "none",
+    check(got == ["progress", "handin", "progress", "handin", "handin", "handin", "done", "handin", "handin", "done", "handin", "progress", "none",
                   "done", "card", "done", "none", "done", "done", "none"],
           f"…each line's class: practice is handin or progress (a batch, a set, a sitting, a step, a mixed review, listening), a submission done ({got})")
 
@@ -1762,13 +1777,13 @@ def completions(tmp, A, day, fake):
           "…each page its own (Review's answer isn't the unit's; a page with no practice has nothing)")
     status, out = de.post("ag/handin", {"scope": unit, "secs": 600, "href": f"#/de/unit/{UID}/grammar"})
     text, rc = out["text"], out["receipts"]
-    check(status == 200 and text.startswith(f"[App] The learner submitted their work on {u['title']} (active 10 min):\n")
-          and f"Grammar exercises in {u['title']} ({UID}), Verben: 3 exercises, 2 right (67%); 1 set finished." in text
-          and f"Words, {u['title']} ({UID}): 12 words learnt, the batch finished; none missed the first time." in text and "The read and listen step is done" in text,
+    check(status == 200 and text.startswith(f"[App] The learner submitted their work on {u['title']} ({UID}) (active 10 min):\n")
+          and "Grammar exercises, Verben: 3 exercises, 2 right (67%); 1 set finished" in text
+          and "- Words: 12 words learnt, the batch finished; none missed the first time." in text and "The read & listen step is done" in text,
           f"a submission: everything done on the page, finished or not, with its results and the page's active time ({text[:400]!r})")
-    check(re.search(rf"The read section of .*\({UID}\) is at 100%, its bar is 100%: ready\.", text) and re.search(r"The words section of .* is at \d+%, its bar is \d+%: open", text)
-          and "Where it stands now:" in text and "review" not in text.split("Where it stands now")[0].lower(),
-          "…the sections it counts for against their bar (ready said here, not on its own), then where the unit stands; not another page's work")
+    check(re.search(r"- Sections: .*read 100% of 100%, ready", text) and re.search(r"words \d+% of \d+%, open", text)
+          and "Where it stands now" not in text and "review" not in text.split("- Sections:")[0].lower() and len(text) < HANDIN_REPORT,
+          f"…the sections it counts for against their bar in one line (ready said here, not on its own); no unit's whole standing, not another page's work ({len(text)}: {text!r})")
     check(len(rc) == 1 and rc[0]["kind"] == "handin" and rc[0]["title"] == u["title"] and rc[0]["what"] == "Practice" and rc[0]["secs"] == 600
           and rc[0]["href"] == f"#/de/unit/{UID}/grammar" and rc[0]["result"] == "2 of 3 right" and rc[0].get("score") is None,
           f"…one receipt for it (no one kind's score as the badge of several, and no section state the learner would have to look up: finding 36) ({rc})")
@@ -1789,7 +1804,7 @@ def completions(tmp, A, day, fake):
           f"practice not submitted goes with the next message, seen in passing ({block[block.find('since last'):][:200]!r})")
     coach.on_turn("ag:t", "user", "Noch zwei.", None)
     out = de.post("ag/handin", {"scope": unit})[1]
-    check(f"2 exercises, 1 right (50%)." in out["text"] and "no set finished" not in out["text"] and "active" not in out["text"].split("\n")[0]
+    check(f"2 exercises, 1 right (50%)" in out["text"] and "no set finished" not in out["text"] and "active" not in out["text"].split("\n")[0]
           and out["receipts"][0]["result"].startswith("1 of 2 right"),
           f"…a later submission still submits it (since the page's last submission), with no time it can't tell ({out['text'][:200]!r})")
     g = de.post("ag/handin", {"scope": f"grammar:{UID}/{gid}"})[1]
@@ -1823,7 +1838,8 @@ def completions(tmp, A, day, fake):
     check(ag.report(t0)["text"] == "", "a conversation with no turn of the learner's: nothing to report")
     logline(de, "speak", "Im Café · 4 min", turns=6, mins=4.4, mode="free", id="s3")
     out = ag.report(t0)
-    check("Speaking: Im Café, 6 turns of theirs, ended with its review (active 4 min)." in out["text"] and out["receipts"][0]["secs"] == 264
+    check("Speaking (a conversation): Im Café, ended, 6 turns of theirs (active 4 min). (details: get_result speak:s3)" in out["text"]
+          and out["receipts"][0]["secs"] == 264
           and out["receipts"][0]["href"] == "#/de/speak/s3", f"a conversation ended with its feedback: one report, its own minutes ({out['text'][:120]!r})")
     # A check with its Test out: one piece of work, one receipt; no secs known, no time said.
     logline(de, "testout", f"{UID}: tested out · 30 words into Review as known")
@@ -1840,7 +1856,7 @@ def completions(tmp, A, day, fake):
     logline(de, "write", "Über mich", id="w1", words=40, unit=UID)
     de.post(f"unit/{UID}/step", {"step": "write", "end": True})
     out = ag.report(t0)
-    check(len(out["receipts"]) == 1 and "Writing: Über mich (40 words), feedback given; the write step is done." in out["text"],
+    check(len(out["receipts"]) == 1 and f"Writing, the writing task of {de.meta[UID]['title']} ({UID}) (\"Über mich\"): 40 words, feedback given; the write step is done." in out["text"],
           f"asking for feedback on a writing task: one report, with its step ({out['text'][:120]!r})")
     check(ag.report(t0)["text"] == "", "…once")
 
@@ -1855,8 +1871,8 @@ def completions(tmp, A, day, fake):
     check(ag.report(t0)["text"] == "", "Review's queue empty: no report by itself")
     out = de.post("ag/handin", {"scope": "review"})[1]
     rc = out["receipts"][0] if out["receipts"] else {}
-    check(re.search(r"Review: \d+ cards, \d+ Again; the sitting reached its end\.", out["text"]) and "(active 5 min)" in out["text"]
-          and rc.get("title") == "Review" and rc.get("href") == "#/de/review" and "Where it stands now" in out["text"],
+    check(re.search(r"Review: \d+ answers on \d+ cards?, \d+ Again; the sitting reached its end\.", out["text"]) and "(active 5 min)" in out["text"]
+          and rc.get("title") == "Review" and rc.get("href") == "#/de/review" and "Where it stands now" not in out["text"],
           f"Review submitted: its answers and its end, the sitting's active time, one receipt ({out['text'][:200]!r})")
 
     # Receipts travel with the message: checked by the assistant, kept in the log, in Earlier messages.
@@ -2096,7 +2112,9 @@ def handin_reach(tmp, A, day):
     de.log_answer(f"grammar:{UID}/{gid}", False, {"judged": True}, key="0:3")  # (Claude disagreed: still one, still wrong)
     de.log_answer(f"grammar:{UID}/{gid}", True, {"judged": True}, key="0:4")  # (a free answer Claude checked first: one of its own)
     g = ag.handin(f"grammar:{UID}/{gid}")
-    check(": 2 exercises, 1 right (50%)" in g["text"] and '"Du ___ Anna.", they wrote "bist", key "heißt"' in g["text"],
+    import tandem_know as K
+    gd = K.result(ag, re.search(r"get_result (handin:\S+)", g["text"]).group(1))
+    check(": 2 exercises, 1 right (50%)" in g["text"] and '"Du ___ Anna."' not in g["text"] and '"Du ___ Anna.": they wrote "bist", key "heißt"' in gd,
           f"…a dispute Claude turned down is one wrong exercise; a judged answer with none before it counts once ({g['text'][:240]!r})")
     sp = (HERE.parent / "app" / "sheet_practice.py").read_text(encoding="utf-8")
     check('if not req.get("judged")' not in sp and 'key=f"{q[\'id\']}:{run}"' in sp,
@@ -2115,8 +2133,10 @@ def handin_reach(tmp, A, day):
     de.post(f"unit/{UID}/words", {"results": [{"de": w["de"], "grade": 1 if k < 2 else 3} for k, w in enumerate(words[:5])], "end": True, "batch": 5})
     out = de.post("ag/handin", {"scope": unit})[1]
     t = out["text"]
-    check('- Missed: "Satz 2 ___.", they wrote "a2", key "k2" (Artikel); "Satz 3 ___.", they wrote "a3", key "k3" (Verben)' in t
-          and "; and 1 more (Artikel 1)." in t, f"C4: a submission names what was missed: what was asked, what they wrote, the key, its point; the rest counted by point ({t[:600]!r})")
+    det = K.result(ag, re.search(r"get_result (handin:\S+)", t).group(1))
+    check("missed: Artikel 4, Verben 3" in t and '"Satz 2 ___."' not in t and '"Satz 2 ___.": they wrote "a2", key "k2" (Artikel)' in det
+          and '"Satz 3 ___.": they wrote "a3", key "k3" (Verben)' in det, f"C4, R45: a submission names the points missed by name with how many; each wrong answer, asked, "
+          f"written and its key, is its get_result ({t[:600]!r}; {det[:400]!r})")
     check(f"missed the first time: {words[0]['de']}, {words[1]['de']}" in t, "…and the words missed the first time in a batch")
     rows = [json.loads(x) for x in (de.prog / "log.jsonl").read_text().splitlines() if '"words"' in x]
     check(rows[-1].get("missed") == [words[0]["de"], words[1]["de"]], "…which the batch's line keeps (deutsch.py _missed_words)")
@@ -2126,7 +2146,7 @@ def handin_reach(tmp, A, day):
     de.log_review(cards[cid], 1, "review", {})
     de.log_review(cards[cid], 3, "review", {})
     r = ag.handin("review")
-    check(f"Review: 2 cards, 1 Again ({_clip_de(cards[cid])})" in r["text"] and "stopped midway" not in r["text"],
+    check(f"Review: 2 answers on 1 card, 1 Again ({_clip_de(cards[cid])})" in r["text"] and "stopped midway" not in r["text"],
           f"…Review names the cards answered Again, and says nothing of an end it didn't see (C2) ({r['text'][:160]!r})")
 
     # C2: practice done without a sitting line (the manual course writes none): no "no set finished", no "stopped midway".
@@ -2152,7 +2172,7 @@ def handin_reach(tmp, A, day):
     check("points it missed: Perfekt" in rep["text"] and re.fullmatch(r"#/de/level/A1\?try=\d+", rc.get("href") or ""),
           f"…the level test's too ({rep['text'][:160]!r}, {rc.get('href')})")
     main = (HERE.parent.parent / "static" / "js" / "main.js").read_text(encoding="utf-8")
-    check("try=(\\d+)" in main and "m.render(v, id, step, g, at)" in main and "m.render(v, id, at)" in main and "m.renderLevelTest(v, L, at)" in main
+    check("try=(\\d+)" in main and "m.render(v, id, step, g, at, part || gpart, help)" in main and "m.render(v, id, at)" in main and "m.renderLevelTest(v, L, at, part)" in main
           and "pastResult(" in js["unit.js"] and "pastResult(" in js["mix.js"] and "pastResult(" in js["path.js"],
           "…the Check, the mixed review and the level test draw the result a receipt opens (?try=), not a new start")
     check('The learner finished the check: ${Math.round(score * 100)}%' in js["unit.js"] and "The learner finished the written test" in js["path.js"],
@@ -2207,16 +2227,19 @@ def handin_reach(tmp, A, day):
     m = ag.stage_work(f"mix:{mx}")
     check("1 exercise in the mixed review after " in m and "1 wrong" in m, f"33: a mixed review under way: its page card tells the teacher how far ({m!r})")
     r = ag.handin(f"mix:{mx}")
-    check('Exercises in the mixed review after ' in r["text"] and '"y ___", they wrote "c", key "d" (Verben)' in r["text"], f"…and submits midway, with what it missed ({r['text'][:200]!r})")
+    check('Exercises in the mixed review after ' in r["text"] and "missed: Verben 1" in r["text"]
+          and '"y ___": they wrote "c", key "d" (Verben)' in K.result(ag, re.search(r"get_result (handin:\S+)", r["text"]).group(1)),
+          f"…and submits midway, with the points it missed (each answer: get_result) ({r['text'][:200]!r})")
     r = ag.handin(unit)
-    check(f"Questions on the text of {u['title']} ({UID}): 1 of " in r["text"] and '"Wo wohnt Anna?", they wrote "Bonn", key "Berlin"' in r["text"],
-          f"…the unit's text, three questions in (33) ({r['text'][:300]!r})")
+    check(f"Questions on the text of {u['title']} ({UID}): 1 of " in r["text"] and "1 wrong" in r["text"]
+          and '"Wo wohnt Anna?": they wrote "Bonn", key "Berlin"' in (rd := K.result(ag, re.search(r"get_result (handin:\S+)", r["text"]).group(1))),
+          f"…the unit's text, three questions in (33) ({r['text'][:300]!r}; {rd[:300]!r})")
     r = ag.handin(f"explainer:{exp}")
-    check("Exercises of the grammar card " in r["text"] and r["receipts"][0]["href"] == f"#/de/grammar/cards/{exp}", f"…a grammar card's exercises (33) ({r['text'][:160]!r})")
+    check("Exercises of the explainer " in r["text"] and r["receipts"][0]["href"] == f"#/de/grammar/cards/{exp}", f"…a grammar card's exercises (33) ({r['text'][:160]!r})")
     check("handInSpot(" in js["input.js"] and "sittingDone({" in js["input.js"] and "reader/${r.id}/answer" in js["input.js"]
           and "unit/${id}/read/answer" in js["unit.js"] and "mix/${uid}/answer" in js["mix.js"] and "where: `explainer:${cid}`" in js["explainers.js"],
           "…the pages send each answer (a text's question, a mixed review's), a Listen & read text offers Submit at its end, a grammar card's set ends as a sitting")
-    check("a Listen & read text's questions" in A.AG_PROMPT and "a grammar card's exercises" in A.AG_PROMPT
+    check("a Listen & read text's questions" in A.AG_PROMPT and "an explainer's exercises" in A.AG_PROMPT
           and "a Listen & read text's questions" in next(t for t in A.TOOLS if t["name"] == "open_page")["description"],
           "…and the prompt and open_page name them among the pages with a Submit")
 
@@ -3405,12 +3428,14 @@ def page_cards(tmp, A, day):
              "#/de/level/A1/exam/h1", "#/de/tests/t1/p2", "#/de/dict/Haus", "#/de/mind", "#/de/settings", "#/de/path",
              "#/de/tandem", "#/de/tandem/plan", "#/de/tandem/cards/2026-12-05/2", "#/de/playground/ag-20261205",
              "#/de/speak?mode=guided&help=guide&card=2026-12-05.2", "#/de/speak?mode=guided&help=guide", "#/de/write?unit=a1-01",
-             "#/de/drills", "#/de/tests", f"#/de/unit/{UID}/grammar?g=sein"]
+             "#/de/drills", "#/de/tests", f"#/de/unit/{UID}/grammar?g=sein", f"#/de/unit/{UID}/speak?part=lines", f"#/de/unit/{UID}/real",
+             "#/de/speak?show=roleplay&level=A2&rp=1", "#/de/speak?show=free&topic=Hobbys", f"#/de/unit/{UID}/speak?part=guided&help=model"]
     tm = (HERE.parent.parent / "static" / "js" / "teacher-mode.js").read_text(encoding="utf-8")
     fn = tm[tm.find("export function pageKey(hash)"):]
     fn = fn[:fn.find("\n}\n") + 2].replace("export function", "function")
     talk = re.search(r"const CARD_TALK = .*;", tm)  # (a card's guided dialogue: the canvas's)
-    fn = (talk.group(0) if talk else "") + "\n" + fn
+    start = re.search(r"const START_TALK = .*;", tm)  # (what starts a conversation; the lobby set to a kind doesn't)
+    fn = (talk.group(0) if talk else "") + "\n" + (start.group(0) if start else "") + "\n" + fn
     kinds = re.search(r"const CARD_KINDS = new Set\((\[[^\]]*\])\)", tm)
     import subprocess
     js = f"{fn}\nconst kindOf = (key) => String(key).split(/[:?]/)[0];\nconst CARD = new Set({kinds.group(1) if kinds else '[]'});\n" \
@@ -3481,7 +3506,7 @@ def page_cards(tmp, A, day):
           and "section" not in pg[3]["status"], "…and the unit section each counts for (its step), a page with none says none")
     out = ag.handin(f"unit:{UID}/grammar", href=f"#/de/tandem/cards/{d0}/1")
     check(out["receipts"][0]["href"] == f"#/de/tandem/cards/{d0}/1", "a submission's receipt opens the card it came from")
-    check("Grammar exercises in" in out["text"] and "Questions on" not in out["text"] and out["receipts"][0]["title"] == f"{title} · Grammar",
+    check("Grammar exercises" in out["text"] and "Questions on" not in out["text"] and out["receipts"][0]["title"] == f"{title} · Grammar",
           f"the grammar section's Submit sends its exercises only, not the text's questions (R20: each section card its own Submit) ({out['text'][:200]!r})")
     ag.note_handed(out["scope"], out["upto"], out["from"])
     pg = {p["n"]: p for p in de.get("ag/day", {})[1]["pages"]}
@@ -4084,8 +4109,10 @@ def cards_canvas(tmp, A, day):
     # Findings C13, 21: the grammar rules' ids in course; a task's target with the page that opens it.
     course = ag.sections()["course"]
     gids = [g["id"] for g in de.unit(de.current_unit(de.state())).get("grammar") or []]
-    check(gids and all(any(x.startswith(g + ":") for x in course.get("grammar_rules") or []) for g in gids),
-          f"course lists the current unit's grammar rules with their ids ({(course.get('grammar_rules') or [])[:2]})")
+    import tandem_know as K
+    gu = K.unit(ag, de.current_unit(de.state()), "grammar")
+    check(gids and "grammar_rules" not in course and "next_unit_grammar_rules" not in course and all(f"[{g}]" in gu or f"g={g}" in gu for g in gids),
+          f"course carries no rule ids (a per-unit inventory, R45): get_unit grammar gives them ({gids[:2]})")
     cur = de.current_unit(de.state())
     ag.apply_plan([{"op": "task", "text": "Practise the articles", "target": {"unit": cur, "section": "grammar", "point": gids[0]}}])
     tl = " ".join(ag.sections()["tasks"])
@@ -4350,7 +4377,7 @@ def tools(tmp, A, day, fake):
     ev = opened()[-1]
     check(ev["href"] == f"#/de/unit/{UID}/grammar" and ag.data()["screen"]["href"] == ev["href"] and ev["card"] == {"day": day.d.isoformat(), "n": 3, "scope": f"unit:{UID}/grammar", "page": True}
           and ag.data()["screen"]["card"] == ev["card"], "…published for the page (do: open) with the card it is, and remembered as the screen")
-    for bad, why in ((f"#/de/unit/{UID}/nope", "has no step"), ("#/de/unit/zz-99", "no unit"), ("#/de/settings", "isn't one of the pages"),
+    for bad, why in ((f"#/de/unit/{UID}/nope", "has no step"), ("#/de/unit/zz-99", "no unit"), ("#/de/nope", "isn't one of the pages"),
                      (f"#/de/grammar/{UID}/nope", "no grammar rule"), ("#/de/grammar/sheets/zz", "no cheat sheet")):
         r = call("open_page", href=bad)
         check(r["isError"] and why in r["text"], f"open_page refuses {bad} ({r['text'][:60]})")
@@ -4943,7 +4970,7 @@ def lost_turns(tmp, A):
         check(rep["text"] and ag._reported >= rep["upto"] and sent_at and sent_at > t_seen, "(a report's message: told, its cursor moved)")
         a._handle({"type": "result", "is_error": True, "result": "API Error: overloaded"})
         work = json.dumps((ag.sections().get("since_last_time") or {}).get("their_work") or [])
-        check((ag._my_ts, ag._reported) == before and ag._claimed < sent_at and "Writing task" in work,
+        check((ag._my_ts, ag._reported) == before and ag._claimed < sent_at and "Write, " in work,
               f"a report's message lost: its work is told with the next message (their_work), this process's cursor and the claim back (finding 56) ({work[:120]})")
         # Retry after a turn lost before any answer: the message is logged once (the window shows it once, finding 23).
         n0 = [t["text"] for t in ag.chat_turns()].count("nochmal bitte")
@@ -5288,12 +5315,14 @@ def time_aware(tmp, A, day):
     clock = {"t": at(2026, 12, 7, 8, 15)}
     A._now = lambda: clock["t"]
     try:
-        check(ag.sections()["now"] == "08:15 (morning)", f"now: the local time and the part of the day ({ag.sections()['now']})")
+        now = lambda: ag.sections()["now"].split("; studied today")[0]  # (their day against their goal comes last, checked below)
+        check(now() == "08:15 (morning)", f"now: the local time and the part of the day ({ag.sections()['now']})")
+        check(ag.sections()["now"].endswith("; studied today 0 of their 60 min"), f"…and their time today against their daily goal ({ag.sections()['now']})")
         ag.append_turn("user", "hallo")
         clock["t"] = at(2026, 12, 7, 8, 25)
-        check(ag.sections()["now"] == "08:25 (morning)", "…a normal back-and-forth (10 min): no line about their last message")
+        check(now() == "08:25 (morning)", "…a normal back-and-forth (10 min): no line about their last message")
         clock["t"] = at(2026, 12, 7, 11, 35)
-        check(ag.sections()["now"] == "11:35 (morning); their last message was 3 h 20 min ago", f"…after a pause: how long ({ag.sections()['now']})")
+        check(now() == "11:35 (morning); their last message was 3 h 20 min ago", f"…after a pause: how long ({ag.sections()['now']})")
         ag.append_turn("user", "noch da")
         clock["t"] = at(2026, 12, 7, 15, 0)
         ag.coach().on_turn("ag:t", "user", "[App] x", "app")  # (as assistant.py logs a report: a user turn from the app, later)
@@ -5302,7 +5331,7 @@ def time_aware(tmp, A, day):
         clock["t"] = at(2026, 12, 7, 21, 40)
         ag.append_turn("user", "gute nacht")
         clock["t"] = at(2026, 12, 8, 0, 10)
-        check(ag.sections()["now"] == "00:10 (night); their last message was yesterday at 21:40", f"…just after midnight: yesterday ({ag.sections()['now']})")
+        check(now() == "00:10 (night); their last message was yesterday at 21:40", f"…just after midnight: yesterday ({ag.sections()['now']})")
         coach = ag.coach()
         _, _, sent1, _, h = coach.context_block({"page": "x"}, "P", "", {}, "", session="s")
         clock["t"] = at(2026, 12, 8, 0, 12)
@@ -5312,6 +5341,2122 @@ def time_aware(tmp, A, day):
         check("# Time" in A.AG_PROMPT and "greet for the time of day" in A.AG_PROMPT, "AG_PROMPT: using the time well")
     finally:
         A._now = real_now
+
+
+# ----------------------------------------------------------------------------- what the teacher knows (R44, R45)
+
+def speak_drills_js(units):
+    """speak-drills.js's own rules, run in node over units ({key: unit}): the drills each has (DRILLS[kind].has), in order."""
+    import subprocess
+    js = (HERE.parent / "static" / "js" / "speak-drills.js").read_text(encoding="utf-8")
+    sc = (HERE.parent / "static" / "js" / "saycheck.js").read_text(encoding="utf-8")
+    cm = (HERE.parent / "static" / "js" / "common.js").read_text(encoding="utf-8")
+    norm = cm[cm.index("export function norm("):cm.index("const SPELLED_OUT")].replace("export ", "")
+    quotes = re.search(r"^const QUOTES = .*$", cm, re.M).group(0)
+    say = sc[sc.index("const NUMBERS"):sc.index("const NUMWORD")].replace("export ", "")
+    body = re.sub(r"^import .*$", "", js, flags=re.M).replace("export function", "function")
+    stubs = ('const $ = () => null, $$ = () => [], esc = (s) => String(s), ICONS = {}, renderMarkdown = (s) => String(s);'
+             'const de = () => null, sayBtn = () => "", speak = () => {}, prefetch = () => {}, stopSpeaking = () => {};'
+             'const LEVELS = ["A1", "A2", "B1", "B2", "C1"]; class SayMic {} const spokenMatch = () => 0, frameMatch = () => 0, speechStats = () => ({});')
+    code = "\n".join([quotes, norm, say, stubs, body, "const U = JSON.parse(require('fs').readFileSync(0, 'utf8'));",
+                      "console.log(JSON.stringify(Object.fromEntries(Object.entries(U).map(([id, u]) => [id, Object.keys(DRILLS).filter((k) => DRILLS[k].has({ u, id, d: {} }))]))));"])
+    out = subprocess.run(["node", "-e", code], input=json.dumps(units), capture_output=True, text=True, timeout=60)
+    return json.loads(out.stdout) if out.returncode == 0 else {"error": out.stderr[:300]}
+
+
+def knowledge(tmp, A, day):
+    """What the teacher knows and how it gets it (R44, R45): the section lookup (get_unit) for every unit and step, its
+    facts against the content and the pages' own rules (the Speak step's drills run in node), within its cap; the
+    catalogs and the learner's settings (look_up); a result's detail by the id its report line carries (get_result);
+    a step's card pointed at one of its parts by its address (?part=); the plain views; what has a Submit decided by
+    address; set_current_unit; what changed since the day's prompt (instructions_now); the prompt's map of parts."""
+    import copy
+    import tandem_know as K
+    de = api(tmp / "kn1")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    call = lambda name, **i: ag.tool(name, i)
+    check(all(n in A.TOOL_NAMES for n in ("get_unit", "look_up", "get_result", "set_current_unit")), "the lookups are tools of the teacher's")
+
+    # get_unit: every unit, every step, within the cap; the overview lists the page's steps in order.
+    units = {uid: de.unit(uid) for uid in de.order if de.unit(uid)}
+    sizes, errs = [], []
+    for uid in units:
+        r = call("get_unit", unit=uid)
+        steps = K.steps_of(de, uid)
+        lines = [x for x in r["text"].splitlines() if x.startswith("- ")]
+        if r["isError"] or [x[2:].split(":")[0] for x in lines] != steps:
+            errs.append((uid, r["text"][:80]))
+        for st in steps:
+            r = call("get_unit", unit=uid, step=st)
+            sizes.append(len(r["text"]))
+            if r["isError"] or "Parts:" not in r["text"]:
+                errs.append((uid, st, r["text"][:80]))
+    check(not errs, f"get_unit answers for every unit and each of its steps ({errs[:3]})")
+    check(max(sizes) <= K.CAP and len(sizes) > len(units) * 7, f"…each within its cap of {K.CAP} characters (the longest {max(sizes)})")
+    check(all(("sounds" in K.steps_of(de, u)) == bool(x.get("sounds")) for u, x in units.items())
+          and all(K.steps_of(de, u)[:2] == ["words", "grammar"] and K.steps_of(de, u)[-1] == "testout" for u in units),
+          "…a unit's steps are its page's: Sounds only where the unit has it, Test out last")
+    r = call("get_unit", unit="zz-99")
+    check(r["isError"] and "no unit" in r["text"], "…an id the course doesn't have is refused")
+    check(call("get_unit", unit=UID, step="sounds" if not units[UID].get("sounds") else "nope")["isError"], "…a step the unit doesn't have is refused")
+
+    # The facts against the content: grammar rules and their ids, the text's questions, the Check's make-up (unit.js).
+    g = call("get_unit", unit=UID, step="grammar")["text"]
+    check(all(f"?g={x['id']}" in g for x in units[UID]["grammar"]), "get_unit grammar: every rule of the unit, with the address of its part")
+    rd = call("get_unit", unit=UID, step="read")["text"]
+    check(f"{len(units[UID]['text']['questions'])} question" in rd, "get_unit read: the text's questions, counted from the unit")
+    unit_js = (HERE.parent / "static" / "js" / "unit.js").read_text(encoding="utf-8")
+    check("g.exercises.map((_, k) => [gi, k])), 12)" in unit_js and '.filter(([w]) => w.pos !== "num"), 8)' in unit_js
+          and "12 of the unit's" in call("get_unit", unit=UID, step="check")["text"] and "8 of its words" in call("get_unit", unit=UID, step="check")["text"],
+          "get_unit check: 12 grammar exercises and 8 words, as unit.js draws its Check")
+
+    # The Speak step's drills: what the page's own rules give, for every unit, and for units shaped otherwise.
+    variants = {}
+    for uid in [u for u in ("a1-01", "a2-05", "b1-03", "b2-07", "c1-02") if u in units]:
+        for name, f in {"nolines": lambda x: x["speak"].update(lines=[]),
+                        "nouseful": lambda x: x["speak"].update(lines=[], useful=["Ich … gern.", "ja / nein"]),
+                        "nogrammar": lambda x: x.update(grammar=[], words=[{"de": w["de"]} for w in x.get("words", [])]),
+                        "onespeaker": lambda x: x["text"].update(lines=[{**l, "who": "A"} for l in x["text"]["lines"]]),
+                        "nospeaker": lambda x: x["text"].update(lines=[{k: v for k, v in l.items() if k != "who"} for l in x["text"]["lines"]]),
+                        "notext_nowrite": lambda x: x.update(text={}, write={}, can_do=[]),
+                        "c1": lambda x: (x.update(level="C1"), x["text"].update(lines=[{k: v for k, v in l.items() if k != "who"} for l in x["text"]["lines"]]))}.items():
+            v = copy.deepcopy(units[uid])
+            f(v)
+            variants[f"{uid}:{name}"] = v
+    want = speak_drills_js({**units, **variants})
+    got = {k: [d[0] for d in K.speak_drills(u)] for k, u in {**units, **variants}.items()}
+    check(isinstance(want, dict) and "error" not in want and got == want and len({tuple(v) for v in want.values()}) > 3,
+          f"the Speak step's drills: for every unit (and {len(variants)} shaped otherwise), the lookup's drills are what speak-drills.js's own rules give "
+          f"({[k for k in got if got[k] != (want or {}).get(k)][:3] if isinstance(want, dict) else want})")
+    sp = call("get_unit", unit=UID, step="speak")["text"]
+    order = [sp.find(x) for x in ("- Your lines", "- Rescue phrases", "- Guided dialogue", "- Mission", "- Say it again", "- Short talk")]
+    dl = de.dialogue_summary(UID)
+    check(all(i >= 0 for i in order) and order == sorted(order) and f"{dl['beats']} turns" in sp and "doesn't count" in sp
+          and all(f"?part={k}" in sp for k in want[UID] if k in K.POINTABLE["speak"]),
+          "get_unit speak: the drills, the guided dialogue (its turns, rehearsal), the mission, Say it again and the short talk, in the page's order, "
+          "each drill with its own address")
+    check("only the mission moves the" in sp.lower() and "speech recognition" not in sp, "…and what moves the section (speech recognition named only when it is missing)")
+
+    # A step pointed at one of its parts: open_page makes (or points) the step's card there; anything else is refused.
+    r = call("open_page", href=f"#/de/unit/{UID}/speak?part=lines")
+    pages = de.playground.session(ag.container())["pages"]
+    check(not r["isError"] and r["text"].split(": ", 1)[-1].startswith(f"{de.meta[UID]['title']} · Speak · Your lines")
+          and pages[-1]["scope"] == f"unit:{UID}/speak" and pages[-1]["href"] == f"#/de/unit/{UID}/speak?part=lines",
+          f"open_page at a part: the step's own card, pointed at that part ({r['text'][:100]})")
+    r2 = call("open_page", href=f"#/de/unit/{UID}/speak")
+    check("brought forward" in r2["text"] and len(de.playground.session(ag.container())["pages"]) == len(pages), "…one card for the step, whichever part it shows")
+    r = call("open_page", href=f"#/de/unit/{UID}/speak?part=nope")
+    check(r["isError"] and "lines" in r["text"] and "get_unit" in r["text"], f"…a part it doesn't have is refused, naming those it has ({r['text'][:100]})")
+    r = call("open_page", href=f"#/de/unit/{UID}/grammar?part=lines")
+    check(r["isError"], "…a part of another step is refused")
+    check(call("open_page", href=f"#/de/unit/{UID}/real")["isError"] is False, "open_page opens a unit's Real German step (get_unit gives its address)")
+    check(not A.starts_session(f"#/de/unit/{UID}/speak?part=lines") and A.starts_session(f"#/de/speak?mode=mission&unit={UID}")
+          and bool(raises(lambda: ag.page_card(f"#/de/speak?mode=mission&unit={UID}"), ValueError, "starts a speaking session")),
+          "…a part's address starts nothing; a conversation's start is still never a card of its own")
+    main = (HERE.parent.parent / "static" / "js" / "main.js").read_text(encoding="utf-8")
+    sd = (HERE.parent / "static" / "js" / "speak-drills.js").read_text(encoding="utf-8")
+    check("part=([\\w-]+)" in main and "m.render(v, id, step, g, at, part || gpart, help)" in main and "render(view, id, step, g, tryAt, part, help)" in unit_js
+          and "open: ctx.part" in unit_js and "if (first && DRILLS[first]?.has(ctx)) open(first);" in sd and "new SayMic()" in sd
+          and "await mic.open()" in (HERE.parent / "static" / "js" / "saycheck.js").read_text(encoding="utf-8").split("async take(")[1][:900],
+          "…the page opens that drill (the router passes ?part=, unit.js hands it on); its microphone opens only on the learner's own take")
+
+    # The plain views open beside the chat, never as cards.
+    for h, name in (("#/de/progress", "Progress"), ("#/de/mind", "Memories"), ("#/de/settings", "Settings"), ("#/de/tandem/plan", "Plan"),
+                    ("#/de/path", "Course"), ("#/de/dict/Haus", "Dictionary · Haus")):
+        r = call("open_page", href=h)
+        check(r["text"].startswith(f"Opened: {name} (a view") and not A.is_card_page(h), f"open_page opens {h} as a view, not a card ({r['text'][:50]})")
+
+    # Which pages' work goes with Submit: by address, not by the kind of page.
+    check(A.has_submit(f"unit:{UID}/speak") and not A.has_submit(f"unit:{UID}/write") and not A.has_submit(f"unit:{UID}/check")
+          and A.has_submit(f"unit:{UID}/grammar") and not A.has_submit(f"grammar:{UID}/x", f"#/de/grammar/{UID}/x")
+          and A.has_submit(f"grammar:{UID}/x", f"#/de/grammar/{UID}/x/practice") and not A.has_submit("sheet:a1", "#/de/grammar/sheets/a1")
+          and A.has_submit("sheet:a1", "#/de/grammar/sheets/a1/b1/practice") and not A.has_submit("speak:s1"),
+          "has_submit: a step that reports itself, a rule's explanation and a cheat sheet being read have none; their practice has "
+          "(the Speak step has, for its drills and Say it again)")
+    check(ag._first_handin(f"unit:{UID}/write", f"#/de/unit/{UID}/write") == "" and ag._first_handin(f"unit:{UID}/grammar", f"#/de/unit/{UID}/grammar")
+          and A.SPEAK_SUBMIT in ag._first_handin(f"unit:{UID}/speak", f"#/de/unit/{UID}/speak") and "End & feedback" in A.SPEAK_SUBMIT
+          and ag.stage_work(f"unit:{UID}/write") == "" and ag.stage_work(f"unit:{UID}/grammar") == "Nothing done on it yet.",
+          "…so opening the Write step says nothing about Submit, nor its panel line \"Nothing done on it yet\" (critic 150); the "
+          "Speak step says both ways its work reaches the teacher (speak 18)")
+
+    # look_up: each catalog, compact; the learner's settings and whether voice is set up.
+    for what in K.CATALOGS:
+        r = call("look_up", what=what)
+        check(not r["isError"] and 0 < len(r["text"]) <= K.CAP and not r["text"].lstrip().startswith(("{", "[")), f"look_up {what}: compact text within the cap ({r['text'][:60]!r})")
+    s = call("look_up", what="settings")["text"]
+    check("Daily time goal: 60 min" in s and "new words: 15 a day" in s and "Mistakes become review cards by themselves: yes" in s
+          and "Explanations: English" in s and "Speech recognition:" in s, f"look_up settings: what matters to teaching ({s[:120]!r})")
+    de.stt.status = lambda: {"state": "missing"}
+    check("not set up" in call("look_up", what="settings")["text"], "…and says when speech recognition isn't set up, and what can't run then")
+    de.stt.status = lambda: {"state": "ready"}
+    check("Speech recognition: set up." in call("look_up", what="settings")["text"], "…or that it is")
+    sheet = call("look_up", what="cheat_sheets", id="a1")["text"]
+    blocks = de.sheet("a1").get("blocks") or []
+    check(blocks and all(f"#/de/grammar/sheets/a1/{b['id']}/practice" in sheet for b in blocks[:K.LIST_MAX]), "look_up cheat_sheets with an id: its blocks, each with its practice's address")
+    check(call("look_up", what="nope")["isError"], "…a list it doesn't know is refused")
+
+    # get_result: by the id a report line carries. A guided dialogue is named as one, and its review turn by turn.
+    (de.prog / "sessions").mkdir(parents=True, exist_ok=True)
+    rec = {"id": "20261206-101500", "ts": time.time(), "title": dl["title"], "mode": "guided", "unit": UID, "level": "A1", "help": "guide",
+           "turns": [{"who": "partner", "text": "Hallo!"}, {"who": "you", "text": "Hallo, ich heiße Tom."}, {"who": "you", "text": "Ich komme aus England."}],
+           "minutes": 6, "goals": [], "beats": 6,
+           "debrief": {"summary": "Gut gemacht.", "errors": [{"you_said": "Ich bin aus England", "better": "Ich komme aus England", "why": "x", "topic": "kommen"}],
+                       "band": 1.5, "goals_met": [], "turns": [{"n": 1, "said": "Hallo, ich heiße Tom.", "better": "", "ok": True},
+                                                               {"n": 2, "said": "Ich bin aus England", "better": "Ich komme aus England", "ok": False}]}}
+    (de.prog / "sessions" / f"{rec['id']}.json").write_text(json.dumps(rec), encoding="utf-8")
+    t0 = time.time() - 1
+    logline(de, "speak", f"{dl['title']} · 6 min", id=rec["id"], turns=2, mins=6, mode="guided", unit=UID)
+    rep = ag.report(t0)["text"]
+    check("the guided dialogue (rehearsal" in rep and "mission" not in rep and f"(details: get_result speak:{rec['id']})" in rep,
+          f"a guided dialogue's report says it was one, not a mission, in a line, with its result's id ({rep[:200]!r})")
+    r = call("get_result", id=f"speak:{rec['id']}")["text"]
+    check("a guided dialogue" in r and "with the English guide" in r and "2. not right: \"Ich bin aus England\" → \"Ich komme aus England\"" in r
+          and "Mistakes (1)" in r and len(r) <= K.CAP, f"get_result speak: the review turn by turn, the mistakes ({r[:200]!r})")
+    rec2 = {**rec, "id": "20261206-111500", "mode": "mission", "help": None, "goals": [{"n": 1, "text": "Greet Jonas"}, {"n": 2, "text": "Say your name"}],
+            "debrief": {**rec["debrief"], "goals_met": [1], "turns": []}}
+    (de.prog / "sessions" / f"{rec2['id']}.json").write_text(json.dumps(rec2), encoding="utf-8")
+    r = call("get_result", id=f"speak:{rec2['id']}")["text"]
+    check("the unit's mission" in r and "Goals: 1 of 2 met; not met: Say your name" in r, f"get_result speak: a mission's goals met and not ({r[:160]!r})")
+    (de.prog / "sessions" / "20261206-121500.json").write_text(json.dumps({**rec, "id": "20261206-121500", "debrief": None}), encoding="utf-8")
+    check("No feedback: too short" in call("get_result", id="speak:20261206-121500")["text"], "…a conversation with no feedback says so, never a review it hasn't")
+    (de.prog / "writing").mkdir(parents=True, exist_ok=True)
+    w = {"id": "20261206-131500", "ts": time.time(), "title": "Hallo! task", "unit": UID, "text": "Ich bin Tom. Ich wohne in Berlin.", "words": 7, "band": 2,
+         "feedback": {"summary": "Klar.", "scores": {"task": 3, "coherence": 2}, "errors": [{"wrong": "Ich bin aus", "right": "Ich komme aus", "topic": "kommen"}]}}
+    (de.prog / "writing" / f"{w['id']}.json").write_text(json.dumps(w), encoding="utf-8")
+    r = call("get_result", id=f"write:{w['id']}")["text"]
+    check("Criteria (0-4): task 3, coherence 2" in r and "\"Ich bin aus\" → \"Ich komme aus\" (kommen)" in r and "Their text: Ich bin Tom." in r,
+          f"get_result write: the criteria, the mistakes and the text ({r[:160]!r})")
+    st, out = de.post(f"unit/{UID}/check", {"score": 0.6, "missed_topics": ["Verben"]})
+    rep = ag.report(t0)["text"]
+    rid = re.search(r"get_result (check:[\w@-]+)", rep)
+    r = call("get_result", id=rid.group(1))["text"] if rid else ""
+    check(bool(rid) and "60% (not passed)" in r and "Points it missed: Verben" in r, f"a Check's report carries its id, and get_result has its try ({r[:120]!r})")
+    de.post(f"unit/{UID}/speak-drill", {"kind": "lines", "result": {"ok": 5, "n": 7}})
+    r = call("get_result", id=f"drill:{UID}/lines")["text"]
+    check("Last run: 5 of 7 said" in r and f"drill:{UID}/lines" in call("get_unit", unit=UID, step="speak")["text"], "get_result drill: the drill's last run, which get_unit names")
+    coach = ag.coach()
+    coach.on_turn("ag:t", "user", "Hallo!", None)
+    g0 = units[UID]["grammar"][0]["id"]
+    for i in range(9):
+        de.post(f"unit/{UID}/answer", {"key": f"{g0}:{i}", "ok": False, "item": f"Satz {i} ___.", "answer": f"a{i}", "expected": f"k{i}", "topic": "Verben"})
+    h = ag.handin(f"unit:{UID}/grammar")
+    rid = re.search(r"get_result (handin:\S+)", h["text"])
+    r = call("get_result", id=rid.group(1))["text"] if rid else ""
+    check(bool(rid) and "Wrong (9)" in r and all(f"\"Satz {i} ___.\": they wrote \"a{i}\", key \"k{i}\"" in r for i in range(9)),
+          f"a submission's report names its id, and get_result has every wrong answer in full, past the few the report names ({r[:160]!r})")
+    for bad in ("speak:nope", "nope", f"{ag.container()}#1", "write:../x"):
+        check(call("get_result", id=bad)["isError"], f"get_result refuses {bad}")
+
+    # set_current_unit: the course follows; never back to a unit whose Check is passed.
+    nxt = de.order[5]
+    r = call("set_current_unit", unit=nxt)
+    check(not r["isError"] and de.current_unit(de.state()) == nxt and nxt in str(ag.sections()["course"]["current_unit"]),
+          f"set_current_unit moves the course to where they are ({r['text'][:80]})")
+    de.post(f"unit/{nxt}/check", {"score": 0.9})
+    check(call("set_current_unit", unit=nxt)["isError"] and call("set_current_unit", unit="zz")["isError"], "…refused for a unit whose Check is passed, or none")
+
+    # What today's prompt says that the day can change: said again only when it changed (critic 139, 147).
+    de2 = api(tmp / "kn2")
+    c2 = de2.agentic.coach()
+    de2.post("ag/enter", {})
+    c2.system_prompt()
+    b, _, sent, _, h2 = c2.context_block({"page": "x"}, "P", "", {}, "", session="s1")
+    check("instructions_now" not in sent, "instructions_now: nothing while the day's prompt still holds")
+    de2.post("settings", {"explain_lang": "de"})
+    b, _, sent, _, h3 = c2.context_block({"page": "x"}, "P", "", h2, "", session="s1")
+    check("instructions_now" in sent and "Explanations: German" in b, f"…their explanation language changed: said, in place of the prompt's ({b[-300:]!r})")
+    de2.post(f"unit/{UID}/check", {"score": 0.9})
+    b, _, sent, _, _ = c2.context_block({"page": "x"}, "P", "", h3, "", session="s1")
+    check("instructions_now" in sent and "What they've been taught changed" in b, "…what they've been taught changed (a Check passed): the coverage, again")
+
+    # The prompt: a short fixed map of the kinds of parts, the same every day; no unit's facts in it.
+    p = ag.coach().system_prompt()
+    m = A.course_map()
+    check(m in p and "# The course's parts" in p and set(A.COURSE_MAP) == {"words-review", "grammar", "read-listen", "speak", "write", "check-tests", "playground-cards"},
+          "the prompt's map of the course's parts, one entry per area")
+    check(15 <= len(m) // 120 <= 25 and not re.search(r"\b[abc][12]-\d\d\b", m) and "get_unit" in m and "look_up" in m and "get_result" in m,
+          f"…about 15 to 25 lines ({len(m) // 120}), kinds and names only (no unit's id), pointing to the lookups")
+    check("guided dialogue" in m and "rehearsal" in m and m.index("drills") < m.index("guided dialogue") < m.index("the mission (the conversation that counts)"),
+          "…the Speak step's parts in their order, with what each is for (critic 138)")
+    check("# The course's parts" in A.PLAN_SYSTEM and A.COURSE_MAP["speak"] in A.PLAN_SYSTEM, "…and the planner names the same parts")
+    check("Speaking mission" not in json.dumps(A.STEP_NAMES) and A.STEP_NAME is A.STEP_NAMES and A.STEP_NAMES["speak"] == "Speak",
+          "one table of the steps' names, the tabs' (the Speak step is never called its mission, critic 140)")
+    asst = (HERE.parent.parent / "static" / "js" / "assistant.js").read_text(encoding="utf-8")
+    act = asst[asst.find("const TANDEM_ACTION"):asst.find("};", asst.find("const TANDEM_ACTION"))]
+    check(all(f"{n}:" in act for n in A.TOOL_NAMES if n not in A.MARK_TOOLS), "every tool that isn't a card says what it does in the thinking line")
+
+
+def route_js(pattern_start, hashes):
+    """main.js's own route for an address (the route whose regex starts with pattern_start), run in node: each hash's
+    groups as the router hands them on, or None where it doesn't match."""
+    import subprocess
+    main = (HERE.parent.parent / "static" / "js" / "main.js").read_text(encoding="utf-8")
+    line = next(x for x in main.splitlines() if x.startswith("route(/" + pattern_start))
+    rx = line[len("route("):line.index("$/,") + 2]
+    code = f"const R = {rx}; const H = JSON.parse(require('fs').readFileSync(0, 'utf8')); console.log(JSON.stringify(H.map((h) => {{ const m = R.exec(h.slice(1)); return m && [...m].slice(1); }})));"
+    out = subprocess.run(["node", "-e", code], input=json.dumps(hashes), capture_output=True, text=True, timeout=30)
+    return json.loads(out.stdout) if out.returncode == 0 else {"error": out.stderr[:300]}
+
+
+def grammar_area(tmp, A, day):
+    """A unit's Grammar step, a rule's page and its practice, More practice, cheat sheets and their blocks' practice, and
+    the explainers, as the teacher knows them (R44, the grammar area's gaps 39-57): the map and the corrected statements;
+    get_unit grammar for every unit against the content (each rule's parts: its Exercises with Use it tasks, More practice
+    and Write 10 more, its page's practice; its explainers and cheat-sheet blocks) and against what the section measure
+    counts; the addresses (a rule's Exercises or More practice, the Grammar page, a sheet at a block, a block's practice
+    with its run, the refusals naming what there is) and the pages that read them; what a submission says (by rule and
+    part, by block) and the detail to look up (a rule's wrong answers wherever they were, a block's bank, an explainer's
+    exercises); look_up explainers, cheat_sheets and mistakes; the pages' contexts; the dossier."""
+    import tandem_know as K
+    from deutsch import CORE_EXERCISES
+    de = api(tmp / "gr1")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    call = lambda name, **i: ag.tool(name, i)
+    units = {uid: de.unit(uid) for uid in de.order if de.unit(uid)}
+    js = {n: (HERE.parent / "static" / "js" / n).read_text(encoding="utf-8")
+          for n in ("unit.js", "grammar.js", "explainers.js", "sheets.js", "sheet-practice.js", "common.js")}
+    core_js = (HERE.parent.parent / "static" / "js" / "core.js").read_text(encoding="utf-8")
+
+    # The map and the prompt: kinds and names, corrected in place.
+    m = A.COURSE_MAP["grammar"]
+    check(all(x in m for x in ("Explanation then Exercises", "Use it", "More practice", "Write 10 more", "20 exercises Claude writes",
+                               "look_up cheat_sheets", "Explainers", "you can't make one", "look_up explainers"))
+          and "grammar card" not in m and not re.search(r"[abc][12]-\d\d", m),
+          "the map's grammar line: a rule's Explanation and Exercises (Use it, More practice, Write 10 more), its page's practice, cheat sheets' "
+          "banks, explainers (which the teacher can't make), their lookups; no unit's facts")
+    p = A.AG_PROMPT
+    check("not Write 10 more's, an explainer's or a cheat sheet's" in p and "More practice and a rule's practice count too" not in p,
+          "the measure sentence: Write 10 more's, an explainer's and a cheat sheet's exercises don't move the grammar section (gap 44)")
+    check('"I think mine is right too"' in p and "grammar card" not in p, "the prompt: an answer they think right too goes to its button; explainers by their name (gaps 40, 54)")
+    od = json.dumps(next(t for t in A.TOOLS if t["name"] == "open_page"))
+    lu = next(t for t in A.TOOLS if t["name"] == "look_up")
+    gr = json.dumps(next(t for t in A.TOOLS if t["name"] == "get_result"))
+    check(all(x in od for x in ("&part=exercises|more", "the Grammar page #/de/grammar", "?block=<id>", "?show=history", "an explainer's exercises")) and "explainers (level or id)" in lu["description"]
+          and "grammar card" not in od and "mistakes" in lu["inputSchema"]["properties"]["what"]["enum"] and set(lu["inputSchema"]["properties"]["what"]["enum"]) == set(K.CATALOGS)
+          and all(x in gr for x in ("rule:<unit>/<id>", "sheet:<sheet>/<block>", "explainer:<id>")) and all(x in K.RESULTS for x in ("rule", "sheet", "explainer")),
+          "the tools name the grammar addresses, look_up mistakes, and the rule's, block's and explainer's results")
+
+    # get_unit grammar, every unit, against the content: each rule's parts as the page has them.
+    exp = de.explainer_index()
+    covers = {}
+    for f in sorted((ROOT / "sheets").glob("*.json")) + sorted((ROOT / "sheets" / "topics").glob("*.json")):
+        sh = json.loads(f.read_text(encoding="utf-8"))
+        for b in sh.get("blocks") or []:
+            for ref in b.get("points") or []:
+                covers.setdefault(ref, set()).add(f"{sh.get('id') or sh['level'].lower()}/{b['id']}")
+    errs, n_use, n_exp, n_sheet = [], 0, 0, 0
+    for uid, u in units.items():
+        t = call("get_unit", unit=uid, step="grammar")["text"]
+        lines = t.splitlines()
+        if len(t) > K.CAP or "Parts:" not in t:
+            errs.append((uid, "cap"))
+        for g in u["grammar"]:
+            gid, ex, use = g["id"], g["exercises"], g.get("produce") or []
+            head = next((x for x in lines if f" [{gid}]: its explanation" in x), "")
+            exl = next((x for x in lines if x.endswith(f"?g={gid}&part=exercises")), "")
+            mol = next((x for x in lines if x.endswith(f"?g={gid}&part=more")), "")
+            prl = next((x for x in lines if x.endswith(f"#/de/grammar/{uid}/{gid}/practice")), "")
+            want_ex = [x["id"] for x in exp.get(f"{uid}/{gid}") or []]
+            got_ex = re.findall(r"\[([a-z0-9-]+)\]", head.split("See it explained:")[1].split("; cheat sheet")[0]) if "See it explained:" in head else []
+            got_sh = set(head.split("; cheat sheet ")[1].split(" · ")[0].split(", ")) if "; cheat sheet " in head else set()
+            n_use += bool(use) and f"+ {len(use)} Use it" in exl
+            n_exp += bool(want_ex)
+            n_sheet += bool(got_sh)
+            if not (head.endswith(f"#/de/unit/{uid}/grammar?g={gid}") and f"Exercises: {min(len(ex), CORE_EXERCISES)} (" in exl
+                    and ((f"+ {len(use)} Use it" in exl) == bool(use)) and f"More practice: {max(0, len(ex) - CORE_EXERCISES)} more of its own" in mol
+                    and "not opened yet" in prl and got_ex == want_ex and got_sh == covers.get(f"{uid}/{gid}", set())):
+                errs.append((uid, gid, head[-120:], exl[:80], got_sh ^ covers.get(f"{uid}/{gid}", set())))
+    check(not errs and n_use >= 70 and n_exp >= 40 and n_sheet >= 120,
+          f"get_unit grammar for every unit: each rule's explanation (its explainers and cheat-sheet blocks, from the content), its Exercises "
+          f"(the first {CORE_EXERCISES}, its Use it tasks: {n_use} rules), More practice, its page's practice, each with its address ({errs[:2]})")
+    check("80% of the step's own answered" in t and "Write 10 more's, explainers' and cheat sheets' don't move it" in t and "I think mine is right too" in t
+          and "get_result rule:<unit>/<id>" in t, "…and a head on the order, the 80% mark, what moves the section, the exercises' aids, the rule's own page")
+    check(f"${{g.id}}:p${{i}}" in js["unit.js"] and f"${{g.id}}:x${{i}}" in js["unit.js"] and "g.exercises.slice(0, CORE_EXERCISES)" in js["unit.js"]
+          and "CORE_EXERCISES = 10" in js["common.js"] and CORE_EXERCISES == 10, "…by unit.js's own split: the first ten, Use it (p), More practice, Write 10 more (x)")
+
+    # What the section counts, as the lookup says: the step's own, More practice's, the rule's page practice; not Write 10 more's.
+    uid = next(u for u, x in units.items() if any(len(g["exercises"]) > CORE_EXERCISES and g.get("produce") for g in x["grammar"]))
+    g = next(g for g in units[uid]["grammar"] if len(g["exercises"]) > CORE_EXERCISES and g.get("produce"))
+    gid = g["id"]
+    count = lambda: next(x for x in de.grammar_index(de.state()) if x["unit"] == uid and x["id"] == gid)["done"]
+    ans = lambda key, ok, item: de.post(f"unit/{uid}/answer", {"key": key, "ok": ok, "item": item, "answer": "falsch", "expected": "richtig", "topic": g["title"]})
+    for i in range(3):
+        ans(f"{gid}:{i}", i != 1, f"Step {i} ___.")
+    ans(f"{gid}:p0", True, "Use 0")
+    ans(f"{gid}:{CORE_EXERCISES}", False, "More 0 ___.")
+    n0 = count()
+    (de.prog / "generated").mkdir(parents=True, exist_ok=True)
+    (de.prog / "generated" / f"practice-{uid}.json").write_text(json.dumps({gid: [{"type": "gap", "prompt": f"X{i} ___.", "answers": ["a"]} for i in range(10)]}))
+    ans(f"{gid}:x0", False, "Extra 0 ___.")
+    ans(f"{gid}:x1", True, "Extra 1 ___.")
+    check(n0 == 5 and count() == 5, f"the section counts the step's own, Use it and More practice, not Write 10 more's ({n0}, then {count()})")
+    t = call("get_unit", unit=uid, step="grammar")["text"]
+    exl = next(x for x in t.splitlines() if x.endswith(f"?g={gid}&part=exercises"))
+    mol = next(x for x in t.splitlines() if x.endswith(f"?g={gid}&part=more"))
+    check(f"3 of {CORE_EXERCISES} answered, 2 right; Use it 1 of {len(g['produce'])} answered, 1 right" in exl
+          and "10 written by Write 10 more" in mol and "1 of" in mol and "Write 10 more's 2 of 10 answered, 1 right" in mol,
+          f"…and get_unit says how far they got in each part ({exl[-90:]!r}; {mol[-120:]!r})")
+
+    # The addresses: a rule's Exercises or More practice, the same card; the rest refused, naming what there is.
+    title = de.meta[uid]["title"]
+    r = call("open_page", href=f"#/de/unit/{uid}/grammar?g={gid}&part=more")
+    pages = de.playground.session(ag.container())["pages"]
+    check(not r["isError"] and f"{title} · Grammar · {g['title'][:60].strip()} · More practice" in r["text"] and pages[-1]["scope"] == f"unit:{uid}/grammar",
+          f"open_page at a rule's More practice: the Grammar step's card, pointed there ({r['text'][-120:]})")
+    r = call("open_page", href=f"#/de/unit/{uid}/grammar?g={gid}&part=exercises")
+    check("brought forward" in r["text"] and " · Exercises" in r["text"] and len(de.playground.session(ag.container())["pages"]) == len(pages),
+          "…at its Exercises: the same card, brought forward")
+    for bad, has in ((f"#/de/unit/{uid}/grammar?g={gid}&part=lines", "&part=more"), (f"#/de/unit/{uid}/grammar?part=exercises", "?g=<grammar id>&part=exercises"),
+                     (f"#/de/grammar/{uid}/nope", gid), ("#/de/grammar/sheets/a1/kasu/practice", "the nearest: kasus"),
+                     ("#/de/grammar/sheets/a1/kasus/practice?order=best", "order=order|weak|new|random"), ("#/de/grammar/sheets/a1?block=nope", "kasus"),
+                     ("#/de/grammar/cards/kein-nicht", "the nearest: kein-or-nicht")):
+        r = call("open_page", href=bad)
+        check(r["isError"] and has in r["text"], f"open_page refuses {bad}, saying what there is ({r['text'][:120]})")
+    for h, label, key in (("#/de/grammar", "Grammar", "grammar"), ("#/de/grammar/sheets", "A1 cheat sheet", "sheet:a1"),
+                          ("#/de/grammar/sheets/A1?block=kasus", "A1 cheat sheet · Nominativ, Akkusativ, Dativ", "sheet:a1"),
+                          ("#/de/grammar/sheets/a1/kasus/practice?n=20&order=weak", "· Nominativ, Akkusativ, Dativ · practice", "sheet:a1"),
+                          ("#/de/grammar/sheets/a1/kasus/practice?show=history", "· practice · History", "sheet:a1"),
+                          ("#/de/grammar/cards", "Explainers", "explainer:")):
+        r = call("open_page", href=h)
+        last = de.playground.session(ag.container())["pages"]
+        check(not r["isError"] and label in r["text"] and any(x["scope"] == key for x in last), f"open_page {h}: {label} ({r['text'][-90:]})")
+    want = {f"/de/unit/{uid}/grammar?g={gid}&part=more": [uid, "grammar", gid, "more", None, None, None],
+            f"/de/unit/{uid}/grammar?g={gid}": [uid, "grammar", gid, None, None, None, None],
+            f"/de/unit/{uid}/speak?part=lines": [uid, "speak", None, None, None, "lines", None]}
+    got = route_js("^\\/de\\/unit", ["#" + h for h in want])
+    sh = route_js("^\\/de\\/grammar\\/sheets(?:", ["#/de/grammar/sheets/a1?block=kasus", "#/de/grammar/sheets/a1"])
+    sp = route_js("^\\/de\\/grammar\\/sheets\\/([a-z0-9-]+)\\/", ["#/de/grammar/sheets/a1/kasus/practice?n=20&order=weak", "#/de/grammar/sheets/a1/kasus/practice"])
+    check(got == list(want.values()) and sh == [["a1", "kasus"], ["a1", None]] and sp == [["a1", "kasus", "n=20&order=weak"], ["a1", "kasus", None]],
+          f"main.js routes them as the server reads them: a rule's part, a sheet's block, a block's run ({got}, {sh}, {sp})")
+    check('let tab = ctx.part === "exercises" || ctx.part === "more" ? "exercises" : "explain";' in js["unit.js"] and 'cls: "gram-more", open: openMore' in js["unit.js"]
+          and "m.render(v, id, step, g, at, part || gpart, help)" in (HERE.parent.parent / "static" / "js" / "main.js").read_text(encoding="utf-8")
+          and "render(view, sid, at)" in js["sheets.js"] and "(at && $(`#sh-${at}`, view))" in js["sheets.js"] and "function block(" in js["sheets.js"]
+          and 'asks.get("show")' in js["sheet-practice.js"] and 'asks.get("order")' in js["sheet-practice.js"] and 'asks.get("n")' in js["sheet-practice.js"],
+          "…and the pages open there: the grammar step at a rule's Exercises or More practice (its fold open), a sheet at its block, a block's run and tab")
+
+    # A submission: by rule and part; the detail with each wrong answer's part; a block's practice by its block.
+    sub = ag.handin(f"unit:{uid}/grammar")["text"]
+    line = next((x for x in sub.splitlines() if f"Rule {gid}:" in x), "")
+    check(f"the step's own 3, 2 right; Use it 1, 1 right; More practice 1, 0 right; Write 10 more's 2, 1 right (Write 10 more's don't count for the section)" in line,
+          f"a grammar submission says each rule's parts: the step's own, Use it, More practice, Write 10 more's (gap 48) ({line!r})")
+    rid = re.search(r"get_result (handin:\S+)", sub).group(1)
+    det = call("get_result", id=rid)["text"]
+    check('"More 0 ___.": they wrote "falsch", key "richtig"' in det and "[More practice]" in det and "[Write 10 more's]" in det and "[the step's own]" in det,
+          f"…and its detail says which part each wrong answer was ({det[:200]!r})")
+    sp = de.sheet_practice
+    qs = [{"id": f"q{i}", "ex": {"type": "gap", "prompt": f"Ich sehe ___ Mann ({i}).", "answers": ["den"]}, "point": "a1-05/akkusativ-artikel", "added": 1, "tries": 0, "right": 0}
+          for i in range(3)]
+    data = sp.load("a1", "kasus")
+    data["questions"] = qs
+    sp.save("a1", "kasus", data)
+    akk = next(x for x in units["a1-05"]["grammar"] if x["id"] == "akkusativ-artikel")
+    for i, ok in ((0, False), (1, True), (0, False)):
+        de.post("sheets/a1/kasus/practice/answer", {"q": f"q{i}", "ok": ok, "answer": "der", "run": 1, "item": f"Ich sehe ___ Mann ({i}).", "expected": "den", "topic": akk["title"]})
+    de.post("sitting", {"what": "exercises", "n": 2, "wrong": 1, "title": "A1 cheat sheet · Nominativ, Akkusativ, Dativ", "where": "sheet:a1/kasus", "href": "#/de/grammar/sheets/a1/kasus/practice"})
+    sub = ag.handin("sheet:a1")["text"]
+    check("The practice of Nominativ, Akkusativ, Dativ (a1/kasus) on the cheat sheet A1 auf einen Blick: 3 exercises, 1 right" in sub,
+          f"a cheat sheet's submission names each block practised (gap 47) ({sub[:300]!r})")
+    rep = ag._describe({"lead": {"type": "sitting", "what": "exercises", "n": 2, "wrong": 1, "where": "sheet:a1/kasus", "title": "x", "ts": time.time()}, "rows": [], "took": []})[0]
+    check(rep.startswith("Exercises, the practice of Nominativ, Akkusativ, Dativ (a1/kasus)") and ag._where_name("sheet:a1/kasus").startswith("the practice of Nominativ"),
+          f"…a run that came to its end, seen in passing, by its block too ({rep[:100]!r})")
+    r = call("get_result", id="sheet:a1/kasus")["text"]
+    check("Bank: 3 of 100 questions" in r and '"Ich sehe ___ Mann (0).": 0 of 2 right' in r and 'they wrote "der", key "den"' in r and "not tried yet: 1" in r,
+          f"get_result sheet: the block's bank, this run, the questions most often wrong with their last wrong answer ({r[:240]!r})")
+    lk = call("look_up", what="cheat_sheets", id="A1")["text"]
+    check("- kasus: Nominativ, Akkusativ, Dativ" in lk and "3 questions, run: 2 answered, 1 right" in lk and "15 the first time" in lk and "a review card" in lk
+          and "?n=10|20|30|50" in lk, "look_up cheat_sheets with an id: what a block's practice is, each block's bank as it stands (gap 43)")
+
+    # A rule's wrong answers wherever they were; an explainer's; what trips them up.
+    fresh = {f"{uid}/{gid}": {"set": 1, "exercises": [{"type": "gap", "prompt": f"F{i} ___.", "answers": ["a"]} for i in range(20)], "answered": {}, "seen": []}}
+    (de.prog / "generated" / "fresh.json").write_text(json.dumps(fresh))
+    de.post(f"grammar/{uid}/{gid}/fresh/answer", {"i": 0, "ok": False, "item": "F0 ___.", "answer": "b", "expected": "a", "topic": g["title"]})
+    r = call("get_result", id=f"rule:{uid}/{gid}")["text"]
+    check("the step's own 3 answered, 2 right" in r and "set 1: 1 of 20 answered, 0 right" in r and "its page's practice: \"F0 ___.\"" in r
+          and "Write 10 more's: \"Extra 0 ___.\"" in r and "More practice: \"More 0 ___.\"" in r and "Mistakes recorded on it" in r,
+          f"get_result rule: its answers by part, and their wrong answers on it wherever they were, newest first ({r[:300]!r})")
+    r = call("get_result", id="rule:a1-05/akkusativ-artikel")["text"]
+    check('cheat sheet a1/kasus: "Ich sehe ___ Mann (0)."' in r, f"…a cheat sheet's question on the rule too ({r[-200:]!r})")
+    check(call("get_result", id=f"rule:{uid}/nope")["isError"] and gid in call("get_result", id=f"rule:{uid}/nope")["text"], "…an id it doesn't have is refused, naming the unit's rules")
+    ex = next(c for c in de.explainer_list() if c["exercises"])
+    de.post(f"explainers/{ex['id']}/answer", {"i": 0, "ok": False, "item": "E0", "answer": "w", "expected": "r"})
+    de.post(f"explainers/{ex['id']}/answer", {"i": 1, "ok": True, "item": "E1", "answer": "r", "expected": "r"})
+    r = call("get_result", id=f"explainer:{ex['id']}")["text"]
+    check(f"Exercises: {ex['exercises']}; 2 answered, 1 right" in r and '"E0", they wrote "w", key "r"' in r and "E1" not in r,
+          f"get_result explainer: how far they got, each one wrong now ({r[:200]!r})")
+    sub = ag.handin(f"explainer:{ex['id']}")["text"]
+    check(f"Exercises of the explainer {ex['title']}" in sub, "an explainer's submission is called so (not a grammar card)")
+    xs = de.explainer_list()
+    lx = call("look_up", what="explainers")["text"]
+    one = call("look_up", what="explainers", id=ex["id"])["text"]
+    lvl = call("look_up", what="explainers", level="A1")["text"]
+    check(all(c["id"] in lx for c in xs) and "you can't make one here" in lx and f"{ex['id']}: " in one and "1 right" in one
+          and all(f"- {c['id']}:" in lvl for c in xs if c["level"] == "A1") and call("look_up", what="explainers", id="nope")["isError"],
+          f"look_up explainers: every id by level, a level's with their rules, one with its progress; you can't make one (gaps 40, 50)")
+    mk = call("look_up", what="mistakes")["text"]
+    check(f"[{uid}/{gid}]" in mk and f"practise #/de/grammar/{uid}/{gid}/practice" in mk and f"get_result rule:{uid}/{gid}" in mk and "#/de/grammar" in mk,
+          f"look_up mistakes: what trips them up, each with where to work on it (gap 49) ({mk[:300]!r})")
+    dossier = ag.coach().system_prompt()
+    ms = [x for x in de.overview(de.state())["mistakes"] if x.get("kind") == "grammar"]
+    check(ms and all(f"{x['topic']} [{x['unit']}/{x['point']}]" in dossier for x in ms) and "(where to work on each: look_up mistakes)" in dossier,
+          "…and the dossier's mistakes carry the rule's id")
+
+    # The pages' contexts: which rule and half on the unit step (no exercise left behind), the rule page's explainers and set,
+    # an explainer over the page, the explainers' ids, a block's run; the canned question in Tandem asks for no exercises.
+    check(all(x in js["unit.js"] for x in ("rule_on_screen:", "showing:", "this_rule:", "explainers: see.map((c) => `${c.title} [${c.id}]`)",
+                                           'step === "grammar" && ctx.gramTab !== "exercises" ? null : exerciseContext()', "ctx.gramTab = tab;\n    pageContext.changed();"))
+          and "history.replaceState(null, \"\", `#/de/unit/${id}/grammar?g=${point.id}" in js["unit.js"] and "inTandem() && inFront(body)" in js["unit.js"],
+          "the Grammar step's context: the rule and the half on screen, how far on it and on the step, its explainers; its exercise only on Exercises (gap 46)")
+    check("practice_set: set()" in js["grammar.js"] and "explainers: related.map((c) => `${c.title} [${c.id}]`)" in js["grammar.js"] and 'video: "yes' in js["grammar.js"]
+          and 'Explain it simply with examples${inTandem() ? "." : ", then give me 3 quick sentences to try."}' in js["grammar.js"],
+          "a rule page's context: its explainers, its video, its practice set; in Tandem its Ask Claude asks for no sentences to try (gaps 56, 57)")
+    check("pageContext.over({ explainer_open:" in js["explainers.js"] and "pageContext.over(null);" in js["explainers.js"] and "contextOver ? { ...c, context: { ...(c.context || {}), ...contextOver } }" in core_js
+          and "(ids: look_up explainers)" in js["explainers.js"] and "[${c.id}] (${c.level})" not in js["explainers.js"] and 'exercises: $("#gp-count", view)?.textContent' in js["explainers.js"]
+          and "${inTandem() ? \"\" : \" Ask Claude for one on anything you're stuck on.\"}" in js["explainers.js"],
+          "an explainer played over the page is in the context while open; the list's ids, one's exercises done; no 'Ask Claude for one' in Tandem (gaps 50, 52, 56)")
+    check('sitting: { title: `${topic ? d.sheet : `${L} cheat sheet`} · ${title}`' in js["sheet-practice.js"] and "run: `${size ?" in js["sheet-practice.js"]
+          and "showing: `its ${tab" in js["sheet-practice.js"], "a block's practice names its block in a run's end, and its context says the run and the tab (gaps 47, 55)")
+
+
+def read_listen_area(tmp, A, day):
+    """A unit's Read & listen step, Sounds, the Real German step, Listen & read and the podcast as the teacher knows them
+    (R44, the read-listen area's gaps 58-76): get_unit for every unit against the content (the text and its questions,
+    Sounds only where the unit has it, the real items and podcast lessons); the addresses (the text hidden to listen
+    first, Real German, Listen & read prepared or at the podcast) and the pages that read them; what is recorded and
+    reaches the teacher (Sounds' takes, the words looked up and added in a text, a real item with its note, taken back
+    too, a text's score after a re-check, a new text) in a short line with its id, and the detail to look up; reminders
+    on listening, Sounds and Real German; the planner's unit steps; the prompt corrected in place."""
+    import tandem_know as K
+    de = api(tmp / "rl1")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    call = lambda name, **i: ag.tool(name, i)
+    units = {uid: de.unit(uid) for uid in de.order if de.unit(uid)}
+    st0 = de.state()
+
+    # get_unit, every unit: what the page shows, from the unit and podcast.json.
+    errs = []
+    for uid, u in units.items():
+        k = K.K(ag, uid)
+        t = u.get("text") or {}
+        rd = K.STEPS["read"](k)
+        qs = t.get("questions") or []
+        if [x["id"] for x in rd["parts"]] != ["text", "listen", "questions"] or f"{len(qs)} question" not in rd["parts"][2]["what"] \
+                or rd["parts"][1]["href"] != f"#/de/unit/{uid}/read?part=listen" or (t.get("title") or "")[:40] not in rd["parts"][0]["name"]:
+            errs.append((uid, "read"))
+        if bool(u.get("sounds")) != ("sounds" in K.steps_of(de, uid)):
+            errs.append((uid, "sounds step"))
+        if u.get("sounds") and f"{len(u['sounds']['items'])} items" not in K.STEPS["sounds"](k)["parts"][1]["what"]:
+            errs.append((uid, "sounds items"))
+        pod = de.podcast_for(st0, uid)["lessons"]
+        real = K.STEPS["real"](k)
+        if [x["id"] for x in real["parts"]] != [x["url"] for x in u.get("real") or []] + [x["id"] for x in pod] \
+                or ("real" in K.steps_of(de, uid)) != bool(u.get("real") or pod) or any(x.get("task", "")[:60] not in p_["what"] for x, p_ in zip(u.get("real") or [], real["parts"])):
+            errs.append((uid, "real"))
+    check(not errs and len(units) > 50, f"get_unit read, sounds and real, for every unit: the text's questions and its Listen first address, Sounds "
+          f"only where the unit has it with its items, each real item with its task and each podcast lesson of the unit, in the page's order ({errs[:3]})")
+    sounds_units = [u for u, x in units.items() if x.get("sounds")]
+    check(len({de.meta[u]["level"] for u in sounds_units}) >= 4 and any(de.meta[u]["level"] == "A2" for u in units if u not in sounds_units),
+          "…Sounds is in units of every kind of level and missing from some A2 ones (no level rule: the lookup says per unit)")
+    rd = call("get_unit", unit=UID, step="read")["text"]
+    check(all(x in rd for x in ("Play all", "Listen only", "English", "Add to my cards", "whatever the score", "I think mine is right too", f"get_result read:{UID}"))
+          and len(rd) <= K.CAP, "get_unit read says what the step has: the voice, Listen only, English, word lookup, when it is done, how it reaches the teacher")
+    so = call("get_unit", unit=next(u for u in sounds_units), step="sounds")["text"]
+    check(all(x in so for x in ("no section of its own", "you can't mark it done", "microphone", "Whisper", "Mark as done", "Submit")),
+          "get_unit sounds: not a section, said into the microphone and checked by Whisper, needs speech recognition, how it reaches the teacher")
+    re_ = call("get_unit", unit=UID, step="real")["text"]
+    check(all(x in re_ for x in ("Mark done", "note", "their word", "a short card on its task", "podcast")), "get_unit real: Mark done with minutes and a note, their own word, follow up with a card")
+
+    # The addresses, and the pages that read them.
+    title = de.meta[UID]["title"]
+    r = call("open_page", href=f"#/de/unit/{UID}/read?part=listen")
+    check(not r["isError"] and f"{title} · Read & listen · Listen first" in r["text"], f"open_page opens the text hidden, to listen first ({r['text'][:90]})")
+    check(call("open_page", href=f"#/de/unit/{UID}/read?part=nope")["isError"] and call("open_page", href=f"#/de/unit/{UID}/real")["isError"] is False,
+          "…another part is refused; the Real German step opens")
+    no_sounds = next(u for u in units if u not in sounds_units)
+    check(call("open_page", href=f"#/de/unit/{no_sounds}/sounds")["isError"], "…a Sounds step the unit doesn't have is refused")
+    for h, want in ((f"#/de/input?kind=listen&level=A1&topic=Im%20Caf%C3%A9", "Listen & read · a new dialogue · A1 · Im Café"),
+                    ("#/de/input?kind=read", "Listen & read · a new story"), ("#/de/input?show=podcast&season=2", "Listen & read · the podcast · season 2"),
+                    ("#/de/input?show=podcast", "Listen & read · the podcast")):
+        r = call("open_page", href=h)
+        check(not r["isError"] and want in r["text"], f"open_page {h}: {want} ({r['text'][:100]})")
+    for h in ("#/de/input?kind=write", "#/de/input?kind=read&level=D1", "#/de/input?show=podcast&season=9", "#/de/input?kind=read&go=1",
+              "#/de/input?kind=read&topic=" + "x" * 81):
+        check(call("open_page", href=h)["isError"], f"…{h[:50]} is refused")
+    check(A.page_key("#/de/input?kind=listen&level=A1") == "input" and A.page_key(f"#/de/unit/{UID}/read?part=listen") == f"unit:{UID}/read",
+          "…each stays its page's card (Listen & read's, the Read & listen step's)")
+    main = (HERE.parent.parent / "static" / "js" / "main.js").read_text(encoding="utf-8")
+    unit_js = (HERE.parent / "static" / "js" / "unit.js").read_text(encoding="utf-8")
+    inp = (HERE.parent / "static" / "js" / "input.js").read_text(encoding="utf-8")
+    check("route(/^\\/de\\/input(?:\\/([\\w-]+))?(?:\\?(.*))?$/" in main and "m.render(v, id, q || \"\")" in main
+          and 'hideText = ctx.part === "listen"' in unit_js and "new URLSearchParams(q" in inp and 'ask.show === "podcast"' in inp
+          and "$(\".page-head\", view).after($(\"#pod\", view))" in inp and "focus({ preventScroll: true })" in inp and "job(\"reader\"" in inp,
+          "…the pages read them: the text starts hidden; Listen & read fills the form in and marks its button (the learner presses it), or "
+          "puts the podcast first at its season without scrolling")
+
+    # Sounds: each take recorded, submitted with the step's card, in passing, and looked up item by item.
+    su = sounds_units[0]
+    items = units[su]["sounds"]["items"]
+    for i, ok, heard in ((0, True, items[0]["de"]), (1, False, "falsch"), (1, False, "noch falsch"), (2, False, "")):
+        de.post(f"unit/{su}/sounds/answer", {"i": i, "ok": ok, "answer": heard})
+    check(raises(lambda: de.post(f"unit/{su}/sounds/answer", {"i": len(items), "ok": True}), ValueError)
+          and raises(lambda: de.post(f"unit/{no_sounds}/sounds/answer", {"i": 0, "ok": True}), LookupError), "Sounds' takes: an item the step hasn't, or a unit without Sounds, refused")
+    rows = [json.loads(x) for x in (de.prog / "answers.jsonl").read_text().splitlines()]
+    check(rows[1] == {**rows[1], "where": f"sounds:{su}", "ok": False, "key": "1", "item": items[1]["de"], "answer": "falsch", "expected": items[1]["de"]},
+          f"…each take in answers.jsonl, where sounds:<unit>: the item, what Whisper heard, matched or not ({rows[1]})")
+    pas = ag._passing(ag._work(0)[0], ag.data())
+    check(f"4 takes on the Sounds step of {de.meta[su]['title']}" in pas and "3 not heard as written" in pas, f"…in passing, summed up ({pas[:160]})")
+    peek = ag.handin(f"unit:{su}/sounds", peek=True)
+    sub = ag.handin(f"unit:{su}/sounds")
+    check(peek["label"] == "3 items said" and f"4 takes on 3 of {len(items)} items, 1 heard as written" in sub["text"]
+          and f"not matched: \"{items[1]['de']}\"" in sub["text"] and "heard as \"" not in sub["text"] and f"get_result sounds:{su}" in sub["text"] and sub["receipts"][0]["what"] == "Sounds",
+          f"…submitted with the step's card: items said and matched, what was heard where it wasn't, its id ({sub['text'][:300]})")
+    res = call("get_result", id=f"sounds:{su}")["text"]
+    check(f"1. \"{items[0]['de']}\": matched" in res and "\"falsch\", \"noch falsch\"" in res and "(nothing caught)" in res and f"{len(items)}. " in res,
+          f"…get_result sounds: every item with what was heard ({res[:200]})")
+    check(A.STEP_MARKS["sounds"] == "half of its items said" and "tried.add(i)" in unit_js and "tried.size >= Math.ceil(s.items.length / 2)" in unit_js
+          and "de(`unit/${ctx.id}/sounds/answer`" in unit_js and "heard as" in unit_js[unit_js.find("function sounds("):unit_js.find("function speakStep(")],
+          "…the page sends each take, marks half the items said (not takes), and its context says what was heard")
+
+    # Read & listen: the words looked up and added, the score after a re-check, each question to look up.
+    fake = __import__("claude_json").ask
+    fake.answer = {"de": "die Lehrerin", "en": "teacher"}
+    de._do_explain_word({"word": "Lehrerin", "sentence": "Ich bin Ihre Lehrerin.", "where": f"read:{UID}"})
+    de._do_explain_word({"word": "Haus", "sentence": "x", "where": "elsewhere"})
+    de.post("cards/add", {"cards": [{"kind": "word", "de": "wohnen", "en": "to live", "unit": UID}], "where": f"read:{UID}"})
+    log = [json.loads(x) for x in (de.prog / "log.jsonl").read_text().splitlines()]
+    check([r for r in log if r["type"] == "lookup"] == [{**[r for r in log if r["type"] == "lookup"][0], "detail": "die Lehrerin", "where": f"read:{UID}"}]
+          and log[-1]["type"] == "cards" and log[-1]["where"] == f"read:{UID}", "a word looked up in a text, and one added from it, are kept with the text (a lookup elsewhere isn't)")
+    qs = units[UID]["text"]["questions"]
+    for i in range(len(qs)):
+        de.post(f"unit/{UID}/read/answer", {"i": i, "ok": i != 0, "item": qs[i]["prompt"], "answer": "x"})
+    de.post(f"unit/{UID}/step", {"step": "read", "right": len(qs) - 1, "n": len(qs), "end": True})
+    n_log = len((de.prog / "log.jsonl").read_text().splitlines())
+    de.post(f"unit/{UID}/read/answer", {"i": 0, "ok": True, "judged": True})
+    de.post(f"unit/{UID}/step", {"step": "read", "right": len(qs), "n": len(qs), "recount": True})
+    check(de.state()["units"][UID]["read"]["right"] == len(qs) and len((de.prog / "log.jsonl").read_text().splitlines()) == n_log,
+          "a re-check after the text's end: its score follows, with no second step line")
+    check("recount: true" in unit_js and "`read:${id}`" in unit_js and "where }" in unit_js and "`input:${r.id}`" in inp
+          and "looked_up" in unit_js and "Listen only is on: the text is hidden" in unit_js, "…the pages send it: the re-check, where a word was looked up; the text's context says Listen only and the words")
+    sub = ag.handin(f"unit:{UID}/read")
+    check(f"{len(qs)} of {len(qs)} questions right" in sub["text"] and "looked up in the text: die Lehrerin" in sub["text"] and "added wohnen" in sub["text"],
+          f"…submitted with the text: the score now, the words looked up and added ({sub['text'][:300]})")
+    res = call("get_result", id=f"read:{UID}")["text"]
+    check(f"1. \"{qs[0]['prompt'][:40]}" in res and "re-check" in res and "die Lehrerin" in res and f"key \"{K.q_key(qs[1])[:30]}" in res,
+          f"…get_result read: each question with the key and their answer, the words ({res[:200]})")
+    rd = call("get_unit", unit=UID, step="read")["text"]
+    check("die Lehrerin" in rd and f"{len(qs)} of {len(qs)} answered, {len(qs)} right" in rd, "…and get_unit read says how far they got")
+
+    # Real German: an item marked done with their note, one taken back, a podcast lesson; Done today unchanged.
+    reals = units[UID]["real"]
+    de.post(f"unit/{UID}/real", {"url": reals[0]["url"], "minutes": 12, "note": "Tschüss ist informell"})
+    de.post(f"unit/{UID}/real", {"url": reals[1]["url"], "minutes": 10})
+    de.post(f"unit/{UID}/real", {"url": reals[1]["url"], "undo": True})
+    lesson = de.podcast_for(de.state(), UID)["lessons"][0]
+    de.post("podcast/listened", {"id": lesson["id"], "unit": UID})
+    de.post("podcast/listened", {"id": lesson["id"], "unit": UID, "undo": True})
+    de.post("podcast/listened", {"id": lesson["id"], "unit": UID})
+    log = [json.loads(x) for x in (de.prog / "log.jsonl").read_text().splitlines() if '"input"' in x]
+    check(log[0].get("real") == reals[0]["url"] and log[0].get("note") == "Tschüss ist informell" and log[2].get("undo") and log[4].get("undo") and log[4].get("pod") == lesson["id"],
+          "Real German: the line names the item and keeps their note; Undo and a lesson un-ticked write a line too")
+    done = de.done_today(de.state(), de.cards())
+    check(not any("taken back" in str(r.get("detail")) for r in done["rows"]) and any(reals[0]["title"] in str(r.get("detail")) for r in done["rows"]),
+          "…which the manual course's Done today leaves out (the item done is there as before)")
+    sub = ag.handin(f"unit:{UID}/real")
+    lines = [x for x in sub["text"].splitlines() if x.startswith("- ")]
+    check(any(f"\"{reals[0]['title']}\"" in x and "marked done by them, 12 min" in x and "their note: \"Tschüss ist informell\"" in x and f"get_result real:{UID}" in x for x in lines)
+          and any("Taken back as not done after all" in x and reals[1]["title"] in x for x in lines)
+          and sum("Podcast lesson heard (their word)" in x for x in lines) == 1 and sub["receipts"][0]["what"] == "Real German",
+          f"…submitted: each item once, with their note and its id; one taken back said so; the lesson heard once ({lines[:4]})")
+    res = call("get_result", id=f"real:{UID}")["text"]
+    check(reals[0]["task"][:60] in res and "Tschüss ist informell" in res and "with no result" in res, "…get_result real: each item's task and their note")
+    check(call("get_result", id="real:zz-01")["isError"] and call("get_result", id=f"sounds:{no_sounds}")["isError"], "…an id the course doesn't have, refused")
+
+    # Listen & read: a new text, its questions, the hub's own submissions; the catalog with each text and the podcast.
+    fake.answer = {"title": "Im Park", "lines": [{"de": "Hallo.", "en": "Hello."}], "glossary": [{"de": "der Park", "en": "park"}],
+                   "questions": [{"prompt": "Wo?", "options": ["Park", "Haus"], "answer": 0}, {"prompt": "Wer?", "options": ["Anna", "Ben"], "answer": 1}]}
+    rec = de._do_reader({"kind": "listen", "level": "A1", "topic": "Im Park"})
+    check(json.loads((de.prog / "log.jsonl").read_text().splitlines()[-1]) == {**json.loads((de.prog / "log.jsonl").read_text().splitlines()[-1]), "type": "reader", "id": rec["id"]}
+          and "a new Listen & read text written for them, \"Im Park\"" in ag._passing(ag._work(time.time() - 5)[0], ag.data()), "a new text: a line, seen in passing")
+    de.post(f"reader/{rec['id']}/answer", {"i": 0, "ok": False, "item": "Wo?", "answer": "Haus"})
+    lu = call("look_up", what="readers")["text"]
+    check(all(x in lu for x in (rec["id"], "1 answered, 0 right", "Season 1 (mostly A1)", "#/de/input?kind=listen", "#/de/input?show=podcast", "Real German at"))
+          and len(lu) <= K.CAP, f"look_up readers: the page's four parts, each text with how far they got, the podcast by season, the addresses ({lu[:160]})")
+    res = call("get_result", id=f"reader:{rec['id']}")["text"]
+    check("listening dialogue" in res and "1. \"Wo?\" (key \"Park\"): wrong: they answered \"Haus\"" in res and "2. \"Wer?\" (key \"Ben\"): not answered" in res,
+          f"…get_result reader: each question with the key and their answer ({res[:200]})")
+    de.post("time", {"kind": "input", "minutes": 20, "what": "Nicos Weg (DW)"})
+    sub = ag.handin("input")
+    check("Time logged on Listen & read (their word): Nicos Weg (DW), 20 min" in sub["text"], "…time logged there: their word, said so")
+
+    # Reminders: their next listening, a target on Sounds or Real German, noted with what they did there.
+    r = ag.apply_plan([{"op": "remind", "text": "Ask what they heard", "when": {"activity": "input"}},
+                       {"op": "remind", "text": "Sounds again", "in_days": 3, "target": {"unit": su, "section": "sounds"}},
+                       {"op": "remind", "text": "Real German", "in_days": 3, "target": {"unit": UID, "section": "real"}},
+                       {"op": "remind", "text": "No sounds", "in_days": 3, "target": {"unit": no_sounds, "section": "sounds"}}])
+    check(len(r["applied"]) == 3 and r["refused"] and r["refused"][0]["i"] == 3, f"a reminder on their next listening, on Sounds or Real German where the unit has it ({r['refused']})")
+    act = next(x for x in ag.data()["timeline"] if x["text"] == "Ask what they heard")
+    de.post(f"unit/{UID}/real", {"url": reals[2]["url"], "minutes": 5})
+    ag.sweep()
+    tl = {x["text"]: x for x in ag.data()["timeline"]}
+    check(tl["Ask what they heard"]["status"] == "due" and any("Real German" in n["text"] and reals[2]["title"] in n["text"] for n in tl["Real German"].get("notes") or []),
+          f"…it fires on a Real German item, and the item is noted on the reminder about it ({tl['Real German'].get('notes')})")
+    check("input" in A.ACTIVITIES and "input" in str(A._WHEN) and "sounds" in A._TARGET["properties"]["section"]["enum"], "…the tools' schemas say so")
+
+    # The planner sees the current unit's steps, Sounds and Real German included.
+    pp = ag._planner_prompt(day.d.isoformat(), ag.sweep())
+    check("THE CURRENT UNIT'S STEPS" in pp and f"- real: " in pp and "sounds where it has them" in A.PLAN_SYSTEM and "Sounds step" in A.PLAN_SYSTEM,
+          "the daily planner: the current unit's steps (get_unit's overview) and what Sounds and Real German are for")
+
+    # The prompt, corrected in place; the manual tutor's too.
+    import deutsch
+    prompt = A.AG_PROMPT.replace("{course_map}", A.course_map())
+    check("A1-A2)" not in deutsch.TUTOR_PROMPT.split("How the course measures")[0] and "sounds in some units" in deutsch.TUTOR_PROMPT
+          and "Sounds (some units; no section)" in A.COURSE_MAP["read-listen"] and "done is their word" in A.COURSE_MAP["read-listen"],
+          "Sounds is said to be in some units, not A1-A2; Real German is their own word")
+    check("text, Sounds, Speak drills or Real German" in prompt and "podcast.json, resources.json" in prompt and "readers/" in prompt
+          and "Real German items and podcast lessons or time logged" in next(t for t in A.TOOLS if t["name"] == "open_page")["description"]
+          and "sounds:<unit>" in next(t for t in A.TOOLS if t["name"] == "get_result")["description"],
+          "…what reaches the teacher with Submit names Sounds and Real German; the files it may read name the podcast and its texts")
+    dj = (HERE.parent / "static" / "js" / "dict.js").read_text(encoding="utf-8")
+    check("pageContext.set(" in dj and "the Dictionary" in dj, "the Dictionary tells the teacher the word on screen")
+
+
+def write_area(tmp, A, day):
+    old = day.d
+    day.d = dt.date.today()  # (texts are dated by the clock: the Write card's texts of the day are today's)
+    try:
+        _write_area(tmp, A, day)
+    finally:
+        day.d = old
+
+
+def _write_area(tmp, A, day):
+    """A unit's Write step, the Write page and Test out's text as the teacher knows them (R44, the write area's gaps
+    77-96): the exam's writing tasks as content the page and the lookups share; get_unit write and testout for every unit
+    against its content; the addresses (a unit's task as its Write step, free writing, an exam task, a Prüfung's or a
+    practice test's Schreiben, a past text to write again) and the page that reads them; what a text keeps and how it
+    reaches the teacher (what it was for, its length, criteria and corrections, a rewrite, Test out's score, what a Prüfung
+    or a practice test counted it as) in a short line with its id, and the detail to look up; the Write card's texts;
+    a reminder's note; the prompt corrected in place."""
+    import tandem_know as K
+    import deutsch
+    import subprocess
+    de = api(tmp / "wr1")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    call = lambda name, **i: ag.tool(name, i)
+    fake = __import__("claude_json").ask
+    units = {uid: de.unit(uid) for uid in de.order if de.unit(uid)}
+    lj = HERE.parent / "static" / "js"
+    wj, uj = (lj / "write.js").read_text(encoding="utf-8"), (lj / "unit.js").read_text(encoding="utf-8")
+    title = de.meta[UID]["title"]
+
+    # The exam's writing tasks (85): content, served to the page, the same list the lookups read.
+    ex = de.writing_tasks()
+    check(set(ex["tasks"]) == {"A1", "A2", "B1", "B2", "C1"} and set(ex["minutes"]) == set(ex["tasks"])
+          and all(t.get("label") and t.get("task_de") and t.get("task_en") and t.get("points") and isinstance(t.get("min_words"), int) for ts in ex["tasks"].values() for t in ts)
+          and de.get("writing/tasks", {}) == (200, ex) and "const FREE = {" not in wj and "de(\"writing/tasks\")" in wj,
+          "the exam's writing tasks are content (exams/schreiben.json), served to the Write page, which no longer holds its own copy")
+
+    # get_unit write and testout, every unit (91, 81): the task as the unit has it, the words it asks and counts from.
+    errs = []
+    for uid, u in units.items():
+        k = K.K(ag, uid)
+        w = u.get("write") or {}
+        if "write" not in K.steps_of(de, uid):
+            errs.append((uid, "no write step"))
+            continue
+        p0 = K.STEPS["write"](k)["parts"][0]
+        if p0["id"] != "task" or K._clean(w.get("task_de"), 200)[:40] not in p0["what"] or K._clean(w.get("task_en"), 160)[:40] not in p0["what"] \
+                or f"asks about {w['min_words']} words, counts from {de.write_min(w['min_words'])}" not in p0["what"] \
+                or any(K._clean(p, 60) not in p0["what"] for p in w.get("points") or []) or p0["href"] != f"#/de/unit/{uid}/write":
+            errs.append((uid, "write"))
+        t = K.STEPS["testout"](k)["parts"]
+        if [x["id"] for x in t] != ["check", "speak", "write"] or t[2]["href"] != f"#/de/unit/{uid}/testout?part=write" \
+                or f"at least {de.write_min(w.get('min_words'))} words" not in t[2]["what"]:
+            errs.append((uid, "testout"))
+    check(not errs and len(units) > 50, f"get_unit write and testout, for every unit: the task (German, English, points), the words it asks and "
+          f"counts from, its address; Test out's three parts, its text with its own address ({errs[:3]})")
+    gw = call("get_unit", unit=UID, step="write")["text"]
+    check(all(x in gw for x in ("no Submit", "model answer one level up", "review cards", "Check again", "half the task's", "Other mistakes don't lower it",
+                                "never free writing", "?rewrite=1")) and len(gw) <= K.CAP,
+          f"…get_unit write says what the feedback shows, what counts for the section and how, and that the step keeps the text ({gw[:120]!r})")
+
+    # What a text keeps and how it reaches the teacher (77, 80, 83, 92).
+    t0 = time.time() - 1
+    remind_id = ag.apply_plan([{"op": "remind", "text": "Their text again", "in_days": 3, "target": {"unit": UID, "section": "write"}}])["applied"][0]["id"]
+    w = units[UID]["write"]
+    g0 = units[UID]["grammar"][0]["id"]
+    fake.answer = {"corrected": "Ich komme aus Berlin.", "band": 1.5, "summary": "Gut.", "next_focus": "Verbendungen", "model_text": "Hallo! Ich heiße Tom.",
+                   "scores": {"task": 3, "coherence": 2, "vocabulary": 3, "structures": 2}, "upgrades": [{"de": "Ich freue mich", "en": "I'm glad"}],
+                   "errors": [{"wrong": "Ich bin aus", "right": "Ich komme aus", "why": "kommen aus", "topic": "Verben", "point": g0, "level": "A1"},
+                              {"wrong": "in Hamburg wohne", "right": "wohne in Hamburg", "why": "Verb zweite", "topic": "Wortstellung", "level": "A1"}]}
+    text = "Hallo! Ich bin aus Berlin. Ich in Hamburg wohne. Ich bin Student und ich lerne Deutsch. Tschüss!"
+    task = {"unit": UID, "level": "A1", "task": f"{w['task_de']} ({w['task_en']})", "points": w["points"], "task_de": w["task_de"], "task_en": w["task_en"],
+            "min_words": w["min_words"], "minutes": 4, "active": 200}
+    rec = de._do_write({**task, "text": text})
+    de.post(f"unit/{UID}/step", {"step": "write", "end": True})
+    kept = json.loads((de.prog / "writing" / f"{rec['id']}.json").read_text())
+    check(kept.get("kind") == "unit" and kept.get("task_de") == w["task_de"] and kept.get("min_words") == w["min_words"] and kept.get("points") == w["points"],
+          "a text keeps what it was written for: the kind of task and the task itself")
+    rep = ag.report(t0)
+    line = next((x for x in rep["text"].splitlines() if x.startswith("- Writing")), "")
+    check(line.startswith(f"- Writing, the writing task of {title} ({UID}): {rec['words']} words (the task asks {w['min_words']}), level shown A1+, "
+                          "criteria task 3/4, coherence 2/4, vocabulary 3/4, structures 2/4, 2 corrections (Verben, Wortstellung)")
+          and "the write step is done" in line and line.endswith(f"(details: get_result write:{rec['id']})") and len(line) < 400
+          and rep["receipts"][0]["what"] == "Writing task" and rep["receipts"][0]["title"] == title,
+          f"a text's report: what it was for, its length against the task's, the level and the criteria, its corrections by point, its id (77) ({line!r})")
+    fake.answer = {**fake.answer, "errors": fake.answer["errors"][1:], "scores": {"task": 4, "coherence": 3, "vocabulary": 3, "structures": 3}}
+    time.sleep(1.1)  # (a text's id is the second it was marked in)
+    t1 = time.time() - 0.5
+    rec2 = de._do_write({**task, "text": text.replace("Ich bin aus", "Ich komme aus"), "rewrite_of": rec["id"]})
+    rep = ag.report(t1)["text"]
+    check(json.loads((de.prog / "writing" / f"{rec2['id']}.json").read_text()).get("rewrite_of") == rec["id"] and f"a rewrite of write:{rec['id']} (2 corrections then, 1 now)" in rep,
+          f"…a rewrite says so, with its corrections before and after (92) ({rep[:200]!r})")
+    res = call("get_result", id=f"write:{rec2['id']}")["text"]
+    check(all(x in res for x in (f"A rewrite of write:{rec['id']}", "put right: \"Ich bin aus\" → \"Ich komme aus\"", "still there: \"in Hamburg wohne\"",
+                                 "For the unit's write section:", "The model answer they were shown", "Task: ", "?rewrite=1", ": Verb zweite")),
+          f"…get_result write: the task, the section's score, each correction with why, what a rewrite put right, the model answer ({res[:200]!r})")
+    time.sleep(1.1)
+    check(raises(lambda: de._do_write({**task, "text": "x", "rewrite_of": "../etc"})) is None and "rewrite_of" not in json.loads(sorted((de.prog / "writing").glob("*.json"))[-1].read_text()),
+          "…a rewrite_of that is no text of theirs isn't kept")
+    for f in sorted((de.prog / "writing").glob("*.json"))[2:]:  # (that last one, written for nothing, goes)
+        f.unlink()
+
+    # Free writing, an exam-style task, a Prüfung's Schreiben, a practice test's: each named for what it was (83).
+    time.sleep(1.1)
+    t2 = time.time() - 0.5
+    free = de._do_write({"kind": "free", "level": "A1", "task": "Freies Schreiben (Write about anything)", "task_de": "Freies Schreiben", "text": "Heute ist es kalt. Ich trinke Tee."})
+    rep = next((x for x in ag.report(t2)["text"].splitlines() if x.startswith("- Writing")), "")
+    check(rep.startswith("- Writing, free writing: 7 words") and "on this unit's grammar" not in rep and f"get_result write:{free['id']}" in rep, f"…free writing, said so ({rep[:160]!r})")
+    b1 = ex["tasks"]["B1"][1]
+    time.sleep(1.1)
+    t3 = time.time() - 0.5
+    pr = de._do_write({"kind": "pruefung", "level": "B1", "label": b1["label"], "task": b1["task_de"], "task_de": b1["task_de"], "task_en": b1["task_en"],
+                       "min_words": b1["min_words"], "text": "Ich finde, Kinder brauchen kein Smartphone."})
+    de.post("level/B1/part", {"part": "schreiben", "score": 0.69})
+    rep = ag.report(t3)
+    check(f"- Writing, the B1 Prüfung's Schreiben, \"{b1['label']}\" (it counts for the Prüfung): 6 words (the task asks 80)" in rep["text"]
+          and "it counted as the B1 Prüfung's Schreiben: 69% (the best is kept; 60% passes)" in rep["text"] and len(rep["receipts"]) == 1,
+          f"…a Prüfung's Schreiben, with what it counted as (83) ({rep['text'][:260]!r})")
+    old_tests = os.environ.get("ESZETT_TESTS")
+    os.environ["ESZETT_TESTS"] = str(tmp / "wr-tests")
+    try:
+        pack = {"format": "language-hub/test@1", "id": "write-b1", "title": "Schreiben B1", "exam": "telc Deutsch B1", "level": "B1",
+                "parts": [{"id": "schreiben", "part": "schreiben", "title": "Schriftlicher Ausdruck", "minutes": 60, "tasks": [
+                    {"title": "Brief", "instructions": "Antworten Sie.", "points": ["Dank", "Termin"], "task_en": "Reply."},
+                    {"title": "Forum", "instructions": "Schreiben Sie Ihre Meinung.", "points": ["Meinung", "Gründe"], "task_en": "Your opinion."}]}]}
+        check(de.post("tests/upload", {"name": "w.json", "text": json.dumps(pack)})[0] == 200, "(a practice test with a Schreiben of two tasks)")
+        time.sleep(1.1)
+        t4 = time.time() - 0.5
+        tx = de._do_write({"kind": "test", "level": "B1", "label": "Brief", "title": "Schreiben B1: Brief", "task": "Antworten Sie. (Reply.)", "text": "Danke für den Brief."})
+        de.post("tests/write-b1/schreiben/result", {"score": 0.5, "record": tx["id"], "task": 0})
+        rep = ag.report(t4)
+        check("- Writing, a practice test's Schreiben, B1 \"Brief\"" in rep["text"] and "practice test Schreiben B1, its part Schriftlicher Ausdruck: 25%" in rep["text"]
+              and "it counted as the B1 Prüfung's Schreiben: 25%" in rep["text"] and len(rep["receipts"]) == 1,
+              f"…a practice test's Schreiben, with the part's score and what it counts for (83) ({rep['text'][:300]!r})")
+        # (a practice test's task starts its clock as it opens: its address becomes the test at that part, Start ready, problem 17)
+        for h in ("#/de/write?test=write-b1&part=schreiben", "#/de/write?test=write-b1&part=schreiben&task=2"):
+            r = call("open_page", href=h)
+            href = next((p["href"] for p in ag.day_cards()["pages"] if p["scope"] == "tests:write-b1"), None)
+            check(not r["isError"] and "Practice test · Schreiben B1 · Schriftlicher Ausdruck" in r["text"] and href == "#/de/tests/write-b1?part=schreiben",
+                  f"open_page {h}: the test at its Schreiben, never the task with its clock running ({r['text'][:120]}, {href})")
+        for h in ("#/de/write?test=write-b1&part=lesen", "#/de/write?test=write-b1&part=schreiben&task=3", "#/de/write?test=nope&part=schreiben"):
+            check(call("open_page", href=h)["isError"], f"…{h} is refused")
+    finally:
+        if old_tests is None:
+            os.environ.pop("ESZETT_TESTS", None)
+        else:
+            os.environ["ESZETT_TESTS"] = old_tests
+
+    # Test out's text (80): its report says Test out, its score against its bar, passed or not, and why.
+    time.sleep(1.1)
+    t5 = time.time() - 0.5
+    to = de._do_write({**task, "testout": True, "min_words": de.write_min(w["min_words"]), "text": "Ich komme aus Berlin."})
+    log = json.loads((de.prog / "log.jsonl").read_text().splitlines()[-1])
+    rep = ag.report(t5)
+    check(log.get("testout") is True and log.get("ok") is False and isinstance(log.get("score"), (int, float)) and "clear" in json.loads((de.prog / "writing" / f"{to['id']}.json").read_text())
+          and f"- Writing, Test out's short text, {title} ({UID}): 4 words" in rep["text"] and f"Test out's text: 0% of 70%, too short (it needs {de.write_min(w['min_words'])} words)" in rep["text"]
+          and rep["receipts"][0]["what"] == "Test out" and rep["receipts"][0]["score"] == 0,
+          f"…Test out's text: the log line and the record keep its score; the report says Test out, its score against its bar and why ({rep['text'][:260]!r})")
+    gt = call("get_unit", unit=UID, step="testout")["text"]
+    check(f"A short text: the unit's writing task, at least {de.write_min(w['min_words'])} words" in gt and f"too short, 0% (get_result write:{to['id']})" in gt
+          and f"#/de/unit/{UID}/testout?part=write" in gt and "Review as known" in gt, f"…get_unit testout: each part, how it went, the text's own address ({gt[:200]!r})")
+    check("step === \"write\" || step === \"testout\" ? writingContext()" in uj and "The learner finished Test out's short text" in uj
+          and "ctx.part === \"write\") $(\"#to-write\", body)?.click()" in uj,
+          "…the Test out page sends the text and its feedback, then how that part went; ?part=write opens the text")
+
+    # The addresses (78, 84, 79): each checked, each still the Write page's one card (or the unit's Write step's).
+    last = de.order[-1]
+    r = call("open_page", href=f"#/de/write?unit={last}")
+    sid = ag.container()
+    pages = de.playground.session(sid).get("pages") or []
+    check(not r["isError"] and r["text"].split(". They haven't")[0].endswith(f"{de.meta[last]['title']} · Write")
+          and any(p["href"] == f"#/de/unit/{last}/write" for p in pages) and not any(p["href"].startswith("#/de/write?unit") for p in pages),
+          f"?unit= opens the unit's Write step, its card (which keeps the text), for a unit not started too (78) ({r['text'][:100]})")
+    mine = ex["tasks"].get(de.learner_level(de.state(), de.current_unit(de.state()))[0]) or ex["tasks"]["A1"]
+    for h, want in (("#/de/write?free=1", "Write · Free writing"), ("#/de/write?exam=1", f"Write · {mine[0]['label']} (practice)"),
+                    ("#/de/write?level=B1", "Prüfung B1: Schreiben"), ("#/de/write?level=B1&task=2", f"Prüfung B1: Schreiben · {b1['label']}"),
+                    (f"#/de/write/{rec['id']}?rewrite=1", " · rewrite"), (f"#/de/write/{rec['id']}", "Write · ")):
+        r = call("open_page", href=h)
+        check(not r["isError"] and want in r["text"], f"open_page {h}: {want} ({r['text'][:110]})")
+    for h in ("#/de/write?exam=9", "#/de/write?level=B1&task=0", "#/de/write?free=2", "#/de/write?unit=nope", "#/de/write?go=1", "#/de/write?level=B1&exam=1"):
+        check(call("open_page", href=h)["isError"], f"…{h} is refused")
+    r = call("open_page", href="#/de/write/nope")
+    check(r["isError"] and to["id"] in r["text"] and "look_up texts" in r["text"], f"…a text that isn't theirs: refused, naming the newest (89) ({r['text'][:120]})")
+    hrefs = ["#/de/write?free=1", "#/de/write?exam=2", "#/de/write?level=B1&task=1", "#/de/write?test=t&part=p&task=1", f"#/de/write/{rec['id']}?rewrite=1"]
+    tm = (HERE.parent.parent / "static" / "js" / "teacher-mode.js").read_text(encoding="utf-8")
+    fn = tm[tm.find("export function pageKey(hash)"):]
+    fn = fn[:fn.find("\n}\n") + 2].replace("export function", "function")
+    pre = "\n".join(m.group(0) for m in (re.search(r"const CARD_TALK = .*;", tm), re.search(r"const START_TALK = .*;", tm)) if m)
+    try:
+        keys = json.loads(subprocess.run(["node", "-e", f"{pre}\n{fn}\nconsole.log(JSON.stringify({json.dumps(hrefs)}.map(pageKey)))"],
+                                         capture_output=True, text=True, timeout=30).stdout)
+    except Exception as e:
+        keys = repr(e)
+    check(keys == [A.page_key(h) for h in hrefs] == ["write"] * 4 + [f"write:{rec['id']}"],
+          f"…the Write page is one card across its tasks, a past text its own, in the page and on the server alike (95) ({keys})")
+    check(all(x in wj for x in ("params.get(\"free\") === \"1\"", "params.get(\"exam\")", "params.get(\"task\")", "openUnit(params.get(\"unit\"))",
+                                "renderOne(view, id, params.get(\"rewrite\") === \"1\")", "else if (nth >= 1 && nth <= p.tasks.length) writeTask(host, task(nth - 1))"))
+          and ".task-row[data-unit=" not in wj, "…the Write page opens each: a unit's task without its row, free writing, the n-th task, a past text to write again")
+    check(all(x in wj for x in ("store.set(keptKey, { id: rec.id", "inTandem() && Date.now() - (kept.at || 0) < KEEP_MS", "else store.set(draftKey, \"\")",
+                                "rewrite_of: before", "if (box.value === kept.text) box.value = \"\"")),
+          "…in Tandem the Write page draws its last text with its feedback again when it comes back on stage; the manual course starts afresh (79)")
+    check(wj.count("examMode: !!$(\".write-box\") && !writing?.rec") == 2 and "the Schreiben of the ${exam} Prüfung" in wj,
+          "…a Prüfung's Schreiben says so in its page context, and is the exam until marked (82)")
+    check("marked: markedLine(rec)" in wj and wj.count("${e.topic ? ` (${e.topic})` : \"\"}") == 2 and "summary: f.summary" in wj,
+          "…the page's context: the marked text's id, criteria and next focus, each correction with its point; a past text with its summary (88)")
+
+    # The lookups: the Write page with every address and the exam tasks; the Write card's texts (89, 95).
+    lu = call("look_up", what="texts", level="B1")["text"]
+    check(all(x in lu for x in ("#/de/write?free=1", "?exam=<n>", "?level=<A1…C1>[&task=<n>]", "#/de/tests/<id>?part=<part id>", "?rewrite=1", "only a unit's own task counts",
+                                f"1. {ex['tasks']['B1'][0]['label']}, about {ex['tasks']['B1'][0]['min_words']} words", f"write:{free['id']}", "free writing",
+                                "Test out's short text", f"a rewrite of write:{rec['id']}")) and len(lu) <= K.CAP,
+          f"look_up texts: the Write page's tasks and addresses, the exam's at a level, their texts with what each was for ({lu[:200]!r})")
+    r = call("open_page", href="#/de/write?free=1")
+    ref = re.search(r"\((ag-\d{8}#\d+)\)", r["text"]).group(1)
+    gc = call("get_card", ref=ref)["text"]
+    check(f"write:{free['id']}" in gc and "Texts written on it that day" in gc and f"write:{rec['id']}" not in gc, f"get_card on the Write card: the texts written on it that day ({gc[-200:]!r})")
+    gu = call("get_unit", unit=UID, step="write")["text"]
+    check(f"(get_result write:{rec2['id']})" in gu and f"#/de/write/{rec2['id']}?rewrite=1" in gu and f"a rewrite of write:{rec['id']}" in gu and "for the section" in gu,
+          f"…get_unit write lists their texts on it, each with its score for the section and the address that writes it again ({gu[-300:]!r})")
+
+    # A reminder's note on a text (96), the Submit note and panel line on the step (93).
+    ag.sweep()
+    notes = " ".join(n["text"] for n in item(de, remind_id)["notes"] or [])
+    check(re.search(rf"wrote a text on the unit \({rec['words']} words, \d+% of 70%, \d mistakes? on its grammar; write:{rec['id']}\)", notes) is not None,
+          f"a reminder on the write section: each text with its score against the bar and its id ({notes[:200]!r})")
+    r = call("open_page", href=f"#/de/unit/{UID}/write")
+    check("Submit" not in r["text"] and ag.stage_work(f"unit:{UID}/write") == "", "the Write step: no Submit note when it opens, no \"Nothing done on it yet\" (93)")
+
+    # The prompt and the measures, corrected in place (86, 87, 90, 94).
+    prompt = A.AG_PROMPT.replace("{course_map}", A.course_map())
+    m = A.COURSE_MAP["write"]
+    check(all(x in m for x in ("free writing", "exam tasks", "the app's feedback", "don't repeat it", "rewrite", "look_up texts"))
+          and len(m) <= 180 and "free production is the Write page's free writing" in prompt and "free writing is a card too" not in A.PLAN_SYSTEM
+          and "#/de/write?free=1" in A.PLAN_SYSTEM and "Review, the Write page)" in A.PLAN_SYSTEM,
+          "the map's Write line names the feedback and the Write page's parts (the rest is get_unit's and look_up's); free production and "
+          "the planner's reuse go to the Write page")
+    check("their best text on the unit's own task (half its words at least)" in prompt and "(other mistakes don't count)" in prompt and "long enough" not in prompt,
+          "…what counts for the write section is said as the code counts it (90)")
+    check("writing \"score\"" not in deutsch.TUTOR_PROMPT and "a Test out text's clear.score" in deutsch.TUTOR_PROMPT and "are 0-4 each" in deutsch.TUTOR_PROMPT,
+          "the measures: a text's criteria are 0-4, a Test out text's score 0-1 (94)")
+    od = next(t for t in A.TOOLS if t["name"] == "open_page")["description"] + json.dumps(next(t for t in A.TOOLS if t["name"] == "open_page")["inputSchema"])
+    check("one card across its tasks" in od and "?rewrite=1" in od and "#/de/write?unit" not in od and "a level's exam tasks" not in od,
+          "open_page: the Write page's addresses, the Prüfung's said to count, a unit's task is its Write step")
+
+
+def _day_of(ts):
+    d = dt.datetime.fromtimestamp(ts)
+    return f"{d.day} {d:%b}"
+
+
+def speak_js_lists():
+    """speak.js's own role-plays (titles) and topic chips by level, evaluated in node."""
+    import subprocess
+    js = (HERE.parent / "static" / "js" / "speak.js").read_text(encoding="utf-8")
+    block = lambda name: js[js.index(f"const {name} = {{"):js.index("\n};", js.index(f"const {name} = {{")) + 3]
+    code = block("TOPICS") + "\n" + block("ROLEPLAYS") + "\nconsole.log(JSON.stringify([Object.fromEntries(Object.entries(ROLEPLAYS).map(([L, xs]) => [L, xs.map((x) => x.title)])), TOPICS]));"
+    out = subprocess.run(["node", "-e", code], capture_output=True, text=True, timeout=30)
+    return json.loads(out.stdout) if out.returncode == 0 else ({}, {})
+
+
+def speak_area(tmp, A, day):
+    """The Speak step and the Speak page as the teacher knows them (R44, the speak area's gaps): get_unit's parts for every
+    unit against the page's own rules; the guided dialogue and the mission pointed at by address, a conversation never
+    started by one; the Speak page set to a kind of conversation; a drill's run and Say it again recorded, submitted
+    with the Speak step's card and seen in passing, with what was missed to look up; a conversation's report naming what
+    it was and how it went (turns right, goals, level, mistakes, no feedback, a Test out's part), with its id; the lobby's
+    lists from speak.js itself; the page contexts; the prompt's lines corrected in place."""
+    import tandem_know as K
+    from deutsch import goals_needed
+    de = api(tmp / "sp1")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    call = lambda name, **i: ag.tool(name, i)
+    units = {uid: de.unit(uid) for uid in de.order if de.unit(uid)}
+
+    # get_unit speak, every unit: the page's parts in the page's order, each with its address.
+    errs = []
+    for uid, u in units.items():
+        if "speak" not in K.steps_of(de, uid):
+            continue
+        st = K.STEPS["speak"](K.K(ag, uid))
+        drills = [d[0] for d in K.speak_drills(u)]
+        dl = de.dialogue_summary(uid)
+        want = [d for d in drills if d != "talk"] + (["guided"] if dl else []) + ["mission", "resay"] + (["talk"] if "talk" in drills else [])
+        ids = [p["id"] for p in st["parts"]]
+        hrefs_ok = all(p["href"] == f"#/de/unit/{uid}/speak?part={p['id']}" for p in st["parts"] if p["id"] in K.POINTABLE["speak"])
+        goals = (u.get("speak") or {}).get("goals") or []
+        mission = next(p for p in st["parts"] if p["id"] == "mission")
+        guided = next((p for p in st["parts"] if p["id"] == "guided"), None)
+        if ids != want or not hrefs_ok or f"{len(goals)} goals, {goals_needed(len(goals))} needed" not in mission["what"] \
+                or (dl and f"{dl['beats']} turns" not in guided["what"]):
+            errs.append((uid, ids, want))
+    check(not errs and len(units) > 50, f"get_unit speak, for every unit: the page's parts in its order (its drills by speak-drills.js's rules, "
+          f"the guided dialogue where the unit has one with its turns, the mission with its goals and how many it needs, Say it again, the short "
+          f"talk), each pointable part with its address ({errs[:2]})")
+    sp = call("get_unit", unit=UID, step="speak")["text"]
+    check(all(x in sp for x in ("Only the mission moves the section", "Hint", "Show it in English", "back arrow isn't kept", "Submit", "&help=task|guide|model"))
+          and len(sp) <= K.CAP, f"…its head says what moves the section, the help inside a conversation, that one left by the back arrow isn't kept, "
+          f"how a drill run reaches the teacher, how the guided dialogue's help is picked ({len(sp)} characters)")
+
+    # Pointed at by address: the guided dialogue (with its help) and the mission; a conversation is never started by one.
+    title = de.meta[UID]["title"]
+    r = call("open_page", href=f"#/de/unit/{UID}/speak?part=guided&help=model")
+    check(not r["isError"] and f"{title} · Speak · Guided dialogue (the German shown)" in r["text"], f"open_page at the guided dialogue, its help picked ({r['text'][:120]})")
+    r = call("open_page", href=f"#/de/unit/{UID}/speak?part=mission")
+    check(not r["isError"] and f"{title} · Speak · Mission" in r["text"] and len(de.playground.session(ag.container())["pages"]) == 1,
+          "…at the mission: the same card, the Speak step's")
+    check(call("open_page", href=f"#/de/unit/{UID}/speak?part=lines&help=model")["isError"], "…&help= only with the guided dialogue")
+    for h in (f"#/de/speak?mode=guided&unit={UID}&help=guide", f"#/de/speak?mode=mission&unit={UID}", "#/de/speak?mode=free&level=A1",
+              "#/de/speak?show=nope", "#/de/speak?show=free&mode=free", "#/de/speak?show=free&rp=1", "#/de/speak?show=roleplay&rp=7",
+              "#/de/speak?show=free&level=Z9"):
+        r = call("open_page", href=h)
+        check(r["isError"] and ("?part=guided" in r["text"] or "show=" in r["text"]), f"open_page refuses {h}: a conversation starts only by the learner's press ({r['text'][:90]})")
+    r = call("open_page", href="#/de/speak?show=roleplay&level=A2&rp=1")
+    pages = de.playground.session(ag.container())["pages"]
+    check(not r["isError"] and "Speak · Role-plays · A2" in r["text"] and pages[-1]["scope"] == "speak" and not A.starts_session("#/de/speak?show=roleplay&level=A2&rp=1"),
+          f"…the Speak page set to a kind of conversation is the Speak page's card ({r['text'][:100]})")
+    unit_js = (HERE.parent / "static" / "js" / "unit.js").read_text(encoding="utf-8")
+    speak_js = (HERE.parent / "static" / "js" / "speak.js").read_text(encoding="utf-8")
+    sd_js = (HERE.parent / "static" / "js" / "speak-drills.js").read_text(encoding="utf-8")
+    check('{ guided: ".guided-card", mission: ".mission" }[ctx.part]' in unit_js and "k === ctx.help) ? ctx.help" in unit_js
+          and "mayFocus()" in unit_js.split("async function speakStep")[1].split("/* ===")[0] and ".click()" not in unit_js.split("async function speakStep")[1].split("/* ===")[0],
+          "…the Speak step brings that part's card into view with its Start ready, never pressed; the help the address picks shows on it")
+    check('if (params.get("mode")) return start(' in speak_js and "if (MODES[p.show]) mode = p.show;" in speak_js and 'p.show === "roleplay"' in speak_js
+          and ".click()" not in speak_js.split("function lobby(")[1].split("function paintStt")[0],
+          "…the Speak page set to a kind: its composer, list or button ready; only ?mode= starts a conversation")
+
+    # look_up speak_page: the kinds, and the role-plays and topics as speak.js has them.
+    roles, topics = speak_js_lists()
+    got_roles, got_topics = K.speak_page_lists()
+    check(roles and roles == got_roles and topics == got_topics and len(roles) == 5, "look_up speak_page reads the role-plays and topic chips from speak.js itself (node agrees)")
+    lp = call("look_up", what="speak_page", level="B1")["text"]
+    check(all(f"- {k}:" in lp for k, _, _ in K.SPEAK_KINDS) and all(t in lp for t in roles["B1"]) and all(t in lp for t in topics["B1"]) and len(lp) <= K.CAP
+          and "isn't kept" in lp, f"…each kind with its address, that level's role-plays and topics ({len(lp)} characters)")
+    check(set(re.findall(r"^\s*(\w+): \{ label:", speak_js.split("const MODES = {")[1].split("};")[0], re.M)) <= {k for k, _, _ in K.SPEAK_KINDS}
+          and 'data-start="shadow"' in speak_js and 'data-start="exam"' in speak_js, "…the kinds are the page's own (its MODES and its buttons)")
+
+    # A drill run: recorded with what was missed, submitted with the Speak step's card, seen in passing, looked up.
+    coach = ag.coach()
+    coach.on_turn("ag:t", "user", "Hallo!", None)
+    t0 = time.time() - 1
+    st, _ = de.post(f"unit/{UID}/speak-drill", {"kind": "lines", "result": {"n": 7, "ok": 5, "misheard": 1, "missed": ["Ich heiße Anna.", "Das schreibt man: A – N – N – A."]}})
+    row = [json.loads(x) for x in (de.prog / "log.jsonl").read_text(encoding="utf-8").splitlines()][-1]
+    check(st == 200 and row["type"] == "speak-drill" and row["drill"] == "lines" and row["unit"] == UID and A.Agentic.activity_class(row) == "handin",
+          "a drill run writes a line of its own: practice, submitted with its page (ACTIVITY handin)")
+    peek = ag.handin(f"unit:{UID}/speak", peek=True)
+    check(peek["n"] == 1 and peek["label"] == "1 drill", f"…the Speak step's card offers it to Submit ({peek})")
+    sw = ag.stage_work(f"unit:{UID}/speak")
+    check("Not submitted yet" in sw and "the drill Your lines, 5 of 7 said (1 counted as misheard)" in sw and f"get_result drill:{UID}/lines" in sw,
+          f"…the panel line says what was done on it, never \"Nothing done\" ({sw[:160]})")
+    passing = ag._since(de.state(), ag.data()).get("seen_in_passing") or ""
+    check("the drill Your lines, 5 of 7 said" in passing, f"…seen in passing with the next message when not submitted ({passing[:120]})")
+    r = call("get_result", id=f"drill:{UID}/lines")["text"]
+    check("Not said right" in r and "\"Ich heiße Anna.\"" in r and "Your lines" in r and f"?part=lines" in r, f"get_result drill: which sentences weren't said right ({r[:200]})")
+    de.post(f"unit/{UID}/speak-drill", {"kind": "talk", "result": {"prompt": "Introduce yourself", "takes": [
+        {"limit": 45, "secs": 40, "words": 30, "wpm": 45, "pauses": 3, "longest": 2, "text": "Ich heiße Tom und ich komme aus England."},
+        {"limit": 35, "secs": 33, "words": 30, "wpm": 55, "pauses": 1, "longest": 1, "text": "Ich heiße Tom."}]}})
+    sub = ag.handin(f"unit:{UID}/speak")
+    check(sub["text"] and "The drill Your lines, 5 of 7 said" in sub["text"] and "the drill Short talk, 2 takes, 45, 55 words a minute" in sub["text"].replace("The drill Short", "the drill Short")
+          and re.search(r"Section: speak \d+% of 70%", sub["text"]) and sub["receipts"][0]["what"] == "Speaking drills",
+          f"…Submit on the Speak step sends its drill runs, each with its result's id, and where the section stands ({sub['text'][:300]!r})")
+    r = call("get_result", id=f"drill:{UID}/talk")["text"]
+    check("take 1: 30 words" in r and "\"Ich heiße Tom und ich komme aus England.\"" in r, f"get_result drill: the short talk's takes, with what was said ({r[:200]})")
+    check(ag.handin(f"unit:{UID}/speak", peek=True)["n"] == 0, "…and once submitted, it isn't offered again")
+
+    # A conversation's report: what it was and how it went, in a line, with its id.
+    (de.prog / "sessions").mkdir(parents=True, exist_ok=True)
+    you = lambda text, **aid: {"who": "you", "text": text, **({"aid": aid} if aid else {})}
+    def kept(sid, **rec):
+        base = {"id": sid, "ts": time.time(), "title": de.meta[UID]["title"], "unit": UID, "level": "A1", "minutes": 6, "goals": [],
+                "turns": [{"who": "partner", "text": "Hallo!"}, you("Hallo, ich heiße Tom."), you("Ich bin aus England.")]}
+        (de.prog / "sessions" / f"{sid}.json").write_text(json.dumps({**base, **rec}), encoding="utf-8")
+        t = time.time() - 0.5
+        logline(de, "speak", f"{base['title']} · 6 min", id=sid, turns=2, mins=6, mode=rec.get("mode", "mission"), unit=UID)
+        return ag.report(t)["text"]
+    rep = kept("20261206-090000", mode="guided", help="guide", beats=[{}, {}],
+               turns=[{"who": "partner", "text": "Hallo!"}, you("Hallo, ich heiße Tom.", help="guide", task="Greet"), you("Ich bin aus England.", help="model", task="Say where from")],
+               debrief={"errors": [], "band": 1.5, "goals_met": [], "turns": [{"n": 1, "ok": True, "said": "Hallo"}, {"n": 2, "ok": False, "said": "Ich bin aus", "better": "Ich komme aus"}]})
+    check("the guided dialogue (rehearsal" in rep and "with the English guide, 1 of 2 turns right, 1 with more help shown" in rep and "get_result speak:20261206-090000" in rep
+          and len(rep.split("\n")[0]) < 400, f"a guided dialogue's report: its help, the turns right, how many needed more help, its id ({rep[:240]!r})")
+    goals = [{"n": 1, "text": "Greet"}, {"n": 2, "text": "Name"}, {"n": 3, "text": "Origin"}, {"n": 4, "text": "Bye", "optional": True}]
+    rep = kept("20261206-091000", mode="mission", goals=goals, debrief={"band": 1.5, "goals_met": [1, 2, 4], "errors": [{"you_said": "a", "better": "b"}, {"you_said": "c", "better": "d", "dropped": True}]})
+    check("the mission" in rep and "2 of 3 goals met (2 needed), level A1+, 1 mistake" in rep, f"a mission's report: goals met of those that count, against those it needs, the level, the mistakes kept ({rep[:240]!r})")
+    rep = kept("20261206-092000", mode="mission", debrief=None)
+    check("too short for feedback (2 turns of theirs): nothing was judged" in rep and "review" not in rep.split("\n")[0].lower(), f"…one too short for feedback says so, never a review ({rep[:200]!r})")
+    rep = kept("20261206-093000", mode="mission", debrief=None, debrief_error="Claude didn't answer")
+    check("its feedback couldn't be written" in rep, "…one whose feedback failed says so")
+    rep = kept("20261206-094000", mode="mission", testout=True, goals=goals, debrief={"band": 1, "goals_met": [1, 2, 3], "errors": []},
+               clear={"ok": True, "score": 0.82, "mistakes": 0})
+    check(rep.startswith("[App]") and f"Test out of {de.meta[UID]['title']}" in rep and "Test out's speaking part: passed (82%)" in rep, f"…a Test out's conversation says whether its part passed ({rep[:240]!r})")
+    rep = kept("20261206-095000", mode="mission", testout=True, debrief=None, clear={"ok": False, "short": True, "turns": 2, "min_turns": 5})
+    check("too short to count (2 turns of theirs, it needs 5)" in rep, "…or that it was too short to count")
+    r = call("get_result", id="speak:20261206-090000")["text"]
+    check("[Say where from, the German shown]" in r and "\"Ich bin aus\" → \"Ich komme aus\"" in r, f"get_result speak: each turn with its task and the help on screen ({r[:300]})")
+    sp = call("get_unit", unit=UID, step="speak")["text"]
+    check("1 try; the last 6 Dec: with the English guide, 1 of 2 turns right" in sp.replace(_day_of(time.time()), "6 Dec") and "(get_result speak:20261206-090000)" in sp
+          and "5 conversations; the best" in sp and "3 of 3 goals met (2 needed)" in sp and "(get_result speak:20261206-094000)" in sp,
+          f"get_unit speak: how the guided dialogue went and the best conversation that counts, each with its id ({sp[-700:]})")
+    check("- Short talk" in sp and "more than fits" not in sp, f"…every part still fits under the cap with every part's state filled in ({len(sp)} of {K.CAP})")
+
+    # Say it again and an error taken off as misheard: lines of their own, progress, on the Speak step's page.
+    rec = {"id": "20261206-096000", "ts": time.time(), "title": "Hallo!", "mode": "mission", "unit": UID, "level": "A1", "goals": [], "turns": [],
+           "debrief": {"errors": [{"you_said": "a", "better": "b"}, {"you_said": "c", "better": "d"}], "band": 1}}
+    (de.prog / "sessions" / f"{rec['id']}.json").write_text(json.dumps(rec), encoding="utf-8")
+    de.post(f"session/{rec['id']}/resaid", {"i": 0, "stage": 1})
+    de.post(f"session/{rec['id']}/resaid", {"i": 0, "stage": 2})
+    de.post(f"session/{rec['id']}/resaid", {"i": 0, "stage": 2})  # (no further: no line)
+    de.post(f"session/{rec['id']}/error-drop", {"i": 1})
+    rows = [json.loads(x) for x in (de.prog / "log.jsonl").read_text(encoding="utf-8").splitlines()]
+    said = [x for x in rows if x["type"] == "resaid"]
+    check(len(said) == 3 and said[1]["said"] == 1 and said[-1]["dropped"] is True and all(A.Agentic.activity_class(x) == "progress" for x in said),
+          f"Say it again: a line when a sentence gets further, and one for an error taken off as misheard (progress) ({said[-1] if said else None})")
+    sw = ag.stage_work(f"unit:{UID}/speak")
+    check("Say it again on \"Hallo!\"" in sw and "1 of 1 corrected sentences said from memory, 1 taken off as misheard" in sw,
+          f"…the Speak step's panel line and its Submit carry it ({sw[-200:]})")
+    check("Its conversations since then (each reported itself)" in sw and "the mission" in sw and "Test out's conversation" in sw,
+          "…and the conversations since its last submission, which reported themselves")
+
+    # The page contexts: the Speak step's parts, a live conversation's kind, goals and guided turn, the debrief's result.
+    check("step_parts:" in unit_js and "drillsLine(ctx, past)" in unit_js and "export function drillsLine" in sd_js and "help chosen:" in unit_js,
+          "the Speak step's page context: its parts as they stand, the guided dialogue's help chosen")
+    check("your_turn:" in speak_js and "Show it in ${" in speak_js and "kind: `${KIND_NAME[meta.mode]" in speak_js and "goals: goalsNow.map" in speak_js
+          and "said_again:" in speak_js and "(get_result speak:${sid})" in speak_js and "set_to:" in speak_js and "role_plays:" in speak_js,
+          "…a live conversation's: its kind, goals and (guided) the turn's task with the help on screen; the debrief's: what it was, its result, "
+          "Say it again, its id; the lobby's: what it is set to, the role-plays")
+    check("missed" in sd_js.split("const next = () =>")[1].split("};")[0] and "text: got.text.trim().slice(0, 300)" in sd_js,
+          "speak-drills.js sends which sentences weren't said, and each take's words")
+
+    # The prompt, corrected in place; the guided dialogues readable.
+    p = A.AG_PROMPT
+    check("only keep their runs" not in p and "one left without it isn't kept" in p and "dialogues/<id>.json" in p and "speak-drills.json" in p
+          and "no `dialogue` card" in A.COURSE_MAP["speak"] and "look_up speak_page" in A.COURSE_MAP["speak"],
+          "AG_PROMPT: drills are practice like any other, a conversation not ended with End & feedback isn't kept, where the dialogues and drill "
+          "runs are, every unit's guided dialogue before a `dialogue` card of the teacher's own, the Speak page's lookup")
+    od = next(t for t in A.TOOLS if t["name"] == "open_page")
+    check("conversation ended with End & feedback report themselves" in od["description"] and "?show=<kind>" in json.dumps(od), "open_page's description: conversations report themselves; the Speak page set to a kind")
+    check(any(r.endswith("/dialogues/**)") for r in ag.coach().tutor.read_rules()), "the teacher may Read the units' guided dialogues")
+
+
+def new_batch_js(cases):
+    """unit.js newBatch, run in node: [(unseen count, nw or None)] -> the batch's size for each (what the Learn button offers)."""
+    import subprocess
+    js = (HERE.parent / "static" / "js" / "unit.js").read_text(encoding="utf-8")
+    fn = js[js.index("export function newBatch("):js.index("/** The Learn button")].replace("export ", "")
+    code = fn + "\nconst C = JSON.parse(require('fs').readFileSync(0, 'utf8'));\nconsole.log(JSON.stringify(C.map(([n, nw]) => newBatch([...Array(n).keys()], nw).batch.length)));"
+    out = subprocess.run(["node", "-e", code], input=json.dumps(cases), capture_output=True, text=True, timeout=60)
+    return json.loads(out.stdout) if out.returncode == 0 else {"error": out.stderr[:300]}
+
+
+def words_review(tmp, A, day):
+    """A unit's Words step, the word bank, Review and Vocabulary as the teacher knows them (R44, the words-review area's
+    gaps): get_unit words for every unit against the content, the measure and unit.js's own daily batch; the course's
+    words line (what waits for the next days, what Review set aside); the reviews section with what today's limit holds
+    back; look_up review, vocabulary and a word bank pack; Review's and Vocabulary's addresses; what a submission says of
+    Review (answers on cards, a mistake by what's right, ahead), Vocabulary (the exercise, the part wrong) and words (the
+    section, today's new words, a pack's standing), with the detail to look up (what they gave, the words learnt); a card
+    set aside and the learner's card actions told; the pages' contexts; the prompt's lines."""
+    import tandem_know as K
+    from deutsch import norm_key, _known
+    de = api(tmp / "wr1")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    call = lambda name, **i: ag.tool(name, i)
+    units = {uid: de.unit(uid) for uid in de.order if de.unit(uid)}
+
+    # The prompt's map and the statements corrected in place.
+    m = A.COURSE_MAP["words-review"]
+    check(all(x in m for x in ("new-words limit a day", "their own mistakes, phrases", "daily limit", "article and plural", "never a review card or a section",
+                               "look_up review", "look_up vocabulary", "look_up word_bank")) and not re.search(r"[abc][12]-\d\d", m) and m.count("\n") == 0,
+          "the map's words line: Words in daily batches, Review's kinds of card and limit, Vocabulary apart (articles, plurals, no section), the word bank, their lookups")
+    check("no Again in its last 3 answers and not set aside" in A.AG_PROMPT and "a word bank pack" in A.AG_PROMPT
+          and "waiting for the next days' new words" in A.AG_PROMPT and all(f in A.AG_PROMPT for f in ("reviews.jsonl", "vocab.json", "answers.jsonl", "log.jsonl")),
+          "the prompt: a set-aside word isn't held, a word bank pack is submitted, words waiting for the next days don't send them back, the progress files named")
+    od = json.dumps(next(t for t in A.TOOLS if t["name"] == "open_page"))
+    lu = next(t for t in A.TOOLS if t["name"] == "look_up")
+    check(all(x in od for x in ("?more", "?ahead", "/cards", "?weak", "?units=")) and {"review", "vocabulary"} <= set(lu["inputSchema"]["properties"]["what"]["enum"])
+          and set(lu["inputSchema"]["properties"]["what"]["enum"]) == set(K.CATALOGS), "open_page names Review's and Vocabulary's addresses; look_up has review and vocabulary")
+
+    # get_unit words, every unit: its words by their state, as many as the unit has; today's batch as unit.js gives it.
+    errs = []
+    for uid, u in units.items():
+        t = call("get_unit", unit=uid, step="words")["text"]
+        n = len(u.get("words") or [])
+        listed = re.search(r"not met yet \((\d+)\)", t)
+        if f"All {n} words" not in t or not listed or int(listed.group(1)) != n or f"#/de/vocab?units={uid}" not in t or len(t) > K.CAP:
+            errs.append((uid, t[:120]))
+    check(not errs and len(units) > 50, f"get_unit words for every unit: all its words, none met yet, today's batch, Vocabulary on them ({errs[:2]})")
+    cases = [(60, None), (60, {"left": 15, "budget": 15, "want": 15, "words": 0}), (3, {"left": 15, "budget": 15, "want": 15, "words": 0}),
+             (60, {"left": 0, "budget": 15, "want": 15, "words": 15}), (60, {"left": 0, "budget": 0, "want": 0, "words": 0})]
+    want = new_batch_js(cases)
+    got = [len(K.words_today([{"de": f"w{i}"} for i in range(n)], {}, nw)[0]) for n, nw in cases]
+    check(got == want, f"…today's batch is unit.js newBatch's: what's left of today's new words, all of them without a limit ({got} vs {want})")
+
+    u = units[UID]
+    words = u["words"]
+    de.post(f"unit/{UID}/words", {"results": [{"de": w["de"], "grade": 3} for w in words[:4]] + [{"de": words[4]["de"], "grade": 1}], "end": True, "batch": 5})
+    line = [json.loads(x) for x in (de.prog / "log.jsonl").read_text().splitlines() if '"words"' in x][-1]
+    check(line.get("learnt") == [w["de"] for w in words[:5]] and line.get("missed") == [words[4]["de"]], "the batch's line keeps which words it took (learnt) and missed")
+    held = de.unit_skills(de.state(), UID)["words"]["held"]
+    t = call("get_unit", unit=UID, step="words")["text"]
+    check(f"held ({held})" in t and "met, not held yet (1)" in t and f"not met yet ({len(words) - 5})" in t
+          and f"- words: {len(words)} words: 5 met, {held} held" in call("get_unit", unit=UID)["text"],
+          f"…and after a batch: the words held as the unit's measure counts them ({held}), the one missed met but not held, the rest not met ({t[:300]!r})")
+    nb = de.new_budget(de.cards(), de.state())
+    sec = ag._course(de.state(), ag.data())["sections"]["words"]
+    check(f"{len(words) - 5} of {len(words)} not met yet, new words today: {nb['left']} more" in sec, f"the course's words line: what isn't met yet and today's new words left ({sec!r})")
+    de.post("settings", {"daily_new": 0})
+    sec = ag._course(de.state(), ag.data())["sections"]["words"]
+    t = call("get_unit", unit=UID, step="words")["text"]
+    check("new words today: 0 more (they set 0 a day)" in sec and "none today (they set 0 new words a day): only Learn 5 anyway" in t,
+          "…with no new words today, both say so and why, and that Learn 5 anyway is the learner's own choice")
+    de.post("settings", {"daily_new": 15})
+
+    # Set aside by Review: told in course, get_unit, look_up review; not held.
+    cards = de.cards()
+    cid = "w:" + norm_key(words[0]["de"])
+    cards[cid].update(state="review", lapses=3, s=5.0, due=time.time() - 60)
+    de.save_cards(cards)
+    s, r = de.post("review", {"id": cid, "grade": 1, "ms": 4000, "mode": "type", "given": "der Falsch"})
+    leech = [json.loads(x) for x in (de.prog / "log.jsonl").read_text().splitlines() if '"leech"' in x]
+    check(r.get("set_aside") is not None and leech and leech[-1]["detail"].startswith(words[0]["de"]) and leech[-1].get("card") == cid,
+          "a card forgotten once too often is set aside, its line naming it")
+    sec = ag._course(de.state(), ag.data())["sections"]["words"]
+    t = call("get_unit", unit=UID, step="words")["text"]
+    lr = call("look_up", what="review")["text"]
+    check("1 set aside in Review" in sec and f"set aside by Review (1): {words[0]['de']}" in t and words[0]["de"] in lr and "Set aside (1)" in lr and "#/de/review/cards" in lr,
+          "…and told: the course's words line, get_unit words, look_up review (with where it's brought back)")
+    block = ag.coach().context_block({}, "", "", {}, "", session="s1")[0]
+    ag.coach().on_turn("ag:t", "user", "Hallo", None)
+    check("set aside by Review, forgotten once too often" in block or "set aside by Review, forgotten once too often" in ag._passing(ag._work(0)[0], ag.data()),
+          "…and seen in passing: Review set a card aside, which stops counting for its unit")
+
+    # The reviews section: what's due, and what today's limit holds back; look_up review's numbers.
+    cards = de.cards()
+    for w in words[1:4]:
+        cards["w:" + norm_key(w["de"])].update(state="review", s=4.0, due=time.time() - 3600, last=time.time() - 5 * 86400)
+    de.save_cards(cards)
+    de.post("settings", {"daily_reviews": 1})
+    st = de.state()
+    cs = de.card_stats(de.cards(), st)
+    line = ag._server_sections(None)["reviews"]
+    check(cs["waiting"] > 0 and line.startswith(f"{cs['due']} review card") and f"{cs['waiting']} more due past today's limit" in line and "#/de/review?more" in line,
+          f"the reviews section: what Review asks now and what today's limit holds back, theirs to choose ({line!r})")
+    lr = call("look_up", what="review")["text"]
+    check(f"{cs['due']} due now" in lr and "at most 1 review cards a day" in lr and f"{cs['waiting']} more due past that limit" in lr and len(lr) <= K.CAP,
+          "look_up review: due now, the limit, what waits past it")
+    de.post("settings", {"daily_reviews": 50})
+
+    # Review's answers submitted: answers on cards, a mistake named by what's right, ahead; the detail to look up.
+    cards = de.cards()
+    cards["m:x"] = {"id": "m:x", "kind": "mistake", "front": "Ich habe gegangen.", "back": "Ich bin gegangen.", "curated": True, "task": "fix",
+                    "prompt": "Ich habe gegangen.", "answers": ["Ich bin gegangen."], "topic": "Perfekt mit sein", "state": "review", "s": 4, "d": 5,
+                    "due": time.time() - 60, "last": time.time() - 4 * 86400, "reps": 3, "lapses": 0, "src": "speaking x"}
+    de.save_cards(cards)
+    de.post("review", {"id": "m:x", "grade": 1, "ms": 5000, "mode": "voice", "given": "Ich habe gegangen"})
+    de.post("review", {"id": "m:x", "grade": 3, "ms": 5000, "mode": "voice", "given": "Ich bin gegangen"})
+    de.post("cards/delete", {"id": "w:" + norm_key(words[3]["de"])})
+    de.post("cards/suspend", {"id": cid, "suspended": False})
+    out = ag.handin("review")
+    text = out["text"]
+    rid = re.search(r"get_result (handin:\S+)", text).group(1)
+    detail = call("get_result", id=rid)["text"]
+    check("answers on" in text and 'a mistake → "Ich bin gegangen."' in text and "Ich habe gegangen" not in text.split("Again", 1)[1].split("\n")[0]
+          and "Set aside by Review" in text and "Their cards: " in text and "discarded" in text and "brought back" in text,
+          f"Review submitted: answers on cards, a mistake named by what's right (never their wrong sentence), the card set aside, their card actions ({text[:500]!r})")
+    check('correct this sentence: "Ich habe gegangen."' in detail and '→ "Ich bin gegangen."' in detail and 'they said (as heard) "Ich habe gegangen"' in detail
+          and 'they wrote "der Falsch"' in detail and "said aloud" in detail,
+          f"…and its detail: what each card answered Again asked, the right answer, what they wrote or said ({detail[:600]!r})")
+
+    # Vocabulary: the exercise it was, the part wrong, what they typed.
+    s, r = de.post("vocab/answer", {"key": "der tisch", "singular": "die Tisch", "plural": "die Tische", "seconds": 3})
+    tried = json.loads((de.prog / "vocab.json").read_text())["words"]["der tisch"][-1]
+    check(tried.get("article") == 0 and tried.get("g") == "die Tisch / die Tische", f"vocab.json keeps what was typed on a wrong attempt ({tried})")
+    de.post("vocab/answer", {"key": "der tisch", "singular": "der Tisch", "plural": "die Tische", "seconds": 3})
+    check("g" not in json.loads((de.prog / "vocab.json").read_text())["words"]["der tisch"][-1], "…and nothing more on a right one")
+    de.post("sitting", {"what": "vocab", "n": 2, "wrong": 1, "secs": 60, "href": "#/de/vocab", "title": "weak words"})
+    out = ag.handin("vocab")
+    rid = re.search(r"get_result (handin:\S+)", out["text"]).group(1)
+    detail = call("get_result", id=rid)["text"]
+    check("Vocabulary (weak words): 2 answers on 1 word, 1 wrong: articles 1 (der Tisch: article)" in out["text"] and "their work on Vocabulary" in out["text"], f"Vocabulary submitted: which exercise, the part wrong ({out['text'][:300]!r})")
+    check('der Tisch' in detail and ": article; they typed \"die Tisch / die Tische\"" in detail, f"…and its detail: the word, the part, what they typed ({detail[:400]!r})")
+    lv = call("look_up", what="vocabulary")["text"]
+    nums = [int(x) for x in re.findall(r"(\d+) (?:strong|shaky|weak|not practised)\b", lv)]
+    tot = re.search(r"\((\d+)\): ", lv)
+    rows = sorted((r for r in de.vocab_rows().values() if r["level"] == "A1" and r["cls"] == "weak"), key=lambda r: r["value"] or 0)
+    named = [x.split(" (")[0] for x in lv.split("The weakest: ", 1)[1].split("\n")[0].split("; ")]
+    check(tot and sum(nums) == int(tot.group(1)) and named == ([de.vocab_catalog()["entries"][r["key"]]["head"] for r in rows[:10]] or ["none"])
+          and "#/de/vocab?weak" in lv and "never changes a review card" in lv,
+          f"look_up vocabulary: their words by strength (adding up), the weakest, the exercises' addresses, that it's apart from Review ({lv[:300]!r})")
+
+    # Words submitted: the section with today's new words, and the words learnt to look up; a word bank pack's standing.
+    de.post(f"unit/{UID}/words", {"results": [{"de": w["de"], "grade": 3} for w in words[6:9]], "end": True, "batch": 3})
+    out = ag.handin(f"unit:{UID}/words")
+    rid = re.search(r"get_result (handin:\S+)", out["text"]).group(1)
+    detail = call("get_result", id=rid)["text"]
+    check(" not met, " in out["text"] and " new today" in out["text"] and f"Words learnt (8): {words[0]['de']}" in detail and words[8]["de"] in detail,
+          f"words submitted: the section with what isn't met and today's new words; the words learnt to look up ({out['text'][:400]!r})")
+    bank = de.wordbank()["A1"][0]
+    de.post(f"wordbank/{bank['id']}/words", {"results": [{"de": w["de"], "grade": 3} for w in bank["words"][:2]], "end": True, "batch": 2})
+    out = ag.handin("words:A1")
+    summ = next(b for b in de.bank_summary() if b["id"] == "A1")
+    check(f"{bank['title']}: {len(bank['words']) - 2} of {len(bank['words'])} not met yet" in out["text"] and f"the A1 word bank: {summ['known']} of {summ['n']} met" in out["text"],
+          f"a word bank pack submitted: where the pack and the level's bank stand ({out['text'][:400]!r})")
+    wb = call("look_up", what="word_bank", id=bank["id"])["text"]
+    check(f"#/de/words/A1/{bank['id']}" in wb and f"Not met yet ({len(bank['words']) - 2})" in wb and call("look_up", what="word_bank", id="nope")["isError"]
+          and f"- {bank['id']}: " in call("look_up", what="word_bank", level="A1")["text"], "look_up word_bank: a level's packs with their ids, a pack's words by state")
+    e = raises(lambda: ag.page_label("#/de/words/A1/nope"), ValueError)
+    check(e is not None and f"{bank['id']}: {bank['title'][:30]}" in str(e), "…and a pack the bank doesn't have is refused with its packs' ids and titles")
+
+    # The addresses: Review's and Vocabulary's, one card each; refused when malformed.
+    ok = {"#/de/review?more": "Review · more today", "#/de/review?ahead": "Review · ahead", "#/de/review/cards": "Review · your cards",
+          "#/de/vocab?weak": "Vocabulary · their weak words", f"#/de/vocab?units={UID}&which=all&amount=20": f"Vocabulary · {u['title']} · 20 words, all",
+          "#/de/vocab?levels=A1,A2&kind=noun": "Vocabulary · A1, A2 · 20 words, nouns"}
+    got = {h: answer(lambda h=h: ag.page_label(h)) for h in ok}
+    check(all(isinstance(v, tuple) and v[1] == ok[h] for h, v in got.items()) and {A.page_key(h) for h in ok} == {"review", "vocab"},
+          f"Review's and Vocabulary's addresses open, each its page's card ({got})")
+    bad = ["#/de/review?nope", "#/de/vocab?units=zz-99", "#/de/vocab?weak&units=a1-01", f"#/de/vocab?units={UID}&amount=500", "#/de/vocab?levels=A1&which=x",
+           f"#/de/vocab?units={UID}&levels=A1"]
+    check(all(raises(lambda h=h: ag.page_label(h), ValueError) for h in bad), "…and a malformed one is refused, saying the form")
+    main = (HERE.parent.parent / "static" / "js" / "main.js").read_text(encoding="utf-8")
+    check(r"route(/^\/de\/vocab(?:\?(.*))?$/" in main and r"route(/^\/de\/review(?:\?(more|ahead))?$/" in main and r"route(/^\/de\/review\/cards$/" in main,
+          "…and the router takes them (main.js)")
+
+    # The words page's panel line before the first save; the pages' contexts.
+    check(ag.stage_work("unit:a1-02/words") == "Nothing saved on it yet (words are saved every 5)." and "words are saved every 5" in ag.stage_work("words:A2"),
+          "a words page with nothing saved says words are saved every 5 (the page's learning line says where they are)")
+    js = {n: (HERE.parent / "static" / "js" / f"{n}.js").read_text(encoding="utf-8") for n in ("unit", "review", "vocab", "wordbank")}
+    check("how.onState?.(" in js["unit"] and js["unit"].count("onState: (line)") == 1 and js["wordbank"].count("onState: (line)") == 1 and "learning } : {}" in js["unit"]
+          and "new_words_today" in js["unit"] and "new_words_today" in js["wordbank"] and "look_up word_bank level ${L}" in js["wordbank"]
+          and "(${p.id})" not in js["wordbank"],
+          "the words pages: a batch under way and today's new words in their context; the word bank's packs by count, their ids look_up's (R45)")
+    check("given: given.slice(0, 120)" in js["review"] and "Review's card list (all their cards; not a sitting)" in js["review"] and "context(c, latest)" in js["review"]
+          and "a unit's \"held\" is 3+ days" in js["review"], "Review: what was answered sent with the grade, the card list's own context, the counts as they are now")
+    check("render(view, query" in js["vocab"] and "...(title ? { title } : {})" in js["vocab"], "Vocabulary: an exercise from its address, named in its report")
+
+
+def check_tests_area(tmp, A, day):
+    old, old_tests = day.d, os.environ.get("ESZETT_TESTS")
+    day.d = dt.date.today()  # (results are dated by the clock: a test's page card of the day is today's)
+    os.environ["ESZETT_TESTS"] = str(tmp / "ct-tests")
+    try:
+        _check_tests_area(tmp, A, day)
+    finally:
+        day.d = old
+        if old_tests is None:
+            os.environ.pop("ESZETT_TESTS", None)
+        else:
+            os.environ["ESZETT_TESTS"] = old_tests
+
+
+def _check_tests_area(tmp, A, day):
+    """A unit's Check, Test out, the mixed reviews, a level's Prüfung (its written test, its sets, Sprechen and Schreiben)
+    and the practice tests as the teacher knows them (R44, the check-tests area's gaps 97-114): the map's line; get_unit
+    check and testout, and look_up mixed_reviews, pruefung and practice_tests, against the content and the pages' own
+    rules; the addresses that open each part, or the page that holds it pointed at it (never one that starts a clock);
+    what each records and how it reaches the teacher, in a short line with its id, and the detail to look up; the pages'
+    own context; the reminders' check and test events; get_card on a test's page card."""
+    import tandem_know as K
+    import deutsch
+    de = api(tmp / "ct1")
+    ag = de.agentic
+    de.post("ag/enter", {})
+    call = lambda name, **i: ag.tool(name, i)
+    units = {uid: de.unit(uid) for uid in de.order if de.unit(uid)}
+    lj = HERE.parent / "static" / "js"
+    js = {n: (lj / n).read_text(encoding="utf-8") for n in ("unit.js", "path.js", "exam.js", "mix.js", "tests.js")}
+    main = (HERE.parent.parent / "static" / "js" / "main.js").read_text(encoding="utf-8")
+
+    # The map (a): two lines, the kinds by name, the lookups named; the prompt's wrong statements corrected in place.
+    line = A.COURSE_MAP["check-tests"]
+    check(line.count("\n") == 1 and all(x in line for x in ("12 grammar, 8 words", "80%", "Test out", "not clear", "every fourth unit",
+                                                            "look_up mixed_reviews", "Prüfung", "look_up pruefung", "places nothing", "look_up practice_tests"))
+          and not re.search(r"[a-c]\d-\d\d", line), f"the map's check-tests line: the Check, Test out, the mixed reviews, the Prüfung and practice tests, by kind ({line!r})")
+    check("or exam files" not in A.AG_PROMPT and "the unit's Test out or a level test" not in A.PLAN_SYSTEM and "places nothing" in A.PLAN_SYSTEM
+          and "the mixed review after a unit," not in A.PLAN_SYSTEM, "the prompts no longer say the teacher reads exam files, that a level test places, or that every unit has a mixed review (106)")
+    desc = json.dumps(A.TOOLS)
+    check(all(x in desc for x in ("pruefung", "practice_tests", "mix:<unit>@<when>", "level:<L>/<set>@<when>", "tests:<id>@<when>", "?part=<written|sprechen|schreiben",
+                                  "?try=<when>", "?attempt=<n>", "practice test's part and a conversation", "check: a unit's Check | test:"))
+          and "a level test #/de/level" not in desc, "the tools say the lookups, the result ids, the addresses, what reports itself and the reminders' test event")
+
+    # get_unit check, every unit (97): what its Check is, by unit.js's own draw.
+    uj = js["unit.js"]
+    check(f"g.exercises.map((_, k) => [gi, k])), {K.CHECK_GRAMMAR})" in uj and f'.filter(([w]) => w.pos !== "num"), {K.CHECK_WORDS})' in uj,
+          "the Check's make-up in the lookup is unit.js's own (12 grammar exercises from all of them, 8 words, never a number)")
+    errs = []
+    for uid, u in units.items():
+        t = call("get_unit", unit=uid, step="check")["text"]
+        g = sum(len(x.get("exercises") or []) for x in u.get("grammar") or [])
+        w = sum(1 for x in u.get("words") or [] if x.get("pos") != "num")
+        if f"12 of the unit's {g} grammar exercises" not in t or f"8 of its words (of {w})" not in t or f"#/de/unit/{uid}/check" not in t or len(t) > K.CAP:
+            errs.append(uid)
+    check(not errs, f"get_unit check, every unit: its grammar exercises and words counted from the unit, its address ({errs[:3]})")
+    gc = call("get_unit", unit=UID, step="check")["text"]
+    check(all(x in gc for x in ("no explanation", "Finish once all 20", "waits in their browser", "Start over", "as often as they like", "moves the current unit on",
+                                "look_up pruefung", "get_result check:")), f"…what it is: no hints, Finish, kept in the browser, retakes, the Prüfung after it ({gc[:160]!r})")
+
+    # A Check's try (98): right of how many, its time, its wrong answers kept; the report's line, the lookup's detail.
+    u = units[UID]
+    w0 = next(x for x in u["words"] if x.get("pos") == "noun")
+    wrong = [{"item": "Ich ___ Anna.", "answer": "bin", "expected": "heiße", "topic": "Verben"},
+             {"item": f"{w0['en']} (with article)", "answer": "Tisch", "expected": w0["de"], "topic": "Wortschatz"}]
+    t0 = time.time() - 1
+    de.post(f"unit/{UID}/check", {"score": 0.9, "missed_topics": ["Verben", "Wortschatz"], "right": 18, "n": 20, "wrong": wrong, "secs": 400})
+    tr = de.state()["units"][UID]["check"]["tries"][-1]
+    check(tr.get("right") == 18 and tr.get("n") == 20 and tr.get("secs") == 400 and tr.get("wrong") == wrong, f"a Check's try keeps right of how many, its time and its wrong answers ({tr})")
+    rep = ag.report(t0)
+    at = int(tr["ts"])
+    check(f"Check, {de.meta[UID]['title']} ({UID}): 90% (18 of 20 right), passed" in rep["text"] and f"words ({w0['de']})" in rep["text"] and "(active 7 min)" in rep["text"]
+          and f"(details: get_result check:{UID}@{at})" in rep["text"] and len(rep["text"].splitlines()[1]) < 320,
+          f"…its report: right of how many, the words missed by name, its time, its result's id, in one short line ({rep['text'][:300]!r})")
+    r = call("get_result", id=f"check:{UID}@{at}")["text"]
+    check("\"Ich ___ Anna.\": they wrote \"bin\", key \"heiße\" (Verben)" in r and f"Words missed: {w0['de']}" in r and f"#/de/unit/{UID}/check?try={at}" in r,
+          f"…get_result check: each wrong answer, what they wrote, the key, the words missed ({r[:200]!r})")
+    for i in range(6):
+        de.post(f"unit/{UID}/check", {"score": 0.5, "missed_topics": ["Verben"], "wrong": wrong[:1], "right": 10, "n": 20})
+    ag.report(time.time() - 60)  # (told: the Test out below is the next report's only line)
+    tries = de.state()["units"][UID]["check"]["tries"]
+    check(all("wrong" not in x for x in tries[:-deutsch.TRIES_WRONG]) and all(x.get("wrong") for x in tries[-deutsch.TRIES_WRONG:]),
+          "…only the last few tries keep their wrong answers (state.json stays small)")
+    gc = call("get_unit", unit=UID, step="check")["text"]
+    check(gc.count("- Result of ") == 3 and f"#/de/unit/{UID}/check?try={int(tries[-1]['ts'])}" in gc, "get_unit check lists its last results, each with the address that shows it")
+    check(js["unit.js"].count("wrong, secs: Math.round(pageSecs(host) - from)") == 1 and "expected: r.expected" in uj and "right, n: items.length" in uj,
+          "unit.js sends the Check's right, how many, its wrong answers and its active time")
+
+    # The pages' own context (109): the start screen, a Check under way, Test out's parts, a clear unit.
+    check("On the Check's start screen, not started." in uj and "Taking ${testout ? \"Test out's Check\" : \"the Check\"}" in uj and "resumed from an earlier visit" in uj
+          and "of ${items.length} answered. No answers or hints on its questions." in uj and "the Check ${partLine(\"check\")}; the conversation" in uj
+          and "This unit is clear already: the page says there is nothing to test out of." in uj, "the Check's and Test out's page context: where it stands, how far, a clear unit")
+
+    # Test out (104, 105): refused on a clear unit; its head; a part's report says it was Test out's and what is still to pass.
+    u2 = de.order[1]
+    t0 = time.time() - 1
+    de.post(f"unit/{u2}/check", {"score": 0.85, "testout": True, "right": 17, "n": 20})
+    rep = ag.report(t0)
+    check(f"Test out of {de.meta[u2]['title']} ({u2}), its Check: 85% (17 of 20 right), passed" in rep["text"] and "Test out still to pass: the conversation, the text" in rep["text"]
+          and rep["receipts"] and rep["receipts"][0]["what"] == "Test out", f"a Test out part's report: that it was Test out's, how it went, what is still to pass ({rep['text'][:300]!r})")
+    tg = call("get_unit", unit=u2, step="testout")["text"]
+    check(all(x in tg for x in ("isn't clear", "can be taken again", "passing it there passes the unit's Check", "without using the day's new words", "Still to pass")),
+          f"get_unit testout: for a unit not clear, a part taken again, its Check is the unit's, what passing does ({tg[:200]!r})")
+    st = de.state()
+    u3 = de.order[2]
+    st["units"].setdefault(u3, {"steps": {}, "ex": {}, "check": {}, "words_seen": 0}).update(clear_kept=True)
+    st["units"][u3]["check"] = {"best": 0.9, "passed": time.time(), "tries": []}
+    de.save(st)
+    r = call("open_page", href=f"#/de/unit/{u3}/testout")
+    r2 = call("open_page", href=f"#/de/unit/{u3}/testout?part=write")
+    check(r["isError"] and "nothing to test out of" in r["text"] and r2["isError"] and "clear already" in call("get_unit", unit=u3, step="testout")["text"]
+          and not call("open_page", href=f"#/de/unit/{u2}/testout")["isError"], f"open_page refuses Test out on a clear unit, and get_unit says it's clear ({r['text'][:120]})")
+    st = de.state()
+    st["units"][u2]["testout"].update(speak={"score": 0.8, "ok": True, "ts": time.time()}, write={"score": 0.8, "ok": True, "ts": time.time()})
+    de.save(st)
+    t0 = time.time() - 1
+    de.post(f"unit/{u2}/check", {"score": 0.9, "testout": True})
+    rep = ag.report(t0)
+    check("with it they tested out of the unit: it is clear, every section ready for you to mark, and its" in rep["text"] and "words went into Review as known" in rep["text"]
+          and "Test out is settled" not in rep["text"] and "still to pass" not in rep["text"], f"…the part that settles it says the unit is clear and its words are in Review ({rep['text'][:300]!r})")
+
+    # The mixed reviews (99, 112): only after every fourth unit; the lookup says which units each covers; a miss keeps its rule.
+    mx = de.mix_points()
+    lu = call("look_up", what="mixed_reviews")["text"]
+    check(all(f"- after {x} (" in lu and f"#/de/mix/{x}" in lu for x in mx) and lu.count("- after ") == len(mx) and "the same set all day" in lu and len(lu) <= K.CAP,
+          f"look_up mixed_reviews: exactly the units that have one, each with what it covers and its address ({len(mx)})")
+    no = next(x for x in de.order if x not in mx)
+    check(call("open_page", href=f"#/de/mix/{no}")["isError"], "open_page refuses a mixed review where there is none")
+    m0 = mx[0]
+    d = de.get(f"mix/{m0}", {})[1]
+    check(all(re.fullmatch(rf"{it['unit']}/[a-z0-9-]+", it.get("point") or "") and any(g["id"] == it["point"].split("/")[1] for g in units[it["unit"]]["grammar"]) for it in d["items"]),
+          "a mixed review's items each name their rule")
+    it = d["items"][0]
+    de.post(f"mix/{m0}/answer", {"i": 0, "ok": False, "item": "x ___", "answer": "a", "expected": "b", "topic": it["topic"], "point": it["point"]})
+    de.post(f"mix/{m0}/answer", {"i": 1, "ok": True, "item": "y ___", "answer": "c", "expected": "c", "topic": "T", "point": "../etc"})
+    de.post(f"mix/{m0}", {"score": 0.5, "missed_topics": [it["topic"]]})
+    mt = int(de.state()["mix"][m0]["tries"][-1]["ts"])
+    out = ag.handin(f"mix:{m0}")
+    check(f"(details: get_result mix:{m0}@{mt})" in out["text"], f"a mixed review submitted: its line carries its result's id ({out['text'][:300]!r})")
+    r = call("get_result", id=f"mix:{m0}@{mt}")["text"]
+    check("\"x ___\": they wrote \"a\", key \"b\"" in r and f"#/de/grammar/{it['point']}/practice" in r and "2 answered, 1 right" in r,
+          f"…get_result mix: each answer of that run, a miss with its rule's practice ({r[:200]!r})")
+    rows = K.answers(de, lambda x: x.get("where") == f"mix:{m0}")
+    check(rows[0].get("point") == it["point"] and "point" not in rows[1], "…the answers keep their rule (a malformed one is dropped)")
+    hr = call("get_result", id=out["text"].split("get_result ")[-1].strip().rstrip(".)"))["text"] if "get_result handin:" in out["text"] else ""
+    check(f"[rule {it['point']}]" in hr, f"…the submission's detail names each wrong answer's rule ({hr[:200]!r})")
+    check(not call("open_page", href=f"#/de/mix/{m0}?try={mt}")["isError"] and call("open_page", href=f"#/de/mix/{m0}?try=1")["isError"]
+          and "point: d.items[i].point" in js["mix.js"], "…a past review opens as they saw it; one that never was is refused; mix.js sends each answer's rule")
+
+    # The Prüfung (100, 101, 103, 106): its parts by the content, the addresses that point the page at each, its label.
+    for L in ("A1", "B1", "C1"):
+        sets = K.exam_sets(de, L)
+        lp = call("look_up", what="pruefung", level=L)["text"]
+        check(all(f"  - {x['id']}: " in lp and f"#/de/level/{L}?part={x['id']}" in lp and f"{sum(len(t['questions']) for t in x['tasks'])} questions" in lp for x in sets)
+              and ("Sprachbausteine" in lp) == any(x["part"] == "sprachbausteine" for x in sets) and all(f"?part={p}" in lp for p in ("written", "sprechen", "schreiben"))
+              and "It places nothing" in lp and len(lp) <= K.CAP, f"look_up pruefung {L}: every set of the content with its questions and address, Sprachbausteine only where it has a set, the pass marks")
+        r = call("open_page", href=f"#/de/level/{L}?part={sets[0]['id']}")
+        check(not r["isError"] and f"Prüfung {L} · {sets[0]['title']}" in r["text"], f"open_page: the Prüfung {L} pointed at a set ({r['text'][:120]})")
+        r = call("open_page", href=f"#/de/level/{L}/exam/{sets[0]['id']}")
+        check(r["isError"] and f"#/de/level/{L}?part={sets[0]['id']}" in r["text"], "…a set's own address (it starts its clock) is refused, naming the address that points at it")
+    for h, ok in (("#/de/level/A1", "Prüfung A1"), ("#/de/level/A1?part=written", "Prüfung A1 · Written"), ("#/de/level/A1?part=sprechen", "Prüfung A1 · Sprechen"),
+                  ("#/de/level/A1?part=nope", None), ("#/de/level/A1?try=5", None)):
+        r = call("open_page", href=h)
+        check((r["isError"] if ok is None else (not r["isError"] and ok in r["text"])), f"open_page {h}: {ok or 'refused'} ({r['text'][:100]})")
+    check("The A1 test" not in call("open_page", href="#/de/level/A1")["text"], "the Prüfung's card is called so, not \"The A1 test\"")
+
+    # The written test (98): its try, its report, its detail; where the Prüfung stands.
+    t0 = time.time() - 1
+    de.post("level/A1/test", {"score": 0.5, "missed_topics": ["Perfekt", "Wortschatz"], "right": 20, "n": 40, "secs": 900, "wrong": wrong})
+    lt = int(de.state()["levels"]["A1"]["tries"][-1]["ts"])
+    rep = ag.report(t0)
+    check("Prüfung A1, its written test: 50% (20 of 40 right), not passed (75% passes)" in rep["text"] and f"words ({w0['de']})" in rep["text"]
+          and f"(details: get_result level:A1@{lt})" in rep["text"] and "- Prüfung A1: 0 of 5 parts passed; not yet: written, Lesen, Hören, Sprechen, Schreiben" in rep["text"]
+          and rep["receipts"][0]["what"] == "Written test", f"the written test's report, its id, and where the Prüfung stands ({rep['text'][:400]!r})")
+    r = call("get_result", id=f"level:A1@{lt}")["text"]
+    check("they wrote \"bin\"" in r and f"#/de/level/A1?try={lt}" in r and not call("open_page", href=f"#/de/level/A1?try={lt}")["isError"],
+          "…get_result level: its wrong answers; its past result opens as they saw it")
+    check("right, n: items.length, wrong, secs" in js["path.js"] and "pruefung" in js["path.js"] and "The learner is taking the written test" in js["path.js"]
+          and "renderLevelTest(view, L, tryAt, pointAt)" in js["path.js"] and "m.renderLevelTest(v, L, at, part)" in main, "path.js: the written test's try, the Prüfung's context, ?part=")
+
+    # A set of the course's (101): which, right of how many, passed, time; its detail from the content.
+    s0 = K.exam_sets(de, "A1")[0]
+    qs = [q for t in s0["tasks"] for q in t["questions"]]
+    picks = [[0] * len(t["questions"]) for t in s0["tasks"]]
+    right = sum(1 for q in qs if q["answer"] == 0)
+    t0 = time.time() - 1
+    de.post("level/A1/part", {"part": s0["part"], "score": right / len(qs), "set": s0["id"], "right": right, "total": len(qs), "secs": 600, "timeup": True, "answers": picks})
+    rec = de.state()["levels"]["A1"]["sets"][s0["id"]]["tries"][-1]
+    rep = ag.report(t0)
+    pc = round(right / len(qs) * 100)
+    check(rec["answers"] == picks and rec["timeup"] is True and f"Prüfung A1, the {'Lesen' if s0['part'] == 'lesen' else 'Hören'} set \"{s0['title']}\": {right} of {len(qs)} right ({pc}%)" in rep["text"]
+          and "time ran out" in rep["text"] and f"(details: get_result level:A1/{s0['id']}@{int(rec['ts'])})" in rep["text"] and "(active 10 min)" in rep["text"],
+          f"a Prüfung set's report: which set, right of how many, passed or not, time run out, its id ({rep['text'][:300]!r})")
+    r = call("get_result", id=f"level:A1/{s0['id']}@{int(rec['ts'])}")["text"]
+    miss = next(q for q in qs if q["answer"] != 0)
+    check(K._clean(miss["explain"], 140)[:60] in r and f"right \"{K._clean(miss['options'][miss['answer']], 50)}\"" in r and len(r) <= K.CAP,
+          f"…get_result level:<L>/<set>: each question missed with what they picked, the key and why, from the content ({r[:200]!r})")
+    check("set: s.id, right, total: qs.length, secs, timeup: timeUp, answers" in js["exam.js"] and "missed: missed.join(" in js["exam.js"] and "finish(true)" in js["exam.js"],
+          "exam.js sends the set, right, total, time, time run out and the answers, and its context says the result and each miss")
+
+    # Sprechen (102): the speaking exam's line says what the Prüfung counted it as.
+    time.sleep(0.2)  # (after the set's report)
+    t0 = time.time() - 1
+    logline(de, "speak", "Prüfung B1 · 12 min", ts=time.time(), id="ex1", turns=6, mins=12, mode="exam")
+    logline(de, "level", "B1 sprechen: 70%", ts=time.time() + 0.05, part="sprechen")
+    rep = ag.report(t0)
+    check("it counted as the B1 Prüfung's Sprechen: 70% (the best is kept; 60% passes)" in rep["text"] and rep["receipts"][0]["what"] == "Prüfung · Sprechen"
+          and "- Prüfung B1:" in rep["text"], f"the Prüfung's Sprechen: the conversation's line says what it counted as ({rep['text'][:300]!r})")
+
+    # Practice tests (107, 108, 103, 114): the lookup, the report with its attempt, the detail, the addresses.
+    pack = json.loads((HERE.parent / "docs" / "example-test.json").read_text(encoding="utf-8"))
+    check(de.post("tests/upload", {"name": "x.json", "text": json.dumps(pack)})[0] == 200, "(a practice test uploaded)")
+    lesen = next(p for p in pack["parts"] if p["part"] == "lesen")
+    time.sleep(0.2)  # (after the Sprechen's report)
+    t0 = time.time() - 1
+    res = de.post(f"tests/{pack['id']}/{lesen['id']}/result", {"answers": [[q["answer"] if k == 0 else "d" for k, q in enumerate(t["questions"])] for t in lesen["tasks"]], "secs": 300})[1]
+    a = de.tests.attempts(pack["id"])["attempts"][-1]
+    rep = ag.report(t0)
+    check(f"Practice test {pack['title']}, its part {lesen['title']}: {res['right']} of {res['total']} right" in rep["text"] and "it counts for the B1 Prüfung's Lesen" in rep["text"]
+          and f"(details: get_result tests:{pack['id']}@{int(a['ts'])})" in rep["text"] and rep["receipts"][0]["href"] == f"#/de/tests/{pack['id']}/{lesen['id']}?attempt=0"
+          and "(active 5 min)" in rep["text"], f"a practice test's part: the test and part by name, right of how many, what it counted for, its attempt ({rep['text'][:400]!r})")
+    r = call("get_result", id=f"tests:{pack['id']}@{int(a['ts'])}")["text"]
+    q1 = lesen["tasks"][0]["questions"][1]
+    check(K._clean(q1["explain"], 140)[:50] in r and "picked d" in r and f"?attempt=0" in r, f"…get_result tests: each question missed, what was picked, the key and why ({r[:200]!r})")
+    lt_ = call("look_up", what="practice_tests")["text"]
+    li = call("look_up", what="practice_tests", id=pack["id"])["text"]
+    check(f"- {pack['id']}: " in lt_ and all(f"#/de/tests/{pack['id']}?part={p['id']}" in li for p in pack["parts"]) and f"tests:{pack['id']}@{int(a['ts'])}" in li
+          and "counts for that level's Prüfung" in lt_, f"look_up practice_tests: theirs; with id each part's address and its attempts' ids ({li[:200]!r})")
+    for h, ok in ((f"#/de/tests/{pack['id']}?part={lesen['id']}", f"Practice test · {pack['title']} · {lesen['title']}"),
+                  (f"#/de/tests/{pack['id']}/{lesen['id']}?attempt=0", "attempt of"), (f"#/de/tests/{pack['id']}/{lesen['id']}", None),
+                  (f"#/de/tests/{pack['id']}/{lesen['id']}?attempt=9", None), (f"#/de/tests/{pack['id']}?part=nope", None)):
+        r = call("open_page", href=h)
+        check((r["isError"] if ok is None else (not r["isError"] and ok in r["text"])), f"open_page {h}: {ok or 'refused'} ({r['text'][:120]})")
+    tj = js["tests.js"]
+    check("renderTest(view, id, pointAt)" in tj and "data-part=" in tj and "m.renderTest(v, id, part)" in main and "TESTS.md" not in tj.split("renderInventory")[1].split("renderTest")[0]
+          and "format: \"a test is one .json file" in tj, "tests.js: a test pointed at a part; its page context gives the format's gist, not a file the teacher can't read")
+
+    # Reminders (111): check is a unit's Check, never a mixed review; test is a Prüfung part or a practice test's part.
+    rc_ = remind(de, when={"activity": "check"})["applied"][0]["id"]
+    rt_ = remind(de, when={"activity": "test"})["applied"][0]["id"]
+    logline(de, "check", f"mixed review after {m0}: 50%", ts=time.time() + 1)
+    logline(de, "tests", "added foo", ts=time.time() + 1)
+    ag.sweep()
+    check(item(de, rc_)["status"] == "waiting" and item(de, rt_)["status"] == "waiting", "a reminder for their next Check or test: not a mixed review, not a test uploaded")
+    logline(de, "level", "A1 lesen: 60%", ts=time.time() + 2, part="lesen")
+    logline(de, "check", f"{UID}: 85% · passed", ts=time.time() + 2)
+    ag.sweep()
+    check(item(de, rc_)["status"] == "due" and item(de, rt_)["status"] == "due", "…a Prüfung part and a unit's Check")
+
+    # get_card on a test's page card (110): what reported itself on it that day.
+    r = call("open_page", href=f"#/de/unit/{UID}/check")
+    ref = re.search(r"\((ag-\d{8}#\d+)\)", r["text"]).group(1)
+    g = call("get_card", ref=ref)["text"]
+    check("Reported on it that day:" in g and f"get_result check:{UID}@" in g, f"get_card on a Check's card: the tries reported that day, with their ids ({g[-300:]!r})")
+    r = call("open_page", href="#/de/level/A1")
+    g = call("get_card", ref=re.search(r"\((ag-\d{8}#\d+)\)", r["text"]).group(1))["text"]
+    check("Reported on it that day:" in g and "its written test" in g, f"…on the Prüfung's card: its parts reported that day ({g[-300:]!r})")
+
+
+def playground_cards_area(tmp, A, day):
+    """The teacher's own cards of every kind, Saved and the Playground as the teacher knows them (R44, the
+    playground-cards area's gaps 115-137): the map's lines and the catalog's corrected statements; what check_card refuses
+    (a clock on a card that draws none) against the cards' own code; look_up saved and playground, get_result saved: and
+    playground:, against the files; how a saved card done again and a Playground session's card report themselves (never
+    as "Card …", the teacher's own); the saved mark on the teacher's cards; get_card's photo, result first and the
+    conversation's review; the Playground's home as a view; the dossier's lines to bring back, said whose; the pages' own
+    context (Saved, a saved card, a card's dialogue on the Speak page)."""
+    import playground as P
+    import tandem_know as K
+    de = api(tmp / "pgc1")
+    de.post("settings", {"auto_cards": False})
+    ag, pg = de.agentic, de.playground
+    de.post("ag/enter", {})
+    call = lambda name, **i: ag.tool(name, i)
+    lj = HERE.parent / "static" / "js"
+    cjs = {n: (lj / "cards" / f"{n}.js").read_text(encoding="utf-8") for n in ("practice", "speak", "write", "read", "listen", "kit")}
+    js = {n: (lj / n).read_text(encoding="utf-8") for n in ("drills.js", "speak.js", "playground.js")}
+
+    # The map (a): two lines, by kind; the prompt's wrong statements corrected in place (117, 119).
+    line = A.COURSE_MAP["playground-cards"]
+    check("\n" not in line and all(x in line for x in ("Saved", "look_up saved", "The Playground", "own teacher", "outside Tandem", "look_up playground"))
+          and not re.search(r"[a-c]\d-\d\d", line), f"the map's playground-cards line: Saved and the Playground, by kind ({line!r})")
+    check("save any card of yours to their Saved page" not in A.AG_PROMPT and "a saved card done again or a Playground session's card (not yours)" in A.AG_PROMPT,
+          "AG_PROMPT: what reports itself names a saved card done again and a Playground session's card, not as the teacher's (116)")
+    check("a card of yours never moves a unit section's measure" in A.AG_PROMPT and "feeds the course's measures" not in A.AG_PROMPT
+          and "feeds the course's measures" not in A.PLAN_SYSTEM and "a card's only skill estimates and mistakes" in A.PLAN_SYSTEM,
+          "the prompts no longer say a card feeds the course's measures (119)")
+    desc = json.dumps(A.TOOLS)
+    check(all(x in desc for x in ("saved:<id>", "playground:<session>/<n>", "#/de/playground (its sessions run outside Tandem)", "(look_up saved)",
+                                  "\"playground\", \"mixed_reviews\"", "a saved card done again, never a card of yours")),
+          "the tools say the lookups, the result ids, the Playground's home and the reminder's playground event (131)")
+
+    # The catalog (in the day's prompt): the clock, typed or written instead of spoken, a dialogue's help, a talk's
+    # preparation, the Fix your mistakes step, words ticked; and the Playground teacher's Pictures paragraph (120-127).
+    sp = ag.coach().system_prompt()
+    check(all(x in sp for x in ('not on exercises, dialogue, lesson or words cards', '"Write it instead"', "takes typed turns",
+                                '"help": "task|guide|model"', "Task only, English guide", '"prep_seconds": 30-180', "Fix your",
+                                "Show the answers", "they tick which go into their review cards", "Wikimedia Commons", "(photo)")),
+          "the catalog in the day's prompt says the clock, typed turns and Write it instead, the dialogue's help, prep_seconds, Fix your mistakes, the photo")
+    check("the session's new words" not in sp, "…a words card isn't the session's")
+
+    # check_card (123, 120, 126): a timer only where the card's page draws a clock, as cards/*.js do (every type checked).
+    bodies = {}
+    for src in cjs.values():
+        for m in re.finditer(r"\n(?:export )?(?:async )?function (\w+)\(", src):
+            rest = src[m.end():]
+            bodies[m.group(1)] = rest[:re.search(r"\n(?:export )?(?:async )?function \w+\(|$", rest).start()]
+    def clock(name, seen=()):  # (its own clock, or one its shared renderer draws: monologue, matchCard, writing's pad)
+        b = bodies.get(name, "")
+        return bool(re.search(r"\b(?:cardTimer|timer)\(", b)) or any(re.search(rf"\b{f}\(", b) and clock(f, seen + (name,)) for f in ("monologue", "matchCard", "writing", "pad")
+                                    if f not in seen and f != name)
+    wrong = [t for t in P.SKILL_OF if t not in P.META and clock(t) == (t in P.NO_CLOCK)]
+    check(not wrong and set(P.NO_CLOCK) - set(P.META) == {"exercises", "dialogue", "lesson", "words"},
+          f"NO_CLOCK is exactly the types whose card draws no clock in cards/*.js ({wrong})")
+    beats = [{"partner": "Greets.", "task": "Ask for two rolls.", "guide": "Two rolls, please.", "model": "Zwei Brötchen, bitte."}] * 5
+    good = {"exercises": {"items": [{"type": "gap", "prompt": "Ich ___ Anna.", "answers": ["heiße"]}] * 4},
+            "dialogue": {"setting_en": "At a bakery.", "role": "Frau Huber, the baker. Uses 'Sie'.", "opener": "Guten Morgen!", "beats": beats},
+            "lesson": {"body": "ich bin"}, "words": {"words": [{"de": "der Tisch", "en": "table"}]},
+            "dictation": {"sentences": ["Ich bin Anna.", "Ich wohne in Wien.", "Das ist gut."]}}
+    card = lambda t, **x: {"type": t, "title": "T", "level": "A1", "intro": "Do it.", **good[t], **x}
+    check(all(raises(lambda t=t: P.check_card(card(t, timer=60)), P.CardError, "has no clock") for t in ("exercises", "dialogue", "lesson", "words"))
+          and P.check_card(card("dictation", timer=60))["timer"] == 60, "a timer is refused on a card that draws no clock, kept on one that does (123)")
+    check(P.check_card(card("dialogue", help="model"))["help"] == "model" and raises(lambda: P.check_card(card("dialogue", help="german")), P.CardError, '"help"'),
+          "a dialogue card's help: task, guide or model (120)")
+    check('GHELP.some(([k]) => k === spec.help) ? spec.help : "guide"' in cjs["speak"]
+          and re.findall(r'\["(\w+)", "[^"]+"\]', re.search(r"const GHELP = (\[.*\]);", cjs["speak"]).group(1)) == list(P.DIALOGUE_HELP),
+          "…the card starts on it, its levels the card's own (cards/speak.js GHELP)")
+    pres = {"type": "presentation", "title": "T", "level": "B1", "intro": "x", "topic": "Reisen", "structure": ["a", "b"], "seconds": 90}
+    check(P.check_card({**pres, "prep_seconds": 60})["prep_seconds"] == 60 and raises(lambda: P.check_card({**pres, "prep_seconds": 5}), P.CardError, "prep_seconds")
+          and "prep: spec.prep_seconds" in cjs["speak"], "a short talk's prep_seconds: checked, and the card's Prepare countdown reads it (126)")
+
+    # The cards' own reports (127-129, 133): the fix line never cut off, the goals not reached, the turns not right and the
+    # help shown, the words added and left out; a role-play's and a dialogue's conversation kept for its review (121).
+    check("export const fitSummary" in cjs["kit"] and cjs["write"].count("fitSummary(") == 2 and "fitSummary(`${kind}" in cjs["speak"]
+          and ".slice(0, 700)" not in cjs["write"], "a free answer's summary is cut in its middle only: the fix line and what wasn't covered always reach the teacher (127)")
+    check("Not reached: ${missed.join" in cjs["speak"] and "record: sid" in cjs["speak"], "a role-play card names the goals not reached and keeps its conversation's id (128)")
+    check("Not right: ${wrong.join" in cjs["speak"] and "Help shown: ${shown.join" in cjs["speak"] and "turns: turns.map(({ n, said, better, ok })" in cjs["speak"],
+          "a dialogue card names the turns not right, the help shown, and keeps its turns (129)")
+    check("Left out: ${left.join" in cjs["practice"] and "spec.words[i].de).join" in cjs["practice"], "a words card names the words added and left out (133)")
+
+    # A Playground session's card (116, 117, 132): reported as one, with its id; the detail looked up; never "Card …".
+    t0 = time.time() - 1
+    s1 = pg.new({"minutes": 20, "focus": "Akkusativ"})["id"]
+    pg.add_card(s1, card("exercises", title="Den oder der?"))
+    res = {"score": 0.5, "summary": "2/4 right. Missed: 1. Ich sehe ___ Mann.", "answers": [{"ok": False, "answer": "der"}],
+           "errors": [{"wrong": "Ich sehe der Mann.", "right": "Ich sehe den Mann.", "topic": "Akkusativ"}], "missed_topics": ["Akkusativ"]}
+    pg.submit(s1, 1, res)
+    out = ag.report(t0)
+    check(f'Playground session card 1, "Den oder der?" (exercises; with the Playground teacher, not yours): 50%; missed: Akkusativ' in out["text"]
+          and f"(details: get_result playground:{s1}/1)" in out["text"] and "Card: " not in out["text"]
+          and out["receipts"][0]["href"] == f"#/de/playground/{s1}" and out["receipts"][0]["what"] == "Playground card",
+          f"a Playground session's card: said whose, its score and topics, its id; the receipt opens its session ({out['text'][:200]!r})")
+    g = call("get_result", id=f"playground:{s1}/1")["text"]
+    check(all(x in g for x in ("with the Playground teacher, not you", "exercises · A1", "Score 50%", "Summary: 2/4 right", '"Ich sehe der Mann." → "Ich sehe den Mann." (Akkusativ)')),
+          f"get_result playground: the card, its score, summary and mistakes ({g[:200]!r})")
+    check(call("get_result", id=f"playground:ag-{day.d:%Y%m%d}/1")["isError"] and "get_card" in call("get_result", id=f"playground:ag-{day.d:%Y%m%d}/1")["text"],
+          "…a card of the teacher's is get_card's")
+    lp = call("look_up", what="playground")["text"]
+    check(s1 in lp and "outside Tandem" in lp and "1 card (exercises)" in lp and "average 50%" in lp and "get_result playground:" in lp,
+          f"look_up playground: what it is, their sessions with ids (117) ({lp[-200:]!r})")
+    pg.add_card(s1, card("dialogue", title="Beim Bäcker"))
+    pg.submit(s1, 2, {"score": 0.6, "summary": "Guided dialogue", "answers": {"record": "x1"}})
+    check(de.recent(1)[0]["detail"].startswith("Beim Bäcker · dialogue"), "a dialogue card is logged as a dialogue, not a roleplay (132)")
+    ag.report(time.time() - 1)  # (told: what follows is Saved's alone)
+
+    # Saved (115, 116, 124): look_up saved lists them with ids, where each came from and its tries; a try reports itself.
+    t0 = time.time() - 1
+    d1 = de.post("pg/drills/save", {"sid": s1, "n": 1})[1]["drill"]
+    de.post("pg/drills/attempt", {"id": d1["id"], "result": {**res, "score": 0.75, "summary": "3/4 right.",
+                                                            "errors": [{"wrong": "Ich habe der Hund.", "right": "Ich habe den Hund.", "topic": "Akkusativ"}]}})
+    out = ag.report(t0)
+    check(f'Saved card "Den oder der?" (exercises, from a Playground session) done again from Saved: 75% (before: 50%); missed: Akkusativ' in out["text"]
+          and f"(details: get_result saved:{d1['id']})" in out["text"] and out["receipts"][0]["href"] == f"#/de/drills/{d1['id']}"
+          and out["receipts"][0]["what"] == "Saved card", f"a saved card done again: which, its earlier tries, its id ({out['text'][:220]!r})")
+    g = call("get_result", id=f"saved:{d1['id']}")["text"]
+    check(all(x in g for x in ("from a Playground session", f"#/de/drills/{d1['id']}", "Attempts (2): 50%", "75%", "The last attempt", "Summary: 3/4 right",
+                               '"Ich habe der Hund." → "Ich habe den Hund."')), f"get_result saved: the card, every try, the last in full ({g[:240]!r})")
+    sid = ag.add_card(card("exercises", title="sein"))["sid"]
+    pg.submit(sid, 1, {**res, "summary": "1/4 right."})
+    d2 = de.post("pg/drills/save", {"sid": sid, "n": 1})[1]["drill"]
+    ls = call("look_up", what="saved")["text"]
+    check(all(x in ls for x in (f"- {d2['id']} · exercises · A1 · \"sein\" · from your card {sid}#1 · done 1×: 50%", f"- {d1['id']} · exercises · A1 · \"Den oder der?\" · from a Playground session · done 2×",
+                                "open_page #/de/drills/<id>", "get_result saved:<id>")), f"look_up saved: each with its id, kind, level, where from and tries (115) ({ls[:300]!r})")
+    g = call("get_card", ref=f"{sid}#1")["text"]
+    check(f"saved by the learner (#/de/drills/{d2['id']})" in g.split("\n")[0] and f"saved (#/de/drills/{d2['id']})" in ag.index_path.read_text(encoding="utf-8"),
+          "a card the learner saved says so in get_card and cards.md (124)")
+    check(not call("open_page", href=f"#/de/drills/{d2['id']}")["isError"], "…and opens as a view by that id")
+    check(all(not call("look_up", what=w)["isError"] and len(call("look_up", what=w)["text"]) <= K.CAP for w in ("saved", "playground")), "…both lookups within the cap")
+
+    # get_card (130, 121): a photo's want and description, not its file; the result first and never cut by a long card;
+    # a dialogue card's conversation review.
+    pg.add_card(sid, card("dialogue", title="Im Laden"))
+    pg.submit(sid, 2, {"score": 0.4, "summary": "Guided dialogue, started with the English guide: 3 of 5 turns taken, 2 right.",
+                       "answers": {"record": "20261206-101500", "help": "guide", "turns": [{"n": 1, "said": "Zwei Brötchen", "better": "Zwei Brötchen, bitte.", "ok": False}]},
+                       "feedback": {"points": [{"point": "Zwei Brötchen, bitte.", "met": False}]}})
+    g = call("get_card", ref=f"{sid}#2")["text"]
+    check("Its conversation's review: #/de/speak/20261206-101500 (get_result speak:20261206-101500" in g and '"points"' in g and g.index("result:") < g.index("card:"),
+          f"get_card on a dialogue card: the result first with its points, and where its review is (121, 130) ({g[:200]!r})")
+    s = pg.session(sid)
+    s["cards"].append({"n": 3, "state": "done", "spec": {"type": "picture", "title": "Markt", "level": "A2", "intro": "Describe it.",
+                                                         "image": {"query": "market stall", "want": "a vegetable stall", "file": "img/x.jpg", "credit": "Someone",
+                                                                   "license": "CC BY", "description": "A stall with tomatoes and a seller."},
+                                                         "tasks": ["Was sehen Sie?"] + ["Beschreiben Sie das Bild. " * 30] * 8, "seconds": 90},
+                       "result": {"score": 0.6, "summary": "Picture description, 40 words: " + "ok " * 200, "errors": []}, "created": time.time()})
+    de._write(pg._path(sid), s)
+    g = call("get_card", ref=f"{sid}#3")["text"]
+    check("A stall with tomatoes" in g and "a vegetable stall" in g and "img/x.jpg" not in g and "CC BY" not in g and g.index("result:") < g.index("card:")
+          and "Picture description, 40 words" in g and len(g) < A.GET_CARD_RESULT + A.GET_CARD_SPEC + 400,
+          f"get_card on a picture card: what the photo shows, no file or credit; the result first, each part capped (130) ({len(g)})")
+
+    # The Playground's home opens as a view; a session doesn't (136).
+    r = call("open_page", href="#/de/playground")
+    check(not r["isError"] and "Playground" in r["text"] and call("open_page", href=f"#/de/playground/{s1}")["isError"],
+          f"open_page: the Playground's home as a view, never a session ({r['text'][:80]!r})")
+    check(A.page_key("#/de/playground") not in A.CARD_PAGES, "…not a card of the day")
+
+    # The dossier's lines to bring back, said whose (118): the teacher's last day of cards, their last Playground
+    # session's, a saved card with its address; the Playground teacher's own as before.
+    bb = "\n".join(pg._bring_back(de.cards(), tandem=True))
+    check(f"- Your cards of {dt.date.today().isoformat()}, exercises \"sein\": Ich sehe der Mann. → Ich sehe den Mann. (Akkusativ)" in bb
+          and "- Their last Playground session (" in bb and "with the Playground teacher), exercises \"Den oder der?\"" in bb and "Last session," not in bb,
+          f"the teacher's dossier: its own last cards and their last Playground session, each said whose ({bb[:300]!r})")
+    own = "\n".join(pg._bring_back(de.cards()))
+    check("- Last session, exercises \"Den oder der?\"" in own and 'exercises "sein"' not in own and "Your cards" not in own, "…the Playground teacher's as before (its own sessions only)")
+    de.post("pg/drills/attempt", {"id": d2["id"], "result": {"score": 0.2, "summary": "weak"}})
+    check(f"- Weak saved card: sein (exercises; open_page #/de/drills/{d2['id']}), last 20%" in "\n".join(pg._bring_back(de.cards(), tandem=True))
+          and "- Weak saved drill: sein (exercises), last 20%" in "\n".join(pg._bring_back(de.cards())), "…a weak saved card with the address that opens it (115)")
+    check("pg._bring_back(cards, tandem=True)" in Path(A.__file__).read_text(encoding="utf-8"), "…and the Coach's dossier asks for the teacher's lines")
+
+    # The pages' own context (115, 134, 135): Saved says how many and points to the lookup; a saved card's attempt as
+    # text with its errors; a card's dialogue on the Speak page says whose it is.
+    dj = js["drills.js"]
+    check("cards kept to do again: the Playground's and the teacher's" in dj and "look_up saved lists them with ids" in dj and "Playground cards to do again" not in dj,
+          "the Saved page's context: what it holds, how many, the lookup")
+    check("JSON.stringify(attempt)" not in dj and "attemptText(attempt)" in dj and "\\nErrors:\\n" in dj and "get_result saved:${d.id}" in dj,
+          "a saved card's context: the attempt as text, its errors before its answer; in Tandem the card a lookup away (134)")
+    check("your card's dialogue: its review goes back to your card" in js["speak.js"], "a card's guided dialogue on the Speak page says whose it is (135)")
+    check("look_up playground lists them" in js["playground.js"], "the Playground's home in Tandem says its sessions run outside it (117)")
+
+
+def repair_round(tmp, A, day):
+    """The reviewers' problems with the knowledge round, each where it has to hold: addresses with a list or a topic open
+    (and the page reads the topic whole); a submission's report is a line or two with its id, never the wrong answers nor a
+    unit's whole standing, and its lookup has every kind of row; a lookup keeps every line within its cap; long lists say
+    how to get the rest; page sections have caps of their own; a part's address follows the learner; the wordings."""
+    import subprocess
+    import tandem_know as K
+    from deutsch import goals_needed, TESTOUT_GOALS
+    de = api(tmp / "rr1")
+    ag = de.agentic
+    coach = ag.coach()
+    de.post("ag/enter", {})
+    call = lambda name, **i: ag.tool(name, i)
+    href_of = lambda scope: next((p["href"] for p in ag.day_cards()["pages"] if p["scope"] == scope), None)
+    units = {uid: de.unit(uid) for uid in de.order if de.unit(uid)}
+
+    # Vocabulary on several units or levels (page_card's pattern took no comma); ?weak with none weak says so.
+    for h in ("#/de/vocab?units=a1-01,a1-02", "#/de/vocab?units=a1-01,a1-02&which=weak&amount=30", "#/de/vocab?levels=A1,A2"):
+        r = call("open_page", href=h)
+        check(not r["isError"] and href_of("vocab") == h, f"open_page {h}: the Vocabulary card, at that exercise ({r['text'][:100]})")
+    r = call("open_page", href="#/de/vocab?weak")
+    check(not r["isError"] and "they have none yet" in r["text"], f"…?weak with no weak words says the page shows its list ({r['text'][:120]})")
+
+    # A topic written as text: one address, encoded (page_label's _query); the page reads it whole (core.js raw route).
+    for h, frag in (("#/de/speak?show=free&level=A2&topic=Mein letzter Urlaub", "topic=Mein%20letzter%20Urlaub"),
+                    ("#/de/input?kind=listen&level=A1&topic=Im Café", "topic=Im%20Caf%C3%A9"),
+                    ("#/de/input?kind=read&level=A1&topic=Essen, Trinken", "topic=Essen%2C%20Trinken"),
+                    ("#/de/input?kind=read&topic=Wie%20geht's%3F", "topic=Wie%20geht%27s%3F"),
+                    ("#/de/input?kind=read&level=A1&topic=Essen%20%26%20Trinken", "topic=Essen%20%26%20Trinken")):
+        r = call("open_page", href=h)
+        check(not r["isError"] and frag in (href_of(A.page_key(h)) or ""), f"open_page {h}: opens, its topic one encoded address ({r['text'][:90]}; {href_of(A.page_key(h))})")
+    main = (HERE.parent.parent / "static" / "js" / "main.js").read_text(encoding="utf-8")
+    core = (HERE.parent.parent / "static" / "js" / "core.js").read_text(encoding="utf-8")
+    got = {}
+    for start, h in (("^\\/de\\/speak(", "#/de/speak?show=free&level=A2&topic=Arbeit%20%26%20Freizeit"),
+                     ("^\\/de\\/input(", "#/de/input?kind=read&level=A1&topic=Essen%20%26%20Trinken")):
+        line = next(x for x in main.splitlines() if x.startswith("route(/" + start))
+        rx, raw = line[len("route("):line.index("$/,") + 2], "{ raw: true }" in line
+        js = (f"const R = {rx}; const m = R.exec({json.dumps(h[1:])}); const a = [...m].slice(1).map((x) => (x === undefined || {str(raw).lower()} ? x : decodeURIComponent(x)));"
+              "console.log(JSON.stringify(Object.fromEntries(new URLSearchParams(a[1] || \"\")).topic));")
+        out = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30)
+        got[start] = json.loads(out.stdout) if out.returncode == 0 else out.stderr[:200]
+    check(list(got.values()) == ["Arbeit & Freizeit", "Essen & Trinken"] and "(x === undefined || r.raw ? x : decodeURIComponent(x))" in core,
+          f"…a topic with & reaches the Speak page's and Listen & read's form whole: their query isn't decoded before the page reads it ({got})")
+
+    # A practice test's Schreiben: never its task with the clock running (write.js counts down as it opens).
+    check("#/de/write?test=" not in json.dumps(A.TOOLS) and "#/de/tests/<id>?part=<part id>" in K.catalog(ag, "texts"),
+          "the tools and look_up texts give a practice test's Schreiben as the test at its part, Start theirs (84)")
+
+    # A submission's report: a line or two with its id (R45); the answers are its lookup's; no unit's whole standing.
+    uid = "b2-03"
+    gs = units[uid]["grammar"]
+    coach.on_turn("ag:t", "user", "Los.", None)
+    for i in range(14):
+        g = gs[i % len(gs)]
+        de.post(f"unit/{uid}/answer", {"key": f"{g['id']}:{i}", "ok": i % 3 == 0, "item": f"Ein ziemlich langer Satz mit einer Lücke ___ ({i}).",
+                                         "answer": f"falsch {i}", "expected": f"richtig {i}", "topic": g["title"]})
+    de.post(f"unit/{uid}/words", {"results": [{"de": w["de"], "grade": 1 if k < 4 else 3} for k, w in enumerate(units[uid]["words"][:10])], "end": True, "batch": 10})
+    sub = ag.handin(f"unit:{uid}")
+    t = sub["text"]
+    rid = re.search(r"get_result (handin:\S+)", t)
+    det = K.result(ag, rid.group(1)) if rid else ""
+    check(len(t) <= HANDIN_REPORT and all(f"Rule {g['id']}: " in t for g in gs[:2]) and "missed the first time" in t and "Ein ziemlich langer Satz" not in t and "Where it stands now" not in t
+          and det.count("Ein ziemlich langer Satz") >= 9, f"a busy grammar and words submission's report stays under {HANDIN_REPORT} characters: what, counts, the points "
+          f"missed by name, its sections, its id; each wrong answer is get_result's ({len(t)}: {t!r})")
+    (de.prog / "writing").mkdir(parents=True, exist_ok=True)
+    def text_rec(wid, **rec):
+        (de.prog / "writing" / f"{wid}.json").write_text(json.dumps({"id": wid, "ts": time.time(), "words": 60, "text": "Ich schreibe. " * 20,
+                                                                    "feedback": {"errors": [], "band": 2}, **rec}), encoding="utf-8")
+        t0 = time.time() - 0.5
+        logline(de, "write", rec.get("title") or "Free writing", id=wid, words=60)
+        return ag.report(t0)
+    rep = text_rec("w-free", kind="free", title="Free writing")
+    check(rep["text"] and "Where it stands now" not in rep["text"] and len(rep["text"]) < 400,
+          f"a result on no unit (a free text) reports without any unit's standing ({len(rep['text'])}: {rep['text']!r})")
+    rep = text_rec("w-pr", kind="pruefung", level="A1", label="E-Mail", title="Prüfung A1: Schreiben")
+    check(rep["receipts"] and rep["receipts"][0]["what"] == "Prüfung · Schreiben", f"a Prüfung's Schreiben is named so on its receipt, as its Sprechen is ({rep['receipts']})")
+    rep = text_rec("w-pt", kind="test", level="B1", label="Brief", title="Schreiben B1: Brief")
+    check(rep["receipts"] and rep["receipts"][0]["what"] == "Practice test · Schreiben", f"…a practice test's too ({rep['receipts']})")
+
+    # Each kind of row in a submission's lookup: drills, Real German (no "nothing wrong" where nothing can be), Sounds heard.
+    de.post(f"unit/{UID}/speak-drill", {"kind": "lines", "result": {"n": 6, "ok": 4, "missed": ["Ich heiße Anna.", "Wie heißen Sie?"]}})
+    sub = ag.handin(f"unit:{UID}/speak")
+    det = K.result(ag, re.search(r"get_result (handin:\S+)", sub["text"]).group(1))
+    check("Drill Your lines: 4 of 6 said" in det and f"get_result drill:{UID}/lines" in det and "Nothing in it was wrong" not in det,
+          f"get_result handin of a drill run: the drill, how many said, where the missed sentences are ({det!r})")
+    reals = units[UID]["real"]
+    de.post(f"unit/{UID}/real", {"url": reals[0]["url"], "minutes": 20})
+    de.post(f"unit/{UID}/real", {"url": reals[0]["url"], "undo": True})
+    sw = ag.stage_work(f"unit:{UID}/real")
+    seen = ag._since(de.state(), ag.data()).get("seen_in_passing") or ""
+    check("taken back" in sw and "marked done by them" not in sw and "taken back" in seen and "marked done by them" not in seen,
+          f"an item marked done then taken back reads only \"taken back\", on the panel line and in passing (67) ({sw!r}; {seen[:200]!r})")
+    de.post(f"unit/{UID}/real", {"url": reals[0]["url"], "minutes": 15, "note": "gut"})
+    sub = ag.handin(f"unit:{UID}/real")
+    check("get_result handin:" not in sub["text"], f"…a submission of what they say they did outside has no lookup footer: it would say nothing more ({sub['text']!r})")
+    claim = ag._claims(ag.data())[f"unit:{UID}/real"][-1]
+    det = K.result(ag, f"handin:unit:{UID}/real@{claim['upto']}")
+    check(reals[0]["title"][:30] in det and "Nothing in it was wrong" not in det, f"…its lookup names the item, never \"nothing wrong\" ({det!r})")
+    item1 = units[UID]["sounds"]["items"][1]["de"]
+    de.post(f"unit/{UID}/sounds/answer", {"i": 1, "ok": False, "answer": "die"})
+    sub = ag.handin(f"unit:{UID}/sounds")
+    det = K.result(ag, re.search(r"get_result (handin:\S+)", sub["text"]).group(1))
+    check(f'"{item1}" heard as "die"' in det and "they wrote" not in det, f"…Sounds' takes are what was heard, not written ({det!r})")
+
+    # Lookups within their cap without losing a line: a guided dialogue's every turn, a text's model answer.
+    (de.prog / "sessions").mkdir(parents=True, exist_ok=True)
+    long = "ein sehr langer Satz mit vielen Wörtern darin, " * 3
+    turns = [{"who": "partner", "text": "Hallo"}] + [{"who": "you", "text": long, "aid": {"task": "Say something long about the weather " * 2, "help": "guide"}} for _ in range(10)]
+    rec = {"id": "g-long", "ts": time.time(), "unit": "b2-03", "mode": "guided", "help": "guide", "title": "Lang", "minutes": 9, "turns": turns,
+           "debrief": {"band": 3, "summary": long * 2, "next_focus": long, "goals_met": [], "errors": [{"you_said": long, "better": long, "topic": "Satzbau"} for _ in range(8)],
+                       "turns": [{"n": k + 1, "ok": False, "said": long, "better": long, "notes": long} for k in range(10)]}}
+    (de.prog / "sessions" / "g-long.json").write_text(json.dumps(rec), encoding="utf-8")
+    r = call("get_result", id="speak:g-long")["text"]
+    tl = next((x for x in r.splitlines() if x.startswith("Turns: ")), "")
+    check(tl and "1. not right" in tl and ("10. not right" in tl or "more" in tl) and len(r) <= K.CAP and "Mistakes (8)" in r and "Next focus" in r,
+          f"get_result speak: a 10-turn guided dialogue, all wrong, 8 mistakes: the turn-by-turn review arrives within the cap (4) ({len(r)}: {tl[:160]!r})")
+    (de.prog / "writing" / "w-long.json").write_text(json.dumps({"id": "w-long", "ts": time.time(), "kind": "free", "words": 300, "text": long * 20, "task": long * 3,
+                                                               "feedback": {"summary": long * 3, "model_text": "Das Modell. " * 80, "next_focus": long, "band": 3,
+                                                                            "upgrades": [{"de": long} for _ in range(4)],
+                                                                            "errors": [{"wrong": long, "right": long, "topic": "Satzbau", "why": long} for _ in range(10)]}}), encoding="utf-8")
+    r = call("get_result", id="write:w-long")["text"]
+    check(len(r) <= K.CAP and "Their text:" in r and "The model answer" in r and "Corrections (10)" in r and ("cut to fit" not in r or "writing/w-long.json" in r),
+          f"get_result write: ten long corrections, the text and the model answer all arrive, cut inside, saying where the rest is (77) ({len(r)})")
+    check(K.capped("a\n" + "x" * 5000, 300).startswith("a\n") and "cut to fit" in K.capped("a\n" + "x" * 5000, 300) and len(K.capped("a\n" + "x" * 5000, 300)) <= 300,
+          "capped cuts inside an over-long line and says so, keeping the lines before it")
+    longest = max((u for u in units if "speak" in K.steps_of(de, u)), key=lambda u: len(call("get_unit", unit=u, step="speak")["text"]))
+    for kind, _, _ in K.speak_drills(units[longest]):
+        de.post(f"unit/{longest}/speak-drill", {"kind": kind, "result": {"n": 9, "ok": 5, "misheard": 1, "missed": ["x"]} if kind != "talk" else
+                {"prompt": "Talk", "takes": [{"limit": 45, "secs": 40, "words": 30, "wpm": 45, "pauses": 3, "longest": 2, "text": "Ich."} for _ in range(3)]}})
+    for sid, mode in (("s-g1", "guided"), ("s-m1", "mission")):
+        (de.prog / "sessions" / f"{sid}.json").write_text(json.dumps({"id": sid, "ts": time.time(), "unit": longest, "mode": mode, "help": "model" if mode == "guided" else None,
+                                                                      "title": "T", "minutes": 8, "goals": [{"n": k, "text": "g"} for k in range(1, 6)], "turns": turns,
+                                                                      "debrief": {"band": 2, "goals_met": [1, 2], "errors": [{"you_said": "a", "better": "b"}] * 5,
+                                                                                  "turns": [{"n": 1, "ok": True}]}}), encoding="utf-8")
+        logline(de, "speak", "T · 8 min", id=sid, turns=10, mins=8, mode=mode, unit=longest)
+    sp = call("get_unit", unit=longest, step="speak")["text"]
+    check(len(sp) <= K.CAP and "cut to fit" not in sp and "- Mission" in sp and "- Say it again" in sp, f"get_unit speak on the longest unit ({longest}), every part's state filled: whole, within the cap ({len(sp)})")
+
+    # Long lists say how to get the rest: every C1 word bank pack can be found through look_up.
+    ids, off, pages, worst = [], 0, 0, ""
+    while pages < 10:
+        r = call("look_up", what="word_bank", level="C1", offset=off)["text"]
+        worst = max(worst, r, key=len)
+        ids += re.findall(r"^- ([a-z0-9-]+): ", r, re.M)
+        m = re.search(r"\+(\d+) more: look_up word_bank level C1 offset (\d+)", r)
+        pages += 1
+        if not m:
+            break
+        off = int(m.group(2))
+    allc1 = [p["id"] for p in de.wordbank()["C1"]]
+    check(sorted(ids) == sorted(allc1) and pages > 1 and len(worst) <= K.CAP and "cut to fit" not in worst and "more lines than fit" not in worst, f"look_up word_bank C1: every one of its {len(allc1)} packs, a page at a time, each page saying how to get the next (26) ({len(ids)}, {pages} pages)")
+    check(K.paged(list("abcde"), 0, "look_up x", 2) == ["a", "b", "+3 more: look_up x offset 2"] and K.more([1, 2, 3], 2) == " +1 more", "…the paging and the count of the rest")
+
+    # A word-order exercise has no prompt: what was asked is its words (the Check, the written test).
+    bad = [(u, g["id"], i) for u, x in units.items() for g in x.get("grammar") or [] for i, ex in enumerate(g.get("exercises") or [])
+           if not str(ex.get("prompt") or " / ".join(ex.get("words") or [])).strip()]
+    uj, pj = (HERE.parent / "static" / "js" / "unit.js").read_text(encoding="utf-8"), (HERE.parent / "static" / "js" / "path.js").read_text(encoding="utf-8")
+    check(not bad and 'item: r?.item || items[i].ex.prompt || (items[i].ex.words || []).join(" / ")' in uj and "expected: r.expected, item: r.item };" in uj
+          and 'item: x?.item || items[i].ex.prompt || (items[i].ex.words || []).join(" / ")' in pj,
+          f"every exercise type gives what was asked (an order exercise its words), and the Check and the written test send it (98) ({bad[:3]})")
+    check('"": they' not in "\n".join(K.wrong_lines({"wrong": [{"item": "", "answer": "Sie wohnen wo?", "expected": "Wo wohnen Sie?"}]})),
+          "…a try kept before that prints no empty quotes")
+
+    # A saved card: what it asks, its key and the last attempt's answers, in its lookup (115, 134).
+    spec = {"type": "exercises", "title": "Den oder der?", "level": "A1", "intro": "Fill in.", "focus": ["Akkusativ"],
+            "items": [{"type": "gap", "prompt": f"Ich sehe ___ Mann ({k}).", "answers": ["den"]} for k in range(4)]}
+    did = de.post("pg/drills/save", {"spec": spec})[1]["drill"]["id"]
+    de.post("pg/drills/attempt", {"id": did, "result": {"score": 0.5, "summary": "2/4", "answers": [{"ok": k % 2 == 0, "answer": "den" if k % 2 == 0 else "der"} for k in range(4)]}})
+    r = call("get_result", id=f"saved:{did}")["text"]
+    check('1. Ich sehe ___ Mann (0). → den; they: "den" ✓' in r and '2. Ich sehe ___ Mann (1). → den; they: "der" ✗' in r and len(r) <= K.CAP,
+          f"get_result saved: each item asked, its key and what they answered last (115, 134) ({r[:300]!r})")
+
+    # get_card on a page with no Submit: no submissions counted (93, 150).
+    r = call("open_page", href=f"#/de/unit/{UID}/check")
+    gc = call("get_card", ref=re.search(r"\((ag-\d{8}#\d+)\)", r["text"]).group(1))["text"]
+    check("Submitted that day" not in gc and "\n\n" not in gc, f"get_card on a Check's card: no \"Submitted that day: 0 times\" (its parts report themselves) ({gc!r})")
+
+    # Test out's conversation: the mission's first goals, as deutsch runs it (104, 81); its receipt says Test out (105).
+    n_goals = min(TESTOUT_GOALS, len(units[UID]["speak"]["goals"]))
+    to = call("get_unit", unit=UID, step="testout")["text"]
+    check(f"first {n_goals} goals ({goals_needed(n_goals)} needed)" in to and "its goals met" not in to, f"get_unit testout: the conversation on the mission's first goals ({to[:400]!r})")
+    (de.prog / "sessions" / "to-1.json").write_text(json.dumps({"id": "to-1", "ts": time.time(), "unit": UID, "mode": "mission", "testout": True, "title": "T",
+                                                                "turns": turns[:3], "goals": [], "debrief": {"band": 1, "goals_met": [], "errors": []}}), encoding="utf-8")
+    t0 = time.time() - 0.5
+    logline(de, "speak", "T · 5 min", id="to-1", turns=2, mins=5, mode="mission", unit=UID)
+    rc = ag.report(t0)["receipts"]
+    check(any(x["href"] == "#/de/speak/to-1" and x["what"] == "Test out" for x in rc), f"Test out's conversation's receipt says Test out, as its text's does (105) ({rc})")
+
+    # A reminder on a unit's speak section: a conversation with how it went and its id, a drill run.
+    rid_ = ag.apply_plan([{"op": "remind", "text": "Speak again", "in_days": 3, "target": {"unit": UID, "section": "speak"}}])["applied"][0]["id"]
+    x = next(x for x in ag.data()["timeline"] if x["id"] == rid_)
+    ag._mutate(lambda d: [y.update(created=time.time() - 60) for y in d["timeline"] if y["id"] == rid_])
+    goals = [{"n": 1, "text": "a"}, {"n": 2, "text": "b"}, {"n": 3, "text": "c"}]
+    (de.prog / "sessions" / "m-2.json").write_text(json.dumps({"id": "m-2", "ts": time.time(), "unit": UID, "mode": "mission", "title": "T", "turns": turns[:4],
+                                                               "stats": {"turns": 3}, "goals": goals, "debrief": {"band": 1, "goals_met": [1, 2], "errors": []}}), encoding="utf-8")
+    de.post(f"unit/{UID}/speak-drill", {"kind": "lines", "result": {"n": 6, "ok": 6}})
+    ag.sweep()
+    notes = " ".join(n["text"] for n in item(de, rid_)["notes"] or [])
+    check(re.search(r"had the unit's conversation \(2 of 3 goals met, 2 needed, \d+% of 70%; speak:m-2\)", notes) and f"{UID} · lines" in notes,
+          f"a reminder on the speak section notes a conversation with its goals, score and id, and a drill run (problem 8) ({notes[:300]!r})")
+
+    # Speech recognition missing: said in the heads of Speak and Sounds, and when a drill or Sounds is opened (20).
+    real_stt = de.stt
+    try:
+        de.stt = type("Missing", (), {"status": lambda self: {"state": "missing"}})()
+        sp, so = call("get_unit", unit=UID, step="speak")["text"], call("get_unit", unit=UID, step="sounds")["text"]
+        r1, r2 = call("open_page", href=f"#/de/unit/{UID}/sounds")["text"], call("open_page", href=f"#/de/unit/{UID}/speak?part=lines")["text"]
+        r3 = call("open_page", href=f"#/de/unit/{UID}/speak?part=mission")["text"]
+        check(all("isn't set up" in x for x in (sp, so, r1, r2)) and "isn't set up" not in r3,
+              "speech recognition missing: get_unit speak and sounds say so, and open_page on Sounds or a drill (not on a conversation, which can be typed)")
+    finally:
+        de.stt = real_stt
+
+    # The Vocabulary address beside a unit's words: the ones they have met while some aren't (34).
+    de.post(f"unit/{UID}/words", {"results": [{"de": w["de"], "grade": 3} for w in units[UID]["words"][:5]], "batch": 5})
+    met = sum(1 for w in units[UID]["words"] if K.word_states(de, [w])["new"] == [])
+    wu = call("get_unit", unit=UID, step="words")["text"]
+    check(f"Vocabulary on the {met} words they have met" in wu and f"which=review&amount={met}" in wu and "which=all" not in wu
+          and K.vocab_part("a1-01", 60, 60)["href"].endswith("which=all&amount=60") and "review: already in Review" in K.catalog(ag, "vocabulary"),
+          f"get_unit words: Vocabulary on the words met while some aren't, every word once all are; look_up vocabulary says what which= means ({met})")
+
+    # The wordings the teacher reads, corrected in place (37, 6), and the say-it-again truth (11).
+    sysp = coach.system_prompt()
+    check("held 3+ weeks" not in sysp and "stable 3+ weeks in Review" in sysp and "Sounds, Speak drills or Real German" in A.AG_PROMPT
+          and "never a review card or a section" in A.COURSE_MAP["words-review"] and sysp.count("never guess from the content files") == 1
+          and "never guess" not in json.dumps(A.TOOLS), "the dossier's known words, the Submit list with the Speak drills, Vocabulary's line, \"never guess\" said once")
+    check("has no Submit" in A.SPEAK_SUBMIT and "no Submit there" in call("get_unit", unit=UID, step="speak")["text"],
+          "Say it again is said to be done on the conversation's own card, which has no Submit (11)")
+
+    # A part's address follows the learner off it (the Speak step never sleeps; Listen only; a block's tab and run) (12, 64, 55).
+    sk = uj.split("async function speakStep")[1].split("/* ===")[0]
+    rd = uj.split("function read(body, ctx)")[1].split("/* ===")[0]
+    spj = (HERE.parent / "static" / "js" / "sheet-practice.js").read_text(encoding="utf-8")
+    check("history.replaceState(null, \"\", `#/de/unit/${id}/speak`)" in sk and "if (!drill) { keepHelp(); settle(); }" in sk and "settle();\n    store.set(ownKey(\"guided.help\")" in sk
+          and "mounted = true;" in sk and '`#/de/unit/${id}/read${hideText ? "?part=listen" : ""}`' in rd
+          and "`#/de/grammar/sheets/${sheet}/${bid}/practice`" in spj and spj.count("settle();") >= 4,
+          "a part's address follows the learner: a drill closed or a help picked, Listen only, a block's tab or run, as the grammar step's switch does")
+
+    # The course section: only its lines that moved, and no rule ids.
+    coach.on_turn("ag:t", "user", "Weiter.", None)
+    page = {"panel": "nothing open: the chat alone"}
+    first = coach.context_block(page, "x", "", {}, "", session="s1")
+    de.post(f"unit/{de.current_unit(de.state())}/answer", {"key": f"{units[de.current_unit(de.state())]['grammar'][0]['id']}:0", "ok": True, "item": "x", "topic": "y"})
+    nxt = coach.context_block(page, "x", "", first[4], "", session="s1")
+    course = nxt[0].split("course:")[1].split("\n" + "open card")[0] if "course:" in nxt[0] else ""
+    check("course" in nxt[2] and "the rest: as in my last message" in course and "current unit:" not in course and "grammar rules" not in first[0],
+          f"course after one answer: only the line that moved, the rest said to be as before; no rule ids ({course[:300]!r})")
+    third = coach.context_block(page, "x", "", nxt[4], "", session="s1")
+    check("course" not in third[2], "…and the next message, nothing moved, doesn't send it again")
+
+    # A part's id said once when it is its name; an overflow note names the call that gets the rest.
+    real_listing = de.tests.listing
+    try:
+        de.tests.listing = lambda: {"tests": [{"id": "t1", "title": "T", "exam": "Goethe", "level": "B1", "parts": [
+            {"id": "lesen", "part": "lesen", "best": None}, {"id": "teil-2", "part": "hoeren", "best": 0.5}]}]}
+        pt = K.catalog(ag, "practice_tests")
+    finally:
+        de.tests.listing = real_listing
+    check("lesen not tried" in pt and "lesen lesen" not in pt and "teil-2 hoeren best 50%" in pt and "look_up word_bank with a level" in K.capped("x\n" + "y" * 4000, 300, "look_up word_bank with a level"),
+          f"look_up practice_tests says a part's id once when it is its name; a cut answer names where the rest is ({pt[-120:]!r})")
+
+    # Page sections have caps of their own (R45): a catalog a page holds is cut there, saying where the whole is.
+    pk = {"panel": "card 1 of today on stage: \"Word bank C1\", a page of the course.", "page": "The C1 word bank",
+          "packs": "; ".join(f"{p['title']} ({p['id']}): 0 of {len(p['words'])} learned" for p in de.wordbank()["C1"]), "words": "x, " * 1500}
+    blk = coach.context_block(pk, "x", "", {}, "", session="s2")[0]
+    pline = next((x for x in blk.splitlines() if x.startswith("packs: ")), "")
+    check(len(pk["packs"]) > 6000 and len(pline) <= A.PAGE_CAP + 200 and "look_up" in pline and len(blk) <= CONTEXT_BUDGET,
+          f"a page's catalog (the C1 word bank's packs, {len(pk['packs'])} characters) is cut to its cap with where the rest is; the block stays in budget ({len(pline)}, {len(blk)})")
+    wb, pa, ex = ((HERE.parent / "static" / "js" / f"{n}.js").read_text(encoding="utf-8") for n in ("wordbank", "path", "explainers"))
+    check("look_up word_bank level ${L}" in wb and "(sets and tests with their ids: look_up pruefung)" in pa and "[${x.id}]" not in pa.split("const pruefung =")[1][:600]
+          and "(ids: look_up explainers)" in ex and "${u.grammar.length} on this step" in uj,
+          "the word bank, the Prüfung, the explainers and the grammar step tell what is live, with the lookup that lists the rest (20, 107)")
+
+
+# The budgets (R45): the system prompt and what one message carries. Measured on 6 Dec 2026, before the teacher's
+# knowledge was built: AG_PROMPT 22,392 characters; a busy learner's whole context block 4,129. The map of the course's
+# parts is the prompt's share of that knowledge (2,804 characters); what's left is the allowance for the areas' lines.
+# Anything more is a lookup: get_unit, look_up, get_result (tandem_know.py).
+PROMPT_BUDGET = 27000
+CONTEXT_BUDGET = 4600
+# Paid on every turn as well (measured on 6 Dec 2026 before this knowledge: the tools 14,163 characters as JSON, the planner's
+# prompt 7,433, a busy learner's rendered system prompt about 37,700): the four lookup tools and the map came with it.
+TOOLS_BUDGET = 19600
+PLAN_BUDGET = 10700
+SYSTEM_BUDGET = 44500
+# A busy submission's report, characters at most: what it was, counts, the points missed by name, its sections, its id
+# (a B2 unit's grammar on two rules and a batch of words with four missed: 607 characters; the same at the start of this
+# round, with the wrong answers and the units' standing, about 2,900).
+HANDIN_REPORT = 640
+
+
+def busy_learner(tmp, day):
+    """A learner in the middle of a day: a page card on stage with work on it, a card of the teacher's open, practice
+    seen in passing, a submission the message carries, due reminders, waiting ones, tasks and a scratchpad. -> (coach,
+    the page's context, the first block, the next one)."""
+    de = api(tmp / "busy")
+    ag, coach = de.agentic, de.agentic.coach()
+    de.post("ag/enter", {})
+    u = de.unit(UID)
+    g0 = u["grammar"][0]["id"]
+    ag.apply_plan([{"op": "scratch", "text": ("Working through Hallo! with them: words held back on 4, grammar ready but shaky on "
+                                              "sein/heißen; wants short turns in the evening. Probe the verb endings again on "
+                                              "Thursday. ") * 3}])
+    ag.apply_plan([{"op": "remind", "text": f"Re-test the verb endings of {UID} ({k})", "on": day.d.isoformat(),
+                    "target": {"unit": UID, "section": "grammar"}} for k in range(3)])
+    ag.apply_plan([{"op": "remind", "text": f"Bring back the numbers, part {k}", "in_days": 2 + k} for k in range(8)])
+    ag.apply_plan([{"op": "task", "text": f"Unit {UID}: the grammar step's second rule, then its practice ({k})",
+                    "why": "the next open section", "target": {"unit": UID, "section": "grammar"}} for k in range(4)])
+    coach.on_turn("ag:t", "user", "Hallo!", None)
+    for i in range(8):
+        de.post(f"unit/{UID}/answer", {"key": f"{g0}:{i}", "ok": i % 3 != 0, "item": f"Satz {i} ___.", "answer": f"a{i}", "expected": f"k{i}", "topic": "Verben"})
+    de.post(f"unit/{UID}/words", {"results": [{"de": w["de"], "grade": 3} for w in u["words"][:5]], "batch": 5})
+    for i in range(3):
+        de.log_answer(f"read:{UID}", i != 1, {"item": f"Frage {i}", "answer": "x", "expected": "y"}, key=i)
+    cards = de.cards()
+    for cid in list(cards)[:6]:
+        de.log_review(cards[cid], 3, "review", {})
+    ag.add_card({"type": "exercises", "title": "sein und heißen", "level": "A1", "intro": "Fill the gaps.",
+                 "items": [{"type": "gap", "prompt": f"Ich ___ Anna ({k}).", "answers": ["heiße"]} for k in range(4)]})
+    ag.page_card(f"#/de/unit/{UID}/grammar", "teacher", f"{de.meta[UID]['title']} · Grammar")
+    sub = ag.handin(f"unit:{UID}/read")
+    # (the grammar step's own sections as unit.js sends them in Tandem, setContext and common.js exerciseContext)
+    page = {"page": f"Unit {UID} · Grammar step (Hallo!)", "rules": f"{len(u['grammar'])} on this step, one tab each (ids and parts: get_unit {UID} grammar)",
+            "rule_on_screen": f"{u['grammar'][0]['title']} [{g0}]", "showing": "its Exercises, More practice open below them",
+            "this_rule": "6 of its 8 step exercises answered, 4 right; More practice 0 of 12 answered", "step": "6 of the step's 16 exercises answered (80% marks the step done)",
+            "exercise": "Fill the gap: Ich ___ aus Berlin. (kommen)", "rule": u["grammar"][0]["title"], "state": "answered: \"kommst\", wrong; the key stays hidden",
+            "panel": f'card 2 of today on stage: "Hallo! · Grammar", a page of the course (#/de/unit/{UID}/grammar), which you opened.',
+            "stage_scope": f"unit:{UID}/grammar", "card_progress": "Your card that is open, not on stage now: 1 of 4 answered: 1. \"heiße\" (right)",
+            "handed_in": [{"scope": sub["scope"], "from": sub["from"], "upto": sub["upto"]}]}
+    first = coach.context_block(dict(page), "Hallo! · Grammar", "", {}, "", session="s1")
+    coach.on_turn("ag:t", "user", "Und jetzt?", None)
+    de.post(f"unit/{UID}/answer", {"key": f"{g0}:9", "ok": True, "item": "Satz 9 ___.", "answer": "a", "expected": "a", "topic": "Verben"})
+    nxt = coach.context_block({k: v for k, v in page.items() if k != "handed_in"}, "Hallo! · Grammar", "", first[4], "", session="s1")
+    return coach, page, first, nxt
+
+
+def budgets(tmp, A, day):
+    """The lean context's two budgets (R45): the system prompt with its map, and what one message carries for a busy
+    learner (the whole block, as after a summary or a day's first message; and the next one, only what changed)."""
+    coach, page, first, nxt = busy_learner(tmp, day)
+    prompt = len(A.AG_PROMPT.replace("{course_map}", A.course_map()))
+    rendered = len(coach.system_prompt())
+    tools, plan = len(json.dumps(A.TOOLS)), len(A.PLAN_SYSTEM)
+    print(f"info  sizes: AG_PROMPT with its map {prompt} (budget {PROMPT_BUDGET}); the rendered system prompt {rendered} (budget {SYSTEM_BUDGET}); "
+          f"the tools {tools} (budget {TOOLS_BUDGET}); PLAN_SYSTEM {plan} (budget {PLAN_BUDGET}); a busy learner's context block {len(first[0])} "
+          f"(budget {CONTEXT_BUDGET}), the next message's {len(nxt[0])}")
+    check(prompt <= PROMPT_BUDGET, f"AG_PROMPT stays within its budget: {prompt} of {PROMPT_BUDGET} characters (a fact for one unit is a lookup, not a line here)")
+    check(rendered <= SYSTEM_BUDGET, f"a busy learner's rendered system prompt (the catalog, the dossier) stays within its budget: {rendered} of {SYSTEM_BUDGET}")
+    check(tools <= TOOLS_BUDGET, f"the tools' definitions, paid every turn, stay within their budget: {tools} of {TOOLS_BUDGET} (an address's options are the lookups')")
+    check(plan <= PLAN_BUDGET, f"the planner's prompt stays within its budget: {plan} of {PLAN_BUDGET}")
+    check(all(len(x) <= A.PAGE_CAP + 200 for k, x in ((k, "\n".join(__import__("tutor_base").readable({k: v}))) for k, v in page.items()
+                                                       if k not in A.PAGE_BIG and k not in ("panel", "stage_scope", "handed_in"))),
+          "…each of the page's own sections within its cap (A.PAGE_CAP; the text being worked on A.PAGE_BIG_CAP)")
+    check(first[1] == "full" and len(first[0]) <= CONTEXT_BUDGET,
+          f"a busy learner's whole context block stays within its budget: {len(first[0])} of {CONTEXT_BUDGET} characters (no inventories or result detail per message)")
+    check(nxt[1] == "changes" and len(nxt[0]) < len(first[0]) // 2, f"…and the next message carries only what changed ({len(nxt[0])}: {nxt[2]})")
+    check(all(x not in first[0] for x in ("Parts:", "get_unit with that step", "Daily time goal")), "…none of the lookups' answers ride along")
 
 
 if __name__ == "__main__":

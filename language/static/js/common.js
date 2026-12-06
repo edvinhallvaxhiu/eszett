@@ -703,7 +703,7 @@ mediaCheck(() => speaking()); // (the German voice playing counts, whatever the 
 
 /* ---------- Tandem: a sitting that reached its end, and submitting ---------- */
 // (Tandem is a class on #app, teacher-mode.js: read here, so this module doesn't import the assistant.)
-const inTandem = () => !!document.getElementById("app")?.classList.contains("teacher-mode");
+export const inTandem = () => !!document.getElementById("app")?.classList.contains("teacher-mode");
 /** In Tandem, a page whose sitting reached its end says so (agentic.py ACTIVITY "sitting"): Review's or Vocabulary's
     queue empty, an exercise set's last one answered. It sends the teacher nothing: it is what the learner's Submit
     says of the set (how many, how many right, its active time), or what the next message carries in passing.

@@ -410,7 +410,11 @@ class TestBank:
                 de.level_part(st, pack["level"], part["part"], score, f"practice test {tid}")
                 de.save(st)
                 parts = de.level_parts(st, pack["level"])
-            de.log("tests", f"{tid} {part['id']}: {round(score * 100)}%")
+            # (which test, part and attempt, and how it went: Tandem's report names them, and its teacher reads the attempt
+            # back by its time, get_result tests:<test>@<ts>)
+            de.log("tests", f"{tid} {part['id']}: {round(score * 100)}%", test=tid, part=part["id"], part_kind=part["part"], attempt=len(rec["attempts"]) - 1,
+                   at=int(attempt["ts"]),
+                   **{k: attempt[k] for k in ("right", "total", "secs", "task") if isinstance(attempt.get(k), int) and not isinstance(attempt.get(k), bool)})
         return {"attempt": len(rec["attempts"]) - 1, "best": rec["best"][part["id"]], "parts": parts,
                 **({"part_score": score, "tasks": rec["tasks"][pid]} if by_task(part) else {})}
 

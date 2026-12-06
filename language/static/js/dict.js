@@ -2,8 +2,8 @@
 // or any of its forms, by English meaning, or by a guess at the spelling; an entry shows its meanings with examples,
 // its forms (conjugation, cases, declension) and its related words. Reading only: it writes nothing.
 // The same search over any page: lookup.js (⌘K).
-import { $, esc, icon, ICONS, bar, toast, kbd } from "/js/core.js";
-import { de, sayBtn, stopSpeaking, studyKind } from "./common.js";
+import { $, esc, icon, ICONS, bar, toast, kbd, pageContext } from "/js/core.js";
+import { de, sayBtn, stopSpeaking, studyKind, deThread } from "./common.js";
 
 const EXAMPLES = ["gehen", "ging", "Häuser", "train station", "Schmeterling", "besser"];
 const VIA = { form: (r) => `form: ${esc(r.matched)}`, alike: () => "similar", part: (r) => (r.matched ? `from: ${esc(r.matched)}` : "in your phrase") };
@@ -135,6 +135,10 @@ export async function render(view, word) {
       const also = d.entries[0].also || [];
       entry.innerHTML = d.entries.map(entryCard).join("") + (also.length ? `<p class="muted small dict-also">Also: ${links(also)}</p>` : "")
         + `<p class="muted small dict-source">From <a href="https://en.wiktionary.org/wiki/${encodeURIComponent(w)}#German" target="_blank" rel="noopener">Wiktionary</a>, CC BY-SA.</p>`;
+      // (the assistant's view, Tandem's teacher's too: the word on screen and its first meanings)
+      const e0 = d.entries[0];
+      pageContext.set(() => ({ label: `Deutsch · Dictionary · ${w}`, thread: deThread(), context: { page: "Deutsch hub: the Dictionary (offline, Wiktionary's data)",
+        word: `${e0.article ? e0.article.split(" / ")[0] + " " : ""}${w} (${e0.kind}): ${e0.senses.slice(0, 3).map((x) => x.gloss).join("; ")}` } }));
       const hash = "#/de/dict/" + encodeURIComponent(w);
       if (location.hash !== hash) history[push ? "pushState" : "replaceState"](null, "", hash); // (Back returns to the word before)
       $(".page", view).scrollTop = 0;

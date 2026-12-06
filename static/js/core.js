@@ -312,19 +312,28 @@ export const chip = (text, cls = "") => `<span class="chip ${cls}">${esc(text)}<
 /* ================= page context for the assistant ================= */
 // The active page registers a provider; the assistant calls it when the learner sends.
 let contextProvider = null;
+// Something shown over the page for a moment (an explainer played in a dialog, explainers.js openCard): its lines join the
+// page's while it is open, so a question asked meanwhile is read with it. Cleared when it closes.
+let contextOver = null;
 export const pageContext = {
   set(fn) { contextProvider = fn; document.dispatchEvent(new CustomEvent("context-change")); },
   get() {
-    try { return contextProvider ? contextProvider() : null; } catch (e) { console.warn(e); return null; }
+    try {
+      const c = contextProvider ? contextProvider() : null;
+      return c && contextOver ? { ...c, context: { ...(c.context || {}), ...contextOver } } : c;
+    } catch (e) { console.warn(e); return null; }
   },
   changed() { document.dispatchEvent(new CustomEvent("context-change")); },
+  over(lines) { contextOver = lines || null; this.changed(); },
 };
 
 /* ================= router ================= */
 const routes = [];
 let current = null;
 let navSeq = 0, shownSeq = 0; // the latest navigation, and the latest one whose page finished loading
-export function route(pattern, load) { routes.push({ pattern, load }); }
+// raw: the captures are handed over as they are in the address (a query its page reads with URLSearchParams, which
+// decodes it once: decoded here first, a topic's "%26" would split it at "&").
+export function route(pattern, load, { raw = false } = {}) { routes.push({ pattern, load, raw }); }
 export function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
 
 /* ---------- pages side by side: Tandem's cards ----------
@@ -450,7 +459,7 @@ export async function render(again) {
     setTimeout(() => { if (seq === navSeq && shownSeq !== seq && box.firstElementChild === was) box.innerHTML = `<div class="page-loading"><span class="spark spin">${ICONS.spark}</span></div>`; }, 400);
     markNav(hash);
     try {
-      const page = await r.load(box, ...(m || []).slice(1).map((x) => (x === undefined ? x : decodeURIComponent(x))));
+      const page = await r.load(box, ...(m || []).slice(1).map((x) => (x === undefined || r.raw ? x : decodeURIComponent(x))));
       if (seq !== navSeq) return superseded(page, box);
       current = page || null;
     } catch (e) {

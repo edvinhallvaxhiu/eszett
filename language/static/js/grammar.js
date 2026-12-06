@@ -1,7 +1,7 @@
 // Deutsch · Grammar: every grammar point of the course, by theme or by level, with how you're doing on each and the
 // mistakes you keep making; a point opens on its own page to read, practise (in its unit) or ask about.
 import { $, $$, esc, icon, ICONS, renderMarkdown, pageContext, bar, store, ago, toast } from "/js/core.js";
-import { de, studyKind, deThread, ownKey, LEVEL_NAME, LEVELS, fold as foldCard, exerciseContext } from "./common.js";
+import { de, studyKind, deThread, ownKey, LEVEL_NAME, LEVELS, fold as foldCard, exerciseContext, inTandem } from "./common.js";
 import { ask } from "/js/assistant.js";
 import { tabs, wireTabs, cardRow, tripRow, wireSeeChips } from "./explainers.js";
 import { freshExercises } from "./grammar-practice.js";
@@ -24,7 +24,8 @@ const foldQ = (s) => fold(s).replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue
 const pct = (p) => (p.done ? p.right / p.done : 0);
 const progressLine = (p) => (p.done ? `${p.done}/${p.total} · ${Math.round(pct(p) * 100)}% right` : "not started") + (p.last ? ` · ${ago(p.last * 1000)}` : "");
 const href = (p) => `#/de/grammar/${p.unit}/${p.id}`;
-const askTopic = (topic) => ask(`I keep making mistakes with "${topic}". Explain it simply with examples, then give me 3 quick sentences to try.`);
+// (in Tandem the teacher gives exercises as cards, never in the chat: the question asks only for the explanation)
+const askTopic = (topic) => ask(`I keep making mistakes with "${topic}". Explain it simply with examples${inTandem() ? "." : ", then give me 3 quick sentences to try."}`);
 /** The course order within the themes: the list's default order, and the point page's prev/next. */
 const ordered = (d) => d.themes.flatMap((t) => d.points.filter((p) => p.theme === t.key));
 
@@ -108,7 +109,8 @@ async function list(view) {
   } catch {}
   pageContext.set(() => ({ label: "Deutsch · Grammar", thread: deThread(),
     context: { page: "Deutsch hub: grammar reference (all points by theme or level)", filters: `${f.st}, ${f.level}, by ${f.group}${f.q ? ", search " + f.q : ""}`,
-      needs_work: pts.filter((p) => state(p) === "work").map((p) => p.title).slice(0, 8).join("; ") || "none" },
+      needs_work: pts.filter((p) => state(p) === "work").map((p) => `${p.title} [${p.unit}/${p.id}]`).slice(0, 8).join("; ") || "none",
+      trips_you_up: trips.map((m) => `${m.topic}${m.unit ? ` [${m.unit}/${m.point}]` : ""} ${m.n}×`).join("; ") || "none" },
     suggestions: ["Explain the four cases simply.", "When do I use Perfekt vs Präteritum?", "Give me a table of adjective endings."] }));
 }
 
@@ -164,9 +166,13 @@ async function point(view, uid, gid, tab) {
   $("#gr-ask", view).onclick = () => ask(`Explain "${p.title}" (${p.level}) again more simply, with 3 new examples.`);
   $$(".ask-topic", view).forEach((b) => (b.onclick = () => askTopic(b.dataset.topic)));
   wireVideo(view);
+  // (what the teacher reads beside the rule: its explainers by id, the video, and its practice set as it stands)
+  const set = () => { const host = $('[data-panel="exercises"]', view); return started ? $("#gp-count", host)?.textContent || "being written by Claude" : "not opened yet"; };
   pageContext.set(() => ({ label: "Deutsch · Grammar · " + p.title, thread: deThread(),
-    context: { page: on === "exercises" ? "Deutsch hub: one grammar point, doing its exercises (don't give an answer before they've tried)" : "Deutsch hub: one grammar point", ...(on === "exercises" ? exerciseContext() || {} : {}), unit: uid, level: p.level, rule: p.title,
-      progress: `${p.done}/${p.total}, ${p.right} right`, slips: p.slip_topics.join(", ") || "none", explain: d.explain.slice(0, 1500) },
+    context: { page: on === "exercises" ? "Deutsch hub: one grammar point, doing its exercises (don't give an answer before they've tried)" : "Deutsch hub: one grammar point", ...(on === "exercises" ? exerciseContext() || {} : {}), unit: uid, level: p.level, rule: `${p.title} [${gid}]`,
+      progress: `${p.done}/${p.total}, ${p.right} right`, slips: p.slip_topics.join(", ") || "none", practice_set: set(),
+      ...(related.length ? { explainers: related.map((c) => `${c.title} [${c.id}]`).join("; ") } : {}), ...(d.video ? { video: "yes, on its Explanation" } : {}),
+      explain: d.explain.slice(0, 1500) },
     suggestions: ["Give me 5 quick sentences to test this.", "What's the most common mistake here?", "Compare this with English."] }));
   openTab(tab === "practice" ? "exercises" : "explain");
   // (Tandem: the rule asked for again, or its practice, in the tab it's open in: the other half, as it was left)

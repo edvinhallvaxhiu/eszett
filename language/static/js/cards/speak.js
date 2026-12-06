@@ -4,7 +4,7 @@
 import { $, $$, esc, ICONS, toast, apiHeaders } from "/js/core.js";
 import { de, job, onServer, speak, stopSpeaking, sayBtn, check, diffWords, bandName, LEVELS, followEnd } from "../common.js";
 import { MAX_SECS } from "../mic.js";
-import { recorder, figure, timer, cardTimer, assess, feedback, fixIt, fixLine, scoreLine, submitBar, clip, talkStarted, talkEnded, isAsleep, keepOf, answersSaid } from "./kit.js";
+import { recorder, figure, timer, cardTimer, assess, feedback, fixIt, fixLine, scoreLine, submitBar, clip, fitSummary, talkStarted, talkEnded, isAsleep, keepOf, answersSaid } from "./kit.js";
 
 const levelNum = (L) => LEVELS.indexOf(L) + 1; // A1 → 1 … C1 → 5; 0 for an unknown level
 const said = (text, secs, written) => (text ? `<div class="sp-said"><div class="eyebrow">${written ? "What you wrote" : `What Whisper heard${secs ? ` · ${secs} s of speech` : ""}`}</div><p class="de-text">${esc(text)}</p></div>` : "");
@@ -53,7 +53,7 @@ function monologue(body, spec, ctx, o) {
     const miss = unmet(fb);
     await ctx.submit({ score: fb.score, band: fb.band, errors: fb.errors, feedback: fb, secs: take.secs, answers: { transcript: take.text, secs: take.secs, ...(w ? { written: true } : {}) },
       fix: fix || undefined,
-      summary: clip(`${kind}, ${w ? `${words(take.text)} words` : `${take.secs} s`}: ${fb.summary}${miss.length ? ` Not covered: ${miss.join("; ")}.` : ""}${fixLine(fix)}`, 700) });
+      summary: fitSummary(`${kind}, ${w ? `${words(take.text)} words` : `${take.secs} s`}: `, fb.summary || "", `${miss.length ? ` Not covered: ${miss.join("; ")}.` : ""}${fixLine(fix)}`, 700) });
   })().catch((e) => { going = null; ctrl.hidden = false; throw e; }));
 
   const rec = recorder($(".sp-rec", body), { label: o.label, maxSecs: o.maxSecs, silenceMs: o.silenceMs,
@@ -410,9 +410,11 @@ function roleplay(body, spec, ctx) {
       summary: d ? d.summary + (d.next_focus ? ` Next: ${d.next_focus}` : "") : "Too short for detailed feedback: speak a few more turns next time.",
       points: goals.map((g, i) => ({ point: g, met: met.has(i + 1) })) };
     foot.innerHTML = "";
-    const result = { score, band: d?.band, errors, feedback: fb, secs: Math.round(speechSecs.reduce((a, b) => a + b, 0)), answers: { turns, debrief: d },
+    const missed = goals.filter((_, i) => !met.has(i + 1));
+    const result = { score, band: d?.band, errors, feedback: fb, secs: Math.round(speechSecs.reduce((a, b) => a + b, 0)), answers: { turns, debrief: d, record: sid },
       active: Math.round(mins * 60), // (the conversation's own minutes: what the canvas's report says it took)
-      summary: clip(`Role-play: ${met.size}/${goals.length} goals${d?.band ? `, ~${bandName(d.band)}` : ""}. ${d ? d.summary : `Only ${turns.filter((t) => t.who === "you").length} turns: no debrief.`}`) };
+      summary: fitSummary(`Role-play: ${met.size}/${goals.length} goals${d?.band ? `, ~${bandName(d.band)}` : ""}.${missed.length ? ` Not reached: ${missed.join("; ")}.` : ""} `,
+        d ? d.summary : `Only ${turns.filter((t) => t.who === "you").length} turns: no debrief.`, "", 700) };
     // The conversation can't be ended twice: a failed submit offers to submit the same result again.
     const retry = async () => {
       try { await ctx.submit(result); } catch (e) {
@@ -516,10 +518,17 @@ function dialogue(body, spec, ctx) {
         summary: d ? d.summary : "Too short for a review: say a few more turns next time.",
         points: turns.map((x) => ({ point: x.better, met: x.ok })) };
       const help = { task: "the task only", guide: "the English guide", model: "the German shown" }[r?.help] || "help";
+      // (which turns weren't right, and how much help was on screen turn by turn: each of their turns keeps its aid)
+      const wrong = turns.filter((x) => !x.ok).slice(0, 3).map((x) => `turn ${x.n} (said "${clip(x.said || "", 60)}", better "${clip(x.better || "", 60)}")`);
+      const aids = (r?.turns || []).filter((t) => t.who === "you" && t.aid).map((t) => t.aid.help);
+      const shown = [["model", "the German"], ["guide", "the English"]].map(([k, l]) => (aids.filter((h) => h === k).length ? `${l} on ${aids.filter((h) => h === k).length}` : "")).filter(Boolean);
       // (active: the conversation's own minutes, which the canvas's report says; not the hours the card stood open)
-      const result = { score, band: d?.band, errors, feedback: fb, answers: { record: stored.done, help: r?.help },
+      const result = { score, band: d?.band, errors, feedback: fb,
+        answers: { record: stored.done, help: r?.help, turns: turns.map(({ n, said, better, ok }) => ({ n, said, better, ok })) },
         secs: Math.round((r?.minutes || 0) * 60), active: Math.round((r?.minutes || 0) * 60),
-        summary: clip(`Guided dialogue with ${help}: ${turns.length} of ${spec.beats.length} turns taken, ${right} right. ${d ? d.summary : "No review."}`) };
+        summary: fitSummary(`Guided dialogue, started with ${help}: ${turns.length} of ${spec.beats.length} turns taken, ${right} right.`
+          + (wrong.length ? ` Not right: ${wrong.join("; ")}.` : "") + (shown.length ? ` Help shown: ${shown.join(", ")} of ${aids.length} turns.` : "") + " ",
+          d ? d.summary : "No review.", "", 700) };
       const hand = async () => {
         try { await ctx.submit(result); } catch (e) {
           toast(e.message);
@@ -531,7 +540,7 @@ function dialogue(body, spec, ctx) {
     })();
     return;
   }
-  let help = "guide";
+  let help = GHELP.some(([k]) => k === spec.help) ? spec.help : "guide"; // (the teacher's choice on the card, else the English guide)
   body.innerHTML = `${scene}<p class="small">${spec.beats.length} turns. Claude plays your partner; on each of your turns you see what to do, as a task, in English or in German. Speak or type; at the end every turn is reviewed.</p>
     <div class="sp-rp-foot"><span class="seg small-seg" role="group" aria-label="Help">${GHELP.map(([k, l]) => `<button type="button" data-h="${k}" class="${k === help ? "on" : ""}">${l}</button>`).join("")}</span>
       <button type="button" class="btn primary sp-gd-start">${ICONS.mic}<span>Start the dialogue</span></button></div>`;

@@ -96,7 +96,9 @@ function words(body, spec, ctx) {
       const pick = $$("input[data-i]", body).filter((x) => x.checked).map((x) => +x.dataset.i);
       const res = await de("cards/add", { cards: pick.map((i) => ({ kind: "word", de: spec.words[i].de, en: spec.words[i].en, ex: spec.words[i].ex, level: spec.level })) });
       toast(addedText(res, "added to your cards"));
-      await ctx.submit({ score: null, summary: `Added ${pick.length} of ${spec.words.length} words to their review cards.`, answers: { added: pick } });
+      const left = spec.words.filter((_, i) => !pick.includes(i)).map((w) => w.de);
+      await ctx.submit({ score: null, answers: { added: pick },
+        summary: `Added ${pick.length} of ${spec.words.length} words to their review cards${pick.length ? `: ${pick.map((i) => spec.words[i].de).join(", ")}` : ""}.${left.length ? ` Left out: ${left.join(", ")}.` : ""}` });
     },
   });
   $(".pg-skip", body).onclick = async (e) => {

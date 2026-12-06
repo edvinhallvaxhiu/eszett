@@ -59,7 +59,7 @@ Each unit is worked through in these steps:
 | **Words** | Meet the unit's words and phrases (audio, example sentence, article and plural), then they join the review queue | FSRS reviews, typed |
 | **Grammar** | A short explanation with tables and examples, then exercises: gaps, choices, word order, transformations, translations | Exact match with accepted answers. A miss you think is right goes to Claude to check |
 | **Read & listen** | The unit's dialogue or text, read aloud line by line, with an English line under each one that you can hide. Comprehension questions follow | Auto-checked |
-| **Sounds** (A1-A2) | Pronunciation focus (ü/ö, ch, r, final devoicing, word stress…): hear, repeat, Whisper transcribes you | The transcript matched against the target |
+| **Sounds** (every A1 unit, a few at each later level) | Pronunciation focus (ü/ö, ch, r, final devoicing, word stress…): hear, repeat, Whisper transcribes you | The transcript matched against the target |
 | **Speak** | The mission's lines, the rescue phrases and the unit's dialogue said aloud; then a spoken mission with Claude in a role (receptionist, landlord, colleague, examiner) with goals to reach; then its corrected sentences said again, and a short talk (§4) | The drills: what Whisper heard against the sentence, on this Mac. The mission: Claude checks off the goals live, then a debrief |
 | **Write** | A writing task of the level's kind (A1: a text message; B2: an argued forum post or formal complaint; C1: a discussion contribution or a formal e-mail) | Claude's feedback against the Goethe criteria, with corrections and a rewrite |
 | **Check** | A mixed test of the unit's words and grammar, drawn from its exercises and words | ≥ 80% passes it and moves the current unit on |

@@ -25,7 +25,7 @@ export async function render(view, L, id) {
   const s = await de(`level/${L}/exam/${id}`);
   const answers = s.tasks.map((t) => new Array(t.questions.length).fill(null));
   const plays = s.tasks.map(() => 0);
-  let at = 0, left = s.minutes * 60, playing = false, finished = false, run = 0, asleep = false;
+  let at = 0, left = s.minutes * 60, playing = false, finished = false, run = 0, asleep = false, result = "";
   // (the time of day, not a count of ticks: a part asleep behind another of Tandem's cards keeps its exam's time)
   const end = Date.now() + s.minutes * 60000;
   view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner narrow exam-page">
@@ -38,7 +38,7 @@ export async function render(view, L, id) {
     if (finished || asleep) return;
     left = Math.max(0, Math.round((end - Date.now()) / 1000));
     $("#ex-clock", view).textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} left`;
-    if (!left) finish();
+    if (!left) finish(true);
   }, 1000);
   $("#ex-clock", view).textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} left`;
   const playTask = async (t) => {
@@ -79,7 +79,7 @@ export async function render(view, L, id) {
     }));
     view.querySelector(".page").scrollTop = 0;
   };
-  const finish = async () => {
+  const finish = async (timeUp = false) => {
     if (finished) return;
     finished = true;
     pageContext.changed();
@@ -88,8 +88,16 @@ export async function render(view, L, id) {
     clearInterval(tick);
     const qs = s.tasks.flatMap((t, ti) => t.questions.map((q, k) => ({ q, given: answers[ti][k] })));
     const right = qs.filter((x) => x.given === x.q.answer).length, score = right / qs.length;
+    const secs = Math.max(0, s.minutes * 60 - left);
+    // (which set, how it went and the answers picked: Tandem's teacher reads them back, get_result level:<L>/<set>@<when>)
     let parts = null;
-    try { parts = (await de(`level/${L}/part`, { part: s.part, score })).parts; refreshBadges(); } catch (e) { toast(e.message); }
+    try { parts = (await de(`level/${L}/part`, { part: s.part, score, set: s.id, right, total: qs.length, secs, timeup: timeUp, answers })).parts; refreshBadges(); } catch (e) { toast(e.message); }
+    // (what the teacher reads once it's over: the result, and each question missed with what was picked, the key and why)
+    const missed = s.tasks.flatMap((t, ti) => t.questions.map((q, k) => (answers[ti][k] === q.answer ? null
+      : `${t.title}, ${k + 1}. ${q.prompt}: ${answers[ti][k] === null ? "no answer" : `answered "${q.options[answers[ti][k]]}"`}, right "${q.options[q.answer]}". ${q.explain}`)).filter(Boolean));
+    result = { result: `${right} of ${qs.length} right (${Math.round(score * 100)}%), ${score >= 0.6 ? "passed" : "not passed"} (60% passes), ${fmtDuration(Math.max(1, Math.round(secs / 60)))} of ${fmtDuration(s.minutes)}${timeUp ? ", time ran out" : ""}`,
+      missed: missed.join("\n").slice(0, 3000) || "none missed" };
+    pageContext.changed();
     $("#ex-back", view).hidden = true;
     $("#ex-go", view).hidden = true;
     $("#ex-pos", view).textContent = "Finished";
@@ -104,11 +112,11 @@ export async function render(view, L, id) {
     view.querySelector(".page").scrollTop = 0;
   };
   $("#ex-back", view).onclick = () => { playing = false; stopSpeaking(); at--; paint(); };
-  $("#ex-go", view).onclick = () => { playing = false; stopSpeaking(); if (at === s.tasks.length - 1) finish(); else { at++; paint(); } };
+  $("#ex-go", view).onclick = () => { playing = false; stopSpeaking(); if (at === s.tasks.length - 1) finish(false); else { at++; paint(); } };
   paint();
   // During the set the tutor stays out of it: it knows it's an exam, and has no text or key to give.
   pageContext.set(() => ({ label: `Deutsch · Prüfung ${L}`, thread: deThread(), examMode: !finished,
-    context: { page: `Deutsch hub: ${L} ${s.part === "hoeren" ? "Hören" : s.part === "lesen" ? "Lesen" : "Sprachbausteine"} exam set "${s.title}"${finished ? ", finished" : ", in progress: no help with the answers"}` },
+    context: { page: `Deutsch hub: ${L} ${s.part === "hoeren" ? "Hören" : s.part === "lesen" ? "Lesen" : "Sprachbausteine"} exam set "${s.title}" [${s.id}] of the Prüfung ${L}${finished ? ", finished" : ", in progress: no help with the answers"}`, ...(finished && result ? result : {}) },
     suggestions: finished ? ["Why did I get the ones I missed wrong?", "How do I do better in this part?"] : [] }));
   return { unmount() { finished = true; clearInterval(tick); playing = false; stopSpeaking(); busyStudying(false); },
     // (Tandem: behind another card, or with the panel closed, the part sleeps with its answers; its audio stops, and

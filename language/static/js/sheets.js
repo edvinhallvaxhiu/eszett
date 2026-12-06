@@ -1,7 +1,7 @@
 // Deutsch · Grammar · Cheat sheets: a level's grammar at a glance (content/sheets, deutsch.py sheet_payload), to look
 // things up while studying or to print on one A4 page (two for B2 and C1). Opens at the learner's own level. Next to the
 // levels, the topic sheets (content/sheets/topics: connectors, prepositions, an exam part's phrases), at their own id.
-import { $, $$, esc, icon, ICONS, pageContext, popupMenu, inFront } from "/js/core.js";
+import { $, $$, esc, icon, ICONS, pageContext, popupMenu, inFront, mayFocus } from "/js/core.js";
 import { de, studyKind, deThread, ownKey, plain, LEVEL_NAME } from "./common.js";
 import { draft } from "/js/assistant.js";
 import { tabs, wireTabs } from "./explainers.js";
@@ -83,7 +83,8 @@ function fitPrint(sheet, pages) {
 let focusLevel = false; // a level button was pressed: focus the new sheet's level button once it has rendered
 const unfit = (sheet) => { sheet.classList.remove("sh-print"); sheet.style.removeProperty("--sh-pt"); };
 
-export async function render(view, sid) {
+/** at: a block to open the sheet at (?block=<id>: Tandem's teacher), brought into view as the page opens. */
+export async function render(view, sid, at) {
   studyKind("study");
   let d;
   if (!sid) { // the learner's own level, and the address says which it is (Back goes where they came from)
@@ -147,11 +148,11 @@ export async function render(view, sid) {
     ], { host: sheet });
     if (menu && !e.detail) $(".menu-item", menu)?.focus(); // (opened from the keyboard: on its first item)
   }));
-  try { // back from a block's practice: that block, in view
+  try { // back from a block's practice: that block, in view (or the block the address names)
     const back = sessionStorage.getItem(ownKey("sh.back"));
     sessionStorage.removeItem(ownKey("sh.back"));
-    const el = back && document.getElementById(`sh-${back}`);
-    if (el) { el.scrollIntoView({ block: "center" }); $(".sh-more-btn", el).focus({ preventScroll: true }); }
+    const el = (at && $(`#sh-${at}`, view)) || (back && document.getElementById(`sh-${back}`));
+    if (el) { el.scrollIntoView({ block: "center" }); if (!at || mayFocus()) $(".sh-more-btn", el).focus({ preventScroll: true }); }
   } catch {}
   pageContext.set(() => ({ label: `Deutsch · Grammar · Cheat sheet ${topic ? `· ${d.title}` : L}${asked ? ` · ${plain(asked.title)}` : ""}`, thread: deThread(),
     context: { page: topic ? `Deutsch hub: a topic cheat sheet (one topic, for ${L}, on a printable page)` : "Deutsch hub: a grammar cheat sheet (a level's grammar on one printable page)",

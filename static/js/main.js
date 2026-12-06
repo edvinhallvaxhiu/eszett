@@ -6,27 +6,37 @@ import { initTeacherMode, loadTeacherWindow, isTeacherMode, applyWidth, TEACHER_
 
 route(/^\/de$/, (v) => import("/language/js/today.js").then((m) => m.render(v)));
 route(/^\/de\/path$/, (v) => import("/language/js/path.js").then((m) => m.render(v)));
-// (?try=<when>: a result taken then, which Tandem's receipt opens)
-route(/^\/de\/level\/([A-Z]\d)(?:\?try=(\d+))?$/, // (any level: the page and the server know which exist)
-   (v, L, at) => import("/language/js/path.js").then((m) => m.renderLevelTest(v, L, at)));
-route(/^\/de\/unit\/([a-z0-9-]+)(?:\/(\w+))?(?:\?(?:g=([a-z0-9-]+)|try=(\d+)))?$/, (v, id, step, g, at) => import("/language/js/unit.js").then((m) => m.render(v, id, step, g, at)));
+// (?try=<when>: a result taken then, which Tandem's receipt opens; ?part=<written|sprechen|schreiben|a set's id>: the
+// page pointed at that part, its start ready for the learner's press: Tandem's teacher, tandem_know.py pruefung)
+route(/^\/de\/level\/([A-Z]\d)(?:\?(?:try=(\d+)|part=([a-z0-9-]+)))?$/, // (any level: the page and the server know which exist)
+   (v, L, at, part) => import("/language/js/path.js").then((m) => m.renderLevelTest(v, L, at, part)));
+// (?part=: a step pointed at one of its parts, which the page opens ready to start: Tandem's teacher, tandem_know.py POINTABLE;
+// the guided dialogue's with the help it shows, &help=; a grammar rule's Exercises or More practice, ?g=<rule>&part=)
+route(/^\/de\/unit\/([a-z0-9-]+)(?:\/(\w+))?(?:\?(?:g=([a-z0-9-]+)(?:&part=(exercises|more))?|try=(\d+)|part=([\w-]+)(?:&help=(task|guide|model))?))?$/,
+  (v, id, step, g, gpart, at, part, help) => import("/language/js/unit.js").then((m) => m.render(v, id, step, g, at, part || gpart, help)));
 route(/^\/de\/words\/([A-Z]\d)(?:\/([a-z0-9-]+))?$/, (v, L, pack) => import("/language/js/wordbank.js").then((m) => m.render(v, L, pack)));
 route(/^\/de\/review(?:\?(more|ahead))?$/, (v, mode) => import("/language/js/review.js").then((m) => m.render(v, mode || "")));
 route(/^\/de\/review\/cards$/, (v) => import("/language/js/review.js").then((m) => m.renderCards(v)));
-route(/^\/de\/vocab$/, (v) => import("/language/js/vocab.js").then((m) => m.render(v)));
+// (?weak, ?units=…|levels=…&which=&amount=&kind=: an exercise started at once, as its buttons start it: Tandem's teacher)
+route(/^\/de\/vocab(?:\?(.*))?$/, (v, q) => import("/language/js/vocab.js").then((m) => m.render(v, q || "")));
 route(/^\/de\/dict(?:\/(.+))?$/, (v, word) => import("/language/js/dict.js").then((m) => m.render(v, word || "")));
-route(/^\/de\/speak(?:\/([\w-]+))?(?:\?(.*))?$/, (v, sid, q) => import("/language/js/speak.js").then((m) => m.render(v, sid, q)));
+// (raw: its query, a topic with "&" in it too, is read whole by the page's URLSearchParams)
+route(/^\/de\/speak(?:\/([\w-]+))?(?:\?(.*))?$/, (v, sid, q) => import("/language/js/speak.js").then((m) => m.render(v, sid, q)), { raw: true });
 route(/^\/de\/write(?:\/([\w-]+))?(?:\?(.*))?$/, (v, id, q) => import("/language/js/write.js").then((m) => m.render(v, id, q)));
-route(/^\/de\/input(?:\/([\w-]+))?$/, (v, id) => import("/language/js/input.js").then((m) => m.render(v, id)));
+// (?kind=&level=&topic=: a new text's form filled in; ?show=podcast&season=: the podcast first: Tandem's teacher, agentic.py page_label)
+route(/^\/de\/input(?:\/([\w-]+))?(?:\?(.*))?$/, (v, id, q) => import("/language/js/input.js").then((m) => m.render(v, id, q || "")), { raw: true });
 // (before the grammar point's route, which "sheets/a1" would match too; a sheet is a level, "a1", or a topic sheet's id)
-route(/^\/de\/grammar\/sheets\/([a-z0-9-]+)\/([a-z0-9-]+)\/practice$/, (v, sheet, block) => import("/language/js/sheet-practice.js").then((m) => m.render(v, sheet, block)));
-route(/^\/de\/grammar\/sheets(?:\/([a-z0-9-]+))?$/, (v, sheet) => import("/language/js/sheets.js").then((m) => m.render(v, sheet)));
+// (a block's practice: ?n=&order= a run's size and order for that visit, ?show= its Questions or History tab; a sheet at a
+// block, ?block=: Tandem's teacher, agentic.py page_label)
+route(/^\/de\/grammar\/sheets\/([a-z0-9-]+)\/([a-z0-9-]+)\/practice(?:\?(.*))?$/, (v, sheet, block, q) => import("/language/js/sheet-practice.js").then((m) => m.render(v, sheet, block, q || "")));
+route(/^\/de\/grammar\/sheets(?:\/([a-z0-9-]+))?(?:\?block=([a-z0-9-]+))?$/, (v, sheet, block) => import("/language/js/sheets.js").then((m) => m.render(v, sheet, block)));
 route(/^\/de\/grammar\/cards(?:\/([a-z0-9-]+)(\/practice)?)?$/, (v, cid, practice) => import("/language/js/explainers.js").then((m) => m.render(v, cid, practice)));
 route(/^\/de\/grammar(?:\/([a-z0-9-]+)\/([a-z0-9-]+)(?:\/(practice))?)?$/, (v, uid, gid, tab) => import("/language/js/grammar.js").then((m) => m.render(v, uid, gid, tab)));
 route(/^\/de\/settings$/, (v) => import("/language/js/settings.js").then((m) => m.render(v)));
 route(/^\/de\/level\/([A-Z]\d)\/exam\/([a-z0-9-]+)$/, (v, L, id) => import("/language/js/exam.js").then((m) => m.render(v, L, id)));
 route(/^\/de\/tests$/, (v) => import("/language/js/tests.js").then((m) => m.renderInventory(v)));
-route(/^\/de\/tests\/([a-z0-9-]+)$/, (v, id) => import("/language/js/tests.js").then((m) => m.renderTest(v, id)));
+// (?part=<part id>: the test pointed at that part, its Start ready for the learner's press: Tandem's teacher)
+route(/^\/de\/tests\/([a-z0-9-]+)(?:\?part=([a-z0-9-]+))?$/, (v, id, part) => import("/language/js/tests.js").then((m) => m.renderTest(v, id, part)));
 route(/^\/de\/tests\/([a-z0-9-]+)\/([a-z0-9-]+)(?:\?(.*))?$/, (v, id, part, q) => import("/language/js/tests.js").then((m) => m.renderPart(v, id, part, q)));
 route(/^\/de\/mix\/([a-z0-9-]+)(?:\?try=(\d+))?$/, (v, id, at) => import("/language/js/mix.js").then((m) => m.render(v, id, at)));
 route(/^\/de\/progress$/, (v) => import("/language/js/progress.js").then((m) => m.render(v)));

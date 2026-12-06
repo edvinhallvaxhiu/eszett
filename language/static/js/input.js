@@ -13,21 +13,25 @@ const IDEAS = {
   C1: ["Die Zukunft der Demokratie", "Was Bäume miteinander sprechen", "Das Paradox der Wahlfreiheit", "Warum wir Verschwörungstheorien glauben"],
 };
 
-export async function render(view, id) {
+/** q (Tandem's teacher, agentic.py page_label): kind=read|listen&level=&topic= fills a new text's form in, its button
+    marked (the learner presses it: Claude writes only then); show=podcast&season= puts the podcast first, at that season. */
+export async function render(view, id, q = "") {
   studyKind("input");
   if (id) return reader(view, id);
+  const ask = Object.fromEntries(new URLSearchParams(q || ""));
   const [s, res, list] = await Promise.all([de("state"), de("resources"), de("readers")]);
   const pod = await de("podcast").catch(() => ({ seasons: [] })); // (the page stands without it)
   // The level to write at: theirs, or the one they picked (until their own level moves on).
   const saved = store.get(ownKey("input.level"), null);
-  let lvl = saved?.at === s.level && LEVELS.includes(saved.pick) ? saved.pick : s.level;
+  let lvl = LEVELS.includes(ask.level) ? ask.level : saved?.at === s.level && LEVELS.includes(saved.pick) ? saved.pick : s.level;
+  const prepared = ask.kind === "read" || ask.kind === "listen" ? ask.kind : "";
   view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner">
     <div class="page-head"><div><h1>Listen &amp; read</h1></div>${hubTabs("Listen & read")}</div>
     <section class="card topic-card"><div class="card-head"><h3>A new story or dialogue for you</h3><select id="gen-level" aria-label="Level" title="Level">${LEVELS.map((L) => `<option value="${L}" ${L === lvl ? "selected" : ""}>${L}</option>`).join("")}</select></div>
       <div class="chips" id="gen-ideas"></div>
-      <div class="topic-own gen-own"><input id="topic" placeholder="Any topic you like" autocomplete="off">
-        <span class="gen-btns"><button class="btn small primary" data-kind="read">${ICONS.book}Story to read</button>
-        <button class="btn small" data-kind="listen">${ICONS.headphones}Dialogue to listen to</button></span></div>
+      <div class="topic-own gen-own"><input id="topic" placeholder="Any topic you like" autocomplete="off" value="${esc((ask.topic || "").slice(0, 80))}">
+        <span class="gen-btns"><button class="btn small ${prepared !== "listen" ? "primary" : ""}" data-kind="read">${ICONS.book}Story to read</button>
+        <button class="btn small ${prepared === "listen" ? "primary" : ""}" data-kind="listen">${ICONS.headphones}Dialogue to listen to</button></span></div>
       <p class="muted small" id="gen-status"></p></section>
     ${list.items.length ? fold("Your stories", list.items.slice(0, 20).map((r) =>
       `<a class="hist-row" href="#/de/input/${r.id}"><span class="de-text">${esc(r.title || "Story")}</span><span class="muted small">${r.level} · ${r.kind === "listen" ? "listening" : "reading"} · ${fmtDate(r.ts * 1000)}</span></a>`).join(""), { open: list.items.length < 4, meta: list.items.length > 20 ? `20 of ${list.items.length}` : String(list.items.length) }) : ""}
@@ -38,7 +42,7 @@ export async function render(view, id) {
           <span class="muted small">${esc(r.note)}</span><button class="btn small ghost log-btn" data-what="${esc(r.title)}">${ICONS.clock}Log time</button></div>`).join("")}</div></details>`).join("")}
     </section>
   </div></div>`;
-  let topic = "";
+  let topic = (ask.topic || "").slice(0, 80);
   const paintIdeas = () => {
     $("#gen-ideas", view).innerHTML = IDEAS[lvl].map((t) => `<button class="fchip" data-topic="${esc(t)}">${esc(t)}</button>`).join("");
     $$("[data-topic]", view).forEach((b) => b.onclick = () => { topic = b.dataset.topic; $("#topic").value = topic; });
@@ -58,18 +62,23 @@ export async function render(view, id) {
     } catch (e) { toast(e.message); $("#gen-status", view).textContent = ""; $$("[data-kind]", view).forEach((x) => (x.disabled = false)); }
   });
   $$(".log-btn", view).forEach((b) => b.onclick = () => logTime(b.dataset.what));
-  if (pod.seasons.length) podcast($("#pod", view), pod);
+  if (pod.seasons.length) podcast($("#pod", view), pod, ask.show === "podcast" ? +ask.season || 0 : 0);
+  // (?show=podcast: the podcast drawn first, in place, so nothing scrolls under them)
+  if (ask.show === "podcast" && $("#pod", view)) $(".page-head", view).after($("#pod", view));
+  if (prepared) $(`[data-kind="${prepared}"]`, view).focus({ preventScroll: true });
   pageContext.set(() => ({ label: "Deutsch · Listen & read", thread: deThread(), context: { page: "Deutsch hub: Listen & read (graded readers, the podcast lessons ticked off, real media)", level: s.level_label,
+      your_texts: list.items.length ? `${list.items.length}; the newest: ${list.items.slice(0, 3).map((r) => `"${r.title}" (${r.id}, ${r.level}, ${r.kind === "listen" ? "listening" : "reading"})`).join(", ")} (look_up readers: all, with how far they got)` : "none yet",
+      ...(prepared ? { prepared: `the form is filled in for ${prepared === "listen" ? "a dialogue to listen to" : "a story to read"} at ${lvl}${topic ? ` on "${topic}"` : ""}: they press its button` } : {}),
       ...(pod.seasons.length ? { podcast: `${pod.title}: ${Object.keys(pod.listened).length} of ${pod.seasons.reduce((n, x) => n + x.lessons.length, 0)} lessons heard (podcast.json; "podcast" in state.json)` } : {}) },
     suggestions: ["What should I watch at my level?", "How do I listen effectively?", "Recommend a German series for me."] }));
 }
 
 /** The podcast course: each season's lessons to tick off, with the units a lesson goes with. Open on the season
     they're in (the first with a lesson not heard). */
-function podcast(host, pod) {
+function podcast(host, pod, season = 0) {
   let heard = pod.listened, catchUp = false, busy = false; // (busy: one tick at a time, so answers can't cross)
   const count = (s) => s.lessons.filter((x) => heard[x.id]).length;
-  const at = pod.seasons.find((s) => count(s) < s.lessons.length) || pod.seasons[0];
+  const at = pod.seasons.find((s) => s.n === season) || pod.seasons.find((s) => count(s) < s.lessons.length) || pod.seasons[0];
   const open = new Set([at.n]);
   const chips = (x) => `<span class="pod-units">${x.units.filter((u) => pod.units[u]).slice(0, 2).map((u) =>
     `<a class="chip" href="#/de/unit/${u}" title="${esc(pod.units[u].title)}">${pod.units[u].level} · ${pod.units[u].n}</a>`).join("")}</span>`;
@@ -169,12 +178,12 @@ async function reader(view, id) {
   $(".lines", view).addEventListener("click", (e) => {
     if (!revealed) return;
     const w = e.target.closest(".w"), line = e.target.closest(".line");
-    if (w) return wordPopup(w, r.lines[+line.dataset.i].de, null);
+    if (w) return wordPopup(w, r.lines[+line.dataset.i].de, null, `input:${r.id}`);
     if (line) { playing = false; stopSpeaking(); speak(r.lines[+line.dataset.i].de); }
   });
   $("#add-all")?.addEventListener("click", async (e) => {
     const b = e.currentTarget;
-    const res = await de("cards/add", { cards: gloss.map((g) => ({ kind: "word", de: g.de, en: g.en, level: r.level })) });
+    const res = await de("cards/add", { cards: gloss.map((g) => ({ kind: "word", de: g.de, en: g.en, level: r.level })), where: `input:${r.id}` });
     toast(addedText(res)); b.disabled = true; b.innerHTML = `${ICONS.check}In your review cards`;
   });
   let right = 0, n = 0, from = null;

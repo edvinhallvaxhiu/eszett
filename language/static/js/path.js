@@ -1,6 +1,6 @@
 // Deutsch · Course: the five levels and their 64 units, in order, with where you are.
-import { $, esc, ICONS, pageContext, ring, refreshBadges, store, renderMarkdown } from "/js/core.js";
-import { de, STEP, LEVEL_NAME, studyKind, exercise, answersFor, deThread, ownKey, CORE_EXERCISES, fold, fmtDuration, pastResult } from "./common.js";
+import { $, esc, ICONS, pageContext, ring, refreshBadges, store, renderMarkdown, mayFocus } from "/js/core.js";
+import { de, STEP, LEVEL_NAME, studyKind, exercise, answersFor, deThread, ownKey, CORE_EXERCISES, fold, fmtDuration, pastResult, pageSecs } from "./common.js";
 
 const CAN = {
   A1: "Introduce yourself, shop, order, ask the way, talk about your day and family in simple sentences.",
@@ -96,7 +96,7 @@ function card(u, current) {
 }
 
 /* ----- the level test: 40 written items across the level, then the exam simulations ----- */
-export async function renderLevelTest(view, L, tryAt) {
+export async function renderLevelTest(view, L, tryAt, pointAt) {
   studyKind("study");
   const d = await de("level/" + L);
   const parts = d.parts;
@@ -126,10 +126,10 @@ export async function renderLevelTest(view, L, tryAt) {
       <div class="row-gap">${d.exams.filter((x) => x.part === "sprachbausteine").map((x) => `<a class="btn" href="#/de/level/${L}/exam/${x.id}">${esc(x.title)} · ${fmtDuration(x.minutes)}</a>`).join("")}</div></section>` : ""}
     <section class="card"><div class="card-head"><h3>Sprechen</h3>${part("sprechen")}</div>
       <p class="muted small">With Claude as the examiner and your partner.${sheetFor("sprechen")}</p>
-      <a class="btn" href="#/de/speak?mode=exam&level=${L}">Start the speaking exam</a></section>
+      <a class="btn" id="lt-sprechen" href="#/de/speak?mode=exam&level=${L}">Start the speaking exam</a></section>
     <section class="card"><div class="card-head"><h3>Schreiben</h3>${part("schreiben")}</div>
       <p class="muted small">The exam's writing tasks, scored on its criteria.${sheetFor("schreiben")}</p>
-      <a class="btn" href="#/de/write?level=${L}">Choose an exam task</a></section>
+      <a class="btn" id="lt-schreiben" href="#/de/write?level=${L}">Choose an exam task</a></section>
     <section class="card"><div class="card-head"><h3>Practice tests</h3>${d.tests?.length ? `<a class="muted small" href="#/de/tests">All tests</a>` : ""}</div>
       ${d.tests?.length ? `<div class="task-list">${d.tests.map((t) => {
         const passed = t.parts.filter((p) => p.best >= 0.6).length;
@@ -140,6 +140,7 @@ export async function renderLevelTest(view, L, tryAt) {
     <p class="muted small">Practice in the exam's style, not official papers. <a href="${MODELLSATZ[L]}" target="_blank" rel="noopener">Goethe's own model paper ${ICONS.external}</a></p>
   </div></div>`;
   let ended = false; // (the test's result is on the page, being read)
+  let live = null; // (the written test under way: its answers so far)
   $("#lt-start").onclick = () => {
     $("#lt-intro").hidden = true;
     $(".past-result", view)?.remove();
@@ -151,7 +152,9 @@ export async function renderLevelTest(view, L, tryAt) {
     const words = [...pick(d.units.flatMap((u) => u.words.filter((w) => w.pos !== "num")), 7), ...pick(d.bank.filter((w) => w.pos !== "num"), d.bank.length ? 5 : 0)].map((w) => ({ ex: { type: "translate", prompt: w.en + (w.pos === "noun" ? " (with article)" : ""), answers: answersFor(w.de) }, topic: "Wortschatz" }));
     const items = [...gram, ...words].sort(() => Math.random() - 0.5);
     const results = new Array(items.length).fill(null);
+    live = results;
     const host = $("#lt-host");
+    const from = pageSecs(host); // (its active time, from Start to Finish: the report says it)
     host.innerHTML = `<div class="check-list"></div><div class="row-gap step-end"><span class="muted small" id="lt-count">0 / ${items.length}</span><span class="spacer"></span><button class="btn primary" id="lt-finish" disabled>Finish</button></div>`;
     items.forEach((it, i) => {
       const h = document.createElement("div"); $(".check-list", host).appendChild(h);
@@ -161,13 +164,16 @@ export async function renderLevelTest(view, L, tryAt) {
         const n = results.filter(Boolean).length;
         $("#lt-count", view).textContent = `${n} / ${items.length}`;
         $("#lt-finish", view).disabled = n < items.length;
+        pageContext.changed();
       } });
     });
     pageContext.changed();
     $("#lt-finish").onclick = async () => {
       const right = results.filter((x) => x?.ok).length, score = right / items.length;
       const missed = [...new Set(results.map((x, i) => (!x?.ok ? items[i].topic : null)).filter(Boolean))];
-      const res = await de(`level/${L}/test`, { score, missed_topics: missed });
+      // (each answer it got wrong, what was asked, what they wrote and the key, for Tandem's teacher: get_result level:)
+      const wrong = results.map((x, i) => (x?.ok ? null : { item: x?.item || items[i].ex.prompt || (items[i].ex.words || []).join(" / "), answer: x?.answer ?? "", expected: x?.expected ?? (items[i].ex.answers || [])[0] ?? "", topic: items[i].topic })).filter(Boolean);
+      const res = await de(`level/${L}/test`, { score, missed_topics: missed, right, n: items.length, wrong, secs: Math.round(pageSecs(host) - from) });
       ended = true;
       view.querySelector(".page").scrollTop = 0;
       host.innerHTML = `<section class="card check-result ${res.passed ? "pass" : ""}"><div class="big-score">${Math.round(score * 100)}%</div>
@@ -177,7 +183,32 @@ export async function renderLevelTest(view, L, tryAt) {
       pageContext.changed();
     };
   };
-  pageContext.set(() => ({ label: `Deutsch · Prüfung ${L}`, thread: deThread(), examMode: !!$("#lt-host .check-list"), context: { page: `Deutsch hub: the ${L} Prüfung`, note: $("#lt-host .check-list") || !note ? "The learner may be taking the test: don't give answers to its questions." : note } }));
+  // What the teacher reads: where the Prüfung stands, part by part, and the part the page was pointed at; the written test
+  // only while it runs (how far, never its answers) or once it is over (its result). Its sets and the practice tests, with
+  // their ids, are look_up pruefung's (R45: no catalog with every message).
+  const pc = (x) => `${Math.round((x || 0) * 100)}%`;
+  const partState = (k) => (parts.scores[k] == null ? "not tried" : `best ${pc(parts.scores[k])}${parts.ok[k] ? ", passed" : ""}`);
+  const nSets = (k) => d.exams.filter((x) => x.part === k).length;
+  const sets = (k) => `${nSets(k)} set${nSets(k) === 1 ? "" : "s"}`;
+  const pointed = pointAt && (["written", "sprechen", "schreiben"].includes(pointAt) ? pointAt : d.exams.find((x) => x.id === pointAt)?.title);
+  const pruefung = `${d.clear} of ${d.units.length} units clear; ${parts.done} of ${parts.total} parts passed (written 75%, the others 60%): `
+    + `written ${partState("written")}; Lesen ${partState("lesen")} (${sets("lesen")}); Hören ${partState("hoeren")} (${sets("hoeren")}); `
+    + `${nSets("sprachbausteine") ? `Sprachbausteine, extra ${partState("sprachbausteine")} (${sets("sprachbausteine")}); ` : ""}`
+    + `Sprechen ${partState("sprechen")}; Schreiben ${partState("schreiben")}; ${d.tests?.length || 0} practice tests at ${L}`
+    + `${pointed ? `; the page is at ${pointed}` : ""} (sets and tests with their ids: look_up pruefung)`;
+  const taking = () => `The learner is taking the written test: ${live ? live.filter(Boolean).length : 0} of ${live?.length || 40} answered. No answers or hints on its questions.`;
+  pageContext.set(() => ({ label: `Deutsch · Prüfung ${L}`, thread: deThread(), examMode: !!$("#lt-host .check-list"), context: { page: `Deutsch hub: the ${L} Prüfung`,
+    ...($("#lt-host .check-list") ? { note: taking() } : { pruefung, ...(note ? { note } : {}) }) } }));
+  // (?part=: the teacher pointed the page at one of its parts, tandem_know's pruefung: that part's start in view and ready
+  // for the learner's own press; nothing starts by itself)
+  const at = pointAt === "written" ? "#lt-start" : pointAt === "sprechen" ? "#lt-sprechen" : pointAt === "schreiben" ? "#lt-schreiben"
+    : pointAt && d.exams.some((x) => x.id === pointAt) ? `a[href="#/de/level/${L}/exam/${pointAt}"]` : null;
+  const el = at && $(at, view);
+  if (el) {
+    const box = el.closest(".scroll")?.getBoundingClientRect(), r = el.getBoundingClientRect();
+    if (box && (r.top < box.top || r.top > box.bottom - 120)) el.closest(".card")?.scrollIntoView({ block: "start" }); // (once, as it opens)
+    if (mayFocus()) el.focus({ preventScroll: true });
+  }
   // (Tandem: behind another card, or with the panel closed, a test under way sleeps with its answers: nothing of it runs;
   // its result being read keeps the stage, teacher-mode.js openInPanel)
   return { park: () => true, reading: () => ended };

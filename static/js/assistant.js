@@ -594,7 +594,8 @@ const TANDEM_ACTION = {
   mark_done: "Marking the section…", remember: "Saving a memory…", add_reminder: "Setting a reminder…",
   update_reminder: "Changing a reminder…", list_reminders: "Looking at the reminders…", add_task: "Adding a task…",
   update_task: "Updating a task…", list_tasks: "Looking at the tasks…", write_notes: "Saving a note…", search_cards: "Looking through earlier cards…",
-  get_card: "Looking at an earlier card…", get_state: "Looking at the plan…",
+  get_card: "Looking at an earlier card…", get_state: "Looking at the plan…", get_unit: "Looking at the unit…",
+  look_up: "Looking it up…", get_result: "Looking at the result…", set_current_unit: "Moving the course…",
 };
 // (the card types as the cards name themselves: language/static/js/cards/index.js TYPES)
 const CARD_KIND = { reading: "Reading", headings: "Headings", ads: "Ads and situations", opinions: "Who thinks what", gap_text: "Gap text",

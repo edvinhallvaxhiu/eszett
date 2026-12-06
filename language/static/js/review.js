@@ -111,7 +111,7 @@ export async function render(view, mode = "") {
       toast("Card discarded");
       next();
     });
-    context(c, st);
+    context(c, latest); // (the counts as they are now, not as the page opened)
   };
   const finish = () => {
     // (Tandem: the sitting reached its end, which the learner's Submit tells the teacher, offered under its buttons)
@@ -306,7 +306,7 @@ function showCard(host, c, voice, explain, onGrade, onDiscard) {
     ins.forEach((x) => (x.disabled = true));
     $("#show", host).remove(); $("#dunno", host).remove();
     const ms = Date.now() - t0 - hearMs;
-    how = { ms, mode: spoken ? "voice" : "type" };
+    how = { ms, mode: spoken ? "voice" : "type", ...(given ? { given: given.slice(0, 120) } : {}) }; // (given: what Tandem's teacher looks up for a card answered Again)
     let r = given ? check(given, ex ? accepted : kind === "word" ? answersFor(answer) : [answer]) : { ok: false };
     if (blanks) { // each filled word against its own
       const rs = ins.map((x, k) => check(x.value, [words[blanks[k]].word]));
@@ -457,7 +457,19 @@ export async function renderCards(view) {
     <div id="browse"></div>
   </div></div>`;
   browse($("#browse"), data, true);
-  context(null, data.stats);
+  // (the card list, not a sitting: what's set aside, parked and waiting here is what the learner is looking at)
+  // (read as the list stands: browse changes data.cards in place as they bring cards back, start or delete them)
+  pageContext.set(() => {
+    const aside = data.cards.filter((c) => c.leech && c.suspended), parked = {};
+    data.cards.filter((c) => c.state === "parked" && !c.suspended).forEach((c) => { const L = c.parked_for || c.level || "?"; parked[L] = (parked[L] || 0) + 1; });
+    const queued = data.cards.filter((c) => c.state === "queued").length;
+    return { label: "Deutsch · Review · Cards", thread: deThread(),
+      context: { page: "Deutsch hub: Review's card list (all their cards; not a sitting)", cards: `${data.cards.length} in all, ${data.stats.due} due now`,
+        ...(aside.length ? { set_aside: aside.slice(0, 10).map((c) => `${c.de || c.back || c.front} (forgotten ${c.lapses} times)`).join("; ") + (aside.length > 10 ? ` +${aside.length - 10}` : "") } : {}),
+        ...(Object.keys(parked).length ? { parked: Object.entries(parked).map(([L, n]) => `${L}: ${n}`).join(", ") } : {}),
+        ...(queued ? { waiting_to_start: String(queued) } : {}) },
+      suggestions: chipsFor(null) };
+  });
 }
 
 async function browse(host, data, open = false) {
@@ -574,6 +586,6 @@ function chipsFor(c) {
 
 function context(c, st) {
   pageContext.set(() => ({ label: "Deutsch · Review", thread: deThread(),
-    context: { page: "Deutsch hub: Review (spaced repetition)", cards: `${st.due} due, ${st.known} words known (held 3+ weeks)`, ...cardContext(c) },
+    context: { page: "Deutsch hub: Review (spaced repetition)", cards: `${st.due} due now, ${st.known} words known for good (stable 3+ weeks; a unit's "held" is 3+ days)`, ...cardContext(c) },
     suggestions: chipsFor(c) }));
 }

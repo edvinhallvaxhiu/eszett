@@ -1,7 +1,7 @@
 // Deutsch · Grammar · Cards: the explainer cards, the course's and what Claude made for this learner, to browse and to
 // go through one after another. Each has its 20 exercises in a second tab; their answers stay here, apart from the units and Review.
 import { $, $$, esc, icon, ICONS, pageContext, store, toast, confirmDialog, modal, ago, inFront } from "/js/core.js";
-import { de, studyKind, deThread, ownKey, LEVEL_NAME, LEVELS, foldText, stopSpeaking, exerciseContext, answerOf } from "./common.js";
+import { de, studyKind, deThread, ownKey, LEVEL_NAME, LEVELS, foldText, stopSpeaking, exerciseContext, answerOf, inTandem } from "./common.js";
 import { ask } from "/js/assistant.js";
 import { mountCard } from "./explainer-frame.js";
 import { exerciseRunner } from "./grammar-practice.js";
@@ -45,10 +45,13 @@ async function openCard(cid, back) {
   try {
     let c;
     try { c = await de(`explainers/${cid}`); } catch (e) { return toast(e.message); }
-    // Focus goes into the dialog (Enter closes it, as in confirmDialog), and back to the page after (back()).
+    // Focus goes into the dialog (Enter closes it, as in confirmDialog), and back to the page after (back()). While it is
+    // open the teacher reads it with the page underneath (a question about "this picture" is about it).
+    pageContext.over({ explainer_open: `"${c.title}" [${c.id}], shown over the page (See it explained): ${String(c.words || "").slice(0, 800)}` });
     await modal({ title: c.title, wide: true, body: `<section class="ex-card ex-modal" id="ex-modal-host"></section>`,
       actions: [{ label: "Open in Grammar", value: () => { location.hash = href(c); return true; } }, { label: "Close", primary: true, value: () => null }],
       onMount: (node) => { node.querySelector(".modal").classList.add("ex-modal-box"); node.querySelector(".modal-foot .btn.primary").focus(); mountCard($("#ex-modal-host", node), c.html, { title: c.title, ownScripts: c.source === "course" }).catch((e) => toast(e.message)); } });
+    pageContext.over(null);
     stopSpeaking();
     const to = back();
     if (to?.isConnected) to.focus({ preventScroll: true });
@@ -68,7 +71,7 @@ async function list(view) {
   const mine = cards.filter((c) => c.source === "claude").length;
   view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner dr-page gr-page">
     <div class="page-head"><div><h1>Grammar</h1>
-      <p class="sub">${cards.length} explainers${mine ? `, ${mine} made by Claude` : ""}. Ask Claude for one on anything you're stuck on.</p></div>${tabs("cards")}</div>
+      <p class="sub">${cards.length} explainers${mine ? `, ${mine} made by Claude` : ""}.${inTandem() ? "" : " Ask Claude for one on anything you're stuck on."}</p></div>${tabs("cards")}</div>
     <div class="filter-bar">
       <input class="text-in" id="exq" type="search" placeholder="Find an explainer: Dativ, Verbposition, Passiv…" autocomplete="off" spellcheck="false">
       <select data-k="level" aria-label="Level">${["all", ...LEVELS].map((l) => `<option value="${l}">${l === "all" ? "All levels" : l}</option>`).join("")}</select>
@@ -91,7 +94,10 @@ async function list(view) {
   $("#exq", view).oninput = (e) => { f.q = e.target.value.trim(); paint(); };
   paint();
   pageContext.set(() => ({ label: "Deutsch · Grammar · Cards", thread: deThread(),
-    context: { page: "Deutsch hub: explainer cards (visual explanations of grammar concepts, not graded)", shown: shownCards().slice(0, 12).map((c) => `${c.title} (${c.level})`).join("; ") },
+    // (Tandem's teacher: how many show and the filter, the list with ids being look_up explainers', R45; the tutor: titles)
+    context: { page: "Deutsch hub: explainer cards (visual explanations of grammar concepts, not graded)",
+      shown: inTandem() ? `${shownCards().length} of ${cards.length} shown${f.q ? `, searched "${f.q}"` : ""}${Object.entries(f).filter(([k, v]) => k !== "q" && v && v !== "all").map(([k, v]) => `, ${k} ${v}`).join("")} (ids: look_up explainers)`
+        : shownCards().slice(0, 12).map((c) => `${c.title} (${c.level})`).join("; ") },
     suggestions: ["Make me an explainer on what I keep getting wrong.", "Which explainer should I look at first?"] }));
 }
 
@@ -155,7 +161,9 @@ async function one(view, cid, tab) {
   };
   document.addEventListener("keydown", onKey);
   pageContext.set(() => ({ label: `Deutsch · Card · ${c.title}`, thread: deThread(),
-    context: { page: on === "exercises" ? "Deutsch hub: an explainer card's exercises (don't give an answer before they've tried)" : "Deutsch hub: one explainer card", card: c.title, level: c.level, source: c.source, id: c.id, says: c.words.slice(0, 1500), ...(on === "exercises" ? exerciseContext() || {} : {}) },
+    context: { page: on === "exercises" ? "Deutsch hub: an explainer card's exercises (don't give an answer before they've tried)" : "Deutsch hub: one explainer card", card: c.title, level: c.level, source: c.source, id: c.id,
+      rules: c.points.join(", ") || "none", ...(c.exercises.length ? { exercises: $("#gp-count", view)?.textContent || `0 of ${c.exercises.length} done` } : {}),
+      says: c.words.slice(0, 1500), ...(on === "exercises" ? exerciseContext() || {} : {}) },
     suggestions: ["Give me 3 quick sentences to try.", ...(c.source === "claude" ? ["Make this card simpler."] : []), "What's the most common mistake here?"] }));
   openTab(tab && c.exercises.length ? "exercises" : "card");
   return { unmount() { document.removeEventListener("keydown", onKey); stopSpeaking(); },

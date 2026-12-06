@@ -2,7 +2,7 @@
 // test's parts and attempts, and the runner for a choice part (Lesen, Sprachbausteine, Hören): timed, task by task,
 // in the exam's own numbers, marked on the server once it's finished. Schreiben and Sprechen open the writing page
 // and the voice exam with the test's tasks (write.js, speak.js).
-import { $, $$, esc, icon, ICONS, kbd, renderMarkdown, pageContext, toast, refreshBadges, confirmDialog, go } from "/js/core.js";
+import { $, $$, esc, icon, ICONS, kbd, renderMarkdown, pageContext, toast, refreshBadges, confirmDialog, go, mayFocus } from "/js/core.js";
 import { de, studyKind, deThread, stopSpeaking, busyStudying, fmtDuration, fmtDate, fold, plain, hardBreaks, LEVELS } from "./common.js";
 import { playLines } from "./exam.js";
 
@@ -104,14 +104,16 @@ export async function renderInventory(view) {
   });
   paint();
   pageContext.set(() => ({ label: "Deutsch · Practice tests", thread: deThread(),
-    context: { page: "Deutsch hub: Practice tests, the mock exams the learner uploaded (format: language/docs/TESTS.md)",
+    // (the format's gist: its full text is the page's own fold, not a file the teacher may read)
+    context: { page: "Deutsch hub: Practice tests, the mock exams the learner uploaded",
+      format: "a test is one .json file: id, title, exam, level, parts [{id, part: lesen|sprachbausteine|hoeren|schreiben|sprechen, title, minutes, tasks}]; the page's fold \"How to make a test file\" has the full format and an example to download",
       tests: d.tests.map((t) => `${t.title} [${t.id}], ${t.exam}, ${t.level}: ${t.parts.map((p) => `${p.title} ${p.best == null ? "not tried" : pct(p.best)}`).join(", ")}`).join("\n") || "none yet",
       ...(d.broken.length ? { files_with_problems: d.broken.map((b) => `${b.file}: ${b.problems.slice(0, 5).join("; ")}`).join("\n") } : {}) },
     suggestions: ["How do I turn a telc Übungstest into a test file?", "Which part should I practise first?"] }));
 }
 
 /* ======================= one test: #/de/tests/<id> ======================= */
-export async function renderTest(view, id) {
+export async function renderTest(view, id, pointAt) {
   studyKind("browse");
   const d = await de(`tests/${id}`);
   const t = d.test;
@@ -136,7 +138,7 @@ export async function renderTest(view, id) {
         <p class="muted small">${KIND[p.part][0]} · ${p.prep_minutes ? `${fmtDuration(p.prep_minutes)} preparation · ` : ""}${fmtDuration(p.minutes)} · ${n} ${CHOICE.includes(p.part) ? (n === 1 ? "question" : "questions") : p.part === "sprechen" ? (n === 1 ? "Teil" : "Teile") : (n === 1 ? "task" : "tasks")}
           ${p.part === "schreiben" ? " · marked by Claude on the exam's criteria" : p.part === "sprechen" ? " · with Claude as the examiner and your partner" : ""}</p>
         ${p.part === "schreiben" && p.tasks.length > 1 ? `<p class="muted small">The part's score is the mean of its ${p.tasks.length} tasks, a task not written yet counting 0: ${p.tasks.map((x, i) => `${esc(x.title)} ${each?.[i] == null ? "not written" : pct(each[i])}`).join(", ")}.</p>` : ""}
-        <div class="row-gap"><a class="btn ${tries.length ? "" : "primary"}" href="${partHref(t, p)}">${tries.length ? "Again" : "Start"}</a></div>
+        <div class="row-gap"><a class="btn ${tries.length ? "" : "primary"}" data-part="${esc(p.id)}" href="${partHref(t, p)}">${tries.length ? "Again" : "Start"}</a></div>
         ${tries.length ? `<div class="tp-attempts">${tries.slice(0, 8).map(attemptRow(p)).join("")}
           ${tries.length > 8 ? `<p class="muted small">${tries.length - 8} earlier.</p>` : ""}</div>` : ""}</section>`;
     }).join("")}
@@ -145,6 +147,14 @@ export async function renderTest(view, id) {
     context: { page: `Deutsch hub: the practice test "${t.title}" [${t.id}] (${t.exam}, ${t.level}), uploaded by the learner`,
       parts: t.parts.map((p) => `${p.title} [${p.id}], ${KIND[p.part][0]}, ${p.prep_minutes ? `${p.prep_minutes} min preparation, ` : ""}${p.minutes} min: ${d.best[p.id] == null ? "not tried" : `best ${pct(d.best[p.id])}`}`).join("\n") },
     suggestions: ["How is this exam scored?", "Which part should I do first?"] }));
+  // (?part=: the teacher pointed the test at one of its parts: its Start in view and ready for the learner's own press,
+  // which starts its clock; nothing starts by itself)
+  const el = pointAt && [...$$(".tp-page a[data-part]", view)].find((a) => a.dataset.part === pointAt);
+  if (el) {
+    const box = el.closest(".scroll")?.getBoundingClientRect(), r = el.getBoundingClientRect();
+    if (box && (r.top < box.top || r.top > box.bottom - 120)) el.closest(".card")?.scrollIntoView({ block: "start" }); // (once, as it opens)
+    if (mayFocus()) el.focus({ preventScroll: true });
+  }
 }
 
 /* ======================= a choice part: #/de/tests/<id>/<part>[?attempt=n] ======================= */

@@ -332,7 +332,9 @@ function runItems(env, body, items, { note = "", end }) {
     }
     if (++pos < queue.length) return show();
     stopSpeaking();
-    end({ n: total, ok: right.size, ...(misheard.size ? { misheard: misheard.size } : {}) });
+    // (which sentences weren't said right, for the teacher to look up: the first few)
+    const missed = items.filter((it) => !right.has(it)).map((it) => String(it.de || it.ask || "").replace(/<[^>]*>/g, "").slice(0, 160)).filter(Boolean).slice(0, 8);
+    end({ n: total, ok: right.size, ...(misheard.size ? { misheard: misheard.size } : {}), ...(missed.length ? { missed } : {}) });
   };
   const skip = () => { if (!cur.again && !cur.it.once) queue.push({ it: cur.it, again: true }); next(); };
   const wasRight = () => { right.add(cur.it); misheard.add(cur.it); next(); };
@@ -480,7 +482,7 @@ function runTalk(env, body, back) {
       el("heard").innerHTML = `<span class="de-text">${esc(got.text)}</span><div class="muted small">Under five words: this take isn't counted. Say it again.</div>`;
       return ready(true);
     }
-    takes.push({ limit, secs: st.secs, words: st.words, wpm: st.wpm, pauses: st.pauses, longest: st.longest });
+    takes.push({ limit, secs: st.secs, words: st.words, wpm: st.wpm, pauses: st.pauses, longest: st.longest, text: got.text.trim().slice(0, 300) });
     el("heard").innerHTML = "";
     el("takes").insertAdjacentHTML("beforeend", `<div class="sd-take"><div class="sd-top"><span class="eyebrow">Take ${takes.length}</span><span class="muted small">${takeStats(st)}</span></div>
       <div class="de-text">${esc(got.text)}</div></div>`);
@@ -536,10 +538,22 @@ function listHtml(ctx, mission, sessions) {
     </section>`;
 }
 
+/** The step's drills as the learner sees them, for Tandem's teacher (unit.js's page context): {before, after}, each drill
+    this unit has by its name with how it last went, and Say it again. sessions: as listHtml's. */
+export function drillsLine(ctx, sessions = []) {
+  const done = ctx.d.speak_drills || {};
+  const one = (k) => { const s = done[k]; return `${DRILLS[k].name(ctx)}${s?.ts ? ` (${k === "talk" ? talkState(s) : doneState(s)})` : " (not done)"}`; };
+  const newest = sessions.filter((x) => x.resay > 0).reduce((a, b) => (!a || (b.ts || 0) > (a.ts || 0) ? b : a), null);
+  return { before: ["lines", "rescue", "say", "dialogue"].filter((k) => DRILLS[k].has(ctx)).map(one).join(", "),
+    after: [`Say it again (${newest ? `${plural(newest.resay, "sentence")} to say` : "nothing yet"})`, ...(DRILLS.talk.has(ctx) ? [one("talk")] : [])].join(", ") };
+}
+
 /** The Speak step's cards in `host`: the drills before the conversation, `mission` (the step's own card, as HTML) and
     what comes after it. sessions: this unit's conversations, as GET sessions lists them. onChange(name | null): a drill
-    was opened, or the list is back. Returns the cleanup, which lets go of the microphone. */
-export function mountSpeakDrills(host, ctx, { mission = "", sessions = [], onChange = () => {} } = {}) {
+    was opened, or the list is back. open: a drill to open at once (the step's address pointed at it, ?part=<kind>): it
+    waits for the learner's own Start of each take, as when they open it. Returns the cleanup, which lets go of the
+    microphone. */
+export function mountSpeakDrills(host, ctx, { mission = "", sessions = [], onChange = () => {}, open: first = "" } = {}) {
   // live: counts up whenever what is on the page is dropped, so a take or a voice that comes back late is ignored
   const env = { host, ctx, live: 0, mic: null, keys: null, click: null, quiet: null, tick: 0 };
   let held = false; // this Space press went to the microphone: its key-up is not the page's either
@@ -591,6 +605,7 @@ export function mountSpeakDrills(host, ctx, { mission = "", sessions = [], onCha
   document.addEventListener("keydown", onKey);
   document.addEventListener("keyup", onKey);
   list();
+  if (first && DRILLS[first]?.has(ctx)) open(first);
   return () => {
     host.removeEventListener("click", onClick);
     document.removeEventListener("keydown", onKey);

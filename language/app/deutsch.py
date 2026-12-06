@@ -66,6 +66,7 @@ LEVEL_PARTS = ("written", "lesen", "hoeren", "sprechen", "schreiben")
 EXAM_PARTS = (*LEVEL_PARTS, "sprachbausteine")  # (telc's extra part: kept, but a Goethe-shaped pass doesn't need it)
 CORE_EXERCISES = 10  # a grammar point's exercises in its step (common.js too)
 MIX_SET = 12
+EXAM_TRIES = 5  # a Prüfung set's tries kept with the answers picked (state.json levels.<L>.sets.<id>), for Tandem's teacher
 # What a tutor's ```action block may offer (DeutschAPI._action).
 ACTION_MINUTES = (20, 40, 60, 90)  # the daily time
 SESSION_MINUTES = (10, 20, 30, 45, 60)  # a Playground session (Playground.new)
@@ -104,6 +105,9 @@ CLEAR_WORD_S = 3
 CLEAR_WORD_LAST = 3
 CLEAR_GRAMMAR_COVER = 0.6
 CLEAR_WRITE_MIN = 0.5  # of the unit's min_words (at least 10): what the Test out's short text asks
+# What a text was written for (its record's `kind`): a unit's task (its Write step, or the Write page's row), free writing,
+# an exam-style task as practice, a level's Prüfung Schreiben (its score counts), a practice test's Schreiben, Test out's text.
+WRITE_KINDS = ("unit", "free", "exam", "pruefung", "test", "testout")
 CLEAR_BARS = {"words": 0.75, "grammar": 0.75, "read": 1.0, "speak": 0.7, "write": 0.7, "check": PASS}
 CLEAR_SKILLS = ("words", "grammar", "read", "speak", "write", "check")
 CLEAR_WARN = 3  # Today: this many units started and not clear, a gentle warning
@@ -377,6 +381,21 @@ def _missed_words(req, known):
     return {"missed": out[:20]} if out else {}
 
 
+def _learnt_words(req, known):
+    """A Words save's words, the log line's `learnt` (at most 20): which words a batch took, for Tandem's teacher to look
+    up (get_result handin:…), not only how many."""
+    out = [str(r.get("de"))[:60] for r in req.get("results") or [] if isinstance(r, dict) and r.get("de") in known]
+    return {"learnt": out[:20]} if out else {}
+
+
+def _card_name(card):
+    """A card as a line names it: a word or a phrase by its German, a mistake by what's right (its own sentence is
+    the learner's wrong one)."""
+    c = card if isinstance(card, dict) else {}
+    right = (c.get("answers") or [None])[0] if c.get("curated") and c.get("task") != "gap" else None
+    return " ".join(str(right or c.get("de") or c.get("back") or c.get("front") or c.get("id") or "a card").split())[:60]
+
+
 def _batch_end(req):
     """A Words save's own end of the batch (the page's last save says so, with the batch's count and its active
     seconds): the log line's extras, which make it the completion Tandem reports (Agentic.ACTIVITY "words")."""
@@ -399,6 +418,38 @@ def _clipped(xs, n, width=60):
     return [str(t)[:width] for t in xs or []][:n]
 
 
+TRIES_WRONG = 5  # a Check's or written test's tries that keep their wrong answers in full (older ones keep score and points)
+
+
+def _wrong_items(xs, n=40):
+    """A test's wrong answers as the page sends them ({item, answer, expected, topic}), clipped as log_answer clips:
+    what Tandem's teacher reads back by the try's id (tandem_know res_check, res_level)."""
+    clip = lambda v, w: " ".join(str(v).split())[:w] if isinstance(v, (str, int, float)) and not isinstance(v, bool) and str(v).strip() else None
+    out = []
+    for x in (xs if isinstance(xs, list) else [])[:n]:
+        if isinstance(x, dict):
+            row = {k: clip(x.get(k), w) for k, w in (("item", 160), ("answer", 120), ("expected", 120), ("topic", 80))}
+            if row["item"] or row["topic"]:
+                out.append({k: v for k, v in row.items() if v})
+    return out
+
+
+def _try_extra(req, n_max=60):
+    """A test's try beyond its score, from the page: how many right of how many, its active seconds, its wrong answers."""
+    num = lambda v, hi: int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= hi else None
+    out = {k: v for k, v in (("right", num(req.get("right"), n_max)), ("n", num(req.get("n"), n_max)), ("secs", num(req.get("secs"), 6 * 3600))) if v is not None}
+    wrong = _wrong_items(req.get("wrong"))
+    return {**out, **({"wrong": wrong} if wrong else {})}
+
+
+def _keep_tries(tries):
+    """A test's tries, the wrong answers kept on the last TRIES_WRONG only (state.json stays small)."""
+    for t in tries[:-TRIES_WRONG]:
+        if isinstance(t, dict):
+            t.pop("wrong", None)
+    return tries
+
+
 def level_num(level):
     """A1 → 1 … C1 → 5."""
     return LEVELS.index(level) + 1 if level in LEVELS else 0
@@ -412,6 +463,12 @@ def band_name(x):
     i = min(top, int(x) - 1) if x >= 1 else 0
     frac = x - (i + 1)
     return LEVELS[i] + ("+" if frac >= 0.5 and i < top else "") if x >= 1 else "pre-A1"
+
+
+def _where_of(v):
+    """A text a word was looked up in or added from (unit.js and input.js send it): read:<unit> or input:<id>, else None."""
+    v = str(v or "")
+    return v if re.fullmatch(r"read:[a-z0-9-]{1,20}|input:[\w-]{1,60}", v) else None
 
 
 class DeutschAPI:
@@ -626,7 +683,7 @@ class DeutschAPI:
         self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": kind, "ts": ts, "signal": Agentic.activity_class(row), **self._where_from()})
 
     def log_answer(self, where, ok, req=None, key=None):
-        """One graded exercise in answers.jsonl ({ts, where, ok, key?, topic?, item?, answer?, expected?, judged?}): no log
+        """One graded exercise in answers.jsonl ({ts, where, ok, key?, topic?, item?, answer?, expected?, point?, judged?}): no log
         line, so the course's own activity list stays as it was. where: "unit:<id>" (a unit's grammar), "read:<unit>" (its
         text's questions), "grammar:<unit>/<point>", "sheet:<sheet>/<block>", "mix:<unit>", "explainer:<card>" or
         "input:<text>" (a Listen & read text's questions). Tandem counts them as progress (Agentic.ACTIVITY "answer"):
@@ -639,7 +696,9 @@ class DeutschAPI:
         req = req if isinstance(req, dict) else {}
         clip = lambda v, n: " ".join(str(v).split())[:n] if isinstance(v, (str, int, float)) and not isinstance(v, bool) and str(v).strip() else None
         more = {"key": clip(key, 60), "topic": clip(req.get("topic"), 80), "item": clip(req.get("item"), 160),
-                "answer": clip(req.get("answer"), 120), "expected": clip(req.get("expected"), 120)}
+                "answer": clip(req.get("answer"), 120), "expected": clip(req.get("expected"), 120),
+                # (the grammar rule it was on, "<unit>/<id>", where the page knows it: a mixed review's item)
+                "point": req["point"] if isinstance(req.get("point"), str) and re.fullmatch(r"[a-z0-9-]{1,30}/[a-z0-9-]{1,60}", req["point"]) else None}
         row = {"ts": _now(), "where": where, "ok": bool(ok), **{k: v for k, v in more.items() if v},  # (ts not rounded: Tandem's cursors compare it with log lines' times)
                **({"judged": True} if req.get("judged") is True else {})}
         with open(self.prog / "answers.jsonl", "a", encoding="utf-8") as f:
@@ -1073,6 +1132,13 @@ class DeutschAPI:
         day = _today()
         return {"day": day, "minutes": {k: round(v, 1) for k, v in st["time"].get(day, {}).items()}}
 
+    def _cards_log(self, act, names, **extra):
+        """One line for what the learner did to their cards (Review's trash and card list, Add to my cards): Tandem's
+        teacher sees it with Review's Submit or in passing (Agentic.ACTIVITY "cards"); the course's own lists skip it."""
+        names = [n for n in names if n]
+        self.log("cards", f"{act}: {', '.join(names[:5])}" + (f" and {len(names) - 5} more" if len(names) > 5 else ""), act=act, n=len(names),
+                 **{k: v for k, v in extra.items() if v})
+
     def log_review(self, card, grade, was, req, ahead=False):
         """One line per answer in reviews.jsonl: every answer counts (new, learning, a repeat after Again), unlike
         st["reviewed"], which is the daily limit's count of review cards. ahead: a review card answered before it was
@@ -1082,6 +1148,10 @@ class DeutschAPI:
         row = {"ts": _now(), "id": card.get("id"), "grade": grade, "was": was,
                "ms": int(ms) if isinstance(ms, (int, float)) and not isinstance(ms, bool) and 0 <= ms < 36e5 else None,
                "mode": req.get("mode") if req.get("mode") in ("type", "voice") else None}
+        # (what they typed, or what was heard: Tandem's teacher looks it up for a card answered Again, get_result handin:…)
+        given = " ".join(str(req.get("given") or "").split())[:120] if isinstance(req.get("given"), str) else ""
+        if given:
+            row["given"] = given
         if ahead:
             row["ahead"] = True
         if self.closed:
@@ -1218,6 +1288,8 @@ class DeutschAPI:
                 lvl = det.split()[0] if typ == "level" else ""
                 key, title, href = ("lvl:" + lvl, f"Prüfung {lvl}", f"#/de/level/{lvl}") if lvl else ("mix", "Mixed review", "#/de/path")
             elif typ == "input":
+                if e.get("undo"):  # (something taken back: Tandem's line, never time done)
+                    continue
                 if e.get("pod"):  # a podcast lesson ticked: only the tick that still stands (state.json) is a row
                     rec = (st.get("podcast") or {}).get(e["pod"])
                     if not rec or not rec.get("minutes") or rec["ts"] != e["ts"]:
@@ -1694,6 +1766,8 @@ class DeutschAPI:
         box_parts = {"sg": ("word", "article"), "pl": ("plural",)} if shape == "both" else {"pl" if shape == "pl" else "sg": ("word", "article")}
         given = {part for b in held if b in box_parts and b not in r["wrong"] for part in box_parts[b]}
         attempt = vocab.attempt_from(r, req.get("seconds"), now, given)
+        if any(part in attempt for part in vocab.PARTS) and not vocab.attempt_ok(attempt):  # (what they typed, for Tandem's teacher)
+            attempt["g"] = " / ".join(" ".join(str(x).split()) for x in (req.get("singular"), req.get("plural")) if isinstance(x, str) and x.strip())[:80]
         if any(part in attempt for part in vocab.PARTS):
             tried.append(attempt)
             del tried[:-vocab.MAX_ATTEMPTS]
@@ -2292,6 +2366,8 @@ class DeutschAPI:
                 return 200, _read_json(self.prog / "sessions" / f"{m.group(1)}.json", {})
             if path == "writing":
                 return 200, {"items": self._listing("writing")}
+            if path == "writing/tasks":  # (the exam's writing tasks per level: the Write page's, and Tandem's lookups)
+                return 200, self.writing_tasks()
             if m := re.fullmatch(r"writing/([\w-]+)", path):
                 return 200, _read_json(self.prog / "writing" / f"{m.group(1)}.json", {})
             if path == "readers":
@@ -2618,6 +2694,13 @@ class DeutschAPI:
                 step = req.get("step")
                 if step not in STEPS:
                     return 400, {"error": "unknown step"}
+                if req.get("recount") and step == "read":
+                    # (the text's score after "I think mine is right too" changed an answer at its end: the step stays as it
+                    # was marked, its score is the one the questions have now; no second line in the log)
+                    if p["steps"].get("read") and isinstance(req.get("right"), int) and isinstance(req.get("n"), int) and req["n"] > 0:
+                        p["read"] = {"right": max(0, min(req["n"], req["right"])), "n": req["n"], "ts": _now()}
+                        self.save(st)
+                    return 200, {"status": self.unit_status(st, uid)}
                 if req.get("done", True):
                     p["steps"][step] = p["steps"].get(step) or _now()
                     if step == "read" and isinstance(req.get("right"), int) and isinstance(req.get("n"), int) and req["n"] > 0:
@@ -2643,6 +2726,9 @@ class DeutschAPI:
                 r = heard.pop(x["id"], None)
                 if r:  # taken back, or ticked again: the earlier time goes
                     self.add_minutes(st, "input", -r["minutes"], r["day"])
+                if r and req.get("undo") and r.get("minutes"):  # (Tandem: what was ticked and then taken back isn't reported as heard)
+                    self.log("input", f"{self.podcast()['title']} {x['season']}.{x['n']:02d}: {x['title']} · taken back", pod=x["id"], undo=True,
+                             **({"unit": req["unit"]} if isinstance(req.get("unit"), str) and req["unit"] in self.meta else {}))
                 if not req.get("undo"):
                     m = req.get("minutes")
                     try:
@@ -2676,14 +2762,17 @@ class DeutschAPI:
                     r = done.pop(item["url"], None)
                     if r:
                         self.add_minutes(st, "input", -r["minutes"], r["day"])
+                        self.log("input", f"{item['title']} ({item['source']}) · taken back", unit=uid, real=item["url"], undo=True)
                 else:
                     if item["url"] in done:  # logged again: replace the earlier time
                         r = done[item["url"]]
                         self.add_minutes(st, "input", -r["minutes"], r["day"])
                     minutes = max(1.0, min(240.0, float(req.get("minutes") or item.get("minutes") or 15)))
                     self.add_minutes(st, "input", minutes)
-                    done[item["url"]] = {"ts": int(_now()), "day": _today(), "minutes": minutes, "note": str(req.get("note") or "")[:500]}
-                    self.log("input", f"{item['title']} ({item['source']}) · {round(minutes)} min", unit=uid)  # (its page: Tandem's submission)
+                    note = str(req.get("note") or "")[:500]
+                    done[item["url"]] = {"ts": int(_now()), "day": _today(), "minutes": minutes, "note": note}
+                    # (its page: Tandem's submission; real: which item, so the teacher hears its task and the learner's note)
+                    self.log("input", f"{item['title']} ({item['source']}) · {round(minutes)} min", unit=uid, real=item["url"], **({"note": note[:300]} if note.strip() else {}))
                 self.save(st)
                 return 200, {"real": done, "hours": self.hours(st)}
             if m := re.fullmatch(r"grammar/([a-z0-9-]+)/([a-z0-9-]+)/fresh/answer", path):
@@ -2747,6 +2836,18 @@ class DeutschAPI:
                 where = f"read:{uid}" if uid else f"mix:{mix}" if mix else f"input:{rid}"
                 self.log_answer(where, req.get("ok"), req, key=i)
                 return 200, {"ok": True}
+            if m := re.fullmatch(r"unit/([a-z0-9-]+)/sounds/answer", path):
+                # One take on the Sounds step: the item, what Whisper heard and whether it matched. Nothing in the course
+                # keeps it (the step's marks do); Tandem's teacher reads it as that page's practice (log_answer sounds:<unit>).
+                uid = m.group(1)
+                items = ((self.unit(uid) if uid in self.meta else None) or {}).get("sounds", {}).get("items") or []
+                i = req.get("i")
+                if not items:
+                    raise LookupError("No such page.")
+                if not (isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(items)):
+                    raise ValueError('"i" is the item\'s number.')
+                self.log_answer(f"sounds:{uid}", req.get("ok"), {"item": items[i]["de"], "answer": req.get("answer"), "expected": items[i]["de"]}, key=i)
+                return 200, {"ok": True}
             if m := re.fullmatch(r"unit/([a-z0-9-]+)/check", path):
                 uid = m.group(1)
                 p = self._unit_prog(st, uid)
@@ -2755,8 +2856,11 @@ class DeutschAPI:
                 c["best"] = max(c.get("best") or 0, score)
                 at = _now()
                 missed = _clipped(req.get("missed_topics"), 12, 80)
-                # (each try with what it missed: Tandem's receipt opens that result again, unit.js ?try=)
-                c.setdefault("tries", []).append({"ts": at, "score": score, **({"missed": missed} if missed else {})})
+                more = _try_extra(req)
+                # (each try with what it missed: Tandem's receipt opens that result again, unit.js ?try=; and, for Tandem's
+                # teacher, how many right, its time and the answers it got wrong: get_result check:<unit>@<ts>)
+                c["tries"] = _keep_tries((c.get("tries") or []) + [{"ts": at, "score": score, **({"missed": missed} if missed else {}), **more,
+                                                                     **({"testout": True} if req.get("testout") else {})}])
                 passed = score >= PASS
                 if passed and not c.get("passed"):
                     c["passed"] = _now()
@@ -2770,7 +2874,8 @@ class DeutschAPI:
                 # (a Test out's Check; else a pass the usual way may finish a Test out under way: _testout_parts)
                 tested = self._testout_part(st, uid, "check", score, passed) if req.get("testout") else passed and self._testout_settle(st, uid)
                 self.save(st)
-                self.log("check", f"{uid}: {round(score * 100)}%" + (" · passed" if passed else ""), at=int(at), **({"missed": missed} if missed else {}))
+                self.log("check", f"{uid}: {round(score * 100)}%" + (" · passed" if passed else ""), at=int(at), **({"missed": missed} if missed else {}),
+                         **{k: more[k] for k in ("right", "n", "secs") if k in more}, **({"testout": True} if req.get("testout") else {}))
                 self._learn(f"unit:{uid}:check", {"score": score, "passed": passed,
                                                   "missed_topics": _clipped(req.get("missed_topics"), 20)})
                 nxt = self.current_unit(st)
@@ -2802,7 +2907,7 @@ class DeutschAPI:
                 if seen >= len(u["words"]):
                     p["steps"]["words"] = p["steps"].get("words") or _now()
                 self.save(st)
-                self.log("words", f"{uid}: {len(req.get('results') or [])} words", **_batch_end(req), **_missed_words(req, byde))
+                self.log("words", f"{uid}: {len(req.get('results') or [])} words", **_batch_end(req), **_missed_words(req, byde), **_learnt_words(req, byde))
                 # (the page saves every 5 words: a session-long wait merges them into one ingest, not one Claude call each)
                 self._learn(f"unit:{uid}:words", {"results": [{"de": str(r.get("de"))[:60], "grade": r.get("grade")}
                                                               for r in req.get("results") or [] if isinstance(r, dict)][:60]},
@@ -2826,7 +2931,7 @@ class DeutschAPI:
                         cards[cid] = card
                 self.save_cards(cards)
                 self.save(st)
-                self.log("words", f"{pack['id']}: {len(req.get('results') or [])} words", **_batch_end(req), **_missed_words(req, byde))
+                self.log("words", f"{pack['id']}: {len(req.get('results') or [])} words", **_batch_end(req), **_missed_words(req, byde), **_learnt_words(req, byde))
                 return 200, {"known": sum(1 for w in pack["words"] if _known(cards, w)), "n": len(pack["words"])}
             if path == "vocab/answer":
                 return 200, self.vocab_answer(req, self.learner_level(st)[0])
@@ -2855,7 +2960,26 @@ class DeutschAPI:
                 lvl, part, score = m.group(1), req.get("part"), float(req.get("score") or 0)
                 if part not in EXAM_PARTS:
                     return 400, {"error": "no such part"}
-                self.level_part(st, lvl, part, score, f"{lvl} exam set")
+                # (a set of the course's, exam.js: which one, right of how many, its time, whether time ran out and the
+                # answers picked, kept per set (its last EXAM_TRIES) for Tandem's teacher, get_result level:<L>/<set>@<ts>)
+                sets = _read_json(self.root / "exams" / f"{lvl}.json", {}).get("sets") or []
+                s = next((x for x in sets if x.get("id") == req.get("set") and x.get("part") == part), None)
+                extra = {}
+                if s:
+                    num = lambda v, hi: int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= hi else None
+                    given = req.get("answers") if isinstance(req.get("answers"), list) else []
+                    answers = [[a if isinstance(a, int) and not isinstance(a, bool) and 0 <= a < 12 else None
+                                for a in (given[ti] if ti < len(given) and isinstance(given[ti], list) else [])][:len(t.get("questions") or [])]
+                               for ti, t in enumerate(s.get("tasks") or [])]
+                    at = _now()
+                    tr = {"ts": at, "score": round(score, 3), **{k: v for k, v in (("right", num(req.get("right"), 200)), ("total", num(req.get("total"), 200)),
+                                                                                    ("secs", num(req.get("secs"), 4 * 3600))) if v is not None},
+                          **({"timeup": True} if req.get("timeup") is True else {}), "answers": answers}
+                    rec = st["levels"].setdefault(lvl, {}).setdefault("sets", {}).setdefault(s["id"], {})
+                    rec["best"] = max(rec.get("best") or 0, score)
+                    rec["tries"] = ((rec.get("tries") if isinstance(rec.get("tries"), list) else []) + [tr])[-EXAM_TRIES:]
+                    extra = {"set": s["id"], "at": int(at), **{k: tr[k] for k in ("right", "total", "secs", "timeup") if k in tr}}
+                self.level_part(st, lvl, part, score, f"{lvl} exam set", **extra)
                 self.save(st)
                 return 200, {"parts": self.level_parts(st, lvl)}
             if m := re.fullmatch(r"mix/([a-z0-9-]+)", path):
@@ -2877,8 +3001,8 @@ class DeutschAPI:
                 lvl, score = m.group(1), float(req.get("score") or 0)
                 rec = st["levels"].setdefault(lvl, {})
                 rec["best"] = max(rec.get("best") or 0, score)
-                at, missed = _now(), _clipped(req.get("missed_topics"), 12, 80)
-                rec.setdefault("tries", []).append({"ts": at, "score": score, **({"missed": missed} if missed else {})})  # (path.js ?try=)
+                at, missed, more = _now(), _clipped(req.get("missed_topics"), 12, 80), _try_extra(req)
+                rec["tries"] = _keep_tries((rec.get("tries") or []) + [{"ts": at, "score": score, **({"missed": missed} if missed else {}), **more}])  # (path.js ?try=)
                 rec.setdefault("parts", {})["written"] = rec["best"]
                 if score >= 0.75 and not rec.get("passed"):
                     rec["passed"] = _now()
@@ -2886,7 +3010,8 @@ class DeutschAPI:
                 for t in req.get("missed_topics") or []:
                     self._mistake(st, t, src=f"level:{lvl}")
                 self.save(st)
-                self.log("level", f"{lvl} test: {round(score * 100)}%" + (" · passed" if score >= 0.75 else ""), at=int(at), **({"missed": missed} if missed else {}))
+                self.log("level", f"{lvl} test: {round(score * 100)}%" + (" · passed" if score >= 0.75 else ""), at=int(at), part="written",
+                         **({"missed": missed} if missed else {}), **{k: more[k] for k in ("right", "n", "secs") if k in more})
                 self._learn(f"level:{lvl}", {"score": score, "passed": score >= 0.75,
                                              "missed_topics": _clipped(req.get("missed_topics"), 30)})
                 return 200, {"passed": score >= 0.75, "level": rec, "parts": self.level_parts(st, lvl)}
@@ -2911,7 +3036,7 @@ class DeutschAPI:
                     card.update(suspended=True, leech=_now())
                     card.pop("leech_back", None)
                     aside = self.leech_help(st, [card])[card["id"]]
-                    self.log("leech", f"{card.get('front') or card.get('de') or card['id']} · {card.get('lapses')} lapses")
+                    self.log("leech", f"{_card_name(card)} · {card.get('lapses')} lapses", card=card["id"], lapses=card.get("lapses"))
                 if req.get("grade") == 1 and card.get("topic"):
                     self._mistake(st, card["topic"], point=card.get("point"))  # (the mind gets the lapse below, at its own weight)
                 if card.get("kind") == "mistake":
@@ -2939,6 +3064,7 @@ class DeutschAPI:
             if path == "cards/add":
                 cards = self.cards()
                 added = queued = parked = 0
+                names = []
                 for c in req.get("cards") or []:
                     if not c.get("front") and not c.get("de"):
                         continue
@@ -2957,16 +3083,22 @@ class DeutschAPI:
                     queued += not started and card["state"] == "queued"
                     parked += card["state"] == "parked"
                     added += 1
+                    names.append(_card_name(card))
                 self.save_cards(cards)
+                if added:  # (where: the text they were added from, read:<unit> or input:<id>: Tandem's teacher hears it with that page)
+                    self._cards_log("added", names, queued=queued, parked=parked, where=_where_of(req.get("where")))
                 return 200, {"added": added, "queued": queued, "parked": parked, "stats": self.card_stats(cards)}
             if path == "cards/suspend":
                 cards = self.cards()
                 if req.get("id") in cards:
                     card = cards[req["id"]]
+                    was = bool(card.get("suspended"))
                     card["suspended"] = bool(req.get("suspended", True))
                     if not card["suspended"] and card.pop("leech", None):  # a card set aside, brought back
                         card["leech_back"] = card.get("lapses") or 0
                     self.save_cards(cards)
+                    if was != card["suspended"]:
+                        self._cards_log("suspended" if card["suspended"] else "brought back", [_card_name(card)])
                 return 200, {"ok": True}
             if path == "cards/start":  # a queued card started now by the learner: their call, past today's budget
                 cards = self.cards()
@@ -2976,6 +3108,7 @@ class DeutschAPI:
                 self._met(card)
                 card.update(state="learning", due=_now())
                 self.save_cards(cards)
+                self._cards_log("started now", [_card_name(card)])
                 return 200, {"card": card, "stats": self.card_stats(cards, st)}
             if path == "cards/unpark":  # a later level's card brought in now: their call, past the level and the budget
                 cards = self.cards()
@@ -2985,13 +3118,16 @@ class DeutschAPI:
                 card["unparked"] = _now()
                 self._unpark(cards, st, card, now=True)
                 self.save_cards(cards)
+                self._cards_log("brought in", [_card_name(card)])
                 return 200, {"card": card, "stats": self.card_stats(cards, st)}
             if path == "cards/undo":  # put a card back as it was before one of the editor's changes
                 return 200, self.editor_undo(req.get("change"))
             if path == "cards/delete":
                 cards = self.cards()
-                cards.pop(req.get("id"), None)
+                gone = cards.pop(req.get("id"), None)
                 self.save_cards(cards)
+                if gone:
+                    self._cards_log("discarded", [_card_name(gone)])
                 return 200, {"ok": True}
             if path == "time":
                 if "spans" in req:  # the activity clock (studytime.py): engaged stretches, each second counted once
@@ -3071,6 +3207,13 @@ class DeutschAPI:
         Check passed failed on it.)"""
         return sum(1 for u in self.order if self.meta[u]["level"] == level)
 
+    def writing_tasks(self):
+        """The writing part of each level's Goethe exam (content/exams/schreiben.json): {minutes: {level: the exam's whole
+        writing part}, tasks: {level: [{label, task_en, task_de, points, min_words}]}}. The Write page's exam-style tasks and
+        a level's Prüfung Schreiben are these."""
+        d = _read_json(self.root / "exams" / "schreiben.json", {})
+        return {"minutes": d.get("minutes") or {}, "tasks": d.get("tasks") or {}}
+
     def _listing(self, folder):
         """The newest records first, by name: their ids are when they began (%Y%m%d-%H%M%S). Not by mtime, which the
         Learner Mind changes when it marks a record as learnt from (hours later, or at a first start's backlog)."""
@@ -3109,9 +3252,20 @@ class DeutschAPI:
         path, rec, e = self._session_error(sid, req.get("i"))
         if req.get("stage") not in (1, 2) or isinstance(req.get("stage"), bool):
             raise ValueError("stage is 1 or 2.")
-        e["resaid"] = max(e.get("resaid") or 0, req["stage"])
+        was = e.get("resaid") or 0
+        e["resaid"] = max(was, req["stage"])
         self._write(path, rec)
+        if e["resaid"] > was:  # (Tandem's teacher sees it in passing, or with the unit's Speak step's Submit)
+            self._resaid_log(rec, sid, stage=e["resaid"])
         return rec
+
+    def _resaid_log(self, rec, sid, **extra):
+        """A line for a kept conversation's corrected sentences: one said again (stage 1 reading it, 2 from memory), or an
+        error dropped as misheard (dropped) or put back. Each says how many of its kept errors are said from memory."""
+        kept = _errors_kept(rec)
+        self.log("resaid", f"{' '.join(str(rec.get('title') or 'a conversation').split())[:80]} · said again", id=sid,
+                 said=sum(1 for x in kept if (x.get("resaid") or 0) >= 2), kept=len(kept),
+                 **({"unit": rec["unit"]} if rec.get("unit") in self.meta else {}), **extra)
 
     def session_error_drop(self, st, sid, req):
         """The learner says an error of a debrief isn't theirs (the recognition misheard them), or with undo takes that
@@ -3148,6 +3302,7 @@ class DeutschAPI:
         remake = undo and e.pop("card_removed", None)
         self._write(path, rec)
         self.save(st)
+        self._resaid_log(rec, sid, dropped=not undo)
         if remake:
             turns = rec.get("turns") if isinstance(rec.get("turns"), list) else []
             self._mistake_cards([e], src, lambda said: {"task": rec.get("title"), **_turn_context(turns, said)})
@@ -3229,6 +3384,12 @@ class DeutschAPI:
         if kind == "talk":
             mine[kind]["log"] = ([x for x in was.get("log") or [] if isinstance(x, dict)] + [{**result, "ts": now}])[-SPEAK_TALK_LOG:]
         self._write(self.prog / "speak-drills.json", drills)
+        # (a line of its own: Tandem's teacher hears of it with the Speak step's Submit, or in passing; the sentences it
+        # missed are in speak-drills.json, for the teacher to look up. The manual course's lists don't show this kind)
+        num = lambda v: isinstance(v, int) and not isinstance(v, bool)
+        takes = [t for t in result.get("takes") or [] if isinstance(t, dict)] if kind == "talk" else []
+        self.log("speak-drill", f"{uid} · {kind}", unit=uid, drill=kind, **{k: result[k] for k in ("n", "ok", "misheard") if num(result.get(k))},
+                 **({"wpm": [t.get("wpm") if num(t.get("wpm")) else None for t in takes][:3]} if takes else {}))
         return 200, {"speak_drills": mine}
 
     def _mistake(self, st, topic, ok=False, src=None, w=0.6, key=None, point=None, level=None, free=False):
@@ -3607,16 +3768,17 @@ class DeutschAPI:
         ok = {p: (parts.get(p) or 0) >= (PASS_WRITTEN if p == "written" else PART_PASS) for p in LEVEL_PARTS}
         return {"scores": parts, "ok": ok, "done": sum(ok.values()), "total": len(ok), "complete": all(ok.values()), "passed": all(ok.values())}
 
-    def level_part(self, st, lvl, part, score, src):
+    def level_part(self, st, lvl, part, score, src, **extra):
         """One part of a level's Prüfung done (a set of the course's, a simulation, or a part of an uploaded practice
-        test): its best score is kept, and a Lesen or Hören passed is evidence of that skill. The caller saves."""
+        test): its best score is kept, and a Lesen or Hören passed is evidence of that skill. The caller saves. extra:
+        what the log line keeps besides (a set's id, right, total, secs, timeup and the try's time, for Tandem's report)."""
         score = min(1, max(0, score))
         rec = st["levels"].setdefault(lvl, {}).setdefault("parts", {})
         rec[part] = max(rec.get(part) or 0, score)
         skill = {"lesen": "lesen", "hoeren": "hoeren"}.get(part)
         if skill and score >= PART_PASS:
             self._evidence(st, skill, level_num(lvl) + 0.9, src)
-        self.log("level", f"{lvl} {part}: {round(score * 100)}%")
+        self.log("level", f"{lvl} {part}: {round(score * 100)}%", part=part, **extra)
 
     def mix_points(self):
         """The units a mixed review comes after: every fourth of each level."""
@@ -3630,7 +3792,8 @@ class DeutschAPI:
         """Twelve items from the four units up to uid, core exercises only, the same for a given day."""
         at = self.order.index(uid)
         units = [u for u in self.order[max(0, at - 3):at + 1] if self.unit(u)]
-        pool = [{"ex": e, "topic": g["title"], "unit": u} for u in units for g in self.unit(u)["grammar"] for e in g["exercises"][:CORE_EXERCISES]]
+        # (each item names its rule, "<unit>/<id>": its answer keeps it, so a miss points to that rule's practice)
+        pool = [{"ex": e, "topic": g["title"], "unit": u, "point": f"{u}/{g['id']}"} for u in units for g in self.unit(u)["grammar"] for e in g["exercises"][:CORE_EXERCISES]]
         random.Random(f"{uid}:{_today()}").shuffle(pool)
         by_unit = {u: [x for x in pool if x["unit"] == u] for u in units}
         items = []
@@ -3863,6 +4026,18 @@ class DeutschAPI:
         testout = bool(req.get("testout")) and req.get("unit") in self.meta
         if testout:
             record["testout"] = True
+        # What the text was written for, so it can be told apart and written again (Tandem's report, get_result, the
+        # Write page's ?rewrite): which kind of task (WRITE_KINDS), the exam task's label, the whole task as the page set
+        # it, and the earlier text of the same task it rewrites.
+        kind = "testout" if testout else "unit" if req.get("unit") in self.meta else req.get("kind") if req.get("kind") in WRITE_KINDS else None
+        record.update({k: v for k, v in (("kind", kind), ("label", str(req.get("label") or "")[:120] or None), ("task", str(task)[:4000]),
+                                          ("task_de", str(req.get("task_de") or "")[:2000] or None), ("task_en", str(req.get("task_en") or "")[:1000] or None),
+                                          ("points", [str(p)[:200] for p in req.get("points") or []][:8] if isinstance(req.get("points"), list) else None),
+                                          ("min_words", req.get("min_words") if isinstance(req.get("min_words"), int) and not isinstance(req.get("min_words"), bool) else None))
+                       if v})
+        old = req.get("rewrite_of")
+        if isinstance(old, str) and re.fullmatch(r"\d{8}-\d{6}", old) and old != wid and (self.prog / "writing" / f"{old}.json").is_file():
+            record["rewrite_of"] = old
         with self.lock:
             st = self.state()
             self._write(self.prog / "writing" / f"{wid}.json", record)
@@ -3876,13 +4051,17 @@ class DeutschAPI:
                 p["steps"]["write"] = p["steps"].get("write") or _now()
             if testout:
                 record["clear"] = self._testout_scored(st, req["unit"], "write", record)
+                self._write(self.prog / "writing" / f"{wid}.json", record)  # (with its score, for whoever reads the text later)
             self.save(st)  # (its minutes are counted by the page while you write)
             if st["settings"]["auto_cards"]:
                 self._mistake_cards(out.get("errors") or [], f"writing {wid}",
                                     lambda wrong: {"task": task, "sentence": _sentence_with(req.get("text") or "", wrong)})
         active = req.get("active")
+        c = record.get("clear") or {}  # (a Test out text: its score against its bar, so the line says how that part went)
         self.log("write", task[:80], id=wid, words=record["words"], **({"unit": req["unit"]} if req.get("unit") in self.meta else {}),
                  **({"band": record["band"]} if isinstance(record["band"], (int, float)) else {}),
+                 **({"task_kind": kind} if kind else {}), **({"rewrite_of": record["rewrite_of"]} if record.get("rewrite_of") else {}),
+                 **({"testout": True, "score": c.get("score"), "ok": bool(c.get("ok")), "mistakes": c.get("mistakes") or 0} if testout else {}),
                  **({"secs": int(active)} if isinstance(active, (int, float)) and not isinstance(active, bool) and 1 <= active <= 6 * 3600 else {}))
         self._take(out, "write:" + wid, "write")
         self._learn("write:" + wid)
@@ -3903,6 +4082,7 @@ class DeutschAPI:
         record = {**out, "id": rid, "ts": _now(), "level": level, "kind": kind, "topic": req.get("topic")}
         with self.lock:
             self._write(self.prog / "readers" / f"{rid}.json", record)
+        self.log("reader", str(record.get("title") or "")[:80], id=rid, level=level, mode=kind)  # (Tandem: seen in passing)
         return record
 
     def _do_pg_assess(self, req):
@@ -3911,7 +4091,13 @@ class DeutschAPI:
     def _do_explain_word(self, req):
         prompt = self._brief("explain", (), "How they like things explained") + \
             f"Word or phrase: {req.get('word')}\nSentence it appeared in: {req.get('sentence')}"
-        return claude_json.ask(prompt, WORD_SCHEMA, WORD_SYSTEM, model="sonnet", effort="low")
+        out = claude_json.ask(prompt, WORD_SCHEMA, WORD_SYSTEM, model="sonnet", effort="low")
+        # (looked up in a text, where: read:<unit> or input:<id>: the words a learner didn't know there are what Tandem's
+        # teacher learns most from that text; a progress line, Agentic.ACTIVITY "lookup")
+        where = _where_of(req.get("where"))
+        if where:
+            self.log("lookup", " ".join(str(out.get("de") or req.get("word") or "").split())[:60], where=where)
+        return out
 
     # -- speaking ------------------------------------------------------------
 
@@ -5164,7 +5350,7 @@ TUTOR_PROMPT = """You are a German teacher inside **Eszett**, a course that take
 learner from zero to C1. You appear in a panel beside every page and see what the learner is looking at through an \
 <app-context> block at the start of their messages (the unit, the exercise, their answer, the card, a transcript…).
 
-The course: {units}, each with words, grammar, a text read aloud, sounds (A1-A2), a \
+The course: {units}, each with words, grammar, a text read aloud, sounds in some units, a \
 spoken mission with a voice partner, a writing task and a check. You can read the curriculum under \
 {root} (syllabus.json, units/<id>.json; podcast.json: the Coffee Break German lessons they follow beside the \
 course, each with the units it goes with, the ones heard under "podcast" in state.json) and the learner's progress under {prog}/ (state.json, cards.json, \
@@ -5175,7 +5361,8 @@ How the course measures them (the numbers in their progress files):
 number, 1.0-5.99: 1.x = A1, 2.x = A2, 3.x = B1, 4.x = B2, 5.x = C1 (the course's top, 5.99); x.5 and above is the upper half \
 ("A2+"); 0 = no evidence yet. So 1.9 is a strong A1, close to A2. A skill's estimate is the mean of its last 5 bands; \
 vocabulary also counts known words ({targets}).
-- Scores (cards, checks, Playground, writing "score"): 0-1, shown as a percentage. A unit check passes at 80%.
+- Scores (cards, checks, Playground, a Test out text's clear.score): 0-1, shown as a percentage. A unit check passes at 80%. \
+A text's criteria (writing/<id>.json feedback.scores: task, coherence, vocabulary, structures) are 0-4 each.
 - Review cards (cards.json): FSRS spaced repetition: s = stability in days, d = difficulty 1-10, due = when it comes \
 back, lapses = times forgotten; "leech" = set aside after forgetting it again past 3 lapses (they bring it back in Review), \
 state "queued" = added past the day's new-card budget, it starts on a later day; state "parked" (parked_for a level) = a \

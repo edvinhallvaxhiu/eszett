@@ -1,18 +1,18 @@
 // Deutsch · a unit: its steps as tabs (Words, Grammar, Read & listen, Sounds, Speak, Write, Check).
-import { $, $$, esc, ICONS, renderMarkdown, pageContext, toast, setupFade, refreshBadges, go, store, confirmDialog } from "/js/core.js";
-import { de, job, exercise, check, sayBtn, speak, prefetch, stopSpeaking, STEP, studyKind, pageSecs, diffWords, norm, wordLine, clickableWords, linesHtml, answersFor, deThread, bandName, foldText, levelBand, CORE_EXERCISES, fold, ownKey, exerciseContext, fmtDate, fmtDuration, podRow, podTick, podCatchUp, handInSpot, answerOf, pastResult } from "./common.js";
+import { $, $$, esc, ICONS, renderMarkdown, pageContext, toast, setupFade, refreshBadges, go, store, confirmDialog, mayFocus, inFront } from "/js/core.js";
+import { de, job, exercise, check, sayBtn, speak, prefetch, stopSpeaking, STEP, studyKind, pageSecs, diffWords, norm, wordLine, clickableWords, linesHtml, answersFor, deThread, bandName, foldText, levelBand, CORE_EXERCISES, fold, ownKey, exerciseContext, fmtDate, fmtDuration, podRow, podTick, podCatchUp, handInSpot, answerOf, pastResult, inTandem } from "./common.js";
 import { exerciseRunner } from "./grammar-practice.js";
 import { videoRow, wireVideo } from "./video.js";
 import { Mic, hear } from "./mic.js";
 import { writeTask, writingContext, writingReading } from "./write.js";
 import { seeChips, wireSeeChips } from "./explainers.js";
-import { mountSpeakDrills } from "./speak-drills.js";
+import { mountSpeakDrills, drillsLine } from "./speak-drills.js";
 
 // view -> its step's cleanup (a step drawn again in the same view cleans up the one before): per view, so a unit page asleep
 // in another of Tandem's boxes keeps its own (two sections of a unit can sleep side by side, teacher-mode.js SEVERAL)
 const cleanups = new WeakMap();
 
-export async function render(view, id, step, g, tryAt) {
+export async function render(view, id, step, g, tryAt, part, help) {
   cleanups.get(view)?.(); cleanups.delete(view);
   const d = await de("unit/" + id);
   const u = d.unit, st = d.status;
@@ -45,7 +45,9 @@ export async function render(view, id, step, g, tryAt) {
   setupFade(view);
   wireClear(view);
   const body = $("#step-body");
-  const ctx = { id, d, u, view, body, g, tryAt, markDone: (k, extra) => markDone(id, k, view, extra) };
+  // (part: the part of the step the address points at, ready to start: a step that has such parts opens it; help: the
+  // guided dialogue's help that address picks)
+  const ctx = { id, d, u, view, body, g, tryAt, part, help, markDone: (k, extra) => markDone(id, k, view, extra) };
   const steps = { words, grammar, read, sounds, speak: speakStep, write, check: checkStep, real: realStep, testout: testoutStep };
   studyKind(step === "write" ? "write" : step === "read" || step === "real" ? "input" : "study");
   body.classList.remove("wide");
@@ -168,9 +170,10 @@ function words(body, ctx) {
         <input id="word-q" type="search" placeholder="Search the words (German or English)…" autocomplete="off" spellcheck="false"></div>
         <span class="muted small" id="word-n"></span></div>
       ${paintList()}<p class="muted small" id="word-none" hidden>No word matches.</p>`, { open: !unseen.length, cls: "word-list-card" })}`;
-  let off = null;
+  let off = null, learning = ""; // (learning: where a batch under way stands, for the teacher and the tutor)
   $("#learn")?.addEventListener("click", (e) => { off = learnSession($("#learn-host"), {
     intro: $(".words-intro", body),
+    onState: (line) => { learning = line; pageContext.changed(); },
     post: (results, extra) => de(`unit/${ctx.id}/words`, { results, ...extra }),
     done: async (r) => {
       if (r.status?.done.includes("words")) await ctx.markDone("words", { end: true });
@@ -184,7 +187,9 @@ function words(body, ctx) {
     $("#word-n").textContent = q ? `${n} of ${u.words.length}` : "";
     $("#word-none").hidden = n > 0;
   });
-  setContext(ctx, "words", { words: u.words.map((w) => `${w.de} = ${w.en}`).join("; ") });
+  setContext(ctx, "words", () => ({ words: u.words.map((w) => `${w.de} = ${w.en}`).join("; "),
+    learned: `${known.size} of ${u.words.length} met${d.status.skills?.words ? `, ${d.status.skills.words.held} held` : ""}; ${unseen.length ? `the Learn button offers ${today.batch.length || `${ANYWAY} (past today's new words, their choice)`}` : "all met"}`,
+    ...(today.note ? { new_words_today: today.note } : {}), ...(learning ? { learning } : {}) }));
   return () => off?.();
 }
 
@@ -223,6 +228,9 @@ export function learnSession(host, how, batch) {
   if (how.intro) how.intro.hidden = true;
   const results = [];
   let i = 0, phase = "meet", t0 = 0, missed = false, sent = 0, unsent = [];
+  // (how.onState: the line the page's context carries while the batch runs, never the answer before it's typed)
+  const state = (now) => { const miss = results.filter((x) => x.grade === 1).map((x) => x.de);
+    how.onState?.(now && `word ${Math.min(i + 1, batch.length)} of ${batch.length}: ${now}. So far ${results.length} done` + (miss.length ? `, ${miss.length} missed the first time (${miss.join(", ")})` : "")); };
   const from = pageSecs(host); // (the batch's active time: from its start, as the study clock counts it, not in another of Tandem's cards)
   // Saved every few words, so stopping halfway (or leaving the page) keeps what was learnt. A batch whose save failed
   // (the server restarting, say) goes again with the next one, so no word is lost on the way. extra: the batch's end,
@@ -247,6 +255,7 @@ export function learnSession(host, how, batch) {
         <div class="learn-ex">${sayBtn(w.ex)}<span><span class="de-text">${esc(w.ex)}</span><br><span class="muted small">${esc(w.ex_en)}</span></span></div>
         <div class="row-gap"><button class="btn primary" id="go" title="Enter">Got it ${ICONS.arrowRight}</button></div></section>`;
       speak(w.de);
+      state(`meeting "${w.de} = ${w.en}"`);
       $("#go", host).onclick = () => { phase = "recall"; show(); };
     } else {
       t0 = Date.now(); missed = false;
@@ -257,6 +266,7 @@ export function learnSession(host, how, batch) {
         <div class="recall-row"><input class="free-in" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Auf Deutsch…"></div>
         <div id="fb"></div></section>`;
       const inp = $("#ans", host); inp.focus();
+      state(`typing the German for "${w.en}" (the answer isn't yours to give)`);
       inp.onkeydown = (e) => {
         if (e.key !== "Enter") return;
         e.preventDefault();
@@ -275,6 +285,7 @@ export function learnSession(host, how, batch) {
           $("#next", host).focus();
         } else {
           missed = true;
+          state(`typing the German for "${w.en}": missed, they wrote "${inp.value.trim().slice(0, 60) || "nothing"}" and now type it once correctly`);
           fb.innerHTML = `<div class="recall-fb"><span class="verdict bad-text">Not quite:</span><b class="de-text">${esc(w.de)}</b>${sayBtn(w.de)}
             <span class="small">${diffWords(inp.value || "—", w.de)}</span></div>
             <p class="muted small">${r.note ? r.note + " " : ""}Type it once correctly to move on.</p>`;
@@ -285,6 +296,7 @@ export function learnSession(host, how, batch) {
   };
   const finish = async () => {
     host.innerHTML = `<section class="card"><p>Saving…</p></section>`;
+    state("");
     let r;
     try { r = await save({ end: true, batch: results.length, secs: Math.round(pageSecs(host) - from) }); }
     catch (e) { // nothing is lost: what wasn't saved goes again with the retry
@@ -320,7 +332,10 @@ function grammar(body, ctx) {
   let count = Object.keys(answered).filter((k) => stepKeys.has(k)).length;
   const saved = u.grammar.find((g) => g.id === ctx.g)?.id || store.get(ownKey(`unit.point.${id}`), null);
   let point = u.grammar.find((g) => g.id === saved) || u.grammar[0];
-  let tab = "explain";
+  // (an address at a rule's Exercises or its More practice, ?g=<rule>&part=exercises|more: Tandem's teacher, tandem_know.py
+  // GRAMMAR_PARTS; the page opens there, its fold open, ready to start)
+  let tab = ctx.part === "exercises" || ctx.part === "more" ? "exercises" : "explain";
+  let openMore = ctx.part === "more";
   body.innerHTML = `<section class="card gram-card">
       ${u.grammar.length > 1 ? `<div class="seg gram-points" role="tablist">${u.grammar.map((g) => `<button type="button" class="gram-point" data-g="${esc(g.id)}">${esc(g.title.split(":")[0])}</button>`).join("")}</div>` : ""}
       <div class="gram-top"><h3><span id="gram-title"></span></h3>
@@ -355,7 +370,8 @@ function grammar(body, ctx) {
   ];
   const paintMore = (g) => {
     const more = moreList(g), host = $("#gram-more", body);
-    host.innerHTML = fold("More practice", `<div id="gram-more-run"></div><div class="row-gap"><button class="btn ghost" id="more-btn" type="button">${ICONS.spark}Write 10 more</button></div>`, { meta: more.length ? `${more.length} exercises` : "", cls: "gram-more" });
+    host.innerHTML = fold("More practice", `<div id="gram-more-run"></div><div class="row-gap"><button class="btn ghost" id="more-btn" type="button">${ICONS.spark}Write 10 more</button></div>`, { meta: more.length ? `${more.length} exercises` : "", cls: "gram-more", open: openMore });
+    $(".gram-more", host).addEventListener("toggle", () => pageContext.changed()); // (the teacher reads whether it is open)
     if (more.length) exerciseRunner($("#gram-more-run", host), more, { topic: g.title, quiet: true,
       sitting: { title: `${g.title.split(":")[0]} · more practice`, where: `unit:${id}`, href: `#/de/unit/${id}/grammar` },
       answered: Object.fromEntries(more.flatMap((x, k) => (answered[x.key] === undefined ? [] : [[k, answered[x.key]]]))),
@@ -399,25 +415,47 @@ function grammar(body, ctx) {
       paintMore(point);
     }
     body.closest(".week-body").scrollTop = 0;
+    if (openMore) { // (once, as the page opens at More practice: brought into view only when out of view)
+      openMore = false;
+      const more = $(".gram-more", body), box = more?.closest(".scroll")?.getBoundingClientRect(), r = more?.getBoundingClientRect();
+      if (box && (r.top < box.top || r.top > box.bottom - 120)) more.scrollIntoView({ block: "start" });
+    }
+    ctx.gramTab = tab;
+    pageContext.changed();
   };
-  $$(".gram-point", body).forEach((b) => (b.onclick = () => { point = u.grammar.find((g) => g.id === b.dataset.g); store.set(ownKey(`unit.point.${id}`), point.id); paint(); }));
-  $$("#gram-tabs button", body).forEach((b) => (b.onclick = () => { tab = b.dataset.t; paint(); }));
+  // (Tandem: the learner's own switch moves the card's address with it, so the card opened again from the rail opens there)
+  const follow = () => { if (inTandem() && inFront(body)) history.replaceState(null, "", `#/de/unit/${id}/grammar?g=${point.id}${tab === "exercises" ? "&part=exercises" : ""}`); };
+  $$(".gram-point", body).forEach((b) => (b.onclick = () => { point = u.grammar.find((g) => g.id === b.dataset.g); store.set(ownKey(`unit.point.${id}`), point.id); paint(); follow(); }));
+  $$("#gram-tabs button", body).forEach((b) => (b.onclick = () => { tab = b.dataset.t; paint(); follow(); }));
   wireSeeChips($(".gram-card", body));
   paint();
-  setContext(ctx, "grammar", { grammar: u.grammar.map((g) => g.title).join("; ") });
+  // (what the teacher reads: which rule and which half is on screen, how far they are on it and on the step, its explainers;
+  // the exercise only while the Exercises half shows, setContext)
+  setContext(ctx, "grammar", () => {
+    const list = items(point), more = moreList(point), see = d.explainers?.[point.id] || [];
+    const got = (xs) => xs.filter((x) => answered[x.key] !== undefined);
+    // (the other rules by count: their ids and parts are get_unit's, R45)
+    return { rules: inTandem() ? `${u.grammar.length} on this step, one tab each (ids and parts: get_unit ${id} grammar)` : u.grammar.map((g) => g.title).join("; "), rule_on_screen: `${point.title} [${point.id}]`,
+      showing: tab === "explain" ? "its Explanation" : `its Exercises${$(".gram-more", body)?.open ? ", More practice open below them" : ""}`,
+      this_rule: `${got(list).length} of its ${list.length} step exercises answered, ${got(list).filter((x) => answered[x.key]).length} right; More practice ${got(more).length} of ${more.length} answered`,
+      step: `${Math.min(count, total)} of the step's ${total} exercises answered (80% marks the step done)`,
+      ...(see.length ? { explainers: see.map((c) => `${c.title} [${c.id}]`).join("; ") } : {}) };
+  });
 }
 
 /* ======================= Read & listen ======================= */
 function read(body, ctx) {
   const { u, id } = ctx;
   const t = u.text;
-  let showEn = false, hideText = false, playing = false;
+  // (?part=listen, Tandem's teacher: the step opens with Listen only on, the text hidden to hear it first)
+  let showEn = false, hideText = ctx.part === "listen", playing = false;
+  const looked = []; // (words looked up in the text this visit, for the teacher's view of the page)
   body.classList.add("wide");
   body.innerHTML = `<div class="read-layout fixed">
     <section class="reader fade-top">
       <div class="reader-bar"><h3>${esc(t.title)}</h3>
         <button class="btn primary" type="button" id="play">${ICONS.play}Play all</button>
-        <span class="seg"><button type="button" id="t-en" aria-pressed="false">English</button></span><span class="seg"><button type="button" id="t-hide" aria-pressed="false">Listen only</button></span></div>
+        <span class="seg"><button type="button" id="t-en" aria-pressed="false">English</button></span><span class="seg"><button type="button" id="t-hide" class="${hideText ? "on" : ""}" aria-pressed="${hideText}">Listen only</button></span></div>
       <p class="muted small">Listen first, then read along. Click any line to hear it; click a word to look it up or add it to your cards.</p>
       ${linesHtml(t.lines)}
     </section>
@@ -439,12 +477,17 @@ function read(body, ctx) {
     playing = false; lines.forEach((x) => x.classList.remove("on")); play.innerHTML = `${ICONS.play}Play all`;
   };
   play.onclick = () => { if (playing) { playing = false; stopSpeaking(); } else { reader.removeAttribute("data-followed"); playFrom(0); } };
-  $("#t-en").onclick = (e) => { showEn = !showEn; e.target.classList.toggle("on", showEn); e.target.setAttribute("aria-pressed", String(showEn)); $$(".line-en", body).forEach((x) => (x.hidden = !showEn)); };
-  $("#t-hide").onclick = (e) => { hideText = !hideText; e.target.classList.toggle("on", hideText); e.target.setAttribute("aria-pressed", String(hideText)); $(".lines", body).classList.toggle("blurred", hideText); };
+  if (hideText) $(".lines", body).classList.add("blurred");
+  $("#t-en").onclick = (e) => { showEn = !showEn; e.target.classList.toggle("on", showEn); e.target.setAttribute("aria-pressed", String(showEn)); $$(".line-en", body).forEach((x) => (x.hidden = !showEn)); pageContext.changed(); };
+  $("#t-hide").onclick = (e) => {
+    hideText = !hideText; e.target.classList.toggle("on", hideText); e.target.setAttribute("aria-pressed", String(hideText)); $(".lines", body).classList.toggle("blurred", hideText); pageContext.changed();
+    // (Tandem: the card's address follows Listen only, so a return to it draws the text as they left it)
+    if (inTandem() && inFront(body)) history.replaceState(null, "", `#/de/unit/${id}/read${hideText ? "?part=listen" : ""}`);
+  };
   body.querySelector(".lines").addEventListener("click", (e) => {
     const w = e.target.closest(".w");
     const line = e.target.closest(".line");
-    if (w) return wordPopup(w, t.lines[+line.dataset.i].de, id);
+    if (w) return wordPopup(w, t.lines[+line.dataset.i].de, id, `read:${id}`).then((x) => { if (x) { looked.push(x); pageContext.changed(); } });
     if (line) { playing = false; stopSpeaking(); lines.forEach((x) => x.classList.remove("on")); line.classList.add("on"); speak(t.lines[+line.dataset.i].de).then(() => line.classList.remove("on")); }
   });
   const qs = $("#qs", body);
@@ -457,6 +500,8 @@ function read(body, ctx) {
       // (each question, for Tandem: the text can be submitted midway, and its teacher sees how far they are)
       de(`unit/${id}/read/answer`, { ...answerOf(r), i, ok: r.ok }).catch(() => {});
       const answered = results.filter((x) => x !== null).length, right = results.filter(Boolean).length;
+      // (a re-check, "I think mine is right too", changed an answer after the end: the step's score follows, no second mark)
+      if (reported && answered === t.questions.length) de(`unit/${id}/step`, { step: "read", right, n: answered, recount: true }).catch(() => {});
       if (answered === t.questions.length && !reported) {
         reported = true;
         ctx.markDone("read", { right, n: answered, end: true });
@@ -466,7 +511,10 @@ function read(body, ctx) {
       }
     } });
   });
-  setContext(ctx, "read", { text: t.lines.map((l) => (l.who ? l.who + ": " : "") + l.de).join("\n") });
+  // (the teacher reads whether the text is hidden, so it doesn't quote it, and the words looked up here)
+  setContext(ctx, "read", () => ({ text: t.lines.map((l) => (l.who ? l.who + ": " : "") + l.de).join("\n"),
+    ...(hideText ? { mode: "Listen only is on: the text is hidden from them; don't quote it" } : showEn ? { mode: "English is on: each line's translation shows" } : {}),
+    ...(looked.length ? { looked_up: looked.map((x) => `${x.de}${x.added ? " (added to their cards)" : ""}`).join(", ") } : {}) }));
   ctx.onPark = () => { playing = false; stopSpeaking(); };
   return () => { playing = false; stopSpeaking(); };
 }
@@ -489,8 +537,10 @@ export function followLine(scroller, line, visible = true) {
 }
 const wordsHtml = clickableWords;
 
-/** A word clicked in a text: what it means here (Claude), with Add to cards. */
-export async function wordPopup(el, sentence, unit) {
+/** A word clicked in a text: what it means here (Claude), with Add to cards. where (read:<unit>, input:<id>): the text it
+    was looked up in, which the server keeps with the lookup and the card (Tandem's teacher hears it with that text). ->
+    {de, added} once looked up (added turns true when they add it), or null. */
+export async function wordPopup(el, sentence, unit, where = "") {
   document.querySelector(".word-pop")?.remove();
   const pop = document.createElement("div");
   pop.className = "word-pop";
@@ -502,23 +552,28 @@ export async function wordPopup(el, sentence, unit) {
   const close = (e) => { if (!pop.contains(e.target) && e.target !== el) { pop.remove(); document.removeEventListener("mousedown", close); } };
   setTimeout(() => document.addEventListener("mousedown", close));
   try {
-    const w = await job("explain-word", { word: el.textContent, sentence });
+    const w = await job("explain-word", { word: el.textContent, sentence, ...(where ? { where } : {}) });
+    const got = { de: w.de || el.textContent, added: false };
     pop.innerHTML = `<div class="pop-de">${sayBtn(w.de)}<b class="de-text">${esc(w.de)}</b>${w.plural ? `<span class="muted small"> · ${esc(w.plural)}</span>` : ""}</div>
       <div>${esc(w.en)}</div>${w.forms ? `<div class="muted small">${esc(w.forms)}</div>` : ""}${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ""}
       <div class="row-gap"><button class="btn small primary" id="add-card">${ICONS.plus}Add to my cards</button></div>`;
     pop.querySelector("#add-card").onclick = async () => {
-      const res = await de("cards/add", { cards: [{ kind: "word", de: w.de, en: w.en, pos: w.pos, plural: w.plural, forms: w.forms, ex: sentence, ex_en: w.ex_en, unit }] });
+      const res = await de("cards/add", { cards: [{ kind: "word", de: w.de, en: w.en, pos: w.pos, plural: w.plural, forms: w.forms, ex: sentence, ex_en: w.ex_en, unit }], ...(where ? { where } : {}) });
       toast(res.added ? (res.queued ? "Added to your cards: it starts on the next days (today's new cards are used up)" : "Added to your cards") : "Already in your cards");
       pop.remove(); refreshBadges();
+      if (res.added) { got.added = true; pageContext.changed(); }
     };
-  } catch (e) { pop.innerHTML = `<div class="bad-text small">${esc(e.message)}</div>`; }
+    return got;
+  } catch (e) { pop.innerHTML = `<div class="bad-text small">${esc(e.message)}</div>`; return null; }
 }
 
 /* ======================= Sounds ======================= */
 function sounds(body, ctx) {
   const { u } = ctx;
   const s = u.sounds;
-  let mic = null, tried = 0;
+  // (tried: the items said at least once; said: each item's last take, for the teacher's view of the page)
+  let mic = null;
+  const tried = new Set(), said = new Map();
   body.innerHTML = `<section class="card gram-card"><div class="gram-top"><h3>${esc(s.focus)}</h3></div>
       <div class="md-render gram-explain">${renderMarkdown(s.explain)}</div></section>
     <section class="card"><div class="card-head"><h3>Hear it, say it</h3></div>
@@ -561,12 +616,18 @@ function sounds(body, ctx) {
       heard.innerHTML = !text.trim() ? `<span class="muted">Didn't catch a word</span>`
         : ok ? `<span class="ok-text">${ICONS.check}${esc(text)}</span>` : `<span title="What Whisper heard, against the target">${diffWords(text, it.de)}</span>`;
       row.classList.toggle("ok", ok);
-      tried++;
-      if (tried >= Math.ceil(s.items.length / 2) && !ctx.d.status.done.includes("sounds")) { ctx.d.status.done.push("sounds"); ctx.markDone("sounds"); }
+      const i = +b.dataset.i;
+      tried.add(i); said.set(i, { ok, heard: text.trim() });
+      // (each take, for Tandem: Submit sends what was said, and its teacher sees which sounds didn't come out)
+      de(`unit/${ctx.id}/sounds/answer`, { i, ok, answer: text.trim() }).catch(() => {});
+      pageContext.changed();
+      if (tried.size >= Math.ceil(s.items.length / 2) && !ctx.d.status.done.includes("sounds")) { ctx.d.status.done.push("sounds"); ctx.markDone("sounds"); }
     } catch (err) { heard.innerHTML = `<span class="bad-text">${esc(err.message)}</span>`; if (/set up/.test(err.message)) heard.innerHTML += ` <a href="#/de/speak">Set up voice</a>`; }
     idle(b, "Again");
   });
-  setContext(ctx, "sounds", { sounds: `${s.focus}. Items: ${s.items.map((x) => x.de).join(", ")}` });
+  setContext(ctx, "sounds", () => ({ sounds: `${s.focus}. Items: ${s.items.map((x) => x.de).join(", ")}`,
+    ...(said.size ? { said: `${said.size} of ${s.items.length} said, ${[...said.values()].filter((x) => x.ok).length} heard as written`
+      + [...said].filter(([, x]) => !x.ok).slice(0, 6).map(([i, x]) => `; "${s.items[i].de}" heard as "${x.heard || "nothing"}"`).join("") } : {}) }));
   // (asleep: a take under way is dropped and the microphone let go; it opens again on the next "Say it")
   ctx.onPark = () => { if (active) { mic?.cancelRecording(); idle(active.b, "Say it"); active = null; } mic?.close(); mic = null; };
   return () => mic?.close();
@@ -581,7 +642,8 @@ async function speakStep(body, ctx) {
   // The guided dialogue (docs/DIALOGUES.md): the mission's scene with help, before it. The help level is the learner's
   // choice (kept per profile), and so is doing it again.
   const dl = ctx.d.dialogue, HELP = [["task", "Task only"], ["guide", "English guide"], ["model", "German shown"]];
-  let help = HELP.some(([k]) => k === store.get(ownKey("guided.help"), "")) ? store.get(ownKey("guided.help"), "guide") : "guide";
+  // (an address pointed at the guided dialogue may pick its help, Tandem's teacher: shown, not kept as their choice)
+  let help = HELP.some(([k]) => k === ctx.help) ? ctx.help : HELP.some(([k]) => k === store.get(ownKey("guided.help"), "")) ? store.get(ownKey("guided.help"), "guide") : "guide";
   const goHref = () => `#/de/speak?mode=guided&unit=${id}&help=${help}`;
   const guided = !dl ? "" : `<section class="card guided-card">
       <div class="card-head"><h3>Guided dialogue</h3><span class="muted small">${dl.beats} turns</span></div>
@@ -611,12 +673,22 @@ async function speakStep(body, ctx) {
         x.errors != null ? `${x.errors} mistake${x.errors === 1 ? "" : "s"}` : "",
         x.minutes ? fmtDuration(Math.max(1, x.minutes)) : ""].filter(Boolean).join(" · ")}</span></a>`).join("")}</section>` : ""}
     <div class="row-gap step-end"><span class="spacer"></span>${nextStepBtn(ctx, "speak")}</div>`;
-  const context = (drill) => setContext(ctx, "speak", { mission: `${sp.title}: ${sp.setting_en}\nGoals: ${sp.goals.join("; ")}`, ...(drill ? { drill: `open now: ${drill} (said aloud, checked by what Whisper heard)` } : {}) });
+  // (the step's parts as they stand, in one line: what each is, how far they got and its address are get_unit's)
+  const context = (drill) => setContext(ctx, "speak", { mission: `${sp.title}: ${sp.setting_en}\nGoals: ${sp.goals.join("; ")}`,
+    step_parts: (({ before, after }) => `Before you talk: ${before || "none"} | ${dl ? `Guided dialogue (${dl.beats} turns, help chosen: ${HELP.find(([k]) => k === help)[1]}, ${tries.length} ${tries.length === 1 ? "try" : "tries"}) | ` : ""}`
+      + `Mission (${past.filter((x) => x.mode === "mission").length} conversations) | After the conversation: ${after}`)(drillsLine(ctx, past)),
+    ...(drill ? { drill: `open now: ${drill} (said aloud, checked by what Whisper heard)` } : {}) });
   // (the cards are painted again when a drill closes: so the help choice is read from a click on the body)
+  // (Tandem: once the learner leaves the part an address pointed at, a drill closed or a help of their own picked, the card's
+  // address is the step's again, as the grammar step's follows its switch: this step never sleeps, and a return to its card
+  // draws it again at its address, which mustn't reopen that drill or put the teacher's help back)
+  let mounted = false; // (the drills' list drawn as the step opens isn't the learner leaving a part)
+  const settle = () => { if (mounted && ctx.part && inTandem() && inFront(body)) history.replaceState(null, "", `#/de/unit/${id}/speak`); };
   const onHelp = (e) => {
     const b = e.target.closest("[data-gd-help]");
     if (!b) return;
     help = b.dataset.gdHelp;
+    settle();
     store.set(ownKey("guided.help"), help);
     $$("#gd-help [data-gd-help]", body).forEach((x) => x.classList.toggle("on", x === b));
     const go = $("#gd-start", body);
@@ -629,8 +701,18 @@ async function speakStep(body, ctx) {
     const go = $("#gd-start", body);
     if (go) go.href = goHref();
   };
-  const unmount = mountSpeakDrills($("#speak-top", body), ctx, { mission: guided + mission, sessions: past,
-    onChange: (drill) => { context(drill); if (!drill) keepHelp(); } });
+  const unmount = mountSpeakDrills($("#speak-top", body), ctx, { mission: guided + mission, sessions: past, open: ctx.part,
+    onChange: (drill) => { context(drill); if (!drill) { keepHelp(); settle(); } } });
+  mounted = true;
+  // An address pointed at the guided dialogue or the mission: its card in view, its start ready for the learner's own press
+  // (nothing starts by itself; the keyboard is taken only when it may be, core.js mayFocus)
+  const at = { guided: ".guided-card", mission: ".mission" }[ctx.part];
+  const card = at && $(at, body);
+  if (card) {
+    const box = card.closest(".scroll")?.getBoundingClientRect(), r = card.getBoundingClientRect();
+    if (box && (r.top < box.top || r.top > box.bottom - 120)) card.scrollIntoView({ block: "start" }); // (once, as it opens: only when out of view)
+    if (mayFocus()) $("#gd-start, .btn.primary", card)?.focus({ preventScroll: true });
+  }
   return () => { body.removeEventListener("click", onHelp); unmount?.(); };
 }
 
@@ -701,6 +783,7 @@ function realStep(body, ctx) {
     for (const k of Object.keys(done)) delete done[k];
     Object.assign(done, r.real);
     paint();
+    setCtx(); // (the teacher's view: what is done now, with the minutes and their note)
   };
   body.onchange = (e) => { if (e.target.matches(".pod-catch-in")) catchUp = e.target.checked; };
   body.onclick = async (e) => {
@@ -736,7 +819,7 @@ function realStep(body, ctx) {
     catch (err) { toast(err.message); $$("button", f).forEach((b) => (b.disabled = false)); }
   };
   paint();
-  const setCtx = () => setContext(ctx, "real", { real_german: [...u.real.map((x) => `${done[x.url] ? "[done] " : ""}${x.source}: ${x.title} (${x.url}). Task: ${x.task}`),
+  const setCtx = () => setContext(ctx, "real", { real_german: [...u.real.map((x) => `${done[x.url] ? `[done, ${Math.round(done[x.url].minutes)} min${done[x.url].note ? `; their note: ${done[x.url].note}` : ""}] ` : ""}${x.source}: ${x.title} (${x.url}). Task: ${x.task}`),
     ...pod.lessons.map((x) => `${pod.listened[x.id] ? "[heard] " : ""}${pod.title} ${x.season}.${x.n}: ${x.title}${x.topic ? ` [${x.topic}]` : ""} (${x.url})`)].join("\n") });
   setCtx();
 }
@@ -751,8 +834,10 @@ function checkStep(body, ctx) {
       <div class="row-gap"><button class="btn primary" type="button" id="start">Start the check</button></div></section>
     <div id="check-host"></div>`;
   $("#start").onclick = () => { $(".past-result", body)?.remove(); runCheck($("#check-host"), ctx); pageContext.changed(); };
-  setContext(ctx, "check", { note: "The learner is taking the unit check: don't give answers to its questions." });
-  if (store.get(CHECK_KEY(id))) return runCheck($("#check-host"), ctx); // one under way: straight back to it
+  // (before Start, the teacher reads where the Check stands; while it runs, runCheck says how far: checkNote)
+  const tries = (d.progress?.check?.tries || []).length;
+  setContext(ctx, "check", { note: `On the Check's start screen, not started. ${best ? `Best so far ${Math.round(best * 100)}%, ${d.status.mastered ? "passed" : "not passed (80% passes)"}` : "Not taken yet (80% passes)"}${tries ? `; ${tries} ${tries === 1 ? "try" : "tries"}` : ""}.` });
+  if (store.get(CHECK_KEY(id))) return runCheck($("#check-host"), ctx, false, true); // one under way: straight back to it
   // (Tandem's receipt of a check opens its result, ?try=<when>: shown above the start, as the check's end showed it)
   const past = ctx.tryAt && (d.progress?.check?.tries || []).find((t) => Math.floor(t.ts) === +ctx.tryAt);
   if (past) {
@@ -768,8 +853,9 @@ function checkStep(body, ctx) {
 // (Test out's Check has its own: neither one reopens as the other, and the Check tab's dot is the regular one's)
 const CHECK_KEY = (id, testout = false) => `de-check:${id}${testout ? ":testout" : ""}`;
 
-function runCheck(host, ctx, testout = false) {
+function runCheck(host, ctx, testout = false, resumed = false) {
   const { u, id } = ctx;
+  const from = pageSecs(host); // (its active time, from here to Finish: the report says it)
   const intro = host.closest(".unit-body").querySelector(".check-intro, .testout-intro");
   if (intro) intro.hidden = true;
   const item = ([g, k]) => {
@@ -789,6 +875,10 @@ function runCheck(host, ctx, testout = false) {
   const results = q.map((_, i) => saved?.r?.[i] || null);
   const keep = () => store.set(key, { q, r: results });
   keep();
+  // (while it runs, the teacher reads how far they are, never its questions' answers: exam mode)
+  const checkNote = () => `Taking ${testout ? "Test out's Check" : "the Check"}${resumed ? " (resumed from an earlier visit)" : ""}: ${results.filter(Boolean).length} of ${items.length} answered. No answers or hints on its questions.`;
+  if (testout) setContext(ctx, "testout", () => ({ note: checkNote() }));
+  else setContext(ctx, "check", () => ({ note: checkNote() }));
   host.innerHTML = `<div class="check-list"></div><div class="row-gap step-end"><span class="muted small" id="check-count"></span><button class="btn small ghost" id="check-reset" type="button">${ICONS.restart}Start over</button><span class="spacer"></span><button class="btn primary" id="finish" disabled>Finish</button></div>`;
   const countEl = $("#check-count", host), finishEl = $("#finish", host); // (an answer judged later may come while the page sleeps)
   const count = () => {
@@ -801,9 +891,10 @@ function runCheck(host, ctx, testout = false) {
     const h = document.createElement("div"); list.appendChild(h);
     exercise(h, { ...it.ex, explain: undefined }, { n: i + 1, seed: i + 5, topic: it.topic, restore: results[i], onResult: (r) => {
       if (results[i] && !r.judged) return;
-      results[i] = { ok: r.ok, answer: r.answer, judged: !!r.judged };
+      results[i] = { ok: r.ok, answer: r.answer, judged: !!r.judged, expected: r.expected, item: r.item };
       keep();
       count();
+      pageContext.changed();
     } });
   });
   count();
@@ -815,7 +906,10 @@ function runCheck(host, ctx, testout = false) {
   $("#finish").onclick = async () => {
     const right = results.filter((r) => r?.ok).length, score = right / items.length;
     const missed = [...new Set(results.map((r, i) => (!r?.ok ? items[i].topic : null)).filter(Boolean))];
-    const r = await de(`unit/${id}/check`, { score, missed_topics: missed, ...(testout ? { testout: true } : {}) });
+    // (each answer it got wrong, what was asked, what they wrote and the key, for Tandem's teacher: get_result check:)
+    // (what was asked: a word-order exercise has no prompt, only its words, as common.js says it)
+    const wrong = results.map((r, i) => (r?.ok ? null : { item: r?.item || items[i].ex.prompt || (items[i].ex.words || []).join(" / "), answer: r?.answer ?? "", expected: r?.expected ?? (items[i].ex.answers || [])[0] ?? "", topic: items[i].topic })).filter(Boolean);
+    const r = await de(`unit/${id}/check`, { score, missed_topics: missed, right, n: items.length, wrong, secs: Math.round(pageSecs(host) - from), ...(testout ? { testout: true } : {}) });
     store.set(key, null);
     paintClear(ctx.view, id, r.status);
     if (testout) return render(ctx.view, id, "testout");
@@ -860,7 +954,7 @@ function testoutStep(body, ctx) {
     body.innerHTML = `<section class="card testout-intro"><div class="card-head"><h3>Test out of this unit</h3><span class="chip ok">${ICONS.check}Clear</span></div>
       <p>This unit is clear already${d.status.clear_kept ? ": its Check was passed before units were measured as clear, and that still counts" : ""}. There's nothing to test out of.</p>
       <div class="row-gap"><a class="btn primary" href="#/de/unit/${id}">${ICONS.arrowLeft}Back to the unit</a></div></section>`;
-    setContext(ctx, "testout");
+    setContext(ctx, "testout", { note: "This unit is clear already: the page says there is nothing to test out of." });
     return;
   }
   const action = (k) => k === "check" && t.check?.from === "check" ? "" // (the unit's Check, passed the usual way: it counts)
@@ -883,14 +977,22 @@ function testoutStep(body, ctx) {
       ${done ? "" : `<div class="row-gap">${action(k)}</div>`}
     </section>`).join("")}</div>
     <div id="check-host"></div><div id="write-host"></div>`;
-  const openCheck = () => { $(".testout-parts", body).hidden = true; runCheck($("#check-host", body), ctx, true); pageContext.changed(); };
-  $("#to-check", body)?.addEventListener("click", openCheck);
+  const openCheck = (resumed = false) => { $(".testout-parts", body).hidden = true; runCheck($("#check-host", body), ctx, true, resumed); pageContext.changed(); };
+  $("#to-check", body)?.addEventListener("click", () => openCheck());
+  const note = "The learner is testing out of this unit: don't give answers to the Check's questions or write their text for them.";
+  // (where each of its three parts stands, as the page shows it)
+  const partLine = (k) => { const r = t[k]; return !r ? "not tried" : r.ok ? `passed ${pc(r.score)}${k === "check" && r.from === "check" ? " (the unit's own Check counts)" : ""}`
+    : r.short ? `too short (${r.turns || 0} of ${r.min_turns || 5} turns)` : `not passed yet, ${pc(r.score)}${r.mistakes ? `, ${r.mistakes} mistake${r.mistakes === 1 ? "" : "s"} on the unit's grammar` : ""}`; };
+  const testout = done ? "tested out: the unit is clear" : `the Check ${partLine("check")}; the conversation ${partLine("speak")}; the text ${partLine("write")}`;
   $("#to-write", body)?.addEventListener("click", () => {
     $(".testout-parts", body).hidden = true;
     $(".testout-intro", body).hidden = true;
     writeTask($("#write-host", body), { unit: id, level: u.level, task_en: u.write.task_en, task_de: u.write.task_de, points: u.write.points, min_words: wmin, testout: true,
       onDone: (rec) => {
         const c = rec.clear;
+        // (the text is marked: the teacher reads how that part went, beside the text and its feedback, writingContext)
+        setContext(ctx, "testout", { testout, note: `The learner finished Test out's short text: ${pc(c?.score)} of its bar ${pc(c?.bar)}, ${c?.ok ? "passed" : "not passed yet"}`
+          + `${c?.mistakes ? ` (${c.mistakes} mistake${c.mistakes === 1 ? "" : "s"} on the unit's grammar)` : ""}${c?.tested_out ? "; with it the unit is tested out" : ""}.` });
         toast(c?.tested_out ? "Unit clear: tested out" : c?.ok ? "Writing passed" : `Not yet: ${pc(c?.score)}`);
         const back = document.createElement("div");
         back.className = "row-gap step-end";
@@ -899,19 +1001,23 @@ function testoutStep(body, ctx) {
         de("unit/" + id).then((x) => paintClear(ctx.view, id, x.status)).catch(() => {});
       } });
   });
-  setContext(ctx, "testout", { note: "The learner is testing out of this unit: don't give answers to the Check's questions or write their text for them." });
-  if (!done && store.get(CHECK_KEY(id, true))) openCheck(); // a Test out Check under way: straight back to it
+  setContext(ctx, "testout", { testout, note });
+  if (!done && store.get(CHECK_KEY(id, true))) openCheck(true); // a Test out Check under way: straight back to it
+  // (?part=write, tandem_know.POINTABLE: its short text open, the box ready; nothing is sent before they ask for feedback)
+  else if (!done && ctx.part === "write") $("#to-write", body)?.click();
 }
 
 /* ======================= the assistant's view ======================= */
+/** extra: the step's own lines, or a function giving them each time they're read (a batch of words under way). */
 function setContext(ctx, step, extra = {}) {
   const { u } = ctx;
-  pageContext.set(() => {
-    const ex = exerciseContext();
+  pageContext.set(() => withExtra(typeof extra === "function" ? extra() : extra));
+  function withExtra(extra) {
+    const ex = step === "grammar" && ctx.gramTab !== "exercises" ? null : exerciseContext(); // (not an exercise left behind on the other half)
     return {
       label: `Deutsch · ${u.title} · ${STEP[step]?.[0] || "Test out"}`, thread: deThread(), examMode: (step === "check" || step === "testout") && !!$("#check-host .check-list"),
       context: { page: `Deutsch hub: unit ${u.id} (${u.level}) "${u.title}" — ${u.title_en}, step: ${STEP[step]?.[0] || "Test out"}`,
-        unit_file: `units/${u.id}.json`, ...extra, ...(ex || {}), ...(step === "write" ? writingContext() : {}) },
+        unit_file: `units/${u.id}.json`, ...extra, ...(ex || {}), ...(step === "write" || step === "testout" ? writingContext() : {}) },
       suggestions: step === "grammar" ? ["Explain this grammar more simply.", "Give me 3 more examples.", "Why is it like this?"]
         : step === "words" ? ["Help me remember der/die/das for these.", "Make a short story with these words."]
         : step === "sounds" ? ["How do I make the ü sound?", "Which sounds do English speakers get wrong?", "Give me a tongue twister for this."]
@@ -919,5 +1025,5 @@ function setContext(ctx, step, extra = {}) {
         : step === "check" || step === "testout" ? ["What does this unit teach?", "What should I look at again?"]
         : ["What does this unit teach?", "Quiz me on this unit."],
     };
-  });
+  }
 }

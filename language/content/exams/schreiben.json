@@ -1,0 +1,149 @@
+{
+  "about": "The writing part of each level's Goethe exam, in its real format and word counts (from the official Modellsätze): the Write page's exam-style tasks (practice) and a level's Prüfung Schreiben (#/de/write?level=). minutes: the exam's whole writing part.",
+  "minutes": {
+    "A1": 20,
+    "A2": 30,
+    "B1": 60,
+    "B2": 75,
+    "C1": 75
+  },
+  "tasks": {
+    "A1": [
+      {
+        "label": "Teil 1: ein Formular ausfüllen",
+        "task_en": "Goethe A1 Schreiben Teil 1: help a friend with a form. The situation gives you the five details missing from the form: write them one per line, e.g. Alter: …",
+        "task_de": "Ihr Freund Karim Haddad aus Damaskus ist 34 Jahre alt. Er wohnt in der Bahnhofstraße 12 in Bremen. Im Mai möchte er an der Volkshochschule einen Deutschkurs machen. Er hat keine Kreditkarte. Im Anmeldeformular fehlen fünf Informationen. Schreiben Sie die fünf Informationen.",
+        "points": [
+          "Geburtsort",
+          "Alter",
+          "Straße, Hausnummer",
+          "Kursbeginn (Monat)",
+          "Zahlungsweise: bar oder Kreditkarte"
+        ],
+        "min_words": 5
+      },
+      {
+        "label": "Teil 2: eine kurze Mitteilung",
+        "task_en": "Goethe A1 Schreiben Teil 2: you are ill and can't go to your German course tomorrow. Write to your teacher, Frau Bauer, about 30 words: one or two sentences for each point, with a greeting and a closing.",
+        "task_de": "Sie sind krank und können morgen nicht zum Deutschkurs kommen. Schreiben Sie an Ihre Lehrerin, Frau Bauer. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Schreiben Sie auch eine Anrede und einen Gruß.",
+        "points": [
+          "Warum schreiben Sie?",
+          "Bitten Sie: die Hausaufgaben per E-Mail.",
+          "Fragen Sie: Wann ist der nächste Kurs?"
+        ],
+        "min_words": 30
+      }
+    ],
+    "A2": [
+      {
+        "label": "Teil 1: eine SMS",
+        "task_en": "Goethe A2 Schreiben Teil 1: you're on the bus and your friend Daniel is waiting for you in a café. Write him a text message of 20-30 words, on all three points.",
+        "task_de": "Sie sind im Bus. Ihr Freund Daniel wartet im Café auf Sie. Schreiben Sie Daniel eine SMS. Schreiben Sie 20–30 Wörter. Schreiben Sie zu allen drei Punkten.",
+        "points": [
+          "Sagen Sie, dass Sie später kommen.",
+          "Schreiben Sie, warum.",
+          "Nennen Sie einen neuen Treffpunkt und eine neue Uhrzeit."
+        ],
+        "min_words": 20
+      },
+      {
+        "label": "Teil 2: eine E-Mail",
+        "task_en": "Goethe A2 Schreiben Teil 2: your neighbour, Frau Schubert, is going on holiday for two weeks and has asked you to water her plants. Write her an e-mail of 30-40 words, on all three points.",
+        "task_de": "Ihre Nachbarin, Frau Schubert, fährt zwei Wochen in Urlaub. Sie hat Sie gefragt: Können Sie ihre Blumen gießen? Schreiben Sie Frau Schubert eine E-Mail. Schreiben Sie 30–40 Wörter. Schreiben Sie zu allen drei Punkten.",
+        "points": [
+          "Sagen Sie, dass Sie gern helfen.",
+          "Fragen Sie, wie oft Sie die Blumen gießen sollen.",
+          "Schreiben Sie, wann Sie den Schlüssel abholen."
+        ],
+        "min_words": 30
+      }
+    ],
+    "B1": [
+      {
+        "label": "Aufgabe 1: eine persönliche E-Mail",
+        "task_en": "Goethe B1 Schreiben Aufgabe 1 (20 minutes): you moved a month ago, and a friend who was ill couldn't help. Write an e-mail of about 80 words on all three points, with a greeting, an opening, the points in order and a closing.",
+        "task_de": "Sie sind vor einem Monat umgezogen. Ein Freund konnte Ihnen nicht helfen, weil er krank war. Schreiben Sie eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss).",
+        "points": [
+          "Beschreiben Sie: Wie war der Umzug?",
+          "Begründen Sie: Was gefällt Ihnen an der neuen Wohnung besonders?",
+          "Machen Sie einen Vorschlag für einen Besuch."
+        ],
+        "min_words": 80
+      },
+      {
+        "label": "Aufgabe 2: ein Forumsbeitrag",
+        "task_en": "Goethe B1 Schreiben Aufgabe 2 (25 minutes): you saw a TV discussion on 'Children and smartphones'. In the programme's online guest book, Sven writes: 'Vor zwölf braucht kein Kind ein Smartphone. Die Kinder sollen draußen spielen!' Write your opinion, about 80 words.",
+        "task_de": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Kinder und Smartphones“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung: „Vor zwölf braucht kein Kind ein Smartphone. Die Kinder sollen draußen spielen!“ (Sven) Schreiben Sie nun Ihre Meinung zum Thema (circa 80 Wörter).",
+        "points": [
+          "Ihre Meinung",
+          "Gründe",
+          "ein Beispiel"
+        ],
+        "min_words": 80
+      },
+      {
+        "label": "Aufgabe 3: eine kurze höfliche E-Mail",
+        "task_en": "Goethe B1 Schreiben Aufgabe 3 (15 minutes): your landlord, Herr Vogel, has invited you to a meeting about the new heating, but you can't come. Write him a polite e-mail of about 40 words, with a greeting and a closing.",
+        "task_de": "Ihr Vermieter, Herr Vogel, hat Sie zu einem Gespräch über die neue Heizung eingeladen. Zu dem Termin können Sie aber nicht kommen. Schreiben Sie an Herrn Vogel. Entschuldigen Sie sich höflich und berichten Sie, warum Sie nicht kommen können. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss.",
+        "points": [
+          "Entschuldigung",
+          "Grund",
+          "Anrede und Gruß"
+        ],
+        "min_words": 40
+      }
+    ],
+    "B2": [
+      {
+        "label": "Teil 1: ein Forumsbeitrag",
+        "task_en": "Goethe B2 Schreiben Teil 1 (suggested 50 minutes): a forum post on working from home, about 150 words, on all four points, with an introduction and a conclusion.",
+        "task_de": "Sie schreiben einen Forumsbeitrag zum Thema Homeoffice. Denken Sie an eine Einleitung und einen Schluss. Schreiben Sie circa 150 Wörter.",
+        "points": [
+          "Äußern Sie Ihre Meinung zum Homeoffice.",
+          "Nennen Sie Gründe, warum so viele Menschen von zu Hause arbeiten möchten.",
+          "Nennen Sie andere Möglichkeiten, Arbeit und Privatleben zu verbinden.",
+          "Nennen Sie Vorteile dieser anderen Möglichkeiten."
+        ],
+        "min_words": 150
+      },
+      {
+        "label": "Teil 2: eine Nachricht",
+        "task_en": "Goethe B2 Schreiben Teil 2 (suggested 25 minutes): your course leader, Frau Arnold, has asked you to help organise the summer party, but you have an exam that week. Write her a message of about 100 words on all four points, in a suitable order, with a greeting and a closing.",
+        "task_de": "Ihre Kursleiterin, Frau Arnold, hat Sie gebeten, bei der Organisation des Sommerfests zu helfen. In dieser Woche haben Sie aber eine wichtige Prüfung. Schreiben Sie eine Nachricht an Frau Arnold. Überlegen Sie sich eine passende Reihenfolge für die Inhaltspunkte. Vergessen Sie nicht Anrede und Gruß. Schreiben Sie circa 100 Wörter.",
+        "points": [
+          "Beschreiben Sie Ihre Situation.",
+          "Bitten Sie um Verständnis.",
+          "Zeigen Sie Verständnis für die Lage von Frau Arnold.",
+          "Machen Sie einen Vorschlag, wie Sie trotzdem helfen können."
+        ],
+        "min_words": 100
+      }
+    ],
+    "C1": [
+      {
+        "label": "Teil 1: ein Forumsbeitrag",
+        "task_en": "Goethe C1 Schreiben Teil 1 (suggested 50 minutes): for an internet forum on study and careers, write a contribution of about 230 words to the discussion on AI at university, on all four points.",
+        "task_de": "Für das Internetforum Studium & Beruf verfassen Sie einen Diskussionsbeitrag zum Thema „Künstliche Intelligenz im Studium: Hilfe oder Gefahr?“. Schreiben Sie circa 230 Wörter. Bei der Bewertung wird darauf geachtet, wie genau die Inhaltspunkte bearbeitet sind, wie korrekt der Text ist und wie gut die Sätze und Abschnitte sprachlich miteinander verknüpft sind.",
+        "points": [
+          "Erklären Sie, warum immer mehr Studierende KI-Programme nutzen.",
+          "Argumentieren Sie anhand eines Beispiels für oder gegen ihren Einsatz.",
+          "Nennen Sie Gründe, die gegen eine Nutzung in Prüfungen sprechen.",
+          "Erläutern Sie, wie Hochschulen damit umgehen könnten."
+        ],
+        "min_words": 230
+      },
+      {
+        "label": "Teil 2: eine (halb-)formelle E-Mail",
+        "task_en": "Goethe C1 Schreiben Teil 2 (suggested 25 minutes): you attended a conference that was badly organised in places. Write an e-mail of about 120 words to the organiser, Frau Dr. Seidel, on all four points, in a suitably polite register.",
+        "task_de": "Sie haben an einer Fachtagung teilgenommen. Inhaltlich war sie anregend, die Organisation ließ aber zu wünschen übrig. Schreiben Sie eine E-Mail an die Organisatorin, Frau Dr. Seidel. Schreiben Sie circa 120 Wörter.",
+        "points": [
+          "Eröffnen Sie Ihr Schreiben höflich, indem Sie das Gelungene würdigen.",
+          "Nennen Sie Mängel und deren Folgen anhand von Beispielen.",
+          "Beschreiben Sie, unter welchen Bedingungen Sie wieder teilnehmen würden.",
+          "Machen Sie einen konkreten Verbesserungsvorschlag."
+        ],
+        "min_words": 120
+      }
+    ]
+  }
+}

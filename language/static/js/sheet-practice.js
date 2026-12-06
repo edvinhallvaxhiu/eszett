@@ -1,8 +1,8 @@
 // Deutsch · Grammar · Cheat sheets · one block's practice (#/de/grammar/sheets/<level or topic sheet>/<block>/practice): questions Claude
 // writes for that block (deutsch.py → sheet_practice.py), kept for this learner and done in runs. Each answer is kept in
 // its question's history; Reset starts a new run; the learner can write more (up to 100) and delete what they don't want.
-import { $, $$, esc, icon, ICONS, pageContext, toast, confirmDialog, modal, store, plural } from "/js/core.js";
-import { de, studyKind, deThread, ownKey, exerciseContext, waitJob, fold, plain, TYPE_LABEL } from "./common.js";
+import { $, $$, esc, icon, ICONS, pageContext, toast, confirmDialog, modal, store, plural, inFront } from "/js/core.js";
+import { de, studyKind, deThread, ownKey, exerciseContext, waitJob, fold, plain, TYPE_LABEL, inTandem } from "./common.js";
 import { exerciseRunner } from "./grammar-practice.js";
 
 const TABS = [["practice", "Practice"], ["questions", "Questions"], ["history", "History"]];
@@ -32,8 +32,11 @@ function sorted(qs, how) {
   return [...qs];
 }
 
-export async function render(view, sheet, bid) {
+/** q: the address's query (Tandem's teacher): n=10|20|30|50|all and order=order|weak|new|random set this visit's run (not
+    kept as the learner's own choice), show=questions|history opens that tab. */
+export async function render(view, sheet, bid, q = "") {
   studyKind("study");
+  const asks = new URLSearchParams(q);
   // sheet: a level ("a1") or a topic sheet's id; the crumb names it (a topic sheet by its title, once that's known)
   const base = `#/de/grammar/sheets/${sheet}`, api = `sheets/${sheet}/${bid}/practice`;
   const crumbTo = (name) => `<a class="back top" href="${base}">${ICONS.arrowLeft}${esc(name)}</a>`;
@@ -54,10 +57,10 @@ export async function render(view, sheet, bid) {
   const L = d.level, title = plain(d.block.title), topic = d.kind === "topic";
   if (topic) crumb = crumbTo(d.sheet);
   const ctl = new AbortController(); // (leaving the page stops the waiting; Claude goes on writing)
-  let tab = "practice", sort = store.get(ownKey("sp.sort"), "order");
+  let tab = TABS.some(([k]) => k === asks.get("show")) ? asks.get("show") : "practice", sort = asks.get("order") || store.get(ownKey("sp.sort"), "order");
   if (sort === "missed") sort = "weak"; // (its old name)
   if (!SORTS.some(([k]) => k === sort)) sort = "order";
-  let size = Number(store.get(ownKey("sp.size"), 0)) || 0;
+  let size = asks.get("n") === "all" ? 0 : Number(asks.get("n") || store.get(ownKey("sp.size"), 0)) || 0;
   if (size && !SIZES.includes(size)) size = 0;
   let runner = null, order = [], ids = null, failed = "", stale = false, current = null, picked = new Set();
 
@@ -145,10 +148,10 @@ export async function render(view, sheet, bid) {
       <div class="sp-foot" id="sp-foot"></div></div>`;
     const sel = $("#sp-sort", body);
     sel.value = sort;
-    sel.onchange = () => { sort = sel.value; store.set(ownKey("sp.sort"), sort); paint(false, false); };
+    sel.onchange = () => { sort = sel.value; store.set(ownKey("sp.sort"), sort); settle(); paint(false, false); };
     const szel = $("#sp-size", body);
     szel.value = String(size && size < d.questions.length ? size : 0);
-    szel.onchange = () => { size = Number(szel.value); store.set(ownKey("sp.size"), size); paint(false, false); };
+    szel.onchange = () => { size = Number(szel.value); store.set(ownKey("sp.size"), size); settle(); paint(false, false); };
     $("#sp-reset", body).onclick = reset;
     // The run's questions: the ones already answered in it first (so a reload or a new order or size keeps them), then
     // the rest in the order chosen, up to the size; deleted ones drop out. With no limit, questions added since go at the end.
@@ -163,7 +166,7 @@ export async function render(view, sheet, bid) {
     const at = current ? order.findIndex((q) => q.id === current) : -1;
     runner = exerciseRunner($("#sp-run", body), order.map((q) => ({ ex: q.ex, topic: pointTitle(q), tag: TYPE_LABEL[q.ex.type] })), {
       answered, quiet, start: at >= 0 ? at : undefined,
-      sitting: { title: "Cheat-sheet practice", where: `sheet:${sheet}/${bid}`, href: location.hash },
+      sitting: { title: `${topic ? d.sheet : `${L} cheat sheet`} · ${title}`, where: `sheet:${sheet}/${bid}`, href: location.hash },
       count: (t) => { $("#sp-count", body).textContent = t; },
       meta: (k) => `<span>${esc(pointTitle(order[k]))}</span><span aria-hidden="true">·</span><span>${record(order[k])}</span>${histBtn(order[k])}`,
       onAnswer: async (i, r) => {
@@ -256,12 +259,15 @@ export async function render(view, sheet, bid) {
     ({ practice: paintPractice, questions: paintQuestions, history: paintHistory })[tab](quiet);
     pageContext.changed();
   }
-  $$("#sp-tabs [data-tab]", view).forEach((b) => (b.onclick = () => { if (runner) current = order[runner.at]?.id || null; tab = b.dataset.tab; paint(true); }));
+  // (Tandem: once the learner picks their own tab or run, the card's address drops the teacher's ?show=, ?n=, ?order=,
+  // so a return to it, which draws the page again at its address, opens as they left it)
+  function settle() { if (q && inTandem() && inFront(view)) history.replaceState(null, "", `#/de/grammar/sheets/${sheet}/${bid}/practice`); }
+  $$("#sp-tabs [data-tab]", view).forEach((b) => (b.onclick = () => { if (runner) current = order[runner.at]?.id || null; tab = b.dataset.tab; settle(); paint(true); }));
   body.addEventListener("click", (e) => {
     const h = e.target.closest(".sp-hist-btn");
     if (h) { e.preventDefault(); return questionHistory(h.dataset.q); } // (in a row's label: not its checkbox)
     const go = e.target.closest("[data-go]");
-    if (go) { tab = go.dataset.go; paint(true); }
+    if (go) { tab = go.dataset.go; settle(); paint(true); }
   });
   paint();
   if (d.job) follow(d.job); // (Claude was already writing: started on an earlier visit)
@@ -271,7 +277,9 @@ export async function render(view, sheet, bid) {
     return { label: `Deutsch · Cheat sheet ${topic ? `· ${d.sheet}` : L} · ${title} · Practice`, thread: deThread(),
       context: { page: `Deutsch hub: practising one block of a ${topic ? "topic" : "grammar"} cheat sheet (don't give an answer before they've tried)`,
         sheet: `${L}: ${d.sheet}`, sheet_id: d.sheet_id, block_id: bid, block: d.text.slice(0, 2500), ...(tab === "practice" ? exerciseContext() || {} : {}),
-        record: `${d.questions.length} questions; this run: ${done} answered, ${right} right` },
+        record: `${d.questions.length} questions; this run: ${done} answered, ${right} right`,
+        showing: `its ${tab === "practice" ? "Practice" : tab === "questions" ? "Questions (the list, to delete some)" : "History (every answer by run)"} tab`,
+        run: `${size ? `${size} questions` : "all of them"}, ${SORTS.find(([k]) => k === sort)?.[1].toLowerCase() || sort}` },
       suggestions: ["Give me a hint for this one.", "Explain this block again with new examples.", "What do I keep getting wrong here?"] };
   });
   return { unmount() { ctl.abort(); forget(); } };

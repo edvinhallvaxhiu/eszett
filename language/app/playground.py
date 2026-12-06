@@ -63,13 +63,18 @@ SKILL_OF = {
 CATEGORY = {"lesen": "reading", "hoeren": "listening", "sprechen": "speaking", "schreiben": "writing",
             "grammatik": "grammar", "wortschatz": "grammar"}
 META = ("plan", "choice", "wrap")  # cards that steer the session: not saved as drills
+# The types whose page draws no clock (cards/practice.js exercises, lesson, words; cards/speak.js dialogue, which runs on the
+# Speak page): a "timer" on them is refused (check_card), as every other type draws one (kit.js cardTimer, or its own).
+NO_CLOCK = ("exercises", "dialogue", "lesson", "words") + META
+DIALOGUE_HELP = ("task", "guide", "model")  # (a dialogue card's help to start on: cards/speak.js GHELP)
 MEMORY_KINDS = ("error", "strength", "works", "doesnt", "preference", "goal")
 
 CATALOG = """\
 Every card is one JSON object in a ```card block. Fields on every card:
   "type" (below), "title" (short), "level" ("A1".."C1": the level the card is pitched at),
   "intro" (one or two English lines: what to do), optional "exam" (when it copies an exam part, e.g. "Goethe B1 · Lesen Teil 2"),
-  optional "timer" (seconds: exam conditions), optional "focus" (a list of short topic tags, e.g. ["Dativ", "Wechselpräpositionen"]).
+  optional "timer" (seconds: exam conditions: a clock on the card, which checks it as it stands at zero, and no "Fix your
+  mistakes" step; not on exercises, dialogue, lesson or words cards, which have no clock), optional "focus" (a list of short topic tags, e.g. ["Dativ", "Wechselpräpositionen"]).
 A question Q is {"prompt": "…", "options": ["…", "…", …], "answer": <index of the right option, from 0>, "explain": "…"}.
 For true/false use "options": ["Richtig", "Falsch"]. Questions and options are German from A2 on.
 
@@ -90,7 +95,9 @@ LISTENING (the learner hears it; the text appears only after they answer)
 - dictation: {"sentences": ["…", …]}   (3-8 sentences; checked word by word)
 - ear: {"pairs": [{"options": ["Hütte", "Hüte"], "answer": i}, …]}
     (minimal pairs: the app says options[answer], the learner picks which one they heard; 6-12 pairs)
-SPEAKING (recorded and transcribed on the Mac, then assessed)
+SPEAKING (recorded and transcribed on the Mac, then assessed. Without speaking aloud: a picture card has "Write it instead"
+  (assessed as writing; the report says "written, not spoken"), a roleplay or a dialogue takes typed turns; presentation,
+  question_cards and shadowing need the microphone)
 - picture: {"image": {"query": "English photo search terms", "want": "what the photo must show"},
     "tasks": ["Beschreiben Sie das Bild.", "Was passiert hier?", …], "seconds": 60-180}
 - roleplay: {"format": "scene|plan|debate|exam", "setting": "English: the situation", "role": "who you play",
@@ -99,15 +106,20 @@ SPEAKING (recorded and transcribed on the Mac, then assessed)
 - dialogue: {"setting_en": "English: the situation", "role": "who you play: name, du or Sie, how simple your German is",
     "opener": "your first line, in German", "beats": [{"partner": "English: what you do just before the learner's turn",
     "task": "English: what the learner does, one act, at most 12 words", "guide": "English: the sentence(s) to say",
-    "model": "the same in natural German at the level; … for a fact only the learner knows"}, … 5 to 9]}
-    (a guided dialogue: a conversation with help. A partner plays your role live, following the beats; on each of the
-    learner's turns they see the task, and can show it in English to translate or in German to say; they get a review
-    of every turn at the end. Prefer it to a roleplay for a new scene or a learner who freezes; roleplay when they
-    should manage alone)
-- presentation: {"topic": "…", "structure": ["Einleitung", "eigene Erfahrung", …], "seconds": 60-300}
+    "model": "the same in natural German at the level; … for a fact only the learner knows"}, … 5 to 9],
+    "help": "task|guide|model" (optional: the help it starts on; guide by default)}
+    (a guided dialogue: a conversation with help. A partner plays your role live, following the beats. The card offers
+    three levels of help before it starts: Task only, English guide (the sentence in English, to translate) or German
+    shown (the model to read); on any turn they can show the next level. They speak or type; it runs on the Speak page
+    in the card's place and comes back to the card with a review of every turn. Prefer it to a roleplay for a new scene
+    or a learner who freezes (start on guide or model, later on task); roleplay when they should manage alone)
+- presentation: {"topic": "…", "structure": ["Einleitung", "eigene Erfahrung", …], "seconds": 60-300,
+    "prep_seconds": 30-180 (optional: a Prepare countdown to make notes first, as in the exam)}
 - question_cards: {"topic": "…", "words": ["Wohnung", "Arbeit", …]}   (for each word the learner asks a question aloud)
 - shadowing: {"sentences": ["…", …]}   (listen, repeat right after; 4-8 sentences)
-WRITING (assessed like the exam's writing part)
+WRITING (assessed like the exam's writing part. After the feedback on a free answer, here or on a picture or a
+  presentation, a card without a timer has them correct each marked phrase themselves before the answers show ("Fix your
+  mistakes"; "Show the answers" skips it); the report ends with how that went)
 - email: {"situation": "English: why they write", "message": {"from": "…", "body": "…"} (optional: the mail they answer),
     "points": ["Inhaltspunkt", …], "words": minimum words, "register": "du|Sie"}
 - form: {"info": "German text about the person whose form it is", "fields": [{"label": "…", "answers": ["…"]}, …]}
@@ -138,7 +150,7 @@ GRAMMAR AND WORDS (batches: 4-12 items that go together)
     (articles, conjugation, prepositions, word order, error spotting ("Korrigieren Sie: …" as transform) all fit these)
 - lesson: {"body": "Markdown: the rule in plain words, a small table, the pitfall", "examples": [{"de": "…", "en": "…"}, …]}
     (not graded: the learner reads it and goes on; put the practice in the next card)
-- words: {"words": [{"de": "der Tisch", "en": "table", "ex": "example sentence"}, …]}   (the session's new words: they add them to their review cards)
+- words: {"words": [{"de": "der Tisch", "en": "table", "ex": "example sentence"}, …]}   (new words: they tick which go into their review cards)
 STEERING THE SESSION
 - plan: {"body": "Markdown: today's plan and why (what you noticed in their history)"}
 - choice: {"question": "…", "options": [{"label": "…", "detail": "…"}, …]}   (the learner picks what comes next)
@@ -485,9 +497,14 @@ def _check_body(c):
         bad = dialogues.problems({k: c.get(k) for k in ("title", "setting_en", "role", "opener", "beats")})
         if bad:
             raise CardError("; ".join(bad[:4]))
+        if c.get("help") is not None and c["help"] not in DIALOGUE_HELP:
+            raise CardError(f'"help" is {", ".join(DIALOGUE_HELP)} (the help the dialogue starts on)')
     elif t == "presentation":
         _str(c, "topic")
         _strings(c, "structure", 2, 8)
+        if c.get("prep_seconds") is not None and (not isinstance(c["prep_seconds"], int) or isinstance(c["prep_seconds"], bool)
+                                                  or not 30 <= c["prep_seconds"] <= 180):
+            raise CardError('"prep_seconds" is a number of seconds, 30-180')
     elif t == "question_cards":
         _str(c, "topic")
         _strings(c, "words", 2, 8)
@@ -572,6 +589,8 @@ def check_card(spec):
     _str(spec, "intro", required=t not in META + ("lesson", "words"), maxlen=600)
     if spec.get("timer") is not None and (not isinstance(spec["timer"], int) or not 20 <= spec["timer"] <= 3600):
         raise CardError('"timer" is a number of seconds, 20-3600')
+    if spec.get("timer") is not None and t in NO_CLOCK:  # (the page draws no clock on these: a timer would be a promise it doesn't keep)
+        raise CardError(f'a {t} card has no clock: leave out "timer"')
     if spec.get("focus") is not None:
         _strings(spec, "focus", 0, 6)
     _check_body(spec)
@@ -694,7 +713,9 @@ class Playground:
         if path == "pg/memory/delete":
             return 200, self.forget(req.get("id"))
         if path == "pg/drills/save":
-            return 200, self.save_drill(req)
+            out = self.save_drill(req)
+            self._indexed(str(req.get("sid") or ""))  # (a teacher's card saved: its index line says so, agentic._index_line)
+            return 200, out
         if path == "pg/drills/delete":
             return 200, self.delete_drill(req.get("id"))
         if path == "pg/drills/attempt":
@@ -985,7 +1006,7 @@ class Playground:
         r, spec = card["result"], card["spec"]
         score = r.get("score")
         if spec["type"] in ("roleplay", "dialogue"):  # its debrief (deutsch._do_debrief) already kept the evidence, mistakes and cards
-            self.de.log("playground", f"{spec.get('title')} · roleplay" + (f" · {round(score * 100)}%" if isinstance(score, (int, float)) else ""), src=src)
+            self.de.log("playground", f"{spec.get('title')} · {spec['type']}" + (f" · {round(score * 100)}%" if isinstance(score, (int, float)) else ""), src=src)
             return
         st = self.de.state()
         skill = SKILL_OF.get(spec["type"])
@@ -1372,7 +1393,8 @@ class Playground:
             if re.fullmatch(r"d[0-9a-f]{8}", did or ""):  # its copied pictures go with it (save_drill's drills/img/<id>-<i>.jpg)
                 for p in (self.dir / "drills" / "img").glob(f"{did}-*.jpg"):
                     p.unlink(missing_ok=True)
-            return {"ok": True}
+        self._indexed(str(src.get("sid") or ""))  # (a teacher's card no longer saved: its index line drops the mark)
+        return {"ok": True}
 
     def drill_attempt(self, did, result):
         with self.de.lock:
@@ -1397,14 +1419,25 @@ class Playground:
             t = self.teachers[sid] = Teacher(self, sid)
         return t
 
-    def _bring_back(self, cards):
+    def _bring_back(self, cards, tandem=False):
         """What the learner half-knows: last session's misses, mistake cards due, the words they keep forgetting, their
-        weakest drills. The teacher opens a session by retrieving these."""
+        weakest drills. The teacher opens a session by retrieving these. tandem: for Tandem's teacher, whose own cards
+        are the ag- containers (sessions() leaves them out): its last day of cards and their last Playground session, each
+        said whose it was, and a saved card with the address that opens it."""
         out, now = [], _now()
         gate, res = self.de.gate_level(self.de.state()), self.de._level_resolvers()
         later = lambda e: self.de._above_level(self.de.error_level(e.get("point"), e.get("topic"), e.get("level"), res)[0], gate)
-        last = max((s for s in self.sessions() if s["cards"]), key=lambda s: s.get("worked") or 0, default=None)
-        if last:
+        newest = lambda xs: max((s for s in xs if s["cards"]), key=lambda s: s.get("worked") or 0, default=None)
+        day = lambda ts: dt.datetime.fromtimestamp(ts or 0).date().isoformat()
+        if tandem:
+            every = self.sessions(hidden=True)
+            mine, theirs = newest(s for s in every if is_container(s["id"])), newest(s for s in every if not is_container(s["id"]))
+            lasts = ([(mine, f"Your cards of {day(mine.get('worked'))}")] if mine else []) + \
+                    ([(theirs, f"Their last Playground session ({day(theirs.get('worked'))}, with the Playground teacher)")] if theirs else [])
+        else:
+            last = newest(self.sessions())
+            lasts = [(last, "Last session")] if last else []
+        for last, label in lasts:
             try:
                 full = self.session(last["id"])
             except LookupError:
@@ -1414,7 +1447,7 @@ class Playground:
                 errs = [e for e in r.get("errors") or [] if isinstance(e, dict) and e.get("wrong") and e.get("right") and not later(e)]  # (a later level's: not now)
                 if c.get("state") == "done" and (errs or (isinstance(r.get("score"), (int, float)) and r["score"] < 0.75)):
                     detail = "; ".join(f"{e['wrong']} → {e['right']}" + (f" ({e['topic']})" if e.get("topic") else "") for e in errs[:4])
-                    out.append(f"- Last session, {c['spec']['type']} \"{c['spec'].get('title') or ''}\": " + (detail or (r.get("summary") or "")[:200]))
+                    out.append(f"- {label}, {c['spec']['type']} \"{c['spec'].get('title') or ''}\": " + (detail or (r.get("summary") or "")[:200]))
         due = sorted((c for c in cards.values() if c.get("kind") == "mistake" and c.get("curated") and not c.get("suspended")
                       and c.get("due") and c["due"] <= now and self.de.reviewable(c)), key=lambda c: c.get("due") or 0)[:10]
         out += [f"- Mistake card due: {c.get('front')} → {c.get('back')}" + (f" ({c['topic']})" if c.get("topic") else "") for c in due]
@@ -1424,7 +1457,8 @@ class Playground:
             out.append("- Words they keep forgetting: " + ", ".join(f"{c.get('de')} ({c.get('en')})" for c in words))
         drills = [d for d in self.drills()["items"] if d.get("attempts")]
         weak = sorted((d for d in drills if isinstance(d["attempts"][-1].get("score"), (int, float))), key=lambda d: d["attempts"][-1]["score"])[:3]
-        out += [f"- Weak saved drill: {d['spec'].get('title')} ({d['spec']['type']}), last {round(d['attempts'][-1]['score'] * 100)}%"
+        out += [(f"- Weak saved card: {d['spec'].get('title')} ({d['spec']['type']}; open_page #/de/drills/{d['id']})" if tandem else
+                 f"- Weak saved drill: {d['spec'].get('title')} ({d['spec']['type']})") + f", last {round(d['attempts'][-1]['score'] * 100)}%"
                 for d in weak if d["attempts"][-1]["score"] < 0.75]
         return out
 
