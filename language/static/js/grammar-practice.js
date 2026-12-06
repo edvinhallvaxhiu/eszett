@@ -7,7 +7,7 @@ import { de, exercise, job, sittingDone, pageSecs, handInSpot, answerOf } from "
     count(text): the count, whenever it changes. end(el): fills what shows after the last one. quiet: don't take the focus.
     meta(k, item): a line over exercise k (its own record, say), painted when it shows and after each answer.
     sitting: {title, where, href}: in Tandem, reaching the end after answering here notes the set as finished (common.js
-    sittingDone), once, for the learner's Hand in, which the end offers beside the page's own next actions (handInSpot);
+    sittingDone), once, for the learner's Submit, which the end offers beside the page's own next actions (handInSpot);
     a set opened already finished, or left midway, notes nothing. */
 export function exerciseRunner(host, items, { answered = {}, onAnswer, topic, count, end, start, quiet = false, meta, sitting }) {
   const list = items.map((x) => (x.ex ? x : { ex: x }));

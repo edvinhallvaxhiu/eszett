@@ -371,7 +371,7 @@ def _known(cards, w):
 
 
 def _missed_words(req, known):
-    """A Words save's words the learner missed the first time (grade 1), the log line's `missed`: Tandem's hand-in tells
+    """A Words save's words the learner missed the first time (grade 1), the log line's `missed`: Tandem's submission tells
     the teacher which. Only words of the batch's own list (known), at most 20."""
     out = [str(r.get("de"))[:60] for r in req.get("results") or [] if isinstance(r, dict) and r.get("grade") == 1 and r.get("de") in known]
     return {"missed": out[:20]} if out else {}
@@ -630,9 +630,9 @@ class DeutschAPI:
         line, so the course's own activity list stays as it was. where: "unit:<id>" (a unit's grammar), "read:<unit>" (its
         text's questions), "grammar:<unit>/<point>", "sheet:<sheet>/<block>", "mix:<unit>", "explainer:<card>" or
         "input:<text>" (a Listen & read text's questions). Tandem counts them as progress (Agentic.ACTIVITY "answer"):
-        handed in with its page's work, or told with the learner's next message. key: the exercise on its page; with
+        submitted with its page's work, or told with the learner's next message. key: the exercise on its page; with
         the page's request (req) the rest: its topic, what it asked, what the learner answered and the key (common.js
-        exercise: the hand-in tells the teacher what was missed), and judged, Claude's word on an answer given a moment
+        exercise: the submission tells the teacher what was missed), and judged, Claude's word on an answer given a moment
         ago ("I think mine is right too"), which Tandem reads as that answer's verdict, not one more answer."""
         if self.closed:
             return
@@ -2578,7 +2578,7 @@ class DeutschAPI:
             if m := re.fullmatch(r"explainers/([a-z0-9-]+)/answer", path):
                 out = self.explainer_answer(m.group(1), req or {})
                 self._card_mistake(st, m.group(1), req or {})
-                self.log_answer(f"explainer:{m.group(1)}", (req or {}).get("ok"), req, key=(req or {}).get("i"))  # (Tandem: its card's Hand in)
+                self.log_answer(f"explainer:{m.group(1)}", (req or {}).get("ok"), req, key=(req or {}).get("i"))  # (Tandem: its card's Submit)
                 return 200, out
             if m := re.fullmatch(r"explainers/([a-z0-9-]+)/restart", path):
                 self._card_answers_drop(m.group(1))
@@ -2625,7 +2625,7 @@ class DeutschAPI:
                 else:
                     p["steps"].pop(step, None)
                 self.save(st)
-                # (end: the page saw the step through, which Tandem's Hand in says, or reports by itself for a submission;
+                # (end: the page saw the step through, which Tandem's Submit says, or reports by itself for a submission;
                 # a mark passed on the way, the grammar step's 80% or Sounds' half tried, is progress: Agentic.ACTIVITY)
                 self.log("step", f"{uid} · {step}", **({"end": True} if req.get("end") and req.get("done", True) else {}))
                 # Only the grammar step's answers teach the Mind something here: the words step, the speaking mission and
@@ -2657,7 +2657,7 @@ class DeutschAPI:
                     if minutes:  # (heard before: nothing done today, so nothing in the day's log either)
                         self.add_minutes(st, "input", minutes)
                         # "pod": Done today shows the line only while this tick stands (not taken back, not replaced).
-                        # (unit: ticked on a unit's Real German step, that page's to hand in in Tandem; else Listen & read's)
+                        # (unit: ticked on a unit's Real German step, that page's to submit in Tandem; else Listen & read's)
                         unit = {"unit": req["unit"]} if isinstance(req.get("unit"), str) and req["unit"] in self.meta else {}
                         self.log("input", f"{self.podcast()['title']} {x['season']}.{x['n']:02d}: {x['title']} · {round(minutes)} min",
                                  pod=x["id"], ts=at, **unit)
@@ -2683,7 +2683,7 @@ class DeutschAPI:
                     minutes = max(1.0, min(240.0, float(req.get("minutes") or item.get("minutes") or 15)))
                     self.add_minutes(st, "input", minutes)
                     done[item["url"]] = {"ts": int(_now()), "day": _today(), "minutes": minutes, "note": str(req.get("note") or "")[:500]}
-                    self.log("input", f"{item['title']} ({item['source']}) · {round(minutes)} min", unit=uid)  # (its page: Tandem's hand-in)
+                    self.log("input", f"{item['title']} ({item['source']}) · {round(minutes)} min", unit=uid)  # (its page: Tandem's submission)
                 self.save(st)
                 return 200, {"real": done, "hours": self.hours(st)}
             if m := re.fullmatch(r"grammar/([a-z0-9-]+)/([a-z0-9-]+)/fresh/answer", path):
@@ -2737,7 +2737,7 @@ class DeutschAPI:
             if m := re.fullmatch(r"(unit/([a-z0-9-]+)/read|mix/([a-z0-9-]+)|reader/([\w-]{1,60}))/answer", path):
                 # A question of a unit's text, of a mixed review or of a Listen & read text, answered: nothing in the
                 # course keeps it one by one (the page's own end does), but Tandem counts it as the page's practice under
-                # way, so the page can be handed in midway and its teacher sees how far the learner is (log_answer).
+                # way, so the page can be submitted midway and its teacher sees how far the learner is (log_answer).
                 uid, mix, rid = m.group(2), m.group(3), m.group(4)
                 if uid and uid not in self.meta or mix and mix not in self.mix_points() or rid and not (self.prog / "readers" / f"{rid}.json").exists():
                     raise LookupError("No such page.")
@@ -2833,7 +2833,7 @@ class DeutschAPI:
             if path == "sitting":
                 # Tandem: a sitting reached its end on its page (Review's or Vocabulary's queue empty, an exercise set's
                 # last one answered). Its answers on the way were progress; this line says the sitting ended, which the
-                # learner's Hand in tells the teacher, or the next message in passing (Agentic.ACTIVITY "sitting": it
+                # learner's Submit tells the teacher, or the next message in passing (Agentic.ACTIVITY "sitting": it
                 # sends nothing by itself). Only Tandem's pages send it: the course's own log is as before.
                 what = req.get("what")
                 if what not in ("review", "vocab", "exercises"):

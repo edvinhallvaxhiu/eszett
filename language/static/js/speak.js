@@ -823,10 +823,10 @@ function session(view, sess, opt) {
         : de(`level/${meta.level}/part`, { part: "sprechen", score: examScore(rec.debrief, meta.level, rec.goals) })).catch((e) => toast(e.message));
       const card = meta.mode === "guided" && !meta.unit && !meta.generated ? guidedCard() : null;
       if (card?.back) { // (the card takes the review: cards/speak.js)
-        // (Tandem's teacher's card, its src, with nothing said: nothing to hand in, and the card stays open to start
-        // again. A Playground or saved card is handed in as before, with its 0 turns)
+        // (Tandem's teacher's card, its src, with nothing said: nothing to submit, and the card stays open to start
+        // again. A Playground or saved card is submitted as before, with its 0 turns)
         if (rec.stats?.turns || !/^playground ag-/.test(card.src || "")) sessionStorage.setItem(GUIDED_CARD, JSON.stringify({ ...card, done: rec.id }));
-        else toast("Nothing was said, so nothing was handed in. The card is still open.");
+        else toast("Nothing was said, so nothing was submitted. The card is still open.");
         location.hash = card.back;
       } else { endedHere = rec.id; location.hash = "#/de/speak/" + rec.id; }
       refreshBadges();

@@ -183,7 +183,7 @@ async function reader(view, id) {
     exercise(h, { type: "choice", ...q }, { n: i + 1, onResult: (res) => {
       n++; if (res.ok) right++;
       if (from == null) from = pageSecs(view);
-      // (each question, for Tandem: the text can be handed in midway, and its teacher sees how far they are)
+      // (each question, for Tandem: the text can be submitted midway, and its teacher sees how far they are)
       de(`reader/${r.id}/answer`, { ...answerOf(res), i, ok: res.ok }).catch(() => {});
       $("#qs-count", view).textContent = `${n}/${r.questions.length}`;
       if (n === r.questions.length) {

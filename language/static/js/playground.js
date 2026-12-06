@@ -65,14 +65,14 @@ export async function render(view, sid) {
 }
 
 /* ---------- the rail: a line per card (a canvas's, and Tandem's: the day's cards and page cards) ---------- */
-/** A page card's state on Tandem's rail (agentic.py day_cards' status), most pressing first: something to hand in, the
-    section it counts for marked done by the teacher, that section ready, handed in; "" for none of them. */
+/** A page card's state on Tandem's rail (agentic.py day_cards' status), most pressing first: something to submit, the
+    section it counts for marked done by the teacher, that section ready, submitted; "" for none of them. */
 export const pageState = (p) => { const s = p.status || {}; return s.pending > 0 ? "pending" : s.section?.state === "done" ? "done" : s.section?.state === "ready" ? "ready" : s.handed > 0 ? "handed" : ""; };
 /** What a page card's state says, in words (its tip, its name for a screen reader). */
 function pageStateText(p) {
   const s = p.status || {}, out = [];
-  if (s.pending > 0) out.push(`${s.label || "work"} to hand in`);
-  if (s.handed > 0) out.push(s.handed === 1 ? "handed in" : `handed in ${s.handed} times`);
+  if (s.pending > 0) out.push(`${s.label || "work"} to submit`);
+  if (s.handed > 0) out.push(s.handed === 1 ? "submitted" : `submitted ${s.handed} times`);
   const sec = { words: "Words", grammar: "Grammar", read: "Reading", speak: "Speaking", write: "Writing", check: "The Check" }[s.section?.key];
   if (sec && s.section.state === "done") out.push(`${sec} done with your teacher`);
   else if (sec && s.section.state === "ready") out.push(`${sec} ready`);
@@ -89,10 +89,10 @@ export function railHtml(cards, viewing, opts = {}) {
       return `<button type="button" class="pg-tick open${on ? " on" : ""}" data-n="${c.n}" data-day="${esc(c.liveDay)}"
         aria-label="Card ${c.n} of ${esc(when)}: ${esc(TYPES[c.spec.type]?.[0] || c.spec.type)}${c.spec.title ? `, ${esc(c.spec.title)}` : ""}, left open"><i></i></button>`;
     }
-    if (c.scope) {
-      const [ic, name] = opts.kind?.(c.kind) || ["file", "Page"], st = pageState(c), said = pageStateText(c);
-      return `<button type="button" class="pg-tick page${st ? ` s-${st}` : ""}${c.n === viewing ? " on" : ""}${c.n === opts.fresh ? " fresh" : ""}" data-n="${c.n}"
-        aria-label="Card ${c.n}: ${esc(name)}${c.title && c.title !== name ? `, ${esc(c.title)}` : ""}${said ? `, ${esc(said)}` : ""}${c.n === opts.fresh ? ", new" : ""}"><span class="pg-tick-ic" aria-hidden="true">${ICONS[ic] || ICONS.file}</span></button>`;
+    if (c.scope) { // (a page card: a line like any card's; its kind and state are said in the tip and the label, not drawn)
+      const [, name] = opts.kind?.(c.kind) || ["file", "Page"], st = pageState(c), said = pageStateText(c);
+      return `<button type="button" class="pg-tick page${st === "done" || st === "handed" ? " done" : ""}${c.n === viewing ? " on" : ""}${c.n === opts.fresh ? " fresh" : ""}" data-n="${c.n}"
+        aria-label="Card ${c.n}: ${esc(name)}${c.title && c.title !== name ? `, ${esc(c.title)}` : ""}${said ? `, ${esc(said)}` : ""}${c.n === opts.fresh ? ", new" : ""}"><i></i></button>`;
     }
     const score = c.state === "done" && typeof c.result?.score === "number" ? c.result.score : null;
     return `<button type="button" class="pg-tick ${c.state} ${META.has(c.spec.type) ? "meta" : ""} ${c.n === viewing ? "on" : ""}${c.n === opts.fresh ? " fresh" : ""}" data-n="${c.n}"
@@ -148,9 +148,9 @@ export function wireRail(rail, tip, host, { cards, onPick, side = "right", keys 
 export const dayOfSid = (sid) => `${sid.slice(3, 7)}-${sid.slice(7, 9)}-${sid.slice(9, 11)}`;
 /** A card still to be done: open, or waiting for its photo (not finished, nor set aside: "left", agentic.py _set_aside). */
 const isOpen = (c) => c?.state === "open" || c?.state === "preparing";
-/** The key of a guided dialogue that has ended and waits to be handed in by its card (cards/speak.js GUIDED_CARD). */
+/** The key of a guided dialogue that has ended and waits to be submitted by its card (cards/speak.js GUIDED_CARD). */
 const guidedDone = () => { try { const g = JSON.parse(sessionStorage.getItem("de.guided.card") || "null"); return g?.done ? String(g.key || "") : ""; } catch { return ""; } };
-/** A teacher's card handed in, as the learner's receipt in Tandem's chat (assistant.js draws it): what it was, and
+/** A teacher's card submitted, as the learner's receipt in Tandem's chat (assistant.js draws it): what it was, and
     how it went in a few words (the score is a badge of its own). */
 export function cardReceipt(card, result, active, href) {
   const s = card.spec, fb = result?.feedback || {}, pts = fb.points || [];
@@ -159,7 +159,7 @@ export function cardReceipt(card, result, active, href) {
   if (s.type === "dialogue") line = `${pts.length} of ${(s.beats || []).length || pts.length} turns · ${count(pts, (p) => p.met)} right`;
   else if (s.type === "roleplay") line = `${count(result?.answers?.turns || [], (t) => t.who === "you")} turns · ${count(pts, (p) => p.met)} of ${pts.length} goals`;
   else if (result?.errors?.length) line = `${result.errors.length} to look at`;
-  else if (typeof result?.score !== "number") line = "Handed in";
+  else if (typeof result?.score !== "number") line = "Submitted";
   const what = s.type === "dialogue" ? "Guided dialogue" : TYPES[s.type]?.[0] || s.type;
   return { kind: "card", title: s.title || what, what, result: line, href,
     ...(typeof result?.score === "number" ? { score: Math.max(0, Math.min(1, result.score)) } : {}),
@@ -295,11 +295,11 @@ async function canvas(view, sid, opts = {}) {
   let dead = false, viewing = null, kickTimer = null;
   // Tandem: what the learner did on each open card, kept in the browser under the card's key (cards/kit.js keepOf): a
   // reload, another card or day on stage, or leaving Tandem loses nothing, and the teacher reads it (card_progress, R12).
-  // A card's clock that ran out (timedOut) checked it; its report then waits for the learner's Hand in (R14).
+  // A card's clock that ran out (timedOut) checked it; its report then waits for the learner's Submit (R14).
   const workKey = (card) => ownKey(`ag.work.${sid}.${card.n}.${card.rev || 0}`);
   const dropWork = (card) => { try { localStorage.removeItem(workKey(card)); } catch {} };
   const timedOut = new Set(); // "n.rev"
-  const held = new Map(); // n -> {text, receipt}: a card checked when its time ran out, its report not handed in yet
+  const held = new Map(); // n -> {text, receipt}: a card checked when its time ran out, its report not submitted yet
   // Tandem: asleep behind another of the panel's cards, or with the panel closed (park below). Its cards stay as they are; what changes meanwhile
   // (the teacher's next card) is drawn, but the address and the study kind stay the card on stage's: they are
   // the canvas's only while it is the page in front (core.js inFront; not while asleep, nor once it loaded too late).
@@ -415,7 +415,7 @@ async function canvas(view, sid, opts = {}) {
     const s = card.spec;
     if (s.type === "wrap") sess.status = "ended";
     if (box) dropWork(card);
-    // (Tandem: a card its clock checked waits for the learner's Hand in, under it; the next message tells it otherwise)
+    // (Tandem: a card its clock checked waits for the learner's Submit, under it; the next message tells it otherwise)
     if (late) held.set(card.n, reportOf(card, done.result || result, active));
     paint();
     if (s.type !== "wrap" && !late) {
@@ -437,7 +437,7 @@ async function canvas(view, sid, opts = {}) {
     const which = dayOfSid(sid) !== isoDate() ? `Card ${card.n} of ${dayOfSid(sid)}` : `Card ${card.n}`;
     const took = active == null || active < 1 ? "" : active < 60 ? " (active under a minute)" : ` (active ${Math.round(active / 60)} min)`; // (as the receipt says it)
     const again = card.again ? `, a repeat of ${card.again}` : "";
-    const late = r?.time_up ? " Its time ran out, so the app checked it as it stood; the learner handed it in afterwards." : "";
+    const late = r?.time_up ? " Its time ran out, so the app checked it as it stood; the learner submitted it afterwards." : "";
     return { text: `[App] ${which} (${s.type} · ${s.title || ""}${again}) done${took}.${late} ${whatOf(s, r || {})}`,
       receipt: cardReceipt(card, r, active, `#/de/tandem/cards/${dayOfSid(sid)}/${card.n}`) };
   };
@@ -568,7 +568,7 @@ async function canvas(view, sid, opts = {}) {
   if (rail) wireRail(rail, tip, $(".pg-page", view), { cards: () => sess.cards, onPick: (n) => show(n) });
 
   /** Tandem: a card done again, as a new card on top of today's canvas (agentic.again). Nothing is sent: pressing it
-      isn't handing anything in (R14, R17). The teacher sees the new card in open_card with their next message ("set
+      isn't submitting anything (R14, R17). The teacher sees the new card in open_card with their next message ("set
       again by the learner"), and the card's own report says what it repeats. */
   const doAgain = async (card, btn) => {
     btn.disabled = true;
@@ -585,12 +585,12 @@ async function canvas(view, sid, opts = {}) {
       const again = on && !META.has(on.spec.type) && (past || on.state === "done" || on.state === "left");
       const busy = !past && assistantBusy() && (!last || last.state === "done");
       const w = !past && waiting();
-      // (a card its clock checked, its report not handed in: the learner hands it in when they decide, R14)
+      // (a card its clock checked, its report not submitted: the learner submits it when they decide, R14)
       const late = on?.state === "done" && on.result?.time_up && !on.reported;
       tail.innerHTML = !on ? (last ? "" : `<div class="pg-wait"><span class="muted">Your teacher's cards appear here.</span></div>`)
         : `<div class="pg-wait">${busy && viewing === last?.n ? `<span class="spark spin">${ICONS.spark}</span><span>Your teacher is answering…</span>`
           : `<span class="muted">${late ? "Time ran out, so your card was checked as it stood." : past ? `From ${dayLabel(opts.day, isoDate())}.` : w ? "Your next card is ready when you are." : ""}</span>`}
-          ${late ? `<button class="btn small primary" id="pg-hand">Hand in</button>` : ""}
+          ${late ? `<button class="btn small primary" id="pg-hand">Submit</button>` : ""}
           ${again ? `<button class="btn small" id="pg-again">${ICONS.restart}Do it again</button>` : ""}
           ${w ? `<button class="btn small primary" id="pg-go">Card ${w}${ICONS.arrowRight}</button>` : ""}</div>`;
       $("#pg-hand", tail)?.addEventListener("click", () => {
@@ -737,7 +737,7 @@ async function canvas(view, sid, opts = {}) {
   // Tandem's panel (teacher-mode.js): the canvas holds the teacher's cards of a day, and sleeps behind the page cards
   // with what was typed and picked.
   /** A guided dialogue of one of these cards ended while the canvas wasn't drawn (it ran elsewhere, or the canvas slept):
-      that card is drawn again, which hands its review in (cards/speak.js dialogue). Nothing waits for a reload. */
+      that card is drawn again, which submits its review (cards/speak.js dialogue). Nothing waits for a reload. */
   const handGuided = () => {
     const k = guidedDone();
     if (!k.startsWith(`${sid}.`)) return;

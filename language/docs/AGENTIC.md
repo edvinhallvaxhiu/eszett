@@ -27,11 +27,11 @@ This note describes what is there now.
 - **Nothing durable lives only in the conversation.** Claude Code compacts the conversation by itself. The plan, the
   Learner Mind and the progress files reach the teacher as context sections with every message, all of them again
   after a compaction.
-- **The learner hands in; leaving sends nothing.** Work reaches the teacher as an "[App]" message, a receipt on the
-  learner's side of the chat, when the learner hands it in: the Hand in of a page card, whenever they decide, or the
+- **The learner submits; leaving sends nothing.** Work reaches the teacher as an "[App]" message, a receipt on the
+  learner's side of the chat, when the learner submits it: the Submit of a page card, whenever they decide, or the
   submit of something that is an answer in itself (a Check, a writing task's feedback, a conversation's end, a card).
   Practice (an answer, a set or a batch finished, a section crossing its bar), going to another card and closing the
-  panel send nothing: what wasn't handed in goes with the learner's next message, seen in passing.
+  panel send nothing: what wasn't submitted goes with the learner's next message, seen in passing.
 
 ## 2. Layout and routes
 
@@ -45,7 +45,7 @@ pages opened as cards. One card is on stage; the chat is beside it.
                                                                         ¦ rail
 [sidebar] [ chat (narrower)              [model][Plan][📅] ] | [ Hallo! · Grammar  Card 1            x ]  a card on stage
                                                          ¦ rail | [ the page itself                       ]
-                                                                | [                     Hand in · 12 ex. ]
+                                                                | [                     Submit · 12 ex. ]
 ```
 
 - **Mode.** A per-window flag (`sessionStorage` `teacherMode`) and the class `teacher-mode` on `#app`
@@ -102,7 +102,7 @@ in a box of its own; the server keeps the cards (§6).
   grammar rule and its practice, a cheat sheet and its blocks' practice, an explainer, a word bank level, Review,
   Vocabulary, Speak and each conversation's review, Write and each task, Listen & read and each text, a mixed review, a
   level test and each exam, a practice test, Today. One per page and day (`pageKey`, and agentic.py `page_key`, say when
-  two addresses are one page: a unit's section is `unit:<id>/<step>`, its own card with its own Hand in and tick, so the
+  two addresses are one page: a unit's section is `unit:<id>/<step>`, its own card with its own Submit and tick, so the
   grammar doesn't go when Read & listen opens (R27); a rule with its practice, a cheat sheet with its blocks' practice, a
   word bank level across its packs, Review with its card list; a conversation's review is `speak:<id>`, but the guided
   dialogue of a card of the teacher's, `card=<day>.<n>` in its address, is that card's, `cards` (§11); a level test
@@ -114,7 +114,7 @@ in a box of its own; the server keeps the cards (§6).
   that card opened again (its tick, a key, the calendar, the teacher's `open_card`) never starts another conversation;
   its end goes on to its review, a card. A container from an older build that has one: the rail doesn't list it, and
   `open_card` and `repeat_card` refuse it. It has a number (one count with the teacher's cards of that day), its page's name, its address, its
-  hand-in scope (the page's key), who opened it (the teacher or the learner) and when. A page that isn't something to
+  submission scope (the page's key), who opened it (the teacher or the learner) and when. A page that isn't something to
   work on (the Dictionary, the Plan, Settings, Memories, Progress, Saved, the course map, the Playground) is a plain view
   in the panel, never a card.
 - **Opening.** The teacher's `open_page` makes today's card for the page, or brings it forward at the new address; the
@@ -126,7 +126,7 @@ in a box of its own; the server keeps the cards (§6).
   3" back to it. Back and Forward go by the same rules. Following a link is never "closed" for the teacher: it is where
   the learner went on to. A page card of another day (the calendar, an old receipt, the card on stage a reload kept
   across midnight) comes on stage as today's card for its page, made or pointed by the server, as the teacher's
-  `open_card` brings one: the page is as it is now, and what is done on it, and handed in, is today's. A card picked on the
+  `open_card` brings one: the page is as it is now, and what is done on it, and submitted, is today's. A card picked on the
   rail opens where its page itself last was (asleep, or the card on stage: a rule's Exercises half, switched with
   `replaceState`); a page that changed its own address tells the server as it goes behind, so the teacher's `open_card`
   opens it there too.
@@ -173,7 +173,7 @@ sleeps (`core.js sleepPage`), it is unmounted, which ends the conversation.
 its spoken line in view only within the text's own scroller, never the page's: in the panel the text and its questions
 share one scroller, and the learner may be answering below (`unit.js followLine`); not while the text is hidden (Listen
 only), nor once the learner has scrolled the text away from the line. Whatever the teacher opens (a page, a card, one set again)
-doesn't take the stage while the card on stage shows a result just handed in (the page's `reading()`: a card's feedback on
+doesn't take the stage while the card on stage shows a result just submitted (the page's `reading()`: a card's feedback on
 the canvas, a unit's Check result, a writing task's feedback, a conversation's debrief, a mixed review's or the level
 test's result): the address stays, the new card is marked on the rail and offered in the panel's head ("Card 3 is ready",
 `#tm-offer`); the teacher's next card of the same day is offered by the canvas itself (`offer`, its pill and line). A page
@@ -186,7 +186,7 @@ reset, a card they picked).
 **The study clock and the reports** go on as before: a sleeping page counts nothing (only the page on stage sets the
 study kind; its media and microphone have stopped), and going to another card isn't leaving. A page's own count of
 active time (a card's since it was first touched, a batch of words, a set of exercises: `common.js pageSecs`) leaves out
-the time it slept behind another card; Hand in sends the page's own since its last hand-in (`secsAt`, in memory).
+the time it slept behind another card; Submit sends the page's own since its last submission (`secsAt`, in memory).
 
 **Kept.** The card on stage, its address and the scroll places are kept per window and learner (`sessionStorage`
 `ag.stage`, with the profile's id: another learner's are dropped), so a reload finds them; they go when Tandem is reset.
@@ -208,13 +208,13 @@ bring it back.
 - **System prompt** (`AG_PROMPT`): the role, the panel and the day's cards (everything the learner works on is a card
   of the day, its own and the course's pages; one is on stage, the others wait on the rail: "the rule is still there,
   card 2"), the loop (decide from course, tasks and timeline; open the course's page;
-  end the turn and wait for the learner to hand it in or write; react to what is handed in, probe if unsure;
+  end the turn and wait for the learner to submit it or write; react to what is submitted, probe if unsure;
   `mark_done` when ready; seen in passing is known, not judged), one exercise at a time
   (a reference page, a rule or a cheat sheet, may be a card of the day beside it; what is already a card of today isn't
   opened again just to show it), no answers while something is open, exercises are cards never chat, the gate, the tools and the rules they
-  can't check, the plan, time, after time away, the first message (how Tandem works, with a line on Hand in; offer a
+  can't check, the plan, time, after time away, the first message (how Tandem works, with a line on Submit; offer a
   unit's Test out or the level test to someone who knows some German), short replies, exam mode. `open_page` of a
-  practice page, while the learner has never handed anything in, reminds the teacher to say once how Hand in works (the
+  practice page, while the learner has never submitted anything, reminds the teacher to say once how Submit works (the
   pill leaves that line out). It reuses the Playground's scope rule ("Stay inside what they've
   been taught"), the tutor's notes on the measures, the card catalog and the Learner Mind's part (with `remember` in
   place of `mind` blocks), and ends with a dossier (name, level, skill estimates, coverage, mistakes, what to bring
@@ -231,12 +231,12 @@ bring it back.
 - **Hooks** (`app/assistant.py`, each looked up with `getattr`, so other profiles are untouched):
   - `on_turn(thread, role, text, origin)`: after a user message was written to the process, and when a reply ends. The
     Coach appends the turn to `chat.jsonl`; a user message also moves what the teacher has seen (`seen_turn`), and only
-    then notes what the message carried (`Coach._commit`: a report's `reported_upto`, each hand-in's claim sent, a card
+    then notes what the message carried (`Coach._commit`: a report's `reported_upto`, each submission's claim sent, a card
     reported, the work until then told). `context_block` leaves those out of `since_last_time` as told, but a message
-    whose write to the process failed notes nothing: its work is told later, and its hand-in goes back to the page.
+    whose write to the process failed notes nothing: its work is told later, and its submission goes back to the page.
   - `on_turn_lost(thread)`: the turn ended before any of Claude's answer came (an error result, the process gone, the
     watch or Stop): the message never reached the teacher, so what it moved is put back (`Agentic.unsee`): `seen` and
-    this process's cursor, what since_last_time told, its hand-ins' claims (no longer sent: they stand `HANDIN_HOLD`,
+    this process's cursor, what since_last_time told, its submissions' claims (no longer sent: they stand `HANDIN_HOLD`,
     their work seen in passing) and its cards' reports. The next message, or the same one again, carries the catch-up
     after time away and the work done meanwhile. Only what nothing moved since (a later turn, the other server's).
   - `mark_text(name, text)`: what a Tandem tool's logged marker keeps of its result.
@@ -274,15 +274,15 @@ card or a page is a pill in its place in the reply; every other call shows a qui
 | `write_notes {text}` | Rewrites the whole scratchpad (at most 2000 characters) |
 | `remember` | Changes the Learner Mind: `add` (a note for the maintainer; with `asked: true` a memory at once), `forget` (only when asked), `evidence`. Personal facts are refused. The source is the thread, `chat:ag:<profile>` |
 | `search_cards {query?, type?, since?, limit?}` | Every card it ever made and every page card, newest first, one line each with its ref (a page card's type is `page`, or its page's kind) |
-| `get_card {ref}` | One card in full: its items and answers, and how the learner did; a page card's page, who opened it, its hand-ins that day, the work on it not handed in yet (today's) and its section's state |
+| `get_card {ref}` | One card in full: its items and answers, and how the learner did; a page card's page, who opened it, its submissions that day, the work on it not submitted yet (today's) and its section's state |
 | `get_state` | The app's own sections as they are now (today, now, course, open_card, tasks, timeline, scratchpad, reviews; not the transient ones): for after a summary in the middle of a turn, when the message being answered lists them as unchanged, or for the whole picture again |
 
 What changes the screen (`open_page`, `open_card` and every card it places) is published on the hub as
 `de.agentic {profile, do: "open", href, label, at, card: {day, n, scope?, page?}}` and kept in `plan.json` as `screen`
 (a screen from before page cards has no `card`, and opens by its address). Every Tandem window of the
 learner opens it; a Tandem window opened later shows it once, within 6 hours. `mark_done` and the plan tools publish
-`{do: "refresh"}` (`mark_done` names its unit, so an open unit page redraws its meters). A hand-in claimed, sent or let go
-publishes `{do: "handed", scope}`: every window showing that page asks its Hand in's count again.
+`{do: "refresh"}` (`mark_done` names its unit, so an open unit page redraws its meters). A submission claimed, sent or let go
+publishes `{do: "handed", scope}`: every window showing that page asks its Submit's count again.
 
 **The MCP shim** (`language/app/tandem_tools.py`) is a stdio MCP server with no logic of its own: initialize, ping,
 tools/list and tools/call, each forwarded to the app's server as `POST /api/de/ag/tool`. A failed tools/list is an
@@ -311,8 +311,8 @@ In the learner's progress folder:
 
 | File | Holds |
 |---|---|
-| `agentic/plan.json` | `{v, timeline, scratch, tasks, confirmed: {uid: {skill: ts}}, units_done: {uid: ts}, seen: {ts, day, prev_day, states, srv}, used, planned, planning, plan_fail, plan_note, container, screen, epoch, handed: {page: [{from, upto, at, sent}]}, handed_ever, fresh_from}` (`handed`: each page's last hand-ins, the span each took and whether a message carried it yet, §11; `handed_ever`: the learner has handed something in, so the teacher no longer says how; `fresh_from`: a reset with memory, before which nothing is offered to hand in) |
-| `agentic/chat.jsonl` | Every turn of the conversation, `{ts, role, text, origin, srv, receipts?}`, and a `{role: "compact"}` line where it was compacted (§13) (`origin`: none for the learner, "app" for a report, "canvas" for a card's; `srv`: the server process that wrote it; `receipts`: what a report handed in, §11). A reply's text has one line per tool call in its place, `[name: result]` or `[name refused: why]` (`agentic.MARKER`; the result without the notes it adds after a card's name, `Coach.mark_text`), kept for the recap and recovery; a message sent again by Retry after a turn lost before any answer is logged once (`unanswered`), as the window shows it once; "Earlier messages" shows those that made or opened a card as its pill, and leaves out the others |
+| `agentic/plan.json` | `{v, timeline, scratch, tasks, confirmed: {uid: {skill: ts}}, units_done: {uid: ts}, seen: {ts, day, prev_day, states, srv}, used, planned, planning, plan_fail, plan_note, container, screen, epoch, handed: {page: [{from, upto, at, sent}]}, handed_ever, fresh_from}` (`handed`: each page's last submissions, the span each took and whether a message carried it yet, §11; `handed_ever`: the learner has submitted something, so the teacher no longer says how; `fresh_from`: a reset with memory, before which nothing is offered to submit) |
+| `agentic/chat.jsonl` | Every turn of the conversation, `{ts, role, text, origin, srv, receipts?}`, and a `{role: "compact"}` line where it was compacted (§13) (`origin`: none for the learner, "app" for a report, "canvas" for a card's; `srv`: the server process that wrote it; `receipts`: what a report submitted, §11). A reply's text has one line per tool call in its place, `[name: result]` or `[name refused: why]` (`agentic.MARKER`; the result without the notes it adds after a card's name, `Coach.mark_text`), kept for the recap and recovery; a message sent again by Retry after a turn lost before any answer is logged once (`unanswered`), as the window shows it once; "Earlier messages" shows those that made or opened a card as its pill, and leaves out the others |
 | `agentic/cards.md` | The index of the teacher's cards (generated, §6) |
 | `agentic/.lock` | The cross-process lock: two servers can run at once (the Mac app and `./run.sh`) |
 | `playground/ag-YYYYMMDD.json` | A day's container of the teacher's cards (§6), with its photos in `playground/img/ag-…/` |
@@ -393,11 +393,11 @@ can be opened while a card of the teacher's is open. Old containers have none.
   counted), newest first, and the day of a card an earlier day left open (`live`).
 - `GET ag/day[?day=]` → `{today, live, day, sid, cards, pages: [{n, href, scope, kind, title, by, created, status}], failed}`:
   one day's cards for the rail (`failed`: its picture cards that never showed). A page card's `status` is what its tick
-  shows: `pending` (its rows not handed in yet, today's, with their `label`), `handed` (the hand-ins made from this card,
+  shows: `pending` (its rows not submitted yet, today's, with their `label`), `handed` (the submissions made from this card,
   which a claim names by the card's address; one from before claims named theirs, by its day) and `section` (`{unit, key, state}`: the unit section it
   counts for, a step by its address or a rule's grammar, open, ready or done with the teacher). The tick: a dot while
-  there is something to hand in, a ring when the section is ready, a check once the teacher marked it done (or, quieter,
-  once handed in); its tip says them in words.
+  there is something to submit, a ring when the section is ready, a check once the teacher marked it done (or, quieter,
+  once submitted); its tip says them in words.
 - The day's cards are the rail (§2); the calendar button in the top bar picks the day (days with cards are marked; today
   is the default and comes back on the next visit). With the panel open, or in a narrow window, picking a day brings its
   last card on stage (another day's last card of the teacher's: a page card there is the page as it is now, today's).
@@ -416,8 +416,8 @@ can be opened while a card of the teacher's is open. Old containers have none.
   Tandem's cards (a Playground session's and a saved card's are as before), and let go once the card is finished, set
   aside or replaced.
 - **A timed card** (`spec.timer`) at zero is checked as it stands, as before; in Tandem its report then waits for the
-  learner's own **Hand in** under it (R14: nothing goes that they didn't press). Not handed in, it comes with the next
-  message (`since_last_time.your_cards`, as not handed in).
+  learner's own **Submit** under it (R14: nothing goes that they didn't press). Not submitted, it comes with the next
+  message (`since_last_time.your_cards`, as not submitted).
 
 **Saving cards.** Every container card, today's or a past day's, has "Save to do again later" (the bookmark), as in
 the Playground; saved cards are on the Saved page (`#/de/drills`). `save_drill` marks the source card (`card.drill`) so
@@ -544,9 +544,9 @@ day the teacher owns the plan.
 **The day's first message waits.** Once a local day, before the first message is sent, the page calls `POST
 ag/enter` (writing to the teacher is use). When its `plan_wait` says a plan is on its way, the message shows at once
 with "Your teacher is preparing today's plan…" in place of "Thinking…", and goes once the plan's own `de.agentic`
-arrives (one that says `planned`: a hand-in's or a tool's event doesn't end it). A failed run, a planner no longer on it
+arrives (one that says `planned`: a submission's or a tool's event doesn't end it). A failed run, a planner no longer on it
 (asked every 5 s with `?peek=1`) or 90 seconds end the wait. Stop, or leaving Tandem, cancels it and puts the text back
-in the box. It holds every message, the learner's and the app's (a hand-in, a card's report: `tell` goes through
+in the box. It holds every message, the learner's and the app's (a submission, a card's report: `tell` goes through
 `send`). A reset (`assistant.reset`, from any window) makes the window ask again before its next message, so the first
 one after "reset everything" waits for the new plan.
 
@@ -570,7 +570,7 @@ teacher's last turn, so the same text again is new news (one more review answer 
 |---|---|
 | `today` | Date, weekday, and the last day before today with a Tandem turn ("yesterday", "N days ago", or "none before today: this is your first day together") |
 | `now` | The local time, 24 h, with the part of the day ("08:15 (morning)"; night is 22:00 to 05:00), and, when the learner's last message is more than 20 minutes old, how long ago ("3 h 20 min ago", "yesterday at 21:40", "N days ago (date at HH:MM)"). Changes every message, by design |
-| `since_last_time` | What happened since the teacher's last turn that no delivered "[App]" message told: `away` (a new date and at least 6 hours), `their_work` (submissions, one line each, with when: "14:05" today, "Thu 3 Dec 21:40" before), `your_cards` (the teacher's cards finished that no canvas message reported, or that their clock checked and the learner didn't hand in, §11), `seen_in_passing` (practice not handed in: what came to its end, each with when, then what is under way summed up, with the span it took: words learnt, exercises, a text's questions and review or vocabulary answers, a step's mark passed), `removed_by_the_learner`, `reminders_expired` (the teacher's reminders whose `until` passed since, "never due while they were here" when so: told once, to the planner too), `sections_changed` (the current unit's, the units not finished with the teacher and the confirmed units'), `where_they_stand` (every other unit they worked on, each section against its bar: a Check passed on their own moves `course` on to the next unit while this one may still have sections open or ready to mark). §11 |
+| `since_last_time` | What happened since the teacher's last turn that no delivered "[App]" message told: `away` (a new date and at least 6 hours), `their_work` (submissions, one line each, with when: "14:05" today, "Thu 3 Dec 21:40" before), `your_cards` (the teacher's cards finished that no canvas message reported, or that their clock checked and the learner didn't submit, §11), `seen_in_passing` (practice not submitted: what came to its end, each with when, then what is under way summed up, with the span it took: words learnt, exercises, a text's questions and review or vocabulary answers, a step's mark passed), `removed_by_the_learner`, `reminders_expired` (the teacher's reminders whose `until` passed since, "never due while they were here" when so: told once, to the planner too), `sections_changed` (the current unit's, the units not finished with the teacher and the confirmed units'), `where_they_stand` (every other unit they worked on, each section against its bar: a Check passed on their own moves `course` on to the next unit while this one may still have sections open or ready to mark). §11 |
 | `missed_chat` | Turns that went to the other server's teacher since this server's last turn (the Mac app and `./run.sh` each run their own Claude process for the one conversation), so this teacher hears what was said there |
 | `course` | Level, the current unit with each section's state and score against bar, its grammar rules with their ids (`grammar_rules`, the ids a rule's address needs) and the next unit's, the next unit, `not_finished_with_you` (§7), sections that slipped elsewhere, units done with the teacher |
 | `open_card` | The teacher's card that isn't finished yet (today's, with "set again by the learner" when it is their Do it again; or one an earlier day left open, with its ref, which the next card sets aside), that the learner may have closed it, and a card that never showed (its photo wasn't found) since the teacher's last turn, unless the canvas told it |
@@ -580,7 +580,7 @@ teacher's last turn, so the same text again is new news (one more review answer 
 | `reviews` | Review cards due |
 | `learner_mind_now` | Only once what the course knows about the learner (`mind.brief("teacher")`) differs from the brief in today's system prompt (rendered once a day): the brief as it is now, sent again only when it changes, its going never "no longer on screen". The page's `learner_mind` `mind_rev` says it changed; the prompt says what both mean |
 | `recent_chat` | Only when the thread has no session but `chat.jsonl` has turns (a lost session): the last 12 turns, clipped, each with when ("Learner (21:40): …"), with the replies' tool lines, so the conversation goes on |
-| `panel` (the page's) | The card on stage, from every Tandem message (teacher-mode.js `tandemContext`): `card 3 of today on stage: "Hallo! · Grammar", a page of the course (#/de/unit/a1-01/grammar), which you opened.`, `card 2 of today on stage: your card "Der neue Nachbar".`, a plain view over a card (`the learner is looking at "Dictionary" in the panel, which isn't a card; card 3 of today is under it: …`), `closed: the chat alone. When it opens again it shows card 3 of today: …`, or `nothing open: the chat alone`. For a page card with a Hand in the page also sends its page (`stage_scope`, never a section) and the Coach adds where the learner stands in it (R12, `Agentic.stage_work`): `Not handed in yet since their last hand-in: 12 exercises in the grammar rule …, 3 wrong.`, or that nothing was done on it. The page's own sections after it are the card on stage's |
+| `panel` (the page's) | The card on stage, from every Tandem message (teacher-mode.js `tandemContext`): `card 3 of today on stage: "Hallo! · Grammar", a page of the course (#/de/unit/a1-01/grammar), which you opened.`, `card 2 of today on stage: your card "Der neue Nachbar".`, a plain view over a card (`the learner is looking at "Dictionary" in the panel, which isn't a card; card 3 of today is under it: …`), `closed: the chat alone. When it opens again it shows card 3 of today: …`, or `nothing open: the chat alone`. For a page card with a Submit the page also sends its page (`stage_scope`, never a section) and the Coach adds where the learner stands in it (R12, `Agentic.stage_work`): `Not submitted yet since their last submission: 12 exercises in the grammar rule …, 3 wrong.`, or that nothing was done on it. The page's own sections after it are the card on stage's |
 | `card_progress` (the page's) | What the learner did on the teacher's open card so far, as the card keeps it (R12, §6): `2 of 4 answered: 1. "einen" (right); 2. "der" (wrong)`, a draft's words, the plays used. From the canvas on stage, or, while it waits behind another card or the panel is closed, from the canvas asleep ("Your card that is open, not on stage now: …") |
 
 A section that can't be put together is replaced by one `app_note` saying so; the conversation goes on (a plan entry
@@ -593,7 +593,7 @@ teacher misses work that happened while the other was talking.
 
 ## 11. Reports from the app
 
-The teacher hears of the learner's work when the learner **hands it in**: a practice page sends nothing by itself,
+The teacher hears of the learner's work when the learner **submits it**: a practice page sends nothing by itself,
 however far they get. Only something that is an answer in itself (a unit's Check, a writing task's feedback, a
 conversation ended with its feedback, a test part, a card of the teacher's) reports on its own submit.
 
@@ -610,7 +610,7 @@ as `their_work`, in silence (R11).
 
 - `done`: a submission with a result. Reported now, by itself (`ag/report`).
 - `handin`: the natural end of practice that has no submit of its own (a batch, a set, a sitting, a step marked done).
-  Nothing by itself: it goes with the page's Hand in.
+  Nothing by itself: it goes with the page's Submit.
 - `progress`: part of something under way (words saved midway, an answer). The same, summed up.
 - `card`: a card of the teacher's (its line, and a conversation run for it). The canvas reports it.
 - `none`: not the learner's work (housekeeping, Claude writing questions).
@@ -619,7 +619,7 @@ as `their_work`, in silence (R11).
 |---|---|---|
 | `step` | progress without `end`; with `end`, done for `write`, `speak` and `check` (`SUBMIT_STEPS`), else handin | A writing task's feedback, a speaking mission's conversation and the Check are submissions (the step goes with the text, conversation or check it was part of). Words, grammar, read and Sounds' "Mark as done" end practice. The grammar step's 80% mark and Sounds' half tried are milestones on the way (`STEP_MARKS`) |
 | `words` | handin with `end`, else progress | Saved every 5 words; the batch's last save says `end`, with `batch` (its count) and `secs`; each save keeps the words missed the first time (`missed`). Learning words has no submit. A word bank pack's is named by its title |
-| `sitting` | handin | In Tandem only, a page whose sitting reached its end says so (`POST sitting {what, n, wrong, secs, title?, where?, href?}`, common.js `sittingDone`): Review's queue empty, Vocabulary's exercise finished, an exercise set's end reached after answering (a unit's points and More practice, a rule's fresh set, cheat-sheet practice). Reaching the end isn't handing in: the learner may go on |
+| `sitting` | handin | In Tandem only, a page whose sitting reached its end says so (`POST sitting {what, n, wrong, secs, title?, where?, href?}`, common.js `sittingDone`): Review's queue empty, Vocabulary's exercise finished, an exercise set's end reached after answering (a unit's points and More practice, a rule's fresh set, cheat-sheet practice). Reaching the end isn't submitting: the learner may go on |
 | `check` | done; handin for a mixed review | A unit's Check and Test out's are submissions; a mixed review is practice, logged as a check when it ends ("mixed review after <unit>"). Its line keeps the points it missed (`missed`) and its try (`at`) |
 | `testout` | done | Part of the check, text or conversation that settled it |
 | `speak` | done; none with `turns: 0` or a saved drill's or Playground card's `src`; card with a teacher's card's `src` | "End & feedback" is a submission. Now with `id, turns, mins, mode, unit?, src?`. A conversation run for any card is that card's: its `playground` line reports it |
@@ -630,13 +630,13 @@ as `their_work`, in silence (R11).
 | `sheet-practice`, `leech`, `clear`, `levels`, `unparked` | none | Claude writing questions, housekeeping |
 | `review`, `vocab`, `answer` | progress | `reviews.jsonl`, `vocab.json`'s attempts, `answers.jsonl` (`DeutschAPI.log_answer`: one exercise or question answered, `{ts, where, ok, key, topic, item, answer, expected, judged?}`; no log line, so the course's own activity list is as before). `where`: a unit's grammar `unit:<id>`, its text's questions `read:<id>`, a rule `grammar:<unit>/<rule>`, a cheat sheet `sheet:<id>/<block>`, a mixed review `mix:<unit>`, a grammar card `explainer:<id>`, a Listen & read text's questions `input:<id>` (the last three, the unit's text and the mixed review are logged per answer only for this: `POST unit/<id>/read/answer`, `mix/<unit>/answer`, `reader/<id>/answer`). `judged`: Claude's word on an answer given a moment ago ("I think mine is right too", from every page): `_answer_rows` makes it that answer's verdict, so a disputed exercise is one exercise |
 
-A section of the unit crossing its bar is no signal of its own: the hand-in (or a report, or the next message's
+A section of the unit crossing its bar is no signal of its own: the submission (or a report, or the next message's
 `course` and `sections_changed`) says where it stands. `mark_done` still works only while the measure says ready.
 
 **The page asks, the server decides.** `teacher-mode.js` asks `GET ag/report?after=<the window's cursor>` once the
 lines have been quiet for 1.5 s after a `done` (a piece of work's lines can come in two requests: a writing task's
 feedback, then its step; a conversation's end, then its exam part), each further line starting the wait again, but
-never more than 6 s after the first; never for `handin`, `progress`, `card` or `none` (those only bring the Hand in's
+never more than 6 s after the first; never for `handin`, `progress`, `card` or `none` (those only bring the Submit's
 count up to date); and at once when the route changes. There is no quiet-minute timer.
 
 **`report(after)` → `{text, upto, receipts}`.** It starts after the latest of `after`, the claim (`_claimed`: what a
@@ -648,15 +648,15 @@ review's or the written test's with the points it missed), then where the touche
 where the app knows it (a text's since it opened or since its last feedback, a conversation's own minutes); nothing is
 said when none is known.
 
-**Hand in.** A page card of a practice page (a unit's steps, a grammar rule and its practice, a cheat sheet's practice, a
+**Submit.** A page card of a practice page (a unit's steps, a grammar rule and its practice, a cheat sheet's practice, a
 grammar card's exercises, a word bank level, Review, Vocabulary, a mixed review, Listen & read and each of its texts) on
-stage carries its own "Hand in" in the card's
-foot, under its page at the right: a small primary button with what it would send ("Hand in · 12 exercises", "Hand in ·
-30 words"; the word alone when the card is under 420px), shown only while that page has something not handed in yet.
-Its accessible name says the same ("Hand in to your teacher: 12 exercises"); there is no shortcut. While it goes and for
-a moment after ("Handing in…", "Handed in") it is `aria-disabled`, not disabled, so a keyboard press keeps its focus.
+stage carries its own "Submit" in the card's
+foot, under its page at the right: a small primary button with what it would send ("Submit · 12 exercises", "Submit ·
+30 words"; the word alone when the card is under 420px), shown only while that page has something not submitted yet.
+Its accessible name says the same ("Submit to your teacher: 12 exercises"); there is no shortcut. While it goes and for
+a moment after ("Submitting…", "Submitted") it is `aria-disabled`, not disabled, so a keyboard press keeps its focus.
 The panel's header has none. Where a page reaches
-a natural end in Tandem it offers the same quietly ("Hand in to your teacher", a ghost button, common.js
+a natural end in Tandem it offers the same quietly ("Submit to your teacher", a ghost button, common.js
 `handInSpot`): beside an exercise set's next actions ("10 of 10 done", a mixed review's end, a grammar card's set), under a
 Listen & read text's result once its questions are through, beside the read step's
 next step once all its questions are answered, beside Sounds' "Mark as done" once pressed, at the Real German step's
@@ -672,14 +672,14 @@ until its text is through. Outside Tandem there is none: the manual course's but
   (the rule's fresh exercises), `sheet:<id>` (its blocks' practice), `explainer:<id>` (a grammar card's exercises),
   `words:<level>` (a pack's words), `review`, `vocab`, `mix:<unit>` (its answers midway, then its end), `input:<id>` (a
   text's questions), `input` (time logged; a podcast lesson ticked on a unit's Real German step says its `unit`, and is
-  that unit's section). Hand in sends that page's only, never what waits on the other cards. It is the page's, not the window's:
-  practice done on it in another window, or in the manual course before Tandem, is in the same hand-in.
-- **`GET ag/handin?scope=`** → `{scope, n, label}`: what the button would send (`n` rows not handed in, `label`
+  that unit's section). Submit sends that page's only, never what waits on the other cards. It is the page's, not the window's:
+  practice done on it in another window, or in the manual course before Tandem, is in the same submission.
+- **`GET ag/handin?scope=`** → `{scope, n, label}`: what the button would send (`n` rows not submitted, `label`
   the short count). The page asks when the card on stage changes, after each `handin` or `progress` line (0.6 s after the
   last), and when a page puts its offer in place.
 - **`POST ag/handin {scope, secs?, href?}`** → `{text, from, upto, receipts, scope}` (the claim keeps `card`, the card's
   address it came from): the page's rows of class `handin`
-  and `progress` in `(from, upto]`, `from` being the later of its last hand-in that stands and `HANDIN_SPAN` (12 h) ago,
+  and `progress` in `(from, upto]`, `from` being the later of its last submission that stands and `HANDIN_SPAN` (12 h) ago,
   finished or not, as one message: `[App] The learner handed
   in their work on <page> (active 9 min):`, a line per kind ("Grammar: Wechselpräpositionen: 20 exercises, 16 right
   (80%); 2 sets finished", "Questions on Listen & read · Im Park: 2 of 4 answered, 1 right", "Words, Hallo! (a1-01): 30
@@ -692,22 +692,22 @@ until its text is through. Outside Tandem there is none: the manual course's but
   And one receipt (`kind: "handin"`, the page's title, what it was, the main result in the learner's words, never a
   section's state, which is the teacher's and in Details; the score, the active time, the card's address,
   `#/de/tandem/cards/<day>/<n>`, so the receipt opens the card it came from; a finished mixed review's opens its result). The active time is the larger of the page's own
-  since its last hand-in (`secs`: the study clock less the time it slept behind another card, common.js `pageSecs`) and
+  since its last submission (`secs`: the study clock less the time it slept behind another card, common.js `pageSecs`) and
   the rows' (a batch's, a set's). Nothing new: `""`, and nothing is claimed.
 - **Once.** The claim is the store's (`plan.json` `handed: {scope: [{from, upto, at, sent}]}`, a page's last
-  `HANDED_KEEP`, under its lock): a second press, another window or the other server finds nothing. After a hand-in the
-  button shows "Handed in" for a moment, then goes until more is done. The page sends the text with `tell(text,
+  `HANDED_KEEP`, under its lock): a second press, another window or the other server finds nothing. After a submission the
+  button shows "Submitted" for a moment, then goes until more is done. The page sends the text with `tell(text,
   agThread(), "app", {handed_in: [{scope, from, upto}], receipts})`; the Coach notes it (`note_handed`) before it puts
   `since_last_time` together: under the store's lock the claim becomes `sent`, and this process keeps its span too, so
   the message that carries it doesn't repeat it.
 - **Provisional until it goes.** The message may wait in the page's queue while the teacher answers. `tell` says
   whether it reached the server (a promise): when the send fails, or the queue drops it (Tandem left meanwhile), the page
-  lets its claim go at once (`POST ag/handin/release {scope, upto}`), says so ("Your hand-in didn't reach your teacher.
-  It's there to hand in again.") and the count comes back. A claim is `sent` only once the message was written to the
+  lets its claim go at once (`POST ag/handin/release {scope, upto}`), says so ("Your submission didn't reach your teacher.
+  It's there to submit again.") and the count comes back. A claim is `sent` only once the message was written to the
   teacher's process (`on_turn`). One lost with the window (a reload while it waited) stands for `HANDIN_HOLD` (15 min),
-  then is let go. A hand-in that never went takes nothing out of `since_last_time` either. Retry on a failed reply sends
-  an app's message again with what it carried (its receipts, its hand-in).
-- **After a reset with memory** nothing from before it is offered to hand in (`fresh_from`): the new teacher hears of
+  then is let go. A submission that never went takes nothing out of `since_last_time` either. Retry on a failed reply sends
+  an app's message again with what it carried (its receipts, its submission).
+- **After a reset with memory** nothing from before it is offered to submit (`fresh_from`): the new teacher hears of
   that work, if at all, in passing.
 
 **Claimed isn't told.** The page keeps `upto` as its cursor and sends the text with `tell(text, agThread, "app",
@@ -719,25 +719,25 @@ context, never shown to the teacher: the Coach notes it (`note_reported`) before
 report fetched and never sent is told in `since_last_time` instead. Leaving Tandem drops a report still waiting.
 
 **What goes with the next message.** `since_last_time` holds, since the teacher's last turn: `their_work` (submissions no
-delivered report told: in the manual course, or a dropped report), `seen_in_passing` (the practice not handed in: what
+delivered report told: in the manual course, or a dropped report), `seen_in_passing` (the practice not submitted: what
 came to its end, "Exercises, Verben in Hallo! (a1-01): the set finished, 5 of 6 right", then what is under way, summed
 up, "20 words learnt in Hallo! (a1-01); 6 exercises in the grammar rule … (a1-01), 2 wrong; 14 review answers, 2
 Again"), `removed_by_the_learner`, `sections_changed` (from what a delivered report said, when one came after the turn)
-and `away`. Practice a hand-in took is left out, only within the span it took (`_taken`: `(from, upto]` of each sent
+and `away`. Practice a submission took is left out, only within the span it took (`_taken`: `(from, upto]` of each sent
 claim, and this process's own): practice on the page from before that span (older than `HANDIN_SPAN`, say) was never
-handed in and stays here; a hand-in claimed and never sent leaves its work here. Practice that rode with a
-message is still the page's to hand in later (a hand-in covers everything since the page's last one), and once handed
+submitted and stays here; a submission claimed and never sent leaves its work here. Practice that rode with a
+message is still the page's to submit later (a submission covers everything since the page's last one), and once handed
 in it isn't repeated. Building it moves the claim (`told_until`), so a report asked for a moment later doesn't repeat
-a submission. The prompt tells the teacher the difference: handed in is judged and reacted to; seen in passing is
+a submission. The prompt tells the teacher the difference: submitted is judged and reacted to; seen in passing is
 known, mentioned only when it helps with what the learner asked, never judged as a result.
 
 **The teacher's cards.** A card reports itself from the canvas (`[App] Card 2 (dialogue · Der neue Nachbar) done
 (active 6 min). …`, origin "canvas"), with its receipt (`playground.js cardReceipt`). Its active time is the card's own
 conversation minutes (a dialogue or role-play), else the study clock from the learner's first touch of the card to
-its hand-in; a card touched before a reload says no time. A conversation run for a card carries the card's `src` from
+its submission; a card touched before a reload says no time. A conversation run for a card carries the card's `src` from
 `voice/start` (cards/speak.js; the dialogue's through `de.guided.card` to the Speak page), so its `speak` line is the
 card's and never a report of its own. A dialogue or role-play ended with nothing said hands nothing in: the voice
-session goes, and the card stays open to start again (only a teacher's card: a Playground or saved card is handed in
+session goes, and the card stays open to start again (only a teacher's card: a Playground or saved card is submitted
 with its 0 turns, as before). A card done again says what it repeats ("a repeat of ag-20261205#1"); one its clock
 checked says so. The message names its card (`card_reported: [ref]`, popped from the context by the Coach, never a
 section): the card is marked `reported`, and `since_last_time.your_cards` tells only the teacher's cards finished since
@@ -747,15 +747,15 @@ or that the learner left unhanded after its clock ran out.
 **A card's guided dialogue** runs on the Speak page, in the card's place: Start goes to
 `#/de/speak?mode=guided&help=…&card=<day>.<n>`, whose page key is the canvas's (`cards`), so the dialogue is drawn in
 the canvas's box (the panel's head still names the card, nothing new on the rail), and its end goes back to the card,
-which draws the canvas afresh: the card hands its review in then, as in the Playground. A canvas that wakes or takes
-another card hands in a dialogue that ended meanwhile too (`handGuided`), so nothing waits for a reload.
+which draws the canvas afresh: the card submits its review then, as in the Playground. A canvas that wakes or takes
+another card submits a dialogue that ended meanwhile too (`handGuided`), so nothing waits for a reload.
 
 **In the chat** (assistant.js `receiptsEntry`): a message that carries receipts is drawn on the learner's side, one
-receipt per thing handed in, stacked in one group, on the user bubble's surface: a first line saying what it was
+receipt per thing submitted, stacked in one group, on the user bubble's surface: a first line saying what it was
 ("Der neue Nachbar · Guided dialogue", "Hallo! · Words", "Review · 24 cards", "Hallo! · Check"; "Doing again: Der neue Nachbar" only in an
 older log, from when Do it again sent a message), a
 quiet second line with how it went (a score badge, "2 of 5 turns · 2 right", "15 words learnt", the active time). Each
-is a link to what it was (the card it came from: a card of the teacher's or a page card, on its own day), named in one sentence ("Handed in Der neue
+is a link to what it was (the card it came from: a card of the teacher's or a page card, on its own day), named in one sentence ("Submitted Der neue
 Nachbar (guided dialogue): 40%, 2 of 5 turns, 2 right, 6 min. Opens it."; a Check's, a mixed review's and the written
 level test's open that try's result, `?try=<when>` (unit.js, mix.js, path.js: the score, when, the points to look at
 again, `common.js pastResult`; the page's own start stays); one with no address is a labelled group; a
@@ -768,7 +768,7 @@ card that couldn't be shown) stays the quiet event line, expandable to the full 
 
 **Leaving a card sends nothing.** The learner may go to another card, follow a link inside one, or close the panel
 whenever they like; none of it is told as "closed" or "left unfinished". The status goes with their next message:
-`panel` says which card is on stage (and for a page card the work on it not handed in yet), the page's own context what
+`panel` says which card is on stage (and for a page card the work on it not submitted yet), the page's own context what
 is on it, the `open_card` section whether a card of the teacher's still waits, and `since_last_time` what they did
 there, seen in passing.
 
@@ -912,11 +912,11 @@ window cookie (§4) except `ag/tool`, which needs the secret.
 | `GET ag/state[?peek=1]` | Runs `sweep`, starts today's plan when missing (not with `peek`) → `{thread, used, container, course, earlier (§2's Plan), tasks (open), done_today (the tasks closed as done today, in the day's order), timeline (due, but those an open task came from), waiting, next_due, planning, planned, plan_wait, gap_days, screen, reviews_due}`. `plan_wait`: today's plan is missing and a planner is on it; false when it can't come (never used, idle a week, backing off, failed for the day) |
 | `POST ag/enter` | Sets `used`, then `ag/state` |
 | `GET ag/report?after=<ts>` | `{text, upto, receipts}` (§11) |
-| `GET ag/handin?scope=<page key>` | What the page card's Hand in would send → `{scope, n, label}` (§11) |
+| `GET ag/handin?scope=<page key>` | What the page card's Submit would send → `{scope, n, label}` (§11) |
 | `GET ag/day[?day=<YYYY-MM-DD>]` | One day's cards and page cards, for the rail (§6) |
 | `POST ag/page {href, title?}` | The learner went on to a page to work on: today's card for it, made or pointed there → `{page, sid, day, made}` (§2, §6) |
-| `POST ag/handin {scope, secs?, href?}` | The learner's Hand in → `{text, from, upto, receipts, scope}`; claims it in `plan.json` `handed` (§11) |
-| `POST ag/handin/release {scope, upto}` | A hand-in whose message never reached the teacher: its unsent claim is let go → `{released}` (§11) |
+| `POST ag/handin {scope, secs?, href?}` | The learner's Submit → `{text, from, upto, receipts, scope}`; claims it in `plan.json` `handed` (§11) |
+| `POST ag/handin/release {scope, upto}` | A submission whose message never reached the teacher: its unsent claim is let go → `{released}` (§11) |
 | `GET ag/chat?before=<n>&limit=<n>` | Older turns for "Earlier messages" (at most 200 a page) → `{turns, total, more}` |
 | `GET ag/cards` | The days with cards (§6) |
 | `POST ag/again {ref}` | "Do it again" → `{card, sid, again, aside}`; sends the teacher nothing |
@@ -939,40 +939,40 @@ It covers the store (locking, atomic writes, a file that can't be read or is mis
 processes at once); every timeline rule and limit and every op with its refusals; the gate and the unit payload's
 `teacher`; the containers and the card index; the context sections through the Coach (hashing, `since_last_time` once,
 `recent_chat`, the cap); the panel's line (`panel`, after the server's sections and before the page's own, cut to its
-length, with the work on the page card on stage since its last hand-in; an older window's `closed` gone isn't "no longer
+length, with the work on the page card on stage since its last submission; an older window's `closed` gone isn't "no longer
 on screen"); page cards (one per page a day, numbered with the teacher's cards, made by `open_page` or the learner's
 `ag/page`, the day's list and each page card's state for the rail, the calendar's counts, the index, `search_cards`,
 `get_card`, `open_card` and `repeat_card` on one, old containers without pages, and the page's `pageKey` against
 agentic.py's `page_key`, run in node); the panel's wiring read from the source (no tabs left, the top bar's order, one
-rail in both states, Hand in in the card, the Plan a view, pages that sleep, nothing moving its own scroll, the actions in
+rail in both states, Submit in the card, the Plan a view, pages that sleep, nothing moving its own scroll, the actions in
 the thinking line, the findings fixed with it); the teacher's cards and their canvas (`cards_canvas`: a card an
 earlier day left open never blocks the next one and is set aside, today's at the teacher's word, the planner told of it;
 a finished card no message reported, or one its clock checked, told once with the next message, one the canvas reported
 not; Do it again sending nothing and read in `open_card`; Earlier messages' pills; a picture card that never showed told
 once; the grammar ids and a task's target; the pages `open_page` can open and refuses; and from the source the guided
-dialogue's hand-in, what a card keeps and tells, the timed card's Hand in, the live card on the rail, after midnight,
-a Playground session in Tandem, a stray block, the day's first app message); reports and their claim; the learner hands in
+dialogue's submission, what a card keeps and tells, the timed card's Submit, the live card on the rail, after midnight,
+a Playground session in Tandem, a stray block, the day's first app message); reports and their claim; the learner submits
 (the classification covers every kind the app logs and says which is a submission; nothing automatic for any practice
 kind, a finished batch, set, sitting, step marked done or mixed review, nor a section crossing its bar; the
 submissions, a Check with its Test out, a writing task's feedback, a conversation, a test part, each one report with
-one receipt; a hand-in reports its page's work once, with one receipt, its active time and the section's state; a
-second hand-in with nothing new, from any window or server, reports nothing; hand-in scoped to the card's page, a
-rule's apart from its unit's, a cheat sheet's practice its own; practice not handed in rides with the next message,
-seen in passing, and isn't repeated once a later hand-in took it, while practice before a hand-in's span (older than
-`HANDIN_SPAN`) still goes; a hand-in is the page's, alike from every window or server; a claim no message carried takes
+one receipt; a submission reports its page's work once, with one receipt, its active time and the section's state; a
+second submission with nothing new, from any window or server, reports nothing; submission scoped to the card's page, a
+rule's apart from its unit's, a cheat sheet's practice its own; practice not submitted rides with the next message,
+seen in passing, and isn't repeated once a later submission took it, while practice before a submission's span (older than
+`HANDIN_SPAN`) still goes; a submission is the page's, alike from every window or server; a claim no message carried takes
 nothing and is let go after `HANDIN_HOLD`, one carried stands; a podcast lesson ticked on a unit's step is that unit's;
 the page's wiring (the span sent back, the receipt opening its card, `aria-disabled`, offers only at an end, the
 narrow header); what reaches the teacher (`handin_reach`: what was missed by item, word and card; a disputed exercise
 counted once on every page; no set or sitting claimed without its line; a Check's and a level test's missed points and
 the try their receipt opens; where a unit stands after a Check passed on their own; a table of every practice page's
 address, a row of its practice and its scope, Listen & read texts, the unit's text, a mixed review and a grammar card
-handed in midway; a hand-in let go when its message never went, and told to every window; a reset with memory; a
+submitted midway; a submission let go when its message never went, and told to every window; a reset with memory; a
 submission from a window of the manual course never a report; Retry keeping what a message carried; the teacher told
-once how Hand in works); the prompt's handed in against seen in passing, and
-the page asking for a report only on a submission, with its offer to hand in in Tandem only; a card's conversation
+once how Submit works); the prompt's submitted against seen in passing, and
+the page asking for a report only on a submission, with its offer to submit in Tandem only; a card's conversation
 reported once, by the card, whether the teacher's, a saved drill's or a Playground card's, and `voice/start` keeping
 the card's `src` for its `speak` line; a conversation with no turn of the learner's is nothing; durations from active
-time, or none; a mixed review's unit and a word bank pack's title and page, handed in; the grammar step's mark handed
+time, or none; a mixed review's unit and a word bank pack's title and page, submitted; the grammar step's mark handed
 in with its set;
 the same progress twice still sent with each message; the canvas's card context keeping `assess`, `tell`, `submit` and
 `src` as code); receipts checked, kept in the log and its pages; the conversation's log and its pages; the privacy rules in every
@@ -982,7 +982,7 @@ link's cookie; what outlives a reset (a reply in flight, a window's old session,
 `de.activity` and its signal, and `background_model`; and stage 2 (once a day, the claim and its takeover, the 7-day skip, stable ids,
 every check on a bad answer, the back-off, the background thread, the model passed, the `de.agentic` event, and that
 a failure leaves `ag/state` and the context sections working); and the day, the planner, compaction and a lost turn
-(`lost_turns`, `compaction`, `the_day`: a message that never reached the teacher puts back what it moved, its hand-in
+(`lost_turns`, `compaction`, `the_day`: a message that never reached the teacher puts back what it moved, its submission
 and card report too, and a lost session's message goes again by itself with the catch-up; the watch during a
 compaction; the PreCompact hook's instructions, run as Claude Code would; the log's compaction line and a window that
 missed it, `compactedAg` and Earlier messages run in node; `get_state`; the hold of every first message and after a
@@ -999,7 +999,7 @@ teacher opens while a result is read, another day's page card, a session's start
 address, the head, the narrow Plan; assistant.js's stray block, failed pills, the compaction trimmed after a reply, the
 first message's hold, the thread's events; Coming up; the focus and lookup rules); this review's server side
 (`review_round`: the mixed review's units, a job's window, a card left open across days, a refused card, a card set
-aside, failed pills in the log, a hand-in's card, an unreadable plan entry, the prompt's example, the logged marker);
+aside, failed pills in the log, a submission's card, an unreadable plan entry, the prompt's example, the logged marker);
 and the chat (`chat_rendering`: every prefix of sample replies through `settleStream`
 and marked in node with no raw markdown, the model button's name, the explainer frame's scrollbars, the classes the
 panel hides still in the pages' markup, a section done said in words). It prints each failed check and exits 1 if there were

@@ -390,7 +390,7 @@ function run(view, keys, { note, back, alive }) {
     if (leave) { leave.innerHTML = `${ICONS.arrowLeft}Vocabulary`; leave.onclick = back; }
     const firsts = done.filter((d) => d.first); // the score and the parts: first tries (a repeat follows seeing the answer)
     const right = firsts.filter((d) => d.r.ok).length;
-    // (Tandem: the exercise reached its end, which the learner's Hand in tells the teacher, offered under its buttons)
+    // (Tandem: the exercise reached its end, which the learner's Submit tells the teacher, offered under its buttons)
     sittingDone({ what: "vocab", n: firsts.length, wrong: firsts.length - right, secs: activeSecs() - from, href: "#/de/vocab" });
     const part = (p) => ({ wrong: firsts.filter((d) => d.r.parts[p] === false).length, asked: firsts.filter((d) => d.r.parts[p] !== null).length });
     const tile = (label, p) => { const x = part(p); return `<div class="stat-tile"><div class="stat-label"><span>${label}</span></div><b>${x.asked ? x.wrong : "–"}</b><span class="muted small">${x.asked ? `wrong of ${x.asked}` : "not asked"}</span></div>`; };

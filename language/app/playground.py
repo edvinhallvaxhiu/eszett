@@ -1584,7 +1584,7 @@ def _clean_result(r):
     for k in ("answers", "feedback", "choice", "secs", "fix"):
         if r.get(k) is not None:
             out[k] = r[k]
-    if r.get("time_up") is True:  # (its clock ran out and checked it: Tandem's canvas leaves the handing in to the learner)
+    if r.get("time_up") is True:  # (its clock ran out and checked it: Tandem's canvas leaves the submitting to the learner)
         out["time_up"] = True
     out["missed_topics"] = [str(t)[:60] for t in (r.get("missed_topics") or [])][:12]
     out["right_topics"] = [str(t)[:60] for t in (r.get("right_topics") or [])][:12]

@@ -4,7 +4,7 @@ processes at once); every timeline rule (in_days / on / when, due on or after an
 done on a target, the limits, lateness); every `plan` op and its refusals; the gate (refused with its reason, done,
 slipped, the unit done) and the unit payload's `teacher`; the container session for the teacher's cards; the server's
 context sections through the Coach (hashed, since_last_time once, recent_chat for a lost session, the cap); report and the
-learner's Hand in; the
+learner's Submit; the
 conversation's log and its pages; the privacy rules in every other Claude process's arguments; the Learner Mind's
 ingest of the conversation without the teacher's tool calls (or an older log's plan blocks); a system prompt that stays
 the same all day; the assistant's hooks and the tools' lines in the log; the thread's profile and its deletion; the
@@ -1397,7 +1397,7 @@ def report_and_chat(tmp, A, day):
     text = out["text"]
     check(text.startswith("[App] ") and re.search(rf"Check, .*\({UID}\): 85%, passed\.", text), "a report: each submission with what it was")
     check("review answer" not in text and "Read and listen" not in text and "Also since" not in text,
-          "…without the practice on the way, which waits for a hand-in or the next message")
+          "…without the practice on the way, which waits for a submission or the next message")
     check([r["kind"] for r in out["receipts"]] == ["check"] and out["receipts"][0]["href"] == f"#/de/unit/{UID}/check",
           f"…one receipt, for the check, that opens it ({out['receipts']})")
     check("levelled" not in text and "Teacher's card" not in text and "pack-1" not in text, "…not housekeeping, not the teacher's own cards (the canvas reports those)")
@@ -1679,7 +1679,7 @@ def mind_more(tmp, A, fake):
     check(de.agentic.report(t0)["text"] == "", "the exercise's end: no report by itself")
     out = de.agentic.handin("vocab")
     check(re.search(r"Vocabulary: 2 answers, \d wrong; the sitting reached its end\.", out["text"]) and "(active 2 min)" in out["text"] and out["upto"] >= t0 + 2
-          and out["receipts"][0]["title"] == "Vocabulary", f"the exercise handed in: its answers and its end ({out['text'][:120]!r})")
+          and out["receipts"][0]["title"] == "Vocabulary", f"the exercise submitted: its answers and its end ({out['text'][:120]!r})")
 
 
 # ----------------------------------------------------------------------------- reports: only real completions
@@ -1687,8 +1687,8 @@ def mind_more(tmp, A, fake):
 def completions(tmp, A, day, fake):
     """The one table (Agentic.ACTIVITY): every kind the app logs is in it; practice on a page sends nothing by itself,
     however far the learner gets (a set or a batch finished, a sitting ended, a section crossing its bar); the learner's
-    Hand in sends that page's work once, with one receipt and the section's state; what they never hand in goes with
-    their next message, seen in passing, and isn't repeated after a later hand-in; a submission (a Check, a writing
+    Submit sends that page's work once, with one receipt and the section's state; what they never submit goes with
+    their next message, seen in passing, and isn't repeated after a later submission; a submission (a Check, a writing
     task's feedback, a conversation ended, a test part) still reports itself once; a card's conversation is the card's;
     durations are active time, or nothing."""
     import assistant
@@ -1733,7 +1733,7 @@ def completions(tmp, A, day, fake):
     out = ag.report(t0)
     check(out["text"] == "" and out["receipts"] == [] and out["upto"] == max(t0, ag.data()["seen"]["ts"]) and ag._claimed < out["upto"] + 1e-6,
           "progress alone: no report, and nothing claimed (the cursor stays at the teacher's last turn)")
-    # The learner writes mid-batch: the practice goes with that message, summed up, seen in passing (not handed in).
+    # The learner writes mid-batch: the practice goes with that message, summed up, seen in passing (not submitted).
     page = {"page": {"route": "unit"}}
     block, _, sent, _, h = coach.context_block(page, "Unit", "", {}, "", session="s1")
     check("seen in passing:" in block and f"10 words learnt in {u['title']} ({UID})" in block and f"3 exercises in {u['title']} ({UID}), 1 wrong" in block
@@ -1755,17 +1755,17 @@ def completions(tmp, A, day, fake):
     check(read_was == "open" and ag.section_states(de.state(), UID)["read"]["state"] == "ready", "…the read section crossed its bar meanwhile")
     out = ag.report(t0)
     check(out["text"] == "" and out["receipts"] == [], f"a finished batch, a finished set, a step marked done and a section crossing its bar: no report ({out['text'][:120]!r})")
-    # Hand in: the tab in front's page, everything since it was last handed in, once.
+    # Submit: the tab in front's page, everything since it was last submitted, once.
     status, peek = de.get("ag/handin", {"scope": unit})
-    check(status == 200 and peek["n"] > 0 and peek["label"] == "3 exercises, 12 words", f"the Hand in's count: what it would send ({peek})")
+    check(status == 200 and peek["n"] > 0 and peek["label"] == "3 exercises, 12 words", f"the Submit's count: what it would send ({peek})")
     check(de.get("ag/handin", {"scope": "review"})[1]["label"] == "1 card" and de.get("ag/handin", {"scope": "plan"})[1]["n"] == 0,
           "…each page its own (Review's answer isn't the unit's; a page with no practice has nothing)")
     status, out = de.post("ag/handin", {"scope": unit, "secs": 600, "href": f"#/de/unit/{UID}/grammar"})
     text, rc = out["text"], out["receipts"]
-    check(status == 200 and text.startswith(f"[App] The learner handed in their work on {u['title']} (active 10 min):\n")
+    check(status == 200 and text.startswith(f"[App] The learner submitted their work on {u['title']} (active 10 min):\n")
           and f"Grammar exercises in {u['title']} ({UID}), Verben: 3 exercises, 2 right (67%); 1 set finished." in text
           and f"Words, {u['title']} ({UID}): 12 words learnt, the batch finished; none missed the first time." in text and "The read and listen step is done" in text,
-          f"a hand-in: everything done on the page, finished or not, with its results and the page's active time ({text[:400]!r})")
+          f"a submission: everything done on the page, finished or not, with its results and the page's active time ({text[:400]!r})")
     check(re.search(rf"The read section of .*\({UID}\) is at 100%, its bar is 100%: ready\.", text) and re.search(r"The words section of .* is at \d+%, its bar is \d+%: open", text)
           and "Where it stands now:" in text and "review" not in text.split("Where it stands now")[0].lower(),
           "…the sections it counts for against their bar (ready said here, not on its own), then where the unit stands; not another page's work")
@@ -1773,33 +1773,33 @@ def completions(tmp, A, day, fake):
           and rc[0]["href"] == f"#/de/unit/{UID}/grammar" and rc[0]["result"] == "2 of 3 right" and rc[0].get("score") is None,
           f"…one receipt for it (no one kind's score as the badge of several, and no section state the learner would have to look up: finding 36) ({rc})")
     check(de.post("ag/handin", {"scope": unit})[1]["text"] == "" and de.get("ag/handin", {"scope": unit})[1]["n"] == 0,
-          "handing in again with nothing new: nothing, and the count says so")
+          "submitting again with nothing new: nothing, and the count says so")
     check(api(de.prog).agentic.handin(unit)["text"] == "", "…from another window or the other server too (the claim is the store's)")
     check(bool(raises(lambda: de.post("ag/handin", {"scope": "<script>"}), ValueError)), "a scope that is no tab's key is refused")
     block, _, sent, _, h = coach.context_block({**page, "handed_in": [{"scope": out["scope"], "upto": out["upto"]}]}, "Unit", "", h, "", session="s1")
-    check("seen in passing" not in block and "words learnt" not in block and "handed_in" not in block and "handed in:" not in block,
-          "the message that carries a hand-in doesn't repeat its work (nor shows its cursor)")
+    check("seen in passing" not in block and "words learnt" not in block and "handed_in" not in block and "submitted:" not in block,
+          "the message that carries a submission doesn't repeat its work (nor shows its cursor)")
     coach.on_turn("ag:t", "user", text, "app", rc)
-    # Not handed in: it rides with the next message, in passing, and isn't repeated once a later hand-in took it.
+    # Not submitted: it rides with the next message, in passing, and isn't repeated once a later submission took it.
     for i, ok in ((3, False), (4, True)):
         de.post(f"unit/{UID}/answer", {"key": f"{gid}:{i}", "ok": ok})
     de.log_answer(f"grammar:{UID}/{gid}", True)  # (a rule's own page: another tab)
     block, _, sent, _, h = coach.context_block(page, "Unit", "", h, "", session="s1")
     check("seen in passing:" in block and f"2 exercises in {u['title']} ({UID}), 1 wrong" in block and "1 exercise in the grammar rule " in block,
-          f"practice not handed in goes with the next message, seen in passing ({block[block.find('since last'):][:200]!r})")
+          f"practice not submitted goes with the next message, seen in passing ({block[block.find('since last'):][:200]!r})")
     coach.on_turn("ag:t", "user", "Noch zwei.", None)
     out = de.post("ag/handin", {"scope": unit})[1]
     check(f"2 exercises, 1 right (50%)." in out["text"] and "no set finished" not in out["text"] and "active" not in out["text"].split("\n")[0]
           and out["receipts"][0]["result"].startswith("1 of 2 right"),
-          f"…a later hand-in still hands it in (since the page's last hand-in), with no time it can't tell ({out['text'][:200]!r})")
+          f"…a later submission still submits it (since the page's last submission), with no time it can't tell ({out['text'][:200]!r})")
     g = de.post("ag/handin", {"scope": f"grammar:{UID}/{gid}"})[1]
-    check(g["text"].startswith("[App] The learner handed in their work on ") and ": 1 exercise, 1 right (100%)" in g["text"]
+    check(g["text"].startswith("[App] The learner submitted their work on ") and ": 1 exercise, 1 right (100%)" in g["text"]
           and g["receipts"][0]["what"] == "Grammar" and g["receipts"][0]["href"] == f"#/de/grammar/{UID}/{gid}",
-          f"a rule's page hands in its own work, not the unit's ({g['text'][:160]!r})")
+          f"a rule's page submits its own work, not the unit's ({g['text'][:160]!r})")
     coach.context_block({**page, "handed_in": [{"scope": out["scope"], "upto": out["upto"]}, {"scope": g["scope"], "upto": g["upto"]}]}, "Unit", "", h, "", session="s1")
     coach.on_turn("ag:t", "user", out["text"], "app")
     block, _, sent, _, h = coach.context_block(page, "Unit", "", h, "", session="s1")
-    check("since_last_time" not in sent, "…and the next message doesn't repeat what the hand-in took")
+    check("since_last_time" not in sent, "…and the next message doesn't repeat what the submission took")
     coach.on_turn("ag:t", "user", "Gut.", None)
 
     # A submission reports itself, once; a message before the page asks told it, and the report has nothing left.
@@ -1857,7 +1857,7 @@ def completions(tmp, A, day, fake):
     rc = out["receipts"][0] if out["receipts"] else {}
     check(re.search(r"Review: \d+ cards, \d+ Again; the sitting reached its end\.", out["text"]) and "(active 5 min)" in out["text"]
           and rc.get("title") == "Review" and rc.get("href") == "#/de/review" and "Where it stands now" in out["text"],
-          f"Review handed in: its answers and its end, the sitting's active time, one receipt ({out['text'][:200]!r})")
+          f"Review submitted: its answers and its end, the sitting's active time, one receipt ({out['text'][:200]!r})")
 
     # Receipts travel with the message: checked by the assistant, kept in the log, in Earlier messages.
     good = assistant.receipts_of([{"kind": "card", "title": " Der  neue Nachbar ", "what": "Guided dialogue", "result": "5 of 8 turns", "score": 0.62,
@@ -1909,24 +1909,24 @@ def completions_more(de, A, fake, sid):
         voice.Talk.warm = real_warm
         fake.error, fake.answer = None, {}
     ag.report(t0)  # (the plain conversation just made: told, out of the way)
-    # A mixed review is practice: its end sends nothing; handed in, it names the unit it followed, by its page.
+    # A mixed review is practice: its end sends nothing; submitted, it names the unit it followed, by its page.
     u = de.meta[UID]
     de.post(f"mix/{UID}", {"score": 0.8})
     check(ag.report(t0)["text"] == "", "a mixed review's end: no report by itself")
     out = de.post("ag/handin", {"scope": f"mix:{UID}"})[1]
     rc = out["receipts"][0] if out["receipts"] else {}
     check(f"Mixed review after {u['title']} ({UID}): 80%" in out["text"] and "None" not in out["text"] and re.fullmatch(rf"#/de/mix/{UID}\?try=\d+", rc.get("href") or "")
-          and rc.get("what") == f"After {u['title']}" and rc.get("score") == 0.8, f"a mixed review handed in names the unit it followed ({out['text'][:100]!r}, {rc})")
+          and rc.get("what") == f"After {u['title']}" and rc.get("score") == 0.8, f"a mixed review submitted names the unit it followed ({out['text'][:100]!r}, {rc})")
     # A word bank pack: its title and its own page (the tab's), never its id.
     lvl, pack = next((lvl, p) for lvl, packs in de.wordbank().items() for p in packs)
     de.post(f"wordbank/{pack['id']}/words", {"results": [{"de": w["de"], "grade": 3} for w in pack["words"][:2]], "end": True, "batch": 2})
     check(ag.report(t0)["text"] == "" and de.get("ag/handin", {"scope": f"words:{lvl}"})[1]["label"] == "2 words",
-          "a word bank batch: no report by itself; its level's tab has 2 words to hand in")
+          "a word bank batch: no report by itself; its level's tab has 2 words to submit")
     out = de.post("ag/handin", {"scope": f"words:{lvl}", "href": f"#/de/words/{lvl}/{pack['id']}"})[1]
     rc = out["receipts"][0] if out["receipts"] else {}
     check(rc.get("title") == pack["title"] and rc.get("href") == f"#/de/words/{lvl}/{pack['id']}" and pack["id"] not in out["text"]
-          and pack["title"] in out["text"], f"a word bank batch handed in: the pack's title and page, not its id ({rc}, {out['text'][:120]!r})")
-    # The grammar step's 80% mark, reached during a point's set: handed in with the set.
+          and pack["title"] in out["text"], f"a word bank batch submitted: the pack's title and page, not its id ({rc}, {out['text'][:120]!r})")
+    # The grammar step's 80% mark, reached during a point's set: submitted with the set.
     logline(de, "step", f"{UID} · grammar")
     de.post("sitting", {"what": "exercises", "n": 6, "wrong": 1, "title": "Verben", "where": f"unit:{UID}", "href": f"#/de/unit/{UID}/grammar"})
     out = de.post("ag/handin", {"scope": f"unit:{UID}"})[1]
@@ -1934,7 +1934,7 @@ def completions_more(de, A, fake, sid):
           f"the grammar step's mark goes with the set it was reached in ({out['text'][:300]!r})")
     # A cheat sheet's practice: its answers count for its own tab, midway too.
     de.log_answer("sheet:a1/b1", False)
-    check(de.get("ag/handin", {"scope": "sheet:a1"})[1]["label"] == "1 exercise", "a cheat sheet's practice is its tab's to hand in")
+    check(de.get("ag/handin", {"scope": "sheet:a1"})[1]["label"] == "1 exercise", "a cheat sheet's practice is its tab's to submit")
     # The same progress twice, a message each time: each message carries its own (a transient section is never "unchanged").
     page, h = {"page": {"route": "review"}}, {}
     sent_twice = []
@@ -1951,22 +1951,22 @@ def completions_more(de, A, fake, sid):
     code = "\n".join(re.sub(r"(^|\s)//.*$", "", line) for line in body.splitlines())
     check(all(re.search(rf"\b{k}:", code) for k in ("assess", "tell", "submit", "src")),
           "the canvas gives each card assess, tell, submit and src (none of them commented out)")
-    # The teacher knows the difference, and the page asks for nothing on practice: only Hand in sends it.
+    # The teacher knows the difference, and the page asks for nothing on practice: only Submit sends it.
     prompt = A.AG_PROMPT
-    check("Handed in means: judge it and react" in prompt and "Seen in passing isn't handed in" in prompt and "Don't ask them to hand" in prompt
-          and "End your turn and wait: for the learner to hand it in" in prompt, "AG_PROMPT: handed in is judged, seen in passing isn't; after opening a page, wait")
+    check("Submitted means: judge it and react" in prompt and "Seen in passing isn't submitted" in prompt and "Don't ask them to hand" in prompt
+          and "End your turn and wait: for the learner to submit it" in prompt, "AG_PROMPT: submitted is judged, seen in passing isn't; after opening a page, wait")
     tm = (HERE.parent.parent / "static" / "js" / "teacher-mode.js").read_text(encoding="utf-8")
     on = tm[tm.find("function onActivity(data)"):][:700]
     check('if (data.signal === "handin" || data.signal === "progress") { loadRailSoon(1500); return refreshHandIn(' in on and 'if (data.signal !== "done") return;' in on,
-          "teacher-mode.js asks for a report only on a submission; practice only brings the Hand in's count up to date")
+          "teacher-mode.js asks for a report only on a submission; practice only brings the Submit's count up to date")
     common = (HERE.parent / "static" / "js" / "common.js").read_text(encoding="utf-8")
     spot = common[common.find("export function handInSpot"):][:300]
-    check('if (!inTandem()) return "";' in spot, "the page's own Hand in offer is Tandem's only: the manual course's buttons stay as they are")
+    check('if (!inTandem()) return "";' in spot, "the page's own Submit offer is Tandem's only: the manual course's buttons stay as they are")
 
 
 def handin_spans(tmp, A):
-    """What a review of Hand in found open: practice from before a hand-in's span is never dropped from since_last_time
-    (older than HANDIN_SPAN, or done before the page's window entered Tandem); a hand-in is the page's, whichever window
+    """What a review of Submit found open: practice from before a submission's span is never dropped from since_last_time
+    (older than HANDIN_SPAN, or done before the page's window entered Tandem); a submission is the page's, whichever window
     or server; a claim stands once a message carried it, or for HANDIN_HOLD while it may still go, and one that never
     went takes nothing and comes back; a podcast lesson ticked on a unit's step is that unit's; and the page's wiring."""
     de = api(tmp / "hs1")
@@ -1981,42 +1981,42 @@ def handin_spans(tmp, A):
         A._now = real_now
     rows = [{"ts": now - 14 * 3600 + i, "where": unit, "ok": True} for i in range(5)] + [{"ts": now - 5, "where": unit, "ok": False}]
     (de.prog / "answers.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-    check(ag.handin(unit, peek=True)["n"] == 1, "a hand-in reaches back HANDIN_SPAN at most: the answers 14 hours ago aren't in it")
+    check(ag.handin(unit, peek=True)["n"] == 1, "a submission reaches back HANDIN_SPAN at most: the answers 14 hours ago aren't in it")
     out = ag.handin(unit)
     check(": 1 exercise, 0 right (0%)" in out["text"] and out["from"] >= now - A.HANDIN_SPAN - 5 and out["upto"] == now - 5,
-          f"…the hand-in covers the one answer, and says the span it took ({out['text'][:160]!r})")
+          f"…the submission covers the one answer, and says the span it took ({out['text'][:160]!r})")
     block, _, _, _, h = coach.context_block({**page, "handed_in": [{"scope": out["scope"], "from": out["from"], "upto": out["upto"]}]},
                                             "Unit", "", {}, "", session="s1")
     check("seen in passing:" in block and "5 exercises in " in block and "6 exercises" not in block,
-          f"…the older answers, never handed in, still go in passing: only the span a hand-in took is left out ({block[block.find('since last'):][:240]!r})")
+          f"…the older answers, never submitted, still go in passing: only the span a submission took is left out ({block[block.find('since last'):][:240]!r})")
     claim = ag.data()["handed"][unit][-1]
     check(claim["sent"] is False, f"…its claim isn't sent while the message hasn't reached the teacher's process (finding 35) ({claim})")
     coach.on_turn("ag:t", "user", out["text"], "app")
     claim = ag.data()["handed"][unit][-1]
     check(claim["sent"] is True and claim["from"] == out["from"], f"the message that carried it marks its claim sent, in the store, once it went ({claim})")
 
-    # The page's, not the window's: practice from any window (or before Tandem) is in one hand-in, from any of them.
+    # The page's, not the window's: practice from any window (or before Tandem) is in one submission, from any of them.
     for i in range(3):
         de.log_answer(unit, True)
     other = api(de.prog).agentic
     check(other.handin(unit, peek=True)["n"] == 3 and ag.handin(unit, peek=True)["n"] == 3, "every window and server counts the page's work alike")
     out = other.handin(unit)
-    check(": 3 exercises, 3 right (100%)" in out["text"] and ag.handin(unit, peek=True)["n"] == 0, "…and one hand-in, from any of them, takes it all")
+    check(": 3 exercises, 3 right (100%)" in out["text"] and ag.handin(unit, peek=True)["n"] == 0, "…and one submission, from any of them, takes it all")
 
     # Claimed, not carried (the page reloaded with the message queued): it takes nothing, and comes back after HANDIN_HOLD.
     for ok in (True, False):
         de.log_answer(unit, ok)
     lost = ag.handin(unit)
-    check(lost["text"] and ag.handin(unit, peek=True)["n"] == 0, "a hand-in just claimed holds the count at nothing while its message may still go")
+    check(lost["text"] and ag.handin(unit, peek=True)["n"] == 0, "a submission just claimed holds the count at nothing while its message may still go")
     block, _, _, _, h = coach.context_block(page, "Unit", "", h, "", session="s1")
     check("seen in passing:" in block and "exercises in " in block,
-          f"…but a hand-in no message carried takes nothing out of since_last_time ({block[block.find('since last'):][:200]!r})")
+          f"…but a submission no message carried takes nothing out of since_last_time ({block[block.find('since last'):][:200]!r})")
     try:
         A._now = lambda: time.time() + A.HANDIN_HOLD + 1
         check(ag.handin(unit, peek=True)["n"] == 5, "…after HANDIN_HOLD, unsent, it is let go: its work (with the other window's 3, also never carried) counts again")
         again = ag.handin(unit)
         claims = ag.data()["handed"][unit]
-        check(": 5 exercises, 4 right (80%)" in again["text"], f"…and can be handed in again ({again['text'][:160]!r})")
+        check(": 5 exercises, 4 right (80%)" in again["text"], f"…and can be submitted again ({again['text'][:160]!r})")
         check(sum(1 for c in claims if not c.get("sent")) == 1, f"…the lapsed claim gone, the new one in its place ({claims})")
     finally:
         A._now = real_now
@@ -2029,11 +2029,11 @@ def handin_spans(tmp, A):
     coach.on_turn("ag:t", "user", sent["text"], "app")
     try:
         A._now = lambda: time.time() + A.HANDIN_HOLD + 1
-        check(ag.handin(unit, peek=True)["n"] == 0, "a hand-in a message carried never comes back")
+        check(ag.handin(unit, peek=True)["n"] == 0, "a submission a message carried never comes back")
     finally:
         A._now = real_now
 
-    # A podcast lesson ticked on a unit's Real German step is that unit's to hand in; on Listen & read, its own.
+    # A podcast lesson ticked on a unit's Real German step is that unit's to submit; on Listen & read, its own.
     lessons = [x for s in de.podcast()["seasons"] for x in s["lessons"]]
     if lessons:
         de.post("podcast/listened", {"id": lessons[0]["id"], "unit": UID, "minutes": 10})
@@ -2042,7 +2042,7 @@ def handin_spans(tmp, A):
         lines = [json.loads(x) for x in (de.prog / "log.jsonl").read_text().splitlines() if '"input"' in x]
         check(lines[0].get("unit") == UID and (len(lines) < 2 or "unit" not in lines[1]), f"a tick on a unit's step says its unit; anything else isn't kept ({lines})")
         check(ag.handin(unit, peek=True)["label"] == "1 item logged" and (len(lessons) < 2 or ag.handin("input", peek=True)["n"] == 1),
-              "…and its Hand in counts it (\"1 item logged\"); Listen & read's tick is Listen & read's")
+              "…and its Submit counts it (\"1 item logged\"); Listen & read's tick is Listen & read's")
     else:
         check(False, "the course has podcast lessons to tick")
 
@@ -2051,28 +2051,28 @@ def handin_spans(tmp, A):
     hand = tm[tm.find("async function handIn()"):][:2400]
     paint = tm[tm.find("function paintHandIn()"):][:2400]
     check("from: r.from, upto: r.upto" in hand and "noteReported" not in tm and "lastReportAt" not in tm and "href: cardHref(card) || card.href" in hand,
-          "teacher-mode.js: a hand-in sends the span it took, and its receipt opens the card it came from")
+          "teacher-mode.js: a submission sends the span it took, and its receipt opens the card it came from")
     check('setAttribute("aria-disabled"' in paint and ".disabled =" not in paint, "…its controls are aria-disabled while it goes, so a keyboard press keeps the focus")
-    check("handState.key === boxKey(card)" in tm, "…whose hand-in is going or just went: the card's own, not every card's")
-    check("without handing it in" not in tm and "leftBehind" not in tm and "closed" not in A.PAGE_FIRST,
-          "going on from a card (a link inside it, another card) is never told as \"closed without handing it in\"")
+    check("handState.key === boxKey(card)" in tm, "…whose submission is going or just went: the card's own, not every card's")
+    check("without submitting it" not in tm and "leftBehind" not in tm and "closed" not in A.PAGE_FIRST,
+          "going on from a card (a link inside it, another card) is never told as \"closed without submitting it\"")
     css = (HERE.parent.parent / "static" / "app.css").read_text(encoding="utf-8")
     check("@container tm-head (max-width: 460px)" in css and ".tm-back-label" in css, "narrow: Back to chat keeps its arrow alone, so the card's name keeps its room")
     unit_js = (HERE.parent / "static" / "js" / "unit.js").read_text(encoding="utf-8")
     read_js = unit_js[unit_js.find("function read(body, ctx)"):unit_js.find("function sounds(body, ctx)")]
     check(read_js.count("handInSpot(") == 1 and 'markDone("read", { right, n: answered, end: true });\n        $(".side-foot", body)?.insertAdjacentHTML("beforeend", handInSpot())' in read_js
           and "afterBatch(`unit:${ctx.id}`) ? handInSpot(" in unit_js,
-          "unit.js offers Hand in only at an end: the text's questions through, Sounds marked done, a batch just ended")
+          "unit.js offers Submit only at an end: the text's questions through, Sounds marked done, a batch just ended")
 
 
 def handin_reach(tmp, A, day):
-    """What reaches the teacher from a hand-in, a report and a receipt (the review's group C): what was missed, not only
+    """What reaches the teacher from a submission, a report and a receipt (the review's group C): what was missed, not only
     how many (C4, C3); one exercise disputed is one exercise (C1); no claim the rows can't make (C2); every practice page
-    hands in, midway too (28, 33: a Listen & read text, a mixed review, the unit's text, a grammar card), by one table of
-    pages, rows and scopes (42); where a unit stands after a Check on their own (34); a hand-in that never went is let go
-    at once (35); other windows hear of a hand-in (39); a reset with memory starts the hand-ins over (40); work done in a
+    submits, midway too (28, 33: a Listen & read text, a mixed review, the unit's text, a grammar card), by one table of
+    pages, rows and scopes (42); where a unit stands after a Check on their own (34); a submission that never went is let go
+    at once (35); other windows hear of a submission (39); a reset with memory starts the submissions over (40); work done in a
     window of the manual course is never a report (11); receipts open their result (C14); Retry keeps what a message
-    carried (12); and the teacher is told to say once how Hand in works (C11)."""
+    carried (12); and the teacher is told to say once how Submit works (C11)."""
     hub = Hub()
     de = api(tmp / "hr1", hub=hub)
     ag, coach = de.agentic, de.agentic.coach()
@@ -2089,7 +2089,7 @@ def handin_reach(tmp, A, day):
     check(peek["n"] == 1 and peek["label"] == "1 exercise", f"C1: an exercise disputed and upheld is one exercise ({peek})")
     out = de.post("ag/handin", {"scope": unit})[1]
     check("1 exercise, 1 right (100%)" in out["text"] and "Missed" not in out["text"] and out["receipts"][0]["result"] == "1 of 1 right",
-          f"…handed in as one, right ({out['text'][:160]!r})")
+          f"…submitted as one, right ({out['text'][:160]!r})")
     coach.context_block({"page": "x", "handed_in": [{"scope": out["scope"], "from": out["from"], "upto": out["upto"]}]}, "U", "", {}, "", session="s")
     coach.on_turn("ag:t", "user", out["text"], "app")
     de.log_answer(f"grammar:{UID}/{gid}", False, {"item": "Du ___ Anna.", "answer": "bist", "expected": "heißt"}, key="0:3")
@@ -2116,7 +2116,7 @@ def handin_reach(tmp, A, day):
     out = de.post("ag/handin", {"scope": unit})[1]
     t = out["text"]
     check('- Missed: "Satz 2 ___.", they wrote "a2", key "k2" (Artikel); "Satz 3 ___.", they wrote "a3", key "k3" (Verben)' in t
-          and "; and 1 more (Artikel 1)." in t, f"C4: a hand-in names what was missed: what was asked, what they wrote, the key, its point; the rest counted by point ({t[:600]!r})")
+          and "; and 1 more (Artikel 1)." in t, f"C4: a submission names what was missed: what was asked, what they wrote, the key, its point; the rest counted by point ({t[:600]!r})")
     check(f"missed the first time: {words[0]['de']}, {words[1]['de']}" in t, "…and the words missed the first time in a batch")
     rows = [json.loads(x) for x in (de.prog / "log.jsonl").read_text().splitlines() if '"words"' in x]
     check(rows[-1].get("missed") == [words[0]["de"], words[1]["de"]], "…which the batch's line keeps (deutsch.py _missed_words)")
@@ -2169,7 +2169,7 @@ def handin_reach(tmp, A, day):
           f"34: a Check passed on their own: since_last_time says where that unit stands now, course being on the next ({block[block.find('where they'):][:200]!r})")
     coach.on_turn("ag:t", "user", "ok", None)
 
-    # 28, 33, 42: every practice page hands in, midway too: one table of its address, a row of its practice and its scope.
+    # 28, 33, 42: every practice page submits, midway too: one table of its address, a row of its practice and its scope.
     rid = "rtest1"
     (de.prog / "readers").mkdir(parents=True, exist_ok=True)
     (de.prog / "readers" / f"{rid}.json").write_text(json.dumps({"id": rid, "title": "Im Park", "level": "A1", "kind": "listen", "lines": [],
@@ -2197,17 +2197,17 @@ def handin_reach(tmp, A, day):
         after = ag.handin(scope, peek=True)
         got.append((href, A.page_key(href) == scope, A.page_kind(scope) in A.HANDIN_PAGES, after["n"] > before))
     bad = [x for x in got if not all(x[1:])]
-    check(not bad, f"42: every practice page's address is its scope, a page with a Hand in, and its practice counts there midway ({bad})")
+    check(not bad, f"42: every practice page's address is its scope, a page with a Submit, and its practice counts there midway ({bad})")
     check(ag.handin(unit, peek=True)["n"] >= 3, "…and a unit's card from before section cards (unit:<id>) still has every section's work")
     hk = re.search(r"const HANDIN_KINDS = new Set\((\[[^\]]*\])\)", (HERE.parent.parent / "static" / "js" / "teacher-mode.js").read_text(encoding="utf-8"))
     check(hk and set(json.loads(hk.group(1))) == set(A.HANDIN_PAGES), "…teacher-mode.js's HANDIN_KINDS are agentic.py's HANDIN_PAGES")
     r = ag.handin(f"input:{rid}")
-    check(r["text"].startswith("[App] The learner handed in their work on Listen & read · Im Park:") and "Questions on Listen & read · Im Park: 1 of 4 answered, 1 right" in r["text"]
-          and r["receipts"][0]["href"] == f"#/de/input/{rid}", f"28: a Listen & read text hands in midway, how far through its questions ({r['text'][:200]!r})")
+    check(r["text"].startswith("[App] The learner submitted their work on Listen & read · Im Park:") and "Questions on Listen & read · Im Park: 1 of 4 answered, 1 right" in r["text"]
+          and r["receipts"][0]["href"] == f"#/de/input/{rid}", f"28: a Listen & read text submits midway, how far through its questions ({r['text'][:200]!r})")
     m = ag.stage_work(f"mix:{mx}")
     check("1 exercise in the mixed review after " in m and "1 wrong" in m, f"33: a mixed review under way: its page card tells the teacher how far ({m!r})")
     r = ag.handin(f"mix:{mx}")
-    check('Exercises in the mixed review after ' in r["text"] and '"y ___", they wrote "c", key "d" (Verben)' in r["text"], f"…and hands in midway, with what it missed ({r['text'][:200]!r})")
+    check('Exercises in the mixed review after ' in r["text"] and '"y ___", they wrote "c", key "d" (Verben)' in r["text"], f"…and submits midway, with what it missed ({r['text'][:200]!r})")
     r = ag.handin(unit)
     check(f"Questions on the text of {u['title']} ({UID}): 1 of " in r["text"] and '"Wo wohnt Anna?", they wrote "Bonn", key "Berlin"' in r["text"],
           f"…the unit's text, three questions in (33) ({r['text'][:300]!r})")
@@ -2215,19 +2215,19 @@ def handin_reach(tmp, A, day):
     check("Exercises of the grammar card " in r["text"] and r["receipts"][0]["href"] == f"#/de/grammar/cards/{exp}", f"…a grammar card's exercises (33) ({r['text'][:160]!r})")
     check("handInSpot(" in js["input.js"] and "sittingDone({" in js["input.js"] and "reader/${r.id}/answer" in js["input.js"]
           and "unit/${id}/read/answer" in js["unit.js"] and "mix/${uid}/answer" in js["mix.js"] and "where: `explainer:${cid}`" in js["explainers.js"],
-          "…the pages send each answer (a text's question, a mixed review's), a Listen & read text offers Hand in at its end, a grammar card's set ends as a sitting")
+          "…the pages send each answer (a text's question, a mixed review's), a Listen & read text offers Submit at its end, a grammar card's set ends as a sitting")
     check("a Listen & read text's questions" in A.AG_PROMPT and "a grammar card's exercises" in A.AG_PROMPT
           and "a Listen & read text's questions" in next(t for t in A.TOOLS if t["name"] == "open_page")["description"],
-          "…and the prompt and open_page name them among the pages with a Hand in")
+          "…and the prompt and open_page name them among the pages with a Submit")
 
-    # 35, 39: a hand-in claimed publishes for every window; one whose message never went is let go at once; a sent one stays.
+    # 35, 39: a submission claimed publishes for every window; one whose message never went is let go at once; a sent one stays.
     de.log_answer(unit, True, key="z:1")
     n_ev = len(hub.events)
     h = ag.handin(unit)
     ev = [x for e, x in hub.events[n_ev:] if e == "de.agentic" and x.get("do") == "handed"]
-    check(ev == [{"profile": "t", "do": "handed", "scope": unit}], f"39: a hand-in tells every window its page's count changed ({ev})")
+    check(ev == [{"profile": "t", "do": "handed", "scope": unit}], f"39: a submission tells every window its page's count changed ({ev})")
     check(de.post("ag/handin/release", {"scope": unit, "upto": h["upto"]})[1] == {"released": True} and ag.handin(unit, peek=True)["n"] == 1,
-          "35: a hand-in whose message never reached the teacher is let go at once: its work is offered again")
+          "35: a submission whose message never reached the teacher is let go at once: its work is offered again")
     h = ag.handin(unit)
     coach.context_block({"page": "x", "handed_in": [{"scope": unit, "from": h["from"], "upto": h["upto"]}]}, "U", "", {}, "", session="s")
     coach.on_turn("ag:t", "user", h["text"], "app")
@@ -2238,25 +2238,25 @@ def handin_reach(tmp, A, day):
     hand = tm[tm.find("async function handIn()"):][:2600]
     check("const went = tell(" in hand and 'ag("ag/handin/release"' in hand and 'data.do === "handed"' in tm
           and "return send(typeof text" in asst and "prev.done.push(done)" in asst and "went(false)" in asst and "return true;" in asst[asst.find("async function send("):][:3000],
-          "…the page learns whether its message went (tell's promise) and lets an unsent hand-in go; every window refreshes on \"handed\"")
+          "…the page learns whether its message went (tell's promise) and lets an unsent submission go; every window refreshes on \"handed\"")
     check("send(asked.text, asked.origin, asked.extra ||" in asst and "extra: sentExtra.extra" in asst, "12: Retry sends an app's message again with its receipts and what it carried")
 
-    # 40: a reset with its memory starts the hand-ins over: practice before it isn't the new teacher's to hand in.
+    # 40: a reset with its memory starts the submissions over: practice before it isn't the new teacher's to submit.
     de.log_answer(unit, True, key="r:1")
-    check(ag.handin(unit, peek=True)["n"] == 1, "…(practice not handed in yet)")
+    check(ag.handin(unit, peek=True)["n"] == 1, "…(practice not submitted yet)")
     ag.reset(True, tmp / "hr-trash")
-    check(ag.handin(unit, peek=True)["n"] == 0 and isinstance(ag.data().get("fresh_from"), float), "40: after a reset with its memory, earlier practice isn't offered to hand in")
+    check(ag.handin(unit, peek=True)["n"] == 0 and isinstance(ag.data().get("fresh_from"), float), "40: after a reset with its memory, earlier practice isn't offered to submit")
     de.log_answer(unit, True, key="r:2")
     check(ag.handin(unit, peek=True)["n"] == 1, "…what comes after it is")
 
-    # C11: the first practice page the teacher opens says to tell them once how Hand in works; not once they handed in.
+    # C11: the first practice page the teacher opens says to tell them once how Submit works; not once they submitted.
     r = ag.tool("open_page", {"href": "#/de/review"})
-    check("you see their work when they press Hand in" in r["text"] and "isn't asking" in A.AG_PROMPT and "press Hand in on its card, whenever they like" in A.AG_PROMPT,
-          "C11: the first message and the first practice page tell the teacher to say once how Hand in works (the rule against asking stays)")
+    check("you see their work when they press Submit" in r["text"] and "isn't asking" in A.AG_PROMPT and "press Submit on its card, whenever they like" in A.AG_PROMPT,
+          "C11: the first message and the first practice page tell the teacher to say once how Submit works (the rule against asking stays)")
     ag.handin(unit)
     r = ag.tool("open_page", {"href": "#/de/vocab"})
-    check("Hand in" not in r["text"], "…not once they have handed something in")
-    check(".replace(/\\. They haven't handed anything in yet: .*$/, \"\")" in asst, "…and the card's pill leaves that line out")
+    check("Submit" not in r["text"], "…not once they have submitted something")
+    check(".replace(/\\. They haven't (?:submitted anything|handed anything in) yet: .*$/, \"\")" in asst, "…and the card's pill leaves that line out")
 
     # 11: a submission made in a window of the manual course is never a report: it goes with the next message, in silence.
     coach.on_turn("ag:t", "user", "ok", None)
@@ -3384,7 +3384,7 @@ def cards_more(tmp, A, day):
 def page_cards(tmp, A, day):
     """The panel's rebuild around cards (R20): a page of the course opened beside the chat is a card of its day (one per
     page a day, numbered with the teacher's cards), made by open_page or by the learner going on to it (ag/page), never a
-    second card for the same page; the day's list for the rail (ag/day) with each page card's state (to hand in, handed
+    second card for the same page; the day's list for the rail (ag/day) with each page card's state (to submit, handed
     in, its section ready or done); the calendar's days; the teacher's index, search_cards, get_card, open_card and
     repeat_card on a page card; where the learner stands in the page card on stage (R12, with the panel's line); and old
     containers without pages."""
@@ -3429,8 +3429,8 @@ def page_cards(tmp, A, day):
     title, gid = de.meta[UID]["title"], de.unit(UID)["grammar"][0]["id"]
     r = call("open_page", href=f"#/de/unit/{UID}/grammar")
     check(not r["isError"] and r["text"].split(". They haven't")[0] == f"Card 1 ({sid}#1) opened beside the chat: {title} · Grammar", f"open_page: card 1 of today ({r['text']})")
-    check("you see their work when they press Hand in" in r["text"],
-          "…a practice page opened before the learner ever handed anything in: the teacher is told to say once how Hand in works (finding C11)")
+    check("you see their work when they press Submit" in r["text"],
+          "…a practice page opened before the learner ever submitted anything: the teacher is told to say once how Submit works (finding C11)")
     r = call("open_page", href=f"#/de/unit/{UID}/grammar?g={gid}")
     s = de.playground.session(sid)
     check(r["text"].startswith(f"Card 1 ({sid}#1) brought forward beside the chat") and len(s["pages"]) == 1
@@ -3476,18 +3476,18 @@ def page_cards(tmp, A, day):
     check(st == 200 and dd["day"] == d0 and [c["n"] for c in dd["cards"]] == [6] and sorted(pg) == [1, 2, 3, 4, 5, 7]
           and pg[1]["kind"] == "unit" and pg[1]["status"].get("pending") == 2 and pg[1]["status"].get("label") == "2 exercises"
           and pg[4]["status"].get("pending") == 1 and pg[4]["status"].get("label") == "1 question" and pg[2]["status"].get("pending") == 0,
-          f"ag/day: the day's cards and pages, each section's card with its own work to hand in ({pg.get(1)}, {pg.get(4)})")
+          f"ag/day: the day's cards and pages, each section's card with its own work to submit ({pg.get(1)}, {pg.get(4)})")
     check(pg[1]["status"]["section"] == {"unit": UID, "key": "grammar", "state": "open"} and pg[4]["status"]["section"]["key"] == "read"
           and "section" not in pg[3]["status"], "…and the unit section each counts for (its step), a page with none says none")
     out = ag.handin(f"unit:{UID}/grammar", href=f"#/de/tandem/cards/{d0}/1")
-    check(out["receipts"][0]["href"] == f"#/de/tandem/cards/{d0}/1", "a hand-in's receipt opens the card it came from")
+    check(out["receipts"][0]["href"] == f"#/de/tandem/cards/{d0}/1", "a submission's receipt opens the card it came from")
     check("Grammar exercises in" in out["text"] and "Questions on" not in out["text"] and out["receipts"][0]["title"] == f"{title} · Grammar",
-          f"the grammar section's Hand in sends its exercises only, not the text's questions (R20: each section card its own Hand in) ({out['text'][:200]!r})")
+          f"the grammar section's Submit sends its exercises only, not the text's questions (R20: each section card its own Submit) ({out['text'][:200]!r})")
     ag.note_handed(out["scope"], out["upto"], out["from"])
     pg = {p["n"]: p for p in de.get("ag/day", {})[1]["pages"]}
     check(pg[1]["status"].get("pending") == 0 and pg[1]["status"].get("handed") == 1 and pg[4]["status"].get("pending") == 1 and not pg[4]["status"].get("handed"),
-          f"…then that card's tick says handed in, the read card's work is still its own ({pg[1]['status']}, {pg[4]['status']})")
-    check(ag.handin(f"unit:{UID}", peek=True)["n"] == 1, "a unit's card from before section cards (unit:<id>) hands in what no section card took")
+          f"…then that card's tick says submitted, the read card's work is still its own ({pg[1]['status']}, {pg[4]['status']})")
+    check(ag.handin(f"unit:{UID}", peek=True)["n"] == 1, "a unit's card from before section cards (unit:<id>) submits what no section card took")
     de.post(f"unit/{UID}/step", {"step": "read"})
     pg = {p["n"]: p for p in de.get("ag/day", {})[1]["pages"]}
     check(pg[4]["status"]["section"]["state"] == "ready" and pg[1]["status"]["section"]["state"] == "open", "…the read section ready, on its own card")
@@ -3499,15 +3499,15 @@ def page_cards(tmp, A, day):
     cd = de.get("ag/cards", {})[1]
     check(cd["days"][0]["day"] == d0 and cd["days"][0]["cards"] == 7 and cd["days"][0]["pages"] == 6, f"the calendar counts a day's page cards with its cards ({cd['days'][0]})")
 
-    # Where the learner stands in the page card on stage (R12): its work since its last hand-in, with the panel's line.
+    # Where the learner stands in the page card on stage (R12): its work since its last submission, with the panel's line.
     coach = ag.coach()
     de.log_answer(f"unit:{UID}", True)
     b, _, _, _, _ = coach.context_block({"page": "x", "panel": "card 1 of today on stage: a page.", "stage_scope": f"unit:{UID}/grammar"}, "P", "", {}, "", session="s1")
     line = b[b.find("panel:"):][:400]
-    check("Not handed in yet since their last hand-in: " in line and "1 exercise" in line, f"the panel's line says the work on the card on stage since its last hand-in ({line!r})")
+    check("Not submitted yet since their last submission: " in line and "1 exercise" in line, f"the panel's line says the work on the card on stage since its last submission ({line!r})")
     b, _, _, _, _ = coach.context_block({"page": "x", "panel": "card 3 of today on stage: a page.", "stage_scope": "review"}, "P", "", {}, "", session="s1")
     check("Nothing done on it yet." in b[b.find("panel:"):][:300], "…or that nothing was done on it")
-    check(ag.stage_work("today") == "" and ag.stage_work("nope:x") == "", "…and nothing for a page with no Hand in")
+    check(ag.stage_work("today") == "" and ag.stage_work("nope:x") == "", "…and nothing for a page with no Submit")
 
     # The teacher's history: the index, search_cards, get_card; open_card and repeat_card bring a page back.
     idx = ag.index_path.read_text()
@@ -3519,7 +3519,7 @@ def page_cards(tmp, A, day):
     r = call("get_card", ref=f"{sid}#4")
     check(not r["isError"] and "page" in r["text"] and f"#/de/unit/{UID}/read" in r["text"] and "Opened by the learner" in r["text"]
           and "is done" in r["text"], f"get_card on a page card ({r['text'][:200]!r})")
-    check("Handed in that day: 1 time" in call("get_card", ref=f"{sid}#1")["text"], "…its hand-ins that day")
+    check("Submitted that day: 1 time" in call("get_card", ref=f"{sid}#1")["text"], "…its submissions that day")
     r = call("open_card", ref=f"{sid}#3")
     check(r["text"] == f"Card 3 ({sid}#3) opened beside the chat: Review" and opened()[-1]["card"]["n"] == 3, "open_card on today's page card: it comes on stage")
     # A speaking session's start kept by an older build: never opened again (it would start another), never named by its key.
@@ -3553,7 +3553,7 @@ def page_cards(tmp, A, day):
 
 def panel_wiring(A):
     """The page's side of the rebuild, read from the source where a check can't run it: no tabs anywhere; the top bar's
-    order; one rail in both states; the Hand in inside the card; the Plan a view; the card a page keeps (sleeping);
+    order; one rail in both states; the Submit inside the card; the Plan a view; the card a page keeps (sleeping);
     nothing in the panel moving its own scroll (R43: the read aloud loop, the canvas's next card, scroll put back late,
     a live transcript); the teacher's actions in the thinking line (R26); and the findings fixed with it."""
     js = HERE.parent.parent / "static" / "js"
@@ -3566,7 +3566,7 @@ def panel_wiring(A):
     unit = (lj / "unit.js").read_text(encoding="utf-8")
     inp = (lj / "input.js").read_text(encoding="utf-8")
     check(not any(x in tm + html + css for x in ("tm-tabs", "tabKey", "tm-tab-", "tm-kept", "tm-show", "#tm-handin", 'id="tm-handin"', "Show exercise")),
-          "no tab strip, tab state, Show exercise or header Hand in left in the page, its markup or its styles")
+          "no tab strip, tab state, Show exercise or header Submit left in the page, its markup or its styles")
     head = html[html.find('<header class="as-head">'):html.find("</header>")]
     ids = re.findall(r'id="([\w-]+)"', head)
     i = ids.index("tm-model")
@@ -3574,7 +3574,7 @@ def panel_wiring(A):
           "the top bar: [model][Plan][calendar], nothing between, the calendar last (narrow too: the chat's close comes before them)")
     check("#app.teacher-mode #tm-rail-box:not([hidden]) {" in css and ":not(.tm-open) #tm-rail-box" not in css and "right: 12px" in css[css.find("#app.teacher-mode #tm-rail-box:not([hidden])"):][:300],
           "one rail on the chat's right edge under the calendar, the panel open or closed (findings 24, 62)")
-    check("tm-card-foot" in tm and ':scope > .tm-card-foot .tm-handin' in tm and ".tm-card-foot" in css, "a page card's Hand in is in the card's own foot")
+    check("tm-card-foot" in tm and ':scope > .tm-card-foot .tm-handin' in tm and ".tm-card-foot" in css, "a page card's Submit is in the card's own foot")
     check("if (planShowing()) return backToCard();" in tm and "function backToCard()" in tm, "the Plan is a view: pressed again, back to the card on stage (or the chat)")
     check("const CARD_KINDS = new Set(" in tm and 'next = { key: key === "plan" ? "plan" : "view", kind: "view" }' in tm,
           "a page that isn't something to work on is a plain view in the panel, not a card")
@@ -3776,7 +3776,7 @@ const out = {};
     await recheckEarlier("x");
     out.trim_after = [T.entries.map((e) => (e.compact ? "|" : e.text || e.parts[0].text)).join(" "), E.recheck];
   }
-  // The day's first message waits for the plan: held (the app's too), a hand-in's event doesn't end it, the plan's does;
+  // The day's first message waits for the plan: held (the app's too), a submission's event doesn't end it, the plan's does;
   // a failed run ends it; Stop puts the text back; once ready, the next message isn't held (findings 5, 13, 38).
   {
     const listeners = new Set(), calls = [];
@@ -3794,7 +3794,7 @@ const out = {};
       globalThis.W = { waitForPlan, ready: () => planReadyDay, reset: () => { planReadyDay = null; }, hold: () => planHold };`);
     const tick = () => new Promise((r) => setTimeout(r, 5));
     let done = null;
-    const p1 = W.waitForPlan("[App] handed in", "app").then((v) => { done = v; });
+    const p1 = W.waitForPlan("[App] submitted", "app").then((v) => { done = v; });
     await tick();
     const held = T.entries.some((e) => e.held && e.origin === "app");
     fire("de.agentic", { profile: "t", do: "handed", scope: "review" });
@@ -3859,7 +3859,7 @@ def page_logic(A):
     except Exception as e:
         t = {"error": repr(e)}
     check(t.get("page_held") == [True, [], 3, "2026-12-06/3"] and t.get("card_held") == [True, [], 5] and t.get("check_held") == [True, []],
-          f"the teacher's open_page or open_card while the card on stage shows a result just handed in (a card's feedback, a Check's result): the stage stays, the card marked on the rail and offered (R43, 58) ({t.get('page_held')}, {t.get('card_held')}, {t.get('check_held')})")
+          f"the teacher's open_page or open_card while the card on stage shows a result just submitted (a card's feedback, a Check's result): the stage stays, the card marked on the rail and offered (R43, 58) ({t.get('page_held')}, {t.get('card_held')}, {t.get('check_held')})")
     check(t.get("not_reading") == [True, ["#/de/grammar/sheets/a1"]] and t.get("learner") == [True, ["#/de/grammar/sheets/a1"]],
           "…nothing being read, it comes on stage; the learner's own click always does")
     check(t.get("past") == ["2026-12-06", None, ["#/de/unit/a1-01/grammar"]],
@@ -3884,7 +3884,7 @@ def page_logic(A):
           f"a window back while a reply came: the compaction it missed is trimmed once the reply ends (R9) ({a.get('trim_after')})")
     check(a.get("wait") == [True, None, True, "D", 0] and a.get("wait_failed") is True and a.get("wait_cancel") == [False, "mein Text"]
           and a.get("wait_none") == [True, 1, True, 1],
-          f"the day's first message waits for the plan (the app's too); a hand-in's event doesn't end it, the plan's or a failed run's does; Stop puts the text back; once ready none is held (5, 13, 38) ({a.get('wait')}, {a.get('wait_none')})")
+          f"the day's first message waits for the plan (the app's too); a submission's event doesn't end it, the plan's or a failed run's does; Stop puts the text back; once ready none is held (5, 13, 38) ({a.get('wait')}, {a.get('wait_none')})")
     check(a.get("events") == [["model", "compacted ag:t", "recheck ag:t", "forgot"], None, False],
           f"Tandem's thread events: the model's name painted, a compaction trims the chat, a reply's end runs what waited, a reset makes the next message wait again and lets go (6, 13, 66) ({a.get('events')})")
     if a.get("error"):
@@ -3934,13 +3934,13 @@ def page_logic(A):
           "two sections of a unit (and two rules…) may sleep side by side: unit.js keeps each view's cleanup")
     check("reading: () => !dead && viewing != null && hasFeedback(viewing)" in src["playground.js"] and "reading: () => fresh" in src["speak.js"]
           and "reading: () => !!ctx.result || (step === \"write\" && writingReading())" in src["unit.js"] and "reading: () => ended" in src["mix.js"]
-          and "reading: () => ended" in src["path.js"], "the pages that show a result just handed in say so (reading): the canvas, a Check, a text's feedback, a debrief, a review's and a test's result")
+          and "reading: () => ended" in src["path.js"], "the pages that show a result just submitted say so (reading): the canvas, a Check, a text's feedback, a debrief, a review's and a test's result")
     check("was.handle.destroy()" in src["playground.js"][src["playground.js"].find("const paintCard"):][:900],
           "a card set aside while drawn stops what it ran: its clock, a recording, a conversation (problem 16)")
     check('location.replace(`#/de/unit/${id}/${step}`);' in src["unit.js"] and 'document.getElementById("app")?.classList.contains("teacher-mode")' in src["unit.js"],
           "Tandem: a unit's bare address goes on to the step it shows, so the card is that section's (the manual course shows it where it is)")
     check("const handScope = (scope) => HANDIN_KINDS.has(kindOf(scope)) && /^[a-z]+(?::[\\w./-]+)?$/.test(String(scope));" in tmj,
-          "a list's bare key (the grammar cards', explainer:) asks for no Hand in (problem 11: no 400s)")
+          "a list's bare key (the grammar cards', explainer:) asks for no Submit (problem 11: no 400s)")
 
 
 def cards_canvas(tmp, A, day):
@@ -3949,7 +3949,7 @@ def cards_canvas(tmp, A, day):
     or that its clock checked, is told with the next message, and one the canvas reported isn't; Do it again sends
     nothing and the teacher reads it in open_card; Earlier messages and a recovered reply keep the cards' pills; a picture
     card that never showed is told once; the course's grammar ids and a task's target; the pages open_page can open; and
-    the page's side, read from the source: a guided dialogue's hand-in, what a card keeps and tells (R12), the timed card
+    the page's side, read from the source: a guided dialogue's submission, what a card keeps and tells (R12), the timed card
     (R14), the live card on the rail, and the rest."""
     import playground as P
     hub = Hub()
@@ -4034,8 +4034,8 @@ def cards_canvas(tmp, A, day):
     n = pg.session(tsid)["cards"][-1]["n"]
     pg.submit(tsid, n, {"score": 0.5, "summary": "timed", "time_up": True})
     mine = " ".join((ag.sections().get("since_last_time") or {}).get("your_cards") or [])
-    check(pg.session(tsid)["cards"][-1]["result"].get("time_up") is True and "time ran out" in mine and "haven't handed it in" in mine,
-          "a card its clock checked (time_up kept with its result): told as not handed in, seen in passing (R14)")
+    check(pg.session(tsid)["cards"][-1]["result"].get("time_up") is True and "time ran out" in mine and "haven't submitted it" in mine,
+          "a card its clock checked (time_up kept with its result): told as not submitted, seen in passing (R14)")
     check("[App] Card 2" in A.AG_PROMPT and "your_cards" in A.AG_PROMPT and "a repeat of" in A.AG_PROMPT and "couldn't be shown" in A.AG_PROMPT,
           "AG_PROMPT describes a card's report, your_cards, and the card that couldn't be shown (finding 18)")
     pg.submit(tsid, n, {"summary": "x"})
@@ -4126,13 +4126,13 @@ def cards_canvas(tmp, A, day):
     pgjs = (lj / "playground.js").read_text(encoding="utf-8")
     cards = {f: (lj / "cards" / f).read_text(encoding="utf-8") for f in ("kit.js", "practice.js", "read.js", "listen.js", "write.js", "speak.js")}
     spk = cards["speak.js"]
-    # Findings 14, 27: the guided dialogue of a card hands in when the learner comes back, without a reload.
+    # Findings 14, 27: the guided dialogue of a card submits when the learner comes back, without a reload.
     check("&card=${tm[1]}.${tm[2]}" in spk and "CARD_TALK.test(query) ? \"cards\"" in tm and "[?&]card=(\\d{4}-\\d{2}-\\d{2})\\.(\\d+)" in tm,
           "a card's guided dialogue names its card; the panel runs it in the canvas's place, which is drawn again on the way back (14, 27)")
     unpark = pgjs[pgjs.find("    unpark() {"):][:500]
     reroute = pgjs[pgjs.find("    reroute(hash) {"):][:700]
     check("handGuided();" in unpark and "handGuided();" in reroute and "paintCard(c, x.slot)" in pgjs[pgjs.find("const handGuided"):][:500],
-          "…and the canvas that wakes or takes another card hands in a dialogue that ended meanwhile (no reload needed)")
+          "…and the canvas that wakes or takes another card submits a dialogue that ended meanwhile (no reload needed)")
     # Findings 29, 17, 38: what the learner did on an open card is kept and told (R12).
     check("keep: { get: () => store.get(workKey(card), null)?.state ?? null," in pgjs and "...(box ? {" in pgjs[pgjs.find("const ctxFor"):][:900]
           and "card_progress: box && open ? (store.get(workKey(open), null)?.said" in pgjs,
@@ -4143,10 +4143,10 @@ def cards_canvas(tmp, A, day):
           and "used = ctx.done ? prior.plays || 0 : Math.min(plays" in cards["listen.js"], "…and are drawn again as they were: checked items, picks, matches, plays used")
     check("asleep.get(\"canvas\")?.provider?.()?.context?.card_progress" in tm, "…told too while the card waits behind another card or the panel is closed")
     check("dropWork(card)" in pgjs and 'ownKey(`ag.work.${sid}.`)' in pgjs, "…and let go once the card is finished, set aside or replaced")
-    # Finding 37: a timed card at zero is checked, and its report waits for the learner's Hand in (R14).
+    # Finding 37: a timed card at zero is checked, and its report waits for the learner's Submit (R14).
     check("onEnd: () => { ctx.timeUp?.(); onEnd?.(); }" in cards["kit.js"] and cards["write.js"].count("ctx.timeUp?.()") == 3
           and "held.set(card.n, reportOf(" in pgjs and 'id="pg-hand"' in pgjs and "if (s.type !== \"wrap\" && !late)" in pgjs,
-          "a card's clock at zero checks it; in Tandem its report waits for the learner's Hand in")
+          "a card's clock at zero checks it; in Tandem its report waits for the learner's Submit")
     # Findings 18, 32: Do it again sends nothing.
     again = pgjs[pgjs.find("const doAgain"):][:500]
     check("tell(" not in again and "chose to do" not in pgjs, "Do it again sends the teacher nothing (R14, R17)")
@@ -4174,7 +4174,7 @@ def review_round(tmp, A, day):
     feedback and a conversation's end from the manual course are never a report, from a job's own thread too (12); a card
     an earlier day left open, finished after the teacher's turn of a later day, told when its report was lost (13); a card
     the app refuses sets nothing aside (15); a card set aside answers its submit in its own words (16); a picture card that
-    never showed leaves no pill in Earlier messages, and the rail's day names it (18); a hand-in counts on the card it came
+    never showed leaves no pill in Earlier messages, and the rail's day names it (18); a submission counts on the card it came
     from (10); a stage 1 that can't read the plan is an app_note, never a refused message (20); the prompt's example of a
     tool's result is the card form (11); a tool's logged marker keeps the card's name whole (19)."""
     import playground as P
@@ -4270,7 +4270,7 @@ def review_round(tmp, A, day):
     check([p.get("text", "")[:7] for p in parts if p["kind"] == "tool"] == ["Card 1 "] and de.get("ag/day", {})[1].get("failed") == [40],
           f"a picture card that never showed has no pill in Earlier messages, and ag/day lists it for the window's own pills (18) ({parts})")
 
-    # 10: a hand-in counts on the card it came from; one from before claims named theirs by its day.
+    # 10: a submission counts on the card it came from; one from before claims named theirs by its day.
     de.post("ag/page", {"href": f"#/de/unit/{UID}/grammar"})
     n_g = next(p["n"] for p in de.get("ag/day", {})[1]["pages"] if p["scope"] == f"unit:{UID}/grammar")
     yday = (day.d - dt.timedelta(days=1)).isoformat()
@@ -4279,7 +4279,7 @@ def review_round(tmp, A, day):
     ag.note_handed(out["scope"], out["upto"], out["from"])
     st = {p["n"]: p["status"] for p in de.get("ag/day", {})[1]["pages"]}
     check(ag.data()["handed"][f"unit:{UID}/grammar"][-1].get("card") == f"#/de/tandem/cards/{yday}/{n_g}" and not st[n_g].get("handed"),
-          f"a hand-in names the card it came from: today's card of the page doesn't count another day's card's as its own (10) ({st[n_g]})")
+          f"a submission names the card it came from: today's card of the page doesn't count another day's card's as its own (10) ({st[n_g]})")
     de.log_answer(f"unit:{UID}", False)
     out = ag.handin(f"unit:{UID}/grammar", href=f"#/de/tandem/cards/{day.d.isoformat()}/{n_g}")
     ag.note_handed(out["scope"], out["upto"], out["from"])
@@ -4300,7 +4300,7 @@ def review_round(tmp, A, day):
           "AG_PROMPT's example of open_page's answer is the card form, its ref what the card tools take (11)")
     # 19: a tool's logged marker keeps the card's ref and name, not the notes added after it.
     check(A.Coach.mark_text("give_card", "Card 2 (ag-20261206#2) on the canvas: Ein sehr langer Titel. Set aside: card 1 of 5 Dec (…), left unfinished (no window of the app is open right now: it shows when they come back)")
-          == "Card 2 (ag-20261206#2) on the canvas: Ein sehr langer Titel" and A.Coach.mark_text("open_page", "Card 3 (ag-20261206#3) opened beside the chat: Review. They haven't handed anything in yet: say …")
+          == "Card 2 (ag-20261206#2) on the canvas: Ein sehr langer Titel" and A.Coach.mark_text("open_page", "Card 3 (ag-20261206#3) opened beside the chat: Review. They haven't submitted anything yet: say …")
           == "Card 3 (ag-20261206#3) opened beside the chat: Review", "a tool's logged marker leaves out what the result adds after the card's name (19)")
 
 
@@ -4839,7 +4839,7 @@ def after_reset(tmp, A, day):
 
 def lost_turns(tmp, A):
     """A message that never reached the teacher (fix group D, finding 1): what it moved is put back, so the catch-up goes
-    with the next one; a lost session's message goes again by itself in a new session. A hand-in and a card's report it
+    with the next one; a lost session's message goes again by itself in a new session. A submission and a card's report it
     carried go back too. The watch allows Claude Code's compaction its silence (9)."""
     import assistant as AS
     from profiles import Profiles
@@ -4913,20 +4913,20 @@ def lost_turns(tmp, A):
         wait_for(lambda: not a.busy)
         check(ag.data()["seen"]["ts"] == five and not a.busy, "…the process exiting before any answer: put back too")
 
-        # What a message carried goes back with it: a hand-in's claim isn't sent, a card's report isn't made.
+        # What a message carried goes back with it: a submission's claim isn't sent, a card's report isn't made.
         now = time.time()
         sid = ag.container(create=True)
         s = de.playground.session(sid)
         s["cards"].append({"n": 1, "spec": {"type": "exercises", "title": "Probe"}, "state": "done", "done_at": now - 5, "result": {"score": 1, "summary": "3/3"}})
         de.playground._save(s)
         ag._mutate(lambda d: d.update(handed={"review": [{"from": now - 600, "upto": now - 10, "at": now - 5, "sent": False}]}))
-        a.send("[App] handed in", {"context": {"handed_in": [{"scope": "review", "from": now - 600, "upto": now - 10}], "card_reported": [f"{sid}#1"]}, "label": "T"},
+        a.send("[App] submitted", {"context": {"handed_in": [{"scope": "review", "from": now - 600, "upto": now - 10}], "card_reported": [f"{sid}#1"]}, "label": "T"},
                thread=thread, origin="app")
         check(ag.data()["handed"]["review"][0]["sent"] is True and de.playground.session(sid)["cards"][0].get("reported"), "(sent: the claim and the card noted)")
         a._handle({"type": "result", "is_error": True, "result": "API Error: overloaded"})
         check(ag.data()["handed"]["review"][0]["sent"] is False and not de.playground.session(sid)["cards"][0].get("reported")
               and "Probe" in json.dumps(ag.sections().get("since_last_time") or {}),
-              "…and back: the hand-in's claim no longer sent, the card's report unmade (told with the next message)")
+              "…and back: the submission's claim no longer sent, the card's report unmade (told with the next message)")
 
         # A report a lost message carried: its work goes with the next message (their_work), and this process's cursor
         # and the claim go back with what the teacher had seen (finding 56).
@@ -5091,7 +5091,7 @@ def compaction(tmp, A):
     check("if (isAg(key)) planReadyDay = null;" in reset, "a reset (any window) makes the next message wait for the new plan again (6)")
     wait = asst[asst.find("async function waitForPlan("):][:2400]
     check('"planned" in data' in wait and "if (planReadyDay === today) return true;" in wait and 'api("/api/de/ag/enter", {})' in wait,
-          "…the wait ends on the plan's own event (landed or failed), not on any de.agentic event (a hand-in's, a tool's)")
+          "…the wait ends on the plan's own event (landed or failed), not on any de.agentic event (a submission's, a tool's)")
     snd = asst[asst.find("async function send("):][:900]
     check("isAg(shown) && !(await waitForPlan(text, origin, extra))" in snd and "return send(typeof text === \"function\" ? text() : text, origin, extra);" in asst,
           "…for every message, the learner's and the app's (tell goes through send) (5)")

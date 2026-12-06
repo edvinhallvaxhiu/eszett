@@ -126,7 +126,7 @@ async function one(view, cid, tab) {
   await mountCard($("#ex-host", view), c.html, { title: c.title, ownScripts: c.source === "course" });
   let on = null;
   const showList = (answered) => exerciseRunner($("#gp-list", view), c.exercises, { answered, topic: c.title, count: (t) => { $("#gp-count", view).textContent = t; },
-    // (in Tandem the card's exercises are its page card's to hand in: each answer, and the set's end, sittingDone)
+    // (in Tandem the card's exercises are its page card's to submit: each answer, and the set's end, sittingDone)
     sitting: { title: c.title, where: `explainer:${cid}`, href: `#/de/grammar/cards/${cid}/practice` },
     onAnswer: (i, r) => de(`explainers/${cid}/answer`, { ...answerOf(r), i, ok: r.ok }) });
   showList({ ...c.answered });

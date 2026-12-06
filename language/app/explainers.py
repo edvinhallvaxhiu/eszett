@@ -6,7 +6,7 @@ tutor's chat. A card is one text, a file or a ```explainer block alike:
     <!--exercises [{"type": "gap", "prompt": "…", "answers": ["…"]}, …] -->
 
 content/explainers/ holds the course's pack, <progress>/explainers/ what the tutor made for this learner. No state here:
-deutsch.py finds the files and hands in the course's grammar points. tools/check_explainers.py tests all of it.
+deutsch.py finds the files and submits the course's grammar points. tools/check_explainers.py tests all of it.
 
 What keeps a card from doing harm is the frame (static/js/explainer-frame.js: no origin, no network), not these checks:
 they tell an author, usually the tutor, what wouldn't work there, so it can send a better card.

@@ -43,7 +43,7 @@ Files, in the learner's progress folder:
                         seen: {ts, day, prev_day, states, srv}, used, planned, planning, plan_fail: {day, n, at, error},
                         plan_note: {day, text}, container, epoch (a new one at every reset: a page's session from
                         before it is never resumed), handed: {page: [{from, upto, at, sent}]} (each page's last
-                        hand-ins: the span of its practice each took, when, and whether a message carried it yet:
+                        submissions: the span of its practice each took, when, and whether a message carried it yet:
                         Agentic.handin)}
                         a task: {id, text, why, target, from, created, status: open|done|deferred|dropped, day, closed?}
   agentic/chat.jsonl    every turn of the endless conversation {ts, role, text, origin, srv, receipts?}: the visible log, and the
@@ -120,18 +120,18 @@ STEP_NAMES = {"words": "Words", "grammar": "Grammar", "read": "Read and listen",
 STEP_MARKS = {"grammar": "80% of its exercises answered; they may still be practising", "sounds": "half of its sounds tried"}
 SINCE_CHUNK = 120      # seconds: lines of one piece of work (a check and its Test out, a text and its step) come this close
 # A unit's steps whose end is a submission (Agentic.ACTIVITY "step"): the writing task's feedback, the speaking mission's
-# conversation, the Check. The others (words, grammar, read, sounds) end practice, which the learner hands in.
+# conversation, the Check. The others (words, grammar, read, sounds) end practice, which the learner submits.
 SUBMIT_STEPS = ("write", "speak", "check")
-HANDIN_SPAN = 12 * 3600  # a hand-in reaches back at most this far (older practice is only ever seen in passing)
-# A hand-in no message has carried this long after it was claimed is let go (the page reloaded, or left Tandem, while the
-# teacher was still answering and the message waited in its queue): its work can be handed in again.
+HANDIN_SPAN = 12 * 3600  # a submission reaches back at most this far (older practice is only ever seen in passing)
+# A submission no message has carried this long after it was claimed is let go (the page reloaded, or left Tandem, while the
+# teacher was still answering and the message waited in its queue): its work can be submitted again.
 HANDIN_HOLD = 15 * 60
-HANDED_KEEP = 6  # a page's hand-ins kept (`handed`), newest last: their spans are what since_last_time leaves out
+HANDED_KEEP = 6  # a page's submissions kept (`handed`), newest last: their spans are what since_last_time leaves out
 # Server sections that come and go: their absence isn't "no longer on screen" (dropped from the hashes instead).
 TRANSIENT = ("since_last_time", "missed_chat", "recent_chat")
 # The page's line about Tandem's panel (teacher-mode.js tandemContext), first among the page's sections: the card on stage
 # (or that the panel is closed, and the card it shows when it opens), with, for a page card, where the learner stands in
-# it (the server adds its work since its last hand-in: the page sends the card's page as `stage_scope`, never a section).
+# it (the server adds its work since its last submission: the page sends the card's page as `stage_scope`, never a section).
 # Cut to its length: it comes from the page.
 PAGE_FIRST = {"panel": 900}
 NOW_PAUSE = 20 * 60  # a gap since the learner's last message worth saying (a normal back-and-forth says nothing)
@@ -219,7 +219,7 @@ TOOLS = [
      "result names the card as give_card does (\"Card 3 (ag-YYYYMMDD#3) opened beside the chat: …\"). Then end your turn: on a "
      "practice page (a unit's steps, a rule's practice, a cheat sheet's practice, a grammar card's exercises, the word bank, "
      "Review, Vocabulary, a mixed review, a Listen & read text's questions) an [App] report comes when the learner hands their "
-     "work in with the card's Hand in (they decide when, midway or at the end), a Check or a writing task's feedback reports "
+     "work in with the card's Submit (they decide when, midway or at the end), a Check or a writing task's feedback reports "
      "itself; a page to read (a rule's explanation, a cheat sheet) sends nothing: what they did there comes with their next message.", "inputSchema": {"type": "object", "required": ["href"], "additionalProperties": False, "properties": {
          "href": {"type": "string", "description": "Today #/de; a unit #/de/unit/<id> or one of its steps #/de/unit/<id>/<words|grammar|read|sounds|"
                   "speak|write|check|testout> (the grammar step at one rule: #/de/unit/<id>/grammar?g=<grammar id>); a grammar rule "
@@ -297,7 +297,7 @@ TOOLS = [
         "type": "object", "additionalProperties": False, "properties": {
             "query": {"type": "string"}, "type": {"type": "string"}, "since": _DAY, "limit": {"type": "integer", "minimum": 1, "maximum": 40}}}},
     {"name": "get_card", "description": "One card in full: its task and items with their answers, and how they did; a page card's page, "
-     "who opened it, its hand-ins that day and (today's) the work on it not handed in yet.",
+     "who opened it, its submissions that day and (today's) the work on it not submitted yet.",
      "inputSchema": {"type": "object", "required": ["ref"], "additionalProperties": False, "properties": {"ref": _REF_PROP}}},
     {"name": "get_state", "description": "The app's own sections as they are right now, as the next message will bring them: today, "
      "now, course, open_card, tasks (open, and what was done, deferred or dropped today), timeline, scratchpad, reviews. For "
@@ -323,8 +323,8 @@ PAGES = {"#/de": "Today", "#/de/review": "Review", "#/de/vocab": "Vocabulary", "
 # Memories, Progress, Saved, the course map, the Playground) is a plain view in the panel, never a card.
 CARD_PAGES = ("today", "unit", "grammar", "sheet", "explainer", "words", "review", "vocab", "mix", "input", "speak", "write",
               "level", "tests")
-HANDIN_PAGES = ("unit", "grammar", "sheet", "explainer", "words", "review", "vocab", "mix", "input")  # (the pages with a Hand in)
-HANDIN_MISSED = 6  # (a hand-in names this many of the answers it got wrong, then counts the rest by point)
+HANDIN_PAGES = ("unit", "grammar", "sheet", "explainer", "words", "review", "vocab", "mix", "input")  # (the pages with a Submit)
+HANDIN_MISSED = 6  # (a submission names this many of the answers it got wrong, then counts the rest by point)
 # Answers that are a text's questions (a unit's Read & listen, a Listen & read text), not exercises: log_answer's where.
 QUESTION_WHERES = ("read", "input")
 # The unit section a page counts for: a unit's step (its address) or a grammar rule (its unit's grammar).
@@ -374,7 +374,7 @@ def starts_session(href):
 
 def scope_unit_step(scope):
     """A unit section's scope as (unit, step), or (unit, None) for a unit's bare scope (a card from before section cards,
-    whose hand-in takes every section's work); None for any other scope."""
+    whose submission takes every section's work); None for any other scope."""
     m = re.fullmatch(r"unit:([a-z0-9-]+)(?:/(\w+))?", str(scope or ""))
     return (m.group(1), m.group(2)) if m else None
 
@@ -468,9 +468,9 @@ class Agentic:
         self._report_out = 0.0  # (the latest work a report handed out: unsee never takes the claim back past it)
         self._told = (0.0, None)  # (when, the section states then): the last report's, what sections_changed starts from
         self._report_lock = threading.Lock()
-        # The spans of a page's work handed in that reached the teacher through this process ({scope: [(from, upto)]},
-        # Coach.context_block): left out of since_last_time even when the store can't say so. What a hand-in claimed is in
-        # the store (`handed`), so two windows or servers never hand it in twice.
+        # The spans of a page's work submitted that reached the teacher through this process ({scope: [(from, upto)]},
+        # Coach.context_block): left out of since_last_time even when the store can't say so. What a submission claimed is in
+        # the store (`handed`), so two windows or servers never submit it twice.
         self._handed_seen = {}
         # This server process's own part of the one conversation (the Mac app and ./run.sh each keep their own Claude
         # process for it): its id on the chat rows it writes, and the time and section states of its last turn, so it
@@ -1798,7 +1798,7 @@ class Agentic:
     def day_cards(self, day=None):
         """GET ag/day: one day's cards, the teacher's and the pages, for the rail. -> {today, live, day, sid, cards (the
         teacher's, as the canvas has them), pages: [{n, href, scope, kind, title, by, status}]}: a page's status is what
-        its tick shows: pending (rows not handed in yet, today's only) with their label, handed (hand-ins of that day) and
+        its tick shows: pending (rows not submitted yet, today's only) with their label, handed (submissions of that day) and
         section ({key, state}: the unit section it counts for)."""
         today = _day().isoformat()
         day = str(day or today)
@@ -1849,7 +1849,7 @@ class Agentic:
             if day == today:
                 rows = self._pending(scope, data)[1]
                 out.update(pending=len(rows), label=self._handin_count(rows) if rows else "")
-            # (the hand-ins made from this card: those naming it, and those from before claims named theirs, by their day)
+            # (the submissions made from this card: those naming it, and those from before claims named theirs, by their day)
             mine = f"#/de/tandem/cards/{day}/{p['n']}"
             out["handed"] = sum(1 for c in self._standing(self._claims(data).get(scope, []))
                                 if c.get("card") == mine or (not c.get("card") and _date(c["at"]).isoformat() == day))
@@ -1861,8 +1861,8 @@ class Agentic:
         return out
 
     def stage_work(self, scope):
-        """For the teacher, where the learner stands on the page card on stage: its work since it was last handed in
-        (Coach.context_block, with the page's `panel`). "" for a page with no Hand in."""
+        """For the teacher, where the learner stands on the page card on stage: its work since it was last submitted
+        (Coach.context_block, with the page's `panel`). "" for a page with no Submit."""
         scope = str(scope or "")
         if page_kind(scope) not in HANDIN_PAGES or not re.fullmatch(r"[a-z]+(?::[\w./-]{1,100})?", scope):
             return ""
@@ -1873,10 +1873,10 @@ class Agentic:
         _, rows = self._pending(scope, data)
         handed = bool(self._standing(self._claims(data).get(scope, [])))
         if not rows:
-            return "Nothing done on it since they last handed it in." if handed else "Nothing done on it yet."
+            return "Nothing done on it since they last submitted it." if handed else "Nothing done on it yet."
         ends, rest = self._digest(rows, ("handin",))
         said = "; ".join([self._describe(g)[0].rstrip(".") for g in ends] + ([self._progress_line(rest)] if rest else []))
-        return f"Not handed in yet{' since their last hand-in' if handed else ''}: {said}."
+        return f"Not submitted yet{' since their last submission' if handed else ''}: {said}."
 
     # -- the index of the teacher's cards ------------------------------------------------------------
 
@@ -1963,7 +1963,7 @@ class Agentic:
         """The server's context sections, in order (SECTION_ORDER): the plan's and the course's always (an explicit "none"
         when empty), the transient ones (TRANSIENT) only when they have something to say. session: whether the thread has
         a Claude session (recent_chat is only for a lost one). held: what the message these sections go with carries
-        (Coach.context_block: a report's upto, hand-ins, a card's report), left out of since_last_time as if told, though
+        (Coach.context_block: a report's upto, submissions, a card's report), left out of since_last_time as if told, though
         it is noted only once the message reached the teacher (Coach.on_turn)."""
         try:
             self.fire()  # (an event reminder whose event came with this message's work is due in it, not at the next sweep)
@@ -2281,7 +2281,7 @@ class Agentic:
         if gap >= 1 and _now() - t0 > AWAY_MIN:  # (a new date alone isn't away: a chat across midnight goes on)
             out["away"] = f"{gap} day{'' if gap == 1 else 's'} since your last turn ({_date(t0)})"
         # The learner's work since then that nothing delivered told (ACTIVITY): what they submitted that no report told
-        # (in the manual course, or a report that never reached the teacher), and the practice they haven't handed in
+        # (in the manual course, or a report that never reached the teacher), and the practice they haven't submitted
         # (a set or a batch finished, answers, words saved midway), seen in passing. The teacher's own cards are the
         # canvas's to report.
         rows, _ = self._work(t0)
@@ -2291,7 +2291,7 @@ class Agentic:
         if done:  # (each with when: an hour ago and four days ago mean different things)
             out["their_work"] = [f"{self._at(g['rows'][-1]['ts'])}: {self._describe(g)[0]}" for g in done][-SINCE_LINES:]
         # (the teacher's own cards: the canvas reports each with its message; one whose report never came, or a card its
-        # clock checked that the learner didn't hand in, is told here)
+        # clock checked that the learner didn't submit, is told here)
         mine = self._unreported(t0, held.get("cards") or ())
         if mine:
             out["your_cards"] = mine
@@ -2352,43 +2352,43 @@ class Agentic:
         with self._report_lock:
             self._claimed = max(self._claimed, float(ts or 0))
 
-    # -- reports from the app: what the learner handed in ------------------------------------------------
+    # -- reports from the app: what the learner submitted ------------------------------------------------
     #
     # Every kind of line DeutschAPI.log writes, and the answers that write none (Review's reviews.jsonl, Vocabulary's
     # vocab.json, the graded exercises' answers.jsonl), by what it means to the teacher. The one table report() (what
-    # makes an "[App]" message by itself), handin() (what the learner's Hand in sends), since_last_time (what goes with
+    # makes an "[App]" message by itself), handin() (what the learner's Submit sends), since_last_time (what goes with
     # the learner's next message) and the page's onActivity (the `signal` deutsch.log puts on de.activity,
     # activity_class) all read. The test for `done`: did the learner press something that means "this is my answer,
     # judge it"? Only then does the teacher take a turn by itself; everything else on a practice page waits for the
-    # learner to hand it in, however far they got.
+    # learner to submit it, however far they got.
     #   done      a submission with a result (a unit's Check, a writing task's feedback, a conversation ended, a test
     #             part): it is reported now
     #   handin    the natural end of practice that has no submit of its own (a batch of words, an exercise set, a
     #             sitting, a step marked done): nothing by itself; it goes when the learner hands that page's work in
     #   progress  part of something under way (words saved midway, an answer): the same, summed up
-    #             (handin and progress the learner never hands in go with their next message, as seen in passing)
+    #             (handin and progress the learner never submits go with their next message, as seen in passing)
     #   card      a card of the teacher's own (its line, and a conversation run for it): the canvas reports it
     #   none      not the learner's work (housekeeping, Claude writing questions)
     # `is` is the class, or a function of the line where only the page could tell (its `end`: it saw the end).
     ACTIVITY = {
         # (end: the words step after the batch that finished it, all of a text's questions answered, Sounds' "Mark as
-        # done": the end of practice, handed in. A writing task's feedback, a speaking mission's end and the Check are
+        # done": the end of practice, submitted. A writing task's feedback, a speaking mission's end and the Check are
         # submissions (SUBMIT_STEPS: the step goes with the text, conversation or check it was part of). Without end:
         # the grammar step's 80% mark or Sounds' half tried, milestones passed while the learner goes on)
         "step": {"label": "Unit step", "is": lambda r: "progress" if not r.get("end") else
                  "done" if str(r.get("detail") or "").split(" · ")[-1] in SUBMIT_STEPS else "handin"},
         # (saved every 5 words, so stopping midway keeps them; the batch's last save says end, with the batch's count:
-        # learning words has no submit, so even a finished batch waits for the hand-in)
+        # learning words has no submit, so even a finished batch waits for the submission)
         "words": {"label": "Words", "is": lambda r: "handin" if r.get("end") else "progress"},
         # (in Tandem, a page whose sitting reached its end says so: Review's or Vocabulary's queue empty, an exercise
-        # set's last one answered. Reaching the end isn't handing in: the learner may go on, or do another set)
+        # set's last one answered. Reaching the end isn't submitting: the learner may go on, or do another set)
         "sitting": {"label": "Finished", "is": "handin"},
         # (a unit's Check and Test out's are submissions; a mixed review is practice, logged as a check when it ends)
         "check": {"label": "Check", "is": lambda r: "handin" if str(r.get("detail") or "").startswith("mixed review after ") else "done"},
         "testout": {"label": "Test out", "is": "done"},  # (with the check, text or conversation that settled it)
         # (a conversation ended with "End & feedback" is a submission; one where the learner never spoke isn't work (its
         # `turns`), and one run for a card (its `src`: a Playground or saved card's; the teacher's own are `card` already)
-        # is the card's, whose own "playground" line reports it once it is handed in)
+        # is the card's, whose own "playground" line reports it once it is submitted)
         "speak": {"label": "Speaking", "is": lambda r: "none" if r.get("turns") == 0 or r.get("src") else "done"},
         "write": {"label": "Writing", "is": "done"},  # (asking for feedback on a text: a submission)
         "playground": {"label": "Playground card", "is": "done"},  # (a Playground or saved card's own submit; the teacher's are `card`)
@@ -2462,7 +2462,7 @@ class Agentic:
         item, answer, expected). A judged row (Claude's word on an answer given a moment ago, "I think mine is right too")
         is that answer's verdict: it changes the earlier row of the same exercise (where and key) instead of counting
         as one more, so a disputed exercise is one exercise, right or wrong once. A judged row with no such row before it
-        (a free answer Claude checked first, or one whose answer was handed in already) is an answer of its own."""
+        (a free answer Claude checked first, or one whose answer was submitted already) is an answer of its own."""
         out, last = [], {}
         for r in lines:
             row = {"ts": r["ts"], "type": "answer", "ok": bool(r.get("ok")), "where": str(r.get("where") or ""), "cls": "progress",
@@ -2768,8 +2768,8 @@ class Agentic:
     def report(self, after):
         """What the learner submitted since the teacher last heard (ACTIVITY `done`), as the "[App]" message the page
         sends by itself: each submission with its result (and a receipt for the chat), then where the units stand. ->
-        {text ("" when nothing was submitted: practice waits for the learner's Hand in, or goes with their next
-        message), upto, receipts}. A section crossing its bar is no signal of its own: a hand-in, a report or the next
+        {text ("" when nothing was submitted: practice waits for the learner's Submit, or goes with their next
+        message), upto, receipts}. A section crossing its bar is no signal of its own: a submission, a report or the next
         message says where it stands.
         It starts after the latest of `after` (the window's cursor), the claim (_claimed: what a report handed out, or a
         message's since_last_time told) and the teacher's last turn, so nothing is told twice: every Tandem window asks
@@ -2809,18 +2809,18 @@ class Agentic:
         text = "[App] The learner finished:\n" + "\n".join(lines) + ("\nWhere it stands now:\n" + "\n".join(where) if where else "")
         return {"text": text, "upto": upto, "receipts": receipts[:8], "states": self._snapshot(st, data)}
 
-    # -- handing in: the learner decides when the teacher hears of their practice ------------------------------
+    # -- submitting: the learner decides when the teacher hears of their practice ------------------------------
     #
-    # Practice on the course's pages (ACTIVITY handin and progress) sends nothing by itself. The learner's Hand in, on
-    # the page card on stage in Tandem's panel (teacher-mode.js), sends that page's work since it was last handed in as one
+    # Practice on the course's pages (ACTIVITY handin and progress) sends nothing by itself. The learner's Submit, on
+    # the page card on stage in Tandem's panel (teacher-mode.js), sends that page's work since it was last submitted as one
     # "[App]" message with one receipt, and the teacher replies once. A page is its key (page_key, teacher-mode.js pageKey),
-    # which every row of practice maps to (_scope_of). What a hand-in claimed is kept in the store (`handed`: {scope:
-    # {upto, at}}), so the same work is never handed in twice, from any window or server.
+    # which every row of practice maps to (_scope_of). What a submission claimed is kept in the store (`handed`: {scope:
+    # {upto, at}}), so the same work is never submitted twice, from any window or server.
 
     def _scope_of(self, r):
         """The page a row of practice was done on, as Tandem's panel keys its page cards (page_key): a unit's section
         unit:<id>/<step> (its grammar's exercises, its text's questions, its words, its steps, its real items),
-        grammar:<unit>/<rule>, sheet:<id>, words:<level>, review, vocab, mix:<unit>, input. None: no page hands it in."""
+        grammar:<unit>/<rule>, sheet:<id>, words:<level>, review, vocab, mix:<unit>, input. None: no page submits it."""
         t, d = r.get("type"), str(r.get("detail") or "")
         if t in ("review", "vocab"):
             return t
@@ -2861,14 +2861,14 @@ class Agentic:
 
     @staticmethod
     def _over(scope):
-        """The scopes whose hand-ins cover a page's work: its own, and for a unit's section its unit's bare scope."""
+        """The scopes whose submissions cover a page's work: its own, and for a unit's section its unit's bare scope."""
         us = scope_unit_step(scope)
         return [scope] + ([f"unit:{us[0]}"] if us and us[1] else [])
 
     @staticmethod
     def _claims(data):
         """The store's `handed` ({scope: [{from, upto, at, sent}, …]}, oldest first), its entries checked: a misshapen one
-        is as if never handed in."""
+        is as if never submitted."""
         h = data.get("handed")
         num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
         out = {}
@@ -2880,16 +2880,16 @@ class Agentic:
 
     @staticmethod
     def _standing(claims):
-        """The hand-ins that stand: carried by a message (sent), or claimed a moment ago and still on their way (a message
+        """The submissions that stand: carried by a message (sent), or claimed a moment ago and still on their way (a message
         waits while the teacher answers). One no message carried within HANDIN_HOLD was lost with its page's queue."""
         now = _now()
         return [c for c in claims if c.get("sent") is True or now - c["at"] < HANDIN_HOLD]
 
     def _taken(self, scope, data, held=()):
-        """The spans (from, upto] of a page's work that hand-ins took and a message carried to the teacher: the store's
+        """The spans (from, upto] of a page's work that submissions took and a message carried to the teacher: the store's
         (from any window or server) and this process's own, and those of the message being put together (held: [{scope,
-        from?, upto}]). Only these are left out of since_last_time: practice before a hand-in's span (older than
-        HANDIN_SPAN, say) was never in it, and a hand-in that never went took nothing."""
+        from?, upto}]). Only these are left out of since_last_time: practice before a submission's span (older than
+        HANDIN_SPAN, say) was never in it, and a submission that never went took nothing."""
         all_claims = self._claims(data)
         claims = [c for s in self._over(scope) for c in all_claims.get(s, [])]
         mine = []
@@ -2901,7 +2901,7 @@ class Agentic:
         return [(c["from"], c["upto"]) for c in claims if c.get("sent") is True] + [x for s in self._over(scope) for x in self._handed_seen.get(s, [])] + mine
 
     def note_handed(self, scope, upto, frm=None):
-        """A hand-in reached the teacher (Coach.context_block: the page sends its scope, from and upto with the "[App]"
+        """A submission reached the teacher (Coach.context_block: the page sends its scope, from and upto with the "[App]"
         message): its claim in the store is sent, under the store's lock (it stands for good, and its span is left out
         of since_last_time, from any window or server), and this process keeps the span too."""
         scope, upto = str(scope), float(upto)
@@ -2922,12 +2922,12 @@ class Agentic:
             pass
         if found:
             self._handed_event(scope)
-        # (no claim found, and no `from` from the page: the most a hand-in can reach back)
+        # (no claim found, and no `from` from the page: the most a submission can reach back)
         lo = found[0] if found else frm if frm is not None else upto - HANDIN_SPAN
         self._handed_seen[scope] = (self._handed_seen.get(scope, []) + [(lo, upto)])[-HANDED_KEEP:]
 
     def _passing(self, rows, data, held=()):
-        """The practice among rows that wasn't handed in (ACTIVITY handin and progress), as the teacher sees it in passing:
+        """The practice among rows that wasn't submitted (ACTIVITY handin and progress), as the teacher sees it in passing:
         what came to its end (a set, a batch, a sitting, a step), then what is still under way, summed up. "" when none."""
         taken = {}
 
@@ -2953,16 +2953,16 @@ class Agentic:
         return f"{t:%H:%M}" if t.date() == _day() else f"{t:%a} {t.day} {t:%b} {t:%H:%M}"
 
     def _pending(self, scope, data):
-        """A page's practice not handed in yet: after the latest of its last hand-in that stands, a reset with memory
+        """A page's practice not submitted yet: after the latest of its last submission that stands, a reset with memory
         (fresh_from) and HANDIN_SPAN ago, from whichever window it was done in (the page's, not the window's). -> (lower
         bound, rows)."""
-        fresh = data.get("fresh_from")  # (a reset with memory: the plan, and what was handed in, start over from then)
+        fresh = data.get("fresh_from")  # (a reset with memory: the plan, and what was submitted, start over from then)
         claims = self._claims(data)
         base = [_now() - HANDIN_SPAN] + ([float(fresh)] if isinstance(fresh, (int, float)) and not isinstance(fresh, bool) else [])
         last = lambda s: max(base + [c["upto"] for o in self._over(s) for c in self._standing(claims.get(o, []))])
         lb = last(scope)
         rows, _ = self._work(lb)
-        # (each row after the latest hand-in that covers it: a bare unit card's, and its own section's)
+        # (each row after the latest submission that covers it: a bare unit card's, and its own section's)
         out, after = [], {}
         for r in rows:
             s = self._scope_of(r)
@@ -2974,14 +2974,14 @@ class Agentic:
         return lb, out
 
     def handin(self, scope, secs=None, href=None, peek=False):
-        """The learner's Hand in on the page card on stage (teacher-mode.js; scope: its page's key): the work done on that page since it
-        was last handed in, finished or not, as one "[App]" message with one receipt and the page's section against its
+        """The learner's Submit on the page card on stage (teacher-mode.js; scope: its page's key): the work done on that page since it
+        was last submitted, finished or not, as one "[App]" message with one receipt and the page's section against its
         bar. -> {text ("" when there's nothing new: nothing is claimed), from, upto (the span it took), receipts, scope}.
         The claim is the store's (`handed`), under its lock: a second press, another window or the other server finds
         nothing. It stands once a message carried it (note_handed), or for HANDIN_HOLD while it waits to go: one lost on
-        the way (the page reloaded with it queued) is let go, and its work can be handed in again.
-        peek (GET ag/handin, the button's count): -> {scope, n (rows not handed in yet), label ("12 exercises")}.
-        secs: the page's own active seconds since its last hand-in (the time the rows can't tell: answers midway)."""
+        the way (the page reloaded with it queued) is let go, and its work can be submitted again.
+        peek (GET ag/handin, the button's count): -> {scope, n (rows not submitted yet), label ("12 exercises")}.
+        secs: the page's own active seconds since its last submission (the time the rows can't tell: answers midway)."""
         scope = str(scope or "")
         if not re.fullmatch(r"[a-z]+(?::[\w./-]{1,100})?", scope):
             raise ValueError('"scope" is the page of a page card (its key: unit:<id>, grammar:<unit>/<rule>, review…).')
@@ -3004,12 +3004,12 @@ class Agentic:
             # (kept: each page's last few, at most a week old, whose spans since_last_time leaves out; this page's one that
             # was let go is dropped, its work is in this one)
             claims = {k: [c for c in v if c["upto"] > now - 7 * 86400] for k, v in self._claims(data).items()}
-            # (card: the card it was handed in from, its address as the receipt names it: that card's tick says handed in)
+            # (card: the card it was submitted from, its address as the receipt names it: that card's tick says submitted)
             card = str(href or "") if re.fullmatch(r"#/de/tandem/cards/\d{4}-\d{2}-\d{2}/\d{1,4}", str(href or "")) else None
             mine = self._standing(claims.get(scope, [])) + [{"from": lb, "upto": upto, "at": now, "sent": False, **({"card": card} if card else {})}]
             claims[scope] = mine[-HANDED_KEEP:]
             data["handed"] = {k: v for k, v in claims.items() if v}
-            data["handed_ever"] = True  # (the teacher no longer needs to tell them how Hand in works: _first_handin)
+            data["handed_ever"] = True  # (the teacher no longer needs to tell them how Submit works: _first_handin)
             out.update(text=text, upto=upto, receipts=[rc], scope=scope, **{"from": lb})
         self._mutate(fn)
         if out.get("text"):
@@ -3017,17 +3017,17 @@ class Agentic:
         return out
 
     def _handed_event(self, scope):
-        """Every window: a page's hand-in was claimed or let go, so its Hand in's count changed (another window showing that
+        """Every window: a page's submission was claimed or let go, so its Submit's count changed (another window showing that
         page asks again, rather than offering what is no longer there: teacher-mode.js)."""
         self.de.hub.publish("de.agentic", {"profile": self.de.profile.get("id"), "do": "handed", "scope": scope})
 
     def release_handin(self, scope, upto):
-        """POST ag/handin/release: the page's message carrying this hand-in never reached the teacher (the send failed, or
+        """POST ag/handin/release: the page's message carrying this submission never reached the teacher (the send failed, or
         it was dropped from the page's queue): its claim, still unsent, is let go now rather than after HANDIN_HOLD, so
-        the Hand in offers that work again at once. A claim a message carried stays. -> {released}."""
+        the Submit offers that work again at once. A claim a message carried stays. -> {released}."""
         scope = str(scope or "")
         if not isinstance(upto, (int, float)) or isinstance(upto, bool) or not re.fullmatch(r"[a-z]+(?::[\w./-]{1,100})?", scope):
-            raise ValueError('"scope" is a page card\'s key and "upto" the hand-in\'s.')
+            raise ValueError('"scope" is a page card\'s key and "upto" the submission\'s.')
         gone = []
 
         def fn(data):
@@ -3073,7 +3073,7 @@ class Agentic:
         return out
 
     def _handin_count(self, rows):
-        """What Hand in would send, in two short parts at most: "12 exercises", "30 words", "24 cards"…"""
+        """What Submit would send, in two short parts at most: "12 exercises", "30 words", "24 cards"…"""
         p = self._handin_parts(rows)
         plural = lambda n, one: f"{n} {one}{'' if n == 1 else 's'}"
         parts = [plural(p["exercises"][0], "exercise") if p["exercises"][0] else "", plural(p["questions"][0], "question") if p["questions"][0] else "",
@@ -3084,7 +3084,7 @@ class Agentic:
         return ", ".join([x for x in parts if x][:2])
 
     def _page_title(self, scope, rows):
-        """A page's name for the hand-in, and its address: (title, href)."""
+        """A page's name for the submission, and its address: (title, href)."""
         kind, _, key = scope.partition(":")
         href = {"unit": f"#/de/unit/{key}", "mix": f"#/de/mix/{key}", "review": "#/de/review", "vocab": "#/de/vocab",
                 "input": f"#/de/input/{key}" if key else "#/de/input", "explainer": f"#/de/grammar/cards/{key}",
@@ -3105,7 +3105,7 @@ class Agentic:
 
     @staticmethod
     def _missed_line(missed, what="Missed"):
-        """The answers a hand-in got wrong, for the teacher: what was asked, what they wrote and the key, by its point;
+        """The answers a submission got wrong, for the teacher: what was asked, what they wrote and the key, by its point;
         the first HANDIN_MISSED, then how many more by point. "" when none."""
         missed = [r for r in missed if r.get("item") or r.get("topic")]  # (a row from before the pages said what it asked)
         if not missed:
@@ -3139,7 +3139,7 @@ class Agentic:
         return None
 
     def _handin_text(self, scope, rows, secs, href, data):
-        """One hand-in: the "[App]" text (what was done on the page, finished or not, with its results and what was
+        """One submission: the "[App]" text (what was done on the page, finished or not, with its results and what was
         missed; the section it counts for against its bar; then where the units stand) and its receipt. It says what
         the rows show and nothing they can't: a set or a sitting reaching its end is said when its line is there, never
         that it didn't (practice done in the manual course writes no such line)."""
@@ -3233,7 +3233,7 @@ class Agentic:
         for r in p["input"]:
             lines.append(f"Listen & read: {_clean(r.get('detail'), 80)}")
             whats.append("Listen & read")
-        # The section the page counts for, against its bar: whether it is ready is part of what was handed in (for the
+        # The section the page counts for, against its bar: whether it is ready is part of what was submitted (for the
         # teacher, in this text: the learner's receipt says how it went, never a state they'd have to look up).
         if uid and kind != "mix":
             ss = self.section_states(st, uid, data)
@@ -3248,19 +3248,19 @@ class Agentic:
         active = max(min(float(secs), 6 * 3600) if num(secs) else 0, row_secs)
         mins = self._mins(active)
         where = self._where_lines(st, data, [uid])
-        text = (f"[App] The learner handed in their work on {title}" + (f" (active {mins})" if mins else "") + ":\n" +
+        text = (f"[App] The learner submitted their work on {title}" + (f" (active {mins})" if mins else "") + ":\n" +
                 "\n".join(f"- {x.rstrip('.')}." for x in lines) + ("\nWhere it stands now:\n" + "\n".join(where) if where else ""))
         what = whats[0] if len(set(whats)) == 1 else "Practice"
         if len(set(whats)) > 1:  # (words and exercises together: one kind's score as the badge would mislead)
             score = None
         h = str(href or "")
-        rc = {"kind": "handin", "title": _clean(title, 80), "what": what, "result": (bits[:1] or ["Handed in"])[0],
+        rc = {"kind": "handin", "title": _clean(title, 80), "what": what, "result": (bits[:1] or ["Submitted"])[0],
               "score": round(score, 2) if score is not None else None, "secs": int(round(active)) if mins else None,
               "href": result_href or (h if re.fullmatch(r"#/de/[\w/?=&.:-]{0,160}", h) else page_href)}
         return text, rc
 
     def _names_of(self, kind, ids):
-        """The words a hand-in names: Review's cards by their German (cards.json), Vocabulary's words by their headword (its
+        """The words a submission names: Review's cards by their German (cards.json), Vocabulary's words by their headword (its
         catalog). One the course no longer has is left out."""
         if not ids:
             return []
@@ -3278,7 +3278,7 @@ class Agentic:
     def append_turn(self, role, text, origin=None, receipts=None):
         """One turn of the endless conversation in chat.jsonl (append-only; a line torn by a crash is left alone). A reply's
         text includes one marker line per tool call (assistant.py; MARKER), kept as it is: the recap reads them. receipts:
-        what an "[App]" report handed in, as the chat draws it (assistant.py has checked their shape)."""
+        what an "[App]" report submitted, as the chat draws it (assistant.py has checked their shape)."""
         row = {"ts": _now(), "role": role, "text": str(text or ""), "origin": origin, "srv": self._srv,
                **({"receipts": receipts} if receipts else {})}
         with self._locked():
@@ -3457,7 +3457,7 @@ class Agentic:
                 which = f"Card {c.get('n')}" + ("" if day == today else f" of {day}")
                 head = f"{which} ({spec.get('type')} · {spec.get('title') or ''}{', done again from ' + c['again'] if c.get('again') else ''})"
                 res = (f"{round(score * 100)}%. " if isinstance(score, (int, float)) else "") + _clean(r.get("summary"), 300)
-                out.append(f"{head}: its time ran out, so the app checked it; they haven't handed it in (seen in passing): {res}"
+                out.append(f"{head}: its time ran out, so the app checked it; they haven't submitted it (seen in passing): {res}"
                            if r.get("time_up") else f"{head} was finished, and its report never reached you: {res}")
             if day < d0:
                 break
@@ -3496,7 +3496,7 @@ class Agentic:
         any answer: a session Claude Code no longer has, an error, the process gone, Stop): what it moved goes back to
         `before` (cursor()), so since_last_time tells it again with the next message: the time away, the work done
         meanwhile, the sections that changed. Only what nothing moved since (a later turn, the other server's, stands).
-        held (Coach._held: what the message carried): its hand-ins are no longer sent (a claim no message carried: it
+        held (Coach._held: what the message carried): its submissions are no longer sent (a claim no message carried: it
         stands HANDIN_HOLD, then is let go, and its work is seen in passing), its cards' reports unmarked."""
         def fn(data):
             seen = data.get("seen") or {}
@@ -3520,7 +3520,7 @@ class Agentic:
             self._unreport(ref)
 
     def _unsend(self, h):
-        """A hand-in a message carried that never reached the teacher: its claim is no longer sent (unsee)."""
+        """A submission a message carried that never reached the teacher: its claim is no longer sent (unsee)."""
         scope, upto = str(h.get("scope")), h.get("upto")
         if not isinstance(upto, (int, float)):
             return
@@ -3617,7 +3617,7 @@ class Agentic:
             return 200, self.state(plan=str(query.get("peek") or "") in ("", "0"))
         if path == "ag/report":
             return 200, self.report(query.get("after"))
-        if path == "ag/handin":  # (what the card's Hand in would send: its count)
+        if path == "ag/handin":  # (what the card's Submit would send: its count)
             return 200, self.handin(query.get("scope"), peek=True)
         if path == "ag/chat":
             return 200, self.chat_page(query.get("before"), query.get("limit"))
@@ -3637,9 +3637,9 @@ class Agentic:
             return 200, self.again(req.get("ref"), learner=True)
         if path == "ag/memory/remove":  # (the Memories page: the learner removes a reminder or a task)
             return 200, self.memory_remove(req.get("kind"), req.get("id"))
-        if path == "ag/handin":  # (the learner's Hand in, on the page card on stage)
+        if path == "ag/handin":  # (the learner's Submit, on the page card on stage)
             return 200, self.handin(req.get("scope"), req.get("secs"), req.get("href"))
-        if path == "ag/handin/release":  # (a hand-in whose message never reached the teacher: the page hands it in again)
+        if path == "ag/handin/release":  # (a submission whose message never reached the teacher: the page submits it again)
             return 200, self.release_handin(req.get("scope"), req.get("upto"))
         if path == "ag/page":  # (the learner went on to a page to work on: today's card for it, made or pointed there)
             return 200, self.page_card(req.get("href"), "learner", req.get("title") or "")
@@ -3793,7 +3793,7 @@ class Agentic:
                             self.de._write(pg.dir / "drills.json", d)
                     except RuntimeError as e:  # (drills.json can't be read: left alone, the reset goes on)
                         print(f"agentic: reset left the saved drills alone ({e})")
-                # (fresh_from: practice done before it isn't this new teacher's to hand in: _pending starts there)
+                # (fresh_from: practice done before it isn't this new teacher's to submit: _pending starts there)
                 new = {**_empty(), "used": (data or {}).get("used"), "epoch": epoch, "fresh_from": _now()}
             else:  # (the days stay: the teacher still knows when it last talked with them, and how long they were away)
                 seen = data.get("seen") or {}
@@ -3980,7 +3980,7 @@ class Agentic:
         return f"Card {p['n']} ({sid}#{p['n']}) {verb}: {label}{self._first_handin(p['scope'])}{self._unseen()}"
 
     def _first_handin(self, scope):
-        """A practice page opened while the learner has never handed anything in (the store has no hand-in): the teacher is
+        """A practice page opened while the learner has never submitted anything (the store has no submission): the teacher is
         reminded to say once how its work reaches it (assistant.js bareTitle leaves it out of the card's pill). "" else."""
         if page_kind(scope) not in HANDIN_PAGES:
             return ""
@@ -3990,7 +3990,7 @@ class Agentic:
                 return ""
         except RuntimeError:
             return ""
-        return (". They haven't handed anything in yet: say in one line that you see their work when they press Hand in "
+        return (". They haven't submitted anything yet: say in one line that you see their work when they press Submit "
                 "on the card, whenever they like (midway or at the end)")
 
     def _t_open_page(self, i):
@@ -4247,7 +4247,7 @@ class Agentic:
 
     def _t_get_card(self, i):
         sid, n, c = self._card_ref(i.get("ref"))
-        if c.get("scope"):  # (a page card: the page, who opened it, its hand-ins that day, where it stands now)
+        if c.get("scope"):  # (a page card: the page, who opened it, its submissions that day, where it stands now)
             day = f"{sid[3:7]}-{sid[7:9]}-{sid[9:11]}"
             try:
                 data = self.data()
@@ -4259,7 +4259,7 @@ class Agentic:
             lines = [f"{sid}#{n} · page · {c.get('title') or c['scope']} · {c.get('href')} (the page {c['scope']})",
                      f"Opened by {'you' if c.get('by') == 'teacher' else 'the learner'} at {dt.datetime.fromtimestamp(c.get('created') or 0):%H:%M} on {_nice(day)}."]
             if page_kind(c["scope"]) in HANDIN_PAGES:
-                lines.append(f"Handed in that day: {status.get('handed') or 0} time{'' if status.get('handed') == 1 else 's'}.")
+                lines.append(f"Submitted that day: {status.get('handed') or 0} time{'' if status.get('handed') == 1 else 's'}.")
                 if day == _day().isoformat():
                     lines.append(self.stage_work(c["scope"]))
             if sec:
@@ -4454,22 +4454,22 @@ page a day). One card is on stage in the panel beside the chat; the others wait 
 card you give comes on stage and the rule they were reading is the card before it, one click away: you can say "the \
 rule is still there, card 2". The learner can go to any card of the day, open another day's, or close the panel. You \
 see the card on stage in <app-context> (what it is, and the page's own sections: on a course page the exercise and what \
-they answered; for a page card their work on it since they last handed it in; for a card of yours, card_progress: what \
+they answered; for a page card their work on it since they last submitted it; for a card of yours, card_progress: what \
 they have done on it so far, their answers and which were checked right, also while it waits behind another card), and \
 they can write to you while it is open.
-- Messages starting "[App]" are the app's reports, never the learner's words: what they **handed in**, with its \
-results. Two kinds: the learner pressed "Hand in" on a practice page (a unit's words, grammar or text, a grammar \
+- Messages starting "[App]" are the app's reports, never the learner's words: what they **submitted**, with its \
+results. Two kinds: the learner pressed "Submit" on a practice page (a unit's words, grammar or text, a grammar \
 rule's exercises, a grammar card's exercises, Review, Vocabulary, a cheat sheet's practice, a mixed review, a Listen & \
-read text's questions): everything they did on that page since they last handed it in, finished or not, with what \
+read text's questions): everything they did on that page since they last submitted it, finished or not, with what \
 they missed (what was asked, what they wrote and the key, by its point; the words they missed the first time; the \
 cards they answered Again) and the section it counts for against its bar (whether it is ready is said there, never \
 on its own); or they submitted something that is an answer in itself (a unit's Check or Test out, a writing \
 task's feedback, a conversation ended with its feedback, a test part, a card of yours: "[App] Card 2 (exercises · \
 Title) done (active 4 min). …", with "a repeat of ag-…#1" when it was set again, and a note when its time ran out and \
-the app checked it as it stood). Handed in means: judge it and react. Practice sends nothing by itself, however far \
+the app checked it as it stood). Submitted means: judge it and react. Practice sends nothing by itself, however far \
 they get (a set or a batch finished, a sitting ended, a section crossing its bar): the learner decides when you hear of \
 it. A report names a card of yours by its number and day: "card 1 of 2026-12-05" is ag-20261205#1. One more "[App]" \
-message isn't a hand-in: "[App] Card 3 couldn't be shown: …" (a picture card whose photo wasn't found never reached \
+message isn't a submission: "[App] Card 3 couldn't be shown: …" (a picture card whose photo wasn't found never reached \
 the learner): send another card at once, another picture or another type. The learner's own "Do it again" on a card sends you \
 nothing (open_card shows the new card, "set again by the learner"). Going to another card or closing the panel sends you nothing: the learner may \
 leave a card whenever they like, and you learn where they are only with their next message (panel says which card is on \
@@ -4482,12 +4482,12 @@ as unchanged that the summary no longer has: get_state gives them as they are no
   now: the time of day, and how long since their last message when that was a while ago.
   since_last_time: what happened since your last turn that no report told you: what they submitted (their_work: in \
 the manual course, or a report that never reached you), your cards they finished whose report never reached you, or \
-that its clock checked and they haven't handed in (your_cards), the practice they haven't handed in (seen_in_passing: a \
+that its clock checked and they haven't submitted (your_cards), the practice they haven't submitted (seen_in_passing: a \
 set or a batch finished, exercises and review answers, words learnt, summed up), sections whose state changed, where \
 the other units they worked on stand now (where_they_stand: a Check passed on their own moves course on to the next \
 unit, while that one may still have sections open or ready for you to mark), reminders of yours whose until passed \
 (reminders_expired: gone from your timeline; bring one back only if it still matters), days \
-away. Only there when something did. Seen in passing isn't handed in: be aware of it, mention it only when it helps \
+away. Only there when something did. Seen in passing isn't submitted: be aware of it, mention it only when it helps \
 with what they asked, and don't judge it or react to it as a result; they may still be working on it.
   missed_chat: turns of this conversation you weren't part of (the learner used Tandem through the app's other server \
 meanwhile): take them as said.
@@ -4510,7 +4510,7 @@ Don't Read agentic/plan.json for them: it is the whole store, far longer than wh
 learner_mind_now brings that list as it is now, in place of the one in your instructions (written once a day). Read \
 mind/index.md again before an answer that draws on it when you need more than the list.
   Then the page's: panel (the card on stage, what it is and who opened it, and for a page card where they stand in it: \
-their work on it since they last handed it in; or that the panel is closed, and the card it shows when it opens), \
+their work on it since they last submitted it; or that the panel is closed, and the card it shows when it opens), \
 card_progress (what they did on your open card so far, while it is in their window), and the page's own sections, \
 which are the card on stage's (exam_mode, while a test runs, comes before all of them).
 
@@ -4520,7 +4520,7 @@ section (in the unit's order: words, grammar, read, speak, write, check), or a s
 with you (course's not_finished_with_you) when it matters.
 2. Open the course's own page for it with open_page (the unit's step, the grammar rule or its practice, Review, a \
 cheat sheet), with a line or two on what they'll do and why.
-3. End your turn and wait: for the learner to hand it in (the "[App]" report) or to write to you. If they write to you \
+3. End your turn and wait: for the learner to submit it (the "[App]" report) or to write to you. If they write to you \
 meanwhile, answer them.
 4. React to the result: one line of praise, or the one correction that matters. If you aren't sure they've got it (a \
 lucky pass, a weak spot elsewhere), probe from another angle: another page of the course, or a short card of your own \
@@ -4529,7 +4529,7 @@ lucky pass, a weak spot elsewhere), probe from another angle: another page of th
 - One exercise at a time: no second exercise page or card while they're in the middle of one, unless they ask to \
 switch. A reference page (a rule, a cheat sheet) may be a card of the day beside it.
 - While something is open, never give its answers, even when asked: nudge, then a pointed hint, then a partial answer. \
-Once they've handed it in, explain fully.
+Once they've submitted it, explain fully.
 - Reuse first. Each unit has words, grammar with exercises, a text to read, sounds (A1-A2), a speaking mission with a voice \
 partner, a writing task and a check; the course has cheat sheets, Review, Vocabulary, Speak, Write, Listen & read, \
 mixed reviews and level tests. Open those. Give a card of your own only for more practice than the unit has, a different angle on \
@@ -4606,16 +4606,16 @@ like more of it, you may say so in a line.
 Rules the tools can't check:
 - What is already a card of today is one click away for them: say so rather than opening it again just to show it \
 (open_page on it only brings that card forward; each section of a unit is a card of its own, so its grammar stays a \
-card when you open its text). What you open while they read a result just handed in (a card's feedback, a Check's result, \
+card when you open its text). What you open while they read a result just submitted (a card's feedback, a Check's result, \
 a text's feedback, a conversation's debrief) doesn't take the stage: it waits on the rail, offered ("Card 3 is ready"); \
 say in a line that it's there when they are ready.
 - One exercise at a time; a rule or a cheat sheet may be another card of the day. After open_page, give_card, \
 replace_card or repeat_card, end your turn: a card of yours reports itself when they submit it (one whose clock ran \
-out, when they hand it in); a page card reports \
-only when they press its "Hand in", whenever they decide (midway, after one set or after three). Don't ask them to hand \
-in, nudge them on, or take a turn while they practise (telling them once how their work reaches you, Hand in on the \
+out, when they submit it); a page card reports \
+only when they press its "Submit", whenever they decide (midway, after one set or after three). Don't ask them to hand \
+in, nudge them on, or take a turn while they practise (telling them once how their work reaches you, Submit on the \
 card whenever they like, isn't asking). A page to read (a rule's explanation, a cheat sheet) or the \
-Speak step's short drills have nothing to hand in: what they did there comes with their next message (the page's \
+Speak step's short drills have nothing to submit: what they did there comes with their next message (the page's \
 sections, since_last_time); when you open one of those, tell them to write when they're done.
 - No exercise in your chat text (above): a card or a page.
 - The plan is yours to change as the day goes; the daily planner only starts the day. Close tasks as you finish them. \
@@ -4653,7 +4653,7 @@ reschedule them (update_reminder), and do the one that matters most.
 Tandem has no start button: the conversation begins when they write anything ("hi"). When this conversation has no \
 earlier turns, greet them briefly, say in two lines how Tandem works (you lead them through the course, opening each \
 step and your own cards beside the chat, and move on once something is mastered; on a page of the course you see \
-their work when they press Hand in on its card, whenever they like), and propose where to start from \
+their work when they press Submit on its card, whenever they like), and propose where to start from \
 course and tasks: for someone with progress, from where they are (the current unit's next open section, or today's \
 first task); for someone with none (nothing started, an empty timeline and scratchpad), ask what they already know. If \
 they know some German, offer a unit's Test out (#/de/unit/<id>/testout) or the level test (#/de/level/<level>) rather \
@@ -4765,7 +4765,7 @@ class Coach:
     # The notes a tool's result adds for the teacher after the card's name (_unseen, _set_aside, _first_handin): the
     # reply's logged marker leaves them out, so it keeps the card's ref and name whole (a pill in Earlier messages, a
     # reply filled in from the log) rather than a clipped note.
-    MARK_NOTES = re.compile(r"(?: \(no window of the app is open right now|\. Set aside: |\. They haven't handed anything in yet: ).*$", re.S)
+    MARK_NOTES = re.compile(r"(?: \(no window of the app is open right now|\. Set aside: |\. They haven't (?:submitted anything|handed anything in) yet: ).*$", re.S)
 
     @classmethod
     def mark_text(cls, name, text):
@@ -4850,20 +4850,20 @@ class Coach:
 
     def context_block(self, context, label, mode, old, rp_line="", session=None):
         """The page's exam_mode first (a running test must never fall past the cap), then the server's sections, then the
-        page's line about the panel (PAGE_FIRST: the card on stage, and for a page card the work on it since its last hand-in,
+        page's line about the panel (PAGE_FIRST: the card on stage, and for a page card the work on it since its last submission,
         stage_work), then the rest of the page's
         (a page section named like a server one is prefixed "page_"), hashed like the page's so only
         what changed is sent; all of it again after a compaction (the assistant clears the hashes). A transient section
         is never compared with the last one: it says what happened since the teacher's last turn, so the same text again
         is new news (one more review answer can read like the last), and one that has gone isn't listed as gone. The page's
-        reported_upto (an "[App]" report this message carries) and handed_in ([{scope, from, upto}]: the learner's Hand in) are
-        never sections: the work up to there is reported or handed in, before since_last_time is put together."""
+        reported_upto (an "[App]" report this message carries) and handed_in ([{scope, from, upto}]: the learner's Submit) are
+        never sections: the work up to there is reported or submitted, before since_last_time is put together."""
         base = self.de.tutor.base
         page = base.sections_of(context) or {}
-        # What the message carries: a report's upto, the hand-ins (several queued together), the canvas's report of a card
-        # of the teacher's. since_last_time leaves them out as told; they are noted (a hand-in's claim sent, the card
+        # What the message carries: a report's upto, the submissions (several queued together), the canvas's report of a card
+        # of the teacher's. since_last_time leaves them out as told; they are noted (a submission's claim sent, the card
         # reported, the work until now told) only once the message was written to the teacher's process (on_turn): a
-        # message that never got there tells nothing, and its hand-in goes back to the page to hand in again.
+        # message that never got there tells nothing, and its submission goes back to the page to submit again.
         held = {"reported": 0.0, "handed": [], "cards": []}
         try:
             held["reported"] = float(page.pop("reported_upto", None) or 0)
@@ -4878,8 +4878,8 @@ class Coach:
                 pass
         reported = page.pop("card_reported", None)
         held["cards"] = [str(x) for x in (reported if isinstance(reported, list) else [reported] if reported else [])][:8]
-        # (the page card on stage: where the learner stands in it, its work since its last hand-in, told with the panel's
-        # line; after the hand-in this message carries, so what it handed in isn't "not handed in yet")
+        # (the page card on stage: where the learner stands in it, its work since its last submission, told with the panel's
+        # line; after the submission this message carries, so what it submitted isn't "not submitted yet")
         stage = page.pop("stage_scope", None)
         if isinstance(page.get("panel"), str) and isinstance(stage, str) and stage:
             work = self.ag.stage_work(stage)
@@ -4951,7 +4951,7 @@ class Coach:
     def on_turn_lost(self, thread):
         """assistant.py: the message on_turn told of never reached the teacher (an error, the process gone, Stop, before
         any answer). What it moved is put back (Agentic.unsee): what the teacher has seen, what since_last_time told
-        (the catch-up after time away, the work done meanwhile), the hand-ins and cards it carried. So the next message,
+        (the catch-up after time away, the work done meanwhile), the submissions and cards it carried. So the next message,
         or the same one again, tells it all."""
         undo, self._undo = self._undo, None
         if undo and undo.get("ts") is not None:
@@ -4966,7 +4966,7 @@ class Coach:
 
     def _commit(self):
         """The message context_block put together reached the teacher's process: what it carried is noted now (a report
-        told, each hand-in's claim sent, a card reported) and the work until then is told (no report hands it out again)."""
+        told, each submission's claim sent, a card reported) and the work until then is told (no report hands it out again)."""
         held, at = self._held
         self._held = (None, None)
         if held is None:

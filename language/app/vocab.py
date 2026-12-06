@@ -1,6 +1,6 @@
 """The Vocabulary page's pure logic: what a word entry's article, singular and plural are, how a typed answer is graded
 part by part, how strong a word is, and which words an exercise takes. No files and no state here: deutsch.py reads
-vocab.json and the cards and hands them in, so tools/check_vocab.py can test all of it directly.
+vocab.json and the cards and submits them, so tools/check_vocab.py can test all of it directly.
 
 This practice is separate from Review: nothing here (or in deutsch.py's vocab routes) writes a card, state.json or the
 Learner Mind. A card is only read, as evidence of how a word is going.

@@ -10,11 +10,11 @@
 // The mode belongs to the window (sessionStorage, so a reload keeps it): the sidebar's Tandem item turns it on (the
 // route #/de/tandem), any other sidebar item or the chat's close button turns it off.
 //
-// While it is on, this module also tells the teacher what the learner handed in: a submission (a Check, a writing task's
+// While it is on, this module also tells the teacher what the learner submitted: a submission (a Check, a writing task's
 // feedback, a conversation ended: "[App]" from GET ag/report, a moment after a de.activity event whose signal says so,
-// agentic.py ACTIVITY), and a page card's work when the learner presses its Hand in (POST ag/handin, the button in the
+// agentic.py ACTIVITY), and a page card's work when the learner presses its Submit (POST ag/handin, the button in the
 // card's foot and the page's own offer at its natural end). Practice itself (answers, a set or a batch finished, a
-// section crossing its bar) and leaving a card send nothing: the learner decides when to hand it in, and what they
+// section crossing its bar) and leaving a card send nothing: the learner decides when to submit it, and what they
 // didn't goes with their next message, seen in passing.
 import { $, api, apiHeaders, store, pageContext, go, isMac, ICONS, esc, toast, setHolder, sleepPage, dropPage, leavingNote, routing, onPark, frontPage } from "./core.js";
 import { tell, updateContextChip, failedCards } from "./assistant.js";
@@ -131,9 +131,9 @@ export function closePane({ force = false } = {}) {
    across its packs; Review one; the Speak page's lobby one, and each speaking session its own (its address says which:
    what it was started with); each Write task, text, mixed review, level test, level exam and practice test its own.
    The teacher's cards are "cards" (any day, any card: the canvas). null: the chat alone. agentic.py page_key says the
-   same, for the server's page cards and hand-ins. A guided dialogue started from one of the teacher's cards
+   same, for the server's page cards and submissions. A guided dialogue started from one of the teacher's cards
    (#/de/speak?mode=guided…&card=<day>.<n>) is that card's: it runs where the canvas was, and coming back draws the
-   canvas again, which hands its review in (cards/speak.js). */
+   canvas again, which submits its review (cards/speak.js). */
 const CARD_TALK = /(?:^|&)card=\d{4}-\d{2}-\d{2}\.\d+(?:&|$)/;
 export function pageKey(hash) {
   const [path, query = ""] = String(hash || "").replace(/^#/, "").split("?");
@@ -264,7 +264,7 @@ function openItem(it, day, { by = "learner" } = {}) {
    plain view (the Plan, the Dictionary…) one more, never kept. The page on stage before goes behind, asleep when it
    can (the canvas, a unit's steps, a rule, a cheat sheet, a text, a test under way…), so what was typed, picked and
    scrolled is there when it comes back; any other is drawn again at its address, scrolled back to where it was. A
-   page card's box carries its Hand in in its foot. */
+   page card's box carries its Submit in its foot. */
 const boxes = new Map(); // key -> the router's box (a page card's sits in its wrapper, with the card's foot)
 const asleep = new Map(); // key -> the page asleep in its box (core.js sleepPage, with the address it slept at), oldest first
 // The kinds of page whose module keeps each page's state in the page (its closures), so several may sleep at once: two
@@ -288,10 +288,10 @@ function boxFor(key) {
     b = document.createElement("div");
     b.className = "tm-box";
     b.dataset.key = key;
-    if (key.startsWith("p:")) { // (a page card: its page, then its foot with the card's Hand in)
+    if (key.startsWith("p:")) { // (a page card: its page, then its foot with the card's Submit)
       const wrap = document.createElement("div");
       wrap.className = "tm-box tm-card";
-      wrap.innerHTML = `<div class="tm-card-foot" hidden><button class="btn small primary tm-handin" type="button">Hand in</button></div>`;
+      wrap.innerHTML = `<div class="tm-card-foot" hidden><button class="btn small primary tm-handin" type="button">Submit</button></div>`;
       b.className = "tm-card-body";
       wrap.prepend(b);
       $("#view").appendChild(wrap);
@@ -400,7 +400,7 @@ const holder = {
       if (!card && stage?.page && samePage(stage.scope, key)) card = { ...stage };
       card ||= pageCardOf(key) || { day: today(), n: null, page: true, scope: key, href: hash, title: "", by: "learner" };
       // (a page card of another day, from the calendar, a receipt or the stage a reload kept: the page as it is now, so
-      // today's card for it, as the teacher's open_card brings one; what is done on it, and handed in, is today's)
+      // today's card for it, as the teacher's open_card brings one; what is done on it, and submitted, is today's)
       if (card.day !== today()) card = { ...(pageCardOf(card.scope) || { day: today(), n: null, page: true, scope: card.scope, title: card.title || "", by: "learner" }) };
       card.href = hash;
       next = { key: boxKey(card), kind: "page", card };
@@ -537,7 +537,7 @@ export function openInPanel(href, { by = "learner", card = null, label = "" } = 
     try { if (frontPage()?.offer?.(href)) { markFresh(card, true); loadRailSoon(0); return true; } } catch (e) { console.warn(e); }
   }
   // One rule for whatever the teacher opens (a page, a card, one set again) while the card on stage shows a result just
-  // handed in (a card's feedback, a Check's result, a text's feedback, a conversation's debrief, a review's or a test's
+  // submitted (a card's feedback, a Check's result, a text's feedback, a conversation's debrief, a review's or a test's
   // result: the page's reading()): the stage stays, the learner reads on (R43). The new card is marked on the rail and
   // offered in the panel's head ("Card 3 is ready").
   if (by === "teacher" && isOpenRoute() && !onStage && shown && shown.kind !== "view") {
@@ -657,7 +657,7 @@ function paintPane() {
 }
 
 /** What the teacher is told with each message about the panel: the card on stage, what it is and who opened it (its
-    page's own sections, and for a page card the server's line on the work since its last hand-in, say the rest). */
+    page's own sections, and for a page card the server's line on the work since its last submission, say the rest). */
 export function panelContext() {
   const which = (c) => `card ${c.n ?? "(new)"} of ${c.day === today() ? "today" : c.day}`;
   const what = (c) => (c.page ? `"${stageName(c).slice(0, 80)}", a page of the course (${c.href})${c.by === "teacher" ? ", which you opened" : ", which the learner opened"}`
@@ -895,7 +895,7 @@ function onRouteChange(e) {
    Each de.activity carries its signal, the line's class in the server's one table (agentic.py ACTIVITY): "done" (a
    submission with a result, a Check, a writing task's feedback, a conversation ended: asked for once the lines of that
    piece of work have come, a moment later), "handin" and "progress" (practice: a set or a batch finished, an answer;
-   nothing is asked for, the Hand in's count and the rail's ticks are brought up to date), "card" (one of the teacher's
+   nothing is asked for, the Submit's count and the rail's ticks are brought up to date), "card" (one of the teacher's
    cards: the canvas reports it) and "none" (housekeeping). The server decides; this only asks. */
 let timer = null, armed = false, armedAt = 0, chain = Promise.resolve();
 // ms: a quiet this long after a submission's last line (the lines of one piece of work can come in two requests: a
@@ -927,31 +927,31 @@ function report() {
   });
 }
 
-/* ---------- handing in: the learner decides when the teacher hears of their practice ----------
+/* ---------- submitting: the learner decides when the teacher hears of their practice ----------
    A page card of a practice page (a unit's steps, a grammar rule's exercises, a cheat sheet's practice, the word bank,
-   a grammar card's exercises, Review, Vocabulary, a mixed review, Listen & read and its texts) sends nothing by itself. Its own Hand in, in the card's foot, says
-   what it would send ("Hand in · 12 exercises", the server's count: GET ag/handin), shown only while there is something
+   a grammar card's exercises, Review, Vocabulary, a mixed review, Listen & read and its texts) sends nothing by itself. Its own Submit, in the card's foot, says
+   what it would send ("Submit · 12 exercises", the server's count: GET ag/handin), shown only while there is something
    new; the page offers the same quietly where it reaches a natural end (common.js handInSpot). Pressing either sends
-   that page's work since it was last handed in (POST ag/handin: the server claims it, so a second press finds nothing)
+   that page's work since it was last submitted (POST ag/handin: the server claims it, so a second press finds nothing)
    as one "[App]" message with one receipt, which opens this card, and the teacher replies once. Only the card on
    stage's: never what waits on the other cards. */
 const HANDIN_KINDS = new Set(["unit", "grammar", "sheet", "explainer", "words", "review", "vocab", "mix", "input"]);
-let hand = { key: null, n: 0, label: "" }; // what the card on stage has to hand in, as the server last said
-// A Hand in going ("busy") or just gone ("done", for a moment), and whose card it is: another card on stage meanwhile
+let hand = { key: null, n: 0, label: "" }; // what the card on stage has to submit, as the server last said
+// A Submit going ("busy") or just gone ("done", for a moment), and whose card it is: another card on stage meanwhile
 // shows its own, not this one's.
 let handState = { key: null, s: "" };
 const stateOf = (card) => (card && handState.key === boxKey(card) ? handState.s : "");
 let handTimer = null, handSeq = 0;
-const secsAt = new Map(); // box key -> the page's own active time (pageSecs) at its last hand-in, or as it came on stage
+const secsAt = new Map(); // box key -> the page's own active time (pageSecs) at its last submission, or as it came on stage
 let common = null; // language/js/common.js, for a page's own active time (pageSecs: less the time it slept behind)
 import("/language/js/common.js").then((m) => { common = m; }).catch(() => {});
 const pageSecsOf = (box) => (common && box ? common.pageSecs(box) : null);
-/** The card whose work Hand in would send: the page card on stage, while the panel shows it, when it is a practice page. */
+/** The card whose work Submit would send: the page card on stage, while the panel shows it, when it is a practice page. */
 // (a list of a kind's pages, the grammar cards' or the cheat sheets' bare address, explainer: or sheet:, names no page
-// with work of its own: no Hand in, and nothing asked)
+// with work of its own: no Submit, and nothing asked)
 const handScope = (scope) => HANDIN_KINDS.has(kindOf(scope)) && /^[a-z]+(?::[\w./-]+)?$/.test(String(scope));
 const handCard = () => { const c = isTeacherMode() && isOpenRoute() && shown?.kind === "page" ? shown.card : null; return c && handScope(c.scope) ? c : null; };
-/** Ask the server what the card on stage has to hand in, after `wait` ms (a burst of answers asks once). It is the
+/** Ask the server what the card on stage has to submit, after `wait` ms (a burst of answers asks once). It is the
     page's, whichever window the work was done in: the server's count is the same in every window. */
 function refreshHandIn(wait = 400) {
   clearTimeout(handTimer);
@@ -970,23 +970,23 @@ function refreshHandIn(wait = 400) {
     paintHandIn();
   }, wait);
 }
-/** The card's Hand in (its foot) and the page's own offers, as the card on stage stands: shown only while it has
-    something new to hand in (or one is going, or has just gone). While it goes it is aria-disabled, not disabled, so a
+/** The card's Submit (its foot) and the page's own offers, as the card on stage stands: shown only while it has
+    something new to submit (or one is going, or has just gone). While it goes it is aria-disabled, not disabled, so a
     keyboard press keeps its focus (handIn ignores it meanwhile); when it then hides, the focus goes to the card's page. */
 function paintHandIn() {
   const card = handCard(), key = card ? boxKey(card) : null, mine = !!card && hand.key === key, n = mine ? hand.n : 0, st = stateOf(card);
   const show = !!card && (n > 0 || !!st);
   const label = mine ? hand.label : "", what = label ? `: ${label}` : "";
-  const tip = `Hand in what you did on this page since you last handed it in${what}. Your teacher replies once.`;
+  const tip = `Submit what you did on this page since you last submitted it${what}. Your teacher replies once.`;
   for (const [k, box] of boxes) {
     const b = wrapOf(box).querySelector?.(":scope > .tm-card-foot .tm-handin");
     if (!b) continue;
     const on = show && k === key, had = document.activeElement === b;
     b.parentElement.hidden = !on;
     b.setAttribute("aria-disabled", st && on ? "true" : "false");
-    b.innerHTML = !on ? "Hand in" : st === "done" ? `${ICONS.check}Handed in` : st === "busy" ? "Handing in…"
-      : `Hand in${label ? `<span class="tm-handin-n">· ${esc(label)}</span>` : ""}`; // (the button's gap spaces them)
-    b.setAttribute("aria-label", st === "done" ? "Handed in to your teacher" : st === "busy" ? "Handing in to your teacher" : `Hand in to your teacher${what}`);
+    b.innerHTML = !on ? "Submit" : st === "done" ? `${ICONS.check}Submitted` : st === "busy" ? "Submitting…"
+      : `Submit${label ? `<span class="tm-handin-n">· ${esc(label)}</span>` : ""}`; // (the button's gap spaces them)
+    b.setAttribute("aria-label", st === "done" ? "Submitted to your teacher" : st === "busy" ? "Submitting to your teacher" : `Submit to your teacher${what}`);
     b.title = tip;
     if (had && !on) box.focus?.();
   }
@@ -995,13 +995,13 @@ function paintHandIn() {
     const had = document.activeElement === x, on = show && !!box?.contains(x);
     x.hidden = !on;
     x.setAttribute("aria-disabled", st ? "true" : "false");
-    x.textContent = st === "done" ? "Handed in" : "Hand in to your teacher";
+    x.textContent = st === "done" ? "Submitted" : "Submit to your teacher";
     x.title = tip;
     if (had && !on) wrapOf(box)?.querySelector(".tm-handin")?.focus();
   }
 }
-/** Hand in the card on stage's work: one "[App]" message with its receipt (which opens this card), the page's active
-    time since it was last handed in going with it (what the rows can't tell: answers midway). Nothing new: nothing is
+/** Submit the card on stage's work: one "[App]" message with its receipt (which opens this card), the page's active
+    time since it was last submitted going with it (what the rows can't tell: answers midway). Nothing new: nothing is
     sent. The server's claim stands once the message carries it (handed_in, with the span it took). One that never goes
     (the send failed, or the message was dropped from the queue it waited in: Tandem left meanwhile) is let go at once
     (ag/handin/release), and the button offers the work again with a word why; one lost with the window (a reload while
@@ -1017,28 +1017,28 @@ async function handIn() {
   try {
     r = await ag("ag/handin", { scope: card.scope, href: cardHref(card) || card.href,
       secs: now != null && at != null ? Math.max(0, Math.round(now - at)) : 0 });
-  } catch (e) { toast(`Couldn't hand it in: ${e.message}`); }
+  } catch (e) { toast(`Couldn't submit it: ${e.message}`); }
   if (r?.text && isTeacherMode()) {
     secsAt.set(key, now);
     hand = { key, n: 0, label: "" };
-    // (the server counts it handed in once it reaches the teacher; its receipt is what the chat shows on the learner's side)
+    // (the server counts it submitted once it reaches the teacher; its receipt is what the chat shows on the learner's side)
     const went = tell(r.text, agThread(), "app", { handed_in: [{ scope: r.scope, from: r.from, upto: r.upto }], receipts: r.receipts || [] });
     Promise.resolve(went).then(async (ok) => {
       if (ok !== false) return;
       try { await ag("ag/handin/release", { scope: r.scope, upto: r.upto }); } catch {}
       secsAt.set(key, at); // (its time goes with the next try)
-      toast("Your hand-in didn't reach your teacher. It's there to hand in again.");
+      toast("Your submission didn't reach your teacher. It's there to submit again.");
       refreshHandIn(0);
       loadRailSoon(300);
     });
     handState = { key, s: "done" };
     paintHandIn();
     loadRailSoon(300);
-    if ($("#app").classList.contains("tm-pane")) toast("Handed in to your teacher"); // (the chat, and its receipt, are out of sight)
+    if ($("#app").classList.contains("tm-pane")) toast("Submitted to your teacher"); // (the chat, and its receipt, are out of sight)
     setTimeout(() => { if (handState.key === key) handState = { key: null, s: "" }; refreshHandIn(0); }, 2000);
     return;
   }
-  if (r && !r.text) toast("Nothing new to hand in from this page");
+  if (r && !r.text) toast("Nothing new to submit from this page");
   handState = { key: null, s: "" };
   refreshHandIn(0);
 }
@@ -1079,7 +1079,7 @@ export function initTeacherMode() {
     if (a.getAttribute("href") === "#/de/tandem") return;
     leaveTeacherMode();
   }, true);
-  // The narrow layout's way back; the panel's close; the card's Hand in; the Plan; a plain view's way back to the card.
+  // The narrow layout's way back; the panel's close; the card's Submit; the Plan; a plain view's way back to the card.
   // A link in the chat (a card's or a page's pill, a receipt, a link in a reply) opens in the panel, and takes you to it
   // in a narrow window.
   document.addEventListener("click", (e) => {
@@ -1114,12 +1114,12 @@ export function initTeacherMode() {
     if (type === "de.agentic" && data.profile === pid()) {
       if (data.do === "open") showScreen(data);
       else if (data.do === "refresh") { loadRailSoon(300); window.dispatchEvent(new CustomEvent("teacher-plan", { detail: { unit: data.unit } })); }
-      else if (data.do === "handed") { refreshHandIn(300); loadRailSoon(600); } // (a page's work handed in, or let go, in any window)
+      else if (data.do === "handed") { refreshHandIn(300); loadRailSoon(600); } // (a page's work submitted, or let go, in any window)
     }
   });
-  // A page put its offer to hand in where it reached its end (common.js handInSpot): shown when there's something new.
+  // A page put its offer to submit where it reached its end (common.js handInSpot): shown when there's something new.
   window.addEventListener("tandem-handin-spot", () => refreshHandIn(300));
-  // A message from the app to the teacher (a report, a hand-in, the canvas's card): the rail's ticks say it.
+  // A message from the app to the teacher (a report, a submission, the canvas's card): the rail's ticks say it.
   window.addEventListener("teacher-report", () => loadRailSoon(600));
 }
 /** From a plain view (the Plan, the Dictionary…): back to the card on stage, or the chat alone when there is none. */

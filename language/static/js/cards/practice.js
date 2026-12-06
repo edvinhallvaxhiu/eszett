@@ -26,8 +26,12 @@ function exercises(body, spec, ctx) {
   // (Tandem: the items checked before, kept with the card, come back checked: kit.js keepOf)
   const keep = keepOf(ctx), kept = keep?.get()?.results || [];
   const results = items.map((_, i) => (kept[i] && typeof kept[i].ok === "boolean" ? kept[i] : null));
-  const said = () => answersSaid(items.length, results.map((r) => (r ? `"${r.answer}" (${r.ok ? "right" : "wrong"})` : "")));
+  // (what the teacher reads with a message, R12: the checked answers, and what is typed in a gap but not checked yet)
+  const typed = (i) => (hosts[i]?.querySelector("input:not([type=checkbox]):not([type=radio]), textarea")?.value || "").trim().slice(0, 80);
+  const said = () => answersSaid(items.length, results.map((r, i) => (r ? `"${r.answer}" (${r.ok ? "right" : "wrong"})` : typed(i) ? `"${typed(i)}" (typed, not checked yet)` : "")));
   body.innerHTML = `<div class="pg-ex-list">${items.map(() => `<div class="pg-ex"></div>`).join("")}</div><div class="pg-ex-end"></div>`;
+  $(".pg-ex-list", body).addEventListener("input", () => { if (!restoring) keep?.set({ results }, said()); });
+  let restoring = true;
   const end = $(".pg-ex-end", body);
   const hosts = $$(".pg-ex", body);
   const finish = () => {
@@ -55,7 +59,6 @@ function exercises(body, spec, ctx) {
       extra: `<span class="muted small">Think one of yours is right too? Ask Claude on it first.</span>` });
   };
   // (the item's own topic first: a judged answer comes back with Claude's topic, else this one)
-  let restoring = true;
   items.forEach((it, i) => exercise(hosts[i], it, { n: i + 1, seed: i + 3, topic: it.topic || (spec.focus || [])[0] || "",
     restore: results[i] ? { answer: results[i].answer, ok: results[i].ok, judged: !!results[i].topic } : null, onResult: (r) => {
       results[i] = { ok: r.ok, answer: r.answer, topic: r.judged ? r.topic : "" };

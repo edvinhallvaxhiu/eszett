@@ -198,8 +198,8 @@ export function timer(host, secs, { onEnd, label = "" } = {}) {
   paint();
   return { stop, elapsed: () => Math.round(ran() / 1000) };
 }
-/** An open card's exam clock (spec.timer) in host; at zero, onEnd() checks what's there and hands it in. In Tandem the
-    canvas is told first (ctx.timeUp): the card is checked as before, but its report waits for the learner's own Hand in
+/** An open card's exam clock (spec.timer) in host; at zero, onEnd() checks what's there and submits it. In Tandem the
+    canvas is told first (ctx.timeUp): the card is checked as before, but its report waits for the learner's own Submit
     (R14: nothing goes to the teacher that they didn't press). A card without one (or a done card) gets a clock that does
     nothing. Returns {stop(), elapsed()}. */
 export function cardTimer(host, spec, ctx, onEnd, label = "Time left") {

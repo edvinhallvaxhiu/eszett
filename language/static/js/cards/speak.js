@@ -36,7 +36,7 @@ function monologue(body, spec, ctx, o) {
   const keepNow = () => keep?.set({ take }, take ? clip(`${take.written ? `Written instead of spoken, ${words(take.text)} words` : `Recorded, ${take.secs} s`}, not sent for feedback yet: "${take.text}"`, 700)
     : "Nothing recorded yet.");
 
-  // Claude reads the take (once: a failed submit doesn't ask again), then the card is handed in.
+  // Claude reads the take (once: a failed submit doesn't ask again), then the card is submitted.
   const send = () => (going ||= (async () => {
     ctrl.hidden = true;
     if (!take) return ctx.submit({ score: 0, summary: `${o.kind}: time ran out before they recorded anything.`, answers: { transcript: "", secs: 0 } });
@@ -109,7 +109,7 @@ function monologue(body, spec, ctx, o) {
     prep = timer($(".sp-prep-clock", host), o.prep, { label: "Prepare", onEnd: go });
     $("button", host).onclick = go;
   }
-  // Exam conditions: at zero a take still being recorded is finished and transcribed, then handed in.
+  // Exam conditions: at zero a take still being recorded is finished and transcribed, then submitted.
   const exam = cardTimer($(".sp-exam", body), spec, ctx, () => {
     timeUp = true;
     if (recState === "recording") rec.stop();
@@ -382,9 +382,9 @@ function roleplay(body, spec, ctx) {
   // The debrief scores it: the goals reached (live or as the debrief judged them) and the level the speaking showed.
   const end = async () => {
     if (ended) return;
-    // Tandem's teacher's card (its src) with nothing said: no conversation to hand in. The partner goes, and the card is
+    // Tandem's teacher's card (its src) with nothing said: no conversation to submit. The partner goes, and the card is
     // as it was, to start again (closing it isn't finishing it: the teacher hears it is still open with the learner's
-    // next message). A Playground or saved card is handed in as before, its teacher told "0 turns".
+    // next message). A Playground or saved card is submitted as before, its teacher told "0 turns".
     if (/^playground ag-/.test(ctx.src || "") && !turns.some((t) => t.who === "you")) {
       if (sid) de("voice/drop", { session: sid }).catch(() => {});
       close();
@@ -394,7 +394,7 @@ function roleplay(body, spec, ctx) {
       log.replaceChildren(); log.hidden = true;
       foot.innerHTML = startFoot;
       $(".sp-rp-start", foot).onclick = start;
-      return toast("Nothing was said, so nothing was handed in. Start again when you're ready.");
+      return toast("Nothing was said, so nothing was submitted. Start again when you're ready.");
     }
     ended = true;
     close();
@@ -413,11 +413,11 @@ function roleplay(body, spec, ctx) {
     const result = { score, band: d?.band, errors, feedback: fb, secs: Math.round(speechSecs.reduce((a, b) => a + b, 0)), answers: { turns, debrief: d },
       active: Math.round(mins * 60), // (the conversation's own minutes: what the canvas's report says it took)
       summary: clip(`Role-play: ${met.size}/${goals.length} goals${d?.band ? `, ~${bandName(d.band)}` : ""}. ${d ? d.summary : `Only ${turns.filter((t) => t.who === "you").length} turns: no debrief.`}`) };
-    // The conversation can't be ended twice: a failed submit offers to hand in the same result again.
+    // The conversation can't be ended twice: a failed submit offers to submit the same result again.
     const retry = async () => {
       try { await ctx.submit(result); } catch (e) {
         toast(e.message);
-        foot.innerHTML = `<button type="button" class="btn primary">Hand it in again</button>`;
+        foot.innerHTML = `<button type="button" class="btn primary">Submit it again</button>`;
         $("button", foot).onclick = retry;
       }
     };
@@ -487,9 +487,9 @@ function roleplay(body, spec, ctx) {
   };
 }
 
-/* ---------- a guided dialogue (docs/DIALOGUES.md): run on the Speak page, its review handed in here ---------- */
+/* ---------- a guided dialogue (docs/DIALOGUES.md): run on the Speak page, its review submitted here ---------- */
 // The card leaves its dialogue in sessionStorage (speak.js GUIDED_CARD: {key, spec, back}) and opens the Speak page;
-// when the dialogue ends, that page comes back here with the session's id in it ("done"), and the card hands in its
+// when the dialogue ends, that page comes back here with the session's id in it ("done"), and the card submits its
 // review. Done again from Saved, it works the same (its key is the drill's).
 const GUIDED_CARD = "de.guided.card";
 const GHELP = [["task", "Task only"], ["guide", "English guide"], ["model", "German shown"]];
@@ -503,9 +503,9 @@ function dialogue(body, spec, ctx) {
   }
   let stored = null;
   try { stored = JSON.parse(sessionStorage.getItem(GUIDED_CARD) || "null"); } catch {}
-  if (stored?.key === ctx.key && stored.done) { // back from the dialogue: its review, handed in
+  if (stored?.key === ctx.key && stored.done) { // back from the dialogue: its review, submitted
     sessionStorage.removeItem(GUIDED_CARD);
-    body.innerHTML = `${scene}<div class="pg-working"><span class="spark spin">${ICONS.spark}</span>Handing in your dialogue…</div>`;
+    body.innerHTML = `${scene}<div class="pg-working"><span class="spark spin">${ICONS.spark}</span>Submitting your dialogue…</div>`;
     (async () => {
       const r = await de("session/" + stored.done).catch(() => null);
       const d = r?.debrief, turns = d?.turns || [];
@@ -523,7 +523,7 @@ function dialogue(body, spec, ctx) {
       const hand = async () => {
         try { await ctx.submit(result); } catch (e) {
           toast(e.message);
-          body.innerHTML = `${scene}<button type="button" class="btn primary">Hand it in again</button>`;
+          body.innerHTML = `${scene}<button type="button" class="btn primary">Submit it again</button>`;
           $("button", body).onclick = hand;
         }
       };
@@ -541,7 +541,7 @@ function dialogue(body, spec, ctx) {
     sessionStorage.setItem(GUIDED_CARD, JSON.stringify({ key: ctx.key, back: location.hash, src: ctx.src,
       spec: { title: spec.title, level: spec.level, setting_en: spec.setting_en, role: spec.role, opener: spec.opener, beats: spec.beats } }));
     // (Tandem: the card's own dialogue, named in its address (card=<day>.<n>), so the panel runs it in the card's place,
-    // the canvas's box, and draws the canvas again when it comes back, which hands the review in: teacher-mode.js pageKey)
+    // the canvas's box, and draws the canvas again when it comes back, which submits the review: teacher-mode.js pageKey)
     const tm = /^#\/de\/tandem\/cards\/(\d{4}-\d{2}-\d{2})\/(\d+)$/.exec(location.hash);
     location.hash = `#/de/speak?mode=guided&help=${help}${tm ? `&card=${tm[1]}.${tm[2]}` : ""}`;
   };

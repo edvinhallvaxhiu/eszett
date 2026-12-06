@@ -51,7 +51,7 @@ function pad(host, spec, ctx, { onTimeUp } = {}) {
   keepOf(ctx)?.set(null, said());
   requestAnimationFrame(size);
   let over = false;
-  // (at zero: checked as it stands; in Tandem its report waits for the learner's Hand in, kit.js cardTimer)
+  // (at zero: checked as it stands; in Tandem its report waits for the learner's Submit, kit.js cardTimer)
   const clock = spec.timer ? timer($(".wr-timer", host), spec.timer, { onEnd: () => { over = true; ta.readOnly = true; ctx.timeUp?.(); onTimeUp?.(); } }) : null;
   return {
     text: () => ta.value.trim(),

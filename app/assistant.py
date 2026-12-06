@@ -19,7 +19,7 @@ language/app/agentic.py, has them all):
   on_turn(thread, role, text, origin[, receipts])
                                         a user message was written to the process ("user"), or a reply ended
                                         ("assistant", with its whole text): the Coach keeps its conversation's log.
-                                        receipts: what an app message handed in (page["receipts"], receipts_of), only
+                                        receipts: what an app message submitted (page["receipts"], receipts_of), only
                                         when it has some
   on_turn_lost(thread)                  the message on_turn("user") told of never reached Claude (the turn ended in an
                                         error, the process exited, the watch or Stop ended it before any answer came):
@@ -63,7 +63,7 @@ WEB = ["WebSearch"] + [f"WebFetch(domain:{d})" for d in DOCS]
 # a bare "Read" would let dontAsk approve reading any file on the disk.
 
 
-# An app message's receipts (Tandem: what the learner handed in, drawn on their side of the chat), as the page sends
+# An app message's receipts (Tandem: what the learner submitted, drawn on their side of the chat), as the page sends
 # them: at most 8, each a few short fields. Anything else is left out; they are shown, never sent to Claude.
 RECEIPT_TEXT = {"kind": 24, "title": 120, "what": 80, "result": 120, "href": 200}
 
@@ -362,7 +362,7 @@ class Assistant:
         was started under, _adopt).
         origin: "app" for a message the app sends itself (a rejected card or block to fix)."""
         page = page or {}
-        receipts = receipts_of(page.get("receipts")) if origin else []  # (only the app's own messages hand something in)
+        receipts = receipts_of(page.get("receipts")) if origin else []  # (only the app's own messages submit something)
         with self.lock:
             if self.busy:
                 raise RuntimeError("The assistant is still answering.")

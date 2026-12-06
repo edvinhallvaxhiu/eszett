@@ -209,14 +209,14 @@ export function learnBtns(today, all) {
 }
 export const batchFor = (btn, today, unseen) => (btn.dataset.learn === "more" ? unseen.slice(0, ANYWAY) : today.batch);
 // A batch of words that just ended (its page's key: unit:<id>, pack:<id>), so the page the router draws again after it
-// offers Tandem's Hand in under its buttons: there only, the batch's natural end, not on every visit to the page.
+// offers Tandem's Submit under its buttons: there only, the batch's natural end, not on every visit to the page.
 let justEnded = "";
 export const batchEnded = (key) => { justEnded = key; };
 export const afterBatch = (key) => { const was = justEnded === key; justEnded = ""; return was; };
 
 /** Meet each word (hear it, see it in use), then produce it from the English; the first try sets its first review.
     how: {intro (hidden meanwhile), post(results, extra) → promise of the server's answer, done(the last answer)}. The
-    last save says the batch ended (extra: end, the batch's count, its active seconds), so Tandem's Hand in can say the
+    last save says the batch ended (extra: end, the batch's count, its active seconds), so Tandem's Submit can say the
     batch finished and how long it took (agentic.py ACTIVITY "words"); the teacher hears of it when the learner hands
     the page's work in. */
 export function learnSession(host, how, batch) {
@@ -339,7 +339,7 @@ function grammar(body, ctx) {
   // (Answered before the step shrank to its core exercises: already enough, with nothing left to trigger it.)
   if (count >= Math.ceil(total * 0.8) && !ctx.d.status.done.includes("grammar")) { ctx.d.status.done.push("grammar"); ctx.markDone("grammar"); }
   // (the 80% mark is a milestone, not the end: the learner usually goes on; Tandem's teacher hears of it with the
-  // page's work when the learner hands it in, or in passing with their next message)
+  // page's work when the learner submits it, or in passing with their next message)
   const answer = async (key, r, topic) => {
     const first = answered[key] === undefined;
     answered[key] = r.ok;
@@ -454,7 +454,7 @@ function read(body, ctx) {
     const host = document.createElement("div"); qs.appendChild(host);
     exercise(host, q, { n: i + 1, onResult: (r) => {
       results[i] = r.ok;
-      // (each question, for Tandem: the text can be handed in midway, and its teacher sees how far they are)
+      // (each question, for Tandem: the text can be submitted midway, and its teacher sees how far they are)
       de(`unit/${id}/read/answer`, { ...answerOf(r), i, ok: r.ok }).catch(() => {});
       const answered = results.filter((x) => x !== null).length, right = results.filter(Boolean).length;
       if (answered === t.questions.length && !reported) {
@@ -655,7 +655,7 @@ function realStep(body, ctx) {
   const u = { ...ctx.u, real: ctx.u.real || [] }, pod = d.podcast || { lessons: [], listened: {} };
   const done = (d.progress.real ||= {});
   let catchUp = false, busy = false; // (busy: one tick at a time, so answers can't cross)
-  // (in Tandem, once something here was marked done or ticked in this visit: the offer to hand it in, at the step's end)
+  // (in Tandem, once something here was marked done or ticked in this visit: the offer to submit it, at the step's end)
   let marked = false;
   const spot = () => { const h = marked ? handInSpot() : ""; return h && `<span class="spacer"></span>${h}`; };
   const offer = () => {
@@ -711,12 +711,12 @@ function realStep(body, ctx) {
       busy = true;
       try {
         const was = pod.listened[x.id];
-        const all = await podTick(x, was, catchUp, id); // (the unit's: in Tandem, this page's to hand in)
+        const all = await podTick(x, was, catchUp, id); // (the unit's: in Tandem, this page's to submit)
         pod.listened = Object.fromEntries(pod.lessons.filter((l) => all[l.id]).map((l) => [l.id, all[l.id]]));
         $(".pod-card", body).innerHTML = podHtml(); // (its card alone: a form open on an item above keeps what's typed)
         $(`[data-pod="${x.id}"] .pod-tick`, body)?.focus({ preventScroll: true });
         setCtx();
-        if (!was && !catchUp) offer(); // (heard before this app: nothing done today, nothing to hand in)
+        if (!was && !catchUp) offer(); // (heard before this app: nothing done today, nothing to submit)
       } catch (err) { toast(err.message); }
       busy = false;
       return;

@@ -114,7 +114,7 @@ export async function render(view, mode = "") {
     context(c, st);
   };
   const finish = () => {
-    // (Tandem: the sitting reached its end, which the learner's Hand in tells the teacher, offered under its buttons)
+    // (Tandem: the sitting reached its end, which the learner's Submit tells the teacher, offered under its buttons)
     sittingDone({ what: "review", n: done, wrong: done - right, secs: activeSecs() - from, href: "#/de/review" });
     studyKind("browse"); // (the summary: the reviewing is over)
     refreshBadges();

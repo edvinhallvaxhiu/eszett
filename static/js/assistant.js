@@ -154,17 +154,17 @@ export async function ask(text, opts = {}) {
 /** A message from the app itself to the conversation on screen (the Playground reporting a submitted card). While an
     answer is still coming it waits for it, and goes only if that conversation is still the one on screen. text may be
     a function, called when the message goes (so what it says, like the time, is as of then). extra: keys added to the
-    message's context (Tandem's report: how far it reported, reported_upto, or which page's work it hands in and how
-    far, handed_in; the server notes them only once the message is sent), and `receipts`: what the message hands in,
+    message's context (Tandem's report: how far it reported, reported_upto, or which page's work it submits and how
+    far, handed_in; the server notes them only once the message is sent), and `receipts`: what the message submits,
     drawn on the learner's side of the chat (receiptsEntry), never sent to Claude.
     -> a promise of whether the message reached the server (false: it failed, or was dropped from the queue because its
-    conversation is no longer on screen), so Tandem's Hand in can offer the work again (teacher-mode.js handIn). */
+    conversation is no longer on screen), so Tandem's Submit can offer the work again (teacher-mode.js handIn). */
 const queued = [];
-// (a Tandem report: the app's message that says how far it reported, or what the learner's Hand in covered)
+// (a Tandem report: the app's message that says how far it reported, or what the learner's Submit covered)
 const isReport = (q) => q.origin === "app" && typeof q.text === "string" && (Number.isFinite(q.extra?.reported_upto) || Array.isArray(q.extra?.handed_in));
 export function tell(text, key = shown, origin = "canvas", extra = null) {
   if (chat.busy) {
-    // Two reports (or hand-ins) waiting for the same answer go as one: sent apart, the first would carry only its own
+    // Two reports (or submissions) waiting for the same answer go as one: sent apart, the first would carry only its own
     // cursor, so the second's work would also go with it as since_last_time and be told twice. The earlier one's
     // "where it stands" is left to the later one's, which is newer; their receipts stack in one group.
     return new Promise((done) => {
@@ -247,7 +247,7 @@ function pagePayload() {
   const payload = { label: ctx.label, context: off ? null : ctx.context, timed: !!ctx.timed && !chat.roleplay };
   payload.context = tutorContext(ctx, off);
   // Tandem: the card on stage, what it is (the page's sections are its page's), and for a page card its page, whose work
-  // since its last hand-in the server adds (agentic.py Coach.context_block puts the panel's line first among the page's)
+  // since its last submission the server adds (agentic.py Coach.context_block puts the panel's line first among the page's)
   if (isAg(shown) && payload.context) Object.assign(payload.context, tandemContext());
   if (chat.roleplay) {
     payload.roleplay = chat.roleplay.mode;
@@ -280,12 +280,12 @@ async function send(text, origin = null, extra = null) {
   if (!text) return false;
   if (chat.busy) { toast("Wait for the current answer, or press stop"); return false; }
   // Tandem: the day's first message waits for the day's plan, so the teacher's first reply already has its tasks; one
-  // from the app too (a card handed in, a report), drawn as it will be meanwhile.
+  // from the app too (a card submitted, a report), drawn as it will be meanwhile.
   if (isAg(shown) && !(await waitForPlan(text, origin, extra))) return false;
   // The learner (or the canvas, or Teacher mode's report of their work) spoke: the app may ask for fixes again.
   const report = isAg(shown) && /^\[App\]/.test(text);
   if (origin !== "app" || report) fixTries = 0;
-  // (a report or a hand-in went to the teacher: the rail's ticks say it; `handed`, the pages a hand-in alone covered)
+  // (a report or a submission went to the teacher: the rail's ticks say it; `handed`, the pages a submission alone covered)
   const handed = Array.isArray(extra?.handed_in) && !Number.isFinite(extra?.reported_upto) ? extra.handed_in.map((h) => h?.scope) : null;
   if (report) window.dispatchEvent(new CustomEvent("teacher-report", { detail: { handed } }));
   const ending = !origin && !!chat.roleplay && text.length <= 80 && RP_END_RX.test(text);
@@ -346,7 +346,7 @@ async function waitForPlan(text, origin = null, extra = null) {
   const proceed = await new Promise((resolve) => {
     let poll = null, timer = null;
     const done = (v) => { document.removeEventListener("server-event", onEv); clearInterval(poll); clearTimeout(timer); planHold = null; resolve(v); };
-    // (the plan landed, or its run ended without one: an event that says `planned`; the plan tools' refresh, a hand-in's
+    // (the plan landed, or its run ended without one: an event that says `planned`; the plan tools' refresh, a submission's
     // claim or a page opened are other de.agentic events, and don't end the wait)
     const onEv = (e) => { const { type, data } = e.detail; if (type === "de.agentic" && data.profile === pid && "planned" in data) done(true); };
     document.addEventListener("server-event", onEv);
@@ -639,7 +639,7 @@ function cardOf(part) {
 // (the card's name alone: what the result adds for the teacher is left out, agentic.py _unseen, _set_aside, _first_handin)
 // (a note clipped in an older log, its bracket never closed, goes too)
 const bareTitle = (t) => String(t || "").replace(/ \(no window of the app is open right now.*$/, "").replace(/\. Set aside: .*$/, "")
-  .replace(/\. They haven't handed anything in yet: .*$/, "")
+  .replace(/\. They haven't (?:submitted anything|handed anything in) yet: .*$/, "")
   .replace(/ \(its photo is being found\)$/, "").replace(/ \(a view beside the chat, not a card of the day\)$/, "");
 /** What a pill says and is named: "Der neue Nachbar · Essay · A2", "Open card 1: Der neue Nachbar"; a page card's
     "Hallo! · Words", "Open card 3: Hallo! · Words". */
@@ -971,9 +971,9 @@ function appEvent(entry) {
   return div;
 }
 
-/* ================= Tandem: what the learner handed in =================
-   A report of something the learner handed in (their Hand in, ag/report's submissions, a card from the canvas, Do it
-   again) belongs to their side of the chat: one receipt per thing handed in, right-aligned on the user bubble's
+/* ================= Tandem: what the learner submitted =================
+   A report of something the learner submitted (their Submit, ag/report's submissions, a card from the canvas, Do it
+   again) belongs to their side of the chat: one receipt per thing submitted, right-aligned on the user bubble's
    surface, stacked in one group when
    several came together. Its first line says what it was in the learner's words, the second how it went (a score
    badge, a short result, the time they were at it). It opens what it was (a card on its own day). "Details" shows
@@ -986,16 +986,18 @@ function receiptHtml(r) {
   const again = r.kind === "again", ready = r.kind === "ready";
   const pc = typeof r.score === "number" ? Math.round(r.score * 100) : null;
   const time = r.secs >= 1 ? fmtSecs(r.secs) : "";
+  // (a section card's title names its section already, "Hallo! · Grammar": its kind isn't said a second time)
+  const kindSaid = !!r.what && String(r.title || "").split(" · ").includes(r.what);
   const head = again ? `Doing again: ${r.title}` : ready ? `${r.title} · ${r.what} is ready`
-    : [r.title, r.what].filter((x, i, a) => x && a.indexOf(x) === i).join(" · ");
+    : [r.title, kindSaid ? "" : r.what].filter((x, i, a) => x && a.indexOf(x) === i).join(" · ");
   const bits = [r.result, time].filter(Boolean);
-  // (its accessible name, one sentence: "Handed in Die neue Nachbarin (guided dialogue): 40%, 2 of 5 turns, 2 right, 6 min. Opens it.")
+  // (its accessible name, one sentence: "Submitted Die neue Nachbarin (guided dialogue): 40%, 2 of 5 turns, 2 right, 6 min. Opens it.")
   const low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
-  const what = r.what && r.what !== r.title ? ` (${low(r.what)})` : "";
+  const what = r.what && r.what !== r.title && !kindSaid ? ` (${low(r.what)})` : "";
   const how = [pc != null ? `${pc}%` : "", ...bits].filter(Boolean).join(", ").replace(/ · /g, ", ");
   const opens = r.href ? (again ? " Opens the new card." : " Opens it.") : "";
   const said = again ? `Doing again: ${r.title}${what}.${opens}` : ready ? `${r.title}, ${low(r.what || "")} is ready${how ? `: ${how}` : ""}.${opens}`
-    : `Handed in ${r.title || r.what}${what}${how ? `: ${how}` : ""}.${opens}`;
+    : `Submitted ${r.title || r.what}${what}${how ? `: ${how}` : ""}.${opens}`;
   // (a link names itself by its label; one without an address is a labelled group, as a plain span's label isn't read)
   const tag = r.href ? "a" : "span";
   return `<${tag} class="receipt${again ? " again" : ""}"${r.href ? ` href="${esc(r.href)}"` : ` role="group"`} aria-label="${esc(said)}">
@@ -1706,7 +1708,7 @@ function renderEntry(entry) {
     div.innerHTML = `<span class="spark">${ICONS.spark}</span>${c.done ? `Conversation compacted${c.before && c.after ? ` · ${tokens(c.before)} → ${tokens(c.after)} tokens` : ""}` : entry.meta ? "Compaction stopped" : "Compacting the conversation…"}`;
     return div;
   }
-  // Teacher mode: what the learner handed in is a receipt on their side; the app's other reports are an event line (and
+  // Teacher mode: what the learner submitted is a receipt on their side; the app's other reports are an event line (and
   // so are reports from before receipts); its requests to fix a block are the line below, as elsewhere.
   if (entry.role === "user" && isAg(shown) && entry.receipts?.length) return receiptsEntry(entry);
   if (entry.role === "user" && isAg(shown) && (entry.origin === "app" || entry.origin === "canvas") && !/^\[From the app/.test(entry.text || "")) return appEvent(entry);
@@ -1797,7 +1799,7 @@ function retryReply(entry) {
   chat.entries.splice(i - 1, 2);
   persist();
   renderChat();
-  // (an app's message goes again with what it carried: its receipts, and what it reported or handed in)
+  // (an app's message goes again with what it carried: its receipts, and what it reported or submitted)
   send(asked.text, asked.origin, asked.extra || (asked.receipts?.length ? { receipts: asked.receipts } : null));
 }
 

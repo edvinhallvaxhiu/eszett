@@ -175,6 +175,8 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 /* (the chat is Tandem: no label for whose it is or what it sees, and the model's name in place of the menu's dots) */
 #app.teacher-mode :is(#as-who, #ctx-chip, #as-menu-btn) { display: none; }
 #app.teacher-mode .as-head .icon-btn { width: var(--ctl-sm); height: var(--ctl-sm); border-radius: var(--r-item); }
+/* (the model's name is one of the three: the same height and corners as the two icons beside it) */
+#app.teacher-mode #tm-model { height: var(--ctl-sm); padding: 0 8px; border-radius: var(--r-item); }
 #app.teacher-mode #tm-plan[aria-pressed="true"] { background: var(--hover); color: var(--text); }  /* (the plan is the view in the panel) */
 #app.teacher-mode.tm-open #tm-pane-head {
   display: flex; align-items: center; gap: 8px; flex: none; padding: 0 12px; font-size: var(--fs-footnote); color: var(--muted);
@@ -202,8 +204,8 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
   .tm-back-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 #tm-pane-head .icon-btn { flex: none; width: var(--ctl-sm); height: var(--ctl-sm); border-radius: var(--r-item); }
-/* A page card's Hand in (teacher-mode.js paintHandIn): in the card's own foot, under its page, at its right, shown only
-   while there is something to hand in, with what it would send ("· 12 exercises") while the card has the room; narrower,
+/* A page card's Submit (teacher-mode.js paintHandIn): in the card's own foot, under its page, at its right, shown only
+   while there is something to submit, with what it would send ("· 12 exercises") while the card has the room; narrower,
    the word alone. The page's own offer at its natural end (common.js handInSpot) is a quiet ghost button beside its next
    actions, or on a line of its own below them. */
 #view > .tm-card { flex: 1; min-height: 0; display: flex; flex-direction: column; container: tm-card / inline-size; }
@@ -211,7 +213,7 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 .tm-card-foot { flex: none; display: flex; justify-content: flex-end; padding: 8px 16px 12px; }
 .tm-handin { height: var(--ctl-sm); padding: 0 10px; }
 .tm-handin:focus-visible, .tm-handin-inline:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-/* ("Handing in…", then "Handed in": aria-disabled, so a keyboard press keeps its focus, and still readable meanwhile) */
+/* ("Submitting…", then "Submitted": aria-disabled, so a keyboard press keeps its focus, and still readable meanwhile) */
 .tm-handin[aria-disabled="true"], .tm-handin[aria-disabled="true"]:hover { opacity: 1; background: var(--act); border-color: var(--act); }
 .tm-handin svg { width: var(--icon-sm); height: var(--icon-sm); }
 @container tm-card (max-width: 420px) { .tm-handin-n { display: none; } }
@@ -235,22 +237,8 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 #tm-rail-box .pg-rail { position: static; max-height: none; min-height: 0; flex: 0 1 auto; }
 /* (the rail is as wide as the calendar's button above it and sits under it: each line centred on the icon) */
 #tm-rail-box .pg-tick { justify-content: center; width: var(--ctl-sm); padding: 0; }
-/* A page card's tick: its kind's icon, small, and its state: a dot while it has something to hand in, a ring when the
-   section it counts for is ready, a check once the teacher marked it done (or, quieter, once it was handed in). The one
-   on stage in the accent colour, as the lines. A card the teacher opened that the learner hasn't seen yet (a narrow
-   window): a dot beside its tick. */
-.pg-tick.page { position: relative; height: 18px; color: var(--muted); }
-.pg-tick-ic { display: inline-flex; }
-.pg-tick-ic svg { width: 12px; height: 12px; }
-.pg-tick.page:hover { color: var(--text-2); }
-.pg-tick.page.on { color: var(--accent); }
-.pg-tick.page::after { content: ""; position: absolute; right: 2px; top: 1px; width: 6px; height: 6px; border-radius: 50%; }
-.pg-tick.page.s-pending::after { background: var(--act); }
-.pg-tick.page.s-ready::after { box-shadow: inset 0 0 0 1.5px var(--act); }
-.pg-tick.page.s-done::after, .pg-tick.page.s-handed::after { width: 7px; height: 7px; right: 1px; top: 0; border-radius: 0; background: var(--act-text);
-  -webkit-mask: var(--tick-check) center / contain no-repeat; mask: var(--tick-check) center / contain no-repeat; }
-.pg-tick.page.s-handed::after { background: var(--muted); }
-.pg-tick { --tick-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+/* A page card's tick is a line like any card's (its kind and state are in the tip). A card the teacher opened that the
+   learner hasn't seen yet (a narrow window): a dot beside its tick. */
 .pg-tick.fresh { position: relative; }
 .pg-tick.fresh::before { content: ""; position: absolute; left: -4px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--act); }
 #tm-days.on { color: var(--act-text); }
@@ -303,7 +291,7 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 .pg-tip-row :is(.pg-live-dot, .pg-badge, .level-badge, .pg-tip-check) { flex: none; }
 .pg-tip-check, .pg-tip-ic { display: inline-flex; color: var(--muted); }
 .pg-tip-ic svg { width: var(--icon-sm); height: var(--icon-sm); }
-.pg-tip-row .pg-tip-said { flex: none; color: var(--muted); }  /* (a page card's state in words: "12 exercises to hand in") */
+.pg-tip-row .pg-tip-said { flex: none; color: var(--muted); }  /* (a page card's state in words: "12 exercises to submit") */
 .pg-tip-check svg { width: var(--icon-sm); height: var(--icon-sm); }
 /* A card of the teacher's in the chat: one pill, one line tall, that is first the card being written (three dots
    turning, a light circling its hairline) and then, settled, the link to the card; a page it opened is the same pill
@@ -554,7 +542,7 @@ html.desktop-shell #tm-pane-head button { -webkit-app-region: no-drag; }
 .app-event-line:is(:hover, :focus-visible) .chev, .app-event.open .chev { opacity: 1; }
 .app-event.open .chev { transform: rotate(90deg); }
 .app-event-full { margin-left: 20px; max-height: 280px; overflow: auto; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--surface-2); color: var(--text-2); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
-/* Tandem: what the learner handed in (assistant.js receiptsEntry). One receipt per thing, on their side of the chat and
+/* Tandem: what the learner submitted (assistant.js receiptsEntry). One receipt per thing, on their side of the chat and
    on the user bubble's surface; several that came together stack in one group. Its first line is what it was, the
    second how it went; it opens what it was. "Details" shows what the teacher was told. */
 .msg.receipts { gap: 4px; }

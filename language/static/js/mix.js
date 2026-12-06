@@ -27,7 +27,7 @@ export async function render(view, uid, tryAt) {
   exerciseRunner($("#mix-run", view), d.items, { answered: {}, count: (t) => { $("#mix-count", view).textContent = t; },
     onAnswer: (i, r) => {
       results[i] = r.ok;
-      // (each answer, for Tandem: the review can be handed in midway, and its teacher sees how far they are)
+      // (each answer, for Tandem: the review can be submitted midway, and its teacher sees how far they are)
       de(`mix/${uid}/answer`, { ...answerOf(r), i, ok: r.ok }).catch(() => {});
     },
     end: async (el) => {
@@ -35,7 +35,7 @@ export async function render(view, uid, tryAt) {
       if (!n) { el.innerHTML = `<a class="btn next-step" href="#/de/path">The course</a>`; return; }
       const right = Object.values(results).filter(Boolean).length;
       const missed = [...new Set(Object.entries(results).filter(([, ok]) => !ok).map(([i]) => d.items[i].topic))];
-      el.innerHTML = `${missed.length ? `<p class="muted small">To look at again: <b>${missed.map(esc).join(", ")}</b></p>` : ""}<a class="btn primary next-step" href="#/de/path">The course${ICONS.arrowRight}</a>${handInSpot()}`; // (in Tandem: hand it in; the teacher decides what's next)
+      el.innerHTML = `${missed.length ? `<p class="muted small">To look at again: <b>${missed.map(esc).join(", ")}</b></p>` : ""}<a class="btn primary next-step" href="#/de/path">The course${ICONS.arrowRight}</a>${handInSpot()}`; // (in Tandem: submit it; the teacher decides what's next)
       if (posted) return; // (back and on to the end again: counted once)
       posted = true;
       ended = true;
