@@ -215,9 +215,31 @@ const CHAT_PURIFY = { FORBID_TAGS: ["img", "picture", "source", "video", "audio"
 // Bold inside a word (mein**en**, Bund**es**land) is lost in marked when the word sits in italics: as <b> it holds.
 const inWordBold = (t) => t.replace(/(?<=[\p{L}-])\*\*([^*\s|]+?)\*\*|\*\*([^*\s|]+?)\*\*(?=[\p{L}-])/gu, (_, a, b) => `<b>${a ?? b}</b>`);
 const WORDS_ONLY = { ALLOWED_TAGS: ["p", "b", "i", "em", "strong", "code", "br", "ul", "ol", "li"], ALLOWED_ATTR: [] }; // opts.wordsOnly: text Claude wrote, shown in the page itself
+/** The chat's table (app.css .md-table): a rounded box with the table in a sideways scroller; a header row with nothing
+ *  in it is left out (no empty band), and a table with neither a header nor a row is nothing. Columns keep marked's
+ *  align. Only the chat's replies get it (codeActions "chat"): pages, sheets and cards keep their own tables. Written as
+ *  marked writes a table, so a streaming reply's rows land in the same body each time (assistant.js patchEntry appends
+ *  them where they are); what a cell gets depends on that cell alone (and the box on the header's column count), so a
+ *  row is drawn the same when the rows after it come. A short cell (a word or a few: "der Mann", "he / she / it is")
+ *  stays on one line; a longer one wraps, never narrower than its length asks for (mt-long, mt-xl): past that the table
+ *  scrolls. A table of one or two columns keeps them within its box (mt-few), so a pair of sentences wraps, not scrolls. */
+function chatTable(header, body) {
+  const plain = (html) => html.replace(/<[^>]*>/g, "").replace(/&[#\w]+;/g, "x").trim();
+  if (!plain(header) && !body.trim()) return "";
+  const head = plain(header) ? `<thead>\n${header}</thead>\n` : "";
+  body = body.replace(/<td([^>]*)>([\s\S]*?)<\/td>/g, (cell, attrs, html) => {
+    const n = plain(html).length, size = n <= 20 ? "mt-short" : n > 100 ? "mt-xl" : n > 48 ? "mt-long" : "";
+    return size ? `<td${attrs} class="${size}">${html}</td>` : cell;
+  });
+  const few = (header.match(/<th[\s>]/g) || []).length <= 2 ? " mt-few" : "";
+  return `<div class="md-table${few}"><div class="md-table-scroll"><table>\n${head}${body ? `<tbody>${body}</tbody>` : ""}</table></div></div>\n`;
+}
+const CHAT_MD = new marked.Renderer();
+CHAT_MD.table = chatTable;
 export function renderMarkdown(text, opts = {}) {
   const src = opts.inWordBold ? inWordBold(text || "") : text || "";
-  const html = DOMPurify.sanitize(marked.parse(src), opts.wordsOnly ? WORDS_ONLY : { ADD_ATTR: ["target"], ...(opts.codeActions === "chat" || opts.noMedia ? CHAT_PURIFY : {}) });
+  const md = marked.parse(src, opts.codeActions === "chat" ? { renderer: CHAT_MD } : undefined);
+  const html = DOMPurify.sanitize(md, opts.wordsOnly ? WORDS_ONLY : { ADD_ATTR: ["target"], ...(opts.codeActions === "chat" || opts.noMedia ? CHAT_PURIFY : {}) });
   const tpl = document.createElement("template");
   tpl.innerHTML = html;
   tpl.content.querySelectorAll("a[href]").forEach((a) => {

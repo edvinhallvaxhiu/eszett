@@ -1486,11 +1486,13 @@ async function applyExplainers(entry, key, canFix) {
   scheduleFrame();
 }
 
-/** A reply's ```explainer blocks as what the chat shows: a line while being written, then a slot its frame goes in. */
-function explainerSlots(text, ready) {
+/** A reply's ```explainer blocks as what the chat shows: nothing while being written (the working line says it), then a
+ *  slot its card goes in once it's saved. (The slot is there, hidden, from the block's end on, so what follows it keeps
+ *  its place among the reply's blocks: a table after it stays the same element, patchEntry.) */
+function explainerSlots(text) {
   let i = -1;
   return text
-    .replace(EX_RX, () => { i++; return ready ? `\n<div data-ex-slot="${i}"></div>\n` : ""; })
+    .replace(EX_RX, () => { i++; return `\n<div data-ex-slot="${i}"></div>\n`; })
     .replace(/```explainer[ \t]*\n[\s\S]*$/, "");
 }
 
@@ -1503,7 +1505,7 @@ function mountExplainers(md, part, entry) {
     const source = blocks[+slot.dataset.exSlot] || "";
     let card = null;
     try { card = JSON.parse(/^\s*<!--\s*card\s*(\{[\s\S]*?\})\s*-->/.exec(source)[1]); } catch {}
-    if (!card || !(entry.exSaved || []).includes(source)) return slot.remove(); // only a card that's there to open
+    if (!card || !(entry.exSaved || []).includes(source)) { slot.hidden = true; return; } // only a card that's there to open
     slot.className = "ex-chat";
     slot.innerHTML = `<span class="level-badge lv-${esc(card.level)}">${esc(card.level)}</span><b class="ex-chat-text" title="${esc(card.summary || "")}">${esc(card.title)}</b><a class="btn small ghost" href="#/de/grammar/cards/${esc(card.id)}">Open in Grammar</a>`;
   });
@@ -1535,6 +1537,7 @@ const EX_DONE = (text) => !text.replace(EX_RX, "").includes("```explainer");
 const revealed = new WeakMap();
 const streaming = new Map();
 const entryEls = new WeakMap();
+const mdPart = new WeakMap(); // a reply's .md -> its text part (renderEntry; patchEntry keeps that .md)
 const dirtyEntries = new Set();
 let frame = false, lastFrameAt = 0;
 
@@ -1560,8 +1563,9 @@ function tick(now) {
       continue;
     }
     // At least ~60 chars/s, and fast enough to drain any backlog in ~400ms.
-    revealed.set(part, Math.min(target, shown + Math.max(dt * 0.06, (backlog * dt) / 400)));
-    dirtyEntries.add(entry);
+    const next = Math.min(target, shown + Math.max(dt * 0.06, (backlog * dt) / 400));
+    revealed.set(part, next);
+    if (Math.floor(next) !== Math.floor(shown)) dirtyEntries.add(entry); // (a fast screen's frame with no new character: not drawn again)
   }
   syncChat();
   if (streaming.size) { lastFrameAt = now; scheduleFrame(); } else lastFrameAt = 0;
@@ -1589,13 +1593,16 @@ function contextNote(entry) {
    The revealed text is cut anywhere: mid-fence, mid-bold, mid-link, a table's header without its separator yet. Before
    it's rendered, what's incomplete is held back or closed, so the reply never shows raw markdown for a frame: a fence
    still arriving at the very end (```ca, a block about to start) is held until its line is in; a heading or list marker
-   alone, a line of only dashes (a rule, or a heading's underline, still coming), a table until its separator row is
-   whole (as many cells as its header: marked needs all of them), and its last row until it's whole; an unclosed [link
+   alone (a number alone too: "1" may be "1. "), a line of only dashes (a rule, or a heading's underline, still coming), a table until its separator row (as
+   many cells as its header: marked needs all of them) and its first row are whole, and its last row until it's whole
+   (all its cells closed, not just the one before: rows only ever come, whole, so the chat's table component can append
+   them where they are, see patchEntry; in a quote or on a list marker's line too); an unclosed [link
    or (target) shows as plain text; an open `code`, **bold**, *italic*, __bold__, _italic_ or ~~struck~~ span is closed
    at the end, the innermost first (*italic* inside **bold** is "*…***", never "**…*"), or a marker with nothing after
    it yet dropped. Inside an unclosed ordinary code fence nothing changes: marked shows it as code to the end. Cheap:
-   only the last paragraph is looked at. A finished reply is never settled. */
-const CELLS = (row) => row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|");
+   only the last paragraph is looked at. A finished reply is never settled, but one stopped or interrupted is: it stays
+   as it was shown when it was cut, not with a half row or a header alone. */
+const CELLS = (row) => row.trim().replace(/^\|/, "").replace(/(?<!\\)\|$/, "").split(/(?<!\\)\|/); // (an escaped \| is in a cell)
 /** The spans still open at the end of `text` (code spans taken out), outermost first: ["**", "*"]. A marker that
  *  can open (something not blank after it) opens; one that can close (something not blank before it) closes the
  *  innermost span of its kind. A star or an underscore inside a word (Lehrer*innen, snake_case) and a list's bullet are
@@ -1628,21 +1635,33 @@ function settleStream(text) {
   const cut = text.lastIndexOf("\n\n");
   const head = text.slice(0, cut + 1), lines = text.slice(cut + 1).split("\n");
   // (a line with only its marker so far: a heading's #, a list's bullet or number, a rule's or an underline's dashes, a
-  // quote's >, a lone backslash)
-  const bare = (l) => /^\s*(#{1,6}|[-*+]|\d+[.)]|[-=_*]{2,}|>|\\)?\s*$/.test(l) || /^\s*([-*+]|\d+[.)])\s+(\*{1,3}|_{1,3}|~~)\s*$/.test(l);
+  // quote's >, a lone backslash; a number alone, which may be a numbered list's start)
+  const bare = (l) => /^\s*(#{1,6}|[-*+]|\d+[.)]?|[-=_*]{2,}|>|\\)?\s*$/.test(l) || /^\s*([-*+]|\d+[.)])\s+(\*{1,3}|_{1,3}|~~)\s*$/.test(l);
   const end = () => { while (lines.length && lines[lines.length - 1] === "") lines.pop(); };
+  // (a last line of only spaces is the next line's indent arriving, in a list item's table: the line before it is whole)
+  if (lines.length > 1 && !lines[lines.length - 1].trim()) lines[lines.length - 1] = "";
   const trail = lines[lines.length - 1] === "" ? "\n" : ""; // (the line break after a whole line: kept)
   end();
   if (lines.length && bare(lines[lines.length - 1]) && lines[lines.length - 1].trim()) lines.pop();
-  // A table: held until its separator row is whole, then shown row by row (the row coming in once it's whole).
-  let t = lines.length;
-  while (t > 0 && /^\s*\|/.test(lines[t - 1])) t--;
-  if (t < lines.length) {
-    const rows = lines.slice(t), n = CELLS(rows[0]).length;
-    const sep = rows.length > 1 && CELLS(rows[1]).length === n && CELLS(rows[1]).every((c) => /^\s*:?-+:?\s*$/.test(c))
-      && (rows.length > 2 || trail || /\|\s*$/.test(rows[1]));
-    if (!sep) lines.length = t;
-    else if (rows.length > 2 && !trail && !/\|\s*$/.test(rows[rows.length - 1])) lines.pop();
+  // A table: held until its header, its separator and its first row are whole, then shown row by row, each row once
+  // it's whole: its line has ended, or it has the pipe that closes its last cell (more pipes than the header has cells;
+  // a pipe after each cell so far is not the end, and cells past the header's are dropped by marked). A row shown never
+  // changes or goes again. (Lines after a table's rows, with no blank line between, are more rows to marked: the last
+  // one too waits for its line's end.)
+  // (a table in a quote, or on a list marker's line: its lines as the table sees them, the > and the marker taken off)
+  const inner = lines.map((l) => l.replace(/^\s*(?:>\s?)*(?:(?:[-*+]|\d+[.)])\s+)?/, "")), pipe = (k) => /^\s*\|/.test(inner[k]);
+  let e = lines.length, t;
+  while (e > 0 && !pipe(e - 1)) e--;
+  for (t = e; t > 0 && pipe(t - 1); t--);
+  if (e > t) {
+    // (the lines after the last pipe line, to the paragraph's end, are rows of its table too)
+    const rows = inner.slice(t), n = CELLS(rows[0]).length;
+    const sep = e - t > 1 && CELLS(rows[1]).length === n && CELLS(rows[1]).every((c) => /^\s*:?-+:?\s*$/.test(c));
+    // (more unescaped pipes than the header has cells: every cell marked keeps is closed, and the rest it drops)
+    const whole = (k) => k < rows.length - 1 || !!trail || (/^\s*\|/.test(rows[k]) && (rows[k].match(/(?<!\\)\|/g) || []).length > n);
+    if (!sep) { if (e === lines.length) lines.length = t; } // (pipe lines at the end may be a table's start; text after them: no table)
+    else if (rows.length < 3 || !whole(2)) lines.length = t;
+    else if (!whole(rows.length - 1)) lines.pop();
   }
   let para = lines.join("\n");
   para = para.replace(/\[([^\]\n]*)\]\([^)\n]*$/, "$1").replace(/\[([^\]\n]*)\]?$/, "$1").replace(/\\$/, "");
@@ -1751,16 +1770,18 @@ function renderEntry(entry) {
   // part can still grow: a text a tool call followed has ended, and shows as written.)
   const live = !!entry.pending || !!entry.resumed || entry === thread(shown).current;
   const tail = entry.parts[entry.parts.length - 1];
+  // (a reply cut off, by Stop or a lost page: its last text as it was shown, settled, not with what was cut mid-row)
+  const cutOff = (entry.meta === "Stopped" || entry.meta === "Interrupted") && entry.parts.filter((p) => p.kind === "text").pop();
   for (const part of entry.parts) {
     if (part.kind === "text") {
       const md = document.createElement("div");
       md.className = "md";
-      const ready = !entry.pending && !streaming.has(part);
       let src = shownText(part);
-      if ((live && part === tail) || streaming.has(part)) src = settleStream(src);
+      if ((live && part === tail) || streaming.has(part) || part === cutOff) src = settleStream(src);
       if (isAg(shown)) src = src.replace(AG_STRAY_RX, "").replace(AG_STRAY_OPEN_RX, "");
-      md.innerHTML = renderMarkdown(hidePlaygroundBlocks(isTutor(shown) ? explainerSlots(src, ready) : src, entry), { codeActions: "chat" });
+      md.innerHTML = renderMarkdown(hidePlaygroundBlocks(isTutor(shown) ? explainerSlots(src) : src, entry), { codeActions: "chat" });
       mountExplainers(md, part, entry);
+      mdPart.set(md, part);
       div.appendChild(md);
     } else if (part.kind === "tool") {
       // (Tandem's cards: a pill for each card made or opened, the same element each time; the other calls nothing here,
@@ -1804,6 +1825,62 @@ function retryReply(entry) {
   send(asked.text, asked.origin, asked.extra || (asked.receipts?.length ? { receipts: asked.receipts } : null));
 }
 
+/* ================= a reply drawn again where it stands =================
+   A reply still arriving is drawn again on every frame. Swapping the new element in would make every block of it new 60
+   times a second: a table's sideways scroll, a selection in it, a row's entrance would all be lost each frame. So a
+   reply (not a compact note) keeps its element: each text part's .md is patched (what is equal stays, a text that grew
+   is updated where it is, a table's new rows are appended to its body), and the rest of the message (the working line,
+   pills, memory lines, actions, meta: what renderEntry has just built or moved) is taken from the new draw as it is.
+   The result is the new draw's markup exactly. */
+/** A table, or a row of one, that comes in while a reply is live fades in, once: its element stays, so later frames
+ *  don't play it again. Still with reduced motion. */
+function entrance(el) {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) el.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
+}
+/** `old` made like `fresh` with as few changes as can be: equal children stay, a text node takes the new text, an
+ *  element with the same tag and attributes is patched inside, anything else is replaced; `fresh` is used up. A table's
+ *  row added at the end fades in (anim). */
+function morph(old, fresh, anim) {
+  const a = [...old.childNodes], b = [...fresh.childNodes];
+  b.forEach((f, i) => {
+    const o = a[i];
+    if (!o) { old.appendChild(f); if (anim && f.nodeType === 1 && f.matches(".md-table tbody > tr")) entrance(f); }
+    else if (o.isEqualNode(f)) return;
+    else if (o.nodeType === 3 && f.nodeType === 3) o.data = f.data;
+    else if (o.nodeType === 1 && f.nodeType === 1 && o.cloneNode(false).isEqualNode(f.cloneNode(false))) morph(o, f, anim);
+    else o.replaceWith(f);
+  });
+  a.slice(b.length).forEach((o) => o.remove());
+}
+/** A reply's .md patched to its new draw. A table that wasn't there before fades in (anim), wherever it came: at the
+ *  end, in a quote or a list item new with it, in place of a list item's words; one drawn anew in another block's place,
+ *  as when the blocks before it change, is not new to the reader and doesn't. */
+function patchMd(md, fresh, anim) {
+  const had = md.querySelectorAll(".md-table").length;
+  morph(md, fresh, anim);
+  if (anim) [...md.querySelectorAll(".md-table")].slice(had).forEach(entrance);
+}
+/** Patch a reply's element `node` to the new draw `fresh` (false: not a reply's, or its parts out of order: swap it). */
+function patchEntry(node, fresh, anim) {
+  const reply = (m) => m.classList.contains("assistant") && !m.classList.contains("compact-note");
+  if (!reply(node) || !reply(fresh)) return false;
+  const olds = new Map([...node.children].filter((c) => c.matches(".md") && mdPart.has(c)).map((c) => [mdPart.get(c), c]));
+  const plan = [...fresh.childNodes].map((f) => [f, f.nodeType === 1 && f.matches(".md") ? olds.get(mdPart.get(f)) : null]);
+  const kept = plan.map(([, o]) => o).filter(Boolean);
+  if (kept.some((o, i) => i && !(kept[i - 1].compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING))) return false;
+  node.className = fresh.className;
+  let at = node.firstChild;
+  const drop = (until) => { while (at && at !== until) { const next = at.nextSibling; at.remove(); at = next; } };
+  for (const [f, o] of plan) {
+    if (!o) { node.insertBefore(f, at); continue; }
+    drop(o);
+    patchMd(o, f, anim);
+    at = o.nextSibling;
+  }
+  drop(null);
+  return true;
+}
+
 function syncChat() {
   const box = $("#chat");
   $("#chat-empty").style.display = chat.entries.length || (isAg(shown) && earlierOf(shown).turns.length) ? "none" : "";
@@ -1815,9 +1892,13 @@ function syncChat() {
     let node = entryEls.get(entry);
     if (!node || dirtyEntries.has(entry)) {
       const fresh = renderEntry(entry);
-      if (node && node.parentNode === box) node.replaceWith(fresh);
-      node = fresh;
-      entryEls.set(entry, node);
+      // (still coming in: what's left to reveal after its done too, so a table's last rows fade in as the others did)
+      const live = !!entry.pending || !!entry.resumed || entry === thread(shown).current || !!entry.parts?.some((p) => streaming.has(p));
+      if (!(node && node.parentNode === box && patchEntry(node, fresh, live))) {
+        if (node && node.parentNode === box) node.replaceWith(fresh);
+        node = fresh;
+        entryEls.set(entry, node);
+      }
     }
     live.add(node);
     // (a new one goes after the entry before it: at the end, or in its place for one put in before others, as

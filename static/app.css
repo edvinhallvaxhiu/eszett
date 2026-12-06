@@ -433,6 +433,52 @@ html.desktop-shell #tm-pane-head button { -webkit-app-region: no-drag; }
 .codeblock .cb-head button:hover { background: var(--hover); color: var(--text); }
 .codeblock .cb-head svg { width: var(--icon-sm); height: var(--icon-sm); }
 .codeblock pre { margin: 0; padding: 10px 12px; overflow-x: auto; font: var(--fs-footnote)/1.5 var(--mono); }
+/* The chat's tables (core.js chatTable; pages keep `.md table` above), as quiet as the lesson's: no lines at all. A box
+   rounded like the code block's, clipped; the header a tinted band in small muted type, the rows told apart by a faint
+   tint on every other one. The table fills the reply's width, the spare width all in its last column: the others sit at
+   their content's width, so a row coming in moves a column only when its own content is wider (never back). A wider one
+   scrolls sideways inside its box, the edge with more to show fading out (where the browser has scroll-driven
+   animations; elsewhere it just scrolls). A row that comes in while the reply streams fades in once (assistant.js
+   entrance). */
+.md-table { margin: 10px 0; border-radius: var(--r-ctl); overflow: hidden; container-type: inline-size; }
+.md-table-scroll { overflow-x: auto; overscroll-behavior-x: contain; outline: none; }
+.md-table:has(.md-table-scroll:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.md-table table { display: table; width: 100%; max-width: none; overflow: visible; border-collapse: collapse; line-height: 1.5; }
+.md-table th, .md-table td { border: 0; padding: 7px 12px; vertical-align: top; overflow-wrap: break-word; }
+.md-table :is(th, td):last-child { width: 100%; }
+.md-table :is(th, td):not([align]) { text-align: start; }
+.md-table thead th { padding-block: 6px; background: var(--code-bg); color: var(--muted); font-size: var(--fs-caption); font-weight: 500; white-space: nowrap; }
+.md-table tbody tr:nth-child(even) > td { background: color-mix(in srgb, var(--code-bg) 60%, transparent); }
+/* (whole words only: `break-word` leaves a column its longest word. A short cell stays on one line; a longer one wraps,
+   at no less than its length asks for, about three lines' worth at most: past that the table scrolls. One or two
+   columns stay within the box) */
+.md-table td.mt-short { white-space: nowrap; }
+.md-table td:not(.mt-short) { min-width: var(--mt-min); --mt-min: 10em; }
+.md-table td.mt-long { --mt-min: 14em; }
+.md-table td.mt-xl { --mt-min: 18em; }
+/* (a wide box, Tandem's column: a little more room for a sentence before it wraps. Not for a phrase of a few words:
+   at 13em a five-column table with one such cell scrolled sideways by 40px, its last column cut, where it fits) */
+@container (min-width: 560px) {
+  .md-table td.mt-long { --mt-min: 16em; }
+  .md-table td.mt-xl { --mt-min: 20em; }
+}
+.md-table.mt-few td:not(.mt-short) { min-width: min(var(--mt-min), 45cqi); }
+@property --mt-fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --mt-fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes md-table-edges {
+  0% { --mt-fade-start: 0px; --mt-fade-end: 32px; }
+  10% { --mt-fade-start: 32px; }
+  90% { --mt-fade-end: 32px; }
+  100% { --mt-fade-start: 32px; --mt-fade-end: 0px; }
+}
+@supports (animation-timeline: scroll()) {
+  /* (nothing to scroll: the timeline is idle, both fades stay 0) */
+  .md-table-scroll {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--mt-fade-start), #000 calc(100% - var(--mt-fade-end)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--mt-fade-start), #000 calc(100% - var(--mt-fade-end)), transparent);
+    animation: md-table-edges linear both; animation-timeline: scroll(self inline);
+  }
+}
 
 /* ---------- assistant ---------- */
 #resizer { cursor: col-resize; position: relative; background: var(--bg); }
@@ -521,6 +567,7 @@ html.desktop-shell #tm-pane-head button { -webkit-app-region: no-drag; }
 }
 .msg.assistant .md { font-size: var(--fs-body); line-height: 1.6; }
 .msg.assistant .md > :first-child { margin-top: 0; }
+.msg.assistant .md > [hidden]:first-child + * { margin-top: 0; } /* (an explainer's slot, its card not saved) */
 .thinking { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--fs-footnote); margin: 4px 0; }
 .thinking .spark svg { width: var(--icon); height: var(--icon); animation: spin 2.4s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }

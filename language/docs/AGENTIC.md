@@ -1142,10 +1142,32 @@ there, seen in passing.
 ## 13. The chat and its log
 
 - **No raw markdown while a reply streams** (R10, `assistant.js settleStream`, every chat's): before each render the
-  text so far is settled: a table is held until its separator row has as many cells as its header, a line of only its
-  marker (a heading's #, a bullet, a number, a rule's dashes) is held, a link not closed shows as its words, and every
-  span still open (code, `**`, `*`, `__`, `_`, `~~`) is closed at the end, the innermost first, or dropped when its
-  marker is the last thing in. A finished reply is never settled.
+  text so far is settled: a table is held until its separator row has as many cells as its header and its first row is
+  whole, then each row shows once it is whole (its line ended, or more pipes than the header has cells: a pipe after one
+  cell is not the end, and cells past the header's are dropped), so a row never shows half and never goes again; lines
+  straight after a table are rows too, the last one held until its line ends; a table in a quote or on a list marker's
+  line is read the same; a line of only its
+  marker (a heading's #, a bullet, a number with or without its dot, a rule's dashes) is held, a link not closed shows as
+  its words, and every span still open (code, `**`, `*`, `__`, `_`, `~~`) is closed at the end, the innermost first, or
+  dropped when its marker is the last thing in. A finished reply is never settled; one Stopped or Interrupted is (its last
+  text as it showed: no half row, no header alone).
+- **A reply is patched where it stands** (`assistant.js patchEntry`, `morph`): each frame's draw of a reply is not
+  swapped in; its element stays, each text part's `.md` is patched to the new draw (equal blocks stay, a growing text is
+  updated in place, a table's new rows are appended to its body) and the rest of the message is taken from the new draw.
+  So a table keeps its sideways scroll and a selection in it while the reply streams, and a row's fade plays once: a row
+  appended, a table the `.md` didn't have (`patchMd`), never one drawn anew in another block's place; it fades while any
+  of the reply is still being revealed, after its done too. An explainer's slot is in the markup, hidden, from its
+  block's end until its card is saved, so the blocks after it keep their places.
+- **The chat's tables** (`core.js chatTable`, `app.css .md-table`; the chat only, renderMarkdown's `codeActions: "chat"`:
+  pages, sheets and cards keep their own tables): a rounded, clipped box like a code block's, no lines at all; the header
+  a quiet tinted band in small muted type (left out when every header cell is empty; no header and no row is no box);
+  every other row faintly tinted, as the lesson's tables are; marked's alignment kept. It fills the reply's width with
+  the spare width in its last column, so the other columns sit at their content's width and a row coming in moves one
+  only when its own content is wider, never back. A wider one scrolls sideways in its box, the edge with more to show
+  fading (a scroll-driven animation, where the browser has them); keyboard focus on it rings the box. A cell of 20
+  characters or fewer stays on one line; a longer one wraps at no less than its length asks for (10em, 14em past 48
+  characters, 18em past 100), and a table of one or two columns keeps them within its box (at most 45% of it each). A
+  row that comes in while the reply streams fades in (180 ms, none with reduced motion).
 - **Tool calls in the chat** (`static/js/assistant.js` `toolMark`, `ag:` threads only): `assistant.py` publishes
   `assistant.tool_start`, `assistant.tool` and `assistant.tool_result` (with the result's text for `mcp__tandem__*`
   calls). Only what the learner can click stays in the chat; the teacher's own words are the trace of the rest.
@@ -1359,7 +1381,12 @@ first message's hold, the thread's events; Coming up; the focus and lookup rules
 aside, failed pills in the log, a submission's card, an unreadable plan entry, the prompt's example, the logged marker);
 and the chat (`chat_rendering`: every prefix of sample replies through `settleStream`
 and marked in node with no raw markdown, the model button's name, the explainer frame's scrollbars, the classes the
-panel hides still in the pages' markup, a section done said in words). And what the teacher knows (`knowledge`: `get_unit` for every unit and step within its cap, its facts
+panel hides still in the pages' markup, a section done said in words; `chat_tables`: every prefix of table replies
+drawn and patched onto the draw before in a small fake DOM, each row whole and final when it shows and never gone or
+drawn anew, no raw pipe line, each row fading once, the stream's end the finished reply (ragged rows, lines after a
+table, a table in a quote or on a list marker's line among them), no fade for a table drawn anew in another's place, a
+table after an explainer kept when its card is saved, no number alone as a paragraph, no empty box, the component the
+chat's only, its CSS without lines and with the spare width in the last column, a stopped reply settled). And what the teacher knows (`knowledge`: `get_unit` for every unit and step within its cap, its facts
 against the content, the Speak step's drills against speak-drills.js run in node over every unit and units shaped
 otherwise, a step opened at a part and the page's wiring for it, the views, Submit decided by address, `look_up` and the
 settings, `get_result` for each kind by the id its report line carries, `set_current_unit`, `instructions_now`, the map;

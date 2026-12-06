@@ -213,6 +213,7 @@ def run(tmp, fake):
     signoff(tmp, A, day)
     plan_memory(tmp, A, day)
     chat_rendering(A)
+    chat_tables()
     container(tmp, A, day)
     context(tmp, A, day)
     context_more(tmp, A, day)
@@ -1132,6 +1133,201 @@ console.log(JSON.stringify(bad));
     unit = (root / "language" / "static" / "js" / "unit.js").read_text(encoding="utf-8")
     check("tm-pane-done" in tm and "Done with your teacher" in tm and "done with your teacher` : \"\"].filter(Boolean)" in unit and "with your teacher` : \"\"}${ICONS.chevron}" in unit,
           "a section the teacher marked done is said in words: the panel's head, the unit's header and its narrow summary (53)")
+
+
+TABLES_HARNESS = r'''// A streamed reply's tables, run in node (check_agentic.py chat_tables): every prefix through settleStream and marked
+// with the chat's table (core.js chatTable), and each draw patched onto the one before as syncChat does (assistant.js
+// patchMd and morph) in a small fake DOM.
+const fs = require("fs"), root = process.argv[1];
+const src = fs.readFileSync(root + "/static/js/assistant.js", "utf8"), core = fs.readFileSync(root + "/static/js/core.js", "utf8");
+const cut = (s, start) => { const a = s.indexOf(start); return s.slice(a, s.indexOf("\n}\n", a) + 3); };
+eval(src.slice(src.indexOf("const CELLS = "), src.indexOf("\n}\n", src.indexOf("function settleStream(")) + 3) + "\nglobalThis.settle = settleStream;");
+const { marked } = require(root + "/static/vendor/marked_12.0.2_marked.min.js");
+marked.setOptions({ gfm: true, breaks: false });
+eval(cut(core, "function chatTable(") + "\nglobalThis.chatTable = chatTable;");
+const R = new marked.Renderer(); R.table = chatTable;
+const chat = (s) => marked.parse(s, { renderer: R });
+let entered = [];
+const matchMedia = () => ({ matches: false });
+eval(cut(src, "function entrance(") + cut(src, "function morph(") + cut(src, "function patchMd(") + "\nglobalThis.patchMd = patchMd;");
+// The fake DOM: what morph uses, over marked's well-formed markup.
+const VOID = new Set(["br", "hr", "img", "input"]);
+class N {
+  constructor(nodeType, tag, attrs, data) { Object.assign(this, { nodeType, tag, attrs: attrs || [], _data: data, kids: [], parentNode: null }); }
+  get childNodes() { return this.kids; }
+  get data() { return this._data; } set data(v) { this._data = v; }
+  appendChild(c) { if (c.parentNode) c.remove(); c.parentNode = this; this.kids.push(c); return c; }
+  remove() { const p = this.parentNode; if (p) { p.kids.splice(p.kids.indexOf(this), 1); this.parentNode = null; } }
+  replaceWith(c) { const p = this.parentNode, i = p.kids.indexOf(this); if (c.parentNode) c.remove(); p.kids[i] = c; c.parentNode = p; this.parentNode = null; }
+  cloneNode() { return new N(this.nodeType, this.tag, this.attrs, this._data); }
+  // (what assistant.js entrance asks of an element: is it a table or a table's row, the tables in it, and its fade)
+  get isTable() { return this.tag === "div" && this.attrs.some(([k, v]) => k === "class" && v.split(" ").includes("md-table")); }
+  matches(sel) {
+    if (sel !== ".md-table tbody > tr") throw new Error("selector " + sel);
+    let p = this.parentNode;
+    if (this.tag !== "tr" || p?.tag !== "tbody") return false;
+    while (p && !p.isTable) p = p.parentNode;
+    return !!p;
+  }
+  querySelectorAll(sel) { if (sel !== ".md-table") throw new Error("selector " + sel); return wrapsOf(this); }
+  animate() { entered.push(this); }
+  isEqualNode(o) { return this.html() === o.html(); }
+  html() {
+    if (this.nodeType === 3) return this._data;
+    if (this.nodeType === 11) return this.kids.map((k) => k.html()).join("");
+    const open = "<" + this.tag + this.attrs.map(([k, v]) => ` ${k}="${v}"`).join("") + ">";
+    return VOID.has(this.tag) ? open : open + this.kids.map((k) => k.html()).join("") + "</" + this.tag + ">";
+  }
+}
+function parse(html) {
+  const top = new N(11), stack = [top];
+  for (const m of html.matchAll(/<(\/?)([a-z0-9]+)((?:\s+[\w:-]+(?:="[^"]*")?)*)\s*\/?>|[^<]+/g)) {
+    const cur = stack[stack.length - 1];
+    if (!m[2]) { cur.appendChild(new N(3, null, null, m[0])); continue; }
+    if (m[1]) { stack.pop(); continue; }
+    const el = cur.appendChild(new N(1, m[2], [...m[3].matchAll(/([\w:-]+)(?:="([^"]*)")?/g)].map((a) => [a[1], a[2] || ""])));
+    if (!VOID.has(m[2])) stack.push(el);
+  }
+  return top;
+}
+const find = (n, tag, out = []) => { for (const k of n.kids) { if (k.tag === tag) out.push(k); find(k, tag, out); } return out; };
+const bodyRows = (n) => find(n, "table").map((t) => find(t, "tbody").flatMap((b) => b.kids.filter((k) => k.tag === "tr")));
+const wrapsOf = (n) => find(n, "div").filter((d) => d.isTable);
+const text = (h) => h.replace(/<[^>]+>/g, "");
+const bad = [];
+for (const s of JSON.parse(process.argv[2])) {
+  const name = JSON.stringify(s.slice(0, 18)), fin = chat(s), finRows = bodyRows(parse(fin)).map((t) => t.map((r) => r.html()));
+  const finHead = find(parse(fin), "thead").map((h) => h.html());
+  let dom = null, seen = [], wraps = [];
+  entered = [];
+  for (let i = 1; i <= s.length + 1; i++) {
+    const html = i > s.length ? fin : chat(settle(s.slice(0, i))), fresh = parse(html), at = i > s.length ? "the finished reply" : JSON.stringify(s.slice(0, i).slice(-16));
+    // (the draw itself: rows whole and final, never fewer, no raw pipe line, each table's head its final head)
+    const rows = bodyRows(fresh);
+    rows.forEach((t, k) => t.forEach((r, j) => { if (!finRows[k] || r.html() !== finRows[k][j]) bad.push(`${name} at ${at}: table ${k} row ${j} is not its final row: ${text(r.html()).trim().replace(/\s+/g, " ")}`); }));
+    find(fresh, "thead").forEach((h, k) => { if (h.html() !== finHead[k]) bad.push(`${name} at ${at}: table ${k}'s head is not its final head`); });
+    const outside = text(html.replace(/<table>[\s\S]*?<\/table>/g, "").replace(/<code>[\s\S]*?<\/code>/g, ""));
+    if (/(^|\n)[ \t]*\|/.test(outside)) bad.push(`${name} at ${at}: a raw pipe line`);
+    // (patched onto the draw before: the same markup, and what was shown is the same element)
+    if (!dom) { dom = fresh; entered.push(...wrapsOf(dom)); } else patchMd(dom, fresh, true);
+    if (dom.html() !== parse(html).html()) bad.push(`${name} at ${at}: the patched reply is not the new draw`);
+    const now = bodyRows(dom), w = wrapsOf(dom);
+    seen.forEach((t, k) => t.forEach((r, j) => { if (!now[k] || now[k][j] !== r) bad.push(`${name} at ${at}: table ${k} row ${j} was shown and is gone or drawn anew`); }));
+    wraps.forEach((d, k) => { if (w[k] !== d) bad.push(`${name} at ${at}: table ${k} was drawn anew`); });
+    seen = now.map((t) => t.slice()); wraps = w;
+  }
+  if (dom.html() !== parse(fin).html()) bad.push(`${name}: the streamed reply's end is not the finished reply`);
+  // (each table fades in once as it comes, with its first row; each row after that once, as it comes)
+  const tables = wrapsOf(dom), rows = tables.flatMap((t) => find(t, "tbody").flatMap((b) => b.kids.filter((k) => k.tag === "tr")));
+  const times = (n) => entered.filter((e) => e === n).length;
+  tables.forEach((t, k) => {
+    if (times(t) !== 1) bad.push(`${name}: table ${k} faded in ${times(t)} times`);
+    find(t, "tbody").flatMap((b) => b.kids.filter((r) => r.tag === "tr")).forEach((r, j) => { if (times(r) !== (j ? 1 : 0)) bad.push(`${name}: table ${k} row ${j} faded in ${times(r)} times`); });
+  });
+  if (!rows.length) bad.push(`${name}: no table`);
+}
+// A block put in place of another (not added at the end) does not fade: a table that is drawn anew is not new to the
+// reader. And an explainer's slot is there, hidden, from its block's end, then holds its card: the table after it stays.
+{
+  entered = [];
+  const a = parse("<p>a</p>\n" + chat("| a | b |\n|---|---|\n| 1 | 2 |\n")), b = parse("<ul><li>x</li></ul>\n" + chat("| a | b |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |\n").replace("md-table", "md-table mt-x"));
+  patchMd(a, b, true);
+  if (entered.length) bad.push(`a table drawn anew in place of another faded in (${entered.length})`);
+}
+eval(src.match(/^const EX_RX = .*$/m)[0] + cut(src, "function explainerSlots(") + "\nglobalThis.explainerSlots = explainerSlots;");
+{
+  const card = "```explainer\n<!-- card {\"id\":\"x1\",\"level\":\"A1\",\"title\":\"Sein\",\"summary\":\"s\"} -->\n<section>hi</section>\n```";
+  const s = "Schau:\n\n" + card + "\n\nDie Formen:\n\n| | sein | |\n|---|---|---|\n| ich | **bin** | I am |\n| du | **bist** | you are |\n\nFertig.";
+  // (as mountExplainers leaves the slot: hidden until its card is saved, then the card's row)
+  const draw = (text, saved) => chat(explainerSlots(text)).replace(/<div data-ex-slot="(\d+)"><\/div>/g, (_, i) => saved ? `<div data-ex-slot="${i}" class="ex-chat">Sein</div>` : `<div data-ex-slot="${i}" hidden=""></div>`);
+  let dom = null, table = null;
+  entered = [];
+  const steps = [];
+  for (let i = s.indexOf("| ich"); i <= s.length; i++) steps.push([settle(s.slice(0, i)), false]);
+  steps.push([s, false], [s, true]);
+  for (const [text, saved] of steps) {
+    const fresh = parse(draw(text, saved));
+    if (!dom) { dom = fresh; continue; }
+    patchMd(dom, fresh, true);
+    const t = wrapsOf(dom)[0];
+    if (table && t !== table) { bad.push(`explainer above a table: the table was drawn anew (${saved ? "card saved" : "reply caught up"})`); break; }
+    table = t || table;
+  }
+  if (entered.filter((e) => e.isTable).length !== 1) bad.push(`explainer above a table: the table faded in ${entered.filter((e) => e.isTable).length} times`);
+}
+// A number alone at the end (a numbered list's start) is held, not shown as a paragraph for a frame.
+for (const s of ["Zwei Dinge:\n\n1. Die Formen von **haben**: ich habe, du hast.\n2. Dann üben.", "Schritte:\n\n12. Zuerst die Formen"])
+  for (let i = 1; i <= s.length; i++) { const h = chat(settle(s.slice(0, i))); if (/<p>\d+<\/p>/.test(h)) { bad.push(`${JSON.stringify(s.slice(0, i).slice(-12))}: a number alone shows as a paragraph`); break; } }
+// The chat's markup: a header with nothing in it is no band; alignment kept; pages' markdown keeps the plain table.
+const t1 = chat("| | sein | |\n|:--|:-:|--:|\n| ich | **bin** | I am |\n"), t2 = chat("| | |\n|---|---|\n| ich | bin |\n"), page = marked.parse("| a | b |\n|---|---|\n| c | d |\n");
+console.log(JSON.stringify({ bad, wrap: /^<div class="md-table"><div class="md-table-scroll"><table>\n<thead>/.test(t1) && /<th align="center">sein<\/th>/.test(t1) && /<td align="right" class="mt-short">I am<\/td>/.test(t1),
+  emptyHead: !t2.includes("<thead>") && t2.includes("<tbody>"), page: page.startsWith("<table>") && !page.includes("md-table"),
+  // (nothing in its header and no row: no empty box; a cell's class by its length, the box's by its header's columns)
+  emptyTable: chatTable("<tr>\n<th></th>\n<th></th>\n</tr>\n", "") === "",
+  sizes: /class="md-table mt-few"/.test(t2) && !/mt-few/.test(t1) && /<td class="mt-long">/.test(chat("| a | b |\n|---|---|\n| " + "wort ".repeat(12) + "| x |\n")) }));
+'''
+
+
+def chat_tables():
+    """The chat's tables (assistant.js settleStream and patchEntry/morph, core.js chatTable, app.css .md-table): over every
+    prefix of replies with tables, a row shows only whole (it is its final row: never fewer cells), never goes once shown
+    and is never drawn anew (patched in place, a new row appended), no raw pipe line shows, the head is the final head,
+    each table and row fades in once, and the end of the stream is the finished reply; the chat wraps a table in the
+    component and other pages' markdown does not."""
+    import subprocess
+    root = HERE.parent.parent
+    sein = "| | sein | |\n|---|---|---|\n| ich | **bin** | I am |\n| du | **bist** | you are |\n| er / sie / es | **ist** | he / she / it is |"
+    samples = [
+        "Hier ist **sein** im Präsens:\n\n" + sein + "\n\nMerk dir: *ich bin*, nicht *ich bist*.",
+        "Hier ist **sein** im Präsens:\n\n" + sein, "Hier ist **sein** im Präsens:\n\n" + sein + "\n",
+        "Die Artikel:\n\n| Fall | maskulin | feminin | neutral |\n|:-----|:--------:|:-------:|--------:|\n| Nominativ | der | die | das |\n| Akkusativ | **den** | die | das |\n| Dativ | **dem** | **der** | **dem** |\n\nDer Akkusativ ändert nur *der*.",
+        "Alle vier Fälle:\n\n| Fall | maskulin | feminin | neutral | Plural |\n|---|---|---|---|---|\n| Nominativ | der Mann | die Frau | das Kind | die Kinder |\n| Dativ | dem Mann | der Frau | dem Kind | den Kindern |\n\nFertig.",
+        "Ein paar Muster:\n\n| Muster | Beispiel | Mehr |\n|---|---|---|\n| `a \\| b` | **entweder** a *oder* b | [Konnektoren](#/de/grammar/a2-03) |\n| `nicht` | Ich bin **nicht** müde | – |\n\nOkay?",
+        "Zuerst **sein**:\n\n" + sein + "\n\nUnd jetzt **haben**:\n\n| | haben | |\n|---|---|---|\n| ich | **habe** | I have |\n| du | **hast** | you have |\n\nBeide sind unregelmäßig.",
+        "Schau:\n\n" + sein + "\nMerk dir das.",
+        "Zwei Dinge:\n\n- Das Verb **sein**:\n\n  | | sein | |\n  |---|---|---|\n  | ich | **bin** | I am |\n  | du | **bist** | you are |\n\n- Und dann üben.",
+        "Lücken:\n\n| Person | sein | haben |\n|---|---|---|\n| ich | | habe |\n| du | bist | |\n| | ist | hat |\n\nFüll sie aus.",
+        "| | |\n|---|---|\n| ich | bin |\n| du | bist |\n\nOhne Kopf.",
+        # (a row with more cells than the header, and a pipe in a code span: whole at the pipe after the header's last cell)
+        "X:\n\n| a | b |\n|---|---|\n| 1 | 2 | 3 | 4 |\n| 5 | 6 |\n| 7 | 8 | 9 |\n\nY.",
+        "Muster:\n\n| Muster | Wort |\n|---|---|\n| `a | b` | oder |\n| c | d |\n\nEnde.",
+        # (lines straight after a table are its rows: each one whole when it shows)
+        "Schau:\n\n| a | b |\n|---|---|\n| 1 | 2 |\nMerk dir das.\nUnd noch eine Zeile dazu.\n\nEnde.",
+        # (a table in a quote, and one on a list marker's line)
+        "Merke:\n\n> | Person | Form |\n> |---|---|\n> | ich | **bin** |\n> | du | **bist** |\n\nGut.",
+        "Dinge:\n\n- | Person | Form |\n  |---|---|\n  | ich | bin |\n  | du | bist |\n\nEnde."]
+    try:
+        out = subprocess.run(["node", "-e", TABLES_HARNESS, str(root), json.dumps(samples)], capture_output=True, text=True, timeout=120)
+        got = json.loads(out.stdout)
+    except Exception as e:
+        got = {"bad": [repr(e)]}
+    bad = got.get("bad", [])
+    check(bad == [], f"a streamed table: every row whole and final when it shows, never gone or drawn anew once shown, no raw pipe line, its head the final one, each row fading in once, its end the finished reply ({len(bad)}: {bad[:4]})")
+    check(got.get("emptyTable") and got.get("sizes"),
+          f"a table with an empty header and no row is no empty box; a cell's width class is its own length's, the box's its header's column count ({ {k: v for k, v in got.items() if k != 'bad'} })")
+    check(got.get("wrap") and got.get("emptyHead") and got.get("page"),
+          f"the chat's table is the component (a rounded box, a scroller, alignment kept, no band for an empty header); pages' markdown keeps the plain table ({ {k: v for k, v in got.items() if k != 'bad'} })")
+    core = (root / "static" / "js" / "core.js").read_text(encoding="utf-8")
+    css = (root / "static" / "app.css").read_text(encoding="utf-8")
+    pages = {p.name: p.read_text(encoding="utf-8") for d in (root / "language" / "static" / "js", root / "static" / "js") for p in d.rglob("*.js")}
+    chat_callers = sorted(n for n, s in pages.items() if 'codeActions: "chat"' in s)
+    check('opts.codeActions === "chat" ? { renderer: CHAT_MD } : undefined' in core and chat_callers == ["assistant.js"],
+          f"only the chat's replies get the table component: renderMarkdown with codeActions \"chat\", which only assistant.js passes ({chat_callers})")
+    check(".md table { border-collapse: collapse; display: block;" in css and ".md-table table { display: table; width: 100%;" in css
+          and "animation-timeline: scroll(self inline)" in css,
+          "the component's styles are its own (.md-table), and pages keep `.md table`; the scroller's edges fade by its scroll")
+    tcss = css.split("/* The chat's tables", 1)[1].split("@property", 1)[0]
+    check(".md-table :is(th, td):last-child { width: 100%; }" in tcss and not re.search(r"border(-top|-bottom)?:\s*1px", tcss)
+          and ".md-table:has(.md-table-scroll:focus-visible) { outline: 2px solid var(--focus)" in tcss,
+          "the chat's table: the spare width in its last column (the others never move back as rows come), no lines, the app's focus ring on its box")
+    asst = (root / "static" / "js" / "assistant.js").read_text(encoding="utf-8")
+    sync = asst.split("function syncChat(", 1)[1].split("\n}\n", 1)[0]
+    render = asst.split("function renderEntry(", 1)[1].split("\n}\n", 1)[0]
+    check("|| !!entry.parts?.some((p) => streaming.has(p))" in sync
+          and 'const cutOff = (entry.meta === "Stopped" || entry.meta === "Interrupted")' in render and "|| part === cutOff) src = settleStream(src)" in render,
+          "a reply's last rows still fade in while the reveal drains after its done; a reply stopped or interrupted is settled (no half row, no header alone)")
+    check("patchEntry(node, fresh, live)" in asst and 'matchMedia("(prefers-reduced-motion: reduce)").matches' in asst.split("function entrance(", 1)[1].split("\n}\n", 1)[0],
+          "a live reply is patched where it stands, not swapped each frame; a row's fade is still with reduced motion")
 
 
 # ----------------------------------------------------------------------------- the container
