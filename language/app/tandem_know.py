@@ -316,9 +316,10 @@ def words_today(words, cards, nb):
 
 def word_states(de, words, st=None):
     """A list of words by where each stands, by the unit's words measure (deutsch.unit_skills): held (in Review, a
-    stability of CLEAR_WORD_S days or more, no Again in its last CLEAR_WORD_LAST answers, not set aside), met but not
+    stability of CLEAR_WORD_S days or more, no Again in its last CLEAR_WORD_LAST answers, not set aside; a word known
+    for good or practised inside another card is held too: deutsch.kept_out), met but not
     held yet, set aside by Review, not met. -> {held, met, aside, new}: lists of the words' German."""
-    from deutsch import norm_key, _known, CLEAR_WORD_S
+    from deutsch import norm_key, _known, CLEAR_WORD_S, kept_out
     data = de._clear_data(st or de.state())
     cards = data["cards"]
     out = {"held": [], "met": [], "aside": [], "new": []}
@@ -328,7 +329,7 @@ def word_states(de, words, st=None):
             out["new"].append(w["de"])
         elif c.get("suspended") and c.get("leech"):
             out["aside"].append(w["de"])
-        elif not c.get("suspended") and c.get("state") == "review" and (c.get("s") or 0) >= CLEAR_WORD_S and 1 not in (data["last"].get(c["id"]) or []):
+        elif (not c.get("suspended") or kept_out(c)) and c.get("state") == "review" and (c.get("s") or 0) >= CLEAR_WORD_S and 1 not in (data["last"].get(c["id"]) or []):
             out["held"].append(w["de"])
         else:
             out["met"].append(w["de"])
@@ -1000,6 +1001,7 @@ def cat_settings(ag, **_):
         f"Review: at most {s.get('daily_reviews') or 'no limit on'} cards a day; new words: {new}.",
         f"Explanations: {explain_language(de, st)} (their setting: {s.get('explain_lang')}).",
         f"Mistakes become review cards by themselves: {'yes' if s.get('auto_cards') else 'no'}.",
+        f"Old words asked in sentences (Review): {'on' if s.get('evolve_cards') else 'off'}.",
         f"Speaking: corrections {s.get('corrections')} ({'a fix under each turn' if s.get('corrections') == 'live' else 'in the feedback only'}); "
         f"turns {'hands-free' if s.get('turns') != 'hold' else 'hold Space to talk'}; partner model {s.get('talk_model')}.",
         f"Speech recognition: {voice}.",
@@ -1053,8 +1055,28 @@ def cat_review(ag, **_):
              "correct the sentence; one from a conversation is answered aloud) and phrases. Typed, or said (Say it); a word and a "
              "rewritten mistake are marked by their answer, the rest they grade (Again, Hard, Good, Easy). A sitting takes 60 at most.",
              f"Now: {now}",
-             f"Cards: {cs['total']}; {cs['known']} words known for good (stable 3+ weeks; a unit's words count as held from 3 days); "
+             f"Cards: {cs['total']}; {cs['known']} words known (stable 3+ weeks; a unit's words count as held from 3 days); "
              f"{cs['mistakes']} mistake cards."]
+    if cs.get("retired"):
+        lines.append(f"Known for good ({cs['retired']}): never forgotten and next review nine months or more away, so out of Review; still "
+                     "held and known; back when missed in a Check, a level test, Vocabulary or a Words session, looked up in a text, added again "
+                     "or named in feedback, or with Bring back on #/de/review/cards.")
+    if cs.get("folded"):
+        lines.append(f"Practised inside a phrase card ({cs['folded']}): out of Review, still held and known; back when that card is "
+                     "missed, answered without the word or leaves Review, or with Bring back on #/de/review/cards.")
+    up = de.upkeep_status(st)  # (the daily tidy-up, upkeep.py: only when it changed something or failed)
+    ctx = de.sentence_ctx(st, cards)  # (words asked inside sentences: sentences.py; a line only when it says something)
+    if ctx:
+        import sentences
+        # (the words that have a sentence to be asked in, not the ones that could: a word with none is asked alone)
+        n = sum(1 for c in cards.values() if sentences.evolved(c, ctx) and sentences.pool(de, c, ctx))
+        if n:
+            lines.append(f"Asked inside a sentence ({n}): words held 3+ weeks of a level behind theirs ({ctx['gate']}) take turns with "
+                         "being asked alone, in sentences of a later level (their setting, on #/de/settings).")
+    if up and (any(up.get(k) for k in ("retired", "unfolded", "merged", "folded", "sentences")) or up.get("error")):
+        from upkeep import summary
+        lines.append(f"Last tidy-up of their cards {up['day']}: {summary(up)}" + (f"; Claude failed ({up['error'][:80]})" if up.get("error") else "")
+                     + "; each change listed with Undo on #/de/review/cards.")
     aside = [c for c in cards.values() if c.get("leech") and c.get("suspended")]
     if aside:
         lines.append(f"Set aside ({len(aside)}), forgotten again past 3 lapses: out of their reviews (and their unit's words) until they bring "
@@ -1091,7 +1113,7 @@ def cat_vocabulary(ag, level=None, **_):
         "Vocabulary (#/de/vocab): every word of the course, practised as cards: the English, and the German typed (a noun's singular "
         "and plural, each with its article); a word missed comes back at the end, up to 3 times. Its end shows articles, plurals "
         "and words wrong. Apart from Review: it keeps its own strength per word (new, weak, shaky, strong) and never changes a "
-        "review card or a unit's section. For articles and plurals, or to probe a unit's words; not to make words held.",
+        "review card (except that a word known for good comes back when it is got wrong here) or a unit's section. For articles and plurals, or to probe a unit's words; not to make words held.",
         f"Their words, {'-'.join(dict.fromkeys([upto[0], upto[-1]]))} ({len(rows)}): {count('strong')} strong, {count('shaky')} shaky, "
         f"{count('weak')} weak, {count('new')} not practised.",
         "The weakest: " + ("; ".join(f"{heads[r['key']]['head']}" + (f" ({', '.join(low(r))})" if low(r) else "") for r in weak[:10]) or "none"),
@@ -2040,11 +2062,13 @@ def res_handin(ag, key):
     return "\n".join(out + (["Nothing in it was wrong."] if can_wrong and not wrongs else []))
 
 
-def _review_prompt(c):
-    """A review card as Review asks it, and its right answer (review.js showCard)."""
+def _review_prompt(c, r=None):
+    """A review card as Review asks it, and its right answer (review.js showCard). r: the answer's row (reviews.jsonl
+    `as`: a word asked inside a sentence)."""
     task = {"translate": "say it in German", "gap": "fill the gap", "fix": "correct this sentence"}
     if c.get("kind") == "word":
-        return f"word \"{_clean(c.get('en'), 40)}\"", _clean(c.get("de"), 40)
+        how = ", asked inside a sentence" if (r or {}).get("as") == "sentence" else ""
+        return f"word \"{_clean(c.get('en'), 40)}\"{how}", _clean(c.get("de"), 40)
     if c.get("curated") and c.get("prompt") and c.get("answers"):
         ans = str(c["answers"][0])
         right = re.sub(r"_{3,}", ans, str(c["prompt"]), count=1) if c.get("task") == "gap" else ans
@@ -2068,7 +2092,7 @@ def _review_detail(ag, rows):
         if not isinstance(c, dict):
             out.append(f"- a card since discarded ({r.get('card')})")
             continue
-        asked, right = _review_prompt(c)
+        asked, right = _review_prompt(c, r)
         given = r.get("given")
         out.append(f"- {asked} → \"{right}\"" + (f" ({_clean(c.get('topic'), 30)})" if c.get("topic") else "") +
                    (f"; they {'said (as heard)' if r.get('mode') == 'voice' else 'wrote'} \"{_clean(given, 80)}\"" if given else ""))

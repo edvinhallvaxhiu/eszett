@@ -186,7 +186,8 @@ function loadFold(nb, cs) {
   const paused = !nb.budget && !nb.words;
   const count = paused ? "<b>paused</b>" : nb.words > nb.budget ? `<b>${nb.words}</b> (${nb.budget} in the budget)` : `<b>${nb.words}</b> of ${nb.budget}`;
   const waiting = [nb.queued ? `<a href="#/de/review/cards">${nb.queued} new card${nb.queued === 1 ? "" : "s"}</a> wait${nb.queued === 1 ? "s" : ""} to start` : "",
-    cs.set_aside ? `<a href="#/de/review/cards">${cs.set_aside} set aside</a> (forgotten too often)` : ""].filter(Boolean).join(" · ");
+    cs.set_aside ? `<a href="#/de/review/cards">${cs.set_aside} set aside</a> (forgotten too often)` : "",
+    cs.retired ? `<a href="#/de/review/cards">${cs.retired} known for good</a>` : ""].filter(Boolean).join(" · "); // (out of Review, still known)
   const full = nb.cap ? f.slice(1, 8).filter((n, i) => n >= nb.cap || w[i + 1]).length : 0;
   const meta = [paused ? "new words paused" : `new words ${nb.words} of ${nb.budget}`, full ? `${plural(full, "day")} at your limit this week` : f[0] ? `${f[0]} today` : ""].filter(Boolean).join(" · ");
   const body = `<p class="muted small load-line">New words today: ${count}${nb.mistakes ? ` · mistake cards ${nb.mistakes}` : ""} · <a href="#/de/settings">${nb.cap ? `limit ${nb.cap}/day` : "no review limit"}</a></p>

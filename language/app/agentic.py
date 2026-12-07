@@ -2667,6 +2667,8 @@ class Agentic:
         "cards": {"label": "Cards", "is": "progress"},
         "clear": {"label": "Kept as clear", "is": "none"},
         "levels": {"label": "Cards levelled", "is": "none"},
+        # (words that left Review as known for good, or cards the daily tidy-up folded or merged: the app's, not their work)
+        "upkeep": {"label": "Cards tidied", "is": "none"},
         "unparked": {"label": "Cards back in Review", "is": "none"},
         "review": {"label": "Review", "is": "progress"},  # (reviews.jsonl: an answer)
         "vocab": {"label": "Vocabulary", "is": "progress"},  # (vocab.json: an answer)
@@ -2752,7 +2754,7 @@ class Agentic:
         # (an answer's detail where it was kept: typed or said, ahead of its day, what was given; a Vocabulary attempt's
         # parts wrong, word, article or plural, and what was typed)
         rows += [{"ts": r["ts"], "type": "review", "ok": r.get("grade") != 1, "card": str(r.get("id") or ""), "cls": "progress",
-                  **{k: r[k] for k in ("mode", "given") if isinstance(r.get(k), str) and r[k]}, **({"ahead": True} if r.get("ahead") is True else {})}
+                  **{k: r[k] for k in ("mode", "given", "as") if isinstance(r.get(k), str) and r[k]}, **({"ahead": True} if r.get("ahead") is True else {})}
                  for r in self._jsonl_since("reviews.jsonl", after)]
         rows += [{"ts": a["t"], "type": "vocab", "ok": bool(vc.attempt_ok(a)), "word": a.get("_key"), "cls": "progress",
                   "parts": [p for p in vc.PARTS if isinstance(a.get(p), (int, float)) and a[p] <= 0],

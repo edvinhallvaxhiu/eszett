@@ -1,7 +1,8 @@
 """Check the Learner Mind (language/app/mind.py) against a throwaway progress folder: the store and its locking,
 migration from playground/memory.json, the guardrails, confidence, the learner's actions, the routes, the OKF
 bundle it renders (checked against OKF SPEC.md v0.2), the Claude Code export, import, and the background maintainer (queue, backoff, lease, ingest of every kind of finished activity,
-replays, lint, decay, the startup backlog scan, the Playground's new() order) with Claude stubbed out; and that it needs
+replays, lint, decay, the startup backlog scan, the Playground's new() order, and the review cards' daily tidy-up that runs
+on its queue: when it runs, each step, its limits, stopping and going on, its log and Undo) with Claude stubbed out; and that it needs
 nobody (no question can ever exist, jobs never end up failed) and holds nothing but what helps teach German.
 
   python3 language/tools/check_mind.py                       # a fresh temporary folder
@@ -466,6 +467,7 @@ def run(tmp, args):
     run_readers(tmp)
     run_page(tmp)
     run_autonomy(tmp)
+    run_upkeep(tmp)
 
     # A dry run of the migration on a copy of a real progress folder (only read).
     if args and args[0] == "--copy":
@@ -838,6 +840,644 @@ def run_readers(tmp):
         _run_readers(tmp, fake)
     finally:
         claude_json.ask = real_ask
+
+
+# ----------------------------------------------------------------------------- the cards' daily tidy-up (upkeep.py)
+
+def _word(cid, de, en, pos, s=40.0, forms=None, **kw):
+    now = time.time()
+    return {"id": cid, "kind": "word", "de": de, "en": en, "pos": pos, "forms": forms, "state": "review", "s": s, "d": 5.0,
+            "reps": 5, "lapses": 0, "last": now - 10 * 86400, "due": now + 20 * 86400, "added": now - 200 * 86400, **kw}
+
+
+def _phrase(cid, prompt, answer, s=20.0, task="translate", **kw):
+    now = time.time()
+    return {"id": cid, "kind": "phrase", "front": prompt, "de": answer, "curated": True, "task": task, "prompt": prompt,
+            "answers": [answer], "state": "review", "s": s, "d": 5.0, "reps": 4, "lapses": 0, "last": now - 5 * 86400,
+            "due": now + 10 * 86400, "added": now - 100 * 86400, "level": "A1", "level_src": "point", **kw}
+
+
+def _mistake(cid, prompt, answer, point=None, topic="Dativ", reps=2, added=0, **kw):
+    now = time.time()
+    return {"id": cid, "kind": "mistake", "front": prompt, "back": answer, "curated": True, "task": "fix", "prompt": prompt,
+            "answers": [answer], "topic": topic, **({"point": point} if point else {}), "state": "review", "s": 10.0, "d": 5.0,
+            "reps": reps, "lapses": 0, "last": now - 86400, "due": now + 5 * 86400, "added": now - 50 * 86400 + added,
+            "level": "A1", "level_src": "point", **kw}  # (levelled: no classifier thread)
+
+
+def run_upkeep(tmp):
+    import claude_json
+    fake = FakeClaude()
+    real_ask = claude_json.ask
+    claude_json.ask = fake
+    try:
+        _run_upkeep(tmp, fake)
+        _run_upkeep_more(tmp, fake)
+    finally:
+        claude_json.ask = real_ask
+
+
+def _upkeep_api(prog, cards, reviews=()):
+    import mind as M
+    prog.mkdir(parents=True, exist_ok=True)
+    (prog / "cards.json").write_text(json.dumps({c["id"]: c for c in cards}, ensure_ascii=False), encoding="utf-8")
+    if reviews:
+        (prog / "reviews.jsonl").write_text("".join(json.dumps(r) + "\n" for r in reviews), encoding="utf-8")
+    de = api(prog)
+    de.mind._mutate(lambda dd: dd.update(last_decay=M._iso()), "process:t", "t")  # (decay comes first otherwise)
+    return de
+
+
+def _away(de):
+    """The learner away: their last request an hour ago, and so their answers in Review (the ones a check just made)."""
+    de.last_request = time.time() - 3600
+    seen = de.prog / ".active"  # (the requests this process made, as another copy of the app would see them: upkeep.last_seen)
+    if seen.exists():
+        os.utime(seen, (de.last_request, de.last_request))
+    path = de.prog / "reviews.jsonl"
+    if path.exists():
+        rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+        path.write_text("".join(json.dumps({**r, "ts": min(r["ts"], de.last_request)}) + "\n" for r in rows), encoding="utf-8")
+
+
+def _run_upkeep(tmp, fake):
+    import deutsch as D
+    import upkeep as U
+    now = time.time()
+    pay = {"de": "bezahlen", "forms": "bezahlt, bezahlte, hat bezahlt", "en": "to pay"}
+    cards = [
+        _phrase("p:pay", "Can I pay by card?", "Kann ich mit Karte bezahlen?", s=20),  # practises bezahlen: a host
+        _word("w:bezahlen", pos="verb", s=40, **pay),                                    # folds into p:pay
+        _word("w:die karte", "die Karte", "card", "noun", plural="die Karten", s=40),     # a noun: never folds
+        _phrase("p:gap", "Ich gehe ___ Hause.", "nach", task="gap"),                    # a gap card: never a host
+        _word("w:gehen", "gehen", "to go (on foot)", "verb", forms="geht, ging, ist gegangen", s=40),
+        _phrase("p:late", "I work late.", "Ich arbeite spät.", s=60),                    # asked less often than the word
+        _word("w:arbeiten", "arbeiten", "to work", "verb", forms="arbeitet, arbeitete, hat gearbeitet", s=40),
+        _phrase("p:read", "I like reading.", "Ich lese sehr gern.", s=10),
+        _word("w:gern", "gern", "gladly; verb + gern = to like doing", "adv", s=40, kept=now - 86400),  # kept: never folds
+        _phrase("p:quiet", "Please be quiet.", "Sei bitte ganz leise.", s=10),
+        _word("w:leise", "leise", "quiet(ly)", "adj", s=40, lapses=1),                   # forgotten once: never folds
+        _phrase("p:mistake", "I thank you.", "Ich danke dir sehr.", s=10, kind="mistake"),  # a mistake card: never a host
+        _word("w:danken", "danken (+ Dat.)", "to thank", "verb", forms="dankt, dankte, hat gedankt", s=40),
+        _word("w:alt", "alt", "old", "adj", s=40, suspended=True, folded_into="p:gone", folded=now - 9 * 86400),  # its host is gone
+        _word("w:schnell", "schnell", "fast", "adj", s=40, suspended=True, folded_into="p:pay", folded=now - 9 * 86400),  # host still there
+        _word("w:retire", "der Hund", "dog", "noun", plural="die Hunde", s=300, last=now - 3 * 86400),  # meets the rule at rest
+        _word("w:back", "die Katze", "cat", "noun", plural="die Katzen", s=300, last=now - 3 * 86400,
+              returned={"ts": now - 3600, "why": "missed", "where": "check"}),            # back after a miss: not swept out
+        _word("w:over", "die Maus", "mouse", "noun", plural="die Mäuse", s=300, last=now - 3 * 86400),  # its last answer overruled
+        _word("w:sent", "der Vogel", "bird", "noun", plural="die Vögel", s=300, last=now - 3 * 86400),  # its last answer inside a sentence
+        _mistake("m:1", "Ich helfe den Mann.", "Ich helfe dem Mann.", reps=5),             # exact duplicates: m:2 into m:1
+        _mistake("m:2", "Ich helfe den Mann.", "Ich helfe dem Mann.", reps=1, due=now + 86400),
+        _mistake("m:3", "Ich gebe die Frau das Buch.", "Ich gebe der Frau das Buch.", point="dativ", dup_checked=now - 30 * 86400, reps=3),
+        _mistake("m:4", "Ich gib die Frau das Buch.", "Ich gebe der Frau das Buch.", point="dativ"),  # one exercise with m:3, another prompt
+        _mistake("m:5", "Er dankt die Lehrerin.", "Er dankt der Lehrerin.", point="dativ"),
+        _mistake("m:6", "Sie hilft die Kinder.", "Sie hilft den Kindern.", point="dativ"),
+        _mistake("m:7", "Ich habe gegangen.", "Ich bin gegangen.", point="perfekt-sein"),
+        _mistake("m:8", "Er hat gekommen.", "Er ist gekommen.", point="perfekt-sein", dup_checked=now - 86400),
+        _mistake("m:9", "Er hat gefahren.", "Er ist gefahren.", point="perfekt-sein", state="parked", parked_for="B1", level="B1"),  # parked: never merged
+    ]
+    reviews = [{"ts": now - 103 * 86400, "id": "w:retire", "grade": 3}, {"ts": now - 3 * 86400, "id": "w:retire", "grade": 3},
+               {"ts": now - 103 * 86400, "id": "w:back", "grade": 3}, {"ts": now - 3 * 86400, "id": "w:back", "grade": 3},
+               {"ts": now - 103 * 86400, "id": "w:over", "grade": 3}, {"ts": now - 3 * 86400, "id": "w:over", "grade": 3, "override": True},
+               {"ts": now - 103 * 86400, "id": "w:sent", "grade": 3}, {"ts": now - 3 * 86400, "id": "w:sent", "grade": 4, "as": "sentence"}]
+    prog = tmp / "up1"
+    de = _upkeep_api(prog, cards, reviews)
+
+    # When it runs: the learner away 15 minutes (no request, no answer), once a day.
+    check(not de.upkeep_due(), "tidy-up: not due in the minutes after the app starts (they count as the learner's)")
+    de.mind._step()
+    check(not any(j["kind"] == "cards" for j in de.mind.jobs()), "tidy-up: not queued while the learner may be there")
+    _away(de)
+    check(de.upkeep_due(), "tidy-up: due after 15 quiet minutes")
+    with open(prog / "reviews.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps({"ts": time.time() - 120, "id": "w:x", "grade": 3}) + "\n")
+    check(not de.upkeep_due(), "tidy-up: not within 15 minutes of an answer in Review")
+    (prog / "reviews.jsonl").write_text("".join(json.dumps(r) + "\n" for r in reviews), encoding="utf-8")
+    de.get("resources", {})
+    check(not de.upkeep_due(), "tidy-up: any request is the learner being there")
+    _away(de)
+    fake.calls.clear()
+    fake.answer = RuntimeError("the tidy-up's merges must not ask Claude")
+    de.mind._schedule(de.mind.data(), False)
+    jobs = [j for j in de.mind.jobs() if j["kind"] == "cards"]
+    check(len(jobs) == 1 and jobs[0]["ref"] == "upkeep", f"tidy-up: queued as a Mind job (cards/upkeep) ({jobs})")
+    de.mind._schedule(de.mind.data(), False)
+    check(sum(1 for j in de.mind.jobs() if j["kind"] == "cards") == 1, "tidy-up: queued once")
+    for _ in range(4):
+        if not any(j["kind"] == "cards" for j in de.mind.jobs()):
+            break
+        de.mind._step()
+    check(not any(j["kind"] == "cards" for j in de.mind.jobs()), "tidy-up: the worker's _step runs it and the job is done")
+    c = de.cards()
+    rec = de.state().get("card_upkeep") or {}
+    check(rec.get("day") == D._today() and rec.get("ts") and rec.get("steps") == list(U.STEPS) and not rec.get("error"),
+          f"tidy-up: the day is stamped with every step done ({rec})")
+
+    # The merges are the code's own: no call to Claude at all (no word here is asked in sentences either).
+    check(not fake.calls, f"tidy-up: merging needs no call to Claude ({len(fake.calls)} calls)")
+    check(not hasattr(U, "MERGE_SYSTEM") and not hasattr(U, "MERGE_CALLS") and "calls" not in rec,
+          "tidy-up: no merge prompt, schema or call counter left")
+
+    # A. unfold; B. retire; C. merge; D. fold.
+    check(not c["w:alt"].get("suspended") and c["w:alt"].get("returned", {}).get("where") == "gone" and not c["w:alt"].get("folded_into"),
+          "unfold: a word whose card is gone comes back, saying why")
+    check(c["w:alt"]["s"] == 40 and c["w:alt"]["lapses"] == 0 and c["w:alt"]["due"] <= time.time(), "unfold: its memory as it was, due now")
+    check(D.kept_out(c["w:schnell"]), "unfold: a word whose card is still in Review stays inside it")
+    check(D.kept_out(c["w:retire"]) and c["w:retire"].get("retired"), "retire: a word that meets the rule at rest leaves Review")
+    check(not c["w:back"].get("suspended"), "retire: a word back after a miss, not answered since, is not swept out again")
+    check(not c["w:over"].get("suspended"), "retire: not on an answer they overruled (reviews.jsonl override)")
+    check(not c["w:sent"].get("suspended"), "retire: not on an answer given inside a sentence (it waits for one asked alone)")
+    check(c["m:2"].get("suspended") and c["m:2"].get("merged_into") == "m:1" and not c["m:1"].get("suspended"),
+          "exact: the same exercise twice: the one with fewer answers merged into the other")
+    check(abs(c["m:1"]["due"] - (now + 86400)) < 5, "exact: the one that stays is asked on the earlier of the two dates")
+    check(D.kept_out(c["w:bezahlen"]) and c["w:bezahlen"].get("folded_into") == "p:pay" and c["w:bezahlen"]["s"] == 40,
+          "fold: a verb a phrase card practises (its answer holds a form, its English the meaning) is folded into it, memory kept")
+    for wid, why in (("w:die karte", "a noun"), ("w:gehen", "only a gap card holds it"), ("w:arbeiten", "its host is asked less often"),
+                     ("w:gern", "the learner kept it"), ("w:leise", "it was forgotten once"), ("w:danken", "its only host is a mistake card")):
+        check(not c[wid].get("suspended"), f"fold: not when {why}")
+    check(c["m:4"].get("merged_into") == "m:3" and not c["m:3"].get("suspended"), "merge: two prompts answered by one German sentence: one exercise, merged by the code")
+    check(not any(c[i].get("suspended") for i in ("m:5", "m:6", "m:7", "m:8", "m:9")),
+          "merge: different sentences of one point stay, and a parked card is never merged")
+    check(not any(x.get("dup_checked") for x in c.values() if x["id"] not in ("m:3", "m:8")), "merge: no card is stamped as compared")
+
+    # What the learner sees: editor.jsonl with Undo, the log line, the Cards page, Tandem's teacher.
+    ed = de.editor_status()
+    acts = {(e["action"], e["id"]): e for e in ed["recent"]}
+    check(("fold", "w:bezahlen") in acts and acts[("fold", "w:bezahlen")].get("into") == "p:pay"
+          and acts[("fold", "w:bezahlen")].get("into_label") == "Kann ich mit Karte bezahlen?", "editor log: the fold, with the card it went into")
+    check(("merge", "m:2") in acts and ("merge", "m:4") in acts and acts[("merge", "m:4")]["reason"].startswith("the same exercise as"),
+          "editor log: each merge, with the code's reason")
+    check(("retired", "w:retire") in acts, "editor log: the word retired by the sweep")
+    log = [json.loads(x) for x in (prog / "log.jsonl").read_text(encoding="utf-8").splitlines()]
+    up = [x for x in log if x["type"] == "upkeep"]
+    check(len(up) == 1 and up[0].get("folded") == 1 and up[0].get("merged") == 2 and up[0].get("retired") == 1 and up[0].get("unfolded") == 1,
+          f"log: one upkeep line with the run's counts ({up})")
+    check(any(x["type"] == "cards" and x.get("act") == "came back" and x.get("via") == "gone" for x in log), "log: the word back from a gone card")
+    code, cardsview = de.get("cards", {})
+    check(code == 200 and (cardsview.get("upkeep") or {}).get("folded") == 1, "GET cards: the day's tidy-up for the Cards page")
+    import tandem_know
+    text = tandem_know.cat_review(de.agentic)
+    check("Last tidy-up of their cards" in text and "1 practised inside a phrase card" in text and len(text) <= tandem_know.CAP,
+          "Tandem's look_up review: the last tidy-up, under its cap")
+    check("next review nine months or more away" in text and "about nine months" not in text,
+          "Tandem's look_up review: known for good is \"nine months or more away\", as the page says")
+
+    # Once a day: a second run changes nothing, and isn't due.
+    before = (prog / "cards.json").read_text(encoding="utf-8")
+    fake.calls.clear()
+    de.card_upkeep()
+    check((prog / "cards.json").read_text(encoding="utf-8") == before and not fake.calls and not de.upkeep_due(),
+          "tidy-up: a second run the same day changes nothing")
+    # The next day (its stamp a day old): the same cards, nothing new to change and no call (every card compared).
+    st = de.state()
+    st["card_upkeep"]["day"] = "2000-01-01"
+    de.save(st)
+    de.upkeep_day = None
+    _away(de)
+    check(de.upkeep_due(), "tidy-up: due again the next day")
+    rec = de.card_upkeep()
+    check(not fake.calls and not any(rec.get(k) for k in U.COUNTS), f"tidy-up: the next day, nothing left to change and no call ({rec})")
+
+    # The host answered right without the word ("I think mine is right too"): the word comes back.
+    code, r = de.post("review", {"id": "p:pay", "grade": 3, "given": "Kann ich mit Karte zahlen?", "ms": 4000})
+    c = de.cards()
+    check(code == 200 and not c["w:bezahlen"].get("suspended") and c["w:bezahlen"]["returned"]["where"] == "without",
+          "fold: the host answered right without the word brings it back")
+    check(not c["w:schnell"].get("suspended") and c["w:schnell"]["returned"]["where"] == "without",
+          "fold: so does every other word inside it that the answer lacks")
+    # Undo of the fold refuses (already back); Undo of a merge brings the card back, kept: never merged again.
+    fold_change = acts[("fold", "w:bezahlen")]["change"]
+    try:
+        de.editor_undo(fold_change)
+        refused = False
+    except ValueError:
+        refused = True
+    check(refused, "undo: a fold that reversed itself is refused")
+    de.editor_undo(acts[("merge", "m:2")]["change"])
+    c = de.cards()
+    check(not c["m:2"].get("suspended") and not c["m:2"].get("merged_into") and c["m:2"].get("kept"), "undo: a merge put back, and kept")
+    st = de.state()
+    st["card_upkeep"]["day"] = "2000-01-01"
+    de.save(st)
+    de.upkeep_day = None
+    _away(de)
+    de.card_upkeep()
+    check(not de.cards()["m:2"].get("suspended"), "undo: a card whose merge was undone isn't merged again")
+    # The word folded again later, then its host missed in Review: it comes back (deutsch.py POST review).
+    c = de.cards()
+    c["w:bezahlen"].pop("returned", None)
+    c["p:pay"].update(state="review", s=20.0, due=time.time() - 60)
+    de.save_cards(c)
+    st = de.state()
+    st["card_upkeep"]["day"] = "2000-01-01"
+    de.save(st)
+    de.upkeep_day = None
+    _away(de)
+    de.card_upkeep()
+    c = de.cards()
+    check(not c["w:bezahlen"].get("folded_into") and (c["w:bezahlen"].get("unfolded") or {}).get("host") == "p:pay"
+          and (c["w:bezahlen"].get("unfolded") or {}).get("where") == "without",
+          "fold: never made again once the host's own answers brought the word back (unfolded), even after its own answer")
+    c["w:bezahlen"].update(suspended=True, folded_into="p:pay", folded=time.time())  # (folded as before the rule, say)
+    c["w:bezahlen"].pop("unfolded", None)
+    de.save_cards(c)
+    code, r = de.post("review", {"id": "p:pay", "grade": 1, "given": "Kann ich zahlen?"})
+    c = de.cards()
+    check(c["w:bezahlen"]["returned"]["why"] == "host" and (c["w:bezahlen"].get("unfolded") or {}).get("where") == "host",
+          "fold: the host missed brings the word back, and it is never folded again")
+    # A card that leaves Review between two requests: _cards_ready brings its words back.
+    c = de.cards()
+    c["w:bezahlen"].update(suspended=True, folded_into="p:pay", folded=time.time())
+    c["w:bezahlen"].pop("returned", None)
+    c["w:bezahlen"].pop("unfolded", None)
+    c["p:pay"]["suspended"] = True
+    de.save_cards(c)
+    de.get("review", {})
+    check(not de.cards()["w:bezahlen"].get("suspended"), "unfold: on the next request that shows the queue too")
+    check(not de.cards()["w:bezahlen"].get("unfolded"), "unfold: a host gone (not the learner's answers) doesn't bar a later fold")
+
+    # A model failure (the one step that asks Claude: sentences, here for a word sentences.wanting is stubbed to name): the
+    # day is stamped with the error; the steps without Claude are done, the merge among them.
+    import sentences as S
+    real_wanting = S.wanting
+    prog2 = tmp / "up2"
+    de2 = _upkeep_api(prog2, [_mistake("m:a", "Ich helfe den Mann.", "Ich helfe dem Mann.", reps=3),
+                              _mistake("m:b", "Ich helfe der Mann.", "Ich helfe dem Mann.", reps=1),
+                              _word("w:zahl", "zahlen", "to pay", "verb", forms="zahlt, zahlte, hat gezahlt")])
+    _away(de2)
+    fake.answer = RuntimeError("Claude couldn't answer: down")
+    fake.calls.clear()
+    S.wanting = lambda de, cards, ctx, skip=(): [cards["w:zahl"]]
+    try:
+        rec = de2.card_upkeep()
+    finally:
+        S.wanting = real_wanting
+    check(rec.get("ts") and "down" in rec.get("error", "") and rec.get("steps") == list(U.STEPS) and len(fake.calls) == 1,
+          f"failure: the error kept, the day stamped (tomorrow tries again) ({rec})")
+    check(de2.cards()["m:b"].get("merged_into") == "m:a", "failure: the merge, which needs no Claude, was made all the same")
+    code, cardsview = de2.get("cards", {})
+    check("down" in ((cardsview.get("upkeep") or {}).get("error") or ""), "failure: shown on the Cards page")
+
+    # The learner back mid-run (a request during the merge step): it stops before the next step without stamping, and
+    # the next quiet spell goes on from that step, the merge not made twice.
+    prog3 = tmp / "up3"
+    de3 = _upkeep_api(prog3, [_mistake("m:a", "Ich helfe den Mann.", "Ich helfe dem Mann.", reps=3),
+                              _mistake("m:b", "Ich helfe der Mann.", "Ich helfe dem Mann.", reps=1)])
+    _away(de3)
+    real_merge = U.STEP_RUN["merge"]
+    def merge_then_back(r):
+        real_merge(r)
+        de3.last_request = time.time()  # (they open a page while it runs)
+    U.STEP_RUN["merge"] = merge_then_back
+    try:
+        rec = de3.card_upkeep()
+    finally:
+        U.STEP_RUN["merge"] = real_merge
+    check(rec.get("stopped") == "sitting" and not rec.get("ts") and rec.get("steps") == ["unfold", "retire", "merge"],
+          f"sitting: the run stops when the learner is back, unstamped ({rec})")
+    check(not de3.upkeep_due(), "sitting: not due again while they are there")
+    _away(de3)
+    check(de3.upkeep_due(), "sitting: due again once they're away")
+    rec = de3.card_upkeep()
+    merges = [x for x in de3._editor_entries() if x["action"] == "merge"]
+    check(rec.get("ts") and rec.get("merged") == 1 and len(merges) == 1, f"sitting: the next run goes on from the next step, the merge made once ({rec})")
+    # Time: a run past its time stops before its next call to Claude and waits UPKEEP_REST.
+    prog4 = tmp / "up4"
+    de4 = _upkeep_api(prog4, [_word("w:zahl", "zahlen", "to pay", "verb", forms="zahlt, zahlte, hat gezahlt")])
+    _away(de4)
+    fake.calls.clear()
+    keep = U.UPKEEP_SECS
+    U.UPKEEP_SECS = 0
+    S.wanting = lambda de, cards, ctx, skip=(): [cards["w:zahl"]]
+    try:
+        rec = de4.card_upkeep()
+    finally:
+        U.UPKEEP_SECS = keep
+        S.wanting = real_wanting
+    check(rec.get("stopped") == "time" and not fake.calls and rec.get("next_at") and not de4.upkeep_due(),
+          f"time: out of time it stops before calling Claude, and waits before the next run ({rec.get('stopped')})")
+    # The day's limits hold across runs: merges.
+    prog5 = tmp / "up5"
+    dups = [_mistake(f"m:{i:02d}{k}", f"Gleich {i}.", f"Gleich {i}!", reps=k) for i in range(15) for k in (1, 2)]
+    de5 = _upkeep_api(prog5, dups)
+    _away(de5)
+    rec = de5.card_upkeep()
+    check(rec.get("merged") == 15 and all(c["id"].endswith("2") for c in de5.cards().values() if not c.get("suspended")),
+          f"exact: every pair merged, the card with more answers kept ({rec.get('merged')})")
+    keep = U.UPKEEP_MERGES
+    U.UPKEEP_MERGES = 4
+    try:
+        prog6 = tmp / "up6"
+        de6 = _upkeep_api(prog6, dups)
+        _away(de6)
+        rec = de6.card_upkeep()
+        check(rec.get("merged") == 4 and sum(1 for c in de6.cards().values() if c.get("merged_into")) == 4,
+              f"limits: no more merges than the day's limit ({rec.get('merged')})")
+    finally:
+        U.UPKEEP_MERGES = keep
+
+
+def _fresh_day(de):
+    """The tidy-up's stamp a day old and the learner away: the next run is a new day's."""
+    st = de.state()
+    if st.get("card_upkeep"):
+        st["card_upkeep"]["day"] = "2000-01-01"
+        de.save(st)
+    de.upkeep_day = None
+    _away(de)
+
+
+def _run_upkeep_more(tmp, fake):
+    """The follow-up reviews' cases: merges decided in code (one exercise, one kind, a gap in the same place, settled
+    cards, the survivor by its answers, no chains), three cards into one, undo of merges exactly in any order, a merge
+    never saved, a merged card given back from the card list, a change logged twice listed once, and another copy of
+    the app's requests."""
+    import deutsch as D
+    import upkeep as U
+    now = time.time()
+
+    # Merges: decided by the code alone (one German sentence answers both, same kind, settled), no call to Claude.
+    fake.calls.clear()
+    fake.answer = RuntimeError("the tidy-up's merges must not ask Claude")
+    prog = tmp / "upm"
+    gap = dict(task="gap", prompt="Ich helfe ___ Mann.", answers=["dem"])
+    cards = [
+        _mistake("m:a", "Ich helfe den Mann.", "Ich helfe dem Mann.", point="dativ", reps=5, due=now + 40 * 86400),
+        _mistake("m:b", "Wir fahren mit das Auto.", "Wir fahren mit dem Auto nach Berlin.", point="dativ"),  # another exercise of the point
+        _mistake("m:c", "Ich helfe der Mann.", "Ich helfe dem Mann.", point="dativ", reps=1, state="learning", lapses=1, s=0.5),  # missed yesterday
+        {**_mistake("m:d", "Ich helf dem Mann.", "Ich helfe dem Mann.", point="dativ", reps=11, due=now + 100 * 86400), "s": 200.0},  # the same sentence
+        {**_mistake("m:dg", "x", "y", point="dativ", reps=12, due=now + 100 * 86400), **gap, "s": 200.0},  # …and as a gap: another task
+        _mistake("m:e", "Ich hilf dem Mann.", "Ich helfe dem Mann.", point="dativ", reps=3, lapses=1, s=5.0),  # relearnt, not settled
+        _phrase("p:buch", "I give the woman the book.", "Ich gebe der Frau das Buch.", topic="Dativ", reps=3),  # a phrase they saved
+        _mistake("m:buch", "Ich gebe die Frau das Buch.", "Ich gebe der Frau das Buch.", topic="Dativ", reps=6),  # the same sentence, a mistake
+    ]
+    de = _upkeep_api(prog, cards)
+    _away(de)
+    rec = de.card_upkeep()
+    c = de.cards()
+    check(not fake.calls and not rec.get("error"), f"merge: no call to Claude ({len(fake.calls)})")
+    check(not c["m:b"].get("suspended"), "merge: two different exercises of one point stay two cards")
+    check(not c["p:buch"].get("suspended") and not c["m:buch"].get("suspended"),
+          "merge: a phrase and a mistake are never merged, even on the same sentence (the phrase would retire with the mistake)")
+    check(c["m:a"].get("merged_into") == "m:d" and not c["m:d"].get("suspended") and c["m:d"]["s"] == 200.0,
+          "merge: the one with more answers stays (the card with 11 answers and its memory)")
+    check(not c["m:dg"].get("suspended") and not c["m:dg"].get("merged_into"), "merge: the gap card on that sentence is another task, never merged")
+    check(not c["m:c"].get("suspended") and not c["m:e"].get("suspended"), "merge: never a card in a learning step or missed lately")
+    check(U.same_exercise(c["p:buch"], {**c["p:buch"], "id": "p:other"}) and not U.same_exercise(c["p:buch"], c["m:buch"]),
+          "same_exercise: one kind only")
+
+    # Two gap cards: one exercise only with the gap in the same place.
+    g1 = {**_mistake("m:g1", "x", "y", reps=3), "task": "gap", "prompt": "Ich helfe ___ Mann.", "answers": ["dem"]}
+    g2 = {**_mistake("m:g2", "x", "y", reps=1), "task": "gap", "prompt": "Ich ___ dem Mann.", "answers": ["helfe"]}
+    g3 = {**_mistake("m:g3", "x", "y", reps=1), "task": "gap", "prompt": "Ich  helfe ___ Mann.", "answers": ["dem"]}
+    check(not U.same_exercise(g1, g2) and U.same_exercise(g1, g3), "same_exercise: two gap cards only with the same prompt (normalised)")
+    f1 = {**_mistake("m:gf1", "x", "y", reps=3), "task": "gap", "prompt": "Ich habe einen Film ___.", "answers": ["gesehen", "geschaut"]}
+    f2 = {**_mistake("m:gf2", "x", "y", reps=1), "task": "gap", "prompt": "Ich habe einen Film ___ .", "answers": ["geschaut", "angeschaut"]}
+    check(U.same_exercise(f1, f2) and U.gains(f2, f1) == ["angeschaut"],
+          f"same_exercise: a space before the full stop is the same gap prompt, and its answers are gained ({U.gains(f2, f1)})")
+    t1 = {**_mistake("m:tf1", "x", "y", reps=3), "task": "fix", "prompt": "Ich danke die Frau.", "answers": ["Ich danke der Frau."]}
+    t2 = {**_mistake("m:tf2", "x", "y", reps=1), "task": "translate", "prompt": "I thank the woman.", "answers": ["Ich danke der Frau."]}
+    check(not U.same_exercise(t1, t2) and U.same_exercise(t1, {**t1, "id": "m:tf3"}),
+          "same_exercise: putting a sentence right and translating it are two exercises; the same task is one")
+    de = _upkeep_api(tmp / "upg", [g1, g2, g3])
+    _away(de)
+    de.card_upkeep()
+    c = de.cards()
+    check(not c["m:g2"].get("suspended") and c["m:g3"].get("merged_into") == "m:g1", "merge: the gap in another place stays; the same gap is merged")
+
+    # Three cards of one exercise into one; a card that others were merged into is never merged away (no chains).
+    prog = tmp / "upm3"
+    cards = [_mistake("m:t1", "Er hat nach Hause gegangen.", "Er ist nach Hause gegangen.", point="perfekt", reps=5),
+             _mistake("m:t2", "Er ist nach Haus gegangen.", "Er ist nach Hause gegangen.", point="perfekt", reps=2),
+             _mistake("m:t4", "Er hat nach Hause gegeht.", "Er ist nach Hause gegangen.", point="perfekt", reps=1),
+             _mistake("m:u1", "Sie hat mir geholft.", "Sie hat mir geholfen.", point="partizip", reps=5),
+             _mistake("m:u2", "Sie hat mich geholfen.", "Sie hat mir geholfen.", point="partizip", reps=3),
+             {**_mistake("m:u3", "Sie hatte mir geholfen?", "Sie hat mir geholfen.", point="partizip", reps=1),
+              "suspended": True, "merged_into": "m:u2", "merged": now - 86400}]  # (merged into m:u2 on an earlier day)
+    de = _upkeep_api(prog, cards)
+    _away(de)
+    rec = de.card_upkeep()
+    c = de.cards()
+    check(c["m:t4"].get("merged_into") == "m:t1" and c["m:t2"].get("merged_into") == "m:t1" and rec.get("merged") == 3,
+          f"merge: two cards into one in one run ({rec.get('merged')})")
+    check(c["m:u1"].get("merged_into") == "m:u2" and not c["m:u2"].get("suspended"),
+          "merge: a card others were merged into stays (it takes the one with more answers), never merged away into a third")
+    plan = U.plan_merges(de, {**c, "m:t1": {**c["m:t1"]}})
+    check(not plan, "merge: nothing left to merge once done")
+
+    # Exact duplicates: the one that stays takes the other's answers; undo gives both back exactly.
+    prog = tmp / "upx"
+    cards = [_mistake("m:x1", "Ich hätte gern ein Kaffee.", "Ich hätte gern einen Kaffee.", reps=9, due=now + 30 * 86400),
+             {**_mistake("m:x2", "Ich hätte gern ein Kaffee.", "Ich hätte gern einen Kaffee.", reps=2, due=now + 86400, streak=2),
+              "answers": ["Ich hätte gern einen Kaffee.", "Ich möchte einen Kaffee."]}]
+    de = _upkeep_api(prog, cards)
+    _away(de)
+    de.card_upkeep()
+    c = de.cards()
+    check(c["m:x2"].get("merged_into") == "m:x1" and c["m:x1"]["answers"] == ["Ich hätte gern einen Kaffee.", "Ich möchte einen Kaffee."]
+          and abs(c["m:x1"]["due"] - (now + 86400)) < 5, "exact: the one that stays accepts both cards' answers, on the earlier date")
+    ch = next(e for e in de.editor_status()["recent"] if e["action"] == "merge" and e["id"] == "m:x2")
+    de.editor_undo(ch["change"])
+    c = de.cards()
+    check(c["m:x2"].get("streak") == 2 and not c["m:x2"].get("suspended"), "undo of a merge: the card's right answers in a row are kept")
+    check(abs(c["m:x1"]["due"] - (now + 30 * 86400)) < 5 and c["m:x1"]["answers"] == ["Ich hätte gern einen Kaffee."],
+          "undo of a merge: the card it went into has its own date and answers again (not answered since)")
+
+    # Undo of two merges into one card, in either order: at each step the card is what the merges still standing make it.
+    def three(name):
+        d = _upkeep_api(tmp / name, [
+            _mistake("m:a", "Ich helfe den Mann.", "Ich helfe dem Mann.", reps=9, due=now + 10 * 86400),
+            {**_mistake("m:b", "Ich helfe der Mann.", "Ich helfe dem Mann.", reps=2, due=now + 5 * 86400),
+             "answers": ["Ich helfe dem Mann.", "Dem Mann helfe ich."]},
+            {**_mistake("m:c", "Ich helfe die Mann.", "Ich helfe dem Mann.", reps=1, due=now + 1 * 86400),
+             "answers": ["Ich helfe dem Mann.", "Dem Mann helfe ich."]}])
+        _away(d)
+        d.card_upkeep()
+        rows = {e["id"]: e["change"] for e in d.editor_status()["recent"] if e["action"] == "merge"}
+        return d, rows
+    days = lambda d: round((d.cards()["m:a"]["due"] - now) / 86400, 3)
+    own, both = ["Ich helfe dem Mann."], ["Ich helfe dem Mann.", "Dem Mann helfe ich."]
+    d, rows = three("upo1")
+    check(set(rows) == {"m:b", "m:c"} and days(d) == 1 and d.cards()["m:a"]["answers"] == both, "two merges into one: the earliest date, every answer")
+    d.editor_undo(rows["m:b"])  # (the older merge first)
+    check(days(d) == 1 and d.cards()["m:a"]["answers"] == both, f"undo, oldest first: as if only m:c were merged (1 day, its answer kept) ({days(d)})")
+    d.editor_undo(rows["m:c"])
+    check(days(d) == 10 and d.cards()["m:a"]["answers"] == own, f"…then the other: exactly as it was (10 days, its own answers) ({days(d)})")
+    d, rows = three("upo2")
+    d.editor_undo(rows["m:c"])  # (the newer first)
+    check(days(d) == 5 and d.cards()["m:a"]["answers"] == both, f"undo, newest first: as if only m:b were merged (5 days) ({days(d)})")
+    d.editor_undo(rows["m:b"])
+    check(days(d) == 10 and d.cards()["m:a"]["answers"] == own, f"…then the other: exactly as it was ({days(d)})")
+    d, rows = three("upo3")
+    d.post("review", {"id": "m:a", "grade": 3})  # (answered since the merges: its date is that answer's)
+    after = d.cards()["m:a"]["due"]
+    d.editor_undo(rows["m:b"])
+    check(d.cards()["m:a"]["due"] == after and d.cards()["m:a"]["answers"] == both, "undo after an answer: the date stays the answer's")
+
+    # A merge whose line was written but never saved (a kill between the two): not offered, its undo refused; a merge made
+    # since by a later run is the one listed, and the old line's id is refused even after the new one is undone.
+    prog = tmp / "upk"
+    de = _upkeep_api(prog, [_mistake("m:1", "Ich helfe den Mann.", "Ich helfe dem Mann.", reps=5),
+                            _mistake("m:2", "Ich helfe der Mann.", "Ich helfe dem Mann.", reps=1)])
+    c = de.cards()
+    U._merge(de, c, c["m:2"], c["m:1"], "r")  # (logged; cards.json never saved)
+    ghost = de._editor_entries()[-1]["change"]
+    check(not [e for e in de.editor_status()["recent"] if e["action"] == "merge"], "kill: a merge never saved isn't listed")
+    try:
+        de.editor_undo(ghost)
+        check(False, "kill: its undo is refused")
+    except ValueError:
+        check(not de.cards()["m:2"].get("kept"), "kill: its undo is refused, and the card isn't marked kept")
+    _away(de)
+    de.card_upkeep()
+    rows = [e for e in de.editor_status()["recent"] if e["action"] == "merge"]
+    check(len(rows) == 1 and rows[0]["change"] != ghost, "kill: the merge made again is listed once, by its own line")
+    de.editor_undo(rows[0]["change"])
+    try:
+        de.editor_undo(ghost)
+        check(False, "kill: the old line's id stays refused after the new one is undone")
+    except ValueError:
+        check(not de.cards()["m:2"].get("suspended"), "kill: the old line's id stays refused after the new one is undone")
+
+    # A merged card can be given back from the card list itself, however many changes came since.
+    prog = tmp / "upl"
+    de = _upkeep_api(prog, [_mistake("m:1", "Ich helfe den Mann.", "Ich helfe dem Mann.", reps=5),
+                            _mistake("m:2", "Ich helfe der Mann.", "Ich helfe dem Mann.", reps=1)])
+    _away(de)
+    de.card_upkeep()
+    with open(prog / "editor.jsonl", "a", encoding="utf-8") as f:
+        for n in range(600):
+            f.write(json.dumps({"change": f"x{n}", "ts": now, "id": f"m:z{n}", "action": "keep", "reason": "", "label": "", "before": {"kind": "mistake"}}) + "\n")
+    check(not [e for e in de.editor_status()["recent"] if e["action"] == "merge"], "card list: the merge row has scrolled off the change list")
+    code, out = de.post("cards/undo", {"id": "m:2"})
+    check(code == 200 and not de.cards()["m:2"].get("suspended") and de.cards()["m:2"].get("kept"), "card list: Undo on the merged card gives it back")
+    code, out = de.post("cards/undo", {"id": "m:2"})
+    check(code == 400, "card list: Undo on a card that isn't merged is refused")
+
+    # A change logged twice (a run stopped between the log line and cards.json, then made again): listed once.
+    prog = tmp / "upd"
+    w = _word("w:bezahlen", "bezahlen", "to pay", "verb", forms="bezahlt, bezahlte, hat bezahlt")
+    de = _upkeep_api(prog, [w, _phrase("p:pay", "Can I pay by card?", "Kann ich mit Karte bezahlen?")])
+    card = de.cards()["w:bezahlen"]
+    de._editor_log({**card, "suspended": True, "folded_into": "p:pay"}, "fold", "r", dict(card), into="p:pay")  # (never saved)
+    _away(de)
+    de.card_upkeep()
+    rows = [e for e in de.editor_status()["recent"] if e["id"] == "w:bezahlen" and e["action"] == "fold"]
+    check(len(rows) == 1 and D.kept_out(de.cards()["w:bezahlen"]), f"editor log: a change that never reached the cards and was made again shows once ({len(rows)})")
+
+    # A fold that never reached cards.json and was never made again: not listed (the card never carried its change id).
+    prog = tmp / "upg2"
+    w = _word("w:zahlen", "zahlen", "to pay", "verb", forms="zahlt, zahlte, hat gezahlt")
+    de2 = _upkeep_api(prog, [w])
+    de2._editor_log({**w, "suspended": True, "folded_into": "p:none"}, "fold", "r", dict(w), into="p:none")
+    check(not [e for e in de2.editor_status()["recent"] if e["id"] == "w:zahlen"], "editor log: a fold never saved nor made again isn't listed")
+
+    # Folds: only a word whose own next review is within FOLD_DUE_DAYS, never a word Test out seeded and nobody answered since.
+    pay = _phrase("p:pay", "Can I pay by card?", "Kann ich mit Karte bezahlen?", due=now + 10 * 86400)
+    hosts = U.fold_hosts({"p:pay": pay})
+    w0 = _word("w:bezahlen", "bezahlen", "to pay", "verb", forms="bezahlt, bezahlte, hat bezahlt", due=now + 12 * 86400)
+    check((U.fold_host(w0, hosts) or {}).get("id") == "p:pay", "fold: a word due in 12 days is folded")
+    check(U.fold_host({**w0, "due": now + 200 * 86400}, hosts) is None, "fold: not a word whose own next review is months away (it saves nothing)")
+    check(U.fold_host({**w0, "seeded": "testout", "seeded_at": w0["last"]}, hosts) is None, "fold: not a word Test out put in Review, never answered since")
+
+    # Undo of a fold: the word as it was (its own date, not due now, no "back in Review"), and never folded again.
+    prog = tmp / "upu"
+    de = _upkeep_api(prog, [w0, pay])
+    _away(de)
+    de.card_upkeep()
+    check(D.kept_out(de.cards()["w:bezahlen"]), "undo of a fold: folded (setup)")
+    ch = next(e for e in de.editor_status()["recent"] if e["action"] == "fold" and e["id"] == "w:bezahlen")
+    de.editor_undo(ch["change"])
+    c = de.cards()["w:bezahlen"]
+    check(not c.get("suspended") and not c.get("folded_into") and abs(c["due"] - w0["due"]) < 1 and c["s"] == w0["s"] and c["reps"] == w0["reps"],
+          "undo of a fold: its own next review and memory back, not due now")
+    check(not c.get("returned") and not c.get("kept") and (c.get("unfolded") or {}).get("where") == "undo",
+          "undo of a fold: no 'back in Review' on its face, not kept; one mark (unfolded) that stops a fold again")
+    code, r = de.get("review", {"limit": "60"})
+    check(not any(x["id"] == "w:bezahlen" for x in r["cards"]), "undo of a fold: not in today's reviews")
+    _fresh_day(de)
+    de.card_upkeep()
+    check(not de.cards()["w:bezahlen"].get("suspended"), "undo of a fold: the next tidy-up doesn't fold it again")
+
+    # A word back because its phrase card was missed waits the six weeks like any other before it may leave as known for
+    # good; a word back after it had left as known for good may leave on its first answer back.
+    prog = tmp / "upw"
+    w1 = _word("w:bezahlen", "bezahlen", "to pay", "verb", forms="bezahlt, bezahlte, hat bezahlt", s=300.0, last=now - 2 * 86400,
+               suspended=True, folded_into="p:pay", folded=now - 86400)
+    w2 = _word("w:kaufen", "kaufen", "to buy", "verb", forms="kauft, kaufte, hat gekauft", s=300.0, last=now - 2 * 86400,
+               returned={"ts": now - 60, "why": "missed", "was": "retired", "where": "vocab"}, due=now - 60)
+    de = _upkeep_api(prog, [w1, w2, {**pay, "due": now - 60}])
+    de.post("review", {"id": "p:pay", "grade": 1})
+    check((de.cards()["w:bezahlen"].get("returned") or {}).get("was") == "folded", "back from a phrase card: it says it was folded")
+    code, r = de.get("review", {"limit": "60"})
+    served = {x["id"]: x for x in r["cards"]}
+    check(not served["w:bezahlen"].get("retire_on") and served["w:kaufen"].get("retire_on"),
+          "served: no retire_on for a word back from a phrase card two days after its last answer; one for a word back from known for good")
+    code, out = de.post("review", {"id": "w:bezahlen", "grade": 3})
+    check(not out.get("retired") and not de.cards()["w:bezahlen"].get("suspended"), "back from a phrase card: its first answer doesn't skip the six weeks")
+
+    # A gap card and a card of another task on one sentence ask different things: never one exercise (recheck 4).
+    v1 = {**_mistake("m:v1", "x", "y", reps=4), "task": "gap", "prompt": "Ich ___ der Frau.", "answers": ["danke"]}
+    v2 = _mistake("m:v2", "Ich danke die Frau.", "Ich danke der Frau.", reps=2)
+    check(not U.same_exercise(v1, v2) and not U.plan_merges(de, {"m:v1": v1, "m:v2": v2}),
+          "same_exercise: a gap card (asks the verb) and a fix card (asks the dative) of one sentence stay two cards")
+
+    # Words practised inside a phrase card the tidy-up merges away (recheck 4): never folded into a card that still has
+    # a partner of the same exercise in Review; once folded, moved to the card that stays when it passes fold_host, else
+    # given back on its own date (not due today, no "back in Review", counted in the day's `unfolded`); Undo of the merge
+    # folds it back into the card it was in, with its fold's own Undo.
+    pay1 = _phrase("p:pay1", "Can I pay by card?", "Kann ich mit Karte bezahlen?", s=10, reps=3)
+    pay2 = _phrase("p:pay2", "Can I pay with my card?", "Kann ich mit Karte bezahlen?", s=15, reps=9, lapses=1, last=now - 14 * 86400)
+    wb = _word("w:bezahlen", "bezahlen", "to pay", "verb", forms="bezahlt, bezahlte, hat bezahlt", s=40, due=now + 25 * 86400)
+    check(not U.fold_hosts({"p:pay1": pay1, "p:pay2": pay2}) and U.fold_hosts({"p:pay1": pay1})
+          and U.fold_hosts({"p:pay1": pay1, "p:pay2": {**pay2, "kept": now}}),
+          "fold: a phrase card with a partner of the same exercise in Review is no host (a merge could take it away)")
+    for name, s2, moved in (("upf-back", 45.0, False), ("upf-move", 12.0, True)):
+        de = _upkeep_api(tmp / name, [pay1, wb])
+        _away(de)
+        de.card_upkeep()
+        check(de.cards()["w:bezahlen"].get("folded_into") == "p:pay1", f"{name}: folded into p:pay1 (setup)")
+        c = de.cards()
+        c["p:pay2"] = {**pay2, "s": s2, "lapses": 0, "last": now - 86400, "due": now + 30 * 86400}
+        de.save_cards(c)
+        _fresh_day(de)
+        rec = de.card_upkeep()
+        c = de.cards()
+        w_ = c["w:bezahlen"]
+        check(c["p:pay1"].get("merged_into") == "p:pay2", f"{name}: p:pay1 merged into p:pay2 (setup)")
+        if moved:
+            check(D.kept_out(w_) and w_.get("folded_into") == "p:pay2" and not rec.get("unfolded"),
+                  "merge: a word inside the card merged away is practised inside the one that stays (it passes fold_host)")
+        else:
+            check(not w_.get("suspended") and not w_.get("folded_into") and not w_.get("returned") and abs(w_["due"] - wb["due"]) < 1
+                  and rec.get("unfolded") == 1, f"merge: a word the card that stays can't host is given back on its own date, no 'back in Review', counted ({rec.get('unfolded')})")
+            code, r = de.get("review", {"limit": "60"})
+            check(not any(x["id"] == "w:bezahlen" for x in r["cards"]), "merge: that word is not in today's reviews")
+        code, out = de.post("cards/undo", {"id": "p:pay1"})
+        c = de.cards()
+        w_ = c["w:bezahlen"]
+        check(code == 200 and D.kept_out(w_) and w_.get("folded_into") == "p:pay1" and abs(w_["due"] - wb["due"]) < 1 and not w_.get("returned"),
+              f"{name}: Undo of the merge folds the word back into p:pay1, on its own date")
+        rows = [e for e in de.editor_status()["recent"] if e["id"] == "w:bezahlen" and e["action"] == "fold"]
+        check(len(rows) == 1 and not rows[0].get("back"), f"{name}: the fold's row is there again, with its Undo")
+        de.editor_undo(rows[0]["change"])
+        w_ = de.cards()["w:bezahlen"]
+        check(not w_.get("suspended") and "out_change" not in w_ and (w_.get("unfolded") or {}).get("where") == "undo",
+              f"{name}: Undo of that fold: back as it was, one mark, no out_change left")
+
+    # Another copy of the app on the same progress folder: its requests count (<progress>/.active).
+    _away(de)
+    check(de.upkeep_due() or (de.state().get("card_upkeep") or {}).get("ts"), "two copies: away in both (setup)")
+    _fresh_day(de)
+    check(de.upkeep_due(), "two copies: due while neither is used")
+    (de.prog / ".active").touch()
+    os.utime(de.prog / ".active", (time.time() - 30, time.time() - 30))
+    check(not de.upkeep_due() and not U.quiet(de), "two copies: a request to the other copy (its touch of .active) keeps the tidy-up waiting")
+    de.last_request = 0
+    (de.prog / ".active").unlink()
+    de._seen_touched = 0
+    de.get("resources", {})
+    check((de.prog / ".active").exists(), "two copies: a request touches .active")
 
 
 def tokens(text):

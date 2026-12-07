@@ -670,6 +670,10 @@ def strength(attempts, card=None, now=0):
     average of its parts when that weakest part rests on little evidence. value is None with no evidence at all."""
     est, evidence, slipped = {}, {}, False
     card_r, card_w = card_evidence(card, now)
+    # A word out of Review and still known (known_for_good): a miss here from before it left Review the last time was
+    # answered since, in Review, by the answer that sent it out again; only a later one says it is weak now.
+    since = out_since(card)
+    recent = attempts if since is None else [a for a in attempts if (a.get("t") or 0) > since]
     for part in PARTS:
         r, w = part_evidence(attempts, part, now)
         asked = any(part in a for a in attempts)
@@ -679,7 +683,7 @@ def strength(attempts, card=None, now=0):
             est[part] = (r + 1) / (r + w * PART_RELEVANCE[part] + 2)  # (a miss counts as far as the part matters)
             evidence[part] = r + w
             # (a real miss: a spelling slip or a plural short of its article lowers the word, but doesn't make it weak)
-            slipped = slipped or any(part in a and float(a[part]) < WEAK_BELOW for a in attempts) or (part == "word" and card_w > 0)
+            slipped = slipped or any(part in a and float(a[part]) < WEAK_BELOW for a in recent) or (part == "word" and card_w > 0)
     if not est:
         return {"value": None, "parts": {}}
     low = min(est, key=est.get)
@@ -689,15 +693,40 @@ def strength(attempts, card=None, now=0):
     value = pull * est[low] + (1 - pull) * mean
     if not slipped:
         value = max(value, WEAK_BELOW)
+        if known_for_good(card):  # (strong, as classify says: its Review memory is the evidence the cap holds back)
+            value = max(value, STRONG_FROM)
     return {"value": round(value, 4), "parts": {k: round(v, 3) for k, v in est.items()}}
 
 
+def out_since(card):
+    """When a word card left Review while still counting as known (deutsch.py kept_out): known for good (`retired`: never
+    forgotten, next review nine months or more away) or practised inside a phrase card (`folded_into`, since `folded`).
+    -> that time, or None for any other card."""
+    if not (card and card.get("kind", "word") == "word" and card.get("suspended")):
+        return None
+    if card.get("retired"):
+        return card["retired"]
+    if card.get("folded_into"):
+        return card.get("folded") or 0
+    return None
+
+
+def known_for_good(card):
+    """A word card out of Review and still known (out_since): known for good, or practised inside a phrase card. It has
+    no turn of its own in Review, so the Review-only cap above would hold it at shaky for as long as it is out."""
+    return out_since(card) is not None
+
+
 def classify(attempts, card, value):
-    """new (no attempts and no card), weak, shaky or strong."""
+    """new (no attempts and no card), weak, shaky or strong. A word out of Review and still known (known_for_good: known
+    for good, or practised inside a phrase card) is strong unless a mistake here since it left made it weak: getting it
+    wrong outright here brings it back to Review anyway."""
     if not attempts and not has_card(card):
         return "new"
     if value is None or value < WEAK_BELOW:
         return "weak"
+    if known_for_good(card):
+        return "strong"
     # Strong rests on answers to the whole card: a repeat with the right boxes filled in asks only the rest.
     asked = {p for a in attempts for p in PARTS if p in a}
     whole = [a for a in attempts if all(p in a for p in asked)]

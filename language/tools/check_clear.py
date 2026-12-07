@@ -212,6 +212,24 @@ def run(prog, fake):
     check("all but the Check: not clear yet", not s["clear"] and not s["mastered"] and not s["skills"]["check"]["ok"])
     code, r = de.post(f"unit/{uid}/check", {"score": 0.85, "missed_topics": []})
     check("the Check passed: mastered and clear", r["status"]["mastered"] and r["status"]["clear"], str({k: v["ok"] for k, v in r["status"]["skills"].items()}))
+    # A word that left Review because it is known (known for good, or practised inside another card) is still held:
+    # the unit stays clear, and the level with it. A word set aside by Review is not.
+    held = de.unit_skills(de.state(), uid)["words"]["held"]
+    cards = de.cards()
+    mine = [c for c in cards.values() if c.get("unit") == uid and c.get("kind") == "word" and c.get("state") == "review"]
+    for i, c in enumerate(mine):
+        c.update(suspended=True, **({"retired": time.time()} if i % 2 else {"folded_into": "p:host", "folded": time.time()}))
+    de.save_cards(cards)
+    s = de.unit_status(de.state(), uid)
+    check("its words known for good or practised inside another card: still held, still clear",
+          s["clear"] and de.unit_skills(de.state(), uid)["words"]["held"] == held, f"{held} -> {de.unit_skills(de.state(), uid)['words']['held']}")
+    mine[0].update(retired=None, folded_into=None, leech=time.time())
+    de.save_cards(cards)
+    check("…a word set aside is not held", de.unit_skills(de.state(), uid)["words"]["held"] == held - 1)
+    for c in mine:
+        for k in ("suspended", "retired", "folded_into", "folded", "leech"):
+            c.pop(k, None)
+    de.save_cards(cards)
 
     # -- history: a step marked done before scores were kept counts
     old = "a1-04"

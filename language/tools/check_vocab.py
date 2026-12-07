@@ -1,6 +1,7 @@
 """Check the Vocabulary page's logic (language/app/vocab.py and its routes in deutsch.py) against a throwaway progress
 folder: reading articles and plurals from every word of the course, grading part by part, strength and its classes,
-choosing an exercise's words, and that practising changes no card and nothing of state.json.
+choosing an exercise's words, and that practising changes no card and nothing of state.json (but for its one exception:
+a word known for good got wrong here comes back to Review).
 
   python3 language/tools/check_vocab.py
 
@@ -506,6 +507,67 @@ def check_slips():
         check(r["ok"] == passes and (warns in (r.get("note") or "") if warns else not r.get("note")), f"common.js: {given!r} for {key!r} ({r})")
 
 
+def check_returns():
+    """The one exception to "Vocabulary never changes a review card": a word known for good (out of Review, deutsch.py
+    kept_out) got wrong outright here comes back to Review, its memory untouched. A spelling slip with credit, a missing
+    article, a wrong plural or another word for the same English leaves it where it is."""
+    print("-- a word known for good, got wrong here")
+    tmp = Path(tempfile.mkdtemp(prefix="check-vocab-back-"))
+    try:
+        prog = tmp / "progress"
+        prog.mkdir()
+        out = lambda cid, de, en: {"id": cid, "kind": "word", "de": de, "en": en, "state": "review", "s": 300.0, "d": 3.0, "due": NOW + 300 * DAY,
+                                   "last": time.time() - 90 * DAY, "reps": 5, "lapses": 0, "suspended": True, "retired": time.time() - DAY}
+        cards = {"w:der tisch": out("w:der tisch", "der Tisch", "table"), "w:der pass": out("w:der pass", "der Pass", "passport"),
+                 "w:gehen": out("w:gehen", "gehen", "to go")}
+        (prog / "cards.json").write_text(json.dumps(cards), encoding="utf-8")
+        de = DeutschAPI(ROOT, Hub(), prog=prog, stt=NoSTT(), profile={"id": "t", "name": "T"})
+        cards_now = lambda: json.loads((prog / "cards.json").read_text(encoding="utf-8"))
+        before = (prog / "cards.json").read_bytes()
+        for what, req in (("a spelling slip with credit", {"key": "der tisch", "singular": "der Tish", "plural": "die Tische"}),
+                          ("the article left out", {"key": "der tisch", "singular": "Tisch", "plural": "die Tische"}),
+                          ("the plural wrong", {"key": "der tisch", "singular": "der Tisch", "plural": "die Tisch"}),
+                          ("another word for the same English", {"key": "der pass", "singular": "der Reisepass", "plural": "die Reisepässe"}),
+                          ("right", {"key": "gehen", "singular": "gehen"})):
+            s, r = de.post("vocab/answer", {**req, "seconds": 3})
+            check(s == 200 and not r.get("back") and (prog / "cards.json").read_bytes() == before, f"{what}: the word stays known for good ({r.get('credit') or r.get('also') or ''})")
+        s, r = de.post("vocab/answer", {"key": "der tisch", "singular": "die Tisch", "plural": "die Tische", "seconds": 3})
+        c = cards_now()["w:der tisch"]
+        check(r.get("back") is True and not c.get("suspended") and not c.get("retired") and c["returned"]["why"] == "missed"
+              and c["returned"]["where"] == "vocab", "the article wrong: back in Review, and the answer says so")
+        check(all(c[k] == cards["w:der tisch"][k] for k in ("s", "d", "reps", "lapses", "last", "state")) and c["due"] <= time.time() + 1,
+              "…due now, its memory untouched (no lapse: its next answer in Review decides)")
+        s, r = de.post("vocab/answer", {"key": "gehen", "singular": "laufen", "seconds": 3})
+        check(r.get("back") is True and not cards_now()["w:gehen"].get("suspended"), "the word wrong: back in Review")
+        s, r = de.post("vocab/answer", {"key": "gehen", "singular": "laufen", "seconds": 3})
+        check(not r.get("back"), "…once: it isn't back twice")
+        log = [json.loads(x) for x in (prog / "log.jsonl").read_text(encoding="utf-8").splitlines()]
+        check([x.get("act") for x in log if x["type"] == "cards"] == ["came back", "came back"], "each a cards line, came back (Tandem's teacher)")
+        check(cards_now()["w:der pass"] == cards["w:der pass"], "the other word known for good: untouched")
+        row = de.vocab_rows()["der pass"]
+        check(row["cls"] == "strong" and row["value"] >= V.STRONG_FROM, f"a word known for good reads strong, not shaky (it has no next turn in Review) ({row['cls']} {row['value']})")
+        check(V.classify([], {**cards["w:der pass"], "suspended": False, "retired": None}, 0.6) == "shaky",
+              "…a word still in Review with the same memory stays at the bottom of shaky (the Review-only cap)")
+        # gehen: missed here (back), then right in Review and out again as known for good: the old miss was answered since
+        c = cards_now()
+        c["w:gehen"].update(suspended=True, retired=time.time() + 1)
+        c["w:gehen"].pop("returned", None)
+        (prog / "cards.json").write_text(json.dumps(c), encoding="utf-8")
+        row = de.vocab_rows()["gehen"]
+        check(row["cls"] == "strong", f"a miss here from before the answer that sent it out again doesn't make it weak ({row['cls']} {row['value']})")
+        tried = de.vocab_attempts()["gehen"]
+        later = [*tried, {"t": time.time() + 10, "s": 3, "word": 0}]
+        st = V.strength(later, c["w:gehen"], time.time() + 20)
+        check(V.classify(later, c["w:gehen"], st["value"]) == "weak", "…a miss after it left makes it weak (and brings it back)")
+        # practised inside a phrase card: treated like known for good, not "shaky"
+        folded = {**cards["w:der pass"], "retired": None, "folded_into": "p:x", "folded": time.time() - DAY}
+        st = V.strength([], folded, time.time())
+        check(V.classify([], folded, st["value"]) == "strong", f"a word practised inside a phrase card reads strong, not shaky ({st['value']})")
+        de.shutdown(stt=False)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 if __name__ == "__main__":
     check_parsing()
     check_grading()
@@ -513,5 +575,6 @@ if __name__ == "__main__":
     check_strength()
     check_choosing()
     check_routes()
+    check_returns()
     print(f"\n{len(FAILED)} failed" + (":\n  " + "\n  ".join(FAILED) if FAILED else ""))
     sys.exit(1 if FAILED else 0)

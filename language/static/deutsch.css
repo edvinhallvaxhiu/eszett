@@ -447,6 +447,24 @@ mark.gr-hit { background: var(--lh-highlight); color: inherit; border-radius: va
 .editor-signal.warn { background: var(--warn-soft); color: var(--warn); }
 .editor-signal.ready { background: var(--ok-soft); color: var(--ok); }
 #editor-box:empty { display: none; }
+/* known for good: the note on the answer that retires a word, the card face of one back in Review, the Cards page rows */
+.rv-retire { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--ok-soft); color: var(--text); }
+.rv-returned { color: var(--text-2); }
+/* A word asked inside a sentence (review.js showCard ask): the sentence's English under it; after the answer the filled
+   sentence and the word itself at the gap's size (a whole sentence at the display size crowds a phone), and "Not a good
+   sentence" on its own line. */
+.rv-sent-en { margin-top: -4px; }
+.mk-fill { padding: 0 2px; border-bottom: 2px solid var(--accent); color: var(--accent-strong); }
+.mk-gap .say-btn { vertical-align: middle; margin-right: 6px; }
+.rv-back .learn-de.rv-sent, .rv-back .learn-de.rv-word { font-size: var(--fs-title); }
+.rv-sent-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.rv-gone-line { margin: 6px 0 0; }
+#stats-box { display: contents; }  /* (only there to be painted again: the page spaces the counts and their line as before) */
+/* (a change has no speaker: what and the card, the reason, then the date and Undo; on a phone the reason goes under it) */
+.card-list .change-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; }
+@container page (max-width: 640px) { .card-list .change-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; } .change-row .change-act { justify-content: flex-start; } }
+.change-row .w-de, .change-row .w-en { min-width: 0; overflow-wrap: anywhere; }
+.change-row .change-act { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; }
 
 /* ---------- reading pages fit the window: the text and the questions each scroll, the page doesn't ---------- */
 .page.read-fixed { overflow: hidden; display: flex; flex-direction: column; }
@@ -1104,6 +1122,9 @@ button.tp-gap { cursor: pointer; }
 .aside-help .ex-see-row { display: contents; }
 .aside-row .aside-act { display: flex; align-items: center; gap: 8px; justify-self: end; }
 .aside-row .aside-help { grid-column: 2 / -1; margin-top: 0; }
+/* Narrow (a phone, or beside the tutor or Tandem): the row's three columns leave no room for the date and Bring back, so
+   they take a line of their own under the word, from its left edge (Known for good, Set aside). */
+@container page (max-width: 640px) { .aside-row .aside-act { grid-column: 1 / -1; justify-self: start; flex-wrap: wrap; } }
 .park-row .w-de, .park-row .w-en { min-width: 0; overflow-wrap: anywhere; }
 .park-row .park-act { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; margin-left: auto; min-width: 0; max-width: 100%; }
 .park-row .park-act .chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }

@@ -1417,7 +1417,9 @@ class Mind:
 
     def enqueue(self, kind, ref=None, data=None, delay=0):
         """A background job: kind "ingest" (ref "pg:<sid>", "talk:<sid>", "write:<wid>", "unit:<uid>:<step>",
-        "level:<lvl>", "review:<day>", "reader:<rid>", "chat:<thread>@<session>" or "inbox"), "lint" or "decay". One per kind and
+        "level:<lvl>", "review:<day>", "reader:<rid>", "chat:<thread>@<session>" or "inbox"), "lint", "decay" or "cards" (ref
+        "upkeep": the daily tidy-up of the review cards, deutsch.py card_upkeep, which lives here for the lease, the
+        queue and the back-off; it doesn't touch the mind). One per kind and
         ref while it waits: a second one merges its data into the first (lists are extended) and pushes it back by
         `delay` (a debounce: a review sitting is over once no grade came for a while). The new job's id, or None when one
         was waiting."""
@@ -1557,7 +1559,8 @@ class Mind:
 
     def _schedule(self, data, idle):
         """The jobs nobody queued: decay once a day, an ingest of the inbox once it has enough (or old) observations,
-        lint after 5 ingests or once a day when idle (sooner over the soft limit). Not while one waits."""
+        lint after 5 ingests or once a day when idle (sooner over the soft limit), the cards' daily tidy-up while the
+        learner is away (upkeep.due). Not while one waits."""
         jobs, now = self.jobs(), _now()
 
         def has(kind, ref=None):
@@ -1576,6 +1579,8 @@ class Mind:
         if live and not has("lint") and (int(data.get("ingests_since_lint") or 0) >= LINT_AFTER or (idle and since >= LINT_EVERY)
                                           or (live > SOFT_LIMIT and since >= 3600)):
             self.enqueue("lint", "auto")
+        if not has("cards") and self.de.upkeep_due():
+            self.enqueue("cards", "upkeep")
 
     def _step(self, idle=False):
         """One unit of background work: the most urgent due job (decay, then ingests, several in one Claude call, then
@@ -1600,6 +1605,8 @@ class Mind:
                     self._ingest(batch)
                 elif kind(first) == "lint":
                     self._lint()
+                elif kind(first) == "cards":
+                    self.de.card_upkeep()
                 else:
                     raise ValueError(f"unknown job {first['kind']}")
         except Exception as e:

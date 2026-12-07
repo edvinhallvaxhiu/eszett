@@ -70,7 +70,7 @@ unit's title, each linking to its step:
 
 | Skill | Score (0-1) | Bar |
 | --- | --- | --- |
-| Words | the share of the unit's words held: a card in review, stability ≥ 3 days, no Again in its last 3 answers | 75% |
+| Words | the share of the unit's words held: a card in review, stability ≥ 3 days, no Again in its last 3 answers (a word known for good, §5, is held) | 75% |
 | Grammar | the share right of the unit's exercises (the step's and the fresh ones), over at least 60% of them | 75% |
 | Read & listen | the step done (it's marked once every question is answered; the score is kept from now on) | done |
 | Speak | the best conversation on the unit: the goals met (the mission's pass rule, §4: 4 of 5, 6 of 8), less its mistakes on the unit's grammar per turn (one dropped as misheard isn't counted) | 0.7 (≤ 3 in 10 turns) |
@@ -289,16 +289,15 @@ One queue for every kind of card:
 
 | Card | Front | You answer |
 | --- | --- | --- |
-| Word (production) | English + hint (noun/verb…) | the German, typed, with article and plural for nouns |
-| Word (recognition, A1 first week of a word) | German + audio | the meaning, self-graded |
+| Word | English + hint (noun: with der, die or das; verb…) | the German, typed, a noun with its article (its plural is shown after the answer, never asked) |
+| Word in a sentence (a word held 3+ weeks, of a level behind yours, in turn) | the English, and a German sentence of a later level with a gap | the word in the form the sentence needs |
 | Phrase | an English situation ("ask for the bill") | the German phrase |
-| Cloze | a German sentence with a gap | the missing word |
-| Mistake | what you said, in context | the corrected sentence |
+| Mistake, or a phrase the card editor rewrote | say it in German, fill the gap, or correct this sentence | the German, checked against every accepted answer |
 
 Typed answers are checked leniently where it doesn't matter and strictly where it does:
 - *ae/oe/ue/ss* are accepted for *ä/ö/ü/ß*, with a reminder.
 - Punctuation is ignored.
-- A wrong article or plural is marked wrong and shown, because that is the point of the card.
+- A wrong article is marked wrong and shown, because that is the point of a noun's card.
 
 With speech recognition set up, any card can be answered aloud (*Say it*, or Space while the answer box is empty): what
 Whisper hears is checked like a typed answer. A mistake card from a conversation (`src` "speaking <sid>") opens that
@@ -369,6 +368,176 @@ the *Set aside* list of *Your cards* (`#/de/review/cards`, also in its card list
 undo it; Today's *N set aside* and Vocabulary's *bring it back* link there. A card brought back is set aside again only
 after two more lapses.
 
+**Known for good.** A word never forgotten whose next review is nine months or more away leaves Review on that answer
+(`srs.retires`): a word card (phrases have no signal outside Review that could bring one back; mistakes keep their own
+rule), no lapse and never brought back from *Set aside*, answered Good or Easy (Hard is slow or misspelt), stability
+`RETIRE_DAYS` (265) or more after the answer (the next gap FSRS sets, before the spread moves it), and the answer came
+`RETIRE_UNSEEN` (45) days or more after the one before (a real recall: it guards hand-edited cards). Never on a word's
+first real answer after Test out seeded it (`_seed_only`: its stability is the seeding's, which no answer earned, and a
+break or the daily limit can leave it unasked for 45 days), so the earliest a tested-out word leaves is its second
+answer. Not on *I was right (typo)* or *It misheard me* (`override`: the page marked that answer wrong), nor on an answer
+inside a sentence, and never for a card the learner kept (`kept`). The card stays as it was, `state` "review" and its memory, with `suspended` and `retired`
+(`kept_out` in `language/app/deutsch.py`): Review, the forecast and the load leave it out; the words known, a unit's words
+held, Unit clear and the plan keep counting it. The answer that retires a word says so when Review can tell beforehand
+(GET review serves `retire_on`, the grades that would), with *Keep it in my reviews* (`keep`); a toast says it otherwise.
+Each retirement is a line in `editor.jsonl` (with Undo), and the card carries that line's change id (`out_change`), so a
+line whose change never reached `cards.json` is not listed. The words that already met the rule when it came left once, on
+the first request that shows the queue (`retire_at_rest`, which takes a card's last answer only from a line of
+`reviews.jsonl` written at the card's `last`, and for a word Test out seeded only a line after its seeding; `state.json`
+`card_retire`; an `upkeep` line in the log, which Tandem's
+teacher reads as the app's, not the learner's work). *Your cards* has the fold *Known
+for good* (Bring back) and *Changed in the background* (every change made without the learner, with Undo; the editor's
+rewrites of new cards on request). Pages never promise a lighter day: FSRS asks such words rarely anyway (a simulation
+with the app's scheduler, `language/tools/sim_reviews.py`, saves 0 to 3 reviews a day in the first 18 months); the load is set by the new words a day.
+
+A word comes back (`_return`, one path for every signal, `returned` {ts, why, was, where} on its face until its next answer):
+missed in a unit Check or a level test (an item of topic *Wortschatz*, whose key is the word itself), in Vocabulary (the
+word or its article wrong outright: not a slip, a missing article, the plural or another word for the same English; the
+one change Vocabulary makes to a review card) or in a Words session (graded Again; other grades leave it be); looked up in
+a text, added again, or named by writing feedback or a debrief (an error's optional `word`, matched by
+`word_card_id`: a form with a capital and no article names a noun before the lower-case key, *Essen* das Essen and *essen*
+the verb; a lower-case form never names a noun by its bare form; each half of "der Lehrer / die Lehrerin" and an entry
+without its "(Pl.)" count; only ever one card, none when two could be meant); the card it was practised in missed; or
+*Bring back* (then `kept`). It comes back due now, first among the review cards, with its memory
+untouched, so a wrong tie costs nothing and Review's own answer decides by today's rules: wrong is a real lapse (and
+*I was right (typo)* is there, which a Check doesn't have), right makes it known for good again at once (no 45 days)
+when it had left as known for good (`returned.was` "retired"); a word back from a phrase card it was practised in
+(`was` "folded") waits the 45 days like any other. The card's face says why it is back, and adds "Your answer here
+decides whether it leaves again" only when an answer now could (`retire_on`).
+A card that left Review while a page held it is refused when graded (409, `gone`). Undo of a word's change that has
+reversed itself already is refused, and the list says *back in your reviews*, or *left Review again since* when a later
+change took it out once more (that change has the Undo).
+
+*Undo* and *Bring back* differ. **Undo** (on *Changed in the background*) gives a word back as it was before the rule
+took it: its own next review and memory (frozen while it was out), not due now, no "back in Review" on its face, not
+kept; and one mark that stops the same rule taking it again by itself: after a fold, `unfolded` (as when its phrase card's
+answers gave it back: never folded again); after known for good, `retire_undone`, which keeps the daily sweep and the
+migration off it, while a real answer in Review may still make it known for good, saying so, with *Keep it in my
+reviews*. **Bring back** (under *Known for good*, or on the word's row in *All cards*) puts it in today's reviews and
+keeps it there for good (`kept`). The buttons' titles say so, and so does the line above the list. After either, the
+focus goes to the row that took the acted-on row's place in the same list, else the list's title.
+
+**The daily tidy-up.** Once a day, while the learner is away, the cards are tidied (`language/app/upkeep.py`): a Learner
+Mind job (kind `cards`, ref `upkeep`, queued by `mind.py`'s `_schedule` when `upkeep.due`), so one process runs it, the
+queue survives a restart and a failure waits as the Mind's jobs do. Away means 15 minutes (the gap between two sittings)
+with no request to the app of any kind (`last_request`, from the app's start, so a Review page opened and not yet
+answered counts; and `<progress>/.active`, touched by every copy of the app at most once a minute, so the Mac app and
+`./run.sh` on one progress folder see each other's learner) and no answer in `reviews.jsonl`; it is checked again before each step and each call to Claude, and a
+run that finds the learner back stops and goes on from that step the next time they're away, with what is left of the
+day's limits (`state.json` `card_upkeep`: the day, the steps done, its counts, the sentence calls, `stopped`, `error`). A
+run spends at most 4 minutes on Claude (then the next waits 10). Only the sentences step calls Claude; the merges and
+folds are decided by the code alone. In order:
+1. *Unfold*: a word practised inside a card that has left Review (gone, set aside, parked, merged) comes back, its
+   memory as it was (also on every request that shows the queue).
+2. *Retire*: words that meet the known-for-good rule as they stand and that an answer didn't take out (`retire_at_rest`,
+   never on an overruled answer, `reviews.jsonl` `override`, an answer inside a sentence, a seeded word's first answer,
+   nor a word back and not answered since).
+3. *Merge*, with no call to Claude: mistake cards in review, or phrase cards in review (a phrase is never merged with a
+   mistake, which retires after three right answers and would take the phrase out with it), settled (no learning step,
+   no lapse not yet held three weeks again), that are one exercise by their German (`upkeep.same_exercise`: one German
+   sentence answers both, the same answer or a gap filled into the other's answer; two gap cards only with the same
+   prompt, the gap in the same place, a space or a full stop more aside; cards of two tasks never, since they ask
+   different things of one sentence: "Ich ___ der Frau." the verb, "Ich danke die Frau." the dative, and putting
+   a wrong sentence right asks less than translating the whole of it). The one with more answers stays (then the older); the others of its exercise
+   are merged into it, which is asked on the earlier date and accepts their answers (same task; a gap's only on its own
+   prompt). A card other cards were merged into, now or on an earlier day, is never merged away, and a merged card is
+   never merged into: no chains. Undo of a merge is exact in any order (`DeutschAPI._rebuild_into`): the card that
+   stayed becomes what the merges still standing make it, in their order (its own answers plus theirs; its own date as
+   of its last answer, or the earlier date of a card merged after that answer), so after every Undo it is as it was
+   (an answer since is its own memory and keeps its date); the merged card comes back with its right answers in a row,
+   and `kept`, so no tidy-up merges it again. The merged card carries its line's change id (`merge_change`): a line a
+   run wrote but never saved is not listed and its Undo is refused. A merged card has its own *Undo* in the card list
+   (`cards/undo` with its id, found in the whole of `editor.jsonl`), however long ago the merge was. A gap card answered
+   right with an answer it gained shows the sentence filled with that answer, not another word under *Richtig!*.
+   A word practised inside a card merged away (`upkeep._refold`) is practised inside the card that stays when that
+   card passes the fold's own tests for it, else it is given back on its own date and memory, as an Undo of the fold
+   gives it (not due today, no "back in Review"; counted in the day's `unfolded`). The merge's line keeps each such
+   word as it was (`folds`), so the merge's Undo folds it back into the card it was in, while it is still as the merge
+   left it.
+4. *Fold*: a verb, adjective or adverb held three weeks, never forgotten and not kept, whose own next review is within
+   30 days (`FOLD_DUE_DAYS`: a fold of a word not due for months saves nothing) and that is not a Test-out word nobody
+   has answered since (`_seed_only`), is practised inside a phrase card
+   (`suspended`, `folded_into`, `folded`; its memory frozen) when that card is a *say it in German* in review with no
+   partner of the same exercise still in Review (a merge could take it away from under the word), asked at least as often (stability no higher), every accepted answer holds a one-token form of the word and its English one of
+   the word's meanings (`sentences.word_forms`, `find`, `gloss_in`: a verb, adjective or adverb only in lower case, a noun
+   only with its capital, no bare verb stem, no part of a hyphenated word, no verb in a clause that ends in a separable
+   prefix or whose clause has a separable prefix before a comparison, a subordinate clause or a preposition, no
+   gehen/geben/tun/handeln/stehen/kommen beside "es", no answer with a slot left open or of three words or fewer: set
+   phrases). Nouns never fold (their card asks the article); mistake cards never host (they retire after three right
+   answers). The word comes back when the host is missed, answered right without the word (`given`, *I think mine is
+   right too*), leaves Review, or with Undo or *Bring back*. After the host's own answers brought it back (missed, or
+   right without it), or an Undo of the fold, `unfolded` is on the word and it never folds again, so the learner's
+   answers and choices aren't overruled every day. Vocabulary counts such a word as it counts one known for good
+   (strong, unless missed there since it left).
+5. *Sentences*: for the words asked inside sentences (below) with fewer than 2 of the course's own and with a form a gap
+   can ask (not a two-word verb such as *Rad fahren* nor a plural-only noun such as *die Eltern*, which no sentence can
+   ever pass), Claude writes 3 each
+   (15 words a call, 2 calls a day, the day's second call never with a word its first sent, each word tried twice per
+   level at most), with the card editor's model, Sonnet,
+   not the Background model (the German is put in front of a learner who can't judge it yet). Only sentences that pass
+   the same check as the course's are kept, plus one of their own: every other word a course word up to that level, a
+   function word or a name from the prompt's list, but 2 (1 in a sentence under 8 words). Kept in
+   `generated/sentences.json` with their level, the newest 6 a word. Only the ones written at the learner's level now
+   count towards the 2, so as the learner moves on a word gets sentences of the new level (asked first: the highest
+   level first). Letters with accents (é, è, à…) are letters, so *das Café* is one token.
+
+At most 20 merges and 20 folds a day. Each call to Claude is counted in `state.json` before it is made, and each step's
+counts are saved with the cards, so a run stopped or killed midway neither goes over the day's limits nor counts twice;
+an answer from Claude the code can't use is the day's error, like a failed call. A change logged and then made again
+(the run was stopped between the log line and the cards) is listed once. Each change is a line in `editor.jsonl` (`merge`, `fold` with `into`, `retired`)
+with the card as it was: *Changed in the background* on *Your cards* lists it with Undo, under a line saying what the
+last day's tidy-up did (or that Claude failed, and it tries again tomorrow). A run that changed something writes an `upkeep` log line (Tandem's teacher reads it as the
+app's work), and `look_up review` tells the teacher the last day's changes. Review's tile *Words in review* leaves out
+the words known for good and those practised inside a phrase card; the line under the tiles names both counts, with
+the link to *Your cards*.
+
+**Words asked in sentences.** Cards grow with the learner's level (`sentences.py`, setting *Old words asked in
+sentences*, `evolve_cards`, on by default). A word card held three weeks (`MATURE_DAYS`, the app's "known"), a noun,
+verb, adjective or adverb in review, whose level is behind the learner's (`gate_level`), is asked in turn inside a German
+sentence of a later level: the English large (`sentences.prompt_en`: its notes in brackets kept, such as "to live
+(reside)" or "to go (on foot)", which tell it from another word with the same English, unless a note names the word's
+own forms, as "to work (du arbeitest, er arbeitet)" does, or a separable verb's split form, as "(du fängst an)"; a later
+part after ";" or a dash goes when it holds a form of the word or the gap's answer, as "to do; Das tut mir leid. = I'm
+sorry." does; the first part, the meaning, always stays), the sentence with a gap, its English under it; they type the
+word in the form the sentence needs. Answered, the gap of that sentence is filled in place (no second copy below, and
+not the word's own example), so the answer stays short beside the Tandem chat. Same card, memory and grades; one round is its sentences (at most 3) and then the word alone,
+`slot = reps % (n + 1)`, so a noun's article is still asked once a round and no sentence comes twice running. A lapse
+puts the card in its learning steps, where the word is asked alone again; so does a word back in Review (`returned`),
+and the answer that would make a word known for good is always the word alone (GET review never serves `ask` with
+`retire_on`, and POST review never retires on `as: "sentence"`). The sentences:
+- *The course's own first*, of a level after the word's up to the learner's, the highest first: each unit's word
+  examples, text lines, speak lines and guided-dialogue models (not exercises or exam sets: they must stay unseen), only
+  from units up to the furthest the learner has reached in course order (`reach`: a later unit's text isn't shown early,
+  and its grammar isn't asked), and a word bank example only once its own word is learnt. Then Claude's (the tidy-up's
+  step 5).
+- *Checked* (`sentences.valid`), as the fold is: the word once, as one token (`find`: a verb, adjective or adverb only in
+  lower case or first, a noun only with its capital, no bare verb stem, no part of a hyphenated word, no verb in a clause
+  ending in a separable prefix, no adverb that ends its clause as a separable prefix would), no other form of it in the
+  sentence, a noun's gap a singular (Review never asks the plural), no participle with an adjective's ending, 4 to 16
+  words, no slot left open, an English line that holds one of the word's meanings (`gloss_in`: required, the only guard
+  on the sense; and a sentence of 3 words or more, at least half as many as the German, not a gloss alone), never the
+  word's own example.
+- *Graded* as the word is: the gap's form (or the whole sentence) is right; the word with its article, or the right word
+  in another form, is right too, with a note ("Right word. Here it needs: …"), and Good, not Hard: the word was recalled,
+  and a form the course teaches later must not grade a word lower than asking it alone. Easy is under 5 s plus 0.15 s a
+  character of the sentence (reading it first). Another course word for the same English typed in the gap (*lebe*
+  where *wohnen* is asked, *fahren* for *gehen*, *kenne* for *wissen*) is not graded: the card asks again, saying it is
+  after another word and its first letter, as Vocabulary does (or *I don't know* shows the answer); the server sends
+  every such word and its forms with the sentence (`ask.others`, `sentences.others_for`, from the catalog's
+  `by_gloss`, at most 10 words in the course; not an entry of several words by one of its words, such as "wie" of *nach
+  wie vor*), so no list of pairs is kept by hand.
+  *I was right (typo)* stays. *Not a good sentence* (after the answer)
+  turns that sentence off for that word (`cards/sentence`, `off` in the cache), the grade unchanged; while the card is
+  up the same button reads *Use it again* and takes it back. Claude's say *Sentence written by Claude*. A form written
+  with ae/oe/ue/ss is Hard whether it is the gap's form or another, as on any card, so the right form is never graded
+  below a wrong one. An adjective's gap in its bare comparative (*früher*) is asked only when the English asks for a
+  comparative or after ein/kein/mein…, where -er is the plain ending; else the base form fits as well. `reviews.jsonl` keeps `as: "sentence"` and `sent` (the sentence's key).
+- *The load*: a sentence changes no count; what it can change is the grades. A simulation with the app's scheduler
+  (`language/tools/sim_reviews.py`, a quick learner, 15 new words a day, 3 seeds) puts it at month 18 at one review a
+  day more with no limit (70 against 69) and half a new word a day fewer under the limit of 50 (8.3 against 8.8), if
+  answers inside a sentence are Easy 25% of the time instead of a word's 40%; at 40% there is no difference. That is why
+  a wrong form is Good and the Easy bar allows for reading.
+
 **Levels on cards.** Every card has the CEFR level of what it practises (`level`, and `level_src`: where it came from).
 A word has its unit's or pack's. A mistake or phrase gets it from its grammar point (the first unit teaching it), else
 from the level Claude gives each error (debrief, writing feedback, the Playground's assessment, the card editor), else
@@ -421,7 +590,7 @@ Errors become mistake cards.
 
 - **Path map:** A1 → C1 with every unit's state (not started, in progress, mastered) and the level tests.
 - **Skills:** Hören, Lesen, Schreiben and Sprechen, plus Wortschatz (words known: word cards whose stability has
-  reached 3 weeks, not every card reviewed once, against the level's ~650/1,300/2,400/4,000/8,000) and Grammatik
+  reached 3 weeks, those that left Review as known for good (§5) included, not every card reviewed once, against the level's ~650/1,300/2,400/4,000/8,000) and Grammatik
   (mastered points). Each is estimated from the evidence (checks, debriefs, writing scores), with the latest evidence
   linked.
 - **Hours:** study and input time per week, the total against the target, and the **projected dates** for the next
@@ -528,7 +697,7 @@ The app's earlier name, Language Hub, lives on in the same way: the data formats
 | Piece | Where |
 | --- | --- |
 | Curriculum (tracked) | `language/content/syllabus.json`, `language/content/units/<id>.json`, `language/content/resources.json`, `language/content/podcast.json` (the Coffee Break German lessons, each with the units it goes with; ticked off on Listen & read and in a unit's Real German, the ticks in the learner's `state.json` under `podcast`; `language/tools/check_podcast.py`), `language/content/mistakes.json` (the kinds of mistake beside the grammar points, §8), `language/content/sheets/` (the cheat sheets: `<level>.json` and `topics/<id>.json`, `language/tools/check_sheets.py`) |
-| Your progress (git-ignored) | `language/content/progress/`: `state.json` (units, settings, time log), `cards.json` (FSRS), `sessions/` (voice transcripts and debriefs), `speak-drills.json` (the Speak step's drills done, per unit), `writing/`, `generated/`, `sheet-practice/` (each cheat-sheet block's exercises and answers, `<level or topic sheet id>-<block>.json`), `tests/` (attempts at the practice tests), `log.jsonl` |
+| Your progress (git-ignored) | `language/content/progress/`: `state.json` (units, settings, time log), `cards.json` (FSRS), `reviews.jsonl` (Review's answers), `editor.jsonl` (every change made to a card without the learner, with the card as it was: the card editor, a card retired, the daily tidy-up; *Changed in the background* and its Undo), `sessions/` (voice transcripts and debriefs), `speak-drills.json` (the Speak step's drills done, per unit), `writing/`, `generated/` (Claude's practice, and `sentences.json`: the sentences Claude wrote for words asked in sentences, and the ones turned off), `sheet-practice/` (each cheat-sheet block's exercises and answers, `<level or topic sheet id>-<block>.json`), `tests/` (attempts at the practice tests), `log.jsonl` |
 | Practice tests (outside the repository) | `$ESZETT_TESTS` or `~/.config/eszett/tests/<id>.json`, shared by the profiles (§3b); the format `language/docs/TESTS.md`, its check `language/app/testpacks.py`, the inventory and marking `language/app/testbank.py` (`/api/de/tests…`) |
 | API | `language/app/deutsch.py` under `/api/de/…` |
 | FSRS scheduler | `language/app/srs.py` |

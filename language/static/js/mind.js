@@ -273,6 +273,7 @@ export async function render(view) {
   const jobLabel = (j) => {
     if (j.kind === "lint") return "Tidy the memory";
     if (j.kind === "decay") return "Recompute confidence";
+    if (j.kind === "cards") return "Tidy your review cards"; // (not the memory: it runs here for the queue, deutsch.py card_upkeep)
     const ref = String(j.ref || "");
     if (ref === "inbox") return "Learn from recent notes";
     return `Learn from ${source(ref, st.titles).label || ref}`;

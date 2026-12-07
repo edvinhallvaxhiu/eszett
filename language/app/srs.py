@@ -6,6 +6,7 @@ A new card, or one just forgotten, is asked again in the same session (STEPS) be
 An interval can move a little to the lightest day around it (spread), so cards learned together don't all return together.
 forecast() says how many cards each of the next days will ask, under the daily cap (and how many wait beyond it):
 deutsch.py takes today's new cards from it.
+retires() says when a word never forgotten has a next gap so long that it leaves Review as known for good.
 """
 
 import datetime as dt
@@ -132,6 +133,31 @@ def review(card, grade, now=None, due_by_day=None):
         days = interval(s)
         card["due"] = now + (spread(days, now, due_by_day) if due_by_day is not None else days) * DAY
     return card
+
+
+# Known for good (DESIGN §5, "Retiring well-known words"): a word never forgotten whose next review is nine months or more
+# away leaves Review. Its memory is kept; deutsch.py brings it back when the learner shows they don't know it.
+# RETIRE_DAYS is read from stability, not from the due date: interval(s) is round(s) at RETENTION 0.9, so it is the gap
+# FSRS sets before spread() moves it by up to 10%, the same however the days around it are loaded. 265 and not 270:
+# the all-Good path at its nominal gaps reaches 269.3, and 270 would keep exactly that word for one more review nine
+# months later. With the spread and answers ahead the real paths land on either side of it; the rule is the threshold,
+# not an answer count, and pages say "nine months or more".
+RETIRE_DAYS = 265
+# The retiring answer must be a real recall after six weeks or more: every normal path to 265 passes it (the shortest
+# is about 49 days, answered ahead), so it only guards seeded or hand-edited cards, whose stability no answer earned.
+RETIRE_UNSEEN = 45
+
+
+def retires(card, grade, unseen_days, back=False):
+    """Whether this answer makes the word known for good: `card` as srs.review left it after `grade`, `unseen_days`
+    the days since the answer before it. A word (phrases have no signal outside Review that could bring one back;
+    mistakes keep their own rule); never forgotten (no lapse, never brought back from set aside); answered Good or Easy
+    (Hard is slow or misspelt, not well known); its next gap RETIRE_DAYS or more; RETIRE_UNSEEN days or more since it was
+    last seen, unless it came back from known for good (back: its first answer since decides, so a right one retires it
+    again however soon); and not kept in Review by the learner."""
+    return bool(card.get("kind") == "word" and not (card.get("lapses") or 0) and card.get("leech_back") is None
+                and int(grade) >= 3 and card.get("state") == "review" and (card.get("s") or 0) >= RETIRE_DAYS
+                and (back or unseen_days >= RETIRE_UNSEEN) and not card.get("kept"))
 
 
 def grade_from(ok, ms, hinted=False):

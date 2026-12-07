@@ -848,7 +848,7 @@ export function wordLine(w) {
 }
 
 /** What cards/add did, for its toast: how many were added, and how many wait for a later day (today's new cards used up). */
-export const addedText = (res, what = "added to your review cards") => `${res.added} ${what}${res.queued ? ` · ${res.queued === res.added ? (res.added === 1 ? "it starts" : "they start") : `${res.queued} start`} on the next days` : ""}${res.parked ? ` · ${res.parked} kept for a later level` : ""}`;
+export const addedText = (res, what = "added to your review cards") => `${res.added} ${what}${res.queued ? ` · ${res.queued === res.added ? (res.added === 1 ? "it starts" : "they start") : `${res.queued} start`} on the next days` : ""}${res.parked ? ` · ${res.parked} kept for a later level` : ""}${res.back ? ` · ${res.back} known for good back in your reviews` : ""}`;
 
 /** The next 14 days' reviews (deutsch.py new_budget's forecast: what Review asks each day) as bars against the daily
     limit (a dashed line, labelled). Above a full day, hatched: the cards still waiting after it, carried to the next

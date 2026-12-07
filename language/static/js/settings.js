@@ -30,6 +30,7 @@ export async function render(view) {
       <div class="set-row"><span title="Fewer on a day when the next days' reviews are already full">New words a day, at most</span>${seg("set-new", [...new Set([5, 10, 15, 20, 30, set.daily_new])].filter(Number.isFinite).sort((a, b) => a - b).map((n) => [n, String(n)]), set.daily_new)}</div>
       <div class="set-row"><span>The tutor explains in</span>${seg("set-lang", [["auto", "Auto (by level)"], ["en", "English"], ["de", "German"]], set.explain_lang)}</div>
       <div class="set-row"><span>Mistakes from speaking and writing</span>${seg("set-cards", [[true, "Become review cards"], [false, "Only in the debrief"]], set.auto_cards)}</div>
+      <div class="set-row"><span class="set-label">Old words asked in sentences<span class="muted small">In Review, a word you've known 3+ weeks from a level behind yours takes turns with being asked inside a sentence of a later level</span></span>${seg("set-evolve", [[true, "On"], [false, "Off"]], set.evolve_cards ?? true)}</div>
       <div class="set-row"><span class="set-label">Background model<span class="muted small">Used for Tandem's daily plan and for keeping your memories</span></span>${seg("set-bg", [["", "Default", "Claude Code's own setting"], ["opus", "Opus"], ["sonnet", "Sonnet"], ["haiku", "Haiku"]], set.background_model ?? "sonnet")}</div>
     </section>
     <section class="card"><div class="card-head"><h3>Tandem</h3></div>
@@ -51,7 +52,7 @@ export async function render(view) {
     </section>
   </div></div>`;
 
-  for (const [sel, key, conv] of [["#set-daily", "daily_minutes", Number], ["#set-reviews", "daily_reviews", Number], ["#set-new", "daily_new", Number], ["#set-lang", "explain_lang", String], ["#set-cards", "auto_cards", (v) => v === "true"],
+  for (const [sel, key, conv] of [["#set-daily", "daily_minutes", Number], ["#set-reviews", "daily_reviews", Number], ["#set-new", "daily_new", Number], ["#set-lang", "explain_lang", String], ["#set-cards", "auto_cards", (v) => v === "true"], ["#set-evolve", "evolve_cards", (v) => v === "true"],
     ["#set-turns", "turns", String], ["#set-corr", "corrections", String], ["#set-model", "talk_model", String], ["#set-bg", "background_model", String]])
     $$(`${sel} button`, view).forEach((b) => b.onclick = async () => {
       $$(`${sel} button`, view).forEach((x) => x.classList.toggle("on", x === b));
@@ -107,7 +108,7 @@ export async function render(view) {
   paintExam();
 
   pageContext.set(() => ({ label: "Deutsch · Settings", thread: deThread(),
-    context: { page: "Deutsch hub: Settings", daily_minutes: set.daily_minutes, explain_lang: set.explain_lang, auto_cards: set.auto_cards,
+    context: { page: "Deutsch hub: Settings", daily_minutes: set.daily_minutes, explain_lang: set.explain_lang, auto_cards: set.auto_cards, evolve_cards: set.evolve_cards,
       exam: exam ? `${exam.exam} ${exam.level} on ${exam.date}` : "none set" },
     suggestions: ["How much daily time do I need for my goal?", "Should the tutor explain in German yet?"] }));
   return { unmount() { stopSpeaking(); } };

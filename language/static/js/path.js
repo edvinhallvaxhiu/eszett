@@ -177,7 +177,8 @@ export async function renderLevelTest(view, L, tryAt, pointAt) {
       ended = true;
       view.querySelector(".page").scrollTop = 0;
       host.innerHTML = `<section class="card check-result ${res.passed ? "pass" : ""}"><div class="big-score">${Math.round(score * 100)}%</div>
-        <h2>${res.passed ? `${L} bestanden!` : "Not yet: 75% to pass."}</h2><p>${right} of ${items.length} right.${missed.length ? ` To revise: <b>${missed.slice(0, 8).map(esc).join(", ")}</b>.` : ""}</p></section>`;
+        <h2>${res.passed ? `${L} bestanden!` : "Not yet: 75% to pass."}</h2><p>${right} of ${items.length} right.${missed.length ? ` To revise: <b>${missed.slice(0, 8).map(esc).join(", ")}</b>.` : ""}</p>
+        ${res.back?.length ? `<p class="muted small">Back in your reviews, as you missed them here after they had left Review as known for good: <span class="de-text">${res.back.map(esc).join(", ")}</span>.</p>` : ""}</section>`;
       note = `The learner finished the written test: ${Math.round(score * 100)}%, ${right} of ${items.length} right, ${res.passed ? "passed" : "not passed"}${missed.length ? `; points it missed: ${missed.slice(0, 8).join(", ")}` : ""}.`;
       refreshBadges();
       pageContext.changed();

@@ -556,10 +556,11 @@ export async function wordPopup(el, sentence, unit, where = "") {
     const got = { de: w.de || el.textContent, added: false };
     pop.innerHTML = `<div class="pop-de">${sayBtn(w.de)}<b class="de-text">${esc(w.de)}</b>${w.plural ? `<span class="muted small"> · ${esc(w.plural)}</span>` : ""}</div>
       <div>${esc(w.en)}</div>${w.forms ? `<div class="muted small">${esc(w.forms)}</div>` : ""}${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ""}
+      ${w.back ? `<div class="muted small">It had left Review as known for good; since you looked it up, it's back in your reviews.</div>` : ""}
       <div class="row-gap"><button class="btn small primary" id="add-card">${ICONS.plus}Add to my cards</button></div>`;
     pop.querySelector("#add-card").onclick = async () => {
       const res = await de("cards/add", { cards: [{ kind: "word", de: w.de, en: w.en, pos: w.pos, plural: w.plural, forms: w.forms, ex: sentence, ex_en: w.ex_en, unit }], ...(where ? { where } : {}) });
-      toast(res.added ? (res.queued ? "Added to your cards: it starts on the next days (today's new cards are used up)" : "Added to your cards") : "Already in your cards");
+      toast(res.added ? (res.queued ? "Added to your cards: it starts on the next days (today's new cards are used up)" : "Added to your cards") : res.back ? "Back in your reviews" : "Already in your cards");
       pop.remove(); refreshBadges();
       if (res.added) { got.added = true; pageContext.changed(); }
     };
@@ -920,6 +921,7 @@ function runCheck(host, ctx, testout = false, resumed = false) {
       <div class="big-score">${Math.round(score * 100)}%</div>
       <h2>${r.passed ? (r.status.clear ? "Bestanden! Unit clear." : "Bestanden! Check passed.") : "Not yet: 80% to pass."}</h2>
       <p>${right} of ${items.length} right.${missed.length ? ` To look at again: <b>${missed.map(esc).join(", ")}</b>.` : ""}${r.passed && !r.status.clear ? ` For the unit to be clear: ${esc(clearTodo(r.status).toLowerCase())}.` : ""}</p>
+      ${r.back?.length ? `<p class="muted small">Back in your reviews, as you missed them here after they had left Review as known for good: <span class="de-text">${r.back.map(esc).join(", ")}</span>.</p>` : ""}
       <div class="row-gap">${r.passed
         ? `${r.level_done ? `<a class="btn primary next-step" href="#/de/level/${r.level_done}">Take the Prüfung ${r.level_done} ${ICONS.arrowRight}</a>` : ""}${r.next ? `<a class="btn next-step ${r.level_done ? "" : "primary"}" href="#/de/unit/${r.next}">Next unit ${ICONS.arrowRight}</a>` : `<a class="btn next-step" href="#/de/path">The course</a>`}`
         : `<button class="btn primary" id="again">Try again</button><a class="btn" href="#/de/unit/${id}/grammar">Back to the grammar</a>`}</div>

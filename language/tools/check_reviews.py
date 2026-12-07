@@ -314,8 +314,350 @@ def main():
         code, a = de.post("review", {"id": "w:slip", "grade": 1})
         check("a word set aside points to its unit", (a["set_aside"] or {}).get("word", {}).get("href") == "#/de/unit/a1-01/words", str(a["set_aside"]))
     ahead_checks()
+    retire_rule_checks()
+    retire_checks()
+    seeded_and_twins_checks()
     print(f"{failed} failed")
     return 1 if failed else 0
+
+
+def retire_rule_checks():
+    """srs.retires as a rule: thresholds, not answer counts (the spread moves the real paths either side of 265)."""
+    base = {"kind": "word", "state": "review", "s": 269.3, "lapses": 0}
+    check("known for good: a word with a next gap of nine months or more retires", srs.retires(base, 3, 60) and srs.retires(base, 4, 60))
+    check("…264 days doesn't", not srs.retires({**base, "s": 264.0}, 3, 60))
+    check("…265 does (the threshold)", srs.retires({**base, "s": 265.0}, 3, 60))
+    check("…not on Hard", not srs.retires(base, 2, 60))
+    check("…not after a lapse", not srs.retires({**base, "lapses": 1}, 3, 60))
+    check("…not once brought back from set aside", not srs.retires({**base, "leech_back": 0}, 3, 60))
+    check("…not when the learner kept it", not srs.retires({**base, "kept": 1.0}, 3, 60))
+    check("…not seen under 45 days ago", not srs.retires(base, 3, 44.9) and srs.retires(base, 3, 45))
+    check("…unless it came back from known for good (its first answer since decides)", srs.retires(base, 3, 0.01, back=True))
+    check("…never a phrase or a mistake", not srs.retires({**base, "kind": "phrase"}, 3, 60) and not srs.retires({**base, "kind": "mistake"}, 3, 60))
+    check("…not in a learning step", not srs.retires({**base, "state": "learning"}, 3, 60))
+    # The nominal paths (answered on the day, no spread): the first answer whose stability reaches 265 retires, none before.
+    for g, name in ((3, "all Good"), (4, "all Easy")):
+        c, at, first, early = {"id": "w:x", "kind": "word"}, 1_700_000_000.0, None, False
+        for n in range(1, 12):
+            last = c.get("last")
+            srs.review(c, g, now=at)
+            hit = srs.retires(c, g, (at - last) / srs.DAY if last else 0)
+            if hit and first is None:
+                first = n
+            early |= hit and c["s"] < srs.RETIRE_DAYS
+            at = c["due"]
+        check(f"the {name} path retires once its gap reaches 265 days, never sooner", first is not None and not early, f"answer {first}")
+    # With the scheduler's spread (random loads) and answers ahead: whatever the path, retiring is exactly the threshold.
+    import random
+    rng = random.Random(7)
+    ok = True
+    for _ in range(200):
+        c, at = {"id": "w:x", "kind": "word"}, 1_700_000_000.0
+        for _ in range(8):
+            last = c.get("last")
+            g = rng.choice((3, 3, 4))
+            load = {srs._day(at + d * srs.DAY): rng.randint(0, 30) for d in range(1, 400)}
+            when = at - rng.uniform(0, 0.2) * (at - last) if last else at
+            srs.review(c, g, now=when, due_by_day=load)
+            unseen = (when - last) / srs.DAY if last else 0
+            if srs.retires(c, g, unseen) != (c["s"] >= srs.RETIRE_DAYS and unseen >= srs.RETIRE_UNSEEN):
+                ok = False
+            at = c["due"]
+    check("…with the spread and answers ahead, the rule is the threshold (stability 265, 45 days unseen)", ok)
+
+
+def retire_checks():
+    """Words known for good in the app: retired on the answer, kept out of Review and still counted, brought back by every
+    signal with their memory untouched, the Cards page's list of changes, undo, and the migration for cards answered before."""
+    import json
+    import tandem_know
+    now = time.time()
+    with tempfile.TemporaryDirectory() as tmp:
+        prog = Path(tmp)
+        de = deutsch.DeutschAPI(ROOT / "content", Hub(), None, prog=prog, stt=None)
+        st = de.state()
+        st["card_retire"] = {"v": deutsch.RETIRE_V}  # (the migration is checked on its own below)
+        de.save(st)
+        u = de.unit("a1-01")
+        words = [w for w in u["words"] if w.get("pos") != "num"]
+        nouns = [w for w in words if w["de"].split(" ")[0] in ("der", "die", "das")]
+        words = [w for w in words if w not in nouns][:7] + nouns[:1]  # (the last one a noun: looked up by its form without the article)
+        ids = ["w:" + deutsch.norm_key(w["de"]) for w in words]
+
+        def ripe(i, w):  # a word answered Good every time, now due with a long gap behind it
+            return {"id": ids[i], "kind": "word", "de": w["de"], "en": w["en"], "pos": w.get("pos"), "unit": "a1-01", "level": "A1",
+                    "state": "review", "s": 200.0, "d": 3.0, "reps": 4, "lapses": 0, "last": now - 200 * srs.DAY, "due": now - 60}
+        cards = {ids[i]: ripe(i, w) for i, w in enumerate(words[:8])}
+        de.save_cards(cards)
+        code, r = de.get("review", {"limit": "60"})
+        served = {c["id"]: c for c in r["cards"]}
+        check("GET review says which grades would make a word known for good", served[ids[0]].get("retire_on") == [3, 4], str(served[ids[0]].get("retire_on")))
+        check("…never saved on the card", "retire_on" not in de.cards()[ids[0]])
+        before = de.card_stats(de.cards(), de.state())
+        code, a = de.post("review", {"id": ids[0], "grade": 3, "ms": 3000})
+        c = de.cards()[ids[0]]
+        check("Good on it: known for good, out of Review, memory kept", a.get("retired") is True and c.get("suspended") and c.get("retired")
+              and c["state"] == "review" and c["s"] >= srs.RETIRE_DAYS and deutsch.kept_out(c), str({k: c.get(k) for k in ("s", "state", "suspended", "retired")}))
+        check("…not asked, not in the load or the forecast", not de.reviewable(c) and srs.load({ids[0]: c}) == {} and sum(srs.forecast({ids[0]: c}, 400)) == 0
+              and ids[0] not in {x["id"] for x in de.due(de.cards(), limit=500, st=de.state(), more=True)})
+        cs = a["stats"]
+        check("…words in review one fewer, known the same, known for good 1", cs["in_review"] == before["in_review"] - 1 and cs["known"] == before["known"] and cs["retired"] == 1,
+              f"{before} -> {cs}")
+        check("…still counted in the Wortschatz estimate", de.skill_bands(de.state())["words_retired"] == 1 and de.skill_bands(de.state())["words_known"] == before["known"])
+        ed = [json.loads(x) for x in (prog / "editor.jsonl").read_text().splitlines()]
+        check("…a line in editor.jsonl, named by its German", ed[-1]["action"] == "retired" and ed[-1]["id"] == ids[0] and ed[-1]["label"] == words[0]["de"], str(ed[-1]))
+        recent = de.editor_status()["recent"]
+        check("…listed as changed in the background, a word's", recent[0]["kind"] == "word" and recent[0]["action"] == "retired" and not recent[0].get("back"))
+        check("…and the Cards page gets that list", de.get("cards", {})[1]["editor"]["recent"][0]["id"] == ids[0])
+        code, g = de.post("review", {"id": ids[0], "grade": 3})
+        check("a page still holding it can't grade it back in (409, gone)", code == 409 and g.get("gone") is True, str((code, g)))
+        held = de.unit_skills(de.state(), "a1-01")["words"]["held"]
+        states = tandem_know.word_states(de, u["words"])
+        check("…still held in its unit (Unit clear) and in Tandem's word states", held >= 1 and words[0]["de"] in states["held"], f"{held} {states['held'][:3]}")
+        check("…and Tandem's review lookup says what known for good is", "Known for good (1)" in tandem_know.cat_review(type("A", (), {"de": de})()))
+
+        # keep, an overruled answer, Hard
+        code, a = de.post("review", {"id": ids[1], "grade": 3, "keep": True})
+        c = de.cards()[ids[1]]
+        check("Keep it in my reviews: not retired, and never by this rule again", not a.get("retired") and c.get("kept") and not c.get("suspended")
+              and not srs.retires({**c, "s": 900}, 4, 400))
+        code, a = de.post("review", {"id": ids[2], "grade": 3, "override": True})
+        check("I was right (typo) / It misheard me: graded Good, not retired", not a.get("retired") and not de.cards()[ids[2]].get("suspended"))
+        code, a = de.post("review", {"id": ids[3], "grade": 2})
+        check("Hard: not retired", not a.get("retired") and not de.cards()[ids[3]].get("suspended"))
+
+        def retire(i, last_days=60):  # put word i out of Review as the rule does
+            cards = de.cards()
+            cards[ids[i]].update(s=300.0, state="review", last=now - last_days * srs.DAY, due=now + 300 * srs.DAY)
+            de._retire(cards[ids[i]], "test")
+            de.save_cards(cards)
+            return dict(cards[ids[i]])
+
+        def same_memory(was, c):
+            return all(c.get(k) == was.get(k) for k in ("s", "d", "reps", "lapses", "last", "state"))
+
+        def back_as(i, why, where):
+            c = de.cards()[ids[i]]
+            return (not c.get("suspended") and not c.get("retired") and (c.get("returned") or {}).get("why") == why
+                    and (c.get("returned") or {}).get("where") == where and c["due"] <= time.time() + 1 and de.reviewable(c))
+
+        # a unit Check: a Wortschatz item missed brings its word back; a grammar item with the same key doesn't
+        was = retire(4, last_days=2)
+        retire(5)
+        code, r = de.post("unit/a1-01/check", {"score": 0.5, "right": 1, "n": 2, "wrong": [
+            {"item": words[4]["en"], "answer": "x", "expected": words[4]["de"], "topic": "Wortschatz"},
+            {"item": "y", "answer": "x", "expected": words[5]["de"], "topic": "Verbkonjugation"}]})
+        c = de.cards()[ids[4]]
+        check("missed in a unit Check: back in Review, due now, its memory untouched (no lapse)", back_as(4, "missed", "check") and same_memory(was, c), str(c))
+        check("…a grammar item with the same key brings nothing back", deutsch.kept_out(de.cards()[ids[5]]))
+        check("…the Check's answer says so", r.get("back") == [words[4]["de"]], str(r.get("back")))
+        log = [json.loads(x) for x in (prog / "log.jsonl").read_text().splitlines()]
+        check("…a cards line, came back (Tandem's teacher)", any(x["type"] == "cards" and x.get("act") == "came back" and x.get("why") == "missed" for x in log))
+        check("…nothing written to reviews.jsonl (that is Review's answers)", not any(json.loads(x)["id"] == ids[4] for x in (prog / "reviews.jsonl").read_text().splitlines()))
+        code, rv = de.get("review", {"limit": "60"})
+        rest = [x["id"] for x in rv["cards"] if x["state"] != "learning"]
+        check("…asked first among the review cards", rest[:1] == [ids[4]], str(rest[:3]))
+        check("…its first answer since, right, makes it known for good again at once (seen 2 days ago)", de.post("review", {"id": ids[4], "grade": 3})[1].get("retired") is True
+              and "returned" not in de.cards()[ids[4]])
+        retire(5)
+        code, r = de.post("level/A1/test", {"score": 0.5, "wrong": [{"item": words[5]["en"], "answer": "", "expected": words[5]["de"], "topic": "Wortschatz"}]})
+        check("missed (or skipped) in a level test: back", back_as(5, "missed", "level"))
+        code, a = de.post("review", {"id": ids[5], "grade": 1})
+        c = de.cards()[ids[5]]
+        check("…wrong in Review then: a real lapse, by Review's own rules", c["lapses"] == 1 and c["state"] == "learning" and not c.get("suspended") and not a.get("retired"))
+
+        # a Words session: Again brings it back; another grade leaves it as it is
+        was = retire(6)
+        de.post("unit/a1-01/words", {"results": [{"de": words[6]["de"], "grade": 3}]})
+        check("a Words session's Good on a word known for good: left as it is", de.cards()[ids[6]] == was)
+        de.post("unit/a1-01/words", {"results": [{"de": words[6]["de"], "grade": 1}]})
+        check("…Again: back, memory untouched", back_as(6, "missed", "words") and same_memory(was, de.cards()[ids[6]]))
+
+        # looked up in a text (by the dictionary form without its article, when one card matches), added again, named in feedback
+        noun = next(i for i in range(8) if words[i]["de"].split(" ")[0] in ("der", "die", "das"))
+        was = retire(noun)
+        real_ask = deutsch.claude_json.ask
+        bare = words[noun]["de"].split(" ", 1)[1]
+        deutsch.claude_json.ask = lambda *a, **k: {"de": bare, "en": "x", "pos": "noun", "ex": "x", "ex_en": "x"}
+        try:
+            out = de._do_explain_word({"word": bare, "sentence": f"Das ist {bare}.", "where": "read:a1-01"})
+        finally:
+            deutsch.claude_json.ask = real_ask
+        check("looked up in a text: back, memory untouched, and the popup is told", out.get("back") is True and back_as(noun, "check", "lookup")
+              and same_memory(was, de.cards()[ids[noun]]))
+        retire(7)
+        code, r = de.post("cards/add", {"cards": [{"kind": "word", "de": words[7]["de"], "en": words[7]["en"]}]})
+        check("added again: back (it was skipped silently before)", r.get("back") == 1 and r["added"] == 0 and back_as(7, "check", "added"))
+        retire(7)
+        de._return_named([{"wrong": "x", "right": "y", "word": words[7]["de"]}, {"wrong": "z", "right": "w"}], "writing")
+        check("named by an error's word in writing feedback: back", back_as(7, "check", "writing"))
+        check("a dictionary form two cards share without the article names neither", de.word_card_id({"w:der see": {"kind": "word", "de": "der See"},
+              "w:die see": {"kind": "word", "de": "die See"}}, "See") is None and de.word_card_id({"w:der see": {"kind": "word", "de": "der See"}}, "See") == "w:der see")
+
+        # practised inside another card: missing that card brings it back
+        cards = de.cards()
+        cards["p:host"] = {"id": "p:host", "kind": "phrase", "front": "x", "de": "y", "curated": True, "task": "translate", "prompt": "x",
+                           "answers": ["y"], "state": "review", "s": 30.0, "d": 5.0, "reps": 5, "lapses": 0, "last": now - 30 * srs.DAY, "due": now - 60}
+        cards[ids[3]].update(suspended=True, folded_into="p:host", folded=now)
+        de.save_cards(cards)
+        check("a word practised inside another card is kept out (held, not asked)", deutsch.kept_out(de.cards()[ids[3]]))
+        de.post("review", {"id": "p:host", "grade": 1})
+        check("…back when that card is missed", back_as(3, "host", "host") and not de.cards()[ids[3]].get("folded_into"))
+
+        # Bring back and undo
+        retire(2)
+        code, r = de.post("cards/suspend", {"id": ids[2], "suspended": False})
+        c = de.cards()[ids[2]]
+        check("Bring back: due now, kept (never retired by the rule again)", back_as(2, "asked", "cards") and c.get("kept") and r.get("card", {}).get("id") == ids[2])
+        cards = de.cards()
+        cards[ids[6]].pop("returned", None)  # (its last return was answered: a word leaves Review only on an answer, which clears it)
+        de.save_cards(cards)
+        was = retire(6)
+        ch = next(e for e in de.editor_status()["recent"] if e["id"] == ids[6] and e["action"] == "retired" and not e.get("back"))
+        out = de.editor_undo(ch["change"])
+        c = de.cards()[ids[6]]
+        check("Undo of a word known for good: back as it was (its own next review, its memory), no prompt given it", out["ok"]
+              and not c.get("suspended") and not c.get("retired") and abs(c["due"] - was["due"]) < 1 and same_memory(was, c)
+              and "prompt" not in c and "curated" not in c)
+        check("…not due today, no 'back in Review' on its face, not kept (unlike Bring back)", c["due"] > time.time() + srs.DAY
+              and not c.get("returned") and not c.get("kept") and c.get("retire_undone"))
+        check("…the sweep and the migration leave it alone", ids[6] not in [x["id"] for x in de.retire_at_rest(de.cards())])
+        served = de._served({**c, "last": now - 300 * srs.DAY}, now=now)
+        check("…but a real answer in Review may still make it known for good, saying so (retire_on)", bool(served.get("retire_on")))
+        try:
+            de.editor_undo(ch["change"])
+            check("…undone twice: refused", False)
+        except ValueError:
+            check("…undone twice: refused", True)
+        retire(7)
+        ch = next(e for e in de.editor_status()["recent"] if e["id"] == ids[7] and not e.get("back"))
+        de._return_named([{"word": words[7]["de"]}], "speaking")
+        rows = {e["change"]: e for e in de.editor_status()["recent"]}
+        check("a change that reversed itself (the word came back) is listed as back, nothing to undo", rows[ch["change"]].get("back") is True)
+        try:
+            de.editor_undo(ch["change"])
+            check("…and undo refuses it, rather than marking it kept", False)
+        except ValueError as e:
+            check("…and undo refuses it, rather than marking it kept", "already back" in str(e) and not de.cards()[ids[7]].get("kept"))
+        retire(7)
+        ch = next(e for e in de.editor_status()["recent"] if e["id"] == ids[7] and not e.get("back"))
+        with open(prog / "editor.jsonl", "a", encoding="utf-8") as f:  # 600 later changes to other cards
+            for n in range(600):
+                f.write(json.dumps({"change": f"x{n}", "ts": now, "id": f"m:{n}", "action": "drop", "reason": "", "label": "", "before": {"kind": "mistake"}}) + "\n")
+        check("…the list reads the last 500 lines", ch["change"] not in {e["change"] for e in de.editor_status()["recent"]})
+        de.editor_undo(ch["change"])
+        check("…undo reads the whole file: a change from long ago is still undone", not de.cards()[ids[7]].get("suspended")
+              and de.cards()[ids[7]].get("retire_undone"))
+        de.shutdown(stt=False)
+
+    # The migration: words that already met the rule when it came leave once; only on a real last answer in Review.
+    with tempfile.TemporaryDirectory() as tmp:
+        prog = Path(tmp)
+        de = deutsch.DeutschAPI(ROOT / "content", Hub(), None, prog=prog, stt=None)
+        t1, t0 = now - 100 * srs.DAY, now - 300 * srs.DAY
+        cards = {f"w:m{i}": {"id": f"w:m{i}", "kind": "word", "de": f"m{i}", "en": str(i), "state": "review", "s": 280.0, "d": 3.0, "reps": 5,
+                             "lapses": 0, "last": t1, "due": now + 180 * srs.DAY, "added": t0} for i in range(5)}
+        cards["w:m1"]["last"] = now - 10 * srs.DAY  # graded since in a Words session: no line for it
+        cards["w:m2"]["s"] = 200.0  # not long enough
+        cards["w:m3"]["lapses"] = 1  # forgotten once
+        de.save_cards(cards)
+        rows = [{"ts": t0, "id": f"w:m{i}", "grade": 3} for i in range(5)] + [{"ts": t1, "id": f"w:m{i}", "grade": 3} for i in range(5)]
+        rows.append({"ts": t1 - 10 * srs.DAY, "id": "w:m4", "grade": 3})  # m4's last gap was 10 days: not a real recall after six weeks
+        rows.sort(key=lambda r: r["ts"])
+        (prog / "reviews.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        de.get("review", {"limit": "60"})
+        c = de.cards()
+        check("the migration: a word that met the rule on its last answer leaves Review", deutsch.kept_out(c["w:m0"]))
+        check("…not one graded since without a line, too short, lapsed, or seen 10 days before", not any(deutsch.kept_out(c[f"w:m{i}"]) for i in (1, 2, 3, 4)))
+        check("…stamped, and each retirement can be undone", de.state()["card_retire"]["retired"] == 1 and de.editor_status()["recent"][0]["id"] == "w:m0")
+        cards = de.cards()
+        cards["w:m2"]["s"] = 300.0
+        de.save_cards(cards)
+        de.get("review", {"limit": "60"})
+        check("…once: a second request doesn't run it again", not deutsch.kept_out(de.cards()["w:m2"]))
+        de.shutdown(stt=False)
+
+
+def seeded_and_twins_checks():
+    """A tested-out word never retires on its first real answer, however long it waited; a lookup names the right twin."""
+    import json
+    now = time.time()
+    with tempfile.TemporaryDirectory() as tmp:
+        prog = Path(tmp)
+        de = deutsch.DeutschAPI(ROOT / "content", Hub(), None, prog=prog, stt=None)
+        st = de.state()
+        st["card_retire"] = {"v": deutsch.RETIRE_V}
+        de.save(st)
+        cards = {}
+        n = de._seed_known(cards, "a1-01", now=now - 46 * srs.DAY)  # Test out, 46 days ago, never asked since
+        for c in cards.values():
+            c["due"] = now - 60
+            c["s"] = 300.0  # (as high as a seeding could make it: still not earned by an answer)
+        de.save_cards(cards)
+        ids = sorted(cards)
+        code, r = de.get("review", {"limit": "60"})
+        check("seeded: a unit's words, unasked for 46 days, are served without retire_on", n > 5 and r["cards"]
+              and not any(c.get("retire_on") for c in r["cards"]), str([c.get("retire_on") for c in r["cards"][:3]]))
+        code, a = de.post("review", {"id": ids[0], "grade": 4, "ms": 2000})
+        c = de.cards()[ids[0]]
+        check("seeded: Easy on the first real answer, 46 days after Test out: not known for good", not a.get("retired") and not c.get("suspended")
+              and c["reps"] == 2, str({k: c.get(k) for k in ("s", "reps", "suspended")}))
+        rows = [{"ts": now - 30, "id": i, "grade": 4} for i in ids[1:4]]
+        with open(prog / "reviews.jsonl", "a", encoding="utf-8") as f:
+            f.write("".join(json.dumps(x) + "\n" for x in rows))
+        cards = de.cards()
+        for i in ids[1:4]:
+            cards[i].update(last=now - 30, s=300.0)
+        check("seeded: the sweep doesn't retire on a first real answer either (no line before it)",
+              not [c["id"] for c in de.retire_at_rest(cards) if c["id"] in ids[1:4]])
+        # Older lines for the word, from before the seeding (a card the learner once had, discarded, then Test out):
+        # still its first answer since the seeding, so the sweep leaves it.
+        seeded_at = cards[ids[1]]["seeded_at"] = now - 100 * srs.DAY  # (seeded longer ago here, for room on both sides)
+        lines = (prog / "reviews.jsonl").read_text(encoding="utf-8")
+        old = [{"ts": seeded_at - 200 * srs.DAY, "id": ids[1], "grade": 3}, {"ts": seeded_at - 100 * srs.DAY, "id": ids[1], "grade": 3}]
+        (prog / "reviews.jsonl").write_text("".join(json.dumps(x) + "\n" for x in old) + lines, encoding="utf-8")
+        check("seeded: lines from before its seeding don't count as an answer before it (the sweep leaves it)",
+              ids[1] not in [c["id"] for c in de.retire_at_rest(cards)])
+        with open(prog / "reviews.jsonl", "a", encoding="utf-8") as f:  # its second real answer, 60 days after the first: now it may
+            f.write(json.dumps({"ts": now - 20, "id": ids[1], "grade": 4}) + "\n")
+        cards[ids[1]].update(last=now - 20)
+        rows = [json.loads(x) for x in (prog / "reviews.jsonl").read_text(encoding="utf-8").splitlines()]
+        for x in rows:
+            if x["id"] == ids[1] and x["ts"] == now - 30:
+                x["ts"] = now - 60 * srs.DAY
+        (prog / "reviews.jsonl").write_text("".join(json.dumps(x) + "\n" for x in rows), encoding="utf-8")
+        check("seeded: its second real answer, six weeks after the first, may (the sweep lists it)", ids[1] in [c["id"] for c in de.retire_at_rest(cards)])
+        # Retired, back (missed), retired again: the older change says it left again, the newer has the Undo.
+        cards = de.cards()
+        cards[ids[5]].update(s=300.0, state="review", last=now - 60 * srs.DAY, seeded=None)
+        de._retire(cards[ids[5]], "first")
+        de.save_cards(cards)
+        de._return_words([ids[5]], "missed", "vocab")
+        cards = de.cards()
+        cards[ids[5]].pop("returned", None)
+        cards[ids[5]]["last"] = now - 1
+        de._retire(cards[ids[5]], "second")
+        de.save_cards(cards)
+        rows = [e for e in de.editor_status()["recent"] if e["id"] == ids[5]]
+        check("a change whose word left Review again since says so; the newer one has the Undo",
+              [r.get("back") for r in rows] == [None, "again"] and [r["reason"] for r in rows] == ["second", "first"], str(rows))
+        de.shutdown(stt=False)
+
+    # Lookups: the right twin, and the course's "a / b" and "(Pl.)" entries.
+    twins = {"w:essen": {"kind": "word", "de": "essen", "pos": "verb"}, "w:das essen": {"kind": "word", "de": "das Essen", "pos": "noun"},
+             "w:morgen": {"kind": "word", "de": "morgen", "pos": "adv"}, "w:der morgen": {"kind": "word", "de": "der Morgen", "pos": "noun"},
+             "w:die würde": {"kind": "word", "de": "die Würde", "pos": "noun"},
+             "w:der lehrer / die lehrerin": {"kind": "word", "de": "der Lehrer / die Lehrerin", "pos": "noun"},
+             "w:die eltern (pl.)": {"kind": "word", "de": "die Eltern (Pl.)", "pos": "noun"},
+             "w:der see": {"kind": "word", "de": "der See"}, "w:die see": {"kind": "word", "de": "die See"}}
+    de = deutsch.DeutschAPI
+    got = {f: de.word_card_id(None, twins, f) for f in ("Essen", "essen", "Morgen", "morgen", "würde", "der Lehrer", "die Lehrerin",
+                                                        "Lehrerin", "die Eltern", "Eltern", "See", "der See")}
+    want = {"Essen": "w:das essen", "essen": "w:essen", "Morgen": "w:der morgen", "morgen": "w:morgen", "würde": None,
+            "der Lehrer": "w:der lehrer / die lehrerin", "die Lehrerin": "w:der lehrer / die lehrerin", "Lehrerin": "w:der lehrer / die lehrerin",
+            "die Eltern": "w:die eltern (pl.)", "Eltern": "w:die eltern (pl.)", "See": None, "der See": "w:der see"}
+    check("lookups: a capital names the noun, lower case the verb or adverb; a/b halves and (Pl.) entries resolve; never a guess",
+          got == want, str({k: v for k, v in got.items() if want[k] != v}))
 
 
 def ahead_checks():

@@ -33,7 +33,7 @@ export async function render(view) {
         return `<div class="skill-row"><span><b>${en}</b> <span class="muted small">${deName}</span></span>
           <div class="skill-track"><i style="width:${Math.min(100, Math.max(0, (v - 1) / LEVELS.length) * 100)}%"></i></div>
           <b class="skill-band">${bandName(v)}</b></div>`; }).join("")}</div>
-      <p class="muted small">${p.skills.words_known || !p.skills.words_in_review ? `${p.skills.words_known} words known (their cards held 3+ weeks in review).`
+      <p class="muted small">${p.skills.words_known || !p.skills.words_in_review ? `${p.skills.words_known} words known (stable 3+ weeks${p.skills.words_retired ? `; ${p.skills.words_retired} have left Review as known for good` : ""}).`
         : `${p.skills.words_in_review} word${p.skills.words_in_review === 1 ? "" : "s"} in review, none held 3+ weeks yet: that's when a word counts as known, and Vocabulary gets an estimate.`} Vocabulary targets: ${LEVELS.map((L) => `${L} ~${(p.words_targets[L] || 0).toLocaleString("en")}`).join(" · ")}.</p></section>
 
       <section class="card"><div class="card-head"><h3>Hours</h3><span class="muted small">${fmtDuration(h.total * 60, { hours: true })} of ~${fmtDuration(h.target * 60, { hours: true })}</span></div>

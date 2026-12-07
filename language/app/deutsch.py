@@ -27,6 +27,7 @@ claude_json.ask; speaking sessions run in voice.Talk processes with the partner 
 import atexit
 import contextlib
 import datetime as dt
+import functools
 import json
 import math
 import os
@@ -41,6 +42,7 @@ from pathlib import Path
 import claude_json
 import dialogues
 import explainers
+import sentences
 import srs
 import studytime
 from sheet_practice import SheetPractice
@@ -85,6 +87,9 @@ SETTINGS = {
     "talk_model": "haiku",   # the speaking partner's model: Haiku answers fastest (Sonnet, Opus selectable)
     "background_model": "sonnet",  # the daily plan and the Learner Mind's upkeep ("" = Claude Code's own default)
     "auto_cards": True,      # add a debrief's mistakes to the review queue by themselves
+    # Old words asked in sentences (sentences.py, DESIGN §5): a word held 3+ weeks whose level is behind theirs is asked,
+    # in turn, inside a sentence of a later level. On by default: the learner asked for cards that grow with their level.
+    "evolve_cards": True,
     "start": None,           # first day (set on first use)
 }
 BACKGROUND_MODELS = ("", "opus", "sonnet", "haiku")  # the assistant panel's model picker's choices
@@ -151,6 +156,10 @@ CLASSIFY_TRIES = 2  # a card the classifier was sent this often with no usable l
 # A card forgotten again after LEECH_LAPSES lapses is set aside (a "leech": suspended, with "leech" set) rather than
 # looping; brought back, it's set aside again after two more.
 LEECH_LAPSES = 3
+# Known for good (srs.retires): a word never forgotten whose next review is nine months or more away leaves Review on that
+# answer, and still counts as known and held (kept_out). The words that already met the rule when it came leave once, on
+# the first request that shows the queue: state.json "card_retire" says which version of that migration ran.
+RETIRE_V = 1
 # Review ahead (nothing due, nothing held by the limit): review cards due on a later day (from the next local midnight),
 # at most AHEAD_EARLY of their gap early (due - now <= AHEAD_EARLY * (due - last)), due within AHEAD_DAYS and last answered
 # a day or more ago, closest to being forgotten first, AHEAD_BATCH at a time. Learning steps never go early. The day or
@@ -369,9 +378,42 @@ def norm_key(de):
     return re.sub(r"\s+", " ", de.strip().lower())
 
 
+_ARTICLE = re.compile(r"^(der|die|das)\s+", re.I)
+
+
+@functools.lru_cache(maxsize=8192)
+def _word_names(de):
+    """The names a word card's German answers to, for DeutschAPI.word_card_id: (each name in full, each without its
+    article, whether it is a noun). Names: as written, each half of "a / b", and without its notes in brackets."""
+    s = str(de or "")
+    variants = {s, re.sub(r"\s*\([^)]*\)", "", s)}
+    for v in list(variants):
+        variants |= set(v.split(" / "))
+    full = frozenset(norm_key(v) for v in variants if v.strip())
+    return full, frozenset(_ARTICLE.sub("", f) for f in full), any(_ARTICLE.match(f) for f in full)
+
+
 def _known(cards, w):
     """Whether word entry w has a review card that is past "new" (the one test for a word learnt)."""
     return vocab.has_card(cards.get("w:" + norm_key(w["de"])))
+
+
+def kept_out(c):
+    """A word that left Review and still counts as held and known: known for good (`retired`, srs.retires), or practised
+    inside another card (`folded_into`, the daily tidy-up). Suspended, state left "review", memory kept, so Review, the
+    forecast and the load leave it out (suspended) while the words known and a unit's words held keep counting it.
+    A set-aside leech is suspended too, and is neither."""
+    return bool(c) and c.get("kind") == "word" and bool(c.get("suspended")) and bool(c.get("retired") or c.get("folded_into"))
+
+
+# Why a word that had left Review is back in it (`returned.why`, shown on the card's face; removed by its next answer):
+# missed (got wrong in a Check, a level test, Vocabulary or a Words session), check (looked up in a text, added again,
+# or named in writing feedback: worth asking again), asked (the learner brought it back: kept, never retired again by a
+# rule), host (the card it was practised inside was missed or left Review).
+# How often a request touches <progress>/.active (DeutschAPI._seen): often enough for the tidy-up's 15 quiet minutes,
+# rarely enough to be no cost.
+SEEN_EVERY = 60
+RETURN_WHY = ("missed", "check", "asked", "host")
 
 
 def _missed_words(req, known):
@@ -512,6 +554,11 @@ class DeutschAPI:
         self.classifying = False  # the level classifier is running (classify_async)
         self.classify_error = ""
         self.classify_failed = 0
+        # The learner's last request to this profile (any page, any action): the daily tidy-up of the cards waits for a
+        # quiet spell (upkeep.py). From the start, so the minutes after the app opens don't count as quiet.
+        self.last_request = _now()
+        self._seen_touched = 0  # when this process last touched <progress>/.active (_seen)
+        self.upkeep_day = None  # the day the tidy-up finished, once known (upkeep.due reads state.json only until then)
         self.tutor = _Tutor(self, tutor_module)
         self.sheet_practice = SheetPractice(self)  # each cheat-sheet block's own exercises (sheet_practice.py)
         self.tests = testbank.TestBank(self)  # the practice tests uploaded (global) and this learner's attempts (testbank.py)
@@ -914,7 +961,8 @@ class DeutschAPI:
 
         words = u.get("words") or []
         if words and "words" in has:
-            held = sum(1 for w in words if (c := data["cards"].get("w:" + norm_key(w["de"]))) and not c.get("suspended")
+            # (a word known for good or practised inside another card is held: it left Review because it is known)
+            held = sum(1 for w in words if (c := data["cards"].get("w:" + norm_key(w["de"]))) and (not c.get("suspended") or kept_out(c))
                        and c.get("state") == "review" and (c.get("s") or 0) >= CLEAR_WORD_S and 1 not in (data["last"].get(c["id"]) or []))
             n, need = len(words), math.ceil(CLEAR_BARS["words"] * len(words) - 1e-9)
             put("words", held / n, f"{held} of {n} words held" + ("" if held >= need else f": {need - held} more to go"))
@@ -1154,6 +1202,12 @@ class DeutschAPI:
             row["given"] = given
         if ahead:
             row["ahead"] = True
+        if req.get("override") is True:  # ("I was right (typo)", "It misheard me": a line that can't make a word known for good, retire_at_rest)
+            row["override"] = True
+        if req.get("as") == "sentence" and card.get("kind") == "word":  # (a word asked inside a sentence: which one, sentences.key)
+            row["as"] = "sentence"
+            if isinstance(req.get("sent"), str):
+                row["sent"] = req["sent"][:20]
         if self.closed:
             return
         with open(self.prog / "reviews.jsonl", "a", encoding="utf-8") as f:
@@ -1712,7 +1766,8 @@ class DeutschAPI:
                          "last": tried[-1]["t"] if tried else None,
                          "right_at": tried[-1]["t"] if tried and vocab.attempt_ok(tried[-1]) else None,
                          # (a queued card too, though not in Review yet: the page says it starts later, and where to start it)
-                         "card": {k: card.get(k) for k in ("state", "due", "lapses", "reps", "suspended", "leech")}
+                         # (retired, folded_into: out of Review as known for good, or practised inside another card)
+                         "card": {k: card.get(k) for k in ("state", "due", "lapses", "reps", "suspended", "leech", "retired", "folded_into")}
                          if vocab.has_card(card) or (card or {}).get("state") == "queued" else None}
         return rows
 
@@ -1773,9 +1828,13 @@ class DeutschAPI:
             del tried[:-vocab.MAX_ATTEMPTS]
             self._write(self.prog / "vocab.json", data)
             self.hub.publish("de.activity", {"profile": self.profile.get("id"), "type": "vocab", "ts": attempt["t"], "signal": "progress", **self._where_from()})  # (as log_review)
+        # The one exception to "Vocabulary never changes a review card": a word known for good got wrong here (the word
+        # or its article wrong outright: not a slip with credit, a missing article, the plural, or another word for the
+        # same English) is back in Review, where its next answer decides.
+        back = bool((attempt.get("word") == 0 or attempt.get("article") == 0) and self._return_words(["w:" + key], "missed", "vocab"))
         card = self.cards().get("w:" + key)
         st = vocab.strength(tried, card, now)
-        return {**r, "head": e["head"], "plural": e["plural"],
+        return {**r, "head": e["head"], "plural": e["plural"], **({"back": True} if back else {}),
                 "strength": st["value"], "strength_parts": st["parts"], "cls": vocab.classify(tried, card, st["value"])}
 
     def reviewable(self, c):
@@ -2130,6 +2189,12 @@ class DeutschAPI:
         then a new card above their level parked (repark), then the queue (release_queued); and the classifier, when a
         card has no level yet."""
         self._migrate_levels(cards, st)
+        self._migrate_retire(cards, st)
+        import upkeep
+        back = upkeep.unfold_orphans(self, cards)  # (words practised inside a card that has left Review: back in it)
+        if back:
+            self.save_cards(cards)
+            self._cards_log("came back", back, why="host", via="gone")
         self.release_parked(cards, st)
         self.repark(cards, st)
         self.release_queued(cards, st)
@@ -2206,6 +2271,175 @@ class DeutschAPI:
         back = card.get("leech_back")
         return lapses >= (back + 2 if isinstance(back, int) else LEECH_LAPSES + 1)
 
+    # -- known for good: words that left Review, and what brings one back (DESIGN §5) ----------------------------------
+
+    def _return(self, cards, card, why, where=""):
+        """A word that left Review (kept_out) back in it, whatever brought it (RETURN_WHY): due now with its memory
+        untouched, so Review's own next answer decides by today's rules: wrong is a real lapse (with "I was right
+        (typo)" there, which a Check or a level test doesn't have), right makes it known for good again (srs.retires
+        back). One path for every signal, so a signal tied to the wrong word costs that word nothing. Asked: the
+        learner's keep too (never retired or folded by a rule again). `where`: a short token for the card's face (check,
+        level, vocab, words, lookup, added, writing, speaking, host, cards, undo). Changes `card`; -> whether it came back."""
+        if not kept_out(card) or why not in RETURN_WHY:
+            return False
+        now = _now()
+        if why == "host" and where in ("host", "without") and card.get("folded_into"):
+            # The card it was practised inside was missed, or answered right without it: that card doesn't practise this
+            # word, so the daily tidy-up never folds it again (upkeep.fold_host), rather than fold it back the next day.
+            card["unfolded"] = {"host": card["folded_into"], "ts": now, "where": where}
+        # (was: known for good, or practised inside another card; only a word that was known for good may leave again
+        # on its first answer back without the six weeks srs.retires asks: POST review, _served)
+        was = "retired" if card.get("retired") else "folded"
+        for k in ("suspended", "retired", "folded_into", "folded"):
+            card.pop(k, None)
+        card["due"] = now  # (state stays "review": a review card due now, asked before the others: due())
+        card["returned"] = {"ts": now, "why": why, "was": was, **({"where": str(where)[:20]} if where else {})}
+        if why == "asked":
+            card["kept"] = now
+        return True
+
+    def _return_words(self, keys, why, where):
+        """_return for the word cards among `keys` ("w:" ids) that are kept out; saves and logs them (a `cards` line,
+        act "came back": Tandem's teacher reads it with the page's other work). -> their names. Called with the lock held
+        (it reads and writes cards.json)."""
+        if not keys:
+            return []
+        cards = self.cards()
+        back = [cards[k] for k in dict.fromkeys(keys) if k in cards and self._return(cards, cards[k], why, where)]
+        if back:
+            self.save_cards(cards)
+            self._cards_log("came back", [_card_name(c) for c in back], why=why, via=where)  # (not `where`: that names a text)
+            self.hub.publish("de.cards", {"profile": self.profile.get("id")})
+        return [_card_name(c) for c in back]
+
+    def retire_at_rest(self, cards):
+        """The words that meet the known-for-good rule as they stand (srs.retires, on their last answer): for words answered
+        before the rule came (the migration, _migrate_retire) and as a sweep for stragglers. The last answer is the card's
+        last line in reviews.jsonl, and only when the card's `last` is that line's time: a Words session or a word bank
+        grade since writes no line, so such a word waits for its next answer in Review. That line is Good or Easy and
+        came RETIRE_UNSEEN days or more after the line before it (or after the card was started or added). Never a seeded
+        word's first answer since its seeding, nor an answer overruled or given inside a sentence (as POST review), nor a
+        word whose taking out by this rule the learner undid (`retire_undone`). -> the cards (not changed)."""
+        rows = {}  # id -> (the line before's ts, the last line's ts, its grade)
+        try:
+            with open(self.prog / "reviews.jsonl", encoding="utf-8") as f:
+                for line in f:
+                    try:
+                        r = json.loads(line)
+                    except ValueError:
+                        continue
+                    if isinstance(r, dict) and str(r.get("id") or "").startswith("w:") and isinstance(r.get("ts"), (int, float)):
+                        prev = rows.get(r["id"])
+                        # (an overruled answer has no grade here: the page marked it wrong, so it shows nothing; nor an
+                        # answer inside a sentence: the answer that retires a word is the word asked alone, POST review)
+                        rows[r["id"]] = (prev[1] if prev else None, r["ts"],
+                                         None if r.get("override") or r.get("as") == "sentence" else r.get("grade"))
+        except OSError:
+            return []
+        out = []
+        for c in cards.values():
+            r = rows.get(c.get("id"))
+            # (returned: back from known for good and not answered since; its next answer in Review decides)
+            # (retire_undone: the learner undid this rule's taking it out; neither the sweep nor the migration takes it
+            # again, only an answer in Review, which says so and offers to keep it: POST review)
+            if (not r or c.get("suspended") or c.get("returned") or c.get("retire_undone") or not isinstance(r[2], int)
+                    or abs((c.get("last") or 0) - r[1]) > 5):  # (5 s: the line is written just after the answer)
+                continue
+            # (a seeded word's first real answer since Test out: its stability no answer earned, POST review; a line from
+            # before the seeding, a card discarded and met again, is no answer since)
+            if c.get("seeded") and (not r[0] or r[0] < (c.get("seeded_at") or 0)):
+                continue
+            since = r[0] or c.get("seeded_at") or c.get("intro") or c.get("added")
+            if since and srs.retires(c, r[2], (r[1] - since) / srs.DAY):
+                out.append(c)
+        return out
+
+    def upkeep_status(self, st):
+        """The daily tidy-up's last day, for the Cards page and Tandem's teacher: {day, ts, retired, unfolded, merged,
+        folded, sentences, error, stopped}, or None before its first run."""
+        rec = st.get("card_upkeep") or {}
+        if not rec.get("day"):
+            return None
+        return {k: rec.get(k) for k in ("day", "ts", "retired", "unfolded", "merged", "folded", "sentences", "error", "stopped")}
+
+    def upkeep_due(self):
+        """Whether the daily tidy-up of the cards may run now (upkeep.due): the Learner Mind's worker queues it then."""
+        import upkeep
+        return upkeep.due(self)
+
+    def card_upkeep(self):
+        """The daily tidy-up of the cards (upkeep.run), as the Learner Mind's worker runs it (job kind "cards")."""
+        import upkeep
+        return upkeep.run(self)
+
+    def _retire(self, card, reason, now=None):
+        """Take a word out of Review as known for good: logged in editor.jsonl with the card as it was (undo brings it
+        back), suspended with `retired`, its memory kept."""
+        # (out_change: the line that took it out, so a line whose change never reached cards.json isn't offered: editor_status)
+        card.update(suspended=True, retired=now or _now(), out_change=self._editor_log(card, "retired", reason))
+
+    def _migrate_retire(self, cards, st):
+        """Once, on the first request that shows the queue (state.json `card_retire`): the words already known for good by
+        the rule when it came (retire_at_rest) leave Review, each in editor.jsonl so the Cards page lists it with Undo."""
+        if (st.get("card_retire") or {}).get("v") == RETIRE_V:
+            return
+        out = self.retire_at_rest(cards)
+        for c in out:
+            self._retire(c, "never forgotten; next review nine months or more away (found when the rule came)")
+        if out:
+            self.save_cards(cards)
+            # (an `upkeep` line, not `cards`: the app did this, not the learner, so Tandem's teacher isn't told it as their work)
+            names = [_card_name(c) for c in out]
+            self.log("upkeep", f"{len(out)} word{'' if len(out) == 1 else 's'} known for good when the rule came: {', '.join(names[:5])}"
+                     + (f" and {len(names) - 5} more" if len(names) > 5 else ""), retired=len(out))
+        st["card_retire"] = {"v": RETIRE_V, "ts": _now(), "retired": len(out)}
+        self.save(st)
+
+    def _missed_in_test(self, req, where):
+        """A unit Check's or a level test's words got wrong: an item with topic "Wortschatz" asks a word with its own
+        German as the key (unit.js runCheck, path.js: answersFor(w.de)[0] is w.de), so its card is "w:" + its key. A
+        skipped item is sent as wrong too; that costs nothing here (_return keeps the memory)."""
+        keys = ["w:" + norm_key(x["expected"]) for x in _wrong_items(req.get("wrong")) if x.get("topic") == "Wortschatz" and x.get("expected")]
+        return self._return_words(keys, "missed", where)
+
+    def _return_named(self, errors, where):
+        """Writing feedback's or a conversation's debrief's errors that name a word they didn't know or mixed up (`word`,
+        ERROR_WORD): a word known for good among them is back in Review, as a lookup brings one back. Called with the
+        lock held."""
+        cards = self.cards()
+        ids = [self.word_card_id(cards, e.get("word")) for e in errors or [] if isinstance(e, dict) and isinstance(e.get("word"), str)]
+        return self._return_words([i for i in ids if i], "check", where)
+
+    def word_card_id(self, cards, de):
+        """The word card a dictionary form names (a lookup, writing feedback, a debrief): -> id or None. Only ever one
+        card, and none when two could be meant (der See and die See for "See"). In order:
+        - a form with a capital and no article ("Essen", "Morgen") is a noun, as German writes one: the one noun card
+          whose German without its article is that form, before the lower-case key (w:essen is the verb);
+        - the card whose id is the form ("w:" + its norm_key);
+        - the one card one of whose names is the form: each half of "der Lehrer / die Lehrerin", the entry without its
+          notes in brackets ("die Eltern (Pl.)"), each with or without its article (as answersFor does on the page). A
+          form in lower case without an article never names a noun this way ("würde" is not die Würde)."""
+        form = " ".join(str(de or "").split())
+        key = norm_key(form)
+        if not key:
+            return None
+        article = bool(_ARTICLE.match(key))
+        bare = _ARTICLE.sub("", key)
+        words = [(k, c) for k, c in cards.items() if c.get("kind") == "word"]
+        if not article and form[:1].isupper():
+            nouns = [k for k, c in words if (_word_names(c.get("de"))[2] or c.get("pos") == "noun") and bare in _word_names(c.get("de"))[1]]
+            if nouns:
+                return nouns[0] if len(nouns) == 1 else None
+        if "w:" + key in cards:
+            return "w:" + key
+        lower = not article and form[:1].islower()
+        hits = []
+        for k, c in words:
+            full, bares, noun = _word_names(c.get("de"))
+            if key in full or (bare in bares and not (lower and (noun or c.get("pos") == "noun"))):
+                hits.append(k)
+        return hits[0] if len(hits) == 1 else None
+
     def leech_help(self, st, cards):
         """{card id: where to look instead} for cards set aside: the grammar points its topic is surely about
         (_topic_points) and their explainers; for a word, the unit or word bank pack it came from."""
@@ -2236,9 +2470,50 @@ class DeutschAPI:
         now = now or _now()
         items = [c for c in cards.values() if self.reviewable(c) and (c.get("due") or 0) <= now]
         learning = sorted((c for c in items if c.get("state") == "learning"), key=lambda c: c.get("due") or 0)
-        rest = sorted((c for c in items if c.get("state") != "learning"), key=lambda c: srs.recall(c, now))
+        # (a word back from known for good comes first among the rest: its recall reads high, but it came back because
+        # it was missed or looked up, and its next answer is what decides whether it stays)
+        rest = sorted((c for c in items if c.get("state") != "learning"), key=lambda c: (not c.get("returned"), srs.recall(c, now)))
         left = None if more else self.reviews_left(st or self.state())
         return (learning + (rest if left is None else rest[:left]))[:limit]
+
+    def _served(self, c, now=None, ctx=None):
+        """A card as GET review serves it: a copy, with what is never saved:
+        - `retire_on`, for a word that an answer now would make known for good: the grades among Good and Easy that would
+          (srs.retires on a copy). The page says so on that answer and offers "Keep it in my reviews" (POST review keep).
+        - `ask`, for a word asked inside a sentence this time (sentences.ask_for; ctx: sentence_ctx). Never with
+          retire_on: the answer that makes a word known for good is always the word asked alone, with its article."""
+        if c.get("kind") != "word" or c.get("state") != "review":
+            return c
+        now = now or _now()
+        if not (c.get("kept") or c.get("lapses") or _seed_only(c)):  # (a seeded word's first real answer never retires it: POST review)
+            unseen = (now - (c.get("last") or now)) / srs.DAY
+            on = [g for g in (3, 4) if srs.retires(srs.review({**c}, g, now=now), g, unseen, back=_back_retired(c.get("returned")))]
+            if on:
+                return {**c, "retire_on": on}
+        try:
+            ask = sentences.ask_for(self, c, ctx) if ctx else None
+        except Exception as e:  # (a sentence is a bonus: a fault in finding one leaves the card asked as it always was)
+            print(f"cards: no sentence for {c.get('id')} ({type(e).__name__}: {e})")
+            ask = None
+        return {**c, "ask": ask} if ask else c
+
+    def reach(self, st):
+        """How far into the course the learner has been, as a position in course order: the furthest of the current unit
+        and the units finished (_unit_done). A unit's sentences are asked only up to there (sentences.pool)."""
+        pos = {u: i for i, u in enumerate(self.order)}
+        cur = self.current_unit(st)
+        done = [pos[u] for u in (st.get("units") or {}) if u in pos and self._unit_done(st, u)]
+        return max([pos.get(cur, 0)] + done)
+
+    def sentence_ctx(self, st, cards):
+        """What asking words inside sentences needs, read once per request (sentences.evolved, pool): the learner's level
+        (gate_level), how far they've been (reach), the cards, the generated sentences and the ones turned off. None with
+        the setting off."""
+        if not st["settings"].get("evolve_cards"):
+            return None
+        cache = sentences.load_cache(self.prog)
+        return {"gate": self.gate_level(st), "reach": self.reach(st), "unit_pos": {u: i for i, u in enumerate(self.order)},
+                "cards": cards, "gen": cache["words"], "off": cache["off"]}
 
     def _ahead_ok(self, c, now):
         """Whether Review ahead may ask card c now (AHEAD_EARLY, AHEAD_DAYS): a review card due on a later day, but nearly."""
@@ -2255,13 +2530,18 @@ class DeutschAPI:
         now = _now()
         st = st or self.state()
         reviewing = [c for c in cards.values() if c.get("kind") == "word" and c.get("state") == "review"]
+        # (known: every word held 3 weeks, those that left Review as known for good or practised inside another card too;
+        # in_review: the ones Review still asks)
         mature = [c for c in reviewing if (c.get("s") or 0) >= MATURE_DAYS and not _seed_only(c)]
         due = self.due(cards, now, limit=len(cards), st=st)
         waiting = sum(1 for c in cards.values() if self.reviewable(c) and (c.get("due") or 0) <= now) - len(due)
         daily = int(st["settings"]["daily_reviews"] or 0)
         learning = [c for c in cards.values() if c.get("state") == "learning" and self.reviewable(c)]
         soon = sum(1 for c in cards.values() if self.reviewable(c) and now < (c.get("due") or 0) <= now + 86400)
-        return {"total": len(cards), "due": len(due), "waiting": waiting, "learning": len(learning), "in_review": len(reviewing),
+        return {"total": len(cards), "due": len(due), "waiting": waiting, "learning": len(learning),
+                "in_review": sum(1 for c in reviewing if not kept_out(c)),
+                "retired": sum(1 for c in reviewing if kept_out(c) and c.get("retired")),
+                "folded": sum(1 for c in reviewing if kept_out(c) and c.get("folded_into") and not c.get("retired")),
                 "known": len(mature), "mature": len(mature), "tomorrow": min(daily, soon + waiting) if daily else soon,
                 "behind": waiting >= daily if daily else len(due) >= 100,  # (a day's worth waiting: new words can wait too)
                 "mistakes": sum(1 for c in cards.values() if c.get("kind") == "mistake" and not c.get("suspended") and c.get("state") != "parked"),
@@ -2274,7 +2554,22 @@ class DeutschAPI:
 
     # -- requests ------------------------------------------------------------
 
+    def _seen(self):
+        """The learner is here: the daily tidy-up of the cards waits (upkeep.quiet). Kept in memory, and on disk as the
+        time of <progress>/.active, touched at most once every SEEN_EVERY seconds, so another copy of the app on the same
+        progress folder (the Mac app beside ./run.sh), which may be the one running the tidy-up, sees it too."""
+        now = self.last_request = _now()
+        if self.closed or now - self._seen_touched < SEEN_EVERY:
+            return
+        self._seen_touched = now
+        try:
+            if self.prog.is_dir():  # (never makes the folder: a profile not started yet has nothing to tidy)
+                (self.prog / ".active").touch()
+        except OSError:
+            pass
+
     def get(self, path, query):
+        self._seen()
         if path.startswith("pg/"):
             return self.playground.get(path, query)
         if path.startswith("ag/"):
@@ -2325,6 +2620,8 @@ class DeutschAPI:
                 ahead = "ahead" in query and not due and not stats["waiting"]  # (what's due, or held by the limit, comes first)
                 if ahead:
                     due = self.ahead(cards, limit=min(limit, AHEAD_BATCH))
+                ctx = self.sentence_ctx(st, cards)
+                due = [self._served(c, ctx=ctx) for c in due]
                 return 200, {"cards": due, "stats": stats, "explainers": self.card_explainers(st, due),
                              "editor": self.editor_status(), "ahead": ahead and bool(due)}
             if path == "editor":
@@ -2335,6 +2632,8 @@ class DeutschAPI:
                 aside = [c for c in cards.values() if c.get("leech") and c.get("suspended")]
                 return 200, {"cards": sorted(cards.values(), key=lambda c: c.get("added") or 0, reverse=True), "stats": self.card_stats(cards),
                              "set_aside": self.leech_help(st, aside), "level": self.gate_level(st),
+                             "editor": self.editor_status(),  # (what changed without them: the Cards page lists it, with Undo)
+                             "upkeep": self.upkeep_status(st),
                              "levelling": {"running": self.classifying, "error": self.classify_error}}
             if path == "resources":
                 return 200, _read_json(self.root / "resources.json", {"levels": {}})
@@ -2535,16 +2834,23 @@ class DeutschAPI:
             cards, added, queued = self.cards(), [], 0  # add_cards: as the word popup and a reader's glossary add theirs (cards/add)
             st = self.state()
             level, _ = self.learner_level(st)
+            back = []
             for c in a["cards"]:
                 cid = "w:" + norm_key(c["de"])
                 if cid not in cards:
                     cards[cid] = card = {**c, "id": cid, "kind": "word", "level": level, "added": _now(), "s": None, "d": None, "reps": 0, "lapses": 0}
                     queued += not self._admit(cards, st, card)
                     added.append(cid)
+                elif self._return(cards, cards[cid], "check", "added"):  # (known for good: back in Review, as cards/add)
+                    back.append(_card_name(cards[cid]))
             self.save_cards(cards)
+            if back:
+                self._cards_log("came back", back, why="check", via="added")
         n = len(added)
         later = f" ({queued} start on the next days)" if queued else ""
-        return {"done": f"Added {n} review card{'' if n == 1 else 's'}{later}" if n else "Already in Review", "undo": {"op": op, "ids": added} if n else None, "href": None}
+        again = f"{len(back)} back in Review" if back else ""
+        done = f"Added {n} review card{'' if n == 1 else 's'}{later}" + (f"; {again}" if again else "") if n else again or "Already in Review"
+        return {"done": done, "undo": {"op": op, "ids": added} if n else None, "href": None}
 
     def _action_undo(self, u):
         """Put back what action/apply did, from its `undo`. A card already reviewed stays: the learner has started on it."""
@@ -2632,6 +2938,7 @@ class DeutschAPI:
         return 404, {"error": "Not found"}
 
     def post(self, path, req):
+        self._seen()
         if path.startswith("pg/"):
             return self.playground.post(path, req)
         if path.startswith("ag/"):
@@ -2667,6 +2974,8 @@ class DeutschAPI:
                         st["settings"]["daily_new"] = max(0, min(100, int(req["daily_new"])))
                     except (TypeError, ValueError):
                         st["settings"]["daily_new"] = before.get("daily_new", SETTINGS["daily_new"])
+                if not isinstance(st["settings"].get("evolve_cards"), bool):  # (on or off: anything else is the setting as it was)
+                    st["settings"]["evolve_cards"] = before.get("evolve_cards") if isinstance(before.get("evolve_cards"), bool) else SETTINGS["evolve_cards"]
                 if st["settings"].get("background_model") not in BACKGROUND_MODELS:  # (a model id isn't a flag for the CLI)
                     st["settings"]["background_model"] = before.get("background_model") if before.get("background_model") in BACKGROUND_MODELS \
                         else SETTINGS["background_model"]
@@ -2857,6 +3166,7 @@ class DeutschAPI:
                 at = _now()
                 missed = _clipped(req.get("missed_topics"), 12, 80)
                 more = _try_extra(req)
+                back = self._missed_in_test(req, "check")  # (a word known for good missed here is back in Review)
                 # (each try with what it missed: Tandem's receipt opens that result again, unit.js ?try=; and, for Tandem's
                 # teacher, how many right, its time and the answers it got wrong: get_result check:<unit>@<ts>)
                 c["tries"] = _keep_tries((c.get("tries") or []) + [{"ts": at, "score": score, **({"missed": missed} if missed else {}), **more,
@@ -2884,23 +3194,30 @@ class DeutschAPI:
                 # (the level's Prüfung once its units are clear, not just checked: DESIGN §3)
                 level_done = self.level_clear(st, lvl)
                 return 200, {"passed": passed, "status": self.unit_status(st, uid), "next": nxt, "tested_out": bool(tested),
-                             "level_done": lvl if passed and level_done else None}
+                             "level_done": lvl if passed and level_done else None, **({"back": back} if back else {})}
             if m := re.fullmatch(r"unit/([a-z0-9-]+)/words", path):
                 # Words met in a Words session: each becomes a card, graded by how the first try went.
                 uid = m.group(1)
                 u = self.unit(uid)
                 cards = self.cards()
                 byde = {w["de"]: w for w in u["words"]}
+                back = []
                 for r in req.get("results") or []:
                     w = byde.get(r.get("de"))
                     if not w:
                         continue
                     cid = "w:" + norm_key(w["de"])
                     card = cards.get(cid) or self.word_card(w, uid)
+                    if kept_out(card):  # (known for good: missed here it comes back, else a Words session leaves it be)
+                        if r.get("grade") == 1 and self._return(cards, card, "missed", "words"):
+                            back.append(_card_name(card))
+                        continue
                     self._met(card)
                     srs.review(card, r.get("grade") or 3, due_by_day=srs.load(cards))
                     cards[cid] = card
                 self.save_cards(cards)
+                if back:
+                    self._cards_log("came back", back, why="missed", via="words")
                 p = self._unit_prog(st, uid)
                 seen = sum(1 for w in u["words"] if _known(cards, w))
                 p["words_seen"] = seen
@@ -2921,15 +3238,22 @@ class DeutschAPI:
                 lvl, pack = found
                 cards = self.cards()
                 byde = {w["de"]: w for w in pack["words"]}
+                back = []
                 for r in req.get("results") or []:
                     w = byde.get(r.get("de"))
                     if w:
                         cid = "w:" + norm_key(w["de"])
                         card = cards.get(cid) or self.word_card(w, pack["id"], lvl)
+                        if kept_out(card):  # (as in a unit's Words step)
+                            if r.get("grade") == 1 and self._return(cards, card, "missed", "words"):
+                                back.append(_card_name(card))
+                            continue
                         self._met(card)
                         srs.review(card, r.get("grade") or 3, due_by_day=srs.load(cards))
                         cards[cid] = card
                 self.save_cards(cards)
+                if back:
+                    self._cards_log("came back", back, why="missed", via="words")
                 self.save(st)
                 self.log("words", f"{pack['id']}: {len(req.get('results') or [])} words", **_batch_end(req), **_missed_words(req, byde), **_learnt_words(req, byde))
                 return 200, {"known": sum(1 for w in pack["words"] if _known(cards, w)), "n": len(pack["words"])}
@@ -3002,6 +3326,7 @@ class DeutschAPI:
                 rec = st["levels"].setdefault(lvl, {})
                 rec["best"] = max(rec.get("best") or 0, score)
                 at, missed, more = _now(), _clipped(req.get("missed_topics"), 12, 80), _try_extra(req)
+                back = self._missed_in_test(req, "level")  # (a word known for good missed here is back in Review)
                 rec["tries"] = _keep_tries((rec.get("tries") or []) + [{"ts": at, "score": score, **({"missed": missed} if missed else {}), **more}])  # (path.js ?try=)
                 rec.setdefault("parts", {})["written"] = rec["best"]
                 if score >= 0.75 and not rec.get("passed"):
@@ -3014,7 +3339,7 @@ class DeutschAPI:
                          **({"missed": missed} if missed else {}), **{k: more[k] for k in ("right", "n", "secs") if k in more})
                 self._learn(f"level:{lvl}", {"score": score, "passed": score >= 0.75,
                                              "missed_topics": _clipped(req.get("missed_topics"), 30)})
-                return 200, {"passed": score >= 0.75, "level": rec, "parts": self.level_parts(st, lvl)}
+                return 200, {"passed": score >= 0.75, "level": rec, "parts": self.level_parts(st, lvl), **({"back": back} if back else {})}
             if path == "review":
                 cards = self.cards()
                 card = cards.get(req.get("id"))
@@ -3022,6 +3347,21 @@ class DeutschAPI:
                     return 404, {"error": "no such card"}
                 if card.get("state") == "parked":  # (parked while the page was open: the classifier runs from Review too)
                     return 409, {"error": "This card waits for a later level now.", "parked": True, "stats": self.card_stats(cards, st)}
+                if card.get("suspended") and any(card.get(k) for k in ("retired", "folded_into", "merged_into", "dropped")):
+                    # (it left Review while the page was open: known for good, practised inside another card, merged or
+                    # dropped by a background pass; a page holding it doesn't grade it back in)
+                    return 409, {"error": "This card has left your reviews.", "gone": True, "stats": self.card_stats(cards, st)}
+                grade = int(req.get("grade") or 3)
+                now = _now()
+                # (the days since it was last seen, before this answer: a word retires only on a real recall, srs.retires)
+                unseen = (now - (card.get("last") or now)) / srs.DAY
+                back = card.pop("returned", None)  # (why it was back from known for good: its first answer since decides)
+                # A word Test out seeded and not answered since: its stability is the seeding's, which no answer earned, and
+                # a break or the daily limit can leave it unasked for 45 days or more. Its first real answer never retires
+                # it, whatever the gap (srs.retires reads the stability as earned): the earliest is its second.
+                seed_first = _seed_only(card)
+                if req.get("keep") is True:  # "Keep it in my reviews" on the answer that would have retired it
+                    card["kept"] = now
                 ahead = card.get("state") == "review" and (card.get("due") or 0) >= _day_end()  # (due on a later day: Review ahead)
                 if card.get("state") == "review" and not ahead:  # (the first answer of the day counts; a card repeated after a slip doesn't)
                     today = dt.datetime.combine(dt.date.today(), dt.time()).timestamp()
@@ -3030,7 +3370,7 @@ class DeutschAPI:
                         st["reviewed"] = {day: st.get("reviewed", {}).get(day, 0) + 1}
                 lapsed = card.get("state") == "review" and int(req.get("grade") or 3) == 1
                 was = card.get("state") or "new"
-                srs.review(card, int(req.get("grade") or 3), due_by_day=srs.load(cards))
+                srs.review(card, int(req.get("grade") or 3), now=now, due_by_day=srs.load(cards))  # (now: the time `unseen` was read at)
                 aside = None
                 if lapsed and self._leech(card):  # forgotten once too often: set aside, and pointed at the rule or the word
                     card.update(suspended=True, leech=_now())
@@ -3044,6 +3384,27 @@ class DeutschAPI:
                     if card["streak"] >= 3 and card.get("state") == "review" and (card.get("s") or 0) >= 7 and not card.get("retired"):
                         self._editor_log(card, "retired", "right three times in a row, the last after a week or more")
                         card.update(suspended=True, retired=_now())
+                # A word never forgotten whose next review is nine months or more away leaves Review as known for good.
+                # Not on "I was right (typo)" or "It misheard me" (override): the page marked that answer wrong, so it
+                # showed nothing about how well the word is known.
+                retired = False
+                # Nor on an answer inside a sentence: the retiring answer is the word asked alone, with its article (GET
+                # review never serves a sentence on a card with retire_on; this holds when the page's copy is old).
+                if (not req.get("override") and req.get("as") != "sentence" and not seed_first
+                        and srs.retires(card, grade, unseen, back=_back_retired(back))):
+                    self._retire(card, "never forgotten; next review nine months or more away", now)
+                    retired = True
+                if grade == 1:  # (words practised inside this card: the one place they were asked was just missed)
+                    hosted = [c for c in cards.values() if c.get("folded_into") == card["id"] and self._return(cards, c, "host", "host")]
+                    if hosted:
+                        self._cards_log("came back", [_card_name(c) for c in hosted], why="host", via="host")
+                elif isinstance(req.get("given"), str) and req["given"].strip():
+                    # Right, but with an answer that holds no form of a word practised inside it ("I think mine is right
+                    # too", another way of saying it): that word wasn't practised, so it is back to be asked on its own.
+                    hosted = [c for c in cards.values() if c.get("folded_into") == card["id"] and kept_out(c)
+                              and not sentences.holds(req["given"], c) and self._return(cards, c, "host", "without")]
+                    if hosted:
+                        self._cards_log("came back", [_card_name(c) for c in hosted], why="host", via="without")
                 self.save_cards(cards)
                 self.save(st)
                 self.log_review(card, int(req.get("grade") or 3), was, req, ahead=ahead)
@@ -3060,17 +3421,20 @@ class DeutschAPI:
                     "id": card.get("id"), "grade": int(req.get("grade") or 3), "kind": card.get("kind"),
                     "front": str(card.get("front") or card.get("de") or "")[:100], "back": str(card.get("back") or card.get("en") or "")[:100],
                     "topic": card.get("topic"), "lapses": card.get("lapses"), "streak": card.get("streak")}]}, delay=600)
-                return 200, {"card": card, "stats": self.card_stats(cards, st), "set_aside": aside}
+                return 200, {"card": card, "stats": self.card_stats(cards, st), "set_aside": aside, **({"retired": True} if retired else {})}
             if path == "cards/add":
                 cards = self.cards()
                 added = queued = parked = 0
-                names = []
+                names, back = [], []
                 for c in req.get("cards") or []:
                     if not c.get("front") and not c.get("de"):
                         continue
                     kind = c.get("kind") or "phrase"
                     cid = c.get("id") or (("w:" if kind == "word" else kind[0] + ":") + norm_key(c.get("de") or c.get("front")))
                     if cid in cards:
+                        # (a word known for good, added again: they want it asked, so it is back, its memory as it was)
+                        if self._return(cards, cards[cid], "check", "added"):
+                            back.append(_card_name(cards[cid]))
                         continue
                     cards[cid] = card = {**c, "id": cid, "kind": kind, "added": _now(), "s": None, "d": None, "reps": 0, "lapses": 0}
                     if card.get("level") not in LEVELS:  # (a word from a unit's page: the unit's level)
@@ -3087,9 +3451,31 @@ class DeutschAPI:
                 self.save_cards(cards)
                 if added:  # (where: the text they were added from, read:<unit> or input:<id>: Tandem's teacher hears it with that page)
                     self._cards_log("added", names, queued=queued, parked=parked, where=_where_of(req.get("where")))
-                return 200, {"added": added, "queued": queued, "parked": parked, "stats": self.card_stats(cards)}
+                if back:
+                    self._cards_log("came back", back, why="check", via="added")
+                return 200, {"added": added, "queued": queued, "parked": parked, "stats": self.card_stats(cards), **({"back": len(back)} if back else {})}
+            if path == "cards/sentence":
+                # "Not a good sentence": a sentence a word was asked in is never used for that word again (the grade the
+                # answer got stays). Authored or generated alike. {off: false}: "Use it again", the same sentence back
+                # (a misclick is never for good).
+                cid, k = req.get("id"), req.get("k")
+                if not (isinstance(cid, str) and isinstance(k, str) and re.fullmatch(r"[0-9a-f]{10}", k)):
+                    return 400, {"error": "Which sentence?"}
+                if (self.cards().get(cid) or {}).get("kind") != "word":
+                    return 404, {"error": "no such card"}
+                with self.lock:
+                    sentences.turn_off(self, cid, k, off=req.get("off") is not False)
+                return 200, {"ok": True, "off": req.get("off") is not False}
             if path == "cards/suspend":
                 cards = self.cards()
+                card = cards.get(req.get("id"))
+                if card and kept_out(card) and req.get("suspended") is False:
+                    # Bring back on a word known for good or practised inside another card: due now, and kept (no rule
+                    # takes it out again)
+                    self._return(cards, card, "asked", "cards")
+                    self.save_cards(cards)
+                    self._cards_log("brought back", [_card_name(card)])
+                    return 200, {"ok": True, "card": card}
                 if req.get("id") in cards:
                     card = cards[req["id"]]
                     was = bool(card.get("suspended"))
@@ -3121,7 +3507,12 @@ class DeutschAPI:
                 self._cards_log("brought in", [_card_name(card)])
                 return 200, {"card": card, "stats": self.card_stats(cards, st)}
             if path == "cards/undo":  # put a card back as it was before one of the editor's changes
-                return 200, self.editor_undo(req.get("change"))
+                change = req.get("change")
+                if not change and isinstance(req.get("id"), str):  # (the card list's Undo on a merged card: its merge, however old)
+                    change = self.merge_change_of(req["id"])
+                    if not change:
+                        return 400, {"error": "That card isn't merged into another."}
+                return 200, self.editor_undo(change)
             if path == "cards/delete":
                 cards = self.cards()
                 gone = cards.pop(req.get("id"), None)
@@ -3475,6 +3866,7 @@ class DeutschAPI:
                 break
         out["wortschatz"] = round(min(band, len(LEVELS) + 0.99), 2) if known else 0
         out["words_known"], out["words_in_review"] = known, len(reviewing)  # (in review but not held yet: why the band may be "—")
+        out["words_retired"] = sum(1 for c in reviewing if kept_out(c) and c.get("retired"))  # (of the known: out of Review as known for good)
         return out
 
     def grammar_index(self, st):
@@ -4049,6 +4441,7 @@ class DeutschAPI:
                 if e.get("topic") or e.get("point"):
                     self._mistake(st, e.get("topic"), src="write:" + wid, key=f"write:{wid}:{_norm(e.get('topic') or e.get('point'))}", point=e.get("point"),
                                   level=e.get("level"), free=True)
+            self._return_named(out.get("errors"), "writing")
             if req.get("unit") in self.meta:
                 p = self._unit_prog(st, req["unit"])
                 p["steps"]["write"] = p["steps"].get("write") or _now()
@@ -4100,6 +4493,12 @@ class DeutschAPI:
         where = _where_of(req.get("where"))
         if where:
             self.log("lookup", " ".join(str(out.get("de") or req.get("word") or "").split())[:60], where=where)
+        # A word known for good looked up in a text: they weren't sure of it, so it is asked again (its memory as it was;
+        # the next answer in Review decides). By its dictionary form, the card's key or one card's German without its article.
+        with self.lock:
+            cid = self.word_card_id(self.cards(), out.get("de"))
+            if cid and self._return_words([cid], "check", "lookup"):
+                out = {**out, "back": True}
         return out
 
     # -- speaking ------------------------------------------------------------
@@ -4481,6 +4880,7 @@ class DeutschAPI:
                                             level=e.get("level"), free=True)
                         if got:  # (kept with the error, so dropping it as misheard can take the count back)
                             e["counted"], again = got, True
+                self._return_named(d.get("errors"), "speaking")
                 required = [g for g in t.meta["goals"] if not g.get("optional")]  # an extra goal the planner added isn't the unit's
                 if t.meta["mode"] == "mission" and t.meta["unit"] and len(_goals_counted(d.get("goals_met"), t.meta["goals"])) >= goals_needed(len(required)):
                     p = self._unit_prog(st, t.meta["unit"])
@@ -4665,39 +5065,134 @@ class DeutschAPI:
                 card.update(state="learning", due=card.get("due") or _now())
         self._editor_log(card, action, d.get("reason") or "", before)
 
-    def _editor_log(self, card, action, reason, before=None):
+    def _editor_log(self, card, action, reason, before=None, into=None, into_was=None, folds=None):
+        """One change made to a card without the learner (the card editor, a mistake or a word retired, the daily tidy-up)
+        in editor.jsonl, with the card as it was (`before`), so the learner sees it and can undo it (editor_undo). into:
+        the card it was merged or folded into; into_was: what a merge changed on that card (its due, the answers it
+        gained), which undo gives back; folds: the words practised inside a merged card, moved or given back
+        (upkeep._refold), which undo folds back. -> the line's change id (None when closed)."""
         if self.closed:
-            return
+            return None
         self.prog.mkdir(parents=True, exist_ok=True)
         entry = {"change": uuid.uuid4().hex[:10], "ts": _now(), "id": card["id"], "action": action, "reason": reason,
-                 "label": card.get("prompt") or card.get("front"), "before": before or dict(card)}
+                 "label": card.get("prompt") or card.get("front") or _card_name(card), **({"into": into} if into else {}),
+                 **({"into_was": into_was} if into_was else {}), **({"folds": folds} if folds else {}),
+                 "before": before or dict(card)}
         with open(self.prog / "editor.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        return entry["change"]
 
-    def _editor_entries(self):
+    def _editor_entries(self, limit=500):
+        """editor.jsonl's entries, the last `limit` lines (None: the whole file, which undo reads, so a change listed
+        long ago can still be undone)."""
         try:
             lines = (self.prog / "editor.jsonl").read_text(encoding="utf-8").splitlines()
         except OSError:
             return []
         out = []
-        for line in lines[-500:]:
+        for line in lines if limit is None else lines[-limit:]:
             try:
                 out.append(json.loads(line))
             except ValueError:
                 continue
         return out
 
+    @staticmethod
+    def _word_out(entry):
+        """Whether an editor.jsonl entry took a word out of Review (known for good, or folded into another card)."""
+        return (entry.get("before") or {}).get("kind") == "word" and entry.get("action") in ("retired", "fold")
+
+    @staticmethod
+    def _merge_real(entry, live):
+        """Whether a merge line's change reached cards.json and still stands: the daily tidy-up's (it names `into`) only
+        while the card carries that line's change id (upkeep._merge: `merge_change`), the card editor's while the card is
+        merged at all. A line written by a run stopped before its save is never offered, nor undone."""
+        if not live or not live.get("suspended") or not live.get("merged_into"):
+            return False
+        if entry.get("into"):
+            return live.get("merged_into") == entry["into"] and live.get("merge_change") == entry.get("change")
+        return True
+
     def editor_status(self):
         cards = self.cards()
-        undone = {e["change"] for e in self._editor_entries() if e["action"] == "undo"}
-        recent = [{k: e.get(k) for k in ("change", "ts", "id", "action", "reason", "label")}
-                  for e in reversed(self._editor_entries()) if e["action"] != "undo" and e["change"] not in undone][:200]
+        entries = self._editor_entries()
+        undone = {e["change"] for e in entries if e["action"] == "undo"}
+        recent, newer, later_before = [], set(), {}
+        for e in reversed(entries):  # (newest first)
+            if e["action"] == "undo" or e["change"] in undone:
+                continue
+            # A line whose change never reached cards.json (the run was stopped between the two, and made it again
+            # later): a later line of the same change to the same card starts from the very same card. Only the later
+            # one is listed, so a change shows once.
+            same = (e["id"], e["action"])
+            if e["action"] in ("fold", "merge", "retired") and e.get("before") is not None and e["before"] in later_before.get(same, []):
+                continue
+            # (a merge that never reached cards.json, or was undone from the card list: nothing to undo)
+            if e["action"] == "merge" and not self._merge_real(e, cards.get(e["id"])):
+                continue
+            # (a word taken out by a line that never reached cards.json: the card never carried its change id)
+            if self._word_out(e) and e["id"] not in newer and (cards.get(e["id"]) or {}).get("out_change") != e["change"]:
+                continue
+            later_before.setdefault(same, []).append(e.get("before"))
+            row = {k: e.get(k) for k in ("change", "ts", "id", "action", "reason", "label")}
+            row["kind"] = (e.get("before") or {}).get("kind")
+            if e.get("into"):  # (merged or folded into: that card's name)
+                row.update(into=e["into"], into_label=_card_name(cards.get(e["into"]) or {"id": e["into"]}))
+            # A word taken out of Review that is back in it since (it came back by itself, or was brought back): this
+            # change has nothing left to undo, and says so. "again": a later change took it out once more (that one's
+            # row has the Undo).
+            if self._word_out(e) and e["id"] in newer:
+                row["back"] = "again"
+            elif self._word_out(e) and not kept_out(cards.get(e["id"])):
+                row["back"] = True
+            newer.add(e["id"])
+            if len(recent) < 200:
+                recent.append(row)
         return {"running": self.curating, "error": self.curate_error, "recent": recent, "total": len(recent),
                 "pending": sum(1 for c in cards.values() if c.get("kind") in EDITED and not c.get("curated"))}
 
+    def merge_change_of(self, card_id):
+        """The change id of the merge that took card `card_id` out of Review, from the whole of editor.jsonl (the card list's
+        Undo on a merged card, however long ago): the tidy-up's by the card's own `merge_change`, else the newest merge
+        line of that card not undone. None when it isn't merged."""
+        live = self.cards().get(card_id)
+        if not live or not live.get("suspended") or not live.get("merged_into"):
+            return None
+        if live.get("merge_change"):
+            return live["merge_change"]
+        entries = self._editor_entries(limit=None)
+        undone = {e["change"] for e in entries if e["action"] == "undo"}
+        return next((e["change"] for e in reversed(entries) if e.get("id") == card_id and e["action"] == "merge" and e["change"] not in undone), None)
+
+    def _rebuild_into(self, cards, into, entries, undoing):
+        """The card others were merged into, as it would be had only the merges still standing been made (in their
+        order), after the merge `undoing` is undone: its own answers and those the standing merges gave it (upkeep.gains);
+        its due, when it has not been answered since a merge, its own date then, or the earlier date of a card still
+        merged into it after that answer. With no merge standing, exactly as it was before the first; an answer since
+        a merge is its own memory and keeps its date."""
+        import upkeep
+        lines = [e for e in entries if e["action"] == "merge" and e.get("into") == into["id"]]
+        gone = {e["change"] for e in entries if e["action"] == "undo"} | {undoing}
+        standing = [e for e in lines if e["change"] not in gone and self._merge_real(e, cards.get(e["id"]))]
+        gained = {norm_key(str(a)) for e in lines for a in (e.get("into_was") or {}).get("gained") or []}
+        rebuilt = {**into, "answers": [a for a in into.get("answers") or [] if norm_key(str(a)) not in gained]}
+        for e in standing:
+            rebuilt["answers"] = rebuilt["answers"] + upkeep.gains(e.get("before") or {}, rebuilt)
+        if rebuilt["answers"]:
+            into["answers"] = rebuilt["answers"]
+        # (since its last answer: the merge lines that found it answered last when it is answered last now)
+        since = [e for e in lines if "due" in (e.get("into_was") or {}) and e["into_was"].get("last") == into.get("last")]
+        if since:
+            due = since[0]["into_was"]["due"]
+            for e in standing:
+                d = (e.get("before") or {}).get("due")
+                if e in since and d is not None and (due is None or d < due):
+                    due = d
+            into["due"] = due
+
     def editor_undo(self, change):
         with self.lock:
-            entries = self._editor_entries()
+            entries = self._editor_entries(limit=None)
             entry = next((e for e in entries if e.get("change") == change and e["action"] != "undo"), None)
             if not entry:
                 raise LookupError("That change isn't in the editor's log.")
@@ -4711,20 +5206,65 @@ class DeutschAPI:
             live = cards.get(entry["id"])
             if live is None:
                 raise LookupError("That card was deleted.")
+            if self._word_out(entry):
+                # A word known for good or practised inside another card, given back as it was: its own next date and
+                # memory (frozen while it was out), not due now and no "back in Review" on its face. One mark stops the
+                # same rule taking it again by itself: a fold's `unfolded` (as when its host's answers gave it back), or
+                # `retire_undone`, which keeps the daily sweep and the migration off it while a real answer in Review may
+                # still make it known for good, saying so, with "Keep it in my reviews" (retire_at_rest, POST review).
+                # Bring back (cards/suspend) is the other way: due now, and kept in Review for good.
+                if live.get("out_change") not in (None, change):
+                    raise ValueError("That change was never made: the word wasn't taken out by it.")
+                if not kept_out(live):
+                    raise ValueError("That word is already back in your reviews.")
+                before, now = entry.get("before") or {}, _now()
+                host = live.get("folded_into") or entry.get("into")
+                for k in ("suspended", "retired", "folded_into", "folded", "out_change"):
+                    live.pop(k, None)
+                if before.get("due") is not None and all(live.get(k) == before.get(k) for k in ("s", "last", "reps")):
+                    live["due"] = before["due"]
+                if entry["action"] == "fold":
+                    live["unfolded"] = {"host": host, "ts": now, "where": "undo"}
+                else:
+                    live["retire_undone"] = now
+                self.save_cards(cards)
+                with open(self.prog / "editor.jsonl", "a", encoding="utf-8") as f:
+                    f.write(json.dumps({"change": change, "ts": now, "id": entry["id"], "action": "undo"}) + "\n")
+                self._cards_log("undone", [_card_name(live)])
+                self.hub.publish("de.cards", {"profile": self.profile.get("id")})
+                return {"ok": True, "editor": self.editor_status()}
+            if entry["action"] == "merge" and not self._merge_real(entry, live):
+                raise ValueError("That merge was never made, or is undone already.")
             # Back as it was, but seen (the editor doesn't take it up again), keeping the reviews done since: its
             # memory is the live card's. A card it never kept shows as "fix this" (or, a phrase, "say it in German").
             restored = {**entry["before"], "curated": True, "suspended": False,
                         **{k: live[k] for k in ("s", "d", "due", "last", "reps", "lapses", "state") if k in live and live.get("reps")}}
-            restored["streak"] = 0
-            restored.pop("dropped", None)
-            restored.pop("merged_into", None)
-            restored.pop("retired", None)
+            if entry["action"] != "merge":  # (a merge only set it aside: its right answers in a row still count, its own retire rule)
+                restored["streak"] = 0
+            for k in ("dropped", "merged_into", "merged", "merge_change", "retired"):
+                restored.pop(k, None)
+            if entry["action"] == "merge":  # (they wanted both: the daily tidy-up never merges it again, upkeep._live)
+                restored["kept"] = _now()
             if not restored.get("prompt"):
                 if restored.get("kind") == "phrase":
                     restored.update(task="translate", prompt=restored.get("front") or restored.get("en"), answers=[restored.get("de") or restored.get("back")])
                 else:
                     restored.update(task="fix", prompt=restored.get("front"), answers=[restored.get("back")])
             cards[entry["id"]] = restored
+            into = cards.get(entry.get("into") or "")
+            if entry["action"] == "merge" and into and entry.get("into_was"):  # the card it went into: as the merges still standing leave it
+                self._rebuild_into(cards, into, entries, change)
+            for f in entry.get("folds") or [] if entry["action"] == "merge" else []:
+                # A word that was practised inside this card: folded back into it, as before the merge, when it is still
+                # as the merge left it (moved to the other card, or given back and not answered nor taken out since).
+                w, was = cards.get(f.get("id")), f.get("before") or {}
+                if not w or not was.get("folded_into"):
+                    continue
+                if f.get("moved") and kept_out(w) and w.get("folded_into") == entry.get("into"):
+                    w["folded_into"] = was["folded_into"]
+                elif not f.get("moved") and not w.get("suspended") and not w.get("returned") and w.get("due") == was.get("due") \
+                        and not w.get("unfolded"):
+                    w.update({k: v for k, v in was.items() if v is not None})
             if restored.get("state") == "pending":  # a new mistake: into Review as today's budget allows, as when kept
                 self._admit(cards, self.state(), restored)
             self.save_cards(cards)
@@ -4756,6 +5296,14 @@ def _turn_context(turns, said):
             prev = next((_say_only(x["text"]) for x in reversed(turns[:i]) if x["who"] == "claude"), "")
             return {"said": t["text"], "partner": prev}
     return {}
+
+
+def _back_retired(returned):
+    """Whether a word back in Review (its `returned`, DeutschAPI._return) had left it as known for good: then its first
+    answer back may make it known for good again however soon (srs.retires back). A word back from a phrase card it was
+    practised inside never earned that: it waits the six weeks of srs.RETIRE_UNSEEN like any other."""
+    r = returned if isinstance(returned, dict) else {}
+    return bool(r) and (r.get("was") == "retired" if "was" in r else r.get("why") != "host")
 
 
 def _seed_only(c):
@@ -5166,17 +5714,22 @@ WRITE_SYSTEM = ("You are an experienced German teacher and Goethe-Institut exami
                 "(1 = A1, 2 = A2, 3 = B1, 4 = B2, 5 = C1, decimals allowed, e.g. 2.5 = between A2 and B1). model_text: the same "
                 "task written well, one notch above the learner's level. Each error's point: the id, from the list of points, of the "
                 "grammar point it is about (else its kind: spelling, words…). Judge it against the exam named under \"What the "
-                "course knows\" when there is one; check whether their known gaps show again. " + REFS_RULE)
+                "course knows\" when there is one; check whether their known gaps show again. Set an error's word when it is about one "
+                "word they did not know or mixed up. " + REFS_RULE)
 # Each error's CEFR level (error_level): a later level's than the learner's is parked, not drilled now (GATED).
 ERROR_LEVEL = {"type": "string", "enum": list(LEVELS), "description": "the CEFR level at which a German course teaches what "
                "this is about (its grammar point; for a word or phrase, the level of the word or structure)"}
+# An error about one word they didn't know or mixed up names it (its dictionary form): a word known for good that it names
+# is back in Review (DeutschAPI._return, "check"), where its next answer decides. Optional: most errors aren't about a word.
+ERROR_WORD = {"type": "string", "description": "only when the error is about one word they did not know or mixed up: that "
+              "word's dictionary form (a noun with its article: 'der Tisch'); else leave it out"}
 WRITE_SCHEMA = {"type": "object", "required": ["corrected", "errors", "scores", "band", "summary", "next_focus", "model_text"], "properties": {
     "corrected": {"type": "string", "description": "the learner's text with every error fixed, otherwise unchanged"},
     "errors": {"type": "array", "items": {"type": "object", "required": ["wrong", "right", "why", "topic", "point", "level"], "properties": {
         "wrong": {"type": "string", "description": "the exact wrong words from the text (a short span)"},
         "right": {"type": "string"}, "why": {"type": "string"}, "topic": {"type": "string", "description": "short grammar topic, German term"},
         "point": {"type": "string", "description": "the id of the point this error is filed under, exactly as in the list of points"},
-        "level": ERROR_LEVEL}}},
+        "level": ERROR_LEVEL, "word": ERROR_WORD}}},
     "scores": {"type": "object", "required": ["task", "coherence", "vocabulary", "structures"], "properties": {
         "task": {"type": "integer"}, "coherence": {"type": "integer"}, "vocabulary": {"type": "integer"}, "structures": {"type": "integer"}}},
     "band": {"type": "number"}, "summary": {"type": "string", "description": "2-3 sentences: what works, what to fix first"},
@@ -5221,14 +5774,14 @@ DEBRIEF_SYSTEM = ("You are a German teacher reviewing a learner's spoken convers
                   "goals_met: the numbers of the goals they achieved (if goals were given). Judge the band and the goals against the "
                   "level definition you are given. english_words: how many "
                   "English words they used. Note whether their known gaps showed again, and whether gaps marked fixed came "
-                  "back. " + REFS_RULE)
+                  "back. Set an error's word when it is about one word they did not know or mixed up. " + REFS_RULE)
 DEBRIEF_SCHEMA = {"type": "object", "required": ["summary", "errors", "upgrades", "strengths", "band", "band_why", "next_focus", "goals_met", "english_words"], "properties": {
     "summary": {"type": "string", "description": "2-3 sentences"},
     "errors": {"type": "array", "items": {"type": "object", "required": ["you_said", "better", "why", "topic", "point", "level"], "properties": {
         "you_said": {"type": "string"}, "better": {"type": "string"}, "why": {"type": "string"},
         "topic": {"type": "string", "description": "short grammar topic, German term (Akkusativ, Verbposition, Perfekt mit sein…)"},
         "point": {"type": "string", "description": "the id of the point this error is filed under, exactly as in the list of points"},
-        "level": ERROR_LEVEL}}},
+        "level": ERROR_LEVEL, "word": ERROR_WORD}}},
     "upgrades": {"type": "array", "items": {"type": "object", "required": ["de", "en"], "properties": {
         "de": {"type": "string"}, "en": {"type": "string"}, "example": {"type": "string"},
         "level": {**ERROR_LEVEL, "description": "the CEFR level at which a German course teaches this word or phrase"}}}},

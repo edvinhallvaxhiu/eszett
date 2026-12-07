@@ -1,7 +1,7 @@
 // Deutsch · Vocabulary: every word of the course, searchable, with its article, plural and how strong it is; and card
 // exercises built from them. Grading and strength are the server's (app/vocab.py). This practice is apart from Review:
 // it writes only vocab.json, never a card.
-import { $, $$, esc, icon, ICONS, pageContext, store, ago, bar, toast, setupFade } from "/js/core.js";
+import { $, $$, esc, icon, ICONS, pageContext, store, ago, bar, toast, setupFade, refreshBadges } from "/js/core.js";
 import { de, sayBtn, speak, stopSpeaking, foldText, studyKind, sittingDone, handInSpot, activeSecs, deThread, ownKey, LEVELS, fold as foldCard, fmtDate } from "./common.js";
 
 const SLICE = 60; // rows added at a time as the list scrolls: 8,000 at once would stall every keystroke
@@ -45,6 +45,9 @@ function cardText(c) {
   if (!c) return "Not in Review";
   const lapses = c.lapses ? ` · ${c.lapses} lapse${c.lapses > 1 ? "s" : ""}` : "";
   const cardsLink = (label) => ` · <a href="#/de/review/cards">${label}</a>`;
+  // (known for good: out of Review and still known; got wrong here, it comes back by itself: deutsch.py vocab_answer)
+  if (c.suspended && c.retired) return "Known for good, out of Review" + cardsLink("bring it back");
+  if (c.suspended && c.folded_into) return "Practised inside a phrase card" + cardsLink("bring it back");
   if (c.suspended) return (c.leech ? "Set aside in Review (forgotten often)" + cardsLink("bring it back") : "In Review, suspended") + lapses;
   if (c.state === "queued") return "Starts in Review on a later day" + cardsLink("start now");
   return (c.state === "learning" ? "In Review, still learning" : `In Review · next ${esc(dateOf(c.due))}`) + lapses;
@@ -355,6 +358,7 @@ function run(view, keys, { note, back, alive, title = "" }) {
         return first.select();
       }
       done.push({ w, r, first: !misses.has(w.k) });
+      if (r.back) { toast(`${w.h}: back in your reviews (it had left Review: known for good, or practised inside a phrase card)`); refreshBadges(); } // (the sidebar's Review count: one more due)
       if (!r.ok) {
         misses.set(w.k, (misses.get(w.k) || 0) + 1);
         if (misses.get(w.k) < MAX_MISSES) cards.push(w);
