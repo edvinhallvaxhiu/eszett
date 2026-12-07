@@ -368,13 +368,13 @@ the *Set aside* list of *Your cards* (`#/de/review/cards`, also in its card list
 undo it; Today's *N set aside* and Vocabulary's *bring it back* link there. A card brought back is set aside again only
 after two more lapses.
 
-**Known for good.** A word never forgotten whose next review is nine months or more away leaves Review on that answer
+**Known for good.** A word never forgotten whose next review is 100 days or more away leaves Review on that answer
 (`srs.retires`): a word card (phrases have no signal outside Review that could bring one back; mistakes keep their own
 rule), no lapse and never brought back from *Set aside*, answered Good or Easy (Hard is slow or misspelt), stability
-`RETIRE_DAYS` (265) or more after the answer (the next gap FSRS sets, before the spread moves it), and the answer came
-`RETIRE_UNSEEN` (45) days or more after the one before (a real recall: it guards hand-edited cards). Never on a word's
+`RETIRE_DAYS` (100) or more after the answer (the next gap FSRS sets, before the spread moves it), and the answer came
+`RETIRE_UNSEEN` (21) days or more after the one before (a real recall: no word leaves after two Easy answers 16 days apart, and it guards hand-edited cards), as the word's third answer or a later one (`RETIRE_ANSWERS`: one right answer on a word left overdue for weeks earns a large stability, and a learner behind would see their backlog leave after two answers). A word answered Good every time leaves at its fourth or fifth answer, about two to five months after it was met. Never on a word's
 first real answer after Test out seeded it (`_seed_only`: its stability is the seeding's, which no answer earned, and a
-break or the daily limit can leave it unasked for 45 days), so the earliest a tested-out word leaves is its second
+break or the daily limit can leave it unasked for three weeks), so the earliest a tested-out word leaves is its second
 answer. Not on *I was right (typo)* or *It misheard me* (`override`: the page marked that answer wrong), nor on an answer
 inside a sentence, and never for a card the learner kept (`kept`). The card stays as it was, `state` "review" and its memory, with `suspended` and `retired`
 (`kept_out` in `language/app/deutsch.py`): Review, the forecast and the load leave it out; the words known, a unit's words
@@ -387,8 +387,12 @@ the first request that shows the queue (`retire_at_rest`, which takes a card's l
 `card_retire`; an `upkeep` line in the log, which Tandem's
 teacher reads as the app's, not the learner's work). *Your cards* has the fold *Known
 for good* (Bring back) and *Changed in the background* (every change made without the learner, with Undo; the editor's
-rewrites of new cards on request). Pages never promise a lighter day: FSRS asks such words rarely anyway (a simulation
-with the app's scheduler, `language/tools/sim_reviews.py`, saves 0 to 3 reviews a day in the first 18 months); the load is set by the new words a day.
+rewrites of new cards on request). Pages never promise a lighter day: under the daily limit the reviews stay where the limit holds them, and what
+leaving buys is room for new words. A simulation with the app's scheduler (`language/tools/sim_reviews.py`, a quick
+learner, 15 new words a day, 3 seeds) puts month 18 at 60 reviews a day against 71 with no limit, and at 9.9 new
+words a day against 8.1 under the limit of 50; a slower learner at 94 against 111. (The rule was nine months at
+first, `RETIRE_DAYS` 265: that saved 0 to 3 reviews a day, since FSRS asks such words rarely anyway.) The load is
+still set mostly by the new words a day.
 
 A word comes back (`_return`, one path for every signal, `returned` {ts, why, was, where} on its face until its next answer):
 missed in a unit Check or a level test (an item of topic *Wortschatz*, whose key is the word itself), in Vocabulary (the
@@ -400,9 +404,9 @@ the verb; a lower-case form never names a noun by its bare form; each half of "d
 without its "(Pl.)" count; only ever one card, none when two could be meant); the card it was practised in missed; or
 *Bring back* (then `kept`). It comes back due now, first among the review cards, with its memory
 untouched, so a wrong tie costs nothing and Review's own answer decides by today's rules: wrong is a real lapse (and
-*I was right (typo)* is there, which a Check doesn't have), right makes it known for good again at once (no 45 days)
+*I was right (typo)* is there, which a Check doesn't have), right makes it known for good again at once (no three weeks)
 when it had left as known for good (`returned.was` "retired"); a word back from a phrase card it was practised in
-(`was` "folded") waits the 45 days like any other. The card's face says why it is back, and adds "Your answer here
+(`was` "folded") waits the three weeks like any other. The card's face says why it is back, and adds "Your answer here
 decides whether it leaves again" only when an answer now could (`retire_on`).
 A card that left Review while a page held it is refused when graded (409, `gone`). Undo of a word's change that has
 reversed itself already is refused, and the list says *back in your reviews*, or *left Review again since* when a later
@@ -533,8 +537,8 @@ and the answer that would make a word known for good is always the word alone (G
   below a wrong one. An adjective's gap in its bare comparative (*früher*) is asked only when the English asks for a
   comparative or after ein/kein/mein…, where -er is the plain ending; else the base form fits as well. `reviews.jsonl` keeps `as: "sentence"` and `sent` (the sentence's key).
 - *The load*: a sentence changes no count; what it can change is the grades. A simulation with the app's scheduler
-  (`language/tools/sim_reviews.py`, a quick learner, 15 new words a day, 3 seeds) puts it at month 18 at one review a
-  day more with no limit (70 against 69) and half a new word a day fewer under the limit of 50 (8.3 against 8.8), if
+  (`language/tools/sim_reviews.py`, a quick learner, 15 new words a day, 3 seeds) puts it at month 18 at two reviews a
+  day more with no limit (62 against 60) and half a new word a day fewer under the limit of 50 (9.3 against 9.9), if
   answers inside a sentence are Easy 25% of the time instead of a word's 40%; at 40% there is no difference. That is why
   a wrong form is Good and the Easy bar allows for reading.
 

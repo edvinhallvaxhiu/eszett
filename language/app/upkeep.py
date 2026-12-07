@@ -246,7 +246,7 @@ def _step_retire(r):
         cards = de.cards()
         out = de.retire_at_rest(cards)
         for c in out:
-            de._retire(c, "never forgotten; next review nine months or more away (found by the daily tidy-up)")
+            de._retire(c, "never forgotten; next review 100 days or more away (found by the daily tidy-up)")
         if out:
             de.save_cards(cards)
         r.add("retired", len(out))

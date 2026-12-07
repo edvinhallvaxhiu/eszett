@@ -322,20 +322,26 @@ def main():
 
 
 def retire_rule_checks():
-    """srs.retires as a rule: thresholds, not answer counts (the spread moves the real paths either side of 265)."""
-    base = {"kind": "word", "state": "review", "s": 269.3, "lapses": 0}
-    check("known for good: a word with a next gap of nine months or more retires", srs.retires(base, 3, 60) and srs.retires(base, 4, 60))
-    check("…264 days doesn't", not srs.retires({**base, "s": 264.0}, 3, 60))
-    check("…265 does (the threshold)", srs.retires({**base, "s": 265.0}, 3, 60))
+    """srs.retires as a rule: thresholds, not answer counts (the spread moves the real paths either side of the threshold)."""
+    base = {"kind": "word", "state": "review", "s": 269.3, "lapses": 0, "reps": 5}
+    check("known for good: a word with a next gap of 100 days or more retires", srs.retires(base, 3, 60) and srs.retires(base, 4, 60))
+    check("…99 days doesn't", not srs.retires({**base, "s": 99.0}, 3, 60))
+    check("…100 does (the threshold)", srs.RETIRE_DAYS == 100 and srs.retires({**base, "s": 100.0}, 3, 60))
     check("…not on Hard", not srs.retires(base, 2, 60))
     check("…not after a lapse", not srs.retires({**base, "lapses": 1}, 3, 60))
     check("…not once brought back from set aside", not srs.retires({**base, "leech_back": 0}, 3, 60))
     check("…not when the learner kept it", not srs.retires({**base, "kept": 1.0}, 3, 60))
-    check("…not seen under 45 days ago", not srs.retires(base, 3, 44.9) and srs.retires(base, 3, 45))
+    check("…not seen under three weeks ago", srs.RETIRE_UNSEEN == 21 and not srs.retires(base, 3, 20.9) and srs.retires(base, 3, 21))
+    two = srs.review(srs.review({"id": "w:e", "kind": "word"}, 4, now=1_700_000_000.0), 4, now=1_700_000_000.0 + 16 * srs.DAY)
+    check("…so a second Easy answer 16 days after the first doesn't send a word out after two answers", two["s"] >= srs.RETIRE_DAYS and not srs.retires(two, 4, 16))
     check("…unless it came back from known for good (its first answer since decides)", srs.retires(base, 3, 0.01, back=True))
+    check("…not as its second answer, however long unseen", srs.RETIRE_ANSWERS == 3 and not srs.retires({**base, "reps": 2}, 4, 60) and srs.retires({**base, "reps": 3}, 4, 60))
+    late = srs.review(srs.review({"id": "w:o", "kind": "word"}, 4, now=1_700_000_000.0), 4, now=1_700_000_000.0 + 31 * srs.DAY)
+    check("…so a word met once and answered again 15 days overdue stays, though its next gap is 100 days or more",
+          late["s"] >= srs.RETIRE_DAYS and late["reps"] == 2 and not srs.retires(late, 4, 31), str(late["s"]))
     check("…never a phrase or a mistake", not srs.retires({**base, "kind": "phrase"}, 3, 60) and not srs.retires({**base, "kind": "mistake"}, 3, 60))
     check("…not in a learning step", not srs.retires({**base, "state": "learning"}, 3, 60))
-    # The nominal paths (answered on the day, no spread): the first answer whose stability reaches 265 retires, none before.
+    # The nominal paths (answered on the day, no spread): the first answer whose stability reaches the threshold after three weeks unseen retires, none before.
     for g, name in ((3, "all Good"), (4, "all Easy")):
         c, at, first, early = {"id": "w:x", "kind": "word"}, 1_700_000_000.0, None, False
         for n in range(1, 12):
@@ -346,7 +352,7 @@ def retire_rule_checks():
                 first = n
             early |= hit and c["s"] < srs.RETIRE_DAYS
             at = c["due"]
-        check(f"the {name} path retires once its gap reaches 265 days, never sooner", first is not None and not early, f"answer {first}")
+        check(f"the {name} path retires once its gap reaches 100 days, never sooner", first is not None and not early, f"answer {first}")
     # With the scheduler's spread (random loads) and answers ahead: whatever the path, retiring is exactly the threshold.
     import random
     rng = random.Random(7)
@@ -363,7 +369,7 @@ def retire_rule_checks():
             if srs.retires(c, g, unseen) != (c["s"] >= srs.RETIRE_DAYS and unseen >= srs.RETIRE_UNSEEN):
                 ok = False
             at = c["due"]
-    check("…with the spread and answers ahead, the rule is the threshold (stability 265, 45 days unseen)", ok)
+    check("…with the spread and answers ahead, the rule is the threshold (stability 100, 21 days unseen)", ok)
 
 
 def retire_checks():
@@ -558,11 +564,11 @@ def retire_checks():
         cards = {f"w:m{i}": {"id": f"w:m{i}", "kind": "word", "de": f"m{i}", "en": str(i), "state": "review", "s": 280.0, "d": 3.0, "reps": 5,
                              "lapses": 0, "last": t1, "due": now + 180 * srs.DAY, "added": t0} for i in range(5)}
         cards["w:m1"]["last"] = now - 10 * srs.DAY  # graded since in a Words session: no line for it
-        cards["w:m2"]["s"] = 200.0  # not long enough
+        cards["w:m2"]["s"] = 80.0  # not long enough
         cards["w:m3"]["lapses"] = 1  # forgotten once
         de.save_cards(cards)
         rows = [{"ts": t0, "id": f"w:m{i}", "grade": 3} for i in range(5)] + [{"ts": t1, "id": f"w:m{i}", "grade": 3} for i in range(5)]
-        rows.append({"ts": t1 - 10 * srs.DAY, "id": "w:m4", "grade": 3})  # m4's last gap was 10 days: not a real recall after six weeks
+        rows.append({"ts": t1 - 10 * srs.DAY, "id": "w:m4", "grade": 3})  # m4's last gap was 10 days: not a real recall after three weeks
         rows.sort(key=lambda r: r["ts"])
         (prog / "reviews.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
         de.get("review", {"limit": "60"})
@@ -620,13 +626,13 @@ def seeded_and_twins_checks():
               ids[1] not in [c["id"] for c in de.retire_at_rest(cards)])
         with open(prog / "reviews.jsonl", "a", encoding="utf-8") as f:  # its second real answer, 60 days after the first: now it may
             f.write(json.dumps({"ts": now - 20, "id": ids[1], "grade": 4}) + "\n")
-        cards[ids[1]].update(last=now - 20)
+        cards[ids[1]].update(last=now - 20, reps=3)  # (seeded counts one, then its two real answers)
         rows = [json.loads(x) for x in (prog / "reviews.jsonl").read_text(encoding="utf-8").splitlines()]
         for x in rows:
             if x["id"] == ids[1] and x["ts"] == now - 30:
                 x["ts"] = now - 60 * srs.DAY
         (prog / "reviews.jsonl").write_text("".join(json.dumps(x) + "\n" for x in rows), encoding="utf-8")
-        check("seeded: its second real answer, six weeks after the first, may (the sweep lists it)", ids[1] in [c["id"] for c in de.retire_at_rest(cards)])
+        check("seeded: its second real answer, weeks after the first, may (the sweep lists it)", ids[1] in [c["id"] for c in de.retire_at_rest(cards)])
         # Retired, back (missed), retired again: the older change says it left again, the newer has the Undo.
         cards = de.cards()
         cards[ids[5]].update(s=300.0, state="review", last=now - 60 * srs.DAY, seeded=None)

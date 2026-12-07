@@ -156,7 +156,7 @@ CLASSIFY_TRIES = 2  # a card the classifier was sent this often with no usable l
 # A card forgotten again after LEECH_LAPSES lapses is set aside (a "leech": suspended, with "leech" set) rather than
 # looping; brought back, it's set aside again after two more.
 LEECH_LAPSES = 3
-# Known for good (srs.retires): a word never forgotten whose next review is nine months or more away leaves Review on that
+# Known for good (srs.retires): a word never forgotten whose next review is 100 days or more away leaves Review on that
 # answer, and still counts as known and held (kept_out). The words that already met the rule when it came leave once, on
 # the first request that shows the queue: state.json "card_retire" says which version of that migration ran.
 RETIRE_V = 1
@@ -2288,7 +2288,7 @@ class DeutschAPI:
             # word, so the daily tidy-up never folds it again (upkeep.fold_host), rather than fold it back the next day.
             card["unfolded"] = {"host": card["folded_into"], "ts": now, "where": where}
         # (was: known for good, or practised inside another card; only a word that was known for good may leave again
-        # on its first answer back without the six weeks srs.retires asks: POST review, _served)
+        # on its first answer back without the three weeks srs.retires asks: POST review, _served)
         was = "retired" if card.get("retired") else "folded"
         for k in ("suspended", "retired", "folded_into", "folded"):
             card.pop(k, None)
@@ -2385,7 +2385,7 @@ class DeutschAPI:
             return
         out = self.retire_at_rest(cards)
         for c in out:
-            self._retire(c, "never forgotten; next review nine months or more away (found when the rule came)")
+            self._retire(c, "never forgotten; next review 100 days or more away (found when the rule came)")
         if out:
             self.save_cards(cards)
             # (an `upkeep` line, not `cards`: the app did this, not the learner, so Tandem's teacher isn't told it as their work)
@@ -3357,7 +3357,7 @@ class DeutschAPI:
                 unseen = (now - (card.get("last") or now)) / srs.DAY
                 back = card.pop("returned", None)  # (why it was back from known for good: its first answer since decides)
                 # A word Test out seeded and not answered since: its stability is the seeding's, which no answer earned, and
-                # a break or the daily limit can leave it unasked for 45 days or more. Its first real answer never retires
+                # a break or the daily limit can leave it unasked for three weeks or more. Its first real answer never retires
                 # it, whatever the gap (srs.retires reads the stability as earned): the earliest is its second.
                 seed_first = _seed_only(card)
                 if req.get("keep") is True:  # "Keep it in my reviews" on the answer that would have retired it
@@ -3384,7 +3384,7 @@ class DeutschAPI:
                     if card["streak"] >= 3 and card.get("state") == "review" and (card.get("s") or 0) >= 7 and not card.get("retired"):
                         self._editor_log(card, "retired", "right three times in a row, the last after a week or more")
                         card.update(suspended=True, retired=_now())
-                # A word never forgotten whose next review is nine months or more away leaves Review as known for good.
+                # A word never forgotten whose next review is 100 days or more away leaves Review as known for good.
                 # Not on "I was right (typo)" or "It misheard me" (override): the page marked that answer wrong, so it
                 # showed nothing about how well the word is known.
                 retired = False
@@ -3392,7 +3392,7 @@ class DeutschAPI:
                 # review never serves a sentence on a card with retire_on; this holds when the page's copy is old).
                 if (not req.get("override") and req.get("as") != "sentence" and not seed_first
                         and srs.retires(card, grade, unseen, back=_back_retired(back))):
-                    self._retire(card, "never forgotten; next review nine months or more away", now)
+                    self._retire(card, "never forgotten; next review 100 days or more away", now)
                     retired = True
                 if grade == 1:  # (words practised inside this card: the one place they were asked was just missed)
                     hosted = [c for c in cards.values() if c.get("folded_into") == card["id"] and self._return(cards, c, "host", "host")]
@@ -5301,7 +5301,7 @@ def _turn_context(turns, said):
 def _back_retired(returned):
     """Whether a word back in Review (its `returned`, DeutschAPI._return) had left it as known for good: then its first
     answer back may make it known for good again however soon (srs.retires back). A word back from a phrase card it was
-    practised inside never earned that: it waits the six weeks of srs.RETIRE_UNSEEN like any other."""
+    practised inside never earned that: it waits the three weeks of srs.RETIRE_UNSEEN like any other."""
     r = returned if isinstance(returned, dict) else {}
     return bool(r) and (r.get("was") == "retired" if "was" in r else r.get("why") != "host")
 

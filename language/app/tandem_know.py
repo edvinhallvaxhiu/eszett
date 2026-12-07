@@ -1058,7 +1058,7 @@ def cat_review(ag, **_):
              f"Cards: {cs['total']}; {cs['known']} words known (stable 3+ weeks; a unit's words count as held from 3 days); "
              f"{cs['mistakes']} mistake cards."]
     if cs.get("retired"):
-        lines.append(f"Known for good ({cs['retired']}): never forgotten and next review nine months or more away, so out of Review; still "
+        lines.append(f"Known for good ({cs['retired']}): never forgotten and next review 100 days or more away, so out of Review; still "
                      "held and known; back when missed in a Check, a level test, Vocabulary or a Words session, looked up in a text, added again "
                      "or named in feedback, or with Bring back on #/de/review/cards.")
     if cs.get("folded"):

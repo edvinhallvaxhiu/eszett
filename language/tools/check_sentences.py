@@ -264,7 +264,7 @@ def words_in_sentences(E):
         check("GET review: no `ask` with the setting off", not r["cards"][0].get("ask"))
         st["settings"]["evolve_cards"] = True
         de.save(st)
-        ripe = {**arb, "s": 300.0, "last": now - 300 * 86400, "due": now - 3600}
+        ripe = {**arb, "s": 300.0, "reps": 4, "last": now - 300 * 86400, "due": now - 3600}
         de.save_cards({arb["id"]: ripe})
         code, r = de.get("review", {"limit": "60"})
         check("GET review: a word whose answer would make it known for good is asked alone (retire_on, no ask)",

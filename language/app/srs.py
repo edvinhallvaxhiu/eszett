@@ -135,17 +135,24 @@ def review(card, grade, now=None, due_by_day=None):
     return card
 
 
-# Known for good (DESIGN §5, "Retiring well-known words"): a word never forgotten whose next review is nine months or more
+# Known for good (DESIGN §5, "Retiring well-known words"): a word never forgotten whose next review is 100 days or more
 # away leaves Review. Its memory is kept; deutsch.py brings it back when the learner shows they don't know it.
 # RETIRE_DAYS is read from stability, not from the due date: interval(s) is round(s) at RETENTION 0.9, so it is the gap
-# FSRS sets before spread() moves it by up to 10%, the same however the days around it are loaded. 265 and not 270:
-# the all-Good path at its nominal gaps reaches 269.3, and 270 would keep exactly that word for one more review nine
-# months later. With the spread and answers ahead the real paths land on either side of it; the rule is the threshold,
-# not an answer count, and pages say "nine months or more".
-RETIRE_DAYS = 265
-# The retiring answer must be a real recall after six weeks or more: every normal path to 265 passes it (the shortest
-# is about 49 days, answered ahead), so it only guards seeded or hand-edited cards, whose stability no answer earned.
-RETIRE_UNSEEN = 45
+# FSRS sets before spread() moves it by up to 10%, the same however the days around it are loaded. 100: the all-Good
+# path at its nominal gaps (3, 11, 35, 101 days) reaches 100.7 at its fourth answer; with the spread and answers ahead
+# the real paths land on either side of it (about half of all-Good words leave at the fourth answer, the rest at the
+# fifth), so the rule is the threshold, not an answer count, and pages say "100 days or more". It was 265 (nine
+# months) at first: that saved 0 to 3 reviews a day in 18 months, 100 saves about 11 (tools/sim_reviews.py), and what
+# brings a word back when it is missed anywhere is the same.
+RETIRE_DAYS = 100
+# The retiring answer must be a real recall after three weeks or more (the measure "held" uses): the all-Good path's
+# fourth answer comes after about 35 days, 25 at the least when answered ahead. It stops a second Easy answer 16 days
+# after the first (stability 150) from sending a word out after two answers, and guards hand-edited cards.
+RETIRE_UNSEEN = 21
+# …and at least the word's third answer. A word met once and then left overdue gets a large stability from one right
+# answer (FSRS reads a recall after a long gap as strong): a learner three weeks behind would see most of their
+# backlog leave on its second answer, known "for good" after two. The all-Good path leaves at its fourth or fifth.
+RETIRE_ANSWERS = 3
 
 
 def retires(card, grade, unseen_days, back=False):
@@ -153,11 +160,13 @@ def retires(card, grade, unseen_days, back=False):
     the days since the answer before it. A word (phrases have no signal outside Review that could bring one back;
     mistakes keep their own rule); never forgotten (no lapse, never brought back from set aside); answered Good or Easy
     (Hard is slow or misspelt, not well known); its next gap RETIRE_DAYS or more; RETIRE_UNSEEN days or more since it was
-    last seen, unless it came back from known for good (back: its first answer since decides, so a right one retires it
-    again however soon); and not kept in Review by the learner."""
+    last seen and at least its RETIRE_ANSWERS-th answer (`reps`, this one counted), unless it came back from known for
+    good (back: its first answer since decides, so a right one retires it again however soon); and not kept in Review
+    by the learner."""
     return bool(card.get("kind") == "word" and not (card.get("lapses") or 0) and card.get("leech_back") is None
                 and int(grade) >= 3 and card.get("state") == "review" and (card.get("s") or 0) >= RETIRE_DAYS
-                and (back or unseen_days >= RETIRE_UNSEEN) and not card.get("kept"))
+                and (back or (unseen_days >= RETIRE_UNSEEN and (card.get("reps") or 0) >= RETIRE_ANSWERS))
+                and not card.get("kept"))
 
 
 def grade_from(ok, ms, hinted=False):

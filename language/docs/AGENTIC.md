@@ -707,7 +707,7 @@ by where it stands (held by the unit's own measure, met but not held, set aside 
 Vocabulary exercise on the words they have met while some aren't (`which=review`, Already in Review: `all` would quiz words
 never learnt), on all of them once every word is met (`vocab_part`); `look_up vocabulary` says what each `which=` means. `look_up review`: due now, the daily limit, what waits past it (`?more`), what can be done
 ahead (`?ahead`), still learning, the next 24 hours, words known (stable 3+ weeks; a unit's "held" is 3 days), the words
-known for good (never forgotten, next review nine months or more away: out of Review, still held and known), the words
+known for good (never forgotten, next review 100 days or more away: out of Review, still held and known), the words
 practised inside a phrase card, how many words are asked inside a sentence, the last daily tidy-up, the cards
 set aside with their lapses, waiting to start and parked per level, all undone on `#/de/review/cards`. `look_up
 vocabulary`: what the page asks, their words by strength up to their level, the 10 weakest with the weak part, the

@@ -1019,8 +1019,8 @@ def _run_upkeep(tmp, fake):
     text = tandem_know.cat_review(de.agentic)
     check("Last tidy-up of their cards" in text and "1 practised inside a phrase card" in text and len(text) <= tandem_know.CAP,
           "Tandem's look_up review: the last tidy-up, under its cap")
-    check("next review nine months or more away" in text and "about nine months" not in text,
-          "Tandem's look_up review: known for good is \"nine months or more away\", as the page says")
+    check("next review 100 days or more away" in text and "about nine months" not in text,
+          "Tandem's look_up review: known for good is \"100 days or more away\", as the page says")
 
     # Once a day: a second run changes nothing, and isn't due.
     before = (prog / "cards.json").read_text(encoding="utf-8")
@@ -1399,7 +1399,7 @@ def _run_upkeep_more(tmp, fake):
     de.card_upkeep()
     check(not de.cards()["w:bezahlen"].get("suspended"), "undo of a fold: the next tidy-up doesn't fold it again")
 
-    # A word back because its phrase card was missed waits the six weeks like any other before it may leave as known for
+    # A word back because its phrase card was missed waits the three weeks like any other before it may leave as known for
     # good; a word back after it had left as known for good may leave on its first answer back.
     prog = tmp / "upw"
     w1 = _word("w:bezahlen", "bezahlen", "to pay", "verb", forms="bezahlt, bezahlte, hat bezahlt", s=300.0, last=now - 2 * 86400,
@@ -1414,7 +1414,7 @@ def _run_upkeep_more(tmp, fake):
     check(not served["w:bezahlen"].get("retire_on") and served["w:kaufen"].get("retire_on"),
           "served: no retire_on for a word back from a phrase card two days after its last answer; one for a word back from known for good")
     code, out = de.post("review", {"id": "w:bezahlen", "grade": 3})
-    check(not out.get("retired") and not de.cards()["w:bezahlen"].get("suspended"), "back from a phrase card: its first answer doesn't skip the six weeks")
+    check(not out.get("retired") and not de.cards()["w:bezahlen"].get("suspended"), "back from a phrase card: its first answer doesn't skip the three weeks")
 
     # A gap card and a card of another task on one sentence ask different things: never one exercise (recheck 4).
     v1 = {**_mistake("m:v1", "x", "y", reps=4), "task": "gap", "prompt": "Ich ___ der Frau.", "answers": ["danke"]}

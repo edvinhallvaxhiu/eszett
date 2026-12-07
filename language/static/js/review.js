@@ -415,8 +415,8 @@ function showCard(host, c, voice, explain, onGrade, onDiscard) {
     $("#back", host).innerHTML = `<div class="rv-back">
       ${r.ok ? `<div class="rv-ok"><span class="ok-text">${ICONS.check} Richtig!</span>${r.note ? `<span class="small ${r.slip ? "slip-note" : "muted"}">${r.slip ? ICONS.alert : ""}${r.note}</span>` : ""}</div>` : given ? `<div class="small">${diffWords(ex?.task === "gap" && !/\s/.test(given.trim()) ? fill(given.trim()) : ask && !/\s/.test(given.trim()) ? fillS(given.trim()) : given, answer)}</div>` : ""}
       ${retiring ? `<div class="rv-retire small" id="retire-note"><span>${c.returned // (back after a miss elsewhere, which isn't a lapse: "never forgotten" would read oddly to them)
-        ? "Right. Its next review would be nine months or more away again, so it leaves Review once more as known for good."
-        : "Right again. You have never forgotten this word and its next review would be nine months or more away, so it leaves Review as known for good."}</span></div>` : ""}
+        ? "Right. Its next review would be 100 days or more away again, so it leaves Review once more as known for good."
+        : "Right again. You have never forgotten this word and its next review would be 100 days or more away, so it leaves Review as known for good."}</span></div>` : ""}
       ${ask ? "" : `<div class="learn-de">${sayBtn(answer)}<span class="de-text">${esc(answer)}</span></div>`}
       ${ask ? `<div class="learn-de rv-word">${sayBtn(c.de)}<span class="de-text">${esc(c.de)}</span></div>` : ""}
       ${c.plural && c.plural !== "–" ? `<div class="muted">Plural: <span class="de-text">${esc(c.plural)}</span></div>` : ""}
@@ -590,7 +590,7 @@ export async function renderCards(view) {
         ...(aside.length ? { set_aside: aside.slice(0, 10).map((c) => `${c.de || c.back || c.front} (forgotten ${c.lapses} times)`).join("; ") + (aside.length > 10 ? ` +${aside.length - 10}` : "") } : {}),
         ...(Object.keys(parked).length ? { parked: Object.entries(parked).map(([L, n]) => `${L}: ${n}`).join(", ") } : {}),
         ...(queued ? { waiting_to_start: String(queued) } : {}),
-        ...(data.stats.retired ? { known_for_good: `${data.stats.retired} words out of Review as known for good (never forgotten, next review nine months or more away); still known and held` } : {}),
+        ...(data.stats.retired ? { known_for_good: `${data.stats.retired} words out of Review as known for good (never forgotten, next review 100 days or more away); still known and held` } : {}),
         ...(data.stats.folded ? { inside_phrase_cards: `${data.stats.folded} words out of Review because a phrase card practises them; still known and held` } : {}) },
       suggestions: chipsFor(null) };
   });
@@ -624,7 +624,7 @@ async function browse(host, data, open = false, onChange = null) {
     const rows = all.slice(0, 100).map((c) => `<div class="word-row aside-row">
       ${sayBtn(c.de || "")}<span class="w-de de-text">${esc(c.de || "")}</span><span class="w-en muted">${esc(c.en || "")}</span>
       <span class="aside-act"><span class="muted small">since ${esc(fmtDate(c.retired * 1000))}</span>${backBtn(c)}</span></div>`).join("");
-    return fold("Known for good", `<p class="muted small">Words you never forgot, whose next review was nine months or more away. They have left Review and still count as known and as held in their units. One comes back by itself when you miss it in a Check, a level test or Vocabulary, or look it up in a text. Bring back puts it in today's reviews and keeps it there.</p>
+    return fold("Known for good", `<p class="muted small">Words you never forgot, whose next review was 100 days or more away. They have left Review and still count as known and as held in their units. One comes back by itself when you miss it in a Check, a level test or Vocabulary, or look it up in a text. Bring back puts it in today's reviews and keeps it there.</p>
       <div class="card-list">${rows}</div>${all.length > 100 ? `<p class="muted small">${all.length - 100} more: search for them under All cards.</p>` : ""}`, { meta: String(all.length) });
   };
   // Changed in the background: what the card editor, the retiring rule and the daily tidy-up changed, newest first, each

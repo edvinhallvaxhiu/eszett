@@ -700,7 +700,7 @@ def strength(attempts, card=None, now=0):
 
 def out_since(card):
     """When a word card left Review while still counting as known (deutsch.py kept_out): known for good (`retired`: never
-    forgotten, next review nine months or more away) or practised inside a phrase card (`folded_into`, since `folded`).
+    forgotten, next review 100 days or more away) or practised inside a phrase card (`folded_into`, since `folded`).
     -> that time, or None for any other card."""
     if not (card and card.get("kind", "word") == "word" and card.get("suspended")):
         return None
