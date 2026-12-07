@@ -358,7 +358,8 @@ def make_handler(app):
                 if not 0 < length <= 16000 * 2 * (MAX_CLIP_SECS + CLIP_SLACK_SECS):
                     self.close_connection = True  # the unread body must not be parsed as the next request
                     raise ValueError(f"A clip is {MAX_CLIP_SECS // 60} minutes at most.")
-                return 200, api.hear(self.rfile.read(length), q.get("lang", ["de"])[0], bool(q.get("plain")), q.get("context", [""])[0])
+                return 200, api.hear(self.rfile.read(length), q.get("lang", ["de"])[0], bool(q.get("plain")), q.get("context", [""])[0],
+                                     bool(q.get("early")), q.get("key", [""])[0][:40])
             return api.post(sub, body)
 
         def do_GET(self):

@@ -8,6 +8,12 @@ import { collapseRepeats, spokenMatch, SayMic } from "./saycheck.js";
 import { imageUrl } from "./playground.js";
 
 const SILENCE = { A1: 1700, A2: 1400, B1: 1100, B2: 950, C1: 900 };
+// A hands-free turn heard early (mic.js onPause, onPause below): built, and off. In a room within about 20 dB of the
+// voice (a fan, a hum) a soft afterthought ("… mit Milch. Bitte.") stayed under the level that tells mic.js the early
+// copy holds the whole turn, and was dropped, though Whisper writes it from the whole clip (48 of 662 pairs in a
+// re-check, none with the voice 24 dB or more over the room). Off until the rule asks for that margin (DESIGN.md):
+// the microphone is given no onPause, and every clip is heard whole, as it always was.
+const HEAR_EARLY = false;
 const TOPICS = {
   A1: ["Mein Tag", "Essen und Trinken", "Meine Familie", "Hobbys", "Meine Stadt", "Das Wetter"],
   A2: ["Mein letzter Urlaub", "Meine Wohnung", "Arbeit und Schule", "Einkaufen", "Feste", "Gesundheit"],
@@ -375,6 +381,7 @@ function session(view, sess, opt) {
   let editedSecs = []; // the speaking time of a heard turn moved to the typing field: it goes with what is sent from there
   const ttsQueue = [];
   let ttsBusy = false, hushed = false; // hushed: Space interrupted the reply still streaming in
+  let sayTail = null; // the reply's last sentence, sent to the voice at </say> before the reply was done (queueSentences)
   const speechSecs = [];
   const t0 = sess.started ? sess.started * 1000 : Date.now();
   busyStudying(true);
@@ -529,13 +536,18 @@ function session(view, sess, opt) {
     if (!stopped && replyDone && !ttsQueue.length && state !== "recording") afterReply();
   };
   const queueSentences = (final) => {
-    const say = parse(replyText).say;
+    const { say, whole } = parse(replyText);
     const rest = say.slice(spokenUpTo);
     const re = /[^.!?…]*[.!?…]+["“”»«)]*\s+/g;
     let m, last = 0;
     const out = [];
     while ((m = re.exec(rest))) { out.push(m[0].trim()); last = re.lastIndex; }
-    if (final && rest.slice(last).trim()) { out.push(rest.slice(last).trim()); last = rest.length; }
+    // The last sentence goes once the say is whole (its </say> is in), not after the tags that follow it (<fix>, <en>,
+    // the goals) and the end of the reply: the voice starts on it sooner. The microphone still waits for voice.done (pump).
+    if ((final || whole) && rest.slice(last).trim()) {
+      out.push(rest.slice(last).trim()); last = rest.length;
+      if (!final && !hushed) sayTail = out[out.length - 1];
+    }
     spokenUpTo += last;
     if (!hushed) { ttsQueue.push(...out); out.forEach((x) => prefetch(x)); } // interrupted: the rest of this reply is shown, not spoken
     if (ttsQueue.length) pump();
@@ -546,10 +558,11 @@ function session(view, sess, opt) {
   };
 
   /* --- the voice in --- */
-  const listen = () => {
+  // resume: back from a sound that added nothing to the heard turn in view (onUtterance), so its countdown goes on
+  const listen = (resume = false) => {
     if (state === "recording") return; // Space is held: the learner is already talking
     if (stopped || paused) return setState(paused ? "paused" : "idle");
-    if (pending) return pending.wait ? sendHeard() : heardWindow(); // a heard turn is in view: it goes before anything new
+    if (pending) return pending.wait ? sendHeard() : heardWindow(resume ? heardLeft() : HEARD_MS); // a heard turn is in view: it goes before anything new
     if (!opt.canHear) return setState("idle", opt.canHear ? "" : "Voice isn't set up");
     setState("listening");
     if (!opt.holdMode) mic?.listen(true);
@@ -557,6 +570,10 @@ function session(view, sess, opt) {
   // Heard, before it is sent: Whisper's words stay in view for a moment, so a mishearing can be said again or put right
   // instead of going to the partner as the learner's German. Not in an exam, whose turns go as they are heard.
   const HEARD_MS = 2500;
+  // A sound during the countdown that added nothing to the turn (too short to be a turn, or no words in it): the
+  // countdown goes on from where the sound stopped it, since there is nothing new to read. Never less than this, though:
+  // a short word the microphone let go of is dropped the same way, and the learner still needs a moment to go on.
+  const HEARD_MIN_MS = 1000;
   const preview = meta.mode !== "exam";
   const dropHeard = () => {
     clearTimeout(pending?.timer);
@@ -564,24 +581,33 @@ function session(view, sess, opt) {
     heardBox.hidden = true;
     heardBox.innerHTML = "";
   };
-  const holdHeard = () => { // the countdown stops; the turn stays in view
+  const holdHeard = (byMic = false) => { // the countdown stops; the turn stays in view
     if (!pending) return;
+    // (what was left of it, for heardLeft: only when the microphone stopped it running. Stopped by typing, a pause or
+    // Again, or not running, the turn has been held for the learner's choice, and a sound after that gets a full one)
+    pending.left = byMic && pending.timer ? Math.max(0, pending.due - Date.now()) : null;
     clearTimeout(pending.timer);
     pending.timer = null;
     heardBox.classList.add("held");
   };
-  const heardWindow = () => {
+  // The countdown after a sound that added nothing: what was left of it when the sound stopped it, at least
+  // HEARD_MIN_MS; a full one if it wasn't running then (something typed, a pause, or the reply still coming in).
+  const heardLeft = () => (pending?.left == null ? HEARD_MS : Math.min(HEARD_MS, Math.max(HEARD_MIN_MS, pending.left)));
+  const heardWindow = (ms = HEARD_MS) => {
     clearTimeout(pending.timer);
     const typing = !!inp.value.trim(); // something is typed too: which of the two goes is theirs to say, so nothing sends itself
     setState("heard");
     heardBox.className = "heard-bar" + (typing ? " held" : "");
+    // (the bar shows the time really left: a countdown going on starts part-way through, by a negative delay)
     heardBox.innerHTML = `<span class="eyebrow">Heard</span><span class="de-text heard-text">${esc(pending.text)}</span>
       <span class="heard-acts"><button class="btn small" type="button" data-heard="redo">Redo</button><button class="btn small" type="button" data-heard="edit">Edit</button><button class="btn small" type="button" data-heard="send" title="Send now (Enter)">Send</button></span>
-      <i class="heard-count" style="animation-duration:${HEARD_MS}ms"></i>`;
+      <i class="heard-count" style="animation-duration:${HEARD_MS}ms${ms < HEARD_MS ? `;animation-delay:${Math.round(ms - HEARD_MS)}ms` : ""}"></i>`;
     heardBox.hidden = false;
     const at = document.activeElement; // a button clicked just before (Again, Slower, the orb) would take the Enter that sends this
     if (at?.closest?.(".help-row, #orb, #goals-toggle, #goal-meter")) at.blur();
-    pending.timer = typing ? null : setTimeout(sendHeard, HEARD_MS);
+    pending.left = null;
+    pending.due = Date.now() + ms;
+    pending.timer = typing ? null : setTimeout(sendHeard, ms);
     if (!opt.holdMode) mic?.listen(true); // hands-free: talking on adds to the turn
   };
   const sendHeard = () => {
@@ -612,14 +638,36 @@ function session(view, sess, opt) {
     if (!inp.value.trim()) editedSecs = []; // (the edited turn was cleared: its speaking time goes with it)
     if (state === "heard") holdHeard(); // typing: the heard turn waits for their choice
   });
-  const onUtterance = async (pcm, secs) => {
+  // Heard early (hands-free, mic.js onPause): at the learner's first short pause the turn so far goes to Whisper while the
+  // longer pause that ends a turn runs on; if the turn ends with nothing said since, that transcript is the turn's, and
+  // Whisper's time is spent inside the pause instead of after it. Not in a Thema talk, whose pieces only gather in its box,
+  // nor in an exam: Whisper can read the same words a little differently from a clip without its closing quiet (1 to 3
+  // turns in 100 in tests, better as often as worse), and an exam turn goes as heard, graded, with no preview to put it right.
+  const hearKey = Math.random().toString(36).slice(2, 10); // (this page's clips: a newer one replaces an early one still waiting)
+  let early = null; // {id, reply}: the latest early copy and its transcript, coming
+  const onPause = (pcm, id) => {
+    if (stopped || paused || phase === "monologue" || !preview) return;
+    early = { id, reply: hear(pcm, "de", { early: true, key: hearKey }).catch(() => null) }; // (failed: the whole clip is heard)
+  };
+  const onSpeechStart = () => {
+    if (state === "heard" && pending) holdHeard(true); // talking on: the turn isn't over, so it doesn't send yet
+    if (state === "listening" || (state === "heard" && pending)) setState("hearing", "Listening to you…");
+  };
+  const onUtterance = async (pcm, secs, cut) => {
     mic?.listen(false);
-    if (!pcm) return listen();
+    const e = early;
+    early = null;
+    if (!pcm) return listen(true); // (too short to be a turn: a heard turn in view goes on counting down)
     setState("hearing");
     try {
-      const text = collapseRepeats((await hear(pcm)).text); // (Whisper stuck in a loop writes one sentence over and over)
+      // The early transcript when its copy holds this whole turn (mic.js: nothing above the room's level since it was cut)
+      // and it has words; it may still be coming, and is waited for rather than heard twice. Otherwise the whole clip, as
+      // it always was: the learner went on, or the early one failed, was empty, or was replaced.
+      const got = e && e.id === cut?.early && phase !== "monologue" ? await e.reply : null;
+      const heard = got?.text ? got : await hear(pcm, "de", { key: hearKey });
+      const text = collapseRepeats(heard.text); // (Whisper stuck in a loop writes one sentence over and over)
       if (stopped || state !== "hearing") return; // typed something meanwhile, or left
-      if (!text) { if (!pending) toast("Didn't catch that. Try again?"); return listen(); } // (nothing to add: the turn in view stands)
+      if (!text) { if (!pending) toast("Didn't catch that. Try again?"); return listen(true); } // (nothing to add: the turn in view stands, and its countdown goes on)
       if (phase === "monologue") { speechSecs.push(secs); monoAdd(text); return listen(); } // (their talk: it gathers until they submit it)
       if (!preview) { speechSecs.push(secs); return send(text); }
       // Said while a heard turn was in view: the same turn going on, so it is added and the wait starts again.
@@ -774,7 +822,17 @@ function session(view, sess, opt) {
       bottom();
     } else if (type === "voice.done") {
       replyDone = true;
-      if (data.isError) { $(".say", replyEl).textContent = data.message || "Something went wrong."; replyEl.classList.add("err"); $("#cue", view)?.classList.remove("waiting"); return listen(); }
+      const tail = sayTail;
+      sayTail = null;
+      if (data.isError) {
+        // (a reply that failed after its </say>: its last sentence isn't said, as when it waited for this; one already
+        // being said is let finish, and the microphone opens when it has been, by pump, not over it)
+        const queued = tail && ttsQueue.includes(tail);
+        if (queued) ttsQueue.splice(ttsQueue.lastIndexOf(tail), 1);
+        $(".say", replyEl).textContent = data.message || "Something went wrong."; replyEl.classList.add("err"); $("#cue", view)?.classList.remove("waiting");
+        if (tail && !queued && ttsBusy) return;
+        return listen();
+      }
       paintClaude(replyEl, data.text ?? replyText, true); // (the whole reply: a delta lost across a reload is back in it)
       if (data.goals) paintTracker(data.goals, data.focus);
       if (data.next) newCue(data.next);
@@ -882,7 +940,9 @@ function session(view, sess, opt) {
       paintClaude(replyEl, replyText, false);
       // What was said before the reload isn't said again: up to the last whole sentence (as queueSentences cuts them), so a
       // half-received one is spoken from its start once it's complete, not from where the snapshot ended.
-      spokenUpTo = (parse(replyText).say.match(/^[\s\S]*[.!?…]+["“”»«)]*\s+/) || [""])[0].length;
+      // A say already whole was sent to the voice whole (queueSentences), its last sentence too.
+      const p = parse(replyText);
+      spokenUpTo = p.whole ? p.say.length : (p.say.match(/^[\s\S]*[.!?…]+["“”»«)]*\s+/) || [""])[0].length;
       const watch = setInterval(async () => { // its voice.done may have gone out before this page was listening
         const r = !stopped && !replyDone && await de("voice/resume", { session: sid }).catch(() => null);
         if (!r) return clearInterval(watch);
@@ -904,11 +964,7 @@ function session(view, sess, opt) {
   (async () => {
     if (opt.canHear) {
       try {
-        mic = new Mic({ silenceMs: opt.silenceMs, onUtterance, onSpeechStart: () => {
-            if (state === "heard" && pending) holdHeard(); // talking on: the turn isn't over, so it doesn't send yet
-            if (state === "listening" || (state === "heard" && pending)) setState("hearing", "Listening to you…");
-          },
-          onLevel: (v) => wave.level(v) });
+        mic = new Mic({ silenceMs: opt.silenceMs, onUtterance, onSpeechStart, ...(HEAR_EARLY ? { onPause } : {}), onLevel: (v) => wave.level(v) });
         mic.mode = opt.holdMode ? "hold" : "auto";
         const m = mic;
         await m.open();
@@ -958,7 +1014,8 @@ function parse(raw) {
   const tag = (t) => { const m = text.match(new RegExp(`<${t}>([\\s\\S]*?)(</${t}>|$)`)); return m ? m[1].split("<")[0].trim() : ""; };
   let say = tag("say");
   if (!say && !/<say>/.test(text)) say = text.replace(/<[^>]+>[\s\S]*?(<\/[^>]+>|$)/g, "").split("<")[0].trim(); // a reply without tags
-  return { say, fix: tag("fix"), en: tag("en") };
+  // whole: the say's closing tag is in, so nothing more of it is coming (a reply without tags is whole only when done)
+  return { say, fix: tag("fix"), en: tag("en"), whole: /<say>[\s\S]*?<\/say>/.test(text) };
 }
 // A Hint's phrase: one of the mission's lines, or of its useful phrases, that shares a word of substance with the goal.
 const HINT_SKIP = new Set(("the and for you your with what how where when who why that this then them they there are can not from about into out " +

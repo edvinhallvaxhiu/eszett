@@ -6,13 +6,16 @@ speed, pitch and text, so a word or a unit's text is paid for once. A monthly gu
 500,000 characters (Azure would refuse beyond them on F0, not bill), and the page then falls back to the Mac's voice.
 """
 
+import base64
 import hashlib
+import http.client
 import json
 import os
 import re
+import select
 import threading
 import time
-import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -28,6 +31,18 @@ REGION_NAME = {"de-DE": "Germany", "de-AT": "Austria", "de-CH": "Switzerland"}
 # A sentence followed by another in the same clip: its pause is set shorter than Azure's.
 SENTENCES = re.compile(r"[.!?…][\"“”»«)]*\s+\S")
 PAUSE_MS = 450
+TIMEOUT = 20  # seconds Azure has for one clip
+# Kept connections to Azure (Conns): a clip on one already open skips the name lookup and the TCP and TLS handshakes,
+# about 75 ms a clip when measured, and the lookup alone sometimes stalled about 3 s on this Mac. Up to KEEP are kept
+# between clips (the page fetches a reply's sentences in parallel, one connection each). One idle for KEEP_SECS isn't
+# used again: Azure kept one for 120 s in a test and had closed it by 240 s, and past that a connection the network
+# dropped without a word could cost a whole timeout where a new one costs 80 ms.
+KEEP = 4
+KEEP_SECS = 100
+# A kept connection has KEPT_WAIT seconds for Azure's answer to begin (a clip's normally does in under half a second),
+# then the clip is asked for on a new one with the full TIMEOUT: one the network dropped without a word (a sleep, a
+# changed Wi-Fi) would otherwise cost the whole timeout and then pause Azure, where a new connection answers at once.
+KEPT_WAIT = 5
 
 
 def env_file():
@@ -49,10 +64,70 @@ def _settings():
     return key.strip(), region.strip()
 
 
+class Conns:
+    """HTTPS connections to Azure kept open between clips, shared by the server's threads: each is lent to one request
+    at a time, and given back once its answer is read whole."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        # [(host, connection, monotonic and wall-clock time it was given back)], the latest last. Both clocks: the
+        # monotonic one stands still while the Mac sleeps, so a lid closed for an hour would leave a connection
+        # looking seconds old; the wall clock counts the sleep (and one set back makes the connection too old too).
+        self.idle = []
+
+    @staticmethod
+    def connect(host):
+        # (through the system's proxy when one is set for https, as urllib went before connections were kept)
+        proxy = None if urllib.request.proxy_bypass(host) else urllib.request.getproxies().get("https")
+        if not proxy:
+            return http.client.HTTPSConnection(host, timeout=TIMEOUT)
+        p = urllib.parse.urlsplit(proxy if "//" in proxy else "//" + proxy)
+        who = f"{urllib.parse.unquote(p.username or '')}:{urllib.parse.unquote(p.password or '')}"
+        auth = {"Proxy-Authorization": "Basic " + base64.b64encode(who.encode()).decode()} if p.username else {}
+        conn = http.client.HTTPSConnection(p.hostname, p.port or 80, timeout=TIMEOUT)
+        conn.set_tunnel(host, 443, headers=auth)
+        return conn
+
+    def take(self, host):
+        """(connection, kept): the latest one kept for `host` that is still open, else a new one."""
+        now, wall = time.monotonic(), time.time()
+        with self.lock:
+            while self.idle:
+                h, conn, since, since_wall = self.idle.pop()
+                if h == host and now - since < KEEP_SECS and 0 <= wall - since_wall < KEEP_SECS and self._open(conn):
+                    return conn, True
+                conn.close()  # (too long idle, closed by Azure, or for a region no longer set)
+        return self.connect(host), False
+
+    def drop(self, host):
+        """Close every connection kept for `host`: one of them failed, and the others went idle the same way."""
+        with self.lock:
+            gone = [c for c in self.idle if c[0] == host]
+            self.idle = [c for c in self.idle if c[0] != host]
+        for c in gone:
+            c[1].close()
+
+    @staticmethod
+    def _open(conn):
+        """Not closed by Azure meanwhile: an idle connection with something to read has been closed (or is broken)."""
+        try:
+            return conn.sock is not None and not select.select([conn.sock], [], [], 0)[0]
+        except (OSError, ValueError):
+            return False
+
+    def give(self, host, conn):
+        with self.lock:
+            if len(self.idle) < KEEP:
+                self.idle.append((host, conn, time.monotonic(), time.time()))
+                return
+        conn.close()
+
+
 class AzureTTS:
     def __init__(self, cache_dir):
         self.dir = Path(cache_dir)
         self.lock = threading.Lock()
+        self.conns = Conns()
         self._voices = None
         self.down_until = 0  # after a refusal (quota, too many requests): the Mac's voice for a while
 
@@ -167,19 +242,17 @@ class AzureTTS:
         ssml = (f"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xmlns:mstts='http://www.w3.org/2001/mstts' "
                 f"xml:lang='{locale}'><voice name='{voice}'>{body}</voice></speak>")
         k, region = self.key_region
-        req = urllib.request.Request(f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", data=ssml.encode(),
-                                     headers={"Ocp-Apim-Subscription-Key": k, "Content-Type": "application/ssml+xml",
-                                              "X-Microsoft-OutputFormat": FORMAT, "User-Agent": "eszett"})
+        headers = {"Ocp-Apim-Subscription-Key": k, "Content-Type": "application/ssml+xml",
+                   "X-Microsoft-OutputFormat": FORMAT, "User-Agent": "eszett"}
         try:
-            with urllib.request.urlopen(req, timeout=20) as r:
-                audio = r.read()
-        except urllib.error.HTTPError as e:
-            if e.code in (403, 429):  # too many requests (F0 allows about 20 a minute) or the quota: rest a while
-                self.down_until = time.time() + (20 if e.code == 429 else 3600)
-            raise RuntimeError(f"Azure Speech refused ({e.code}): the Mac's voice speaks instead.") from None
-        except (urllib.error.URLError, OSError) as e:  # offline, slow, cut off: the Mac's voice for half a minute
+            status, audio = self._synth(f"{region}.tts.speech.microsoft.com", ssml.encode(), headers)
+        except OSError as e:  # offline, slow, cut off: the Mac's voice for half a minute
             self.down_until = time.time() + 30
             raise RuntimeError(f"Azure Speech didn't answer ({e}): the Mac's voice speaks instead.") from None
+        if not 200 <= status < 300:
+            if status in (403, 429):  # too many requests (F0 allows about 20 a minute) or the quota: rest a while
+                self.down_until = time.time() + (20 if status == 429 else 3600)
+            raise RuntimeError(f"Azure Speech refused ({status}): the Mac's voice speaks instead.")
         with self.lock:
             self._count(len(body))
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -187,3 +260,43 @@ class AzureTTS:
             tmp.write_bytes(audio)
             tmp.replace(path)
         return audio
+
+    def _synth(self, host, ssml, headers):
+        """Azure's answer to one clip, (status, body), on a kept connection when there is one.
+
+        A kept connection that fails in any way before Azure's answer begins (closed by Azure while idle, dropped by the
+        network, no answer within KEPT_WAIT) is let go with the others kept for that host, and the clip is asked for
+        once more on a new connection: a stale connection never pauses Azure (speak's OSError), and a new one fails as
+        it always did. Mostly the clip never reached Azure then (an idle close is seen as it is sent); when it did and
+        the connection broke before the answer, Azure may bill it twice and the app counts it once. A failure once the
+        answer has begun is not asked again: it goes to speak as before."""
+        conn, kept = self.conns.take(host)
+        while True:
+            sock = conn.sock  # (kept: open. An answer that closes the connection takes it from conn, not from r)
+            try:
+                if kept:
+                    sock.settimeout(KEPT_WAIT)
+                conn.request("POST", "/cognitiveservices/v1", body=ssml, headers=headers)
+                r = conn.getresponse()
+            except (OSError, http.client.HTTPException):
+                conn.close()
+                if not kept:
+                    raise
+                self.conns.drop(host)
+                conn, kept = self.conns.connect(host), False
+                continue
+            except BaseException:
+                conn.close()
+                raise
+            try:
+                if kept:
+                    sock.settimeout(TIMEOUT)  # (the answer has begun: the rest of it has the usual time)
+                body = r.read()
+            except BaseException:
+                conn.close()  # (one left half-read would hand its rest to the next clip as that clip's answer)
+                raise
+            if r.will_close:
+                conn.close()
+            else:
+                self.conns.give(host, conn)
+            return r.status, body

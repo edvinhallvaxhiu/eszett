@@ -3192,8 +3192,11 @@ class DeutschAPI:
             return 200, {"job": self._job("debrief", req)}
         return 404, {"error": "Not found"}
 
-    def hear(self, pcm, lang="de", plain=False, context=""):
-        text, ms = self.stt.transcribe(pcm, lang, plain=plain, context=context)
+    def hear(self, pcm, lang="de", plain=False, context="", early=False, key=""):
+        """Whisper's transcript of a clip. early, key: a hands-free turn heard ahead of its end (voice.py STT.transcribe)."""
+        text, ms = self.stt.transcribe(pcm, lang, plain=plain, context=context, early=early, key=key)
+        if text is None:  # (an early copy the page's next clip took the place of: the page hears that one instead)
+            return {"text": "", "ms": None, "superseded": True}
         return {"text": text, "ms": ms}
 
     # -- helpers -------------------------------------------------------------

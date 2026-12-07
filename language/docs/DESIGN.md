@@ -160,11 +160,46 @@ mic ─▶ Web Audio (16 kHz mono, echo cancellation) ─▶ voice activity dete
 - **Turn taking:** *Hands-free* (it detects when you stop talking. The pause it waits for is longer at A1, because
   beginners pause mid-sentence) or *Push to talk* (hold Space). Claude's voice is muted while you speak, and
   pressing Space interrupts it.
+- **Heard early (hands-free): built, switched off** (`HEAR_EARLY` in `static/js/speak.js`; every clip is heard whole,
+  after the pause). Why: the rule below sees speech in the pause only when it rises above the room's level, and in a
+  room within about 20 dB of the voice (a fan, a hum) a soft afterthought stays under it while Whisper still writes
+  it from the whole clip. In a re-check "… mit Milch. Bitte." went on as "… mit Milch." in 48 of 662 pairs (none with
+  the voice 24 dB or more over the room), in 6 more when the room fell quiet while the afterthought was said, and in
+  2 a quiet speaker's first word was dropped. Before it is switched on: cut an early copy only when the turn's speech
+  stood 25-30 dB over the room, measured on a high-passed signal (a low hum masks most); at the turn's end hold the
+  loudest stretch since the cut against the room as it ended; and let an empty early transcript stand while a heard
+  turn is in view (heard again whole, a cough then sends that turn later when Whisper is slow). As built: Whisper
+  doesn't wait for that pause to end. Once the microphone has been back at the
+  room's own level for 300 ms, the turn so far goes to Whisper as an *early copy* (`static/js/mic.js` onPause), and the
+  pause runs on as before. The room's level is the quietest 170 ms heard since the microphone began listening (before
+  the turn and in it; kept while it is off for under a second, as when the learner goes on at once after a heard turn
+  shows), and every 170 ms stretch of the pause is held against it (within 1.25×), not against the turn's own quieter
+  moments. If the
+  pause ends with every stretch since the cut at the room's level, that copy holds the whole turn but its closing
+  quiet, and its transcript is the turn's: Whisper's time (0.3-0.5 s) is spent inside the pause. Otherwise (anything
+  above the room after the cut, no room heard before the turn, or the copy failed or came back empty) the whole clip is
+  heard, as it always was. What can still differ: Whisper reads a clip without its closing quiet a little differently
+  now and then (1 to 3 turns in 100 in tests, better as often as worse: "Nein, danke." for "Mein Danke.", "Brot" for
+  "Boot", but "super" for "Suppe"), and the
+  microphone, back about 0.35 s sooner, catches a little more of a turn begun at once. Speech in the pause that never
+  rises above 1.25× the room's level over 170 ms (about 2.5 dB under the room's own noise) isn't seen. None past 15 s
+  of clip: Whisper takes longer on long clips (0.6 s at 25 s, 1-3 s past 50 s), and a copy let go when the learner
+  went on could then still be running when the turn ends. The worker hears one clip at a time (`STT` in
+  `language/app/voice.py`): an early copy is sent only when the worker is free, else held, and the page's next clip
+  takes the place of one still held; one already being heard is let finish, so a clip that comes meanwhile (the
+  turn's whole clip, a drill take or *Say it again* from another window) can wait for the rest of that one pass, half
+  a second at most. Not in exams (their turns go as heard, graded, with no preview to put a different reading right),
+  a Thema talk, push to talk or the drills.
 - **Speaking back:** Claude replies in tagged parts: `<say>` is spoken and shown, `<fix>` is a gentle correction of
   what you just said, and `<en>` is the translation, hidden until you click. Speaking starts at the first full
-  sentence, so the reply begins within a second or two. The voice and speed (0.6×-1.15×) can be chosen. With an Azure
+  sentence, so the reply begins within a second or two; the last sentence goes once its `</say>` is in, not after the
+  tags that follow it (the microphone still opens only when the reply is done and nothing is playing). The voice and
+  speed (0.6×-1.15×) can be chosen. With an Azure
   Speech key (`~/.config/eszett/azure.env`) every clip is an Azure neural voice first (`language/app/tts.py`,
-  cached on disk, with a monthly guard under the free tier); without one, or when a clip fails, the text is too long
+  cached on disk, with a monthly guard under the free tier, over kept HTTPS connections, through the system's proxy when one is set: a clip skips the lookup and
+  handshakes; one that fails before its answer begins, or gives none within 5 s, is let go and the clip asked for on
+  a new one without pausing Azure, and one idle for 100 s, the Mac's sleep counted, isn't used again); without one,
+  or when a clip fails, the text is too long
   for one clip or the month's allowance is used up, the Mac's German voice speaks it (`speechSynthesis`). Settings can
   choose the Mac's voice always. Of those, the premium macOS voices (Anna, Petra, Markus) sound best; the app says how
   to add them.
@@ -190,7 +225,9 @@ mic ─▶ Web Audio (16 kHz mono, echo cancellation) ─▶ voice activity dete
   ("Sonst noch etwas?", or what's missing brought up as the role would) and waits. Only an exam ends by its script.
 - **Heard, before it's sent:** What Whisper heard stays in view for a moment (2.5 s) before it goes to the partner:
   *Redo* says it again, *Edit* puts it in the text box to put right, *Send* (Enter) sends it now. A mishearing is then
-  not answered as the learner's German. Not in an exam, whose turns go as they are heard.
+  not answered as the learner's German. Not in an exam, whose turns go as they are heard. Talking on adds to the turn
+  and starts the 2.5 s again; a sound that adds nothing (too short to be a turn, or no words in it) lets the countdown
+  go on from where it stopped, at least 1 s, and the bar shows the time really left.
 - **Help with a line:** Under the partner's latest line: *Again*, *Slower* (0.65×), *English* (the translation) and
   *Hint* (what counts for the open goal, with a phrase for it from the mission's lines). They are the page's own: the
   partner hears nothing of them and they count against nothing.

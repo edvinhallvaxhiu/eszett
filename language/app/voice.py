@@ -29,6 +29,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # language/
 VENV_PY = os.path.join(ROOT, ".voice", "bin", "python")
 WORKER = os.path.join(ROOT, "app", "stt_worker.py")
 SETUP = os.path.join(ROOT, "tools", "setup_voice.sh")
+# The longest early copy heard (seconds of clip): the page cuts none past 15 s (mic.js EARLY_MAX_SECS), so that one
+# being heard when another clip comes holds that clip up by half a second at most; a longer one is answered as replaced.
+EARLY_MAX_SECS = 16
 # The partner's Claude Code: no CLAUDE.md, memory or extra traffic (as the tutor's, tutor_base.ENV).
 ENV = {"CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1"}
@@ -86,6 +89,14 @@ class STT:
         self.error = ""
         self.lock = threading.Lock()
         self.waiting = {}  # request id -> Queue for its reply
+        # The worker hears one clip at a time, in the order sent. An early copy (a hands-free turn cut at a pause, mic.js
+        # onPause) is only a head start, so it is never put ahead of another clip: sent only when the worker has nothing
+        # to do, else held (one per page key) until it has; a later clip of the same page takes the place of one still
+        # held. One already being heard is let finish: the worker can't be stopped mid-clip (a new one takes a second to
+        # load). So a clip that comes meanwhile (the turn's whole clip, a drill take, "Say it again") can wait for the
+        # rest of that one pass, which EARLY_MAX_SECS keeps to about half a second.
+        self.busy = 0  # clips sent to the worker and not yet answered
+        self.held = {}  # page key -> (request id, line): an early copy waiting for the worker to be free
         self.ready = threading.Event()
         self.setup_proc = None
         self.setup_log = []
@@ -133,6 +144,7 @@ class STT:
             self.ready.clear()
             self.state = "starting"
             self.error = ""
+            self.busy, self.held = 0, {}
             self.proc = subprocess.Popen([VENV_PY, WORKER], cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                          stderr=subprocess.PIPE, text=True, bufsize=1, start_new_session=True,
                                          env={**os.environ, "PYTHONUNBUFFERED": "1", "HF_HUB_OFFLINE": "1"})
@@ -154,19 +166,42 @@ class STT:
                 self.state = "ready"
                 self.ready.set()
                 self.hub.publish("voice.stt", {"state": "ready"})
-            elif msg.get("id") in self.waiting:
-                self.waiting.pop(msg["id"]).put(msg)
+            elif "id" in msg:
+                if msg["id"] in self.waiting:
+                    self.waiting.pop(msg["id"]).put(msg)
+                with self.lock:  # (answered, even one nobody waits for any more: the worker is free for the next)
+                    if proc is self.proc:
+                        self.busy = max(0, self.busy - 1)
+                        if not self.busy and self.held:
+                            try:
+                                self._send(self.held.pop(next(iter(self.held)))[1])
+                            except OSError:
+                                pass  # (the worker is going: its end, below, tells everyone waiting, that clip's caller too)
         proc.wait()
         if proc is self.proc:
             self.state = "error"
             self.error = self.error or f"The speech recognizer stopped (exit code {proc.returncode})."
+            with self.lock:
+                self.busy, self.held = 0, {}  # (their callers hear of it below, with everyone waiting)
             self.ready.set()
             for q in list(self.waiting.values()):
                 q.put({"error": self.error})
             self.waiting.clear()
             self.hub.publish("voice.stt", {"state": "error", "error": self.error})
 
-    def transcribe(self, pcm, lang="de", timeout=60, plain=False, context=""):
+    def _send(self, line):
+        """One clip's request to the worker (under self.lock)."""
+        self.proc.stdin.write(line)
+        self.proc.stdin.flush()
+        self.busy += 1
+
+    def transcribe(self, pcm, lang="de", timeout=60, plain=False, context="", early=False, key=""):
+        """(text, ms) of a clip. early: a hands-free turn's copy cut at a pause, heard ahead in case the turn ends there
+        (held while the worker is busy, see self.held); key: the page's, whose later clip replaces its early one still
+        held. An early copy so replaced gives (None, None)."""
+        early = bool(early and key)
+        if early and len(pcm) > 32000 * EARLY_MAX_SECS:  # (the page sends none so long: see EARLY_MAX_SECS)
+            return None, None
         if not os.path.exists(VENV_PY):
             raise RuntimeError("Speech recognition isn't set up yet.")
         timeout = max(timeout, 30 + len(pcm) / 32000 / 2)  # a long talk takes Whisper longer
@@ -179,16 +214,27 @@ class STT:
                 f.write(pcm)
             rid = uuid.uuid4().hex
             q = self.waiting[rid] = queue.Queue()
+            line = json.dumps({"id": rid, "path": path, "lang": lang, "plain": plain, "context": context[:600]}) + "\n"
             with self.lock:
-                self.proc.stdin.write(json.dumps({"id": rid, "path": path, "lang": lang, "plain": plain, "context": context[:600]}) + "\n")
-                self.proc.stdin.flush()
+                if key in self.held:  # this page's early copy, still waiting: this clip is newer
+                    old = self.held.pop(key)[0]
+                    self.waiting.pop(old, queue.Queue()).put({"superseded": True})
+                if early and self.busy:
+                    self.held[key] = (rid, line)
+                else:
+                    self._send(line)
             try:
                 msg = q.get(timeout=timeout)
             except queue.Empty:
+                with self.lock:
+                    if self.held.get(key, ("",))[0] == rid:
+                        del self.held[key]
                 self.waiting.pop(rid, None)
                 raise RuntimeError("Speech recognition took too long.")
         finally:
             os.remove(path)
+        if msg.get("superseded"):
+            return None, None
         if msg.get("error"):
             raise RuntimeError(msg["error"])
         return msg.get("text", ""), msg.get("ms")
