@@ -25,6 +25,8 @@
 input.text-in { height: var(--ctl); padding-block: 0; }
 .free-in { width: 100%; font-size: var(--fs-reading); }
 input.free-in { height: var(--ctl-lg); padding-block: 0; }
+/* A sentence's answer box (common.js grow): one line looks like input.free-in, a long sentence wraps and the box grows. */
+textarea.free-grow { display: block; min-height: var(--ctl-lg); padding-block: calc((var(--ctl-lg) - 1.5em) / 2 - 1px); line-height: 1.5; resize: none; overflow: hidden; }
 .bad-text { color: var(--danger); }
 .spacer { flex: 1; }
 .step-end { padding-top: 4px; }

@@ -65,7 +65,7 @@ function exercises(body, spec, ctx) {
       update();
       if (restoring) return; // (put back as it was: nothing moves, and nothing is kept again)
       keep?.set({ results }, said());
-      hosts[i + 1]?.querySelector("input")?.focus({ preventScroll: true });
+      hosts[i + 1]?.querySelector("input, textarea")?.focus({ preventScroll: true });
     } }));
   restoring = false;
   if (keep && !kept.length) keep.set({ results }, said());

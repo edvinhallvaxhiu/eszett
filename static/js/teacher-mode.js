@@ -688,8 +688,8 @@ export function tandemContext() {
 /* ---------- the day's cards: Alt+↑ / Alt+↓, and Esc ----------
    Alt+↑ and Alt+↓ go to the previous or next card of the rail's day (from the chat alone, its last or its first), the
    teacher's and the page cards alike: from the chat, the panel, or a card's one-line field (where they do nothing
-   else); not from a textarea or a list, which use them. Esc closes the panel when nothing inside it needs the key. */
-const editing = (el) => !!el && (el.isContentEditable || /^(TEXTAREA|SELECT)$/.test(el.tagName) || (el.tagName === "INPUT" && !/^(text|search|)$/.test(el.type || "")));
+   else; an answer box that grows is one: common.js grow); not from a textarea or a list, which use them. Esc closes the panel when nothing inside it needs the key. */
+const editing = (el) => !!el && (el.isContentEditable || (el.tagName === "TEXTAREA" && !el.classList.contains("free-grow")) || el.tagName === "SELECT" || (el.tagName === "INPUT" && !/^(text|search|)$/.test(el.type || "")));
 function stepCard(d) {
   const items = railItems(), day = cardDay || today();
   if (!items.length) return false;

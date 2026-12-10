@@ -1,7 +1,7 @@
 // Playground cards for listening: a recording with its own voice per speaker (questions, then the transcript), a
 // dictation sentence by sentence, and ear training on minimal pairs. Nothing here shows the German before it's heard.
 import { $, $$, esc, ICONS, toast } from "/js/core.js";
-import { speak, prefetch, stopSpeaking, azureReady, castVoices, voiceCount, germanVoices, sayBtn, check, diffWords } from "../common.js";
+import { speak, prefetch, stopSpeaking, azureReady, castVoices, voiceCount, germanVoices, sayBtn, check, diffWords, GROW, grow } from "../common.js";
 import { questionSet, scoreLine, submitBar, cardTimer, clip, itemError, keepOf, answersSaid } from "./kit.js";
 
 const FORMAT = { dialogue: ["Dialogue", "users"], interview: ["Interview", "users"], announcement: ["Announcement", "volume"],
@@ -158,7 +158,7 @@ function dictation(body, spec, ctx) {
       return `<li class="ls-row ${ctx.done ? (a.ok ? "is-right" : "is-wrong") : ""}"><div class="ls-row-play">${play(i)}${play(i, true)}</div>
         ${ctx.done ? `<div class="ls-given">${a.ok ? ICONS.check : ICONS.x} ${a.ok ? `<span class="de-text">${esc(a.given)}</span>` : diffWords(a.given || "", s)}
             ${a.note ? `<div class="muted small">${a.note}</div>` : ""}${!a.ok ? `<div class="small"><span class="muted">Right:</span> <b class="de-text">${esc(s)}</b></div>` : ""}</div>`
-        : `<label class="ls-input"><span class="ls-sr">Sentence ${i + 1}</span><input type="text" class="free-in de-text" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Write what you hear"></label>`}</li>`;
+        : `<label class="ls-input"><span class="ls-sr">Sentence ${i + 1}</span><textarea ${GROW("de-text")} lang="de" data-i="${i}" placeholder="Write what you hear"></textarea></label>`}</li>`;
     }).join("")}</ol>
     ${ctx.done ? scoreLine(answers.filter((a) => a?.ok).length, sents.length) : `<div class="pg-sub"></div>`}`;
 
@@ -174,13 +174,13 @@ function dictation(body, spec, ctx) {
   });
   if (ctx.done) return () => { run++; stopSpeaking(); };
 
-  const inputs = $$("input[data-i]", body);
+  const inputs = $$(".free-in[data-i]", body);
   // (Tandem: what was written before, kept with the card, comes back: kit.js keepOf)
   const keep = keepOf(ctx), kept = keep?.get()?.written || [];
-  inputs.forEach((inp, i) => { inp.value = String(kept[i] || ""); });
+  inputs.forEach((inp, i) => { inp.value = String(kept[i] || ""); grow(inp); });
   const keepNow = () => keep?.set({ written: inputs.map((x) => x.value) },
     answersSaid(sents.length, inputs.map((x) => (x.value.trim() ? `"${clip(x.value.trim(), 80)}" (not checked yet)` : "")), "written"));
-  body.addEventListener("input", (e) => { if (e.target.matches("input[data-i]")) keepNow(); });
+  body.addEventListener("input", (e) => { if (e.target.matches(".free-in[data-i]")) keepNow(); });
   if (keep && !kept.length) keepNow();
   inputs.forEach((inp, i) => inp.addEventListener("keydown", (e) => {
     if (e.key !== "Enter") return;

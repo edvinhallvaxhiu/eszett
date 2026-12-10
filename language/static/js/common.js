@@ -571,6 +571,31 @@ const shuffle = (arr, seed = 1) => { const a = [...arr]; let s = seed; for (let 
     more). The manual course keeps what it kept: these only go to answers.jsonl. */
 export const answerOf = (r) => ({ item: r.item, answer: r.answer, expected: r.expected, topic: r.topic, judged: !!r.judged });
 
+/* ---------- an answer box that grows ---------- */
+// A sentence to type is a textarea of one row (class free-grow, GROW() below): one line looks like the one-line box, and
+// a long sentence wraps and the box grows with it, so all of it stays in view. It holds one line of text: Enter is its
+// page's (check, next box), and a pasted line break becomes a space.
+export const GROW = (cls = "") => `class="free-in free-grow${cls ? " " + cls : ""}" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false"`;
+const grown = new WeakSet();
+const growWatch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
+function fit(ta) {
+  ta.style.height = "auto";
+  ta.style.height = ta.scrollHeight ? `${ta.scrollHeight + 2}px` : ""; // (+ its border; out of sight: its one line, by the CSS)
+}
+/** Size a growing answer box to its text: after its value is set by the page (typing does it by itself). From then on
+    it follows its own width too (a panel opened beside it, the box shown after being hidden). */
+export function grow(ta) {
+  if (!ta?.matches?.("textarea.free-grow")) return;
+  if (!grown.has(ta)) { grown.add(ta); growWatch?.observe(ta); }
+  fit(ta);
+}
+document.addEventListener("input", (e) => {
+  const ta = e.target;
+  if (!ta?.matches?.("textarea.free-grow")) return;
+  if (/[\r\n]/.test(ta.value)) { const at = ta.selectionStart; ta.value = ta.value.replace(/\s*[\r\n]+\s*/g, " "); ta.setSelectionRange(at, at); }
+  grow(ta);
+});
+
 /** Render one exercise into host. onResult({ok, answer, judged, topic, item, expected}) once it's checked (item: what it
     asked; expected: its key). Returns {focus, check}. */
 export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered = null, restore = null } = {}) {
@@ -590,7 +615,7 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
   } else if (ex.type === "free") {
     body = `<div class="ex-prompt">${renderMarkdown(ex.prompt, { wordsOnly: true })}</div><textarea class="free-in free-long" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Auf Deutsch…"></textarea>`;
   } else {
-    body = `<div class="ex-prompt">${renderMarkdown(ex.prompt, { wordsOnly: true })}</div><input class="free-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ex.type === "translate" ? "Auf Deutsch…" : "Your answer…"}">`;
+    body = `<div class="ex-prompt">${renderMarkdown(ex.prompt, { wordsOnly: true })}</div><textarea ${GROW()} placeholder="${ex.type === "translate" ? "Auf Deutsch…" : "Your answer…"}"></textarea>`;
   }
   host.innerHTML = `${label}${body}${ex.en && ex.type === "gap" ? `<div class="ex-en muted small">${esc(ex.en)}</div>` : ""}
     <div class="ex-hint muted small" hidden>${esc(ex.hint || "")}</div>
@@ -667,7 +692,7 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
     }
   };
   checkBtn?.addEventListener("click", checkNow);
-  host.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.target.matches("input") || (e.metaKey && e.target.matches("textarea")))) { e.preventDefault(); checkNow(); } });
+  host.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.target.matches("input, .free-grow") || (e.metaKey && e.target.matches("textarea")))) { e.preventDefault(); checkNow(); } });
   if (ex.type === "choice") $$(".option", host).forEach((b) => b.addEventListener("click", () => {
     if (done) return;
     const i = +b.dataset.i;
@@ -687,7 +712,7 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
     if (ex.type === "gap") $$(".gap-in", host).forEach((inp, k) => { inp.value = a.split(" | ")[k] || ""; inp.classList.add(restore.ok ? "right" : "wrong"); });
     else if (ex.type === "choice") { const i = ex.options.indexOf(a); $$(".option", host).forEach((o, k) => o.classList.add(k === ex.answer ? "right" : k === i ? "wrong" : "dim")); }
     else if (ex.type === "order") { $(".order-built", host).innerHTML = `<span class="tok">${esc(a)}</span>`; $(".order-pool", host).hidden = true; }
-    else { const inp = $(".free-in", host); if (inp) inp.value = a; }
+    else { const inp = $(".free-in", host); if (inp) { inp.value = a; grow(inp); } }
     finish(!!restore.ok, a, "", !!restore.judged);
   }
   if (answered) { // already done earlier: show it as done, not as a blank exercise

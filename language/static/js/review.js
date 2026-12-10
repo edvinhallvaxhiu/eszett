@@ -1,7 +1,7 @@
 // Deutsch · Review: the spaced-repetition queue (FSRS): words, phrases and your own mistakes, answered by typing or
 // out loud (Whisper on this Mac writes down what was said, and it's checked like a typed answer).
 import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, confirmDialog, store, mayFocus } from "/js/core.js";
-import { de, job, onServer, profileId, check, diffWords, sayBtn, speak, stopSpeaking, studyKind, sittingDone, handInSpot, activeSecs, answersFor, deThread, fold, fmtDate, spellingOnly, answerWords, ownKey } from "./common.js";
+import { de, job, onServer, profileId, check, diffWords, sayBtn, speak, stopSpeaking, studyKind, sittingDone, handInSpot, activeSecs, answersFor, deThread, fold, fmtDate, spellingOnly, answerWords, ownKey, GROW, grow } from "./common.js";
 import { Mic, hear } from "./mic.js";
 import { seeChips, wireSeeChips } from "./explainers.js";
 
@@ -279,7 +279,7 @@ function showCard(host, c, voice, explain, onGrade, onDiscard) {
     ${c.returned && returnedText(c.returned) ? `<div class="small rv-returned">Back in Review: ${esc(returnedText(c.returned))}.${c.retire_on?.length ? " Your answer here decides whether it leaves again." : ""}</div>` : ""}
     ${blanks ? `<div class="muted small">Only the spelling was off last time: fill in ${blanks.length > 1 ? "those words" : "that word"}.</div>
     <div class="rv-fill de-text">${words.map((w, i) => (blanks.includes(i) ? `<span class="rv-fill-w">${esc(w.pre)}<input class="free-in rv-fill-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="The missing word" style="width:${Math.max(6, w.word.length + 3)}ch">${esc(w.post)}</span>` : esc(w.pre + w.word + w.post))).join(" ")}</div>` : ""}
-    <div class="recall-row${sayFirst ? " rv-say-first" : ""}"${blanks ? " hidden" : ""}>${blanks ? "" : `<input class="free-in" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ex?.task === "gap" ? "The missing word(s)…" : ask ? "The missing word…" : "Auf Deutsch…"}"${sayFirst ? " hidden" : ""}>`}
+    <div class="recall-row${sayFirst ? " rv-say-first" : ""}"${blanks ? " hidden" : ""}>${blanks ? "" : `<textarea ${GROW()} id="ans" placeholder="${ex?.task === "gap" ? "The missing word(s)…" : ask ? "The missing word…" : "Auf Deutsch…"}"${sayFirst ? " hidden" : ""}></textarea>`}
       ${voice.can && !blanks ? `<button class="btn rec${sayFirst ? " primary" : ""}" id="say" type="button" title="${sayFirst ? "Say the answer: Space starts and stops the microphone" : SAY_TITLE}">${ICONS.mic}Say it<span class="kbd">Space</span></button>` : ""}
       ${sayFirst && ex?.task === "gap" ? `<span class="muted small" id="say-hint">Say the whole sentence, or only the missing words.</span>` : ""}</div>
     <div class="rv-heard muted small" id="heard"></div>
@@ -344,7 +344,7 @@ function showCard(host, c, voice, explain, onGrade, onDiscard) {
       if (revealed || graded) return;
       if (dropTake) return idleSay(); // they're typing now: what was heard mustn't land on it
       if (!text.trim()) { idleSay("Try again"); heard.textContent = "Didn't catch a word. Try again?"; return; }
-      inp.value = text.trim();
+      inp.value = text.trim(); grow(inp);
       reveal(text.trim(), true);
     } catch (e) {
       idleSay();

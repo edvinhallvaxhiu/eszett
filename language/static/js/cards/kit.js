@@ -3,7 +3,7 @@
 // Each card type (read.js, listen.js, speak.js, write.js, practice.js) renders with these, so every card looks and
 // behaves alike. A card renders twice in its life: open (the learner works on it) and done (with its result).
 import { $, $$, esc, ICONS, renderMarkdown, toast, ring } from "/js/core.js";
-import { de, sayBtn, diffWords, bandName, check } from "../common.js";
+import { de, sayBtn, diffWords, bandName, check, GROW, grow } from "../common.js";
 import { Mic, hear } from "../mic.js";
 import { scoreClass } from "./index.js";
 
@@ -268,10 +268,11 @@ export function fixIt(host, errors) {
     host.innerHTML = `<div class="pg-fix"><div class="eyebrow">Fix your mistakes</div>
       <p class="muted small">Correct each part yourself first: the right forms show once you've tried.</p>
       ${errs.map((e, i) => `<label class="pg-fix-row"><span class="muted small">${esc(e.why || e.topic || "")}</span>
-        <input class="free-in pg-fix-in de-text" lang="de" spellcheck="false" autocomplete="off" data-i="${i}" value="${esc(e.wrong)}">
+        <textarea ${GROW("pg-fix-in de-text")} lang="de" data-i="${i}">${esc(e.wrong)}</textarea>
         <span class="pg-fix-res small"></span></label>`).join("")}
       <div class="pg-fix-sub"></div></div>`;
     const ins = $$(".pg-fix-in", host);
+    ins.forEach(grow);
     ins.forEach((x, i) => x.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); ins[i + 1] ? ins[i + 1].focus() : bar.button.click(); } }));
     ins[0]?.focus({ preventScroll: true });
     const bar = submitBar($(".pg-fix-sub", host), { label: "Check my fixes", extra: `<button type="button" class="btn small ghost pg-fix-skip">Show the answers</button>`,
