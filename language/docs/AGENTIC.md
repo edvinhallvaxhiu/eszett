@@ -257,7 +257,7 @@ bring it back.
 The tools are real tool calls of the teacher's Claude Code process (`agentic.TOOLS`, JSON Schemas). Each lands in
 `Agentic.tool`, is applied at once whether or not a Tandem window is open, and answers with one short line. A refusal
 is an error result with why, which the teacher reads in the same turn. In the chat only what can be opened stays: a
-card or a page is a pill in its place in the reply; every other call shows a quiet line only while it runs (§13).
+card or a page is a pill under the reply's words; every other call shows a quiet line only while it runs (§13).
 
 | Tool | What it does |
 |---|---|
@@ -1174,7 +1174,9 @@ there, seen in passing.
   `assistant.tool_start`, `assistant.tool` and `assistant.tool_result` (with the result's text for `mcp__tandem__*`
   calls). Only what the learner can click stays in the chat; the teacher's own words are the trace of the rest.
   - **A card** (`give_card`, `replace_card`, `repeat_card`, `open_card`, and `open_page`, whose page is a card of the
-    day) is one pill, one line tall (`a.tm-pill`): while a card is made or opened (from `tool_start` to its result),
+    day) is one pill, one line tall (`a.tm-pill`), under the reply's words whatever point of the reply its call came at
+    (`renderEntry`: what to open next is the last thing read, and words still coming are written above it; several
+    pills keep the order of their calls): while a card is made or opened (from `tool_start` to its result),
     three dots turn in a triangle with
     fading trails and a light circles the pill's hairline; its words say "Writing your card…" ("Rewriting your card…",
     "Setting the card again…", "Opening a card…"), then the card's title once the call's input is in. When the card is on the canvas the same pill settles: the dots
@@ -1207,7 +1209,7 @@ there, seen in passing.
   chat shows only its neutral line ("Sent back to your teacher: Your teacher is putting that on a card"). The tutor and the
   Playground teacher keep their blocks.
 - **The log.** `chat.jsonl` (§5) is the visible log. The browser keeps the latest 150 entries; "Earlier messages" at
-  the top loads older ones from `GET ag/chat?before=<n>&limit=50`: the words, and in their places the pills of the
+  the top loads older ones from `GET ag/chat?before=<n>&limit=50`: the words, and under them the pills of the
   cards a reply made or opened (`parts`, from the log's marker lines, `agentic.MARK_TOOLS`; settled, linking to the card,
   their kind and level looked up once), so a card's pill stays in the chat for good (R25, R26); the other calls leave
   nothing there either, and a reply of only those isn't shown. Where the browser's entries start in the log is found by

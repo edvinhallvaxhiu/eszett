@@ -560,7 +560,7 @@ async function applyCards(entry, key) {
    The teacher acts through tools (language/app/tandem_tools.py → POST ag/tool, applied on the server whether or not a
    page is open). Only what the learner can click stays in the chat: every call that makes or opens a card (give_card,
    replace_card, repeat_card, open_card, and open_page, whose page is a card of the day) is a pill that opens that card,
-   a page card's with an arrow. That pill is the card's mark in the conversation for good, after a reload too. Every other
+   a page card's with an arrow, under the reply's words (renderEntry). That pill is the card's mark in the conversation for good, after a reload too. Every other
    call (a section marked done, a reminder, a task, the notes, a memory, a look through earlier cards) leaves nothing: while
    it runs, the reply's one working line ("Thinking…") says it in plain words instead ("Saving a note…", "Setting a
    reminder…"), then goes back to thinking, or gives way to the reply; no line of its own, nothing left afterwards, after
@@ -1772,6 +1772,7 @@ function renderEntry(entry) {
   const tail = entry.parts[entry.parts.length - 1];
   // (a reply cut off, by Stop or a lost page: its last text as it was shown, settled, not with what was cut mid-row)
   const cutOff = (entry.meta === "Stopped" || entry.meta === "Interrupted") && entry.parts.filter((p) => p.kind === "text").pop();
+  const pills = []; // (Tandem: the cards this reply made or opened, drawn under its words, in the order they came)
   for (const part of entry.parts) {
     if (part.kind === "text") {
       const md = document.createElement("div");
@@ -1785,9 +1786,10 @@ function renderEntry(entry) {
       div.appendChild(md);
     } else if (part.kind === "tool") {
       // (Tandem's cards: a pill for each card made or opened, the same element each time; the other calls nothing here,
-      // the working line says them while they run)
+      // the working line says them while they run. The pills go under the reply's words, not where their calls came
+      // among them: what to open next is the last thing read, and words still coming are written above it.)
       const mark = isAg(shown) && TANDEM_TOOL[tandemTool(part.name)] ? toolMark(part, entry, live) : null;
-      if (mark) div.appendChild(mark);
+      if (mark) pills.push(mark);
       continue; // (the rest: the working line says what it's doing)
     } else if (part.kind === "note") {
       div.insertAdjacentHTML("beforeend", `<a class="pg-note" href="${esc(part.href)}">${ICONS[part.icon] || ICONS.flask}<span>${esc(part.text)}</span>${part.open ? `<span class="pg-open">Open${ICONS.arrowRight}</span>` : ""}</a>`);
@@ -1805,6 +1807,7 @@ function renderEntry(entry) {
       div.appendChild(memoryLine(part, entry));
     }
   }
+  div.append(...pills);
   if (entry.actions?.length) div.appendChild(actionRow(entry));
   const line = entry.pending || entry === chat.current ? workingLine(entry) : "";
   if (line) div.insertAdjacentHTML("beforeend", `<div class="thinking"><span class="spark">${ICONS.spark}</span>${esc(line)}</div>`);

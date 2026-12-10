@@ -4279,6 +4279,10 @@ def cards_canvas(tmp, A, day):
           and t2["parts"][0]["text"] == "Here is a card." and t2["text"] == "Here is a card.\n\nGo ahead.",
           "…a reply's pills in their places among its words; a call that leaves nothing, or refused, isn't there")
     asst = (HERE.parent.parent / "static" / "js" / "assistant.js").read_text(encoding="utf-8")
+    draw = asst[asst.find("function renderEntry(entry)"):asst.find("function retryReply(entry)")]
+    check("if (mark) pills.push(mark);" in draw and "div.appendChild(mark)" not in draw
+          and -1 < draw.find("for (const part of entry.parts)") < draw.find("div.append(...pills);") < draw.find("actionRow(entry)") < draw.find("workingLine(entry)"),
+          "…and the chat draws them under the reply's words, in their order, above the working line")
     ren = asst[asst.find("function renderEarlier()"):][:2500]
     check("earlierParts(t, `earlier:${t.n}`)" in ren and "e.drawn" in ren and "entry.parts = earlierParts(reply, `rec:${reply.n}`" in asst
           and "e.drawn?.get(t.n)?.parts" in asst[asst.find("function pruneMarks"):][:700],
