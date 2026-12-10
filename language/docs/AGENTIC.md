@@ -267,7 +267,8 @@ bring it back.
 The tools are real tool calls of the teacher's Claude Code process (`agentic.TOOLS`, JSON Schemas). Each lands in
 `Agentic.tool`, is applied at once whether or not a Tandem window is open, and answers with one short line. A refusal
 is an error result with why, which the teacher reads in the same turn. In the chat only what can be opened stays: a
-card or a page is a pill under the reply's words; every other call shows a quiet line only while it runs (§13).
+card or a page is a pill under the reply's words, once the reply has ended; a card being written has a placeholder
+there meanwhile, and every other call is said on the reply's working line only while it runs (§13).
 
 | Tool | What it does |
 |---|---|
@@ -382,7 +383,7 @@ the rest: `add_card`, `submit`, `_record`, the photo search, `pg/assess`, saving
 - A picture card whose photo isn't found goes from the canvas, and the container keeps it in `failed` (`{n, type,
   title, error, at, told}`): the first canvas that hears of it claims it (`POST ag/failed {sid, n}` → `{tell}`) and tells
   the teacher ("[App] Card 3 couldn't be shown: …"); with no canvas open, the next message's `open_card` says it. Either
-  way once. Its pill in the chat goes, as a refused card's does: live in a window that hears it, and from what a window
+  way once. Its pill in the chat goes: live in a window that hears it, and from what a window
   saved or Earlier messages drew, by `ag/day`'s `failed` (the rail's load) and `chat_page`, which leaves its marker out.
 - The canvas (`language/static/js/playground.js`) shows the card on stage alone: no head, no rail of its own (the chat's
   rail lists the day's cards), no clock, no time line in messages, no End, Continue or Delete, no kickoff and no "Next
@@ -1184,20 +1185,23 @@ there, seen in passing.
   `assistant.tool_start`, `assistant.tool` and `assistant.tool_result` (with the result's text for `mcp__tandem__*`
   calls). Only what the learner can click stays in the chat; the teacher's own words are the trace of the rest.
   - **A card** (`give_card`, `replace_card`, `repeat_card`, `open_card`, and `open_page`, whose page is a card of the
-    day) is one pill, one line tall (`a.tm-pill`), under the reply's words whatever point of the reply its call came at
-    (`renderEntry`: what to open next is the last thing read, and words still coming are written above it; several
-    pills keep the order of their calls): while a card is made or opened (from `tool_start` to its result),
-    three dots turn in a triangle with
-    fading trails and a light circles the pill's hairline; its words say "Writing your card…" ("Rewriting your card…",
-    "Setting the card again…", "Opening a card…"), then the card's title once the call's input is in. When the card is on the canvas the same pill settles: the dots
-    spiral into one quiet dot, the light fades out, the words cross-fade to "Der neue Nachbar · Essay · A2", and it is
-    a link to the card on its own day, which the result names ("Card 2 (ag-YYYYMMDD#2) on the canvas: …"), named
-    "Open card 2: …". It stays as that card's mark, after a reload too (drawn settled, without the animation). A card
-    set again or opened has the settled pill at once; its kind and level are looked up from its day's container once.
-    A card refused fades out and is gone.
-  - **A page card** (`open_page`, or a page card opened or set again) is the same pill with an arrow ("Opening a page…"
-    while it goes), settled to the page's name ("Hallo! · Words"), a link to its card ("Card 3 (ag-YYYYMMDD#3) opened
-    beside the chat: …" names it; a result from before page cards, "Opened: …", links to its page).
+    day) is one pill, one line tall (`a.tm-pill`), under the reply's words whatever point of the reply its call came
+    at, and only once the reply has ended (`renderEntry`, `toolMark`: what to open next is the last thing read; several
+    pills keep the order of their calls). It is drawn still: one quiet dot, its hairline, "Der neue Nachbar · Essay ·
+    A2", a link to the card on its own day, which the result names ("Card 2 (ag-YYYYMMDD#2) on the canvas: …"), named
+    "Open card 2: …". It stays as that card's mark, after a reload and in Earlier messages too; a card set again or
+    opened has its kind and level looked up from its day's container once.
+  - **A card being written** (`give_card`, `replace_card`: `TANDEM_WRITES`, the only calls that take time, from
+    `tool_start` to the result) has a placeholder in the pill's shape, under the reply's words so far: three dots turn
+    in a triangle with fading trails and a light circles its hairline; its words say "Writing your card…" ("Rewriting
+    your card…"). When the result comes (the card, or a refusal)
+    the placeholder is taken away at once: nothing settles or fades. The words that follow come in its place, and the
+    card's pill with the end of the reply.
+  - **A page card** (`open_page`, or a page card opened or set again) is the same pill with an arrow, named by the page
+    ("Hallo! · Words"), a link to its card ("Card 3 (ag-YYYYMMDD#3) opened beside the chat: …" names it; a result from
+    before page cards, "Opened: …", links to its page). Opening (`open_page`, `open_card`, `repeat_card`) takes no
+    time, so it has no placeholder: the reply's working line says "Opening a page…" ("Opening a card…", "Setting the
+    card again…") for the moment it takes.
   - **Everything else** (`mark_done`, `remember`, `add_reminder`, `update_reminder`, `list_reminders`, `add_task`,
     `update_task`, `write_notes`, `search_cards`, `get_card`, `get_state`, `get_unit`, `look_up`, `get_result`,
     `set_current_unit`) leaves nothing (R26): while it runs, the reply's one
@@ -1208,10 +1212,11 @@ there, seen in passing.
     the unit's meters, the rail's ticks, Memories). A reply that was only such calls, with no words, shows nothing at all
     (`.msg.is-empty`: not even its gap). The system prompt tells the teacher so: only a card shows, every other result is
     read by it alone, so it says in its own words what changed or why something was refused.
-  - Each call has one element (by its id) that `renderEntry` puts back each time the reply is redrawn as its text
-    streams in, so nothing restarts. Everything that moves is drawn by one `requestAnimationFrame` loop from the clock
-    (not CSS animations, which a browser restarts when the element is moved), running only while something moves. With
-    reduced motion: still dots, settled at once, and what goes is gone at once. When a conversation is reset, or its
+  - A call's element (by its id: the placeholder's while its card is written, then the pill's) is the one `renderEntry`
+    puts back each time the reply is redrawn, so the placeholder doesn't restart. What moves in it is drawn by one
+    `requestAnimationFrame` loop from the clock (not CSS animations, which a browser restarts when the element is
+    moved), running only while a card is being written. With reduced motion: still dots. Words after a call mean its
+    result came: a reply taken up after a reload, which may have missed the result, shows no placeholder over them. When a conversation is reset, or its
     entries are trimmed after a compaction, the elements of calls no longer in any thread are let go (`pruneMarks`).
 - A stray tagged fence in a Tandem reply (`show`, `card`, `done`, `plan`, `mind`, `action`) is hidden, never applied,
   and the window that sent the message tells the teacher once ("[From the app, not the learner] …: give it with

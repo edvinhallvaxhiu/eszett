@@ -504,6 +504,9 @@ export function onAssistantEvent(type, data) {
       t.epoch = null;
       t.current = null;
       t.roleplay = null;
+      // (what was still being shown is shown whole: another conversation's reply that has just ended is drawn once more,
+      // with the pills that waited for its words)
+      for (const th of threads.values()) for (const e of th.entries) for (const p of e.parts || []) if (streaming.has(p)) { revealed.delete(p); dirtyEntries.add(e); }
       streaming.clear();
       // (a reply coming in another conversation isn't over because this one was reset)
       if (!busyThread || busyThread === key) setBusy(false);
@@ -511,7 +514,7 @@ export function onAssistantEvent(type, data) {
       // Tandem reset (here or in another window): its earlier messages and what this window knew of its pages go too.
       if (isAg(key)) { earlier.delete(key); if (here) renderEarlier(); }
       if (key === agThread()) forgetTandemWindow();
-      pruneMarks(); // (its pills and lines let go: nothing will draw them again)
+      pruneMarks(); // (its pills let go: nothing will draw them again)
       if (here) renderModeChip();
       break;
   }
@@ -565,7 +568,7 @@ async function applyCards(entry, key) {
    The teacher acts through tools (language/app/tandem_tools.py → POST ag/tool, applied on the server whether or not a
    page is open). Only what the learner can click stays in the chat: every call that makes or opens a card (give_card,
    replace_card, repeat_card, open_card, and open_page, whose page is a card of the day) is a pill that opens that card,
-   a page card's with an arrow, under the reply's words (renderEntry). That pill is the card's mark in the conversation for good, after a reload too. Every other
+   a page card's with an arrow, under the reply's words once the reply has ended (renderEntry, toolMark). That pill is the card's mark in the conversation for good, after a reload too. Every other
    call (a section marked done, a reminder, a task, the notes, a memory, a look through earlier cards) leaves nothing: while
    it runs, the reply's one working line ("Thinking…") says it in plain words instead ("Saving a note…", "Setting a
    reminder…"), then goes back to thinking, or gives way to the reply; no line of its own, nothing left afterwards, after
@@ -589,11 +592,13 @@ function strayFence(entry, key) {
   const seen = kinds.includes("card") ? "Your teacher is putting that on a card" : "Your teacher is doing that with the app instead";
   setTimeout(() => tell(`[From the app, not the learner] Your last reply had a \`\`\`${kinds.join(" / ```")} block, which does nothing in Tandem: it isn't applied, and the learner doesn't see it.${card} Don't mention it to them. Their chat shows only this line:\n- ${seen}`, key, "app"), 300);
 }
-// (what a call that makes or opens a card says on its pill while it runs; its pill settles to the card's name)
+// (the calls whose card stays in the chat as a pill, and what each says while it runs: on its placeholder if it writes
+  // a card, which takes time (TANDEM_WRITES), else on the reply's working line for the moment an opening takes)
 const TANDEM_TOOL = {
   open_page: "Opening a page…", open_card: "Opening a card…", give_card: "Writing your card…", replace_card: "Rewriting your card…",
   repeat_card: "Setting the card again…",
 };
+const TANDEM_WRITES = new Set(["give_card", "replace_card"]);
 // (what the working line says while a call that leaves nothing runs)
 const TANDEM_ACTION = {
   mark_done: "Marking the section…", remember: "Saving a memory…", add_reminder: "Setting a reminder…",
@@ -677,20 +682,22 @@ function lookUpCard(part, entry, href) {
   }, () => {});
 }
 
-/* ---------- what stands for a call in the chat: a pill, or a quiet line ----------
-   One element per tool call (by its id), kept while the reply is drawn again and again as its text streams in:
-   renderEntry puts the same element back each time, so nothing in it restarts or jumps. All that moves in it is drawn by
-   one requestAnimationFrame loop from the clock (markFrame), not by CSS animations or transitions, which a browser
-   restarts or cuts when their element is taken out and put back; the loop runs only while something moves.
-   A card being written: three dots turn in a triangle, each with a fading trail, and a light circles the pill's hairline;
-   its words say what's happening, then the card's title. When the card is on the canvas the same pill settles: the dots
-   spiral in to one quiet dot, the light fades away, the words become the card's name, kind and level, and it is a link to
-   the card, the same height as before. A card refused fades out and is gone. Reduced motion: still dots, settled at once,
-   and what goes is gone at once. */
-const marks = new Map(); // tool-call id -> {key, el, kind: "pill" | "line", phase: writing | settling | settled | running | vanishing, …}
+/* ---------- what stands for a call in the chat: a placeholder, then a pill ----------
+   Only a card being written takes time (give_card, replace_card: the teacher writes the whole card), so only it has a
+   placeholder: one line under the reply's words so far, three dots turning in a triangle, each with a fading trail, a
+   light circling its hairline, its words "Writing your card…" then the card's title. When the card is there (or was
+   refused) the placeholder is taken away at once: nothing settles, fades or closes up. A card or page opened, or a card
+   set again, is there at once and has no placeholder: the working line says it for the moment it takes.
+   The pill, the link to the card, comes with the end of the reply, under its words: one quiet dot (a page's arrow), its
+   hairline, the card's name. It is drawn still, in a reply that ended and in Earlier messages alike.
+   One element per tool call (by its id), kept while the reply is drawn again and again: renderEntry puts the same
+   element back each time, so the placeholder doesn't restart or jump. What moves in it is drawn by one
+   requestAnimationFrame loop from the clock (markFrame), not by CSS animations, which a browser restarts when their
+   element is taken out and put back; the loop runs only while a card is being written. Reduced motion: still dots. */
+const marks = new Map(); // tool-call id -> {key, el, phase: writing (the placeholder) | settled (the pill), …}
 const moving = new Set();
 let markRaf = 0;
-const PILL = { easeIn: 1400, settle: 2400, fade: 1200, swap: 300, comet: 3200, trail: 10, comets: 10 };
+const PILL = { easeIn: 1400, comet: 3200, trail: 10, comets: 10 };
 const SVG_NS = "http://www.w3.org/2000/svg";
 const TAU = Math.PI * 2;
 const stillMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -707,11 +714,11 @@ function move(m) {
 }
 function markFrame(now) {
   markRaf = 0;
-  for (const m of moving) if (!(m.phase === "vanishing" ? stepVanish(m, now) : stepPill(m, now))) moving.delete(m);
+  for (const m of moving) if (!stepPill(m, now)) moving.delete(m);
   if (moving.size) markRaf = requestAnimationFrame(markFrame);
 }
-/** The pill: an <a> (a link once there's something to open) over its hairline, the edge of an SVG that also carries the
-    light while a card is written; then the dots, or a page's arrow; then its words. */
+/** The pill, and the placeholder before it: an <a> (a link once there's something to open) over its hairline, the edge
+    of an SVG that also carries the light while a card is written; then the dots, or a page's arrow; then its words. */
 function makePill(key, icon = null) {
   const el = document.createElement("a");
   el.className = "tm-pill";
@@ -728,12 +735,10 @@ function makePill(key, icon = null) {
   const text = document.createElement("span");
   text.className = "tm-pill-text";
   el.append(text);
-  return { key, el, kind: "pill", phase: "settled", ring, fig, text, shown: "", want: "" };
+  return { key, el, phase: "settled", ring, fig, text };
 }
-/** A pill's words: changed at once while nothing moves; else the loop fades them out and the new ones in. */
 function setText(p, text) {
-  p.want = text;
-  if ((!p.shown || !moving.has(p)) && p.shown !== text) p.text.textContent = p.shown = text;
+  if (p.text.textContent !== text) p.text.textContent = text;
 }
 function startWriting(p) {
   p.phase = "writing";
@@ -771,27 +776,19 @@ function startWriting(p) {
   });
   if (!still) { drawPill(p, p.t0); move(p); }
 }
-/** One frame of a pill that writes or settles; false once it has settled, or rests. */
+/** One frame of a placeholder; false once it rests. */
 function stepPill(p, now) {
-  if (p.phase === "writing" && !p.el.isConnected) {
+  if (!p.el.isConnected) {
     // (off screen a while, its conversation left: it rests, and goes on from the clock once it's drawn again, toolMark)
     p.away ??= now;
     if (now - p.away > 1000) { p.away = null; p.hist = [[], [], []]; return false; }
   } else p.away = null;
   drawPill(p, now);
-  const fading = stepText(p, now);
-  if (p.phase !== "settling") return true;
-  const s = now - p.ts;
-  if (p.comet && s >= PILL.fade) { p.comet.remove(); p.comet = p.comets = null; } // (faded out: gone, the hairline stays)
-  if (s < PILL.settle || p.comet || fading) return true;
-  finish(p);
-  return false;
+  return true;
 }
 function drawPill(p, now) {
-  const T = Math.max(0, now - p.t0), settling = p.phase === "settling";
-  // k: 1 while it writes, 1 → 0 as it settles; amp: how far the dots are from the middle (easing in at the start)
-  const k = settling ? 1 - smoother((now - p.ts) / PILL.settle) : 1;
-  const amp = settling ? p.ampAt * k : smoother(T / PILL.easeIn);
+  const T = Math.max(0, now - p.t0);
+  const amp = smoother(T / PILL.easeIn); // (how far the dots are from the middle: easing in at the start)
   const r = 0.72 + 0.24 * Math.sin(T * 0.0013), at = [];
   for (let i = 0; i < 3; i++) {
     const ph = T * 0.0015 + (i * TAU) / 3;
@@ -799,8 +796,7 @@ function drawPill(p, now) {
   }
   if (++p.frame % 2 === 0) p.hist.forEach((h, i) => { h.unshift(at[i]); if (h.length > PILL.trail) h.length = PILL.trail; });
   if (!p.el.isConnected) return; // (not on screen: its time goes on, and it's drawn as it is now once it's back)
-  const head = (1.6 + 0.5 * (1 - k)).toFixed(3);
-  p.heads.forEach((c, i) => { c.setAttribute("cx", at[i][0].toFixed(2)); c.setAttribute("cy", at[i][1].toFixed(2)); c.setAttribute("r", head); });
+  p.heads.forEach((c, i) => { c.setAttribute("cx", at[i][0].toFixed(2)); c.setAttribute("cy", at[i][1].toFixed(2)); });
   p.trails?.forEach((row, i) => row.forEach((c, j) => {
     const was = p.hist[i][j];
     if (!was) return;
@@ -809,90 +805,10 @@ function drawPill(p, now) {
     c.setAttribute("opacity", (0.5 * 0.74 ** j * amp).toFixed(3));
   }));
   p.comets?.forEach((c, i) => c.setAttribute("stroke-dashoffset", (-frac((T - i * 75) / PILL.comet) * 100).toFixed(2)));
-  if (settling) {
-    const f = smoother((now - p.ts) / PILL.fade);
-    p.fig.style.fill = `color-mix(in srgb, var(--muted) ${(f * 100).toFixed(1)}%, var(--act))`;
-    p.comet?.setAttribute("opacity", (1 - f).toFixed(3));
-  }
-}
-/** The words' cross-fade (out, swap, in); true while it runs. */
-function stepText(p, now) {
-  if (p.fadeAt == null) {
-    if (p.want === p.shown) return false;
-    p.fadeAt = now;
-    p.swapped = false;
-  }
-  const f = now - p.fadeAt;
-  if (f < PILL.swap) { p.text.style.opacity = (1 - smoother(f / PILL.swap)).toFixed(3); return true; }
-  if (!p.swapped) { p.text.textContent = p.shown = p.want; p.swapped = true; } // (the latest words, if they changed meanwhile)
-  const g = (f - PILL.swap) / PILL.swap;
-  if (g < 1) { p.text.style.opacity = smoother(g).toFixed(3); return true; }
-  p.text.style.opacity = "";
-  p.fadeAt = null;
-  return p.want !== p.shown; // (changed again since the swap: another round)
-}
-/** The card is on the canvas: the pill that wrote it settles, from wherever its dots are. */
-function settlePill(p) {
-  if (stillMotion()) return finish(p);
-  const now = performance.now();
-  p.ampAt = smoother((now - p.t0) / PILL.easeIn);
-  p.ts = now;
-  p.phase = "settling";
-  move(p);
-}
-/** Its settled look, for good: one quiet dot (where the three met), the hairline, its words. */
-function finish(p) {
-  p.phase = "settled";
-  p.el.classList.remove("writing");
-  p.comet?.remove();
-  p.comet = p.comets = p.trails = p.heads = p.hist = null;
-  if (p.fig) { p.fig.replaceChildren(svgEl("circle", { cx: 0, cy: 0, r: 2.1 })); p.fig.style.fill = ""; }
-  p.text.textContent = p.shown = p.want;
-  p.text.style.opacity = "";
-  p.fadeAt = null;
-  moving.delete(p);
 }
 function linkPill(p, href, name) {
-  p.el.removeAttribute("role");
   p.el.setAttribute("href", href);
   p.el.setAttribute("aria-label", name);
-}
-/** A call that leaves nothing (or a card refused): what stood for it fades and closes up, then it's gone. */
-function vanish(m) {
-  if (m.phase === "vanishing") return;
-  m.el.removeAttribute("role");
-  m.el.removeAttribute("href");
-  m.el.setAttribute("aria-hidden", "true");
-  if (stillMotion()) { m.el.remove(); marks.delete(m.key); moving.delete(m); return; }
-  m.phase = "vanishing";
-  m.tv = performance.now();
-  m.dur = m.kind === "pill" ? 400 : 300;
-  move(m);
-}
-const BOX = ["marginTop", "marginBottom", "paddingTop", "paddingBottom", "borderTopWidth", "borderBottomWidth"];
-function stepVanish(m, now) {
-  const el = m.el;
-  if (!m.box && el.isConnected) { // (its size, once it's on screen: it closes up as it fades, so nothing under it jumps)
-    const cs = getComputedStyle(el);
-    m.box = { h: el.offsetHeight };
-    for (const k of BOX) m.box[k] = parseFloat(cs[k]) || 0;
-    Object.assign(el.style, { boxSizing: "border-box", overflow: "hidden" });
-  }
-  const o = 1 - smoother((now - m.tv) / m.dur);
-  el.style.opacity = o.toFixed(3);
-  if (m.box) {
-    el.style.height = `${m.box.h * o}px`;
-    for (const k of BOX) el.style[k] = `${m.box[k] * o}px`;
-  }
-  // (the last thing its reply showed: the reply's own gap closes with it, so no empty space is left where it was)
-  const host = el.parentElement, alone = host?.classList.contains("msg") && host.childElementCount === 1;
-  if (alone && m.host !== host) { m.host = host; m.hostMb = parseFloat(getComputedStyle(host).marginBottom) || 0; }
-  if (alone) host.style.marginBottom = `${m.hostMb * o}px`;
-  if (o > 0) return true;
-  el.remove();
-  if (alone) { host.classList.add("is-empty"); host.style.marginBottom = ""; }
-  marks.delete(m.key);
-  return false;
 }
 /** Marks whose call is no longer in any conversation this window holds (one reset, or trimmed after a compaction) let
     go of their elements; those still in one stay, to be put back when it's drawn again. */
@@ -905,44 +821,44 @@ function pruneMarks() {
   for (const [key, m] of marks) if (!held.has(key)) { m.el.remove(); moving.delete(m); marks.delete(key); }
   for (const id of looked) if (!held.has(id)) looked.delete(id);
 }
-/** What a Tandem tool call shows in its reply, drawn or drawn again (live: the reply is still coming): its pill, its
-    quiet line, or nothing. The same element each time, by the call's id. */
-function toolMark(part, entry, live) {
+/** What a Tandem tool call shows in its reply, drawn or drawn again (live: the reply is still coming; coming: or its
+    words are still being shown): the placeholder of a card being written, the pill of a card made or opened once the
+    reply has ended, or nothing. The same element
+    each time it is drawn again, by the call's id (the placeholder's while the card is written, then the pill's). */
+function toolMark(part, entry, live, coming = live) {
   const tool = tandemTool(part.name), key = part.id || part;
   let m = marks.get(key);
-  const drop = () => { if (m) { m.el.remove(); moving.delete(m); } };
+  const drop = () => { if (m) { m.el.remove(); moving.delete(m); marks.delete(key); m = null; } };
   const href = leavesMark(part) ? toolHref(tool, part) : null;
   if (href) {
+    if (m?.phase === "writing") drop(); // (written: its placeholder goes at once)
+    if (coming) return null; // (its pill comes with the end of the reply, under its words)
     const page = pageResult(tool, part);
-    if (m?.kind !== "pill" || (page && !m.icon)) { // (a card drawn again after a reload, or one that turned out a page's: settled from the start)
+    if (!m || (page && !m.icon)) { // (or one that turned out a page's)
       drop();
       m = makePill(key, page ? ICONS.arrowRight : null);
       m.icon = page;
       marks.set(key, m);
-    } else if (m.phase === "writing") settlePill(m);
+    }
     const { text, name } = pillLabel(tool, part);
     setText(m, text);
     linkPill(m, href, name);
     if (!page && !cardOf(part).type) lookUpCard(part, entry, href);
     return m.el;
   }
-  if (!part.done && live) { // (the card being made or opened: its pill, writing, until its result comes)
-    if (m?.kind !== "pill") {
+  if (!part.done && live && TANDEM_WRITES.has(tool)) { // (the card being written: its placeholder, until its result comes)
+    if (m?.phase !== "writing") {
       drop();
-      m = makePill(key, tool === "open_page" ? ICONS.arrowRight : null);
-      m.icon = tool === "open_page";
+      m = makePill(key);
       marks.set(key, m);
-      if (!m.icon) startWriting(m);
-      else m.el.setAttribute("role", "status");
-    } else if (m.phase === "writing" && !moving.has(m) && !stillMotion()) move(m); // (back on screen after resting)
-    const c = part.input?.card;
-    setText(m, !part.writing && c?.title ? c.title : TANDEM_TOOL[tool]);
+      startWriting(m);
+    } else if (!moving.has(m) && !stillMotion()) move(m); // (back on screen after resting)
+    setText(m, TANDEM_TOOL[tool]); // (the card's title comes with its input, a moment before its result: not worth a change of words)
     return m.el;
   }
-  // (done with nothing to click, refused, or never heard back: what stood for it goes)
-  if (!m) return null;
-  vanish(m);
-  return marks.has(key) ? m.el : null;
+  // (opening, which takes no time; or done with nothing to click, refused, never heard back: nothing stands for it)
+  drop();
+  return null;
 }
 
 /* ================= Teacher mode's reports in the chat =================
@@ -1524,7 +1440,8 @@ function workingLine(entry) {
   if (last?.kind === "text" && last.text.trim()) return EX_DONE(last.text) ? "" : "Making an explainer…";
   if (last?.kind !== "tool") return "Thinking…";
   const tt = tandemTool(last.name);
-  if (TANDEM_TOOL[tt]) return last.done ? "Thinking…" : ""; // (its pill says what it's doing)
+  // (a card being written has its placeholder to say so; one opened or set again is there at once: the line says it)
+  if (TANDEM_TOOL[tt]) return last.done ? "Thinking…" : TANDEM_WRITES.has(tt) ? "" : TANDEM_TOOL[tt];
   // (a call that leaves nothing: the working line says it in plain words while it runs, then thinking again)
   if (TANDEM_ACTION[tt]) return last.done ? "Thinking…" : TANDEM_ACTION[tt];
   const name = last.name, where = String(last.input?.file_path || last.input?.pattern || last.input?.path || "");
@@ -1778,7 +1695,7 @@ function renderEntry(entry) {
   const tail = entry.parts[entry.parts.length - 1];
   // (a reply cut off, by Stop or a lost page: its last text as it was shown, settled, not with what was cut mid-row)
   const cutOff = (entry.meta === "Stopped" || entry.meta === "Interrupted") && entry.parts.filter((p) => p.kind === "text").pop();
-  const pills = []; // (Tandem: the cards this reply made or opened, drawn under its words, in the order they came)
+  const pills = []; // (Tandem: the cards this reply made or opened, or is writing, drawn under its words, in the order they came)
   for (const part of entry.parts) {
     if (part.kind === "text") {
       const md = document.createElement("div");
@@ -1791,10 +1708,14 @@ function renderEntry(entry) {
       mdPart.set(md, part);
       div.appendChild(md);
     } else if (part.kind === "tool") {
-      // (Tandem's cards: a pill for each card made or opened, the same element each time; the other calls nothing here,
-      // the working line says them while they run. The pills go under the reply's words, not where their calls came
-      // among them: what to open next is the last thing read, and words still coming are written above it.)
-      const mark = isAg(shown) && TANDEM_TOOL[tandemTool(part.name)] ? toolMark(part, entry, live) : null;
+      // (Tandem's cards: the placeholder of one being written, and once the reply has ended a pill for each card it
+      // made or opened, the same element each time; the other calls nothing here, the working line says them while
+      // they run. Both go under the reply's words, not where their calls came among them: what to open next is the
+      // last thing read.)
+      // (still coming: its words too, which a reply that has ended may still be showing little by little. Words after
+      // a call mean its result came, whatever this window heard of it: a reply taken up after a reload may have missed it)
+      const said = entry.parts.slice(entry.parts.indexOf(part) + 1).some((p) => p.kind === "text" && p.text.trim());
+      const mark = isAg(shown) && TANDEM_TOOL[tandemTool(part.name)] ? toolMark(part, entry, live && !said, live || entry.parts.some((p) => streaming.has(p))) : null;
       if (mark) pills.push(mark);
       continue; // (the rest: the working line says what it's doing)
     } else if (part.kind === "note") {

@@ -4046,7 +4046,7 @@ const out = {};
     const spy = [];
     const T = { entries: [], current: null }, thread = () => T, shown = "ag:t", isAg = (k) => String(k).startsWith("ag:"), agThread = () => "ag:t";
     let askedIn = null, busyThread = null, pinnedEntry = null, scrollOnNextSync = false, lastSaved = 0, planReadyDay = "D";
-    const readingBack = () => false, dirtyEntries = new Set(), setBusy = () => {}, persist = () => {}, scheduleFrame = () => {}, streaming = new Set();
+    const readingBack = () => false, dirtyEntries = new Set(), setBusy = () => {}, persist = () => {}, scheduleFrame = () => {}, streaming = new Set(), revealed = new WeakMap(), threads = new Map();
     const compactedAg = (k) => spy.push("compacted " + k), clearPending = () => {}, sendQueued = () => {}, renderEarlier = () => {}, pruneMarks = () => {};
     const forgetTandemWindow = () => spy.push("forgot"), renderModeChip = () => {}, paintModelName = () => spy.push("model"), hasPending = () => false, ownThread = () => true;
     const recheckEarlier = (k) => spy.push("recheck " + k), setTimeout = (f) => f(), isoDate = () => "D", toast = () => {};
@@ -4283,6 +4283,14 @@ def cards_canvas(tmp, A, day):
     check("if (mark) pills.push(mark);" in draw and "div.appendChild(mark)" not in draw
           and -1 < draw.find("for (const part of entry.parts)") < draw.find("div.append(...pills);") < draw.find("actionRow(entry)") < draw.find("workingLine(entry)"),
           "…and the chat draws them under the reply's words, in their order, above the working line")
+    mark = asst[asst.find("function toolMark(part, entry, live, coming = live)"):asst.find("/* ================= Teacher mode's reports in the chat")]
+    check('const TANDEM_WRITES = new Set(["give_card", "replace_card"]);' in asst and "TANDEM_WRITES.has(tool)" in mark
+          and "toolMark(part, entry, live && !said, live || entry.parts.some((p) => streaming.has(p)))" in draw
+          and -1 < mark.find('if (m?.phase === "writing") drop();') < mark.find("if (coming) return null;") < mark.find("makePill(key, page ? ICONS.arrowRight : null)")
+          and 'TANDEM_WRITES.has(tt) ? "" : TANDEM_TOOL[tt]' in asst,
+          "…a pill only once the reply has ended; before that only a card being written has a placeholder, taken away when its result comes; an opening says so on the working line")
+    check(not any(x in asst for x in ("settlePill", "stepVanish", "function vanish(", '"settling"', '"vanishing"', "stepText")),
+          "…and nothing settles, fades or closes up: the animations of a pill settling and of one going are gone")
     ren = asst[asst.find("function renderEarlier()"):][:2500]
     check("earlierParts(t, `earlier:${t.n}`)" in ren and "e.drawn" in ren and "entry.parts = earlierParts(reply, `rec:${reply.n}`" in asst
           and "e.drawn?.get(t.n)?.parts" in asst[asst.find("function pruneMarks"):][:700],

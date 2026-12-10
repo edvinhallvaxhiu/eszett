@@ -293,10 +293,10 @@ input[type="checkbox"] { width: var(--icon); height: var(--icon); }
 .pg-tip-ic svg { width: var(--icon-sm); height: var(--icon-sm); }
 .pg-tip-row .pg-tip-said { flex: none; color: var(--muted); }  /* (a page card's state in words: "12 exercises to submit") */
 .pg-tip-check svg { width: var(--icon-sm); height: var(--icon-sm); }
-/* A card of the teacher's in the chat: one pill, one line tall, that is first the card being written (three dots
-   turning, a light circling its hairline) and then, settled, the link to the card; a page it opened is the same pill
-   with an arrow. What moves in it is drawn by assistant.js from the clock, so it survives the reply being redrawn: no
-   animation here. Its hairline is the ring's edge (its own border stays transparent: the same size either way). */
+/* A card of the teacher's in the chat: one pill, one line tall, the link to the card, under the reply's words once the
+   reply has ended; a page it opened is the same pill with an arrow. While a card is being written its placeholder has
+   the same shape (three dots turning, a light circling its hairline) and is taken away when the card is there. What
+   moves in it is drawn by assistant.js from the clock, so it survives the reply being redrawn: no animation here. Its hairline is the ring's edge (its own border stays transparent: the same size either way). */
 .tm-pill { position: relative; display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; margin: 8px 0;
   padding: 7px 12px; border: 1px solid transparent; border-radius: 10px; background: var(--panel); color: var(--text-2);
   font-size: var(--fs-caption); line-height: 16px; text-decoration: none; }
