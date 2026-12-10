@@ -408,8 +408,12 @@ export function onAssistantEvent(type, data) {
       busyThread = key;
       setBusy(true);
       break;
+    case "assistant.compacting": // (Claude Code summarising by itself inside a reply: the working line says so)
+      if (cur && !cur.compact) { if (data.on) cur.summarising = true; else delete cur.summarising; }
+      break;
     case "assistant.compacted":
       if (cur?.compact) cur.compact = { done: true, before: data.before, after: data.after };
+      if (cur) delete cur.summarising;
       if (isAg(key)) compactedAg(key, t, cur, data);
       break;
     case "assistant.init":
@@ -457,6 +461,7 @@ export function onAssistantEvent(type, data) {
       if (cur) {
         cur.pending = false;
         delete cur.live;
+        delete cur.summarising;
         if (cur.resumed) settleResumed(cur, data.text);
         if (data.isError) {
           const t = cur.parts.find((p) => p.kind === "text" && p.text.trim() === (data.message || "").trim());
@@ -1514,6 +1519,7 @@ function mountExplainers(md, part, entry) {
 /** While it works, one line says what it's doing; once it writes, the line goes. Eszett's tutor only. */
 function workingLine(entry) {
   if (entry.waitPlan) return "Your teacher is preparing today's plan…";
+  if (entry.summarising) return "Summarising our conversation so far…"; // (it got long: Claude Code compacts it, then the reply goes on)
   const last = entry.parts[entry.parts.length - 1];
   if (last?.kind === "text" && last.text.trim()) return EX_DONE(last.text) ? "" : "Making an explainer…";
   if (last?.kind !== "tool") return "Thinking…";

@@ -5435,7 +5435,7 @@ check is the course's own practice for it, or "a short card" when the course has
 def coach_settings(pid, pinned=None):
     """The --settings file of a profile's teacher (0600 in the temp folder, rewritten at each process start, gone when the
     app quits): the learner's sign-in keys (pinned: deutsch._pinned_settings' file, the only settings it has, as the
-    tutor's), and a PreCompact hook for the compaction Claude Code does by itself ("auto"): what the hook prints is added
+    tutor's), the window its conversation is compacted in (COMPACT_WINDOW), and a PreCompact hook for the compaction Claude Code does by itself ("auto"): what the hook prints is added
     to the summary's instructions, so the summary is Tandem's (COMPACT_TEXT), not the generic one. (The app's own
     /compact is "manual" and carries the same instructions itself.)"""
     import shlex
@@ -5446,6 +5446,10 @@ def coach_settings(pid, pinned=None):
         except (OSError, ValueError):
             cfg = {}
     cfg = cfg if isinstance(cfg, dict) else {}
+    # (the window it compacts in, COMPACT_WINDOW: a settings file's env block wins over the process's own environment
+    # when the app is started as usual, so one in the learner's settings would set the Coach's too; started from inside
+    # a Claude Code session the process's wins instead, and _CoachTutor.ENV says the same)
+    cfg["env"] = {**(cfg.get("env") if isinstance(cfg.get("env"), dict) else {}), "CLAUDE_CODE_AUTO_COMPACT_WINDOW": str(COMPACT_WINDOW)}
     cfg["hooks"] = {"PreCompact": [{"matcher": "auto", "hooks": [{"type": "command", "command": "printf '%s' " + shlex.quote(COMPACT_TEXT)}]}]}
     fd, tmp = tempfile.mkstemp(prefix="tandem-settings-", suffix=".json")  # (0600)
     with os.fdopen(fd, "w", encoding="utf-8") as f:
@@ -5471,6 +5475,17 @@ COMPACT_TEXT = ("This summary is the teacher's only memory of the conversation, 
                 "app sends them again with the next message, so don't restate them. End the summary with this line as it is: "
                 "\"(Summarised. If the message you are answering lists app sections as unchanged, read them with get_state first.)\"")
 COMPACT = "/compact " + COMPACT_TEXT
+# When Claude Code compacts the Coach's conversation by itself: in a window of COMPACT_WINDOW tokens. Left alone it
+# waits for the model's own (Opus's 1M: it compacts at 967,000, measured with Claude Code 2.1.304), so every turn carries
+# a conversation far longer than its summary would be. Claude Code is given a window, not a start: it compacts
+# COMPACT_ROOM tokens under it (20,000 kept for the reply, 13,000 spare), so at COMPACT_AT, and no request of the
+# conversation's goes past the window (past 200,000 tokens Claude Code counts a request as long context). The Coach's
+# process alone gets it, twice: in its environment (_CoachTutor.ENV), over a value the app was started with, and in its
+# settings file's env block (coach_settings), over one in the learner's own Claude Code settings, whose env block that
+# file carries. A model with a smaller window compacts at its own (Claude Code caps the value).
+COMPACT_WINDOW = 200_000  # (Claude Code takes 100,000 to 1,000,000)
+COMPACT_ROOM = 33_000
+COMPACT_AT = COMPACT_WINDOW - COMPACT_ROOM
 
 # ----------------------------------------------------------------------------- the map of the course's parts (R44, R45)
 # AG_PROMPT's "# The course's parts": what kinds of parts each step and page has, in their order, the same every day (the
@@ -5825,6 +5840,11 @@ class _CoachTutor:
     and its tools: the Tandem MCP server (tandem_tools.py) from a config file of its own, and the tools allowed by name."""
     EXTRA_TOOLS = ""
     COMPACT = COMPACT
+
+    @property
+    def ENV(self):
+        """The tutor's environment, with the window this conversation is compacted in (COMPACT_WINDOW)."""
+        return {**self._tutor.ENV, "CLAUDE_CODE_AUTO_COMPACT_WINDOW": str(COMPACT_WINDOW)}
 
     @property
     def CLI_ARGS(self):

@@ -5239,11 +5239,37 @@ def compaction(tmp, A):
     out = subprocess.run(["sh", "-c", hook["hooks"][0]["command"]], capture_output=True, text=True).stdout
     check(hook.get("matcher") == "auto" and out == A.COMPACT_TEXT and A.COMPACT == "/compact " + A.COMPACT_TEXT,
           "Claude Code's own compaction gets Tandem's instructions: a PreCompact hook for \"auto\" prints them (2)")
-    check(cfg.get("env") == {"ANTHROPIC_BASE_URL": "http://gateway"} and "permissions" not in cfg and args[:2] == ["--setting-sources", ""],
-          "…beside the sign-in keys only, with no setting sources of the user's")
+    check(cfg.get("env") == {"ANTHROPIC_BASE_URL": "http://gateway", "CLAUDE_CODE_AUTO_COMPACT_WINDOW": str(A.COMPACT_WINDOW)}
+          and "permissions" not in cfg and args[:2] == ["--setting-sources", ""],
+          "…beside the sign-in keys and its window only, with no setting sources of the user's")
     check(stat.S_IMODE(path.stat().st_mode) == 0o600 and str(de.prog) not in str(path) and str(path) in A._SETTINGS_FILES.values(),
           "…in a private file outside the learner's folder, removed when the app quits")
     check("get_state" in A.COMPACT_TEXT and "unchanged" in A.COMPACT_TEXT, "the summary ends saying how to get the sections back (C10)")
+    # When it compacts: in a window of 200,000 tokens its process alone is started with (Claude Code starts 33,000 under it).
+    env, asrc = coach.tutor.ENV, (HERE.parent.parent / "app" / "assistant.py").read_text(encoding="utf-8")
+    check(env.get("CLAUDE_CODE_AUTO_COMPACT_WINDOW") == str(A.COMPACT_WINDOW) == "200000" and A.COMPACT_WINDOW - A.COMPACT_ROOM == A.COMPACT_AT == 167_000
+          and 100_000 <= A.COMPACT_WINDOW <= 1_000_000 and "env={**os.environ, **self.learn.tutor.ENV}" in asrc,
+          f"Claude Code compacts the Coach's conversation in a window of 200,000 tokens: its process gets it, over what the app was started with ({env})")
+    check(all(env.get(k) == v for k, v in de.tutor.ENV.items()) and "CLAUDE_CODE_AUTO_COMPACT_WINDOW" not in de.tutor.ENV
+          and "CLAUDE_CODE_AUTO_COMPACT_WINDOW" not in tutor_base.ENV and not any(k in env for k in ("DISABLE_AUTO_COMPACT", "DISABLE_COMPACT", "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE")),
+          "…beside the tutor's own environment, which the tutor and the Playground teacher keep without it; it adds no switch that turns compaction off")
+    # (a settings file's env block wins over the process's environment: the learner's own window there mustn't set the Coach's)
+    user.write_text(json.dumps({"env": {"ANTHROPIC_BASE_URL": "http://gateway", "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "900000"}}))
+    tutor_base.USER_SETTINGS = user
+    try:
+        args2 = list(coach.tutor.CLI_ARGS)
+        plain = getattr(de.tutor, "CLI_ARGS", ())
+    finally:
+        tutor_base.USER_SETTINGS = old
+    cfg2 = json.loads(Path(args2[args2.index("--settings") + 1]).read_text())
+    check(cfg2.get("env") == {"ANTHROPIC_BASE_URL": "http://gateway", "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000"},
+          f"…and its settings file's env block says the same, over a window in the learner's own Claude Code settings ({cfg2.get('env')})")
+    asst_js = (HERE.parent.parent / "static" / "js" / "assistant.js").read_text(encoding="utf-8")
+    check('self._publish("assistant.compacting", {"on": self.compacting})' in asrc and 'case "assistant.compacting":' in asst_js
+          and 'if (entry.summarising) return "Summarising our conversation so far…";' in asst_js and "delete cur.summarising;" in asst_js,
+          "while Claude Code summarises inside a reply the chat's working line says so, until the summary is there or the reply ends")
+    boundary = asrc[asrc.index('msg.get("subtype") == "compact_boundary"'):][:700]
+    check("self.hashes = {}" in boundary and "self._store()" in boundary, "…and the cleared section hashes are kept at once, not only when the reply ends")
 
     # Where the chat starts after a compaction: by itself as a message went in (the message stays), or between turns.
     for role, text in (("user", "u1"), ("assistant", "a1"), ("user", "u2")):

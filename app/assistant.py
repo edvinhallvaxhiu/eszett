@@ -571,11 +571,15 @@ class Assistant:
             # own, an API error's text, which isn't an answer)
             self.asking = None
         if kind == "system" and msg.get("subtype") == "status":
-            self.compacting = msg.get("status") == "compacting"
+            was, self.compacting = self.compacting, msg.get("status") == "compacting"
+            if was != self.compacting:  # (by itself, inside a reply: the chat says so while it waits, a summary takes a while)
+                self._publish("assistant.compacting", {"on": self.compacting})
         if kind == "system" and msg.get("subtype") == "compact_boundary":
             self.compacting = False
             meta = msg.get("compact_metadata") or {}
             self.hashes = {}  # compacted (on its own, too): the summary drops the page, so the next message sends it all
+            with self.lock:  # (kept at once: an app closed before this reply ends starts again knowing it)
+                self._store()
             self._publish("assistant.compacted", {"before": meta.get("pre_tokens"), "after": meta.get("post_tokens")})
             learn, thread, session = self.learn, self.thread, self.session_id
             if getattr(learn, "on_compacted", None):  # (on a thread of its own: it may take the profile's locks)

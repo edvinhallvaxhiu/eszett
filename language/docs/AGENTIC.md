@@ -228,7 +228,17 @@ bring it back.
   app's sections with `get_state` when the message being answered lists them as unchanged). Claude Code compacts the
   conversation by itself, so they reach its own compaction: the Coach's `--settings` file (`agentic.coach_settings`, 0600
   in the temp folder, gone when the app quits) has the pinned sign-in keys and a `PreCompact` hook for `"auto"` that
-  prints them, which Claude Code adds to the summary's instructions. The app's `/compact` carries them itself. Its Read
+  prints them, which Claude Code adds to the summary's instructions. The app's `/compact` carries them itself.
+  It compacts in a window of 200,000 tokens (`COMPACT_WINDOW`), not the model's own (Opus's 1M, where it would compact
+  at 967,000 and every turn would carry the whole conversation): Claude Code starts 33,000 tokens under the window it
+  is given, so at 167,000 (`COMPACT_AT`), and no request of the conversation's goes past 200,000. The Coach's process
+  alone is given `CLAUDE_CODE_AUTO_COMPACT_WINDOW`, in its environment (`_CoachTutor.ENV`: over a value the app was
+  started with) and in its settings file's `env` block (`coach_settings`: over one in the learner's own Claude Code
+  settings, whose `env` block that file carries, and which wins over the process's environment when the app is started
+  as usual; started from inside a Claude Code session the process's wins, so both say the same). A model with a
+  smaller window compacts at its own. A switch that turns compaction off (`DISABLE_AUTO_COMPACT`, `DISABLE_COMPACT`),
+  in the app's environment or the learner's settings, still does. The tutor and the Playground teacher get no window
+  from the app. The Coach's Read
   rules cover the course and the learner's progress, `agentic/` included. Claude Code setting sources are off.
 - **Hooks** (`app/assistant.py`, each looked up with `getattr`, so other profiles are untouched):
   - `on_turn(thread, role, text, origin)`: after a user message was written to the process, and when a reply ends. The
@@ -1214,7 +1224,10 @@ there, seen in passing.
   their kind and level looked up once), so a card's pill stays in the chat for good (R25, R26); the other calls leave
   nothing there either, and a reply of only those isn't shown. Where the browser's entries start in the log is found by
   counting its messages back from the end (every message went through the log first).
-- **After a compaction** (`assistant.compacted`; Claude Code compacts by itself when the conversation is long) every
+- **While it compacts by itself** inside a reply (Claude Code's status "compacting": `assistant.compacting {on}`), the
+  reply's working line says "Summarising our conversation so far…" in place of "Thinking…", until the summary is there
+  or the reply ends: a summary of 167,000 tokens takes a while.
+- **After a compaction** (`assistant.compacted`; Claude Code compacts by itself in a window of 200,000 tokens, §3) every
   entry before it leaves the window's chat and what it saves: the chat starts at the "Conversation compacted" line (put
   before the message it came with, when it came by itself), and "Earlier messages" above it loads the older turns from
   the log again, starting over from there so none is shown twice or skipped. A window that wasn't there to hear it
