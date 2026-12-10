@@ -5510,6 +5510,7 @@ def time_aware(tmp, A, day):
     at = lambda y, mo, d, h, mi: dt.datetime(y, mo, d, h, mi).timestamp()
     clock = {"t": at(2026, 12, 7, 8, 15)}
     A._now = lambda: clock["t"]
+    A._day = lambda: dt.datetime.fromtimestamp(clock["t"]).date()  # (the date follows this clock too, whatever day the checks run on)
     try:
         now = lambda: ag.sections()["now"].split("; studied today")[0]  # (their day against their goal comes last, checked below)
         check(now() == "08:15 (morning)", f"now: the local time and the part of the day ({ag.sections()['now']})")
@@ -5526,6 +5527,7 @@ def time_aware(tmp, A, day):
         check(ag.sections()["now"].startswith("23:50 (night); their last message was 12 h 15 min ago"), "…late: night (an [App] report isn't theirs)")
         clock["t"] = at(2026, 12, 7, 21, 40)
         ag.append_turn("user", "gute nacht")
+        ag.seen_turn()  # (it reached the teacher, as on_turn notes: a chat going on across midnight isn't a day away)
         clock["t"] = at(2026, 12, 8, 0, 10)
         check(now() == "00:10 (night); their last message was yesterday at 21:40", f"…just after midnight: yesterday ({ag.sections()['now']})")
         coach = ag.coach()
@@ -5537,6 +5539,7 @@ def time_aware(tmp, A, day):
         check("# Time" in A.AG_PROMPT and "greet for the time of day" in A.AG_PROMPT, "AG_PROMPT: using the time well")
     finally:
         A._now = real_now
+        A._day = day
 
 
 # ----------------------------------------------------------------------------- what the teacher knows (R44, R45)
