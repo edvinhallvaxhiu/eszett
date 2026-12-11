@@ -3556,7 +3556,8 @@ class DeutschAPI:
             t = self.talks.get(req.get("session"))
             if not t:
                 return 404, {"error": "This speaking session has ended."}
-            t.say(req.get("text") or "", req.get("note") or "", bool(req.get("hidden")), _aid(req.get("aid"), t), mono=bool(req.get("monologue")))
+            t.say(req.get("text") or "", req.get("note") or "", bool(req.get("hidden")), _aid(req.get("aid"), t), mono=bool(req.get("monologue")),
+                  how=_how(req.get("how")))
             return 200, {"ok": True}
         if path == "voice/resume":  # the page came back from a reload: the same conversation, as it stands
             t = self.talks.get(req.get("session"))
@@ -3782,7 +3783,7 @@ class DeutschAPI:
         # missed are in speak-drills.json, for the teacher to look up. The manual course's lists don't show this kind)
         num = lambda v: isinstance(v, int) and not isinstance(v, bool)
         takes = [t for t in result.get("takes") or [] if isinstance(t, dict)] if kind == "talk" else []
-        self.log("speak-drill", f"{uid} · {kind}", unit=uid, drill=kind, **{k: result[k] for k in ("n", "ok", "misheard") if num(result.get(k))},
+        self.log("speak-drill", f"{uid} · {kind}", unit=uid, drill=kind, **{k: result[k] for k in ("n", "ok", "misheard", "read", "helped", "takes") if num(result.get(k))},
                  **({"wpm": [t.get("wpm") if num(t.get("wpm")) else None for t in takes][:3]} if takes else {}))
         return 200, {"speak_drills": mine}
 
@@ -4818,14 +4819,20 @@ class DeutschAPI:
         if last:
             aid = _aid(req.get("last_aid"), t)
             mono = bool(req.get("last_mono")) and t.meta.get("phase") in ("intro", "monologue")  # (a Thema talk ended before it was submitted)
-            t.turns.append({"who": "you", "text": last[:(8000 if mono else 2000)], "ts": _now(), **({"aid": aid} if aid else {}), **({"mono": True} if mono else {})})
+            how = _how(req.get("last_how"))
+            t.turns.append({"who": "you", "text": last[:(8000 if mono else 2000)], "ts": _now(), **({"aid": aid} if aid else {}), **({"mono": True} if mono else {}),
+                            **({"how": how} if how else {})})
         turns = t.turns
         mine = [x for x in turns if x["who"] == "you"]
         spoken_secs = sum(float(s) for s in (req.get("speech_secs") or []))
         words = sum(len(x["text"].split()) for x in mine)
+        # (the pace is of what was said: a typed turn's words took no speaking time, and would raise it)
+        made = lambda x: (x.get("how") or {}).get("mode")
+        said_words = sum((x.get("how") or {}).get("said_words") or len(x["text"].split()) for x in mine if made(x) != "typed")
         minutes = max(0.5, (_now() - t.started) / 60)
         stats = {"turns": len(mine), "words": words, "avg_words": round(words / len(mine), 1) if mine else 0,
-                 "wpm": round(words / (spoken_secs / 60)) if spoken_secs > 5 else None, "minutes": round(minutes, 1)}
+                 "wpm": round(said_words / (spoken_secs / 60)) if spoken_secs > 5 and said_words else None, "minutes": round(minutes, 1),
+                 **{k: sum(1 for x in mine if made(x) == k) for k in ("typed", "edited") if any(made(x) == k for x in mine)}}
         record = {"id": sid, "ts": t.started, "title": t.meta["title"], "mode": t.meta["mode"], "unit": t.meta["unit"],
                   "level": t.meta["level"], "turns": turns, "stats": stats, "minutes": round(minutes, 1),
                   "goals": t.meta["goals"], **({"testout": True} if t.meta.get("testout") else {}),
@@ -4842,8 +4849,8 @@ class DeutschAPI:
         if len(mine) >= 2 and words >= 8:
             mine_n = iter(range(1, len(turns) + 1))
             transcript = "\n".join(
-                (f"LEARNER turn {next(mine_n)}{_aid_line(x.get('aid'), t.meta.get('beats'))}: {x['text']}" if guided
-                 else f"LEARNER'S TALK (their monologue on the Thema): {x['text']}" if x.get("mono") else f"LEARNER: {x['text']}")
+                (f"LEARNER turn {next(mine_n)}{_aid_line(x.get('aid'), t.meta.get('beats'))}{_how_mark(x)}: {x['text']}" if guided
+                 else f"LEARNER'S TALK (their monologue on the Thema){_how_mark(x)}: {x['text']}" if x.get("mono") else f"LEARNER{_how_mark(x)}: {x['text']}")
                 if x["who"] == "you" else f"PARTNER: {_say_only(x['text'])}" for x in turns)
             prompt = (self._brief("debrief", [t.meta["title"], *[f"unit:{t.meta['unit']}"] * bool(t.meta["unit"])]) +
                       f"Session: {t.meta['title']} ({t.meta['mode']}), target level {t.meta['level']}.\n"
@@ -4854,7 +4861,9 @@ class DeutschAPI:
                        "\n".join(f"{i}. {x['de']}" for i, x in enumerate(t.meta.get("points") or [], 1)) +
                        f"\nThe talk was meant to last about {t.meta.get('talk_minutes')} minutes.\n" if thema else "") +
                       (f"The picture shows: {picture.get('description', '')}\n" if picture else "") +
-                      "\n" + self.point_menu() + f"Transcript (learner turns are speech recognition of what they said):\n{transcript}")
+                      "\n" + self.point_menu() + "Transcript (learner turns are speech recognition of what they said"
+                      + ("; one marked [typed] was written, not said, and one marked [said, then corrected by typing] was changed in "
+                         "writing before it was sent" if any(_how_mark(x) for x in mine) else "") + f"):\n{transcript}")
             try:
                 out = claude_json.ask(prompt, GUIDED_SCHEMA if guided else THEMA_SCHEMA if thema else PICTURE_SCHEMA if picture else DEBRIEF_SCHEMA,
                                       DEBRIEF_SYSTEM.format(lang=explain_language(self)) + (GUIDED_REVIEW if guided else THEMA_REVIEW if thema
@@ -5768,7 +5777,10 @@ DEBRIEF_SYSTEM = ("You are a German teacher reviewing a learner's spoken convers
                   "(grammar, word choice, word order), most important first, at most 10, quoting exactly what they said "
                   "and the natural correct version, each with its point (the id, from the list of points, of the grammar point it is "
                   "about, else its kind); ignore recognition noise and punctuation. Recognition sometimes restores a small "
-                  "ending they got wrong (einen, -n, -en): don't count a correct ending in the transcript as a strength. upgrades: 3-5 words or "
+                  "ending they got wrong (einen, -n, -en): don't count a correct ending in the transcript as a strength. A turn marked "
+                  "[typed] was written, not said: correct its mistakes like any other, but it shows nothing about their speaking, so "
+                  "the band comes from the turns they said, and the summary says so when much of the conversation was typed. In a turn "
+                  "marked [said, then corrected by typing] what is right may be the correction, not what they said. upgrades: 3-5 words or "
                   "phrases that would have made them sound more advanced, with an example from this conversation. band: "
                   "the CEFR level their speaking showed, as a number (1 = A1, 2 = A2, 3 = B1, 4 = B2, 5 = C1, decimals allowed). "
                   "goals_met: the numbers of the goals they achieved (if goals were given). Judge the band and the goals against the "
@@ -5845,6 +5857,32 @@ def _aid(aid, t):
     clip = lambda k: re.sub(r"<[^>]*>", "", str(aid.get(k) or "")).strip()[:300]
     return {"beat": beat, "help": aid.get("help") if aid.get("help") in dialogues.HELP else "task",
             **{k: clip(k) for k in ("task", "guide", "model") if clip(k)}}
+
+
+HOW_MODES = ("said", "typed", "edited")  # a turn of a conversation: said, typed, or heard and then put right by typing
+HOW_HELP = ("again", "slower", "en", "hint")  # the help on the partner's line (speak.js helpFor)
+
+
+def _how(how):
+    """How a turn was made, as the page sent it (speak.js howNow), checked: {mode (HOW_MODES), secs: of speech in it,
+    wait: seconds before they started once the partner's line had been said, help: {again, slower, en, hint: times
+    each was used on that line}, said_words: of a talk partly typed, the words that were said}. None when the page
+    sent none (a card's conversation), so a record without it says nothing either way."""
+    if not isinstance(how, dict) or how.get("mode") not in HOW_MODES:
+        return None
+    num = lambda v, top: isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= top
+    out = {"mode": how["mode"], **{k: round(float(how[k]), 1) for k in ("secs", "wait") if num(how.get(k), 6 * 3600)}}
+    help_ = {k: int(v) for k, v in how["help"].items() if k in HOW_HELP and num(v, 99) and int(v) > 0} if isinstance(how.get("help"), dict) else {}
+    if help_:
+        out["help"] = help_
+    if num(how.get("said_words"), 5000) and how["mode"] == "edited":
+        out["said_words"] = int(how["said_words"])
+    return out
+
+
+def _how_mark(turn):
+    """A turn that wasn't simply said, marked for the review's transcript."""
+    return {"typed": " [typed]", "edited": " [said, then corrected by typing]"}.get((turn.get("how") or {}).get("mode"), "")
 
 
 def _aid_line(aid, beats):

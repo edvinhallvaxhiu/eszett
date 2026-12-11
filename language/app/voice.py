@@ -289,7 +289,7 @@ class Talk:
         if not self.proc:
             self._spawn()
 
-    def say(self, text, note="", hidden=False, aid=None, mono=False):
+    def say(self, text, note="", hidden=False, aid=None, mono=False, how=None):
         """A learner turn. `note` is app information for Claude only (a goal hint, a time warning). hidden: the app's
         own line (the cue to start talking), sent to Claude but not part of the transcript. aid: in a guided dialogue,
         the beat the turn answered and the help the learner had showing ({beat, help}), kept with the turn. mono: in a
@@ -324,7 +324,8 @@ class Talk:
         if self.tracks:
             note = (note + " " if note else "") + self._goal_note()
         if not hidden:
-            self.turns.append({"who": "you", "text": text, "ts": time.time(), **({"aid": aid} if aid else {}), **({"mono": True} if mono else {})})
+            self.turns.append({"who": "you", "text": text, "ts": time.time(), **({"aid": aid} if aid else {}), **({"mono": True} if mono else {}),
+                               **({"how": how} if how else {})})
         content = text if not note else f"{text}\n\n[app: {note}]"
         if len(self.turns) <= 2 and self.turns and self.turns[0]["who"] == "claude" and not hidden:
             content = f"[app: you opened the conversation with: {self.turns[0]['text']}]\n\n{content}"

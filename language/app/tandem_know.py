@@ -678,14 +678,45 @@ def step_speak(k):
                      "their mistakes on the unit's grammar per turn; it needs 2 turns and feedback. Nothing else here does, nor the Speak page.",
                      "In a conversation they speak or type; Again, Slower, English and (not in a guided dialogue) a Hint sit under the "
                      "partner's line; what was heard shows with Redo and Edit before it goes. A guided turn's Show it in English / in "
-                     "German gives more help: send them there before you give the German. End & feedback reports it; one left by the "
-                     "back arrow isn't kept.",
+                     "German gives more help: send them there before you give the German. End & feedback reports it, with how many turns "
+                     "were typed and the help used; one left by the back arrow isn't kept.",
                      "A drill run goes with the card's Submit (or in passing). An address opens the step at its part; only their Start "
                      "starts a conversation." + (f" Drills and Say it again: {STT_MISSING}." if stt_state(k.de) == "missing" else "")],
             "parts": parts, "order": names}
 
 
 HELP_NAME = {"task": "the task only", "guide": "the English guide", "model": "the German shown"}
+
+
+def how_brief(rec, full=False):
+    """How the learner's turns of a conversation were made, from each turn's `how` (speak.js howNow, deutsch._how): said,
+    typed, or said and then put right by typing, and the help used on the partner's lines; full (res_speak) adds Again
+    and Slower, how long they took to start answering and the pace of what was said. "" for a record without them (a
+    card's conversation, or one from before they were kept): nothing is known, so nothing is claimed."""
+    mine = [t for t in rec.get("turns") or [] if isinstance(t, dict) and t.get("who") == "you"]
+    hows = [t["how"] for t in mine if isinstance(t.get("how"), dict)]
+    if not hows:
+        return ""
+    n = len(hows)
+    made = lambda m: sum(1 for h in hows if h.get("mode") == m)
+    used = lambda k: sum(1 for h in hows if isinstance(h.get("help"), dict) and h["help"].get(k))
+    typed, edited = made("typed"), made("edited")
+    out = ["every turn typed, none said" if typed == n else f"{typed} of {n} turns typed (not said)"] if typed else []
+    if edited:
+        out.append(f"{edited} of {n} said then corrected by typing")
+    if not typed and not edited:
+        out.append("every turn said")
+    names = (("en", "its English shown"), ("hint", "a hint taken")) + ((("slower", "played slower"), ("again", "played again")) if full else ())
+    helps = [f"{what} on {used(k)}" for k, what in names if used(k)]
+    out.append(f"help on the partner's lines ({n} answered): " + ", ".join(helps) if helps else "no help used on the partner's lines")
+    if full:
+        waits = sorted(h["wait"] for h in hows if isinstance(h.get("wait"), (int, float)) and not isinstance(h.get("wait"), bool))
+        if waits:
+            out.append(f"started answering {round(waits[len(waits) // 2])} s after the partner's line (median; longest {round(waits[-1])} s)")
+        wpm = (rec.get("stats") or {}).get("wpm") if isinstance(rec.get("stats"), dict) else None
+        if isinstance(wpm, (int, float)) and not isinstance(wpm, bool) and typed < n:
+            out.append(f"{round(wpm)} words a minute in what they said")
+    return "; ".join(out)
 
 
 def talk_brief(rec):
@@ -715,6 +746,8 @@ def talk_brief(rec):
         if isinstance(d.get("band"), (int, float)) and d["band"] > 0:
             out.append(f"level {band_name(float(d['band']))}")
         out.append(_plural(len(_errors_kept(rec)), "mistake"))
+    if how_brief(rec):  # (typed or said, and the help on the partner's lines: what the result is worth as speaking)
+        out.append("how they answered: " + how_brief(rec))
     if isinstance(rec.get("clear"), dict):
         out.append(clear_brief(rec["clear"]))
     return ", ".join(out)
@@ -1751,6 +1784,8 @@ def res_speak(ag, key):
     lines = [f"speak:{key} · {_day(rec.get('ts'))} · {what}: \"{_clean(rec.get('title'), 60)}\"" + (f" of unit {rec['unit']}" if rec.get("unit") else "")
              + (f", with {({'task': 'the task only', 'guide': 'the English guide', 'model': 'the German shown'}).get(rec.get('help'), rec.get('help'))}" if rec.get("help") else "")
              + f" · {_plural(len(mine), 'turn')} of theirs, {rec.get('minutes') or '?'} min · #/de/speak/{key}"]
+    if how_brief(rec):
+        lines.append("How they answered: " + how_brief(rec, full=True))
     if not d:
         lines.append("No feedback: " + (_clean(rec.get("debrief_error"), 120) if rec.get("debrief_error") else "too short to judge (it needs 2 turns and 8 words of theirs)."))
         if isinstance(rec.get("clear"), dict):
@@ -1978,6 +2013,18 @@ def res_tests(ag, key):
     return "\n".join(out)
 
 
+def drill_how(r):
+    """How a drill's sentences were said, from its run (speak-drills.js runItems): of those right, how many with the
+    German in view (a repeat, or after it was shown) and how many without; the sentences whose help was opened; the
+    takes. "" for a run from before these were kept."""
+    num = lambda v: isinstance(v, int) and not isinstance(v, bool)
+    if not num(r.get("takes")) or not num(r.get("ok")):
+        return ""
+    read = r.get("read") if num(r.get("read")) else 0
+    return (f"; of those, {read} with the German in view (a repeat, or after it was shown) and {max(0, r['ok'] - read)} without it"
+            + (f"; help opened on {r['helped']}" if num(r.get("helped")) and r["helped"] else "") + f"; {_plural(r['takes'], 'take')} in all")
+
+
 def res_drill(ag, key):
     m = re.fullmatch(r"([a-z0-9-]+)/(\w+)", key)
     if not m or m.group(1) not in ag.de.meta:
@@ -1991,7 +2038,8 @@ def res_drill(ag, key):
     out = [f"drill:{key} · {name}, Speak step of {_clean(u.get('title'), 40)} ({m.group(1)}) · {_plural(r.get('runs') or 0, 'run')}, the last {_day(r.get('ts'))}"
            f" · #/de/unit/{m.group(1)}/speak?part={m.group(2)}"]
     if isinstance(last.get("n"), int):
-        out.append(f"Last run: {last.get('ok', 0)} of {last['n']} said" + (f", {last['misheard']} counted as misheard (they pressed It misheard me)" if last.get("misheard") else ""))
+        out.append(f"Last run: {last.get('ok', 0)} of {last['n']} said" + (f", {last['misheard']} counted as misheard (they pressed It misheard me)" if last.get("misheard") else "")
+                   + drill_how(last))
     if last.get("prompt"):  # (the short talk: what it was about, then each take)
         out.append(f"Talk: {_clean(last['prompt'], 160)}")
     for i, t in enumerate(x for x in last.get("takes") or [] if isinstance(x, dict)):
