@@ -1446,9 +1446,9 @@ button.tp-gap { cursor: pointer; }
   .clear-meters { display: none; order: 3; flex: 0 0 100%; }
   .clear-row.open .clear-meters { display: flex; }
 }
-/* the Cards page's folds (set aside, parked) keep the page's gap between them */
-#aside-box, #park-box { display: grid; gap: 16px; }
-#aside-box:not(:empty), #park-box:not(:empty) { margin-bottom: 16px; }
+/* the Cards page's folds (set aside, known for good, parked, changed) keep the page's gap between them */
+#aside-box, #gone-box, #park-box, #changes-box { display: grid; gap: 16px; }
+#aside-box:not(:empty), #gone-box:not(:empty), #park-box:not(:empty), #changes-box:not(:empty) { margin-bottom: 16px; }
 .words-intro .card-head { flex-wrap: wrap; gap: 2px 12px; }
 .words-intro .card-head h3 { flex: 1 0 auto; }
 
