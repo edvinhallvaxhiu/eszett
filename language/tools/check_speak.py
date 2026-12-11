@@ -311,6 +311,44 @@ def check_edges(de, fake):
     check("This is an exam" in system and "This is an exam" not in de.talk_prompt(de.state(), "free", None, {"level": "A2"})[0], "an exam's script comes before steering")
 
 
+def check_how(de, fake):
+    """How a turn was made (speak.js howNow) is kept with it, told to the review's writer and to Tandem's teacher."""
+    import tandem_know
+    check(deutsch._how({"mode": "typed", "wait": 3.44, "secs": True, "help": {"en": 1, "hint": 2, "x": 5, "again": 0}}) == {"mode": "typed", "wait": 3.4, "help": {"en": 1, "hint": 2}},
+          "a turn's how is checked: its mode, its times, the help the page has")
+    check(deutsch._how({"mode": "sung"}) is None and deutsch._how(None) is None, "none, or one of no known mode: nothing is kept")
+    fake.answer = {"checks": [], "extra": None}
+    sess = de.talk_start({"mode": "free", "level": "A2", "topic": "Wochenende"})
+    t = de.talks[sess["session"]]
+    said, typed = deutsch._how({"mode": "said", "secs": 6, "wait": 2}), deutsch._how({"mode": "typed", "wait": 9, "help": {"en": 1}})
+    t.turns += [{"who": "you", "text": "Ich gehe heute Abend ins Kino", "ts": 0, "how": said},
+                {"who": "you", "text": "Danach esse ich mit meiner Freundin in einem kleinen Restaurant am Fluss", "ts": 0, "how": typed}]
+    fake.answer = {"summary": "s", "errors": [], "upgrades": [], "strengths": [], "band": 1.5, "band_why": "b", "next_focus": "n", "goals_met": [], "english_words": 0}
+    rec = de._do_debrief({"session": t.id, "speech_secs": [6, 4], "last": "Das war sehr schön", "last_how": {"mode": "edited", "secs": 4, "wait": 30, "help": {"slower": 2}}})
+    prompt = fake.calls[-1]["prompt"]
+    check("LEARNER [typed]: Danach" in prompt and "LEARNER [said, then corrected by typing]: Das war" in prompt and "LEARNER: Ich gehe" in prompt,
+          "the review's transcript marks a typed turn and one corrected by typing, and no other")
+    check("[typed]" in fake.calls[-1]["system"], "its writer is told what the marks mean for the band")
+    mine = [x for x in rec["turns"] if x["who"] == "you"]
+    check(mine[-1].get("how") == {"mode": "edited", "secs": 4.0, "wait": 30.0, "help": {"slower": 2}}, "the turn still in view at the end keeps its how")
+    check(rec["stats"].get("typed") == 1 and rec["stats"].get("edited") == 1, "the record counts the turns typed and corrected")
+    check(rec["stats"]["wpm"] == round((6 + 4) / (10 / 60)), f"the pace is of the words said, not the typed ones ({rec['stats']['wpm']})")
+    brief, full = tandem_know.how_brief(rec), tandem_know.how_brief(rec, full=True)
+    check("1 of 3 turns typed (not said)" in brief and "1 of 3 said then corrected by typing" in brief and "its English shown on 1" in brief and "slower" not in brief,
+          f"the teacher's report says it: {brief}")
+    check("played slower on 1" in full and "started answering 9 s" in full and "longest 30 s" in full and "words a minute in what they said" in full, f"and its result in full: {full}")
+    check(brief in tandem_know.talk_brief(rec) and full in tandem_know.result(type("A", (), {"de": de})(), f"speak:{t.id}"), "in the report line and in get_result")
+    check(tandem_know.how_brief({"turns": [{"who": "you", "text": "x"}]}) == "", "a record without it claims nothing")
+    check("every turn said" in tandem_know.how_brief({"turns": [{"who": "you", "text": "x", "how": said}]}) and "no help used" in tandem_know.how_brief({"turns": [{"who": "you", "text": "x", "how": said}]}),
+          "all said without help is said too")
+    d = tandem_know.drill_how({"n": 8, "ok": 6, "read": 4, "helped": 3, "takes": 14})
+    check("4 with the German in view" in d and "2 without it" in d and "help opened on 3" in d and "14 takes" in d and tandem_know.drill_how({"n": 8, "ok": 6}) == "",
+          "a drill run says how many were read off the page, the help opened and the takes; an older run nothing")
+    r = de.speak_drill_done(de.order[0], {"kind": "say", "result": {"n": 8, "ok": 6, "read": 4, "helped": 3, "takes": 14}})
+    row = [x for x in map(json.loads, (de.prog / "log.jsonl").read_text(encoding="utf-8").splitlines()) if x.get("type") == "speak-drill"][-1]
+    check(r[0] == 200 and (row.get("read"), row.get("helped"), row.get("takes")) == (4, 3, 14), "and its log line carries them")
+
+
 def check_debrief(de, fake):
     uid = de.order[0]
     u = de.unit(uid)
@@ -641,6 +679,7 @@ def main():
         check_errors(de, fake)
         check_drills(de)
         check_guided(de, fake)
+        check_how(de, fake)  # (last: it runs a drill)
         de.shutdown() if hasattr(de, "shutdown") else None
     finally:
         claude_json.ask, voice.Talk.warm = real_ask, real_warm

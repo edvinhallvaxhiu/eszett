@@ -342,14 +342,15 @@ function roleplay(body, spec, ctx) {
     waiting = on;
     $$(".sp-type input, .sp-type button, .pg-rec-btn", foot).forEach((x) => (x.disabled = on));
   };
-  const send = async (text) => {
+  // how: the turn said (with its seconds of speech) or typed, kept with the conversation's record (deutsch._how)
+  const send = async (text, how) => {
     if (waiting || ended) return;
-    turns.push({ who: "you", text });
+    turns.push({ who: "you", text, ...(how.mode === "typed" ? { typed: true } : {}) });
     add("you", text);
     replyText = "";
     replyEl = add("partner", "…");
     busy(true);
-    try { await de("voice/say", { session: sid, text }); }
+    try { await de("voice/say", { session: sid, text, how }); }
     catch (e) { replyEl.remove(); replyEl = null; busy(false); toast(e.message); }
   };
   const onEvent = (type, data) => {
@@ -411,9 +412,10 @@ function roleplay(body, spec, ctx) {
       points: goals.map((g, i) => ({ point: g, met: met.has(i + 1) })) };
     foot.innerHTML = "";
     const missed = goals.filter((_, i) => !met.has(i + 1));
+    const mine = turns.filter((t) => t.who === "you"), typed = mine.filter((t) => t.typed).length;
     const result = { score, band: d?.band, errors, feedback: fb, secs: Math.round(speechSecs.reduce((a, b) => a + b, 0)), answers: { turns, debrief: d, record: sid },
       active: Math.round(mins * 60), // (the conversation's own minutes: what the canvas's report says it took)
-      summary: fitSummary(`Role-play: ${met.size}/${goals.length} goals${d?.band ? `, ~${bandName(d.band)}` : ""}.${missed.length ? ` Not reached: ${missed.join("; ")}.` : ""} `,
+      summary: fitSummary(`Role-play: ${met.size}/${goals.length} goals${d?.band ? `, ~${bandName(d.band)}` : ""}${typed ? `, ${typed === mine.length ? "every turn" : `${typed} of ${mine.length} turns`} typed, not said` : ""}.${missed.length ? ` Not reached: ${missed.join("; ")}.` : ""} `,
         d ? d.summary : `Only ${turns.filter((t) => t.who === "you").length} turns: no debrief.`, "", 700) };
     // The conversation can't be ended twice: a failed submit offers to submit the same result again.
     const retry = async () => {
@@ -462,7 +464,7 @@ function roleplay(body, spec, ctx) {
       onText: (t) => {
         if (waiting || ended) return toast("Wait for your partner to finish, then say it again");
         speechSecs.push(t.secs);
-        send(t.text);
+        send(t.text, { mode: "said", secs: Math.round((+t.secs || 0) * 10) / 10 });
       } });
     $(".sp-type", foot).onsubmit = (ev) => {
       ev.preventDefault();
@@ -470,7 +472,7 @@ function roleplay(body, spec, ctx) {
       if (!text || waiting) return;
       stopSpeaking();
       inp.value = "";
-      send(text);
+      send(text, { mode: "typed" });
     };
     $(".sp-end", foot).onclick = end;
     exam = cardTimer($(".sp-exam", foot), spec, ctx, end, "Time");

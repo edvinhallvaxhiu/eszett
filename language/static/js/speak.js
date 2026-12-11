@@ -382,6 +382,27 @@ function session(view, sess, opt) {
   const ttsQueue = [];
   let ttsBusy = false, hushed = false; // hushed: Space interrupted the reply still streaming in
   let sayTail = null; // the reply's last sentence, sent to the voice at </say> before the reply was done (queueSentences)
+  // How each turn was made, for its record (the review's writer and Tandem's teacher read it): said, typed, or heard and
+  // then put right by typing; the seconds of speech in it; how long they took to start once the partner's line had been
+  // said; and the help used on that line (Again, Slower, English, Hint). Sent with the turn (voice/say's `how`).
+  let helped = {}, saidAt = 0, beganAt = 0, editedText = "", monoSaid = [], monoSecs = 0;
+  const useHelp = (k) => { helped[k] = (helped[k] || 0) + 1; };
+  const began = () => { if (saidAt && !beganAt) beganAt = Date.now(); };
+  const howNow = (mode, secs = []) => {
+    const total = secs.reduce((a, b) => a + (+b || 0), 0);
+    const how = { mode, ...(total ? { secs: Math.round(total * 10) / 10 } : {}),
+      ...(saidAt && beganAt ? { wait: Math.round((beganAt - saidAt) / 100) / 10 } : {}), ...(Object.keys(helped).length ? { help: helped } : {}) };
+    helped = {}; saidAt = beganAt = 0;
+    return how;
+  };
+  const sameWords = (a, b) => a.split(/\s+/).filter(Boolean).join(" ") === b.split(/\s+/).filter(Boolean).join(" ");
+  // (a Thema talk: said, typed, or both; with both, how many of its words were said)
+  const monoHow = (text) => {
+    const said = monoSaid.join(" "), mode = !monoSaid.length ? "typed" : sameWords(text, said) ? "said" : "edited";
+    const how = { ...howNow(mode, [monoSecs]), ...(mode === "edited" ? { said_words: said.split(/\s+/).filter(Boolean).length } : {}) };
+    monoSaid = []; monoSecs = 0;
+    return how;
+  };
   const speechSecs = [];
   const t0 = sess.started ? sess.started * 1000 : Date.now();
   busyStudying(true);
@@ -403,6 +424,8 @@ function session(view, sess, opt) {
     bottom();
     return el;
   };
+  // (a partner's line heard again from its own Listen button: Again by another door)
+  turns.addEventListener("click", (e) => { if (e.target.closest(".turn-tools .say-btn") && !stopped) useHelp("again"); });
   const claudeTurn = () => addTurn("claude", `<div class="bubble"><span class="de-text say"></span><span class="turn-tools">${sayBtn("")}<button class="en-btn" title="Translation">EN</button></span><div class="en muted small" hidden></div></div>`);
   const paintClaude = (el, text, done) => {
     const p = parse(text);
@@ -410,7 +433,7 @@ function session(view, sess, opt) {
     $("[data-say]", el).dataset.say = p.say;
     const en = $(".en", el);
     en.textContent = p.en || "";
-    $(".en-btn", el).onclick = () => { en.hidden = !en.hidden; };
+    $(".en-btn", el).onclick = () => { en.hidden = !en.hidden; if (!en.hidden) helped.en = 1; }; // (the line's English: help, like the row's English)
     if (done && p.fix && opt.liveFix !== false) {
       const prev = el.previousElementSibling;
       if (prev?.classList.contains("you") && !prev.querySelector(".fix")) prev.insertAdjacentHTML("beforeend", `<div class="fix small">${fixHtml(p.fix)}</div>`);
@@ -554,6 +577,7 @@ function session(view, sess, opt) {
   };
   const afterReply = () => {
     if (stopped) return;
+    if (!beganAt) saidAt = Date.now(); // (the partner's line has been said, or said again: their time to answer runs from here)
     listen();
   };
 
@@ -623,7 +647,7 @@ function session(view, sess, opt) {
     dropHeard();
     mic?.listen(false);
     speechSecs.push(...secs);
-    send(text);
+    send(text, {}, howNow("said", secs));
   };
   heardBox.onclick = (e) => {
     const act = e.target.closest("[data-heard]")?.dataset.heard;
@@ -631,11 +655,12 @@ function session(view, sess, opt) {
     if (act === "send") return sendHeard();
     const { text, secs } = pending;
     dropHeard();
-    if (act === "edit") { inp.value = text; editedSecs = secs; inp.focus(); }
+    if (act === "edit") { inp.value = text; editedSecs = secs; editedText = text; inp.focus(); }
     if (state === "heard") listen(); // (not while the microphone is taking more: that becomes a turn of its own)
   };
   inp.addEventListener("input", () => {
-    if (!inp.value.trim()) editedSecs = []; // (the edited turn was cleared: its speaking time goes with it)
+    if (!inp.value.trim()) { editedSecs = []; editedText = ""; } // (the edited turn was cleared: its speaking time goes with it)
+    else began();
     if (state === "heard") holdHeard(); // typing: the heard turn waits for their choice
   });
   // Heard early (hands-free, mic.js onPause): at the learner's first short pause the turn so far goes to Whisper while the
@@ -650,6 +675,7 @@ function session(view, sess, opt) {
     early = { id, reply: hear(pcm, "de", { early: true, key: hearKey }).catch(() => null) }; // (failed: the whole clip is heard)
   };
   const onSpeechStart = () => {
+    if (state === "listening") began();
     if (state === "heard" && pending) holdHeard(true); // talking on: the turn isn't over, so it doesn't send yet
     if (state === "listening" || (state === "heard" && pending)) setState("hearing", "Listening to you…");
   };
@@ -657,7 +683,7 @@ function session(view, sess, opt) {
     mic?.listen(false);
     const e = early;
     early = null;
-    if (!pcm) return listen(true); // (too short to be a turn: a heard turn in view goes on counting down)
+    if (!pcm) { if (!pending && !inp.value.trim()) beganAt = 0; return listen(true); } // (too short to be a turn: a heard turn in view goes on counting down; a sound alone wasn't their answer starting)
     setState("hearing");
     try {
       // The early transcript when its copy holds this whole turn (mic.js: nothing above the room's level since it was cut)
@@ -667,16 +693,16 @@ function session(view, sess, opt) {
       const heard = got?.text ? got : await hear(pcm, "de", { key: hearKey });
       const text = collapseRepeats(heard.text); // (Whisper stuck in a loop writes one sentence over and over)
       if (stopped || state !== "hearing") return; // typed something meanwhile, or left
-      if (!text) { if (!pending) toast("Didn't catch that. Try again?"); return listen(true); } // (nothing to add: the turn in view stands, and its countdown goes on)
-      if (phase === "monologue") { speechSecs.push(secs); monoAdd(text); return listen(); } // (their talk: it gathers until they submit it)
-      if (!preview) { speechSecs.push(secs); return send(text); }
+      if (!text) { if (!pending) { toast("Didn't catch that. Try again?"); if (!inp.value.trim()) beganAt = 0; } return listen(true); } // (nothing to add: the turn in view stands, and its countdown goes on)
+      if (phase === "monologue") { speechSecs.push(secs); monoSaid.push(text); monoSecs += secs; monoAdd(text); return listen(); } // (their talk: it gathers until they submit it)
+      if (!preview) { speechSecs.push(secs); return send(text, {}, howNow("said", [secs])); }
       // Said while a heard turn was in view: the same turn going on, so it is added and the wait starts again.
       clearTimeout(pending?.timer);
       pending = pending ? { text: `${pending.text} ${text}`, secs: [...pending.secs, secs] } : { text, secs: [secs] };
       heardWindow();
     } catch (e) { toast(e.message); listen(); }
   };
-  const send = async (text, extra = {}) => {
+  const send = async (text, extra = {}, how = null) => {
     $(".help-row", turns)?.remove(); // (help was for the line this answers)
     addTurn("you", `<div class="bubble de-text">${esc(text)}</div>`);
     setState("thinking");
@@ -684,7 +710,7 @@ function session(view, sess, opt) {
     replyEl = claudeTurn();
     const aid = aidNow();
     if (aid) $("#cue", view)?.classList.add("waiting");
-    try { await de("voice/say", { session: sid, text, ...(aid ? { aid } : {}), ...extra }); }
+    try { await de("voice/say", { session: sid, text, ...(aid ? { aid } : {}), ...(how ? { how } : {}), ...extra }); }
     catch (e) { replyEl.remove(); replyDone = true; $("#cue", view)?.classList.remove("waiting"); toast(e.message); listen(); }
   };
 
@@ -742,7 +768,7 @@ function session(view, sess, opt) {
     phase = "followup";
     inp.placeholder = "Type your answer…";
     paintMono();
-    send(text, { monologue: true });
+    send(text, { monologue: true }, monoHow(text));
   };
 
   /* --- a guided dialogue's next turn (dialogues.py): the task, then the English guide, then the German model --- */
@@ -771,7 +797,7 @@ function session(view, sess, opt) {
   // (the turn's beat, the help it had, and the wording on screen: the review judges it against that)
   const aidNow = () => (meta.mode === "guided" && next?.n ? { beat: next.n, help: shown, task: next.task, guide: next.guide, model: next.model } : null);
 
-  /* --- help with the partner's latest line: free, and the server hears nothing of it --- */
+  /* --- help with the partner's latest line: free, and asks the server nothing; the turn that answers it says which was used (howNow) --- */
   // A mission's lines to say (its unit's speak.lines), for a Hint to pick a phrase from: read once here, so that a Hint
   // itself asks the server nothing.
   let lines = Array.isArray(meta.lines) ? meta.lines : [];
@@ -783,6 +809,7 @@ function session(view, sess, opt) {
     if (!text || !replyDone || ["thinking", "hearing", "recording"].includes(state)) return; // (as for a typed answer: not over a turn in the making)
     interrupt(); mic?.listen(false); // (the microphone mustn't take the partner's voice for the learner's)
     holdHeard();
+    useHelp(rate ? "slower" : "again");
     ttsQueue.push(rate ? { text, rate } : text);
     pump(); // (and on to listening again when it has been said, as after any reply)
   };
@@ -799,13 +826,14 @@ function session(view, sess, opt) {
       const act = e.target.closest("[data-help]")?.dataset.help, follow = atBottom();
       if (act === "again") return sayAgain(el);
       if (act === "slower") return sayAgain(el, 0.65);
-      if (act === "en") en.hidden = !en.hidden;
+      if (act === "en") { en.hidden = !en.hidden; if (!en.hidden) helped.en = 1; }
       else if (act === "hint") {
         const box = $(".help-hint", row), g = openGoal();
         if (!box.hidden || !g) { box.hidden = true; return; }
         const phrase = hintPhrase(g, lines, meta.useful || []);
         box.innerHTML = `<span class="muted">${esc(g.check || g.text)}</span>${phrase ? `<span class="de-text">${sayBtn(phrase)}${esc(phrase)}</span>` : ""}`;
         box.hidden = false;
+        useHelp("hint");
       } else return;
       if (follow) bottom(); // (what they asked to see, kept in view; not if they had scrolled back up)
     };
@@ -855,7 +883,7 @@ function session(view, sess, opt) {
     if (e.type === "keydown" && !e.repeat) {
       if (state === "speaking") { interrupt(); if (!opt.holdMode) return; }
       // (over a heard turn: Redo, a new take in its place)
-      if (opt.holdMode && opt.canHear && ["listening", "speaking", "heard"].includes(state)) { dropHeard(); mic?.holdStart(); setState("recording"); }
+      if (opt.holdMode && opt.canHear && ["listening", "speaking", "heard"].includes(state)) { dropHeard(); began(); mic?.holdStart(); setState("recording"); }
     } else if (e.type === "keyup" && opt.holdMode && state === "recording") { setState("hearing"); mic?.holdEnd(); }
   };
   window.addEventListener("keydown", onKey);
@@ -868,7 +896,7 @@ function session(view, sess, opt) {
     busyStudying(!paused); // (a paused conversation counts only by input, like any page)
   };
   if (opt.holdMode) {
-    orb.onpointerdown = () => { if (state === "listening" || state === "heard") { dropHeard(); mic?.holdStart(); setState("recording"); } };
+    orb.onpointerdown = () => { if (state === "listening" || state === "heard") { dropHeard(); began(); mic?.holdStart(); setState("recording"); } };
     orb.onpointerup = () => { if (state === "recording") { setState("hearing"); mic?.holdEnd(); } };
   }
   $("#type-form", view).onsubmit = (e) => {
@@ -878,20 +906,23 @@ function session(view, sess, opt) {
     if (phase === "monologue") { monoAdd(inp.value.trim()); inp.value = ""; return; } // (typed into their talk, which they submit)
     dropHeard(); // (a typed answer takes a heard one's place)
     interrupt(); mic?.listen(false);
-    const edited = editedSecs.length > 0;
-    speechSecs.push(...editedSecs); editedSecs = [];
-    send(inp.value.trim());
+    const edited = editedSecs.length > 0, text = inp.value.trim();
+    // (a heard turn sent from the field as it was heard is said; changed there, it was put right by typing)
+    const how = howNow(!edited ? "typed" : sameWords(text, editedText) ? "said" : "edited", editedSecs);
+    speechSecs.push(...editedSecs); editedSecs = []; editedText = "";
+    send(text, {}, how);
     inp.value = "";
     if (edited && opt.canHear) inp.blur(); // a spoken turn put right: Space is the microphone's again
   };
   $("#end", view).onclick = async () => {
     const lastMono = !pending && phase === "monologue" && !!monoText();
     const last = pending ? pending.text : lastMono ? monoText() : ""; // a heard turn still in view (or a talk not yet submitted) was said: it belongs to the conversation
+    const lastHow = pending ? howNow("said", pending.secs) : lastMono ? monoHow(last) : null;
     if (pending) speechSecs.push(...pending.secs);
     stop(true);
     view.querySelector(".talk-foot").innerHTML = `<div class="talk-status"><span class="spark spin">${ICONS.spark}</span> Claude is writing your feedback…</div>`;
     try {
-      const rec = await job("voice/end", { session: sid, speech_secs: speechSecs, last, ...(last && aidNow() ? { last_aid: aidNow() } : {}), ...(lastMono ? { last_mono: true } : {}) });
+      const rec = await job("voice/end", { session: sid, speech_secs: speechSecs, last, ...(last && aidNow() ? { last_aid: aidNow() } : {}), ...(lastHow ? { last_how: lastHow } : {}), ...(lastMono ? { last_mono: true } : {}) });
       // (a practice test's goes to the test, which counts it for the level's Prüfung too)
       if (meta.mode === "exam" && rec.debrief) await (meta.test ? de(`tests/${meta.test.id}/${meta.test.part}/result`, { score: examScore(rec.debrief, meta.level, rec.goals), record: rec.id })
         : de(`level/${meta.level}/part`, { part: "sprechen", score: examScore(rec.debrief, meta.level, rec.goals) })).catch((e) => toast(e.message));

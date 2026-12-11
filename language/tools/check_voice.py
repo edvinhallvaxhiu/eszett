@@ -77,7 +77,10 @@ async function scenario(cfg) {
   const document = { activeElement: null };
   const esc = (s) => s, collapseRepeats = (s) => s, toast = (m) => log.push([Math.round(now), "toast " + m]);
   const monoAdd = (t) => log.push([Math.round(now), "mono " + t]);
-  const send = (text) => { sent.push({ at: now, text }); state = "thinking"; };
+  const send = (text, extra, how) => { sent.push({ at: now, text, how }); state = "thinking"; };
+  // (how a turn was made, speak.js howNow: the mode and its seconds are the turn's own; the wait and the help aren't this block's)
+  let beganAt = 0, editedText = "", monoSaid = [], monoSecs = 0;
+  const began = () => {}, howNow = (mode, secs = []) => ({ mode, secs });
   const pcms = [], finals = [];
   const hear = (pcm, lang, o = {}) => new Promise((res, rej) => {
     const call = { at: now, secs: pcm.length / 16000, samples: pcm.length, early: !!o.early, key: o.key || "" };

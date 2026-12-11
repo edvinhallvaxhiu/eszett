@@ -2971,7 +2971,8 @@ class Agentic:
                 (f"{len(r['wpm'])} takes, {', '.join(map(str, wpm))} words a minute" if wpm else f"{len(r['wpm'])} takes") if isinstance(r.get("wpm"), list) else "done"
             score = ok / n if isinstance(n, int) and isinstance(ok, int) and n else None
             rc.update(what="Speaking drill", title=name, result=said.split(" (")[0], href=f"#/de/unit/{uid}/speak?part={kind}" if uid else "#/de/speak")
-            line = f"Speak step of {self._unit_title(uid)}: the drill {name}, {said}"
+            # (how its sentences were said, for the teacher only: read off the page or not, the help opened, the takes)
+            line = f"Speak step of {self._unit_title(uid)}: the drill {name}, {said}{tandem_know.drill_how(r)}"
             rid = ("drill", f"{uid}/{kind}") if uid and re.fullmatch(r"\w+", kind) else None
         elif t == "level":  # (the written test, a set of the course's, or a simulation's score on its own)
             line, rid = self._pruefung_line(r, d, rc, right, tried, topics)

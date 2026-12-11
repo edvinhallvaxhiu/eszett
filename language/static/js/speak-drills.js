@@ -199,15 +199,17 @@ function asSaid(heard, filled) {
 }
 
 /** The runner of every drill but the short talk: `items` one at a time in `body`, each said into the microphone and
-    checked; one skipped comes round once more at the end. end({n, ok, misheard?}) after the last.
+    checked; one skipped comes round once more at the end. end({n, ok, misheard?, missed?, read?, helped?, takes}) after
+    the last (read: of those right, how many were said with the German in view, a repeat or after it was shown; helped:
+    sentences whose help was opened; takes: every take, so takes over n says how many tries it needed).
     An item: {mode, label, ask, de, targets?, frame?, context?, inView?, reveal?: {label, html, say?, shows?}, lead?, once?}
     mode "repeat" / "produce": right when the words of one of `targets` were heard; "frame": the frame completed (or
     `de` itself); "free": two words or more. lead: lines the app speaks first (a role play); once: a miss doesn't come back. */
 function runItems(env, body, items, { note = "", end }) {
   const gen = env.live, dead = () => env.live !== gen;
   const queue = items.map((it) => ({ it, again: false })), total = items.length;
-  const right = new Set(), misheard = new Set();
-  let pos = 0, cur = null, phase = "ready", revealed = false;
+  const right = new Set(), misheard = new Set(), readOff = new Set(), helped = new Set();
+  let pos = 0, cur = null, phase = "ready", revealed = false, takes = 0, lastRead = false;
   let turn = 0; // the take or item under way: a take that comes back to another one is dropped
   let lead = 0; // the lines being spoken before a role-play line: anything else that speaks or records ends them
 
@@ -252,6 +254,7 @@ function runItems(env, body, items, { note = "", end }) {
     const r = cur.it.reveal;
     if (!r || revealed) return;
     revealed = true;
+    helped.add(cur.it);
     if (r.shows) cur.seen = true;
     el("more").innerHTML = r.html;
     $('[data-sd="reveal"]', body)?.remove();
@@ -284,6 +287,8 @@ function runItems(env, body, items, { note = "", end }) {
     }
     if (my !== turn || dead()) return;
     if (!got?.text?.trim()) { el("heard").innerHTML = QUIET; return ready(true, skipBtn()); }
+    takes++;
+    lastRead = it.mode !== "free" && (inView() || !!cur.model); // (said with the German in view: read, not produced)
     judge(got.text.trim());
   };
 
@@ -298,6 +303,7 @@ function runItems(env, body, items, { note = "", end }) {
       ok = f.ok || spokenMatch(heard, [it.de]).ok;
       more = f.ok ? `<div class="muted small">In the gap: <span class="de-text">${esc(f.filled.map((x) => asSaid(heard, x)).join(" · "))}</span></div>`
         : ok ? "" : `<div class="muted small">Keep the words of the pattern and put your own in the gap. One way to say it:</div>${shown(it.de)}`;
+      if (!ok) cur.model = true; // (a way to say it is in view from here on)
     } else {
       const m = spokenMatch(heard, it.targets);
       ok = m.ok || (!!it.frame && frameMatch(heard, it.frame).ok); // (a line with a gap for your own name or number: yours counts)
@@ -311,6 +317,7 @@ function runItems(env, body, items, { note = "", end }) {
     if (ok) {
       phase = "right";
       right.add(it);
+      lastRead ? readOff.add(it) : readOff.delete(it);
       el("heard").innerHTML = `<div class="ok-text sd-ok">${ICONS.check}${said}</div>${more}`;
       acts(`<button class="btn primary" type="button" data-sd="next">${pos === queue.length - 1 && !it.tail ? "Finish" : "Next"}${KEY_ENTER}</button>`);
     } else {
@@ -334,10 +341,11 @@ function runItems(env, body, items, { note = "", end }) {
     stopSpeaking();
     // (which sentences weren't said right, for the teacher to look up: the first few)
     const missed = items.filter((it) => !right.has(it)).map((it) => String(it.de || it.ask || "").replace(/<[^>]*>/g, "").slice(0, 160)).filter(Boolean).slice(0, 8);
-    end({ n: total, ok: right.size, ...(misheard.size ? { misheard: misheard.size } : {}), ...(missed.length ? { missed } : {}) });
+    end({ n: total, ok: right.size, ...(misheard.size ? { misheard: misheard.size } : {}), ...(missed.length ? { missed } : {}),
+      read: [...right].filter((it) => readOff.has(it)).length, helped: helped.size, takes });
   };
   const skip = () => { if (!cur.again && !cur.it.once) queue.push({ it: cur.it, again: true }); next(); };
-  const wasRight = () => { right.add(cur.it); misheard.add(cur.it); next(); };
+  const wasRight = () => { right.add(cur.it); misheard.add(cur.it); lastRead ? readOff.add(cur.it) : readOff.delete(cur.it); next(); };
 
   env.click = (b) => ({ mic: say, reveal, next, skip, misheard: wasRight })[b.dataset.sd]?.();
   env.keys = { space: () => { phase === "right" ? next() : say(); return true; }, enter: () => phase === "right" && (next(), true) };
