@@ -581,6 +581,14 @@ def _check_body(c):
                 raise CardError(f'memories[{i}] needs "text" and a "kind" ({", ".join(MEMORY_KINDS)})')
 
 
+def _chance(spec):
+    """What guessing scores on a card, 0-1: the mean, over its items, of 1 / the options an item offers (a question, a
+    gap, an ear pair, an exercise's choice item); an item typed or written offers none, so guessing gets it nothing."""
+    items = [x for x in spec.get("questions") or spec.get("gaps") or spec.get("pairs") or spec.get("items") or [] if isinstance(x, dict)]
+    odds = [1 / len(x["options"]) if isinstance(x.get("options"), list) and len(x["options"]) > 1 else 0 for x in items]
+    return sum(odds) / len(odds) if odds else 0
+
+
 def check_card(spec):
     """The card as the canvas will show it, or CardError with what's wrong (the teacher is asked to fix it)."""
     if not isinstance(spec, dict):
@@ -1044,12 +1052,15 @@ class Playground:
             self.de._evidence(st, skill, float(r["band"]), src)
         elif skill and not again and isinstance(score, (int, float)):
             # A graded card at its level: well done shows that level, a weak result a bit below it. An easy card done well
-            # shows nothing new (a warm-up below their level mustn't pull the estimate down).
+            # shows nothing new (a warm-up below their level mustn't pull the estimate down). Only what the score has above
+            # guessing counts: picking from two options is half right by chance, so half right shows nothing.
             from deutsch import LEVELS
             base = LEVELS.index(spec["level"]) + 1.5
             now_band = self.de.skill_bands(st).get(skill) or 0
-            if not (score >= 0.75 and base < now_band):
-                self.de._evidence(st, skill, base * (1 if score >= 0.75 else 0.85 if score >= 0.5 else 0.7), src)
+            luck = _chance(spec)
+            known = (score - luck) / (1 - luck)
+            if known > 0 and not (known >= 0.75 and base < now_band):
+                self.de._evidence(st, skill, base * (1 if known >= 0.75 else 0.85 if known >= 0.5 else 0.7), src)
         # Each topic once per card, whether it came as a missed topic or an error's topic; filed under the point
         # Claude's assessment named for it, when it is one the learner's level offers (else the topic decides).
         ids = self.de.point_ids(st)

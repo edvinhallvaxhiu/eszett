@@ -3,7 +3,7 @@ read-time resolver that files every mistake record under a point (a grammar poin
 (Today, Progress and Grammar rank the same points; "Practise this" and "See it explained" go where they should), against
 a throwaway progress folder. Also: what Claude is offered and how its "point" is checked (an id it wasn't offered falls
 back to the topic), the exercises that know their own point, that reading old records never rewrites them, that a
-Playground card done again books nothing, and that a listening card books no topic.
+Playground card done again books nothing, that a listening card books no topic, and that guessing is no evidence.
 
   python3 language/tools/check_mistakes.py
 """
@@ -397,6 +397,29 @@ def check_repeats(de):
     check(n("Plural") == 2 and len(drill["attempts"]) == 1, "…then done in its session, that is the repeat (nothing booked, no attempt added)")
 
 
+def check_guessing(de):
+    """A card picked from options isn't evidence of what guessing gives: only the score above chance counts (half right
+    on pairs of words shows nothing; a typed card's score counts whole)."""
+    pg = de.playground
+    st = de.state()
+    st["evidence"] = []
+    de.save(st)
+    ear = {"type": "ear", "level": "A2", "title": "e", "pairs": [{"options": ["Hütte", "Hüte"], "answer": 0}] * 6}
+    rec = lambda spec, score: (pg._record({"spec": spec, "result": P._clean_result({"score": score})}, "drill d9"), de.state()["evidence"][-1:])[1]
+    check(rec(ear, 0.5) == [] and rec(ear, 0.4) == [], "an ear card half right (pairs of words: chance) is no evidence")
+    check([e["band"] for e in rec(ear, 5 / 6)] == [2.12], "…five of six right counts as two of three beyond chance: a bit below its level")
+    st = de.state()
+    st["evidence"] = []
+    de.save(st)
+    q = {"prompt": "?", "options": ["a", "b", "c", "d"], "answer": 0}
+    check([e["band"] for e in rec({"type": "reading", "level": "A2", "title": "r", "questions": [q] * 4}, 0.75)] == [2.12],
+          "a reading card's four-option questions, three of four right: two of three beyond chance")
+    ex = {"type": "exercises", "level": "A2", "title": "x", "items": [{"type": "gap", "prompt": "Ich ___ da.", "answers": ["bin"]}] * 4}
+    check([e["band"] for e in rec(ex, 0.5)] == [2.12], "typed items: the score counts whole (guessing gets nothing)")
+    check(P._chance({"items": [{"type": "gap"}, {"type": "choice", "options": ["a", "b"]}]}) == 0.25 and P._chance({"sentences": ["x"]}) == 0,
+          "…and a batch with choice items among them: chance is theirs only")
+
+
 def check_listening():
     """A missed listening question, dictation sentence or pair of words is hearing, not grammar: cards/listen.js sends
     no missed topic (the card's focus tags were booked as weaknesses)."""
@@ -418,6 +441,7 @@ def main():
         check_records(de, prog)
         check_repeats(de)
         check_listening()
+        check_guessing(de)
         check_claude_paths(de, prog)
         de.shutdown(stt=False)
     finally:
