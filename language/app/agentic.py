@@ -88,6 +88,10 @@ ACTIVITIES = ("speak", "write", "review", "playground", "check", "test", "input"
 CONTEXT_CAP = 14000     # the Coach's app-context block (tutor_base.CONTEXT_CHARS for the others)
 RECAP_TURNS, RECAP_CHARS = 12, 4000  # recent_chat: the last turns of a lost session
 SINCE_LINES = 30        # since_last_time: log lines at most
+# since_last_time's characters at most: with exam_mode's cap (PAGE_BIG_CAP) and a recap's (RECAP_CHARS), the sections
+# that come and go always fit in CONTEXT_CAP, so none is ever cut (it wouldn't come again); past it, its last lines wait
+# for the next message (_since_fit).
+SINCE_CAP = 6000
 CHAT_PAGE, CHAT_PAGE_MAX = 50, 200
 SWEEP_AFTER_MIDNIGHT = 5 * 60
 # Stage 2, the daily planner.
@@ -147,8 +151,8 @@ PAGE_BIG = ("exercise", "draft", "text", "task", "block", "content", "sheet", "s
             "card_progress", "exam_mode")
 NOW_PAUSE = 20 * 60  # a gap since the learner's last message worth saying (a normal back-and-forth says nothing)
 AWAY_MIN = 6 * 3600  # since_last_time's "away" needs this long as well as a new date (a chat across midnight isn't away)
-SECTION_ORDER = ("today", "now", "since_last_time", "missed_chat", "course", "open_card", "tasks", "timeline", "scratchpad",
-                 "reviews", "recent_chat")
+SECTION_ORDER = ("today", "now", "since_last_time", "missed_chat", "recent_chat", "course", "open_card", "tasks", "timeline",
+                 "scratchpad", "reviews")
 BLOCKS = re.compile(r"```(plan|card|done|show|mind)\s*.*?```", re.S)  # the teacher's blocks, in a recap: one word each
 
 
@@ -294,7 +298,7 @@ TOOLS = [
      "inputSchema": {"type": "object", "additionalProperties": False, "properties": {
          "status": {"type": "string", "enum": ["open", "done", "deferred", "dropped", "all"], "description": "all by default"},
          "days": {"type": "integer", "minimum": 1, "maximum": 30, "description": "how many days back (7 by default)"}}}},
-    {"name": "update_task", "description": "Change one of today's tasks: its text, why or target, or its status (open reopens one; "
+    {"name": "update_task", "description": "Change one of today's tasks: its text, why or target, or its status (open reopens one the learner didn't remove; "
      "deferred sets it aside: the next day's planner keeps, carries or drops it).",
      "inputSchema": {"type": "object", "required": ["id"], "additionalProperties": False, "properties": {
          "id": {"type": "string"}, "text": {"type": "string"}, "why": {"type": "string"}, "target": _TARGET,
@@ -485,6 +489,39 @@ def _page_capped(k, v):
         return v
     return (flat[:cap].rstrip() + f" … (cut: {len(flat) - cap} characters more of the page's {k.replace('_', ' ')}; a list's "
             "whole, with ids, is get_unit's or look_up's)")
+
+
+def _since_fit(since, cap=SINCE_CAP):
+    """since_last_time within `cap` characters as the teacher reads it: past that, the last lines of its longest lists
+    wait for the next message (Coach._since_rest), and a line says so. -> (since, the rest {key: [lines]})."""
+    from tutor_base import readable
+    since = {k: list(v) if isinstance(v, list) else v for k, v in since.items()}
+    rest = {}
+    while len("\n".join(readable({"since_last_time": since}))) > cap - 120:
+        k = max((k for k, v in since.items() if isinstance(v, list) and v), key=lambda k: sum(len(str(x)) for x in since[k]), default=None)
+        if k is None:
+            break
+        rest.setdefault(k, []).insert(0, since[k].pop())
+        if not since[k]:
+            del since[k]
+    if rest:
+        since["more"] = (f"{sum(map(len, rest.values()))} more lines ({', '.join(k.replace('_', ' ') for k in rest)}) didn't fit: "
+                         "they come with the next message")
+    return since, rest
+
+
+def _since_join(rest, since):
+    """What didn't fit in the last message's since_last_time (its lines first), then this one's: a unit's newer
+    where_they_stand line in place of its older one."""
+    out = {k: list(v) for k, v in rest.items()}
+    for k, v in since.items():
+        if not isinstance(v, list) or k not in out:
+            out[k] = v
+            continue
+        unit = lambda x: str(x).split("): ", 1)[0] if k == "where_they_stand" else x
+        new = {unit(x) for x in v}
+        out[k] = [x for x in out[k] if unit(x) not in new] + list(v)
+    return out
 
 
 def course_changes(before, now):
@@ -983,6 +1020,7 @@ class Agentic:
                 raise PlanError('A reminder needs "text".')
             if len(text) > TEXT_MAX:
                 raise PlanError(f'"text" is at most {TEXT_MAX} characters (it has {len(text)}).')
+            self._not_removed(data, text)
             due, when = self._due(op)
             until = self._check_day(op["until"], "until") if op.get("until") is not None else None
             if until and due and until < due:
@@ -1078,6 +1116,7 @@ class Agentic:
                 raise PlanError('A new task needs "text" (or "from": a reminder, whose text it takes).')
             if len(text) > TEXT_MAX:
                 raise PlanError(f'"text" is at most {TEXT_MAX} characters (it has {len(text)}).')
+            self._not_removed(data, text)
             if sum(1 for t in data["tasks"] if t.get("status") == "open") >= TASKS_OPEN_MAX:
                 raise PlanError(f"{TASKS_OPEN_MAX} tasks are open already: close or defer some first.")
             target = self._target(op.get("target")) if op.get("target") is not None else dict((x or {}).get("target") or {})
@@ -1107,6 +1146,8 @@ class Agentic:
                 raise PlanError('"status" is "done", "deferred", "dropped", or "open" to reopen one.')
             if s == was or (was in ("done", "dropped") and s != "open"):
                 raise PlanError(f"Task {t['id']} is {was} already" + ("." if s == was else ": reopen it first (\"open\")."))
+            if s == "open" and t.get("removed_by") == "learner":  # (as a reminder they removed: they don't want it)
+                raise PlanError(f"Task {t['id']} was removed by the learner on their Memories page: don't bring it back as it was.")
             if s == "open" and sum(1 for x in data["tasks"] if x.get("status") == "open") >= TASKS_OPEN_MAX:
                 raise PlanError(f"{TASKS_OPEN_MAX} tasks are open already: close or defer some first.")
             new["status"] = s
@@ -1642,6 +1683,12 @@ class Agentic:
         """The learner's removals as lines: "task k1a2b3c: text (removed 5 Dec)"."""
         return [f"{k} {x['id']}: {_clean(x.get('text'), 120)} (removed {_nice(_date(x['closed']))})"
                 for k, x in self._removed_items(data, days)[:n]]
+
+    def _not_removed(self, data, text):
+        """The teacher's add_task or add_reminder refused, as the planner's add is, for a text the learner removed lately."""
+        if self._was_removed(data, text):
+            raise PlanError(f"The learner removed a task or reminder like that on their Memories page in the last {REMOVED_DAYS} "
+                            "days: they don't want it back.")
 
     def _was_removed(self, data, text):
         """Whether a task's text is one the learner removed lately (a task or a reminder), however it is cased or
@@ -2239,6 +2286,10 @@ class Agentic:
                       and t.get("srv") and t["srv"] != self._srv]
             if missed:
                 out["missed_chat"] = self._recap(missed)
+        if not session:  # (before the course: with since_last_time's cap, a section that comes once always fits)
+            recap = self._recap()
+            if recap:
+                out["recent_chat"] = recap
         out["course"] = self._course(st, data)
         # (the plan's and the course's sections are always sent, with a value saying so when there's nothing: one that
         # went away would read "No longer on screen", which they never were; an empty one arrives as a change)
@@ -2258,10 +2309,6 @@ class Agentic:
             out["timeline"] = tl
         out["scratchpad"] = data.get("scratch") or "empty"
         out["reviews"] = self._reviews_line(st)
-        if not session:
-            recap = self._recap()
-            if recap:
-                out["recent_chat"] = recap
         return out
 
     def _tasks_section(self, data, today):
@@ -3610,10 +3657,13 @@ class Agentic:
                 return
             text, rc = self._handin_text(scope, rows, secs, href, data)
             now, upto = _now(), rows[-1]["ts"]
-            # (its id: every answer it took, the wrong ones in full, is the teacher's to look up, tandem_know.res_handin;
-            # left off when the lookup would only say again what the report says: an item marked done, a step's mark)
+            # (its id: what it took, its wrong answers in full, is the teacher's to look up, tandem_know.res_handin, which
+            # lists a long list's first ones (HANDIN_WRONG exercise answers, 15 review or vocabulary ones) and counts the
+            # rest; left off when the lookup would only say again what the report says: an item marked done, a step's mark)
             if any(r["type"] in HANDIN_DETAIL for r in rows):
-                text += "\nEvery answer: get_result handin:" + f"{scope}@{upto:.3f}"
+                wrong = any(r["type"] in ("answer", "review", "vocab") and not r.get("ok") for r in rows)
+                text += ("\nWrong answers in full (of many, the first): " if wrong else "\nDetails: ") + \
+                    f"get_result handin:{scope}@{upto:.3f}"
             # (kept: each page's last few, at most a week old, whose spans since_last_time leaves out; this page's one that
             # was let go is dropped, its work is in this one)
             claims = {k: [c for c in v if c["upto"] > now - 7 * 86400] for k, v in self._claims(data).items()}
@@ -5153,10 +5203,13 @@ class Agentic:
     def _t_remember(self, i):
         """The Learner Mind, called directly with this conversation as the source ("chat:ag:<profile>": the Memories page
         credits Tandem). An asked add names the new memory's id ("Remembered: … (m…)") for the teacher (a later forget
-        by id; the Memories page lists it too); a memory that was there already says so (nothing new to forget)."""
+        by id); a memory that was there already says so (nothing new to forget). The asked add and the forget are the
+        teacher's in Memories' history (mind.TEACHER), each with Undo there: a forget retires, never deletes (a model can
+        mishear "forget that"; only the learner deletes for good)."""
         op = i.get("op") or "add"
         if op == "add" and i.get("type") in ("life", "interest"):
             raise ValueError("Personal facts aren't remembered: only what helps teach them German.")
+        import mind as mind_mod
         mind, src = self.de.mind, "chat:" + self.thread()
         if mind.error:  # (as mind/note answered: the Memories page shows what's wrong with the store)
             raise RuntimeError(mind.error)
@@ -5165,15 +5218,18 @@ class Agentic:
             if not text or len(text) > 400:
                 raise ValueError('An add is one specific sentence in "text" (at most about 240 characters).')
             if i.get("asked"):
-                mid = self.de._remember({"type": i.get("type"), "text": text, "tags": i.get("tags")}, src=src).get("id")
+                mid = self.de._remember({"type": i.get("type"), "text": text, "tags": i.get("tags")}, src=src, via=mind_mod.TEACHER).get("id")
                 return f"Remembered: {text} ({mid})" if mid else f"Already remembered: {text}"
             mind.note({"op": "add", "type": i.get("type"), "text": text, "tags": i.get("tags") or []}, src=src)
             return f"Noted: {text}"
+        if op == "forget":
+            title = mind.retire(str(i.get("id") or ""), by=mind_mod.TEACHER)
+            return f"Retired: {title} (the learner sees in Memories that you took it out, and can undo it)"
         block = {"op": op, "id": i.get("id")}
         if op == "evidence":
             block.update(sign=i.get("sign"), note=_clean(i.get("note"), 300))
         mind.note(block, src=src)
-        return "Forgotten" if op == "forget" else "Evidence noted"
+        return "Evidence noted"
 
     def _day_items(self, s):
         """A container's cards and page cards together, newest (highest number) first."""
@@ -5510,11 +5566,11 @@ COURSE_MAP_HEAD = ("Each unit's page has steps, in the order below, each a card 
                    "content files.")
 COURSE_MAP = {
     # area: words and review
-    "words-review": "- Words: the unit's words, met then typed, in batches of at most their new-words limit a day (course says "
+    "words-review": "- Words: the unit's words, met in batches, typed till right 3 times, up to their new-words limit a day (course: "
                     "what's left today), then kept in Review; the section counts words held there over days. Review: their cards "
                     "(words, their own mistakes, phrases) up to a daily limit, typed or said (look_up review). Vocabulary: every "
-                    "course word, English to German with article and plural, its own strengths: never a review card or a section (look_up "
-                    "vocabulary). The word bank: each level's words beyond its units, in packs learnt as a unit's (look_up word_bank).",
+                    "course word, English to German, article and plural, own strengths: never a review card or a section (look_up "
+                    "vocabulary). The word bank: each level's words beyond its units, in packs learnt like a unit's (look_up word_bank).",
     # area: grammar
     "grammar": "- Grammar: per rule, Explanation then Exercises (Use it tasks too; More practice, Write 10 more below); "
                "a rule's own page: 20 exercises Claude writes. Cheat sheets: blocks with question banks (look_up cheat_sheets). "
@@ -5733,7 +5789,7 @@ are now (course, open_card, tasks, timeline, scratchpad…); get_unit, look_up a
 has and what their results were; Read and Grep the files, when those don't say it.
 - set_current_unit moves the course to where they are (someone who knows some German); then that unit's Check or Test \
 out confirms it. You can't change their settings, exam date or review cards: Settings (#/de/settings) has them; a \
-`words` card adds words to Review. Open pages with open_page, never as links in your text: it checks the address.
+`words` card lets them pick words for Review. Open pages with open_page, never as links in your text: it checks the address.
 Rules the tools can't check:
 - What is already a card of today is one click away for them: say so rather than opening it again just to show it \
 (open_page on it only brings that card forward; each section of a unit is a card of its own, so its grammar stays a \
@@ -5916,7 +5972,9 @@ class Coach:
         self.tutor = _CoachTutor(ag.de.tutor)
         self.root = ag.de.root
         self._prompt = (None, None)  # (local day, prompt)
-        self._held = (None, None)  # (what the message being sent carries, and when its context was put together: _commit)
+        self._held = (None, None, None)  # (what the message being sent carries, when its context was put together, and what
+        # of its since_last_time didn't fit: _commit)
+        self._since_rest = {}  # (since_last_time's lines the last message had no room for: they go with this one, _since_fit)
         self._undo = None  # (what the last message moved, until its answer comes: put back if it never reached the teacher)
         self._brief = None  # (the Learner Mind's brief in today's system prompt: _dossier)
         self._drift = None  # (what today's system prompt says that can change during the day: _written, instructions_now)
@@ -6069,7 +6127,15 @@ class Coach:
         drift = self._instructions_now()
         if drift:  # (the explanation language or the coverage changed during the day: the prompt can't, R45)
             server["instructions_now"] = drift
-        self._held = (held, at)  # (noted in on_turn, once the message went: since_last_time told the work until `at`)
+        # (since_last_time within its cap, after the lines the last message had no room for: what still doesn't fit isn't
+        # told, it goes with the next message)
+        since, left = server.pop("since_last_time", None), {}
+        if self._since_rest:
+            since = _since_join(self._since_rest, since or {})
+        if since:
+            since, left = _since_fit(since)
+            server = {**{k: server[k] for k in ("today", "now") if k in server}, "since_last_time": since, **server}
+        self._held = (held, at, left)  # (noted in on_turn, once the message went: since_last_time told the work until `at`)
         merged = {}
         if "exam_mode" in page:
             merged["exam_mode"] = page.pop("exam_mode")
@@ -6130,7 +6196,7 @@ class Coach:
 
     def _sent(self):
         """Before a message's moves (_commit, then seen_turn): where things stood, for on_turn_lost."""
-        self._undo = {"before": self.ag.cursor(), "held": self._held}
+        self._undo = {"before": self.ag.cursor(), "held": self._held, "rest": self._since_rest}
         self._commit()
 
     def _seen(self):
@@ -6147,6 +6213,7 @@ class Coach:
         if undo and undo.get("ts") is not None:
             held = (undo["held"] or (None, None))[0]
             self.ag.unsee(undo["before"], undo["ts"], held)
+            self._since_rest = undo.get("rest") or {}
 
     def on_resent(self, thread):
         """assistant.py (RESEND_LOST): the message went again by itself in a new session (logged once already): what it
@@ -6157,10 +6224,11 @@ class Coach:
     def _commit(self):
         """The message context_block put together reached the teacher's process: what it carried is noted now (a report
         told, each submission's claim sent, a card reported) and the work until then is told (no report hands it out again)."""
-        held, at = self._held
-        self._held = (None, None)
+        held, at, left = self._held
+        self._held = (None, None, None)
         if held is None:
             return
+        self._since_rest = left or {}
         if held["reported"]:
             self.ag.note_reported(held["reported"])
         for h in held["handed"]:

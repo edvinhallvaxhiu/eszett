@@ -24,6 +24,7 @@ import time
 
 CAP = 3600        # one lookup's answer, characters at most (a section with every part listed fits well under it)
 LIST_MAX = 30     # lines of a catalog
+HANDIN_WRONG = 20  # a submission's wrong exercise answers in full (res_handin; the rest counted): its report's footer says so
 ITEM = 160        # a part's own text, clipped
 # A unit's steps, in the page's order (deutsch.STEPS, with the extra tabs): the order the parts of the course come in.
 ORDER = ("words", "grammar", "read", "sounds", "speak", "write", "check", "real", "testout")
@@ -2089,7 +2090,8 @@ def res_drill(ag, key):
 
 
 def res_handin(ag, key):
-    """A submission (handin:<scope>@<upto>): everything it took, every answer it got wrong (the report names the first few)."""
+    """A submission (handin:<scope>@<upto>): everything it took, the first HANDIN_WRONG answers it got wrong in full (the
+    rest counted; the report names the first few)."""
     m = re.fullmatch(r"([a-z]+(?::[\w./-]{1,100})?)@(\d+(?:\.\d+)?)", key)
     if not m:
         raise ValueError("A submission is handin:<page>@<when>, as its report names it.")
@@ -2111,8 +2113,8 @@ def res_handin(ag, key):
         out.append(f"Wrong ({len(wrong)}): " + "; ".join((f"\"{_clean(r.get('item'), 70)}\" heard as \"{_clean(r.get('answer'), 40) or 'nothing'}\"" if said(r) else
                                                          f"\"{_clean(r.get('item'), 70)}\": they wrote \"{_clean(r.get('answer'), 40)}\", key \"{_clean(r.get('expected'), 40)}\"")
                                                         + (f" ({_clean(r.get('topic'), 30)})" if r.get("topic") else "") + part(r)
-                                                        + (f" [rule {r['point']}]" if r.get("point") else "") for r in wrong[:20])
-                   + (f"; +{len(wrong) - 20} more" if len(wrong) > 20 else ""))
+                                                        + (f" [rule {r['point']}]" if r.get("point") else "") for r in wrong[:HANDIN_WRONG])
+                   + (f"; +{len(wrong) - HANDIN_WRONG} more" if len(wrong) > HANDIN_WRONG else ""))
     out += _review_detail(ag, [r for r in rows if r.get("type") == "review"])
     out += _vocab_detail(ag, [r for r in rows if r.get("type") == "vocab"])
     learnt = [w for r in rows if r.get("type") == "words" for w in (r.get("learnt") or []) if isinstance(w, str)]

@@ -314,7 +314,8 @@ def run(tmp, args):
     now = time.time()
     st = json.loads((prog / "state.json").read_text(encoding="utf-8"))
     st["mistakes"] = {"Perfekt": {"n": 1, "last": now - 80 * 86400, "hits": [now - 80 * 86400], "tries": [[int(now - i * 3600), 1] for i in range(6)]},
-                      "Genitiv": {"n": 1, "last": now - 80 * 86400, "hits": [now - 80 * 86400], "tries": [[int(now - i * 3600), 1] for i in range(10)]}}
+                      "Genitiv": {"n": 1, "last": now - 80 * 86400, "hits": [now - 80 * 86400], "tries": [[int(now - i * 3600), 1] for i in range(10)]},
+                      "Akkusativ": {"n": 2, "last": now - 120 * 86400, "hits": [now - 120 * 86400], "tries": [[int(now - 86400), 1], [int(now - 2 * 86400), 1]]}}
     (prog / "state.json").write_text(json.dumps(st), encoding="utf-8")
     (prog / "cards.json").write_text(json.dumps({
         "m:a": {"id": "m:a", "kind": "mistake", "topic": "Perfekt", "streak": 3, "retired": now, "lapses": 0},
@@ -323,7 +324,26 @@ def run(tmp, args):
     g2 = de.mind.add("gap", "Forgets the Genitiv after wegen.", tags=["topic:Genitiv"])["id"]
     g3 = de.mind.add("gap", "Mixes up the Genitiv articles.", tags=["topic:Genitiv"])["id"]
     de.mind.pin(g3, True)
+    # (a gap fixed and no longer met: nothing for it in GAP_QUIET days, the records against it, though only 2 right lately)
+    g4, g5, g6, g7 = (de.mind.propose([{"type": "gap", "text": t, "tags": [tag]}], "pg:a", "ingest")[0] for t, tag in (
+        ("Uses the dative after durch.", "topic:Akkusativ"), ("Uses the dative after für.", "topic:Akkusativ"), ("Mixes up the Konjunktiv forms.", "topic:Konjunktiv"),
+        ("Uses the dative after ohne.", "topic:Akkusativ")))
+    old = M._iso(now - (M.GAP_QUIET + 10) * 86400)
+
+    def aged(data):
+        for x in data["items"]:
+            if x["id"] in (g4, g5, g6, g7):
+                x["created"] = old
+                for e in x["evidence"]:
+                    e["ts"] = M._iso(now - 20 * 86400) if x["id"] == g5 else "a hand edit" if x["id"] == g7 else old
+    de.mind._mutate(aged, "process:t", "t")
     res = de.mind.recompute()
+    check(g4 in res["resolved"] and de.mind.item(g4)["reason"] == "resolved" and f"no sign of it in {M.GAP_QUIET} days" in de.mind.item(g4)["detail"]
+          and g5 not in res["resolved"] and g6 not in res["resolved"] and g7 not in res["resolved"],
+          f"a gap with nothing for it in {M.GAP_QUIET} days and the app's records against it is resolved; not one seen lately, nor one the records say nothing about, "
+          "nor one whose evidence has a time that can't be read (review mind:4)")
+    de.mind.forget(g7)  # (its unreadable time would follow it into the exports checked below)
+    check(f"nothing for it in {M.GAP_QUIET} days and the records against it" in M.SCHEMA_MD.format(version=1, quiet=M.GAP_QUIET), "…and the schema says so")
     check(g1 in res["resolved"] and de.mind.item(g1)["reason"] == "resolved" and de.mind.item(g1)["superseded_by"], "a fixed unprotected gap is resolved into a strength")
     check(g2 in res["resolved"] and de.mind.item(g2)["reason"] == "resolved", "a fixed gap the learner told it about is resolved too")
     check(g3 not in res["resolved"] and de.mind.item(g3)["status"] == "stable" and "asked" not in res, "a pinned one stays, and nothing is asked")
@@ -553,7 +573,9 @@ def _run_worker(tmp, fake, M):
     pg_session(prog, "20261101-110000-bbbb", memo={"done": time.time()})  # learnt from already
     (prog / "sessions" / "20261101-120000.json").write_text(json.dumps({
         "id": "20261101-120000", "ts": time.time(), "title": "Beim Arzt", "mode": "mission", "level": "A2", "minutes": 6,
-        "stats": {"turns": 5, "words": 40}, "turns": [{"who": "partner", "text": "Was fehlt Ihnen?"}, {"who": "you", "text": "Ich habe Kopf weh."}],
+        "stats": {"turns": 5, "words": 40}, "turns": [{"who": "partner", "text": "Was fehlt Ihnen?"}, {"who": "you", "text": "Ich habe Kopf weh.", "how": {"mode": "typed"}},
+                                {"who": "partner", "text": "Seit wann?"}, {"who": "you", "text": "Seit gestern.", "how": {"mode": "said", "help": {"en": True}}},
+                                {"who": "partner", "text": "Gute Besserung!"}, {"who": "you", "text": "Danke schön."}],
         "debrief": {"summary": "Good effort.", "errors": [{"you_said": "Ich habe Kopf weh", "better": "Ich habe Kopfweh", "why": "", "topic": "Komposita"}],
                     "strengths": ["asks questions"], "band": 2.1, "band_why": "A2-", "next_focus": "Perfekt", "english_words": 0}}), encoding="utf-8")
     (prog / "writing" / "20261101-130000.json").write_text(json.dumps({
@@ -584,6 +606,9 @@ def _run_worker(tmp, fake, M):
     call = fake.calls[-1]
     check(all(r in call["prompt"] for r in ("[pg:20261101-100000-aaaa]", "[talk:20261101-120000]", "[write:20261101-130000]", "[obs0]", "[obs1]")),
           "the prompt has every record and the observations")
+    check("LEARNER [typed]: Ich habe Kopf weh." in call["prompt"] and "LEARNER [after its English shown]: Seit gestern." in call["prompt"]
+          and "LEARNER: Danke schön." in call["prompt"] and "such turns are weak evidence of how they speak" in call["prompt"],
+          "a conversation's record marks its typed and helped turns, as the feedback writer's transcript does, and says they aren't speech (review mind:3)")
     check(call["tools"] == ("Read",) and call["allow"] and all(a.startswith("Read(//") and a.endswith("/**)") for a in call["allow"])
           and call["model"] == "sonnet" and call["effort"] == "low", "ingest: the background model (sonnet by default), effort low, Read on the learner's folder only")
     check(gap in call["prompt"] and "learner-confirmed" in call["prompt"], "the prompt has the model with ids and trust")
@@ -701,6 +726,26 @@ def _run_worker(tmp, fake, M):
     check(d["last_lint"] and d["ingests_since_lint"] == 0, "lint resets the ingest count")
     check(not any(q["type"] == "question" for q in d["items"]), "an ask from a model is dropped: no question")
     check("ask" not in call["schema"]["properties"]["ops"]["items"]["properties"]["op"]["enum"], "lint's schema has no ask")
+    # (review mind:7: what Claude judged and left isn't asked about again every day; an item changed since is)
+    fake.answer = {"ops": []}
+    rel = de.mind.propose([{"type": "works", "text": "Recently, slow train announcements kept them listening."}], "pg:l3", "ingest")[0]
+
+    def lint():
+        n = len(fake.calls)
+        de.mind.enqueue("lint", "tidy")
+        due(de)
+        de.mind._step()
+        return len(fake.calls) - n
+    first, again = lint(), lint()
+    said = de.mind.data()["log"][-1]["summary"]
+    left = [f for f in de.mind.findings() if f[1]]
+    if left:
+        de.mind.edit(left[0][1][0], text="Changed by the learner after lint: " + de.mind.item(left[0][1][0])["text"][:80])
+    changed = lint()
+    asked = fake.calls[-1]["prompt"].split("FINDINGS")[1].split("THE FLAGGED")[0] if changed else ""
+    check(any(rel in f[1] for f in left) and first == 1 and again == 0 and "asked about before" in said and changed == 1
+          and left[0][1][0] in asked and not any(f[1] and left[0][1][0] not in f[1] and f"- {f[0]}: {', '.join(f[1])}" in asked for f in left),
+          f"lint asks Claude once about findings it left as they were (lint_asked), not every day; one whose item changed is asked again, alone ({first}, {again}, {changed})")
 
     # Decay: old weak drafts retired, old retired items dropped, a dated goal past its date retired; .bak; lint is scheduled after 5 ingests.
     old = M._iso(time.time() - 40 * 86400)
@@ -1698,6 +1743,22 @@ def _run_page(tmp, fake):
         check(False, "restore refuses an item that isn't retired")
     except ValueError:
         check(True, "restore refuses an item that isn't retired")
+
+    # The teacher's changes at the learner's word (mind.TEACHER): Memories names it in the history and on the chip (mind.js
+    # who, trust), run in node (review mind:5).
+    import subprocess
+    import mind
+    mj = (HERE.parent / "static" / "js" / "mind.js").read_text(encoding="utf-8")
+    cut = lambda head, end: mj[mj.index(head):mj.index(end, mj.index(head)) + len(end)]
+    js = (cut("const human = ", ";\n") + cut("export function trust(", "\n}\n").replace("export ", "") + cut("const who = ", "\n};\n")
+          + "console.log(JSON.stringify([who(%s), trust({verified: [{by: 'human:t'}], generated: {by: %s}})[1], trust({verified: [{by: 'human:t'}], generated: {by: 'human:t'}})[1]]));"
+          % (json.dumps(mind.TEACHER), json.dumps(mind.TEACHER)))
+    try:
+        got = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30).stdout)
+    except Exception as e:
+        got = repr(e)
+    check(got == ["Your teacher in Tandem", "From you, via your teacher", "From you"],
+          f"Memories: a change by Tandem's teacher is named so in an item's history, and a memory it added when asked says so ({got})")
 
     # Import: our own OKF bundle is evidence on the same ids (nothing new, retired stays retired); Claude-format files
     # and pasted text arrive as drafts; unknown keys go into extra; blocked text stays out.

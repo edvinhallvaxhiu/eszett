@@ -1,6 +1,6 @@
 // App start: layout, theme, routes, the event stream and the assistant.
 import { $, store, route, render, hydrateIcons, refreshBadges, setupFade, setupDropdowns, ICONS, APP, modKey, isMac } from "./core.js";
-import { initAssistant, onAssistantEvent } from "./assistant.js";
+import { initAssistant, onAssistantEvent, resyncAssistant } from "./assistant.js";
 import { connectEvents } from "./events.js";
 import { initTeacherMode, loadTeacherWindow, isTeacherMode, applyWidth, TEACHER_MIN, PANE_MIN } from "./teacher-mode.js";
 
@@ -159,7 +159,7 @@ const profileReady = APP !== "language" || await import("/language/js/profiles.j
 });
 if (profileReady) {
   if (APP === "language") loadTeacherWindow(); // (Tandem's window state is the learner's: their keys, now they're known)
-  connectEvents(onAssistantEvent);
+  connectEvents(onAssistantEvent, resyncAssistant);
   initAssistant();
   window.addEventListener("hashchange", render);
   render();

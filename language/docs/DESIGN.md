@@ -677,7 +677,11 @@ it remembers from earlier sessions.
 - **Memories.** When a session ends, the Learner Mind's background maintainer (`language/app/mind.py`) learns from it, with the
   teacher's proposals on the wrap-up card: only what helps teach German (recurring errors, strengths, what works and
   doesn't, how they want to be taught, language goals), never personal facts. Nothing waits for the learner; they may
-  edit, pin or forget anything in Memories. Every new session's teacher gets it.
+  edit, pin or forget anything in Memories. Every new session's teacher gets it. A gap the app's records show fixed
+  retires by itself as resolved (unless pinned): 5 or more right and none wrong in 14 days, or, for one no longer met,
+  no evidence for it in 90 days (`GAP_QUIET`), none wrong in 14 and the records (right answers, mistake cards mastered)
+  more against it than for it. Its daily tidy-up (lint) asks Claude only about what it hasn't judged before as it
+  stands, so a finding it left alone is not a call every day.
 - **What a card books.** A graded card is evidence for its skill at its level: well done shows that level, a weak
   result a bit below it, an easy card done well nothing. Only the part of its score above what guessing gives counts
   (`playground.py _chance`: an item picked from two options is half right by chance, so half right shows nothing; a
@@ -697,7 +701,8 @@ The sidebar's **Tandem** (`#/de/tandem`): one endless conversation (thread `ag:<
 `language/app/agentic.py`) with a teacher who leads the learner through the course. The chat is the page, and whatever
 the teacher opens (the router's page area) shows beside it, in the right part of the main area
 (`static/js/teacher-mode.js`). The teacher acts only through tools (open a page, give, change or repeat a card of its
-own, mark sections done, change its plan, remember something in the Learner Mind, search its cards), served by an MCP
+own, mark sections done, change its plan, remember something in the Learner Mind (what it adds or takes out at
+the learner's word shows on Memories with Undo: it retires a memory, never deletes one), search its cards), served by an MCP
 shim (`language/app/tandem_tools.py`) that calls back into the app with a per-start secret; each call is applied at
 once on the server and answered in the same turn. Its own cards live in a hidden Playground session per day
 (`ag-YYYYMMDD`), indexed in `agentic/cards.md`. It hears "[App]" reports of what the learner finished; closing a page

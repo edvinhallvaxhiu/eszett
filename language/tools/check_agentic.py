@@ -1471,6 +1471,30 @@ def context(tmp, A, day):
     check("Didn't fit this time: " in b and "says (they come with the next message" in b, f"…and it ends saying what didn't fit (critic 148) ({b[-200:]!r})")
     b, _, _, _, _ = de.context_block({"page": {"text": "Wort " * 5000}}, "Unit", "", {}, "")
     check(len(b) <= 8000 + 60, f"the tutor's cap is unchanged ({len(b)})")
+    # A since_last_time past its cap isn't cut and lost (tandem-context:2): its last lines wait for the next message, which
+    # brings them first; the sections that come once always fit, so "Didn't fit" (they come next time) is true of all.
+    check(A.PAGE_BIG_CAP + A.SINCE_CAP + A.RECAP_CHARS + 1000 <= A.CONTEXT_CAP
+          and list(A.SECTION_ORDER[:5]) == ["today", "now", "since_last_time", "missed_chat", "recent_chat"],
+          "exam_mode, since_last_time and a recap at their caps fit in the block, before everything else")
+    real_since = ag._since
+    work = [f"Mon 10:{i:02d}: Grammar exercise {i}, " + "ein langer Satz " * 12 for i in range(30)]
+    ag._since = lambda st, data, held: {"their_work": list(work), "where_they_stand": [f"A1 unit {i} (a1-{i:02d}): words open; " + "grammar open, 40% of 80%; " * 20 for i in range(2, 9)]}
+    b1, _, sent1, _, _ = coach.context_block(page, "Unit", "", {}, "", session="s1")
+    s1 = b1[b1.find("since last time:"):b1.find("\ncourse:")]
+    coach.on_turn("ag:t", "user", "erst", None)
+    ag._since = lambda st, data, held: {"where_they_stand": ["A1 unit 8 (a1-08): words ready"]}
+    b2, _, _, _, _ = coach.context_block(page, "Unit", "", {}, "", session="s1")
+    coach.on_turn("ag:t", "user", "zweit", None)
+    ag._since = lambda st, data, held: {}
+    b3, _, sent3, _, _ = coach.context_block(page, "Unit", "", {}, "", session="s1")
+    ag._since = real_since
+    told = [w[:15] for w in work if w[:15] in b1 or w[:15] in b2]
+    check("since_last_time" in sent1 and len(s1) <= A.SINCE_CAP and "didn't fit: they come with the next message" in s1
+          and "(cut)" not in b1 and "Mon 10:00" in s1 and "Mon 10:29" not in s1,
+          f"a since_last_time past its cap: its first lines go, the rest named as coming with the next message ({len(s1)})")
+    check(len(told) == 30 and "Mon 10:29" in b2 and not any(w[:15] in b1 and w[:15] in b2 for w in work)
+          and "a1-08): words open" not in b1 + b2 and "a1-08): words ready" in b2 and "a1-07): words open" in b2 and "since_last_time" not in sent3,
+          f"…the next message brings them first, none twice, a unit's newer standing in place of its older; then nothing is left ({len(told)})")
     b, kind_off, _, _, _ = coach.context_block(None, "Unit", "", {}, "", session="s1")
     check("course" in b and kind_off == "full", "page context switched off: the server's sections still go")
 
@@ -1864,6 +1888,20 @@ def mind_more(tmp, A, fake):
     check(m and any(e.get("src") == "chat:ag:t" for e in items[m.group(1)]["evidence"]), "…credited to Tandem's conversation (chat:ag:t)")
     check(ag.tool("remember", {"asked": True, "type": "gap", "text": "Mixes up der and den"})["text"] == "Already remembered: Mixes up der and den",
           "…the same again: already remembered (nothing for Undo to take away)")
+    # (review mind:5, tandem-prompt-tools:5: Memories shows the teacher made it, with Undo; a forget retires, Undo brings it back)
+    hist = mind.history(m.group(1)) if m else []
+    check(m and items[m.group(1)]["generated"]["by"] == "teacher:tandem" and hist and hist[-1]["by"] == "teacher:tandem" and hist[-1]["before"] is None
+          and any(str(v.get("by")).startswith("human:") for v in items[m.group(1)]["verified"]),
+          "…its history line and its making are the teacher's (Memories: \"Your teacher in Tandem\", with Undo), still the learner's word")
+    r = ag.tool("remember", {"op": "forget", "id": m.group(1) if m else ""})
+    x = mind.item(m.group(1)) if m else {}
+    h = mind.history(m.group(1))[0] if m else {}
+    check(r["text"].startswith("Retired: ") and "can undo it" in r["text"] and x.get("status") == "deprecated" and x.get("reason") == "rejected"
+          and h.get("by") == "teacher:tandem" and h.get("op") == "retire" and h["before"]["status"] == "stable" and not h.get("redacted"),
+          f"the teacher's forget retires the memory, with a history line that is the teacher's, never deleting it ({r['text']})")
+    mind.undo(h.get("hid"))
+    check(mind.item(m.group(1))["status"] == "stable", "…and its Undo on Memories brings it back as it was")
+    check(ag.tool("remember", {"op": "forget", "id": "mnothing"})["isError"], "…a forget of no such memory is refused")
     check(ag.tool("remember", {"type": "works", "text": "Short cards"})["text"] == "Noted: Short cards", "a note: noted")
     de.post("action/remember", {"type": "goal", "text": "B1 by June"})
     x = next(x for x in mind.data()["items"] if x["text"] == "B1 by June")
@@ -3966,6 +4004,47 @@ const out = {};
     out.stray = told.map((t) => t.split("\n").filter((l) => l.startsWith("- ")).map((l) => l.slice(2)));
     out.stray_says = told.map((t) => /give_card/.test(t) && /Don't mention it/.test(t));
   }
+  // Two queued reports merged: the earlier's where lines stay, but for one the later repeats (review tandem-context:1).
+  {
+    eval(line("const whereKey") + fn("function mergeReports(") + `
+      out.merged = mergeReports("[App] The learner finished:\\n- Check a1-02\\nWhere it stands now:\\n- A1 unit 2 (a1-02): Check done\\n- Prüfung A1: 1 of 5 parts passed (written 80%); not yet: Lesen",
+                                "[App] The learner finished:\\n- Lesen\\nWhere it stands now:\\n- Prüfung A1: 2 of 5 parts passed (written 80%, Lesen 70%); not yet: Hören");
+      out.merged_bare = mergeReports("[App] The learner finished:\\n- a\\nWhere it stands now:\\n- A1 unit 2 (a1-02): x", "[App] The learner finished:\\n- b");`);
+  }
+  // The event stream back after a server restart (review frontend-ux:4): a reply whose end it missed is over, Tandem's
+  // filled in from the log and the queue going on; one the server still gives is taken up again; nothing while a message
+  // is on its way. And events.js: onReconnect once a dropped stream is back, a stream given up on opened again.
+  {
+    let busy = true, status = { assistant: { busy: false, thread: null } };
+    const calls = [], chat = { get busy() { return busy; }, sentHere: true };
+    const api = async (u) => { calls.push(u); return status; };
+    const cur = { role: "assistant", parts: [{ kind: "text", text: "Hal" }], pending: true, live: true };
+    const T = { entries: [{ role: "user", text: "hi" }, cur], current: cur }, thread = () => T, shown = "ag:t", isAg = (k) => String(k).startsWith("ag:");
+    let busyThread = "ag:t", planHold = null, sending = 1;
+    const dirtyEntries = new Set(), clearPending = () => calls.push("clear"), persist = () => {}, renderChat = () => {}, sendQueued = () => calls.push("queued");
+    const recoverReplies = async (k) => calls.push("recover " + k), setBusy = (b) => { busy = b; if (!b) busyThread = null; };
+    eval(fn("export async function resyncAssistant(") + `globalThis.R = resyncAssistant; globalThis.RS = (n) => { sending = n; };`);
+    await R();
+    const whileSending = [busy, calls.length];
+    RS(0);
+    await R();
+    out.resync = [whileSending, busy, cur.meta, !!cur.live, !!cur.pending, T.current, calls.filter((c) => c !== "/api/status")];
+    const cur2 = { role: "assistant", parts: [], pending: true, live: true };
+    T.entries.push({ role: "user", text: "noch" }, cur2); T.current = cur2; busy = true; busyThread = "ag:t";
+    status = { assistant: { busy: true, thread: "ag:t" } };
+    await R();
+    out.resync_live = [busy, !!cur2.resumed, cur2.meta || null];
+    const ev = fs.readFileSync(root + "/static/js/events.js", "utf8"), made = [];
+    let reconnects = 0;
+    class EventSource { constructor() { this.readyState = 0; made.push(this); } addEventListener() {} static CLOSED = 2; }
+    const document = { dispatchEvent() {} }, later = (f) => f();
+    eval(ev.slice(ev.indexOf("export function connectEvents("), ev.indexOf("\n}\n", ev.indexOf("export function connectEvents(")) + 2).replace(/^export /, "").replace(/setTimeout\(/g, "later(")
+      + `connectEvents(() => {}, () => reconnects++);`);
+    made[0].onopen();
+    made[0].onerror(); made[0].onopen();
+    made[0].readyState = 2; made[0].onerror(); made[1].onopen();
+    out.reconnect = [reconnects, made.length];
+  }
   // A clipped note on a pill's title goes (finding 19).
   {
     eval(line("const bareTitle") + `out.bare = bareTitle("Ein Tag in der Stadt (no window of the app is open right now: it shows");`);
@@ -4099,6 +4178,12 @@ def page_logic(A):
         a = {"error": repr(e)}
     check(a.get("stray") == [["Your teacher is putting that on a card"]] and a.get("stray_says") == [True],
           f"a stray block: the learner's chat shows a neutral line, the instruction to give_card is the teacher's alone (22) ({a.get('stray')})")
+    check(a.get("merged") == "[App] The learner finished:\n- Check a1-02\nThe learner finished:\n- Lesen\nWhere it stands now:\n- A1 unit 2 (a1-02): Check done\n- Prüfung A1: 2 of 5 parts passed (written 80%, Lesen 70%); not yet: Hören"
+          and a.get("merged_bare") == "[App] The learner finished:\n- a\nThe learner finished:\n- b\nWhere it stands now:\n- A1 unit 2 (a1-02): x",
+          f"two reports queued behind one answer go as one: the earlier's \"Where it stands now\" lines stay, only one the later repeats goes by the later's (tandem-context:1) ({a.get('merged')!r}, {a.get('merged_bare')!r})")
+    check(a.get("resync") == [[True, 0], False, "Interrupted", False, False, None, ["clear", "recover ag:t", "queued"]]
+          and a.get("resync_live") == [True, True, None] and a.get("reconnect") == [2, 2],
+          f"the event stream back after a server restart: a reply whose end it missed is over (Tandem's filled in from the log, the queue goes on), one still coming is taken up again, nothing while a message is on its way; a dropped stream says it's back, one given up on is opened again (frontend-ux:4) ({a.get('resync')}, {a.get('resync_live')}, {a.get('reconnect')})")
     check(a.get("bare") == "Ein Tag in der Stadt", "a pill's title loses a note an older log clipped mid-way (19)")
     check(a.get("failed") == [[True, False], True], "a picture card that never showed: its pill goes from the window's saved replies and from Earlier messages (C6)")
     check(a.get("trim_busy") is False and a.get("trim_entries_busy") == 6 and a.get("trim_after") == ["| u3 a3", False],
@@ -4786,6 +4871,12 @@ def memory_and_reset(tmp, A, day, fake, real_spawn):
     check(any(x.startswith("Removed by the learner lately (don't bring back as it was): ") and "A short card on sein" in x
               and "Bring back greetings" in x for x in sec.get("tasks", [])),
           "…and the tasks keep saying what the learner removed lately, after since_last_time told it once (49)")
+    r = ag.apply_plan([{"op": "task", "id": t_mine, "status": "open"}, {"op": "task", "text": "a short card on SEIN."},
+                       {"op": "remind", "text": "Bring back greetings!", "in_days": 3}])
+    check(not r["applied"] and len(r["refused"]) == 3 and "removed by the learner on their Memories page" in r["refused"][0]["why"]
+          and all("they don't want it back" in x["why"] for x in r["refused"][1:])
+          and next(t for t in ag.data()["tasks"] if t["id"] == t_mine)["status"] == "dropped",
+          f"…the teacher can't reopen a task the learner removed, nor add it or a removed reminder again under the same words (tandem-prompt-tools:3) ({r['refused']})")
     check(bool(raises(lambda: de.post("ag/memory/remove", {"kind": "task", "id": t_mine}), ValueError, "closed already"))
           and bool(raises(lambda: de.post("ag/memory/remove", {"kind": "note", "id": "x"}), ValueError)), "…refuses a closed item and another kind")
     for name, text in (("AG_PROMPT", A.AG_PROMPT), ("PLAN_SYSTEM", A.PLAN_SYSTEM)):
@@ -6748,10 +6839,10 @@ def words_review(tmp, A, day):
 
     # The prompt's map and the statements corrected in place.
     m = A.COURSE_MAP["words-review"]
-    check(all(x in m for x in ("new-words limit a day", "their own mistakes, phrases", "daily limit", "article and plural", "never a review card or a section",
+    check(all(x in m for x in ("met in batches, typed till right 3 times", "new-words limit a day", "their own mistakes, phrases", "daily limit", "article and plural", "never a review card or a section",
                                "look_up review", "look_up vocabulary", "look_up word_bank")) and not re.search(r"[abc][12]-\d\d", m) and m.count("\n") == 0,
-          "the map's words line: Words in daily batches, Review's kinds of card and limit, Vocabulary apart (articles, plurals, no section), the word bank, their lookups")
-    check("no Again in its last 3 answers and not set aside" in A.AG_PROMPT and "a word bank pack" in A.AG_PROMPT
+          "the map's words line: Words met in batches, typed till right 3 times, the daily limit apart (tandem-prompt-tools:5), Review's kinds of card and limit, Vocabulary apart (articles, plurals, no section), the word bank, their lookups")
+    check("no Again in its last 3 answers and not set aside" in A.AG_PROMPT and "a word bank pack" in A.AG_PROMPT and "`words` card lets them pick words for Review" in A.AG_PROMPT
           and "waiting for the next days' new words" in A.AG_PROMPT and all(f in A.AG_PROMPT for f in ("reviews.jsonl", "vocab.json", "answers.jsonl", "log.jsonl")),
           "the prompt: a set-aside word isn't held, a word bank pack is submitted, words waiting for the next days don't send them back, the progress files named")
     od = json.dumps(next(t for t in A.TOOLS if t["name"] == "open_page"))
@@ -7111,6 +7202,16 @@ def _check_tests_area(tmp, A, day):
     check(rows[0].get("point") == it["point"] and "point" not in rows[1], "…the answers keep their rule (a malformed one is dropped)")
     hr = call("get_result", id=out["text"].split("get_result ")[-1].strip().rstrip(".)"))["text"] if "get_result handin:" in out["text"] else ""
     check(f"[rule {it['point']}]" in hr, f"…the submission's detail names each wrong answer's rule ({hr[:200]!r})")
+    de.post(f"mix/{m0}/answer", {"i": 0, "ok": True, "item": "r ___", "answer": "c", "expected": "c", "topic": "T"})
+    right = ag.handin(f"mix:{m0}")["text"]
+    for i in range(K.HANDIN_WRONG + 2):
+        de.post(f"mix/{m0}/answer", {"i": i, "ok": False, "item": f"w{i} ___", "answer": "a", "expected": "b", "topic": "T"})
+    out = ag.handin(f"mix:{m0}")
+    hr = call("get_result", id=out["text"].split("get_result ")[-1].strip().rstrip(".)"))["text"] if "get_result handin:" in out["text"] else ""
+    check("\nWrong answers in full (of many, the first): get_result handin:" in out["text"] and "Every answer" not in out["text"]
+          and f"Wrong ({K.HANDIN_WRONG + 2}): " in hr and "; +2 more" in hr and f'"w{K.HANDIN_WRONG - 1} ___"' in hr and f'"w{K.HANDIN_WRONG} ___"' not in hr
+          and "\nDetails: get_result handin:" in right and "Wrong answers in full" not in right,
+          f"…the submission's footer says what its lookup gives: the wrong answers in full, of many the first {K.HANDIN_WRONG} and a count; with none wrong, details alone (tandem-prompt-tools:4) ({out['text'][-90:]!r}, {right[-60:]!r}, {hr[:120]!r})")
     check(not call("open_page", href=f"#/de/mix/{m0}?try={mt}")["isError"] and call("open_page", href=f"#/de/mix/{m0}?try=1")["isError"]
           and "point: d.items[i].point" in js["mix.js"], "…a past review opens as they saw it; one that never was is refused; mix.js sends each answer's rule")
 

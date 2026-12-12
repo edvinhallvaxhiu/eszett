@@ -2996,13 +2996,13 @@ class DeutschAPI:
         return next((x for x in self.mind.data().get("items") or [] if x.get("status") != "deprecated" and x.get("type") == kind
                      and _norm_text(x.get("text")) == said), None)
 
-    def _remember(self, req, src="chat"):
+    def _remember(self, req, src="chat", via=None):
         """A ```mind add the learner asked for ("asked": true): theirs, so it's a memory at once and Undo can forget it. -> {id},
         none when it was known already (Undo then mustn't remove what was there before). src: the conversation it came
-        from (Tandem's remember tool names its thread: "chat:ag:<profile>")."""
+        from (Tandem's remember tool names its thread: "chat:ag:<profile>"); via: who wrote it down (Mind.add)."""
         kind, text = str(req.get("type") or ""), _plain(req.get("text"), 400)
         tags = [str(t)[:60] for t in req.get("tags") or [] if isinstance(t, str)][:8] if isinstance(req.get("tags"), list) else []
-        out = self.mind.add(kind, text, tags=tags, src=src)
+        out = self.mind.add(kind, text, via=via, tags=tags, src=src)
         return {"id": out.get("id") if out.get("created") else None}  # (Mind.add's own word on whether it was new)
 
     def _unnote(self, req):
