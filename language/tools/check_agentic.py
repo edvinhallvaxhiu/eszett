@@ -1030,7 +1030,7 @@ def plan_memory(tmp, A, day):
         pp = ag._planner_prompt(day.d.isoformat(), ag.sweep())
         check(f"{x}: Come back to the reading" in pp and "never due while they were here" in pp and "reminders_expired" in pp,
               "a reminder that expired while they were away is in the planner's prompt (50)")
-        check(re.search(r"\nNOW: [^\n]*; studied today \d+ of their 60 min\n", pp) and 'sized to their daily goal (in NOW): 2 for 20 min, 3 or 4 for an hour' in A.PLAN_SYSTEM, "the planner is given their daily goal and sizes the day's tasks to it")
+        check(re.search(r"\nNOW: [^\n]*; studied today \d+ of their 60 min\n", pp) and 'filling about their daily goal (in NOW): 2 for 20 min, 3 or 4 for an hour' in A.PLAN_SYSTEM, "the planner is given their daily goal and fits the day's tasks, their number and minutes, to it")
         import deutsch
         de.mind.set_exam("Goethe", "B1", (dt.date.today() + dt.timedelta(days=20)).isoformat(), ["Sprechen"])
         pp = ag._planner_prompt(day.d.isoformat(), ag.sweep())
