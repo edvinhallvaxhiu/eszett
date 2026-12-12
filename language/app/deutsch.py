@@ -74,7 +74,7 @@ ACTION_MINUTES = (20, 40, 60, 90)  # the daily time
 SESSION_MINUTES = (10, 20, 30, 45, 60)  # a Playground session (Playground.new)
 ACTION_PAGES = {"": "Today", "path": "Course", "review": "Review", "review/cards": "Review", "vocab": "Vocabulary", "grammar": "Grammar", "grammar/cards": "Explainers", "grammar/sheets": "Cheat sheets", "tests": "Practice tests",
                 "speak": "Speak", "input": "Listen & read", "write": "Write", "playground": "Playground", "drills": "Saved",
-                "progress": "Progress", "mind": "Memories", "mind/wiki": "Memories", "settings": "Settings"}
+                "progress": "Progress", "mind": "Memories", "mind/wiki": "Memories", "settings": "Settings", "placement": "Find my level"}
 SETTINGS = {
     "daily_minutes": 60,     # the Today plan's budget
     "daily_reviews": 50,     # the most cards Review asks in a day unless they ask for more (0: no limit)
@@ -125,6 +125,12 @@ TESTOUT_GOALS = 4
 TESTOUT_S = (21.0, 35.0)
 TESTOUT_PARTS = ("check", "speak", "write")
 TESTOUT_MIN_TURNS = 5  # the speaking part: at least this many learner turns (the page says 5 to 8)
+# Find my level (placement.js, DESIGN §3): PLACE_ITEMS a level from A1 up, every third a word (4 of 12), the rest the
+# units' grammar; a level passes at PLACE_PASS (the written level test's mark) and the first one not passed ends it.
+# Today offers it while the learner is on the first unit with fewer than PLACE_OFFER_CARDS cards and hasn't taken it.
+PLACE_ITEMS = 12
+PLACE_PASS = 0.75
+PLACE_OFFER_CARDS = 100
 # The Speak step's drills (speak-drills.json): the mission's lines said aloud, the rescue phrases, sentences said in
 # German from their English, the unit's dialogue spoken, the short talk. The page runs them (what Whisper heard against
 # the sentence, no Claude) and posts each result, kept as posted when it's small enough.
@@ -852,6 +858,56 @@ class DeutschAPI:
         clear = sum(1 for u in units if self._clear(st, u))
         return m["level"], clear / max(1, len(units))
 
+    # -- Find my level: a placement test from the units' own items, no Claude call (DESIGN §3) -------------------------
+
+    def placement_items(self, lvl, rnd=random):
+        """One level's items: PLACE_ITEMS slots spread over its written units in order (slot k on the unit at its share of
+        the level, so 12 units get one each), every third a word, the rest a grammar exercise. Each {unit, topic, ex}: an
+        exercise of the unit's own, held out of its step where the point has some, never a free one (Claude marks those),
+        its explanation left out; or {unit, topic: "Wortschatz", word: {de, en, pos}}, not a number (as the Check)."""
+        units = [u for u in self.order if self.meta[u]["level"] == lvl and self.unit(u)]
+        out = []
+        for k in range(PLACE_ITEMS if units else 0):
+            uid = units[min(len(units) - 1, int((k + 0.5) * len(units) / PLACE_ITEMS))]
+            u = self.unit(uid)
+            words = [w for w in u.get("words") or [] if w.get("pos") != "num" and w.get("de") and w.get("en")]
+            g = rnd.choice(u["grammar"]) if u.get("grammar") else {}
+            mine = [(i, e) for i, e in enumerate(g.get("exercises") or []) if isinstance(e, dict) and e.get("type") != "free"]
+            exs = [e for i, e in mine if i >= CORE_EXERCISES] or [e for _, e in mine]
+            if (k % 3 == 1 or not exs) and words:
+                w = rnd.choice(words)
+                out.append({"unit": uid, "topic": "Wortschatz", "word": {x: w[x] for x in ("de", "en", "pos") if w.get(x)}})
+            elif exs:
+                out.append({"unit": uid, "topic": g["title"], "ex": {x: v for x, v in rnd.choice(exs).items() if x != "explain"}})
+        return out
+
+    def placement_result(self, st, answers):
+        """Find my level's result from its answers ({level: [[unit, ok], …]}, as the page took them): each level's right of
+        n, the levels passed in order from A1 at PLACE_PASS, stopping at the first not passed (or not taken). `level`: the
+        last passed (None: not even A1); `unit`, where to start: in the level it stopped at, the first unit with an item
+        missed (the ones before it held), else that level's first unit; with every level passed, C1's first missed, else
+        its last unit; a unit whose Check is passed already gives way to the next that isn't. Changes nothing."""
+        levels, reached, stop, got = {}, None, None, []
+        for L in LEVELS:
+            rows = answers.get(L) if isinstance(answers, dict) else None
+            got = [(r[0], bool(r[1])) for r in rows if isinstance(r, (list, tuple)) and len(r) == 2 and r[0] in self.meta
+                   and self.meta[r[0]]["level"] == L] if isinstance(rows, list) else []
+            if not got:
+                stop = L
+                break
+            right = sum(ok for _, ok in got)
+            levels[L] = {"right": right, "n": len(got)}
+            if right / len(got) < PLACE_PASS:
+                stop = L
+                break
+            reached = L
+        L = stop or LEVELS[-1]
+        units = [u for u in self.order if self.meta[u]["level"] == L and self.unit_steps(u)] or [self.order[0]]
+        missed = {u for u, ok in got if not ok}
+        unit = next((u for u in units if u in missed), units[0] if stop else units[-1])
+        unit = next((u for u in self.order[self.order.index(unit):] if self.unit_steps(u) and not self._mastered(st, u)), unit)
+        return {"level": reached, "stop": stop, "unit": unit, "levels": levels}
+
     # -- Unit clear: one measure per skill (CLEAR_BARS, DESIGN §3) ------------------------------------------------
 
     def _clear_data(self, st):
@@ -1348,6 +1404,8 @@ class DeutschAPI:
                 key, title, href = "u:" + uid, f"Unit {pos.get(uid, self.meta[uid]['n'])} · {self.meta[uid]['title']}", f"#/de/unit/{uid}"
             elif typ == "words":
                 key, title, href = "bank", "Word bank", "#/de/words"
+            elif typ == "placement" and not e.get("placed"):  # (Find my level taken; their yes to it is no work of its own)
+                key, title, href = "place", "Find my level", "#/de/placement"
             elif typ == "level" or (typ == "check" and det.startswith("mixed")):
                 lvl = det.split()[0] if typ == "level" else ""
                 key, title, href = ("lvl:" + lvl, f"Prüfung {lvl}", f"#/de/level/{lvl}") if lvl else ("mix", "Mixed review", "#/de/path")
@@ -1374,6 +1432,8 @@ class DeutschAPI:
                 item = "Check " + det.split(": ", 1)[-1]
             elif typ == "words":
                 item = det.split(": ", 1)[-1] + " learnt"
+            elif typ == "placement":
+                item = det.split(": ", 1)[-1].split(",")[0]
             else:
                 item = det.split(" ", 1)[-1]
             g = groups.get(key)
@@ -2614,6 +2674,13 @@ class DeutschAPI:
                              "units": [{**m, **self.unit_status(st, m["id"])} for m in self.syllabus["units"]],
                              "current": self.current_unit(st), "levels_passed": {L: self.level_parts(st, L) for L in LEVELS},
                              "mixes": st.get("mix") or {}, "mix_after": self.mix_points()}
+            if path == "placement":  # (Find my level's start: its rule, the last result and where it placed them)
+                cur, last = self.current_unit(st), st.get("placement")
+                last = {**last, "meta": self.meta[last["unit"]]} if isinstance(last, dict) and last.get("unit") in self.meta else None
+                return 200, {"levels": list(LEVELS), "items": PLACE_ITEMS, "pass": PLACE_PASS, "last": last,
+                             "placed": st.get("placed"), "current": {**self.meta[cur], "mastered": self._mastered(st, cur)} if cur else None}
+            if m := re.fullmatch(rf"placement/({LEVEL_RX})", path):
+                return 200, {"level": m.group(1), "items": self.placement_items(m.group(1))}
             if m := re.fullmatch(r"unit/([a-z0-9-]+)", path):
                 uid = m.group(1)
                 u = self.unit(uid)
@@ -3030,6 +3097,35 @@ class DeutschAPI:
                     st["current"] = req["unit"]
                     self.save(st)
                 return 200, {"ok": True}
+            if path == "placement":
+                # Find my level, finished: its result kept (state.json "placement", the latest) and logged for the teacher.
+                # Nothing else changes: no Check passed, no word known, the current unit as it was until they say yes.
+                req = req if isinstance(req, dict) else {}
+                res = self.placement_result(st, req.get("answers"))
+                if not res["levels"]:
+                    return 400, {"error": "No answers."}
+                at = _now()
+                st["placement"] = {"ts": at, **res}
+                self.save(st)
+                secs = req.get("secs") if isinstance(req.get("secs"), int) and not isinstance(req.get("secs"), bool) and req["secs"] > 0 else None
+                self.log("placement", " · ".join(f"{L} {v['right']}/{v['n']}" for L, v in res["levels"].items())
+                         + f": {res['level'] or 'not A1'} reached, start proposed at {res['unit']}", at=int(at), proposed=res["unit"],
+                         **({"secs": secs} if secs else {}))
+                return 200, {**st["placement"], "meta": self.meta[res["unit"]], "current": self.current_unit(st)}
+            if path == "placement/accept":
+                # Yes to Find my level's proposal: the current unit moves there, as the teacher's set_current_unit moves it.
+                # Earlier units stay as they were (open, not passed; Test out for one they know). state.json "placed".
+                rec, uid = st.get("placement") or {}, (req or {}).get("unit")
+                if not uid or uid != rec.get("unit") or uid not in self.meta:
+                    return 409, {"error": "That isn't the unit Find my level proposed: take it again."}
+                if self._mastered(st, uid):
+                    return 409, {"error": f"{uid}'s Check is passed already: the course has moved past it."}
+                st["current"] = uid
+                st["placed"] = {"level": self.meta[uid]["level"], "unit": uid, "ts": _now(), "reached": rec.get("level")}
+                self.save(st)
+                self.log("placement", f"started at {uid}", placed=True)  # (the move itself: the teacher reads it in course)
+                self.hub.publish("de.agentic", {"profile": self.profile.get("id"), "do": "refresh"})
+                return 200, {"placed": st["placed"], "current": self.current_unit(st)}
             if m := re.fullmatch(r"unit/([a-z0-9-]+)/speak-drill", path):
                 return self.speak_drill_done(m.group(1), req)
             if m := re.fullmatch(r"session/([\w-]+)/(resaid|error-drop)", path):
@@ -4157,7 +4253,9 @@ class DeutschAPI:
                 "units_total": len(self.order), "levels": self.syllabus["levels"],
                 "stt": self.stt.status()["state"], "today": _today(), "today_time": self.today_time(st),
                 "done": self.done_today(st, cards), "learner": self.profile.get("name"), "exam": self._mind("exam"),
-                "mind": self._mind("counts")}
+                "mind": self._mind("counts"),
+                # (Find my level, offered while they are on the first unit, have done little and haven't taken it)
+                "place_offer": bool(uid and uid == self.order[0] and not st.get("placement") and cs["total"] < PLACE_OFFER_CARDS)}
 
     def top_mistakes(self, st, n=6, pts=None, groups=None, gate=None):
         """What they get wrong now, by point (_mistake_groups), most first by the age-weighted count: an old habit they've

@@ -142,7 +142,7 @@ textarea.free-grow { display: block; min-height: var(--ctl-lg); padding-block: c
 .ex .ex-foot { justify-content: flex-start; }
 .ex .ex-foot:not(:has(.ex-check)):has(.ex-result:empty), .ex-more:empty { display: none; }  /* (nothing in it yet: no gap for it) */
 #check-host > .check-list { margin-top: 0; }  /* (first on the page: it starts where a card would) */
-.ex:is(.is-right, .is-wrong) .ex-check { display: none; }
+.ex:is(.is-right, .is-wrong, .is-answered) .ex-check { display: none; }
 .ex-answer { font-size: var(--fs-body); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
 .ex-answer > .small { flex-basis: 100%; }
 .ex-explain { font-size: var(--fs-body); color: var(--text-2); }

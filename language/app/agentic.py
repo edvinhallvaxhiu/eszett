@@ -2659,6 +2659,8 @@ class Agentic:
         # (a new Listen & read text Claude wrote for them: no page's work, seen in passing)
         "reader": {"label": "New text", "is": "progress"},
         "level": {"label": "Level test", "is": "done"},  # (a level test, or a part of the Prüfung: submitted for a score)
+        # (Find my level finished: a test with a result; their yes to its proposal moves the course, which course says)
+        "placement": {"label": "Find my level", "is": lambda r: "none" if r.get("placed") else "done"},
         "tests": {"label": "Practice test", "is": lambda r: "none" if re.match(r"(added|replaced|deleted) ", str(r.get("detail") or "")) else "done"},
         "sheet-practice": {"label": "Cheat-sheet practice", "is": "none"},  # (Claude wrote new questions; its answers are `answer`)
         # (a card Review set aside midway, forgotten once too often, and what the learner did to their cards: discarded,
@@ -2999,6 +3001,12 @@ class Agentic:
             score = None
         elif t == "playground":  # (a saved card done again, or a Playground session's card: never one of the teacher's)
             line, rid = self._card_line(r, d, rc)
+        elif t == "placement":  # (Find my level: 12 items a level from A1, 75% passes one; the page asks before it moves)
+            p = r.get("proposed") if r.get("proposed") in self.de.meta else None
+            rc.update(title="Find my level", result=_clean(d.split(": ", 1)[-1].split(",")[0], 40), href="#/de/placement")
+            line = (f"Find my level (the placement test: 12 items a level from A1, 75% passes a level, it stops at the first not "
+                    f"passed): {_clean(d, 160)}" + (f"; it proposes {self._unit_title(p)} and asks them before the course moves" if p else ""))
+            score = None
         elif t == "testout":
             rc.update(what="Test out", result="Settled", href=f"#/de/unit/{uid}/testout")
             line = f"Test out, {self._unit_title(uid)}: {_clean(d.split(': ', 1)[-1], 80)}; the unit is clear, every section ready for you to mark"

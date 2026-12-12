@@ -107,7 +107,7 @@ async function add() {
   if (!name) return;
   try {
     const p = await api("/api/de/profiles", { name });
-    switchTo(p.id, `Willkommen, ${p.name}! You start at A1, Unit 1.`);
+    switchTo(p.id, `Willkommen, ${p.name}! You start at A1, Unit 1; know some German already? Find my level, on Today.`);
   } catch (e) { toast(e.message); }
 }
 

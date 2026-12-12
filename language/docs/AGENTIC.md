@@ -154,7 +154,7 @@ in a box of its own; the server keeps the cards (§6).
 | A unit (`unit.js`) | Sleeps on every step but Speak (whose drills hold the microphone mid-drill): a batch of words under way, the answers given, the text's answered questions (its voice stops), the sounds tried (a take under way is dropped, the microphone let go), a Check under way |
 | A grammar rule (`grammar.js`), a cheat sheet (`sheets.js`, not fitted for print while behind), a Listen & read text (`input.js`, its voice stops), an explainer (`explainers.js`, its keys not while asleep) | Sleep, with their half, their place and their answers |
 | A word bank pack (`wordbank.js`), Vocabulary (`vocab.js`) | Sleep, a batch or an exercise under way where it was, the voice stopped |
-| A level test (`path.js`), a mixed review (`mix.js`), a Prüfung part (`exam.js`), a practice test part (`tests.js`) | Sleep with their answers. An exam's clock is the time of day: it goes on, said again when it comes back; its audio stops and its keys are let go |
+| A level test (`path.js`), Find my level (`placement.js`), a mixed review (`mix.js`), a Prüfung part (`exam.js`), a practice test part (`tests.js`) | Sleep with their answers. An exam's clock is the time of day: it goes on, said again when it comes back; its audio stops and its keys are let go |
 | Everything else (Review, Speak, Write, the Plan, a plain view…) | Unmounted as on leaving it, and drawn again at its address, scrolled back. Write keeps its draft itself, and in Tandem the text last marked on a task comes back with its feedback for 12 hours (`write.js` `KEEP_MS`), so the rewrite can go on after another card was on stage; the manual course's box starts empty after feedback, as before |
 
 **A page that loads too late.** When the learner (or the teacher) has gone on while a page was loading, the page is
@@ -953,7 +953,8 @@ A change that needs more than the budget belongs in a lookup.
 
 The teacher hears of the learner's work when the learner **submits it**: a practice page sends nothing by itself,
 however far they get. Only something that is an answer in itself (a unit's Check, a writing task's feedback, a
-conversation ended with its feedback, a test part, a card of the teacher's) reports on its own submit.
+conversation ended with its feedback, a test part, Find my level's result, a card of the teacher's) reports on its own
+submit. (A yes to Find my level's proposal moves the course, which `course` says: its line is `none`.)
 
 **One table.** `Agentic.ACTIVITY` (agentic.py, next to `report()`) classes every kind of line `DeutschAPI.log` writes,
 and the answers that write none, as `done`, `handin`, `progress`, `card` or `none`, by one test: did the learner press

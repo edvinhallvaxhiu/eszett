@@ -6,6 +6,8 @@ import { initTeacherMode, loadTeacherWindow, isTeacherMode, applyWidth, TEACHER_
 
 route(/^\/de$/, (v) => import("/language/js/today.js").then((m) => m.render(v)));
 route(/^\/de\/path$/, (v) => import("/language/js/path.js").then((m) => m.render(v)));
+// (Find my level: the placement test, offered on the course map and, early on, on Today)
+route(/^\/de\/placement$/, (v) => import("/language/js/placement.js").then((m) => m.render(v)));
 // (?try=<when>: a result taken then, which Tandem's receipt opens; ?part=<written|sprechen|schreiben|a set's id>: the
 // page pointed at that part, its start ready for the learner's press: Tandem's teacher, tandem_know.py pruefung)
 route(/^\/de\/level\/([A-Z]\d)(?:\?(?:try=(\d+)|part=([a-z0-9-]+)))?$/, // (any level: the page and the server know which exist)
