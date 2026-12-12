@@ -273,7 +273,7 @@ function showCard(host, c, voice, explain, onGrade, onDiscard) {
   const words = saved && whole.includes(saved.a) ? answerWords(saved.a) : null;
   const blanks = words && saved.idx.length && saved.idx.every((i) => words[i]?.word) ? saved.idx : null;
   if (blanks) answer = saved.a; // the sentence on screen is the one checked, shown and spoken
-  // A word held 3+ weeks, of a level behind the learner's, asked inside a sentence of a later level this time (deutsch.py
+  // A word known (stable 3+ weeks), of a level behind the learner's, asked inside a sentence of a later level this time (deutsch.py
   // _served, sentences.py): the gap takes the word in the form the sentence needs. Same card, same grades. The
     // spelling-only retry wins: it is about the word's own spelling. The English is the server's (ask.we, sentences.prompt_en):
   // a note in brackets that names the very form asked goes ("to work (du arbeitest, er arbeitet)"), the others stay ("to

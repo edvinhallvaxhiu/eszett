@@ -97,8 +97,9 @@ SETTINGS = {
     "talk_model": "haiku",   # the speaking partner's model: Haiku answers fastest (Sonnet, Opus selectable)
     "background_model": "sonnet",  # the daily plan and the Learner Mind's upkeep ("" = Claude Code's own default)
     "auto_cards": True,      # add a debrief's mistakes to the review queue by themselves
-    # Old words asked in sentences (sentences.py, DESIGN §5): a word held 3+ weeks whose level is behind theirs is asked,
-    # in turn, inside a sentence of a later level. On by default: the learner asked for cards that grow with their level.
+    # Old words asked in sentences (sentences.py, DESIGN §5): a word known (stable 3+ weeks) whose level is behind
+    # theirs is asked, in turn, inside a sentence of a later level. On by default: the learner asked for cards that grow
+    # with their level.
     "evolve_cards": True,
     "start": None,           # first day (set on first use)
 }
@@ -2779,7 +2780,7 @@ class DeutschAPI:
         now = _now()
         st = st or self.state()
         reviewing = [c for c in cards.values() if c.get("kind") == "word" and c.get("state") == "review"]
-        # (known: every word held 3 weeks, those that left Review as known for good or practised inside another card too,
+        # (known: every word stable 3 weeks, those that left Review as known for good or practised inside another card too,
         # not one set aside or suspended by hand, as a unit's held; in_review: the ones Review still asks)
         mature = [c for c in reviewing if (c.get("s") or 0) >= MATURE_DAYS and not _seed_only(c) and (not c.get("suspended") or kept_out(c))]
         due = self.due(cards, now, limit=len(cards), st=st)

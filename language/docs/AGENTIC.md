@@ -960,12 +960,12 @@ against the content. Something live on the card on stage: the page's own context
 facts the teacher could look up. A result not recorded anywhere yet (which sentences a drill missed, what was said on
 Sounds) is recorded in the learner's progress folder in the style of the existing records, then read by its `RESULTS`
 function. Budgets hold this (`check_agentic.py budgets`): the prompt with its map at most `PROMPT_BUDGET` (27,000
-characters; 22,392 before the map, 25,891 with it, 26,391 with the words-review area's corrections, 26,551 with the grammar area's, 26,604 with the read-listen area's, 26,669 with the write area's, 26,663 with the check-tests area's, 26,573 with the playground-cards area's, 26,535 after the reviewers' round) and a busy learner's
+characters; 22,392 before the map, 25,891 with it, 26,391 with the words-review area's corrections, 26,551 with the grammar area's, 26,604 with the read-listen area's, 26,669 with the write area's, 26,663 with the check-tests area's, 26,573 with the playground-cards area's, 26,535 after the reviewers' round, 26,558 after the whole-app review's fixes) and a busy learner's
 whole context block at most `CONTEXT_BUDGET` (4,600; 4,129 before; 4,212 now with the grammar step's own sections as
 unit.js sends them, the next message 650, `course` sending only what moved); each of the page's sections within its cap
 (`PAGE_CAP`, `PAGE_BIG_CAP`); what every turn pays besides: the tools' definitions at most `TOOLS_BUDGET` (19,600; 14,163 before
-the four lookups, 19,250 now), the rendered system prompt `SYSTEM_BUDGET` (44,500; about 37,700 before, 43,603 now), the
-planner's `PLAN_BUDGET` (10,700; 7,433 before, 10,379 now); and a busy submission's report `HANDIN_REPORT` (640 characters).
+the four lookups, 19,350 now), the rendered system prompt `SYSTEM_BUDGET` (44,500; about 37,700 before, 43,882 now), the
+planner's `PLAN_BUDGET` (10,700; 7,433 before, 10,557 now); and a busy submission's report `HANDIN_REPORT` (640 characters).
 A change that needs more than the budget belongs in a lookup.
 
 ## 11. Reports from the app
