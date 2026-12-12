@@ -3966,6 +3966,13 @@ const out = {};
     out.stray = told.map((t) => t.split("\n").filter((l) => l.startsWith("- ")).map((l) => l.slice(2)));
     out.stray_says = told.map((t) => /give_card/.test(t) && /Don't mention it/.test(t));
   }
+  // Two queued reports merged: the earlier's where lines stay, but for one the later repeats (review tandem-context:1).
+  {
+    eval(line("const whereKey") + fn("function mergeReports(") + `
+      out.merged = mergeReports("[App] The learner finished:\\n- Check a1-02\\nWhere it stands now:\\n- A1 unit 2 (a1-02): Check done\\n- Prüfung A1: 1 of 5 parts passed (written 80%); not yet: Lesen",
+                                "[App] The learner finished:\\n- Lesen\\nWhere it stands now:\\n- Prüfung A1: 2 of 5 parts passed (written 80%, Lesen 70%); not yet: Hören");
+      out.merged_bare = mergeReports("[App] The learner finished:\\n- a\\nWhere it stands now:\\n- A1 unit 2 (a1-02): x", "[App] The learner finished:\\n- b");`);
+  }
   // A clipped note on a pill's title goes (finding 19).
   {
     eval(line("const bareTitle") + `out.bare = bareTitle("Ein Tag in der Stadt (no window of the app is open right now: it shows");`);
@@ -4099,6 +4106,9 @@ def page_logic(A):
         a = {"error": repr(e)}
     check(a.get("stray") == [["Your teacher is putting that on a card"]] and a.get("stray_says") == [True],
           f"a stray block: the learner's chat shows a neutral line, the instruction to give_card is the teacher's alone (22) ({a.get('stray')})")
+    check(a.get("merged") == "[App] The learner finished:\n- Check a1-02\nThe learner finished:\n- Lesen\nWhere it stands now:\n- A1 unit 2 (a1-02): Check done\n- Prüfung A1: 2 of 5 parts passed (written 80%, Lesen 70%); not yet: Hören"
+          and a.get("merged_bare") == "[App] The learner finished:\n- a\nThe learner finished:\n- b\nWhere it stands now:\n- A1 unit 2 (a1-02): x",
+          f"two reports queued behind one answer go as one: the earlier's \"Where it stands now\" lines stay, only one the later repeats goes by the later's (tandem-context:1) ({a.get('merged')!r}, {a.get('merged_bare')!r})")
     check(a.get("bare") == "Ein Tag in der Stadt", "a pill's title loses a note an older log clipped mid-way (19)")
     check(a.get("failed") == [[True, False], True], "a picture card that never showed: its pill goes from the window's saved replies and from Earlier messages (C6)")
     check(a.get("trim_busy") is False and a.get("trim_entries_busy") == 6 and a.get("trim_after") == ["| u3 a3", False],

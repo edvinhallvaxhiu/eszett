@@ -1081,7 +1081,8 @@ until its text is through. Outside Tandem there is none: the manual course's but
 
 **Claimed isn't told.** The page keeps `upto` as its cursor and sends the text with `tell(text, agThread, "app",
 {reported_upto, receipts})`; `tell` queues while the teacher is answering, and two reports waiting for the same answer
-go as one message (the texts joined, the earlier one's "where it stands" left to the later one's, the receipts
+go as one message (the texts joined; the earlier one's "where it stands" lines kept, but a unit or Prüfung the later
+one names again goes by its newer line, since the later lists only what moved since the earlier; the receipts
 stacked, the higher `reported_upto`): sent apart, the first would carry only its own cursor, and the second's work
 would go with it as `since_last_time` and then be told again. `reported_upto` goes with the message's
 context, never shown to the teacher: the Coach notes it (`note_reported`) before it puts `since_last_time` together. A

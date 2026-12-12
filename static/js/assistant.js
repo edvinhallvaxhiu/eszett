@@ -162,15 +162,27 @@ export async function ask(text, opts = {}) {
 const queued = [];
 // (a Tandem report: the app's message that says how far it reported, or what the learner's Submit covered)
 const isReport = (q) => q.origin === "app" && typeof q.text === "string" && (Number.isFinite(q.extra?.reported_upto) || Array.isArray(q.extra?.handed_in));
+// (a where line's unit, "- A1 unit 3 (a1-03)", or its "- Prüfung A1": what a later line about the same thing replaces)
+const whereKey = (l) => (l.match(/^- (Prüfung [^:]+|[^(:]*\([^)]*\))/) || [, l])[1];
+/** Two queued reports as one text: the earlier's lines, then the later's, then "Where it stands now:" with the earlier's
+    where lines the later doesn't repeat, then the later's. */
+function mergeReports(a, b) {
+  const split = (t) => { const i = t.indexOf("\nWhere it stands now:\n"); return i < 0 ? [t, []] : [t.slice(0, i), t.slice(i + 22).split("\n").filter(Boolean)]; };
+  const [ha, wa] = split(a), [hb, wb] = split(b.replace(/^\[App\]\s*/, "")), later = new Set(wb.map(whereKey));
+  const where = [...wa.filter((l) => !later.has(whereKey(l))), ...wb];
+  return ha + "\n" + hb + (where.length ? "\nWhere it stands now:\n" + where.join("\n") : "");
+}
 export function tell(text, key = shown, origin = "canvas", extra = null) {
   if (chat.busy) {
     // Two reports (or submissions) waiting for the same answer go as one: sent apart, the first would carry only its own
     // cursor, so the second's work would also go with it as since_last_time and be told twice. The earlier one's
-    // "where it stands" is left to the later one's, which is newer; their receipts stack in one group.
+    // "where it stands" lines stay, but a unit (or Prüfung) the later one names again goes by its newer line: the later
+    // report lists only what moved since the earlier (agentic.py report, _told), so dropping the rest would tell it
+    // nowhere. Their receipts stack in one group.
     return new Promise((done) => {
       const q = { text, key, origin, extra, done: [done] }, prev = isReport(q) && queued.findLast((x) => x.key === key && isReport(x));
       if (prev) {
-        prev.text = prev.text.replace(/\nWhere it stands now:[\s\S]*$/, "") + "\n" + text.replace(/^\[App\]\s*/, "");
+        prev.text = mergeReports(prev.text, text);
         const upto = [prev.extra.reported_upto, extra.reported_upto].filter(Number.isFinite);
         const handed = [...(prev.extra.handed_in || []), ...(extra.handed_in || [])];
         prev.extra = { ...prev.extra, ...extra, receipts: [...(prev.extra.receipts || []), ...(extra.receipts || [])],
