@@ -681,6 +681,23 @@ def check_review_again(de, fake):
     check(not de._unit_prog(de.state(), uid2)["steps"].get("speak"), "a mission whose feedback failed doesn't mark the step")
     de._do_review_again({"session": t.id})
     check(de._unit_prog(de.state(), uid2)["steps"].get("speak"), "reviewed again with its goals met, it does")
+    t, rec = ended(testout=True)
+    fake.answer = RuntimeError("Claude is still overloaded")
+    log_at = len((de.prog / "log.jsonl").read_text(encoding="utf-8").splitlines())
+    out = de._do_review_again({"session": t.id})
+    rows = [json.loads(x) for x in (de.prog / "log.jsonl").read_text(encoding="utf-8").splitlines()[log_at:]]
+    check(out.get("debrief_error") == "Claude is still overloaded" and not out.get("again") and not any(r.get("id") == t.id for r in rows),
+          "failing again, it keeps its error and reports nothing")
+    st = de.state()
+    de._testout_part(st, uid, "speak", 0.9, True, id="a-later-talk")  # (another Test out talk, scored meanwhile)
+    de.save(st)
+    fake.answer = good
+    out = de._do_review_again({"session": t.id})
+    check(out.get("again") and out.get("debrief") and "clear" not in out and de._unit_prog(de.state(), uid)["testout"]["speak"]["id"] == "a-later-talk",
+          "written later, it doesn't take the place of a Test out talk scored meanwhile (a part keeps the latest)")
+    js = (HERE.parent / "static" / "js" / "speak.js").read_text(encoding="utf-8")
+    check("rec.mostly_typed ? Promise.resolve()" in js and js.count("await examResult(rec)") == 2 and "if (rec.again) await examResult(rec)" in js,
+          "a Prüfung's or practice test's Sprechen is posted by End & feedback and by Get feedback again (written now), never one mostly typed")
     check(raises(LookupError, lambda: de._do_review_again({"session": "nope"})), "an unknown conversation isn't found")
 
 

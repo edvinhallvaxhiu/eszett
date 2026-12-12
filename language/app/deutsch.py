@@ -4912,8 +4912,9 @@ class DeutschAPI:
             if sid in busy:  # (asked twice: one review, never two sets of cards)
                 raise RuntimeError("Its feedback is being written. Wait a moment.")
             busy.add(sid)
-        try:
-            return self._review_talk(record, again=True)
+        try:  # (again: written now, so the page posts a Prüfung's score as End & feedback does; not kept)
+            out = self._review_talk(record, again=True)
+            return {**out, "again": True} if out.get("debrief") else out
         finally:
             busy.discard(sid)
 
@@ -4961,7 +4962,7 @@ class DeutschAPI:
         with self.lock:
             st = self.state()
             self._write(self.prog / "sessions" / f"{sid}.json", record)
-            d = record["debrief"]
+            d = record.get("debrief")
             more = False  # the record gained something below, and is written once more
             if d:
                 # (a guided dialogue is rehearsal, read from a model maybe: not the learner's level; one mostly typed isn't speaking)
@@ -4978,8 +4979,11 @@ class DeutschAPI:
                 if mode == "mission" and unit in self.meta and not record.get("mostly_typed") and len(_goals_counted(d.get("goals_met"), goals)) >= goals_needed(len(required)):
                     p = self._unit_prog(st, unit)
                     p["steps"]["speak"] = p["steps"].get("speak") or _now()
-            # (scored without a debrief too, when it was too short: 0, try again; one whose feedback failed isn't a try)
-            if record.get("testout") and unit in self.meta and not record.get("debrief_error"):
+            # (scored without a debrief too, when it was too short: 0, try again; one whose feedback failed isn't a try;
+            # written later, it is one unless a later Test out talk was scored meanwhile, which a part keeps: the latest)
+            later = (self._unit_prog(st, unit).get("testout") or {}).get("speak") or {} if again and record.get("testout") and unit in self.meta else {}
+            later = later.get("id") != sid and float(later.get("ts") or 0) > float(record.get("ts") or 0)
+            if record.get("testout") and unit in self.meta and not record.get("debrief_error") and not later:
                 record["clear"], more = self._testout_scored(st, unit, "speak", record), True
             if more:
                 self._write(self.prog / "sessions" / f"{sid}.json", record)
@@ -4987,11 +4991,12 @@ class DeutschAPI:
             if d and st["settings"]["auto_cards"]:
                 self._mistake_cards(d.get("errors") or [], f"speaking {sid}",
                                     lambda said: {"task": record["title"], **_turn_context(turns, said)})
+        if again and not d:  # (failed again: nothing new to report or learn from)
+            return record
         # (turns: one where the learner never spoke isn't work to report; src: a card's, which the card reports itself;
         # again: its feedback written later, on its page)
-        if not again or d:
-            self.log("speak", f"{record['title']} · {round(minutes)} min", id=sid, turns=len(mine), mins=round(minutes, 1), mode=mode,
-                     **({"unit": unit} if unit else {}), **({"src": record["src"]} if record.get("src") else {}), **({"again": True} if again else {}))
+        self.log("speak", f"{record['title']} · {round(minutes)} min", id=sid, turns=len(mine), mins=round(minutes, 1), mode=mode,
+                 **({"unit": unit} if unit else {}), **({"src": record["src"]} if record.get("src") else {}), **({"again": True} if again else {}))
         if d:
             self._take(d, "talk:" + sid, "debrief")
             if (d.get("english_words") or 0) >= 5:  # a pattern for the maintainer to weigh, not a fact yet

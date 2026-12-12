@@ -940,9 +940,7 @@ function session(view, sess, opt) {
     try {
       // (no_mic: the microphone couldn't be opened, so typing was the way: it counts as speech recognition not set up)
       const rec = await job("voice/end", { session: sid, speech_secs: speechSecs, last, ...(opt.canHear ? {} : { no_mic: true }), ...(last && aidNow() ? { last_aid: aidNow() } : {}), ...(lastHow ? { last_how: lastHow } : {}), ...(lastMono ? { last_mono: true } : {}) });
-      // (a practice test's goes to the test, which counts it for the level's Prüfung too)
-      if (meta.mode === "exam" && rec.debrief) await (meta.test ? de(`tests/${meta.test.id}/${meta.test.part}/result`, { score: examScore(rec.debrief, meta.level, rec.goals), record: rec.id })
-        : de(`level/${meta.level}/part`, { part: "sprechen", score: examScore(rec.debrief, meta.level, rec.goals) })).catch((e) => toast(e.message));
+      await examResult(rec);
       const card = meta.mode === "guided" && !meta.unit && !meta.generated ? guidedCard() : null;
       if (card?.back) { // (the card takes the review: cards/speak.js)
         // (Tandem's teacher's card, its src, with nothing said: nothing to submit, and the card stays open to start
@@ -1119,6 +1117,12 @@ const examScore = (d, L, goals = []) => {
   return d.band >= LEVELS.indexOf(L) + 1 && met >= 0.5 ? 0.6 : 0.4;
 };
 
+/** A speaking exam reviewed (End & feedback, or Get feedback again): its score to its level's Prüfung, or a practice
+ * test's to the test, which counts it for the Prüfung too. Not one mostly typed (deutsch.TYPED_MAX): it isn't speaking. */
+const examResult = (rec) => (rec.mode !== "exam" || !rec.debrief || rec.mostly_typed ? Promise.resolve()
+  : (rec.test ? de(`tests/${rec.test.id}/${rec.test.part}/result`, { score: examScore(rec.debrief, rec.level, rec.goals), record: rec.id })
+    : de(`level/${rec.level}/part`, { part: "sprechen", score: examScore(rec.debrief, rec.level, rec.goals) })).catch((e) => toast(e.message)));
+
 // Where "Try this again" goes: the same mission, role-play, topic or mode, by the lobby's own addresses. A kept
 // conversation has no topic or scenario of its own on record, so those two are read back from its title.
 const againHref = (r, help) => {
@@ -1159,7 +1163,7 @@ async function renderPast(view, sid) {
       </div>
     ${r.testout && r.clear ? testoutCard(r) : ""}
     ${r.mostly_typed ? `<section class="card"><p class="small"><b>Mostly typed.</b> ${r.stats?.typed || 0} of your ${r.stats?.turns || 0} turns were typed, so this conversation
-      doesn't count as speaking: not for a unit's Speak step or its score, a Test out, or your speaking level. Its feedback and mistake cards are as usual.</p></section>` : ""}
+      doesn't count as speaking: not for a unit's Speak step or its score, a Test out, a Prüfung's Sprechen, or your speaking level. Its feedback and mistake cards are as usual.</p></section>` : ""}
     ${r.mode === "guided" && d?.turns?.length ? guidedTurns(r, d) : ""}
     ${r.picture ? `<figure class="past-pic"><img src="${imageUrl(r.picture.file)}" alt="The picture you described"><figcaption class="muted small">${picCredit(r.picture)}</figcaption></figure>` : ""}
     ${r.mode === "thema" && d?.talk ? `<section class="card"><div class="card-head"><h3>Your talk</h3><span class="muted small">${(d.talk.covered || []).length} of ${(r.points || []).length} points covered</span></div>
@@ -1299,13 +1303,14 @@ async function renderPast(view, sid) {
     window.addEventListener("keydown", onKey);
   }
   // Get feedback again: the same review, from the saved conversation, and all a first one does (the step, the cards,
-  // a Test out's part); the page is drawn again with it.
+  // a Test out's part, a Prüfung's score: again, written by this request); the page is drawn again with it, if still in front.
   $("#review-again", view)?.addEventListener("click", async (e) => {
+    const here = location.hash;
     e.currentTarget.disabled = true;
     $("#no-feedback p", view).innerHTML = `<span class="spark spin">${ICONS.spark}</span> Claude is writing your feedback…`;
-    try { await job(`session/${sid}/review`, {}); } catch (err) { toast(err.message); }
+    try { const rec = await job(`session/${sid}/review`, {}); if (rec.again) await examResult(rec); } catch (err) { toast(err.message); }
     refreshBadges();
-    if (!gone) redraw(true);
+    if (!gone && location.hash === here) redraw(true);
   });
   $("#add-up")?.addEventListener("click", async (e) => {
     const res = await de("cards/add", { cards: d.upgrades.map((u) => ({ kind: "phrase", front: u.en, de: u.de, back: u.de, ex: u.example, ...(u.level ? { level: u.level, level_src: "claude" } : {}) })) });
