@@ -880,7 +880,8 @@ exercise, which has no prompt, its words, as common.js names it; `wrong_lines` p
 the key and its point, clipped as `log_answer` clips; on the last `TRIES_WRONG` tries; unit.js and path.js send them); a
 Prüfung set's tries (`levels.<L>.sets.<id>.tries`, the last `EXAM_TRIES`) keep right, total, secs, whether time ran out and
 the answers picked, which the lookup reads against the content; a mixed review's items name their rule (`point`,
-`<unit>/<id>`), kept on each answer (`log_answer`'s `point`); a practice test's line names its attempt. Reports: "Check,
+`<unit>/<id>`), kept on each answer (`log_answer`'s `point`), and its end, like a Check's, counts each answer, right or wrong,
+under its rule (`_items_mistakes`); a practice test's line names its attempt. Reports: "Check,
 <unit>: 70% (14 of 20 right), not passed (80% passes); points it missed: Verben, words (der Tisch)" with its time and
 `check:<unit>@<when>`; Test out's Check says so, and any Test out part ends with what is still to pass, the one that settles it
 with the unit clear and its words in Review; "Prüfung A1, its written test: …" (`level:<L>@<when>`), "Prüfung A1, the Lesen set

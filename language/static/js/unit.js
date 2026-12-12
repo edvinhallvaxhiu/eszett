@@ -898,7 +898,7 @@ function runCheck(host, ctx, testout = false, resumed = false) {
   const intro = host.closest(".unit-body").querySelector(".check-intro, .testout-intro");
   if (intro) intro.hidden = true;
   const item = ([g, k]) => {
-    if (g >= 0) { const ex = u.grammar[g]?.exercises[k]; return ex && { ex, topic: u.grammar[g].title }; }
+    if (g >= 0) { const ex = u.grammar[g]?.exercises[k]; return ex && { ex, topic: u.grammar[g].title, point: u.grammar[g].id }; }
     const w = u.words[k];
     return w && { ex: { type: "translate", prompt: `${w.en}${w.pos === "noun" ? " (with article)" : ""}`, answers: answersFor(w.de) }, topic: "Wortschatz" };
   };
@@ -951,7 +951,9 @@ function runCheck(host, ctx, testout = false, resumed = false) {
     // (what was asked: a word-order exercise has no prompt, only its words, as common.js says it)
     const miss = (r, i) => ({ item: r?.item || items[i].ex.prompt || (items[i].ex.words || []).join(" / "), answer: r?.answer ?? "", expected: r?.expected ?? (items[i].ex.answers || [])[0] ?? "", topic: items[i].topic });
     const wrong = results.map((r, i) => (r?.ok ? null : miss(r, i))).filter(Boolean);
-    const r = await de(`unit/${id}/check`, { score, missed_topics: missed, right, n: items.length, wrong, secs: Math.round(pageSecs(host) - from), ...(testout ? { testout: true } : {}) });
+    // (and every answer, right or wrong, under its rule: a rule's "lately" counts the Check's right answers too)
+    const each = results.map((r, i) => ({ i, ok: !!r?.ok, topic: items[i].topic, ...(items[i].point ? { point: items[i].point } : {}) }));
+    const r = await de(`unit/${id}/check`, { score, missed_topics: missed, items: each, right, n: items.length, wrong, secs: Math.round(pageSecs(host) - from), ...(testout ? { testout: true } : {}) });
     store.set(key, null);
     store.set(CHECK_SEEN(id), r.passed ? null : q);
     paintClear(ctx.view, id, r.status);

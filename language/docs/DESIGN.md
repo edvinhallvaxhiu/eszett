@@ -616,7 +616,8 @@ Errors become mistake cards.
     (`topic`), "" for a grammar point that isn't listed. The server keeps it only when it is one of the ids it
     offered, not *other*, and not a grammar point when the label is surely about one it wasn't offered; otherwise the
     label decides. Exercises that know their point file under it themselves (a unit's grammar exercise, a rule's fresh
-    exercises, an explainer card's), and a mistake card keeps its point. `state.json` counts them per label as before,
+    exercises, an explainer card's, and each item of a Check or a mixed review, right answers too, so a point's "lately"
+    can mend there), and a mistake card keeps its point. `state.json` counts them per label as before,
     plus, on what is recorded from now on, `pts` (point → wrong answers), `pts_hits` (point → when) and the point on
     each try.
   - *Reading:* nothing is rewritten. One resolver (`_mistake_groups`) files each record's wrong answers under its

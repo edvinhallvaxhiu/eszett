@@ -3215,8 +3215,11 @@ class DeutschAPI:
                     p["steps"]["check"] = _now()
                     lvl = self.meta[uid]["level"]
                     self._evidence(st, "grammatik", level_num(lvl) + (self.meta[uid]["n"] - 1) / max(1, self._level_units(lvl)), f"unit {uid} check")
-                for t in req.get("missed_topics") or []:
-                    self._mistake(st, t, src=f"unit:{uid}:check")
+                if isinstance(req.get("items"), list):  # (each answer, right ones too, under its rule: a point's "lately" can mend here)
+                    self._items_mistakes(st, req["items"], f"unit:{uid}:check", f"check:{uid}:{int(at)}", {g["id"]: g["id"] for g in self.unit(uid)["grammar"]})
+                else:  # (a page from before: a wrong answer per topic missed)
+                    for t in req.get("missed_topics") or []:
+                        self._mistake(st, t, src=f"unit:{uid}:check")
                 if st.get("current") == uid and passed:
                     st.pop("current", None)
                 # (a Test out's Check; else a pass the usual way may finish a Test out under way: _testout_parts)
@@ -3353,8 +3356,13 @@ class DeutschAPI:
                 # (its last tries with what they missed: Tandem's receipt opens that result again, mix.js ?try=)
                 rec["tries"] = ((rec.get("tries") if isinstance(rec.get("tries"), list) else []) +
                                 [{"ts": rec["ts"], "score": score, **({"missed": missed} if missed else {})}])[-20:]
-                for t in req.get("missed_topics") or []:
-                    self._mistake(st, t, src=f"mix:{m.group(1)}", key=f"mix:{m.group(1)}:{_today()}:{t}")
+                if isinstance(req.get("items"), list):  # (each answer, right ones too, under its rule "<unit>/<id>"; the same set all day: once a day each for the mind)
+                    units = self.mix(st, m.group(1))["units"] if m.group(1) in self.mix_points() else []
+                    self._items_mistakes(st, req["items"], f"mix:{m.group(1)}", f"mix:{m.group(1)}:{_today()}",
+                                         {f"{u}/{g['id']}": g["id"] for u in units for g in self.unit(u)["grammar"]})
+                else:  # (a page from before: a wrong answer per topic missed)
+                    for t in req.get("missed_topics") or []:
+                        self._mistake(st, t, src=f"mix:{m.group(1)}", key=f"mix:{m.group(1)}:{_today()}:{t}")
                 self.save(st)
                 self.log("check", f"mixed review after {m.group(1)}: {round(score * 100)}%", at=int(rec["ts"]), **({"missed": missed} if missed else {}))
                 return 200, rec
@@ -3873,6 +3881,17 @@ class DeutschAPI:
             self._mind("observe", role, src, "gap", f"Keeps getting \"{key_}\" wrong ({m['n']} times so far)",
                        tags=["topic:" + key_], w=w, key=f"mistakes:{_norm(key_)}:{m['n']}")
         return receipt
+
+    def _items_mistakes(self, st, items, src, key, points):
+        """A Check's or a mixed review's answers ([{i, ok, topic, point?}]), each a try on its own topic, right ones too
+        (kept only for a topic they have got wrong, _mistake: the wrong ones go first, so a right one beside a first slip
+        counts), filed under its rule when its point is one of `points` ({the page's ref: grammar id}). key: the Mind's
+        evidence per answer (key:i:ok|x)."""
+        rows = [(n, x) for n, x in enumerate(items[:60]) if isinstance(x, dict) and isinstance(x.get("topic"), str) and x["topic"].strip()]
+        for n, x in sorted(rows, key=lambda r: r[1].get("ok") is True):
+            ok, i = x.get("ok") is True, x.get("i") if isinstance(x.get("i"), int) and not isinstance(x.get("i"), bool) else n
+            self._mistake(st, x["topic"], ok=ok, src=src, point=points.get(x.get("point")) if isinstance(x.get("point"), str) else None,
+                          key=f"{key}:{i}:{'ok' if ok else 'x'}")
 
     def _evidence(self, st, skill, band, src):
         st["evidence"].append({"skill": skill, "band": round(band, 2), "src": src, "ts": _now()})
