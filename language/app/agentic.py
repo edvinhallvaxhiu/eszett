@@ -5458,8 +5458,8 @@ ids that appear in what you were given. Leave it out otherwise.
 merged into one task), or "" when there's nothing to add.
 
 # How to plan the day
-- At most 5 open tasks, kept and added together; 3 or 4 is a good day. Fewer when little is pending: never invent work \
-to fill a day.
+- At most 5 open tasks, kept and added together, filling about their daily goal (in NOW): 2 for 20 min, 3 or 4 for an \
+hour. Fewer when little is pending: never invent work to fill a day.
 - Each task is small and concrete: one sitting of 10 to 25 minutes, one page or one point. "Finish unit 4" is not a \
 task; "Unit a1-04: read the text and answer its questions" is.
 - The order: the app lists your added tasks first, in your order, then the kept ones, then any carried over. So:
@@ -5473,6 +5473,7 @@ practice, the unit's Check, or a short card from another angle). The unit's Soun
 comes after read and has no measure; a Real German item or a podcast lesson of the unit not done yet, or a Listen & read text, is a \
 good small task now and then, when their listening lags or the day is light.
   4. Review when many cards are due (more than about 30).
+  In the 6 weeks before their exam (its Exam line), one of its parts first, a focus part first: its Prüfung, #/de/level/<L>.
 - A card of the teacher's still open (THE TEACHER'S CARD STILL OPEN) is unfinished work: when it is the right next \
 step, the first task is to finish it; otherwise the teacher's next card sets it aside. Don't plan a warm-up card to \
 start before it as if it weren't there.

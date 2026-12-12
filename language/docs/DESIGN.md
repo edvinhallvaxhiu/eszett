@@ -46,7 +46,7 @@ from your actual pace.
    Schreiben, Sprechen, timed and scored against the official criteria. Real mock exams (a telc Übungstest, say) can
    be added as **practice tests** (§3b): they stay outside the repository and count for the same Prüfung.
 7. **One next step, always.** Today builds a daily plan for your time budget: reviews due, the next step of the current
-   unit, a speaking session, input, and writing two or three times a week.
+   unit, a speaking session (from the end of the first unit), input, and writing two or three times a week.
 
 ## 3. Structure: levels, units, steps
 
@@ -112,8 +112,10 @@ reset, with every answer kept in the question's history and mistakes going to Re
 ## 3b. The Prüfung and practice tests
 
 Each level ends in its **Prüfung** (`#/de/level/<L>`): a written test of 40 typed items (75% passes), the course's own
-Lesen and Hören sets (`language/content/exams/<L>.json`, telc's Sprachbausteine as an extra), the speaking exam with
-Claude as examiner and partner, and the exam's writing tasks. Each part keeps its best score (60% passes it, as at
+Lesen and Hören sets (`language/content/exams/<L>.json`, telc's Sprachbausteine as an extra; a Hören task is played
+twice, or as often as its `plays` says, which is once where its instructions say "einmal", as in the exam, the level's
+guide saying the same: `language/tools/check_exams.py`), the speaking exam with Claude as examiner and partner, and the
+exam's writing tasks. Each part keeps its best score (60% passes it, as at
 Goethe); the level's exam is passed when all five are.
 
 **Practice tests** are real mock exams the learner adds: a telc Deutsch B1 Übungstest from a book, a Goethe Modellsatz,
@@ -612,8 +614,10 @@ Errors become mistake cards.
   (mastered points). Each is estimated from the evidence (checks, debriefs, writing scores), with the latest evidence
   linked.
 - **Hours:** study and input time per week, the total against the target, and the **projected dates** for the next
-  level's hours, B2 and C1 at your pace: the last 4 weeks, or the days since you started when that's sooner (a week's
-  work divided by 28 days would read as a quarter of your pace).
+  level's hours, B2 and C1 at your pace: over completed days (today's first minutes are not a day's pace), the last 4
+  weeks, or the days since you started when that's sooner (a week's work divided by 28 days would read as a quarter of
+  your pace). No date until three completed days have study time. A learner placed or tested past a level with fewer
+  hours logged than it takes starts the road at that level's end (placed at B1, at A2's ~350 h), not at zero.
 - **Mistake patterns ("What trips you up"):** your mistakes are the syllabus, so every mistake is filed under a
   **point**: one of the course's grammar points (their ids in `language/content/units/<id>.json`) or one of a few kinds of mistake that
   aren't grammar (spelling, capital letters, punctuation, words and phrases, pronunciation, register and politeness,
@@ -766,11 +770,21 @@ Unit file schema (abridged):
 | --- | --- | --- |
 | Reviews | 10-15 | FSRS due (up to the daily cap) + new cards within the day's budget (§5) |
 | Unit step | 15-20 | the next step of the current unit |
-| Speaking | 10-15 | the unit mission, or a free conversation / role-play |
+| Speaking | 10-15 | a conversation with Claude, from the end of the first unit, until 10 minutes are spoken that day |
 | Input | 15 | a graded reader, listening, or the outside path (logged) |
 | Writing | 15, 2-3×/week | the unit task or a free one |
 
-Shorter budgets drop blocks in reverse order but always keep reviews and speaking.
+Shorter budgets drop blocks in reverse order but always keep reviews, the course's next step (the unit step, or the
+level's Prüfung once its units are clear: with many cards due, reviews alone would fill a 20-minute day) and speaking.
+Speaking joins the plan once the learner is past the first unit (a later unit is current, by its steps or placed
+there): before that, speech recognition still needs its download and they have little to say, and the unit's own Speak
+step has them saying its lines aloud.
+
+The learner's exam (Settings: exam, level, date, the parts to focus on) changes the plan in its last 6 weeks
+(`EXAM_WEEKS`): a block of one of its parts comes first, on the level's Prüfung page (a focus part first, the one with
+the lowest score), and is the step a short budget keeps. Under the countdown Today says in one line whether the hours
+forecast (§8) reaches the exam's level before the date or after it; once the date has passed the countdown says how many
+days ago, and the plan is as before. Tandem's planner is told the same (`PLAN_SYSTEM`).
 
 ## 12. Build order
 

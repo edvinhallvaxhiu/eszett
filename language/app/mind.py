@@ -453,7 +453,7 @@ class Mind:
         budget -= reserve
         ex = self.exam(data) if spec.get("exam", True) else None
         if ex:
-            put(f"- Exam: {ex['exam']} {ex['level']} on {ex['date']}" + (f" ({ex['days_left']} days left)" if ex["days_left"] is not None else "")
+            put(f"- Exam: {ex['exam']} {ex['level']} on {ex['date']}" + _days_left(ex["days_left"])
                 + (f"; focus {', '.join(ex['parts'])}" if ex["parts"] else ""))
         live = [x for x in data["items"] if x["status"] != "deprecated" and x["type"] in LEARNED
                 and not (x["status"] == "draft" and (not spec.get("drafts") or x["confidence"] < 0.45))
@@ -2437,7 +2437,7 @@ class Mind:
                 "Concept pages are under okf/ (one per item). Items marked tentative are hypotheses."]
         ex = self.exam(data)
         if ex:
-            head.append(f"Exam: {ex['exam']} {ex['level']} on {ex['date']}" + (f" ({ex['days_left']} days left)" if ex["days_left"] is not None else ""))
+            head.append(f"Exam: {ex['exam']} {ex['level']} on {ex['date']}" + _days_left(ex["days_left"]))
         ranked = self._ranked(data)
         pend = self.pending_lines(data=data)
 
@@ -2750,7 +2750,7 @@ class Mind:
                 data = self.data()  # (read once: every tab asks for this on every change)
                 ex = self.exam(data)
                 return 200, {"rev": data["rev"], "index_rev": self.index_rev(data), "exam": (
-                    f"{ex['exam']} {ex['level']} on {ex['date']}" + (f" ({ex['days_left']} days left)" if ex["days_left"] is not None else "")) if ex else None}
+                    f"{ex['exam']} {ex['level']} on {ex['date']}" + _days_left(ex["days_left"])) if ex else None}
             if path == "mind/item":
                 return 200, {"item": self.item(req.get("id")), "history": self.history(req.get("id"))}
             if path == "mind/log":
@@ -2911,6 +2911,11 @@ def _parse_memory_md(text, folder="", stem=""):
             "memory_id": fm.get("memory_id") if isinstance(fm.get("memory_id"), str) else None,
             "private": fm.get("private") in (True, "true", "yes") or bool(re.search(r"(?:^|[{,\s])private:\s*\"?true\b", str(fm.get("metadata") or ""), re.M)),
             "extra": {k: v for k, v in fm.items() if k not in known}}
+
+
+def _days_left(n):
+    """An exam's countdown as the briefs print it; once the date has passed, how long ago (never a negative "left")."""
+    return "" if n is None else f" ({n} day{'s' * (n != 1)} left)" if n > 0 else " (today)" if not n else f" ({-n} day{'s' * (n != -1)} ago)"
 
 
 def _exam_item(data):

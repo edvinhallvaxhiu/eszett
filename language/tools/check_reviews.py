@@ -2,7 +2,8 @@
 lightest nearby day, the daily limit asks the cards closest to being forgotten and leaves the rest waiting, "more"
 goes past it, a repeated card and a card reviewed twice don't use it up twice, and a discarded card is gone. Also what
 the numbers around it say: a word is known once its card holds 3 weeks, and the pace behind the projected dates is over
-the days since the learner started when that's under 4 weeks.
+the completed days since the learner started when that's under 4 weeks, with no date before three of them with study;
+a learner placed past a level has the road start at that level's end.
 The load governor (DESIGN §5): the forecast carries what a day can't take to the next; today's new words are at most
 daily_new and fewer when the next three days are full; a card added past the budget is queued, not lost, and starts on a
 later day in order; a mistake the editor keeps has its own allowance; the plan and the word bank follow the budget; old
@@ -112,17 +113,35 @@ def main():
         before = len(de.cards())
         de.post("cards/delete", {"id": "w:60"})
         check("a discarded card is gone", "w:60" not in de.cards() and len(de.cards()) == before - 1)
-        # -- pace: a week's hour a day is an hour a day, not a quarter of one
+        # -- pace: a week's hour a day is an hour a day, not a quarter of one; over completed days (today is still going)
         today = dt.date.today()
         st["time"] = {(today - dt.timedelta(days=i)).isoformat(): {"study": 60} for i in range(7)}
         h = de.hours(st)
-        check("a new learner's pace is over the days since they started", h["per_day"] == 60 and h["pace_days"] == 7, str(h))
+        check("a new learner's pace is over the completed days since they started", h["per_day"] == 60 and h["pace_days"] == 6, str(h))
         check("projected: the next level (after the one they're at by units), B2 and C1", de.learner_level(st)[0] == "A1"
               and [g["level"] for g in h["goals"]] == ["A2", "B2", "C1"] and h["goals"][0]["next"], str(h["goals"]))
         check("…at that pace", h["goals"][0]["eta"] == (today + dt.timedelta(days=343)).isoformat() and h["eta"] == h["goals"][-1]["eta"], str(h["goals"]))
+        st["time"][today.isoformat()] = {"study": 300}
+        check("…today's minutes count in the hours, not in the pace", de.hours(st)["per_day"] == 60 and de.hours(st)["total"] == 11, str(de.hours(st)))
         st["time"][(today - dt.timedelta(days=40)).isoformat()] = {"study": 60}
         h = de.hours(st)
-        check("after 4 weeks: the last 4 weeks' pace", h["pace_days"] == 28 and h["per_day"] == 15, str(h))
+        check("after 4 weeks: the last 4 weeks' pace", h["pace_days"] == 28 and h["per_day"] == 13, str(h))
+        st["time"] = {today.isoformat(): {"study": 10}}
+        h = de.hours(st)
+        check("a first day's 10 minutes: its pace, no date", h["per_day"] == 10 and h["pace_days"] == 0 and not any(g["eta"] for g in h["goals"]) and not h["eta"], str(h))
+        st["time"].update({(today - dt.timedelta(days=i)).isoformat(): {"study": 30} for i in (1, 4)})
+        h = de.hours(st)
+        check(f"…two completed days of study: still no date (it takes {deutsch.PACE_DAYS})", h["pace_days"] == 4 and h["per_day"] == 15 and not h["eta"], str(h))
+        st["time"][(today - dt.timedelta(days=2)).isoformat()] = {"study": 30}
+        check("…three: dated", de.hours(st)["eta"] is not None, str(de.hours(st)))
+        # placed past A1: the road starts at the hours to the end of the level before (not from zero)
+        st["time"] = {(today - dt.timedelta(days=i)).isoformat(): {"study": 60} for i in range(7)}
+        st["current"] = next(u for u in de.order if de.meta[u]["level"] == "B1")
+        h = de.hours(st)
+        check("placed at B1 with 7 h logged: the road starts at A2's hours, B2 is what's left of them", de.learner_level(st)[0] == "B1" and h["road"] == de.hours_to["A2"]
+              and h["total"] == 7 and h["goals"][0]["level"] == "B2" and h["goals"][0]["eta"] == (today + dt.timedelta(days=de.hours_to["B2"] - de.hours_to["A2"])).isoformat(), str(h))
+        st.pop("current")
+        check("…at A1 the road is the hours logged", de.hours(st)["road"] == 7, str(de.hours(st)))
         st["time"] = {}
         check("no time yet: no projection", all(g["eta"] is None for g in de.hours(st)["goals"]))
 
