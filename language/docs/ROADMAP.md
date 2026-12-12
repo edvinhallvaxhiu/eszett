@@ -23,10 +23,10 @@ Size: S (a day or less), M (a few days), L (weeks).
 | 2 | **One mistake taxonomy.** Every mistake filed under one closed set of topics tied to the grammar points (instead of free names), so patterns, practice and the Learner Mind's gaps line up. | M | in progress |
 | 3 | **Speaking rebalance.** A weekly speaking target; a speaking block ahead of the unit on Today when behind; a floor of learner turns in a mission; the unit's Speak step done only after N learner turns. | M | |
 | 4 | **A real mastery gate.** The Check drawn from items not yet seen in the step, plus generated ones; a cooldown after a failed Check; spaced re-checks of mastered units. | M | |
-| 5 | **Explainers in the flow.** "See it explained" in the unit's Grammar step and on a missed review card about a point with a card. | S | in progress (quick wins) |
+| 5 | **Explainers in the flow.** "See it explained" in the unit's Grammar step and on a missed review card about a point with a card. | S | done |
 | 6 | **An input habit.** One click for "today's story", prefetched and written from the words due. | M | |
 | 7 | **A writing rewrite loop.** The attempts at one task kept in one record, with "fixed 4 of 6". | S/M | |
-| 8 | **Honest metrics.** Pace over the days since starting (not always 28); projected dates for the next level and B2 as well as C1; "known" words only once their card holds 3 weeks. | S | in progress (quick wins) |
+| 8 | **Honest metrics.** Pace over the days since starting (not always 28); projected dates for the next level and B2 as well as C1; "known" words only once their card holds 3 weeks. | S | done (DESIGN §8) |
 | 9 | **A placement test**, so a learner who isn't a beginner starts at their level. | M | |
 | 10 | **Course content out of the code**, into checked JSON: the role-plays (`language/static/js/speak.js`), the Schreiben tasks (`language/static/js/write.js`), the Sprechen exam scripts, `GRAMMAR_THEMES` and `MISTAKE_KEYS` (`language/app/deutsch.py`), and the English → German grammar terms (`EN_DE` in `language/app/mind.py`). | M | |
 | 11 | **Finish the decoupling**: the legacy names kept for compatibility (the Mac app's `practiceDir` setting and `local.practice.language` bundle id, which need a migration for existing installs), and a `/api/<code>/` router instead of `/api/de/` only. | S/M | |
@@ -37,7 +37,7 @@ Size: S (a day or less), M (a few days), L (weeks).
 
 ## The streams in progress
 
-- **Quick wins** (5, 8): honest pace and projections, honest known words, explainers in the flow.
+- **Quick wins** (5, 8), done: honest pace and projections, honest known words, explainers in the flow.
 - **Review load governor** (1).
 - **Levels on cards** (14). Existing cards are levelled from their point or topic, and those that can't be are left for
   Claude to level; a later level's cards are parked, and a Learner Mind gap of a later level leaves the briefs.
