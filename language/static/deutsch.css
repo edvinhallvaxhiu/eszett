@@ -87,6 +87,12 @@ textarea.free-grow { display: block; min-height: var(--ctl-lg); padding-block: c
 .learn-card { display: flex; flex-direction: column; gap: 10px; }  /* (a card: its 16px inset) */
 .learn-top { display: flex; align-items: center; gap: 8px; }
 .learn-top .eyebrow { flex: 1; }
+/* (new words in rounds, common.js wordRounds: how far the batch is, and this word's right answers of the three) */
+.wr-bar { height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; }
+.wr-bar i { display: block; height: 100%; background: var(--ok); transition: width .2s; }
+.wr-dots { display: inline-flex; gap: 4px; flex: none; }
+.wr-dots i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--border-strong); }
+.wr-dots i.on { background: var(--ok); border-color: var(--ok); }
 .learn-de { display: flex; align-items: center; gap: 6px; font-size: var(--fs-display); font-family: var(--serif); }
 .learn-de .say-btn { width: var(--ctl); height: var(--ctl); border-radius: var(--r-ctl); }
 .learn-card > .learn-de > .say-btn { margin-left: -8px; }  /* (its glyph under the eyebrow's first letter) */

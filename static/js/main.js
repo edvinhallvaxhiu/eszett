@@ -15,7 +15,7 @@ route(/^\/de\/level\/([A-Z]\d)(?:\?(?:try=(\d+)|part=([a-z0-9-]+)))?$/, // (any 
 route(/^\/de\/unit\/([a-z0-9-]+)(?:\/(\w+))?(?:\?(?:g=([a-z0-9-]+)(?:&part=(exercises|more))?|try=(\d+)|part=([\w-]+)(?:&help=(task|guide|model))?))?$/,
   (v, id, step, g, gpart, at, part, help) => import("/language/js/unit.js").then((m) => m.render(v, id, step, g, at, part || gpart, help)));
 route(/^\/de\/words\/([A-Z]\d)(?:\/([a-z0-9-]+))?$/, (v, L, pack) => import("/language/js/wordbank.js").then((m) => m.render(v, L, pack)));
-route(/^\/de\/review(?:\?(more|ahead))?$/, (v, mode) => import("/language/js/review.js").then((m) => m.render(v, mode || "")));
+route(/^\/de\/review(?:\?(more|ahead|pick=[^#]*))?$/, (v, mode) => import("/language/js/review.js").then((m) => m.render(v, mode || "")));
 route(/^\/de\/review\/cards$/, (v) => import("/language/js/review.js").then((m) => m.renderCards(v)));
 // (?weak, ?units=…|levels=…&which=&amount=&kind=: an exercise started at once, as its buttons start it: Tandem's teacher)
 route(/^\/de\/vocab(?:\?(.*))?$/, (v, q) => import("/language/js/vocab.js").then((m) => m.render(v, q || "")));

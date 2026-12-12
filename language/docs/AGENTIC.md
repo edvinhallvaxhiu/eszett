@@ -722,7 +722,7 @@ known for good (never forgotten, next review 100 days or more away: out of Revie
 practised inside a phrase card, how many words are asked inside a sentence, the last daily tidy-up, the cards
 set aside with their lapses, waiting to start and parked per level, all undone on `#/de/review/cards`. `look_up
 vocabulary`: what the page asks, their words by strength up to their level, the 10 weakest with the weak part, the
-exercises' addresses. Addresses: Review `#/de/review?more|?ahead` and `/cards`; Vocabulary `#/de/vocab?weak` (the 20
+exercises' addresses. Addresses: Review `#/de/review?more|?ahead` and `/cards`, and a set of the teacher's choosing, `#/de/review?pick=<weak|lapsed|words|phrases|mistakes>[&topic=][&n=1-30]` (`deutsch.PICKS`, `picked`: the cards of that set Review may ask, due or last answered a day or more ago, the closest to being forgotten first, `lapsed` the most forgotten first; graded as any review, one answered before its day logged `ahead` and outside today's limit; `look_up review` with `id` `<set>[:<topic>]` lists its cards with when each is due, its lapses and recall, and gives the address, `tandem_know.review_set`; `page_label` refuses an unknown set, a count out of range and a set with no card); Vocabulary `#/de/vocab?weak` (the 20
 weakest) or `?units=<id,…>|levels=<L,…>[&which=&amount=&kind=noun]`, which vocab.js starts at once as its own buttons
 would (`Agentic._vocab_label` checks it as vocab.js reads it); each is still its page's one card (`page_key`). Results:
 a Review submission says answers on cards, the cards answered Again (a mistake by what's right), those answered ahead,
@@ -906,7 +906,7 @@ refuses the others, `NO_CLOCK`, checked against cards/*.js); a picture card's "W
 role-play or a dialogue, while a short talk, question cards and shadowing need the microphone; a dialogue card's help to
 start on (`help`: task, guide or model, `DIALOGUE_HELP`; cards/speak.js starts on it, the English guide by default) and
 that it runs on the Speak page and comes back to the card; a short talk's `prep_seconds` (30 to 180, checked); the "Fix
-your mistakes" step after feedback on a free answer without a timer; a words card's words ticked. Tandem's catalog ends with
+your mistakes" step after feedback on a free answer without a timer; a words card's words met one at a time (groups of their setting at most, `word_group`: 15, 5 at least), each typed from its English in rounds until it was right 3 times (`common.js wordRounds`, as a unit's Words step and a word bank pack: a miss takes one back; when one word is left, a learnt one is asked in between so its last answer isn't copied; it can be stopped early, and gives no score), then ticked. A noun the teacher wrote with its plural ("die Untersuchung, -en") is asked as the noun, its plural shown beside it (`common.js pluralNote`, `answersFor`; `vocab.py plural_note`). While it is open the card keeps, for `card_progress`, where they are, their last answer and how the card marked it, and the words missed, never the answer being asked; and its counts, so a practice goes on where it was when the card is drawn again. Tandem's catalog ends with
 the Playground teacher's own "Pictures" paragraph (how a photo is found, the canvas's `photo` section). Lookups: `look_up
 saved` lists every saved card with its id, kind, level, title, where it came from (one of the teacher's cards by its ref, a
 Playground session, or saved as it was) and its tries; `look_up playground` says what the Playground is and lists their
@@ -919,7 +919,7 @@ teacher, not yours): 80%" with `playground:<session>/<n>` (`get_result playgroun
 file; one of the teacher's own is refused, naming `get_card`). Their receipts open the saved card and the session. A dialogue
 card is logged as a dialogue (it was "roleplay"). The cards' own reports name what was missed: the goals a role-play didn't
 reach, the turns of a dialogue that weren't right and on how many turns the German or the English was shown, the words a
-words card added and left out; a free answer's summary is cut only in its middle (`kit.js fitSummary`), so what wasn't
+words card added and left out, and the ones missed in its practice (or that it was stopped early or skipped); a free answer's summary is cut only in its middle (`kit.js fitSummary`), so what wasn't
 covered and how fixing their own mistakes went always arrive. A role-play card keeps its conversation's id (`answers.record`,
 as a dialogue card does) and a dialogue card its turns; `get_card` gives the result first (with the feedback's points), then
 "Its conversation's review: #/de/speak/<id>" (`get_result speak:` turn by turn), then the card, each capped on its own

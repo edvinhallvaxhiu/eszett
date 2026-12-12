@@ -96,12 +96,22 @@ function halves(plain) {
   return out;
 }
 
-/** Every form a word entry accepts when typed: the entry itself, without notes in brackets ("(Pl.)", "(auf + Akk.)"),
+/** A noun written with its plural after a comma, as a dictionary does ("die Untersuchung, -en", "der Arzt, ¨-e",
+    "das Kind, die Kinder", "die Milch, kein Pl.") -> {de: the noun with its article, plural: the note}, else null. Only
+    after an article, so a phrase with a comma in it stays whole. (vocab.py plural_note) */
+export function pluralNote(de) {
+  const m = String(de || "").match(/^((?:[Dd]er|[Dd]ie|[Dd]as)\s+[^,]+?)\s*,\s*((?:[-–¨"][\p{L}¨"-]*)|–|(?:die\s+)?\p{Lu}[\p{L}-]*|(?:kein|ohne|nur)\s+\p{L}+\.?)$/u);
+  return m ? { de: m[1].trim(), plural: m[2].trim() } : null;
+}
+/** Every form a word entry accepts when typed: the entry itself, a noun without the plural written after it
+    (pluralNote), without notes in brackets ("(Pl.)", "(auf + Akk.)"),
     a note's "(auch: …)", the whole answers in "a / b" (halves), each choice of "zum/zur" inside a phrase, and
     (as vocab.py answers_for) without a closing "+ Akk./Dat./Gen." or a placeholder (jdn., jdm., jds., etw., a leading
     etwas): nobody should have to type those to show they know the phrase ("hadern mit" for "hadern mit + Dat."). */
 export function answersFor(de) {
   const out = new Set([de]);
+  const noun = pluralNote(de); // ("die Untersuchung, -en": the noun is the answer, its plural a note)
+  if (noun) { out.add(noun.de); de = noun.de; }
   const plain = de.replace(/\s*\([^)]*\)/g, "").trim();
   out.add(plain);
   for (const m of de.matchAll(/\(auch:\s*([^)]*)\)/g)) out.add(m[1].trim());
@@ -898,4 +908,56 @@ export function loadStrip(nb) {
     <div class="load-days">${f.map((_, i) => `<span>${label(i)}</span>`).join("")}</div>
     ${w.some(Boolean) ? `<div class="load-key muted small"><span><i class="load-due"></i>Reviews</span><span><i class="load-over"></i>Over the limit, carried to later days</span></div>` : ""}
   </div>`;
+}
+
+// How many times a new word is typed right before it counts as learned, and how many words are met before they are
+// practised: the learner's setting (Settings, "New words at a time": word_group, 5 at least), 15 unless they chose.
+export const WORD_RIGHT = 3, WORD_GROUP = 15, WORD_GROUP_MIN = 5;
+/** The learner's words at a time, read when a batch starts (so a change in Settings counts from the next batch). */
+export const wordGroupSize = () => de("state").then((s) => Math.max(WORD_GROUP_MIN, Math.round(+s?.settings?.word_group) || WORD_GROUP)).catch(() => WORD_GROUP);
+/** New words practised in rounds until each has been right `need` times (a unit's Words step, a word bank pack, the
+    words card). `ids`: the words of one group, met just before. Each round asks every word still open once, shuffled,
+    never the same word twice running. A miss takes one right answer back (never below none), so a word that keeps
+    slipping gets more rounds without starting over. When one word is left it would be asked straight after its own
+    answer was shown: a word of the group already learnt is asked in between (counts: false, its answer changes
+    nothing), so the last right answer is recalled, not copied. */
+export function wordRounds(ids, need = 3, was = null) {
+  // (was: {right, missed, tries}, each by id: where a practice left off, to go on from there)
+  const from = (k) => new Map(ids.map((i) => [i, Math.max(0, Math.round(+was?.[k]?.[i]) || 0)]));
+  const right = from("right"), missed = from("missed"), tries = from("tries");
+  let round = [], last = null, between = false;
+  const open = () => ids.filter((i) => right.get(i) < need);
+  return {
+    need, open,
+    right: (i) => right.get(i), missed: (i) => missed.get(i), tries: (i) => tries.get(i),
+    /** The next word to ask, {id, counts}, or null when every one has been right `need` times. */
+    next() {
+      if (!open().length) return null;
+      if (!round.length) {
+        round = open();
+        for (let k = round.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [round[k], round[j]] = [round[j], round[k]]; }
+        if (round.length > 1 && round[0] === last) round.push(round.shift());
+      }
+      if (round[0] === last && !between) { // (the only one left, just answered: another one first)
+        const others = ids.filter((i) => i !== last);
+        if (others.length) { between = true; return { id: others[Math.floor(Math.random() * others.length)], counts: false }; }
+      }
+      between = false;
+      last = round.shift();
+      return { id: last, counts: true };
+    },
+    /** An answer to the word just asked. -> whether it has now been right `need` times. */
+    answer(id, ok, counts = true) {
+      if (!counts) return false;
+      tries.set(id, tries.get(id) + 1);
+      if (ok) right.set(id, right.get(id) + 1);
+      else { missed.set(id, missed.get(id) + 1); right.set(id, Math.max(0, right.get(id) - 1)); }
+      return right.get(id) >= need;
+    },
+  };
+}
+/** A list cut into groups of `max` at most, of even size (8 by 6: 4 and 4, not 6 and 2). */
+export function evenGroups(list, max = WORD_GROUP) {
+  const parts = Math.ceil(list.length / max) || 1, size = Math.ceil(list.length / parts);
+  return Array.from({ length: parts }, (_, g) => list.slice(g * size, (g + 1) * size)).filter((g) => g.length);
 }

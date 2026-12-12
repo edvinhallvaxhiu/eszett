@@ -1,6 +1,6 @@
 // Deutsch · a unit: its steps as tabs (Words, Grammar, Read & listen, Sounds, Speak, Write, Check).
 import { $, $$, esc, ICONS, renderMarkdown, pageContext, toast, setupFade, refreshBadges, go, store, confirmDialog, mayFocus, inFront } from "/js/core.js";
-import { de, job, exercise, check, sayBtn, speak, prefetch, stopSpeaking, STEP, studyKind, pageSecs, diffWords, norm, wordLine, clickableWords, linesHtml, answersFor, deThread, bandName, foldText, levelBand, CORE_EXERCISES, fold, ownKey, exerciseContext, fmtDate, fmtDuration, podRow, podTick, podCatchUp, handInSpot, answerOf, pastResult, inTandem } from "./common.js";
+import { de, job, exercise, check, sayBtn, speak, prefetch, stopSpeaking, STEP, studyKind, pageSecs, diffWords, norm, wordLine, clickableWords, linesHtml, answersFor, deThread, bandName, foldText, levelBand, CORE_EXERCISES, fold, ownKey, exerciseContext, fmtDate, fmtDuration, podRow, podTick, podCatchUp, handInSpot, answerOf, pastResult, inTandem, wordRounds, evenGroups, wordGroupSize, WORD_RIGHT } from "./common.js";
 import { exerciseRunner } from "./grammar-practice.js";
 import { videoRow, wireVideo } from "./video.js";
 import { Mic, hear } from "./mic.js";
@@ -161,7 +161,7 @@ function words(body, ctx) {
       <span class="w-ok">${known.has(w.de) ? ICONS.check : ""}</span></div>`).join("")}</div>`;
   body.innerHTML = `<section class="card words-intro">
       <div class="card-head"><h3>The words of this unit</h3><span class="muted small">${known.size}/${u.words.length} learned${d.status.skills?.words ? ` · ${d.status.skills.words.held} held` : ""}</span></div>
-      <p class="muted small">Hear it, see it, type it. Saved as you go; then it comes back in <a href="#/de/review">Review</a>.</p>
+      <p class="muted small">Meet a few words, then type each until you get it right ${WORD_RIGHT} times. Saved as you go; then it comes back in <a href="#/de/review">Review</a>.</p>
       <div class="row-gap">${unseen.length ? learnBtns(today, today.batch.length === u.words.length) : `<span class="chip ok">${ICONS.check}All learned</span><span class="spacer"></span>${nextStepBtn(ctx, "words")}`}</div>${afterBatch(`unit:${ctx.id}`) ? handInSpot({ below: true }) : ""}
       ${today.note ? `<p class="muted small">${today.note}</p>` : ""}
     </section>
@@ -219,18 +219,23 @@ let justEnded = "";
 export const batchEnded = (key) => { justEnded = key; };
 export const afterBatch = (key) => { const was = justEnded === key; justEnded = ""; return was; };
 
-/** Meet each word (hear it, see it in use), then produce it from the English; the first try sets its first review.
+/** Learn a batch of words. A group of them (their setting at most, wordGroupSize; a longer batch goes group by group) is met one word at a
+    time (hear it, see it in use); then each is produced from its English, in rounds, until it has been right WORD_RIGHT
+    times (common.js wordRounds: a miss takes one back, and is typed once correctly before going on). A word is learned,
+    and saved, when it gets there; its first answer sets its first review (missed: Again; right and quick, and never
+    missed after: Easy; else Good).
     how: {intro (hidden meanwhile), post(results, extra) → promise of the server's answer, done(the last answer)}. The
     last save says the batch ended (extra: end, the batch's count, its active seconds), so Tandem's Submit can say the
     batch finished and how long it took (agentic.py ACTIVITY "words"); the teacher hears of it when the learner hands
     the page's work in. */
 export function learnSession(host, how, batch) {
   if (how.intro) how.intro.hidden = true;
-  const results = [];
-  let i = 0, phase = "meet", t0 = 0, missed = false, sent = 0, unsent = [];
+  const results = [], first = new Map(); // first: a word -> its first answer's grade
+  let groups = [batch], gone = false; // (groups: cut once their setting is read, below)
+  let g = 0, rounds = null, phase = "meet", sent = 0, unsent = [];
   // (how.onState: the line the page's context carries while the batch runs, never the answer before it's typed)
-  const state = (now) => { const miss = results.filter((x) => x.grade === 1).map((x) => x.de);
-    how.onState?.(now && `word ${Math.min(i + 1, batch.length)} of ${batch.length}: ${now}. So far ${results.length} done` + (miss.length ? `, ${miss.length} missed the first time (${miss.join(", ")})` : "")); };
+  const state = (now) => { const miss = [...first].filter(([, gr]) => gr === 1).map(([w]) => w.de);
+    how.onState?.(now && `${now}. So far ${results.length} of ${batch.length} learned (each typed right ${WORD_RIGHT} times)` + (miss.length ? `, ${miss.length} missed the first time (${miss.join(", ")})` : "")); };
   const from = pageSecs(host); // (the batch's active time: from its start, as the study clock counts it, not in another of Tandem's cards)
   // Saved every few words, so stopping halfway (or leaving the page) keeps what was learnt. A batch whose save failed
   // (the server restarting, say) goes again with the next one, so no word is lost on the way. extra: the batch's end,
@@ -241,58 +246,78 @@ export function learnSession(host, how, batch) {
     sent = results.length;
     return part.length || extra ? how.post(part, extra).catch((e) => { unsent = [...part, ...unsent]; throw e; }) : null;
   };
-  const queue = [...batch];
-  const show = () => {
-    const w = queue[i];
-    if (!w) return finish();
-    if (phase === "meet") {
-      host.innerHTML = `<section class="card learn-card">
-        <div class="learn-top"><span class="eyebrow">New word ${Math.min(i + 1, batch.length)} of ${batch.length}</span><span class="muted small">${esc(w.pos)}</span></div>
-        <div class="learn-de">${sayBtn(w.de)}<span class="de-text">${esc(w.de)}</span></div>
-        ${w.plural && w.plural !== "–" ? `<div class="muted">Plural: <span class="de-text">${esc(w.plural)}</span></div>` : ""}
-        ${w.forms ? `<div class="muted small">${esc(w.forms)}</div>` : ""}
-        <div class="learn-en">${esc(w.en)}</div>
-        <div class="learn-ex">${sayBtn(w.ex)}<span><span class="de-text">${esc(w.ex)}</span><br><span class="muted small">${esc(w.ex_en)}</span></span></div>
-        <div class="row-gap"><button class="btn primary" id="go" title="Enter">Got it ${ICONS.arrowRight}</button></div></section>`;
-      speak(w.de);
-      state(`meeting "${w.de} = ${w.en}"`);
-      $("#go", host).onclick = () => { phase = "recall"; show(); };
-    } else {
-      t0 = Date.now(); missed = false;
-      host.innerHTML = `<section class="card learn-card">
-        <div class="learn-top"><span class="eyebrow">Say it in German · ${Math.min(i + 1, batch.length)} of ${batch.length}</span></div>
-        <div class="learn-en big">${esc(w.en)}</div>
-        ${w.pos === "noun" ? `<div class="muted small">with the article: der, die or das</div>` : ""}
-        <div class="recall-row"><input class="free-in" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Auf Deutsch…"></div>
-        <div id="fb"></div></section>`;
-      const inp = $("#ans", host); inp.focus();
-      state(`typing the German for "${w.en}" (the answer isn't yours to give)`);
-      inp.onkeydown = (e) => {
-        if (e.key !== "Enter") return;
-        e.preventDefault();
-        if (host.querySelector("#next")) return host.querySelector("#next").click();
-        const r = check(inp.value, answersFor(w.de));
-        const fb = $("#fb", host);
-        if (r.ok) {
-          const ms = Date.now() - t0;
-          results.push({ de: w.de, grade: missed ? 1 : ms < 5000 ? 4 : 3 });
-          fb.innerHTML = `<div class="recall-fb"><span class="verdict ok-text">${ICONS.check}Richtig!</span>${r.note ? `<span class="muted small">${r.note}</span>` : ""}
-            <span class="spacer"></span><button class="btn small primary" id="next">Next ${ICONS.arrowRight}</button></div>`;
-          inp.disabled = true;
-          speak(w.de);
-          if (results.length - sent >= 5) save()?.catch((e) => toast(e.message));
-          $("#next", host).onclick = () => { i++; phase = "meet"; show(); };
-          $("#next", host).focus();
-        } else {
-          missed = true;
-          state(`typing the German for "${w.en}": missed, they wrote "${inp.value.trim().slice(0, 60) || "nothing"}" and now type it once correctly`);
-          fb.innerHTML = `<div class="recall-fb"><span class="verdict bad-text">Not quite:</span><b class="de-text">${esc(w.de)}</b>${sayBtn(w.de)}
-            <span class="small">${diffWords(inp.value || "—", w.de)}</span></div>
-            <p class="muted small">${r.note ? r.note + " " : ""}Type it once correctly to move on.</p>`;
-          inp.value = ""; inp.focus();
+  const total = batch.length * WORD_RIGHT;
+  // (right answers so far: the groups done, whole; this one, as its rounds stand)
+  const got = () => groups.slice(0, g).reduce((n, grp) => n + grp.length * WORD_RIGHT, 0) + (rounds ? groups[g].reduce((n, w) => n + Math.min(rounds.right(w), WORD_RIGHT), 0) : 0);
+  const dots = (w) => Array.from({ length: WORD_RIGHT }, (_, n) => `<i class="${rounds && n < rounds.right(w) ? "on" : ""}"></i>`).join("");
+
+  /* --- a group's words, one at a time --- */
+  const meet = (k) => {
+    phase = "meet";
+    const w = groups[g][k], n = batch.indexOf(w) + 1, lastOne = k === groups[g].length - 1;
+    host.innerHTML = `<section class="card learn-card">
+      <div class="learn-top"><span class="eyebrow">New word ${n} of ${batch.length}</span><span class="muted small">${esc(w.pos)}</span></div>
+      <div class="learn-de">${sayBtn(w.de)}<span class="de-text">${esc(w.de)}</span></div>
+      ${w.plural && w.plural !== "–" ? `<div class="muted">Plural: <span class="de-text">${esc(w.plural)}</span></div>` : ""}
+      ${w.forms ? `<div class="muted small">${esc(w.forms)}</div>` : ""}
+      <div class="learn-en">${esc(w.en)}</div>
+      <div class="learn-ex">${sayBtn(w.ex)}<span><span class="de-text">${esc(w.ex)}</span><br><span class="muted small">${esc(w.ex_en)}</span></span></div>
+      <div class="row-gap">${k ? `<button class="btn ghost" id="back" type="button">Back</button>` : ""}<button class="btn primary" id="go" title="Enter">${
+        lastOne ? `Practise ${groups[g].length === 1 ? "it" : `these ${groups[g].length}`}` : "Got it"} ${ICONS.arrowRight}</button></div></section>`;
+    speak(w.de);
+    state(`word ${n} of ${batch.length}: meeting "${w.de} = ${w.en}"`);
+    $("#go", host).onclick = () => { if (!lastOne) return meet(k + 1); rounds = wordRounds(groups[g], WORD_RIGHT); recall(); };
+    if (k) $("#back", host).onclick = () => meet(k - 1);
+  };
+
+  /* --- the group produced from the English, round after round --- */
+  const recall = () => {
+    phase = "recall";
+    const ask = rounds.next();
+    if (!ask) { g++; rounds = null; return g < groups.length ? meet(0) : finish(); }
+    const w = ask.id, t0 = Date.now();
+    let counted = false;
+    host.innerHTML = `<section class="card learn-card">
+      <div class="learn-top"><span class="eyebrow">Say it in German · ${got()} of ${total} right</span><span class="wr-dots" title="Right ${rounds.right(w)} of ${WORD_RIGHT} times">${dots(w)}</span></div>
+      <div class="wr-bar"><i style="width:${Math.round((got() / total) * 100)}%"></i></div>
+      <div class="learn-en big">${esc(w.en)}</div>
+      ${w.pos === "noun" ? `<div class="muted small">with the article: der, die or das</div>` : ""}
+      <div class="recall-row"><input class="free-in" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Auf Deutsch…"></div>
+      <div id="fb"></div></section>`;
+    const inp = $("#ans", host); inp.focus();
+    state(`typing the German for "${w.en}" (the answer isn't yours to give)`);
+    inp.onkeydown = (e) => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      if (host.querySelector("#next")) return host.querySelector("#next").click();
+      const r = check(inp.value, answersFor(w.de));
+      const fb = $("#fb", host);
+      if (!counted) { // (the first answer to this asking counts; after a miss, typing it correctly only moves on)
+        counted = true;
+        if (ask.counts && !first.has(w)) first.set(w, r.ok ? (Date.now() - t0 < 5000 ? 4 : 3) : 1);
+        if (rounds.answer(w, r.ok, ask.counts)) { // right WORD_RIGHT times: learned
+          results.push({ de: w.de, grade: first.get(w) === 1 ? 1 : rounds.missed(w) ? 3 : first.get(w) });
+          if (results.length - sent >= 5) save()?.catch((err) => toast(err.message));
         }
-      };
-    }
+        $(".wr-dots", host).innerHTML = dots(w);
+        $(".learn-top .eyebrow", host).textContent = `Say it in German · ${got()} of ${total} right`;
+        $(".wr-bar i", host).style.width = `${Math.round((got() / total) * 100)}%`;
+      }
+      if (r.ok) {
+        fb.innerHTML = `<div class="recall-fb"><span class="verdict ok-text">${ICONS.check}Richtig!</span>${r.note ? `<span class="muted small">${r.note}</span>` : ""}
+          <span class="spacer"></span><button class="btn small primary" id="next">Next ${ICONS.arrowRight}</button></div>`;
+        inp.disabled = true;
+        speak(w.de);
+        $("#next", host).onclick = recall;
+        $("#next", host).focus();
+      } else {
+        state(`typing the German for "${w.en}": missed, they wrote "${inp.value.trim().slice(0, 60) || "nothing"}" and now type it once correctly`);
+        fb.innerHTML = `<div class="recall-fb"><span class="verdict bad-text">Not quite:</span><b class="de-text">${esc(w.de)}</b>${sayBtn(w.de)}
+          <span class="small">${diffWords(inp.value || "—", w.de)}</span></div>
+          <p class="muted small">${r.note ? r.note + " " : ""}Type it once correctly to move on. It comes back in a later round.</p>`;
+        inp.value = ""; inp.focus();
+      }
+    };
   };
   const finish = async () => {
     host.innerHTML = `<section class="card"><p>Saving…</p></section>`;
@@ -313,8 +338,8 @@ export function learnSession(host, how, batch) {
   // (nor while the page sleeps behind another of Tandem's cards: inert, its Enter is the card on stage's)
   const onKey = (e) => { if (e.key === "Enter" && phase === "meet" && $("#go", host) && !host.closest("[inert]") && !e.defaultPrevented && !e.target.closest?.("input, textarea, select, [contenteditable]")) { e.preventDefault(); $("#go", host).click(); } };
   document.addEventListener("keydown", onKey);
-  show();
-  return () => { document.removeEventListener("keydown", onKey); save()?.catch(() => {}); };
+  wordGroupSize().then((n) => { if (gone) return; groups = evenGroups(batch, n); meet(0); });
+  return () => { gone = true; document.removeEventListener("keydown", onKey); save()?.catch(() => {}); };
 }
 
 /* ======================= Grammar ======================= */

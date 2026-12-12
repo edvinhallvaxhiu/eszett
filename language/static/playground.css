@@ -194,6 +194,24 @@
 .pg-word-mark { display: inline-grid; place-items: center; width: var(--icon); }
 .pg-word-mark svg { width: var(--icon-sm); height: var(--icon-sm); color: var(--ok); }
 .pg-word input { margin: 0; }
+.pg-word-mark.is-wrong svg { color: var(--danger); }
+.pg-words .pg-word:has(> input + .pg-word-mark) { grid-template-columns: auto auto auto minmax(0, 1fr) minmax(0, 1fr); }
+.pg-words .pg-word:has(> input + .pg-word-mark) .pg-word-ex { grid-column: 4 / -1; }
+/* (the words card's practice: one word at a time, typed from its English) */
+.pg-wp { display: flex; flex-direction: column; gap: 10px; }
+.pg-wp-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pg-wp-en { margin: 0; font-size: var(--fs-heading); font-weight: 600; }
+.pg-wp-form { display: flex; gap: 8px; }
+.pg-wp-form .text-in { flex: 1; min-width: 0; }
+.pg-wp-out { display: flex; flex-direction: column; gap: 4px; min-height: 48px; }
+.pg-wp-right { display: inline-flex; align-items: center; gap: 6px; }
+.pg-wp-ex { color: var(--text-2); }
+.pg-wp-note { margin: 0 0 4px; }
+.pg-wm-de { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 26px; line-height: 1.25; }
+.pg-wm-en { margin: 0; font-size: var(--fs-heading); color: var(--text-2); }
+.pg-wm-pl { margin: 0; }
+.pg-wm-ex { margin: 4px 0 8px; color: var(--text-2); }
+.pg-wp-en { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .pg-choice-q { margin: 0; }
 .pg-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
 .pg-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; border-radius: var(--r-ctl); border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }

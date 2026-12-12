@@ -241,7 +241,7 @@ TOOLS = [
                   "conversation's review #/de/speak/<id>; the Grammar page #/de/grammar, a rule #/de/grammar/<unit>/<id>[/practice]; a cheat "
                   "sheet #/de/grammar/sheets/<id>[?block=<id>], a block's practice …/<block>/practice[?n=&order=|?show=history]; the "
                   "explainers #/de/grammar/cards[/<id>[/practice]]; the word bank #/de/words/<L>[/<pack>]; Review #/de/review[?more|?ahead|"
-                  "/cards]; Vocabulary #/de/vocab[?weak|?units=<id,…>|?levels=<L,…>]; Speak #/de/speak[?show=<kind>]; Write #/de/write, one "
+                  "?pick=<set>|/cards] (a set: look_up review); Vocabulary #/de/vocab[?weak|?units=<id,…>|?levels=<L,…>]; Speak #/de/speak[?show=<kind>]; Write #/de/write, one "
                   "card across its tasks (?free=1, ?exam=<n>, ?level=<L>; a text of theirs /<id>[?rewrite=1]); Listen & read "
                   "#/de/input[?kind=|?show=podcast|/<id>]; the mixed review after every fourth unit of a level #/de/mix/<unit>; a level's "
                   "Prüfung #/de/level/<L>[?part=<written|sprechen|schreiben|a set's id>]; the practice tests #/de/tests[/<id>[?part=<id>]]; "
@@ -329,7 +329,7 @@ TOOLS = [
              "step": {"type": "string", "enum": ["words", "grammar", "read", "sounds", "speak", "write", "check", "real", "testout"]}}}},
     {"name": "look_up", "description": "The course's lists with the ids their addresses need, and the learner's settings. what: "
      "settings (their goal and time today, limits, explanation language, mistakes as review cards, speech recognition), course "
-     "(its size, hours per level, how long each part takes), review, vocabulary, word_bank (level: its packs; id: a pack's words), "
+     "(its size, hours per level, how long each part takes), review (id: a set of their cards to ask now), vocabulary, word_bank (level: its packs; id: a pack's words), "
      "cheat_sheets (id: its blocks and their practice), explainers (level or id), mistakes (what trips them up, where to work "
      "on each), saved (the cards they kept), playground (its sessions), mixed_reviews (which units have one), pruefung (a level's "
      "exam: parts, sets, pass marks), practice_tests (id: one's parts and attempts), conversations, texts (the Write page, the "
@@ -4583,6 +4583,17 @@ class Agentic:
             return h, PAGES[h]
         if m := re.fullmatch(r"#/de/review(?:\?(more|ahead)|/(cards))", h):  # (Review past today's limit, ahead of the days, its card list)
             return h, {"more": "Review · more today", "ahead": "Review · ahead"}.get(m.group(1), "Review · your cards")
+        if h.startswith("#/de/review?pick="):  # (a set of their review cards the teacher chose, due or not: deutsch.PICKS)
+            from urllib.parse import parse_qsl
+            from deutsch import PICKS, PICK_N, PICK_MAX
+            q = dict(parse_qsl(h.partition("?")[2]))
+            n = q.get("n") or str(PICK_N)
+            if q.get("pick") not in PICKS or set(q) - {"pick", "topic", "n"} or not (n.isdigit() and 1 <= int(n) <= PICK_MAX):
+                raise ValueError(f"A set of their review cards is #/de/review?pick=<{'|'.join(PICKS)}>[&topic=<a grammar point, a unit or a word>][&n=<1-{PICK_MAX}>].")
+            rows, of = de.picked(de.cards(), q["pick"], q.get("topic") or "", int(n))
+            if not rows:
+                raise ValueError("None of their cards is in that set now (look_up review with id \"" + q["pick"] + "\" lists what is; a card answered today waits a day).")
+            return _query(h), f"Review · {PICKS[q['pick']]}" + (f" about {_clean(q['topic'], 40)}" if q.get("topic") else "") + f" ({len(rows)})"
         if h.startswith("#/de/vocab?"):  # (a Vocabulary exercise, started as its page's own buttons start it: vocab.js)
             return h, self._vocab_label(h)
         if h in VIEWS or re.fullmatch(r"#/de/dict/[^\s?#/]{1,60}", h):  # (a view beside the chat, never a card of the day)

@@ -28,6 +28,7 @@ export async function render(view) {
       <div class="set-row"><span>Daily time</span>${seg("set-daily", [20, 40, 60, 90].map((m) => [m, fmtDuration(m)]), set.daily_minutes)}</div>
       <div class="set-row"><span>Reviews a day</span>${seg("set-reviews", [[30, "30"], [50, "50"], [80, "80"], [120, "120"], [0, "No limit"]], set.daily_reviews)}</div>
       <div class="set-row"><span title="Fewer on a day when the next days' reviews are already full">New words a day, at most</span>${seg("set-new", [...new Set([5, 10, 15, 20, 30, set.daily_new])].filter(Number.isFinite).sort((a, b) => a - b).map((n) => [n, String(n)]), set.daily_new)}</div>
+      <div class="set-row"><span class="set-label">New words at a time<span class="muted small">How many you meet before you practise them: each is then typed until it is right 3 times</span></span>${seg("set-group", [...new Set([5, 10, 15, 20, 30, set.word_group ?? 15])].filter(Number.isFinite).sort((a, b) => a - b).map((n) => [n, String(n)]), set.word_group ?? 15)}</div>
       <div class="set-row"><span>The tutor explains in</span>${seg("set-lang", [["auto", "Auto (by level)"], ["en", "English"], ["de", "German"]], set.explain_lang)}</div>
       <div class="set-row"><span>Mistakes from speaking and writing</span>${seg("set-cards", [[true, "Become review cards"], [false, "Only in the debrief"]], set.auto_cards)}</div>
       <div class="set-row"><span class="set-label">Old words asked in sentences<span class="muted small">In Review, a word you've known 3+ weeks from a level behind yours takes turns with being asked inside a sentence of a later level</span></span>${seg("set-evolve", [[true, "On"], [false, "Off"]], set.evolve_cards ?? true)}</div>
@@ -52,7 +53,7 @@ export async function render(view) {
     </section>
   </div></div>`;
 
-  for (const [sel, key, conv] of [["#set-daily", "daily_minutes", Number], ["#set-reviews", "daily_reviews", Number], ["#set-new", "daily_new", Number], ["#set-lang", "explain_lang", String], ["#set-cards", "auto_cards", (v) => v === "true"], ["#set-evolve", "evolve_cards", (v) => v === "true"],
+  for (const [sel, key, conv] of [["#set-daily", "daily_minutes", Number], ["#set-reviews", "daily_reviews", Number], ["#set-new", "daily_new", Number], ["#set-group", "word_group", Number], ["#set-lang", "explain_lang", String], ["#set-cards", "auto_cards", (v) => v === "true"], ["#set-evolve", "evolve_cards", (v) => v === "true"],
     ["#set-turns", "turns", String], ["#set-corr", "corrections", String], ["#set-model", "talk_model", String], ["#set-bg", "background_model", String]])
     $$(`${sel} button`, view).forEach((b) => b.onclick = async () => {
       $$(`${sel} button`, view).forEach((x) => x.classList.toggle("on", x === b));

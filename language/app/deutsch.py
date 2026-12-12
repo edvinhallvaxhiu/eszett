@@ -79,6 +79,7 @@ SETTINGS = {
     "daily_minutes": 60,     # the Today plan's budget
     "daily_reviews": 50,     # the most cards Review asks in a day unless they ask for more (0: no limit)
     "daily_new": 15,         # the most new words a day (fewer when the next days' reviews are full: new_budget)
+    "word_group": 15,        # new words met at a time before they are practised (5 at least; common.js wordRounds)
     "explain_lang": "auto",  # the tutor's explanations: auto (by level), en, de
     "voice": "",             # speechSynthesis voice name ("" = the best German one found)
     "rate": 0.9,             # speaking speed of Claude's voice
@@ -92,6 +93,7 @@ SETTINGS = {
     "evolve_cards": True,
     "start": None,           # first day (set on first use)
 }
+WORD_GROUP_MIN = 5  # the fewest new words met at a time (the setting word_group)
 BACKGROUND_MODELS = ("", "opus", "sonnet", "haiku")  # the assistant panel's model picker's choices
 # How long a level takes from zero (cumulative hours, Goethe-Institut guidance incl. self-study).
 HOURS = {"A1": 150, "A2": 350, "B1": 650, "B2": 1000, "C1": 1500}
@@ -170,6 +172,14 @@ RETIRE_V = 1
 AHEAD_EARLY = 0.2
 AHEAD_DAYS = 3
 AHEAD_BATCH = 10
+# A chosen set (GET review?pick=<PICKS>[&topic=][&n=]: Tandem's teacher opens it, look_up review lists it): the weakest
+# cards, the ones forgotten most, or the cards of one kind, about a topic if one is named, asked now whether or not they
+# are due. Only cards Review may ask (reviewable); of those not due, only review cards last answered a day or more ago,
+# as for Review ahead (srs.review stays on its recall formula). An answer is graded as any answer: early it gains less
+# and never loses, a slip is a lapse. Answered before its day it is logged "ahead" and isn't today's limit's count.
+PICKS = {"weak": "your weakest cards", "lapsed": "the cards you keep forgetting", "words": "words", "phrases": "phrases", "mistakes": "your mistakes"}
+PICK_KIND = {"words": "word", "phrases": "phrase", "mistakes": "mistake"}
+PICK_N, PICK_MAX = 10, 30
 SKILLS = ("hoeren", "lesen", "schreiben", "sprechen", "wortschatz", "grammatik")
 # The Grammar page's themes, in display order: (key, name, icon, the grammar point ids). A point missing here shows
 # under "Other".
@@ -2526,6 +2536,19 @@ class DeutschAPI:
         now = now or _now()
         return sorted((c for c in cards.values() if self._ahead_ok(c, now)), key=lambda c: srs.recall(c, now))[:limit]
 
+    def picked(self, cards, pick, topic="", n=PICK_N, now=None):
+        """A chosen set of Review's cards (PICKS): those of its kind (weak: any; lapsed: forgotten at least once), about
+        `topic` if given (in a card's topic, point, unit or its German and English, whatever the case), the closest to
+        being forgotten first (lapsed: the most forgotten first). -> (the first n, at most PICK_MAX; how many there are)."""
+        now = now or _now()
+        ok = lambda c: self.reviewable(c) and ((c.get("due") or 0) <= now or (c.get("state") == "review" and (c.get("last") or 0) and now - c["last"] >= srs.DAY))
+        want = " ".join(str(topic or "").lower().split())
+        about = lambda c: not want or want in " ".join(str(c.get(k) or "") for k in ("topic", "point", "unit", "de", "en", "front", "back")).lower()
+        kind = PICK_KIND.get(pick)
+        rows = [c for c in cards.values() if ok(c) and about(c) and (not kind or c.get("kind") == kind) and (pick != "lapsed" or c.get("lapses"))]
+        rows.sort(key=(lambda c: (-(c.get("lapses") or 0), srs.recall(c, now))) if pick == "lapsed" else (lambda c: srs.recall(c, now)))
+        return rows[:max(1, min(int(n or PICK_N), PICK_MAX))], len(rows)
+
     def card_stats(self, cards, st=None):
         now = _now()
         st = st or self.state()
@@ -2615,6 +2638,16 @@ class DeutschAPI:
                 if any(c.get("kind") in EDITED and not c.get("curated") for c in cards.values()):
                     self.curate_async()
                 limit = int(query.get("limit") or 200)
+                if "pick" in query:  # (a chosen set: these cards now, due or not; PICKS)
+                    pick, topic = str(query.get("pick") or ""), " ".join(str(query.get("topic") or "").split())[:60]
+                    if pick not in PICKS:
+                        return 400, {"error": f"A set is one of {', '.join(PICKS)}."}
+                    n = str(query.get("n") or "")
+                    due, of = self.picked(cards, pick, topic, int(n) if n.isdigit() and int(n) else PICK_N)
+                    ctx = self.sentence_ctx(st, cards)
+                    due = [self._served(c, ctx=ctx) for c in due]
+                    return 200, {"cards": due, "stats": self.card_stats(cards, st), "explainers": self.card_explainers(st, due), "editor": self.editor_status(),
+                                 "ahead": False, "picked": {"pick": pick, "topic": topic, "of": of, "label": PICKS[pick] + (f" about {topic}" if topic else "")}}
                 due = self.due(cards, limit=limit, st=st, more="more" in query)
                 stats = self.card_stats(cards, st)
                 ahead = "ahead" in query and not due and not stats["waiting"]  # (what's due, or held by the limit, comes first)
@@ -2974,6 +3007,11 @@ class DeutschAPI:
                         st["settings"]["daily_new"] = max(0, min(100, int(req["daily_new"])))
                     except (TypeError, ValueError):
                         st["settings"]["daily_new"] = before.get("daily_new", SETTINGS["daily_new"])
+                if "word_group" in (req or {}):
+                    try:
+                        st["settings"]["word_group"] = max(WORD_GROUP_MIN, min(100, int(req["word_group"])))
+                    except (TypeError, ValueError):
+                        st["settings"]["word_group"] = before.get("word_group", SETTINGS["word_group"])
                 if not isinstance(st["settings"].get("evolve_cards"), bool):  # (on or off: anything else is the setting as it was)
                     st["settings"]["evolve_cards"] = before.get("evolve_cards") if isinstance(before.get("evolve_cards"), bool) else SETTINGS["evolve_cards"]
                 if st["settings"].get("background_model") not in BACKGROUND_MODELS:  # (a model id isn't a flag for the CLI)
