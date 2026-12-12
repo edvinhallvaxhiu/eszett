@@ -620,12 +620,14 @@ document.addEventListener("input", (e) => {
     a test's item (a unit's Check): no Hint, no English line under a gap, and a wrong answer is marked wrong without its
     key or explanation, nor a choice's right option (the test's result shows them); its dispute says only Claude's
     verdict, and the teacher's context never has its key. blind: marked but not shown, only "Answered" (a test whose key
-    comes at its end: Find my level); no "I think mine is right too", and the teacher's context has neither its key nor
+    comes at its end: Find my level); no Hint or English line either, no "I think mine is right too", and the teacher's context has neither its key nor
     whether it was right. Returns {focus, check}. */
 export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered = null, restore = null, test = false, blind = false } = {}) {
   host.classList.add("ex");
+  // (no Hint and no English line in a test, Find my level's blind one too; the hint's text not in the page without its button)
+  const hint = ex.hint && !test && !blind;
   // (unchecked: one Claude wrote whose key couldn't be read once more before it was saved, deutsch.py _checked_exercises)
-  const label = `<div class="ex-top"><span class="eyebrow">${[n, ex.type === "choice" ? "" : TYPE_LABEL[ex.type], ex.unchecked ? "key not double-checked" : ""].filter(Boolean).join(" · ")}</span>${ex.hint && !test ? `<button class="hint-btn" type="button">Hint</button>` : ""}</div>`;
+  const label = `<div class="ex-top"><span class="eyebrow">${[n, ex.type === "choice" ? "" : TYPE_LABEL[ex.type], ex.unchecked ? "key not double-checked" : ""].filter(Boolean).join(" · ")}</span>${hint ? `<button class="hint-btn" type="button">Hint</button>` : ""}</div>`;
   let body = "";
   if (ex.type === "gap") {
     let k = 0;
@@ -642,8 +644,8 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
   } else {
     body = `<div class="ex-prompt">${renderMarkdown(ex.prompt, { wordsOnly: true })}</div><textarea ${GROW()} placeholder="${ex.type === "translate" ? "Auf Deutsch…" : "Your answer…"}"></textarea>`;
   }
-  host.innerHTML = `${label}${body}${ex.en && ex.type === "gap" && !test ? `<div class="ex-en muted small">${esc(ex.en)}</div>` : ""}
-    <div class="ex-hint muted small" hidden>${esc(ex.hint || "")}</div>
+  host.innerHTML = `${label}${body}${ex.en && ex.type === "gap" && !test && !blind ? `<div class="ex-en muted small">${esc(ex.en)}</div>` : ""}
+    ${hint ? `<div class="ex-hint muted small" hidden>${esc(ex.hint)}</div>` : ""}
     <div class="ex-foot">${ex.type !== "choice" ? `<button class="btn small primary ex-check" type="button">Check</button>` : ""}<span class="ex-result"></span></div>
     <div class="ex-more"></div>`;
   const result = $(".ex-result", host), more = $(".ex-more", host), checkBtn = $(".ex-check", host);

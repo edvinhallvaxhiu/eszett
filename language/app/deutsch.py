@@ -956,12 +956,17 @@ class DeutschAPI:
         return kept
 
     def current_unit(self, st):
-        """The unit the learner is on: the one they picked unless its Check is passed, else the first whose Check isn't.
+        """The unit the learner is on: the one they picked unless its Check is passed (or tested out of), else the first
+        after it in course order whose Check isn't, from Find my level's unit when nothing is picked, from the start only
+        when nothing after is open: a placed learner who passes a unit goes on, not back to A1, Unit 1.
         (Check passed, not clear: a unit still to clear is Today's warning, not a step back; DESIGN §3.)"""
         pick = st.get("current")
         if pick in self.meta and not self._mastered(st, pick):
             return pick
-        for uid in self.order:
+        placed = st.get("placed") if isinstance(st.get("placed"), dict) else {}
+        start = pick if pick in self.meta else placed.get("unit")
+        i = self.order.index(start) if start in self.meta and start in self.order else 0
+        for uid in self.order[i:] + self.order[:i]:
             if self.unit_steps(uid) and not self._mastered(st, uid):
                 return uid
         return self.order[-1] if self.order else None
@@ -3508,8 +3513,10 @@ class DeutschAPI:
                 else:  # (a page from before: a wrong answer per topic missed)
                     for t in req.get("missed_topics") or []:
                         self._mistake(st, t, src=f"unit:{uid}:check")
-                if st.get("current") == uid and passed:
-                    st.pop("current", None)
+                if st.get("current") == uid and passed:  # (on to the next open unit after it, not back to the first)
+                    st["current"] = self.current_unit(st)
+                    if self._mastered(st, st["current"]):
+                        st.pop("current", None)
                 # (a Test out's Check; else a pass the usual way may finish a Test out under way: _testout_parts)
                 tested = self._testout_part(st, uid, "check", score, passed) if req.get("testout") else passed and self._testout_settle(st, uid)
                 self.save(st)
@@ -4675,7 +4682,7 @@ class DeutschAPI:
         point's schedule moves (right: the next gap of REFRESH_LADDER; wrong: back to its start, due tomorrow), and it is
         recorded as the unit's exercises are, under its point: the mistakes (_mistake) and answers.jsonl (where
         "refresh", with the point). An answer is counted once; Claude's word that a wrong one is right after all
-        ("judged") makes it right."""
+        ("judged") makes it right, and takes back the mistake the wrong one counted."""
         cur = (st.get("refresh") or {}).get("today")
         i = req.get("i")
         if not isinstance(cur, dict) or cur.get("day") != _today():
@@ -4695,7 +4702,11 @@ class DeutschAPI:
         uid, gid = it["point"].split("/")
         if uid in self.meta:
             self._unit_prog(st, uid).setdefault("ex_ts", {})[gid] = int(_now())  # (the point's "last practised")
-        self._mistake(st, it["topic"], ok=ok, src=f"refresh:{uid}", key=f"refresh:{cur['day']}:{i}:{'ok' if ok else 'x'}", point=gid)
+        if was is False:  # (Claude's word that the wrong one is right: what it counted is taken back, as in a unit's exercises)
+            self._mistake_back(st, it.pop("slip", None))
+        slip = self._mistake(st, it["topic"], ok=ok, src=f"refresh:{uid}", key=f"refresh:{cur['day']}:{i}:{'ok' if ok else 'x'}", point=gid)
+        if slip:
+            it["slip"] = slip  # (its receipt, kept with the item for that word)
         self.save(st)
         self.log_answer("refresh", ok, {**req, "topic": it["topic"], "point": it["point"]}, key=f"{cur['day']}:{i}")
         return {"ok": True, "answered": cur["answered"]}
@@ -4794,11 +4805,17 @@ class DeutschAPI:
                               "sub": f"{'today' if not left else f'in {left} day' + 's' * (left != 1)}: practise its parts on the Prüfung {L} page"})
         # The course's own next step (the first unit or Prüfung block; the exam's part in its last weeks) is kept as reviews
         # and speaking are: on a small goal with cards piled up, the review block alone would fill the budget and the
-        # course would stand still.
-        step = next((b for b in blocks if b["kind"] in ("unit", "test")), None)
-        total, out = 0, []
+        # course would stand still. A Prüfung or exam block of another level than the current unit's (an earlier level's
+        # part not passed, an exam above where they are) isn't that step: the unit is, with its room kept ahead of the
+        # blocks before it, so the other level's block comes only when it fits beside it.
+        here = f"#/de/level/{cur['level']}" if cur else None
+        step = (next((b for b in blocks if b["kind"] == "test" and b["href"] == here), None)
+                or next((b for b in blocks if b["kind"] == "unit"), None) or next((b for b in blocks if b["kind"] == "test"), None))
+        total, out, ahead = 0, [], step["minutes"] if step else 0
         for b in blocks:
-            if total + b["minutes"] > budget + 5 and b["kind"] not in ("review", "speak") and b is not step:
+            if b is step:
+                ahead = 0
+            if total + ahead + b["minutes"] > budget + 5 and b["kind"] not in ("review", "speak") and b is not step:
                 continue
             out.append(b)
             total += b["minutes"]
