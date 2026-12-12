@@ -658,7 +658,7 @@ gets each fact when it needs it, not with every message. Three layers, each with
    - `get_result {id}`: one function per kind (`RESULTS`). A report line stays one or two lines, says precisely what it
      was (a unit's guided dialogue is never reported as its mission) and ends with the result's id, `(details:
      get_result speak:<id>)`. Ids: `speak:<session id>`, `write:<text id>`, `check:<unit>@<the try's time>`,
-     `handin:<page key>@<upto>` (what a submission took, its first 20 wrong answers in full and the rest counted, Sounds' as heard; each drill run with
+     `handin:<page key>@<upto>` (what a submission took, its wrong answers in full, of many the first ones and a count, Sounds' as heard; each drill run with
      where its missed sentences are, Say it again, each item marked done at its latest line, the words looked up; "Nothing in
      it was wrong" only where something could be), `drill:<unit>/<kind>`, a saved
      card's `saved:<id>`, a Playground session's card `playground:<session id>/<n>`; a card of the teacher's is `get_card`'s.
@@ -1059,8 +1059,10 @@ until its text is through. Outside Tandem there is none: the manual course's but
   sitting reached its end", "Sounds …; not matched: "Tee"", "The read and listen step is done, 5 of 6 questions right", a
   mark passed on the way), the points missed by name with how many (`_missed_points`, at most `HANDIN_MISSED` points; a
   unit's rules are its rule lines), one line on the sections it counts for ("Sections: grammar 78% of 75%, ready; words …
-  (47 of 57 not met, 5 new today)"), and `Details, the first 20 wrong answers in full: get_result handin:<scope>@<upto>` (`tandem_know.HANDIN_WRONG`), left off when that lookup would
-  say nothing more (only items marked done, a step's mark: `HANDIN_DETAIL`). No answer in full (what was asked, written
+  (47 of 57 not met, 5 new today)"), and `Wrong answers in full (of many, the first):
+  get_result handin:<scope>@<upto>` (`Details: get_result handin:…` with none wrong; of many, the first
+  `tandem_know.HANDIN_WRONG` exercise answers, 15 Review or Vocabulary ones), left off when that lookup would say
+  nothing more (only items marked done, a step's mark: `HANDIN_DETAIL`). No answer in full (what was asked, written
   and the key are the lookup's), and no unit's whole standing (`course` carries the current unit's; a busy submission's
   report stays under 640 characters, `check_agentic.py HANDIN_REPORT`). It says only what the rows show: a set or a sitting
   reaching its end when its line is there, never that one didn't (practice in the manual course writes no such line).

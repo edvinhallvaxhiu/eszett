@@ -24,7 +24,7 @@ import time
 
 CAP = 3600        # one lookup's answer, characters at most (a section with every part listed fits well under it)
 LIST_MAX = 30     # lines of a catalog
-HANDIN_WRONG = 20  # a submission's wrong answers in full (res_handin; the rest counted): its report's footer says so
+HANDIN_WRONG = 20  # a submission's wrong exercise answers in full (res_handin; the rest counted): its report's footer says so
 ITEM = 160        # a part's own text, clipped
 # A unit's steps, in the page's order (deutsch.STEPS, with the extra tabs): the order the parts of the course come in.
 ORDER = ("words", "grammar", "read", "sounds", "speak", "write", "check", "real", "testout")
