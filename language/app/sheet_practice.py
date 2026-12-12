@@ -11,7 +11,9 @@ wrong answer is a mistake on the block's title, with no point.
 
 The file:
   {"level" (a level's sheet) or "sheet" (a topic sheet's id), "block",
-   "questions": [{id, ex, point, added, tries, right, history: [{ts, answer, ok, run, judged?, card?}]}],
+   "questions": [{id, ex, point, added, tries, right, history: [{ts, answer, ok, run, judged?, card?, counted?}]}],
+   (counted: what a wrong answer counted as a mistake, its receipt, which a "right too" from Claude takes back; ex's
+   unchecked: written when its key couldn't be read once more, DeutschAPI._checked_exercises)
    "run": {id, started, answers: {qid: {ok, answer, ts}}}, "runs": [{id, started, ended}] (the runs before this one),
    "dropped": [what deleted questions tested (ident), so Claude doesn't write them again]}
 A question's tries and right count every answer it has had: its history keeps only the last HISTORY_MAX. (Files from
