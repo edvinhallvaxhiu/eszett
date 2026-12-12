@@ -149,6 +149,10 @@ def main():
               and h["total"] == 7 and h["goals"][0]["level"] == "B2" and h["goals"][0]["eta"] == (today + dt.timedelta(days=de.hours_to["B2"] - de.hours_to["A2"])).isoformat(), str(h))
         st.pop("current")
         check("…at A1 the road is the hours logged", de.hours(st)["road"] == 7, str(de.hours(st)))
+        st["placed"] = {"level": "B1", "unit": next(u for u in de.order if de.meta[u]["level"] == "B1")}
+        check("…placed at B1 by Find my level and back on an A1 unit: the road still starts at A2's hours", de.learner_level(st)[0] == "A1"
+              and de.hours(st)["road"] == de.hours_to["A2"], str(de.hours(st)))
+        st.pop("placed")
         st["time"] = {}
         check("no time yet: no projection", all(g["eta"] is None for g in de.hours(st)["goals"]))
 

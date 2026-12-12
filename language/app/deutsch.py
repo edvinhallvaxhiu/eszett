@@ -1692,8 +1692,10 @@ class DeutschAPI:
         per_day = last28 / days
         dated = sum(1 for k in ago if ago[k] > 0) >= PACE_DAYS
         # The road starts where the units put them: placed or tested past a level with fewer hours logged than it takes,
-        # the hours to that level's end are taken as done (else a learner moved to B1 reads B2 a thousand hours away).
-        at = LEVELS.index(self.learner_level(st)[0])
+        # the hours to that level's end are taken as done (else a learner moved to B1 reads B2 a thousand hours away). Find
+        # my level's yes (state.json "placed") holds too: going back to an earlier unit doesn't take those hours away.
+        placed = (st.get("placed") or {}).get("level") if isinstance(st.get("placed"), dict) else None
+        at = max(LEVELS.index(self.learner_level(st)[0]), LEVELS.index(placed) if placed in LEVELS else 0)
         road = max(total, self.hours_to[LEVELS[at - 1]] if at else 0)
 
         def eta(level):
