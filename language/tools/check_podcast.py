@@ -6,7 +6,8 @@ again; minutes 0 (heard before) counts nothing; an unknown lesson is a 404; a un
 only, with the ones heard; another learner's ticks are their own; and the shared catalogue file is never written.
 The page's texts (node, common.js textSkill; input.js, unit.js read): a listening text shown before its last answer, or
 a unit's text seen with Listen only off, is Lesen evidence, Hören only when heard and hidden to the end; Listen only
-keeps the words from being looked up; a dialogue is read with a voice per speaker (common.js dialogueSpeakers).
+keeps the words from being looked up; a dialogue is read with a voice per speaker (common.js dialogueSpeakers). Its
+texts (deutsch.py readers, _do_reader, with Claude stubbed): all listed, and the writer told what it wrote before.
 
 Run: python3 language/tools/check_podcast.py
 """
@@ -102,8 +103,52 @@ def check_pages():
           run.stdout.strip() == json.dumps(want, ensure_ascii=False, separators=(",", ":")), run.stdout + run.stderr[:300])
 
 
+class FakeClaude:
+    """claude_json.ask, stubbed: each call kept, answered by the function the check sets (prompt, system) -> dict."""
+
+    def __init__(self):
+        self.calls, self.answer = [], None
+
+    def __call__(self, prompt, schema, system, **kw):
+        self.calls.append({"prompt": prompt, "system": system, **kw})
+        out = self.answer(prompt, system)
+        if isinstance(out, Exception):
+            raise out
+        return json.loads(json.dumps(out))
+
+
+def check_readers(tmp):
+    """Listen & read's texts: all of them listed (the page shows 20, the rest on Show all), and the writer told the titles
+    and topics written before."""
+    de = learner(tmp, "r")
+    real, fake = deutsch.claude_json.ask, FakeClaude()
+    deutsch.claude_json.ask = fake
+    try:
+        (de.prog / "readers").mkdir(parents=True, exist_ok=True)
+        for i in range(105):  # (older texts, as the reader writes them)
+            rid = f"2026{(i // 28) + 1:02d}{(i % 28) + 1:02d}-120000"
+            (de.prog / "readers" / f"{rid}.json").write_text(json.dumps({"id": rid, "ts": 1.7e9 + i, "title": f"Text {i}", "topic": "Im Park" if i == 104 else None,
+                                                                          "level": "A1", "kind": "read", "lines": [], "questions": [], "glossary": []}))
+        items = de.get("readers", {})[1]["items"]
+        check("every text is listed, the oldest too (not the newest 100)", len(items) == 105 and items[0]["title"] == "Text 104" and items[-1]["title"] == "Text 0")
+        inp = (ROOT / "static" / "js" / "input.js").read_text(encoding="utf-8")
+        check("the page: the newest 20, the rest on Show all", "list.items.map((r, i) =>" in inp and '${i >= 20 ? "hidden" : ""}' in inp
+              and "Show all ${list.items.length}" in inp and '$$(".hist-row[hidden]", view).forEach((x) => (x.hidden = false))' in inp)
+        text = {"title": "Neu im Park", "lines": [{"de": "Hallo.", "en": "Hello."}], "glossary": [], "questions": []}
+        fake.answer = lambda prompt, system: text if system == deutsch.READER_SYSTEM else {"lines": [], "questions": [], "glossary": [], "notes": []}
+        de._do_reader({"kind": "read", "level": "A1", "topic": "Im Park"})
+        p = next(c["prompt"] for c in fake.calls if c["system"] == deutsch.READER_SYSTEM)
+        check("the writer is told the texts before: titles and topics, the newest 30, not to repeat them",
+              "Already written for them" in p and '"Text 104" (topic: Im Park)' in p and '"Text 75"' in p and '"Text 74"' not in p, p[-400:])
+    finally:
+        deutsch.claude_json.ask = real
+        de.shutdown(stt=False)
+
+
 def main():
     check_pages()
+    with tempfile.TemporaryDirectory() as tmp:
+        check_readers(tmp)
     src = ROOT / "content" / "podcast.json"
     before = hashlib.sha256(src.read_bytes()).hexdigest()
     with tempfile.TemporaryDirectory() as tmp:

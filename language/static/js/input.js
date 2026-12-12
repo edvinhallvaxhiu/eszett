@@ -37,8 +37,9 @@ export async function render(view, id, q = "") {
         <span class="gen-btns"><button class="btn small ${prepared !== "listen" ? "primary" : ""}" data-kind="read">${ICONS.book}Story to read</button>
         <button class="btn small ${prepared === "listen" ? "primary" : ""}" data-kind="listen">${ICONS.headphones}Dialogue to listen to</button></span></div>
       <p class="muted small" id="gen-status"></p></section>
-    ${list.items.length ? fold("Your stories", list.items.slice(0, 20).map((r) =>
-      `<a class="hist-row" href="#/de/input/${r.id}"><span class="de-text">${esc(r.title || "Story")}</span><span class="muted small">${r.level} · ${r.kind === "listen" ? "listening" : "reading"} · ${fmtDate(r.ts * 1000)}</span></a>`).join(""), { open: list.items.length < 4, meta: list.items.length > 20 ? `20 of ${list.items.length}` : String(list.items.length) }) : ""}
+    ${list.items.length ? fold("Your stories", list.items.map((r, i) =>
+      `<a class="hist-row" href="#/de/input/${r.id}" ${i >= 20 ? "hidden" : ""}><span class="de-text">${esc(r.title || "Story")}</span><span class="muted small">${r.level} · ${r.kind === "listen" ? "listening" : "reading"} · ${fmtDate(r.ts * 1000)}</span></a>`).join("")
+      + (list.items.length > 20 ? `<button class="btn small ghost" id="all-texts">Show all ${list.items.length}</button>` : ""), { open: list.items.length < 4, meta: String(list.items.length) }) : ""}
     ${pod.seasons.length ? `<section class="card pod-card" id="pod"></section>` : ""}
     <section class="card"><div class="card-head"><h3>Real German, by level</h3><span class="muted small">Log the time you spend there</span></div>
       <div class="res-list" id="logged"></div>
@@ -80,6 +81,7 @@ export async function render(view, id, q = "") {
     catch (err) { toast(err.message); b.disabled = false; }
   };
   $$(".log-btn", view).forEach((b) => b.onclick = () => logTime(b.dataset.what, paintLogged));
+  $("#all-texts", view)?.addEventListener("click", (e) => { $$(".hist-row[hidden]", view).forEach((x) => (x.hidden = false)); e.currentTarget.hidden = true; });
   if (pod.seasons.length) podcast($("#pod", view), pod, ask.show === "podcast" ? +ask.season || 0 : 0);
   // (?show=podcast: the podcast drawn first, in place, so nothing scrolls under them)
   if (ask.show === "podcast" && $("#pod", view)) $(".page-head", view).after($("#pod", view));

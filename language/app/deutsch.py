@@ -2704,8 +2704,8 @@ class DeutschAPI:
                 return 200, self.writing_tasks()
             if m := re.fullmatch(r"writing/([\w-]+)", path):
                 return 200, _read_json(self.prog / "writing" / f"{m.group(1)}.json", {})
-            if path == "readers":
-                return 200, {"items": self._listing("readers")}
+            if path == "readers":  # (all of them: the page shows the newest 20, the rest on Show all)
+                return 200, {"items": self._listing("readers", None)}
             if m := re.fullmatch(r"reader/([\w-]+)", path):
                 return 200, _read_json(self.prog / "readers" / f"{m.group(1)}.json", {})
             if m := re.fullmatch(r"job/([\w-]+)", path):
@@ -3667,11 +3667,12 @@ class DeutschAPI:
         d = _read_json(self.root / "exams" / "schreiben.json", {})
         return {"minutes": d.get("minutes") or {}, "tasks": d.get("tasks") or {}}
 
-    def _listing(self, folder):
+    def _listing(self, folder, n=100):
         """The newest records first, by name: their ids are when they began (%Y%m%d-%H%M%S). Not by mtime, which the
-        Learner Mind changes when it marks a record as learnt from (hours later, or at a first start's backlog)."""
+        Learner Mind changes when it marks a record as learnt from (hours later, or at a first start's backlog). n: how
+        many (None: all, as Listen & read lists its texts)."""
         out = []
-        for p in sorted((self.prog / folder).glob("*.json"), key=lambda p: p.name, reverse=True)[:100]:
+        for p in sorted((self.prog / folder).glob("*.json"), key=lambda p: p.name, reverse=True)[:n]:
             d = _read_json(p, {})
             row = {k: d.get(k) for k in ("id", "ts", "title", "mode", "unit", "level", "band", "minutes", "kind", "topic", "words", "help")}
             if isinstance(d.get("debrief"), dict):  # a speaking session's result, for its row
@@ -4526,8 +4527,11 @@ class DeutschAPI:
         st = self.state()
         level = req.get("level") or self.learner_level(st)[0]
         kind = req.get("kind") or "read"
+        # (what was written for them before, the newest 30: the idea chips are four a level, so a topic comes back)
+        before = [f"\"{r['title']}\"" + (f" (topic: {r['topic']})" if r.get("topic") else "") for r in self._listing("readers", 30) if r.get("title")]
         prompt = (self.reader_brief(level, kind) + f"Level: {level} (learner: {self.level_label(st)})\nKind: {'a dialogue to listen to' if kind == 'listen' else 'a story or article to read'}\n"
                   f"Topic: {req.get('topic') or 'your choice: something everyday and interesting'}\n" +
+                  (f"Already written for them (don't repeat one; on a topic they've had, a new angle, new people and a new title): {'; '.join(before)}\n" if before else "") +
                   # (at a level above theirs the level sets the words: their own would hold the text below it)
                   (f"Words the learner knows (use them, add at most 5% new words): {', '.join(self._known_words(250))}\n"
                    if level_num(level) <= level_num(self.learner_level(st)[0]) else "Pitch the vocabulary at the stated level.\n") +
