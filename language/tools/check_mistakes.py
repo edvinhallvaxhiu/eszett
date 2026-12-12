@@ -2,7 +2,8 @@
 read-time resolver that files every mistake record under a point (a grammar point's id or a kind), and what reads it
 (Today, Progress and Grammar rank the same points; "Practise this" and "See it explained" go where they should), against
 a throwaway progress folder. Also: what Claude is offered and how its "point" is checked (an id it wasn't offered falls
-back to the topic), the exercises that know their own point, and that reading old records never rewrites them.
+back to the topic), the exercises that know their own point, that reading old records never rewrites them, and that a
+Playground card done again books nothing.
 
   python3 language/tools/check_mistakes.py
 """
@@ -353,6 +354,49 @@ def check_claude_paths(de, prog):
           "a Playground card files its errors under the points its assessment named, when they're valid")
 
 
+def check_repeats(de):
+    """A card done again (a repeat, a saved card tried again) is no evidence of their level: no skill estimate, an assessed
+    card's band included, and no topic booked as missed or got right. A card saved while open: its session's result is
+    its saved card's first try, so its first try from Saved is a repeat (and done from Saved first, the session's is)."""
+    pg = de.playground
+    st = de.state()
+    st["mistakes"], st["evidence"] = {}, []
+    de.save(st)
+    essay = {"spec": {"type": "essay", "level": "B1", "title": "e"}, "result": P._clean_result({"score": 0.8, "band": 3.2})}
+    pg._record(essay, "drill d1", again=True)
+    check(de.state()["evidence"] == [], "an assessed card done again: its band is no evidence")
+    pg._record(essay, "drill d1")
+    check([e["band"] for e in de.state()["evidence"]] == [3.2], "…done the first time, it is")
+    gaps = lambda r: {"spec": {"type": "gap_text", "level": "A1", "title": "g"}, "result": P._clean_result(r)}
+    pg._record(gaps({"score": 0.5, "missed_topics": ["Akkusativ"]}), "drill d2")
+    n = lambda t: (de.state()["mistakes"].get(t) or {}).get("n", 0)
+    tries = lambda t: len((de.state()["mistakes"].get(t) or {}).get("tries") or [])
+    check(n("Akkusativ") == 1, "(a missed topic is booked)")
+    pg._record(gaps({"score": 0.5, "missed_topics": ["Akkusativ", "Plural"], "right_topics": ["Akkusativ"]}), "drill d2", again=True)
+    pg._record(gaps({"score": 1, "right_topics": ["Akkusativ"]}), "drill d2", again=True)
+    check(n("Akkusativ") == 1 and tries("Akkusativ") == 1 and "Plural" not in de.state()["mistakes"],
+          "a card done again books no topic missed, nor one got right (remembered answers)")
+    ex = {"type": "exercises", "title": "x", "level": "A1", "intro": "Fill the gaps.", "items": [
+        {"type": "gap", "prompt": "Ich ___ Anna.", "answers": ["bin"]}, {"type": "gap", "prompt": "Du ___ Tom.", "answers": ["bist"]},
+        {"type": "gap", "prompt": "Er ___ hier.", "answers": ["ist"]}]}
+    sid = pg.new({})["id"]
+    pg.add_card(sid, dict(ex))
+    did = pg.save_drill({"sid": sid, "n": 1})["drill"]["id"]
+    pg.submit(sid, 1, {"score": 0.5, "summary": "x", "missed_topics": ["Plural"]})
+    drill = next(x for x in pg.drills()["items"] if x["id"] == did)
+    check([a["score"] for a in drill["attempts"]] == [0.5] and n("Plural") == 1,
+          "a card saved while open: done in its session, that is its saved card's first attempt, and booked")
+    pg.drill_attempt(did, {"score": 0, "missed_topics": ["Plural"]})
+    check(n("Plural") == 1, "…so its first try from Saved is a repeat: nothing booked")
+    pg.add_card(sid, dict(ex, title="y"))
+    did = pg.save_drill({"sid": sid, "n": 2})["drill"]["id"]
+    pg.drill_attempt(did, {"score": 0, "missed_topics": ["Plural"]})
+    check(n("Plural") == 2, "a card saved while open and tried from Saved first: that try is booked")
+    pg.submit(sid, 2, {"score": 0, "summary": "x", "missed_topics": ["Plural"]})
+    drill = next(x for x in pg.drills()["items"] if x["id"] == did)
+    check(n("Plural") == 2 and len(drill["attempts"]) == 1, "…then done in its session, that is the repeat (nothing booked, no attempt added)")
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="check-mistakes-"))
     try:
@@ -363,6 +407,7 @@ def main():
         check_file()
         check_resolver(de, de.state())
         check_records(de, prog)
+        check_repeats(de)
         check_claude_paths(de, prog)
         de.shutdown(stt=False)
     finally:

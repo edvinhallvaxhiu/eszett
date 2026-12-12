@@ -671,7 +671,9 @@ it remembers from earlier sessions.
   doesn't, how they want to be taught, language goals), never personal facts. Nothing waits for the learner; they may
   edit, pin or forget anything in Memories. Every new session's teacher gets it.
 - **Drills.** Any card can be saved (bookmark in its corner) and done again from Drills, filtered by skill and level;
-  each attempt is kept and counts as evidence.
+  each attempt is kept, but only a card's first try is evidence of their level (a skill estimate, the topics missed
+  or got right): one done again may be remembered. A card saved while still open has its session's result as its
+  first attempt once it's done there (or, tried from Saved first, that try is its first).
 
 ## 9c. Tandem
 

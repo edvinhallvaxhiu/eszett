@@ -988,8 +988,9 @@ class Playground:
                     s["active"] = round((s.get("active") or 0) + min(float(mins), 90) * 60, 1)
             card["state"] = "done"
             card["done_at"] = _now()
-            # (a card done again may be remembered: no evidence of their level, as a drill done again)
-            self._record(card, f"playground {sid} #{n}", again=bool(card.get("again")))
+            # (a card done again may be remembered: no evidence of their level, as a drill done again; so is one saved
+            # while open and done from Saved first)
+            self._record(card, f"playground {sid} #{n}", again=bool(card.get("again")) or self._saved_tried(sid, card))
             if card["spec"]["type"] == "wrap":
                 s["status"] = "ended"
             self._save(s)
@@ -999,10 +1000,29 @@ class Playground:
         self._indexed(sid)
         return {"card": card}
 
+    def _saved_tried(self, sid, card):
+        """Card (just done) was saved while open: its result becomes its drill's first attempt, as save_drill makes a
+        done card's, so its first try from Saved is a repeat. True when it was tried from Saved first: then this is the
+        card done again. (lock held)"""
+        try:  # (Saved's file unreadable: the card is still taken, as a first try)
+            d = card.get("drill") and self.drills()
+        except RuntimeError:
+            return False
+        drill = d and next((x for x in d["items"] if x["id"] == card["drill"] and (x.get("from") or {}).get("sid") == sid
+                            and x["from"].get("n") == card["n"]), None)
+        if not drill:
+            return False
+        if drill["attempts"]:
+            return True
+        if isinstance(card["result"].get("score"), (int, float)):
+            drill["attempts"].append({"ts": card.get("done_at"), "score": card["result"]["score"]})
+            self.de._write(self.dir / "drills.json", d)
+        return False
+
     def _record(self, card, src, again=False):
         """What a finished card shows about the learner: a skill estimate, the topics they missed (and, for topics they
-        have missed before, the ones they got right), mistake cards. again: a drill done before, whose answers they may
-        remember, so it's no evidence of their level."""
+        have missed before, the ones they got right), mistake cards. again: a card done before, whose answers they may
+        remember, so it's no evidence of their level: only its mistake cards are kept."""
         r, spec = card["result"], card["spec"]
         score = r.get("score")
         if spec["type"] in ("roleplay", "dialogue"):  # its debrief (deutsch._do_debrief) already kept the evidence, mistakes and cards
@@ -1012,9 +1032,11 @@ class Playground:
         skill = SKILL_OF.get(spec["type"])
         if skill == "sprechen" and (r.get("answers") or {}).get("written"):  # (described in writing: it shows their writing)
             skill = "schreiben"
-        if skill and isinstance(r.get("band"), (int, float)) and r["band"] > 0:
+        # (a card done again: its model answer, corrections and right answers were seen, so no estimate from it, an
+        # assessed one's band included, and below no topic missed or got right)
+        if skill and not again and isinstance(r.get("band"), (int, float)) and r["band"] > 0:
             self.de._evidence(st, skill, float(r["band"]), src)
-        elif skill and isinstance(score, (int, float)) and not again:
+        elif skill and not again and isinstance(score, (int, float)):
             # A graded card at its level: well done shows that level, a weak result a bit below it. An easy card done well
             # shows nothing new (a warm-up below their level mustn't pull the estimate down).
             from deutsch import LEVELS
@@ -1033,10 +1055,10 @@ class Playground:
                 point.setdefault(e["topic"], e["point"])
             if e.get("topic") and e.get("level"):
                 level.setdefault(e["topic"], e["level"])
-        wrong = list(dict.fromkeys([e["topic"] for e in r.get("errors") or [] if e.get("topic")] + list(r.get("missed_topics") or [])))
+        wrong = [] if again else list(dict.fromkeys([e["topic"] for e in r.get("errors") or [] if e.get("topic")] + list(r.get("missed_topics") or [])))
         for topic in wrong:  # (a later level's than theirs: counted apart, not a weakness: _mistake's free)
             self.de._mistake(st, topic, point=point.get(topic), level=level.get(topic), free=True)
-        for topic in dict.fromkeys(t for t in r.get("right_topics") or [] if t not in wrong):
+        for topic in dict.fromkeys(t for t in ([] if again else r.get("right_topics") or []) if t not in wrong):
             self.de._mistake(st, topic, ok=True)
         self.de.save(st)
         if r.get("errors") and st["settings"]["auto_cards"]:
@@ -1364,7 +1386,7 @@ class Playground:
             drill = {"id": did, "spec": spec, "type": spec["type"], "skill": skill, "category": CATEGORY.get(skill, "grammar"),
                      "level": spec["level"], "title": spec.get("title"), "focus": spec.get("focus") or [],
                      "saved": _now(), "attempts": [], "from": {"sid": req["sid"], "n": req["n"], "rev": card.get("rev") or 0} if req.get("sid") else None}
-            # The session's own result is the first attempt.
+            # The session's own result is the first attempt (a card saved open gets it when it's done: _saved_tried).
             if req.get("sid") and card.get("state") == "done" and isinstance((card.get("result") or {}).get("score"), (int, float)):
                 drill["attempts"].append({"ts": card.get("done_at"), "score": card["result"]["score"]})
             d["items"].insert(0, drill)
