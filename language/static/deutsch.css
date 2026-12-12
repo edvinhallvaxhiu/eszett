@@ -159,6 +159,9 @@ textarea.free-grow { display: block; min-height: var(--ctl-lg); padding-block: c
 .check-result .row-gap { justify-content: center; }
 .check-result h2 { margin: 0; font-weight: 600; font-size: var(--fs-title); font-family: var(--sans); }
 .big-score { font-size: var(--fs-display); font-weight: 600; line-height: 1.1; }  /* (the text colour, passed or not: the heading says which) */
+/* (a Check's wrong answers with their keys, under its result: it is a test, so none while it runs) */
+.check-keys { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 14px; }
+.check-key { display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
 
 /* ---------- reader ---------- */
 .lines { display: flex; flex-direction: column; gap: 2px; }

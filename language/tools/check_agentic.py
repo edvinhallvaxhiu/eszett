@@ -5644,7 +5644,7 @@ def knowledge(tmp, A, day):
     rd = call("get_unit", unit=UID, step="read")["text"]
     check(f"{len(units[UID]['text']['questions'])} question" in rd, "get_unit read: the text's questions, counted from the unit")
     unit_js = (HERE.parent / "static" / "js" / "unit.js").read_text(encoding="utf-8")
-    check("g.exercises.map((_, k) => [gi, k])), 12)" in unit_js and '.filter(([w]) => w.pos !== "num"), 8)' in unit_js
+    check("g.exercises.map((_, k) => [gi, k])), 12)" in unit_js and '.filter(([w]) => w.pos !== "num"), 8, ([, k]) => [-1, k])' in unit_js
           and "12 of the unit's" in call("get_unit", unit=UID, step="check")["text"] and "8 of its words" in call("get_unit", unit=UID, step="check")["text"],
           "get_unit check: 12 grammar exercises and 8 words, as unit.js draws its Check")
 
@@ -6990,8 +6990,29 @@ def _check_tests_area(tmp, A, day):
 
     # get_unit check, every unit (97): what its Check is, by unit.js's own draw.
     uj = js["unit.js"]
-    check(f"g.exercises.map((_, k) => [gi, k])), {K.CHECK_GRAMMAR})" in uj and f'.filter(([w]) => w.pos !== "num"), {K.CHECK_WORDS})' in uj,
+    check(f"g.exercises.map((_, k) => [gi, k])), {K.CHECK_GRAMMAR})" in uj and f'.filter(([w]) => w.pos !== "num"), {K.CHECK_WORDS}, ([, k]) => [-1, k])' in uj,
           "the Check's make-up in the lookup is unit.js's own (12 grammar exercises from all of them, 8 words, never a number)")
+    # It is a test (a): no hint, no English line, no key while it runs (nor in the teacher's context); the keys with the
+    # result. A retake after a failed try (or one started over) draws first from what that try didn't ask: pick, in node.
+    cj = (lj / "common.js").read_text(encoding="utf-8")
+    check("test: true, onResult" in uj and "store.set(CHECK_SEEN(id), r.passed ? null : q)" in uj and "store.set(CHECK_SEEN(id), q)" in uj
+          and "keysFold(past.wrong || [])" in uj and "with the keys" in uj and "It's a test: no hints" in uj
+          and "ex.hint && !test" in cj and 'ex.type === "gap" && !test' in cj and "!ok && !test && ex.type" in cj and "ex.explain && !test" in cj
+          and "if (!test) out.key" in cj, "the Check is a test: no hint, English line, key or explanation while it runs, nor a key in the context; the keys come with its result")
+    pk = next((x.strip() for x in uj.splitlines() if x.strip().startswith("const pick = (arr, n, as")), "")
+    op = next((x.strip() for x in cj.splitlines() if x.strip().startswith("const opt = (k, i")), "")
+    pjs = ("const seen = new Set(['0,1', '0,2', '-1,3']);\n" + pk + "\nlet ok = true;\n"
+           "for (let t = 0; t < 50; t++) { const g = pick([[0, 0], [0, 1], [0, 2], [0, 3]], 2).map(String).sort(), g4 = pick([[0, 0], [0, 1], [0, 2], [0, 3]], 4).map(String);"
+           " const w = pick([['a', 3], ['b', 4]], 1, ([, k]) => [-1, k]);"
+           " ok = ok && g.join(';') === '0,0;0,3' && g4.length === 4 && g4.slice(0, 2).every((x) => !seen.has(x)) && w[0][0] === 'b'; }\n"
+           "const ex = { answer: 1 }; const marks = (test) => { const opt = eval(" + json.dumps("(" + op[len("const opt = "):].rstrip(";") + ")") + "); return [0, 1, 2].map((k) => opt(k, 2)).join(' '); };\n"
+           "console.log(JSON.stringify([ok, marks(false), marks(true)]));")
+    import subprocess
+    try:
+        got = json.loads(subprocess.run(["node", "-e", pjs], capture_output=True, text=True, timeout=30).stdout)
+    except Exception as ex:
+        got = repr(ex)
+    check(got == [True, "dim right wrong", "dim dim wrong"], f"…a retake draws the questions the failed try didn't ask first, then the rest; a choice in a test shows only the pick as wrong (run in node) ({got})")
     errs = []
     for uid, u in units.items():
         t = call("get_unit", unit=uid, step="check")["text"]
@@ -7001,8 +7022,9 @@ def _check_tests_area(tmp, A, day):
             errs.append(uid)
     check(not errs, f"get_unit check, every unit: its grammar exercises and words counted from the unit, its address ({errs[:3]})")
     gc = call("get_unit", unit=UID, step="check")["text"]
-    check(all(x in gc for x in ("no explanation", "Finish once all 20", "waits in their browser", "Start over", "as often as they like", "moves the current unit on",
-                                "look_up pruefung", "get_result check:")), f"…what it is: no hints, Finish, kept in the browser, retakes, the Prüfung after it ({gc[:160]!r})")
+    check(all(x in gc for x in ("no key, explanation, hint or English line", "come with the result", "asks first what that try didn't", "Finish once all 20",
+                                "waits in their browser", "Start over", "as often as they like", "moves the current unit on",
+                                "look_up pruefung", "get_result check:")), f"…what it is: a test (keys with the result), retakes asking what the last didn't first, Finish, kept in the browser, the Prüfung after it ({gc[:160]!r})")
 
     # A Check's try (98): right of how many, its time, its wrong answers kept; the report's line, the lookup's detail.
     u = units[UID]
@@ -7546,7 +7568,7 @@ def repair_round(tmp, A, day):
     bad = [(u, g["id"], i) for u, x in units.items() for g in x.get("grammar") or [] for i, ex in enumerate(g.get("exercises") or [])
            if not str(ex.get("prompt") or " / ".join(ex.get("words") or [])).strip()]
     uj, pj = (HERE.parent / "static" / "js" / "unit.js").read_text(encoding="utf-8"), (HERE.parent / "static" / "js" / "path.js").read_text(encoding="utf-8")
-    check(not bad and 'item: r?.item || items[i].ex.prompt || (items[i].ex.words || []).join(" / ")' in uj and "expected: r.expected, item: r.item };" in uj
+    check(not bad and 'item: r?.item || items[i].ex.prompt || (items[i].ex.words || []).join(" / ")' in uj and "expected: r.expected, item: r.item, ...(r.explain && !r.ok ? { judge: r.explain } : {}) };" in uj
           and 'item: x?.item || items[i].ex.prompt || (items[i].ex.words || []).join(" / ")' in pj,
           f"every exercise type gives what was asked (an order exercise its words), and the Check and the written test send it (98) ({bad[:3]})")
     check('"": they' not in "\n".join(K.wrong_lines({"wrong": [{"item": "", "answer": "Sie wohnen wo?", "expected": "Wo wohnen Sie?"}]})),

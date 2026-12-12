@@ -856,7 +856,10 @@ R44). The map gives them two lines: the Check (20 questions drawn afresh, 12 gra
 mixed reviews after every fourth unit of a level, a level's Prüfung by its parts (it places nothing), practice tests, and
 their lookups. The planner's prompt no longer offers a level test to place a learner, and names the mixed reviews' place.
 `get_unit check`: what the Check is, by unit.js's own draw (`CHECK_GRAMMAR`, `CHECK_WORDS`, checked against `runCheck`): from
-all of the unit's grammar exercises, its words never a number, no explanation while it runs, Finish at 20, kept in the
+all of the unit's grammar exercises, its words never a number, a retake after a failed try asking first what that try didn't
+(`CHECK_SEEN`, in the browser), a test while it runs (marked right or wrong, no key, explanation, hint or English line: those
+come with the result, its wrong answers with their keys; common.js `exercise` with `test`, whose context gives the teacher no
+key either), Finish at 20, kept in the
 browser unfinished, Start over, retakes, that passing moves the current unit on and may offer the Prüfung; its tries, best,
 passed, and its last three results each with the address that shows it (`?try=`) and its id. `get_unit testout`: for a unit
 not clear (on a clear one the page says there's nothing to test out of, and `open_page` refuses it), its Check is the unit's,

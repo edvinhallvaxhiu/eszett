@@ -851,7 +851,7 @@ def step_write(k):
             "parts": parts}
 
 
-CHECK_GRAMMAR, CHECK_WORDS = 12, 8  # (unit.js runCheck: its grammar exercises and its words, drawn afresh each try)
+CHECK_GRAMMAR, CHECK_WORDS = 12, 8  # (unit.js runCheck: its grammar exercises and its words, drawn afresh each try, a failed try's last)
 
 
 def try_line(t, when=True):
@@ -876,9 +876,10 @@ def step_check(k):
                            f"get_result check:{k.uid}@{at}", f"#/de/unit/{k.uid}/check?try={at}"))
     return {"brief": f"20 questions, {_pc(PASS)} passes",
             "head": [f"20 questions drawn afresh each try: {CHECK_GRAMMAR} of the unit's {g} grammar exercises (More practice's too) and "
-                     f"{CHECK_WORDS} of its words (of {w}) typed in German from the English, a noun with its article. Each is marked as they "
-                     "answer, with no explanation; Finish once all 20 are answered. One left unfinished waits in their browser and opens "
-                     "where it was (Start over: new questions).",
+                     f"{CHECK_WORDS} of its words (of {w}) typed in German from the English, a noun with its article; a retake after a failed "
+                     "try asks first what that try didn't. A test: each is marked right or wrong as they answer, with no key, explanation, "
+                     "hint or English line (those come with the result); Finish once all 20 are answered. One left unfinished waits in "
+                     "their browser and opens where it was (Start over: new questions).",
                      f"{_pc(PASS)} passes; they may take it as often as they like. Passing moves the current unit on (it isn't your "
                      "sign-off); when every unit of the level is then clear, its result offers the level's Prüfung (look_up pruefung). "
                      "It reports itself when finished: get_result check:<unit>@<when> has each wrong answer, what they wrote and the key."],
