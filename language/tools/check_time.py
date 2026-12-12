@@ -231,6 +231,22 @@ def check_durations():
     check("common.js fmtDuration says the same as deutsch.py fmt_dur", out == [got, ga, gh], str(out))
 
 
+def check_today_exam():
+    """Today's exam lines (today.js): the countdown Claude is told, as mind.py's briefs say it, never a negative "left"."""
+    node = shutil.which("node")
+    if not node:
+        return print("skip  today.js's exam lines need node")
+    js = (ROOT / "static" / "js" / "today.js").read_text(encoding="utf-8")
+    cut = lambda start: js[js.index(start):js.index("\n", js.index(start))]
+    fn = "\n".join(cut(s) for s in ("const plural =", "const daysLeft ="))
+    run = subprocess.run([node, "-e", fn + "\nconsole.log(JSON.stringify([12, 1, 0, -1, -11, null].map(daysLeft)))"], capture_output=True, text=True)
+    try:
+        out = json.loads(run.stdout)
+    except ValueError:
+        return check("today.js's exam lines run", False, run.stderr[:300])
+    check("Today tells Claude the exam's days left, and once past how long ago", out == [" (12 days left)", " (1 day left)", " (today)", " (1 day ago)", " (11 days ago)", ""], str(out))
+
+
 def check_done():
     with tempfile.TemporaryDirectory() as tmp:
         prog = Path(tmp)
@@ -383,6 +399,7 @@ def main():
         check_api()
     check_page_clock()
     check_durations()
+    check_today_exam()
     with CLOCK.room(3600):  # (today's sittings: a few minutes back from now)
         check_done()
     print("all good" if not failed else f"{failed} failed")

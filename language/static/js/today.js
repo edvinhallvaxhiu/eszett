@@ -71,7 +71,7 @@ export async function render(view) {
       new_cards: s.new_cards ? `${s.new_cards.words} of today's ${s.new_cards.budget} new words learnt (up to ${s.new_cards.want} a day, fewer when the next days' reviews are full); reviews due over the next 14 days: ${s.new_cards.forecast.join(", ")} (limit ${s.new_cards.cap || "none"} a day)` : "",
       progress: `${s.units_clear}/${s.units_total} units clear (${s.units_mastered} with the Check passed)${s.unclear ? `, ${s.unclear.n} started and not clear: ${s.unclear.units.join(", ")}` : ""}, ${fmtDuration(h.total * 60, { hours: true })} studied, ${s.skills.words_known} words known (held 3+ weeks), ${s.cards.due} cards due, streak ${h.streak}`,
       mistakes: s.mistakes.map((m) => `${m.topic}: ${m.n}×`).join(", ") || "none yet",
-      exam: s.exam ? `${s.exam.exam} ${s.exam.level} on ${s.exam.date} (${s.exam.days_left} days left)` : "none set" },
+      exam: s.exam ? `${s.exam.exam} ${s.exam.level} on ${s.exam.date}${daysLeft(s.exam.days_left)}` : "none set" },
     suggestions: ["What should I focus on today?", "Teach me 5 useful phrases for today.", "Wie sagt man „I'm learning German“?"],
   }));
 }
@@ -234,6 +234,9 @@ async function teacherLine(view) {
   p.innerHTML = `<a href="#/de/tandem">Tandem: your teacher has ${n === 1 ? "1 thing" : `${n} things`} waiting</a>`;
   p.hidden = false;
 }
+
+/** As mind.py's briefs say it: " (12 days left)", " (today)", once past " (3 days ago)", never a negative "left". */
+const daysLeft = (n) => n == null ? "" : n > 0 ? ` (${plural(n, "day")} left)` : n ? ` (${plural(-n, "day")} ago)` : " (today)";
 
 /** The countdown to the learner's exam (their goal in Memories), or an invitation to set one. */
 function examLine(ex) {
