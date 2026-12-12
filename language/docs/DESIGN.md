@@ -39,8 +39,9 @@ from your actual pace.
 4. **Comprehensible input, lots of it.** Graded texts and dialogues at your level, read aloud by a German voice, plus
    a curated path through real material (DW, Easy German, Tagesschau in 100 Sekunden, Langsam gesprochene Nachrichten).
    Time spent listening and reading is logged, because it is most of the 1,000 hours.
-5. **Mastery gates.** A unit is done when its check is passed at 80% or more, not when its pages have been opened. A
-   level is done when its level test, including a spoken part, is passed.
+5. **Mastery gates.** A unit's Check passed at 80% or more moves you on to the next unit; the unit is *clear* (done
+   for its level) when each of its skills reaches its bar, not when its pages have been opened. A level is done when
+   its level test, including a spoken part, is passed.
 6. **Exam-shaped at the end.** Each level ends in its exam in the Goethe/telc format (A1 to C1): Lesen, Hören,
    Schreiben, Sprechen, timed and scored against the official criteria. Real mock exams (a telc Übungstest, say) can
    be added as **practice tests** (§3b): they stay outside the repository and count for the same Prüfung.
@@ -79,8 +80,9 @@ unit's title, each linking to its step:
 
 A mistake is "on the unit's grammar" when its point is one of the unit's points, or its topic is. A step marked done
 before scores were kept counts as reached. `unit_status` keeps `mastered` (the Check passed): the current unit still
-moves on with it, so a learner isn't sent back to an older unit. "Clear" is what finishes a unit for the level (its share
-on Today, the course map, Progress, and the Prüfung suggested once every unit of the level is clear). Today shows a
+moves on with it, so a learner isn't sent back to an older unit, and so do the learner's level (the current unit's, which
+pitches Claude's German) and the card gate (§5). "Clear" is what finishes a unit for the level (its share on Today, the
+course map, Progress, and the Prüfung suggested once every unit of the level is clear). Today shows a
 quiet note when three or more units are started and not clear, pointing at the oldest one with a step that can be done
 today (a unit missing only its words points at Review: words fill in there), and the plan's unit block goes there too.
 Grammar's coverage is counted against what the grammar step shows (its core exercises and production tasks); More

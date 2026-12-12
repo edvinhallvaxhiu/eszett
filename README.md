@@ -168,17 +168,18 @@ The data is [Wiktionary](https://en.wiktionary.org)'s, extracted by [kaikki.org]
 
 ### Grammar videos (not included)
 
-The app can show a short video on a grammar point's page when one is in `language/videos/<unit>/<grammar id>.mp4`,
-with its timeline beside it (`<grammar id>.json`: title, length, scenes; see `language/app/videos.py`). No videos are
-included in this repository; without them a grammar point simply has no video row.
+The app can show a short video on a grammar point's page when one is in `language/videos/<unit>/<grammar id>.mp4`
+(or under `$ESZETT_VIDEOS`), with its timeline beside it (`<grammar id>.json`: title, length, scenes; see
+`language/app/videos.py`). No videos are included in this repository; without them a grammar point simply has no video
+row.
 
 ## Using it
 
 | Page | What you do there |
 | --- | --- |
 | **Today** | The day's plan for your time budget (20-90 min): reviews due, the next step of your unit, a conversation, listening or reading, writing. The road ahead with your hours and projected dates (the next level, B2, C1). |
-| **Course** | The units by level, each level's exam, and its word bank. **Practice tests**: mock exams you type up as a file and upload, kept outside the repository; each part runs timed, is marked like the exam and counts for the level's exam ([format](language/docs/TESTS.md)). Each unit: **Words** (hear, see in use, type from English), **Grammar** (explanation, *See it explained* where an explainer card exists, exercises, *More practice* written by Claude), **Read & listen** (a dialogue or text read aloud, words clickable), **Sounds** (pronunciation, checked by speech recognition), **Speak** (a role-play mission), **Write** (corrected by Claude), **Check** (80% to master the unit; take it any time to test out). |
-| **Review** | One spaced-repetition queue (FSRS-5) of words, phrases and your own mistakes from speaking and writing, answered by typing. A **card editor** (Claude, in the background) turns each new mistake or phrase into a clear exercise first: the situation it came from, a task (say it in German, fill the gap, correct the sentence) and every accepted answer, checked like an exercise. It drops noise, merges repeats, and retires a mistake you've got right three times in a row. New cards are budgeted per day from the next days' forecast (Today shows the 14 days ahead), and a card forgotten again after three lapses is set aside, pointed at its rule, until you bring it back. A word you have never forgotten whose next review would be 100 days or more away leaves Review as **known for good** (it still counts as known, and comes back when you miss it elsewhere). Once a day, while you're away, a **tidy-up** merges cards that became the same exercise (one German sentence answers both, decided without Claude) and lets a phrase card practise a word it already holds, every change listed with Undo under *Cards*. A word you have known three weeks, from a level behind yours, is asked in turn **inside a sentence** of a later level, in the form the sentence needs (Settings: *Old words asked in sentences*). |
+| **Course** | The units by level, each level's exam, and its word bank. **Practice tests**: mock exams you type up as a file and upload, kept outside the repository; each part runs timed, is marked like the exam and counts for the level's exam ([format](language/docs/TESTS.md)). Each unit: **Words** (hear, see in use, type from English), **Grammar** (explanation, *See it explained* where an explainer card exists, exercises, *More practice* written by Claude), **Read & listen** (a dialogue or text read aloud, words clickable), **Sounds** (pronunciation, checked by speech recognition), **Speak** (a role-play mission), **Write** (corrected by Claude), **Check** (80% passes it and moves you on; the unit is clear once each skill meets its bar, shown under its title; **Test out** clears it at once: the Check, a short talk and a short text). |
+| **Review** | One spaced-repetition queue (FSRS-5) of words, phrases and your own mistakes from speaking and writing, answered by typing or, once speech recognition is set up, aloud (*Say it*, or Space). A **card editor** (Claude, in the background) turns each new mistake or phrase into a clear exercise first: the situation it came from, a task (say it in German, fill the gap, correct the sentence) and every accepted answer, checked like an exercise. It drops noise, merges repeats, and retires a mistake you've got right three times in a row (Hard counts as right) once its next review would be a week or more away. New cards are budgeted per day from the next days' forecast (Today shows the 14 days ahead), and a card forgotten again after three lapses is set aside, pointed at its rule, until you bring it back. A word you have never forgotten whose next review would be 100 days or more away leaves Review as **known for good** (it still counts as known, and comes back when you miss it elsewhere). Once a day, while you're away, a **tidy-up** merges cards that became the same exercise (one German sentence answers both, decided without Claude) and lets a phrase card practise a word it already holds, every change listed with Undo under *Cards*. A word you have known three weeks, from a level behind yours, is asked in turn **inside a sentence** of a later level, in the form the sentence needs (Settings: *Old words asked in sentences*). |
 | **Vocabulary**, **Grammar** | Every word and every grammar point in one place, with practice; the grammar explainer cards (Claude can write more on anything you ask) and the cheat sheets. |
 | **Practice** | **Speak** (voice conversations: the unit's mission, free conversation, role-plays, a photo to describe, shadowing, exam simulations, ending in a debrief), **Listen & read** (texts Claude writes at your level, and real German media), **Write** (unit and exam-style tasks, every error marked, the exam's criteria scored), the **Playground** (a session where a Claude teacher builds exercise cards on a canvas, one at a time, adapting to how you do) and **Saved** drills. |
 | **You** | Progress (skill estimates, hours, mistake patterns), **Memories** (the Learner Mind: what Claude knows about you, read by every part of the course, which you can edit) and Settings. |
@@ -197,7 +198,8 @@ course and the speech recognition are shared. Each window remembers its profile.
 | Cmd/Ctrl+J | anywhere | Open or close the tutor |
 | Cmd/Ctrl+K | anywhere | Look a word up in the dictionary |
 | Space | voice conversations | Hold to talk; interrupts Claude |
-| 1-4 | Review | Grade a card |
+| Space | Review | Start or stop saying the answer, once speech recognition is set up (the answer box empty) |
+| 1-4 | Review | Grade a phrase or mistake card you grade yourself (words and rewritten exercises are graded from your answer); Enter takes the grade suggested |
 | Cmd+[ / Cmd+] | Mac app | Back / forward |
 
 ## Privacy
@@ -240,9 +242,9 @@ and every user on the Mac: don't run it on a shared machine account.
 
 ## Course content
 
-The course content (units, word lists, grammar explanations, dialogues, exams, explainer cards, cheat sheets and video
-scripts) was written with Claude and is checked by automated checks, not by a qualified German teacher. Mistakes may
-exist. If you find one, please [open an issue](https://github.com/edvinhallvaxhiu/eszett/issues).
+The course content (units, word lists, grammar explanations, dialogues, exams, explainer cards and cheat sheets) was
+written with Claude and is checked by automated checks, not by a qualified German teacher. Mistakes may exist. If
+you find one, please [open an issue](https://github.com/edvinhallvaxhiu/eszett/issues).
 
 ## Development
 
@@ -283,7 +285,7 @@ Other Claude work (checking free answers, extra practice, readers, feedback) goe
 | `language/app/voice.py`, `stt_worker.py`, `tts.py`, `claude_json.py` | voice mode (the Whisper worker and the speaking partner), the Azure voice, one-shot structured Claude calls |
 | `language/app/dictionary.py`, `videos.py` | the offline dictionary (and its build), the player's side of optional grammar videos |
 | `language/static/js/*.js`, `language/static/*.css` | the pages, exercises, cards, microphone (`mic.js`) and styles |
-| `language/content/` | the curriculum (units, word bank, exams, dialogues, explainers, cheat sheets, video scripts, the kinds of mistake in `mistakes.json`), as JSON and HTML |
+| `language/content/` | the curriculum (units, word bank, exams, dialogues, explainers, cheat sheets, the kinds of mistake in `mistakes.json`), as JSON and HTML |
 | `language/tools/check_*.py` | checks for the curriculum and the server modules |
 | `static/index.html`, `static/js/main.js` | the page shell and its routes |
 | `static/js/core.js`, `assistant.js`, `events.js` | router, API, icons, Markdown, UI helpers, the page-context registry; the assistant panel; the event stream |
