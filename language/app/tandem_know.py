@@ -1899,7 +1899,8 @@ def res_write(ag, key):
         gone = [e for e in was if e not in still]
         lines.append(f"A rewrite of write:{rec['rewrite_of']} ({_plural(len(was), 'correction')} then, {len(errs)} now)" + (
             "; put right: " + "; ".join(f"\"{_clean(e['wrong'], 40)}\" → \"{_clean(e.get('right'), 40)}\"" for e in gone[:6]) if gone else "")
-            + ("; still there: " + "; ".join(f"\"{_clean(e['wrong'], 40)}\"" for e in still[:6]) if still else ""))
+            + ("; still there: " + "; ".join(f"\"{_clean(e['wrong'], 40)}\"" for e in still[:6]) if still else "")
+            + "; feedback only: no evidence of their level, and the corrections it had already weren't counted or carded again")
     n = rec.get("cards") if isinstance(rec.get("cards"), dict) else {}  # (what became of them as cards, deutsch._mistake_cards' tally)
     said = {"new": "new", "back": "back in Review (made again)", "had": "had one", "later": "parked for a later level", "dropped": "dropped by the editor before",
             "old": "in the text it rewrites", "caps": "a capital only (no card)", "over": f"past the {n.get('max')} a text makes"}

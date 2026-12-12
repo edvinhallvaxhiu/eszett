@@ -4,7 +4,7 @@ read-time resolver that files every mistake record under a point (a grammar poin
 a throwaway progress folder. Also: what Claude is offered and how its "point" is checked (an id it wasn't offered falls
 back to the topic), the exercises that know their own point, and that reading old records never rewrites them. And the
 mistake cards a text makes: a mistake made again whose card is known for good comes back into Review; two corrections of
-one wrong span are two cards; the feedback says what became of the corrections.
+one wrong span are two cards; the feedback says what became of the corrections; a rewrite is feedback only.
 
   python3 language/tools/check_mistakes.py
 """
@@ -505,6 +505,30 @@ def check_tally(de):
     check("Your corrections are now review cards" not in wjs and "cardsLine(rec.cards)" in wjs, "the feedback no longer says every correction is a review card")
 
 
+def check_rewrite(de):
+    """A rewrite (Check again, rewrite_of) is feedback only: no writing evidence, its errors that the text it rewrites had
+    aren't counted again nor carded, and only a new error is."""
+    st = de.state()
+    st["mistakes"], st["evidence"] = {}, []
+    de.save(st)
+    one = {"wrong": "seit drei Jahre", "right": "seit drei Jahren", "why": "w", "topic": "Dativ Plural", "point": "", "level": "A1"}
+    two = {"wrong": "wegen den Regen", "right": "wegen des Regens", "why": "w", "topic": "Genitiv", "point": "", "level": "A1"}
+    out = {"corrected": "x", "scores": {"task": 2, "coherence": 2, "vocabulary": 2, "structures": 2}, "band": 1.5, "summary": "s",
+           "next_focus": "n", "model_text": "m", "errors": [one]}
+    first = fake_write(de, out, {"task": "Über mich", "text": "Ich wohne hier seit drei Jahre."})
+    time.sleep(1.1)  # (a text's id is its second)
+    again = fake_write(de, {**out, "band": 3.5, "errors": [dict(one, right="seit drei Jahren."), two]},
+                       {"task": "Über mich", "text": "Ich wohne hier seit drei Jahre, wegen den Regen.", "rewrite_of": first["id"]})
+    st = de.state()
+    check(again.get("rewrite_of") == first["id"] and [e["src"] for e in st["evidence"] if e["skill"] == "schreiben"] == [f"writing {first['id']}"],
+          "a rewrite books no writing evidence (its corrections and the model answer were to hand)")
+    check(st["mistakes"]["Dativ Plural"]["n"] == 1 and st["mistakes"]["Genitiv"]["n"] == 1,
+          "…the error it still has isn't counted a second time; a new one is")
+    cards = de.cards()
+    check(again.get("cards") == {"old": 1, "new": 1} and "m:wegen den regen" in cards and cards["m:seit drei jahre"]["src"] == f"writing {first['id']}",
+          f"…and only the new one becomes a card ({again.get('cards')})")
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="check-mistakes-"))
     try:
@@ -519,6 +543,7 @@ def main():
         check_again(de)
         check_ids(de)
         check_tally(de)
+        check_rewrite(de)
         de.shutdown(stt=False)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

@@ -837,7 +837,8 @@ the unit itself, not from a row, for a unit not started too); `#/de/write/<id>` 
 again with that text in the box and its feedback under it (a unit's counts for its unit; a Prüfung's or a test's is
 feedback only). Records: a text keeps what it was for (`kind`: unit, free, exam, pruefung, test, testout; `label`, the whole
 task, `task_de`, `task_en`, `points`, `min_words`) and the text it rewrites (`rewrite_of`: Check again after feedback, or a
-past text written again); a Test out text keeps its score (`clear`), and its log line says it. Reports (`_write_line`):
+past text written again; feedback only: no evidence of their level, and only corrections that text didn't have count as
+mistakes and become cards, `_do_write`); a Test out text keeps its score (`clear`), and its log line says it. Reports (`_write_line`):
 "Writing, <what it was for>: N words (the task asks M), level shown A2, criteria task 3/4, …, K corrections (their points),
 J on this unit's grammar", then a rewrite's corrections then and now, Test out's score against its bar (passed, not yet, or
 too short), what a Prüfung or a practice test counted it as, the step done, and `write:<id>`; `get_result write:` adds the

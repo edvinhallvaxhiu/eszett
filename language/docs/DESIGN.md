@@ -587,7 +587,9 @@ feedback (structured, from Claude) gives:
   points.
 - An estimated level.
 - A model version at one level above yours.
-- *Rewrite it*: you fix it yourself and get rechecked.
+- *Rewrite it*: you fix it yourself and get rechecked. A rewrite (`rewrite_of`) is feedback: it is no evidence of your
+  writing level (the corrections and the model answer were to hand), and only corrections the text it rewrites didn't
+  have (other wrong words) count as mistakes and become cards. A unit's task still counts for its unit.
 
 Errors become mistake cards, one for each wrong span and its correction (`mistake_id`: a span is short, "der", so the
 same span put right another way is another mistake and another card; the first keeps the id of the span alone), from

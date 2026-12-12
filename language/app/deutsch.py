@@ -4502,15 +4502,23 @@ class DeutschAPI:
         old = req.get("rewrite_of")
         if isinstance(old, str) and re.fullmatch(r"\d{8}-\d{6}", old) and old != wid and (self.prog / "writing" / f"{old}.json").is_file():
             record["rewrite_of"] = old
+        # A rewrite (Check again, a past text written again) is feedback: no evidence of their writing (its corrections and
+        # the model answer were to hand), and only the corrections the text it rewrites didn't have count as mistakes and
+        # become cards (the same wrong words are the same error, counted once).
+        errs = [e for e in out.get("errors") or [] if isinstance(e, dict)]
+        was = _read_json(self.prog / "writing" / f"{record['rewrite_of']}.json", {}) if record.get("rewrite_of") else {}
+        had = {norm_key(str(e.get("wrong") or "")) for e in ((was if isinstance(was, dict) else {}).get("feedback") or {}).get("errors") or [] if isinstance(e, dict)} - {""}
+        fresh = [e for e in errs if norm_key(str(e.get("wrong") or "")) not in had]
         with self.lock:
             st = self.state()
             self._write(self.prog / "writing" / f"{wid}.json", record)
-            self._evidence(st, "schreiben", float(out.get("band") or 0), f"writing {wid}")
-            for e in out.get("errors") or []:
+            if not record.get("rewrite_of"):
+                self._evidence(st, "schreiben", float(out.get("band") or 0), f"writing {wid}")
+            for e in fresh:
                 if e.get("topic") or e.get("point"):
                     self._mistake(st, e.get("topic"), src="write:" + wid, key=f"write:{wid}:{_norm(e.get('topic') or e.get('point'))}", point=e.get("point"),
                                   level=e.get("level"), free=True)
-            self._return_named(out.get("errors"), "writing")
+            self._return_named(fresh, "writing")
             if req.get("unit") in self.meta:
                 p = self._unit_prog(st, req["unit"])
                 p["steps"]["write"] = p["steps"].get("write") or _now()
@@ -4518,9 +4526,9 @@ class DeutschAPI:
                 record["clear"] = self._testout_scored(st, req["unit"], "write", record)  # (written with it below, for whoever reads the text later)
             self.save(st)  # (its minutes are counted by the page while you write)
             # (what became of its corrections as cards, which the feedback says: write.js cardsLine)
-            record["cards"] = {"off": True} if not st["settings"]["auto_cards"] else {}
+            record["cards"] = {"off": True} if not st["settings"]["auto_cards"] else {"old": len(errs) - len(fresh)} if len(fresh) < len(errs) else {}
             if st["settings"]["auto_cards"]:
-                self._mistake_cards(out.get("errors") or [], f"writing {wid}",
+                self._mistake_cards(fresh, f"writing {wid}",
                                     lambda wrong: {"task": task, "sentence": _sentence_with(req.get("text") or "", wrong)}, record["cards"])
             self._write(self.prog / "writing" / f"{wid}.json", record)
         active = req.get("active")
