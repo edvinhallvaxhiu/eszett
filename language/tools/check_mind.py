@@ -606,7 +606,7 @@ def _run_worker(tmp, fake, M):
     call = fake.calls[-1]
     check(all(r in call["prompt"] for r in ("[pg:20261101-100000-aaaa]", "[talk:20261101-120000]", "[write:20261101-130000]", "[obs0]", "[obs1]")),
           "the prompt has every record and the observations")
-    check("LEARNER [typed]: Ich habe Kopf weh." in call["prompt"] and "LEARNER [after its English shown]: Seit gestern." in call["prompt"]
+    check("LEARNER [typed]: Ich habe Kopf weh." in call["prompt"] and "LEARNER [English shown]: Seit gestern." in call["prompt"]
           and "LEARNER: Danke schön." in call["prompt"] and "such turns are weak evidence of how they speak" in call["prompt"],
           "a conversation's record marks its typed and helped turns, as the feedback writer's transcript does, and says they aren't speech (review mind:3)")
     check(call["tools"] == ("Read",) and call["allow"] and all(a.startswith("Read(//") and a.endswith("/**)") for a in call["allow"])
