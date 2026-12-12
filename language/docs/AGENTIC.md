@@ -227,7 +227,8 @@ bring it back.
   the learner felt about pace; leave out the plan, which comes back in the context; end with a line saying to read the
   app's sections with `get_state` when the message being answered lists them as unchanged). Claude Code compacts the
   conversation by itself, so they reach its own compaction: the Coach's `--settings` file (`agentic.coach_settings`, 0600
-  in the temp folder, gone when the app quits) has the pinned sign-in keys and a `PreCompact` hook for `"auto"` that
+  in the temp folder, its name the server's pid, gone when the app quits or, after a crash, when it starts again:
+  `deutsch.sweep_settings`) has the pinned sign-in keys and a `PreCompact` hook for `"auto"` that
   prints them, which Claude Code adds to the summary's instructions. The app's `/compact` carries them itself.
   It compacts in a window of 200,000 tokens (`COMPACT_WINDOW`), not the model's own (Opus's 1M, where it would compact
   at 967,000 and every turn would carry the whole conversation): Claude Code starts 33,000 tokens under the window it

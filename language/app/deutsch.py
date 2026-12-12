@@ -5552,11 +5552,35 @@ _PINNED = Path(tempfile.gettempdir()) / f"deutsch-tutor-settings-{os.getpid()}.j
 atexit.register(lambda: _PINNED.unlink(missing_ok=True))
 
 
+def sweep_settings(folder=None):
+    """When the app starts (server.py): the private files holding the learner's Claude sign-in keys (_pinned_settings',
+    and Tandem's teacher's, agentic.coach_settings) that a server which crashed or was killed left in the temp folder
+    (one that quits removes its own). Each names its server's pid: a file whose server still runs (the Mac app beside
+    ./run.sh) stays. -> the files removed."""
+    out = []
+    for p in Path(folder or tempfile.gettempdir()).glob("*-settings-*"):
+        m = re.fullmatch(r"deutsch-tutor-settings-(\d+)\.json(?:\..+)?|tandem-settings-(\d+)-.+\.json", p.name)
+        pid = int(m.group(1) or m.group(2)) if m else None
+        if not pid or pid == os.getpid():
+            continue
+        try:
+            os.kill(pid, 0)
+            continue  # (running)
+        except ProcessLookupError:
+            pass
+        except OSError:  # (running as someone else, or can't tell: left alone)
+            continue
+        with contextlib.suppress(OSError):
+            p.unlink()
+            out.append(p)
+    return out
+
+
 def _pinned_settings(tutor_module):
     """The user's Claude Code sign-in keys (tutor_base.AUTH_KEYS: env, apiKeyHelper, AWS…) as a settings file of
     their own, for a tutor started with --setting-sources "": else a login or gateway set in ~/.claude/settings.json is
     lost. Nothing else of theirs. None when they have none (then nothing changes). The file is private (0600) and gone
-    when the app quits; the tutor can't read it (its Read rules)."""
+    when the app quits (or, after a crash, when it starts again: sweep_settings); the tutor can't read it (its Read rules)."""
     keys = getattr(tutor_module, "AUTH_KEYS", ("env", "awsCredentialExport", "awsAuthRefresh", "apiKeyHelper", "modelOverrides", "availableModels"))
     try:
         user = json.loads(Path(getattr(tutor_module, "USER_SETTINGS", Path.home() / ".claude" / "settings.json")).read_text(encoding="utf-8"))

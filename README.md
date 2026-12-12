@@ -240,6 +240,10 @@ Claude Code also keeps a transcript of every conversation with Claude (the tutor
 calls for feedback and exercises) under `~/.claude/projects/` on your Mac, as it does for any `claude` session; delete
 them there if you don't want them kept.
 
+The tutors run with only your sign-in from `~/.claude/settings.json` (its `env`, `apiKeyHelper` and the like): while the app
+runs, those keys are copied into private files (0600) in your temp folder, `deutsch-tutor-settings-<pid>.json` and
+`tandem-settings-<pid>-….json`. They are removed when the app quits, or, after a crash, when it starts again.
+
 The server listens only on this Mac (127.0.0.1) and refuses requests from other websites, but it trusts every program
 and every user on the Mac: don't run it on a shared machine account.
 

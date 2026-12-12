@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "language", "app"))
 from assistant import Assistant  # noqa: E402
 from profiles import Profiles  # noqa: E402
+from deutsch import sweep_settings  # noqa: E402
 import tutor_base  # noqa: E402  (language/app: what the German tutor's Claude Code runs with)
 import videos  # noqa: E402
 
@@ -481,6 +482,7 @@ def main():
     for sig in (signal.SIGTERM, signal.SIGHUP):
         if signal.getsignal(sig) is signal.SIG_DFL:
             signal.signal(sig, _exit)
+    sweep_settings()  # (the sign-in files a server that crashed left in the temp folder)
     app = App(workspace)
 
     # If the port is taken (e.g. another copy is running), try the next few.

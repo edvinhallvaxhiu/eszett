@@ -5253,6 +5253,21 @@ def compaction(tmp, A):
     check(stat.S_IMODE(path.stat().st_mode) == 0o600 and str(de.prog) not in str(path) and str(path) in A._SETTINGS_FILES.values(),
           "…in a private file outside the learner's folder, removed when the app quits")
     check("get_state" in A.COMPACT_TEXT and "unchanged" in A.COMPACT_TEXT, "the summary ends saying how to get the sections back (C10)")
+    # A crash skips the exit that removes them: the next start removes what a server no longer running left.
+    import deutsch
+    left = tmp / "cp-temp"
+    left.mkdir()
+    gone = subprocess.Popen(["true"])
+    gone.wait()
+    files = {n: left / n for n in (f"deutsch-tutor-settings-{gone.pid}.json", f"deutsch-tutor-settings-{gone.pid}.json.x1y2", f"tandem-settings-{gone.pid}-ab12.json",
+                                    f"deutsch-tutor-settings-{os.getppid()}.json", f"tandem-settings-{os.getppid()}-cd34.json", "tandem-settings-ef56.json")}
+    for f in files.values():
+        f.write_text("{}")
+    removed = deutsch.sweep_settings(left)
+    srv = (HERE.parent.parent / "app" / "server.py").read_text(encoding="utf-8")
+    check(path.name.startswith(f"tandem-settings-{os.getpid()}-") and {f.name for f in removed} == set(list(files)[:3])
+          and all(files[n].exists() for n in list(files)[3:]) and "    sweep_settings()" in srv[srv.index("def main("):],
+          f"…named with its server's pid: when the app starts, the sign-in files a server that crashed left are removed, a running one's kept ({sorted(f.name for f in removed)})")
     # When it compacts: in a window of 200,000 tokens its process alone is started with (Claude Code starts 33,000 under it).
     env, asrc = coach.tutor.ENV, (HERE.parent.parent / "app" / "assistant.py").read_text(encoding="utf-8")
     check(env.get("CLAUDE_CODE_AUTO_COMPACT_WINDOW") == str(A.COMPACT_WINDOW) == "200000" and A.COMPACT_WINDOW - A.COMPACT_ROOM == A.COMPACT_AT == 167_000

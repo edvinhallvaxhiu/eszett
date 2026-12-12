@@ -5446,7 +5446,7 @@ check is the course's own practice for it, or "a short card" when the course has
 
 def coach_settings(pid, pinned=None):
     """The --settings file of a profile's teacher (0600 in the temp folder, rewritten at each process start, gone when the
-    app quits): the learner's sign-in keys (pinned: deutsch._pinned_settings' file, the only settings it has, as the
+    app quits, or when it starts again after a crash): the learner's sign-in keys (pinned: deutsch._pinned_settings' file, the only settings it has, as the
     tutor's), the window its conversation is compacted in (COMPACT_WINDOW), and a PreCompact hook for the compaction Claude Code does by itself ("auto"): what the hook prints is added
     to the summary's instructions, so the summary is Tandem's (COMPACT_TEXT), not the generic one. (The app's own
     /compact is "manual" and carries the same instructions itself.)"""
@@ -5463,7 +5463,7 @@ def coach_settings(pid, pinned=None):
     # a Claude Code session the process's wins instead, and _CoachTutor.ENV says the same)
     cfg["env"] = {**(cfg.get("env") if isinstance(cfg.get("env"), dict) else {}), "CLAUDE_CODE_AUTO_COMPACT_WINDOW": str(COMPACT_WINDOW)}
     cfg["hooks"] = {"PreCompact": [{"matcher": "auto", "hooks": [{"type": "command", "command": "printf '%s' " + shlex.quote(COMPACT_TEXT)}]}]}
-    fd, tmp = tempfile.mkstemp(prefix="tandem-settings-", suffix=".json")  # (0600)
+    fd, tmp = tempfile.mkstemp(prefix=f"tandem-settings-{os.getpid()}-", suffix=".json")  # (0600; the pid: deutsch.sweep_settings)
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(cfg, f)
     old = _SETTINGS_FILES.get(pid)
