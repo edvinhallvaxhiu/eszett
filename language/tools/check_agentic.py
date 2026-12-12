@@ -4901,15 +4901,21 @@ def memory_and_reset(tmp, A, day, fake, real_spawn):
         st, _, _, page = ask("GET", "/")
         check(st == 200 and key.encode() not in page, "GET /: the page doesn't show the key")
         check(ask("GET", "/api/de/ag/chat", headers=own)[0] == 403 and ask("POST", "/api/de/ag/reset", {"memory": False}, own)[0] == 403
-              and ask("POST", "/api/assistant/send", {"thread": thread, "text": "x"}, own)[0] == 403,
-              "without it: Tandem's routes and its thread are refused")
+              and ask("POST", "/api/assistant/send", {"thread": thread, "text": "x"}, own)[0] == 403
+              and ask("GET", "/api/de/progress/export", headers=own)[0] == 403,
+              "without it: Tandem's routes and its thread are refused, and Export my progress (its zip holds agentic/)")
+        app.assistant._enter(thread)  # (Tandem's the current thread: a reset naming none would be its)
+        check(ask("POST", "/api/assistant/reset", {}, own)[0] == 403 and app.assistant.session_id == "00000000-0000-0000-0000-000000000000",
+              "…a reset that names no thread, while Tandem's is the current one, too: the conversation stays")
+        app.assistant._enter("main")
         st, cookie, where, _ = ask("GET", "/?launch=wrong")
         check(st == 200 and not cookie, "a wrong launch key: the page, no cookie")
         st, cookie, where, _ = ask("GET", f"/?launch={key}")
         check(st == 303 and where == "/" and cookie.startswith(f"{app.cookie_name}={key};") and "HttpOnly" in cookie and "SameSite=Strict" in cookie,
               "the launch link: an HttpOnly, SameSite=Strict cookie, and the address without the key")
         own["Cookie"] = f"{app.cookie_name}={key}"
-        check(ask("GET", "/api/de/ag/chat", headers=own)[0] == 200, "…with it, Tandem's routes answer")
+        check(ask("GET", "/api/de/ag/chat", headers=own)[0] == 200 and ask("GET", "/api/de/progress/export", headers=own)[0] == 200,
+              "…with it, Tandem's routes answer, and the export")
         check(oct(os.stat(Path(app.workspace) / S.KEY_FILE).st_mode & 0o777) == "0o600" and S.page_key(app.workspace) == key,
               "the key is private (0600) and kept: a server started again takes it, so an open window keeps working")
         check(ask("GET", "/api/de/state", headers={"X-Profile": pid})[0] == 200, "the course's own routes answer without it, as before")
@@ -5253,6 +5259,21 @@ def compaction(tmp, A):
     check(stat.S_IMODE(path.stat().st_mode) == 0o600 and str(de.prog) not in str(path) and str(path) in A._SETTINGS_FILES.values(),
           "…in a private file outside the learner's folder, removed when the app quits")
     check("get_state" in A.COMPACT_TEXT and "unchanged" in A.COMPACT_TEXT, "the summary ends saying how to get the sections back (C10)")
+    # A crash skips the exit that removes them: the next start removes what a server no longer running left.
+    import deutsch
+    left = tmp / "cp-temp"
+    left.mkdir()
+    gone = subprocess.Popen(["true"])
+    gone.wait()
+    files = {n: left / n for n in (f"deutsch-tutor-settings-{gone.pid}.json", f"deutsch-tutor-settings-{gone.pid}.json.x1y2", f"tandem-settings-{gone.pid}-ab12.json",
+                                    f"deutsch-tutor-settings-{os.getppid()}.json", f"tandem-settings-{os.getppid()}-cd34.json", "tandem-settings-ef56.json")}
+    for f in files.values():
+        f.write_text("{}")
+    removed = deutsch.sweep_settings(left)
+    srv = (HERE.parent.parent / "app" / "server.py").read_text(encoding="utf-8")
+    check(path.name.startswith(f"tandem-settings-{os.getpid()}-") and {f.name for f in removed} == set(list(files)[:3])
+          and all(files[n].exists() for n in list(files)[3:]) and "    sweep_settings()" in srv[srv.index("def main("):],
+          f"…named with its server's pid: when the app starts, the sign-in files a server that crashed left are removed, a running one's kept ({sorted(f.name for f in removed)})")
     # When it compacts: in a window of 200,000 tokens its process alone is started with (Claude Code starts 33,000 under it).
     env, asrc = coach.tutor.ENV, (HERE.parent.parent / "app" / "assistant.py").read_text(encoding="utf-8")
     check(env.get("CLAUDE_CODE_AUTO_COMPACT_WINDOW") == str(A.COMPACT_WINDOW) == "200000" and A.COMPACT_WINDOW - A.COMPACT_ROOM == A.COMPACT_AT == 167_000
@@ -7607,7 +7628,7 @@ def repair_round(tmp, A, day):
     met = sum(1 for w in units[UID]["words"] if K.word_states(de, [w])["new"] == [])
     wu = call("get_unit", unit=UID, step="words")["text"]
     check(f"Vocabulary on the {met} words they have met" in wu and f"which=review&amount={met}" in wu and "which=all" not in wu
-          and K.vocab_part("a1-01", 60, 60)["href"].endswith("which=all&amount=60") and "review: already in Review" in K.catalog(ag, "vocabulary"),
+          and K.vocab_part("a1-01", 60, 60)["href"].endswith("which=all&amount=60") and "review: the words met that Review still asks" in K.catalog(ag, "vocabulary"),
           f"get_unit words: Vocabulary on the words met while some aren't, every word once all are; look_up vocabulary says what which= means ({met})")
 
     # The wordings the teacher reads, corrected in place (37, 6), and the say-it-again truth (11).

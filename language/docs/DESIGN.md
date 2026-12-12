@@ -308,7 +308,9 @@ stays for the session) and there at once when the microphone can't be used.
 
 The grade comes from the result (wrong is Again, slow or with a hint is Hard, otherwise Good, very fast is Easy), and
 FSRS-5 schedules the next review. Reviews are capped per day (`daily_reviews`, default 50; *Review … more* goes past
-it), the cards closest to being forgotten first; the rest wait for the next days.
+it), the cards closest to being forgotten first; the rest wait for the next days. A session asks 60 at most: when cards
+are still due after one (a limit above 60, or none), its end says how many and offers *Review the next …*, never that
+the reviews are done.
 
 **Review ahead.** With nothing due and nothing held by the limit, Review offers *Review 10 ahead*: review cards due on
 a later day (from the next local midnight), at most 20% of their gap early (`due - now <= 0.2 × (due - last)`), due
@@ -386,7 +388,8 @@ break or the daily limit can leave it unasked for three weeks), so the earliest 
 answer. Not on *I was right (typo)* or *It misheard me* (`override`: the page marked that answer wrong), nor on an answer
 inside a sentence, and never for a card the learner kept (`kept`). The card stays as it was, `state` "review" and its memory, with `suspended` and `retired`
 (`kept_out` in `language/app/deutsch.py`): Review, the forecast and the load leave it out; the words known, a unit's words
-held, Unit clear and the plan keep counting it. The answer that retires a word says so when Review can tell beforehand
+held, Unit clear and the plan keep counting it. A word set aside or suspended by hand counts in none of them, and
+Vocabulary's *Already in Review* leaves out all three. The answer that retires a word says so when Review can tell beforehand
 (GET review serves `retire_on`, the grades that would), with *Keep it in my reviews* (`keep`); a toast says it otherwise.
 Each retirement is a line in `editor.jsonl` (with Undo), and the card carries that line's change id (`out_change`), so a
 line whose change never reached `cards.json` is not listed. The words that already met the rule when it came left once, on
@@ -500,7 +503,7 @@ an answer from Claude the code can't use is the day's error, like a failed call.
 with the card as it was: *Changed in the background* on *Your cards* lists it with Undo, under a line saying what the
 last day's tidy-up did (or that Claude failed, and it tries again tomorrow). A run that changed something writes an `upkeep` log line (Tandem's teacher reads it as the
 app's work), and `look_up review` tells the teacher the last day's changes. Review's tile *Words in review* leaves out
-the words known for good and those practised inside a phrase card; the line under the tiles names both counts, with
+the words known for good and those practised inside a phrase card (and those set aside or suspended); the line under the tiles names both counts, with
 the link to *Your cards*.
 
 **Words asked in sentences.** Cards grow with the learner's level (`sentences.py`, setting *Old words asked in
@@ -590,7 +593,9 @@ Errors become mistake cards.
 ## 7. Input: Hören & Lesen
 
 - **Graded readers on demand:** Claude writes a short story or article at your level (only words you know plus about
-  5% new), on a topic you choose. It has a glossary and audio, line by line, and three comprehension questions. Click
+  5% new: the words you know are the word cards you have met, those that left Review as known for good or inside a
+  phrase included, not one set aside or suspended; the generated practice and dialogues are given the same), on a topic
+  you choose. It has a glossary and audio, line by line, and three comprehension questions. Click
   any word to add it to your cards with its example sentence.
 - **Listening practice:** a generated dialogue is read out without the text (the text is revealed afterwards), with
   questions in the Goethe Hören format.
@@ -602,7 +607,7 @@ Errors become mistake cards.
 
 - **Path map:** A1 → C1 with every unit's state (not started, in progress, mastered) and the level tests.
 - **Skills:** Hören, Lesen, Schreiben and Sprechen, plus Wortschatz (words known: word cards whose stability has
-  reached 3 weeks, those that left Review as known for good (§5) included, not every card reviewed once, against the level's ~650/1,300/2,400/4,000/8,000) and Grammatik
+  reached 3 weeks, those that left Review as known for good (§5) included, not one set aside or suspended, not every card reviewed once, against the level's ~650/1,300/2,400/4,000/8,000) and Grammatik
   (mastered points). Each is estimated from the evidence (checks, debriefs, writing scores), with the latest evidence
   linked.
 - **Hours:** study and input time per week, the total against the target, and the **projected dates** for the next
@@ -709,7 +714,7 @@ The app's earlier name, Language Hub, lives on in the same way: the data formats
 | Piece | Where |
 | --- | --- |
 | Curriculum (tracked) | `language/content/syllabus.json`, `language/content/units/<id>.json`, `language/content/resources.json`, `language/content/podcast.json` (the Coffee Break German lessons, each with the units it goes with; ticked off on Listen & read and in a unit's Real German, the ticks in the learner's `state.json` under `podcast`; `language/tools/check_podcast.py`), `language/content/mistakes.json` (the kinds of mistake beside the grammar points, §8), `language/content/sheets/` (the cheat sheets: `<level>.json` and `topics/<id>.json`, `language/tools/check_sheets.py`) |
-| Your progress (git-ignored) | `language/content/progress/`: `state.json` (units, settings, time log), `cards.json` (FSRS), `reviews.jsonl` (Review's answers), `editor.jsonl` (every change made to a card without the learner, with the card as it was: the card editor, a card retired, the daily tidy-up; *Changed in the background* and its Undo), `sessions/` (voice transcripts and debriefs), `speak-drills.json` (the Speak step's drills done, per unit), `writing/`, `generated/` (Claude's practice, and `sentences.json`: the sentences Claude wrote for words asked in sentences, and the ones turned off), `sheet-practice/` (each cheat-sheet block's exercises and answers, `<level or topic sheet id>-<block>.json`), `tests/` (attempts at the practice tests), `log.jsonl` |
+| Your progress (git-ignored) | `language/content/progress/`: `state.json` (units, settings, time log), `cards.json` (FSRS), `reviews.jsonl` (Review's answers), `editor.jsonl` (every change made to a card without the learner, with the card as it was: the card editor, a card retired, the daily tidy-up; *Changed in the background* and its Undo), `sessions/` (voice transcripts and debriefs), `speak-drills.json` (the Speak step's drills done, per unit), `writing/`, `generated/` (Claude's practice, and `sentences.json`: the sentences Claude wrote for words asked in sentences, and the ones turned off), `sheet-practice/` (each cheat-sheet block's exercises and answers, `<level or topic sheet id>-<block>.json`), `tests/` (attempts at the practice tests), `log.jsonl`, `backups/<day>/` (before the day's first save, a copy of the small files, `BACKUP_FILES`; the 14 newest days kept). *Settings → Export my progress* downloads the folder as one zip (`progress/export`, without `backups/`; only in the app's own window, as Tandem's routes, AGENTIC.md §4). A file that doesn't parse is never replaced by an empty one unseen: `state.json`, `cards.json` and the like are read strictly (the request fails and says which file), and a small file read before it is saved again (`clock.json`, `explainers.json`, `generated/`'s practice) is first moved aside as `<name>.corrupt-<time>`. A save is a temporary file renamed over the old one; one that fails (a full disk) removes its temporary file |
 | Practice tests (outside the repository) | `$ESZETT_TESTS` or `~/.config/eszett/tests/<id>.json`, shared by the profiles (§3b); the format `language/docs/TESTS.md`, its check `language/app/testpacks.py`, the inventory and marking `language/app/testbank.py` (`/api/de/tests…`) |
 | API | `language/app/deutsch.py` under `/api/de/…` |
 | FSRS scheduler | `language/app/srs.py` |

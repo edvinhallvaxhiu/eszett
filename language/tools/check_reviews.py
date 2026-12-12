@@ -317,11 +317,58 @@ def main():
         code, a = de.post("review", {"id": "w:slip", "grade": 1})
         check("a word set aside points to its unit", (a["set_aside"] or {}).get("word", {}).get("href") == "#/de/unit/a1-01/words", str(a["set_aside"]))
     ahead_checks()
+    end_checks()
+    known_checks()
     retire_rule_checks()
     retire_checks()
     seeded_and_twins_checks()
     print(f"{failed} failed")
     return 1 if failed else 0
+
+
+def known_checks():
+    """Words known (Review's Known, the Wortschatz band's count) as a unit's held counts them: a word that left Review as
+    known for good counts, one set aside or suspended by hand doesn't; Words in review counts only what Review asks."""
+    now = time.time()
+    with tempfile.TemporaryDirectory() as tmp:
+        de = deutsch.DeutschAPI(ROOT / "content", Hub(), None, prog=Path(tmp), stt=None)
+        c = lambda i, **kw: {**card(i, 5, 40, now), **kw}  # noqa: E731
+        cards = {x["id"]: x for x in (c(0), c(1, suspended=True, retired=now), c(2, suspended=True, leech=now, lapses=3), c(3, suspended=True))}
+        de.save_cards(cards)
+        st = de.state()
+        stats, bands = de.card_stats(cards, st), de.skill_bands(st, cards)
+        check("words known: one known for good counts, one set aside or suspended by hand doesn't (as a unit's held)",
+              stats["known"] == bands["words_known"] == 2 and stats["in_review"] == 1, f"{stats['known']} {bands['words_known']} {stats['in_review']}")
+
+
+def end_checks():
+    """A session's end (review.js endOffer, endTitle, run in node): a session asks 60 at most, so with a daily limit above
+    that, or none, cards can still be due after one: they come first, and it isn't "all done" while they are."""
+    import json
+    import shutil
+    import subprocess
+    node = shutil.which("node")
+    if not node:
+        print("skip  review.js's end of a session needs node")
+        return
+    js = (ROOT / "static" / "js" / "review.js").read_text(encoding="utf-8")
+    code = js[js.index("const SESSION ="):js.index("const AHEAD_NOTE")]
+    test = code + r"""
+const what = (st) => [endTitle(st), (endOffer(st).match(/id="(rv-\w+)"[^>]*>([^<]*)/) || []).slice(1).join(": ")];
+console.log(JSON.stringify({ rest: what({ due: 20, waiting: 0 }), many: what({ due: 150, waiting: 0 }), held: what({ due: 0, waiting: 12 }),
+  ahead: what({ due: 0, waiting: 0, ahead: 30, ahead_batch: 10 }), none: what({ due: 0, waiting: 0, ahead: 0 }), session: SESSION }));
+"""
+    done = subprocess.run([node, "-e", test], capture_output=True, text=True)
+    out = json.loads(done.stdout) if done.returncode == 0 else {}
+    check("review.js's end of a session runs", bool(out), done.stderr.strip()[:200])
+    if not out:
+        return
+    check("a session's end with cards still due (a limit above 60, or none): it says how many and offers the next ones",
+          out["rest"] == ["Fertig! 20 more are due.", "rv-rest: Review the next 20"] and out["many"] == ["Fertig! 150 more are due.", "rv-rest: Review the next 60"]
+          and out["session"] == 60 and "review?limit=${SESSION}" in js, str(out))
+    check("…nothing due: done, then what the limit holds back, or a batch ahead, as before",
+          out["held"] == ["Fertig! Reviews done.", "rv-more: Review 12 more"] and out["ahead"] == ["Fertig! Reviews done.", "rv-ahead: Review 10 ahead"]
+          and out["none"] == ["Fertig! Reviews done.", ""], str(out))
 
 
 def retire_rule_checks():

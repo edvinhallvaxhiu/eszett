@@ -307,6 +307,10 @@ def check_strength():
     check(cls([try_()] * 20, clean) == "strong", "practice can make a word in Review strong")
     check(val([], {"state": "review", "reps": 1000, "lapses": 0, "last": NOW}) < V.STRONG_FROM, "Review alone can't make a word strong")
     check(val([], {"state": "review", "reps": 4, "lapses": 1, "last": NOW - 400 * DAY}) > V.WEAK_BELOW, "a lapse long ago fades")
+    import deutsch
+    relearnt = {"state": "review", "reps": 12, "lapses": 2, "s": 40.0, "last": NOW - DAY}
+    check(cls([], relearnt) == "shaky" and cls([], {**relearnt, "s": 10.0}) == "weak" and V.CARD_HELD_DAYS == deutsch.MATURE_DAYS,
+          "two lapses, then held 3 weeks again (Review's known), answered right yesterday: not weak; still relearning: weak")
 
 
 def rows():
@@ -650,6 +654,37 @@ def check_returns():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def check_left_review():
+    """What "in Review" and "known" mean for a word that left Review: Vocabulary's Already in Review (in_review) leaves out a
+    word known for good, practised inside a phrase card, set aside or suspended by hand; the words the generation prompts
+    are given as known (_known_words) leave out the set-aside and suspended ones, and keep those that left as known."""
+    print("-- words that left Review")
+    tmp = Path(tempfile.mkdtemp(prefix="check-vocab-left-"))
+    try:
+        prog = tmp / "progress"
+        prog.mkdir()
+        now = time.time()
+        card = lambda de, **kw: {"id": "w:" + norm_key(de), "kind": "word", "de": de, "en": "x", "state": "review", "s": 30.0, "d": 4.0, "due": now + 9 * DAY,
+                                 "last": now - 20 * DAY, "reps": 5, "lapses": 0, **kw}
+        cards = [card("der Tisch", suspended=True, retired=now - DAY), card("der Pass", suspended=True, folded_into="p:x", folded=now - DAY),
+                 card("gehen", suspended=True, leech=now - DAY, lapses=3), card("kommen", suspended=True), card("das Haus"),
+                 card("die Frau", state="learning"), card("der Mann", state="queued")]
+        (prog / "cards.json").write_text(json.dumps({c["id"]: c for c in cards}), encoding="utf-8")
+        de = DeutschAPI(ROOT, Hub(), prog=prog, stt=NoSTT(), profile={"id": "t", "name": "T"})
+        rows = de.vocab_rows()
+        keys = [norm_key(c["de"]) for c in cards]
+        check(all(k in rows for k in keys), f"(the words are the course's: {[k for k in keys if k not in rows]})")
+        inr = sorted(k for k in keys if rows.get(k, {}).get("in_review"))
+        check(inr == ["das haus", "die frau"] and sorted(r["key"] for r in V.matching([rows[k] for k in keys if k in rows], "review")) == inr,
+              f"Already in Review: only the words Review asks, not one known for good, practised inside a phrase, set aside or suspended ({inr})")
+        known = sorted(de._known_words(250))
+        check(known == ["das Haus", "der Pass", "der Tisch", "die Frau"],
+              f"the words the prompts are told the learner knows: not one set aside or suspended by hand, nor one not started ({known})")
+        de.shutdown(stt=False)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 if __name__ == "__main__":
     check_parsing()
     check_grading()
@@ -659,5 +694,6 @@ if __name__ == "__main__":
     check_choosing()
     check_routes()
     check_returns()
+    check_left_review()
     print(f"\n{len(FAILED)} failed" + (":\n  " + "\n  ".join(FAILED) if FAILED else ""))
     sys.exit(1 if FAILED else 0)

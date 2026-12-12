@@ -1,14 +1,23 @@
-"""Check the German curriculum: every unit file in language/content/units/ against the schema the app reads.
+"""Check the German curriculum: every unit file in language/content/units/ against the schema the app reads. With no
+units named, also how a learner's progress files are kept (language/app/deutsch.py, against a throwaway folder): the
+daily backup before the day's first write (the 14 newest days kept, a half-made copy cleared), Export my progress, and a
+small file that doesn't parse moved aside before an empty one takes its place (state.json keeps its strict read), a
+failed save leaving no temporary file. And two pages' logic, in node: "Who's learning?" until a profile is chosen, and
+a Settings button whose save failed showing the value the server holds again.
 
-  python3 language/tools/check_deutsch.py            # all units
+  python3 language/tools/check_deutsch.py            # all units, and the progress files
   python3 language/tools/check_deutsch.py a1-01 a1-02
 
-Prints each problem as `unit: where: what`, and exits 1 if there were any.
+Prints each problem as `unit: where: what` (`progress: what`), and exits 1 if there were any.
 """
 
+import io
 import json
+import os
 import re
 import sys
+import tempfile
+import zipfile
 from collections import Counter
 from pathlib import Path
 
@@ -263,6 +272,160 @@ def check_wordbank(syllabus, levels):
     return out, " · ".join(sizes)
 
 
+def check_progress_files():
+    """The progress folder's safety: what goes wrong is listed (the checks in order)."""
+    sys.path.insert(0, str(ROOT.parent / "app"))
+    os.environ.setdefault("DEUTSCH_MIND_WORKER", "0")  # (no Learner Mind worker on a throwaway folder: it calls Claude)
+    import base64
+    import deutsch
+    out, n = [], 0
+
+    def want(ok, what):
+        nonlocal n
+        n += 1
+        if not ok:
+            out.append(what)
+
+    class Hub:
+        def publish(self, *a, **k):
+            pass
+    real_today = deutsch._today
+    read = lambda p: p.read_bytes() if p.is_file() else None  # noqa: E731
+    with tempfile.TemporaryDirectory() as tmp:
+        prog = Path(tmp) / "progress"
+        try:
+            de = deutsch.DeutschAPI(ROOT, Hub(), None, prog=prog, stt=None)
+            # The daily backup: before the day's first write, the small files as they stood; nothing for a new learner.
+            deutsch._today = lambda: "2026-01-01"
+            st = de.state()
+            de.save(st)
+            want(not (prog / "backups").exists(), "a learner with nothing saved yet gets no backup")
+            de.save_cards({"w:a": {"id": "w:a", "kind": "word", "de": "a", "state": "review"}})
+            (prog / "playground").mkdir()
+            (prog / "playground" / "drills.json").write_text('{"items": []}')
+            before = {f: (prog / f).read_bytes() for f in ("state.json", "cards.json", "playground/drills.json")}
+            deutsch._today = lambda: "2026-01-02"
+            st["settings"]["daily_minutes"] = 20
+            de.save(st)
+            day = prog / "backups" / "2026-01-02"
+            want(all(read(day / f) == b for f, b in before.items()), "the day's first write backs up state.json, cards.json and the saved drills as they were before it")
+            de.save_cards({})
+            want(read(day / "cards.json") == before["cards.json"], "…a later write that day leaves the backup as it is")
+            # The 14 newest days kept; a copy a crash left half made is cleared.
+            for d in range(3, 20):
+                deutsch._today = lambda d=d: f"2026-01-{d:02d}"
+                de.save(st)
+            (prog / "backups" / ".2026-01-05-crash").mkdir(parents=True)
+            deutsch._today = lambda: "2026-01-20"
+            de.save(st)
+            kept = sorted(p.name for p in (prog / "backups").iterdir())
+            want(kept == [f"2026-01-{d:02d}" for d in range(7, 21)], f"the 14 newest days are kept, a half-made copy cleared ({kept})")
+            # Export my progress: the folder as one zip, without the backups, a dot file or another learner's folder.
+            (prog / ".active").touch()
+            (prog / "profiles" / "p-2").mkdir(parents=True)
+            (prog / "profiles" / "p-2" / "state.json").write_text("{}")
+            (prog / "writing").mkdir(exist_ok=True)
+            (prog / "writing" / "w1.json").write_text("{}")
+            code, r = de.get("progress/export", {})
+            names = set(zipfile.ZipFile(io.BytesIO(base64.b64decode(r["zip_b64"]))).namelist())
+            want(code == 200 and r["name"].endswith(".zip") and {"progress/state.json", "progress/cards.json", "progress/writing/w1.json"} <= names
+                 and not any("backups" in x or "/." in x or "profiles" in x for x in names), f"Export my progress: the folder as a zip, only the learner's own ({sorted(names)})")
+            # A small file that doesn't parse, read before it is saved again: moved aside, then an empty one in its place.
+            (prog / "explainers.json").write_text('{"card-1": {"ex": {"0": tru')
+            de._card_answers_drop("card-2")
+            moved = list(prog.glob("explainers.json.corrupt-*"))
+            want(len(moved) == 1 and moved[0].read_text() == '{"card-1": {"ex": {"0": tru' and de._card_answers() == {},
+                 f"a small file that doesn't parse is moved aside as name.corrupt-<time> ({[x.name for x in moved]}), read as empty")
+            (prog / "explainers.json").write_text('{"card-1": {"ex": {"0": true}}}')
+            de._card_answers_drop("card-2")
+            want(len(list(prog.glob("explainers.json.corrupt-*"))) == 1 and de._card_answers() == {"card-1": {"ex": {"0": True}}}, "…one that parses is left alone")
+            # A save that fails (a full disk) leaves no temporary file behind, and the file as it was.
+            was, real_dump = (prog / "cards.json").read_bytes(), json.dump
+
+            def full(*a, **k):
+                raise OSError(28, "No space left on device")
+            json.dump = full
+            try:
+                de.save_cards({"w:b": {}})
+                failed = False
+            except OSError:
+                failed = True
+            finally:
+                json.dump = real_dump
+            want(failed and not list(prog.glob(".cards.json*")) and (prog / "cards.json").read_bytes() == was,
+                 f"a failed save removes its temporary file ({[x.name for x in prog.glob('.cards.json*')]})")
+            (prog / "state.json").write_text("{not json")
+            code, r = de.get("progress/export", {})
+            want(code == 200 and "progress/state.json" in zipfile.ZipFile(io.BytesIO(base64.b64decode(r["zip_b64"]))).namelist(),
+                 "…also when state.json can't be read")
+            try:
+                de.state()
+                strict = False
+            except RuntimeError as e:
+                strict = "can't be read" in str(e)
+            want(strict and (prog / "state.json").read_text() == "{not json" and not list(prog.glob("state.json.corrupt-*")),
+                 "state.json keeps its strict read: an error, the file left where it is")
+        finally:
+            deutsch._today = real_today
+    return out, n
+
+
+def check_pages():
+    """Two pages' logic, run in node: "Who's learning?" (profiles.js choose) and a Settings button's save (settings.js segSaves)."""
+    import shutil
+    import subprocess
+    node = shutil.which("node")
+    if not node:
+        print("skip  the pages' logic needs node")
+        return [], 0
+    js = ROOT.parent / "static" / "js"
+    cut = lambda src, start: src[src.index(start):src.index("\n}\n", src.index(start)) + 2]  # noqa: E731
+    choose = cut((js / "profiles.js").read_text(encoding="utf-8"), "async function choose(")
+    test = choose + r"""
+const all = [{ id: "me", name: "Me" }, { id: "p-2", name: "B" }], esc = (s) => s, avatar = () => "";
+let calls = 0, xs = 0;
+const answers = [null, null, "p-2"];  // Escape, a click outside, then a profile
+const modal = async (o) => { calls++; o.onMount({ querySelector: () => ({ remove() { xs++; } }), querySelectorAll: () => [] }, () => {}); return answers[calls - 1]; };
+choose().then((id) => console.log(JSON.stringify({ id, calls, xs })));
+"""
+    done = subprocess.run([node, "-e", test], capture_output=True, text=True)
+    out, n = [], 2
+    got = json.loads(done.stdout) if done.returncode == 0 else {"error": done.stderr.strip()[:200]}
+    if got != {"id": "p-2", "calls": 3, "xs": 3}:
+        out.append(f"Who's learning? stays until a profile is chosen: Escape or a click outside asks again, no X ({got})")
+    seg = cut((js / "settings.js").read_text(encoding="utf-8"), "function segSaves(")
+    test = seg + r"""
+let toasts = 0;
+const toast = () => toasts++;
+const seg = (vs, on) => {
+  const bs = vs.map((v) => ({ dataset: { v }, on: v === on, classList: { toggle(c, on) { this.self.on = on; }, contains() { return this.self.on; } } }));
+  bs.forEach((b) => (b.classList.self = b));
+  return bs;
+};
+const buttons = seg(["30", "50", "80"], "50"), models = seg(["", "opus", "sonnet"], "sonnet");
+const shown = (bs = buttons) => bs.filter((b) => b.on).map((b) => b.dataset.v).join(",");
+const set = { daily_reviews: 50 }, held = { ...set }, out = {};
+(async () => {
+  let fail = true;
+  segSaves(buttons, "daily_reviews", Number, set, held, async () => { if (fail) throw new Error("gone"); });
+  segSaves(models, "background_model", String, set, held, async () => { if (fail) throw new Error("gone"); });
+  await buttons[2].onclick();
+  out.failed = [shown(), set.daily_reviews, held.daily_reviews, toasts];
+  await models[1].onclick();  // (a setting the server holds none of, drawn as its default)
+  out.unset = [shown(models), set.background_model ?? null];
+  fail = false;
+  await buttons[0].onclick();
+  out.saved = [shown(), set.daily_reviews, held.daily_reviews];
+  console.log(JSON.stringify(out));
+})();
+"""
+    done = subprocess.run([node, "-e", test], capture_output=True, text=True)
+    got = json.loads(done.stdout) if done.returncode == 0 else {"error": done.stderr.strip()[:200]}
+    if got != {"failed": ["50", 50, 50, 1], "unset": ["sonnet", None], "saved": ["30", 30, 30]}:
+        out.append(f"Settings: a button whose save failed shows the value the server holds again (its default when it holds none); one saved stays ({got})")
+    return out, n
+
+
 def main(ids):
     full = json.loads((ROOT / "syllabus.json").read_text(encoding="utf-8"))
     syllabus = {u["id"]: u for u in full["units"]}
@@ -282,6 +445,16 @@ def main(ids):
             print(f"wordbank: {problem}")
             bad += 1
         print(f"Words, cumulative: {sizes}")
+        problems, n = check_progress_files()
+        for problem in problems:
+            print(f"progress: {problem}")
+            bad += 1
+        print(f"Progress files: {n - len(problems)} of {n} checks hold")
+        problems, n = check_pages()
+        for problem in problems:
+            print(f"pages: {problem}")
+            bad += 1
+        print(f"Pages: {n - len(problems)} of {n} checks hold")
     print(f"{len(paths)} unit(s), {bad} problem(s)")
     return 1 if bad else 0
 

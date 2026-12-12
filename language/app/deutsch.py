@@ -19,6 +19,8 @@ Progress (personal, git-ignored) in language/content/progress/:
   answers.jsonl   every graded exercise of a unit or a rule: when, where, right or not (Tandem's progress: log_answer)
   mind/           what every role knows about the learner (mind.py)
   agentic/        Teacher mode's private plan and its conversation's log (agentic.py)
+  backups/<day>/  a copy of the small files (BACKUP_FILES) as they were before the day's first write, the last 14 days
+  <name>.corrupt-<time>  a small file that didn't parse, moved aside before an empty one took its place (_read_json)
 
 What needs judgement (a free answer, writing feedback, new practice, readers, debriefs) goes to Claude through
 claude_json.ask; speaking sessions run in voice.Talk processes with the partner prompt written here.
@@ -33,6 +35,7 @@ import math
 import os
 import random
 import re
+import shutil
 import tempfile
 import threading
 import time
@@ -364,16 +367,23 @@ def fmt_dur(minutes, approx=False, hours=False):
 
 
 def _write_json(path, data):
+    """Atomically (a temp file, then a rename); a save that fails (a full disk) takes its temp file with it."""
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix="." + path.name)
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
-    os.replace(tmp, path)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, path)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
 
 
-def _read_json(path, default, strict=False):
+def _read_json(path, default, strict=False, aside=False):
     """The file's JSON, or `default` when it's missing. A file that exists but doesn't parse is `default` too, unless
-    strict: then it's an error, so that progress isn't replaced by an empty structure on the next save."""
+    strict: then it's an error, so that progress isn't replaced by an empty structure on the next save (state.json,
+    cards.json). aside: a small file read before it is written again, which doesn't parse, is moved aside first
+    (<name>.corrupt-<time>, kept for a rescue by hand) and the read is `default`, so the save goes on."""
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
@@ -381,6 +391,11 @@ def _read_json(path, default, strict=False):
     except (OSError, ValueError) as e:
         if strict:
             raise RuntimeError(f"{path} can't be read ({e}). Fix or move it; nothing was saved.")
+        if aside and isinstance(e, ValueError):
+            moved = path.with_name(f"{path.name}.corrupt-{time.strftime('%Y%m%d-%H%M%S')}")
+            with contextlib.suppress(OSError):
+                os.replace(path, moved)
+                print(f"{path} didn't parse ({e}): moved aside to {moved.name}")
         return default
 
 
@@ -423,6 +438,14 @@ def kept_out(c):
 # How often a request touches <progress>/.active (DeutschAPI._seen): often enough for the tidy-up's 15 quiet minutes,
 # rarely enough to be no cost.
 SEEN_EVERY = 60
+# The daily backup (DeutschAPI._backup): before the day's first write, these files as they stand go to backups/<day>/,
+# and the BACKUP_KEEP newest days are kept. The small files that would hurt to lose: the .jsonl logs are only ever
+# appended to, the Learner Mind keeps its own mind.json.bak (and a memory the learner forgets must not live on in a copy),
+# and agentic/ is Tandem's private plan, which a copy outside it would show to every other Claude process (deny_rules).
+# (sentences.json: the sentences turned off, and Claude's that cost calls to write again; drills.json: the drills saved.)
+BACKUP_FILES = ("state.json", "cards.json", "vocab.json", "speak-drills.json", "explainers.json", "clock.json", "generated/fresh.json",
+                "generated/sentences.json", "playground/drills.json")
+BACKUP_KEEP = 14
 RETURN_WHY = ("missed", "check", "asked", "host")
 
 
@@ -534,6 +557,7 @@ class DeutschAPI:
         self.prog = Path(prog or os.environ.get("DEUTSCH_PROGRESS") or self.root / "progress")
         self.profile = profile or {"id": "me", "name": "Me"}
         self.closed = False  # set when the profile is removed: no more writes
+        self._backup_day, self._backup_lock = None, threading.Lock()  # the day this process last saw to the backup (_backup)
         self.hub = hub
         self.lock = threading.RLock()
         self.syllabus = _read_json(self.root / "syllabus.json", {"levels": [], "units": []})
@@ -699,7 +723,38 @@ class DeutschAPI:
         request still running then can't recreate the folder that moved to the trash."""
         if self.closed:
             raise RuntimeError("This profile was removed; nothing was saved.")
+        if self._backup_day != _today():
+            self._backup()
         _write_json(path, data)
+
+    def _backup(self):
+        """Once a day, before the day's first write: BACKUP_FILES as they stand, copied to backups/<day>/ (made whole in a
+        folder of its own, then renamed: the other server, the Mac app beside ./run.sh, may make the same day's at once),
+        and only the BACKUP_KEEP newest days kept. A copy that fails never stops the write it came before."""
+        day = _today()
+        with self._backup_lock:
+            if self._backup_day == day:
+                return
+            self._backup_day = day
+            folder = self.prog / "backups"
+            try:
+                have = [f for f in BACKUP_FILES if (self.prog / f).is_file()]
+                if have and not (folder / day).exists():  # (a profile with nothing saved yet has nothing to keep)
+                    folder.mkdir(parents=True, exist_ok=True)
+                    tmp = Path(tempfile.mkdtemp(dir=folder, prefix=f".{day}-"))
+                    for f in have:
+                        (tmp / f).parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(self.prog / f, tmp / f)
+                    try:
+                        os.rename(tmp, folder / day)
+                    except OSError:  # (the other server made today's first)
+                        shutil.rmtree(tmp, ignore_errors=True)
+                if folder.is_dir():
+                    days = sorted(p for p in folder.iterdir() if p.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.name))
+                    for p in days[:-BACKUP_KEEP] + [p for p in folder.glob(".*") if p.is_dir() and not p.name.startswith(f".{day}-")]:
+                        shutil.rmtree(p, ignore_errors=True)  # (and a copy a crash left half made)
+            except OSError as e:
+                print(f"backup of {self.prog} failed ({e}); saving goes on")
 
     def save(self, st):
         self._write(self.prog / "state.json", st)
@@ -1174,7 +1229,7 @@ class DeutschAPI:
     def add_spans(self, st, spans, client_now=None):
         """The activity clock's report (studytime.py): what no window reported before is added to each day's minutes.
         Returns {kind: seconds} credited. Held under the lock, so two windows' reports can't both count a second."""
-        union = studytime.prune(_read_json(self.prog / "clock.json", {}).get("days") or {})
+        union = studytime.prune(_read_json(self.prog / "clock.json", {}, aside=True).get("days") or {})
         got = studytime.credit(union, studytime.clean(spans, _now(), client_now))
         out = {}
         for day, kinds in got.items():
@@ -1653,14 +1708,18 @@ class DeutschAPI:
         replaced = path.exists()
         path.parent.mkdir(parents=True, exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=path.parent, prefix="." + path.name)
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write(source.strip() + "\n")
-        os.replace(tmp, path)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(source.strip() + "\n")
+            os.replace(tmp, path)
+        except BaseException:
+            Path(tmp).unlink(missing_ok=True)
+            raise
         self._card_answers_drop(meta["id"])  # new exercises: the old answers were to something else
         return {"id": meta["id"], "title": meta["title"], "replaced": replaced}
 
     def _card_answers(self):
-        data = _read_json(self.prog / "explainers.json", {})
+        data = _read_json(self.prog / "explainers.json", {}, aside=True)
         return data if isinstance(data, dict) else {}
 
     def _card_answers_drop(self, cid):
@@ -1772,7 +1831,8 @@ class DeutschAPI:
             tried, card = attempts.get(key) or [], cards.get("w:" + key)
             st = vocab.strength(tried, card, now) if tried or card else {"value": None, "parts": {}}
             rows[key] = {"key": key, "cls": vocab.classify(tried, card, st["value"]), "value": st["value"], "parts": st["parts"],
-                         "attempts": len(tried), "in_review": vocab.has_card(card), "level": e["level"], "units": e["units"], "kind": e["parsed"]["kind"],
+                         # (in_review: Review asks it; not a word that left as known for good, practised inside a phrase or set aside)
+                         "attempts": len(tried), "in_review": vocab.has_card(card) and not card.get("suspended"), "level": e["level"], "units": e["units"], "kind": e["parsed"]["kind"],
                          "last": tried[-1]["t"] if tried else None,
                          "right_at": tried[-1]["t"] if tried and vocab.attempt_ok(tried[-1]) else None,
                          # (a queued card too, though not in Review yet: the page says it starts later, and where to start it)
@@ -2553,16 +2613,16 @@ class DeutschAPI:
         now = _now()
         st = st or self.state()
         reviewing = [c for c in cards.values() if c.get("kind") == "word" and c.get("state") == "review"]
-        # (known: every word held 3 weeks, those that left Review as known for good or practised inside another card too;
-        # in_review: the ones Review still asks)
-        mature = [c for c in reviewing if (c.get("s") or 0) >= MATURE_DAYS and not _seed_only(c)]
+        # (known: every word held 3 weeks, those that left Review as known for good or practised inside another card too,
+        # not one set aside or suspended by hand, as a unit's held; in_review: the ones Review still asks)
+        mature = [c for c in reviewing if (c.get("s") or 0) >= MATURE_DAYS and not _seed_only(c) and (not c.get("suspended") or kept_out(c))]
         due = self.due(cards, now, limit=len(cards), st=st)
         waiting = sum(1 for c in cards.values() if self.reviewable(c) and (c.get("due") or 0) <= now) - len(due)
         daily = int(st["settings"]["daily_reviews"] or 0)
         learning = [c for c in cards.values() if c.get("state") == "learning" and self.reviewable(c)]
         soon = sum(1 for c in cards.values() if self.reviewable(c) and now < (c.get("due") or 0) <= now + 86400)
         return {"total": len(cards), "due": len(due), "waiting": waiting, "learning": len(learning),
-                "in_review": sum(1 for c in reviewing if not kept_out(c)),
+                "in_review": sum(1 for c in reviewing if not c.get("suspended")),
                 "retired": sum(1 for c in reviewing if kept_out(c) and c.get("retired")),
                 "folded": sum(1 for c in reviewing if kept_out(c) and c.get("folded_into") and not c.get("retired")),
                 "known": len(mature), "mature": len(mature), "tomorrow": min(daily, soon + waiting) if daily else soon,
@@ -2574,6 +2634,24 @@ class DeutschAPI:
                 "set_aside": sum(1 for c in cards.values() if c.get("leech") and c.get("suspended")),
                 "polishing": sum(1 for c in cards.values() if c.get("kind") in EDITED and not c.get("curated")),
                 "ahead": sum(1 for c in cards.values() if self._ahead_ok(c, now)), "ahead_batch": AHEAD_BATCH}
+
+    def export_progress(self):
+        """Settings → Export my progress: this learner's folder as one zip, served as Memories' export serves its own
+        ({name, zip_b64}). Not backups/ (copies of what is in it), nor a dot file (a save's temporary file, .active), nor
+        profiles/ (in the legacy layout the first learner's folder holds the other learners' folders and the trash)."""
+        import base64
+        import io
+        import zipfile
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+            for top, dirs, files in os.walk(self.prog):
+                rel = Path(top).relative_to(self.prog)
+                dirs[:] = sorted(d for d in dirs if not d.startswith(".") and not (rel == Path(".") and d in ("backups", "profiles")))
+                for f in sorted(files):
+                    if not f.startswith("."):
+                        with contextlib.suppress(FileNotFoundError):  # (gone since the folder was listed)
+                            z.write(Path(top) / f, (Path("progress") / rel / f).as_posix())
+        return {"name": f"eszett-progress-{self.profile.get('id')}-{_today()}.zip", "zip_b64": base64.b64encode(buf.getvalue()).decode()}
 
     # -- requests ------------------------------------------------------------
 
@@ -2603,6 +2681,8 @@ class DeutschAPI:
             return self.mind.handle("GET", path, query)
         if path == "tests" or path.startswith("tests/"):
             return self.tests.handle("GET", path, query)
+        if path == "progress/export":  # (before state.json is read: a file that can't be read may be why they export)
+            return 200, self.export_progress()
         with self.lock:
             st = self.state()
             self._migrate_clear(st, save=False)  # (the units passed before Unit clear keep their standing: written by a POST)
@@ -3125,7 +3205,7 @@ class DeutschAPI:
             if m := re.fullmatch(r"grammar/([a-z0-9-]+)/([a-z0-9-]+)/fresh/answer", path):
                 # One of a rule's fresh exercises. The unit's own steps aren't touched; a mistake counts like any other.
                 uid, gid = m.groups()
-                data = _read_json(self.prog / "generated" / "fresh.json", {})
+                data = _read_json(self.prog / "generated" / "fresh.json", {}, aside=True)
                 cur = data.get(f"{uid}/{gid}")
                 i = req.get("i")
                 if not cur or not (isinstance(i, int) and 0 <= i < len(cur["exercises"])):
@@ -3140,7 +3220,7 @@ class DeutschAPI:
                 return 200, {"ok": True}
             if m := re.fullmatch(r"grammar/([a-z0-9-]+)/([a-z0-9-]+)/fresh/reset", path):
                 # The same exercises, blank again. What they did stays in the rule's progress.
-                data = _read_json(self.prog / "generated" / "fresh.json", {})
+                data = _read_json(self.prog / "generated" / "fresh.json", {}, aside=True)
                 cur = data.get(f"{m.group(1)}/{m.group(2)}")
                 if cur and cur.get("answered"):
                     cur["done"] = cur.get("done", 0) + len(cur["answered"])
@@ -3893,7 +3973,8 @@ class DeutschAPI:
             out[skill] = round(sum(ev) / len(ev), 2) if ev else 0
         cards = self.cards() if cards is None else cards
         reviewing = [c for c in cards.values() if c.get("kind") == "word" and c.get("state") == "review"]
-        known = sum(1 for c in reviewing if (c.get("s") or 0) >= MATURE_DAYS and not _seed_only(c))  # (a Test out's: once reviewed)
+        known = sum(1 for c in reviewing if (c.get("s") or 0) >= MATURE_DAYS and not _seed_only(c)  # (a Test out's: once reviewed)
+                    and (not c.get("suspended") or kept_out(c)))  # (as card_stats: not one set aside or suspended by hand)
         prev, band = 0, 0.0
         for i, lvl in enumerate(LEVELS):
             tgt = self.words_to[lvl]
@@ -4360,8 +4441,10 @@ class DeutschAPI:
         return jid
 
     def _known_words(self, n=250):
+        """The words the generation prompts are told the learner knows: every word card met (not queued: not met yet), and
+        one that left Review as known (kept_out); not one set aside or suspended by hand, as a unit's held."""
         cards = self.cards()
-        words = [c["de"] for c in cards.values() if c.get("kind") == "word" and vocab.has_card(c)]  # (not queued: not met yet)
+        words = [c["de"] for c in cards.values() if c.get("kind") == "word" and vocab.has_card(c) and (not c.get("suspended") or kept_out(c))]
         random.shuffle(words)
         return words[:n]
 
@@ -4391,7 +4474,7 @@ class DeutschAPI:
         items = [e for e in out.get("exercises", []) if _valid_exercise(e)]
         with self.lock:
             path = self.prog / "generated" / f"practice-{uid}.json"
-            data = _read_json(path, {})
+            data = _read_json(path, {}, aside=True)
             data.setdefault(gid, []).extend(items)
             self._write(path, data)
         return {"grammar": gid, "added": len(items), "exercises": data[gid]}
@@ -4430,7 +4513,7 @@ class DeutschAPI:
         if not items:
             raise RuntimeError("Claude didn't write any usable exercises. Try again.")
         with self.lock:
-            data = _read_json(path, {})
+            data = _read_json(path, {}, aside=True)
             cur = data.get(key) or {}
             if cur.get("set", 0) != was.get("set", 0):  # another request got there first (they left and came back)
                 return cur
@@ -5475,11 +5558,35 @@ _PINNED = Path(tempfile.gettempdir()) / f"deutsch-tutor-settings-{os.getpid()}.j
 atexit.register(lambda: _PINNED.unlink(missing_ok=True))
 
 
+def sweep_settings(folder=None):
+    """When the app starts (server.py): the private files holding the learner's Claude sign-in keys (_pinned_settings',
+    and Tandem's teacher's, agentic.coach_settings) that a server which crashed or was killed left in the temp folder
+    (one that quits removes its own). Each names its server's pid: a file whose server still runs (the Mac app beside
+    ./run.sh) stays. -> the files removed."""
+    out = []
+    for p in Path(folder or tempfile.gettempdir()).glob("*-settings-*"):
+        m = re.fullmatch(r"deutsch-tutor-settings-(\d+)\.json(?:\..+)?|tandem-settings-(\d+)-.+\.json", p.name)
+        pid = int(m.group(1) or m.group(2)) if m else None
+        if not pid or pid == os.getpid():
+            continue
+        try:
+            os.kill(pid, 0)
+            continue  # (running)
+        except ProcessLookupError:
+            pass
+        except OSError:  # (running as someone else, or can't tell: left alone)
+            continue
+        with contextlib.suppress(OSError):
+            p.unlink()
+            out.append(p)
+    return out
+
+
 def _pinned_settings(tutor_module):
     """The user's Claude Code sign-in keys (tutor_base.AUTH_KEYS: env, apiKeyHelper, AWS…) as a settings file of
     their own, for a tutor started with --setting-sources "": else a login or gateway set in ~/.claude/settings.json is
     lost. Nothing else of theirs. None when they have none (then nothing changes). The file is private (0600) and gone
-    when the app quits; the tutor can't read it (its Read rules)."""
+    when the app quits (or, after a crash, when it starts again: sweep_settings); the tutor can't read it (its Read rules)."""
     keys = getattr(tutor_module, "AUTH_KEYS", ("env", "awsCredentialExport", "awsAuthRefresh", "apiKeyHelper", "modelOverrides", "availableModels"))
     try:
         user = json.loads(Path(getattr(tutor_module, "USER_SETTINGS", Path.home() / ".claude" / "settings.json")).read_text(encoding="utf-8"))
@@ -5489,9 +5596,13 @@ def _pinned_settings(tutor_module):
     if not auth:
         return None
     fd, tmp = tempfile.mkstemp(dir=_PINNED.parent, prefix=_PINNED.name + ".")  # (0600, kept by the replace)
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        json.dump(auth, f)
-    os.replace(tmp, _PINNED)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(auth, f)
+        os.replace(tmp, _PINNED)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
     return str(_PINNED)
 
 

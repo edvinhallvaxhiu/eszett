@@ -15,12 +15,31 @@ function voiceOptions(az) {
   return groups.join("") + `<optgroup label="This Mac">${opt("mac:", "Best German voice")}${germanVoices().map((v) => opt("mac:" + v.name, v.name)).join("")}</optgroup>`;
 }
 
+/** A setting's buttons: the one pressed is marked at once and saved; a save that fails shows the value the server holds
+    again (unless a later press, still saving, has taken over). */
+function segSaves(buttons, key, conv, set, held, save) {
+  const mark = (v) => buttons.forEach((x) => x.classList.toggle("on", x.dataset.v === String(v)));
+  let shown = buttons.find((x) => x.classList.contains("on"))?.dataset.v; // (the server's value as drawn: a default when it holds none)
+  buttons.forEach((b) => b.onclick = async () => {
+    const v = set[key] = conv(b.dataset.v);
+    mark(v);
+    try {
+      await save({ [key]: v });
+      held[key] = v;
+      shown = b.dataset.v;
+    } catch (e) {
+      toast(e.message);
+      if (set[key] === v) { set[key] = held[key]; mark(shown); }
+    }
+  });
+}
+
 const seg = (id, options, on) => `<span class="seg small-seg" id="${id}">${options.map(([v, l, tip]) => `<button data-v="${v}" class="${String(on) === String(v) ? "on" : ""}"${tip ? ` title="${esc(tip)}"` : ""}>${l}</button>`).join("")}</span>`;
 
 export async function render(view) {
   studyKind("browse");
   const [s, az] = await Promise.all([de("state"), refreshAzure()]);
-  const set = s.settings;
+  const set = s.settings, held = { ...set }; // (held: what the server holds, which a failed save goes back to)
   let exam = s.exam, editing = !exam, form = null;
   view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner narrow set-page">
     <div class="page-head"><div><h1>Settings</h1></div>${hubTabs("Settings")}</div>
@@ -38,6 +57,10 @@ export async function render(view) {
       <div class="set-rows"><div class="set-row"><span class="set-label">A teacher who leads you through the course, in one long conversation.
         <span class="muted small">Tandem uses more of your Claude usage than working through the course on your own.</span></span>
         <button class="btn" id="tm-reset">Reset Tandem…</button></div></div></section>
+    <section class="card"><div class="card-head"><h3>Your progress</h3></div>
+      <div class="set-rows"><div class="set-row"><span class="set-label">Everything you've done here, in one zip file.
+        <span class="muted small">Your cards, settings and the like are also copied each day, before the day's first save, into your progress folder's backups/ (the last 14 days).</span></span>
+        <button class="btn" id="set-export">Export my progress</button></div></div></section>
     <section class="card"><div class="card-head"><h3>Exam goal</h3></div><div id="set-exam"></div></section>
     <section class="card"><div class="card-head"><h3>Voice</h3></div>
       <div class="set-rows">
@@ -55,11 +78,7 @@ export async function render(view) {
 
   for (const [sel, key, conv] of [["#set-daily", "daily_minutes", Number], ["#set-reviews", "daily_reviews", Number], ["#set-new", "daily_new", Number], ["#set-group", "word_group", Number], ["#set-lang", "explain_lang", String], ["#set-cards", "auto_cards", (v) => v === "true"], ["#set-evolve", "evolve_cards", (v) => v === "true"],
     ["#set-turns", "turns", String], ["#set-corr", "corrections", String], ["#set-model", "talk_model", String], ["#set-bg", "background_model", String]])
-    $$(`${sel} button`, view).forEach((b) => b.onclick = async () => {
-      $$(`${sel} button`, view).forEach((x) => x.classList.toggle("on", x === b));
-      set[key] = conv(b.dataset.v);
-      await de("settings", { [key]: set[key] }).catch((e) => toast(e.message));
-    });
+    segSaves($$(`${sel} button`, view), key, conv, set, held, (patch) => de("settings", patch));
   $("#set-voice", view).onchange = (e) => { // "az:<name>" a better voice, "mac:<name>" (or "mac:") one of the Mac's
     const v = e.target.value, name = v.slice(v.indexOf(":") + 1);
     setVoicePrefs(v.startsWith("az:") ? { engine: "azure", azure: name } : { engine: "mac", name });
@@ -67,6 +86,7 @@ export async function render(view) {
   };
   $("#set-rate", view).oninput = (e) => { setVoicePrefs({ rate: +e.target.value }); $("#rate-v", view).textContent = e.target.value + "×"; };
   $("#tm-reset", view).onclick = resetTandem;
+  $("#set-export", view).onclick = (e) => exportProgress(e.currentTarget);
   $("#test-voice", view).onclick = () => { stopSpeaking(); speak("Hallo! Schön, dass du da bist. Wollen wir ein bisschen Deutsch sprechen?"); };
 
   /* ----- the exam goal: what's set, or the form ----- */
@@ -113,6 +133,21 @@ export async function render(view) {
       exam: exam ? `${exam.exam} ${exam.level} on ${exam.date}` : "none set" },
     suggestions: ["How much daily time do I need for my goal?", "Should the tutor explain in German yet?"] }));
   return { unmount() { stopSpeaking(); } };
+}
+
+/** Settings → Your progress: the learner's progress folder as one zip (GET progress/export), downloaded as Memories'
+    export is. */
+async function exportProgress(btn) {
+  btn.disabled = true;
+  try {
+    const r = await de("progress/export");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([Uint8Array.from(atob(r.zip_b64), (c) => c.charCodeAt(0))], { type: "application/zip" }));
+    a.download = r.name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+  } catch (e) { toast(e.message); }
+  btn.disabled = false;
 }
 
 /** Settings → Tandem → Reset: the conversation only, or the conversation and its memory (POST ag/reset; what goes is

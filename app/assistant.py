@@ -152,9 +152,13 @@ class Assistant:
         if not self.state_path:
             return
         fd, tmp = tempfile.mkstemp(dir=os.path.dirname(self.state_path), prefix=".assistant-")
-        with os.fdopen(fd, "w") as f:
-            json.dump(self.threads, f)
-        os.replace(tmp, self.state_path)
+        try:
+            with os.fdopen(fd, "w") as f:
+                json.dump(self.threads, f)
+            os.replace(tmp, self.state_path)
+        except BaseException:  # (a save that fails takes its temp file with it)
+            os.unlink(tmp)
+            raise
 
     def _enter(self, thread):
         state = {**THREAD_STATE, **self.threads.get(thread, {})}

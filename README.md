@@ -190,7 +190,8 @@ Claude.
 
 **Profiles.** The profile button at the bottom of the sidebar switches between learners, adds, renames or removes
 one. Each profile has its own cards, units, conversations, texts, hours, settings, memories and tutor conversation; the
-course and the speech recognition are shared. Each window remembers its profile. Removing a profile moves its folder to
+course and the speech recognition are shared. Each window remembers its profile; a new one asks who's learning when
+there are several, and waits until one is chosen. Removing a profile moves its folder to
 `language/content/profiles/.trash/`.
 
 | Key | Where | Action |
@@ -217,6 +218,11 @@ Your progress stays on your Mac, in local files that are git-ignored or outside 
 | The dictionary (a download, not your data: safe to delete and fetch again) | `language/.dict/` |
 | Practice tests you uploaded (every profile's; your attempts are in your progress, `tests/`) | `~/.config/eszett/tests/`, or `$ESZETT_TESTS` |
 
+Before the first save of each day, the small files of a learner's progress (`state.json`, `cards.json`, `vocab.json`
+and the like) are copied to `backups/<date>/` in their progress folder; the last 14 days are kept. *Settings → Export my
+progress* downloads the whole folder as one zip. The folders above are git-ignored (`git clean -x` deletes them): keep a
+copy of `language/content/progress/` and `language/content/profiles/` with your own backups.
+
 `DEUTSCH_PROGRESS=/some/dir` points the server elsewhere, to try things without touching your progress
 (`ESZETT_TESTS=/some/dir` does the same for the practice tests).
 
@@ -236,6 +242,10 @@ What leaves your Mac, and where it goes:
 Claude Code also keeps a transcript of every conversation with Claude (the tutor, the speaking partner and the one-shot
 calls for feedback and exercises) under `~/.claude/projects/` on your Mac, as it does for any `claude` session; delete
 them there if you don't want them kept.
+
+The tutors run with only your sign-in from `~/.claude/settings.json` (its `env`, `apiKeyHelper` and the like): while the app
+runs, those keys are copied into private files (0600) in your temp folder, `deutsch-tutor-settings-<pid>.json` and
+`tandem-settings-<pid>-….json`. They are removed when the app quits, or, after a crash, when it starts again.
 
 The server listens only on this Mac (127.0.0.1) and refuses requests from other websites, but it trusts every program
 and every user on the Mac: don't run it on a shared machine account.

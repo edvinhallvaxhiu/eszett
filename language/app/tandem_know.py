@@ -377,7 +377,7 @@ def step_words(k):
 
 def vocab_part(uid, n, met):
     """A Vocabulary exercise on a unit's words: on the ones they have met while some aren't (which=review, Already in Review:
-    all would quiz words never learnt), on all of them once every word is met."""
+    all would quiz words never learnt; it leaves out a word known for good or set aside), on all of them once every word is met."""
     what = "card practice apart from Review, articles and plurals too; it doesn't move the section"
     if met and met < n:
         return _part("vocab", f"Vocabulary on the {met} words they have met", what, "", f"#/de/vocab?units={uid}&which=review&amount={min(100, met)}")
@@ -1186,7 +1186,7 @@ def cat_vocabulary(ag, level=None, **_):
         f"{count('weak')} weak, {count('new')} not practised.",
         "The weakest: " + ("; ".join(f"{heads[r['key']]['head']}" + (f" ({', '.join(low(r))})" if low(r) else "") for r in weak[:10]) or "none"),
         "Exercises (the page's own choices; it starts at once): #/de/vocab?weak (their 20 weakest); #/de/vocab?units=<unit id,…> or "
-        "?levels=<A1,…>, with &which=mixed|weak|shaky|new|review|all (review: already in Review, the words met; new: not "
+        "?levels=<A1,…>, with &which=mixed|weak|shaky|new|review|all (review: the words met that Review still asks; new: not "
         "practised here yet; all: every word, met or not), &amount=<1-100>, &kind=noun" +
         (f"; e.g. the current unit's words they have met: #/de/vocab?units={cur}&which=review&amount=20" if cur else "") + ".",
         "An exercise they submitted: its report names the words wrong and which part (article, plural, word); get_result handin:vocab@… "
