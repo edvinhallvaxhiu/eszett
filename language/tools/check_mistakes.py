@@ -3,19 +3,24 @@ read-time resolver that files every mistake record under a point (a grammar poin
 (Today, Progress and Grammar rank the same points; "Practise this" and "See it explained" go where they should), against
 a throwaway progress folder. Also: what Claude is offered and how its "point" is checked (an id it wasn't offered falls
 back to the topic), the exercises that know their own point, that reading old records never rewrites them, that a
-Playground card done again books nothing, that a listening card books no topic, and that guessing is no evidence.
+Playground card done again books nothing, that a listening card books no topic, and that guessing is no evidence. And the
+mistake cards a text makes: a mistake made again whose card is known for good comes back into Review; two corrections of
+one wrong span are two cards; the feedback says what became of the corrections; a rewrite is feedback only.
 
   python3 language/tools/check_mistakes.py
 """
 
+import hashlib
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent / "content"
@@ -445,6 +450,222 @@ def check_listening():
     check('itemError("", r.given, sents[i])' in js, "…a dictation sentence written wrong is still a review card, with no topic")
 
 
+def mistake_card(cid, wrong, right, **kw):
+    """A mistake card as the editor and Review leave it: kept, in review, with a memory."""
+    return {"id": cid, "kind": "mistake", "front": wrong, "back": right, "topic": "Dativ", "curated": True, "task": "fix", "prompt": wrong,
+            "answers": [right], "state": "review", "due": time.time() + 86400 * 30, "last": time.time() - 86400 * 9, "s": 30.0, "d": 5.0,
+            "reps": 5, "lapses": 0, "streak": 3, **kw}
+
+
+def check_again(de):
+    """A mistake made again that has a card (_mistake_again): known for good, it is back in Review due now with its memory
+    kept; merged, the card it was merged into comes back; dropped by the editor, nothing; in Review, nothing."""
+    cards = de.cards()
+    for k in [k for k in cards if k.startswith("m:")]:
+        del cards[k]
+    now = time.time()
+    cards["m:mit der zug"] = mistake_card("m:mit der zug", "mit der Zug", "mit dem Zug")
+    change = de._editor_log(cards["m:mit der zug"], "retired", "right three times in a row, the last after a week or more")
+    cards["m:mit der zug"].update(suspended=True, retired=now - 86400)
+    cards["m:mit die bahn"] = mistake_card("m:mit die bahn", "mit die Bahn", "mit der Bahn")
+    cards["m:mit der bahn"] = mistake_card("m:mit der bahn", "mit der Bahn", "mit der Bahn!", curated=True, suspended=True, merged_into="m:mit die bahn")
+    cards["m:mit die bahn"].update(suspended=True, retired=now - 86400)
+    cards["m:ich bin gegangen"] = mistake_card("m:ich bin gegangen", "ich bin gegangen", "ich ging", suspended=True, dropped="not a real mistake")
+    cards["m:in die schule"] = mistake_card("m:in die schule", "in die Schule", "in der Schule")
+    due = cards["m:in die schule"]["due"]
+    de.save_cards(cards)
+    curate = D.DeutschAPI.curate_async
+    D.DeutschAPI.curate_async = lambda self: None
+    try:
+        made = de._mistake_cards([{"wrong": "mit der Zug", "right": "mit dem Zug", "topic": "Dativ"},
+                                  {"wrong": "mit der Bahn", "right": "mit der Bahn!", "topic": "Dativ"},
+                                  {"wrong": "ich bin gegangen", "right": "ich ging", "topic": "Präteritum"},
+                                  {"wrong": "in die Schule", "right": "in der Schule", "topic": "Dativ"}], "writing 20261212-100000")
+    finally:
+        D.DeutschAPI.curate_async = curate
+    cards = de.cards()
+    c = cards["m:mit der zug"]
+    check(made == [] and not c.get("suspended") and not c.get("retired") and c["due"] <= time.time() and c["s"] == 30.0 and c["reps"] == 5
+          and c["streak"] == 3 and c["returned"].get("was") == "retired" and c["returned"].get("where") == "writing",
+          "a mistake known for good, made again: back in Review due now, its memory and its right answers in a row kept, its face saying where")
+    m = cards["m:mit die bahn"]
+    check(not m.get("suspended") and m["due"] <= time.time() and cards["m:mit der bahn"].get("merged_into") == "m:mit die bahn",
+          "…one merged into another card: that card comes back, the merged one stays merged")
+    check(cards["m:ich bin gegangen"].get("suspended") and cards["m:ich bin gegangen"].get("dropped") and "returned" not in cards["m:ich bin gegangen"],
+          "…one the card editor dropped: the drop stands")
+    check(cards["m:in die schule"]["due"] == due and "returned" not in cards["m:in die schule"], "…one in Review: left as it is")
+    row = next((r for r in de.editor_status()["recent"] if r["change"] == change), {})
+    check(row.get("back") is True, f"…and the change that retired it says it is back in the reviews, with no Undo ({row.get('back')})")
+    try:
+        de.editor_undo(change)
+        refused = False
+    except ValueError:
+        refused = True
+    check(refused, "…and its Undo is refused")
+    node = shutil.which("node")
+    if node:  # (review.js returnedText: what the card's face says)
+        js = (HERE.parent / "static" / "js" / "review.js").read_text(encoding="utf-8")
+        code = js[js.index("const RETURNED_WHERE"):js.index("\n", js.index("const returnedText"))]
+        code = code + js[js.index("\n", js.index("const returnedText")):].split(";\n", 1)[0] + ";\n"
+        done = subprocess.run([node, "-e", code + 'console.log(JSON.stringify([returnedText({why: "missed", where: "writing"}, {kind: "mistake"}), '
+                               'returnedText({why: "missed", where: "writing"}, {kind: "word"})]))'], capture_output=True, text=True)
+        out = json.loads(done.stdout) if done.returncode == 0 else None
+        check(out == ["you made it again in your writing", "your writing feedback named it"], f"…its face: \"Back in Review: you made it again in your writing\" ({out or done.stderr[:200]})")
+    # A conversation's error the learner drops as misheard (session_error_drop) wasn't made again: the card it brought
+    # back leaves again as it was; undo brings it back once more.
+    sid, out_at = "20261212-090000", now - 86400 * 3
+    cards = de.cards()
+    cards["m:zu der bahnhof"] = mistake_card("m:zu der bahnhof", "zu der Bahnhof", "zum Bahnhof", suspended=True, retired=out_at)
+    was_due = cards["m:zu der bahnhof"]["due"]
+    de.save_cards(cards)
+    err = {"you_said": "zu der Bahnhof", "better": "zum Bahnhof", "why": "w", "topic": "Dativ"}
+    (de.prog / "sessions").mkdir(parents=True, exist_ok=True)
+    (de.prog / "sessions" / f"{sid}.json").write_text(json.dumps({"id": sid, "title": "Am Bahnhof", "turns": [], "debrief": {"errors": [err]}}))
+    curate = D.DeutschAPI.curate_async
+    D.DeutschAPI.curate_async = lambda self: None
+    try:
+        de._mistake_cards([err], f"speaking {sid}")
+        came = dict(de.cards()["m:zu der bahnhof"])
+        de.session_error_drop(de.state(), sid, {"i": 0})
+        left = dict(de.cards()["m:zu der bahnhof"])
+        de.session_error_drop(de.state(), sid, {"i": 0, "undo": True})
+        again = dict(de.cards()["m:zu der bahnhof"])
+    finally:
+        D.DeutschAPI.curate_async = curate
+    check(not came.get("suspended") and left.get("suspended") and left.get("retired") == out_at and left.get("due") == was_due and "returned" not in left
+          and not again.get("suspended") and (again.get("returned") or {}).get("where") == "speaking",
+          "…an error of a conversation dropped as misheard: the card it brought back is known for good again as it was; undo brings it back")
+    cards = de.cards()
+    gone = mistake_card("m:am montag ich", "am Montag ich", "am Montag habe ich")
+    change = de._editor_log(gone, "retired", "right three times in a row, the last after a week or more")
+    cards.pop(gone["id"], None)  # (deleted from the card list since)
+    de.save_cards(cards)
+    row = next((r for r in de.editor_status()["recent"] if r["change"] == change), {})
+    check(row and "back" not in row, f"…a retired mistake card deleted since isn't said to be back in the reviews ({row.get('back')})")
+
+
+def check_ids(de):
+    """Two different corrections of the same short wrong span are two cards; the first keeps "m:" and the span (every
+    card made before has that id), the other's id carries the right form too, as a short stable hash."""
+    cards = de.cards()
+    cards["m:der"] = mistake_card("m:der", "der", "die")  # (one made before: its id stays)
+    de.save_cards(cards)
+    curate = D.DeutschAPI.curate_async
+    D.DeutschAPI.curate_async = lambda self: None
+    try:
+        made = de._mistake_cards([{"wrong": "der", "right": "dem", "topic": "Dativ"}, {"wrong": "der", "right": "Die.", "topic": "Artikel"},
+                                  {"wrong": "den", "right": "dem", "topic": "Dativ"}, {"wrong": "den", "right": "der", "topic": "Dativ"}], "writing 20261212-110000")
+        again = de._mistake_cards([{"wrong": "der", "right": "dem!", "topic": "Dativ"}, {"wrong": "den", "right": "der", "topic": "Dativ"}], "writing 20261212-120000")
+    finally:
+        D.DeutschAPI.curate_async = curate
+    cards = de.cards()
+    alt = "m:der|" + hashlib.sha1(b"dem").hexdigest()[:8]
+    check(made[0] == alt and cards[alt]["back"] == "dem" and cards["m:der"]["back"] == "die" and len(made) == 3,
+          f"der → dem beside a card for der → die: a card of its own, whose id carries the right form ({made})")
+    check(made[1:] == ["m:den", "m:den|" + hashlib.sha1(b"der").hexdigest()[:8]],
+          "…two corrections of one span in the same text: two cards, the first under the span alone")
+    check(again == [] and D.mistake_id(cards, "der", "die") == "m:der" and D.mistake_id(cards, "der", "Dem.") == alt,
+          "…the same correction again (capitals and punctuation aside) is the same card")
+
+
+def fake_write(de, out, req):
+    """_do_write with Claude's feedback faked as `out`, the card editor not started. -> the record."""
+    real, curate = D.claude_json.ask, D.DeutschAPI.curate_async
+    D.claude_json.ask = lambda prompt, schema, system, **kw: json.loads(json.dumps(out))
+    D.DeutschAPI.curate_async = lambda self: None
+    try:
+        return de._do_write(req)
+    finally:
+        D.claude_json.ask, D.DeutschAPI.curate_async = real, curate
+
+
+def cards_line(n):
+    """write.js cardsLine(n), run in node: the feedback's line on what became of the corrections."""
+    js = (HERE.parent / "static" / "js" / "write.js").read_text(encoding="utf-8")
+    code = js[js.index("export function cardsLine("):].replace("export function", "function", 1).split("\n}\n", 1)[0] + "\n}\n"
+    done = subprocess.run([shutil.which("node"), "-e", code + f"console.log(JSON.stringify(cardsLine({json.dumps(n)})))"], capture_output=True, text=True)
+    return json.loads(done.stdout) if done.returncode == 0 else f"(node: {done.stderr[:200]})"
+
+
+def check_tally(de):
+    """The feedback says what really became of the corrections: how many became cards, came back, already had one, wait
+    for a later level, are a capital letter only, or were past the most a text makes; or that the setting is off."""
+    st = de.state()
+    st["settings"]["auto_cards"] = True
+    de.save(st)
+    cards = de.cards()
+    cards["m:mit der zug"].update(suspended=True, retired=time.time())  # (known for good again since check_again)
+    de.save_cards(cards)
+    errs = [{"wrong": "mit der Zug", "right": "mit dem Zug", "why": "w", "topic": "Dativ", "point": "", "level": "A1"},
+            {"wrong": "in die Schule", "right": "in der Schule", "why": "w", "topic": "Dativ", "point": "", "level": "A1"},
+            {"wrong": "ich habe ein haus", "right": "ich habe ein Haus", "why": "w", "topic": "Großschreibung", "point": "", "level": "A1"},
+            {"wrong": "nachdem ich esse", "right": "nachdem ich gegessen hatte", "why": "w", "topic": "Plusquamperfekt", "point": "plusquamperfekt", "level": "B1"}]
+    errs += [{"wrong": f"Fehler {i}", "right": f"Fehlerchen {i}", "why": "w", "topic": "Wortschatz", "point": "", "level": "A1"} for i in range(11)]
+    out = {"corrected": "x", "scores": {"task": 3, "coherence": 3, "vocabulary": 3, "structures": 3}, "band": 1.5, "summary": "s",
+           "next_focus": "n", "model_text": "m", "errors": errs}
+    rec = fake_write(de, out, {"task": "Ein Brief", "text": "Ich fahre mit der Zug in die Schule. ich habe ein haus."})
+    want = {"back": 1, "had": 1, "caps": 1, "later": 1, "new": 8, "over": 3, "max": D.MISTAKE_CARDS}
+    check(rec.get("cards") == want and json.loads((de.prog / "writing" / f"{rec['id']}.json").read_text()).get("cards") == want,
+          f"a text's record keeps what became of its corrections as cards ({rec.get('cards')})")
+    if shutil.which("node"):
+        line = cards_line(rec["cards"])
+        check(line.startswith("Of your corrections, 8 became review cards; 1 came back into Review") and "1 already has a card; 1 waits for a later level" in line
+              and "1 is a capital letter only" in line and line.endswith("the last 3 made no cards (a text makes 12 at most)."), f"…and the feedback says so: {line}")
+        check(cards_line(None) == "" and cards_line({"off": True}).startswith("Corrections don't become review cards"),
+              "…nothing for a text marked before it was kept; with the setting off, that they don't become cards")
+    cjs = (HERE.parent / "static" / "js" / "common.js").read_text(encoding="utf-8")
+    check(not any(k.startswith("m:ich habe ein haus") for k in de.cards()) and "if (g.toLowerCase() === n.toLowerCase()) return pass(a, { caps: true });" in cjs,
+          "a correction of capitals only makes no card, on purpose: Review's check never fails capitals (common.js), so the card could never be failed")
+    import tandem_know as TK
+    said = next((x for x in TK.res_write(SimpleNamespace(de=de), rec["id"]).splitlines() if x.startswith("As review cards: ")), "")
+    check(said == "As review cards: 8 new, 1 back in Review (made again), 1 had one, 1 parked for a later level, 1 a capital only (no card), 3 past the 12 a text makes",
+          f"…and Tandem's teacher reads it in get_result write: ({said!r})")
+    st = de.state()
+    st["settings"]["auto_cards"] = False
+    de.save(st)
+    rec = fake_write(de, {**out, "errors": errs[:2]}, {"task": "Ein Brief", "text": "Ich fahre mit der Zug."})
+    st["settings"]["auto_cards"] = True
+    de.save(st)
+    check(rec.get("cards") == {"off": True}, "…and with the setting off the record says so")
+    wjs = (HERE.parent / "static" / "js" / "write.js").read_text(encoding="utf-8")
+    check("Your corrections are now review cards" not in wjs and "cardsLine(rec.cards)" in wjs, "the feedback no longer says every correction is a review card")
+
+
+def check_rewrite(de):
+    """A rewrite (Check again, rewrite_of) is feedback only: no writing evidence, its errors that the text it rewrites had
+    aren't counted again nor carded, and only a new error is."""
+    st = de.state()
+    st["mistakes"], st["evidence"] = {}, []
+    de.save(st)
+    one = {"wrong": "seit drei Jahre", "right": "seit drei Jahren", "why": "w", "topic": "Dativ Plural", "point": "", "level": "A1"}
+    two = {"wrong": "wegen den Regen", "right": "wegen des Regens", "why": "w", "topic": "Genitiv", "point": "", "level": "A1"}
+    out = {"corrected": "x", "scores": {"task": 2, "coherence": 2, "vocabulary": 2, "structures": 2}, "band": 1.5, "summary": "s",
+           "next_focus": "n", "model_text": "m", "errors": [one]}
+    first = fake_write(de, out, {"task": "Über mich", "text": "Ich wohne hier seit drei Jahre."})
+    time.sleep(1.1)  # (a text's id is its second)
+    again = fake_write(de, {**out, "band": 3.5, "errors": [dict(one, right="seit drei Jahren."), two]},
+                       {"task": "Über mich", "text": "Ich wohne hier seit drei Jahre, wegen den Regen.", "rewrite_of": first["id"]})
+    st = de.state()
+    check(again.get("rewrite_of") == first["id"] and [e["src"] for e in st["evidence"] if e["skill"] == "schreiben"] == [f"writing {first['id']}"],
+          "a rewrite books no writing evidence (its corrections and the model answer were to hand)")
+    check(st["mistakes"]["Dativ Plural"]["n"] == 1 and st["mistakes"]["Genitiv"]["n"] == 1,
+          "…the error it still has isn't counted a second time; a new one is")
+    cards = de.cards()
+    check(again.get("cards") == {"old": 1, "new": 1} and "m:wegen den regen" in cards and cards["m:seit drei jahre"]["src"] == f"writing {first['id']}",
+          f"…and only the new one becomes a card ({again.get('cards')})")
+    import tandem_know as TK
+    path = de.prog / "writing" / f"{again['id']}.json"
+    said = TK.res_write(SimpleNamespace(de=de), again["id"])
+    path.write_text(json.dumps({k: v for k, v in again.items() if k != "cards"}))  # (a rewrite marked before the rule: it counted)
+    older = TK.res_write(SimpleNamespace(de=de), again["id"])
+    path.write_text(json.dumps(again))
+    check("A rewrite of write:" in said and "feedback only" in said and "A rewrite of write:" in older and "feedback only" not in older,
+          "…Tandem's teacher reads a rewrite as feedback only, not one marked before the rule (no `cards`), which counted")
+    design = (HERE.parent / "docs" / "DESIGN.md").read_text(encoding="utf-8")
+    check("each 0-4" in D.WRITE_SYSTEM and "Each is scored 0 to 4" in design and "A/B/C/D/E" not in design,
+          "DESIGN says what the writing feedback scores each Goethe criterion on: 0 to 4, as WRITE_SYSTEM asks")
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="check-mistakes-"))
     try:
@@ -459,6 +680,10 @@ def main():
         check_listening()
         check_guessing(de)
         check_claude_paths(de, prog)
+        check_again(de)
+        check_ids(de)
+        check_tally(de)
+        check_rewrite(de)
         de.shutdown(stt=False)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

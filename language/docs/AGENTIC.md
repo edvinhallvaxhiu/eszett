@@ -839,20 +839,21 @@ id and the address that writes it again. `get_unit testout`: its three parts (th
 text) with how each went and their bars; the text's own address, `?part=write` (`POINTABLE["testout"]`: unit.js opens it,
 the box ready). `look_up texts`: the Write page's tasks with their addresses, the exam's writing tasks at a level, their
 texts with what each was for. Addresses (`Agentic._write_label`, write.js `render`): `#/de/write?free=1`, `?exam=<n>` (the
-n-th exam-style task at their level, practice), `?level=<L>[&task=<n>]` (the Prüfung's Schreiben: its criteria count for
-the level's part, best kept), each the Write
+n-th exam-style task at their level, practice), `?level=<L>[&task=<n>]` (the Prüfung's Schreiben: a task's first marking
+counts for the level's part, best kept; Check again is feedback only), each the Write
 page's one card; a practice test's Schreiben, `?test=<id>&part=<id>[&task=<n>]`, becomes the test at that part,
 `#/de/tests/<id>?part=<part id>`, its Start theirs (write.js counts a test task down from the moment it opens); `?unit=<id>` becomes the unit's Write step (its card sleeps and keeps the text; write.js opens the task from
 the unit itself, not from a row, for a unit not started too); `#/de/write/<id>` a past text to read, `?rewrite=1` its task
 again with that text in the box and its feedback under it (a unit's counts for its unit; a Prüfung's or a test's is
 feedback only). Records: a text keeps what it was for (`kind`: unit, free, exam, pruefung, test, testout; `label`, the whole
 task, `task_de`, `task_en`, `points`, `min_words`) and the text it rewrites (`rewrite_of`: Check again after feedback, or a
-past text written again); a Test out text keeps its score (`clear`), and its log line says it. Reports (`_write_line`):
+past text written again; feedback only: no evidence of their level, and only corrections that text didn't have count as
+mistakes and become cards, `_do_write`); a Test out text keeps its score (`clear`), and its log line says it. Reports (`_write_line`):
 "Writing, <what it was for>: N words (the task asks M), level shown A2, criteria task 3/4, …, K corrections (their points),
 J on this unit's grammar", then a rewrite's corrections then and now, Test out's score against its bar (passed, not yet, or
 too short), what a Prüfung or a practice test counted it as, the step done, and `write:<id>`; `get_result write:` adds the
-task, the section's score, each correction with why, what a rewrite put right and what is still there, the phrases and the
-model answer shown, the text. A reminder on the write section notes each text with its score against the bar and its id;
+task, the section's score, each correction with why, what a rewrite put right and what is still there, what became of the
+corrections as review cards (the record's `cards`), the phrases and the model answer shown, the text. A reminder on the write section notes each text with its score against the bar and its id;
 `get_card` on a Write card lists the texts written on it that day; a text's refused address names their newest. The pages
 say what is live: the task, the draft, the feedback with each correction's point and the marked text's id, criteria and
 next focus (`marked`); a Prüfung's Schreiben says so and is exam mode until marked; a past text its summary and why per

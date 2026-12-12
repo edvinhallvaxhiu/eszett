@@ -211,13 +211,15 @@ const spellSet = (id, s) => { const all = store.get(ownKey("spell"), {}); if (s)
 const realWords = (ws) => Promise.race([de("dict/known?w=" + encodeURIComponent(ws.join(","))).then((d) => d.known ?? null),
   new Promise((done) => setTimeout(() => done(null), 3000))]).catch(() => null); // null: no dictionary, or no answer from it
 
-// Why a word that had left Review is back in it (deutsch.py _return: returned.where, else returned.why), on its face.
+// Why a word that had left Review is back in it (deutsch.py _return: returned.where, else returned.why), on its face; a
+// mistake card known for good is back when it was made again (_mistake_again: where it was).
 const RETURNED_WHERE = { check: "missed in a unit Check", level: "missed in a level test", vocab: "missed in Vocabulary", words: "missed in a Words session",
   lookup: "you looked it up in a text", added: "you added it again", writing: "your writing feedback named it", speaking: "a conversation's feedback named it",
   host: "the phrase card that practised it was missed", gone: "the phrase card that practised it left Review", without: "the phrase card that practised it was answered without it",
   cards: "you brought it back", undo: "you brought it back" };
 const RETURNED_WHY = { missed: "you missed it outside Review", check: "worth asking again", asked: "you brought it back", host: "the phrase card that practised it left Review" };
-const returnedText = (r) => RETURNED_WHERE[r?.where] || RETURNED_WHY[r?.why] || "";
+const returnedText = (r, c) => c?.kind === "mistake" ? `you made it again${{ writing: " in your writing", speaking: " in a conversation" }[r?.where] || ""}`
+  : RETURNED_WHERE[r?.where] || RETURNED_WHY[r?.why] || "";
 
 /** A word asked inside a sentence, answered with what isn't the gap's form: the word with its article ("der Tisch" where
     the gap wants "Tisch", as the word's own card trained), or the right word in another form. Both are right: the word was
@@ -297,7 +299,7 @@ function showCard(host, c, voice, explain, onGrade, onDiscard) {
   host.innerHTML = `<section class="card learn-card rv-card">
     <div class="learn-top"><span class="eyebrow">${{ word: "Word", mistake: "Your mistake", phrase: "Phrase" }[kind] || "Card"}${ask ? " · in a sentence" : ""}${ex && fromWhere(c.src) ? ` · ${fromWhere(c.src)}` : ""}</span>${ex?.topic ? `<span class="chip">${esc(ex.topic)}</span>` : ""}${c.level ? `<span class="level-badge lv-${esc(c.level)}">${esc(c.level)}</span>` : ""}${c.state === "learning" ? `<span class="chip">learning</span>` : ""}<button class="icon-btn rv-discard" id="discard" type="button" title="Discard this card" aria-label="Discard this card">${ICONS.trash}</button></div>
     ${prompt}
-    ${c.returned && returnedText(c.returned) ? `<div class="small rv-returned">Back in Review: ${esc(returnedText(c.returned))}.${c.retire_on?.length ? " Your answer here decides whether it leaves again." : ""}</div>` : ""}
+    ${c.returned && returnedText(c.returned, c) ? `<div class="small rv-returned">Back in Review: ${esc(returnedText(c.returned, c))}.${c.retire_on?.length ? " Your answer here decides whether it leaves again." : ""}</div>` : ""}
     ${blanks ? `<div class="muted small">Only the spelling was off last time: fill in ${blanks.length > 1 ? "those words" : "that word"}.</div>
     <div class="rv-fill de-text">${words.map((w, i) => (blanks.includes(i) ? `<span class="rv-fill-w">${esc(w.pre)}<input class="free-in rv-fill-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="The missing word" style="width:${Math.max(6, w.word.length + 3)}ch">${esc(w.post)}</span>` : esc(w.pre + w.word + w.post))).join(" ")}</div>` : ""}
     <div class="recall-row${sayFirst ? " rv-say-first" : ""}"${blanks ? " hidden" : ""}>${blanks ? "" : `<textarea ${GROW()} id="ans" placeholder="${ex?.task === "gap" ? "The missing word(s)…" : ask ? "The missing word…" : "Auf Deutsch…"}"${sayFirst ? " hidden" : ""}></textarea>`}
@@ -796,7 +798,7 @@ function cardContext(c) {
     + (onCard?.ask ? `, asked inside the sentence "${onCard.ask.de}" (${onCard.ask.en}): they type the word in the form the gap needs` : "");
   const typed = onCard?.typed().trim();
   if (!onCard?.checked) return { card: `${prompt} (answer not shown to you until they've answered; don't give it away)`,
-    ...(c.returned && returnedText(c.returned) ? { back_in_review: `a word that had left Review as known for good, back because ${returnedText(c.returned)}` } : {}),
+    ...(c.returned && returnedText(c.returned, c) ? { back_in_review: `a ${c.kind === "mistake" ? "mistake card" : "word"} that had left Review as known for good, back because ${returnedText(c.returned, c)}` } : {}),
     ...(onCard?.aloud?.() ? { answering: `aloud: the card asks them to say the answer into the microphone ("Say it", or Space), and what Whisper hears is checked like a typed answer; the typing box is behind "Type instead"` } : {}),
     ...(onCard?.shown ? { on_screen: `only their spelling was off last time, so they see the answer with the misspelled words blanked: "${onCard.shown}"` } : {}),
     ...(typed ? { typing_so_far: typed } : {}) };

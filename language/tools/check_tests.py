@@ -199,7 +199,23 @@ def check_format_rules(mini, testpacks, testbank):
           "a Hören task is played as often as its plays says, in a practice test and in the course's own Prüfung sets (2 when not given)")
     wjs = (HERE.parent / "static" / "js" / "write.js").read_text(encoding="utf-8")
     test_page = wjs[wjs.index("async function renderTest"):wjs.index("async function renderOne")]
-    check("if (counted)" in test_page and "Feedback only" in test_page, "a practice test's writing task is recorded at its first marking only (Check again is feedback)")
+    check("if (!once.first(rec))" in test_page and "const once = firstMarking()" in test_page and "Feedback only" in test_page,
+          "a practice test's writing task is recorded at its first marking only (Check again is feedback)")
+    exam = wjs[wjs.index("const openExam = "):wjs.index("\n", wjs.index("const openExam = "))]
+    part = wjs[wjs.index("function reportPart("):wjs.index("/** #/de/write?test=")]
+    check("const once = firstMarking()" in exam and "reportPart(host, exam, rec, once)" in exam and "if (!once.first(rec))" in part
+          and part.index("once.first(rec)") < part.index("level/${L}/part") and "Feedback only" in part,
+          "…and so is a level Prüfung's Schreiben, each time a task is opened (Check again is feedback, not a better score)")
+    node = shutil.which("node")
+    if node:  # (firstMarking itself: the first marking of an opening, never a rewrite, and the next after one not recorded)
+        code = wjs[wjs.index("function firstMarking("):wjs.index("\n}\n", wjs.index("function firstMarking(")) + 3]
+        done = subprocess.run([node, "-e", code + """const a = firstMarking(), b = firstMarking(), c = firstMarking();
+const r = [a.first({id: 1}), a.first({id: 2, rewrite_of: 1}), a.first({id: 3}), b.first({id: 4, rewrite_of: 9}), b.first({id: 5})];
+c.first({id: 6}); c.missed(); r.push(c.first({id: 7, rewrite_of: 6}), c.first({id: 8, rewrite_of: 7}));
+console.log(JSON.stringify(r));"""], capture_output=True, text=True)
+        out = json.loads(done.stdout) if done.returncode == 0 else done.stderr[:200]
+        check(out == [True, False, False, False, True, True, False],
+              f"…firstMarking: an opening's first marking counts, Check again and a rewrite drawn again don't, one not recorded leaves it to the next ({out})")
 
 
 def main():

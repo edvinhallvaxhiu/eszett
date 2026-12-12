@@ -116,7 +116,8 @@ Lesen and Hören sets (`language/content/exams/<L>.json`, telc's Sprachbausteine
 twice, or as often as its `plays` says, which is once where its instructions say "einmal", as in the exam, the level's
 guide saying the same: `language/tools/check_exams.py`), the speaking exam with Claude as examiner and partner, and the
 exam's writing tasks. Each part keeps its best score (60% passes it, as at
-Goethe); the level's exam is passed when all five are.
+Goethe); the level's exam is passed when all five are. A writing task counts at its first marking each time it is opened,
+as in the exam: *Check again* after the feedback and the model answer is feedback only (`write.js` `firstMarking`).
 
 **Practice tests** are real mock exams the learner adds: a telc Deutsch B1 Übungstest from a book, a Goethe Modellsatz,
 typed up as one JSON file in the format of `language/docs/TESTS.md` (checked by `language/app/testpacks.py`, which the
@@ -422,6 +423,12 @@ untouched, so a wrong tie costs nothing and Review's own answer decides by today
 when it had left as known for good (`returned.was` "retired"); a word back from a phrase card it was practised in
 (`was` "folded") waits the three weeks like any other. The card's face says why it is back, and adds "Your answer here
 decides whether it leaves again" only when an answer now could (`retire_on`).
+A mistake card has its own rule: right three times in a row, its stability a week or more, it leaves Review (`retired`,
+a line in `editor.jsonl` with Undo). Made again (`_mistake_again`: in a text, a debrief, the Playground or a cheat
+sheet's practice), it comes back as a word does, due now with its memory and its right answers in a row kept, so a right
+answer back takes it out again; one merged into another card brings that card back; one the card editor dropped stays
+dropped (no real mistake, it judged); one in Review is left as it is. Its face says "you made it again in your writing".
+A conversation's error dropped as misheard sends the card it brought back out again as it was, while not answered since.
 A card that left Review while a page held it is refused when graded (409, `gone`). Undo of a word's change that has
 reversed itself already is refused, and the list says *back in your reviews*, or *left Review again since* when a later
 change took it out once more (that change has the Undo).
@@ -585,13 +592,21 @@ Tasks come from the units, plus free writing and exam tasks (B1: e-mails; B2: fo
 discussion contribution plus a (semi-)formal e-mail). The
 feedback (structured, from Claude) gives:
 - Your text with each error marked, the correction and a one-line why.
-- Scores on the Goethe criteria: task, coherence, vocabulary, structures. Each is scored A/B/C/D/E and mapped to
-  points.
+- Scores on the Goethe criteria: task, coherence, vocabulary, structures. Each is scored 0 to 4 (4: fully meets the
+  task's level; `WRITE_SCHEMA`), shown as four dots; a Prüfung's or a practice test's Schreiben scores their sum over 16.
 - An estimated level.
 - A model version at one level above yours.
-- *Rewrite it*: you fix it yourself and get rechecked.
+- *Rewrite it*: you fix it yourself and get rechecked. A rewrite (`rewrite_of`) is feedback: it is no evidence of your
+  writing level (the corrections and the model answer were to hand), and only corrections the text it rewrites didn't
+  have (other wrong words) count as mistakes and become cards. A unit's task still counts for its unit.
 
-Errors become mistake cards.
+Errors become mistake cards, one for each wrong span and its correction (`mistake_id`: a span is short, "der", so the
+same span put right another way is another mistake and another card; the first keeps the id of the span alone), from
+the first twelve errors of a text (`MISTAKE_CARDS`). The feedback says what became of them (the record's `cards`): how
+many became cards, came back into Review, already had a card, wait for a later level, were dropped by the card editor
+before, are a capital letter only, or came past the twelve; with the setting *Only in the debrief*, that none did. A
+correction of capitals only makes no card on purpose: Review never marks capitals wrong (they pass with a warning), so
+the card could never be failed; it still counts as a mistake of the kind *capitalisation*.
 
 ## 7. Input: Hören & Lesen
 
