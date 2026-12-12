@@ -4903,6 +4903,10 @@ def memory_and_reset(tmp, A, day, fake, real_spawn):
         check(ask("GET", "/api/de/ag/chat", headers=own)[0] == 403 and ask("POST", "/api/de/ag/reset", {"memory": False}, own)[0] == 403
               and ask("POST", "/api/assistant/send", {"thread": thread, "text": "x"}, own)[0] == 403,
               "without it: Tandem's routes and its thread are refused")
+        app.assistant._enter(thread)  # (Tandem's the current thread: a reset naming none would be its)
+        check(ask("POST", "/api/assistant/reset", {}, own)[0] == 403 and app.assistant.session_id == "00000000-0000-0000-0000-000000000000",
+              "…a reset that names no thread, while Tandem's is the current one, too: the conversation stays")
+        app.assistant._enter("main")
         st, cookie, where, _ = ask("GET", "/?launch=wrong")
         check(st == 200 and not cookie, "a wrong launch key: the page, no cookie")
         st, cookie, where, _ = ask("GET", f"/?launch={key}")

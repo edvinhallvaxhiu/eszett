@@ -316,7 +316,8 @@ never in a page or an event. Without it the answer is 403. A call also carries `
 process started under; a call from a process that outlived a reset (the other server's, mid-turn) is refused and
 changes nothing (§14).
 
-**The app's own windows.** Every other `ag/…` route, and the assistant's send, compact and reset for an `ag:` thread,
+**The app's own windows.** Every other `ag/…` route, and the assistant's send, compact and reset for an `ag:` thread
+(a reset that names no thread is the current thread's, and is checked as that one),
 act in the learner's name, so only a window of the app may call them (server.py `page_token`; otherwise 403 with a line
 saying how to open Eszett). The proof is a cookie (HttpOnly, SameSite=Strict) holding the workspace's key
 (`<workspace>/.eszett-key`, 0600, made once and kept, so a restarted server or the other one sharing the folder takes

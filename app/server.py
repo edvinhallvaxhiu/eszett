@@ -394,6 +394,9 @@ def make_handler(app):
             except ValueError:
                 return self.error("Invalid JSON")
             # Tandem's conversation runs its tools: only the app's page may write to it, start it over or compact it.
+            # (A reset that names no thread is the current one's, which may be Tandem's: it names the one checked.)
+            if path == "/api/assistant/reset" and isinstance(body, dict) and not body.get("thread"):
+                body["thread"] = app.assistant.thread or "main"
             if (path in ("/api/assistant/send", "/api/assistant/compact", "/api/assistant/reset")
                     and isinstance(body, dict) and str(body.get("thread") or "").startswith("ag:") and not self.page_token()):
                 return self.forbidden()
