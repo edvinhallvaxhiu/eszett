@@ -880,7 +880,8 @@ function checkStep(body, ctx) {
 const CHECK_KEY = (id, testout = false) => `de-check:${id}${testout ? ":testout" : ""}`;
 // The questions of the last try that failed (or was started over), per unit, either Check: the next try draws first from
 // the others, so a retake isn't the questions whose keys its result just showed (where the unit has enough of them).
-const CHECK_SEEN = (id) => `de-check-seen:${id}`;
+// (this learner's own: another profile in this browser has its own tries)
+const CHECK_SEEN = (id) => ownKey(`check-seen:${id}`);
 /** A Check's wrong answers with their keys, as its result shows them (it is a test: none while it runs). rows: [{topic,
     item, answer, expected, explain?, judge?}] (judge: Claude's word on a disputed one). */
 function keysFold(rows) {
@@ -986,7 +987,7 @@ function runCheck(host, ctx, testout = false, resumed = false) {
 // For a learner who knows the unit already: its Check, a short conversation on the mission's first goals, a short text on
 // its writing task. All three passed: the unit is clear and its words go into Review as known (deutsch.py _testout_settle).
 const PART = {
-  check: ["target", "The Check", "20 questions on the unit's grammar and words. 80% passes.", "Go over the grammar and words, then try again."],
+  check: ["target", "The Check", "20 questions on the unit's grammar and words, as a test: the keys come with your result. 80% passes.", "Go over the grammar and words, then try again."],
   speak: ["mic", "A short conversation", "5 to 8 turns on the unit's mission, reaching its first goals, with few mistakes on the unit's grammar.", "Try the unit's Speak step first, then again."],
   write: ["pencil", "A short text", "", "Look at the unit's grammar again, then write it once more."],
 };

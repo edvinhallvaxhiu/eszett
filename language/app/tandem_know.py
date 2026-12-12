@@ -1944,7 +1944,7 @@ def res_check(ag, key):
         raise LookupError(f"There's no Check of {uid} at that time (get_unit {uid} check lists its last results).")
     return "\n".join([f"check:{key} · {_day(t.get('ts'))} · {'Test out' + chr(39) + 's Check' if t.get('testout') else 'the Check'} of {ag.de.meta[uid]['title']} ({uid}): "
                       f"{try_line(t, when=False)}" + (" (passed)" if (t.get("score") or 0) >= PASS else f" (not passed), {_pc(PASS)} passes") + f" · as they saw it: #/de/unit/{uid}/check?try={at}",
-                      "The questions were drawn for that try only (no explanation was shown while it ran: give them now).", *wrong_lines(t)])
+                      "The questions were drawn for that try (a test: no key or explanation was shown while it ran; its result shows each wrong one's key and its exercise's own note: explain them now).", *wrong_lines(t)])
 
 
 def res_level(ag, key):

@@ -6995,7 +6995,7 @@ def _check_tests_area(tmp, A, day):
     # It is a test (a): no hint, no English line, no key while it runs (nor in the teacher's context); the keys with the
     # result. A retake after a failed try (or one started over) draws first from what that try didn't ask: pick, in node.
     cj = (lj / "common.js").read_text(encoding="utf-8")
-    check("test: true, onResult" in uj and "store.set(CHECK_SEEN(id), r.passed ? null : q)" in uj and "store.set(CHECK_SEEN(id), q)" in uj
+    check("test: true, onResult" in uj and "ownKey(`check-seen:${id}`)" in uj and "store.set(CHECK_SEEN(id), r.passed ? null : q)" in uj and "store.set(CHECK_SEEN(id), q)" in uj
           and "keysFold(past.wrong || [])" in uj and "with the keys" in uj and "It's a test: no hints" in uj
           and "ex.hint && !test" in cj and 'ex.type === "gap" && !test' in cj and "!ok && !test && ex.type" in cj and "ex.explain && !test" in cj
           and "if (!test) out.key" in cj, "the Check is a test: no hint, English line, key or explanation while it runs, nor a key in the context; the keys come with its result")
