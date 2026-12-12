@@ -307,6 +307,10 @@ def check_strength():
     check(cls([try_()] * 20, clean) == "strong", "practice can make a word in Review strong")
     check(val([], {"state": "review", "reps": 1000, "lapses": 0, "last": NOW}) < V.STRONG_FROM, "Review alone can't make a word strong")
     check(val([], {"state": "review", "reps": 4, "lapses": 1, "last": NOW - 400 * DAY}) > V.WEAK_BELOW, "a lapse long ago fades")
+    import deutsch
+    relearnt = {"state": "review", "reps": 12, "lapses": 2, "s": 40.0, "last": NOW - DAY}
+    check(cls([], relearnt) == "shaky" and cls([], {**relearnt, "s": 10.0}) == "weak" and V.CARD_HELD_DAYS == deutsch.MATURE_DAYS,
+          "two lapses, then held 3 weeks again (Review's known), answered right yesterday: not weak; still relearning: weak")
 
 
 def rows():

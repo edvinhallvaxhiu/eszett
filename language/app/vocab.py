@@ -25,13 +25,16 @@ MAX_ATTEMPTS = 20  # kept per word: at 21 days' half-life older ones hardly coun
 # so one old slip on the plural doesn't sink a word the way a repeated, recent one does.
 EVIDENCE_PIVOT = 1
 # Review's cards are weak evidence, read-only, on the word part only: forgetting there (a lapse) counts for less than a
-# mistake here, because Review asks for recognition of a whole entry. A card that never lapsed must not look weak (it
+# mistake here, because Review asks for recognition of a whole entry, and not at all once the card holds CARD_HELD_DAYS
+# again (Review's "known": relearnt since; else each right answer there, which dates the card, would bring its old lapses
+# back at full weight, and a word answered Good every few weeks would stay weak). A card that never lapsed must not look weak (it
 # stays at the bottom of "shaky"), and its right answers stop counting at a cap: Review's schedule says little about
 # the article and plural this page asks for, so only practice here can make a word strong.
 CARD_LAPSE_WEIGHT = 0.75
 CARD_RIGHT_BASE = 0.5  # (0.5 + 1) / (0.5 + 2) = 0.6, the edge of shaky
 CARD_RIGHT_PER_REP = 0.25
 CARD_RIGHT_CAP = 2
+CARD_HELD_DAYS = 21  # (deutsch.MATURE_DAYS)
 # Only a mistake can make a word weak. Right answers fade towards the prior of 1/2 like anything else, which would call a
 # word never once got wrong "weak" three weeks after one right answer and fill the weak list with what they know: with
 # no mistake on record (here or a lapse in Review) a word stops at the bottom of "shaky" and waits for its next turn.
@@ -670,7 +673,7 @@ def card_evidence(card, now):
         return 0.0, 0.0
     lapses, reps = card.get("lapses") or 0, card.get("reps") or 0
     right = min(CARD_RIGHT_CAP, CARD_RIGHT_BASE + CARD_RIGHT_PER_REP * max(0, reps - lapses - 1))
-    wrong = CARD_LAPSE_WEIGHT * lapses * _weight(card.get("last") or now, now)
+    wrong = 0.0 if (card.get("s") or 0) >= CARD_HELD_DAYS else CARD_LAPSE_WEIGHT * lapses * _weight(card.get("last") or now, now)
     return right, wrong
 
 
