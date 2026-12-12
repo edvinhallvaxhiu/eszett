@@ -281,6 +281,62 @@ console.log(JSON.stringify(out));"""
     check([r["say"] for r in finals] == ["Hallo, wie geht es dir?", "Hallo, ohne Tags.", "Hallo du!", "Nicht geschlossen", "Ja, gern!"], f"the German stays ({[r['say'] for r in finals]})")
 
 
+def check_hide_text():
+    """Hide text (speak.js): off at first; on, a partner's line is heard and its text shows once the learner answers or taps
+    Show the text, which is help on that line (how.help.text); turned off, every line shows. Run in node, the session's
+    own lines with a stand-in for the page."""
+    node = shutil.which("node")
+    if not node:
+        print("skip  speak.js's Hide text needs node")
+        return
+    js = (HERE.parent / "static" / "js" / "speak.js").read_text(encoding="utf-8")
+    block = js[js.index("  // Hide text (a choice kept"):js.index("  const paintClaude =")]
+    answered = next(x for x in js.split("\n") if "(answered: its text is theirs to read now)" in x)
+    test = """
+const mk = (cls) => { const c = new Set(cls.split(" ").filter(Boolean)); return { classList: { add: (x) => c.add(x), remove: (x) => c.delete(x), contains: (x) => c.has(x) }, has: c }; };
+let clickFn = null, toggle = {}, stored = {};
+const all = [];
+const turns = { addEventListener: (t, fn) => { clickFn = fn; } };
+const view = {};
+const $ = (sel) => (sel === "#hide-text" ? toggle : null);
+const $$ = (sel) => (sel === ".turn.veiled" ? all.filter((el) => el.has.has("veiled")) : []);
+const addTurn = (who, html, cls = "") => { const el = mk(`turn ${who} ${cls}`); el.html = html; all.push(el); return el; };
+const sayBtn = () => "", store = { set: (k, v) => { stored[k] = v; } }, ownKey = (k) => "p1." + k;
+let helped = {}, stopped = false;
+function run(hide) {
+  const opt = { hideText: hide };
+  all.length = 0; helped = {};
+__BLOCK__
+  const tap = (el) => clickFn({ target: { closest: (s) => (s === ".say-veil" ? { closest: () => el } : null) } });
+  const out = {};
+  const a = claudeTurn();
+  out.veiled = a.has.has("veiled"); out.veil = a.html.includes("say-veil");
+  tap(a); out.tapped = !a.has.has("veiled"); out.help = helped.text;
+  const b = claudeTurn(); helped = {};
+__ANSWERED__
+  out.answered = !b.has.has("veiled"); out.helpAfterAnswer = helped.text;
+  const c = claudeTurn(); out.cVeiled = c.has.has("veiled");
+  toggle.onchange({ target: { checked: false } });
+  out.off = !c.has.has("veiled") && stored["p1.speak.hideText"] === false && !claudeTurn().has.has("veiled");
+  return out;
+}
+console.log(JSON.stringify({ on: run(true), off: run(false) }));
+""".replace("__BLOCK__", block).replace("__ANSWERED__", answered)
+    done = subprocess.run([node, "-e", test], capture_output=True, text=True)
+    r = json.loads(done.stdout) if done.returncode == 0 else {}
+    on, off = r.get("on") or {}, r.get("off") or {}
+    check(bool(r), f"speak.js's Hide text runs ({done.stderr.strip()[:300]})")
+    check(on.get("veiled") and on.get("veil") and not off.get("veiled"), "on, a partner's line comes hidden with its Show the text; off (the default), it shows")
+    check(on.get("tapped") and on.get("help") == 1, "tapped, it shows, and counts as help on that line (help.text)")
+    check(on.get("answered") and on.get("helpAfterAnswer") is None, "answered, the line shows, and that isn't help")
+    check(on.get("cVeiled") and on.get("off"), "turned off: every line shows, the choice is kept per profile, and the next comes shown")
+    check(deutsch._how({"mode": "said", "help": {"text": 1}}) == {"mode": "said", "help": {"text": 1}}, "the server keeps help.text with the turn")
+    import tandem_know
+    check("its hidden text shown on 1" in tandem_know.how_brief({"turns": [{"who": "you", "text": "x", "how": {"mode": "said", "help": {"text": 1}}}]}),
+          "and the teacher hears it")
+    check('store.get(ownKey("speak.hideText"), false) === true' in js, "it starts off, unless the learner turned it on")
+
+
 def check_edges(de, fake):
     # A start overtaken while it plans (a reload, a quick back and forth) doesn't become the conversation.
     later = {}
@@ -785,6 +841,7 @@ def main():
         check_planner(de, fake)
         check_tags()
         check_page_parse()
+        check_hide_text()
         check_debrief(de, fake)
         check_edges(de, fake)
         check_rule(de)

@@ -314,6 +314,12 @@ mark.err { background: var(--danger-soft); color: inherit; border-radius: var(--
 .en-btn { border: 0; background: transparent; color: var(--muted); font-size: var(--fs-caption); font-weight: 600; padding: 0 6px; border-radius: var(--r-item); cursor: pointer; height: var(--ctl-xs); min-width: var(--ctl-xs); }
 .en-btn:hover { background: var(--hover); color: var(--text); }
 .turn .en { margin-top: 4px; }
+/* Hide text (speak.js): a partner's line not yet answered is heard, not read, until Show the text; an error still shows. */
+.say-veil { display: none; border: 0; background: none; padding: 0; font: inherit; font-size: var(--fs-footnote); color: var(--muted); cursor: pointer; text-decoration: underline dotted; }
+.say-veil:hover { color: var(--text); }
+.turn.veiled:not(.err) .say-veil { display: inline; }
+.turn.veiled:not(.err) .say { display: none; }
+.talk-switch { display: flex; align-items: center; gap: 6px; align-self: center; cursor: pointer; }
 .fix { margin-top: 4px; padding: 5px 10px; border-radius: var(--r-ctl); background: var(--warn-soft); display: inline-flex; align-items: center; gap: 6px; }
 .fix svg { width: var(--icon-sm); height: var(--icon-sm); color: var(--warn); flex: none; }
 .type-row { width: 100%; max-width: 520px; align-items: center; }  /* (looks like the chat's composer-box) */

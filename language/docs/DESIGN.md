@@ -233,6 +233,9 @@ mic ─▶ Web Audio (16 kHz mono, echo cancellation) ─▶ voice activity dete
   *Hint* (what counts for the open goal, with a phrase for it from the mission's lines). They are the page's own: the
   partner hears nothing of them and they count against nothing. The review's writer sees a turn answered after the
   English or a Hint marked (`_how_mark`): a goal met by reading out the hint's phrase is met, and its summary says so.
+- **Hide text** (a switch under the answer box, kept per profile, off at first): for listening, the partner's line is
+  said and its text shows only once the learner has answered it, or when they tap *Show the text*, which is help on
+  that line like its English (`help.text` in the turn's `how`).
 - **Typed turns:** A turn can be typed instead of said (the box under the microphone), and must be where speech
   recognition isn't set up. Where it is, a conversation counts as speaking (the unit's Speak step and score, a Test
   out's speaking part, the speaking evidence) only when at most a third of the learner's turns were typed

@@ -322,7 +322,7 @@ async function begin(view, s, vs, req, here, resumed) {
   // notes now travel with this session: meta.notes, and the session record once it ends).
   if (req.test && !resumed) prepSet(prepKey(req.test, req.part), {});
   const meta = sess.meta;
-  const goalsShown = store.get(ownKey("speak.goals"), true);
+  const goalsShown = store.get(ownKey("speak.goals"), true), hideText = store.get(ownKey("speak.hideText"), false) === true;
   const canHear = ["ready", "idle", "starting"].includes(vs.stt.state);
   const holdMode = s.settings.turns === "hold";
   const kind = `${KIND_NAME[meta.mode] || ""} · ${meta.level}`;
@@ -352,6 +352,7 @@ async function begin(view, s, vs, req, here, resumed) {
 <div class="voice-stage"><button class="orb" type="button" id="orb" title="${holdMode ? "Hold Space (or this) to talk" : "Pause / listen"}"><span class="voice-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button><div class="talk-status" id="status">Starting…</div></div>
         <div class="heard-bar" id="heard" hidden></div>
         <form class="type-row composer-box" id="type-form"><input id="type-in" class="de-text" placeholder="Type your answer…" autocomplete="off"><button class="send-btn" type="submit" title="Send (Enter)">${ICONS.enter}</button></form>
+        <label class="talk-switch muted small" title="Listen first: each line of your partner's shows once you've answered it, or when you tap Show the text"><input type="checkbox" id="hide-text"${hideText ? " checked" : ""}>Hide your partner's text</label>
       </footer>
       </div>
       ${meta.goals.length || meta.useful.length || meta.cards?.length || meta.points ? `<aside class="talk-side" id="talk-side">
@@ -365,7 +366,7 @@ async function begin(view, s, vs, req, here, resumed) {
       </aside>` : ""}
     </div>
   </div>`;
-  current = session(view, sess, { canHear, holdMode, silenceMs: SILENCE[meta.level] || 1200, auto: s.settings.auto_cards, goalsShown });
+  current = session(view, sess, { canHear, holdMode, silenceMs: SILENCE[meta.level] || 1200, auto: s.settings.auto_cards, goalsShown, hideText });
   // (Tandem's panel asks before it puts this page behind another card: a conversation ends when its page goes, as when
   // the learner leaves it for another page, so the panel stays on it and says so)
   return { unmount() { current?.stop(); current = null; },
@@ -426,7 +427,16 @@ function session(view, sess, opt) {
   };
   // (a partner's line heard again from its own Listen button: Again by another door)
   turns.addEventListener("click", (e) => { if (e.target.closest(".turn-tools .say-btn") && !stopped) useHelp("again"); });
-  const claudeTurn = () => addTurn("claude", `<div class="bubble"><span class="de-text say"></span><span class="turn-tools">${sayBtn("")}<button class="en-btn" title="Translation">EN</button></span><div class="en muted small" hidden></div></div>`);
+  // Hide text (a choice kept per profile, off at first): the partner's line is said, and its text shows once the learner
+  // has answered it, or when they tap Show the text, which is help on that line (howNow's help.text), like its English.
+  const claudeTurn = () => addTurn("claude", `<div class="bubble"><button type="button" class="say-veil">Show the text</button><span class="de-text say"></span><span class="turn-tools">${sayBtn("")}<button class="en-btn" title="Translation">EN</button></span><div class="en muted small" hidden></div></div>`, opt.hideText ? "veiled" : "");
+  const unveil = (el) => el.classList.remove("veiled");
+  turns.addEventListener("click", (e) => { const b = e.target.closest(".say-veil"); if (b && !stopped) { unveil(b.closest(".turn")); helped.text = 1; } });
+  $("#hide-text", view).onchange = (e) => {
+    opt.hideText = e.target.checked;
+    store.set(ownKey("speak.hideText"), opt.hideText);
+    if (!opt.hideText) $$(".turn.veiled", turns).forEach(unveil);
+  };
   const paintClaude = (el, text, done) => {
     const p = parse(text);
     $(".say", el).textContent = p.say;
@@ -704,6 +714,7 @@ function session(view, sess, opt) {
   };
   const send = async (text, extra = {}, how = null) => {
     $(".help-row", turns)?.remove(); // (help was for the line this answers)
+    $$(".turn.veiled", turns).forEach(unveil); // (answered: its text is theirs to read now)
     addTurn("you", `<div class="bubble de-text">${esc(text)}</div>`);
     setState("thinking");
     replyText = ""; spokenUpTo = 0; replyDone = false; hushed = false;
@@ -964,6 +975,7 @@ function session(view, sess, opt) {
       if (t.who === "you") addTurn("you", `<div class="bubble de-text">${esc(t.text)}</div>`);
       else paintClaude(claudeTurn(), t.text, true);
     });
+    $$(".turn.veiled", turns).forEach((el) => el !== turns.lastElementChild && unveil(el)); // (only the line still to answer stays hidden)
     if (!sess.busy && turns.lastElementChild?.classList.contains("claude")) helpFor(turns.lastElementChild);
     if (sess.busy) {
       setState("thinking");

@@ -679,7 +679,7 @@ def step_speak(k):
                      "their mistakes on the unit's grammar per turn; it needs 2 turns, feedback and (voice set up) at most a third typed. "
                      "Nothing else here does, nor the Speak page.",
                      "In a conversation they speak or type; Again, Slower, English and (not in a guided dialogue) a Hint sit under the "
-                     "partner's line; what was heard shows with Redo and Edit before it goes. A guided turn's Show it in English / in "
+                     "partner's line (their Hide text keeps it unread until answered); what was heard shows with Redo and Edit before it goes. A guided turn's Show it in English / in "
                      "German gives more help: send them there before you give the German. End & feedback reports it, with how many turns "
                      "were typed and the help used; one left by the back arrow isn't kept.",
                      "A drill run goes with the card's Submit (or in passing). An address opens the step at its part; only their Start "
@@ -708,7 +708,7 @@ def how_brief(rec, full=False):
         out.append(f"{edited} of {n} said then corrected by typing")
     if not typed and not edited:
         out.append("every turn said")
-    names = (("en", "its English shown"), ("hint", "a hint taken")) + ((("slower", "played slower"), ("again", "played again")) if full else ())
+    names = (("en", "its English shown"), ("hint", "a hint taken"), ("text", "its hidden text shown")) + ((("slower", "played slower"), ("again", "played again")) if full else ())
     helps = [f"{what} on {used(k)}" for k, what in names if used(k)]
     out.append(f"help on the partner's lines ({n} answered): " + ", ".join(helps) if helps else "no help used on the partner's lines")
     if full:

@@ -5948,12 +5948,12 @@ def _aid(aid, t):
 
 
 HOW_MODES = ("said", "typed", "edited")  # a turn of a conversation: said, typed, or heard and then put right by typing
-HOW_HELP = ("again", "slower", "en", "hint")  # the help on the partner's line (speak.js helpFor)
+HOW_HELP = ("again", "slower", "en", "hint", "text")  # the help on the partner's line (speak.js helpFor; text: its hidden text shown)
 
 
 def _how(how):
     """How a turn was made, as the page sent it (speak.js howNow), checked: {mode (HOW_MODES), secs: of speech in it,
-    wait: seconds before they started once the partner's line had been said, help: {again, slower, en, hint: times
+    wait: seconds before they started once the partner's line had been said, help: {again, slower, en, hint, text: times
     each was used on that line}, said_words: of a talk partly typed, the words that were said}. None when the page
     sent none (a card's conversation), so a record without it says nothing either way."""
     if not isinstance(how, dict) or how.get("mode") not in HOW_MODES:
