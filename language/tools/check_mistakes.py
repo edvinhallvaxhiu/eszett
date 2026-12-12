@@ -395,6 +395,22 @@ def check_repeats(de):
     pg.submit(sid, 2, {"score": 0, "summary": "x", "missed_topics": ["Plural"]})
     drill = next(x for x in pg.drills()["items"] if x["id"] == did)
     check(n("Plural") == 2 and len(drill["attempts"]) == 1, "…then done in its session, that is the repeat (nothing booked, no attempt added)")
+    pg.add_card(sid, dict(ex, title="z"))
+    did = pg.save_drill({"sid": sid, "n": 3})["drill"]["id"]
+    pg.submit(sid, 3, {"score": 0, "summary": "x", "missed_topics": ["Plural"]})
+    d = pg.drills()
+    next(x for x in d["items"] if x["id"] == did)["attempts"] = []  # (saved open before the session's result was kept)
+    de._write(pg.dir / "drills.json", d)
+    pg.drill_attempt(did, {"score": 0, "missed_topics": ["Plural"]})
+    check(n("Plural") == 3, "a card saved open before that, done in its session: its first try from Saved is a repeat")
+    s = pg.session(sid)
+    s["cards"].append({**s["cards"][-1], "n": 4, "state": "open", "again": f"{sid}#1", "result": None, "drill": None})
+    pg._save(s)
+    did = pg.save_drill({"sid": sid, "n": 4})["drill"]["id"]
+    pg.submit(sid, 4, {"score": 0, "summary": "x", "missed_topics": ["Plural"]})
+    drill = next(x for x in pg.drills()["items"] if x["id"] == did)
+    check(n("Plural") == 3 and [a["score"] for a in drill["attempts"]] == [0],
+          "a repeat saved open and done in its session books nothing, and that is its saved card's first attempt")
 
 
 def check_guessing(de):

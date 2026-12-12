@@ -675,13 +675,14 @@ it remembers from earlier sessions.
   result a bit below it, an easy card done well nothing. Only the part of its score above what guessing gives counts
   (`playground.py _chance`: an item picked from two options is half right by chance, so half right shows nothing; a
   typed item can't be guessed); an assessed card's band counts as it is. The topics a card books as missed (or got
-  right) are its items' own (a gap's, an exercise's, an error's), never its focus tags: a listening question, a
-  dictation sentence or a pair of words heard wrong is hearing, not a grammar weakness (a sentence written wrong still
-  becomes a review card).
+  right) are its items' own (a gap's, an exercise's, an error's; a grammar batch's or gap text's item without one
+  takes the card's first focus tag), never a hearing card's: a listening question, a dictation sentence or a pair of
+  words heard wrong is hearing, not a grammar weakness (a sentence written wrong still becomes a review card).
 - **Drills.** Any card can be saved (bookmark in its corner) and done again from Drills, filtered by skill and level;
   each attempt is kept, but only a card's first try is evidence of their level (a skill estimate, the topics missed
   or got right): one done again may be remembered. A card saved while still open has its session's result as its
-  first attempt once it's done there (or, tried from Saved first, that try is its first).
+  first attempt once it's done there (or, tried from Saved first, that try is its first); one saved open before that
+  rule has no such attempt, but its session card is done, so its first try from Saved is a repeat too.
 
 ## 9c. Tandem
 

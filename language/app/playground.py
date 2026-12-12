@@ -1003,8 +1003,8 @@ class Playground:
             card["state"] = "done"
             card["done_at"] = _now()
             # (a card done again may be remembered: no evidence of their level, as a drill done again; so is one saved
-            # while open and done from Saved first)
-            self._record(card, f"playground {sid} #{n}", again=bool(card.get("again")) or self._saved_tried(sid, card))
+            # while open and done from Saved first; asked first, so a repeat saved open gets its first attempt too)
+            self._record(card, f"playground {sid} #{n}", again=self._saved_tried(sid, card) or bool(card.get("again")))
             if card["spec"]["type"] == "wrap":
                 s["status"] = "ended"
             self._save(s)
@@ -1446,7 +1446,16 @@ class Playground:
             drill["attempts"] = drill["attempts"][-30:]
             drill["last"] = result
             self.de._write(self.dir / "drills.json", d)
-            self._record({"spec": drill["spec"], "result": result}, f"drill {did}", again=len(drill["attempts"]) > 1)
+            # (a first try is a repeat too when its session card is done: one saved open before _saved_tried, or with no
+            # score to keep as an attempt)
+            src, card = drill.get("from") or {}, None
+            if len(drill["attempts"]) == 1 and src.get("sid"):
+                try:
+                    card = next((c for c in self.session(src["sid"])["cards"] if c["n"] == src.get("n")), None)
+                except (LookupError, RuntimeError):
+                    pass
+            again = len(drill["attempts"]) > 1 or bool(card and card.get("drill") == did and card.get("state") == "done")
+            self._record({"spec": drill["spec"], "result": result}, f"drill {did}", again=again)
         return {"drill": drill}
 
     # -- the teacher -------------------------------------------------------------
