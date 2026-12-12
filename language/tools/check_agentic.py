@@ -6646,7 +6646,13 @@ def speak_area(tmp, A, day):
     rep = kept("20261206-092000", mode="mission", debrief=None)
     check("too short for feedback (2 turns of theirs): nothing was judged" in rep and "review" not in rep.split("\n")[0].lower(), f"…one too short for feedback says so, never a review ({rep[:200]!r})")
     rep = kept("20261206-093000", mode="mission", debrief=None, debrief_error="Claude didn't answer")
-    check("its feedback couldn't be written" in rep, "…one whose feedback failed says so")
+    check("its feedback couldn't be written (its page's Get feedback again writes it)" in rep, "…one whose feedback failed says so, and how to get it")
+    (de.prog / "sessions" / "20261206-093000.json").write_text(json.dumps({"id": "20261206-093000", "ts": time.time(), "title": de.meta[UID]["title"], "unit": UID, "level": "A1",
+        "mode": "mission", "minutes": 6, "goals": [], "turns": [], "debrief": {"band": 1.5, "goals_met": [], "errors": []}}), encoding="utf-8")
+    t = time.time() - 0.5
+    logline(de, "speak", f"{de.meta[UID]['title']} · 6 min", id="20261206-093000", turns=2, mins=6, mode="mission", unit=UID, again=True)
+    rep = ag.report(t)["text"]
+    check("reviewed now (its feedback failed before: Get feedback again)" in rep and "ended" not in rep.split("\n")[0], f"…and its review written later says so, not that it ended again ({rep[:200]!r})")
     rep = kept("20261206-094000", mode="mission", testout=True, goals=goals, debrief={"band": 1, "goals_met": [1, 2, 3], "errors": []},
                clear={"ok": True, "score": 0.82, "mistakes": 0})
     check(rep.startswith("[App]") and f"Test out of {de.meta[UID]['title']}" in rep and "Test out's speaking part: passed (82%)" in rep, f"…a Test out's conversation says whether its part passed ({rep[:240]!r})")

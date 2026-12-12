@@ -517,6 +517,60 @@ def raises(kind, fn):
     return False
 
 
+def check_review_again(de, fake):
+    """A conversation whose feedback couldn't be written: kept, not a spent Test out try, and Get feedback again
+    (session/<sid>/review) reviews it from its record and then does all a first review does."""
+    de.curate_async = lambda: None  # (no card editor: it would ask Claude)
+    uid, uid2 = [u for u in de.order[3:] if (de.unit(u).get("speak") or {}).get("goals")][:2]
+    lines = ["Guten Tag, ich möchte bitte einen Termin", "Ich habe seit gestern starke Kopfschmerzen", "Am Montag kann ich leider nicht kommen",
+             "Dienstag um zehn Uhr passt mir gut", "Vielen Dank und auf Wiedersehen bis Dienstag"]
+
+    def ended(uid=uid, **req):
+        fake.answer = {"checks": []}
+        sess = de.talk_start({"mode": "mission", "unit": uid, **req})
+        t = de.talks[sess["session"]]
+        t.turns += [{"who": "you", "text": x, "ts": 0} for x in lines]
+        fake.answer = RuntimeError("Claude is overloaded")
+        return t, de._do_debrief({"session": t.id})
+    t, rec = ended(testout=True)
+    path = de.prog / "sessions" / f"{t.id}.json"
+    on_disk = json.loads(path.read_text(encoding="utf-8"))
+    check(rec["debrief"] is None and rec["debrief_error"] == "Claude is overloaded" and on_disk["turns"] == rec["turns"] and on_disk["goals"] == rec["goals"],
+          "a review that fails leaves the conversation kept, with its error")
+    p = de._unit_prog(de.state(), uid)
+    check("clear" not in rec and not (p.get("testout") or {}).get("speak"), "a Test out's speaking part whose feedback failed isn't a try, nor a 0")
+    code, out = de.post("session/20200101-000000/review", {})
+    check(code == 200 and out.get("job"), "Get feedback again is a job, as the first review is")
+    calls = len(fake.calls)
+    g = [x["n"] for x in rec["goals"] if not x.get("optional")]
+    fake.answer = {"summary": "s", "errors": [{"you_said": "Ich möchte bitte ein Termin", "better": "Ich möchte bitte einen Termin", "why": "w", "topic": "Akkusativ",
+                                               "point": "", "level": "A1"}], "upgrades": [], "strengths": [], "band": 1.4, "band_why": "b", "next_focus": "n",
+                   "goals_met": g, "english_words": 0}
+    log_at = len((de.prog / "log.jsonl").read_text(encoding="utf-8").splitlines())
+    rec = de._do_review_again({"session": t.id})
+    on_disk = json.loads(path.read_text(encoding="utf-8"))
+    check(len(fake.calls) == calls + 1 and "Guten Tag, ich möchte" in fake.calls[-1]["prompt"] and "Vielen Dank und auf" in fake.calls[-1]["prompt"],
+          "it is reviewed from the saved turns")
+    check(on_disk["debrief"] and "debrief_error" not in on_disk and all(x["done"] for x in on_disk["goals"] if x["n"] in g),
+          "the record has its feedback now, the error gone, the goals ticked as the review says")
+    st = de.state()
+    check(any(e["src"] == f"speaking {t.id}" and e["skill"] == "sprechen" for e in st["evidence"]), "its speaking evidence is booked")
+    check("m:ich möchte bitte ein termin" in de.cards(), "its mistakes become cards")
+    check((de._unit_prog(st, uid).get("testout") or {}).get("speak", {}).get("id") == t.id and isinstance(on_disk.get("clear"), dict),
+          "a Test out's part is scored now, as the try it is")
+    rows = [json.loads(x) for x in (de.prog / "log.jsonl").read_text(encoding="utf-8").splitlines()[log_at:]]
+    check(any(r.get("type") == "speak" and r.get("id") == t.id and r.get("again") for r in rows), "and the teacher is told the conversation was reviewed")
+    again = de._do_review_again({"session": t.id})
+    check(len(fake.calls) == calls + 1 and again["debrief"] == on_disk["debrief"], "asked again once it has feedback: as it is, no second review")
+    good = {**fake.answer, "errors": []}
+    t, rec = ended(uid2)
+    fake.answer = {**good, "goals_met": [x["n"] for x in rec["goals"]]}
+    check(not de._unit_prog(de.state(), uid2)["steps"].get("speak"), "a mission whose feedback failed doesn't mark the step")
+    de._do_review_again({"session": t.id})
+    check(de._unit_prog(de.state(), uid2)["steps"].get("speak"), "reviewed again with its goals met, it does")
+    check(raises(LookupError, lambda: de._do_review_again({"session": "nope"})), "an unknown conversation isn't found")
+
+
 def check_rule(de):
     need = {n: deutsch.goals_needed(n) for n in (1, 2, 3, 4, 5, 6, 7, 8)}
     check((need[4], need[5], need[7], need[8]) == (3, 4, 6, 6), f"the pass rule: 3 of 4, 4 of 5, 6 of 7, 6 of 8 ({need})")
@@ -677,6 +731,7 @@ def main():
         check_rule(de)
         check_partner(de, fake)
         check_errors(de, fake)
+        check_review_again(de, fake)
         check_drills(de)
         check_guided(de, fake)
         check_how(de, fake)  # (last: it runs a drill)

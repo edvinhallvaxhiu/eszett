@@ -1,6 +1,6 @@
 // Deutsch · Speak: voice conversations with Claude. You talk; Whisper (on this Mac) hears you; Claude answers in German
 // and its reply is spoken as it streams. Ends in a debrief: your mistakes, better phrases, a level estimate.
-import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, store, apiHeaders, renderMarkdown, mayFocus } from "/js/core.js";
+import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, store, apiHeaders, renderMarkdown, mayFocus, render as redraw } from "/js/core.js";
 import { de, job, onServer, speak, prefetch, stopSpeaking, sayBtn, refreshAzure, bandName, studyKind, busyStudying, diffWords, deThread, LEVELS, ownKey, hubTabs, fold, fmtDate, addedText, fmtDuration, hardBreaks, followEnd } from "./common.js";
 import { voiceMeter } from "./voice-meter.js";
 import { Mic, hear } from "./mic.js";
@@ -1142,7 +1142,8 @@ async function renderPast(view, sid) {
       ${(d.upgrades || []).length ? `<section class="card"><div class="card-head"><h3>Sound more advanced</h3><button class="btn small" id="add-up">${ICONS.plus}Add to review cards</button></div>
         <ul class="useful">${d.upgrades.map((u) => `<li>${sayBtn(u.de)}<span><span class="de-text">${esc(u.de)}</span> <span class="muted small">${esc(u.en)}</span>${u.example ? `<br><span class="muted small de-text">${esc(u.example)}</span>` : ""}</span></li>`).join("")}</ul></section>` : ""}
       <section class="card"><div class="card-head"><h3>Next time</h3></div><p>${esc(d.next_focus)}</p>${d.english_words ? `<p class="muted small">English words used: ${d.english_words}</p>` : ""}</section>`
-    : `<section class="card"><p class="muted">${r.debrief_error ? `The feedback couldn't be written (${esc(r.debrief_error)}). Your conversation is saved below.` : "Too short for feedback: say a few more sentences next time."}</p></section>`}
+    : `<section class="card" id="no-feedback"><p class="muted">${r.debrief_error ? `The feedback couldn't be written (${esc(r.debrief_error)}). Your conversation is saved below.` : "Too short for feedback: say a few more sentences next time."}</p>
+      ${r.debrief_error ? `<div class="row-gap"><button class="btn primary" id="review-again" type="button">${ICONS.spark}Get feedback again</button></div>` : ""}</section>`}
     <section><div class="card-head"><h3>Transcript</h3></div>
       <div class="transcript">${(r.turns || []).map((t) => `<div class="turn ${t.who}">${t.mono ? `<div class="eyebrow">Your talk</div>` : ""}<div class="bubble de-text">${esc(parse(t.text).say || t.text)}</div></div>`).join("")}</div></section>
     <div class="row-gap">${r.mode === "exam" && r.test ? `<a class="btn primary" href="#/de/tests/${r.test.id}">${ICONS.arrowLeft}Practice test</a><a class="btn" href="${againHref(r)}">${ICONS.mic}Try this again</a>`
@@ -1260,6 +1261,15 @@ async function renderPast(view, sid) {
     });
     window.addEventListener("keydown", onKey);
   }
+  // Get feedback again: the same review, from the saved conversation, and all a first one does (the step, the cards,
+  // a Test out's part); the page is drawn again with it.
+  $("#review-again", view)?.addEventListener("click", async (e) => {
+    e.currentTarget.disabled = true;
+    $("#no-feedback p", view).innerHTML = `<span class="spark spin">${ICONS.spark}</span> Claude is writing your feedback…`;
+    try { await job(`session/${sid}/review`, {}); } catch (err) { toast(err.message); }
+    refreshBadges();
+    if (!gone) redraw(true);
+  });
   $("#add-up")?.addEventListener("click", async (e) => {
     const res = await de("cards/add", { cards: d.upgrades.map((u) => ({ kind: "phrase", front: u.en, de: u.de, back: u.de, ex: u.example, ...(u.level ? { level: u.level, level_src: "claude" } : {}) })) });
     toast(addedText(res)); e.target.disabled = true; refreshBadges();
@@ -1268,7 +1278,7 @@ async function renderPast(view, sid) {
     // (what it was and how it went in a line or two; the review turn by turn, the goals, the mistakes: get_result speak:<id>)
     context: { page: "Deutsch hub: the debrief of a speaking session",
       session: `${r.title || "Session"} · ${r.testout ? "Test out's conversation" : KIND_NAME[r.mode] || r.mode}` + (r.unit ? ` of unit ${r.unit}` : "") + (r.help ? `, with the ${HELP_NAME[r.help]}` : "") + ` (get_result speak:${sid})`,
-      result: !d ? (r.debrief_error ? "the feedback couldn't be written" : "too short for feedback: nothing was judged")
+      result: !d ? (r.debrief_error ? "the feedback couldn't be written: the page's Get feedback again writes it" : "too short for feedback: nothing was judged")
         : [r.mode === "guided" && d.turns?.length ? `${d.turns.filter((x) => x.ok).length} of ${d.turns.length} turns right` : "",
           (r.goals || []).length && r.mode !== "guided" ? `${r.goals.filter((g) => g.done && !g.optional).length} of ${r.goals.filter((g) => !g.optional).length} goals` : "",
           d.band ? `level ${bandName(d.band)}` : "", r.testout && r.clear ? `Test out's part: ${r.clear.ok ? "passed" : r.clear.short ? "too short" : "not yet"}` : "",

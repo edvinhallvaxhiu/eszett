@@ -3620,6 +3620,8 @@ class DeutschAPI:
             return 200, {"ok": True}
         if path == "voice/end":
             return 200, {"job": self._job("debrief", req)}
+        if m := re.fullmatch(r"session/([\w-]+)/review", path):  # (Get feedback again: a kept conversation whose feedback failed)
+            return 200, {"job": self._job("review-again", {"session": m.group(1)})}
         return 404, {"error": "Not found"}
 
     def hear(self, pcm, lang="de", plain=False, context="", early=False, key=""):
@@ -4877,27 +4879,58 @@ class DeutschAPI:
                   **({"test": t.meta["test"]} if t.meta.get("test") else {}),
                   **({"notes": t.meta["notes"]} if t.meta.get("notes") else {}),
                   **({"help": t.meta["help"], "beats": t.meta["beats"]} if t.meta.get("beats") else {}),
-                  **{k: t.meta[k] for k in ("topic", "len", "generated", "points", "thema", "thema_en", "talk_minutes", "picture") if t.meta.get(k)}}
-        guided = t.meta["mode"] == "guided"
-        thema, picture = t.meta["mode"] == "thema", t.meta.get("picture")
+                  # (src: a card's conversation, which its card reports: kept, so a review written later reports nothing either)
+                  **{k: t.meta[k] for k in ("topic", "len", "generated", "points", "thema", "thema_en", "talk_minutes", "picture", "src") if t.meta.get(k)}}
         # Saved before Claude is asked, so a failed debrief never loses the conversation.
         with self.lock:
             self._write(self.prog / "sessions" / f"{sid}.json", {**record, "debrief": None})
         record["debrief"] = None
+        return self._review_talk(record, minutes)
+
+    def _do_review_again(self, req):
+        """Get feedback again: a kept conversation whose feedback couldn't be written (debrief_error) is reviewed from its
+        record (its turns, goals and beats), and then everything a first review does is done (_review_talk). -> the record."""
+        sid = str(req.get("session") or "")
+        busy = self.__dict__.setdefault("_reviewing", set())
+        with self.lock:
+            record = _read_json(self.prog / "sessions" / f"{sid}.json", None) if re.fullmatch(r"[\w-]{1,40}", sid) else None
+            if not isinstance(record, dict) or not isinstance(record.get("turns"), list):
+                raise LookupError("That conversation isn't kept.")
+            if record.get("debrief") or not record.get("debrief_error"):  # (written meanwhile, or never asked for: as it is)
+                return record
+            if sid in busy:  # (asked twice: one review, never two sets of cards)
+                raise RuntimeError("Its feedback is being written. Wait a moment.")
+            busy.add(sid)
+        try:
+            return self._review_talk(record, again=True)
+        finally:
+            busy.discard(sid)
+
+    def _review_talk(self, record, minutes=None, again=False):
+        """A kept conversation's review (DEBRIEF_SYSTEM and the mode's own), and what it does: the record written with it,
+        the speaking evidence, the mistakes counted and carded, a mission's Speak step, a Test out's part, the log line
+        and the Learner Mind. A review that couldn't be written leaves debrief_error, and its Test out part unscored (not a
+        try): Get feedback again (_do_review_again, again) runs this once more from the record. -> the record."""
+        sid, turns, goals, mode, unit = record["id"], record["turns"], record.get("goals") or [], record.get("mode"), record.get("unit")
+        mine = [x for x in turns if x.get("who") == "you"]
+        words = sum(len(str(x.get("text") or "").split()) for x in mine)
+        minutes = minutes or float(record.get("minutes") or 0.5)
+        guided = mode == "guided"
+        thema, picture = mode == "thema", record.get("picture")
         if len(mine) >= 2 and words >= 8:
             mine_n = iter(range(1, len(turns) + 1))
             transcript = "\n".join(
-                (f"LEARNER turn {next(mine_n)}{_aid_line(x.get('aid'), t.meta.get('beats'))}{_how_mark(x)}: {x['text']}" if guided
+                (f"LEARNER turn {next(mine_n)}{_aid_line(x.get('aid'), record.get('beats'))}{_how_mark(x)}: {x['text']}" if guided
                  else f"LEARNER'S TALK (their monologue on the Thema){_how_mark(x)}: {x['text']}" if x.get("mono") else f"LEARNER{_how_mark(x)}: {x['text']}")
                 if x["who"] == "you" else f"PARTNER: {_say_only(x['text'])}" for x in turns)
-            prompt = (self._brief("debrief", [t.meta["title"], *[f"unit:{t.meta['unit']}"] * bool(t.meta["unit"])]) +
-                      f"Session: {t.meta['title']} ({t.meta['mode']}), target level {t.meta['level']}.\n"
-                      f"Learner overall: {self.level_label(self.state())}\n\n{self.level_brief(t.meta['level'])}\n" +
+            prompt = (self._brief("debrief", [record["title"], *[f"unit:{unit}"] * bool(unit)]) +
+                      f"Session: {record['title']} ({mode}), target level {record['level']}.\n"
+                      f"Learner overall: {self.level_label(self.state())}\n\n{self.level_brief(record['level'])}\n" +
                       ("The conversation's final goals (a goal may have changed on the way; judge goals_met yourself, from the transcript):\n" +
-                       goal_lines(t.meta["goals"], marks=True) + "\n" if t.meta["goals"] else "") +
-                      (f"The Thema: {t.meta['thema']}. The points on the learner's card:\n" +
-                       "\n".join(f"{i}. {x['de']}" for i, x in enumerate(t.meta.get("points") or [], 1)) +
-                       f"\nThe talk was meant to last about {t.meta.get('talk_minutes')} minutes.\n" if thema else "") +
+                       goal_lines(goals, marks=True) + "\n" if goals else "") +
+                      (f"The Thema: {record.get('thema')}. The points on the learner's card:\n" +
+                       "\n".join(f"{i}. {x['de']}" for i, x in enumerate(record.get("points") or [], 1)) +
+                       f"\nThe talk was meant to last about {record.get('talk_minutes')} minutes.\n" if thema else "") +
                       (f"The picture shows: {picture.get('description', '')}\n" if picture else "") +
                       "\n" + self.point_menu() + "Transcript (learner turns are speech recognition of what they said"
                       + ("; one marked [typed] was written, not said, and one marked [said, then corrected by typing] was changed in "
@@ -4909,7 +4942,8 @@ class DeutschAPI:
                 _checked_points(out, self.point_ids(), self._point)
                 record["debrief"] = out
                 record["band"] = out.get("band")
-                for g in t.meta["goals"]:  # it read the whole transcript: the record says what it says, so the page agrees with it
+                record.pop("debrief_error", None)
+                for g in goals:  # it read the whole transcript: the record says what it says, so the page agrees with it
                     g["done"] = g["n"] in (out.get("goals_met") or [])
             except RuntimeError as e:
                 record["debrief_error"] = str(e)
@@ -4917,7 +4951,7 @@ class DeutschAPI:
             st = self.state()
             self._write(self.prog / "sessions" / f"{sid}.json", record)
             d = record["debrief"]
-            again = False  # the record gained something below, and is written once more
+            more = False  # the record gained something below, and is written once more
             if d:
                 if not guided:  # (a guided dialogue is rehearsal, read from a model maybe: not the learner's level)
                     self._evidence(st, "sprechen", float(d.get("band") or 0), f"speaking {sid}")
@@ -4926,29 +4960,31 @@ class DeutschAPI:
                         got = self._mistake(st, e.get("topic"), src="talk:" + sid, key=f"talk:{sid}:{_norm(e.get('topic') or e['point'])}", point=e.get("point"),
                                             level=e.get("level"), free=True)
                         if got:  # (kept with the error, so dropping it as misheard can take the count back)
-                            e["counted"], again = got, True
+                            e["counted"], more = got, True
                 self._return_named(d.get("errors"), "speaking")
-                required = [g for g in t.meta["goals"] if not g.get("optional")]  # an extra goal the planner added isn't the unit's
-                if t.meta["mode"] == "mission" and t.meta["unit"] and len(_goals_counted(d.get("goals_met"), t.meta["goals"])) >= goals_needed(len(required)):
-                    p = self._unit_prog(st, t.meta["unit"])
+                required = [g for g in goals if not g.get("optional")]  # an extra goal the planner added isn't the unit's
+                if mode == "mission" and unit in self.meta and len(_goals_counted(d.get("goals_met"), goals)) >= goals_needed(len(required)):
+                    p = self._unit_prog(st, unit)
                     p["steps"]["speak"] = p["steps"].get("speak") or _now()
-            if t.meta.get("testout") and t.meta["unit"] in self.meta:  # (scored without a debrief too: 0, try again)
-                record["clear"], again = self._testout_scored(st, t.meta["unit"], "speak", record), True
-            if again:
+            # (scored without a debrief too, when it was too short: 0, try again; one whose feedback failed isn't a try)
+            if record.get("testout") and unit in self.meta and not record.get("debrief_error"):
+                record["clear"], more = self._testout_scored(st, unit, "speak", record), True
+            if more:
                 self._write(self.prog / "sessions" / f"{sid}.json", record)
             self.save(st)  # (its minutes are counted by the page while you talk)
             if d and st["settings"]["auto_cards"]:
                 self._mistake_cards(d.get("errors") or [], f"speaking {sid}",
-                                    lambda said: {"task": t.meta["title"], **_turn_context(turns, said)})
-        # (turns: one where the learner never spoke isn't work to report; src: a card's, which the card reports itself)
-        self.log("speak", f"{t.meta['title']} · {round(minutes)} min", id=sid, turns=len(mine), mins=round(minutes, 1), mode=t.meta["mode"],
-                 **({"unit": t.meta["unit"]} if t.meta.get("unit") else {}), **({"src": t.meta["src"]} if t.meta.get("src") else {}))
-        if record["debrief"]:
-            d = record["debrief"]
+                                    lambda said: {"task": record["title"], **_turn_context(turns, said)})
+        # (turns: one where the learner never spoke isn't work to report; src: a card's, which the card reports itself;
+        # again: its feedback written later, on its page)
+        if not again or d:
+            self.log("speak", f"{record['title']} · {round(minutes)} min", id=sid, turns=len(mine), mins=round(minutes, 1), mode=mode,
+                     **({"unit": unit} if unit else {}), **({"src": record["src"]} if record.get("src") else {}), **({"again": True} if again else {}))
+        if d:
             self._take(d, "talk:" + sid, "debrief")
             if (d.get("english_words") or 0) >= 5:  # a pattern for the maintainer to weigh, not a fact yet
                 self._mind("observe", "debrief", "talk:" + sid, "doesnt",
-                           f"Fell back on English {d['english_words']} times in a {round(minutes)}-minute {t.meta['mode']} conversation",
+                           f"Fell back on English {d['english_words']} times in a {round(minutes)}-minute {mode} conversation",
                            w=0.5, key=f"talk:{sid}:english")
         self._learn("talk:" + sid)
         return record

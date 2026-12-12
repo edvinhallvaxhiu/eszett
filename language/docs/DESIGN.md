@@ -88,7 +88,8 @@ practice only adds to what's done and right. Units whose Check was passed before
 (`clear_kept`, once, `state.json` `unit_clear`): they count as clear, their meters still show the measure.
 
 **Test out.** On a unit not yet clear: the Check, a short conversation (5-8 turns, the mission's first four goals) and a
-short text (half the task's words), each scored as above; the talk needs at least five turns from the learner, and a
+short text (half the task's words), each scored as above; the talk needs at least five turns from the learner (one
+whose feedback couldn't be written isn't a try: it is scored once *Get feedback again* writes it), and a
 Check passed the usual way counts for the Check part. All three passed mark the unit clear (`tested_out`, with the
 scores) and put its words into Review as known: a review state with a stability of 21-35 days, due on days spread
 around that, never one of the day's new cards ("seeded"), nor a review sitting in Done today or a word known until its
@@ -248,7 +249,10 @@ mic ─▶ Web Audio (16 kHz mono, echo cancellation) ─▶ voice activity dete
   - an estimated CEFR band for speaking, with the reason
   - one thing to focus on next time
 
-  Errors and useful phrases become review cards with one click (or automatically, a setting).
+  Errors and useful phrases become review cards with one click (or automatically, a setting). Feedback that couldn't
+  be written (Claude failed: `debrief_error`) leaves the conversation kept, and its page offers *Get feedback again*
+  (`POST session/<sid>/review`, `_do_review_again`): the same review from the saved record (its turns, goals and
+  beats), then all a first one does (the step, the cards, the evidence, a Test out's part).
 - **Say it again:** On the debrief each error's better sentence is said aloud, twice: once with it in view, once from
   memory (*Peek* shows it). What Whisper heard is checked on this Mac against the sentence (`language/static/js/saycheck.js`: the same
   words, capitals and punctuation aside; from six words on, all but about one in seven, since Whisper mishears a

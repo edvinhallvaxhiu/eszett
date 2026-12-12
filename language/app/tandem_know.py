@@ -732,7 +732,7 @@ def talk_brief(rec):
     out = [f"with {HELP_NAME.get(rec['help'], rec['help'])}"] if rec.get("help") in HELP_NAME else []
     turns = [t for t in (d or {}).get("turns") or [] if isinstance(t, dict)]
     if not d:
-        out.append("its feedback couldn't be written" if rec.get("debrief_error") else
+        out.append("its feedback couldn't be written (its page's Get feedback again writes it)" if rec.get("debrief_error") else
                    f"too short for feedback ({_plural(len(mine), 'turn')} of theirs): nothing was judged")
     elif rec.get("mode") == "guided" and turns:
         lv = list(HELP_NAME)

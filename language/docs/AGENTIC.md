@@ -698,7 +698,8 @@ conversation that counts with its goals met of those needed, its score against t
 and open_page on Sounds or a drill (`tandem_know.STT_MISSING`). A conversation's report says what it was (the guided dialogue, the mission, Test out's
 conversation, a Speak-page kind) and how it went (`tandem_know.talk_brief`: the help, turns right and how many needed
 more help, or goals met of those needed, the level and the mistakes; or that it was too short for feedback, or its
-feedback failed; a Test out part passed or not), with `speak:<id>`; `get_result speak:` adds each guided turn's task
+feedback failed and its page's *Get feedback again* writes it; a Test out part passed or not), with `speak:<id>`; a
+review written later by *Get feedback again* reports again (its `speak` line's `again`: "reviewed now"); `get_result speak:` adds each guided turn's task
 and help, the mistakes, what was said again. The Speak step's panel line lists its conversations since its last
 submission, which reported themselves, so it never says nothing was done there. The page contexts carry only what is
 live: the Speak step's parts as they stand and the guided dialogue's help chosen (`drillsLine`), a live conversation's
