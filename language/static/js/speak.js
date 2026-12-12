@@ -606,13 +606,15 @@ function session(view, sess, opt) {
     if (!opt.holdMode) mic?.listen(true);
   };
   // Heard, before it is sent: Whisper's words stay in view for a moment, so a mishearing can be said again or put right
-  // instead of going to the partner as the learner's German. Not in an exam, whose turns go as they are heard.
+  // instead of going to the partner as the learner's German. Not in an exam, whose turns go as they are heard, nor in a
+  // guided dialogue: each turn there is one line the page has just asked for, and the wait slowed the exchange down
+  // (a mishearing is put right with the partner, or by saying the line again).
   const HEARD_MS = 2500;
   // A sound during the countdown that added nothing to the turn (too short to be a turn, or no words in it): the
   // countdown goes on from where the sound stopped it, since there is nothing new to read. Never less than this, though:
   // a short word the microphone let go of is dropped the same way, and the learner still needs a moment to go on.
   const HEARD_MIN_MS = 1000;
-  const preview = meta.mode !== "exam";
+  const preview = meta.mode !== "exam" && meta.mode !== "guided";
   const dropHeard = () => {
     clearTimeout(pending?.timer);
     pending = null;
@@ -685,7 +687,7 @@ function session(view, sess, opt) {
   const hearKey = Math.random().toString(36).slice(2, 10); // (this page's clips: a newer one replaces an early one still waiting)
   let early = null; // {id, reply}: the latest early copy and its transcript, coming
   const onPause = (pcm, id) => {
-    if (stopped || paused || phase === "monologue" || !preview) return;
+    if (stopped || paused || phase === "monologue" || meta.mode === "exam") return; // (a guided dialogue has no preview either, but is not graded: heard early, it answers sooner)
     early = { id, reply: hear(pcm, "de", { early: true, key: hearKey }).catch(() => null) }; // (failed: the whole clip is heard)
   };
   const onSpeechStart = () => {

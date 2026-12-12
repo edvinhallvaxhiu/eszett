@@ -267,7 +267,8 @@ mic ─▶ Web Audio (16 kHz mono, echo cancellation) ─▶ voice activity dete
   ("Sonst noch etwas?", or what's missing brought up as the role would) and waits. Only an exam ends by its script.
 - **Heard, before it's sent:** What Whisper heard stays in view for a moment (2.5 s) before it goes to the partner:
   *Redo* says it again, *Edit* puts it in the text box to put right, *Send* (Enter) sends it now. A mishearing is then
-  not answered as the learner's German. Not in an exam, whose turns go as they are heard. Talking on adds to the turn
+  not answered as the learner's German. Not in an exam, whose turns go as they are heard, nor in a guided dialogue,
+  where the wait slowed each short turn down: there the words go to the partner as soon as they are heard. Talking on adds to the turn
   and starts the 2.5 s again; a sound that adds nothing (too short to be a turn, or no words in it) lets the countdown
   go on from where it stopped, at least 1 s, and the bar shows the time really left.
 - **Help with a line:** Under the partner's latest line: *Again*, *Slower* (0.65×), *English* (the translation) and

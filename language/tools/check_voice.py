@@ -164,6 +164,9 @@ def check_preview():
     pre = 1700 + 350 + 40
     cases = {
         "clean": {"script": TURN + [["hiss", 6000, 0]], "reply": said},
+        # (a guided dialogue and an exam: no preview, the turn goes as it is heard)
+        "guided": {"script": TURN + [["hiss", 6000, 0]], "reply": said, "mode": "guided"},
+        "exam": {"script": TURN + [["hiss", 6000, 0]], "reply": said, "mode": "exam"},
         "short@800": {"script": TURN + [["hiss", pre + 800, 0], ["tone", 150, 0.2], ["hiss", 6000, 0]], "reply": said},
         "short@2350": {"script": TURN + [["hiss", pre + 2300, 0], ["tone", 150, 0.2], ["hiss", 6000, 0]], "reply": said},
         "empty@800": {"script": TURN + [["hiss", pre + 800, 0], ["tone", 400, 0.2], ["hiss", 6000, 0]], "reply": said},
@@ -182,6 +185,11 @@ def check_preview():
     c = out["clean"]
     check(len(c["windows"]) == 1 and c["windows"][0]["ms"] == 2500 and c["sent"] and c["sent"][0]["at"] - c["windows"][0]["at"] in range(2480, 2521),
           f"a clean turn: one 2500 ms countdown, then sent ({c['windows']}, {c['sent']})")
+    for name in ("guided", "exam"):
+        r = out[name]
+        check(not r["windows"] and len(r["sent"]) == 1 and r["sent"][0]["text"] == "Ich möchte einen Kaffee."
+              and r["sent"][0]["at"] < c["windows"][0]["at"] + 100,
+              f"{name}: no heard preview, the turn is sent as soon as it is heard ({r['windows']}, {r['sent']})")
     for name, floor in (("short@800", False), ("short@2350", True), ("empty@800", False)):
         r = out[name]
         w = r["windows"]
