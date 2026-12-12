@@ -678,7 +678,7 @@ def step_speak(k):
             "head": ["Drills are said aloud, checked by the words heard (not pronunciation). A new scene: drills; they freeze: the guided "
                      "dialogue, then with less help; ready alone: the mission.",
                      "Only the mission moves the section (Test out's conversation too): their best, the share of its goals needed less "
-                     "their mistakes on the unit's grammar per turn; it needs 2 turns, feedback and (voice set up) at most a third typed. "
+                     "their mistakes on the unit's grammar per turn; it needs 2 turns, feedback and (voice set up) at most a third of their words typed. "
                      "Nothing else here does, nor the Speak page.",
                      "In a conversation they speak or type; Again, Slower, English and (not in a guided dialogue) a Hint sit under the "
                      "partner's line (their Hide text keeps it unread until answered); what was heard shows with Redo and Edit before it goes. A guided turn's Show it in English / in "
@@ -753,7 +753,7 @@ def talk_brief(rec):
     if how_brief(rec):  # (typed or said, and the help on the partner's lines: what the result is worth as speaking)
         out.append("how they answered: " + how_brief(rec))
     if rec.get("mostly_typed"):  # (deutsch.TYPED_MAX: reviewed, but no step, score, Test out or evidence)
-        out.append("mostly typed, so it doesn't count as speaking")
+        out.append("more than a third typed, so it doesn't count as speaking")
     if isinstance(rec.get("clear"), dict):
         out.append(clear_brief(rec["clear"]))
     return ", ".join(out)
@@ -762,7 +762,7 @@ def talk_brief(rec):
 def clear_brief(c):
     """A Test out's speaking part, as its conversation's page says it (speak.js testoutCard)."""
     return "Test out's speaking part: " + ("passed" if c.get("ok") else f"too short to count ({c.get('turns') or 0} turns of theirs, it needs "
-                                           f"{c.get('min_turns')})" if c.get("short") else "mostly typed, so not counted" if c.get("typed")
+                                           f"{c.get('min_turns')})" if c.get("short") else "more than a third typed, so not counted" if c.get("typed")
                                            else "not passed") + ("" if c.get("short") or c.get("typed") else f" ({_pc(c.get('score'))})")
 
 
@@ -1832,7 +1832,7 @@ def res_speak(ag, key):
              + (f", with {({'task': 'the task only', 'guide': 'the English guide', 'model': 'the German shown'}).get(rec.get('help'), rec.get('help'))}" if rec.get("help") else "")
              + f" · {_plural(len(mine), 'turn')} of theirs, {rec.get('minutes') or '?'} min · #/de/speak/{key}"]
     if how_brief(rec):
-        lines.append("How they answered: " + how_brief(rec, full=True) + ("; mostly typed, so it doesn't count as speaking" if rec.get("mostly_typed") else ""))
+        lines.append("How they answered: " + how_brief(rec, full=True) + ("; more than a third typed, so it doesn't count as speaking" if rec.get("mostly_typed") else ""))
     if not d:
         lines.append("No feedback: " + (_clean(rec.get("debrief_error"), 120) if rec.get("debrief_error") else "too short to judge (it needs 2 turns and 8 words of theirs)."))
         if isinstance(rec.get("clear"), dict):

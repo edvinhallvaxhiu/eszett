@@ -1061,7 +1061,7 @@ function testoutStep(body, ctx) {
   const state = (k) => {
     const r = t[k];
     if (!r) return "";
-    return r.ok ? `<span class="chip ok">${ICONS.check}Passed · ${pc(r.score)}</span>` : `<span class="chip">${r.short ? "Too short" : r.typed ? "Mostly typed" : `Not yet · ${pc(r.score)}`}</span>`;
+    return r.ok ? `<span class="chip ok">${ICONS.check}Passed · ${pc(r.score)}</span>` : `<span class="chip">${r.short ? "Too short" : r.typed ? "Too much typed" : `Not yet · ${pc(r.score)}`}</span>`;
   };
   if (d.status.clear && !done) { // (clear already: nothing to test out of)
     body.innerHTML = `<section class="card testout-intro"><div class="card-head"><h3>Test out of this unit</h3><span class="chip ok">${ICONS.check}Clear</span></div>
@@ -1096,7 +1096,7 @@ function testoutStep(body, ctx) {
   const note = "The learner is testing out of this unit: don't give answers to the Check's questions or write their text for them.";
   // (where each of its three parts stands, as the page shows it)
   const partLine = (k) => { const r = t[k]; return !r ? "not tried" : r.ok ? `passed ${pc(r.score)}${k === "check" && r.from === "check" ? " (the unit's own Check counts)" : ""}`
-    : r.short ? `too short (${r.turns || 0} of ${r.min_turns || 5} turns)` : r.typed ? "mostly typed, so not counted as speaking" : `not passed yet, ${pc(r.score)}${r.mistakes ? `, ${r.mistakes} mistake${r.mistakes === 1 ? "" : "s"} on the unit's grammar` : ""}`; };
+    : r.short ? `too short (${r.turns || 0} of ${r.min_turns || 5} turns)` : r.typed ? "more than a third typed, so not counted as speaking" : `not passed yet, ${pc(r.score)}${r.mistakes ? `, ${r.mistakes} mistake${r.mistakes === 1 ? "" : "s"} on the unit's grammar` : ""}`; };
   const testout = done ? "tested out: the unit is clear" : `the Check ${partLine("check")}; the conversation ${partLine("speak")}; the text ${partLine("write")}`;
   $("#to-write", body)?.addEventListener("click", () => {
     $(".testout-parts", body).hidden = true;

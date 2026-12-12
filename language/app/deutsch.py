@@ -138,7 +138,8 @@ TESTOUT_GOALS = 4
 TESTOUT_S = (21.0, 35.0)
 TESTOUT_PARTS = ("check", "speak", "write")
 TESTOUT_MIN_TURNS = 5  # the speaking part: at least this many learner turns (the page says 5 to 8)
-TYPED_MAX = 1 / 3  # a conversation counts as speaking with at most this share of its learner turns typed (where voice is set up)
+DEBRIEF_CUT = "it was cut off: the app closed while it was being written"  # (a kept talk's review the app didn't finish)
+TYPED_MAX = 1 / 3  # a conversation counts as speaking with at most this share of the learner's words typed (where voice is set up)
 # Find my level (placement.js, DESIGN §3): PLACE_ITEMS a level from A1 up, every third a word (4 of 12), the rest the
 # units' grammar; a level passes at PLACE_PASS (the written level test's mark) and the first one not passed ends it.
 # Today offers it while the learner is on the first unit with fewer than PLACE_OFFER_CARDS cards and hasn't taken it.
@@ -1100,7 +1101,7 @@ class DeutschAPI:
     def talk_score(self, s, gids, data, step_done=False):
         """A conversation on the unit (a _clear_summary), 0..1: the share of the goals the mission's pass rule asks
         (goals_needed of its own goals), less its mistakes on the unit's grammar per learner turn. A session from before
-        goals were kept with it counts its goals as met when the speak step was marked done. One mostly typed (TYPED_MAX)
+        goals were kept with it counts its goals as met when the speak step was marked done. One too much typed (TYPED_MAX)
         isn't speaking: 0. -> (score, mistakes on the unit)."""
         if not s.get("debrief") or s["turns"] < 2 or s.get("typed"):
             return 0.0, 0
@@ -1176,7 +1177,7 @@ class DeutschAPI:
             else:
                 put("speak", best[0], f"{best[1]} mistake{'' if best[1] == 1 else 's'} on this unit's grammar in {best[2]} turns" if best[0] >= CLEAR_BARS["speak"]
                     else "Have the unit's conversation and reach its goals" if not talks
-                    else "Mostly typed so far: say your turns aloud for it to count" if all(s.get("typed") for s in talks)
+                    else "Too much typed so far: say your turns aloud for it to count" if all(s.get("typed") for s in talks)
                     else f"Best so far {pc(best[0])}: reach the goals, with fewer mistakes on this unit's grammar")
         if "write" in has:
             texts, mw = data["texts"].get(uid, []), (u.get("write") or {}).get("min_words") or 20
@@ -1295,7 +1296,7 @@ class DeutschAPI:
             score, n = self.talk_score(summary, gids, data) if summary else (0.0, 0)
             if (summary.get("turns") or 0) < TESTOUT_MIN_TURNS:  # (the page asks 5 to 8 turns: two don't show the unit)
                 score, short = 0.0, True
-            typed = not short and bool(summary.get("typed"))  # (mostly typed: not speaking, talk_score's 0)
+            typed = not short and bool(summary.get("typed"))  # (too much typed: not speaking, talk_score's 0)
         else:
             summary = self._clear_summary("write", record) or {}
             score, n = self.text_score(summary, gids, data, (u.get("write") or {}).get("min_words")) if summary else (0.0, 0)
@@ -5437,10 +5438,12 @@ class DeutschAPI:
         # (the pace is of what was said: a typed turn's words took no speaking time, and would raise it)
         made = lambda x: (x.get("how") or {}).get("mode")
         said_words = sum((x.get("how") or {}).get("said_words") or len(x["text"].split()) for x in mine if made(x) != "typed")
+        typed_words = sum(_typed_words(x) for x in mine)
         minutes = max(0.5, (_now() - t.started) / 60)
         stats = {"turns": len(mine), "words": words, "avg_words": round(words / len(mine), 1) if mine else 0,
                  "wpm": round(said_words / (spoken_secs / 60)) if spoken_secs > 5 and said_words else None, "minutes": round(minutes, 1),
-                 **{k: sum(1 for x in mine if made(x) == k) for k in ("typed", "edited") if any(made(x) == k for x in mine)}}
+                 **{k: sum(1 for x in mine if made(x) == k) for k in ("typed", "edited") if any(made(x) == k for x in mine)},
+                 **({"typed_words": typed_words} if typed_words else {})}
         record = {"id": sid, "ts": t.started, "title": t.meta["title"], "mode": t.meta["mode"], "unit": t.meta["unit"],
                   "level": t.meta["level"], "turns": turns, "stats": stats, "minutes": round(minutes, 1),
                   "goals": t.meta["goals"], **({"testout": True} if t.meta.get("testout") else {}),
@@ -5449,19 +5452,29 @@ class DeutschAPI:
                   **({"help": t.meta["help"], "beats": t.meta["beats"]} if t.meta.get("beats") else {}),
                   # (src: a card's conversation, which its card reports: kept, so a review written later reports nothing either)
                   **{k: t.meta[k] for k in ("topic", "len", "generated", "points", "thema", "thema_en", "talk_minutes", "picture", "src") if t.meta.get(k)}}
-        # Mostly typed where speech recognition is set up (and the page could hear them, no_mic): reviewed as any, but it
-        # counts for no speaking (the step, Unit clear, a Test out, the evidence). Without it typing is the way, and counts.
-        if mine and sum(1 for x in mine if made(x) == "typed") > TYPED_MAX * len(mine) and not req.get("no_mic") and self.hears():
+        # More than TYPED_MAX of their words typed where speech recognition is set up (and the page could hear them,
+        # no_mic): reviewed as any, but it counts for no speaking (the step, Unit clear, a Test out, the evidence). By
+        # words, so neither a typed sentence sent as an edit of a heard "Ja" nor a typed Thema talk among short said
+        # turns passes as said. Without voice typing is the way, and counts; one too short for a review counts for
+        # nothing anyway.
+        if _reviewable(mine) and typed_words > TYPED_MAX * words and not req.get("no_mic") and self.hears():
             record["mostly_typed"] = True
-        # Saved before Claude is asked, so a failed debrief never loses the conversation.
+        # Saved before Claude is asked, so a failed debrief never loses the conversation. One long enough for a review
+        # is saved as interrupted until its review is written: if the app ends meanwhile, Get feedback again writes it.
         with self.lock:
-            self._write(self.prog / "sessions" / f"{sid}.json", {**record, "debrief": None})
+            self._write(self.prog / "sessions" / f"{sid}.json", {**record, "debrief": None, **({"debrief_error": DEBRIEF_CUT} if _reviewable(mine) else {})})
         record["debrief"] = None
-        return self._review_talk(record, minutes)
+        busy = self.__dict__.setdefault("_reviewing", set())
+        busy.add(sid)  # (Get feedback again meanwhile: refused, never a second review)
+        try:
+            return self._review_talk(record, minutes)
+        finally:
+            busy.discard(sid)
 
     def _do_review_again(self, req):
-        """Get feedback again: a kept conversation whose feedback couldn't be written (debrief_error) is reviewed from its
-        record (its turns, goals and beats), and then everything a first review does is done (_review_talk). -> the record."""
+        """Get feedback again: a kept conversation whose feedback couldn't be written (debrief_error: Claude failed, or
+        DEBRIEF_CUT, the app ended while it was being written) is reviewed from its record (its turns, goals and beats),
+        and then everything a first review does is done (_review_talk). -> the record."""
         sid = str(req.get("session") or "")
         busy = self.__dict__.setdefault("_reviewing", set())
         with self.lock:
@@ -5486,11 +5499,10 @@ class DeutschAPI:
         try): Get feedback again (_do_review_again, again) runs this once more from the record. -> the record."""
         sid, turns, goals, mode, unit = record["id"], record["turns"], record.get("goals") or [], record.get("mode"), record.get("unit")
         mine = [x for x in turns if x.get("who") == "you"]
-        words = sum(len(str(x.get("text") or "").split()) for x in mine)
         minutes = minutes or float(record.get("minutes") or 0.5)
         guided = mode == "guided"
         thema, picture = mode == "thema", record.get("picture")
-        if len(mine) >= 2 and words >= 8:
+        if _reviewable(mine):
             mine_n = iter(range(1, len(turns) + 1))
             transcript = "\n".join(
                 (f"LEARNER turn {next(mine_n)}{_aid_line(x.get('aid'), record.get('beats'))}{_how_mark(x)}: {x['text']}" if guided
@@ -6680,10 +6692,27 @@ HOW_MODES = ("said", "typed", "edited")  # a turn of a conversation: said, typed
 HOW_HELP = ("again", "slower", "en", "hint", "text")  # the help on the partner's line (speak.js helpFor; text: its hidden text shown)
 
 
+def _reviewable(mine):
+    """A conversation's learner turns are enough for a review (_review_talk): two turns, eight words. Less gets no
+    feedback, so counts for nothing a review gives."""
+    return len(mine) >= 2 and sum(len(str(x.get("text") or "").split()) for x in mine) >= 8
+
+
+def _typed_words(turn):
+    """How many of a learner turn's words were typed, not said (TYPED_MAX): a typed turn's all, a turn heard and then
+    edited its words beyond those heard (said_words; one from before without it counts as said), a said turn none."""
+    how, n = turn.get("how") or {}, len(str(turn.get("text") or "").split())
+    if how.get("mode") == "typed":
+        return n
+    if how.get("mode") == "edited" and isinstance(how.get("said_words"), int):
+        return max(0, n - how["said_words"])
+    return 0
+
+
 def _how(how):
     """How a turn was made, as the page sent it (speak.js howNow), checked: {mode (HOW_MODES), secs: of speech in it,
     wait: seconds before they started once the partner's line had been said, help: {again, slower, en, hint, text: times
-    each was used on that line}, said_words: of a talk partly typed, the words that were said}. None when the page
+    each was used on that line}, said_words: of a turn heard and then edited, how many words were heard}. None when the page
     sent none (a card's conversation), so a record without it says nothing either way."""
     if not isinstance(how, dict) or how.get("mode") not in HOW_MODES:
         return None

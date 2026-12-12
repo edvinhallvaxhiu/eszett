@@ -75,7 +75,7 @@ unit's title, each linking to its step:
 | Words | the share of the unit's words held: a card in review, stability ≥ 3 days, no Again in its last 3 answers, and answered in Review on a later day than it was learnt (so never on the day of its Words session; read from the card's answers and dates, `deutsch.word_held`). A word known for good (§5) or put in by Test out is held without that later answer | 75% |
 | Grammar | the share right of the unit's exercises (the step's and the fresh ones), over at least 60% of them | 75% |
 | Read & listen | the step done (it's marked once every question is answered; the score is kept from now on) | done |
-| Speak | the best conversation on the unit: the goals met (the mission's pass rule, §4: 4 of 5, 6 of 8), less its mistakes on the unit's grammar per turn (one dropped as misheard isn't counted; one mostly typed, §4, scores 0) | 0.7 (≤ 3 in 10 turns) |
+| Speak | the best conversation on the unit: the goals met (the mission's pass rule, §4: 4 of 5, 6 of 8), less its mistakes on the unit's grammar per turn (one dropped as misheard isn't counted; one with more than a third typed, §4, scores 0) | 0.7 (≤ 3 in 10 turns) |
 | Write | the best text on the unit of at least half the task's words, less its mistakes on the unit's grammar per sentence | 0.7 (≤ 3 in 10 sentences) |
 | Check | passed | 80% |
 
@@ -281,10 +281,14 @@ mic ─▶ Web Audio (16 kHz mono, echo cancellation) ─▶ voice activity dete
 - **Typed turns:** A turn can be typed instead of said (the box under the microphone), and must be where speech
   recognition isn't set up. Where it is, a conversation counts as speaking (the unit's Speak step and score, a Test
   out's speaking part, a Prüfung's or practice test's Sprechen, the speaking evidence) only when at most a third of
-  the learner's turns were typed (`TYPED_MAX`; one said and then corrected by typing counts as said, and so does a
-  turn from before turns said how they were made). One over that still gets its whole feedback and its mistake cards, but its page says plainly that it
-  was mostly typed and doesn't count for speaking, and nothing of it is booked as speaking (`mostly_typed` on the
-  record). Without speech recognition, or when the page couldn't open the microphone, typing counts.
+  the learner's words were typed (`TYPED_MAX`, counted in words: a typed turn's all, a turn heard and then edited its
+  words beyond those heard, `said_words`, which the page sends with every edited turn; a said turn, and a turn from
+  before turns said how they were made, none). So a typed sentence sent as an edit of a heard "Ja" is typed, and so is a
+  typed Thema talk, while one word put right isn't. One over that still gets its whole feedback and its mistake cards,
+  but its page says plainly that more than a third was typed (the words) and it doesn't count for speaking, and
+  nothing of it is booked as speaking (`mostly_typed` on the record). One too short for a review isn't judged (it
+  counts for nothing anyway). Without speech recognition, or when the page couldn't open the microphone, typing
+  counts.
 - **Leaving:** A conversation ends when its page goes, without feedback. Once the learner has said something, leaving
   it by the sidebar, a link or the back key asks first, in the words Tandem's role-play card uses ("A conversation ends
   when you leave it. End it first (End & feedback)."): *Leave* goes on, *Cancel* stays (`speak.js onNav`, where the
@@ -307,7 +311,8 @@ mic ─▶ Web Audio (16 kHz mono, echo cancellation) ─▶ voice activity dete
   - one thing to focus on next time
 
   Errors and useful phrases become review cards with one click (or automatically, a setting). Feedback that couldn't
-  be written (Claude failed: `debrief_error`) leaves the conversation kept, and its page offers *Get feedback again*
+  be written (Claude failed: `debrief_error`; or the app closed while it was being written: the record is kept as
+  cut off, `DEBRIEF_CUT`, until the review is in) leaves the conversation kept, and its page offers *Get feedback again*
   (`POST session/<sid>/review`, `_do_review_again`): the same review from the saved record (its turns, goals and
   beats), then all a first one does (the step, the cards, the evidence, a Test out's part, a Prüfung's Sprechen).
 - **Say it again:** On the debrief each error's better sentence is said aloud, twice: once with it in view, once from
