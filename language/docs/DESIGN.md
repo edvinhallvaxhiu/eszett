@@ -110,8 +110,10 @@ reset, with every answer kept in the question's history and mistakes going to Re
 ## 3b. The Prüfung and practice tests
 
 Each level ends in its **Prüfung** (`#/de/level/<L>`): a written test of 40 typed items (75% passes), the course's own
-Lesen and Hören sets (`language/content/exams/<L>.json`, telc's Sprachbausteine as an extra), the speaking exam with
-Claude as examiner and partner, and the exam's writing tasks. Each part keeps its best score (60% passes it, as at
+Lesen and Hören sets (`language/content/exams/<L>.json`, telc's Sprachbausteine as an extra; a Hören task is played
+twice, or as often as its `plays` says, which is once where its instructions say "einmal", as in the exam, the level's
+guide saying the same: `language/tools/check_exams.py`), the speaking exam with Claude as examiner and partner, and the
+exam's writing tasks. Each part keeps its best score (60% passes it, as at
 Goethe); the level's exam is passed when all five are.
 
 **Practice tests** are real mock exams the learner adds: a telc Deutsch B1 Übungstest from a book, a Goethe Modellsatz,

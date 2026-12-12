@@ -1532,7 +1532,8 @@ def cat_pruefung(ag, level=None, **_):
             if not ks:
                 continue
             lines.append(f"- {name}{' (telc only, extra: not needed to pass)' if k == 'sprachbausteine' else ''}: sets in the exam's formats, timed, "
-                         + ("each task's recording played at most twice with a voice per speaker, the transcript only at the end; " if k == "hoeren" else "")
+                         + (f"each task's recording played at most twice{' (once where the exam plays it once)' if any(t.get('plays') == 1 for x in ks for t in x.get('tasks') or []) else ''} "
+                            "with a voice per speaker, the transcript only at the end; " if k == "hoeren" else "")
                          + f"marked at the end with each question's key and why · {best(k)}")
             for x in ks:
                 t = [y for y in (mine.get(x["id"]) or {}).get("tries") or [] if isinstance(y, dict)]

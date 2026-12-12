@@ -194,6 +194,9 @@ def check_format_rules(mini, testpacks, testbank):
     runner = js[js.index("export async function renderPart"):js.index("function numbering")]
     check("Date.now()" in runner and "left - 1" not in runner, "the runner's clock is a deadline on the time of day, not a count of ticks")
     check("qq.n === n" not in js and runner.count("nums[at].indexOf(n)") == 1, "… and its gaps are found by the number shown")
+    ejs = (HERE.parent / "static" / "js" / "exam.js").read_text(encoding="utf-8")
+    check("const maxPlays = (x) => x.plays || 2;" in js and "const maxPlays = (t) => t.plays || PLAYS;" in ejs and ">= PLAYS" not in ejs and "PLAYS - " not in ejs,
+          "a Hören task is played as often as its plays says, in a practice test and in the course's own Prüfung sets (2 when not given)")
     wjs = (HERE.parent / "static" / "js" / "write.js").read_text(encoding="utf-8")
     test_page = wjs[wjs.index("async function renderTest"):wjs.index("async function renderOne")]
     check("if (counted)" in test_page and "Feedback only" in test_page, "a practice test's writing task is recorded at its first marking only (Check again is feedback)")

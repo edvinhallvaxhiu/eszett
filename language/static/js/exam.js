@@ -3,7 +3,8 @@
 import { $, $$, esc, ICONS, renderMarkdown, pageContext, toast, refreshBadges } from "/js/core.js";
 import { de, studyKind, deThread, speak, stopSpeaking, prefetch, busyStudying, castVoices, fmtDuration } from "./common.js";
 
-const PLAYS = 2;
+const PLAYS = 2; // (a task's own `plays` when the content gives one: 1 where the exam plays that Teil once, as tests.js)
+const maxPlays = (t) => t.plays || PLAYS;
 // A Hören speaker's voice: a woman's for "Frau …", the -in roles (Moderatorin, Kundin) and the -a/-e names of the sets
 // (Anna, Lea, Sabine), a man's otherwise; castVoices gives each name its own voice within that.
 const genderOf = (name) => (/^(Frau|Oma|Mutter)\b|in$|^\p{Lu}\p{Ll}*a(\s|$)|^(Sabine|Marie|Annika)\b/u.test(name) ? "f" : "m");
@@ -41,8 +42,9 @@ export async function render(view, L, id) {
     if (!left) finish(true);
   }, 1000);
   $("#ex-clock", view).textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} left`;
+  const playsLeft = (t) => `${maxPlays(t) - plays[at]} of ${maxPlays(t)} left${maxPlays(t) === 1 ? " · played once, as in the exam" : ""}`;
   const playTask = async (t) => {
-    if (playing || plays[at] >= PLAYS) return;
+    if (playing || plays[at] >= maxPlays(t)) return;
     plays[at]++;
     playing = true;
     const me = ++run; // (a loop from a task left meanwhile stops, even if another task is playing by the time it wakes)
@@ -58,9 +60,9 @@ export async function render(view, L, id) {
   const paintPlay = () => {
     const b = $("#ex-play", view);
     if (!b) return;
-    b.disabled = playing || plays[at] >= PLAYS;
+    b.disabled = playing || plays[at] >= maxPlays(s.tasks[at]);
     b.innerHTML = `${ICONS.play}${playing ? "Playing…" : plays[at] ? "Listen again" : "Listen"}`;
-    $("#ex-left", view).textContent = `${PLAYS - plays[at]} of ${PLAYS} left`;
+    $("#ex-left", view).textContent = playsLeft(s.tasks[at]);
   };
   const question = (q, k) => `<div class="ex exam-q" data-k="${k}"><div class="ex-prompt"><b>${k + 1}.</b><div>${renderMarkdown(q.prompt, { wordsOnly: true })}</div></div>
     <div class="options single">${q.options.map((o, i) => `<button class="option ${answers[at][k] === i ? "picked" : ""}" type="button" data-i="${i}"><span class="opt-text">${esc(o)}</span></button>`).join("")}</div></div>`;
@@ -68,7 +70,7 @@ export async function render(view, L, id) {
     const t = s.tasks[at], hoeren = s.part === "hoeren";
     $("#ex-pos", view).textContent = `Task ${at + 1} of ${s.tasks.length}`;
     $("#ex-task", view).innerHTML = `<section class="exam-task"><h3>${esc(t.title)}</h3><p class="small">${esc(t.instructions)}</p>
-      ${hoeren ? `<div class="row-gap"><button class="btn" id="ex-play" type="button" ${playing || plays[at] >= PLAYS ? "disabled" : ""}>${ICONS.play}${playing ? "Playing…" : plays[at] ? "Listen again" : "Listen"}</button><span class="muted small" id="ex-left">${PLAYS - plays[at]} of ${PLAYS} left</span></div>` : `<div class="md-render exam-text de-text">${renderMarkdown(t.text)}</div>`}
+      ${hoeren ? `<div class="row-gap"><button class="btn" id="ex-play" type="button" ${playing || plays[at] >= maxPlays(t) ? "disabled" : ""}>${ICONS.play}${playing ? "Playing…" : plays[at] ? "Listen again" : "Listen"}</button><span class="muted small" id="ex-left">${playsLeft(t)}</span></div>` : `<div class="md-render exam-text de-text">${renderMarkdown(t.text)}</div>`}
       </section><div class="ex-list-de">${t.questions.map(question).join("")}</div>`;
     $("#ex-back", view).disabled = at === 0;
     $("#ex-go", view).innerHTML = at === s.tasks.length - 1 ? `Finish${ICONS.check}` : `Next task${ICONS.arrowRight}`;

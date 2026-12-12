@@ -1,6 +1,6 @@
 {
   "level": "B1",
-  "guide": "## Goethe-Zertifikat B1\n\nThe exam has four modules, and you can sit and pass them separately. These details are from memory, so check Goethe's current handbook for exact timings.\n\n- **Lesen (about 65 min):** a blog, articles, adverts, opinions, rules. Spend your time by the points on offer, and on matching tasks, cross out each option you use.\n- **Hören (about 40 min):** announcements, a radio talk, a discussion. Some recordings are played only once, so answer as you listen and don't dwell on a missed item.\n- **Schreiben (about 60 min):** a personal email, an opinion post and a polite message. Plan for two minutes first, then cover every point in the task.\n- **Sprechen (about 15 min, in pairs):** plan something together, give a short presentation, respond to questions. Prepare a clear outline: topic, your experience, the situation at home, pros and cons, conclusion.\n\nHere, the Prüfung page has five parts. **Written** is 40 typed questions from the whole level (75% passes). **Lesen** and **Hören** are timed sets in the exam's formats (60% passes), with two plays per Hören task. **Sprechen** puts Claude in the examiner's and partner's seats. **Schreiben** scores you on the exam's criteria.\n\nTake Lesen and Hören under time and review the wrong answers with Claude. The **Sprachbausteine** set is for the telc B1 exam, not Goethe. Goethe doesn't have that part, but it's good grammar practice either way.",
+  "guide": "## Goethe-Zertifikat B1\n\nThe exam has four modules, and you can sit and pass them separately. These details are from memory, so check Goethe's current handbook for exact timings.\n\n- **Lesen (about 65 min):** a blog, articles, adverts, opinions, rules. Spend your time by the points on offer, and on matching tasks, cross out each option you use.\n- **Hören (about 40 min):** announcements, a radio talk, a discussion. Some recordings are played only once, so answer as you listen and don't dwell on a missed item.\n- **Schreiben (about 60 min):** a personal email, an opinion post and a polite message. Plan for two minutes first, then cover every point in the task.\n- **Sprechen (about 15 min, in pairs):** plan something together, give a short presentation, respond to questions. Prepare a clear outline: topic, your experience, the situation at home, pros and cons, conclusion.\n\nHere, the Prüfung page has five parts. **Written** is 40 typed questions from the whole level (75% passes). **Lesen** and **Hören** are timed sets in the exam's formats (60% passes), with each Hören task played as often as its instructions say (once or twice, as in the exam). **Sprechen** puts Claude in the examiner's and partner's seats. **Schreiben** scores you on the exam's criteria.\n\nTake Lesen and Hören under time and review the wrong answers with Claude. The **Sprachbausteine** set is for the telc B1 exam, not Goethe. Goethe doesn't have that part, but it's good grammar practice either way.",
   "sets": [
     {
       "id": "b1-lesen-1",
@@ -458,6 +458,7 @@
         {
           "title": "Teil 2: Führung",
           "instructions": "Sie hören eine Museumsführung. Sie hören den Text einmal. Wählen Sie die richtige Lösung: a, b oder c.",
+          "plays": 1,
           "lines": [
             { "de": "Guten Tag und herzlich willkommen im Uhrenmuseum Furtwald! Ich bin Greta Haller, und ich begleite Sie in der nächsten Stunde durch unser Haus." },
             { "de": "Bevor wir anfangen, noch kurz etwas Praktisches: Ihre Taschen können Sie in den Schließfächern neben der Kasse lassen. Fotografieren ist überall erlaubt, nur bitte ohne Blitz." },
@@ -502,6 +503,7 @@
         {
           "title": "Teil 3: Gespräch unter Freunden",
           "instructions": "Sie hören ein Gespräch zwischen Lea und Daniel. Sie hören das Gespräch einmal. Sind die Aussagen richtig oder falsch?",
+          "plays": 1,
           "lines": [
             { "who": "Lea", "de": "Daniel! Das gibt's doch nicht. Dich habe ich ja ewig nicht gesehen!" },
             { "who": "Daniel", "de": "Hallo Lea! Stimmt, bestimmt seit einem halben Jahr nicht. Ich habe im Frühling die Stelle gewechselt und hatte ziemlich viel zu tun." },
@@ -566,6 +568,7 @@
         {
           "title": "Teil 4: Radiodiskussion",
           "instructions": "Sie hören eine Radiodiskussion zum Thema „Arbeiten von zu Hause“. Sie hören den Text einmal. Wer sagt das?",
+          "plays": 1,
           "lines": [
             { "who": "Moderator", "de": "Guten Abend! Seit einigen Jahren arbeiten viele Menschen regelmäßig von zu Hause. Manche Firmen holen ihre Leute nun aber wieder ins Büro zurück. Bei mir im Studio sind die Psychologin Sabine Reuter und Thomas Bergmann, der Chef einer Softwarefirma. Ich selbst frage mich ja manchmal, ob man zu Hause wirklich so viel schafft. Frau Reuter, was sagt die Forschung?" },
             { "who": "Frau Reuter", "de": "Die Ergebnisse sind gar nicht so schlecht. Viele Menschen können zu Hause konzentrierter arbeiten, weil sie nicht ständig gestört werden. Ein Problem sehe ich aber schon: Wer zu Hause arbeitet, macht oft keine richtigen Pausen und hört abends nicht rechtzeitig auf." },
@@ -706,6 +709,7 @@
         {
           "title": "Teil 2: Stadtführung",
           "instructions": "Sie hören eine Stadtführung. Sie hören den Text einmal. Wählen Sie die richtige Lösung: a, b oder c.",
+          "plays": 1,
           "lines": [
             { "de": "Schön, dass Sie heute dabei sind! Mein Name ist Paul Winter, und unser Rundgang durch die Altstadt dauert etwa anderthalb Stunden. Wenn Sie zwischendurch eine Frage haben, rufen Sie einfach." },
             { "de": "Wir stehen hier auf dem Marktplatz. Die meisten Häuser sehen sehr alt aus, aber das täuscht: Nach einem großen Brand im Jahr achtzehnhundertzweiundvierzig mussten sie fast alle neu gebaut werden. Nur das Rathaus dort drüben ist damals nicht zerstört worden." },
@@ -749,6 +753,7 @@
         {
           "title": "Teil 3: Gespräch unter Freunden",
           "instructions": "Sie hören ein Gespräch zwischen Mara und Felix. Sie hören das Gespräch einmal. Sind die Aussagen richtig oder falsch?",
+          "plays": 1,
           "lines": [
             { "who": "Mara", "de": "Felix, gut, dass du Zeit hast. Wir müssen endlich über die Feier für Jonas sprechen. Er wird in drei Wochen dreißig." },
             { "who": "Felix", "de": "Ich weiß. Ich habe schon mit seiner Freundin Anna gesprochen. Er soll auf keinen Fall etwas merken. Sie sagt ihm einfach, dass sie an dem Abend mit ihm essen geht." },
@@ -812,6 +817,7 @@
         {
           "title": "Teil 4: Radiodiskussion",
           "instructions": "Sie hören eine Radiodiskussion zum Thema „Bargeld oder Karte?“. Sie hören den Text einmal. Wer sagt das?",
+          "plays": 1,
           "lines": [
             { "who": "Moderatorin", "de": "Guten Tag, liebe Hörerinnen und Hörer. Immer mehr Menschen bezahlen mit Karte oder Handy, und in manchen Cafés geht es gar nicht mehr anders. Brauchen wir also noch Bargeld? Ich muss zugeben: Ich selbst habe fast nie Münzen dabei. Frau Yıldız, Sie haben ein Café in Mannheim. Wie machen Sie das?" },
             { "who": "Frau Yıldız", "de": "Bei uns kann man seit letztem Sommer nur noch mit Karte bezahlen. Das Zählen der Kasse am Abend hat uns jeden Tag fast eine Stunde gekostet. Das ist jetzt vorbei. Am Anfang haben sich einige Gäste beschwert, aber inzwischen akzeptieren das die meisten." },

@@ -6,11 +6,13 @@
 A level: {level, guide (Markdown), sets}. A set: {id, part: lesen|hoeren|sprachbausteine, title, minutes, tasks: [{title,
 instructions, text | lines, questions}]}. A Lesen task has `text` (Markdown, what's on the page), and so does a Sprachbausteine
 task (telc's language-elements part, its gaps numbered in the text). A Hören task has `lines` [{who?, de}] (read aloud, the
-transcript shown only after).
+transcript shown only after) and `plays` (1 or 2, default 2: once where its instructions say "einmal", as in the exam);
+the guide says the same of the plays.
 A question: {prompt, options (2-4), answer (0-based index), explain}.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -46,6 +48,10 @@ def check_set(s, L, seen, out):
             lines = t.get("lines")
             if not (isinstance(lines, list) and len(lines) >= 2 and all(isinstance(x.get("de"), str) and x["de"].strip() for x in lines)):
                 out.append(f"{at}: Hören needs lines (2+, each with de)")
+            # (plays: how often the page lets it be played, 2 when not given, exam.js; it must be what the instructions say)
+            said = 1 if re.search(r"\beinmal\b", t.get("instructions") or "") else 2 if re.search(r"\bzweimal\b", t.get("instructions") or "") else None
+            if t.get("plays", 2) not in (1, 2) or said and t.get("plays", 2) != said:
+                out.append(f"{at}: plays is 1 or 2, and {said or 'as'} as the instructions say ({t.get('plays')})")
         qs = t.get("questions") or []
         if not qs:
             out.append(f"{at}: no questions")
@@ -77,6 +83,12 @@ def check_level(L):
             out.append(f"{L}: want 2 {part} sets")
     for s in sets:
         check_set(s, L, seen, out)
+    # The guide says how often the page plays a recording: "two plays per Hören task" only when no task is played once,
+    # and an exam whose recordings are "played only once" is either played so here or the guide says it isn't.
+    once = any(t.get("plays") == 1 for s in sets if s.get("part") == "hoeren" for t in s.get("tasks") or [])
+    guide = d.get("guide") or ""
+    if once and "two plays per Hören task" in guide or not once and "played only once" in guide and "two plays per Hören task (" not in guide:
+        out.append(f"{L}: the guide's Hören plays don't match the sets' ({'some' if once else 'no'} task played once)")
     return out
 
 
