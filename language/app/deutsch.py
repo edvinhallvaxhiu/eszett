@@ -20,6 +20,7 @@ Progress (personal, git-ignored) in language/content/progress/:
   mind/           what every role knows about the learner (mind.py)
   agentic/        Teacher mode's private plan and its conversation's log (agentic.py)
   backups/<day>/  a copy of the small files (BACKUP_FILES) as they were before the day's first write, the last 14 days
+  <name>.corrupt-<time>  a small file that didn't parse, moved aside before an empty one took its place (_read_json)
 
 What needs judgement (a free answer, writing feedback, new practice, readers, debriefs) goes to Claude through
 claude_json.ask; speaking sessions run in voice.Talk processes with the partner prompt written here.
@@ -373,9 +374,11 @@ def _write_json(path, data):
     os.replace(tmp, path)
 
 
-def _read_json(path, default, strict=False):
+def _read_json(path, default, strict=False, aside=False):
     """The file's JSON, or `default` when it's missing. A file that exists but doesn't parse is `default` too, unless
-    strict: then it's an error, so that progress isn't replaced by an empty structure on the next save."""
+    strict: then it's an error, so that progress isn't replaced by an empty structure on the next save (state.json,
+    cards.json). aside: a small file read before it is written again, which doesn't parse, is moved aside first
+    (<name>.corrupt-<time>, kept for a rescue by hand) and the read is `default`, so the save goes on."""
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
@@ -383,6 +386,11 @@ def _read_json(path, default, strict=False):
     except (OSError, ValueError) as e:
         if strict:
             raise RuntimeError(f"{path} can't be read ({e}). Fix or move it; nothing was saved.")
+        if aside and isinstance(e, ValueError):
+            moved = path.with_name(f"{path.name}.corrupt-{time.strftime('%Y%m%d-%H%M%S')}")
+            with contextlib.suppress(OSError):
+                os.replace(path, moved)
+                print(f"{path} didn't parse ({e}): moved aside to {moved.name}")
         return default
 
 
@@ -1214,7 +1222,7 @@ class DeutschAPI:
     def add_spans(self, st, spans, client_now=None):
         """The activity clock's report (studytime.py): what no window reported before is added to each day's minutes.
         Returns {kind: seconds} credited. Held under the lock, so two windows' reports can't both count a second."""
-        union = studytime.prune(_read_json(self.prog / "clock.json", {}).get("days") or {})
+        union = studytime.prune(_read_json(self.prog / "clock.json", {}, aside=True).get("days") or {})
         got = studytime.credit(union, studytime.clean(spans, _now(), client_now))
         out = {}
         for day, kinds in got.items():
@@ -1700,7 +1708,7 @@ class DeutschAPI:
         return {"id": meta["id"], "title": meta["title"], "replaced": replaced}
 
     def _card_answers(self):
-        data = _read_json(self.prog / "explainers.json", {})
+        data = _read_json(self.prog / "explainers.json", {}, aside=True)
         return data if isinstance(data, dict) else {}
 
     def _card_answers_drop(self, cid):
@@ -3185,7 +3193,7 @@ class DeutschAPI:
             if m := re.fullmatch(r"grammar/([a-z0-9-]+)/([a-z0-9-]+)/fresh/answer", path):
                 # One of a rule's fresh exercises. The unit's own steps aren't touched; a mistake counts like any other.
                 uid, gid = m.groups()
-                data = _read_json(self.prog / "generated" / "fresh.json", {})
+                data = _read_json(self.prog / "generated" / "fresh.json", {}, aside=True)
                 cur = data.get(f"{uid}/{gid}")
                 i = req.get("i")
                 if not cur or not (isinstance(i, int) and 0 <= i < len(cur["exercises"])):
@@ -3200,7 +3208,7 @@ class DeutschAPI:
                 return 200, {"ok": True}
             if m := re.fullmatch(r"grammar/([a-z0-9-]+)/([a-z0-9-]+)/fresh/reset", path):
                 # The same exercises, blank again. What they did stays in the rule's progress.
-                data = _read_json(self.prog / "generated" / "fresh.json", {})
+                data = _read_json(self.prog / "generated" / "fresh.json", {}, aside=True)
                 cur = data.get(f"{m.group(1)}/{m.group(2)}")
                 if cur and cur.get("answered"):
                     cur["done"] = cur.get("done", 0) + len(cur["answered"])
@@ -4451,7 +4459,7 @@ class DeutschAPI:
         items = [e for e in out.get("exercises", []) if _valid_exercise(e)]
         with self.lock:
             path = self.prog / "generated" / f"practice-{uid}.json"
-            data = _read_json(path, {})
+            data = _read_json(path, {}, aside=True)
             data.setdefault(gid, []).extend(items)
             self._write(path, data)
         return {"grammar": gid, "added": len(items), "exercises": data[gid]}
@@ -4490,7 +4498,7 @@ class DeutschAPI:
         if not items:
             raise RuntimeError("Claude didn't write any usable exercises. Try again.")
         with self.lock:
-            data = _read_json(path, {})
+            data = _read_json(path, {}, aside=True)
             cur = data.get(key) or {}
             if cur.get("set", 0) != was.get("set", 0):  # another request got there first (they left and came back)
                 return cur

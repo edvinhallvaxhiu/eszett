@@ -1,6 +1,7 @@
 """Check the German curriculum: every unit file in language/content/units/ against the schema the app reads. With no
 units named, also how a learner's progress files are kept (language/app/deutsch.py, against a throwaway folder): the
-daily backup before the day's first write (the 14 newest days kept, a half-made copy cleared) and Export my progress.
+daily backup before the day's first write (the 14 newest days kept, a half-made copy cleared), Export my progress, and a
+small file that doesn't parse moved aside before an empty one takes its place (state.json keeps its strict read).
 
   python3 language/tools/check_deutsch.py            # all units, and the progress files
   python3 language/tools/check_deutsch.py a1-01 a1-02
@@ -325,10 +326,26 @@ def check_progress_files():
             names = set(zipfile.ZipFile(io.BytesIO(base64.b64decode(r["zip_b64"]))).namelist())
             want(code == 200 and r["name"].endswith(".zip") and {"progress/state.json", "progress/cards.json", "progress/writing/w1.json"} <= names
                  and not any("backups" in x or "/." in x or "profiles" in x for x in names), f"Export my progress: the folder as a zip, only the learner's own ({sorted(names)})")
+            # A small file that doesn't parse, read before it is saved again: moved aside, then an empty one in its place.
+            (prog / "explainers.json").write_text('{"card-1": {"ex": {"0": tru')
+            de._card_answers_drop("card-2")
+            moved = list(prog.glob("explainers.json.corrupt-*"))
+            want(len(moved) == 1 and moved[0].read_text() == '{"card-1": {"ex": {"0": tru' and de._card_answers() == {},
+                 f"a small file that doesn't parse is moved aside as name.corrupt-<time> ({[x.name for x in moved]}), read as empty")
+            (prog / "explainers.json").write_text('{"card-1": {"ex": {"0": true}}}')
+            de._card_answers_drop("card-2")
+            want(len(list(prog.glob("explainers.json.corrupt-*"))) == 1 and de._card_answers() == {"card-1": {"ex": {"0": True}}}, "…one that parses is left alone")
             (prog / "state.json").write_text("{not json")
             code, r = de.get("progress/export", {})
             want(code == 200 and "progress/state.json" in zipfile.ZipFile(io.BytesIO(base64.b64decode(r["zip_b64"]))).namelist(),
                  "…also when state.json can't be read")
+            try:
+                de.state()
+                strict = False
+            except RuntimeError as e:
+                strict = "can't be read" in str(e)
+            want(strict and (prog / "state.json").read_text() == "{not json" and not list(prog.glob("state.json.corrupt-*")),
+                 "state.json keeps its strict read: an error, the file left where it is")
         finally:
             deutsch._today = real_today
     return out, n
