@@ -5292,7 +5292,7 @@ class DeutschAPI:
                 row["back"] = "again"
             elif self._word_out(e) and not kept_out(cards.get(e["id"])):
                 row["back"] = True
-            elif self._mistake_out(e) and (e["id"] in newer or not _retired_mistake(cards.get(e["id"]))):  # (made again since: _mistake_again)
+            elif self._mistake_out(e) and (e["id"] in newer or e["id"] in cards and not _retired_mistake(cards[e["id"]])):  # (made again since: _mistake_again; a deleted one: its Undo says so)
                 row["back"] = "again" if e["id"] in newer else True
             newer.add(e["id"])
             if len(recent) < 200:

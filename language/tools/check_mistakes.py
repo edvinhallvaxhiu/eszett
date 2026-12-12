@@ -443,6 +443,13 @@ def check_again(de):
     check(not came.get("suspended") and left.get("suspended") and left.get("retired") == out_at and left.get("due") == was_due and "returned" not in left
           and not again.get("suspended") and (again.get("returned") or {}).get("where") == "speaking",
           "…an error of a conversation dropped as misheard: the card it brought back is known for good again as it was; undo brings it back")
+    cards = de.cards()
+    gone = mistake_card("m:am montag ich", "am Montag ich", "am Montag habe ich")
+    change = de._editor_log(gone, "retired", "right three times in a row, the last after a week or more")
+    cards.pop(gone["id"], None)  # (deleted from the card list since)
+    de.save_cards(cards)
+    row = next((r for r in de.editor_status()["recent"] if r["change"] == change), {})
+    check(row and "back" not in row, f"…a retired mistake card deleted since isn't said to be back in the reviews ({row.get('back')})")
 
 
 def check_ids(de):
