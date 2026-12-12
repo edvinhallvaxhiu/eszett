@@ -102,7 +102,8 @@ WORDS_TARGET = {"A1": 650, "A2": 1300, "B1": 2400, "B2": 4000, "C1": 8000}
 MATURE_DAYS = 21
 # Unit clear (unit_skills, DESIGN §3): one measure per skill, each 0..1 against its bar; a unit is clear when every skill
 # the unit has reaches its bar, or when the learner tested out of it. Words: the share of the unit's words held (a card
-# in review with stability of CLEAR_WORD_S days or more and no Again in its last CLEAR_WORD_LAST answers). Grammar: the
+# in review with stability of CLEAR_WORD_S days or more, no Again in its last CLEAR_WORD_LAST answers, and answered in
+# Review on a later day than it was learnt, so a Words session alone never makes it held: word_held). Grammar: the
 # share right of the unit's exercises (step and fresh), counted over at least CLEAR_GRAMMAR_COVER of them (the rest count
 # as not yet right). Read: the read step done (marked once every question is answered). Speak: the best conversation on
 # the unit: its goals met (as the mission's pass rule counts them), less its rate of mistakes on the unit's grammar per
@@ -414,6 +415,24 @@ def kept_out(c):
     forecast and the load leave it out (suspended) while the words known and a unit's words held keep counting it.
     A set-aside leech is suspended too, and is neither."""
     return bool(c) and c.get("kind") == "word" and bool(c.get("suspended")) and bool(c.get("retired") or c.get("folded_into"))
+
+
+def recalled_later(c):
+    """Whether a card was answered on a later day than it was learnt: two answers or more (`reps`; a Words session's is
+    its first, and every one after it is Review's) and the last one (`last`) on a later local day than the card started
+    (`intro`, else `added`). Read from the card's own fields, so old cards count as they are; one with neither date is
+    taken by its answers alone (answers on one day never take a word to CLEAR_WORD_S: Good after Again is under a day)."""
+    return bool(c) and (c.get("reps") or 0) >= 2 and srs._day(c.get("last") or 0) > srs._day(c.get("intro") or c.get("added") or 0)
+
+
+def word_held(c, last):
+    """A word card held for its unit's Words measure (unit_skills, DESIGN §3): in review, a stability of CLEAR_WORD_S days
+    or more, no Again in its last CLEAR_WORD_LAST answers (`last`: its grades in reviews.jsonl), not set aside, and
+    answered in Review on a later day than it was learnt (recalled_later): what it typed minutes after meeting it isn't
+    yet a sign it will last. A word Test out seeded, or one that left Review as known (kept_out), needs no later answer:
+    both count as they did before that rule."""
+    return (bool(c) and (not c.get("suspended") or kept_out(c)) and c.get("state") == "review" and (c.get("s") or 0) >= CLEAR_WORD_S
+            and 1 not in (last or []) and (kept_out(c) or bool(c.get("seeded")) or recalled_later(c)))
 
 
 # Why a word that had left Review is back in it (`returned.why`, shown on the card's face; removed by its next answer):
@@ -972,8 +991,7 @@ class DeutschAPI:
         words = u.get("words") or []
         if words and "words" in has:
             # (a word known for good or practised inside another card is held: it left Review because it is known)
-            held = sum(1 for w in words if (c := data["cards"].get("w:" + norm_key(w["de"]))) and (not c.get("suspended") or kept_out(c))
-                       and c.get("state") == "review" and (c.get("s") or 0) >= CLEAR_WORD_S and 1 not in (data["last"].get(c["id"]) or []))
+            held = sum(1 for w in words if word_held(c := data["cards"].get("w:" + norm_key(w["de"])), c and data["last"].get(c["id"])))
             n, need = len(words), math.ceil(CLEAR_BARS["words"] * len(words) - 1e-9)
             put("words", held / n, f"{held} of {n} words held" + ("" if held >= need else f": {need - held} more to go"))
             out["words"].update(held=held, of=n, left=max(0, need - held))

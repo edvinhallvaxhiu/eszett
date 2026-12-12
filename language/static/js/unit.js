@@ -161,7 +161,7 @@ function words(body, ctx) {
       <span class="w-ok">${known.has(w.de) ? ICONS.check : ""}</span></div>`).join("")}</div>`;
   body.innerHTML = `<section class="card words-intro">
       <div class="card-head"><h3>The words of this unit</h3><span class="muted small">${known.size}/${u.words.length} learned${d.status.skills?.words ? ` · ${d.status.skills.words.held} held` : ""}</span></div>
-      <p class="muted small">Meet a few words, then type each until you get it right ${WORD_RIGHT} times. Saved as you go; then it comes back in <a href="#/de/review">Review</a>.</p>
+      <p class="muted small">Meet a few words, then type each until you get it right ${WORD_RIGHT} times. Saved as you go; then it comes back in <a href="#/de/review">Review</a>, and counts as held once you get it right there on a later day.</p>
       <div class="row-gap">${unseen.length ? learnBtns(today, today.batch.length === u.words.length) : `<span class="chip ok">${ICONS.check}All learned</span><span class="spacer"></span>${nextStepBtn(ctx, "words")}`}</div>${afterBatch(`unit:${ctx.id}`) ? handInSpot({ below: true }) : ""}
       ${today.note ? `<p class="muted small">${today.note}</p>` : ""}
     </section>

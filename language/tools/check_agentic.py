@@ -939,7 +939,7 @@ def signoff(tmp, A, day):
     # 46: words that need days, said where the teacher meets it.
     unit_stub(de, {"words": False, "grammar": True})
     r = ag.tool("mark_done", {"unit": UID, "sections": ["words"]})
-    check(r["isError"] and "Review over the next days" in r["text"] and "section_ready" in r["text"], f"words refused: what it needs and what to do meanwhile (46) ({r['text'][:160]})")
+    check(r["isError"] and "only once Review has asked it on a later day than it was learnt" in r["text"] and "section_ready" in r["text"], f"words refused: what it needs and what to do meanwhile (46) ({r['text'][:160]})")
     check("no amount of work today gets there" in A.AG_PROMPT and "share right of the unit's" in A.AG_PROMPT and "best mission conversation" in A.AG_PROMPT
           and "never the guided dialogue" in A.AG_PROMPT,
           "the prompt says what moves each section's measure (46)")
@@ -2396,7 +2396,7 @@ def handin_reach(tmp, A, day):
     table = [  # (an address, a request that writes its practice, the scope its rows and the address are)
         (f"#/de/unit/{UID}/grammar", lambda: de.post(f"unit/{UID}/answer", {"key": f"{gid}:1", "ok": True}), f"unit:{UID}/grammar"),
         (f"#/de/unit/{UID}/read", lambda: de.post(f"unit/{UID}/read/answer", {"i": 0, "ok": False, "item": "Wo wohnt Anna?", "answer": "Bonn", "expected": "Berlin"}), f"unit:{UID}/read"),
-        (f"#/de/unit/{UID}/words", lambda: de.post(f"unit/{UID}/words", {"results": [{"de": words[0]["de"], "grade": 3}]}), f"unit:{UID}/words"),
+        (f"#/de/unit/{UID}/words", lambda: de.post(f"unit/{UID}/words", {"results": [{"de": next(w["de"] for w in words if not __import__("deutsch")._known(de.cards(), w)), "grade": 3}]}), f"unit:{UID}/words"),  # (a word not learnt yet: one learnt already is a save sent again, taken once)
         (f"#/de/grammar/{UID}/{gid}/practice", lambda: de.log_answer(f"grammar:{UID}/{gid}", True, key="9:0"), f"grammar:{UID}/{gid}"),
         ("#/de/grammar/sheets/a1/b1/practice", lambda: de.log_answer("sheet:a1/b1", True, key="q:1"), "sheet:a1"),
         (f"#/de/grammar/cards/{exp}/practice", lambda: de.post(f"explainers/{exp}/answer", {"i": 0, "ok": False, "item": "x ___", "answer": "a", "expected": "b"}), f"explainer:{exp}"),
@@ -6730,7 +6730,7 @@ def words_review(tmp, A, day):
     check(all(x in m for x in ("new-words limit a day", "their own mistakes, phrases", "daily limit", "article and plural", "never a review card or a section",
                                "look_up review", "look_up vocabulary", "look_up word_bank")) and not re.search(r"[abc][12]-\d\d", m) and m.count("\n") == 0,
           "the map's words line: Words in daily batches, Review's kinds of card and limit, Vocabulary apart (articles, plurals, no section), the word bank, their lookups")
-    check("no Again in its last 3 answers and not set aside" in A.AG_PROMPT and "a word bank pack" in A.AG_PROMPT
+    check("no Again in its last 3 answers, not set aside, and answered there on a later day than it was learnt" in A.AG_PROMPT and "a word bank pack" in A.AG_PROMPT
           and "waiting for the next days' new words" in A.AG_PROMPT and all(f in A.AG_PROMPT for f in ("reviews.jsonl", "vocab.json", "answers.jsonl", "log.jsonl")),
           "the prompt: a set-aside word isn't held, a word bank pack is submitted, words waiting for the next days don't send them back, the progress files named")
     od = json.dumps(next(t for t in A.TOOLS if t["name"] == "open_page"))
@@ -6760,9 +6760,17 @@ def words_review(tmp, A, day):
     check(line.get("learnt") == [w["de"] for w in words[:5]] and line.get("missed") == [words[4]["de"]], "the batch's line keeps which words it took (learnt) and missed")
     held = de.unit_skills(de.state(), UID)["words"]["held"]
     t = call("get_unit", unit=UID, step="words")["text"]
-    check(f"held ({held})" in t and "met, not held yet (1)" in t and f"not met yet ({len(words) - 5})" in t
+    check(held == 0 and "held (" not in t and "met, not held yet (5)" in t and f"- words: {len(words)} words: 5 met, 0 held" in call("get_unit", unit=UID)["text"],
+          f"…and after a batch: none held yet, as the unit's measure counts them (held needs an answer in Review on a later day) ({held}, {t[:300]!r})")
+    cards = de.cards()  # (Review answered the four on a later day)
+    for w in words[:4]:
+        cards["w:" + norm_key(w["de"])].update(added=time.time() - 4 * 86400, reps=2, last=time.time() - 3600, s=8.0)
+    de.save_cards(cards)
+    held = de.unit_skills(de.state(), UID)["words"]["held"]
+    t = call("get_unit", unit=UID, step="words")["text"]
+    check(held == 4 and f"held ({held})" in t and "met, not held yet (1)" in t and f"not met yet ({len(words) - 5})" in t
           and f"- words: {len(words)} words: 5 met, {held} held" in call("get_unit", unit=UID)["text"],
-          f"…and after a batch: the words held as the unit's measure counts them ({held}), the one missed met but not held, the rest not met ({t[:300]!r})")
+          f"…answered again on a later day: the words held as the unit's measure counts them ({held}), the one missed met but not held, the rest not met ({t[:300]!r})")
     nb = de.new_budget(de.cards(), de.state())
     sec = ag._course(de.state(), ag.data())["sections"]["words"]
     check(f"{len(words) - 5} of {len(words)} not met yet, new words today: {nb['left']} more" in sec, f"the course's words line: what isn't met yet and today's new words left ({sec!r})")
@@ -6940,7 +6948,7 @@ def words_review(tmp, A, day):
           and "(${p.id})" not in js["wordbank"],
           "the words pages: a batch under way and today's new words in their context; the word bank's packs by count, their ids look_up's (R45)")
     check("given: given.slice(0, 120)" in js["review"] and "Review's card list (all their cards; not a sitting)" in js["review"] and "context(c, latest)" in js["review"]
-          and "a unit's \"held\" is 3+ days" in js["review"], "Review: what was answered sent with the grade, the card list's own context, the counts as they are now")
+          and "a unit's \"held\" is 3+ days and an answer on a later day" in js["review"], "Review: what was answered sent with the grade, the card list's own context, the counts as they are now")
     check("render(view, query" in js["vocab"] and "...(title ? { title } : {})" in js["vocab"], "Vocabulary: an exercise from its address, named in its report")
 
 

@@ -70,7 +70,7 @@ unit's title, each linking to its step:
 
 | Skill | Score (0-1) | Bar |
 | --- | --- | --- |
-| Words | the share of the unit's words held: a card in review, stability ≥ 3 days, no Again in its last 3 answers (a word known for good, §5, is held) | 75% |
+| Words | the share of the unit's words held: a card in review, stability ≥ 3 days, no Again in its last 3 answers, and answered in Review on a later day than it was learnt (so never on the day of its Words session; read from the card's answers and dates, `deutsch.word_held`). A word known for good (§5) or put in by Test out is held without that later answer | 75% |
 | Grammar | the share right of the unit's exercises (the step's and the fresh ones), over at least 60% of them | 75% |
 | Read & listen | the step done (it's marked once every question is answered; the score is kept from now on) | done |
 | Speak | the best conversation on the unit: the goals met (the mission's pass rule, §4: 4 of 5, 6 of 8), less its mistakes on the unit's grammar per turn (one dropped as misheard isn't counted) | 0.7 (≤ 3 in 10 turns) |

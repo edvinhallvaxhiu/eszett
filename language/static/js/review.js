@@ -809,6 +809,6 @@ function chipsFor(c) {
 
 function context(c, st) {
   pageContext.set(() => ({ label: "Deutsch · Review", thread: deThread(),
-    context: { page: "Deutsch hub: Review (spaced repetition)", cards: `${st.due} due now, ${st.known} words known (stable 3+ weeks; a unit's "held" is 3+ days)${st.retired ? `, ${st.retired} of them out of Review as known for good` : ""}`, ...cardContext(c) },
+    context: { page: "Deutsch hub: Review (spaced repetition)", cards: `${st.due} due now, ${st.known} words known (stable 3+ weeks; a unit's "held" is 3+ days and an answer on a later day)${st.retired ? `, ${st.retired} of them out of Review as known for good` : ""}`, ...cardContext(c) },
     suggestions: chipsFor(c) }));
 }
