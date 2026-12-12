@@ -588,7 +588,8 @@ feedback (structured, from Claude) gives:
 - A model version at one level above yours.
 - *Rewrite it*: you fix it yourself and get rechecked.
 
-Errors become mistake cards.
+Errors become mistake cards, one for each wrong span and its correction (`mistake_id`: a span is short, "der", so the
+same span put right another way is another mistake and another card; the first keeps the id of the span alone).
 
 ## 7. Input: Hören & Lesen
 

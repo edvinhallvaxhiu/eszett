@@ -3,11 +3,13 @@ read-time resolver that files every mistake record under a point (a grammar poin
 (Today, Progress and Grammar rank the same points; "Practise this" and "See it explained" go where they should), against
 a throwaway progress folder. Also: what Claude is offered and how its "point" is checked (an id it wasn't offered falls
 back to the topic), the exercises that know their own point, and that reading old records never rewrites them. And the
-mistake cards a text makes: a mistake made again whose card is known for good comes back into Review.
+mistake cards a text makes: a mistake made again whose card is known for good comes back into Review; two corrections of
+one wrong span are two cards.
 
   python3 language/tools/check_mistakes.py
 """
 
+import hashlib
 import json
 import os
 import re
@@ -418,6 +420,30 @@ def check_again(de):
         check(out == ["you made it again in your writing", "your writing feedback named it"], f"…its face: \"Back in Review: you made it again in your writing\" ({out or done.stderr[:200]})")
 
 
+def check_ids(de):
+    """Two different corrections of the same short wrong span are two cards; the first keeps "m:" and the span (every
+    card made before has that id), the other's id carries the right form too, as a short stable hash."""
+    cards = de.cards()
+    cards["m:der"] = mistake_card("m:der", "der", "die")  # (one made before: its id stays)
+    de.save_cards(cards)
+    curate = D.DeutschAPI.curate_async
+    D.DeutschAPI.curate_async = lambda self: None
+    try:
+        made = de._mistake_cards([{"wrong": "der", "right": "dem", "topic": "Dativ"}, {"wrong": "der", "right": "Die.", "topic": "Artikel"},
+                                  {"wrong": "den", "right": "dem", "topic": "Dativ"}, {"wrong": "den", "right": "der", "topic": "Dativ"}], "writing 20261212-110000")
+        again = de._mistake_cards([{"wrong": "der", "right": "dem!", "topic": "Dativ"}, {"wrong": "den", "right": "der", "topic": "Dativ"}], "writing 20261212-120000")
+    finally:
+        D.DeutschAPI.curate_async = curate
+    cards = de.cards()
+    alt = "m:der|" + hashlib.sha1(b"dem").hexdigest()[:8]
+    check(made[0] == alt and cards[alt]["back"] == "dem" and cards["m:der"]["back"] == "die" and len(made) == 3,
+          f"der → dem beside a card for der → die: a card of its own, whose id carries the right form ({made})")
+    check(made[1:] == ["m:den", "m:den|" + hashlib.sha1(b"der").hexdigest()[:8]],
+          "…two corrections of one span in the same text: two cards, the first under the span alone")
+    check(again == [] and D.mistake_id(cards, "der", "die") == "m:der" and D.mistake_id(cards, "der", "Dem.") == alt,
+          "…the same correction again (capitals and punctuation aside) is the same card")
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="check-mistakes-"))
     try:
@@ -430,6 +456,7 @@ def main():
         check_records(de, prog)
         check_claude_paths(de, prog)
         check_again(de)
+        check_ids(de)
         de.shutdown(stt=False)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

@@ -28,6 +28,7 @@ import atexit
 import contextlib
 import datetime as dt
 import functools
+import hashlib
 import json
 import math
 import os
@@ -414,6 +415,25 @@ def kept_out(c):
     forecast and the load leave it out (suspended) while the words known and a unit's words held keep counting it.
     A set-aside leech is suspended too, and is neither."""
     return bool(c) and c.get("kind") == "word" and bool(c.get("suspended")) and bool(c.get("retired") or c.get("folded_into"))
+
+
+def _fix_key(right):
+    """A correction as mistake_id compares it: lower case, its punctuation and spacing aside."""
+    return " ".join(re.sub(r"[^\w\s]", " ", str(right or "").lower()).split())
+
+
+def mistake_id(cards, wrong, right):
+    """The id of the card for the mistake `wrong` put right as `right` (_mistake_cards, a dropped error's card). Its
+    first correction's card is "m:" and the wrong span (its norm_key), as every card made before had. The span is a short
+    one ("der", "ich bin"), so the same span put right another way (der → die here, der → dem there) is another mistake:
+    its card's id carries the right form too, a short stable hash ("m:der|1a2b3c4d"), and no card's id ever changes. A
+    card with no correction kept is taken for the same one."""
+    base = "m:" + norm_key(wrong)[:120]
+    alt = f"{base}|{hashlib.sha1(_fix_key(right).encode('utf-8')).hexdigest()[:8]}"
+    card = cards.get(base)
+    if card is None:
+        return alt if alt in cards else base
+    return base if not card.get("back") or _fix_key(card["back"]) == _fix_key(right) else alt
 
 
 def _retired_mistake(c):
@@ -3724,7 +3744,7 @@ class DeutschAPI:
         else:
             e["dropped"] = True
             cards = self.cards()
-            cid = "m:" + norm_key(str(e.get("you_said") or e.get("wrong") or ""))[:120]
+            cid = mistake_id(cards, str(e.get("you_said") or e.get("wrong") or "").strip(), str(e.get("better") or e.get("right") or "").strip())
             card = cards.get(cid)
             # (only this conversation's own card, and only one with no memory yet: a review isn't thrown away)
             if card and card.get("kind") == "mistake" and card.get("src") == src and not card.get("reps") and not card.get("last"):
@@ -4994,7 +5014,7 @@ class DeutschAPI:
             wrong, right = (e.get("you_said") or e.get("wrong") or "").strip(), (e.get("better") or e.get("right") or "").strip()
             if not wrong or not right or norm_key(wrong) == norm_key(right):
                 continue
-            cid = "m:" + norm_key(wrong)[:120]
+            cid = mistake_id(cards, wrong, right)
             if cid in cards:
                 self._mistake_again(cards, cid, src)
                 continue
