@@ -561,6 +561,14 @@ def check_rewrite(de):
     cards = de.cards()
     check(again.get("cards") == {"old": 1, "new": 1} and "m:wegen den regen" in cards and cards["m:seit drei jahre"]["src"] == f"writing {first['id']}",
           f"…and only the new one becomes a card ({again.get('cards')})")
+    import tandem_know as TK
+    path = de.prog / "writing" / f"{again['id']}.json"
+    said = TK.res_write(SimpleNamespace(de=de), again["id"])
+    path.write_text(json.dumps({k: v for k, v in again.items() if k != "cards"}))  # (a rewrite marked before the rule: it counted)
+    older = TK.res_write(SimpleNamespace(de=de), again["id"])
+    path.write_text(json.dumps(again))
+    check("A rewrite of write:" in said and "feedback only" in said and "A rewrite of write:" in older and "feedback only" not in older,
+          "…Tandem's teacher reads a rewrite as feedback only, not one marked before the rule (no `cards`), which counted")
     design = (HERE.parent / "docs" / "DESIGN.md").read_text(encoding="utf-8")
     check("each 0-4" in D.WRITE_SYSTEM and "Each is scored 0 to 4" in design and "A/B/C/D/E" not in design,
           "DESIGN says what the writing feedback scores each Goethe criterion on: 0 to 4, as WRITE_SYSTEM asks")
