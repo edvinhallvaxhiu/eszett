@@ -12,11 +12,17 @@ const LEVEL_ORDER = ["A1", "A2", "B1", "B2", "C1"];
 let cardKeys = null; // the shown card's 1-4 shortcut, removed when the card is graded or the page left
 const dropKeys = () => { if (cardKeys) document.removeEventListener("keydown", cardKeys); cardKeys = null; };
 
+const SESSION = 60; // the most cards a session asks (review?limit=): a daily limit above it, or none, leaves more due after one
 // Today's limit reached: the rest wait for the next days, unless they choose to go on.
 const moreBtn = (n, cls = "") => `<button class="btn ${cls}" id="rv-more" type="button">Review ${n} more</button>`;
 // Nothing due and nothing held by the limit: a batch of the cards due soon, closest to being forgotten first.
 const aheadOffer = (st) => (!st.waiting && !st.due && st.ahead ? Math.min(st.ahead, st.ahead_batch || 10) : 0);
 const aheadBtn = (n, cls = "") => `<button class="btn ${cls}" id="rv-ahead" type="button">Review ${n} ahead</button>`;
+// A session's end: what is still due today comes first, then what the limit holds back, then a batch ahead; and it says
+// all is done only when nothing is due.
+const restBtn = (n, cls = "") => `<button class="btn ${cls}" id="rv-rest" type="button">Review the next ${Math.min(n, SESSION)}</button>`;
+const endOffer = (st) => (st.due ? restBtn(st.due) : st.waiting ? moreBtn(st.waiting) : aheadOffer(st) ? aheadBtn(aheadOffer(st)) : "");
+const endTitle = (st) => (st.due ? `Fertig! ${st.due} more ${st.due === 1 ? "is" : "are"} due.` : "Fertig! Reviews done.");
 const AHEAD_NOTE = `<p class="muted small">Cards due in the next few days, closest to being forgotten first. Going early gives each a smaller boost.</p>`;
 const goTo = (hash) => { if (location.hash === hash) dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = hash; };
 function wireMore(host) {
@@ -24,6 +30,8 @@ function wireMore(host) {
   if (b) b.onclick = () => goTo("#/de/review?more");
   const a = $("#rv-ahead", host);
   if (a) a.onclick = () => goTo("#/de/review?ahead");
+  const n = $("#rv-rest", host);
+  if (n) n.onclick = () => goTo("#/de/review");
 }
 
 /** mode: "more" (past today's limit), "ahead" (cards not due yet, when nothing is), or "pick=<set>[&topic=][&n=]" (a
@@ -31,7 +39,7 @@ function wireMore(host) {
 export async function render(view, mode = "") {
   studyKind("review");
   const picking = mode.startsWith("pick=");
-  const r = await de(`review?limit=60${mode === "more" ? "&more=1" : mode === "ahead" ? "&ahead=1" : picking ? `&${mode}` : ""}`);
+  const r = await de(`review?limit=${SESSION}${mode === "more" ? "&more=1" : mode === "ahead" ? "&ahead=1" : picking ? `&${mode}` : ""}`);
   const st = r.stats;
   if (!r.cards.length && r.picked) { // (a chosen set with nothing in it: say so, with the way to the day's own reviews)
     studyKind("browse");
@@ -59,7 +67,7 @@ export async function render(view, mode = "") {
     // New cards ready (the editor, the tidy-up, or a Bring back or Undo below): the signal with Review now, as fresh as
     // the queue is.
     const refresh = async () => {
-      const fresh = await de("review?limit=60").catch(() => null);
+      const fresh = await de(`review?limit=${SESSION}`).catch(() => null);
       if (!fresh) return;
       editorBox($("#editor-box"), fresh.editor);
       $("#ready")?.remove();
@@ -143,8 +151,8 @@ export async function render(view, mode = "") {
     const ahead = aheadOffer(latest);
     const later = [...nowDue].filter(([id, due]) => due > (wasDue.get(id) || 0)).length; // (the 24-hour count is capped: it may not move)
     const outlook = r.ahead || r.picked ? `${later} card${later === 1 ? "" : "s"} moved later.` : `Next 24 hours: ${latest.tomorrow}.`;
-    host.innerHTML = `<section class="card check-result"><div class="big-score">${done}</div><h2>Fertig! Reviews done.</h2>
-      <p>${right} of ${done} right. ${outlook}</p><div class="row-gap"><a class="btn primary" href="#/de">Back to today</a>${latest.waiting ? moreBtn(latest.waiting) : ahead ? aheadBtn(ahead) : ""}</div>${handInSpot({ below: true })}
+    host.innerHTML = `<section class="card check-result"><div class="big-score">${done}</div><h2>${endTitle(latest)}</h2>
+      <p>${right} of ${done} right. ${outlook}</p><div class="row-gap"><a class="btn primary" href="#/de">Back to today</a>${endOffer(latest)}</div>${handInSpot({ below: true })}
       ${ahead ? AHEAD_NOTE : ""}</section>`;
     wireMore(host);
   };

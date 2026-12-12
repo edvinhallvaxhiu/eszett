@@ -306,7 +306,9 @@ stays for the session) and there at once when the microphone can't be used.
 
 The grade comes from the result (wrong is Again, slow or with a hint is Hard, otherwise Good, very fast is Easy), and
 FSRS-5 schedules the next review. Reviews are capped per day (`daily_reviews`, default 50; *Review … more* goes past
-it), the cards closest to being forgotten first; the rest wait for the next days.
+it), the cards closest to being forgotten first; the rest wait for the next days. A session asks 60 at most: when cards
+are still due after one (a limit above 60, or none), its end says how many and offers *Review the next …*, never that
+the reviews are done.
 
 **Review ahead.** With nothing due and nothing held by the limit, Review offers *Review 10 ahead*: review cards due on
 a later day (from the next local midnight), at most 20% of their gap early (`due - now <= 0.2 × (due - last)`), due
