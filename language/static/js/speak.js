@@ -953,12 +953,13 @@ function session(view, sess, opt) {
     } catch (e) { toast(e.message); location.hash = "#/de/speak"; }
   };
 
-  // Leaving by the sidebar, a link or the back key once they have said something: asked first, in the words and the
+  // Leaving by the sidebar, a link or the back key once they have said something (a turn, one heard and still in view,
+  // a Thema talk not yet submitted): asked first, in the words and the
   // dialog Tandem's panel uses for its card's conversation. Not in Tandem, whose panel keeps a live page itself
   // (teacher-mode.js); and only where the browser lets a navigation wait (the Navigation API's navigate, cancelable).
   const onNav = (e) => {
     const to = e.destination;
-    if (stopped || leaveOk || !said || !e.cancelable || !to.sameDocument || to.url === location.href || document.getElementById("app")?.classList.contains("teacher-mode")) return;
+    if (stopped || leaveOk || !(said || pending || monoText()) || !e.cancelable || !to.sameDocument || to.url === location.href || document.getElementById("app")?.classList.contains("teacher-mode")) return;
     e.preventDefault();
     confirmDialog({ title: "Leave this conversation?", body: leaveNote(meta), ok: "Leave" }).then((yes) => {
       if (!yes || stopped) return;

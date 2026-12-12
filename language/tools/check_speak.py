@@ -359,6 +359,7 @@ async function run(c) {
   const confirmDialog = async (o) => { asked.push(o); return c.yes; };
   const meta = { mode: c.mode || "free" }, sess = { turns: c.turns || [] };
   let stopped = !!c.stopped, said = (sess.turns || []).filter((t) => t.who === "you").length, leaveOk = false;
+  const pending = c.pending || null, monoText = () => c.mono || "";
 __BLOCK__
   let prevented = false;
   listener({ cancelable: c.cancelable !== false, navigationType: c.type || "push", destination: { url: "app#/de/review", key: "k1", sameDocument: true }, preventDefault: () => { prevented = true; } });
@@ -369,7 +370,9 @@ const you = [{ who: "partner", text: "Hallo" }, { who: "you", text: "Hallo!" }];
 const out = {};
 for (const [k, c] of Object.entries({ said: { turns: you, yes: true }, cancel: { turns: you, yes: false }, back: { turns: you, yes: true, type: "traverse" },
     none: { turns: [{ who: "partner", text: "Hallo" }], yes: true }, tandem: { turns: you, tandem: true }, ended: { turns: you, stopped: true },
-    stuck: { turns: you, cancelable: false }, thema: { turns: you, yes: false, mode: "thema" } })) out[k] = await run(c);
+    stuck: { turns: you, cancelable: false }, thema: { turns: you, yes: false, mode: "thema" },
+    talk: { turns: [{ who: "partner", text: "Hallo" }], yes: false, mode: "thema", mono: "Ich spreche über meine Stadt" },
+    heard: { turns: [{ who: "partner", text: "Hallo" }], yes: false, pending: { text: "Hallo!" } } })) out[k] = await run(c);
 console.log(JSON.stringify(out));
 """.replace("__NOTE__", note).replace("__BLOCK__", block)
     done = subprocess.run([node, "--input-type=module", "-e", test], capture_output=True, text=True)
@@ -388,6 +391,7 @@ console.log(JSON.stringify(out));
     check(not any(r[k]["prevented"] or r[k]["asked"] for k in ("none", "tandem", "ended", "stuck")),
           "nothing is asked before their first turn, in Tandem (its panel keeps the page), once it has ended, or where the browser can't wait")
     check("End it first (Submit for review)" in r["thema"]["asked"][0]["body"], "a Thema talk names its own button")
+    check(r["talk"]["prevented"] and r["heard"]["prevented"], "a Thema talk not yet submitted, or a turn heard and still in view, is something said too")
 
 
 def check_edges(de, fake):
