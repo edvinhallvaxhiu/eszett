@@ -41,6 +41,7 @@ export async function render(view, id, q = "") {
       `<a class="hist-row" href="#/de/input/${r.id}"><span class="de-text">${esc(r.title || "Story")}</span><span class="muted small">${r.level} · ${r.kind === "listen" ? "listening" : "reading"} · ${fmtDate(r.ts * 1000)}</span></a>`).join(""), { open: list.items.length < 4, meta: list.items.length > 20 ? `20 of ${list.items.length}` : String(list.items.length) }) : ""}
     ${pod.seasons.length ? `<section class="card pod-card" id="pod"></section>` : ""}
     <section class="card"><div class="card-head"><h3>Real German, by level</h3><span class="muted small">Log the time you spend there</span></div>
+      <div class="res-list" id="logged"></div>
       ${LEVELS.map((L) => `<details class="in-fold" ${L === s.level ? "open" : ""}><summary><b>${L}</b></summary>
         <div class="res-list">${(res.levels[L] || []).map((r) => `<div class="res-row"><a href="${esc(r.url)}" target="_blank" rel="noopener"><b>${esc(r.title)}</b> ${ICONS.external}</a><span class="chip">${esc(r.kind)}</span>
           <span class="muted small">${esc(r.note)}</span><button class="btn small ghost log-btn" data-what="${esc(r.title)}">${ICONS.clock}Log time</button></div>`).join("")}</div></details>`).join("")}
@@ -65,7 +66,20 @@ export async function render(view, id, q = "") {
       location.hash = "#/de/input/" + r.id;
     } catch (e) { toast(e.message); $("#gen-status", view).textContent = ""; $$("[data-kind]", view).forEach((x) => (x.disabled = false)); }
   });
-  $$(".log-btn", view).forEach((b) => b.onclick = () => logTime(b.dataset.what));
+  // Time logged lately, newest first, each with Undo (its minutes off the day it was logged on).
+  const paintLogged = (xs) => {
+    $("#logged", view).innerHTML = (xs || []).map((x) => `<div class="res-row"><span><b>${esc(x.what)}</b></span><span class="muted small">${fmtDuration(x.minutes)} logged · ${fmtDate(x.ts * 1000)}</span>
+      <button class="btn small ghost" data-undo="${esc(x.id)}" title="Take this time back">Undo</button></div>`).join("");
+  };
+  paintLogged(res.logged);
+  $("#logged", view).onclick = async (e) => {
+    const b = e.target.closest("[data-undo]");
+    if (!b || b.disabled) return;
+    b.disabled = true;
+    try { paintLogged((await de("time", { undo: b.dataset.undo })).logged); toast("Taken back"); }
+    catch (err) { toast(err.message); b.disabled = false; }
+  };
+  $$(".log-btn", view).forEach((b) => b.onclick = () => logTime(b.dataset.what, paintLogged));
   if (pod.seasons.length) podcast($("#pod", view), pod, ask.show === "podcast" ? +ask.season || 0 : 0);
   // (?show=podcast: the podcast drawn first, in place, so nothing scrolls under them)
   if (ask.show === "podcast" && $("#pod", view)) $(".page-head", view).after($("#pod", view));
@@ -113,12 +127,30 @@ function podcast(host, pod, season = 0) {
   paint();
 }
 
-async function logTime(what) {
-  const m = await modal({ title: "Log your time", body: `<p class="confirm-text">Minutes spent on ${esc(what)}?</p><input class="text-in" id="log-min" type="number" min="1" max="600" value="15">`,
+/** Time spent on an outside item, logged by hand (at most 4 h, as the server keeps). One at a time; the same item logged
+    again the same day is refused by the server (409) until they say to add more. done: the time logged lately. */
+let logging = false;
+async function logTime(what, done) {
+  if (logging) return;
+  const m = await modal({ title: "Log your time", body: `<p class="confirm-text">Minutes spent on ${esc(what)}?</p><input class="text-in" id="log-min" type="number" min="1" max="240" value="15">`,
     actions: [{ label: "Cancel", value: () => null }, { label: "Log", primary: true, value: () => $("#log-min").value }],
     onMount: () => $("#log-min").select() });
   if (!m || !(+m > 0)) return;
-  de("time", { kind: "input", minutes: +m, what }).then(() => toast(`${fmtDuration(+m)} logged`));
+  logging = true;
+  const send = (again) => de("time", { kind: "input", minutes: Math.min(240, +m), what, ...(again ? { again: true } : {}) });
+  try {
+    let r;
+    try { r = await send(false); } catch (e) {
+      if (e.status !== 409) throw e;
+      const more = await modal({ title: "Logged already", body: `<p class="confirm-text">${esc(e.message)} Add ${fmtDuration(Math.min(240, +m))} more?</p>`,
+        actions: [{ label: "Cancel", value: () => null }, { label: "Add it", primary: true, value: () => true }] });
+      if (!more) return;
+      r = await send(true);
+    }
+    toast(r.saved ? `${fmtDuration(r.saved.minutes)} on ${r.saved.what} logged` : "Nothing logged");
+    if (r.logged) done(r.logged);
+  } catch (e) { toast(e.message); }
+  finally { logging = false; }
 }
 
 async function reader(view, id) {

@@ -3690,7 +3690,7 @@ class Agentic:
         last = {}
         for r in rows:
             if r["type"] == "input":
-                last[("real", r["real"]) if r.get("real") else ("pod", r["pod"]) if r.get("pod") else ("t", r["ts"])] = r
+                last[("real", r["real"]) if r.get("real") else ("pod", r["pod"]) if r.get("pod") else ("log", r["logged"]) if r.get("logged") else ("t", r["ts"])] = r
         out["input"] = [r for r in last.values() if not r.get("undo")]
         out["undone"] = [r for r in last.values() if r.get("undo")]
         out["drills"] = [r for r in rows if r["type"] == "speak-drill"]

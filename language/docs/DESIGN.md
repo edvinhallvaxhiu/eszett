@@ -594,7 +594,9 @@ Errors become mistake cards.
   questions in the Goethe Hören format. Show text shows it sooner, and the page says the answers then count as reading:
   only a text heard and kept hidden to its last answer is Hören evidence.
 - **The outside path:** a curated list per level (DW *Nicos Weg* A1-B1, Easy German, *Slow German*, *Deutsch – warum
-  nicht?*, *Langsam gesprochene Nachrichten*, *Tagesschau in 100 Sekunden*, ARD Mediathek…), each with **Log time**.
+  nicht?*, *Langsam gesprochene Nachrichten*, *Tagesschau in 100 Sekunden*, ARD Mediathek…), each with **Log time**:
+  at most 4 hours an entry, the same item a second time in a day only when you say to add more, and the latest entries
+  listed under it with Undo.
 - Logged minutes count toward the hour target and the projected date.
 
 ## 8. Progress and the road to C1

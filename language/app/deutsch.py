@@ -1358,6 +1358,8 @@ class DeutschAPI:
                     rec = (st.get("podcast") or {}).get(e["pod"])
                     if not rec or not rec.get("minutes") or rec["ts"] != e["ts"]:
                         continue
+                if e.get("logged") and not any(x.get("id") == e["logged"] for x in st.get("logged") or []):
+                    continue  # (time logged by hand and taken back since)
                 mins = re.search(r"· (\d+(?:\.\d+)?) min$", det)
                 rows.append({"kind": "input", "start": e["ts"], "end": e["ts"], "title": "Listening & reading",
                              "detail": re.sub(r" · \d+(?:\.\d+)? min$", "", det), "own": float(mins.group(1)) if mins else None,
@@ -2668,8 +2670,8 @@ class DeutschAPI:
                              "editor": self.editor_status(),  # (what changed without them: the Cards page lists it, with Undo)
                              "upkeep": self.upkeep_status(st),
                              "levelling": {"running": self.classifying, "error": self.classify_error}}
-            if path == "resources":
-                return 200, _read_json(self.root / "resources.json", {"levels": {}})
+            if path == "resources":  # (with the time logged there lately, newest first: each can be taken back)
+                return 200, {**_read_json(self.root / "resources.json", {"levels": {}}), "logged": (st.get("logged") or [])[-10:][::-1]}
             if path == "podcast":
                 cat = self.podcast()
                 used = {u for s in cat["seasons"] for x in s["lessons"] for u in x.get("units", []) if u in self.meta}
@@ -3564,14 +3566,32 @@ class DeutschAPI:
                     if got:  # (a report another window already made credits nothing: no rewrite)
                         self.save(st)
                     return 200, {"ok": True, "credited": got}
-                # Minutes as such: a page from before the clock, or time logged by hand (input.js: "I listened 20 min")
+                # Minutes as such: a page from before the clock, or time logged by hand (input.js: "I listened 20 min").
+                # Logged by hand, each is kept in state.json "logged" (the newest 100), so it can be taken back (undo: its
+                # id) and the same thing logged twice in a day is refused unless they say again (a double click, two windows).
+                logged = st.get("logged") or []
+                if req.get("undo"):
+                    e = next((x for x in logged if x.get("id") == req["undo"]), None)
+                    if e:  # (taken back twice: nothing more)
+                        logged.remove(e)
+                        self.add_minutes(st, e["kind"], -e["minutes"], e["day"])
+                        self.log("input", f"{e['what']} · taken back", logged=e["id"], undo=True)
+                        self.save(st)
+                    return 200, {"hours": self.hours(st), "logged": logged[-10:][::-1]}
                 kind = req.get("kind") if req.get("kind") in studytime.KINDS else "study"
                 minutes = max(0.0, min(240.0, float(req.get("minutes") or 0)))
+                what = " ".join(str(req.get("what") or "").split())[:120]
+                same = next((x for x in logged if what and x.get("what") == what and x.get("day") == _today()), None)
+                if same and not req.get("again"):
+                    return 409, {"error": f"{what}: {fmt_dur(same['minutes'])} already logged today.", "same": same}
                 self.add_minutes(st, kind, minutes)
-                if req.get("what"):
-                    self.log("input", f"{req['what']} · {round(minutes)} min")
+                e = None
+                if what and minutes > 0:
+                    e = {"id": uuid.uuid4().hex[:10], "ts": _now(), "day": _today(), "kind": kind, "minutes": round(minutes, 1), "what": what}
+                    st["logged"] = (logged + [e])[-100:]
+                    self.log("input", f"{what} · {round(minutes)} min", logged=e["id"])  # (Done today: while it stands)
                 self.save(st)
-                return 200, {"hours": self.hours(st)}
+                return 200, {"hours": self.hours(st), **({"saved": e, "logged": st["logged"][-10:][::-1]} if e else {})}
             if path == "evidence":
                 if req.get("skill") in SKILLS:
                     self._evidence(st, req["skill"], float(req.get("band") or 0), req.get("src") or "")

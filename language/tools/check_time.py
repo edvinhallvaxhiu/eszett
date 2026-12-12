@@ -2,7 +2,7 @@
 progress folder: a stretch reported by two windows, or sent again after a failure, counts once; only what's new in an
 overlap counts; a page's clock running ahead is shifted, the future and very old reports aren't credited, midnight
 splits a stretch; "browse" is kept apart from the learning minutes and the projections; minutes as such (an older page,
-time logged by hand) still count; every review answer is logged with its time and whether it was spoken; old progress
+time logged by hand) still count, and time logged by hand is kept, refused the same day twice unless asked, taken back; every review answer is logged with its time and whether it was spoken; old progress
 without the new files reads as before. The page's clock (node): what counts as engaged for each kind, focus, hidden
 windows with and without audio, waiting on Claude and reading the answer, the route's kind, retrying a failed report.
 
@@ -149,6 +149,7 @@ def check_api():
         code, r = de.get("state", {})
         tt = r["today_time"]
         check("old progress reads as before", code == 200 and tt["minutes"] == {"review": 82, "study": 61}, str(tt))
+        check("…no time logged by hand yet: none listed", de.get("resources", {})[1]["logged"] == [] and "logged" not in de.state())
 
         now = time.time()
         rep = {"spans": [[now - 120, now - 60, "review"], [now - 60, now, "browse"]], "now": now}
@@ -170,6 +171,22 @@ def check_api():
         code, r = de.post("time", {"kind": "input", "minutes": 20, "what": "a podcast"})
         st = de.state()
         check("minutes as such still count (an older page, time logged by hand)", st["time"][today].get("input") == 20)
+        # Time logged by hand (input.js Log time): kept so it can be taken back, the same thing twice in a day only on purpose
+        first = r.get("saved") or {}
+        check("…kept, and the answer says what was saved", code == 200 and first.get("minutes") == 20 and first.get("what") == "a podcast"
+              and de.state()["logged"] == [first] and r["logged"] == [first], str(r))
+        code, r = de.post("time", {"kind": "input", "minutes": 15, "what": "a podcast"})
+        check("…the same thing again today: refused, nothing added", code == 409 and "already logged today" in r["error"]
+              and de.state()["time"][today]["input"] == 20, f"{code} {r}")
+        code, r = de.post("time", {"kind": "input", "minutes": 300, "what": "a podcast", "again": True})
+        check("…again on purpose: added, and the toast's minutes are what the server kept (4 h, not 5)", code == 200 and r["saved"]["minutes"] == 240
+              and de.state()["time"][today]["input"] == 260 and [x["id"] for x in r["logged"]] == [r["saved"]["id"], first["id"]], f"{code} {r}")
+        code, r = de.post("time", {"undo": r["saved"]["id"]})
+        de.post("time", {"undo": "nonesuch"})
+        check("…taken back: its minutes off, its entry gone; an unknown one changes nothing", code == 200 and de.state()["time"][today]["input"] == 20
+              and [x["id"] for x in r["logged"]] == [first["id"]] and de.get("resources", {})[1]["logged"] == [first], str(r))
+        rows = [x for x in de.done_today(de.state(), de.cards())["rows"] if x["kind"] == "input"]
+        check("…Done today: the entry that stands, not the one taken back", len(rows) == 1 and rows[0]["detail"] == "a podcast" and rows[0]["minutes"] == 20, str(rows))
         code, r = de.post("time", {"kind": "browse", "minutes": 1})
         check("…browse minutes too, apart", abs(de.state()["browse"][today] - 31) < 0.02)
         check("clock.json keeps the union", [x[2] for x in json.loads((prog / "clock.json").read_text())["days"][today]] == ["browse", "study", "browse", "review", "browse"])

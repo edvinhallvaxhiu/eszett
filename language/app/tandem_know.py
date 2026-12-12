@@ -1720,7 +1720,7 @@ def cat_readers(ag, level=None, **_):
              f"{input_href('listen', L, 'Im Café')} opens the form filled in (kind=read|listen, level, topic): they press its button.",
              "2. Their texts (below): one opens at #/de/input/<id>; its questions are its result, Submit sends them (get_result reader:<id>).",
              f"3. The {de.podcast().get('title') or 'podcast'} course, ticked when heard: {input_href(season=1)} puts it first, at a season.",
-             "4. Real German by level, outside links with Log time (their word, no result). Only a text's questions have a result."]
+             "4. Real German by level, outside links with Log time (their word, no result; each entry has Undo). Only a text's questions have a result."]
     xs = de._listing("readers")
     if xs:
         rows = answers(de, lambda r: str(r.get("where") or "").startswith("input:"), n=3000)
