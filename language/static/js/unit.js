@@ -864,7 +864,7 @@ function checkStep(body, ctx) {
   const best = d.status.best;
   body.innerHTML = `<section class="card check-intro">
       <div class="card-head"><h3>Unit check</h3>${d.status.mastered ? `<span class="chip ok">${ICONS.check}Passed · best ${Math.round(best * 100)}%</span>` : best ? `<span class="chip">best so far ${Math.round(best * 100)}%</span>` : ""}</div>
-      <p class="muted small">20 questions from this unit: its grammar and its words (type them in German, nouns with their article). 80% passes it and moves you on. You can take it as often as you like, or straight away if you already know this.</p>
+      <p class="muted small">20 questions from this unit: its grammar and its words (type them in German, nouns with their article). It's a test: no hints, and a wrong answer is only marked wrong; the keys and explanations come with your result. 80% passes it and moves you on. You can take it as often as you like, or straight away if you already know this; a retake after a fail asks first what the last try didn't.</p>
       <div class="row-gap"><button class="btn primary" type="button" id="start">Start the check</button></div></section>
     <div id="check-host"></div>`;
   $("#start").onclick = () => { $(".past-result", body)?.remove(); runCheck($("#check-host"), ctx); pageContext.changed(); };
@@ -877,7 +877,7 @@ function checkStep(body, ctx) {
   if (past) {
     const ok = past.score >= 0.8, pc = Math.round(past.score * 100);
     body.insertAdjacentHTML("afterbegin", pastResult({ score: past.score, ts: past.ts, missed: past.missed,
-      head: { pass: ok, text: ok ? "Check passed" : "Not passed: 80% passes", what: "Unit check" } }));
+      head: { pass: ok, text: ok ? "Check passed" : "Not passed: 80% passes", what: "Unit check" } }) + keysFold(past.wrong || []));
     setContext(ctx, "check", { note: `The learner is looking at the result of a check they took earlier: ${pc}%, ${ok ? "passed" : "not passed"}${past.missed?.length ? `; points it missed: ${past.missed.join(", ")}` : ""}.` });
   }
 }
@@ -886,6 +886,20 @@ function checkStep(body, ctx) {
 // app doesn't lose it: {q: [[g, e] a grammar exercise | [-1, w] a word], r: [results]}. Gone once finished or reset.
 // (Test out's Check has its own: neither one reopens as the other, and the Check tab's dot is the regular one's)
 const CHECK_KEY = (id, testout = false) => `de-check:${id}${testout ? ":testout" : ""}`;
+// The questions of the last try that failed (or was started over), per unit, either Check: the next try draws first from
+// the others, so a retake isn't the questions whose keys its result just showed (where the unit has enough of them).
+// (this learner's own: another profile in this browser has its own tries)
+const CHECK_SEEN = (id) => ownKey(`check-seen:${id}`);
+/** A Check's wrong answers with their keys, as its result shows them (it is a test: none while it runs). rows: [{topic,
+    item, answer, expected, explain?, judge?}] (judge: Claude's word on a disputed one). */
+function keysFold(rows) {
+  if (!rows.length) return "";
+  const row = (x) => `<li class="check-key"><div class="muted small">${esc(x.topic || "")}</div><div class="de-text">${esc(x.item || "")}</div>
+    <div class="small">You: <span class="de-text">${esc(x.answer || "—")}</span></div>
+    <div class="ex-answer">Answer: <b class="de-text">${esc(x.expected || "")}</b> ${x.expected ? sayBtn(String(x.expected).replace(/ \| /g, " … ")) : ""}</div>
+    ${x.explain ? `<div class="ex-explain">${renderMarkdown(x.explain, { wordsOnly: true })}</div>` : ""}${x.judge ? `<div class="judge bad"><b>Claude:</b> ${esc(x.judge)}</div>` : ""}</li>`;
+  return fold(`${rows.length === 1 ? "The one" : `The ${rows.length}`} you missed, with the keys`, `<ol class="check-keys">${rows.map(row).join("")}</ol>`, { open: true, cls: "check-keys-fold" });
+}
 
 function runCheck(host, ctx, testout = false, resumed = false) {
   const { u, id } = ctx;
@@ -893,17 +907,18 @@ function runCheck(host, ctx, testout = false, resumed = false) {
   const intro = host.closest(".unit-body").querySelector(".check-intro, .testout-intro");
   if (intro) intro.hidden = true;
   const item = ([g, k]) => {
-    if (g >= 0) { const ex = u.grammar[g]?.exercises[k]; return ex && { ex, topic: u.grammar[g].title }; }
+    if (g >= 0) { const ex = u.grammar[g]?.exercises[k]; return ex && { ex, topic: u.grammar[g].title, point: u.grammar[g].id }; }
     const w = u.words[k];
     return w && { ex: { type: "translate", prompt: `${w.en}${w.pos === "noun" ? " (with article)" : ""}`, answers: answersFor(w.de) }, topic: "Wortschatz" };
   };
   const key = CHECK_KEY(id, testout);
   let saved = store.get(key);
   if (saved && !(saved.q?.length && saved.q.every((q) => item(q)))) saved = null; // (the unit changed under it: start afresh)
-  const pick = (arr, n) => [...arr].sort(() => Math.random() - 0.5).slice(0, n);
+  const seen = new Set((store.get(CHECK_SEEN(id)) || []).map(String)); // ("g,k": the last failed try's questions)
+  const pick = (arr, n, as = (x) => x) => { const xs = [...arr].sort(() => Math.random() - 0.5), old = (x) => seen.has(String(as(x))); return [...xs.filter((x) => !old(x)), ...xs.filter(old)].slice(0, n); };
   const q = saved?.q || [
     ...pick(u.grammar.flatMap((g, gi) => g.exercises.map((_, k) => [gi, k])), 12),
-    ...pick(u.words.map((w, k) => [w, k]).filter(([w]) => w.pos !== "num"), 8).map(([, k]) => [-1, k]),
+    ...pick(u.words.map((w, k) => [w, k]).filter(([w]) => w.pos !== "num"), 8, ([, k]) => [-1, k]).map(([, k]) => [-1, k]),
   ];
   const items = q.map(item);
   const results = q.map((_, i) => saved?.r?.[i] || null);
@@ -923,9 +938,9 @@ function runCheck(host, ctx, testout = false, resumed = false) {
   const list = $(".check-list", host);
   items.forEach((it, i) => {
     const h = document.createElement("div"); list.appendChild(h);
-    exercise(h, { ...it.ex, explain: undefined }, { n: i + 1, seed: i + 5, topic: it.topic, restore: results[i], onResult: (r) => {
+    exercise(h, { ...it.ex, explain: undefined }, { n: i + 1, seed: i + 5, topic: it.topic, restore: results[i], test: true, onResult: (r) => {
       if (results[i] && !r.judged) return;
-      results[i] = { ok: r.ok, answer: r.answer, judged: !!r.judged, expected: r.expected, item: r.item };
+      results[i] = { ok: r.ok, answer: r.answer, judged: !!r.judged, expected: r.expected, item: r.item, ...(r.explain && !r.ok ? { judge: r.explain } : {}) };
       keep();
       count();
       pageContext.changed();
@@ -935,6 +950,7 @@ function runCheck(host, ctx, testout = false, resumed = false) {
   $("#check-reset").onclick = async () => {
     if (results.some(Boolean) && !(await confirmDialog({ title: "Start the check over?", body: "Your answers so far are cleared and you get new questions.", ok: "Start over", danger: true }))) return;
     store.set(key, null);
+    store.set(CHECK_SEEN(id), q);
     render(ctx.view, id, testout ? "testout" : "check");
   };
   $("#finish").onclick = async () => {
@@ -942,11 +958,19 @@ function runCheck(host, ctx, testout = false, resumed = false) {
     const missed = [...new Set(results.map((r, i) => (!r?.ok ? items[i].topic : null)).filter(Boolean))];
     // (each answer it got wrong, what was asked, what they wrote and the key, for Tandem's teacher: get_result check:)
     // (what was asked: a word-order exercise has no prompt, only its words, as common.js says it)
-    const wrong = results.map((r, i) => (r?.ok ? null : { item: r?.item || items[i].ex.prompt || (items[i].ex.words || []).join(" / "), answer: r?.answer ?? "", expected: r?.expected ?? (items[i].ex.answers || [])[0] ?? "", topic: items[i].topic })).filter(Boolean);
-    const r = await de(`unit/${id}/check`, { score, missed_topics: missed, right, n: items.length, wrong, secs: Math.round(pageSecs(host) - from), ...(testout ? { testout: true } : {}) });
+    const miss = (r, i) => ({ item: r?.item || items[i].ex.prompt || (items[i].ex.words || []).join(" / "), answer: r?.answer ?? "", expected: r?.expected ?? (items[i].ex.answers || [])[0] ?? "", topic: items[i].topic });
+    const wrong = results.map((r, i) => (r?.ok ? null : miss(r, i))).filter(Boolean);
+    // (and every answer, right or wrong, under its rule: a rule's "lately" counts the Check's right answers too)
+    const each = results.map((r, i) => ({ i, ok: !!r?.ok, topic: items[i].topic, ...(items[i].point ? { point: items[i].point } : {}) }));
+    const r = await de(`unit/${id}/check`, { score, missed_topics: missed, items: each, right, n: items.length, wrong, secs: Math.round(pageSecs(host) - from), ...(testout ? { testout: true } : {}) });
     store.set(key, null);
+    store.set(CHECK_SEEN(id), r.passed ? null : q);
     paintClear(ctx.view, id, r.status);
-    if (testout) return render(ctx.view, id, "testout");
+    const keys = keysFold(results.map((r, i) => (r?.ok ? null : { ...miss(r, i), explain: items[i].ex.explain, judge: r?.judge })).filter(Boolean));
+    if (testout) { // (its part's card, drawn again, shows them under it)
+      await render(ctx.view, id, "testout");
+      return $('.testout-part[data-part="check"]', ctx.view)?.insertAdjacentHTML("beforeend", keys);
+    }
     ctx.result = true;
     window.scrollTo(0, 0);
     host.closest(".week-body").scrollTop = 0;
@@ -958,7 +982,7 @@ function runCheck(host, ctx, testout = false, resumed = false) {
       <div class="row-gap">${r.passed
         ? `${r.level_done ? `<a class="btn primary next-step" href="#/de/level/${r.level_done}">Take the Prüfung ${r.level_done} ${ICONS.arrowRight}</a>` : ""}${r.next ? `<a class="btn next-step ${r.level_done ? "" : "primary"}" href="#/de/unit/${r.next}">Next unit ${ICONS.arrowRight}</a>` : `<a class="btn next-step" href="#/de/path">The course</a>`}`
         : `<button class="btn primary" id="again">Try again</button><a class="btn" href="#/de/unit/${id}/grammar">Back to the grammar</a>`}</div>
-    </section>`;
+    </section>${keys}`;
     $("#again", host)?.addEventListener("click", () => render(ctx.view, id, "check"));
     // (the check is over: the teacher reads its result, not "taking the check", nor an exam to keep answers from)
     setContext(ctx, "check", { note: `The learner finished the check: ${Math.round(score * 100)}%, ${right} of ${items.length} right, ${r.passed ? "passed" : "not passed"}${missed.length ? `; points it missed: ${missed.join(", ")}` : ""}.` });
@@ -971,7 +995,7 @@ function runCheck(host, ctx, testout = false, resumed = false) {
 // For a learner who knows the unit already: its Check, a short conversation on the mission's first goals, a short text on
 // its writing task. All three passed: the unit is clear and its words go into Review as known (deutsch.py _testout_settle).
 const PART = {
-  check: ["target", "The Check", "20 questions on the unit's grammar and words. 80% passes.", "Go over the grammar and words, then try again."],
+  check: ["target", "The Check", "20 questions on the unit's grammar and words, as a test: the keys come with your result. 80% passes.", "Go over the grammar and words, then try again."],
   speak: ["mic", "A short conversation", "5 to 8 turns on the unit's mission, reaching its first goals, with few mistakes on the unit's grammar.", "Try the unit's Speak step first, then again."],
   write: ["pencil", "A short text", "", "Look at the unit's grammar again, then write it once more."],
 };

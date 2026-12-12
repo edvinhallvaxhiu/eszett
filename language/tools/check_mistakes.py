@@ -295,6 +295,18 @@ def check_records(de, prog):
     de.post("grammar/a1-08/dativ-praepositionen/fresh/answer", {"i": 0, "ok": False, "topic": "Präposition mit"})
     check(de.state()["mistakes"]["Präposition mit"].get("pts") == {"dativ-praepositionen": 1}, "…a rule's fresh exercise too")
 
+    # Claude's "that's right too" on a wrong answer takes back the slip it counted; its "wrong too" adds nothing.
+    de.post("unit/a1-08/answer", {"key": "dativ-praepositionen:5", "ok": False, "topic": "Dativ"})
+    de.post("unit/a1-08/answer", {"key": "dativ-praepositionen:5", "ok": True, "topic": "Dativ", "judged": True})
+    m = de.state()["mistakes"]["Dativ"]
+    check(m["n"] == 1 and m.get("pts") == {"dativ-praepositionen": 1} and len(m["hits"]) == 1 and [t[1] for t in m["tries"]] == [0, 1],
+          f"a unit exercise judged right after all: its slip taken back, a right try counted ({m})")
+    de.post("unit/a1-08/answer", {"key": "dativ-praepositionen:6", "ok": False, "topic": "Dativ"})
+    de.post("unit/a1-08/answer", {"key": "dativ-praepositionen:6", "ok": False, "topic": "Dativ", "judged": True})
+    check(de.state()["mistakes"]["Dativ"]["n"] == 2, "…judged wrong too: counted once, not twice")
+    de.post("grammar/a1-08/dativ-praepositionen/fresh/answer", {"i": 0, "ok": True, "topic": "Präposition mit", "judged": True})
+    check("Präposition mit" not in de.state()["mistakes"], "…a rule's fresh exercise too (its one slip taken back, the entry gone)")
+
 
 def check_claude_paths(de, prog):
     """Claude's answers, faked: the point it names is kept when it was offered, and the topic decides otherwise."""

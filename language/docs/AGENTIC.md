@@ -758,7 +758,7 @@ id, the cheat-sheet blocks that cover it, `tandem_know.sheet_blocks`), its Exerc
 types and its Use it tasks, how many answered and right), its More practice (its other authored exercises and what Write
 10 more wrote, each answered and right) and its page's practice (`generated/fresh.json`: the set, answered, earlier sets),
 each with its address; and a head on the order, the 80% mark, what moves the section, the exercises' aids (Hint, Skip,
-Back, "I think mine is right too") and the rule's own page. Addresses: `#/de/unit/<id>/grammar?g=<rule>&part=exercises|more`
+Back, "I think mine is right too", which, upheld, takes back the slip it counted: `_exercise_mistake`) and the rule's own page. Addresses: `#/de/unit/<id>/grammar?g=<rule>&part=exercises|more`
 (`tandem_know.GRAMMAR_PARTS`; unit.js opens that half, the More practice fold open and brought into view when out of
 view, once; in Tandem the learner's own switch moves the card's address with it, `replaceState`), the Grammar page, a
 sheet at a block (`?block=`, sheets.js scrolls to it), a block's practice with a run's size and order for that visit and
@@ -868,7 +868,10 @@ R44). The map gives them two lines: the Check (20 questions drawn afresh, 12 gra
 mixed reviews after every fourth unit of a level, a level's Prüfung by its parts (it places nothing), practice tests, and
 their lookups. The planner's prompt no longer offers a level test to place a learner, and names the mixed reviews' place.
 `get_unit check`: what the Check is, by unit.js's own draw (`CHECK_GRAMMAR`, `CHECK_WORDS`, checked against `runCheck`): from
-all of the unit's grammar exercises, its words never a number, no explanation while it runs, Finish at 20, kept in the
+all of the unit's grammar exercises, its words never a number, a retake after a failed try asking first what that try didn't
+(`CHECK_SEEN`, in the browser), a test while it runs (marked right or wrong, no key, explanation, hint or English line: those
+come with the result, its wrong answers with their keys; common.js `exercise` with `test`, whose context gives the teacher no
+key either), Finish at 20, kept in the
 browser unfinished, Start over, retakes, that passing moves the current unit on and may offer the Prüfung; its tries, best,
 passed, and its last three results each with the address that shows it (`?try=`) and its id. `get_unit testout`: for a unit
 not clear (on a clear one the page says there's nothing to test out of, and `open_page` refuses it), its Check is the unit's,
@@ -889,7 +892,8 @@ exercise, which has no prompt, its words, as common.js names it; `wrong_lines` p
 the key and its point, clipped as `log_answer` clips; on the last `TRIES_WRONG` tries; unit.js and path.js send them); a
 Prüfung set's tries (`levels.<L>.sets.<id>.tries`, the last `EXAM_TRIES`) keep right, total, secs, whether time ran out and
 the answers picked, which the lookup reads against the content; a mixed review's items name their rule (`point`,
-`<unit>/<id>`), kept on each answer (`log_answer`'s `point`); a practice test's line names its attempt. Reports: "Check,
+`<unit>/<id>`), kept on each answer (`log_answer`'s `point`), and its end, like a Check's, counts each answer, right or wrong,
+under its rule (`_items_mistakes`); a practice test's line names its attempt. Reports: "Check,
 <unit>: 70% (14 of 20 right), not passed (80% passes); points it missed: Verben, words (der Tisch)" with its time and
 `check:<unit>@<when>`; Test out's Check says so, and any Test out part ends with what is still to pass, the one that settles it
 with the unit clear and its words in Review; "Prüfung A1, its written test: …" (`level:<L>@<when>`), "Prüfung A1, the Lesen set

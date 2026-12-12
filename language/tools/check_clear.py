@@ -108,6 +108,8 @@ def main():
     try:
         with tempfile.TemporaryDirectory() as tmp:
             run(Path(tmp), fake)
+        with tempfile.TemporaryDirectory() as tmp:
+            run_tries(Path(tmp))
     finally:
         claude_json.ask, claude_json.CLAUDE, voice.Talk.warm = real_ask, real_cli, real_warm
     print(f"\n{failed} failed")
@@ -423,6 +425,51 @@ def run(prog, fake):
         uc = de2._unclear_line(st)
         check("the note picks the oldest unit with a step to do today (not words alone)", uc and uc["pick"]["step"] != "words"
               and (uc["review"] or uc["pick"]["todo"] != ["words"]), str(uc))
+
+
+def run_tries(prog):
+    """A Check and a mixed review record every answer, right ones too, each under its own rule (the item's point), so a
+    rule's "lately" can mend there; a page from before (missed topics only) counts as it did."""
+    de = deutsch.DeutschAPI(ROOT / "content", Hub(), prog=prog, stt=NoSTT(), profile={"id": "t3", "name": "T3"})
+    st = de.state()
+    de.save(st)
+    uid = "a1-03"
+    g0 = de.unit(uid)["grammar"][0]
+    T = g0["title"]
+    items = [{"i": 0, "ok": True, "topic": T, "point": g0["id"]}, {"i": 1, "ok": False, "topic": T, "point": g0["id"]},
+             {"i": 2, "ok": False, "topic": T, "point": g0["id"]}, {"i": 3, "ok": False, "topic": "Wortschatz"}]
+    de.post(f"unit/{uid}/check", {"score": 0.25, "missed_topics": [T, "Wortschatz"], "items": items})
+    m = de.state()["mistakes"]
+    check("a Check: each wrong answer counted, under its rule", m[T]["n"] == 2 and m[T].get("pts") == {g0["id"]: 2} and m["Wortschatz"]["n"] == 1
+          and "pts" not in m["Wortschatz"], json.dumps(m)[:300])
+    check("…and its right answer too (after the slips beside it), under its rule", sorted(t[1] for t in m[T]["tries"]) == [0, 0, 1]
+          and all(t[2:] == [g0["id"]] for t in m[T]["tries"]), str(m[T]["tries"]))
+    lately = lambda: next(r["lately"] for r in de.top_mistakes(de.state(), n=50) if r["point"] == g0["id"])
+    before = lately()
+    de.post(f"unit/{uid}/check", {"score": 1.0, "missed_topics": [], "items": [{"i": i, "ok": True, "topic": T, "point": g0["id"]} for i in range(4)]})
+    after = lately()
+    check("…so a later Check all right mends the rule's lately", before == {"wrong": 2, "of": 3} and after == {"wrong": 2, "of": 7} and de.state()["mistakes"][T]["n"] == 2,
+          f"{before} {after}")
+    # a mixed review: its items' points are "<unit>/<id>", checked against the units it covers
+    mp = next(u for u in de.mix_points() if de.order.index(u) >= de.order.index(uid))
+    it = next(x for x in de.mix(de.state(), mp)["items"])
+    gid = it["point"].split("/")[1]
+    st = de.state()
+    st["mistakes"] = {}
+    de.save(st)
+    de.post(f"mix/{mp}", {"score": 0.5, "missed_topics": [it["topic"]], "items": [
+        {"i": 0, "ok": False, "topic": it["topic"], "point": it["point"]}, {"i": 1, "ok": True, "topic": it["topic"], "point": it["point"]},
+        {"i": 2, "ok": False, "topic": it["topic"], "point": "zz-99/nope"}]})
+    m = de.state()["mistakes"][it["topic"]]
+    check("a mixed review: each answer counted, right ones too, under its rule (a point it doesn't cover: none)", m["n"] == 2 and m.get("pts") == {gid: 1}
+          and sorted(t[1] for t in m["tries"]) == [0, 0, 1], json.dumps(m)[:300])
+    st = de.state()
+    st["mistakes"] = {}
+    de.save(st)
+    de.post(f"mix/{mp}", {"score": 0.5, "missed_topics": ["Dativ"]})
+    de.post(f"unit/{uid}/check", {"score": 0.5, "missed_topics": ["Dativ"]})
+    check("a page from before (missed topics only): a wrong answer per topic, as it was", de.state()["mistakes"]["Dativ"]["n"] == 2)
+    de.shutdown(stt=False)
 
 
 if __name__ == "__main__":

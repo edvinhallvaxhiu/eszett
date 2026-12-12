@@ -11,7 +11,9 @@ wrong answer is a mistake on the block's title, with no point.
 
 The file:
   {"level" (a level's sheet) or "sheet" (a topic sheet's id), "block",
-   "questions": [{id, ex, point, added, tries, right, history: [{ts, answer, ok, run, judged?, card?}]}],
+   "questions": [{id, ex, point, added, tries, right, history: [{ts, answer, ok, run, judged?, card?, counted?}]}],
+   (counted: what a wrong answer counted as a mistake, its receipt, which a "right too" from Claude takes back; ex's
+   unchecked: written when its key couldn't be read once more, DeutschAPI._checked_exercises)
    "run": {id, started, answers: {qid: {ok, answer, ts}}}, "runs": [{id, started, ended}] (the runs before this one),
    "dropped": [what deleted questions tested (ident), so Claude doesn't write them again]}
 A question's tries and right count every answer it has had: its history keeps only the last HISTORY_MAX. (Files from
@@ -339,6 +341,9 @@ class SheetPractice:
                 if isinstance(e, dict) and _valid_exercise(e) and not keys(e) & have and not copies(e, exs) and len(items) < n:
                     items.append(e)
                     have |= keys(e)
+        # (each read once more against its key before it's kept: DeutschAPI._checked_exercises)
+        items = self.de._checked_exercises(items, f"{name}, block \"{b['title']}\" ({b.get('subtitle', '')}), at {L} level"
+                                           + (f"; its grammar points: {', '.join(g['title'] for _, _, g in pts)}" if pts else ""))
         if not items:
             raise RuntimeError("Claude didn't write any usable questions. Try again.")
         with self.de.lock:  # (saved against the bank as it is now: questions may have been deleted or added meanwhile)
@@ -360,9 +365,10 @@ class SheetPractice:
     def answer(self, sid, bid, req, st):
         """One answer: kept in the question's history and the run's answers. judged: Claude's word on the answer just
         given (common.js "I think mine is right too"), which replaces its result instead of adding an answer. For the
-        grammar point, a judged-right answer counts as a right try (the wrong one before it stays counted, as everywhere
-        in the course); a judged-wrong one adds nothing (that mistake is counted already). A question with no grammar
-        point of the block's (none, or one it no longer lists) counts it as a mistake on the block's title instead."""
+        grammar point, a judged-right answer takes back what the wrong one before it counted (its receipt, "counted" on
+        that answer: DeutschAPI._mistake_back; the key was too narrow, not the learner wrong) and counts a right try; a
+        judged-wrong one adds nothing (that mistake is counted already). A question with no grammar point of the block's
+        (none, or one it no longer lists) counts it as a mistake on the block's title instead."""
         sheet, b = self.block(sid, bid)
         sid = sheet["id"]
         data = self.load(sid, bid)
@@ -374,8 +380,9 @@ class SheetPractice:
         ok, answer, t, run = bool(req.get("ok")), str(req.get("answer") or "")[:300], int(_now()), data["run"]["id"]
         h = q.setdefault("history", [])
         last = h[-1] if h else None
-        count, s = True, self.stats(q)
+        count, s, back = True, self.stats(q), None
         if req.get("judged") and last and last.get("run") == run and not last.get("ok"):
+            back = last.pop("counted", None) if ok else None
             last.update(ok=ok, judged=True)
             q.update(tries=s["tries"], right=s["right"] + ok)
             count = ok
@@ -396,20 +403,22 @@ class SheetPractice:
                 if cid:
                     last["card"] = cid
         data["run"]["answers"][q["id"]] = {"ok": ok, "answer": answer, "ts": t}
+        ref = q.get("point") or ""
+        g = next((g for r, _, g in self.points(b) if r == ref), None)
+        src, key = f"sheet:{sid}-{bid}", f"sheet:{sid}-{bid}:{q['id']}:{run}:{q['tries']}:{'ok' if ok else 'x'}"
+        if back:
+            self.de._mistake_back(st, back)
+        if count:  # it counts for the grammar point, like a rule's own exercises (no point for it: a block of phrases or
+            # words, or a question saved before the block had one, or whose point went: a mistake on what the block is about)
+            r = self.de._mistake(st, g["title"], ok=ok, src=src, point=g["id"], key=key) if g else self.de._mistake(st, _plain(b["title"]), ok=ok, src=src, key=key)
+            if r and not ok:
+                last["counted"] = r  # (what a "right too" from Claude takes back)
+        if back or count:
+            self.de.save(st)
         self.save(sid, bid, data)
         # (Tandem's practice on this sheet, for its Submit. Claude's word on the answer just given is that answer's verdict:
         # Tandem folds it into the answer of the same question in this run, as for every page: log_answer's judged)
         self.de.log_answer(f"sheet:{sid}/{bid}", ok, {**req, "topic": req.get("topic") or _plain(b["title"])}, key=f"{q['id']}:{run}")
-        ref = q.get("point") or ""
-        g = next((g for r, _, g in self.points(b) if r == ref), None)
-        src, key = f"sheet:{sid}-{bid}", f"sheet:{sid}-{bid}:{q['id']}:{run}:{q['tries']}:{'ok' if ok else 'x'}"
-        if g and count:  # it counts for the grammar point, like a rule's own exercises
-            self.de._mistake(st, g["title"], ok=ok, src=src, point=g["id"], key=key)
-            self.de.save(st)
-        elif count and not g:  # (no point for it: a block of phrases or words, or a question saved before the block had
-            # one, or whose point went: a mistake on what the block is about)
-            self.de._mistake(st, _plain(b["title"]), ok=ok, src=src, key=key)
-            self.de.save(st)
         return {"question": {**q, **self.stats(q)}}
 
     @staticmethod

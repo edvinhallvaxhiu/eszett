@@ -571,7 +571,7 @@ export function pageSecs(el) {
 }
 export function exerciseContext() {
   if (!activeEx?.host?.isConnected || activeEx.host.closest("[inert]")) return null;
-  const { ex, topic, answer, ok } = activeEx;
+  const { ex, topic, answer, ok, test } = activeEx;
   const asked = ex.prompt || (ex.words || []).join(" / ");
   const out = { exercise: `${TYPE_LABEL[ex.type] || ex.type}: ${asked}`.slice(0, 500), rule: topic || "" };
   if (ex.options) out.options = ex.options.join(" / ");
@@ -579,7 +579,7 @@ export function exerciseContext() {
   else {
     out.their_answer = String(answer).slice(0, 500);
     out.result = ok ? "right" : "wrong";
-    out.key = ex.type === "choice" ? ex.options[ex.answer] : ex.type === "free" ? ex.model : (ex.answers || []).join(" / ");
+    if (!test) out.key = ex.type === "choice" ? ex.options[ex.answer] : ex.type === "free" ? ex.model : (ex.answers || []).join(" / ");
   }
   return out;
 }
@@ -615,11 +615,15 @@ document.addEventListener("input", (e) => {
   grow(ta);
 });
 
-/** Render one exercise into host. onResult({ok, answer, judged, topic, item, expected}) once it's checked (item: what it
-    asked; expected: its key). Returns {focus, check}. */
-export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered = null, restore = null } = {}) {
+/** Render one exercise into host. onResult({ok, answer, judged, topic, item, expected, explain?, better?}) once it's
+    checked (item: what it asked; expected: its key; explain, better: Claude's word on a disputed one, in a test). test:
+    a test's item (a unit's Check): no Hint, no English line under a gap, and a wrong answer is marked wrong without its
+    key or explanation, nor a choice's right option (the test's result shows them); its dispute says only Claude's
+    verdict, and the teacher's context never has its key. Returns {focus, check}. */
+export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered = null, restore = null, test = false } = {}) {
   host.classList.add("ex");
-  const label = `<div class="ex-top"><span class="eyebrow">${[n, ex.type === "choice" ? "" : TYPE_LABEL[ex.type]].filter(Boolean).join(" · ")}</span>${ex.hint ? `<button class="hint-btn" type="button">Hint</button>` : ""}</div>`;
+  // (unchecked: one Claude wrote whose key couldn't be read once more before it was saved, deutsch.py _checked_exercises)
+  const label = `<div class="ex-top"><span class="eyebrow">${[n, ex.type === "choice" ? "" : TYPE_LABEL[ex.type], ex.unchecked ? "key not double-checked" : ""].filter(Boolean).join(" · ")}</span>${ex.hint && !test ? `<button class="hint-btn" type="button">Hint</button>` : ""}</div>`;
   let body = "";
   if (ex.type === "gap") {
     let k = 0;
@@ -636,13 +640,15 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
   } else {
     body = `<div class="ex-prompt">${renderMarkdown(ex.prompt, { wordsOnly: true })}</div><textarea ${GROW()} placeholder="${ex.type === "translate" ? "Auf Deutsch…" : "Your answer…"}"></textarea>`;
   }
-  host.innerHTML = `${label}${body}${ex.en && ex.type === "gap" ? `<div class="ex-en muted small">${esc(ex.en)}</div>` : ""}
+  host.innerHTML = `${label}${body}${ex.en && ex.type === "gap" && !test ? `<div class="ex-en muted small">${esc(ex.en)}</div>` : ""}
     <div class="ex-hint muted small" hidden>${esc(ex.hint || "")}</div>
     <div class="ex-foot">${ex.type !== "choice" ? `<button class="btn small primary ex-check" type="button">Check</button>` : ""}<span class="ex-result"></span></div>
     <div class="ex-more"></div>`;
   const result = $(".ex-result", host), more = $(".ex-more", host), checkBtn = $(".ex-check", host);
   let done = false;
-  const me = { host, ex, topic };
+  const me = { host, ex, topic, test };
+  // (a choice's options once picked: the pick right or wrong, and the right one shown too, except in a test)
+  const opt = (k, i, ok = i === ex.answer) => (k === i ? (ok ? "right" : "wrong") : !test && k === ex.answer ? "right" : "dim");
   const item = String(ex.prompt || (ex.words || []).join(" / ")).slice(0, 300);
   const activate = () => setActiveExercise(me);
   host.addEventListener("focusin", activate);
@@ -659,20 +665,28 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
     if (checkBtn) checkBtn.disabled = true;
     result.innerHTML = ok ? `<span class="ok-text">${ICONS.check} Richtig!</span>` : `<span class="bad-text">Not quite</span>`;
     const right = ex.type === "choice" ? ex.options[ex.answer] : ex.type === "free" ? ex.model : (ex.answers || [])[0];
-    more.innerHTML = `${!ok && ex.type !== "choice" && ex.type !== "free" ? `<div class="ex-answer">Answer: <b class="de-text">${esc(right)}</b> ${sayBtn(String(right).replace(/ \| /g, " … "))}${ex.type !== "gap" ? `<div class="small">${diffWords(answer, right)}</div>` : ""}</div>` : ""}
-      ${extra}${ex.explain ? `<div class="ex-explain">${renderMarkdown(ex.explain, { wordsOnly: true })}</div>` : ""}
-      ${!ok && ex.type !== "choice" && !judged ? `<button class="btn small ghost judge-btn" type="button">${ICONS.spark}I think mine is right too</button>` : ""}`;
+    more.innerHTML = `${!ok && !test && ex.type !== "choice" && ex.type !== "free" ? `<div class="ex-answer">Answer: <b class="de-text">${esc(right)}</b> ${sayBtn(String(right).replace(/ \| /g, " … "))}${ex.type !== "gap" ? `<div class="small">${diffWords(answer, right)}</div>` : ""}</div>` : ""}
+      ${extra}${ex.explain && !test ? `<div class="ex-explain">${renderMarkdown(ex.explain, { wordsOnly: true })}</div>` : ""}
+      ${!ok && !judged ? `<button class="btn small ghost judge-btn" type="button">${ICONS.spark}I think mine is right too</button>` : ""}`;
     $(".judge-btn", more)?.addEventListener("click", async (e) => {
       const b = e.currentTarget;
       b.disabled = true;
       b.innerHTML = `<span class="spark spin">${ICONS.spark}</span>Asking Claude…`;
       try {
-        const r = await job("judge", { type: ex.type, prompt: ex.prompt || ex.words?.join(" "), answers: ex.answers, answer, topic: ex.topic || topic || "" });
+        // (a choice goes with its options and the key's: one of the others may be right too)
+        const choice = ex.type === "choice";
+        const r = await job("judge", { type: ex.type, prompt: choice ? `${ex.prompt}\nOptions: ${ex.options.join(" / ")}` : ex.prompt || ex.words?.join(" "),
+          answers: choice ? [right] : ex.answers, answer, topic: ex.topic || topic || "" });
         b.remove();
-        more.insertAdjacentHTML("afterbegin", `<div class="judge ${r.correct ? "ok" : "bad"}">${r.correct ? `${ICONS.check} <b>Claude: that's right too.</b>` : `<b>Claude:</b>`} ${esc(r.explain)}${r.better && !r.correct ? `<div>Better: <b class="de-text">${esc(r.better)}</b></div>` : ""}</div>`);
+        more.insertAdjacentHTML("afterbegin", test // (in a test: the verdict only; why, and the key, come with its result)
+          ? `<div class="judge ${r.correct ? "ok" : "bad"}">${r.correct ? `${ICONS.check} <b>Claude: that's right too.</b>` : "<b>Claude: it isn't right.</b> Why comes with your result."}</div>`
+          : `<div class="judge ${r.correct ? "ok" : "bad"}">${r.correct ? `${ICONS.check} <b>Claude: that's right too.</b>` : `<b>Claude:</b>`} ${esc(r.explain)}${r.better && !r.correct ? `<div>Better: <b class="de-text">${esc(r.better)}</b></div>` : ""}</div>`);
         me.ok = r.correct;
-        if (r.correct) { host.classList.add("is-right"); host.classList.remove("is-wrong"); result.innerHTML = `<span class="ok-text">${ICONS.check} Richtig!</span>`; }
-        onResult?.({ ok: r.correct, answer, judged: true, topic: r.topic || topic, item, expected: right });
+        if (r.correct) {
+          host.classList.add("is-right"); host.classList.remove("is-wrong"); result.innerHTML = `<span class="ok-text">${ICONS.check} Richtig!</span>`;
+          $$(".option.wrong", host).forEach((o) => o.classList.replace("wrong", "right"));
+        }
+        onResult?.({ ok: r.correct, answer, judged: true, topic: r.topic || topic, item, expected: right, explain: r.explain || "", better: r.better || "" });
       } catch (err) { b.disabled = false; b.textContent = "Try asking again"; toast(err.message); }
     });
     onResult?.({ ok, answer, topic, judged, item, expected: right });
@@ -715,7 +729,7 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
   if (ex.type === "choice") $$(".option", host).forEach((b) => b.addEventListener("click", () => {
     if (done) return;
     const i = +b.dataset.i;
-    $$(".option", host).forEach((o, k) => o.classList.add(k === ex.answer ? "right" : k === i ? "wrong" : "dim"));
+    $$(".option", host).forEach((o, k) => o.classList.add(opt(k, i)));
     finish(i === ex.answer, ex.options[i]);
   }));
   if (ex.type === "order") {
@@ -729,7 +743,7 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
   if (restore) { // answered before (a check left and come back to): shown as answered, with what was typed or picked
     const a = String(restore.answer ?? "");
     if (ex.type === "gap") $$(".gap-in", host).forEach((inp, k) => { inp.value = a.split(" | ")[k] || ""; inp.classList.add(restore.ok ? "right" : "wrong"); });
-    else if (ex.type === "choice") { const i = ex.options.indexOf(a); $$(".option", host).forEach((o, k) => o.classList.add(k === ex.answer ? "right" : k === i ? "wrong" : "dim")); }
+    else if (ex.type === "choice") { const i = ex.options.indexOf(a); $$(".option", host).forEach((o, k) => o.classList.add(opt(k, i, !!restore.ok))); }
     else if (ex.type === "order") { $(".order-built", host).innerHTML = `<span class="tok">${esc(a)}</span>`; $(".order-pool", host).hidden = true; }
     else { const inp = $(".free-in", host); if (inp) { inp.value = a; grow(inp); } }
     finish(!!restore.ok, a, "", !!restore.judged);

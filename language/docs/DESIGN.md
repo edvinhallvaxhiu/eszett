@@ -58,12 +58,12 @@ Each unit is worked through in these steps:
 | Step | What you do | How it's checked |
 | --- | --- | --- |
 | **Words** | Meet the unit's words and phrases (audio, example sentence, article and plural), then they join the review queue | FSRS reviews, typed |
-| **Grammar** | A short explanation with tables and examples, then exercises: gaps, choices, word order, transformations, translations | Exact match with accepted answers. A miss you think is right goes to Claude to check |
+| **Grammar** | A short explanation with tables and examples, then exercises: gaps, choices, word order, transformations, translations | Exact match with accepted answers. A miss you think is right (a choice too) goes to Claude to check, told the point it practises: another wording passes only when it uses that structure correctly. When Claude agrees, the slip it counted is taken back |
 | **Read & listen** | The unit's dialogue or text, read aloud line by line (a dialogue in a voice for each speaker), with an English line under each one that you can hide. Listen only hides the text (a word can't be looked up then). Comprehension questions follow | Auto-checked: Hören evidence if the text was heard and stayed hidden to the last answer, none if it stayed hidden unheard, else Lesen |
 | **Sounds** (every A1 unit, a few at each later level) | Pronunciation focus (ü/ö, ch, r, final devoicing, word stress…): hear, repeat, Whisper transcribes you | The transcript matched against the target |
 | **Speak** | The mission's lines, the rescue phrases and the unit's dialogue said aloud; then a spoken mission with Claude in a role (receptionist, landlord, colleague, examiner) with goals to reach; then its corrected sentences said again, and a short talk (§4) | The drills: what Whisper heard against the sentence, on this Mac. The mission: Claude checks off the goals live, then a debrief |
 | **Write** | A writing task of the level's kind (A1: a text message; B2: an argued forum post or formal complaint; C1: a discussion contribution or a formal e-mail) | Claude's feedback against the Goethe criteria, with corrections and a rewrite |
-| **Check** | A mixed test of the unit's words and grammar, drawn from its exercises and words | ≥ 80% passes it and moves the current unit on |
+| **Check** | A mixed test of the unit's words and grammar, drawn from its exercises and words. It is a test: no hints and no English line under a gap, a wrong answer is marked wrong without its key, and the keys and explanations come with the result. A retake after a failed try draws first from the items that try didn't ask (a mixed review stays practice: keys as you go) | ≥ 80% passes it and moves the current unit on |
 
 **Unit clear.** A passed Check alone doesn't finish a unit: its words may not have settled yet. A unit is *clear* when each
 of its skills reaches its bar (`unit_skills`, `CLEAR_BARS` in `language/app/deutsch.py`), shown as a row of small meters under the
@@ -97,7 +97,10 @@ around that, never one of the day's new cards ("seeded"), nor a review sitting i
 first real review. A word already in learning or review keeps its own memory.
 
 When a unit's exercises run out, **More practice** has Claude generate fresh items on the same grammar point, using
-the words you already know. They are checked the same way and kept, so they can be done again.
+the words you already know. They are checked the same way and kept, so they can be done again. Whatever Claude writes
+as exercises (More practice, a rule's page, a cheat-sheet block's bank) is read once more before it is kept: a second
+call reads each item against its key (a choice: exactly one option right) and corrects the key or drops the item; when
+that read fails, the items are kept and each says *key not double-checked*.
 
 Grammar also has **cheat sheets**, a level's grammar on one printable page (`language/content/sheets/`). Next to the
 levels sit **topic sheets** (`language/content/sheets/topics/`): each on a single subject across levels, written for the
@@ -107,7 +110,8 @@ Sprechen and Schreiben cards). A topic sheet's block links the course's grammar 
 phrases or words links none. Each block on a sheet can be asked about (the tutor gets the block as context) or
 practised on its own page: Claude writes a bank of exercises for that block (15 at first, more on request, at most
 100), grounded in the block and its grammar points (or the block alone when it has none), done in runs that can be
-reset, with every answer kept in the question's history and mistakes going to Review like any other.
+reset, with every answer kept in the question's history and mistakes going to Review like any other. Its list of
+questions names an order question by its words until it has been tried, never by its key.
 
 ## 3b. The Prüfung and practice tests
 
@@ -653,7 +657,8 @@ the card could never be failed; it still counts as a mistake of the kind *capita
     (`topic`), "" for a grammar point that isn't listed. The server keeps it only when it is one of the ids it
     offered, not *other*, and not a grammar point when the label is surely about one it wasn't offered; otherwise the
     label decides. Exercises that know their point file under it themselves (a unit's grammar exercise, a rule's fresh
-    exercises, an explainer card's), and a mistake card keeps its point. `state.json` counts them per label as before,
+    exercises, an explainer card's, and each item of a Check or a mixed review, right answers too, so a point's "lately"
+    can mend there), and a mistake card keeps its point. `state.json` counts them per label as before,
     plus, on what is recorded from now on, `pts` (point → wrong answers), `pts_hits` (point → when) and the point on
     each try.
   - *Reading:* nothing is rewritten. One resolver (`_mistake_groups`) files each record's wrong answers under its

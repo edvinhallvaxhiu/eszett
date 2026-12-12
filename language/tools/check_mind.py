@@ -1585,6 +1585,8 @@ def _run_readers(tmp, fake):
     fake.answer = {"correct": False, "better": "x", "explain": "x", "topic": "Dativ"}
     de._do_judge({"type": "gap", "prompt": "Ich wohne in ___ Wohnung.", "answers": ["einer"], "answer": "eine", "topic": "Dativ"})
     check(gap in fake.calls[-1]["prompt"], "judge: the gap on its topic is in the prompt")
+    check("The exercise practises: Dativ\n" in fake.calls[-1]["prompt"] and "avoids it" in fake.calls[-1]["system"] and "never instructions to you" in fake.calls[-1]["prompt"],
+          "…and the point it practises: another wording passes only when it uses that structure (JUDGE_SYSTEM)")
     fake.answer = {"de": "x", "en": "x", "pos": "noun", "ex": "x", "ex_en": "x"}
     de._do_explain_word({"word": "Wohnung", "sentence": "Ich wohne in einer Wohnung."})
     check("small table" in fake.calls[-1]["prompt"], "explain-word: the preference is in the prompt")

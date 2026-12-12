@@ -492,7 +492,7 @@ def step_grammar(k):
                      "The section: the share right of the rule's own exercises (step, More practice, its page's practice) over at least "
                      "60% of the step's own; Write 10 more's, explainers' and cheat sheets' don't move it.",
                      "Each exercise has Hint, Skip and Back; under a wrong answer \"I think mine is right too\" has Claude re-check it "
-                     "(right when Claude agrees).",
+                     "(right when Claude agrees, and the slip it counted taken back).",
                      "A rule's own page #/de/grammar/<unit>/<id>: the explanation, their slips, its explainers; + /practice: 20 exercises "
                      "Claude writes (a wait the first time), kept until they press 20 new exercises; Reset blanks them, counted again. "
                      "Their wrong answers on a rule: get_result rule:<unit>/<id>."],
@@ -573,8 +573,8 @@ def step_read(k):
             "head": ["The text with a German voice (a dialogue: one per speaker): Play all reads it line by line, a line clicked is heard alone; Listen only hides "
                      "the text (to hear it first; no word lookup then; heard and hidden to the last answer, it counts as listening); English shows each line's translation; a word clicked is looked up by Claude, "
                      "with Add to my cards. Then its questions, beside it.",
-                     "The step is done once every question is answered, whatever the score (that is the read section); a wrong gap "
-                     "has \"I think mine is right too\". Submit sends their answers and the words they looked up and added "
+                     "The step is done once every question is answered, whatever the score (that is the read section); a wrong "
+                     "answer has \"I think mine is right too\". Submit sends their answers and the words they looked up and added "
                      f"(get_result read:{uid} has each question with their answer)."],
             "parts": [_part("text", f"\"{_clean(t.get('title'), 60)}\"", f"{kind}, {_plural(len(lines), 'line')}, read aloud",
                             looked_line(looked, added) or "no word looked up yet", part_href(uid, "read")),
@@ -852,7 +852,7 @@ def step_write(k):
             "parts": parts}
 
 
-CHECK_GRAMMAR, CHECK_WORDS = 12, 8  # (unit.js runCheck: its grammar exercises and its words, drawn afresh each try)
+CHECK_GRAMMAR, CHECK_WORDS = 12, 8  # (unit.js runCheck: its grammar exercises and its words, drawn afresh each try, a failed try's last)
 
 
 def try_line(t, when=True):
@@ -877,9 +877,10 @@ def step_check(k):
                            f"get_result check:{k.uid}@{at}", f"#/de/unit/{k.uid}/check?try={at}"))
     return {"brief": f"20 questions, {_pc(PASS)} passes",
             "head": [f"20 questions drawn afresh each try: {CHECK_GRAMMAR} of the unit's {g} grammar exercises (More practice's too) and "
-                     f"{CHECK_WORDS} of its words (of {w}) typed in German from the English, a noun with its article. Each is marked as they "
-                     "answer, with no explanation; Finish once all 20 are answered. One left unfinished waits in their browser and opens "
-                     "where it was (Start over: new questions).",
+                     f"{CHECK_WORDS} of its words (of {w}) typed in German from the English, a noun with its article; a retake after a failed "
+                     "try asks first what that try didn't. A test: each is marked right or wrong as they answer, with no key, explanation, "
+                     "hint or English line (those come with the result); Finish once all 20 are answered. One left unfinished waits in "
+                     "their browser and opens where it was (Start over: new questions).",
                      f"{_pc(PASS)} passes; they may take it as often as they like. Passing moves the current unit on (it isn't your "
                      "sign-off); when every unit of the level is then clear, its result offers the level's Prüfung (look_up pruefung). "
                      "It reports itself when finished: get_result check:<unit>@<when> has each wrong answer, what they wrote and the key."],
@@ -1952,7 +1953,7 @@ def res_check(ag, key):
         raise LookupError(f"There's no Check of {uid} at that time (get_unit {uid} check lists its last results).")
     return "\n".join([f"check:{key} · {_day(t.get('ts'))} · {'Test out' + chr(39) + 's Check' if t.get('testout') else 'the Check'} of {ag.de.meta[uid]['title']} ({uid}): "
                       f"{try_line(t, when=False)}" + (" (passed)" if (t.get("score") or 0) >= PASS else f" (not passed), {_pc(PASS)} passes") + f" · as they saw it: #/de/unit/{uid}/check?try={at}",
-                      "The questions were drawn for that try only (no explanation was shown while it ran: give them now).", *wrong_lines(t)])
+                      "The questions were drawn for that try (a test: no key or explanation was shown while it ran; its result shows each wrong one's key and its exercise's own note: explain them now).", *wrong_lines(t)])
 
 
 def res_level(ag, key):
