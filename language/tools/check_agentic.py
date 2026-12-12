@@ -1908,6 +1908,15 @@ def mind_more(tmp, A, fake):
           f"the teacher's forget retires the memory, with a history line that is the teacher's, never deleting it ({r['text']})")
     mind.undo(h.get("hid"))
     check(mind.item(m.group(1))["status"] == "stable", "…and its Undo on Memories brings it back as it was")
+    # (review2 F5, F6) While it is forgotten the maintainer can't learn it again; Restore brings a confirmed one back confirmed.
+    ag.tool("remember", {"op": "forget", "id": m.group(1) if m else ""})
+    check(mind.propose([{"type": "gap", "text": "Mixes up der and den"}], "pg:q", "ingest") == []
+          and not any(x["text"] == "Mixes up der and den" and x["status"] != "deprecated" for x in mind.data()["items"]),
+          "…a memory the teacher forgot isn't learnt again by the maintainer while it is forgotten (blocked)")
+    mind.restore(m.group(1) if m else "")
+    x = mind.item(m.group(1)) if m else {}
+    check(x.get("status") == "stable" and not mind._blocked(mind.data(), "Mixes up der and den"),
+          f"…and Restore under Recently retired brings a memory the learner had confirmed back confirmed, unblocked ({x.get('status')})")
     check(ag.tool("remember", {"op": "forget", "id": "mnothing"})["isError"], "…a forget of no such memory is refused")
     check(ag.tool("remember", {"type": "works", "text": "Short cards"})["text"] == "Noted: Short cards", "a note: noted")
     de.post("action/remember", {"type": "goal", "text": "B1 by June"})

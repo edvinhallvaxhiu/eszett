@@ -1165,14 +1165,15 @@ class Mind:
 
     def restore(self, mid):
         """Recently retired → back: as it was before it was retired (stable if the learner had confirmed it, else a
-        draft), and off the blocked list if they had rejected it."""
+        draft), and off the blocked list if they had rejected it. Restoring is their word too, so a memory they had
+        confirmed comes back confirmed also after a retire they asked for (the teacher's forget: "rejected")."""
         def change(data, x):
             if x["status"] != "deprecated":
                 raise ValueError("That memory isn't retired.")
             h = _hash(x["text"])
             data["blocked"] = [b for b in data["blocked"] if b["hash"] != h]
             human = any(str(v.get("by", "")).startswith("human:") for v in x.get("verified") or [])
-            x.update(status="stable" if human and x.get("reason") != "rejected" else "draft", reason=None, superseded_by=None)
+            x.update(status="stable" if human else "draft", reason=None, superseded_by=None)
             self._log(data, "restore", f"\"{x['title']}\" is back")
         return self._human(mid, "restore", change)
 
@@ -1275,8 +1276,9 @@ class Mind:
 
     def retire(self, mid, by=None):
         """A model's forget, which the learner asked for (Tandem's teacher: TEACHER): retired, not deleted, as "rejected"
-        (their word), with a history line by `by`, so Memories shows who took it out and Undo (or Restore) brings it
-        back. A goal or a pinned item is the learner's own to remove. -> the item's title."""
+        (their word), and blocked, so the maintainer can't learn it again meanwhile; with a history line by `by`, so
+        Memories shows who took it out and Undo (or Restore) brings it back as it was, unblocked. A goal or a pinned item
+        is the learner's own to remove. -> the item's title."""
         by = by or TEACHER
 
         def fn(data):
@@ -1286,6 +1288,7 @@ class Mind:
             if self.protected(x):
                 raise ValueError("That memory is a goal or pinned: only the learner removes it, on the Memories page.")
             x.update(status="deprecated", reason="rejected")
+            self._block(data, x)
             self._touch(data, x, by)
             self._log(data, "retire", f"retired \"{x['title']}\" (your teacher, as you asked)")
             return x["title"]
