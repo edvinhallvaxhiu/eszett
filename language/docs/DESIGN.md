@@ -336,8 +336,10 @@ marks it `"ahead": true`, and Today counts it as a review card answered, once.
   wordRounds`): up to 15 words (the setting `word_group`, "New words at a time": 5 at least; a longer batch goes in even groups) are met one at a time (heard, with an example), then each is typed from its English in
   shuffled rounds until it has been right 3 times. A miss takes one right answer back and never resets the count; the
   same word never comes twice running, and when one word is left a learnt one is asked in between, so its last answer
-  is recalled and not copied. A word is saved once it gets there. Its first answer sets its first review: missed is
-  Again; right, quick and never missed after is Easy; else Good.
+  is recalled and not copied. A word is saved once it gets there (in a unit or a pack: every 5 words, at the batch's
+  end and as the page closes, so a reload loses none, and the server takes a word once; a batch under way is kept in
+  the browser for that page and learner, and started again the same day it goes on where it was, no word met again).
+  Its first answer sets its first review: missed is Again; right, quick and never missed after is Easy; else Good.
 - *What counts.* New vocabulary: a unit's Words step, a word bank pack, and words and phrases the learner adds (the word
   popup, a reader's glossary, a Playground words card, a debrief's phrase upgrades, the tutor's *Add to Review*). The
   learner's own mistakes (from a debrief or a text, once the card editor keeps them) don't use the words' budget, which

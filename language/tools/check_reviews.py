@@ -19,6 +19,7 @@ Run: python3 language/tools/check_reviews.py
 """
 
 import datetime as dt
+import json
 import os
 import sys
 import tempfile
@@ -153,6 +154,17 @@ def main():
         de.post("unit/a1-01/words", {"results": [{"de": w["de"], "grade": 3} for w in u["words"][:15]]})
         code, r = de.get("unit/a1-01", {})
         check("15 words learnt: none left today", r["new_words"]["left"] == 0 and r["new_words"]["words"] == 15, str(r["new_words"]))
+        # A save sent again (as the page closed, then when the batch goes on after a reload): a word learnt already is
+        # taken once, its card and the log as they were (unit.js learnSession, deutsch.py _words_met).
+        was, lines = de.cards()["w:" + deutsch.norm_key(u["words"][0]["de"])], (Path(tmp) / "log.jsonl").read_text().count('"words"')
+        de.post("unit/a1-01/words", {"results": [{"de": u["words"][0]["de"], "grade": 1}]})
+        check("a word's save sent again changes nothing: one answer, no second log line",
+              de.cards()["w:" + deutsch.norm_key(u["words"][0]["de"])] == was and was["reps"] == 1
+              and (Path(tmp) / "log.jsonl").read_text().count('"words"') == lines, str(de.cards()["w:" + deutsch.norm_key(u["words"][0]["de"])]))
+        code, r = de.post("unit/a1-01/words", {"results": [{"de": u["words"][1]["de"], "grade": 3}], "end": True, "batch": 15})
+        last = [json.loads(x) for x in (Path(tmp) / "log.jsonl").read_text().splitlines() if '"words"' in x][-1]
+        check("…with the batch's end: the end is logged, its words not counted again", last.get("end") is True and last["detail"].endswith(": 0 words")
+              and not last.get("learnt"), str(last))
         check("…and the plan goes on with the unit's next step", any(b["kind"] == "unit" and not b["href"].endswith("/words") and "go on tomorrow" in b["sub"]
                                                                      for b in de.overview(de.state())["plan"]["blocks"]), str(de.overview(de.state())["plan"]["blocks"]))
         code, a = de.post("cards/add", {"cards": [{"kind": "word", "de": "der Leuchtturm", "en": "lighthouse"}, {"kind": "word", "de": "die Möwe", "en": "seagull"}]})

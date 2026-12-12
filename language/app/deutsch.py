@@ -2261,6 +2261,32 @@ class DeutschAPI:
             with self.lock:
                 self.classifying = False
 
+    def _words_met(self, req, byde, cards, make):
+        """A Words save (a unit's Words step, a word bank pack): each word of the list (byde) becomes a card (make(w) when
+        it has none), graded by how its first try went. A word known for good leaves it be, unless it was missed (then it
+        comes back); a word learnt already is a save sent again (the page sends what it hasn't heard back about as it
+        closes, and again when the batch goes on after a reload), so it changes nothing and isn't counted twice.
+        -> (req with only the words it took, the names of the words that came back). Changes `cards`."""
+        took, back = [], []
+        for r in req.get("results") or []:
+            w = byde.get(r.get("de")) if isinstance(r, dict) else None
+            if not w:
+                continue
+            cid = "w:" + norm_key(w["de"])
+            card = cards.get(cid) or make(w)
+            if kept_out(card):  # (known for good: missed here it comes back, else a Words session leaves it be)
+                if r.get("grade") == 1 and self._return(cards, card, "missed", "words"):
+                    back.append(_card_name(card))
+                took.append(r)
+                continue
+            if vocab.has_card(card):
+                continue
+            self._met(card)
+            srs.review(card, r.get("grade") or 3, due_by_day=srs.load(cards))
+            cards[cid] = card
+            took.append(r)
+        return {**req, "results": took}, back
+
     @staticmethod
     def _met(card):
         """A word learnt in a Words session that was waiting in the queue starts today (as do cards the learner starts
@@ -3239,20 +3265,7 @@ class DeutschAPI:
                 u = self.unit(uid)
                 cards = self.cards()
                 byde = {w["de"]: w for w in u["words"]}
-                back = []
-                for r in req.get("results") or []:
-                    w = byde.get(r.get("de"))
-                    if not w:
-                        continue
-                    cid = "w:" + norm_key(w["de"])
-                    card = cards.get(cid) or self.word_card(w, uid)
-                    if kept_out(card):  # (known for good: missed here it comes back, else a Words session leaves it be)
-                        if r.get("grade") == 1 and self._return(cards, card, "missed", "words"):
-                            back.append(_card_name(card))
-                        continue
-                    self._met(card)
-                    srs.review(card, r.get("grade") or 3, due_by_day=srs.load(cards))
-                    cards[cid] = card
+                req, back = self._words_met(req, byde, cards, lambda w: self.word_card(w, uid))
                 self.save_cards(cards)
                 if back:
                     self._cards_log("came back", back, why="missed", via="words")
@@ -3262,10 +3275,11 @@ class DeutschAPI:
                 if seen >= len(u["words"]):
                     p["steps"]["words"] = p["steps"].get("words") or _now()
                 self.save(st)
-                self.log("words", f"{uid}: {len(req.get('results') or [])} words", **_batch_end(req), **_missed_words(req, byde), **_learnt_words(req, byde))
+                if req["results"] or req.get("end"):  # (a save sent again, every word of it learnt already: no line)
+                    self.log("words", f"{uid}: {len(req['results'])} words", **_batch_end(req), **_missed_words(req, byde), **_learnt_words(req, byde))
                 # (the page saves every 5 words: a session-long wait merges them into one ingest, not one Claude call each)
                 self._learn(f"unit:{uid}:words", {"results": [{"de": str(r.get("de"))[:60], "grade": r.get("grade")}
-                                                              for r in req.get("results") or [] if isinstance(r, dict)][:60]},
+                                                              for r in req["results"]][:60]},
                             delay=15 * 60)
                 return 200, {"status": self.unit_status(st, uid), "seen": seen}
             if m := re.fullmatch(r"wordbank/([a-z0-9-]+)/words", path):
@@ -3276,24 +3290,13 @@ class DeutschAPI:
                 lvl, pack = found
                 cards = self.cards()
                 byde = {w["de"]: w for w in pack["words"]}
-                back = []
-                for r in req.get("results") or []:
-                    w = byde.get(r.get("de"))
-                    if w:
-                        cid = "w:" + norm_key(w["de"])
-                        card = cards.get(cid) or self.word_card(w, pack["id"], lvl)
-                        if kept_out(card):  # (as in a unit's Words step)
-                            if r.get("grade") == 1 and self._return(cards, card, "missed", "words"):
-                                back.append(_card_name(card))
-                            continue
-                        self._met(card)
-                        srs.review(card, r.get("grade") or 3, due_by_day=srs.load(cards))
-                        cards[cid] = card
+                req, back = self._words_met(req, byde, cards, lambda w: self.word_card(w, pack["id"], lvl))
                 self.save_cards(cards)
                 if back:
                     self._cards_log("came back", back, why="missed", via="words")
                 self.save(st)
-                self.log("words", f"{pack['id']}: {len(req.get('results') or [])} words", **_batch_end(req), **_missed_words(req, byde), **_learnt_words(req, byde))
+                if req["results"] or req.get("end"):  # (as in a unit's Words step)
+                    self.log("words", f"{pack['id']}: {len(req['results'])} words", **_batch_end(req), **_missed_words(req, byde), **_learnt_words(req, byde))
                 return 200, {"known": sum(1 for w in pack["words"] if _known(cards, w)), "n": len(pack["words"])}
             if path == "vocab/answer":
                 return 200, self.vocab_answer(req, self.learner_level(st)[0])
