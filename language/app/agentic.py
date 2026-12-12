@@ -1325,7 +1325,8 @@ class Agentic:
         except Exception:  # (a summary of another shape: its id alone)
             return f"{name} (speak:{r.get('id')})"
         goals = f"{met} of {len(req)} goals met, {goals_needed(len(req))} needed, " if met is not None else ""
-        return f"{name} ({goals}{_pc(score)} of {_pc(CLEAR_BARS['speak'])}; speak:{r.get('id')})"
+        typed = "mostly typed, so not counted as speaking; " if r.get("typed") else ""  # (deutsch.TYPED_MAX)
+        return f"{name} ({typed}{goals}{_pc(score)} of {_pc(CLEAR_BARS['speak'])}; speak:{r.get('id')})"
 
     def _text_note(self, uid, r, clear):
         """A reminder's note on a text on its unit (a _clear_summary): its length, what it scores for the write section

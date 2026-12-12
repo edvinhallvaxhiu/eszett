@@ -725,6 +725,9 @@ def check_typed(de, fake):
     check(summary["typed"] and de.talk_score(summary, set(), de._clear_data(de.state()))[0] == 0.0, "and it scores nothing for the unit's speaking")
     check(de.unit_skills(de.state(), uid)["speak"]["hint"].startswith("Mostly typed so far"), "the meter says why")
     check("mostly typed, so it doesn't count as speaking" in tandem_know.talk_brief(rec), "the teacher's report line says so")
+    import agentic
+    note = agentic.Agentic._talk_note(type("A", (), {"de": de})(), uid, summary, de._clear_data(de.state()))
+    check("mostly typed, so not counted as speaking; " in note, f"and a reminder's note on the unit's speaking ({note})")
     rec = run([typed, edited, None])
     check(not rec.get("mostly_typed") and step() and booked(rec), "1 of 3 typed (edited and a turn without how count as said): it counts")
     rec = run([typed, typed, typed], unit=de.order[0], stt=NoSTT())
