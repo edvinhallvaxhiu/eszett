@@ -588,16 +588,18 @@ Errors become mistake cards.
 ## 7. Input: Hören & Lesen
 
 - **Graded readers on demand:** Claude writes a short story or article at your level (only words you know plus about
-  5% new), on a topic you choose. It has a glossary and audio, line by line, and three comprehension questions. Click
-  any word to add it to your cards with its example sentence. Every text stays listed (the newest 20, the rest on Show
-  all), and the writer is told the titles and topics of the last 30, so a topic chosen again gets a new text. Before
-  you get it, a second reader (the background model) checks the German, the questions against the text and their keys,
-  and the glossary, and its corrections are applied. A text it couldn't check is kept, says so in a small line, and its
-  glossary isn't offered to Review all at once.
-- **Listening practice:** a generated dialogue is read out without the text, in a voice for each speaker (Azure's German
-  voices; on the Mac's, those it has, at different pitches when they must share), and the text is revealed afterwards, with
-  questions in the Goethe Hören format. Show text shows it sooner, and the page says the answers then count as reading:
-  only a text heard and kept hidden to its last answer is Hören evidence.
+  5% new), on a topic you choose. It has a glossary and audio, line by line, and four or five multiple-choice
+  comprehension questions. Click any word to add it to your cards with its example sentence. Every text stays listed
+  (the newest 20, the rest on Show all), and the writer is told the titles and topics of the last 30, so a topic
+  chosen again gets a new text. Before you get it, a second reader (the background model) checks the German, the
+  questions against the text and their keys, and the glossary, and its corrections are applied. A text it couldn't
+  check is kept, says so in a small line, and its glossary isn't offered to Review all at once.
+- **Listening practice:** a generated dialogue is read out without the text, in a voice for each speaker (Azure's
+  German voices; on the Mac's, those it has, at different pitches when they must share), and the text is revealed
+  afterwards, with the same four or five multiple-choice questions and as many plays as you like (practice, not the
+  exam's format: the Playground's listening card and the Prüfung's Hören limit the plays). Show text shows it sooner,
+  and the page says the answers then count as reading: only a text heard and kept hidden to its last answer is Hören
+  evidence.
 - **The outside path:** a curated list per level (DW *Nicos Weg* A1-B1, Easy German, *Slow German*, *Deutsch – warum
   nicht?*, *Langsam gesprochene Nachrichten*, *Tagesschau in 100 Sekunden*, ARD Mediathek…), each with **Log time**:
   at most 4 hours an entry, the same item a second time in a day only when you say to add more, and the latest entries

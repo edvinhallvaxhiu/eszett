@@ -170,6 +170,10 @@ def check_readers(tmp):
         check("a text that couldn't be checked: kept as written, marked not checked; a question that can't be answered right still dropped",
               saved["checked"] is False and saved["lines"][0]["de"] == "Ich gehe in die Park." and len(saved["glossary"]) == 2
               and [q["prompt"] for q in saved["questions"]] == ["Wer geht auch?"], str(saved))
+        sec = (ROOT / "docs" / "DESIGN.md").read_text(encoding="utf-8").split("## 7. ")[1].split("\n## ")[0]
+        check("DESIGN §7 says what the reader writes: four or five multiple-choice questions, plays not limited",
+              "questions: 4-5 comprehension questions, multiple choice" in deutsch.READER_SYSTEM and sec.count("four or five multiple-choice") == 2
+              and "as many plays as you like" in sec and "three comprehension questions" not in sec and "Goethe Hören format" not in sec)
         check("…its page says so in a small line, and its words aren't offered to Review all at once; the wait says there are two readings",
               'unchecked = r.checked === false' in inp and "Not checked: the second reading failed" in inp and '${unchecked ? "" : `<button class="btn small" id="add-all">' in inp
               and "then a second reader checks it" in inp)
