@@ -5020,7 +5020,10 @@ class DeutschAPI:
         """Mistakes from a debrief or writing feedback, with the context they happened in. They wait ("pending") until
         the card editor has turned them into clear exercises, merged them or dropped them (curate_async). One of a later
         level than the learner's is parked at once (from "pending": the editor still polishes it), so it never shows
-        in Review while the editor fails or waits. The first MISTAKE_CARDS errors only. Returns the ids of the cards it
+        in Review while the editor fails or waits. The first MISTAKE_CARDS errors only. A correction of capital letters
+        only ("haus" → "Haus") makes no card, on purpose: Review never marks capitals wrong (common.js check: they pass
+        with a warning), so such a card could never be failed; it still counts as a mistake (the kind "capitalisation",
+        _mistake) and the feedback says why it is no card. Returns the ids of the cards it
         made (a mistake with a card already makes none: _mistake_again). tally: a dict that gets what became of each
         error, as the feedback says it (write.js cardsLine): new, later (waits for a later level, parked), back (known
         for good, back in Review), had (a card already), dropped (its card the editor dropped), caps (a capital letter

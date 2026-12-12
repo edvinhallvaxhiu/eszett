@@ -595,7 +595,9 @@ Errors become mistake cards, one for each wrong span and its correction (`mistak
 same span put right another way is another mistake and another card; the first keeps the id of the span alone), from
 the first twelve errors of a text (`MISTAKE_CARDS`). The feedback says what became of them (the record's `cards`): how
 many became cards, came back into Review, already had a card, wait for a later level, were dropped by the card editor
-before, are a capital letter only, or came past the twelve; with the setting *Only in the debrief*, that none did.
+before, are a capital letter only, or came past the twelve; with the setting *Only in the debrief*, that none did. A
+correction of capitals only makes no card on purpose: Review never marks capitals wrong (they pass with a warning), so
+the card could never be failed; it still counts as a mistake of the kind *capitalisation*.
 
 ## 7. Input: Hören & Lesen
 

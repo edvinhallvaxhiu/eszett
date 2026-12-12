@@ -490,6 +490,9 @@ def check_tally(de):
               and "1 is a capital letter only" in line and line.endswith("the last 3 made no cards (a text makes 12 at most)."), f"…and the feedback says so: {line}")
         check(cards_line(None) == "" and cards_line({"off": True}).startswith("Corrections don't become review cards"),
               "…nothing for a text marked before it was kept; with the setting off, that they don't become cards")
+    cjs = (HERE.parent / "static" / "js" / "common.js").read_text(encoding="utf-8")
+    check(not any(k.startswith("m:ich habe ein haus") for k in de.cards()) and "if (g.toLowerCase() === n.toLowerCase()) return pass(a, { caps: true });" in cjs,
+          "a correction of capitals only makes no card, on purpose: Review's check never fails capitals (common.js), so the card could never be failed")
     import tandem_know as TK
     said = next((x for x in TK.res_write(SimpleNamespace(de=de), rec["id"]).splitlines() if x.startswith("As review cards: ")), "")
     check(said == "As review cards: 8 new, 1 back in Review (made again), 1 had one, 1 parked for a later level, 1 a capital only (no card), 3 past the 12 a text makes",
