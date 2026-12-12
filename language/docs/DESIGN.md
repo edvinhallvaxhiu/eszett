@@ -386,7 +386,8 @@ break or the daily limit can leave it unasked for three weeks), so the earliest 
 answer. Not on *I was right (typo)* or *It misheard me* (`override`: the page marked that answer wrong), nor on an answer
 inside a sentence, and never for a card the learner kept (`kept`). The card stays as it was, `state` "review" and its memory, with `suspended` and `retired`
 (`kept_out` in `language/app/deutsch.py`): Review, the forecast and the load leave it out; the words known, a unit's words
-held, Unit clear and the plan keep counting it. The answer that retires a word says so when Review can tell beforehand
+held, Unit clear and the plan keep counting it. A word set aside or suspended by hand counts in none of them, and
+Vocabulary's *Already in Review* leaves out all three. The answer that retires a word says so when Review can tell beforehand
 (GET review serves `retire_on`, the grades that would), with *Keep it in my reviews* (`keep`); a toast says it otherwise.
 Each retirement is a line in `editor.jsonl` (with Undo), and the card carries that line's change id (`out_change`), so a
 line whose change never reached `cards.json` is not listed. The words that already met the rule when it came left once, on
@@ -500,7 +501,7 @@ an answer from Claude the code can't use is the day's error, like a failed call.
 with the card as it was: *Changed in the background* on *Your cards* lists it with Undo, under a line saying what the
 last day's tidy-up did (or that Claude failed, and it tries again tomorrow). A run that changed something writes an `upkeep` log line (Tandem's teacher reads it as the
 app's work), and `look_up review` tells the teacher the last day's changes. Review's tile *Words in review* leaves out
-the words known for good and those practised inside a phrase card; the line under the tiles names both counts, with
+the words known for good and those practised inside a phrase card (and those set aside or suspended); the line under the tiles names both counts, with
 the link to *Your cards*.
 
 **Words asked in sentences.** Cards grow with the learner's level (`sentences.py`, setting *Old words asked in
@@ -590,7 +591,9 @@ Errors become mistake cards.
 ## 7. Input: Hören & Lesen
 
 - **Graded readers on demand:** Claude writes a short story or article at your level (only words you know plus about
-  5% new), on a topic you choose. It has a glossary and audio, line by line, and three comprehension questions. Click
+  5% new: the words you know are the word cards you have met, those that left Review as known for good or inside a
+  phrase included, not one set aside or suspended; the generated practice and dialogues are given the same), on a topic
+  you choose. It has a glossary and audio, line by line, and three comprehension questions. Click
   any word to add it to your cards with its example sentence.
 - **Listening practice:** a generated dialogue is read out without the text (the text is revealed afterwards), with
   questions in the Goethe Hören format.
@@ -602,7 +605,7 @@ Errors become mistake cards.
 
 - **Path map:** A1 → C1 with every unit's state (not started, in progress, mastered) and the level tests.
 - **Skills:** Hören, Lesen, Schreiben and Sprechen, plus Wortschatz (words known: word cards whose stability has
-  reached 3 weeks, those that left Review as known for good (§5) included, not every card reviewed once, against the level's ~650/1,300/2,400/4,000/8,000) and Grammatik
+  reached 3 weeks, those that left Review as known for good (§5) included, not one set aside or suspended, not every card reviewed once, against the level's ~650/1,300/2,400/4,000/8,000) and Grammatik
   (mastered points). Each is estimated from the evidence (checks, debriefs, writing scores), with the latest evidence
   linked.
 - **Hours:** study and input time per week, the total against the target, and the **projected dates** for the next

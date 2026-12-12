@@ -318,11 +318,27 @@ def main():
         check("a word set aside points to its unit", (a["set_aside"] or {}).get("word", {}).get("href") == "#/de/unit/a1-01/words", str(a["set_aside"]))
     ahead_checks()
     end_checks()
+    known_checks()
     retire_rule_checks()
     retire_checks()
     seeded_and_twins_checks()
     print(f"{failed} failed")
     return 1 if failed else 0
+
+
+def known_checks():
+    """Words known (Review's Known, the Wortschatz band's count) as a unit's held counts them: a word that left Review as
+    known for good counts, one set aside or suspended by hand doesn't; Words in review counts only what Review asks."""
+    now = time.time()
+    with tempfile.TemporaryDirectory() as tmp:
+        de = deutsch.DeutschAPI(ROOT / "content", Hub(), None, prog=Path(tmp), stt=None)
+        c = lambda i, **kw: {**card(i, 5, 40, now), **kw}  # noqa: E731
+        cards = {x["id"]: x for x in (c(0), c(1, suspended=True, retired=now), c(2, suspended=True, leech=now, lapses=3), c(3, suspended=True))}
+        de.save_cards(cards)
+        st = de.state()
+        stats, bands = de.card_stats(cards, st), de.skill_bands(st, cards)
+        check("words known: one known for good counts, one set aside or suspended by hand doesn't (as a unit's held)",
+              stats["known"] == bands["words_known"] == 2 and stats["in_review"] == 1, f"{stats['known']} {bands['words_known']} {stats['in_review']}")
 
 
 def end_checks():

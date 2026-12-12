@@ -1829,7 +1829,8 @@ class DeutschAPI:
             tried, card = attempts.get(key) or [], cards.get("w:" + key)
             st = vocab.strength(tried, card, now) if tried or card else {"value": None, "parts": {}}
             rows[key] = {"key": key, "cls": vocab.classify(tried, card, st["value"]), "value": st["value"], "parts": st["parts"],
-                         "attempts": len(tried), "in_review": vocab.has_card(card), "level": e["level"], "units": e["units"], "kind": e["parsed"]["kind"],
+                         # (in_review: Review asks it; not a word that left as known for good, practised inside a phrase or set aside)
+                         "attempts": len(tried), "in_review": vocab.has_card(card) and not card.get("suspended"), "level": e["level"], "units": e["units"], "kind": e["parsed"]["kind"],
                          "last": tried[-1]["t"] if tried else None,
                          "right_at": tried[-1]["t"] if tried and vocab.attempt_ok(tried[-1]) else None,
                          # (a queued card too, though not in Review yet: the page says it starts later, and where to start it)
@@ -2610,16 +2611,16 @@ class DeutschAPI:
         now = _now()
         st = st or self.state()
         reviewing = [c for c in cards.values() if c.get("kind") == "word" and c.get("state") == "review"]
-        # (known: every word held 3 weeks, those that left Review as known for good or practised inside another card too;
-        # in_review: the ones Review still asks)
-        mature = [c for c in reviewing if (c.get("s") or 0) >= MATURE_DAYS and not _seed_only(c)]
+        # (known: every word held 3 weeks, those that left Review as known for good or practised inside another card too,
+        # not one set aside or suspended by hand, as a unit's held; in_review: the ones Review still asks)
+        mature = [c for c in reviewing if (c.get("s") or 0) >= MATURE_DAYS and not _seed_only(c) and (not c.get("suspended") or kept_out(c))]
         due = self.due(cards, now, limit=len(cards), st=st)
         waiting = sum(1 for c in cards.values() if self.reviewable(c) and (c.get("due") or 0) <= now) - len(due)
         daily = int(st["settings"]["daily_reviews"] or 0)
         learning = [c for c in cards.values() if c.get("state") == "learning" and self.reviewable(c)]
         soon = sum(1 for c in cards.values() if self.reviewable(c) and now < (c.get("due") or 0) <= now + 86400)
         return {"total": len(cards), "due": len(due), "waiting": waiting, "learning": len(learning),
-                "in_review": sum(1 for c in reviewing if not kept_out(c)),
+                "in_review": sum(1 for c in reviewing if not c.get("suspended")),
                 "retired": sum(1 for c in reviewing if kept_out(c) and c.get("retired")),
                 "folded": sum(1 for c in reviewing if kept_out(c) and c.get("folded_into") and not c.get("retired")),
                 "known": len(mature), "mature": len(mature), "tomorrow": min(daily, soon + waiting) if daily else soon,
@@ -3970,7 +3971,8 @@ class DeutschAPI:
             out[skill] = round(sum(ev) / len(ev), 2) if ev else 0
         cards = self.cards() if cards is None else cards
         reviewing = [c for c in cards.values() if c.get("kind") == "word" and c.get("state") == "review"]
-        known = sum(1 for c in reviewing if (c.get("s") or 0) >= MATURE_DAYS and not _seed_only(c))  # (a Test out's: once reviewed)
+        known = sum(1 for c in reviewing if (c.get("s") or 0) >= MATURE_DAYS and not _seed_only(c)  # (a Test out's: once reviewed)
+                    and (not c.get("suspended") or kept_out(c)))  # (as card_stats: not one set aside or suspended by hand)
         prev, band = 0, 0.0
         for i, lvl in enumerate(LEVELS):
             tgt = self.words_to[lvl]
@@ -4437,8 +4439,10 @@ class DeutschAPI:
         return jid
 
     def _known_words(self, n=250):
+        """The words the generation prompts are told the learner knows: every word card met (not queued: not met yet), and
+        one that left Review as known (kept_out); not one set aside or suspended by hand, as a unit's held."""
         cards = self.cards()
-        words = [c["de"] for c in cards.values() if c.get("kind") == "word" and vocab.has_card(c)]  # (not queued: not met yet)
+        words = [c["de"] for c in cards.values() if c.get("kind") == "word" and vocab.has_card(c) and (not c.get("suspended") or kept_out(c))]
         random.shuffle(words)
         return words[:n]
 
