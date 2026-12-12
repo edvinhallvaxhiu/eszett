@@ -412,6 +412,9 @@ def check_refresh(de, prog):
           f"…right: the ladder's next gap; wrong: back to its start, due tomorrow; an answer counted once ({sp[a]}, {sp[weak]})")
     de.post("refresh/answer", {"i": ib, "ok": True, "judged": True, "item": said(its[ib]["ex"]), "answer": "y"})
     check(de.state()["refresh"]["pts"][weak]["step"] == 1 and de.state()["refresh"]["pts"][weak]["due"] == day(1), "…Claude's word that a wrong answer is right makes it right")
+    rb = [x for x in de.plan(de.state(), {"due": 0}, None)["blocks"] if x["kind"] == "refresh"]
+    check(de.refresh_left(de.state()) == 4 and rb and rb[0]["title"] == "Grammar refresh: 4 questions",
+          f"…Today's line counts what is left of today's set, not every point due ({rb})")
     rows = [json.loads(x) for x in (prog / "answers.jsonl").read_text(encoding="utf-8").splitlines()]
     rr = [r for r in rows if r["where"] == "refresh"]
     check(len(rr) == 3 and all(r.get("point") in pts for r in rr) and rr[1]["ok"] is False and rr[1]["topic"] == wg["title"],

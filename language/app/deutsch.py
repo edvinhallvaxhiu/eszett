@@ -4330,6 +4330,14 @@ class DeutschAPI:
             rec["today"] = made
         return {**made, "due": max(0, len(due) - len(items))}
 
+    def refresh_left(self, st):
+        """The questions today's Grammar refresh still has: its set's not answered, or before it is made today, one for
+        each point due up to REFRESH_SET (Today's line, and what Tandem's teacher is told)."""
+        rf = (st.get("refresh") or {}).get("today")
+        if isinstance(rf, dict) and rf.get("day") == _today():
+            return len(rf["items"]) - len(rf.get("answered") or {})
+        return min(REFRESH_SET, len(self.refresh_due(st)))
+
     def refresh_answer(self, st, req):
         """One answer in today's Grammar refresh (POST refresh/answer {i, ok, item, answer, expected, judged?}): the
         point's schedule moves (right: the next gap of REFRESH_LADDER; wrong: back to its start, due tomorrow), and it is
@@ -4409,8 +4417,7 @@ class DeutschAPI:
             if lvl:
                 blocks.insert(1 if blocks and blocks[0]["kind"] == "review" else 0, {"kind": "test", "title": f"Prüfung {lvl}", "sub": "you've cleared the level's units", "minutes": 30, "href": f"#/de/level/{lvl}"})
         # Earlier grammar back at spaced intervals (refresh_set): one line while points are due and today's set isn't done.
-        rf = (st.get("refresh") or {}).get("today")
-        rn = len(rf["items"]) - len(rf.get("answered") or {}) if isinstance(rf, dict) and rf.get("day") == _today() else min(REFRESH_SET, len(self.refresh_due(st)))
+        rn = self.refresh_left(st)
         if rn > 0:  # (about 40 seconds a question: six are about 4 min)
             blocks.append({"kind": "refresh", "title": f"Grammar refresh: {rn} question{'s' if rn != 1 else ''}", "sub": "earlier units' grammar, back when it's due",
                            "minutes": max(1, round(rn * 2 / 3)), "href": "#/de/refresh"})

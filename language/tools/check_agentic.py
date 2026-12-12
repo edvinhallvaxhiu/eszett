@@ -6022,6 +6022,13 @@ def grammar_area(tmp, A, day):
           f"get_result rule: its answers by part, and their wrong answers on it wherever they were, newest first ({r[:300]!r})")
     r = call("get_result", id="rule:a1-05/akkusativ-artikel")["text"]
     check('cheat sheet a1/kasus: "Ich sehe ___ Mann (0)."' in r, f"…a cheat sheet's question on the rule too ({r[-200:]!r})")
+    de.log_answer("refresh", False, {"point": f"{uid}/{gid}", "topic": g["title"], "item": "R0 ___.", "answer": "b", "expected": "a"}, key="d:0")
+    st = de.state()
+    st["refresh"] = {"pts": {f"{uid}/{gid}": {"step": 0, "due": "2030-01-02", "last": 1}}}
+    de.save(st)
+    r = call("get_result", id=f"rule:{uid}/{gid}")["text"]
+    check('the Grammar refresh: "R0 ___."' in r and "The Grammar refresh: 0 of its last 1 answers there right; due there again 2030-01-02" in r,
+          f"…and a Grammar refresh's question on it, and when the rule comes back there ({r[:300]!r})")
     check(call("get_result", id=f"rule:{uid}/nope")["isError"] and gid in call("get_result", id=f"rule:{uid}/nope")["text"], "…an id it doesn't have is refused, naming the unit's rules")
     ex = next(c for c in de.explainer_list() if c["exercises"])
     de.post(f"explainers/{ex['id']}/answer", {"i": 0, "ok": False, "item": "E0", "answer": "w", "expected": "r"})
@@ -6041,6 +6048,8 @@ def grammar_area(tmp, A, day):
     mk = call("look_up", what="mistakes")["text"]
     check(f"[{uid}/{gid}]" in mk and f"practise #/de/grammar/{uid}/{gid}/practice" in mk and f"get_result rule:{uid}/{gid}" in mk and "#/de/grammar" in mk,
           f"look_up mistakes: what trips them up, each with where to work on it (gap 49) ({mk[:300]!r})")
+    check(f"the Grammar refresh #/de/refresh asks the points of units passed again, spaced, the weak first: {de.refresh_left(de.state())} question" in mk,
+          "…and the Grammar refresh's address, with what Today's line says is left of it")
     dossier = ag.coach().system_prompt()
     ms = [x for x in de.overview(de.state())["mistakes"] if x.get("kind") == "grammar"]
     check(ms and all(f"{x['topic']} [{x['unit']}/{x['point']}]" in dossier for x in ms) and "(where to work on each: look_up mistakes)" in dossier,
