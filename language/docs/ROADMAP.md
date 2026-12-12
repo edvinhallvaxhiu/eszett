@@ -20,7 +20,7 @@ Size: S (a day or less), M (a few days), L (weeks).
 | # | Proposal | Size | Status |
 | --- | --- | --- | --- |
 | 1 | **Review load governor.** New cards per day from the forecast (at most 15 by default), so new words wait when the coming days are full; the queue stays workable instead of piling up past the daily cap. Leeches set aside and pointed at their rule. Review ahead when nothing is due (10 nearly-due cards, outside the daily cap). | M | done (DESIGN §5) |
-| 2 | **One mistake taxonomy.** Every mistake filed under one closed set of topics tied to the grammar points (instead of free names), so patterns, practice and the Learner Mind's gaps line up. | M | in progress |
+| 2 | **One mistake taxonomy.** Every mistake filed under one closed set of topics tied to the grammar points (instead of free names), so patterns, practice and the Learner Mind's gaps line up. | M | in progress (left: the Learner Mind's gaps, the Playground's item topics) |
 | 3 | **Speaking rebalance.** A weekly speaking target; a speaking block ahead of the unit on Today when behind; a floor of learner turns in a mission; the unit's Speak step done only after N learner turns. | M | |
 | 4 | **A real mastery gate.** The Check drawn from items not yet seen in the step, plus generated ones; a cooldown after a failed Check; spaced re-checks of mastered units. | M | |
 | 5 | **Explainers in the flow.** "See it explained" in the unit's Grammar step and on a missed review card about a point with a card. | S | done |
