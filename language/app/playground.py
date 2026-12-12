@@ -373,6 +373,9 @@ def _questions(d, k="questions", lo=1, hi=12):
         _index(q.get("answer"), len(opts), f"{k}[{i}].answer")
 
 
+SECONDS = {"picture": (60, 180), "presentation": (60, 300)}  # (a card's "seconds", as the catalog gives them)
+
+
 def _seconds(d, k, lo, hi):
     """An optional whole number of seconds (the page's aim and its recording's limit: a string or 0 would break them)."""
     if d.get(k) is not None and (not isinstance(d[k], int) or isinstance(d[k], bool) or not lo <= d[k] <= hi):
@@ -493,7 +496,7 @@ def _check_body(c):
     elif t == "picture":
         _image_want(c.get("image"), "image")
         _strings(c, "tasks", 1, 6)
-        _seconds(c, "seconds", 60, 180)
+        _seconds(c, "seconds", *SECONDS["picture"])
     elif t == "roleplay":
         _str(c, "setting")
         _str(c, "role")
@@ -509,7 +512,7 @@ def _check_body(c):
     elif t == "presentation":
         _str(c, "topic")
         _strings(c, "structure", 2, 8)
-        _seconds(c, "seconds", 60, 300)
+        _seconds(c, "seconds", *SECONDS["presentation"])
         _seconds(c, "prep_seconds", 30, 180)
     elif t == "question_cards":
         _str(c, "topic")
@@ -881,6 +884,12 @@ class Playground:
             except ValueError as e:
                 raise CardError(f"the block isn't valid JSON ({e})")
         replace = isinstance(spec, dict) and spec.pop("replace", False) is True
+        # A stored card done again, from before its seconds were checked: an odd one goes (the page's default stands).
+        if again and isinstance(spec, dict) and spec.get("type") in SECONDS:
+            try:
+                _seconds(spec, "seconds", *SECONDS[spec["type"]])
+            except CardError:
+                spec.pop("seconds")
         spec = check_card(spec)
         if is_container(sid) and spec["type"] in META:  # (no clock, no minutes, no wrap: the teacher steers in the chat)
             raise CardError(f"a {spec['type']} card has no place here: in Tandem you steer in the chat, so say it there")

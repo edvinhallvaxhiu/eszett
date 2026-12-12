@@ -7294,6 +7294,11 @@ def playground_cards_area(tmp, A, day):
     check(not off and "(exercises: %d-%d gap" % dict((t, r) for t, r, _ in probes)["exercises"] in P.PG_PROMPT,
           f"the catalog's ranges (questions, speakers, sentences, pairs, items, parts, seconds) are check_card's ({off})")
     check(not takes("picture", probes[7][2]("90")) and not takes("presentation", probes[8][2](0)), "…a talk's or a photo's seconds is a whole number in range")
+    old = {"type": "presentation", "title": "T", "level": "A1", "intro": "x", "topic": "t", "structure": ["a", "b"], "seconds": 30}
+    sx = pg.new({})["id"]
+    check("seconds" not in pg.add_card(sx, dict(old), again={"sid": sx, "n": 1, "ref": "x"})["card"]["spec"]
+          and raises(lambda: pg.add_card(sx, dict(old, replace=True)), P.CardError, "seconds"),
+          "…a stored card from before, done again, loses an odd seconds (the page's default) instead of being refused")
 
     # The cards' own reports (127-129, 133): the fix line never cut off, the goals not reached, the turns not right and the
     # help shown, the words added and left out; a role-play's and a dialogue's conversation kept for its review (121).
