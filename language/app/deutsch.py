@@ -367,11 +367,16 @@ def fmt_dur(minutes, approx=False, hours=False):
 
 
 def _write_json(path, data):
+    """Atomically (a temp file, then a rename); a save that fails (a full disk) takes its temp file with it."""
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix="." + path.name)
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
-    os.replace(tmp, path)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, path)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
 
 
 def _read_json(path, default, strict=False, aside=False):
@@ -1701,9 +1706,13 @@ class DeutschAPI:
         replaced = path.exists()
         path.parent.mkdir(parents=True, exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=path.parent, prefix="." + path.name)
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write(source.strip() + "\n")
-        os.replace(tmp, path)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(source.strip() + "\n")
+            os.replace(tmp, path)
+        except BaseException:
+            Path(tmp).unlink(missing_ok=True)
+            raise
         self._card_answers_drop(meta["id"])  # new exercises: the old answers were to something else
         return {"id": meta["id"], "title": meta["title"], "replaced": replaced}
 
@@ -5557,9 +5566,13 @@ def _pinned_settings(tutor_module):
     if not auth:
         return None
     fd, tmp = tempfile.mkstemp(dir=_PINNED.parent, prefix=_PINNED.name + ".")  # (0600, kept by the replace)
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        json.dump(auth, f)
-    os.replace(tmp, _PINNED)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(auth, f)
+        os.replace(tmp, _PINNED)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
     return str(_PINNED)
 
 

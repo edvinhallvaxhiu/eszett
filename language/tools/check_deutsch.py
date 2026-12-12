@@ -1,7 +1,8 @@
 """Check the German curriculum: every unit file in language/content/units/ against the schema the app reads. With no
 units named, also how a learner's progress files are kept (language/app/deutsch.py, against a throwaway folder): the
 daily backup before the day's first write (the 14 newest days kept, a half-made copy cleared), Export my progress, and a
-small file that doesn't parse moved aside before an empty one takes its place (state.json keeps its strict read).
+small file that doesn't parse moved aside before an empty one takes its place (state.json keeps its strict read), a
+failed save leaving no temporary file.
 
   python3 language/tools/check_deutsch.py            # all units, and the progress files
   python3 language/tools/check_deutsch.py a1-01 a1-02
@@ -335,6 +336,21 @@ def check_progress_files():
             (prog / "explainers.json").write_text('{"card-1": {"ex": {"0": true}}}')
             de._card_answers_drop("card-2")
             want(len(list(prog.glob("explainers.json.corrupt-*"))) == 1 and de._card_answers() == {"card-1": {"ex": {"0": True}}}, "…one that parses is left alone")
+            # A save that fails (a full disk) leaves no temporary file behind, and the file as it was.
+            was, real_dump = (prog / "cards.json").read_bytes(), json.dump
+
+            def full(*a, **k):
+                raise OSError(28, "No space left on device")
+            json.dump = full
+            try:
+                de.save_cards({"w:b": {}})
+                failed = False
+            except OSError:
+                failed = True
+            finally:
+                json.dump = real_dump
+            want(failed and not list(prog.glob(".cards.json*")) and (prog / "cards.json").read_bytes() == was,
+                 f"a failed save removes its temporary file ({[x.name for x in prog.glob('.cards.json*')]})")
             (prog / "state.json").write_text("{not json")
             code, r = de.get("progress/export", {})
             want(code == 200 and "progress/state.json" in zipfile.ZipFile(io.BytesIO(base64.b64decode(r["zip_b64"]))).namelist(),

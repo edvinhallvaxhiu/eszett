@@ -59,9 +59,13 @@ class Profiles:
     def _save(self):
         self.base.mkdir(parents=True, exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=self.base, prefix=".profiles-")
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(self.data, f, ensure_ascii=False, indent=1)
-        os.replace(tmp, self.path)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                json.dump(self.data, f, ensure_ascii=False, indent=1)
+            os.replace(tmp, self.path)
+        except BaseException:  # (a save that fails takes its temp file with it)
+            Path(tmp).unlink(missing_ok=True)
+            raise
 
     def _find(self, pid):
         p = next((p for p in self.data["profiles"] if p["id"] == pid), None)
