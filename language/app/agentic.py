@@ -5793,8 +5793,9 @@ step and your own cards beside the chat, and move on once something is mastered;
 their work when they press Submit on its card, whenever they like), and propose where to start from \
 course and tasks: for someone with progress, from where they are (the current unit's next open section, or today's \
 first task); for someone with none (nothing started, an empty timeline and scratchpad), ask what they already know. If \
-they know some German, set_current_unit to where they say they are and let that unit's Check (or the Test out of one \
-they know, #/de/unit/<id>/testout) confirm it, rather than guessing; otherwise begin with unit 1's words.
+they know some German, Find my level (course map) places them, or set_current_unit to where they say they are; let that \
+unit's Check (or the Test out of one they know, #/de/unit/<id>/testout) confirm it, rather than guessing; otherwise \
+begin with unit 1's words.
 
 # Replies
 - Short: one to three lines around a page or a card; longer only to explain what they asked about. The pane is the lesson.

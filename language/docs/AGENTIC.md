@@ -214,7 +214,8 @@ bring it back.
   (a reference page, a rule or a cheat sheet, may be a card of the day beside it; what is already a card of today isn't
   opened again just to show it), no answers while something is open, exercises are cards never chat, the gate, the tools and the rules they
   can't check, the plan, time, after time away, the first message (how Tandem works, with a line on Submit; for someone
-  who knows some German, `set_current_unit` to where they are and that unit's Check or a Test out to confirm it), short
+  who knows some German, Find my level on the course map or `set_current_unit` to where they are, and that unit's Check
+  or a Test out to confirm it), short
   replies, exam mode, and the map of the course's parts (§10a). `open_page` of a
   practice page, while the learner has never submitted anything, reminds the teacher to say once how Submit works (the
   pill leaves that line out). It reuses the Playground's scope rule ("Stay inside what they've
