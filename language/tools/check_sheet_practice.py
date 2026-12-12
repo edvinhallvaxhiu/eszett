@@ -452,6 +452,12 @@ def main():
         r = de._do_fresh({"unit": uid0, "grammar": g0["id"]})
         check("…and its page's 20 (a dropped one left out)", len(shown[-1]) == deutsch.FRESH_SET and len(r["exercises"]) == deutsch.FRESH_SET - 1
               and not any(e.get("unchecked") for e in r["exercises"]), str(len(r["exercises"])))
+        verdicts.append(lambda xs: {"items": [{"i": 0, "verdict": "fix", "answer": 1}, {"i": 1, "verdict": "fix", "answers": ["bin", "war"]},
+                                              {"i": 2, "verdict": "fix", "answers": ["bist"]}, {"i": 3, "verdict": "fix", "answer": True}]})
+        got = de._checked_exercises([pick(["Er kommen.", "Er kommt."], 0), {"type": "gap", "prompt": "Ich ___ hier.", "answers": ["bin"], "explain": "sein: ich bin"},
+                                     {"type": "gap", "prompt": "Du ___ hier.", "answers": ["ist"], "explain": "sein: du ist"}, pick(["Ja.", "Nein."], 0)], "A1")
+        check("…a corrected key's old note goes with it (a choice's answer, a gap's first answer), one only added to keeps it; a malformed index is dropped",
+              len(got) == 3 and got[0]["answer"] == 1 and "explain" not in got[0] and got[1]["explain"] == "sein: ich bin" and "explain" not in got[2], str(got))
         cj = (ROOT / "static" / "js" / "common.js").read_text(encoding="utf-8")
         check("a choice can be disputed like any other (common.js: the button under any wrong answer, the key's option and the options sent)",
               "${!ok && !judged ? `<button" in cj and "answers: choice ? [right] : ex.answers" in cj and 'ex.unchecked ? "key not double-checked"' in cj)

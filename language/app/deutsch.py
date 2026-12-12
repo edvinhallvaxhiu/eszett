@@ -4421,10 +4421,10 @@ class DeutschAPI:
     def _checked_exercises(self, items, about):
         """Exercises Claude wrote, read once more before they're saved (a second call, VERIFY_SYSTEM): each against its
         key, a choice for exactly one right option. What fails is corrected (its answers, a choice's answer, and its
-        explanation with it) or dropped; an order exercise none of whose answers uses exactly its words is dropped
-        before (check_deutsch.py's rule for the course's: punctuation and case aside), and so is a correction that isn't
-        well formed (_valid_exercise). When the call
-        fails, or says nothing of one, the set is kept as written and each such exercise is marked "unchecked" (the
+        explanation with it: one the read didn't correct goes when the key it explained does) or dropped; an order
+        exercise none of whose answers uses exactly its words is dropped before (check_deutsch.py's rule for the
+        course's: punctuation and case aside), and so is a correction that isn't well formed (_valid_exercise). When the
+        call fails, or says nothing of one, the set is kept as written and each such exercise is marked "unchecked" (the
         page says so). about: what they practise (the unit and point, or the sheet's block)."""
         bits = lambda x: sorted(t.lower() for t in re.findall(r"\w+|[^\w\s]", str(x)) if t not in ".,!?;:")
         fits = lambda e: e.get("type") != "order" or any(bits(a) == bits(" ".join(map(str, e["words"]))) for a in e["answers"])
@@ -4444,9 +4444,13 @@ class DeutschAPI:
             if not v or v.get("verdict") not in ("ok", "fix", "drop"):
                 keep.append({**e, "unchecked": True})
             elif v["verdict"] == "fix":
-                e = {**e, **({"answer": v.get("answer")} if e.get("type") == "choice" else
+                was = e
+                e = {**e, **({"answer": v.get("answer") if not isinstance(v.get("answer"), bool) else None} if e.get("type") == "choice" else
                              {"answers": [a for a in v.get("answers") or [] if isinstance(a, str) and a.strip()]}),
                      **({"explain": v["explain"]} if isinstance(v.get("explain"), str) and v["explain"].strip() and e.get("explain") else {})}
+                moved = e.get("answer") != was.get("answer") if e.get("type") == "choice" else (was.get("answers") or [None])[0] not in e["answers"]
+                if moved and e.get("explain") == was.get("explain"):  # (its old note explained the old key: it goes with it)
+                    e.pop("explain", None)
                 if _valid_exercise(e) and fits(e):
                     keep.append(e)
             elif v["verdict"] == "ok":
