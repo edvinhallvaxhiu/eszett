@@ -3109,7 +3109,7 @@ class DeutschAPI:
                 self.save(st)
                 secs = req.get("secs") if isinstance(req.get("secs"), int) and not isinstance(req.get("secs"), bool) and req["secs"] > 0 else None
                 self.log("placement", " · ".join(f"{L} {v['right']}/{v['n']}" for L, v in res["levels"].items())
-                         + f": {res['level'] or 'not A1'} reached, start proposed at {res['unit']}", at=int(at), proposed=res["unit"],
+                         + f": {res['level'] + ' reached' if res['level'] else 'A1 not passed'}, start proposed at {res['unit']}", at=int(at), proposed=res["unit"],
                          **({"secs": secs} if secs else {}))
                 return 200, {**st["placement"], "meta": self.meta[res["unit"]], "current": self.current_unit(st)}
             if path == "placement/accept":

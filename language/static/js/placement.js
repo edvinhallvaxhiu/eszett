@@ -50,7 +50,8 @@ export async function render(view) {
     top();
     pageContext.changed();
     $("#pl-next", host).onclick = (e) => {
-      e.currentTarget.disabled = true;
+      const btn = e.currentTarget;
+      btn.disabled = true;
       const right = results.filter((r) => r?.ok).length;
       answers[L] = its.map((it, i) => [it.unit, !!results[i]?.ok]);
       done.push({ L, right, n: its.length, wrong: its.map((it, i) => (results[i]?.ok ? null : { asked: it.ex.prompt || (it.ex.words || []).join(" / "), answer: results[i]?.answer ?? "", key: it.ex.type === "choice" ? it.ex.options[it.ex.answer] : (it.ex.answers || [])[0] ?? "" })).filter(Boolean) });
@@ -59,7 +60,9 @@ export async function render(view) {
       so.innerHTML = done.map((x) => `${x.L}: ${x.right} of ${x.n}${x.right / x.n >= d.pass ? ` ${ICONS.check}` : ""}`).join(" · ");
       const next = d.levels[d.levels.indexOf(L) + 1];
       live = null;
-      if (right / its.length >= d.pass && next) return runLevel(next);
+      if (right / its.length >= d.pass && next) return runLevel(next).catch((err) => { // (this level stays, to press again)
+        done.pop(); delete answers[L]; live = { L, items: its, results }; btn.disabled = false; toast(err.message);
+      });
       finish();
     };
   };
@@ -79,7 +82,7 @@ export async function render(view) {
     const m = r.meta, lines = done.map((x) => `${x.L} ${x.right} of ${x.n}`).join(", ");
     const said = !r.level ? `A1 wasn't passed (${lines}; ${pc(d.pass)} passes a level).`
       : !r.stop ? `You passed every level the test has (${lines}).`
-      : `You passed ${done.filter((x) => x.L !== r.stop).map((x) => x.L).join(" and ")}, not ${r.stop} (${lines}; ${pc(d.pass)} passes a level).`;
+      : `You passed ${done.filter((x) => x.L !== r.stop).map((x) => x.L).join(", ").replace(/, ([^,]+)$/, " and $1")}, not ${r.stop} (${lines}; ${pc(d.pass)} passes a level).`;
     const why = r.stop && (answers[r.stop] || []).some(([u, ok]) => u === r.unit && !ok) ? ` It's the first ${r.stop} unit whose questions you missed.` : "";
     const here = r.current === r.unit;
     host.innerHTML = `<section class="card check-result pass">
@@ -115,7 +118,7 @@ export async function render(view) {
   $("#pl-start", view).onclick = () => {
     $("#pl-intro", view).hidden = true;
     from = pageSecs(host);
-    runLevel(d.levels[0]);
+    runLevel(d.levels[0]).catch((err) => { $("#pl-intro", view).hidden = false; toast(err.message); });
   };
   // What the teacher reads: while a level runs, how far (never its answers: exam mode); after, the result.
   pageContext.set(() => ({ label: "Deutsch · Find my level", thread: deThread(), examMode: !!live,
