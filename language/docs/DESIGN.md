@@ -59,7 +59,7 @@ Each unit is worked through in these steps:
 | --- | --- | --- |
 | **Words** | Meet the unit's words and phrases (audio, example sentence, article and plural), then they join the review queue | FSRS reviews, typed |
 | **Grammar** | A short explanation with tables and examples, then exercises: gaps, choices, word order, transformations, translations | Exact match with accepted answers. A miss you think is right goes to Claude to check |
-| **Read & listen** | The unit's dialogue or text, read aloud line by line, with an English line under each one that you can hide. Comprehension questions follow | Auto-checked |
+| **Read & listen** | The unit's dialogue or text, read aloud line by line (a dialogue in a voice for each speaker), with an English line under each one that you can hide. Listen only hides the text (a word can't be looked up then). Comprehension questions follow | Auto-checked: Hören evidence if the text was heard and stayed hidden to the last answer, none if it stayed hidden unheard, else Lesen |
 | **Sounds** (every A1 unit, a few at each later level) | Pronunciation focus (ü/ö, ch, r, final devoicing, word stress…): hear, repeat, Whisper transcribes you | The transcript matched against the target |
 | **Speak** | The mission's lines, the rescue phrases and the unit's dialogue said aloud; then a spoken mission with Claude in a role (receptionist, landlord, colleague, examiner) with goals to reach; then its corrected sentences said again, and a short talk (§4) | The drills: what Whisper heard against the sentence, on this Mac. The mission: Claude checks off the goals live, then a debrief |
 | **Write** | A writing task of the level's kind (A1: a text message; B2: an argued forum post or formal complaint; C1: a discussion contribution or a formal e-mail) | Claude's feedback against the Goethe criteria, with corrections and a rewrite |
@@ -612,13 +612,23 @@ the card could never be failed; it still counts as a mistake of the kind *capita
 
 - **Graded readers on demand:** Claude writes a short story or article at your level (only words you know plus about
   5% new: the words you know are the word cards you have met, those that left Review as known for good or inside a
-  phrase included, not one set aside or suspended; the generated practice and dialogues are given the same), on a topic
-  you choose. It has a glossary and audio, line by line, and three comprehension questions. Click
-  any word to add it to your cards with its example sentence.
-- **Listening practice:** a generated dialogue is read out without the text (the text is revealed afterwards), with
-  questions in the Goethe Hören format.
+  phrase included, not one set aside or suspended; the generated practice and dialogues are given the same), on a
+  topic you choose. It has a glossary and audio, line by line, and four or five multiple-choice comprehension
+  questions. Click any word to add it to your cards with its example sentence. Every text stays listed
+  (the newest 20, the rest on Show all), and the writer is told the titles and topics of the last 30, so a topic
+  chosen again gets a new text. Before you get it, a second reader (the background model) checks the German, the
+  questions against the text and their keys, and the glossary, and its corrections are applied. A text it couldn't
+  check is kept, says so in a small line, and its glossary isn't offered to Review all at once.
+- **Listening practice:** a generated dialogue is read out without the text, in a voice for each speaker (Azure's
+  German voices; on the Mac's, those it has, at different pitches when they must share), and the text is revealed
+  afterwards, with the same four or five multiple-choice questions and as many plays as you like (practice, not the
+  exam's format: the Playground's listening card and the Prüfung's Hören limit the plays). Show text shows it sooner,
+  and the page says the answers then count as reading: only a text heard and kept hidden to its last answer is Hören
+  evidence (one never played and never shown is none).
 - **The outside path:** a curated list per level (DW *Nicos Weg* A1-B1, Easy German, *Slow German*, *Deutsch – warum
-  nicht?*, *Langsam gesprochene Nachrichten*, *Tagesschau in 100 Sekunden*, ARD Mediathek…), each with **Log time**.
+  nicht?*, *Langsam gesprochene Nachrichten*, *Tagesschau in 100 Sekunden*, ARD Mediathek…), each with **Log time**:
+  at most 4 hours an entry, the same item a second time in a day only when you say to add more, and the latest entries
+  listed under it with Undo.
 - Logged minutes count toward the hour target and the projected date.
 
 ## 8. Progress and the road to C1
@@ -749,7 +759,7 @@ The app's earlier name, Language Hub, lives on in the same way: the data formats
 | Piece | Where |
 | --- | --- |
 | Curriculum (tracked) | `language/content/syllabus.json`, `language/content/units/<id>.json`, `language/content/resources.json`, `language/content/podcast.json` (the Coffee Break German lessons, each with the units it goes with; ticked off on Listen & read and in a unit's Real German, the ticks in the learner's `state.json` under `podcast`; `language/tools/check_podcast.py`), `language/content/mistakes.json` (the kinds of mistake beside the grammar points, §8), `language/content/sheets/` (the cheat sheets: `<level>.json` and `topics/<id>.json`, `language/tools/check_sheets.py`) |
-| Your progress (git-ignored) | `language/content/progress/`: `state.json` (units, settings, time log), `cards.json` (FSRS), `reviews.jsonl` (Review's answers), `editor.jsonl` (every change made to a card without the learner, with the card as it was: the card editor, a card retired, the daily tidy-up; *Changed in the background* and its Undo), `sessions/` (voice transcripts and debriefs), `speak-drills.json` (the Speak step's drills done, per unit), `writing/`, `generated/` (Claude's practice, and `sentences.json`: the sentences Claude wrote for words asked in sentences, and the ones turned off), `sheet-practice/` (each cheat-sheet block's exercises and answers, `<level or topic sheet id>-<block>.json`), `tests/` (attempts at the practice tests), `log.jsonl`, `backups/<day>/` (before the day's first save, a copy of the small files, `BACKUP_FILES`; the 14 newest days kept). *Settings → Export my progress* downloads the folder as one zip (`progress/export`, without `backups/`; only in the app's own window, as Tandem's routes, AGENTIC.md §4). A file that doesn't parse is never replaced by an empty one unseen: `state.json`, `cards.json` and the like are read strictly (the request fails and says which file), and a small file read before it is saved again (`clock.json`, `explainers.json`, `generated/`'s practice) is first moved aside as `<name>.corrupt-<time>`. A save is a temporary file renamed over the old one; one that fails (a full disk) removes its temporary file |
+| Your progress (git-ignored) | `language/content/progress/`: `state.json` (units, settings, time log, `logged`: the time logged by hand on Listen & read, the newest 100, each with its Undo), `cards.json` (FSRS), `reviews.jsonl` (Review's answers), `editor.jsonl` (every change made to a card without the learner, with the card as it was: the card editor, a card retired, the daily tidy-up; *Changed in the background* and its Undo), `sessions/` (voice transcripts and debriefs), `speak-drills.json` (the Speak step's drills done, per unit), `writing/`, `generated/` (Claude's practice, and `sentences.json`: the sentences Claude wrote for words asked in sentences, and the ones turned off), `sheet-practice/` (each cheat-sheet block's exercises and answers, `<level or topic sheet id>-<block>.json`), `tests/` (attempts at the practice tests), `log.jsonl`, `backups/<day>/` (before the day's first save, a copy of the small files, `BACKUP_FILES`; the 14 newest days kept). *Settings → Export my progress* downloads the folder as one zip (`progress/export`, without `backups/`; only in the app's own window, as Tandem's routes, AGENTIC.md §4). A file that doesn't parse is never replaced by an empty one unseen: `state.json`, `cards.json` and the like are read strictly (the request fails and says which file), and a small file read before it is saved again (`clock.json`, `explainers.json`, `generated/`'s practice) is first moved aside as `<name>.corrupt-<time>`. A save is a temporary file renamed over the old one; one that fails (a full disk) removes its temporary file |
 | Practice tests (outside the repository) | `$ESZETT_TESTS` or `~/.config/eszett/tests/<id>.json`, shared by the profiles (§3b); the format `language/docs/TESTS.md`, its check `language/app/testpacks.py`, the inventory and marking `language/app/testbank.py` (`/api/de/tests…`) |
 | API | `language/app/deutsch.py` under `/api/de/…` |
 | FSRS scheduler | `language/app/srs.py` |

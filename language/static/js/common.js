@@ -469,6 +469,15 @@ export function castVoices(speakers) {
   }
   return out;
 }
+/** A dialogue's speakers for castVoices, in the order they first speak, when it has two or more ([]: one voice, the
+    learner's own): [{name, gender}] from the text's own list (a new Listen & read text has one), else guessed from the
+    name (a unit's texts give none): Frau, Oma, a woman's job (-erin, -istin…), a first name in -a or -e are women's. */
+const WOMAN = /^(frau|oma|mama|tante)\b|(erin|orin|istin|entin|ärztin)$|^(ayşe|aylin|selin|mei|ines|karin|doris|ruth|birgit|ingrid)\b|^(?!(luca|malte|uwe|ole)\b)[^\s.]+[ae](\s|$)/i;
+export function dialogueSpeakers(lines, given) {
+  const said = new Map((Array.isArray(given) ? given : []).filter((x) => x?.name).map((x) => [x.name, x.gender === "m" ? "m" : x.gender === "f" ? "f" : null]));
+  const names = [...new Set((lines || []).map((l) => l?.who).filter(Boolean))];
+  return names.length < 2 ? [] : names.map((name) => ({ name, gender: said.get(name) || (WOMAN.test(name.trim()) ? "f" : "m") }));
+}
 function castMac(speakers) {
   loadVoices();
   const pool = { f: voices.filter((v) => FEMALE.test(v.name)), m: voices.filter((v) => MALE.test(v.name)) };
@@ -850,6 +859,10 @@ export const STEP = {
 export const bandName = (x) => !x ? "—" : x < 1 ? "pre-A1" : LEVELS[Math.min(LEVELS.length - 1, Math.floor(x) - 1)] + (x - Math.floor(x) >= 0.5 && x < LEVELS.length ? "+" : "");
 /** A level's middle on the band scale (A1 → 1.5 … C1 → 5.5), for evidence from work pitched at that level; 1 for none. */
 export const levelBand = (L) => (LEVELS.includes(L) ? LEVELS.indexOf(L) + 1.5 : 1);
+/** The skill a text's answered questions are evidence of (Listen & read, a unit's Read & listen): Hören only when the
+    text stayed hidden until the last answer and was heard; seen before that, Lesen (it could be read); hidden and never
+    heard, none (the answers were guesses). */
+export const textSkill = ({ shown, heard }) => (shown ? "lesen" : heard ? "hoeren" : null);
 /** Text with every word wrapped as a clickable .w span, escaped piece by piece (so &quot; stays one character). */
 export function clickableWords(s) {
   return String(s ?? "").split(/([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß-]*)/).map((p, i) => (i % 2 ? `<span class="w">${esc(p)}</span>` : esc(p))).join("");

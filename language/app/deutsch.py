@@ -1445,6 +1445,8 @@ class DeutschAPI:
                     rec = (st.get("podcast") or {}).get(e["pod"])
                     if not rec or not rec.get("minutes") or rec["ts"] != e["ts"]:
                         continue
+                if e.get("logged") and not any(x.get("id") == e["logged"] for x in st.get("logged") or []):
+                    continue  # (time logged by hand and taken back since)
                 mins = re.search(r"· (\d+(?:\.\d+)?) min$", det)
                 rows.append({"kind": "input", "start": e["ts"], "end": e["ts"], "title": "Listening & reading",
                              "detail": re.sub(r" · \d+(?:\.\d+)? min$", "", det), "own": float(mins.group(1)) if mins else None,
@@ -2790,8 +2792,8 @@ class DeutschAPI:
                              "editor": self.editor_status(),  # (what changed without them: the Cards page lists it, with Undo)
                              "upkeep": self.upkeep_status(st),
                              "levelling": {"running": self.classifying, "error": self.classify_error}}
-            if path == "resources":
-                return 200, _read_json(self.root / "resources.json", {"levels": {}})
+            if path == "resources":  # (with the time logged there lately, newest first: each can be taken back)
+                return 200, {**_read_json(self.root / "resources.json", {"levels": {}}), "logged": (st.get("logged") or [])[-10:][::-1]}
             if path == "podcast":
                 cat = self.podcast()
                 used = {u for s in cat["seasons"] for x in s["lessons"] for u in x.get("units", []) if u in self.meta}
@@ -2824,8 +2826,8 @@ class DeutschAPI:
                 return 200, self.writing_tasks()
             if m := re.fullmatch(r"writing/([\w-]+)", path):
                 return 200, _read_json(self.prog / "writing" / f"{m.group(1)}.json", {})
-            if path == "readers":
-                return 200, {"items": self._listing("readers")}
+            if path == "readers":  # (all of them: the page shows the newest 20, the rest on Show all)
+                return 200, {"items": self._listing("readers", None)}
             if m := re.fullmatch(r"reader/([\w-]+)", path):
                 return 200, _read_json(self.prog / "readers" / f"{m.group(1)}.json", {})
             if m := re.fullmatch(r"job/([\w-]+)", path):
@@ -3686,14 +3688,32 @@ class DeutschAPI:
                     if got:  # (a report another window already made credits nothing: no rewrite)
                         self.save(st)
                     return 200, {"ok": True, "credited": got}
-                # Minutes as such: a page from before the clock, or time logged by hand (input.js: "I listened 20 min")
+                # Minutes as such: a page from before the clock, or time logged by hand (input.js: "I listened 20 min").
+                # Logged by hand, each is kept in state.json "logged" (the newest 100), so it can be taken back (undo: its
+                # id) and the same thing logged twice in a day is refused unless they say again (a double click, two windows).
+                logged = st.get("logged") or []
+                if req.get("undo"):
+                    e = next((x for x in logged if x.get("id") == req["undo"]), None)
+                    if e:  # (taken back twice: nothing more)
+                        logged.remove(e)
+                        self.add_minutes(st, e["kind"], -e["minutes"], e["day"])
+                        self.log("input", f"{e['what']} · taken back", logged=e["id"], undo=True)
+                        self.save(st)
+                    return 200, {"hours": self.hours(st), "logged": logged[-10:][::-1]}
                 kind = req.get("kind") if req.get("kind") in studytime.KINDS else "study"
                 minutes = max(0.0, min(240.0, float(req.get("minutes") or 0)))
+                what = " ".join(str(req.get("what") or "").split())[:120]
+                same = next((x for x in logged if what and x.get("what") == what and x.get("day") == _today()), None)
+                if same and not req.get("again"):
+                    return 409, {"error": f"{what}: {fmt_dur(same['minutes'])} already logged today.", "same": same}
                 self.add_minutes(st, kind, minutes)
-                if req.get("what"):
-                    self.log("input", f"{req['what']} · {round(minutes)} min")
+                e = None
+                if what and minutes > 0:
+                    e = {"id": uuid.uuid4().hex[:10], "ts": _now(), "day": _today(), "kind": kind, "minutes": round(minutes, 1), "what": what}
+                    st["logged"] = (logged + [e])[-100:]
+                    self.log("input", f"{what} · {round(minutes)} min", logged=e["id"])  # (Done today: while it stands)
                 self.save(st)
-                return 200, {"hours": self.hours(st)}
+                return 200, {"hours": self.hours(st), **({"saved": e, "logged": st["logged"][-10:][::-1]} if e else {})}
             if path == "evidence":
                 if req.get("skill") in SKILLS:
                     self._evidence(st, req["skill"], float(req.get("band") or 0), req.get("src") or "")
@@ -3769,11 +3789,12 @@ class DeutschAPI:
         d = _read_json(self.root / "exams" / "schreiben.json", {})
         return {"minutes": d.get("minutes") or {}, "tasks": d.get("tasks") or {}}
 
-    def _listing(self, folder):
+    def _listing(self, folder, n=100):
         """The newest records first, by name: their ids are when they began (%Y%m%d-%H%M%S). Not by mtime, which the
-        Learner Mind changes when it marks a record as learnt from (hours later, or at a first start's backlog)."""
+        Learner Mind changes when it marks a record as learnt from (hours later, or at a first start's backlog). n: how
+        many (None: all, as Listen & read lists its texts)."""
         out = []
-        for p in sorted((self.prog / folder).glob("*.json"), key=lambda p: p.name, reverse=True)[:100]:
+        for p in sorted((self.prog / folder).glob("*.json"), key=lambda p: p.name, reverse=True)[:n]:
             d = _read_json(p, {})
             row = {k: d.get(k) for k in ("id", "ts", "title", "mode", "unit", "level", "band", "minutes", "kind", "topic", "words", "help")}
             if isinstance(d.get("debrief"), dict):  # a speaking session's result, for its row
@@ -4667,15 +4688,32 @@ class DeutschAPI:
         st = self.state()
         level = req.get("level") or self.learner_level(st)[0]
         kind = req.get("kind") or "read"
+        # (what was written for them before, the newest 30: the idea chips are four a level, so a topic comes back)
+        before = [f"\"{r['title']}\"" + (f" (topic: {r['topic']})" if r.get("topic") else "") for r in self._listing("readers", 30) if r.get("title")]
         prompt = (self.reader_brief(level, kind) + f"Level: {level} (learner: {self.level_label(st)})\nKind: {'a dialogue to listen to' if kind == 'listen' else 'a story or article to read'}\n"
                   f"Topic: {req.get('topic') or 'your choice: something everyday and interesting'}\n" +
+                  (f"Already written for them (don't repeat one; on a topic they've had, a new angle, new people and a new title): {'; '.join(before)}\n" if before else "") +
                   # (at a level above theirs the level sets the words: their own would hold the text below it)
                   (f"Words the learner knows (use them, add at most 5% new words): {', '.join(self._known_words(250))}\n"
                    if level_num(level) <= level_num(self.learner_level(st)[0]) else "Pitch the vocabulary at the stated level.\n") +
                   ("\n" + self._brief("reader", (), "How they learn (fit the text to it)") if not req.get("topic") else ""))
         out = claude_json.ask(prompt, READER_SCHEMA, READER_SYSTEM, model=None)
+        # A second reader (the background model) checks the German, the questions against the text, their keys and the
+        # glossary, and its corrections are applied (one more call a text). One that couldn't be checked is kept, marked
+        # checked: False: its page says so, and its glossary isn't offered to Review all at once.
+        show = {"title": out.get("title"), **{k: [{"i": i, **x} for i, x in enumerate(out.get(k) or []) if isinstance(x, dict)]
+                                              for k in ("lines", "questions", "glossary")}}
+        try:
+            fix = claude_json.ask(f"Level: {level}\nKind: {'a dialogue to listen to' if kind == 'listen' else 'a story or article to read'}\n"
+                                  f"The text, each part with its index i:\n{json.dumps(show, ensure_ascii=False)}",
+                                  READER_CHECK_SCHEMA, READER_CHECK_SYSTEM, model=self.background_model())
+            out, n = reader_fixed(out, fix)
+            checked = {"checked": True, "fixes": n, **({"check_notes": [str(x)[:200] for x in fix["notes"][:12]]} if n and isinstance(fix.get("notes"), list) else {})}
+        except Exception:  # (Claude didn't answer, or answered nonsense: the text as written, said to be unchecked)
+            out, _ = reader_fixed(out, {})
+            checked = {"checked": False}
         rid = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
-        record = {**out, "id": rid, "ts": _now(), "level": level, "kind": kind, "topic": req.get("topic")}
+        record = {**out, "id": rid, "ts": _now(), "level": level, "kind": kind, "topic": req.get("topic"), **checked}
         with self.lock:
             self._write(self.prog / "readers" / f"{rid}.json", record)
         self.log("reader", str(record.get("title") or "")[:80], id=rid, level=level, mode=kind)  # (Tandem: seen in passing)
@@ -6034,11 +6072,13 @@ READER_SYSTEM = ("You write graded German texts for a learner (comprehensible in
                  "German at exactly the stated level, mostly with words they know. A1: 80-150 words, very short "
                  "sentences, present tense. A2: 150-250 words. B1: 250-350. B2: 350-500, authentic style. C1: 450-650, demanding authentic style (essay, feature, commentary) with nuance and idiom. Split the "
                  "text into lines of one or two sentences, each with an English translation. For a dialogue, give each "
-                 "line a speaker. For a story or article, set p on each line that starts a new paragraph (paragraphs of "
+                 "line a speaker, and list the speakers with their gender (each is read in a voice of its own). For a story or article, set p on each line that starts a new paragraph (paragraphs of "
                  "2-5 lines, where a writer would break). glossary: the 6-12 words that are probably new, as they appear in the text, with the "
                  "dictionary form and meaning. questions: 4-5 comprehension questions, multiple choice, in German from A2.")
 READER_SCHEMA = {"type": "object", "required": ["title", "lines", "glossary", "questions"], "properties": {
     "title": {"type": "string"},
+    "speakers": {"type": "array", "description": "a dialogue: who speaks, for their voices", "items": {"type": "object", "required": ["name", "gender"],
+                 "properties": {"name": {"type": "string"}, "gender": {"type": "string", "enum": ["f", "m"]}}}},
     "lines": {"type": "array", "items": {"type": "object", "required": ["de", "en"], "properties": {
         "who": {"type": "string"}, "de": {"type": "string"}, "en": {"type": "string"},
         "p": {"type": "boolean", "description": "a story or article: this line starts a new paragraph"}}}},
@@ -6046,6 +6086,63 @@ READER_SCHEMA = {"type": "object", "required": ["title", "lines", "glossary", "q
         "de": {"type": "string", "description": "dictionary form, nouns with article"}, "en": {"type": "string"}}}},
     "questions": {"type": "array", "items": {"type": "object", "required": ["prompt", "options", "answer"], "properties": {
         "prompt": {"type": "string"}, "options": {"type": "array", "items": {"type": "string"}}, "answer": {"type": "integer"}}}}}}
+
+# The second reader of a text written for Listen & read (_do_reader): corrections by index, applied by reader_fixed.
+READER_CHECK_SYSTEM = ("You check a graded German text written for a learner, before they get it, as a careful native-speaking "
+                       "teacher. Read the German of each line (grammar, spelling, articles, idiom; natural at the stated level) and its "
+                       "English (faithful); each question against the text (answerable from it, exactly one option right, answer "
+                       "that option's index counted from 0); the glossary (each word in the text, the dictionary form with the "
+                       "article for nouns, the meaning it has here). Correct only what is wrong, keeping the level and the story: "
+                       "each correction by its i, a line's de and en whole, a question whole, a glossary entry whole; drop a "
+                       "question or entry that can't be fixed. notes: one short line per correction. Nothing wrong: empty lists.")
+_FIX = {"i": {"type": "integer"}, "drop": {"type": "boolean"}}
+READER_CHECK_SCHEMA = {"type": "object", "required": ["lines", "questions", "glossary", "notes"], "properties": {
+    "lines": {"type": "array", "items": {"type": "object", "required": ["i", "de", "en"], "properties": {
+        "i": {"type": "integer"}, "de": {"type": "string"}, "en": {"type": "string"}}}},
+    "questions": {"type": "array", "items": {"type": "object", "required": ["i"], "properties": {
+        **_FIX, "prompt": {"type": "string"}, "options": {"type": "array", "items": {"type": "string"}}, "answer": {"type": "integer"}}}},
+    "glossary": {"type": "array", "items": {"type": "object", "required": ["i"], "properties": {
+        **_FIX, "de": {"type": "string"}, "en": {"type": "string"}}}},
+    "notes": {"type": "array", "items": {"type": "string"}}}}
+
+
+def _choice_ok(q):
+    """A question the learner can answer right: a prompt, two or more options, the answer one of them."""
+    o = q.get("options") if isinstance(q, dict) else None
+    return (isinstance(q, dict) and isinstance(q.get("prompt"), str) and q["prompt"].strip() and isinstance(o, list) and len(o) >= 2
+            and all(isinstance(x, str) and x.strip() for x in o) and isinstance(q.get("answer"), int) and not isinstance(q["answer"], bool)
+            and 0 <= q["answer"] < len(o))
+
+
+def reader_fixed(text, fix):
+    """A generated text with its check's corrections applied (READER_CHECK_SCHEMA): a line's German and English, a question
+    or a glossary entry replaced or dropped, each by its index; a correction that doesn't fit (no such index, a question
+    that couldn't be answered) is left out. A question that still can't be answered right is dropped either way. ->
+    (the text, how many corrections were applied)."""
+    t, n = json.loads(json.dumps(text)), 0
+    at = lambda f, xs: f.get("i") if isinstance(f, dict) and isinstance(f.get("i"), int) and not isinstance(f["i"], bool) and 0 <= f["i"] < len(xs) else None
+    words = lambda f, k: isinstance(f.get(k), str) and f[k].strip()
+    lines = t.get("lines") if isinstance(t.get("lines"), list) else []
+    for f in fix.get("lines") or []:
+        if (i := at(f, lines)) is not None and words(f, "de") and words(f, "en"):
+            lines[i] = {**lines[i], "de": f["de"].strip(), "en": f["en"].strip()}
+            n += 1
+    for key, ok in (("questions", _choice_ok), ("glossary", lambda g: isinstance(g, dict) and words(g, "de") and words(g, "en"))):
+        xs, gone = t.get(key) if isinstance(t.get(key), list) else [], set()
+        for f in fix.get(key) or []:
+            if (i := at(f, xs)) is None:
+                continue
+            new = {**xs[i], **{k: v for k, v in f.items() if k not in ("i", "drop")}}
+            if f.get("drop"):
+                gone.add(i)
+            elif ok(new):
+                xs[i] = new
+            else:
+                continue
+            n += 1
+        t[key] = [x for i, x in enumerate(xs) if i not in gone and ok(x)]
+    return t, n
+
 
 WORD_SYSTEM = ("You explain one German word or phrase to an English-speaking learner, in the sense it has in the "
                "sentence. Give the dictionary form (nouns with article and plural, verbs with their key forms). Follow how "

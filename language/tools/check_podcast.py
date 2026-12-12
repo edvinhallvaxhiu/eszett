@@ -1,15 +1,23 @@
-"""Check the podcast course (language/content/podcast.json; deutsch.py podcast, podcast_for, "podcast/listened") against
+"""Check the Listen & read page's podcast course (language/content/podcast.json; deutsch.py podcast, podcast_for, "podcast/listened") against
 throwaway progress folders: the catalogue itself (three seasons of 40 lessons, ids unique and in order, every unit a
 lesson goes with in the syllabus, a link and a topic on each); a lesson ticked as heard is kept in that learner's
 state.json with its time counted as input on the day, ticked again replaces the time, taken back takes the time off
 again; minutes 0 (heard before) counts nothing; an unknown lesson is a 404; a unit's payload carries its own lessons
 only, with the ones heard; another learner's ticks are their own; and the shared catalogue file is never written.
+The page's texts (node, common.js textSkill; input.js, unit.js read): a listening text shown before its last answer, or
+a unit's text seen with Listen only off, is Lesen evidence, Hören only when heard and hidden to the end; Listen only
+keeps the words from being looked up; a dialogue is read with a voice per speaker (common.js dialogueSpeakers). Its
+texts (deutsch.py readers, _do_reader, with Claude stubbed): all listed, the writer told what it wrote before, and a
+second reader's corrections applied (reader_fixed), or the text kept as not checked.
 
 Run: python3 language/tools/check_podcast.py
 """
 
 import hashlib
+import json
 import os
+import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -53,7 +61,131 @@ def minutes(de):
     return round(sum(d.get("input", 0) for d in de.state()["time"].values()), 2)
 
 
+def check_pages():
+    """The texts' evidence (common.js textSkill, run in node) and how input.js and unit.js's read step use it."""
+    js = {n: (ROOT / "static" / "js" / n).read_text(encoding="utf-8") for n in ("common.js", "input.js", "unit.js")}
+    inp, read = js["input.js"], js["unit.js"][js["unit.js"].find("function read(body, ctx)"):js["unit.js"].find("function sounds(body, ctx)")]
+    check("a listening text: shown before the last answer, Lesen evidence and the page says so; heard and hidden, Hören",
+          "textSkill({ shown: !listen || peeked, heard })" in inp and "if (skill) de(\"evidence\", { skill, band" in inp
+          and "if (on && listen && !peeked && n < r.questions.length) { peeked = true;" in inp and "PEEK[1]" in inp and "heard = true;" in inp)
+    check("a unit's text: Listen only keeps its words from being looked up, and its answers are Hören only when it stayed hidden",
+          "if (w && !hideText) return wordPopup(" in read and "let shown = !hideText, heard = false;" in read
+          and "if (!hideText && !reported) shown = true;" in read and "const skill = textSkill({ shown, heard });" in read and 'skill: "lesen"' not in read)
+    node = shutil.which("node")
+    if not node:
+        return print("skip  common.js textSkill needs node")
+    c = js["common.js"]
+    if "export const textSkill" not in c:
+        return check("common.js has textSkill", False)
+    fn = c[c.index("export const textSkill"):]
+    fn = fn[:fn.index(";\n") + 1].replace("export ", "")
+    cases = [{"shown": True, "heard": True}, {"shown": True, "heard": False}, {"shown": False, "heard": True}, {"shown": False, "heard": False}]
+    run = subprocess.run([node, "-e", fn + f"console.log(JSON.stringify({json.dumps(cases)}.map(textSkill)))"], capture_output=True, text=True)
+    check("textSkill: seen is Lesen, heard unseen is Hören, neither is nothing", run.stdout.strip() == '["lesen","lesen","hoeren",null]', run.stdout + run.stderr[:300])
+
+    # A dialogue read aloud: a voice per speaker (castVoices), its speakers from the text's own list or guessed by name
+    for name, src in (("input.js", inp), ("unit.js read", read)):
+        check(f"{name}: each line in its speaker's voice, the next one fetched in it too",
+              "cast = castVoices(speakers);" in src and "prefetch(" in src and "voiceOf(" in src[src.find("prefetch("):][:80]
+              and "].de, voiceOf(" in src and "dialogueSpeakers(" in src)
+    check("input.js: a new text's own speakers come first", "dialogueSpeakers(r.lines, r.speakers)" in inp)
+    if "export function dialogueSpeakers" not in c:
+        return check("common.js has dialogueSpeakers", False)
+    fn = c[c.index("const WOMAN = "):]
+    fn = fn[:fn.index("\n}\n") + 2].replace("export ", "")
+    lines = lambda *ws: [{"who": w, "de": "x"} for w in ws]
+    cases = [[lines("Tim", "Sofia", "Tim"), None], [lines("Frau Kaya", "Herr Demir"), None], [lines("Kellnerin", "Luca", "Malte", "Lea Hoffmann", "Dr. Lange", "Ayşe"), None],
+             [lines("Anna", "Kim"), [{"name": "Kim", "gender": "f"}, {"name": "Anna", "gender": "x"}]], [lines("Tim", "Tim"), None], [[{"de": "x"}], None]]
+    run = subprocess.run([node, "-e", fn + f"console.log(JSON.stringify({json.dumps(cases)}.map(([l, g]) => dialogueSpeakers(l, g).map((x) => x.name + ':' + x.gender))))"],
+                         capture_output=True, text=True)
+    want = [["Tim:m", "Sofia:f"], ["Frau Kaya:f", "Herr Demir:m"], ["Kellnerin:f", "Luca:m", "Malte:m", "Lea Hoffmann:f", "Dr. Lange:m", "Ayşe:f"],
+            ["Anna:f", "Kim:f"], [], []]
+    check("dialogueSpeakers: in order of speaking, the text's genders first, else by name; one speaker or none, the learner's own voice",
+          run.stdout.strip() == json.dumps(want, ensure_ascii=False, separators=(",", ":")), run.stdout + run.stderr[:300])
+
+
+class FakeClaude:
+    """claude_json.ask, stubbed: each call kept, answered by the function the check sets (prompt, system) -> dict."""
+
+    def __init__(self):
+        self.calls, self.answer = [], None
+
+    def __call__(self, prompt, schema, system, **kw):
+        self.calls.append({"prompt": prompt, "system": system, **kw})
+        out = self.answer(prompt, system)
+        if isinstance(out, Exception):
+            raise out
+        return json.loads(json.dumps(out))
+
+
+def check_readers(tmp):
+    """Listen & read's texts: all of them listed (the page shows 20, the rest on Show all), and the writer told the titles
+    and topics written before."""
+    de = learner(tmp, "r")
+    real, fake = deutsch.claude_json.ask, FakeClaude()
+    deutsch.claude_json.ask = fake
+    try:
+        (de.prog / "readers").mkdir(parents=True, exist_ok=True)
+        for i in range(105):  # (older texts, as the reader writes them)
+            rid = f"2026{(i // 28) + 1:02d}{(i % 28) + 1:02d}-120000"
+            (de.prog / "readers" / f"{rid}.json").write_text(json.dumps({"id": rid, "ts": 1.7e9 + i, "title": f"Text {i}", "topic": "Im Park" if i == 104 else None,
+                                                                          "level": "A1", "kind": "read", "lines": [], "questions": [], "glossary": []}))
+        items = de.get("readers", {})[1]["items"]
+        check("every text is listed, the oldest too (not the newest 100)", len(items) == 105 and items[0]["title"] == "Text 104" and items[-1]["title"] == "Text 0")
+        inp = (ROOT / "static" / "js" / "input.js").read_text(encoding="utf-8")
+        check("the page: the newest 20, the rest on Show all", "list.items.map((r, i) =>" in inp and '${i >= 20 ? "hidden" : ""}' in inp
+              and "Show all ${list.items.length}" in inp and '$$(".hist-row[hidden]", view).forEach((x) => (x.hidden = false))' in inp)
+        text = {"title": "Neu im Park", "lines": [{"de": "Hallo.", "en": "Hello."}], "glossary": [], "questions": []}
+        fake.answer = lambda prompt, system: text if system == deutsch.READER_SYSTEM else {"lines": [], "questions": [], "glossary": [], "notes": []}
+        de._do_reader({"kind": "read", "level": "A1", "topic": "Im Park"})
+        p = next(c["prompt"] for c in fake.calls if c["system"] == deutsch.READER_SYSTEM)
+        check("the writer is told the texts before: titles and topics, the newest 30, not to repeat them",
+              "Already written for them" in p and '"Text 104" (topic: Im Park)' in p and '"Text 75"' in p and '"Text 74"' not in p, p[-400:])
+
+        # A second reader checks each text before the learner gets it; its corrections are applied.
+        text = {"title": "Im Park", "speakers": [{"name": "Anna", "gender": "f"}, {"name": "Ben", "gender": "m"}],
+                "lines": [{"who": "Anna", "de": "Ich gehe in die Park.", "en": "I go to the park."}, {"who": "Ben", "de": "Ich auch.", "en": "Me too."}],
+                "glossary": [{"de": "Park", "en": "park"}, {"de": "Kino", "en": "cinema"}],
+                "questions": [{"prompt": "Wohin geht Anna?", "options": ["In den Park", "Ins Kino"], "answer": 4},
+                              {"prompt": "Wer geht auch?", "options": ["Ben", "Anna"], "answer": 0}, {"prompt": "Was?", "options": ["x"], "answer": 0}]}
+        fix = {"lines": [{"i": 0, "de": "Ich gehe in den Park.", "en": "I'm going to the park."}, {"i": 9, "de": "x", "en": "x"}],
+               "questions": [{"i": 0, "prompt": "Wohin geht Anna?", "options": ["In den Park", "Ins Kino"], "answer": 0}, {"i": 1, "answer": 7}],
+               "glossary": [{"i": 0, "de": "der Park", "en": "park"}, {"i": 1, "drop": True}],
+               "notes": ["in den Park (Akkusativ)", "Q1's key", "Kino isn't in the text"]}
+        fake.calls, fake.answer = [], lambda prompt, system: text if system == deutsch.READER_SYSTEM else fix
+        rec = de._do_reader({"kind": "listen", "level": "A1", "topic": "Im Park"})
+        second = fake.calls[-1]
+        check("the check is a second call, to the background model, with each part of the text by its index",
+              len(fake.calls) == 2 and second["system"] == deutsch.READER_CHECK_SYSTEM and second.get("model") == de.background_model() == "sonnet"
+              and '"i": 2, "prompt": "Was?"' in second["prompt"] and "Kind: a dialogue to listen to" in second["prompt"], str(second)[:300])
+        saved = json.loads((de.prog / "readers" / f"{rec['id']}.json").read_text())
+        check("…its corrections applied: a line, a key, a glossary entry corrected or dropped; one that doesn't fit left out",
+              saved["lines"][0] == {"who": "Anna", "de": "Ich gehe in den Park.", "en": "I'm going to the park."} and saved["lines"][1]["de"] == "Ich auch."
+              and [q["answer"] for q in saved["questions"]] == [0, 0] and saved["glossary"] == [{"de": "der Park", "en": "park"}]
+              and saved["speakers"] == text["speakers"], str(saved))
+        check("…kept as checked, with what was corrected", saved["checked"] is True and saved["fixes"] == 4 and saved["check_notes"][0] == "in den Park (Akkusativ)", str(saved))
+        fake.answer = lambda prompt, system: text if system == deutsch.READER_SYSTEM else RuntimeError("Claude took too long to answer.")
+        rec = de._do_reader({"kind": "read", "level": "A1"})
+        saved = json.loads((de.prog / "readers" / f"{rec['id']}.json").read_text())
+        check("a text that couldn't be checked: kept as written, marked not checked; a question that can't be answered right still dropped",
+              saved["checked"] is False and saved["lines"][0]["de"] == "Ich gehe in die Park." and len(saved["glossary"]) == 2
+              and [q["prompt"] for q in saved["questions"]] == ["Wer geht auch?"], str(saved))
+        sec = (ROOT / "docs" / "DESIGN.md").read_text(encoding="utf-8").split("## 7. ")[1].split("\n## ")[0]
+        check("DESIGN §7 says what the reader writes: four or five multiple-choice questions, plays not limited",
+              "questions: 4-5 comprehension questions, multiple choice" in deutsch.READER_SYSTEM and sec.count("four or five multiple-choice") == 2
+              and "as many plays as you like" in sec and "three comprehension questions" not in sec and "Goethe Hören format" not in sec)
+        check("…its page says so in a small line, and its words aren't offered to Review all at once; the wait says there are two readings",
+              'unchecked = r.checked === false' in inp and "Not checked: the second reading failed" in inp and '${unchecked ? "" : `<button class="btn small" id="add-all">' in inp
+              and "then a second reader checks it" in inp)
+    finally:
+        deutsch.claude_json.ask = real
+        de.shutdown(stt=False)
+
+
 def main():
+    check_pages()
+    with tempfile.TemporaryDirectory() as tmp:
+        check_readers(tmp)
     src = ROOT / "content" / "podcast.json"
     before = hashlib.sha256(src.read_bytes()).hexdigest()
     with tempfile.TemporaryDirectory() as tmp:

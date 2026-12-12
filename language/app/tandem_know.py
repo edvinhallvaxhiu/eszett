@@ -570,8 +570,8 @@ def step_read(k):
     looked, added = lookups(k.de, f"read:{uid}")
     kind = f"a dialogue ({', '.join(who)})" if len(who) >= 2 else "a text"
     return {"brief": f"\"{_clean(t.get('title'), 50)}\", {kind}, {_plural(len(qs), 'question')}" + (", done" if done else ""),
-            "head": ["The text with a German voice: Play all reads it line by line, a line clicked is heard alone; Listen only hides "
-                     "the text (to hear it first); English shows each line's translation; a word clicked is looked up by Claude, "
+            "head": ["The text with a German voice (a dialogue: one per speaker): Play all reads it line by line, a line clicked is heard alone; Listen only hides "
+                     "the text (to hear it first; no word lookup then; heard and hidden to the last answer, it counts as listening); English shows each line's translation; a word clicked is looked up by Claude, "
                      "with Add to my cards. Then its questions, beside it.",
                      "The step is done once every question is answered, whatever the score (that is the read section); a wrong gap "
                      "has \"I think mine is right too\". Submit sends their answers and the words they looked up and added "
@@ -1716,13 +1716,13 @@ def cat_readers(ag, level=None, **_):
     L = level or (de.level_label(st) or "A1")[:2]
     L = L if L in _LEVELS else "A1"
     lines = ["Listen & read (#/de/input), in the page's order:",
-             "1. A new text Claude writes for them (a short wait): a level (theirs by default), a topic (one of four ideas or their own), "
-             "a story to read or a dialogue to listen to (its text hidden until its questions are answered). Each has a German voice, "
+             "1. A new text Claude writes for them (a short wait: written, then checked by a second reader): a level (theirs by default), a topic (one of four ideas or their own), "
+             "a story to read or a dialogue to listen to (its text hidden until its questions are answered; shown sooner, it counts as reading). Each has a German voice (one per speaker), "
              "English, words to look up, 4-5 choice questions and a word list to add to their cards. "
              f"{input_href('listen', L, 'Im Café')} opens the form filled in (kind=read|listen, level, topic): they press its button.",
              "2. Their texts (below): one opens at #/de/input/<id>; its questions are its result, Submit sends them (get_result reader:<id>).",
              f"3. The {de.podcast().get('title') or 'podcast'} course, ticked when heard: {input_href(season=1)} puts it first, at a season.",
-             "4. Real German by level, outside links with Log time (their word, no result). Only a text's questions have a result."]
+             "4. Real German by level, outside links with Log time (their word, no result; each entry has Undo). Only a text's questions have a result."]
     xs = de._listing("readers")
     if xs:
         rows = answers(de, lambda r: str(r.get("where") or "").startswith("input:"), n=3000)
@@ -2352,7 +2352,8 @@ def res_reader(ag, key):
     looked, added = lookups(de, f"input:{key}")
     return "\n".join([f"reader:{key} · {_day(r.get('ts'))} · \"{_clean(r.get('title'), 60)}\", {r.get('level')} "
                       f"{'listening dialogue (hidden until its questions are answered)' if r.get('kind') == 'listen' else 'reading text'}"
-                      + (f" on \"{_clean(r.get('topic'), 50)}\"" if r.get("topic") else "") + f" · {_answered(rows, len(qs))} · #/de/input/{key}",
+                      + (f" on \"{_clean(r.get('topic'), 50)}\"" if r.get("topic") else "") + (" · not checked (the second reading failed)" if r.get("checked") is False else "")
+                      + f" · {_answered(rows, len(qs))} · #/de/input/{key}",
                       *q_lines([{"type": "choice", **q} for q in qs], rows)]
                      + ([looked_line(looked, added)[0].upper() + looked_line(looked, added)[1:]] if looked or added else []))
 
