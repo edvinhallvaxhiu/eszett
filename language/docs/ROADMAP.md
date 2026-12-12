@@ -35,14 +35,14 @@ Size: S (a day or less), M (a few days), L (weeks).
 | 14 | **Levels on cards.** Every card has a CEFR level; a later level's mistakes and phrases are parked until the learner gets there, and their errors aren't weaknesses in the Learner Mind (an A1 learner's *weil* clause isn't a gap to drill). | M | done (DESIGN §5) |
 | 15 | **Unit clear.** One per-unit measure across every skill (words held, grammar right, read, speak, write, Check), so a unit is finished when it holds, not when its Check passes; Test out for a unit the learner knows already. | M | done (DESIGN §3) |
 
-## The streams in progress
+## The streams, done and in progress
 
 - **Quick wins** (5, 8), done: honest pace and projections, honest known words, explainers in the flow.
-- **Review load governor** (1).
-- **Levels on cards** (14). Existing cards are levelled from their point or topic, and those that can't be are left for
-  Claude to level; a later level's cards are parked, and a Learner Mind gap of a later level leaves the briefs.
-- **Unit clear** (15). A unit is clear when its words are held and its grammar, reading, speaking, writing and Check
-  hold; when several started units aren't clear, Today's note points at the oldest one.
+- **Review load governor** (1), done.
+- **Levels on cards** (14), done. Existing cards are levelled from their point or topic, and those that can't be are
+  left for Claude to level; a later level's cards are parked, and a Learner Mind gap of a later level leaves the briefs.
+- **Unit clear** (15), done. A unit is clear when its words are held and its grammar, reading, speaking, writing and
+  Check hold; when several started units aren't clear, Today's note points at the oldest one.
 - **Mistake taxonomy** (2). Already moved by the quick wins: `MISTAKE_KEYS` now puts the Modalverb and Perfekt rules
   (and a "Satzklammer mit Modalverb / Perfekt" one) before the bare Satzklammer, so those slips count on the Modalverben and
   the Perfekt on the Grammar page instead of on the separable verbs. A "See it explained" link is only made where one
