@@ -255,6 +255,10 @@ def check_plan():
         st["current"] = de.order[1]
         de.save(st)
         check("…past it, a conversation is planned", any(b["kind"] == "speak" for b in de.overview(de.state())["plan"]["blocks"]))
+        st = de.state()
+        st["units"].pop("a1-01")
+        de.save(st)
+        check("…and for a learner placed past it, with none of the first unit's steps done", any(b["kind"] == "speak" for b in de.overview(de.state())["plan"]["blocks"]))
         # The exam's last weeks: one of its parts first, a focus part first (the weakest of them), and it is the day's step
         day = lambda n: (dt.date.today() + dt.timedelta(days=n)).isoformat()
         st = de.state()

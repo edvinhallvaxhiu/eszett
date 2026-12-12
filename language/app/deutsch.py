@@ -4303,8 +4303,9 @@ class DeutschAPI:
             if lvl:
                 blocks.insert(1 if blocks and blocks[0]["kind"] == "review" else 0, {"kind": "test", "title": f"Prüfung {lvl}", "sub": "you've cleared the level's units", "minutes": 30, "href": f"#/de/level/{lvl}"})
         spoke = today.get("speak", 0)
-        # (Speaking needs a download, and something to say: from the end of the first unit.)
-        if spoke < 10 and any(self.unit_status(st, u)["done"] for u in self.order[:1]) and (cur or {}).get("id") != self.order[0]:
+        # (Speaking needs a download, and something to say: once a later unit than the first is current, by its steps or
+        # placed there, which needs none of the first's done)
+        if spoke < 10 and (cur or {}).get("id") != self.order[0]:
             blocks.append({"kind": "speak", "title": "Talk with Claude", "sub": "a short conversation at your level",
                            "minutes": 10 if budget < 45 else 15, "href": "#/de/speak"})
         if budget >= 40 and today.get("input", 0) < 15:

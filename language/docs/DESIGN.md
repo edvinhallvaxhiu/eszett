@@ -753,8 +753,8 @@ Unit file schema (abridged):
 
 Shorter budgets drop blocks in reverse order but always keep reviews, the course's next step (the unit step, or the
 level's Prüfung once its units are clear: with many cards due, reviews alone would fill a 20-minute day) and speaking.
-Speaking joins the plan once the learner is past the first unit (a later unit is current and a step of the first was
-done): before that, speech recognition still needs its download and they have little to say, and the unit's own Speak
+Speaking joins the plan once the learner is past the first unit (a later unit is current, by its steps or placed
+there): before that, speech recognition still needs its download and they have little to say, and the unit's own Speak
 step has them saying its lines aloud.
 
 The learner's exam (Settings: exam, level, date, the parts to focus on) changes the plan in its last 6 weeks
