@@ -623,7 +623,8 @@ const listeners = {};
 const window = { addEventListener: (t, f) => (listeners[t] = f), removeEventListener: (t, f) => { if (listeners[t] === f) delete listeners[t]; } };
 const document = { addEventListener() {}, removeEventListener() {} };
 const esc = (s) => String(s ?? ""), ICONS = new Proxy({}, { get: () => "" }), sayBtn = () => "", speak = () => {}, toast = () => {};
-const refreshBadges = () => {}, pageSecs = () => 0, diffWords = () => "";
+let clock = 0; // (the page's active seconds: pageSecs)
+const refreshBadges = () => {}, pageSecs = () => clock, diffWords = () => "";
 const check = (v, ans) => ({ ok: ans.includes(v.trim()) }), answersFor = (d) => [d];
 const els = {};
 const scan = (h) => { for (const m of h.matchAll(/id="([\w-]+)"/g)) els[m[1]] = mk(m[1]); };
@@ -663,6 +664,7 @@ const how = { key: "unit:a1-01", path: "unit/a1-01/words", done: (r) => { ended 
   let missed = false, n = 0;
   while (n++ < 40 && !((store.get(KEY, {}).right || {})["der Tisch"] >= 3)) {
     const w = asked();
+    clock += 2;
     if (w.de === "gehen" && !missed) { missed = true; answer("geen"); answer("gehen"); } else answer(w.de);
     els.next.click();
   }
@@ -672,21 +674,22 @@ const how = { key: "unit:a1-01", path: "unit/a1-01/words", done: (r) => { ended 
   out.hide = { sent: sent.map((x) => [x.url, x.keepalive, x.profile, x.body.results.map((r) => r.de).sort().join() === owed]), owed, posts: posts.length,
     kept: kept && [kept.met.length, kept.right["der Tisch"], kept.first.gehen, kept.saved.length] };
   // the page again, the same batch (the keepalive didn't arrive): no word met again, what wasn't saved goes now
+  clock = 0; // (a reload starts the page's clock again)
   learnSession(host, how, words);
   await tick(); await tick();
   const total = words.reduce((n, w) => n + Math.min(kept.right[w.de] || 0, 3), 0);
   out.back = { recall: !!els.ans && !els.go, eyebrow: host.innerHTML.includes(`Say it in German · ${total} of 9 right`),
     posted: posts.map((x) => x.body.results.map((r) => r.de).sort().join() === owed) };
   n = 0;
-  while (n++ < 40 && asked()) { answer(asked().de); els.next.click(); }
+  while (n++ < 40 && asked()) { clock += 3; answer(asked().de); els.next.click(); }
   await tick(); await tick();
   const all = posts.flatMap((x) => x.body.results);
   out.end = { ended: !!ended, last: posts[posts.length - 1].body.end === true, grades: Object.fromEntries(all.map((r) => [r.de, r.grade])), missed: Object.fromEntries(all.map((r) => [r.de, r.missed ?? 0])),
-    each: all.length, dropped: store.get(KEY, null) === null };
+    each: all.length, dropped: store.get(KEY, null) === null, secs: [kept.secs, clock, posts[posts.length - 1].body.secs] };
   // kept on another day: only the words learnt and not saved yet are owed; the rest starts again
-  const old = { day: "Mon Jan 01 2024", right: { a: 3, b: 3, c: 1 }, missed: { c: 2 }, tries: { a: 3, b: 3, c: 3 }, first: { a: 3, b: 1, c: 1 }, met: ["a", "b", "c"], saved: ["a"] };
+  const old = { day: "Mon Jan 01 2024", right: { a: 3, b: 3, c: 1 }, missed: { c: 2 }, tries: { a: 3, b: 3, c: 3 }, first: { a: 3, b: 1, c: 1 }, met: ["a", "b", "c"], saved: ["a"], secs: 90 };
   out.stale = keptRounds(old, "Tue Jan 02 2024");
-  out.fresh = keptRounds(old, "Mon Jan 01 2024").met.length;
+  out.fresh = keptRounds(old, "Mon Jan 01 2024").met.length + keptRounds(old, "Mon Jan 01 2024").secs;
   console.log(JSON.stringify(out));
 })();
 """
@@ -707,8 +710,10 @@ const how = { key: "unit:a1-01", path: "unit/a1-01/words", done: (r) => { ended 
           f"…each word saved once with its first answer's grade: Good, never Easy, though typed at once; gehen missed the first time, before the reload ({e})")
     check(e["missed"] == {"der Tisch": 0, "die Lampe": 0, "gehen": 1}, f"…each with how often it was missed in its rounds, when it was (a word that took long is told apart) ({e['missed']})")
     check(e["dropped"], "…and the batch's end drops what the browser kept")
-    check(out["stale"] == {"right": {"b": 3}, "missed": {}, "tries": {"b": 3}, "first": {"b": 1}, "met": ["b"], "saved": []} and out["fresh"] == 3,
-          f"kept on another day, only a word learnt and not saved goes on (sent); the rest is met again ({out['stale']})")
+    check(e["secs"][0] > 0 and e["secs"][1] > 0 and e["secs"][2] == e["secs"][0] + e["secs"][1],
+          f"…its end says the batch's active time, before the reload and after it ({e['secs']})")
+    check(out["stale"] == {"right": {"b": 3}, "missed": {}, "tries": {"b": 3}, "first": {"b": 1}, "met": ["b"], "saved": [], "secs": 0} and out["fresh"] == 93,
+          f"kept on another day, only a word learnt and not saved goes on (sent); the rest, and its time, start again ({out['stale']}, {out['fresh']})")
     check("window.addEventListener(\"pagehide\", onHide)" in unit and "window.removeEventListener(\"pagehide\", onHide)" in unit
           and "key: `unit:${ctx.id}`, path: `unit/${ctx.id}/words`" in unit
           and "key: `pack:${pack.id}`, path: `wordbank/${pack.id}/words`" in (HERE.parent / "static" / "js" / "wordbank.js").read_text(encoding="utf-8"),

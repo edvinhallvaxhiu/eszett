@@ -229,7 +229,8 @@ export const afterBatch = (key) => { const was = justEnded === key; justEnded = 
     teacher hears of it when the learner hands the page's work in.
     Nothing learnt is lost on a reload or a closed tab: the batch's progress is kept in the browser under the page's key
     for this learner (keptRounds), and the words not saved yet go as the page closes. Started again the same day, the
-    batch goes on: words met or tried are not met again, each word's counts and first answer stand. Its end drops it. */
+    batch goes on: words met or tried are not met again, each word's counts and first answer stand, and so does its time. Its end
+    drops it. */
 export function learnSession(host, how, batch) {
   if (how.intro) how.intro.hidden = true;
   const key = ownKey(`learn.${how.key}`), today = new Date().toDateString();
@@ -239,7 +240,7 @@ export function learnSession(host, how, batch) {
   const counts = { right: kept.right, missed: kept.missed, tries: kept.tries };
   const first = new Map(Object.entries(kept.first)), met = new Set(kept.met), saved = new Set(kept.saved), flying = new Set();
   let ended = false; // (the batch's end saved: nothing kept after it)
-  const keep = () => ended || store.set(key, { day: today, ...counts, first: Object.fromEntries(first), met: [...met], saved: [...saved] });
+  const keep = () => ended || store.set(key, { day: today, ...counts, first: Object.fromEntries(first), met: [...met], saved: [...saved], secs: secs() });
   const byDe = new Map(batch.map((w) => [w.de, w]));
   const learnt = (d) => (counts.right[d] || 0) >= WORD_RIGHT;
   // (missed: how often it was missed in its rounds, so a word right the first time that took long is told apart)
@@ -254,6 +255,7 @@ export function learnSession(host, how, batch) {
   const state = (now) => { const miss = [...first].filter(([d, gr]) => gr === 1 && byDe.has(d)).map(([d]) => d);
     how.onState?.(now && `${now}. So far ${results.length} of ${batch.length} learned (each typed right ${WORD_RIGHT} times)` + (miss.length ? `, ${miss.length} missed the first time (${miss.join(", ")})` : "")); };
   const from = pageSecs(host); // (the batch's active time: from its start, as the study clock counts it, not in another of Tandem's cards)
+  const secs = () => kept.secs + Math.round(pageSecs(host) - from); // (and what it had before a reload)
   // Saved every few words, so stopping halfway keeps what was learnt. A word whose save failed (the server restarting,
   // say) goes again with the next one, so no word is lost on the way. extra: the batch's end, which goes even with no
   // word left to save, and takes every word not heard back about (the server takes a word once: deutsch.py _words_met).
@@ -358,7 +360,7 @@ export function learnSession(host, how, batch) {
     host.innerHTML = `<section class="card"><p>Saving…</p></section>`;
     state("");
     let r;
-    try { r = await save({ end: true, batch: results.length, secs: Math.round(pageSecs(host) - from) }); }
+    try { r = await save({ end: true, batch: results.length, secs: secs() }); }
     catch (e) { // nothing is lost: what wasn't saved goes again with the retry
       host.innerHTML = `<section class="card"><p>Couldn't save your words: ${esc(e.message)}</p><div class="row-gap"><button class="btn primary" id="save-again">Try again</button></div></section>`;
       $("#save-again", host).onclick = finish;
@@ -382,15 +384,16 @@ export function learnSession(host, how, batch) {
   return () => { gone = true; document.removeEventListener("keydown", onKey); window.removeEventListener("pagehide", onHide); save()?.catch(() => {}); };
 }
 /** A batch under way as the browser kept it (learnSession; null when there is none): {day, right, missed, tries, first,
-    met, saved}, each by a word's German. Kept on another day, only the words learnt and not saved yet count (they are
-    sent): the rest is met and practised again. -> the record to go on from, for `today`. */
+    met, saved}, each by a word's German, and secs, its active time so far. Kept on another day, only the words learnt
+    and not saved yet count (they are sent): the rest is met and practised again. -> the record to go on from, for `today`. */
 export function keptRounds(was, today) {
   const w = was && typeof was === "object" ? was : {}, obj = (o) => (o && typeof o === "object" && !Array.isArray(o) ? o : {});
   const right = obj(w.right), saved = Array.isArray(w.saved) ? w.saved : [], fresh = w.day === today;
   const owed = new Set(Object.keys(right).filter((d) => right[d] >= WORD_RIGHT && !saved.includes(d)));
   const pick = (o) => Object.fromEntries(Object.entries(obj(o)).filter(([d]) => fresh || owed.has(d)));
   return { right: pick(w.right), missed: pick(w.missed), tries: pick(w.tries), first: pick(w.first),
-    met: (Array.isArray(w.met) ? w.met : []).filter((d) => fresh || owed.has(d)), saved: fresh ? saved : [] };
+    met: (Array.isArray(w.met) ? w.met : []).filter((d) => fresh || owed.has(d)), saved: fresh ? saved : [],
+    secs: fresh && w.secs > 0 && w.secs < 6 * 3600 ? Math.round(w.secs) : 0 };
 }
 
 /* ======================= Grammar ======================= */
