@@ -553,7 +553,9 @@ def _run_worker(tmp, fake, M):
     pg_session(prog, "20261101-110000-bbbb", memo={"done": time.time()})  # learnt from already
     (prog / "sessions" / "20261101-120000.json").write_text(json.dumps({
         "id": "20261101-120000", "ts": time.time(), "title": "Beim Arzt", "mode": "mission", "level": "A2", "minutes": 6,
-        "stats": {"turns": 5, "words": 40}, "turns": [{"who": "partner", "text": "Was fehlt Ihnen?"}, {"who": "you", "text": "Ich habe Kopf weh."}],
+        "stats": {"turns": 5, "words": 40}, "turns": [{"who": "partner", "text": "Was fehlt Ihnen?"}, {"who": "you", "text": "Ich habe Kopf weh.", "how": {"mode": "typed"}},
+                                {"who": "partner", "text": "Seit wann?"}, {"who": "you", "text": "Seit gestern.", "how": {"mode": "said", "help": {"en": True}}},
+                                {"who": "partner", "text": "Gute Besserung!"}, {"who": "you", "text": "Danke schön."}],
         "debrief": {"summary": "Good effort.", "errors": [{"you_said": "Ich habe Kopf weh", "better": "Ich habe Kopfweh", "why": "", "topic": "Komposita"}],
                     "strengths": ["asks questions"], "band": 2.1, "band_why": "A2-", "next_focus": "Perfekt", "english_words": 0}}), encoding="utf-8")
     (prog / "writing" / "20261101-130000.json").write_text(json.dumps({
@@ -584,6 +586,9 @@ def _run_worker(tmp, fake, M):
     call = fake.calls[-1]
     check(all(r in call["prompt"] for r in ("[pg:20261101-100000-aaaa]", "[talk:20261101-120000]", "[write:20261101-130000]", "[obs0]", "[obs1]")),
           "the prompt has every record and the observations")
+    check("LEARNER [typed]: Ich habe Kopf weh." in call["prompt"] and "LEARNER [after its English shown]: Seit gestern." in call["prompt"]
+          and "LEARNER: Danke schön." in call["prompt"] and "such turns are weak evidence of how they speak" in call["prompt"],
+          "a conversation's record marks its typed and helped turns, as the feedback writer's transcript does, and says they aren't speech (review mind:3)")
     check(call["tools"] == ("Read",) and call["allow"] and all(a.startswith("Read(//") and a.endswith("/**)") for a in call["allow"])
           and call["model"] == "sonnet" and call["effort"] == "low", "ingest: the background model (sonnet by default), effort low, Read on the learner's folder only")
     check(gap in call["prompt"] and "learner-confirmed" in call["prompt"], "the prompt has the model with ids and trust")

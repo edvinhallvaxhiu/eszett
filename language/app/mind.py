@@ -1811,8 +1811,20 @@ class Mind:
                       "Strengths: " + "; ".join(d.get("strengths") or []),
                       "Errors: " + "; ".join(f"'{e.get('you_said')}' → '{e.get('better')}' ({e.get('topic')}{later(e)})" for e in d.get("errors") or [] if isinstance(e, dict) and not e.get("dropped")),  # (dropped: misheard, not theirs)
                       f"English words used: {d.get('english_words')}"]
-        lines += ["Transcript (the learner's turns are speech recognition):"]
-        lines += [f"{'LEARNER' if t.get('who') == 'you' else 'PARTNER'}: {_clip(t.get('text'), 300)}" for t in s["turns"][-60:]]
+        # (each learner turn marked as the feedback writer saw it, deutsch._how_mark, and with the help taken on the
+        # partner's line before it: typed or helped turns aren't speech, so they are weak evidence of how they speak)
+        from deutsch import _how_mark
+
+        def how(t):
+            h = t.get("how") if isinstance(t.get("how"), dict) else {}
+            got = [w for k, w in (("en", "its English shown"), ("hint", "a hint")) if isinstance(h.get("help"), dict) and h["help"].get(k)]
+            return (_how_mark(t) if h else "") + (f" [after {' and '.join(got)}]" if got else "")
+        turns = s["turns"][-60:]
+        marked = [f"LEARNER{how(t)}: {_clip(t.get('text'), 300)}" if t.get("who") == "you" else f"PARTNER: {_clip(t.get('text'), 300)}" for t in turns]
+        lines += ["Transcript (the learner's turns are speech recognition" + (
+            "; one marked [typed] was written, not said, [said, then corrected by typing] was changed in writing, and [after …] "
+            "came after help on the partner's line: such turns are weak evidence of how they speak" if any(m.startswith("LEARNER [") for m in marked) else "") + "):"]
+        lines += marked
 
         def after(res, title):
             if path.exists():
