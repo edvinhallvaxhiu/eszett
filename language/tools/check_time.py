@@ -231,6 +231,20 @@ def check_durations():
     check("common.js fmtDuration says the same as deutsch.py fmt_dur", out == [got, ga, gh], str(out))
 
 
+def check_plan():
+    """Today's plan against the daily goal (deutsch.py plan, DESIGN §11): on a small goal the course's next step stays."""
+    with tempfile.TemporaryDirectory() as tmp:
+        de = deutsch.DeutschAPI(ROOT / "content", Hub(), None, prog=Path(tmp), stt=None)
+        st = de.state()
+        st["settings"]["daily_minutes"] = 20
+        de.save(st)
+        now = time.time()
+        de.save_cards({f"w:{i}": {"id": f"w:{i}", "kind": "word", "de": str(i), "en": str(i), "state": "review", "s": 5, "d": 5, "reps": 2,
+                                  "lapses": 0, "last": now - 5 * 86400, "due": now - 3600} for i in range(40)})
+        blocks = de.overview(de.state())["plan"]["blocks"]
+        check("a 20-minute goal with 40 cards due: reviews, and still the unit's next step", [b["kind"] for b in blocks][:2] == ["review", "unit"], str(blocks))
+
+
 def check_today_exam():
     """Today's exam lines (today.js): the countdown Claude is told, as mind.py's briefs say it, never a negative "left"."""
     node = shutil.which("node")
@@ -400,6 +414,7 @@ def main():
     check_page_clock()
     check_durations()
     check_today_exam()
+    check_plan()
     with CLOCK.room(3600):  # (today's sittings: a few minutes back from now)
         check_done()
     print("all good" if not failed else f"{failed} failed")

@@ -749,7 +749,8 @@ Unit file schema (abridged):
 | Input | 15 | a graded reader, listening, or the outside path (logged) |
 | Writing | 15, 2-3×/week | the unit task or a free one |
 
-Shorter budgets drop blocks in reverse order but always keep reviews and speaking.
+Shorter budgets drop blocks in reverse order but always keep reviews, the course's next step (the unit step, or the
+level's Prüfung once its units are clear: with many cards due, reviews alone would fill a 20-minute day) and speaking.
 
 ## 12. Build order
 

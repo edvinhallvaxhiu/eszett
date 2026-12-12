@@ -4322,9 +4322,12 @@ class DeutschAPI:
         if budget >= 50 and not wrote and cur and cur["level"] != "A1" or (cur and "write" not in cur["done"] and "grammar" in cur["done"] and budget >= 50 and not wrote):
             blocks.append({"kind": "write", "title": "Write something", "sub": "short, corrected by Claude",
                            "minutes": 15, "href": "#/de/write"})
+        # The course's own next step (the first unit or Prüfung block) is kept as reviews and speaking are: on a small goal
+        # with cards piled up, the review block alone would fill the budget and the course would stand still.
+        step = next((b for b in blocks if b["kind"] in ("unit", "test")), None)
         total, out = 0, []
         for b in blocks:
-            if total + b["minutes"] > budget + 5 and b["kind"] not in ("review", "speak"):
+            if total + b["minutes"] > budget + 5 and b["kind"] not in ("review", "speak") and b is not step:
                 continue
             out.append(b)
             total += b["minutes"]
