@@ -150,7 +150,7 @@ GRAMMAR AND WORDS (batches: 4-12 items that go together)
     (articles, conjugation, prepositions, word order, error spotting ("Korrigieren Sie: …" as transform) all fit these)
 - lesson: {"body": "Markdown: the rule in plain words, a small table, the pitfall", "examples": [{"de": "…", "en": "…"}, …]}
     (not graded: the learner reads it and goes on; put the practice in the next card)
-- words: {"words": [{"de": "der Tisch", "en": "table", "ex": "example sentence"}, …]}   (new words: they tick which go into their review cards)
+- words: {"words": [{"de": "der Tisch", "en": "table", "ex": "example sentence"}, …]}   (new words, from any topic: they meet them one at a time, type each from its English until each was right 3 times (a miss takes one back), then tick which go into their review cards)
 STEERING THE SESSION
 - plan: {"body": "Markdown: today's plan and why (what you noticed in their history)"}
 - choice: {"question": "…", "options": [{"label": "…", "detail": "…"}, …]}   (the learner picks what comes next)

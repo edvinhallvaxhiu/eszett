@@ -505,6 +505,88 @@ def check_slips():
     check(len(rows) == len(SLIPS), f"common.js's check runs ({done.stderr.strip()[:200]})")
     for (given, key, passes, warns), r in zip(SLIPS, rows):
         check(r["ok"] == passes and (warns in (r.get("note") or "") if warns else not r.get("note")), f"common.js: {given!r} for {key!r} ({r})")
+    # A noun written with its plural after a comma, as a teacher's card may write it: the noun alone is the answer, with
+    # its article; a phrase with a comma in it stays whole. The same on the page and here.
+    nouns = [("die vorsorgeuntersuchung", "die Vorsorgeuntersuchung, -en", True), ("die Vorsorgeuntersuchung, -en", "die Vorsorgeuntersuchung, -en", True),
+             ("Vorsorgeuntersuchung", "die Vorsorgeuntersuchung, -en", False), ("der Arzt", "der Arzt, ¨-e", True), ("das Kind", "das Kind, die Kinder", True),
+             ("das Zimmer", "das Zimmer, -", True), ("die Milch", "die Milch, kein Pl.", True), ("Guten Morgen", "Guten Morgen, Frau Weber", False),
+             ("nein", "nein, danke", False), ("der Tisch", "der Stuhl, ¨-e", False)]
+    for given, key, passes in nouns:
+        r = V.check_answer(given, V.answers_for(key))
+        check(r["ok"] == passes, f"vocab.py: {given!r} for {key!r}: {'right' if passes else 'not right'} ({r})")
+    check(V.plural_note("die Vorsorgeuntersuchung, -en") == ("die Vorsorgeuntersuchung", "-en") and V.plural_note("Guten Morgen, Frau Weber") is None, "vocab.py: a noun and its plural note apart")
+    test = code + f"\nconsole.log(JSON.stringify({json.dumps([[g, k] for g, k, _ in nouns])}.map(([g, k]) => check(g, answersFor(k)).ok).concat([pluralNote('die Vorsorgeuntersuchung, -en'), pluralNote('Guten Morgen, Frau Weber')])));"
+    done = subprocess.run([node, "-e", test], capture_output=True, text=True)
+    rows = json.loads(done.stdout) if done.returncode == 0 else []
+    check(rows[:len(nouns)] == [x[2] for x in nouns] and rows[len(nouns):] == [{"de": "die Vorsorgeuntersuchung", "plural": "-en"}, None],
+          f"common.js: the same answers for a noun written with its plural ({rows or done.stderr.strip()[:200]})")
+
+
+def check_rounds():
+    """New words in rounds (common.js wordRounds: a unit's Words step, a word bank pack, the words card): each right three
+    times, never the same word twice running, a miss takes one back, and the last word left never follows its own answer."""
+    print("-- new words in rounds")
+    node = shutil.which("node")
+    if not node:
+        print("skip  common.js's wordRounds needs node")
+        return
+    js = (HERE.parent / "static" / "js" / "common.js").read_text(encoding="utf-8")
+    code = js[js.index("export function wordRounds("):].replace("export function", "function")
+    test = code + r"""
+const out = {};
+out.groups = [1, 6, 7, 8, 12, 13, 30].map((n) => evenGroups(Array.from({ length: n }, (_, i) => i), 6).map((g) => g.length).join("+"));
+let repeats = 0, between = 0, asked = new Set(), three = true;
+for (let run = 0; run < 200; run++) {
+  const r = wordRounds(["a", "b", "c", "d"], 3);
+  let last = null, n = 0, a;
+  while ((a = r.next())) { if (a.id === last) repeats++; if (!a.counts) between++; last = a.id; r.answer(a.id, true, a.counts); n++; }
+  asked.add(n);
+  three = three && ["a", "b", "c", "d"].every((w) => r.right(w) === 3);
+}
+out.right = { asked: [...asked], repeats, between, three };
+{
+  const r = wordRounds(["a", "b", "c"], 3);
+  let a, seq = [], miss = 3, last = null, rep = 0;
+  while ((a = r.next()) && seq.length < 200) {
+    if (a.id === last) rep++;
+    last = a.id;
+    const ok = !(a.id === "a" && a.counts && r.right("a") === 2 && miss-- > 0);
+    r.answer(a.id, ok, a.counts);
+    seq.push(a.id + (a.counts ? "" : "*") + (ok ? "" : "!"));
+  }
+  out.slips = { tail: seq.slice(-6), rep, missed: r.missed("a"), tries: r.tries("b"), right: r.right("a"), done: r.next() === null };
+}
+{ const r = wordRounds(["a"], 3); r.next(); r.answer("a", false); const z = r.right("a"); r.answer("a", true); r.answer("a", true); r.answer("a", false); out.back = [z, r.right("a"), r.missed("a")]; }
+{ const r = wordRounds(["a"], 3); let n = 0, a; while ((a = r.next()) && n < 20) { r.answer(a.id, true, a.counts); n++; } out.single = n; }
+{ const r = wordRounds([0, 1], 3, { right: [3, 1], missed: [0, 2], tries: [3, 4] }); out.was = [r.open(), r.right(1), r.missed(1), r.tries(0)]; }
+console.log(JSON.stringify(out));
+"""
+    done = subprocess.run([node, "-e", test], capture_output=True, text=True)
+    out = json.loads(done.stdout) if done.returncode == 0 else {}
+    check(bool(out), f"common.js's wordRounds runs ({done.stderr.strip()[:200]})")
+    if not out:
+        return
+    check(out["groups"] == ["1", "6", "4+3", "4+4", "6+6", "5+5+3", "6+6+6+6+6"], f"words are met in even groups of 6 at most ({out['groups']})")
+    check(out["right"] == {"asked": [12], "repeats": 0, "between": 0, "three": True}, f"all right: each asked three times, never twice running, none in between ({out['right']})")
+    s = out["slips"]
+    check(s["missed"] == 3 and s["right"] == 3 and s["done"] and s["rep"] == 0, f"a word that keeps slipping still gets to three, never asked twice running ({s})")
+    check(s["tries"] == 3 and all(x.endswith("*") for x in s["tail"][0::2]) and all(x.startswith("a") for x in s["tail"][1::2]),
+          f"…a learnt word comes between its turns once it is the only one left, and that answer counts for nothing ({s['tail']})")
+    check(out["back"] == [0, 1, 2], f"a miss takes one right answer back, never below none ({out['back']})")
+    check(out["single"] == 3, "one word alone is asked three times and ends")
+    check(out["was"] == [[1], 1, 2, 3], f"a practice goes on from the counts it left off at ({out['was']})")
+    unit = (HERE.parent / "static" / "js" / "unit.js").read_text(encoding="utf-8")
+    card = (HERE.parent / "static" / "js" / "cards" / "practice.js").read_text(encoding="utf-8")
+    check("wordRounds(groups[g], WORD_RIGHT)" in unit and "groups = evenGroups(batch, n)" in unit and "wordRounds(g, WORD_RIGHT, was)" in card
+          and "groups = evenGroups(all, n)" in card and "wordGroupSize().then(" in unit and "wordGroupSize().then(" in card,
+          "the Words step (and a pack) and the words card practise by it, in groups of their setting")
+    check("keep?.set({ right: all.map(" in card and "which the card marked ${r.ok ?" in card and "wordRounds(g, WORD_RIGHT, was)" in card and "pluralNote(w.de)" in card
+          and "(the answer isn't yours to give)" in card,
+          "the words card tells its teacher where they are and what was marked wrong, goes on where it was, and takes a noun's plural note off the word")
+    check("export const WORD_RIGHT = 3, WORD_GROUP = 15, WORD_GROUP_MIN = 5;" in js and "s?.settings?.word_group" in js and __import__("deutsch").SETTINGS["word_group"] == 15 and __import__("deutsch").WORD_GROUP_MIN == 5,
+          "15 words at a time unless they chose, 5 at least, on the page as on the server")
+    check("first.get(w) === 1 ? 1 : rounds.missed(w) ? 3 : first.get(w)" in unit and "results.push({ de: w.de, grade:" in unit,
+          "a word is saved once it is learned: missed the first time is Again; missed later is Good at most")
 
 
 def check_returns():
@@ -572,6 +654,7 @@ if __name__ == "__main__":
     check_parsing()
     check_grading()
     check_slips()
+    check_rounds()
     check_strength()
     check_choosing()
     check_routes()

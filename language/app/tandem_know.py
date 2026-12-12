@@ -362,8 +362,9 @@ def step_words(k):
     ws = word_states(k.de, words, k.st)
     lim = f" ({nb['words']} started today of their {nb['want']} a day)" if nb else ""
     return {"brief": f"{len(words)} words: {len(words) - len(unseen)} met, {len(ws['held'])} held",
-            "head": [f"Learn: each word met (heard, with its example), then typed from the English (a noun with its article; a miss is "
-                     f"typed again correctly). At most their new-words limit a day{lim}, the rest wait for the next days; saved every 5.",
+            "head": [f"Learn: up to {k.st['settings'].get('word_group') or 15} words (their setting) met one at a time (heard, with its example), then each typed from the English in rounds until it "
+                     f"was right 3 times (a noun with its article; a miss takes one back and is typed again correctly). At most their "
+                     f"new-words limit a day{lim}, the rest wait for the next days; saved every 5.",
                      "Each word then comes back in Review; the section counts the words held there (stable 3+ days, no Again in the last "
                      "3, not set aside): days, not one sitting. Submit sends the batches with the words missed the first time "
                      "(get_result handin:… lists them all)."],
@@ -1072,11 +1073,43 @@ def cat_word_bank(ag, level=None, id=None, offset=None, **_):
     return "\n".join(out or ["The word bank has nothing" + (f" for {level}" if level else "") + "."]) + ("\nWith id: a pack's words." if level else "\nWith level: its packs.")
 
 
-def cat_review(ag, **_):
-    """Review as it stands for them (deutsch.card_stats, the card list's folds), and how it asks."""
-    from deutsch import _card_name, AHEAD_BATCH
+def review_set(de, cards, id):
+    """A set of their review cards the teacher may open (deutsch.PICKS, picked): `id` is <set>[:<topic>]. Its cards as
+    they'd be asked, a line each with what a choice needs (kind, topic, when it is due, lapses, how likely it is
+    remembered now), and the address that opens them."""
+    from urllib.parse import quote
+    from deutsch import PICKS, PICK_N, PICK_MAX, _card_name
+    import srs
+    pick, _, topic = str(id or "").partition(":")
+    pick, topic = pick.strip().lower(), " ".join(topic.split())[:60]
+    if pick not in PICKS:
+        raise ValueError(f"A set is {', '.join(PICKS)}, with :<topic> to narrow it (mistakes:Dativ, words:a1-03), not {str(id)[:40]!r}.")
+    rows, of = de.picked(cards, pick, topic, PICK_MAX)
+    href = f"#/de/review?pick={pick}" + (f"&topic={quote(topic)}" if topic else "")
+    if not rows:
+        return f"Review set \"{PICKS[pick]}{' about ' + topic if topic else ''}\": none of their cards can be asked now (a card answered today waits a day)."
+    now = time.time()
+
+    def due(c):
+        d = ((c.get("due") or 0) - now) / 86400
+        return "due now" if d <= 0 else "due today" if d < 1 else f"due in {round(d)} d"
+    return "\n".join(
+        [f"Review set \"{PICKS[pick]}{' about ' + topic if topic else ''}\": {_plural(of, 'card')} can be asked now, "
+         f"{'the most forgotten' if pick == 'lapsed' else 'the closest to being forgotten'} first. Open {href}&n=<how many, 1-{PICK_MAX}; {PICK_N} without it>: "
+         "it asks the first n, due or not, graded as any review (early, a right answer gains less; a slip is a lapse)."]
+        + [f"{i}. {_clean(_card_name(c), 50)} ({c.get('kind')}" + (f", {_clean(c.get('topic') or c.get('unit'), 30)}" if c.get("topic") or c.get("unit") else "") + f") · {due(c)}"
+           + (f" · {_plural(c['lapses'], 'lapse')}" if c.get("lapses") else "") + f" · recall {_pc(srs.recall(c, now))}" for i, c in enumerate(rows, 1)]
+        + ([f"… and {of - len(rows)} more: narrow it with :<topic>."] if of > len(rows) else []))
+
+
+def cat_review(ag, id=None, **_):
+    """Review as it stands for them (deutsch.card_stats, the card list's folds), and how it asks; with `id`, a set of
+    its cards to ask now (review_set)."""
+    from deutsch import _card_name, AHEAD_BATCH, PICKS
     de = ag.de
     st, cards = de.state(), de.cards()
+    if id:
+        return review_set(de, cards, id)
     cs = de.card_stats(cards, st)
     lim = st["settings"].get("daily_reviews")
     now = (f"{cs['due']} due now" + (f" (today's limit: at most {lim} review cards a day)" if lim else "") +
@@ -1124,6 +1157,8 @@ def cat_review(ag, **_):
     if parked:
         lines.append("Parked for a later level (mistakes and phrases on what it teaches: they come in when they reach it, or Bring in now on "
                      "#/de/review/cards): " + ", ".join(f"{L} {n}" for L, n in sorted(parked.items())))
+    lines.append(f"A set of your choosing, asked now whether due or not: look_up review with id <{'|'.join(PICKS)}>[:<topic>] lists its cards "
+                 "and gives the address that opens them.")
     lines.append("What they answered in a sitting they submitted, and the cards answered Again: get_result handin:review@… (its report).")
     return "\n".join(lines)
 

@@ -242,6 +242,9 @@ def main():
         check("…only a queued one", de.post("cards/start", {"id": "m:2"})[0] == 400)
         code, s = de.post("settings", {"daily_new": "lots"})
         check("the setting stays a number", s["settings"]["daily_new"] == 1)
+        got = [de.post("settings", {"word_group": v})[1]["settings"]["word_group"] for v in (20, 3, "many", 500)]
+        check("new words at a time: 15 by default, 5 at least, a number", s["settings"]["word_group"] == 15 and got == [20, 5, 5, 100], str(got))
+        de.post("settings", {"word_group": 15})
         check("…past the budget by their choice: the budget stays what the forecast allows", de.new_budget(de.cards(), de.state())["budget"] <= 1)
         # no new words a day: undoing the editor's keep, the tutor's Add to Review, the plan's reason
         st = de.state()

@@ -283,11 +283,25 @@ def _halves(plain):
     return out
 
 
+PLURAL_NOTE = re.compile(r"^((?:[Dd]er|[Dd]ie|[Dd]as)\s+[^,]+?)\s*,\s*((?:[-–¨\"][\w¨\"-]*)|–|(?:die\s+)?[A-ZÄÖÜ][\w-]*|(?:kein|ohne|nur)\s+\w+\.?)$")
+
+
+def plural_note(de):
+    """A noun written with its plural after a comma ("die Untersuchung, -en", "der Arzt, ¨-e", "das Kind, die Kinder")
+    -> (the noun with its article, the note), else None (common.js pluralNote)."""
+    m = PLURAL_NOTE.match(str(de or ""))
+    return (m.group(1).strip(), m.group(2).strip()) if m else None
+
+
 def answers_for(de):
     """Every form a word entry accepts when typed: the entry, without notes in brackets, a note's "(auch: …)", the whole
     answers in "a / b", each choice of "zum/zur", and (beyond common.js) without a closing "+ Akk." or a placeholder
     (jdn., jdm., etw., a leading etwas): nobody should have to type those to show they know the phrase."""
     out = [de]
+    noun = plural_note(de)  # (the noun is the answer, its plural a note)
+    if noun:
+        de = noun[0]
+        out.append(de)
     plain = re.sub(r"\s*\([^)]*\)", "", de).strip()
     out.append(plain)
     out += [x.strip() for x in re.findall(r"\(auch:\s*([^)]*)\)", de)]

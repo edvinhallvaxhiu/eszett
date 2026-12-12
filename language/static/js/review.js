@@ -26,11 +26,23 @@ function wireMore(host) {
   if (a) a.onclick = () => goTo("#/de/review?ahead");
 }
 
-/** mode: "more" (past today's limit) or "ahead" (cards not due yet, when nothing is). */
+/** mode: "more" (past today's limit), "ahead" (cards not due yet, when nothing is), or "pick=<set>[&topic=][&n=]" (a
+    chosen set, due or not: the weakest, the most forgotten, or one kind, deutsch.py PICKS; Tandem's teacher opens it). */
 export async function render(view, mode = "") {
   studyKind("review");
-  const r = await de(`review?limit=60${mode === "more" ? "&more=1" : mode === "ahead" ? "&ahead=1" : ""}`);
+  const picking = mode.startsWith("pick=");
+  const r = await de(`review?limit=60${mode === "more" ? "&more=1" : mode === "ahead" ? "&ahead=1" : picking ? `&${mode}` : ""}`);
   const st = r.stats;
+  if (!r.cards.length && r.picked) { // (a chosen set with nothing in it: say so, with the way to the day's own reviews)
+    studyKind("browse");
+    view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner narrow">
+      <div class="page-head"><div><h1>Review</h1></div></div>
+      <section class="card"><div class="empty-state compact">${icon("check")}<h2>No cards in this set</h2>
+        <p class="muted">The set: ${esc(r.picked.label)}. A card answered today waits a day before it is asked early.</p>
+        <div class="row-gap"><a class="btn primary" href="#/de/review">Today's reviews</a></div></div></section></div></div>`;
+    context(null, st);
+    return {};
+  }
   if (!r.cards.length) {
     studyKind("browse"); // (nothing to answer: looking at the stats isn't reviewing)
     const ahead = aheadOffer(st);
@@ -66,7 +78,8 @@ export async function render(view, mode = "") {
     return { unmount: off };
   }
   const queue = [...r.cards];
-  const capped = r.ahead ? "Ahead · " : r.cards.length < st.due ? `${r.cards.length} of ${st.due} today · ` : ""; // a session takes at most 60
+  const capped = r.picked ? `${r.picked.label[0].toUpperCase()}${r.picked.label.slice(1)}${r.picked.of > r.cards.length ? ` (${r.cards.length} of ${r.picked.of})` : ""} · `
+    : r.ahead ? "Ahead · " : r.cards.length < st.due ? `${r.cards.length} of ${st.due} today · ` : ""; // a session takes at most 60
   let i = 0, done = 0, right = 0, latest = st;
   const from = activeSecs(); // (the sitting's active time, for Tandem's report)
   const wasDue = new Map(r.cards.map((c) => [c.id, c.due])), nowDue = new Map(); // (ahead: which cards went later)
@@ -123,13 +136,13 @@ export async function render(view, mode = "") {
   };
   const finish = () => {
     // (Tandem: the sitting reached its end, which the learner's Submit tells the teacher, offered under its buttons)
-    sittingDone({ what: "review", n: done, wrong: done - right, secs: activeSecs() - from, href: "#/de/review" });
+    sittingDone({ what: "review", n: done, wrong: done - right, secs: activeSecs() - from, href: picking ? `#/de/review?${mode}` : "#/de/review" });
     studyKind("browse"); // (the summary: the reviewing is over)
     refreshBadges();
     context(null, latest);
     const ahead = aheadOffer(latest);
     const later = [...nowDue].filter(([id, due]) => due > (wasDue.get(id) || 0)).length; // (the 24-hour count is capped: it may not move)
-    const outlook = r.ahead ? `${later} card${later === 1 ? "" : "s"} moved later.` : `Next 24 hours: ${latest.tomorrow}.`;
+    const outlook = r.ahead || r.picked ? `${later} card${later === 1 ? "" : "s"} moved later.` : `Next 24 hours: ${latest.tomorrow}.`;
     host.innerHTML = `<section class="card check-result"><div class="big-score">${done}</div><h2>Fertig! Reviews done.</h2>
       <p>${right} of ${done} right. ${outlook}</p><div class="row-gap"><a class="btn primary" href="#/de">Back to today</a>${latest.waiting ? moreBtn(latest.waiting) : ahead ? aheadBtn(ahead) : ""}</div>${handInSpot({ below: true })}
       ${ahead ? AHEAD_NOTE : ""}</section>`;

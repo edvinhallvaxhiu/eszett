@@ -6879,8 +6879,56 @@ def words_review(tmp, A, day):
     bad = ["#/de/review?nope", "#/de/vocab?units=zz-99", "#/de/vocab?weak&units=a1-01", f"#/de/vocab?units={UID}&amount=500", "#/de/vocab?levels=A1&which=x",
            f"#/de/vocab?units={UID}&levels=A1"]
     check(all(raises(lambda h=h: ag.page_label(h), ValueError) for h in bad), "…and a malformed one is refused, saying the form")
+    # A set of their review cards the teacher chose (deutsch.PICKS): asked now, due or not; listed by look_up review.
+    import deutsch as D
+    now, day = time.time(), 86400
+    card = lambda id, kind, due, last, **k: {"id": id, "kind": kind, "de": id, "en": "x", "state": "review", "s": 10.0, "d": 5.0, "reps": 3,
+                                             "due": now + due * day, "last": now - last * day, **k}
+    fake = {c["id"]: c for c in (
+        card("w:tisch", "word", 20, 5, unit="a1-01"), card("w:stuhl", "word", -1, 12, unit="a1-02", lapses=3),
+        card("m:dem", "mistake", 9, 2, topic="Dativ nach mit", lapses=1), card("m:einen", "mistake", 30, 1.5, topic="Akkusativ"),
+        card("p:bitte", "phrase", 4, 3), card("w:heute", "word", 5, 0.2),  # (answered today, not due: not asked early)
+        card("w:fort", "word", -3, 9, suspended=True), {**card("m:neu", "mistake", -1, 1), "state": "pending"},
+        {**card("w:lernen", "word", -0.01, 0.01), "state": "learning"})}
+    ids = lambda pick, topic="", n=10: [c["id"] for c in de.picked(fake, pick, topic, n, now)[0]]
+    check(set(ids("weak")) == {"w:tisch", "w:stuhl", "m:dem", "m:einen", "p:bitte", "w:lernen"},
+          f"a chosen set takes cards Review may ask, due or answered a day or more ago: none answered today, suspended or pending ({ids('weak')})")
+    check(ids("weak") == ["w:stuhl", "w:tisch", "p:bitte", "m:dem", "m:einen", "w:lernen"], f"…the closest to being forgotten first ({ids('weak')})")
+    check(ids("lapsed") == ["w:stuhl", "m:dem"] and ids("mistakes") == ["m:dem", "m:einen"] and ids("phrases") == ["p:bitte"]
+          and set(ids("words")) == {"w:tisch", "w:stuhl", "w:lernen"}, "…the most forgotten, or one kind")
+    check(ids("mistakes", "dativ") == ["m:dem"] and ids("words", "a1-02") == ["w:stuhl"] and len(ids("weak", n=2)) == 2 and de.picked(fake, "weak", "", 2, now)[1] == 6
+          and len(de.picked(fake, "weak", "", 500, now)[0]) <= D.PICK_MAX, "…narrowed by a topic or a unit, cut to n, with how many there are")
+    real_cards, real_ready = de.cards, de._cards_ready
+    de.cards = lambda *a, **k: fake
+    de._cards_ready = lambda *a, **k: None  # (the queue's migrations would save the stand-in cards)
+    try:
+        got = answer(lambda: ag.page_label("#/de/review?pick=mistakes&topic=Dativ nach&n=5"))
+        check(isinstance(got, tuple) and got == ("#/de/review?pick=mistakes&topic=Dativ%20nach&n=5", "Review · your mistakes about Dativ nach (1)") and A.page_key(got[0]) == "review",
+              f"the teacher opens a set as Review's card, its topic encoded ({got})")
+        check(answer(lambda: ag.page_label("#/de/review?pick=weak"))[1] == "Review · your weakest cards (6)", "…the weakest, ten without n")
+        bad = ["#/de/review?pick=nope", "#/de/review?pick=weak&n=0", "#/de/review?pick=weak&n=99", "#/de/review?pick=weak&x=1", "#/de/review?pick=phrases&topic=zzz"]
+        errs = [raises(lambda h=h: ag.page_label(h), ValueError) for h in bad]
+        check(all(errs) and "pick=<weak|lapsed|words|phrases|mistakes>" in str(errs[0]) and "look_up review" in str(errs[-1]),
+              "…and an unknown set, a count out of range or a set with no card is refused, saying the form or where to look")
+        lk = call("look_up", what="review", id="mistakes:Dativ")["text"]
+        check("1 card can be asked now" in lk and "#/de/review?pick=mistakes&topic=Dativ&n=" in lk and "1. m:dem (mistake, Dativ nach mit) · due in 9 d · 1 lapse · recall " in lk,
+              f"look_up review with a set lists its cards and the address that opens them ({lk[:300]!r})")
+        lk = call("look_up", what="review", id="lapsed")["text"]
+        check("the most forgotten first" in lk and lk.index("w:stuhl") < lk.index("m:dem") and "due now" in lk, "…the most forgotten first, with when each is due")
+        check(call("look_up", what="review", id="nope")["isError"] and "none of their cards can be asked now" in call("look_up", what="review", id="phrases:zzz")["text"],
+              "…an unknown set is an error; an empty one says so")
+        check("look_up review with id <weak|lapsed|words|phrases|mistakes>[:<topic>]" in call("look_up", what="review")["text"], "and look_up review says a set can be chosen")
+        code, out = de.get("review", {"pick": "lapsed", "n": "1", "limit": "60"})
+        check(code == 200 and [c["id"] for c in out["cards"]] == ["w:stuhl"] and out["picked"] == {"pick": "lapsed", "topic": "", "of": 2, "label": "the cards you keep forgetting"},
+              f"GET review?pick= serves the set, with what it is and how many there are ({out.get('picked')})")
+        check(de.get("review", {"pick": "nope"})[0] == 400, "…and refuses an unknown one")
+    finally:
+        de.cards, de._cards_ready = real_cards, real_ready
+    rjs = (HERE.parent / "static" / "js" / "review.js").read_text(encoding="utf-8")
+    check('mode.startsWith("pick=")' in rjs and "No cards in this set" in rjs and "href: picking ? `#/de/review?${mode}`" in rjs,
+          "Review's page asks for the set, says when it is empty, and its sitting's report opens the same set")
     main = (HERE.parent.parent / "static" / "js" / "main.js").read_text(encoding="utf-8")
-    check(r"route(/^\/de\/vocab(?:\?(.*))?$/" in main and r"route(/^\/de\/review(?:\?(more|ahead))?$/" in main and r"route(/^\/de\/review\/cards$/" in main,
+    check(r"route(/^\/de\/vocab(?:\?(.*))?$/" in main and r"route(/^\/de\/review(?:\?(more|ahead|pick=[^#]*))?$/" in main and r"route(/^\/de\/review\/cards$/" in main,
           "…and the router takes them (main.js)")
 
     # The words page's panel line before the first save; the pages' contexts.
@@ -7193,7 +7241,7 @@ def playground_cards_area(tmp, A, day):
     sp = ag.coach().system_prompt()
     check(all(x in sp for x in ('not on exercises, dialogue, lesson or words cards', '"Write it instead"', "takes typed turns",
                                 '"help": "task|guide|model"', "Task only, English guide", '"prep_seconds": 30-180', "Fix your",
-                                "Show the answers", "they tick which go into their review cards", "Wikimedia Commons", "(photo)")),
+                                "Show the answers", "type each from its English until each was right 3 times (a miss takes one back), then tick which go into their review cards", "Wikimedia Commons", "(photo)")),
           "the catalog in the day's prompt says the clock, typed turns and Write it instead, the dialogue's help, prep_seconds, Fix your mistakes, the photo")
     check("the session's new words" not in sp, "…a words card isn't the session's")
 
@@ -7234,7 +7282,11 @@ def playground_cards_area(tmp, A, day):
     check("Not reached: ${missed.join" in cjs["speak"] and "record: sid" in cjs["speak"], "a role-play card names the goals not reached and keeps its conversation's id (128)")
     check("Not right: ${wrong.join" in cjs["speak"] and "Help shown: ${shown.join" in cjs["speak"] and "turns: turns.map(({ n, said, better, ok })" in cjs["speak"],
           "a dialogue card names the turns not right, the help shown, and keeps its turns (129)")
-    check("Left out: ${left.join" in cjs["practice"] and "spec.words[i].de).join" in cjs["practice"], "a words card names the words added and left out (133)")
+    check("Left out: ${left.join" in cjs["practice"] and "list[i].de).join" in cjs["practice"], "a words card names the words added and left out (133)")
+    check("Practised until each was typed right ${WORD_RIGHT} times" in cjs["practice"] and "Practice stopped early: ${learnt()} of ${list.length}" in cjs["practice"]
+          and "missed: ${slips.join" in cjs["practice"] and "practice: said()" in cjs["practice"] and "score: null" in cjs["practice"] and "Practice skipped. " in cjs["practice"]
+          and "wordRounds(g, WORD_RIGHT, was)" in cjs["practice"] and "meet(g, k + 1)" in cjs["practice"],
+          "…and how its practice went: met one at a time, typed until each was right three times, the words missed, or that it was stopped or skipped; no score comes of it")
 
     # A Playground session's card (116, 117, 132): reported as one, with its id; the detail looked up; never "Card …".
     t0 = time.time() - 1
