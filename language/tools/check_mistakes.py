@@ -530,6 +530,9 @@ def check_rewrite(de):
     cards = de.cards()
     check(again.get("cards") == {"old": 1, "new": 1} and "m:wegen den regen" in cards and cards["m:seit drei jahre"]["src"] == f"writing {first['id']}",
           f"…and only the new one becomes a card ({again.get('cards')})")
+    design = (HERE.parent / "docs" / "DESIGN.md").read_text(encoding="utf-8")
+    check("each 0-4" in D.WRITE_SYSTEM and "Each is scored 0 to 4" in design and "A/B/C/D/E" not in design,
+          "DESIGN says what the writing feedback scores each Goethe criterion on: 0 to 4, as WRITE_SYSTEM asks")
 
 
 def main():

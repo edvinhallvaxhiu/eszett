@@ -583,8 +583,8 @@ Tasks come from the units, plus free writing and exam tasks (B1: e-mails; B2: fo
 discussion contribution plus a (semi-)formal e-mail). The
 feedback (structured, from Claude) gives:
 - Your text with each error marked, the correction and a one-line why.
-- Scores on the Goethe criteria: task, coherence, vocabulary, structures. Each is scored A/B/C/D/E and mapped to
-  points.
+- Scores on the Goethe criteria: task, coherence, vocabulary, structures. Each is scored 0 to 4 (4: fully meets the
+  task's level; `WRITE_SCHEMA`), shown as four dots; a Prüfung's or a practice test's Schreiben scores their sum over 16.
 - An estimated level.
 - A model version at one level above yours.
 - *Rewrite it*: you fix it yourself and get rechecked. A rewrite (`rewrite_of`) is feedback: it is no evidence of your
