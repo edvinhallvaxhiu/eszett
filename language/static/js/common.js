@@ -571,14 +571,14 @@ export function pageSecs(el) {
 }
 export function exerciseContext() {
   if (!activeEx?.host?.isConnected || activeEx.host.closest("[inert]")) return null;
-  const { ex, topic, answer, ok, test } = activeEx;
+  const { ex, topic, answer, ok, test, blind } = activeEx;
   const asked = ex.prompt || (ex.words || []).join(" / ");
   const out = { exercise: `${TYPE_LABEL[ex.type] || ex.type}: ${asked}`.slice(0, 500), rule: topic || "" };
   if (ex.options) out.options = ex.options.join(" / ");
   if (answer === undefined) out.state = "not answered yet: nudge, don't give the answer";
   else {
     out.their_answer = String(answer).slice(0, 500);
-    out.result = ok ? "right" : "wrong";
+    if (!blind) out.result = ok ? "right" : "wrong";
     if (!test) out.key = ex.type === "choice" ? ex.options[ex.answer] : ex.type === "free" ? ex.model : (ex.answers || []).join(" / ");
   }
   return out;
@@ -619,8 +619,10 @@ document.addEventListener("input", (e) => {
     checked (item: what it asked; expected: its key; explain, better: Claude's word on a disputed one, in a test). test:
     a test's item (a unit's Check): no Hint, no English line under a gap, and a wrong answer is marked wrong without its
     key or explanation, nor a choice's right option (the test's result shows them); its dispute says only Claude's
-    verdict, and the teacher's context never has its key. Returns {focus, check}. */
-export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered = null, restore = null, test = false } = {}) {
+    verdict, and the teacher's context never has its key. blind: marked but not shown, only "Answered" (a test whose key
+    comes at its end: Find my level); no "I think mine is right too", and the teacher's context has neither its key nor
+    whether it was right. Returns {focus, check}. */
+export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered = null, restore = null, test = false, blind = false } = {}) {
   host.classList.add("ex");
   // (unchecked: one Claude wrote whose key couldn't be read once more before it was saved, deutsch.py _checked_exercises)
   const label = `<div class="ex-top"><span class="eyebrow">${[n, ex.type === "choice" ? "" : TYPE_LABEL[ex.type], ex.unchecked ? "key not double-checked" : ""].filter(Boolean).join(" · ")}</span>${ex.hint && !test ? `<button class="hint-btn" type="button">Hint</button>` : ""}</div>`;
@@ -646,7 +648,7 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
     <div class="ex-more"></div>`;
   const result = $(".ex-result", host), more = $(".ex-more", host), checkBtn = $(".ex-check", host);
   let done = false;
-  const me = { host, ex, topic, test };
+  const me = { host, ex, topic, test: test || blind, blind };
   // (a choice's options once picked: the pick right or wrong, and the right one shown too, except in a test)
   const opt = (k, i, ok = i === ex.answer) => (k === i ? (ok ? "right" : "wrong") : !test && k === ex.answer ? "right" : "dim");
   const item = String(ex.prompt || (ex.words || []).join(" / ")).slice(0, 300);
@@ -659,7 +661,7 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
     done = true;
     Object.assign(me, { answer, ok });
     activate();
-    if (test) {
+    if (blind) {
       host.classList.add("is-answered");
       $$("input, textarea, .tok, .option", host).forEach((x) => (x.disabled = true));
       result.innerHTML = `<span class="muted">Answered</span>`;
@@ -707,7 +709,7 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
       const variants = ex.answers.map((a) => a.split(" | "));
       const r = variants.map((v) => v.map((part, k) => check(parts[k], [part]))).find((rs) => rs.every((x) => x.ok));
       const note = r?.map((x) => x.note).filter(Boolean).join(" ");
-      if (!test) $$(".gap-in", host).forEach((inp, k) => inp.classList.add(r ? "right" : check(parts[k], variants.map((v) => v[k])).ok ? "right" : "wrong"));
+      if (!blind) $$(".gap-in", host).forEach((inp, k) => inp.classList.add(r ? "right" : check(parts[k], variants.map((v) => v[k])).ok ? "right" : "wrong"));
       finish(!!r, answer, note ? `<div class="small muted">${note}</div>` : "");
     } else if (ex.type === "order") {
       const answer = $$(".order-built .tok", host).map((t) => t.textContent).join(" ").replace(/ ([.,!?;:])/g, "$1");
@@ -735,7 +737,7 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
   if (ex.type === "choice") $$(".option", host).forEach((b) => b.addEventListener("click", () => {
     if (done) return;
     const i = +b.dataset.i;
-    $$(".option", host).forEach((o, k) => o.classList.add(test ? (k === i ? "picked" : "dim") : opt(k, i)));
+    $$(".option", host).forEach((o, k) => o.classList.add(blind ? (k === i ? "picked" : "dim") : opt(k, i)));
     finish(i === ex.answer, ex.options[i]);
   }));
   if (ex.type === "order") {

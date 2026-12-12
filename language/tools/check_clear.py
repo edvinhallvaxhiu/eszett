@@ -528,8 +528,11 @@ def run(prog, fake):
     js = lambda f: (ROOT / "static" / "js" / f).read_text(encoding="utf-8")
     pj, cj = js("placement.js"), js("common.js")
     check("the page: the units' exercises marked as a test, one typed and not checked marked at Done, exam mode while a level runs, the move only from a yes button",
-          "test: true" in pj and "examMode: !!live" in pj and pj.count('de("placement/accept"') == 1 and "#pl-yes" in pj
-          and "ex.check()" in pj and "#pl-last-yes" in pj and "d.last?.open" in pj and "if (test) {" in cj and 'result.innerHTML = `<span class="muted">Answered</span>`' in cj and "if (!test) $$(\".gap-in\"" in cj)
+          "blind: true" in pj and "examMode: !!live" in pj and pj.count('de("placement/accept"') == 1 and "#pl-yes" in pj
+          and "ex.check()" in pj and "#pl-last-yes" in pj and "d.last?.open" in pj and "if (blind) {" in cj and 'result.innerHTML = `<span class="muted">Answered</span>`' in cj and "if (!blind) $$(\".gap-in\"" in cj)
+    check("…blind is its own mode: a unit's Check (test) still marks each answer right or wrong, and the teacher's context has no blind item's key or result",
+          "blind: true" not in js("unit.js") and "test: true, onResult" in js("unit.js") and "const me = { host, ex, topic, test: test || blind, blind };" in cj
+          and "if (!blind) out.result" in cj)
     check("…its route, a link on the course map, and Today's offer", "#/de/placement" in js("path.js") and "s.place_offer" in js("today.js")
           and 'import("/language/js/placement.js")' in (ROOT.parent / "static" / "js" / "main.js").read_text(encoding="utf-8"))
 

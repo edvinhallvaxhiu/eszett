@@ -51,7 +51,7 @@ export async function render(view) {
     };
     const boxes = its.map((it, i) => {
       const h = document.createElement("div"); $(".check-list", host).appendChild(h);
-      return { h, ex: exercise(h, it.ex, { n: i + 1, seed: i + 5, topic: it.topic, test: true, onResult: (r) => { results[i] = r; count(); pageContext.changed(); } }) };
+      return { h, ex: exercise(h, it.ex, { n: i + 1, seed: i + 5, topic: it.topic, blind: true, onResult: (r) => { results[i] = r; count(); pageContext.changed(); } }) };
     });
     count();
     top();
