@@ -770,13 +770,14 @@ it remembers from earlier sessions.
   doesn't, how they want to be taught, language goals), never personal facts. Nothing waits for the learner; they may
   edit, pin or forget anything in Memories. Every new session's teacher gets it. A gap the app's records show fixed
   retires by itself as resolved (unless pinned): 5 or more right and none wrong in 14 days, or, for one no longer met,
-  no evidence for it in 90 days (`GAP_QUIET`), none wrong in 14 and the records (right answers, mistake cards mastered)
-  more against it than for it. Its daily tidy-up (lint) asks Claude only about what it hasn't judged before as it
+  no evidence for it and no mistake on its topic in 90 days (`GAP_QUIET`), none wrong in 14 and the records (right
+  answers, mistake cards mastered) more against it than for it, two right answers or a mastered card at least (one
+  right answer may be a guess). Its daily tidy-up (lint) asks Claude only about what it hasn't judged before as it
   stands, so a finding it left alone is not a call every day.
 - **What a card books.** A graded card is evidence for its skill at its level: well done shows that level, a weak
-  result a bit below it, an easy card done well nothing. Only the part of its score above what guessing gives counts
-  (`playground.py _chance`: an item picked from two options is half right by chance, so half right shows nothing; a
-  typed item can't be guessed); an assessed card's band counts as it is. The topics a card books as missed (or got
+  result a bit below it, an easy card done well (three quarters right, its raw score) nothing. Otherwise only the part
+  of its score above what guessing gives counts (`playground.py _chance`: an item picked from two options is half right
+  by chance, so half right shows nothing; a typed item can't be guessed); an assessed card's band counts as it is. The topics a card books as missed (or got
   right) are its items' own (a gap's, an exercise's, an error's; a grammar batch's or gap text's item without one
   takes the card's first focus tag), never a hearing card's: a listening question, a dictation sentence or a pair of
   words heard wrong is hearing, not a grammar weakness (a sentence written wrong still becomes a review card).

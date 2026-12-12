@@ -4893,6 +4893,21 @@ def memory_and_reset(tmp, A, day, fake, real_spawn):
           f"…the teacher can't reopen a task the learner removed, nor add it or a removed reminder again under the same words (tandem-prompt-tools:3) ({r['refused']})")
     check(bool(raises(lambda: de.post("ag/memory/remove", {"kind": "task", "id": t_mine}), ValueError, "closed already"))
           and bool(raises(lambda: de.post("ag/memory/remove", {"kind": "note", "id": "x"}), ValueError)), "…refuses a closed item and another kind")
+    # (review2 F4) Nor by rewriting another task or reminder into its words.
+    t_other = ag.tool("add_task", {"text": "Ten minutes of Review"})["text"].split("(")[-1].rstrip(")")
+    r1, r2 = ag.tool("update_task", {"id": t_other, "text": "A short card on sein"}), ag.tool("update_reminder", {"id": r_ev, "text": "Bring back greetings."})
+    check(r1["isError"] and r2["isError"] and "they don't want it back" in r1["text"] + r2["text"]
+          and next(t for t in ag.data()["tasks"] if t["id"] == t_other)["text"] == "Ten minutes of Review" and item(de, r_ev)["text"] == "Ask about the talk",
+          f"…nor rewrite another task or reminder into a removed one's words (update_task, update_reminder) ({r1['text']}; {r2['text']})")
+    # (review2 F3) When the learner asks for it back themselves, the teacher can: asked: true undoes their removal.
+    r1 = ag.tool("update_task", {"id": t_mine, "status": "open", "asked": True})
+    r2 = ag.tool("add_reminder", {"text": "Bring back greetings!", "in_days": 3, "asked": True})
+    t = next(t for t in ag.data()["tasks"] if t["id"] == t_mine)
+    check(not r1["isError"] and not r2["isError"] and t["status"] == "open" and "removed_by" not in t and "removed_by" not in item(de, r_wait)
+          and not ag._was_removed(ag.data(), "Bring back greetings") and not ag._was_removed(ag.data(), "A short card on sein"),
+          f"…but asked: true (they asked for it back) reopens the task and adds the reminder again, their removal undone ({r1['text']}; {r2['text']})")
+    check(all("asked" in next(x for x in A.TOOLS if x["name"] == n)["inputSchema"]["properties"]
+              for n in ("add_task", "update_task", "add_reminder", "update_reminder")), "…a flag of the four plan tools that add or bring back")
     for name, text in (("AG_PROMPT", A.AG_PROMPT), ("PLAN_SYSTEM", A.PLAN_SYSTEM)):
         check("never the learner or" not in text and "private plan" not in text and "Memories page" in text, f"{name}: the plan is no secret from the learner")
 

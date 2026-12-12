@@ -344,6 +344,25 @@ def run(tmp, args):
           "nor one whose evidence has a time that can't be read (review mind:4)")
     de.mind.forget(g7)  # (its unreadable time would follow it into the exports checked below)
     check(f"nothing for it in {M.GAP_QUIET} days and the records against it" in M.SCHEMA_MD.format(version=1, quiet=M.GAP_QUIET), "…and the schema says so")
+    # (review2 F2: a card's mistake adds a hit but no item evidence, and one right answer may be a guess)
+    st = json.loads((prog / "state.json").read_text(encoding="utf-8"))
+    st["mistakes"].update({"Relativsatz": {"n": 1, "last": now - 40 * 86400, "hits": [now - 40 * 86400], "tries": [[int(now - 3600), 1], [int(now - 7200), 1]]},
+                           "Plusquamperfekt": {"n": 1, "last": now - 120 * 86400, "hits": [now - 120 * 86400], "tries": [[int(now - 3600), 1]]}})
+    (prog / "state.json").write_text(json.dumps(st), encoding="utf-8")
+    g8, g9 = (de.mind.propose([{"type": "gap", "text": t, "tags": [tag]}], "pg:a", "ingest")[0] for t, tag in (
+        ("Puts the verb second in a relative clause.", "topic:Relativsatz"), ("Forms the Plusquamperfekt with the wrong helper.", "topic:Plusquamperfekt")))
+    def aged2(data):
+        for x in data["items"]:
+            if x["id"] in (g8, g9):
+                x["created"] = old
+                for e in x["evidence"]:
+                    e["ts"] = old
+    de.mind._mutate(aged2, "process:t", "t")
+    res2 = de.mind.recompute()
+    check(g8 not in res2["resolved"], f"a gap missed on a card 40 days ago (a hit, no item evidence) isn't quiet, though its item evidence is over {M.GAP_QUIET} days old")
+    check(g9 not in res2["resolved"], "a gap quiet for months with one right answer since (maybe a guess) stays: two, or a card mastered, are a record")
+    de.mind.forget(g8)
+    de.mind.forget(g9)
     check(g1 in res["resolved"] and de.mind.item(g1)["reason"] == "resolved" and de.mind.item(g1)["superseded_by"], "a fixed unprotected gap is resolved into a strength")
     check(g2 in res["resolved"] and de.mind.item(g2)["reason"] == "resolved", "a fixed gap the learner told it about is resolved too")
     check(g3 not in res["resolved"] and de.mind.item(g3)["status"] == "stable" and "asked" not in res, "a pinned one stays, and nothing is asked")

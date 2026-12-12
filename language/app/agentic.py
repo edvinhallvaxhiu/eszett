@@ -220,6 +220,8 @@ _WHEN = {"type": "object", "additionalProperties": False,
          "properties": {"unit_done": {"type": "string"}, "section_ready": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2},
                         "activity": {"type": "string", "enum": list(ACTIVITIES)}}}
 _DAY = {"type": "string", "description": "a date, YYYY-MM-DD"}
+# (a task or reminder the learner removed comes back only on their own word)
+_ASKED = {"type": "boolean", "description": "they asked for it back"}
 
 
 def _card_schema(what):
@@ -268,7 +270,7 @@ TOOLS = [
      "open it. A page card: its page opened again as a card of today.", "inputSchema": {"type": "object", "required": ["ref"], "additionalProperties": False, "properties": {"ref": _REF_PROP}}},
     {"name": "mark_done", "description": "Mark sections of a unit done with you. Only sections the app measures as ready can be marked; for "
      "the others it says their score and bar. With undo: true, take your mark off the sections you name (a probe showed it "
-     "isn't there yet; the app's measure is untouched, and you can mark it again once you agree).", "inputSchema": {
+     "isn't there yet; the app's measure is untouched; mark it again once you agree).", "inputSchema": {
          "type": "object", "required": ["unit", "sections"], "additionalProperties": False, "properties": {
          "unit": {"type": "string", "description": "a unit id"},
          "sections": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": ["words", "grammar", "read", "speak", "write", "check"]}},
@@ -277,14 +279,14 @@ TOOLS = [
      "on or when.", "inputSchema": {"type": "object", "required": ["text"], "additionalProperties": False, "properties": {
          "text": {"type": "string", "description": "what to bring back, at most 240 characters"},
          "in_days": {"type": "integer", "minimum": 1, "maximum": 365}, "on": _DAY, "when": _WHEN,
-         "until": {**_DAY, "description": "dropped after this day"}, "target": _TARGET}}},
+         "until": {**_DAY, "description": "dropped after this day"}, "target": _TARGET, "asked": _ASKED}}},
     {"name": "update_reminder", "description": "Change a reminder, waiting or due: its text, target, expiry or event, close it (status), or "
      "move it to a day (in_days, 0 = due now; or on). Moving one you closed (done or dropped, or expired) brings it back; "
-     "one the learner removed stays removed.", "inputSchema": {"type": "object", "required": ["id"], "additionalProperties": False, "properties": {
-         "id": {"type": "string"}, "text": {"type": "string"}, "target": _TARGET, "until": _DAY, "when": _WHEN,
+     "one the learner removed stays removed unless asked.", "inputSchema": {"type": "object", "required": ["id"], "additionalProperties": False, "properties": {
+         "id": {"type": "string"}, "text": {"type": "string"}, "target": _TARGET, "until": _DAY, "when": _WHEN, "asked": _ASKED,
          "status": {"type": "string", "enum": ["done", "dropped"]}, "in_days": {"type": "integer", "minimum": 0, "maximum": 365}, "on": _DAY}}},
     {"name": "list_reminders", "description": "Your whole timeline, one line per reminder: id, status, day or event, text, its last "
-     "notes. The way to read past what timeline shows (it lists the first 10 due and 15 waiting): due ones first, then by day.",
+     "notes. It reads past what timeline shows (its first 10 due and 15 waiting): due ones first, then by day.",
      "inputSchema": {"type": "object", "additionalProperties": False, "properties": {
             "status": {"type": "string", "enum": ["open", "waiting", "due", "done", "dropped", "all"], "description": "open (waiting and due) by default"},
             "offset": {"type": "integer", "minimum": 0, "description": "skip this many (for the next page)"},
@@ -292,16 +294,17 @@ TOOLS = [
     {"name": "add_task", "description": "Add a task to today's list (after the open ones). With from (a reminder's id) it brings that "
      "reminder forward, taking its text when you give none; the reminder is closed when the task is done.", "inputSchema": {
         "type": "object", "additionalProperties": False, "properties": {
-            "text": {"type": "string"}, "why": {"type": "string"}, "target": _TARGET, "from": {"type": "string", "description": "a reminder's id"}}}},
+            "text": {"type": "string"}, "why": {"type": "string"}, "target": _TARGET, "from": {"type": "string", "description": "a reminder's id"},
+            "asked": _ASKED}}},
     {"name": "list_tasks", "description": "Your tasks of the last days, one line each with its id: open, done, deferred and dropped "
      "(by you, the planner or the learner), newest day first. For a task you set aside or closed that tasks no longer lists.",
      "inputSchema": {"type": "object", "additionalProperties": False, "properties": {
          "status": {"type": "string", "enum": ["open", "done", "deferred", "dropped", "all"], "description": "all by default"},
          "days": {"type": "integer", "minimum": 1, "maximum": 30, "description": "how many days back (7 by default)"}}}},
-    {"name": "update_task", "description": "Change one of today's tasks: its text, why or target, or its status (open reopens one the learner didn't remove; "
+    {"name": "update_task", "description": "Change one of today's tasks: its text, why or target, or its status (open reopens one, one the learner removed if asked; "
      "deferred sets it aside: the next day's planner keeps, carries or drops it).",
      "inputSchema": {"type": "object", "required": ["id"], "additionalProperties": False, "properties": {
-         "id": {"type": "string"}, "text": {"type": "string"}, "why": {"type": "string"}, "target": _TARGET,
+         "id": {"type": "string"}, "text": {"type": "string"}, "why": {"type": "string"}, "target": _TARGET, "asked": _ASKED,
          "status": {"type": "string", "enum": ["done", "deferred", "dropped", "open"]}}}},
     {"name": "write_notes", "description": "Rewrite your whole scratchpad (at most 2000 characters): what you're working on with them, what "
      "to watch, what you decided. Short; rewritten rather than appended.", "inputSchema": {"type": "object", "required": ["text"],
@@ -358,8 +361,8 @@ TOOLS = [
          "type": "object", "required": ["unit"], "additionalProperties": False, "properties": {"unit": {"type": "string"}}}},
     {"name": "get_state", "description": "The app's own sections as they are right now, as the next message will bring them: today, "
      "now, course, open_card, tasks (open, and what was done, deferred or dropped today), timeline, scratchpad, reviews. For "
-     "when the conversation was just summarised and the message you are answering lists some of them as unchanged, or "
-     "after your own changes when you want the whole picture again.",
+     "when the conversation was just summarised and the message lists some as unchanged, or for the whole picture after "
+     "your own changes.",
      "inputSchema": {"type": "object", "additionalProperties": False, "properties": {}}},
 ]
 TOOL_NAMES = [t["name"] for t in TOOLS]
@@ -1020,7 +1023,7 @@ class Agentic:
                 raise PlanError('A reminder needs "text".')
             if len(text) > TEXT_MAX:
                 raise PlanError(f'"text" is at most {TEXT_MAX} characters (it has {len(text)}).')
-            self._not_removed(data, text)
+            undo = self._not_removed(data, text, op.get("asked"))
             due, when = self._due(op)
             until = self._check_day(op["until"], "until") if op.get("until") is not None else None
             if until and due and until < due:
@@ -1031,6 +1034,7 @@ class Agentic:
             item = {"id": self._new_id("t", items), "text": text, "target": target, "due": due, "when": when, "until": until,
                     "created": _now(), "when_set": _now(), "status": "waiting", "notes": [], "noted": [], "fired": None}
             data["timeline"].append(item)
+            self._unremove(undo)
             return {"id": item["id"], "said": f"Reminder set for {_nice(due)}" if due else f"Reminder set {self._when_text(when)}"}
         if name in ("reminder", "reschedule"):
             x = items.get(op.get("id"))
@@ -1041,11 +1045,13 @@ class Agentic:
                 raise PlanError(f"Reminder {x['id']} is {x['status']} already" + (": move it (in_days or on) to bring it back, then "
                                                                                   "change it." if name == "reminder" else "."))
             if reopen and x.get("removed_by") == "learner":
-                raise PlanError(f"Reminder {x['id']} was removed by the learner on their Memories page: don't bring it back as it was.")
+                if not op.get("asked"):
+                    raise PlanError(f"Reminder {x['id']} was removed by the learner on their Memories page: don't bring it back as it "
+                                    "was (unless they ask for it back: asked: true).")
             if reopen and sum(1 for y in data["timeline"] if y["status"] == "waiting") >= TIMELINE_MAX:
                 raise PlanError(f"{TIMELINE_MAX} reminders are waiting already: close or drop some first.")
             if name == "reminder":
-                return self._edit_reminder(x, op)
+                return self._edit_reminder(data, x, op)
             if op.get("when") is not None:
                 raise PlanError('A reminder is rescheduled to a day: "in_days" or "on" (to wait for an event, edit it with '
                                 '{"op": "reminder", "id", "when"}).')
@@ -1055,8 +1061,9 @@ class Agentic:
             if x.get("until") and x["until"] < due:
                 raise PlanError(f"Reminder {x['id']} expires on {x['until']}, before {due}.")
             x.update(due=due, when=None, status="waiting", fired=None, by_teacher=_day().isoformat())
-            if reopen:  # (closed by mistake, or wanted again: the same reminder, its notes kept)
+            if reopen:  # (closed by mistake, or wanted again: the same reminder, its notes kept; their own word undoes a removal)
                 x.update(closed=None, closed_by=None)
+                self._unremove([x])
             self._note(x, f"{'reopened and moved' if reopen else 'rescheduled'} to {due}", f"resched:{_now()}")
             verb = "reopened for" if reopen else "moved to"
             return {"id": x["id"], "said": f"Reminder {verb} today" if due == _day().isoformat() else f"Reminder {verb} {_nice(due)}"}
@@ -1070,17 +1077,19 @@ class Agentic:
             return {"said": "Notes saved" if text else "Notes cleared"}
         raise PlanError(f'"op" is one of remind, reminder, reschedule, task, scratch (not {str(name)[:20]!r}).')
 
-    def _edit_reminder(self, x, op):
+    def _edit_reminder(self, data, x, op):
         """{"op": "reminder", "id", "text"?, "target"?, "until"?, "when"?, "status"?}: change a reminder, waiting or due.
         status "done" or "dropped" closes it; "when" makes it wait for an event instead of a day."""
         fields = [k for k in ("text", "target", "until", "when", "status") if k in op]
         if not fields:
             raise PlanError('Say what changes: "text", "target", "until", "when" or "status" ("done" | "dropped").')
-        new = {}
+        new, undo = {}, []
         if "text" in op:
             text = _clean(op.get("text"))
             if not text or len(text) > TEXT_MAX:
                 raise PlanError(f'"text" is 1 to {TEXT_MAX} characters.')
+            if self._norm(text) != self._norm(x.get("text")):  # (rewritten into one they removed: that brings it back too)
+                undo = self._not_removed(data, text, op.get("asked"))
             new["text"] = text
         if "target" in op:
             new["target"] = self._target(op.get("target"))
@@ -1095,6 +1104,7 @@ class Agentic:
                 raise PlanError('"status" is "done" or "dropped".')
             new.update(status=op["status"], closed=_now())
         x.update(new, by_teacher=_day().isoformat())
+        self._unremove(undo)
         if "status" in op:
             return {"id": x["id"], "said": f"Reminder {'closed' if op['status'] == 'done' else 'dropped'}"}
         return {"id": x["id"], "said": "Reminder updated"}
@@ -1116,24 +1126,27 @@ class Agentic:
                 raise PlanError('A new task needs "text" (or "from": a reminder, whose text it takes).')
             if len(text) > TEXT_MAX:
                 raise PlanError(f'"text" is at most {TEXT_MAX} characters (it has {len(text)}).')
-            self._not_removed(data, text)
+            undo = self._not_removed(data, text, op.get("asked"))
             if sum(1 for t in data["tasks"] if t.get("status") == "open") >= TASKS_OPEN_MAX:
                 raise PlanError(f"{TASKS_OPEN_MAX} tasks are open already: close or defer some first.")
             target = self._target(op.get("target")) if op.get("target") is not None else dict((x or {}).get("target") or {})
             t = {"id": self._new_id("k", {t.get("id") for t in data["tasks"]}), "text": text, "why": _clean(op.get("why"), WHY_MAX),
                  "target": target, "from": src, "created": _now(), "status": "open", "day": today, "by": "teacher"}
             data["tasks"].append(t)
+            self._unremove(undo)
             return {"id": t["id"], "said": "Task added" + (" from a reminder" if src else "")}
         t = next((t for t in data["tasks"] if t.get("id") == op.get("id")), None)
         if not t:
             raise PlanError(f"No task {str(op.get('id'))[:20]!r}: use an id from tasks (or leave the id out to add one).")
         if not any(k in op for k in ("text", "why", "target", "status")):
             raise PlanError('Say what changes: "text", "why", "target" or "status".')
-        new = {}
+        new, undo = {}, []
         if "text" in op:
             text = _clean(op.get("text"))
             if not text or len(text) > TEXT_MAX:
                 raise PlanError(f'"text" is 1 to {TEXT_MAX} characters.')
+            if self._norm(text) != self._norm(t.get("text")):  # (as a reminder's: rewritten into one they removed)
+                undo = self._not_removed(data, text, op.get("asked"))
             new["text"] = text
         if "why" in op:
             new["why"] = _clean(op.get("why"), WHY_MAX)
@@ -1146,8 +1159,11 @@ class Agentic:
                 raise PlanError('"status" is "done", "deferred", "dropped", or "open" to reopen one.')
             if s == was or (was in ("done", "dropped") and s != "open"):
                 raise PlanError(f"Task {t['id']} is {was} already" + ("." if s == was else ": reopen it first (\"open\")."))
-            if s == "open" and t.get("removed_by") == "learner":  # (as a reminder they removed: they don't want it)
-                raise PlanError(f"Task {t['id']} was removed by the learner on their Memories page: don't bring it back as it was.")
+            if s == "open" and t.get("removed_by") == "learner":  # (as a reminder they removed: they don't want it, unless they ask)
+                if not op.get("asked"):
+                    raise PlanError(f"Task {t['id']} was removed by the learner on their Memories page: don't bring it back as it was "
+                                    "(unless they ask for it back: asked: true).")
+                undo = undo + [t]
             if s == "open" and sum(1 for x in data["tasks"] if x.get("status") == "open") >= TASKS_OPEN_MAX:
                 raise PlanError(f"{TASKS_OPEN_MAX} tasks are open already: close or defer some first.")
             new["status"] = s
@@ -1157,6 +1173,7 @@ class Agentic:
                 new["closed"] = _now()
             said = "Task reopened" if s == "open" else f"Task {s}"
         t.update(new, by_teacher=today, touched=_now())
+        self._unremove(undo)
         if new.get("status") == "done" and t.get("from") in items and items[t["from"]]["status"] in ("waiting", "due"):
             x = items[t["from"]]
             x.update(status="done", closed=_now())
@@ -1685,20 +1702,34 @@ class Agentic:
         return [f"{k} {x['id']}: {_clean(x.get('text'), 120)} (removed {_nice(_date(x['closed']))})"
                 for k, x in self._removed_items(data, days)[:n]]
 
-    def _not_removed(self, data, text):
-        """The teacher's add_task or add_reminder refused, as the planner's add is, for a text the learner removed lately."""
-        if self._was_removed(data, text):
+    def _not_removed(self, data, text, asked=False):
+        """The teacher's add_task or add_reminder (or a text rewritten into it) refused, as the planner's add is, for a
+        text the learner removed lately. asked: they asked for it back themselves -> the removed items, whose removal the
+        caller undoes (_unremove) once the op is sure to apply."""
+        like = self._removed_like(data, text)
+        if like and not asked:
             raise PlanError(f"The learner removed a task or reminder like that on their Memories page in the last {REMOVED_DAYS} "
-                            "days: they don't want it back.")
+                            "days: they don't want it back (unless they ask for it back: asked: true).")
+        return like
+
+    @staticmethod
+    def _unremove(items):
+        """The learner asked for these back: their removal is undone (called once the op can't be refused any more)."""
+        for x in items:
+            x.pop("removed_by", None)
 
     def _was_removed(self, data, text):
         """Whether a task's text is one the learner removed lately (a task or a reminder), however it is cased or
         punctuated, or nearly so: the planner never brings it back as it was."""
+        return bool(self._removed_like(data, text))
+
+    def _removed_like(self, data, text):
+        """The items the learner removed lately whose text is this one, or nearly so (_was_removed)."""
         import difflib
         a = self._norm(text)
         nums = lambda t: sorted(w for w in t.split() if any(c.isdigit() for c in w))  # (another unit is another task)
-        return bool(a) and any(a == b or (nums(a) == nums(b) and difflib.SequenceMatcher(None, a, b).ratio() >= 0.92)
-                               for b in (self._norm(x.get("text")) for _, x in self._removed_items(data)) if b)
+        return [x for _, x in self._removed_items(data) if a and (b := self._norm(x.get("text")))
+                and (a == b or (nums(a) == nums(b) and difflib.SequenceMatcher(None, a, b).ratio() >= 0.92))]
 
     @staticmethod
     def _task_line(t):
@@ -5108,27 +5139,28 @@ class Agentic:
         return {"text": text, "isError": not said or (strict and bool(why))}
 
     def _t_add_reminder(self, i):
-        return self._plan([{"op": "remind", **{k: v for k, v in i.items() if k in ("text", "in_days", "on", "when", "until", "target")}}])
+        return self._plan([{"op": "remind", **{k: v for k, v in i.items() if k in ("text", "in_days", "on", "when", "until", "target", "asked")}}])
 
     def _t_update_reminder(self, i):
         if "status" in i and ("in_days" in i or "on" in i):  # (closing it and moving it contradict each other)
             raise ValueError("Either close the reminder (status) or move it (in_days / on), not both in one call.")
         ops = []
         edit = {k: v for k, v in i.items() if k in ("text", "target", "until", "when", "status")}
+        asked = {"asked": True} if i.get("asked") else {}
         if edit:
-            ops.append({"op": "reminder", "id": i.get("id"), **edit})
+            ops.append({"op": "reminder", "id": i.get("id"), **edit, **asked})
         move = {k: v for k, v in i.items() if k in ("in_days", "on")}
         if move:
-            ops.append({"op": "reschedule", "id": i.get("id"), **move})
+            ops.append({"op": "reschedule", "id": i.get("id"), **move, **asked})
         if not ops:
             raise ValueError("Say what changes: text, target, until, when, status, or in_days / on to move it.")
         return self._plan(ops, strict=True)
 
     def _t_add_task(self, i):
-        return self._plan([{"op": "task", **{k: v for k, v in i.items() if k in ("text", "why", "target", "from")}}])
+        return self._plan([{"op": "task", **{k: v for k, v in i.items() if k in ("text", "why", "target", "from", "asked")}}])
 
     def _t_update_task(self, i):
-        return self._plan([{"op": "task", **{k: v for k, v in i.items() if k in ("id", "text", "why", "target", "status")}}])
+        return self._plan([{"op": "task", **{k: v for k, v in i.items() if k in ("id", "text", "why", "target", "status", "asked")}}])
 
     def _t_write_notes(self, i):
         return self._plan([{"op": "scratch", "text": i.get("text")}])
@@ -5792,7 +5824,7 @@ they can do it again) and gives the new one. Plan, choice and wrap cards don't e
 mark back). When a reminder of yours was waiting for it, its result says it is due now.
 - Your plan (their other tutors can't read it; the learner sees your notes, tasks and reminders on their Memories page \
 and may remove items there: write them plainly and kindly, as notes you'd be fine with them reading, and respect a \
-removal, which since_last_time tells you about): add_reminder, \
+removal, which since_last_time tells you about; asked: true only when they ask for it back): add_reminder, \
 update_reminder (also to move one: in_days 0 brings it to today; moving one you closed brings it back) and \
 list_reminders (every reminder, past what timeline shows); add_task (from: a reminder brings it forward), update_task \
 and list_tasks (the tasks of the last days, those deferred or closed too, with their ids); write_notes rewrites your \
