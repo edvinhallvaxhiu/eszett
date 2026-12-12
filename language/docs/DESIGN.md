@@ -448,7 +448,7 @@ folds are decided by the code alone. In order:
    nor a word back and not answered since).
 3. *Merge*, with no call to Claude: mistake cards in review, or phrase cards in review (a phrase is never merged with a
    mistake, which retires after three right answers and would take the phrase out with it), settled (no learning step,
-   no lapse not yet held three weeks again), that are one exercise by their German (`upkeep.same_exercise`: one German
+   no lapse not yet stable three weeks again), that are one exercise by their German (`upkeep.same_exercise`: one German
    sentence answers both, the same answer or a gap filled into the other's answer; two gap cards only with the same
    prompt, the gap in the same place, a space or a full stop more aside; cards of two tasks never, since they ask
    different things of one sentence: "Ich ___ der Frau." the verb, "Ich danke die Frau." the dative, and putting
@@ -468,7 +468,7 @@ folds are decided by the code alone. In order:
    gives it (not due today, no "back in Review"; counted in the day's `unfolded`). The merge's line keeps each such
    word as it was (`folds`), so the merge's Undo folds it back into the card it was in, while it is still as the merge
    left it.
-4. *Fold*: a verb, adjective or adverb held three weeks, never forgotten and not kept, whose own next review is within
+4. *Fold*: a verb, adjective or adverb known (stable three weeks), never forgotten and not kept, whose own next review is within
    30 days (`FOLD_DUE_DAYS`: a fold of a word not due for months saves nothing) and that is not a Test-out word nobody
    has answered since (`_seed_only`), is practised inside a phrase card
    (`suspended`, `folded_into`, `folded`; its memory frozen) when that card is a *say it in German* in review with no
@@ -506,7 +506,7 @@ the words known for good and those practised inside a phrase card; the line unde
 the link to *Your cards*.
 
 **Words asked in sentences.** Cards grow with the learner's level (`sentences.py`, setting *Old words asked in
-sentences*, `evolve_cards`, on by default). A word card held three weeks (`MATURE_DAYS`, the app's "known"), a noun,
+sentences*, `evolve_cards`, on by default). A word card known (stable three weeks, `MATURE_DAYS`), a noun,
 verb, adjective or adverb in review, whose level is behind the learner's (`gate_level`), is asked in turn inside a German
 sentence of a later level: the English large (`sentences.prompt_en`: its notes in brackets kept, such as "to live
 (reside)" or "to go (on foot)", which tell it from another word with the same English, unless a note names the word's
