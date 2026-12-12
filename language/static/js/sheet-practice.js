@@ -9,7 +9,10 @@ const TABS = [["practice", "Practice"], ["questions", "Questions"], ["history", 
 const SORTS = [["order", "In order"], ["weak", "Weakest first"], ["new", "Not tried first"], ["random", "Random"]];
 const SIZES = [10, 20, 30, 50]; // questions in a run (0: all of them)
 const FIRST = 15, MORE = 10; // what "Generate" writes for an empty bank, and for one with questions (sheet_practice.py)
-const asked = (ex) => ex.prompt || (ex.answers || [])[0] || (ex.words || []).join(" ");
+// What a question asks, in the lists: its prompt; an order question has none, and until it has been tried its words in
+// a fixed order not theirs (its key would give the sentence away), then the sentence it makes.
+const asked = (q) => q.ex.prompt || (q.ex.type === "order" && !q.tries ? [...(q.ex.words || [])].sort((a, b) => a.localeCompare(b, "de")).join(" / ")
+  : (q.ex.answers || [])[0] || (q.ex.words || []).join(" "));
 const when = (ts) => new Date(ts * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const day = (ts) => new Date(ts * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 const record = (q) => (q.tries ? `${q.right} of ${q.tries} right` : "Not tried yet");
@@ -192,8 +195,8 @@ export async function render(view, sheet, bid, q = "") {
       ${d.questions.length ? `<div class="sp-bar"><label class="sp-check-all"><input type="checkbox" id="sp-all">Select all</label>
         <span class="muted small" id="sp-picked"></span><span class="spacer"></span>
         <button class="btn small danger" id="sp-del" type="button" disabled>${ICONS.trash}Delete</button></div>
-      <div class="sp-list">${d.questions.map((q) => `<label class="sp-q"><input type="checkbox" data-id="${esc(q.id)}"${picked.has(q.id) ? " checked" : ""} aria-label="Select: ${esc(asked(q.ex))}">
-        <span class="sp-q-main"><span class="eyebrow">${esc(TYPE_LABEL[q.ex.type] || q.ex.type)}</span><span class="sp-q-text de-text">${esc(asked(q.ex))}</span></span>
+      <div class="sp-list">${d.questions.map((q) => `<label class="sp-q"><input type="checkbox" data-id="${esc(q.id)}"${picked.has(q.id) ? " checked" : ""} aria-label="Select: ${esc(asked(q))}">
+        <span class="sp-q-main"><span class="eyebrow">${esc(TYPE_LABEL[q.ex.type] || q.ex.type)}</span><span class="sp-q-text de-text">${esc(asked(q))}</span></span>
         <span class="sp-q-stat"><span class="muted small">${record(q)}</span>${histBtn(q)}</span></label>`).join("")}</div>`
         : d.job ? wait(true) : `<p class="muted sp-empty">No questions yet.</p>`}
       <div class="sp-foot" id="sp-foot"></div></div>`;
@@ -226,7 +229,7 @@ export async function render(view, sheet, bid, q = "") {
 
   /* -- every answer, by run, newest first ------------------------------------------------------------------------- */
   // (the question on a line of its own above; the mark, the answer and its time on the line below, on its baseline)
-  const attempt = (x, q) => `<li>${q ? `<span class="sp-a-q muted small de-text">${esc(asked(q.ex))}</span>` : ""}${mark(x.ok)}<span class="sp-a-main">
+  const attempt = (x, q) => `<li>${q ? `<span class="sp-a-q muted small de-text">${esc(asked(q))}</span>` : ""}${mark(x.ok)}<span class="sp-a-main">
     <span class="de-text">${esc(x.answer || "—")}</span>${x.judged ? `<span class="muted small">Checked by Claude</span>` : ""}</span><time>${when(x.ts)}</time></li>`;
   function paintHistory() {
     const runs = d.runs.filter((r) => r.done || !r.ended), byRun = new Map(); // run id -> [[answer, question]]
@@ -244,7 +247,7 @@ export async function render(view, sheet, bid, q = "") {
   const questionHistory = (qid) => {
     const q = d.questions.find((x) => x.id === qid);
     if (!q) return;
-    modal({ title: "History", body: `<p class="de-text">${esc(asked(q.ex))}</p><p class="muted small">${record(q)}</p>
+    modal({ title: "History", body: `<p class="de-text">${esc(asked(q))}</p><p class="muted small">${record(q)}</p>
       <ul class="sp-attempts">${(q.history || []).slice().reverse().map((x) => attempt(x)).join("")}</ul>`,
       actions: [{ label: "Close", primary: true, value: () => null }] });
   };

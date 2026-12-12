@@ -11,7 +11,8 @@ had; a reply a little short isn't asked again. Repeats are told by what an exerc
 share; a copy of the block's own example with a word swapped is dropped. A question's counts go on past what its history
 keeps, and each answer counts once for the grammar point. A topic sheet's block with no grammar point (phrases) is
 practised from its own text (no point asked for or kept), in <sheet id>-<block>.json, a wrong answer a card and a
-mistake on the block's title; a topic block with points practises them like a level's block.
+mistake on the block's title; a topic block with points practises them like a level's block. The Questions and History
+lists never show an order question's key before it has been tried.
 
 Run: python3 language/tools/check_sheet_practice.py
 """
@@ -405,8 +406,30 @@ def main():
               and de._route_name(f"#/de/grammar/sheets/{L}/nope/practice") is None)
         raw = json.loads((Path(tmp) / "me" / "sheet-practice" / f"{L}-{bid}.json").read_text())
         check("the file keeps questions, run, runs, dropped", {"questions", "run", "runs", "dropped"} <= set(raw))
+    check_asked()
     print(f"\n{failed} problem{'s' if failed != 1 else ''}")
     return 1 if failed else 0
+
+
+def check_asked():
+    """The Questions and History lists say what a question asks (sheet-practice.js asked, run in node): an order question,
+    which has no prompt, its words, not its key, until it has been tried."""
+    import shutil
+    import subprocess
+    if not shutil.which("node"):
+        return print("skip  sheet-practice.js's asked needs node")
+    js = (ROOT / "static" / "js" / "sheet-practice.js").read_text(encoding="utf-8")
+    line = next((x for x in js.splitlines() if x.startswith("const asked = ")), "")
+    code = js[js.index(line):js.index(";\n", js.index(line)) + 2] if line else ""
+    order = {"type": "order", "words": ["Kino", "gehe", "ins", "Ich", "."], "answers": ["Ich gehe ins Kino."]}
+    test = code + "\nconsole.log(JSON.stringify([asked(%s), asked(%s), asked(%s)]));" % (
+        json.dumps({"ex": order, "tries": 0}), json.dumps({"ex": order, "tries": 1}), json.dumps({"ex": {"type": "gap", "prompt": "Ich ___ müde.", "answers": ["bin"]}, "tries": 0}))
+    try:
+        got = json.loads(subprocess.run(["node", "-e", test], capture_output=True, text=True, timeout=30).stdout)
+    except Exception as e:
+        got = repr(e)
+    check("an order question not tried yet is listed by its words, never its key; once tried, the sentence; a gap by its prompt",
+          got == [". / gehe / Ich / ins / Kino", "Ich gehe ins Kino.", "Ich ___ müde."], str(got))
 
 
 def _raises(fn, kind):

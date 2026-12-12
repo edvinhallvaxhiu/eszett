@@ -105,7 +105,8 @@ Sprechen and Schreiben cards). A topic sheet's block links the course's grammar 
 phrases or words links none. Each block on a sheet can be asked about (the tutor gets the block as context) or
 practised on its own page: Claude writes a bank of exercises for that block (15 at first, more on request, at most
 100), grounded in the block and its grammar points (or the block alone when it has none), done in runs that can be
-reset, with every answer kept in the question's history and mistakes going to Review like any other.
+reset, with every answer kept in the question's history and mistakes going to Review like any other. Its list of
+questions names an order question by its words until it has been tried, never by its key.
 
 ## 3b. The Prüfung and practice tests
 
