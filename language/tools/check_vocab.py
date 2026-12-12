@@ -577,6 +577,20 @@ console.log(JSON.stringify(out));
     check(out["was"] == [[1], 1, 2, 3], f"a practice goes on from the counts it left off at ({out['was']})")
     unit = (HERE.parent / "static" / "js" / "unit.js").read_text(encoding="utf-8")
     card = (HERE.parent / "static" / "js" / "cards" / "practice.js").read_text(encoding="utf-8")
+    # (meeting words: Enter is Got it, except on a focused link or button, which takes its own: Enter on Back goes back)
+    on_key = re.search(r"const onKey = \(e\) => \{.*?\};\n", unit)
+    keys = subprocess.run([node, "-e", r"""
+let clicks = 0; const phase = "meet", host = { closest: () => null }, go = { click: () => clicks++ };
+const $ = (s) => (s === "#go" ? go : null);
+""" + (on_key.group(0) if on_key else "") + r"""
+const el = (tag) => ({ closest: (sel) => (sel.split(",").map((x) => x.trim()).includes(tag) ? {} : null) });
+const out = {};
+for (const tag of ["body", "div", "button", "a", "summary", "input"]) { clicks = 0; let stopped = false; onKey({ key: "Enter", target: el(tag), defaultPrevented: false, preventDefault() { stopped = true; } }); out[tag] = clicks + (stopped ? 10 : 0); }
+console.log(JSON.stringify(out));
+"""], capture_output=True, text=True)
+    got = json.loads(keys.stdout) if keys.returncode == 0 else keys.stderr.strip()[:200]
+    check(got == {"body": 11, "div": 11, "button": 0, "a": 0, "summary": 0, "input": 0},
+          f"meeting words, Enter is Got it, but a focused button, link or summary takes its own Enter (Back goes back) ({got})")
     check("wordRounds(groups[g], WORD_RIGHT)" in unit and "groups = evenGroups(batch, n)" in unit and "wordRounds(g, WORD_RIGHT, was)" in card
           and "groups = evenGroups(all, n)" in card and "wordGroupSize().then(" in unit and "wordGroupSize().then(" in card,
           "the Words step (and a pack) and the words card practise by it, in groups of their setting")

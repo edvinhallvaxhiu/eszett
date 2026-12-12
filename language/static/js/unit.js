@@ -334,9 +334,10 @@ export function learnSession(host, how, batch) {
     refreshBadges();
     await how.done(r);
   };
-  // (not Enter meant for something else: the assistant's message box, any field, or a key another handler took)
+  // (not Enter meant for something else: the assistant's message box, any field, or a key another handler took; a
+  // focused link or button takes its own Enter, so Enter on Back goes back, as speak-drills.js does)
   // (nor while the page sleeps behind another of Tandem's cards: inert, its Enter is the card on stage's)
-  const onKey = (e) => { if (e.key === "Enter" && phase === "meet" && $("#go", host) && !host.closest("[inert]") && !e.defaultPrevented && !e.target.closest?.("input, textarea, select, [contenteditable]")) { e.preventDefault(); $("#go", host).click(); } };
+  const onKey = (e) => { if (e.key === "Enter" && phase === "meet" && $("#go", host) && !host.closest("[inert]") && !e.defaultPrevented && !e.target.closest?.("input, textarea, select, [contenteditable], a, button, summary")) { e.preventDefault(); $("#go", host).click(); } };
   document.addEventListener("keydown", onKey);
   wordGroupSize().then((n) => { if (gone) return; groups = evenGroups(batch, n); meet(0); });
   return () => { gone = true; document.removeEventListener("keydown", onKey); save()?.catch(() => {}); };
