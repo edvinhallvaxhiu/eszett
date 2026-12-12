@@ -567,8 +567,7 @@
         },
         {
           "title": "Teil 4: Radiodiskussion",
-          "instructions": "Sie hören eine Radiodiskussion zum Thema „Arbeiten von zu Hause“. Sie hören den Text einmal. Wer sagt das?",
-          "plays": 1,
+          "instructions": "Sie hören eine Radiodiskussion zum Thema „Arbeiten von zu Hause“. Sie hören den Text zweimal. Wer sagt das?",
           "lines": [
             { "who": "Moderator", "de": "Guten Abend! Seit einigen Jahren arbeiten viele Menschen regelmäßig von zu Hause. Manche Firmen holen ihre Leute nun aber wieder ins Büro zurück. Bei mir im Studio sind die Psychologin Sabine Reuter und Thomas Bergmann, der Chef einer Softwarefirma. Ich selbst frage mich ja manchmal, ob man zu Hause wirklich so viel schafft. Frau Reuter, was sagt die Forschung?" },
             { "who": "Frau Reuter", "de": "Die Ergebnisse sind gar nicht so schlecht. Viele Menschen können zu Hause konzentrierter arbeiten, weil sie nicht ständig gestört werden. Ein Problem sehe ich aber schon: Wer zu Hause arbeitet, macht oft keine richtigen Pausen und hört abends nicht rechtzeitig auf." },
@@ -816,8 +815,7 @@
         },
         {
           "title": "Teil 4: Radiodiskussion",
-          "instructions": "Sie hören eine Radiodiskussion zum Thema „Bargeld oder Karte?“. Sie hören den Text einmal. Wer sagt das?",
-          "plays": 1,
+          "instructions": "Sie hören eine Radiodiskussion zum Thema „Bargeld oder Karte?“. Sie hören den Text zweimal. Wer sagt das?",
           "lines": [
             { "who": "Moderatorin", "de": "Guten Tag, liebe Hörerinnen und Hörer. Immer mehr Menschen bezahlen mit Karte oder Handy, und in manchen Cafés geht es gar nicht mehr anders. Brauchen wir also noch Bargeld? Ich muss zugeben: Ich selbst habe fast nie Münzen dabei. Frau Yıldız, Sie haben ein Café in Mannheim. Wie machen Sie das?" },
             { "who": "Frau Yıldız", "de": "Bei uns kann man seit letztem Sommer nur noch mit Karte bezahlen. Das Zählen der Kasse am Abend hat uns jeden Tag fast eine Stunde gekostet. Das ist jetzt vorbei. Am Anfang haben sich einige Gäste beschwert, aber inzwischen akzeptieren das die meisten." },
