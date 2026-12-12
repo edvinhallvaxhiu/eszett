@@ -131,6 +131,7 @@ TESTOUT_GOALS = 4
 TESTOUT_S = (21.0, 35.0)
 TESTOUT_PARTS = ("check", "speak", "write")
 TESTOUT_MIN_TURNS = 5  # the speaking part: at least this many learner turns (the page says 5 to 8)
+TYPED_MAX = 1 / 3  # a conversation counts as speaking with at most this share of its learner turns typed (where voice is set up)
 # The Speak step's drills (speak-drills.json): the mission's lines said aloud, the rescue phrases, sentences said in
 # German from their English, the unit's dialogue spoken, the short talk. The page runs them (what Whisper heard against
 # the sentence, no Claude) and posts each result, kept as posted when it's small enough.
@@ -999,7 +1000,7 @@ class DeutschAPI:
                 return None
             db = d.get("debrief") if isinstance(d.get("debrief"), dict) else None
             return {"id": d.get("id"), "ts": d.get("ts"), "unit": d["unit"], "mode": d.get("mode"), "testout": bool(d.get("testout")),
-                    "goals": d.get("goals") or [], "turns": (d.get("stats") or {}).get("turns") or 0,
+                    "goals": d.get("goals") or [], "turns": (d.get("stats") or {}).get("turns") or 0, "typed": bool(d.get("mostly_typed")),
                     "debrief": bool(db), "goals_met": (db or {}).get("goals_met") or [], "errors": errs((db or {}).get("errors"))}
         fb = d.get("feedback") if isinstance(d.get("feedback"), dict) else None
         sentences = [s for s in re.split(r"[.!?\n]+", str(d.get("text") or "")) if len(s.split()) >= 2]
@@ -1013,9 +1014,9 @@ class DeutschAPI:
     def talk_score(self, s, gids, data, step_done=False):
         """A conversation on the unit (a _clear_summary), 0..1: the share of the goals the mission's pass rule asks
         (goals_needed of its own goals), less its mistakes on the unit's grammar per learner turn. A session from before
-        goals were kept with it counts its goals as met when the speak step was marked done. -> (score, mistakes on the
-        unit)."""
-        if not s.get("debrief") or s["turns"] < 2:
+        goals were kept with it counts its goals as met when the speak step was marked done. One mostly typed (TYPED_MAX)
+        isn't speaking: 0. -> (score, mistakes on the unit)."""
+        if not s.get("debrief") or s["turns"] < 2 or s.get("typed"):
             return 0.0, 0
         if s["goals"] and isinstance(s["goals"][0], dict):
             required = [g for g in s["goals"] if not g.get("optional")]
@@ -1090,6 +1091,7 @@ class DeutschAPI:
             else:
                 put("speak", best[0], f"{best[1]} mistake{'' if best[1] == 1 else 's'} on this unit's grammar in {best[2]} turns" if best[0] >= CLEAR_BARS["speak"]
                     else "Have the unit's conversation and reach its goals" if not talks
+                    else "Mostly typed so far: say your turns aloud for it to count" if all(s.get("typed") for s in talks)
                     else f"Best so far {pc(best[0])}: reach the goals, with fewer mistakes on this unit's grammar")
         if "write" in has:
             texts, mw = data["texts"].get(uid, []), (u.get("write") or {}).get("min_words") or 20
@@ -1202,17 +1204,18 @@ class DeutschAPI:
         u = self.unit(uid) or {}
         gids = {g["id"] for g in u.get("grammar") or []}
         data = self._clear_data(st)
-        short = False
+        short = typed = False
         if part == "speak":
             summary = self._clear_summary("talk", record) or {}
             score, n = self.talk_score(summary, gids, data) if summary else (0.0, 0)
             if (summary.get("turns") or 0) < TESTOUT_MIN_TURNS:  # (the page asks 5 to 8 turns: two don't show the unit)
                 score, short = 0.0, True
+            typed = not short and bool(summary.get("typed"))  # (mostly typed: not speaking, talk_score's 0)
         else:
             summary = self._clear_summary("write", record) or {}
             score, n = self.text_score(summary, gids, data, (u.get("write") or {}).get("min_words")) if summary else (0.0, 0)
         ok = score >= CLEAR_BARS[part]
-        extra = {"short": True, "turns": summary.get("turns") or 0, "min_turns": TESTOUT_MIN_TURNS} if short else {}
+        extra = {"short": True, "turns": summary.get("turns") or 0, "min_turns": TESTOUT_MIN_TURNS} if short else {"typed": True} if typed else {}
         done = self._testout_part(st, uid, part, score, ok, id=record.get("id"), mistakes=n, **extra)
         return {"score": score, "bar": CLEAR_BARS[part], "ok": ok, "mistakes": n, "tested_out": done, **extra}
 
@@ -3773,6 +3776,8 @@ class DeutschAPI:
             return 200, {"ok": True}
         if path == "voice/end":
             return 200, {"job": self._job("debrief", req)}
+        if m := re.fullmatch(r"session/([\w-]+)/review", path):  # (Get feedback again: a kept conversation whose feedback failed)
+            return 200, {"job": self._job("review-again", {"session": m.group(1)})}
         return 404, {"error": "Not found"}
 
     def hear(self, pcm, lang="de", plain=False, context="", early=False, key=""):
@@ -4947,6 +4952,10 @@ class DeutschAPI:
         self.stt.start()
         return {"session": sid, "opener": opener, "meta": meta}
 
+    def hears(self):
+        """Whether speech recognition is set up here (the page's canHear): where it isn't, a conversation is typed, and counts."""
+        return self.stt.status().get("state") in ("idle", "starting", "ready")
+
     def _read_session(self, sid):
         """A kept speaking session's record, or None."""
         return _read_json(self.prog / "sessions" / f"{sid}.json", None)
@@ -5160,31 +5169,67 @@ class DeutschAPI:
                   **({"test": t.meta["test"]} if t.meta.get("test") else {}),
                   **({"notes": t.meta["notes"]} if t.meta.get("notes") else {}),
                   **({"help": t.meta["help"], "beats": t.meta["beats"]} if t.meta.get("beats") else {}),
-                  **{k: t.meta[k] for k in ("topic", "len", "generated", "points", "thema", "thema_en", "talk_minutes", "picture") if t.meta.get(k)}}
-        guided = t.meta["mode"] == "guided"
-        thema, picture = t.meta["mode"] == "thema", t.meta.get("picture")
+                  # (src: a card's conversation, which its card reports: kept, so a review written later reports nothing either)
+                  **{k: t.meta[k] for k in ("topic", "len", "generated", "points", "thema", "thema_en", "talk_minutes", "picture", "src") if t.meta.get(k)}}
+        # Mostly typed where speech recognition is set up (and the page could hear them, no_mic): reviewed as any, but it
+        # counts for no speaking (the step, Unit clear, a Test out, the evidence). Without it typing is the way, and counts.
+        if mine and sum(1 for x in mine if made(x) == "typed") > TYPED_MAX * len(mine) and not req.get("no_mic") and self.hears():
+            record["mostly_typed"] = True
         # Saved before Claude is asked, so a failed debrief never loses the conversation.
         with self.lock:
             self._write(self.prog / "sessions" / f"{sid}.json", {**record, "debrief": None})
         record["debrief"] = None
+        return self._review_talk(record, minutes)
+
+    def _do_review_again(self, req):
+        """Get feedback again: a kept conversation whose feedback couldn't be written (debrief_error) is reviewed from its
+        record (its turns, goals and beats), and then everything a first review does is done (_review_talk). -> the record."""
+        sid = str(req.get("session") or "")
+        busy = self.__dict__.setdefault("_reviewing", set())
+        with self.lock:
+            record = _read_json(self.prog / "sessions" / f"{sid}.json", None) if re.fullmatch(r"[\w-]{1,40}", sid) else None
+            if not isinstance(record, dict) or not isinstance(record.get("turns"), list):
+                raise LookupError("That conversation isn't kept.")
+            if record.get("debrief") or not record.get("debrief_error"):  # (written meanwhile, or never asked for: as it is)
+                return record
+            if sid in busy:  # (asked twice: one review, never two sets of cards)
+                raise RuntimeError("Its feedback is being written. Wait a moment.")
+            busy.add(sid)
+        try:  # (again: written now, so the page posts a Prüfung's score as End & feedback does; not kept)
+            out = self._review_talk(record, again=True)
+            return {**out, "again": True} if out.get("debrief") else out
+        finally:
+            busy.discard(sid)
+
+    def _review_talk(self, record, minutes=None, again=False):
+        """A kept conversation's review (DEBRIEF_SYSTEM and the mode's own), and what it does: the record written with it,
+        the speaking evidence, the mistakes counted and carded, a mission's Speak step, a Test out's part, the log line
+        and the Learner Mind. A review that couldn't be written leaves debrief_error, and its Test out part unscored (not a
+        try): Get feedback again (_do_review_again, again) runs this once more from the record. -> the record."""
+        sid, turns, goals, mode, unit = record["id"], record["turns"], record.get("goals") or [], record.get("mode"), record.get("unit")
+        mine = [x for x in turns if x.get("who") == "you"]
+        words = sum(len(str(x.get("text") or "").split()) for x in mine)
+        minutes = minutes or float(record.get("minutes") or 0.5)
+        guided = mode == "guided"
+        thema, picture = mode == "thema", record.get("picture")
         if len(mine) >= 2 and words >= 8:
             mine_n = iter(range(1, len(turns) + 1))
             transcript = "\n".join(
-                (f"LEARNER turn {next(mine_n)}{_aid_line(x.get('aid'), t.meta.get('beats'))}{_how_mark(x)}: {x['text']}" if guided
+                (f"LEARNER turn {next(mine_n)}{_aid_line(x.get('aid'), record.get('beats'))}{_how_mark(x)}: {x['text']}" if guided
                  else f"LEARNER'S TALK (their monologue on the Thema){_how_mark(x)}: {x['text']}" if x.get("mono") else f"LEARNER{_how_mark(x)}: {x['text']}")
                 if x["who"] == "you" else f"PARTNER: {_say_only(x['text'])}" for x in turns)
-            prompt = (self._brief("debrief", [t.meta["title"], *[f"unit:{t.meta['unit']}"] * bool(t.meta["unit"])]) +
-                      f"Session: {t.meta['title']} ({t.meta['mode']}), target level {t.meta['level']}.\n"
-                      f"Learner overall: {self.level_label(self.state())}\n\n{self.level_brief(t.meta['level'])}\n" +
+            prompt = (self._brief("debrief", [record["title"], *[f"unit:{unit}"] * bool(unit)]) +
+                      f"Session: {record['title']} ({mode}), target level {record['level']}.\n"
+                      f"Learner overall: {self.level_label(self.state())}\n\n{self.level_brief(record['level'])}\n" +
                       ("The conversation's final goals (a goal may have changed on the way; judge goals_met yourself, from the transcript):\n" +
-                       goal_lines(t.meta["goals"], marks=True) + "\n" if t.meta["goals"] else "") +
-                      (f"The Thema: {t.meta['thema']}. The points on the learner's card:\n" +
-                       "\n".join(f"{i}. {x['de']}" for i, x in enumerate(t.meta.get("points") or [], 1)) +
-                       f"\nThe talk was meant to last about {t.meta.get('talk_minutes')} minutes.\n" if thema else "") +
+                       goal_lines(goals, marks=True) + "\n" if goals else "") +
+                      (f"The Thema: {record.get('thema')}. The points on the learner's card:\n" +
+                       "\n".join(f"{i}. {x['de']}" for i, x in enumerate(record.get("points") or [], 1)) +
+                       f"\nThe talk was meant to last about {record.get('talk_minutes')} minutes.\n" if thema else "") +
                       (f"The picture shows: {picture.get('description', '')}\n" if picture else "") +
                       "\n" + self.point_menu() + "Transcript (learner turns are speech recognition of what they said"
                       + ("; one marked [typed] was written, not said, and one marked [said, then corrected by typing] was changed in "
-                         "writing before it was sent" if any(_how_mark(x) for x in mine) else "") + f"):\n{transcript}")
+                         "writing before it was sent" if any(_how_mark(x, False) for x in mine) else "") + f"):\n{transcript}")
             try:
                 out = claude_json.ask(prompt, GUIDED_SCHEMA if guided else THEMA_SCHEMA if thema else PICTURE_SCHEMA if picture else DEBRIEF_SCHEMA,
                                       DEBRIEF_SYSTEM.format(lang=explain_language(self)) + (GUIDED_REVIEW if guided else THEMA_REVIEW if thema
@@ -5192,46 +5237,54 @@ class DeutschAPI:
                 _checked_points(out, self.point_ids(), self._point)
                 record["debrief"] = out
                 record["band"] = out.get("band")
-                for g in t.meta["goals"]:  # it read the whole transcript: the record says what it says, so the page agrees with it
+                record.pop("debrief_error", None)
+                for g in goals:  # it read the whole transcript: the record says what it says, so the page agrees with it
                     g["done"] = g["n"] in (out.get("goals_met") or [])
             except RuntimeError as e:
                 record["debrief_error"] = str(e)
         with self.lock:
             st = self.state()
             self._write(self.prog / "sessions" / f"{sid}.json", record)
-            d = record["debrief"]
-            again = False  # the record gained something below, and is written once more
+            d = record.get("debrief")
+            more = False  # the record gained something below, and is written once more
             if d:
-                if not guided:  # (a guided dialogue is rehearsal, read from a model maybe: not the learner's level)
+                # (a guided dialogue is rehearsal, read from a model maybe: not the learner's level; one mostly typed isn't speaking)
+                if not guided and not record.get("mostly_typed"):
                     self._evidence(st, "sprechen", float(d.get("band") or 0), f"speaking {sid}")
                 for e in d.get("errors") or []:
                     if e.get("topic") or e.get("point"):
                         got = self._mistake(st, e.get("topic"), src="talk:" + sid, key=f"talk:{sid}:{_norm(e.get('topic') or e['point'])}", point=e.get("point"),
                                             level=e.get("level"), free=True)
                         if got:  # (kept with the error, so dropping it as misheard can take the count back)
-                            e["counted"], again = got, True
+                            e["counted"], more = got, True
                 self._return_named(d.get("errors"), "speaking")
-                required = [g for g in t.meta["goals"] if not g.get("optional")]  # an extra goal the planner added isn't the unit's
-                if t.meta["mode"] == "mission" and t.meta["unit"] and len(_goals_counted(d.get("goals_met"), t.meta["goals"])) >= goals_needed(len(required)):
-                    p = self._unit_prog(st, t.meta["unit"])
+                required = [g for g in goals if not g.get("optional")]  # an extra goal the planner added isn't the unit's
+                if mode == "mission" and unit in self.meta and not record.get("mostly_typed") and len(_goals_counted(d.get("goals_met"), goals)) >= goals_needed(len(required)):
+                    p = self._unit_prog(st, unit)
                     p["steps"]["speak"] = p["steps"].get("speak") or _now()
-            if t.meta.get("testout") and t.meta["unit"] in self.meta:  # (scored without a debrief too: 0, try again)
-                record["clear"], again = self._testout_scored(st, t.meta["unit"], "speak", record), True
-            if again:
+            # (scored without a debrief too, when it was too short: 0, try again; one whose feedback failed isn't a try;
+            # written later, it is one unless a later Test out talk was scored meanwhile, which a part keeps: the latest)
+            later = (self._unit_prog(st, unit).get("testout") or {}).get("speak") or {} if again and record.get("testout") and unit in self.meta else {}
+            later = later.get("id") != sid and float(later.get("ts") or 0) > float(record.get("ts") or 0)
+            if record.get("testout") and unit in self.meta and not record.get("debrief_error") and not later:
+                record["clear"], more = self._testout_scored(st, unit, "speak", record), True
+            if more:
                 self._write(self.prog / "sessions" / f"{sid}.json", record)
             self.save(st)  # (its minutes are counted by the page while you talk)
             if d and st["settings"]["auto_cards"]:
                 self._mistake_cards(d.get("errors") or [], f"speaking {sid}",
-                                    lambda said: {"task": t.meta["title"], **_turn_context(turns, said)})
-        # (turns: one where the learner never spoke isn't work to report; src: a card's, which the card reports itself)
-        self.log("speak", f"{t.meta['title']} · {round(minutes)} min", id=sid, turns=len(mine), mins=round(minutes, 1), mode=t.meta["mode"],
-                 **({"unit": t.meta["unit"]} if t.meta.get("unit") else {}), **({"src": t.meta["src"]} if t.meta.get("src") else {}))
-        if record["debrief"]:
-            d = record["debrief"]
+                                    lambda said: {"task": record["title"], **_turn_context(turns, said)})
+        if again and not d:  # (failed again: nothing new to report or learn from)
+            return record
+        # (turns: one where the learner never spoke isn't work to report; src: a card's, which the card reports itself;
+        # again: its feedback written later, on its page)
+        self.log("speak", f"{record['title']} · {round(minutes)} min", id=sid, turns=len(mine), mins=round(minutes, 1), mode=mode,
+                 **({"unit": unit} if unit else {}), **({"src": record["src"]} if record.get("src") else {}), **({"again": True} if again else {}))
+        if d:
             self._take(d, "talk:" + sid, "debrief")
             if (d.get("english_words") or 0) >= 5:  # a pattern for the maintainer to weigh, not a fact yet
                 self._mind("observe", "debrief", "talk:" + sid, "doesnt",
-                           f"Fell back on English {d['english_words']} times in a {round(minutes)}-minute {t.meta['mode']} conversation",
+                           f"Fell back on English {d['english_words']} times in a {round(minutes)}-minute {mode} conversation",
                            w=0.5, key=f"talk:{sid}:english")
         self._learn("talk:" + sid)
         return record
@@ -6261,7 +6314,9 @@ DEBRIEF_SYSTEM = ("You are a German teacher reviewing a learner's spoken convers
                   "ending they got wrong (einen, -n, -en): don't count a correct ending in the transcript as a strength. A turn marked "
                   "[typed] was written, not said: correct its mistakes like any other, but it shows nothing about their speaking, so "
                   "the band comes from the turns they said, and the summary says so when much of the conversation was typed. In a turn "
-                  "marked [said, then corrected by typing] what is right may be the correction, not what they said. upgrades: 3-5 words or "
+                  "marked [said, then corrected by typing] what is right may be the correction, not what they said. One marked [English shown] "
+                  "or [hint taken] came after that help on the partner's line: a goal met by reading out the hint's phrase is met, but "
+                  "the summary says so. upgrades: 3-5 words or "
                   "phrases that would have made them sound more advanced, with an example from this conversation. band: "
                   "the CEFR level their speaking showed, as a number (1 = A1, 2 = A2, 3 = B1, 4 = B2, 5 = C1, decimals allowed). "
                   "goals_met: the numbers of the goals they achieved (if goals were given). Judge the band and the goals against the "
@@ -6341,12 +6396,12 @@ def _aid(aid, t):
 
 
 HOW_MODES = ("said", "typed", "edited")  # a turn of a conversation: said, typed, or heard and then put right by typing
-HOW_HELP = ("again", "slower", "en", "hint")  # the help on the partner's line (speak.js helpFor)
+HOW_HELP = ("again", "slower", "en", "hint", "text")  # the help on the partner's line (speak.js helpFor; text: its hidden text shown)
 
 
 def _how(how):
     """How a turn was made, as the page sent it (speak.js howNow), checked: {mode (HOW_MODES), secs: of speech in it,
-    wait: seconds before they started once the partner's line had been said, help: {again, slower, en, hint: times
+    wait: seconds before they started once the partner's line had been said, help: {again, slower, en, hint, text: times
     each was used on that line}, said_words: of a talk partly typed, the words that were said}. None when the page
     sent none (a card's conversation), so a record without it says nothing either way."""
     if not isinstance(how, dict) or how.get("mode") not in HOW_MODES:
@@ -6361,9 +6416,13 @@ def _how(how):
     return out
 
 
-def _how_mark(turn):
-    """A turn that wasn't simply said, marked for the review's transcript."""
-    return {"typed": " [typed]", "edited": " [said, then corrected by typing]"}.get((turn.get("how") or {}).get("mode"), "")
+def _how_mark(turn, help_=True):
+    """A turn that wasn't simply said, marked for the review's transcript: typed or corrected by typing, and (help_)
+    answered with the partner's line in English or a hint shown (DEBRIEF_SYSTEM says what those mean)."""
+    how = turn.get("how") or {}
+    used = how.get("help") if help_ and isinstance(how.get("help"), dict) else {}
+    return ({"typed": " [typed]", "edited": " [said, then corrected by typing]"}.get(how.get("mode"), "") +
+            " [English shown]" * bool(used.get("en")) + " [hint taken]" * bool(used.get("hint")))
 
 
 def _aid_line(aid, beats):

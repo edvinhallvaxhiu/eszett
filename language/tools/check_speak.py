@@ -281,6 +281,119 @@ console.log(JSON.stringify(out));"""
     check([r["say"] for r in finals] == ["Hallo, wie geht es dir?", "Hallo, ohne Tags.", "Hallo du!", "Nicht geschlossen", "Ja, gern!"], f"the German stays ({[r['say'] for r in finals]})")
 
 
+def check_hide_text():
+    """Hide text (speak.js): off at first; on, a partner's line is heard and its text shows once the learner answers or taps
+    Show the text, which is help on that line (how.help.text); turned off, every line shows. Run in node, the session's
+    own lines with a stand-in for the page."""
+    node = shutil.which("node")
+    if not node:
+        print("skip  speak.js's Hide text needs node")
+        return
+    js = (HERE.parent / "static" / "js" / "speak.js").read_text(encoding="utf-8")
+    block = js[js.index("  // Hide text (a choice kept"):js.index("  const paintClaude =")]
+    answered = next(x for x in js.split("\n") if "(answered: its text is theirs to read now)" in x)
+    test = """
+const mk = (cls) => { const c = new Set(cls.split(" ").filter(Boolean)); return { classList: { add: (x) => c.add(x), remove: (x) => c.delete(x), contains: (x) => c.has(x) }, has: c }; };
+let clickFn = null, toggle = {}, stored = {};
+const all = [];
+const turns = { addEventListener: (t, fn) => { clickFn = fn; } };
+const view = {};
+const $ = (sel) => (sel === "#hide-text" ? toggle : null);
+const $$ = (sel) => (sel === ".turn.veiled" ? all.filter((el) => el.has.has("veiled")) : []);
+const addTurn = (who, html, cls = "") => { const el = mk(`turn ${who} ${cls}`); el.html = html; all.push(el); return el; };
+const sayBtn = () => "", store = { set: (k, v) => { stored[k] = v; } }, ownKey = (k) => "p1." + k;
+let helped = {}, stopped = false;
+function run(hide) {
+  const opt = { hideText: hide };
+  all.length = 0; helped = {};
+__BLOCK__
+  const tap = (el) => clickFn({ target: { closest: (s) => (s === ".say-veil" ? { closest: () => el } : null) } });
+  const out = {};
+  const a = claudeTurn();
+  out.veiled = a.has.has("veiled"); out.veil = a.html.includes("say-veil");
+  tap(a); out.tapped = !a.has.has("veiled"); out.help = helped.text;
+  const b = claudeTurn(); helped = {};
+__ANSWERED__
+  out.answered = !b.has.has("veiled"); out.helpAfterAnswer = helped.text;
+  const c = claudeTurn(); out.cVeiled = c.has.has("veiled");
+  toggle.onchange({ target: { checked: false, blur() {} } });
+  out.off = !c.has.has("veiled") && stored["p1.speak.hideText"] === false && !claudeTurn().has.has("veiled");
+  return out;
+}
+console.log(JSON.stringify({ on: run(true), off: run(false) }));
+""".replace("__BLOCK__", block).replace("__ANSWERED__", answered)
+    done = subprocess.run([node, "-e", test], capture_output=True, text=True)
+    r = json.loads(done.stdout) if done.returncode == 0 else {}
+    on, off = r.get("on") or {}, r.get("off") or {}
+    check(bool(r), f"speak.js's Hide text runs ({done.stderr.strip()[:300]})")
+    check(on.get("veiled") and on.get("veil") and not off.get("veiled"), "on, a partner's line comes hidden with its Show the text; off (the default), it shows")
+    check(on.get("tapped") and on.get("help") == 1, "tapped, it shows, and counts as help on that line (help.text)")
+    check(on.get("answered") and on.get("helpAfterAnswer") is None, "answered, the line shows, and that isn't help")
+    check(on.get("cVeiled") and on.get("off"), "turned off: every line shows, the choice is kept per profile, and the next comes shown")
+    check(deutsch._how({"mode": "said", "help": {"text": 1}}) == {"mode": "said", "help": {"text": 1}}, "the server keeps help.text with the turn")
+    import tandem_know
+    check("its hidden text shown on 1" in tandem_know.how_brief({"turns": [{"who": "you", "text": "x", "how": {"mode": "said", "help": {"text": 1}}}]}),
+          "and the teacher hears it")
+    check('store.get(ownKey("speak.hideText"), false) === true' in js, "it starts off, unless the learner turned it on")
+
+
+def check_leave():
+    """Leaving a live conversation by the sidebar, a link or the back key asks first once the learner has said something
+    (speak.js onNav, in the words of Tandem's role-play card: playground.js); Leave goes on, Cancel stays; not in Tandem,
+    not before a turn, nor once it has ended. Run in node, with a stand-in for the Navigation API."""
+    node = shutil.which("node")
+    if not node:
+        print("skip  speak.js's leave guard needs node")
+        return
+    js = (HERE.parent / "static" / "js" / "speak.js").read_text(encoding="utf-8")
+    pg = (HERE.parent / "static" / "js" / "playground.js").read_text(encoding="utf-8")
+    note = js[js.index("const leaveNote ="):js.index("\n", js.index("const leaveNote ="))]
+    block = js[js.index("  // Leaving by the sidebar"):js.index("  const onHide = ()")]
+    test = """
+__NOTE__
+async function run(c) {
+  let listener = null, asked = [], went = [];
+  const window = { navigation: { addEventListener: (t, fn) => { listener = fn; }, traverseTo: (k) => went.push("traverse " + k), navigate: (u, o) => went.push("navigate " + u + " " + o.history) } };
+  const location = { href: "app#/de/speak?mode=free" };
+  const document = { getElementById: () => ({ classList: { contains: (x) => x === "teacher-mode" && !!c.tandem } }) };
+  const confirmDialog = async (o) => { asked.push(o); return c.yes; };
+  const meta = { mode: c.mode || "free" }, sess = { turns: c.turns || [] };
+  let stopped = !!c.stopped, said = (sess.turns || []).filter((t) => t.who === "you").length, leaveOk = false;
+  const pending = c.pending || null, monoText = () => c.mono || "";
+__BLOCK__
+  let prevented = false;
+  listener({ cancelable: c.cancelable !== false, navigationType: c.type || "push", destination: { url: "app#/de/review", key: "k1", sameDocument: true }, preventDefault: () => { prevented = true; } });
+  await new Promise((r) => setTimeout(r, 0));
+  return { prevented, asked, went };
+}
+const you = [{ who: "partner", text: "Hallo" }, { who: "you", text: "Hallo!" }];
+const out = {};
+for (const [k, c] of Object.entries({ said: { turns: you, yes: true }, cancel: { turns: you, yes: false }, back: { turns: you, yes: true, type: "traverse" },
+    none: { turns: [{ who: "partner", text: "Hallo" }], yes: true }, tandem: { turns: you, tandem: true }, ended: { turns: you, stopped: true },
+    stuck: { turns: you, cancelable: false }, thema: { turns: you, yes: false, mode: "thema" },
+    talk: { turns: [{ who: "partner", text: "Hallo" }], yes: false, mode: "thema", mono: "Ich spreche über meine Stadt" },
+    heard: { turns: [{ who: "partner", text: "Hallo" }], yes: false, pending: { text: "Hallo!" } } })) out[k] = await run(c);
+console.log(JSON.stringify(out));
+""".replace("__NOTE__", note).replace("__BLOCK__", block)
+    done = subprocess.run([node, "--input-type=module", "-e", test], capture_output=True, text=True)
+    r = json.loads(done.stdout) if done.returncode == 0 else {}
+    check(bool(r), f"speak.js's leave guard runs ({done.stderr.strip()[:300]})")
+    if not r:
+        return
+    a = r["said"]["asked"]
+    check(r["said"]["prevented"] and len(a) == 1 and a[0]["ok"] == "Leave" and r["said"]["went"] == ["navigate app#/de/review push"],
+          "once they have said something, leaving asks first, and Leave goes where they were going")
+    card = "A conversation ends when you leave it. End it first (End & get feedback)."
+    check(card in pg and a[0]["body"] == "A conversation ends when you leave it. End it first (End & feedback).",
+          f"in the words of Tandem's role-play card, with this page's End ({a[0]['body']})")
+    check(r["cancel"]["prevented"] and r["cancel"]["went"] == [], "Cancel stays in the conversation")
+    check(r["back"]["went"] == ["traverse k1"], "the back key, allowed, goes back")
+    check(not any(r[k]["prevented"] or r[k]["asked"] for k in ("none", "tandem", "ended", "stuck")),
+          "nothing is asked before their first turn, in Tandem (its panel keeps the page), once it has ended, or where the browser can't wait")
+    check("End it first (Submit for review)" in r["thema"]["asked"][0]["body"], "a Thema talk names its own button")
+    check(r["talk"]["prevented"] and r["heard"]["prevented"], "a Thema talk not yet submitted, or a turn heard and still in view, is something said too")
+
+
 def check_edges(de, fake):
     # A start overtaken while it plans (a reload, a quick back and forth) doesn't become the conversation.
     later = {}
@@ -326,9 +439,13 @@ def check_how(de, fake):
     fake.answer = {"summary": "s", "errors": [], "upgrades": [], "strengths": [], "band": 1.5, "band_why": "b", "next_focus": "n", "goals_met": [], "english_words": 0}
     rec = de._do_debrief({"session": t.id, "speech_secs": [6, 4], "last": "Das war sehr schön", "last_how": {"mode": "edited", "secs": 4, "wait": 30, "help": {"slower": 2}}})
     prompt = fake.calls[-1]["prompt"]
-    check("LEARNER [typed]: Danach" in prompt and "LEARNER [said, then corrected by typing]: Das war" in prompt and "LEARNER: Ich gehe" in prompt,
-          "the review's transcript marks a typed turn and one corrected by typing, and no other")
+    check("LEARNER [typed] [English shown]: Danach" in prompt and "LEARNER [said, then corrected by typing]: Das war" in prompt and "LEARNER: Ich gehe" in prompt,
+          "the review's transcript marks a typed turn, one corrected by typing and the English shown (not Slower), and no other")
     check("[typed]" in fake.calls[-1]["system"], "its writer is told what the marks mean for the band")
+    check(deutsch._how_mark({"how": {"mode": "said", "help": {"hint": 1, "again": 2}}}) == " [hint taken]" and deutsch._how_mark({"how": {"mode": "typed", "help": {"en": 1}}}, False) == " [typed]",
+          "a hint taken is marked too; the line on typed marks is about typed and corrected turns only")
+    check("[hint taken] came after that help" in fake.calls[-1]["system"] and "a goal met by reading out the hint's phrase is met, but the summary says so" in fake.calls[-1]["system"],
+          "its writer is told a goal met from a hint is met, and the summary says so")
     mine = [x for x in rec["turns"] if x["who"] == "you"]
     check(mine[-1].get("how") == {"mode": "edited", "secs": 4.0, "wait": 30.0, "help": {"slower": 2}}, "the turn still in view at the end keeps its how")
     check(rec["stats"].get("typed") == 1 and rec["stats"].get("edited") == 1, "the record counts the turns typed and corrected")
@@ -517,6 +634,135 @@ def raises(kind, fn):
     return False
 
 
+def check_review_again(de, fake):
+    """A conversation whose feedback couldn't be written: kept, not a spent Test out try, and Get feedback again
+    (session/<sid>/review) reviews it from its record and then does all a first review does."""
+    de.curate_async = lambda: None  # (no card editor: it would ask Claude)
+    uid, uid2 = [u for u in de.order[3:] if (de.unit(u).get("speak") or {}).get("goals")][:2]
+    lines = ["Guten Tag, ich möchte bitte einen Termin", "Ich habe seit gestern starke Kopfschmerzen", "Am Montag kann ich leider nicht kommen",
+             "Dienstag um zehn Uhr passt mir gut", "Vielen Dank und auf Wiedersehen bis Dienstag"]
+
+    def ended(uid=uid, **req):
+        fake.answer = {"checks": []}
+        sess = de.talk_start({"mode": "mission", "unit": uid, **req})
+        t = de.talks[sess["session"]]
+        t.turns += [{"who": "you", "text": x, "ts": 0} for x in lines]
+        fake.answer = RuntimeError("Claude is overloaded")
+        return t, de._do_debrief({"session": t.id})
+    t, rec = ended(testout=True)
+    path = de.prog / "sessions" / f"{t.id}.json"
+    on_disk = json.loads(path.read_text(encoding="utf-8"))
+    check(rec["debrief"] is None and rec["debrief_error"] == "Claude is overloaded" and on_disk["turns"] == rec["turns"] and on_disk["goals"] == rec["goals"],
+          "a review that fails leaves the conversation kept, with its error")
+    p = de._unit_prog(de.state(), uid)
+    check("clear" not in rec and not (p.get("testout") or {}).get("speak"), "a Test out's speaking part whose feedback failed isn't a try, nor a 0")
+    code, out = de.post("session/20200101-000000/review", {})
+    check(code == 200 and out.get("job"), "Get feedback again is a job, as the first review is")
+    calls = len(fake.calls)
+    g = [x["n"] for x in rec["goals"] if not x.get("optional")]
+    fake.answer = {"summary": "s", "errors": [{"you_said": "Ich möchte bitte ein Termin", "better": "Ich möchte bitte einen Termin", "why": "w", "topic": "Akkusativ",
+                                               "point": "", "level": "A1"}], "upgrades": [], "strengths": [], "band": 1.4, "band_why": "b", "next_focus": "n",
+                   "goals_met": g, "english_words": 0}
+    log_at, ev_at = len((de.prog / "log.jsonl").read_text(encoding="utf-8").splitlines()), len(de.state()["evidence"])
+    rec = de._do_review_again({"session": t.id})
+    on_disk = json.loads(path.read_text(encoding="utf-8"))
+    check(len(fake.calls) == calls + 1 and "Guten Tag, ich möchte" in fake.calls[-1]["prompt"] and "Vielen Dank und auf" in fake.calls[-1]["prompt"],
+          "it is reviewed from the saved turns")
+    check(on_disk["debrief"] and "debrief_error" not in on_disk and all(x["done"] for x in on_disk["goals"] if x["n"] in g),
+          "the record has its feedback now, the error gone, the goals ticked as the review says")
+    st = de.state()
+    check([e["skill"] for e in st["evidence"][ev_at:]] == ["sprechen"], "its speaking evidence is booked")
+    check("m:ich möchte bitte ein termin" in de.cards(), "its mistakes become cards")
+    check((de._unit_prog(st, uid).get("testout") or {}).get("speak", {}).get("id") == t.id and isinstance(on_disk.get("clear"), dict),
+          "a Test out's part is scored now, as the try it is")
+    rows = [json.loads(x) for x in (de.prog / "log.jsonl").read_text(encoding="utf-8").splitlines()[log_at:]]
+    check(any(r.get("type") == "speak" and r.get("id") == t.id and r.get("again") for r in rows), "and the teacher is told the conversation was reviewed")
+    again = de._do_review_again({"session": t.id})
+    check(len(fake.calls) == calls + 1 and again["debrief"] == on_disk["debrief"], "asked again once it has feedback: as it is, no second review")
+    good = {**fake.answer, "errors": []}
+    t, rec = ended(uid2)
+    fake.answer = {**good, "goals_met": [x["n"] for x in rec["goals"]]}
+    check(not de._unit_prog(de.state(), uid2)["steps"].get("speak"), "a mission whose feedback failed doesn't mark the step")
+    de._do_review_again({"session": t.id})
+    check(de._unit_prog(de.state(), uid2)["steps"].get("speak"), "reviewed again with its goals met, it does")
+    t, rec = ended(testout=True)
+    fake.answer = RuntimeError("Claude is still overloaded")
+    log_at = len((de.prog / "log.jsonl").read_text(encoding="utf-8").splitlines())
+    out = de._do_review_again({"session": t.id})
+    rows = [json.loads(x) for x in (de.prog / "log.jsonl").read_text(encoding="utf-8").splitlines()[log_at:]]
+    check(out.get("debrief_error") == "Claude is still overloaded" and not out.get("again") and not any(r.get("id") == t.id for r in rows),
+          "failing again, it keeps its error and reports nothing")
+    st = de.state()
+    de._testout_part(st, uid, "speak", 0.9, True, id="a-later-talk")  # (another Test out talk, scored meanwhile)
+    de.save(st)
+    fake.answer = good
+    out = de._do_review_again({"session": t.id})
+    check(out.get("again") and out.get("debrief") and "clear" not in out and de._unit_prog(de.state(), uid)["testout"]["speak"]["id"] == "a-later-talk",
+          "written later, it doesn't take the place of a Test out talk scored meanwhile (a part keeps the latest)")
+    js = (HERE.parent / "static" / "js" / "speak.js").read_text(encoding="utf-8")
+    check("rec.mostly_typed ? Promise.resolve()" in js and js.count("await examResult(rec)") == 2 and "if (rec.again) await examResult(rec)" in js,
+          "a Prüfung's or practice test's Sprechen is posted by End & feedback and by Get feedback again (written now), never one mostly typed")
+    check(raises(LookupError, lambda: de._do_review_again({"session": "nope"})), "an unknown conversation isn't found")
+
+
+def check_typed(de, fake):
+    """Where speech recognition is set up, a conversation with more than a third of its turns typed (TYPED_MAX; edited
+    and a turn without how count as said) gets its feedback and cards but counts for no speaking: no Speak step, no
+    Unit clear score, no Test out part, no evidence. Where it isn't (or the page had no microphone), typing counts."""
+    import tandem_know
+    de.curate_async = lambda: None
+    uid = [u for u in de.order[5:] if (de.unit(u).get("speak") or {}).get("goals")][0]
+    typed, said, edited = {"mode": "typed"}, {"mode": "said", "secs": 3}, {"mode": "edited", "secs": 3}
+    texts = ["Guten Tag, ich hätte gern einen Termin", "Ich habe seit gestern Fieber und Husten", "Am Dienstag um zehn passt es mir gut",
+             "Muss ich etwas mitbringen zum Termin", "Vielen Dank und einen schönen Tag noch"]
+
+    class Ready(NoSTT):
+        def status(self):
+            return {"state": "ready"}
+
+    def run(hows, unit=uid, stt=None, **req):
+        de.stt = stt or Ready()
+        fake.answer = {"checks": []}
+        sess = de.talk_start({"mode": "mission", "unit": unit, **({"testout": True} if req.pop("testout", None) else {})})
+        t = de.talks[sess["session"]]
+        t.turns += [{"who": "you", "text": x, "ts": 0, **({"how": h} if h else {})} for x, h in zip(texts, hows)]
+        fake.answer = {"summary": "s", "errors": [{"you_said": f"Ich habe seit gestern ein Fieber {len(hows)}{len(t.id)}", "better": "Ich habe seit gestern Fieber", "why": "w",
+                                                   "topic": "Nomen", "point": "", "level": "A1"}], "upgrades": [], "strengths": [], "band": 2.0,
+                       "band_why": "b", "next_focus": "n", "goals_met": [g["n"] for g in t.meta["goals"]], "english_words": 0}
+        was = len(de.state()["evidence"])
+        try:
+            rec = de._do_debrief({"session": t.id, **req})
+        finally:
+            de.stt = NoSTT()
+        rec["_booked"] = len(de.state()["evidence"]) > was  # (ids are to the second: a count, not the src)
+        return rec
+    booked = lambda rec: rec["_booked"]
+    step = lambda: de._unit_prog(de.state(), uid)["steps"].get("speak")
+    rec = run([typed, typed, said])
+    check(rec.get("mostly_typed") and rec["debrief"] and not step() and not booked(rec),
+          "2 of 3 turns typed, voice set up: reviewed, but no Speak step and no speaking evidence")
+    check(f"m:ich habe seit gestern ein fieber 3{len(rec['id'])}" in de.cards(), "its mistakes still become cards")
+    summary = de._clear_summary("talk", rec)
+    check(summary["typed"] and de.talk_score(summary, set(), de._clear_data(de.state()))[0] == 0.0, "and it scores nothing for the unit's speaking")
+    check(de.unit_skills(de.state(), uid)["speak"]["hint"].startswith("Mostly typed so far"), "the meter says why")
+    check("mostly typed, so it doesn't count as speaking" in tandem_know.talk_brief(rec), "the teacher's report line says so")
+    import agentic
+    note = agentic.Agentic._talk_note(type("A", (), {"de": de})(), uid, summary, de._clear_data(de.state()))
+    check("mostly typed, so not counted as speaking; " in note, f"and a reminder's note on the unit's speaking ({note})")
+    rec = run([typed, edited, None])
+    check(not rec.get("mostly_typed") and step() and booked(rec), "1 of 3 typed (edited and a turn without how count as said): it counts")
+    rec = run([typed, typed, typed], unit=de.order[0], stt=NoSTT())
+    check(not rec.get("mostly_typed") and booked(rec), "speech recognition not set up: a typed conversation counts, as the docs promise")
+    rec = run([typed, typed, typed], unit=de.order[0], no_mic=True)
+    check(not rec.get("mostly_typed") and booked(rec), "nor when the page couldn't open the microphone")
+    rec = run([typed, typed, said, said, typed], testout=True)
+    check(rec.get("mostly_typed") and rec["clear"].get("typed") and rec["clear"]["score"] == 0 and not rec["clear"]["ok"],
+          "a Test out's conversation mostly typed scores 0 and says why")
+    check("mostly typed, so not counted" in tandem_know.clear_brief(rec["clear"]), "and the teacher hears it")
+    head = " ".join(tandem_know.step_speak(type("K", (), {"u": de.unit(uid), "uid": uid, "de": de, "sessions": lambda self: [], "record": lambda self, i: None})())["head"])
+    check("at most a third typed" in head, "get_unit speak's head says the rule")
+
+
 def check_rule(de):
     need = {n: deutsch.goals_needed(n) for n in (1, 2, 3, 4, 5, 6, 7, 8)}
     check((need[4], need[5], need[7], need[8]) == (3, 4, 6, 6), f"the pass rule: 3 of 4, 4 of 5, 6 of 7, 6 of 8 ({need})")
@@ -672,11 +918,15 @@ def main():
         check_planner(de, fake)
         check_tags()
         check_page_parse()
+        check_hide_text()
+        check_leave()
         check_debrief(de, fake)
         check_edges(de, fake)
         check_rule(de)
         check_partner(de, fake)
         check_errors(de, fake)
+        check_review_again(de, fake)
+        check_typed(de, fake)
         check_drills(de)
         check_guided(de, fake)
         check_how(de, fake)  # (last: it runs a drill)

@@ -1,6 +1,6 @@
 // Deutsch · Speak: voice conversations with Claude. You talk; Whisper (on this Mac) hears you; Claude answers in German
 // and its reply is spoken as it streams. Ends in a debrief: your mistakes, better phrases, a level estimate.
-import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, store, apiHeaders, renderMarkdown, mayFocus } from "/js/core.js";
+import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, store, apiHeaders, renderMarkdown, mayFocus, render as redraw, confirmDialog } from "/js/core.js";
 import { de, job, onServer, speak, prefetch, stopSpeaking, sayBtn, refreshAzure, bandName, studyKind, busyStudying, diffWords, deThread, LEVELS, ownKey, hubTabs, fold, fmtDate, addedText, fmtDuration, hardBreaks, followEnd } from "./common.js";
 import { voiceMeter } from "./voice-meter.js";
 import { Mic, hear } from "./mic.js";
@@ -259,6 +259,8 @@ function prepare(view, { t, p }, onStart) {
 }
 
 /* ======================= a session ======================= */
+// (the words of Tandem's role-play card, playground.js leaving, with this page's own End)
+const leaveNote = (meta) => `A conversation ends when you leave it. End it first (${meta.mode === "thema" ? "Submit for review" : "End & feedback"}).`;
 // Where Back goes: a unit's mission back to its unit, a practice test's Sprechen to its test, anything else to Speak.
 // A guided dialogue opened from a Playground card goes back to that card, which takes its review (cards/speak.js).
 const GUIDED_CARD = "de.guided.card"; // sessionStorage: {key, spec, back} of the card that opened it
@@ -322,7 +324,7 @@ async function begin(view, s, vs, req, here, resumed) {
   // notes now travel with this session: meta.notes, and the session record once it ends).
   if (req.test && !resumed) prepSet(prepKey(req.test, req.part), {});
   const meta = sess.meta;
-  const goalsShown = store.get(ownKey("speak.goals"), true);
+  const goalsShown = store.get(ownKey("speak.goals"), true), hideText = store.get(ownKey("speak.hideText"), false) === true;
   const canHear = ["ready", "idle", "starting"].includes(vs.stt.state);
   const holdMode = s.settings.turns === "hold";
   const kind = `${KIND_NAME[meta.mode] || ""} · ${meta.level}`;
@@ -352,6 +354,7 @@ async function begin(view, s, vs, req, here, resumed) {
 <div class="voice-stage"><button class="orb" type="button" id="orb" title="${holdMode ? "Hold Space (or this) to talk" : "Pause / listen"}"><span class="voice-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button><div class="talk-status" id="status">Starting…</div></div>
         <div class="heard-bar" id="heard" hidden></div>
         <form class="type-row composer-box" id="type-form"><input id="type-in" class="de-text" placeholder="Type your answer…" autocomplete="off"><button class="send-btn" type="submit" title="Send (Enter)">${ICONS.enter}</button></form>
+        <label class="talk-switch muted small" title="Listen first: each line of your partner's shows once you've answered it, or when you tap Show the text"><input type="checkbox" id="hide-text"${hideText ? " checked" : ""}>Hide your partner's text</label>
       </footer>
       </div>
       ${meta.goals.length || meta.useful.length || meta.cards?.length || meta.points ? `<aside class="talk-side" id="talk-side">
@@ -365,11 +368,11 @@ async function begin(view, s, vs, req, here, resumed) {
       </aside>` : ""}
     </div>
   </div>`;
-  current = session(view, sess, { canHear, holdMode, silenceMs: SILENCE[meta.level] || 1200, auto: s.settings.auto_cards, goalsShown });
+  current = session(view, sess, { canHear, holdMode, silenceMs: SILENCE[meta.level] || 1200, auto: s.settings.auto_cards, goalsShown, hideText });
   // (Tandem's panel asks before it puts this page behind another card: a conversation ends when its page goes, as when
   // the learner leaves it for another page, so the panel stays on it and says so)
   return { unmount() { current?.stop(); current = null; },
-    leaving: () => (current?.live ? "A speaking session ends when you leave it. End it first." : "") };
+    leaving: () => (current?.live ? leaveNote(meta) : "") };
 }
 
 function session(view, sess, opt) {
@@ -379,6 +382,7 @@ function session(view, sess, opt) {
   let state = "idle", mic = null, stopped = false, paused = false, replyText = "", spokenUpTo = 0, replyEl = null, replyDone = true;
   let pending = null; // a turn Whisper heard, in view before it is sent: {text, secs, timer, wait}
   let editedSecs = []; // the speaking time of a heard turn moved to the typing field: it goes with what is sent from there
+  let said = (sess.turns || []).filter((t) => t.who === "you").length, leaveOk = false; // (their turns: leaving asks once there is one, onNav)
   const ttsQueue = [];
   let ttsBusy = false, hushed = false; // hushed: Space interrupted the reply still streaming in
   let sayTail = null; // the reply's last sentence, sent to the voice at </say> before the reply was done (queueSentences)
@@ -426,7 +430,17 @@ function session(view, sess, opt) {
   };
   // (a partner's line heard again from its own Listen button: Again by another door)
   turns.addEventListener("click", (e) => { if (e.target.closest(".turn-tools .say-btn") && !stopped) useHelp("again"); });
-  const claudeTurn = () => addTurn("claude", `<div class="bubble"><span class="de-text say"></span><span class="turn-tools">${sayBtn("")}<button class="en-btn" title="Translation">EN</button></span><div class="en muted small" hidden></div></div>`);
+  // Hide text (a choice kept per profile, off at first): the partner's line is said, and its text shows once the learner
+  // has answered it, or when they tap Show the text, which is help on that line (howNow's help.text), like its English.
+  const claudeTurn = () => addTurn("claude", `<div class="bubble"><button type="button" class="say-veil">Show the text</button><span class="de-text say"></span><span class="turn-tools">${sayBtn("")}<button class="en-btn" title="Translation">EN</button></span><div class="en muted small" hidden></div></div>`, opt.hideText ? "veiled" : "");
+  const unveil = (el) => el.classList.remove("veiled");
+  turns.addEventListener("click", (e) => { const b = e.target.closest(".say-veil"); if (b && !stopped) { unveil(b.closest(".turn")); helped.text = 1; } });
+  $("#hide-text", view).onchange = (e) => {
+    opt.hideText = e.target.checked;
+    store.set(ownKey("speak.hideText"), opt.hideText);
+    e.target.blur(); // (Space is the microphone's again, not this switch's)
+    if (!opt.hideText) $$(".turn.veiled", turns).forEach(unveil);
+  };
   const paintClaude = (el, text, done) => {
     const p = parse(text);
     $(".say", el).textContent = p.say;
@@ -703,7 +717,9 @@ function session(view, sess, opt) {
     } catch (e) { toast(e.message); listen(); }
   };
   const send = async (text, extra = {}, how = null) => {
+    said++;
     $(".help-row", turns)?.remove(); // (help was for the line this answers)
+    $$(".turn.veiled", turns).forEach(unveil); // (answered: its text is theirs to read now)
     addTurn("you", `<div class="bubble de-text">${esc(text)}</div>`);
     setState("thinking");
     replyText = ""; spokenUpTo = 0; replyDone = false; hushed = false;
@@ -922,10 +938,9 @@ function session(view, sess, opt) {
     stop(true);
     view.querySelector(".talk-foot").innerHTML = `<div class="talk-status"><span class="spark spin">${ICONS.spark}</span> Claude is writing your feedback…</div>`;
     try {
-      const rec = await job("voice/end", { session: sid, speech_secs: speechSecs, last, ...(last && aidNow() ? { last_aid: aidNow() } : {}), ...(lastHow ? { last_how: lastHow } : {}), ...(lastMono ? { last_mono: true } : {}) });
-      // (a practice test's goes to the test, which counts it for the level's Prüfung too)
-      if (meta.mode === "exam" && rec.debrief) await (meta.test ? de(`tests/${meta.test.id}/${meta.test.part}/result`, { score: examScore(rec.debrief, meta.level, rec.goals), record: rec.id })
-        : de(`level/${meta.level}/part`, { part: "sprechen", score: examScore(rec.debrief, meta.level, rec.goals) })).catch((e) => toast(e.message));
+      // (no_mic: the microphone couldn't be opened, so typing was the way: it counts as speech recognition not set up)
+      const rec = await job("voice/end", { session: sid, speech_secs: speechSecs, last, ...(opt.canHear ? {} : { no_mic: true }), ...(last && aidNow() ? { last_aid: aidNow() } : {}), ...(lastHow ? { last_how: lastHow } : {}), ...(lastMono ? { last_mono: true } : {}) });
+      await examResult(rec);
       const card = meta.mode === "guided" && !meta.unit && !meta.generated ? guidedCard() : null;
       if (card?.back) { // (the card takes the review: cards/speak.js)
         // (Tandem's teacher's card, its src, with nothing said: nothing to submit, and the card stays open to start
@@ -938,6 +953,22 @@ function session(view, sess, opt) {
     } catch (e) { toast(e.message); location.hash = "#/de/speak"; }
   };
 
+  // Leaving by the sidebar, a link or the back key once they have said something (a turn, one heard and still in view,
+  // a Thema talk not yet submitted): asked first, in the words and the
+  // dialog Tandem's panel uses for its card's conversation. Not in Tandem, whose panel keeps a live page itself
+  // (teacher-mode.js); and only where the browser lets a navigation wait (the Navigation API's navigate, cancelable).
+  const onNav = (e) => {
+    const to = e.destination;
+    if (stopped || leaveOk || !(said || pending || monoText()) || !e.cancelable || !to.sameDocument || to.url === location.href || document.getElementById("app")?.classList.contains("teacher-mode")) return;
+    e.preventDefault();
+    confirmDialog({ title: "Leave this conversation?", body: leaveNote(meta), ok: "Leave" }).then((yes) => {
+      if (!yes || stopped) return;
+      leaveOk = true;
+      if (e.navigationType === "traverse") window.navigation.traverseTo(to.key);
+      else window.navigation.navigate(to.url, { history: e.navigationType === "replace" ? "replace" : "push" });
+    });
+  };
+  window.navigation?.addEventListener("navigate", onNav);
   const onHide = () => { // the page is going away (a reload, a profile switch, quitting): still end the process
     if (!stopped) fetch("/api/de/voice/drop", { method: "POST", keepalive: true,
       headers: { ...apiHeaders, "Content-Type": "application/json" }, body: JSON.stringify({ session: sid, soon: true }) });
@@ -948,6 +979,7 @@ function session(view, sess, opt) {
     stopped = true;
     liveSet(null);
     window.removeEventListener("pagehide", onHide);
+    window.navigation?.removeEventListener("navigate", onNav);
     if (!ended) de("voice/drop", { session: sid }).catch(() => {}); // left without feedback: end its Claude process
     dropHeard(); // (a turn heard but not yet sent goes with the session)
     interrupt(); off(); clearInterval(clock); clearInterval(monoClock); busyStudying(false);
@@ -963,6 +995,7 @@ function session(view, sess, opt) {
       if (t.who === "you") addTurn("you", `<div class="bubble de-text">${esc(t.text)}</div>`);
       else paintClaude(claudeTurn(), t.text, true);
     });
+    $$(".turn.veiled", turns).forEach((el) => el !== turns.lastElementChild && unveil(el)); // (only the line still to answer stays hidden)
     if (!sess.busy && turns.lastElementChild?.classList.contains("claude")) helpFor(turns.lastElementChild);
     if (sess.busy) {
       setState("thinking");
@@ -1085,6 +1118,12 @@ const examScore = (d, L, goals = []) => {
   return d.band >= LEVELS.indexOf(L) + 1 && met >= 0.5 ? 0.6 : 0.4;
 };
 
+/** A speaking exam reviewed (End & feedback, or Get feedback again): its score to its level's Prüfung, or a practice
+ * test's to the test, which counts it for the Prüfung too. Not one mostly typed (deutsch.TYPED_MAX): it isn't speaking. */
+const examResult = (rec) => (rec.mode !== "exam" || !rec.debrief || rec.mostly_typed ? Promise.resolve()
+  : (rec.test ? de(`tests/${rec.test.id}/${rec.test.part}/result`, { score: examScore(rec.debrief, rec.level, rec.goals), record: rec.id })
+    : de(`level/${rec.level}/part`, { part: "sprechen", score: examScore(rec.debrief, rec.level, rec.goals) })).catch((e) => toast(e.message)));
+
 // Where "Try this again" goes: the same mission, role-play, topic or mode, by the lobby's own addresses. A kept
 // conversation has no topic or scenario of its own on record, so those two are read back from its title.
 const againHref = (r, help) => {
@@ -1109,9 +1148,10 @@ const againHref = (r, help) => {
 
 // A Test out's result on its conversation's page (painted again when an error is dropped: its speaking part is then scored again).
 const testoutCard = (r) => `<section class="card testout-result ${r.clear.ok ? "pass" : ""}" id="testout-card"><div class="card-head"><h3>Test out: speaking</h3>
-        <span class="chip ${r.clear.ok ? "ok" : ""}">${r.clear.ok ? ICONS.check + "Passed" : r.clear.short ? "Too short" : "Not yet"}${r.clear.short ? "" : ` · ${Math.round(r.clear.score * 100)}%`}</span></div>
+        <span class="chip ${r.clear.ok ? "ok" : ""}">${r.clear.ok ? ICONS.check + "Passed" : r.clear.short ? "Too short" : r.clear.typed ? "Mostly typed" : "Not yet"}${r.clear.short || r.clear.typed ? "" : ` · ${Math.round(r.clear.score * 100)}%`}</span></div>
       <p class="small">${r.clear.tested_out ? "All three parts passed: the unit is clear, and its words are in Review as words you know."
-        : r.clear.ok ? "This part is done." : r.clear.short ? `Too short to count: ${r.clear.turns || 0} turn${r.clear.turns === 1 ? "" : "s"} from you, and it needs at least ${r.clear.min_turns || 5}. Talk a little longer next time.` : `To pass: reach the goals, with fewer mistakes on the unit's grammar${r.clear.mistakes ? ` (${r.clear.mistakes} this time)` : ""}.`}</p>
+        : r.clear.ok ? "This part is done." : r.clear.short ? `Too short to count: ${r.clear.turns || 0} turn${r.clear.turns === 1 ? "" : "s"} from you, and it needs at least ${r.clear.min_turns || 5}. Talk a little longer next time.`
+        : r.clear.typed ? "Most of your turns were typed, so it doesn't count as speaking. Say your turns aloud next time." : `To pass: reach the goals, with fewer mistakes on the unit's grammar${r.clear.mistakes ? ` (${r.clear.mistakes} this time)` : ""}.`}</p>
       <div class="row-gap"><a class="btn primary" href="#/de/unit/${r.unit}/testout">${ICONS.arrowLeft}Back to Test out</a></div></section>`;
 
 async function renderPast(view, sid) {
@@ -1123,6 +1163,8 @@ async function renderPast(view, sid) {
       <p class="sub">${d ? `Speaking level ${bandName(d.band)} · ` : ""}${fmtDate((r.ts || 0) * 1000)} · ${fmtDuration(r.minutes)} · ${r.stats?.turns || 0} turns · ${r.stats?.words || 0} words${r.stats?.wpm ? ` · ${r.stats.wpm} words/min` : ""}</p></div>
       </div>
     ${r.testout && r.clear ? testoutCard(r) : ""}
+    ${r.mostly_typed ? `<section class="card"><p class="small"><b>Mostly typed.</b> ${r.stats?.typed || 0} of your ${r.stats?.turns || 0} turns were typed, so this conversation
+      doesn't count as speaking: not for a unit's Speak step or its score, a Test out, a Prüfung's Sprechen, or your speaking level. Its feedback and mistake cards are as usual.</p></section>` : ""}
     ${r.mode === "guided" && d?.turns?.length ? guidedTurns(r, d) : ""}
     ${r.picture ? `<figure class="past-pic"><img src="${imageUrl(r.picture.file)}" alt="The picture you described"><figcaption class="muted small">${picCredit(r.picture)}</figcaption></figure>` : ""}
     ${r.mode === "thema" && d?.talk ? `<section class="card"><div class="card-head"><h3>Your talk</h3><span class="muted small">${(d.talk.covered || []).length} of ${(r.points || []).length} points covered</span></div>
@@ -1142,7 +1184,8 @@ async function renderPast(view, sid) {
       ${(d.upgrades || []).length ? `<section class="card"><div class="card-head"><h3>Sound more advanced</h3><button class="btn small" id="add-up">${ICONS.plus}Add to review cards</button></div>
         <ul class="useful">${d.upgrades.map((u) => `<li>${sayBtn(u.de)}<span><span class="de-text">${esc(u.de)}</span> <span class="muted small">${esc(u.en)}</span>${u.example ? `<br><span class="muted small de-text">${esc(u.example)}</span>` : ""}</span></li>`).join("")}</ul></section>` : ""}
       <section class="card"><div class="card-head"><h3>Next time</h3></div><p>${esc(d.next_focus)}</p>${d.english_words ? `<p class="muted small">English words used: ${d.english_words}</p>` : ""}</section>`
-    : `<section class="card"><p class="muted">${r.debrief_error ? `The feedback couldn't be written (${esc(r.debrief_error)}). Your conversation is saved below.` : "Too short for feedback: say a few more sentences next time."}</p></section>`}
+    : `<section class="card" id="no-feedback"><p class="muted">${r.debrief_error ? `The feedback couldn't be written (${esc(r.debrief_error)}). Your conversation is saved below.` : "Too short for feedback: say a few more sentences next time."}</p>
+      ${r.debrief_error ? `<div class="row-gap"><button class="btn primary" id="review-again" type="button">${ICONS.spark}Get feedback again</button></div>` : ""}</section>`}
     <section><div class="card-head"><h3>Transcript</h3></div>
       <div class="transcript">${(r.turns || []).map((t) => `<div class="turn ${t.who}">${t.mono ? `<div class="eyebrow">Your talk</div>` : ""}<div class="bubble de-text">${esc(parse(t.text).say || t.text)}</div></div>`).join("")}</div></section>
     <div class="row-gap">${r.mode === "exam" && r.test ? `<a class="btn primary" href="#/de/tests/${r.test.id}">${ICONS.arrowLeft}Practice test</a><a class="btn" href="${againHref(r)}">${ICONS.mic}Try this again</a>`
@@ -1260,6 +1303,16 @@ async function renderPast(view, sid) {
     });
     window.addEventListener("keydown", onKey);
   }
+  // Get feedback again: the same review, from the saved conversation, and all a first one does (the step, the cards,
+  // a Test out's part, a Prüfung's score: again, written by this request); the page is drawn again with it, if still in front.
+  $("#review-again", view)?.addEventListener("click", async (e) => {
+    const here = location.hash;
+    e.currentTarget.disabled = true;
+    $("#no-feedback p", view).innerHTML = `<span class="spark spin">${ICONS.spark}</span> Claude is writing your feedback…`;
+    try { const rec = await job(`session/${sid}/review`, {}); if (rec.again) await examResult(rec); } catch (err) { toast(err.message); }
+    refreshBadges();
+    if (!gone && location.hash === here) redraw(true);
+  });
   $("#add-up")?.addEventListener("click", async (e) => {
     const res = await de("cards/add", { cards: d.upgrades.map((u) => ({ kind: "phrase", front: u.en, de: u.de, back: u.de, ex: u.example, ...(u.level ? { level: u.level, level_src: "claude" } : {}) })) });
     toast(addedText(res)); e.target.disabled = true; refreshBadges();
@@ -1268,10 +1321,11 @@ async function renderPast(view, sid) {
     // (what it was and how it went in a line or two; the review turn by turn, the goals, the mistakes: get_result speak:<id>)
     context: { page: "Deutsch hub: the debrief of a speaking session",
       session: `${r.title || "Session"} · ${r.testout ? "Test out's conversation" : KIND_NAME[r.mode] || r.mode}` + (r.unit ? ` of unit ${r.unit}` : "") + (r.help ? `, with the ${HELP_NAME[r.help]}` : "") + ` (get_result speak:${sid})`,
-      result: !d ? (r.debrief_error ? "the feedback couldn't be written" : "too short for feedback: nothing was judged")
+      result: !d ? (r.debrief_error ? "the feedback couldn't be written: the page's Get feedback again writes it" : "too short for feedback: nothing was judged")
         : [r.mode === "guided" && d.turns?.length ? `${d.turns.filter((x) => x.ok).length} of ${d.turns.length} turns right` : "",
           (r.goals || []).length && r.mode !== "guided" ? `${r.goals.filter((g) => g.done && !g.optional).length} of ${r.goals.filter((g) => !g.optional).length} goals` : "",
-          d.band ? `level ${bandName(d.band)}` : "", r.testout && r.clear ? `Test out's part: ${r.clear.ok ? "passed" : r.clear.short ? "too short" : "not yet"}` : "",
+          d.band ? `level ${bandName(d.band)}` : "", r.mostly_typed ? "mostly typed: it doesn't count as speaking" : "",
+          r.testout && r.clear ? `Test out's part: ${r.clear.ok ? "passed" : r.clear.short ? "too short" : r.clear.typed ? "mostly typed" : "not yet"}` : "",
           d.next_focus ? `next time: ${d.next_focus}` : ""].filter(Boolean).join("; "),
       ...((d?.errors || []).some((e) => !e.dropped) ? { said_again: `${d.errors.filter((e) => !e.dropped && (e.resaid || 0) >= 2).length} of ${d.errors.filter((e) => !e.dropped).length} corrected sentences said from memory`
         + (d.errors.some((e) => e.dropped) ? `; ${d.errors.filter((e) => e.dropped).length} taken off as misheard` : "") } : {}),

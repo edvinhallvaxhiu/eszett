@@ -1366,7 +1366,8 @@ class Agentic:
         except Exception:  # (a summary of another shape: its id alone)
             return f"{name} (speak:{r.get('id')})"
         goals = f"{met} of {len(req)} goals met, {goals_needed(len(req))} needed, " if met is not None else ""
-        return f"{name} ({goals}{_pc(score)} of {_pc(CLEAR_BARS['speak'])}; speak:{r.get('id')})"
+        typed = "mostly typed, so not counted as speaking; " if r.get("typed") else ""  # (deutsch.TYPED_MAX)
+        return f"{name} ({typed}{goals}{_pc(score)} of {_pc(CLEAR_BARS['speak'])}; speak:{r.get('id')})"
 
     def _text_note(self, uid, r, clear):
         """A reminder's note on a text on its unit (a _clear_summary): its length, what it scores for the write section
@@ -3004,8 +3005,9 @@ class Agentic:
             extra += self._counted_as(g)
             if any(x["type"] in ("level", "tests") for x in g["rows"]):  # (the Prüfung's Sprechen, or a practice test's)
                 rc["what"] = "Prüfung · Sprechen" if any(x["type"] == "level" for x in g["rows"]) and not any(x["type"] == "tests" for x in g["rows"]) else "Practice test · Sprechen"
-            line = (f"{'Test out' if testout else 'Speak step'} of {self._unit_title(uid)}: {what} \"{_clean(title, 60)}\" ended" if uid and what else
-                    f"Speaking ({ {'free': 'a conversation', 'guided': 'a guided dialogue', 'thema': 'a Thema talk', 'picture': 'a picture talk', 'exam': 'the speaking exam', 'roleplay': 'a role-play', 'shadow': 'shadowing'}.get(mode, mode or 'a conversation') }): {_clean(title, 80)}, ended") + \
+            ended = "reviewed now (its feedback failed before: Get feedback again)" if r.get("again") else "ended"
+            line = (f"{'Test out' if testout else 'Speak step'} of {self._unit_title(uid)}: {what} \"{_clean(title, 60)}\" {ended}" if uid and what else
+                    f"Speaking ({ {'free': 'a conversation', 'guided': 'a guided dialogue', 'thema': 'a Thema talk', 'picture': 'a picture talk', 'exam': 'the speaking exam', 'roleplay': 'a role-play', 'shadow': 'shadowing'}.get(mode, mode or 'a conversation') }): {_clean(title, 80)}, {ended}") + \
                 (f", {turns} turns of theirs" if isinstance(turns, int) else "") + (f"; {tandem_know.talk_brief(rec)}" if isinstance(rec, dict) else "")
             score = None
         elif t == "speak-drill":  # (a drill of a unit's Speak step, run to its end; its sentences missed: get_result)

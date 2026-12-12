@@ -74,7 +74,7 @@ unit's title, each linking to its step:
 | Words | the share of the unit's words held: a card in review, stability ≥ 3 days, no Again in its last 3 answers (a word known for good, §5, is held) | 75% |
 | Grammar | the share right of the unit's exercises (the step's and the fresh ones), over at least 60% of them | 75% |
 | Read & listen | the step done (it's marked once every question is answered; the score is kept from now on) | done |
-| Speak | the best conversation on the unit: the goals met (the mission's pass rule, §4: 4 of 5, 6 of 8), less its mistakes on the unit's grammar per turn (one dropped as misheard isn't counted) | 0.7 (≤ 3 in 10 turns) |
+| Speak | the best conversation on the unit: the goals met (the mission's pass rule, §4: 4 of 5, 6 of 8), less its mistakes on the unit's grammar per turn (one dropped as misheard isn't counted; one mostly typed, §4, scores 0) | 0.7 (≤ 3 in 10 turns) |
 | Write | the best text on the unit of at least half the task's words, less its mistakes on the unit's grammar per sentence | 0.7 (≤ 3 in 10 sentences) |
 | Check | passed | 80% |
 
@@ -90,7 +90,9 @@ practice only adds to what's done and right. Units whose Check was passed before
 (`clear_kept`, once, `state.json` `unit_clear`): they count as clear, their meters still show the measure.
 
 **Test out.** On a unit not yet clear: the Check, a short conversation (5-8 turns, the mission's first four goals) and a
-short text (half the task's words), each scored as above; the talk needs at least five turns from the learner, and a
+short text (half the task's words), each scored as above; the talk needs at least five turns from the learner (one
+whose feedback couldn't be written isn't a try: it is scored once *Get feedback again* writes it, unless a later
+Test out talk was scored meanwhile), and a
 Check passed the usual way counts for the Check part. All three passed mark the unit clear (`tested_out`, with the
 scores) and put its words into Review as known: a review state with a stability of 21-35 days, due on days spread
 around that, never one of the day's new cards ("seeded"), nor a review sitting in Done today or a word known until its
@@ -239,7 +241,22 @@ mic ─▶ Web Audio (16 kHz mono, echo cancellation) ─▶ voice activity dete
   go on from where it stopped, at least 1 s, and the bar shows the time really left.
 - **Help with a line:** Under the partner's latest line: *Again*, *Slower* (0.65×), *English* (the translation) and
   *Hint* (what counts for the open goal, with a phrase for it from the mission's lines). They are the page's own: the
-  partner hears nothing of them and they count against nothing.
+  partner hears nothing of them and they count against nothing. The review's writer sees a turn answered after the
+  English or a Hint marked (`_how_mark`): a goal met by reading out the hint's phrase is met, and its summary says so.
+- **Hide text** (a switch under the answer box, kept per profile, off at first): for listening, the partner's line is
+  said and its text shows only once the learner has answered it, or when they tap *Show the text*, which is help on
+  that line like its English (`help.text` in the turn's `how`).
+- **Typed turns:** A turn can be typed instead of said (the box under the microphone), and must be where speech
+  recognition isn't set up. Where it is, a conversation counts as speaking (the unit's Speak step and score, a Test
+  out's speaking part, a Prüfung's or practice test's Sprechen, the speaking evidence) only when at most a third of
+  the learner's turns were typed (`TYPED_MAX`; one said and then corrected by typing counts as said, and so does a
+  turn from before turns said how they were made). One over that still gets its whole feedback and its mistake cards, but its page says plainly that it
+  was mostly typed and doesn't count for speaking, and nothing of it is booked as speaking (`mostly_typed` on the
+  record). Without speech recognition, or when the page couldn't open the microphone, typing counts.
+- **Leaving:** A conversation ends when its page goes, without feedback. Once the learner has said something, leaving
+  it by the sidebar, a link or the back key asks first, in the words Tandem's role-play card uses ("A conversation ends
+  when you leave it. End it first (End & feedback)."): *Leave* goes on, *Cancel* stays (`speak.js onNav`, where the
+  browser lets a navigation wait: the Navigation API). In Tandem the panel keeps a live page itself (AGENTIC.md).
 - **Rescue phrases:** What a learner says when they're lost, honoured by the partner in role: "Noch einmal, bitte.",
   "Langsamer, bitte.", "Wie bitte?", "Ich verstehe das nicht.", "Was bedeutet …?", "Wie sagt man … auf Deutsch?",
   "Einen Moment, bitte."; from B1 also "Können Sie das bitte anders erklären?", "Mir fällt das Wort nicht ein." and
@@ -257,7 +274,10 @@ mic ─▶ Web Audio (16 kHz mono, echo cancellation) ─▶ voice activity dete
   - an estimated CEFR band for speaking, with the reason
   - one thing to focus on next time
 
-  Errors and useful phrases become review cards with one click (or automatically, a setting).
+  Errors and useful phrases become review cards with one click (or automatically, a setting). Feedback that couldn't
+  be written (Claude failed: `debrief_error`) leaves the conversation kept, and its page offers *Get feedback again*
+  (`POST session/<sid>/review`, `_do_review_again`): the same review from the saved record (its turns, goals and
+  beats), then all a first one does (the step, the cards, the evidence, a Test out's part, a Prüfung's Sprechen).
 - **Say it again:** On the debrief each error's better sentence is said aloud, twice: once with it in view, once from
   memory (*Peek* shows it). What Whisper heard is checked on this Mac against the sentence (`language/static/js/saycheck.js`: the same
   words, capitals and punctuation aside; from six words on, all but about one in seven, since Whisper mishears a
