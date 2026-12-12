@@ -800,7 +800,9 @@ class Mind:
                     out["promoted"].append(x["id"])
             for x in [x for x in data["items"] if x["type"] == "gap" and x["status"] != "deprecated" and not x.get("pinned")]:
                 ob = x["objective"]
-                last = max((_ts(e.get("ts")) or 0 for e in x.get("evidence") or [] if e.get("sign", 1) > 0), default=_ts(x.get("created")) or now)
+                # (an evidence time that can't be read, from a hand edit or an import, isn't "long ago": not quiet then)
+                ev = [_ts(e.get("ts")) for e in x.get("evidence") or [] if e.get("sign", 1) > 0]
+                last = now if None in ev else max(ev, default=_ts(x.get("created")) or now)
                 quiet = now - last >= GAP_QUIET * 86400 and ob.get("against", 0) > ob.get("for", 0) and ob.get("wrong14", 0) == 0
                 if not (x["confidence"] < 0.25 and ob.get("right14", 0) >= 5 and ob.get("wrong14", 0) == 0) and not quiet:
                     continue
