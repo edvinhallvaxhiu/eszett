@@ -599,6 +599,11 @@ console.log(JSON.stringify(out));
           "the words card tells its teacher where they are and what was marked wrong, goes on where it was, and takes a noun's plural note off the word")
     check("export const WORD_RIGHT = 3, WORD_GROUP = 15, WORD_GROUP_MIN = 5;" in js and "s?.settings?.word_group" in js and __import__("deutsch").SETTINGS["word_group"] == 15 and __import__("deutsch").WORD_GROUP_MIN == 5,
           "15 words at a time unless they chose, 5 at least, on the page as on the server")
+    settings = (HERE.parent / "static" / "js" / "settings.js").read_text(encoding="utf-8")
+    design = (HERE.parent / "docs" / "DESIGN.md").read_text(encoding="utf-8")
+    check('seg("set-group", [...new Set([5, 10, 15, 20, 30,' in settings and "15 by default" in design and "Settings offers 5 to 30" in design
+          and "the server takes 5 to 100" in design and "max(WORD_GROUP_MIN, min(100, int(req[\"word_group\"])))" in (HERE.parent / "app" / "deutsch.py").read_text(encoding="utf-8"),
+          "DESIGN says the words at a time as they are: 15 by default, Settings 5 to 30, the server 5 to 100")
     check("grade: first.get(d) === 1 ? 1 : 3" in unit and "first.set(w.de, r.ok ? 3 : 1)" in unit and "if (done) { // right WORD_RIGHT times: learned\n          results.push(result(w.de));" in unit,
           "a word is saved once it is learned: missed the first time is Again, else Good (never Easy: minutes after it was shown)")
 

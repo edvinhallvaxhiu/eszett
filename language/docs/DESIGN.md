@@ -333,7 +333,8 @@ marks it `"ahead": true`, and Today counts it as a review card answered, once.
   push them over the cap. With no review limit there's no room to keep: the budget is `daily_new`. With `daily_new`
   at 0 (the server takes 0 to 100) new words are off, and Today and the unit say it's the learner's setting.
 - *How a word is learnt.* In a unit's Words step, a word bank pack and the teacher's words card alike (`common.js
-  wordRounds`): up to 15 words (the setting `word_group`, "New words at a time": 5 at least; a longer batch goes in even groups) are met one at a time (heard, with an example), then each is typed from its English in
+  wordRounds`): a group of words, 15 by default (the setting `word_group`, "New words at a time": Settings offers 5 to 30,
+  the server takes 5 to 100; a longer batch goes in even groups of that many at most), is met one at a time (heard, with an example), then each is typed from its English in
   shuffled rounds until it has been right 3 times. A miss takes one right answer back and never resets the count; the
   same word never comes twice running, and when one word is left a learnt one is asked in between, so its last answer
   is recalled and not copied. A word is saved once it gets there (in a unit or a pack: every 5 words, at the batch's
