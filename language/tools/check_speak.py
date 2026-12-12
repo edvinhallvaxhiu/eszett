@@ -546,7 +546,7 @@ def check_review_again(de, fake):
     fake.answer = {"summary": "s", "errors": [{"you_said": "Ich möchte bitte ein Termin", "better": "Ich möchte bitte einen Termin", "why": "w", "topic": "Akkusativ",
                                                "point": "", "level": "A1"}], "upgrades": [], "strengths": [], "band": 1.4, "band_why": "b", "next_focus": "n",
                    "goals_met": g, "english_words": 0}
-    log_at = len((de.prog / "log.jsonl").read_text(encoding="utf-8").splitlines())
+    log_at, ev_at = len((de.prog / "log.jsonl").read_text(encoding="utf-8").splitlines()), len(de.state()["evidence"])
     rec = de._do_review_again({"session": t.id})
     on_disk = json.loads(path.read_text(encoding="utf-8"))
     check(len(fake.calls) == calls + 1 and "Guten Tag, ich möchte" in fake.calls[-1]["prompt"] and "Vielen Dank und auf" in fake.calls[-1]["prompt"],
@@ -554,7 +554,7 @@ def check_review_again(de, fake):
     check(on_disk["debrief"] and "debrief_error" not in on_disk and all(x["done"] for x in on_disk["goals"] if x["n"] in g),
           "the record has its feedback now, the error gone, the goals ticked as the review says")
     st = de.state()
-    check(any(e["src"] == f"speaking {t.id}" and e["skill"] == "sprechen" for e in st["evidence"]), "its speaking evidence is booked")
+    check([e["skill"] for e in st["evidence"][ev_at:]] == ["sprechen"], "its speaking evidence is booked")
     check("m:ich möchte bitte ein termin" in de.cards(), "its mistakes become cards")
     check((de._unit_prog(st, uid).get("testout") or {}).get("speak", {}).get("id") == t.id and isinstance(on_disk.get("clear"), dict),
           "a Test out's part is scored now, as the try it is")
@@ -569,6 +569,61 @@ def check_review_again(de, fake):
     de._do_review_again({"session": t.id})
     check(de._unit_prog(de.state(), uid2)["steps"].get("speak"), "reviewed again with its goals met, it does")
     check(raises(LookupError, lambda: de._do_review_again({"session": "nope"})), "an unknown conversation isn't found")
+
+
+def check_typed(de, fake):
+    """Where speech recognition is set up, a conversation with more than a third of its turns typed (TYPED_MAX; edited
+    and a turn without how count as said) gets its feedback and cards but counts for no speaking: no Speak step, no
+    Unit clear score, no Test out part, no evidence. Where it isn't (or the page had no microphone), typing counts."""
+    import tandem_know
+    de.curate_async = lambda: None
+    uid = [u for u in de.order[5:] if (de.unit(u).get("speak") or {}).get("goals")][0]
+    typed, said, edited = {"mode": "typed"}, {"mode": "said", "secs": 3}, {"mode": "edited", "secs": 3}
+    texts = ["Guten Tag, ich hätte gern einen Termin", "Ich habe seit gestern Fieber und Husten", "Am Dienstag um zehn passt es mir gut",
+             "Muss ich etwas mitbringen zum Termin", "Vielen Dank und einen schönen Tag noch"]
+
+    class Ready(NoSTT):
+        def status(self):
+            return {"state": "ready"}
+
+    def run(hows, unit=uid, stt=None, **req):
+        de.stt = stt or Ready()
+        fake.answer = {"checks": []}
+        sess = de.talk_start({"mode": "mission", "unit": unit, **({"testout": True} if req.pop("testout", None) else {})})
+        t = de.talks[sess["session"]]
+        t.turns += [{"who": "you", "text": x, "ts": 0, **({"how": h} if h else {})} for x, h in zip(texts, hows)]
+        fake.answer = {"summary": "s", "errors": [{"you_said": f"Ich habe seit gestern ein Fieber {len(hows)}{len(t.id)}", "better": "Ich habe seit gestern Fieber", "why": "w",
+                                                   "topic": "Nomen", "point": "", "level": "A1"}], "upgrades": [], "strengths": [], "band": 2.0,
+                       "band_why": "b", "next_focus": "n", "goals_met": [g["n"] for g in t.meta["goals"]], "english_words": 0}
+        was = len(de.state()["evidence"])
+        try:
+            rec = de._do_debrief({"session": t.id, **req})
+        finally:
+            de.stt = NoSTT()
+        rec["_booked"] = len(de.state()["evidence"]) > was  # (ids are to the second: a count, not the src)
+        return rec
+    booked = lambda rec: rec["_booked"]
+    step = lambda: de._unit_prog(de.state(), uid)["steps"].get("speak")
+    rec = run([typed, typed, said])
+    check(rec.get("mostly_typed") and rec["debrief"] and not step() and not booked(rec),
+          "2 of 3 turns typed, voice set up: reviewed, but no Speak step and no speaking evidence")
+    check(f"m:ich habe seit gestern ein fieber 3{len(rec['id'])}" in de.cards(), "its mistakes still become cards")
+    summary = de._clear_summary("talk", rec)
+    check(summary["typed"] and de.talk_score(summary, set(), de._clear_data(de.state()))[0] == 0.0, "and it scores nothing for the unit's speaking")
+    check(de.unit_skills(de.state(), uid)["speak"]["hint"].startswith("Mostly typed so far"), "the meter says why")
+    check("mostly typed, so it doesn't count as speaking" in tandem_know.talk_brief(rec), "the teacher's report line says so")
+    rec = run([typed, edited, None])
+    check(not rec.get("mostly_typed") and step() and booked(rec), "1 of 3 typed (edited and a turn without how count as said): it counts")
+    rec = run([typed, typed, typed], unit=de.order[0], stt=NoSTT())
+    check(not rec.get("mostly_typed") and booked(rec), "speech recognition not set up: a typed conversation counts, as the docs promise")
+    rec = run([typed, typed, typed], unit=de.order[0], no_mic=True)
+    check(not rec.get("mostly_typed") and booked(rec), "nor when the page couldn't open the microphone")
+    rec = run([typed, typed, said, said, typed], testout=True)
+    check(rec.get("mostly_typed") and rec["clear"].get("typed") and rec["clear"]["score"] == 0 and not rec["clear"]["ok"],
+          "a Test out's conversation mostly typed scores 0 and says why")
+    check("mostly typed, so not counted" in tandem_know.clear_brief(rec["clear"]), "and the teacher hears it")
+    head = " ".join(tandem_know.step_speak(type("K", (), {"u": de.unit(uid), "uid": uid, "de": de, "sessions": lambda self: [], "record": lambda self, i: None})())["head"])
+    check("at most a third typed" in head, "get_unit speak's head says the rule")
 
 
 def check_rule(de):
@@ -732,6 +787,7 @@ def main():
         check_partner(de, fake)
         check_errors(de, fake)
         check_review_again(de, fake)
+        check_typed(de, fake)
         check_drills(de)
         check_guided(de, fake)
         check_how(de, fake)  # (last: it runs a drill)

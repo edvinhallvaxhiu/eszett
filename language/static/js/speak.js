@@ -922,7 +922,8 @@ function session(view, sess, opt) {
     stop(true);
     view.querySelector(".talk-foot").innerHTML = `<div class="talk-status"><span class="spark spin">${ICONS.spark}</span> Claude is writing your feedback…</div>`;
     try {
-      const rec = await job("voice/end", { session: sid, speech_secs: speechSecs, last, ...(last && aidNow() ? { last_aid: aidNow() } : {}), ...(lastHow ? { last_how: lastHow } : {}), ...(lastMono ? { last_mono: true } : {}) });
+      // (no_mic: the microphone couldn't be opened, so typing was the way: it counts as speech recognition not set up)
+      const rec = await job("voice/end", { session: sid, speech_secs: speechSecs, last, ...(opt.canHear ? {} : { no_mic: true }), ...(last && aidNow() ? { last_aid: aidNow() } : {}), ...(lastHow ? { last_how: lastHow } : {}), ...(lastMono ? { last_mono: true } : {}) });
       // (a practice test's goes to the test, which counts it for the level's Prüfung too)
       if (meta.mode === "exam" && rec.debrief) await (meta.test ? de(`tests/${meta.test.id}/${meta.test.part}/result`, { score: examScore(rec.debrief, meta.level, rec.goals), record: rec.id })
         : de(`level/${meta.level}/part`, { part: "sprechen", score: examScore(rec.debrief, meta.level, rec.goals) })).catch((e) => toast(e.message));
@@ -1109,9 +1110,10 @@ const againHref = (r, help) => {
 
 // A Test out's result on its conversation's page (painted again when an error is dropped: its speaking part is then scored again).
 const testoutCard = (r) => `<section class="card testout-result ${r.clear.ok ? "pass" : ""}" id="testout-card"><div class="card-head"><h3>Test out: speaking</h3>
-        <span class="chip ${r.clear.ok ? "ok" : ""}">${r.clear.ok ? ICONS.check + "Passed" : r.clear.short ? "Too short" : "Not yet"}${r.clear.short ? "" : ` · ${Math.round(r.clear.score * 100)}%`}</span></div>
+        <span class="chip ${r.clear.ok ? "ok" : ""}">${r.clear.ok ? ICONS.check + "Passed" : r.clear.short ? "Too short" : r.clear.typed ? "Mostly typed" : "Not yet"}${r.clear.short || r.clear.typed ? "" : ` · ${Math.round(r.clear.score * 100)}%`}</span></div>
       <p class="small">${r.clear.tested_out ? "All three parts passed: the unit is clear, and its words are in Review as words you know."
-        : r.clear.ok ? "This part is done." : r.clear.short ? `Too short to count: ${r.clear.turns || 0} turn${r.clear.turns === 1 ? "" : "s"} from you, and it needs at least ${r.clear.min_turns || 5}. Talk a little longer next time.` : `To pass: reach the goals, with fewer mistakes on the unit's grammar${r.clear.mistakes ? ` (${r.clear.mistakes} this time)` : ""}.`}</p>
+        : r.clear.ok ? "This part is done." : r.clear.short ? `Too short to count: ${r.clear.turns || 0} turn${r.clear.turns === 1 ? "" : "s"} from you, and it needs at least ${r.clear.min_turns || 5}. Talk a little longer next time.`
+        : r.clear.typed ? "Most of your turns were typed, so it doesn't count as speaking. Say your turns aloud next time." : `To pass: reach the goals, with fewer mistakes on the unit's grammar${r.clear.mistakes ? ` (${r.clear.mistakes} this time)` : ""}.`}</p>
       <div class="row-gap"><a class="btn primary" href="#/de/unit/${r.unit}/testout">${ICONS.arrowLeft}Back to Test out</a></div></section>`;
 
 async function renderPast(view, sid) {
@@ -1123,6 +1125,8 @@ async function renderPast(view, sid) {
       <p class="sub">${d ? `Speaking level ${bandName(d.band)} · ` : ""}${fmtDate((r.ts || 0) * 1000)} · ${fmtDuration(r.minutes)} · ${r.stats?.turns || 0} turns · ${r.stats?.words || 0} words${r.stats?.wpm ? ` · ${r.stats.wpm} words/min` : ""}</p></div>
       </div>
     ${r.testout && r.clear ? testoutCard(r) : ""}
+    ${r.mostly_typed ? `<section class="card"><p class="small"><b>Mostly typed.</b> ${r.stats?.typed || 0} of your ${r.stats?.turns || 0} turns were typed, so this conversation
+      doesn't count as speaking: not for a unit's Speak step or its score, a Test out, or your speaking level. Its feedback and mistake cards are as usual.</p></section>` : ""}
     ${r.mode === "guided" && d?.turns?.length ? guidedTurns(r, d) : ""}
     ${r.picture ? `<figure class="past-pic"><img src="${imageUrl(r.picture.file)}" alt="The picture you described"><figcaption class="muted small">${picCredit(r.picture)}</figcaption></figure>` : ""}
     ${r.mode === "thema" && d?.talk ? `<section class="card"><div class="card-head"><h3>Your talk</h3><span class="muted small">${(d.talk.covered || []).length} of ${(r.points || []).length} points covered</span></div>
@@ -1281,7 +1285,8 @@ async function renderPast(view, sid) {
       result: !d ? (r.debrief_error ? "the feedback couldn't be written: the page's Get feedback again writes it" : "too short for feedback: nothing was judged")
         : [r.mode === "guided" && d.turns?.length ? `${d.turns.filter((x) => x.ok).length} of ${d.turns.length} turns right` : "",
           (r.goals || []).length && r.mode !== "guided" ? `${r.goals.filter((g) => g.done && !g.optional).length} of ${r.goals.filter((g) => !g.optional).length} goals` : "",
-          d.band ? `level ${bandName(d.band)}` : "", r.testout && r.clear ? `Test out's part: ${r.clear.ok ? "passed" : r.clear.short ? "too short" : "not yet"}` : "",
+          d.band ? `level ${bandName(d.band)}` : "", r.mostly_typed ? "mostly typed: it doesn't count as speaking" : "",
+          r.testout && r.clear ? `Test out's part: ${r.clear.ok ? "passed" : r.clear.short ? "too short" : r.clear.typed ? "mostly typed" : "not yet"}` : "",
           d.next_focus ? `next time: ${d.next_focus}` : ""].filter(Boolean).join("; "),
       ...((d?.errors || []).some((e) => !e.dropped) ? { said_again: `${d.errors.filter((e) => !e.dropped && (e.resaid || 0) >= 2).length} of ${d.errors.filter((e) => !e.dropped).length} corrected sentences said from memory`
         + (d.errors.some((e) => e.dropped) ? `; ${d.errors.filter((e) => e.dropped).length} taken off as misheard` : "") } : {}),

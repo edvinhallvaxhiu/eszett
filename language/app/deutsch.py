@@ -125,6 +125,7 @@ TESTOUT_GOALS = 4
 TESTOUT_S = (21.0, 35.0)
 TESTOUT_PARTS = ("check", "speak", "write")
 TESTOUT_MIN_TURNS = 5  # the speaking part: at least this many learner turns (the page says 5 to 8)
+TYPED_MAX = 1 / 3  # a conversation counts as speaking with at most this share of its learner turns typed (where voice is set up)
 # The Speak step's drills (speak-drills.json): the mission's lines said aloud, the rescue phrases, sentences said in
 # German from their English, the unit's dialogue spoken, the short talk. The page runs them (what Whisper heard against
 # the sentence, no Claude) and posts each result, kept as posted when it's small enough.
@@ -911,7 +912,7 @@ class DeutschAPI:
                 return None
             db = d.get("debrief") if isinstance(d.get("debrief"), dict) else None
             return {"id": d.get("id"), "ts": d.get("ts"), "unit": d["unit"], "mode": d.get("mode"), "testout": bool(d.get("testout")),
-                    "goals": d.get("goals") or [], "turns": (d.get("stats") or {}).get("turns") or 0,
+                    "goals": d.get("goals") or [], "turns": (d.get("stats") or {}).get("turns") or 0, "typed": bool(d.get("mostly_typed")),
                     "debrief": bool(db), "goals_met": (db or {}).get("goals_met") or [], "errors": errs((db or {}).get("errors"))}
         fb = d.get("feedback") if isinstance(d.get("feedback"), dict) else None
         sentences = [s for s in re.split(r"[.!?\n]+", str(d.get("text") or "")) if len(s.split()) >= 2]
@@ -925,9 +926,9 @@ class DeutschAPI:
     def talk_score(self, s, gids, data, step_done=False):
         """A conversation on the unit (a _clear_summary), 0..1: the share of the goals the mission's pass rule asks
         (goals_needed of its own goals), less its mistakes on the unit's grammar per learner turn. A session from before
-        goals were kept with it counts its goals as met when the speak step was marked done. -> (score, mistakes on the
-        unit)."""
-        if not s.get("debrief") or s["turns"] < 2:
+        goals were kept with it counts its goals as met when the speak step was marked done. One mostly typed (TYPED_MAX)
+        isn't speaking: 0. -> (score, mistakes on the unit)."""
+        if not s.get("debrief") or s["turns"] < 2 or s.get("typed"):
             return 0.0, 0
         if s["goals"] and isinstance(s["goals"][0], dict):
             required = [g for g in s["goals"] if not g.get("optional")]
@@ -1002,6 +1003,7 @@ class DeutschAPI:
             else:
                 put("speak", best[0], f"{best[1]} mistake{'' if best[1] == 1 else 's'} on this unit's grammar in {best[2]} turns" if best[0] >= CLEAR_BARS["speak"]
                     else "Have the unit's conversation and reach its goals" if not talks
+                    else "Mostly typed so far: say your turns aloud for it to count" if all(s.get("typed") for s in talks)
                     else f"Best so far {pc(best[0])}: reach the goals, with fewer mistakes on this unit's grammar")
         if "write" in has:
             texts, mw = data["texts"].get(uid, []), (u.get("write") or {}).get("min_words") or 20
@@ -1114,17 +1116,18 @@ class DeutschAPI:
         u = self.unit(uid) or {}
         gids = {g["id"] for g in u.get("grammar") or []}
         data = self._clear_data(st)
-        short = False
+        short = typed = False
         if part == "speak":
             summary = self._clear_summary("talk", record) or {}
             score, n = self.talk_score(summary, gids, data) if summary else (0.0, 0)
             if (summary.get("turns") or 0) < TESTOUT_MIN_TURNS:  # (the page asks 5 to 8 turns: two don't show the unit)
                 score, short = 0.0, True
+            typed = not short and bool(summary.get("typed"))  # (mostly typed: not speaking, talk_score's 0)
         else:
             summary = self._clear_summary("write", record) or {}
             score, n = self.text_score(summary, gids, data, (u.get("write") or {}).get("min_words")) if summary else (0.0, 0)
         ok = score >= CLEAR_BARS[part]
-        extra = {"short": True, "turns": summary.get("turns") or 0, "min_turns": TESTOUT_MIN_TURNS} if short else {}
+        extra = {"short": True, "turns": summary.get("turns") or 0, "min_turns": TESTOUT_MIN_TURNS} if short else {"typed": True} if typed else {}
         done = self._testout_part(st, uid, part, score, ok, id=record.get("id"), mistakes=n, **extra)
         return {"score": score, "bar": CLEAR_BARS[part], "ok": ok, "mistakes": n, "tested_out": done, **extra}
 
@@ -4666,6 +4669,10 @@ class DeutschAPI:
         self.stt.start()
         return {"session": sid, "opener": opener, "meta": meta}
 
+    def hears(self):
+        """Whether speech recognition is set up here (the page's canHear): where it isn't, a conversation is typed, and counts."""
+        return self.stt.status().get("state") in ("idle", "starting", "ready")
+
     def _read_session(self, sid):
         """A kept speaking session's record, or None."""
         return _read_json(self.prog / "sessions" / f"{sid}.json", None)
@@ -4881,6 +4888,10 @@ class DeutschAPI:
                   **({"help": t.meta["help"], "beats": t.meta["beats"]} if t.meta.get("beats") else {}),
                   # (src: a card's conversation, which its card reports: kept, so a review written later reports nothing either)
                   **{k: t.meta[k] for k in ("topic", "len", "generated", "points", "thema", "thema_en", "talk_minutes", "picture", "src") if t.meta.get(k)}}
+        # Mostly typed where speech recognition is set up (and the page could hear them, no_mic): reviewed as any, but it
+        # counts for no speaking (the step, Unit clear, a Test out, the evidence). Without it typing is the way, and counts.
+        if mine and sum(1 for x in mine if made(x) == "typed") > TYPED_MAX * len(mine) and not req.get("no_mic") and self.hears():
+            record["mostly_typed"] = True
         # Saved before Claude is asked, so a failed debrief never loses the conversation.
         with self.lock:
             self._write(self.prog / "sessions" / f"{sid}.json", {**record, "debrief": None})
@@ -4953,7 +4964,8 @@ class DeutschAPI:
             d = record["debrief"]
             more = False  # the record gained something below, and is written once more
             if d:
-                if not guided:  # (a guided dialogue is rehearsal, read from a model maybe: not the learner's level)
+                # (a guided dialogue is rehearsal, read from a model maybe: not the learner's level; one mostly typed isn't speaking)
+                if not guided and not record.get("mostly_typed"):
                     self._evidence(st, "sprechen", float(d.get("band") or 0), f"speaking {sid}")
                 for e in d.get("errors") or []:
                     if e.get("topic") or e.get("point"):
@@ -4963,7 +4975,7 @@ class DeutschAPI:
                             e["counted"], more = got, True
                 self._return_named(d.get("errors"), "speaking")
                 required = [g for g in goals if not g.get("optional")]  # an extra goal the planner added isn't the unit's
-                if mode == "mission" and unit in self.meta and len(_goals_counted(d.get("goals_met"), goals)) >= goals_needed(len(required)):
+                if mode == "mission" and unit in self.meta and not record.get("mostly_typed") and len(_goals_counted(d.get("goals_met"), goals)) >= goals_needed(len(required)):
                     p = self._unit_prog(st, unit)
                     p["steps"]["speak"] = p["steps"].get("speak") or _now()
             # (scored without a debrief too, when it was too short: 0, try again; one whose feedback failed isn't a try)
