@@ -841,8 +841,8 @@ past text written again); a Test out text keeps its score (`clear`), and its log
 "Writing, <what it was for>: N words (the task asks M), level shown A2, criteria task 3/4, …, K corrections (their points),
 J on this unit's grammar", then a rewrite's corrections then and now, Test out's score against its bar (passed, not yet, or
 too short), what a Prüfung or a practice test counted it as, the step done, and `write:<id>`; `get_result write:` adds the
-task, the section's score, each correction with why, what a rewrite put right and what is still there, the phrases and the
-model answer shown, the text. A reminder on the write section notes each text with its score against the bar and its id;
+task, the section's score, each correction with why, what a rewrite put right and what is still there, what became of the
+corrections as review cards (the record's `cards`), the phrases and the model answer shown, the text. A reminder on the write section notes each text with its score against the bar and its id;
 `get_card` on a Write card lists the texts written on it that day; a text's refused address names their newest. The pages
 say what is live: the task, the draft, the feedback with each correction's point and the marked text's id, criteria and
 next focus (`marked`); a Prüfung's Schreiben says so and is exam mode until marked; a past text its summary and why per

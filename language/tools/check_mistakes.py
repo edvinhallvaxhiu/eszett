@@ -4,7 +4,7 @@ read-time resolver that files every mistake record under a point (a grammar poin
 a throwaway progress folder. Also: what Claude is offered and how its "point" is checked (an id it wasn't offered falls
 back to the topic), the exercises that know their own point, and that reading old records never rewrites them. And the
 mistake cards a text makes: a mistake made again whose card is known for good comes back into Review; two corrections of
-one wrong span are two cards.
+one wrong span are two cards; the feedback says what became of the corrections.
 
   python3 language/tools/check_mistakes.py
 """
@@ -19,6 +19,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent / "content"
@@ -444,6 +445,66 @@ def check_ids(de):
           "…the same correction again (capitals and punctuation aside) is the same card")
 
 
+def fake_write(de, out, req):
+    """_do_write with Claude's feedback faked as `out`, the card editor not started. -> the record."""
+    real, curate = D.claude_json.ask, D.DeutschAPI.curate_async
+    D.claude_json.ask = lambda prompt, schema, system, **kw: json.loads(json.dumps(out))
+    D.DeutschAPI.curate_async = lambda self: None
+    try:
+        return de._do_write(req)
+    finally:
+        D.claude_json.ask, D.DeutschAPI.curate_async = real, curate
+
+
+def cards_line(n):
+    """write.js cardsLine(n), run in node: the feedback's line on what became of the corrections."""
+    js = (HERE.parent / "static" / "js" / "write.js").read_text(encoding="utf-8")
+    code = js[js.index("export function cardsLine("):].replace("export function", "function", 1).split("\n}\n", 1)[0] + "\n}\n"
+    done = subprocess.run([shutil.which("node"), "-e", code + f"console.log(JSON.stringify(cardsLine({json.dumps(n)})))"], capture_output=True, text=True)
+    return json.loads(done.stdout) if done.returncode == 0 else f"(node: {done.stderr[:200]})"
+
+
+def check_tally(de):
+    """The feedback says what really became of the corrections: how many became cards, came back, already had one, wait
+    for a later level, are a capital letter only, or were past the most a text makes; or that the setting is off."""
+    st = de.state()
+    st["settings"]["auto_cards"] = True
+    de.save(st)
+    cards = de.cards()
+    cards["m:mit der zug"].update(suspended=True, retired=time.time())  # (known for good again since check_again)
+    de.save_cards(cards)
+    errs = [{"wrong": "mit der Zug", "right": "mit dem Zug", "why": "w", "topic": "Dativ", "point": "", "level": "A1"},
+            {"wrong": "in die Schule", "right": "in der Schule", "why": "w", "topic": "Dativ", "point": "", "level": "A1"},
+            {"wrong": "ich habe ein haus", "right": "ich habe ein Haus", "why": "w", "topic": "Großschreibung", "point": "", "level": "A1"},
+            {"wrong": "nachdem ich esse", "right": "nachdem ich gegessen hatte", "why": "w", "topic": "Plusquamperfekt", "point": "plusquamperfekt", "level": "B1"}]
+    errs += [{"wrong": f"Fehler {i}", "right": f"Fehlerchen {i}", "why": "w", "topic": "Wortschatz", "point": "", "level": "A1"} for i in range(11)]
+    out = {"corrected": "x", "scores": {"task": 3, "coherence": 3, "vocabulary": 3, "structures": 3}, "band": 1.5, "summary": "s",
+           "next_focus": "n", "model_text": "m", "errors": errs}
+    rec = fake_write(de, out, {"task": "Ein Brief", "text": "Ich fahre mit der Zug in die Schule. ich habe ein haus."})
+    want = {"back": 1, "had": 1, "caps": 1, "later": 1, "new": 8, "over": 3, "max": D.MISTAKE_CARDS}
+    check(rec.get("cards") == want and json.loads((de.prog / "writing" / f"{rec['id']}.json").read_text()).get("cards") == want,
+          f"a text's record keeps what became of its corrections as cards ({rec.get('cards')})")
+    if shutil.which("node"):
+        line = cards_line(rec["cards"])
+        check(line.startswith("Of your corrections, 8 became review cards; 1 came back into Review") and "1 already has a card; 1 waits for a later level" in line
+              and "1 is a capital letter only" in line and line.endswith("the last 3 made no cards (a text makes 12 at most)."), f"…and the feedback says so: {line}")
+        check(cards_line(None) == "" and cards_line({"off": True}).startswith("Corrections don't become review cards"),
+              "…nothing for a text marked before it was kept; with the setting off, that they don't become cards")
+    import tandem_know as TK
+    said = next((x for x in TK.res_write(SimpleNamespace(de=de), rec["id"]).splitlines() if x.startswith("As review cards: ")), "")
+    check(said == "As review cards: 8 new, 1 back in Review (made again), 1 had one, 1 parked for a later level, 1 a capital only (no card), 3 past the 12 a text makes",
+          f"…and Tandem's teacher reads it in get_result write: ({said!r})")
+    st = de.state()
+    st["settings"]["auto_cards"] = False
+    de.save(st)
+    rec = fake_write(de, {**out, "errors": errs[:2]}, {"task": "Ein Brief", "text": "Ich fahre mit der Zug."})
+    st["settings"]["auto_cards"] = True
+    de.save(st)
+    check(rec.get("cards") == {"off": True}, "…and with the setting off the record says so")
+    wjs = (HERE.parent / "static" / "js" / "write.js").read_text(encoding="utf-8")
+    check("Your corrections are now review cards" not in wjs and "cardsLine(rec.cards)" in wjs, "the feedback no longer says every correction is a review card")
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="check-mistakes-"))
     try:
@@ -457,6 +518,7 @@ def main():
         check_claude_paths(de, prog)
         check_again(de)
         check_ids(de)
+        check_tally(de)
         de.shutdown(stt=False)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

@@ -1900,6 +1900,11 @@ def res_write(ag, key):
         lines.append(f"A rewrite of write:{rec['rewrite_of']} ({_plural(len(was), 'correction')} then, {len(errs)} now)" + (
             "; put right: " + "; ".join(f"\"{_clean(e['wrong'], 40)}\" → \"{_clean(e.get('right'), 40)}\"" for e in gone[:6]) if gone else "")
             + ("; still there: " + "; ".join(f"\"{_clean(e['wrong'], 40)}\"" for e in still[:6]) if still else ""))
+    n = rec.get("cards") if isinstance(rec.get("cards"), dict) else {}  # (what became of them as cards, deutsch._mistake_cards' tally)
+    said = {"new": "new", "back": "back in Review (made again)", "had": "had one", "later": "parked for a later level", "dropped": "dropped by the editor before",
+            "old": "in the text it rewrites", "caps": "a capital only (no card)", "over": f"past the {n.get('max')} a text makes"}
+    if n.get("off") or any(n.get(k) for k in said):
+        lines.append("As review cards: " + ("none (their setting: only in the debrief)" if n.get("off") else ", ".join(f"{n[k]} {v}" for k, v in said.items() if n.get(k))))
     if fb.get("upgrades"):
         lines.append("Shown to sound more advanced: " + "; ".join(_clean(u.get("de"), 60) for u in fb["upgrades"][:4] if isinstance(u, dict)))
     if fb.get("next_focus"):

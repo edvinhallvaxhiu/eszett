@@ -417,6 +417,11 @@ def kept_out(c):
     return bool(c) and c.get("kind") == "word" and bool(c.get("suspended")) and bool(c.get("retired") or c.get("folded_into"))
 
 
+# The errors of one text or conversation that become mistake cards, at most (the rest are told, not carded: write.js
+# cardsLine), so one long text doesn't fill the card editor's runs and the new cards' allowance for days.
+MISTAKE_CARDS = 12
+
+
 def _fix_key(right):
     """A correction as mistake_id compares it: lower case, its punctuation and spacing aside."""
     return " ".join(re.sub(r"[^\w\s]", " ", str(right or "").lower()).split())
@@ -4510,12 +4515,14 @@ class DeutschAPI:
                 p = self._unit_prog(st, req["unit"])
                 p["steps"]["write"] = p["steps"].get("write") or _now()
             if testout:
-                record["clear"] = self._testout_scored(st, req["unit"], "write", record)
-                self._write(self.prog / "writing" / f"{wid}.json", record)  # (with its score, for whoever reads the text later)
+                record["clear"] = self._testout_scored(st, req["unit"], "write", record)  # (written with it below, for whoever reads the text later)
             self.save(st)  # (its minutes are counted by the page while you write)
+            # (what became of its corrections as cards, which the feedback says: write.js cardsLine)
+            record["cards"] = {"off": True} if not st["settings"]["auto_cards"] else {}
             if st["settings"]["auto_cards"]:
                 self._mistake_cards(out.get("errors") or [], f"writing {wid}",
-                                    lambda wrong: {"task": task, "sentence": _sentence_with(req.get("text") or "", wrong)})
+                                    lambda wrong: {"task": task, "sentence": _sentence_with(req.get("text") or "", wrong)}, record["cards"])
+            self._write(self.prog / "writing" / f"{wid}.json", record)
         active = req.get("active")
         c = record.get("clear") or {}  # (a Test out text: its score against its bar, so the line says how that part went)
         self.log("write", task[:80], id=wid, words=record["words"], **({"unit": req["unit"]} if req.get("unit") in self.meta else {}),
@@ -5001,22 +5008,31 @@ class DeutschAPI:
         if out.get("next_focus"):
             self._mind("observe", role, src, "next_focus", str(out["next_focus"]), w=0.6)
 
-    def _mistake_cards(self, errors, src, context_for=None):
+    def _mistake_cards(self, errors, src, context_for=None, tally=None):
         """Mistakes from a debrief or writing feedback, with the context they happened in. They wait ("pending") until
         the card editor has turned them into clear exercises, merged them or dropped them (curate_async). One of a later
         level than the learner's is parked at once (from "pending": the editor still polishes it), so it never shows
-        in Review while the editor fails or waits. Returns the ids of the cards it made (a mistake with a card already
-        makes none: _mistake_again)."""
+        in Review while the editor fails or waits. The first MISTAKE_CARDS errors only. Returns the ids of the cards it
+        made (a mistake with a card already makes none: _mistake_again). tally: a dict that gets what became of each
+        error, as the feedback says it (write.js cardsLine): new, later (waits for a later level, parked), back (known
+        for good, back in Review), had (a card already), dropped (its card the editor dropped), caps (a capital letter
+        only), over (past MISTAKE_CARDS, then max: that number); only the counts that aren't 0."""
         cards, res, st = self.cards(), self._level_resolvers(), self.state()
         gate = self.gate_level(st)
-        made = []
-        for e in errors[:12]:
+        made, n = [], {"over": max(0, len(errors) - MISTAKE_CARDS)}
+
+        def count(k):
+            n[k] = n.get(k, 0) + 1
+        for e in errors[:MISTAKE_CARDS]:
             wrong, right = (e.get("you_said") or e.get("wrong") or "").strip(), (e.get("better") or e.get("right") or "").strip()
             if not wrong or not right or norm_key(wrong) == norm_key(right):
+                if wrong and right and " ".join(wrong.split()) != " ".join(right.split()):
+                    count("caps")
                 continue
             cid = mistake_id(cards, wrong, right)
             if cid in cards:
-                self._mistake_again(cards, cid, src)
+                c = cards[cid]
+                count("back" if self._mistake_again(cards, cid, src) else "dropped" if c.get("dropped") else "later" if c.get("state") == "parked" else "had")
                 continue
             cards[cid] = {"id": cid, "kind": "mistake", "front": wrong, "back": right, "why": e.get("why"),
                           "topic": e.get("topic"), **({"point": e["point"]} if e.get("point") else {}), "src": src, "context": context_for(wrong) if context_for else None,
@@ -5025,9 +5041,12 @@ class DeutschAPI:
             self._set_level(cards[cid], e, res)  # (the editor may still level it, and parks it when it's a later level's)
             if self._above(cards[cid], st, gate):
                 self._park(cards[cid])
+            count("later" if cards[cid]["state"] == "parked" else "new")
             made.append(cid)
         self.save_cards(cards)
         self.curate_async()
+        if tally is not None:
+            tally.update({k: v for k, v in n.items() if v}, **({"max": MISTAKE_CARDS} if n["over"] else {}))
         return made
 
     def _mistake_again(self, cards, cid, src):

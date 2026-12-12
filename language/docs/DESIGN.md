@@ -589,7 +589,10 @@ feedback (structured, from Claude) gives:
 - *Rewrite it*: you fix it yourself and get rechecked.
 
 Errors become mistake cards, one for each wrong span and its correction (`mistake_id`: a span is short, "der", so the
-same span put right another way is another mistake and another card; the first keeps the id of the span alone).
+same span put right another way is another mistake and another card; the first keeps the id of the span alone), from
+the first twelve errors of a text (`MISTAKE_CARDS`). The feedback says what became of them (the record's `cards`): how
+many became cards, came back into Review, already had a card, wait for a later level, were dropped by the card editor
+before, are a capital letter only, or came past the twelve; with the setting *Only in the debrief*, that none did.
 
 ## 7. Input: Hören & Lesen
 

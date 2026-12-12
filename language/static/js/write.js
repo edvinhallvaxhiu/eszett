@@ -144,10 +144,25 @@ export function showFeedback(host, rec, box) {
       ${(f.upgrades || []).length ? `<div class="eyebrow">Sound more advanced</div><ul class="useful">${f.upgrades.map((u) => `<li>${sayBtn(u.de)}<span class="de-text">${esc(u.de)}</span> <span class="muted small">${esc(u.en)}</span></li>`).join("")}</ul>` : ""}
       <details class="in-fold"><summary>Corrected text</summary><div class="de-text model">${esc(f.corrected).replace(/\n/g, "<br>")}</div></details>
       <details class="in-fold"><summary>A model answer, one level up</summary><div class="de-text model">${esc(f.model_text).replace(/\n/g, "<br>")}</div></details>
-      <p class="muted small"><b>Next focus:</b> ${esc(f.next_focus)}. ${f.errors?.length ? "Your corrections are now review cards." : ""}</p>
+      <p class="muted small"><b>Next focus:</b> ${esc(f.next_focus)}. ${f.errors?.length ? esc(cardsLine(rec.cards)) : ""}</p>
       ${box ? `<div class="row-gap"><button class="btn" id="rewrite">${ICONS.pencil}Rewrite it yourself</button></div>` : ""}
     </section>`;
   $("#rewrite", host)?.addEventListener("click", () => { box.focus(); box.scrollIntoView({ block: "center", behavior: "smooth" }); });
+}
+
+/** What became of a text's corrections as review cards (deutsch.py _do_write's `cards`, _mistake_cards' tally): "" for a
+    text marked before that was kept, or when none became anything. */
+export function cardsLine(n) {
+  if (!n) return "";
+  if (n.off) return "Corrections don't become review cards (Settings: mistakes only in the debrief).";
+  const one = (k, a, b) => n[k] ? `${n[k]} ${n[k] === 1 ? a : b}` : "";
+  const parts = [one("new", "became a review card", "became review cards"), one("back", "came back into Review (its card had left it as known)", "came back into Review (their cards had left it as known)"),
+    one("had", "already has a card", "already have a card"), one("later", "waits for a later level", "wait for a later level"),
+    one("dropped", "was dropped by the card editor before as no real mistake", "were dropped by the card editor before as no real mistakes"),
+    one("old", "was in the text this one rewrites: no new card", "were in the text this one rewrites: no new cards"),
+    one("caps", "is a capital letter only: no card, as Review doesn't mark capitals wrong", "are capital letters only: no cards, as Review doesn't mark capitals wrong"),
+    n.over ? `the last ${n.over} made no card${n.over === 1 ? "" : "s"} (a text makes ${n.max || 12} at most)` : ""].filter(Boolean);
+  return parts.length ? `Of your corrections, ${parts.join("; ")}.` : "";
 }
 
 export async function render(view, id, q) {
