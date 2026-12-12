@@ -45,7 +45,7 @@ from your actual pace.
    Schreiben, Sprechen, timed and scored against the official criteria. Real mock exams (a telc Übungstest, say) can
    be added as **practice tests** (§3b): they stay outside the repository and count for the same Prüfung.
 7. **One next step, always.** Today builds a daily plan for your time budget: reviews due, the next step of the current
-   unit, a speaking session, input, and writing two or three times a week.
+   unit, a speaking session (from the end of the first unit), input, and writing two or three times a week.
 
 ## 3. Structure: levels, units, steps
 
@@ -747,12 +747,15 @@ Unit file schema (abridged):
 | --- | --- | --- |
 | Reviews | 10-15 | FSRS due (up to the daily cap) + new cards within the day's budget (§5) |
 | Unit step | 15-20 | the next step of the current unit |
-| Speaking | 10-15 | the unit mission, or a free conversation / role-play |
+| Speaking | 10-15 | a conversation with Claude, from the end of the first unit, until 10 minutes are spoken that day |
 | Input | 15 | a graded reader, listening, or the outside path (logged) |
 | Writing | 15, 2-3×/week | the unit task or a free one |
 
 Shorter budgets drop blocks in reverse order but always keep reviews, the course's next step (the unit step, or the
 level's Prüfung once its units are clear: with many cards due, reviews alone would fill a 20-minute day) and speaking.
+Speaking joins the plan once the learner is past the first unit (a later unit is current and a step of the first was
+done): before that, speech recognition still needs its download and they have little to say, and the unit's own Speak
+step has them saying its lines aloud.
 
 The learner's exam (Settings: exam, level, date, the parts to focus on) changes the plan in its last 6 weeks
 (`EXAM_WEEKS`): a block of one of its parts comes first, on the level's Prüfung page (a focus part first, the one with

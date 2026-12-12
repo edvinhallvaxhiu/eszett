@@ -245,6 +245,16 @@ def check_plan():
                                   "lapses": 0, "last": now - 5 * 86400, "due": now - 3600} for i in range(40)})
         blocks = de.overview(de.state())["plan"]["blocks"]
         check("a 20-minute goal with 40 cards due: reviews, and still the unit's next step", [b["kind"] for b in blocks][:2] == ["review", "unit"], str(blocks))
+        # Speaking (DESIGN §11): not in the first unit; once past it, a conversation while under 10 minutes spoken today
+        st = de.state()
+        st["settings"]["daily_minutes"] = 60
+        de.save(st)
+        check("in the first unit the plan has no conversation", all(b["kind"] != "speak" for b in de.overview(de.state())["plan"]["blocks"]))
+        st = de.state()
+        st["units"]["a1-01"] = {"steps": {"words": True}}
+        st["current"] = de.order[1]
+        de.save(st)
+        check("…past it, a conversation is planned", any(b["kind"] == "speak" for b in de.overview(de.state())["plan"]["blocks"]))
         # The exam's last weeks: one of its parts first, a focus part first (the weakest of them), and it is the day's step
         day = lambda n: (dt.date.today() + dt.timedelta(days=n)).isoformat()
         st = de.state()
@@ -261,7 +271,7 @@ def check_plan():
         st["settings"]["daily_minutes"] = 20
         de.save(st)
         b = de.overview(de.state())["plan"]["blocks"]
-        check("…on a 20-minute goal it is the step that stays", [x["kind"] for x in b] == ["test", "review"], str(b))
+        check("…on a 20-minute goal it is the step that stays (reviews and speaking as ever, the unit not)", [x["kind"] for x in b] == ["test", "review", "speak"], str(b))
         de.mind.set_exam("Goethe", "B1", day(deutsch.EXAM_WEEKS * 7 + 1), ["Sprechen"])
         check("…a day further out, the plan as before", de.overview(de.state())["plan"]["blocks"][0]["kind"] == "review")
         # Today's line: whether the forecast reaches the exam's level (B1's 650 h, 7 h done at an hour a day) by the date
