@@ -189,7 +189,8 @@ Claude.
 
 **Profiles.** The profile button at the bottom of the sidebar switches between learners, adds, renames or removes
 one. Each profile has its own cards, units, conversations, texts, hours, settings, memories and tutor conversation; the
-course and the speech recognition are shared. Each window remembers its profile. Removing a profile moves its folder to
+course and the speech recognition are shared. Each window remembers its profile; a new one asks who's learning when
+there are several, and waits until one is chosen. Removing a profile moves its folder to
 `language/content/profiles/.trash/`.
 
 | Key | Where | Action |

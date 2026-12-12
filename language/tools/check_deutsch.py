@@ -2,7 +2,7 @@
 units named, also how a learner's progress files are kept (language/app/deutsch.py, against a throwaway folder): the
 daily backup before the day's first write (the 14 newest days kept, a half-made copy cleared), Export my progress, and a
 small file that doesn't parse moved aside before an empty one takes its place (state.json keeps its strict read), a
-failed save leaving no temporary file.
+failed save leaving no temporary file. And a page's logic, in node: "Who's learning?" until a profile is chosen.
 
   python3 language/tools/check_deutsch.py            # all units, and the progress files
   python3 language/tools/check_deutsch.py a1-01 a1-02
@@ -367,6 +367,32 @@ def check_progress_files():
     return out, n
 
 
+def check_pages():
+    """The pages' logic, run in node: "Who's learning?" (profiles.js choose)."""
+    import shutil
+    import subprocess
+    node = shutil.which("node")
+    if not node:
+        print("skip  the pages' logic needs node")
+        return [], 0
+    js = ROOT.parent / "static" / "js"
+    cut = lambda src, start: src[src.index(start):src.index("\n}\n", src.index(start)) + 2]  # noqa: E731
+    choose = cut((js / "profiles.js").read_text(encoding="utf-8"), "async function choose(")
+    test = choose + r"""
+const all = [{ id: "me", name: "Me" }, { id: "p-2", name: "B" }], esc = (s) => s, avatar = () => "";
+let calls = 0, xs = 0;
+const answers = [null, null, "p-2"];  // Escape, a click outside, then a profile
+const modal = async (o) => { calls++; o.onMount({ querySelector: () => ({ remove() { xs++; } }), querySelectorAll: () => [] }, () => {}); return answers[calls - 1]; };
+choose().then((id) => console.log(JSON.stringify({ id, calls, xs })));
+"""
+    done = subprocess.run([node, "-e", test], capture_output=True, text=True)
+    out, n = [], 1
+    got = json.loads(done.stdout) if done.returncode == 0 else {"error": done.stderr.strip()[:200]}
+    if got != {"id": "p-2", "calls": 3, "xs": 3}:
+        out.append(f"Who's learning? stays until a profile is chosen: Escape or a click outside asks again, no X ({got})")
+    return out, n
+
+
 def main(ids):
     full = json.loads((ROOT / "syllabus.json").read_text(encoding="utf-8"))
     syllabus = {u["id"]: u for u in full["units"]}
@@ -391,6 +417,11 @@ def main(ids):
             print(f"progress: {problem}")
             bad += 1
         print(f"Progress files: {n - len(problems)} of {n} checks hold")
+        problems, n = check_pages()
+        for problem in problems:
+            print(f"pages: {problem}")
+            bad += 1
+        print(f"Pages: {n - len(problems)} of {n} checks hold")
     print(f"{len(paths)} unit(s), {bad} problem(s)")
     return 1 if bad else 0
 
