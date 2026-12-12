@@ -15,12 +15,29 @@ function voiceOptions(az) {
   return groups.join("") + `<optgroup label="This Mac">${opt("mac:", "Best German voice")}${germanVoices().map((v) => opt("mac:" + v.name, v.name)).join("")}</optgroup>`;
 }
 
+/** A setting's buttons: the one pressed is marked at once and saved; a save that fails shows the value the server holds
+    again (unless a later press, still saving, has taken over). */
+function segSaves(buttons, key, conv, set, held, save) {
+  const mark = (v) => buttons.forEach((x) => x.classList.toggle("on", x.dataset.v === String(v)));
+  buttons.forEach((b) => b.onclick = async () => {
+    const v = set[key] = conv(b.dataset.v);
+    mark(v);
+    try {
+      await save({ [key]: v });
+      held[key] = v;
+    } catch (e) {
+      toast(e.message);
+      if (set[key] === v) { set[key] = held[key]; mark(held[key]); }
+    }
+  });
+}
+
 const seg = (id, options, on) => `<span class="seg small-seg" id="${id}">${options.map(([v, l, tip]) => `<button data-v="${v}" class="${String(on) === String(v) ? "on" : ""}"${tip ? ` title="${esc(tip)}"` : ""}>${l}</button>`).join("")}</span>`;
 
 export async function render(view) {
   studyKind("browse");
   const [s, az] = await Promise.all([de("state"), refreshAzure()]);
-  const set = s.settings;
+  const set = s.settings, held = { ...set }; // (held: what the server holds, which a failed save goes back to)
   let exam = s.exam, editing = !exam, form = null;
   view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner narrow set-page">
     <div class="page-head"><div><h1>Settings</h1></div>${hubTabs("Settings")}</div>
@@ -59,11 +76,7 @@ export async function render(view) {
 
   for (const [sel, key, conv] of [["#set-daily", "daily_minutes", Number], ["#set-reviews", "daily_reviews", Number], ["#set-new", "daily_new", Number], ["#set-group", "word_group", Number], ["#set-lang", "explain_lang", String], ["#set-cards", "auto_cards", (v) => v === "true"], ["#set-evolve", "evolve_cards", (v) => v === "true"],
     ["#set-turns", "turns", String], ["#set-corr", "corrections", String], ["#set-model", "talk_model", String], ["#set-bg", "background_model", String]])
-    $$(`${sel} button`, view).forEach((b) => b.onclick = async () => {
-      $$(`${sel} button`, view).forEach((x) => x.classList.toggle("on", x === b));
-      set[key] = conv(b.dataset.v);
-      await de("settings", { [key]: set[key] }).catch((e) => toast(e.message));
-    });
+    segSaves($$(`${sel} button`, view), key, conv, set, held, (patch) => de("settings", patch));
   $("#set-voice", view).onchange = (e) => { // "az:<name>" a better voice, "mac:<name>" (or "mac:") one of the Mac's
     const v = e.target.value, name = v.slice(v.indexOf(":") + 1);
     setVoicePrefs(v.startsWith("az:") ? { engine: "azure", azure: name } : { engine: "mac", name });

@@ -2,7 +2,8 @@
 units named, also how a learner's progress files are kept (language/app/deutsch.py, against a throwaway folder): the
 daily backup before the day's first write (the 14 newest days kept, a half-made copy cleared), Export my progress, and a
 small file that doesn't parse moved aside before an empty one takes its place (state.json keeps its strict read), a
-failed save leaving no temporary file. And a page's logic, in node: "Who's learning?" until a profile is chosen.
+failed save leaving no temporary file. And two pages' logic, in node: "Who's learning?" until a profile is chosen, and
+a Settings button whose save failed showing the value the server holds again.
 
   python3 language/tools/check_deutsch.py            # all units, and the progress files
   python3 language/tools/check_deutsch.py a1-01 a1-02
@@ -368,7 +369,7 @@ def check_progress_files():
 
 
 def check_pages():
-    """The pages' logic, run in node: "Who's learning?" (profiles.js choose)."""
+    """Two pages' logic, run in node: "Who's learning?" (profiles.js choose) and a Settings button's save (settings.js segSaves)."""
     import shutil
     import subprocess
     node = shutil.which("node")
@@ -386,10 +387,33 @@ const modal = async (o) => { calls++; o.onMount({ querySelector: () => ({ remove
 choose().then((id) => console.log(JSON.stringify({ id, calls, xs })));
 """
     done = subprocess.run([node, "-e", test], capture_output=True, text=True)
-    out, n = [], 1
+    out, n = [], 2
     got = json.loads(done.stdout) if done.returncode == 0 else {"error": done.stderr.strip()[:200]}
     if got != {"id": "p-2", "calls": 3, "xs": 3}:
         out.append(f"Who's learning? stays until a profile is chosen: Escape or a click outside asks again, no X ({got})")
+    seg = cut((js / "settings.js").read_text(encoding="utf-8"), "function segSaves(")
+    test = seg + r"""
+let toasts = 0;
+const toast = () => toasts++;
+const buttons = ["30", "50", "80"].map((v) => ({ dataset: { v }, on: v === "50", classList: { toggle(c, on) { this.self.on = on; } } }));
+buttons.forEach((b) => (b.classList.self = b));
+const shown = () => buttons.filter((b) => b.on).map((b) => b.dataset.v).join(",");
+const set = { daily_reviews: 50 }, held = { ...set }, out = {};
+(async () => {
+  let fail = true;
+  segSaves(buttons, "daily_reviews", Number, set, held, async () => { if (fail) throw new Error("gone"); });
+  await buttons[2].onclick();
+  out.failed = [shown(), set.daily_reviews, held.daily_reviews, toasts];
+  fail = false;
+  await buttons[0].onclick();
+  out.saved = [shown(), set.daily_reviews, held.daily_reviews];
+  console.log(JSON.stringify(out));
+})();
+"""
+    done = subprocess.run([node, "-e", test], capture_output=True, text=True)
+    got = json.loads(done.stdout) if done.returncode == 0 else {"error": done.stderr.strip()[:200]}
+    if got != {"failed": ["50", 50, 50, 1], "saved": ["30", 30, 30]}:
+        out.append(f"Settings: a button whose save failed shows the value the server holds again; one saved stays ({got})")
     return out, n
 
 
