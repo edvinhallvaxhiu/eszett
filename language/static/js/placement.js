@@ -2,7 +2,7 @@
 // Claude call (deutsch.py placement_items). Level by level from A1, 12 questions a level, nothing marked until the end;
 // a level passes at 75% and the first one not passed ends it. The result proposes a unit (placement_result) and moves
 // the course there only on their yes (placement/accept): nothing is learnt, seeded or passed by it (DESIGN §3).
-import { $, esc, ICONS, pageContext, refreshBadges, toast } from "/js/core.js";
+import { $, $$, esc, ICONS, pageContext, refreshBadges, toast } from "/js/core.js";
 import { de, studyKind, deThread, exercise, answersFor, LEVEL_NAME, pageSecs, fmtDate, fold } from "./common.js";
 
 const pc = (x) => `${Math.round((x || 0) * 100)}%`;
@@ -49,9 +49,9 @@ export async function render(view) {
       const n = results.filter(Boolean).length;
       $("#pl-count", host).textContent = `${n} of ${its.length} answered${n < its.length ? "; one left blank counts as not known" : ""}`;
     };
-    its.forEach((it, i) => {
+    const boxes = its.map((it, i) => {
       const h = document.createElement("div"); $(".check-list", host).appendChild(h);
-      exercise(h, it.ex, { n: i + 1, seed: i + 5, topic: it.topic, test: true, onResult: (r) => { results[i] = r; count(); pageContext.changed(); } });
+      return { h, ex: exercise(h, it.ex, { n: i + 1, seed: i + 5, topic: it.topic, test: true, onResult: (r) => { results[i] = r; count(); pageContext.changed(); } }) };
     });
     count();
     top();
@@ -59,6 +59,8 @@ export async function render(view) {
     $("#pl-next", host).onclick = (e) => {
       const btn = e.currentTarget;
       btn.disabled = true;
+      // (an answer typed but never checked is marked now, as given: only one left empty counts as not known)
+      boxes.forEach(({ h, ex }, i) => { if (!results[i] && ($$(".gap-in, .free-in", h).some((x) => x.value.trim()) || $(".order-built .tok", h))) ex.check(); });
       const right = results.filter((r) => r?.ok).length;
       answers[L] = its.map((it, i) => [it.unit, !!results[i]?.ok]);
       done.push({ L, right, n: its.length, wrong: its.map((it, i) => (results[i]?.ok ? null : { asked: it.ex.prompt || (it.ex.words || []).join(" / "), answer: results[i]?.answer ?? "", key: it.ex.type === "choice" ? it.ex.options[it.ex.answer] : (it.ex.answers || [])[0] ?? "" })).filter(Boolean) });

@@ -501,9 +501,9 @@ def run(prog, fake):
     # (the page: a test whose key comes at its end, exam mode while a level runs, the move only on yes; where it's offered)
     js = lambda f: (ROOT / "static" / "js" / f).read_text(encoding="utf-8")
     pj, cj = js("placement.js"), js("common.js")
-    check("the page: the units' exercises marked as a test, exam mode while a level runs, the move only from its yes button",
+    check("the page: the units' exercises marked as a test, one typed and not checked marked at Done, exam mode while a level runs, the move only from a yes button",
           "test: true" in pj and "examMode: !!live" in pj and pj.count('de("placement/accept"') == 1 and "#pl-yes" in pj
-          and "#pl-last-yes" in pj and "d.last?.open" in pj and "if (test) {" in cj and 'result.innerHTML = `<span class="muted">Answered</span>`' in cj and "if (!test) $$(\".gap-in\"" in cj)
+          and "ex.check()" in pj and "#pl-last-yes" in pj and "d.last?.open" in pj and "if (test) {" in cj and 'result.innerHTML = `<span class="muted">Answered</span>`' in cj and "if (!test) $$(\".gap-in\"" in cj)
     check("…its route, a link on the course map, and Today's offer", "#/de/placement" in js("path.js") and "s.place_offer" in js("today.js")
           and 'import("/language/js/placement.js")' in (ROOT.parent / "static" / "js" / "main.js").read_text(encoding="utf-8"))
 

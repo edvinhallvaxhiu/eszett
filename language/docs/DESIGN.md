@@ -98,7 +98,8 @@ first real review. A word already in learning or review keeps its own memory.
 one by one (`#/de/placement`, `language/static/js/placement.js`; `placement_items` and `placement_result` in
 `language/app/deutsch.py`). No Claude call: each level is 12 items from its units, 8 grammar exercises (held out of the
 step where a point has some, never a free one) and 4 words, spread over the level's units in order, answered as a test
-(no key until the end). It runs from A1; a level passes at 75% and the test goes on to the next, stopping at the first
+(no key until the end; an answer typed and not checked is marked as it stands when the level is done, one left empty
+counts as not known). It runs from A1; a level passes at 75% and the test goes on to the next, stopping at the first
 level not passed. In that level the unit proposed is the first whose item was missed (with every level passed, C1's
 first missed, else its last unit; a unit whose Check is passed gives way to the next). The result is kept
 (`state.json` `placement`, the latest) and logged, so Tandem's teacher hears of it; the page says the level reached and
