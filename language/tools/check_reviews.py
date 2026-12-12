@@ -165,6 +165,10 @@ def main():
         last = [json.loads(x) for x in (Path(tmp) / "log.jsonl").read_text().splitlines() if '"words"' in x][-1]
         check("…with the batch's end: the end is logged, its words not counted again", last.get("end") is True and last["detail"].endswith(": 0 words")
               and not last.get("learnt"), str(last))
+        de.post("unit/a1-01/words", {"results": [{"de": u["words"][15]["de"], "grade": 4}]})
+        c = de.cards()["w:" + deutsch.norm_key(u["words"][15]["de"])]
+        check("a Words session's grade is Good at most (an old page's Easy too): its first review in 3 days, not 16",
+              c["s"] == round(srs.W[2], 4) and c["due"] - c["last"] < 5 * srs.DAY, str(c))
         check("…and the plan goes on with the unit's next step", any(b["kind"] == "unit" and not b["href"].endswith("/words") and "go on tomorrow" in b["sub"]
                                                                      for b in de.overview(de.state())["plan"]["blocks"]), str(de.overview(de.state())["plan"]["blocks"]))
         code, a = de.post("cards/add", {"cards": [{"kind": "word", "de": "der Leuchtturm", "en": "lighthouse"}, {"kind": "word", "de": "die Möwe", "en": "seagull"}]})

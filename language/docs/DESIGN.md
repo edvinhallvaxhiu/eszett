@@ -339,7 +339,8 @@ marks it `"ahead": true`, and Today counts it as a review card answered, once.
   is recalled and not copied. A word is saved once it gets there (in a unit or a pack: every 5 words, at the batch's
   end and as the page closes, so a reload loses none, and the server takes a word once; a batch under way is kept in
   the browser for that page and learner, and started again the same day it goes on where it was, no word met again).
-  Its first answer sets its first review: missed is Again; right, quick and never missed after is Easy; else Good.
+  Its first answer sets its first review: missed is Again, right is Good. Never Easy: a word typed minutes after it was
+  shown says little about whether it will last, and Easy would put its first review 16 days out (Good: 3).
 - *What counts.* New vocabulary: a unit's Words step, a word bank pack, and words and phrases the learner adds (the word
   popup, a reader's glossary, a Playground words card, a debrief's phrase upgrades, the tutor's *Add to Review*). The
   learner's own mistakes (from a debrief or a text, once the card editor keeps them) don't use the words' budget, which

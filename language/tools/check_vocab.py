@@ -599,8 +599,8 @@ console.log(JSON.stringify(out));
           "the words card tells its teacher where they are and what was marked wrong, goes on where it was, and takes a noun's plural note off the word")
     check("export const WORD_RIGHT = 3, WORD_GROUP = 15, WORD_GROUP_MIN = 5;" in js and "s?.settings?.word_group" in js and __import__("deutsch").SETTINGS["word_group"] == 15 and __import__("deutsch").WORD_GROUP_MIN == 5,
           "15 words at a time unless they chose, 5 at least, on the page as on the server")
-    check("grade: first.get(d) === 1 ? 1 : counts.missed[d] ? 3 : first.get(d) || 3" in unit and "if (done) { // right WORD_RIGHT times: learned\n          results.push(result(w.de));" in unit,
-          "a word is saved once it is learned: missed the first time is Again; missed later is Good at most")
+    check("grade: first.get(d) === 1 ? 1 : 3" in unit and "first.set(w.de, r.ok ? 3 : 1)" in unit and "if (done) { // right WORD_RIGHT times: learned\n          results.push(result(w.de));" in unit,
+          "a word is saved once it is learned: missed the first time is Again, else Good (never Easy: minutes after it was shown)")
 
 
 LEARN_HARNESS = r"""
@@ -698,8 +698,8 @@ const how = { key: "unit:a1-01", path: "unit/a1-01/words", done: (r) => { ended 
     check(b["recall"] and b["eyebrow"], f"the batch started again goes on where it was: no word met again, the right answers as they stood ({b})")
     check(b["posted"][:1] == [True], f"…and sends the word learnt before the reload that wasn't saved ({b['posted']})")
     e = out["end"]
-    check(e["ended"] and e["last"] and e["each"] == 3 and e["grades"]["gehen"] == 1 and e["grades"]["der Tisch"] > 1 and e["grades"]["die Lampe"] > 1,
-          f"…each word saved once with its first answer's grade (gehen missed the first time, before the reload) ({e})")
+    check(e["ended"] and e["last"] and e["each"] == 3 and e["grades"] == {"der Tisch": 3, "die Lampe": 3, "gehen": 1},
+          f"…each word saved once with its first answer's grade: Good, never Easy, though typed at once; gehen missed the first time, before the reload ({e})")
     check(e["dropped"], "…and the batch's end drops what the browser kept")
     check(out["stale"] == {"right": {"b": 3}, "missed": {}, "tries": {"b": 3}, "first": {"b": 1}, "met": ["b"], "saved": []} and out["fresh"] == 3,
           f"kept on another day, only a word learnt and not saved goes on (sent); the rest is met again ({out['stale']})")

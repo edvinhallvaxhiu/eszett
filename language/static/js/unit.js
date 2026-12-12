@@ -221,8 +221,8 @@ export const afterBatch = (key) => { const was = justEnded === key; justEnded = 
 /** Learn a batch of words. A group of them (their setting at most, wordGroupSize; a longer batch goes group by group) is met one word at a
     time (hear it, see it in use); then each is produced from its English, in rounds, until it has been right WORD_RIGHT
     times (common.js wordRounds: a miss takes one back, and is typed once correctly before going on). A word is learned,
-    and saved, when it gets there; its first answer sets its first review (missed: Again; right and quick, and never
-    missed after: Easy; else Good).
+    and saved, when it gets there; its first answer sets its first review: missed, Again; right, Good (never Easy: a
+    word typed minutes after it was shown isn't yet a sign it will last, and Easy would put its first review 16 days out).
     how: {intro (hidden meanwhile), key (the page's: unit:<id>, pack:<id>), path (its save: unit/<id>/words,
     wordbank/<id>/words), done(the last answer)}. The last save says the batch ended (end, the batch's count, its active
     seconds), so Tandem's Submit can say the batch finished and how long it took (agentic.py ACTIVITY "words"); the
@@ -242,7 +242,7 @@ export function learnSession(host, how, batch) {
   const keep = () => ended || store.set(key, { day: today, ...counts, first: Object.fromEntries(first), met: [...met], saved: [...saved] });
   const byDe = new Map(batch.map((w) => [w.de, w]));
   const learnt = (d) => (counts.right[d] || 0) >= WORD_RIGHT;
-  const result = (d) => ({ de: d, grade: first.get(d) === 1 ? 1 : counts.missed[d] ? 3 : first.get(d) || 3 });
+  const result = (d) => ({ de: d, grade: first.get(d) === 1 ? 1 : 3 });
   // (results: the batch's words learnt, those from before a reload first; outside: words learnt on this page before a
   // reload that are no longer in the batch and weren't saved, sent with the next save)
   const results = batch.filter((w) => learnt(w.de)).map((w) => result(w.de));
@@ -306,7 +306,7 @@ export function learnSession(host, how, batch) {
     phase = "recall";
     const ask = rounds.next();
     if (!ask) { g++; rounds = null; return group(); }
-    const w = byDe.get(ask.id), t0 = Date.now();
+    const w = byDe.get(ask.id);
     let counted = false;
     host.innerHTML = `<section class="card learn-card">
       <div class="learn-top"><span class="eyebrow">Say it in German · ${got()} of ${total} right</span><span class="wr-dots" title="Right ${rounds.right(w.de)} of ${WORD_RIGHT} times">${dots(w)}</span></div>
@@ -325,7 +325,7 @@ export function learnSession(host, how, batch) {
       const fb = $("#fb", host);
       if (!counted) { // (the first answer to this asking counts; after a miss, typing it correctly only moves on)
         counted = true;
-        if (ask.counts && !first.has(w.de)) first.set(w.de, r.ok ? (Date.now() - t0 < 5000 ? 4 : 3) : 1);
+        if (ask.counts && !first.has(w.de)) first.set(w.de, r.ok ? 3 : 1);
         const done = rounds.answer(w.de, r.ok, ask.counts);
         for (const k of ["right", "missed", "tries"]) counts[k][w.de] = rounds[k](w.de);
         if (done) { // right WORD_RIGHT times: learned

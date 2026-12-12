@@ -2263,7 +2263,7 @@ class DeutschAPI:
 
     def _words_met(self, req, byde, cards, make):
         """A Words save (a unit's Words step, a word bank pack): each word of the list (byde) becomes a card (make(w) when
-        it has none), graded by how its first try went. A word known for good leaves it be, unless it was missed (then it
+        it has none), graded by how its first try went (missed: Again; else Good, never Easy). A word known for good leaves it be, unless it was missed (then it
         comes back); a word learnt already is a save sent again (the page sends what it hasn't heard back about as it
         closes, and again when the batch goes on after a reload), so it changes nothing and isn't counted twice.
         -> (req with only the words it took, the names of the words that came back). Changes `cards`."""
@@ -2282,7 +2282,8 @@ class DeutschAPI:
             if vocab.has_card(card):
                 continue
             self._met(card)
-            srs.review(card, r.get("grade") or 3, due_by_day=srs.load(cards))
+            # (Good at most: a word typed minutes after it was met isn't yet a sign it will last, DESIGN §5)
+            srs.review(card, min(3, int(r.get("grade") or 3)), due_by_day=srs.load(cards))
             cards[cid] = card
             took.append(r)
         return {**req, "results": took}, back
