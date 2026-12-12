@@ -797,10 +797,11 @@ Records: each take on Sounds goes to answers.jsonl (`sounds:<unit>`, key the ite
 looked up in a text writes a `lookup` line (`where` read:<unit> or input:<id>, from the explain-word job) and a word added
 from it keeps that `where` on its `cards` line (so both go with that text's card); the text's score after "I think mine
 is right too" changed an answer at its end is recounted (`recount`, no second step line); a Real German item's `input` line
-names it (`real`) with their note; Undo, and a podcast lesson un-ticked, write a line with `undo` (`progress`: the
-submission, the panel line (`stage_work`) and seen in passing keep each item's latest line, `_latest_inputs`, so one marked
-done then taken back reads only "taken back"; Done today leaves undo lines out); a new Listen &
-read text writes a `reader` line (seen in passing). Reports: "Sounds, <unit> (<focus>): N takes on n of M items, k heard
+names it (`real`) with their note, time logged by hand its entry (`logged`); Undo, a podcast lesson un-ticked and time
+logged taken back write a line with `undo` (`progress`: the submission, the panel line (`stage_work`) and seen in passing
+keep each item's latest line, `_latest_inputs`, so one marked done then taken back reads only "taken back"; Done today
+leaves undo lines out, and time logged whose entry is gone); a new Listen & read text writes a `reader` line (seen in
+passing). Reports: "Sounds, <unit> (<focus>): N takes on n of M items, k heard
 as written; not matched: …" with `sounds:<unit>`; "Words they looked up in the text: …" and "Their cards: added …" with
 the text's submission; "Real German, <unit>: "<title>" (<source>, <kind>) marked done by them, N min; their note: …"
 with `real:<unit>`; "Podcast lesson heard (their word): …"; "Time logged on Listen & read (their word): …". Results:

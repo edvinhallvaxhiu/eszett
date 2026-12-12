@@ -6226,6 +6226,12 @@ def read_listen_area(tmp, A, day):
     de.post("time", {"kind": "input", "minutes": 20, "what": "Nicos Weg (DW)"})
     sub = ag.handin("input")
     check("Time logged on Listen & read (their word): Nicos Weg (DW), 20 min" in sub["text"], "…time logged there: their word, said so")
+    t0 = time.time() - 0.5
+    logged = de.post("time", {"kind": "input", "minutes": 10, "what": "Easy German"})[1]["saved"]
+    de.post("time", {"undo": logged["id"]})
+    sw, seen, sub = ag.stage_work("input"), ag._passing(ag._work(t0)[0], ag.data()), ag.handin("input")["text"]
+    check(all("Easy German" in x and "taken back" in x.lower() and "Easy German, 10 min" not in x for x in (sw, seen, sub)),
+          f"…time logged then taken back reads only \"taken back\": the panel line, in passing, the submission ({sw!r}; {seen[-200:]!r}; {sub!r})")
 
     # Reminders: their next listening, a target on Sounds or Real German, noted with what they did there.
     r = ag.apply_plan([{"op": "remind", "text": "Ask what they heard", "when": {"activity": "input"}},

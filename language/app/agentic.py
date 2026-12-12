@@ -3548,10 +3548,10 @@ class Agentic:
 
     @staticmethod
     def _latest_inputs(rows):
-        """rows with what they say they did outside (a Real German item, a podcast lesson: `input` lines) kept only at each
-        item's latest line, as a submission keeps them (_handin_parts): one marked done then taken back reads only "taken
-        back", one changed is told once."""
-        key = lambda r: ("real", r["real"]) if r.get("real") else ("pod", r["pod"]) if r.get("pod") else None
+        """rows with what they say they did outside (a Real German item, a podcast lesson, time logged by hand: `input`
+        lines) kept only at each item's latest line, as a submission keeps them (_handin_parts): one marked done then taken
+        back reads only "taken back", one changed is told once."""
+        key = lambda r: ("real", r["real"]) if r.get("real") else ("pod", r["pod"]) if r.get("pod") else ("log", r["logged"]) if r.get("logged") else None
         last = {key(r): r["ts"] for r in rows if r.get("type") == "input" and key(r)}
         return [r for r in rows if r.get("type") != "input" or not key(r) or r["ts"] >= last[key(r)]]
 
