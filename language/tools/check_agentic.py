@@ -4796,6 +4796,12 @@ def memory_and_reset(tmp, A, day, fake, real_spawn):
     check(any(x.startswith("Removed by the learner lately (don't bring back as it was): ") and "A short card on sein" in x
               and "Bring back greetings" in x for x in sec.get("tasks", [])),
           "…and the tasks keep saying what the learner removed lately, after since_last_time told it once (49)")
+    r = ag.apply_plan([{"op": "task", "id": t_mine, "status": "open"}, {"op": "task", "text": "a short card on SEIN."},
+                       {"op": "remind", "text": "Bring back greetings!", "in_days": 3}])
+    check(not r["applied"] and len(r["refused"]) == 3 and "removed by the learner on their Memories page" in r["refused"][0]["why"]
+          and all("they don't want it back" in x["why"] for x in r["refused"][1:])
+          and next(t for t in ag.data()["tasks"] if t["id"] == t_mine)["status"] == "dropped",
+          f"…the teacher can't reopen a task the learner removed, nor add it or a removed reminder again under the same words (tandem-prompt-tools:3) ({r['refused']})")
     check(bool(raises(lambda: de.post("ag/memory/remove", {"kind": "task", "id": t_mine}), ValueError, "closed already"))
           and bool(raises(lambda: de.post("ag/memory/remove", {"kind": "note", "id": "x"}), ValueError)), "…refuses a closed item and another kind")
     for name, text in (("AG_PROMPT", A.AG_PROMPT), ("PLAN_SYSTEM", A.PLAN_SYSTEM)):

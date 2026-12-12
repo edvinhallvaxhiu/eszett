@@ -294,7 +294,7 @@ TOOLS = [
      "inputSchema": {"type": "object", "additionalProperties": False, "properties": {
          "status": {"type": "string", "enum": ["open", "done", "deferred", "dropped", "all"], "description": "all by default"},
          "days": {"type": "integer", "minimum": 1, "maximum": 30, "description": "how many days back (7 by default)"}}}},
-    {"name": "update_task", "description": "Change one of today's tasks: its text, why or target, or its status (open reopens one; "
+    {"name": "update_task", "description": "Change one of today's tasks: its text, why or target, or its status (open reopens one the learner didn't remove; "
      "deferred sets it aside: the next day's planner keeps, carries or drops it).",
      "inputSchema": {"type": "object", "required": ["id"], "additionalProperties": False, "properties": {
          "id": {"type": "string"}, "text": {"type": "string"}, "why": {"type": "string"}, "target": _TARGET,
@@ -983,6 +983,7 @@ class Agentic:
                 raise PlanError('A reminder needs "text".')
             if len(text) > TEXT_MAX:
                 raise PlanError(f'"text" is at most {TEXT_MAX} characters (it has {len(text)}).')
+            self._not_removed(data, text)
             due, when = self._due(op)
             until = self._check_day(op["until"], "until") if op.get("until") is not None else None
             if until and due and until < due:
@@ -1078,6 +1079,7 @@ class Agentic:
                 raise PlanError('A new task needs "text" (or "from": a reminder, whose text it takes).')
             if len(text) > TEXT_MAX:
                 raise PlanError(f'"text" is at most {TEXT_MAX} characters (it has {len(text)}).')
+            self._not_removed(data, text)
             if sum(1 for t in data["tasks"] if t.get("status") == "open") >= TASKS_OPEN_MAX:
                 raise PlanError(f"{TASKS_OPEN_MAX} tasks are open already: close or defer some first.")
             target = self._target(op.get("target")) if op.get("target") is not None else dict((x or {}).get("target") or {})
@@ -1107,6 +1109,8 @@ class Agentic:
                 raise PlanError('"status" is "done", "deferred", "dropped", or "open" to reopen one.')
             if s == was or (was in ("done", "dropped") and s != "open"):
                 raise PlanError(f"Task {t['id']} is {was} already" + ("." if s == was else ": reopen it first (\"open\")."))
+            if s == "open" and t.get("removed_by") == "learner":  # (as a reminder they removed: they don't want it)
+                raise PlanError(f"Task {t['id']} was removed by the learner on their Memories page: don't bring it back as it was.")
             if s == "open" and sum(1 for x in data["tasks"] if x.get("status") == "open") >= TASKS_OPEN_MAX:
                 raise PlanError(f"{TASKS_OPEN_MAX} tasks are open already: close or defer some first.")
             new["status"] = s
@@ -1642,6 +1646,12 @@ class Agentic:
         """The learner's removals as lines: "task k1a2b3c: text (removed 5 Dec)"."""
         return [f"{k} {x['id']}: {_clean(x.get('text'), 120)} (removed {_nice(_date(x['closed']))})"
                 for k, x in self._removed_items(data, days)[:n]]
+
+    def _not_removed(self, data, text):
+        """The teacher's add_task or add_reminder refused, as the planner's add is, for a text the learner removed lately."""
+        if self._was_removed(data, text):
+            raise PlanError(f"The learner removed a task or reminder like that on their Memories page in the last {REMOVED_DAYS} "
+                            "days: they don't want it back.")
 
     def _was_removed(self, data, text):
         """Whether a task's text is one the learner removed lately (a task or a reminder), however it is cased or

@@ -278,12 +278,12 @@ there meanwhile, and every other call is said on the reply's working line only w
 | `replace_card {card}` | Changes the card that is open now (same number; what was typed in it is lost). Refused when none is open. One an earlier day left open isn't changed there: it is set aside and this version is a card of today |
 | `repeat_card {ref}` | Sets an earlier card again, as a new card on today's canvas (its photos copied while their files exist), and opens it; a page card: its page opened again as a card of today |
 | `mark_done {unit, sections, undo?}` | Marks sections done, only those the app measures as ready (§7); `undo: true` takes the teacher's mark off the named ones. The result says a reminder this made due ("Now due: t…: …") |
-| `add_reminder` | A reminder: `text`, exactly one of `in_days` / `on` / `when`, optional `until` and `target` (§8) |
+| `add_reminder` | A reminder: `text`, exactly one of `in_days` / `on` / `when`, optional `until` and `target` (§8). A text the learner removed in the last 30 days (`_was_removed`, as for the planner) is refused, saying so |
 | `update_reminder` | Changes a reminder, waiting or due: text, target, expiry or event; closes it (`status` done or dropped); or moves it (`in_days`, 0 = due now, or `on`), which brings a closed one back (an expired one without its old `until`; never one the learner removed). Closing and moving in one call is refused |
 | `list_reminders {status?, offset?, limit?}` | The whole timeline, one line each (open by default; or waiting, due, done, dropped, all), 40 at a time: the way past what `timeline` shows |
 | `list_tasks {status?, days?}` | The tasks of the last days (7 by default), open, done, deferred and dropped, with their ids |
-| `add_task` | Adds a task to today's list after the open ones; with `from` (a live reminder) it brings that reminder forward and takes its text and target when none is given |
-| `update_task` | Changes one of today's tasks: text, why, target, or status (done, deferred, dropped, or open to reopen). A task from a reminder that is done closes the reminder too |
+| `add_task` | Adds a task to today's list after the open ones; with `from` (a live reminder) it brings that reminder forward and takes its text and target when none is given. A text the learner removed is refused, as for `add_reminder` |
+| `update_task` | Changes one of today's tasks: text, why, target, or status (done, deferred, dropped, or open to reopen, never one the learner removed). A task from a reminder that is done closes the reminder too |
 | `write_notes {text}` | Rewrites the whole scratchpad (at most 2000 characters) |
 | `remember` | Changes the Learner Mind: `add` (a note for the maintainer; with `asked: true` a memory at once), `forget` (only when asked), `evidence`. Personal facts are refused. The source is the thread, `chat:ag:<profile>` |
 | `search_cards {query?, type?, since?, limit?}` | Every card it ever made and every page card, newest first, one line each with its ref (a page card's type is `page`, or its page's kind) |
