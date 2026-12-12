@@ -395,15 +395,22 @@ choose().then((id) => console.log(JSON.stringify({ id, calls, xs })));
     test = seg + r"""
 let toasts = 0;
 const toast = () => toasts++;
-const buttons = ["30", "50", "80"].map((v) => ({ dataset: { v }, on: v === "50", classList: { toggle(c, on) { this.self.on = on; } } }));
-buttons.forEach((b) => (b.classList.self = b));
-const shown = () => buttons.filter((b) => b.on).map((b) => b.dataset.v).join(",");
+const seg = (vs, on) => {
+  const bs = vs.map((v) => ({ dataset: { v }, on: v === on, classList: { toggle(c, on) { this.self.on = on; }, contains() { return this.self.on; } } }));
+  bs.forEach((b) => (b.classList.self = b));
+  return bs;
+};
+const buttons = seg(["30", "50", "80"], "50"), models = seg(["", "opus", "sonnet"], "sonnet");
+const shown = (bs = buttons) => bs.filter((b) => b.on).map((b) => b.dataset.v).join(",");
 const set = { daily_reviews: 50 }, held = { ...set }, out = {};
 (async () => {
   let fail = true;
   segSaves(buttons, "daily_reviews", Number, set, held, async () => { if (fail) throw new Error("gone"); });
+  segSaves(models, "background_model", String, set, held, async () => { if (fail) throw new Error("gone"); });
   await buttons[2].onclick();
   out.failed = [shown(), set.daily_reviews, held.daily_reviews, toasts];
+  await models[1].onclick();  // (a setting the server holds none of, drawn as its default)
+  out.unset = [shown(models), set.background_model ?? null];
   fail = false;
   await buttons[0].onclick();
   out.saved = [shown(), set.daily_reviews, held.daily_reviews];
@@ -412,8 +419,8 @@ const set = { daily_reviews: 50 }, held = { ...set }, out = {};
 """
     done = subprocess.run([node, "-e", test], capture_output=True, text=True)
     got = json.loads(done.stdout) if done.returncode == 0 else {"error": done.stderr.strip()[:200]}
-    if got != {"failed": ["50", 50, 50, 1], "saved": ["30", 30, 30]}:
-        out.append(f"Settings: a button whose save failed shows the value the server holds again; one saved stays ({got})")
+    if got != {"failed": ["50", 50, 50, 1], "unset": ["sonnet", None], "saved": ["30", 30, 30]}:
+        out.append(f"Settings: a button whose save failed shows the value the server holds again (its default when it holds none); one saved stays ({got})")
     return out, n
 
 

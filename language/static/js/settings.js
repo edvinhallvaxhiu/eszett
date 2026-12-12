@@ -19,15 +19,17 @@ function voiceOptions(az) {
     again (unless a later press, still saving, has taken over). */
 function segSaves(buttons, key, conv, set, held, save) {
   const mark = (v) => buttons.forEach((x) => x.classList.toggle("on", x.dataset.v === String(v)));
+  let shown = buttons.find((x) => x.classList.contains("on"))?.dataset.v; // (the server's value as drawn: a default when it holds none)
   buttons.forEach((b) => b.onclick = async () => {
     const v = set[key] = conv(b.dataset.v);
     mark(v);
     try {
       await save({ [key]: v });
       held[key] = v;
+      shown = b.dataset.v;
     } catch (e) {
       toast(e.message);
-      if (set[key] === v) { set[key] = held[key]; mark(held[key]); }
+      if (set[key] === v) { set[key] = held[key]; mark(shown); }
     }
   });
 }
