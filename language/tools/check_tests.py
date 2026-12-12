@@ -208,7 +208,7 @@ def check_format_rules(mini, testpacks, testbank):
         code = wjs[wjs.index("function firstMarking("):wjs.index("\n}\n", wjs.index("function firstMarking(")) + 3]
         done = subprocess.run([node, "-e", code + """const a = firstMarking(), b = firstMarking(), c = firstMarking();
 const r = [a.first({id: 1}), a.first({id: 2, rewrite_of: 1}), a.first({id: 3}), b.first({id: 4, rewrite_of: 9}), b.first({id: 5})];
-c.first({id: 6}); c.missed(); r.push(c.first({id: 7}), c.first({id: 8}));
+c.first({id: 6}); c.missed(); r.push(c.first({id: 7, rewrite_of: 6}), c.first({id: 8, rewrite_of: 7}));
 console.log(JSON.stringify(r));"""], capture_output=True, text=True)
         out = json.loads(done.stdout) if done.returncode == 0 else done.stderr[:200]
         check(out == [True, False, False, False, True, True, False],

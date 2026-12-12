@@ -226,10 +226,11 @@ export async function render(view, id, q) {
 /** One opening of a Prüfung's or a practice test's task (openExam, renderTest): only its first marking counts, as in the
     exam. Check again after it (a rewrite, with the corrections and the model answer to hand) and a text drawn again with
     its feedback (Tandem: the rewrite goes on, rewrite_of) are feedback only. first(rec): whether this marking counts;
-    missed(): it wasn't recorded after all, so the next one counts instead. */
+    missed(): it wasn't recorded after all, so the next one counts instead (a rewrite of the one missed: every marking
+    after the first in an opening is). */
 function firstMarking() {
-  let counted = false;
-  return { first: (rec) => !counted && !rec?.rewrite_of && (counted = true), missed: () => { counted = false; } };
+  let counted = false, retry = false;
+  return { first: (rec) => !counted && (retry || !rec?.rewrite_of) && (counted = true), missed: () => { counted = false; retry = true; } };
 }
 
 /** A task opened from a Prüfung: its first marking counts for the level's Schreiben part (criteria 0-4 each, the best
