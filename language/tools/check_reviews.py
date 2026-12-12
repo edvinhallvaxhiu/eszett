@@ -177,6 +177,15 @@ def main():
         c = de.cards()["w:" + deutsch.norm_key(u["words"][15]["de"])]
         check("a Words session's grade is Good at most (an old page's Easy too): its first review in 3 days, not 16",
               c["s"] == round(srs.W[2], 4) and c["due"] - c["last"] < 5 * srs.DAY, str(c))
+        cards = de.cards()  # (a word put in Review meanwhile, from a text say, and not answered yet: not a save sent again)
+        c = cards[c["id"]] = {**de.word_card(u["words"][16], "a1-01"), "id": "w:" + deutsch.norm_key(u["words"][16]["de"]), "state": "learning", "due": time.time(), "intro": time.time()}
+        de.save_cards(cards)
+        de.post("unit/a1-01/words", {"results": [{"de": u["words"][16]["de"], "grade": 1}]})
+        c = de.cards()[c["id"]]
+        check("…a word in Review but never answered yet is still learnt by its Words save (missed: Again)", c.get("reps") == 1 and c["state"] == "learning", str(c))
+        cards = de.cards()
+        cards.pop(c["id"])  # (out again: what follows counts today's new words)
+        de.save_cards(cards)
         check("…and the plan goes on with the unit's next step", any(b["kind"] == "unit" and not b["href"].endswith("/words") and "go on tomorrow" in b["sub"]
                                                                      for b in de.overview(de.state())["plan"]["blocks"]), str(de.overview(de.state())["plan"]["blocks"]))
         code, a = de.post("cards/add", {"cards": [{"kind": "word", "de": "der Leuchtturm", "en": "lighthouse"}, {"kind": "word", "de": "die Möwe", "en": "seagull"}]})
