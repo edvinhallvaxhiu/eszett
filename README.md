@@ -241,9 +241,9 @@ and every user on the Mac: don't run it on a shared machine account.
 
 ## Course content
 
-The course content (units, word lists, grammar explanations, dialogues, exams, explainer cards, cheat sheets and video
-scripts) was written with Claude and is checked by automated checks, not by a qualified German teacher. Mistakes may
-exist. If you find one, please [open an issue](https://github.com/edvinhallvaxhiu/eszett/issues).
+The course content (units, word lists, grammar explanations, dialogues, exams, explainer cards and cheat sheets) was
+written with Claude and is checked by automated checks, not by a qualified German teacher. Mistakes may exist. If
+you find one, please [open an issue](https://github.com/edvinhallvaxhiu/eszett/issues).
 
 ## Development
 
@@ -284,7 +284,7 @@ Other Claude work (checking free answers, extra practice, readers, feedback) goe
 | `language/app/voice.py`, `stt_worker.py`, `tts.py`, `claude_json.py` | voice mode (the Whisper worker and the speaking partner), the Azure voice, one-shot structured Claude calls |
 | `language/app/dictionary.py`, `videos.py` | the offline dictionary (and its build), the player's side of optional grammar videos |
 | `language/static/js/*.js`, `language/static/*.css` | the pages, exercises, cards, microphone (`mic.js`) and styles |
-| `language/content/` | the curriculum (units, word bank, exams, dialogues, explainers, cheat sheets, video scripts, the kinds of mistake in `mistakes.json`), as JSON and HTML |
+| `language/content/` | the curriculum (units, word bank, exams, dialogues, explainers, cheat sheets, the kinds of mistake in `mistakes.json`), as JSON and HTML |
 | `language/tools/check_*.py` | checks for the curriculum and the server modules |
 | `static/index.html`, `static/js/main.js` | the page shell and its routes |
 | `static/js/core.js`, `assistant.js`, `events.js` | router, API, icons, Markdown, UI helpers, the page-context registry; the assistant panel; the event stream |
