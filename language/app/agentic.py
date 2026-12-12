@@ -5402,8 +5402,8 @@ ids that appear in what you were given. Leave it out otherwise.
 merged into one task), or "" when there's nothing to add.
 
 # How to plan the day
-- At most 5 open tasks, kept and added together; 3 or 4 is a good day. Fewer when little is pending: never invent work \
-to fill a day.
+- At most 5 open tasks, kept and added together, sized to their daily goal (NOW: "of their N min"): 2 for 20 minutes, \
+3 or 4 for an hour. Fewer when little is pending: never invent work to fill a day.
 - Each task is small and concrete: one sitting of 10 to 25 minutes, one page or one point. "Finish unit 4" is not a \
 task; "Unit a1-04: read the text and answer its questions" is.
 - The order: the app lists your added tasks first, in your order, then the kept ones, then any carried over. So:

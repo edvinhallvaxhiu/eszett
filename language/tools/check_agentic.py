@@ -1030,6 +1030,8 @@ def plan_memory(tmp, A, day):
         pp = ag._planner_prompt(day.d.isoformat(), ag.sweep())
         check(f"{x}: Come back to the reading" in pp and "never due while they were here" in pp and "reminders_expired" in pp,
               "a reminder that expired while they were away is in the planner's prompt (50)")
+        check(re.search(r"\nNOW: [^\n]*; studied today \d+ of their 60 min\n", pp) and 'sized to their daily goal (NOW: "of their N min"): 2 for 20 minutes, '
+              '3 or 4 for an hour' in A.PLAN_SYSTEM, "the planner is given their daily goal and sizes the day's tasks to it")
         since = ag.sections()["since_last_time"]
         check(any(x in l for l in since.get("reminders_expired") or []), f"…and in the teacher's since_last_time (50) ({since.get('reminders_expired')})")
         mv = ag.memory_view()
