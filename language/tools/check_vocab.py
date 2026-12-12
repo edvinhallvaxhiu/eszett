@@ -648,7 +648,7 @@ const apiHeaders = { "X-Profile": "t" };
 const listeners = {};
 const window = { addEventListener: (t, f) => (listeners[t] = f), removeEventListener: (t, f) => { if (listeners[t] === f) delete listeners[t]; } };
 const document = { addEventListener() {}, removeEventListener() {} };
-const esc = (s) => String(s ?? ""), ICONS = new Proxy({}, { get: () => "" }), sayBtn = () => "", speak = () => {}, toast = () => {};
+const esc = (s) => String(s ?? ""), ICONS = new Proxy({}, { get: () => "" }), sayBtn = () => "", speak = () => {}, toasts = [], toast = (t) => toasts.push(t);
 let clock = 0; // (the page's active seconds: pageSecs)
 const refreshBadges = () => {}, pageSecs = () => clock, diffWords = () => "";
 const check = (v, ans) => ({ ok: ans.includes(v.trim()) }), answersFor = (d) => [d];
@@ -666,7 +666,9 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 def check_learn_session():
     """A unit's Words step (and a pack) run in node with a stand-in page (unit.js learnSession): a batch under way is kept
     in the browser, the words not saved yet go with a keepalive request as the page closes, and a reload goes on where it
-    was (no word met again, the counts and first answers as they were) and sends what wasn't saved; its end drops it."""
+    was (no word met again once its group's practice began, the counts and first answers as they were) and sends what
+    wasn't saved; a word only shown before a reload is shown again; its end counts the whole batch, the words the page
+    left out after a reload (saved by then) too, and drops what was kept."""
     print("-- a batch of new words across a reload")
     node = shutil.which("node")
     if not node:
@@ -684,9 +686,15 @@ const KEY = ownKey("learn.unit:a1-01"), out = {};
 let ended = null;
 const how = { key: "unit:a1-01", path: "unit/a1-01/words", done: (r) => { ended = r; } };
 (async () => {
+  // two words shown, then a reload before their practice: they are shown again, and the time it took stays
   learnSession(host, how, words);
   await tick();
-  els.go.click(); els.go.click(); els.go.click(); // the three met, then their rounds
+  clock += 1; els.go.click();
+  clock = 0;
+  learnSession(host, how, words);
+  await tick();
+  out.shown = { again: host.innerHTML.includes("New word 1 of 3"), met: store.get(KEY, {}).met, secs: store.get(KEY, {}).secs };
+  els.go?.click(); els.go?.click(); els.go?.click(); // the three met, then their rounds
   let missed = false, n = 0;
   while (n++ < 40 && !((store.get(KEY, {}).right || {})["der Tisch"] >= 3)) {
     const w = asked();
@@ -706,12 +714,21 @@ const how = { key: "unit:a1-01", path: "unit/a1-01/words", done: (r) => { ended 
   const total = words.reduce((n, w) => n + Math.min(kept.right[w.de] || 0, 3), 0);
   out.back = { recall: !!els.ans && !els.go, eyebrow: host.innerHTML.includes(`Say it in German · ${total} of 9 right`),
     posted: posts.map((x) => x.body.results.map((r) => r.de).sort().join() === owed) };
+  // and again, nothing left unsaved: the server knows the words it took, so the page gives a shorter batch
+  listeners.pagehide();
+  const took = new Set(posts.flatMap((x) => x.body.results.map((r) => r.de)));
+  out.back.sent = sent.length;
+  clock = 0;
+  learnSession(host, how, words.filter((w) => !took.has(w.de)));
+  await tick(); await tick();
+  out.back.short = [words.length - took.size, !!els.ans && !els.go];
   n = 0;
   while (n++ < 40 && asked()) { clock += 3; answer(asked().de); els.next.click(); }
   await tick(); await tick();
   const all = posts.flatMap((x) => x.body.results);
   out.end = { ended: !!ended, last: posts[posts.length - 1].body.end === true, grades: Object.fromEntries(all.map((r) => [r.de, r.grade])), missed: Object.fromEntries(all.map((r) => [r.de, r.missed ?? 0])),
-    each: all.length, dropped: store.get(KEY, null) === null, secs: [kept.secs, clock, posts[posts.length - 1].body.secs] };
+    each: all.length, dropped: store.get(KEY, null) === null, secs: [kept.secs, clock, posts[posts.length - 1].body.secs],
+    batch: posts[posts.length - 1].body.batch, toast: toasts[toasts.length - 1] };
   // kept on another day: only the words learnt and not saved yet are owed; the rest starts again
   const old = { day: "Mon Jan 01 2024", right: { a: 3, b: 3, c: 1 }, missed: { c: 2 }, tries: { a: 3, b: 3, c: 3 }, first: { a: 3, b: 1, c: 1 }, met: ["a", "b", "c"], saved: ["a"], secs: 90 };
   out.stale = keptRounds(old, "Tue Jan 02 2024");
@@ -724,6 +741,9 @@ const how = { key: "unit:a1-01", path: "unit/a1-01/words", done: (r) => { ended 
     check(bool(out), f"unit.js's learnSession runs in node ({done.stderr.strip()[:300]})")
     if not out:
         return
+    sh = out["shown"]
+    check(sh["again"] and sh["met"] == [] and sh["secs"] == 1,
+          f"a word only shown before a reload is shown again (met once its group's practice begins), and the time stays ({sh})")
     h = out["hide"]
     check(h["sent"] == [["/api/de/unit/a1-01/words", True, "t", True]] and "der Tisch" in h["owed"] and h["posts"] == 0,
           f"the page closing: the word learnt and not saved goes with a keepalive request, as this learner ({h})")
@@ -731,11 +751,15 @@ const how = { key: "unit:a1-01", path: "unit/a1-01/words", done: (r) => { ended 
     b = out["back"]
     check(b["recall"] and b["eyebrow"], f"the batch started again goes on where it was: no word met again, the right answers as they stood ({b})")
     check(b["posted"][:1] == [True], f"…and sends the word learnt before the reload that wasn't saved ({b['posted']})")
+    check(b["sent"] == 1 and b["short"][0] in (1, 2) and b["short"][1],
+          f"…reloaded again with the words the server took left out, it goes on in their rounds, none met again ({b})")
     e = out["end"]
     check(e["ended"] and e["last"] and e["each"] == 3 and e["grades"] == {"der Tisch": 3, "die Lampe": 3, "gehen": 1},
           f"…each word saved once with its first answer's grade: Good, never Easy, though typed at once; gehen missed the first time, before the reload ({e})")
     check(e["missed"] == {"der Tisch": 0, "die Lampe": 0, "gehen": 1}, f"…each with how often it was missed in its rounds, when it was (a word that took long is told apart) ({e['missed']})")
     check(e["dropped"], "…and the batch's end drops what the browser kept")
+    check(e["batch"] == 3 and e["toast"] == "3 words learned · 2 right first time",
+          f"…its end counts the whole batch that day, the words saved before a reload too, in what it posts and in the toast ({e['batch']}, {e['toast']})")
     check(e["secs"][0] > 0 and e["secs"][1] > 0 and e["secs"][2] == e["secs"][0] + e["secs"][1],
           f"…its end says the batch's active time, before the reload and after it ({e['secs']})")
     check(out["stale"] == {"right": {"b": 3}, "missed": {}, "tries": {"b": 3}, "first": {"b": 1}, "met": ["b"], "saved": [], "secs": 0} and out["fresh"] == 93,
