@@ -4901,8 +4901,9 @@ def memory_and_reset(tmp, A, day, fake, real_spawn):
         st, _, _, page = ask("GET", "/")
         check(st == 200 and key.encode() not in page, "GET /: the page doesn't show the key")
         check(ask("GET", "/api/de/ag/chat", headers=own)[0] == 403 and ask("POST", "/api/de/ag/reset", {"memory": False}, own)[0] == 403
-              and ask("POST", "/api/assistant/send", {"thread": thread, "text": "x"}, own)[0] == 403,
-              "without it: Tandem's routes and its thread are refused")
+              and ask("POST", "/api/assistant/send", {"thread": thread, "text": "x"}, own)[0] == 403
+              and ask("GET", "/api/de/progress/export", headers=own)[0] == 403,
+              "without it: Tandem's routes and its thread are refused, and Export my progress (its zip holds agentic/)")
         app.assistant._enter(thread)  # (Tandem's the current thread: a reset naming none would be its)
         check(ask("POST", "/api/assistant/reset", {}, own)[0] == 403 and app.assistant.session_id == "00000000-0000-0000-0000-000000000000",
               "…a reset that names no thread, while Tandem's is the current one, too: the conversation stays")
@@ -4913,7 +4914,8 @@ def memory_and_reset(tmp, A, day, fake, real_spawn):
         check(st == 303 and where == "/" and cookie.startswith(f"{app.cookie_name}={key};") and "HttpOnly" in cookie and "SameSite=Strict" in cookie,
               "the launch link: an HttpOnly, SameSite=Strict cookie, and the address without the key")
         own["Cookie"] = f"{app.cookie_name}={key}"
-        check(ask("GET", "/api/de/ag/chat", headers=own)[0] == 200, "…with it, Tandem's routes answer")
+        check(ask("GET", "/api/de/ag/chat", headers=own)[0] == 200 and ask("GET", "/api/de/progress/export", headers=own)[0] == 200,
+              "…with it, Tandem's routes answer, and the export")
         check(oct(os.stat(Path(app.workspace) / S.KEY_FILE).st_mode & 0o777) == "0o600" and S.page_key(app.workspace) == key,
               "the key is private (0600) and kept: a server started again takes it, so an open window keeps working")
         check(ask("GET", "/api/de/state", headers={"X-Profile": pid})[0] == 200, "the course's own routes answer without it, as before")

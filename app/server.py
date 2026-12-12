@@ -309,6 +309,8 @@ def make_handler(app):
                 # call them, never another local process (its tools' route has its own secret).
                 if sub.startswith("ag/") and sub != "ag/tool" and not self.page_token():
                     return self.forbidden()
+                if sub == "progress/export" and not self.page_token():  # (the zip holds agentic/, Tandem's chat and plan)
+                    return self.send_json({"error": "Export works only in Eszett's own window: open it from its link (./run.sh or the Mac app opens it)."}, 403)
                 if sub == "ag/reset" and method == "POST":  # Tandem starts over: its conversation (and its memory)
                     api = profiles.api(self.headers.get("X-Profile") or None)
                     thread = api.agentic.thread()
