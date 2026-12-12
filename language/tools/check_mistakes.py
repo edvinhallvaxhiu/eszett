@@ -2,8 +2,8 @@
 read-time resolver that files every mistake record under a point (a grammar point's id or a kind), and what reads it
 (Today, Progress and Grammar rank the same points; "Practise this" and "See it explained" go where they should), against
 a throwaway progress folder. Also: what Claude is offered and how its "point" is checked (an id it wasn't offered falls
-back to the topic), the exercises that know their own point, that reading old records never rewrites them, and that a
-Playground card done again books nothing.
+back to the topic), the exercises that know their own point, that reading old records never rewrites them, that a
+Playground card done again books nothing, and that a listening card books no topic.
 
   python3 language/tools/check_mistakes.py
 """
@@ -397,6 +397,15 @@ def check_repeats(de):
     check(n("Plural") == 2 and len(drill["attempts"]) == 1, "…then done in its session, that is the repeat (nothing booked, no attempt added)")
 
 
+def check_listening():
+    """A missed listening question, dictation sentence or pair of words is hearing, not grammar: cards/listen.js sends
+    no missed topic (the card's focus tags were booked as weaknesses)."""
+    js = (HERE.parent / "static" / "js" / "cards" / "listen.js").read_text(encoding="utf-8")
+    check("missed_topics" not in js.replace("(no missed_topics", "") and "spec.focus" not in js,
+          "a listening, dictation or ear card books no topic as missed (its focus isn't a grammar weakness)")
+    check('itemError("", r.given, sents[i])' in js, "…a dictation sentence written wrong is still a review card, with no topic")
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="check-mistakes-"))
     try:
@@ -408,6 +417,7 @@ def main():
         check_resolver(de, de.state())
         check_records(de, prog)
         check_repeats(de)
+        check_listening()
         check_claude_paths(de, prog)
         de.shutdown(stt=False)
     finally:

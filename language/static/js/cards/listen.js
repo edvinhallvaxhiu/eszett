@@ -128,8 +128,7 @@ function listening(body, spec, ctx) {
     const result = {
       score: right / total,
       summary: clip(`${right}/${total} right (${spec.format || "dialogue"}, played ${used} of ${plays} times).` + (miss.length ? ` Missed: ${miss.join("; ")}` : "")),
-      answers: { picks: answers, plays: used },
-      missed_topics: miss.length ? (spec.focus || []).slice(0, 2) : [],
+      answers: { picks: answers, plays: used }, // (no missed_topics: a question missed is a hearing slip, not the grammar of the card's focus)
     };
     const go = async () => {
       end.innerHTML = `<div class="pg-working"><span class="spark spin">${ICONS.spark}</span>Saving…</div>`;
@@ -203,7 +202,6 @@ function dictation(body, spec, ctx) {
         answers: res,
         // A sentence written wrong becomes a review card (spelling and hearing, so no grammar topic is blamed).
         errors: res.map((r, i) => (r.ok ? null : itemError("", r.given, sents[i]))).filter(Boolean),
-        missed_topics: wrong.length ? (spec.focus || []).slice(0, 1) : [],
       });
     } catch (e) { sent = false; throw e; }
   };
@@ -282,8 +280,7 @@ function ear(body, spec, ctx) {
     const result = {
       score: right / pairs.length,
       summary: clip(`Ear training: ${right}/${pairs.length} right.` + (confused.length ? ` Confused: ${confused.join("; ")}` : "")),
-      answers: { picks: [...picks] },
-      missed_topics: confused.length ? (spec.focus || []).slice(0, 2) : [],
+      answers: { picks: [...picks] }, // (no missed_topics: two words confused are a sound, not a grammar weakness)
     };
     const go = async () => {
       end.innerHTML = scoreLine(right, pairs.length);

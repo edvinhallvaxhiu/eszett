@@ -670,6 +670,9 @@ it remembers from earlier sessions.
   teacher's proposals on the wrap-up card: only what helps teach German (recurring errors, strengths, what works and
   doesn't, how they want to be taught, language goals), never personal facts. Nothing waits for the learner; they may
   edit, pin or forget anything in Memories. Every new session's teacher gets it.
+- **What a card books.** The topics a card books as missed (or got right) are its items' own (a gap's, an exercise's,
+  an error's), never its focus tags: a listening question, a dictation sentence or a pair of words heard wrong is
+  hearing, not a grammar weakness (a sentence written wrong still becomes a review card).
 - **Drills.** Any card can be saved (bookmark in its corner) and done again from Drills, filtered by skill and level;
   each attempt is kept, but only a card's first try is evidence of their level (a skill estimate, the topics missed
   or got right): one done again may be remembered. A card saved while still open has its session's result as its
