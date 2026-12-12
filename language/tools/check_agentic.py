@@ -2404,6 +2404,7 @@ def handin_reach(tmp, A, day):
         ("#/de/review", lambda: de.log_review(cards[cid], 3, "review", {}), "review"),
         (f"#/de/mix/{mx}", lambda: de.post(f"mix/{mx}/answer", {"i": 0, "ok": False, "item": "y ___", "answer": "c", "expected": "d", "topic": "Verben"}), f"mix:{mx}"),
         (f"#/de/input/{rid}", lambda: de.post(f"reader/{rid}/answer", {"i": 1, "ok": True}), f"input:{rid}"),
+        ("#/de/refresh", lambda: de.log_answer("refresh", False, {"point": f"{UID}/{gid}", "topic": "t"}, key="d:0"), "refresh"),
         ("#/de/input", lambda: de.post("time", {"kind": "input", "minutes": 5, "what": "a podcast"}), "input"),
     ]
     got = []
@@ -2417,6 +2418,11 @@ def handin_reach(tmp, A, day):
     check(ag.handin(unit, peek=True)["n"] >= 3, "…and a unit's card from before section cards (unit:<id>) still has every section's work")
     hk = re.search(r"const HANDIN_KINDS = new Set\((\[[^\]]*\])\)", (HERE.parent.parent / "static" / "js" / "teacher-mode.js").read_text(encoding="utf-8"))
     check(hk and set(json.loads(hk.group(1))) == set(A.HANDIN_PAGES), "…teacher-mode.js's HANDIN_KINDS are agentic.py's HANDIN_PAGES")
+    de.post("sitting", {"what": "exercises", "n": 6, "wrong": 1, "title": "Grammar refresh", "where": "refresh", "href": "#/de/refresh"})
+    rf = ag.handin("refresh", peek=True)
+    check(ag.page_label("#/de/refresh") == ("#/de/refresh", "Grammar refresh") and ag._page_title("refresh", [])[0] == "Grammar refresh"
+          and ag._where_name("refresh") == "the Grammar refresh" and rf["n"] >= 1,
+          f"…the Grammar refresh: its address opens as a card, its answers and its finished set are its card's to submit, named ({rf})")
     r = ag.handin(f"input:{rid}")
     check(r["text"].startswith("[App] The learner submitted their work on Listen & read · Im Park:") and "Questions on Listen & read · Im Park: 1 of 4 answered, 1 right" in r["text"]
           and r["receipts"][0]["href"] == f"#/de/input/{rid}", f"28: a Listen & read text submits midway, how far through its questions ({r['text'][:200]!r})")
@@ -3625,7 +3631,8 @@ def page_cards(tmp, A, day):
              "#/de/tandem", "#/de/tandem/plan", "#/de/tandem/cards/2026-12-05/2", "#/de/playground/ag-20261205",
              "#/de/speak?mode=guided&help=guide&card=2026-12-05.2", "#/de/speak?mode=guided&help=guide", "#/de/write?unit=a1-01",
              "#/de/drills", "#/de/tests", f"#/de/unit/{UID}/grammar?g=sein", f"#/de/unit/{UID}/speak?part=lines", f"#/de/unit/{UID}/real",
-             "#/de/speak?show=roleplay&level=A2&rp=1", "#/de/speak?show=free&topic=Hobbys", f"#/de/unit/{UID}/speak?part=guided&help=model"]
+             "#/de/speak?show=roleplay&level=A2&rp=1", "#/de/speak?show=free&topic=Hobbys", f"#/de/unit/{UID}/speak?part=guided&help=model",
+             "#/de/refresh"]
     tm = (HERE.parent.parent / "static" / "js" / "teacher-mode.js").read_text(encoding="utf-8")
     fn = tm[tm.find("export function pageKey(hash)"):]
     fn = fn[:fn.find("\n}\n") + 2].replace("export function", "function")
