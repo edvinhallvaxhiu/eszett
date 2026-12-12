@@ -3471,6 +3471,16 @@ class DeutschAPI:
                 where = f"read:{uid}" if uid else f"mix:{mix}" if mix else f"input:{rid}"
                 self.log_answer(where, req.get("ok"), req, key=i)
                 return 200, {"ok": True}
+            if m := re.fullmatch(r"reader/([\w-]{1,60})/peek", path):
+                # A listening text shown before its questions were done: kept with it, so its answers count as reading
+                # (input.js textSkill) after a reload too, not as listening.
+                f = self.prog / "readers" / f"{m.group(1)}.json"
+                rec = _read_json(f, None) if f.exists() else None
+                if not isinstance(rec, dict):
+                    raise LookupError("No such page.")
+                if not rec.get("peeked"):
+                    self._write(f, {**rec, "peeked": True})
+                return 200, {"ok": True}
             if m := re.fullmatch(r"unit/([a-z0-9-]+)/sounds/answer", path):
                 # One take on the Sounds step: the item, what Whisper heard and whether it matched. Nothing in the course
                 # keeps it (the step's marks do); Tandem's teacher reads it as that page's practice (log_answer sounds:<unit>).
@@ -5063,10 +5073,11 @@ class DeutschAPI:
             fix = claude_json.ask(f"Level: {level}\nKind: {'a dialogue to listen to' if kind == 'listen' else 'a story or article to read'}\n"
                                   f"The text, each part with its index i:\n{json.dumps(show, ensure_ascii=False)}",
                                   READER_CHECK_SCHEMA, READER_CHECK_SYSTEM, model=self.background_model())
-            out, n = reader_fixed(out, fix)
-            checked = {"checked": True, "fixes": n, **({"check_notes": [str(x)[:200] for x in fix["notes"][:12]]} if n and isinstance(fix.get("notes"), list) else {})}
+            out, n, bad = reader_fixed(out, fix)
+            # (a line it found wrong and couldn't correct stays as written: not a checked text)
+            checked = {"checked": not bad, "fixes": n, **({"check_notes": [str(x)[:200] for x in fix["notes"][:12]]} if n and isinstance(fix.get("notes"), list) else {})}
         except Exception:  # (Claude didn't answer, or answered nonsense: the text as written, said to be unchecked)
-            out, _ = reader_fixed(out, {})
+            out, _, _ = reader_fixed(out, {})
             checked = {"checked": False}
         rid = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
         record = {**out, "id": rid, "ts": _now(), "level": level, "kind": kind, "topic": req.get("topic"), **checked}
@@ -6536,32 +6547,35 @@ def _choice_ok(q):
 
 def reader_fixed(text, fix):
     """A generated text with its check's corrections applied (READER_CHECK_SCHEMA): a line's German and English, a question
-    or a glossary entry replaced or dropped, each by its index; a correction that doesn't fit (no such index, a question
-    that couldn't be answered) is left out. A question that still can't be answered right is dropped either way. ->
-    (the text, how many corrections were applied)."""
-    t, n = json.loads(json.dumps(text)), 0
+    or a glossary entry replaced or dropped, each by its index; one for no such index is left out. A question or entry
+    whose correction can't be used (a question that couldn't be answered) is dropped, since the checker found it wrong;
+    a line can't be, so one corrected unusably is counted as left wrong. A question that still can't be answered right is
+    dropped either way. -> (the text, how many corrections were applied, how many lines were left wrong)."""
+    t, n, bad = json.loads(json.dumps(text)), 0, 0
     at = lambda f, xs: f.get("i") if isinstance(f, dict) and isinstance(f.get("i"), int) and not isinstance(f["i"], bool) and 0 <= f["i"] < len(xs) else None
     words = lambda f, k: isinstance(f.get(k), str) and f[k].strip()
     lines = t.get("lines") if isinstance(t.get("lines"), list) else []
     for f in fix.get("lines") or []:
-        if (i := at(f, lines)) is not None and words(f, "de") and words(f, "en"):
+        if (i := at(f, lines)) is None:
+            continue
+        if words(f, "de") and words(f, "en"):
             lines[i] = {**lines[i], "de": f["de"].strip(), "en": f["en"].strip()}
             n += 1
+        else:
+            bad += 1
     for key, ok in (("questions", _choice_ok), ("glossary", lambda g: isinstance(g, dict) and words(g, "de") and words(g, "en"))):
         xs, gone = t.get(key) if isinstance(t.get(key), list) else [], set()
         for f in fix.get(key) or []:
             if (i := at(f, xs)) is None:
                 continue
             new = {**xs[i], **{k: v for k, v in f.items() if k not in ("i", "drop")}}
-            if f.get("drop"):
+            if f.get("drop") or not ok(new):
                 gone.add(i)
-            elif ok(new):
-                xs[i] = new
             else:
-                continue
+                xs[i] = new
             n += 1
         t[key] = [x for i, x in enumerate(xs) if i not in gone and ok(x)]
-    return t, n
+    return t, n, bad
 
 
 WORD_SYSTEM = ("You explain one German word or phrase to an English-speaking learner, in the sense it has in the "

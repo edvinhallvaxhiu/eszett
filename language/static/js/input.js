@@ -160,8 +160,9 @@ async function logTime(what, done) {
 async function reader(view, id) {
   const r = await de("reader/" + id);
   const listen = r.kind === "listen";
-  // (peeked: a listening text shown before its last answer, so its answers are reading's, not listening's; heard: played)
-  let playing = false, showEn = false, revealed = !listen, peeked = false, heard = false;
+  // (peeked: a listening text shown before its last answer, so its answers are reading's, not listening's; kept with the
+  // text, so a reload doesn't make it unseen; heard: played)
+  let playing = false, showEn = false, revealed = !listen, peeked = listen && !!r.peeked, heard = false;
   // (checked: false, the second reader couldn't check it: said under the title, and its words aren't added all at once)
   const gloss = r.glossary || [], unchecked = r.checked === false;
   // The text on the left; questions and words in a panel beside it that stays in view, so answering never means
@@ -169,7 +170,7 @@ async function reader(view, id) {
   view.innerHTML = `<div class="page read-fixed"><div class="page-inner read-page">
     <a class="back top" href="#/de/input">${ICONS.arrowLeft}Listen &amp; read</a>
     <div class="page-head"><div><h1 class="de-text">${esc(r.title)}</h1>
-      <p class="sub" id="read-sub">${r.level} · ${listen ? PEEK[0] : "Read it, listen to it, click any word you don't know."}</p>
+      <p class="sub" id="read-sub">${r.level} · ${listen ? PEEK[peeked ? 1 : 0] : "Read it, listen to it, click any word you don't know."}</p>
       ${unchecked ? `<p class="muted small">Not checked: the second reading failed, so a mistake may have stayed in. Add its words one by one, by clicking them.</p>` : ""}</div></div>
     <div class="read-layout fixed">
       <section class="reader fade-top">
@@ -216,7 +217,10 @@ async function reader(view, id) {
   $("#t-en").onclick = (e) => { showEn = !showEn; e.target.classList.toggle("on", showEn); e.target.setAttribute("aria-pressed", String(showEn)); $$(".line-en", view).forEach((x) => (x.hidden = !showEn)); };
   const setRevealed = (on) => {
     revealed = on;
-    if (on && listen && !peeked && n < r.questions.length) { peeked = true; $("#read-sub", view).textContent = `${r.level} · ${PEEK[1]}`; }
+    if (on && listen && !peeked && n < r.questions.length) {
+      peeked = true; $("#read-sub", view).textContent = `${r.level} · ${PEEK[1]}`;
+      de(`reader/${r.id}/peek`, {}).catch(() => {});
+    }
     $(".lines", view).classList.toggle("blurred", !on);
     const b = $("#t-show");
     if (b) { b.textContent = on ? "Hide text" : "Show text"; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }
@@ -235,17 +239,21 @@ async function reader(view, id) {
     const res = await de("cards/add", { cards: gloss.map((g) => ({ kind: "word", de: g.de, en: g.en, level: r.level })), where: `input:${r.id}` });
     toast(addedText(res)); b.disabled = true; b.innerHTML = `${ICONS.check}In your review cards`;
   });
-  let right = 0, n = 0, from = null;
+  // (each question's result: one disputed and judged again ("I think mine is right too") takes its own place, never a
+  // second answer; the end is counted once)
+  const results = r.questions.map(() => null);
+  let right = 0, n = 0, from = null, finished = false;
   r.questions.forEach((q, i) => {
     const h = document.createElement("div"); $("#qs").appendChild(h);
     exercise(h, { type: "choice", ...q }, { n: i + 1, onResult: (res) => {
-      n++; if (res.ok) right++;
+      results[i] = !!res.ok;
+      n = results.filter((x) => x !== null).length; right = results.filter(Boolean).length;
       if (from == null) from = pageSecs(view);
       // (each question, for Tandem: the text can be submitted midway, and its teacher sees how far they are)
       de(`reader/${r.id}/answer`, { ...answerOf(res), i, ok: res.ok }).catch(() => {});
       $("#qs-count", view).textContent = `${n}/${r.questions.length}`;
-      if (n === r.questions.length) {
-        reveal();
+      if (n === r.questions.length && !finished) {
+        finished = true; reveal();
         $("#qs-done", view).innerHTML = `<div class="qs-done ${right / n >= 0.75 ? "good" : ""}"><b>${right} of ${n} right</b><span class="muted small">${right / n >= 0.75 ? "Gut gemacht! The text is now open: click words you didn't know." : "Read it again with English on, then try the words."}</span></div>${handInSpot({ below: true })}`; // (in Tandem: the text's end, offered here)
         sittingDone({ what: "exercises", n, wrong: n - right, secs: pageSecs(view) - from, title: r.title, where: `input:${r.id}`, href: `#/de/input/${r.id}` });
         const band = levelBand(r.level) * (right / n >= 0.75 ? 1 : 0.85), skill = textSkill({ shown: !listen || peeked, heard });
