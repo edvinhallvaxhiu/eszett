@@ -672,7 +672,8 @@ it remembers from earlier sessions.
   edit, pin or forget anything in Memories. Every new session's teacher gets it. A gap the app's records show fixed
   retires by itself as resolved (unless pinned): 5 or more right and none wrong in 14 days, or, for one no longer met,
   no evidence for it in 90 days (`GAP_QUIET`), none wrong in 14 and the records (right answers, mistake cards mastered)
-  more against it than for it.
+  more against it than for it. Its daily tidy-up (lint) asks Claude only about what it hasn't judged before as it
+  stands, so a finding it left alone is not a call every day.
 - **Drills.** Any card can be saved (bookmark in its corner) and done again from Drills, filtered by skill and level;
   each attempt is kept and counts as evidence.
 

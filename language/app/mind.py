@@ -19,7 +19,9 @@ A hidden maintainer keeps it up to date (the background worker, below): every fi
 and its teacher chat, a speaking session, a writing piece, a unit step or check, a level test, a review sitting, a
 reader, a chat with the tutor) queues an ingest job, and the worker has Claude read that record against the mind and
 answer with operations, which go through the guardrails here (goals and pinned items aren't changed, the blocked list,
-new items are drafts, the learner's later edits win). Lint tidies and decay recomputes, in the same way.
+new items are drafts, the learner's later edits win). Lint tidies and decay recomputes, in the same way; lint asks
+Claude only about what code flags that it hasn't judged as it stands (`lint_asked`), so a finding it left isn't a
+Claude call every day.
 
 Files, in the learner's progress folder:
   mind/mind.json        the store: items, blocked list, log, rev, inbox offset
@@ -2090,13 +2092,29 @@ class Mind:
             out.append(("too many", [], f"{len(live)} live items (soft limit {SOFT_LIMIT}): merge what you can"))
         return out[:60]
 
+    @staticmethod
+    def _finding_key(f, items):
+        """A finding as lint asked Claude about it: its kind, its items as they were then (what they say and their
+        evidence, not the confidence each recompute moves; a finding about no item, by its words). The same key again is
+        a finding Claude already judged and left."""
+        k, xs, why = f
+        said = [[(items.get(i) or {}).get(f) for f in ("type", "status", "title", "text", "tags", "pinned", "evidence_count")] for i in sorted(xs)]
+        return hashlib.sha1(json.dumps([k, sorted(xs), said, "" if xs else why], ensure_ascii=False).encode()).hexdigest()[:16]
+
     def _lint(self):
+        """Claude on what findings() flags, only those it wasn't asked about yet (`lint_asked`: the keys of the findings
+        of the last runs it judged; one whose items changed since is new): what it couldn't or wouldn't change yesterday
+        isn't a Claude call every day."""
         self.recompute("process:mind-lint")  # the objective numbers lint judges by, fresh
         data = self.data()
         live = [x for x in data["items"] if x["status"] != "deprecated" and x["type"] in LEARNED]
-        found = self.findings(data)
-        ops = []
-        if live and found:
+        items = {x["id"]: x for x in data["items"]}
+        found, asked = self.findings(data), set(data.get("lint_asked") or [])
+        keys = [self._finding_key(f, items) for f in found]
+        new = [f for f, k in zip(found, keys) if k not in asked]
+        ops, called = [], bool(live and new)
+        if called:
+            found = new
             ids = list(dict.fromkeys(i for _, xs, _ in found for i in xs))[:40]
             flagged = [{k: v for k, v in x.items() if k not in ("evidence_keys", "extra", "generated")}
                        for x in data["items"] if x["id"] in ids]
@@ -2112,7 +2130,9 @@ class Mind:
             n = (d.get("log") or [None])[-1]
             res = self._apply_ops(d, ops, data["rev"], "process:mind-lint", ref="lint", label=f"{len(found)} findings") if ops else None
             if (d.get("log") or [None])[-1] is n:
-                self._log(d, "lint", f"checked {len(live)} items: {len(found)} findings, nothing to change")
+                self._log(d, "lint", f"checked {len(live)} items: {len(found)} findings" + (" (asked about before)" if found and not new else "")
+                          + ", nothing to change")
+            d["lint_asked"] = [k for k in keys if called or k in asked]  # (today's findings, all judged now; the rest forgotten)
             d["last_lint"] = _iso()
             d["ingests_since_lint"] = 0
             return res

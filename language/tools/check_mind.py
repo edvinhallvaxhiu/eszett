@@ -723,6 +723,26 @@ def _run_worker(tmp, fake, M):
     check(d["last_lint"] and d["ingests_since_lint"] == 0, "lint resets the ingest count")
     check(not any(q["type"] == "question" for q in d["items"]), "an ask from a model is dropped: no question")
     check("ask" not in call["schema"]["properties"]["ops"]["items"]["properties"]["op"]["enum"], "lint's schema has no ask")
+    # (review mind:7: what Claude judged and left isn't asked about again every day; an item changed since is)
+    fake.answer = {"ops": []}
+    rel = de.mind.propose([{"type": "works", "text": "Recently, slow train announcements kept them listening."}], "pg:l3", "ingest")[0]
+
+    def lint():
+        n = len(fake.calls)
+        de.mind.enqueue("lint", "tidy")
+        due(de)
+        de.mind._step()
+        return len(fake.calls) - n
+    first, again = lint(), lint()
+    said = de.mind.data()["log"][-1]["summary"]
+    left = [f for f in de.mind.findings() if f[1]]
+    if left:
+        de.mind.edit(left[0][1][0], text="Changed by the learner after lint: " + de.mind.item(left[0][1][0])["text"][:80])
+    changed = lint()
+    asked = fake.calls[-1]["prompt"].split("FINDINGS")[1].split("THE FLAGGED")[0] if changed else ""
+    check(any(rel in f[1] for f in left) and first == 1 and again == 0 and "asked about before" in said and changed == 1
+          and left[0][1][0] in asked and not any(f[1] and left[0][1][0] not in f[1] and f"- {f[0]}: {', '.join(f[1])}" in asked for f in left),
+          f"lint asks Claude once about findings it left as they were (lint_asked), not every day; one whose item changed is asked again, alone ({first}, {again}, {changed})")
 
     # Decay: old weak drafts retired, old retired items dropped, a dated goal past its date retired; .bak; lint is scheduled after 5 ingests.
     old = M._iso(time.time() - 40 * 86400)
