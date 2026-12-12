@@ -75,7 +75,7 @@ unit's title, each linking to its step:
 | Words | the share of the unit's words held: a card in review, stability ≥ 3 days, no Again in its last 3 answers, and answered in Review on a later day than it was learnt (so never on the day of its Words session; read from the card's answers and dates, `deutsch.word_held`). A word known for good (§5) or put in by Test out is held without that later answer | 75% |
 | Grammar | the share right of the unit's exercises (the step's and the fresh ones), over at least 60% of them | 75% |
 | Read & listen | the step done (it's marked once every question is answered; the score is kept from now on) | done |
-| Speak | the best conversation on the unit: the goals met (the mission's pass rule, §4: 4 of 5, 6 of 8), less its mistakes on the unit's grammar per turn (one dropped as misheard isn't counted; one mostly typed, §4, scores 0) | 0.7 (≤ 3 in 10 turns) |
+| Speak | the best conversation on the unit: the goals met (the mission's pass rule, §4: 4 of 5, 6 of 8), less its mistakes on the unit's grammar per turn (one dropped as misheard isn't counted; one with more than a third typed, §4, scores 0) | 0.7 (≤ 3 in 10 turns) |
 | Write | the best text on the unit of at least half the task's words, less its mistakes on the unit's grammar per sentence | 0.7 (≤ 3 in 10 sentences) |
 | Check | passed | 80% |
 
@@ -288,10 +288,14 @@ mic ─▶ Web Audio (16 kHz mono, echo cancellation) ─▶ voice activity dete
 - **Typed turns:** A turn can be typed instead of said (the box under the microphone), and must be where speech
   recognition isn't set up. Where it is, a conversation counts as speaking (the unit's Speak step and score, a Test
   out's speaking part, a Prüfung's or practice test's Sprechen, the speaking evidence) only when at most a third of
-  the learner's turns were typed (`TYPED_MAX`; one said and then corrected by typing counts as said, and so does a
-  turn from before turns said how they were made). One over that still gets its whole feedback and its mistake cards, but its page says plainly that it
-  was mostly typed and doesn't count for speaking, and nothing of it is booked as speaking (`mostly_typed` on the
-  record). Without speech recognition, or when the page couldn't open the microphone, typing counts.
+  the learner's words were typed (`TYPED_MAX`, counted in words: a typed turn's all, a turn heard and then edited its
+  words beyond those heard, `said_words`, which the page sends with every edited turn; a said turn, and a turn from
+  before turns said how they were made, none). So a typed sentence sent as an edit of a heard "Ja" is typed, and so is a
+  typed Thema talk, while one word put right isn't. One over that still gets its whole feedback and its mistake cards,
+  but its page says plainly that more than a third was typed (the words) and it doesn't count for speaking, and
+  nothing of it is booked as speaking (`mostly_typed` on the record). One too short for a review isn't judged (it
+  counts for nothing anyway). Without speech recognition, or when the page couldn't open the microphone, typing
+  counts.
 - **Leaving:** A conversation ends when its page goes, without feedback. Once the learner has said something, leaving
   it by the sidebar, a link or the back key asks first, in the words Tandem's role-play card uses ("A conversation ends
   when you leave it. End it first (End & feedback)."): *Leave* goes on, *Cancel* stays (`speak.js onNav`, where the
@@ -314,7 +318,8 @@ mic ─▶ Web Audio (16 kHz mono, echo cancellation) ─▶ voice activity dete
   - one thing to focus on next time
 
   Errors and useful phrases become review cards with one click (or automatically, a setting). Feedback that couldn't
-  be written (Claude failed: `debrief_error`) leaves the conversation kept, and its page offers *Get feedback again*
+  be written (Claude failed: `debrief_error`; or the app closed while it was being written: the record is kept as
+  cut off, `DEBRIEF_CUT`, until the review is in) leaves the conversation kept, and its page offers *Get feedback again*
   (`POST session/<sid>/review`, `_do_review_again`): the same review from the saved record (its turns, goals and
   beats), then all a first one does (the step, the cards, the evidence, a Test out's part, a Prüfung's Sprechen).
 - **Say it again:** On the debrief each error's better sentence is said aloud, twice: once with it in view, once from
@@ -690,14 +695,18 @@ either. The same error twice in one text is one card, and told once.
   questions. Click any word to add it to your cards with its example sentence. Every text stays listed
   (the newest 20, the rest on Show all), and the writer is told the titles and topics of the last 30, so a topic
   chosen again gets a new text. Before you get it, a second reader (the background model) checks the German, the
-  questions against the text and their keys, and the glossary, and its corrections are applied. A text it couldn't
-  check is kept, says so in a small line, and its glossary isn't offered to Review all at once.
+  questions against the text and their keys, and the glossary, and its corrections are applied. A question or glossary
+  entry it found wrong and whose correction can't be used is dropped; a line it corrected unusably leaves the text
+  unchecked. A text it couldn't check is kept, says so in a small line, and its glossary isn't offered to Review all
+  at once.
 - **Listening practice:** a generated dialogue is read out without the text, in a voice for each speaker (Azure's
   German voices; on the Mac's, those it has, at different pitches when they must share), and the text is revealed
   afterwards, with the same four or five multiple-choice questions and as many plays as you like (practice, not the
   exam's format: the Playground's listening card and the Prüfung's Hören limit the plays). Show text shows it sooner,
   and the page says the answers then count as reading: only a text heard and kept hidden to its last answer is Hören
-  evidence (one never played and never shown is none).
+  evidence (one never played and never shown is none). That it was shown is kept with the text (`peeked`, `POST
+  reader/<id>/peek`), so a reload doesn't make it unseen. Each question counts once: one disputed with *I think mine is
+  right too* and judged again takes its own result's place.
 - **The outside path:** a curated list per level (DW *Nicos Weg* A1-B1, Easy German, *Slow German*, *Deutsch – warum
   nicht?*, *Langsam gesprochene Nachrichten*, *Tagesschau in 100 Sekunden*, ARD Mediathek…), each with **Log time**:
   at most 4 hours an entry, the same item a second time in a day only when you say to add more, and the latest entries

@@ -67,13 +67,16 @@ def check_pages():
     inp, read = js["input.js"], js["unit.js"][js["unit.js"].find("function read(body, ctx)"):js["unit.js"].find("function sounds(body, ctx)")]
     check("a listening text: shown before the last answer, Lesen evidence and the page says so; heard and hidden, Hören",
           "textSkill({ shown: !listen || peeked, heard })" in inp and "if (skill) de(\"evidence\", { skill, band" in inp
-          and "if (on && listen && !peeked && n < r.questions.length) { peeked = true;" in inp and "PEEK[1]" in inp and "heard = true;" in inp)
+          and "if (on && listen && !peeked && n < r.questions.length) {\n      peeked = true;" in inp and "PEEK[1]" in inp and "heard = true;" in inp)
+    check("…that it was shown is kept with the text and read back on load, so a reload doesn't make it unseen",
+          "peeked = listen && !!r.peeked" in inp and "de(`reader/${r.id}/peek`, {})" in inp and "PEEK[peeked ? 1 : 0]" in inp)
     check("a unit's text: Listen only keeps its words from being looked up, and its answers are Hören only when it stayed hidden",
           "if (w && !hideText) return wordPopup(" in read and "let shown = !hideText, heard = false;" in read
           and "if (!hideText && !reported) shown = true;" in read and "const skill = textSkill({ shown, heard });" in read and 'skill: "lesen"' not in read)
     node = shutil.which("node")
     if not node:
         return print("skip  common.js textSkill needs node")
+    reader_answers(node, inp)
     c = js["common.js"]
     if "export const textSkill" not in c:
         return check("common.js has textSkill", False)
@@ -102,6 +105,57 @@ def check_pages():
             ["Anna:f", "Kim:f"], [], []]
     check("dialogueSpeakers: in order of speaking, the text's genders first, else by name; one speaker or none, the learner's own voice",
           run.stdout.strip() == json.dumps(want, ensure_ascii=False, separators=(",", ":")), run.stdout + run.stderr[:300])
+
+
+def raises(kind, fn):
+    try:
+        fn()
+    except kind:
+        return True
+    except Exception:
+        return False
+    return False
+
+
+def reader_answers(node, inp):
+    """Listen & read's questions (input.js reader, its onResult run in node with the page stubbed): a wrong answer
+    disputed (I think mine is right too, common.js exercise calls onResult again) takes its own result's place, so the
+    end comes at the last question, once."""
+    a = min(i for i in (inp.find("  const results = r.questions"), inp.find("  let right = 0, n = 0")) if i >= 0)
+    body = inp[a:inp.index("  pageContext.set(", a)]
+    stub = """
+const calls = [], sits = [], handlers = [], els = {}; let reveals = 0;
+const r = {id: "x", title: "t", level: "A1", questions: [1, 2, 3, 4, 5].map((k) => ({prompt: "q" + k, options: ["a", "b"], answer: 0}))};
+const listen = true, peeked = false, heard = true, view = {};
+const de = (p, b) => { calls.push([p, b]); return Promise.resolve({}); };
+const $ = (sel) => (els[sel] ||= {textContent: "", innerHTML: "", appendChild() {}});
+const document = {createElement: () => ({})}, pageSecs = () => 0, answerOf = () => ({}), reveal = () => reveals++;
+const sittingDone = (x) => sits.push(x), levelBand = () => 2, toast = () => {}, handInSpot = () => "";
+const textSkill = ({shown, heard}) => shown ? "lesen" : heard ? "hoeren" : null;
+const exercise = (h, ex, opt) => handlers.push(opt.onResult);
+""" + body + """
+const ev = () => calls.filter((c) => c[0] === "evidence");
+const out = {};
+handlers[0]({ok: false}); handlers[0]({ok: false, judged: true});
+handlers[1]({ok: true}); handlers[2]({ok: true}); handlers[3]({ok: true});
+out.at4 = {count: $("#qs-count").textContent, ev: ev().length, reveals, sits: sits.length};
+handlers[4]({ok: true});
+out.at5 = {count: $("#qs-count").textContent, ev: ev().map((c) => c[1]), reveals, sits: sits.map((x) => [x.n, x.wrong])};
+handlers[0]({ok: true, judged: true});
+out.after = {ev: ev().length, sits: sits.length};
+console.log(JSON.stringify(out));
+"""
+    run = subprocess.run([node, "-e", stub], capture_output=True, text=True)
+    try:
+        out = json.loads(run.stdout)
+    except ValueError:
+        return check("input.js reader: its answers counted in node", False, run.stdout + run.stderr[:400])
+    check("input.js reader: a wrong answer disputed and judged again counts once, so 4 of 5 answered is not the end",
+          out["at4"] == {"count": "4/5", "ev": 0, "reveals": 0, "sits": 0}, str(out))
+    check("…the end comes with the fifth answer, once: Hören booked from 4 of 5 right, the sitting 5 answers with 1 wrong",
+          out["at5"]["count"] == "5/5" and out["at5"]["reveals"] == 1 and out["at5"]["sits"] == [[5, 1]]
+          and [e["skill"] for e in out["at5"]["ev"]] == ["hoeren"] and out["at5"]["ev"][0]["band"] == 2, str(out))
+    check("…and a dispute upheld after the end doesn't end it again", out["after"] == {"ev": 1, "sits": 1}, str(out))
 
 
 class FakeClaude:
@@ -159,17 +213,32 @@ def check_readers(tmp):
               len(fake.calls) == 2 and second["system"] == deutsch.READER_CHECK_SYSTEM and second.get("model") == de.background_model() == "sonnet"
               and '"i": 2, "prompt": "Was?"' in second["prompt"] and "Kind: a dialogue to listen to" in second["prompt"], str(second)[:300])
         saved = json.loads((de.prog / "readers" / f"{rec['id']}.json").read_text())
-        check("…its corrections applied: a line, a key, a glossary entry corrected or dropped; one that doesn't fit left out",
+        check("…its corrections applied: a line, a key, a glossary entry corrected or dropped; one for no such index left out",
               saved["lines"][0] == {"who": "Anna", "de": "Ich gehe in den Park.", "en": "I'm going to the park."} and saved["lines"][1]["de"] == "Ich auch."
-              and [q["answer"] for q in saved["questions"]] == [0, 0] and saved["glossary"] == [{"de": "der Park", "en": "park"}]
+              and [q["answer"] for q in saved["questions"]][:1] == [0] and saved["glossary"] == [{"de": "der Park", "en": "park"}]
               and saved["speakers"] == text["speakers"], str(saved))
-        check("…kept as checked, with what was corrected", saved["checked"] is True and saved["fixes"] == 4 and saved["check_notes"][0] == "in den Park (Akkusativ)", str(saved))
+        check("…a question it found wrong whose correction can't be used (its key out of range) is dropped, not kept as written",
+              [q["prompt"] for q in saved["questions"]] == ["Wohin geht Anna?"], str(saved["questions"]))
+        check("…kept as checked, with what was corrected", saved["checked"] is True and saved["fixes"] == 5 and saved["check_notes"][0] == "in den Park (Akkusativ)", str(saved))
+        fix = {"lines": [{"i": 0, "de": "Ich gehe in den Park.", "en": " "}], "questions": [{"i": 0, "prompt": "", "options": ["a", "b"], "answer": 0}],
+               "glossary": [{"i": 1, "de": "das Kino", "en": ""}], "notes": ["line 1", "Q1", "Kino"]}
+        rec = de._do_reader({"kind": "read", "level": "A1"})
+        saved = json.loads((de.prog / "readers" / f"{rec['id']}.json").read_text())
+        check("a line it found wrong whose correction can't be used (no English) stays as written, and the text isn't marked checked; "
+              "a question or glossary entry so corrected is dropped",
+              saved["checked"] is False and saved["lines"][0]["de"] == "Ich gehe in die Park." and [q["prompt"] for q in saved["questions"]] == ["Wer geht auch?"]
+              and saved["glossary"] == [{"de": "Park", "en": "park"}], str(saved))
         fake.answer = lambda prompt, system: text if system == deutsch.READER_SYSTEM else RuntimeError("Claude took too long to answer.")
         rec = de._do_reader({"kind": "read", "level": "A1"})
         saved = json.loads((de.prog / "readers" / f"{rec['id']}.json").read_text())
         check("a text that couldn't be checked: kept as written, marked not checked; a question that can't be answered right still dropped",
               saved["checked"] is False and saved["lines"][0]["de"] == "Ich gehe in die Park." and len(saved["glossary"]) == 2
               and [q["prompt"] for q in saved["questions"]] == ["Wer geht auch?"], str(saved))
+        code, _ = de.post(f"reader/{rec['id']}/peek", {})
+        code2, got = de.get(f"reader/{rec['id']}", {})
+        check("a listening text shown before its questions were done: kept with it (peeked), and read back on load",
+              code == 200 and code2 == 200 and got.get("peeked") is True and got["lines"] == saved["lines"], str(got)[:200])
+        check("…an unknown text: not found", raises(LookupError, lambda: de.post("reader/nope/peek", {})))
         sec = (ROOT / "docs" / "DESIGN.md").read_text(encoding="utf-8").split("## 7. ")[1].split("\n## ")[0]
         check("DESIGN §7 says what the reader writes: four or five multiple-choice questions, plays not limited",
               "questions: 4-5 comprehension questions, multiple choice" in deutsch.READER_SYSTEM and sec.count("four or five multiple-choice") == 2

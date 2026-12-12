@@ -704,11 +704,60 @@ def check_review_again(de, fake):
           "a Prüfung's or practice test's Sprechen is posted by End & feedback and by Get feedback again (written now), never one mostly typed")
     check(raises(LookupError, lambda: de._do_review_again({"session": "nope"})), "an unknown conversation isn't found")
 
+    # The app closes while the feedback is being written (the review never comes back): the conversation is kept as cut
+    # off, its page offers Get feedback again and doesn't call it too short, and that writes it.
+    class Quit(BaseException):
+        pass
+
+    def quit_():
+        seen["refused"] = raises(RuntimeError, lambda: de._do_review_again({"session": t.id}))
+        on = json.loads((de.prog / "sessions" / f"{t.id}.json").read_text(encoding="utf-8"))
+        seen["meanwhile"] = on.get("debrief_error")
+        raise Quit()
+    seen = {}
+    fake.answer = {"checks": []}
+    t = de.talks[de.talk_start({"mode": "mission", "unit": uid2})["session"]]
+    t.turns += [{"who": "you", "text": x, "ts": 0} for x in lines]
+    fake.during, fake.answer = quit_, good
+    write = de._write
+
+    def marked(path, data, *a, **k):  # (when the cut-off mark goes on disk: is the review already known to be running?)
+        if isinstance(data, dict) and data.get("debrief_error") == deutsch.DEBRIEF_CUT:
+            seen["busy_at_mark"] = t.id in de.__dict__.get("_reviewing", ())
+        return write(path, data, *a, **k)
+    de._write = marked
+    try:
+        de._do_debrief({"session": t.id})
+    except Quit:
+        pass
+    finally:
+        fake.during = None
+        del de._write
+    check(seen.get("busy_at_mark") is True, "the review is known to be running before its cut-off mark is on disk, so Get feedback again can't slip in between")
+    on_disk = json.loads((de.prog / "sessions" / f"{t.id}.json").read_text(encoding="utf-8"))
+    check(on_disk["debrief"] is None and on_disk.get("debrief_error") == deutsch.DEBRIEF_CUT == seen["meanwhile"],
+          f"a review cut off by the app closing leaves the conversation kept as cut off, so Get feedback again is offered ({on_disk.get('debrief_error')})")
+    check(seen["refused"], "Get feedback again while the first review is still being written: refused, never a second review")
+    out = de._do_review_again({"session": t.id})
+    on_disk = json.loads((de.prog / "sessions" / f"{t.id}.json").read_text(encoding="utf-8"))
+    check(out.get("again") and out.get("debrief") and on_disk["debrief"] and "debrief_error" not in on_disk,
+          "…and Get feedback again writes it, the mark gone")
+    check('r.debrief_error ? `<div class="row-gap"><button class="btn primary" id="review-again"' in js
+          and '${r.debrief_error ? `The feedback couldn\'t be written (${esc(r.debrief_error)}).' in js,
+          "its page offers Get feedback again for it and says why, not that it was too short")
+    fake.answer = {"checks": []}
+    t = de.talks[de.talk_start({"mode": "mission", "unit": uid2, "testout": True})["session"]]
+    t.turns += [{"who": "you", "text": "Hallo", "ts": 0}]
+    rec = de._do_debrief({"session": t.id})
+    on_disk = json.loads((de.prog / "sessions" / f"{t.id}.json").read_text(encoding="utf-8"))
+    check("debrief_error" not in on_disk and rec.get("clear", {}).get("short"), "one too short for a review is never marked cut off, and its Test out part is scored as short")
+
 
 def check_typed(de, fake):
-    """Where speech recognition is set up, a conversation with more than a third of its turns typed (TYPED_MAX; edited
-    and a turn without how count as said) gets its feedback and cards but counts for no speaking: no Speak step, no
-    Unit clear score, no Test out part, no evidence. Where it isn't (or the page had no microphone), typing counts."""
+    """Where speech recognition is set up, a conversation with more than a third of its words typed (TYPED_MAX: a typed
+    turn's words, an edited turn's beyond those heard, said_words; a turn without how counts as said) gets its feedback
+    and cards but counts for no speaking: no Speak step, no Unit clear score, no Test out part, no evidence. Where it
+    isn't (or the page had no microphone), typing counts; one too short for a review isn't judged."""
     import tandem_know
     de.curate_async = lambda: None
     uid = [u for u in de.order[5:] if (de.unit(u).get("speak") or {}).get("goals")][0]
@@ -720,12 +769,12 @@ def check_typed(de, fake):
         def status(self):
             return {"state": "ready"}
 
-    def run(hows, unit=uid, stt=None, **req):
+    def run(hows, unit=uid, stt=None, said=texts, **req):
         de.stt = stt or Ready()
         fake.answer = {"checks": []}
         sess = de.talk_start({"mode": "mission", "unit": unit, **({"testout": True} if req.pop("testout", None) else {})})
         t = de.talks[sess["session"]]
-        t.turns += [{"who": "you", "text": x, "ts": 0, **({"how": h} if h else {})} for x, h in zip(texts, hows)]
+        t.turns += [{"who": "you", "text": x, "ts": 0, **({"how": h} if h else {})} for x, h in zip(said, hows)]
         fake.answer = {"summary": "s", "errors": [{"you_said": f"Ich habe seit gestern ein Fieber {len(hows)}{len(t.id)}", "better": "Ich habe seit gestern Fieber", "why": "w",
                                                    "topic": "Nomen", "point": "", "level": "A1"}], "upgrades": [], "strengths": [], "band": 2.0,
                        "band_why": "b", "next_focus": "n", "goals_met": [g["n"] for g in t.meta["goals"]], "english_words": 0}
@@ -744,13 +793,29 @@ def check_typed(de, fake):
     check(f"m:ich habe seit gestern ein fieber 3{len(rec['id'])}" in de.cards(), "its mistakes still become cards")
     summary = de._clear_summary("talk", rec)
     check(summary["typed"] and de.talk_score(summary, set(), de._clear_data(de.state()))[0] == 0.0, "and it scores nothing for the unit's speaking")
-    check(de.unit_skills(de.state(), uid)["speak"]["hint"].startswith("Mostly typed so far"), "the meter says why")
-    check("mostly typed, so it doesn't count as speaking" in tandem_know.talk_brief(rec), "the teacher's report line says so")
+    check(de.unit_skills(de.state(), uid)["speak"]["hint"].startswith("Too much typed so far"), "the meter says why")
+    check("more than a third typed, so it doesn't count as speaking" in tandem_know.talk_brief(rec), "the teacher's report line says so")
     import agentic
     note = agentic.Agentic._talk_note(type("A", (), {"de": de})(), uid, summary, de._clear_data(de.state()))
-    check("mostly typed, so not counted as speaking; " in note, f"and a reminder's note on the unit's speaking ({note})")
+    check("more than a third typed, so not counted as speaking; " in note, f"and a reminder's note on the unit's speaking ({note})")
     rec = run([typed, edited, None])
-    check(not rec.get("mostly_typed") and step() and booked(rec), "1 of 3 typed (edited and a turn without how count as said): it counts")
+    check(not rec.get("mostly_typed") and step() and booked(rec), "a third of the words typed (an edit from before, without said_words, and a turn without how count as said): it counts")
+    rec = run([{**edited, "said_words": 1}] * 3)
+    check(rec.get("mostly_typed") and not booked(rec) and rec["stats"].get("typed_words") == sum(len(x.split()) - 1 for x in texts[:3]),
+          f"each turn a heard \"Ja\" edited into a typed sentence: its words beyond the one heard are typed, so not speaking ({rec['stats']})")
+    talk = "Ich möchte heute über meine Familie sprechen und erzählen wie wir zusammen wohnen und was wir am Wochenende gern machen"
+    rec = run([typed, said, said], said=[talk, "Ja genau", "Danke schön"])
+    check(rec.get("mostly_typed") and not booked(rec), "a long typed turn (a Thema talk) among short said ones: counted by its words, not as 1 turn of 3")
+    rec = run([{**edited, "said_words": 7}, said, said])
+    check(not rec.get("mostly_typed") and booked(rec) and "typed_words" not in rec["stats"], "one word put right by typing in a heard turn: said, it counts")
+    rec = run([typed], said=["Hallo, guten Tag"])
+    check(not rec.get("mostly_typed"), "one too short for a review isn't judged typed (it counts for nothing anyway)")
+    js = (HERE.parent / "static" / "js" / "speak.js").read_text(encoding="utf-8")
+    check('...(mode === "edited" ? { said_words: editedText.split(/\\s+/).filter(Boolean).length } : {})' in js,
+          "the page sends how many words were heard with every edited turn, not only a Thema talk")
+    check("Most of your turns" not in js and "Mostly typed" not in js and "More than a third of your words were typed" in js
+          and "were typed, more than a third, so this conversation" in js and "r.stats.typed_words" in js,
+          "the page says what is true: more than a third typed, with the words, never 'most'")
     rec = run([typed, typed, typed], unit=de.order[0], stt=NoSTT())
     check(not rec.get("mostly_typed") and booked(rec), "speech recognition not set up: a typed conversation counts, as the docs promise")
     rec = run([typed, typed, typed], unit=de.order[0], no_mic=True)
@@ -758,9 +823,9 @@ def check_typed(de, fake):
     rec = run([typed, typed, said, said, typed], testout=True)
     check(rec.get("mostly_typed") and rec["clear"].get("typed") and rec["clear"]["score"] == 0 and not rec["clear"]["ok"],
           "a Test out's conversation mostly typed scores 0 and says why")
-    check("mostly typed, so not counted" in tandem_know.clear_brief(rec["clear"]), "and the teacher hears it")
+    check("more than a third typed, so not counted" in tandem_know.clear_brief(rec["clear"]), "and the teacher hears it")
     head = " ".join(tandem_know.step_speak(type("K", (), {"u": de.unit(uid), "uid": uid, "de": de, "sessions": lambda self: [], "record": lambda self, i: None})())["head"])
-    check("at most a third typed" in head, "get_unit speak's head says the rule")
+    check("at most a third of their words typed" in head, "get_unit speak's head says the rule")
 
 
 def check_rule(de):
